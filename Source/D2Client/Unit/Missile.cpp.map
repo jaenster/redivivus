@@ -18,7 +18,7 @@
         "TestCollision"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "POINT",
         "int32_t"
       ],
@@ -274,7 +274,7 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "int32_t",
         "uint32_t"
@@ -693,7 +693,7 @@
       "usedTypes": [
         "D2DynamicPathStrc",
         "D2MissilesTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "int32_t",
         "uint32_t"
@@ -1051,7 +1051,7 @@
         "D2DynamicPathStrc",
         "D2LightMapStrc",
         "D2MissilesTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillArgStrc",
         "D2StatListExStrc",
         "D2UnitStrc",
@@ -1305,7 +1305,7 @@
         "CreateMissile"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
         "D2SkillArgStrc",
         "D2UnitStrc",
@@ -1742,7 +1742,7 @@
       ],
       "usedTypes": [
         "D2MissilesTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
         "D2SkillArgStrc",
         "D2UnitStrc",
@@ -1866,7 +1866,7 @@
         "CreateMissile"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
         "D2SkillArgStrc",
         "D2UnitStrc",
@@ -2907,7 +2907,7 @@
         "SpawnAreaOfEffect"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eCollisionFlags",
         "eD2CollisionUnitSize",
@@ -3961,7 +3961,7 @@
         "SetAnimSpeed"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillArgStrc",
         "D2UnitStrc",
         "eCollisionFlags",
@@ -4010,7 +4010,7 @@
         "RemoveClientSide"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
         "D2UnitStrc",
         "eD2LevelId",
@@ -4210,7 +4210,7 @@
       ],
       "usedTypes": [
         "D2MissilesTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eD2UnitType",
         "int32_t"
@@ -4363,7 +4363,7 @@
         "D2DynamicPathStrc",
         "D2MissileCltCollideCtxStrc",
         "D2PathPointStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eCollisionFlags",
         "int32_t",
@@ -4578,7 +4578,7 @@
       ],
       "usedTypes": [
         "D2MissilesTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "int32_t",
         "uint32_t"
@@ -5273,7 +5273,7 @@
       ],
       "usedTypes": [
         "D2MissilesTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillArgStrc",
         "D2UnitStrc",
         "eD2Skills",
@@ -6647,7 +6647,7 @@
       ],
       "usedTypes": [
         "D2BaalFxSpiritSpawnStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
         "D2SkillArgStrc",
         "D2UnitStrc",

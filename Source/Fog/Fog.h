@@ -15,7 +15,7 @@
 #include "Source/Storm/Storm.h"
 
 // Forward declarations
-struct D2ArchiveStrc;
+struct ARCHIVEREC;
 struct D2AsyncDataCallbackStrc;
 struct D2AsyncDataSlotStrc;
 struct D2AsyncData_Line0x128;
@@ -24,7 +24,7 @@ struct D2BinFieldInputStrc;
 struct D2BitBufferStrc;
 struct D2DataArrayStrc;
 struct D2ItemsEventMethodStrc;
-struct D2MPQFileStrc;
+struct FILEREC;
 struct D2MercSaveDataStrc;
 struct D2NetDataStrc;
 struct D2PoolBlockEntryStrc;
@@ -105,7 +105,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2AsyncDataCallbackStrc {
 #ifndef D2_DEFINED_D2AsyncData_Line0x128
 #define D2_DEFINED_D2AsyncData_Line0x128
 D2_PACKED_BEGIN struct __attribute__((packed)) D2AsyncData_Line0x128 {
-    /* 0x00 */ struct D2MPQFileStrc * pFile; // open MPQ file handle (set by SFileOpenFileThunk, read as struct D2MPQFileStrc* for seek/read/close)
+    /* 0x00 */ struct FILEREC * pFile; // open MPQ file handle (set by SFileOpenFileThunk, read as struct FILEREC* for seek/read/close)
     /* 0x04 */ struct D2PoolManagerStrc * pMemory;
     /* 0x08 */ _OVERLAPPED tOverlapped; // Offset = file position, hEvent = slot event (0040a77d/0040a787)
     /* 0x1C */ D2AsyncDataCallbackStrc tCallback; // copy of the caller's completion block
@@ -204,7 +204,7 @@ struct D2DataArrayStrc {
 #ifndef D2_DEFINED_D2FogArchiveStrc
 #define D2_DEFINED_D2FogArchiveStrc
 struct D2FogArchiveStrc {
-    /* 0x00 */ struct D2ArchiveStrc * hArchive; // Storm archive opened by FindMpqFromDiskOrCd; ArchiveFreeMpqFile passes it to SFileCloseArchive
+    /* 0x00 */ struct ARCHIVEREC * hArchive; // Storm archive opened by FindMpqFromDiskOrCd; ArchiveFreeMpqFile passes it to SFileCloseArchive
     /* 0x04 */ char szArchivePath[260]; // full path FindMpqFromDiskOrCd resolved (written at +4)
 };
 #endif // D2_DEFINED_D2FogArchiveStrc
@@ -724,15 +724,15 @@ uint16_t __stdcall HashForName(char * szText);
 } // namespace Fog::SMem
 namespace Fog::Source::SFile {
 void __fastcall InitFileSystem(BOOL bResult, BOOL bSeekOptimization);
-int32_t __fastcall SFileOpenFileThunk(char * szFilename, struct D2MPQFileStrc * * ppFile);
-void __fastcall ErrorManagerFCloseFile(struct D2MPQFileStrc * pMPQFile);
-// NOTE: Register params: pFileHandle (ECX): D2MPQFileStrc *, pOutputBuffer (EDX): void *
-int __fastcall ErrorManagerFReadFile(struct D2MPQFileStrc * pFileHandle, void * pOutputBuffer, uint32_t nBytesToRead, uint32_t * pBytesRead, LPOVERLAPPED lpOverlapped, struct D2StormAsyncCompletionStrc * pCompletion, int dwReadFlags);
+int32_t __fastcall SFileOpenFileThunk(char * szFilename, struct FILEREC * * ppFile);
+void __fastcall ErrorManagerFCloseFile(struct FILEREC * pMPQFile);
+// NOTE: Register params: pFileHandle (ECX): FILEREC *, pOutputBuffer (EDX): void *
+int __fastcall ErrorManagerFReadFile(struct FILEREC * pFileHandle, void * pOutputBuffer, uint32_t nBytesToRead, uint32_t * pBytesRead, LPOVERLAPPED lpOverlapped, struct D2StormAsyncCompletionStrc * pCompletion, int dwReadFlags);
 // Thunk to Storm's SFILE_GetFileSize. PUSH EDX; PUSH ECX; CALL 00416370; RET - it tail-calls and returns that DWORD in EAX. Typed void, its callers dropped the result and tested an unassigned local, which fired the line-95 assert in the file-size path non-deterministically.
-DWORD __fastcall ErrorManagerFGetFileSize(struct D2MPQFileStrc * pFileHandle, LPDWORD pdwFileSize);
+DWORD __fastcall ErrorManagerFGetFileSize(struct FILEREC * pFileHandle, LPDWORD pdwFileSize);
 // @wasnamed SFILE_SeekFileWrapper
 // @basis internal. NOT an exported Storm symbol. Renamed only to follow its callee: a __fastcall thunk whose entire body forwards to SFileSetFilePointer (004165a0) and discards the result.
-DWORD __fastcall SetFilePointerThunk(struct D2MPQFileStrc * pFileHandle, int32_t nOffset, int * pnOffsetHigh, uint32_t dwMoveMethod);
+DWORD __fastcall SetFilePointerThunk(struct FILEREC * pFileHandle, int32_t nOffset, int * pnOffsetHigh, uint32_t dwMoveMethod);
 HANDLE __fastcall CreateFileAThunk(LPCSTR lpFileName, DWORD dwDesiredAccess, DWORD dwShareMode, LPSECURITY_ATTRIBUTES lpSecurityAttributes, DWORD dwCreationDisposition, DWORD dwFlagsAndAttributes, HANDLE hTemplateFile);
 void __fastcall DeleteFileAThunk(LPCSTR szText);
 // @wasnamed CloseHandle - a function named after the Win32 API it calls, so the body read as infinite

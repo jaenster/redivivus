@@ -362,7 +362,7 @@
         "CheckIfCanAttackTarget"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "uint32_t"
@@ -447,7 +447,7 @@
       "usedTypes": [
         "D2AiGeneralStrc",
         "D2AiThreatScanStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "int32_t",
@@ -747,8 +747,8 @@
       ],
       "usedTypes": [
         "D2MonsterAiParameterStruct",
-        "D2RoomStrc",
-        "D2RoomStrc *",
+        "ROOM",
+        "ROOM *",
         "D2UnitStrc",
         "SGAMEDATA",
         "fpMonsterAiForEach",
@@ -838,8 +838,8 @@
       ],
       "usedTypes": [
         "D2MonsterAiParameterStruct",
-        "D2RoomStrc",
-        "D2RoomStrc *",
+        "ROOM",
+        "ROOM *",
         "D2UnitStrc",
         "SGAMEDATA",
         "fpMonsterAiForEach",
@@ -1284,7 +1284,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eD2UnitType",
         "int32_t",
@@ -1438,7 +1438,7 @@
       ],
       "usedTypes": [
         "D2MonsterAiParameterStruct",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "D2UnitStrc *",
         "SGAMEDATA",
@@ -1508,7 +1508,7 @@
         "D2AiGeneralStrc",
         "D2AiThreatScanStrc",
         "D2MonStatsTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitNodeStrc",
         "D2UnitStrc",
         "MONSTERAI_FindBestTarget_Slotm",

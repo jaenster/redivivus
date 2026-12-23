@@ -22,7 +22,7 @@
       ],
       "usedTypes": [
         "D2LevelsTxt",
-        "D2RoomStrc",
+        "ROOM",
         "eD2LevelId",
         "int32_t"
       ],
@@ -544,8 +544,8 @@
         "D2DrlgTileDataStrc",
         "D2GameViewStrc",
         "D2LevelsTxt",
-        "D2RoomStrc",
-        "D2RoomStrc *",
+        "ROOM",
+        "ROOM *",
         "D2UnitStrc",
         "eD2LevelId",
         "eD2UnitType",

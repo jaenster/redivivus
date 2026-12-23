@@ -48,7 +48,7 @@
       ],
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
         "D2SkillArgStrc",
         "D2UnitStrc",
@@ -96,7 +96,7 @@
         "DenOfEvilSpecific"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "eD2LevelId"
       ],
       "dh": "3808f30c"
@@ -128,7 +128,7 @@
         "PrecacheMonsterAllModes"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "int32_t"
       ],
@@ -155,7 +155,7 @@
         "SetTargetY"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eD2UnitType"
       ],
@@ -182,7 +182,7 @@
         "PrecacheMonsterAllModes"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eD2LevelId",
         "int32_t"
@@ -213,7 +213,7 @@
         "SetTargetY"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "int32_t"
       ],
@@ -289,7 +289,7 @@
         "SetTargetX"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eD2Skills",
         "int32_t"
@@ -316,7 +316,7 @@
         "CastAttack"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "int32_t"
       ],
@@ -358,7 +358,7 @@
         "SetTargetX"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillArgStrc",
         "D2UnitStrc",
         "eD2UnitType",
@@ -449,7 +449,7 @@
         "SetTargetY"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillArgStrc",
         "D2UnitStrc",
         "eD2UnitType",
@@ -485,7 +485,7 @@
         "SetTargetX"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillArgStrc",
         "D2UnitStrc",
         "eD2UnitType",
@@ -717,7 +717,7 @@
         "CastAttack"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eD2UnitType",
         "int32_t"
@@ -789,7 +789,7 @@
         "GetDenOfEvilLightIntensity"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "eD2LevelId"
       ],
       "dh": "f5f20e07",
@@ -831,7 +831,7 @@
         "DenOfEvilSpecific"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "eD2LevelId",
         "int32_t"
       ],
@@ -877,7 +877,7 @@
         "CreateMissileAtSkillTarget"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eD2LevelId"
       ],
@@ -955,7 +955,7 @@
         "CheckWorldstoneShake"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eD2UnitType",
         "int32_t"
@@ -1022,7 +1022,7 @@
       ],
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
         "eCollisionFlags",
         "eD2CollisionUnitSize",
@@ -1065,7 +1065,7 @@
       ],
       "usedTypes": [
         "D2MonStats2Txt",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "POINT",
         "eCollisionFlags",
@@ -1108,7 +1108,7 @@
       "usedTypes": [
         "D2LevelsTxt",
         "D2MonStatsTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
         "eD2LevelId",
         "uint32_t"
@@ -1137,8 +1137,8 @@
         "DrlgRoomGetAdjacentRoomsList"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2RoomStrc *",
+        "ROOM",
+        "ROOM *",
         "D2UnitStrc",
         "D2UnitStrc *",
         "fnRoomUnitScanCallback",
@@ -1396,7 +1396,7 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2ServerMessageHandleStrc",
         "D2UnitStrc",
         "eCollisionFlags",
@@ -1898,7 +1898,7 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eCollisionFlags",
         "eD2UnitType",

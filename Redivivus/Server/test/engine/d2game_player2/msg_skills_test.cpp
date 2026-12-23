@@ -26,7 +26,7 @@ constexpr uint32_t kModeCast = 10;
 // Moves the player to the Blood Moor spawn point of units_world.h and back on destruction.
 struct InBloodMoor {
     TestPlayer & t;
-    D2RoomStrc * pHome = nullptr;
+    ROOM * pHome = nullptr;
     POINT tHome = {0, 0};
     bool bOk = false;
     explicit InBloodMoor(TestPlayer & tPlayer) : t(tPlayer) {

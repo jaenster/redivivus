@@ -192,7 +192,7 @@ TEST_CASE("harness: SpawnRoom falls back to the level's entry room when no room 
     int32_t nX = 0;
     int32_t nY = 0;
     bool bPopulated = true;
-    D2RoomStrc * pTown = EngineTest::SpawnRoom(pGame, kRogueEncampment, &nX, &nY, &bPopulated);
+    ROOM * pTown = EngineTest::SpawnRoom(pGame, kRogueEncampment, &nX, &nY, &bPopulated);
     REQUIRE(pTown != nullptr);
     CHECK_FALSE(bPopulated);
     CHECK((int32_t)D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pTown) == kRogueEncampment);
@@ -201,7 +201,7 @@ TEST_CASE("harness: SpawnRoom falls back to the level's entry room when no room 
     CHECK(pMonster != nullptr);
     EngineTest::FreeUnitsExcept(pGame, tBefore);
     // A level with a populated room takes PopulatedRoom's.
-    D2RoomStrc * pCave = EngineTest::SpawnRoom(pGame, kCaveLevel1, &nX, &nY, &bPopulated);
+    ROOM * pCave = EngineTest::SpawnRoom(pGame, kCaveLevel1, &nX, &nY, &bPopulated);
     REQUIRE(pCave != nullptr);
     CHECK(bPopulated);
     CHECK((int32_t)D2Common::DUNGEON::Dungeon::GetLevelIdFromPopulatedRoom(pCave) == kCaveLevel1);

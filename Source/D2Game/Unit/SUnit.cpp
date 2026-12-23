@@ -14,7 +14,7 @@
 #include "Source/D2Common/D2MissilesTxt.h"
 #include "Source/D2Common/D2MonStatsTxt.h"
 #include "Source/D2Common/D2RoomExStrc.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2SeedStrc.h"
 #include "Source/D2Common/D2SkillsTxt.h"
 #include "Source/D2Common/D2StatListExStrc.h"
@@ -443,7 +443,7 @@ static void sRemoveUnitFromHashTable(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 }
 
 static int32_t sIsRoomOccupied(D2UnitStrc * pUnit) {
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }
@@ -677,8 +677,8 @@ void __fastcall FreeCombatAndChangeAnimMode(::SGAMEDATA * pGame, D2UnitStrc * pU
 
 // Cross-links the world coordinates of two portal object units so each stores the other's position as its destination. Writes pUnit2's X/Y into pUnit->pUnitDataObject->nLinkedPortalX/Y and vice versa. Also records each portal's room tile-rect top-left corner into the counterpart's nX/nY fields for teleport destination look-up. Halts with an internal error if either unit pointer is null.
 void __fastcall LinkPortalCoords(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
-    D2RoomStrc* pRoom;
-    D2RoomStrc* pUnitRoom;
+    ROOM* pRoom;
+    ROOM* pUnitRoom;
     D2DrlgRoomCoordsStrc roomCoords;
     eD2UnitType eUnitType;
     eD2UnitType eUnitTypeTmp;
@@ -751,7 +751,7 @@ void __fastcall LinkPortalCoords(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
     }
 }
 
-void __fastcall SetStaticPathRoomCoords(D2UnitStrc * pUnit, D2RoomStrc * pRoom, int32_t nX, int32_t nY) {
+void __fastcall SetStaticPathRoomCoords(D2UnitStrc * pUnit, ROOM * pRoom, int32_t nX, int32_t nY) {
     D2DrlgRoomCoordsStrc roomCoords;
     pUnit->pUnitData.pUnitDataObject->nLinkedPortalX = nX;
     pUnit->pUnitData.pUnitDataObject->nLinkedPortalY = nY;
@@ -772,7 +772,7 @@ D2UnitStrc * __fastcall FindPortalOwnerUnit(::SGAMEDATA * pGame, D2UnitStrc * pU
     const int32_t nX = pUnit->pUnitData.pUnitDataObject->nX;
     const int32_t nY = pUnit->pUnitData.pUnitDataObject->nY;
     if (!D2Common::DUNGEON::Dungeon::FindRoomBySubtileCoordinates(pGame->pAct[nActNo], nX, nY)) {
-      D2RoomStrc* pFoundRoom = D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomFromActAndCoord(pGame->pAct[nActNo], nX, nY);
+      ROOM* pFoundRoom = D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomFromActAndCoord(pGame->pAct[nActNo], nX, nY);
       if (pFoundRoom) {
         GAME::Server::SetSomeRoomFlags(pGame, pFoundRoom);
       }
@@ -1366,7 +1366,7 @@ static void __stdcall sOnAlignmentChanged(int32_t bDecreaseSpawnCount, int32_t p
       return;
     }
 
-    D2RoomStrc* pUnitRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pUnitRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pUnitRoom) {
       return;
     }
@@ -1479,10 +1479,10 @@ BOOL __fastcall PlayerCancelMapReveal(::SGAMEDATA * pGame, D2UnitStrc * pUnit, e
     return 0;
 }
 
-D2RoomStrc * __fastcall GetTargetRoom(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+ROOM * __fastcall GetTargetRoom(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
-    D2RoomStrc* pNextRoom = D2Common::PATH::DynamicPath::GetNextRoom(pDynamicPath);
-    D2RoomStrc* pCurrentRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pNextRoom = D2Common::PATH::DynamicPath::GetNextRoom(pDynamicPath);
+    ROOM* pCurrentRoom = D2Common::Units::UnitGetRoom(pUnit);
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pCurrentRoom);
     if (eLevel != LEVEL_None) {
       eAct neAct;
@@ -1528,12 +1528,12 @@ static inline D2UnitDataMonsterStrc * GetMonsterDataInline(D2UnitStrc * pUnit) {
 
 // Server-side per-unit visibility reconciliation between two client sets (the unit's current room vs its target/destination room). Merge-walks both sorted client lists: clients only in the target room get SendInitUnitPacket (unit becomes visible to them); clients only in the current room get SendRemoveObject (unit removed); the unit's own owning client is skipped. No-ops unless Units::NeedsRoomUpdate(pUnit). On completion clears the dynamic-path 0x02 (needs-update) flag. Halts on null client-list pointers.
 // 1.14d mac: 00277ddb
-void __fastcall UpdateRoomClientVisibility(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2RoomStrc * pRoom) {
+void __fastcall UpdateRoomClientVisibility(::SGAMEDATA * pGame, D2UnitStrc * pUnit, ROOM * pRoom) {
     if (!D2Common::Units::NeedsRoomUpdate(pUnit)) {
       return;
     }
 
-    D2RoomStrc* pCurrentRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pCurrentRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       pRoom = GetTargetRoom(pGame, pUnit);
     }
@@ -1618,7 +1618,7 @@ void __fastcall UpdateRoomClientVisibility(::SGAMEDATA * pGame, D2UnitStrc * pUn
 }
 
 // Places an already-created unit into a room at world coordinates (nX, nY), dispatching on unit type: allocates a dynamic path for players/monsters/missiles, sets velocity and triggers AI think for monsters (or resets if room is unoccupied), initialises static paths and collision for objects/warps/items, inserts the unit into the game hash table, links it to the room update list, and sets anim mode 1 if nInitMode==0. Halts on NULL game or unit.
-void __fastcall PlaceUnitInRoom(D2UnitStrc * pUnit, int32_t nX, int32_t nY, ::SGAMEDATA * pGame, D2RoomStrc * pRoom, int32_t nInitMode) {
+void __fastcall PlaceUnitInRoom(D2UnitStrc * pUnit, int32_t nX, int32_t nY, ::SGAMEDATA * pGame, ROOM * pRoom, int32_t nInitMode) {
     int32_t bOccupied;
     D2ObjectsTxt* pObjectsTxt;
     uint32_t nErrorLine;
@@ -1693,7 +1693,7 @@ void __fastcall PlaceUnitInRoom(D2UnitStrc * pUnit, int32_t nX, int32_t nY, ::SG
     }
 
     InsertUnitIntoHashTable(pUnit, pGame);
-    D2RoomStrc* pUnitRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pUnitRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (pUnitRoom) {
       D2Common::Unit::RoomLinkUnitToUpdateList(pUnit);
     }
@@ -1706,7 +1706,7 @@ void __fastcall PlaceUnitInRoom(D2UnitStrc * pUnit, int32_t nX, int32_t nY, ::SG
 
 // Teleports any unit type (player/monster/object/missile/item/warp) to position (nX,nY) in pRoom, updating nAct, pDrlgAct, and rebuilding path/collision state appropriate to the unit type. Players and monsters get a new dynamic path; dead units are set to COLLIDE_CORPSE width 5; items in Run mode get a despawn timer; objects/warps get a static path with collision block. Finalises by linking the unit to the room update list and calling ChangeAnimMode(1).
 // 1.14d mac: 00279340
-void __fastcall RelocateUnitToRoom(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2RoomStrc * pRoom, int32_t nX, int32_t nY) {
+void __fastcall RelocateUnitToRoom(::SGAMEDATA * pGame, D2UnitStrc * pUnit, ROOM * pRoom, int32_t nX, int32_t nY) {
     if (!pGame) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x45c);
       exit(-1);
@@ -1895,7 +1895,7 @@ BOOL __fastcall SkillCanUnitTargetAlly(::SGAMEDATA * pGameStrc, D2UnitStrc * pUn
 // Server-side teleport/relocate of a unit to (nX,nY) in pRoom. Resolves a destination room (FindBetterNearbyRoom, or GetFreeCoordinatesWithNeighboorRooms when bFindFreeSpace==0), verifies the target tile is walkable via GetCollisionMaskAt, then re-links the unit to the room update list and sets UNITFLAGEX_TELEPORTED (nRelocMode==0) or flag 0x800. For players it also sends 0x07 MapReveal, records the reveal coords in player data (ring buffer of up to 0x14 entries), schedules a PlayerCancelMapReveal event (+0x32 frames) and updates pets. Returns 1 on success, 0 if no valid room/tile. Halts via ErrorManager on null pUnit/path.
 // @sourcefile .\UNIT\SUnit.cpp
 // 1.14d mac: 00278421
-BOOL __fastcall RelocateUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2RoomStrc * pRoom, uint32_t nX, uint32_t nY, int32_t bFindFreeSpace, int32_t nRelocMode) {
+BOOL __fastcall RelocateUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, ROOM * pRoom, uint32_t nX, uint32_t nY, int32_t bFindFreeSpace, int32_t nRelocMode) {
     BOOL nCollisionMask;
     D2ClientStrc* pPlayerClient;
     D2UnitDataPlayerStrc* pPlayerData;
@@ -1911,7 +1911,7 @@ BOOL __fastcall RelocateUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2RoomStrc
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc21);
       exit(-1);
     } else {
-      D2RoomStrc* pCurrentRoom;
+      ROOM* pCurrentRoom;
       pCurrentRoom = D2Common::Units::UnitGetRoom(pUnit);
       pDynamicPath = pUnit->pPath.pDynamicPath;
       if (!pDynamicPath) {
@@ -1990,9 +1990,9 @@ BOOL __fastcall RelocateUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2RoomStrc
 // 1.14d mac: 00278166 D2Game::UNIT::SUnit::TakeStairs
 void __fastcall TakeStairs(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pObject) {
     D2UnitStrc* pStaircaseUnit;
-    D2RoomStrc* pDestRoom;
+    ROOM* pDestRoom;
     uint8_t nLifePct;
-    D2RoomStrc* pFreeRoom;
+    ROOM* pFreeRoom;
     eD2LevelId eSourceLevelId;
     eD2LevelId eDestLevelId;
     uint32_t bRelocated;
@@ -2013,7 +2013,7 @@ void __fastcall TakeStairs(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc *
       exit(-1);
     }
 
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     pRoom = D2Common::Units::UnitGetRoom(pObject);
     if (!pObject) {
       nId = -1;
@@ -2053,7 +2053,7 @@ void __fastcall TakeStairs(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc *
       return;
     }
 
-    sD2SUnitStairs.pRoom = (D2RoomStrc*)UnitGetClient(pUnit, ".\\UNIT\\SUnit.cpp", 0x178);
+    sD2SUnitStairs.pRoom = (ROOM*)UnitGetClient(pUnit, ".\\UNIT\\SUnit.cpp", 0x178);
     nFinalX = sD2SUnitStairs.pRoomEx->ExitWalkX + bRelocated;
     bRelocOk = sD2SUnitStairs.pRoomEx->ExitWalkY + bQuestCondMet;
     PLAYER::PlayerModes::PlrModesMoveToLocation(sD2SUnitStairs.pGame, pUnit, nullptr, 2, nFinalX, bRelocOk, 0);
@@ -2065,7 +2065,7 @@ void __fastcall TakeStairs(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc *
 // Server-side unit factory. Position is WORLD SUBTILES; bPlaceInRoom=1 routes through PlaceUnitInRoom + AllocObjectData.
 // Dispatches on eUnitType through the jump table at 005554e8 (label UNIT_FillFunctions) - a switch, not an array of callbacks. Its six branch labels (FillPlayer/FillMonster/FillObject/FillMissile/FillItem/FillWarp) and the shared tail UNITS_RestoreUnitInRoom are case blocks of this function, not callable functions.
 // 1.14d mac: 002788b4
-D2UnitStrc * __fastcall CreateUnit(eD2UnitType eUnitType, int32_t nClassId, int32_t nPosX, int32_t nPosY, ::SGAMEDATA * pGame, D2RoomStrc * pRoom, int32_t bPlaceInRoom, int32_t nInitialMode, uint32_t pMonsterData) {
+D2UnitStrc * __fastcall CreateUnit(eD2UnitType eUnitType, int32_t nClassId, int32_t nPosX, int32_t nPosY, ::SGAMEDATA * pGame, ROOM * pRoom, int32_t bPlaceInRoom, int32_t nInitialMode, uint32_t pMonsterData) {
     eAct eUnitAct;
     eD2LevelId nLevelId;
     D2ObjectsTxt* pObjectsLine;
@@ -2374,7 +2374,7 @@ void __fastcall FreeWarpUnits(::SGAMEDATA * pGame) {
     pGame->pWarpTileList = 0;
 }
 
-D2UnitStrc * __fastcall SpawnUnitByType(::SGAMEDATA * pGame, D2RoomStrc * pRoom, eD2UnitType eUnitType, int nClassId, int32_t nX, int32_t nY, int32_t bInitItem, uint32_t dwUnitFlags) {
+D2UnitStrc * __fastcall SpawnUnitByType(::SGAMEDATA * pGame, ROOM * pRoom, eD2UnitType eUnitType, int nClassId, int32_t nX, int32_t nY, int32_t bInitItem, uint32_t dwUnitFlags) {
     D2UnitStrc* pUnit = nullptr;
     switch (eUnitType) {
       case UNIT_OBJECT:
@@ -2412,7 +2412,7 @@ D2UnitStrc * __fastcall SpawnUnitByType(::SGAMEDATA * pGame, D2RoomStrc * pRoom,
     return pUnit;
 }
 
-void __fastcall SpawnPresetUnit(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2PresetUnitStrc * pPresetUnit) {
+void __fastcall SpawnPresetUnit(::SGAMEDATA * pGame, ROOM * pRoom, D2PresetUnitStrc * pPresetUnit) {
     D2DrlgRoomCoordsStrc roomCoords;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &roomCoords);
     int32_t nX = pPresetUnit->nPosX + roomCoords.dwXStart; // steer-ok: the original evaluates nY, then nMode, then nX for the spawn call
@@ -2436,7 +2436,7 @@ void __fastcall SpawnPresetUnit(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2Prese
 
 // Iterates all preset units in a room and spawns them via SpawnPresetUnit, with special-case filtering for Uber areas. In LEVEL_UberTristram: skips object class IDs 0x10c, 0x1a, 0x10d (Uber boss triggers). In LEVEL_MatronsDen and LEVEL_FurnaceofPain: skips object 0x18d. In LEVEL_ForgottenSands: skips object 0x192 and uses the game seed to decide which of a random 3-slot uber-object set to spawn. Non-monster presets are processed first; monsters are spawned in a second pass (skipped for UberTristram).
 // 1.14d mac: 00279af9
-void __fastcall SpawnPresetUnitsForRoom(::SGAMEDATA * pGame, D2RoomStrc * pRoom) {
+void __fastcall SpawnPresetUnitsForRoom(::SGAMEDATA * pGame, ROOM * pRoom) {
     if (!pGame) {
       return;
     }

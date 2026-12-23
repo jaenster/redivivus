@@ -162,7 +162,7 @@
         "sSetActiveAct"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eD2LevelId"
       ],

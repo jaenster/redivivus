@@ -560,7 +560,7 @@ uint8_t __stdcall GetMaxLightRadiusFromEquipment(D2UnitStrc * pUnit) {
 
 // Resolves which monster class ID should actually spawn in a room for a given nMonsterId, accounting for level-specific monster tables and difficulty upgrades. Looks up the base class ID via D2MonStatsTxt.BaseId, scans the level's valid monster array (LevelsTxt.mon) for a match, and if not found walks the NextInClass chain up to nUpgradeCount steps as long as the upgraded monster's level does not exceed the level cap. Returns the best matching class ID, or the original nMonsterId if no suitable upgrade is found.
 // 1.14d mac: 0017d288
-int32_t __stdcall GetMonsterBaseId(D2RoomStrc * pRoom, int32_t nMonsterId) {
+int32_t __stdcall GetMonsterBaseId(ROOM * pRoom, int32_t nMonsterId) {
     D2LevelsTxt* pLevelsTxt = DATATBLS::LvlTbls::LevelsGetLine(DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom));
     uint8_t nValidMonCount = pLevelsTxt->nValidMonCount;
     if (!nValidMonCount) {

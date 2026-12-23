@@ -1122,8 +1122,8 @@ static void __stdcall QServerCleanupUnitChain(D2UnitStrc * * pUnitHead, ::SGAMED
     }
 }
 
-// NOTE: Callee-saved register params inferred (medium confidence): pRoomStrc (ESI): D2RoomStrc*, pGameStrc (EDI): SGAMEDATA*
-static void __stdcall PopulateRoom(::SGAMEDATA * pGameStrc, D2RoomStrc * pRoomStrc) {
+// NOTE: Callee-saved register params inferred (medium confidence): pRoomStrc (ESI): ROOM*, pGameStrc (EDI): SGAMEDATA*
+static void __stdcall PopulateRoom(::SGAMEDATA * pGameStrc, ROOM * pRoomStrc) {
     UNIT::SUnit::SpawnPresetUnitsForRoom(pGameStrc, pRoomStrc);
     UNIT::SUnitInactive::RoomInit(pGameStrc, pRoomStrc);
     Objects::PopulateRoomObjects(pGameStrc, pRoomStrc);
@@ -1131,7 +1131,7 @@ static void __stdcall PopulateRoom(::SGAMEDATA * pGameStrc, D2RoomStrc * pRoomSt
 }
 
 // 1.14d mac: 001adeb9
-void __fastcall SetSomeRoomFlags(::SGAMEDATA * pGame, D2RoomStrc * pRoom) {
+void __fastcall SetSomeRoomFlags(::SGAMEDATA * pGame, ROOM * pRoom) {
     Monsters::Spawn::TrySpawnWanderingMonster(pGame, pRoom);
     if (!(pRoom->eFlags & 1)) {
       UNIT::SUnit::SpawnPresetUnitsForRoom(pGame, pRoom);
@@ -1154,7 +1154,7 @@ void __fastcall SetSomeRoomFlags(::SGAMEDATA * pGame, D2RoomStrc * pRoom) {
 
 // Initializes newly activated rooms across all 5 acts. For each act with dirty rooms (bRoomDirty flag), iterates all active rooms and populates uninitialized rooms (eFlags & 1 == 0) with wandering monsters, preset units, inactive units, objects, and room monsters. Also reinitializes inactive units for already-initialized rooms if not yet processed. Clears bRoomDirty flag after processing each act. Critical for dynamic content spawning as players explore.
 static void sInitNewRooms(::SGAMEDATA * pGame) {
-    D2RoomStrc* pRoomLoop;
+    ROOM* pRoomLoop;
     int32_t nErrorLine;
     D2DrlgActStrc* pAct;
     if (!pGame) {
@@ -1198,10 +1198,10 @@ static void sInitNewRooms(::SGAMEDATA * pGame) {
 
 // Frees idle rooms across all 5 acts to conserve memory. For each act, iterates active rooms and checks idle tick count via DrlgRoomGetIdleTicks. Rooms idle for 10+ frames and passing TestRoomCanUntile (no players nearby) are candidates for cleanup. Moves all units in room to inactive lists via SERVER_GAME_UNIT_method, then removes room from act via RemoveRoomFromAct. Called every 12 frames from GAME_ServerGameLoop. Critical for dynamic memory management in large games.
 void __stdcall FreeIdleRooms(::SGAMEDATA * pGame) {
-    D2RoomStrc* pRoomNext;
+    ROOM* pRoomNext;
     int32_t nIdleTicks;
     BOOL bCanUntile;
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     D2UnitStrc* pUnit;
     D2UnitStrc* pUnitNext;
     D2DrlgActStrc** ppActLoop = pGame->pAct;
@@ -1809,18 +1809,18 @@ void __fastcall RemoveObject(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
       return;
     }
 
-    D2RoomStrc* pUnitRoom = D2Common::Units::UnitGetRoom(pUnit);
-    D2RoomStrc* pClientRoom = pClient->pRoom;
+    ROOM* pUnitRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pClientRoom = pClient->pRoom;
     if (!pClientRoom) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15be);
       exit(-1);
     }
 
-    D2RoomStrc** pAdjacentRooms;
+    ROOM** pAdjacentRooms;
     uint32_t nAdjacentCount;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pClientRoom, &pAdjacentRooms, (int*)&nAdjacentCount);
     for (uint32_t i = 0; i < nAdjacentCount; ++i) {
-      D2RoomStrc* pRoom = pAdjacentRooms[i];
+      ROOM* pRoom = pAdjacentRooms[i];
       if (!pRoom) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15c3);
         exit(-1);
@@ -3535,7 +3535,7 @@ static void * keep_0052c7c0 = (0 ? (ClearGameToken(*(uint32_t *)0), (void *)0) :
 static void * keep_0052e260 = (0 ? (SendPendingSaveFile(*(::SGAMEDATA * *)0, *(D2ClientStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0052d2e0 = (0 ? (FreeActDungeons(*(::SGAMEDATA * *)0), (void *)0) : (void *)0);
 static void * keep_0052d090 = (0 ? (QServerCleanupUnitChain(*(D2UnitStrc * * *)0, *(::SGAMEDATA * *)0), (void *)0) : (void *)0);
-static void * keep_0052d0c0 = (0 ? (PopulateRoom(*(::SGAMEDATA * *)0, *(D2RoomStrc * *)0), (void *)0) : (void *)0);
+static void * keep_0052d0c0 = (0 ? (PopulateRoom(*(::SGAMEDATA * *)0, *(ROOM * *)0), (void *)0) : (void *)0);
 static void * keep_0052f160 = (0 ? (GetUnitList(*(uint16_t *)0, *(D2Game_Line0x13af * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::GAME::Server

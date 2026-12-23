@@ -868,7 +868,7 @@
       ],
       "usedTypes": [
         "D2GameViewStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eD2LevelId",
         "int32_t",

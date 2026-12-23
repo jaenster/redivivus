@@ -32,7 +32,7 @@
 #include "Source/D2Common/D2MissilesTxt.h"
 #include "Source/D2Common/D2MonStatsTxt.h"
 #include "Source/D2Common/D2RoomExStrc.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2SkillsTxt.h"
 #include "Source/D2Common/D2StatListExStrc.h"
 #include "Source/D2Common/D2UnitStrc.h"
@@ -1946,12 +1946,12 @@ static inline void PrecachePlayerModeSprites(int32_t nAsyncBlockId, D2UnitStrc *
 // @sourcefile .\ENGINE\Gfx.cpp
 // 1.14d mac: 000678dd
 static void sUpdateNearbyUnitGfx(int32_t bShowLoadingUi) {
-    D2RoomStrc* pPlayerRoom = D2Common::Units::UnitGetRoom(UNIT::Player::GetPlayerUnitUI());
+    ROOM* pPlayerRoom = D2Common::Units::UnitGetRoom(UNIT::Player::GetPlayerUnitUI());
     if (!pPlayerRoom) {
       return;
     }
 
-    D2RoomStrc** ppAdjacentRooms;
+    ROOM** ppAdjacentRooms;
     int nRoomCount;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pPlayerRoom, &ppAdjacentRooms, &nRoomCount);
     int nLoadUiCounter = 0;
@@ -2278,7 +2278,7 @@ BOOL __fastcall IsUnitInsideBounds(D2UnitStrc * pUnit, int32_t nOriginX, int32_t
     BOOL nCofIdentity;
     D2UnitStrc* pOwnerUnit;
     D2InventoryStrc* pInventoryUsed;
-    D2CofHeaderDisk* pCofHeader;
+    TCOFHEADER* pCofHeader;
     int32_t nTransformGfx;
     if (!pUnit || !FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) || (nCofIdentity = D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) , !nCofIdentity) || (pOwnerUnit = UNIT::CUnit::MissileGetOwnerUnit(pUnit) , !pOwnerUnit)) {
       pInventoryUsed = pUnit->pInventory;
@@ -2298,7 +2298,7 @@ BOOL __fastcall IsUnitInsideBounds(D2UnitStrc * pUnit, int32_t nOriginX, int32_t
     D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &pSeqMode, ".\\ENGINE\\Gfx.cpp", 0xd90);
     pData = GetGfxInfoCofData(pUnit, pSeqMode);
     if (pData) {
-      pCofHeader = (D2CofHeaderDisk*)GfxUtil::GetCofHeader(pData);
+      pCofHeader = (TCOFHEADER*)GfxUtil::GetCofHeader(pData);
       if (!pCofHeader) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xda4);
         exit(-1);
@@ -2339,7 +2339,7 @@ BOOL __fastcall IsUnitOnScreen(D2UnitStrc * pUnit, int32_t nOriginX, int32_t nOr
       return 0;
     }
 
-    D2CofHeaderDisk* pCofHeader = (D2CofHeaderDisk*)GfxUtil::GetCofHeader(pCofData);
+    TCOFHEADER* pCofHeader = (TCOFHEADER*)GfxUtil::GetCofHeader(pCofData);
     if (!pCofHeader) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdd3);
       exit(-1);

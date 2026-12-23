@@ -411,7 +411,7 @@ void __fastcall PlayerCheckInAct3SetStep06(::SGAMEDATA * pGame, D2UnitStrc * pUn
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
@@ -802,7 +802,7 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
 // carries the quest item. Sets in-progress guard at +4 around the spawn; on success records spawned,
 // clears the "pending" flag (+3) and stores the spawned unit's GUID at +0x24. No quest-state writes.
 // 1.14d mac: 0022f98c
-static void sSpawnUniqueSerpent(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2QuestDataA3Q3Strc * pA3Q3Data) {
+static void sSpawnUniqueSerpent(::SGAMEDATA * pGame, ROOM * pRoom, D2QuestDataA3Q3Strc * pA3Q3Data) {
     pA3Q3Data->nBladeGivenFlag = '\x01';
     D2UnitStrc* pSerpentUnit = Monsters::SpawnUniquePack(pGame, pRoom, nullptr, 0x197, 1, 0, 0, 1);
     if (pSerpentUnit) {
@@ -871,9 +871,9 @@ uint8_t __fastcall QuestUpdate(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData
     pQuestSpecific->bSpawnTimerStarted = 0;
     if (CanSpawnSerpentInline(pQuestSpecific)) {
       if (pGame->pAct[2]) {
-        D2RoomStrc* pSpawnRoom = D2Common::DUNGEON::Dungeon::FindRoomBySubtileCoordinates(pGame->pAct[2], pQuestSpecific->nGidbinnX, pQuestSpecific->nGidbinnY);
+        ROOM* pSpawnRoom = D2Common::DUNGEON::Dungeon::FindRoomBySubtileCoordinates(pGame->pAct[2], pQuestSpecific->nGidbinnX, pQuestSpecific->nGidbinnY);
         if (pSpawnRoom) {
-          D2RoomStrc** ppAdjacentRooms;
+          ROOM** ppAdjacentRooms;
           uint32_t nAdjacentCount;
           D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pSpawnRoom, &ppAdjacentRooms, (int*)&nAdjacentCount);
           for (uint32_t nRoomIdx = 0; nRoomIdx < nAdjacentCount; ++nRoomIdx) {

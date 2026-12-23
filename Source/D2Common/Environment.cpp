@@ -299,7 +299,7 @@ static D2DrlgEnvironmentStrc * sDrlgEnvUpdateEnvironmentCycle(D2DrlgEnvironmentS
 
 // Advances the day/night environment cycle for an act's DRLG environment by one tick and updates lighting. Increments nTicks (with act-specific bias for acts 2/3 and eclipse handling), wraps at nTimeRate*360, and when the tick threshold for the next time-index entry (from aENVIRONMENTDATA1/2/3 tables, chosen by eclipse flag and act) is passed, advances nTimeIndex and stores the new nEnvironmentData. Then recomputes global light intensity and color; forces a fixed sky-blue tint for level 0x78. Returns nonzero (TRUE) if the environment-data value changed this tick, signaling callers to refresh.
 // 1.14d mac: 00166c28
-BOOL __stdcall DrlgEnvUpdatePeriodOfDay(D2DrlgActStrc * pDrlgAct, D2RoomStrc * pRoom) {
+BOOL __stdcall DrlgEnvUpdatePeriodOfDay(D2DrlgActStrc * pDrlgAct, ROOM * pRoom) {
     char eActNoByte;
     DWORD dwActNo;
     int nTicksWithBias;
@@ -409,7 +409,7 @@ int32_t __stdcall DrlgEnvGetUnusedMember(D2DrlgActStrc * pDrlgAct) {
     return pEnv->nUnused;
 }
 
-void __stdcall DrlgEnvNextEnvCycle(D2DrlgActStrc * pDrlgAct, D2RoomStrc * pRoom) {
+void __stdcall DrlgEnvNextEnvCycle(D2DrlgActStrc * pDrlgAct, ROOM * pRoom) {
     D2DrlgActEnvironmentData* pEnvData;
     D2DrlgEnvironmentStrc* pEnv = DUNGEON::Dungeon::DrlgEnvGetEnvironmentFromAct(pDrlgAct);
     pEnv->nTimeIndex++;
@@ -448,7 +448,7 @@ int32_t __stdcall DrlgEnvGetCycleIndexFromAct(D2DrlgActStrc * pDrlgAct) {
 
 // Sets the time-of-day state (nIndex 0–5, nAngle ticks) and eclipse flag in the act's D2DrlgEnvironmentStrc, then updates ambient light intensity and color. Selects ENVIRONMENTDATA1 or ENVIRONMENTDATA2 based on bEclipse. Applies Act 4-specific global light color override. Halts with an internal error if nIndex or nAngle are out of range.
 // 1.14d mac: 00166eae
-void __stdcall DrlgEnvInitEnvironment(D2DrlgActStrc * pDrlgAct, D2RoomStrc * pRoom, int32_t nIndex, int32_t nAngle, BOOL bEclipse) {
+void __stdcall DrlgEnvInitEnvironment(D2DrlgActStrc * pDrlgAct, ROOM * pRoom, int32_t nIndex, int32_t nAngle, BOOL bEclipse) {
     eAct eActNo;
     D2DrlgActEnvironmentData* pEnvData;
     uint32_t nActNo;
@@ -524,7 +524,7 @@ int32_t __stdcall DrlgEnvGetTimeRateFromAct(D2DrlgActStrc * pDrlgAct) {
     return pEnv->nTimeRate;
 }
 
-void __stdcall DrlgEnvSetNextTimeRate(D2DrlgActStrc * pDrlgAct, D2RoomStrc * pRoom) {
+void __stdcall DrlgEnvSetNextTimeRate(D2DrlgActStrc * pDrlgAct, ROOM * pRoom) {
     D2DrlgActEnvironmentData* pEnvData;
     D2DrlgEnvironmentStrc* pEnv = DUNGEON::Dungeon::DrlgEnvGetEnvironmentFromAct(pDrlgAct);
     pEnv->nTimeRateIndex++;

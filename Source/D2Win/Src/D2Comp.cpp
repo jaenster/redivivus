@@ -1805,8 +1805,8 @@ static void __stdcall sBuildCOFFilePath(int32_t nPlayerClassId, int32_t nAnimMod
     szMode[2] = (char)(uModeCode >> 16) == ' ' ? 0 : (char)(uModeCode >> 16);
     szMode[3] = 0;
     wsprintfA(pszDestPath, "%s\\%s\\COF\\%s%s%s.COF", (uint32_t)nPlayerClassId < 7 ? (char*)"DATA\\GLOBAL\\CHARS" : (char*)"DATA\\GLOBAL\\MONSTERS", szClass, szClass, szMode, szHitClass);
-    if (Fog::Source::SFile::SFileOpenFileThunk(pszDestPath, (D2MPQFileStrc**)&pArchiveHandle)) {
-      Fog::Source::SFile::ErrorManagerFCloseFile((D2MPQFileStrc*)pArchiveHandle);
+    if (Fog::Source::SFile::SFileOpenFileThunk(pszDestPath, (FILEREC**)&pArchiveHandle)) {
+      Fog::Source::SFile::ErrorManagerFCloseFile((FILEREC*)pArchiveHandle);
       return;
     }
 
@@ -3576,7 +3576,7 @@ void __stdcall LoadGuildEmblemIcon(D2CharSelCompStrc * pCompUnit, uint8_t byEmbl
 // 1.14d mac: 00042042
 static void sLoadItemPaletteFile(char * szPaletteFilename, int32_t nPaletteSlot) {
     char szFullPath[256];
-    D2MPQFileStrc* pFile;
+    FILEREC* pFile;
     strcpy(szFullPath, "Data\\Global\\Items\\Palette\\");
     strcat(szFullPath, szPaletteFilename);
     strcat(szFullPath, ".dat");

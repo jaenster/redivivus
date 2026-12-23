@@ -8,7 +8,7 @@
 #include "Source/D2Common/D2Common.h"
 #include "Source/D2Common/D2UnitStrc.h"
 #include "Source/D2Common/D2DynamicPathStrc.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/Items/Items.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.h"
 #include "Source/D2Common/Path/Path.h"
@@ -155,7 +155,7 @@ TEST_CASE("d2common: facing a target tile") {
 // CheckPathPointsInRoom: flag 1 is set when a path point leaves the path's room (or there is
 // no room), cleared otherwise.
 TEST_CASE("d2common: path points are checked against the room bounds") {
-    D2RoomStrc * pRoom = (D2RoomStrc *)calloc(1, sizeof(D2RoomStrc));
+    ROOM * pRoom = (ROOM *)calloc(1, sizeof(ROOM));
     pRoom->sCoords.dwXStart = 100;
     pRoom->sCoords.dwYStart = 200;
     pRoom->sCoords.dwXSize = 10;

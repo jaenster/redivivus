@@ -104,7 +104,7 @@ void __stdcall Free() {
 }
 
 void __stdcall LoadCustomSettingsPerAreaAct5() {
-    D2RoomStrc* pCurrentRoom = UNIT::CUnit::GetCurrentRoom();
+    ROOM* pCurrentRoom = UNIT::CUnit::GetCurrentRoom();
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pCurrentRoom);
     D2UnitStrc* pPlayer = UNIT::Player::UnitGetControlUnit();
     D2SeedStrc* pSeed = &pPlayer->sSeed;
@@ -222,7 +222,7 @@ static int __stdcall UpdateStateAct5(int bForceDisable) {
       return 0;
     }
 
-    D2RoomStrc* pCurrentRoom = UNIT::CUnit::GetCurrentRoom();
+    ROOM* pCurrentRoom = UNIT::CUnit::GetCurrentRoom();
     if (!pCurrentRoom) {
       return 0;
     }
@@ -847,7 +847,7 @@ static inline void WEATHER_GetLevelWeatherFlags(BOOL * pbCanRain, BOOL * pbCanMu
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     *pbCanRain = D2Common::DATATBLS::LvlTbls::LevelCanHaveRain(eLevel) != 0;
     *pbCanMud = D2Common::DATATBLS::LvlTbls::LevelCanHaveMud(eLevel) != 0;

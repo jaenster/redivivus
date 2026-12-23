@@ -18,7 +18,7 @@
 struct D2ClientStrc;
 struct D2PetListStrc;
 struct D2PetTypeTxt;
-struct D2RoomStrc;
+struct ROOM;
 struct D2UnitDataPlayerPetsStrc;
 struct D2UnitStrc;
 struct SGAMEDATA;

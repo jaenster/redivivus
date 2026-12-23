@@ -95,7 +95,7 @@ struct D2QuestGUIDStrc;
 union D2QuestSpecificDataUnion;
 struct D2RareAffixTxt;
 struct D2RoomCoordListStrc;
-struct D2RoomStrc;
+struct ROOM;
 struct D2SUnitMsg23Strc;
 struct D2SUnitMsg99Strc;
 struct D2SUnitMsg9AStrc;
@@ -653,7 +653,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ItemGenContextStrc {
     /* 0x18 */ int dwMode;
     /* 0x1C */ int nPosX;
     /* 0x20 */ int nPosY;
-    /* 0x24 */ struct D2RoomStrc * pDrlgRoom;
+    /* 0x24 */ struct ROOM * pDrlgRoom;
     /* 0x28 */ uint16_t usually_one;
     /* 0x2A */ short wItemFormat;
     /* 0x2C */ int bFromCustomData; // Nonzero => item built from custom/preset data (save load, transmute, named/ear item) rather than a fresh random drop; gates seed/flag/durability copy in CreateItemInstance (read as *(int*)&somethingCustom)
@@ -950,7 +950,7 @@ struct D2NpcTradeItemStrc {
 #ifndef D2_DEFINED_D2ObjectControlSub0x1110
 #define D2_DEFINED_D2ObjectControlSub0x1110
 D2_PACKED_BEGIN struct __attribute__((packed)) D2ObjectControlSub0x1110 {
-    /* 0x00 */ struct D2RoomStrc * pRoom;
+    /* 0x00 */ struct ROOM * pRoom;
     /* 0x04 */ POINT sCoords;
     /* 0x0C */ struct D2ObjectControlSub0x1110 * pPrev;
 }; D2_PACKED_END
@@ -960,7 +960,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ObjectControlSub0x1110 {
 struct D2ObjectInitFnArg {
     /* 0x00 */ struct SGAMEDATA * pGame;
     /* 0x04 */ struct D2UnitStrc * pObject;
-    /* 0x08 */ struct D2RoomStrc * pRoom;
+    /* 0x08 */ struct ROOM * pRoom;
     /* 0x0C */ struct D2SeedStrc * pSeed;
     /* 0x10 */ struct D2ObjectsTxt * pObjectTxt;
     /* 0x14 */ int32_t nX; // spawn/placement X coord (used by SpawnMonster/BlockCollisionPath in init fns)
@@ -1198,8 +1198,8 @@ struct D2PathPosStrc {
 struct D2PathTypeArg {
     /* 0x00 */ D2PathPointStrc tStartCoord; // Search start point (X, Y); CalcPath stores the unit's subtile X | Y << 16 here (0x00649a0a)
     /* 0x04 */ D2PathPointStrc tTargetCoord; // Search target point (X, Y); CalcPath copies nTargetX/nTargetY here as one dword (0x00649a68)
-    /* 0x08 */ struct D2RoomStrc * pRoom; // Source room
-    /* 0x0C */ struct D2RoomStrc * pRoomNext; // Destination room
+    /* 0x08 */ struct ROOM * pRoom; // Source room
+    /* 0x0C */ struct ROOM * pRoomNext; // Destination room
     /* 0x10 */ int field_0x10; // Unused 4-byte gap: never read or written by any path consumer (CalcPath builder, ResolveTargetPosition, FindAlternate, CanMonsterPathInArea, A* builders). Likely struct-alignment slack. Left unnamed - no evidence for a name.
     /* 0x14 */ uint8_t nIdaStarVariable; // IDA* depth
     /* 0x15 */ uint8_t _pad15; // Alignment padding after nIdaStarVariable (byte@20); aligns nDistMax@24 to 4-byte boundary. Never read/written by any path consumer.
@@ -1488,7 +1488,7 @@ struct D2QuestDataA2Q1Strc {
     /* 0x01 */ uint8_t field_0x1;
     /* 0x02 */ uint8_t field_0x2;
     /* 0x03 */ uint8_t field_0x3;
-    /* 0x04 */ struct D2RoomStrc * pRadamentRoom; // struct D2RoomStrc* where Radament was killed
+    /* 0x04 */ struct ROOM * pRadamentRoom; // struct ROOM* where Radament was killed
     /* 0x08 */ uint8_t bSpokeToAtma; // Set when player talked to Atma after killing Radament
     /* 0x09 */ uint8_t bRadamentCompleteNotified;
     /* 0x0A */ bool bEndCallbackScheduled; // Set when OnEndCallback timer is scheduled
@@ -1533,7 +1533,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2QuestDataA2Q3Strc {
     /* 0x07 */ uint8_t field_0x07;
     /* 0x08 */ int32_t nViperAmuletUpdateFlag; // Used with SetupUpdateFlag for viper amulet object
     /* 0x0C */ int32_t nViperAmuletUnitGUID; // GUID of the viper amulet chest object
-    /* 0x10 */ struct D2RoomStrc * pAltarRoom; // room stored by OBJOP_A2Q3_ActivateHoradricStaffAltar, later passed to DrlgRoomGetLevelIdFromRoom
+    /* 0x10 */ struct ROOM * pAltarRoom; // room stored by OBJOP_A2Q3_ActivateHoradricStaffAltar, later passed to DrlgRoomGetLevelIdFromRoom
     /* 0x14 */ D2QuestGUIDStrc sPlayerGUID; // Player GUID tracking for quest completion
     /* 0x98 */ int32_t nAltarLevelId;
     /* 0x9C */ int32_t nViperAmuletDropCount;
@@ -1550,7 +1550,7 @@ struct D2QuestDataA2Q4Strc {
     /* 0x05 */ uint8_t field_0x05;
     /* 0x06 */ uint8_t field_0x06;
     /* 0x07 */ uint8_t field_0x07;
-    /* 0x08 */ struct D2RoomStrc * pPortalSpawnRoom; // struct D2RoomStrc* for portal spawning location
+    /* 0x08 */ struct ROOM * pPortalSpawnRoom; // struct ROOM* for portal spawning location
     /* 0x0C */ uint8_t bJerhynAiActive; // Set when Jerhyn AI sub is active
     /* 0x0D */ uint8_t bShouldSpawnJerhyn; // Flag for Jerhyn spawning logic
     /* 0x0E */ uint8_t bDrognanSummonerHint; // Drognan Summoner-location hint flag: when set, Q12_Callback_00 gives Drognan one of 3 random Summoner-hint gossip lines (8..10) instead of line 7
@@ -1589,7 +1589,7 @@ struct D2QuestDataA2Q5Strc {
     /* 0x01 */ uint8_t bSummonerAiActivated;
     /* 0x02 */ uint8_t field_0x2;
     /* 0x03 */ uint8_t field_0x3;
-    /* 0x04 */ struct D2RoomStrc * pSummonerRoom; // struct D2RoomStrc*
+    /* 0x04 */ struct ROOM * pSummonerRoom; // struct ROOM*
     /* 0x08 */ uint8_t bEndCallbackScheduled;
     /* 0x09 */ uint8_t bCompletionSoundPlayed;
     /* 0x0A */ uint8_t field_0xA;
@@ -1641,7 +1641,7 @@ struct D2QuestDataA2Q6Strc {
     /* 0x46 */ uint8_t field_0x46;
     /* 0x47 */ uint8_t field_0x47;
     /* 0x48 */ int32_t anFalseTombPortalClassId[6];
-    /* 0x60 */ struct D2RoomStrc * pDurielKillRoom; // struct D2RoomStrc* - room where Duriel was killed
+    /* 0x60 */ struct ROOM * pDurielKillRoom; // struct ROOM* - room where Duriel was killed
     /* 0x64 */ int field_0x64;
 };
 #endif // D2_DEFINED_D2QuestDataA2Q6Strc
@@ -1892,7 +1892,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2QuestDataA4Q2Strc {
     /* 0x24 */ POINT sInfectorCoords; // Infector seal boss spawn coords
     /* 0x2C */ POINT sSeisCoords; // Grand Vizier/Seis seal boss spawn coords
     /* 0x34 */ POINT sVisierCoords; // Lord de Seis/Visier seal boss spawn coords
-    /* 0x3C */ uint8_t * pDiabloRoom; // struct D2RoomStrc* room where Diablo died
+    /* 0x3C */ uint8_t * pDiabloRoom; // struct ROOM* room where Diablo died
     /* 0x40 */ int nLastPortalObjectMode; // unused
     /* 0x44 */ uint8_t bExpansionPortalCheck; // Expansion portal state check
     /* 0x45 */ uint8_t bPortalSpawned; // Act 5 portal spawned
@@ -1926,7 +1926,7 @@ struct D2QuestDataA4Q3Strc {
 #define D2_DEFINED_D2QuestDataA5Q1Strc
 struct D2QuestDataA5Q1Strc {
     /* 0x00 */ struct D2MapAIStrc * pPresetDrlgFile; // Copied preset-object DRLG file (DRLGPRESET_CopyPresetObjects); see OnPresetObjectLoad map AI moved via TransferMapAI
-    /* 0x04 */ struct D2RoomStrc * pShenkRoom; // struct D2RoomStrc* room where Shenk died (read in CheckNearShenk, written via Callback_08)
+    /* 0x04 */ struct ROOM * pShenkRoom; // struct ROOM* room where Shenk died (read in CheckNearShenk, written via Callback_08)
     /* 0x08 */ uint8_t bLarzukTalked; // Talked to Larzuk NPC 0x1FF msg 0x4E6D
     /* 0x09 */ uint8_t field_0x09; // padding
     /* 0x0A */ uint8_t field_0x0A; // padding
@@ -2589,7 +2589,7 @@ struct D2UnitQuestDataListStrc {
 #define D2_DEFINED_D2UnknownCreateMonsterStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2UnknownCreateMonsterStrc {
     /* 0x00 */ struct SGAMEDATA * pGame;
-    /* 0x04 */ struct D2RoomStrc * pRoom;
+    /* 0x04 */ struct ROOM * pRoom;
     /* 0x08 */ struct D2RoomCoordListStrc * pCoordList;
     /* 0x0C */ int32_t nClassId;
     /* 0x10 */ eD2MonsterAnimMode eMode;

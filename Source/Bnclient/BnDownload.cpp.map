@@ -68,8 +68,8 @@
         "SFileCloseFile"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2MPQFileStrc"
+        "ARCHIVEREC",
+        "FILEREC"
       ],
       "dh": "91ea0efd",
       "paramStorage": [
@@ -207,7 +207,7 @@
         "SFileCloseArchive"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
+        "ARCHIVEREC",
         "int32_t",
         "pfnCheckRevision",
         "uint32_t",
@@ -252,8 +252,8 @@
         "SFileCloseFile"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2MPQFileStrc"
+        "ARCHIVEREC",
+        "FILEREC"
       ],
       "dh": "94ca02d4",
       "paramStorage": [
@@ -562,8 +562,8 @@
         "sLaunchVerifiedExecutables"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2MPQFileStrc",
+        "ARCHIVEREC",
+        "FILEREC",
         "int32_t",
         "uint32_t"
       ],
@@ -743,8 +743,8 @@
         "SFileCloseArchive"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2MPQFileStrc",
+        "ARCHIVEREC",
+        "FILEREC",
         "FARPROC",
         "SID_C2S_ExtraWork",
         "int32_t",

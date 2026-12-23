@@ -45,7 +45,7 @@ void PutBack(Arena & tArena, const POINT & tAt) {
         return;
     }
     World * pWorld = GetWorld();
-    D2RoomStrc * pRoom = D2Common::Collision::DungeonFindRoomGame(pWorld->pRoom, tAt.x, tAt.y);
+    ROOM * pRoom = D2Common::Collision::DungeonFindRoomGame(pWorld->pRoom, tAt.x, tAt.y);
     REQUIRE(D2Game::UNIT::SUnit::RelocateUnit(pWorld->pGame, tArena.Player(), pRoom, tAt.x, tAt.y, 0, 0) != 0);
     tArena.UpdateClient();
     const POINT tBack = Coords(tArena.Player());

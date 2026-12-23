@@ -14,7 +14,7 @@
 #include "Source/D2Common/D2MissilesTxt.h"
 #include "Source/D2Common/D2MonStatsTxt.h"
 #include "Source/D2Common/D2RoomExStrc.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2SeedStrc.h"
 #include "Source/D2Common/D2SkillStrc.h"
 #include "Source/D2Common/D2SkillsTxt.h"
@@ -2639,9 +2639,9 @@ int __fastcall UseMenu(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2QuestState pQ
           D2Common::Units::ChangeAnimMode(pImbued, 3);
           POINT ptPlayer;
           D2Common::Units::GetCoords(pUnit, &ptPlayer);
-          D2RoomStrc* pPlayerRoom = D2Common::Units::UnitGetRoom(pUnit);
+          ROOM* pPlayerRoom = D2Common::Units::UnitGetRoom(pUnit);
           POINT ptDrop;
-          D2RoomStrc* pDropRoom = ITEMS::Items::Drop::FindBestSpotToSpawnItem(pPlayerRoom, &ptPlayer, &ptDrop, 1, 1);
+          ROOM* pDropRoom = ITEMS::Items::Drop::FindBestSpotToSpawnItem(pPlayerRoom, &ptPlayer, &ptDrop, 1, 1);
           ITEMS::Items::Drop::DropItem(pGame, nullptr, pImbued, pDropRoom, ptDrop.x, ptDrop.y);
         }
 
@@ -2741,9 +2741,9 @@ int __fastcall UseMenu(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2QuestState pQ
           D2Common::Units::ChangeAnimMode(pSocketed, 3);
           POINT ptPlayer;
           D2Common::Units::GetCoords(pUnit, &ptPlayer);
-          D2RoomStrc* pPlayerRoom = D2Common::Units::UnitGetRoom(pUnit);
+          ROOM* pPlayerRoom = D2Common::Units::UnitGetRoom(pUnit);
           POINT ptDrop;
-          D2RoomStrc* pDropRoom = ITEMS::Items::Drop::FindBestSpotToSpawnItem(pPlayerRoom, &ptPlayer, &ptDrop, 1, 1);
+          ROOM* pDropRoom = ITEMS::Items::Drop::FindBestSpotToSpawnItem(pPlayerRoom, &ptPlayer, &ptDrop, 1, 1);
           ITEMS::Items::Drop::DropItem(pGame, nullptr, pSocketed, pDropRoom, ptDrop.x, ptDrop.y);
         }
 
@@ -2804,9 +2804,9 @@ int __fastcall UseMenu(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2QuestState pQ
           D2Common::Units::ChangeAnimMode(pNamed, 3);
           POINT ptPlayer;
           D2Common::Units::GetCoords(pUnit, &ptPlayer);
-          D2RoomStrc* pPlayerRoom = D2Common::Units::UnitGetRoom(pUnit);
+          ROOM* pPlayerRoom = D2Common::Units::UnitGetRoom(pUnit);
           POINT ptDrop;
-          D2RoomStrc* pDropRoom = ITEMS::Items::Drop::FindBestSpotToSpawnItem(pPlayerRoom, &ptPlayer, &ptDrop, 1, 1);
+          ROOM* pDropRoom = ITEMS::Items::Drop::FindBestSpotToSpawnItem(pPlayerRoom, &ptPlayer, &ptDrop, 1, 1);
           ITEMS::Items::Drop::DropItem(pGame, nullptr, pNamed, pDropRoom, ptDrop.x, ptDrop.y);
         }
 

@@ -546,7 +546,7 @@
       "usedTypes": [
         "D2LevelsTxt",
         "D2MonStatsTxt",
-        "D2RoomStrc",
+        "ROOM",
         "eD2LevelId",
         "int32_t",
         "uint32_t",
@@ -721,7 +721,7 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
         "D2UnitStrc",
         "eD2MonsterAnimMode",

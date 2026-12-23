@@ -193,7 +193,7 @@ uint32_t __stdcall StepFieldTowardsPoint(POINT * pPoint, int * pX, int * pY) {
 // Traces a path from (nX,nY) toward pPoint, checking collision flags
 // at each step. Returns 1 if any step hits a collision, 0 if the
 // path is clear. Called by GetFreeCoordinates (3 times).
-BOOL __stdcall TracePathCheckCollision(POINT * pPoint, D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t eCollisionFlag) {
+BOOL __stdcall TracePathCheckCollision(POINT * pPoint, ROOM * pRoom, int32_t nX, int32_t nY, int32_t eCollisionFlag) {
     if (!pRoom) {
       return 0;
     }

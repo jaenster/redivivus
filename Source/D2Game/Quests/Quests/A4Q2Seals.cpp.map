@@ -24,7 +24,7 @@
       ],
       "usedTypes": [
         "D2ObjectOperateFnArg",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "POINT",
         "int32_t"

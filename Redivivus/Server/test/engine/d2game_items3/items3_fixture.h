@@ -28,7 +28,7 @@ constexpr int32_t kBadData = 2;
 constexpr int32_t kBadParams = 3;
 
 inline int32_t LevelOf(D2UnitStrc * pUnit) {
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(pUnit);
     return pRoom ? (int32_t)D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom) : -1;
 }
 

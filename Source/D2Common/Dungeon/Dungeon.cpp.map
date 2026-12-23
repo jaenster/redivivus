@@ -18,7 +18,7 @@
       ],
       "usedTypes": [
         "D2RoomExStrc",
-        "D2RoomStrc"
+        "ROOM"
       ],
       "dh": "d22a99bc",
       "paramStorage": [
@@ -140,7 +140,7 @@
         "SetAllWarpTilesSelectValue"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "int32_t"
       ],
       "dh": "3623e9f3",
@@ -174,7 +174,7 @@
       ],
       "usedTypes": [
         "D2LvlWarpTxt *",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eD2LevelId",
         "int32_t"
@@ -214,7 +214,7 @@
       ],
       "usedTypes": [
         "D2LvlWarpTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "int32_t"
       ],
@@ -245,7 +245,7 @@
       ],
       "usedTypes": [
         "D2DrlgTileDataStrc",
-        "D2RoomStrc"
+        "ROOM"
       ],
       "dh": "e1ce7b79",
       "paramStorage": [
@@ -277,7 +277,7 @@
       ],
       "usedTypes": [
         "D2DrlgTileDataStrc",
-        "D2RoomStrc",
+        "ROOM",
         "int32_t"
       ],
       "dh": "b1572c5b",
@@ -310,7 +310,7 @@
       ],
       "usedTypes": [
         "D2DrlgTileDataStrc",
-        "D2RoomStrc",
+        "ROOM",
         "int32_t"
       ],
       "dh": "cb91e8ef",
@@ -368,7 +368,7 @@
       ],
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
-        "D2RoomStrc",
+        "ROOM",
         "int32_t"
       ],
       "dh": "1dee55ac",
@@ -400,8 +400,8 @@
         "exit"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2RoomStrc * *",
+        "ROOM",
+        "ROOM * *",
         "int32_t"
       ],
       "dh": "243465da",
@@ -437,7 +437,7 @@
       ],
       "usedTypes": [
         "D2PoolManagerStrc",
-        "D2RoomStrc"
+        "ROOM"
       ],
       "dh": "0f2b7ec5",
       "paramStorage": [
@@ -468,8 +468,8 @@
       ],
       "usedTypes": [
         "D2PoolManagerStrc",
-        "D2RoomStrc",
-        "D2RoomStrc *",
+        "ROOM",
+        "ROOM *",
         "int32_t",
         "uint32_t"
       ],
@@ -512,7 +512,7 @@
         "D2DrlgRoomCoordsStrc",
         "D2DrlgRoomTilesStrc",
         "D2RoomExStrc",
-        "D2RoomStrc",
+        "ROOM",
         "int32_t"
       ],
       "dh": "314e52c9",
@@ -560,7 +560,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "int32_t",
         "uint32_t"
       ],
@@ -593,7 +593,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "int32_t"
       ],
       "dh": "4dea5c16",
@@ -629,7 +629,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "int32_t"
       ],
       "dh": "5ad6dd7c",
@@ -659,7 +659,7 @@
       ],
       "usedTypes": [
         "D2DrlgActStrc",
-        "D2RoomStrc",
+        "ROOM",
         "int32_t"
       ],
       "dh": "a58fb6d5",
@@ -696,7 +696,7 @@
         "AreTileCoordinatesInsideRoom"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "int32_t",
         "uint32_t"
       ],
@@ -733,7 +733,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "ROOMCALLBACKFN",
         "int32_t",
         "uint32_t"
@@ -772,7 +772,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "int32_t"
       ],
       "dh": "c0646d56",
@@ -804,7 +804,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "RECT",
         "int32_t"
       ],
@@ -835,7 +835,7 @@
         "GetRGBIntensityFromRoomEx"
       ],
       "usedTypes": [
-        "D2RoomStrc"
+        "ROOM"
       ],
       "dh": "bbb85def",
       "paramStorage": [
@@ -876,7 +876,7 @@
       ],
       "usedTypes": [
         "D2DrlgActStrc",
-        "D2RoomStrc",
+        "ROOM",
         "int32_t"
       ],
       "dh": "b7205adb",
@@ -950,7 +950,7 @@
       ],
       "usedTypes": [
         "D2DrlgActStrc",
-        "D2RoomStrc",
+        "ROOM",
         "eD2LevelId",
         "int32_t"
       ],
@@ -996,7 +996,7 @@
         "SortUnitListByTargetY"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "int32_t"
       ],
@@ -1022,7 +1022,7 @@
         "DrlgRoomIncreaseAlliedCount"
       ],
       "usedTypes": [
-        "D2RoomStrc"
+        "ROOM"
       ],
       "dh": "3beff321",
       "paramStorage": [
@@ -1046,7 +1046,7 @@
         "GetAlliedCountFromRoom"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "int32_t"
       ],
       "dh": "97708e0b",
@@ -1074,7 +1074,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "int32_t"
       ],
       "dh": "208c4265",
@@ -1102,7 +1102,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc *",
         "int32_t"
       ],
@@ -1131,7 +1131,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc *",
         "int32_t"
       ],
@@ -1166,7 +1166,7 @@
       ],
       "usedTypes": [
         "D2PresetUnitStrc",
-        "D2RoomStrc",
+        "ROOM",
         "int32_t"
       ],
       "dh": "48666774",
@@ -1195,7 +1195,7 @@
       ],
       "usedTypes": [
         "D2RoomCollisionGridStrc",
-        "D2RoomStrc",
+        "ROOM",
         "int32_t"
       ],
       "dh": "549f0610",
@@ -1224,7 +1224,7 @@
       ],
       "usedTypes": [
         "D2RoomCollisionGridStrc",
-        "D2RoomStrc",
+        "ROOM",
         "int32_t"
       ],
       "dh": "c136d977",
@@ -1259,7 +1259,7 @@
       "usedTypes": [
         "D2DrlgActStrc",
         "D2RoomExStrc",
-        "D2RoomStrc",
+        "ROOM",
         "eD2LevelId",
         "int32_t"
       ],
@@ -1307,7 +1307,7 @@
       "usedTypes": [
         "D2DrlgActStrc",
         "D2RoomExStrc",
-        "D2RoomStrc",
+        "ROOM",
         "eD2LevelId",
         "int32_t"
       ],
@@ -1351,7 +1351,7 @@
       ],
       "usedTypes": [
         "D2RoomExStrc",
-        "D2RoomStrc"
+        "ROOM"
       ],
       "dh": "239d8172",
       "paramStorage": [
@@ -1384,7 +1384,7 @@
       ],
       "usedTypes": [
         "D2DrlgActStrc",
-        "D2RoomStrc",
+        "ROOM",
         "int32_t"
       ],
       "dh": "a1923fde",
@@ -1421,7 +1421,7 @@
       ],
       "usedTypes": [
         "D2DrlgActStrc",
-        "D2RoomStrc",
+        "ROOM",
         "int32_t"
       ],
       "dh": "9b891b12",
@@ -1447,7 +1447,7 @@
         "GetLevelId"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "eD2LevelId"
       ],
       "dh": "55dac136",
@@ -1473,7 +1473,7 @@
         "GetWarpDestinationLevel"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "eD2LevelId"
       ],
       "dh": "d2247c12",
@@ -1503,7 +1503,7 @@
         "GetLevelIdFromPopulatedRoomEx"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "eD2LevelId"
       ],
       "dh": "79c4c531",
@@ -1531,7 +1531,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "int32_t"
       ],
       "dh": "92011100",
@@ -1557,7 +1557,7 @@
         "GetPickedLevelPrestFilePathFromRoomEx"
       ],
       "usedTypes": [
-        "D2RoomStrc"
+        "ROOM"
       ],
       "dh": "7613bff9",
       "paramStorage": [
@@ -1583,7 +1583,7 @@
       ],
       "usedTypes": [
         "D2DrlgDeleteStrc",
-        "D2RoomStrc",
+        "ROOM",
         "eD2UnitType",
         "int32_t"
       ],
@@ -1623,7 +1623,7 @@
       "usedTypes": [
         "D2DrlgDeleteStrc",
         "D2PoolManagerStrc",
-        "D2RoomStrc",
+        "ROOM",
         "int32_t"
       ],
       "dh": "cdfac809",
@@ -1652,7 +1652,7 @@
       ],
       "usedTypes": [
         "D2DrlgDeleteStrc",
-        "D2RoomStrc",
+        "ROOM",
         "int32_t"
       ],
       "dh": "d308005b",
@@ -1682,7 +1682,7 @@
       ],
       "usedTypes": [
         "D2DrlgActStrc",
-        "D2RoomStrc",
+        "ROOM",
         "int32_t"
       ],
       "dh": "85426dd9",
@@ -1712,7 +1712,7 @@
       ],
       "usedTypes": [
         "D2DrlgActStrc",
-        "D2RoomStrc",
+        "ROOM",
         "int32_t"
       ],
       "dh": "3c0a1957",
@@ -1746,7 +1746,7 @@
       ],
       "usedTypes": [
         "D2DrlgActStrc",
-        "D2RoomStrc",
+        "ROOM",
         "int32_t"
       ],
       "dh": "2ded7a91",
@@ -1776,7 +1776,7 @@
         "Get0x44FromRoomEx"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "uint32_t",
         "uint8_t"
       ],
@@ -1806,8 +1806,8 @@
         "GetRoomsNearCount"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2RoomStrc *",
+        "ROOM",
+        "ROOM *",
         "int32_t",
         "uint32_t"
       ],
@@ -1836,7 +1836,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "int32_t"
       ],
       "dh": "bacd3711",
@@ -1864,7 +1864,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "int32_t"
       ],
       "dh": "5a9f215e",
@@ -1897,7 +1897,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc *",
-        "D2RoomStrc",
+        "ROOM",
         "int32_t",
         "uint32_t"
       ],
@@ -1929,7 +1929,7 @@
       "usedTypes": [
         "D2ClientStrc",
         "D2ClientStrc *",
-        "D2RoomStrc",
+        "ROOM",
         "int32_t",
         "uint32_t"
       ],
@@ -1963,7 +1963,7 @@
       "usedTypes": [
         "D2ClientStrc",
         "D2ClientStrc *",
-        "D2RoomStrc",
+        "ROOM",
         "int32_t",
         "uint32_t"
       ],
@@ -2001,7 +2001,7 @@
       "usedTypes": [
         "D2ClientStrc",
         "D2ClientStrc *",
-        "D2RoomStrc",
+        "ROOM",
         "uint32_t"
       ],
       "dh": "448d2ac1",
@@ -2057,7 +2057,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "int32_t"
       ],
       "dh": "1cac48c2",
@@ -2083,7 +2083,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc *",
-        "D2RoomStrc"
+        "ROOM"
       ],
       "dh": "022c252d",
       "paramStorage": [
@@ -2116,7 +2116,7 @@
       ],
       "usedTypes": [
         "D2PoolManagerStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc"
       ],
       "dh": "b5c0271e",
@@ -2148,7 +2148,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2RoomStrc"
+        "ROOM"
       ],
       "dh": "d2e13ea5",
       "paramStorage": [
@@ -2178,8 +2178,8 @@
       ],
       "usedTypes": [
         "D2DrlgActStrc",
-        "D2RoomStrc",
-        "D2RoomStrc *",
+        "ROOM",
+        "ROOM *",
         "int32_t",
         "uint32_t"
       ],
@@ -2211,7 +2211,7 @@
       ],
       "usedTypes": [
         "D2RoomExStrc",
-        "D2RoomStrc"
+        "ROOM"
       ],
       "dh": "dbe307a8",
       "paramStorage": [
@@ -2265,7 +2265,7 @@
         "DrlgRoomCheckLOSDraw"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "uint32_t"
       ],
       "dh": "bbdea2a0",
@@ -2374,7 +2374,7 @@
       ],
       "usedTypes": [
         "D2RoomExStrc",
-        "D2RoomStrc"
+        "ROOM"
       ],
       "dh": "0144643d",
       "paramStorage": [
@@ -2425,7 +2425,7 @@
         "LevelCheckIfLevelIsTown"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "eD2LevelId"
       ],
       "dh": "10cc6261",
@@ -2452,7 +2452,7 @@
         "GetLevelId"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "eD2LevelId",
         "int32_t"
       ],
@@ -2478,7 +2478,7 @@
         "DrlgRoomIsUpdateLocked"
       ],
       "usedTypes": [
-        "D2RoomStrc"
+        "ROOM"
       ],
       "dh": "40c92b94",
       "paramStorage": [
@@ -2535,7 +2535,7 @@
         "IsPresetWithOutdoorBorder"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "int32_t",
         "uint32_t"
       ],
@@ -2597,7 +2597,7 @@
       ],
       "usedTypes": [
         "D2DrlgLevelWarpCoordinatesStrc",
-        "D2RoomStrc",
+        "ROOM",
         "int32_t"
       ],
       "dh": "a8cab3b8",
@@ -2626,7 +2626,7 @@
         "UpdateWarpRoomExSelect"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "eD2LevelId",
         "int32_t"
       ],
@@ -2660,7 +2660,7 @@
         "UpdateWarpRoomExDeselect"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "eD2LevelId",
         "int32_t"
       ],
@@ -2693,7 +2693,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "int32_t"
       ],
       "dh": "aa478266",
@@ -2731,7 +2731,7 @@
       ],
       "usedTypes": [
         "D2CoordStrc *",
-        "D2RoomStrc"
+        "ROOM"
       ],
       "dh": "e802715a",
       "paramStorage": [
@@ -2765,7 +2765,7 @@
       ],
       "usedTypes": [
         "D2RoomCoordListStrc",
-        "D2RoomStrc",
+        "ROOM",
         "int32_t"
       ],
       "dh": "001c6ebf",
@@ -2799,7 +2799,7 @@
       ],
       "usedTypes": [
         "D2RoomCoordListStrc",
-        "D2RoomStrc"
+        "ROOM"
       ],
       "dh": "8abeb2fa",
       "paramStorage": [
@@ -2949,7 +2949,7 @@
         "ToggleHasPortalFlag"
       ],
       "usedTypes": [
-        "D2RoomStrc"
+        "ROOM"
       ],
       "dh": "bdb6c8f1",
       "paramStorage": [
@@ -2977,7 +2977,7 @@
         "AnimateTiles"
       ],
       "usedTypes": [
-        "D2RoomStrc"
+        "ROOM"
       ],
       "dh": "cf83bfdc",
       "paramStorage": [
@@ -3004,7 +3004,7 @@
       "usedTypes": [
         "D2DrlgActStrc",
         "D2RoomExStrc",
-        "D2RoomStrc"
+        "ROOM"
       ],
       "dh": "720a7ab2",
       "paramStorage": [
@@ -3069,7 +3069,7 @@
         "SaveKilledUnitGUID"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "int32_t"
       ],
       "dh": "bc531e25",
@@ -3106,7 +3106,7 @@
       ],
       "usedTypes": [
         "D2DrlgActStrc",
-        "D2RoomStrc",
+        "ROOM",
         "int32_t"
       ],
       "dh": "449b6cce",
@@ -3139,7 +3139,7 @@
       ],
       "usedTypes": [
         "D2DrlgActStrc",
-        "D2RoomStrc",
+        "ROOM",
         "POINT",
         "eD2LevelId",
         "int32_t",
@@ -3189,7 +3189,7 @@
         "GetGridIndex"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "int32_t"
       ],
       "dh": "af3594d2",

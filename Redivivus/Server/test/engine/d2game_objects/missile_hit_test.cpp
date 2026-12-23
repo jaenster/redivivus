@@ -143,7 +143,7 @@ TEST_CASE("d2game objects: every missile a player owns, forced onto a monster, r
     D2GamePlayersTest::TestPlayer tPlayer(1, "MisOwner");
     REQUIRE(tPlayer.Ok());
     D2UnitStrc * pPlayer = tPlayer.pUnit;
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(pPlayer);
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(pPlayer);
     REQUIRE(pRoom != nullptr);
     const int nX = D2Common::Units::GetXPosFromDynamicPathUnit(pPlayer);
     const int nY = D2Common::Units::GetYPosFromDynamicPathUnit(pPlayer);

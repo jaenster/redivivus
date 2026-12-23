@@ -16,7 +16,7 @@
 
 // Forward declarations
 struct D2ObjectsTxt;
-struct D2RoomStrc;
+struct ROOM;
 struct D2SeedStrc;
 struct D2UnitStrc;
 struct SGAMEDATA;
@@ -27,7 +27,7 @@ struct SGAMEDATA;
 struct D2ObjectInitFnArg {
     /* 0x00 */ struct SGAMEDATA * pGame;
     /* 0x04 */ struct D2UnitStrc * pObject;
-    /* 0x08 */ struct D2RoomStrc * pRoom;
+    /* 0x08 */ struct ROOM * pRoom;
     /* 0x0C */ struct D2SeedStrc * pSeed;
     /* 0x10 */ struct D2ObjectsTxt * pObjectTxt;
     /* 0x14 */ int32_t nX; // spawn/placement X coord (used by SpawnMonster/BlockCollisionPath in init fns)

@@ -239,7 +239,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
       }
 
       if (!pA2Q4Data->bPortalSpawned && D2Common::Units::UnitGetRoom(pQuestArg->pPlayer) == pA2Q4Data->pPortalSpawnRoom) {
-        D2RoomStrc* pPortalRoom = nullptr;
+        ROOM* pPortalRoom = nullptr;
         POINT ptPlayerPos;
         D2Common::Units::GetCoords(pQuestArg->pPlayer, &ptPlayerPos);
         FindSpawnableLocation(pA2Q4Data->pPortalSpawnRoom, &ptPlayerPos, 2, 0xbe11, &pPortalRoom, 8, 100);
@@ -377,7 +377,7 @@ void __fastcall SetArcaneCompleteOnPartyMember(::SGAMEDATA * pGame, D2UnitStrc *
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
@@ -407,7 +407,7 @@ namespace D2Game::Quests::QUESTS::A2Q4 {
 // A2Q4 - CheckArcaneAndReward. Per-player iterator callback: the actual quest-COMPLETE grant. If not already Completed(0)/RewardAwaits(1) and the player is standing in LEVEL_ArcaneSanctuary, sets the full completion bit set on the record: JustCompleted(0xd), RewardAwaits(1), Completed(0), clears all step bits, then re-sets Step0x08+Step0x07; finally propagates completion to every party member via SetArcaneCompleteOnPartyMember.
 // 1.14d mac: 00227483
 BOOL __fastcall CheckArcaneAndReward(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     eD2LevelId eLevel;
     D2BitBufferStrc* pBitBuffer = GetQuestBitBuffer(pGame, pUnit);
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheArcaneSanctuary, QUESTSTATE_Completed);
@@ -537,12 +537,12 @@ void __fastcall OnHoradricStaffAssembled(::SGAMEDATA * pGame) {
 }
 
 // A2Q4 - StubNoop1. Empty quest-table slot stub (returns nothing). No quest-state effect.
-void __fastcall OnJerhynCreated(::SGAMEDATA * pGame, D2RoomStrc * pRoom, int32_t nX, int32_t nY) {
+void __fastcall OnJerhynCreated(::SGAMEDATA * pGame, ROOM * pRoom, int32_t nX, int32_t nY) {
 
 }
 
 // A2Q4 - StubNoop2. Empty quest-table slot stub. No quest-state effect.
-void __fastcall OnAct2Guard2Created(::SGAMEDATA * pGame, D2RoomStrc * pRoom, int32_t nX, int32_t nY) {
+void __fastcall OnAct2Guard2Created(::SGAMEDATA * pGame, ROOM * pRoom, int32_t nX, int32_t nY) {
 
 }
 
@@ -696,7 +696,7 @@ BOOL __fastcall CheckJustCompleted(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void
 // 1.14d mac: 00227311
 BOOL __fastcall OperateFuncReadHorazonsJournal(D2ObjectOperateFnArg * pOperation) {
     ::SGAMEDATA* pGame;
-    D2RoomStrc* pAltarRoom;
+    ROOM* pAltarRoom;
     D2QuestDataA2Q4Strc* pA2Q4Specific;
     D2UnitStrc* pUnit = pOperation->sArg.pVictim;
     if (!pUnit || UnitGetMode(pUnit) == Death) {
@@ -791,10 +791,10 @@ namespace D2Game::Quests::QUESTS {
 
 // A2Q4 (The Seven Tombs) quest timer callback that manages Jerhyn's replacement cycle: if Jerhyn's monster AI is still active it clears it (or removes the object unit if AI is absent), then once bShouldSpawnJerhyn is false spawns the Jerhyn NPC (classId 0xc9) at a position offset relative to whether the Seven Tombs quest has progressed, recording the spawn GUID and coordinates in the quest-specific data.
 // 1.14d mac: 00226a56
-static void __stdcall sReplaceJerhyn(D2QuestDataStrc * pQuestData, D2RoomStrc * pRoom, POINT * pPoint) {
+static void __stdcall sReplaceJerhyn(D2QuestDataStrc * pQuestData, ROOM * pRoom, POINT * pPoint) {
     D2UnitStrc* pSevenTombsData;
     BOOL nHasAi;
-    D2RoomStrc* pNearbyRoom;
+    ROOM* pNearbyRoom;
     D2QuestDataA2Q4Strc* pA2Q4Data;
     D2QuestDataA2Q4Strc* pQuestSpecificData = pQuestData->pQuestSpecificData.pA2Q4;
     if (pQuestSpecificData->bJerhynAiActive == '\x01') {
@@ -979,7 +979,7 @@ void __fastcall PlaceJerhyn(D2QuestDataStrc * pQuestData, D2ObjectInitFnArg * pO
     }
 
     nSpawnX.x = pObjectInitArg->nX;
-    D2RoomStrc* pSpawnRoom = pObjectInitArg->pRoom;
+    ROOM* pSpawnRoom = pObjectInitArg->pRoom;
     nSpawnX.y = pObjectInitArg->nY;
     FindSpawnableLocation(pSpawnRoom, &nSpawnX, 2, 0x100, &pSpawnRoom, 10, 100);
     D2UnitStrc* pSevenTombsData = Monster::Create::SpawnMonsterAtRoomPos(pQuestData->pGame, pSpawnRoom, nSpawnX.x, nSpawnX.y, 0xc9, eD2MonsterAnimMode_ns::Neutral, -1, 0);
@@ -993,7 +993,7 @@ void __fastcall PlaceJerhyn(D2QuestDataStrc * pQuestData, D2ObjectInitFnArg * pO
 
 // 1.14d mac: 00226934
 void __fastcall PlaceGuardInFrontOfJerhyn(D2QuestDataStrc * pQuestData, D2ObjectInitFnArg * pObjectInitArg) {
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     int32_t nY;
     POINT pPoint;
     D2QuestDataA2Q4Strc* pA2Q4Data = pQuestData->pQuestSpecificData.pA2Q4;
@@ -1119,7 +1119,7 @@ void __fastcall JerhynNpcAILogic(::SGAMEDATA * pGame, D2UnitStrc * pUnit, BOOL *
         POINT tCoords;
         D2Common::Units::GetCoords(pHaremBlocker, &tCoords);
         tCoords.x += 4;
-        D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pHaremBlocker);
+        ROOM* pRoom = D2Common::Units::UnitGetRoom(pHaremBlocker);
         if (!D2Common::Collision::GetFreeCoordinatesWithNeighboorRooms(pRoom, &tCoords, 1, 0x3c01, 0) && !D2Common::Collision::GetFreeCoordinatesWithNeighboorRooms(pRoom, &tCoords, 2, 0x3c01, 0) && !D2Common::Collision::GetFreeCoordinatesWithNeighboorRooms(pRoom, &tCoords, 3, 0x3c01, 0)) {
           *pbRunDefaultAi = 0;
           *pbDelayNextMove = 1;

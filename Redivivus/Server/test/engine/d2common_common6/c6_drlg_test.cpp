@@ -7,7 +7,7 @@
 #include "Source/globals/globals.h"
 #include "Source/D2Common/D2Common.h"
 #include "Source/D2Common/D2RoomExStrc.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/DataTbls/LvlTbls.h"
 #include "Source/D2Common/Drlg/D2DrlgActStrc.h"
 #include "Source/D2Common/Drlg/D2DrlgActWarpsInfoStrc.h"
@@ -54,7 +54,7 @@ struct Act {
         }
         return pLevel;
     }
-    D2RoomStrc * Load(D2RoomExStrc * pRoomEx) const {
+    ROOM * Load(D2RoomExStrc * pRoomEx) const {
         return Dun::DrlgRoomGetRoomFromActAndCoord(p, pRoomEx->sCoords.WorldPosition.x, pRoomEx->sCoords.WorldPosition.y);
     }
 };

@@ -362,7 +362,7 @@
         "DrlgRoomSwapActiveRoomExBetweenLevels"
       ],
       "usedTypes": [
-        "D2RoomStrc"
+        "ROOM"
       ],
       "dh": "7ee157e6",
       "paramStorage": [
@@ -457,8 +457,8 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2RoomStrc",
-        "D2RoomStrc *",
+        "ROOM",
+        "ROOM *",
         "D2UnitStrc",
         "eD2LevelId",
         "uint32_t"
@@ -589,7 +589,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2RoomStrc *",
+        "ROOM *",
         "D2UnitProximityNodeStrc",
         "D2UnitStrc",
         "int32_t",
@@ -635,7 +635,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2LevelId"
@@ -701,7 +701,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2RoomStrc",
+        "ROOM",
         "int32_t"
       ],
       "dh": "c4555c4f",
@@ -734,7 +734,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2RoomStrc"
+        "ROOM"
       ],
       "dh": "4233b2c4",
       "paramStorage": [
@@ -948,8 +948,8 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2RoomStrc",
-        "D2RoomStrc *",
+        "ROOM",
+        "ROOM *",
         "D2UnitStrc",
         "SGAMEDATA",
         "int32_t",
@@ -988,8 +988,8 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2RoomStrc",
-        "D2RoomStrc *",
+        "ROOM",
+        "ROOM *",
         "D2UnitStrc",
         "int32_t",
         "uint32_t"
@@ -1486,7 +1486,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "uint32_t"
       ],
@@ -2990,7 +2990,7 @@
       "usedTypes": [
         "D2ClientStrc",
         "D2DrlgRoomCoordsStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillStrc",
         "D2UnitStrc",
         "POINT",
@@ -3064,7 +3064,7 @@
       "usedTypes": [
         "D2ClientHotKeyStrc",
         "D2ClientStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitDataPlayerStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -3249,7 +3249,7 @@
       "usedTypes": [
         "D2ClientStrc",
         "D2PacketListStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "int32_t",
@@ -3334,7 +3334,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2UnitType",
@@ -3376,7 +3376,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2UnitType",
@@ -3418,7 +3418,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2RoomStrc"
+        "ROOM"
       ],
       "dh": "9bd153e5",
       "paramStorage": [
@@ -3452,8 +3452,8 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2RoomStrc",
-        "D2RoomStrc *",
+        "ROOM",
+        "ROOM *",
         "D2UnitStrc",
         "int32_t",
         "uint32_t"
@@ -3488,7 +3488,7 @@
       "usedTypes": [
         "D2DrlgActStrc",
         "D2DrlgActStrc *",
-        "D2RoomStrc",
+        "ROOM",
         "SGAMEDATA"
       ],
       "dh": "a9045535",
@@ -3546,7 +3546,7 @@
         "ClearTargetIfMatch"
       ],
       "usedTypes": [
-        "D2RoomStrc *",
+        "ROOM *",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2UnitType",
@@ -3587,8 +3587,8 @@
         "exit"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2RoomStrc *",
+        "ROOM",
+        "ROOM *",
         "D2UnitStrc",
         "SGAMEDATA",
         "int32_t",

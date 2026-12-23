@@ -21,7 +21,7 @@
         "CanInteractWith"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eD2Skills",
         "int32_t",
@@ -61,7 +61,7 @@
         "CanInteractWith"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eD2Skills",
         "int32_t",

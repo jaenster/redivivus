@@ -2463,7 +2463,7 @@
         "SendMercPackets"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2UnitType",
@@ -2609,7 +2609,7 @@
         "D2ClientStrc",
         "D2ItemGenContextStrc",
         "D2MonsterAiStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
         "D2UnitDataPlayerStrc",
         "D2UnitStrc",

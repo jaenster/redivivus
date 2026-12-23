@@ -67,7 +67,7 @@ bool LeaveTown(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
         return false;
     }
     D2Game::UNIT::SUnit::RelocateUnit(pGame, pUnit, pWorld->pRoom, pWorld->nX, pWorld->nY, 0, 0);
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(pUnit);
     return pRoom && !D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
 }
 

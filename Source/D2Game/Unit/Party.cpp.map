@@ -521,7 +521,7 @@
         "FindUnitFromTable"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitPartyControlSub",
         "D2UnitPartyControlSubSub",
         "D2UnitStrc",
@@ -802,7 +802,7 @@
         "sGoldCalculations"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitPartyControlSub",
         "D2UnitPartyControlSubSub",
         "D2UnitStrc",

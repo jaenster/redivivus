@@ -17,7 +17,7 @@
 #include "Source/D2Common/D2MonStatsTxt.h"
 #include "Source/D2Common/D2RoomCoordListStrc.h"
 #include "Source/D2Common/D2RoomExStrc.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2SeedStrc.h"
 #include "Source/D2Common/D2SkillArgStrc.h"
 #include "Source/D2Common/D2SkillStrc.h"
@@ -583,7 +583,7 @@ static uint32_t __stdcall sCanTargetUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       return 0;
     }
 
-    D2RoomStrc* pTargetRoom = D2Common::Units::UnitGetRoom(pTarget);
+    ROOM* pTargetRoom = D2Common::Units::UnitGetRoom(pTarget);
     bCheckResult = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pTargetRoom);
     if (bCheckResult) {
       return 0;
@@ -866,11 +866,11 @@ D2UnitStrc * __fastcall CountClassInRangeCallback(::SGAMEDATA * pGame, D2UnitStr
 
 static D2UnitStrc * __stdcall sForEachCallOther(::SGAMEDATA * pGame, D2MonsterAiParameterStruct * pParams, fpMonsterAiForEach pFunc, D2UnitStrc * pUnit) {
     D2UnitStrc* nCallbackResult;
-    D2RoomStrc** ppRoomList;
+    ROOM** ppRoomList;
     uint32_t nRoomCount;
     uint32_t nRoomIndex;
     D2UnitStrc* pUnitIter;
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }
@@ -894,11 +894,11 @@ D2UnitStrc * __stdcall ForEachCallType1(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     D2UnitStrc* pOther;
     D2UnitStrc* dwResult;
     uint32_t nClientIdx;
-    D2RoomStrc** ppAdjacentRooms;
+    ROOM** ppAdjacentRooms;
     uint32_t nAdjacentRooms;
     uint32_t nRoomIdx;
     uint32_t nClientsCount;
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }
@@ -927,7 +927,7 @@ static D2UnitStrc * __stdcall sForEachCallType2(::SGAMEDATA * pGame, D2MonsterAi
     D2UnitStrc* nCallbackResult;
     uint32_t nRoomIndex;
     uint32_t nRoomCount;
-    D2RoomStrc** ppRoomList;
+    ROOM** ppRoomList;
     D2UnitStrc* pOther;
     if (!(pUnit && (int)UnitGetType(pUnit) >= 0 && (int)UnitGetType(pUnit) <= 1)) {
       return 0;
@@ -938,7 +938,7 @@ static D2UnitStrc * __stdcall sForEachCallType2(::SGAMEDATA * pGame, D2MonsterAi
       return 0;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }
@@ -1242,7 +1242,7 @@ void __fastcall SetOwnerGUIDAndType(D2UnitStrc * pUnit, D2UnitStrc * pOwner) {
 }
 
 // Searches the room nearest to (nTargetX, nTargetY) for the first monster whose MonStats BaseId equals nBaseIdFilter and whose dynamic path position matches exactly. Returns the matching D2UnitStrc* or halts with an internal error if pRoom is null or no suitable room is found.
-D2UnitStrc * __fastcall FindUnitAtPositionByBaseId(uint32_t nUnused, D2RoomStrc * pRoom, int32_t nTargetX, int32_t nTargetY, int32_t nBaseIdFilter) {
+D2UnitStrc * __fastcall FindUnitAtPositionByBaseId(uint32_t nUnused, ROOM * pRoom, int32_t nTargetX, int32_t nTargetY, int32_t nBaseIdFilter) {
     if (!pRoom) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7a2);
       exit(-1);
@@ -1500,7 +1500,7 @@ static BOOL __stdcall sFindSwitchAiTarget(int32_t bNeedLOS, int32_t bRequireLOS,
 // 5. Set bEngagedInCombat if in melee range
 // 1.14d mac: 001a5dd2
 D2UnitStrc * __fastcall FindBestTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiGeneralStrc * pMonsterAiGeneral, int32_t * pnDistanceToTarget, BOOL * bEngagedInCombat) {
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return nullptr;
     }

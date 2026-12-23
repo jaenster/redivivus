@@ -28,7 +28,7 @@ struct D2MonStats2Txt;
 struct D2MonStatsTxt;
 struct D2ParsedTreasureClassStrc;
 struct D2PoolManagerStrc;
-struct D2RoomStrc;
+struct ROOM;
 struct D2SkillListStrc;
 struct D2SkillStrc;
 struct D2SkillsTxt;
@@ -1368,7 +1368,7 @@ int32_t __stdcall GetThrownWeaponBonus(struct D2UnitStrc * pUnit, struct D2UnitS
 // Returns the highest item-type-specific bonus damage for the caster's active skill against a target item. Checks for a thrown weapon bonus first via GetThrownWeaponBonus; if none, queries stat 0x156/0x157/0x158 (min/max/elemental bonus per item type) from the caster's stat list and finds the best matching entry where the item passes IsOfType. nDamageType selects min(0)/max(1)/elemental(2).
 int32_t __stdcall GetItemBonusDamage(struct D2UnitStrc * pUnit, struct D2UnitStrc * pItem, struct D2SkillStrc * pSkill, int32_t nDamageType);
 // HasLineOfSight - Tests line-of-sight between two coordinate pairs by calling Collision::TestCollision. Returns 1 if the path is clear (no collision), 0 if blocked. Used by skill targeting and missile pathing.
-uint32_t __stdcall HasLineOfSight(LONG nSrcX, LONG nSrcY, LONG nDestX, LONG nDestY, struct D2RoomStrc * pRoom, int32_t eCollisionFlag);
+uint32_t __stdcall HasLineOfSight(LONG nSrcX, LONG nSrcY, LONG nDestX, LONG nDestY, struct ROOM * pRoom, int32_t eCollisionFlag);
 // HasLineOfSightToUnit - Tests line-of-sight from a coordinate pair to a unit's current position. Gets the unit's position from its path structure and calls Collision::TestCollision. Returns 1 if clear, 0 if blocked.
 uint32_t __stdcall HasLineOfSightToUnit(LONG nSrcX, LONG nSrcY, struct D2UnitStrc * pUnit, int32_t eCollisionFlag);
 int32_t __stdcall CalcManaCostShifted(int32_t eSkillId, int32_t nSkillLevel);

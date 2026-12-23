@@ -43,7 +43,7 @@ inline std::vector<std::vector<uint8_t>> PacketsOf(const std::vector<uint8_t> & 
 // the units' queued messages and empties the update lists (ProcessUnitUpdateFlags).
 inline std::vector<uint8_t> FlushRoomUpdates(TestPlayer & tP) {
     tP.Drain();
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(tP.pUnit);
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(tP.pUnit);
     if (pRoom) {
         D2Game::GAME::Level::SendAdjacentRoomUpdates(tP.pGame, pRoom, tP.pClient);
     }

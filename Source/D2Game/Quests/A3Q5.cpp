@@ -153,15 +153,15 @@ BOOL __fastcall PlayerCheckNearTravincal(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     int _bSameOrAdjacentRoom;
     D2QuestDataStrc* pQuestDataBlackenedTemple;
     D2UnitStrc* pCouncilUnit;
-    D2RoomStrc* pTargetRoom;
+    ROOM* pTargetRoom;
     uint32_t iAdjRoomIdx;
-    D2RoomStrc** pAdjRoomList;
+    ROOM** pAdjRoomList;
     uint32_t nAdjRoomCount;
     bool bSameOrAdjacentRoom;
     D2UnitStrc* pPlayerUnit_lcl = pUnit;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pQuestBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     /* GetQuestState(Blackened Temple=0x15, Completed=0): bail if already finished
                           */ /* GetQuestState(Blackened Temple=0x15, Step0x04=4): bail if already advanced
                          past council kill */ if (!pRoom) {
@@ -602,7 +602,7 @@ void __fastcall PartyMemberSetCompleted(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
@@ -673,7 +673,7 @@ BOOL __fastcall PartyMemberPlayCompleteSound(::SGAMEDATA * pGame, D2UnitStrc * p
 // 1.14d mac: 00234423
 BOOL __fastcall PlayerCheckKhalimsWillItems(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitStrc* pPlayerData;
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }
@@ -731,7 +731,7 @@ void __fastcall PlayerCompleteKhalimsWill(::SGAMEDATA * pGame, D2UnitStrc * pUni
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }

@@ -18,7 +18,7 @@
 struct D2DamageStrc;
 struct D2InventoryStrc;
 struct D2MonsterCastPetStrc;
-struct D2RoomStrc;
+struct ROOM;
 struct D2SUnitEventStrc;
 struct D2SkillArgStrc;
 struct D2SkillCallbackContextStrc;
@@ -198,7 +198,7 @@ int32_t __fastcall SetPeriodicStatOrSkillTimer(::SGAMEDATA * pGame, struct D2Uni
 // Registers: pGame in ECX; pOwner in EDX is passed by the callers but not read.
 struct D2UnitStrc * __fastcall LinkPortal(::SGAMEDATA * pGame, struct D2UnitStrc * pOwner, struct D2UnitStrc * pUnit, eD2LevelId eLevel, eD2LevelId nLevelId2);
 // Spawns a town-portal or special portal object at the best free coordinate near (nX, nY) in pRoom, linking it to eLevel. Validates that caster is in town (blocks non-uber portals from town); requires source and destination to share the same act. Finds a free spawn location via collision, creates the UNIT_OBJECT (class nClassId), sets portal flags, writes *ppPortal, and toggles the room's has-portal flag. Returns 1 on success, 0 if no spawn point found, halts if pRoom is null or acts differ.
-BOOL __fastcall SpawnPortal(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2RoomStrc * pRoom, int32_t nX, int32_t nY, eD2LevelId eLevel, struct D2UnitStrc * * ppPortal, int32_t nClassId, BOOL bIgnoreFindSpawnLocationMaybe);
+BOOL __fastcall SpawnPortal(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct ROOM * pRoom, int32_t nX, int32_t nY, eD2LevelId eLevel, struct D2UnitStrc * * ppPortal, int32_t nClassId, BOOL bIgnoreFindSpawnLocationMaybe);
 // Resolves the skill aim position into tile coordinates written to *pnOutX/*pnOutY. If the unit has a locked target, reads its static or dynamic path position. If no target, falls back to the unit's own SP1 (cursor/destination) position. Returns 1 if both coordinates are nonzero, 0 otherwise.
 BOOL __fastcall GetTargetOrCursorPos(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t * pnOutX, uint32_t * pnOutY);
 void __fastcall NormalizeDirectionMin(int * pnDx, int * pnDy);

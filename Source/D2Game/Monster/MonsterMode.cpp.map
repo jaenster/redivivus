@@ -485,7 +485,7 @@
         "D2BitBufferStrc",
         "D2MonStatsTxt",
         "D2ObjectOperateFnArg",
-        "D2RoomStrc",
+        "ROOM",
         "D2StatListExStrc",
         "D2SuperUniquesTxt",
         "D2UnitStrc",
@@ -542,7 +542,7 @@
       "usedTypes": [
         "D2MonStatsTxt",
         "D2ObjectOperateFnArg",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eCollisionFlags",
@@ -628,7 +628,7 @@
         "DispatchEventsByType"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2StatListExStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -836,7 +836,7 @@
       ],
       "usedTypes": [
         "D2DamageStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "int32_t"
@@ -878,7 +878,7 @@
       ],
       "usedTypes": [
         "D2MonStatsTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "POINT",
         "SGAMEDATA",
@@ -937,7 +937,7 @@
         "D2ModeChangeStrc",
         "D2MonStatsInitStrc",
         "D2MonStatsTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2UnitType",

@@ -189,7 +189,7 @@
         "D2MonsterRegionFieldStrc",
         "D2MonsterRegionStrc",
         "D2MonsterRegionStrc *",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eD2LevelId",
         "uint16_t"
@@ -255,7 +255,7 @@
       ],
       "usedTypes": [
         "D2MonsterRegionStrc *",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eD2LevelId",
         "int32_t"

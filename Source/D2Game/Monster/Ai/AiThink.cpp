@@ -17,7 +17,7 @@
 #include "Source/D2Common/D2MonStatsTxt.h"
 #include "Source/D2Common/D2RoomCoordListStrc.h"
 #include "Source/D2Common/D2RoomExStrc.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2SeedStrc.h"
 #include "Source/D2Common/D2SkillArgStrc.h"
 #include "Source/D2Common/D2SkillStrc.h"
@@ -269,7 +269,7 @@ void __fastcall ThinkNone(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc
 
 // 1.14d mac: 001a408d
 void __fastcall ThinkIdle(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
@@ -559,12 +559,12 @@ BOOL __fastcall CheckIfBossNeedsToTeleport(::SGAMEDATA * pGame, D2UnitStrc * pUn
     }
 
     if ((int)D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, 100) < 0xf) {
-      D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+      ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
       D2RoomCoordListStrc* pRoomCoordList = D2Common::DUNGEON::Dungeon::DrlgRoomGetCoordListFromSubtilePos(pRoom, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
       int32_t nSpawnX;
       int32_t nSpawnY;
       if (Monsters::Spawn::FindRandomPositionForMonster(pGame, pRoom, pRoomCoordList, nBaseMonId, &nSpawnX, &nSpawnY, 0)) {
-        D2RoomStrc* pTargetRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, nSpawnX, nSpawnY);
+        ROOM* pTargetRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, nSpawnX, nSpawnY);
         if (pTargetRoom && !D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pTargetRoom)) {
           if (nLifePct < 0x1e && (int)D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, 100) < 0x19 && !D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_preventheal)) {
             int nHeal = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0) << 8;
@@ -634,7 +634,7 @@ BOOL __fastcall DistanceAndCollisionChecks(::SGAMEDATA * pGame, D2UnitStrc * pUn
       return 0;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }

@@ -13,7 +13,7 @@
 #include "Source/D2Common/D2MissilesTxt.h"
 #include "Source/D2Common/D2MonStatsTxt.h"
 #include "Source/D2Common/D2RoomExStrc.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2SeedStrc.h"
 #include "Source/D2Common/D2SkillArgStrc.h"
 #include "Source/D2Common/D2SkillStrc.h"
@@ -537,7 +537,7 @@ uint32_t __fastcall CheckTargetFlags(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, ui
     D2UnitStrc* pOwner;
     D2MonStatsTxt* pMonStats;
     uint32_t nCheckResult;
-    D2RoomStrc* pRoom2;
+    ROOM* pRoom2;
     bool bFlagCheck;
     POINT ptSrc;
     POINT ptDst;
@@ -637,7 +637,7 @@ uint32_t __fastcall CheckTargetFlags(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, ui
     }
 
     if ((!(nTargetFlags & 0x80) || FlagBit_D2UnitStrc_eUnitFlags_2(pUnit2)) && (!(nTargetFlags & 0x400) || FlagBit_D2UnitStrc_eUnitFlags_3(pUnit2))) {
-      D2RoomStrc* pRoom;
+      ROOM* pRoom;
       if (nTargetFlags & 0x100) {
         pRoom = D2Common::Units::UnitGetRoom(pUnit2);
         bInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
@@ -766,7 +766,7 @@ void __fastcall InvokeCallbackNoTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
 }
 
 // 1.14d mac: 00268548
-static BOOL sIsRoomInRange(D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t nRadius) {
+static BOOL sIsRoomInRange(ROOM * pRoom, int32_t nX, int32_t nY, int32_t nRadius) {
     D2DrlgRoomCoordsStrc roomCoords;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &roomCoords);
     if (!(nX + nRadius >= roomCoords.dwXStart ? (nY + nRadius >= roomCoords.dwYStart || nY - nRadius <= roomCoords.dwYSize + roomCoords.dwYStart) : (nX - nRadius <= roomCoords.dwXSize + roomCoords.dwXStart && (nY + nRadius >= roomCoords.dwYStart || nY - nRadius <= roomCoords.dwYSize + roomCoords.dwYStart)))) {
@@ -787,7 +787,7 @@ void __fastcall ApplyAreaEffect(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t
     int nRadiusSq;
     uint32_t dwSkipTownRooms;
     int32_t nRoomCount;
-    D2RoomStrc** ppRoomList;
+    ROOM** ppRoomList;
     D2UnitStrc* pNextUnit;
     D2UnitStrc* pTarget;
     eD2UnitType eUnitType;
@@ -796,7 +796,7 @@ void __fastcall ApplyAreaEffect(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t
     }
 
     D2UnitStrc* pOwnerUnit = pUnit;
-    D2RoomStrc* pCurRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pCurRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pCurRoom) {
       return;
     }
@@ -1254,7 +1254,7 @@ D2UnitFindDataStrc * __fastcall FindUnitsInRange(::SGAMEDATA * pGame, D2UnitStrc
     sUnitFindArg.nX = nX;
     sUnitFindArg.nY = nY;
     sUnitFindArg.nDistance = nRange;
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     D2Common::Units::UnitFinds::InitUnitFindData(pGame->pMemoryPool, pUnitFindData, pRoom, nX, nY, nRange, nullptr, &sUnitFindArg);
     D2Common::Units::UnitFinds::UnitFindCullRange(pUnitFindData);
     return pUnitFindData;
@@ -1788,7 +1788,7 @@ int32_t __fastcall SetPeriodicStatOrSkillTimer(::SGAMEDATA * pGame, D2UnitStrc *
 // Registers: pGame in ECX; pOwner in EDX is passed by the callers but not read.
 D2UnitStrc * __fastcall LinkPortal(::SGAMEDATA * pGame, D2UnitStrc * pOwner, D2UnitStrc * pUnit, eD2LevelId eLevel, eD2LevelId nLevelId2) {
     int nUnitGUID;
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     D2UnitStrc* pNewPortal;
     POINT ptPortalPos;
     int32_t nSpawnY;
@@ -1797,8 +1797,8 @@ D2UnitStrc * __fastcall LinkPortal(::SGAMEDATA * pGame, D2UnitStrc * pOwner, D2U
     int32_t nLine;
     eD2LevelId eSrcLevelId = eLevel;
     eAct neAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
-    D2RoomStrc* pRoom2 = D2Common::DUNGEON::Dungeon::SpawnUnit(pGame->pAct[neAct], eSrcLevelId, 0xb, &nSpawnX, &nSpawnY, 3);
-    D2RoomStrc* pSpawnRoom = pRoom2;
+    ROOM* pRoom2 = D2Common::DUNGEON::Dungeon::SpawnUnit(pGame->pAct[neAct], eSrcLevelId, 0xb, &nSpawnX, &nSpawnY, 3);
+    ROOM* pSpawnRoom = pRoom2;
     GAME::Server::SetSomeRoomFlags(pGame, pRoom2);
     if (!pRoom2) {
       if (!pUnit) {
@@ -1815,7 +1815,7 @@ D2UnitStrc * __fastcall LinkPortal(::SGAMEDATA * pGame, D2UnitStrc * pOwner, D2U
 
     ptPortalPos.x = nSpawnX;
     ptPortalPos.y = nSpawnY;
-    BOOL bPortalFromDuriel = Quests::QUESTS::IsPortalFromDuriel(pGame, &ptPortalPos, nLevelId2, (D2RoomStrc**)&pRoom2);
+    BOOL bPortalFromDuriel = Quests::QUESTS::IsPortalFromDuriel(pGame, &ptPortalPos, nLevelId2, (ROOM**)&pRoom2);
     if (bPortalFromDuriel) {
       pRoom2 = D2Common::Collision::DungeonFindRoomGame(pRoom2, ptPortalPos.x, ptPortalPos.y);
     }
@@ -1874,14 +1874,14 @@ D2UnitStrc * __fastcall LinkPortal(::SGAMEDATA * pGame, D2UnitStrc * pOwner, D2U
 
 // Spawns a town-portal or special portal object at the best free coordinate near (nX, nY) in pRoom, linking it to eLevel. Validates that caster is in town (blocks non-uber portals from town); requires source and destination to share the same act. Finds a free spawn location via collision, creates the UNIT_OBJECT (class nClassId), sets portal flags, writes *ppPortal, and toggles the room's has-portal flag. Returns 1 on success, 0 if no spawn point found, halts if pRoom is null or acts differ.
 // 1.14d mac: 0026cf5b
-BOOL __fastcall SpawnPortal(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2RoomStrc * pRoom, int32_t nX, int32_t nY, eD2LevelId eLevel, D2UnitStrc * * ppPortal, int32_t nClassId, BOOL bIgnoreFindSpawnLocationMaybe) {
+BOOL __fastcall SpawnPortal(::SGAMEDATA * pGame, D2UnitStrc * pUnit, ROOM * pRoom, int32_t nX, int32_t nY, eD2LevelId eLevel, D2UnitStrc * * ppPortal, int32_t nClassId, BOOL bIgnoreFindSpawnLocationMaybe) {
     LONG nPosY;
     eAct eDestAct;
     eAct eSrcAct;
     uint8_t byPortalFlags;
     BOOL bCasterInTown;
     eD2LevelId eSourceLevel;
-    D2RoomStrc* pSpawnRoom;
+    ROOM* pSpawnRoom;
     D2UnitStrc* pPortal;
     POINT ptSpawnPos;
     if (!pRoom) {
@@ -2394,7 +2394,7 @@ D2UnitStrc * __fastcall CreateSummon(::SGAMEDATA * pGame, D2MonsterCastPetStrc *
 
     uint32_t nSpawnPosX;
     nSpawnPosX = nTargetX;
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     pRoom = D2Common::Units::UnitGetRoom(pPetCreation->pPlayer);
     pRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, nSpawnPosX, nTargetY);
     if (!pRoom) {
@@ -2460,7 +2460,7 @@ D2UnitStrc * __fastcall DropItemByCode(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     POINT* pNewPosition;
     int32_t nItemClassId = D2Common::DATATBLS::ItemTbls::ItemsConvertItemCodeToItemClassId(szItemCode);
     if (nItemClassId != -1) {
-      D2RoomStrc* pRoom;
+      ROOM* pRoom;
       D2Common::Units::GetCoords(pUnit, &ptOrigPos);
       bSearchNeighbors = 1;
       nMinDistance = 1;
@@ -2509,7 +2509,7 @@ void __fastcall ForEachUnitInRangeCallback(::SGAMEDATA * pGame, int32_t nUnitFin
     sUnitFindArg.nX = nTargetX;
     sUnitFindArg.nY = nTargetY;
     sUnitFindArg.nDistance = nDistance;
-    D2RoomStrc* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nTargetX, nTargetY);
+    ROOM* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nTargetX, nTargetY);
     if (!pRoom) {
       return;
     }
@@ -2534,7 +2534,7 @@ void __fastcall ForEachUnitBaalWave(::SGAMEDATA * pGame, D2BaalWaveParamStrc * p
     int _bIsBadCode;
     bool bIsBadCode;
     int32_t nX;
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     int32_t nDistance;
     D2UnitFindArgStrc sSkillParam;
     D2UnitFindDataStrc sParam;
@@ -2890,7 +2890,7 @@ uint32_t __fastcall CheckMissileCollision(::SGAMEDATA * pGame, D2UnitStrc * pUni
       pMissileTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nMissileId;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     nMissileId = 0;
     uint32_t nTargetY = 0;
     if (!pMissileTxt) {
@@ -3079,7 +3079,7 @@ uint32_t __fastcall ApplyEffectToUnitsInRange(::SGAMEDATA * pGame, uint32_t nTar
     int nAdjacentRooms;
     uint32_t nTargetX;
     uint32_t nTargetY;
-    D2RoomStrc** ppRoomList;
+    ROOM** ppRoomList;
     eD2UnitType eType;
     D2UnitStrc* pCurUnit;
     if (!fpCallback) {
@@ -3092,7 +3092,7 @@ uint32_t __fastcall ApplyEffectToUnitsInRange(::SGAMEDATA * pGame, uint32_t nTar
     }
 
     uint32_t nTargetYCopy = nTargetY;
-    D2RoomStrc* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nTargetX, nTargetYCopy);
+    ROOM* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nTargetX, nTargetYCopy);
     if (!pRoom) {
       return 0;
     }
@@ -3789,7 +3789,7 @@ BOOL __fastcall SrvStartSkill(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills
     uint32_t nTargetX;
     uint32_t nTargetY;
     short int nSrvStFuncId;
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     if (!pGame || !pUnit || !D2Common::Units::UnitGetRoom(pUnit)) {
       return 0;
     }
@@ -3881,7 +3881,7 @@ int32_t __fastcall SpawnMissileFunc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2
       bLivingUnit = TRUE;
       D2SkillStrc* pCurrentSkill = D2Common::Units::GetCurrentSkill(pUnit);
       if (pCurrentSkill && !(D2Common::Skills::GetFlags(pCurrentSkill) & 1) && !(pSkillsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
-        D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+        ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
         if (!pRoom || D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom)) {
           D2Common::Units::SetCurrentSkill(pUnit, nullptr);
           if (UnitGetType(pUnit) == UNIT_PLAYER) {

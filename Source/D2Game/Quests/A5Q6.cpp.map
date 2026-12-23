@@ -60,7 +60,7 @@
         "CreateUnit"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "POINT",
         "SGAMEDATA",
@@ -136,7 +136,7 @@
       "usedTypes": [
         "D2BitBufferStrc",
         "D2QuestDataStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitDataPlayerStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -257,7 +257,7 @@
       "usedTypes": [
         "D2BitBufferStrc",
         "D2ClientStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitDataPlayerStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -490,7 +490,7 @@
       ],
       "usedTypes": [
         "D2BitBufferStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitDataPlayerStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -548,7 +548,7 @@
         "D2QuestArgStrc",
         "D2QuestDataA5Q6Strc",
         "D2QuestDataStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
         "D2UnitDataPlayerStrc",
         "D2UnitStrc",
@@ -956,7 +956,7 @@
       "usedTypes": [
         "D2ObjectOperateFnArg",
         "D2QuestDataStrc",
-        "D2RoomStrc",
+        "ROOM",
         "eD2LevelId"
       ],
       "dh": "09f3fb83",
@@ -1085,7 +1085,7 @@
         "SpawnMonsterAtRoomPos"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "POINT",
         "SGAMEDATA"

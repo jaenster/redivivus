@@ -1743,7 +1743,7 @@
         "D2FileCloseFile"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "int32_t",
         "uint32_t"
       ],

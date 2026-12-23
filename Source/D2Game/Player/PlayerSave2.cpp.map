@@ -1437,7 +1437,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "int32_t",
@@ -1831,7 +1831,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SaveFileHeaderStrc",
         "D2UnitStrc",
         "D2UnitStrc *",

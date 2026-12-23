@@ -26,7 +26,7 @@ struct D2ObjectOperateFnArg;
 struct D2QuestDataA1Q5Strc;
 struct D2QuestDataStrc;
 struct D2QuestGUIDStrc;
-struct D2RoomStrc;
+struct ROOM;
 struct D2SeedStrc;
 struct D2UnitDataPlayerInteractedNPCStrc;
 struct D2UnitStrc;
@@ -241,7 +241,7 @@ uint32_t __fastcall NpcWantsInteract(::SGAMEDATA * pGame, struct D2UnitStrc * pU
 // Sets a quest record state in the game quest tracking system. Validates quest control pointer and updates the quest state via the quest record interface.
 void __fastcall SetQuestRecordState(::SGAMEDATA * pGame, eD2Quests eQuest, eD2QuestState eState);
 int __fastcall GetQuestRecordState(::SGAMEDATA * pGame, eD2Quests eQuestId, int32_t nUnused);
-void __fastcall DispatchMonsterCreateToA2Q4(::SGAMEDATA * pGame, struct D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t nMonsterClassId);
+void __fastcall DispatchMonsterCreateToA2Q4(::SGAMEDATA * pGame, struct ROOM * pRoom, int32_t nX, int32_t nY, int32_t nMonsterClassId);
 // Finds the QUESTINT_SistersToTheSlaughter entry in pGame's quest list (pPrev chain) and returns GetQuestSpecificFlag for it; halts (line 2140) when there is none.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 uint32_t __fastcall GetSistersToTheSlaughterSpecificFlag(::SGAMEDATA * pGame);
@@ -276,7 +276,7 @@ void __fastcall SetPlayerCountToZero(struct D2QuestGUIDStrc * pQuestGUID);
 // GUID (-1 if none) and delegates to 00545240. A wrapper, not the list operation itself.
 void __fastcall RemovePlayerFromQuest(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
 // Searches outward from a candidate POINT in expanding rings (up to nSearchIterations passes, stride 2) for a map tile that passes a collision-vector check (eCollisionFlags) within nScanRadius. Steps across nearby rooms via DungeonFindRoomGame when the search position leaves the current room. On success writes the adjusted tile coordinates back into pPoint and the containing room into *pRoomsNear; on failure sets *pRoomsNear to NULL.
-void __fastcall FindSpawnableLocation(struct D2RoomStrc * pRoom, POINT * pPoint, uint32_t nScanRadius, int32_t neCollisionFlags, struct D2RoomStrc * * pRoomsNear, int32_t nMaxTries, int32_t nSearchIterations);
+void __fastcall FindSpawnableLocation(struct ROOM * pRoom, POINT * pPoint, uint32_t nScanRadius, int32_t neCollisionFlags, struct ROOM * * pRoomsNear, int32_t nMaxTries, int32_t nSearchIterations);
 void __fastcall RemoveItemFromRoomAndDelete(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 void __fastcall SetRewardAndFinishFlags(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
 // Sends quest state information to a specific unit (player). Retrieves quest control by difficulty, constructs a quest info packet, and sends to the player client.
@@ -290,7 +290,7 @@ BOOL __fastcall SendQuestInfoAndEventTrigger(::SGAMEDATA * pGame, struct D2UnitS
 void __fastcall NotifyPlayersAboutEvent(::SGAMEDATA * pGame, uint8_t nEventId);
 // @sourcefile .\QUESTS\QUESTS.CPP
 void __fastcall SendNpcGossipPacket(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget);
-BOOL __fastcall IsPortalFromDuriel(::SGAMEDATA * pGame, POINT * pPoint, eD2LevelId eLevelId, struct D2RoomStrc * * ppRoom);
+BOOL __fastcall IsPortalFromDuriel(::SGAMEDATA * pGame, POINT * pPoint, eD2LevelId eLevelId, struct ROOM * * ppRoom);
 BOOL __fastcall OpenQuestChest(struct D2ObjectOperateFnArg * pOperation);
 // @sourcefile .\QUESTS\QUESTS.CPP
 void __fastcall SendQuestState(struct D2UnitStrc * pUnit, int32_t nQuestId);
@@ -299,12 +299,12 @@ void __fastcall SendQuestStatePacket(struct D2UnitStrc * pUnit, int bQuestId, ui
 // Registers: pQuestData (ECX) and pQuestArgs (EDX) are passed by the quest callbacks but not read.
 void __fastcall Unknown4(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs, uint32_t nUnused);
 // Quest helper that spawns a monster (nMonstatClassId) at or near a desired tile (nSpawnX,nSpawnY) in pRoom. First nudges the point inward if it lies outside the room's DRLG bounds (up to 0x15 diagonal steps), then FindSpawnableLocation searches for a collision-free spot (COLLIDE_MONSTER) and SpawnMonsters as Neutral. On failure it retries with a wider search radius, optionally relocating to a better nearby room (DungeonFindRoomGame), up to ~0x14 attempts, finally falling back to the original coords. If bSetResurrectFlag is set, ORs UNITFLAG_ISRESURRECT|UNITFLAG_ISINIT onto the spawned monster. No return; side effect is the created monster unit.
-struct D2UnitStrc * __fastcall SpawnMonsterNearCoords(::SGAMEDATA * pGame, int32_t nSpawnX, int32_t nSpawnY, struct D2RoomStrc * pRoom, int32_t bSetResurrectFlag, uint32_t nMonstatClassId);
+struct D2UnitStrc * __fastcall SpawnMonsterNearCoords(::SGAMEDATA * pGame, int32_t nSpawnX, int32_t nSpawnY, struct ROOM * pRoom, int32_t bSetResurrectFlag, uint32_t nMonstatClassId);
 void __fastcall OnUniqueMonsterSpawned(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 uint32_t __fastcall CheckSpecialLevelCondition(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2LevelId eSourceLevelId, eD2LevelId eDestLevelId);
 struct D2UnitStrc * __fastcall SpawnSuperUniqueAtPoint(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, POINT * pPoint, int32_t nType, int32_t nSuperUnique);
 void __fastcall DispatchPresetObjectLoad(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2MapAIStrc * pMapAI);
-void __fastcall AttachToUnit(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2RoomStrc * pRoom, BOOL bExpectedResult);
+void __fastcall AttachToUnit(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct ROOM * pRoom, BOOL bExpectedResult);
 // Builds the game's quest-state object graph at game creation. Allocates one 0xF8-byte D2QuestDataStrc per entry in aQuestInitDataExtended (the real act quests) and per entry in QuestInitDataSimple (sub-quests/QUESTINT_SimpleQuest1+), linking them into a singly-linked list via pPrev, stamping nAct/nQuestNoInternal/pGame and calling each entry's fpQuestInit/fpQuestData callback (validated with IsBadCodePtr). Then allocates the 0x24-byte D2QuestControlStrc head (pQuestData=list, fresh seed derived from the game seed with nSeedHigh=0x29A, a quest-flag BitBuffer) and stores it in pGame->pQuestControl. Halts via ERROR_UnrecoverableInternalError on a bad callback pointer.
 // @sourcefile .\QUESTS\QUESTS.CPP
 void __fastcall AllocQuestControl(::SGAMEDATA * pGame);

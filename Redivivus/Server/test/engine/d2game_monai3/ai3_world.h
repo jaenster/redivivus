@@ -89,7 +89,7 @@ inline int32_t ThinkIn(::SGAMEDATA * pGame, D2UnitStrc * pMon) {
 // room's water tiles): CreateUnit at (dx, dy) from the player, the region's spawn count, its coord list.
 inline D2UnitStrc * SpawnRaw(Field & f, int nClass, int dx, int dy, uint32_t nSeed) {
     const POINT t = Coords(f.Player());
-    D2RoomStrc * pRoom = D2Common::Collision::DungeonFindRoomGame(f.Room(), t.x + dx, t.y + dy);
+    ROOM * pRoom = D2Common::Collision::DungeonFindRoomGame(f.Room(), t.x + dx, t.y + dy);
     if (!pRoom) {
         return nullptr;
     }

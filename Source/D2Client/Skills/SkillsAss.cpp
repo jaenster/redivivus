@@ -34,7 +34,7 @@ BOOL __fastcall CltStFuncCheckTargetLivingAndOutOfTown(D2UnitStrc * pUnit, eD2Sk
       return 0;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     BOOL bIsInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
     if (bIsInTown) {
       return 0;

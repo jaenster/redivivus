@@ -26,10 +26,10 @@ struct DC6Block;
 typedef uint32_t eD2UnitType;
 
 // Data types
-#ifndef D2_DEFINED_D2CofHeaderDisk
-#define D2_DEFINED_D2CofHeaderDisk
+#ifndef D2_DEFINED_TCOFHEADER
+#define D2_DEFINED_TCOFHEADER
 // A .cof file read in place: the 0x1c-byte header, then nLayers layer records.
-D2_PACKED_BEGIN struct __attribute__((packed)) D2CofHeaderDisk {
+D2_PACKED_BEGIN struct __attribute__((packed)) TCOFHEADER {
     /* 0x00 */ uint8_t nLayers;
     /* 0x01 */ uint8_t nFrames;
     /* 0x02 */ uint8_t nDirections;
@@ -42,8 +42,8 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2CofHeaderDisk {
     /* 0x18 */ uint16_t nAnimRate;
     /* 0x1A */ uint16_t nUnk0x1A;
 }; D2_PACKED_END
-static_assert(sizeof(D2CofHeaderDisk) == 0x1c, "D2CofHeaderDisk: the .cof header is 0x1c bytes on disk");
-#endif // D2_DEFINED_D2CofHeaderDisk
+static_assert(sizeof(TCOFHEADER) == 0x1c, "TCOFHEADER: the .cof header is 0x1c bytes on disk");
+#endif // D2_DEFINED_TCOFHEADER
 #ifndef D2_DEFINED_D2CofLayerDisk
 #define D2_DEFINED_D2CofLayerDisk
 // One .cof layer record, 9 bytes on disk. Fields 1..4 are named by the accessors that read them.

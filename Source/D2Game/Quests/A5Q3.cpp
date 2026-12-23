@@ -138,7 +138,7 @@ void __fastcall SetCompleteForPartyMember(::SGAMEDATA * pGame, D2UnitStrc * pUni
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
@@ -273,7 +273,7 @@ static void __stdcall sSpawnAnyaAndPortal(D2QuestDataStrc * pQuestData, D2QuestD
 
     POINT sCoords;
     D2Common::Units::GetCoords(pAnya, &sCoords);
-    D2RoomStrc* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pAnya), sCoords.x, sCoords.y);
+    ROOM* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pAnya), sCoords.x, sCoords.y);
     if (pRoom) {
       D2UnitStrc* pPortal = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0xbd, sCoords.x, sCoords.y, pQuestData->pGame, pRoom, 1, 1, 0);
       if (pPortal) {
@@ -1333,7 +1333,7 @@ void __fastcall InitFuncNihlathakStartOutsideTown(D2ObjectInitFnArg * pInitArg) 
 // Run->GetHit. Re-arms itself each frame (+0x19). Animates Anya's escort back to town.
 void __fastcall AnyaTimerCallback(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit) {
     eD2MonsterAnimMode eCurrentMode;
-    D2RoomStrc* pUnitRoom;
+    ROOM* pUnitRoom;
     eD2LevelId eLevelId;
     D2QuestDataA5Q3Strc* pA5Q3Data;
     if (!pUnit) {
@@ -1418,7 +1418,7 @@ BOOL __fastcall SpawnPortalNearAnya(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
       return 0;
     }
 
-    D2RoomStrc* pNearbyRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), pA5Q3Data->sAnyaPosition.x, pA5Q3Data->sAnyaPosition.y);
+    ROOM* pNearbyRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), pA5Q3Data->sAnyaPosition.x, pA5Q3Data->sAnyaPosition.y);
     if (!pNearbyRoom) {
       pA5Q3Data->sAnyaPosition.x += 3;
       pA5Q3Data->sAnyaPosition.y += 3;

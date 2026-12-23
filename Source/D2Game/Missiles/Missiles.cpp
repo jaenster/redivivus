@@ -143,7 +143,7 @@ D2UnitStrc * __fastcall CreatingMissile(::SGAMEDATA * pGame, D2SkillArgStrc * pA
       nPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pArgs->pMissile);
     }
 
-    D2RoomStrc* pSpawnRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pArgs->pOwner), nPosX, nPosY);
+    ROOM* pSpawnRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pArgs->pOwner), nPosX, nPosY);
     if (!pSpawnRoom) {
       return nullptr;
     }

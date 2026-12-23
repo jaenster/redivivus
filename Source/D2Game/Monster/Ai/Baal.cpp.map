@@ -364,7 +364,7 @@
       "usedTypes": [
         "D2AiGeneralStrc",
         "D2MonsterLevelDataStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -443,7 +443,7 @@
       "usedTypes": [
         "D2AiGeneralStrc",
         "D2MonsterAiCmdStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2CollisionShapeType",
@@ -552,7 +552,7 @@
       "usedTypes": [
         "D2AiGeneralStrc",
         "D2DynamicPathStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -613,7 +613,7 @@
         "D2MonStatsTxt",
         "D2MonsterAiCmdStrc",
         "D2RoomCoordListStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "int32_t"
@@ -756,7 +756,7 @@
         "SetState"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
         "D2UnitStrc",
         "POINT",

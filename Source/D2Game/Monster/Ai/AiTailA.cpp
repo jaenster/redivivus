@@ -17,7 +17,7 @@
 #include "Source/D2Common/D2MonStatsTxt.h"
 #include "Source/D2Common/D2RoomCoordListStrc.h"
 #include "Source/D2Common/D2RoomExStrc.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2SeedStrc.h"
 #include "Source/D2Common/D2SkillArgStrc.h"
 #include "Source/D2Common/D2SkillStrc.h"
@@ -249,7 +249,7 @@ using ::D2Common::Units::GetAnimModeInline;
 
 // Server-side: tests whether a monster of nMonsterClassId may be placed at (nX,nY) in pRoom, with size-specific offset/collision rules for a few large/special monsters. Resolves the class to its BaseId, then for known oversized types (e.g. 0xCE, 0xE4, 0x12A, 0x14E, 0x210) it nudges the test coords and finds a better nearby room (DungeonFindRoomGame). Returns 1 (allowed) for ordinary monsters or when bAllowSpecialCase bypasses the 0x12A case; returns 0 if no room found or CheckCollisionBlockAllWidth reports any blocking collision. Pure placement validation, no spawn side effects.
 // 1.14d mac: 001e03a3
-BOOL __fastcall CanSpawnMonsterAt(int32_t nMonsterClassId, D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t bAllowSpecialCase) {
+BOOL __fastcall CanSpawnMonsterAt(int32_t nMonsterClassId, ROOM * pRoom, int32_t nX, int32_t nY, int32_t bAllowSpecialCase) {
     D2MonStatsTxt* pMonStatsTxt = nMonsterClassId >= 0 && nMonsterClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nMonsterClassId] : nullptr;
     int nBaseId;
     if (!pMonStatsTxt) {
@@ -264,7 +264,7 @@ BOOL __fastcall CanSpawnMonsterAt(int32_t nMonsterClassId, D2RoomStrc * pRoom, i
     switch (nBaseId) {
       case 0xce:
         {
-          D2RoomStrc* pTargetRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, nX, nY + 3);
+          ROOM* pTargetRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, nX, nY + 3);
           if (!pTargetRoom) {
             return 0;
           }
@@ -298,7 +298,7 @@ BOOL __fastcall CanSpawnMonsterAt(int32_t nMonsterClassId, D2RoomStrc * pRoom, i
         {
           int nAdjustedX = nX - 2;
           int nAdjustedY = nY - 2;
-          D2RoomStrc* pTargetRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, nAdjustedX, nAdjustedY);
+          ROOM* pTargetRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, nAdjustedX, nAdjustedY);
           if (!pTargetRoom) {
             return 0;
           }
@@ -311,7 +311,7 @@ BOOL __fastcall CanSpawnMonsterAt(int32_t nMonsterClassId, D2RoomStrc * pRoom, i
         {
           nX += 2;
           nY += 4;
-          D2RoomStrc* pTargetRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, nX, nY);
+          ROOM* pTargetRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, nX, nY);
           if (!pTargetRoom) {
             return 0;
           }
@@ -359,7 +359,7 @@ uint32_t __fastcall CheckSkillAtPosition(::SGAMEDATA * pGame, D2UnitStrc * pUnit
           return 0;
         }
 
-        D2RoomStrc* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nCastX, nCastY);
+        ROOM* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nCastX, nCastY);
         if (!pRoom || D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom) || D2Common::Collision::CheckCollisionBlockPlayerType(pRoom, nCastX, nCastY, D2Common::PATH::DynamicPath::GetUnitCollisionPattern(pUnit), 0x3c01)) {
           return 0;
         }
@@ -374,7 +374,7 @@ uint32_t __fastcall CheckSkillAtPosition(::SGAMEDATA * pGame, D2UnitStrc * pUnit
           return 0;
         }
 
-        D2RoomStrc* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nCastX, nCastY);
+        ROOM* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nCastX, nCastY);
         if (!pRoom || D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom)) {
           return 0;
         }
@@ -389,7 +389,7 @@ uint32_t __fastcall CheckSkillAtPosition(::SGAMEDATA * pGame, D2UnitStrc * pUnit
           return 0;
         }
 
-        D2RoomStrc* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nCastX, nCastY);
+        ROOM* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nCastX, nCastY);
         if (!pRoom || D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom)) {
           return 0;
         }
@@ -419,7 +419,7 @@ uint32_t __fastcall CheckSkillAtPosition(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     POINT spawnPoint;
     spawnPoint.x = nTargetX;
     spawnPoint.y = nTargetY;
-    D2RoomStrc* pRoom = D2Common::Collision::GetFreeCoordinatesWithNeighboorRooms(D2Common::Units::UnitGetRoom(pUnit), &spawnPoint, D2Common::Units::GetUnitSizeX(pUnit), 0x3c01, 0);
+    ROOM* pRoom = D2Common::Collision::GetFreeCoordinatesWithNeighboorRooms(D2Common::Units::UnitGetRoom(pUnit), &spawnPoint, D2Common::Units::GetUnitSizeX(pUnit), 0x3c01, 0);
     // codegen-chosen: the failed checks jump into the last check's return, which the original lays out inline
     if (!pRoom) {
       goto reflection_failed;

@@ -73,8 +73,8 @@ BOOL __fastcall SendQuestBitsIfNeeded(::SGAMEDATA * pGame, D2UnitStrc * pUnit, v
 // A5Q6 Eve of Destruction. Per-player iterate callback: if the player is in LEVEL_TheWorldstoneChamber, spawn object class 0x235 (a Baal tentacle / channel object) ~5 tiles away. Helper for Q36_Callback_02's Baal-fight setup.
 // 1.14d mac: 0024421f
 BOOL __fastcall CreateObject0x235Tentacle4(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2RoomStrc* pSpawnRoom;
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pSpawnRoom;
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }
@@ -125,7 +125,7 @@ BOOL __fastcall SetStep0x2And0x3(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void *
       return 0;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }
@@ -279,7 +279,7 @@ void __fastcall SetCompleteForPartyMember(::SGAMEDATA * pGame, D2UnitStrc * pUni
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
@@ -398,7 +398,7 @@ BOOL __fastcall CheckWorldstoneChamber(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
       return 0;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }
@@ -439,7 +439,7 @@ void __fastcall CompleteQuestCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     D2QuestDataA5Q6Strc* pA5Q6Data = pQuestData->pQuestSpecificData.pA5Q6;
     NotifyPlayersAboutEvent(pQuestData->pGame, 0x13);
     if (pQuestData->bIsNotIntroduction != '\0') {
-      D2RoomStrc* pRoom;
+      ROOM* pRoom;
       bPlayerNotYetComplete = false;
       pRoom = D2Common::Units::UnitGetRoom(pQuestArgs->pTarget);
       pA5Q6Data->pRoomTarget = (uint8_t*)pRoom;
@@ -509,7 +509,7 @@ void __fastcall CompleteQuestCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
       return;
     }
 
-    D2RoomStrc* pMissileRoom = D2Common::Units::UnitGetRoom(pMissile);
+    ROOM* pMissileRoom = D2Common::Units::UnitGetRoom(pMissile);
     D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(pMissileRoom, 0);
 }
 
@@ -788,7 +788,7 @@ BOOL __fastcall OperateFuncWorldstoneLevelTransition(D2ObjectOperateFnArg * pOpe
       return 0;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pOperation->pAttacker);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pOperation->pAttacker);
     if (!pRoom) {
       return 0;
     }
@@ -897,9 +897,9 @@ void __fastcall InitFuncZoo(D2ObjectInitFnArg * pInitArg) {
 
 // A5Q6 Eve of Destruction. Spawns Tyrael (monster class 0x209... note: 0x209 here is the spawned NPC) as a Neutral monster ~5 tiles from the given unit in the Worldstone Chamber. Tyrael appears after Baal's death to open the portal home.
 // 1.14d mac: 0024403e
-void __fastcall SpawnTyrael(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2UnitStrc * pUnit) {
+void __fastcall SpawnTyrael(::SGAMEDATA * pGame, ROOM * pRoom, D2UnitStrc * pUnit) {
     POINT ptCoords;
-    D2RoomStrc* pSpawnRoom = 0;
+    ROOM* pSpawnRoom = 0;
     D2Common::Units::GetCoords(pUnit, &ptCoords);
     ptCoords.x += -5;
     ptCoords.y += -5;

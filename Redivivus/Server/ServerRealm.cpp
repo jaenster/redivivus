@@ -606,7 +606,7 @@ static int32_t __fastcall Chat(::SGAMEDATA * pGame, D2UnitStrc * pUnit, const ch
         const Session * s = FindSessionByCookie(pClient->dwPlayerData);
         CopyField(tAccount.sz, sizeof(tAccount.sz), s ? s->szAccount : "");
     }
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(pUnit);
     rd_player_info t;
     memset(&t, 0, sizeof(t));
     t.game_id = nGameId;

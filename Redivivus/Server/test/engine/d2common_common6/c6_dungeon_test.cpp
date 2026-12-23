@@ -7,7 +7,7 @@
 #include "Source/globals/globals.h"
 #include "Source/D2Common/D2Common.h"
 #include "Source/D2Common/D2RoomExStrc.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/DataTbls/LvlTbls.h"
 #include "Source/D2Common/Drlg/D2DrlgActStrc.h"
 #include "Source/D2Common/Drlg/D2DrlgLevelStrc.h"
@@ -48,29 +48,29 @@ struct Act {
         }
         return pLevel;
     }
-    D2RoomStrc * Load(D2RoomExStrc * pRoomEx) const {
+    ROOM * Load(D2RoomExStrc * pRoomEx) const {
         return Dun::DrlgRoomGetRoomFromActAndCoord(p, pRoomEx->sCoords.WorldPosition.x, pRoomEx->sCoords.WorldPosition.y);
     }
     int CountRooms() const {
         int n = 0;
-        for (D2RoomStrc * r = p->pRoom; r; r = r->pDrlgRoomNext) {
+        for (ROOM * r = p->pRoom; r; r = r->pDrlgRoomNext) {
             ++n;
         }
         return n;
     }
 };
 
-std::vector<D2RoomStrc *> & Calls() {
-    static std::vector<D2RoomStrc *> t;
+std::vector<ROOM *> & Calls() {
+    static std::vector<ROOM *> t;
     return t;
 }
 
-void __fastcall OnRoom(D2RoomStrc * pRoom) {
+void __fastcall OnRoom(ROOM * pRoom) {
     Calls().push_back(pRoom);
 }
 
 // A static-path unit standing at (nX, nY) in pRoom, linked into its unit list.
-D2cTestUnit * PlaceUnit(eD2UnitType eType, int nClass, D2RoomStrc * pRoom, int nX, int nY) {
+D2cTestUnit * PlaceUnit(eD2UnitType eType, int nClass, ROOM * pRoom, int nX, int nY) {
     D2cTestUnit * t = D2cMakeUnitAt(eType, nX, nY);
     t->u.nClassId = nClass;
     t->stat.pRoom = pRoom;
@@ -93,12 +93,12 @@ TEST_CASE("d2common: c6 dungeon the act callback sees every room AllocRoom makes
     const int nBefore = tAct.CountRooms();
     // SetActCallbackFunc stores it; AllocRoom (00619890) calls it with each new room.
     Dun::SetActCallbackFunc(tAct.p, OnRoom);
-    D2RoomStrc * pRoom = tAct.Load(pMoor->pRoomExFirst);
+    ROOM * pRoom = tAct.Load(pMoor->pRoomExFirst);
     REQUIRE(pRoom != nullptr);
     const int nMade = tAct.CountRooms() - nBefore;
     CHECK(nMade >= 1);
     CHECK((int)Calls().size() == nMade);
-    std::set<D2RoomStrc *> tSeen(Calls().begin(), Calls().end());
+    std::set<ROOM *> tSeen(Calls().begin(), Calls().end());
     CHECK(tSeen.size() == Calls().size());
     CHECK(tSeen.count(pRoom) == 1);
     for (size_t i = 0; i < Calls().size(); ++i) {
@@ -125,13 +125,13 @@ TEST_CASE("d2common: c6 dungeon stairs find the destination's warp unit and free
     D2DrlgLevelStrc * pMoor = tAct.Level(LEVEL_BloodMoor);
     REQUIRE(pMoor != nullptr);
     // The Blood Moor room whose warp node leads into the Den of Evil (levels.txt Vis/Warp).
-    D2RoomStrc * pRoom = nullptr;
+    ROOM * pRoom = nullptr;
     D2DrlgRoomExRoomTileNodeStrc * pNode = nullptr;
     for (D2RoomExStrc * r = pMoor->pRoomExFirst; r && !pNode; r = r->pRoomExNext) {
         if (r->nPresetType != 2) {
             continue;
         }
-        D2RoomStrc * pLoaded = tAct.Load(r);
+        ROOM * pLoaded = tAct.Load(r);
         for (D2DrlgRoomExRoomTileNodeStrc * n = pLoaded ? pLoaded->pRoomEx->pRoomTileNodes : nullptr; n; n = n->pRoomTileNext) {
             if (n->pRoomEx && n->pRoomEx->pLevel->eD2LevelId == LEVEL_DenOfEvil) {
                 pRoom = pLoaded;
@@ -142,7 +142,7 @@ TEST_CASE("d2common: c6 dungeon stairs find the destination's warp unit and free
     }
     REQUIRE(pNode != nullptr);
     const int nWarpId = pNode->pLvlWarpTxt->Id;
-    D2RoomStrc * pDest = tAct.Load(pNode->pRoomEx);
+    ROOM * pDest = tAct.Load(pNode->pRoomEx);
     REQUIRE(pDest != nullptr);
     int nOrth = -1;
     D2LvlWarpTxt * pBack = nullptr;

@@ -25,7 +25,7 @@ struct D2MissilesTxt;
 struct D2MonStats2Txt;
 struct D2MonStatsTxt;
 struct D2SkillsTxt;
-struct D2RoomStrc;
+struct ROOM;
 struct D2UnitStrc;
 struct D2MonsterRegionStrc;
 struct SGAMEDATA;
@@ -55,7 +55,7 @@ public:
 
 private:
     struct Saved {
-        D2RoomStrc * pRoom;
+        ROOM * pRoom;
         int32_t nX;
         int32_t nY;
         uint8_t aSeed[8];
@@ -88,7 +88,7 @@ public:
 
     // The player stands in a room of the asked level.
     bool Ok() const { return m_bMoved; }
-    D2RoomStrc * Room() const;
+    ROOM * Room() const;
     int32_t X() const;
     int32_t Y() const;
 
@@ -98,7 +98,7 @@ private:
     ::SGAMEDATA * m_pGame = nullptr;
     D2UnitStrc * m_pPlayer = nullptr;
     D2ClientStrc * m_pClient = nullptr;
-    D2RoomStrc * m_pHomeRoom = nullptr;
+    ROOM * m_pHomeRoom = nullptr;
     int32_t m_nHomeX = 0;
     int32_t m_nHomeY = 0;
     uint32_t m_nHomeFlagsEx = 0;
@@ -110,7 +110,7 @@ private:
 int32_t PlayerLevel(D2UnitStrc * pPlayer);
 // Whether the game has an active room at subtile (nX, nY), searched from pNear and its neighbours
 // (DungeonFindRoomGame): what a unit needs to be placed or to path there.
-bool RoomLoadedAt(D2RoomStrc * pNear, int32_t nX, int32_t nY);
+bool RoomLoadedAt(ROOM * pNear, int32_t nX, int32_t nY);
 
 // The monster region of a level (pGame->pMonsterRegion, made for every levels.txt row when the game
 // was created) and a room the spawner reads it through. The spawn paths that roll a monster from the
@@ -120,11 +120,11 @@ D2MonsterRegionStrc * MonsterRegion(::SGAMEDATA * pGame, int32_t eLevel);
 // A room of eLevel in a populated level with a monster region that can roll a monster, and a free
 // spot in it; null when the level is a town or its act could not be loaded. The room is activated
 // as SpawnUnit activates one, without a player in it.
-D2RoomStrc * PopulatedRoom(::SGAMEDATA * pGame, int32_t eLevel, int32_t * pX, int32_t * pY);
+ROOM * PopulatedRoom(::SGAMEDATA * pGame, int32_t eLevel, int32_t * pX, int32_t * pY);
 
 // The first object in pRoom or its adjacent rooms whose objects.txt OperateFn is nOperateFn (23 is
 // the waypoint), null when there is none.
-D2UnitStrc * FindObjectNear(D2RoomStrc * pRoom, int32_t nOperateFn);
+D2UnitStrc * FindObjectNear(ROOM * pRoom, int32_t nOperateFn);
 constexpr int32_t kOperateFnWaypoint = 23;
 
 // Populates pRoom and its adjacent rooms as the server populates a newly activated room
@@ -136,7 +136,7 @@ constexpr int32_t kOperateFnWaypoint = 23;
 // which advance; what spawns besides the presets differs between runs in different orders.
 class PopulateScope {
 public:
-    PopulateScope(::SGAMEDATA * pGame, D2RoomStrc * pRoom);
+    PopulateScope(::SGAMEDATA * pGame, ROOM * pRoom);
     ~PopulateScope();
     PopulateScope(const PopulateScope &) = delete;
     PopulateScope & operator=(const PopulateScope &) = delete;
@@ -150,7 +150,7 @@ private:
         std::vector<uint8_t> aBytes;
     };
     ::SGAMEDATA * m_pGame = nullptr;
-    std::vector<D2RoomStrc *> m_aRooms;
+    std::vector<ROOM *> m_aRooms;
     std::vector<Region> m_aRegions;
     std::set<std::pair<int32_t, uint32_t>> m_tBefore;
     RoomSeedScope m_tSeeds;
@@ -212,15 +212,15 @@ public:
     // unused items); returns how many ran.
     int32_t RunUntilPeriod(uint32_t nPeriod);
     // Keeps a room activated after the scope began as the pinned ones: not freed, not populated.
-    void Pin(D2RoomStrc * pRoom);
+    void Pin(ROOM * pRoom);
     // Whether pRoom is pinned: active when the scope began, or Pin()ned since.
-    bool Pinned(D2RoomStrc * pRoom) const;
+    bool Pinned(ROOM * pRoom) const;
     // Whether pRoom is still on its act's active room list (FreeIdleRooms takes it off).
-    bool RoomActive(D2DrlgActStrc * pAct, D2RoomStrc * pRoom) const;
+    bool RoomActive(D2DrlgActStrc * pAct, ROOM * pRoom) const;
 
 private:
     struct PinnedRoom {
-        D2RoomStrc * pRoom;
+        ROOM * pRoom;
         int32_t nIdleTicks;
         int32_t nFlags;
     };
@@ -346,7 +346,7 @@ bool PickUpDuringTrade(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc * p
 // the level's entry room and the free spot Dungeon::SpawnUnit gives (the way InitLevel places a unit:
 // FindSpawnLocationInLevel, then GetFreeCoordinatesWithNeighboorRooms with mask 0x1c09), which also
 // serves a town or a level whose monster region rolls nothing. *pPopulated says which one it was.
-D2RoomStrc * SpawnRoom(::SGAMEDATA * pGame, int32_t eLevel, int32_t * pX, int32_t * pY, bool * pPopulated = nullptr);
+ROOM * SpawnRoom(::SGAMEDATA * pGame, int32_t eLevel, int32_t * pX, int32_t * pY, bool * pPopulated = nullptr);
 
 // The deferred inventory pass the frame's unit update runs (ProcessInventoryUpdates, from
 // ClearUpdateData): clears the pick-up and put commands (ITEMCMD_*) and flags the item moves left on
@@ -375,7 +375,7 @@ public:
     D2UnitStrc * Unit() const;
     D2ClientStrc * Client() const;
     D2GamePlayersTest::TestPlayer & Player() const { return *m_pPlayer; }
-    D2RoomStrc * Room() const;
+    ROOM * Room() const;
     int32_t X() const;
     int32_t Y() const;
     // Moves the player to subtile (nX, nY) (RelocateUnit, the spot kept as given if free, else the

@@ -620,7 +620,7 @@ uint32_t __stdcall GetEffectiveVolume() {
 // 1.14d mac: 002e97f7
 BOOL __fastcall OpenAndStreamFile(struct D2SoundSmpStrc * pSoundSmp, char * szText, int32_t nStreamStartPos, int32_t bIsLooping) {
     int32_t nLine;
-    D2MPQFileStrc* pArchive;
+    FILEREC* pArchive;
     if (!pSoundSmp) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3db);
       exit(-1);

@@ -74,7 +74,7 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2DrlgTileGridStrc) == 0x2c, "D2_NE
 
 #ifndef RECON_FPTD_fAutoMap
 #define RECON_FPTD_fAutoMap
-typedef void (__stdcall *fAutoMap)(D2RoomStrc * pDrlgRoomEx);
+typedef void (__stdcall *fAutoMap)(ROOM * pDrlgRoomEx);
 #endif
 
 #ifndef RECON_FPTD_fTownAutoMap
@@ -1093,7 +1093,7 @@ void __fastcall GrowTileDataArray(D2PoolManagerStrc * pMemory, D2DrlgTileGridStr
     pRoomTiles->nRoofTilesCount += nAdditionalTiles;
 }
 
-int __fastcall GetRoomShadowCount(D2RoomStrc * pRoom) {
+int __fastcall GetRoomShadowCount(ROOM * pRoom) {
     if (!pRoom) {
       return 0;
     }

@@ -16,7 +16,7 @@
 
 // Forward declarations
 struct D2RoomCoordListStrc;
-struct D2RoomStrc;
+struct ROOM;
 struct D2UnitStrc;
 struct D2UnknownCreateMonsterStrc;
 struct SGAMEDATA;
@@ -38,23 +38,23 @@ BOOL __fastcall SpawnMinionsBySlot(::SGAMEDATA * pGame, struct D2UnitStrc * pUni
 BOOL __fastcall SpawnMinionsByPattern(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nClassId, eD2MonsterAnimMode eMode, int32_t nMinionCount, int32_t nSpawnX, int16_t wFlags);
 // Finds a non-colliding spawn coordinate within a room by scanning floor tiles diagonally. Picks a random starting tile (seeded from pRoom->sSeed), then iterates all floor tiles wrapping around, looking for a walkable tile (flag bit 1) whose centre is not collision-blocked for monsters; then checks each of the four diagonal neighbours for full-width player collision clearance. Writes the first clear position to *pX/*pY and returns TRUE. Returns FALSE if no tile qualifies or the room has no floor tiles.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a4q1.cpp
-BOOL __stdcall FindDiagonalNonCollisionCoords(struct D2RoomStrc * pRoom, int * pX, int * pY);
+BOOL __stdcall FindDiagonalNonCollisionCoords(struct ROOM * pRoom, int * pX, int * pY);
 // Server-side monster spawner. Validates classId against MonStats/MonStats2 tables, derives the spawn collision mask from MonStats2.spawnCol, and computes the legal spawn rectangle (from the supplied coord-list rect or the room's own coords, transformed room->world). Searches outward in a spiraling ring (radius step 3, up to nSpawnRadius*3), advancing a walk cursor via the room RNG, testing each candidate with PtInRect, optional grid-zone match, CanSpawnMonsterAt and a width collision check; certain class ranges use FindDiagonalNonCollisionCoords instead. On finding a free tile it creates the UNIT_MONSTER (unless flag bit0 set), bumps the region spawn count, assigns AI param, sets alignment from MonStats.Align, applies special umods (unless bit1), attaches quest hooks (OnCreateAttachQuests) and spawns the minion group (unless bit6). Returns the new unit, a sentinel (flag bit0), or NULL on failure.
 struct D2UnitStrc * __fastcall CreateMonster(struct D2UnknownCreateMonsterStrc * pMonsterSpawnData);
-struct D2UnitStrc * __fastcall SpawnMonsterAtRoomPos(::SGAMEDATA * pGame, struct D2RoomStrc * pRoom, int32_t nX, int32_t nY, uint32_t nClassId, eD2MonsterAnimMode eMode, int32_t nSpawnRadius, int16_t nFlags);
+struct D2UnitStrc * __fastcall SpawnMonsterAtRoomPos(::SGAMEDATA * pGame, struct ROOM * pRoom, int32_t nX, int32_t nY, uint32_t nClassId, eD2MonsterAnimMode eMode, int32_t nSpawnRadius, int16_t nFlags);
 struct D2UnitStrc * __fastcall SpawnMonsterAtCoordList(::SGAMEDATA * pGame, struct D2RoomCoordListStrc * pCoordList, struct D2UnitStrc * pUnit, int32_t nClassId, eD2MonsterAnimMode eMode, int32_t nSpawnRadius, int16_t nFlags);
 // Thin wrapper: builds a spawn-args struct and tail-calls CreateMonster (already fixed to return D2UnitStrc*), but drops the call's result as a bare statement. Passes it straight through.
-struct D2UnitStrc * __fastcall SpawnMonsterInRoomCoordList(::SGAMEDATA * pGame, struct D2RoomStrc * pRoom, struct D2RoomCoordListStrc * pCoordList, int32_t nX, int32_t nY, uint32_t nClassId, eD2MonsterAnimMode eMode, int32_t nSpawnRadius, int16_t nFlags);
+struct D2UnitStrc * __fastcall SpawnMonsterInRoomCoordList(::SGAMEDATA * pGame, struct ROOM * pRoom, struct D2RoomCoordListStrc * pCoordList, int32_t nX, int32_t nY, uint32_t nClassId, eD2MonsterAnimMode eMode, int32_t nSpawnRadius, int16_t nFlags);
 // Thin wrapper: builds a spawn-args struct and tail-calls CreateMonster (already fixed to return D2UnitStrc*), but drops the call's result as a bare statement. Passes it straight through.
-struct D2UnitStrc * __fastcall SpawnMonsterAtRoomPosSimple(::SGAMEDATA * pGame, struct D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t nClassId, eD2MonsterAnimMode eMode, int16_t nFlags);
+struct D2UnitStrc * __fastcall SpawnMonsterAtRoomPosSimple(::SGAMEDATA * pGame, struct ROOM * pRoom, int32_t nX, int32_t nY, int32_t nClassId, eD2MonsterAnimMode eMode, int16_t nFlags);
 // Thin wrapper: builds a spawn-args struct and tail-calls CreateMonster (already fixed to return D2UnitStrc*), but drops the call's result as a bare statement. Passes it straight through.
-struct D2UnitStrc * __fastcall SpawnMonsterAtRoomPosGuid(::SGAMEDATA * pGame, struct D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t nClassId, eD2MonsterAnimMode eMode, int32_t nGUID, int32_t nSpawnRadius, int16_t nFlags);
-struct D2UnitStrc * __fastcall SpawnMonsterSetOwnOwner(::SGAMEDATA * pGame, struct D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t nClassId, eD2MonsterAnimMode eMode, int32_t nSpawnRadius, BOOL bTransferBoss, int16_t wFlags);
+struct D2UnitStrc * __fastcall SpawnMonsterAtRoomPosGuid(::SGAMEDATA * pGame, struct ROOM * pRoom, int32_t nX, int32_t nY, int32_t nClassId, eD2MonsterAnimMode eMode, int32_t nGUID, int32_t nSpawnRadius, int16_t nFlags);
+struct D2UnitStrc * __fastcall SpawnMonsterSetOwnOwner(::SGAMEDATA * pGame, struct ROOM * pRoom, int32_t nX, int32_t nY, int32_t nClassId, eD2MonsterAnimMode eMode, int32_t nSpawnRadius, BOOL bTransferBoss, int16_t wFlags);
 BOOL __fastcall SpawnMinionsAtXY(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nX, int32_t nY, int32_t nClassId, eD2MonsterAnimMode eMode, int32_t nSpawnRadius, int32_t nMinionCount, int16_t nFlags);
-BOOL __fastcall SpawnMonsterAtUnitOffset(::SGAMEDATA * pGame, struct D2RoomStrc * pRoom, int32_t nOffsetX, int32_t nOffsetY, struct D2UnitStrc * pUnit, int32_t nClassId, eD2MonsterAnimMode eMode, int * pSpawnData, uint16_t wFlags);
-BOOL __fastcall SpawnPredefinedAtUnit(::SGAMEDATA * pGame, struct D2RoomStrc * pRoom, int32_t nUnused1, int32_t nUnused2, struct D2UnitStrc * pUnit, int32_t nClassId, uint16_t wFlags);
+BOOL __fastcall SpawnMonsterAtUnitOffset(::SGAMEDATA * pGame, struct ROOM * pRoom, int32_t nOffsetX, int32_t nOffsetY, struct D2UnitStrc * pUnit, int32_t nClassId, eD2MonsterAnimMode eMode, int * pSpawnData, uint16_t wFlags);
+BOOL __fastcall SpawnPredefinedAtUnit(::SGAMEDATA * pGame, struct ROOM * pRoom, int32_t nUnused1, int32_t nUnused2, struct D2UnitStrc * pUnit, int32_t nClassId, uint16_t wFlags);
 // Spawns a random spawnable monster at (nX, nY) in pRoom. Reads the level's valid monster list from LevelsTxt; asserts nValidMonCount > 0. Picks a random starting index via the room seed, then walks the monster list cyclically until it finds an entry with isSpawn != 0 (up to nValidMonCount attempts). Fills D2UnknownCreateMonsterStrc (Neutral mode, radius 5) and calls CreateMonster. Returns TRUE if a unit was created, FALSE if no spawnable monster found or nValidMonCount==0. Halts on bad list state.
-BOOL __fastcall SpawnRandomMonster(::SGAMEDATA * pGame, struct D2RoomStrc * pRoom, int32_t nX, int32_t nY);
+BOOL __fastcall SpawnRandomMonster(::SGAMEDATA * pGame, struct ROOM * pRoom, int32_t nX, int32_t nY);
 #endif // D2_MODULE_D2Game
 // 4 internal functions (defined in .cpp)
 

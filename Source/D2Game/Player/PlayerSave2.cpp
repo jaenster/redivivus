@@ -1497,7 +1497,7 @@ void __fastcall SetStatsAndHotkeys(::SGAMEDATA * pGameStrc, D2UnitStrc * pUnit, 
 
 // Loads a player from a modern .d2s save buffer into a live server unit (fastcall pGame,pClient,pSaveHeader,nSaveDataOffset,ppUnit). Parses the header and creates the unit (ParseHeaderAndCreateUnit), then sequentially reads quests, waypoints, intro/NPC-greeting flags, stats, hard skills, items, corpse, mercenary, and golem from the buffer, threading a moving read pointer between pSaveHeader and the buffer end. Records pre-load HP/mana and restores them via SetStatsAndHotkeys on success. On parse error 2 at end-of-buffer it creates a fresh character. On any failure it frees the partially-built unit (and its DRLG room) and unlinks it from the client; returns gdwPlayerSaveVersion[errorCode] (0 = success). Writes the loaded unit to *ppUnit.
 // 1.14d mac: 0020d707
-int32_t __fastcall LoadModernFormat(::SGAMEDATA * pGame, D2ClientStrc * pClient, D2SaveFileHeaderStrc * pSaveHeader, int32_t nSaveDataOffset, D2UnitStrc * * ppUnit, D2RoomStrc * pRoom, uint32_t nSpawnX, uint32_t nSpawnY) {
+int32_t __fastcall LoadModernFormat(::SGAMEDATA * pGame, D2ClientStrc * pClient, D2SaveFileHeaderStrc * pSaveHeader, int32_t nSaveDataOffset, D2UnitStrc * * ppUnit, ROOM * pRoom, uint32_t nSpawnX, uint32_t nSpawnY) {
     // Static local variables (originally global data)
     static uint32_t gdwPlayerSaveVersion[27] = {
     0x0,

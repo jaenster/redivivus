@@ -53,7 +53,7 @@ namespace D2Common::Drlg::DrlgRoom {
 
 // Find destination room via warp tile links: scan src room's tile grid for a tile whose shadow level id matches eLevel, then follow its room link and locate the reverse link tile to fetch orth pointer and destination RoomEx. Initializes destination room on demand.
 // 1.14d mac: 00150e69
-D2RoomStrc * __fastcall GetWarpDestinationRoom(D2RoomExStrc * pRoomEx, eD2LevelId eLevel, int * ppOrth, D2LvlWarpTxt * * ppRoomEx) {
+ROOM * __fastcall GetWarpDestinationRoom(D2RoomExStrc * pRoomEx, eD2LevelId eLevel, int * ppOrth, D2LvlWarpTxt * * ppRoomEx) {
     D2DrlgRoomExRoomTileNodeStrc* pRoomTileNode = pRoomEx->pRoomTileNodes;
     while (true) {
       if (!pRoomTileNode) {
@@ -131,7 +131,7 @@ void __fastcall UpdateWarpRoomExSelect(D2RoomExStrc * pRoomEx, eD2LevelId eLevel
 
 // 1.14d mac: 00150f0a
 // Initializes the room's runtime data and returns its room.
-static inline D2RoomStrc * InitAndGetRoomInline(D2RoomExStrc * pRoomEx) {
+static inline ROOM * InitAndGetRoomInline(D2RoomExStrc * pRoomEx) {
     DUNGEON::Dungeon::InitRoomEx(pRoomEx);
     return pRoomEx->pRoom;
 }
@@ -368,10 +368,10 @@ static D2RoomExStrc * sCheckWarpFlagsAgainstVis(D2DrlgLevelStrc * pLevel) {
 // - If Position != 0: uses waypoint room (type 0xD) or random preset spawn.
 // - If Position == 0: tries waypoint, then validates warps, then level center,
 //   then random room as fallback.
-// Outputs world X/Y and returns the D2RoomStrc.
+// Outputs world X/Y and returns the ROOM.
 // Callers: FindActSpawnLocation, SpawnUnit
 // 1.14d mac: 00150f4c
-D2RoomStrc * __fastcall FindSpawnLocationInLevel(D2DrlgStrc * pDrlg, eD2LevelId eLevel, int32_t nSpawnTypeOrMode, int * pX, int * pY) {
+ROOM * __fastcall FindSpawnLocationInLevel(D2DrlgStrc * pDrlg, eD2LevelId eLevel, int32_t nSpawnTypeOrMode, int * pX, int * pY) {
     D2RoomExStrc* pFoundRoomEx;
     D2LevelDefsTxt* pLevelDefs = DATATBLS::LvlTbls::LevelDefsGetLine(eLevel);
     *pX = -1;
@@ -451,7 +451,7 @@ D2RoomExStrc * __fastcall AllocRoomEx(D2DrlgLevelStrc * pLevel, int nPresetType)
     return pRoomEx;
 }
 
-// Detaches a D2RoomExStrc from its active D2RoomStrc. Clears pRoom pointer, stores (eFlags & 1) into dwOtherFlags. If ROOMEX_FLAG_0x100000 is set, calls FreeRoomEx with bServerSide derived from nUnused.
+// Detaches a D2RoomExStrc from its active ROOM. Clears pRoom pointer, stores (eFlags & 1) into dwOtherFlags. If ROOMEX_FLAG_0x100000 is set, calls FreeRoomEx with bServerSide derived from nUnused.
 void __fastcall FreeDrlgRoomEx(D2RoomExStrc * pRoomEx, int32_t nUnused, uint32_t eFlags) {
     pRoomEx->pRoom = 0;
     pRoomEx->dwOtherFlags = eFlags & 1;
@@ -824,7 +824,7 @@ eD2LevelId __fastcall GetLevelId(D2RoomExStrc * pRoomEx) {
 eD2LevelId __fastcall GetWarpDestinationLevel(D2RoomExStrc * pRoomEx, eD2LevelId eLevel) {
     int pOrth;
     D2LvlWarpTxt* pRoomExDest;
-    D2RoomStrc* pRoom = GetWarpDestinationRoom(pRoomEx, eLevel, &pOrth, &pRoomExDest);
+    ROOM* pRoom = GetWarpDestinationRoom(pRoomEx, eLevel, &pOrth, &pRoomExDest);
     if (!pRoom) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x25c);
       exit(-1);
@@ -927,12 +927,12 @@ int32_t __fastcall GetRoomsNearCount(D2RoomExStrc * pRoomEx) {
 }
 
 // 1.14d mac: 00150025
-int32_t __fastcall GetRealRoomsNearCount(D2RoomExStrc * pRoomEx, D2RoomStrc * * ppRoomList) {
+int32_t __fastcall GetRealRoomsNearCount(D2RoomExStrc * pRoomEx, ROOM * * ppRoomList) {
     int32_t iNullFill;
     int nIndex;
     int32_t nRealCount = 0;
     for (nIndex = 0; nIndex < pRoomEx->nDrlgRoomsExNearCount; nIndex++) {
-      D2RoomStrc* pRoom;
+      ROOM* pRoom;
       pRoom = pRoomEx->ppDrlgRoomsExNear[nIndex]->pRoom;
       if (pRoom) {
         ppRoomList[nRealCount] = pRoom;
@@ -1076,7 +1076,7 @@ D2PresetUnitStrc * __fastcall GetPresetUnits(D2RoomExStrc * pRoomEx) {
 }
 
 // 1.14d mac: 001504c3 D2Common::Drlg::DrlgRoom::SetRoom
-void __fastcall SetRoom(D2RoomExStrc * pRoomEx, D2RoomStrc * pRoom) {
+void __fastcall SetRoom(D2RoomExStrc * pRoomEx, ROOM * pRoom) {
     pRoomEx->pRoom = pRoom;
 }
 

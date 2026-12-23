@@ -624,7 +624,7 @@
         "CreatePlayerInventory"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2StatListExStrc",
         "D2UnitStrc",
         "int32_t"
@@ -679,7 +679,7 @@
         "RemoveUnitFromRoom"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc"
       ],
       "dh": "1a8c61ec",
@@ -1537,7 +1537,7 @@
         "SetItemDataPage"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eInventoryPage",
         "int32_t",
@@ -1677,7 +1677,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitDataItemDetailsStrc",
         "D2UnitStrc",
         "int32_t",

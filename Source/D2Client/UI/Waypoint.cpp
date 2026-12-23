@@ -194,7 +194,7 @@ void __stdcall SendClosePacket() {
     }
 
     pPlayerUnit_lcl = UNIT::Player::GetPlayerUnitUI();
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pPlayerUnit_lcl);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pPlayerUnit_lcl);
     if (!pRoom) {
       return;
     }
@@ -343,7 +343,7 @@ void __stdcall PopulateList() {
 }
 
 void __stdcall SetWaypointAreaToPlayerAct() {
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     eD2LevelId eLevel;
     D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
     if (pUnit) {
@@ -524,7 +524,7 @@ void __stdcall SendOpenPacket() {
     }
 
     pPlayerUnit_lcl = UNIT::Player::GetPlayerUnitUI();
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pPlayerUnit_lcl);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pPlayerUnit_lcl);
     if (!pRoom) {
       return;
     }
@@ -535,7 +535,7 @@ void __stdcall SendOpenPacket() {
 
 // 1.14d mac: 000fbd71
 void __fastcall Init(uint8_t * pPacket) {
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     eD2LevelId eLevel;
     DWORD dwUiResult;
     dwUiResult = ui::SetUIFlag(UI_WAYPOINT, UI_SET, 1);

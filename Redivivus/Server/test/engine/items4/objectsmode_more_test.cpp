@@ -22,7 +22,7 @@ bool InteractsWith(D2UnitStrc * pPlayer, eD2UnitType eType, uint32_t nGuid) {
     return SUnit::GetInteractInfo(pPlayer, &eHas, &nHas) && eHas == eType && nHas == nGuid;
 }
 
-bool HasWarp(D2RoomStrc * pRoom) {
+bool HasWarp(ROOM * pRoom) {
     for (D2UnitStrc * p = pRoom ? pRoom->pUnitList : nullptr; p; p = p->pRoomNext) {
         if (UnitGetType(p) == UNIT_WARP) {
             return true;
@@ -109,9 +109,9 @@ TEST_CASE("items4: an opened waygate takes the warp in its room or a neighbour, 
     D2UnitStrc * pGate = d2game_objects::SpawnObject(tPlayer.pUnit, nClass, 3, 3);
     REQUIRE(pGate != nullptr);
     D2Common::Units::ChangeAnimMode(pGate, 2);
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(pGate);
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(pGate);
     bool bWarp = HasWarp(pRoom);
-    D2RoomStrc ** ppNear = nullptr;
+    ROOM ** ppNear = nullptr;
     int nNear = 0;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppNear, &nNear);
     for (int i = 0; i < nNear; i++) {

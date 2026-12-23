@@ -131,18 +131,18 @@ BOOL __stdcall AllocEntry(D2TileLibraryEntryStrc * pTile, uint32_t dwFlags, uint
     pTile->pSubTiles = pCacheData;
     memset(pCacheData, 0, nCacheSize);
 #endif
-    BOOL bFileExists = D2Hell::CheckIfFileExists(nullptr, pTile->szFilePath, (D2MPQFileStrc**)&pTileSlot, 0);
+    BOOL bFileExists = D2Hell::CheckIfFileExists(nullptr, pTile->szFilePath, (FILEREC**)&pTileSlot, 0);
     if (!bFileExists) {
       return 0;
     }
 
-    D2Hell::D2FileSeekFile(nullptr, (D2MPQFileStrc*)pTileSlot, pTile->dwBlockDataOffset, nullptr, 0);
+    D2Hell::D2FileSeekFile(nullptr, (FILEREC*)pTileSlot, pTile->dwBlockDataOffset, nullptr, 0);
 #if D2_ARCH_X86
-    D2Hell::D2FileReadFile(nullptr, (D2MPQFileStrc*)pTileSlot, pTile->pSubTiles, pTile->nBlockDataSize);
+    D2Hell::D2FileReadFile(nullptr, (FILEREC*)pTileSlot, pTile->pSubTiles, pTile->nBlockDataSize);
 #elif D2_ARCH_X64 || D2_ARCH_ARM64
-    D2Hell::D2FileReadFile(nullptr, (D2MPQFileStrc*)pTileSlot, Tilecmp::TILECMP_GetSubTileBlock(pTile), pTile->nBlockDataSize);
+    D2Hell::D2FileReadFile(nullptr, (FILEREC*)pTileSlot, Tilecmp::TILECMP_GetSubTileBlock(pTile), pTile->nBlockDataSize);
 #endif
-    D2Hell::D2FileCloseFile(nullptr, (D2MPQFileStrc*)pTileSlot);
+    D2Hell::D2FileCloseFile(nullptr, (FILEREC*)pTileSlot);
     Tilecmp::RelocateSubTilePixelData(pTile);
     return 1;
 }
@@ -155,7 +155,7 @@ void __stdcall FreeEntry(D2TileLibraryEntryStrc * pTile) {
 
 // Reads the 0x114-byte DT1 header of szFilename and returns the size of its minimal form: numTiles (dword at header offset 0x10c) * 0x60 + 0x114, or 0 when the file cannot be opened. Frame is SUB ESP,0x11c: [EBP-0x11c] holds the archive handle CheckIfFileExists writes back, [EBP-0x118..EBP-0x5] the 0x114 header buffer, [EBP-0x4] the /GS cookie. The former ESI parameter was a phantom: no instruction between 005fdf80 and 005fdff8 reads or writes ESI, so it was never an incoming argument; it only forwarded into D2FileReadFile's own phantom ESI slot. Removed 2026.09.08. Return storage is pinned to EAX because the tail CALL 00681a48 (GuardStack, MSVC __security_check_cookie) preserves EAX and the computed size is the return value.
 int __fastcall LoadFromFile(char * szFilename) {
-    D2MPQFileStrc* pFile;
+    FILEREC* pFile;
     char aFileHeader[276];
     BOOL bFileExistsResult = D2Hell::CheckIfFileExists(nullptr, szFilename, &pFile, 0);
     if (!bFileExistsResult) {
@@ -557,12 +557,12 @@ static D2CelFileCacheEntryStrc * __stdcall sLoadDCC(D2GfxDataStrc * pGfxData, ch
           pCacheEntry->byCacheFlags |= 1;
         }
       } else {
-        Fog::Source::SFile::SFileOpenFileThunk(szText, (D2MPQFileStrc**)&szText);
+        Fog::Source::SFile::SFileOpenFileThunk(szText, (FILEREC**)&szText);
         if (szText) {
           uint32_t aHeader[7];
           memset(aHeader, 0, sizeof(aHeader));
-          Fog::Source::SFile::ErrorManagerFReadFile((D2MPQFileStrc*)szText, aHeader, 0x18, nullptr, nullptr, nullptr, 0);
-          uint32_t nFileSize = Fog::Source::SFile::ErrorManagerFGetFileSize((D2MPQFileStrc*)szText, nullptr);
+          Fog::Source::SFile::ErrorManagerFReadFile((FILEREC*)szText, aHeader, 0x18, nullptr, nullptr, nullptr, 0);
+          uint32_t nFileSize = Fog::Source::SFile::ErrorManagerFGetFileSize((FILEREC*)szText, nullptr);
           pCacheEntry->nDirections = aHeader[4];
           pCacheEntry->nFramesPerDirection = aHeader[5];
           pCacheEntry->dwFlags = aHeader[1];
@@ -574,8 +574,8 @@ static D2CelFileCacheEntryStrc * __stdcall sLoadDCC(D2GfxDataStrc * pGfxData, ch
             exit(-1);
           }
 
-          Fog::Source::SFile::ErrorManagerFReadFile((D2MPQFileStrc*)szText, gdwSpriteCacheThreshold, nTotalFrames * sizeof(uint32_t), nullptr, nullptr, nullptr, 0);
-          Fog::Source::SFile::ErrorManagerFCloseFile((D2MPQFileStrc*)szText);
+          Fog::Source::SFile::ErrorManagerFReadFile((FILEREC*)szText, gdwSpriteCacheThreshold, nTotalFrames * sizeof(uint32_t), nullptr, nullptr, nullptr, 0);
+          Fog::Source::SFile::ErrorManagerFCloseFile((FILEREC*)szText);
           if (pCacheEntry->nDirections >= 0x21) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x449);
             exit(-1);

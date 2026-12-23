@@ -18,7 +18,7 @@
 struct D2InventoryStrc;
 struct D2ItemsTxt;
 struct D2ParsedTreasureClassStrc;
-struct D2RoomStrc;
+struct ROOM;
 struct D2SeedStrc;
 struct D2UnitDataItemDetailsStrc;
 struct D2UnitStrc;
@@ -47,7 +47,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ItemGenContextStrc {
     /* 0x18 */ int dwMode;
     /* 0x1C */ int nPosX;
     /* 0x20 */ int nPosY;
-    /* 0x24 */ struct D2RoomStrc * pDrlgRoom;
+    /* 0x24 */ struct ROOM * pDrlgRoom;
     /* 0x28 */ uint16_t usually_one;
     /* 0x2A */ short wItemFormat;
     /* 0x2C */ int bFromCustomData; // Nonzero => item built from custom/preset data (save load, transmute, named/ear item) rather than a fresh random drop; gates seed/flag/durability copy in CreateItemInstance (read as *(int*)&somethingCustom)
@@ -86,9 +86,9 @@ namespace D2Game::ITEMS::Items::Drop {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 int GetItemsTxtCount();
 void __fastcall AddToDropList(int * pnDropCount, uint32_t * pDropListArr, uint32_t dwItemTxtEntry, uint32_t dwWeightOffset);
-void __fastcall InitDroppedItem(struct D2UnitStrc * pUnit, ::SGAMEDATA * pGame, int32_t dwUnitGUID, struct D2RoomStrc * dwUnused);
+void __fastcall InitDroppedItem(struct D2UnitStrc * pUnit, ::SGAMEDATA * pGame, int32_t dwUnitGUID, struct ROOM * dwUnused);
 // Find collision-free coords near drop point. Offset (+2,+3), check if better room exists, then scan for free space using SPAWN_ITEM_COLLISION + COLLISION_ITEMS flags. Returns room or NULL if no space found.
-struct D2RoomStrc * __fastcall FindBestSpotToSpawnItem(struct D2RoomStrc * pRoom, POINT * pPoint, POINT * pNewPosition, uint32_t nCollisionMask, uint8_t nMaxSearchRadius);
+struct ROOM * __fastcall FindBestSpotToSpawnItem(struct ROOM * pRoom, POINT * pPoint, POINT * pNewPosition, uint32_t nCollisionMask, uint8_t nMaxSearchRadius);
 // Selects a random exceptional-tier item class index for a drop roll. Iterates the exceptional slice of the Items txt table (between the exceptional and elite size offsets), filters candidates via MONSTER_ShouldSpawnSuperUnique against level/TC constraints, respects the expansion flag, then picks one uniformly at random using the D2SeedStrc PRNG (power-of-two fast path or modulo). Returns the Items txt index of the chosen class, or -1 if none qualify.
 int32_t __fastcall RollArmorItemClass(::SGAMEDATA * pGame, struct D2SeedStrc * pSeed, int32_t nItemLevel, int32_t nItemTypeFilter, int32_t bSkipRarityRoll);
 // Selects a random normal-tier item class index for a drop roll. Iterates the normal slice of the Items txt table (between the normal-start and exceptional-start size offsets), filters candidates via MONSTER_ShouldSpawnSuperUnique against level/TC constraints, respects the expansion flag, then picks one uniformly at random using the D2SeedStrc PRNG (power-of-two fast path or modulo). Returns the Items txt index of the chosen class, or -1 if none qualify. Structurally identical to ITEMDROP_RollExceptionalItemClass but over the normal tier.
@@ -126,25 +126,25 @@ void __fastcall RefreshQuantity(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 int32_t __fastcall AdjustDrop(int32_t nMagicFind, int32_t nDiminishFactor, int32_t nMFAdjusted);
 // Calculates the game-frame at which a ground item should despawn. Quest items never expire (returns 0). Unique/set quality: +30000 frames. High-tier quality (5–9): +45000. Gold &gt;10000: +45000. Socketable items: +30000. All others: +15000.
 int32_t __fastcall CalcDespawnTimer(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
-void __fastcall DropItem(::SGAMEDATA * pGame, struct D2UnitStrc * pSourceUnit, struct D2UnitStrc * pUnit, struct D2RoomStrc * pRoom, int32_t x, int32_t y);
+void __fastcall DropItem(::SGAMEDATA * pGame, struct D2UnitStrc * pSourceUnit, struct D2UnitStrc * pUnit, struct ROOM * pRoom, int32_t x, int32_t y);
 // Scans all rooms in an act and despawns expired ground items. For each UNIT_ITEM whose despawn frame (stored in nLinkedPortalY) has passed, removes it from collision, detaches it from any owner inventory via unit iteration, and frees the server unit.
 void __fastcall FreeUnusedItems(::SGAMEDATA * pGame, int32_t nAct);
 void __fastcall RemoveRuneword(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 // Deserialises a saved item into a live server unit. Validates game pointer and classId bounds, allocates a unit via CreateUnit, loads save-data blob via LoadFromSaveData, sets SERVER/clears NEW flags, refreshes durability and quantity. Returns null on any failure and frees the partially-created unit.
-struct D2UnitStrc * __fastcall ITEMSCreateEx(::SGAMEDATA * pGame, struct D2RoomStrc * pRoom, uint8_t * pSaveData, size_t nSaveDataSize, uint32_t bCheckItemHeader, struct D2UnitDataItemDetailsStrc * pUnitDataItemDetails, int * pnBytesConsumed, uint32_t nVersion);
+struct D2UnitStrc * __fastcall ITEMSCreateEx(::SGAMEDATA * pGame, struct ROOM * pRoom, uint8_t * pSaveData, size_t nSaveDataSize, uint32_t bCheckItemHeader, struct D2UnitDataItemDetailsStrc * pUnitDataItemDetails, int * pnBytesConsumed, uint32_t nVersion);
 // Low-level item instance creator. Allocates D2UnitStrc (type 4), initializes unit fields, sets item data fields (classId, flags, quality, graphic, colors), links to owner inventory. Does NOT apply affixes - just base structure.
 // @sourcefile .\ITEMS\Items.cpp
 struct D2UnitStrc * __fastcall CreateItemInstance(::SGAMEDATA * pGame, struct D2ItemGenContextStrc * pItemGenCtx, int32_t bFromCustomData);
 // Spawns a single randomly-rolled item at or near pCoords inside pRoom. Derives item level from the room's level entry clamped to [1,64], rolls an item class via sRollItemClassByLevel, searches for a collision-free spawn tile, then creates the item instance via CreateItemInstance. If pItemGenCtxOut is non-null, copies the item-gen context (0x21 dwords) out to it. Returns the created item, or null when no free tile is found. Operates server-side; uses room seed for RNG.
-struct D2UnitStrc * __fastcall SpawnRandomItemInRoom(::SGAMEDATA * pGame, struct D2RoomStrc * pRoom, POINT * pCoords, struct D2ItemGenContextStrc * pItemGenCtxOut);
+struct D2UnitStrc * __fastcall SpawnRandomItemInRoom(::SGAMEDATA * pGame, struct ROOM * pRoom, POINT * pCoords, struct D2ItemGenContextStrc * pItemGenCtxOut);
 // Spawns a gold item at or near pCoords in pRoom. Derives monster level from the room's level ID and game difficulty, resolves a nearby open tile via GetFreeCoordinatesWithFieldCoords (SPAWN_ITEM_COLLISION), then calls CreateItemInstance with a fully populated D2ItemGenContextStrc (gold class ID, mode=3, quality=INVALID). Clears ITEMFLAG_NEW on the created unit.
-struct D2UnitStrc * __fastcall SpawnGoldInRoom(::SGAMEDATA * pGame, struct D2RoomStrc * pRoom, POINT * pCoords);
+struct D2UnitStrc * __fastcall SpawnGoldInRoom(::SGAMEDATA * pGame, struct ROOM * pRoom, POINT * pCoords);
 // Spawns an exceptional-tier item drop at the given map coordinates. Derives effective item level from the room's difficulty-adjusted monster level, rolls a class ID via ITEMDROP_RollExceptionalItemClass, finds the best free spawn tile near the coordinates, and calls CreateItemInstance with the constructed D2ItemGenContextStrc.
-struct D2UnitStrc * __fastcall SpawnArmorItem(::SGAMEDATA * pGame, struct D2RoomStrc * pRoom, POINT * pCoords, int32_t nItemTypeFilter, int32_t bSkipRarityRoll, struct D2UnitStrc * pUnit);
+struct D2UnitStrc * __fastcall SpawnArmorItem(::SGAMEDATA * pGame, struct ROOM * pRoom, POINT * pCoords, int32_t nItemTypeFilter, int32_t bSkipRarityRoll, struct D2UnitStrc * pUnit);
 // Spawns a normal-quality item drop in the world. Rolls an item class from the treasure-class system (up to 6 retries) using the room seed and effective monster level, finds a free collision-clear tile near the requested coordinates, populates a D2ItemGenContextStrc, and calls CreateItemInstance. Silently returns (no item) if no valid class rolls or no free tile is found.
-struct D2UnitStrc * __fastcall SpawnWeaponItem(::SGAMEDATA * pGame, struct D2RoomStrc * pRoom, POINT * pCoords, int32_t nItemTypeFilter, int32_t bSkipRarityRoll, struct D2UnitStrc * pUnit);
+struct D2UnitStrc * __fastcall SpawnWeaponItem(::SGAMEDATA * pGame, struct ROOM * pRoom, POINT * pCoords, int32_t nItemTypeFilter, int32_t bSkipRarityRoll, struct D2UnitStrc * pUnit);
 // Spawns a single elite/special drop item into the world near pCoords in pRoom. Derives an effective item level from the room's level id (clamped, monster-level-for-difficulty, or 1 in town/no level), then rolls an item class via ITEMDROP_RollEliteItemClass (using the room seed, treasure-class filter nTCFilter, monster level, and whether pUnit is a monster). Finds a nearby better room and a free collision-clear coordinate (GetFreeCoordinatesWithFieldCoords); if a valid spawn spot is found, fills a D2ItemGenContextStrc (mode 3, quality invalid/auto, the rolled class id and item level) and creates the item instance via CreateItemInstance. Uses Fog GuardStack as the tail epilogue. No return; side effect is the new world item.
-struct D2UnitStrc * __fastcall SpawnMiscItem(::SGAMEDATA * pGame, struct D2RoomStrc * pRoom, POINT * pCoords, int32_t nItemTypeFilter, int32_t bSkipRarityRoll, struct D2UnitStrc * pUnit);
+struct D2UnitStrc * __fastcall SpawnMiscItem(::SGAMEDATA * pGame, struct ROOM * pRoom, POINT * pCoords, int32_t nItemTypeFilter, int32_t bSkipRarityRoll, struct D2UnitStrc * pUnit);
 // Server-side: rolls and creates a reward/drop item instance to be dropped near a unit. Determines item level from the source unit (monster level, player level, or level-table mon level by difficulty/expansion; min 2) and writes it to *pnItemLevel. If the unit carries a forced drop code, converts it to a class id; otherwise rolls an item class by level (for gold drops, retries up to 11 times until an Items.txt entry with the gold bitfield is found, then falls back to a normal class roll). Finds the best passable spawn spot in the unit's room, fills a D2ItemGenContextStrc (quality, position, level, class id) and calls CreateItemInstance. If ppUnit is non-null, copies the 0x84-byte context out to it. Returns the created item unit (NULL on spawn-spot failure); halts with unrecoverable error on bad game ptr or bad item code.
 struct D2UnitStrc * __fastcall RewardItemToDrop(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2ItemQuality eQuality, int32_t * pnItemLevel, struct D2ItemGenContextStrc * pItemGenContextOut, int32_t nItemTypeFilter, int32_t bSkipRarityRoll);
 // Explicit GuardStack((int)pCreatedItem) tail: return value is the newly-created item unit, or NULL on failure.

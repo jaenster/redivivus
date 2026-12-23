@@ -213,7 +213,7 @@ BOOL __fastcall CltStFuncCheckTargetInAuraRange(D2UnitStrc * pUnit, eD2Skills eS
     }
 
     if (D2Common::Units::GetTypeInline(pTargetUnit) <= UNIT_MONSTER) {
-      D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+      ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
       if (!pRoom || D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom)) {
         return 0;
       }
@@ -284,7 +284,7 @@ BOOL __fastcall CltDoFuncSorFireWall(D2UnitStrc * pUnit, eD2Skills eSkill, int32
       return 0;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }
@@ -423,7 +423,7 @@ BOOL __fastcall CltDoFuncSorCollisionCheckedMissile(D2UnitStrc * pUnit, eD2Skill
 BOOL __fastcall CltStFuncCheckCasterHasRoomNotInTown(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     int32_t nPosX;
     int32_t nPosY;
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }
@@ -501,7 +501,7 @@ void __fastcall CltCreateBlazeMissile(D2UnitStrc * pUnit) {
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     BOOL bIsInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
     if (bIsInTown) {
       return;

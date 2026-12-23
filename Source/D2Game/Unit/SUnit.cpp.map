@@ -436,7 +436,7 @@
         "UnitGetRoom"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "int32_t"
       ],
@@ -794,7 +794,7 @@
       ],
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eD2UnitType",
         "int32_t"
@@ -827,7 +827,7 @@
       ],
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "int32_t"
       ],
@@ -873,7 +873,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eAct",
@@ -1649,7 +1649,7 @@
         "UpdateCollisionWidth"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "int32_t"
@@ -1831,7 +1831,7 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eAct",
@@ -1930,7 +1930,7 @@
       "usedTypes": [
         "D2ClientStrc",
         "D2ClientStrc *",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "uint32_t"
@@ -1986,7 +1986,7 @@
       ],
       "usedTypes": [
         "D2ObjectsTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eAct",
@@ -2063,7 +2063,7 @@
       "usedTypes": [
         "D2DrlgActStrc",
         "D2ObjectsTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eAct",
@@ -2281,7 +2281,7 @@
         "D2ClientStrc",
         "D2DrlgRoomCoordsStrc",
         "D2DynamicPathStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitDataPlayerStrc",
         "D2UnitStrc",
         "POINT",
@@ -2354,7 +2354,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SUnitStairs",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -2416,7 +2416,7 @@
         "MonStatsMonStats2GetFlagsByBitOffset"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitDataObjectStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -2646,7 +2646,7 @@
       ],
       "usedTypes": [
         "D2ItemGenContextStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2UnitType",
@@ -2711,7 +2711,7 @@
         "D2DrlgRoomCoordsStrc",
         "D2MapAIStrc *",
         "D2PresetUnitStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA"
       ],
@@ -2749,7 +2749,7 @@
       ],
       "usedTypes": [
         "D2PresetUnitStrc",
-        "D2RoomStrc",
+        "ROOM",
         "SGAMEDATA",
         "eD2LevelId",
         "eD2UnitType",

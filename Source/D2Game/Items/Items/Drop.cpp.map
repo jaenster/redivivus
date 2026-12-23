@@ -107,7 +107,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "int32_t",
@@ -149,7 +149,7 @@
         "GetFreeCoordinatesWithFieldCoords"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "POINT",
         "uint32_t",
         "uint8_t"
@@ -1663,7 +1663,7 @@
         "LevelsGetMonLvlForDifficulty"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2LevelId",
@@ -1763,7 +1763,7 @@
         "GetGamePointer"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eAct",
@@ -1800,7 +1800,7 @@
         "GetGamePointer"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eAct",
@@ -2094,7 +2094,7 @@
         "OnItemDropped"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "int32_t"
@@ -2172,7 +2172,7 @@
         "FreeServerUnit"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "int32_t"
@@ -2248,7 +2248,7 @@
       ],
       "usedTypes": [
         "D2ItemsTableStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitDataItemDetailsStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -2393,7 +2393,7 @@
       ],
       "usedTypes": [
         "D2ItemGenContextStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
         "D2UnitStrc *",
         "POINT",
@@ -2446,7 +2446,7 @@
       ],
       "usedTypes": [
         "D2ItemGenContextStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
         "D2UnitStrc",
         "POINT",
@@ -2492,7 +2492,7 @@
       ],
       "usedTypes": [
         "D2ItemGenContextStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
         "D2UnitStrc",
         "POINT",
@@ -2552,7 +2552,7 @@
       ],
       "usedTypes": [
         "D2ItemGenContextStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
         "D2UnitStrc",
         "POINT",
@@ -2613,7 +2613,7 @@
       ],
       "usedTypes": [
         "D2ItemGenContextStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
         "D2UnitStrc",
         "POINT",
@@ -2683,7 +2683,7 @@
       "usedTypes": [
         "D2ItemGenContextStrc",
         "D2ItemsTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "D2UnitStrc *",
         "POINT",
@@ -2750,7 +2750,7 @@
       ],
       "usedTypes": [
         "D2ItemGenContextStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ItemQuality",
@@ -2881,7 +2881,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "D2UnitStrc *",
         "POINT",
@@ -2939,7 +2939,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "POINT",
         "SGAMEDATA",
@@ -2989,7 +2989,7 @@
         "__security_check_cookie"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitDataItemDetailsStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -3043,7 +3043,7 @@
       ],
       "usedTypes": [
         "D2ItemGenContextStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "POINT",
         "SGAMEDATA",

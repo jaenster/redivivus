@@ -17,7 +17,7 @@
 // Forward declarations
 struct D2DynamicPathStrc;
 struct D2PathTypeArg;
-struct D2RoomStrc;
+struct ROOM;
 struct D2UnitStrc;
 
 // Data types
@@ -41,9 +41,9 @@ void __stdcall SnapPositionToTile(struct D2DynamicPathStrc * pDynamicPath);
 uint32_t __stdcall Get8FlagsFromDynamicPath(struct D2DynamicPathStrc * pDynamicPath);
 void __stdcall MoveUnitToUnitPosition(struct D2UnitStrc * pUnit, struct D2UnitStrc * pTargetUnit);
 BOOL __stdcall AdvanceUnitAlongPath(struct D2UnitStrc * pUnit, int pExternalPath);
-BOOL __stdcall GetCollisionMaskAt(struct D2DynamicPathStrc * pDynamicPath, struct D2UnitStrc * pUnit, struct D2RoomStrc * pRoom, uint16_t wPosX, uint16_t wPosY);
-int32_t __stdcall GetCollisionTypeAt(struct D2DynamicPathStrc * pDynamicPath, struct D2UnitStrc * dwUnused, struct D2RoomStrc * pRoom, int wPosX, int wPosY);
-BOOL __stdcall MoveUnitToRoomPosition(struct D2DynamicPathStrc * pDynamicPath, struct D2UnitStrc * dwUnused, struct D2RoomStrc * pRoom, uint16_t wPosX, uint16_t wPosY);
+BOOL __stdcall GetCollisionMaskAt(struct D2DynamicPathStrc * pDynamicPath, struct D2UnitStrc * pUnit, struct ROOM * pRoom, uint16_t wPosX, uint16_t wPosY);
+int32_t __stdcall GetCollisionTypeAt(struct D2DynamicPathStrc * pDynamicPath, struct D2UnitStrc * dwUnused, struct ROOM * pRoom, int wPosX, int wPosY);
+BOOL __stdcall MoveUnitToRoomPosition(struct D2DynamicPathStrc * pDynamicPath, struct D2UnitStrc * dwUnused, struct ROOM * pRoom, uint16_t wPosX, uint16_t wPosY);
 BOOL __stdcall IsAllyOf(struct D2UnitStrc * pUnit, struct D2UnitStrc * pRosterUnit);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
@@ -62,7 +62,7 @@ uint32_t __stdcall RecalculatePath(struct D2UnitStrc * pUnit, int32_t bHasTarget
 BOOL __fastcall CheckPathCollision(struct D2UnitStrc * pUnit, struct D2DynamicPathStrc * pDynamicPath);
 BOOL __stdcall HasReachedTarget(struct D2UnitStrc * pUnit);
 struct D2DynamicPathStrc * __fastcall GetMovingDynamicPath(struct D2UnitStrc * pUnit);
-BOOL __stdcall TestLineOfSight(struct D2DynamicPathStrc * pDynamicPath, struct D2UnitStrc * pUnit, struct D2RoomStrc * pRoom, int32_t nTargetX, int32_t nTargetY);
+BOOL __stdcall TestLineOfSight(struct D2DynamicPathStrc * pDynamicPath, struct D2UnitStrc * pUnit, struct ROOM * pRoom, int32_t nTargetX, int32_t nTargetY);
 #endif // D2_MODULE_D2Common
 // 12 internal functions (defined in .cpp)
 

@@ -8,7 +8,7 @@
 #include "Source/D2Common/D2MissilesTxt.h"
 #include "Source/D2Common/D2MonStatsTxt.h"
 #include "Source/D2Common/D2RoomExStrc.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2SkillStrc.h"
 #include "Source/D2Common/D2SkillsTxt.h"
 #include "Source/D2Common/D2StatInfoStrc.h"
@@ -1995,7 +1995,7 @@ int32_t __stdcall GetItemBonusDamage(D2UnitStrc * pUnit, D2UnitStrc * pItem, D2S
 
 // HasLineOfSight - Tests line-of-sight between two coordinate pairs by calling Collision::TestCollision. Returns 1 if the path is clear (no collision), 0 if blocked. Used by skill targeting and missile pathing.
 // 1.14d mac: 0018937c
-uint32_t __stdcall HasLineOfSight(LONG nSrcX, LONG nSrcY, LONG nDestX, LONG nDestY, D2RoomStrc * pRoom, int32_t eCollisionFlag) {
+uint32_t __stdcall HasLineOfSight(LONG nSrcX, LONG nSrcY, LONG nDestX, LONG nDestY, ROOM * pRoom, int32_t eCollisionFlag) {
     POINT ptSrc;
     POINT ptDest;
     ptSrc.x = nSrcX;
@@ -2031,7 +2031,7 @@ uint32_t __stdcall HasLineOfSightToUnit(LONG nSrcX, LONG nSrcY, D2UnitStrc * pUn
       xValue = 0;
     }
 
-    D2RoomStrc* pUnitRoom = Units::UnitGetRoom(pUnit);
+    ROOM* pUnitRoom = Units::UnitGetRoom(pUnit);
     ptUnitPos.x = xValue;
     ptSrc.x = nSrcX;
     ptSrc.y = nSrcY;
@@ -2130,7 +2130,7 @@ int32_t __stdcall GetParam45WithDiminishing(int32_t nLevel, int32_t nSkillId) {
 }
 
 static BOOL __stdcall sIsCoordInTown(int32_t nX, int32_t nY, D2UnitStrc * pUnit) {
-    D2RoomStrc* pRoom = Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }
@@ -2170,7 +2170,7 @@ uint32_t __stdcall FindTeleportPosition(D2UnitStrc * pUnit, D2UnitStrc * pUnit2,
 
     uint32_t nX = (int32_t)((nTargetX - nUnitX) * 2) / nDistance + nTargetX;
     uint32_t nY = (int32_t)((nTargetY - nUnitY) * 2) / nDistance + nTargetY;
-    D2RoomStrc* pRoom = Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10be);
       exit(-1);

@@ -48,7 +48,7 @@
       ],
       "usedTypes": [
         "D2QuestDataStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2LevelId",
@@ -702,7 +702,7 @@
       "usedTypes": [
         "D2QuestDataA3Q6Strc",
         "D2QuestDataStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eD2MonsterAnimMode",
         "uint32_t"

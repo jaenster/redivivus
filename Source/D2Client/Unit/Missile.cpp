@@ -28,7 +28,7 @@
 #include "Source/D2Common/D2MissilesTxt.h"
 #include "Source/D2Common/D2MonStatsTxt.h"
 #include "Source/D2Common/D2RoomExStrc.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2SeedStrc.h"
 #include "Source/D2Common/D2SkillArgStrc.h"
 #include "Source/D2Common/D2SkillStrc.h"
@@ -271,7 +271,7 @@ static D2MissileSrvDoFuncData MISSILECLTCOLLIDEFUNCS[9] = {
 
 namespace D2Client::UNIT::Missile {
 
-static inline BOOL __stdcall sCheckLineOfSight(D2RoomStrc * pRoom, int32_t nMaxDistSq, int32_t nSourceX, int32_t nSourceY, int32_t nDeltaX, int32_t nDeltaY) {
+static inline BOOL __stdcall sCheckLineOfSight(ROOM * pRoom, int32_t nMaxDistSq, int32_t nSourceX, int32_t nSourceY, int32_t nDeltaX, int32_t nDeltaY) {
     if (!pRoom) {
       return 0;
     }
@@ -459,7 +459,7 @@ int32_t __fastcall CltHitFuncHoming(D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
       return 1;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (pRoom && D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom)) {
       return 1;
     }
@@ -696,7 +696,7 @@ int32_t __fastcall SrvDoFuncData07(D2UnitStrc * pUnit, D2MissileCltCollideCtxStr
 }
 
 // 1.14d mac: 00111752
-void __fastcall InitMissileUnit(D2UnitStrc * pUnit, D2RoomStrc * pRoom, int32_t nX, int32_t nY, uint32_t nFlags) {
+void __fastcall InitMissileUnit(D2UnitStrc * pUnit, ROOM * pRoom, int32_t nX, int32_t nY, uint32_t nFlags) {
     int nMissileClassId;
     D2MissilesTxt* pMissileTxt = pUnit && (nMissileClassId = UnitGetClass(pUnit)) >= 0 && nMissileClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nMissileClassId : nullptr;
     if (!pMissileTxt) {
@@ -1344,7 +1344,7 @@ void __fastcall SpawnAreaOfEffect(D2UnitStrc * pUnit, int32_t * pMissileIds, uin
           continue;
         }
 
-        D2RoomStrc* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nX + i, nY + j);
+        ROOM* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nX + i, nY + j);
         if (!pRoom || D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom)) {
           continue;
         }
@@ -1466,7 +1466,7 @@ D2UnitStrc * __fastcall CreatePeriodicTrail(D2UnitStrc * pUnit, int32_t nRadius,
       return nullptr;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return nullptr;
     }
@@ -1742,7 +1742,7 @@ void __fastcall CreateRandomSubInRadius(D2UnitStrc * pUnit, D2UnitStrc * pUnit2,
 
       nOffsetX += D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit2);
       nOffsetY += D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit2);
-      D2RoomStrc* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit2), nOffsetX, nOffsetY);
+      ROOM* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit2), nOffsetX, nOffsetY);
       if (!pRoom || D2Common::Collision::CheckCollisionBlockPlayerType(pRoom, nOffsetX, nOffsetY, COLLISION_PATTERN_NONE, 1)) {
         continue;
       }
@@ -1827,7 +1827,7 @@ void __fastcall SpawnMissilesInArea(D2UnitStrc * pUnit, int32_t nCenterX, int32_
             sSkillArg.nStartFrame = D2_SeedRollLimited(&pUnit->sSeed, pMissilesTxt->RandStart);
           }
 
-          D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+          ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
           if (D2Common::Collision::DungeonFindRoomGame(pRoom, sSkillArg.nX, sSkillArg.nY)) {
             Missile::CreateMissile(&sSkillArg);
           }
@@ -4415,7 +4415,7 @@ static void __stdcall sCreateSteamVent(D2UnitStrc * pUnit, int32_t nX, int32_t n
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pMissile);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pMissile);
     if (!pRoom) {
       return;
     }
@@ -4625,7 +4625,7 @@ void __fastcall ClientFrameUpdate(D2UnitStrc * pUnit) {
       sUpdateLightFlicker(pUnit);
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       int32_t nX;
       eUnitType = UnitGetType(pUnit);
@@ -4945,7 +4945,7 @@ void __fastcall CltDoFuncBasicMissile(D2UnitStrc * pUnit) {
 
       if (pMissileTxt->CltSrcTown > 0) {
         D2UnitStrc* pOwner = CUnit::MissileGetOwnerUnit(pUnit);
-        D2RoomStrc* pOwnerRoom;
+        ROOM* pOwnerRoom;
         if (!pOwner || ((pOwnerRoom = D2Common::Units::UnitGetRoom(pOwner)) != nullptr && D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pOwnerRoom))) {
           const int nSrcTownFrame = pMissileTxt->CltSrcTown;
           if (D2Common::Units::Missile::GetCurrentFrame(pUnit) >= nSrcTownFrame) {
@@ -4979,7 +4979,7 @@ void __fastcall CltDoFuncBasicMissile(D2UnitStrc * pUnit) {
       if (pMissileTxt->ClientCol && nCollision) {
         D2PathPointStrc* pPathPoints;
         const int nPathPoints = D2Common::PATH::DynamicPath::GetInitCoords(pDynamicPath, &pPathPoints);
-        D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+        ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
         for (int i = 0; i < nPathPoints; ++i) {
           D2UnitStrc* pTarget = D2Common::Collision::CallCollisionFunc(pRoom, pPathPoints[i].nX, pPathPoints[i].nY, MISSILECLTCOLLIDEFUNCS[nMode].pFunction, &sCollideCtx, D2Common::Units::GetUnitSizeX(pUnit));
           if (pTarget && !CUnit::IsActive(pTarget)) {
@@ -6619,7 +6619,7 @@ void __fastcall CltDoFuncEruptionCenter(D2UnitStrc * pUnit) {
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       RemoveClientSide(pUnit);
       return;
@@ -8046,7 +8046,7 @@ void __fastcall CltDoFuncHurricane(D2UnitStrc * pUnit) {
     CltDoFuncBasicMissile(pUnit);
 }
 
-static void * keep_004cc800 = (0 ? (sCheckLineOfSight(*(D2RoomStrc * *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_004cc800 = (0 ? (sCheckLineOfSight(*(ROOM * *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_004cd290 = (0 ? (UpdateHfSpiritSpeed(*(D2UnitStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::UNIT::Missile

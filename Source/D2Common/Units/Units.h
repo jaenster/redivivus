@@ -18,7 +18,7 @@
 struct D2LightMapStrc;
 struct D2ObjectsTxt;
 struct D2PoolManagerStrc;
-struct D2RoomStrc;
+struct ROOM;
 struct D2ShrinesTxt;
 struct D2SkillStrc;
 struct D2TimerArgStrc;
@@ -63,10 +63,10 @@ int32_t __stdcall GetScreenY(struct D2UnitStrc * pUnit);
 void __stdcall GetCoords(struct D2UnitStrc * pUnit, POINT * pPoint);
 void __stdcall GetScreenCoords(struct D2UnitStrc * pUnit, POINT * pPoint);
 // Returns nothing: every exit leaves AddCollisionVector's or GetUnitSizeY's EAX, and none of the 17 call sites reads it.
-void __stdcall BlockCollisionPath(struct D2UnitStrc * pUnit, struct D2RoomStrc * pRoom, int32_t nX, int32_t nY);
-void __stdcall InitStaticPath(struct D2UnitStrc * pUnit, struct D2RoomStrc * pRoom, int32_t nX, int32_t nY);
+void __stdcall BlockCollisionPath(struct D2UnitStrc * pUnit, struct ROOM * pRoom, int32_t nX, int32_t nY);
+void __stdcall InitStaticPath(struct D2UnitStrc * pUnit, struct ROOM * pRoom, int32_t nX, int32_t nY);
 // @blizzard UnitGetRoom
-struct D2RoomStrc * __stdcall UnitGetRoom(struct D2UnitStrc * pUnit);
+struct ROOM * __stdcall UnitGetRoom(struct D2UnitStrc * pUnit);
 void __stdcall SetTargetUnitForDynamicUnit(struct D2UnitStrc * pUnit, struct D2UnitStrc * pTargetUnit);
 void __stdcall GetRunAndWalkVelocityForPlayer(struct D2UnitStrc * nUnused, int32_t ePlayerClassId, int * pWalkVelocity, int * pRunVelocity);
 void __stdcall SetAnimData(struct D2UnitStrc * pUnit, int32_t nUnitType, int32_t nClassId, int32_t nMode);

@@ -743,7 +743,7 @@
         "D2QuestArgStrc",
         "D2QuestDataA2Q6Strc",
         "D2QuestDataStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitDataPlayerStrc",
         "SGAMEDATA"
       ],
@@ -1084,7 +1084,7 @@
         "D2ObjectsTxt",
         "D2QuestDataA2Q6Strc",
         "D2QuestDataStrc",
-        "D2RoomStrc",
+        "ROOM",
         "SGAMEDATA",
         "int32_t",
         "uint8_t"

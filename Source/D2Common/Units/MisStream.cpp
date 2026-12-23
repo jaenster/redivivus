@@ -109,7 +109,7 @@ void __stdcall ExecuteHit(D2UnitStrc * pUnit, int32_t eCollisionFlag, uint32_t n
     PATH::DynamicPath::SetPathType(pDynamicPath, 0x10);
     PATH::DynamicPath::CalcPath(pDynamicPath, pUnit, 0);
     int32_t nPathCount = PATH::DynamicPath::GetPathPoint(pDynamicPath, &pPathPoints);
-    D2RoomStrc* pRoom = UnitGetRoom(pUnit);
+    ROOM* pRoom = UnitGetRoom(pUnit);
     for (nPathIdx = 0; nPathIdx < nPathCount; nPathIdx++) {
       eCollisionFlags eCollision;
       wX = pPathPoints[nPathIdx].nX;

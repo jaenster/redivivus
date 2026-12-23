@@ -26,8 +26,8 @@ void ClearFallenAngel(D2BitBufferStrc * pRecord) {
 // A monster spawned east of the player in a room adjacent to (not the same as) the player's; null when
 // none of the probed spots landed there.
 D2UnitStrc * MonsterNextRoom(d2game_quests_a4::ActPlayer & tPlayer) {
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
-    D2RoomStrc ** ppAdjacent = nullptr;
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
+    ROOM ** ppAdjacent = nullptr;
     int nAdjacent = 0;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppAdjacent, &nAdjacent);
     const int32_t aDx[8] = {8, -8, 16, -16, 24, -24, 32, -32};
@@ -39,7 +39,7 @@ D2UnitStrc * MonsterNextRoom(d2game_quests_a4::ActPlayer & tPlayer) {
             if (!pMonster) {
                 continue;
             }
-            D2RoomStrc * pThere = D2Common::Units::UnitGetRoom(pMonster);
+            ROOM * pThere = D2Common::Units::UnitGetRoom(pMonster);
             if (pThere == pRoom) {
                 continue;
             }

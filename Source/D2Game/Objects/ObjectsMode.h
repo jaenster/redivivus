@@ -19,7 +19,7 @@ struct D2ClientStrc;
 struct D2ObjectModeArg;
 struct D2ObjectOperateFnArg;
 struct D2ObjectsTxt;
-struct D2RoomStrc;
+struct ROOM;
 struct D2ShrinesTxt;
 struct D2SkillStrc;
 struct D2StatListExStrc;
@@ -52,7 +52,7 @@ union Shrines_StormShrineFunction_Slotm8 {
 union Shrines_StormShrineFunction_Slotmc {
     operator uint32_t() const { return *reinterpret_cast<const uint32_t*>(this); }
 
-    /* 0x00 */ struct D2RoomStrc * pRoom;
+    /* 0x00 */ struct ROOM * pRoom;
     /* 0x00 */ int32_t nRingOffset;
 };
 

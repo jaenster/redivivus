@@ -983,7 +983,7 @@
         "__security_check_cookie"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
+        "ARCHIVEREC",
         "D2PoolManagerStrc",
         "int32_t",
         "uint32_t"
@@ -1044,8 +1044,8 @@
         "exit"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2ArchiveStrc *",
+        "ARCHIVEREC",
+        "ARCHIVEREC *",
         "D2BinFieldExcelStrc",
         "D2BinFieldInputStrc",
         "D2PoolManagerStrc",
@@ -1337,8 +1337,8 @@
         "__security_check_cookie"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2ArchiveStrc *",
+        "ARCHIVEREC",
+        "ARCHIVEREC *",
         "D2PoolManagerStrc",
         "FILE",
         "uint32_t"

@@ -528,7 +528,7 @@ static int32_t __stdcall sEvaluateCombatAction(D2UnitStrc * pUnit, ::SGAMEDATA *
     BOOL bInMeleeRange;
     int32_t nAction;
     int32_t nDistToAnchorPt;
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     uint16_t nCollisionHi;
     uint32_t nFoundGUID;
     D2UnitStrc* pFoundUnit;
@@ -654,7 +654,7 @@ static bool __stdcall sSpawnClone(::SGAMEDATA * pGame, D2AiGeneralStrc * pAiGene
     pSeed->nSeedHigh = sSeed.nSeedHigh;
     pSeed->nSeedLow = sSeed.nSeedLow;
     nSpawnY = nY + D2_SeedRoll(pSeed) % 24 - 12;
-    D2RoomStrc* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nSpawnX, nSpawnY);
+    ROOM* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nSpawnX, nSpawnY);
     if (!pRoom) {
       return false;
     }
@@ -912,7 +912,7 @@ void __fastcall SpawnTentacle(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     aeAnimModes[1] = 7;
     aeAnimModes[2] = 8;
     uint32_t nRandBit = sNewSeed.nSeedLow & 1;
-    D2RoomStrc* pSpawnRoom = D2Common::Collision::GetFreeCoordinatesWithNeighboorRooms(D2Common::Units::UnitGetRoom(pUnit), pSpawnPoint, nUnitSize, eCollisionFlag, bAllowNeighboorRooms);
+    ROOM* pSpawnRoom = D2Common::Collision::GetFreeCoordinatesWithNeighboorRooms(D2Common::Units::UnitGetRoom(pUnit), pSpawnPoint, nUnitSize, eCollisionFlag, bAllowNeighboorRooms);
     if (!pSpawnRoom) {
       return;
     }

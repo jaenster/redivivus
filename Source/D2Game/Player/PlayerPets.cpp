@@ -12,7 +12,7 @@
 #include "Source/D2Common/D2MissilesTxt.h"
 #include "Source/D2Common/D2MonStatsTxt.h"
 #include "Source/D2Common/D2RoomExStrc.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2SkillStrc.h"
 #include "Source/D2Common/D2SkillsTxt.h"
 #include "Source/D2Common/D2StatListExStrc.h"
@@ -218,7 +218,7 @@ static D2PetListStrc * __stdcall sGetPetListFromId(D2UnitDataPlayerPetsStrc * pP
 // 1.14d mac: 001f9038
 static void __stdcall sPetsFreeOrKillPetList(D2UnitStrc * pUnit, D2PetListStrc * pPetList, int32_t bIsHireable, int32_t bKillForRevive, ::SGAMEDATA * pGame) {
     D2UnitStrc* pPetUnit;
-    D2RoomStrc* pPetRoom;
+    ROOM* pPetRoom;
     uint32_t nReviveCost;
     D2ModeChangeStrc killData;
     D2PetArgStrc sPetArgs;
@@ -557,11 +557,11 @@ static void __stdcall sFreeAllPetsInList(D2PetListStrc * pPetList, ::SGAMEDATA *
 }
 
 // Instantly relocates a pet monster unit to the target room and tile position. Updates collision, act assignment, pDrlgAct pointer, and client visibility if the room changed. Sets UNITFLAGEX_TELEPORTED and switches collision type back to COLLIDE_MONSTER if the unit is alive. Also triggers mage-AI rethink.
-static void __stdcall sPetsTeleportToRoom(D2UnitStrc * pUnit, ::SGAMEDATA * pGame, uint16_t wPosX, uint16_t wPosY, D2RoomStrc * pRoom) {
+static void __stdcall sPetsTeleportToRoom(D2UnitStrc * pUnit, ::SGAMEDATA * pGame, uint16_t wPosX, uint16_t wPosY, ROOM * pRoom) {
     bool bUnused;
     eD2LevelId eLevelId;
     BOOL bUnitDead;
-    D2RoomStrc* pPrevRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pPrevRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (pRoom) {
       eAct neAct;
       eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
@@ -594,7 +594,7 @@ static void __stdcall sPetsTeleportToRoom(D2UnitStrc * pUnit, ::SGAMEDATA * pGam
     D2Common::PATH::DynamicPath::ChangeCollisionType(pUnit->pPath.pDynamicPath, 0x100);
 }
 
-static void __stdcall sRoomSpawnPetsFromSaveData(D2RoomStrc * pRoom, uint16_t wPosX, ::SGAMEDATA * pGame, uint8_t * * ppPetListHead, uint16_t wPosY) {
+static void __stdcall sRoomSpawnPetsFromSaveData(ROOM * pRoom, uint16_t wPosX, ::SGAMEDATA * pGame, uint8_t * * ppPetListHead, uint16_t wPosY) {
     D2UnitStrc* pUnit;
     D2PetStrc* pPetNode;
     for (pPetNode = (D2PetStrc*)*ppPetListHead; pPetNode; pPetNode = pPetNode->pNext) {
@@ -978,7 +978,7 @@ void __fastcall PetsManagePetsByType(::SGAMEDATA * pGame, D2UnitStrc * pUnit, ui
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     int nPetTypeSize = D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize;
     int nPetTypeIdx = 1;
     if (1 >= nPetTypeSize) {

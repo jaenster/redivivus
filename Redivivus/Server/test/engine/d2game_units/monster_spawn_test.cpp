@@ -121,7 +121,7 @@ TEST_CASE("units: every monstats row spawns findable, in the Blood Moor, with it
         CHECK(pUnit->eUnitType == UNIT_MONSTER);
         CHECK(pUnit->nClassId == nClass);
         CHECK(D2Game::UNIT::SUnit::FindUnitFromTable(pWorld->pGame, UNIT_MONSTER, nGuid) == pUnit);
-        D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(pUnit);
+        ROOM * pRoom = D2Common::Units::UnitGetRoom(pUnit);
         REQUIRE(pRoom != nullptr);
         CHECK(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom) == pWorld->eLevel);
 

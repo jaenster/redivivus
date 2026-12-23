@@ -104,7 +104,7 @@ struct ActPlayer {
 
     // The act the player's room belongs to (Drlg GetActNoFromLevelNumber of the room's level).
     int Act() const {
-        D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(pUnit);
+        ROOM * pRoom = D2Common::Units::UnitGetRoom(pUnit);
         return pRoom ? (int)D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom)) : -1;
     }
 
@@ -235,7 +235,7 @@ public:
                 if (k.first == UNIT_ITEM && !D2Common::Units::UnitGetRoom(p)) {
                     continue;
                 }
-                D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(p);
+                ROOM * pRoom = D2Common::Units::UnitGetRoom(p);
                 if (pRoom) {
                     D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, (eD2UnitType)k.first, UnitGetId(p));
                 }
@@ -252,7 +252,7 @@ private:
 // A monster of MonStats row nClass beside pNear, spawned the way the quests spawn theirs
 // (SpawnMonsterNearCoords). A UnitScope frees it.
 inline D2UnitStrc * SpawnNear(::SGAMEDATA * pGame, D2UnitStrc * pNear, uint32_t nClass, int nDx = 3, int nDy = 3) {
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(pNear);
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(pNear);
     if (!pRoom) {
         return nullptr;
     }
@@ -265,8 +265,8 @@ inline D2UnitStrc * SpawnNear(::SGAMEDATA * pGame, D2UnitStrc * pNear, uint32_t 
 inline D2UnitStrc * ObjectNear(::SGAMEDATA * pGame, D2UnitStrc * pNear, int nClass, int nDx = 4, int nDy = 4) {
     POINT tAt;
     D2Common::Units::GetCoords(pNear, &tAt);
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(pNear);
-    D2RoomStrc * pAt = D2Common::Collision::DungeonFindRoomGame(pRoom, tAt.x + nDx, tAt.y + nDy);
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(pNear);
+    ROOM * pAt = D2Common::Collision::DungeonFindRoomGame(pRoom, tAt.x + nDx, tAt.y + nDy);
     return SUnit::CreateUnit(UNIT_OBJECT, nClass, tAt.x + nDx, tAt.y + nDy, pGame, pAt ? pAt : pRoom, 1, 0, 0);
 }
 

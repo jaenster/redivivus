@@ -3031,7 +3031,7 @@ static void __stdcall sSetHasActiveSound(D2UnitStrc * pUnit, BOOL bHasActiveSoun
 }
 
 // 1.14d mac: 001290cb
-static D2DrlgTileDataStrc * sGetTileDataAtPosition(D2RoomStrc * pRoom, int32_t nPosX, int32_t nPosY) {
+static D2DrlgTileDataStrc * sGetTileDataAtPosition(ROOM * pRoom, int32_t nPosX, int32_t nPosY) {
     D2DrlgRoomCoordsStrc sRoomCoords;
     uint32_t nTileCount;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &sRoomCoords);
@@ -3095,14 +3095,14 @@ int32_t __fastcall GetGroundMaterial(D2UnitStrc * pUnit) {
 
     int nPosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
     int nPosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }
 
     D2DrlgTileDataStrc* pTileData = sGetTileDataAtPosition(pRoom, nPosX, nPosY);
     if (!pTileData) {
-      D2RoomStrc** ppAdjacentRooms;
+      ROOM** ppAdjacentRooms;
       int nAdjacentRoomCount;
       D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppAdjacentRooms, &nAdjacentRoomCount);
       for (int i = 0; i < nAdjacentRoomCount; i++) {
@@ -3579,7 +3579,7 @@ void __fastcall UpdateUnitSfxOnModeChange(D2UnitStrc * pUnit) {
       return;
     }
 
-    D2RoomStrc* pUnitRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pUnitRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!(!pUnitRoom || (bIsInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pUnitRoom) , !bIsInTown))) {
       return;
     }
@@ -4160,7 +4160,7 @@ void __stdcall SoundUpdateAmbientMusic() {
     int* pnLevelId;
     D2UnitStrc* pUnit;
     pUnit = Player::GetPlayerUnitUI();
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;

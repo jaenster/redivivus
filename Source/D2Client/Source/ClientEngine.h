@@ -16,7 +16,7 @@
 
 // Forward declarations
 struct D2OverlayTxt;
-struct D2RoomStrc;
+struct ROOM;
 struct D2SeedStrc;
 struct D2UnitStrc;
 struct D2WardenModuleStrc;
@@ -29,11 +29,11 @@ typedef int32_t (__fastcall *fnRoomUnitScanCallback)(struct D2UnitStrc * pSource
 namespace D2Client::Source::ClientEngine {
 
 // Function declarations
-void __fastcall DenOfEvilLight(struct D2RoomStrc * pRoom);
+void __fastcall DenOfEvilLight(struct ROOM * pRoom);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 void __stdcall QuestEventCairnStonesPortal();
-void __stdcall DenOfEvilSpecific(struct D2RoomStrc * pRoom);
+void __stdcall DenOfEvilSpecific(struct ROOM * pRoom);
 void __stdcall QuestEventDenOfEvilLightReset();
 // Iterate act rooms and apply DenOfEvil-specific lighting to matching rooms.
 void __stdcall ApplyDenOfEvilLighting();
@@ -60,10 +60,10 @@ void __fastcall BossDeathIzual(struct D2UnitStrc * pUnit);
 void __fastcall StoreUnitGuidForQuestTracking(struct D2UnitStrc * pUnit);
 void __stdcall BossDeathBaal();
 int __stdcall GetDenOfEvilLightIntensity(uint8_t * pRed, uint8_t * pGreen, uint8_t * pBlue);
-int __fastcall RoomGetLevelLightColor(struct D2RoomStrc * pRoom, char * pRed, char * pGreen, char * pBlue);
+int __fastcall RoomGetLevelLightColor(struct ROOM * pRoom, char * pRed, char * pGreen, char * pBlue);
 // Ticks special light timers; triggers DenOfEvil lighting and clears related state when timers expire.
 void __stdcall UpdateLightTimers();
-void __fastcall CheckWorldstoneShake(struct D2RoomStrc * pRoom);
+void __fastcall CheckWorldstoneShake(struct ROOM * pRoom);
 void __stdcall InitQuestStateGlobals();
 void __fastcall SetQuestGameEndTimer(int32_t nSeconds);
 void __fastcall SpawnWorldstoneShakeParticle(struct D2UnitStrc * pUnit);
@@ -74,7 +74,7 @@ void DrawOverlaySecondsLeftToGame();
 // EBX is not an argument: the target DrawOverlaySecondsLeftToGame never reads it.
 void DrawOverlaySecondsLeftToGameThunk();
 void __fastcall SpawnMonstersAroundUnit(struct D2UnitStrc * pUnit, int32_t nMonsterClassId, int32_t nSpawnCount);
-void __fastcall DrlgRoomSpawnRandomMonsters(struct D2RoomStrc * pRoom);
+void __fastcall DrlgRoomSpawnRandomMonsters(struct ROOM * pRoom);
 int32_t __fastcall ForEachUnitInAdjacentRooms(struct D2UnitStrc * pUnit, struct D2UnitStrc * * ppBestUnit, int32_t * pnBestValue, fnRoomUnitScanCallback pfnCallback);
 int __fastcall FindClosestDeadUnitCallback(struct D2UnitStrc * pSourceUnit, struct D2UnitStrc * pCandidate, struct D2UnitStrc * * ppBestUnit, int * pnBestDistance);
 eD2UnitType __fastcall FindNearbyCorpseCallback(struct D2UnitStrc * pSourceUnit, struct D2UnitStrc * pCandidate, struct D2UnitStrc * * ppBestUnit, int * pnBestDistance);

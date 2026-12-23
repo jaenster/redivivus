@@ -775,7 +775,7 @@ uint32_t __fastcall GetCofFrameCount(uint8_t * pbCof, uint32_t nComponent) {
     uint32_t nResult = 0;
     if (pbCof && (int)nComponent < 0x10) {
       const uint8_t* pbHeader = pbCof;
-      pbCof += sizeof(D2CofHeaderDisk);
+      pbCof += sizeof(TCOFHEADER);
       for (int nLayerIdx = 0; nLayerIdx < *pbHeader; ++nLayerIdx, pbCof += sizeof(D2CofLayerDisk)) {
         if (*pbCof == nComponent) {
           nResult = (uint32_t)pbCof[3];
@@ -792,7 +792,7 @@ uint32_t __fastcall GetCofAnimSpeed(uint8_t * pbCof, uint32_t nComponent) {
     uint32_t nResult = 0;
     if (pbCof && (int)nComponent < 0x10) {
       const uint8_t* pbHeader = pbCof;
-      pbCof += sizeof(D2CofHeaderDisk);
+      pbCof += sizeof(TCOFHEADER);
       for (int nLayerIdx = 0; nLayerIdx < *pbHeader; ++nLayerIdx, pbCof += sizeof(D2CofLayerDisk)) {
         if (*pbCof == nComponent) {
           nResult = (uint32_t)pbCof[1];
@@ -809,7 +809,7 @@ uint32_t __fastcall GetCofDirection(uint8_t * pbCof, uint32_t nComponent) {
     uint32_t nResult = 0;
     if (pbCof && (int)nComponent < 0x10) {
       const uint8_t* pbHeader = pbCof;
-      pbCof += sizeof(D2CofHeaderDisk);
+      pbCof += sizeof(TCOFHEADER);
       for (int nLayerIdx = 0; nLayerIdx < *pbHeader; ++nLayerIdx, pbCof += sizeof(D2CofLayerDisk)) {
         if (*pbCof == nComponent) {
           nResult = (uint32_t)pbCof[2];
@@ -840,7 +840,7 @@ uint32_t __fastcall GetCofDrawOrder(uint8_t * pbCof, uint32_t nComponent) {
     }
 
     const uint8_t* pbHeader = pbCof;
-    pbCof += sizeof(D2CofHeaderDisk);
+    pbCof += sizeof(TCOFHEADER);
     for (int nLayerIdx = 0; nLayerIdx < *pbHeader; ++nLayerIdx, pbCof += sizeof(D2CofLayerDisk)) {
       if (*pbCof == nComponent) {
         return (uint32_t)pbCof[4];
@@ -1244,7 +1244,7 @@ static BOOL __stdcall sBuildCofParams(D2UnitStrc * pUnit, D2GfxDataStrc * pGfxDa
         pGfxData->nUnitToken = GetUnitToken(pUnit, pGfxData->eUnitType, pGfxData->nClassId);
 
         // codegen-chosen: the layer search leaves through a goto when it finds the component, as the original's loop does
-        D2CofLayerDisk* pLayer = (D2CofLayerDisk*)(pCofData + sizeof(D2CofHeaderDisk));
+        D2CofLayerDisk* pLayer = (D2CofLayerDisk*)(pCofData + sizeof(TCOFHEADER));
         for (int i = 0; i < *pCofData; ++i, ++pLayer) {
           if (pLayer->nComponent >= 0x10) {
             return 0;
@@ -1390,7 +1390,7 @@ static BOOL __stdcall sBuildMonsterCofParams(D2CofTextureCacheEntryStrc * pCofFi
     }
 
     // COF layers: 9-byte records after the 0x1c-byte header; byte 0 is the component, bytes 5.. its weapon-class code.
-    uint8_t* pCofLayer = pCofData + sizeof(D2CofHeaderDisk);
+    uint8_t* pCofLayer = pCofData + sizeof(TCOFHEADER);
     for (uint32_t nLayer = 0; nLayer < *pCofData; ++nLayer, pCofLayer += sizeof(D2CofLayerDisk)) {
       if (pCofLayer[0] >= 0x10) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x3fb);

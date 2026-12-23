@@ -100,14 +100,14 @@ int __stdcall QServerCountMonstersInFirstActiveGame() {
     return nMonsterCount;
 }
 
-D2RoomStrc * __stdcall QServerFindRoomInFirstActiveGame(uint8_t byActIndex, int32_t nSubtileX, int32_t nSubtileY) {
+ROOM * __stdcall QServerFindRoomInFirstActiveGame(uint8_t byActIndex, int32_t nSubtileX, int32_t nSubtileY) {
     ::SGAMEDATA* pFirstGame = GAME::Server::QServerGetFirstActiveGame();
     if (byActIndex >= 5) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8d);
       exit(-1);
     }
 
-    D2RoomStrc* pFoundRoom = D2Common::DUNGEON::Dungeon::FindRoomBySubtileCoordinates(pFirstGame->pAct[byActIndex], nSubtileX, nSubtileY);
+    ROOM* pFoundRoom = D2Common::DUNGEON::Dungeon::FindRoomBySubtileCoordinates(pFirstGame->pAct[byActIndex], nSubtileX, nSubtileY);
     GAME::Server::LeaveCriticalSectionLastGameServer();
     return pFoundRoom;
 }
@@ -233,7 +233,7 @@ void __fastcall SetTaintedSunRewardOnPartyMember(::SGAMEDATA * pGame, D2UnitStrc
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }

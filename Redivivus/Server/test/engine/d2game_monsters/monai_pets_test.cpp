@@ -257,9 +257,9 @@ TEST_CASE("monai: each fighting summon attacks a hostile monster beside its owne
         ResetSeed(0x8200 + t.nSkill);
         // The pets and the foe are set down on a free spot found by stepping with the room's own
         // seed, which the cases before advance: seed it too, and give its state back afterwards.
-        D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(tArena.Player());
+        ROOM * pRoom = D2Common::Units::UnitGetRoom(tArena.Player());
         struct RoomSeedKeep {
-            D2RoomStrc * pRoom;
+            ROOM * pRoom;
             D2SeedStrc tSeed;
             ~RoomSeedKeep() { pRoom->sSeed = tSeed; }
         } tRoomSeed{pRoom, pRoom->sSeed};

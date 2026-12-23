@@ -49,7 +49,7 @@
       "usedTypes": [
         "D2ClientStrc",
         "D2ObjectOperateFnArg",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "uint32_t"
       ],
@@ -87,7 +87,7 @@
         "GetStashGoldLimit"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2UnitType",
@@ -916,7 +916,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitDataPlayerStrc",
         "D2UnitStrc",
         "SGAMEDATA",

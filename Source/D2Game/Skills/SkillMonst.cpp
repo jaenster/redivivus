@@ -408,7 +408,7 @@ BOOL __fastcall SrvDoFuncSpawnBehindTarget(::SGAMEDATA * pGame, D2UnitStrc * pUn
     int nSpawnX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) + nSkillLvl;
     int nSpawnY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) + nOffsetY;
     pUnit->nActionFrame = 0;
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     pTargetUnit = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, nSpawnX, nSpawnY, nSummonClassId, eAnimMode, -1, 0);
     if (!pTargetUnit) {
       return 0;
@@ -556,7 +556,7 @@ BOOL __fastcall SrvStFuncJump(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills
       nLeapY = 2 * nTargetY - D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     }
 
-    D2RoomStrc* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nLeapX, nLeapY);
+    ROOM* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nLeapX, nLeapY);
     if (!pRoom) {
       return 0;
     }
@@ -754,7 +754,7 @@ BOOL __fastcall SrvStFuncNestSpawn(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2S
     D2Common::Skills::SetParam2(pSkill, nSpawnX);
     D2Common::Skills::SetParam3(pSkill, nSpawnY);
     D2Common::Skills::SetParam4(pSkill, eAnimMode);
-    D2RoomStrc* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nSpawnX, nSpawnY);
+    ROOM* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nSpawnX, nSpawnY);
     D2Common::Collision::AddCollisionType(pRoom, nSpawnX, nSpawnY, COLLISION_PATTERN_SMALL_UNIT_PRESENCE, 0x100);
     UNIT::SUnit::SetUninterruptableState(pUnit, 1);
     GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ENDANIM, 0);
@@ -780,7 +780,7 @@ BOOL __fastcall SrvDoFuncSpawnMinionAtCoords(::SGAMEDATA * pGame, D2UnitStrc * p
     int32_t nX = D2Common::Skills::GetParam2(pSkill);
     int32_t nY = D2Common::Skills::GetParam3(pSkill);
     eD2MonsterAnimMode eAnimMode = D2Common::Skills::GetParam4(pSkill);
-    D2RoomStrc* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nX, nY);
+    ROOM* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nX, nY);
     if (!(pRoom && nX && nY)) {
       return 0;
     }
@@ -1213,7 +1213,7 @@ int __fastcall ResurrectUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     int nX;
     int32_t nPosY;
     eD2UnitType eUnitType;
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }
@@ -1279,7 +1279,7 @@ int __fastcall ResurrectUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 // Server-side skill do-func (index 097) that resurrects the caster's targeted dead monster. Validates the target is dead and not immune, checks collision at the corpse's tile, calls ResurrectUnit, triggers the revived monster's AI lifecycle transition (ExecuteLifecycleTransition), and applies the skill's srvoverlay visual. Returns 1 on success, 0 on any validation failure.
 // 1.14d mac: 0025f9c0
 BOOL __fastcall SrvDoFuncResurrectDeadMonster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     eD2CollisionShapeType nCollisionWidth;
     int32_t nCollideFlags;
     eD2MonsterAnimMode eReviveMode;
@@ -1351,7 +1351,7 @@ BOOL __fastcall SrvDoFuncResurrectDeadMonster(::SGAMEDATA * pGame, D2UnitStrc * 
 BOOL __fastcall SrvDoFuncTeleportToStoredPosition(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     uint32_t nX = D2Common::PATH::DynamicPath::GetXSP1(pUnit->pPath.pDynamicPath);
     uint32_t nY = D2Common::PATH::DynamicPath::GetYSP1(pUnit->pPath.pDynamicPath);
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     pRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, nX, nY);
     if (!pRoom) {
       D2UnitStrc* pOwner;
@@ -1784,7 +1784,7 @@ BOOL __fastcall SrvDoFuncSpawnPredefinedAtTarget(::SGAMEDATA * pGame, D2UnitStrc
       pTarget = pFallback;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pTarget);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pTarget);
     if (!pRoom) {
       return 0;
     }
@@ -2405,7 +2405,7 @@ D2UnitStrc * __fastcall SpiderLayTrail(::SGAMEDATA * pGame, D2UnitStrc * pUnit) 
       int32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
       int32_t nPosX = nUnitX + nOffsetX;
       int32_t nPosY = nUnitY + nOffsetY;
-      D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+      ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
       D2Common::Collision::DungeonFindRoomGame(pRoom, nPosX, nPosY);
       D2SkillArgStrc sSkillArg;
       memset(&sSkillArg, 0, sizeof(sSkillArg));

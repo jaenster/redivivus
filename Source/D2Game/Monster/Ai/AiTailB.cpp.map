@@ -24,7 +24,7 @@
         "SetSP1"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eCollisionFlags",

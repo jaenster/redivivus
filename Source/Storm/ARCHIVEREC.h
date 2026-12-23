@@ -16,23 +16,23 @@
 
 // Forward declarations
 struct D2MPQBlockEntryStrc;
-struct D2MPQFileStrc;
+struct FILEREC;
 
 struct D2MPQHeaderStrc;
 struct D2MPQHashEntryStrc;
 
 // Data types
-#ifndef D2_DEFINED_D2ArchiveStrc
-#define D2_DEFINED_D2ArchiveStrc
-D2_PACKED_BEGIN struct __attribute__((packed)) D2ArchiveStrc {
-    /* 0x000 */ struct D2ArchiveStrc * pPrevLink;
-    /* 0x004 */ struct D2ArchiveStrc * pNext;
+#ifndef D2_DEFINED_ARCHIVEREC
+#define D2_DEFINED_ARCHIVEREC
+D2_PACKED_BEGIN struct __attribute__((packed)) ARCHIVEREC {
+    /* 0x000 */ struct ARCHIVEREC * pPrevLink;
+    /* 0x004 */ struct ARCHIVEREC * pNext;
     /* 0x008 */ char szArchivePath[260];
     /* 0x10C */ HANDLE hFile;
     /* 0x110 */ int nArchiveType;
     /* 0x114 */ int nFlags;
     /* 0x118 */ int nArchivePriority; // SFileOpenArchive's priority; the archive list is kept sorted on it, highest first
-    /* 0x11C */ struct D2MPQFileStrc * pLastReadFile; // MPQ file whose aligned run is cached in pSectorBuffer: set by InternalReadAlignedSector (00416ff8), cleared by FreeFileRecord (0041908f)
+    /* 0x11C */ struct FILEREC * pLastReadFile; // MPQ file whose aligned run is cached in pSectorBuffer: set by InternalReadAlignedSector (00416ff8), cleared by FreeFileRecord (0041908f)
     /* 0x120 */ uint32_t nLastReadOffset; // Sector-aligned byte offset of the cached run (stored 00417005, compared 00416fbe)
     /* 0x124 */ uint32_t nSectorSize;
     /* 0x128 */ void * pSectorBuffer;
@@ -44,13 +44,13 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ArchiveStrc {
     /* 0x140 */ struct D2MPQHashEntryStrc * pHashTable; // hash table, dwHashTableSize entries of 16 bytes
     /* 0x144 */ uint32_t nFilePos; // end of the last checked read (ReadFileChecked position out-parameter)
     /* 0x148 */ int nRefCount;
-    /* 0x14C */ struct D2MPQFileStrc * bDontCloseHandle;
-    /* 0x150 */ struct D2ArchiveStrc * pBaseArchive;
+    /* 0x14C */ struct FILEREC * bDontCloseHandle;
+    /* 0x150 */ struct ARCHIVEREC * pBaseArchive;
     /* 0x154 */ char szInternalPrefix[260];
     /* 0x258 */ int nPriority;
 }; D2_PACKED_END
 
-#endif // D2_DEFINED_D2ArchiveStrc
+#endif // D2_DEFINED_ARCHIVEREC
 #ifndef D2_DEFINED_D2MPQHashEntryStrc
 #define D2_DEFINED_D2MPQHashEntryStrc
 struct D2MPQHashEntryStrc {

@@ -828,7 +828,7 @@ BOOL __fastcall SrvDoFuncSpawnMinionFromParams(::SGAMEDATA * pGame, D2UnitStrc *
     int32_t nX = D2Common::Skills::GetParam2(pSkill);
     int32_t nY = D2Common::Skills::GetParam3(pSkill);
     eD2MonsterAnimMode eSpawnAnimMode = D2Common::Skills::GetParam4(pSkill);
-    D2RoomStrc* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nX, nY);
+    ROOM* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nX, nY);
     if (!pRoom) {
       return 0;
     }
@@ -1152,7 +1152,7 @@ BOOL __fastcall SrvDoFuncBaalTentacle(::SGAMEDATA * pGame, D2UnitStrc * pUnit, e
     }
 
     for (int32_t i = 0; i < nSpawnCount; i++) {
-      D2RoomStrc* pSpawnRoom;
+      ROOM* pSpawnRoom;
       uSeedRoll = (uint64_t)pUnit->sSeed.nSeedLow * 0x6ac690c5 + (uint64_t)pUnit->sSeed.nSeedHigh;
       nOffsetX = (int)((uint32_t)uSeedRoll % 0x12) - 9 + nBaseX;
       uSeedRoll = (uint64_t)(uint32_t)uSeedRoll * 0x6ac690c5 + (uSeedRoll >> 32);
@@ -1234,7 +1234,7 @@ D2UnitStrc * __fastcall FindNearbyCorpse(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     D2UnitFindArgStrc sUnitFindArg;
     D2UnitFindDataStrc sUnitFindData;
     ::SGAMEDATA* pGameLocal = pGame;
-    D2RoomStrc* pCurrentRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pCurrentRoom = D2Common::Units::UnitGetRoom(pUnit);
     eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nX = pUnit->pPath.pStaticPath->nPosX;

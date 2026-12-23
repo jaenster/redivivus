@@ -10,7 +10,7 @@
 #include "Source/D2CMP/D2CMP.h"
 #include "Source/D2Common/D2Common.h"
 #include "Source/D2Common/D2RoomExStrc.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/DataTbls/LvlTbls.h"
 #include "Source/D2Common/Drlg/D2DrlgActStrc.h"
 #include "Source/D2Common/Drlg/D2DrlgLevelStrc.h"
@@ -50,7 +50,7 @@ constexpr int kAct4 = 3;
 // What the automap callbacks were given.
 struct AutoCall {
     int nLevel;
-    D2RoomStrc * pRoom;
+    ROOM * pRoom;
 };
 struct TownCall {
     int nLevel;
@@ -66,7 +66,7 @@ std::vector<TownCall> & TownCalls() {
     static std::vector<TownCall> t;
     return t;
 }
-void __stdcall OnAutoMap(D2RoomStrc * pRoom) {
+void __stdcall OnAutoMap(ROOM * pRoom) {
     AutoCall t;
     t.nLevel = pRoom ? (int)Dun::DrlgRoomGetLevelIdFromRoom(pRoom) : -1;
     t.pRoom = pRoom;
@@ -104,7 +104,7 @@ struct LocalAct {
         return pLevel;
     }
     // The room of a room ex, made (with its tiles) if it was not.
-    D2RoomStrc * Room(D2RoomExStrc * pRoomEx) const {
+    ROOM * Room(D2RoomExStrc * pRoomEx) const {
         return Dun::DrlgRoomGetRoomFromActAndCoord(p, pRoomEx->sCoords.WorldPosition.x, pRoomEx->sCoords.WorldPosition.y);
     }
 };
@@ -232,13 +232,13 @@ TEST_CASE("d2common: an automapped preset level hands every room to the automap 
     D2DrlgLevelStrc * pTown = tAct.Level(LEVEL_RogueEncampment);
     REQUIRE(pTown != nullptr);
     CHECK(TownCalls().empty());
-    std::vector<D2RoomStrc *> tGot;
+    std::vector<ROOM *> tGot;
     for (size_t i = 0; i < AutoCalls().size(); ++i) {
         if (AutoCalls()[i].nLevel == LEVEL_RogueEncampment) {
             tGot.push_back(AutoCalls()[i].pRoom);
         }
     }
-    std::vector<D2RoomStrc *> tWant;
+    std::vector<ROOM *> tWant;
     for (D2RoomExStrc * p = pTown->pRoomExFirst; p; p = p->pRoomExNext) {
         CHECK(p->pRoom != nullptr);
         tWant.push_back(p->pRoom);
@@ -286,8 +286,8 @@ TEST_CASE("d2common: a client act activates a room and its neighbours and lets t
     }
     // The status 0 and 1 lists, walked from the act, give rooms at status 0 or 1, ending at the
     // sentinel of list 1 (no room).
-    std::set<D2RoomStrc *> tWalked;
-    for (D2RoomStrc * pRoom = Dun::DrlgRoomExGetCurrentSubA0(pDrlg); pRoom && tWalked.size() < 1000;
+    std::set<ROOM *> tWalked;
+    for (ROOM * pRoom = Dun::DrlgRoomExGetCurrentSubA0(pDrlg); pRoom && tWalked.size() < 1000;
          pRoom = Dun::DrlgRoomExGetSubA0ForRoom(pDrlg, pRoom->pRoomEx)) {
         CHECK(pRoom->pRoomEx->fRoomStatus <= 1);
         tWalked.insert(pRoom);
@@ -363,7 +363,7 @@ TEST_CASE("d2common: a town can be untiled only when none of its rooms is active
         CHECK(Dun::DrlgRoomExTestCanUntile(pOther) == 0);
     }
     // The server walks its status lists too.
-    D2RoomStrc * pHead = Dun::DrlgRoomGetActMiscSubA0FromAct(tAct.p);
+    ROOM * pHead = Dun::DrlgRoomGetActMiscSubA0FromAct(tAct.p);
     REQUIRE(pHead != nullptr);
     CHECK(pHead->pRoomEx->fRoomStatus <= 1);
     Dun::RemoveRoomData(tAct.p, LEVEL_RogueEncampment, pFirst->sCoords.WorldPosition.x, pFirst->sCoords.WorldPosition.y, nullptr);
@@ -382,11 +382,11 @@ TEST_CASE("d2common: lava tiles of the River of Flame cycle one visible frame at
     LocalAct tAct(kAct4, FALSE, 0x4242, nullptr, nullptr);
     D2DrlgLevelStrc * pLevel = tAct.Level(LEVEL_RiverOfFlame);
     REQUIRE(pLevel != nullptr);
-    D2RoomStrc * pRoom = nullptr;
+    ROOM * pRoom = nullptr;
     // Animate is set on the River of Flame's lvlprest rows; the counting pass of InitPresetRoom
     // flags a room 0x8000000 once its tiles hold an animated one.
     for (D2RoomExStrc * p = pLevel->pRoomExFirst; p && !pRoom; p = p->pRoomExNext) {
-        D2RoomStrc * pMade = tAct.Room(p);
+        ROOM * pMade = tAct.Room(p);
         if (pMade && (p->eRoomExFlags & 0x8000000) && p->pRoomTiles && p->pRoomTiles->pAnimTiles) {
             pRoom = pMade;
         }
@@ -444,7 +444,7 @@ TEST_CASE("d2common: lava tiles of the River of Flame cycle one visible frame at
 
     // InitRoomTileAnimation copies the first animated near room's frame of the source room to
     // every grid near the destination; an unknown source room gives frame 0.
-    D2RoomStrc * pOther = nullptr;
+    ROOM * pOther = nullptr;
     for (int i = 0; i < pRoomEx->nDrlgRoomsExNearCount && !pOther; ++i) {
         D2RoomExStrc * pNear = pRoomEx->ppDrlgRoomsExNear[i];
         if (pNear != pRoomEx) {
@@ -468,7 +468,7 @@ TEST_CASE("d2common: lava tiles of the River of Flame cycle one visible frame at
             CHECK(g->nCurrentFrame == nSourceFrame);
         }
     }
-    D2RoomStrc tStranger;
+    ROOM tStranger;
     memset(&tStranger, 0, sizeof(tStranger));
     Dun::InitRoomTileAnimation(tAct.p, &tStranger, pOther);
     for (int i = 0; i < pOtherEx->nDrlgRoomsExNearCount; ++i) {
@@ -616,7 +616,7 @@ TEST_CASE("d2common: a room ex lookup tries its hint, then the hint's near rooms
 TEST_CASE("d2common: a room's shape against itself is 0 when its width or height is negative") {
     // DrlgRoomGetRoomShape compares the tile rect with itself: a negative width puts left past
     // left + width, a negative height top past top + height.
-    D2RoomStrc tRoom;
+    ROOM tRoom;
     memset(&tRoom, 0, sizeof(tRoom));
     tRoom.sCoords.sTileRect.left = 40;
     tRoom.sCoords.sTileRect.top = 60;
@@ -648,7 +648,7 @@ TEST_CASE("d2common: every room of Acts II to V builds inside its tile rect and 
             int nRooms = 0;
             for (D2RoomExStrc * p = pLevel->pRoomExFirst; p; p = p->pRoomExNext) {
                 ++nRooms;
-                D2RoomStrc * pRoom = tAct.Room(p);
+                ROOM * pRoom = tAct.Room(p);
                 REQUIRE(pRoom != nullptr);
                 CHECK(pRoom->pRoomEx == p);
                 CHECK(Dun::DrlgRoomGetLevelIdFromRoom(pRoom) == (eD2LevelId)nLevel);

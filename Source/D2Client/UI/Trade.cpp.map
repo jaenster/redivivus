@@ -48,7 +48,7 @@
         "DrawBackground"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "WCHAR",
         "eD2LevelId",

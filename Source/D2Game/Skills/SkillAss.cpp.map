@@ -45,7 +45,7 @@
         "DrlgRoomIsRoomInTown"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2Skills",
@@ -758,7 +758,7 @@
         "CreatingMissile"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
         "D2SkillArgStrc",
         "D2SkillsTxt",
@@ -1691,7 +1691,7 @@
       "usedTypes": [
         "D2ModeChangeStrc",
         "D2MonsterCastPetHeadStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillsTxt",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -1760,7 +1760,7 @@
       ],
       "usedTypes": [
         "D2AiCmdArgumentsStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillsTxt",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -2785,7 +2785,7 @@
       "usedTypes": [
         "D2DamageStrc",
         "D2LevelsTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2LevelId",
@@ -3013,7 +3013,7 @@
         "SrvDoFuncBladeShieldSpinDamage"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2Skills",

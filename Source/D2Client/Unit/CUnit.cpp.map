@@ -275,7 +275,7 @@
         "PlayerMessage"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eD2PlayerAnimMode"
       ],
@@ -304,7 +304,7 @@
         "DrlgRoomAddUnitToRoom"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "int32_t"
       ],
@@ -346,7 +346,7 @@
         "DrlgRoomDecreaseAlliedCount"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "uint8_t"
       ],
@@ -741,7 +741,7 @@
       ],
       "usedTypes": [
         "D2LvlWarpTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eD2UnitType",
         "int32_t"
@@ -1236,7 +1236,7 @@
         "UnitGetRoom"
       ],
       "usedTypes": [
-        "D2RoomStrc"
+        "ROOM"
       ],
       "dh": "114bc762"
     },
@@ -1613,7 +1613,7 @@
       ],
       "usedTypes": [
         "D2LevelsTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "WCHAR",
         "eD2LevelId"
@@ -1660,8 +1660,8 @@
         "D2ItemsTxt",
         "D2MonStatsTxt",
         "D2ObjectsTxt",
-        "D2RoomStrc",
-        "D2RoomStrc *",
+        "ROOM",
+        "ROOM *",
         "D2UnitStrc",
         "WCHAR",
         "eD2PlayerAnimMode",
@@ -2022,7 +2022,7 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillStrc",
         "D2UnitStrc",
         "eD2PlayerAnimMode",
@@ -2085,7 +2085,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "int32_t"
       ],
@@ -2140,7 +2140,7 @@
       "usedTypes": [
         "D2DynamicPathStrc",
         "D2LevelsTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillStrc",
         "D2SkillsTxt",
         "D2UnitStrc",
@@ -2350,7 +2350,7 @@
         "SkillIsTargetOwnedPet"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eD2PlayerAnimMode",
         "eD2UnitType",
@@ -2540,7 +2540,7 @@
         "AddVisualOverlay"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
         "D2UnitStrc",
         "eAct",
@@ -2659,7 +2659,7 @@
         "SetNameInPlayerData"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
         "D2UnitStrc",
         "eAct",
@@ -2804,7 +2804,7 @@
         "D2CreateMonsterUnitStrc",
         "D2MercInitArgStrc",
         "D2MonStats2Txt",
-        "D2RoomStrc",
+        "ROOM",
         "D2RosterPetSeedStrc",
         "D2SeedStrc",
         "D2SuperUniquesTxt",
@@ -2907,7 +2907,7 @@
       ],
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
-        "D2RoomStrc"
+        "ROOM"
       ],
       "dh": "e7a2cb87",
       "paramStorage": [
@@ -2940,7 +2940,7 @@
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
         "D2PresetUnitStrc",
-        "D2RoomStrc"
+        "ROOM"
       ],
       "dh": "7d569ad3",
       "paramStorage": [

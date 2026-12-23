@@ -28,7 +28,7 @@
 #include "Source/D2Common/D2MissilesTxt.h"
 #include "Source/D2Common/D2MonStatsTxt.h"
 #include "Source/D2Common/D2RoomExStrc.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2SkillStrc.h"
 #include "Source/D2Common/D2SkillsTxt.h"
 #include "Source/D2Common/D2StatListExStrc.h"
@@ -738,7 +738,7 @@ static void sPlayItemDropSound(D2UnitStrc * pUnit) {
 
 // Sets an item unit's animation mode and places it in the world. For mode Run (on-ground targetable), initialises a static path, blocks collision, and adds the unit to pRoom. For mode TownNeutral (dropped item), does the same and also plays the drop sound. Modes Death/Neutral/Walk/TownWalk/GetHit clear the targetable flag. When bInitItemData is non-zero, marks the item identified, allocates a fresh stat list, and creates an inventory struct if the item type supports one.
 // 1.14d mac: 001009c1
-void __fastcall SetAnimModeAndPlace(D2UnitStrc * pUnit, D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t nAnimMode, int32_t bInitItemData) {
+void __fastcall SetAnimModeAndPlace(D2UnitStrc * pUnit, ROOM * pRoom, int32_t nX, int32_t nY, int32_t nAnimMode, int32_t bInitItemData) {
     if (nAnimMode >= 7) {
       return;
     }
@@ -811,7 +811,7 @@ void __fastcall FreeItemUnit(D2UnitStrc * pUnit) {
     }
 
     D2Common::Units::RemoveCollisionVector(pUnit);
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     BOOL bIsInRoom = D2Common::Unit::DrlgRoomIsUnitInRoom(pRoom, pUnit);
     if (!bIsInRoom) {
       return;
@@ -1404,7 +1404,7 @@ static inline void __stdcall sDropItemToGroundWithMode(D2UnitStrc * pUnit, uint1
       exit(-1);
     }
 
-    D2RoomStrc* pRoom = 0;
+    ROOM* pRoom = 0;
     if (bFindRoom && (nX || nY)) {
       pRoom = CUnit::FindRoom((uint32_t)nX, (uint32_t)nY);
     }

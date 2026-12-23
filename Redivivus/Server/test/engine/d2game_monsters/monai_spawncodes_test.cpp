@@ -23,13 +23,13 @@ int Base(int nClass) {
 // A spot beside the player whose 7x7 subtiles, all in the player's room, carry none of the bits the
 // spawner tests (0x3c01, Monster/Create.cpp's default spawn mask): other cases leave units and
 // their collision about this room, and a code spawned with no search radius needs its spot free.
-POINT FreeSpotBeside(D2RoomStrc * pRoom, POINT tAt) {
+POINT FreeSpotBeside(ROOM * pRoom, POINT tAt) {
     for (int nY = tAt.y; nY <= tAt.y + 8; nY++) {
         for (int nX = tAt.x + 4; nX <= tAt.x + 12; nX++) {
             bool bFree = true;
             for (int dy = -3; dy <= 3 && bFree; dy++) {
                 for (int dx = -3; dx <= 3 && bFree; dx++) {
-                    D2RoomStrc * p = D2Common::Collision::DungeonFindRoomGame(pRoom, nX + dx, nY + dy);
+                    ROOM * p = D2Common::Collision::DungeonFindRoomGame(pRoom, nX + dx, nY + dy);
                     bFree = p == pRoom && D2Common::Collision::CheckCollisionBlockAllWidth(p, nX + dx, nY + dy, COLLISION_UNIT_SIZE_POINT, 0x3c01) == COLLIDE_NONE;
                 }
             }
@@ -50,7 +50,7 @@ POINT FreeSpotBeside(D2RoomStrc * pRoom, POINT tAt) {
 struct Code {
     Arena tArena;
     UnitScope tScope;
-    D2RoomStrc * pRoom = nullptr;
+    ROOM * pRoom = nullptr;
     D2SeedStrc tRoomSeed;
     D2UnitStrc * pMon = nullptr;
     explicit Code(int nCode, int nSeed) : tArena(1, "SpawnCode"), pRoom(tArena.Ok() ? D2Common::Units::UnitGetRoom(tArena.Player()) : nullptr) {

@@ -7,7 +7,7 @@
 #include "Source/globals/globals.h"
 #include "Source/D2Common/D2Common.h"
 #include "Source/D2Common/D2UnitStrc.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2DynamicPathStrc.h"
 #include "Source/D2Common/Drlg/D2DrlgActStrc.h"
 #include "Source/D2Common/Unit.h"
@@ -22,7 +22,7 @@ namespace {
 
 // A zeroed room covering subtiles (0, 0)..(nSize - 1, nSize - 1), with an act of its own.
 struct TestRoom {
-    D2RoomStrc room;
+    ROOM room;
     D2DrlgActStrc act;
 };
 
@@ -42,7 +42,7 @@ D2cTestUnit * NewStatic(int nX, int nY, int nScreenY) {
 }
 
 // The room's unit list, head first.
-int ListLength(D2RoomStrc * pRoom) {
+int ListLength(ROOM * pRoom) {
     int n = 0;
     for (D2UnitStrc * p = pRoom->pUnitList; p; p = p->pRoomNext) {
         n++;

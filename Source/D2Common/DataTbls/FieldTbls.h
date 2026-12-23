@@ -16,7 +16,7 @@
 
 // Forward declarations
 struct D2PoolManagerStrc;
-struct D2RoomStrc;
+struct ROOM;
 
 // Data types
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
@@ -67,7 +67,7 @@ uint32_t __stdcall StepFieldTowardsPoint(POINT * pPoint, int * pX, int * pY);
 // Traces a path from (nX,nY) toward pPoint, checking collision flags
 // at each step. Returns 1 if any step hits a collision, 0 if the
 // path is clear. Called by GetFreeCoordinates (3 times).
-BOOL __stdcall TracePathCheckCollision(POINT * pPoint, struct D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t eCollisionFlag);
+BOOL __stdcall TracePathCheckCollision(POINT * pPoint, struct ROOM * pRoom, int32_t nX, int32_t nY, int32_t eCollisionFlag);
 // Loads DATA\GLOBAL\expfield.d2 from MPQ archive and calls
 // InitFieldData to parse it into global field tables.
 // Source: .\\DATATBLS\\FieldTbls.cpp

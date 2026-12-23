@@ -1989,7 +1989,7 @@
         "SpawnRoomMonsters"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "SGAMEDATA"
       ],
       "dh": "366dc776",
@@ -2025,7 +2025,7 @@
         "DrlgRoomIsUnitInactiveProcessed"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -2068,7 +2068,7 @@
       "usedTypes": [
         "D2DrlgActStrc",
         "D2DrlgActStrc *",
-        "D2RoomStrc",
+        "ROOM",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -2100,7 +2100,7 @@
       ],
       "usedTypes": [
         "D2DrlgActStrc *",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "int32_t"
@@ -2965,8 +2965,8 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2RoomStrc",
-        "D2RoomStrc *",
+        "ROOM",
+        "ROOM *",
         "D2UnitStrc",
         "int32_t",
         "uint32_t"
@@ -4460,7 +4460,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "int32_t",

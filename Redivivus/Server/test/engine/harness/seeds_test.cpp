@@ -21,7 +21,7 @@ constexpr int kZombie = 5;
 // levels.txt Id 2, the Blood Moor: the level D2cGetWorld stands in.
 constexpr int32_t kBloodMoor = 2;
 
-std::vector<uint8_t> RoomSeed(D2RoomStrc * pRoom) {
+std::vector<uint8_t> RoomSeed(ROOM * pRoom) {
     return std::vector<uint8_t>((const uint8_t *)&pRoom->sSeed, (const uint8_t *)&pRoom->sSeed + sizeof(pRoom->sSeed));
 }
 
@@ -33,7 +33,7 @@ TEST_CASE("harness: RoomSeedScope puts back the room seed a spawn advanced") {
     ENGINE_TEST_REQUIRE_DATA();
     D2cWorld * pWorld = D2cGetWorld();
     REQUIRE(pWorld != nullptr);
-    D2RoomStrc * pRoom = nullptr;
+    ROOM * pRoom = nullptr;
     std::vector<uint8_t> aBefore;
     {
         D2cScope tScope;

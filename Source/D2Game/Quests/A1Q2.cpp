@@ -261,16 +261,16 @@ void __fastcall PlayerLeavesGameCallback(D2QuestDataStrc * pQuestData, D2QuestAr
 // State ids: 0=Completed,1=RewardAwaits,2=JustCompleted.
 // 1.14d mac: 002213e1
 BOOL __fastcall SetRewardForNearbyPlayers(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2RoomStrc* pBloodRavenRoom;
+    ROOM* pBloodRavenRoom;
     uint32_t nRoomIdx;
     D2UnitDataPlayerStrc* pPlayerData;
     BOOL bQuestState;
-    D2RoomStrc** pAdjacentRooms;
+    ROOM** pAdjacentRooms;
     uint32_t nAdjacentRoomCount;
     int bIsNearBloodRaven;
     D2BitBufferStrc* pBitBuffer;
     D2UnitStrc* pUnitLocal = pUnit;
-    D2RoomStrc* pUnitRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pUnitRoom = D2Common::Units::UnitGetRoom(pUnit);
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_SistersBurialGrounds);
     if (!pQuestData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x133);
@@ -334,7 +334,7 @@ void __fastcall ExecuteOnUnitFunc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void 
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }

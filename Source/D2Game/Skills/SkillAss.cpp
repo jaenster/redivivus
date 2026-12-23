@@ -659,7 +659,7 @@ BOOL __fastcall SrvDoFuncChargeReleaseCircleSpawn(::SGAMEDATA * pGame, D2UnitStr
     sSkillArg.eSkillNo = eSkill;
     sSkillArg.nMissileTxtNo = eMissileId;
     D2Common::Seed::InitSeedParam666(&sSeedCopy, sSeedAdvanced);
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     int nRadiusSq = nRadius * nRadius;
     for (int i = 0; i < nRadiusSq; i++) {
       nOffsetX = nRadius - D2Common::Seed::UnitGetModuloFromSeed(&sSeedCopy, nRadius * 2);
@@ -1400,7 +1400,7 @@ D2UnitStrc * __fastcall CreateSummon(::SGAMEDATA * pGame, D2UnitStrc * pUnit, ui
       return nullptr;
     }
 
-    D2RoomStrc* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nX, nSpawnY);
+    ROOM* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nX, nSpawnY);
     if (!pRoom) {
       return nullptr;
     }
@@ -2346,7 +2346,7 @@ BOOL __fastcall SrvDoFuncDragonFlight(::SGAMEDATA * pGame, D2UnitStrc * pUnit, e
     }
 
     if (!((pUnit->nSeqFrame >> 8) % 2)) {
-      D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+      ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
       if (!pRoom) {
         return 0;
       }
@@ -2540,7 +2540,7 @@ BOOL __fastcall SrvDoFuncBladeShieldActivate(::SGAMEDATA * pGame, D2UnitStrc * p
 
     D2SkillStrc* pSkill = D2Common::Skills::GetSkillByEnum(pUnit, eSkill);
     if (pSkill) {
-      D2RoomStrc* pRoom;
+      ROOM* pRoom;
       pRoom = D2Common::Units::UnitGetRoom(pUnit);
       bIsInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
       if (!bIsInTown) {

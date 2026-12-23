@@ -131,7 +131,7 @@
         "__security_check_cookie"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "D2TgaHeaderStrc",
         "uint32_t",
         "uint8_t"
@@ -581,7 +581,7 @@
       "usedTypes": [
         "BITMAPFILEHEADER",
         "BITMAPINFOHEADER",
-        "D2MPQFileStrc",
+        "FILEREC",
         "tagRGBQUAD",
         "uint32_t",
         "uint8_t"
@@ -888,7 +888,7 @@
         "SMemFree"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "D2PcxHeaderStrc",
         "uint32_t",
         "uint8_t"
@@ -1179,7 +1179,7 @@
         "SMemFree"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "int32_t",
         "pfnSBmpAllocCallback",
         "uint32_t",

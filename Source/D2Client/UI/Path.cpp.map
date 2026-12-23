@@ -200,8 +200,8 @@
       ],
       "usedTypes": [
         "D2GfxInfoStrc",
-        "D2RoomStrc",
-        "D2RoomStrc *",
+        "ROOM",
+        "ROOM *",
         "D2UnitStrc",
         "int32_t",
         "uint32_t"
@@ -270,7 +270,7 @@
       ],
       "usedTypes": [
         "D2LvlWarpTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "RECT",
         "eD2UnitType",
@@ -301,8 +301,8 @@
         "DebugDrawUnitShadowBounds"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2RoomStrc *",
+        "ROOM",
+        "ROOM *",
         "D2UnitStrc",
         "uint32_t"
       ],
@@ -351,7 +351,7 @@
       ],
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
-        "D2RoomStrc",
+        "ROOM",
         "RECT",
         "int32_t"
       ],
@@ -393,7 +393,7 @@
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
         "D2DrlgTileDataStrc",
-        "D2RoomStrc",
+        "ROOM",
         "RECT",
         "uint32_t"
       ],

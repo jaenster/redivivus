@@ -13,7 +13,7 @@
 #include "Source/D2Common/D2MissilesTxt.h"
 #include "Source/D2Common/D2MonStatsTxt.h"
 #include "Source/D2Common/D2RoomExStrc.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2SeedStrc.h"
 #include "Source/D2Common/D2SkillStrc.h"
 #include "Source/D2Common/D2SkillsTxt.h"
@@ -1351,7 +1351,7 @@ static BOOL __stdcall sAutoStackItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
             sUpdateBookSkillQuantity(nSrcQty, pUnit, pDstStackItem);
           }
 
-          D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit2);
+          ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit2);
           if (pRoom) {
             D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, D2Common::Units::GetTypeInline(pUnit2), D2Common::Units::GetGUIDInline(pUnit2));
             D2Common::Units::RemoveCollisionVector(pUnit2);
@@ -1382,7 +1382,7 @@ BOOL __stdcall CheckAutoStack(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStr
     int nSrcQty;
     int nDstQty;
     uint32_t nMaxStack;
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     uint32_t nNewQty;
     D2InventoryStrc* pInventory;
     if (!pGame) {
@@ -2732,7 +2732,7 @@ BOOL __fastcall InsertScrollIntoBook(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DW
       }
 
       if (!RemoveItemIfOnCursor(pGame, pUnit, pScroll)) {
-        D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pScroll);
+        ROOM* pRoom = D2Common::Units::UnitGetRoom(pScroll);
         if (pRoom) {
           D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, UnitGetType(pScroll), UnitGetId(pScroll));
           D2Common::Units::RemoveCollisionVector(pScroll);
@@ -3452,7 +3452,7 @@ static BOOL __stdcall sPlaceItemInInventoryPage(::SGAMEDATA * pGame, int32_t bRe
     }
 
     {
-      D2RoomStrc* pRoom;
+      ROOM* pRoom;
       pInventory = pUnit->pInventory;
       if (!pInventory) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x749);
@@ -3988,7 +3988,7 @@ void __fastcall RemoveItemFromBelt(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Un
       POINT ptOrigin;
       POINT ptDrop;
       D2Common::Units::GetCoords(pUnit, &ptOrigin);
-      D2RoomStrc* pRoom = Items::Drop::FindBestSpotToSpawnItem(D2Common::Units::UnitGetRoom(pUnit), &ptOrigin, &ptDrop, 1, 1);
+      ROOM* pRoom = Items::Drop::FindBestSpotToSpawnItem(D2Common::Units::UnitGetRoom(pUnit), &ptOrigin, &ptDrop, 1, 1);
       if (pRoom) {
         UnequipItemStats(pGame, pItem, pUnit, 0, 1);
         Items::Drop::DropItem(pGame, pUnit, pItem, pRoom, ptDrop.x, ptDrop.y);
@@ -5681,7 +5681,7 @@ BOOL __fastcall PickToInventory(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD i
             return 0;
           }
 
-          D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pItem);
+          ROOM* pRoom = D2Common::Units::UnitGetRoom(pItem);
           if (pRoom) {
             D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, GetTypeInline(pItem), GetGUIDInline(pItem));
             D2Common::Units::RemoveCollisionVector(pItem);
@@ -5785,7 +5785,7 @@ static void __stdcall sRemoveItemsFromCube(::SGAMEDATA * pGame, D2UnitStrc * pCu
           POINT ptUnitPos;
           POINT ptDropPos;
           D2Common::Units::GetCoords(pPlayer, &ptUnitPos);
-          D2RoomStrc* pDropRoom = Items::Drop::FindBestSpotToSpawnItem(D2Common::Units::UnitGetRoom(pPlayer), &ptUnitPos, &ptDropPos, 1, 1);
+          ROOM* pDropRoom = Items::Drop::FindBestSpotToSpawnItem(D2Common::Units::UnitGetRoom(pPlayer), &ptUnitPos, &ptDropPos, 1, 1);
           if (!pDropRoom) {
             continue;
           }
@@ -5807,7 +5807,7 @@ void __stdcall RemoveItemsFromCubeHaltTail(int nLine) {
 // Server handler: drops an item (located by GUID) from the player onto the ground. Validates the item is in GetHit mode (held by player), finds a nearby free tile via FindBestSpotToSpawnItem, calls DropItem to place it in the world, frees the player's inventory slot, sets ITEMFLAG_RELOAD if socketed, clears ITEMFLAG_DISABLED, and removes Horadric Cube contents via sRemoveItemsFromCube.
 // @sourcefile .\ITEMS\ItemMode.cpp
 void __fastcall DropItemFromPlayer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nItemGUID) {
-    D2RoomStrc* pDropRoom;
+    ROOM* pDropRoom;
     BOOL bHasSocketed;
     POINT ptUnitPos;
     POINT ptDropPos;

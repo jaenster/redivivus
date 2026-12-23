@@ -16,7 +16,7 @@
 #include "Source/D2Common/D2MissilesTxt.h"
 #include "Source/D2Common/D2MonStatsTxt.h"
 #include "Source/D2Common/D2RoomExStrc.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2SkillStrc.h"
 #include "Source/D2Common/D2SkillsTxt.h"
 #include "Source/D2Common/D2StatListExStrc.h"
@@ -308,7 +308,7 @@ int __fastcall PlrModesTryCancelModeAndMoveToLocation(::SGAMEDATA * pGame, D2Uni
 
 // 1.14d mac: 001fc55e
 void __fastcall PlrModesSetIdleMode(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nMode, int32_t nX, int32_t nY) {
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (pRoom) {
       BOOL bInTown;
       bInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
@@ -334,7 +334,7 @@ int32_t __fastcall PlrModesModeCallbackNeutral(::SGAMEDATA * pGame, D2UnitStrc *
 // 1.14d mac: 001fc293
 static void __stdcall sPlrModesStartPathAndChangeMode(::SGAMEDATA * pGame, eD2PlayerAnimMode eAnimMode, D2UnitStrc * pUnit) {
     int nStamina;
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     BOOL bInTown;
     int32_t nErrorLine;
     if (!pGame) {
@@ -413,7 +413,7 @@ static BOOL sPlrModesDrainStamina(D2UnitStrc * pUnit) {
       return 0;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     BOOL bIsInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
     if (bIsInTown) {
       return 1;
@@ -594,7 +594,7 @@ static void __stdcall sPlrModesDropAllEquipmentAndGold(::SGAMEDATA * pGame, D2Un
         POINT ptUnitPos;
         D2Common::Units::GetCoords(pUnit, &ptUnitPos);
         POINT ptBestSpot;
-        D2RoomStrc* pSpawnRoom = ITEMS::Items::Drop::FindBestSpotToSpawnItem(D2Common::Units::UnitGetRoom(pUnit), &ptUnitPos, &ptBestSpot, 1, 1);
+        ROOM* pSpawnRoom = ITEMS::Items::Drop::FindBestSpotToSpawnItem(D2Common::Units::UnitGetRoom(pUnit), &ptUnitPos, &ptBestSpot, 1, 1);
         ITEMS::Items::Drop::DropItem(pGame, pUnit, pItem, pSpawnRoom, ptBestSpot.x, ptBestSpot.y);
       }
     }
@@ -637,7 +637,7 @@ static int32_t __stdcall sPlrModesCleanupInvalidCorpses(::SGAMEDATA * pGame, D2U
 
 // @sourcefile .\PLAYER\PlrModes.cpp
 // 1.14d mac: 001fc6be
-D2UnitStrc * __fastcall PlrModesCreateDeadBody(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nX, int32_t nY, D2RoomStrc * pRoom) {
+D2UnitStrc * __fastcall PlrModesCreateDeadBody(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nX, int32_t nY, ROOM * pRoom) {
     sPlrModesCleanupInvalidCorpses(pGame, pUnit);
     D2InventoryStrc* pInventory = pUnit->pInventory;
     if (D2Common::INVENTORY::Inventory::GetCorpseCount(pInventory) > 0xf) {
@@ -650,7 +650,7 @@ D2UnitStrc * __fastcall PlrModesCreateDeadBody(::SGAMEDATA * pGame, D2UnitStrc *
       exit(-1);
     }
 
-    D2RoomStrc* pCorpseRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, nX, nY);
+    ROOM* pCorpseRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, nX, nY);
     if (!pCorpseRoom) {
       // codegen-chosen: an unused message buffer in the halt path; it sets the frame and the room parameter's register
       char szMessage[256];
@@ -759,7 +759,7 @@ D2UnitStrc * __fastcall PlrModesCreateDeadBody(::SGAMEDATA * pGame, D2UnitStrc *
       POINT sUnitCoords;
       POINT sDropCoords;
       D2Common::Units::GetCoords(pUnit, &sUnitCoords);
-      D2RoomStrc* pDropRoom = ITEMS::Items::Drop::FindBestSpotToSpawnItem(D2Common::Units::UnitGetRoom(pUnit), &sUnitCoords, &sDropCoords, 1, 1);
+      ROOM* pDropRoom = ITEMS::Items::Drop::FindBestSpotToSpawnItem(D2Common::Units::UnitGetRoom(pUnit), &sUnitCoords, &sDropCoords, 1, 1);
       ITEMS::Items::Drop::DropItem(pGame, pUnit, pCorpseItem, pDropRoom, sDropCoords.x, sDropCoords.y);
     }
 
@@ -881,7 +881,7 @@ void __fastcall PlrModesHandlePlayerDeath(::SGAMEDATA * pGame, D2UnitStrc * pUni
       nDeathX = 0;
     }
 
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     pRoom = D2Common::Units::UnitGetRoom(pUnit);
     PlrModesCreateDeadBody(pGame, pUnit, nDeathX, nDeathY, pRoom);
     PlayerPets::PetsFreeAllPetsByType(pGame, pUnit);

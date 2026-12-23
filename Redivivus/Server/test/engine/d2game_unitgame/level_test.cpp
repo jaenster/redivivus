@@ -21,7 +21,7 @@ constexpr int kSkeleton = 0;
 constexpr int kZombie = 5;  // monstats row zombie1
 
 int LevelOf(D2UnitStrc * p) {
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(p);
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(p);
     return pRoom ? (int)D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom) : -1;
 }
 

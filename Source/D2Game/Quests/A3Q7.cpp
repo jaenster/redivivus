@@ -230,7 +230,7 @@ void __fastcall InitFuncDarkWanderer(D2ObjectInitFnArg * pInitArg) {
 
     D2QuestDataA3Q7Strc* pA3Q7Data = pQuestData->pQuestSpecificData.pA3Q7;
     if (pA3Q7Data->bQuestCompleted) {
-      D2RoomStrc* pRoom;
+      ROOM* pRoom;
       pA3Q7Data->tDarkWandererCoords.nX = pInitArg->nX + 7;
       nSpawnY = pInitArg->nY;
       pA3Q7Data->tDarkWandererCoords.nY = nSpawnY;
@@ -250,7 +250,7 @@ namespace D2Game {
 
 // 1.14d mac: 00233ef2
 BOOL __fastcall PartyMemberSetAbleGoToAct4(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     eD2LevelId eLevel;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
@@ -346,14 +346,14 @@ uint8_t __fastcall TimerCallbackSpawnPortals(::SGAMEDATA * pGame, D2QuestDataStr
       D2UnitStrc* pUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pQuestSpecificData->nDarkWandererGUID);
       if (pUnit) {
         uint32_t nRand = D2_SeedRoll(GetQuestControlSeed(pGame));
-        D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+        ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
         POINT ptUnitPos;
         D2Common::Units::GetCoords(pUnit, &ptUnitPos);
         for (uint32_t i = nRand & 1; i < 8; ++i) {
           POINT ptPortalPos = ptUnitPos;
           ptPortalPos.x += gnA3Q7ArchonState2[i * 2];
           ptPortalPos.y += gnA3Q7ArchonState2[i * 2 + 1];
-          D2RoomStrc* pSpawnRoom;
+          ROOM* pSpawnRoom;
           FindSpawnableLocation(pRoom, &ptPortalPos, 3, 0x3f11, &pSpawnRoom, 0xb, 100);
           if (pSpawnRoom) {
             UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0x83, ptPortalPos.x, ptPortalPos.y, pGame, pSpawnRoom, 1, 0, 0);

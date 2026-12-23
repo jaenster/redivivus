@@ -30,7 +30,7 @@ std::string DataPath(const char * szName) {
 // Priority 1 puts the archive below every game archive (1000 and up), so a global lookup still
 // finds the game's files first.
 struct Archive {
-    D2ArchiveStrc * p = nullptr;
+    ARCHIVEREC * p = nullptr;
     explicit Archive(const std::string & sPath) {
         F::SFileOpenArchive((char *)sPath.c_str(), 1, 0, &p);
     }
@@ -59,9 +59,9 @@ TEST_CASE("storm: SFileGetArchiveName and SFileGetFileName copy the record's nam
     void * h = nullptr;
     const char * szFile = "data\\global\\sfx\\Item\\gem.wav";
     REQUIRE(F::SFileOpenFileEx(a.p, (char *)szFile, 0, &h));
-    CHECK(F::SFileGetFileName((D2MPQFileStrc *)h, szName, sizeof(szName)));
+    CHECK(F::SFileGetFileName((FILEREC *)h, szName, sizeof(szName)));
     CHECK(strcmp(szName, szFile) == 0);
-    F::SFileCloseFile((D2MPQFileStrc *)h);
+    F::SFileCloseFile((FILEREC *)h);
 }
 
 // SFileGetArchiveInfo (00415fa0) reports nArchivePriority (+0x118 in 1.14d) and whether

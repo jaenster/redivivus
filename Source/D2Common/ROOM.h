@@ -35,11 +35,11 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2RoomCollisionGridStrc {
 }; D2_PACKED_END
 
 #endif // D2_DEFINED_D2RoomCollisionGridStrc
-#ifndef D2_DEFINED_D2RoomStrc
-#define D2_DEFINED_D2RoomStrc
+#ifndef D2_DEFINED_ROOM
+#define D2_DEFINED_ROOM
 #pragma pack(push, 1)
-struct D2RoomStrc {
-    /* 0x00 */ struct D2RoomStrc * * ppRoomList; // Array of adjacent/near active rooms
+struct ROOM {
+    /* 0x00 */ struct ROOM * * ppRoomList; // Array of adjacent/near active rooms
     /* 0x04 */ uint32_t nClientsMax; // Capacity of pClients array
     /* 0x08 */ struct D2DrlgRoomTilesStrc * pRoomTiles; // Wall/floor/roof tile data arrays
     /* 0x0C */ int nIdleTicks; // Ticks since last client present (0 when clients in room)
@@ -59,8 +59,8 @@ struct D2RoomStrc {
     /* 0x6C */ D2SeedStrc sSeed; // Room RNG seed
     /* 0x74 */ struct D2UnitStrc * pUnitList; // Head of unit linked list (via pRoomFirstUnit)
     /* 0x78 */ int nClientsCount; // Current number of clients in pClients array
-    /* 0x7C */ struct D2RoomStrc * pDrlgRoomNext; // Next room in act room linked list (D2DrlgActStrc.pRoom)
+    /* 0x7C */ struct ROOM * pDrlgRoomNext; // Next room in act room linked list (D2DrlgActStrc.pRoom)
 };
 #pragma pack(pop)
 
-#endif // D2_DEFINED_D2RoomStrc
+#endif // D2_DEFINED_ROOM

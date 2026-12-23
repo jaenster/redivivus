@@ -1285,7 +1285,7 @@
       "usedTypes": [
         "D2DamageStrc",
         "D2MonStatsTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2UnitType",
@@ -1479,7 +1479,7 @@
         "RemoveCollisionVector"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "POINT",
         "int32_t"
@@ -1668,7 +1668,7 @@
         "D2DamageStrc",
         "D2ModeChangeStrc",
         "D2MonStatsTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillStrc",
         "D2SkillsTxt",
         "D2StatListExStrc",
@@ -2204,7 +2204,7 @@
       ],
       "usedTypes": [
         "D2DamageStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitFindArgStrc",
         "D2UnitFindDataStrc",
         "D2UnitStrc",

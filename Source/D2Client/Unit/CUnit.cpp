@@ -47,7 +47,7 @@
 #include "Source/D2Common/D2MissilesTxt.h"
 #include "Source/D2Common/D2MonStatsTxt.h"
 #include "Source/D2Common/D2RoomExStrc.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2SeedStrc.h"
 #include "Source/D2Common/D2SkillStrc.h"
 #include "Source/D2Common/D2SkillsTxt.h"
@@ -480,7 +480,7 @@ BOOL __fastcall WarpIsPointInClickArea(D2UnitStrc * pUnit, int32_t nClickX, int3
       exit(-1);
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     D2LvlWarpTxt* pShadowBounds = D2Common::DUNGEON::Dungeon::GetLvlWarpTxtForWarpUnit(pRoom, pUnit);
     if (pShadowBounds) {
       nPosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
@@ -817,9 +817,9 @@ BOOL __fastcall PlayerCanBeInterrupted(D2UnitStrc * pUnit, D2SkillStrc * pSkill)
 }
 
 // 1.14d mac: 000ffbcc
-D2RoomStrc * __stdcall GetCurrentRoom() {
+ROOM * __stdcall GetCurrentRoom() {
     if (pPlayerUnit) {
-      D2RoomStrc* pRoom;
+      ROOM* pRoom;
       pRoom = D2Common::Units::UnitGetRoom(pPlayerUnit);
       return pRoom;
     }
@@ -1053,7 +1053,7 @@ static D2UnitStrc * sIterateUntilWarp(int * pUnit) {
 }
 
 // 1.14d mac: 0010007e
-uint16_t * __fastcall RoomGetWarpDestinationName(D2RoomStrc * pRoom, D2UnitStrc * pWarpUnit) {
+uint16_t * __fastcall RoomGetWarpDestinationName(ROOM * pRoom, D2UnitStrc * pWarpUnit) {
     eD2LevelId eDestLevel = !pWarpUnit ? ~LEVEL_None : UnitGetClass(pWarpUnit);
     eDestLevel = D2Common::DUNGEON::Dungeon::GetWarpDestinationLevel(pRoom, eDestLevel);
     if (eDestLevel != LEVEL_None) {
@@ -1068,9 +1068,9 @@ uint16_t * __fastcall RoomGetWarpDestinationName(D2RoomStrc * pRoom, D2UnitStrc 
 // Returns the localized display name (WCHAR*) of a unit by its type. Monsters: returns the player-owner override name if set, else the monstats NameStr locale string. Items: the items.txt wNameStr locale string. Objects: for open-warp objects walks the current and adjacent rooms to find the linked warp unit and returns its destination name; for shrines returns the shrine name string, for lockable/locked objects a generic locked string, doors map their anim mode to closed/open/destroyed strings, otherwise the objects.txt NameWideString. Halts (unrecoverable error) if pUnit is NULL; returns NULL for unknown unit types.
 // [override: patch]
 uint16_t * __fastcall GetName(D2UnitStrc * pUnit) {
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     D2UnitStrc* pWarpUnit;
-    D2RoomStrc** pAdjacentRooms;
+    ROOM** pAdjacentRooms;
     uint32_t nAdjacentCount;
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x99d);
@@ -1362,7 +1362,7 @@ void __fastcall SyncPathFromServer(D2UnitStrc * pUnit) {
 
     D2DynamicPathStrc* pSrcPath = pServerUnit->pPath.pDynamicPath;
     D2DynamicPathStrc* pDstPath = pUnit->pPath.pDynamicPath;
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
@@ -1534,15 +1534,15 @@ int16_t __fastcall GetPlayerUnitPartyId(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 000fc7c0
-D2RoomStrc * __fastcall FindRoom(int32_t nX, int32_t nY) {
-    D2RoomStrc* pRoom;
+ROOM * __fastcall FindRoom(int32_t nX, int32_t nY) {
+    ROOM* pRoom;
     char szErrorMsg[512];
     D2UnitStrc* pControlUnit = pPlayerUnit;
-    D2RoomStrc* pUnitRoom = 0;
+    ROOM* pUnitRoom = 0;
     if (!nX && !nY) {
       pRoom = 0;
     } else {
-      D2RoomStrc* pBetterRoom;
+      ROOM* pBetterRoom;
       if (pPlayerUnit) {
         pUnitRoom = D2Common::Units::UnitGetRoom(pPlayerUnit);
         pBetterRoom = D2Common::Collision::DungeonFindRoomGame(pUnitRoom, nX, nY);
@@ -1564,7 +1564,7 @@ D2RoomStrc * __fastcall FindRoom(int32_t nX, int32_t nY) {
 
 // Client-side teleport/warp of a unit to (nX,nY). Clears selection if moving the local player, finds the destination room, and validates the unit is alive and not in a death/kick anim. For the local player it also handles cross-room perspective (GetNoPer -> SetPerspectiveCapable), act-palette reload when crossing into a level with a different Pal, dungeon pop updates, and optional warp-fade timer (bWarpFade, skipped if current skill has flag 0x40). Snaps to a free collision-valid coordinate via GetFreeCoordinatesWithNeighboorRooms, refreshes the automap, clears weather particles for the player, and sends an idle-player message. Halts via Fog::ErrorManager on invalid path/room/collision states.
 void __fastcall TeleportUnitToPosition(D2UnitStrc * pUnit, int32_t nX, int32_t nY, int32_t bWarpFade) {
-    D2RoomStrc* pCurrentRoom;
+    ROOM* pCurrentRoom;
     D2SkillStrc* pSkill;
     D2SkillsTxt* pSkillsTxt;
     eD2LevelId eLevelId;
@@ -1581,7 +1581,7 @@ void __fastcall TeleportUnitToPosition(D2UnitStrc * pUnit, int32_t nX, int32_t n
       GAME::Select::ClearSelectedUnit();
     }
 
-    D2RoomStrc* pRoom = FindRoom(nX, nY);
+    ROOM* pRoom = FindRoom(nX, nY);
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
     if (!pDynamicPath) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x166);
@@ -2136,7 +2136,7 @@ static D2UnitStrc * sFinalizeCreation(D2UnitStrc * pUnit) {
 // @sourcefile .\UNIT\CUnit.cpp
 static D2UnitStrc * __stdcall sInitCommonData(D2UnitStrc * pUnit, int32_t nUnitGUID, int32_t nClassId, int32_t nX, int32_t nY, eD2UnitType eUnitType, int32_t nItemAnimMode, uint32_t nObjectAnimMode) {
     BOOL bIsExpansion = GAME::Game::CheckExpansion();
-    D2RoomStrc* pRoom = nullptr;
+    ROOM* pRoom = nullptr;
     if (pUnit) {
       if (bIsExpansion) {
         pUnit->eUnitFlagsEx |= UNITFLAGEX_ISEXPANSION;
@@ -2227,7 +2227,7 @@ D2UnitStrc * __fastcall CreateWarp(int32_t nUnitGUID, int32_t nClassId, int32_t 
 D2UnitStrc * __fastcall CreatePlayer(int32_t nUnitGuid, int32_t nClassId, int32_t nX, int32_t nY, char * szName) {
     eD2LevelId eLevel;
     uint32_t nNewSeed;
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     uint32_t sNextSeed;
     D2UnitStrc* pUnit = D2Common::Units::AllocUnit(nullptr, UNIT_PLAYER);
     if (!pUnit) {
@@ -2338,7 +2338,7 @@ D2UnitStrc * __fastcall CreateMonster(D2CreateMonsterUnitStrc * pCreateData, uin
     pUnit->nUnitGUID = pCreateData->nUnitGUID;
     pUnit->pMemory = 0;
     pUnit->dwTickCount = 0;
-    D2RoomStrc* pRoom = FindRoom(nX, nY);
+    ROOM* pRoom = FindRoom(nX, nY);
     D2Common::Seed::InitDefault(&pUnit->sSeed);
     if (pRoom) {
       pUnit->nInitSeed = D2_SeedRoll(&pRoom->sSeed);
@@ -2459,14 +2459,14 @@ D2UnitStrc * __fastcall CreateMissileOrMonster(int32_t nMonstatId, int32_t nX, i
     return pCreatedUnit;
 }
 
-static void sRoomSpawnPresetUnitAtCoords(D2RoomStrc * pRoom, int * pPresetUnit) {
+static void sRoomSpawnPresetUnitAtCoords(ROOM * pRoom, int * pPresetUnit) {
     D2DrlgRoomCoordsStrc sRoomCoords;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &sRoomCoords);
     CreateMissileOrMonster(pPresetUnit[1], pPresetUnit[2] + sRoomCoords.dwXStart, pPresetUnit[6] + sRoomCoords.dwYStart, pPresetUnit[5], *pPresetUnit);
 }
 
 // 1.14d mac: 000fdb83
-void __fastcall CreateUnitsForMissiles(D2RoomStrc * pRoom) {
+void __fastcall CreateUnitsForMissiles(ROOM * pRoom) {
     D2PresetUnitStrc* pPresetUnit;
     D2DrlgRoomCoordsStrc sRoomCoords;
     for (pPresetUnit = D2Common::DUNGEON::Dungeon::GetPresetUnitsFromRoom(pRoom); pPresetUnit; pPresetUnit = pPresetUnit->pPresetUnitNext) {
@@ -2718,7 +2718,7 @@ void __fastcall FreeInventory(D2UnitStrc * pUnit, int32_t bCheckInventory) {
 
 static void * keep_00463c60 = (0 ? (RemoveWarpFromRoom(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_00464e20 = (0 ? (PlayOverlaySound(*(D2UnitStrc * *)0, *(eOverlayId *)0), (void *)0) : (void *)0);
-static void * keep_004667f0 = (0 ? (sRoomSpawnPresetUnitAtCoords(*(D2RoomStrc * *)0, *(int * *)0), (void *)0) : (void *)0);
+static void * keep_004667f0 = (0 ? (sRoomSpawnPresetUnitAtCoords(*(ROOM * *)0, *(int * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::UNIT::CUnit
 
@@ -2740,7 +2740,7 @@ uint16_t * __fastcall GetMonsterOwnerId(D2UnitStrc * pUnit) {
     return nullptr;
 }
 
-static void __stdcall sPlaceUnitInRoom(int32_t nX, D2RoomStrc * pRoom, D2UnitStrc * pUnit, int32_t nY) {
+static void __stdcall sPlaceUnitInRoom(int32_t nX, ROOM * pRoom, D2UnitStrc * pUnit, int32_t nY) {
     if (pUnit) {
       pUnit->eUnitFlags |= UNITFLAG_DRAWSHADOW | UNITFLAG_TARGETABLE;
     }
@@ -2758,7 +2758,7 @@ void __fastcall UpdateMonsterAllegiance(D2UnitStrc * pUnit, uint8_t byOldAllegia
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
@@ -2847,6 +2847,6 @@ uint32_t __stdcall IsPlayerDead() {
     return (uint32_t)(UnitGetMode(CUnit::pPlayerUnit) == eD2PlayerAnimMode_ns::Dead);
 }
 
-static void * keep_00463bc0 = (0 ? (sPlaceUnitInRoom(*(int32_t *)0, *(D2RoomStrc * *)0, *(D2UnitStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_00463bc0 = (0 ? (sPlaceUnitInRoom(*(int32_t *)0, *(ROOM * *)0, *(D2UnitStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::UNIT::Player

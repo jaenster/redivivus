@@ -1179,7 +1179,7 @@ DWORD __stdcall ExperienceGetExpRatio(int32_t nLevel) {
 }
 
 // @sourcefile .\DATATBLS\DataTbls.cpp
-void __fastcall SaveTableToBinFile(D2PoolManagerStrc * pMemory, char * szTableName, D2ArchiveStrc * * ppInput, int * pSize2, int * pSize1) {
+void __fastcall SaveTableToBinFile(D2PoolManagerStrc * pMemory, char * szTableName, ARCHIVEREC * * ppInput, int * pSize2, int * pSize1) {
     FILE* pFile;
     uint32_t nLoadedSize;
     char szFilePath[260];
@@ -1195,7 +1195,7 @@ void __fastcall SaveTableToBinFile(D2PoolManagerStrc * pMemory, char * szTableNa
     }
 
     void* pLoadedArchive = ArchiveLoadDataTables(pMemory, szTableName, ".bin", &nLoadedSize, ".\\DATATBLS\\DataTbls.cpp", 0x27a);
-    *ppInput = (D2ArchiveStrc*)pLoadedArchive;
+    *ppInput = (ARCHIVEREC*)pLoadedArchive;
     *pSize1 = nLoadedSize;
     *pSize2 = nLoadedSize;
 }
@@ -1612,8 +1612,8 @@ void __stdcall AllocTxtSkillSkilldesc(D2PoolManagerStrc * pMemory) {
       UnloadBin(pSkillDescTable);
     }
 
-    SaveTableToBinFile(pMemory, "skillscode", (D2ArchiveStrc**)&MonsterTbls::sgtDataTable.pSkillsCode, &MonsterTbls::sgtDataTable.nSkillsCodeSize, &MonsterTbls::sgtDataTable.nSkillsCodeCapacity);
-    SaveTableToBinFile(pMemory, "skilldesccode", (D2ArchiveStrc**)&MonsterTbls::sgtDataTable.pSkillDescCode, &MonsterTbls::sgtDataTable.nSkillDescCodeSize, &MonsterTbls::sgtDataTable.nSkillDescCodeCapacity);
+    SaveTableToBinFile(pMemory, "skillscode", (ARCHIVEREC**)&MonsterTbls::sgtDataTable.pSkillsCode, &MonsterTbls::sgtDataTable.nSkillsCodeSize, &MonsterTbls::sgtDataTable.nSkillsCodeCapacity);
+    SaveTableToBinFile(pMemory, "skilldesccode", (ARCHIVEREC**)&MonsterTbls::sgtDataTable.pSkillDescCode, &MonsterTbls::sgtDataTable.nSkillDescCodeSize, &MonsterTbls::sgtDataTable.nSkillDescCodeCapacity);
     MonsterTbls::sgtDataTable.pSkillsPerClassCounter = D2_NEW_POOL_AT(nullptr, D2SkillsPerClassCounter, ".\\DATATBLS\\DataTbls.cpp", 0x556);
     for (int nClass = 0; nClass < 7; nClass++) {
       (&MonsterTbls::sgtDataTable.pSkillsPerClassCounter->Amazon)[nClass] = 0;

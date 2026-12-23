@@ -16,6 +16,7 @@
 #include <stdint.h>
 #include <string.h>
 
+#include <algorithm>
 #include <string>
 #include <vector>
 
@@ -260,6 +261,25 @@ TEST_CASE("replay: a schema description round-trips, and every old schema this t
     std::string sError;
     CHECK_FALSE(Replay::LogSchemaDesc(h, &d, &sError));
     CHECK(sError.find("0123456789abcdef") != std::string::npos);
+}
+
+TEST_CASE("replay: an old log's records are found under the names they have now") {
+    const Replay::SchemaDesc tNow = Replay::Describe(Replay::GeneratedSchema(), true);
+    uint32_t n = 0;
+    const Replay::HistoricalSchema * p = Replay::HistoricalSchemas(&n);
+    REQUIRE(n > 0);
+    for (uint32_t i = 0; i < n; i++) {
+        Replay::LogHeader h;
+        h.nSchemaHash = p[i].nHash;
+        Replay::SchemaDesc d;
+        std::string sError;
+        REQUIRE_MESSAGE(Replay::LogSchemaDesc(h, &d, &sError), sError);
+        for (const char * szName : {"ROOM", "D2UnitStrc", "SGAMEDATA"}) {
+            INFO(szName);
+            CHECK(std::count_if(d.aRecords.begin(), d.aRecords.end(), [&](const Replay::DescRecord & r) { return r.sName == szName; }) == 1);
+            CHECK(std::count_if(tNow.aRecords.begin(), tNow.aRecords.end(), [&](const Replay::DescRecord & r) { return r.sName == szName; }) == 1);
+        }
+    }
 }
 
 TEST_CASE("replay: a log of a drifted schema migrates by name and compares clean, the added field left out") {

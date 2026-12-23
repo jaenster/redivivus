@@ -383,7 +383,7 @@
       ],
       "usedTypes": [
         "D2ColorInfo",
-        "D2RoomStrc",
+        "ROOM",
         "uint32_t"
       ],
       "dh": "6ee70c30",
@@ -435,8 +435,8 @@
       ],
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
-        "D2RoomStrc",
-        "D2RoomStrc *",
+        "ROOM",
+        "ROOM *",
         "D2UnitStrc",
         "uint32_t"
       ],
@@ -709,7 +709,7 @@
       ],
       "usedTypes": [
         "D2LightMapStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eCollisionFlags",
         "eD2UnitType",
@@ -816,7 +816,7 @@
         "CheckCollisionBlockPlayerMissile"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eCollisionFlags"
       ],
@@ -913,7 +913,7 @@
       ],
       "usedTypes": [
         "D2LightMapStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eD2UnitType"
       ],

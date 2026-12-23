@@ -89,7 +89,7 @@
         "TestCollisionWithUnit"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eD2LevelId",
         "int32_t",
@@ -480,7 +480,7 @@
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
         "D2DrlgTileDataStrc",
-        "D2RoomStrc",
+        "ROOM",
         "int32_t"
       ],
       "dh": "0211d85c",
@@ -514,7 +514,7 @@
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
         "D2DrlgTileDataStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2Wall2CellStrc",
         "D2Wall2DrawEntryStrc",
         "D2Wall2DrawListStrc",
@@ -557,7 +557,7 @@
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
         "D2DrlgTileDataStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2Wall2CellStrc",
         "D2Wall2DrawEntryStrc",
         "D2Wall2DrawListStrc",
@@ -600,7 +600,7 @@
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
         "D2DrlgTileDataStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2Wall2CellStrc",
         "D2Wall2DrawEntryStrc",
         "D2Wall2DrawListStrc",
@@ -643,7 +643,7 @@
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
         "D2DrlgTileDataStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2Wall2CellStrc",
         "D2Wall2DrawEntryStrc",
         "D2Wall2DrawListStrc",
@@ -783,7 +783,7 @@
       "usedTypes": [
         "D2DrlgTileDataStrc",
         "D2GameViewStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2TileLibraryEntryStrc",
         "D2UnitStrc",
         "D2Wall2CellStrc",
@@ -834,7 +834,7 @@
       ],
       "usedTypes": [
         "D2GameViewStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "D2Wall2CellStrc",
         "D2Wall2DrawContextStrc",

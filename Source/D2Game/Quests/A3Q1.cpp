@@ -311,7 +311,7 @@ BOOL __fastcall CompleteQuestStates(::SGAMEDATA * pGame, D2UnitStrc * pUnit, voi
     BOOL bQuestState;
     eD2LevelId eLevel;
     D2BitBufferStrc* pBitBuffer;
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (pRoom) {
       eAct ePlayerAct;
       pPlayerData = D2Common::Units::GetPlayerData(pUnit);
@@ -765,7 +765,7 @@ bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D
         }
       } else {
         *pbyStatusCode = 12;
-        D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+        ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
         if (pRoom && D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom)) == ACT_III && pLamEsenData->nPlayersInArea) {
           *pbyStatusCode = 1;
         }

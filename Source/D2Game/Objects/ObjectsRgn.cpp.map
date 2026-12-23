@@ -122,7 +122,7 @@
         "GetObjectControlSeed"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
         "SGAMEDATA"
       ],
@@ -300,7 +300,7 @@
       "usedTypes": [
         "D2ObjectControlStrc",
         "D2ObjectControlSub0x1110",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2UnitType",
@@ -345,7 +345,7 @@
         "D2ObjectControlSub0x1110",
         "D2ObjectInitFnArg",
         "D2ObjectsTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "int32_t"
       ],
@@ -651,7 +651,7 @@
         "D2MonsterRegionStrc",
         "D2ObjectModeArg",
         "D2ObjectRngStrc",
-        "D2RoomStrc",
+        "ROOM",
         "eAct",
         "eD2LevelId",
         "int32_t"

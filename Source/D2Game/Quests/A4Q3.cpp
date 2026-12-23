@@ -113,7 +113,7 @@ void __fastcall PlayerCompleteForgeInAct4(::SGAMEDATA * pGame, D2UnitStrc * pUni
       return;
     }
 
-    D2RoomStrc* pPlayerRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pPlayerRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pPlayerRoom) {
       return;
     }

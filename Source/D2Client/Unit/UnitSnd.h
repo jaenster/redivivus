@@ -17,7 +17,7 @@
 // Forward declarations
 struct D2DrlgTileDataStrc;
 struct D2MonSoundsTxt;
-struct D2RoomStrc;
+struct ROOM;
 struct D2UnitStrc;
 typedef uint32_t eD2MonsterAnimMode;
 typedef uint32_t eD2UnitType;

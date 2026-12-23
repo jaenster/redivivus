@@ -187,11 +187,11 @@ BOOL __fastcall CheckSummonerKillAndReward(::SGAMEDATA * pGame, D2UnitStrc * pUn
     D2QuestDataStrc* pQuestData;
     uint32_t iAdjacentRoom;
     BOOL bResult;
-    D2RoomStrc** ppAdjacentRooms;
+    ROOM** ppAdjacentRooms;
     uint32_t nAdjacentRoomCount;
     int bPlayerNearSummoner;
     D2BitBufferStrc* pBitBuffer = D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[pGame->nDifficulty];
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (pRoom) {
       D2QuestDataA2Q5Strc* pA2Q5Data;
       pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSummoner);
@@ -249,7 +249,7 @@ BOOL __fastcall PlayCompletionSound(::SGAMEDATA * pGame, D2UnitStrc * pUnit, voi
                          kill self game */ D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[pGame->nDifficulty];
     BOOL bIsJustCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheSummoner, QUESTSTATE_JustCompleted);
     if (bIsJustCompleted) {
-      D2RoomStrc* pRoom;
+      ROOM* pRoom;
       pRoom = D2Common::Units::UnitGetRoom(pUnit);
       if (pRoom) {
         eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
@@ -299,7 +299,7 @@ void __fastcall SetSummonerRewardOnPartyMember(::SGAMEDATA * pGame, D2UnitStrc *
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
@@ -360,7 +360,7 @@ BOOL __fastcall SetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void 
 // A2Q5 "The Summoner" - Summoner-death event handler (sStateFunctions[8]). When the quest is introduced/active: debug-print, set state flag 2, record the Summoner's room (pA2Q5->pRadamentRoom/sQuestGUID), and on first death schedule the end-callback timer (OnEndCallbackAndNotify). Then fans out over all players running the three credit/notify passes: CheckSummonerKillAndReward (grant credit to nearby), PropagateRewardToParty (share with party), SetCannotComplete (lock out absent players). Always notifies clients of event 7 at the end. (Reused A2Q1/A1Q4 struct fields named for Radament/Cain - here they hold Summoner room/kill state.)
 // 1.14d mac: 00227d42
 void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     if (pQuestData->bIsNotIntroduction != '\0') {
       D2QuestDataA2Q5Strc* pA2Q5Data;
       DebugPrint(pQuestData->pGame, "killed summoner for quest", "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q5.cpp", 0x1be);

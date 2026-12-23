@@ -1952,7 +1952,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SaveFileHeaderStrc",
         "D2UnitDataPlayerStrc",
         "D2UnitStrc",
@@ -2016,7 +2016,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SaveFileHeaderStrc",
         "D2UnitStrc *",
         "SGAMEDATA",
@@ -2081,7 +2081,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "D2UnitStrc *",
         "FILE",
@@ -2139,7 +2139,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "D2UnitStrc *",
         "SGAMEDATA",
@@ -2202,7 +2202,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SaveFileHeaderStrc",
         "D2UnitStrc *",
         "SGAMEDATA",
@@ -2255,7 +2255,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc *",
         "SGAMEDATA",
         "uint32_t"

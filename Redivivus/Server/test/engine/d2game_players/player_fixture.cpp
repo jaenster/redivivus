@@ -194,7 +194,7 @@ std::vector<uint8_t> FindPacket(const std::vector<uint8_t> & aStream, uint8_t nO
 }
 
 void ClearUnitCollision(D2UnitStrc * pUnit) {
-    D2RoomStrc * pRoom = pUnit ? D2Common::Units::UnitGetRoom(pUnit) : nullptr;
+    ROOM * pRoom = pUnit ? D2Common::Units::UnitGetRoom(pUnit) : nullptr;
     if (!pRoom) {
         return;
     }

@@ -115,12 +115,12 @@ bool __fastcall IsSevenTombsLessThanState4(::SGAMEDATA * pGame) {
 
 // Q14: compute Tyrael's post-Duriel spawn coordinates. Only if the portal-spawn-in-progress flag is set: picks a spot in Lut Gholein (LEVEL_LutGholein) near object class 0xc, finds free WARP-collision coords, writes x/y into pPoint and the room into *pPoint. Returns 1 on success, 0 otherwise.
 // 1.14d mac: 0022a491
-BOOL __fastcall GetTyraelSpawnCoords(::SGAMEDATA * pGame, POINT * pPoint, D2RoomStrc * * ppSpawnRoom) {
+BOOL __fastcall GetTyraelSpawnCoords(::SGAMEDATA * pGame, POINT * pPoint, ROOM * * ppSpawnRoom) {
     LONG nSpawnY;
     LONG nSpawnX;
     D2QuestDataStrc* pSevenTombsData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSevenTombs);
     if ((pSevenTombsData && pSevenTombsData->pQuestSpecificData.pA2Q6->bPortalSpawnInProgress == 1) != 0) {
-      D2RoomStrc* pSpawnRoom = D2Common::DUNGEON::Dungeon::SpawnUnit(pGame->pAct[1], LEVEL_LutGholein, 0xc, (int*)&nSpawnX, (int*)&nSpawnY, 3);
+      ROOM* pSpawnRoom = D2Common::DUNGEON::Dungeon::SpawnUnit(pGame->pAct[1], LEVEL_LutGholein, 0xc, (int*)&nSpawnX, (int*)&nSpawnY, 3);
       if (!pSpawnRoom) {
         return 0;
       }

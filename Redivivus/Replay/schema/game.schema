@@ -403,17 +403,17 @@ D2DrlgActStrc.pDrlg own # alloc Dungeon.cpp:141 AllocDrlgActMisc / free Dungeon.
 D2DrlgActStrc.pCallback func # room allocation callback
 D2DrlgActStrc.pMemory infra # server memory pool manager
 
-# == D2RoomStrc ==
-D2RoomStrc.ppRoomList own_array len=nRoomListCount cap=@$->pRoomEx->nDrlgRoomsExNearCount of link # near-room array of GetRoomsNearCount(pRoomEx) slots (alloc Dungeon.cpp:285, refilled in place :302 / free Dungeon.cpp:1155)
-D2RoomStrc.pRoomTiles link # = &pRoomEx->pRoomTiles->sRoomTiles passed to AllocRoom (Drlg.cpp:501, Dungeon.cpp:326); owned by D2DrlgTileGridStrc
-D2RoomStrc.pRoomEx backref # back-pointer to DRLG room (Dungeon.cpp:323)
-D2RoomStrc.pDrlgDelete own # alloc Dungeon.cpp:817 AllocDrlgDelete / free Dungeon.cpp:839 DrlgRoomFreeDrlgDelete
-D2RoomStrc.pUnitUpdate unit # unit update list head
-D2RoomStrc.pCollisionGrid own # alloc Collisn.cpp:215 AllocRoomCollisionGrid / free Collisn.cpp:248 FreeRoomCollisionGrid (from FreeRoom Dungeon.cpp:1149)
-D2RoomStrc.pDrlgAct backref # parent act
-D2RoomStrc.pClients own_array len=nClientsMax of ref used=nClientsCount # D2ClientStrc*[nClientsMax], nClientsCount live (realloc Dungeon.cpp:1044 / free Dungeon.cpp:1152). Slots at and past nClientsCount are no state: the remove path (0x61a774/0x61a778) moves the last slot into the hole and decrements the count (0x61a77b) without clearing the old last slot, and add grows by 4 with realloc (0x61a6de) without zeroing. Every 1.14d reader bounds its index by +0x78: D2Common DrlgRoomCheckClientList 0x61a550, sDrlgRoomSortClientList 0x61a5a0, the remove search 0x61a74b, DrlgRoomHasUniqueClient 0x61a7e0; D2Game IsUnitNearClient 0x5387fd, UpdateRoomClientVisibility 0x5546d5..0x5546f2, ForEachCallType1 0x5dcf1a
-D2RoomStrc.pUnitList unit # room unit list head
-D2RoomStrc.pDrlgRoomNext link # next room in D2DrlgActStrc.pRoom list (Dungeon.cpp:327)
+# == ROOM ==
+ROOM.ppRoomList own_array len=nRoomListCount cap=@$->pRoomEx->nDrlgRoomsExNearCount of link # near-room array of GetRoomsNearCount(pRoomEx) slots (alloc Dungeon.cpp:285, refilled in place :302 / free Dungeon.cpp:1155)
+ROOM.pRoomTiles link # = &pRoomEx->pRoomTiles->sRoomTiles passed to AllocRoom (Drlg.cpp:501, Dungeon.cpp:326); owned by D2DrlgTileGridStrc
+ROOM.pRoomEx backref # back-pointer to DRLG room (Dungeon.cpp:323)
+ROOM.pDrlgDelete own # alloc Dungeon.cpp:817 AllocDrlgDelete / free Dungeon.cpp:839 DrlgRoomFreeDrlgDelete
+ROOM.pUnitUpdate unit # unit update list head
+ROOM.pCollisionGrid own # alloc Collisn.cpp:215 AllocRoomCollisionGrid / free Collisn.cpp:248 FreeRoomCollisionGrid (from FreeRoom Dungeon.cpp:1149)
+ROOM.pDrlgAct backref # parent act
+ROOM.pClients own_array len=nClientsMax of ref used=nClientsCount # D2ClientStrc*[nClientsMax], nClientsCount live (realloc Dungeon.cpp:1044 / free Dungeon.cpp:1152). Slots at and past nClientsCount are no state: the remove path (0x61a774/0x61a778) moves the last slot into the hole and decrements the count (0x61a77b) without clearing the old last slot, and add grows by 4 with realloc (0x61a6de) without zeroing. Every 1.14d reader bounds its index by +0x78: D2Common DrlgRoomCheckClientList 0x61a550, sDrlgRoomSortClientList 0x61a5a0, the remove search 0x61a74b, DrlgRoomHasUniqueClient 0x61a7e0; D2Game IsUnitNearClient 0x5387fd, UpdateRoomClientVisibility 0x5546d5..0x5546f2, ForEachCallType1 0x5dcf1a
+ROOM.pUnitList unit # room unit list head
+ROOM.pDrlgRoomNext link # next room in D2DrlgActStrc.pRoom list (Dungeon.cpp:327)
 
 # == D2DrlgTileDataStrc ==
 D2DrlgTileDataStrc.pRoomCoordList ref unread # a node of the room's D2DrlgCoordListStrc.pCoord chain (walked from there). Written for wall tiles only: FillTileGridFlags 0x66c9c0 loops pWallTiles (+0x14/+0x18 of the tile grid) and stores +0x10 at 0x66ca05/0x66ca0f/0x66ca29; CreateShadowTileData 0x66df40 writes every field of a roof tile but +0x10 and +0x2b, and GrowTileDataArray 0x66efb0 reallocs pRoofTiles leaving the tail as the pool had it, so a roof tile's value is whatever was there (the fourth original recording faulted following one). Read only for walls (client sIsTileOccludingPlayer 0x4dd060). Not walked: never dereferenced. Unread on the server: AllocTileDataArrays 0x66eee0 memsets the floor, wall and roof arrays (0x66ef27/0x66ef5e/0x66ef9c, the roof one only while still null, 0x66ef6d), GrowTileDataArray 0x66efb0 and CompactTileDataArray 0x66e090 realloc pRoofTiles (type 0xD shadow tiles) with the tail as it was; the only readers are the client's sIsTileOccludingPlayer 0x4dd072 (wall tiles, through sAddWallTile) and its debug overlay DrawDrawRoomWallTiles 0x45b5f0, no D2Game or D2Common code reads +0x10 of a tile
@@ -459,7 +459,7 @@ D2DrlgRoomExDataUnion.pRoomExDataOutdoorRoom own # alloc OutRoom.cpp:166 / free 
 D2DrlgRoomExDataUnion.pRoomExDataPreset own # alloc Preset.cpp:1121 AllocRoomExDataPresetArea / free Preset.cpp:1107 FreeRoomExDataPresetArea
 
 # == D2DrlgDeleteStrc ==
-D2DrlgDeleteStrc.pNext link # pending-delete list owned by D2RoomStrc.pDrlgDelete
+D2DrlgDeleteStrc.pNext link # pending-delete list owned by ROOM.pDrlgDelete
 
 # == D2RoomCollisionGridStrc ==
 D2RoomCollisionGridStrc.pMapStart own_array len=sCoords.dwXSize*sCoords.dwYSize # = &aMap[0], the block's tail (Collisn.cpp:214-219); an object inside the grid's own allocation

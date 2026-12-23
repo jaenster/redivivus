@@ -253,7 +253,7 @@ TEST_CASE("quests: A2Q7 Seven Tombs predicates read the live stage and the Tyrae
     // GetTyraelSpawnCoords only works while the portal spawn is in progress.
     pBlock->bPortalSpawnInProgress = 0;
     POINT tPoint = {0, 0};
-    D2RoomStrc * pRoom = nullptr;
+    ROOM * pRoom = nullptr;
     CHECK(A2Q7::GetTyraelSpawnCoords(pGame, &tPoint, &pRoom) == 0);
     CHECK(pRoom == nullptr);
 }

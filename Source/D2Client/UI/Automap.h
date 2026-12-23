@@ -19,7 +19,7 @@
 struct D2AutomapLayerStrc;
 struct D2DrlgTileDataStrc;
 struct D2RoomExStrc;
-struct D2RoomStrc;
+struct ROOM;
 struct D2RosterStrc;
 struct D2UIMouseMsgStrc;
 struct D2UnitStrc;
@@ -169,13 +169,13 @@ void __stdcall LoadLayerFromFile();
 void __stdcall SwitchLayer(struct D2AutomapLayerStrc * pAutomapLayer);
 // @sourcefile .\UI\automap.cpp
 void __stdcall AllocLayer(int32_t nLayer);
-void __stdcall RevealUnitsInRoom(struct D2RoomStrc * pRoom, struct D2AutomapCellStrc * * pAutomapCell);
+void __stdcall RevealUnitsInRoom(struct ROOM * pRoom, struct D2AutomapCellStrc * * pAutomapCell);
 // RevealRoom - Reveals all tiles and units in a room on the automap.
 // Iterates floor tiles and wall tiles, checking visibility flags (0x20000).
 // Floor tiles go into pFloors tree, wall tiles into pWalls tree.
 // Then calls RevealUnitsInRoom to add object/monster markers.
 // Source: .\\UI\\automap.cpp
-void __stdcall RevealRoom(struct D2RoomStrc * pRoom, int32_t bForceReveal, struct D2AutomapLayerStrc * pAutomapLayer);
+void __stdcall RevealRoom(struct ROOM * pRoom, int32_t bForceReveal, struct D2AutomapLayerStrc * pAutomapLayer);
 // AUTOMAP_UpdateCurrentLocation - Periodic automap cell reveal.
 // Called each frame from ClientSideGameLoop.
 // Checks if player has moved >39 world units from last update;
@@ -186,7 +186,7 @@ void __stdcall RevealRoom(struct D2RoomStrc * pRoom, int32_t bForceReveal, struc
 // @blizzard AutoMapUpdate
 void __stdcall AutoMapUpdate();
 void __stdcall SetRefreshDelay();
-void __stdcall RevealRoomCallback(struct D2RoomStrc * pRoom);
+void __stdcall RevealRoomCallback(struct ROOM * pRoom);
 void __stdcall AutoMapAddTown(eD2LevelId eLevel, uint32_t nCellNo, int32_t nX, int32_t nY);
 // Recursively draws automap cell tree using AVL node traversal. Applies fade effects, draws tiles with alpha based on game state. Checks viewport clipping and player proximity for highlight.
 void __fastcall DrawCellTree(struct D2AutomapCellStrc * pCell, struct D2AutomapDrawCtxStrc * apDC6Layers);

@@ -35,7 +35,7 @@ struct D2DrlgTileLinkStrc;
 struct D2DrlgVertexStrc;
 struct D2PoolManagerStrc;
 struct D2RoomExStrc;
-struct D2RoomStrc;
+struct ROOM;
 struct D2TileLibraryEntryStrc;
 struct D2UnitStrc;
 struct SGAMEDATA;
@@ -46,7 +46,7 @@ typedef uint8_t eAct;
 struct D2DrlgLevelPlacementStrc;
 #ifndef RECON_FPTD_fAutoMap
 #define RECON_FPTD_fAutoMap
-typedef void (__stdcall *fAutoMap)(struct D2RoomStrc * pDrlgRoomEx);
+typedef void (__stdcall *fAutoMap)(struct ROOM * pDrlgRoomEx);
 #endif
 #ifndef RECON_FPTD_fTownAutoMap
 #define RECON_FPTD_fTownAutoMap

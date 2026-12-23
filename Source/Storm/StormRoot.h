@@ -16,7 +16,7 @@
 #include "Source/Storm/Source/SFile.h"
 
 // Forward declarations
-struct D2MPQFileStrc;
+struct FILEREC;
 struct D2StormAsyncCompletionStrc;
 #ifndef RECON_FPTD_fnStormAsyncCompletion
 #define RECON_FPTD_fnStormAsyncCompletion
@@ -37,7 +37,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2StormAsyncOpStrc {
     /* 0x00 */ struct StormLinkStrc * pPrevLink; // TSLink m_prevlink; the terminator's own address when empty
     /* 0x04 */ struct D2StormAsyncOpStrc * pNext; // TSLink m_next; negative = ~&terminator, end of list
     /* 0x08 */ HANDLE hCompletionEvent; // caller's completion event HANDLE; SetEvent on completion or cancellation
-    /* 0x0C */ struct D2MPQFileStrc * pFile; // file record the request reads; SFILE_ReleaseFileHandle drops its nRefCount (+0x144) and frees it at 0 (asm 0041a04a)
+    /* 0x0C */ struct FILEREC * pFile; // file record the request reads; SFILE_ReleaseFileHandle drops its nRefCount (+0x144) and frees it at 0 (asm 0041a04a)
     /* 0x10 */ int nFilePos; // base file position / chunk start offset
     /* 0x14 */ uint32_t nSeekFilePos; // absolute file byte position used for seek-order scheduling (CheckRequests)
     /* 0x18 */ int dwDueTick; // GetTickCount() + caller timeout (IssueRequest 00419852-00419861); CheckRequests ranks by due tick minus now (0041a514)

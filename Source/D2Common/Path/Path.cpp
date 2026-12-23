@@ -6,7 +6,7 @@
 #include "Source/D2Common/D2DynamicPathStrc.h"
 #include "Source/D2Common/D2InventoryStrc.h"
 #include "Source/D2Common/D2RoomExStrc.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2StatListExStrc.h"
 #include "Source/D2Common/D2UnitStrc.h"
 #include "Source/D2Common/DataTbls/AnimTbls.h"
@@ -361,7 +361,7 @@ namespace D2Common::PATH::Path {
 void __fastcall CheckPathPointsInRoom(D2DynamicPathStrc * pPath) {
     int i;
     int nRoomStart;
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     D2PathPointStrc* t2_c0 = pPath->PathPoints;
     pPath->nFlags &= -2;
     pRoom = pPath->pRoom;
@@ -483,7 +483,7 @@ static BOOL sFindAlternateAroundObstacle(D2PathTypeArg * pPathState) {
     uint16_t nStartY = pPathState->tStartCoord.nY;
     uint16_t nTargetX = pPathState->tTargetCoord.nX;
     uint16_t nTargetY = pPathState->tTargetCoord.nY;
-    D2RoomStrc* pRoom = pPathState->pRoom;
+    ROOM* pRoom = pPathState->pRoom;
     eD2CollisionShapeType nCollisionPattern = pPathState->nCollisionPattern;
     int32_t nCollisionMask = pPathState->nCollisionMask;
     eD2UnitType nUnitType = Units::GetTypeInline(pDynamicPath->pOwner);
@@ -602,7 +602,7 @@ static uint32_t sCanMonsterPathInArea(D2UnitStrc * pUnit, uint16_t * pPathData) 
     }
 
     D2PathTypeArg* pArg = (D2PathTypeArg*)pPathData;
-    D2RoomStrc* pRoom = pArg->pRoomNext;
+    ROOM* pRoom = pArg->pRoomNext;
     if (!pRoom) {
       uint16_t nStartX = pArg->tStartCoord.nX;
       uint16_t nStartY = pArg->tStartCoord.nY;
@@ -984,16 +984,16 @@ int32_t __stdcall GetLastPathPointY(D2DynamicPathStrc * pDynamicPath) {
 }
 
 // 1.14d mac: 00180e5e
-D2RoomStrc * __stdcall GetRoom(D2DynamicPathStrc * pDynamicPath) {
+ROOM * __stdcall GetRoom(D2DynamicPathStrc * pDynamicPath) {
     return pDynamicPath->pRoom;
 }
 
 // 1.14d mac: 00180e69 D2Common::PATH::DynamicPath::SetRoom
-void __stdcall SetRoom(D2DynamicPathStrc * pDynamicPath, D2RoomStrc * pRoom) {
+void __stdcall SetRoom(D2DynamicPathStrc * pDynamicPath, ROOM * pRoom) {
     pDynamicPath->pRoom = pRoom;
 }
 
-D2RoomStrc * __stdcall GetNextRoom(D2DynamicPathStrc * pDynamicPath) {
+ROOM * __stdcall GetNextRoom(D2DynamicPathStrc * pDynamicPath) {
     return pDynamicPath->pRoomNext;
 }
 
@@ -1094,7 +1094,7 @@ int32_t __stdcall GetCollisionType(D2DynamicPathStrc * pDynamicPath) {
 
 // 1.14d mac: 001809a8
 void __stdcall ChangeCollisionType(D2DynamicPathStrc * pDynamicPath, int32_t eCollisionFlag) {
-    D2RoomStrc* pRoom = pDynamicPath->pRoom;
+    ROOM* pRoom = pDynamicPath->pRoom;
     D2PathPointStrc tCurrentPos;
     tCurrentPos.nX = pDynamicPath->Coords.tSubtile.nPosX;
     tCurrentPos.nY = pDynamicPath->Coords.tSubtile.nPosY;
@@ -1521,7 +1521,7 @@ static uint32_t sBuildDirectPathToTarget(D2DynamicPathStrc * pDynamicPath) {
     pDynamicPath->nSavedPathPoints = 0;
     Path::DrlgPathAdvanceAlongPathPoints(pDynamicPath, 1, 1);
 
-    D2RoomStrc* pRoom = pDynamicPath->pRoom;
+    ROOM* pRoom = pDynamicPath->pRoom;
     if (!pRoom
         || !(pDynamicPath->tTargetCoord.nX >= pRoom->sCoords.dwXStart && pDynamicPath->tTargetCoord.nX < pRoom->sCoords.dwXStart + pRoom->sCoords.dwXSize
              && pDynamicPath->tTargetCoord.nY >= pRoom->sCoords.dwYStart && pDynamicPath->tTargetCoord.nY < pRoom->sCoords.dwYStart + pRoom->sCoords.dwYSize)) {
@@ -1865,7 +1865,7 @@ void __stdcall UpdateCollisionWidth(D2UnitStrc * pUnit) {
       return;
     }
 
-    D2RoomStrc* pRoom = Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = Units::UnitGetRoom(pUnit);
     if (pRoom) {
       RemoveUnitCollision(pUnit, 1);
       nInteractSize = GetInteractSize(pUnit, pDynamicPath->nUnitSize);
@@ -1880,7 +1880,7 @@ void __stdcall UpdateCollisionWidth(D2UnitStrc * pUnit) {
 
 // Allocates and initializes the dynamic path structure for a unit. Allocates a 0x200-byte D2DynamicPathStrc from the server memory pool, zeroes it, links it to pUnit->pPath.pDynamicPath and sets pOwner, unit size/interact width, sub-tile world coords (centered at +0x8000) for (nX,nY), velocity 0x800 and the seed SaveCoords entry. Configures collision flags/pattern, path type and search params per eUnitType (PLAYER, MONSTER, MISSILE); monster branch derives the collision pattern from MonStats and halts via ErrorManager on invalid pet-path states. If pRoom is set, adds the unit's collision and registers it to the room; computes the screen position via MapWorldToScreenCoords; sets flag 0x10 when bClient!=0.
 // 1.14d mac: 0018043a
-void __stdcall AllocDynamicPath(D2PoolManagerStrc * pMemory, D2RoomStrc * pRoom, int32_t nX, int32_t nY, D2UnitStrc * pUnit, int32_t bClient) {
+void __stdcall AllocDynamicPath(D2PoolManagerStrc * pMemory, ROOM * pRoom, int32_t nX, int32_t nY, D2UnitStrc * pUnit, int32_t bClient) {
     D2DynamicPathStrc* pDynamicPath = D2_NEW_POOL_AT(pMemory, D2DynamicPathStrc, ".\\PATH\\Path.cpp", 0x453);
     memset(pDynamicPath, 0, sizeof(D2DynamicPathStrc));
 

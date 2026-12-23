@@ -243,7 +243,7 @@
         "SetCurrentSkill"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "int32_t"
@@ -379,7 +379,7 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2PlayerAnimMode",
@@ -515,7 +515,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "int32_t"
       ],
@@ -745,7 +745,7 @@
       "usedTypes": [
         "D2ClientStrc",
         "D2InventoryStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "POINT",
         "SGAMEDATA",
@@ -863,7 +863,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "POINT",
         "SGAMEDATA",
@@ -963,7 +963,7 @@
         "InitUpdateEventAttachEventSound"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2UnitType",
@@ -1039,7 +1039,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2UnitType",

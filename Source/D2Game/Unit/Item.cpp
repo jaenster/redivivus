@@ -6,7 +6,7 @@
 #include "Source/D2Client/Unit/MonUnique.h"
 #include "Source/D2Common/D2Common.h"
 #include "Source/D2Common/D2InventoryStrc.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2StatListExStrc.h"
 #include "Source/D2Common/D2UnitStrc.h"
 #include "Source/D2Common/DataTbls/AnimTbls.h"

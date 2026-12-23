@@ -209,7 +209,7 @@ TEST_CASE("skills4: the Worldstone portal hit clears the room's portal bit once 
     D2UnitStrc * pUnit = tPlayer.Unit();
     D2UnitStrc * pMissile = Shoot(pUnit, kJavelin, 0, 1, X(pUnit) + 5, Y(pUnit));
     REQUIRE(pMissile != nullptr);
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(pMissile);
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(pMissile);
     REQUIRE(pRoom != nullptr);
     REQUIRE(pRoom->pRoomEx != nullptr);
     const uint32_t nFlags = pRoom->pRoomEx->eRoomExFlags;

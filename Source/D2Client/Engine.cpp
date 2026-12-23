@@ -86,9 +86,9 @@ D2UIFlagInitStrc gsUIEngineFlagInit2[4] = {
     }
 }; D2_GLOBAL_GUARD(gsUIEngineFlagInit2, "gsUIEngineFlagInit2");
 static uint32_t gbConnectionLost = 0; D2_STATIC_GUARD(gbConnectionLost, "gbConnectionLost");
-D2ArchiveStrc * IMG_popupok_DiscPrompt = 0; D2_GLOBAL_GUARD(IMG_popupok_DiscPrompt, "IMG_popupok_DiscPrompt");
-D2ArchiveStrc * IMG_okcancelbtn = 0; D2_GLOBAL_GUARD(IMG_okcancelbtn, "IMG_okcancelbtn");
-D2ArchiveStrc * IMG_popupok_ConnLost = 0; D2_GLOBAL_GUARD(IMG_popupok_ConnLost, "IMG_popupok_ConnLost");
+ARCHIVEREC * IMG_popupok_DiscPrompt = 0; D2_GLOBAL_GUARD(IMG_popupok_DiscPrompt, "IMG_popupok_DiscPrompt");
+ARCHIVEREC * IMG_okcancelbtn = 0; D2_GLOBAL_GUARD(IMG_okcancelbtn, "IMG_okcancelbtn");
+ARCHIVEREC * IMG_popupok_ConnLost = 0; D2_GLOBAL_GUARD(IMG_popupok_ConnLost, "IMG_popupok_ConnLost");
 static uint32_t gnCharScreenInputState = 0; D2_STATIC_GUARD(gnCharScreenInputState, "gnCharScreenInputState");
 static uint32_t gnCharScreenOkButtonPressed = 0; D2_STATIC_GUARD(gnCharScreenOkButtonPressed, "gnCharScreenOkButtonPressed");
 static uint32_t gnConnectionLostScreenState = 0; D2_STATIC_GUARD(gnConnectionLostScreenState, "gnConnectionLostScreenState");
@@ -107,9 +107,9 @@ void __fastcall LoaderSetScreenResolutionMode(BOOL bConnectionLost) {
 // Loads the popup and OK/cancel button images and the act palette; LoaderFreePopupImages undoes it.
 // 0045fb40 is the out-of-line copy, with no callers; the three popup loops expand it, and the Mac calls it.
 void __stdcall LoaderLoadPopupImages() {
-    IMG_popupok_DiscPrompt = (D2ArchiveStrc*)Core::Archive::ImageLoadDC6Ex("Data\\Global\\UI\\Bigmenu\\popupok", 0);
-    IMG_popupok_ConnLost = (D2ArchiveStrc*)Core::Archive::ImageLoadDC6Ex("Data\\Global\\UI\\Bigmenu\\popupok", 0);
-    IMG_okcancelbtn = (D2ArchiveStrc*)Core::Archive::ImageLoadDC6Ex("Data\\Global\\UI\\Menu\\okcancelbtn", 0);
+    IMG_popupok_DiscPrompt = (ARCHIVEREC*)Core::Archive::ImageLoadDC6Ex("Data\\Global\\UI\\Bigmenu\\popupok", 0);
+    IMG_popupok_ConnLost = (ARCHIVEREC*)Core::Archive::ImageLoadDC6Ex("Data\\Global\\UI\\Bigmenu\\popupok", 0);
+    IMG_okcancelbtn = (ARCHIVEREC*)Core::Archive::ImageLoadDC6Ex("Data\\Global\\UI\\Menu\\okcancelbtn", 0);
     D2Win::Src::D2WinPalette::LoadActPalette(0);
 }
 
@@ -631,14 +631,14 @@ using ::D2Common::Units::GetTypeInline;
 void __stdcall PreloadMonsterCofsInAdjacentRooms() {
     BOOL eState;
     uint32_t nCount;
-    D2RoomStrc** pAdjacentRooms;
+    ROOM** pAdjacentRooms;
     uint32_t nRoomCount;
     D2UnitStrc* pUnit = UNIT::Player::UnitGetControlUnit();
     if (!pUnit) {
       return;
     }
 
-    D2RoomStrc* pRoom = UNIT::CUnit::GetCurrentRoom();
+    ROOM* pRoom = UNIT::CUnit::GetCurrentRoom();
     if (!pRoom) {
       return;
     }

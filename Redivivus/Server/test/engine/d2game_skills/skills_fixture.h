@@ -177,7 +177,7 @@ inline int Y(D2UnitStrc * pUnit) {
 
 // A monster of class nClass nDx tiles east and nDy south of pNear (monsters spawn hostile to players).
 inline D2UnitStrc * SpawnNear(D2UnitStrc * pNear, int nClass, int nDx, int nDy) {
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(pNear);
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(pNear);
     return D2Game::Monsters::Spawn::SpawnMonster(Game(), pRoom ? pRoom : GetWorld()->pRoom, nClass, X(pNear) + nDx, Y(pNear) + nDy, 1);
 }
 

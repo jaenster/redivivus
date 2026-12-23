@@ -36,7 +36,7 @@ constexpr uint32_t kMalus = 0x206d6468;             // 'hdm '
 // removes one: AllocDrlgDelete, then FreeServerUnit. Not freed again if the case already freed it.
 class ScopedUnit {
 public:
-    ScopedUnit(::SGAMEDATA * pGame, D2RoomStrc * pRoom, int eType, int nClass, int nX, int nY) : mpGame(pGame), meType(eType) {
+    ScopedUnit(::SGAMEDATA * pGame, ROOM * pRoom, int eType, int nClass, int nX, int nY) : mpGame(pGame), meType(eType) {
         if (pRoom) {
             mpUnit = D2Game::UNIT::SUnit::SpawnUnitByType(pGame, pRoom, (eD2UnitType)eType, nClass, nX, nY, 0, 0);
         }
@@ -44,7 +44,7 @@ public:
     }
     // An object beside the player (three tiles off).
     ScopedUnit(TestPlayer & tPlayer, int nClass, int nDx = 3, int nDy = 3) : mpGame(tPlayer.pGame), meType(UNIT_OBJECT) {
-        D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
+        ROOM * pRoom = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
         POINT tAt;
         D2Common::Units::GetCoords(tPlayer.pUnit, &tAt);
         if (pRoom) {
@@ -55,7 +55,7 @@ public:
     ~ScopedUnit() {
         D2UnitStrc * p = mpUnit ? D2Game::UNIT::SUnit::FindUnitFromTable(mpGame, (eD2UnitType)meType, mnGuid) : nullptr;
         if (p) {
-            D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(p);
+            ROOM * pRoom = D2Common::Units::UnitGetRoom(p);
             if (pRoom) {
                 D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, (eD2UnitType)meType, mnGuid);
             }
@@ -93,7 +93,7 @@ public:
                 if (!p) {
                     continue;
                 }
-                D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(p);
+                ROOM * pRoom = D2Common::Units::UnitGetRoom(p);
                 if (pRoom) {
                     D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, (eD2UnitType)nType, nGuid);
                 }
@@ -167,7 +167,7 @@ inline D2ObjectInitFnArg InitArg(::SGAMEDATA * pGame, D2UnitStrc * pObject) {
 // A room of an Act I level of the shared game and a free spot in it (the DRLG spawn search the
 // unit cases use), or null.
 struct LevelRoom {
-    D2RoomStrc * pRoom = nullptr;
+    ROOM * pRoom = nullptr;
     int nX = 0;
     int nY = 0;
 };
@@ -182,7 +182,7 @@ inline LevelRoom RoomOf(::SGAMEDATA * pGame, eD2LevelId eLevel) {
 }
 
 inline eD2LevelId LevelOf(D2UnitStrc * pUnit) {
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(pUnit);
     return pRoom ? D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom) : (eD2LevelId)0;
 }
 

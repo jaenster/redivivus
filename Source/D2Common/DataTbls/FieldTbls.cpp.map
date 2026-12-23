@@ -260,7 +260,7 @@
         "StepFieldTowardsPoint"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "POINT",
         "eCollisionFlags",
         "int32_t",

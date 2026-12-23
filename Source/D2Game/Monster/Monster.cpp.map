@@ -482,7 +482,7 @@
         "D2DifficultyLevelsTxt",
         "D2MonStatsTxt",
         "D2MonsterLevelDataStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "uint32_t"
@@ -647,7 +647,7 @@
       ],
       "usedTypes": [
         "D2ModeChangeStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eAct",
@@ -723,7 +723,7 @@
         "D2MonStatsTxt",
         "D2MonsterLevelDataStrc",
         "D2MonsterRegionFieldStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillListStrc",
         "D2SkillStrc",
         "D2StatListExStrc",
@@ -784,7 +784,7 @@
         "D2MonsterAiStrc",
         "D2MonsterPathParamStrc",
         "D2MonsterRegionFieldStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitDataMonsterStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -830,7 +830,7 @@
         "ChangeAnimMode"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "int32_t"

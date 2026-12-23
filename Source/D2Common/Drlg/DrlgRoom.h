@@ -24,7 +24,7 @@ struct D2DrlgTileDataStrc;
 struct D2PoolManagerStrc;
 struct D2PresetUnitStrc;
 struct D2RoomExStrc;
-struct D2RoomStrc;
+struct ROOM;
 struct D2UnitStrc;
 typedef uint32_t eD2LevelId;
 typedef uint32_t eD2UnitType;
@@ -87,7 +87,7 @@ namespace D2Common::Drlg::DrlgRoom {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
 // Find destination room via warp tile links: scan src room's tile grid for a tile whose shadow level id matches eLevel, then follow its room link and locate the reverse link tile to fetch orth pointer and destination RoomEx. Initializes destination room on demand.
-struct D2RoomStrc * __fastcall GetWarpDestinationRoom(struct D2RoomExStrc * pRoomEx, eD2LevelId eLevel, int * ppOrth, struct D2LvlWarpTxt * * ppRoomEx);
+struct ROOM * __fastcall GetWarpDestinationRoom(struct D2RoomExStrc * pRoomEx, eD2LevelId eLevel, int * ppOrth, struct D2LvlWarpTxt * * ppRoomEx);
 // Iterates all warp tiles in a room (linked list at offset 0x4c)
 // and sets each tile's select value (offset 0x8) to nSelectValue.
 // Called by DrlgRoomSetWarpTileSelect.
@@ -117,13 +117,13 @@ void __fastcall InitWarpConnectionsBetweenLevels(struct D2DrlgStrc * pDrlg, uint
 // - If Position != 0: uses waypoint room (type 0xD) or random preset spawn.
 // - If Position == 0: tries waypoint, then validates warps, then level center,
 //   then random room as fallback.
-// Outputs world X/Y and returns the D2RoomStrc.
+// Outputs world X/Y and returns the ROOM.
 // Callers: FindActSpawnLocation, SpawnUnit
-struct D2RoomStrc * __fastcall FindSpawnLocationInLevel(struct D2DrlgStrc * pDrlg, eD2LevelId eLevel, int32_t nSpawnTypeOrMode, int * pX, int * pY);
+struct ROOM * __fastcall FindSpawnLocationInLevel(struct D2DrlgStrc * pDrlg, eD2LevelId eLevel, int32_t nSpawnTypeOrMode, int * pX, int * pY);
 // Allocates and initializes a new D2RoomExStrc for the given level with the specified preset type.
 // @sourcefile .\DRLG\DrlgRoom.cpp
 struct D2RoomExStrc * __fastcall AllocRoomEx(struct D2DrlgLevelStrc * pLevel, int nPresetType);
-// Detaches a D2RoomExStrc from its active D2RoomStrc. Clears pRoom pointer, stores (eFlags & 1) into dwOtherFlags. If ROOMEX_FLAG_0x100000 is set, calls FreeRoomEx with bServerSide derived from nUnused.
+// Detaches a D2RoomExStrc from its active ROOM. Clears pRoom pointer, stores (eFlags & 1) into dwOtherFlags. If ROOMEX_FLAG_0x100000 is set, calls FreeRoomEx with bServerSide derived from nUnused.
 void __fastcall FreeDrlgRoomEx(struct D2RoomExStrc * pRoomEx, int32_t nUnused, uint32_t eFlags);
 // @sourcefile .\DRLG\DrlgRoom.cpp
 void __fastcall FreeDrlgRoomTile(struct D2PoolManagerStrc * pMemory, struct D2RoomExStrc * pRoomEx);
@@ -166,12 +166,12 @@ eD2LevelId __fastcall GetLevelIdFromPopulatedRoomEx(struct D2RoomExStrc * pRoomE
 BOOL __fastcall HasWaypoint(struct D2RoomExStrc * pRoomEx);
 char * __fastcall GetPickedLevelPrestFilePathFromRoomEx(struct D2RoomExStrc * pRoomEx);
 int32_t __fastcall GetRoomsNearCount(struct D2RoomExStrc * pRoomEx);
-int32_t __fastcall GetRealRoomsNearCount(struct D2RoomExStrc * pRoomEx, struct D2RoomStrc * * ppRoomList);
+int32_t __fastcall GetRealRoomsNearCount(struct D2RoomExStrc * pRoomEx, struct ROOM * * ppRoomList);
 // Allocates a D2PresetUnitStrc, initializes fields, and optionally links it into pRoomEx->pPresetUnit list.
 // @sourcefile .\DRLG\DrlgRoom.cpp
 struct D2PresetUnitStrc * __fastcall AllocPresetUnit(struct D2RoomExStrc * pRoomEx, struct D2PoolManagerStrc * pMemory, eD2UnitType eUnitType, int32_t nMonStatsId, BOOL bUseMonStatsMaybe, int32_t nPosX, int32_t nPosY);
 struct D2PresetUnitStrc * __fastcall GetPresetUnits(struct D2RoomExStrc * pRoomEx);
-void __fastcall SetRoom(struct D2RoomExStrc * pRoomEx, struct D2RoomStrc * pRoom);
+void __fastcall SetRoom(struct D2RoomExStrc * pRoomEx, struct ROOM * pRoom);
 void __fastcall GetRGBIntensityFromRoomEx(struct D2RoomExStrc * pRoomEx, char * nIntensity, char * nRed, char * nGreen, char * nBlue);
 int __fastcall GetDrlgTypeFromRoomEx(struct D2RoomExStrc * pRoomEx);
 // Retrieves the Vis array from the level definitions for the given level ID. Returns pointer to 8-entry vis array.

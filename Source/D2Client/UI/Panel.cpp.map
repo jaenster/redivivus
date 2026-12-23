@@ -148,7 +148,7 @@
         "DrawSkillTooltip"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillStrc",
         "D2SkillsTxt",
         "D2UnitStrc",
@@ -1513,7 +1513,7 @@
         "DrawLife"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "eD2LevelId",
         "eD2RendererMode",
         "uint32_t"

@@ -222,7 +222,7 @@
         "DrlgRoomIsRoomInTown"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2Skills",
@@ -309,7 +309,7 @@
         "DrlgRoomIsRoomInTown"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2Skills",
@@ -680,7 +680,7 @@
       ],
       "usedTypes": [
         "D2DamageStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillsTxt",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -826,7 +826,7 @@
       ],
       "usedTypes": [
         "D2DataTableTxtStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillArgStrc",
         "D2SkillsTxt",
         "D2StatListExStrc",
@@ -874,7 +874,7 @@
         "CreatingMissile"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillArgStrc",
         "D2SkillsTxt",
         "D2UnitStrc",
@@ -1065,7 +1065,7 @@
       ],
       "usedTypes": [
         "D2LevelsTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2LevelId",
@@ -1154,7 +1154,7 @@
         "CreateMissileAtTarget"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2Skills",
@@ -1352,7 +1352,7 @@
       "usedTypes": [
         "D2AiGeneralStrc",
         "D2MonsterCastPetStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillsTxt",
         "D2UnitStrc",
         "SGAMEDATA",

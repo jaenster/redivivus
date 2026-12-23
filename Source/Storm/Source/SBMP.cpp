@@ -235,7 +235,7 @@ static BOOL __fastcall DecodeTgaImage(D2TgaHeaderStrc * pHeader, uint8_t * pSrcD
 // @sourcefile .\SOURCE\SBMP.CPP
 // Decodes a Targa file into a palette and pixel buffer.
 // Name from the PowerPC 1.13c Storm traceback table (static DecodeTgaFile @100078d0).
-static int __fastcall DecodeTgaFile(D2MPQFileStrc * hFile, void * palette, uint8_t * pixels, uint32_t * pWidth, int nMaxPixelBytes, uint32_t * pHeight, uint32_t * pBpp) {
+static int __fastcall DecodeTgaFile(FILEREC * hFile, void * palette, uint8_t * pixels, uint32_t * pWidth, int nMaxPixelBytes, uint32_t * pHeight, uint32_t * pBpp) {
     D2TgaHeaderStrc sTgaHeader;
     uint32_t nBytesRead;
     if (!SFile::SFileReadFile(hFile, &sTgaHeader, sizeof(sTgaHeader), &nBytesRead, nullptr) || nBytesRead != sizeof(sTgaHeader)) {
@@ -688,7 +688,7 @@ static int __stdcall DetermineImageType(uint16_t magic) {
 }
 
 // @blizzard DecodeBmpFile (SBMP.CPP)
-static int __stdcall DecodeBmpFile(D2MPQFileStrc * hFile, void * palette, void * pixels, int nDstStride, int * pWidth, int * pHeight, uint32_t * pBpp) {
+static int __stdcall DecodeBmpFile(FILEREC * hFile, void * palette, void * pixels, int nDstStride, int * pWidth, int * pHeight, uint32_t * pBpp) {
     BITMAPFILEHEADER sBmpFileHeader;
     BITMAPINFOHEADER aBmpInfoExtraBuf;
     int nResult = SFile::SFileReadFile(hFile, &sBmpFileHeader, 0xe, nullptr, (LPOVERLAPPED)0x0);
@@ -997,7 +997,7 @@ static int __stdcall EncodeGif256File(HANDLE hFile, PALETTEENTRY * pPalette, uin
 }
 
 // @blizzard DecodePcxFile (SBMP.CPP)
-static int __fastcall DecodePcxFile(D2MPQFileStrc * hFile, uint8_t * palette, uint8_t * pixels, uint32_t nPixelBufferSize, uint32_t * pWidth, int * pHeight, int * pBpp) {
+static int __fastcall DecodePcxFile(FILEREC * hFile, uint8_t * palette, uint8_t * pixels, uint32_t nPixelBufferSize, uint32_t * pWidth, int * pHeight, int * pBpp) {
     D2PcxHeaderStrc sPcxHeader;
     if (!SFile::SFileReadFile(hFile, &sPcxHeader, sizeof(sPcxHeader), nullptr, nullptr)) {
       return 0;
@@ -1143,7 +1143,7 @@ BOOL __stdcall SBmpLoadImage(char * pszPath, void * pPalette, void * pPixels, in
     D2_CHECKS_ASSUME_(*pszPath);
     D2_CHECK(nPixelBufferSize || !pPixels);
     D2_CHECKS_END_NO_ASSUME(SErr::SErrSetLastError(0x57), 0);
-    D2MPQFileStrc* pFile;
+    FILEREC* pFile;
     if (!SFile::SFileOpenFile(pszPath, &pFile)) {
       return 0;
     }
@@ -1252,7 +1252,7 @@ BOOL __stdcall SBmpAllocLoadImage(char * szText, void * pPalette, void * * ppOut
     uint32_t nHeight;
     uint32_t nWidth;
     uint32_t nBpp;
-    D2MPQFileStrc* hArchiveFile;
+    FILEREC* hArchiveFile;
     if (ppOutputBuf) {
       *ppOutputBuf = 0;
     }

@@ -20,7 +20,7 @@ namespace OMode = D2Game::Objects::ObjectsMode;
 
 struct Spot {
     ::SGAMEDATA * pGame = nullptr;
-    D2RoomStrc * pRoom = nullptr;
+    ROOM * pRoom = nullptr;
     int nX = 0;
     int nY = 0;
 };
@@ -141,7 +141,7 @@ TEST_CASE("d2game items2: an opened object closes over a standing unit and opens
     REQUIRE(pObject != nullptr);
     POINT tAt = {};
     D2Common::Units::GetCoords(pObject, &tAt);
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(pObject);
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(pObject);
     REQUIRE(pRoom != nullptr);
     const uint32_t nSizeX = D2Common::Units::GetUnitSizeX(pObject);
     const uint32_t nSizeY = D2Common::Units::GetUnitSizeY(pObject);

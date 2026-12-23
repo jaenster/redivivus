@@ -197,7 +197,7 @@ D2AsyncData_Line0x128 * __fastcall AllocAsyncDataLine0x128(D2PoolManagerStrc * p
     }
 
     {
-      D2MPQFileStrc* pFileHandle;
+      FILEREC* pFileHandle;
       pAsyncData->pMemory = pMemory;
       pAsyncData->nPriority = nPriority;
       if (nFileOffset) {

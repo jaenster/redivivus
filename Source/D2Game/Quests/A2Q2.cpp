@@ -41,7 +41,7 @@ void __fastcall AICallbackGreaterMummy(::SGAMEDATA * pGame, D2UnitStrc * pUnit) 
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if (eLevel != LEVEL_A2SewersLevel3) {
       return;
@@ -416,7 +416,7 @@ void __fastcall ItemPickedUpCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
     D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pGame, pQuestArgs->pPlayer);
     const BOOL bLeftTown = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheHoradricStaff, QUESTSTATE_Step0x03);
     pQuestData->nQuestPacketFlags = 0;
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pQuestArgs->pPlayer);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pQuestArgs->pPlayer);
     const eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if (pQuestData->nAct == D2Common::Drlg::GetActNoFromLevelNumber(eLevelId)) {
       CheckHoradricStaffState(pQuestArgs->pPlayer, pQuestArgs->pGame);

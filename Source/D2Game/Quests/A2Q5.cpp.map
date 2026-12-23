@@ -222,7 +222,7 @@
         "SetQuestState"
       ],
       "usedTypes": [
-        "D2RoomStrc *",
+        "ROOM *",
         "D2UnitStrc",
         "SGAMEDATA",
         "int32_t",
@@ -286,7 +286,7 @@
         "InitUpdateEventAttachEventSound"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitDataPlayerStrc",
         "D2UnitStrc",
         "SGAMEDATA",

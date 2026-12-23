@@ -17,7 +17,7 @@
 #include "Source/D2Common/D2MonStatsTxt.h"
 #include "Source/D2Common/D2RoomCoordListStrc.h"
 #include "Source/D2Common/D2RoomExStrc.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2SeedStrc.h"
 #include "Source/D2Common/D2SkillArgStrc.h"
 #include "Source/D2Common/D2SkillStrc.h"
@@ -279,7 +279,7 @@ void __fastcall ThinkInvisoSpawner(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Ai
       }
 
       if (pAiGeneral->nArgs[0] <= pGame->dwGameFrame) {
-        D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+        ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
         uint32_t nMonsterBaseId = D2Common::Monsters::MONSTERS::GetMonsterBaseId(pRoom, MONSTERAI_ValidateMonStatsId(0x60));
         int32_t nSpawnX;
         int32_t nSpawnY;
@@ -1945,7 +1945,7 @@ int32_t __fastcall HirelingFollowOwnerAction(::SGAMEDATA * pGame, D2UnitStrc * p
           return 1;
         }
       case 3: {
-        D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pOwner);
+        ROOM* pRoom = D2Common::Units::UnitGetRoom(pOwner);
         D2RoomCoordListStrc* pCoordList = D2Common::DUNGEON::Dungeon::DrlgRoomGetCoordListFromSubtilePos(pRoom, D2Common::Units::GetXPosFromDynamicPathUnit(pOwner), D2Common::Units::GetYPosFromDynamicPathUnit(pOwner));
         int32_t nSpawnX;
         int32_t nSpawnY;
@@ -1954,7 +1954,7 @@ int32_t __fastcall HirelingFollowOwnerAction(::SGAMEDATA * pGame, D2UnitStrc * p
           return 0;
         }
 
-        D2RoomStrc* pTargetRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, nSpawnX, nSpawnY);
+        ROOM* pTargetRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, nSpawnX, nSpawnY);
         if (!pTargetRoom || !UNIT::SUnit::RelocateUnit(pGame, pMerc, pTargetRoom, nSpawnX, nSpawnY, 0, 0)) {
           return 0;
         }
@@ -2174,7 +2174,7 @@ int32_t __fastcall PetExecuteMovementBehavior(::SGAMEDATA * pGame, D2UnitStrc * 
         PlanNextAiMove(pGame, pUnit, 15);
         return 1;
       case 3: {
-        D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pOwner);
+        ROOM* pRoom = D2Common::Units::UnitGetRoom(pOwner);
         D2RoomCoordListStrc* pCoordList = D2Common::DUNGEON::Dungeon::DrlgRoomGetCoordListFromSubtilePos(pRoom, D2Common::Units::GetXPosFromDynamicPathUnit(pOwner), D2Common::Units::GetYPosFromDynamicPathUnit(pOwner));
         int32_t nSpawnX;
         int32_t nSpawnY;
@@ -3123,7 +3123,7 @@ void __fastcall ThinkSpecialCountess(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
     }
 
     ::SGAMEDATA* pGameSaved = pGame;
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
@@ -4403,7 +4403,7 @@ int __fastcall IsUnitInTown(D2UnitStrc * pUnit) {
       return 1;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 1;
     }
@@ -4500,7 +4500,7 @@ void __fastcall ThinkNavi(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc
 
 // 1.14d mac: 002a6647
 void __fastcall ThinkBuffy(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
@@ -4656,7 +4656,7 @@ void __fastcall ThinkSpecialTaunt(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
     BOOL pMeleeRangeResult;
     D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
     if (pTarget) {
-      D2RoomStrc* pRoom;
+      ROOM* pRoom;
       pRoom = D2Common::Units::UnitGetRoom(pTarget);
       bIsInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
       if (!bIsInTown) {
@@ -4822,7 +4822,7 @@ int32_t __fastcall CalcRiskAncientsAndDiablo(::SGAMEDATA * pGameStrc, D2UnitStrc
 int32_t __fastcall DiabloDecideAction(D2AiGeneralStrc * pDiabloAiCtx, D2UnitStrc * pDiabloUnit, D2UnitStrc * pTargetEnemyUnit, uint32_t nTargetDistance, int32_t nChaosArenaRadius, D2MonsterAiCmdStrc * pChaosArenaData) {
     int32_t nPosYOrDist;
     int32_t nPosX;
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     uint32_t nGuidOrCollisionDist;
     D2UnitStrc* pArenaPlayerMarker;
     eD2LevelId eLevelId;
@@ -5429,7 +5429,7 @@ void __fastcall ThinkDiablo(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamSt
 int32_t __fastcall BaalChooseCombatAction(D2AiGeneralStrc * nAiContext, D2UnitStrc * pUnit, D2UnitStrc * pTargetUnit, uint32_t nDistanceMetric, int32_t nDifficultyContext, D2MonsterAiCmdStrc * pAiCommand) {
     int32_t nPosYOrDist;
     int32_t nPosX;
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     uint32_t nGuidOrCollisionDist;
     D2UnitStrc* pArenaPlayerMarker;
     eD2LevelId eLevelId;
@@ -5921,7 +5921,7 @@ BOOL __fastcall SummonCheckSkillCooldownTimer(::SGAMEDATA * pGame, D2UnitStrc * 
       return 1;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pOwner);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pOwner);
     if (!pRoom || D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom)) {
       CommandSkillAtPosition(pGame, pUnit, eD2MonsterAnimMode_ns::Death, 0, 0);
       return 1;
@@ -6754,7 +6754,7 @@ int __fastcall CastSkillOnTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Unit
         return 0;
       }
 
-      D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pTarget);
+      ROOM* pRoom = D2Common::Units::UnitGetRoom(pTarget);
       bIsInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
       if (!bIsInTown) {
         goto perform_skill;
@@ -7271,7 +7271,7 @@ void __fastcall ThinkVines(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStr
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     BOOL bIsInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
     if (bIsInTown) {
       nMovePriority = PetEvaluateMovementPriority(pGame, pUnit, nullptr, pOwner, 0, pAiParam, 0, 6);
@@ -7982,7 +7982,7 @@ void __fastcall ThinkNpcBarb(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamS
 // Searches for a dead (inactive) monster corpse near pUnit's current room suitable for re-animation. Gets the unit's room coordinates and its upgrade skill offsets (used as search direction offsets). Iterates up to 3 times, shifting search coords by the offset each step, calling CheckDeadMonsterAtCoords with a class-relative monster type filter (nClassId - 0x13). Returns non-zero handle to found dead unit, or 0 if none found within 3 tries. Halts with error 0x141b if room is null.
 // 1.14d mac: 002ae497
 int32_t __fastcall FindDeadMonsterNearby(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x141b);
       exit(-1);

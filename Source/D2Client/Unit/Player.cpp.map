@@ -138,7 +138,7 @@
       "usedTypes": [
         "D2InventoryStrc",
         "D2LightMapStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
         "D2SkillListStrc",
         "D2UnitStrc",
@@ -221,7 +221,7 @@
         "UpdatePops"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eD2UnitType",
         "int32_t",
@@ -261,7 +261,7 @@
         "CheckWorldstoneShake"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eD2LevelId",
         "uint32_t"
@@ -296,7 +296,7 @@
         "TeleportUnitToPosition"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "POINT",
         "eCollisionFlags",
@@ -564,7 +564,7 @@
       "usedTypes": [
         "D2DynamicPathStrc",
         "D2LightMapStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2ServerMessageHandleStrc",
         "D2UnitStrc",
         "eD2PlayerAnimMode",
@@ -1030,7 +1030,7 @@
         "DropCursorItemOnGround"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillsTxt",
         "D2UnderMouseStrc",
         "D2UnitStrc",
@@ -1175,7 +1175,7 @@
       ],
       "usedTypes": [
         "D2MonStatsTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillsTxt",
         "D2UnderMouseStrc",
         "D2UnitStrc",
@@ -1569,7 +1569,7 @@
         "D2DynamicPathStrc",
         "D2SCmdSynchDeadBodyStrc",
         "D2InventoryStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eD2BodyLoc",
         "eD2UnitType",
@@ -1667,7 +1667,7 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2ServerMessageHandleStrc",
         "D2UnitStrc",
         "eD2PlayerAnimMode",
@@ -1728,7 +1728,7 @@
       "usedTypes": [
         "D2DynamicPathStrc",
         "D2LightMapStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2ServerMessageHandleStrc",
         "D2UnitStrc",
         "eD2PlayerAnimMode",
@@ -1791,7 +1791,7 @@
       "usedTypes": [
         "D2DynamicPathStrc",
         "D2LightMapStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillStrc",
         "D2UnitDataPlayerStrc",
         "D2UnitStrc",

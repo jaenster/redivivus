@@ -890,7 +890,7 @@
         "InitUpdateEventAttachEventSound"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2UnitType",
@@ -932,7 +932,7 @@
         "InitUpdateEventAttachEventSound"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eD2UnitType",
         "int32_t"
@@ -1128,7 +1128,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ItemTypes",
@@ -1194,7 +1194,7 @@
       "usedTypes": [
         "D2ClientStrc",
         "D2InventoryStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ItemTypes",
@@ -1251,7 +1251,7 @@
       "usedTypes": [
         "D2ClientStrc",
         "D2InventoryStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2UnitType",
@@ -2507,7 +2507,7 @@
       "usedTypes": [
         "D2ClientStrc",
         "D2InventoryStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ItemTypes",
@@ -3637,7 +3637,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2UnitType",
@@ -3974,7 +3974,7 @@
         "D2BeltsTxt",
         "D2ClientStrc",
         "D2InventoryStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "POINT",
         "SGAMEDATA",
@@ -5311,7 +5311,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ItemTypes",
@@ -5396,7 +5396,7 @@
         "D2ClientStrc",
         "D2InventoryStrc",
         "D2ItemsTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "POINT",
         "SGAMEDATA",
@@ -5475,7 +5475,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "POINT",
         "SGAMEDATA",

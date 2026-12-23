@@ -751,7 +751,7 @@ TEST_CASE("quests: A2Q6 tomb objects take their mode from the portal and Duriel 
     tOp.sArg.pVictim = tObj.Get();
     tOp.pAttacker = tPlayer.pUnit;
     tOp.nObjectClassId = UnitGetClass(tObj.Get());
-    const D2RoomStrc * pRoomBefore = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
+    const ROOM * pRoomBefore = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
     CHECK(A2Q6::OperateStairsToTombs(&tOp) == 0);
     pBlock->bPortalCreated = 1;
     D2Common::Units::ChangeAnimMode(tObj.Get(), 0);

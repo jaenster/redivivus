@@ -1041,7 +1041,7 @@
         "DenOfEvilLight"
       ],
       "usedTypes": [
-        "D2RoomStrc"
+        "ROOM"
       ],
       "dh": "9b4b71c8"
     },
@@ -1073,7 +1073,7 @@
       ],
       "usedTypes": [
         "D2DrlgStrc",
-        "D2RoomStrc"
+        "ROOM"
       ],
       "dh": "cb1e13b9"
     },
@@ -1093,7 +1093,7 @@
         "DrlgEnvInitEnvironment"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "int32_t"
       ],
       "dh": "e551fa18"
@@ -1294,7 +1294,7 @@
       ],
       "usedTypes": [
         "D2LevelsTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eD2LevelId",
         "int32_t",
@@ -3182,7 +3182,7 @@
         "D2FileCloseFile"
       ],
       "usedTypes": [
-        "D2MPQFileStrc"
+        "FILEREC"
       ],
       "dh": "69189c3d"
     },
@@ -3530,7 +3530,7 @@
         "GetTickCount"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "eD2LevelId",
         "int32_t",
         "uint8_t"
@@ -3909,7 +3909,7 @@
         "QServerShutdownAllGames"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "int32_t",
         "uint32_t"

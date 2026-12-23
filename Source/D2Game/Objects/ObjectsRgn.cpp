@@ -144,7 +144,7 @@ D2ObjectRngStrc * __fastcall GetObjectLevelRng(::SGAMEDATA * pGame, eD2LevelId e
 }
 
 // 1.14d mac: 001f5972
-D2SeedStrc * __fastcall GetObjectControlSeed(::SGAMEDATA * pGame, D2RoomStrc * pRoom) {
+D2SeedStrc * __fastcall GetObjectControlSeed(::SGAMEDATA * pGame, ROOM * pRoom) {
     return &pGame->pObjectControl->sSeed;
 }
 
@@ -204,7 +204,7 @@ void __fastcall Debug(::SGAMEDATA * pGame) {
 
 // @sourcefile .\OBJECTS\objrgn.cpp
 // 1.14d mac: 001f5991
-void __fastcall AllocObjectControlSub0x1110(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2RoomStrc * pRoom) {
+void __fastcall AllocObjectControlSub0x1110(::SGAMEDATA * pGame, D2UnitStrc * pUnit, ROOM * pRoom) {
     int32_t nCoord;
     D2ObjectControlStrc* pObjectControl = pGame->pObjectControl;
     D2ObjectControlSub0x1110* pNewSub = D2_NEW_POOL_AT(pGame->pMemoryPool, D2ObjectControlSub0x1110, ".\\OBJECTS\\objrgn.cpp", 0x177);

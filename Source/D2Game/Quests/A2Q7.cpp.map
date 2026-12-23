@@ -222,8 +222,8 @@
       ],
       "usedTypes": [
         "D2QuestDataStrc",
-        "D2RoomStrc",
-        "D2RoomStrc *",
+        "ROOM",
+        "ROOM *",
         "POINT",
         "SGAMEDATA"
       ],

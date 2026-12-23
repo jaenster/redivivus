@@ -786,7 +786,7 @@
         "D2HirelingTxt",
         "D2MercForHire",
         "D2PetDataStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2UnitType",

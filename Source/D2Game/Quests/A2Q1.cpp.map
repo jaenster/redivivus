@@ -286,7 +286,7 @@
       ],
       "usedTypes": [
         "D2BitBufferStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitDataPlayerStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -376,8 +376,8 @@
       "usedTypes": [
         "D2QuestDataA2Q1Strc",
         "D2QuestDataStrc",
-        "D2RoomStrc",
-        "D2RoomStrc *",
+        "ROOM",
+        "ROOM *",
         "D2UnitDataPlayerStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -499,7 +499,7 @@
       "usedTypes": [
         "D2QuestArgStrc",
         "D2QuestDataStrc",
-        "D2RoomStrc",
+        "ROOM",
         "int32_t"
       ],
       "dh": "e0e89224",

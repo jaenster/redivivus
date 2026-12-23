@@ -244,7 +244,7 @@
         "AddCollisionType"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2CollisionShapeType",
@@ -291,7 +291,7 @@
         "RemoveCollisionType"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eCollisionFlags",
@@ -389,7 +389,7 @@
         "SpawnMonsterAtRoomPos"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2MonsterAnimMode",
@@ -558,7 +558,7 @@
       ],
       "usedTypes": [
         "D2DamageStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillStrc",
         "D2SkillsTxt",
         "D2UnitStrc",
@@ -633,7 +633,7 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -783,7 +783,7 @@
         "RemoveUnitTimersByType"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -837,7 +837,7 @@
         "SetOverlay"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillStrc",
         "D2SkillsTxt",
         "D2UnitStrc",
@@ -1459,7 +1459,7 @@
         "AddCollisionType"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2CollisionShapeType",
@@ -1507,7 +1507,7 @@
       ],
       "usedTypes": [
         "D2ModeChangeStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillsTxt",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -1559,7 +1559,7 @@
         "RoomLinkUnitToUpdateList"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2Skills",
@@ -1962,7 +1962,7 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2Skills",
@@ -2223,7 +2223,7 @@
         "SetUnitStat"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillsTxt",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -2646,7 +2646,7 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillArgStrc",
         "D2SkillStrc",
         "D2UnitStrc",

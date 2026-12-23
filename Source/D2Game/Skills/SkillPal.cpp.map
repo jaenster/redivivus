@@ -434,7 +434,7 @@
       ],
       "usedTypes": [
         "D2DamageStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillAuraArgStrc",
         "D2SkillsTxt",
         "D2UnitStrc",
@@ -1169,7 +1169,7 @@
       ],
       "usedTypes": [
         "D2DamageStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillAuraArgStrc",
         "D2SkillsTxt",
         "D2UnitStrc",
@@ -1325,7 +1325,7 @@
         "DeductManaCost"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillAuraArgStrc",
         "D2SkillHitCountArgStrc",
         "D2SkillsTxt",

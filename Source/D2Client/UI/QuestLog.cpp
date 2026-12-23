@@ -1375,7 +1375,7 @@ static void sSetActiveAct(int32_t nActIndex) {
 
 // 1.14d mac: 000d80eb
 void __stdcall SetActiveActFromPlayerRoom() {
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     eD2LevelId eLevel;
     D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
     if (pUnit) {

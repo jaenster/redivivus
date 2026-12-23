@@ -72,7 +72,7 @@ int32_t Roll(D2UnitStrc * pUnit, int32_t nLimit) {
 }
 
 eD2LevelId LevelOf(D2UnitStrc * pUnit) {
-    D2RoomStrc * pRoom = Units::UnitGetRoom(pUnit);
+    ROOM * pRoom = Units::UnitGetRoom(pUnit);
     return pRoom ? D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom) : LEVEL_None;
 }
 
@@ -155,7 +155,7 @@ int32_t AuraState(const D2MonStatsTxt * pMonStats) {
 }
 
 // A boss made as a preset monster is, at (nX, nY) in the room.
-void SpawnBoss(::SGAMEDATA * pGame, D2RoomStrc * pRoom, int32_t nClassId, int32_t nX, int32_t nY) {
+void SpawnBoss(::SGAMEDATA * pGame, ROOM * pRoom, int32_t nClassId, int32_t nX, int32_t nY) {
     D2PresetUnitStrc tPreset = {};
     tPreset.nMode = 1;
     tPreset.nClassId = nClassId;
@@ -185,11 +185,11 @@ bool CoversPortal(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, const POINT & ptPla
 // for, so portals opened from one spot land on each other; only the top one can be clicked, and the
 // keys of the others would be lost. The next place around him is taken instead, one he can walk
 // to in a straight line. Null when there is none: the recipe is refused and the ingredients stay.
-D2RoomStrc * PortalPlace(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, POINT * pPlace) {
+ROOM * PortalPlace(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, POINT * pPlace) {
     POINT ptPlayer;
     Units::GetCoords(pPlayer, &ptPlayer);
-    D2RoomStrc * pPlayerRoom = Units::UnitGetRoom(pPlayer);
-    D2RoomStrc * pFirstRoom = nullptr;
+    ROOM * pPlayerRoom = Units::UnitGetRoom(pPlayer);
+    ROOM * pFirstRoom = nullptr;
     POINT ptFirst = ptPlayer;
     D2Game::Quests::QUESTS::FindSpawnableLocation(pPlayerRoom, &ptFirst, 3, 0x400, &pFirstRoom, 4, 100);
     *pPlace = ptFirst;
@@ -199,7 +199,7 @@ D2RoomStrc * PortalPlace(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, POINT * pPla
     for (int32_t nRing = 1; nRing <= Rules::kPortalRings; nRing++) {
         for (const auto & anStep : Rules::kPortalSteps) {
             POINT ptTry = {ptPlayer.x + anStep[0] * nRing * Rules::kPortalSpacing, ptPlayer.y + anStep[1] * nRing * Rules::kPortalSpacing};
-            D2RoomStrc * pRoom = D2Common::Collision::DungeonFindRoomGame(pPlayerRoom, ptTry.x, ptTry.y);
+            ROOM * pRoom = D2Common::Collision::DungeonFindRoomGame(pPlayerRoom, ptTry.x, ptTry.y);
             if (!pRoom || D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom) != LevelOf(pPlayer)) {
                 continue;
             }
@@ -219,7 +219,7 @@ D2RoomStrc * PortalPlace(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, POINT * pPla
 // A red portal beside the player to eLevel, made as CubeSpecialOutputCowPortal makes its own.
 bool OpenPortal(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, eD2LevelId eLevel) {
     POINT ptPortal;
-    D2RoomStrc * pPortalRoom = PortalPlace(pGame, pPlayer, &ptPortal);
+    ROOM * pPortalRoom = PortalPlace(pGame, pPlayer, &ptPortal);
     D2UnitStrc * pPortal = nullptr;
     if (!pPortalRoom || !D2Game::SKILLS::SkillsServer::SpawnPortal(pGame, pPlayer, pPortalRoom, ptPortal.x, ptPortal.y,
                                                                    eLevel, &pPortal, kRedPortal, 0)) {
@@ -328,7 +328,7 @@ void ThinkBaal(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam
     AI::RestartAiThink(pGame, pUnit, 25);
 }
 
-bool HoldsBoss(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2PresetUnitStrc * pPresetUnit) {
+bool HoldsBoss(::SGAMEDATA * pGame, ROOM * pRoom, D2PresetUnitStrc * pPresetUnit) {
     if (!Enabled()) {
         return false;
     }
@@ -348,7 +348,7 @@ bool HoldsBoss(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2PresetUnitStrc * pPres
     }
 }
 
-void SpawnBosses(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2PresetUnitStrc * pHeld) {
+void SpawnBosses(::SGAMEDATA * pGame, ROOM * pRoom, D2PresetUnitStrc * pHeld) {
     const int32_t nX = pHeld->nPosX;
     const int32_t nY = pHeld->nPosY;
     switch (D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom)) {

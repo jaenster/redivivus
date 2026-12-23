@@ -350,7 +350,7 @@
         "D2BitBufferStrc",
         "D2QuestDataA5Q4Strc",
         "D2QuestDataStrc",
-        "D2RoomStrc *",
+        "ROOM *",
         "D2UnitDataPlayerStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -889,7 +889,7 @@
       "usedTypes": [
         "D2QuestDataA5Q4Strc",
         "D2QuestDataStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "D2UnitStrc *",
         "SGAMEDATA",

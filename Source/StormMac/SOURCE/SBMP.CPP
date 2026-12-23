@@ -14,7 +14,7 @@
 #include <string.h>
 
 
-struct D2MPQFileStrc;
+struct FILEREC;
 
 // The file-local routines are static: each has two callers and stays out of line, and LLVM
 // gives an internal function the fast convention (first two arguments in ecx and edx).
@@ -292,7 +292,7 @@ int SBmpLoadImage(const char* szFile, uint8_t* pPalette, uint8_t* pbPixels, uint
     SBMP_VALIDATE(*szFile != '\0');
     SBMP_VALIDATE(nPixelBufSize != 0 || pbPixels == NULL);
     SBMP_VALIDATE_END;
-    D2MPQFileStrc* pFile;
+    FILEREC* pFile;
     if (!SFileOpenFile(szFile, &pFile)) {
         return 0;
     }

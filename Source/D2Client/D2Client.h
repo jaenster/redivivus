@@ -49,7 +49,7 @@ struct D2IniConfigStrc;
 struct D2ItemsTxt;
 struct D2LightMapStrc;
 struct D2ListBoxItemStrc;
-struct D2MPQFileStrc;
+struct FILEREC;
 struct D2MonStats2Txt;
 struct D2MonStatsTxt;
 struct D2MonsterAiParameterStruct;
@@ -68,7 +68,7 @@ struct D2QServerClientStrcExt;
 struct D2QuestDataStrc;
 struct D2QuestLogEntryStrc;
 struct D2QuestTimerStrc;
-struct D2RoomStrc;
+struct ROOM;
 struct D2RosterLinkListStrc;
 struct D2RosterPetSeedStrc;
 struct D2RosterStrc;
@@ -124,7 +124,7 @@ struct WardenClient;
 
 #ifndef RECON_FPTD_ACTCALLBACKFN
 #define RECON_FPTD_ACTCALLBACKFN
-typedef void (__fastcall *ACTCALLBACKFN)(struct D2RoomStrc * pRoom);
+typedef void (__fastcall *ACTCALLBACKFN)(struct ROOM * pRoom);
 #endif
 #ifndef RECON_FPTD_AddRef
 #define RECON_FPTD_AddRef
@@ -677,7 +677,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ClientStrc {
     /* 0x1AD */ uint8_t unk0x1AD; // read/written only by GetUnk0x1AD/SetUnk0x1AD
     /* 0x1AE */ uint8_t nPad1AE[2];
     /* 0x1B0 */ int dwRoomTicker; // Incremented each game loop
-    /* 0x1B4 */ struct D2RoomStrc * pRoom; // Current room of player
+    /* 0x1B4 */ struct ROOM * pRoom; // Current room of player
     /* 0x1B8 */ struct D2PacketListStrc * pDispatchList;
     /* 0x1BC */ struct D2PacketListStrc * pPacketList;
     /* 0x1C0 */ struct D2PacketListStrc * pEmpty; // Free packet list pool
@@ -2651,7 +2651,7 @@ struct D2ObjectControlStrc {
 #define D2_DEFINED_D2ObjectPopulateEntryStrc
 struct D2ObjectPopulateEntryStrc {
     /* 0x00 */ int32_t nEnabled; // Non-zero = this populate type is available; sRollAndDispatchPopulateFunc tests it before calling pfnPopulate
-    /* 0x04 */ int32_t (__fastcall *pfnPopulate)(::SGAMEDATA *, struct D2RoomStrc *, struct D2DrlgRoomCoordsStrc *); // Room-populate handler, called with &sRoomCoords
+    /* 0x04 */ int32_t (__fastcall *pfnPopulate)(::SGAMEDATA *, struct ROOM *, struct D2DrlgRoomCoordsStrc *); // Room-populate handler, called with &sRoomCoords
 };
 #endif // D2_DEFINED_D2ObjectPopulateEntryStrc
 #ifndef D2_DEFINED_D2PalShiftEntryStrc
@@ -3068,7 +3068,7 @@ struct D2SoundSmpStrc {
     /* 0x3C */ float fEaxObstruction; // EAX obstruction level (float). SetEaxObstruction stores fObstruction here and, at EAX quality 2, sets gEAXPropertyGuid_Obstruction with (1.0-fObstruction) clamped 0..1; SetVolume attenuates by (1 - this)
     /* 0x40 */ int bLooping; // was pDS3DBufferAlt; never called through - zeroed by D2SoundSmpReset, gates write-pos wraparound in WriteToBuffer
     /* 0x44 */ uint32_t nMinBufSize; // minimum buffer size threshold
-    /* 0x48 */ struct D2MPQFileStrc * pStreamFile; // SFile async-stream handle; SFILE_CancelAsyncRequestsForHandle/CloseFileWrapper/GetStreamInfo
+    /* 0x48 */ struct FILEREC * pStreamFile; // SFile async-stream handle; SFILE_CancelAsyncRequestsForHandle/CloseFileWrapper/GetStreamInfo
     /* 0x4C */ uint32_t bFadeActive; // size 0x60 established by memset(this,0,0x60) in sReleaseInterfaces
     /* 0x50 */ int32_t nFadeStartVolume; // size 0x60 established by memset(this,0,0x60) in sReleaseInterfaces
     /* 0x54 */ int32_t nFadeTargetVolume; // size 0x60 established by memset(this,0,0x60) in sReleaseInterfaces
@@ -3750,7 +3750,7 @@ void __stdcall AppModeClientShutdown();
 } // namespace D2Client::ClientModeInGame
 namespace D2Client::Draw::LightMap {
 // Client-side light-map activation callback. Iterates the gpLightMap linked list looking for dynamic (nLightType==2) entries. For each, resolves the owning unit (client- or server-side lookup via bUnknown flag) and checks whether the light radius edge (±nRadiusX>>3 cells in X and Y) touches pRoom via DungeonFindRoomGame. If the light bleeds into pRoom, marks bPixelMapReady=0 so the renderer will rebuild the pixel map for that room on the next frame.
-void __fastcall ActCallbackFunc(struct D2RoomStrc * pRoom);
+void __fastcall ActCallbackFunc(struct ROOM * pRoom);
 } // namespace D2Client::Draw::LightMap
 namespace D2Client::Engine {
 // Simple UI draw loop used by MessageGameLoop (clear, palette, popup/ok/cancel, cursor).
@@ -3771,7 +3771,7 @@ namespace D2Client::GAME::Rendering {
 void __stdcall ResetStats();
 } // namespace D2Client::GAME::Rendering
 namespace D2Client::Source::ClientEngine {
-void __fastcall DenOfEvilLight(struct D2RoomStrc * pRoom);
+void __fastcall DenOfEvilLight(struct ROOM * pRoom);
 } // namespace D2Client::Source::ClientEngine
 namespace D2Client::UI::Button::ButtonImplementation {
 int __thiscall GetValue(::ButtonImplementation * pThis);

@@ -160,7 +160,7 @@
         "D2GSSendIntInt"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc"
       ],
       "dh": "4d9dccb1"
@@ -184,7 +184,7 @@
         "FreeUiImages"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc"
       ],
       "dh": "a5e8d2a9"
@@ -238,7 +238,7 @@
         "FindLevelIdByWaypointId"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eD2LevelId",
         "uint16_t",
@@ -306,7 +306,7 @@
       "usedTypes": [
         "D2BitBufferStrc",
         "D2GfxDataStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "DRAW_UI_Waypoint_Slotm",
         "WCHAR",
@@ -337,7 +337,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UIMouseMsgStrc",
         "D2UnitStrc"
       ],
@@ -366,7 +366,7 @@
         "D2GSSendIntInt"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc"
       ],
       "dh": "f114fe23"
@@ -394,7 +394,7 @@
         "CopyWaypointBits"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eAct",
         "eD2LevelId",
@@ -466,7 +466,7 @@
         "sGetWaypointIndexFromMouse"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UIMouseMsgStrc",
         "D2UnitStrc",
         "int32_t"

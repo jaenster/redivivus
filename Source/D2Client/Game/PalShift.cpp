@@ -48,7 +48,7 @@ namespace D2Client::GAME::PalShift {
 void __stdcall AllocPalShiftGreenBlood() {
     BOOL _bFileExists;
     bool bFileExists;
-    D2MPQFileStrc* pFileHandle;
+    FILEREC* pFileHandle;
     _bFileExists = D2Hell::CheckIfFileExists(nullptr, "Data\\Global\\Monsters\\GreenBlood.dat", &pFileHandle, 1);
     if (!_bFileExists) {
       return;
@@ -65,8 +65,8 @@ void __stdcall AllocPalShiftGreenBlood() {
 // 1.14d mac: 00073d3b
 void __stdcall InitPal() {
     int i;
-    D2MPQFileStrc* pGreenBloodFile;
-    D2MPQFileStrc* pRandTransformFile;
+    FILEREC* pGreenBloodFile;
+    FILEREC* pRandTransformFile;
     size_t nAllocSize = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize * sizeof(D2MonsterPalShiftSlotStrc);
     D2MonsterPalShiftSlotStrc* pPalShiftList = (D2MonsterPalShiftSlotStrc*)D2_ALLOC_AT(nAllocSize, ".\\GAME\\PalShift.cpp", 99);
     gpMonsterPalShiftList = pPalShiftList;
@@ -164,7 +164,7 @@ static void sApplyGreenBloodPalette(int32_t nMonsterId, uint8_t * pPaletteData) 
 // 1.14d mac: 00073f83
 void __fastcall LoadMonsterPalShift(int32_t nMonsterId) {
     D2PalShiftEntryStrc* pPalShiftEntry;
-    D2MPQFileStrc* pFileHandle;
+    FILEREC* pFileHandle;
     {
     char szMonsterCode[4];
     {

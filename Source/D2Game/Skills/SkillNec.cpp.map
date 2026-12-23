@@ -65,7 +65,7 @@
         "D2CheckIfCorpseIsConsumable"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2Skills",
@@ -116,7 +116,7 @@
       ],
       "usedTypes": [
         "D2DamageStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillsTxt",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -162,7 +162,7 @@
         "IsSelectableCorpse2"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2Skills",
@@ -208,7 +208,7 @@
         "CheckIfCanAttackTarget"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "int32_t",
@@ -285,7 +285,7 @@
         "DrlgRoomIsRoomInTown"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2Skills",
@@ -1440,7 +1440,7 @@
       ],
       "usedTypes": [
         "D2MonsterCastPetStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillsTxt",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -1772,7 +1772,7 @@
       "usedTypes": [
         "D2ClientStrc",
         "D2MonsterCastPetStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillsTxt",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -1831,7 +1831,7 @@
       ],
       "usedTypes": [
         "D2ModeChangeStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillStrc",
         "D2UnitStrc",
         "POINT",
@@ -1996,7 +1996,7 @@
       ],
       "usedTypes": [
         "D2MonsterCastPetStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillArgStrc",
         "D2SkillsTxt",
         "D2UnitStrc",
@@ -2051,7 +2051,7 @@
       ],
       "usedTypes": [
         "D2MonsterCastPetStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillsTxt",
         "D2UnitStrc",
         "SGAMEDATA",

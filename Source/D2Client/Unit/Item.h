@@ -22,7 +22,7 @@ struct D2SCmdItemUpdateRequirementsMetStrc;
 struct D2SCmdSetItemBrokenStrc;
 struct D2InventoryStrc;
 struct D2ItemsTxt;
-struct D2RoomStrc;
+struct ROOM;
 struct D2SkillStrc;
 struct D2StatListExStrc;
 struct D2UnitStrc;
@@ -179,7 +179,7 @@ void __fastcall RemoveItemStatsFromOwner(struct D2UnitStrc * pUnit, struct D2Uni
 BOOL __fastcall CanUseSkill(struct D2UnitStrc * pUnit, struct D2SkillStrc * pSkill);
 int32_t __fastcall CheckItemEquipRequirements(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2);
 // Sets an item unit's animation mode and places it in the world. For mode Run (on-ground targetable), initialises a static path, blocks collision, and adds the unit to pRoom. For mode TownNeutral (dropped item), does the same and also plays the drop sound. Modes Death/Neutral/Walk/TownWalk/GetHit clear the targetable flag. When bInitItemData is non-zero, marks the item identified, allocates a fresh stat list, and creates an inventory struct if the item type supports one.
-void __fastcall SetAnimModeAndPlace(struct D2UnitStrc * pUnit, struct D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t nAnimMode, int32_t bInitItemData);
+void __fastcall SetAnimModeAndPlace(struct D2UnitStrc * pUnit, struct ROOM * pRoom, int32_t nX, int32_t nY, int32_t nAnimMode, int32_t bInitItemData);
 void __fastcall FreeItemUnit(struct D2UnitStrc * pUnit);
 // Updates a ground-item unit's animation state and targetability flag each frame. Death/Neutral/Walk/GetHit/TownWalk modes clear UNITFLAG_TARGETABLE. Run mode sets UNITFLAG_TARGETABLE and adds OVERLAY_itemgleam if not already present. TownNeutral advances the frame and transitions to Run when the cycle ends. Halts on unexpected anim mode or null unit.
 void __fastcall UpdateItemAnimation(struct D2UnitStrc * pUnit);

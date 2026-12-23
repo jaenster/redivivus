@@ -32,7 +32,7 @@ namespace d2game_units {
 
 struct World {
     ::SGAMEDATA * pGame = nullptr;
-    D2RoomStrc * pRoom = nullptr;
+    ROOM * pRoom = nullptr;
     int nX = 0;
     int nY = 0;
     eD2LevelId eLevel = 0;
@@ -60,7 +60,7 @@ inline World * GetWorld() {
     for (int i = 0; i < 2; i++) {
         int nX = 0;
         int nY = 0;
-        D2RoomStrc * pRoom = D2Common::DUNGEON::Dungeon::SpawnUnit(pGame->pAct[0], aLevels[i], 0, &nX, &nY, 1);
+        ROOM * pRoom = D2Common::DUNGEON::Dungeon::SpawnUnit(pGame->pAct[0], aLevels[i], 0, &nX, &nY, 1);
         if (pRoom) {
             tWorld.pGame = pGame;
             tWorld.pRoom = pRoom;
@@ -137,14 +137,14 @@ inline std::vector<D2UnitStrc *> UnitsOfType(int eType) {
 // beside it is still there, at the same spot with the same collision type.
 struct CollisionKeep {
     struct Grid {
-        D2RoomStrc * pRoom;
+        ROOM * pRoom;
         D2RoomCollisionGridStrc * pGrid;
         std::vector<eCollisionFlags> aMap;
     };
     struct Placed {
         int nType;
         uint32_t nGuid;
-        D2RoomStrc * pRoom;
+        ROOM * pRoom;
         POINT tAt;
         int32_t eCollision;
     };
@@ -160,7 +160,7 @@ struct CollisionKeep {
         for (int t = 0; t < 5; t++) {
             for (int i = 0; i < 128; i++) {
                 for (D2UnitStrc * p = pGame->pUnitList[t][i]; p; p = p->pListNext) {
-                    if (D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(p)) {
+                    if (ROOM * pRoom = D2Common::Units::UnitGetRoom(p)) {
                         Placed u;
                         u.nType = (int)p->eUnitType;
                         u.nGuid = p->nUnitGUID;
@@ -180,7 +180,7 @@ struct CollisionKeep {
             return;
         }
         aPlaced = PlacedUnits();
-        for (D2RoomStrc * p = pAct->pRoom; p; p = p->pDrlgRoomNext) {
+        for (ROOM * p = pAct->pRoom; p; p = p->pDrlgRoomNext) {
             if (D2RoomCollisionGridStrc * g = p->pCollisionGrid) {
                 const eCollisionFlags * a = g->pMapStart;
                 aGrids.push_back(Grid{p, g, std::vector<eCollisionFlags>(a, a + (size_t)g->sCoords.dwXSize * g->sCoords.dwYSize)});
@@ -194,8 +194,8 @@ struct CollisionKeep {
         }
         // A room keeps its grid when a unit that was placed at the snapshot moved, changed its
         // collision or went in it or a room beside it: the snapshot no longer describes that room.
-        std::set<D2RoomStrc *> tDirty;
-        auto MarkDirty = [&](D2RoomStrc * pRoom) {
+        std::set<ROOM *> tDirty;
+        auto MarkDirty = [&](ROOM * pRoom) {
             if (!pRoom) {
                 return;
             }
@@ -206,7 +206,7 @@ struct CollisionKeep {
         };
         for (const Placed & u : aPlaced) {
             D2UnitStrc * p = D2Game::UNIT::SUnit::FindUnitFromTable(GetWorld()->pGame, (eD2UnitType)u.nType, u.nGuid);
-            D2RoomStrc * pRoom = p ? D2Common::Units::UnitGetRoom(p) : nullptr;
+            ROOM * pRoom = p ? D2Common::Units::UnitGetRoom(p) : nullptr;
             POINT tAt = u.tAt;
             if (pRoom) {
                 D2Common::Units::GetCoords(p, &tAt);
@@ -220,7 +220,7 @@ struct CollisionKeep {
             if (tDirty.count(t.pRoom)) {
                 continue;
             }
-            for (D2RoomStrc * p = pAct->pRoom; p; p = p->pDrlgRoomNext) {
+            for (ROOM * p = pAct->pRoom; p; p = p->pDrlgRoomNext) {
                 if (p == t.pRoom && p->pCollisionGrid == t.pGrid) {
                     memcpy(t.pGrid->pMapStart, t.aMap.data(), t.aMap.size() * sizeof(eCollisionFlags));
                     break;

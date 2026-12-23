@@ -17,7 +17,7 @@
 // Forward declarations
 struct D2ClientStrc;
 struct D2MercSaveDataStrc;
-struct D2RoomStrc;
+struct ROOM;
 struct D2SaveFileHeaderStrc;
 struct D2SaveHotKeyStrc;
 struct D2UnitStrc;
@@ -114,7 +114,7 @@ int32_t __fastcall HotkeyGetAssignedItemGUID(::SGAMEDATA * pGame, struct D2UnitS
 // @sourcefile .\PLAYER\PlrSave2.cpp
 void __fastcall SetStatsAndHotkeys(::SGAMEDATA * pGameStrc, struct D2UnitStrc * pUnit, int32_t nHitpoints, int32_t nMana);
 // Loads a player from a modern .d2s save buffer into a live server unit (fastcall pGame,pClient,pSaveHeader,nSaveDataOffset,ppUnit). Parses the header and creates the unit (ParseHeaderAndCreateUnit), then sequentially reads quests, waypoints, intro/NPC-greeting flags, stats, hard skills, items, corpse, mercenary, and golem from the buffer, threading a moving read pointer between pSaveHeader and the buffer end. Records pre-load HP/mana and restores them via SetStatsAndHotkeys on success. On parse error 2 at end-of-buffer it creates a fresh character. On any failure it frees the partially-built unit (and its DRLG room) and unlinks it from the client; returns gdwPlayerSaveVersion[errorCode] (0 = success). Writes the loaded unit to *ppUnit.
-int32_t __fastcall LoadModernFormat(::SGAMEDATA * pGame, struct D2ClientStrc * pClient, struct D2SaveFileHeaderStrc * pSaveHeader, int32_t nSaveDataOffset, struct D2UnitStrc * * ppUnit, struct D2RoomStrc * pRoom, uint32_t nSpawnX, uint32_t nSpawnY);
+int32_t __fastcall LoadModernFormat(::SGAMEDATA * pGame, struct D2ClientStrc * pClient, struct D2SaveFileHeaderStrc * pSaveHeader, int32_t nSaveDataOffset, struct D2UnitStrc * * ppUnit, struct ROOM * pRoom, uint32_t nSpawnX, uint32_t nSpawnY);
 #endif // D2_MODULE_D2Game
 // 3 internal functions (defined in .cpp)
 

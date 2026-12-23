@@ -20,7 +20,7 @@ struct D2InventoryStrc;
 struct D2MonStatsTxt;
 struct D2MonsterRegionFieldStrc;
 struct D2MonsterRegionStrc;
-struct D2RoomStrc;
+struct ROOM;
 struct D2SeedStrc;
 struct D2UnitStrc;
 struct SGAMEDATA;
@@ -34,10 +34,10 @@ namespace D2Game::SKILLS::SkillItem {
 // Seed-deterministically rolls up to 3 unique monster GFX-component sets ("champion pack" members) into a D2MonsterRegionFieldStrc. Looks up the monster's MonStats2 to get the per-component variant counts; clamps the requested champion count to the free slots (max 3 minus existing pad count). Seeds an initial component set if none exists, picks one or two eligible components (those with >1 variant) at random, then for each new champion fills all 16 component-variant bytes from the seed RNG (power-of-two counts use a mask, others use modulo), comparing against existing slots (16-byte memcmp) and retrying up to 3 times to avoid duplicate appearances. Advances *pSeed in place; increments pMonData->pad per added member. Stack-guarded; halts via Fog ErrorManager on null pSeed/pMonData.
 void __stdcall SeedRollChampionPack(struct D2SeedStrc * pSeed, struct D2MonsterRegionFieldStrc * pMonData, int32_t nNumChampions);
 // Selects a random monster type from a D2MonsterRegionStrc using weighted random selection on the region's rarity table. On Normal difficulty with bUseUMon!=0, picks from the level's unique-monster (umon) list instead. Handles spawn-replacement: if the chosen monster has a spawn entry and placespawn!=0, probabilistically substitutes the spawn variant. Writes the chosen D2MonStatsTxt pointer to ppMonStatLine and returns the class index, or returns 0/NULL if the region is empty.
-int32_t __fastcall MonRegionRollRandomMonsterType(::SGAMEDATA * pGame, struct D2MonsterRegionStrc * pMonsterRegion, struct D2RoomStrc * pRoom, struct D2MonStatsTxt * * ppMonStatLine, uint8_t byBaseClassChance, int32_t bUseUMon);
-int * __fastcall RollRoomSeed(struct D2RoomStrc * pRoom);
+int32_t __fastcall MonRegionRollRandomMonsterType(::SGAMEDATA * pGame, struct D2MonsterRegionStrc * pMonsterRegion, struct ROOM * pRoom, struct D2MonStatsTxt * * ppMonStatLine, uint8_t byBaseClassChance, int32_t bUseUMon);
+int * __fastcall RollRoomSeed(struct ROOM * pRoom);
 // Determines how many unique/boss monsters to spawn for pMonterRegion in pRoom. If current unique count is below nBossMin and the room density roll (spawned/total rooms) passes, returns 0 (skip). If below nBossMax and a 6% roll passes, returns 0. Otherwise returns 1 (spawn normal) or 2 (spawn extra) based on a 35% random threshold using the room seed.
-int32_t __fastcall MonsterRegionCheckSpawnDensity(struct D2MonsterRegionStrc * pMonterRegion, struct D2RoomStrc * pRoom);
+int32_t __fastcall MonsterRegionCheckSpawnDensity(struct D2MonsterRegionStrc * pMonterRegion, struct ROOM * pRoom);
 // @sourcefile .\SKILLS\SkillItem.cpp
 BOOL __fastcall ItemSpellInitUseStackable(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItem, struct D2UnitStrc * pTarget, int nX, int nY, eD2Skills eSkill);
 // @sourcefile .\SKILLS\SkillItem.cpp

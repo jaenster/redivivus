@@ -89,7 +89,7 @@ struct Shooter {
 Shooter MakeShooter() {
     Shooter t;
     t.pGame = GetWorld()->pGame;
-    D2RoomStrc * pRoom = EngineTest::PopulatedRoom(t.pGame, LEVEL_ColdPlains, &t.nX, &t.nY);
+    ROOM * pRoom = EngineTest::PopulatedRoom(t.pGame, LEVEL_ColdPlains, &t.nX, &t.nY);
     if (pRoom) {
         t.pMonster = D2Game::Monsters::Spawn::SpawnMonster(t.pGame, pRoom, 0, t.nX, t.nY, 1);
     }

@@ -158,7 +158,7 @@ TEST_CASE("d2common: an ancient statue wakes an ancient barbarian below itself a
 // quillrat1, MonLvl1Ex 1.
 TEST_CASE("d2common: a spawned monster takes the level's own member of its class") {
     D2C_REQUIRE_WORLD();
-    D2RoomStrc * pRoom = D2cGetWorld()->pRoom;
+    ROOM * pRoom = D2cGetWorld()->pRoom;
     REQUIRE(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom) == LEVEL_BloodMoor);
     // zombie3 and fallen2 share a BaseId with the level's zombie1 and fallen1.
     CHECK(Mon::GetMonsterBaseId(pRoom, kZombie3) == kZombie1);

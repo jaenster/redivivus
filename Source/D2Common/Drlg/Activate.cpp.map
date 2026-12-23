@@ -613,7 +613,7 @@
       "usedTypes": [
         "D2DrlgStrc",
         "D2RoomExStrc",
-        "D2RoomStrc"
+        "ROOM"
       ],
       "dh": "f33ea5fd",
       "paramStorage": [
@@ -641,7 +641,7 @@
       "usedTypes": [
         "D2DrlgStrc",
         "D2RoomExStrc",
-        "D2RoomStrc",
+        "ROOM",
         "int32_t"
       ],
       "dh": "19539889",
@@ -702,7 +702,7 @@
       "usedTypes": [
         "D2DrlgStrc",
         "D2RoomExStrc",
-        "D2RoomStrc"
+        "ROOM"
       ],
       "dh": "f1a5cbc6",
       "paramStorage": [
@@ -728,7 +728,7 @@
       "usedTypes": [
         "D2DrlgStrc",
         "D2RoomExStrc",
-        "D2RoomStrc"
+        "ROOM"
       ],
       "dh": "708203be",
       "paramStorage": [

@@ -8,7 +8,7 @@
 #include "Source/D2Common/D2Common.h"
 #include "Source/D2Common/D2DynamicPathStrc.h"
 #include "Source/D2Common/D2RoomExStrc.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/Dungeon/Dungeon.h"
 #include "Source/D2Common/Drlg/D2DrlgTileDataStrc.h"
 #include "Source/D2Common/Drlg/DrlgLogic.h"
@@ -341,7 +341,7 @@ TEST_CASE("d2common: world subtile bounds of a room are its tile rect times five
 TEST_CASE("d2common: a room's shape against itself reads its zero width or height") {
     // DrlgRoomGetRoomShape compares the room's tile rect with itself: 1 when it has no width,
     // 3 when it has no height, 4 otherwise.
-    D2RoomStrc tRoom;
+    ROOM tRoom;
     memset(&tRoom, 0, sizeof(tRoom));
     tRoom.sCoords.sTileRect.left = 40;
     tRoom.sCoords.sTileRect.top = 60;

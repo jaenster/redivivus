@@ -55,8 +55,8 @@ void LoadRoomEx(D2RoomExStrc * p) {
 
 // Loads the rooms of the level that pPick accepts (all when null) and returns every loaded room
 // of the level, the ones loaded before included. D2cScope removes the ones loaded here.
-std::vector<D2RoomStrc *> LoadRooms(D2DrlgLevelStrc * pLevel, bool (*pPick)(D2RoomExStrc *)) {
-    std::vector<D2RoomStrc *> t;
+std::vector<ROOM *> LoadRooms(D2DrlgLevelStrc * pLevel, bool (*pPick)(D2RoomExStrc *)) {
+    std::vector<ROOM *> t;
     for (D2RoomExStrc * p = pLevel->pRoomExFirst; p; p = p->pRoomExNext) {
         if (!pPick || pPick(p)) {
             LoadRoomEx(p);
@@ -99,13 +99,13 @@ TEST_CASE("d2common: a crypt room's logical regions tile its grid and answer the
     D2cScope tScope;
     D2DrlgLevelStrc * pLevel = GetLevel(LEVEL_Crypt);
     REQUIRE(pLevel != nullptr);
-    const std::vector<D2RoomStrc *> tRooms = LoadRooms(pLevel, nullptr);
+    const std::vector<ROOM *> tRooms = LoadRooms(pLevel, nullptr);
     REQUIRE(!tRooms.empty());
     const int nLast = pLevel->nLastRoomExCoordsIndex;
     int nLogical = 0;
     for (size_t r = 0; r < tRooms.size(); ++r) {
         CAPTURE(r);
-        D2RoomStrc * pRoom = tRooms[r];
+        ROOM * pRoom = tRooms[r];
         D2RoomExStrc * pRoomEx = pRoom->pRoomEx;
         D2LvlPrestTxt * pRow = PrestRow(pRoomEx);
         // The Crypt is a maze of LvlPrest rooms.
@@ -204,7 +204,7 @@ TEST_CASE("d2common: a room without logicals is one region of index 1 covering t
     D2cScope tScope;
     D2DrlgLevelStrc * pLevel = GetLevel(LEVEL_DenOfEvil);
     REQUIRE(pLevel != nullptr);
-    const std::vector<D2RoomStrc *> tRooms = LoadRooms(pLevel, nullptr);
+    const std::vector<ROOM *> tRooms = LoadRooms(pLevel, nullptr);
     REQUIRE(!tRooms.empty());
     for (size_t r = 0; r < tRooms.size(); ++r) {
         CAPTURE(r);
@@ -242,9 +242,9 @@ TEST_CASE("d2common: the Blood Moor's cave warp leads to the Den of Evil and bac
     D2cScope tScope;
     D2DrlgLevelStrc * pMoor = GetLevel(LEVEL_BloodMoor);
     REQUIRE(pMoor != nullptr);
-    const std::vector<D2RoomStrc *> tRooms = LoadRooms(pMoor, IsPresetRoom);
+    const std::vector<ROOM *> tRooms = LoadRooms(pMoor, IsPresetRoom);
     // The room whose warp node leads into the Den of Evil.
-    D2RoomStrc * pRoom = nullptr;
+    ROOM * pRoom = nullptr;
     D2DrlgRoomExRoomTileNodeStrc * pNode = nullptr;
     for (size_t r = 0; r < tRooms.size() && !pNode; ++r) {
         for (D2DrlgRoomExRoomTileNodeStrc * n = tRooms[r]->pRoomEx->pRoomTileNodes; n; n = n->pRoomTileNext) {
@@ -278,7 +278,7 @@ TEST_CASE("d2common: the Blood Moor's cave warp leads to the Den of Evil and bac
     REQUIRE(pNode->pRoomEx->pRoomTileNodes != nullptr);
     int nBackId = -1;
     D2LvlWarpTxt * pBack = nullptr;
-    D2RoomStrc * pDest = Drlg::DrlgRoom::GetWarpDestinationRoom(pRoom->pRoomEx, (eD2LevelId)nWarpId, &nBackId, &pBack);
+    ROOM * pDest = Drlg::DrlgRoom::GetWarpDestinationRoom(pRoom->pRoomEx, (eD2LevelId)nWarpId, &nBackId, &pBack);
     REQUIRE(pDest != nullptr);
     CHECK(pDest->pRoomEx == pNode->pRoomEx);
     REQUIRE(pBack != nullptr);
@@ -326,8 +326,8 @@ TEST_CASE("d2common: selecting a warp swaps the hidden bit between its two tile 
     D2cScope tScope;
     D2DrlgLevelStrc * pMoor = GetLevel(LEVEL_BloodMoor);
     REQUIRE(pMoor != nullptr);
-    const std::vector<D2RoomStrc *> tRooms = LoadRooms(pMoor, IsPresetRoom);
-    D2RoomStrc * pRoom = nullptr;
+    const std::vector<ROOM *> tRooms = LoadRooms(pMoor, IsPresetRoom);
+    ROOM * pRoom = nullptr;
     D2DrlgRoomExRoomTileNodeStrc * pNode = nullptr;
     for (size_t r = 0; r < tRooms.size() && !pNode; ++r) {
         for (D2DrlgRoomExRoomTileNodeStrc * n = tRooms[r]->pRoomEx->pRoomTileNodes; n; n = n->pRoomTileNext) {
@@ -390,7 +390,7 @@ TEST_CASE("d2common: every warp node of a crypt room matches the levels.txt vis 
         D2DrlgLevelStrc * pLevel = GetLevel(aLevels[l]);
         REQUIRE(pLevel != nullptr);
         D2LevelDefsTxt * pDefs = D2Common::DATATBLS::LvlTbls::LevelDefsGetLine(aLevels[l]);
-        const std::vector<D2RoomStrc *> tRooms = LoadRooms(pLevel, IsPresetRoom);
+        const std::vector<ROOM *> tRooms = LoadRooms(pLevel, IsPresetRoom);
         for (size_t r = 0; r < tRooms.size(); ++r) {
             D2RoomExStrc * p = tRooms[r]->pRoomEx;
             for (D2DrlgRoomExRoomTileNodeStrc * n = p->pRoomTileNodes; n; n = n->pRoomTileNext) {
@@ -425,12 +425,12 @@ TEST_CASE("d2common: the Burial Grounds' grave points lie in their rooms") {
     D2cScope tScope;
     D2DrlgLevelStrc * pLevel = GetLevel(LEVEL_BurialGrounds);
     REQUIRE(pLevel != nullptr);
-    const std::vector<D2RoomStrc *> tRooms = LoadRooms(pLevel, nullptr);
+    const std::vector<ROOM *> tRooms = LoadRooms(pLevel, nullptr);
     REQUIRE(!tRooms.empty());
     int nPreset = 0;
     for (size_t r = 0; r < tRooms.size(); ++r) {
         CAPTURE(r);
-        D2RoomStrc * pRoom = tRooms[r];
+        ROOM * pRoom = tRooms[r];
         D2CoordStrc * pPoints = (D2CoordStrc *)&nPreset;
         int nPoints = -1;
         Dun::GetTombStoneTileCoords(pRoom, &pPoints, &nPoints);
@@ -468,11 +468,11 @@ TEST_CASE("d2common: loaded rooms report their rects and minimap corners and the
         REQUIRE(pLevel != nullptr);
         const D2DrlgCoordsStrc tLevelBox = pLevel->sCoordinatesAndSize;
         D2LevelDefsTxt * pDefs = D2Common::DATATBLS::LvlTbls::LevelDefsGetLine(aLevels[l]);
-        const std::vector<D2RoomStrc *> tRooms = LoadRooms(pLevel, nullptr);
+        const std::vector<ROOM *> tRooms = LoadRooms(pLevel, nullptr);
         REQUIRE(!tRooms.empty());
         for (size_t r = 0; r < tRooms.size(); ++r) {
             CAPTURE(r);
-            D2RoomStrc * pRoom = tRooms[r];
+            ROOM * pRoom = tRooms[r];
             D2RoomExStrc * pRoomEx = pRoom->pRoomEx;
             const RECT tTile = pRoom->sCoords.sTileRect;
             // The room lies in its level's box.
@@ -559,12 +559,12 @@ TEST_CASE("d2common: a loaded room can be untiled unless it is flagged for a por
     D2cScope tScope;
     D2DrlgLevelStrc * pLevel = GetLevel(LEVEL_Crypt);
     REQUIRE(pLevel != nullptr);
-    const std::vector<D2RoomStrc *> tRooms = LoadRooms(pLevel, nullptr);
+    const std::vector<ROOM *> tRooms = LoadRooms(pLevel, nullptr);
     REQUIRE(!tRooms.empty());
     D2DrlgActStrc * pAct = WorldAct();
     for (size_t r = 0; r < tRooms.size(); ++r) {
         CAPTURE(r);
-        D2RoomStrc * pRoom = tRooms[r];
+        ROOM * pRoom = tRooms[r];
         D2RoomExStrc * pRoomEx = pRoom->pRoomEx;
         const int nSaved = pRoomEx->eRoomExFlags;
         // DrlgRoomExTestCanUntile: a room off the active lists (status above 1), outside the
@@ -579,11 +579,11 @@ TEST_CASE("d2common: a loaded room can be untiled unless it is flagged for a por
         CHECK(Dun::DrlgRoomTestRoomCanUntile(pAct, pRoom) == (bIdle ? 1 : 0));
         pRoomEx->eRoomExFlags = nSaved;
         // The activation queues hand back a room at status 0 or 1, or none.
-        D2RoomStrc * pFirst = Dun::DrlgRoomGetActMiscSubA0FromAct(pAct);
+        ROOM * pFirst = Dun::DrlgRoomGetActMiscSubA0FromAct(pAct);
         if (pFirst) {
             CHECK(pFirst->pRoomEx->fRoomStatus <= 1);
         }
-        D2RoomStrc * pNext = Dun::DrlgRoomGetActMiscSubA0FromRoom(pAct, pRoom);
+        ROOM * pNext = Dun::DrlgRoomGetActMiscSubA0FromRoom(pAct, pRoom);
         if (pRoomEx->fRoomStatus != 0) {
             // Off status 0 the room's queue neighbour is returned as it is.
             D2RoomExStrc * pStatusNext = pRoomEx->pStatusNext;
@@ -599,9 +599,9 @@ TEST_CASE("d2common: adding and removing room data leaves the activation counts 
     REQUIRE(pLevel != nullptr);
     D2DrlgActStrc * pAct = WorldAct();
     // A room of the level, loaded for the case.
-    const std::vector<D2RoomStrc *> tRooms = LoadRooms(pLevel, nullptr);
+    const std::vector<ROOM *> tRooms = LoadRooms(pLevel, nullptr);
     REQUIRE(!tRooms.empty());
-    D2RoomStrc * pRoom = tRooms[0];
+    ROOM * pRoom = tRooms[0];
     D2RoomExStrc * pRoomEx = pRoom->pRoomEx;
     std::map<D2RoomExStrc *, std::vector<int> > tBefore;
     for (D2RoomExStrc * p = pLevel->pRoomExFirst; p; p = p->pRoomExNext) {
@@ -641,7 +641,7 @@ TEST_CASE("d2common: spawn locations land in their level and at the waypoint whe
         LevelSeedGuard tGuard(pLevel);
         int nX = 0;
         int nY = 0;
-        D2RoomStrc * pRoom = Drlg::DrlgRoom::FindSpawnLocationInLevel(pDrlg, aLevels[l], 0, &nX, &nY);
+        ROOM * pRoom = Drlg::DrlgRoom::FindSpawnLocationInLevel(pDrlg, aLevels[l], 0, &nX, &nY);
         REQUIRE(pRoom != nullptr);
         CHECK(Dun::DrlgRoomGetLevelIdFromRoom(pRoom) == aLevels[l]);
         // The point is a tile of the level.
@@ -681,7 +681,7 @@ TEST_CASE("d2common: spawn locations land in their level and at the waypoint whe
         CAPTURE(m);
         int nX = 0;
         int nY = 0;
-        D2RoomStrc * pRoom = Drlg::DrlgRoom::FindSpawnLocationInLevel(pDrlg, LEVEL_RogueEncampment, aModes[m], &nX, &nY);
+        ROOM * pRoom = Drlg::DrlgRoom::FindSpawnLocationInLevel(pDrlg, LEVEL_RogueEncampment, aModes[m], &nX, &nY);
         REQUIRE(pRoom != nullptr);
         CHECK(Dun::DrlgRoomGetLevelIdFromRoom(pRoom) == LEVEL_RogueEncampment);
         CHECK(Dun::DrlgRoomIsRoomInTown(pRoom));

@@ -1091,7 +1091,7 @@
         "AddCollisionVector"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "int32_t",
         "uint32_t"
@@ -1134,7 +1134,7 @@
         "CoordsMapToScreen"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2StaticPathStrc",
         "D2UnitStrc",
         "int32_t"
@@ -1207,7 +1207,7 @@
         "GetRoom"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eD2UnitType",
         "int32_t"
@@ -3496,7 +3496,7 @@
         "TestCollision"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "POINT",
         "int32_t"
       ],
@@ -3555,7 +3555,7 @@
         "TestCollision"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eD2UnitType",
         "int32_t"
@@ -3602,7 +3602,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "int32_t"
       ],
@@ -3644,7 +3644,7 @@
         "AddUnitCollision"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "int32_t",
         "uint16_t"
@@ -4619,7 +4619,7 @@
         "UnitGetRoom"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eD2UnitType",
         "int32_t",

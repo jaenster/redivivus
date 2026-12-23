@@ -19,7 +19,7 @@ struct D2AiGeneralStrc;
 struct D2MonStatsTxt;
 struct D2MonsterAiParameterStruct;
 struct D2PalShiftEntryStrc;
-struct D2RoomStrc;
+struct ROOM;
 struct D2ServerMessageHandleStrc;
 struct D2UnitStrc;
 struct SGAMEDATA;
@@ -356,7 +356,7 @@ void __fastcall ExplodeOwnerMissile(struct D2UnitStrc * pUnit);
 // Returns the catapult's facing direction if pUnit2 is a Catapult (BaseId 0x12a), is within collision distance 2 of pUnit, and pUnit is positioned exactly 3*composite-sprite-dims ahead in the catapult's facing direction. Returns 0 if any condition fails, indicating pUnit is not at the valid firing position.
 uint32_t __fastcall CheckCatapultFiringPosition(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, uint32_t dwUnused, uint32_t dwUnused2);
 // Core initialization of a freshly allocated monster unit from its MonStats/MonStats2 record. Validates nClassId against the MonStats table, allocates the unit stat list and sets base stats: level (per-difficulty from TreasureClass area), attackrate, velocity%, animrate, and the six per-difficulty resistances (dmg/magic/fire/light/cold/poison), then applies difficulty scaling and base maxhp/hitpoints. Allocates the dynamic path (room pRoom, mode/coords from params) and sets velocity. Creates a player inventory for NPCs/interactables (or special class ids). Sets the update flag. For dead/no-deadCol monsters removes collision, shrinks width and switches to corpse collision. Randomizes start gfx frame; sets targetable/shadow/valid-target/can-be-attacked unit flags from MonStats2 isSel/shadow/isAtt. Sets monstats type, special-monster init, light map, creates skill list, applies unique modifiers, then adds the monster's up to 8 skills (level += difficulty MonsterSkillBonus) with their modes. Finally computes an initial facing direction (random or special-case per base/class id, e.g. catapult firing position) and sets the path direction. pRoom=room ptr, pSkillIdPtr/nOverrideMode feed path alloc.
-void __fastcall InitMonsterUnit(struct D2UnitStrc * pUnit, struct D2RoomStrc * pRoom, int32_t nOverrideMode, int32_t nY, int32_t nClassId, uint32_t nAnimMode);
+void __fastcall InitMonsterUnit(struct D2UnitStrc * pUnit, struct ROOM * pRoom, int32_t nOverrideMode, int32_t nY, int32_t nClassId, uint32_t nAnimMode);
 void __fastcall FreeMonster(struct D2UnitStrc * pUnit);
 // Morphs an existing unit into a different monster type (nClassId), used by polymorph/transform effects. Validates nClassId against MonStats/MonStats2 tables, then tears down the old unit's gfx, inventory, lightmap and AI param block, assigns the new classId, and rebuilds it: sets velocities/collision, recreates inventory if the new monster is interactive, allocates a fresh stat list and applies base stats (attackrate/velocity/animrate=100, per-difficulty resistances from MonStats, maxhp/hitpoints=0x8000), reseeds the gfx start frame, updates targetable/shadow/attackable unit flags from MonStats2, recreates the skill list adding the 8 MonStats skills, randomizes facing for non-NPCs, reinits gfx (InitUnitGfx) and computes a palette-shift index from TransLvl with special-case overrides for certain classIds/difficulties. Returns early without effect if the unit has no dynamic path.
 void __fastcall TransformToClassId(struct D2UnitStrc * pUnit, int32_t nClassId);

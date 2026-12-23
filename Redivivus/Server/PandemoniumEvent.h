@@ -22,7 +22,7 @@ struct D2AiGeneralStrc;
 struct D2AiParamStrc;
 struct D2MonsterAiCmdStrc;
 struct D2PresetUnitStrc;
-struct D2RoomStrc;
+struct ROOM;
 struct D2UnitStrc;
 struct SGAMEDATA;
 
@@ -44,8 +44,8 @@ int32_t DiabloDecideAction(::SGAMEDATA * pGame, D2AiGeneralStrc * pAiGeneral, D2
 
 // For SpawnPresetUnitsForRoom (0x005559a0): whether the preset unit it has just dealt with marks where
 // the level's bosses come, and those bosses, made after the room's other presets.
-bool HoldsBoss(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2PresetUnitStrc * pPresetUnit);
-void SpawnBosses(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2PresetUnitStrc * pHeld);
+bool HoldsBoss(::SGAMEDATA * pGame, ROOM * pRoom, D2PresetUnitStrc * pPresetUnit);
+void SpawnBosses(::SGAMEDATA * pGame, ROOM * pRoom, D2PresetUnitStrc * pHeld);
 
 // The cube outputs of the three keys and of the three organs. 1 takes the ingredients.
 BOOL CubeKeys(::SGAMEDATA * pGame, D2UnitStrc * pPlayer);

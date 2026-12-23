@@ -18,7 +18,7 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2RoomStrc",
+        "ROOM",
         "uint32_t"
       ],
       "dh": "f1cb8c8f",
@@ -113,7 +113,7 @@
       ],
       "usedTypes": [
         "D2PathTypeArg",
-        "D2RoomStrc",
+        "ROOM",
         "eD2UnitType",
         "int32_t",
         "uint16_t",
@@ -179,7 +179,7 @@
         "DrlgRoomIsRoomInTown"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "uint16_t",
         "uint32_t"
@@ -1274,7 +1274,7 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2RoomStrc"
+        "ROOM"
       ],
       "dh": "bc7240a8",
       "paramStorage": [
@@ -1299,7 +1299,7 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2RoomStrc"
+        "ROOM"
       ],
       "dh": "0539fe99",
       "paramStorage": [
@@ -1328,7 +1328,7 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2RoomStrc"
+        "ROOM"
       ],
       "dh": "1720d47b",
       "paramStorage": [
@@ -1670,7 +1670,7 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2RoomStrc",
+        "ROOM",
         "int32_t",
         "uint16_t"
       ],
@@ -2534,7 +2534,7 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eD2UnitType",
         "int32_t",
@@ -2575,7 +2575,7 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eD2UnitType",
         "int32_t",
@@ -2614,7 +2614,7 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eD2PlayerAnimMode",
         "eD2UnitType",
@@ -2784,7 +2784,7 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eD2CollisionShapeType"
       ],
@@ -2825,7 +2825,7 @@
       "usedTypes": [
         "D2DynamicPathStrc",
         "D2PoolManagerStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eD2UnitType",
         "int32_t",
@@ -2985,7 +2985,7 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "int32_t"
       ],

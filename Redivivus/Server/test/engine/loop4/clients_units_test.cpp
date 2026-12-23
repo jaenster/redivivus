@@ -14,7 +14,7 @@
 #include "Source/D2Client/D2ClientStrc.h"
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Common/D2Common.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2UnitStrc.h"
 #include "Source/D2Common/Dungeon/Dungeon.h"
 #include "Source/D2Common/Inventory/Inventory.h"
@@ -55,8 +55,8 @@ int UnitLevel(D2UnitStrc * p) {
 
 // The first unit of eType in pRoom or a room adjacent to it (rooms joined by a warp tile are adjacent
 // across levels), other than pNot, in level eLevel when that is not -1.
-D2UnitStrc * NearUnit(D2RoomStrc * pRoom, int eType, D2UnitStrc * pNot = nullptr, int eLevel = -1) {
-    D2RoomStrc ** ppRooms = nullptr;
+D2UnitStrc * NearUnit(ROOM * pRoom, int eType, D2UnitStrc * pNot = nullptr, int eLevel = -1) {
+    ROOM ** ppRooms = nullptr;
     int nRooms = 0;
     Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppRooms, &nRooms);
     for (int i = 0; i < nRooms; i++) {
@@ -100,7 +100,7 @@ TEST_CASE("loop4 clients: a moving unit stops being the target of the players an
     REQUIRE(tA.Ok());
     TestPlayer tB(2, "l4moveB", tA);
     REQUIRE(tB.Ok());
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(tA.pUnit);
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(tA.pUnit);
     REQUIRE(pRoom != nullptr);
     // A monster beside the players (monstats.txt 0, skeleton1), freed at the end of the case.
     D2UnitStrc * pNpc = D2Game::Monsters::Spawn::SpawnMonster(tA.pGame, pRoom, 0, X(tA.pUnit) + 2, Y(tA.pUnit) + 2, 1);
@@ -144,7 +144,7 @@ TEST_CASE("loop4 clients: ClientJoinGame2 rebuilds the client's player as the gi
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tPlayer(0, "l4class1");
     REQUIRE(tPlayer.Ok());
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
     const int nX = X(tPlayer.pUnit);
     const int nY = Y(tPlayer.pUnit);
     tPlayer.Drain();
@@ -244,7 +244,7 @@ TEST_CASE("loop4 units: RelocateUnitToRoom moves a player and a ground item to t
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tPlayer(3, "l4reloc1");
     REQUIRE(tPlayer.Ok());
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
     const int nX = X(tPlayer.pUnit);
     const int nY = Y(tPlayer.pUnit);
     // The player case: a new dynamic path at (x, y) in the room, then the walk there. The unit comes
@@ -260,7 +260,7 @@ TEST_CASE("loop4 units: RelocateUnitToRoom moves a player and a ground item to t
     // (CalcDespawnTimer).
     D2UnitStrc * pItem = d2game_items::GroundItem("hp1");
     REQUIRE(pItem != nullptr);
-    D2RoomStrc * pItemRoom = D2Common::Units::UnitGetRoom(pItem);
+    ROOM * pItemRoom = D2Common::Units::UnitGetRoom(pItem);
     REQUIRE(pItemRoom != nullptr);
     D2Common::Units::RemoveCollisionVector(pItem);
     D2Common::Unit::DrlgRoomClearUnitRoomLink(pItem);

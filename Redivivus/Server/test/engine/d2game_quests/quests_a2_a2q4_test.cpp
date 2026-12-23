@@ -33,7 +33,7 @@ void FreeUnit(::SGAMEDATA * pGame, int32_t nType, uint32_t nGuid) {
         return;
     }
     D2Game::GAME::Event::FreeAllTimersForUnit(pGame, pUnit);
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (pRoom) {
         D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, nType, nGuid);
     }

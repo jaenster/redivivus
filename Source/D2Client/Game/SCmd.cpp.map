@@ -396,7 +396,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eAct",
         "eD2LevelId",
@@ -477,7 +477,7 @@
         "AddRoomData"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "int32_t",
         "uint16_t"
@@ -510,7 +510,7 @@
         "RemoveRoomData"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "int32_t",
         "uint16_t"
@@ -1290,7 +1290,7 @@
       ],
       "usedTypes": [
         "D2SCmdWarpXYStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eAct",
         "eD2LevelId",
@@ -2604,7 +2604,7 @@
       "usedTypes": [
         "D2GSPacketSrv0x",
         "D2SCmdActTimeOfDayStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "int32_t",
         "uint32_t"
@@ -3377,7 +3377,7 @@
       ],
       "usedTypes": [
         "D2SCmdLoadMonsterCofsStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eAct",
         "eD2LevelId",

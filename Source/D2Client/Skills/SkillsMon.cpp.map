@@ -64,7 +64,7 @@
         "AddCollisionType"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillsTxt",
         "D2UnitStrc",
         "POINT",
@@ -110,7 +110,7 @@
         "RemoveCollisionType"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eD2CollisionShapeType",
         "eD2Skills",
@@ -365,7 +365,7 @@
         "AddCollisionType"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillStrc",
         "D2UnitStrc",
         "eD2Skills",
@@ -409,7 +409,7 @@
         "RemoveCollisionType"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillStrc",
         "D2UnitStrc",
         "eD2Skills",
@@ -1707,7 +1707,7 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillArgStrc",
         "D2SkillStrc",
         "D2UnitStrc",

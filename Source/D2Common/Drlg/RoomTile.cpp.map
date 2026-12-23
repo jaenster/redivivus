@@ -1378,7 +1378,7 @@
         "GetRoomExFromRoom"
       ],
       "usedTypes": [
-        "D2RoomStrc"
+        "ROOM"
       ],
       "dh": "4d1a2da0",
       "paramStorage": [

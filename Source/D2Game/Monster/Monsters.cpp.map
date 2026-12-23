@@ -728,7 +728,7 @@
       ],
       "usedTypes": [
         "D2RoomCoordListStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "POINT",
         "SGAMEDATA",
@@ -2535,7 +2535,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
         "D2UnitStrc",
         "POINT",
@@ -2864,7 +2864,7 @@
       ],
       "usedTypes": [
         "D2MonStatsTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eCollisionFlags",
@@ -3001,7 +3001,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2StatListExStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -3508,7 +3508,7 @@
       ],
       "usedTypes": [
         "D2RoomCoordListStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "uint16_t",
@@ -3569,7 +3569,7 @@
         "AttachToUnitByQuestId"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitDataMonsterStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -3641,7 +3641,7 @@
         "FindRandomPositionForMonster"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "int32_t",
@@ -3831,7 +3831,7 @@
       ],
       "usedTypes": [
         "D2AiGeneralStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SuperUniquesTxt",
         "D2UnitStrc",
         "SGAMEDATA",

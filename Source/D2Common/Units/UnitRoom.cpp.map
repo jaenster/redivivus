@@ -24,7 +24,7 @@
       ],
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eD2UnitType",
         "int32_t"
@@ -65,7 +65,7 @@
         "DrlgRoomGetUnitUpdateListFromRoom"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "D2UnitStrc *",
         "int32_t"
@@ -94,7 +94,7 @@
         "GetScreenY"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "D2UnitStrc *",
         "int32_t"
@@ -122,7 +122,7 @@
         "DrlgRoomGetUnitUpdateListFromRoom"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "D2UnitStrc *"
       ],
@@ -153,7 +153,7 @@
         "DrlgRoomGetUnitUpdateListFromRoom"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "D2UnitStrc *",
         "int32_t"
@@ -184,7 +184,7 @@
         "DrlgRoomGetUnitListFromRoom"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "D2UnitStrc *",
         "int32_t"
@@ -223,7 +223,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "D2UnitStrc *",
         "eD2UnitType",
@@ -260,7 +260,7 @@
         "DrlgRoomAddUnitToRoomList"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc"
       ],
       "dh": "5fcf49d0",
@@ -298,7 +298,7 @@
         "ResetRoom"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "D2UnitStrc *",
         "int32_t"

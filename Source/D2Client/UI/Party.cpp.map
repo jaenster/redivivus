@@ -509,7 +509,7 @@
       ],
       "usedTypes": [
         "D2GfxDataStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2RosterStrc",
         "D2UiPartyStrc",
         "int32_t",
@@ -886,7 +886,7 @@
         "sRosterDrawPlayerTooltip"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2RosterStrc",
         "D2UiPartyStrc",
         "D2UnitStrc",
@@ -1014,7 +1014,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2RosterStrc",
         "D2UIMouseMsgStrc",
         "D2UiPartyStrc",
@@ -1058,7 +1058,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2RosterStrc",
         "D2UIMouseMsgStrc",
         "D2UiPartyStrc",

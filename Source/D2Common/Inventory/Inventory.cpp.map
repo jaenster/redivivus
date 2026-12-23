@@ -556,7 +556,7 @@
         "D2InventorySizesStrc",
         "D2InventoryStrc",
         "D2ItemInventoryNodeStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eD2UnitType",
         "int32_t",

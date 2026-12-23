@@ -17,7 +17,7 @@
 #include "Source/D2Common/D2MonStatsTxt.h"
 #include "Source/D2Common/D2RoomCoordListStrc.h"
 #include "Source/D2Common/D2RoomExStrc.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2SeedStrc.h"
 #include "Source/D2Common/D2SkillArgStrc.h"
 #include "Source/D2Common/D2SkillStrc.h"
@@ -275,7 +275,7 @@ static uint32_t sCalcTrapDamage(D2UnitStrc * pUnit, D2UnitStrc * pVictim, uint32
 // 1.14d mac: 001ee3f3
 void __fastcall CalcCounterAttackDamage(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pVictim, int32_t nDmgType) {
     D2DamageStrc sDamage;
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pVictim);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pVictim);
     D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     BOOL bResult = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
     if (bResult) {

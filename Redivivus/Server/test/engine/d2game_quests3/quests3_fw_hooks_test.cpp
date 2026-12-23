@@ -26,7 +26,7 @@ namespace {
 namespace Units = D2Common::Units;
 
 struct ActSpot {
-    D2RoomStrc * pRoom = nullptr;
+    ROOM * pRoom = nullptr;
     int nX = 0;
     int nY = 0;
 };

@@ -48,7 +48,7 @@ int16_t HitSub(int nRow, int i) {
 
 struct Shooter {
     ::SGAMEDATA * pGame = nullptr;
-    D2RoomStrc * pRoom = nullptr;
+    ROOM * pRoom = nullptr;
     D2UnitStrc * pMonster = nullptr;
     int nX = 0;
     int nY = 0;

@@ -29,7 +29,7 @@ struct Blocks {
     std::vector<eCollisionFlags *> tCells;
     std::vector<eCollisionFlags> tSaved;
     void Add(int nX, int nY) {
-        D2RoomStrc * p = D2cRoomAt(nX, nY);
+        ROOM * p = D2cRoomAt(nX, nY);
         REQUIRE(p != nullptr);
         eCollisionFlags * pCell = &p->pCollisionGrid->pMapStart[(nY - p->sCoords.dwYStart) * p->sCoords.dwXSize + (nX - p->sCoords.dwXStart)];
         tCells.push_back(pCell);

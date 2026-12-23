@@ -38,7 +38,7 @@
 #include "Source/D2Common/D2MissilesTxt.h"
 #include "Source/D2Common/D2MonStatsTxt.h"
 #include "Source/D2Common/D2RoomExStrc.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2SeedStrc.h"
 #include "Source/D2Common/D2SkillStrc.h"
 #include "Source/D2Common/D2SkillsTxt.h"
@@ -302,7 +302,7 @@ void __fastcall OnStatChanged(uint32_t dwUnused, D2UnitStrc * pUnit, D2UnitStrc 
 }
 
 // Initialises a player unit entering a room on the client side: registers the unit in the active slot, allocates a dynamic path, creates inventory and skill list, allocates stat list with base rates at 100, sets unit flags, handles dead/corpse collision state, allocates a light map (dimmed for other players), seeds the RNG direction for non-local players, and preloads adjacent-room monster COFs.
-void __fastcall JoinRoomSetup(D2UnitStrc * pUnit, D2RoomStrc * pRoom, int32_t nX, int32_t nY) {
+void __fastcall JoinRoomSetup(D2UnitStrc * pUnit, ROOM * pRoom, int32_t nX, int32_t nY) {
     D2InventoryStrc* pInventory;
     uint32_t sRandSeed;
     Source::ClientEngine::RegisterActiveUnitInSlot(pUnit);
@@ -386,13 +386,13 @@ void __fastcall FreePlayerUnit(D2UnitStrc * pUnit) {
 static void sUpdateUnitRoomPops(D2UnitStrc * pUnit) {
     int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
     int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     uint32_t bOtherRoom = D2Common::Units::NeedsRoomUpdate(pUnit);
     D2Common::DUNGEON::Dungeon::UpdatePops(pRoom, nX, nY, bOtherRoom);
 }
 
 static void sOnPlayerEnterRoom(D2UnitStrc * pUnit) {
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
@@ -401,7 +401,7 @@ static void sOnPlayerEnterRoom(D2UnitStrc * pUnit) {
     uint32_t nPortalFlags = D2Common::Units::GetPlayerPortalFlags(pUnit);
     nPortalFlags |= D2Common::DUNGEON::Dungeon::GetPortalFlagFromLevelId(eLevel);
     D2Common::Units::SetPlayerPortalFlags(pUnit, nPortalFlags);
-    D2RoomStrc* pCurrentRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pCurrentRoom = D2Common::Units::UnitGetRoom(pUnit);
     D2Common::DUNGEON::Dungeon::InitRoomTileAnimation(GAME::Game::sgpDrlgAct, D2Common::PATH::DynamicPath::GetNextRoom(pUnit->pPath.pDynamicPath), pCurrentRoom);
     BOOL bIsInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
     uint32_t bInTownUint = (uint32_t)(bIsInTown != 0);
@@ -419,7 +419,7 @@ static void sOnPlayerEnterRoom(D2UnitStrc * pUnit) {
 static void sResolvePlayerCollision(D2UnitStrc * pUnit) {
     eCollisionFlags eCollideResult;
     eD2PlayerAnimMode eAnimMode;
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     POINT sTilePos;
     eD2UnitType eUnitType;
     if (!pUnit) {
@@ -1230,7 +1230,7 @@ static D2_FORCEINLINE void PLAYER_ClearQueuedSkill(D2UnitStrc * pUnit) {
 static uint32_t sInputCheckSkillAction(D2UnderMouseStrc * pUnderMouse) {
     int _bNeedsTarget;
     bool bNeedsTarget;
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     BOOL bRoomInTown;
     int nQueuedSkill;
     eD2UnitType eUnitType;
@@ -1952,7 +1952,7 @@ void __fastcall HandlePlayerDeath(D2SCmdSynchDeadBodyStrc * pDeathMsg) {
     eD2BodyLoc eBodyLoc;
     uint8_t nDirection;
     int32_t nTmpPos;
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     BOOL bCollisionOk;
     D2UnitStrc* pItem;
     D2UnitStrc* pItemOwner;
@@ -2063,7 +2063,7 @@ BOOL __fastcall GetMercAppearanceBytes(uint32_t * pAppearanceOut, uint32_t nBufS
 
 // Teleports a player unit to a new room/position (via PATH_CheckCollisionFlags) and, if the unit was in a movement mode, re-issues the appropriate walk/run PlayerMessage to resume movement toward the previous target unit or coordinates.
 // 1.14d mac: 00122cf2
-void __fastcall WarpPlayerAndContinueMove(D2UnitStrc * pUnit, D2RoomStrc * pRoom, uint16_t nNewX, uint16_t nNewY) {
+void __fastcall WarpPlayerAndContinueMove(D2UnitStrc * pUnit, ROOM * pRoom, uint16_t nNewX, uint16_t nNewY) {
     eD2PlayerAnimMode eAnimMode = UnitGetMode(pUnit);
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
     D2UnitStrc* pTargetUnit = 0;

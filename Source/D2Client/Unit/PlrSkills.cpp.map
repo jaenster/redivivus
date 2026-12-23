@@ -261,7 +261,7 @@
         "InitKeyConfigUI"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2StatListExStrc",
         "D2UnitStrc",
         "eD2LevelId",
@@ -805,7 +805,7 @@
         "RemoveCollisionType"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillStrc",
         "D2UnitStrc",
         "eD2Skills",

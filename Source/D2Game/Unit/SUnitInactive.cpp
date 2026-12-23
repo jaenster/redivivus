@@ -15,7 +15,7 @@
 #include "Source/D2Common/D2MissilesTxt.h"
 #include "Source/D2Common/D2MonStatsTxt.h"
 #include "Source/D2Common/D2RoomExStrc.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2SeedStrc.h"
 #include "Source/D2Common/D2SkillsTxt.h"
 #include "Source/D2Common/D2StatListExStrc.h"
@@ -172,7 +172,7 @@ static inline void sFreeInactiveMonster(::SGAMEDATA * pGame, D2InactiveMonsterRe
 }
 
 // @sourcefile .\UNIT\SUnitInactive.cpp
-static void __stdcall sFindAndRemoveInactiveUnitsByRoom(D2InactiveUnitRecordStrc * * ppInactiveUnits, D2InactiveItemRecordStrc * * ppInactiveItems, D2RoomStrc * pRoom, ::SGAMEDATA * pGame) {
+static void __stdcall sFindAndRemoveInactiveUnitsByRoom(D2InactiveUnitRecordStrc * * ppInactiveUnits, D2InactiveItemRecordStrc * * ppInactiveItems, ROOM * pRoom, ::SGAMEDATA * pGame) {
     *ppInactiveUnits = nullptr;
     *ppInactiveItems = nullptr;
     int nAct = D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom));
@@ -203,7 +203,7 @@ static void __stdcall sFindAndRemoveInactiveUnitsByRoom(D2InactiveUnitRecordStrc
 }
 
 // Deserialises a ground item from its inactive (saved-room) binary record and re-creates it as a live D2UnitStrc in pRoom. Extracts item details, calls ITEMSCreateEx, clamps the despawn frame to at most 15000 frames from now, then iterates any socketed items in the serialised stream — deserialising each and inserting into the item's inventory via PutItemInInventory and ITEMMODE_IsItemOnCursor.
-static D2UnitStrc * __stdcall sRestoreInactiveItem(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2InactiveItemRecordStrc * pInactiveData) {
+static D2UnitStrc * __stdcall sRestoreInactiveItem(::SGAMEDATA * pGame, ROOM * pRoom, D2InactiveItemRecordStrc * pInactiveData) {
     uint32_t nBytesRemaining = (uint32_t)(uint16_t)pInactiveData->nItemDataSize;
     uint8_t* pbSerializedData = pInactiveData->itemData;
     D2UnitDataItemDetailsStrc sItemDetails;
@@ -261,7 +261,7 @@ static inline BOOL ShouldRestoreItem(::SGAMEDATA * pGame, D2InactiveItemRecordSt
 }
 
 // @sourcefile .\UNIT\SUnitInactive.cpp
-static void __stdcall sRestoreInactiveItemList(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2InactiveItemRecordStrc * pItemRecord) {
+static void __stdcall sRestoreInactiveItemList(::SGAMEDATA * pGame, ROOM * pRoom, D2InactiveItemRecordStrc * pItemRecord) {
     while (pItemRecord) {
       D2InactiveItemRecordStrc* pNextRecord;
       pNextRecord = pItemRecord->pNext;
@@ -408,7 +408,7 @@ static D2InactiveUnitListStrc * __stdcall sAllocOrFindInactiveList(::SGAMEDATA *
 }
 
 // 1.14d mac: 002839fb
-static inline D2InactiveUnitListStrc * __stdcall sAllocInactiveListForRoom(::SGAMEDATA * pGame, int32_t bCreate, D2RoomStrc * pRoom) {
+static inline D2InactiveUnitListStrc * __stdcall sAllocInactiveListForRoom(::SGAMEDATA * pGame, int32_t bCreate, ROOM * pRoom) {
     D2DrlgRoomCoordsStrc sRoomCoords;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &sRoomCoords);
     int nAct = D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom));
@@ -600,7 +600,7 @@ static inline D2AiGeneralStrc * GetAiGeneralInline(D2UnitStrc * pUnit) {
 // Deactivates a monster when its area is unloaded/idled, serializing its full state into an InactiveMonsterRecord so it can be restored later. Strips all active states (removing/freeing their stat lists), fires the AITHINK timer trigger, then allocates a 0x5c record from the game memory pool and fills it: position (from static/dynamic path), classId, game frame, AI command type, name seed, saved monster state, type-flag bitmask (champion/unique/boss/minion/possessed/aligned/dead etc. via CheckMonsterType + alignment + anim mode), experience, max/current HP, level/area id, the 9-byte UMod list, owner/minion-list linkage, GUID and unit flags. Links the record into the per-act inactive list (sAllocOrFindInactiveList) keyed by room coords. No-op if unit or its room is null. Uses custom register args (pUnit in EAX).
 // @sourcefile .\UNIT\SUnitInactive.cpp
 static void __stdcall sDeactivateMonster(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2RoomStrc* pUnitRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pUnitRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pUnit || !pUnitRoom) {
       return;
     }
@@ -710,7 +710,7 @@ static void __stdcall sDeactivateMonster(::SGAMEDATA * pGame, D2UnitStrc * pUnit
 
 // Server-side re-activation of stored ("inactive") monsters when a room is loaded/entered. Finds the inactive-unit list for the room's act and DRLG coordinates, then iterates each saved D2InactiveMonsterRecordStrc and respawns the monster: chooses spawn flags (flying/initial), picks the right spawn path (plain SpawnMonster with fallback to random/spiral free positions, SpawnMonster for boss/superunique, or SpawnWithUniqueModifiers), then restores its alignment, minion list, experience/maxhp/hitpoints stats (decayed if offline > ~0x1d4c frames), AI function, saved state, unique mods, and unit flags. Handles Chaos Sanctuary seal-Diablo special case (corpse/skip), relocation of already-existing units, node-table registration, and monster-region update. Frees each record after processing. Pure side-effects on game world; no return.
 // @sourcefile .\UNIT\SUnitInactive.cpp
-static void __stdcall sRoomInitMonsters(::SGAMEDATA * pGame, D2RoomStrc * pRoom) {
+static void __stdcall sRoomInitMonsters(::SGAMEDATA * pGame, ROOM * pRoom) {
     D2InactiveUnitListStrc* pList = sAllocInactiveListForRoom(pGame, 0, pRoom);
     if (!pList) {
       return;
@@ -785,7 +785,7 @@ static void __stdcall sRoomInitMonsters(::SGAMEDATA * pGame, D2RoomStrc * pRoom)
                   POINT sSpawnPos;
                   sSpawnPos.x = nX;
                   sSpawnPos.y = nY;
-                  D2RoomStrc* pSpawnRoom;
+                  ROOM* pSpawnRoom;
                   D2Common::Collision::FindFreeCoordSpiral(pRoom, &sSpawnPos, 1, 0x3c01, &pSpawnRoom);
                   if (pSpawnRoom) {
                     pMonster = D2Game::Monster::Create::SpawnMonsterAtRoomPosGuid(pGame, pSpawnRoom, sSpawnPos.x, sSpawnPos.y, nClassId, eMode, pRecord->nUnitGUID, -1, (int16_t)nSpawnFlags);
@@ -862,7 +862,7 @@ free_record:
 
 // Returns 1 if a monster of class nClassId is dead at the given subtile coordinates. First searches live units in the best nearby room for mode-0/death state; then searches the inactive monster record list (flag bit 2 = dead) for the coordinate bucket. Returns 0 if not found. Halts on null pGame/pRoom or zero coordinates.
 // 1.14d mac: 002836a0
-BOOL __fastcall CheckDeadMonsterAtCoords(::SGAMEDATA * pGame, D2RoomStrc * pRoom, int32_t nPosX, int32_t nPosY, int32_t nClassId) {
+BOOL __fastcall CheckDeadMonsterAtCoords(::SGAMEDATA * pGame, ROOM * pRoom, int32_t nPosX, int32_t nPosY, int32_t nClassId) {
     if (!pGame) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x6da);
       exit(-1);
@@ -878,7 +878,7 @@ BOOL __fastcall CheckDeadMonsterAtCoords(::SGAMEDATA * pGame, D2RoomStrc * pRoom
       exit(-1);
     }
 
-    D2RoomStrc* pTargetRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, nPosX, nPosY);
+    ROOM* pTargetRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, nPosX, nPosY);
     int nAct = D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom));
     if (!pTargetRoom) {
       pTargetRoom = D2Common::DUNGEON::Dungeon::FindRoomBySubtileCoordinates(pGame->pAct[nAct], nPosX, nPosY);
@@ -933,7 +933,7 @@ void __fastcall FreeUnusedItems(::SGAMEDATA * pGame, int32_t nAct) {
 // Re-activates a room's saved inactive units when the room is brought into play. First re-inits inactive monsters and restores the inactive item list, then walks the per-room inactive-unit record list. For each record either reattaches an existing unit (flag 0x100: FindUnitFromTable + relocate into room) or recreates it via CreateUnit using the saved type/class/pos/animMode. Objects (type 2) get special restore: shrines (SetEvent respawn timer + SetShrineTxtRecord) and growable objects (replant: compute grown stage from elapsed game frames, set animMode/component, queue grow SetEvents). Frees each consumed record from the game memory pool. Side effects: spawns/relocates units, schedules object events. Server-side D2Common SUnitInactive.
 // @sourcefile .\UNIT\SUnitInactive.cpp
 // 1.14d mac: 00281821
-void __fastcall RoomInit(::SGAMEDATA * pGame, D2RoomStrc * pRoom) {
+void __fastcall RoomInit(::SGAMEDATA * pGame, ROOM * pRoom) {
     sRoomInitMonsters(pGame, pRoom);
     D2InactiveUnitRecordStrc* pNextRecord = nullptr;
     D2InactiveItemRecordStrc* pItemRecords = nullptr;
@@ -1049,7 +1049,7 @@ static void __stdcall sSaveInactiveUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit)
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     const int nAct = D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom));
     D2DrlgRoomCoordsStrc sRoomCoords;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &sRoomCoords);
@@ -1229,7 +1229,7 @@ static void __stdcall sProcessDeadOrInactiveMonster(::SGAMEDATA * pGame, D2UnitS
     D2SeedStrc* pRoomSeed;
     uint8_t cMonStatsExField;
     uint32_t sNewSeed;
-    D2RoomStrc* pUnitRoom;
+    ROOM* pUnitRoom;
     pUnitRoom = D2Common::Units::UnitGetRoom(pUnit);
     eD2PlayerAnimMode eAnimMode;
     eAnimMode = UnitGetMode(pUnit);
@@ -1328,7 +1328,7 @@ void __fastcall SaveOrFreeUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2ObjectsTxt* pObjectTxt;
     BOOL eState;
     BOOL bUnused;
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     pRoom = D2Common::Units::UnitGetRoom(pUnit);
     eD2UnitType eUnitType;
     eUnitType = UnitGetType(pUnit);
@@ -1398,7 +1398,7 @@ void __fastcall SaveOrFreeUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 }
 
 static void * keep_00541890 = (0 ? (sFreeInactiveMonster(*(::SGAMEDATA * *)0, *(D2InactiveMonsterRecordStrc * *)0), (void *)0) : (void *)0);
-static void * keep_00541de0 = (0 ? (sAllocInactiveListForRoom(*(::SGAMEDATA * *)0, *(int32_t *)0, *(D2RoomStrc * *)0), (void *)0) : (void *)0);
+static void * keep_00541de0 = (0 ? (sAllocInactiveListForRoom(*(::SGAMEDATA * *)0, *(int32_t *)0, *(ROOM * *)0), (void *)0) : (void *)0);
 static void * keep_00541970 = (0 ? (ShouldRestoreItem(*(::SGAMEDATA * *)0, *(D2InactiveItemRecordStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::UNIT::SUnitInactive

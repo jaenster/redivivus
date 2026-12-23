@@ -595,8 +595,8 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
     (void)nShowCmd;
     char szText[0x1000];
     char szCaption[0x100];
-    D2ArchiveStrc * pArchive = nullptr;
-    D2MPQFileStrc * pFile = nullptr;
+    ARCHIVEREC * pArchive = nullptr;
+    FILEREC * pFile = nullptr;
 
     if (Storm::Source::SFile::SFileOpenArchive(const_cast<char *>("d2data.mpq"), 0, 0, &pArchive)) {
         if (Storm::Source::SFile::SFileOpenFile(const_cast<char *>("data\\local\\use"), &pFile)) {

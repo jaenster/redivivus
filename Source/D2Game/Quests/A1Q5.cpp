@@ -387,7 +387,7 @@ BOOL __fastcall SetRewardForPlayersInTower(::SGAMEDATA * pGame, D2UnitStrc * pUn
       return 0;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }
@@ -464,7 +464,7 @@ BOOL __fastcall MarkCompleteForPlayersInTower(::SGAMEDATA * pGame, D2UnitStrc * 
       return 0;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }
@@ -665,7 +665,7 @@ void __fastcall SetPartyMemberRewardStates(::SGAMEDATA * pGame, D2UnitStrc * pUn
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
@@ -751,7 +751,7 @@ uint8_t __fastcall TimerNotifyCompletion(::SGAMEDATA * pGame, D2QuestDataStrc * 
 // 1.14d mac: 0021e35e
 void __stdcall SpawnCountessDeathEffect(D2QuestDataStrc * pQuestData, D2QuestDataA1Q5Strc * pA1Q5Data) {
     D2UnitStrc* pChestUnit;
-    D2RoomStrc* pNearbyRoom;
+    ROOM* pNearbyRoom;
     int nFallbackPosY;
     uint32_t nPosY;
     uint32_t nPosX;

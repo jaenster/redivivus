@@ -224,7 +224,7 @@ because the call would bind to ours.
 
 ## Types, fields, enums
 
-- Structs: `D2<Thing>Strc` (`D2UnitStrc`, `D2RoomStrc`), compatible with D2MOO and PlugY.
+- Structs: `D2<Thing>Strc` (`D2UnitStrc`, `ROOM`), compatible with D2MOO and PlugY.
 - Fields use the variable prefixes: `pNext`, `nNumClients`, `dwFlags`, `char szName[N]`.
 - Enums: an `eD2<Thing>` type with ALLCAPS constants under a family prefix: `UNIT_PLAYER`.
 

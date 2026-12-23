@@ -78,7 +78,7 @@ BOOL __fastcall SrvStFuncIsConsumableCorpseOutsideTown(::SGAMEDATA * pGame, D2Un
       return 0;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pTarget);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pTarget);
     BOOL bIsInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
     if (bIsInTown) {
       return 0;
@@ -97,7 +97,7 @@ BOOL __fastcall SrvStFuncApplyHitAndDamage(::SGAMEDATA * pGame, D2UnitStrc * pUn
       return 0;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pTarget);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pTarget);
     BOOL bIsInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
     if (bIsInTown) {
       return 0;
@@ -138,7 +138,7 @@ BOOL __fastcall SrvStFuncIsSelectableCorpseOutsideTown(::SGAMEDATA * pGame, D2Un
       return 0;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pTarget);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pTarget);
     BOOL bIsInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
     if (bIsInTown) {
       return 0;
@@ -169,7 +169,7 @@ uint32_t __fastcall CheckCorpseTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
       return 0;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pCorpse);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pCorpse);
     bCheckResult = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
     if (bCheckResult) {
       return 0;
@@ -191,7 +191,7 @@ BOOL __fastcall SrvStFuncIsTargetOutsideTown(::SGAMEDATA * pGame, D2UnitStrc * p
       return 0;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pTarget);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pTarget);
     BOOL bIsInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
     return (uint32_t)!bIsInTown;
 }
@@ -1447,7 +1447,7 @@ static BOOL __stdcall sReviveCorpse(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     POINT ptRevivePos;
     ptRevivePos.x = GetXPosFromDynamicPathUnitInline(pUnit);
     ptRevivePos.y = GetYPosFromDynamicPathUnitInline(pUnit);
-    D2RoomStrc* pRoom = D2Common::Collision::GetFreeCoordinatesWithNeighboorRooms(D2Common::Units::UnitGetRoom(pUnit), &ptRevivePos, D2Common::Units::GetUnitSizeX(pUnit), 0x3c01, 1);
+    ROOM* pRoom = D2Common::Collision::GetFreeCoordinatesWithNeighboorRooms(D2Common::Units::UnitGetRoom(pUnit), &ptRevivePos, D2Common::Units::GetUnitSizeX(pUnit), 0x3c01, 1);
     if (!pRoom) {
       return 0;
     }
@@ -1560,7 +1560,7 @@ BOOL __fastcall SrvDoFuncSummonBoneWall(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
       return 0;
     }
 
-    D2RoomStrc* pTargetRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nX, nY);
+    ROOM* pTargetRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nX, nY);
     if (!pTargetRoom || D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pTargetRoom)) {
       return 0;
     }

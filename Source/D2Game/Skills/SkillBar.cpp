@@ -51,7 +51,7 @@ BOOL __fastcall SrvStFuncStrikeWithAuraState(::SGAMEDATA * pGame, D2UnitStrc * p
       return 0;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pTarget);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pTarget);
     BOOL bInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
     if (bInTown) {
       return 0;
@@ -153,7 +153,7 @@ static uint32_t __stdcall sCreateLightningFuryBolts(::SGAMEDATA * pGame, eD2Skil
     { 0x20357068, 0x2035706d, 0x206c7672 }
 }; D2_STATIC_GUARD(gaAmzLightningFuryBoltTable, "D2Game::SKILLS::SkillBar::sCreateLightningFuryBolts::gaAmzLightningFuryBoltTable");
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }
@@ -510,7 +510,7 @@ BOOL __fastcall SrvDoFuncGrimWard(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Sk
 
     sTargetPos.x = D2Common::Units::GetXPosFromDynamicPathUnit(pCorpse);
     sTargetPos.y = D2Common::Units::GetYPosFromDynamicPathUnit(pCorpse);
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pCorpse);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pCorpse);
     if (!pRoom) {
       return 0;
     }
@@ -1138,7 +1138,7 @@ static BOOL __stdcall sFindValidLeapTarget(D2UnitStrc * pUnit, int32_t nSkillLvl
     sCandidatePos.y = nY;
     nTryCount = 3;
     while (nTryCount) {
-      D2RoomStrc* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), sCandidatePos.x, sCandidatePos.y);
+      ROOM* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), sCandidatePos.x, sCandidatePos.y);
       pRoom = D2Common::Collision::GetFreeCoordinatesWithNeighboorRooms(pRoom, &sCandidatePos, D2Common::Units::GetUnitSizeX(pUnit), 0x1c09, 1);
       nX = sCandidatePos.x;
       nY = sCandidatePos.y;
@@ -1183,7 +1183,7 @@ static BOOL __stdcall sCanTargetPosition(D2UnitStrc * pUnit, int32_t nX, int32_t
       return 0;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }
@@ -1206,7 +1206,7 @@ using ::D2Common::Units::GetGUIDInline;
 BOOL __fastcall SrvStFuncLeap(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2UnitStrc* pTarget;
     BOOL nResult;
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     POINT sDestPoint;
     uint32_t nDestY;
     uint32_t nDestX;
@@ -1368,7 +1368,7 @@ static BOOL __stdcall sCalcChargePath(::SGAMEDATA * pGame, int32_t nPosX, int32_
     int nX = nPosX * 3 + nTargetUnitCoord * -2;
     nTargetUnitCoord = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
     nPosY = nPosY * 3 + nTargetUnitCoord * -2;
-    D2RoomStrc* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nX, nPosY);
+    ROOM* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nX, nPosY);
     if (pRoom) {
       BOOL bIsInTown;
       bIsInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
@@ -1396,7 +1396,7 @@ static BOOL __stdcall sUpdateLeap(::SGAMEDATA * pGame, D2SkillStrc * pSkill, D2U
       return 0;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }
@@ -1568,7 +1568,7 @@ BOOL __fastcall SrvStFuncLeapAttack(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2
       return 1;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }

@@ -478,7 +478,7 @@ TEST_CASE("d2game player: after sixteen corpses the next death makes no corpse a
         D2UnitStrc * pUnit = tPlayer.pUnit;
         POINT tAt;
         D2Common::Units::GetCoords(pUnit, &tAt);
-        D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(pUnit);
+        ROOM * pRoom = D2Common::Units::UnitGetRoom(pUnit);
         const std::vector<int32_t> aWorn = Worn(pUnit);
         SetStat(pUnit, UNITSTAT_gold, 300);
         // The first corpse takes the gear and the gold (ServerUnitGoldAmmountForDeadBody spawns it

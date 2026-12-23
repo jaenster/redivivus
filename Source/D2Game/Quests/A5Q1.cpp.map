@@ -292,8 +292,8 @@
         "D2BitBufferStrc",
         "D2QuestDataA5Q1Strc",
         "D2QuestDataStrc",
-        "D2RoomStrc",
-        "D2RoomStrc *",
+        "ROOM",
+        "ROOM *",
         "D2UnitDataPlayerStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -336,7 +336,7 @@
       ],
       "usedTypes": [
         "D2BitBufferStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitDataPlayerStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -495,7 +495,7 @@
       "usedTypes": [
         "D2QuestArgStrc",
         "D2QuestDataStrc",
-        "D2RoomStrc"
+        "ROOM"
       ],
       "dh": "76fc273b",
       "paramStorage": [
@@ -794,7 +794,7 @@
         "D2MapAIStrc *",
         "D2ObjectInitFnArg",
         "D2QuestDataStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "POINT"
       ],

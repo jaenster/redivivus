@@ -57,7 +57,7 @@
         "D2InactiveUnitListStrc",
         "D2InactiveUnitListStrc *",
         "D2InactiveUnitRecordStrc *",
-        "D2RoomStrc",
+        "ROOM",
         "SGAMEDATA",
         "eAct"
       ],
@@ -105,7 +105,7 @@
       "usedTypes": [
         "D2InactiveItemRecordStrc",
         "D2InventoryStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitDataItemDetailsStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -146,7 +146,7 @@
       ],
       "usedTypes": [
         "D2InactiveItemRecordStrc",
-        "D2RoomStrc",
+        "ROOM",
         "SGAMEDATA"
       ],
       "dh": "76cfa07e",
@@ -356,7 +356,7 @@
       ],
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
-        "D2RoomStrc",
+        "ROOM",
         "SGAMEDATA",
         "eAct",
         "eD2LevelId",
@@ -512,7 +512,7 @@
         "D2InactiveMonsterRecordStrc",
         "D2InactiveUnitListStrc",
         "D2MonsterDataMinionList",
-        "D2RoomStrc",
+        "ROOM",
         "D2StatListExStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -583,7 +583,7 @@
         "D2InactiveMonsterRecordStrc",
         "D2InactiveUnitListStrc",
         "D2MonStatsTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "POINT",
         "SGAMEDATA",
@@ -632,7 +632,7 @@
       "usedTypes": [
         "D2InactiveMonsterRecordStrc",
         "D2InactiveUnitListStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eAct",
@@ -730,7 +730,7 @@
       "usedTypes": [
         "D2InactiveUnitRecordStrc",
         "D2ObjectsTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2ShrinesTxt",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -894,7 +894,7 @@
         "FreeServerUnit"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -942,7 +942,7 @@
       ],
       "usedTypes": [
         "D2ObjectsTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2LevelId",

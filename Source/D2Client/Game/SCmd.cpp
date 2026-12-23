@@ -66,7 +66,7 @@
 #include "Source/D2Common/D2MissilesTxt.h"
 #include "Source/D2Common/D2MonStatsTxt.h"
 #include "Source/D2Common/D2RoomExStrc.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2SkillArgStrc.h"
 #include "Source/D2Common/D2SkillStrc.h"
 #include "Source/D2Common/D2SkillsTxt.h"
@@ -1409,7 +1409,7 @@ void __stdcall SCmdLoadSuccess() {
 // 1.14d mac: 00076e4c
 int __stdcall GetCurrentRoomAct() {
     eD2LevelId eLevel;
-    D2RoomStrc* pRoom = UNIT::CUnit::GetCurrentRoom();
+    ROOM* pRoom = UNIT::CUnit::GetCurrentRoom();
     if (pRoom) {
       eAct eActNo;
       eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
@@ -1426,7 +1426,7 @@ int __stdcall GetCurrentRoomAct() {
 // 1.14d mac: 00076e9e
 int __fastcall GetUnitAct(D2UnitStrc * pUnit) {
     eD2LevelId eLevel;
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (pRoom) {
       eAct eActNo;
       eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
@@ -1448,7 +1448,7 @@ void __fastcall SCmdStartAct(char * pBytes) {
     D2UnitStrc* pUnit;
     Game::ServerLoadingComplete = 1;
     gLevelLoadInProgress = 0;
-    D2RoomStrc* pRoom = UNIT::CUnit::GetCurrentRoom();
+    ROOM* pRoom = UNIT::CUnit::GetCurrentRoom();
     if (pRoom) {
       eAct eActNo;
       eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
@@ -1498,7 +1498,7 @@ void __fastcall SCmdEndGame(char * pBytes) {
 
 // 1.14d mac: 0007791d
 void __fastcall SCmdNewRoom(char * pBytes) {
-    D2RoomStrc* pRoomCache;
+    ROOM* pRoomCache;
     uint16_t nX = *(uint16_t*)(pBytes + 1);
     uint16_t nY = *(uint16_t*)(pBytes + 3);
     if (!Game::sgpDrlgAct) {
@@ -1518,7 +1518,7 @@ void __fastcall SCmdNewRoom(char * pBytes) {
 
 // 1.14d mac: 000779a8
 void __fastcall SCmdRemoveRoom(char * pBytes) {
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     uint16_t nX = *(uint16_t*)(pBytes + 1);
     uint16_t nY = *(uint16_t*)(pBytes + 3);
     if (!Game::sgpDrlgAct) {
@@ -1827,7 +1827,7 @@ void __fastcall SCmdWarpXY(D2SCmdWarpXYStrc * pBytes) {
     }
 
     UNIT::CUnit::TeleportUnitToPosition(pUnit, (uint32_t)nX, (uint32_t)nY, (uint32_t)pBytes->bWarpFade);
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (pRoom) {
       eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
       eAct neAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
@@ -2968,7 +2968,7 @@ void __fastcall SCmdSetItemState(D2SCmdSetItemBrokenStrc * pBytes) {
 void __fastcall SCmdLoadMonsterCofs(D2SCmdLoadMonsterCofsStrc * pBytes) {
     uint32_t nEcxUnused;
     D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     eAct neAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
     Engine::Gfx::LoadMonsterCofArchive(neAct);

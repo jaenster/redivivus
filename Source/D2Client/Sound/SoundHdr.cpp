@@ -150,7 +150,7 @@ eD2LevelId __stdcall GetCurrentLevelId() {
       return LEVEL_None;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return LEVEL_None;
     }
@@ -162,7 +162,7 @@ eD2LevelId __stdcall GetCurrentLevelId() {
 // 1.14d mac: 00094d9a
 uint32_t __stdcall GetSoundEnv() {
     D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
-    D2RoomStrc* pRoom = pUnit ? D2Common::Units::UnitGetRoom(pUnit) : nullptr;
+    ROOM* pRoom = pUnit ? D2Common::Units::UnitGetRoom(pUnit) : nullptr;
     eD2LevelId eLevel = pRoom ? D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom) : LEVEL_None;
     if (eLevel == LEVEL_None) {
       return 0;
@@ -771,7 +771,7 @@ void __fastcall LoadSoundFile(int32_t nSoundId, int32_t bForceSync, int32_t bRes
     }
 
     char szPath[0x50];
-    D2MPQFileStrc* pMpqFile;
+    FILEREC* pMpqFile;
     BuildSoundPath(nSoundId, szPath);
     if (!Fog::Source::SFile::SFileOpenFileThunk(szPath, &pMpqFile)) {
       pSound->bFileNotFound = 1;
@@ -951,7 +951,7 @@ namespace D2Client::Sound {
 // 1.14d mac: 0005da71
 // The original expands this where it is used and keeps an uncalled copy.
 BOOL __fastcall FileExists(char * szFileName) {
-    D2MPQFileStrc* pFile;
+    FILEREC* pFile;
     int bOpened = Storm::Source::SFile::SFileOpenFileEx(nullptr, szFileName, 0, (void**)&pFile);
     if (!bOpened) {
       return 0;
@@ -971,7 +971,7 @@ static void sSoundLocalizeSoundPath(char * pszOutPath, char * szFormat, char * p
     D2Lang::StrTable::strtable::TablesGetLangAbbreviation(szLangAbbrev, 0);
     sprintf(pszOutPath, szFormat, "DATA\\LOCAL", szLangAbbrev, pszFileName);
     {
-      D2MPQFileStrc* pFile;
+      FILEREC* pFile;
       if (Storm::Source::SFile::SFileOpenFileEx(nullptr, pszOutPath, 0, (void**)&pFile)) {
         Storm::Source::SFile::SFileCloseFile(pFile);
         return;
@@ -981,14 +981,14 @@ static void sSoundLocalizeSoundPath(char * pszOutPath, char * szFormat, char * p
     uint32_t dwLanguageCode = D2Lang::StrTable::strtable::GetLanguageCode();
     if (dwLanguageCode) {
       sprintf(pszOutPath, szFormat, "DATA\\LOCAL", "ENG", pszFileName);
-      D2MPQFileStrc* pFile;
+      FILEREC* pFile;
       if (Storm::Source::SFile::SFileOpenFileEx(nullptr, pszOutPath, 0, (void**)&pFile)) {
         Storm::Source::SFile::SFileCloseFile(pFile);
         return;
       }
     } else {
       sprintf(pszOutPath, szFormat, "DATA\\LOCAL", "CHI", pszFileName);
-      D2MPQFileStrc* pFile;
+      FILEREC* pFile;
       if (Storm::Source::SFile::SFileOpenFileEx(nullptr, pszOutPath, 0, (void**)&pFile)) {
         Storm::Source::SFile::SFileCloseFile(pFile);
       }

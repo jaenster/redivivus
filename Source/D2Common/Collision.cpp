@@ -2,7 +2,7 @@
 
 #include "Source/D2Common/Collision.h"
 #include "Source/D2CMP/D2CMP.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2UnitStrc.h"
 #include "Source/D2Common/DataTbls/FieldTbls.h"
 #include "Source/D2Common/Dungeon/Dungeon.h"
@@ -39,7 +39,7 @@ typedef int (__fastcall *fpMissileSrvDoFuncData)(D2UnitStrc * pUnit, void * pCon
 
 namespace D2Common::Collision {
 
-D2RoomStrc * __fastcall DungeonFindRoomGame(D2RoomStrc * pRoom, int32_t nX, int32_t nY) {
+ROOM * __fastcall DungeonFindRoomGame(ROOM * pRoom, int32_t nX, int32_t nY) {
     uint32_t nRoomIdx;
     if (!pRoom) {
       return nullptr;
@@ -50,7 +50,7 @@ D2RoomStrc * __fastcall DungeonFindRoomGame(D2RoomStrc * pRoom, int32_t nX, int3
       return pRoom;
     }
 
-    D2RoomStrc** ppRoomList = 0;
+    ROOM** ppRoomList = 0;
     DWORD nRoomCount = 0;
     DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppRoomList, (int*)&nRoomCount);
     for (nRoomIdx = 0; nRoomIdx < nRoomCount; nRoomIdx++) {
@@ -265,7 +265,7 @@ uint32_t __stdcall IsUnitInRange(D2UnitStrc * pUnit, int * pnPosition, int32_t n
 }
 
 // 1.14d mac: 001937c0
-static BOOL sCoordIsInRoom(D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t nSize) {
+static BOOL sCoordIsInRoom(ROOM * pRoom, int32_t nX, int32_t nY, int32_t nSize) {
     D2DrlgRoomCoordsStrc sRoomCoords;
     DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &sRoomCoords);
     if (nX + nSize >= sRoomCoords.dwXStart) {
@@ -326,14 +326,14 @@ D2UnitStrc * __stdcall FindNearbyUnitByCallback(D2UnitStrc * pUnit, pfnUnitProxi
     }
 
     const int nSizeBase = 3 * (nUnitSizeX - 1);
-    D2RoomStrc* pUnitRoom = Units::UnitGetRoom(pUnit);
+    ROOM* pUnitRoom = Units::UnitGetRoom(pUnit);
     if (!pUnitRoom) {
       return nullptr;
     }
 
     int nPosX = Units::GetXPosFromDynamicPathUnit(pUnit);
     int nPosY = Units::GetYPosFromDynamicPathUnit(pUnit);
-    D2RoomStrc** ppAdjacentRooms;
+    ROOM** ppAdjacentRooms;
     int32_t nAdjacentRoomCount;
     DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pUnitRoom, &ppAdjacentRooms, &nAdjacentRoomCount);
     for (int nRoom = 0; nRoom < nAdjacentRoomCount; ++nRoom) {
@@ -426,7 +426,7 @@ D2UnitStrc * __stdcall FindNearbyUnitByCallback(D2UnitStrc * pUnit, pfnUnitProxi
 }
 
 // Scans units near (nX,nY) within a footprint (nWidth 1..3) and invokes a per-unit callback, returning the first unit for which it returns nonzero. Gets the adjacent-room list for pRoom, and for each room whose bounds contain the point iterates its unit list (offset 0x1d). Skips dead/dying players and dead/kicking monsters; only players, monsters and missiles are considered. Computes each candidate's coords (dynamic or static path by unit type), clamps its size to 1..3, and uses a (size,width)-indexed distance test (exact tile, manhattan radius, or bounding box) to decide overlap. On overlap calls pSrvDoFuncData(pUnit, pGame); first nonzero result returns that unit. Returns NULL if none. Used server-side for missile/collision hit detection over an area.
-D2UnitStrc * __stdcall CallCollisionFunc(D2RoomStrc * pRoom, int32_t nX, int32_t nY, fpMissileSrvDoFuncData pfnFilter, void * pContext, int32_t nWidth) {
+D2UnitStrc * __stdcall CallCollisionFunc(ROOM * pRoom, int32_t nX, int32_t nY, fpMissileSrvDoFuncData pfnFilter, void * pContext, int32_t nWidth) {
     if (!pRoom) {
       return nullptr;
     }
@@ -436,7 +436,7 @@ D2UnitStrc * __stdcall CallCollisionFunc(D2RoomStrc * pRoom, int32_t nX, int32_t
     }
 
     nWidth = (nWidth - 1) * 3;
-    D2RoomStrc** ppAdjRooms;
+    ROOM** ppAdjRooms;
     int32_t nAdjRooms;
     DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppAdjRooms, &nAdjRooms);
     for (int nRoom = 0; nRoom < nAdjRooms; ++nRoom) {

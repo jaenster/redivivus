@@ -24,7 +24,7 @@ namespace Dungeon = D2Common::DUNGEON::Dungeon;
 // the level's placement record.
 struct PopulateGuard {
     ::SGAMEDATA * pGame;
-    D2RoomStrc * pRoom;
+    ROOM * pRoom;
     eD2LevelId eLevel;
     D2SeedStrc sControlSeed;
     short aTypeCount[100];
@@ -32,7 +32,7 @@ struct PopulateGuard {
     D2SeedStrc sGameSeed;
     D2ObjectRngStrc sLevelRng;
 
-    PopulateGuard(::SGAMEDATA * g, D2RoomStrc * r) : pGame(g), pRoom(r) {
+    PopulateGuard(::SGAMEDATA * g, ROOM * r) : pGame(g), pRoom(r) {
         eLevel = Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
         sControlSeed = pGame->pObjectControl->sSeed;
         memcpy(aTypeCount, pGame->pObjectControl->aObjectTypeCount, sizeof(aTypeCount));
@@ -51,8 +51,8 @@ struct PopulateGuard {
 
 // Up to two active rooms of each Act I wilderness level that take population: rooms beside a town
 // carry RoomEx flag 0x800000, for which GetLevelIdFromPopulatedRoom answers LEVEL_None.
-std::vector<D2RoomStrc *> WildRooms(int nPerLevel = 2) {
-    std::vector<D2RoomStrc *> tRooms;
+std::vector<ROOM *> WildRooms(int nPerLevel = 2) {
+    std::vector<ROOM *> tRooms;
     ::SGAMEDATA * pGame = Town().pGame;
     const eD2LevelId aLevels[] = {LEVEL_BloodMoor, LEVEL_ColdPlains, LEVEL_StonyField, LEVEL_DarkWood, LEVEL_BlackMarsh};
     for (eD2LevelId eLevel : aLevels) {
@@ -62,7 +62,7 @@ std::vector<D2RoomStrc *> WildRooms(int nPerLevel = 2) {
     }
     for (eD2LevelId eLevel : aLevels) {
         int nTaken = 0;
-        for (D2RoomStrc * pRoom = pGame->pAct[0]->pRoom; pRoom && nTaken < nPerLevel; pRoom = pRoom->pDrlgRoomNext) {
+        for (ROOM * pRoom = pGame->pAct[0]->pRoom; pRoom && nTaken < nPerLevel; pRoom = pRoom->pDrlgRoomNext) {
             if (Dungeon::GetLevelIdFromPopulatedRoom(pRoom) == eLevel) {
                 tRooms.push_back(pRoom);
                 nTaken++;
@@ -72,7 +72,7 @@ std::vector<D2RoomStrc *> WildRooms(int nPerLevel = 2) {
     return tRooms;
 }
 
-bool InRoom(D2RoomStrc * pRoom, D2UnitStrc * pUnit) {
+bool InRoom(ROOM * pRoom, D2UnitStrc * pUnit) {
     D2DrlgRoomCoordsStrc tCoords;
     Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &tCoords);
     const int nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
@@ -86,11 +86,11 @@ bool InRoom(D2RoomStrc * pRoom, D2UnitStrc * pUnit) {
 TEST_CASE("d2game objects: every PopulateFn row spawns only objects inside the room it populates") {
     OBJECTS_TEST_REQUIRE_TOWN();
     ::SGAMEDATA * pGame = Town().pGame;
-    const std::vector<D2RoomStrc *> tRooms = WildRooms();
+    const std::vector<ROOM *> tRooms = WildRooms();
     REQUIRE_FALSE(tRooms.empty());
     const int nRows = D2Common::DATATBLS::ObjectTbls::nTxtObjectsSize;
     int nSpawned = 0;
-    for (D2RoomStrc * pRoom : tRooms) {
+    for (ROOM * pRoom : tRooms) {
         const eD2LevelId eLevel = Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
         CAPTURE(eLevel);
         for (int nClass = 0; nClass < nRows; nClass++) {
@@ -124,13 +124,13 @@ TEST_CASE("d2game objects: every PopulateFn row spawns only objects inside the r
 TEST_CASE("d2game objects: a populated well records its position as a level exclusion point") {
     OBJECTS_TEST_REQUIRE_TOWN();
     ::SGAMEDATA * pGame = Town().pGame;
-    const std::vector<D2RoomStrc *> tRooms = WildRooms(64);
+    const std::vector<ROOM *> tRooms = WildRooms(64);
     REQUIRE_FALSE(tRooms.empty());
     const int nWell = FirstWithOperateFn(22);
     REQUIRE(nWell >= 0);
     REQUIRE(ObjTxt(nWell)->PopulateFn == 8);
     int nPlaced = 0;
-    for (D2RoomStrc * pRoom : tRooms) {
+    for (ROOM * pRoom : tRooms) {
         const eD2LevelId eLevel = Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
         // PlaceWithCallback tries five seeded spots of the room; each attempt here starts the room
         // seed afresh (the guard puts the original back).
@@ -165,9 +165,9 @@ TEST_CASE("d2game objects: a populated well records its position as a level excl
 TEST_CASE("d2game objects: PopulateRoomObjects fills wilderness rooms from levels.txt ObjGrp groups") {
     OBJECTS_TEST_REQUIRE_TOWN();
     ::SGAMEDATA * pGame = Town().pGame;
-    const std::vector<D2RoomStrc *> tRooms = WildRooms();
+    const std::vector<ROOM *> tRooms = WildRooms();
     REQUIRE_FALSE(tRooms.empty());
-    for (D2RoomStrc * pRoom : tRooms) {
+    for (ROOM * pRoom : tRooms) {
         PopulateGuard tGuard(pGame, pRoom);
         UnitScope tScope;
         D2Game::Objects::PopulateRoomObjects(pGame, pRoom);

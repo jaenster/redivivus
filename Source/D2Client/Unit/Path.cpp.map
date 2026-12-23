@@ -144,7 +144,7 @@
         "MoveUnitToRoomPosition"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "int16_t",
         "int32_t",

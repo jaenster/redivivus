@@ -56,7 +56,7 @@ SavedTarget AimAt(D2UnitStrc * pMon, D2UnitStrc * pTarget) {
 // walker's own). Returns tSavedTargetCoord; puts everything back.
 SavedTarget AroundWall(D2UnitStrc * pMon, int nTx, int nTy, int nWx, int nWy) {
     D2DynamicPathStrc * p = pMon->pPath.pDynamicPath;
-    D2RoomStrc * pRoom = p->pRoom;
+    ROOM * pRoom = p->pRoom;
     const int nType = p->ePathType;
     const uint32_t nFlags = p->nFlags;
     const eD2CollisionShapeType ePattern = p->nCollisionPattern;
@@ -92,9 +92,9 @@ SavedTarget AroundWall(D2UnitStrc * pMon, int nTx, int nTy, int nWx, int nWy) {
 // room seeds, which spawning advances and the scope does not restore, are put back so later
 // cases spawn as they would without this one.
 struct RestoresGround {
-    std::vector<std::pair<D2RoomStrc *, D2SeedStrc>> tSeeds;
+    std::vector<std::pair<ROOM *, D2SeedStrc>> tSeeds;
     RestoresGround() {
-        for (D2RoomStrc * r : D2cActRooms()) {
+        for (ROOM * r : D2cActRooms()) {
             tSeeds.push_back(std::make_pair(r, r->sSeed));
         }
     }

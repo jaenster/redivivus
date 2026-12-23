@@ -104,7 +104,7 @@ TEST_CASE("skills3: Impregnate marks a hostile monster pregnant and its death sp
     // takes the level's variant of the class (GetMonsterBaseId).
     int nX = 0;
     int nY = 0;
-    D2RoomStrc * pRoom = EngineTest::PopulatedRoom(pGame, LEVEL_ColdPlains, &nX, &nY);
+    ROOM * pRoom = EngineTest::PopulatedRoom(pGame, LEVEL_ColdPlains, &nX, &nY);
     REQUIRE(pRoom != nullptr);
     D2UnitStrc * pVictim = D2Game::Monsters::Spawn::SpawnMonster(pGame, pRoom, 0, nX, nY, 1);
     REQUIRE(pVictim != nullptr);

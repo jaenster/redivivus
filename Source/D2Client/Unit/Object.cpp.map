@@ -133,7 +133,7 @@
       ],
       "usedTypes": [
         "D2ObjectsTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitDataObjectStrc",
         "D2UnitStrc",
         "eD2LevelId",
@@ -345,7 +345,7 @@
       ],
       "usedTypes": [
         "D2ObjectsTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eD2ObjectAnimMode",
         "int32_t",

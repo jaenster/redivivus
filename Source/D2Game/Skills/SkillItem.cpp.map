@@ -68,7 +68,7 @@
         "D2MonStatsTxt *",
         "D2MonsterRegionFieldStrc",
         "D2MonsterRegionStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
         "SGAMEDATA",
         "int32_t",
@@ -118,7 +118,7 @@
         "RollRoomSeed"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc"
       ],
       "dh": "b07f7a89",
@@ -144,7 +144,7 @@
       ],
       "usedTypes": [
         "D2MonsterRegionStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
         "int32_t",
         "uint8_t"
@@ -366,7 +366,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "D2UnitStrc *",
         "SGAMEDATA",
@@ -2380,7 +2380,7 @@
         "D2DamageStrc",
         "D2ModeChangeStrc",
         "D2MonStats2Txt",
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillStrc",
         "D2UnitStrc",
         "SGAMEDATA",

@@ -278,7 +278,7 @@ TEST_CASE("d2game player: managing pets by type warps, prunes far ones or frees 
     REQUIRE(Pets::PetsGetTotalPetCount(pUnit) == 3);
     POINT tAt;
     D2Common::Units::GetCoords(pUnit, &tAt);
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(pUnit);
     Pets::PetsManagePetsByType(pGame, pUnit, (uint16_t)tAt.x, (uint16_t)tAt.y);
     // The warping type follows the player into its room and is flagged teleported.
     CHECK(Pets::GetOwnersPetType(pUnit, nWarped) == nWarp);

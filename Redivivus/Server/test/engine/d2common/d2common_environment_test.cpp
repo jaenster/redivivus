@@ -7,7 +7,7 @@
 // by hand over its tables (ENVIRONMENTDATA1/2/3, gnTimeRates = 0x80, 4, 8). Pure: no tables.
 #include "Source/globals/globals.h"
 #include "Source/D2Common/D2Common.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2RoomExStrc.h"
 #include "Source/D2Common/Drlg/D2DrlgActStrc.h"
 #include "Source/D2Common/Drlg/D2DrlgLevelStrc.h"
@@ -36,11 +36,11 @@ struct EnvAct {
 
 // A room whose level is eLevel, all else zero.
 struct LevelRoom {
-    D2RoomStrc * r;
+    ROOM * r;
     D2RoomExStrc * ex;
     D2DrlgLevelStrc * lvl;
     explicit LevelRoom(int eLevel) {
-        r = (D2RoomStrc *)calloc(1, sizeof(D2RoomStrc));
+        r = (ROOM *)calloc(1, sizeof(ROOM));
         ex = (D2RoomExStrc *)calloc(1, sizeof(D2RoomExStrc));
         lvl = (D2DrlgLevelStrc *)calloc(1, sizeof(D2DrlgLevelStrc));
         lvl->eD2LevelId = eLevel;

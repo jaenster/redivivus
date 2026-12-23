@@ -424,7 +424,7 @@ void __stdcall DrawPartyButtons(D2UiPartyStrc * pUiParty) {
 
       if (pUiParty->pPartyButtons[i].nButtonType == 1) {
         BOOL bShowRedBox = 0;
-        D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+        ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
         if (!pRoom || !D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom)) {
           bShowRedBox = 1;
         }
@@ -763,7 +763,7 @@ static void sRosterDrawPlayerTooltip(D2RosterStrc * pRoster) {
 void __stdcall HandlePartyButtonTooltips() {
     D2UiPartyStrc* pRow = pUiParty;
     D2RosterStrc* pFirstPlayer = GAME::Roster::GetNextRosterPlayer(nullptr);
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(UNIT::Player::GetPlayerUnitUI());
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(UNIT::Player::GetPlayerUnitUI());
     BOOL bInTown = 0;
     D2RosterStrc* pRosterPlayer = GAME::Roster::GetNextRosterPlayer(pFirstPlayer);
     cRed = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0, 0, 0);
@@ -1022,7 +1022,7 @@ void __stdcall InputPartyScreenLeftClick(D2UIMouseMsgStrc * pMsg) {
                 }
 
                 if (pRow->pPartyButtons[i].nButtonType == 1) {
-                  D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+                  ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
                   if (!pRoom || !D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom)) {
                     continue;
                   }
@@ -1118,7 +1118,7 @@ void __stdcall InputPartyScreenMouseUp(D2UIMouseMsgStrc * pMsg) {
                   }
 
                   if (pButtonField->nButtonType == 1) {
-                    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+                    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
                     if (!pRoom || !D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom)) {
                       continue;
                     }

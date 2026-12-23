@@ -475,7 +475,7 @@
         "TestCollision"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "POINT",
         "int32_t"
       ],
@@ -532,7 +532,7 @@
         "CreatingMissile"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillArgStrc",
         "D2UnitStrc",
         "POINT",
@@ -646,7 +646,7 @@
         "CreatingMissile"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
         "D2SkillArgStrc",
         "D2UnitStrc",
@@ -705,7 +705,7 @@
         "ToggleHasPortalFlagRoom"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "D2UnitStrc *",
         "SGAMEDATA",
@@ -749,7 +749,7 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2UnitType",
@@ -1091,7 +1091,7 @@
       ],
       "usedTypes": [
         "D2MissilesTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "int32_t"
@@ -1267,7 +1267,7 @@
         "GetTargetEx"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eCollisionFlags",
@@ -2291,7 +2291,7 @@
         "ToggleHasPortalFlagRoom"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA"
       ],
@@ -2333,7 +2333,7 @@
       ],
       "usedTypes": [
         "D2ObjectsTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "uint32_t"
@@ -2536,7 +2536,7 @@
         "SpawnRandomMonster"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2UnitType",
@@ -2968,7 +2968,7 @@
         "SpawnMonster"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -3980,7 +3980,7 @@
         "ToggleHasPortalFlagRoom"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "int32_t"
@@ -4188,7 +4188,7 @@
       ],
       "usedTypes": [
         "D2MissilesTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "int32_t"
@@ -4371,7 +4371,7 @@
       "usedTypes": [
         "D2DamageStrc",
         "D2MissilesTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "int32_t",
@@ -4427,7 +4427,7 @@
         "D2DynamicPathStrc",
         "D2MissileSrvCollideCtxStrc",
         "D2PathPointStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "MISSMODE_SrvDoFn01_BasicMissile_Slotmc",
         "SGAMEDATA",
@@ -4505,7 +4505,7 @@
         "AddCollision"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eCollisionFlags",
@@ -4547,7 +4547,7 @@
       ],
       "usedTypes": [
         "D2MissilesTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2UnitType",
@@ -4637,7 +4637,7 @@
       "usedTypes": [
         "D2DynamicPathStrc",
         "D2MissilesTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "int32_t",
@@ -5099,7 +5099,7 @@
         "D2ItemGenContextStrc",
         "D2MissilesTxt",
         "D2ObjectOperateFnArg",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "POINT",
         "SGAMEDATA",
@@ -5638,7 +5638,7 @@
       ],
       "usedTypes": [
         "D2MissilesTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillArgStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -5928,7 +5928,7 @@
         "SrvDoFuncBasicMissile"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "int32_t",

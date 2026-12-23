@@ -22,7 +22,7 @@ struct D2QuestArgStrc;
 struct D2QuestDataA4Q1Strc;
 struct D2QuestDataA4Q2Strc;
 struct D2QuestDataStrc;
-struct D2RoomStrc;
+struct ROOM;
 struct D2UnitStrc;
 struct SGAMEDATA;
 
@@ -73,7 +73,7 @@ BOOL __fastcall PlayerCheckCompletionSendState(::SGAMEDATA * pGame, struct D2Uni
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a4q2.cpp
 BOOL __fastcall PlayerEnterGame(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
 // [A4Q3 Terror's End] Spawn Diablo (monster class 0xf3) at the given room/pos; retries with monster-level params -1/5/10. Marks the unit resurrect+init and sets the "Diablo spawned" flag in quest data.
-struct D2UnitStrc * __fastcall SpawnDiablo(::SGAMEDATA * pGame, struct D2RoomStrc * pRoom, int nX, int nY, struct D2QuestDataA4Q2Strc * pQuestData);
+struct D2UnitStrc * __fastcall SpawnDiablo(::SGAMEDATA * pGame, struct ROOM * pRoom, int nX, int nY, struct D2QuestDataA4Q2Strc * pQuestData);
 // Already documented: [A4Q3 Terror's End] Quest timer tick after Diablo's death. Two phases: (a) spawn-Diablo retry loop once seals are active; (b) post-kill teardown — after ~75s sends savefile to client, after ~90s re-runs PlayerEnterGame on the party, after ~95s leaves the server (classic D2 auto-quits ~roll-credits).
 uint8_t __fastcall QuitGameAfterDia(::SGAMEDATA * pGame, struct D2QuestDataStrc * pQuestData);
 // [A4Q3 Terror's End] Party-member callback: if QUEST_TerrorsEnd not Completed for this player and they are physically in Act IV, complete the quest via SetTerrorsEndCompleted. pGame is the SGAMEDATA.

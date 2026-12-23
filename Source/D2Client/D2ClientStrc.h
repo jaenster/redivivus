@@ -16,7 +16,7 @@
 
 // Forward declarations
 struct D2PacketListStrc;
-struct D2RoomStrc;
+struct ROOM;
 struct D2SaveFileHeaderStrc;
 struct D2UnitStrc;
 struct SGAMEDATA;
@@ -122,7 +122,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ClientStrc {
     /* 0x1AD */ uint8_t unk0x1AD; // read/written only by GetUnk0x1AD/SetUnk0x1AD
     /* 0x1AE */ uint8_t nPad1AE[2];
     /* 0x1B0 */ int dwRoomTicker; // Incremented each game loop
-    /* 0x1B4 */ struct D2RoomStrc * pRoom; // Current room of player
+    /* 0x1B4 */ struct ROOM * pRoom; // Current room of player
     /* 0x1B8 */ struct D2PacketListStrc * pDispatchList;
     /* 0x1BC */ struct D2PacketListStrc * pPacketList;
     /* 0x1C0 */ struct D2PacketListStrc * pEmpty; // Free packet list pool

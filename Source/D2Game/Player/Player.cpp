@@ -144,7 +144,7 @@ using ::D2Common::Units::GetGUIDInline;
 static void sFreeAllCorpseUnits(D2UnitStrc * pPlayer, ::SGAMEDATA * pGame) {
     D2CorpseStrc* pRoomCorpse;
     D2UnitStrc* pUnit;
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     for (pRoomCorpse = D2Common::INVENTORY::Inventory::GetCorpse(pPlayer->pInventory); pRoomCorpse; pRoomCorpse = D2Common::INVENTORY::Inventory::GetNextCorpse(pRoomCorpse)) {
       uint32_t dwFindGUID;
       dwFindGUID = D2Common::INVENTORY::Inventory::RoomCorpseGetGUID(pRoomCorpse);
@@ -525,7 +525,7 @@ void __fastcall CancelInteraction(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 001f7c58
-void __fastcall PlaceCorpse(::SGAMEDATA * pGame, D2RoomStrc * pRoom, DWORD dwPlayerId, POINT * pPoint) {
+void __fastcall PlaceCorpse(::SGAMEDATA * pGame, ROOM * pRoom, DWORD dwPlayerId, POINT * pPoint) {
     int32_t nLine;
     if (!pRoom) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x21f);
@@ -595,7 +595,7 @@ uint32_t __fastcall GetPlayerUniqueId(D2UnitStrc * pUnit) {
 void __fastcall DestroyPortalPair(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2UnitStrc* pPortal;
     D2UnitStrc* pPairedPortal;
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x25a);
       exit(-1);
@@ -725,7 +725,7 @@ int32_t __fastcall SetHotkey(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nH
 // IterateAllUnits callback: increments pArgs->nCount when the player's room is in level
 // pArgs->eLevelId and the player is not in mode Death/Dead. Only user: CountLivingPlayersInLevel.
 void __fastcall CountLivingPlayerInLevelCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2LevelPlayerCountArgStrc * pArgs) {
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     eD2LevelId eRoomLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if (!(eRoomLevelId == pArgs->eLevelId && pUnit && UnitGetMode(pUnit) != Death && UnitGetMode(pUnit) != eD2PlayerAnimMode_ns::Dead)) {
       return;

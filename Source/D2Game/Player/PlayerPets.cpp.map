@@ -171,7 +171,7 @@
         "D2PetArgStrc",
         "D2PetListStrc",
         "D2PetStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2UnitType",
@@ -608,7 +608,7 @@
         "ChangeCollisionType"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eAct",
@@ -655,7 +655,7 @@
         "sPetsTeleportToRoom"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "uint16_t",
@@ -1086,7 +1086,7 @@
       ],
       "usedTypes": [
         "D2PetListStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitDataPlayerPetsStrc",
         "D2UnitDataPlayerStrc",
         "D2UnitStrc",

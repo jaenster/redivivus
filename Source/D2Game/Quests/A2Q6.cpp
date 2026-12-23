@@ -270,7 +270,7 @@ BOOL __fastcall CheckDurielLairAndComplete(::SGAMEDATA * pGame, D2UnitStrc * pUn
     D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pGame, pUnit);
     // codegen-chosen: the room and the quest data share one local struct, which fixes their frame slots.
     struct {
-      D2RoomStrc* pRoom;
+      ROOM* pRoom;
       D2QuestDataStrc* pQuestData;
     } frame;
     frame.pRoom = D2Common::Units::UnitGetRoom(pUnit);
@@ -322,7 +322,7 @@ void __fastcall SetDurielCompleteOnPartyMember(::SGAMEDATA * pGame, D2UnitStrc *
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
@@ -616,7 +616,7 @@ void __fastcall SetTombEntryOnPartyMember(::SGAMEDATA * pGame, D2UnitStrc * pUni
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
@@ -637,7 +637,7 @@ BOOL __fastcall CheckTombEntryAndPropagate(::SGAMEDATA * pGame, D2UnitStrc * pUn
     eD2LevelId eLevelId;
     BOOL bQuestState;
     D2BitBufferStrc* pBitBuffer = GetQuestBitBuffer(pGame, pUnit);
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (pRoom) {
       uint16_t nPartyId;
       eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
@@ -713,7 +713,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     pQuestData->sStateFunctions.fpQuestStateHandler[2] = (QUESTCALLBACKFN)0x0;
     pQuestData->sStateFunctions.fpQuestStateHandler[8] = (QUESTCALLBACKFN)0x0;
     pDurielRoom->bTombEntered = 1;
-    D2RoomStrc* pPlayerData = D2Common::Units::UnitGetRoom(pQuestArgs->pTarget);
+    ROOM* pPlayerData = D2Common::Units::UnitGetRoom(pQuestArgs->pTarget);
     pDurielRoom->pDurielKillRoom = pPlayerData;
     NotifyPlayersAboutEvent(pQuestData->pGame, 8);
     UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)CheckTombEntryAndPropagate);
@@ -1046,7 +1046,7 @@ uint8_t __fastcall TimerCreatePortal(::SGAMEDATA * pGame, D2QuestDataStrc * pQue
     D2ObjectsTxt* pOrificeTxt;
     int32_t nOrificeX;
     int32_t nOrificeY;
-    D2RoomStrc* pNearbyRoom;
+    ROOM* pNearbyRoom;
     D2UnitStrc* pUnit;
     D2QuestDataA2Q6Strc* pQuestSpecific = pQuestData->pQuestSpecificData.pA2Q6;
     int nObjectsReady = 0;
@@ -1104,7 +1104,7 @@ uint8_t __fastcall TimerCreatePortal(::SGAMEDATA * pGame, D2QuestDataStrc * pQue
 // 1.14d mac: 00229a13 D2Game::Quests::QUESTS::A2Q6::TakeStairs
 void __fastcall TakeStairs(D2ObjectOperateFnArg * pOperateArg) {
     D2UnitStrc* pObject;
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pOperateArg->sArg.pVictim);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pOperateArg->sArg.pVictim);
     for (pObject = pRoom->pUnitList; pObject; pObject = pObject->pRoomNext) {
       if (UnitGetType(pObject) == UNIT_WARP) {
         UNIT::SUnit::TakeStairs(pOperateArg->sArg.pGame, pOperateArg->pAttacker, pObject);
@@ -1229,7 +1229,7 @@ void __fastcall CompleteHoradricStaffOnPartyMember(::SGAMEDATA * pGame, D2UnitSt
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
@@ -1360,7 +1360,7 @@ void __fastcall OnStaffUsedInOrifice(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
     }
 
     D2Common::Units::ChangeAnimMode(pUnit2, 1);
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit2);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit2);
     if (!pRoom) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x686);
       exit(-1);
@@ -1384,7 +1384,7 @@ void __fastcall OnStaffUsedInOrifice(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
       nPosX = 0;
     }
 
-    D2RoomStrc* pPortalRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, nPosX - 0xd, nPosY + 3);
+    ROOM* pPortalRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, nPosX - 0xd, nPosY + 3);
     D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(pRoom, 0);
     if (!pPortalRoom) {
       return;

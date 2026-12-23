@@ -109,7 +109,7 @@
       ],
       "usedTypes": [
         "D2MonsterAiParameterStruct",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA"
       ],
@@ -816,7 +816,7 @@
       ],
       "usedTypes": [
         "D2AiGeneralStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2UnitType",
@@ -873,7 +873,7 @@
       "usedTypes": [
         "D2AiGeneralStrc",
         "D2AiParamStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2CollisionShapeType",

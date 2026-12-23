@@ -795,7 +795,7 @@ void __fastcall ViewDraw2(D2GameViewStrc * pGameView) {
 
     Draw::DInitWallDraw();
     pPlayerUnit_lcl = UNIT::Player::GetPlayerUnitUI();
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pPlayerUnit_lcl);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pPlayerUnit_lcl);
     eD2LevelId level = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if (level == LEVEL_ArcaneSanctuary) {
       DrawOverlayArcaneStars();

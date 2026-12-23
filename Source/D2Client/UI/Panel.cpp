@@ -296,7 +296,7 @@ void __fastcall DrawSkillIcon(D2UnitStrc * pUnit, D2SkillStrc * pSkill, int32_t 
     DC6* pSkillIconDC6 = SpellSel::ArchiveLoadSpellsClassSkillicon(&pSkillTxt->skill);
     GLOBALPALLETE ePalette = SpellSel::GetSkillPalette(pUnit, pSkill);
     if (!(pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
-      D2RoomStrc* pRoom;
+      ROOM* pRoom;
       pRoom = D2Common::Units::UnitGetRoom(pUnit);
       if (pRoom) {
         bInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
@@ -1207,7 +1207,7 @@ void __stdcall DrawPanelLayout() {
 }
 
 void UpdateCurrentLevel() {
-    D2RoomStrc* pRoom = UNIT::CUnit::GetCurrentRoom();
+    ROOM* pRoom = UNIT::CUnit::GetCurrentRoom();
     if (pRoom) {
       eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
       if (gpPanelBorderImage != eLevelId) {
@@ -1889,7 +1889,7 @@ void __stdcall DrawBordersAndOrbsAndFillers() {
     DrawBottomPanel();
     DrawSkillIcons();
     DrawExperienceBar();
-    D2RoomStrc* pRoom = UNIT::CUnit::GetCurrentRoom();
+    ROOM* pRoom = UNIT::CUnit::GetCurrentRoom();
     if (pRoom) {
       eRoomLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
       if (gpPanelBorderImage != eRoomLevelId) {

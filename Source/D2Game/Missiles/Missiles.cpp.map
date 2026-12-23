@@ -226,7 +226,7 @@
       "usedTypes": [
         "D2DynamicPathStrc",
         "D2MissilesTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillArgStrc",
         "D2StatListExStrc",
         "D2UnitStrc",

@@ -357,7 +357,7 @@ void __fastcall AllocTxtMissiles(D2PoolManagerStrc * pMemory) {
       sCheckAndClampField(1, 0, 8, 0x183, missiles, nMissileIdx);
     }
 
-    DataTbls::SaveTableToBinFile(pMemory, "misscode", (D2ArchiveStrc**)&MonsterTbls::sgtDataTable.pMissCode, &MonsterTbls::sgtDataTable.nMissCodeSize, &MonsterTbls::sgtDataTable.nMissCodeCapacity);
+    DataTbls::SaveTableToBinFile(pMemory, "misscode", (ARCHIVEREC**)&MonsterTbls::sgtDataTable.pMissCode, &MonsterTbls::sgtDataTable.nMissCodeSize, &MonsterTbls::sgtDataTable.nMissCodeCapacity);
 }
 
 // @sourcefile .\DATATBLS\MissileTbls.cpp

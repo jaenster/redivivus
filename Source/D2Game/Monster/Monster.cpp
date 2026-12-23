@@ -297,7 +297,7 @@ int32_t __fastcall PlayerMultiplyer2(int32_t nPlayerCount) {
 }
 
 // Initialises a D2MonsterLevelDataStrc with player-count and difficulty multipliers for a monster. Queries the current player count (CountPlayers), computes PlayerMultiplyer/2/3, and reads MonsterSkillBonus from the DifficultyLevels txt. Skips scaling for boss/special-aligned monsters (Align != 0) and sets nPlayerMultiplyer3=1 for them instead.
-void __fastcall InitLevelDifficultyScaling(::SGAMEDATA * pGame, D2MonsterLevelDataStrc * pMonsterLevelData, D2RoomStrc * pRoom, D2UnitStrc * pUnit) {
+void __fastcall InitLevelDifficultyScaling(::SGAMEDATA * pGame, D2MonsterLevelDataStrc * pMonsterLevelData, ROOM * pRoom, D2UnitStrc * pUnit) {
     uint32_t nMultiplier;
     if (!pMonsterLevelData) {
       return;
@@ -444,7 +444,7 @@ void __fastcall CreateAndEquipItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Mo
 // Force-kills all living, non-boss, neutral-alignment monsters of class nAltMonClassId or nAltMonClassId2 in the specified level (or all rooms of the act if eLevel==LEVEL_None). For each match, sets the Death skill and executes the lifecycle transition via ExecuteLifecycleTransition.
 void __fastcall KillAllInLevel(::SGAMEDATA * pGame, int32_t nAltMonClassId, int32_t nAltMonClassId2, eD2LevelId eLevel) {
     bool bIsDead;
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     int32_t nMonAlignment;
     D2ModeChangeStrc killData;
     BOOL bUnitDead;
@@ -506,7 +506,7 @@ static inline eD2UnitType MONSTER_GetUnitType(D2UnitStrc * pUnit) {
     return (eD2UnitType)6;
 }
 
-static void __stdcall sInitStats(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2MonsterRegionFieldStrc * pMonRegionField, D2UnitStrc * pUnit) {
+static void __stdcall sInitStats(::SGAMEDATA * pGame, ROOM * pRoom, D2MonsterRegionFieldStrc * pMonRegionField, D2UnitStrc * pUnit) {
     if (!pUnit) {
       return;
     }
@@ -663,7 +663,7 @@ static void __stdcall sInitStats(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2Mons
 
 // Completes monster unit initialization after allocation. Sets ISVALIDTARGET|TARGETABLE flags and GUID; clears the timer list; allocates and links AiGeneral, AiParam (MonsterNameStrc), and MonsterAI structs into D2UnitDataMonsterStrc; caches the MonStatsTxt pointer; calls InitializeSpawnCount and sInitStats to populate combat stats; attaches the correct AI function; records the room's level ID; and either initializes the animation frame (live monster) or calls FreeCombatAndChangeAnimMode for Death/Kick modes. Also attaches quest hooks via AttachToUnit.
 // 1.14d mac: 001d6f53
-void __fastcall FillDataMonster(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2UnitStrc * pUnit, int32_t dwUnitGUID) {
+void __fastcall FillDataMonster(::SGAMEDATA * pGame, ROOM * pRoom, D2UnitStrc * pUnit, int32_t dwUnitGUID) {
     D2MonStatsTxt* pMonStatsTxt;
     D2AiGeneralStrc* pAiGeneralInit;
     eD2MonsterAnimMode eAnimMode;
@@ -734,7 +734,7 @@ BOOL __fastcall TransformMonsterClass(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
         return 0;
       }
 
-      D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+      ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
       int32_t dwUnitGUID = UnitGetId(pUnit);
       FreeAllResources(pGame, pUnit);
       pUnit->nClassId = nMonStatId;

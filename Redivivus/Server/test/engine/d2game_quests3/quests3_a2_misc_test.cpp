@@ -148,7 +148,7 @@ TEST_CASE("quests: A2Q7 Tyrael's spawn spot is found in Lut Gholein only while t
     REQUIRE(d2game_quests_a2::Act2Spot(pGame, LEVEL_LutGholein, tSpot));
 
     POINT tPoint = {0, 0};
-    D2RoomStrc * pRoom = nullptr;
+    ROOM * pRoom = nullptr;
     pTombsBlock->bPortalSpawnInProgress = 0;
     CHECK(A2Q7::GetTyraelSpawnCoords(pGame, &tPoint, &pRoom) == 0);
     CHECK(pRoom == nullptr);
@@ -157,7 +157,7 @@ TEST_CASE("quests: A2Q7 Tyrael's spawn spot is found in Lut Gholein only while t
     // spot searched from the caller's point, and the point overwritten with the preset's coords.
     int32_t nSpawnX = 0;
     int32_t nSpawnY = 0;
-    D2RoomStrc * pPreset = D2Common::DUNGEON::Dungeon::SpawnUnit(pGame->pAct[1], LEVEL_LutGholein, 0xc, (int *)&nSpawnX, (int *)&nSpawnY, 3);
+    ROOM * pPreset = D2Common::DUNGEON::Dungeon::SpawnUnit(pGame->pAct[1], LEVEL_LutGholein, 0xc, (int *)&nSpawnX, (int *)&nSpawnY, 3);
     REQUIRE(pPreset != nullptr);
     tPoint.x = nSpawnX;
     tPoint.y = nSpawnY;

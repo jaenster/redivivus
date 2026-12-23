@@ -201,16 +201,16 @@ bool WriteFile(const std::string & sPath, const std::vector<uint8_t> & v) {
     return bOk;
 }
 
-D2MPQFileStrc * Open(D2ArchiveStrc * pArchive, const char * szName) {
+FILEREC * Open(ARCHIVEREC * pArchive, const char * szName) {
     void * h = nullptr;
     if (!F::SFileOpenFileEx(pArchive, (char *)szName, 0, &h)) {
         return nullptr;
     }
-    return (D2MPQFileStrc *)h;
+    return (FILEREC *)h;
 }
 
 // Reads nWant bytes from the start; returns what SFileReadFile reported.
-std::vector<uint8_t> Read(D2MPQFileStrc * h, uint32_t nWant, int * pnResult) {
+std::vector<uint8_t> Read(FILEREC * h, uint32_t nWant, int * pnResult) {
     std::vector<uint8_t> v(nWant + 16, 0xEE);
     uint32_t nRead = 0xDEAD;
     *pnResult = F::SFileReadFile(h, v.data(), nWant, &nRead, nullptr);
@@ -262,7 +262,7 @@ const char kOuterPath[] = "storm3_synth.mpq";
 
 struct OuterArchive {
     Outer o;
-    D2ArchiveStrc * p = nullptr;
+    ARCHIVEREC * p = nullptr;
     bool bWritten = false;
     OuterArchive() {
         bWritten = WriteFile(kOuterPath, o.vImage);
@@ -294,7 +294,7 @@ TEST_CASE("storm: SFile reads stored and encrypted files with a short last secto
     REQUIRE(a.p != nullptr);
     int nResult = 0;
     {
-        D2MPQFileStrc * h = Open(a.p, "plain.txt");
+        FILEREC * h = Open(a.p, "plain.txt");
         REQUIRE(h != nullptr);
         CHECK(F::SFileGetFileSize(h, nullptr) == 700u);
         CHECK(Read(h, 700, &nResult) == a.o.vPlain);
@@ -303,7 +303,7 @@ TEST_CASE("storm: SFile reads stored and encrypted files with a short last secto
     }
     {
         // 1030 bytes: two whole sectors and a last one of six, of which four are encrypted.
-        D2MPQFileStrc * h = Open(a.p, "dir\\enc.bin");
+        FILEREC * h = Open(a.p, "dir\\enc.bin");
         REQUIRE(h != nullptr);
         CHECK(Read(h, 1030, &nResult) == a.o.vEnc);
         CHECK(nResult == 1);
@@ -324,7 +324,7 @@ TEST_CASE("storm: SFile reads stored and encrypted files with a short last secto
         F::SFileCloseFile(h);
     }
     {
-        D2MPQFileStrc * h = Open(a.p, "fix.bin");
+        FILEREC * h = Open(a.p, "fix.bin");
         REQUIRE(h != nullptr);
         CHECK(Read(h, 601, &nResult) == a.o.vFix);
         CHECK(nResult == 1);
@@ -340,7 +340,7 @@ TEST_CASE("storm: SFile stops at the end of the archive and at a sector table th
     {
         // The middle run asks for 2560 bytes and the file holds 100 of them: the read returns
         // those, reports 100, fails with ERROR_HANDLE_EOF (0x26).
-        D2MPQFileStrc * h = Open(a.p, "trunc.bin");
+        FILEREC * h = Open(a.p, "trunc.bin");
         REQUIRE(h != nullptr);
         CHECK(F::SFileGetFileSize(h, nullptr) == 3000u);
         std::vector<uint8_t> v = Read(h, 3000, &nResult);
@@ -352,7 +352,7 @@ TEST_CASE("storm: SFile stops at the end of the archive and at a sector table th
     }
     {
         // InternalReadAligned refuses the table (12 > 8) and reads nothing.
-        D2MPQFileStrc * h = Open(a.p, "badsect.bin");
+        FILEREC * h = Open(a.p, "badsect.bin");
         REQUIRE(h != nullptr);
         CHECK(F::SFileGetFileSize(h, nullptr) == 1000u);
         std::vector<uint8_t> v = Read(h, 1000, &nResult);
@@ -366,13 +366,13 @@ TEST_CASE("storm: SFileOpenFileAsArchive opens an MPQ stored inside another") {
     OuterArchive a;
     REQUIRE(a.bWritten);
     REQUIRE(a.p != nullptr);
-    D2ArchiveStrc * pInner = nullptr;
+    ARCHIVEREC * pInner = nullptr;
     // The stored inner.mpq: its header is found 0x200 bytes in, and its block positions are moved
     // by the inner archive's offset in the outer file.
     REQUIRE(F::SFileOpenFileAsArchive(a.p, (char *)"inner.mpq", 1, 0, &pInner) == 1);
     REQUIRE(pInner != nullptr);
     {
-        D2MPQFileStrc * h = Open(pInner, "a.txt");
+        FILEREC * h = Open(pInner, "a.txt");
         REQUIRE(h != nullptr);
         int nResult = 0;
         CHECK(Read(h, 100, &nResult) == a.o.vInnerFile);
@@ -383,7 +383,7 @@ TEST_CASE("storm: SFileOpenFileAsArchive opens an MPQ stored inside another") {
     CHECK(Open(pInner, "plain.txt") == nullptr);
     F::SFileCloseArchive(pInner);
     // A compressed or encrypted entry is no archive: ERROR_INVALID_ACCESS-like 0x3ee.
-    D2ArchiveStrc * pBad = nullptr;
+    ARCHIVEREC * pBad = nullptr;
     CHECK(F::SFileOpenFileAsArchive(a.p, (char *)"dir\\enc.bin", 1, 0, &pBad) == 0);
     CHECK(Storm::WindowHandle::SErrGetLastError() == 0x3eeu);
     // A name the archive lacks fails in SFileOpenFileEx.
@@ -395,10 +395,10 @@ TEST_CASE("storm: SFileOpenArchive scans for the header in 0x200 steps and fails
     Outer o;
     const char szShifted[] = "storm3_shifted.mpq";
     REQUIRE(WriteFile(szShifted, o.vInner));
-    D2ArchiveStrc * p = nullptr;
+    ARCHIVEREC * p = nullptr;
     CHECK(F::SFileOpenArchive((char *)szShifted, 1, 0, &p) == 1);
     if (p) {
-        D2MPQFileStrc * h = Open(p, "a.txt");
+        FILEREC * h = Open(p, "a.txt");
         REQUIRE(h != nullptr);
         int nResult = 0;
         CHECK(Read(h, 100, &nResult) == o.vInnerFile);

@@ -17,7 +17,7 @@ using namespace d2game_units;
 
 namespace units_inactive_item {
 
-std::vector<D2UnitStrc *> ItemsInRoom(D2RoomStrc * pRoom, int nClass) {
+std::vector<D2UnitStrc *> ItemsInRoom(ROOM * pRoom, int nClass) {
     std::vector<D2UnitStrc *> t;
     for (D2UnitStrc * p = pRoom->pUnitList; p; p = p->pRoomNext) {
         if ((int)p->eUnitType == UNIT_ITEM && p->nClassId == nClass) {
@@ -49,7 +49,7 @@ TEST_CASE("units: a ground item saved with its room comes back with its class, q
     REQUIRE(pItem != nullptr);
     const uint16_t wVersion = pItem->pUnitData.pUnitDataItem->wItemVersion;
     D2Game::ITEMS::Items::Drop::DropItem(pWorld->pGame, nullptr, pItem, pWorld->pRoom, pWorld->nX + 2, pWorld->nY + 2);
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(pItem);
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(pItem);
     REQUIRE(pRoom != nullptr);
     const uint32_t nSeed = (uint32_t)pItem->nInitSeed;
     const int32_t nLevel = pItem->pUnitData.pUnitDataItem->nItemLevel;

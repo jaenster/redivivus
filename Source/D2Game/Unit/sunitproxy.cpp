@@ -762,7 +762,7 @@ void __fastcall QueueTradeAction(D2UnitStrc * pNpcUnit, ::SGAMEDATA * pGame, D2U
 // Callers IterateNpcIntroUnits and SERVER_InitClassicTowns pass an {eLevelId, nCount} pair from their stack.
 // 1.14d mac: 0028c521
 void __fastcall CountPlayerInLevel(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2LevelPlayerCountArgStrc * pArgs) {
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
@@ -1345,7 +1345,7 @@ void __fastcall OnClientRemoved(::SGAMEDATA * pGame, D2UnitStrc * pPlayer) {
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pPlayer);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pPlayer);
     if (!pRoom) {
       return;
     }

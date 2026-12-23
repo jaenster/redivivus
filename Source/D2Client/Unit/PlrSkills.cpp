@@ -183,7 +183,7 @@ void __fastcall RemFuncProgressiveCharge(D2UnitStrc * pUnit, eD2States eState) {
 
 // 1.14d mac: 0012603f
 void __fastcall SetFuncCloakOfShadows(D2UnitStrc * pUnit, eD2States eState) {
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
@@ -642,7 +642,7 @@ void __fastcall RemFuncUninterruptable(D2UnitStrc * pUnit, eD2States eState) {
 
     D2Common::Skills::SetParam2(pSkill, 0);
     D2Common::Skills::SetParam3(pSkill, 0);
-    D2RoomStrc* pNestRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nX, nY);
+    ROOM* pNestRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nX, nY);
     if (!pNestRoom) {
       return;
     }

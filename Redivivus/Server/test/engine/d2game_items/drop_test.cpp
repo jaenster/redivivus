@@ -5,7 +5,7 @@
 // Expected values come from the decompiled branches (cited by name) and items.txt rows.
 #include "Redivivus/Server/test/engine/d2game_items/items_fixture.h"
 
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/DataTbls/LvlTbls.h"
 
 #include <set>
@@ -19,15 +19,15 @@ namespace {
 std::vector<D2UnitStrc *> GroundGold() {
     std::vector<D2UnitStrc *> tOut;
     const int32_t nGold = ClassIdOf("gld");
-    D2RoomStrc ** ppRooms = nullptr;
+    ROOM ** ppRooms = nullptr;
     int nRooms = 0;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(Town().pRoom, &ppRooms, &nRooms);
-    std::set<D2RoomStrc *> tRooms;
+    std::set<ROOM *> tRooms;
     tRooms.insert(Town().pRoom);
     for (int i = 0; i < nRooms; i++) {
         tRooms.insert(ppRooms[i]);
     }
-    for (D2RoomStrc * pRoom : tRooms) {
+    for (ROOM * pRoom : tRooms) {
         for (D2UnitStrc * pUnit = pRoom ? pRoom->pUnitList : nullptr; pUnit; pUnit = pUnit->pRoomNext) {
             if (UnitGetType(pUnit) == UNIT_ITEM && pUnit->nClassId == nGold) {
                 tOut.push_back(pUnit);

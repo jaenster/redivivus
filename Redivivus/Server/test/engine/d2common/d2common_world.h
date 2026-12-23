@@ -12,7 +12,7 @@
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Common/D2Common.h"
 #include "Source/D2Common/D2UnitStrc.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2MonStatsTxt.h"
 #include "Source/D2Common/D2MissilesTxt.h"
 #include "Source/D2Common/Drlg/D2DrlgActStrc.h"
@@ -36,7 +36,7 @@ namespace {
 
 struct D2cWorld {
     ::SGAMEDATA * pGame;
-    D2RoomStrc * pRoom;
+    ROOM * pRoom;
     int nX;
     int nY;
 };
@@ -60,7 +60,7 @@ inline D2cWorld * D2cGetWorld() {
     for (int i = 0; i < 2; i++) {
         int nX = 0;
         int nY = 0;
-        D2RoomStrc * pRoom = D2Common::DUNGEON::Dungeon::SpawnUnit(pGame->pAct[0], aLevels[i], 0, &nX, &nY, 1);
+        ROOM * pRoom = D2Common::DUNGEON::Dungeon::SpawnUnit(pGame->pAct[0], aLevels[i], 0, &nX, &nY, 1);
         if (pRoom) {
             tWorld.pGame = pGame;
             tWorld.pRoom = pRoom;
@@ -73,24 +73,24 @@ inline D2cWorld * D2cGetWorld() {
 }
 
 // The act's rooms, in list order.
-inline std::vector<D2RoomStrc *> D2cActRooms() {
-    std::vector<D2RoomStrc *> t;
-    for (D2RoomStrc * p = D2cGetWorld()->pRoom->pDrlgAct->pRoom; p; p = p->pDrlgRoomNext) {
+inline std::vector<ROOM *> D2cActRooms() {
+    std::vector<ROOM *> t;
+    for (ROOM * p = D2cGetWorld()->pRoom->pDrlgAct->pRoom; p; p = p->pDrlgRoomNext) {
         t.push_back(p);
     }
     return t;
 }
 
-inline bool D2cInside(D2RoomStrc * pRoom, int nX, int nY) {
+inline bool D2cInside(ROOM * pRoom, int nX, int nY) {
     return nX >= pRoom->sCoords.dwXStart && nX < pRoom->sCoords.dwXStart + pRoom->sCoords.dwXSize && nY >= pRoom->sCoords.dwYStart
         && nY < pRoom->sCoords.dwYStart + pRoom->sCoords.dwYSize;
 }
 
 // The loaded room near the world's room that holds subtile (nX, nY), or null.
-inline D2RoomStrc * D2cRoomAt(int nX, int nY) {
-    D2RoomStrc * pNear = D2cGetWorld()->pRoom;
+inline ROOM * D2cRoomAt(int nX, int nY) {
+    ROOM * pNear = D2cGetWorld()->pRoom;
     for (uint32_t i = 0; i < pNear->nRoomListCount; ++i) {
-        D2RoomStrc * p = pNear->ppRoomList[i];
+        ROOM * p = pNear->ppRoomList[i];
         if (p && p->pCollisionGrid && D2cInside(p, nX, nY)) {
             return p;
         }
@@ -104,7 +104,7 @@ inline D2RoomStrc * D2cRoomAt(int nX, int nY) {
 constexpr int kD2cIgnoredBits = COLBIT_VISIBLE | COLBIT_PRESET | COLBIT_BLANK;
 
 inline bool D2cCellFree(int nX, int nY) {
-    D2RoomStrc * p = D2cRoomAt(nX, nY);
+    ROOM * p = D2cRoomAt(nX, nY);
     if (!p) {
         return false;
     }
@@ -129,9 +129,9 @@ inline bool D2cAreaFree(int nX, int nY, int nW, int nH, int nMargin) {
 // pRects[i] = {dx, dy, w, h} rectangle offset from it, with a margin of 2, is free: ground where
 // units put on those rectangles stand where they are put. False if there is none.
 inline bool D2cClearRects(const int (*pRects)[4], int nRects, int * pX, int * pY) {
-    D2RoomStrc * pNear = D2cGetWorld()->pRoom;
+    ROOM * pNear = D2cGetWorld()->pRoom;
     for (uint32_t r = 0; r < pNear->nRoomListCount; ++r) {
-        D2RoomStrc * pRoom = pNear->ppRoomList[r];
+        ROOM * pRoom = pNear->ppRoomList[r];
         if (!pRoom || !pRoom->pCollisionGrid) {
             continue;
         }
@@ -191,7 +191,7 @@ inline D2cBase & D2cSpawnBase() {
 // items last), removes the rooms the case loaded and restores the game seed and every act room's seed.
 struct D2cScope {
     std::set<std::pair<int, uint32_t>> tBefore;
-    std::vector<D2RoomStrc *> tRooms;
+    std::vector<ROOM *> tRooms;
     D2SeedStrc tSeed;
     // Every act room's sSeed: a spawn advances its room's seed. Destroyed after the body below.
     EngineTest::RoomSeedScope tRoomSeeds;
@@ -226,8 +226,8 @@ struct D2cScope {
         }
         // The rooms loaded during the case, removed as the server removes an idle room.
         D2DrlgActStrc * pAct = D2cGetWorld()->pRoom->pDrlgAct;
-        const std::set<D2RoomStrc *> tOld(tRooms.begin(), tRooms.end());
-        const std::vector<D2RoomStrc *> tNow = D2cActRooms();
+        const std::set<ROOM *> tOld(tRooms.begin(), tRooms.end());
+        const std::vector<ROOM *> tNow = D2cActRooms();
         for (size_t i = tNow.size(); i-- > 0;) {
             if (!tOld.count(tNow[i]) && !tNow[i]->pUnitList) {
                 D2Common::DUNGEON::Dungeon::DrlgRoomRemoveRoomFromAct(pAct, tNow[i]);
@@ -241,7 +241,7 @@ struct D2cScope {
 
 // A monster of monstats.txt row nClass at (nX, nY), in the loaded room that holds it, neutral.
 inline D2UnitStrc * D2cSpawnMonsterAt(int nClass, int nX, int nY) {
-    D2RoomStrc * pRoom = D2cRoomAt(nX, nY);
+    ROOM * pRoom = D2cRoomAt(nX, nY);
     if (!pRoom) {
         return nullptr;
     }

@@ -524,7 +524,7 @@
         "AttachToHost"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2Skills",
@@ -1117,7 +1117,7 @@
         "SetOverlay"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillStrc",
         "D2SkillsTxt",
         "D2UnitStrc",
@@ -1522,7 +1522,7 @@
         "StoreOwner"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -1666,7 +1666,7 @@
         "FreeUnitFindData"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitFindArgStrc",
         "D2UnitFindDataStrc",
         "D2UnitStrc",

@@ -272,7 +272,7 @@
         "SpawnMonsterAtUnit"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2LevelId",
@@ -383,7 +383,7 @@
         "AddMinionToList"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
         "D2UnitStrc",
         "D2UnknownCreateMonsterStrc",
@@ -447,7 +447,7 @@
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
         "D2DrlgTileDataStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
         "POINT",
         "eCollisionFlags",
@@ -545,7 +545,7 @@
         "D2MonStats2Txt",
         "D2MonStatsTxt",
         "D2RoomCoordListStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
         "D2UnitStrc",
         "D2UnknownCreateMonsterStrc",
@@ -579,7 +579,7 @@
         "CreateMonster"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "D2UnknownCreateMonsterStrc",
         "SGAMEDATA",
@@ -699,7 +699,7 @@
       ],
       "usedTypes": [
         "D2RoomCoordListStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "D2UnknownCreateMonsterStrc",
         "SGAMEDATA",
@@ -763,7 +763,7 @@
         "SpawnMonsterAtRoomPosSimple"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "D2UnknownCreateMonsterStrc",
         "SGAMEDATA",
@@ -818,7 +818,7 @@
         "SpawnMonsterAtRoomPosGuid"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "D2UnknownCreateMonsterStrc",
         "SGAMEDATA",
@@ -882,7 +882,7 @@
         "AssignMinionOwner"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "D2UnknownCreateMonsterStrc",
         "SGAMEDATA",
@@ -948,7 +948,7 @@
         "AddMinionToList"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "D2UnknownCreateMonsterStrc",
         "SGAMEDATA",
@@ -1017,7 +1017,7 @@
         "AssignMinionOwner"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "D2UnknownCreateMonsterStrc",
         "SGAMEDATA",
@@ -1084,7 +1084,7 @@
         "SpawnMonsterAtUnitOffset"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2UnitType",
@@ -1146,7 +1146,7 @@
       "usedTypes": [
         "D2LevelsTxt",
         "D2MonStatsTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
         "D2UnitStrc",
         "D2UnknownCreateMonsterStrc",

@@ -127,45 +127,45 @@ int CompDecompress(void *dst, uint32_t *dstsize, const void *src, uint32_t srcsi
 }
 
 int FileOpenArchive(const char *name, uint32_t priority, uint32_t flags, void **archive) {
-    return SFile::SFileOpenArchive(const_cast<char *>(name), priority, flags, (D2ArchiveStrc **)archive);
+    return SFile::SFileOpenArchive(const_cast<char *>(name), priority, flags, (ARCHIVEREC **)archive);
 }
 
 int FileCloseArchive(void *archive) {
-    return SFile::SFileCloseArchive((D2ArchiveStrc *)archive);
+    return SFile::SFileCloseArchive((ARCHIVEREC *)archive);
 }
 
 int FileOpenFile(const char *name, void **file) {
-    return SFile::SFileOpenFile(const_cast<char *>(name), (D2MPQFileStrc **)file);
+    return SFile::SFileOpenFile(const_cast<char *>(name), (FILEREC **)file);
 }
 
 int FileOpenFileEx(void *archive, const char *name, uint32_t scope, void **file) {
-    return SFile::SFileOpenFileEx((D2ArchiveStrc *)archive, const_cast<char *>(name), scope, file);
+    return SFile::SFileOpenFileEx((ARCHIVEREC *)archive, const_cast<char *>(name), scope, file);
 }
 
 int FileOpenFileAsArchive(void *archive, const char *name, uint32_t priority, uint32_t flags, void **result) {
-    return SFile::SFileOpenFileAsArchive((D2ArchiveStrc *)archive, const_cast<char *>(name), priority, flags,
-                                         (D2ArchiveStrc **)result);
+    return SFile::SFileOpenFileAsArchive((ARCHIVEREC *)archive, const_cast<char *>(name), priority, flags,
+                                         (ARCHIVEREC **)result);
 }
 
 int FileCloseFile(void *file) {
-    return SFile::SFileCloseFile((D2MPQFileStrc *)file);
+    return SFile::SFileCloseFile((FILEREC *)file);
 }
 
 int FileReadFile(void *file, void *buffer, uint32_t bytes, uint32_t *read, void *overlapped) {
-    return SFile::SFileReadFile((D2MPQFileStrc *)file, buffer, bytes, read, (LPOVERLAPPED)overlapped);
+    return SFile::SFileReadFile((FILEREC *)file, buffer, bytes, read, (LPOVERLAPPED)overlapped);
 }
 
 uint32_t FileGetFileSize(void *file, uint32_t *high) {
-    return SFile::SFileGetFileSize((D2MPQFileStrc *)file, (LPDWORD)high);
+    return SFile::SFileGetFileSize((FILEREC *)file, (LPDWORD)high);
 }
 
 uint32_t FileSetFilePointer(void *file, int32_t distance, int32_t *high, uint32_t method) {
-    return SFile::SFileSetFilePointer((D2MPQFileStrc *)file, distance, (int *)high, method);
+    return SFile::SFileSetFilePointer((FILEREC *)file, distance, (int *)high, method);
 }
 
 uint32_t FileLoadFileEx(void *archive, const char *name, void **buffer, uint32_t *bytes, uint32_t extra,
                         uint32_t scope, void *overlapped) {
-    return SFile::SFileLoadFileEx((D2ArchiveStrc *)archive, const_cast<char *>(name), buffer, (DWORD *)bytes, extra,
+    return SFile::SFileLoadFileEx((ARCHIVEREC *)archive, const_cast<char *>(name), buffer, (DWORD *)bytes, extra,
                                   scope, (LPOVERLAPPED)overlapped);
 }
 
@@ -182,7 +182,7 @@ void FileSetLocale(uint16_t lcid) {
 }
 
 int FileAuthenticateArchive(void *archive, uint32_t *result) {
-    return SFile::SFileAuthenticateArchive((D2ArchiveStrc *)archive, result);
+    return SFile::SFileAuthenticateArchive((ARCHIVEREC *)archive, result);
 }
 
 // 1.14d's GetFileTimestamp is the 2024 SFileGetFileTime: the disk file's last-write time, or the
@@ -190,8 +190,8 @@ int FileAuthenticateArchive(void *archive, uint32_t *result) {
 int FileGetFileTime(void *file, uint64_t *filetime) {
     FILETIME ft;
     if (!filetime)
-        return SFile::GetFileTimestamp((D2MPQFileStrc *)file, nullptr);
-    int result = SFile::GetFileTimestamp((D2MPQFileStrc *)file, &ft);
+        return SFile::GetFileTimestamp((FILEREC *)file, nullptr);
+    int result = SFile::GetFileTimestamp((FILEREC *)file, &ft);
     if (result)
         *filetime = ((uint64_t)ft.dwHighDateTime << 32) | ft.dwLowDateTime;
     return result;
@@ -200,7 +200,7 @@ int FileGetFileTime(void *file, uint64_t *filetime) {
 // 1.14d has no SFileGetFileCrc. 2024: 0 for no handle or a disk file, else the block entry's
 // (attributes) CRC32, which is 0 when the archive has no (attributes).
 uint32_t FileGetFileCrc(void *file) {
-    D2MPQFileStrc *pFile = (D2MPQFileStrc *)file;
+    FILEREC *pFile = (FILEREC *)file;
     if (!pFile || pFile->hFile != INVALID_HANDLE_VALUE || !pFile->pBlockEntry)
         return 0;
     return pFile->pBlockEntry->dwCRC32;
@@ -211,7 +211,7 @@ uint32_t FileGetFileCrc(void *file) {
 // by the archive's path, positioned at the entry's data. 1.14d keeps the loose file's path in
 // szFilePath and the entry's position as the archive offset plus the block's dwFilePos.
 int FileNativeLocation(void *file, char *path, size_t pathsize, uint64_t *offset) {
-    D2MPQFileStrc *pFile = (D2MPQFileStrc *)file;
+    FILEREC *pFile = (FILEREC *)file;
     if (!pFile || !pathsize)
         return 0;
     if (pFile->hFile != INVALID_HANDLE_VALUE) {
@@ -295,11 +295,11 @@ int FileDestroy() {
 }
 
 int FileGetArchiveInfo(void *archive, int *priority, uint32_t *flags) {
-    return SFile::SFileGetArchiveInfo((D2ArchiveStrc *)archive, priority, flags);
+    return SFile::SFileGetArchiveInfo((ARCHIVEREC *)archive, priority, flags);
 }
 
 int FileGetArchiveName(void *archive, char *buffer, uint32_t size) {
-    return SFile::SFileGetArchiveName((D2ArchiveStrc *)archive, buffer, (int32_t)size);
+    return SFile::SFileGetArchiveName((ARCHIVEREC *)archive, buffer, (int32_t)size);
 }
 
 int FileSetIoErrorMode(uint32_t mode, FileErrorCallback callback) {

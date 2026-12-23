@@ -339,11 +339,11 @@ void __fastcall PlayerLeavesGameCallback(D2QuestDataStrc * pQuestData, D2QuestAr
 // CheckNearNihlathak (Betrayal of Harrogath). Per-player proximity check: if the player's room (or an adjacent room) is the stored Nihlathak room AND Prison of Ice is done AND Betrayal not yet complete/reward, sets the player's RewardAwaits + JustCompleted bits — i.e. completes the quest when a player is near the dying/dead Nihlathak. Skipped if CannotComplete or already Completed.
 // 1.14d mac: 00244a95
 BOOL __fastcall CheckNearNihlathak(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2RoomStrc** ppAdjacentRooms;
+    ROOM** ppAdjacentRooms;
     uint32_t nAdjacentRoomCount;
     D2UnitDataPlayerStrc* pA5Q4Data = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pA5Q4Data->pQuestRecord[pGame->nDifficulty];
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }
@@ -361,13 +361,13 @@ BOOL __fastcall CheckNearNihlathak(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void
     D2QuestDataStrc* pPlayerData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_BetrayalOfHaggorath);
     D2QuestDataA5Q4Strc* pBetrayalQuest = pPlayerData->pQuestSpecificData.pA5Q4;
     char bIsNearNihlathak = '\0';
-    if (pRoom == (D2RoomStrc*)pBetrayalQuest->pRoomTarget) {
+    if (pRoom == (ROOM*)pBetrayalQuest->pRoomTarget) {
       bIsNearNihlathak = '\x01';
     } else {
       uint32_t nAdjacentIdx;
       D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nAdjacentRoomCount);
       for (nAdjacentIdx = 0; nAdjacentIdx < nAdjacentRoomCount; nAdjacentIdx++) {
-        if (ppAdjacentRooms[nAdjacentIdx] == (D2RoomStrc*)pBetrayalQuest->pRoomTarget) {
+        if (ppAdjacentRooms[nAdjacentIdx] == (ROOM*)pBetrayalQuest->pRoomTarget) {
           bIsNearNihlathak = '\x01';
           break;
         }
@@ -427,7 +427,7 @@ void __fastcall SetCompleteForPartyMember(::SGAMEDATA * pGame, D2UnitStrc * pUni
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
@@ -536,7 +536,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pQuestArgs->pTarget);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pQuestArgs->pTarget);
     if (!pRoom) {
       return;
     }
@@ -759,7 +759,7 @@ void __fastcall NpcSpawnPortalInAct5(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     eAct eActNo = D2Common::Drlg::GetActNoFromLevelNumber(eLevelId);
     if (eActNo != ACT_V) {

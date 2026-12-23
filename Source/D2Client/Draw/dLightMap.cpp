@@ -12,7 +12,7 @@
 #include "Source/D2Common/Collision.h"
 #include "Source/D2Common/D2InventoryStrc.h"
 #include "Source/D2Common/D2RoomExStrc.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2StatListExStrc.h"
 #include "Source/D2Common/D2UnitStrc.h"
 #include "Source/D2Common/DataTbls/AnimTbls.h"
@@ -438,7 +438,7 @@ static void __stdcall sFillGridRect(int nXStart, int nYStart, int nXEnd, uint32_
 }
 
 // 1.14d mac: 00060c4e
-void __fastcall RoomGetAmbientLightColor(D2RoomStrc * pRoom, uint32_t * pIntensity, char * pRed, char * pGreen, char * pBlue, uint32_t bUseLevel) {
+void __fastcall RoomGetAmbientLightColor(ROOM * pRoom, uint32_t * pIntensity, char * pRed, char * pGreen, char * pBlue, uint32_t bUseLevel) {
     uint32_t nIntensity;
     uint8_t nLevelIntensity;
     char nRed = '\0';
@@ -468,13 +468,13 @@ void __fastcall RoomGetAmbientLightColor(D2RoomStrc * pRoom, uint32_t * pIntensi
 // 1.14d mac: 00060d43
 void __stdcall InitFromPlayerAndRooms(uint32_t bForceBlack) {
     D2UnitStrc* pPlayerUnit = UNIT::Player::GetPlayerUnitUI();
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     if (!pPlayerUnit || !(pRoom = D2Common::Units::UnitGetRoom(pPlayerUnit)) || bForceBlack) {
       sFillGridRect(0, 0, 0x2f, 0, 0x2f);
       return;
     }
 
-    D2RoomStrc** ppRoomList;
+    ROOM** ppRoomList;
     int nNumRooms;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppRoomList, &nNumRooms);
     char nRed = 0;
@@ -853,7 +853,7 @@ static void sApplyCollisionOccludedLight(D2LightMapStrc * pLightMap) {
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x414);
       exit(-1);
@@ -1045,7 +1045,7 @@ void __stdcall BuildCollisionFlags() {
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
@@ -1178,7 +1178,7 @@ void __stdcall FreeAll() {
 
 // Client-side light-map activation callback. Iterates the gpLightMap linked list looking for dynamic (nLightType==2) entries. For each, resolves the owning unit (client- or server-side lookup via bUnknown flag) and checks whether the light radius edge (±nRadiusX>>3 cells in X and Y) touches pRoom via DungeonFindRoomGame. If the light bleeds into pRoom, marks bPixelMapReady=0 so the renderer will rebuild the pixel map for that room on the next frame.
 // 1.14d mac: 00061073
-void __fastcall ActCallbackFunc(D2RoomStrc * pRoom) {
+void __fastcall ActCallbackFunc(ROOM * pRoom) {
     for (D2LightMapStrc* pLightMap = gpLightMap; pLightMap; pLightMap = pLightMap->pPrev) {
       if (pLightMap->nLightType == 2) {
         D2UnitStrc* pUnit = nullptr;
@@ -1191,7 +1191,7 @@ void __fastcall ActCallbackFunc(D2RoomStrc * pRoom) {
           exit(-1);
         }
 
-        D2RoomStrc* pUnitRoom = D2Common::Units::UnitGetRoom(pUnit);
+        ROOM* pUnitRoom = D2Common::Units::UnitGetRoom(pUnit);
         if (pUnitRoom != pRoom) {
           uint32_t nUnitX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
           uint32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);

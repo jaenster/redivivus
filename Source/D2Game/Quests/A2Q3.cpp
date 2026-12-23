@@ -456,7 +456,7 @@ BOOL __fastcall CheckViperAmuletRoomComplete(::SGAMEDATA * pGame, D2UnitStrc * p
     D2QuestDataA2Q3Strc* pA2Q3SpecificData;
     D2UnitDataPlayerStrc* pQuestData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pQuestData->pQuestRecord[pGame->nDifficulty];
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     D2QuestDataStrc* pPlayerData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheTaintedSun);
     if (pRoom && pPlayerData) {
       eD2LevelId eRoomLevelId;
@@ -568,7 +568,7 @@ BOOL __fastcall OperateFuncActivateTaintedSunAltar(D2ObjectOperateFnArg * pOpera
       pQuestSpecific->nViperAmuletDropCount = 0;
       pQuestSpecific->bTaintedSunStartedFailed = true;
       UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->pAttacker, (::fpExecuteOnUnitFunction)CountPlayersNeedingViperAmulet);
-      D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pOperation->sArg.pVictim);
+      ROOM* pRoom = D2Common::Units::UnitGetRoom(pOperation->sArg.pVictim);
       int32_t nDropLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
       pOperation->sArg.pVictim->dwDropItemCode = 0x20706976;
       int nDroppedItemCount = 0;
@@ -594,7 +594,7 @@ BOOL __fastcall OperateFuncActivateTaintedSunAltar(D2ObjectOperateFnArg * pOpera
       return 0;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pObject);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pObject);
     pQuestSpecific->pAltarRoom = pRoom;
     pQuestSpecific->nAltarLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, eD2ObjectAnimMode_ns::Operating);

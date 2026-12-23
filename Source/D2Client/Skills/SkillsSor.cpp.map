@@ -227,7 +227,7 @@
         "CanInteractWith"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillsTxt",
         "D2UnitStrc",
         "eD2Skills",
@@ -314,7 +314,7 @@
         "CreateMissile"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillArgStrc",
         "D2SkillsTxt",
         "D2UnitStrc",
@@ -482,7 +482,7 @@
         "DrlgRoomIsRoomInTown"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eD2Skills",
         "int32_t"
@@ -565,7 +565,7 @@
         "CreateMissile"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillArgStrc",
         "D2SkillsTxt",
         "D2StatListExStrc",

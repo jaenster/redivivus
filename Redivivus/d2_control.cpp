@@ -774,17 +774,17 @@ static void HandleLine(char* line, char* reply, int replyMax) {
     if (!strncmp(line, "roomunits", 9)) {
         static char ro[1024];
         D2UnitStrc* pPl = D2Client::UNIT::Player::GetPlayerUnitUI();
-        D2RoomStrc* pRoom = pPl ? D2Common::Units::UnitGetRoom(pPl) : nullptr;
+        ROOM* pRoom = pPl ? D2Common::Units::UnitGetRoom(pPl) : nullptr;
         if (!pRoom) { lstrcpynA(reply, "{\"err\":\"no room\"}", replyMax); return; }
         int nTotal = 0, nBad = 0, nRooms = 0;
         int aMax[8] = { 0 };
         int badType = -1, badCls = -1;
-        D2RoomStrc** ppList = pRoom->ppRoomList;
+        ROOM** ppList = pRoom->ppRoomList;
         int nList = (int)pRoom->nRoomListCount;
         if (nList < 0 || nList > 64) nList = 0;
         for (int i = -1; i < nList; i++) {
-            D2RoomStrc* pR = (i < 0) ? pRoom : (ppList ? ppList[i] : nullptr);
-            if (!pR || IsBadReadPtr(pR, sizeof(D2RoomStrc))) continue;
+            ROOM* pR = (i < 0) ? pRoom : (ppList ? ppList[i] : nullptr);
+            if (!pR || IsBadReadPtr(pR, sizeof(ROOM))) continue;
             nRooms++;
             D2UnitStrc* pU = pR->pUnitList;
             for (int g = 0; pU && g < 4096; g++) {
@@ -908,7 +908,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
     if (!strncmp(line, "levelrooms", 10)) {
         static char lr[1024];
         D2UnitStrc* pPl = D2Client::UNIT::Player::GetPlayerUnitUI();
-        D2RoomStrc* pRoom = pPl ? D2Common::Units::UnitGetRoom(pPl) : nullptr;
+        ROOM* pRoom = pPl ? D2Common::Units::UnitGetRoom(pPl) : nullptr;
         if (!pRoom) { lstrcpynA(reply, "{\"err\":\"no room\"}", replyMax); return; }
         D2GameViewStrc* pGV = D2Client::GAME::Game::D2GameView;
         int L = pGV ? pGV->nCenterX : 0, T = pGV ? pGV->nCenterY : 0;
@@ -932,8 +932,8 @@ static void HandleLine(char* line, char* reply, int replyMax) {
         for (D2RoomExStrc* pEx = pEx0; pEx && !IsBadReadPtr(pEx, sizeof(D2RoomExStrc)) && nTotal < 4096;
              pEx = pEx->pRoomExNext) {
             nTotal++;
-            D2RoomStrc* pR = pEx->pRoom;
-            if (!pR || IsBadReadPtr(pR, sizeof(D2RoomStrc))) continue;
+            ROOM* pR = pEx->pRoom;
+            if (!pR || IsBadReadPtr(pR, sizeof(ROOM))) continue;
             nActive++;
             const D2DrlgTileGridStrc* pTG = pEx->pRoomTiles;
             int nW = 0;
@@ -1014,7 +1014,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
     if (!strncmp(line, "roomtiles", 9)) {
         static char rt[6144];
         D2UnitStrc* pPl = D2Client::UNIT::Player::GetPlayerUnitUI();
-        D2RoomStrc* pRoom = pPl ? D2Common::Units::UnitGetRoom(pPl) : nullptr;
+        ROOM* pRoom = pPl ? D2Common::Units::UnitGetRoom(pPl) : nullptr;
         if (!pRoom) { lstrcpynA(reply, "{\"err\":\"no room\"}", replyMax); return; }
         int aType[24] = { 0 }, aNeg[24] = { 0 }, aOn[24] = { 0 }, aNoLayer[24] = { 0 }, nRooms = 0, nTiles = 0, nOther = 0;
         // nScreenX/Y on a tile are ABSOLUTE iso coords; subtract the camera origin to get
@@ -1032,12 +1032,12 @@ static void HandleLine(char* line, char* reply, int replyMax) {
         D2Wall2DrawListStrc* pAllocB = pGV ? &pGV->sWall2 : nullptr;
         for (int z = 0; z < (int)D2C_COUNTOF(aMinX); z++) { aMinX[z]=aMinY[z]=aMinH[z]=1<<28; aMaxX[z]=aMaxY[z]=aMaxH[z]=-(1<<28); }
         int nNegRoof = 0, nMinRoof = 32767, nMaxRoof = -32768;
-        D2RoomStrc** ppList = pRoom->ppRoomList;
+        ROOM** ppList = pRoom->ppRoomList;
         int nList = (int)pRoom->nRoomListCount;
         if (nList < 0 || nList > 64) nList = 0;
         for (int i = -1; i < nList; i++) {
-            D2RoomStrc* pR = (i < 0) ? pRoom : (ppList ? ppList[i] : nullptr);
-            if (!pR || IsBadReadPtr(pR, sizeof(D2RoomStrc))) continue;
+            ROOM* pR = (i < 0) ? pRoom : (ppList ? ppList[i] : nullptr);
+            if (!pR || IsBadReadPtr(pR, sizeof(ROOM))) continue;
             D2RoomExStrc* pEx = pR->pRoomEx;
             if (!pEx || IsBadReadPtr(pEx, sizeof(D2RoomExStrc))) continue;
             const D2DrlgTileGridStrc* pTG = pEx->pRoomTiles;
@@ -1412,7 +1412,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
         int nCodeR = 0, nCodeL = 0;
         int bUsableR = pRight ? (int)D2Client::UNIT::Player::PLAYER_CheckSkillUsability_Extern(&nCodeR, pPl, &pRight) : -1;
         int bUsableL = pLeft  ? (int)D2Client::UNIT::Player::PLAYER_CheckSkillUsability_Extern(&nCodeL, pPl, &pLeft)  : -1;
-        D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pPl);
+        ROOM* pRoom = D2Common::Units::UnitGetRoom(pPl);
         wsprintfA(whyOut,
             "{\"life\":%d,\"mana\":%d,\"maxmana\":%d,\"intown\":%d,"
             "\"right\":{\"usable\":%d,\"code\":%d,\"can\":%d},"
@@ -2632,7 +2632,7 @@ extern "C" void D2CONTROL_Pump(void) {
     int nPlayerLevelId = -1, nPlayerAct = -1;
     if (D2Client::UNIT::CUnit::pPlayerUnit) {
         nPlayerAct = (int)D2Client::UNIT::CUnit::pPlayerUnit->nAct;
-        D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(D2Client::UNIT::CUnit::pPlayerUnit);
+        ROOM* pRoom = D2Common::Units::UnitGetRoom(D2Client::UNIT::CUnit::pPlayerUnit);
         if (pRoom) nPlayerLevelId = (int)D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     }
 

@@ -25,7 +25,7 @@ using D2GamePlayersTest::TestPlayer;
 class ScopedObject {
 public:
     ScopedObject(TestPlayer & tPlayer, int nClass, int nDx = 2, int nDy = 2) : mpGame(tPlayer.pGame) {
-        D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
+        ROOM * pRoom = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
         if (pRoom) {
             mpUnit = D2Game::UNIT::SUnit::SpawnUnitByType(mpGame, pRoom, UNIT_OBJECT, nClass,
                                                           D2Common::Units::GetXPosFromDynamicPathUnit(tPlayer.pUnit) + nDx,
@@ -34,7 +34,7 @@ public:
     }
     ~ScopedObject() {
         if (mpUnit) {
-            D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(mpUnit);
+            ROOM * pRoom = D2Common::Units::UnitGetRoom(mpUnit);
             if (pRoom) {
                 D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, UNIT_OBJECT, UnitGetId(mpUnit));
             }
@@ -54,7 +54,7 @@ private:
 // entering the act loads it) and the room found by the drlg spawner, as the units fixture finds its
 // Blood Moor room.
 struct Spot {
-    D2RoomStrc * pRoom = nullptr;
+    ROOM * pRoom = nullptr;
     int nX = 0;
     int nY = 0;
 };
@@ -77,7 +77,7 @@ public:
     }
     ~ScopedMonster() {
         if (mpUnit) {
-            D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(mpUnit);
+            ROOM * pRoom = D2Common::Units::UnitGetRoom(mpUnit);
             if (pRoom) {
                 D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, UNIT_MONSTER, UnitGetId(mpUnit));
             }

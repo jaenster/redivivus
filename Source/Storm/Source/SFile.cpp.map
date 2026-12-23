@@ -371,7 +371,7 @@
         "ReadFileChecked"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "int32_t",
         "uint32_t"
       ],
@@ -413,7 +413,7 @@
         "GetBlockTableEntry"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
+        "ARCHIVEREC",
         "D2MPQBlockEntryStrc",
         "int32_t"
       ],
@@ -444,7 +444,7 @@
         "Hash"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
+        "ARCHIVEREC",
         "D2MPQHashEntryStrc",
         "int16_t",
         "uint16_t",
@@ -630,8 +630,8 @@
         "CheckArchiveHandle"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2ArchiveStrc *"
+        "ARCHIVEREC",
+        "ARCHIVEREC *"
       ],
       "dh": "d64fff17",
       "paramStorage": [
@@ -683,8 +683,8 @@
         "CheckFileHandle"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
-        "D2MPQFileStrc *"
+        "FILEREC",
+        "FILEREC *"
       ],
       "dh": "7dbeb339",
       "paramStorage": [
@@ -838,7 +838,7 @@
         "VerifyStreamFinish"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
+        "ARCHIVEREC",
         "uint32_t",
         "uint8_t"
       ],
@@ -967,7 +967,7 @@
         "CheckArchiveHandle"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
+        "ARCHIVEREC",
         "int32_t"
       ],
       "dh": "190243e3",
@@ -1044,7 +1044,7 @@
         "CheckArchiveHandle"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
+        "ARCHIVEREC",
         "uint32_t"
       ],
       "dh": "f1c6762d",
@@ -1080,7 +1080,7 @@
         "CheckArchiveHandle"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
+        "ARCHIVEREC",
         "int32_t"
       ],
       "dh": "f959ba4a",
@@ -1146,7 +1146,7 @@
         "CheckFileHandle"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "int32_t"
       ],
       "dh": "b50dc00d",
@@ -1176,7 +1176,7 @@
         "CheckFileHandle"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "int32_t"
       ],
       "dh": "7449cbea",
@@ -1202,7 +1202,7 @@
         "CheckFileHandle"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "uint32_t"
       ],
       "dh": "e953d6ee",
@@ -1235,7 +1235,7 @@
         "SStrCopy"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "int32_t"
       ],
       "dh": "e8133f39",
@@ -1271,7 +1271,7 @@
         "SStrCopy"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "int32_t"
       ],
       "dh": "2a124fbe",
@@ -1305,7 +1305,7 @@
         "CheckFileHandle"
       ],
       "usedTypes": [
-        "D2MPQFileStrc"
+        "FILEREC"
       ],
       "dh": "6132ba97",
       "paramStorage": [
@@ -1334,7 +1334,7 @@
         "CheckFileHandle"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "LPDWORD"
       ],
       "dh": "71065731",
@@ -1365,7 +1365,7 @@
         "CheckFileHandle"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "LPFILETIME"
       ],
       "dh": "7e4e3ddf",
@@ -1472,7 +1472,7 @@
         "CheckFileHandle"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "int32_t"
       ],
       "dh": "58badd5b",
@@ -1887,8 +1887,8 @@
         "CloseAllOpenFiles1"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2ArchiveStrc *"
+        "ARCHIVEREC",
+        "ARCHIVEREC *"
       ],
       "dh": "cff1ceae",
       "paramStorage": [
@@ -2175,8 +2175,8 @@
         "SErrSetLastError"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2MPQFileStrc",
+        "ARCHIVEREC",
+        "FILEREC",
         "uint32_t"
       ],
       "dh": "93207221",
@@ -2214,8 +2214,8 @@
         "InternalReadAligned"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2MPQFileStrc",
+        "ARCHIVEREC",
+        "FILEREC",
         "uint32_t"
       ],
       "dh": "a04314da",
@@ -2248,8 +2248,8 @@
         "InternalReadAligned"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2MPQFileStrc",
+        "ARCHIVEREC",
+        "FILEREC",
         "uint32_t",
         "uint8_t"
       ],
@@ -2295,7 +2295,7 @@
         "SErrSetLastError"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
+        "ARCHIVEREC",
         "D2MPQBlockEntryStrc",
         "D2StormCryptApiStrc",
         "HGLOBAL",
@@ -2554,8 +2554,8 @@
         "CloseAllOpenFiles1B"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2ArchiveStrc *"
+        "ARCHIVEREC",
+        "ARCHIVEREC *"
       ],
       "dh": "cf83c698",
       "paramStorage": [
@@ -3213,8 +3213,8 @@
         "GetBlockTableEntry"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2ArchiveStrc *",
+        "ARCHIVEREC",
+        "ARCHIVEREC *",
         "D2MPQBlockEntryStrc",
         "D2MPQBlockEntryStrc *",
         "uint32_t",
@@ -3265,7 +3265,7 @@
         "GetStreamPosition"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "uint32_t"
       ],
       "dh": "38d53577",
@@ -3300,7 +3300,7 @@
         "SErrSetLastError"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "D2StormAudioStreamRec",
         "int32_t"
       ],
@@ -3336,7 +3336,7 @@
         "SErrSetLastError"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "D2StormAudioStreamRec",
         "int32_t"
       ],
@@ -3373,7 +3373,7 @@
         "GetFileBlockEntry"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
+        "ARCHIVEREC",
         "uint8_t"
       ],
       "dh": "755d598a",
@@ -3406,8 +3406,8 @@
         "CloseAllOpenFiles1C"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2ArchiveStrc *"
+        "ARCHIVEREC",
+        "ARCHIVEREC *"
       ],
       "dh": "d211721e",
       "paramStorage": [
@@ -3431,8 +3431,8 @@
         "CloseAllOpenFiles1D"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2ArchiveStrc *"
+        "ARCHIVEREC",
+        "ARCHIVEREC *"
       ],
       "dh": "8ffba0a6",
       "paramStorage": [
@@ -3863,8 +3863,8 @@
         "CloseAllOpenFiles1E"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2ArchiveStrc *"
+        "ARCHIVEREC",
+        "ARCHIVEREC *"
       ],
       "dh": "2dc8ae11",
       "paramStorage": [
@@ -3888,8 +3888,8 @@
         "CloseAllOpenFiles1F"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2ArchiveStrc *"
+        "ARCHIVEREC",
+        "ARCHIVEREC *"
       ],
       "dh": "1c31742f",
       "paramStorage": [
@@ -3913,8 +3913,8 @@
         "CloseAllOpenFiles1G"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2ArchiveStrc *"
+        "ARCHIVEREC",
+        "ARCHIVEREC *"
       ],
       "dh": "ef3722cf",
       "paramStorage": [
@@ -3938,8 +3938,8 @@
         "CloseAllOpenFiles1H"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2ArchiveStrc *"
+        "ARCHIVEREC",
+        "ARCHIVEREC *"
       ],
       "dh": "56fadabe",
       "paramStorage": [
@@ -3963,8 +3963,8 @@
         "CloseAllOpenFiles1I"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2ArchiveStrc *"
+        "ARCHIVEREC",
+        "ARCHIVEREC *"
       ],
       "dh": "cee61fc7",
       "paramStorage": [
@@ -4118,8 +4118,8 @@
         "SMemFree"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2ArchiveStrc *"
+        "ARCHIVEREC",
+        "ARCHIVEREC *"
       ],
       "dh": "c9a61f9b",
       "paramStorage": [
@@ -4145,7 +4145,7 @@
         "SMemFree"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
+        "ARCHIVEREC",
         "uint8_t"
       ],
       "dh": "0dc6ff5e",
@@ -4218,8 +4218,8 @@
         "CloseAllOpenFiles1J"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2ArchiveStrc *"
+        "ARCHIVEREC",
+        "ARCHIVEREC *"
       ],
       "dh": "ec0d5f49",
       "paramStorage": [
@@ -4243,8 +4243,8 @@
         "SFILE_CloseAllOpenFiles1"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2ArchiveStrc *"
+        "ARCHIVEREC",
+        "ARCHIVEREC *"
       ],
       "dh": "dc091523",
       "paramStorage": [
@@ -4268,8 +4268,8 @@
         "SFILE_CloseAllOpenFiles2"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2ArchiveStrc *"
+        "ARCHIVEREC",
+        "ARCHIVEREC *"
       ],
       "dh": "9ba75b18",
       "paramStorage": [
@@ -4588,7 +4588,7 @@
         "InitFileRecord"
       ],
       "usedTypes": [
-        "D2MPQFileStrc"
+        "FILEREC"
       ],
       "dh": "000188df",
       "paramStorage": [
@@ -4614,7 +4614,7 @@
         "SMemFree"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "uint32_t"
       ],
       "dh": "121727e7",
@@ -4641,7 +4641,7 @@
         "InsertFileRecordIntoList5"
       ],
       "usedTypes": [
-        "D2MPQFileStrc *",
+        "FILEREC *",
         "int *",
         "int32_t",
         "uint32_t"
@@ -4682,7 +4682,7 @@
         "InsertFileRecordIntoList2"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "int *",
         "int32_t",
         "uint32_t"
@@ -4723,7 +4723,7 @@
         "InsertFileRecordIntoList3"
       ],
       "usedTypes": [
-        "D2MPQFileStrc *",
+        "FILEREC *",
         "int *",
         "int32_t",
         "uint32_t"
@@ -4787,8 +4787,8 @@
         "SMemFree"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2ArchiveStrc *",
+        "ARCHIVEREC",
+        "ARCHIVEREC *",
         "uint8_t"
       ],
       "dh": "76a6fafb",
@@ -4843,8 +4843,8 @@
         "FreeArchiveRecord"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
-        "D2MPQFileStrc *"
+        "FILEREC",
+        "FILEREC *"
       ],
       "dh": "8387f04a",
       "paramStorage": [
@@ -4870,7 +4870,7 @@
         "SMemFree"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
+        "ARCHIVEREC",
         "uint8_t"
       ],
       "dh": "dd85d19b",
@@ -4903,8 +4903,8 @@
         "SStrCopy"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2ArchiveStrc *",
+        "ARCHIVEREC",
+        "ARCHIVEREC *",
         "StormLinkStrc",
         "uint32_t"
       ],
@@ -4956,9 +4956,9 @@
         "__security_check_cookie"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
+        "ARCHIVEREC",
         "D2MPQBlockEntryStrc",
-        "D2MPQFileStrc",
+        "FILEREC",
         "uint32_t",
         "void *"
       ],
@@ -4998,7 +4998,7 @@
         "LinkNode"
       ],
       "usedTypes": [
-        "D2MPQFileStrc *",
+        "FILEREC *",
         "int *",
         "int32_t",
         "uint32_t"
@@ -5071,7 +5071,7 @@
         "InsertFileRecordIntoList4"
       ],
       "usedTypes": [
-        "D2MPQFileStrc *",
+        "FILEREC *",
         "int *",
         "int32_t",
         "uint32_t"
@@ -5125,7 +5125,7 @@
         "SetEvent"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "D2StormAsyncCompletionStrc",
         "D2StormAsyncOpStrc",
         "D2StormAudioStreamRec",
@@ -5210,8 +5210,8 @@
         "SMemFree"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
-        "D2MPQFileStrc *",
+        "FILEREC",
+        "FILEREC *",
         "uint32_t"
       ],
       "dh": "32abc98e",
@@ -5238,7 +5238,7 @@
         "SFileOpenFileEx"
       ],
       "usedTypes": [
-        "D2MPQFileStrc *",
+        "FILEREC *",
         "int32_t",
         "uint32_t"
       ],
@@ -5333,8 +5333,8 @@
         "SFileCloseFile"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2ArchiveStrc *"
+        "ARCHIVEREC",
+        "ARCHIVEREC *"
       ],
       "dh": "1bacab78",
       "paramStorage": [
@@ -5419,7 +5419,7 @@
         "IssueRequest"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "D2StormAudioStreamRec",
         "SFILE_CheckAudioStreams_Slotmc",
         "int32_t",
@@ -5587,7 +5587,7 @@
         "SMemFree"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "D2StormAsyncOpStrc",
         "StormEventRecStrc",
         "StormLinkStrc",
@@ -5621,7 +5621,7 @@
         "GetTickCount"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
+        "ARCHIVEREC",
         "D2StormAsyncOpStrc",
         "D2StormAsyncOpStrc *",
         "int32_t",
@@ -5677,7 +5677,7 @@
         "SMemFree"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
+        "ARCHIVEREC",
         "D2StormAsyncOpStrc",
         "StormEventRecStrc",
         "StormLinkStrc",
@@ -5827,7 +5827,7 @@
         "SMemFree"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "D2StormAudioStreamRec",
         "D2StormAudioStreamRec *",
         "uint32_t"
@@ -5894,7 +5894,7 @@
         "SErrDisplayError"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "D2StormAsyncCompletionStrc",
         "D2StormAsyncOpStrc",
         "LPOVERLAPPED",
@@ -5955,7 +5955,7 @@
         "SErrSetLastError"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
+        "ARCHIVEREC",
         "LPOVERLAPPED",
         "uint32_t",
         "uint8_t",
@@ -6012,7 +6012,7 @@
         "SFileReadFileEx2"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "LPOVERLAPPED",
         "uint32_t"
       ],
@@ -6055,7 +6055,7 @@
         "SFileReadFileEx2"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "D2StormAsyncCompletionStrc",
         "LPOVERLAPPED",
         "uint32_t"
@@ -6108,9 +6108,9 @@
         "SFileCloseFile"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
+        "ARCHIVEREC",
         "D2MPQBlockEntryStrc",
-        "D2MPQFileStrc",
+        "FILEREC",
         "uint32_t",
         "uint8_t"
       ],
@@ -6147,7 +6147,7 @@
       ],
       "usedTypes": [
         "D2FileChunkHeaderStrc",
-        "D2MPQFileStrc",
+        "FILEREC",
         "int32_t",
         "uint32_t"
       ],
@@ -6192,7 +6192,7 @@
         "SetEvent"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "D2StormAudioStreamRec",
         "IDirectSoundBuffer",
         "WAVEFORMATEX",
@@ -6291,7 +6291,7 @@
         "SFileLoadFileEx2"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
+        "ARCHIVEREC",
         "LPOVERLAPPED",
         "uint32_t",
         "void *"
@@ -6354,8 +6354,8 @@
         "ReadAdditionalAttributes"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2ArchiveStrc *",
+        "ARCHIVEREC",
+        "ARCHIVEREC *",
         "SFILE_s_OpenArchive_Slotm",
         "SFILE_s_OpenArchive_Slotmc",
         "StormLinkStrc",
@@ -6398,7 +6398,7 @@
         "SFileDdaBeginEx"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "uint32_t"
       ],
       "dh": "d7ebe945",
@@ -6441,8 +6441,8 @@
         "OpenArchive"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2ArchiveStrc *",
+        "ARCHIVEREC",
+        "ARCHIVEREC *",
         "D2MPQHeaderStrc",
         "uint32_t"
       ],
@@ -6491,10 +6491,10 @@
         "SErrSetLastError"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2ArchiveStrc *",
-        "D2MPQFileStrc",
-        "D2MPQFileStrc *",
+        "ARCHIVEREC",
+        "ARCHIVEREC *",
+        "FILEREC",
+        "FILEREC *",
         "D2MPQHeaderStrc",
         "uint32_t"
       ],

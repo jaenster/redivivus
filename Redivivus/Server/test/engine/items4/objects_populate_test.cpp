@@ -28,14 +28,14 @@ TEST_CASE("items4: the armor stand and weapon rack rows line one rack class alon
     REQUIRE(tPlayer.Ok());
     EngineTest::WildernessScope tField(tPlayer, LEVEL_ColdPlains);
     REQUIRE(tField.Ok());
-    D2RoomStrc * pRoom = tField.Room();
+    ROOM * pRoom = tField.Room();
     REQUIRE(pRoom != nullptr);
     D2DrlgRoomCoordsStrc tCoords;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &tCoords);
     // sSpawnArmorStandOrWeaponRack (0x00552200): RackType {0x68, 0x69, 0x6a, 0x6b}; the seed's low bit
     // picks the horizontal row (y = YStart + 1) or the vertical one (x = XStart + 1); both answer 1.
     struct Row {
-        int32_t(__fastcall * pfn)(::SGAMEDATA *, D2RoomStrc *, D2DrlgRoomCoordsStrc *);
+        int32_t(__fastcall * pfn)(::SGAMEDATA *, ROOM *, D2DrlgRoomCoordsStrc *);
         int nClassA;
         int nClassB;
     };
@@ -75,7 +75,7 @@ TEST_CASE("items4: PopulateFromObjGroup runs the entry its seed roll lands on, o
     REQUIRE(tPlayer.Ok());
     EngineTest::WildernessScope tField(tPlayer, LEVEL_ColdPlains);
     REQUIRE(tField.Ok());
-    D2RoomStrc * pRoom = tField.Room();
+    ROOM * pRoom = tField.Room();
     REQUIRE(pRoom != nullptr);
     // 0x005528e0: roll % 100 against the running sum of PROB0..7; the first entry whose sum passes the
     // roll runs its objects.txt PopulateFn with DENSITY; an ID of 0 ends the group.
@@ -162,7 +162,7 @@ TEST_CASE("items4: the Act II and III random chests come from their own class li
         CAPTURE(r.eLevel);
         int nX = 0;
         int nY = 0;
-        D2RoomStrc * pRoom = EngineTest::PopulatedRoom(pGame, r.eLevel, &nX, &nY);
+        ROOM * pRoom = EngineTest::PopulatedRoom(pGame, r.eLevel, &nX, &nY);
         if (!pRoom) {
             continue;
         }

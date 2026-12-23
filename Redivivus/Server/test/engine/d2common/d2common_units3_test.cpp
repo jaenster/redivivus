@@ -275,7 +275,7 @@ TEST_CASE("d2common: collision between units and to a point sees monsters in the
     const int nBx = D2cX(pB);
     const int nCx = D2cX(pC);
     const int nAy = D2cY(pA);
-    D2RoomStrc * pRoom = Units::UnitGetRoom(pA);
+    ROOM * pRoom = Units::UnitGetRoom(pA);
     REQUIRE(pRoom != nullptr);
     // The middle monster stands on the line from A to C.
     CHECK(Units::TestCollisionByCoordinates(pA, nCx, nAy, COLLIDE_MONSTER) == 1);
@@ -347,7 +347,7 @@ TEST_CASE("d2common: RemoveCollisionVector clears a missile's collision type fro
     REQUIRE(pA != nullptr);
     D2UnitStrc * pArrow = D2cFire(pA, kArrow, 1, D2cX(pA) + 6, D2cY(pA));
     REQUIRE(pArrow != nullptr);
-    D2RoomStrc * pRoom = Units::UnitGetRoom(pArrow);
+    ROOM * pRoom = Units::UnitGetRoom(pArrow);
     REQUIRE(pRoom != nullptr);
     const int nX = D2cX(pArrow);
     const int nY = D2cY(pArrow);
@@ -417,7 +417,7 @@ TEST_CASE("d2common: a range cull with flag 0x2000 skips the town's rooms") {
     D2cWorld * pWorld = D2cGetWorld();
     int nX = 0;
     int nY = 0;
-    D2RoomStrc * pTown = D2Common::DUNGEON::Dungeon::SpawnUnit(pWorld->pGame->pAct[0], LEVEL_RogueEncampment, 0, &nX, &nY, 1);
+    ROOM * pTown = D2Common::DUNGEON::Dungeon::SpawnUnit(pWorld->pGame->pAct[0], LEVEL_RogueEncampment, 0, &nX, &nY, 1);
     REQUIRE(pTown != nullptr);
     REQUIRE(D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pTown) != 0);
     D2UnitStrc * pUnit = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pTown, kFallen, nX, nY, 1);

@@ -17,7 +17,7 @@
 #include "Source/D2Common/D2MonStatsTxt.h"
 #include "Source/D2Common/D2RoomCoordListStrc.h"
 #include "Source/D2Common/D2RoomExStrc.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2SeedStrc.h"
 #include "Source/D2Common/D2SkillArgStrc.h"
 #include "Source/D2Common/D2SkillStrc.h"
@@ -258,7 +258,7 @@ static void __stdcall sQuestFxKillMonstersAroundBoss(::SGAMEDATA * pGame, D2Unit
     int32_t nPosX;
     int32_t nErrorLine;
     D2UnitStrc* pFoundUnit;
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nPosX = pUnit->pPath.pStaticPath->nPosX;
@@ -419,7 +419,7 @@ void __fastcall BossLaunchOrbAtObject(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     sSkillArg.nSkillLevel = 1;
     D2UnitStrc* pOrb = MISSILES::Missiles::CreatingMissile(pGame, &sSkillArg);
     if (pOrb) {
-      D2RoomStrc* pRoom;
+      ROOM* pRoom;
       D2Common::Units::Missile::SetTargetX(pOrb, GetGUIDInline(pPentagram));
       pRoom = D2Common::Units::UnitGetRoom(pPentagram);
       D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(pRoom, 0);

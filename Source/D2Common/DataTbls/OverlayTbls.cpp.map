@@ -341,7 +341,7 @@
       ],
       "usedTypes": [
         "D2MonStats2Txt",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eAct",
         "eD2LevelId",

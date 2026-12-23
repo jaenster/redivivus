@@ -51,7 +51,7 @@
         "SFileOpenFile"
       ],
       "usedTypes": [
-        "D2MPQFileStrc *",
+        "FILEREC *",
         "int32_t"
       ],
       "dh": "98113b31",
@@ -81,7 +81,7 @@
         "SFileCloseFile"
       ],
       "usedTypes": [
-        "D2MPQFileStrc"
+        "FILEREC"
       ],
       "dh": "27952375",
       "paramStorage": [
@@ -106,7 +106,7 @@
         "SFileReadFileEx2"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "D2StormAsyncCompletionStrc",
         "LPOVERLAPPED",
         "uint32_t"
@@ -158,7 +158,7 @@
         "SFileGetFileSize"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "LPDWORD"
       ],
       "dh": "da86ead9",
@@ -188,7 +188,7 @@
         "SetFilePointerThunk"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "int32_t",
         "uint32_t"
       ],

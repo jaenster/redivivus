@@ -18,8 +18,8 @@
         "DrlgRoomGetAdjacentRoomsList"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2RoomStrc *",
+        "ROOM",
+        "ROOM *",
         "int32_t",
         "uint32_t"
       ],
@@ -195,7 +195,7 @@
       ],
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
-        "D2RoomStrc",
+        "ROOM",
         "int32_t"
       ],
       "dh": "e398c4a6",
@@ -240,8 +240,8 @@
         "GetYPos"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2RoomStrc *",
+        "ROOM",
+        "ROOM *",
         "D2UnitStrc",
         "eD2UnitType",
         "int32_t",
@@ -282,7 +282,7 @@
         "GetYPos"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eD2UnitType",
         "fpMissileSrvDoFuncData",

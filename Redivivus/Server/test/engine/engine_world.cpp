@@ -9,7 +9,7 @@
 #include "Source/D2Client/D2ClientStrc.h"
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Common/D2Common.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2RoomExStrc.h"
 #include "Source/D2Common/Drlg/D2DrlgLevelStrc.h"
 #include "Source/D2Common/Drlg/D2DrlgRoomCoordsStrc.h"
@@ -107,7 +107,7 @@ WildernessScope::~WildernessScope() {
     m_pPlayer->eUnitFlagsEx = (eD2UnitFlagsEx)(((uint32_t)m_pPlayer->eUnitFlagsEx & ~kRelocFlags) | m_nHomeFlagsEx);
 }
 
-D2RoomStrc * WildernessScope::Room() const {
+ROOM * WildernessScope::Room() const {
     return m_pPlayer ? D2Common::Units::UnitGetRoom(m_pPlayer) : nullptr;
 }
 
@@ -128,11 +128,11 @@ int32_t WildernessScope::Y() const {
 }
 
 int32_t PlayerLevel(D2UnitStrc * pPlayer) {
-    D2RoomStrc * pRoom = pPlayer ? D2Common::Units::UnitGetRoom(pPlayer) : nullptr;
+    ROOM * pRoom = pPlayer ? D2Common::Units::UnitGetRoom(pPlayer) : nullptr;
     return pRoom ? (int32_t)Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom) : 0;
 }
 
-bool RoomLoadedAt(D2RoomStrc * pNear, int32_t nX, int32_t nY) {
+bool RoomLoadedAt(ROOM * pNear, int32_t nX, int32_t nY) {
     return pNear && D2Common::Collision::DungeonFindRoomGame(pNear, nX, nY) != nullptr;
 }
 
@@ -143,7 +143,7 @@ D2MonsterRegionStrc * MonsterRegion(::SGAMEDATA * pGame, int32_t eLevel) {
     return D2Game::Monster::MonsterRegion::ReturnMonsterRegionEntryForLevel(pGame->pMonsterRegion, (eD2LevelId)eLevel);
 }
 
-D2RoomStrc * PopulatedRoom(::SGAMEDATA * pGame, int32_t eLevel, int32_t * pX, int32_t * pY) {
+ROOM * PopulatedRoom(::SGAMEDATA * pGame, int32_t eLevel, int32_t * pX, int32_t * pY) {
     if (!pGame || Dungeon::IsTownLevelId(eLevel)) {
         return nullptr;
     }
@@ -162,11 +162,11 @@ D2RoomStrc * PopulatedRoom(::SGAMEDATA * pGame, int32_t eLevel, int32_t * pX, in
     // without that flag is activated as the DRLG activates a room for a client (InitRoomEx).
     int nX = 0;
     int nY = 0;
-    D2RoomStrc * pEntry = Dungeon::SpawnUnit(pGame->pAct[nAct], (eD2LevelId)eLevel, 0, &nX, &nY, 1);
+    ROOM * pEntry = Dungeon::SpawnUnit(pGame->pAct[nAct], (eD2LevelId)eLevel, 0, &nX, &nY, 1);
     if (!pEntry || !pEntry->pRoomEx || !pEntry->pRoomEx->pLevel) {
         return nullptr;
     }
-    D2RoomStrc * pRoom = nullptr;
+    ROOM * pRoom = nullptr;
     for (D2RoomExStrc * pRoomEx = pEntry->pRoomEx->pLevel->pRoomExFirst; pRoomEx && !pRoom; pRoomEx = pRoomEx->pRoomExNext) {
         if (!((uint32_t)pRoomEx->eRoomExFlags & 0x800000u)) {
             pRoom = Dungeon::InitRoomEx(pRoomEx);
@@ -182,7 +182,7 @@ D2RoomStrc * PopulatedRoom(::SGAMEDATA * pGame, int32_t eLevel, int32_t * pX, in
     POINT tAt;
     tAt.x = tCoords.dwXStart + tCoords.dwXSize / 2;
     tAt.y = tCoords.dwYStart + tCoords.dwYSize / 2;
-    D2RoomStrc * pFree = D2Common::Collision::GetFreeCoordinatesWithNeighboorRooms(pRoom, &tAt, 1, 0x1c09, 0);
+    ROOM * pFree = D2Common::Collision::GetFreeCoordinatesWithNeighboorRooms(pRoom, &tAt, 1, 0x1c09, 0);
     if (pFree != pRoom) {
         return nullptr;
     }
@@ -195,15 +195,15 @@ D2RoomStrc * PopulatedRoom(::SGAMEDATA * pGame, int32_t eLevel, int32_t * pX, in
     return pRoom;
 }
 
-D2UnitStrc * FindObjectNear(D2RoomStrc * pRoom, int32_t nOperateFn) {
+D2UnitStrc * FindObjectNear(ROOM * pRoom, int32_t nOperateFn) {
     if (!pRoom) {
         return nullptr;
     }
-    D2RoomStrc ** ppRooms = nullptr;
+    ROOM ** ppRooms = nullptr;
     int nRooms = 0;
     Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppRooms, &nRooms);
     for (int i = -1; i < nRooms; i++) {
-        D2RoomStrc * pScan = i < 0 ? pRoom : ppRooms[i];
+        ROOM * pScan = i < 0 ? pRoom : ppRooms[i];
         if (!pScan) {
             continue;
         }
@@ -261,22 +261,22 @@ void FreeUnitsExcept(::SGAMEDATA * pGame, const std::set<std::pair<int32_t, uint
     }
 }
 
-PopulateScope::PopulateScope(::SGAMEDATA * pGame, D2RoomStrc * pRoom) : m_pGame(pGame) {
+PopulateScope::PopulateScope(::SGAMEDATA * pGame, ROOM * pRoom) : m_pGame(pGame) {
     if (!pGame || !pRoom) {
         return;
     }
     m_tSeeds.Take(pGame);
     m_tBefore = GameUnits(pGame);
-    D2RoomStrc ** ppRooms = nullptr;
+    ROOM ** ppRooms = nullptr;
     int nRooms = 0;
     Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppRooms, &nRooms);
-    std::vector<D2RoomStrc *> aScan(1, pRoom);
+    std::vector<ROOM *> aScan(1, pRoom);
     for (int i = 0; i < nRooms; i++) {
         if (ppRooms[i] && ppRooms[i] != pRoom) {
             aScan.push_back(ppRooms[i]);
         }
     }
-    for (D2RoomStrc * pScan : aScan) {
+    for (ROOM * pScan : aScan) {
         if (pScan->eFlags & 1) {
             continue;
         }
@@ -294,7 +294,7 @@ PopulateScope::PopulateScope(::SGAMEDATA * pGame, D2RoomStrc * pRoom) : m_pGame(
         }
         m_aRooms.push_back(pScan);
     }
-    for (D2RoomStrc * pScan : m_aRooms) {
+    for (ROOM * pScan : m_aRooms) {
         D2Game::GAME::Server::SetSomeRoomFlags(pGame, pScan);
     }
 }
@@ -304,7 +304,7 @@ PopulateScope::~PopulateScope() {
         return;
     }
     FreeUnitsExcept(m_pGame, m_tBefore);
-    for (D2RoomStrc * pRoom : m_aRooms) {
+    for (ROOM * pRoom : m_aRooms) {
         pRoom->eFlags &= ~1;
         Dungeon::DrlgRoomSetUnitInactiveProcessed(pRoom, 0);
     }
@@ -348,7 +348,7 @@ FrameScope::FrameScope(::SGAMEDATA * pGame) : m_pGame(pGame) {
         }
         m_abAct[nAct] = true;
         m_abRoomDirty[nAct] = pAct->bRoomDirty;
-        for (D2RoomStrc * pRoom = Dungeon::DrlgRoomGetRoomFromAct(pAct); pRoom; pRoom = pRoom->pDrlgRoomNext) {
+        for (ROOM * pRoom = Dungeon::DrlgRoomGetRoomFromAct(pAct); pRoom; pRoom = pRoom->pDrlgRoomNext) {
             PinnedRoom r = {pRoom, pRoom->nIdleTicks, pRoom->eFlags};
             m_aRooms.push_back(r);
         }
@@ -359,7 +359,7 @@ FrameScope::FrameScope(::SGAMEDATA * pGame) : m_pGame(pGame) {
     }
 }
 
-void FrameScope::Pin(D2RoomStrc * pRoom) {
+void FrameScope::Pin(ROOM * pRoom) {
     if (!pRoom) {
         return;
     }
@@ -372,7 +372,7 @@ void FrameScope::Pin(D2RoomStrc * pRoom) {
     m_aRooms.push_back(r);
 }
 
-bool FrameScope::Pinned(D2RoomStrc * pRoom) const {
+bool FrameScope::Pinned(ROOM * pRoom) const {
     for (const PinnedRoom & r : m_aRooms) {
         if (r.pRoom == pRoom) {
             return true;
@@ -381,8 +381,8 @@ bool FrameScope::Pinned(D2RoomStrc * pRoom) const {
     return false;
 }
 
-bool FrameScope::RoomActive(D2DrlgActStrc * pAct, D2RoomStrc * pRoom) const {
-    for (D2RoomStrc * p = pAct ? Dungeon::DrlgRoomGetRoomFromAct(pAct) : nullptr; p; p = p->pDrlgRoomNext) {
+bool FrameScope::RoomActive(D2DrlgActStrc * pAct, ROOM * pRoom) const {
+    for (ROOM * p = pAct ? Dungeon::DrlgRoomGetRoomFromAct(pAct) : nullptr; p; p = p->pDrlgRoomNext) {
         if (p == pRoom) {
             return true;
         }
@@ -476,7 +476,7 @@ FrameScope::~FrameScope() {
             continue;
         }
         bool bCleared = false;
-        for (D2RoomStrc * pRoom = Dungeon::DrlgRoomGetRoomFromAct(pAct); pRoom; pRoom = pRoom->pDrlgRoomNext) {
+        for (ROOM * pRoom = Dungeon::DrlgRoomGetRoomFromAct(pAct); pRoom; pRoom = pRoom->pDrlgRoomNext) {
             int32_t nWas = 0;
             bool bPinned = false;
             for (const PinnedRoom & r : m_aRooms) {
@@ -641,14 +641,14 @@ bool PickUpDuringTrade(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc * p
     return D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pPlayer->pInventory) == pItem;
 }
 
-D2RoomStrc * SpawnRoom(::SGAMEDATA * pGame, int32_t eLevel, int32_t * pX, int32_t * pY, bool * pPopulated) {
+ROOM * SpawnRoom(::SGAMEDATA * pGame, int32_t eLevel, int32_t * pX, int32_t * pY, bool * pPopulated) {
     if (pPopulated) {
         *pPopulated = false;
     }
     if (!pGame || eLevel <= 0 || eLevel >= D2Common::ITEMS::Items::sgptDataTable->nTxtLevelsSize) {
         return nullptr;
     }
-    if (D2RoomStrc * pRoom = PopulatedRoom(pGame, eLevel, pX, pY)) {
+    if (ROOM * pRoom = PopulatedRoom(pGame, eLevel, pX, pY)) {
         if (pPopulated) {
             *pPopulated = true;
         }
@@ -661,7 +661,7 @@ D2RoomStrc * SpawnRoom(::SGAMEDATA * pGame, int32_t eLevel, int32_t * pX, int32_
     }
     int nX = 0;
     int nY = 0;
-    D2RoomStrc * pRoom = Dungeon::SpawnUnit(pGame->pAct[nAct], (eD2LevelId)eLevel, 0, &nX, &nY, 1);
+    ROOM * pRoom = Dungeon::SpawnUnit(pGame->pAct[nAct], (eD2LevelId)eLevel, 0, &nX, &nY, 1);
     if (pRoom) {
         if (pX) {
             *pX = nX;
@@ -689,7 +689,7 @@ void RoomSeedScope::Take(::SGAMEDATA * pGame) {
     }
     for (int32_t nAct = 0; nAct < 5; nAct++) {
         D2DrlgActStrc * pAct = pGame->pAct[nAct];
-        for (D2RoomStrc * p = pAct ? Dungeon::DrlgRoomGetRoomFromAct(pAct) : nullptr; p; p = p->pDrlgRoomNext) {
+        for (ROOM * p = pAct ? Dungeon::DrlgRoomGetRoomFromAct(pAct) : nullptr; p; p = p->pDrlgRoomNext) {
             Saved t;
             t.pRoom = p;
             t.nX = (int32_t)p->sCoords.dwXStart;
@@ -706,10 +706,10 @@ RoomSeedScope::~RoomSeedScope() {
     }
     // Only rooms still on an act's list: a freed room's memory may hold another room by now, which
     // the origin check also catches.
-    std::set<D2RoomStrc *> tActive;
+    std::set<ROOM *> tActive;
     for (int32_t nAct = 0; nAct < 5; nAct++) {
         D2DrlgActStrc * pAct = m_pGame->pAct[nAct];
-        for (D2RoomStrc * p = pAct ? Dungeon::DrlgRoomGetRoomFromAct(pAct) : nullptr; p; p = p->pDrlgRoomNext) {
+        for (ROOM * p = pAct ? Dungeon::DrlgRoomGetRoomFromAct(pAct) : nullptr; p; p = p->pDrlgRoomNext) {
             tActive.insert(p);
         }
     }
@@ -749,7 +749,7 @@ D2ClientStrc * WorldPlayer::Client() const {
     return m_pPlayer->pClient;
 }
 
-D2RoomStrc * WorldPlayer::Room() const {
+ROOM * WorldPlayer::Room() const {
     return m_pPlayer->pUnit ? D2Common::Units::UnitGetRoom(m_pPlayer->pUnit) : nullptr;
 }
 
@@ -770,11 +770,11 @@ int32_t WorldPlayer::Y() const {
 }
 
 bool WorldPlayer::MoveTo(int32_t nX, int32_t nY) {
-    D2RoomStrc * pNear = Room();
+    ROOM * pNear = Room();
     if (!pNear || !m_pPlayer->pClient) {
         return false;
     }
-    D2RoomStrc * pTarget = D2Common::Collision::DungeonFindRoomGame(pNear, nX, nY);
+    ROOM * pTarget = D2Common::Collision::DungeonFindRoomGame(pNear, nX, nY);
     if (!pTarget) {
         return false;
     }

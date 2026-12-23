@@ -17,7 +17,7 @@
 // Forward declarations
 struct D2DamageStrc;
 struct D2MissilesTxt;
-struct D2RoomStrc;
+struct ROOM;
 struct D2SkillCallbackContextStrc;
 struct D2StatListExStrc;
 struct D2UnitStrc;

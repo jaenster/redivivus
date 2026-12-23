@@ -42,7 +42,7 @@ namespace SUnit = D2Game::UNIT::SUnit;
 
 struct Where {
     ::SGAMEDATA * pGame = nullptr;
-    D2RoomStrc * pRoom = nullptr;
+    ROOM * pRoom = nullptr;
     int nX = 0;
     int nY = 0;
 };
@@ -58,7 +58,7 @@ inline Where & Town() {
             D2Game::GAME::Level::EnsureDrlgActLoaded(pGame, 0);
             int nX = 0;
             int nY = 0;
-            D2RoomStrc * pRoom = D2Common::DUNGEON::Dungeon::SpawnUnit(pGame->pAct[0], LEVEL_RogueEncampment, 0, &nX, &nY, 1);
+            ROOM * pRoom = D2Common::DUNGEON::Dungeon::SpawnUnit(pGame->pAct[0], LEVEL_RogueEncampment, 0, &nX, &nY, 1);
             if (pRoom) {
                 tWhere.pGame = pGame;
                 tWhere.pRoom = pRoom;

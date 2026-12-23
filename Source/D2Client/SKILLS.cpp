@@ -191,7 +191,7 @@ BOOL __fastcall CltDoFuncMultiMissileDirected(D2UnitStrc * pUnit, eD2Skills eSki
       return 0;
     }
 
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom || D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom)) {
       bInTown = 1;
@@ -370,7 +370,7 @@ void __fastcall CreateMissileWithGfx(D2UnitStrc * pUnit, uint32_t nSeed, eMissil
     sSkillArg.eSkillNo = eSkill;
     sSkillArg.nSkillLevel = nSkillLevel;
     sSkillArg.nMissileTxtNo = pMissileId;
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     for (int i = 0; i < nMaxDistSq; i++) {
       int nDeltaX = nCount - D2_SeedRollLimited(&sSeed, nRange);
       int nDeltaY = nCount - D2_SeedRollLimited(&sSeed, nRange);

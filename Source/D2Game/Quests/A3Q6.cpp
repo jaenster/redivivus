@@ -52,7 +52,7 @@ uint8_t __fastcall IsBlackenedTempleNotDone(::SGAMEDATA * pGame) {
 // 1.14d mac: 002326cf
 uint32_t __fastcall CheckDuranceOfHateLevel2(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheBlackenedTemple);
-    D2RoomStrc* pUnitRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pUnitRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (pUnitRoom) {
       eD2LevelId eLevelId;
       eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pUnitRoom);
@@ -170,7 +170,7 @@ BOOL __fastcall PlayerCheckDuranceLevel3Complete(::SGAMEDATA * pGame, D2UnitStrc
     bool bQuestState;
     D2QuestDataStrc* pGuardianQuestData;
     D2BitBufferStrc* pBitBuffer = D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[pGame->nDifficulty];
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (pRoom) {
       eD2LevelId eLevelId;
       /* GetQuestState(Guardian=0x16, Completed=0): skip players who already finished
@@ -499,7 +499,7 @@ void __fastcall PartyMemberSetCompleted(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }

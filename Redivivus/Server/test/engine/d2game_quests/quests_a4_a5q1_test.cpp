@@ -449,7 +449,7 @@ TEST_CASE("quests: A5Q1 Shenk's death credits nearby players and locks out the r
     CHECK_FALSE(Has(pRecord, QUEST_SiegeOnHaggorath, QUESTSTATE_RewardAwaits));
     // An adjacent room counts.
     ClearSiege(pRecord);
-    D2RoomStrc ** ppNear = nullptr;
+    ROOM ** ppNear = nullptr;
     int nNear = 0;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(D2Common::Units::UnitGetRoom(tKiller.pUnit), &ppNear, &nNear);
     for (int i = 0; i < nNear; i++) {

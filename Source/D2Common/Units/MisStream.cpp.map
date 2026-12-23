@@ -114,7 +114,7 @@
       "usedTypes": [
         "D2DynamicPathStrc",
         "D2PathPointStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eCollisionFlags",
         "fpHit",

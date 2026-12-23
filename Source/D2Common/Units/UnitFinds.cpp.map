@@ -22,7 +22,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "int32_t"
       ],
@@ -56,8 +56,8 @@
         "DrlgRoomGetAdjacentRoomsList"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2RoomStrc *",
+        "ROOM",
+        "ROOM *",
         "D2UnitStrc",
         "eD2UnitType",
         "int32_t"
@@ -94,7 +94,7 @@
       ],
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
-        "D2RoomStrc",
+        "ROOM",
         "int32_t"
       ],
       "dh": "68d47cb2",
@@ -133,7 +133,7 @@
       ],
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
-        "D2RoomStrc",
+        "ROOM",
         "int32_t"
       ],
       "dh": "90ff2df6",
@@ -173,7 +173,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitFindArgStrc",
         "D2UnitStrc",
         "D2UnitStrc *",
@@ -221,8 +221,8 @@
         "exit"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2RoomStrc *",
+        "ROOM",
+        "ROOM *",
         "D2UnitStrc",
         "fpUnitTest",
         "int32_t"
@@ -306,7 +306,7 @@
       ],
       "usedTypes": [
         "D2PoolManagerStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitFindArgStrc",
         "D2UnitFindDataStrc",
         "D2UnitFindsStrc",
@@ -398,7 +398,7 @@
       ],
       "usedTypes": [
         "D2MissilesTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitFindArgStrc",
         "D2UnitStrc",
         "eCollisionFlags",
@@ -442,7 +442,7 @@
         "sExpandUnitFinds"
       ],
       "usedTypes": [
-        "D2RoomStrc *",
+        "ROOM *",
         "D2UnitFindDataStrc",
         "D2UnitStrc",
         "int32_t",

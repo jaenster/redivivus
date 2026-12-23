@@ -272,7 +272,7 @@ BOOL __fastcall SrvStFuncHydra(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skill
     bool bHasTarget;
     uint32_t nTargetX;
     uint32_t nTargetY;
-    D2RoomStrc* pTargetRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pTargetRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pTargetRoom) {
       return 0;
     }
@@ -713,7 +713,7 @@ void __fastcall BlazePath(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     BOOL bIsInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
     if (bIsInTown) {
       return;
@@ -762,8 +762,8 @@ BOOL __fastcall SrvDoFuncFireWall(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Sk
       return 0;
     }
 
-    D2RoomStrc* pUnitRoom = D2Common::Units::UnitGetRoom(pUnit);
-    D2RoomStrc* pRoom = D2Common::Collision::DungeonFindRoomGame(pUnitRoom, nX, nY);
+    ROOM* pUnitRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Collision::DungeonFindRoomGame(pUnitRoom, nX, nY);
     if (D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom)) {
       return 0;
     }
@@ -927,7 +927,7 @@ BOOL __fastcall SrvDoFuncTeleport(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Sk
     uint32_t nCursorX;
     uint32_t nCursorY;
     SkillsServer::GetTargetOrCursorPos(pGame, pUnit, &nCursorX, &nCursorY);
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }
@@ -981,7 +981,7 @@ static D2UnitStrc * __stdcall sCreateMissileAtTarget(::SGAMEDATA * pGame, eMissi
       return nullptr;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit2);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit2);
     BOOL bIsInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
     if (bIsInTown) {
       return nullptr;
@@ -1190,7 +1190,7 @@ BOOL __fastcall SrvDoFuncHydra(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skill
       return 0;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }

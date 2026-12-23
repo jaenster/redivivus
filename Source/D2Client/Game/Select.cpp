@@ -21,7 +21,7 @@
 #include "Source/D2Common/D2InventoryStrc.h"
 #include "Source/D2Common/D2MonStatsTxt.h"
 #include "Source/D2Common/D2RoomExStrc.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2SkillStrc.h"
 #include "Source/D2Common/D2SkillsTxt.h"
 #include "Source/D2Common/D2StatListExStrc.h"
@@ -643,7 +643,7 @@ static D2UnitStrc * __stdcall FindTargetInFacingDirection(D2UnitStrc * pPlayerUn
     D2UnitStrc* pTargetUnit;
     eD2UnitType eUnitType;
     uint32_t nDirBase = D2Common::Units::PathGetCurrentDirection(pPlayerUnit_lcl) >> 3;
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pPlayerUnit_lcl);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pPlayerUnit_lcl);
     for (int i = 0; i < (int)_countof(gaTargetSelectionAngleTable); i++) {
       uint32_t nDirIdx = gaTargetSelectionAngleTable[i] + nDirBase & 7;
       eUnitType = UnitGetType(pPlayerUnit_lcl);
@@ -713,7 +713,7 @@ static D2UnitStrc * __stdcall sGetTargetCoords(int * pnOutX, D2UnitStrc * pUnit,
       ptCoord.y = *pnOutY;
     }
 
-    D2RoomStrc* pRoom = UNIT::CUnit::GetCurrentRoom();
+    ROOM* pRoom = UNIT::CUnit::GetCurrentRoom();
     if (!pRoom) {
       return pUnit;
     }
@@ -884,7 +884,7 @@ void __stdcall UpdateSelectedUnit() {
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pPlayerUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pPlayerUnit);
     if (!pRoom) {
       return;
     }
@@ -899,7 +899,7 @@ void __stdcall UpdateSelectedUnit() {
     D2Common::Drlg::Transform::CoordsMapToScreen(&nPlayerScreenX, &nPlayerScreenY);
 
     D2UnitStrc* pBestUnit = 0;
-    D2RoomStrc** ppRoomList;
+    ROOM** ppRoomList;
     uint32_t nRoomCount;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppRoomList, (int*)&nRoomCount);
     for (uint32_t nRoomIndex = 0; nRoomIndex < nRoomCount; ++nRoomIndex) {

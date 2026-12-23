@@ -26,7 +26,7 @@ struct D2DrlgRoomExRoomTileNodeStrc;
 struct D2DrlgTileGridStrc;
 struct D2PresetUnitStrc;
 struct D2RoomCoordListStrc;
-struct D2RoomStrc;
+struct ROOM;
 
 // Data types
 #ifndef D2_DEFINED_D2DrlgCoordListStrc
@@ -64,7 +64,7 @@ struct D2RoomExStrc {
     /* 0x24 */ struct D2RoomExStrc * pRoomExNext; // Next room in level list
     /* 0x28 */ int eRoomExFlags; // D2DrlgRoomFlags bitmask
     /* 0x2C */ int nDrlgRoomsExNearCount; // Number of near rooms
-    /* 0x30 */ struct D2RoomStrc * pRoom; // Active room (struct D2RoomStrc*), NULL when not tiled
+    /* 0x30 */ struct ROOM * pRoom; // Active room (struct ROOM*), NULL when not tiled
     /* 0x34 */ D2DrlgCoordsStrc sCoords; // Room coordinates: WorldPosition.x/y, WorldSize.x/y
     /* 0x44 */ uint8_t fRoomStatus; // Room activation status/priority (0-4)
     /* 0x45 */ uint8_t field_0x45;

@@ -718,7 +718,7 @@
       "usedTypes": [
         "D2ObjectOperateFnArg",
         "D2QuestDataStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
         "D2UnitDataPlayerStrc",
         "D2UnitStrc",

@@ -17,6 +17,24 @@ const char * const kLabelNames[] = {"none", "own", "ownarray", "link", "backref"
                                     "infra", "client", "undefined", "unread"};
 const char kKindLetters[] = {'S', 'P', 'F', 'T', 'U', 'K'};
 
+// Records the tree has renamed. A log describes its schema by the names of its day, and Migrate matches
+// records by name: a description is read with the current names.
+const struct {
+    const char * szOld;
+    const char * szNew;
+} kRenamedRecords[] = {
+    {"D2RoomStrc", "ROOM"},
+};
+
+std::string CurrentRecordName(const std::string & sName) {
+    for (const auto & r : kRenamedRecords) {
+        if (sName == r.szOld) {
+            return r.szNew;
+        }
+    }
+    return sName;
+}
+
 std::vector<std::string> Split(const std::string & s) {
     std::vector<std::string> a;
     size_t i = 0;
@@ -158,7 +176,7 @@ bool ParseDesc(const std::string & sText, SchemaDesc * pDesc, std::string * psEr
         } else if (k == "r" && t.size() >= 4) {
             d.aRecords.emplace_back();
             pRec = &d.aRecords.back();
-            pRec->sName = t[1];
+            pRec->sName = CurrentRecordName(t[1]);
             pRec->nSize = (uint32_t)Num(t[2]);
             pRec->nFlags = (uint8_t)Num(t[3]);
         } else if (k == "f" && t.size() >= 13) {

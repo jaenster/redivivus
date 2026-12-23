@@ -59,14 +59,14 @@ namespace {
 
 // A room's collision cells as the fixture left them.
 struct FloorGrid {
-    D2RoomStrc * pRoom = nullptr;
+    ROOM * pRoom = nullptr;
     D2RoomCollisionGridStrc * pGrid = nullptr;
     std::vector<eCollisionFlags> aCells;
 };
 
 struct ItemFixture {
     ::SGAMEDATA * pGame = nullptr;
-    D2RoomStrc * pRoom = nullptr;
+    ROOM * pRoom = nullptr;
     D2UnitStrc * pVictim = nullptr;
     D2UnitStrc * pAttacker = nullptr;
     int nX = 0;
@@ -96,7 +96,7 @@ void ResetGameRolls(uint32_t nSeed, uint8_t nDifficulty) {
 // left. The golden file is one run from the fixture's floor: every run of the matrix puts it back first.
 void KeepFloor() {
     gEngine.aFloor.clear();
-    for (D2RoomStrc * p = gEngine.pRoom->pDrlgAct->pRoom; p; p = p->pDrlgRoomNext) {
+    for (ROOM * p = gEngine.pRoom->pDrlgAct->pRoom; p; p = p->pDrlgRoomNext) {
         if (D2RoomCollisionGridStrc * g = p->pCollisionGrid) {
             const eCollisionFlags * a = g->pMapStart;
             gEngine.aFloor.push_back(FloorGrid{p, g, std::vector<eCollisionFlags>(a, a + (size_t)g->sCoords.dwXSize * g->sCoords.dwYSize)});
@@ -128,7 +128,7 @@ bool ItemGame() {
     D2Game::GAME::Level::EnsureDrlgActLoaded(pGame, 0);
     int nX = 0;
     int nY = 0;
-    D2RoomStrc * pRoom = D2Common::DUNGEON::Dungeon::SpawnUnit(pGame->pAct[0], LEVEL_RogueEncampment, 0, &nX, &nY, 1);
+    ROOM * pRoom = D2Common::DUNGEON::Dungeon::SpawnUnit(pGame->pAct[0], LEVEL_RogueEncampment, 0, &nX, &nY, 1);
     if (!pRoom) {
         fprintf(stderr, "item cases: no spawn room in the Rogue Encampment\n");
         return false;

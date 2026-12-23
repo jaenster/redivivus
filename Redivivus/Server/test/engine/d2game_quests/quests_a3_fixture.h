@@ -47,7 +47,7 @@ constexpr uint32_t kSoulstone = 0x2073736d;// "mss "
 
 // The level the player's room belongs to (0 without a room).
 inline int LevelOf(D2UnitStrc * pUnit) {
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(pUnit);
     return pRoom ? (int)D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom) : 0;
 }
 
@@ -101,7 +101,7 @@ inline void FreeSpawned(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     if (!pUnit) {
         return;
     }
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (pRoom) {
         D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, UnitGetType(pUnit), UnitGetId(pUnit));
     }
@@ -117,7 +117,7 @@ inline void FreeMonsterByGuid(::SGAMEDATA * pGame, uint32_t nGuid) {
 class ScopedObject {
 public:
     ScopedObject(TestPlayer & tPlayer, int nClass, int nDx = 4, int nDy = 4) : mpGame(tPlayer.pGame) {
-        D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
+        ROOM * pRoom = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
         if (pRoom) {
             // Kept inside the player's room: a unit placed outside its room halts (sDrlgRoomCheckUnitPosition).
             D2DrlgRoomCoordsStrc tCoords;

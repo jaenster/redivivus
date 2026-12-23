@@ -91,7 +91,7 @@ inline bool HasChat(const std::vector<uint8_t> & aStream, const char * szText) {
 
 // A monster of MonStats row nClass spawned beside the player the way quests spawn theirs.
 inline D2UnitStrc * MonsterNear(TestPlayer & tPlayer, uint32_t nClass, int nDx = 3, int nDy = 3) {
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
     if (!pRoom) {
         return nullptr;
     }
@@ -102,7 +102,7 @@ inline D2UnitStrc * MonsterNear(TestPlayer & tPlayer, uint32_t nClass, int nDx =
 // An object of objects.txt row nClass spawned beside the player (SpawnUnitByType, as the room
 // presets spawn theirs); null when the spot refused it.
 inline D2UnitStrc * ObjectNear(TestPlayer & tPlayer, int nClass, int nDx = 4, int nDy = 4) {
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
     if (!pRoom) {
         return nullptr;
     }

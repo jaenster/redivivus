@@ -12,7 +12,7 @@
 #include "Source/D2Common/D2MissilesTxt.h"
 #include "Source/D2Common/D2MonStatsTxt.h"
 #include "Source/D2Common/D2RoomExStrc.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2SeedStrc.h"
 #include "Source/D2Common/D2SkillArgStrc.h"
 #include "Source/D2Common/D2SkillStrc.h"
@@ -464,7 +464,7 @@ void __stdcall SeedRollChampionPack(D2SeedStrc * pSeed, D2MonsterRegionFieldStrc
 
 // Selects a random monster type from a D2MonsterRegionStrc using weighted random selection on the region's rarity table. On Normal difficulty with bUseUMon!=0, picks from the level's unique-monster (umon) list instead. Handles spawn-replacement: if the chosen monster has a spawn entry and placespawn!=0, probabilistically substitutes the spawn variant. Writes the chosen D2MonStatsTxt pointer to ppMonStatLine and returns the class index, or returns 0/NULL if the region is empty.
 // 1.14d mac: 001d9914
-int32_t __fastcall MonRegionRollRandomMonsterType(::SGAMEDATA * pGame, D2MonsterRegionStrc * pMonsterRegion, D2RoomStrc * pRoom, D2MonStatsTxt * * ppMonStatLine, uint8_t byBaseClassChance, int32_t bUseUMon) {
+int32_t __fastcall MonRegionRollRandomMonsterType(::SGAMEDATA * pGame, D2MonsterRegionStrc * pMonsterRegion, ROOM * pRoom, D2MonStatsTxt * * ppMonStatLine, uint8_t byBaseClassChance, int32_t bUseUMon) {
     D2SeedStrc* pSeed = pRoom ? &pRoom->sSeed : nullptr;
     if (bUseUMon && !pGame->nDifficulty) {
       D2LevelsTxt* pLevelsTxt = D2Common::DATATBLS::LvlTbls::LevelsGetLine(pMonsterRegion->eLevelId);
@@ -507,7 +507,7 @@ int32_t __fastcall MonRegionRollRandomMonsterType(::SGAMEDATA * pGame, D2Monster
 }
 
 // 1.14d mac: 001d9abe
-int * __fastcall RollRoomSeed(D2RoomStrc * pRoom) {
+int * __fastcall RollRoomSeed(ROOM * pRoom) {
     D2SeedStrc* pSeed = pRoom ? &pRoom->sSeed : 0;
     D2_SeedRoll(pSeed);
     return (int*)gapSkillDispatchTableBase;
@@ -515,7 +515,7 @@ int * __fastcall RollRoomSeed(D2RoomStrc * pRoom) {
 
 // Determines how many unique/boss monsters to spawn for pMonterRegion in pRoom. If current unique count is below nBossMin and the room density roll (spawned/total rooms) passes, returns 0 (skip). If below nBossMax and a 6% roll passes, returns 0. Otherwise returns 1 (spawn normal) or 2 (spawn extra) based on a 35% random threshold using the room seed.
 // 1.14d mac: 001d9af1
-int32_t __fastcall MonsterRegionCheckSpawnDensity(D2MonsterRegionStrc * pMonterRegion, D2RoomStrc * pRoom) {
+int32_t __fastcall MonsterRegionCheckSpawnDensity(D2MonsterRegionStrc * pMonterRegion, ROOM * pRoom) {
     D2SeedStrc* pSeed;
     int nTotalLevelRooms;
     uint32_t sNextSeed;
@@ -642,7 +642,7 @@ BOOL __fastcall IdentifyScrollSpell(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2U
 // 1.14d mac: 0025af65
 BOOL __fastcall TownPortalScrollSpell(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pItem, D2UnitStrc * pTarget, int nX, int nY, eD2Skills eSkill) {
     eAct nAct;
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     eD2LevelId eLevelId;
     BOOL bInTown;
     D2UnitStrc* pPrevPortalOwner;
@@ -2255,7 +2255,7 @@ BOOL __fastcall ReanimateMonsterCallback(::SGAMEDATA * pGame, uint32_t nUnitEven
     int32_t nCollY = D2Common::Units::GetXPosFromDynamicPathUnit(pAttacker);
     int32_t nCorpseSpawnX = nCollY;
     int32_t nCorpseY = D2Common::Units::GetYPosFromDynamicPathUnit(pAttacker);
-    D2RoomStrc* pTargetRoom = D2Common::Units::UnitGetRoom(pAttacker);
+    ROOM* pTargetRoom = D2Common::Units::UnitGetRoom(pAttacker);
     pTargetRoom = D2Common::Collision::DungeonFindRoomGame(pTargetRoom, nCollY, nCorpseY);
     if (!pTargetRoom) {
       return 0;

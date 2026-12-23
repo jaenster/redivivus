@@ -356,7 +356,7 @@
         "D2DrlgRoomCoordsStrc",
         "D2QuestDataA1Q4Strc",
         "D2QuestDataStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "POINT",
         "SGAMEDATA",
@@ -900,7 +900,7 @@
       ],
       "usedTypes": [
         "D2QuestDataStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2LevelId"
@@ -984,7 +984,7 @@
       "usedTypes": [
         "D2QuestDataA1Q4Strc",
         "D2QuestDataStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "POINT",
         "SGAMEDATA",
@@ -1163,8 +1163,8 @@
         "D2QuestDataA1Q4Strc",
         "D2QuestDataA1Q4SubStrc",
         "D2QuestDataStrc",
-        "D2RoomStrc",
-        "D2RoomStrc *",
+        "ROOM",
+        "ROOM *",
         "D2UnitDataPlayerStrc",
         "D2UnitStrc",
         "POINT",
@@ -1617,7 +1617,7 @@
         "InitUpdateEventAttachEventSound"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitDataPlayerStrc",
         "D2UnitStrc",
         "POINT",
@@ -1740,7 +1740,7 @@
       "usedTypes": [
         "D2QuestDataA1Q4Strc",
         "D2QuestDataStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eD2LevelId",
         "eD2MonsterAnimMode",
@@ -1811,7 +1811,7 @@
       "usedTypes": [
         "D2QuestDataA1Q4Strc",
         "D2QuestDataStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA"
       ],
@@ -1923,7 +1923,7 @@
       "usedTypes": [
         "D2ObjectInitFnArg",
         "D2QuestDataStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "POINT",
         "SGAMEDATA"

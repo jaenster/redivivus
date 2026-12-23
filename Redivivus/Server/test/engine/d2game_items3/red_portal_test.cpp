@@ -16,7 +16,7 @@ constexpr int kRedPortal = 0x3c;
 D2UnitStrc * SpawnIn(::SGAMEDATA * pGame, int32_t eLevel) {
     int nX = 0;
     int nY = 0;
-    D2RoomStrc * pRoom = EngineTest::PopulatedRoom(pGame, eLevel, &nX, &nY);
+    ROOM * pRoom = EngineTest::PopulatedRoom(pGame, eLevel, &nX, &nY);
     if (!pRoom) {
         // The level's entry spot, as InitLevel's SpawnUnit picks one.
         const int nAct = (int)D2Common::Drlg::GetActNoFromLevelNumber((eD2LevelId)eLevel);

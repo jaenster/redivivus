@@ -1089,7 +1089,7 @@
         "memset"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "eD2LevelId",
         "uint32_t",
         "uint8_t"

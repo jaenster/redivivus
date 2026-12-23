@@ -38,7 +38,7 @@ BOOL __fastcall CltDoFuncMonResetAnimSpeed(D2UnitStrc * pUnit, eD2Skills eSkill,
 // Client-side skill start function for monsters: initialises the monster's animation mode, marks it targetable, spawns its client-side missile (cltmissilea from Skills.txt, swapping to cltmissileb in Act II), then finds a free collision-clear tile near the unit and registers SMALL_UNIT_PRESENCE collision there. Returns TRUE if the unit is successfully placed with collision, FALSE otherwise. Used as a SkillsCltStFunc table entry for monster skills that visually fire a missile on the client while the server handles damage.
 // 1.14d mac: 0008c9a4
 BOOL __fastcall CltStFuncMonInitAndSpawnCltMissile(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     eD2LevelId eLevelId;
     POINT ptSpawnPos;
     short int sMissileB;
@@ -415,7 +415,7 @@ BOOL __fastcall CltStFuncMonSummonSpawnSetCollision(D2UnitStrc * pUnit, eD2Skill
     D2Common::Skills::SetParam2(pSkill, nSpawnY);
     D2Common::Skills::SetParam3(pSkill, nSpawnX);
     nSummonResult = nSpawnX;
-    D2RoomStrc* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nSpawnY, nSummonResult);
+    ROOM* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nSpawnY, nSummonResult);
     D2Common::Collision::AddCollisionType(pRoom, nSpawnY, nSpawnX, COLLISION_PATTERN_SMALL_UNIT_PRESENCE, 0x100);
     return 1;
 }
@@ -435,7 +435,7 @@ BOOL __fastcall CltDoFuncMonRemoveCollisionAtParam(D2UnitStrc * pUnit, eD2Skills
 
     D2Common::Skills::SetParam2(pSkill, 0);
     D2Common::Skills::SetParam3(pSkill, 0);
-    D2RoomStrc* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nX, nY);
+    ROOM* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nX, nY);
     if (pRoom) {
       D2Common::Collision::RemoveCollisionType(pRoom, nX, nY, COLLISION_PATTERN_SMALL_UNIT_PRESENCE, 0x100);
       return 1;
@@ -1919,7 +1919,7 @@ D2UnitStrc * __fastcall CltCreateSpiderLay(D2UnitStrc * pUnit) {
     D2DynamicPathStrc* pPath = pUnit->pPath.pDynamicPath;
     if (pPath && D2Common::PATH::Path::Get8FlagsFromDynamicPath(pPath)) {
       int32_t nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, D2Common::Skills::GetSkillByEnum(pUnit, SKILL_SpiderLay), 1);
-      D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+      ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
       int32_t nUnitX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
       int32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
       uint8_t nDirOffset[8];

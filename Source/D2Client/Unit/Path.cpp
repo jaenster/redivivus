@@ -21,7 +21,7 @@
 #include "Source/D2Common/D2DynamicPathStrc.h"
 #include "Source/D2Common/D2InventoryStrc.h"
 #include "Source/D2Common/D2RoomExStrc.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2StatListExStrc.h"
 #include "Source/D2Common/D2UnitStrc.h"
 #include "Source/D2Common/DataTbls/AnimTbls.h"
@@ -233,7 +233,7 @@ void __fastcall MoveUnitToPoint(D2UnitStrc * pUnit, uint16_t nX, uint16_t nY, ui
 
     pUnit->uSideData.pClientSide.nLastClickX = nX;
     pUnit->uSideData.pClientSide.nLastClickY = nY;
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     int32_t bMove = 0;
     const int32_t nCurX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
     const int32_t nCurY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
@@ -314,7 +314,7 @@ void __fastcall MoveUnitToPoint(D2UnitStrc * pUnit, uint16_t nX, uint16_t nY, ui
       }
     }
 
-    D2RoomStrc* pNewRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, nX, nY);
+    ROOM* pNewRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, nX, nY);
     if (!pNewRoom) {
       pNewRoom = D2Common::DUNGEON::Dungeon::FindRoomBySubtileCoordinates(GAME::Game::sgpDrlgAct, nX, nY);
       if (!pNewRoom) {
@@ -329,9 +329,9 @@ void __fastcall MoveUnitToPoint(D2UnitStrc * pUnit, uint16_t nX, uint16_t nY, ui
 
     if (UnitGetType(pUnit) == UNIT_PLAYER) {
       // codegen-chosen: the coordinates go out as full words through a cast of the callee; it reads only the low half
-      ((void (__fastcall *)(D2UnitStrc *, D2RoomStrc *, int32_t, int32_t))&Player::WarpPlayerAndContinueMove)(pUnit, pNewRoom, nX, nY);
+      ((void (__fastcall *)(D2UnitStrc *, ROOM *, int32_t, int32_t))&Player::WarpPlayerAndContinueMove)(pUnit, pNewRoom, nX, nY);
     } else {
-      ((BOOL (__stdcall *)(D2DynamicPathStrc *, D2UnitStrc *, D2RoomStrc *, int32_t, int32_t))&D2Common::PATH::Path::MoveUnitToRoomPosition)(pUnit->pPath.pDynamicPath, pUnit, pNewRoom, nX, nY);
+      ((BOOL (__stdcall *)(D2DynamicPathStrc *, D2UnitStrc *, ROOM *, int32_t, int32_t))&D2Common::PATH::Path::MoveUnitToRoomPosition)(pUnit->pPath.pDynamicPath, pUnit, pNewRoom, nX, nY);
     }
 }
 

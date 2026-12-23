@@ -18,7 +18,7 @@
 struct D2CreateMonsterUnitStrc;
 struct D2GfxInfoStrc;
 struct D2ObjectsTxt;
-struct D2RoomStrc;
+struct ROOM;
 struct D2ServerCmdStrc;
 struct D2SkillStrc;
 struct D2UnitStrc;
@@ -57,7 +57,7 @@ void __fastcall FacePlayer(struct D2UnitStrc * pUnit);
 void __fastcall TurnPlayerToFaceUnit(struct D2UnitStrc * pUnit);
 // Returns TRUE if the player unit's current animation mode allows an incoming skill-interrupt. Returns FALSE immediately if the player is holding a cursor item. Blocks interrupts during Death, GetHit, Attack, Block, Cast, Throw, Kick, Dead, KnockBack, and class-specific Skill modes (Paladin Skill1, Assassin Skill2, Barb/Assassin/Druid Skill3-4). For Sequence mode, delegates to sSkillIsSequenceInputReady.
 BOOL __fastcall PlayerCanBeInterrupted(struct D2UnitStrc * pUnit, struct D2SkillStrc * pSkill);
-struct D2RoomStrc * __stdcall GetCurrentRoom();
+struct ROOM * __stdcall GetCurrentRoom();
 // On period-of-day change, refresh object auto-light state across object lists.
 void __stdcall UpdateObjectAutoLightOnPeriodChange();
 struct D2ServerCmdStrc * __fastcall GetServerCmd(struct D2UnitStrc * pUnit);
@@ -72,7 +72,7 @@ void __fastcall FreeLightMap(struct D2UnitStrc * pUnit);
 void __fastcall IterateServerUnitsWithCallback(fnUnitIterCallback pfnCallback);
 void __fastcall IterateMissilesWithCallback(fnUnitIterCallback pfnCallback);
 void __fastcall IterateItemsWithCallback(fnUnitIterCallback pfnCallback);
-uint16_t * __fastcall RoomGetWarpDestinationName(struct D2RoomStrc * pRoom, struct D2UnitStrc * pWarpUnit);
+uint16_t * __fastcall RoomGetWarpDestinationName(struct ROOM * pRoom, struct D2UnitStrc * pWarpUnit);
 // Returns the localized display name (WCHAR*) of a unit by its type. Monsters: returns the player-owner override name if set, else the monstats NameStr locale string. Items: the items.txt wNameStr locale string. Objects: for open-warp objects walks the current and adjacent rooms to find the linked warp unit and returns its destination name; for shrines returns the shrine name string, for lockable/locked objects a generic locked string, doors map their anim mode to closed/open/destroyed strings, otherwise the objects.txt NameWideString. Halts (unrecoverable error) if pUnit is NULL; returns NULL for unknown unit types.
 uint16_t * __fastcall GetName(struct D2UnitStrc * pUnit);
 uint32_t __fastcall DecrementGfxTimer(struct D2UnitStrc * pUnit);
@@ -93,7 +93,7 @@ uint32_t __fastcall SkillIsTargetAlliedUnit(struct D2UnitStrc * pUnit, struct D2
 // Single-player only (halts otherwise): copies an incoming server-authoritative dynamic path snapshot onto the corresponding local client unit's path. Resolves the local unit by type/GUID via QServerFindUnitInFirstActiveGame, then bulk-copies coords, screen pos, path points, target/prev/saved targets, velocity/acceleration, distance, direction vectors and the 0x20 path flags from the local path into the server-path buffer (pServerPath), fixing up the room via DungeonFindRoomGame + GetCollisionTypeAt if the tile changed. Then reconciles animation mode (Neutral/Walk/Run/Town* transitions, town-awareness) and skill-cast flags between the two paths and triggers a unit update. Clears the path's 0x2000 flag on exit. Effectively the SP-loopback bridge keeping client and 'server' unit paths in sync.
 void __fastcall SyncPathFromServer(struct D2UnitStrc * pDynamicPath);
 int16_t __fastcall GetPlayerUnitPartyId(struct D2UnitStrc * pUnit);
-struct D2RoomStrc * __fastcall FindRoom(int32_t nX, int32_t nY);
+struct ROOM * __fastcall FindRoom(int32_t nX, int32_t nY);
 // Client-side teleport/warp of a unit to (nX,nY). Clears selection if moving the local player, finds the destination room, and validates the unit is alive and not in a death/kick anim. For the local player it also handles cross-room perspective (GetNoPer -> SetPerspectiveCapable), act-palette reload when crossing into a level with a different Pal, dungeon pop updates, and optional warp-fade timer (bWarpFade, skipped if current skill has flag 0x40). Snaps to a free collision-valid coordinate via GetFreeCoordinatesWithNeighboorRooms, refreshes the automap, clears weather particles for the player, and sends an idle-player message. Halts via Fog::ErrorManager on invalid path/room/collision states.
 void __fastcall TeleportUnitToPosition(struct D2UnitStrc * pUnit, int32_t nX, int32_t nY, int32_t bWarpFade);
 // Frees every unit in all server-side and client-side unit hash tables (128 buckets each, all 5 unit types), following gFreeUnitsOrder. Calls FreeAny on each unit and clears the bucket entry. Called during game teardown.
@@ -113,7 +113,7 @@ struct D2UnitStrc * __fastcall CreateObject(int32_t nUnitGUID, int32_t nClassId,
 // Client-side monster unit creation from a network create-monster packet. 00466723 is MOV EAX,ESI immediately before the epilogue: it returns the unit it made, and 0045f40c stores that into ESI and tests it. Typed void, the created monster was thrown away and sSCmd_NewMonsterEx read an uninitialised pUnit. The SIXTH parameter is real: 00466429 is CMP dword ptr [EBP+0x14],EBX - a client-unit flag at Stack[0x10]. Omitting it made the reconstruction read it as an uninitialised local and take the wrong branch.
 struct D2UnitStrc * __fastcall CreateMonster(struct D2CreateMonsterUnitStrc * pCreateData, uint8_t * pItemSeed, uint8_t * pMonUModList, uint16_t nNameSeed, int16_t nBossId, int32_t bClientUnit);
 struct D2UnitStrc * __fastcall CreateMissileOrMonster(int32_t nMonstatId, int32_t nX, int32_t nY, eD2UnitType eUnitType, int32_t nItemAnimMode);
-void __fastcall CreateUnitsForMissiles(struct D2RoomStrc * pRoom);
+void __fastcall CreateUnitsForMissiles(struct ROOM * pRoom);
 // Client-side hit-test: determines whether a screen-space click at (nClickX,nClickY) lands on the given unit and whether that unit is a valid selection/interaction target for the local player. Honors split-screen border halves, skips uninteractable/hidden units, validates interactability (CanInteractWith / owned-pet / allied / active-skill select proc), then performs geometric containment using monster hit-test rectangle (monstats2 noGfxHitTest box), object collision/door sprite bounds, item run-mode + hold-alt rules, warp click areas, or per-piece sprite-bounds iteration for multi-piece gfx. Returns nonzero if the click selects the unit, 0 otherwise. pObjectsTxt out-param scratch.
 // @sourcefile .\UNIT\CUnit.cpp
 uint32_t __fastcall HitTestScreen(struct D2UnitStrc * pUnit, int32_t nClickX, int32_t nClickY, struct D2ObjectsTxt * pObjectsTxt);

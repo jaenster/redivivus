@@ -991,7 +991,7 @@ BOOL __fastcall SrvDoFuncHurricane(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2S
       return 0;
     }
     if (!(pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
-      D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+      ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
       if (pRoom && D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom)) {
         D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)pSkillTxt->aurastate);
         if (pStatList) {
@@ -1014,7 +1014,7 @@ BOOL __fastcall SrvDoFuncHurricane(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2S
     const int nFrame = D2Common::Skills::GetSkilParam3(eSkill) + pGame->dwGameFrame;
     GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ACTIVESTATE, eSkill);
     GAME::Event::SetEvent(pGame, pUnit, 5, nFrame, eSkill, nSkillLvl);
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom || D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom)) {
       return 0;
     }
@@ -1041,7 +1041,7 @@ BOOL __fastcall SrvDoFuncArmageddonTick(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
       return 0;
     }
     if (!(pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
-      D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+      ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
       if (pRoom && D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom)) {
         D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)pSkillTxt->aurastate);
         if (pStatList) {
@@ -1077,7 +1077,7 @@ BOOL __fastcall SrvDoFuncArmageddonTick(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     const int nFrame = D2Common::Skills::GetSkilParam3(eSkill) + pGame->dwGameFrame;
     GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ACTIVESTATE, eSkill);
     GAME::Event::SetEvent(pGame, pUnit, 5, nFrame, eSkill, nSkillLvl);
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom || D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom)) {
       return 0;
     }

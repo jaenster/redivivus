@@ -1523,7 +1523,7 @@ TEST_CASE_FIXTURE(ReplayIsolation, "replay: a roof tile's coord-list pointer is 
     Session s;
     REQUIRE(s.Join("rooftile"));
     D2RoomExStrc * pRoomEx = nullptr;
-    for (D2RoomStrc * pRoom = s.pGame->pAct[0] ? s.pGame->pAct[0]->pRoom : nullptr; pRoom && !pRoomEx; pRoom = pRoom->pDrlgRoomNext) {
+    for (ROOM * pRoom = s.pGame->pAct[0] ? s.pGame->pAct[0]->pRoom : nullptr; pRoom && !pRoomEx; pRoom = pRoom->pDrlgRoomNext) {
         if (pRoom->pRoomEx && pRoom->pRoomEx->pRoomTiles && pRoom->pRoomTiles == &pRoom->pRoomEx->pRoomTiles->sRoomTiles) {
             pRoomEx = pRoom->pRoomEx;
         }

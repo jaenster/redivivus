@@ -109,7 +109,7 @@ static void __fastcall EquipFromClassTable(D2UnitStrc * pUnit) {
 // Called when a server monster is created (from CreateMonster) to wire up quest behavior based on the monster's base class id (resolved through MonStats BaseId). Dispatches per boss/quest-monster: attaches the relevant quest record to the unit (AttachToUnitByQuestId, e.g. Andariel->SistersToTheSlaughter, Radament->RadamentsLair, Summoner->TheSummoner, Diablo->TerrorsEnd, Baal->EveOfDestruction, Izual->TheFallenAngel, Hephasto->HellsForge, Nihlathak->BetrayalOfHaggorath, Anya-on-mount->RescueOnMountArreat) and/or applies fixed monster umods via InitUmods, sets unit flags (SUMMONER, NOTC), or special-cases (NM/Hell clone ids 0x2c0-0x2c5 get extra umods; act bosses get equip/umods; Q12 death dispatch by position). No-op for ordinary monsters.
 static void __fastcall OnCreateAttachQuests(D2UnknownCreateMonsterStrc * pQuestEventArg, D2UnitStrc * pMonster) {
     ::SGAMEDATA* pGame = pQuestEventArg->pGame;
-    D2RoomStrc* pRoom = pQuestEventArg->pRoom;
+    ROOM* pRoom = pQuestEventArg->pRoom;
     int32_t nClassId = pQuestEventArg->nClassId;
     D2MonStatsTxt* pMonStats = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nClassId);
     int32_t nBaseId;
@@ -332,7 +332,7 @@ D2UnitStrc * __fastcall SpawnMonsterAtUnit(::SGAMEDATA * pGame, D2UnitStrc * pUn
 
 // 1.14d mac: 001e2a05
 D2UnitStrc * __fastcall SpawnMonsterBase(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nMonsterId, eD2MonsterAnimMode eMode, int32_t nSpawnRadius, int16_t nFlags) {
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::GetLevelIdFromPopulatedRoom(pRoom);
     if (eLevelId == LEVEL_None) {
       return nullptr;
@@ -426,7 +426,7 @@ BOOL __fastcall SpawnMinionsByPattern(::SGAMEDATA * pGame, D2UnitStrc * pUnit, i
     }
 
     BOOL bSpawnedAny = 0;
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     int nSpawnerGUID = UnitGetId(pUnit);
     int nUnitX;
     eD2UnitType eUnitType = UnitGetType(pUnit);
@@ -477,7 +477,7 @@ BOOL __fastcall SpawnMinionsByPattern(::SGAMEDATA * pGame, D2UnitStrc * pUnit, i
 
 // Finds a non-colliding spawn coordinate within a room by scanning floor tiles diagonally. Picks a random starting tile (seeded from pRoom->sSeed), then iterates all floor tiles wrapping around, looking for a walkable tile (flag bit 1) whose centre is not collision-blocked for monsters; then checks each of the four diagonal neighbours for full-width player collision clearance. Writes the first clear position to *pX/*pY and returns TRUE. Returns FALSE if no tile qualifies or the room has no floor tiles.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a4q1.cpp
-BOOL __stdcall FindDiagonalNonCollisionCoords(D2RoomStrc * pRoom, int * pX, int * pY) {
+BOOL __stdcall FindDiagonalNonCollisionCoords(ROOM * pRoom, int * pX, int * pY) {
     // Static local variables (originally global data)
     static POINT gaPathDiagonalOffsets[4] = {
     {
@@ -641,7 +641,7 @@ D2UnitStrc * __fastcall CreateMonster(D2UnknownCreateMonsterStrc * pMonsterSpawn
     }
 
     const uint16_t nSpawnFlags = pMonsterSpawnData->nFlags;
-    D2RoomStrc* pRoom = pMonsterSpawnData->pRoom;
+    ROOM* pRoom = pMonsterSpawnData->pRoom;
     int nCollisionMask;
     switch ((uint8_t)pMonStats2->spawnCol) {
       case 1: nCollisionMask = 0x1c0; break;
@@ -851,7 +851,7 @@ D2UnitStrc * __fastcall CreateMonster(D2UnknownCreateMonsterStrc * pMonsterSpawn
 }
 
 // 1.14d mac: 001e2810
-D2UnitStrc * __fastcall SpawnMonsterAtRoomPos(::SGAMEDATA * pGame, D2RoomStrc * pRoom, int32_t nX, int32_t nY, uint32_t nClassId, eD2MonsterAnimMode eMode, int32_t nSpawnRadius, int16_t nFlags) {
+D2UnitStrc * __fastcall SpawnMonsterAtRoomPos(::SGAMEDATA * pGame, ROOM * pRoom, int32_t nX, int32_t nY, uint32_t nClassId, eD2MonsterAnimMode eMode, int32_t nSpawnRadius, int16_t nFlags) {
     D2UnknownCreateMonsterStrc sMonsterSpawnData;
     sMonsterSpawnData.nGUID = 0;
     sMonsterSpawnData.nClassId = nClassId;
@@ -903,7 +903,7 @@ D2UnitStrc * __fastcall SpawnMonsterAtCoordList(::SGAMEDATA * pGame, D2RoomCoord
 
 // Thin wrapper: builds a spawn-args struct and tail-calls CreateMonster (already fixed to return D2UnitStrc*), but drops the call's result as a bare statement. Passes it straight through.
 // 1.14d mac: 001e290d
-D2UnitStrc * __fastcall SpawnMonsterInRoomCoordList(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2RoomCoordListStrc * pCoordList, int32_t nX, int32_t nY, uint32_t nClassId, eD2MonsterAnimMode eMode, int32_t nSpawnRadius, int16_t nFlags) {
+D2UnitStrc * __fastcall SpawnMonsterInRoomCoordList(::SGAMEDATA * pGame, ROOM * pRoom, D2RoomCoordListStrc * pCoordList, int32_t nX, int32_t nY, uint32_t nClassId, eD2MonsterAnimMode eMode, int32_t nSpawnRadius, int16_t nFlags) {
     D2UnknownCreateMonsterStrc sMonsterSpawnData;
     sMonsterSpawnData.nClassId = nClassId;
     sMonsterSpawnData.eMode = eMode;
@@ -921,7 +921,7 @@ D2UnitStrc * __fastcall SpawnMonsterInRoomCoordList(::SGAMEDATA * pGame, D2RoomS
 
 // Thin wrapper: builds a spawn-args struct and tail-calls CreateMonster (already fixed to return D2UnitStrc*), but drops the call's result as a bare statement. Passes it straight through.
 // 1.14d mac: 001e295f
-D2UnitStrc * __fastcall SpawnMonsterAtRoomPosSimple(::SGAMEDATA * pGame, D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t nClassId, eD2MonsterAnimMode eMode, int16_t nFlags) {
+D2UnitStrc * __fastcall SpawnMonsterAtRoomPosSimple(::SGAMEDATA * pGame, ROOM * pRoom, int32_t nX, int32_t nY, int32_t nClassId, eD2MonsterAnimMode eMode, int16_t nFlags) {
     D2UnknownCreateMonsterStrc sMonsterSpawnData;
     sMonsterSpawnData.nGUID = 0;
     sMonsterSpawnData.nClassId = nClassId;
@@ -939,7 +939,7 @@ D2UnitStrc * __fastcall SpawnMonsterAtRoomPosSimple(::SGAMEDATA * pGame, D2RoomS
 
 // Thin wrapper: builds a spawn-args struct and tail-calls CreateMonster (already fixed to return D2UnitStrc*), but drops the call's result as a bare statement. Passes it straight through.
 // 1.14d mac: 001e29b3
-D2UnitStrc * __fastcall SpawnMonsterAtRoomPosGuid(::SGAMEDATA * pGame, D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t nClassId, eD2MonsterAnimMode eMode, int32_t nGUID, int32_t nSpawnRadius, int16_t nFlags) {
+D2UnitStrc * __fastcall SpawnMonsterAtRoomPosGuid(::SGAMEDATA * pGame, ROOM * pRoom, int32_t nX, int32_t nY, int32_t nClassId, eD2MonsterAnimMode eMode, int32_t nGUID, int32_t nSpawnRadius, int16_t nFlags) {
     D2UnknownCreateMonsterStrc sMonsterSpawnData;
     sMonsterSpawnData.nGUID = nGUID;
     sMonsterSpawnData.nClassId = nClassId;
@@ -958,7 +958,7 @@ D2UnitStrc * __fastcall SpawnMonsterAtRoomPosGuid(::SGAMEDATA * pGame, D2RoomStr
 using ::D2Common::Units::GetGUIDInline;
 
 // 1.14d mac: 001e2a6e
-D2UnitStrc * __fastcall SpawnMonsterSetOwnOwner(::SGAMEDATA * pGame, D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t nClassId, eD2MonsterAnimMode eMode, int32_t nSpawnRadius, BOOL bTransferBoss, int16_t wFlags) {
+D2UnitStrc * __fastcall SpawnMonsterSetOwnOwner(::SGAMEDATA * pGame, ROOM * pRoom, int32_t nX, int32_t nY, int32_t nClassId, eD2MonsterAnimMode eMode, int32_t nSpawnRadius, BOOL bTransferBoss, int16_t wFlags) {
     D2UnknownCreateMonsterStrc sCreateParams;
     sCreateParams.pRoom = pRoom;
     sCreateParams.nClassId = nClassId;
@@ -985,7 +985,7 @@ BOOL __fastcall SpawnMinionsAtXY(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_
       return 0;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     int nOwnerGUID = UnitGetId(pUnit);
     for (int i = 0; i < nMinionCount; i++) {
       D2UnknownCreateMonsterStrc sMonsterSpawnData;
@@ -1011,7 +1011,7 @@ BOOL __fastcall SpawnMinionsAtXY(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_
 }
 
 // 1.14d mac: 001e2cab
-BOOL __fastcall SpawnMonsterAtUnitOffset(::SGAMEDATA * pGame, D2RoomStrc * pRoom, int32_t nOffsetX, int32_t nOffsetY, D2UnitStrc * pUnit, int32_t nClassId, eD2MonsterAnimMode eMode, int * pSpawnData, uint16_t wFlags) {
+BOOL __fastcall SpawnMonsterAtUnitOffset(::SGAMEDATA * pGame, ROOM * pRoom, int32_t nOffsetX, int32_t nOffsetY, D2UnitStrc * pUnit, int32_t nClassId, eD2MonsterAnimMode eMode, int * pSpawnData, uint16_t wFlags) {
     int32_t nResult = 0;
     D2UnitStrc* pLeader = nullptr;
     BOOL bForcePattern = FALSE;
@@ -1104,7 +1104,7 @@ BOOL __fastcall SpawnMonsterAtUnitOffset(::SGAMEDATA * pGame, D2RoomStrc * pRoom
 }
 
 // 1.14d mac: 001e2f94
-BOOL __fastcall SpawnPredefinedAtUnit(::SGAMEDATA * pGame, D2RoomStrc * pRoom, int32_t nUnused1, int32_t nUnused2, D2UnitStrc * pUnit, int32_t nClassId, uint16_t wFlags) {
+BOOL __fastcall SpawnPredefinedAtUnit(::SGAMEDATA * pGame, ROOM * pRoom, int32_t nUnused1, int32_t nUnused2, D2UnitStrc * pUnit, int32_t nClassId, uint16_t wFlags) {
     // Static local variables (originally global data)
     static int sPredefinedDataUnknown[16] = {
     0x4,
@@ -1159,7 +1159,7 @@ BOOL __fastcall SpawnPredefinedAtUnit(::SGAMEDATA * pGame, D2RoomStrc * pRoom, i
 
 // Spawns a random spawnable monster at (nX, nY) in pRoom. Reads the level's valid monster list from LevelsTxt; asserts nValidMonCount > 0. Picks a random starting index via the room seed, then walks the monster list cyclically until it finds an entry with isSpawn != 0 (up to nValidMonCount attempts). Fills D2UnknownCreateMonsterStrc (Neutral mode, radius 5) and calls CreateMonster. Returns TRUE if a unit was created, FALSE if no spawnable monster found or nValidMonCount==0. Halts on bad list state.
 // 1.14d mac: 001e3245
-BOOL __fastcall SpawnRandomMonster(::SGAMEDATA * pGame, D2RoomStrc * pRoom, int32_t nX, int32_t nY) {
+BOOL __fastcall SpawnRandomMonster(::SGAMEDATA * pGame, ROOM * pRoom, int32_t nX, int32_t nY) {
     D2LevelsTxt* pLevelTxt = D2Common::DATATBLS::LvlTbls::LevelsGetLine(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom));
     if (!pLevelTxt->nValidMonCount) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4f0);

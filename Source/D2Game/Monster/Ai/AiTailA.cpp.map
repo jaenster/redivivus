@@ -19,7 +19,7 @@
         "CheckCollisionBlockAllWidth"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "eCollisionFlags",
         "int32_t"
       ],
@@ -73,7 +73,7 @@
         "DungeonFindRoomGame"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillsTxt",
         "D2UnitStrc",
         "POINT",

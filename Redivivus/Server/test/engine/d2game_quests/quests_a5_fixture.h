@@ -62,7 +62,7 @@ inline std::unique_ptr<TestPlayer> MakeAct5Player(uint8_t nClass, const char * s
 }
 
 inline eD2LevelId LevelOf(D2UnitStrc * pUnit) {
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(pUnit);
     return pRoom ? D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom) : LEVEL_None;
 }
 
@@ -171,13 +171,13 @@ constexpr int16_t kFrozenAnya = 0x20f;
 // quest code sets it on rooms of the shared game.
 class PortalFlagReset {
 public:
-    explicit PortalFlagReset(D2RoomStrc * pRoom) : mpRoom(pRoom) {}
+    explicit PortalFlagReset(ROOM * pRoom) : mpRoom(pRoom) {}
     ~PortalFlagReset() { D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(mpRoom, 1); }
     PortalFlagReset(const PortalFlagReset &) = delete;
     PortalFlagReset & operator=(const PortalFlagReset &) = delete;
 
 private:
-    D2RoomStrc * mpRoom;
+    ROOM * mpRoom;
 };
 
 }  // namespace d2game_quests_a5

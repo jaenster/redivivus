@@ -168,10 +168,10 @@ BOOL __fastcall PlayerUpdateTerrorsEndState(::SGAMEDATA * pGame, D2UnitStrc * pU
 // 1.14d mac: 00239611
 static void __stdcall SpawnDiabloPortal(D2QuestArgStrc * pQuestArgs, D2QuestDataA4Q2Strc * pQuestSpecificData) {
     D2UnitStrc* pPortalUnit;
-    D2RoomStrc** pRoomsNear;
+    ROOM** pRoomsNear;
     int32_t nSearchIterations;
     POINT ptSpawnPos;
-    D2RoomStrc* pPortalRoom;
+    ROOM* pPortalRoom;
     int32_t nSpawnMaxTries;
     D2Common::Units::GetCoords(pQuestArgs->pTarget, &ptSpawnPos);
     ptSpawnPos.x += 5;
@@ -412,7 +412,7 @@ BOOL __fastcall PlayerEnterGame(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * 
 }
 
 // [A4Q3 Terror's End] Spawn Diablo (monster class 0xf3) at the given room/pos; retries with monster-level params -1/5/10. Marks the unit resurrect+init and sets the "Diablo spawned" flag in quest data.
-D2UnitStrc * __fastcall SpawnDiablo(::SGAMEDATA * pGame, D2RoomStrc * pRoom, int nX, int nY, D2QuestDataA4Q2Strc * pQuestData) {
+D2UnitStrc * __fastcall SpawnDiablo(::SGAMEDATA * pGame, ROOM * pRoom, int nX, int nY, D2QuestDataA4Q2Strc * pQuestData) {
     D2UnitStrc* pMonster = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, nX, nY, 0xf3, eD2MonsterAnimMode_ns::Neutral, -1, 0);
     if (!pMonster) {
       pMonster = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, nX, nY, 0xf3, eD2MonsterAnimMode_ns::Neutral, 5, 0);
@@ -529,7 +529,7 @@ void __fastcall PartyMemberSetCompleted(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
@@ -729,7 +729,7 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
 // [A4Q3 Terror's End] Per-player: if QUEST_TerrorsEnd not Completed and the player's room is the room (or adjacent to the room) where Diablo died, and quest is not Completed/RewardAwaits, complete it via SetTerrorsEndCompleted. Credits the kill only to players near the corpse.
 // 1.14d mac: 00239791
 BOOL __fastcall PlayerCheckNearDiablo(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2RoomStrc** ppAdjacentRooms;
+    ROOM** ppAdjacentRooms;
     uint32_t nAdjacentRoomCount;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
@@ -738,7 +738,7 @@ BOOL __fastcall PlayerCheckNearDiablo(::SGAMEDATA * pGame, D2UnitStrc * pUnit, v
       return 0;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }
@@ -750,13 +750,13 @@ BOOL __fastcall PlayerCheckNearDiablo(::SGAMEDATA * pGame, D2UnitStrc * pUnit, v
 
     D2QuestDataA4Q2Strc* pA4Q2Data = pQuestData->pQuestSpecificData.pA4Q2;
     int bIsNearDiablo = 0;
-    if (pRoom == (D2RoomStrc*)pA4Q2Data->pDiabloRoom) {
+    if (pRoom == (ROOM*)pA4Q2Data->pDiabloRoom) {
       bIsNearDiablo = 1;
     } else {
       uint32_t i;
       D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nAdjacentRoomCount);
       for (i = 0; i < nAdjacentRoomCount; i++) {
-        if (ppAdjacentRooms[i] == (D2RoomStrc*)pA4Q2Data->pDiabloRoom) {
+        if (ppAdjacentRooms[i] == (ROOM*)pA4Q2Data->pDiabloRoom) {
           bIsNearDiablo = 1;
           break;
         }
@@ -792,7 +792,7 @@ BOOL __fastcall GetAllSealsActivated(::SGAMEDATA * pGame) {
 // 1.14d mac: 00237244
 static void __stdcall ActivateAllSealsKillChaos(D2QuestDataA4Q2Strc * pQuestSpecificData, ::SGAMEDATA * pGame) {
     D2UnitStrc* pUnit;
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     BOOL bMonDead;
     int32_t nMonAlignment;
     D2ModeChangeStrc sMonsterKill;
@@ -829,7 +829,7 @@ using ::D2Common::Units::GetClassIdInline;
 // [A4Q3 Terror's End] Monster-kill handler (callback slot 0x08). If the killed unit is Diablo (0xf3): notify (classic), record Diablo's room, mark quest completed in the A4Q2 struct, set state 0xd (JustCompleted) & broadcast, then iterate players to credit/propagate completion and send state (PlayerCheckNearDiablo / PropagateCompletionToParty / SetCannotComplete / CheckCompletionSendState), and arm the QuitGameAfterDia timer. If a non-Diablo seal-boss dies: count it; once 3 bosses + all 5 seals are down, trigger ActivateAllSealsKillChaos and arm the spawn-Diablo timer.
 // 1.14d mac: 002366c8
 void __fastcall KillHandlerCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    D2RoomStrc* pDiabloRoom;
+    ROOM* pDiabloRoom;
     DWORD dwKillTick;
     BOOL bKillerCompleted;
     int iNotify;
@@ -1156,7 +1156,7 @@ BOOL __fastcall OperateFuncPandemoniumFortressGate(D2ObjectOperateFnArg * pOpera
       }
     }
 
-    D2RoomStrc* pAttackerRoom = D2Common::Units::UnitGetRoom(pOperation->pAttacker);
+    ROOM* pAttackerRoom = D2Common::Units::UnitGetRoom(pOperation->pAttacker);
     if (!pAttackerRoom) {
       return 0;
     }

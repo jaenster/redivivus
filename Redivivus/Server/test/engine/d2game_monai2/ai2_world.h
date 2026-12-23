@@ -78,7 +78,7 @@ struct Field {
     bool Ok() const { return tPlayer.Ok() && tWild.Ok(); }
     ::SGAMEDATA * Game() const { return tPlayer.pGame; }
     D2UnitStrc * Player() const { return tPlayer.pUnit; }
-    D2RoomStrc * Room() const { return D2Common::Units::UnitGetRoom(tPlayer.pUnit); }
+    ROOM * Room() const { return D2Common::Units::UnitGetRoom(tPlayer.pUnit); }
     void UpdateClient() {
         D2Game::GAME::Clients::UpdateSingleClient(tPlayer.pGame, tPlayer.pClient);
         tPlayer.Drain();

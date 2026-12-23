@@ -22,7 +22,7 @@ struct D2ClientStrc;
 struct D2GSMsg67GameLogonSPStrc;
 struct D2GSMsg6CUploadSaveStrc;
 struct D2PoolManagerStrc;
-struct D2RoomStrc;
+struct ROOM;
 struct D2UnitStrc;
 struct SGAMEDATA;
 typedef uint32_t eD2ArenaFlags;
@@ -424,7 +424,7 @@ void __fastcall KillConnection(int32_t nClientId);
 //   0xFB: Disconnect + decrement connected count
 //   0xFC: IP address query response
 void __fastcall ProcessClientMessageSystem(uint8_t * pBytes, int32_t iSize);
-void __fastcall SetSomeRoomFlags(::SGAMEDATA * pGame, struct D2RoomStrc * pRoom);
+void __fastcall SetSomeRoomFlags(::SGAMEDATA * pGame, struct ROOM * pRoom);
 // Frees idle rooms across all 5 acts to conserve memory. For each act, iterates active rooms and checks idle tick count via DrlgRoomGetIdleTicks. Rooms idle for 10+ frames and passing TestRoomCanUntile (no players nearby) are candidates for cleanup. Moves all units in room to inactive lists via SERVER_GAME_UNIT_method, then removes room from act via RemoveRoomFromAct. Called every 12 frames from GAME_ServerGameLoop. Critical for dynamic memory management in large games.
 void __stdcall FreeIdleRooms(::SGAMEDATA * pGame);
 // Checks all clients for connection timeouts. If timeout exceeded and client has file flag 0x4 set with 10+ heartbeat samples and 10+ seconds idle, OR 45+ seconds idle, OR forced timeout flag set, saves that player and disconnects them. Two timeout thresholds: strict (10 seconds with heartbeat monitoring) and lenient (45 seconds absolute). Sets *pbAnyDisconnected if any disconnects occur, triggering full game save. Only active when gnClientTimeoutCheckInterval enabled.

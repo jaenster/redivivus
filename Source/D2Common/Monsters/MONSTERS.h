@@ -16,7 +16,7 @@
 
 // Forward declarations
 struct D2MonStatsTxt;
-struct D2RoomStrc;
+struct ROOM;
 struct D2UnitStrc;
 typedef uint32_t eD2MonsterAnimMode;
 typedef uint32_t eMissilesId;
@@ -46,7 +46,7 @@ void __stdcall OnInitMonster3(struct D2UnitStrc * pUnit, uint32_t dwUnused);
 // Iterates the 16 component overlay slots of a monster unit (which may carry equipment like a SuperUnique), looks up each component's item code in items.txt, and returns the maximum bLightRadius value found across all equipped components. Returns 0 for non-monster units or monsters without component data.
 uint8_t __stdcall GetMaxLightRadiusFromEquipment(struct D2UnitStrc * pUnit);
 // Resolves which monster class ID should actually spawn in a room for a given nMonsterId, accounting for level-specific monster tables and difficulty upgrades. Looks up the base class ID via D2MonStatsTxt.BaseId, scans the level's valid monster array (LevelsTxt.mon) for a match, and if not found walks the NextInClass chain up to nUpgradeCount steps as long as the upgraded monster's level does not exceed the level cap. Returns the best matching class ID, or the original nMonsterId if no suitable upgrade is found.
-int32_t __stdcall GetMonsterBaseId(struct D2RoomStrc * pRoom, int32_t nMonsterId);
+int32_t __stdcall GetMonsterBaseId(struct ROOM * pRoom, int32_t nMonsterId);
 uint32_t __stdcall CheckMonStatFlag0xcBit7(struct D2UnitStrc * pUnit);
 // Retrieves the animation flags and valid-flags for a monster's upgrade tier by looking up its class id in the MonStats upgrade table. Writes the flags from gdwMonStatAnimFlagsTable into pdwAnimFlags and pdwValidFlags. Halts with a fatal error if the unit is not a monster or the upgrade index is out of range.
 void __stdcall GetUpgradeSkillsAndCount(struct D2UnitStrc * pUnit, uint32_t * pdwAnimFlags, uint32_t * pdwValidFlags);

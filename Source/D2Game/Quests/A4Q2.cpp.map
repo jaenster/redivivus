@@ -249,7 +249,7 @@
       "usedTypes": [
         "D2QuestArgStrc",
         "D2QuestDataA4Q2Strc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "POINT",
         "int32_t"
@@ -516,7 +516,7 @@
       ],
       "usedTypes": [
         "D2QuestDataA4Q2Strc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA"
       ],
@@ -925,7 +925,7 @@
       ],
       "usedTypes": [
         "D2BitBufferStrc",
-        "D2RoomStrc *",
+        "ROOM *",
         "D2UnitStrc",
         "SGAMEDATA",
         "uint32_t"
@@ -1039,7 +1039,7 @@
         "D2QuestArgStrc",
         "D2QuestDataA4Q2Strc",
         "D2QuestDataStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitDataPlayerStrc",
         "SGAMEDATA"
       ],
@@ -1314,7 +1314,7 @@
         "D2ClientStrc",
         "D2SCmdQuestAlertStrc",
         "D2ObjectOperateFnArg",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitDataPlayerStrc",
         "SGAMEDATA",
         "eAct",

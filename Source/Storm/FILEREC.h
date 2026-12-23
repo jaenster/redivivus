@@ -15,19 +15,19 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2ArchiveStrc;
+struct ARCHIVEREC;
 struct D2MPQBlockEntryStrc;
 
 // Data types
-#ifndef D2_DEFINED_D2MPQFileStrc
-#define D2_DEFINED_D2MPQFileStrc
-D2_PACKED_BEGIN struct __attribute__((packed)) D2MPQFileStrc {
-    /* 0x000 */ struct D2MPQFileStrc * pPrevLink;
-    /* 0x004 */ struct D2MPQFileStrc * pNext;
+#ifndef D2_DEFINED_FILEREC
+#define D2_DEFINED_FILEREC
+D2_PACKED_BEGIN struct __attribute__((packed)) FILEREC {
+    /* 0x000 */ struct FILEREC * pPrevLink;
+    /* 0x004 */ struct FILEREC * pNext;
     /* 0x008 */ char szFileName[260];
     /* 0x10C */ char * szFilePath;
     /* 0x110 */ HANDLE hFile;
-    /* 0x114 */ struct D2ArchiveStrc * pArchive;
+    /* 0x114 */ struct ARCHIVEREC * pArchive;
     /* 0x118 */ struct D2MPQBlockEntryStrc * pBlockEntry; // This file's block-table entry (+8 file size, +0xc flags, +0x18 CRC32 read here)
     /* 0x11C */ uint32_t nDecryptKey;
     /* 0x120 */ uint32_t nFilePos;
@@ -46,4 +46,4 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2MPQFileStrc {
     /* 0x154 */ uint32_t nExpectedFileSize;
 }; D2_PACKED_END
 
-#endif // D2_DEFINED_D2MPQFileStrc
+#endif // D2_DEFINED_FILEREC

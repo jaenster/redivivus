@@ -506,7 +506,7 @@ using ::D2Common::Units::GetTypeInline;
 BOOL __fastcall SrvDoFuncConviction(::SGAMEDATA * pGame, D2UnitStrc * pCaster, eD2Skills eSkill, int32_t nSkillLvl) {
     int nMana;
     eD2UnitType eUnitType;
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     BOOL bIsInTown;
     int32_t nCalcVal;
     int nStatIdx;

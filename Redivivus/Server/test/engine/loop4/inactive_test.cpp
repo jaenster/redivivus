@@ -7,7 +7,7 @@
 #include "Redivivus/Server/test/engine/d2game_units/units_world.h"
 
 #include "Source/D2Common/D2Common.globals.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2SeedStrc.h"
 #include "Source/D2Common/DataTbls/ObjectTbls.h"
 #include "Source/D2Common/DataTbls/ItemTbls.h"
@@ -47,7 +47,7 @@ int Y(D2UnitStrc * p) {
 }
 
 // The room's start subtile: the key a corpse record answers to in CheckDeadMonsterAtCoords.
-void Corner(D2RoomStrc * pRoom, int * pX, int * pY) {
+void Corner(ROOM * pRoom, int * pX, int * pY) {
     D2DrlgRoomCoordsStrc tCoords;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &tCoords);
     *pX = tCoords.dwXStart;
@@ -107,7 +107,7 @@ TEST_CASE("loop4 inactive: a lying corpse is kept only when the room seed's roll
         ResetSeed(0x4c01 + i);
         D2UnitStrc * pMon = Skeleton(3, 3);
         REQUIRE(pMon != nullptr);
-        D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(pMon);
+        ROOM * pRoom = D2Common::Units::UnitGetRoom(pMon);
         REQUIRE(pRoom != nullptr);
         int nCX = 0;
         int nCY = 0;
@@ -136,7 +136,7 @@ TEST_CASE("loop4 inactive: a dead monster of alignment 2 is not remembered") {
     D2UnitStrc * pMon = Skeleton(4, 3);
     REQUIRE(pMon != nullptr);
     const uint32_t nGuid = pMon->nUnitGUID;
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(pMon);
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(pMon);
     const int32_t nAllies = pRoom->nAllies;
     // SetAlignment 2: the alignment stat list, and the room's ally count up by one (sOnAlignmentChanged).
     SUnit::SetAlignment(pMon, 2, 0);
@@ -163,7 +163,7 @@ TEST_CASE("loop4 inactive: a merc-flagged monster is freed, not saved") {
     D2UnitStrc * pMon = Skeleton(5, 3);
     REQUIRE(pMon != nullptr);
     const uint32_t nGuid = pMon->nUnitGUID;
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(pMon);
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(pMon);
     // eUnitFlags bit 9 (UNITFLAG_ISMERC) clears bShouldSave even in a level that saves its monsters.
     pMon->eUnitFlags |= UNITFLAG_ISMERC;
     Inactive::SaveOrFreeUnit(pWorld->pGame, pMon);
@@ -178,14 +178,14 @@ TEST_CASE("loop4 inactive: a resurrected monster is saved even in a level that s
     World * pWorld = GetWorld();
     int nX = 0;
     int nY = 0;
-    D2RoomStrc * pTown = D2Common::DUNGEON::Dungeon::SpawnUnit(pWorld->pGame->pAct[0], LEVEL_RogueEncampment, 0, &nX, &nY, 1);
+    ROOM * pTown = D2Common::DUNGEON::Dungeon::SpawnUnit(pWorld->pGame->pAct[0], LEVEL_RogueEncampment, 0, &nX, &nY, 1);
     REQUIRE(pTown != nullptr);
     UnitScope tScope;
     ResetSeed(0x4c31);
     D2UnitStrc * pMon = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pTown, kSkeleton, nX + 3, nY + 4, 1);
     REQUIRE(pMon != nullptr);
     const uint32_t nGuid = pMon->nUnitGUID;
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(pMon);
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(pMon);
     // levels.txt Rogue Encampment SaveMonsters 0, but UNITFLAG_ISRESURRECT sets bShouldSave.
     pMon->eUnitFlags |= UNITFLAG_ISRESURRECT;
     Inactive::SaveOrFreeUnit(pWorld->pGame, pMon);
@@ -210,7 +210,7 @@ TEST_CASE("loop4 inactive: NOXP and NOTC survive the room going away") {
         D2UnitStrc * pMon = Skeleton(3 + i, 5);
         REQUIRE(pMon != nullptr);
         const uint32_t nGuid = pMon->nUnitGUID;
-        D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(pMon);
+        ROOM * pRoom = D2Common::Units::UnitGetRoom(pMon);
         pMon->eUnitFlags |= aFlags[i];
         Inactive::SaveOrFreeUnit(pWorld->pGame, pMon);
         REQUIRE(Find(UNIT_MONSTER, nGuid) == nullptr);
@@ -228,7 +228,7 @@ TEST_CASE("loop4 inactive: RemoveInactiveUnitByTypeAndId drops an object record 
     ResetSeed(0x4c51);
     D2UnitStrc * pObj = SUnit::SpawnUnitByType(pWorld->pGame, pWorld->pRoom, UNIT_OBJECT, kCasket, pWorld->nX + 7, pWorld->nY + 5, 0, 0);
     REQUIRE(pObj != nullptr);
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(pObj);
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(pObj);
     const int nBefore = UnitRecords(UNIT_OBJECT, kCasket);
     Inactive::SaveOrFreeUnit(pWorld->pGame, pObj);
     REQUIRE(UnitRecords(UNIT_OBJECT, kCasket) == nBefore + 1);
@@ -253,7 +253,7 @@ TEST_CASE("loop4 inactive: FreeUnusedItems frees item records whose despawn fram
     D2UnitStrc * pItem = D2Game::ITEMS::Items::Drop::CreateFromTemplate(nullptr, nClass, pWorld->pGame, 0, QUALITY_NORMAL, FALSE, FALSE, 10, 1, 0x4c61, 0x4c62);
     REQUIRE(pItem != nullptr);
     D2Game::ITEMS::Items::Drop::DropItem(pWorld->pGame, nullptr, pItem, pWorld->pRoom, pWorld->nX + 3, pWorld->nY + 6);
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(pItem);
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(pItem);
     REQUIRE(pRoom != nullptr);
     const int32_t nDespawn = D2Game::ITEMS::Items::Drop::CalcDespawnTimer(pWorld->pGame, pItem);
     REQUIRE(nDespawn > (int32_t)pWorld->pGame->dwGameFrame);
@@ -283,7 +283,7 @@ TEST_CASE("loop4 inactive: a town portal stays in the unit table while its room 
     const uint32_t nGuid = pObj->nUnitGUID;
     const int nX = X(pObj);
     const int nY = Y(pObj);
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(pObj);
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(pObj);
     REQUIRE(pRoom != nullptr);
     pObj->pUnitData.pUnitDataObject->nShrineId = 3;
     // SaveOrFreeUnit, class 0x3b: save_and_unlink, UNITFLAGEX_HASBEENDELETED, a record with its GUID,
@@ -328,7 +328,7 @@ TEST_CASE("loop4 inactive: a well refills by the frames its room was away") {
         REQUIRE(pObj != nullptr);
         const int nX = X(pObj);
         const int nY = Y(pObj);
-        D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(pObj);
+        ROOM * pRoom = D2Common::Units::UnitGetRoom(pObj);
         pObj->pUnitData.pUnitDataObject->nShrineId = 0;
         Inactive::SaveOrFreeUnit(pWorld->pGame, pObj);
         const uint32_t nFrame = pWorld->pGame->dwGameFrame;

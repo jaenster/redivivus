@@ -15,7 +15,7 @@
 #include "Source/D2Common/D2MonStatsTxt.h"
 #include "Source/D2Common/D2RoomCoordListStrc.h"
 #include "Source/D2Common/D2RoomExStrc.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2SeedStrc.h"
 #include "Source/D2Common/D2SkillArgStrc.h"
 #include "Source/D2Common/D2SkillStrc.h"
@@ -1123,7 +1123,7 @@ static void __stdcall sTransferEnchantments(D2UnitStrc * pSrcUnit, BOOL bAppend,
 
 // Server-side core monster-spawn helper. Spawns a monster of nClassId in pRoom for pGame at (nX,nY); if both coords are 0 it first calls FindRandomPositionForMonster to pick a spot. If pCoordList is given, spawns using the coord-list overload; otherwise spawns at the point. nGUID==-1 means a fresh GUID (tries flags 0x40 in pBestRoom then pRoom); a specific GUID retries (flags 0x62) across the best room, the room, a re-rolled random position, and finally a spiral free-coord search before giving up. On success: assigns the unique-monster type, sets a monster-data type flag (bit 0) when the unit is a token-1 monster, runs the golden-bird quest drop check, and assigns minion ownership. Returns the spawned D2UnitStrc* or NULL on failure. Uses custom register args (nClassId@EBX, pGame@EDI, rest on stack).
 // 1.14d mac: 001e3725
-static D2UnitStrc * __stdcall sSpawnMonsterInternal(int32_t nClassId, ::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2RoomCoordListStrc * pCoordList, int32_t nX, int32_t nY, int32_t nGUID, BOOL bSetOrNotUnknown) {
+static D2UnitStrc * __stdcall sSpawnMonsterInternal(int32_t nClassId, ::SGAMEDATA * pGame, ROOM * pRoom, D2RoomCoordListStrc * pCoordList, int32_t nX, int32_t nY, int32_t nGUID, BOOL bSetOrNotUnknown) {
     if (!nX && !nY) {
       if (!Spawn::FindRandomPositionForMonster(pGame, pRoom, pCoordList, nClassId, &nX, &nY, bSetOrNotUnknown)) {
         return nullptr;
@@ -1151,7 +1151,7 @@ static D2UnitStrc * __stdcall sSpawnMonsterInternal(int32_t nClassId, ::SGAMEDAT
             POINT ptFreeCoord;
             ptFreeCoord.x = nX;
             ptFreeCoord.y = nY;
-            D2RoomStrc* pFreeRoom;
+            ROOM* pFreeRoom;
             D2Common::Collision::FindFreeCoordSpiral(pRoom, &ptFreeCoord, 1, 0x3c01, &pFreeRoom);
             if (!pFreeRoom) {
               return nullptr;
@@ -2722,7 +2722,7 @@ void __fastcall StealPotionFromBelt(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uin
         POINT ptOwnerPos;
         D2Common::Units::GetCoords(pTargetPlayer, &ptOwnerPos);
         POINT ptDropPos;
-        D2RoomStrc* pDropRoom = ITEMS::Items::Drop::FindBestSpotToSpawnItem(D2Common::Units::UnitGetRoom(pTargetPlayer), &ptOwnerPos, &ptDropPos, 1, 1);
+        ROOM* pDropRoom = ITEMS::Items::Drop::FindBestSpotToSpawnItem(D2Common::Units::UnitGetRoom(pTargetPlayer), &ptOwnerPos, &ptDropPos, 1, 1);
         if (!pDropRoom) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xaca);
           exit(-1);
@@ -3292,7 +3292,7 @@ void __fastcall DispatchUModMissile(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2U
 }
 
 // 1.14d mac: 001e369c
-D2UnitStrc * __fastcall SpawnUniquePack(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2RoomCoordListStrc * pCoordList, uint32_t nClassId, BOOL bMostOfTimesTrue, uint16_t nX, uint16_t nY, BOOL bSetOrNotUnknown) {
+D2UnitStrc * __fastcall SpawnUniquePack(::SGAMEDATA * pGame, ROOM * pRoom, D2RoomCoordListStrc * pCoordList, uint32_t nClassId, BOOL bMostOfTimesTrue, uint16_t nX, uint16_t nY, BOOL bSetOrNotUnknown) {
     D2UnitStrc* pUnit = sSpawnMonsterInternal(nClassId, pGame, pRoom, pCoordList, (uint32_t)nX, (uint32_t)nY, -1, bSetOrNotUnknown);
     if (!pUnit) {
       return nullptr;
@@ -3304,7 +3304,7 @@ D2UnitStrc * __fastcall SpawnUniquePack(::SGAMEDATA * pGame, D2RoomStrc * pRoom,
 }
 
 // Server-side monster spawn with modifiers. Creates the unit via sSpawnMonsterInternal, then sets champion/super-unique type flags, copies the 9-byte MonUMod enchantment list from mods into the monster data, applies enchantments (sUmodApplyEnchantmentsToMonster), seeds the name (nNameSeed), and applies AuraEnchanted if any mod is 0x1e (aura-enchanted). For super uniques, stores nBossNo and attaches the appropriate quest to the unit by SuperUnique id (Countess->ForgottenTower, Council->BlackenedTemple, Chaos bosses->TerrorsEnd, Cow King, Siege boss, Ancients, Nihlathak, etc.). Returns the spawned unit or NULL.
-D2UnitStrc * __fastcall SpawnMonster(::SGAMEDATA * pGame, D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t nClassId, int32_t nGUID, uint16_t nSeed, BOOL bIsChampion, BOOL bIsSuperUnique, int16_t nSuperUniqueId, char * mods) {
+D2UnitStrc * __fastcall SpawnMonster(::SGAMEDATA * pGame, ROOM * pRoom, int32_t nX, int32_t nY, int32_t nClassId, int32_t nGUID, uint16_t nSeed, BOOL bIsChampion, BOOL bIsSuperUnique, int16_t nSuperUniqueId, char * mods) {
     D2UnitStrc* pUnit = sSpawnMonsterInternal(nClassId, pGame, pRoom, nullptr, nX, nY, nGUID, 1);
     if (!pUnit) {
       return nullptr;
@@ -3378,7 +3378,7 @@ D2UnitStrc * __fastcall SpawnMonster(::SGAMEDATA * pGame, D2RoomStrc * pRoom, in
 
 // Spawns a monster (class nClassId) at (nPosX,nPosY) in pRoom, retrying with alternate spawn flags and a random nearby position via FindRandomPositionForMonster if the first attempts fail; returns NULL if no spawn succeeds. Copies 9 unique-modifier ids from pUModListSrc into the monster's MonUModList, ORs the SuperUnique/champion bit (0x10) into eMonsterType, then runs the four base unique-modifier init callbacks (ids 1..4) followed by each of the 9 copied modifiers via the aUmodInitTable dispatch. Returns the spawned D2UnitStrc*.
 // 1.14d mac: 001e4e18
-D2UnitStrc * __fastcall SpawnWithUniqueModifiers(::SGAMEDATA * pGame, D2RoomStrc * pRoom, int32_t nPosX, int32_t nPosY, int32_t nClassId, int32_t nUnitGUID, uint8_t * pUModListSrc) {
+D2UnitStrc * __fastcall SpawnWithUniqueModifiers(::SGAMEDATA * pGame, ROOM * pRoom, int32_t nPosX, int32_t nPosY, int32_t nClassId, int32_t nUnitGUID, uint8_t * pUModListSrc) {
     uint8_t* pUModList;
     int32_t anBaseUModIds[4];
     int32_t nClassIdSaved;
@@ -3550,7 +3550,7 @@ void __fastcall PromoteToUnique(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 }
 
 // Server-side spawner for SuperUnique (named boss) monsters from the superuniques.txt entry nClassId. Bails if already spawned (boss-flag bitset in pGame->nBossFlagList) unless Stacks allows; applies AutoPos. Creates the base monster via sSpawnMonsterInternal, marks it superunique, sets boss flags, and rolls its UMod (monster modifier) list: copies the txt's fixed Mod entries (noting aura-enchant 0x1e), then rolls difficulty-scaled random mods via sMonumodRollRandomModifier, and applies them with sUmodApplyEnchantmentsToMonster and group min/max minion counts. A switch on the superunique's hardcoded index drives quest hooks and special minion spawns (e.g. Countess/ForgottenTower, Diablo, Baal-act bosses). Wraps return in Fog stack guard; returns the spawned unit or 0.
-D2UnitStrc * __fastcall SpawnUniqueMonster(::SGAMEDATA * pGame, D2RoomStrc * pRoom, int32_t nPosX, int32_t nPosY, int nClassId) {
+D2UnitStrc * __fastcall SpawnUniqueMonster(::SGAMEDATA * pGame, ROOM * pRoom, int32_t nPosX, int32_t nPosY, int nClassId) {
     int32_t nUModCount;
     int nUModIdx;
     uint32_t nBoneCount;

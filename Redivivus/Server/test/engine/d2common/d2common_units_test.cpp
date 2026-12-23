@@ -8,7 +8,7 @@
 #include "Source/globals/globals.h"
 #include "Source/D2Common/D2Common.h"
 #include "Source/D2Common/D2UnitStrc.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2DynamicPathStrc.h"
 #include "Source/D2Common/Unit.h"
 #include "Source/D2Common/Collision.h"
@@ -32,12 +32,12 @@ namespace {
 // Two 20x20 rooms side by side (A: x 100..119, B: x 120..139, y 200..219), each listing both,
 // and a third room C (x 300..319) that lists only itself.
 struct Rooms {
-    D2RoomStrc a;
-    D2RoomStrc b;
-    D2RoomStrc c;
+    ROOM a;
+    ROOM b;
+    ROOM c;
     D2DrlgRoomTilesStrc tiles;
-    D2RoomStrc * listAB[2];
-    D2RoomStrc * listC[1];
+    ROOM * listAB[2];
+    ROOM * listC[1];
 
     Rooms() {
         memset(&a, 0, sizeof(a));
@@ -63,20 +63,20 @@ struct Rooms {
         Col::FreeRoomCollisionGrid(nullptr, &a);
         Col::FreeRoomCollisionGrid(nullptr, &b);
     }
-    void Setup(D2RoomStrc * p, int nX) {
+    void Setup(ROOM * p, int nX) {
         p->sCoords.dwXStart = nX;
         p->sCoords.dwYStart = 200;
         p->sCoords.dwXSize = 20;
         p->sCoords.dwYSize = 20;
         p->pRoomTiles = &tiles;
     }
-    uint16_t Cell(D2RoomStrc * p, int nX, int nY) {
+    uint16_t Cell(ROOM * p, int nX, int nY) {
         return p->pCollisionGrid->pMapStart[(nY - 200) * 20 + (nX - p->sCoords.dwXStart)];
     }
 };
 
 // Puts a unit at the head of a room's unit list and in that room.
-void Link(D2RoomStrc * pRoom, D2cTestUnit * t) {
+void Link(ROOM * pRoom, D2cTestUnit * t) {
     t->u.pRoomNext = pRoom->pUnitList;
     pRoom->pUnitList = &t->u;
     if (t->u.pPath.pDynamicPath == &t->dyn) {
@@ -175,7 +175,7 @@ TEST_CASE("d2common: unit coordinates come from the dynamic or the static path")
 
 TEST_CASE("d2common: a static path starts at its tile with isometric screen coordinates") {
     D2cTestUnit * ob = D2cMakeUnitAt(UNIT_OBJECT, 0, 0);
-    D2RoomStrc room;
+    ROOM room;
     memset(&room, 0, sizeof(room));
     ob->stat.nDirection = 9;
     Units::InitStaticPath(&ob->u, &room, 30, 10);

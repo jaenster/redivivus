@@ -797,7 +797,7 @@ TEST_CASE("quests: framework party credit, the client quest-item message and the
     CHECK(Q::CheckSpecialLevelCondition(pGame, tPlayer.pUnit, LEVEL_None, LEVEL_BloodMoor) == 0);
     // IsPortalFromDuriel @00545830: only Duriel's Lair asks A2Q7; nothing in progress gives 0.
     POINT tPoint = {0, 0};
-    D2RoomStrc * pRoom = nullptr;
+    ROOM * pRoom = nullptr;
     pTombs->pQuestSpecificData.pA2Q6->bPortalSpawnInProgress = 0;
     CHECK(Q::IsPortalFromDuriel(pGame, &tPoint, LEVEL_DurielsLair, &pRoom) == 0);
     CHECK(Q::IsPortalFromDuriel(pGame, &tPoint, LEVEL_BloodMoor, &pRoom) == 0);

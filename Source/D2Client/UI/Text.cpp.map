@@ -1166,7 +1166,7 @@
         "D2MonStatsTxt",
         "D2ObjectsTxt",
         "D2SCmdSystemMsgStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SuperUniquesTxt",
         "D2UnitStrc",
         "WCHAR",

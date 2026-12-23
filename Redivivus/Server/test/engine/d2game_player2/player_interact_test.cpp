@@ -104,7 +104,7 @@ TEST_CASE("d2game player: ending an object interaction resets the object and cle
     D2UnitStrc * pUnit = tPlayer.pUnit;
     POINT tAt;
     D2Common::Units::GetCoords(pUnit, &tAt);
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(pUnit);
     // Object class 0x98: ObjmodeHandleObjectDeactivation puts it back to mode 0 (its
     // ChangeAnimMode(pObject, 0) branch for 0x98).
     D2UnitStrc * pObject = SUnit::CreateUnit(UNIT_OBJECT, 0x98, tAt.x + 2, tAt.y + 2, pGame, pRoom, 1, 1, 0);

@@ -9,7 +9,7 @@
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Common/D2Common.h"
 #include "Source/D2Common/D2UnitStrc.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2DynamicPathStrc.h"
 #include "Source/D2Common/D2RoomExStrc.h"
 #include "Source/D2Common/Drlg/D2DrlgActStrc.h"
@@ -47,7 +47,7 @@ const int kPickMask = 0xffcd;        // every bit but COLBIT_VISIBLE, COLBIT_PRE
 
 struct World {
     ::SGAMEDATA * pGame;
-    D2RoomStrc * pRoom;
+    ROOM * pRoom;
     int nX;
     int nY;
 };
@@ -70,7 +70,7 @@ World * GetWorld() {
     }
     int nX = 0;
     int nY = 0;
-    D2RoomStrc * pRoom = D2Common::DUNGEON::Dungeon::SpawnUnit(pGame->pAct[0], LEVEL_BloodMoor, 0, &nX, &nY, 1);
+    ROOM * pRoom = D2Common::DUNGEON::Dungeon::SpawnUnit(pGame->pAct[0], LEVEL_BloodMoor, 0, &nX, &nY, 1);
     if (!pRoom) {
         return nullptr;
     }
@@ -85,16 +85,16 @@ World * GetWorld() {
     ENGINE_TEST_REQUIRE_DATA();       \
     REQUIRE(GetWorld() != nullptr)
 
-bool Inside(D2RoomStrc * pRoom, int nX, int nY) {
+bool Inside(ROOM * pRoom, int nX, int nY) {
     return pRoom && nX >= pRoom->sCoords.dwXStart && nX < pRoom->sCoords.dwXStart + pRoom->sCoords.dwXSize
         && nY >= pRoom->sCoords.dwYStart && nY < pRoom->sCoords.dwYStart + pRoom->sCoords.dwYSize;
 }
 
 // The raw collision cell at world subtile (nX, nY), read from whichever near room of pNear holds
 // it; false when no loaded room does.
-bool Cell(D2RoomStrc * pNear, int nX, int nY, uint16_t * pCell) {
+bool Cell(ROOM * pNear, int nX, int nY, uint16_t * pCell) {
     for (uint32_t i = 0; i < pNear->nRoomListCount; ++i) {
-        D2RoomStrc * p = pNear->ppRoomList[i];
+        ROOM * p = pNear->ppRoomList[i];
         if (Inside(p, nX, nY) && p->pCollisionGrid) {
             D2RoomCollisionGridStrc * g = p->pCollisionGrid;
             eCollisionFlags * pMap = g->pMapStart;
@@ -106,7 +106,7 @@ bool Cell(D2RoomStrc * pNear, int nX, int nY, uint16_t * pCell) {
 }
 
 // Every cell of a 5x5 square around (nX, nY) is loaded and free of nMask.
-bool AreaFree(D2RoomStrc * pNear, int nX, int nY, int nMask) {
+bool AreaFree(ROOM * pNear, int nX, int nY, int nMask) {
     for (int dy = -2; dy <= 2; ++dy) {
         for (int dx = -2; dx <= 2; ++dx) {
             uint16_t n = 0;
@@ -124,8 +124,8 @@ bool AreaFree(D2RoomStrc * pNear, int nX, int nY, int nMask) {
 // ends as it began. The shared game loads one room of the Blood Moor and none around it.
 struct LoadedNeighbours {
     D2DrlgActStrc * pAct;
-    std::vector<D2RoomStrc *> tAdded;
-    explicit LoadedNeighbours(D2RoomStrc * pRoom) : pAct(pRoom->pDrlgAct) {
+    std::vector<ROOM *> tAdded;
+    explicit LoadedNeighbours(ROOM * pRoom) : pAct(pRoom->pDrlgAct) {
         D2DrlgLevelStrc * pLevel = pRoom->pRoomEx->pLevel;
         const int nLX = pLevel->sCoordinatesAndSize.WorldPosition.x;
         const int nLY = pLevel->sCoordinatesAndSize.WorldPosition.y;
@@ -142,7 +142,7 @@ struct LoadedNeighbours {
                 if (D2Common::DUNGEON::Dungeon::FindRoomByTileCoordinates(pAct, nTX, nTY)) {
                     continue;
                 }
-                D2RoomStrc * pNew = D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomFromActAndCoord(pAct, nTX, nTY);
+                ROOM * pNew = D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomFromActAndCoord(pAct, nTX, nTY);
                 if (pNew) {
                     tAdded.push_back(pNew);
                 }
@@ -159,9 +159,9 @@ struct LoadedNeighbours {
 };
 
 // The act's rooms, in list order.
-std::vector<D2RoomStrc *> ActRooms(D2DrlgActStrc * pAct) {
-    std::vector<D2RoomStrc *> t;
-    for (D2RoomStrc * p = pAct->pRoom; p; p = p->pDrlgRoomNext) {
+std::vector<ROOM *> ActRooms(D2DrlgActStrc * pAct) {
+    std::vector<ROOM *> t;
+    for (ROOM * p = pAct->pRoom; p; p = p->pDrlgRoomNext) {
         t.push_back(p);
     }
     return t;
@@ -170,17 +170,17 @@ std::vector<D2RoomStrc *> ActRooms(D2DrlgActStrc * pAct) {
 // Checks, when the case ends, that the act holds the rooms it held when the case began.
 struct RoomListGuard {
     D2DrlgActStrc * pAct;
-    std::vector<D2RoomStrc *> tRooms;
+    std::vector<ROOM *> tRooms;
     explicit RoomListGuard(D2DrlgActStrc * p) : pAct(p), tRooms(ActRooms(p)) {}
     ~RoomListGuard() { CHECK(ActRooms(pAct) == tRooms); }
 };
 
 // The collision grids of a room and its near rooms, to compare after a case.
 struct GridSnapshot {
-    std::vector<std::pair<D2RoomStrc *, std::vector<uint16_t> > > tRooms;
-    explicit GridSnapshot(D2RoomStrc * pRoom) {
+    std::vector<std::pair<ROOM *, std::vector<uint16_t> > > tRooms;
+    explicit GridSnapshot(ROOM * pRoom) {
         for (uint32_t i = 0; i < pRoom->nRoomListCount; ++i) {
-            D2RoomStrc * p = pRoom->ppRoomList[i];
+            ROOM * p = pRoom->ppRoomList[i];
             if (!p->pCollisionGrid) {
                 continue;
             }
@@ -192,7 +192,7 @@ struct GridSnapshot {
     }
     bool Same() const {
         for (size_t i = 0; i < tRooms.size(); ++i) {
-            D2RoomStrc * p = tRooms[i].first;
+            ROOM * p = tRooms[i].first;
             D2RoomCollisionGridStrc * g = p->pCollisionGrid;
             eCollisionFlags * pMap = g->pMapStart;
             if (std::vector<uint16_t>(pMap, pMap + tRooms[i].second.size()) != tRooms[i].second) {
@@ -206,7 +206,7 @@ struct GridSnapshot {
 // A zombie spawned at (nX, nY), freed with the case.
 struct Monster {
     D2UnitStrc * pUnit;
-    Monster(D2RoomStrc * pRoom, int nX, int nY) {
+    Monster(ROOM * pRoom, int nX, int nY) {
         pUnit = D2Game::Monsters::Spawn::SpawnMonster(GetWorld()->pGame, pRoom, kZombie1, nX, nY, 1);
     }
     ~Monster() {
@@ -223,7 +223,7 @@ struct Monster {
 bool BlockedForSelf(D2UnitStrc * pUnit, int nX, int nY) {
     D2DynamicPathStrc * p = pUnit->pPath.pDynamicPath;
     Dyn::RemoveUnitCollision(pUnit, 0);
-    D2RoomStrc * pRoom = Col::DungeonFindRoomGame(p->pRoom, nX, nY);
+    ROOM * pRoom = Col::DungeonFindRoomGame(p->pRoom, nX, nY);
     const bool bBlocked = !pRoom || Col::CheckCollisionBlockPlayerType(pRoom, nX, nY, p->nCollisionPattern, p->nMoveTestCollisionMask) != 0;
     Dyn::AddUnitCollision(pUnit);
     return bBlocked;
@@ -231,7 +231,7 @@ bool BlockedForSelf(D2UnitStrc * pUnit, int nX, int nY) {
 
 // The first point, scanning outward from (nX, nY) at Chebyshev distance nMin..nMax, whose 5x5
 // square is free of walls and units and that satisfies bWantOtherRoom about leaving pRoom.
-bool FindFreePoint(D2RoomStrc * pRoom, int nX, int nY, int nMin, int nMax, bool bWantOtherRoom, int * pX, int * pY) {
+bool FindFreePoint(ROOM * pRoom, int nX, int nY, int nMin, int nMax, bool bWantOtherRoom, int * pX, int * pY) {
     for (int r = nMin; r <= nMax; ++r) {
         for (int dy = -r; dy <= r; ++dy) {
             for (int dx = -r; dx <= r; ++dx) {
@@ -256,7 +256,7 @@ bool FindFreePoint(D2RoomStrc * pRoom, int nX, int nY, int nMin, int nMax, bool 
 
 // Every cell of the rectangle spanned by two points, widened by 2 on each side, is loaded and
 // free of kPickMask: any path between them can go straight.
-bool BoxFree(D2RoomStrc * pNear, int nX0, int nY0, int nX1, int nY1) {
+bool BoxFree(ROOM * pNear, int nX0, int nY0, int nX1, int nY1) {
     const int nLX = (nX0 < nX1 ? nX0 : nX1) - 2;
     const int nHX = (nX0 < nX1 ? nX1 : nX0) + 2;
     const int nLY = (nY0 < nY1 ? nY0 : nY1) - 2;
@@ -275,7 +275,7 @@ bool BoxFree(D2RoomStrc * pNear, int nX0, int nY0, int nX1, int nY1) {
 // A start point in pRoom within 14 subtiles of (nX, nY) and a target at one of the offsets
 // below, both in pRoom, with a clear box between them. The offsets are neither straight nor
 // diagonal, so every path between the points has at least two legs; nFirst rotates the list.
-bool FindRoute(D2RoomStrc * pRoom, int nX, int nY, int nFirst, int * pSX, int * pSY, int * pTX, int * pTY) {
+bool FindRoute(ROOM * pRoom, int nX, int nY, int nFirst, int * pSX, int * pSY, int * pTX, int * pTY) {
     static const int aOff[16][2] = {
         {5, 2}, {-2, 5}, {-5, -2}, {2, -5}, {2, 5}, {-5, 2}, {-2, -5}, {5, -2},
         {4, 1}, {-1, 4}, {-4, -1}, {1, -4}, {1, 4}, {-4, 1}, {-1, -4}, {4, -1},
@@ -337,7 +337,7 @@ int WalkPath(Monster & m, int * pBadSteps, int * pBlocked, int * pOutside) {
     return -1;
 }
 
-bool InUnitList(D2RoomStrc * pRoom, D2UnitStrc * pUnit) {
+bool InUnitList(ROOM * pRoom, D2UnitStrc * pUnit) {
     for (D2UnitStrc * p = pRoom->pUnitList; p; p = p->pRoomNext) {
         if (p == pUnit) {
             return true;
@@ -412,7 +412,7 @@ TEST_CASE("d2common: walking into the next room moves the unit into that room's 
     LoadedNeighbours tNear(w->pRoom);
     GridSnapshot tBefore(w->pRoom);
     {
-        D2RoomStrc * pRoom = w->pRoom;
+        ROOM * pRoom = w->pRoom;
         // A start point within 6 subtiles of a room edge, and a target across it.
         int nSX = 0;
         int nSY = 0;
@@ -433,7 +433,7 @@ TEST_CASE("d2common: walking into the next room moves the unit into that room's 
             }
         }
         REQUIRE(bFound);
-        D2RoomStrc * pTargetRoom = Col::DungeonFindRoomGame(pRoom, nTX, nTY);
+        ROOM * pTargetRoom = Col::DungeonFindRoomGame(pRoom, nTX, nTY);
         REQUIRE(pTargetRoom != nullptr);
         REQUIRE(pTargetRoom != pRoom);
         Monster m(pRoom, nSX, nSY);
@@ -490,7 +490,7 @@ TEST_CASE("d2common: a step onto a free cell moves the unit and its collision, a
         CHECK((nCell & COLBIT_MONSTER) != 0);
 
         // TestLineOfSight moves the unit when its shape fits at the target.
-        D2RoomStrc * pTRoom = Col::DungeonFindRoomGame(p->pRoom, nTX, nTY);
+        ROOM * pTRoom = Col::DungeonFindRoomGame(p->pRoom, nTX, nTY);
         CHECK(Path::TestLineOfSight(p, m.pUnit, pTRoom, nTX, nTY) == 1);
         CHECK(m.X() == nTX);
         CHECK(m.Y() == nTY);
@@ -684,12 +684,12 @@ TEST_CASE("d2common: the real collision grids match their rooms") {
     World * w = GetWorld();
     RoomListGuard tGuard(w->pRoom->pDrlgAct);
     LoadedNeighbours tNear(w->pRoom);
-    D2RoomStrc * pRoom = w->pRoom;
+    ROOM * pRoom = w->pRoom;
     REQUIRE(pRoom->nRoomListCount > 0);
     int nWalls = 0;
     int nFree = 0;
     for (uint32_t i = 0; i < pRoom->nRoomListCount; ++i) {
-        D2RoomStrc * p = pRoom->ppRoomList[i];
+        ROOM * p = pRoom->ppRoomList[i];
         CAPTURE(i);
         REQUIRE(p->pCollisionGrid != nullptr);
         D2RoomCollisionGridStrc * g = p->pCollisionGrid;
@@ -726,7 +726,7 @@ TEST_CASE("d2common: line tests on real rooms stop at the first cell carrying th
     World * w = GetWorld();
     RoomListGuard tGuard(w->pRoom->pDrlgAct);
     LoadedNeighbours tNear(w->pRoom);
-    D2RoomStrc * pRoom = w->pRoom;
+    ROOM * pRoom = w->pRoom;
     const int aDX[8] = {1, 1, 0, -1, -1, -1, 0, 1};
     const int aDY[8] = {0, 1, 1, 1, 0, -1, -1, -1};
     const int aMask[3] = {COLBIT_WALL, COLBIT_WALL | COLBIT_MISSILE_BARRIER, 0x1c09};
@@ -790,7 +790,7 @@ TEST_CASE("d2common: the free-spot search on a real room takes the nearest free 
     World * w = GetWorld();
     RoomListGuard tGuard(w->pRoom->pDrlgAct);
     LoadedNeighbours tNear(w->pRoom);
-    D2RoomStrc * pRoom = w->pRoom;
+    ROOM * pRoom = w->pRoom;
     const int kMask = 0x1c09;  // what the act's spawn search uses (Dungeon SpawnUnit)
     int nSearched = 0;
     for (int y = pRoom->sCoords.dwYStart + 8; y < pRoom->sCoords.dwYStart + pRoom->sCoords.dwYSize - 8 && nSearched < 12; y += 2) {
@@ -813,12 +813,12 @@ TEST_CASE("d2common: the free-spot search on a real room takes the nearest free 
             POINT t;
             t.x = x;
             t.y = y;
-            D2RoomStrc * pFound = Col::GetFreeCoordinatesWithMaxDistance(pRoom, &t, 1, kMask, 0, 8);
+            ROOM * pFound = Col::GetFreeCoordinatesWithMaxDistance(pRoom, &t, 1, kMask, 0, 8);
             if (!pFound) {
                 // Nothing free within the rings 1..7.
                 for (int dy = -7; dy <= 7; ++dy) {
                     for (int dx = -7; dx <= 7; ++dx) {
-                        D2RoomStrc * p = Col::DungeonFindRoomGame(pRoom, x + dx, y + dy);
+                        ROOM * p = Col::DungeonFindRoomGame(pRoom, x + dx, y + dy);
                         CHECK((!p || Col::CheckCollisionBlockAllWidth(p, x + dx, y + dy, 1, kMask)));
                     }
                 }
@@ -834,7 +834,7 @@ TEST_CASE("d2common: the free-spot search on a real room takes the nearest free 
             for (int dy = -nRing; dy <= nRing; ++dy) {
                 for (int dx = -nRing; dx <= nRing; ++dx) {
                     const int nR = abs(dx) > abs(dy) ? abs(dx) : abs(dy);
-                    D2RoomStrc * p = Col::DungeonFindRoomGame(pRoom, x + dx, y + dy);
+                    ROOM * p = Col::DungeonFindRoomGame(pRoom, x + dx, y + dy);
                     if (!p || Col::CheckCollisionBlockAllWidth(p, x + dx, y + dy, 1, kMask)) {
                         continue;
                     }
@@ -856,7 +856,7 @@ TEST_CASE("d2common: the free-spot search on a real room takes the nearest free 
             POINT t3;
             t3.x = x;
             t3.y = y;
-            D2RoomStrc * pSpiral = nullptr;
+            ROOM * pSpiral = nullptr;
             Col::FindFreeCoordSpiral(pRoom, &t3, 1, kMask, &pSpiral);
             if (pSpiral) {
                 CHECK(Col::CheckCollisionVector(pSpiral, t3.x, t3.y, 3, 3, kMask) == 0);

@@ -16,7 +16,7 @@
 
 // Forward declarations
 struct D2PoolManagerStrc;
-struct D2RoomStrc;
+struct ROOM;
 struct D2UnitFindArgStrc;
 struct D2UnitFindDataStrc;
 struct D2UnitStrc;
@@ -58,11 +58,11 @@ namespace D2Common::Units::UnitFinds {
 // Returns TRUE if pUnit and pSrcUnit are in the same room or adjacent (neighbored) rooms. Gets the adjacent room list of pSrcUnit's room via DrlgRoomGetAdjacentRoomsList, then linearly scans for pUnit's room. Asserts non-null inputs; halts with an internal error if either unit is null.
 BOOL __stdcall AreUnitsInNeighboredRooms(struct D2UnitStrc * pUnit, struct D2UnitStrc * pSrcUnit);
 // Searches all rooms adjacent to pRoom for a unit matching eUnitType and nClassId. Gets the adjacent room list via DrlgRoomGetAdjacentRoomsList, then iterates each room's pUnitList chain comparing eUnitType and nClassId. Returns the first matching D2UnitStrc*, or NULL if not found. Halts with an internal error if pRoom is null.
-struct D2UnitStrc * __stdcall FindUnitInNeighboredRooms(struct D2RoomStrc * pRoom, eD2UnitType eUnitType, int32_t nClassId);
+struct D2UnitStrc * __stdcall FindUnitInNeighboredRooms(struct ROOM * pRoom, eD2UnitType eUnitType, int32_t nClassId);
 // Searches all rooms adjacent to pUnit's room for the nearest unit passing a caller-supplied predicate (fpUnitTest). Iterates each room's unit list, computes distance via GetDistanceToXY, and returns the closest unit within nRoomIdx tiles (0 = unlimited). Returns NULL if no candidate passes. Halts on bad function pointer.
 struct D2UnitStrc * __stdcall GetNearestTestedUnit(struct D2UnitStrc * pUnit, int32_t nX, int32_t nY, int32_t nRoomIdx, fpUnitTest nfpUnitTest);
 // @sourcefile .\UNITS\UnitFinds.cpp
-void __stdcall InitUnitFindData(struct D2PoolManagerStrc * pMemPool, struct D2UnitFindDataStrc * pUnitFindData, struct D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t nDistance, UNITFINDTEST nfpUnitTest, struct D2UnitFindArgStrc * pUnitFindArg);
+void __stdcall InitUnitFindData(struct D2PoolManagerStrc * pMemPool, struct D2UnitFindDataStrc * pUnitFindData, struct ROOM * pRoom, int32_t nX, int32_t nY, int32_t nDistance, UNITFINDTEST nfpUnitTest, struct D2UnitFindArgStrc * pUnitFindArg);
 // @sourcefile .\UNITS\UnitFinds.cpp
 void __stdcall FreeUnitFindData(struct D2UnitFindDataStrc * pUnitFindData);
 // Predicate callback for the unit-find / nearby-unit search system. Tests one candidate pUnit against the search criteria in pUnitFindArg (center nX/nY, radius nDistance, type/state bitmask nFlags). Rejects on: result array full; out of squared range; unit type not enabled by flags; wrong life/death state (flag 0x1000 inverts to require dead); monster undead-only filter (4); missile non-targetable; not attackable (high bit) / not valid target (0x400); in-town exclusion (0x100); and a line-of-sight wall check (0x200) stepping cells via StepFieldTowardsPoint + CheckCollisionBlockPlayerMissile. Optionally invokes a custom fpUnitTest (0x800). On pass, increments pUnitFindArg->nIndex and returns 1; else 0.
@@ -72,7 +72,7 @@ int32_t __stdcall TestUnit(struct D2UnitStrc * pUnit, struct D2UnitFindArgStrc *
 int32_t __stdcall UnitFindCullRange(struct D2UnitFindDataStrc * pUnitFindData);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
-int32_t __stdcall GetTestedUnitsFromRoom(struct D2RoomStrc * pRoom, struct D2UnitStrc * * ppUnitList, UNITFINDTEST nfpUnitTest, struct D2UnitFindArgStrc * pUnitFindArg);
+int32_t __stdcall GetTestedUnitsFromRoom(struct ROOM * pRoom, struct D2UnitStrc * * ppUnitList, UNITFINDTEST nfpUnitTest, struct D2UnitFindArgStrc * pUnitFindArg);
 #endif // D2_MODULE_D2Common
 // 3 internal functions (defined in .cpp)
 

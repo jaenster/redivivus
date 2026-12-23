@@ -9,7 +9,7 @@
 #include "Source/D2Sound/DSoundInterfaces.h"
 #include "Source/Storm/Source/SFile.h"
 #include "Source/Storm/Source/SFile.data.h"
-#include "Source/Storm/D2MPQFileStrc.h"
+#include "Source/Storm/FILEREC.h"
 #include "Source/Storm/WindowHandle.h"
 #include "Redivivus/Server/test/engine/cmp4/cmp4_mpq.h"
 #include "Redivivus/Server/test/engine/engine_test.h"
@@ -165,7 +165,7 @@ const char kPath[] = "cmp4_dda.mpq";
 struct Archive {
     std::vector<uint8_t> vPcm8 = Pattern(0x3000, 9);
     std::vector<uint8_t> vPcm16 = Pattern(0x2800, 21);
-    D2ArchiveStrc * p = nullptr;
+    ARCHIVEREC * p = nullptr;
     Archive() {
         std::vector<Entry> v;
         v.push_back(Make("dda\\mono8.wav", Wave(1, 22050, 8, vPcm8, true)));
@@ -182,9 +182,9 @@ struct Archive {
         }
         remove(kPath);
     }
-    D2MPQFileStrc * Open(const char * sz) {
+    FILEREC * Open(const char * sz) {
         void * h = nullptr;
-        return F::SFileOpenFileEx(p, (char *)sz, 0, &h) ? (D2MPQFileStrc *)h : nullptr;
+        return F::SFileOpenFileEx(p, (char *)sz, 0, &h) ? (FILEREC *)h : nullptr;
     }
 };
 
@@ -219,7 +219,7 @@ TEST_CASE("storm: SFileDda streams a WAVE from an MPQ into a DirectSound buffer"
     StreamGlobals g;
     Archive a;
     REQUIRE(a.p != nullptr);
-    D2MPQFileStrc * h = a.Open("dda\\mono8.wav");
+    FILEREC * h = a.Open("dda\\mono8.wav");
     REQUIRE(h != nullptr);
 
     // No device yet: 0x85100071. A zero buffer size is ERROR_INVALID_PARAMETER first.
@@ -301,12 +301,12 @@ TEST_CASE("storm: SFileDda streams a WAVE from an MPQ into a DirectSound buffer"
     F::SFileCloseFile(h);
 
     // Not a WAVE, and a WAVE without data: 0xd (ERROR_INVALID_DATA), and no buffer is made.
-    D2MPQFileStrc * hPlain = a.Open("dda\\plain.bin");
+    FILEREC * hPlain = a.Open("dda\\plain.bin");
     REQUIRE(hPlain != nullptr);
     CHECK(!F::SFileDdaBeginEx(hPlain, 0x4000, 0, 0, 0, 0, nullptr));
     CHECK(Storm::WindowHandle::SErrGetLastError() == 0xdu);
     F::SFileCloseFile(hPlain);
-    D2MPQFileStrc * hNoData = a.Open("dda\\nodata.wav");
+    FILEREC * hNoData = a.Open("dda\\nodata.wav");
     REQUIRE(hNoData != nullptr);
     CHECK(!F::SFileDdaBeginEx(hNoData, 0x4000, 0, 0, 0, 0, nullptr));
     CHECK(Storm::WindowHandle::SErrGetLastError() == 0xdu);
@@ -315,7 +315,7 @@ TEST_CASE("storm: SFileDda streams a WAVE from an MPQ into a DirectSound buffer"
 
     CHECK(F::SFileDdaDestroy());
     // SFileDdaDestroy forgets the device.
-    D2MPQFileStrc * hAgain = a.Open("dda\\mono8.wav");
+    FILEREC * hAgain = a.Open("dda\\mono8.wav");
     REQUIRE(hAgain != nullptr);
     CHECK(!F::SFileDdaBeginEx(hAgain, 0x5000, 0, 0, 0, 0, nullptr));
     CHECK(Storm::WindowHandle::SErrGetLastError() == 0x85100071u);
@@ -332,7 +332,7 @@ TEST_CASE("storm: SFileDda loops a 16-bit WAVE in a caller's buffer and frees st
     DdaScope scope;
     REQUIRE(F::SFileDdaInitialize(&ds));
 
-    D2MPQFileStrc * h = a.Open("dda\\stereo16.wav");
+    FILEREC * h = a.Open("dda\\stereo16.wav");
     REQUIRE(h != nullptr);
     // Flag 0x40000 loops; a buffer of the caller's is used as given, volume and pan left alone.
     REQUIRE(F::SFileDdaBeginEx(h, 0x8000, 0x40000, 0, 0x7fffffff, 0, &buf));
@@ -386,7 +386,7 @@ TEST_CASE("storm: SFileDda loops a 16-bit WAVE in a caller's buffer and frees st
     CHECK(nPan == 50);
     // An open file without a stream, and a null handle (CheckFileHandle accepts any handle): the
     // walk ends without a match, 0x85100072.
-    D2MPQFileStrc * h2 = a.Open("dda\\mono8.wav");
+    FILEREC * h2 = a.Open("dda\\mono8.wav");
     REQUIRE(h2 != nullptr);
     nVol = 7;
     nPan = 7;

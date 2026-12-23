@@ -64,7 +64,7 @@ void __stdcall DrawTradePrompt() {
     D2UnitStrc* pPlayer;
     pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (pPlayer) {
-      D2RoomStrc* pCurrentRoom;
+      ROOM* pCurrentRoom;
       pPlayer = UNIT::Player::GetPlayerUnitUI();
       pCurrentRoom = D2Common::Units::UnitGetRoom(pPlayer);
       bIsDialogActive = UNIT::Player::IsPlayerDead();

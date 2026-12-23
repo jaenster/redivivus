@@ -621,7 +621,7 @@
       ],
       "usedTypes": [
         "D2QuestDataA3Q3Strc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA"
       ],
@@ -724,8 +724,8 @@
       "usedTypes": [
         "D2QuestDataA3Q3Strc",
         "D2QuestDataStrc",
-        "D2RoomStrc",
-        "D2RoomStrc *",
+        "ROOM",
+        "ROOM *",
         "D2UnitStrc",
         "SGAMEDATA",
         "uint32_t",

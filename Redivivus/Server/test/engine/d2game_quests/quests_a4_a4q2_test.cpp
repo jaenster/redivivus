@@ -514,7 +514,7 @@ TEST_CASE("quests: A4Q2 Diablo's death credits the room, locks out others and ar
     // The kill broadcast flag, the room, the end-timer fields and the timer.
     CHECK(pBlock->bDiabloKilledBroadcast == 1);
     CHECK(A4Q2::IsDiabloSpawned(pGame) == 1);
-    CHECK((D2RoomStrc *)pBlock->pDiabloRoom == D2Common::Units::UnitGetRoom(pDiablo));
+    CHECK((ROOM *)pBlock->pDiabloRoom == D2Common::Units::UnitGetRoom(pDiablo));
     CHECK(pBlock->bDiabloKilled == 1);
     CHECK(pBlock->bNeedLeaveServer == 1);
     CHECK(pBlock->bDiabloDeathNotified == 1);

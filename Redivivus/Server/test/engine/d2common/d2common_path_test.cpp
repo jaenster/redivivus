@@ -295,7 +295,7 @@ TEST_CASE("d2common: dynamic path flags, coordinates and targets read back") {
     CHECK(DynPath::GetPathPointIndex(p) == 1);
 
     // Rooms are plain pointers here.
-    D2RoomStrc * pFakeRoom = (D2RoomStrc *)&f;
+    ROOM * pFakeRoom = (ROOM *)&f;
     DynPath::SetRoom(p, pFakeRoom);
     CHECK(DynPath::GetRoom(p) == pFakeRoom);
     p->pRoomNext = pFakeRoom;

@@ -163,7 +163,7 @@ TEST_CASE("units4: SpawnMonsterGroupAtRandom places the whole layout or reports 
     UnitScope tScope;
     Field f(0, "U4SpGrp");
     REQUIRE(f.Ok());
-    D2RoomStrc * pRoom = f.Room();
+    ROOM * pRoom = f.Room();
     // [count][2 unused words], then (x, y, unused) per member (Spawn.cpp 145): up to 20 tries of a
     // random base in the room, each member at base + offset.
     int aLayout[3 + 3 * 3] = {3, 0, 0, 0, 0, 0, 3, 0, 0, 0, 3, 0};

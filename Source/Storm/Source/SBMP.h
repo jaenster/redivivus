@@ -15,7 +15,7 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2MPQFileStrc;
+struct FILEREC;
 #ifndef RECON_FPTD_pfnSBmpAllocCallback
 #define RECON_FPTD_pfnSBmpAllocCallback
 typedef void * (__stdcall *pfnSBmpAllocCallback)(uint32_t nSize);

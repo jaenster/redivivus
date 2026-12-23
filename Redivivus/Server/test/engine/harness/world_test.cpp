@@ -13,7 +13,7 @@
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Common/D2Common.h"
 #include "Source/D2Common/Collision.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2UnitStrc.h"
 #include "Source/D2Common/DataTbls/LvlTbls.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.h"
@@ -47,7 +47,7 @@ POINT Coords(D2UnitStrc * pUnit) {
 
 // Whether pUnit is on pRoom's unit list. DrlgRoomIsUnitInRoom reads the first entry before testing
 // it, so it cannot be asked about an empty room.
-bool InRoomList(D2RoomStrc * pRoom, D2UnitStrc * pUnit) {
+bool InRoomList(ROOM * pRoom, D2UnitStrc * pUnit) {
     for (D2UnitStrc * p = pRoom->pUnitList; p; p = p->pRoomNext) {
         if (p == pUnit) {
             return true;
@@ -57,7 +57,7 @@ bool InRoomList(D2RoomStrc * pRoom, D2UnitStrc * pUnit) {
 }
 
 // A 0x07 map reveal (SendMapReveal: opcode, tile x, tile y, level; 6 bytes) for this room.
-bool HasMapReveal(const std::vector<uint8_t> & aStream, D2RoomStrc * pRoom, int32_t eLevel) {
+bool HasMapReveal(const std::vector<uint8_t> & aStream, ROOM * pRoom, int32_t eLevel) {
     D2DrlgRoomCoordsStrc tCoords;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &tCoords);
     for (size_t i = 0; i + 6 <= aStream.size(); i++) {
@@ -77,12 +77,12 @@ TEST_CASE("harness: WildernessScope takes a test player to the Cold Plains and b
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tPlayer(0, "hwild1");
     REQUIRE(tPlayer.Ok());
-    D2RoomStrc * pHome = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
+    ROOM * pHome = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
     const POINT tHome = Coords(tPlayer.pUnit);
     const uint32_t nFlagsEx = (uint32_t)tPlayer.pUnit->eUnitFlagsEx;
     REQUIRE(EngineTest::PlayerLevel(tPlayer.pUnit) == kRogueEncampment);
     tPlayer.Drain();
-    D2RoomStrc * pWild = nullptr;
+    ROOM * pWild = nullptr;
     {
         EngineTest::WildernessScope tScope(tPlayer, kColdPlains);
         REQUIRE(tScope.Ok());
@@ -123,7 +123,7 @@ TEST_CASE("harness: WildernessScope leaves the player in town for a level of ano
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tPlayer(0, "hwild3");
     REQUIRE(tPlayer.Ok());
-    D2RoomStrc * pHome = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
+    ROOM * pHome = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
     const POINT tHome = Coords(tPlayer.pUnit);
     {
         // InitLevel hands another act to WarpToAct, which waits on the client.
@@ -144,7 +144,7 @@ TEST_CASE("harness: PopulatedRoom gives a room spawn code 3 rolls a Cold Plains 
     CHECK(EngineTest::PopulatedRoom(pGame, kRogueEncampment, nullptr, nullptr) == nullptr);
     int32_t nX = 0;
     int32_t nY = 0;
-    D2RoomStrc * pRoom = EngineTest::PopulatedRoom(pGame, kColdPlains, &nX, &nY);
+    ROOM * pRoom = EngineTest::PopulatedRoom(pGame, kColdPlains, &nX, &nY);
     REQUIRE(pRoom != nullptr);
     CHECK((int32_t)D2Common::DUNGEON::Dungeon::GetLevelIdFromPopulatedRoom(pRoom) == kColdPlains);
     CHECK(D2Common::Collision::DungeonFindRoomGame(pRoom, nX, nY) == pRoom);
@@ -180,7 +180,7 @@ TEST_CASE("harness: PopulateScope puts the town waypoint beside the waypoint spa
     TestPlayer tPlayer(0, "hwild4");
     REQUIRE(tPlayer.Ok());
     const std::set<std::pair<int32_t, uint32_t>> tBefore = EngineTest::GameUnits(tPlayer.pGame);
-    D2RoomStrc * pRoom = nullptr;
+    ROOM * pRoom = nullptr;
     {
         EngineTest::WildernessScope tScope(tPlayer, kRogueEncampment, EngineTest::kSpawnAtWaypoint);
         REQUIRE(tScope.Ok());

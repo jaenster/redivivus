@@ -6,7 +6,7 @@
 // after the anchor and any other mode before it (the switch in TSList::LinkNode), and relinking a
 // node first unlinks it. Nodes carry their link at offset 0.
 #include "Source/Storm/Source/SEVT.h"
-#include "Source/Storm/D2MPQFileStrc.h"
+#include "Source/Storm/FILEREC.h"
 #include "Source/Storm/Source/SFile.h"
 #include "Source/Storm/Source/SComp.h"
 #include "Source/Storm/Source/SErr.h"
@@ -479,7 +479,7 @@ TEST_CASE("storm: every node allocator returns a cleared link and links it by mo
     // FILEREC records also start with no file: hFile is INVALID_HANDLE_VALUE (AllocFileRecord).
     StormLinkedListStrc list;
     Init(&list);
-    D2MPQFileStrc * pRec = FI::AllocFileRecord((int **)&list, 0, 0, 0);
+    FILEREC * pRec = FI::AllocFileRecord((int **)&list, 0, 0, 0);
     REQUIRE(pRec != nullptr);
     CHECK(pRec->hFile == (HANDLE)-1);
     CHECK(pRec->pArchive == nullptr);

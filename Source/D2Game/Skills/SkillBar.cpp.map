@@ -35,7 +35,7 @@
       ],
       "usedTypes": [
         "D2DamageStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillsTxt",
         "D2StatListExStrc",
         "D2UnitStrc",
@@ -128,7 +128,7 @@
         "GetSkilParam3"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -605,7 +605,7 @@
       ],
       "usedTypes": [
         "D2MonStats2Txt",
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillArgStrc",
         "D2SkillsTxt",
         "D2UnitStrc",
@@ -891,7 +891,7 @@
       "usedTypes": [
         "D2DynamicPathStrc",
         "D2PathPointStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillStrc",
         "D2SkillsTxt",
         "D2StatListExStrc",
@@ -1021,7 +1021,7 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillStrc",
         "D2SkillsTxt",
         "D2StatListExStrc",
@@ -1207,7 +1207,7 @@
         "HasLineOfSight"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillsTxt",
         "D2UnitStrc",
         "POINT",
@@ -1301,7 +1301,7 @@
         "DrlgRoomIsRoomInTown"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillsTxt",
         "D2UnitStrc",
         "int32_t"
@@ -1363,7 +1363,7 @@
         "SetFlags"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillStrc",
         "D2UnitStrc",
         "POINT",
@@ -1471,7 +1471,7 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -1539,7 +1539,7 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -1693,7 +1693,7 @@
         "ApplyStunState"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillStrc",
         "D2UnitStrc",
         "SGAMEDATA",

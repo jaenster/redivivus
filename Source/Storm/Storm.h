@@ -33,13 +33,13 @@ struct ARGLIST;
 struct BigData;
 struct CMDPARAMS;
 union CMDPARAMSVALUE;
-struct D2ArchiveStrc;
+struct ARCHIVEREC;
 struct D2CompressEncoderStrc;
 struct D2CompressHuffNodeStrc;
 struct D2FogHeapBlockHdrStrc;
 union D2FogHeapBlockLinkUnion;
 struct D2MPQBlockEntryStrc;
-struct D2MPQFileStrc;
+struct FILEREC;
 struct D2MPQHashEntryStrc;
 struct D2MPQHeaderStrc;
 struct D2SevtHandlerNodeStrc;
@@ -184,17 +184,17 @@ struct ct_data {
     /* 0x02 */ uint16_t dl; // dad (tree building) / len (bit length)
 };
 #endif // D2_DEFINED_ct_data
-#ifndef D2_DEFINED_D2ArchiveStrc
-#define D2_DEFINED_D2ArchiveStrc
-D2_PACKED_BEGIN struct __attribute__((packed)) D2ArchiveStrc {
-    /* 0x000 */ struct D2ArchiveStrc * pPrevLink;
-    /* 0x004 */ struct D2ArchiveStrc * pNext;
+#ifndef D2_DEFINED_ARCHIVEREC
+#define D2_DEFINED_ARCHIVEREC
+D2_PACKED_BEGIN struct __attribute__((packed)) ARCHIVEREC {
+    /* 0x000 */ struct ARCHIVEREC * pPrevLink;
+    /* 0x004 */ struct ARCHIVEREC * pNext;
     /* 0x008 */ char szArchivePath[260];
     /* 0x10C */ HANDLE hFile;
     /* 0x110 */ int nArchiveType;
     /* 0x114 */ int nFlags;
     /* 0x118 */ int nArchivePriority; // SFileOpenArchive's priority; the archive list is kept sorted on it, highest first
-    /* 0x11C */ struct D2MPQFileStrc * pLastReadFile; // MPQ file whose aligned run is cached in pSectorBuffer: set by InternalReadAlignedSector (00416ff8), cleared by FreeFileRecord (0041908f)
+    /* 0x11C */ struct FILEREC * pLastReadFile; // MPQ file whose aligned run is cached in pSectorBuffer: set by InternalReadAlignedSector (00416ff8), cleared by FreeFileRecord (0041908f)
     /* 0x120 */ uint32_t nLastReadOffset; // Sector-aligned byte offset of the cached run (stored 00417005, compared 00416fbe)
     /* 0x124 */ uint32_t nSectorSize;
     /* 0x128 */ void * pSectorBuffer;
@@ -206,12 +206,12 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ArchiveStrc {
     /* 0x140 */ struct D2MPQHashEntryStrc * pHashTable; // hash table, dwHashTableSize entries of 16 bytes
     /* 0x144 */ uint32_t nFilePos; // end of the last checked read (ReadFileChecked position out-parameter)
     /* 0x148 */ int nRefCount;
-    /* 0x14C */ struct D2MPQFileStrc * bDontCloseHandle;
-    /* 0x150 */ struct D2ArchiveStrc * pBaseArchive;
+    /* 0x14C */ struct FILEREC * bDontCloseHandle;
+    /* 0x150 */ struct ARCHIVEREC * pBaseArchive;
     /* 0x154 */ char szInternalPrefix[260];
     /* 0x258 */ int nPriority;
 }; D2_PACKED_END
-#endif // D2_DEFINED_D2ArchiveStrc
+#endif // D2_DEFINED_ARCHIVEREC
 #ifndef D2_DEFINED_D2CompressHuffNodeStrc
 #define D2_DEFINED_D2CompressHuffNodeStrc
 struct D2CompressHuffNodeStrc {
@@ -277,15 +277,15 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2MPQBlockEntryStrc {
     /* 0x1C */ uint8_t abMD5[16]; // (attributes) bit 4
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2MPQBlockEntryStrc
-#ifndef D2_DEFINED_D2MPQFileStrc
-#define D2_DEFINED_D2MPQFileStrc
-D2_PACKED_BEGIN struct __attribute__((packed)) D2MPQFileStrc {
-    /* 0x000 */ struct D2MPQFileStrc * pPrevLink;
-    /* 0x004 */ struct D2MPQFileStrc * pNext;
+#ifndef D2_DEFINED_FILEREC
+#define D2_DEFINED_FILEREC
+D2_PACKED_BEGIN struct __attribute__((packed)) FILEREC {
+    /* 0x000 */ struct FILEREC * pPrevLink;
+    /* 0x004 */ struct FILEREC * pNext;
     /* 0x008 */ char szFileName[260];
     /* 0x10C */ char * szFilePath;
     /* 0x110 */ HANDLE hFile;
-    /* 0x114 */ struct D2ArchiveStrc * pArchive;
+    /* 0x114 */ struct ARCHIVEREC * pArchive;
     /* 0x118 */ struct D2MPQBlockEntryStrc * pBlockEntry; // This file's block-table entry (+8 file size, +0xc flags, +0x18 CRC32 read here)
     /* 0x11C */ uint32_t nDecryptKey;
     /* 0x120 */ uint32_t nFilePos;
@@ -303,7 +303,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2MPQFileStrc {
     /* 0x150 */ uint32_t nChecksumState;
     /* 0x154 */ uint32_t nExpectedFileSize;
 }; D2_PACKED_END
-#endif // D2_DEFINED_D2MPQFileStrc
+#endif // D2_DEFINED_FILEREC
 #ifndef D2_DEFINED_D2MPQHashEntryStrc
 #define D2_DEFINED_D2MPQHashEntryStrc
 struct D2MPQHashEntryStrc {
@@ -420,7 +420,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2StormAsyncOpStrc {
     /* 0x00 */ struct StormLinkStrc * pPrevLink; // TSLink m_prevlink; the terminator's own address when empty
     /* 0x04 */ struct D2StormAsyncOpStrc * pNext; // TSLink m_next; negative = ~&terminator, end of list
     /* 0x08 */ HANDLE hCompletionEvent; // caller's completion event HANDLE; SetEvent on completion or cancellation
-    /* 0x0C */ struct D2MPQFileStrc * pFile; // file record the request reads; SFILE_ReleaseFileHandle drops its nRefCount (+0x144) and frees it at 0 (asm 0041a04a)
+    /* 0x0C */ struct FILEREC * pFile; // file record the request reads; SFILE_ReleaseFileHandle drops its nRefCount (+0x144) and frees it at 0 (asm 0041a04a)
     /* 0x10 */ int nFilePos; // base file position / chunk start offset
     /* 0x14 */ uint32_t nSeekFilePos; // absolute file byte position used for seek-order scheduling (CheckRequests)
     /* 0x18 */ int dwDueTick; // GetTickCount() + caller timeout (IssueRequest 00419852-00419861); CheckRequests ranks by due tick minus now (0041a514)
@@ -441,7 +441,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2StormAsyncOpStrc {
 struct D2StormAudioStreamRec {
     /* 0x00 */ struct D2StormAudioStreamRec * pPrevLink;
     /* 0x04 */ struct D2StormAudioStreamRec * pNext;
-    /* 0x08 */ struct D2MPQFileStrc * pMpqFile; // source MPQ file record (compared as HSFILE)
+    /* 0x08 */ struct FILEREC * pMpqFile; // source MPQ file record (compared as HSFILE)
     /* 0x0C */ uint32_t nWritePos; // write cursor into the circular DirectSound buffer; passed to IDirectSoundBuffer::Lock, advanced by bytes written and wrapped by nBufferSize
     /* 0x10 */ uint32_t dwAvgBytesPerSec; // WAVEFORMATEX.nAvgBytesPerSec parsed from the 'fmt ' chunk in SFileDdaBeginEx
     /* 0x14 */ uint32_t nNoCleanupFlag; // nFlags>>0x12 & 1
@@ -975,9 +975,9 @@ void __stdcall SFileEnableSeekOptimization(BOOL bEnable);
 // @renamed-from SFILE_CopyFileRecordName (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC export vector SFileGetFileName -> 1001bd80, 140B: NullAppFatal, SErrSetLastError, EnterCriticalSection, SStrCopy, LeaveCriticalSection. D2's own PPC binary imports SFileGetFileName by name, so D2 source calls this API; in 1.14d the only file-name getter D2 code calls is this one (D2FileGetFileSize, D2FileSeekFile, D2FileReadFile). The rival 004162a0 has zero callers and stays descriptively named as the internal alias-aware variant.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-int __stdcall SFileGetFileName(struct D2MPQFileStrc * pFile, char * szText, int32_t nBufferSize);
+int __stdcall SFileGetFileName(struct FILEREC * pFile, char * szText, int32_t nBufferSize);
 // @blizzard SFileGetFileSize (SFILE.CPP)
-DWORD __stdcall SFileGetFileSize(struct D2MPQFileStrc * pMPQFile, LPDWORD pdwFileSizeHigh);
+DWORD __stdcall SFileGetFileSize(struct FILEREC * pMPQFile, LPDWORD pdwFileSizeHigh);
 // @oracle PPC Mac Storm 1.10b export table: SFileSetAsyncBudget
 // @oracle-basis CONTRADICTION with the old name. The global is read at exactly one site, at the top of
 // SFILE_AsyncIOWorkerThread's loop:
@@ -1005,51 +1005,51 @@ void __stdcall SFileSetDataChunkSize(uint32_t nChunkSize);
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SFileSetFilePointer". There is no "SFileSeekFile" on the 337-name list.
 // @wasnamed SFILE_SeekFile
 // @basis behaviour-confirmed. Win32 SetFilePointer semantics exactly: (hFile, LONG lDistanceToMove, PLONG lpDistanceToMoveHigh, DWORD dwMoveMethod), returning the new position or 0xFFFFFFFF on failure, and rejecting a non-zero high dword with ERROR_INVALID_PARAMETER. Method 0/1/2 = FILE_BEGIN/FILE_CURRENT/FILE_END, applied to the MPQ file record's logical position field, and delegated straight to the Win32 SetFilePointer when the record wraps a plain OS handle (field 0x44 != -1). Also invalidates the record's cached sector on every move.
-DWORD __stdcall SFileSetFilePointer(struct D2MPQFileStrc * pMPQFile, int32_t nDistanceToMove, int * pnDistanceToMoveHigh, DWORD dwMoveMethod);
+DWORD __stdcall SFileSetFilePointer(struct FILEREC * pMPQFile, int32_t nDistanceToMove, int * pnDistanceToMoveHigh, DWORD dwMoveMethod);
 BOOL __stdcall SFileSetIoErrorMode(int32_t nErrorMode, pfnSFileReadError pfnErrorHandler);
 // @sourcefile .\SOURCE\SFILE.CPP
 // @blizzard SFileUnloadFile (Storm 1.10b PPC)
 int32_t __stdcall SFileUnloadFile(void * pFile);
 // @sourcefile .\SOURCE\SFILE.CPP
 // @blizzard SFileAuthenticateArchive (SFILE.CPP)
-int __stdcall SFileAuthenticateArchive(struct D2ArchiveStrc * pArchive, uint32_t * pdwAuthResult);
-BOOL __stdcall SFileDdaGetPos(struct D2MPQFileStrc * pFile, uint32_t * pdwCurrentPos, uint32_t * pdwEndPos);
+int __stdcall SFileAuthenticateArchive(struct ARCHIVEREC * pArchive, uint32_t * pdwAuthResult);
+BOOL __stdcall SFileDdaGetPos(struct FILEREC * pFile, uint32_t * pdwCurrentPos, uint32_t * pdwEndPos);
 // @sourcefile .\SOURCE\SFILE.CPP
 // @blizzard SFileOpenFileEx (SFILE.CPP)
 #if !defined(_WIN32) && D2_MAC_CARBON
-int __stdcall SFileOpenFileEx(struct D2ArchiveStrc * pArchive, const char * szFileName, uint32_t dwFlags, void * * phFile);
+int __stdcall SFileOpenFileEx(struct ARCHIVEREC * pArchive, const char * szFileName, uint32_t dwFlags, void * * phFile);
 #else
-int __stdcall SFileOpenFileEx(struct D2ArchiveStrc * pArchive, char * szFileName, uint32_t dwFlags, void * * phFile);
+int __stdcall SFileOpenFileEx(struct ARCHIVEREC * pArchive, char * szFileName, uint32_t dwFlags, void * * phFile);
 #endif
 // @blizzard SFileCloseFile (SFILE.CPP)
-int __stdcall SFileCloseFile(struct D2MPQFileStrc * pMPQFile);
+int __stdcall SFileCloseFile(struct FILEREC * pMPQFile);
 // @blizzard SFileOpenFile (SFILE.CPP)
 #if !defined(_WIN32) && D2_MAC_CARBON
-int32_t __stdcall SFileOpenFile(const char * szFilename, struct D2MPQFileStrc * * ppFile);
+int32_t __stdcall SFileOpenFile(const char * szFilename, struct FILEREC * * ppFile);
 #else
-int32_t __stdcall SFileOpenFile(char * szFilename, struct D2MPQFileStrc * * ppFile);
+int32_t __stdcall SFileOpenFile(char * szFilename, struct FILEREC * * ppFile);
 #endif
 // @blizzard SFileCloseArchive (SFILE.CPP)
-int __stdcall SFileCloseArchive(struct D2ArchiveStrc * pArchive);
+int __stdcall SFileCloseArchive(struct ARCHIVEREC * pArchive);
 // Shuts down async I/O subsystem by setting gbSFileAsyncIOShutdown shutdown flag, waiting for gpCurrentAsyncIORequest to finish (10ms polling, timeout when worker thread dies), then iterating gSFileStreamRecordList.pNext linked list to unlink, decrement refcount, and free all pending async file requests. Frees file record data when refcount hits zero.
 BOOL __stdcall SFileDdaDestroy();
 // Cancels async request without returning status. Validates handle (sets ERROR_INVALID_PARAMETER if zero), then calls SFILE_CancelAsyncRequest(nAsyncHandle, 0). Called by Free to silently cancel pending I/O during cleanup.
 void __stdcall CancelAsyncRequestNoReturn(void * nAsyncHandle);
 // Cancels all async I/O requests for a file handle. Validates handle, iterates gSFileStreamRecordList.pNext list, cancels any matching requests (including gpCurrentAsyncIORequest if active), unlinks from queue, decrements refcount, and frees when refcount hits zero. Clears file handle's async flag (offset 0x134). Returns 1 on success, 0 if handle invalid.
-BOOL __stdcall SFileDdaEnd(struct D2MPQFileStrc * hFile);
+BOOL __stdcall SFileDdaEnd(struct FILEREC * hFile);
 // Re-prioritises the queued Storm reads into pReadBuffer: SetRequestUrgentByBuffer(pReadBuffer, nPriority > 0), then signals ghAsyncIOEvent if nPriority > 0. SetLastError(0x57) on a NULL buffer. Fog AsyncData passes D2AsyncData_Line0x128.pReadBuffer (+0x3c).
 void __stdcall SetRequestPriorityByBuffer(void * pReadBuffer, int nPriority);
 // Synchronous or async file read from Storm archive - handles large files with chunked I/O
 // @blizzard SFileReadFileEx2 (Storm 1.10b PPC)
-int __stdcall SFileReadFileEx2(struct D2MPQFileStrc * pFileHandle, void * pOutputBuffer, uint32_t nBytesToRead, uint32_t * pBytesRead, LPOVERLAPPED lpOverlapped, int dwReadFlags, struct D2StormAsyncCompletionStrc * pCompletion);
+int __stdcall SFileReadFileEx2(struct FILEREC * pFileHandle, void * pOutputBuffer, uint32_t nBytesToRead, uint32_t * pBytesRead, LPOVERLAPPED lpOverlapped, int dwReadFlags, struct D2StormAsyncCompletionStrc * pCompletion);
 // @blizzard SFileReadFile (SFILE.CPP)
-int __stdcall SFileReadFile(struct D2MPQFileStrc * pMPQFile, void * pOutputBuffer, uint32_t nBytesToRead, uint32_t * pnSize, LPOVERLAPPED pAsyncReadCtx);
+int __stdcall SFileReadFile(struct FILEREC * pMPQFile, void * pOutputBuffer, uint32_t nBytesToRead, uint32_t * pnSize, LPOVERLAPPED pAsyncReadCtx);
 // Open wave file as audio stream from MPQ archive. Parses RIFF/WAVE headers, allocates audio buffer, initializes DirectSound stream with frequency/channels settings. Starts async IO thread. Returns 1 on success, 0 on failure.
 // @sourcefile .\SOURCE\SFILE.CPP
-BOOL __stdcall SFileDdaBeginEx(struct D2MPQFileStrc * hFile, uint32_t dwBufferBytes, uint32_t dwFlags, uint32_t dwInitialPos, int32_t lVolume, int32_t lPan, struct IDirectSoundBuffer * lpDSB);
+BOOL __stdcall SFileDdaBeginEx(struct FILEREC * hFile, uint32_t dwBufferBytes, uint32_t dwFlags, uint32_t dwInitialPos, int32_t lVolume, int32_t lPan, struct IDirectSoundBuffer * lpDSB);
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SFileLoadFile"
 // @wasnamed SFILE_LoadFileToMemory
-// @basis behaviour-confirmed as part of a three-way arity lock. The real API has exactly one 5/7/8-parameter family: SFileLoadFile(filename, buffer, bytes, extrabytes, callback) = 5, SFileLoadFileEx(archive, filename, buffer, bytes, extrabytes, flags, callback) = 7, SFileLoadFileEx2(... , readflags) = 8. This is the 5-parameter member; it forwards to the 8-parameter worker with archive = NULL, flags = BuildDefaultOpenFlags() and readflags = 0, which is exactly the set of defaults the 5-parameter signature implies. Note its first parameter is the FILENAME - it is currently mistyped D2ArchiveStrc *, and lands in the worker's filename slot.
+// @basis behaviour-confirmed as part of a three-way arity lock. The real API has exactly one 5/7/8-parameter family: SFileLoadFile(filename, buffer, bytes, extrabytes, callback) = 5, SFileLoadFileEx(archive, filename, buffer, bytes, extrabytes, flags, callback) = 7, SFileLoadFileEx2(... , readflags) = 8. This is the 5-parameter member; it forwards to the 8-parameter worker with archive = NULL, flags = BuildDefaultOpenFlags() and readflags = 0, which is exactly the set of defaults the 5-parameter signature implies. Note its first parameter is the FILENAME - it is currently mistyped ARCHIVEREC *, and lands in the worker's filename slot.
 // @seealso SFileLoadFileEx 0041b680, SFileLoadFileEx2 0041af60
 #if !defined(_WIN32) && D2_MAC_CARBON
 uint32_t __stdcall SFileLoadFile(const char * pArchive, void * * ppOutBuffer, DWORD * pdwOutSize, uint32_t nSize, LPOVERLAPPED nReadCtx);
@@ -1061,16 +1061,16 @@ uint32_t __stdcall SFileLoadFile(char * pArchive, void * * ppOutBuffer, DWORD * 
 // @basis behaviour-confirmed as part of a three-way arity lock. 7 parameters, positionally identical to SFileLoadFileEx(archive, filename, buffer, bytes, extrabytes, flags, callback); the body forwards them unchanged to the 8-parameter worker with readflags = 0, which is exactly what distinguishes Ex from Ex2.
 // @seealso SFileLoadFile 0041b650, SFileLoadFileEx2 0041af60
 #if !defined(_WIN32) && D2_MAC_CARBON
-uint32_t __stdcall SFileLoadFileEx(struct D2ArchiveStrc * pArchive, const char * pFileHandle, void * * ppOutBuffer, DWORD * pdwOutSize, uint32_t nExtraPadBytes, uint32_t nSearchScope, LPOVERLAPPED nReadCtx);
+uint32_t __stdcall SFileLoadFileEx(struct ARCHIVEREC * pArchive, const char * pFileHandle, void * * ppOutBuffer, DWORD * pdwOutSize, uint32_t nExtraPadBytes, uint32_t nSearchScope, LPOVERLAPPED nReadCtx);
 #else
-uint32_t __stdcall SFileLoadFileEx(struct D2ArchiveStrc * pArchive, char * pFileHandle, void * * ppOutBuffer, DWORD * pdwOutSize, uint32_t nExtraPadBytes, uint32_t nSearchScope, LPOVERLAPPED nReadCtx);
+uint32_t __stdcall SFileLoadFileEx(struct ARCHIVEREC * pArchive, char * pFileHandle, void * * ppOutBuffer, DWORD * pdwOutSize, uint32_t nExtraPadBytes, uint32_t nSearchScope, LPOVERLAPPED nReadCtx);
 #endif
 // @sourcefile .\SOURCE\SFILE.CPP
 // @blizzard SFileOpenArchive (SFILE.CPP)
 #if !defined(_WIN32) && D2_MAC_CARBON
-int __stdcall SFileOpenArchive(const char * szArchiveName, uint32_t nPriority, uint32_t nFlags, struct D2ArchiveStrc * * ppArchive);
+int __stdcall SFileOpenArchive(const char * szArchiveName, uint32_t nPriority, uint32_t nFlags, struct ARCHIVEREC * * ppArchive);
 #else
-int __stdcall SFileOpenArchive(char * szArchiveName, uint32_t nPriority, uint32_t nFlags, struct D2ArchiveStrc * * ppArchive);
+int __stdcall SFileOpenArchive(char * szArchiveName, uint32_t nPriority, uint32_t nFlags, struct ARCHIVEREC * * ppArchive);
 #endif
 } // namespace Storm::Source::SFile
 namespace Storm::Source::SLog {

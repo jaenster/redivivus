@@ -1227,7 +1227,7 @@
         "DrawOverlayOnUnit"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2StatListExStrc",
         "D2StatesTxt",
         "D2UnitStrc",
@@ -2343,7 +2343,7 @@
       "usedTypes": [
         "D2MonStats2Txt",
         "D2MonStatsTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "WCHAR",
         "int32_t",
@@ -2420,7 +2420,7 @@
         "D2LvlWarpTxt",
         "D2MonStatsTxt",
         "D2ObjectsTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "WCHAR",
         "eD2LevelId",
@@ -2491,7 +2491,7 @@
       ],
       "usedTypes": [
         "D2LevelsTxt",
-        "D2RoomStrc",
+        "ROOM",
         "eAct",
         "eD2LevelId",
         "uint32_t"

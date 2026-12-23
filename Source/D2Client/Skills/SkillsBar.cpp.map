@@ -298,7 +298,7 @@
       ],
       "usedTypes": [
         "D2MonStats2Txt",
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillArgStrc",
         "D2SkillsTxt",
         "D2UnitStrc",
@@ -349,7 +349,7 @@
         "PlayPlayerSound"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillsTxt",
         "D2UnitStrc",
         "POINT",
@@ -401,7 +401,7 @@
         "DrlgRoomIsRoomInTown"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillsTxt",
         "D2UnitStrc",
         "eD2Skills",
@@ -464,7 +464,7 @@
         "CreateActiveSkillStatList"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillStrc",
         "D2UnitStrc",
         "POINT",
@@ -606,7 +606,7 @@
         "CalcPath"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillStrc",
         "D2UnitStrc",
         "eD2UnitType",
@@ -655,7 +655,7 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eD2CollisionShapeType",
         "eD2UnitType",
@@ -752,7 +752,7 @@
         "sPathResetCollisionOnLanding"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillStrc",
         "D2UnitStrc",
         "eD2CollisionShapeType",
@@ -847,7 +847,7 @@
         "CreateActiveSkillStatList"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillStrc",
         "D2UnitStrc",
         "eD2CollisionShapeType",
@@ -1016,7 +1016,7 @@
         "D2DynamicPathStrc",
         "D2MonStatsTxt",
         "D2PathPointStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillStrc",
         "D2UnitStrc",
         "eD2Skills",
@@ -1067,7 +1067,7 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillStrc",
         "D2UnitStrc",
         "eD2CollisionShapeType",

@@ -216,7 +216,7 @@
         "D2DrlgStrc",
         "D2DrlgTileGridStrc",
         "D2RoomExStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
         "int32_t"
       ],

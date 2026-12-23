@@ -843,7 +843,7 @@ int32_t __fastcall GetCollisionType(D2UnitStrc * pUnit) {
 
 // Returns nothing: every exit leaves AddCollisionVector's or GetUnitSizeY's EAX, and none of the 17 call sites reads it.
 // 1.14d mac: 0018f212
-void __stdcall BlockCollisionPath(D2UnitStrc * pUnit, D2RoomStrc * pRoom, int32_t nX, int32_t nY) {
+void __stdcall BlockCollisionPath(D2UnitStrc * pUnit, ROOM * pRoom, int32_t nX, int32_t nY) {
     int32_t nLine;
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x851);
@@ -861,7 +861,7 @@ void __stdcall BlockCollisionPath(D2UnitStrc * pUnit, D2RoomStrc * pRoom, int32_
 }
 
 // 1.14d mac: 0018f298
-void __stdcall InitStaticPath(D2UnitStrc * pUnit, D2RoomStrc * pRoom, int32_t nX, int32_t nY) {
+void __stdcall InitStaticPath(D2UnitStrc * pUnit, ROOM * pRoom, int32_t nX, int32_t nY) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x866);
       exit(-1);
@@ -897,8 +897,8 @@ void __stdcall ResetRoom(D2UnitStrc * pUnit) {
 
 // @blizzard UnitGetRoom
 // 1.14d mac: 0018f1ae
-D2RoomStrc * __stdcall UnitGetRoom(D2UnitStrc * pUnit) {
-    D2RoomStrc* pRoom;
+ROOM * __stdcall UnitGetRoom(D2UnitStrc * pUnit) {
+    ROOM* pRoom;
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x896);
       exit(-1);
@@ -2403,7 +2403,7 @@ int32_t __stdcall GetMeleeRange(D2UnitStrc * pUnit) {
 
 // Tests whether the line segment from unit (x,y) with radius size to target (x2,y2) with radius size2 is blocked by room collision. Clamps both radii to 2, computes Manhattan-distance proximity rejection, then adjusts endpoints by the respective radii along the dominant axis before delegating to Collision::TestCollision with the supplied eCollisionFlag. Returns TRUE if a collision is detected.
 // 1.14d mac: 0019203b D2Common::Units::Units::TestCollision
-static BOOL __stdcall TestCollision(int32_t nX1, int32_t nY1, int32_t nSize1, int32_t nX2, int32_t nY2, int32_t nSize2, D2RoomStrc * pRoom, int32_t eCollisionFlag) {
+static BOOL __stdcall TestCollision(int32_t nX1, int32_t nY1, int32_t nSize1, int32_t nX2, int32_t nY2, int32_t nSize2, ROOM * pRoom, int32_t eCollisionFlag) {
     POINT ptUnit;
     POINT ptTarget;
     int32_t nUnitX = nX1;
@@ -2470,7 +2470,7 @@ BOOL __stdcall TestCollisionByCoordinates(D2UnitStrc * pUnit, int32_t nX, int32_
       return 0;
     }
 
-    D2RoomStrc* pRoom = UnitGetRoom(pUnit);
+    ROOM* pRoom = UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }
@@ -2511,7 +2511,7 @@ BOOL __stdcall TestCollisionWithUnit(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, in
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1290);
       exit(-1);
     } else {
-      D2RoomStrc* pRoom;
+      ROOM* pRoom;
       if (!pUnit2) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1291);
         exit(-1);
@@ -2540,7 +2540,7 @@ BOOL __stdcall TestCollisionBetweenInteractingUnits(D2UnitStrc * pUnit, D2UnitSt
       return 0;
     }
 
-    D2RoomStrc* pRoom = UnitGetRoom(pUnit);
+    ROOM* pRoom = UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }

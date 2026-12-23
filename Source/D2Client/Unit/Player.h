@@ -17,7 +17,7 @@
 // Forward declarations
 struct D2ClientStrc;
 struct D2SCmdSynchDeadBodyStrc;
-struct D2RoomStrc;
+struct ROOM;
 struct D2ServerMessageHandleStrc;
 struct D2SkillStrc;
 struct D2UnderMouseStrc;
@@ -102,7 +102,7 @@ namespace D2Client::UNIT::Player {
 // @sourcefile .\UNIT\Player.cpp
 void __fastcall OnStatChanged(uint32_t dwUnused, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItem, uint32_t dwStatIdAndSubIndex, uint32_t dwUnused2, int32_t nValue);
 // Initialises a player unit entering a room on the client side: registers the unit in the active slot, allocates a dynamic path, creates inventory and skill list, allocates stat list with base rates at 100, sets unit flags, handles dead/corpse collision state, allocates a light map (dimmed for other players), seeds the RNG direction for non-local players, and preloads adjacent-room monster COFs.
-void __fastcall JoinRoomSetup(struct D2UnitStrc * pUnit, struct D2RoomStrc * pRoom, int32_t nX, int32_t nY);
+void __fastcall JoinRoomSetup(struct D2UnitStrc * pUnit, struct ROOM * pRoom, int32_t nX, int32_t nY);
 void __fastcall FreePlayerUnit(struct D2UnitStrc * pUnit);
 // Client-side player message/command dispatcher: applies a queued action (nMessageType) to a player unit from a D2ServerMessageHandleStrc. Frees any active light map and clears the current skill (except for type 0x13), restores path velocity, and resolves town vs non-town neutral mode. Switches on the message type to: set move/attack/interact targets (0/1/2/0x17/0x18), play a get-hit (6) / block (0x12) / cold-hit overlay+sound (0x13) / knockback (0x14) reaction, run skill cast/validate paths (0x15/0x16) , handle death (8/9) including closing panels and clearing trade/selection, and set run/skill anim modes (0x19). Returns 1 on success; on a failed skill/target it falls through to sSetAnimModeAndMoveToCurrentPos and returns 0. Halts via Fog ErrorManager on an invalid message type.
 BOOL __fastcall PlayerMessage(int32_t nMessageType, struct D2UnitStrc * pUnit, struct D2ServerMessageHandleStrc * pMessage, int32_t eNeutralMode);
@@ -119,7 +119,7 @@ void __fastcall HandlePlayerDeath(struct D2SCmdSynchDeadBodyStrc * pDeathMsg);
 BOOL __fastcall GetAppearanceBytes(uint32_t * pAppearanceOut, uint32_t nBufSize);
 BOOL __fastcall GetMercAppearanceBytes(uint32_t * pAppearanceOut, uint32_t nBufSize);
 // Teleports a player unit to a new room/position (via PATH_CheckCollisionFlags) and, if the unit was in a movement mode, re-issues the appropriate walk/run PlayerMessage to resume movement toward the previous target unit or coordinates.
-void __fastcall WarpPlayerAndContinueMove(struct D2UnitStrc * pUnit, struct D2RoomStrc * pRoom, uint16_t nNewX, uint16_t nNewY);
+void __fastcall WarpPlayerAndContinueMove(struct D2UnitStrc * pUnit, struct ROOM * pRoom, uint16_t nNewX, uint16_t nNewY);
 // Per-frame client-side state machine driving a player unit's current animation mode. Uses gaPlayerInitStats[playerMode] flag columns to decide behavior: steps the path and plays footstep sounds for moving modes, advances/handles the skill cast step (setting skill flags and re-issuing the current skill) for action modes, and advances or clamps the animation frame per the mode's loop/freeze attribute. On animation completion it transitions the mode: KnockBack restores position/velocity and reverts to GetHit; players with a queued skill set a pending-interact flag; otherwise it clears the current skill, frees the light map, and reverts to Neutral/TownNeutral. Also reloads the COF when needed, handles room-change updates, interpolates facing direction, cancels run/walk, applies active damage-state skill effects, and resolves player collision.
 // @blizzard UnitProcessPlayerModeSimulation
 void __fastcall UnitProcessPlayerModeSimulation(struct D2UnitStrc * pUnit);

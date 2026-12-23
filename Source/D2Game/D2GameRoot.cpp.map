@@ -197,7 +197,7 @@
         "LeaveCriticalSectionLastGameServer"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "SGAMEDATA",
         "int32_t",
         "uint8_t"

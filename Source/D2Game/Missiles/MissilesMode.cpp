@@ -13,7 +13,7 @@
 #include "Source/D2Common/D2MissilesTxt.h"
 #include "Source/D2Common/D2MonStatsTxt.h"
 #include "Source/D2Common/D2RoomExStrc.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2SeedStrc.h"
 #include "Source/D2Common/D2SkillArgStrc.h"
 #include "Source/D2Common/D2SkillStrc.h"
@@ -892,7 +892,7 @@ using ::D2Common::Units::GetXPosFromDynamicPathUnitInline;
 using ::D2Common::Units::GetYPosFromDynamicPathUnitInline;
 
 // SpawnAreaPattern expands this in place; the original also kept the out-of-line copy at 005a94c0.
-static inline BOOL __stdcall sCheckCollisionAtOffset(int32_t nMaxDistSquared, int32_t nFromX, int32_t nFromY, D2RoomStrc * pRoom, int32_t nOffsetX, int32_t nOffsetY) {
+static inline BOOL __stdcall sCheckCollisionAtOffset(int32_t nMaxDistSquared, int32_t nFromX, int32_t nFromY, ROOM * pRoom, int32_t nOffsetX, int32_t nOffsetY) {
     if (!pRoom) {
       return 0;
     }
@@ -938,7 +938,7 @@ void __fastcall SpawnAreaPattern(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_
       for (nOffsetY = -nRadiusParam; nOffsetY <= nRadiusParam; nOffsetY++) {
         const int32_t nY = nUnitY + nOffsetY;
         if (sCheckCollisionAtOffset(nRadiusSq, nUnitX + nOffsetX, nY, D2Common::Units::UnitGetRoom(pUnit), nOffsetX, nOffsetY)) {
-          D2RoomStrc* pTargetRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nUnitX + nOffsetX, nY);
+          ROOM* pTargetRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nUnitX + nOffsetX, nY);
           if (pTargetRoom && !D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pTargetRoom)) {
             if (nTotalFrames) {
               sSkillArg.nTotalFrames = nTotalFrames;
@@ -1025,7 +1025,7 @@ static D2UnitStrc * __stdcall sSpawnPeriodicRandom(::SGAMEDATA * pGame, int32_t 
       return nullptr;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return nullptr;
     }
@@ -1605,7 +1605,7 @@ static BOOL __stdcall sApplyAreaHitEffect(::SGAMEDATA * pGame, D2UnitStrc * pUni
 // 1.14d mac: 001d1191
 BOOL __fastcall SrvHitFuncPierceOrExplodeOnWall(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
     D2UnitStrc* pStoredTarget;
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     BOOL bIsTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
     if (bIsTown) {
       return 1;
@@ -2845,7 +2845,7 @@ BOOL __fastcall SrvHitFuncSpawnPortalOnWallHit(::SGAMEDATA * pGame, D2UnitStrc *
 // 1.14d mac: 001d3c06
 BOOL __fastcall SrvHitFuncSetRoomPortalFlag(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
     if (!pTarget) {
-      D2RoomStrc* pRoom;
+      ROOM* pRoom;
       pRoom = D2Common::Units::UnitGetRoom(pUnit);
       if (pRoom) {
         D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(pRoom, 1);
@@ -2869,7 +2869,7 @@ BOOL __fastcall SrvHitFuncActivateObjectOnWallHit(::SGAMEDATA * pGame, D2UnitStr
       return 0;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pObject);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pObject);
     if (pRoom) {
       D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(pRoom, 1);
     }
@@ -3979,7 +3979,7 @@ BOOL __fastcall RedemptionHitWithMana(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
 // 1.14d mac: 001d6d1c
 static void __fastcall PortalArrival(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2Common::Units::Missile::SetTargetX(pUnit, 1);
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     uint32_t bEveOfDestruction = Quests::QUESTS::CheckIntroductionFlagByInternalQuestId(pGame, QUESTINT_EveOfDestruction);
     if (bEveOfDestruction) {
       Quests::QUESTS::A5Q6::SpawnTyrael(pGame, pRoom, pUnit);
@@ -3992,7 +3992,7 @@ static void __fastcall PortalArrival(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 BOOL __fastcall SrvHitFuncSpawnTyraelAndOpenPortal(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
     uint32_t _bQuestFlag;
     bool bQuestFlag;
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     if (!pTarget) {
       int32_t nTargetX;
       nTargetX = D2Common::Units::Missile::GetTargetX(pUnit);
@@ -4165,7 +4165,7 @@ static void __stdcall sMissileSrvDo(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     nullptr
 }; D2_STATIC_GUARD(MISSILESSRVDOFUNCS, "D2Game::MISSILES::MissilesMode::sMissileSrvDo::MISSILESSRVDOFUNCS");
 
-    D2RoomStrc* pOwnerRoom;
+    ROOM* pOwnerRoom;
     BOOL bIsInTown;
     int nClassId;
     D2MissilesTxt* pTxtMissile;
@@ -4180,7 +4180,7 @@ static void __stdcall sMissileSrvDo(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
       return;
     }
 
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       int32_t nPosY;
@@ -4402,7 +4402,7 @@ int __fastcall Hits(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarge
     }
 
     if (((nKillFlags & 1) || bForceHit) && (nHitResult & 1)) {
-      D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+      ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
       if (pRoom) {
         D2Common::Collision::RemoveCollisionWidth(pRoom, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), D2Common::Units::GetUnitSizeX(pUnit), 0x40);
       }
@@ -4439,7 +4439,7 @@ int __fastcall SrvDoFuncBasicMissile(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 
     const uint32_t nCollideType = D2Common::Units::GetAnimModeInline(pUnit);
     if (nCollideType != MISSILE_COLLIDE_NONE) {
-      D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+      ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
       D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
       if (!pRoom || !pDynamicPath) {
         return 2;
@@ -4632,7 +4632,7 @@ int __fastcall SrvDoFuncGuidedMissile(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
       return 2;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     _bIsDead = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
     if (!_bIsDead) {
       uint32_t nMissileTargetFlags;
@@ -5204,7 +5204,7 @@ int __fastcall SrvDoFuncTowerChestSpawner(::SGAMEDATA * pGame, D2UnitStrc * pUni
     D2UnitStrc* pTargetObj;
     int32_t nExpansion;
     uint32_t nRandDelta;
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     int nSpawnInterval;
     D2ObjectOperateFnArg sOperateArg;
     POINT ptMissileCenter;
@@ -5750,7 +5750,7 @@ int __fastcall SrvDoFuncTwinWaveMaker(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
         return 2;
       }
 
-      D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+      ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
       if (!pRoom) {
         return 2;
       }
@@ -6059,7 +6059,7 @@ int __fastcall SrvDoFuncBaalFxControl(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     int32_t nCurrentFrame = D2Common::Units::Missile::GetCurrentFrame(pUnit);
     int32_t nHasSpawned = D2Common::Units::Missile::GetTargetX(pUnit);
     if (!nHasSpawned && nCurrentFrame <= 0x64) {
-      D2RoomStrc* pRoom;
+      ROOM* pRoom;
       D2Common::Units::Missile::SetTargetX(pUnit, 1);
       pRoom = D2Common::Units::UnitGetRoom(pUnit);
       bIsEveOfDestruction = Quests::QUESTS::CheckIntroductionFlagByInternalQuestId(pGame, QUESTINT_EveOfDestruction);
@@ -6118,7 +6118,7 @@ BOOL __fastcall SrvHitFuncUnknown4(::SGAMEDATA * pGame, D2UnitStrc * pMissile, D
     return 1;
 }
 
-static void * keep_005a94c0 = (0 ? (sCheckCollisionAtOffset(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(D2RoomStrc * *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_005a94c0 = (0 ? (sCheckCollisionAtOffset(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(ROOM * *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_005ad930 = (0 ? (PortalArrival(*(::SGAMEDATA * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::MISSILES::MissilesMode

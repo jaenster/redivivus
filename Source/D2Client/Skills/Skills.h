@@ -16,7 +16,7 @@
 
 // Forward declarations
 struct D2CUnitEventStrc;
-struct D2RoomStrc;
+struct ROOM;
 struct D2SkillArgStrc;
 struct D2StatListExStrc;
 struct D2UnitStrc;

@@ -35,7 +35,7 @@
       "usedTypes": [
         "D2MissilesTxt",
         "D2MonStatsTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "POINT",
         "SGAMEDATA",
@@ -144,7 +144,7 @@
       ],
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
-        "D2RoomStrc",
+        "ROOM",
         "int32_t"
       ],
       "dh": "189939dc",
@@ -192,8 +192,8 @@
         "MonStatsGetFlagsByBitOffset"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2RoomStrc *",
+        "ROOM",
+        "ROOM *",
         "D2SkillCallbackContextStrc",
         "D2UnitStrc",
         "PFN_AreaEffectCallback",
@@ -860,7 +860,7 @@
         "UnitFindCullRange"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitFindArgStrc",
         "D2UnitFindDataStrc",
         "D2UnitStrc",
@@ -1787,7 +1787,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "POINT",
         "SGAMEDATA",
@@ -1851,7 +1851,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "D2UnitStrc *",
         "POINT",
@@ -2333,7 +2333,7 @@
       "usedTypes": [
         "D2AiGeneralStrc",
         "D2MonsterCastPetStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2UnitType",
@@ -2375,7 +2375,7 @@
       ],
       "usedTypes": [
         "D2ItemGenContextStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "POINT",
         "SGAMEDATA",
@@ -2428,7 +2428,7 @@
         "FreeUnitFindData"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitFindArgStrc",
         "D2UnitFindDataStrc",
         "D2UnitStrc",
@@ -2490,7 +2490,7 @@
       ],
       "usedTypes": [
         "D2BaalWaveParamStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitFindArgStrc",
         "D2UnitFindDataStrc",
         "SGAMEDATA",
@@ -3119,7 +3119,7 @@
         "FreeUnitFindData"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitFindArgStrc",
         "D2UnitFindDataStrc",
         "D2UnitStrc",
@@ -3168,7 +3168,7 @@
       ],
       "usedTypes": [
         "D2MissilesTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eCollisionFlags",
@@ -3551,8 +3551,8 @@
         "CheckTargetFlags"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2RoomStrc *",
+        "ROOM",
+        "ROOM *",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2UnitType",
@@ -4275,7 +4275,7 @@
         "RemoveUnitTimersByType"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillsTxt",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -4342,7 +4342,7 @@
       ],
       "usedTypes": [
         "D2MissilesTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillStrc",
         "D2SkillsTxt",
         "D2UnitStrc",
@@ -4409,7 +4409,7 @@
         "SrvStartSkill"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillStrc",
         "D2SkillsTxt",
         "D2UnitStrc",

@@ -208,7 +208,7 @@
       "usedTypes": [
         "D2DrlgActStrc",
         "D2DrlgEnvironmentStrc",
-        "D2RoomStrc",
+        "ROOM",
         "uint32_t"
       ],
       "dh": "316deea5",
@@ -400,7 +400,7 @@
       "usedTypes": [
         "D2DrlgActStrc",
         "D2DrlgEnvironmentStrc",
-        "D2RoomStrc",
+        "ROOM",
         "eAct"
       ],
       "dh": "5169267a",
@@ -467,7 +467,7 @@
       "usedTypes": [
         "D2DrlgActStrc",
         "D2DrlgEnvironmentStrc",
-        "D2RoomStrc",
+        "ROOM",
         "eAct",
         "int32_t"
       ],
@@ -623,7 +623,7 @@
       "usedTypes": [
         "D2DrlgActStrc",
         "D2DrlgEnvironmentStrc",
-        "D2RoomStrc",
+        "ROOM",
         "eAct",
         "uint32_t"
       ],

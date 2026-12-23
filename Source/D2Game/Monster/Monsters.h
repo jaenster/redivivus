@@ -20,7 +20,7 @@ struct D2MonLvlTxt;
 struct D2MonUModTxt;
 struct D2MonsterAiSubStrc;
 struct D2RoomCoordListStrc;
-struct D2RoomStrc;
+struct ROOM;
 struct D2UnitStrc;
 struct SGAMEDATA;
 typedef uint32_t eD2MonsterAnimMode;
@@ -150,16 +150,16 @@ void __fastcall DispatchUModEvent(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit
 void __fastcall DispatchUModOnAttack(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 void __fastcall DispatchUModDamaged(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 void __fastcall DispatchUModMissile(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pMissile);
-struct D2UnitStrc * __fastcall SpawnUniquePack(::SGAMEDATA * pGame, struct D2RoomStrc * pRoom, struct D2RoomCoordListStrc * pCoordList, uint32_t nClassId, BOOL bMostOfTimesTrue, uint16_t nX, uint16_t nY, BOOL bSetOrNotUnknown);
+struct D2UnitStrc * __fastcall SpawnUniquePack(::SGAMEDATA * pGame, struct ROOM * pRoom, struct D2RoomCoordListStrc * pCoordList, uint32_t nClassId, BOOL bMostOfTimesTrue, uint16_t nX, uint16_t nY, BOOL bSetOrNotUnknown);
 // Server-side monster spawn with modifiers. Creates the unit via sSpawnMonsterInternal, then sets champion/super-unique type flags, copies the 9-byte MonUMod enchantment list from mods into the monster data, applies enchantments (sUmodApplyEnchantmentsToMonster), seeds the name (nNameSeed), and applies AuraEnchanted if any mod is 0x1e (aura-enchanted). For super uniques, stores nBossNo and attaches the appropriate quest to the unit by SuperUnique id (Countess->ForgottenTower, Council->BlackenedTemple, Chaos bosses->TerrorsEnd, Cow King, Siege boss, Ancients, Nihlathak, etc.). Returns the spawned unit or NULL.
-struct D2UnitStrc * __fastcall SpawnMonster(::SGAMEDATA * pGame, struct D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t nClassId, int32_t nGUID, uint16_t nSeed, BOOL bIsChampion, BOOL bIsSuperUnique, int16_t nSuperUniqueId, char * mods);
+struct D2UnitStrc * __fastcall SpawnMonster(::SGAMEDATA * pGame, struct ROOM * pRoom, int32_t nX, int32_t nY, int32_t nClassId, int32_t nGUID, uint16_t nSeed, BOOL bIsChampion, BOOL bIsSuperUnique, int16_t nSuperUniqueId, char * mods);
 // Spawns a monster (class nClassId) at (nPosX,nPosY) in pRoom, retrying with alternate spawn flags and a random nearby position via FindRandomPositionForMonster if the first attempts fail; returns NULL if no spawn succeeds. Copies 9 unique-modifier ids from pUModListSrc into the monster's MonUModList, ORs the SuperUnique/champion bit (0x10) into eMonsterType, then runs the four base unique-modifier init callbacks (ids 1..4) followed by each of the 9 copied modifiers via the aUmodInitTable dispatch. Returns the spawned D2UnitStrc*.
-struct D2UnitStrc * __fastcall SpawnWithUniqueModifiers(::SGAMEDATA * pGame, struct D2RoomStrc * pRoom, int32_t nPosX, int32_t nPosY, int32_t nClassId, int32_t nUnitGUID, uint8_t * pUModListSrc);
+struct D2UnitStrc * __fastcall SpawnWithUniqueModifiers(::SGAMEDATA * pGame, struct ROOM * pRoom, int32_t nPosX, int32_t nPosY, int32_t nClassId, int32_t nUnitGUID, uint8_t * pUModListSrc);
 void __fastcall InitUmods(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nIndex, BOOL bInitType);
 void __fastcall AddUniqueModifier(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, char uMod);
 void __fastcall PromoteToUnique(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 // Server-side spawner for SuperUnique (named boss) monsters from the superuniques.txt entry nClassId. Bails if already spawned (boss-flag bitset in pGame->nBossFlagList) unless Stacks allows; applies AutoPos. Creates the base monster via sSpawnMonsterInternal, marks it superunique, sets boss flags, and rolls its UMod (monster modifier) list: copies the txt's fixed Mod entries (noting aura-enchant 0x1e), then rolls difficulty-scaled random mods via sMonumodRollRandomModifier, and applies them with sUmodApplyEnchantmentsToMonster and group min/max minion counts. A switch on the superunique's hardcoded index drives quest hooks and special minion spawns (e.g. Countess/ForgottenTower, Diablo, Baal-act bosses). Wraps return in Fog stack guard; returns the spawned unit or 0.
-struct D2UnitStrc * __fastcall SpawnUniqueMonster(::SGAMEDATA * pGame, struct D2RoomStrc * pRoom, int32_t nPosX, int32_t nPosY, int nClassId);
+struct D2UnitStrc * __fastcall SpawnUniqueMonster(::SGAMEDATA * pGame, struct ROOM * pRoom, int32_t nPosX, int32_t nPosY, int nClassId);
 int32_t __fastcall IsMonsterUnit(struct D2UnitStrc * pUnit);
 void __fastcall AwardKillExperience(struct D2UnitStrc * pUnit, struct D2UnitStrc * pVictim, ::SGAMEDATA * pGame);
 int32_t __fastcall CalcCorpseBombDamage(::SGAMEDATA * pGame, int32_t nPlayerCount);

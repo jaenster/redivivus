@@ -34,13 +34,13 @@ class SFileList : public TSExplicitList<T, 0> {};
 
 // The statics, in the order the file's static initialiser builds them (00017700).
 // 1.14d mac: 003f0500
-static TSExplicitList<D2ArchiveStrc, 0> s_tArchiveList;
+static TSExplicitList<ARCHIVEREC, 0> s_tArchiveList;
 // 1.14d mac: 003f050c
 static TSExplicitList<D2StormAsyncOpStrc, 0> s_tRequestQueue;
 // 1.14d mac: 003f0518
 static SFileCritSect s_tLock;
 // 1.14d mac: 003f0544
-static TSExplicitList<D2MPQFileStrc, 0> s_tFileList;
+static TSExplicitList<FILEREC, 0> s_tFileList;
 // 1.14d mac: 003f0550
 // The completion events of cancelled requests, for the I/O thread to signal.
 static TSExplicitList<SFileEventNode, 0> s_tCompletionList;
@@ -113,18 +113,18 @@ uint8_t gaSFileSignatureRsaExponent[4] = {0x01, 0x00, 0x01, 0x00};
 #define SFILE_UNLOCK() pthread_mutex_unlock(&s_tLock.m_tMutex)
 
 static int32_t GetStreamPosition(D2StormAudioStreamRec* pStream);
-int OpenArchive(D2ArchiveStrc* pArchive, uint32_t nFlags, int32_t bAllowEmpty,
-                        D2ArchiveStrc** ppArchiveOut);
+int OpenArchive(ARCHIVEREC* pArchive, uint32_t nFlags, int32_t bAllowEmpty,
+                        ARCHIVEREC** ppArchiveOut);
 static void CreateCdThread(void);
 struct FSSpec;
 static int SFILE_CancelAsyncRequest(HANDLE hBuffer, IDirectSoundBuffer* pStream);
 static void SFILE_InitCryptTable(void);
 
-uint32_t SFileAuthenticateArchiveEx(D2ArchiveStrc* pArchive, uint32_t* pAuthResult, void* pModulusBytes,
+uint32_t SFileAuthenticateArchiveEx(ARCHIVEREC* pArchive, uint32_t* pAuthResult, void* pModulusBytes,
                                     uint32_t nModulusLen, void* pExponentBytes, uint32_t nExponentLen);
 
 // 1.14d mac: 00011fec
-int Storm::Source::SFile::SFileAuthenticateArchive(D2ArchiveStrc* pArchive, uint32_t* pAuthResult) {
+int Storm::Source::SFile::SFileAuthenticateArchive(ARCHIVEREC* pArchive, uint32_t* pAuthResult) {
     if (SFileAuthenticateArchiveEx(pArchive, pAuthResult, NULL, 0, NULL, 0)) {
         return 1;
     }
@@ -136,7 +136,7 @@ int Storm::Source::SFile::SFileAuthenticateArchive(D2ArchiveStrc* pArchive, uint
 }
 
 // 1.14d mac: 0001204e
-uint32_t SFileAuthenticateArchiveEx(D2ArchiveStrc* pArchive, uint32_t* pAuthResult, void* pModulusBytes,
+uint32_t SFileAuthenticateArchiveEx(ARCHIVEREC* pArchive, uint32_t* pAuthResult, void* pModulusBytes,
                                     uint32_t nModulusLen, void* pExponentBytes, uint32_t nExponentLen) {
     uint32_t nDummy;
     uint32_t* pnResult = pAuthResult ? pAuthResult : &nDummy;
@@ -210,7 +210,7 @@ static int SFILE_CancelAsyncRequest(HANDLE hBuffer, IDirectSoundBuffer* pStream)
 }
 
 // 1.14d mac: 0001239c
-int Storm::Source::SFile::SFileCloseArchive(D2ArchiveStrc* pArchive) {
+int Storm::Source::SFile::SFileCloseArchive(ARCHIVEREC* pArchive) {
     SFILE_LOCK();
     if (pArchive->pArchiveFile != NULL) {
         SFileCloseFile(pArchive->pArchiveFile);
@@ -224,7 +224,7 @@ int Storm::Source::SFile::SFileCloseArchive(D2ArchiveStrc* pArchive) {
 }
 
 // 1.14d mac: 00012401
-int Storm::Source::SFile::SFileCloseFile(D2MPQFileStrc* pFile) {
+int Storm::Source::SFile::SFileCloseFile(FILEREC* pFile) {
     SFILE_LOCK();
     s_tFileList.UnlinkNode(pFile);
     if (pFile != NULL) {
@@ -237,11 +237,11 @@ int Storm::Source::SFile::SFileCloseFile(D2MPQFileStrc* pFile) {
 }
 
 // 1.14d mac: 000128ed
-BOOL Storm::Source::SFile::SFileDdaEnd(D2MPQFileStrc* pFile) {
+BOOL Storm::Source::SFile::SFileDdaEnd(FILEREC* pFile) {
     SFILE_LOCK();
     D2StormAudioStreamRec* pStream = s_tStreamList.Head();
     while (pStream != NULL) {
-        D2MPQFileStrc* pStreamFile = pStream->pMpqFile;
+        FILEREC* pStreamFile = pStream->pMpqFile;
         D2StormAudioStreamRec* pNextStream = s_tStreamList.Next(pStream);
         if (pStreamFile == pFile) {
             if (s_pCurrentRequest != NULL && s_pCurrentRequest->pStream != NULL &&
@@ -262,7 +262,7 @@ BOOL Storm::Source::SFile::SFileDdaEnd(D2MPQFileStrc* pFile) {
 }
 
 // 1.14d mac: 000129bc
-DWORD Storm::Source::SFile::SFileSetFilePointer(D2MPQFileStrc* pMPQFile, int32_t nDistanceToMove, int* pnDistanceToMoveHigh,
+DWORD Storm::Source::SFile::SFileSetFilePointer(FILEREC* pMPQFile, int32_t nDistanceToMove, int* pnDistanceToMoveHigh,
                           DWORD dwMoveMethod) {
     if (pnDistanceToMoveHigh != NULL && *pnDistanceToMoveHigh != 0) {
         SErrSetLastError(0x57);
@@ -307,7 +307,7 @@ seeked:
 
 // 1.14d mac: 00013080
 // Walks a RIFF-style stream of (id, size) pairs to the chunk with the given id.
-static uint32_t FindChunk(D2MPQFileStrc* pMPQFile, int32_t nChunkId, int* pChunkSize) {
+static uint32_t FindChunk(FILEREC* pMPQFile, int32_t nChunkId, int* pChunkSize) {
     // A chunk header, read whole: a struct, not an array (1.14d has no stack guard here).
     struct {
         int32_t nId;
@@ -368,7 +368,7 @@ BOOL Storm::Source::SFile::SFileDdaDestroy(void) {
 }
 
 // 1.14d mac: 000132d6
-BOOL Storm::Source::SFile::SFileDdaGetPos(D2MPQFileStrc* pFile, uint32_t* pdwCurrentPos, uint32_t* pdwEndPos) {
+BOOL Storm::Source::SFile::SFileDdaGetPos(FILEREC* pFile, uint32_t* pdwCurrentPos, uint32_t* pdwEndPos) {
     SFILE_LOCK();
     BOOL nResult = 0;
     uint32_t nSize;
@@ -472,12 +472,12 @@ int SFileDestroy(void) {
         delete pStream;
         pStream = s_tStreamList.Head();
     }
-    D2MPQFileStrc* pFile;
+    FILEREC* pFile;
     while ((pFile = s_tFileList.Head()) != NULL) {
         SErrReportNamedResourceLeak("HSFILE", pFile->szFileName);
         delete pFile;
     }
-    D2ArchiveStrc* pArchive = s_tArchiveList.Head();
+    ARCHIVEREC* pArchive = s_tArchiveList.Head();
     while (pArchive != NULL) {
         SErrReportNamedResourceLeak("HSARCHIVE", pArchive->szArchivePath);
         delete pArchive;
@@ -507,13 +507,13 @@ void Storm::Source::SFile::SFileEnableSeekOptimization(BOOL bEnable) {
 
 static void ConvertRelativePathName(const char* szFileName, char* szOutPath, int32_t bStripDir);
 static uint32_t CheckFileExistsOnDisk(const char* szFileName, uint32_t dwFlags, char* szOutPath);
-static D2MPQBlockEntryStrc* GetFileBlockEntry(D2ArchiveStrc* pArchive, const char* szFileName, uint32_t dwFlags,
-                                              D2ArchiveStrc** ppArchiveOut);
-static int SFILE_GetHashTableIndex(uint32_t nUnused, const char* szFileName, D2ArchiveStrc* pArchive,
+static D2MPQBlockEntryStrc* GetFileBlockEntry(ARCHIVEREC* pArchive, const char* szFileName, uint32_t dwFlags,
+                                              ARCHIVEREC** ppArchiveOut);
+static int SFILE_GetHashTableIndex(uint32_t nUnused, const char* szFileName, ARCHIVEREC* pArchive,
                                    uint16_t nLocale, uint8_t nPlatform);
 
 // 1.14d mac: 000136ea
-int SFileFileExistsEx(D2ArchiveStrc* pArchive, const char* szFileName, uint32_t dwFlags) {
+int SFileFileExistsEx(ARCHIVEREC* pArchive, const char* szFileName, uint32_t dwFlags) {
     char szDiskPath[260];
     int nResult;
     if (*szFileName == '\0' || szFileName == NULL) {
@@ -579,8 +579,8 @@ done:
 
 // 1.14d mac: 00013955
 // The block table entry of a file in the given archive, or in the first open archive that has it.
-static D2MPQBlockEntryStrc* GetFileBlockEntry(D2ArchiveStrc* pArchive, const char* szFileName, uint32_t dwFlags,
-                                              D2ArchiveStrc** ppArchiveOut) {
+static D2MPQBlockEntryStrc* GetFileBlockEntry(ARCHIVEREC* pArchive, const char* szFileName, uint32_t dwFlags,
+                                              ARCHIVEREC** ppArchiveOut) {
     int nHashIndex;
     DWORD dwErrCode;
     if (ppArchiveOut != NULL) {
@@ -635,7 +635,7 @@ void BuildDefaultBasePath(void) {
 }
 
 // 1.14d mac: 00013adb
-int Storm::Source::SFile::SFileGetFileName(D2MPQFileStrc* pFile, char* szText, int32_t nBufferSize) {
+int Storm::Source::SFile::SFileGetFileName(FILEREC* pFile, char* szText, int32_t nBufferSize) {
     if (szText == NULL) {
         SErrSetLastError(0x57);
         return 0;
@@ -648,7 +648,7 @@ int Storm::Source::SFile::SFileGetFileName(D2MPQFileStrc* pFile, char* szText, i
 }
 
 // 1.14d mac: 00013b40
-DWORD Storm::Source::SFile::SFileGetFileSize(D2MPQFileStrc* pMPQFile, LPDWORD pdwFileSizeHigh) {
+DWORD Storm::Source::SFile::SFileGetFileSize(FILEREC* pMPQFile, LPDWORD pdwFileSizeHigh) {
     DWORD dwSize;
     if (pdwFileSizeHigh != NULL) {
         *pdwFileSizeHigh = 0;
@@ -664,7 +664,7 @@ DWORD Storm::Source::SFile::SFileGetFileSize(D2MPQFileStrc* pMPQFile, LPDWORD pd
     return dwSize;
 }
 
-uint32_t SFileLoadFileEx2(D2ArchiveStrc* pArchive, const char* szFileName, void** ppOutBuffer, DWORD* pdwOutSize,
+uint32_t SFileLoadFileEx2(ARCHIVEREC* pArchive, const char* szFileName, void** ppOutBuffer, DWORD* pdwOutSize,
                           size_t nExtraPadBytes, uint32_t nSearchScope, int32_t nReadCtx, int nReadFlags);
 
 // 1.14d mac: 00013bad
@@ -681,13 +681,13 @@ uint32_t Storm::Source::SFile::SFileLoadFile(const char* szFileName, void** ppOu
 }
 
 // 1.14d mac: 00013c35
-uint32_t SFileLoadFileEx2(D2ArchiveStrc* pArchive, const char* szFileName, void** ppOutBuffer, DWORD* pdwOutSize,
+uint32_t SFileLoadFileEx2(ARCHIVEREC* pArchive, const char* szFileName, void** ppOutBuffer, DWORD* pdwOutSize,
                           size_t nExtraPadBytes, uint32_t nSearchScope, int32_t nReadCtx, int nReadFlags) {
     if (ppOutBuffer != NULL && (*ppOutBuffer = NULL, szFileName != NULL)) {
         if (pdwOutSize != NULL) {
             *pdwOutSize = 0;
         }
-        D2MPQFileStrc* pFile = NULL;
+        FILEREC* pFile = NULL;
         if (SFileOpenFileEx(pArchive, szFileName, nSearchScope, (void**)&pFile) != 0) {
             DWORD dwFileSize = SFileGetFileSize(pFile, NULL);
             void* pBuffer = SMemAlloc(dwFileSize + nExtraPadBytes, SFILE_FILE, 0xf2d, 0);
@@ -715,7 +715,7 @@ uint32_t SFileLoadFileEx2(D2ArchiveStrc* pArchive, const char* szFileName, void*
 }
 
 // 1.14d mac: 00013d8b
-uint32_t Storm::Source::SFile::SFileLoadFileEx(D2ArchiveStrc* pArchive, const char* szFileName, void** ppOutBuffer, DWORD* pdwOutSize,
+uint32_t Storm::Source::SFile::SFileLoadFileEx(ARCHIVEREC* pArchive, const char* szFileName, void** ppOutBuffer, DWORD* pdwOutSize,
                          uint32_t nExtraPadBytes, uint32_t nSearchScope, OVERLAPPED* pReadCtx) {
     return SFileLoadFileEx2(pArchive, szFileName, ppOutBuffer, pdwOutSize, nExtraPadBytes, nSearchScope, (int32_t)pReadCtx, 0);
 }
@@ -800,7 +800,7 @@ static BOOL ReadFileChecked(int32_t nFileOffset, uint32_t* pFilePosOut, HANDLE h
 }
 
 // 1.14d mac: 00014ffd
-static BOOL SyncReadFile(D2MPQFileStrc* pFileHandle, int32_t nFileOffset, void* pOutputBuf,
+static BOOL SyncReadFile(FILEREC* pFileHandle, int32_t nFileOffset, void* pOutputBuf,
                                uint32_t nBytesToRead, uint32_t* pBytesRead) {
     uint32_t aResult[2];
     aResult[1] = 0xFFFFFFFF;
@@ -814,7 +814,7 @@ static BOOL SyncReadFile(D2MPQFileStrc* pFileHandle, int32_t nFileOffset, void* 
 }
 
 // 1.14d mac: 00014de3
-int32_t Storm::Source::SFile::SFileOpenFile(const char* szFileName, D2MPQFileStrc** ppFile) {
+int32_t Storm::Source::SFile::SFileOpenFile(const char* szFileName, FILEREC** ppFile) {
     uint32_t nDiskScope = (s_dwDirectAccessFlags & 1) + 2;
     if ((s_dwDirectAccessFlags & 2) == 0) {
         nDiskScope = s_dwDirectAccessFlags & 1;
@@ -824,7 +824,7 @@ int32_t Storm::Source::SFile::SFileOpenFile(const char* szFileName, D2MPQFileStr
 }
 
 // 1.14d mac: 00014fbb
-int Storm::Source::SFile::SFileReadFile(D2MPQFileStrc* pFile, void* pBuffer, uint32_t nBytesToRead, uint32_t* pnBytesRead,
+int Storm::Source::SFile::SFileReadFile(FILEREC* pFile, void* pBuffer, uint32_t nBytesToRead, uint32_t* pnBytesRead,
                   OVERLAPPED* pOverlapped) {
     return SFileReadFileEx2(pFile, pBuffer, nBytesToRead, pnBytesRead, pOverlapped, 0, NULL);
 }
@@ -884,12 +884,12 @@ int32_t Storm::Source::SFile::SFileUnloadFile(void* pFile) {
     return 1;
 }
 
-static uint32_t InternalReadAligned(D2MPQFileStrc* pMPQFile, uint32_t nAlignedOffset, void* pBuffer,
+static uint32_t InternalReadAligned(FILEREC* pMPQFile, uint32_t nAlignedOffset, void* pBuffer,
                                           uint32_t nBytes);
 
 // 1.14d mac: 000155db
-static uint32_t InternalReadAlignedSector(D2MPQFileStrc* pMPQFile, uint32_t nAlignedOffset) {
-    D2ArchiveStrc* pArchive = pMPQFile->pArchive;
+static uint32_t InternalReadAlignedSector(FILEREC* pMPQFile, uint32_t nAlignedOffset) {
+    ARCHIVEREC* pArchive = pMPQFile->pArchive;
     if (pArchive->pLastReadFile == pMPQFile && pArchive->nLastReadOffset == nAlignedOffset) {
         return pArchive->nLastReadResult;
     }
@@ -935,7 +935,7 @@ static int SFILE_DecompressWriteCallback(SFileDecompressSink* pOutput, void* pDa
 // 1.14d mac: 00015c64
 // Probes the archive's hash table for the three hashes of a name: the exact locale and
 // platform wins; a neutral entry is the fallback.
-static int SFILE_GetHashTableIndex(uint32_t nUnused, const char* szFileName, D2ArchiveStrc* pArchive, uint16_t nLocale,
+static int SFILE_GetHashTableIndex(uint32_t nUnused, const char* szFileName, ARCHIVEREC* pArchive, uint16_t nLocale,
                                    uint8_t nPlatform) {
     uint32_t nStartIndex = 0x7fed7fed;
     uint32_t dwHashA = 0x7fed7fed;
@@ -997,8 +997,8 @@ static int SFILE_GetHashTableIndex(uint32_t nUnused, const char* szFileName, D2A
 // The records' destructors (the Free...Record functions): each unlinks the record, once by
 // hand and once in the link member's own destructor.
 
-// 1.14d mac: 00017278 D2ArchiveStrc::~D2ArchiveStrc[D2]
-D2ArchiveStrc::~D2ArchiveStrc() {
+// 1.14d mac: 00017278 ARCHIVEREC::~ARCHIVEREC[D2]
+ARCHIVEREC::~ARCHIVEREC() {
     if (hFile != 0 && pArchiveFile == NULL) {
         CloseHandle(hFile);
     }
@@ -1017,8 +1017,8 @@ D2ArchiveStrc::~D2ArchiveStrc() {
     m_link.Unlink();
 }
 
-// 1.14d mac: 0001737c D2MPQFileStrc::~D2MPQFileStrc[D2]
-D2MPQFileStrc::~D2MPQFileStrc() {
+// 1.14d mac: 0001737c FILEREC::~FILEREC[D2]
+FILEREC::~FILEREC() {
     if (hFile != 0) {
         CloseHandle(hFile);
     }
@@ -1071,10 +1071,10 @@ static uint32_t SFILE_HashFileKey(const char* szName) {
 // Opens a file from the disk when the flags allow and it is there, else from the archives.
 // Returns 2 for a disk file, 1 for an archive file, 0 on failure; with flag 4 the handle is
 // the raw file (positioned on the data for an archive file) instead of a record.
-int Storm::Source::SFile::SFileOpenFileEx(D2ArchiveStrc* hArchive, const char* szFileName, uint32_t dwFlags, void** ppFileArg) {
-    D2MPQFileStrc** ppFile = (D2MPQFileStrc**)ppFileArg;
+int Storm::Source::SFile::SFileOpenFileEx(ARCHIVEREC* hArchive, const char* szFileName, uint32_t dwFlags, void** ppFileArg) {
+    FILEREC** ppFile = (FILEREC**)ppFileArg;
     char szDiskPath[260];
-    D2ArchiveStrc* pArchive;
+    ARCHIVEREC* pArchive;
     uint32_t nResult;
     if (ppFile != NULL) {
         *ppFile = NULL;
@@ -1096,7 +1096,7 @@ int Storm::Source::SFile::SFileOpenFileEx(D2ArchiveStrc* hArchive, const char* s
                         bFromArchive = false;
                         void* pHandle = (void*)hDisk;
                         if ((dwFlags & 4) == 0) {
-                            D2MPQFileStrc* pFile = s_tFileList.NewNode(STORM_LIST_LINK_AFTER, 0, 0);
+                            FILEREC* pFile = s_tFileList.NewNode(STORM_LIST_LINK_AFTER, 0, 0);
                             SStrCopy(pFile->szFileName, szFileName, 0x104);
                             pFile->szFilePath = SStrDup(szDiskPath);
                             pFile->hFile = hDisk;
@@ -1104,7 +1104,7 @@ int Storm::Source::SFile::SFileOpenFileEx(D2ArchiveStrc* hArchive, const char* s
                             pFile->bChecksumEnabled = 0;
                             pHandle = pFile;
                         }
-                        *ppFile = (D2MPQFileStrc*)pHandle;
+                        *ppFile = (FILEREC*)pHandle;
                         nResult = 2;
                     }
                 }
@@ -1133,7 +1133,7 @@ int Storm::Source::SFile::SFileOpenFileEx(D2ArchiveStrc* hArchive, const char* s
                         if ((uint8_t)(pBlockEntry->dwFlags >> 8) != 0) {
                             pSectorOffsets = (uint32_t*)SMemAlloc(nSectors * 4 + 4, SFILE_FILE, 0x1118, 0);
                         }
-                        D2MPQFileStrc* pFile = s_tFileList.NewNode(STORM_LIST_LINK_AFTER, 0, 0);
+                        FILEREC* pFile = s_tFileList.NewNode(STORM_LIST_LINK_AFTER, 0, 0);
                         SStrCopy(pFile->szFileName, szFileName, 0x104);
                         pFile->hFile = 0;
                         pFile->pArchive = pArchive;
@@ -1152,7 +1152,7 @@ int Storm::Source::SFile::SFileOpenFileEx(D2ArchiveStrc* hArchive, const char* s
                         nResult = 1;
                     } else {
                         HANDLE hRaw = CreateFile(pArchive->szArchivePath, 0x80000000, 1, 0, 3, 0x8000000, 0);
-                        *ppFile = (D2MPQFileStrc*)hRaw;
+                        *ppFile = (FILEREC*)hRaw;
                         nResult = hRaw != 0;
                         if (hRaw == 0) {
                             SErrSetLastError(2);
@@ -1171,7 +1171,7 @@ int Storm::Source::SFile::SFileOpenFileEx(D2ArchiveStrc* hArchive, const char* s
 }
 
 // 1.14d mac: 00014226
-int Storm::Source::SFile::SFileOpenArchive(const char* szArchiveName, int* pnPriority, uint32_t dwFlags, D2ArchiveStrc** phArchive) {
+int Storm::Source::SFile::SFileOpenArchive(const char* szArchiveName, int* pnPriority, uint32_t dwFlags, ARCHIVEREC** phArchive) {
     int nPriority = (int)pnPriority;
     uint16_t aSpec[38];
     char szPath[260];
@@ -1197,9 +1197,9 @@ int Storm::Source::SFile::SFileOpenArchive(const char* szArchiveName, int* pnPri
             if ((dwFlags & 1) == 0 || bOnCd != 0) {
                 HANDLE hFile = CreateFile(szPath, 0x80000000, 1, 0, 3, 0, 0);
                 if (hFile != 0) {
-                    D2ArchiveStrc* pArchive = (D2ArchiveStrc*)SMemAlloc(sizeof(D2ArchiveStrc), "", -2, 8);
+                    ARCHIVEREC* pArchive = (ARCHIVEREC*)SMemAlloc(sizeof(ARCHIVEREC), "", -2, 8);
                     if (pArchive != NULL) {
-                        new (pArchive) D2ArchiveStrc;
+                        new (pArchive) ARCHIVEREC;
                     }
                     SStrCopy(pArchive->szArchivePath, szPath, 0x104);
                     pArchive->hFile = hFile;
@@ -1231,8 +1231,8 @@ int Storm::Source::SFile::SFileOpenArchive(const char* szArchiveName, int* pnPri
 // 1.14d mac: 000145e7
 // Finds the MPQ header (every 0x200 bytes from the start), reads and decrypts the hash and
 // block tables, links the archive by priority and reads its (attributes) file.
-int OpenArchive(D2ArchiveStrc* pArchive, uint32_t nFlags, int32_t bAllowEmpty,
-                        D2ArchiveStrc** ppArchiveOut) {
+int OpenArchive(ARCHIVEREC* pArchive, uint32_t nFlags, int32_t bAllowEmpty,
+                        ARCHIVEREC** ppArchiveOut) {
     uint8_t* pScanBuffer = (uint8_t*)SMemAlloc(0x1000, SFILE_FILE, 0xfaa, 0);
     uint32_t nOffset = pArchive->nArchiveOffset;
     uint32_t nBufferPos = 0;
@@ -1315,8 +1315,8 @@ int OpenArchive(D2ArchiveStrc* pArchive, uint32_t nFlags, int32_t bAllowEmpty,
     }
 
     // Higher priority first.
-    D2ArchiveStrc* pRef = NULL;
-    for (D2ArchiveStrc* pNext = s_tArchiveList.Head(); pNext != NULL; pNext = s_tArchiveList.Next(pNext)) {
+    ARCHIVEREC* pRef = NULL;
+    for (ARCHIVEREC* pNext = s_tArchiveList.Head(); pNext != NULL; pNext = s_tArchiveList.Next(pNext)) {
         if (pNext->nPriority <= pArchive->nPriority) {
             pRef = pNext;
             break;
@@ -1338,7 +1338,7 @@ int OpenArchive(D2ArchiveStrc* pArchive, uint32_t nFlags, int32_t bAllowEmpty,
     // The (attributes) file: CRCs and file times for the blocks.
     D2MPQBlockEntryStrc* pTable = pArchive->pBlockTable;
     int nCount = pArchive->pMpqHeader->dwBlockTableSize;
-    D2MPQFileStrc* pAttrFile;
+    FILEREC* pAttrFile;
     if (SFileOpenFileEx(pArchive, "(attributes)", 0, (void**)&pAttrFile) != 0) {
         DWORD nSize = SFileGetFileSize(pAttrFile, NULL);
         uint8_t* pAttr = (uint8_t*)SMemAlloc(nSize, SFILE_FILE, 0x55f, 0);
@@ -1399,13 +1399,13 @@ struct SFileOverlapped {
     HANDLE hEvent;     // 0x10
 };
 
-static D2StormAsyncOpStrc* IssueRequest(D2MPQFileStrc* pFile, uint32_t nFileOffset, void* pChunkWritePtr,
+static D2StormAsyncOpStrc* IssueRequest(FILEREC* pFile, uint32_t nFileOffset, void* pChunkWritePtr,
                                               void* pReadBufferBase, IDirectSoundBuffer* pStream,
                                               uint32_t nStreamPos, D2StormAudioStreamRec* pParentStream,
                                               uint32_t nBytesToRead, int32_t nTimeoutMs, int32_t nPriority,
                                               HANDLE hCompletionEvent, BOOL bAutoFree, BOOL bQueueImmediately,
                                               void* pCompletion);
-static uint32_t InternalReadUnaligned(uint32_t nUnused, uint32_t nOffset, D2MPQFileStrc* pFile,
+static uint32_t InternalReadUnaligned(uint32_t nUnused, uint32_t nOffset, FILEREC* pFile,
                                              void* pDestination, uint32_t nBytes);
 
 // 1.14d mac: 00012ac1
@@ -1413,7 +1413,7 @@ static uint32_t InternalReadUnaligned(uint32_t nUnused, uint32_t nOffset, D2MPQF
 // archive file is read through its read-ahead buffer; what is left is read directly or, for a
 // CD or an asynchronous read, queued in chunks for the I/O thread, which is waited for unless
 // the read is asynchronous.
-int Storm::Source::SFile::SFileReadFileEx2(D2MPQFileStrc* hFile, void* pBuffer, uint32_t nBytesToRead, uint32_t* pnBytesRead,
+int Storm::Source::SFile::SFileReadFileEx2(FILEREC* hFile, void* pBuffer, uint32_t nBytesToRead, uint32_t* pnBytesRead,
                      OVERLAPPED* pOverlappedArg, int nPriority, D2StormAsyncCompletionStrc* ppCompletion) {
     SFileOverlapped* pOverlapped = (SFileOverlapped*)pOverlappedArg;
     uint8_t* pDest = (uint8_t*)pBuffer;
@@ -1488,7 +1488,7 @@ int Storm::Source::SFile::SFileReadFileEx2(D2MPQFileStrc* hFile, void* pBuffer, 
     }
     uint32_t* pPos = pOverlapped != NULL ? &pOverlapped->nOffset : &hFile->nFilePos;
     uint32_t nOffset = *pPos;
-    D2ArchiveStrc* pArchive = hFile->pArchive;
+    ARCHIVEREC* pArchive = hFile->pArchive;
     if (hFile->hFile == 0 && pArchive->nArchiveType == 0) {
         nReadLen = InternalReadUnaligned(nReadLen, nOffset, hFile, pReadBase, nReadLen);
         if (hFile->bChecksumEnabled != 0 && hFile->nChecksumState == 2 &&
@@ -1612,7 +1612,7 @@ void SFilePrioritizeRequest(void* pReadBufferBase, int nPriority) {
 
 // 1.14d mac: 0001505d
 // Queues a read for the I/O thread.
-static D2StormAsyncOpStrc* IssueRequest(D2MPQFileStrc* pFile, uint32_t nFileOffset, void* pChunkWritePtr,
+static D2StormAsyncOpStrc* IssueRequest(FILEREC* pFile, uint32_t nFileOffset, void* pChunkWritePtr,
                                               void* pReadBufferBase, IDirectSoundBuffer* pStream,
                                               uint32_t nStreamPos, D2StormAudioStreamRec* pParentStream,
                                               uint32_t nBytesToRead, int32_t nTimeoutMs, int32_t nPriority,
@@ -1661,7 +1661,7 @@ static D2StormAsyncOpStrc* IssueRequest(D2MPQFileStrc* pFile, uint32_t nFileOffs
 // Reads from an archive file the sector way: the unaligned head and tail through the
 // archive's one-sector cache, the aligned middle straight into the destination; the file's
 // CRC runs along while the reads are in order.
-static uint32_t InternalReadUnaligned(uint32_t nUnused, uint32_t nOffset, D2MPQFileStrc* pFile,
+static uint32_t InternalReadUnaligned(uint32_t nUnused, uint32_t nOffset, FILEREC* pFile,
                                              void* pDestination, uint32_t nBytes) {
     uint8_t* pOutput = (uint8_t*)pDestination;
     uint32_t nFileSize = pFile->pBlockEntry->dwFileSize;
@@ -1676,7 +1676,7 @@ static uint32_t InternalReadUnaligned(uint32_t nUnused, uint32_t nOffset, D2MPQF
             pFile->nExpectedFileSize = 0;
             pFile->nChecksumState = 2;
         }
-        D2ArchiveStrc* pArchive = pFile->pArchive;
+        ARCHIVEREC* pArchive = pFile->pArchive;
         uint32_t nSector = pArchive->nSectorSize;
         uint32_t nHead;
         uint8_t* pDest;
@@ -1810,7 +1810,7 @@ struct SFileWaveFormat {
 // 1.14d mac: 00012465
 // Starts streaming a RIFF wave file out of an MPQ through a DirectSound buffer, the caller's
 // or one made here.
-BOOL Storm::Source::SFile::SFileDdaBeginEx(D2MPQFileStrc* hFile, uint32_t dwBufferBytes, uint32_t dwFlags, uint32_t dwInitialPos,
+BOOL Storm::Source::SFile::SFileDdaBeginEx(FILEREC* hFile, uint32_t dwBufferBytes, uint32_t dwFlags, uint32_t dwInitialPos,
                      int32_t lVolume, int32_t lPan, IDirectSoundBuffer* lpDSB) {
     IDirectSoundBuffer* pBuffer = lpDSB;
     DWORD dwErrCode;
@@ -1836,7 +1836,7 @@ BOOL Storm::Source::SFile::SFileDdaBeginEx(D2MPQFileStrc* hFile, uint32_t dwBuff
         if (s_pWaveBuffer == NULL) {
             s_pWaveBuffer = SMemAlloc(s_nWaveChunkSize, SFILE_FILE, 0xba3, 0);
         }
-        D2ArchiveStrc* pArchive = hFile->pArchive;
+        ARCHIVEREC* pArchive = hFile->pArchive;
         if (pArchive != NULL && (uint32_t)pArchive->nArchiveType < 2) {
             pArchive->nArchiveType = 2;
         }
@@ -1942,10 +1942,10 @@ struct SFileBlastContext {
 // Reads whole sectors, starting on a sector boundary, into pDstBuf: loads the sector offset table
 // of a compressed file on first use, decrypts, and decompresses sector by sector. Returns the
 // bytes made.
-static uint32_t InternalReadAligned(D2MPQFileStrc* pFile, uint32_t nFileOffset, void* pDestination,
+static uint32_t InternalReadAligned(FILEREC* pFile, uint32_t nFileOffset, void* pDestination,
                                                 uint32_t nReadLen) {
     uint8_t* pDstBuf = (uint8_t*)pDestination;
-    D2ArchiveStrc* pArchive = pFile->pArchive;
+    ARCHIVEREC* pArchive = pFile->pArchive;
     uint32_t nResult;
     if ((nFileOffset & (pArchive->nSectorSize - 1)) != 0) {
         SErrSetLastError(0x57);
@@ -2068,7 +2068,7 @@ static uint32_t InternalReadAligned(D2MPQFileStrc* pFile, uint32_t nFileOffset, 
                 uint32_t nCompressedLen = pFile->pSectorTable[nIndex + 1] - pFile->pSectorTable[nIndex];
                 bool bLast = nIndex == nSectors - 1;
                 nIndex++;
-                D2ArchiveStrc* pMpq;
+                ARCHIVEREC* pMpq;
                 uint32_t nExpected;
                 if (bLast) {
                     pMpq = pFile->pArchive;
@@ -2138,7 +2138,7 @@ static DWORD CdThreadProc(LPVOID pParam) {
         s_bCdThreadExit = 0;
         return 0;
     }
-    D2ArchiveStrc* pLastArchive = NULL;
+    ARCHIVEREC* pLastArchive = NULL;
     uint32_t dwLastReadPos = 0;
     while (true) {
         uint32_t nNow = GetTickCount();
@@ -2211,7 +2211,7 @@ static DWORD CdThreadProc(LPVOID pParam) {
                 if (nType == 0) {
                     uint32_t nInitialPos = pStream->nInitialPos;
                     uint32_t nFileOffset = pStream->nDataChunkOffset + nInitialPos;
-                    D2MPQFileStrc* pFile = pStream->pMpqFile;
+                    FILEREC* pFile = pStream->pMpqFile;
                     pFile->nFilePos = nFileOffset;
                     uint32_t nTotal = pStream->nDataChunkSize - nInitialPos;
                     if (pStream->nBufferSize < nTotal) {
@@ -2266,7 +2266,7 @@ static DWORD CdThreadProc(LPVOID pParam) {
                         if (s_nWaveChunkSize < nLock) {
                             nLock = s_nWaveChunkSize;
                         }
-                        D2MPQFileStrc* pFile = pStream->pMpqFile;
+                        FILEREC* pFile = pStream->pMpqFile;
                         uint32_t nFilePos = pFile->nFilePos;
                         uint32_t nLength = (pStream->nDataChunkSize + pStream->nDataChunkOffset) - nFilePos;
                         if (nLock < nLength) {
@@ -2333,7 +2333,7 @@ static DWORD CdThreadProc(LPVOID pParam) {
                             if (!bDue && (pBest == NULL || pBest->nPriority <= nRequestPriority)) {
                                 uint32_t nSeek = 0;
                                 if (s_bSeekOptimization != 0) {
-                                    D2ArchiveStrc* pArchive = pRequest->pFile->pArchive;
+                                    ARCHIVEREC* pArchive = pRequest->pFile->pArchive;
                                     uint32_t nBase = 0;
                                     if (pArchive != NULL) {
                                         nBase = dwLastReadPos - pArchive->nSectorSize;
@@ -2390,7 +2390,7 @@ static DWORD CdThreadProc(LPVOID pParam) {
                 if (pDest == NULL) {
                     pCurrent->nChunkBytesRead = 0;
                 } else {
-                    D2MPQFileStrc* pFile = pCurrent->pFile;
+                    FILEREC* pFile = pCurrent->pFile;
                     if (pFile->hFile == 0) {
                         uint32_t nRead = InternalReadUnaligned((uint32_t)(uintptr_t)pDest, pCurrent->nFilePos, pFile,
                                                                 pDest, pCurrent->nBytesToRead);
@@ -2460,7 +2460,7 @@ static DWORD CdThreadProc(LPVOID pParam) {
                 }
                 SFileCompletion* pCompletion = (SFileCompletion*)s_pCurrentRequest->pCompletion;
                 if (pCompletion != NULL && pCompletion->pfnComplete != NULL) {
-                    D2MPQFileStrc* pFile = s_pCurrentRequest->pFile;
+                    FILEREC* pFile = s_pCurrentRequest->pFile;
                     if (pFile->bChecksumEnabled != 0 && pFile->nChecksumState == 4 &&
                         pFile->dwComputedCRC != pFile->pBlockEntry->dwCRC32) {
                         SErrDisplayError(0x85100083, pFile->szFileName, -4, NULL, 0, 1);
@@ -2508,13 +2508,13 @@ static DWORD CdThreadProc(LPVOID pParam) {
 // name the compare tool pairs them with. The calls inside the file inline them; the originals
 // are weak copies the linker kept from here.
 
-template void TSLink<D2ArchiveStrc>::Unlink();
-template TSLink<D2ArchiveStrc>* TSLink<D2ArchiveStrc>::NextLink(int);
-template void TSExplicitList<D2ArchiveStrc,0>::UnlinkAll();
-template void TSExplicitList<D2ArchiveStrc,0>::LinkNode(D2ArchiveStrc*, uint32_t, D2ArchiveStrc*);
-template D2ArchiveStrc* TSExplicitList<D2ArchiveStrc,0>::NewNode(uint32_t, uint32_t, uint32_t);
-template D2ArchiveStrc* TSExplicitList<D2ArchiveStrc,0>::DeleteNode(D2ArchiveStrc*);
-template TSExplicitList<D2ArchiveStrc,0>::~TSExplicitList();
+template void TSLink<ARCHIVEREC>::Unlink();
+template TSLink<ARCHIVEREC>* TSLink<ARCHIVEREC>::NextLink(int);
+template void TSExplicitList<ARCHIVEREC,0>::UnlinkAll();
+template void TSExplicitList<ARCHIVEREC,0>::LinkNode(ARCHIVEREC*, uint32_t, ARCHIVEREC*);
+template ARCHIVEREC* TSExplicitList<ARCHIVEREC,0>::NewNode(uint32_t, uint32_t, uint32_t);
+template ARCHIVEREC* TSExplicitList<ARCHIVEREC,0>::DeleteNode(ARCHIVEREC*);
+template TSExplicitList<ARCHIVEREC,0>::~TSExplicitList();
 
 template void TSLink<D2StormAsyncOpStrc>::Unlink();
 template TSLink<D2StormAsyncOpStrc>* TSLink<D2StormAsyncOpStrc>::NextLink(int);
@@ -2524,13 +2524,13 @@ template D2StormAsyncOpStrc* TSExplicitList<D2StormAsyncOpStrc,0>::NewNode(uint3
 template D2StormAsyncOpStrc* TSExplicitList<D2StormAsyncOpStrc,0>::DeleteNode(D2StormAsyncOpStrc*);
 template TSExplicitList<D2StormAsyncOpStrc,0>::~TSExplicitList();
 
-template void TSLink<D2MPQFileStrc>::Unlink();
-template TSLink<D2MPQFileStrc>* TSLink<D2MPQFileStrc>::NextLink(int);
-template void TSExplicitList<D2MPQFileStrc,0>::UnlinkAll();
-template void TSExplicitList<D2MPQFileStrc,0>::LinkNode(D2MPQFileStrc*, uint32_t, D2MPQFileStrc*);
-template D2MPQFileStrc* TSExplicitList<D2MPQFileStrc,0>::NewNode(uint32_t, uint32_t, uint32_t);
-template D2MPQFileStrc* TSExplicitList<D2MPQFileStrc,0>::DeleteNode(D2MPQFileStrc*);
-template TSExplicitList<D2MPQFileStrc,0>::~TSExplicitList();
+template void TSLink<FILEREC>::Unlink();
+template TSLink<FILEREC>* TSLink<FILEREC>::NextLink(int);
+template void TSExplicitList<FILEREC,0>::UnlinkAll();
+template void TSExplicitList<FILEREC,0>::LinkNode(FILEREC*, uint32_t, FILEREC*);
+template FILEREC* TSExplicitList<FILEREC,0>::NewNode(uint32_t, uint32_t, uint32_t);
+template FILEREC* TSExplicitList<FILEREC,0>::DeleteNode(FILEREC*);
+template TSExplicitList<FILEREC,0>::~TSExplicitList();
 
 template void TSLink<SFileEventNode>::Unlink();
 template TSLink<SFileEventNode>* TSLink<SFileEventNode>::NextLink(int);
@@ -2548,11 +2548,11 @@ template D2StormAudioStreamRec* TSExplicitList<D2StormAudioStreamRec,0>::NewNode
 template D2StormAudioStreamRec* TSExplicitList<D2StormAudioStreamRec,0>::DeleteNode(D2StormAudioStreamRec*);
 template TSExplicitList<D2StormAudioStreamRec,0>::~TSExplicitList();
 
-// 1.14d mac: 00016a2e TSExplicitList<D2ArchiveStrc,0>::~TSExplicitList[D2]
-// 1.14d mac: 000170de TSExplicitList<D2ArchiveStrc,0>::UnlinkAll
-// 1.14d mac: 00016d72 TSLink<D2ArchiveStrc>::Unlink
-// 1.14d mac: 00016db2 TSLink<D2ArchiveStrc>::NextLink
-// 1.14d mac: 00016b6a TSExplicitList<D2ArchiveStrc,0>::LinkNode
+// 1.14d mac: 00016a2e TSExplicitList<ARCHIVEREC,0>::~TSExplicitList[D2]
+// 1.14d mac: 000170de TSExplicitList<ARCHIVEREC,0>::UnlinkAll
+// 1.14d mac: 00016d72 TSLink<ARCHIVEREC>::Unlink
+// 1.14d mac: 00016db2 TSLink<ARCHIVEREC>::NextLink
+// 1.14d mac: 00016b6a TSExplicitList<ARCHIVEREC,0>::LinkNode
 // 1.14d mac: 00016a50 TSExplicitList<D2StormAsyncOpStrc,0>::~TSExplicitList[D2]
 // 1.14d mac: 00017020 TSExplicitList<D2StormAsyncOpStrc,0>::UnlinkAll
 // 1.14d mac: 00017068 TSLink<D2StormAsyncOpStrc>::Unlink
@@ -2560,12 +2560,12 @@ template TSExplicitList<D2StormAudioStreamRec,0>::~TSExplicitList();
 // 1.14d mac: 0001719c TSExplicitList<D2StormAsyncOpStrc,0>::LinkNode
 // 1.14d mac: 00017126 TSExplicitList<D2StormAsyncOpStrc,0>::NewNode
 // 1.14d mac: 00017210 TSExplicitList<D2StormAsyncOpStrc,0>::DeleteNode
-// 1.14d mac: 00016a8e TSExplicitList<D2MPQFileStrc,0>::~TSExplicitList[D2]
-// 1.14d mac: 00016fd8 TSExplicitList<D2MPQFileStrc,0>::UnlinkAll
-// 1.14d mac: 00016cfc TSLink<D2MPQFileStrc>::Unlink
-// 1.14d mac: 00016d3c TSLink<D2MPQFileStrc>::NextLink
-// 1.14d mac: 00016c88 TSExplicitList<D2MPQFileStrc,0>::LinkNode
-// 1.14d mac: 00016bde TSExplicitList<D2MPQFileStrc,0>::NewNode
+// 1.14d mac: 00016a8e TSExplicitList<FILEREC,0>::~TSExplicitList[D2]
+// 1.14d mac: 00016fd8 TSExplicitList<FILEREC,0>::UnlinkAll
+// 1.14d mac: 00016cfc TSLink<FILEREC>::Unlink
+// 1.14d mac: 00016d3c TSLink<FILEREC>::NextLink
+// 1.14d mac: 00016c88 TSExplicitList<FILEREC,0>::LinkNode
+// 1.14d mac: 00016bde TSExplicitList<FILEREC,0>::NewNode
 // 1.14d mac: 00016ab0 TSExplicitList<SFileEventNode,0>::~TSExplicitList[D2]
 // 1.14d mac: 00016f1a TSExplicitList<SFileEventNode,0>::UnlinkAll
 // 1.14d mac: 00016f62 TSLink<SFileEventNode>::Unlink

@@ -114,7 +114,7 @@ TEST_CASE("quests: A4Q2 Diablo's kill credits a player in his room or the next o
     REQUIRE(pQuest);
     D2QuestDataA4Q2Strc * pBlock = pQuest->pQuestSpecificData.pA4Q2;
     D2BitBufferStrc * pRecord = tPlayer.Record();
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
     REQUIRE(pRoom);
 
     // Diablo died in an unrelated room: no credit
@@ -124,10 +124,10 @@ TEST_CASE("quests: A4Q2 Diablo's kill credits a player in his room or the next o
     CHECK_FALSE(Has(pRecord, QUEST_TerrorsEnd, QUESTSTATE_Completed));
 
     // an adjacent room: SetTerrorsEndCompleted (JustCompleted + Completed, count + 1)
-    D2RoomStrc ** ppAdjacent = nullptr;
+    ROOM ** ppAdjacent = nullptr;
     int nAdjacent = 0;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppAdjacent, &nAdjacent);
-    D2RoomStrc * pOther = nullptr;
+    ROOM * pOther = nullptr;
     for (int i = 0; i < nAdjacent; i++) {
         if (ppAdjacent[i] != pRoom) {
             pOther = ppAdjacent[i];
@@ -291,7 +291,7 @@ TEST_CASE("quests: A4Q2 Tyrael's deactivate keeps the block when no expansion po
     A4Q2::CheckIzualProximity(pGame, tTyrael.Get(), &tA4Q1);
     CHECK(tA4Q1.bCloseToIzual == 1);
     {
-        D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(pFar);
+        ROOM * pRoom = D2Common::Units::UnitGetRoom(pFar);
         if (pRoom) {
             D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, UNIT_MONSTER, pFar->nUnitGUID);
         }

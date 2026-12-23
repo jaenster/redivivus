@@ -300,7 +300,7 @@ void __fastcall SetCompleteForPartyMember(::SGAMEDATA * pGame, D2UnitStrc * pUni
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
@@ -433,9 +433,9 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 
     if (pQuestArgs->pTarget && UnitGetClass(pQuestArgs->pTarget) == 0x1b2) {
       D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(D2Common::Units::UnitGetRoom(pQuestArgs->pTarget), 0);
-      D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pQuestArgs->pTarget);
+      ROOM* pRoom = D2Common::Units::UnitGetRoom(pQuestArgs->pTarget);
       if (pRoom) {
-        D2RoomStrc** ppAdjacentRooms;
+        ROOM** ppAdjacentRooms;
         int nAdjacentRooms;
         D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppAdjacentRooms, &nAdjacentRooms);
         for (uint32_t i = 0; i < (uint32_t)nAdjacentRooms; ++i) {
@@ -848,14 +848,14 @@ void __fastcall OnBarricadeDestroyed(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
       POINT sPortalCoords;
       sPortalCoords.x = pA5Q2Data->aBarricadePos[nGroupIndex].x + 12;
       sPortalCoords.y = pA5Q2Data->aBarricadePos[nGroupIndex].y;
-      D2RoomStrc* pPortalRoom = D2Common::Units::UnitGetRoom(pBarricadeUnit);
-      D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+      ROOM* pPortalRoom = D2Common::Units::UnitGetRoom(pBarricadeUnit);
+      ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
       bool bPrisonerFound = false;
       if (!pRoom) {
         return;
       }
 
-      D2RoomStrc** ppAdjacentRooms;
+      ROOM** ppAdjacentRooms;
       uint32_t nRoomCount;
       D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nRoomCount);
       for (uint32_t nRoom = 0; nRoom < nRoomCount; ++nRoom) {
@@ -886,7 +886,7 @@ void __fastcall OnBarricadeDestroyed(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
       if (!pPortal) {
         pPortal = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0xbd, sPortalCoords.x - 2, sPortalCoords.y, pQuestData->pGame, pRoom, 1, 1, 0);
         if (!pPortal && pRoom) {
-          D2RoomStrc* pFreeRoom = pRoom;
+          ROOM* pFreeRoom = pRoom;
           FindSpawnableLocation(pRoom, &sPortalCoords, 2, 0x8000, &pFreeRoom, 0x11, 100);
           if (pFreeRoom) {
             pPortal = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0xbd, sPortalCoords.x, sPortalCoords.y, pQuestData->pGame, pFreeRoom, 1, 1, 0);

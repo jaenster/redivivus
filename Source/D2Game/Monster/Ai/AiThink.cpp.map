@@ -107,7 +107,7 @@
       ],
       "usedTypes": [
         "D2AiParamStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA"
       ],
@@ -518,7 +518,7 @@
       "usedTypes": [
         "D2AiParamStrc",
         "D2RoomCoordListStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -569,7 +569,7 @@
         "D2AiParamStrc",
         "D2LevelsTxt",
         "D2MonsterAiParameterStruct",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2LevelId",

@@ -7,7 +7,7 @@
 #include "Source/globals/globals.h"
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Common/D2Common.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2RoomExStrc.h"
 #include "Source/D2Common/Dungeon/Dungeon.h"
 #include "Source/D2Common/Drlg/D2DrlgActStrc.h"
@@ -30,7 +30,7 @@ namespace {
 // A room with tile rect (nTX, nTY, nTW, nTH) and the subtile rect five times it (a tile is 5x5
 // subtiles), zeroed otherwise.
 struct Room {
-    D2RoomStrc r;
+    ROOM r;
     Room(int nTX, int nTY, int nTW, int nTH) {
         memset(&r, 0, sizeof(r));
         r.sCoords.sTileRect.left = nTX;
@@ -49,13 +49,13 @@ struct Act {
     Act() { memset(&a, 0, sizeof(a)); }
 };
 
-BOOL __stdcall CountRooms(D2RoomStrc * pRoom, void * pArgs) {
+BOOL __stdcall CountRooms(ROOM * pRoom, void * pArgs) {
     int * pCount = (int *)pArgs;
     ++*pCount;
     return pRoom != nullptr;
 }
 
-BOOL __stdcall StopAtFirst(D2RoomStrc *, void * pArgs) {
+BOOL __stdcall StopAtFirst(ROOM *, void * pArgs) {
     ++*(int *)pArgs;
     return FALSE;
 }
@@ -65,7 +65,7 @@ BOOL __stdcall StopAtFirst(D2RoomStrc *, void * pArgs) {
 struct World {
     ::SGAMEDATA * pGame;
     D2DrlgActStrc * pAct;
-    D2RoomStrc * pRoom;
+    ROOM * pRoom;
 };
 
 World * GetWorld() {
@@ -85,7 +85,7 @@ World * GetWorld() {
     }
     int nX = 0;
     int nY = 0;
-    D2RoomStrc * pRoom = Dun::SpawnUnit(pGame->pAct[0], LEVEL_BloodMoor, 0, &nX, &nY, 1);
+    ROOM * pRoom = Dun::SpawnUnit(pGame->pAct[0], LEVEL_BloodMoor, 0, &nX, &nY, 1);
     if (!pRoom) {
         return nullptr;
     }
@@ -95,9 +95,9 @@ World * GetWorld() {
     return &tWorld;
 }
 
-std::vector<D2RoomStrc *> ActRooms(D2DrlgActStrc * pAct) {
-    std::vector<D2RoomStrc *> t;
-    for (D2RoomStrc * p = pAct->pRoom; p; p = p->pDrlgRoomNext) {
+std::vector<ROOM *> ActRooms(D2DrlgActStrc * pAct) {
+    std::vector<ROOM *> t;
+    for (ROOM * p = pAct->pRoom; p; p = p->pDrlgRoomNext) {
         t.push_back(p);
     }
     return t;
@@ -105,11 +105,11 @@ std::vector<D2RoomStrc *> ActRooms(D2DrlgActStrc * pAct) {
 
 struct LoadedNeighbours {
     D2DrlgActStrc * pAct;
-    std::vector<D2RoomStrc *> tBefore;
-    std::vector<D2RoomStrc *> tAdded;
+    std::vector<ROOM *> tBefore;
+    std::vector<ROOM *> tAdded;
     // Every neighbour cell's room after loading, whether this or an earlier case loaded it.
-    std::vector<D2RoomStrc *> tNeighbours;
-    explicit LoadedNeighbours(D2RoomStrc * pRoom) : pAct(pRoom->pDrlgAct), tBefore(ActRooms(pRoom->pDrlgAct)) {
+    std::vector<ROOM *> tNeighbours;
+    explicit LoadedNeighbours(ROOM * pRoom) : pAct(pRoom->pDrlgAct), tBefore(ActRooms(pRoom->pDrlgAct)) {
         D2DrlgLevelStrc * pLevel = pRoom->pRoomEx->pLevel;
         const int nLX = pLevel->sCoordinatesAndSize.WorldPosition.x;
         const int nLY = pLevel->sCoordinatesAndSize.WorldPosition.y;
@@ -123,11 +123,11 @@ struct LoadedNeighbours {
                 if ((dx == 0 && dy == 0) || nTX < nLX || nTX >= nLX + nLW || nTY < nLY || nTY >= nLY + nLH) {
                     continue;
                 }
-                if (D2RoomStrc * pOld = Dun::FindRoomByTileCoordinates(pAct, nTX, nTY)) {
+                if (ROOM * pOld = Dun::FindRoomByTileCoordinates(pAct, nTX, nTY)) {
                     tNeighbours.push_back(pOld);
                     continue;
                 }
-                D2RoomStrc * pNew = Dun::DrlgRoomGetRoomFromActAndCoord(pAct, nTX, nTY);
+                ROOM * pNew = Dun::DrlgRoomGetRoomFromActAndCoord(pAct, nTX, nTY);
                 if (pNew) {
                     tAdded.push_back(pNew);
                     tNeighbours.push_back(pNew);
@@ -182,7 +182,7 @@ TEST_CASE("d2common: the five towns by act number") {
 
 TEST_CASE("d2common: tile and subtile bounds of a room are half-open") {
     Room t(10, 20, 8, 6);  // tiles x 10..17, y 20..25
-    D2RoomStrc * p = &t.r;
+    ROOM * p = &t.r;
     CHECK(Dun::AreTileCoordinatesInsideRoom(p, 10, 20));
     CHECK(Dun::AreTileCoordinatesInsideRoom(p, 17, 25));
     CHECK_FALSE(Dun::AreTileCoordinatesInsideRoom(p, 18, 20));
@@ -269,13 +269,13 @@ TEST_CASE("d2common: an act finds its rooms by tile and by subtile") {
     CHECK(Dun::FindRoomBySubtileCoordinates(nullptr, 0, 0) == nullptr);
 
     // Adjacent lookup goes through a room's near list only.
-    D2RoomStrc * aList[2] = {&a.r, &b.r};
+    ROOM * aList[2] = {&a.r, &b.r};
     a.r.ppRoomList = aList;
     a.r.nRoomListCount = 2;
     CHECK(Dun::GetAdjacentRoomByCoordinates(&a.r, 1, 1) == &a.r);
     CHECK(Dun::GetAdjacentRoomByCoordinates(&a.r, 9, 1) == &b.r);
     CHECK(Dun::GetAdjacentRoomByCoordinates(&a.r, 1, 9) == nullptr);  // c is not in the list
-    D2RoomStrc ** ppList = nullptr;
+    ROOM ** ppList = nullptr;
     int nCount = 0;
     Dun::DrlgRoomGetAdjacentRoomsList(&a.r, &ppList, &nCount);
     CHECK(ppList == aList);
@@ -296,7 +296,7 @@ TEST_CASE("d2common: an act finds its rooms by tile and by subtile") {
 
 TEST_CASE("d2common: room counters, flags and the dead-GUID ring") {
     Room t(0, 0, 8, 8);
-    D2RoomStrc * p = &t.r;
+    ROOM * p = &t.r;
     CHECK(Dun::GetAlliedCountFromRoom(p) == 0);
     Dun::DrlgRoomIncreaseAlliedCount(p);
     Dun::DrlgRoomIncreaseAlliedCount(p);
@@ -353,7 +353,7 @@ TEST_CASE("d2common: room counters, flags and the dead-GUID ring") {
 
 TEST_CASE("d2common: a room's tile arrays and the act's getters") {
     Room t(0, 0, 8, 8);
-    D2RoomStrc * p = &t.r;
+    ROOM * p = &t.r;
     int nCount = -1;
     CHECK(Dun::DrlgRoomGetFloorTilesFromRoom(p, &nCount) == nullptr);  // no tiles
     CHECK(nCount == 0);
@@ -405,7 +405,7 @@ TEST_CASE("d2common: a room's tile arrays and the act's getters") {
 TEST_CASE("d2common: pending deletes stack up in a room and free together") {
     Act act;
     Room t(0, 0, 8, 8);
-    D2RoomStrc * p = &t.r;
+    ROOM * p = &t.r;
     p->pDrlgAct = &act.a;
     CHECK(Dun::GetDrlgDeleteFromRoom(p) == nullptr);
     Dun::AllocDrlgDelete(p, UNIT_MONSTER, 11);
@@ -436,7 +436,7 @@ TEST_CASE("d2common: a room's client list stays sorted and grows four at a time"
     Act act;
     Room t(0, 0, 8, 8);
     Room u(8, 0, 8, 8);
-    D2RoomStrc * p = &t.r;
+    ROOM * p = &t.r;
     p->pDrlgAct = &act.a;
     D2ClientStrc * c[5];
     for (int i = 0; i < 5; ++i) {
@@ -480,9 +480,9 @@ TEST_CASE("d2common: a room's client list stays sorted and grows four at a time"
 }
 
 TEST_CASE("d2common: an allocated room starts zeroed") {
-    D2RoomStrc * p = Dun::DrlgRoomAllocRoomStrc(nullptr);
+    ROOM * p = Dun::DrlgRoomAllocRoomStrc(nullptr);
     REQUIRE(p != nullptr);
-    D2RoomStrc tZero;
+    ROOM tZero;
     memset(&tZero, 0, sizeof(tZero));
     CHECK(memcmp(p, &tZero, sizeof(tZero)) == 0);
     Fog::Memory::FreeServerMemory(nullptr, p, (char *)__FILE__, __LINE__, 0);
@@ -505,7 +505,7 @@ TEST_CASE("d2common: the shared game's Act I and its Blood Moor rooms") {
     CHECK((nTomb < 66 || nTomb > 72));
 
     LoadedNeighbours tNear(w->pRoom);
-    D2RoomStrc * pRoom = w->pRoom;
+    ROOM * pRoom = w->pRoom;
     // Other cases may have loaded some neighbours already; either way the spawn room has some, and
     // each is a loaded room of its own that FindRoomByTileCoordinates now finds.
     CHECK(tNear.tNeighbours.size() > 0);
@@ -520,13 +520,13 @@ TEST_CASE("d2common: the shared game's Act I and its Blood Moor rooms") {
     const int nLevelRooms = Dun::GetNumberOfPopulatedRoomsInLevel(pAct, LEVEL_BloodMoor);
     CHECK(nLevelRooms >= (int)pRoom->nRoomListCount);
 
-    std::vector<D2RoomStrc *> tRooms = ActRooms(pAct);
+    std::vector<ROOM *> tRooms = ActRooms(pAct);
     CHECK(Dun::DrlgRoomGetRoomFromAct(pAct) == tRooms[0]);
     // Other cases may have loaded rooms of other levels (the town) into the act's list: only the
     // Blood Moor's are checked, and at least the spawn room and its loaded neighbours are among them.
     size_t nBloodMoorRooms = 0;
     for (size_t i = 0; i < tRooms.size(); ++i) {
-        D2RoomStrc * p = tRooms[i];
+        ROOM * p = tRooms[i];
         CAPTURE(i);
         if (!p->pRoomEx || !p->pRoomEx->pLevel || p->pRoomEx->pLevel->eD2LevelId != LEVEL_BloodMoor) {
             continue;
@@ -563,7 +563,7 @@ TEST_CASE("d2common: the shared game's Act I and its Blood Moor rooms") {
         // adds that one to the near list together with a warp tile node naming it.
         bool bSelf = false;
         for (uint32_t k = 0; k < p->nRoomListCount; ++k) {
-            D2RoomStrc * q = p->ppRoomList[k];
+            ROOM * q = p->ppRoomList[k];
             bSelf = bSelf || q == p;
             // GetAdjacentRoomByCoordinates finds each near room by one of its tiles.
             CHECK(Dun::GetAdjacentRoomByCoordinates(p, q->sCoords.sTileRect.left + 2, q->sCoords.sTileRect.top + 2) == q);

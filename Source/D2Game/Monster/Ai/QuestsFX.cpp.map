@@ -32,7 +32,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitFindArgStrc",
         "D2UnitFindDataStrc",
         "D2UnitStrc",
@@ -227,7 +227,7 @@
       ],
       "usedTypes": [
         "D2ObjectsTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillArgStrc",
         "D2UnitStrc",
         "SGAMEDATA",

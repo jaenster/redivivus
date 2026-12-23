@@ -381,7 +381,7 @@
       "usedTypes": [
         "D2QuestArgStrc",
         "D2QuestControlStrc",
-        "D2RoomStrc",
+        "ROOM",
         "eAct",
         "eD2LevelId",
         "int32_t",
@@ -1045,7 +1045,7 @@
         "D2ClientStrc",
         "D2SCmdQuestAlertStrc",
         "D2QuestDataStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitDataPlayerStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -1498,7 +1498,7 @@
         "OnAct2Guard2Created"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -1770,7 +1770,7 @@
       ],
       "usedTypes": [
         "D2QuestDataStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eAct",
@@ -1838,7 +1838,7 @@
       ],
       "usedTypes": [
         "D2QuestDataStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eAct",
@@ -1875,7 +1875,7 @@
       ],
       "usedTypes": [
         "D2QuestDataStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitQuestDataListStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -2296,8 +2296,8 @@
       ],
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
-        "D2RoomStrc",
-        "D2RoomStrc *",
+        "ROOM",
+        "ROOM *",
         "POINT",
         "eCollisionFlags",
         "int32_t",
@@ -2656,7 +2656,7 @@
         "GetTyraelSpawnCoords"
       ],
       "usedTypes": [
-        "D2RoomStrc *",
+        "ROOM *",
         "POINT",
         "SGAMEDATA",
         "eD2LevelId"
@@ -2767,7 +2767,7 @@
       "usedTypes": [
         "D2ClientStrc",
         "D2SCmdQuestAlertStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eAct",
         "eD2LevelId",
@@ -2841,7 +2841,7 @@
       ],
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "POINT",
         "SGAMEDATA",
@@ -2894,7 +2894,7 @@
         "OnUniqueMonsterSpawned"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2LevelId"
@@ -2972,7 +2972,7 @@
         "SpawnMonster"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "POINT",
         "SGAMEDATA",
@@ -3058,7 +3058,7 @@
       ],
       "usedTypes": [
         "D2LevelsTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2LevelId",
@@ -3346,8 +3346,8 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2RoomStrc",
-        "D2RoomStrc *",
+        "ROOM",
+        "ROOM *",
         "D2UnitStrc",
         "POINT",
         "SGAMEDATA",
@@ -3517,8 +3517,8 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2RoomStrc",
-        "D2RoomStrc *",
+        "ROOM",
+        "ROOM *",
         "D2UnitStrc",
         "SGAMEDATA",
         "uint32_t"

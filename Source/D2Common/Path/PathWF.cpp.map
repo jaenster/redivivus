@@ -122,7 +122,7 @@
       "usedTypes": [
         "D2DrlgPathScannerStrc",
         "D2PathTypeArg",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "int32_t",
         "uint16_t"
@@ -303,7 +303,7 @@
         "D2DynamicPathStrc",
         "D2PathPointStrc",
         "D2PathTypeArg",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "int32_t",
         "uint32_t"

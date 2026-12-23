@@ -289,7 +289,7 @@ void __fastcall SetPartyMemberRewardStates(::SGAMEDATA * pIterGame, D2UnitStrc *
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }

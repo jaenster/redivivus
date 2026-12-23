@@ -736,7 +736,7 @@ void __stdcall D2GSHandleAllNonVariableSizePackets() {
 
 // Client-side world tick: init room, missiles, and DenOfEvil lighting for current act.
 void __stdcall GameLoop() {
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     for (pRoom = D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomFromAct(sgpDrlgAct); pRoom; pRoom = pRoom->pDrlgRoomNext) {
       if (!(pRoom->eFlags & 1)) {
         Source::ClientEngine::DrlgRoomSpawnRandomMonsters(pRoom);
@@ -755,7 +755,7 @@ void __stdcall ClientSideGameLoop() {
     gClientGameData.uGlobalTickCountA = GetTickCount();
     GameLoop();
     UNIT::CUnit::UpdateUnitGfxState();
-    D2RoomStrc* pRoom = UNIT::CUnit::GetCurrentRoom();
+    ROOM* pRoom = UNIT::CUnit::GetCurrentRoom();
     D2Common::DUNGEON::Dungeon::AnimateTiles(pRoom);
     Source::ClientEngine::UpdateLightTimers();
     Engine::Gfx::ProcessGameGfxLists(1);
@@ -845,7 +845,7 @@ void __fastcall SetDrawFunc(int32_t nDrawMode) {
 
 // Returns Levels.txt BlankScreen for the level of the player's current room, 0 when there is no room; halts (line 1502) when the level has no txt line.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-static inline int ROOM_GetLevelBlankScreen(D2RoomStrc * pRoom) {
+static inline int ROOM_GetLevelBlankScreen(ROOM * pRoom) {
     if (!pRoom) {
       return 0;
     }
@@ -861,7 +861,7 @@ static inline int ROOM_GetLevelBlankScreen(D2RoomStrc * pRoom) {
 }
 
 int __stdcall GetCurrentLevelBlankScreen() {
-    D2RoomStrc* pRoom = UNIT::CUnit::GetCurrentRoom();
+    ROOM* pRoom = UNIT::CUnit::GetCurrentRoom();
     if (!pRoom) {
       return 0;
     }
@@ -1982,7 +1982,7 @@ void __stdcall LoadActTiles(uint8_t nAct) {
 // ESI is not an argument: the body never reads it.
 // 1.14d mac: 0006ec3b
 void CheckColorTxtOverride() {
-    D2MPQFileStrc* pFileHandle;
+    FILEREC* pFileHandle;
     char byColorByte;
     if (gbBloodFlag) {
       return;

@@ -241,8 +241,8 @@ TEST_CASE("quests: A2Q5 the record helpers and the rejoin state") {
     pBlock->pSummonerRoom = nullptr;
     A2Q5::CheckSummonerKillAndReward(pGame, pUnit, nullptr);
     CHECK_FALSE(Has(pRecord, QUEST_TheSummoner, QUESTSTATE_RewardAwaits));
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(pUnit);
-    D2RoomStrc ** ppNear = nullptr;
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM ** ppNear = nullptr;
     int nNear = 0;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppNear, &nNear);
     for (int i = 0; i < nNear; i++) {

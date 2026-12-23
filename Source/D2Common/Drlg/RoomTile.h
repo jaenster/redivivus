@@ -21,7 +21,7 @@ struct D2DrlgTileDataStrc;
 struct D2DrlgTileGridStrc;
 struct D2PoolManagerStrc;
 struct D2RoomExStrc;
-struct D2RoomStrc;
+struct ROOM;
 struct D2TileLibraryEntryStrc;
 typedef uint32_t eD2GridCellFlags;
 
@@ -74,7 +74,7 @@ void __fastcall AllocTileDataArrays(struct D2RoomExStrc * pRoomEx);
 // Grows tile data array capacity via realloc.
 // @sourcefile .\DRLG\RoomTile.cpp
 void __fastcall GrowTileDataArray(struct D2PoolManagerStrc * pMemory, struct D2DrlgTileGridStrc * pTileGrid, int nAdditionalTiles);
-int __fastcall GetRoomShadowCount(struct D2RoomStrc * pRoom);
+int __fastcall GetRoomShadowCount(struct ROOM * pRoom);
 // @sourcefile .\DRLG\RoomTile.cpp
 void __fastcall FreeRoomTilesAll(struct D2RoomExStrc * pRoomEx);
 #endif // D2_MODULE_D2Common

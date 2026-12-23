@@ -21,7 +21,7 @@
         "D2DrlgRoomExRoomTileNodeStrc",
         "D2LvlWarpTxt *",
         "D2RoomExStrc",
-        "D2RoomStrc",
+        "ROOM",
         "eD2LevelId"
       ],
       "dh": "8ed2ee70",
@@ -353,7 +353,7 @@
         "D2DrlgStrc",
         "D2LevelDefsTxt",
         "D2RoomExStrc",
-        "D2RoomStrc",
+        "ROOM",
         "eD2LevelId",
         "int32_t"
       ],
@@ -1148,7 +1148,7 @@
       "usedTypes": [
         "D2LvlWarpTxt",
         "D2RoomExStrc",
-        "D2RoomStrc",
+        "ROOM",
         "eD2LevelId",
         "int32_t"
       ],
@@ -1347,8 +1347,8 @@
       ],
       "usedTypes": [
         "D2RoomExStrc",
-        "D2RoomStrc",
-        "D2RoomStrc *",
+        "ROOM",
+        "ROOM *",
         "int32_t"
       ],
       "dh": "f843d350",
@@ -1608,7 +1608,7 @@
       ],
       "usedTypes": [
         "D2RoomExStrc",
-        "D2RoomStrc"
+        "ROOM"
       ],
       "dh": "6bbffe51",
       "paramStorage": [

@@ -750,7 +750,7 @@ uint32_t __fastcall StepPathWithCollisionCheck(D2PathTypeArg * pPathTypeArg, D2P
       nStep = nStepY >= 0 ? nStepY : -nStepY;
     }
 
-    D2RoomStrc* pRoom = pPathTypeArg->pRoom;
+    ROOM* pRoom = pPathTypeArg->pRoom;
     const eD2CollisionUnitSize nUnitSize = pPathTypeArg->nUnitSize;
     const int32_t nCollisionMask = pPathTypeArg->nCollisionMask;
     while (true) {
@@ -796,7 +796,7 @@ int32_t __fastcall FindPathAStar2(D2PathTypeArg * pPathTypeArg) {
     int* pCoordsIter;
     int aCoordsSnapshot[8];
     D2DrlgRoomCoordsStrc aCurRoomCoords;
-    D2RoomStrc* pNextRoom;
+    ROOM* pNextRoom;
     pPathTypeArg->nIdaStarVariable *= '\x02';
     DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pPathTypeArg->pRoom, &aCurRoomCoords);
     pNextRoom = pPathTypeArg->pRoomNext;
@@ -1085,7 +1085,7 @@ static BOOL __stdcall GenerateSucc(D2DrlgPathSearchCtxStrc * nOpenList, D2PathPo
 
 // Already documented: "Expands all 8 directional neighbors of a node in the A* grid search. For each neighbor (diagonal and cardinal), checks collision and calls TryExpandNeighborNode. Called by PathTypeFunc_01."
 static BOOL __stdcall sExpandAllNeighbors(D2PathTypeArg * pPathTypeArg, D2DrlgPathSearchCtxStrc * pOpenList, D2PathPointStrc tTarget, D2DrlgPathNodeStrc * pCurNode) {
-    D2RoomStrc* pRoom = pPathTypeArg->pRoom;
+    ROOM* pRoom = pPathTypeArg->pRoom;
     const int32_t nCollisionPattern = pPathTypeArg->nCollisionPattern;
     const int32_t nCollisionMask = pPathTypeArg->nCollisionMask;
     D2PathPointStrc tNeighbor;
@@ -1179,7 +1179,7 @@ static int32_t sCheckSurroundingCollisions(D2PathTypeArg * pPathTypeArg) {
     }
 
     uint32_t nX = (uint32_t)pPathTypeArg->tTargetCoord.nX;
-    D2RoomStrc* pRoom = pPathTypeArg->pRoom;
+    ROOM* pRoom = pPathTypeArg->pRoom;
     int32_t nType = pPathTypeArg->nCollisionPattern;
     int32_t nCollisionMask = pPathTypeArg->nCollisionMask;
     uint32_t nY = (uint32_t)pPathTypeArg->tTargetCoord.nY;

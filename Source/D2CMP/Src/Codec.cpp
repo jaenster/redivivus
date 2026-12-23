@@ -612,7 +612,7 @@ int __fastcall LoadPaletteFromFile(char * szText, D2CelFileCacheEntryStrc * pCel
     uint32_t nOffsetsSize;
     D2DccFileHeaderStrc sDccHeader;
     uint32_t nBytesRead;
-    D2MPQFileStrc* pArchive;
+    FILEREC* pArchive;
     Fog::Source::SFile::SFileOpenFileThunk(szText, &pArchive);
     if (!pArchive) {
       return 0;

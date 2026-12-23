@@ -29,7 +29,7 @@
 #include "Source/D2Common/D2MonStatsTxt.h"
 #include "Source/D2Common/D2RoomCoordListStrc.h"
 #include "Source/D2Common/D2RoomExStrc.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2SkillsTxt.h"
 #include "Source/D2Common/D2StatListExStrc.h"
 #include "Source/D2Common/D2TileLibraryEntryStrc.h"
@@ -1297,7 +1297,7 @@ static D2AutomapLayerStrc * sAddLayer(int32_t nLayer) {
     return pLayer;
 }
 
-void __stdcall RevealUnitsInRoom(D2RoomStrc * pRoom, D2AutomapCellStrc * * pAutomapCell) {
+void __stdcall RevealUnitsInRoom(ROOM * pRoom, D2AutomapCellStrc * * pAutomapCell) {
     for (D2UnitStrc* pUnit = pRoom->pUnitList; pUnit; pUnit = pUnit->pRoomNext) {
       uint32_t bOnAutomap = D2Common::Units::CheckFlagsInline(pUnit, UNITFLAG_AUTOMAP);
       eD2UnitType eUnitType = D2Common::Units::GetTypeInline(pUnit);
@@ -1370,7 +1370,7 @@ void __stdcall RevealUnitsInRoom(D2RoomStrc * pRoom, D2AutomapCellStrc * * pAuto
 // Then calls RevealUnitsInRoom to add object/monster markers.
 // Source: .\\UI\\automap.cpp
 // 1.14d mac: 00098881
-void __stdcall RevealRoom(D2RoomStrc * pRoom, int32_t bForceReveal, D2AutomapLayerStrc * pAutomapLayer) {
+void __stdcall RevealRoom(ROOM * pRoom, int32_t bForceReveal, D2AutomapLayerStrc * pAutomapLayer) {
     int* pnTileFlags;
     uint32_t nTileCount = 0;
     D2RoomExStrc* pRoomEx = D2Common::DUNGEON::Dungeon::GetRoomExFromRoom(pRoom);
@@ -1429,14 +1429,14 @@ void __stdcall AutoMapUpdate() {
     static int nAutoMapLastPlayerX; D2_STATIC_GUARD_BSS(nAutoMapLastPlayerX, "D2Client::UI::Automap::AutoMapUpdate::nAutoMapLastPlayerX");
     static int nAutoMapPlayerTargetX; D2_STATIC_GUARD_BSS(nAutoMapPlayerTargetX, "D2Client::UI::Automap::AutoMapUpdate::nAutoMapPlayerTargetX");
 
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     eD2LevelId eLevelId;
     D2LevelDefsTxt* pLevelDefs;
     D2AutomapLayerStrc* pAutomapLayer;
     int nDeltaY;
     uint32_t i;
     uint32_t nRoomCount;
-    D2RoomStrc** papRooms;
+    ROOM** papRooms;
     int32_t nErrorLine;
     if (nAutoMapRevealDelay) {
       nAutoMapRevealDelay--;
@@ -1503,7 +1503,7 @@ void __stdcall SetRefreshDelay() {
 }
 
 // 1.14d mac: 00098aa2
-void __stdcall RevealRoomCallback(D2RoomStrc * pRoom) {
+void __stdcall RevealRoomCallback(ROOM * pRoom) {
     int nLayer = sgpAutomapLayerEx ? sgpAutomapLayerEx->nLayer : -1;
     int nLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     D2LevelDefsTxt* pLevelDefs = D2Common::DATATBLS::LvlTbls::LevelDefsGetLine(nLevelId);
@@ -2148,7 +2148,7 @@ void __stdcall DrawExpansionTag() {
 }
 
 void __stdcall DrawLevelName() {
-    D2RoomStrc* pRoom = UNIT::CUnit::GetCurrentRoom();
+    ROOM* pRoom = UNIT::CUnit::GetCurrentRoom();
     if (!pRoom) {
       return;
     }
@@ -2670,7 +2670,7 @@ static void sDrawPartyMember(D2RosterStrc * pRoster) {
     int nScreenX = 0;
     int nScreenY = 0;
     D2UnitStrc* pMyPlayer = UNIT::Player::GetPlayerUnitUI();
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pMyPlayer);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pMyPlayer);
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     eD2LevelId eRosterLevel = GAME::Roster::GetRosterArea(pRoster);
     eAct eRosterAct = D2Common::Drlg::GetActNoFromLevelNumber(eRosterLevel);
@@ -2707,7 +2707,7 @@ void __stdcall DrawPlayersAndParty() {
     D2RosterStrc* pRoster = GAME::Roster::GetNextRosterPlayer(nullptr);
     D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
     int i = 0;
-    D2RoomStrc** pRoomList = 0;
+    ROOM** pRoomList = 0;
     int nRoomCount = 0;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(D2Common::Units::UnitGetRoom(pUnit), &pRoomList, &nRoomCount);
     int nNumRooms = nRoomCount;
@@ -2757,7 +2757,7 @@ void __stdcall Draw() {
     }
 
     pPlayer = UNIT::Player::UnitGetControlUnit();
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pPlayer);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pPlayer);
     if (!pRoom) {
       return;
     }

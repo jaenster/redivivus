@@ -13,7 +13,7 @@
 #include "Source/D2Client/D2ClientStrc.h"
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Common/D2Common.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2RoomExStrc.h"
 #include "Source/D2Common/D2UnitStrc.h"
 #include "Source/D2Common/Drlg/D2DrlgActStrc.h"
@@ -56,7 +56,7 @@ D2InactiveUnitListStrc * InactiveNode(::SGAMEDATA * pGame, int nAct, int32_t nX,
     return nullptr;
 }
 
-int32_t MonstersOfClassIn(D2RoomStrc * pRoom, int32_t nClass) {
+int32_t MonstersOfClassIn(ROOM * pRoom, int32_t nClass) {
     int32_t n = 0;
     for (D2UnitStrc * p = pRoom->pUnitList; p; p = p->pRoomNext) {
         n += UnitGetType(p) == UNIT_MONSTER && (int32_t)p->nClassId == nClass;
@@ -115,7 +115,7 @@ TEST_CASE("harness: FrameScope reaches FreePendingDrlgDeletes") {
     ENGINE_TEST_REQUIRE_DATA();
     ::SGAMEDATA * pGame = EngineTest::SharedGame();
     REQUIRE(pGame != nullptr);
-    D2RoomStrc * pRoom = d2game_items::Town().pRoom;
+    ROOM * pRoom = d2game_items::Town().pRoom;
     REQUIRE(pRoom != nullptr);
     EngineTest::FrameScope tFrames(pGame);
     // AllocDrlgDelete queues a delete on the room and flags the act; FreePendingDrlgDeletes frees
@@ -140,7 +140,7 @@ TEST_CASE("harness: FrameScope reaches FreeIdleRooms and the inactive-unit respa
         int32_t nX = 0;
         int32_t nY = 0;
         // Activated after the scope began, with no player near: the frames may free it.
-        D2RoomStrc * pRoom = nullptr;
+        ROOM * pRoom = nullptr;
         int32_t eLevel = kFirstCave;
         for (; eLevel <= kLastCave && !pRoom; eLevel++) {
             pRoom = EngineTest::PopulatedRoom(pGame, eLevel, &nX, &nY);
@@ -176,11 +176,11 @@ TEST_CASE("harness: FrameScope reaches FreeIdleRooms and the inactive-unit respa
         CHECK(D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, nGuid) == nullptr);
         const int nAct = (int)D2Common::Drlg::GetActNoFromLevelNumber((eD2LevelId)eLevel);
         REQUIRE(InactiveNode(pGame, nAct, (int32_t)tCoords.dwXStart, (int32_t)tCoords.dwYStart) != nullptr);
-        // Activated again, the next frame's sInitNewRooms runs RoomInit on the new D2RoomStrc, which
+        // Activated again, the next frame's sInitNewRooms runs RoomInit on the new ROOM, which
         // takes the node off the list and respawns what it held. The level's rooms may be gone by now
         // (FreeInactiveLevelData, every 11th frame, once no room of it is active): PopulatedRoom lays
         // the level out again from its seed, which gives the same room at the same origin.
-        D2RoomStrc * pAgain = EngineTest::PopulatedRoom(pGame, eLevel, nullptr, nullptr);
+        ROOM * pAgain = EngineTest::PopulatedRoom(pGame, eLevel, nullptr, nullptr);
         REQUIRE(pAgain != nullptr);
         D2DrlgRoomCoordsStrc tAgain;
         Dungeon::DrlgRoomGetRoomCoordinates(pAgain, &tAgain);

@@ -15,7 +15,7 @@
 #include "Source/D2Common/D2MissilesTxt.h"
 #include "Source/D2Common/D2MonStatsTxt.h"
 #include "Source/D2Common/D2RoomExStrc.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2SeedStrc.h"
 #include "Source/D2Common/D2SkillStrc.h"
 #include "Source/D2Common/D2SkillsTxt.h"
@@ -1071,7 +1071,7 @@ static void __stdcall sStartModeID(eD2Skills eSkillId, ::SGAMEDATA * pGame, D2Un
 // Returns SERVERSTATUS_OK (0) when both units are in the same act, or 2 when they differ - the act check every cross-act packet handler gates on.
 // Returns a FULL 32-bit value. The single return path is SBB EBX,EBX / AND EBX,0x2 / MOV EAX,EBX at 00548ab1-00548ab6, which writes the whole of EAX.
 static eD2ServerIncomingStatus __stdcall sIsOtherAct(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit2);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit2);
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     eAct eActThis = D2Common::Drlg::GetActNoFromLevelNumber(eLevelId);
     pRoom = D2Common::Units::UnitGetRoom(pUnit);
@@ -1316,7 +1316,7 @@ static eD2ServerIncomingStatus __stdcall sCloseEnoughToInteract(::SGAMEDATA * pG
       }
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     eAct eActUnit = D2Common::Drlg::GetActNoFromLevelNumber(eLevelId);
     pRoom = D2Common::Units::UnitGetRoom(pTargetUnit);
@@ -2656,7 +2656,7 @@ eD2ServerIncomingStatus __fastcall ReceiveDropItem(::SGAMEDATA * pGame, D2UnitSt
 // @sourcefile .\PLAYER\PlrMsg.cpp
 // 1.14d mac: 001fffd8
 eD2ServerIncomingStatus __fastcall ReceiveItemToInventory(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2CCmdInsertItemInvGridStrc * pPacket, uint32_t nSize) {
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     BOOL bIsRoomInTown;
     D2UnitStrc* pItem;
     int nResult;
@@ -3382,7 +3382,7 @@ eD2ServerIncomingStatus __fastcall ReceiveReturnBadParams2(::SGAMEDATA * pGame, 
 // 1.14d mac: 002001e9
 void __fastcall LoadAreaOrSpawnPortal(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2LevelId eLevel, int32_t nMasks) {
     eAct eTargetAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     eD2LevelId eCurLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     eAct eCurrentAct = D2Common::Drlg::GetActNoFromLevelNumber(eCurLevelId);
     if (eLevel == LEVEL_None) {
@@ -3730,7 +3730,7 @@ eD2ServerIncomingStatus __fastcall ReceiveActivateObject(::SGAMEDATA * pGame, D2
 // 1.14d mac: 00202b75
 eD2ServerIncomingStatus __fastcall ReceiveQuestItemPickup(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2CCmdReadQuestScrollStrc * pPacket, uint32_t nSize) {
     eAct eActItem;
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     eD2LevelId eLevelId;
     uint32_t nPosX;
     uint32_t nPosY;
@@ -3828,7 +3828,7 @@ eD2ServerIncomingStatus __fastcall ReceiveRefreshQuestData(::SGAMEDATA * pGame, 
 // 1.14d mac: 00202dcd
 eD2ServerIncomingStatus __fastcall ReceiveResurrect(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2CCmdRestartStrc * pPacket, uint32_t nSize) {
     eAct nAct;
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     eD2LevelId eLevelId;
     D2SkillStrc* pSkill;
     if (nSize != 1) {
@@ -4298,7 +4298,7 @@ eD2ServerIncomingStatus __fastcall ReceiveCommandNPC(::SGAMEDATA * pGame, D2Unit
 
 // Checks if target position is reachable by temporarily overriding path settings (collision=0x409, pathType=0xf, maxDist=77), calculating a path, then restoring originals. Returns 1 only if final path point exactly matches destination (fully walkable, no obstacles).
 static uint32_t __stdcall sCheckSyncWarpPath(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t nY, uint32_t nX) {
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     pRoom = D2Common::Units::UnitGetRoom(pUnit);
     pRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, nX, nY);
     if (!pRoom) {

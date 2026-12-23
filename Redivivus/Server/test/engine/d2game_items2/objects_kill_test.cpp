@@ -18,7 +18,7 @@ namespace OMode = D2Game::Objects::ObjectsMode;
 
 struct Spot {
     ::SGAMEDATA * pGame = nullptr;
-    D2RoomStrc * pRoom = nullptr;
+    ROOM * pRoom = nullptr;
     int nX = 0;
     int nY = 0;
 };

@@ -199,7 +199,7 @@ BOOL __fastcall CltDoFuncBarGrimWard(D2UnitStrc * pUnit, eD2Skills eSkill, int32
 
     nFreeCoordTmp.x = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
     nFreeCoordTmp.y = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pTarget);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pTarget);
     if (!pRoom) {
       return 0;
     }
@@ -277,7 +277,7 @@ static BOOL __stdcall sCheckTeleportDestination(D2UnitStrc * pUnit, int32_t nSki
     ptCandidate.y = *pnDestY;
     int32_t nTriesLeft = 3;
     while (nTriesLeft) {
-      D2RoomStrc* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), ptCandidate.x, ptCandidate.y);
+      ROOM* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), ptCandidate.x, ptCandidate.y);
       pRoom = D2Common::Collision::GetFreeCoordinatesWithNeighboorRooms(pRoom, &ptCandidate, D2Common::Units::GetUnitSizeX(pUnit), 0x1c09, 1);
       const int32_t nCandidateX = ptCandidate.x;
       const int32_t nCandidateY = ptCandidate.y;
@@ -313,7 +313,7 @@ static BOOL __stdcall sCanUseAtLocation(D2UnitStrc * pUnit, int32_t nX, int32_t 
       return 0;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }
@@ -389,7 +389,7 @@ BOOL __fastcall CltStFuncInitLeapTeleportDest(D2UnitStrc * pUnit, eD2Skills eSki
       }
     }
 
-    D2RoomStrc* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nDestX, nDestY);
+    ROOM* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nDestX, nDestY);
     D2Common::Collision::AddCollisionType(pRoom, nDestX, nDestY, D2Common::PATH::DynamicPath::GetUnitCollisionPattern(pUnit), 0x80);
     D2Common::Skills::SetParam1(pSkill, nDestX);
     D2Common::Skills::SetParam2(pSkill, nDestY);
@@ -526,7 +526,7 @@ static void __stdcall sUpdateSkillMissilePosition(D2SkillStrc * pSkill, int32_t 
     D2Common::PATH::DynamicPath::SetTarget(pDynamicPath, nullptr);
     nDestX = 3 * nDestX - 2 * D2Common::Units::GetXPosFromDynamicPathUnitInline(pTargetUnit);
     nDestY = 3 * nDestY - 2 * D2Common::Units::GetYPosFromDynamicPathUnitInline(pTargetUnit);
-    D2RoomStrc* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nDestX, nDestY);
+    ROOM* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nDestX, nDestY);
     if (!pRoom || !D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom)) {
       D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, nDestX, nDestY);
       D2Common::PATH::DynamicPath::SetPathType(pDynamicPath, 11);
@@ -540,7 +540,7 @@ static void __stdcall sUpdateSkillMissilePosition(D2SkillStrc * pSkill, int32_t 
 static void __stdcall sPathResetCollisionOnLanding(D2UnitStrc * pUnit, int32_t nX, int32_t nY) {
     eD2UnitType eUnitTypeLocal = !pUnit ? UNIT_COUNT : UnitGetType(pUnit);
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
-    D2RoomStrc* pRoom2 = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom2 = D2Common::Units::UnitGetRoom(pUnit);
     if (!(pDynamicPath && pRoom2)) {
       return;
     }
@@ -688,7 +688,7 @@ BOOL __fastcall CltStFuncFindTeleportPositionForTarget(D2UnitStrc * pUnit, eD2Sk
     bool bFoundPos;
     uint32_t nSkillFlags;
     BOOL bInMeleeRange;
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     eD2CollisionShapeType nUnitWidth;
     D2SkillStrc* pSkill = D2Common::Skills::GetSkillByEnum(pUnit, eSkill);
     if (!pSkill) {

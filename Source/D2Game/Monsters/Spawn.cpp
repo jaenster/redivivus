@@ -24,7 +24,7 @@
 namespace D2Game::Monsters::Spawn {
 
 // 1.14d mac: 001de31e
-static void __stdcall sGetRoomCorners(D2RoomStrc * pRoom, int * pnRight, int * pnLeft, int * pnTop, int * pnBottom, D2RoomCoordListStrc * pCoordList) {
+static void __stdcall sGetRoomCorners(ROOM * pRoom, int * pnRight, int * pnLeft, int * pnTop, int * pnBottom, D2RoomCoordListStrc * pCoordList) {
     D2DrlgRoomCoordsStrc pDrlgRoomCoords;
     if (!pCoordList) {
       D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &pDrlgRoomCoords);
@@ -45,7 +45,7 @@ static void __stdcall sGetRoomCorners(D2RoomStrc * pRoom, int * pnRight, int * p
 }
 
 // Returns TRUE if world coordinates (nX, nY) are within the WarpDist radius of any warp entry point or the act spawn location for the room's level. Used to prevent monster spawns too close to level transitions. Reads warp coordinates and WarpDist from Levels.txt.
-static BOOL __stdcall sCheckWarpSpawnCoords(D2RoomStrc * pRoom, ::SGAMEDATA * pGame, int32_t nX, int32_t nY) {
+static BOOL __stdcall sCheckWarpSpawnCoords(ROOM * pRoom, ::SGAMEDATA * pGame, int32_t nX, int32_t nY) {
     if (!pRoom) {
       return 0;
     }
@@ -86,7 +86,7 @@ static BOOL __stdcall sCheckWarpSpawnCoords(D2RoomStrc * pRoom, ::SGAMEDATA * pG
 
 // Tries up to 20 times (nTryCount &lt; 20) to find a valid spawn position for a monster in pRoom. Each attempt draws a random (nX, nY) from the room's seed within the room bounding box. If bCheckWarpDistance!=0 it additionally validates the position via CheckWarpSpawnCoords. On success calls SpawnMonster at that location (optionally using pCoordList for grid-index matching), writes the position to *pX/*pY, and returns TRUE. Returns FALSE after 20 failed attempts.
 // 1.14d mac: 001de05c
-BOOL __fastcall FindRandomPositionForMonster(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2RoomCoordListStrc * pCoordList, uint32_t nClassId, int * pX, int * pY, int32_t bCheckWarpDistance) {
+BOOL __fastcall FindRandomPositionForMonster(::SGAMEDATA * pGame, ROOM * pRoom, D2RoomCoordListStrc * pCoordList, uint32_t nClassId, int * pX, int * pY, int32_t bCheckWarpDistance) {
     int32_t nGridIdx;
     D2UnitStrc* pSpawnedUnit;
     uint32_t nRand;
@@ -99,7 +99,7 @@ BOOL __fastcall FindRandomPositionForMonster(::SGAMEDATA * pGame, D2RoomStrc * p
     int nX;
     int nY;
     ::SGAMEDATA* pGameLocal = pGame;
-    D2RoomStrc* pRoomWork = pRoom;
+    ROOM* pRoomWork = pRoom;
     sGetRoomCorners(pRoom, &nRoomWidth, &nRoomLeft, &nRoomHeight, (int*)&nRoomTop, pCoordList);
     uint32_t bUseCoordList = 0;
     int nCoordListIdx = 0;
@@ -143,7 +143,7 @@ BOOL __fastcall FindRandomPositionForMonster(::SGAMEDATA * pGame, D2RoomStrc * p
 }
 
 // Spawns a group/pack of monsters at a random valid position within a room. Computes the room's spawnable corner bounds (GetRoomCorners), then uses the room's seed RNG to pick a random base (X,Y) inside those bounds. For each member in the group (count = *pnGroupLayout, with per-member offsets read from the pnGroupLayout offset list at +3/+4) it calls SpawnMonster with the given class id (Neutral alignment); when a coord-list is supplied it confirms each offset maps to the same grid cell. On any spawn failure it retries with a new random base up to 20 times. On success writes the chosen base position to *pOffsetX/*pOffsetY and returns 1; returns 0 if all retries fail.
-BOOL __stdcall SpawnMonsterGroupAtRandom(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2RoomCoordListStrc * pCoordList, int32_t nClassId, int * pnGroupLayout, int32_t * pOffsetX, int32_t * pOffsetY) {
+BOOL __stdcall SpawnMonsterGroupAtRandom(::SGAMEDATA * pGame, ROOM * pRoom, D2RoomCoordListStrc * pCoordList, int32_t nClassId, int * pnGroupLayout, int32_t * pOffsetX, int32_t * pOffsetY) {
     int nRoomWidth;
     int nRoomLeft;
     int nRoomTop;
@@ -198,7 +198,7 @@ BOOL __stdcall SpawnMonsterGroupAtRandom(::SGAMEDATA * pGame, D2RoomStrc * pRoom
 }
 
 // Spawns a monster of nClassId at a random valid position in pRoom/pCoordList, then spawns a random number of minions around it (count drawn from [byGroupSizeMin-1, byGroupSizeMax-1]). Also places an object (0x232) near the boss if it has the ObjCol flag and ValidateClassId returns 0x210. Returns the spawned boss unit, or NULL if no position found or params are invalid.
-static D2UnitStrc * __stdcall sSpawnMonsterWithMinions(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2RoomCoordListStrc * pCoordList, uint8_t byGroupSizeMin, uint8_t byGroupSizeMax, uint32_t nClassId) {
+static D2UnitStrc * __stdcall sSpawnMonsterWithMinions(::SGAMEDATA * pGame, ROOM * pRoom, D2RoomCoordListStrc * pCoordList, uint8_t byGroupSizeMin, uint8_t byGroupSizeMax, uint32_t nClassId) {
     BOOL bFoundPos;
     int32_t bHasObjColFlag;
     uint32_t nMinionCount;
@@ -243,7 +243,7 @@ static D2UnitStrc * __stdcall sSpawnMonsterWithMinions(::SGAMEDATA * pGame, D2Ro
     return nullptr;
 }
 
-static D2UnitStrc * __stdcall sSpawnMonsterGroup(::SGAMEDATA * pGame, D2RoomStrc * pRoom, int32_t nClassId, int32_t nX, int32_t nY) {
+static D2UnitStrc * __stdcall sSpawnMonsterGroup(::SGAMEDATA * pGame, ROOM * pRoom, int32_t nClassId, int32_t nX, int32_t nY) {
     D2MonStatsTxt* pMonStatLine;
     D2UnitStrc* pUnit;
     uint32_t nMinionCount;
@@ -280,7 +280,7 @@ static D2UnitStrc * __stdcall sSpawnMonsterGroup(::SGAMEDATA * pGame, D2RoomStrc
     return nullptr;
 }
 
-static BOOL __stdcall sSpawnMonsterFormation(::SGAMEDATA * pGame, D2RoomStrc * pRoom, int32_t nClassId, int * pGroupOffsetTable) {
+static BOOL __stdcall sSpawnMonsterFormation(::SGAMEDATA * pGame, ROOM * pRoom, int32_t nClassId, int * pGroupOffsetTable) {
     BOOL _bSuccess;
     bool bSuccess;
     int32_t nOffsetX;
@@ -321,7 +321,7 @@ static void __stdcall sSetMinionsForBoss(D2RoomCoordListStrc * pRoomCoordList, i
     } while (nLeft);
 }
 
-static uint32_t __stdcall sSpawnUniquePackInRoom(D2RoomStrc * pRoom, ::SGAMEDATA * pGame, D2RoomCoordListStrc * pCoordList, uint32_t nClassId) {
+static uint32_t __stdcall sSpawnUniquePackInRoom(ROOM * pRoom, ::SGAMEDATA * pGame, D2RoomCoordListStrc * pCoordList, uint32_t nClassId) {
     D2UnitStrc* pUnit = SpawnUniquePack(pGame, pRoom, pCoordList, nClassId, 1, 0, 0, 1);
     if (!pUnit) {
       return 0;
@@ -404,7 +404,7 @@ static BOOL sCanRetrySpawn(int32_t nClassId) {
 }
 
 // Spawns a monster at (nX, nY) and, for monsters with the objCol flag set, also creates a paired collision object (object class 0x23b or 0x23c depending on class). Handles the special case of class 0x1b2 (Rescue quest monster): offsets X by -1 and forces Dead mode if the RescueOnMountArreat quest is incomplete. Skips critter-type monsters entirely. Returns the spawned D2UnitStrc or NULL on failure.
-static D2UnitStrc * __stdcall sSpawnMonsterWithCollisionObj(::SGAMEDATA * pGame, D2RoomStrc * pRoom, int32_t nX, int32_t nY, eD2MonsterAnimMode eAnimMode, int32_t nClassId) {
+static D2UnitStrc * __stdcall sSpawnMonsterWithCollisionObj(::SGAMEDATA * pGame, ROOM * pRoom, int32_t nX, int32_t nY, eD2MonsterAnimMode eAnimMode, int32_t nClassId) {
     uint32_t _bRescueQuestDone;
     BOOL _bObjColFlag;
     bool bRescueQuestDone;
@@ -474,7 +474,7 @@ static inline int SPAWN_SanitizeClassId(int nClassId) {
     return nClassId;
 }
 
-D2UnitStrc * __fastcall SpawnMonster(::SGAMEDATA * pGame, D2RoomStrc * pRoom, int32_t nMonCode, int32_t nX, int32_t nY, int32_t nAnimMode) {
+D2UnitStrc * __fastcall SpawnMonster(::SGAMEDATA * pGame, ROOM * pRoom, int32_t nMonCode, int32_t nX, int32_t nY, int32_t nAnimMode) {
     if (nMonCode < 0) {
       return nullptr;
     }
@@ -694,7 +694,7 @@ D2UnitStrc * __fastcall SpawnMonster(::SGAMEDATA * pGame, D2RoomStrc * pRoom, in
     return pMonster;
 }
 
-static BOOL sCanSpawnInRoom(::SGAMEDATA * pGame, D2RoomStrc * pRoom) {
+static BOOL sCanSpawnInRoom(::SGAMEDATA * pGame, ROOM * pRoom) {
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     D2MonsterRegionStrc* pMonsterRegion = Monster::MonsterRegion::ReturnMonsterRegionEntryForLevel(pGame->pMonsterRegion, eLevelId);
     if (!pMonsterRegion) {
@@ -736,7 +736,7 @@ BOOL __fastcall CheckIfBaseIsFallenOrScarabAndSet(int32_t nMonstatId) {
 
 // Server-side: populates a freshly-loaded room with monsters per the level's MonsterRegion density. Clamps the region monster density to 10000, then walks the room's coord-list nodes; for each spawnable rect it computes density slots ((w/3)*(h/3)) and rolls the game seed per slot against density. On a hit it rolls a random monster type (MonRegionRollRandomMonsterType) and spawns either a unique pack (SpawnUniquePack + boss minions), a formation (sSpawnMonsterFormation), or a normal group with minions (sSpawnMonsterWithMinions, group size from MonStats MinGrp/MaxGrp, gated by sparsePopulate roll). Increments the region's nRoomsWithMonsters if anything spawned. Mutates pGame->pGameSeed.
 // 1.14d mac: 001df152
-void __fastcall SpawnRoomMonsters(::SGAMEDATA * pGame, D2RoomStrc * pRoom) {
+void __fastcall SpawnRoomMonsters(::SGAMEDATA * pGame, ROOM * pRoom) {
     if (!sCanSpawnInRoom(pGame, pRoom)) {
       return;
     }
@@ -820,7 +820,7 @@ void __fastcall SpawnRoomMonsters(::SGAMEDATA * pGame, D2RoomStrc * pRoom) {
 }
 
 // Initializes a wandering monster in pRoom for the given level. Looks up act-specific wandering monster params (gaActWanderingMonsterParams), picks a random class ID from the act's pool using the room seed, finds a valid position, spawns the monster as Neutral, registers it in the game target table (slot 8), and increments pMonsterRegion->nMonsterCounter. No-ops if act >= 5 or the monster count param is 0.
-static void __stdcall sInitWanderingMonsterRegion(D2MonsterRegionStrc * pMonsterRegion, ::SGAMEDATA * pGame, D2LevelsTxt * pLevelsTxt, D2RoomStrc * pRoom) {
+static void __stdcall sInitWanderingMonsterRegion(D2MonsterRegionStrc * pMonsterRegion, ::SGAMEDATA * pGame, D2LevelsTxt * pLevelsTxt, ROOM * pRoom) {
     // Static local variables (originally global data)
     static int gaWanderingMonsterClassIds[1] = { 0x10e }; D2_STATIC_GUARD(gaWanderingMonsterClassIds, "D2Game::Monsters::Spawn::sInitWanderingMonsterRegion::gaWanderingMonsterClassIds");
     static int8_t gaActWanderingMonsterParams[5][2] = {
@@ -865,7 +865,7 @@ static void __stdcall sInitWanderingMonsterRegion(D2MonsterRegionStrc * pMonster
     pMonsterRegion->nMonsterCounter++;
 }
 
-static void __stdcall sInitWanderingForLevel(::SGAMEDATA * pGame, eD2LevelId eLevel, D2RoomStrc * pRoom, D2LevelsTxt * pLevelsTxt) {
+static void __stdcall sInitWanderingForLevel(::SGAMEDATA * pGame, eD2LevelId eLevel, ROOM * pRoom, D2LevelsTxt * pLevelsTxt) {
     D2SeedStrc* pRoomSeed = pRoom ? &pRoom->sSeed : 0;
     uint32_t seedRolled = D2_SeedRoll(pRoomSeed);
     if ((int)(seedRolled % 100) >= 3) {
@@ -881,7 +881,7 @@ static void __stdcall sInitWanderingForLevel(::SGAMEDATA * pGame, eD2LevelId eLe
 }
 
 // 1.14d mac: 001df94d
-void __fastcall TrySpawnWanderingMonster(::SGAMEDATA * pGame, D2RoomStrc * pRoom) {
+void __fastcall TrySpawnWanderingMonster(::SGAMEDATA * pGame, ROOM * pRoom) {
     if ((D2_SeedRoll(pRoom ? &pRoom->sSeed : nullptr) & 0x7fff) || pRoom->nClientsCount) {
       return;
     }
@@ -893,6 +893,6 @@ void __fastcall TrySpawnWanderingMonster(::SGAMEDATA * pGame, D2RoomStrc * pRoom
     }
 }
 
-static void * keep_0054e260 = (0 ? (sSpawnUniquePackInRoom(*(D2RoomStrc * *)0, *(::SGAMEDATA * *)0, *(D2RoomCoordListStrc * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
+static void * keep_0054e260 = (0 ? (sSpawnUniquePackInRoom(*(ROOM * *)0, *(::SGAMEDATA * *)0, *(D2RoomCoordListStrc * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::Monsters::Spawn

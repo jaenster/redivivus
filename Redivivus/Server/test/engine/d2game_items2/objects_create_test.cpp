@@ -27,12 +27,12 @@ namespace Obj = D2Game::Objects;
 // the generation context.
 struct SeedGuard {
     ::SGAMEDATA * pGame;
-    D2RoomStrc * pRoom;
+    ROOM * pRoom;
     D2SeedStrc sControl;
     D2SeedStrc sRoom;
     D2SeedStrc sGame;
     uint32_t aUniqueBits[sizeof(::SGAMEDATA::fUniqueSpawn) / sizeof(uint32_t)];
-    SeedGuard(::SGAMEDATA * g, D2RoomStrc * r) : pGame(g), pRoom(r), sControl(g->pObjectControl->sSeed), sRoom(r->sSeed), sGame(g->pGameSeed) {
+    SeedGuard(::SGAMEDATA * g, ROOM * r) : pGame(g), pRoom(r), sControl(g->pObjectControl->sSeed), sRoom(r->sSeed), sGame(g->pGameSeed) {
         memcpy(aUniqueBits, g->fUniqueSpawn, sizeof(aUniqueBits));
         memset(g->fUniqueSpawn, 0, sizeof(g->fUniqueSpawn));
     }
@@ -152,7 +152,7 @@ TEST_CASE("d2game items2: PopulateGridObjects fills the grid on a 2-subtile stri
     ::SGAMEDATA * pGame = d2game_items::Town().pGame;
     int nX = 0;
     int nY = 0;
-    D2RoomStrc * pRoom = EngineTest::PopulatedRoom(pGame, LEVEL_ColdPlains, &nX, &nY);
+    ROOM * pRoom = EngineTest::PopulatedRoom(pGame, LEVEL_ColdPlains, &nX, &nY);
     REQUIRE(pRoom != nullptr);
     SeedGuard tSeeds(pGame, pRoom);
     UnitScope tScope;
@@ -188,7 +188,7 @@ TEST_CASE("d2game items2: PopulateGridItems drops level-capped spawnable items o
     ::SGAMEDATA * pGame = d2game_items::Town().pGame;
     int nX = 0;
     int nY = 0;
-    D2RoomStrc * pRoom = EngineTest::PopulatedRoom(pGame, LEVEL_ColdPlains, &nX, &nY);
+    ROOM * pRoom = EngineTest::PopulatedRoom(pGame, LEVEL_ColdPlains, &nX, &nY);
     REQUIRE(pRoom != nullptr);
     SeedGuard tSeeds(pGame, pRoom);
     UnitScope tScope;
@@ -228,7 +228,7 @@ TEST_CASE("d2game items2: SpawnRandomItemInRoom reports the generation context i
     ::SGAMEDATA * pGame = d2game_items::Town().pGame;
     int nX = 0;
     int nY = 0;
-    D2RoomStrc * pRoom = EngineTest::PopulatedRoom(pGame, LEVEL_ColdPlains, &nX, &nY);
+    ROOM * pRoom = EngineTest::PopulatedRoom(pGame, LEVEL_ColdPlains, &nX, &nY);
     REQUIRE(pRoom != nullptr);
     SeedGuard tSeeds(pGame, pRoom);
     // The room seed rolls the item class and the game seed the item's own seed (SetSeed), so both

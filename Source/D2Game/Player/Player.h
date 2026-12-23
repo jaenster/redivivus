@@ -18,7 +18,7 @@
 struct D2CharStatsTxt;
 struct D2ClientStrc;
 struct D2LevelPlayerCountArgStrc;
-struct D2RoomStrc;
+struct ROOM;
 struct D2UnitDataPlayerStrc;
 struct D2UnitStrc;
 struct SGAMEDATA;
@@ -83,7 +83,7 @@ void __fastcall EndInteraction(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 // Ends the player's active interaction with any unit type (player trade, NPC, object, or Horadric Cube item). Dispatches to the appropriate close handler per unit type, then sends packet 0x62 (MakeUnitTargetable) to notify the client the interaction has ended.
 // @sourcefile .\PLAYER\Player.cpp
 void __fastcall CancelInteraction(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
-void __fastcall PlaceCorpse(::SGAMEDATA * pGame, struct D2RoomStrc * pRoom, DWORD dwPlayerId, POINT * pPoint);
+void __fastcall PlaceCorpse(::SGAMEDATA * pGame, struct ROOM * pRoom, DWORD dwPlayerId, POINT * pPoint);
 void __fastcall SetUniqueId(struct D2UnitStrc * pUnit, uint32_t dwUniqueId);
 uint32_t __fastcall GetPlayerUniqueId(struct D2UnitStrc * pUnit);
 // Destroys the town-portal object (classId 0x3b) owned by the player and its paired destination portal. Fires the A5Q5 Arreat Summit leave callback for each portal, removes them from the dungeon via AllocDrlgDelete and FreeServerUnit, and clears the HasPortal room flag on both sides.

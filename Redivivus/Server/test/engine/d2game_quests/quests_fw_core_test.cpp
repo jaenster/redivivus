@@ -478,7 +478,7 @@ TEST_CASE("quests: framework AttachToUnit takes the quest from Levels.txt, and t
     // The Den of Evil (level 8) has Quest 1 (Levels.txt): the unit hears internal quest 1.
     int nX = 0;
     int nY = 0;
-    D2RoomStrc * pDenRoom = D2Common::DUNGEON::Dungeon::SpawnUnit(pGame->pAct[0], (eD2LevelId)8, 0, &nX, &nY, 1);
+    ROOM * pDenRoom = D2Common::DUNGEON::Dungeon::SpawnUnit(pGame->pAct[0], (eD2LevelId)8, 0, &nX, &nY, 1);
     REQUIRE(pDenRoom != nullptr);
     const int nQuest = D2Common::DATATBLS::LvlTbls::LevelsGetLine(8)->Quest;
     CHECK(nQuest == 1);
@@ -599,7 +599,7 @@ TEST_CASE("quests: framework the debug print, state setters and introduction loo
     Q::FreeQuestDataList(pGame, pMonster->uSideData.pServerSide.pQuestEventList);
     pMonster->uSideData.pServerSide.pQuestEventList = nullptr;
     CHECK(EventListLength(pMonster) == 0);
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(pMonster);
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(pMonster);
     if (pRoom) {
         D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, UNIT_MONSTER, UnitGetId(pMonster));
     }

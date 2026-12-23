@@ -30,7 +30,7 @@
 #include "Source/D2Common/D2MissilesTxt.h"
 #include "Source/D2Common/D2MonStatsTxt.h"
 #include "Source/D2Common/D2RoomExStrc.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2SeedStrc.h"
 #include "Source/D2Common/D2SkillArgStrc.h"
 #include "Source/D2Common/D2SkillStrc.h"
@@ -873,7 +873,7 @@ uint32_t __fastcall CheckTarget(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, uint32_
     BOOL bInTown;
     uint32_t bTargetCheck;
     D2MonStatsTxt* pMonStats;
-    D2RoomStrc* pTargetRoom;
+    ROOM* pTargetRoom;
     bool bShouldReturn;
     POINT ptCaster;
     POINT ptTarget;
@@ -973,7 +973,7 @@ uint32_t __fastcall CheckTarget(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, uint32_
     }
 
     if ((!(nTargetFlags & 0x80) || FlagBit_D2UnitStrc_eUnitFlags_2(pUnit2)) && (!(nTargetFlags & 0x400) || FlagBit_D2UnitStrc_eUnitFlags_3(pUnit2))) {
-      D2RoomStrc* pCasterRoom;
+      ROOM* pCasterRoom;
       if (nTargetFlags & 0x100) {
         pCasterRoom = D2Common::Units::UnitGetRoom(pUnit2);
         bInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pCasterRoom);
@@ -1007,7 +1007,7 @@ uint32_t __fastcall CheckTarget(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, uint32_
     return 0;
 }
 
-static uint32_t sRoomIsPointInRadius(D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t nRadius) {
+static uint32_t sRoomIsPointInRadius(ROOM * pRoom, int32_t nX, int32_t nY, int32_t nRadius) {
     D2DrlgRoomCoordsStrc roomCoords;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &roomCoords);
     if (nX + nRadius >= roomCoords.dwXStart) {
@@ -1028,7 +1028,7 @@ void __fastcall ForEachUnitInRadius(D2UnitStrc * pUnit, int32_t nCenterX, int32_
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
@@ -1047,7 +1047,7 @@ void __fastcall ForEachUnitInRadius(D2UnitStrc * pUnit, int32_t nCenterX, int32_
     sCallbackArg.pUnit = pUnit;
     sCallbackArg.nSize = 0;
     const int32_t nRadiusSq = nRadius * nRadius;
-    D2RoomStrc** ppRoomList;
+    ROOM** ppRoomList;
     int nRoomCount;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppRoomList, &nRoomCount);
     for (uint32_t nRoom = 0; nRoom < (uint32_t)nRoomCount; nRoom++) {
@@ -2359,7 +2359,7 @@ uint32_t __fastcall CheckMissileCollisionAtTarget(D2UnitStrc * pUnit, int32_t nM
       pMissileTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nMissileId;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     int32_t nPosX = 0;
     int32_t nPosY = 0;
     if (!pMissileTxt) {

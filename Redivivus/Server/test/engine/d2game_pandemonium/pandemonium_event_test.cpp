@@ -8,7 +8,7 @@
 
 #include "Redivivus/Server/PandemoniumEvent.h"
 #include "Source/D2Common/D2RoomExStrc.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/Drlg/D2DrlgLevelStrc.h"
 #include "Source/D2Common/Drlg/Preset.h"
 #include "Source/D2Game/Game/Server.h"
@@ -58,7 +58,7 @@ struct EventScope {
 };
 
 int LevelOf(D2UnitStrc * p) {
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(p);
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(p);
     return pRoom ? (int)D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom) : 0;
 }
 
@@ -99,7 +99,7 @@ bool SameSeed(const D2SeedStrc & a, const D2SeedStrc & b) {
 // The object presets of a level in the order its rooms were populated in.
 struct Preset {
     int nClass;
-    D2RoomStrc * pRoom;
+    ROOM * pRoom;
 };
 
 // Every room of the level pUnit stands in, made as the DRLG activates one for a client (InitRoomEx)
@@ -108,7 +108,7 @@ std::vector<Preset> MakeLevel(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     std::vector<Preset> aPresets;
     D2DrlgLevelStrc * pLevel = D2Common::Units::UnitGetRoom(pUnit)->pRoomEx->pLevel;
     for (D2RoomExStrc * rx = pLevel->pRoomExFirst; rx; rx = rx->pRoomExNext) {
-        D2RoomStrc * pRoom = D2Common::DUNGEON::Dungeon::InitRoomEx(rx);
+        ROOM * pRoom = D2Common::DUNGEON::Dungeon::InitRoomEx(rx);
         if (pRoom && !(pRoom->eFlags & 1)) {
             for (D2PresetUnitStrc * p = rx->pPresetUnit; p; p = p->pPresetUnitNext) {
                 if (p->eType == UNIT_OBJECT && !(p->nFlags & 1)) {
@@ -205,7 +205,7 @@ TEST_CASE("pandemonium engine: the third of Uber Tristram's deaths drops one Tor
         REQUIRE(tFrames.Ok());
         D2Game::GAME::Level::InitLevel(pGame, tPlayer.pUnit, LEVEL_UberTristram, 0);
         REQUIRE(LevelOf(tPlayer.pUnit) == LEVEL_UberTristram);
-        D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
+        ROOM * pRoom = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
         D2DrlgRoomCoordsStrc tRoom;
         D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &tRoom);
         POINT tAt;
@@ -291,11 +291,11 @@ TEST_CASE("pandemonium engine: three sets of keys open the three levels, the see
 }
 
 // Whether a wall stands on the straight line between two points, looked at cell by cell.
-bool WallBetween(D2RoomStrc * pRoom, const POINT & tFrom, const POINT & tTo) {
+bool WallBetween(ROOM * pRoom, const POINT & tFrom, const POINT & tTo) {
     const int nDx = tTo.x - tFrom.x, nDy = tTo.y - tFrom.y, nSteps = std::max(std::abs(nDx), std::abs(nDy));
     for (int i = 1; i <= nSteps; i++) {
         const int x = tFrom.x + nDx * i / nSteps, y = tFrom.y + nDy * i / nSteps;
-        D2RoomStrc * pAt = D2Common::Collision::DungeonFindRoomGame(pRoom, x, y);
+        ROOM * pAt = D2Common::Collision::DungeonFindRoomGame(pRoom, x, y);
         if (!pAt || D2Common::Collision::CheckCollisionVector(pAt, x, y, 1, 1, 1)) {
             return true;
         }
@@ -341,7 +341,7 @@ TEST_CASE("pandemonium engine: 1.14d's own search puts two portals from one spot
         POINT aAt[2];
         for (POINT & t : aAt) {
             D2Common::Units::GetCoords(tPlayer.pUnit, &t);
-            D2RoomStrc * pRoom = nullptr;
+            ROOM * pRoom = nullptr;
             D2Game::Quests::QUESTS::FindSpawnableLocation(D2Common::Units::UnitGetRoom(tPlayer.pUnit), &t, 3, 0x400, &pRoom, 4, 100);
             REQUIRE(pRoom != nullptr);
             D2UnitStrc * pPortal = nullptr;
@@ -367,11 +367,11 @@ TEST_CASE("pandemonium engine: a set with no free place for its portal is refuse
     // A wall on every cell around him but his own; what was free is put back after.
     POINT tAt;
     D2Common::Units::GetCoords(tPlayer.pUnit, &tAt);
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
     std::vector<POINT> aWalled;
     for (int y = tAt.y - 30; y <= tAt.y + 30; y++) {
         for (int x = tAt.x - 30; x <= tAt.x + 30; x++) {
-            D2RoomStrc * pAt = D2Common::Collision::DungeonFindRoomGame(pRoom, x, y);
+            ROOM * pAt = D2Common::Collision::DungeonFindRoomGame(pRoom, x, y);
             if (pAt && (x != tAt.x || y != tAt.y) && !D2Common::Collision::CheckCollisionVector(pAt, x, y, 1, 1, 1)) {
                 D2Common::Collision::AddCollisionVector(pAt, x, y, 1, 1, 1);
                 aWalled.push_back({x, y});
@@ -475,7 +475,7 @@ TEST_CASE("pandemonium engine: Uber Duriel comes at the corner of the room whose
             REQUIRE(LevelOf(tPlayer.pUnit) == LEVEL_FogottenSands);
             const int nBefore = pGame->nUberQuestObjectCount;
             const std::vector<Preset> aPresets = MakeLevel(pGame, tPlayer.pUnit);
-            D2RoomStrc * pPicked = nullptr;
+            ROOM * pPicked = nullptr;
             int nCount = nBefore;
             for (const Preset & p : aPresets) {
                 if (p.nClass != 0x192 && ++nCount == (int)nPick + 3) {

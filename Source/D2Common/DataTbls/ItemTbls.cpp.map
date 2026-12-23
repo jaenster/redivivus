@@ -1453,7 +1453,7 @@
         "D2FileCloseFile"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "D2PoolManagerStrc",
         "uint32_t"
       ],

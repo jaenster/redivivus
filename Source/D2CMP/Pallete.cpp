@@ -24,7 +24,7 @@ namespace D2CMP::Pallete {
 // puts the cookie below the two scalars, and the assertion's constant condition survives.
 // 1.14d mac: 001320db
 void __fastcall PaletteLoadFromFile(char * szPaletteName, int32_t nPaletteSet) {
-    D2MPQFileStrc* pArchive;
+    FILEREC* pArchive;
     uint32_t nPaletteDataSize;
     {
       char szPath[256];

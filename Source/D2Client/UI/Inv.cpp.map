@@ -3656,7 +3656,7 @@
         "GetActNoFromLevelNumber"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eAct",
         "eD2LevelId"

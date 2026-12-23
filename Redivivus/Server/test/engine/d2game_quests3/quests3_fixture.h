@@ -50,7 +50,7 @@ private:
 
 // A monster of MonStats row nClass spawned (nDx, nDy) off the player the way quests spawn theirs.
 inline D2UnitStrc * MonsterBeside(TestPlayer & tPlayer, uint32_t nClass, int nDx, int nDy) {
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
     if (!pRoom) {
         return nullptr;
     }

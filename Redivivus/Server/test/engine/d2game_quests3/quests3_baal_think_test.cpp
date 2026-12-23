@@ -393,7 +393,7 @@ struct Setup {
 // searches the player's room), its seed set as Field::Spawn sets it.
 D2UnitStrc * SpawnAt(Field & f, int nClass, int nDx, int nDy, uint32_t nSeed) {
     const POINT t = Coords(f.Player());
-    D2RoomStrc * pRoom = D2Common::Collision::DungeonFindRoomGame(f.Room(), t.x + nDx, t.y + nDy);
+    ROOM * pRoom = D2Common::Collision::DungeonFindRoomGame(f.Room(), t.x + nDx, t.y + nDy);
     if (!pRoom) {
         return nullptr;
     }
@@ -489,13 +489,13 @@ struct SkillSwap {
 // Adds collision flag nFlag to the cells of a rectangle that lack it, and takes it off those cells
 // again when the scope ends (cells that had it keep it).
 struct FlagScope {
-    D2RoomStrc * pNear;
+    ROOM * pNear;
     int nFlag;
     std::vector<POINT> aAdded;
-    FlagScope(D2RoomStrc * pRoom, int nX0, int nY0, int nX1, int nY1, int nFlagIn) : pNear(pRoom), nFlag(nFlagIn) {
+    FlagScope(ROOM * pRoom, int nX0, int nY0, int nX1, int nY1, int nFlagIn) : pNear(pRoom), nFlag(nFlagIn) {
         for (int x = nX0; x <= nX1; x++) {
             for (int y = nY0; y <= nY1; y++) {
-                D2RoomStrc * pR = D2Common::Collision::DungeonFindRoomGame(pNear, x, y);
+                ROOM * pR = D2Common::Collision::DungeonFindRoomGame(pNear, x, y);
                 if (pR && !(D2Common::Collision::CheckCollisionBlockPlayerMissile(pR, x, y, (eCollisionFlags)nFlag) & nFlag)) {
                     D2Common::Collision::AddCollision(pR, x, y, (eCollisionFlags)nFlag);
                     POINT t;
@@ -508,7 +508,7 @@ struct FlagScope {
     }
     ~FlagScope() {
         for (size_t i = 0; i < aAdded.size(); i++) {
-            D2RoomStrc * pR = D2Common::Collision::DungeonFindRoomGame(pNear, aAdded[i].x, aAdded[i].y);
+            ROOM * pR = D2Common::Collision::DungeonFindRoomGame(pNear, aAdded[i].x, aAdded[i].y);
             if (pR) {
                 D2Common::Collision::RemoveCollision(pR, aAdded[i].x, aAdded[i].y, nFlag);
             }

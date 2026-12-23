@@ -217,7 +217,7 @@ TEST_CASE("ai4 tail: a trap's retaliation hits for a share of the victim's life 
     const POINT tPl = Coords(f.Player());
     D2UnitStrc * pTrap = nullptr;
     for (int dx = 2; dx <= 4 && !pTrap; dx++) {
-        D2RoomStrc * pRoom = D2Common::Collision::DungeonFindRoomGame(f.Room(), tPl.x + dx, tPl.y);
+        ROOM * pRoom = D2Common::Collision::DungeonFindRoomGame(f.Room(), tPl.x + dx, tPl.y);
         if (pRoom) {
             pTrap = D2Game::UNIT::SUnit::CreateUnit(UNIT_OBJECT, 61, tPl.x + dx, tPl.y, pGame, pRoom, 1, 0, 0);
         }

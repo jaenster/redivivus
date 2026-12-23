@@ -139,7 +139,7 @@ inline void Set(D2BitBufferStrc * pRecord, eD2Quests nQuest, eD2QuestState eStat
 class ScopedNpc {
 public:
     ScopedNpc(D2GamePlayersTest::TestPlayer & tPlayer, uint32_t nClass) : mpGame(tPlayer.pGame) {
-        D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
+        ROOM * pRoom = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
         if (pRoom) {
             const std::vector<uint32_t> aBefore = Monsters();
             mpUnit = Q::SpawnMonsterNearCoords(mpGame, D2Common::Units::GetXPosFromDynamicPathUnit(tPlayer.pUnit) + 3,
@@ -159,7 +159,7 @@ public:
             }
         }
         if (mpUnit) {
-            D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(mpUnit);
+            ROOM * pRoom = D2Common::Units::UnitGetRoom(mpUnit);
             if (pRoom) {
                 D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, UNIT_MONSTER, UnitGetId(mpUnit));
             }

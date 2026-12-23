@@ -65,16 +65,16 @@
 namespace D2Game::Quests::QUESTS {
 
 D2QuestDataStrc * __fastcall GetQuestDataByQuestNoInternal(::SGAMEDATA * pGame, eD2QuestsInternal eQuestNoInternal);
-void __fastcall FindSpawnableLocation(struct D2RoomStrc * pRoom, POINT * pPoint, uint32_t nScanRadius, int32_t neCollisionFlags, struct D2RoomStrc * * pRoomsNear, int32_t nMaxTries, int32_t nSearchIterations);
+void __fastcall FindSpawnableLocation(struct ROOM * pRoom, POINT * pPoint, uint32_t nScanRadius, int32_t neCollisionFlags, struct ROOM * * pRoomsNear, int32_t nMaxTries, int32_t nSearchIterations);
 
 // 1.14d mac: 0023756f
 static void sCreateSealGlow(D2ObjectOperateFnArg * pOperateArg, POINT * pPoint, int32_t nSealIndex) {
-    D2RoomStrc* pVictimRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pOperateArg->sArg.pVictim), pPoint->x, pPoint->y);
+    ROOM* pVictimRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pOperateArg->sArg.pVictim), pPoint->x, pPoint->y);
     if (!pVictimRoom) {
       return;
     }
 
-    D2RoomStrc* pSpawnRoom = 0;
+    ROOM* pSpawnRoom = 0;
     FindSpawnableLocation(pVictimRoom, pPoint, 3, 0x3f11, &pSpawnRoom, nSealIndex == 1 ? 0xd : (nSealIndex != 3 ? 0xf : 0xe), 100);
     if (!pSpawnRoom) {
       return;

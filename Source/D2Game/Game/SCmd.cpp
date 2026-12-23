@@ -31,7 +31,7 @@
 #include "Source/D2Common/D2MissilesTxt.h"
 #include "Source/D2Common/D2MonStatsTxt.h"
 #include "Source/D2Common/D2RoomExStrc.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2SkillStrc.h"
 #include "Source/D2Common/D2SkillsTxt.h"
 #include "Source/D2Common/D2StatInfoStrc.h"
@@ -1693,12 +1693,12 @@ void __fastcall SendUnitCastSkillTarget0x4DUnitCastSkillXY(D2ClientStrc * pClien
       return;
     }
 
-    D2RoomStrc* pClientRoom = D2Common::Units::UnitGetRoom(Clients::ClientGetControlUnit(pClient, 0));
+    ROOM* pClientRoom = D2Common::Units::UnitGetRoom(Clients::ClientGetControlUnit(pClient, 0));
     if (pClientRoom) {
-      D2RoomStrc** pRoomList;
+      ROOM** pRoomList;
       int nRoomCount;
       D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pClientRoom, &pRoomList, &nRoomCount);
-      D2RoomStrc* pTargetRoom = D2Common::Units::UnitGetRoom(pTarget);
+      ROOM* pTargetRoom = D2Common::Units::UnitGetRoom(pTarget);
       for (int i = 0; i < nRoomCount; ++i) {
         if (pTargetRoom == pRoomList[i]) {
           D2SCmdSkillIDStrc packet0x4C;

@@ -463,7 +463,7 @@ BOOL __fastcall CltStFuncCheckCasterRoomNotInTownNec(D2UnitStrc * pUnit, eD2Skil
       return 0;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }
@@ -507,7 +507,7 @@ BOOL __fastcall CltStFuncCheckTargetIsUnclaimedGroundItem(D2UnitStrc * pUnit, eD
       return 0;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pTargetItem);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pTargetItem);
     if (!pRoom) {
       return 0;
     }

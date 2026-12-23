@@ -28,7 +28,7 @@
         "FreeUnitFindData"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
         "D2SkillsTxt",
         "D2UnitFindArgStrc",
@@ -128,7 +128,7 @@
         "sCreateMultiMissileDirected"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillsTxt",
         "D2UnitStrc",
         "eD2Skills",
@@ -286,7 +286,7 @@
         "CreateMissile"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
         "D2SkillArgStrc",
         "D2UnitStrc",

@@ -817,7 +817,7 @@ void __stdcall UpdateRoomLightPulse() {
     }
 
     gRoomLightPulse.nCurrentTick++;
-    D2RoomStrc* pRoom = UNIT::CUnit::GetCurrentRoom();
+    ROOM* pRoom = UNIT::CUnit::GetCurrentRoom();
     eD2LevelId eLevelId = LEVEL_None;
     if (pRoom) {
       eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);

@@ -24,7 +24,7 @@
       ],
       "usedTypes": [
         "D2PathTypeArg",
-        "D2RoomStrc",
+        "ROOM",
         "eCollisionFlags",
         "int32_t",
         "uint32_t"
@@ -163,7 +163,7 @@
       ],
       "usedTypes": [
         "D2PathTypeArg",
-        "D2RoomStrc",
+        "ROOM",
         "eCollisionFlags",
         "int32_t",
         "uint32_t"
@@ -208,7 +208,7 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2RoomStrc",
+        "ROOM",
         "eCollisionFlags",
         "eD2CollisionShapeType",
         "int32_t",
@@ -251,7 +251,7 @@
       "usedTypes": [
         "D2DynamicPathStrc",
         "D2PathPointStrc",
-        "D2RoomStrc",
+        "ROOM",
         "eCollisionFlags",
         "int32_t",
         "uint16_t",
@@ -709,7 +709,7 @@
         "D2DynamicPathStrc",
         "D2PathPointStrc",
         "D2PathTypeArg",
-        "D2RoomStrc",
+        "ROOM",
         "int32_t"
       ],
       "dh": "9d639f2b",

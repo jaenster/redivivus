@@ -16,8 +16,8 @@
 #pragma GCC visibility pop
 #include "Source/StormMac/Win32Mac/Source/Win32/Win32Mac.h"
 
-struct D2MPQFileStrc;
-struct D2ArchiveStrc;
+struct FILEREC;
+struct ARCHIVEREC;
 struct D2StormAudioStreamRec;
 struct D2StormAsyncOpStrc;
 struct D2SsigContextStrc;
@@ -72,13 +72,13 @@ struct D2MPQBlockEntryStrc {
     uint32_t dwCRC32;             // 0x18
 };
 
-struct D2ArchiveStrc {
-    TSLink<D2ArchiveStrc> m_link;            // 0x000  pPrev, pNext
+struct ARCHIVEREC {
+    TSLink<ARCHIVEREC> m_link;            // 0x000  pPrev, pNext
     char szArchivePath[260];                 // 0x008
     HANDLE hFile;                            // 0x10C
     int nArchiveType;                        // 0x110  0 disk, 1 and 3 read by the I/O thread (3: on a CD)
     int nPriority;                           // 0x114  the list is in descending priority
-    D2MPQFileStrc* pLastReadFile;            // 0x118  file whose aligned run is cached in pSectorBuffer
+    FILEREC* pLastReadFile;            // 0x118  file whose aligned run is cached in pSectorBuffer
     uint32_t nLastReadOffset;                // 0x11C
     uint32_t nSectorSize;                    // 0x120
     void* pSectorBuffer;                     // 0x124
@@ -90,18 +90,18 @@ struct D2ArchiveStrc {
     D2MPQHashEntryStrc* pHashTable;          // 0x13C
     uint32_t nFilePos;                       // 0x140  where the last checked read ended
     int nRefCount;                           // 0x144
-    D2MPQFileStrc* pArchiveFile;             // 0x148  the archive opened as a file (closed with it)
+    FILEREC* pArchiveFile;             // 0x148  the archive opened as a file (closed with it)
 
-    D2ArchiveStrc() {}
-    ~D2ArchiveStrc();
+    ARCHIVEREC() {}
+    ~ARCHIVEREC();
 };
 
-struct D2MPQFileStrc {
-    TSLink<D2MPQFileStrc> m_link;        // 0x00  pPrev, pNext
+struct FILEREC {
+    TSLink<FILEREC> m_link;        // 0x00  pPrev, pNext
     char szFileName[260];                    // 0x008
     char* szFilePath;                        // 0x10C
     HANDLE hFile;                            // 0x110
-    D2ArchiveStrc* pArchive;                 // 0x114
+    ARCHIVEREC* pArchive;                 // 0x114
     D2MPQBlockEntryStrc* pBlockEntry;        // 0x118
     uint32_t nDecryptKey;                    // 0x11C
     uint32_t nFilePos;                       // 0x120
@@ -119,13 +119,13 @@ struct D2MPQFileStrc {
     uint32_t nChecksumState;                 // 0x150
     uint32_t nExpectedFileSize;              // 0x154
 
-    D2MPQFileStrc() : szFilePath(NULL), hFile(NULL), pArchive(NULL), pSectorTable(NULL), pReadBuffer(NULL) {}
-    ~D2MPQFileStrc();
+    FILEREC() : szFilePath(NULL), hFile(NULL), pArchive(NULL), pSectorTable(NULL), pReadBuffer(NULL) {}
+    ~FILEREC();
 };
 
 struct D2StormAudioStreamRec {
     TSLink<D2StormAudioStreamRec> m_link;        // 0x00  pPrev, pNext
-    D2MPQFileStrc* pMpqFile;                 // 0x08
+    FILEREC* pMpqFile;                 // 0x08
     uint32_t nWritePos;                      // 0x0C
     uint32_t dwAvgBytesPerSec;               // 0x10
     uint32_t nNoCleanupFlag;                 // 0x14
@@ -152,7 +152,7 @@ struct D2StormAudioStreamRec {
 struct D2StormAsyncOpStrc {
     TSLink<D2StormAsyncOpStrc> m_link;        // 0x00  pPrev, pNext
     HANDLE hCompletionEvent;                 // 0x08
-    D2MPQFileStrc* pFile;                    // 0x0C
+    FILEREC* pFile;                    // 0x0C
     int nFilePos;                            // 0x10
     uint32_t nSeekFilePos;                   // 0x14
     int dwDueTick;                           // 0x18
@@ -176,8 +176,8 @@ struct SFileEventNode : TSLinkedNode<SFileEventNode> {  // m_link at 0x00
 };
 
 typedef char D2MPQ_size_block[(sizeof(D2MPQBlockEntryStrc) == 0x1c) ? 1 : -1];
-typedef char D2MPQ_size_archive[(sizeof(D2ArchiveStrc) == 0x14c) ? 1 : -1];
-typedef char D2MPQ_size_file[(sizeof(D2MPQFileStrc) == 0x158) ? 1 : -1];
+typedef char D2MPQ_size_archive[(sizeof(ARCHIVEREC) == 0x14c) ? 1 : -1];
+typedef char D2MPQ_size_file[(sizeof(FILEREC) == 0x158) ? 1 : -1];
 typedef char D2MPQ_size_stream[(sizeof(D2StormAudioStreamRec) == 0x50) ? 1 : -1];
 typedef char D2MPQ_size_async[(sizeof(D2StormAsyncOpStrc) == 0x44) ? 1 : -1];
 

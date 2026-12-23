@@ -337,7 +337,7 @@ void __fastcall AllocTxtItems(D2PoolManagerStrc * pMemory) {
     DataTbls::UnloadBin(pTxtWeaponsTmp);
     DataTbls::UnloadBin(pTxtArmorTmp);
     DataTbls::UnloadBin(pTxtMiscTmp);
-    DataTbls::SaveTableToBinFile(pMemory, "itemscode", (D2ArchiveStrc**)&MonsterTbls::sgtDataTable.pItemsCode, &MonsterTbls::sgtDataTable.nItemsCodeSize, &MonsterTbls::sgtDataTable.nItemsCodeCapacity);
+    DataTbls::SaveTableToBinFile(pMemory, "itemscode", (ARCHIVEREC**)&MonsterTbls::sgtDataTable.pItemsCode, &MonsterTbls::sgtDataTable.nItemsCodeSize, &MonsterTbls::sgtDataTable.nItemsCodeCapacity);
     if (!MonsterTbls::sgtDataTable.bUseTxt) {
       i = 0;
       if (gsItemsTable.nSize > 0) {
@@ -1812,7 +1812,7 @@ void __stdcall FreeItemTypes() {
 
 // 1.14d mac: 00144c29
 static BOOL __stdcall sCheckIfDataFileExists(char * szFileName, D2PoolManagerStrc * pPoolManagerStrc, char * szFileExt) {
-    D2MPQFileStrc* pFile;
+    FILEREC* pFile;
     char szFilePath[260];
     wsprintfA(szFilePath, "%s\\%s%s", "DATA\\GLOBAL\\EXCEL", szFileName, szFileExt);
     BOOL fFileExistsCheck = D2Hell::CheckIfFileExists(pPoolManagerStrc, szFilePath, &pFile, 1);

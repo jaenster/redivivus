@@ -512,7 +512,7 @@ TEST_CASE("unitgame: a solo kill gives the victim's experience at an equal level
     TestPlayer tP(2, "SoloNecro");
     REQUIRE(tP.Ok());
     UnitScope tScope;
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(tP.pUnit);
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(tP.pUnit);
     const int nX = D2Common::Units::GetXPosFromDynamicPathUnit(tP.pUnit);
     const int nY = D2Common::Units::GetYPosFromDynamicPathUnit(tP.pUnit);
     D2UnitStrc * pMon = D2Game::Monsters::Spawn::SpawnMonster(tP.pGame, pRoom, kSkeleton, nX + 3, nY, 1);
@@ -551,7 +551,7 @@ TEST_CASE("unitgame: a party kill shares 1 + 89/256 per extra member by level") 
     CHECK(Party::GetLivingPartyMemberCountInSameLevel(pGame, tA.pUnit) == 2);
     {
         UnitScope tScope;
-        D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(tA.pUnit);
+        ROOM * pRoom = D2Common::Units::UnitGetRoom(tA.pUnit);
         const int nX = D2Common::Units::GetXPosFromDynamicPathUnit(tA.pUnit);
         const int nY = D2Common::Units::GetYPosFromDynamicPathUnit(tA.pUnit);
         D2UnitStrc * pMon = D2Game::Monsters::Spawn::SpawnMonster(pGame, pRoom, kSkeleton, nX + 2, nY, 1);
@@ -575,7 +575,7 @@ TEST_CASE("unitgame: a player's kill awards experience and starts the monster's 
     TestPlayer tP(5, "KillDruid");
     REQUIRE(tP.Ok());
     UnitScope tScope;
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(tP.pUnit);
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(tP.pUnit);
     const int nX = D2Common::Units::GetXPosFromDynamicPathUnit(tP.pUnit);
     const int nY = D2Common::Units::GetYPosFromDynamicPathUnit(tP.pUnit);
     D2UnitStrc * pMon = D2Game::Monsters::Spawn::SpawnMonster(tP.pGame, pRoom, kSkeleton, nX + 2, nY + 1, 1);

@@ -17,7 +17,7 @@
 #include "Source/D2Common/Path/DynamicPath.h"
 
 // Forward declarations
-struct D2RoomStrc;
+struct ROOM;
 struct D2UnitStrc;
 typedef uint32_t eD2CollisionShapeType;
 
@@ -39,8 +39,8 @@ struct D2DynamicPathStrc {
     /* 0x010 */ D2PathPointStrc tTargetCoord; // Target subtile X/Y; read and copied as one dword (0x0064939b, 0x00649a5d, 0x0067a2bc)
     /* 0x014 */ D2PathPointStrc tPrevTargetCoord; // Previous target X/Y; copied as one dword (0x00465153)
     /* 0x018 */ D2PathPointStrc tSavedTargetCoord; // Saved/final target X/Y; copied as one dword (0x00465159)
-    /* 0x01C */ struct D2RoomStrc * pRoom; // Current room the unit occupies
-    /* 0x020 */ struct D2RoomStrc * pRoomNext; // Previous/next room during transitions
+    /* 0x01C */ struct ROOM * pRoom; // Current room the unit occupies
+    /* 0x020 */ struct ROOM * pRoomNext; // Previous/next room during transitions
     /* 0x024 */ int nPathPointIndex; // Current index in PathPoints array
     /* 0x028 */ int dwPathPoints; // Number of path points (max 77)
     /* 0x02C */ struct D2DynamicPathStrc * pServerPath; // Server-authoritative path copy synced by SyncPathFromServer

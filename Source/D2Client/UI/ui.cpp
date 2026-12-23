@@ -64,7 +64,7 @@
 #include "Source/D2Common/D2MissilesTxt.h"
 #include "Source/D2Common/D2MonStatsTxt.h"
 #include "Source/D2Common/D2RoomExStrc.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2SkillsTxt.h"
 #include "Source/D2Common/D2StatInfoStrc.h"
 #include "Source/D2Common/D2StatListExStrc.h"
@@ -118,8 +118,8 @@
 #include "Source/Fog/SMem.h"
 #include "Source/Fog/Src/ErrorManager.h"
 #include "Source/Storm/Storm.h"
-#include "Source/Storm/D2ArchiveStrc.h"
-#include "Source/Storm/D2MPQFileStrc.h"
+#include "Source/Storm/ARCHIVEREC.h"
+#include "Source/Storm/FILEREC.h"
 #include "Source/Storm/Source/SFile.h"
 #include "Source/Storm/Source/SMem.h"
 #include "Source/Storm/Source/SReg.h"
@@ -3732,7 +3732,7 @@ void __stdcall DrawPlayerStateOverlays() {
     }
 
     pPlayerUnit_lcl = UNIT::Player::UnitGetControlUnit();
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pPlayerUnit_lcl);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pPlayerUnit_lcl);
     if (!(pRoom && gnLastPacketTickTimestamp)) {
       return;
     }
@@ -4953,7 +4953,7 @@ void __fastcall DrawUnitUnderMouse(D2UnitStrc * pUnit) {
         }
         if (nSubClass & 0x40) {
           uint16_t* pwszObjectName = UNIT::CUnit::GetName(pUnit);
-          D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+          ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
           if (!pRoom) {
             return;
           }
@@ -4971,7 +4971,7 @@ void __fastcall DrawUnitUnderMouse(D2UnitStrc * pUnit) {
         return;
       }
       case UNIT_WARP: {
-        D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+        ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
         int nWarpClassId = UnitGetClass(pUnit);
         eD2LevelId eDestLevel = D2Common::DUNGEON::Dungeon::GetWarpDestinationLevel(pRoom, nWarpClassId);
         D2LevelsTxt* pLevelsTxt = D2Common::DATATBLS::LvlTbls::LevelsGetLine(eDestLevel);
@@ -5060,7 +5060,7 @@ void __stdcall DrawOverlayEnteringAreaX() {
     char szDC6Path[260];
     char szActDir[32];
     char szLangAbbrev[4];
-    D2RoomStrc* pRoom = UNIT::CUnit::GetCurrentRoom();
+    ROOM* pRoom = UNIT::CUnit::GetCurrentRoom();
     if (!pRoom) {
       if (DC6_EnteredAreaName) {
         Core::Archive::DC6FreeAndDelete(DC6_EnteredAreaName);

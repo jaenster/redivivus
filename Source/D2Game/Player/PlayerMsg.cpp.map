@@ -666,7 +666,7 @@
         "GetActNoFromLevelNumber"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eAct",
         "eD2LevelId",
@@ -701,7 +701,7 @@
         "GetActNoFromLevelNumber"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eAct",
         "eD2LevelId",
@@ -910,7 +910,7 @@
         "sCheckIfCoordsAreInRange"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eAct",
@@ -1517,7 +1517,7 @@
         "CheckWaypoint"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitDataPlayerStrc",
         "D2UnitStrc",
         "D2WaypointStrc",
@@ -3165,7 +3165,7 @@
       ],
       "usedTypes": [
         "D2CCmdInsertItemInvGridStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
@@ -4089,7 +4089,7 @@
         "SpawnPortal"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eAct",
@@ -4873,7 +4873,7 @@
       ],
       "usedTypes": [
         "D2CCmdReadQuestScrollStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "eAct",
@@ -5022,7 +5022,7 @@
       "usedTypes": [
         "D2ClientStrc",
         "D2CCmdRestartStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -6035,7 +6035,7 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "SGAMEDATA",
         "int32_t",

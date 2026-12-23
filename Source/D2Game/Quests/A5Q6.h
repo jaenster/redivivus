@@ -20,7 +20,7 @@ struct D2ObjectInitFnArg;
 struct D2ObjectOperateFnArg;
 struct D2QuestArgStrc;
 struct D2QuestDataStrc;
-struct D2RoomStrc;
+struct ROOM;
 struct D2UnitStrc;
 struct SGAMEDATA;
 typedef int32_t eD2MonsterClassId;
@@ -92,7 +92,7 @@ BOOL __fastcall OperateFuncTyraelPortalToEnd(struct D2ObjectOperateFnArg * pOper
 // A5Q6 Eve of Destruction object-init fn 79. One-time (guarded by init flag): rolls up to 10 times for a random MonStats id with zoo!=0 and stores it in the quest-specific struct as the quest's random monster seed; on failure falls back to id 0. After latching the init flag, broadcasts the quest-special packet to all players via SendQuestSpecialPacketCallback.
 void __fastcall InitFuncZoo(struct D2ObjectInitFnArg * pInitArg);
 // A5Q6 Eve of Destruction. Spawns Tyrael (monster class 0x209... note: 0x209 here is the spawned NPC) as a Neutral monster ~5 tiles from the given unit in the Worldstone Chamber. Tyrael appears after Baal's death to open the portal home.
-void __fastcall SpawnTyrael(::SGAMEDATA * pGame, struct D2RoomStrc * pRoom, struct D2UnitStrc * pUnit);
+void __fastcall SpawnTyrael(::SGAMEDATA * pGame, struct ROOM * pRoom, struct D2UnitStrc * pUnit);
 #endif // D2_MODULE_D2Game
 // 2 internal functions (defined in .cpp)
 

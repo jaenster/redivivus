@@ -2814,7 +2814,7 @@
       "usedTypes": [
         "D2ClientStrc",
         "D2GSPacketSrv0x7F_0x",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eD2LevelId",
         "int32_t",
@@ -3706,8 +3706,8 @@
       "usedTypes": [
         "D2ClientStrc",
         "D2SCmdSkillUnion",
-        "D2RoomStrc",
-        "D2RoomStrc *",
+        "ROOM",
+        "ROOM *",
         "D2UnitStrc",
         "SGAMEDATA",
         "int32_t",

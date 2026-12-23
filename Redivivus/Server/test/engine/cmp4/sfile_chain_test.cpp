@@ -10,8 +10,8 @@
 #include "Source/Storm/Source/SFile.h"
 #include "Source/Storm/Source/SFile.data.h"
 #include "Source/Storm/Source/SMem.h"
-#include "Source/Storm/D2ArchiveStrc.h"
-#include "Source/Storm/D2MPQFileStrc.h"
+#include "Source/Storm/ARCHIVEREC.h"
+#include "Source/Storm/FILEREC.h"
 #include "Source/Storm/WindowHandle.h"
 #include "Redivivus/Server/test/engine/cmp4/cmp4_mpq.h"
 #include "Redivivus/Server/test/engine/engine_test.h"
@@ -34,7 +34,7 @@ uint32_t LastError() {
 
 struct Archive {
     std::string sPath;
-    D2ArchiveStrc * p = nullptr;
+    ARCHIVEREC * p = nullptr;
     Archive(const char * szPath, const std::vector<uint8_t> & vImage, uint32_t nPriority, uint32_t nFlags = 0) : sPath(szPath) {
         if (WriteFile(sPath, vImage)) {
             F::SFileOpenArchive((char *)sPath.c_str(), nPriority, nFlags, &p);
@@ -52,18 +52,18 @@ struct Archive {
     }
 };
 
-D2MPQFileStrc * Open(D2ArchiveStrc * pArchive, const char * szName, uint32_t nFlags = 0) {
+FILEREC * Open(ARCHIVEREC * pArchive, const char * szName, uint32_t nFlags = 0) {
     void * h = nullptr;
     if (!F::SFileOpenFileEx(pArchive, (char *)szName, nFlags, &h)) {
         return nullptr;
     }
-    return (D2MPQFileStrc *)h;
+    return (FILEREC *)h;
 }
 
 // The whole file through SFileReadFile, empty when the open fails.
-std::vector<uint8_t> ReadAll(D2ArchiveStrc * pArchive, const char * szName) {
+std::vector<uint8_t> ReadAll(ARCHIVEREC * pArchive, const char * szName) {
     std::vector<uint8_t> v;
-    D2MPQFileStrc * h = Open(pArchive, szName);
+    FILEREC * h = Open(pArchive, szName);
     if (!h) {
         return v;
     }
@@ -214,7 +214,7 @@ TEST_CASE("storm: SFile inflates zlib sectors, plain, encrypted and fix-key") {
         CHECK(ReadAll(a.p, "z\\mixed.bin") == vMixed);
 
         // The stored size is the sector table plus the packed sectors.
-        D2MPQFileStrc * h = Open(a.p, "z\\runs.bin");
+        FILEREC * h = Open(a.p, "z\\runs.bin");
         REQUIRE(h != nullptr);
         const uint32_t nPacked = (uint32_t)StoreFile(v[0], nSector, 0).size();
         CHECK((uint32_t)F::SFileGetFileCompressedSize(h, nullptr) == nPacked);
@@ -252,7 +252,7 @@ TEST_CASE("storm: SFile returns the whole sectors that precede an archive's cut-
     v.push_back(e);
     Archive a("cmp4_cut.mpq", BuildMpq(v), 0x7500);
     REQUIRE(a.p != nullptr);
-    D2MPQFileStrc * h = Open(a.p, "cut\\file.bin");
+    FILEREC * h = Open(a.p, "cut\\file.bin");
     REQUIRE(h != nullptr);
     std::vector<uint8_t> vBuf(vData.size(), 0xEE);
     uint32_t nRead = 0;
@@ -315,9 +315,9 @@ TEST_CASE("storm: SFileRegisterLoadNotifyProc reports every file that opens") {
     gnNotify = 0;
     int nParam = 0;
     F::SFileRegisterLoadNotifyProc(OnLoad, &nParam);
-    D2MPQFileStrc * h = Open(a.p, "note\\a.txt");
+    FILEREC * h = Open(a.p, "note\\a.txt");
     // A failed open is not reported.
-    D2MPQFileStrc * hMissing = Open(a.p, "note\\b.txt");
+    FILEREC * hMissing = Open(a.p, "note\\b.txt");
     F::SFileRegisterLoadNotifyProc(nullptr, nullptr);
     REQUIRE(h != nullptr);
     CHECK(hMissing == nullptr);
@@ -325,7 +325,7 @@ TEST_CASE("storm: SFileRegisterLoadNotifyProc reports every file that opens") {
     CHECK(gpNotifyParam == &nParam);
     CHECK(gsNotifyName == "note\\a.txt");
     F::SFileCloseFile(h);
-    D2MPQFileStrc * hAfter = Open(a.p, "note\\a.txt");
+    FILEREC * hAfter = Open(a.p, "note\\a.txt");
     REQUIRE(hAfter != nullptr);
     CHECK(gnNotify == 1);
     F::SFileCloseFile(hAfter);
@@ -355,7 +355,7 @@ TEST_CASE("storm: SFileOpenArchive flags and an archive closed under an open fil
     {
         Archive a("cmp4_keep.mpq", vImage, 0x7900);
         REQUIRE(a.p != nullptr);
-        D2MPQFileStrc * h = Open(a.p, "keep\\data.bin");
+        FILEREC * h = Open(a.p, "keep\\data.bin");
         REQUIRE(h != nullptr);
         // The open file holds the archive: closing the archive takes it out of the search, but the
         // file still reads.

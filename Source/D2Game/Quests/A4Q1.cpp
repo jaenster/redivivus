@@ -311,7 +311,7 @@ void __fastcall PartyMemberSetCompleted(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
@@ -355,7 +355,7 @@ void __fastcall PlayerLeavesGameCallback(D2QuestDataStrc * pQuestData, D2QuestAr
 // QuestUpdateSpawnIzual — deferred quest timer (added in Callback_08). If stateflag just reached 4 (and prev wasn't 4/0xd), broadcast stateflag 3. Then, if a spawn was queued, spawn Izual's monster (classId 0x196) at the recorded subtile coords in Act4 (pAct[3]); tries skill-variant ids 1/3/5. Materializes the actual Izual demon unit for the kill.
 // 1.14d mac: 00239d52
 uint8_t __fastcall QuestUpdateSpawnIzual(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData) {
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     D2UnitStrc* pIzualUnit;
     D2QuestDataA4Q1Strc* pQuestSpecificData = pQuestData->pQuestSpecificData.pA4Q1;
     if (pQuestData->nStateFlag == 4 && pQuestData->nStateFlagPrev != 4 && pQuestData->nStateFlagPrev != 0xd) {
@@ -387,10 +387,10 @@ BOOL __fastcall PlayerCheckNearIzual(::SGAMEDATA * pGame, D2UnitStrc * pUnit, vo
     bool bQuestState;
     uint32_t nRoomIdx;
     D2UnitDataPlayerStrc* pIzualRoom;
-    D2RoomStrc** pAdjacentRooms;
+    ROOM** pAdjacentRooms;
     uint32_t nAdjacentRoomCount;
     int bIsNearIzual;
-    D2RoomStrc* pPlayerRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pPlayerRoom = D2Common::Units::UnitGetRoom(pUnit);
     D2QuestDataStrc* pPlayerData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheFallenAngel);
     if (!pPlayerData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c4);
@@ -398,7 +398,7 @@ BOOL __fastcall PlayerCheckNearIzual(::SGAMEDATA * pGame, D2UnitStrc * pUnit, vo
     }
 
     D2UnitStrc* t2_c0 = pPlayerData->pQuestSpecificData.pA4Q1->pIzualUnit;
-    D2RoomStrc* pQuestData = D2Common::Units::UnitGetRoom(t2_c0);
+    ROOM* pQuestData = D2Common::Units::UnitGetRoom(t2_c0);
     if (pPlayerRoom) {
       D2BitBufferStrc* pBitBuffer;
       bIsNearIzual = 0;

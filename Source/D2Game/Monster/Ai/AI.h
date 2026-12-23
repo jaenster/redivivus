@@ -21,7 +21,7 @@ struct D2AiGeneralStrc;
 struct D2AiParamStrc;
 struct D2MonStatsTxt;
 struct D2PathPosStrc;
-struct D2RoomStrc;
+struct ROOM;
 struct D2SkillStrc;
 struct D2UnitNodeStrc;
 struct D2UnitStrc;
@@ -495,7 +495,7 @@ BOOL __fastcall IsMonsterAttacking(struct D2UnitStrc * pUnit);
 BOOL __fastcall HasSkillInSlots(struct D2UnitStrc * pUnit, int32_t nSkillId);
 void __fastcall SetOwnerGUIDAndType(struct D2UnitStrc * pUnit, struct D2UnitStrc * pOwner);
 // Searches the room nearest to (nTargetX, nTargetY) for the first monster whose MonStats BaseId equals nBaseIdFilter and whose dynamic path position matches exactly. Returns the matching D2UnitStrc* or halts with an internal error if pRoom is null or no suitable room is found.
-struct D2UnitStrc * __fastcall FindUnitAtPositionByBaseId(uint32_t nUnused, struct D2RoomStrc * pRoom, int32_t nTargetX, int32_t nTargetY, int32_t nBaseIdFilter);
+struct D2UnitStrc * __fastcall FindUnitAtPositionByBaseId(uint32_t nUnused, struct ROOM * pRoom, int32_t nTargetX, int32_t nTargetY, int32_t nBaseIdFilter);
 // Returns TRUE if eState can be applied to pUnit as a debuff. Guards: pUnit is a living monster, eState &lt; 0x14, unit is not already STATE_uninterruptable, CanSwitchAI is true, unit is attackable or alive, monster type != 10 (cold-immune-like flag), and AI_CanApplyColdState approves (unless eState is STATE_weaken). Used to gate AI debuff skill usage.
 BOOL __fastcall CanSwitchAi2(struct D2UnitStrc * pUnit, int32_t nAiSpecialState);
 // ADVANCED TARGET SELECTION:
@@ -1012,7 +1012,7 @@ void __fastcall ThinkTrapPoison(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, 
 void __fastcall ThinkTrapNova(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2AiParamStrc * pAiParam);
 void __fastcall ThinkTrapMelee(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2AiParamStrc * pAiParam);
 // Server-side: tests whether a monster of nMonsterClassId may be placed at (nX,nY) in pRoom, with size-specific offset/collision rules for a few large/special monsters. Resolves the class to its BaseId, then for known oversized types (e.g. 0xCE, 0xE4, 0x12A, 0x14E, 0x210) it nudges the test coords and finds a better nearby room (DungeonFindRoomGame). Returns 1 (allowed) for ordinary monsters or when bAllowSpecialCase bypasses the 0x12A case; returns 0 if no room found or CheckCollisionBlockAllWidth reports any blocking collision. Pure placement validation, no spawn side effects.
-BOOL __fastcall CanSpawnMonsterAt(int32_t nMonsterClassId, struct D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t bAllowSpecialCase);
+BOOL __fastcall CanSpawnMonsterAt(int32_t nMonsterClassId, struct ROOM * pRoom, int32_t nX, int32_t nY, int32_t bAllowSpecialCase);
 // Validation predicate used by monster AI before casting a positional/teleport skill. Given a skill id, target unit and target X/Y (nCastX/nCastY), returns nonzero if the skill may be cast at the chosen position. Rejects invalid/passive skills (and id 0xa7); special-cases by srvdofunc/skill id: leap-type (srvdofunc 0x4d/0x4e) mirrors the target position past the caster and requires free coords + non-town room + no blocking collision + line of sight; id 199 spawns a predefined unit at the target; teleport-type ids (0xb8/0xcb and srvdofunc 0x43) find a better nearby room and require non-town + clear collision + LOS to nCastX/nCastY. Read-only except for the id-199 spawn path.
 uint32_t __fastcall CheckSkillAtPosition(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nSkillId, struct D2UnitStrc * pTargetUnit, int32_t nCastX, int32_t nCastY);
 // Sets a monster's current active skill to its MonStats2 ResurrectSkill if one is defined, then returns the monster's attack-speed modifier byte from MonStats2. Returns 1 if bUseResurrectConfig==0 (skip) or if no valid MonStats2 entry exists. Used before special attack sequences to switch to the correct skill slot.

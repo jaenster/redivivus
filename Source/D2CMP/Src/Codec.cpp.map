@@ -454,7 +454,7 @@
       "usedTypes": [
         "D2CelFileCacheEntryStrc",
         "D2DccFileHeaderStrc",
-        "D2MPQFileStrc",
+        "FILEREC",
         "uint32_t"
       ],
       "dh": "c69ea417",

@@ -18,20 +18,20 @@
 // Forward declarations
 struct D2DrlgRoomCoordsStrc;
 struct D2ObjectRngStrc;
-struct D2RoomStrc;
+struct ROOM;
 struct D2ServerMessageHandleStrc;
 struct D2UnitStrc;
 struct SGAMEDATA;
 #ifndef RECON_FPTD_D2ObjectPopulateFn
 #define RECON_FPTD_D2ObjectPopulateFn
-typedef int32_t (__fastcall *D2ObjectPopulateFn)(::SGAMEDATA * pGame, struct D2RoomStrc * pRoom, struct D2DrlgRoomCoordsStrc * pRoomCoords);
+typedef int32_t (__fastcall *D2ObjectPopulateFn)(::SGAMEDATA * pGame, struct ROOM * pRoom, struct D2DrlgRoomCoordsStrc * pRoomCoords);
 #endif
 
 // Data types
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 #pragma pack(push, 1)
 struct D2ObjectControlSub0x1110Strc {
-    /* 0x00 */ struct D2RoomStrc * pRoom;
+    /* 0x00 */ struct ROOM * pRoom;
     /* 0x04 */ D2CoordStrc sCoords;
     /* 0x0C */ struct D2ObjectControlSub0x1110Strc * pPrev;
 };
@@ -42,7 +42,7 @@ struct D2ObjectControlSub0x1110Strc {
 #define D2_DEFINED_D2ObjectPopulateEntryStrc
 struct D2ObjectPopulateEntryStrc {
     /* 0x00 */ int32_t nEnabled; // Non-zero = this populate type is available; sRollAndDispatchPopulateFunc tests it before calling pfnPopulate
-    /* 0x04 */ int32_t (__fastcall *pfnPopulate)(::SGAMEDATA *, struct D2RoomStrc *, struct D2DrlgRoomCoordsStrc *); // Room-populate handler, called with &sRoomCoords
+    /* 0x04 */ int32_t (__fastcall *pfnPopulate)(::SGAMEDATA *, struct ROOM *, struct D2DrlgRoomCoordsStrc *); // Room-populate handler, called with &sRoomCoords
 };
 
 #endif // D2_DEFINED_D2ObjectPopulateEntryStrc
@@ -78,7 +78,7 @@ namespace D2Client::UNIT::Object {
 void __stdcall DialogFreeNpcInteractionDialog();
 BOOL __fastcall CheckAutoLight(struct D2UnitStrc * pUnit, int32_t bSkipCofLoad);
 // Initialises a newly-created object unit: allocates and zeroes a D2UnitDataObjectStrc, links the Objects.txt record, sets UNITFLAG_TARGETABLE/CANBEATTACKED/PREDRAW/DRAWSHADOW from txt flags for the initial anim mode, initialises the static collision path, adds the unit to the room, and sets up auto-lighting (or explicit RGB light from txt). Special-cases class 0x3B (town portal) and 0x3C (portal to Tristram/Stony Field) to store the destination level id.
-void __fastcall AllocObjectData(struct D2UnitStrc * pUnit, struct D2RoomStrc * pRoom, int32_t nXPos, int32_t nYPos, int32_t nClassId, uint8_t nInitMode);
+void __fastcall AllocObjectData(struct D2UnitStrc * pUnit, struct ROOM * pRoom, int32_t nXPos, int32_t nYPos, int32_t nClassId, uint8_t nInitMode);
 // Adds a hardcoded visual overlay to specific object class IDs if the txt Overlay flag is set. Class 0x95 (Horadric Cube) in Neutral mode and 0x98 get OVERLAY_horadric_light; classes 0x162-0x164, 0x18D, 0x195-0x197, and 0x1C7 in Death mode get OVERLAY_multigleam. No-ops for all other classes or modes.
 void __fastcall AddVisualOverlay(struct D2UnitStrc * pUnit);
 void __fastcall FreeObjectData(struct D2UnitStrc * pUnit);

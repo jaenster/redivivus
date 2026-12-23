@@ -20,13 +20,13 @@ struct D2DrlgActStrc;
 struct D2DrlgActWarpsInfoStrc;
 struct D2DrlgLevelStrc;
 struct D2PoolManagerStrc;
-struct D2RoomStrc;
+struct ROOM;
 struct D2TileLibraryHashStrc;
 struct SGAMEDATA;
 typedef uint32_t eD2LevelId;
 #ifndef RECON_FPTD_fAutoMap
 #define RECON_FPTD_fAutoMap
-typedef void (__stdcall *fAutoMap)(struct D2RoomStrc * pDrlgRoomEx);
+typedef void (__stdcall *fAutoMap)(struct ROOM * pDrlgRoomEx);
 #endif
 #ifndef RECON_FPTD_fTownAutoMap
 #define RECON_FPTD_fTownAutoMap
@@ -50,7 +50,7 @@ struct D2DrlgStrc {
     /* 0x0A0 */ D2RoomExStrc aSubA0[4]; // 4 RoomEx activation priority-queue sentinels (priority 0-3); intrusive circular doubly-linked list heads. Each is a D2RoomExStrc punned as a list sentinel (only pStatusNext/pStatusPrev/fRoomStatus used).
     /* 0x450 */ uint8_t nDifficulty;
     /* 0x451 */ uint8_t _pad451[3];
-    /* 0x454 */ void (__stdcall *pfAutoMap)(struct D2RoomStrc *);
+    /* 0x454 */ void (__stdcall *pfAutoMap)(struct ROOM *);
     /* 0x458 */ uint32_t dwGameLowSeed; // Unrolled act init seed (dwInitSeed param).
     /* 0x45C */ uint8_t nActivationCountdown;
     /* 0x45D */ uint8_t _pad45D[3];

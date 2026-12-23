@@ -10,7 +10,7 @@
 #include "Source/D2Common/D2MonStatsTxt.h"
 #include "Source/D2Common/D2RoomCoordListStrc.h"
 #include "Source/D2Common/D2RoomExStrc.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2SkillsTxt.h"
 #include "Source/D2Common/D2StatListExStrc.h"
 #include "Source/D2Common/D2TileLibraryEntryStrc.h"
@@ -90,7 +90,7 @@ typedef void (__fastcall *pfnRoomExDeactivationHandler)(D2RoomExStrc * pRoomEx);
 
 static_assert(sizeof(void*) != 4 || sizeof(::D2DrlgActStrc) == 0x60, "D2_NEW_AT(D2DrlgActStrc): the 32-bit layout must be the 0x60 bytes 1.14d allocates");
 
-static_assert(sizeof(void*) != 4 || sizeof(::D2RoomStrc) == 0x80, "D2_NEW_AT(D2RoomStrc): the 32-bit layout must be the 0x80 bytes 1.14d allocates");
+static_assert(sizeof(void*) != 4 || sizeof(::ROOM) == 0x80, "D2_NEW_AT(ROOM): the 32-bit layout must be the 0x80 bytes 1.14d allocates");
 
 static_assert(sizeof(void*) != 4 || sizeof(::D2DrlgDeleteStrc) == 0xc, "D2_NEW_AT(D2DrlgDeleteStrc): the 32-bit layout must be the 0xc bytes 1.14d allocates");
 
@@ -105,7 +105,7 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2DrlgDeleteStrc) == 0xc, "D2_NEW_A
 
 #ifndef RECON_FPTD_fAutoMap
 #define RECON_FPTD_fAutoMap
-typedef void (__stdcall *fAutoMap)(D2RoomStrc * pDrlgRoomEx);
+typedef void (__stdcall *fAutoMap)(ROOM * pDrlgRoomEx);
 #endif
 #ifndef RECON_FPTD_fTownAutoMap
 #define RECON_FPTD_fTownAutoMap
@@ -113,7 +113,7 @@ typedef void (__stdcall *fTownAutoMap)(eD2LevelId eD2LevelId, int FileIndex, int
 #endif
 #ifndef RECON_FPTD_ROOMCALLBACKFN
 #define RECON_FPTD_ROOMCALLBACKFN
-typedef BOOL (__stdcall *ROOMCALLBACKFN)(D2RoomStrc * pRoom, void * pArgs);
+typedef BOOL (__stdcall *ROOMCALLBACKFN)(ROOM * pRoom, void * pArgs);
 #endif
 
 static pfnRoomExActivationHandler gaRoomExActivationHandlers[4] = { &D2Common::DUNGEON::Dungeon::ActivationHandler0SetRoomExPriority0, &D2Common::DUNGEON::Dungeon::DrlgRoomExActivateRoomEx, &D2Common::DUNGEON::Dungeon::DrlgRoomExDemoteIfReady, &D2Common::DUNGEON::Dungeon::DrlgRoomExInitTileDataAndPresets }; D2_STATIC_GUARD(gaRoomExActivationHandlers, "gaRoomExActivationHandlers");
@@ -203,7 +203,7 @@ void __fastcall ActivationHandler0SetRoomExPriority0(D2RoomExStrc * pRoomEx) {
     sDrlgRoomExMoveToActivationList(pRoomEx, 0);
 }
 
-// Activates a RoomEx if it has no D2RoomStrc allocated and is not flagged 0x100000. Calls sDrlgRoomExInitRoomExData to fully initialize room data, then resets the activation cooldown timer based on client/server mode.
+// Activates a RoomEx if it has no ROOM allocated and is not flagged 0x100000. Calls sDrlgRoomExInitRoomExData to fully initialize room data, then resets the activation cooldown timer based on client/server mode.
 void __fastcall DrlgRoomExActivateRoomEx(D2RoomExStrc * pRoomEx) {
     D2DrlgStrc* pDrlg;
     if (!pRoomEx->pRoom && !(pRoomEx->eRoomExFlags & 0x100000U)) {
@@ -415,7 +415,7 @@ void __fastcall DrlgRoomExSwapActiveRoomEx(D2RoomExStrc * pRoomExNew, D2RoomExSt
 
 // RoomEx initialization. If not flagged, build tile data, spawn monster presets (for preset type 2), init neighbor/vis tiles, build collision grid + tiles per drlg type, roll room seed, and bump DRLG init counters. Returns pRoomEx->pRoom.
 // 1.14d mac: 0014bd3a
-D2RoomStrc * __fastcall InitRoomEx(D2RoomExStrc * pRoomEx) {
+ROOM * __fastcall InitRoomEx(D2RoomExStrc * pRoomEx) {
     if (!(pRoomEx->eRoomExFlags & 0x1000000U)) {
       Drlg::InitTileData(pRoomEx);
     }
@@ -439,11 +439,11 @@ D2RoomStrc * __fastcall InitRoomEx(D2RoomExStrc * pRoomEx) {
     return pRoomEx->pRoom;
 }
 
-// Finds a RoomEx by world coordinates in the Drlg and initializes it into a D2RoomStrc via InitRoomEx. Returns the allocated room or NULL if no RoomEx found at those coordinates.
-D2RoomStrc * __fastcall DrlgRoomExGetRoomByCoords(D2DrlgStrc * pDrlg, int32_t nX, int32_t nY) {
+// Finds a RoomEx by world coordinates in the Drlg and initializes it into a ROOM via InitRoomEx. Returns the allocated room or NULL if no RoomEx found at those coordinates.
+ROOM * __fastcall DrlgRoomExGetRoomByCoords(D2DrlgStrc * pDrlg, int32_t nX, int32_t nY) {
     D2RoomExStrc* pRoomEx = Drlg::GetRoomOfCoords(nX, nY, pDrlg, nullptr, nullptr);
     if (pRoomEx) {
-      D2RoomStrc* pRoom;
+      ROOM* pRoom;
       pRoom = InitRoomEx(pRoomEx);
       return pRoom;
     }
@@ -465,7 +465,7 @@ void __fastcall DrlgActMiscInitSubA0(D2DrlgStrc * pDrlg) {
 }
 
 // Gets the current ActMiscSubA0 structure from the Drlg's linked list state. Returns NULL if the list head pointers equal the sentinel (empty list). Checks both aSubA0[0].pStatusNext and aSubA0[1].pStatusNext linked lists.
-D2RoomStrc * __fastcall DrlgRoomExGetCurrentSubA0(D2DrlgStrc * pDrlg) {
+ROOM * __fastcall DrlgRoomExGetCurrentSubA0(D2DrlgStrc * pDrlg) {
     D2RoomExStrc* pRoomEx = pDrlg->aSubA0[0].pStatusNext;
     if (pRoomEx == pDrlg->aSubA0 || !pRoomEx) {
       pRoomEx = pDrlg->aSubA0[1].pStatusNext;
@@ -475,7 +475,7 @@ D2RoomStrc * __fastcall DrlgRoomExGetCurrentSubA0(D2DrlgStrc * pDrlg) {
     }
 
     pRoomEx = (D2RoomExStrc*)pRoomEx->pRoom;
-    return (D2RoomStrc*)pRoomEx;
+    return (ROOM*)pRoomEx;
 }
 
 static inline D2RoomExStrc * DrlgActMiscGetFirstInStatusListInline(D2DrlgStrc * pDrlg, uint8_t nStatus) {
@@ -499,7 +499,7 @@ static inline BOOL DRLGACTMISC_IsStatusListHeadInline(D2DrlgStrc * pDrlg, D2Room
 }
 
 // Gets the ActMiscSubA0 for a specific RoomEx within its Drlg context. Checks the RoomEx's fRoomStatus priority and linked list position to determine the correct SubA0 entry. Returns NULL if at sentinel.
-D2RoomStrc * __fastcall DrlgRoomExGetSubA0ForRoom(D2DrlgStrc * pDrlg, D2RoomExStrc * pRoomEx) {
+ROOM * __fastcall DrlgRoomExGetSubA0ForRoom(D2DrlgStrc * pDrlg, D2RoomExStrc * pRoomEx) {
     uint8_t nStatus = pRoomEx->fRoomStatus;
     D2RoomExStrc* pStatusNext = pRoomEx->pStatusNext;
     if (DRLGROOMEX_HasStatusInline(pRoomEx, 0) && DRLGACTMISC_IsStatusListHeadInline(pDrlg, pStatusNext, nStatus)) {

@@ -736,7 +736,7 @@
         "ErrorManagerFCloseFile"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "int *",
         "int32_t"
       ],

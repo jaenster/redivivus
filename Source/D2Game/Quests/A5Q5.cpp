@@ -132,7 +132,7 @@ static bool sKillAndRemoveAncient(::SGAMEDATA * pGame, DWORD nUnitGUID) {
       UNIT::SUnit::SetUninterruptableState(pAncientUnit, 0);
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pAncientUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pAncientUnit);
     if (pRoom) {
       D2ModeChangeStrc sMonsterKill;
       Monster::MonsterMode::MonmodeInitModeChange(pAncientUnit, eD2MonsterAnimMode_ns::Dead, &sMonsterKill);
@@ -578,7 +578,7 @@ void __fastcall SetCompleteForPartyMember(::SGAMEDATA * pGame, D2UnitStrc * pUni
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
@@ -634,7 +634,7 @@ BOOL __fastcall OnAncientsDefeated(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void
     BOOL bQuestCompleted;
     int32_t nAssertLine;
     D2BitBufferStrc* pBitBuffer;
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (pRoom) {
       uint16_t nPlayerPartyId;
       pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_RiteOfPassage);
@@ -967,7 +967,7 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
 // [A5Q5 = Rite of Passage] OnPlayerDeath: if a player dies on the Arreat Summit before the Ancients are beaten, bumps the resurrection counter and resets the arena (sResetAncientsArena) so the fight restarts. No quest-state writes.
 // 1.14d mac: 0024203a
 void __fastcall OnPlayerDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if (eLevelId != LEVEL_ArreatSummit) {
       return;
@@ -987,7 +987,7 @@ void __fastcall OnPlayerDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 // [A5Q5 = Rite of Passage] OnPlayerLeaveArreatSummit: decrements the on-summit player count when a player leaves; if reward not yet dropped, sets the "reset pending" flag. No quest-state writes.
 // 1.14d mac: 0024208f
 void __fastcall OnPlayerLeaveArreatSummit(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if (eLevelId != LEVEL_ArreatSummit) {
       return;
@@ -1196,7 +1196,7 @@ BOOL __fastcall BootPlayerFromSummit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, vo
     uint32_t nUnitGUID = PLAYER::Player::GetPlayerUniqueId(pUnit);
     D2UnitStrc* pObject = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, nUnitGUID);
     if (pObject) {
-      D2RoomStrc* pRoom;
+      ROOM* pRoom;
       pRoom = D2Common::Units::UnitGetRoom(pObject);
       eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
       if (eLevelId == LEVEL_ArreatSummit) {
@@ -1313,7 +1313,7 @@ BOOL __fastcall OperateFuncWorldstonePortalActivate(D2ObjectOperateFnArg * pOper
 // 1.14d mac: 00242819
 BOOL __fastcall CountLivingPlayersOnSummit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2QuestDataStrc* pQuestData;
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (pRoom) {
       eD2LevelId eLevel;
       eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
@@ -1329,7 +1329,7 @@ BOOL __fastcall CountLivingPlayersOnSummit(::SGAMEDATA * pGame, D2UnitStrc * pUn
 // [A5Q5 = Rite of Passage] OnPlayerLeavesSummit: when a player leaves the summit mid-fight, recounts players present (ResurrectAncients); if none remain, resets the Ancients arena so the fight restarts fresh next entry. No quest-state writes.
 // 1.14d mac: 00242765
 void __fastcall OnPlayerLeavesSummit(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }

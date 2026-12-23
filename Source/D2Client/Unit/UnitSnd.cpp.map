@@ -922,7 +922,7 @@
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
         "D2DrlgTileDataStrc",
-        "D2RoomStrc",
+        "ROOM",
         "int32_t",
         "uint32_t"
       ],
@@ -991,8 +991,8 @@
       ],
       "usedTypes": [
         "D2DrlgTileDataStrc",
-        "D2RoomStrc",
-        "D2RoomStrc *",
+        "ROOM",
+        "ROOM *",
         "D2SoundEnvironTxt",
         "D2UnitStrc",
         "eD2UnitType",
@@ -1356,7 +1356,7 @@
       ],
       "usedTypes": [
         "D2MonSoundsTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eD2Sounds",
         "eD2UnitType",
@@ -1701,7 +1701,7 @@
         "PlayPlayerSound"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eD2LevelId",
         "int32_t",

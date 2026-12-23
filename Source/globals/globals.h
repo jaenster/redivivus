@@ -253,7 +253,7 @@ struct D2RareAffixTxt;
 struct D2RendererFunctionsStrc;
 struct D2ResistTableEntry;
 struct D2RoomExStrc;
-struct D2RoomStrc;
+struct ROOM;
 struct D2RunesTxt;
 struct D2RunesTxtTableStrc;
 struct D2SErrMessageSourceStrc;
@@ -434,8 +434,8 @@ typedef BOOL (__stdcall *pfnSymUnloadModule64)(HANDLE hProcess, DWORD64 BaseOfDl
 #endif
 typedef D2FontGlyphStrc * (__fastcall *pfnFontGetGlyphEntry)(int32_t nCharCode);
 typedef D2RoomExStrc * (__fastcall *fpDrlgMazeFindEdgeRoom)(D2DrlgLevelStrc * pLevel);
-typedef D2UnitStrc * (__fastcall *D2InitUnitObject)(::SGAMEDATA * pGame, D2RoomStrc * pRoom, int32_t nMonStatsId, int32_t nPosX, int32_t nPosY, BOOL bUseMonStats);
-typedef D2UnitStrc * (__fastcall *D2ObjectPopulateFnFunc)(::SGAMEDATA * pGame, D2RoomStrc * pRoom, uint8_t nDensity, int nObjectClassId, uint16_t nChancePercent);
+typedef D2UnitStrc * (__fastcall *D2InitUnitObject)(::SGAMEDATA * pGame, ROOM * pRoom, int32_t nMonStatsId, int32_t nPosX, int32_t nPosY, BOOL bUseMonStats);
+typedef D2UnitStrc * (__fastcall *D2ObjectPopulateFnFunc)(::SGAMEDATA * pGame, ROOM * pRoom, uint8_t nDensity, int nObjectClassId, uint16_t nChancePercent);
 typedef DWORD (__stdcall *fnGetUnknownFlag)();
 typedef DWORD (__stdcall *fnSendKeepAlive)();
 typedef DWORD (__stdcall *pfnSymGetOptions)();
@@ -482,7 +482,7 @@ typedef int (__stdcall *fnSendLeaveGame)();
 typedef int (__stdcall *pfnSFileReadError)(void * pnBytesRead, uint32_t dwLastError, int32_t nRetryCount);
 typedef int32_t (*fpProfCoreInitCb)();
 typedef int32_t (__fastcall *D2MissileCltHitFunc)(D2UnitStrc * pMissile, D2UnitStrc * pTarget);
-typedef int32_t (__fastcall *D2ObjectPopulateFn)(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2DrlgRoomCoordsStrc * pRoomCoords);
+typedef int32_t (__fastcall *D2ObjectPopulateFn)(::SGAMEDATA * pGame, ROOM * pRoom, D2DrlgRoomCoordsStrc * pRoomCoords);
 typedef int32_t (__fastcall *D2PropertyHandler_fn)(int32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, D2UnitStrc * pContextUnit);
 typedef int32_t (__fastcall *fnAppModeRun)(D2IniConfigStrc * pD2IniConfig);
 typedef fnAppModeRun * (__fastcall *D2AppModeInitFunc)(HMODULE hModule);

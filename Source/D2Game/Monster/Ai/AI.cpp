@@ -17,7 +17,7 @@
 #include "Source/D2Common/D2MonStatsTxt.h"
 #include "Source/D2Common/D2RoomCoordListStrc.h"
 #include "Source/D2Common/D2RoomExStrc.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2SeedStrc.h"
 #include "Source/D2Common/D2SkillArgStrc.h"
 #include "Source/D2Common/D2SkillStrc.h"
@@ -499,14 +499,14 @@ void __fastcall ThinkFallen(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamSt
     }
 
     GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
-    D2RoomStrc* pCurRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pCurRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pCurRoom) {
       return;
     }
 
     int32_t nPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
     int32_t nPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-    D2RoomStrc** ppAdjacentRooms;
+    ROOM** ppAdjacentRooms;
     int nAdjacentRoomCount;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pCurRoom, &ppAdjacentRooms, &nAdjacentRoomCount);
     while (nAdjacentRoomCount) {
@@ -2247,7 +2247,7 @@ void __fastcall ThinkWillOWisp(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPara
     }
 
     if (pAiGeneral->nArgs[0] == 4) {
-      D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+      ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
       int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
       int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
 
@@ -3706,7 +3706,7 @@ int __fastcall Unknown1(uint8_t * pData) {
 void __fastcall ThinkZakarumZealot(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     eCollisionFlags eCollision;
     uint32_t nRunSpeedRaw;
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     eD2LevelId eLevel;
     BOOL bBlackenedTempleComplete;
     uint32_t nRandRoll;
@@ -5100,7 +5100,7 @@ void __fastcall ThinkSandMaggotQueen(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
 
     D2Common::Monsters::MONSTERS::GetSpawnParameters(pUnit, (int*)&nClassId, &nSpawnOffset, (uint32_t*)&nAiParam, &eAnimMode, 0, Ai::AiGeneral::GetMinionSpawnClassId);
     int32_t nSpawnY = nAiParam;
-    D2RoomStrc* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nSpawnOffset, nSpawnY);
+    ROOM* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nSpawnOffset, nSpawnY);
     if (pRoom) {
       D2UnitStrc* pSpawnedUnit;
       pSpawnedUnit = Create::SpawnMonsterAtRoomPos(pGame, pRoom, nSpawnOffset, nAiParam, nClassId, eAnimMode, 2, 0x42);
@@ -5837,7 +5837,7 @@ void __fastcall ThinkEvilHole(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParam
         uint32_t nY;
         eD2MonsterAnimMode eSpawnAnimMode;
         D2Common::Monsters::MONSTERS::GetSpawnParameters(pUnit, &nClassId, &nX, &nY, &eSpawnAnimMode, 0, nullptr);
-        D2RoomStrc* pSpawnRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nX, nY);
+        ROOM* pSpawnRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nX, nY);
         if (pSpawnRoom) {
           D2UnitStrc* pSpawnedUnit = Create::SpawnMonsterAtRoomPos(pGame, pSpawnRoom, nX, nY, nClassId, eSpawnAnimMode, 2, 0x42);
           if (pSpawnedUnit) {
@@ -5892,7 +5892,7 @@ void __fastcall ThinkTrapMissile(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPa
 
 // 1.14d mac: 0029bbec
 int32_t __fastcall GetMonsterRegionBehaviorType(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     D2MonsterRegionStrc* pRegionEntry = MonsterRegion::ReturnMonsterRegionEntryForLevel(pGame->pMonsterRegion, eLevel);
     if (pRegionEntry->nBehaviorType < 0) {

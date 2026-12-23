@@ -2181,8 +2181,8 @@
         "sAsyncLoadPlayerSprites"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2RoomStrc *",
+        "ROOM",
+        "ROOM *",
         "D2UnitStrc",
         "eD2UnitType",
         "int32_t",
@@ -2609,7 +2609,7 @@
       ],
       "usedTypes": [
         "D2MonsterCofStatusEntryStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eD2UnitType",
         "int32_t"

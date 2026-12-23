@@ -658,7 +658,7 @@
       "usedTypes": [
         "D2QuestDataA2Q4Strc",
         "D2QuestDataStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "POINT",
         "int32_t",
@@ -861,7 +861,7 @@
         "D2ObjectOperateFnArg",
         "D2ObjectsTxt",
         "D2QuestDataA2Q4Strc",
-        "D2RoomStrc"
+        "ROOM"
       ],
       "dh": "74654e3b",
       "paramStorage": [
@@ -959,7 +959,7 @@
       "usedTypes": [
         "D2QuestDataA2Q4Strc",
         "D2QuestDataStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "POINT"
       ],
@@ -1076,7 +1076,7 @@
         "D2ObjectInitFnArg",
         "D2QuestDataA2Q4Strc",
         "D2QuestDataStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "POINT"
       ],
@@ -1208,7 +1208,7 @@
       "usedTypes": [
         "D2QuestDataA2Q4Strc",
         "D2QuestDataStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "POINT",
         "SGAMEDATA",

@@ -16,7 +16,7 @@
 
 // Forward declarations
 struct D2MissilesTxt;
-struct D2RoomStrc;
+struct ROOM;
 struct D2SkillArgStrc;
 struct D2UnitStrc;
 struct D2fpSkillFuncArg;
@@ -91,7 +91,7 @@ int32_t __fastcall SrvDoFuncData02(struct D2UnitStrc * pUnit, struct D2MissileCl
 int32_t __fastcall SrvDoFuncData01(struct D2UnitStrc * pUnit, struct D2MissileCltCollideCtxStrc * pCtx);
 int32_t __fastcall SrvDoFuncData03(struct D2UnitStrc * pUnit, struct D2MissileCltCollideCtxStrc * pCtx);
 int32_t __fastcall SrvDoFuncData07(struct D2UnitStrc * pUnit, struct D2MissileCltCollideCtxStrc * pCtx);
-void __fastcall InitMissileUnit(struct D2UnitStrc * pUnit, struct D2RoomStrc * pRoom, int32_t nX, int32_t nY, uint32_t nFlags);
+void __fastcall InitMissileUnit(struct D2UnitStrc * pUnit, struct ROOM * pRoom, int32_t nX, int32_t nY, uint32_t nFlags);
 void __fastcall FreeClientMissile(struct D2UnitStrc * pUnit);
 int32_t __fastcall CltHitFuncHealingBolt(struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget);
 void __fastcall RemoveClientSide(struct D2UnitStrc * pUnit);

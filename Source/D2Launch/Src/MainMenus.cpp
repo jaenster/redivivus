@@ -4997,7 +4997,7 @@ void __stdcall UIMenuMainScreenBeforeMenu() {
 // which 1.14d expands it into; 0042fce0 is the out-of-line copy, with no callers.
 // 1.14d mac: 002cb34c
 static inline BOOL __fastcall CheckFileExists(char * szFileName) {
-    D2MPQFileStrc* pFileHandle;
+    FILEREC* pFileHandle;
     if (!Storm::Source::SFile::SFileOpenFileEx(nullptr, szFileName, 0, (void**)&pFileHandle)) {
       return 0;
     }
@@ -5686,7 +5686,7 @@ void __stdcall AppendCreditsEnd() {
 
 // @sourcefile .\Src\MainMenus.cpp
 uint16_t * __stdcall LoadCreditsFile(uint32_t * pnCharCount) {
-    D2MPQFileStrc* pArchive;
+    FILEREC* pArchive;
     char szLangAbbrev[4];
     D2Lang::StrTable::strtable::TablesGetLangAbbreviation(szLangAbbrev, 0);
 #if !defined(_WIN32) && D2_OS_MAC
@@ -7067,7 +7067,7 @@ void __stdcall PlayExpansionIntro() {
     char szRegValue[100];
     long int nVerC;
     long int nVerB;
-    D2MPQFileStrc* pVideoFile;
+    FILEREC* pVideoFile;
     char szLangAbbrev[4];
     char szVidSuffix[8];
     long int nVerD;
@@ -8217,7 +8217,7 @@ void __stdcall PlaysBlizzardNorthCutScene() {
     BOOL bBnetRegEntry;
     BOOL bIsExpansion;
     uint32_t bBnetIpFlag;
-    D2ArchiveStrc* pVideoArchive;
+    ARCHIVEREC* pVideoArchive;
     int32_t nLine; // steer-ok: generated form, kept as emitted
     if (D2IniData_launcher->bMainMenuEntered) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8d4);

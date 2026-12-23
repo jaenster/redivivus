@@ -101,7 +101,7 @@ D2TileLibraryHashStrc * __stdcall GetProjectId(char * szText) {
 // 1.14d mac: 0013574f D2CMP::SRC::TileProjects::Alloc
 D2TileLibraryHeaderStrc * __stdcall Alloc(D2TileLibraryHashStrc * * ppHash, char * szFilename) {
     D2TileLibraryHeaderStrc* pTileData = 0;
-    D2MPQFileStrc* pFile = 0;
+    FILEREC* pFile = 0;
     D2TileProjectStrc* pExistingNode = sFindByFilename(szFilename);
     if (pExistingNode) {
       *ppHash = pExistingNode->pHash;

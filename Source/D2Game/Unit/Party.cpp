@@ -412,10 +412,10 @@ void __fastcall ExecuteFuncForEveryPartyMember(::SGAMEDATA * pGame, uint16_t nPa
 // Calls fpFilter(pGame, pMember, pDataForFunction) once for each party member of pUnit that is in the same level. Looks up pUnit's room and level ID, resolves its party ID, then iterates the party's sub-sub list; for each member found in the unit table whose room maps to the same level ID, invokes the filter callback. Also calls the callback (once, with pUnit itself) if pUnit has no room or no party, acting as a fallback. The callback is __fastcall(pGame@ECX, pUnit@EDX, pUserData@stack) - all three known implementations end in RET 0x4 - and its return value is discarded.
 // 1.14d mac: 00276e8e
 void __fastcall IteratePartyMembersInSameLevel(::SGAMEDATA * pGame, D2UnitStrc * pUnit, pfnPartyMemberFilter pfnCallback, void * pArgs) {
-    D2RoomStrc* pOtherRoom;
+    ROOM* pOtherRoom;
     eD2LevelId eOtherLevelId;
     D2UnitPartyControlSubSub* pSubSub;
-    D2RoomStrc* pRoom1 = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom1 = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom1) {
       (*pfnCallback)(pGame, pUnit, pArgs);
       return;
@@ -621,7 +621,7 @@ DWORD __fastcall SplitGoldToPartyMembers(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     for (D2UnitPartyControlSubSub* pMember = pParty->pSub; pMember; pMember = pMember->pNext) {
       D2UnitStrc* pPartyMember = SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, pMember->nUnitGUID);
       if (pPartyMember && pPartyMember != pUnit) {
-        D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pPartyMember);
+        ROOM* pRoom = D2Common::Units::UnitGetRoom(pPartyMember);
         if (pRoom && D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom) == eLevelId && D2Common::Units::GetAnimMode(pUnit) != Death && D2Common::Units::GetAnimMode(pUnit) != eD2PlayerAnimMode_ns::Dead) {
           nGoldAccepted = 0;
           nGoldOverflow = 0;

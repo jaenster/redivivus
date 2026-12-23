@@ -178,7 +178,7 @@ static BOOL __stdcall sFindNonBlockedDirectionFromTriplet(D2PathPointStrc tPoint
       exit(-1);
     }
 
-    D2RoomStrc* pRoom = pPathTypeArg->pRoom;
+    ROOM* pRoom = pPathTypeArg->pRoom;
     const eD2CollisionShapeType nCollisionPattern = pPathTypeArg->nCollisionPattern;
     const int nCollisionMask = pPathTypeArg->nCollisionMask;
     const int nX0 = (uint16_t)(tPoint.nX + gPathDirectionOffsetsX[pnDirTriplet[0]].x);
@@ -213,7 +213,7 @@ static BOOL __stdcall sFindNonBlockedDirectionFromTriplet(D2PathPointStrc tPoint
 // Raycasts a straight line from a packed source coord (tStartCoord, hi/lo = x/y) toward a packed destination coord (*pDestination) in fixed-point 16.16, stepping by the normalized velocity vector (pVelocity[0]/[1]) along the major axis. At each cell transition it calls Collision::CheckCollisionBlockPlayerType with the path's unit width and collision pattern. Returns 1 if the line is clear; on a blocked cell returns 0 and writes the last free position back into *pDestination. Degenerate inputs trigger UnrecoverableInternalErrorHalt.
 // Stack-slot reuse: the tStartCoord slot holds the packed current cell (Y << 16 | X) passed to CheckCollisionBlockPlayerType.
 static BOOL __stdcall sRaycastCollisionLine(D2DynamicPathStrc * pPathArg, POINT * pVelocity, D2PathPointStrc tStartCoord, D2PathPointStrc * pDestination) {
-    D2RoomStrc* pRoom = pPathArg->pRoom;
+    ROOM* pRoom = pPathArg->pRoom;
     eD2CollisionShapeType nCollisionPattern = pPathArg->nCollisionPattern;
     int32_t nCollisionMask = pPathArg->nMoveTestCollisionMask;
     D2PathPointStrc tPrevPoint = tStartCoord;
@@ -280,7 +280,7 @@ static BOOL __stdcall sRaycastCollisionLine(D2DynamicPathStrc * pPathArg, POINT 
 // Performs a Bresenham line raycast between two packed positions, checking collision at each step. Handles all octant cases (X-major, Y-major, diagonal). Returns 0 if blocked, 1 if path is clear.
 // 1.14d mac: 00181dfb
 static BOOL __stdcall sRaycastBresenhamLine(D2PathPointStrc tStartCoord, D2PathPointStrc * pTargetPos, D2DynamicPathStrc * pDynamicPath) {
-    D2RoomStrc* pRoom = pDynamicPath->pRoom;
+    ROOM* pRoom = pDynamicPath->pRoom;
     eD2CollisionShapeType nCollisionPattern = pDynamicPath->nCollisionPattern;
     int32_t nCollisionMask = pDynamicPath->nMoveTestCollisionMask;
     const D2PathPointStrc tTargetPoint = *pTargetPos;
@@ -793,7 +793,7 @@ uint32_t __fastcall CheckFullPath(D2PathTypeArg * pPathTypeArgs) {
     // codegen-chosen: the loop state lives in one stack record, laid out as the original's slots
     struct {
       int nPointCount;
-      D2RoomStrc* pRoom;
+      ROOM* pRoom;
       int nCollisionPattern;
       int nCollisionMask;
       int nPointIdx;

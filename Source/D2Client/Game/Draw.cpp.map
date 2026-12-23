@@ -48,7 +48,7 @@
       ],
       "usedTypes": [
         "D2ColorInfo",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "int32_t"
       ],

@@ -68,7 +68,7 @@
       "usedTypes": [
         "D2MonStats2Txt",
         "D2MonStatsTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eD2LevelId",
         "int32_t",
@@ -231,7 +231,7 @@
         "sSetSelectedUnitI"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "eD2LevelId",
         "uint32_t"
@@ -448,7 +448,7 @@
         "FreeUnitFindData"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillStrc",
         "D2SkillsTxt",
         "D2UnitFindArgStrc",
@@ -536,7 +536,7 @@
         "SetTargetUnitForDynamicUnit"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillsTxt",
         "D2UnitStrc",
         "eCollisionFlags",
@@ -574,7 +574,7 @@
         "CheckCollisionBlockPlayerMissile"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitStrc",
         "POINT",
         "eCollisionFlags",
@@ -758,8 +758,8 @@
         "sGetDistanceSquared"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2RoomStrc *",
+        "ROOM",
+        "ROOM *",
         "D2UnitStrc",
         "eD2UnitType",
         "int32_t",

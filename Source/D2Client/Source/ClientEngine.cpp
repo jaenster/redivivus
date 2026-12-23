@@ -23,7 +23,7 @@
 #include "Source/D2Common/D2MissilesTxt.h"
 #include "Source/D2Common/D2MonStatsTxt.h"
 #include "Source/D2Common/D2RoomExStrc.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2SeedStrc.h"
 #include "Source/D2Common/D2SkillArgStrc.h"
 #include "Source/D2Common/D2SkillsTxt.h"
@@ -207,7 +207,7 @@ void __stdcall QuestEventCairnStonesPortal() {
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
@@ -231,7 +231,7 @@ void __stdcall QuestEventCairnStonesPortal() {
 }
 
 // 1.14d mac: 0007fcd4
-void __stdcall DenOfEvilSpecific(D2RoomStrc * pRoom) {
+void __stdcall DenOfEvilSpecific(ROOM * pRoom) {
     uint32_t nRandCoord;
     D2SkillArgStrc sSkillArg;
     D2DrlgRoomCoordsStrc sRoomCoords;
@@ -279,7 +279,7 @@ void __stdcall QuestEventDenOfEvilLightReset() {
 
 // Iterate act rooms and apply DenOfEvil-specific lighting to matching rooms.
 void __stdcall ApplyDenOfEvilLighting() {
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     for (pRoom = D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomFromAct(GAME::Game::sgpDrlgAct); pRoom; pRoom = pRoom->pDrlgRoomNext) {
       eD2LevelId eLevelId;
       eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
@@ -296,7 +296,7 @@ void __stdcall QuestEventPlaceHoradricStaff() {
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pPlayer);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pPlayer);
     if (!pRoom) {
       return;
     }
@@ -332,7 +332,7 @@ void __stdcall QuestEventRestoreTaintedSun() {
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pPlayer);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pPlayer);
     D2UnitStrc* pObject = D2Common::Units::UnitFinds::FindUnitInNeighboredRooms(pRoom, UNIT_OBJECT, 0x95);
     if (!pObject) {
       return;
@@ -372,7 +372,7 @@ void __stdcall QuestEventDiabloSpawnInChaosSanctuary() {
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pPlayer);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pPlayer);
     if (!pRoom) {
       return;
     }
@@ -395,7 +395,7 @@ void __stdcall QuestEventHoradricForge() {
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pPlayer);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pPlayer);
     if (!pRoom) {
       return;
     }
@@ -466,7 +466,7 @@ void __stdcall QuestEventFreeAnyaFromIce() {
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pPlayer);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pPlayer);
     if (!pRoom) {
       return;
     }
@@ -493,7 +493,7 @@ void __stdcall QuestEventNihlathakTransformation() {
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pPlayer);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pPlayer);
     if (!pRoom) {
       return;
     }
@@ -916,7 +916,7 @@ int __stdcall GetDenOfEvilLightIntensity(uint8_t * pRed, uint8_t * pGreen, uint8
 }
 
 // 1.14d mac: 0007fb61
-int __fastcall RoomGetLevelLightColor(D2RoomStrc * pRoom, char * pRed, char * pGreen, char * pBlue) {
+int __fastcall RoomGetLevelLightColor(ROOM * pRoom, char * pRed, char * pGreen, char * pBlue) {
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if (eLevelId != LEVEL_DenOfEvil) {
       if (eLevelId >= LEVEL_RiverOfFlame && eLevelId <= LEVEL_RiverOfFlame + 0x1) {
@@ -935,7 +935,7 @@ int __fastcall RoomGetLevelLightColor(D2RoomStrc * pRoom, char * pRed, char * pG
 }
 
 // 1.14d mac: 0007fc76
-void __fastcall DenOfEvilLight(D2RoomStrc * pRoom) {
+void __fastcall DenOfEvilLight(ROOM * pRoom) {
     if (!pRoom) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x344);
       exit(-1);
@@ -976,7 +976,7 @@ void __stdcall UpdateLightTimers() {
 }
 
 // 1.14d mac: 0007fae7
-void __fastcall CheckWorldstoneShake(D2RoomStrc * pRoom) {
+void __fastcall CheckWorldstoneShake(ROOM * pRoom) {
     // Static local variables (originally global data)
     static uint32_t gbWorldstoneShakeFired; D2_STATIC_GUARD_BSS(gbWorldstoneShakeFired, "D2Client::Source::ClientEngine::CheckWorldstoneShake::gbWorldstoneShakeFired");
 
@@ -1035,7 +1035,7 @@ void __fastcall SpawnWorldstoneShakeParticle(D2UnitStrc * pUnit) {
     Engine::Particle::SetBoundsOffset(pUnit, 0, 0, 5, 0);
     Engine::Particle::SetReverseDirection(pUnit, 0);
     D2Common::Units::Missile::SetTargetY(pMissileUnit, 1);
-    D2RoomStrc* pRoom = UNIT::CUnit::GetCurrentRoom();
+    ROOM* pRoom = UNIT::CUnit::GetCurrentRoom();
     CheckWorldstoneShake(pRoom);
 }
 
@@ -1070,7 +1070,7 @@ void DrawOverlaySecondsLeftToGameThunk() {
     ::D2Client::Source::ClientEngine::DrawOverlaySecondsLeftToGame();
 }
 
-static void __stdcall sRoomFindSpawnPositionForMonster(D2RoomStrc * pRoom, int32_t nMonsterClassId, D2SeedStrc * pSeed) {
+static void __stdcall sRoomFindSpawnPositionForMonster(ROOM * pRoom, int32_t nMonsterClassId, D2SeedStrc * pSeed) {
     uint32_t nRandOffset;
     D2DrlgRoomCoordsStrc sRoomCoords;
     int nY;
@@ -1112,7 +1112,7 @@ static void __stdcall sRoomFindSpawnPositionForMonster(D2RoomStrc * pRoom, int32
 
 // 1.14d mac: 001162c0
 void __fastcall SpawnMonstersAroundUnit(D2UnitStrc * pUnit, int32_t nMonsterClassId, int32_t nSpawnCount) {
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2Inline(nMonsterClassId);
     if (!pMonStats2) {
       return;
@@ -1143,7 +1143,7 @@ void __fastcall SpawnMonstersAroundUnit(D2UnitStrc * pUnit, int32_t nMonsterClas
 }
 
 // 1.14d mac: 001164b5
-void __fastcall DrlgRoomSpawnRandomMonsters(D2RoomStrc * pRoom) {
+void __fastcall DrlgRoomSpawnRandomMonsters(ROOM * pRoom) {
     int nSpawnCount;
     uint32_t nGroupSize;
     D2SeedStrc* pSeed;
@@ -1195,11 +1195,11 @@ void __fastcall DrlgRoomSpawnRandomMonsters(D2RoomStrc * pRoom) {
 // 1.14d mac: 00116784
 int32_t __fastcall ForEachUnitInAdjacentRooms(D2UnitStrc * pUnit, D2UnitStrc * * ppBestUnit, int32_t * pnBestValue, fnRoomUnitScanCallback pfnCallback) {
     int32_t nCallbackResult;
-    D2RoomStrc** ppAdjacentRooms;
+    ROOM** ppAdjacentRooms;
     uint32_t nRoomCount;
     uint32_t nRoomIndex;
     D2UnitStrc* pCurUnit;
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }

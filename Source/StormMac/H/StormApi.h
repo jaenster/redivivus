@@ -14,8 +14,8 @@
 struct ARGLIST;
 struct BigData;
 struct CMDPARAMS;
-struct D2ArchiveStrc;
-struct D2MPQFileStrc;
+struct ARCHIVEREC;
+struct FILEREC;
 struct D2Sha1ContextStrc;
 struct D2StormAsyncCompletionStrc;
 struct IDirectSound;
@@ -130,44 +130,44 @@ void SStrUpper(char*);
 }}}
 
 namespace Storm { namespace Source { namespace SFile {
-int SFileDdaEnd(D2MPQFileStrc*);
+int SFileDdaEnd(FILEREC*);
 uint32_t SFileLoadFile(const char*, void**, uint32_t*, uint32_t, OVERLAPPED*);
-int32_t SFileOpenFile(const char*, D2MPQFileStrc**);
-int SFileReadFile(D2MPQFileStrc*, void*, uint32_t, uint32_t*, OVERLAPPED*);
-int SFileCloseFile(D2MPQFileStrc*);
-int SFileDdaGetPos(D2MPQFileStrc*, uint32_t*, uint32_t*);
-int SFileDdaBeginEx(D2MPQFileStrc*, uint32_t, uint32_t, uint32_t, int, int, IDirectSoundBuffer*);
+int32_t SFileOpenFile(const char*, FILEREC**);
+int SFileReadFile(FILEREC*, void*, uint32_t, uint32_t*, OVERLAPPED*);
+int SFileCloseFile(FILEREC*);
+int SFileDdaGetPos(FILEREC*, uint32_t*, uint32_t*);
+int SFileDdaBeginEx(FILEREC*, uint32_t, uint32_t, uint32_t, int, int, IDirectSoundBuffer*);
 int SFileDdaDestroy();
-uint32_t SFileLoadFileEx(D2ArchiveStrc*, const char*, void**, uint32_t*, uint32_t, uint32_t, OVERLAPPED*);
-int SFileOpenFileEx(D2ArchiveStrc*, const char*, uint32_t, void**);
+uint32_t SFileLoadFileEx(ARCHIVEREC*, const char*, void**, uint32_t*, uint32_t, uint32_t, OVERLAPPED*);
+int SFileOpenFileEx(ARCHIVEREC*, const char*, uint32_t, void**);
 int32_t SFileUnloadFile(void*);
-int SFileGetFileName(D2MPQFileStrc*, char*, int);
-uint32_t SFileGetFileSize(D2MPQFileStrc*, uint32_t*);
-int SFileOpenArchive(const char*, int*, uint32_t, D2ArchiveStrc**);
-int SFileReadFileEx2(D2MPQFileStrc*, void*, uint32_t, uint32_t*, OVERLAPPED*, int, D2StormAsyncCompletionStrc*);
+int SFileGetFileName(FILEREC*, char*, int);
+uint32_t SFileGetFileSize(FILEREC*, uint32_t*);
+int SFileOpenArchive(const char*, int*, uint32_t, ARCHIVEREC**);
+int SFileReadFileEx2(FILEREC*, void*, uint32_t, uint32_t*, OVERLAPPED*, int, D2StormAsyncCompletionStrc*);
 int32_t SFileSetBasePath(const char*);
-int SFileCloseArchive(D2ArchiveStrc*);
+int SFileCloseArchive(ARCHIVEREC*);
 int SFileDdaInitialize(IDirectSound*);
 void SFileSetAsyncBudget(uint32_t);
-uint32_t SFileSetFilePointer(D2MPQFileStrc*, int, int*, uint32_t);
+uint32_t SFileSetFilePointer(FILEREC*, int, int*, uint32_t);
 int SFileSetIoErrorMode(int, Fn4);
 void SFileSetDataChunkSize(uint32_t);
 int32_t SFileEnableDirectAccess(int);
-int SFileAuthenticateArchive(D2ArchiveStrc*, uint32_t*);
+int SFileAuthenticateArchive(ARCHIVEREC*, uint32_t*);
 void SFileEnableSeekOptimization(int);
 void CancelAsyncRequestNoReturn(void*);
 // The Mac units hold an archive as an opaque handle and the priority as the plain number it is
 // (Storm.h declares the priority a pointer, which the shared callers cast around).
 inline int SFileOpenArchive(const char* szArchiveName, int nPriority, uint32_t dwFlags, void** phArchive) {
-    return SFileOpenArchive((char*)szArchiveName, (int*)(intptr_t)nPriority, dwFlags, (D2ArchiveStrc**)phArchive);
+    return SFileOpenArchive((char*)szArchiveName, (int*)(intptr_t)nPriority, dwFlags, (ARCHIVEREC**)phArchive);
 }
-inline int SFileCloseArchive(void* hArchive) { return SFileCloseArchive((D2ArchiveStrc*)hArchive); }
+inline int SFileCloseArchive(void* hArchive) { return SFileCloseArchive((ARCHIVEREC*)hArchive); }
 }}}
 
 
 // Entry points of StormMac without a shared caller: global, as the Mac units declare them.
 int SBmpLoadImage(const char*, uint8_t*, uint8_t*, uint32_t, uint32_t*, uint32_t*, uint32_t*);
-int SFileFileExistsEx(D2ArchiveStrc*, const char*, uint32_t);
+int SFileFileExistsEx(ARCHIVEREC*, const char*, uint32_t);
 
 // Storm's own code names these unqualified, as the original's source does.
 using namespace Storm;

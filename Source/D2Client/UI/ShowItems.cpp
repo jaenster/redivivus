@@ -10,7 +10,7 @@
 #include "Source/D2Common/D2Common.h"
 #include "Source/D2Common/D2InventoryStrc.h"
 #include "Source/D2Common/D2RoomExStrc.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2StatListExStrc.h"
 #include "Source/D2Common/D2UnitStrc.h"
 #include "Source/D2Common/DataTbls/AnimTbls.h"
@@ -221,7 +221,7 @@ void __stdcall DrawAltItems() {
       return;
     }
 
-    D2RoomStrc* pPlayerRoom = D2Common::Units::UnitGetRoom(pPlayerUnit);
+    ROOM* pPlayerRoom = D2Common::Units::UnitGetRoom(pPlayerUnit);
     if (!pPlayerRoom) {
       return;
     }
@@ -229,7 +229,7 @@ void __stdcall DrawAltItems() {
     D2UnitStrc* pSelectedUnit = GAME::Select::GetSelectedUnit();
     const int nMouseX = Cursor::GetMouseX();
     const int nMouseY = Cursor::GetMouseY();
-    D2RoomStrc** pRoomList;
+    ROOM** pRoomList;
     uint32_t nRoomCount;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pPlayerRoom, &pRoomList, (int*)&nRoomCount);
     const uint8_t bColorKey = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0, 0x40, 0x80);
