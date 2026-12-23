@@ -10,13 +10,16 @@
 #define SDL_MAIN_HANDLED
 #import <SDL3/SDL_main.h>
 #import <UIKit/UIKit.h>
+#include <stdlib.h>
 
 #include "Source/StormMac/Win32Posix/Win32PosixIos.h"
 
 int D2_GameMain(int argc, char** argv);
 
+// SDL leaves the application running, with a black screen, when the main it calls returns. The
+// game's return is the end of the program, as it is on a desktop.
 static int SDLCALL RunGame(int argc, char** argv) {
-    return D2_GameMain(argc, argv);
+    exit(D2_GameMain(argc, argv));
 }
 
 int main(int argc, char** argv) {
