@@ -73,7 +73,7 @@ static char * g_szAssignments = 0; D2_STATIC_GUARD(g_szAssignments, "g_szAssignm
 D2SystemInfoStrc gSystemInfo = {}; D2_GLOBAL_GUARD(gSystemInfo, "gSystemInfo");
 static char gszCrashReportProcessPath[2048] = {}; D2_STATIC_GUARD(gszCrashReportProcessPath, "gszCrashReportProcessPath");
 static uint32_t g_dwErrorState = 0; D2_STATIC_GUARD(g_dwErrorState, "g_dwErrorState");
-static uint32_t gbFogErrorManagerInitialized = 0; D2_STATIC_GUARD(gbFogErrorManagerInitialized, "gbFogErrorManagerInitialized");
+static uint32_t sgfInitialized = 0; D2_STATIC_GUARD(sgfInitialized, "sgfInitialized");
 
 namespace Fog::Src::ErrorManager {
 
@@ -383,7 +383,7 @@ void __stdcall InitSystemInfo() {
 // Registered with atexit. Tears down the Fog error/log subsystem and deletes the two critical sections at 0074c830 and 0074d848. Takes no arguments: the earlier EAX/ESI "parameters" were a callee-save PUSH ESI / POP ESI pair misread as inputs.
 // 1.14d mac: 002ef08e
 void ExitAtExit() {
-    if (!gbFogErrorManagerInitialized) {
+    if (!sgfInitialized) {
       return;
     }
 
@@ -393,7 +393,7 @@ void ExitAtExit() {
     LogManager::ExitOrCrashCleanup();
     LogManager::DeleteHighResTimerLock();
     LogManager::StopLogWriterThread();
-    /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ gbFogErrorManagerInitialized = 0;
+    /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ sgfInitialized = 0;
     DeleteCriticalSection(&gtErrorManagerCritSect1);
     /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ DeleteCriticalSection(&gtErrorManagerCritSect2);
 }
@@ -5178,7 +5178,7 @@ void __fastcall InitErrorManager(char * dwUnused1, char * szText, BOOL bLogGameS
     __frame0_t __frame0;
     uint32_t uCookie;
     void* nBadAddr;
-    if (gbFogErrorManagerInitialized) {
+    if (sgfInitialized) {
       if (bLogGameStrartupInfo) {
         Source::SFile::LogFileStoreGameStartupInfo();
         return;
@@ -5209,7 +5209,7 @@ void __fastcall InitErrorManager(char * dwUnused1, char * szText, BOOL bLogGameS
       gbFogErrorManagerPadding = LogManager::IsWindowsNT();
       /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&gtErrorManagerCritSect1);
       /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&gtErrorManagerCritSect2);
-      gbFogErrorManagerInitialized = 1;
+      sgfInitialized = 1;
       LogManager::InitHighResTimer();
       __frame0.bTraceUnfreedMemory = 0;
       Storm::Source::SReg::SRegLoadValue("Diablo II", "TraceUnfreedMemory", 0, &__frame0.bTraceUnfreedMemory);
@@ -5315,7 +5315,7 @@ void SERR_SetDisplayErrorCallback(pfnBlizzardError pfnCallback) __asm__("__Z28SE
 // 1.14d mac: 002eed78
 void FOG_InitErrorManager(void* pUnused, char* szText, int bStoreStartupInfo) {
     char szSharedSupportPath[0x400];
-    if (gbFogErrorManagerInitialized) {
+    if (sgfInitialized) {
       if (bStoreStartupInfo) {
         Source::SFile::LogFileStoreGameStartupInfo();
       }
@@ -5344,7 +5344,7 @@ void FOG_InitErrorManager(void* pUnused, char* szText, int bStoreStartupInfo) {
 
     InitializeCriticalSection(&gtErrorManagerCritSect1);
     InitializeCriticalSection(&gtErrorManagerCritSect2);
-    gbFogErrorManagerInitialized = 1;
+    sgfInitialized = 1;
     LogManager::InitHighResTimer();
     Memory::InitPoolSystem(nullptr, "Global Pool System", 0x40000, 0x8000);
     SMem::InitPerfCounters();
@@ -5399,7 +5399,7 @@ static void ERRORMANAGER_OnPosixCrash(int nSignal, void* pFaultAddress) {
 void __fastcall InitErrorManager(char * dwUnused1, char * szText, BOOL bLogGameStrartupInfo) {
     static char gszFogCrashReportCustomMessage[0x400] = {};
     static char gszFogVersionString[16] = {};
-    if (gbFogErrorManagerInitialized) {
+    if (sgfInitialized) {
       if (bLogGameStrartupInfo) {
         Source::SFile::LogFileStoreGameStartupInfo();
       }
@@ -5423,7 +5423,7 @@ void __fastcall InitErrorManager(char * dwUnused1, char * szText, BOOL bLogGameS
 
     InitializeCriticalSection(&gtErrorManagerCritSect1);
     InitializeCriticalSection(&gtErrorManagerCritSect2);
-    gbFogErrorManagerInitialized = 1;
+    sgfInitialized = 1;
     LogManager::InitHighResTimer();
     Memory::InitPoolSystem(nullptr, (char*)"Global Pool System", 0x40000, 0x8000);
     SMem::InitPerfCounters();

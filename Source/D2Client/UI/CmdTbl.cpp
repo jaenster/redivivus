@@ -333,7 +333,7 @@ static int gaKeyBindingsDefault[285] = {
     -0x10000,
     0x0
 }; D2_STATIC_GUARD(gaKeyBindingsDefault, "gaKeyBindingsDefault");
-D2CmdBindingStrc gaCmdBindings[57] = {
+D2CmdBindingStrc sgtKeyFunctions[57] = {
     {
         /* .pfnHandler = */ &D2Client::CmdToggleCharScreen,
         /* .FKeyLift = */ nullptr,
@@ -619,7 +619,7 @@ D2CmdBindingStrc gaCmdBindings[57] = {
         /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     }
-}; D2_GLOBAL_GUARD(gaCmdBindings, "gaCmdBindings");
+}; D2_GLOBAL_GUARD(sgtKeyFunctions, "sgtKeyFunctions");
 static D2CmdBindingStrc gaCmdHandlerTable[57] = { {} }; D2_STATIC_GUARD(gaCmdHandlerTable, "gaCmdHandlerTable");
 static D2CmdBindingStrc gnCmdTableMax[57] = { {} }; D2_STATIC_GUARD(gnCmdTableMax, "gnCmdTableMax");
 static D2UIFlagInitStrc gsUICmdTblFlagInit[4] = {
@@ -648,7 +648,7 @@ static pfnVoidNoArgCallback sgpfnMouse3DownFn = (pfnVoidNoArgCallback)0; D2_STAT
 static pfnVoidNoArgCallback sgpfnMouse4LiftFn = (pfnVoidNoArgCallback)0; D2_STATIC_GUARD(sgpfnMouse4LiftFn, "sgpfnMouse4LiftFn");
 static D2KeyBindStrc gaKeyBindingsBackup[114] = {}; D2_STATIC_GUARD(gaKeyBindingsBackup, "gaKeyBindingsBackup");
 static pfnVoidNoArgCallback sgpfnMouse5LiftFn = (pfnVoidNoArgCallback)0; D2_STATIC_GUARD(sgpfnMouse5LiftFn, "sgpfnMouse5LiftFn");
-static D2KeyBindStrc g_KeyBindingsTable[114] = {}; D2_STATIC_GUARD(g_KeyBindingsTable, "g_KeyBindingsTable");
+static D2KeyBindStrc sgCurrCmdMapping[114] = {}; D2_STATIC_GUARD(sgCurrCmdMapping, "sgCurrCmdMapping");
 static pfnVoidNoArgCallback sgpfnMouseWheelUpFn = (pfnVoidNoArgCallback)0; D2_STATIC_GUARD(sgpfnMouseWheelUpFn, "sgpfnMouseWheelUpFn");
 static pfnVoidNoArgCallback sgpfnMouseWheelDownFn = (pfnVoidNoArgCallback)0; D2_STATIC_GUARD(sgpfnMouseWheelDownFn, "sgpfnMouseWheelDownFn");
 static pfnVoidNoArgCallback gpKeyBindingsTableEnd = (pfnVoidNoArgCallback)0; D2_STATIC_GUARD(gpKeyBindingsTableEnd, "gpKeyBindingsTableEnd");
@@ -926,7 +926,7 @@ static inline BOOL sCheckMouseButtonBinding(int32_t nCmdIndex, uint16_t nMouseBu
     switch (nMouseButton) {
       case 0x103:
       case 0x104:
-        if (gaCmdBindings[nCmdIndex].FKeyLift) {
+        if (sgtKeyFunctions[nCmdIndex].FKeyLift) {
           if (pErrorCode) {
             *pErrorCode = 0xf8a;
           }
@@ -964,46 +964,46 @@ void __stdcall RebuildDerivedBindings() {
     sgpfnMouse4LiftFn = 0;
     sgpfnMouse5DownFn = 0;
     sgpfnMouse5LiftFn = 0;
-    for (int i = 0; i < (int)(sizeof(g_KeyBindingsTable) / sizeof(g_KeyBindingsTable[0])); i++) {
-      if (g_KeyBindingsTable[i].wKeyCode > 0xdf && g_KeyBindingsTable[i].eCmd < 0x39) {
-        switch (g_KeyBindingsTable[i].wKeyCode) {
+    for (int i = 0; i < (int)(sizeof(sgCurrCmdMapping) / sizeof(sgCurrCmdMapping[0])); i++) {
+      if (sgCurrCmdMapping[i].wKeyCode > 0xdf && sgCurrCmdMapping[i].eCmd < 0x39) {
+        switch (sgCurrCmdMapping[i].wKeyCode) {
           case 0x100:
-            if (sCheckMouseButtonBinding(g_KeyBindingsTable[i].eCmd, g_KeyBindingsTable[i].wKeyCode, nullptr)) {
-              sgpfnMouse3DownFn = gaCmdBindings[g_KeyBindingsTable[i].eCmd].FKeyDown;
-              sgpfnMouse3LiftFn = gaCmdBindings[g_KeyBindingsTable[i].eCmd].FKeyLift;
+            if (sCheckMouseButtonBinding(sgCurrCmdMapping[i].eCmd, sgCurrCmdMapping[i].wKeyCode, nullptr)) {
+              sgpfnMouse3DownFn = sgtKeyFunctions[sgCurrCmdMapping[i].eCmd].FKeyDown;
+              sgpfnMouse3LiftFn = sgtKeyFunctions[sgCurrCmdMapping[i].eCmd].FKeyLift;
               break;
             }
-            g_KeyBindingsTable[i].wKeyCode = 0xffff;
+            sgCurrCmdMapping[i].wKeyCode = 0xffff;
             break;
           case 0x101:
-            if (sCheckMouseButtonBinding(g_KeyBindingsTable[i].eCmd, g_KeyBindingsTable[i].wKeyCode, nullptr)) {
-              sgpfnMouse4DownFn = gaCmdBindings[g_KeyBindingsTable[i].eCmd].FKeyDown;
-              sgpfnMouse4LiftFn = gaCmdBindings[g_KeyBindingsTable[i].eCmd].FKeyLift;
+            if (sCheckMouseButtonBinding(sgCurrCmdMapping[i].eCmd, sgCurrCmdMapping[i].wKeyCode, nullptr)) {
+              sgpfnMouse4DownFn = sgtKeyFunctions[sgCurrCmdMapping[i].eCmd].FKeyDown;
+              sgpfnMouse4LiftFn = sgtKeyFunctions[sgCurrCmdMapping[i].eCmd].FKeyLift;
               break;
             }
-            g_KeyBindingsTable[i].wKeyCode = 0xffff;
+            sgCurrCmdMapping[i].wKeyCode = 0xffff;
             break;
           case 0x102:
-            if (sCheckMouseButtonBinding(g_KeyBindingsTable[i].eCmd, g_KeyBindingsTable[i].wKeyCode, nullptr)) {
-              sgpfnMouse5DownFn = gaCmdBindings[g_KeyBindingsTable[i].eCmd].FKeyDown;
-              sgpfnMouse5LiftFn = gaCmdBindings[g_KeyBindingsTable[i].eCmd].FKeyLift;
+            if (sCheckMouseButtonBinding(sgCurrCmdMapping[i].eCmd, sgCurrCmdMapping[i].wKeyCode, nullptr)) {
+              sgpfnMouse5DownFn = sgtKeyFunctions[sgCurrCmdMapping[i].eCmd].FKeyDown;
+              sgpfnMouse5LiftFn = sgtKeyFunctions[sgCurrCmdMapping[i].eCmd].FKeyLift;
               break;
             }
-            g_KeyBindingsTable[i].wKeyCode = 0xffff;
+            sgCurrCmdMapping[i].wKeyCode = 0xffff;
             break;
           case 0x103:
-            if (sCheckMouseButtonBinding(g_KeyBindingsTable[i].eCmd, g_KeyBindingsTable[i].wKeyCode, nullptr)) {
-              sgpfnMouseWheelUpFn = gaCmdBindings[g_KeyBindingsTable[i].eCmd].FKeyDown;
+            if (sCheckMouseButtonBinding(sgCurrCmdMapping[i].eCmd, sgCurrCmdMapping[i].wKeyCode, nullptr)) {
+              sgpfnMouseWheelUpFn = sgtKeyFunctions[sgCurrCmdMapping[i].eCmd].FKeyDown;
               break;
             }
-            g_KeyBindingsTable[i].wKeyCode = 0xffff;
+            sgCurrCmdMapping[i].wKeyCode = 0xffff;
             break;
           case 0x104:
-            if (sCheckMouseButtonBinding(g_KeyBindingsTable[i].eCmd, g_KeyBindingsTable[i].wKeyCode, nullptr)) {
-              sgpfnMouseWheelDownFn = gaCmdBindings[g_KeyBindingsTable[i].eCmd].FKeyDown;
+            if (sCheckMouseButtonBinding(sgCurrCmdMapping[i].eCmd, sgCurrCmdMapping[i].wKeyCode, nullptr)) {
+              sgpfnMouseWheelDownFn = sgtKeyFunctions[sgCurrCmdMapping[i].eCmd].FKeyDown;
               break;
             }
-            g_KeyBindingsTable[i].wKeyCode = 0xffff;
+            sgCurrCmdMapping[i].wKeyCode = 0xffff;
             break;
         }
       }
@@ -1039,7 +1039,7 @@ static HANDLE sGetKeyFileHandle(DWORD dwDesiredAccess, DWORD dwCreationDispositi
     return hFile;
 }
 
-// Serializes the global key-bindings table (g_KeyBindingsTable, 0x474 bytes, 0x11d entries) to two files: the user's active key file (via GetKeyFileHandle) and the install-directory "default.key" fallback. Writes a header with signature 0x5357 and version 0x25 before the binding data.
+// Serializes the global key-bindings table (sgCurrCmdMapping, 0x474 bytes, 0x11d entries) to two files: the user's active key file (via GetKeyFileHandle) and the install-directory "default.key" fallback. Writes a header with signature 0x5357 and version 0x25 before the binding data.
 // 1.14d mac: 000a1f1e
 void __stdcall WriteKeyFile() {
     D2KeyFileStrc sKeyFile;
@@ -1057,7 +1057,7 @@ void __stdcall WriteKeyFile() {
       sKeyFile.aBindings[i].wKeyCode = 0xffff;
     }
 
-    memcpy(sKeyFile.aBindings, g_KeyBindingsTable, sizeof(sKeyFile.aBindings));
+    memcpy(sKeyFile.aBindings, sgCurrCmdMapping, sizeof(sKeyFile.aBindings));
     Fog::Source::SFile::WriteFileThunk(hFile, &sKeyFile, 0x476, &nWritten, nullptr);
     Fog::Source::SFile::Win32CloseHandle(hFile);
     Fog::Source::SFile::GetInstallPath(szInstallPath, 0xdc);
@@ -1075,7 +1075,7 @@ void __stdcall WriteKeyFile() {
     sKeyFileHeader.wVersion = 0x25;
     sKeyFileHeader.wDataSize = 0x47a;
     Fog::Source::SFile::WriteFileThunk(hFile, &sKeyFileHeader, 6, &nWritten, nullptr);
-    Fog::Source::SFile::WriteFileThunk(hFile, g_KeyBindingsTable, 0x474, &nWritten, nullptr);
+    Fog::Source::SFile::WriteFileThunk(hFile, sgCurrCmdMapping, 0x474, &nWritten, nullptr);
     Fog::Source::SFile::Win32CloseHandle(hFile);
 }
 
@@ -1134,31 +1134,31 @@ static void LoadDefaultKeyBindingsOnly(DWORD bUseInstallDir) {
 void __fastcall ResetKeyBindingsToDefaults(DWORD bUseInstallDir) {
     int nCount;
     LoadDefaultKeyBindings(bUseInstallDir);
-    uint16_t* pWKeyCode = &g_KeyBindingsTable[0].wKeyCode;
+    uint16_t* pWKeyCode = &sgCurrCmdMapping[0].wKeyCode;
     do {
       *pWKeyCode = 0xffff;
       pWKeyCode += 5;
-    } while ((intptr_t)pWKeyCode < (intptr_t)((char*)&g_KeyBindingsTable + sizeof(g_KeyBindingsTable) + 4));
+    } while ((intptr_t)pWKeyCode < (intptr_t)((char*)&sgCurrCmdMapping + sizeof(sgCurrCmdMapping) + 4));
 
     int* pSrcDefault = gaKeyBindingsDefault;
-    D2KeyBindStrc* pDstBinding = g_KeyBindingsTable;
-    memcpy(pDstBinding, pSrcDefault, sizeof(g_KeyBindingsTable));
+    D2KeyBindStrc* pDstBinding = sgCurrCmdMapping;
+    memcpy(pDstBinding, pSrcDefault, sizeof(sgCurrCmdMapping));
     RebuildDerivedBindings();
 }
 
 // 1.14d mac: 000a1960
 uint16_t __fastcall GetKeyForCommand(int32_t nCmdIndex, int32_t nSlot) {
     int nIndex = 0;
-    PD2KeyBindSlot pBinding = &g_KeyBindingsTable[0].nSlot;
+    PD2KeyBindSlot pBinding = &sgCurrCmdMapping[0].nSlot;
     while (((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->eCmd != nCmdIndex || ((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->nSlot != nSlot) {
       pBinding = (PD2KeyBindSlot)((char*)pBinding + 10);
       nIndex++;
-      if ((intptr_t)pBinding >= (intptr_t)((char*)&g_KeyBindingsTable + sizeof(g_KeyBindingsTable) + 6)) {
+      if ((intptr_t)pBinding >= (intptr_t)((char*)&sgCurrCmdMapping + sizeof(sgCurrCmdMapping) + 6)) {
         return 0xffff;
       }
     }
 
-    return g_KeyBindingsTable[nIndex].wKeyCode;
+    return sgCurrCmdMapping[nIndex].wKeyCode;
 }
 
 // 1.14d mac: 000a199c
@@ -1384,7 +1384,7 @@ BOOL __fastcall SetKeyBinding(int32_t nCmdIndex, int32_t nSlot, uint32_t nKeyCod
       if (!sCheckMouseButtonBinding(nCmdIndex, wKeyCode, pErrorCode)) {
         return 0;
       }
-      bError = wKeyCode == 0x2c && gaCmdBindings[nCmdIndex].FKeyDown;
+      bError = wKeyCode == 0x2c && sgtKeyFunctions[nCmdIndex].FKeyDown;
     }
     if (bError) {
       if (pErrorCode) {
@@ -1393,22 +1393,22 @@ BOOL __fastcall SetKeyBinding(int32_t nCmdIndex, int32_t nSlot, uint32_t nKeyCod
       return 0;
     }
 
-    int nClearedIndex = (int)_countof(g_KeyBindingsTable);
-    for (int i = 0; i < (int)_countof(g_KeyBindingsTable); i++) {
-      if (g_KeyBindingsTable[i].wKeyCode == wKeyCode) {
-        g_KeyBindingsTable[i].wKeyCode = 0xffff;
+    int nClearedIndex = (int)_countof(sgCurrCmdMapping);
+    for (int i = 0; i < (int)_countof(sgCurrCmdMapping); i++) {
+      if (sgCurrCmdMapping[i].wKeyCode == wKeyCode) {
+        sgCurrCmdMapping[i].wKeyCode = 0xffff;
         nClearedIndex = i;
         break;
       }
     }
-    for (int i = 0; i < (int)_countof(g_KeyBindingsTable); i++) {
-      if (g_KeyBindingsTable[i].eCmd == nCmdIndex && g_KeyBindingsTable[i].nSlot == nSlot) {
-        g_KeyBindingsTable[i].wKeyCode = wKeyCode;
+    for (int i = 0; i < (int)_countof(sgCurrCmdMapping); i++) {
+      if (sgCurrCmdMapping[i].eCmd == nCmdIndex && sgCurrCmdMapping[i].nSlot == nSlot) {
+        sgCurrCmdMapping[i].wKeyCode = wKeyCode;
         return 1;
       }
     }
-    if (nClearedIndex != (int)_countof(g_KeyBindingsTable)) {
-      g_KeyBindingsTable[nClearedIndex].wKeyCode = wKeyCode;
+    if (nClearedIndex != (int)_countof(sgCurrCmdMapping)) {
+      sgCurrCmdMapping[nClearedIndex].wKeyCode = wKeyCode;
     }
     return 0;
 }
@@ -1416,7 +1416,7 @@ BOOL __fastcall SetKeyBinding(int32_t nCmdIndex, int32_t nSlot, uint32_t nKeyCod
 // 1.14d mac: 000a1ec1
 void __stdcall AcceptKeyBindings() {
     int nCount;
-    D2KeyBindStrc* pSrc = g_KeyBindingsTable;
+    D2KeyBindStrc* pSrc = sgCurrCmdMapping;
     D2KeyBindStrc* pDst = gaKeyBindingsBackup;
     memcpy(pDst, pSrc, sizeof(gaKeyBindingsBackup));
     RebuildDerivedBindings();
@@ -1432,37 +1432,37 @@ void __stdcall SaveKeyBindings() {
 void __stdcall RevertKeyBindings() {
     int nCount;
     uint32_t* pSrc = (uint32_t*)gaKeyBindingsBackup;
-    uint32_t* pDst = (uint32_t*)g_KeyBindingsTable;
-    memcpy(pDst, pSrc, sizeof(g_KeyBindingsTable));
+    uint32_t* pDst = (uint32_t*)sgCurrCmdMapping;
+    memcpy(pDst, pSrc, sizeof(sgCurrCmdMapping));
     RebuildDerivedBindings();
 }
 
 // 1.14d mac: 000a2198
 void __fastcall UnbindCommand(int32_t nCmdIndex, int32_t nSlot) {
-    PD2KeyBindSlot pBinding = &g_KeyBindingsTable[0].nSlot;
+    PD2KeyBindSlot pBinding = &sgCurrCmdMapping[0].nSlot;
     do {
       if (nCmdIndex == ((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->eCmd && nSlot == ((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->nSlot) {
         ((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->wKeyCode = 0xffff;
       }
 
       pBinding = (PD2KeyBindSlot)((char*)pBinding + 10);
-    } while ((intptr_t)pBinding < (intptr_t)((char*)&g_KeyBindingsTable + sizeof(g_KeyBindingsTable) + 6));
+    } while ((intptr_t)pBinding < (intptr_t)((char*)&sgCurrCmdMapping + sizeof(sgCurrCmdMapping) + 6));
 }
 
 // 1.14d mac: 000a21cb
 uint32_t __fastcall IsCommandBound(int32_t nCmdIndex, int32_t nSlot) {
     uint16_t wKeyCode;
     int nIndex = 0;
-    PD2KeyBindSlot pBinding = &g_KeyBindingsTable[0].nSlot;
+    PD2KeyBindSlot pBinding = &sgCurrCmdMapping[0].nSlot;
     while (((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->eCmd != nCmdIndex || *pBinding != nSlot) {
       pBinding = (PD2KeyBindSlot)((char*)pBinding + sizeof(D2KeyBindStrc));
       nIndex++;
-      if ((intptr_t)pBinding >= (intptr_t)((char*)&g_KeyBindingsTable + sizeof(g_KeyBindingsTable) + offsetof(D2KeyBindStrc, nSlot))) {
+      if ((intptr_t)pBinding >= (intptr_t)((char*)&sgCurrCmdMapping + sizeof(sgCurrCmdMapping) + offsetof(D2KeyBindStrc, nSlot))) {
         wKeyCode = 0xffff;
         goto test_binding;
       }
     }
-    wKeyCode = g_KeyBindingsTable[nIndex].wKeyCode;
+    wKeyCode = sgCurrCmdMapping[nIndex].wKeyCode;
     test_binding:
     return wKeyCode != 0xffff;
 }
@@ -1471,17 +1471,17 @@ uint32_t __fastcall IsCommandBound(int32_t nCmdIndex, int32_t nSlot) {
 uint16_t * __fastcall GetKeyNameForCommand(int32_t nCmdIndex, int32_t nSlot) {
     uint16_t* pName;
     int nIndex = 0;
-    PD2KeyBindSlot pBinding = &g_KeyBindingsTable[0].nSlot;
+    PD2KeyBindSlot pBinding = &sgCurrCmdMapping[0].nSlot;
     while (((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->eCmd != nCmdIndex || ((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->nSlot != nSlot) {
       pBinding = (PD2KeyBindSlot)((char*)pBinding + 10);
       nIndex++;
-      if ((intptr_t)pBinding >= (intptr_t)((char*)&g_KeyBindingsTable + sizeof(g_KeyBindingsTable) + 6)) {
+      if ((intptr_t)pBinding >= (intptr_t)((char*)&sgCurrCmdMapping + sizeof(sgCurrCmdMapping) + 6)) {
         pName = D2Lang::StrTable::strtable::GetLocaleString(0xeb2);
         return pName;
       }
     }
 
-    uint16_t wKeyLookup = g_KeyBindingsTable[nIndex].wKeyCode;
+    uint16_t wKeyLookup = sgCurrCmdMapping[nIndex].wKeyCode;
     if (wKeyLookup == 0xffff) {
       pName = D2Lang::StrTable::strtable::GetLocaleString(0xeb2);
       return pName;
@@ -1803,11 +1803,11 @@ uint16_t * __fastcall GetKeyDescForCommand(int32_t nCmdIndex, int32_t nSlot) {
     int nIndex;
     nIndex = 0;
     PD2KeyBindSlot pBinding;
-    pBinding = &g_KeyBindingsTable[0].nSlot;
+    pBinding = &sgCurrCmdMapping[0].nSlot;
     while (((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->eCmd != nCmdIndex || ((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->nSlot != nSlot) {
       pBinding = (PD2KeyBindSlot)((char*)pBinding + 10);
       nIndex++;
-      if ((intptr_t)pBinding >= (intptr_t)((char*)&g_KeyBindingsTable + sizeof(g_KeyBindingsTable) + 6)) {
+      if ((intptr_t)pBinding >= (intptr_t)((char*)&sgCurrCmdMapping + sizeof(sgCurrCmdMapping) + 6)) {
         wKeyCode = 0xffff;
         describe_key:
         {
@@ -1912,7 +1912,7 @@ uint16_t * __fastcall GetKeyDescForCommand(int32_t nCmdIndex, int32_t nSlot) {
       }
     }
 
-    wKeyCode = g_KeyBindingsTable[nIndex].wKeyCode;
+    wKeyCode = sgCurrCmdMapping[nIndex].wKeyCode;
     goto describe_key;
 }
 
@@ -1925,9 +1925,9 @@ void __stdcall WindowsKeyPressedEvent(PARAMS * pMsg) {
     }
 
     int nIndex = 0;
-    const D2KeyBindStrc* pBinding = g_KeyBindingsTable;
-    const D2KeyBindStrc* pEnd = g_KeyBindingsTable + sizeof(g_KeyBindingsTable) / sizeof(g_KeyBindingsTable[0]);
-    while ((uint32_t)pBinding->wKeyCode != pMsg->wparam || (nCmdIndex = pBinding->eCmd , nCmdIndex == 0xffff) || nCmdIndex >= 0x39 || nCmdIndex > 0xdf || !gaCmdBindings[nCmdIndex].FKeyDown) {
+    const D2KeyBindStrc* pBinding = sgCurrCmdMapping;
+    const D2KeyBindStrc* pEnd = sgCurrCmdMapping + sizeof(sgCurrCmdMapping) / sizeof(sgCurrCmdMapping[0]);
+    while ((uint32_t)pBinding->wKeyCode != pMsg->wparam || (nCmdIndex = pBinding->eCmd , nCmdIndex == 0xffff) || nCmdIndex >= 0x39 || nCmdIndex > 0xdf || !sgtKeyFunctions[nCmdIndex].FKeyDown) {
       ++pBinding;
       ++nIndex;
       if (reinterpret_cast<intptr_t>(pBinding) >= reinterpret_cast<intptr_t>(pEnd)) {
@@ -1935,30 +1935,30 @@ void __stdcall WindowsKeyPressedEvent(PARAMS * pMsg) {
       }
     }
 
-    /* int nVirtKey for GetKeyState */ if (!((g_KeyBindingsTable[nIndex].wKeyCode != 0x73 || (sKeyState = GetKeyState(0x12) , !(sKeyState & 0x8000))) && (gbKeyBindingsEnabled != 2 || gaCmdBindings[g_KeyBindingsTable[nIndex].eCmd].nHasParam))) {
+    /* int nVirtKey for GetKeyState */ if (!((sgCurrCmdMapping[nIndex].wKeyCode != 0x73 || (sKeyState = GetKeyState(0x12) , !(sKeyState & 0x8000))) && (gbKeyBindingsEnabled != 2 || sgtKeyFunctions[sgCurrCmdMapping[nIndex].eCmd].nHasParam))) {
       return;
     }
 
-    BOOL bIsBadPtr = IsBadCodePtr((FARPROC)gaCmdBindings[g_KeyBindingsTable[nIndex].eCmd].FKeyDown);
+    BOOL bIsBadPtr = IsBadCodePtr((FARPROC)sgtKeyFunctions[sgCurrCmdMapping[nIndex].eCmd].FKeyDown);
     if (bIsBadPtr) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7f6);
       exit(-1);
     }
 
-    gaCmdBindings[g_KeyBindingsTable[nIndex].eCmd].FKeyDown();
+    sgtKeyFunctions[sgCurrCmdMapping[nIndex].eCmd].FKeyDown();
     pMsg->useresult = 1;
     pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
-// Dispatches key command by scanning g_KeyBindingsTable for matching target and valid command index (0-56). Validates function pointer via IsBadCodePtr, invokes handler from gCmdHandlerTable, then queues the command and clears skill selection. Skips execution if gKeyBindingTable._1156_4_ is 2 and command has no parameter.
+// Dispatches key command by scanning sgCurrCmdMapping for matching target and valid command index (0-56). Validates function pointer via IsBadCodePtr, invokes handler from gCmdHandlerTable, then queues the command and clears skill selection. Skips execution if gKeyBindingTable._1156_4_ is 2 and command has no parameter.
 // 1.14d mac: 000a2e86
 void __stdcall InputDispatchKeyCommand(PARAMS * pMsg) {
     int nCmdIndex;
     int nBindingIndex = 0;
-    const D2KeyBindStrc* pBinding = g_KeyBindingsTable;
-    const D2KeyBindStrc* pEnd = g_KeyBindingsTable + sizeof(g_KeyBindingsTable) / sizeof(g_KeyBindingsTable[0]);
-    while ((uint32_t)pBinding->wKeyCode != pMsg->wparam || (nCmdIndex = pBinding->eCmd , nCmdIndex == 0xffff) || nCmdIndex >= 0x39 || nCmdIndex > 0xdf || !gaCmdBindings[nCmdIndex].FKeyLift) {
+    const D2KeyBindStrc* pBinding = sgCurrCmdMapping;
+    const D2KeyBindStrc* pEnd = sgCurrCmdMapping + sizeof(sgCurrCmdMapping) / sizeof(sgCurrCmdMapping[0]);
+    while ((uint32_t)pBinding->wKeyCode != pMsg->wparam || (nCmdIndex = pBinding->eCmd , nCmdIndex == 0xffff) || nCmdIndex >= 0x39 || nCmdIndex > 0xdf || !sgtKeyFunctions[nCmdIndex].FKeyLift) {
       ++pBinding;
       ++nBindingIndex;
       if (reinterpret_cast<intptr_t>(pBinding) >= reinterpret_cast<intptr_t>(pEnd)) {
@@ -1966,17 +1966,17 @@ void __stdcall InputDispatchKeyCommand(PARAMS * pMsg) {
       }
     }
 
-    if (!(gbKeyBindingsEnabled != 2 || gaCmdBindings[g_KeyBindingsTable[nBindingIndex].eCmd].nHasParam)) {
+    if (!(gbKeyBindingsEnabled != 2 || sgtKeyFunctions[sgCurrCmdMapping[nBindingIndex].eCmd].nHasParam)) {
       return;
     }
 
-    BOOL bIsBadCode = IsBadCodePtr((FARPROC)gaCmdBindings[g_KeyBindingsTable[nBindingIndex].eCmd].FKeyLift);
+    BOOL bIsBadCode = IsBadCodePtr((FARPROC)sgtKeyFunctions[sgCurrCmdMapping[nBindingIndex].eCmd].FKeyLift);
     if (bIsBadCode) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x81c);
       exit(-1);
     }
 
-    gaCmdBindings[g_KeyBindingsTable[nBindingIndex].eCmd].FKeyLift();
+    sgtKeyFunctions[sgCurrCmdMapping[nBindingIndex].eCmd].FKeyLift();
     pMsg->useresult = 1;
     pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
@@ -2084,15 +2084,15 @@ void __stdcall LoadUserKeyBindings() {
               nCmdIndex++;
               pDstTable += 5;
               if (nCmdIndex >= 0x72) {
-                pDstTable = &g_KeyBindingsTable[0].wKeyCode;
+                pDstTable = &sgCurrCmdMapping[0].wKeyCode;
                 do {
                   *pDstTable = 0xffff;
                   pDstTable += 5;
-                } while ((intptr_t)pDstTable < (intptr_t)&g_KeyBindingsTable + 1144);
+                } while ((intptr_t)pDstTable < (intptr_t)&sgCurrCmdMapping + 1144);
 
                 pBindingRow = wFileMagic.aBindings;
-                pDstCopy = g_KeyBindingsTable;
-                memcpy(pDstCopy, pBindingRow, sizeof(g_KeyBindingsTable));
+                pDstCopy = sgCurrCmdMapping;
+                memcpy(pDstCopy, pBindingRow, sizeof(sgCurrCmdMapping));
                 RebuildDerivedBindings();
                 return;
               }
@@ -2104,14 +2104,14 @@ void __stdcall LoadUserKeyBindings() {
 
     use_default_bindings:
     LoadDefaultKeyBindings(1);
-    pDstTable = &g_KeyBindingsTable[0].wKeyCode;
+    pDstTable = &sgCurrCmdMapping[0].wKeyCode;
     do {
       *pDstTable = 0xffff;
       pDstTable += 5;
-    } while ((intptr_t)pDstTable < (intptr_t)&g_KeyBindingsTable + 1144);
+    } while ((intptr_t)pDstTable < (intptr_t)&sgCurrCmdMapping + 1144);
 
-    pBindingRow = g_KeyBindingsTable;
-    memcpy(pBindingRow, gaKeyBindingsDefault, sizeof(g_KeyBindingsTable));
+    pBindingRow = sgCurrCmdMapping;
+    memcpy(pBindingRow, gaKeyBindingsDefault, sizeof(sgCurrCmdMapping));
     RebuildDerivedBindings();
     WriteKeyFile();
 }

@@ -269,7 +269,7 @@ void __fastcall TSIntrusiveListClear7(StormLinkedListStrc * pListHead) {
 }
 
 void __stdcall SetAppModeContinue() {
-    ClientModeInGame::gdwAppMode = APPMODE_CONTINUE;
+    ClientModeInGame::gnAppMode = APPMODE_CONTINUE;
 }
 
 void __thiscall TimerInitWithTickCount(uint32_t * pTimerStruct, uint32_t dwDurationMs) {
@@ -3054,12 +3054,12 @@ BOOL __stdcall RegisterCmdLineLngOption() {
 }
 
 void __stdcall FreeLanguage() {
-    if (Lng::ghLngLibrary) {
-      /* HMODULE hLibModule for FreeLibrary */ FreeLibrary(Lng::ghLngLibrary);
+    if (Lng::sghLNGInstance) {
+      /* HMODULE hLibModule for FreeLibrary */ FreeLibrary(Lng::sghLNGInstance);
     }
 
     ghAccelTable = (HACCEL)0x0;
-    Lng::ghLngLibrary = (HMODULE)0x0;
+    Lng::sghLNGInstance = (HMODULE)0x0;
 }
 
 void __fastcall Unknown10(D2IniConfigStrc * pIni) {

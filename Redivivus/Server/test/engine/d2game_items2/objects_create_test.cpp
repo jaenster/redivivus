@@ -137,7 +137,7 @@ TEST_CASE("d2game items2: a random sparkly chest outside the Maggot Lair is mark
     const int kDefault[13] = {5, 6, 0x8b, 0x8c, 0x8d, 0x90, 0xb0, 0xb1, 0xc6, 0xf0, 0xf1, 0xf2, 0xf3};
     for (int nTry = 0; nTry < 8; nTry++) {
         UnitScope tScope;
-        // Index 6 of RandomObjectsInit: CreateRandomSparklyChest (mac 001ee131).
+        // Index 6 of sgPresetStuff: CreateRandomSparklyChest (mac 001ee131).
         UNIT * pChest = Obj::InitUnitObject(w.pGame, w.pRoom, 0x244, w.nX + 4, w.nY + 4, 0);
         REQUIRE(pChest != nullptr);
         CHECK(Contains(kDefault, 13, (int)pChest->nClassId));

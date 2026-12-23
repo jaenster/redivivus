@@ -30,7 +30,6 @@
 
 static unsigned int gDelim_A_Act = 0x4341; D2_STATIC_GUARD(gDelim_A_Act, "gDelim_A_Act");
 static char gDelim_n_NpcClass[4] = { 'n', 'p', 'c', '\x00' }; D2_STATIC_GUARD(gDelim_n_NpcClass, "gDelim_n_NpcClass");
-static D2MonItemPercentTxt * pMonItemPercentTxt = 0; D2_STATIC_GUARD(pMonItemPercentTxt, "pMonItemPercentTxt");
 static D2UniqueNameTablesStrc gsTxtUniqueNameTables = {}; D2_STATIC_GUARD(gsTxtUniqueNameTables, "gsTxtUniqueNameTables");
 static unsigned int gnAutoItemTypeTCCount = {}; D2_STATIC_GUARD(gnAutoItemTypeTCCount, "gnAutoItemTypeTCCount");
 static unsigned short gwMonsterTblsDefaultId = {}; D2_STATIC_GUARD(gwMonsterTblsDefaultId, "gwMonsterTblsDefaultId");
@@ -643,7 +642,7 @@ void __fastcall CompileUniqueTitleTxt(D2PoolManagerStrc * pMemory, char * szText
 
 // The walk steps a whole record view one table pointer at a time, so anSize[0] of the view is
 // anSize[i] only while a pointer and an int have one size: on 64-bit it would reach anSize[2]
-// and then 8 bytes past the record (the low half of pMonItemPercentTxt). There each table is
+// and then 8 bytes past the record (the low half of sgtMonItemPercentDataTblDesc.ptPercent). There each table is
 // indexed.
 // 1.14d mac: 001480df
 void __stdcall UnloadUniqueMonsterNameTables() {
@@ -1261,12 +1260,12 @@ void __fastcall LoadMonItemPercentTxt(D2PoolManagerStrc * pMemory) {
       {"ComponentPercent", FIELDTYPE_CHAR, 0, 3, 0},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    pMonItemPercentTxt = (D2MonItemPercentTxt*)DataTbls::CompileTxt(pMemory, "monitempercent", aFields, (int*)&gnMonItemPercentTxtRecordCount, 4);
+    sgtMonItemPercentDataTblDesc.ptPercent = (D2MonItemPercentTxt*)DataTbls::CompileTxt(pMemory, "monitempercent", aFields, (int*)&sgtMonItemPercentDataTblDesc.nSize, 4);
 }
 
 // 1.14d mac: 001491d7
 void __stdcall UnloadMonItemPercentTxt() {
-    DataTbls::UnloadBin(pMonItemPercentTxt);
+    DataTbls::UnloadBin(sgtMonItemPercentDataTblDesc.ptPercent);
 }
 
 } // namespace D2Common::DATATBLS::MonsterTbls
@@ -1276,7 +1275,7 @@ void __stdcall UnloadMonItemPercentTxt() {
 namespace D2Common::DATATBLS::ItemTbls {
 
 void * __stdcall GetMonItemPercentDataTables() {
-    return &MonsterTbls::gnMonItemPercentTxtRecordCount;
+    return &MonsterTbls::sgtMonItemPercentDataTblDesc.nSize;
 }
 
 } // namespace D2Common::DATATBLS::ItemTbls
@@ -1284,19 +1283,19 @@ void * __stdcall GetMonItemPercentDataTables() {
 namespace D2Common::DATATBLS::MonsterTbls {
 
 D2MonItemPercentTxt * __stdcall GetMonItemPercentTxtRecord(int32_t nRecordId) {
-    if (!(nRecordId < (int)gnMonItemPercentTxtRecordCount && nRecordId != -1)) {
+    if (!(nRecordId < (int)sgtMonItemPercentDataTblDesc.nSize && nRecordId != -1)) {
       return nullptr;
     }
-    if (!pMonItemPercentTxt) {
+    if (!sgtMonItemPercentDataTblDesc.ptPercent) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6dc);
       exit(-1);
     } else {
-      if (!(pMonItemPercentTxt + nRecordId)) {
+      if (!(sgtMonItemPercentDataTblDesc.ptPercent + nRecordId)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6dd);
         exit(-1);
       }
 
-      return pMonItemPercentTxt + nRecordId;
+      return sgtMonItemPercentDataTblDesc.ptPercent + nRecordId;
     }
 
     return nullptr;

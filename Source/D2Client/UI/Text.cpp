@@ -5912,18 +5912,13 @@ void __stdcall DrawScrollBackground() {
 // 1.14d mac: 000f2fad
 void __stdcall DrawQuestScrollAnimation(int32_t bDraw) {
     // Static local variables (originally global data)
-    static int gaTextDrawAnimPos[10] = {
-    0xf2,
-    0x68,
-    0xff,
-    0xde,
-    0x94,
-    0x136,
-    0x2f,
-    0xde,
-    0x4b,
-    0x68
-}; D2_STATIC_GUARD(gaTextDrawAnimPos, "D2Client::UI::Text::DrawQuestScrollAnimation::gaTextDrawAnimPos");
+    static POINT sgRunePos[5] = {
+      { 0xf2, 0x68 },
+      { 0xff, 0xde },
+      { 0x94, 0x136 },
+      { 0x2f, 0xde },
+      { 0x4b, 0x68 }
+    }; D2_STATIC_GUARD(sgRunePos, "D2Client::UI::Text::DrawQuestScrollAnimation::sgRunePos");
     static int gaTextAnimBounds[10] = {
     0x12f,
     0xa1,
@@ -5987,12 +5982,12 @@ void __stdcall DrawQuestScrollAnimation(int32_t bDraw) {
 
         uint16_t nLineValue = gnQuestScrollLine[nFrameIdx];
         if (nLineValue < 6) {
-          if (nLineValue >= 5) {
+          if (nLineValue >= _countof(sgRunePos)) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1673);
             exit(-1);
           }
 
-          D2gfx::D2GFX::DrawImage(&sGfxData, gaTextDrawAnimPos[nLineValue * 2] + Inv::gnPanelOffsetX, gaTextDrawAnimPos[nLineValue * 2 + 1] - Inv::gnPanelOffsetY, -1, eDrawMode, nullptr);
+          D2gfx::D2GFX::DrawImage(&sGfxData, sgRunePos[nLineValue].x + Inv::gnPanelOffsetX, sgRunePos[nLineValue].y - Inv::gnPanelOffsetY, -1, eDrawMode, nullptr);
           D2GfxDataStrc sOverlay;
           memset(&sOverlay, 0, sizeof(sOverlay));
           sOverlay.pDC6 = gpQuestScrollImageTop;

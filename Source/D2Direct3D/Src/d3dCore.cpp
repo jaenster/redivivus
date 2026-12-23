@@ -70,7 +70,7 @@ typedef HRESULT (__stdcall *dt_df2bbc22)(void * This, void * lpD3DTexture);
 typedef HRESULT (__stdcall *D3DVB_Lock)(void * This, DWORD dwFlags, void * * lplpData, DWORD * lpdwSize);
 #endif
 
-static BOOL g_bD3DCoreInitialized = 0; D2_STATIC_GUARD(g_bD3DCoreInitialized, "g_bD3DCoreInitialized");
+static BOOL sgfInitialized = 0; D2_STATIC_GUARD(sgfInitialized, "sgfInitialized");
 
 namespace D2Direct3D::Renderer {
 
@@ -529,7 +529,7 @@ int ClearAndFlip() {
 
 // @sourcefile .\Src\d3dCore.cpp
 BOOL Release() {
-    if (g_bD3DCoreInitialized) {
+    if (sgfInitialized) {
       ReleaseSmackerBuffer();
       ReleaseDevice();
       gnGlideWindowHandle = (HWND)0x0;
@@ -547,7 +547,7 @@ BOOL Release() {
         RENDERER_SelectedRendererCore = 0;
       }
 
-      g_bD3DCoreInitialized = 0;
+      sgfInitialized = 0;
     }
 
     return 1;
@@ -714,7 +714,7 @@ BOOL __fastcall InitPerspective(D2GfxSettingsStrc * pSettings, ::D2GfxHelperStrc
     DWORD dwResult;
     uint8_t ddDeviceIdentifier[2128];
     IDirectDraw1* lpDD = 0;
-    if (g_bD3DCoreInitialized) {
+    if (sgfInitialized) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x687);
       exit(-1);
     }
@@ -752,7 +752,7 @@ BOOL __fastcall InitPerspective(D2GfxSettingsStrc * pSettings, ::D2GfxHelperStrc
     }
 
     atexit((void (__cdecl *)())(BOOL (*)())Renderer::ReleaseThunk);
-    g_bD3DCoreInitialized = 1;
+    sgfInitialized = 1;
     InitLightingTable();
     InitPerspectiveTransformTable();
     InitPerspectiveVertexBuffer();

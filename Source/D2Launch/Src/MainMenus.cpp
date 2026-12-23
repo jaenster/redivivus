@@ -4060,8 +4060,9 @@ static ::D2WinTimer * gpMainMenuTcpIpTimerControl = 0; D2_STATIC_GUARD(gpMainMen
 // also labelled: gpBNetCharNameInputControl
 static ::D2WinButton * gpCtlCreateCharLadderCheckbox = 0; D2_STATIC_GUARD(gpCtlCreateCharLadderCheckbox, "gpCtlCreateCharLadderCheckbox");
 static ::D2WinEditBox * gpaCharNameBuffers = 0; D2_STATIC_GUARD(gpaCharNameBuffers, "gpaCharNameBuffers");
-static D2ControlStrc * FORMS_pListExEx[64] = {}; D2_STATIC_GUARD(FORMS_pListExEx, "FORMS_pListExEx");
-static D2ControlStrc * FORMS_pList[64] = {}; D2_STATIC_GUARD(FORMS_pList, "FORMS_pList");
+enum { MAX_CHILDREN = 0x40 };
+static D2ControlStrc * FORMS_pListExEx[MAX_CHILDREN] = {}; D2_STATIC_GUARD(FORMS_pListExEx, "FORMS_pListExEx");
+static D2ControlStrc * FORMS_pList[MAX_CHILDREN] = {}; D2_STATIC_GUARD(FORMS_pList, "FORMS_pList");
 char gszPasswordChangeNewPasswordMB[24] = {}; D2_GLOBAL_GUARD(gszPasswordChangeNewPasswordMB, "gszPasswordChangeNewPasswordMB");
 static ::D2WinTextBox * gpCtlCreateCharExpClassPanel = 0; D2_STATIC_GUARD(gpCtlCreateCharExpClassPanel, "gpCtlCreateCharExpClassPanel");
 static D2ControlStrc * gaAnimImgCharCreateByClass[7] = {}; D2_STATIC_GUARD(gaAnimImgCharCreateByClass, "gaAnimImgCharCreateByClass");
@@ -4192,8 +4193,8 @@ uint8_t gbCdCheckPassed[25] = {}; D2_GLOBAL_GUARD(gbCdCheckPassed, "gbCdCheckPas
 #else
 uint32_t gbCdCheckPassed[25] = {}; D2_GLOBAL_GUARD(gbCdCheckPassed, "gbCdCheckPassed");
 #endif
-static int FORMS_nListExExCount = 0; D2_STATIC_GUARD(FORMS_nListExExCount, "FORMS_nListExExCount");
-static int FORMS_nListCount = 0; D2_STATIC_GUARD(FORMS_nListCount, "FORMS_nListCount");
+static int sgnNumChildren = 0; D2_STATIC_GUARD(sgnNumChildren, "sgnNumChildren");
+static int sgnNumSubChildren = 0; D2_STATIC_GUARD(sgnNumSubChildren, "sgnNumSubChildren");
 static uint32_t gbMainMenuUIActive = 0; D2_STATIC_GUARD(gbMainMenuUIActive, "gbMainMenuUIActive");
 static ::D2WinEditBox * gpMainMenuFormPtrs = 0; D2_STATIC_GUARD(gpMainMenuFormPtrs, "gpMainMenuFormPtrs");
 // also labelled: gnMainMenuCreditsLineHeights
@@ -4619,46 +4620,46 @@ void __stdcall ResetFecharPalette() {
 
 // 1.14d mac: 002c42a3
 D2ControlStrc * __fastcall FormsCreateAnyFormFromList(int32_t nFormIndex) {
-    if (FORMS_nListCount >= 0x40) {
+    if (sgnNumSubChildren >= MAX_CHILDREN) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x610);
       exit(-1);
     }
 
     D2ControlStrc* pForm = D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms + nFormIndex);
-    FORMS_pList[FORMS_nListCount] = pForm;
-    FORMS_nListCount++;
+    FORMS_pList[sgnNumSubChildren] = pForm;
+    sgnNumSubChildren++;
     return pForm;
 }
 
 // 1.14d mac: 002c430c
 void __stdcall FormsFreeList() {
     int nIndex = 0;
-    if (FORMS_nListCount > 0) {
+    if (sgnNumSubChildren > 0) {
       D2ControlStrc** pForm;
       pForm = FORMS_pList;
       do {
         D2Win::Src::D2WinMain::FormsFreeAnyForm(pForm);
         nIndex++;
         pForm++;
-      } while (nIndex < FORMS_nListCount);
+      } while (nIndex < sgnNumSubChildren);
 
-      FORMS_nListCount = 0;
+      sgnNumSubChildren = 0;
       return;
     }
 
-    FORMS_nListCount = 0;
+    sgnNumSubChildren = 0;
 }
 
 // 1.14d mac: 002c4355
 D2ControlStrc * __fastcall FormsCreateAnyFormFromListExEx(int32_t nFormIndex) {
-    if (FORMS_nListExExCount >= 0x40) {
+    if (sgnNumChildren >= MAX_CHILDREN) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x627);
       exit(-1);
     }
 
     D2ControlStrc* pForm = D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms + nFormIndex);
-    FORMS_pListExEx[FORMS_nListExExCount] = pForm;
-    FORMS_nListExExCount++;
+    FORMS_pListExEx[sgnNumChildren] = pForm;
+    sgnNumChildren++;
     return pForm;
 }
 
@@ -4670,29 +4671,29 @@ void __stdcall FormsFreeLists() {
 
     D2ControlStrc** ppForm;
     int i = 0;
-    if (FORMS_nListExExCount > 0) {
+    if (sgnNumChildren > 0) {
       ppForm = FORMS_pListExEx;
       do {
         D2Win::Src::D2WinMain::FormsFreeAnyForm(ppForm);
         i++;
         ppForm++;
-      } while (i < FORMS_nListExExCount);
+      } while (i < sgnNumChildren);
     }
 
     i = 0;
     gbMainMenuStateTransition = 0;
     gbMainMenuFormsDestroyInProgress = 0;
-    FORMS_nListExExCount = 0;
-    if (FORMS_nListCount > 0) {
+    sgnNumChildren = 0;
+    if (sgnNumSubChildren > 0) {
       ppForm = FORMS_pList;
       do {
         D2Win::Src::D2WinMain::FormsFreeAnyForm(ppForm);
         i++;
         ppForm++;
-      } while (i < FORMS_nListCount);
+      } while (i < sgnNumSubChildren);
     }
 
-    FORMS_nListCount = 0;
+    sgnNumSubChildren = 0;
     D2Win::Src::D2WinMain::SetBackgroundDC6(nullptr);
     if (gnPaletteLoadedFlag) {
       SetPaletteForDraw("palette\\fechar\\pal.dat", "palette\\fechar\\pal.pl2");
@@ -5284,7 +5285,7 @@ BOOL __stdcall OnPressCreateBattleNetAccount(D2ControlMsg * pControlMsg) {
 BOOL __stdcall ScrollListExUp(D2ControlMsg * pControlMsg) {
     int32_t nLine;
     ::D2WinTextBox* ppForm = nullptr;
-    for (int i = 0; i <= FORMS_nListExExCount; i++) {
+    for (int i = 0; i <= sgnNumChildren; i++) {
       ppForm = (::D2WinTextBox*)FORMS_pListExEx[i];
       if (D2Win::Src::D2WinMain::ControlGetType((D2ControlStrc*)ppForm) == D2WIN_TEXTBOX) {
         break;
@@ -5307,7 +5308,7 @@ BOOL __stdcall ScrollListExUp(D2ControlMsg * pControlMsg) {
 // 1.14d mac: 002c2528
 BOOL __stdcall ScrollListExDown(D2ControlMsg * pControlMsg) {
     ::D2WinTextBox* pTextBox = nullptr;
-    for (int i = 0; i <= FORMS_nListExExCount; i++) {
+    for (int i = 0; i <= sgnNumChildren; i++) {
       pTextBox = (::D2WinTextBox*)FORMS_pListExEx[i];
       if (D2Win::Src::D2WinMain::ControlGetType((D2ControlStrc*)pTextBox) == D2WIN_TEXTBOX) {
         break;
@@ -8053,14 +8054,14 @@ BOOL __stdcall UIMenuAndOneMorePleaseWait(D2ControlMsg * pControlMsg) {
 #else
 // FormsCreateAnyFormFromList as the original expands it in place (forced: VC8 does not inline a callee that halts).
 static D2_FORCEINLINE D2ControlStrc * FORMS_CreateAnyFormFromListInline(int32_t nFormIndex) {
-    if (FORMS_nListCount >= 0x40) {
+    if (sgnNumSubChildren >= MAX_CHILDREN) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x610);
       exit(-1);
     }
 
     D2ControlStrc* pForm = D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms + nFormIndex);
-    FORMS_pList[FORMS_nListCount] = pForm;
-    FORMS_nListCount++;
+    FORMS_pList[sgnNumSubChildren] = pForm;
+    sgnNumSubChildren++;
     return pForm;
 }
 
@@ -8095,11 +8096,11 @@ BOOL __stdcall UIMenuAndOneMorePleaseWait(D2ControlMsg * pControlMsg) {
     if (dwFreeClusters * dwBytesPerSector * dwSectorsPerCluster < 5000) {
       uint16_t* wszWaitText = D2Lang::StrTable::strtable::GetLocaleString(0x141d);
       // FormsFreeList, expanded in place as in the original.
-      for (int nIndex = 0; nIndex < FORMS_nListCount; nIndex++) {
+      for (int nIndex = 0; nIndex < sgnNumSubChildren; nIndex++) {
         D2Win::Src::D2WinMain::FormsFreeAnyForm(&FORMS_pList[nIndex]);
       }
 
-      FORMS_nListCount = 0;
+      sgnNumSubChildren = 0;
       ::D2WinTextBox* pTextForm;
       if (gnIsFecharPalette) {
         pBgForm = FORMS_CreateAnyFormFromListInline(0xf7);

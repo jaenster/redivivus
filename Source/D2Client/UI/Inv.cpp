@@ -177,7 +177,7 @@ static ::UNIT * pItemToDescribe = 0; D2_STATIC_GUARD(pItemToDescribe, "pItemToDe
 } // namespace D2Client::UI::Inv
 static ::UNIT * gpInvHoveredItem = 0; D2_STATIC_GUARD(gpInvHoveredItem, "gpInvHoveredItem");
 static uint8_t CurrentInventoryPage = 0; D2_STATIC_GUARD(CurrentInventoryPage, "CurrentInventoryPage");
-static uint8_t TypeOfShopMaybe = 0; D2_STATIC_GUARD(TypeOfShopMaybe, "TypeOfShopMaybe");
+static uint8_t sgbNPCMaxPages = 0; D2_STATIC_GUARD(sgbNPCMaxPages, "sgbNPCMaxPages");
 static uint32_t gnInvShopPage = 0; D2_STATIC_GUARD(gnInvShopPage, "gnInvShopPage");
 static uint32_t gbInvNeedsRefresh = 0; D2_STATIC_GUARD(gbInvNeedsRefresh, "gbInvNeedsRefresh");
 static uint32_t gpInvCubeImage1 = 0; D2_STATIC_GUARD(gpInvCubeImage1, "gpInvCubeImage1");
@@ -3332,7 +3332,7 @@ void __stdcall SetShopPageFromNpc(uint8_t byPage) {
       do {
         CurrentInventoryPage++;
         nTries++;
-        if (CurrentInventoryPage > TypeOfShopMaybe || CurrentInventoryPage == 0xff) {
+        if (CurrentInventoryPage > sgbNPCMaxPages || CurrentInventoryPage == 0xff) {
           CurrentInventoryPage = 0;
         }
         if (anPageItemCount[CurrentInventoryPage]) {
@@ -3534,7 +3534,7 @@ void __stdcall InitNpcButtonsByClass() {
     // codegen-chosen: whether the repair arm set the fourth button, tested after the switch
     int bFourthButtonSet = 0;
     if (nShopMode) {
-      TypeOfShopMaybe = 1;
+      sgbNPCMaxPages = 1;
       sSetNpcButtonBuy(0);
       sSetNpcButtonSell(1);
       gaNpcShopButtons[2].wStringId = 0;
@@ -3560,7 +3560,7 @@ void __stdcall InitNpcButtonsByClass() {
         case MONSTERCLASS_JAMELLA:
         case MONSTERCLASS_DREHYA:
         case MONSTERCLASS_MALAH:
-          TypeOfShopMaybe = 3;
+          sgbNPCMaxPages = 3;
           sSetNpcButtonBuy(0);
           sSetNpcButtonSell(1);
           sClearNpcButton(2);
@@ -3571,7 +3571,7 @@ void __stdcall InitNpcButtonsByClass() {
         case MONSTERCLASS_HRATLI:
         case MONSTERCLASS_HALBU:
         case MONSTERCLASS_LARZUK:
-          TypeOfShopMaybe = 3;
+          sgbNPCMaxPages = 3;
           sSetNpcButtonBuy(0);
           sSetNpcButtonSell(1);
           // codegen-chosen: the repair buttons written out field by field, as the original expands them
@@ -3947,7 +3947,7 @@ void __stdcall HandleShopLeftClick(PARAMS * pMsg) {
             }
 
             sgInventoryMode = pButton->nActionType;
-            if (TypeOfShopMaybe >= MAX_INV_PAGES) {
+            if (sgbNPCMaxPages >= MAX_INV_PAGES) {
               Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x22e0);
               exit(-1);
             }

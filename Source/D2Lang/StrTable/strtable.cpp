@@ -362,7 +362,7 @@ static uint16_t gwStrTableDefaultEncoding[256] = {
     0xed1,
     0x1ef0
 }; D2_STATIC_GUARD(gwStrTableDefaultEncoding, "gwStrTableDefaultEncoding");
-static D2LangTableEntryStrc gaLanguageTable[13] = {
+static D2LangTableEntryStrc sgLocaleTable[13] = {
     {
         /* .pszLangCode = */ (char*)"ENU",
         /* .pszLangCodeNormalized = */ (char*)"ENG",
@@ -467,7 +467,7 @@ static D2LangTableEntryStrc gaLanguageTable[13] = {
         /* .szLangTag = */ { 'R', 'K', 'o', 'k' },
         /* .dwLangId = */ 0xc
     }
-}; D2_STATIC_GUARD(gaLanguageTable, "gaLanguageTable");
+}; D2_STATIC_GUARD(sgLocaleTable, "sgLocaleTable");
 static uint16_t gcAbbrevKilSymbol = 0x4b; D2_STATIC_GUARD(gcAbbrevKilSymbol, "gcAbbrevKilSymbol");
 static uint16_t gcAbbrevMilSymbol = 0x4d; D2_STATIC_GUARD(gcAbbrevMilSymbol, "gcAbbrevMilSymbol");
 static uint16_t gcAbbrevBilSymbol = 0x42; D2_STATIC_GUARD(gcAbbrevBilSymbol, "gcAbbrevBilSymbol");
@@ -762,20 +762,20 @@ void __stdcall CalcCRC(uint16_t * pwCRC, uint8_t * pBuffer, uint32_t dwIndexStar
 }
 
 void __fastcall NormalizeLanguageCode(char * szText) {
-    for (int nIndex = 0; nIndex < (int)_countof(gaLanguageTable); nIndex++) {
-      if (!_stricmp(szText, gaLanguageTable[nIndex].pszLangCode)) {
-        strcpy(szText, gaLanguageTable[nIndex].pszLangCodeNormalized);
+    for (int nIndex = 0; nIndex < (int)_countof(sgLocaleTable); nIndex++) {
+      if (!_stricmp(szText, sgLocaleTable[nIndex].pszLangCode)) {
+        strcpy(szText, sgLocaleTable[nIndex].pszLangCodeNormalized);
         return;
       }
     }
 
-    strcpy(szText, gaLanguageTable[0].pszLangCodeNormalized);
+    strcpy(szText, sgLocaleTable[0].pszLangCodeNormalized);
 }
 
 uint32_t __fastcall GetLanguageId(char * szText) {
-    for (int nIndex = 0; nIndex < (int)(sizeof(gaLanguageTable) / sizeof(gaLanguageTable[0])); nIndex++) {
-      if (!_stricmp(szText, gaLanguageTable[nIndex].pszLangCode)) {
-        return gaLanguageTable[nIndex].dwLangId;
+    for (int nIndex = 0; nIndex < (int)(sizeof(sgLocaleTable) / sizeof(sgLocaleTable[0])); nIndex++) {
+      if (!_stricmp(szText, sgLocaleTable[nIndex].pszLangCode)) {
+        return sgLocaleTable[nIndex].eLanguage;
       }
     }
 
@@ -847,15 +847,15 @@ uint32_t __stdcall GetRegistryLanguage() {
 
 void __stdcall TablesGetLangAbbreviation(char * szOutAbbrev, int32_t nFormat) {
     uint32_t nLangCode = GetLanguageCode();
-    if (gaLanguageTable[0].dwLangId) {
+    if (sgLocaleTable[0].eLanguage) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x490);
       exit(-1);
     }
 
     int nLangIdx = 0;
     if ((int)nLangCode < 0xe) {
-      for (nLangIdx = 0; nLangIdx < (int)_countof(gaLanguageTable); nLangIdx++) {
-        if (gaLanguageTable[nLangIdx].dwLangId == nLangCode) {
+      for (nLangIdx = 0; nLangIdx < (int)_countof(sgLocaleTable); nLangIdx++) {
+        if (sgLocaleTable[nLangIdx].eLanguage == nLangCode) {
           break;
         }
       }
@@ -867,16 +867,16 @@ void __stdcall TablesGetLangAbbreviation(char * szOutAbbrev, int32_t nFormat) {
 
     switch (nFormat) {
       case 1:
-        strcpy(szOutAbbrev, gaLanguageTable[nLangIdx].pszLangNameEng);
+        strcpy(szOutAbbrev, sgLocaleTable[nLangIdx].pszLangNameEng);
         return;
       case 2:
-        strcpy(szOutAbbrev, gaLanguageTable[nLangIdx].pszLangAbbrev);
+        strcpy(szOutAbbrev, sgLocaleTable[nLangIdx].pszLangAbbrev);
         return;
       case 3:
-        *(uint32_t*)szOutAbbrev = *(uint32_t*)gaLanguageTable[nLangIdx].szLangTag;
+        *(uint32_t*)szOutAbbrev = *(uint32_t*)sgLocaleTable[nLangIdx].szLangTag;
         return;
       default:
-        strcpy(szOutAbbrev, gaLanguageTable[nLangIdx].pszLangCodeNormalized);
+        strcpy(szOutAbbrev, sgLocaleTable[nLangIdx].pszLangCodeNormalized);
         return;
     }
 }

@@ -2132,8 +2132,8 @@ struct D2ItemsEventMethodStrc {
 #ifndef D2_DEFINED_D2ItemSpellStrc
 #define D2_DEFINED_D2ItemSpellStrc
 struct D2ItemSpellStrc {
-    /* 0x00 */ BOOL (__fastcall *pSpellInit)(::SGAMEDATA *, struct UNIT *, struct UNIT *, struct UNIT *, int, int, eD2Skills);
-    /* 0x04 */ BOOL (__fastcall *pSpellDestroy)(::SGAMEDATA *, struct UNIT *, struct UNIT *, struct UNIT *, int, int, eD2Skills);
+    /* 0x00 */ BOOL (__fastcall *pfnSpellInit)(::SGAMEDATA *, struct UNIT *, struct UNIT *, struct UNIT *, int, int, eD2Skills);
+    /* 0x04 */ BOOL (__fastcall *pfnSpell)(::SGAMEDATA *, struct UNIT *, struct UNIT *, struct UNIT *, int, int, eD2Skills);
 };
 #endif // D2_DEFINED_D2ItemSpellStrc
 #ifndef D2_DEFINED_D2ItemsTableStrc

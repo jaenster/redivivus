@@ -1568,7 +1568,8 @@ static int32_t gnLadderEntryTotal = 0; D2_STATIC_GUARD(gnLadderEntryTotal, "gnLa
 static int32_t gnLadderListRowCount = 0; D2_STATIC_GUARD(gnLadderListRowCount, "gnLadderListRowCount");
 ::D2WinButton * gaChatUserListButtonArray[11] = {}; D2_GLOBAL_GUARD(gaChatUserListButtonArray, "gaChatUserListButtonArray");
 uint32_t gbChatOptionButtonState = 0; D2_GLOBAL_GUARD(gbChatOptionButtonState, "gbChatOptionButtonState");
-static D2ControlStrc * FORMS_pListEx[32] = {}; D2_STATIC_GUARD(FORMS_pListEx, "FORMS_pListEx");
+enum { MAX_CHILDREN = 0x20 };
+static D2ControlStrc * FORMS_pListEx[MAX_CHILDREN] = {}; D2_STATIC_GUARD(FORMS_pListEx, "FORMS_pListEx");
 namespace D2Multi::ChatDlg {
 _RTL_CRITICAL_SECTION gChatDlgCritSect = {}; D2_GLOBAL_GUARD(gChatDlgCritSect, "D2Multi::ChatDlg::gChatDlgCritSect");
 } // namespace D2Multi::ChatDlg
@@ -1586,7 +1587,7 @@ static char * gapszProfileReadBuffers[3] = {}; D2_STATIC_GUARD(gapszProfileReadB
 char gszOogReplyCommandBuffer[256] = {}; D2_GLOBAL_GUARD(gszOogReplyCommandBuffer, "gszOogReplyCommandBuffer");
 static char gaChatDlgHistoryBuffer[10][256] = {}; D2_STATIC_GUARD(gaChatDlgHistoryBuffer, "gaChatDlgHistoryBuffer");
 static char gaChatDlgHistoryBuffer_1__0_[10][256] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }; D2_STATIC_GUARD(gaChatDlgHistoryBuffer_1__0_, "gaChatDlgHistoryBuffer_1__0_");
-static int FORMS_nListExCount = 0; D2_STATIC_GUARD(FORMS_nListExCount, "FORMS_nListExCount");
+static int sgnNumSubChildren = 0; D2_STATIC_GUARD(sgnNumSubChildren, "sgnNumSubChildren");
 static uint32_t gbLadderNewsExpanded = 0; D2_STATIC_GUARD(gbLadderNewsExpanded, "gbLadderNewsExpanded");
 uint32_t gdwGameJoinRequestTick = 0; D2_GLOBAL_GUARD(gdwGameJoinRequestTick, "gdwGameJoinRequestTick");
 static uint32_t gnLadderScrollPos = 0; D2_STATIC_GUARD(gnLadderScrollPos, "gnLadderScrollPos");
@@ -2850,31 +2851,31 @@ BOOL __stdcall DetectCDKeyInString(char * szText) {
 
 // 1.14d mac: 002d2da5
 static D2ControlStrc * sFormsCreateAnyFormFromListEx(int32_t nFormIndex) {
-    if (FORMS_nListExCount >= 0x20) {
+    if (sgnNumSubChildren >= MAX_CHILDREN) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1475);
       exit(-1);
     }
 
     D2ControlStrc* pForm = D2Win::Src::D2WinMain::FormsCreateAnyForm(OOGUtilities::gaPredefinedForms_b + nFormIndex);
-    FORMS_pListEx[FORMS_nListExCount] = pForm;
-    FORMS_nListExCount++;
+    FORMS_pListEx[sgnNumSubChildren] = pForm;
+    sgnNumSubChildren++;
     return pForm;
 }
 
 // 1.14d mac: 002ceab7
 void __stdcall FormsFreeListEx() {
     int nIndex = 0;
-    if (FORMS_nListExCount > 0) {
+    if (sgnNumSubChildren > 0) {
       D2ControlStrc** pForm;
       pForm = FORMS_pListEx;
       do {
         D2Win::Src::D2WinMain::FormsFreeAnyForm(pForm);
         nIndex++;
         pForm++;
-      } while (nIndex < FORMS_nListExCount);
+      } while (nIndex < sgnNumSubChildren);
     }
 
-    FORMS_nListExCount = 0;
+    sgnNumSubChildren = 0;
     D2Win::Src::D2WinMain::ControlSetEscapeButton(gpLobbyForm0.pCtlLobbyGameModePanel);
     gdwGameJoinRequestTick = 0;
 }

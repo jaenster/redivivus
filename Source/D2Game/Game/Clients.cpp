@@ -154,7 +154,7 @@
 static_assert(sizeof(void*) != 4 || sizeof(::SCLIENT) == 0x518, "D2_NEW_AT(SCLIENT): the 32-bit layout must be the 0x518 bytes 1.14d allocates");
 
 
-static SCLIENT * QServerClientBucketByName[256] = {}; D2_STATIC_GUARD(QServerClientBucketByName, "QServerClientBucketByName");
+static SCLIENT * sgptGlobalClientByName[256] = {}; D2_STATIC_GUARD(sgptGlobalClientByName, "sgptGlobalClientByName");
 SCLIENT * QServerClientBucketById[256] = {}; D2_GLOBAL_GUARD(QServerClientBucketById, "QServerClientBucketById");
 // also labelled: lpCriticalSection_008846a8
 CRITICAL_SECTION gQServerClientByIdCs = {}; D2_GLOBAL_GUARD(gQServerClientByIdCs, "gQServerClientByIdCs");
@@ -169,7 +169,7 @@ namespace D2Game::GAME::Clients {
 // sees this.
 SCLIENT ** HostClientBucketByName(CRITICAL_SECTION ** ppLock) {
     *ppLock = &gQServerClientByNameCs;
-    return QServerClientBucketByName;
+    return sgptGlobalClientByName;
 }
 #endif
 
@@ -185,8 +185,8 @@ void __stdcall QServerClearAll() {
     LeaveCriticalSection(&gQServerClientByIdCs);
     /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&gQServerClientByNameCs);
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gQServerClientByNameCs);
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ for (nBucketIdx = 0; nBucketIdx < (int)(sizeof(QServerClientBucketByName) / sizeof(QServerClientBucketByName[0])); nBucketIdx++) {
-      QServerClientBucketByName[nBucketIdx] = 0;
+    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ for (nBucketIdx = 0; nBucketIdx < (int)(sizeof(sgptGlobalClientByName) / sizeof(sgptGlobalClientByName[0])); nBucketIdx++) {
+      sgptGlobalClientByName[nBucketIdx] = 0;
     }
 
     LeaveCriticalSection(&gQServerClientByNameCs);
@@ -1190,7 +1190,7 @@ int32_t __fastcall GetClientId(char * szCharName) {
     int nFoundClientId = 0;
     int nBucket = (uint16_t)Fog::SMem::HashForName(szCharName) & 0xff;
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gQServerClientByNameCs);
-    SCLIENT* pClient = QServerClientBucketByName[nBucket];
+    SCLIENT* pClient = sgptGlobalClientByName[nBucket];
     while (pClient && !nFoundClientId) {
       int32_t nCmpResult;
       nCmpResult = Storm::Source::SSTR::SStrCmpI(pClient->szCharName, szCharName, sizeof(pClient->szCharName));
@@ -1210,7 +1210,7 @@ BOOL __fastcall IsCharacterNameFree(char * szCharName, char * szCharNameOut) {
     int bNotFound = 1;
     int nBucket = (uint16_t)Fog::SMem::HashForName(szCharName) & 0xff;
     EnterCriticalSection(&gQServerClientByNameCs);
-    for (SCLIENT* pClient = QServerClientBucketByName[nBucket]; pClient; pClient = pClient->ptSrvByNameNext) {
+    for (SCLIENT* pClient = sgptGlobalClientByName[nBucket]; pClient; pClient = pClient->ptSrvByNameNext) {
       if (!Storm::Source::SSTR::SStrCmpI(pClient->szCharName, szCharName, sizeof(pClient->szCharName))) {
         if (szCharNameOut) {
           Storm::Source::SSTR::SStrCopy(szCharNameOut, pClient->szCharName, 0x10);
@@ -1231,7 +1231,7 @@ BOOL __fastcall FindSeatByName(const char * szCharName, int32_t * pnClientNo, ui
     BOOL bFound = FALSE;
     int nBucket = (uint16_t)Fog::SMem::HashForName((char *)szCharName) & 0xff;
     EnterCriticalSection(&gQServerClientByNameCs);
-    for (SCLIENT* pClient = QServerClientBucketByName[nBucket]; pClient; pClient = pClient->ptSrvByNameNext) {
+    for (SCLIENT* pClient = sgptGlobalClientByName[nBucket]; pClient; pClient = pClient->ptSrvByNameNext) {
       if (!Storm::Source::SSTR::SStrCmpI(pClient->szCharName, (char *)szCharName, sizeof(pClient->szCharName))) {
         *pnClientNo = pClient->nClientNo;
         *pnGameToken = pClient->pGame ? pClient->pGame->m_hashval : 0;
@@ -1888,8 +1888,8 @@ SCLIENT * __fastcall CreateClient(::SGAMEDATA * pGame, uint32_t nClientId, uint8
       wNameHash = Fog::SMem::HashForName(pCharName);
       nBucket = wNameHash & 0xff;
       EnterCriticalSection(&gQServerClientByNameCs);
-      pClient->ptSrvByNameNext = QServerClientBucketByName[nBucket];
-      QServerClientBucketByName[nBucket] = pClient;
+      pClient->ptSrvByNameNext = sgptGlobalClientByName[nBucket];
+      sgptGlobalClientByName[nBucket] = pClient;
       LeaveCriticalSection(&gQServerClientByNameCs);
       pGame->nClientsCount++;
       return pClient;
@@ -2051,11 +2051,11 @@ void __fastcall CleanUpClient(::SGAMEDATA * pGame, uint32_t nClientId, int32_t b
     if (gQServerClientTablesInitialized) {
       const int nNameBucket = Fog::SMem::HashForName(szCharName) & 0xff;
       EnterCriticalSection(&gQServerClientByNameCs);
-      if (QServerClientBucketByName[nNameBucket]) {
-        if (!Storm::Source::SSTR::SStrCmpI(QServerClientBucketByName[nNameBucket]->szCharName, szCharName, sizeof(QServerClientBucketByName[nNameBucket]->szCharName))) {
-          QServerClientBucketByName[nNameBucket] = QServerClientBucketByName[nNameBucket]->ptSrvByNameNext;
+      if (sgptGlobalClientByName[nNameBucket]) {
+        if (!Storm::Source::SSTR::SStrCmpI(sgptGlobalClientByName[nNameBucket]->szCharName, szCharName, sizeof(sgptGlobalClientByName[nNameBucket]->szCharName))) {
+          sgptGlobalClientByName[nNameBucket] = sgptGlobalClientByName[nNameBucket]->ptSrvByNameNext;
         } else {
-          SCLIENT* pNamed = QServerClientBucketByName[nNameBucket];
+          SCLIENT* pNamed = sgptGlobalClientByName[nNameBucket];
           if (!pNamed->ptSrvByNameNext) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x526);
             exit(-1);

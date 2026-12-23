@@ -259,7 +259,7 @@ int32_t __fastcall InitDebugFont(FxU32 dwTexMemStart, int32_t nTexMemAlignment) 
     gTexInfoDebugFontGlide.data = pTexBuf;
     for (int nGlyph = 0; nGlyph < (int)_countof(gaGlideDebugFontTexStartAddrs); ++nGlyph) {
       gaGlideDebugFontTexStartAddrs[nGlyph] = dwTexMemStart;
-      memcpy(pTexBuf, (uint8_t*)gpGlideDebugFontTexture + nGlyph * (DEBUG_GLYPH_WIDTH * DEBUG_GLYPH_HEIGHT), DEBUG_GLYPH_WIDTH * DEBUG_GLYPH_HEIGHT);
+      memcpy(pTexBuf, (uint8_t*)sgpbCharMapBase + nGlyph * (DEBUG_GLYPH_WIDTH * DEBUG_GLYPH_HEIGHT), DEBUG_GLYPH_WIDTH * DEBUG_GLYPH_HEIGHT);
       (*GLIDEDLL_grTexDownloadMipMap_16)(gnGlideDebugFontTMU, gaGlideDebugFontTexStartAddrs[nGlyph], 3, &gTexInfoDebugFontGlide);
       dwTexMemStart += nTexStride;
     }
@@ -307,14 +307,14 @@ void __stdcall GenerateDebugFont() {
     SetBkMode(hdc, 2);
     tagRECT rcGlyph;
     SetRect(&rcGlyph, 0, 0, DEBUG_GLYPH_WIDTH, DEBUG_GLYPH_HEIGHT);
-    if (gpGlideDebugFontTexture) {
+    if (sgpbCharMapBase) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x98);
       exit(-1);
     }
 
-    gpGlideDebugFontTexture = D2_ALLOC_AT(0x3000, ".\\Src\\glDebugFont.cpp", 0x99);
+    sgpbCharMapBase = D2_ALLOC_AT(0x3000, ".\\Src\\glDebugFont.cpp", 0x99);
     for (int nGlyph = 0; nGlyph < 96; ++nGlyph) {
-      uint8_t* pTexel = (uint8_t*)gpGlideDebugFontTexture + nGlyph * (DEBUG_GLYPH_WIDTH * DEBUG_GLYPH_HEIGHT);
+      uint8_t* pTexel = (uint8_t*)sgpbCharMapBase + nGlyph * (DEBUG_GLYPH_WIDTH * DEBUG_GLYPH_HEIGHT);
       char cGlyph = nGlyph + ' ';
       DrawTextA(hdc, &cGlyph, 1, &rcGlyph, 0);
       for (int y = 0; y < DEBUG_GLYPH_HEIGHT; ++y) {
@@ -335,12 +335,12 @@ void __stdcall GenerateDebugFont() {
 }
 
 void __stdcall FreeDebugFont() {
-    if (!gpGlideDebugFontTexture) {
+    if (!sgpbCharMapBase) {
       return;
     }
 
-    D2_FREE_AT(gpGlideDebugFontTexture, ".\\Src\\glDebugFont.cpp", 0xfb);
-    gpGlideDebugFontTexture = 0;
+    D2_FREE_AT(sgpbCharMapBase, ".\\Src\\glDebugFont.cpp", 0xfb);
+    sgpbCharMapBase = 0;
 }
 
 static int32_t __stdcall sDrawDebugChar(int32_t nPosX, int32_t nPosY, char byChar) {

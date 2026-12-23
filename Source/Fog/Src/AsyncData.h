@@ -84,14 +84,14 @@ void __fastcall Free(struct D2AsyncData_Line0x128 * pAsyncData);
 void __fastcall CancelAndCleanup(struct D2AsyncData_Line0x128 * pAsyncData);
 struct D2AsyncDataSlotStrc * __stdcall AllocSlot();
 // Sets pAsyncData->nPriority (+0x44). Halts (AsyncData.cpp lines 0x1da/0x1db/0x1dc) on NULL, a bad 0x41737960 tag in nFlags, or nPriority > 0.
-// While gnAsyncDataPriorityDeferDepth > 0 the change is queued: the first time it saves the old value in nPriorityBeforeDefer, sets nFlags |= 8 and pushes the entry on
+// While sgnPostponedPriorityChanges > 0 the change is queued: the first time it saves the old value in nPriorityBeforeDefer, sets nFlags |= 8 and pushes the entry on
 // gpAsyncDataDeferredList (later calls only raise nPriority). Otherwise, if the value changes, it calls SetRequestPriorityByBuffer(pReadBuffer, nPriority).
 // Entry proven by asm: aligned start after IsComplete's RET, ECX/EDX validated before use; no static callers.
 void __fastcall SetPriority(struct D2AsyncData_Line0x128 * pAsyncData, int nPriority);
 // Shared halt tail of SetPriority: UnrecoverableInternalErrorHalt("", GetInstructionPointer(), nLine) then exit(-1). nLine is the word the caller pushed last (AsyncData.cpp line 0x1da/0x1db/0x1dc).
 // Split out because the NULL path reaches it at ESP-4 but the other two after PUSH ESI at ESP-8; the two JMPs carry CALL_RETURN and nLine sits at Stack[0x0] (no return address). 1.14d: 0040a859
 void HaltSetPriorityAtLine(int nLine);
-// bDefer != 0: increments gnAsyncDataPriorityDeferDepth. bDefer == 0: halts if the depth is not > 0 (AsyncData.cpp line 0x211), decrements it, and at 0 walks
+// bDefer != 0: increments sgnPostponedPriorityChanges. bDefer == 0: halts if the depth is not > 0 (AsyncData.cpp line 0x211), decrements it, and at 0 walks
 // gpAsyncDataDeferredList: re-applies nPriority through SetRequestPriorityByBuffer when it differs from nPriorityBeforeDefer, clears nFlags bit 8,
 // nPriorityBeforeDefer and pNextDeferred, then empties the list.
 // Entry proven by asm: starts right after SetPriority's RET, own prologue PUSH EBX; no static callers.

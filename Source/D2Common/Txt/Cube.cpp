@@ -66,7 +66,7 @@ void __stdcall FieldTblsAllocPlayerData(UNIT * dwUnused) {
 }
 
 int32_t __stdcall GetCharTemplateTxtRecordCount() {
-    return nTxtCharTemplateSize;
+    return sgnCharTemplates;
 }
 
 // Pads item code strings with spaces to 4 characters. Copies input string to output buffer and fills remaining characters with spaces (0x20). Used when parsing cube recipe item codes from CubMain.txt to normalize them for comparison.

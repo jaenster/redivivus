@@ -78,7 +78,7 @@ extern HMODULE lpGLIDE3x_dll;
 extern uint32_t gbGlideIsDebugBuild;
 extern int gnGlideSecondaryTMUCount[2];
 extern uint32_t ghGlideWindow;
-extern uint32_t gbGlideInitialized;
+extern uint32_t sgfInitialized;
 extern uint32_t gbPlayingCutScene;
 extern int gbWINDOWED;
 extern uint32_t gnGlideColorCombineMode;
@@ -133,7 +133,7 @@ extern grBufferSwap GLIDEDLL_grBufferSwap_4;
 extern uint32_t gaGlideDebugFontTexStartAddrs[96];
 // Advance widths filled by GetCharWidthA for 0x20..0x7f
 extern int gaGlideDebugFontCharWidths[96];
-extern void * gpGlideDebugFontTexture;
+extern void * sgpbCharMapBase;
 extern uint8_t * * gpnLightmapRowPointers;
 // @data gapGlideGroundStripVertexPtrs
 // @wasnamed gapGlideTileVertexPtrs

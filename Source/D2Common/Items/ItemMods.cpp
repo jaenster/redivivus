@@ -23,7 +23,7 @@ typedef uint32_t (__fastcall *fpProperties)(uint32_t nType, UNIT * pUnit, UNIT *
 #ifndef D2_DEFINED_D2PropertyFuncEntryStrc
 #define D2_DEFINED_D2PropertyFuncEntryStrc
 struct D2PropertyFuncEntryStrc {
-    /* 0x00 */ int32_t (__fastcall *pfnHandler)(int32_t, UNIT *, UNIT *, D2SetsTxtFStrc *, eD2UnitStat, int32_t, int32_t, uint32_t, UNIT *); // Property function handler pointer
+    /* 0x00 */ int32_t (__fastcall *pfnFunction)(int32_t, UNIT *, UNIT *, D2SetsTxtFStrc *, eD2UnitStat, int32_t, int32_t, uint32_t, UNIT *); // Property function handler pointer
     /* 0x04 */ int32_t nStatCode; // Stat code parameter passed to handler
 };
 #endif // D2_DEFINED_D2PropertyFuncEntryStrc
@@ -2348,12 +2348,12 @@ void __stdcall ApplyPropertyToUnitStatsExpansion(uint32_t nType, UNIT * pUnit, U
     } while (nFuncCode < 7);
 }
 
-// Top-level item-property applicator: applies one item/set property (described by a D2SetsTxtFStrc / properties.txt function row) to a unit's stat list. If the source item is an Expansion item (GetItemDataItemVersion != 0) it forwards to ApplyPropertyToUnitStatsExpansion (the full classic+expansion pipeline). Otherwise (classic item) it looks up the property's function code (fcode) in gaPropertyFuncTable and, if in range with a non-null handler, invokes that handler with the unit, the property row, its stat code and the passed magnitude/parameter args. Halts via ErrorManager if pSetsTxtF is null in the classic path. Mutates pUnit's stats; no return.
+// Top-level item-property applicator: applies one item/set property (described by a D2SetsTxtFStrc / properties.txt function row) to a unit's stat list. If the source item is an Expansion item (GetItemDataItemVersion != 0) it forwards to ApplyPropertyToUnitStatsExpansion (the full classic+expansion pipeline). Otherwise (classic item) it looks up the property's function code (fcode) in sgtItemModCall and, if in range with a non-null handler, invokes that handler with the unit, the property row, its stat code and the passed magnitude/parameter args. Halts via ErrorManager if pSetsTxtF is null in the classic path. Mutates pUnit's stats; no return.
 // 1.14d mac: 0016b388
 // codegen-chosen: the property entry after the apply arguments; the parameter order sets ApplyRuneAndGemStats' register choice
 static void __stdcall sApplyPropertyToUnitStats(uint32_t nType, UNIT * pUnit2, UNIT * pUnit, void * pMagicAffixLine, uint32_t nPropIndex, uint32_t nGemModType, uint32_t bClearStat, D2SetsTxtFStrc * pSetsTxtF, int32_t nState, uint32_t dwStatListFlags, UNIT * pContextUnit) {
     // Static local variables (originally global data)
-    static D2PropertyFuncEntryStrc gaPropertyFuncTable[244] = {
+    static D2PropertyFuncEntryStrc sgtItemModCall[244] = {
     {
         /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropFuncApplyRolledStat,
         /* .nStatCode = */ 0x1f
@@ -3330,7 +3330,7 @@ static void __stdcall sApplyPropertyToUnitStats(uint32_t nType, UNIT * pUnit2, U
         /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncCharges,
         /* .nStatCode = */ 0xcc
     }
-}; D2_STATIC_GUARD(gaPropertyFuncTable, "D2Common::ITEMS::ItemMods::sApplyPropertyToUnitStats::gaPropertyFuncTable");
+}; D2_STATIC_GUARD(sgtItemModCall, "D2Common::ITEMS::ItemMods::sApplyPropertyToUnitStats::sgtItemModCall");
 
     uint16_t wPropCode = Items::GetItemDataItemVersion(pUnit);
     if (wPropCode >= 1) {
@@ -3344,11 +3344,11 @@ static void __stdcall sApplyPropertyToUnitStats(uint32_t nType, UNIT * pUnit2, U
 
     int nPropFuncCode;
     nPropFuncCode = pSetsTxtF->fcode;
-    if (!(nPropFuncCode != -1 && nPropFuncCode >= 0 && nPropFuncCode < Items::sgptDataTable->nTxtPropertiesSize && gaPropertyFuncTable[nPropFuncCode].pfnHandler)) {
+    if (!(nPropFuncCode != -1 && nPropFuncCode >= 0 && nPropFuncCode < Items::sgptDataTable->nTxtPropertiesSize && sgtItemModCall[nPropFuncCode].pfnFunction)) {
       return;
     }
 
-    gaPropertyFuncTable[nPropFuncCode].pfnHandler(nType, pUnit2, pUnit, pSetsTxtF, gaPropertyFuncTable[nPropFuncCode].nStatCode, bClearStat, nState, dwStatListFlags, pContextUnit);
+    sgtItemModCall[nPropFuncCode].pfnFunction(nType, pUnit2, pUnit, pSetsTxtF, sgtItemModCall[nPropFuncCode].nStatCode, bClearStat, nState, dwStatListFlags, pContextUnit);
     return;
 }
 

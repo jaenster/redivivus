@@ -161,7 +161,7 @@ BOOL __fastcall ItemIsQuestItem(::UNIT * pItem, D2UnitFindArgStrc * pUnitFindArg
     return 0;
 }
 
-// Key-command handler: toggles the character screen. Reached only through gaCmdBindings[].pfnHandler, whose funcdef is __stdcall, and every one of its 56 sibling handlers is __stdcall. Left as "unknown" it emitted as cdecl and was the single strict compile error in globals.cpp.
+// Key-command handler: toggles the character screen. Reached only through sgtKeyFunctions[].pfnHandler, whose funcdef is __stdcall, and every one of its 56 sibling handlers is __stdcall. Left as "unknown" it emitted as cdecl and was the single strict compile error in globals.cpp.
 // 1.14d mac: 000a0823
 void __stdcall CmdToggleCharScreen() {
     UI::ui::SetUIFlag(UI_STATSCREEN, UI_TOGGLE, 1);

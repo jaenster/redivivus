@@ -90,7 +90,7 @@ static uint32_t gaCompCharClassTokens[25] = {
     0x20204354,
     0x20204f52
 }; D2_STATIC_GUARD(gaCompCharClassTokens, "gaCompCharClassTokens");
-static uint32_t gnD2CompCOFLayerCount = 0x14; D2_STATIC_GUARD(gnD2CompCOFLayerCount, "gnD2CompCOFLayerCount");
+static uint32_t sgnPlayerModeTokenTblSize = 0x14; D2_STATIC_GUARD(sgnPlayerModeTokenTblSize, "sgnPlayerModeTokenTblSize");
 static uint32_t gaCompAnimModeTokens[20] = {
     0x20205444,
     0x2020554e,
@@ -1784,7 +1784,7 @@ static void __stdcall sBuildCOFFilePath(int32_t nPlayerClassId, int32_t nAnimMod
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x488);
       exit(-1);
     }
-    if (!((uint32_t)nAnimMode < gnD2CompCOFLayerCount)) {
+    if (!((uint32_t)nAnimMode < sgnPlayerModeTokenTblSize)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x489);
       exit(-1);
     }
@@ -2771,7 +2771,7 @@ static BOOL sCheckAndLoadCOFForUnit(D2CharSelCompStrc * pCompositeUnit) {
 
     {
       D2CompCofListNodeStrc** pGfxInfo;
-      if (pCompositeUnit->nPlayerClassId >= gnD2CompLoadedSize0 || (uint32_t)pCompositeUnit->nAnimMode >= gnD2CompCOFLayerCount || (uint32_t)pCompositeUnit->nWeaponClass >= gnD2CompCOFBuffer0) {
+      if (pCompositeUnit->nPlayerClassId >= gnD2CompLoadedSize0 || (uint32_t)pCompositeUnit->nAnimMode >= sgnPlayerModeTokenTblSize || (uint32_t)pCompositeUnit->nWeaponClass >= gnD2CompCOFBuffer0) {
         pCompositeUnit->nPlayerClassId = 7;
         pCompositeUnit->nAnimMode = 5;
         pCompositeUnit->nWeaponClass = 1;

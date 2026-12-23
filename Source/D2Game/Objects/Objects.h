@@ -185,7 +185,7 @@ struct UNIT * __fastcall CreateRandomShrine(::SGAMEDATA * pGame, struct ROOM * p
 struct UNIT * __fastcall CreateRandomChest(::SGAMEDATA * pGame, struct ROOM * pRoom, int32_t nMonStatsId, int32_t nPosX, int32_t nPosY, BOOL bUseMonStats);
 struct UNIT * __fastcall CreateRandomSparklyChest(::SGAMEDATA * pGame, struct ROOM * pRoom, int32_t nMonStatsId, int32_t nPosX, int32_t nPosY, BOOL bUseMonStats);
 struct UNIT * __fastcall CreateTombPortal(::SGAMEDATA * pGame, struct ROOM * pRoom, int32_t nMonStatsId, int32_t nPosX, int32_t nPosY, BOOL bUseMonStats);
-// Dispatch shim for server-side random object initialization. Validates nMonStatsId is in the RandomObjectsInit table range (>= 0x23e and within gnObjectSpawnChanceInitVal entries), verifies the function pointer is valid via IsBadCodePtr, then tail-calls the appropriate init function from the RandomObjectsInit vtable. Returns NULL for out-of-range IDs.
+// Dispatch shim for server-side random object initialization. Validates nMonStatsId is in the sgPresetStuff table range (>= 0x23e and within gnObjectSpawnChanceInitVal entries), verifies the function pointer is valid via IsBadCodePtr, then tail-calls the appropriate init function from the sgPresetStuff vtable. Returns NULL for out-of-range IDs.
 struct UNIT * __fastcall InitUnitObject(::SGAMEDATA * pGame, struct ROOM * pRoom, int32_t nMonStatsId, int32_t nPosX, int32_t nPosY, BOOL bUseMonStats);
 // @sourcefile .\OBJECTS\Objects.cpp
 struct D2TimerArgStrc * __fastcall AllocTimer(::SGAMEDATA * pGame);

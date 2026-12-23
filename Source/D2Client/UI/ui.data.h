@@ -27,7 +27,7 @@ extern D2UIFlagInitStrc gsUIDrawFlagInit1[2];
 extern D2UIFlagInitStrc gaUIFlagInitNpcShopHandlers[8];
 extern D2UIFlagInitStrc gUIFlagDrawGoldInit[7];
 extern D2UIFlagInitStrc gUIFlagDrawInventoryInit[13];
-extern int gnUIFlagCount;
+extern int sgNumStateTbl;
 extern D2UIFlagInitStrc gUIFlagDrawInfoInit[8];
 extern D2UIFlagInitStrc gaUIFlagInitCubeHandlers[7];
 extern D2UIFlagInitStrc g_UIFlagInitDrawPanel1[2];

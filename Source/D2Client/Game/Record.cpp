@@ -67,7 +67,7 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2GameRecordStrc) == 0x1f4c, "D2_NE
 #endif
 
 
-static D2GameRecordStrc * gpCurrentGameRecord = (D2GameRecordStrc *)&gsGameRecordContext; D2_STATIC_GUARD(gpCurrentGameRecord, "gpCurrentGameRecord");
+static D2GameRecordStrc * sgptHolderCurr = (D2GameRecordStrc *)&gsGameRecordContext; D2_STATIC_GUARD(sgptHolderCurr, "sgptHolderCurr");
 D2GameRecordStrc gsGameRecordContext = {}; D2_GLOBAL_GUARD(gsGameRecordContext, "gsGameRecordContext");
 namespace D2Client::GAME::Record {
 pfnFaultError CleanUpFn = (pfnFaultError)0; D2_GLOBAL_GUARD(CleanUpFn, "D2Client::GAME::Record::CleanUpFn");
@@ -87,19 +87,19 @@ void __stdcall AllocGameRecord() {
     D2GameRecordStrc* pRecord = D2_NEW_AT(D2GameRecordStrc, ".\\GAME\\Record.cpp", 0x35);
     pRecord->nEntrySize = 0;
     pRecord->nRecordReadCurr = 0;
-    gpCurrentGameRecord->pNext = pRecord;
+    sgptHolderCurr->pNext = pRecord;
     pRecord->pNext = 0;
-    gpCurrentGameRecord = pRecord;
+    sgptHolderCurr = pRecord;
 }
 
 // 1.14d mac: 000744c4
 void __stdcall AddGameEntry(uint32_t uMsg, WPARAM wParam, LPARAM lParam) {
-    if (gpCurrentGameRecord->nEntrySize >= 500) {
+    if (sgptHolderCurr->nEntrySize >= 500) {
       AllocGameRecord();
     }
 
-    D2GameRecordEntryStrc* pEntry = gpCurrentGameRecord->pEntry + gpCurrentGameRecord->nEntrySize;
-    gpCurrentGameRecord->nEntrySize++;
+    D2GameRecordEntryStrc* pEntry = sgptHolderCurr->pEntry + sgptHolderCurr->nEntrySize;
+    sgptHolderCurr->nEntrySize++;
     int32_t nGameIndex = Game::GetEntryIndex();
     pEntry->nGameIndex = nGameIndex;
     pEntry->uMsg = uMsg;
@@ -180,9 +180,9 @@ void __stdcall LoadGameRecordFromFile() {
           pBlock = D2_NEW_AT(D2GameRecordStrc, ".\\GAME\\Record.cpp", 0x35);
           pBlock->nEntrySize = 0;
           pBlock->nRecordReadCurr = 0;
-          gpCurrentGameRecord->pNext = pBlock;
+          sgptHolderCurr->pNext = pBlock;
           pBlock->pNext = 0;
-          gpCurrentGameRecord = pBlock;
+          sgptHolderCurr = pBlock;
         }
         if (sgtReadFileHeader.nLastBlockEntries <= 0x1f4) {
           gsGameRecordContext.nEntrySize = sgtReadFileHeader.nLastBlockEntries;
@@ -195,13 +195,13 @@ void __stdcall LoadGameRecordFromFile() {
         }
 
 #if D2_ARCH_X86
-        /* LPOVERLAPPED lpOverlapped for ReadFile */ /* LPDWORD lpNumberOfBytesRead for ReadFile */ /* DWORD nNumberOfBytesToRead for ReadFile */ /* LPVOID lpBuffer for ReadFile */ /* HANDLE hFile for ReadFile */ ReadFile(hFile, gpCurrentGameRecord, gsGameRecordContext.nEntrySize << 4, &dwBytesRead, (LPOVERLAPPED)0x0);
+        /* LPOVERLAPPED lpOverlapped for ReadFile */ /* LPDWORD lpNumberOfBytesRead for ReadFile */ /* DWORD nNumberOfBytesToRead for ReadFile */ /* LPVOID lpBuffer for ReadFile */ /* HANDLE hFile for ReadFile */ ReadFile(hFile, sgptHolderCurr, gsGameRecordContext.nEntrySize << 4, &dwBytesRead, (LPOVERLAPPED)0x0);
 #elif D2_ARCH_X64 || D2_ARCH_ARM64
-        RECORD_ReadBlock(hFile, gpCurrentGameRecord, gsGameRecordContext.nEntrySize, &dwBytesRead);
+        RECORD_ReadBlock(hFile, sgptHolderCurr, gsGameRecordContext.nEntrySize, &dwBytesRead);
 #endif
       }
 
-      /* HANDLE hObject for CloseHandle */ gpCurrentGameRecord = &gsGameRecordContext;
+      /* HANDLE hObject for CloseHandle */ sgptHolderCurr = &gsGameRecordContext;
     }
 
     CloseHandle(hFile);
@@ -304,7 +304,7 @@ void __stdcall StopRecordingSetFlags() {
 // Playback driver called each game step. While IsPlaybackActive and the record list is valid, it reads the current entry index (GetEntryIndex), replays all pending D2GameRecordEntryStrc entries whose nGameIndex <= current index via ReplayRecordedWindowMessage, advances the read cursor, and chains to the next block in the linked list when a block is exhausted. Stops playback when all recorded entries have been consumed.
 void __stdcall RecordCurrentStep() {
     D2GameRecordStrc* pBlock;
-    if (!(gbIsPlaybackActive && gpCurrentGameRecord)) {
+    if (!(gbIsPlaybackActive && sgptHolderCurr)) {
       return;
     }
 
@@ -314,30 +314,30 @@ void __stdcall RecordCurrentStep() {
       return;
     }
 
-    int nPlaybackPos = gpCurrentGameRecord->nRecordReadCurr;
+    int nPlaybackPos = sgptHolderCurr->nRecordReadCurr;
     if (nPlaybackPos >= RECORDS_PER_HOLDER) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x189);
       exit(-1);
     }
-    if (!(gpCurrentGameRecord->pNext || gpCurrentGameRecord->nEntrySize != nPlaybackPos)) {
+    if (!(sgptHolderCurr->pNext || sgptHolderCurr->nEntrySize != nPlaybackPos)) {
       return;
     }
 
-    D2GameRecordEntryStrc* pEntry = gpCurrentGameRecord->pEntry + nPlaybackPos;
+    D2GameRecordEntryStrc* pEntry = sgptHolderCurr->pEntry + nPlaybackPos;
     if (pEntry->nGameIndex > nEntryIndex) {
       return;
     }
 
     while (true) {
       ReplayRecordedWindowMessage(pEntry);
-      pBlock = gpCurrentGameRecord;
-      gpCurrentGameRecord->nRecordReadCurr++;
+      pBlock = sgptHolderCurr;
+      sgptHolderCurr->nRecordReadCurr++;
       if (!pBlock->pNext && pBlock->nEntrySize == pBlock->nRecordReadCurr) {
         break;
       }
       if (pBlock->nRecordReadCurr >= 500) {
         pBlock = pBlock->pNext;
-        gpCurrentGameRecord = pBlock;
+        sgptHolderCurr = pBlock;
       }
       if (!pBlock) {
         return;

@@ -46,7 +46,7 @@ typedef void (__fastcall *pfnCelPixelDataFree)(int * pPixelData);
 typedef void (__fastcall *pfnLruFreeEntry)(void * pEntry);
 #endif
 
-static fpCelDrawFrameByFormat gaaCelDrawFuncTable[2] = { &D2CMP::SRC::FastCmp::DecompressRLEDispatcher, nullptr }; D2_STATIC_GUARD(gaaCelDrawFuncTable, "gaaCelDrawFuncTable");
+static fpCelDrawFrameByFormat sgpfnDecodeFunc[2] = { &D2CMP::SRC::FastCmp::DecompressRLEDispatcher, nullptr }; D2_STATIC_GUARD(sgpfnDecodeFunc, "sgpfnDecodeFunc");
 static uint32_t gaCelCmpDirectionLookupByDirectionAndFrame[512] = {
     0x0,
     0x0,
@@ -2135,7 +2135,7 @@ void __stdcall DrawCelFrame(D2GfxDataStrc * pGfxData, int32_t nDrawX, int32_t nD
     if (pCelFile) {
       nFormat = pCelFile->nFormat;
     }
-    fpCelDrawFrameByFormat pfnDraw = gaaCelDrawFuncTable[nFormat];
+    fpCelDrawFrameByFormat pfnDraw = sgpfnDecodeFunc[nFormat];
     if (!pfnDraw) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x481);
       exit(-1);
@@ -2200,7 +2200,7 @@ void __stdcall DrawCelFrameFromGfxData(D2GfxDataStrc * pGfxData, int32_t nDrawX,
       return;
     }
 
-    fpCelDrawFrameByFormat pfnDraw = gaaCelDrawFuncTable[pCelFile->nFormat];
+    fpCelDrawFrameByFormat pfnDraw = sgpfnDecodeFunc[pCelFile->nFormat];
     if (!pfnDraw) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4e9);
       exit(-1);

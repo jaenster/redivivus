@@ -149,7 +149,7 @@ namespace D2Client::_Message {
 extern uint32_t gnLastMouseButtonEventType;
 } // namespace D2Client::_Message
 namespace D2Client::ClientModeInGame {
-extern eD2ClientAppMode gdwAppMode;
+extern eD2ClientAppMode gnAppMode;
 extern D2IniConfigStrc * D2IniData_client;
 } // namespace D2Client::ClientModeInGame
 namespace D2Client::Cursor {
@@ -185,7 +185,7 @@ extern uint32_t gnWeatherOverlayActId;
 extern TVIEWDATA * D2GameView;
 extern uint32_t gnAlwaysRun;
 // NAME IS WRONG - this is the accelerator table, not a "loaded" flag. It was typed `bool` while all
-// three of its accesses are dword: LoadLNG stores LoadAcceleratorsA(ghLngLibrary,0x64) here,
+// three of its accesses are dword: LoadLNG stores LoadAcceleratorsA(sghLNGInstance,0x64) here,
 // FreeLanguage clears it, and MessageGameLoop passes it to TranslateAcceleratorA. Retyped HACCEL on
 // the operand width.
 extern HACCEL ghAccelTable;
@@ -208,7 +208,7 @@ namespace D2Client::GAME::View {
 extern uint32_t gnLastLightmapUpdateFrame;
 } // namespace D2Client::GAME::View
 namespace D2Client::Lng {
-extern HMODULE ghLngLibrary;
+extern HMODULE sghLNGInstance;
 // lpLibFileName parameter of LoadLibraryExA
 extern char gszLngFileName[260];
 } // namespace D2Client::Lng

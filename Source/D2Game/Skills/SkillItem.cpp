@@ -233,7 +233,7 @@ uint8_t gaSkillLevelCaps[60] = {
     0x0
 }; D2_GLOBAL_GUARD(gaSkillLevelCaps, "gaSkillLevelCaps");
 void* gapSkillDispatchTableBase = (void*)&gaSkillLevelCaps; D2_GLOBAL_GUARD(gapSkillDispatchTableBase, "gapSkillDispatchTableBase");
-static D2ItemSpellStrc ITEMSPELLFUNCS[31] = {
+static D2ItemSpellStrc sgtItemSpellTbl[31] = {
     {
         /* .pSpellInit = */ nullptr,
         /* .pSpellDestroy = */ nullptr
@@ -358,7 +358,7 @@ static D2ItemSpellStrc ITEMSPELLFUNCS[31] = {
         /* .pSpellInit = */ nullptr,
         /* .pSpellDestroy = */ nullptr
     }
-}; D2_STATIC_GUARD(ITEMSPELLFUNCS, "ITEMSPELLFUNCS");
+}; D2_STATIC_GUARD(sgtItemSpellTbl, "sgtItemSpellTbl");
 
 namespace D2Game::SKILLS::SkillItem {
 
@@ -1271,7 +1271,7 @@ BOOL __fastcall PSpell07OpenCube(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * p
     return 0;
 }
 
-// ITEMSPELLFUNCS[10] pSpellInit (D2ItemSpellInit): returns 0 when ItemsGetLine
+// sgtItemSpellTbl[10] pSpellInit (D2ItemSpellInit): returns 0 when ItemsGetLine
 // fails for pItem's class (-1 when pItem is NULL); otherwise casts SKILL_FireBall at level 1 with
 // SkillCastOnTargetUnit at GetTargetEx's unit, or with CastItemEffectSkill at the path
 // target coords (GetXSP1/GetYSP1), and returns that BOOL. pTarget/nX/nY/eSkill are unused (table signature).
@@ -1317,12 +1317,12 @@ BOOL __fastcall CastExplosivePotionSkill(::SGAMEDATA * pGame, ::UNIT * pUnit, ::
 
 using ::D2Common::Units::GetTypeInline;
 using ::D2Common::Units::GetClassIdInline;
-// Resolves and invokes the item-spell handler for using a book/scroll/charged item. Determines the spell index: for Book/Scroll item types it reads the Books.txt line (via magic-suffix) else falls back to Items.txt dwPSpell. Indexes the global ITEMSPELLFUNCS table; if not flagged ITEM_FLAG_CURSOR runs the pSpellInit callback, otherwise sets the cursor flag and runs pSpellDestroy. Clears the cursor flag and notifies the client when a callback returns 0. Returns 0 on early reject/handled-init; returns the destroy callback result otherwise.
+// Resolves and invokes the item-spell handler for using a book/scroll/charged item. Determines the spell index: for Book/Scroll item types it reads the Books.txt line (via magic-suffix) else falls back to Items.txt dwPSpell. Indexes the global sgtItemSpellTbl table; if not flagged ITEM_FLAG_CURSOR runs the pSpellInit callback, otherwise sets the cursor flag and runs pSpellDestroy. Clears the cursor flag and notifies the client when a callback returns 0. Returns 0 on early reject/handled-init; returns the destroy callback result otherwise.
 // @sourcefile .\SKILLS\SkillItem.cpp
 // 1.14d mac: 00258a80
 int32_t __fastcall DispatchItemSpell(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pItem, ::UNIT * pTarget, int32_t nX, int32_t nY) {
     // Static local variables (originally global data)
-    static int ITEMSPELLFUNCS_SIZE = 0x1f; D2_STATIC_GUARD(ITEMSPELLFUNCS_SIZE, "D2Game::SKILLS::SkillItem::DispatchItemSpell::ITEMSPELLFUNCS_SIZE");
+    static int sgnItemSpellTblSize = 0x1f; D2_STATIC_GUARD(sgnItemSpellTblSize, "D2Game::SKILLS::SkillItem::DispatchItemSpell::sgnItemSpellTblSize");
 
     BOOL _bHasCursorFlag;
     int* pBookTxt;
@@ -1364,11 +1364,11 @@ int32_t __fastcall DispatchItemSpell(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT
     }
 
     run_spell_func:
-    if (nSpellIdx < ITEMSPELLFUNCS_SIZE) {
-      if (ITEMSPELLFUNCS[nSpellIdx].pSpellInit) {
+    if (nSpellIdx < sgnItemSpellTblSize) {
+      if (sgtItemSpellTbl[nSpellIdx].pfnSpellInit) {
         _bHasCursorFlag = D2Common::ITEMS::Items::CheckItemFlag(pSpellItem, ITEM_FLAG_CURSOR, 0x46a, ".\\SKILLS\\SkillItem.cpp");
         if (!_bHasCursorFlag) {
-          _bHasCursorFlag = ITEMSPELLFUNCS[nSpellIdx].pSpellInit(pGame, pUnit, pSpellItem, nullptr, nX, nY, nItem);
+          _bHasCursorFlag = sgtItemSpellTbl[nSpellIdx].pfnSpellInit(pGame, pUnit, pSpellItem, nullptr, nX, nY, nItem);
           if (_bHasCursorFlag) {
             return 0;
           }
@@ -1380,9 +1380,9 @@ int32_t __fastcall DispatchItemSpell(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT
           return 0;
         }
       }
-      if (ITEMSPELLFUNCS[nSpellIdx].pSpellDestroy) {
+      if (sgtItemSpellTbl[nSpellIdx].pfnSpell) {
         D2Common::ITEMS::Items::EditItemDataItemFlag(pSpellItem, ITEM_FLAG_CURSOR, 1);
-        _bHasCursorFlag = ITEMSPELLFUNCS[nSpellIdx].pSpellDestroy(pGame, pUnit, pSpellItem, pTarget, nX, nY, nItem);
+        _bHasCursorFlag = sgtItemSpellTbl[nSpellIdx].pfnSpell(pGame, pUnit, pSpellItem, pTarget, nX, nY, nItem);
         if (!_bHasCursorFlag) {
           sClearCursorFlagAndNotifyClient(pUnit);
           nSpellIdx = UnitGetId(pSpellItem);

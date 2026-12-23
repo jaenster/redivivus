@@ -53,8 +53,11 @@ D2RunesTxtTableStrc sgtRuneWordsTblDesc = {}; D2_GLOBAL_GUARD(sgtRuneWordsTblDes
 static D2RareAffixTableStrc sgtRareItemModsDataTblDesc = {}; D2_STATIC_GUARD(sgtRareItemModsDataTblDesc, "sgtRareItemModsDataTblDesc");
 static D2RareAffixTableStrc pTxtRareAffixes = {}; D2_STATIC_GUARD(pTxtRareAffixes, "pTxtRareAffixes");
 static D2GambleTableStrc nTxtGambleSize = {}; D2_STATIC_GUARD(nTxtGambleSize, "nTxtGambleSize");
-static int nTxtItemRatioSize = 0; D2_STATIC_GUARD(nTxtItemRatioSize, "nTxtItemRatioSize");
-static D2ItemRatioTxt * pTxtItemRatio = 0; D2_STATIC_GUARD(pTxtItemRatio, "pTxtItemRatio");
+struct D2ItemRatioTableStrc {
+    int nSize;
+    D2ItemRatioTxt * ptItemMods;
+};
+static D2ItemRatioTableStrc sgtItemRatioDataTblDesc = {}; D2_STATIC_GUARD(sgtItemRatioDataTblDesc, "sgtItemRatioDataTblDesc");
 static D2QualityItemsTableStrc sgtHiqualityItemModsDataTblDesc = {}; D2_STATIC_GUARD(sgtHiqualityItemModsDataTblDesc, "sgtHiqualityItemModsDataTblDesc");
 static D2LowQualityItemsTableStrc sgtLowQualityItemModsDataTblDesc = {}; D2_STATIC_GUARD(sgtLowQualityItemModsDataTblDesc, "sgtLowQualityItemModsDataTblDesc");
 static D2BooksTableStrc sgtBookItemModsDataTblDesc = {}; D2_STATIC_GUARD(sgtBookItemModsDataTblDesc, "sgtBookItemModsDataTblDesc");
@@ -1313,7 +1316,7 @@ D2LowQualityItemsTxt * __stdcall LowQualityItemsGetLine(int32_t nIndex) {
     return nullptr;
 }
 
-// Loads and compiles the ItemRatio.txt data table. Builds a D2BinFieldInputStrc field-definition array (Version, Uber, Class Specific, then Unique/Rare/Set/Magic/HiQuality/Normal drop-chance + Divisor + Min columns at their struct offsets) and passes it to DataTbls::CompileTxt with row size 0x44, storing the parsed table into the global pTxtItemRatio and its row count into nTxtItemRatioSize. Allocates from the supplied D2PoolManagerStrc. Called once during data-table init.
+// Loads and compiles the ItemRatio.txt data table. Builds a D2BinFieldInputStrc field-definition array (Version, Uber, Class Specific, then Unique/Rare/Set/Magic/HiQuality/Normal drop-chance + Divisor + Min columns at their struct offsets) and passes it to DataTbls::CompileTxt with row size 0x44, storing the parsed table into the global sgtItemRatioDataTblDesc.ptItemMods and its row count into sgtItemRatioDataTblDesc.nSize. Allocates from the supplied D2PoolManagerStrc. Called once during data-table init.
 // 1.14d mac: 00143d5f
 void __fastcall AllocTxtItemratio(D2PoolManagerStrc * pMemory) {
     D2BinFieldInputStrc aFieldDefs[20] = {
@@ -1338,16 +1341,16 @@ void __fastcall AllocTxtItemratio(D2PoolManagerStrc * pMemory) {
       {"NormalDivisor", FIELDTYPE_INT, 0, 0x3c, 0},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    pTxtItemRatio = (D2ItemRatioTxt*)DataTbls::CompileTxt(pMemory, "itemratio", aFieldDefs, &nTxtItemRatioSize, 0x44);
+    sgtItemRatioDataTblDesc.ptItemMods = (D2ItemRatioTxt*)DataTbls::CompileTxt(pMemory, "itemratio", aFieldDefs, &sgtItemRatioDataTblDesc.nSize, 0x44);
 }
 
 // 1.14d mac: 00143de4
 void __stdcall UnloadItemRatioTxt() {
-    DataTbls::UnloadBin(pTxtItemRatio);
+    DataTbls::UnloadBin(sgtItemRatioDataTblDesc.ptItemMods);
 }
 
 void * __stdcall GetItemRatioDataTables() {
-    return &nTxtItemRatioSize;
+    return &sgtItemRatioDataTblDesc.nSize;
 }
 
 // QualityRatio.txt row lookup. Returns quality upgrade chance ratios for treasure class calculations. Used by RollItemQuality to apply TC quality bonuses during quality cascade.
@@ -1364,8 +1367,8 @@ D2ItemRatioTxt * __stdcall QualityRatioGetLine(uint32_t nItemClassId, uint32_t d
     }
 
     int nRatioIdx = 0;
-    if (nTxtItemRatioSize > 0) {
-      short int* pEntry = &pTxtItemRatio->Version;
+    if (sgtItemRatioDataTblDesc.nSize > 0) {
+      short int* pEntry = &sgtItemRatioDataTblDesc.ptItemMods->Version;
       do {
         if (nClass == (uint8_t)*(char*)((char*)pEntry + 3) && bIsUpgradeable == *(uint8_t*)(pEntry + 1)) {
           wMinVal = *pEntry;
@@ -1377,14 +1380,14 @@ D2ItemRatioTxt * __stdcall QualityRatioGetLine(uint32_t nItemClassId, uint32_t d
 
         nRatioIdx++;
         pEntry += 0x22;
-      } while (nRatioIdx < nTxtItemRatioSize);
+      } while (nRatioIdx < sgtItemRatioDataTblDesc.nSize);
 
     }
 
     if (nBestMatchIdx < 0) {
       return nullptr;
     }
-    return pTxtItemRatio + nBestMatchIdx;
+    return sgtItemRatioDataTblDesc.ptItemMods + nBestMatchIdx;
 }
 
 // 1.14d mac: 00143ecb

@@ -425,10 +425,10 @@ namespace D2Game::Objects {
     return pPortalUnit;
 }
 
-// Dispatch shim for server-side random object initialization. Validates nMonStatsId is in the RandomObjectsInit table range (>= 0x23e and within gnObjectSpawnChanceInitVal entries), verifies the function pointer is valid via IsBadCodePtr, then tail-calls the appropriate init function from the RandomObjectsInit vtable. Returns NULL for out-of-range IDs.
+// Dispatch shim for server-side random object initialization. Validates nMonStatsId is in the sgPresetStuff table range (>= 0x23e and within gnObjectSpawnChanceInitVal entries), verifies the function pointer is valid via IsBadCodePtr, then tail-calls the appropriate init function from the sgPresetStuff vtable. Returns NULL for out-of-range IDs.
 ::UNIT * __fastcall InitUnitObject(::SGAMEDATA * pGame, ROOM * pRoom, int32_t nMonStatsId, int32_t nPosX, int32_t nPosY, BOOL bUseMonStats) {
     // Static local variables (originally global data)
-    static D2InitUnitObject RandomObjectsInit[9] = {
+    static D2InitUnitObject sgPresetStuff[9] = {
     &D2Game::Objects::CreateRandomShrine,
     &D2Game::Objects::CreateRandomShrine,
     &D2Game::Objects::CreateRandomShrine,
@@ -438,7 +438,7 @@ namespace D2Game::Objects {
     &D2Game::Objects::CreateRandomSparklyChest,
     &D2Game::Objects::CreateRandomChest,
     &D2Game::Objects::CreateTombPortal
-}; D2_STATIC_GUARD(RandomObjectsInit, "D2Game::Objects::InitUnitObject::RandomObjectsInit");
+}; D2_STATIC_GUARD(sgPresetStuff, "D2Game::Objects::InitUnitObject::sgPresetStuff");
     static int gnObjectSpawnChanceInitVal = 0x9; D2_STATIC_GUARD(gnObjectSpawnChanceInitVal, "D2Game::Objects::InitUnitObject::gnObjectSpawnChanceInitVal");
 
     if (nMonStatsId <= 0x23d) {
@@ -450,13 +450,13 @@ namespace D2Game::Objects {
       return nullptr;
     }
 
-    BOOL bBadCode = IsBadCodePtr((FARPROC)RandomObjectsInit[nObjSpawnIdx]);
+    BOOL bBadCode = IsBadCodePtr((FARPROC)sgPresetStuff[nObjSpawnIdx]);
     if (bBadCode) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ad);
       exit(-1);
     }
 
-    ::UNIT* pSpawnedUnit = (*RandomObjectsInit[nObjSpawnIdx])(pGame, pRoom, nMonStatsId, nPosX, nPosY, bUseMonStats);
+    ::UNIT* pSpawnedUnit = (*sgPresetStuff[nObjSpawnIdx])(pGame, pRoom, nMonStatsId, nPosX, nPosY, bUseMonStats);
     return pSpawnedUnit;
 }
 

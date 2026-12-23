@@ -26,7 +26,7 @@ struct D2LangTableEntryStrc {
     /* 0x08 */ char * pszLangNameEng;
     /* 0x0C */ char * pszLangAbbrev;
     /* 0x10 */ char szLangTag[4];
-    /* 0x14 */ uint32_t dwLangId;
+    /* 0x14 */ uint32_t eLanguage;
 };
 
 #endif // D2_DEFINED_D2LangTableEntryStrc

@@ -218,7 +218,7 @@ BOOL __stdcall CmdLineSaveDefaultCommandLine(CMDPARAMS * pParams, char * szCmdLi
     return bSaved;
 }
 
-// App-mode command-line callback: matches the option's string value case-insensitively against gaClientModeHandlerTable and sets gdwAppMode on a hit (returns TRUE). Otherwise, once, shows the command-line help box (skipped for user name "rseis") and returns FALSE.
+// App-mode command-line callback: matches the option's string value case-insensitively against gaClientModeHandlerTable and sets gnAppMode on a hit (returns TRUE). Otherwise, once, shows the command-line help box (skipped for user name "rseis") and returns FALSE.
 // @provenance 1.14d asm 0044b600.
 // 1.14d mac: 0005e144
 BOOL __stdcall CmdLineSetAppMode(CMDPARAMS * pParams, char * szCmdLine) {
@@ -233,7 +233,7 @@ BOOL __stdcall CmdLineSetAppMode(CMDPARAMS * pParams, char * szCmdLine) {
       if (gaClientModeHandlerTable[eAppMode]) {
         nNameCmp = _stricmp(gaClientModeHandlerTable[eAppMode], pEntry->uValue.stringvalue);
         if (!nNameCmp) {
-          gdwAppMode = eAppMode;
+          gnAppMode = eAppMode;
           return 1;
         }
       }
@@ -413,19 +413,19 @@ int32_t __stdcall AppModeClientReturnAppMode(HMODULE hModule, D2IniConfigStrc * 
 
     D2Lang::StrTable::strtable::TablesGetLangAbbreviation((char*)&pIniDataSlot, 0);
     D2Common::DATATBLS::DataTbls::InitTxtFiles(D2Win::Src::D2WinArchive::GetMemoryPool(), 0, pIniData->nGAMETYPE == GAMETYPE_OBNET_HOST);
-    gdwAppMode = APPMODE_SAVE;
+    gnAppMode = APPMODE_SAVE;
     gbQuitGame = 1;
     do {
-      gdwAppMode = (*pfModes[gdwAppMode])();
-      if ((int)gdwAppMode >= 7) {
+      gnAppMode = (*pfModes[gnAppMode])();
+      if ((int)gnAppMode >= APPMODE_LAST) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x28e);
         exit(-1);
       }
-      if ((int)gdwAppMode <= 0) {
+      if ((int)gnAppMode <= 0) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x28f);
         exit(-1);
       }
-    } while (gdwAppMode != APPMODE_CONTINUE);
+    } while (gnAppMode != APPMODE_CONTINUE);
 
     /* After game it will "continue" to where it was. It cleans everything up */ D2Win::Src::D2WinMain::FreeInGameGFX();
     D2Common::DATATBLS::DataTbls::FreeTables();

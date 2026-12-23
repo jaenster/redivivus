@@ -139,13 +139,17 @@ extern int nTxtLvlTypesSize;
 extern D2LvlWarpTxt * sgptWarpDefs;
 extern int nTxtLvlWarpSize;
 extern D2LvlMazeTxt * sgptMazeDefs;
-extern int nTxtLvlMazeSize;
+extern int sgnMazeDefs;
 extern D2LvlSubTxt * sgptTileSubs;
 extern int nTxtLvlSubSize;
 } // namespace D2Common::DATATBLS::LvlTbls
 namespace D2Common::DATATBLS::MonsterTbls {
 extern D2DataTableTxtStrc sgtDataTables;
-extern unsigned int gnMonItemPercentTxtRecordCount;
+struct D2MonItemPercentTableStrc {
+    unsigned int nSize;
+    D2MonItemPercentTxt * ptPercent;
+};
+extern D2MonItemPercentTableStrc sgtMonItemPercentDataTblDesc;
 } // namespace D2Common::DATATBLS::MonsterTbls
 namespace D2Common::DATATBLS::ObjectTbls {
 struct D2ObjectDataTableStrc {

@@ -64,7 +64,7 @@ int __fastcall SkillSelectProcCanReviveMonster(struct UNIT * pUnit, struct UNIT 
 // SelectProc=5 handler: target must be a selectable corpse (primary type). Thunk forwarding to IsSelectableCorpse. pUnit (ECX) is the caster and is not read; pTargetUnit (EDX) is the unit under the cursor, which sSkillCheckActiveSkillSelectProc puts in EDX (00464335) and sSkillExecuteSelectProc passes through to the CALL at 004642f1.
 int __fastcall SkillSelectProcIsSelectableCorpse(struct UNIT * pUnit, struct UNIT * pTargetUnit);
 BOOL __fastcall ItemIsQuestItem(struct UNIT * pItem, struct D2UnitFindArgStrc * pUnitFindArg);
-// Key-command handler: toggles the character screen. Reached only through gaCmdBindings[].pfnHandler, whose funcdef is __stdcall, and every one of its 56 sibling handlers is __stdcall. Left as "unknown" it emitted as cdecl and was the single strict compile error in globals.cpp.
+// Key-command handler: toggles the character screen. Reached only through sgtKeyFunctions[].pfnHandler, whose funcdef is __stdcall, and every one of its 56 sibling handlers is __stdcall. Left as "unknown" it emitted as cdecl and was the single strict compile error in globals.cpp.
 void __stdcall CmdToggleCharScreen();
 void __stdcall CmdToggleInventory();
 void __stdcall CmdTogglePartyScreen();

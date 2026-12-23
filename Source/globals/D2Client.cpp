@@ -1576,7 +1576,7 @@ char gszLngFileName[260] = {}; D2_GLOBAL_GUARD(gszLngFileName, "D2Client::Lng::g
 // Initialized scalars
 // =============================================================================
 
-HMODULE ghLngLibrary = 0; D2_GLOBAL_GUARD(ghLngLibrary, "D2Client::Lng::ghLngLibrary");
+HMODULE sghLNGInstance = 0; D2_GLOBAL_GUARD(sghLNGInstance, "D2Client::Lng::sghLNGInstance");
 
 } // namespace D2Client::Lng
 

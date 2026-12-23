@@ -54,7 +54,7 @@ typedef uint32_t (__stdcall *fpGameLoopFunction)(uint32_t nTickIndex);
 
 char * gpszCmdLineHelpText = (char*)"Available command line options:\012  -set[default command line]\011\011Set new default command line string\012  -lng[lngfile]\011\011\011Use \"lngfile\" for language resources\012"; D2_GLOBAL_GUARD(gpszCmdLineHelpText, "gpszCmdLineHelpText");
 namespace D2Client::ClientModeInGame {
-eD2ClientAppMode gdwAppMode = APPMODE_SAVE; D2_GLOBAL_GUARD(gdwAppMode, "D2Client::ClientModeInGame::gdwAppMode");
+eD2ClientAppMode gnAppMode = APPMODE_SAVE; D2_GLOBAL_GUARD(gnAppMode, "D2Client::ClientModeInGame::gnAppMode");
 } // namespace D2Client::ClientModeInGame
 char * gpszDiabloIICaption = (char*)"Diablo II"; D2_GLOBAL_GUARD(gpszDiabloIICaption, "gpszDiabloIICaption");
 namespace D2Client::ClientModeInGame {

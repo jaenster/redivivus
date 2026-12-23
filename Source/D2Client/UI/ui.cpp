@@ -807,7 +807,7 @@ D2UIFlagInitStrc gUIFlagDrawInventoryInit[13] = {
         /* .pfHandler = */ &D2Client::UI::Inv::InputWeaponSwap
     }
 }; D2_GLOBAL_GUARD(gUIFlagDrawInventoryInit, "gUIFlagDrawInventoryInit");
-int gnUIFlagCount = 0x26; D2_GLOBAL_GUARD(gnUIFlagCount, "gnUIFlagCount");
+int sgNumStateTbl = 0x26; D2_GLOBAL_GUARD(sgNumStateTbl, "sgNumStateTbl");
 D2UIFlagInitStrc gUIFlagDrawInfoInit[8] = {
     {
         /* .eEventType = */ 0x0,
@@ -3952,7 +3952,7 @@ static uint32_t sHandleKeyInputAndDismiss(int32_t nKeyAction, int32_t nUIFlagToC
     uint32_t bTextScrolling;
     BOOL bGotInteractGuid;
     int32_t nInteractGuid;
-    if (gnUIFlagCount != 0x26) {
+    if (sgNumStateTbl != 0x26) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1397);
       exit(-1);
     }
@@ -4001,7 +4001,7 @@ static uint32_t sHandleKeyInputAndDismiss(int32_t nKeyAction, int32_t nUIFlagToC
     if (bTextScrolling && nUIFlagToCheck != 10 && nUIFlagToCheck != 0x13 && nUIFlagToCheck != 0x11 && nUIFlagToCheck != 6 && nUIFlagToCheck != 7) {
       return 0;
     }
-    if (gnUIFlagCount <= 0) {
+    if (sgNumStateTbl <= 0) {
       return 1;
     }
 
@@ -4037,7 +4037,7 @@ static uint32_t sHandleKeyInputAndDismiss(int32_t nKeyAction, int32_t nUIFlagToC
       }
 
       eCurrentUI += UI_INVENTORY;
-    } while ((int)eCurrentUI < gnUIFlagCount);
+    } while ((int)eCurrentUI < sgNumStateTbl);
 
     return 1;
 }
@@ -5875,7 +5875,7 @@ void __stdcall ToggleMiniPanel() {
     if (bIsExpansion) {
       GAME::Game::CheckExpansion();
     }
-    if (gnUIFlagCount != 0x26) {
+    if (sgNumStateTbl != 0x26) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1397);
       exit(-1);
     }
@@ -5886,7 +5886,7 @@ void __stdcall ToggleMiniPanel() {
       }
 
       eUI = UI_GAME;
-      if (gnUIFlagCount > 0) {
+      if (sgNumStateTbl > 0) {
         do {
           if ((&GFX_bShowUIFlag.Game)[eUI] == 1) {
             switch (gUIFlagDismissModeTable[eUI]->anDismissMode[0x15]) {
@@ -5911,7 +5911,7 @@ void __stdcall ToggleMiniPanel() {
           }
 
           eUI += UI_INVENTORY;
-        } while ((int)eUI < gnUIFlagCount);
+        } while ((int)eUI < sgNumStateTbl);
       }
     }
 
@@ -5966,7 +5966,7 @@ void __stdcall InitUI() {
       if (Fog::D2CheckExpansionGame()) {
         GAME::Game::CheckExpansion();
       }
-      if (gnUIFlagCount != 0x26) {
+      if (sgNumStateTbl != 0x26) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1397);
         exit(-1);
       }
@@ -5974,7 +5974,7 @@ void __stdcall InitUI() {
       if (Text::IsScrollingTextActive()) {
         goto init_mini_panel;
       }
-      for (int eUI = UI_GAME; eUI < gnUIFlagCount; eUI++) {
+      for (int eUI = UI_GAME; eUI < sgNumStateTbl; eUI++) {
         if ((&GFX_bShowUIFlag.Game)[eUI] == 1) {
           switch (gUIFlagDismissModeTable[eUI]->anDismissMode[0]) {
             case 0:
@@ -6022,14 +6022,14 @@ init_mini_panel:
       if (Fog::D2CheckExpansionGame()) {
         GAME::Game::CheckExpansion();
       }
-      if (gnUIFlagCount != 0x26) {
+      if (sgNumStateTbl != 0x26) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1397);
         exit(-1);
       }
       if (Text::IsScrollingTextActive()) {
         goto load_ui_resources;
       }
-      for (int eUI = UI_GAME; eUI < gnUIFlagCount; eUI++) {
+      for (int eUI = UI_GAME; eUI < sgNumStateTbl; eUI++) {
         if ((&GFX_bShowUIFlag.Game)[eUI] == 1) {
           BOOL bDismissed = TRUE;
           switch (gUIFlagDismissModeTable[eUI]->anDismissMode[0x22]) {
@@ -6099,7 +6099,7 @@ void __stdcall FreeDraw() {
     if (bIsExpansion) {
       GAME::Game::CheckExpansion();
     }
-    if (gnUIFlagCount != 0x26) {
+    if (sgNumStateTbl != 0x26) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1397);
       exit(-1);
     }
@@ -6306,7 +6306,7 @@ void __fastcall DrawUI(TVIEWDATA * pGameView) {
       if (bIsExpansion) {
         GAME::Game::CheckExpansion();
       }
-      if (gnUIFlagCount != 0x26) {
+      if (sgNumStateTbl != 0x26) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1397);
         exit(-1);
       }
@@ -6314,7 +6314,7 @@ void __fastcall DrawUI(TVIEWDATA * pGameView) {
         eBorderType = Text::IsScrollingTextActive();
         if (!eBorderType) {
           eUIIndex = UI_GAME;
-          if (gnUIFlagCount > 0) {
+          if (sgNumStateTbl > 0) {
             do {
               if ((&GFX_bShowUIFlag.Game)[eUIIndex] == 1) {
                 switch (gUIFlagDismissModeTable[eUIIndex]->anDismissMode[0x21]) {
@@ -6340,7 +6340,7 @@ void __fastcall DrawUI(TVIEWDATA * pGameView) {
               }
 
               eUIIndex += UI_INVENTORY;
-            } while ((int)eUIIndex < gnUIFlagCount);
+            } while ((int)eUIIndex < sgNumStateTbl);
           }
 
           goto toggle_help_menu;

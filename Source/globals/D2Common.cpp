@@ -4063,7 +4063,7 @@ D2DataTableTxtStrc sgtDataTables = {}; D2_GLOBAL_GUARD(sgtDataTables, "D2Common:
 // Initialized scalars
 // =============================================================================
 
-unsigned int gnMonItemPercentTxtRecordCount = {}; D2_GLOBAL_GUARD(gnMonItemPercentTxtRecordCount, "D2Common::DATATBLS::MonsterTbls::gnMonItemPercentTxtRecordCount");
+D2MonItemPercentTableStrc sgtMonItemPercentDataTblDesc = {}; D2_GLOBAL_GUARD(sgtMonItemPercentDataTblDesc, "D2Common::DATATBLS::MonsterTbls::sgtMonItemPercentDataTblDesc");
 
 } // namespace D2Common::DATATBLS::MonsterTbls
 

@@ -78,7 +78,7 @@ int nTxtLvlTypesSize = 0; D2_GLOBAL_GUARD(nTxtLvlTypesSize, "D2Common::DATATBLS:
 D2LvlWarpTxt * sgptWarpDefs = 0; D2_GLOBAL_GUARD(sgptWarpDefs, "D2Common::DATATBLS::LvlTbls::sgptWarpDefs");
 int nTxtLvlWarpSize = 0; D2_GLOBAL_GUARD(nTxtLvlWarpSize, "D2Common::DATATBLS::LvlTbls::nTxtLvlWarpSize");
 D2LvlMazeTxt * sgptMazeDefs = 0; D2_GLOBAL_GUARD(sgptMazeDefs, "D2Common::DATATBLS::LvlTbls::sgptMazeDefs");
-int nTxtLvlMazeSize = 0; D2_GLOBAL_GUARD(nTxtLvlMazeSize, "D2Common::DATATBLS::LvlTbls::nTxtLvlMazeSize");
+int sgnMazeDefs = 0; D2_GLOBAL_GUARD(sgnMazeDefs, "D2Common::DATATBLS::LvlTbls::sgnMazeDefs");
 D2LvlSubTxt * sgptTileSubs = 0; D2_GLOBAL_GUARD(sgptTileSubs, "D2Common::DATATBLS::LvlTbls::sgptTileSubs");
 int nTxtLvlSubSize = 0; D2_GLOBAL_GUARD(nTxtLvlSubSize, "D2Common::DATATBLS::LvlTbls::nTxtLvlSubSize");
 } // namespace D2Common::DATATBLS::LvlTbls
@@ -795,7 +795,7 @@ void __fastcall AllocTxtLvlmaze(D2PoolManagerStrc * pMemory) {
       {"Merge", FIELDTYPE_INT, 0, 0x18, 0},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    sgptMazeDefs = (D2LvlMazeTxt*)DataTbls::CompileTxt(pMemory, "lvlmaze", lvlmaze, &nTxtLvlMazeSize, 0x1c);
+    sgptMazeDefs = (D2LvlMazeTxt*)DataTbls::CompileTxt(pMemory, "lvlmaze", lvlmaze, &sgnMazeDefs, 0x1c);
 }
 
 // 1.14d mac: 00145b22
@@ -809,7 +809,7 @@ D2LvlMazeTxt * __fastcall LvlMazeFindLineByLevelId(int32_t nLevelId) {
       exit(-1);
     }
 
-    for (int i = 0; i < nTxtLvlMazeSize; i++) {
+    for (int i = 0; i < sgnMazeDefs; i++) {
       if (sgptMazeDefs[i].Level == nLevelId) {
         return &sgptMazeDefs[i];
       }

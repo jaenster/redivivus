@@ -135,7 +135,7 @@ txt D2SkillsTxt skills | D2Common::ITEMS::Items::sgptDataTable->pTxtSkills | D2C
 txt D2ObjectsTxt objects | D2Common::DATATBLS::ObjectTbls::sgtObjectDataTable.pTxtObjects | D2Common::DATATBLS::ObjectTbls::sgtObjectDataTable.nObjectCount
 txt D2ShrinesTxt shrines | (D2Common::DATATBLS::ObjectTbls::GetShrinesSize() ? D2Common::DATATBLS::ObjectTbls::ShrinesGetLine(0) : nullptr) | D2Common::DATATBLS::ObjectTbls::GetShrinesSize()
 txt D2LvlPrestTxt lvlprest | D2Common::ITEMS::Items::sgptDataTable->pTxtLvlPrest | D2Common::ITEMS::Items::sgptDataTable->nTxtLvlPrestSize
-txt D2LvlMazeTxt lvlmaze | D2Common::DATATBLS::LvlTbls::sgptMazeDefs | D2Common::DATATBLS::LvlTbls::nTxtLvlMazeSize
+txt D2LvlMazeTxt lvlmaze | D2Common::DATATBLS::LvlTbls::sgptMazeDefs | D2Common::DATATBLS::LvlTbls::sgnMazeDefs
 txt D2LvlWarpTxt lvlwarp | D2Common::DATATBLS::LvlTbls::sgptWarpDefs | D2Common::DATATBLS::LvlTbls::nTxtLvlWarpSize
 
 

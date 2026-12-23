@@ -446,7 +446,7 @@ typedef FxU32 (__stdcall *grTexMinAddress)(GrChipID_t tmu);
 typedef FxU32 (__stdcall *grTexTextureMemRequired)(FxU32 evenOdd, GrTexInfo * info);
 typedef GrProc (__stdcall *grGetProcAddress)(char * procName);
 typedef HANDLE (__fastcall *fnConnectToBattleNet)();
-typedef bool (__fastcall *fnObjectClientFn)(UNIT * pUnit);
+typedef bool (__fastcall *ptClientObjectProcess)(UNIT * pUnit);
 typedef bool (__fastcall *pfnAiMapDirectionHandler)(::SGAMEDATA * pGame, UNIT * pUnit, struct D2AiParamStrc * pAiParam, D2PathPosStrc * pPathPos);
 typedef char (__stdcall *fnGetProtocolVersionChar)();
 typedef char * (__fastcall *fnSendGetChannelList)(int nProduct);
@@ -863,7 +863,7 @@ struct D2ObjModeFuncEntryStrc {
 #ifndef D2_DEFINED_D2PropertyFuncEntryStrc
 #define D2_DEFINED_D2PropertyFuncEntryStrc
 struct D2PropertyFuncEntryStrc {
-    /* 0x00 */ int32_t (__fastcall *pfnHandler)(int32_t, UNIT *, UNIT *, D2SetsTxtFStrc *, eD2UnitStat, int32_t, int32_t, uint32_t, UNIT *); // Property function handler pointer
+    /* 0x00 */ int32_t (__fastcall *pfnFunction)(int32_t, UNIT *, UNIT *, D2SetsTxtFStrc *, eD2UnitStat, int32_t, int32_t, uint32_t, UNIT *); // Property function handler pointer
     /* 0x04 */ int32_t nStatCode; // Stat code parameter passed to handler
 };
 #endif // D2_DEFINED_D2PropertyFuncEntryStrc

@@ -59,13 +59,13 @@ BOOL __fastcall PSpell08AddItemValueToStat(::SGAMEDATA * pGame, struct UNIT * pU
 // Handles the Personalize item spell (Ear/Charsi imbue interaction). Verifies pUnit is a player, checks if they are trading with an Inscriber object (classId 0x10B). If so, clears interact info and sends TradeAction 0x11. Sets interact info to mode 4 with the target item GUID, then sends TradeAction 0x15 and calls ITEMMODE_CheckItemLevel.
 // @sourcefile .\SKILLS\SkillItem.cpp
 BOOL __fastcall PSpell07OpenCube(::SGAMEDATA * pGame, struct UNIT * pUnit, struct UNIT * pItem, struct UNIT * pTarget, int nX, int nY, eD2Skills eSkill);
-// ITEMSPELLFUNCS[10] pSpellInit (D2ItemSpellInit): returns 0 when ItemsGetLine
+// sgtItemSpellTbl[10] pSpellInit (D2ItemSpellInit): returns 0 when ItemsGetLine
 // fails for pItem's class (-1 when pItem is NULL); otherwise casts SKILL_FireBall at level 1 with
 // SkillCastOnTargetUnit at GetTargetEx's unit, or with CastItemEffectSkill at the path
 // target coords (GetXSP1/GetYSP1), and returns that BOOL. pTarget/nX/nY/eSkill are unused (table signature).
 BOOL __fastcall ItemCastFireballOnTarget(::SGAMEDATA * pGame, struct UNIT * pUnit, struct UNIT * pItem, struct UNIT * pTarget, int nX, int nY, eD2Skills eSkill);
 BOOL __fastcall CastExplosivePotionSkill(::SGAMEDATA * pGame, struct UNIT * pUnit, struct UNIT * pItem, struct UNIT * pTarget, int nX, int nY, eD2Skills eSkill);
-// Resolves and invokes the item-spell handler for using a book/scroll/charged item. Determines the spell index: for Book/Scroll item types it reads the Books.txt line (via magic-suffix) else falls back to Items.txt dwPSpell. Indexes the global ITEMSPELLFUNCS table; if not flagged ITEM_FLAG_CURSOR runs the pSpellInit callback, otherwise sets the cursor flag and runs pSpellDestroy. Clears the cursor flag and notifies the client when a callback returns 0. Returns 0 on early reject/handled-init; returns the destroy callback result otherwise.
+// Resolves and invokes the item-spell handler for using a book/scroll/charged item. Determines the spell index: for Book/Scroll item types it reads the Books.txt line (via magic-suffix) else falls back to Items.txt dwPSpell. Indexes the global sgtItemSpellTbl table; if not flagged ITEM_FLAG_CURSOR runs the pSpellInit callback, otherwise sets the cursor flag and runs pSpellDestroy. Clears the cursor flag and notifies the client when a callback returns 0. Returns 0 on early reject/handled-init; returns the destroy callback result otherwise.
 // @sourcefile .\SKILLS\SkillItem.cpp
 int32_t __fastcall DispatchItemSpell(::SGAMEDATA * pGame, struct UNIT * pUnit, struct UNIT * pItem, struct UNIT * pTarget, int32_t nX, int32_t nY);
 // Body continues at 005bf3e9, the JNZ target of 005bf3e1 - a branch, not a call. Ghidra had a CALL_RETURN flow override there and a separate function named 'SKILL_UseScrollOrBookFromInventory'; that made EBP look like a parameter and turned this frame's locals into wild pointers.

@@ -2642,7 +2642,7 @@ extern "C" void D2CONTROL_Pump(void) {
     wsprintfA(g_state,
         "{\"frame\":%ld,\"hwnd\":\"0x%p\",\"appmode\":%d,"
         "\"player\":\"0x%p\",\"ingame\":%d,\"enter\":%ld,\"chars\":%u,\"lvl\":%d,\"act\":%d,\"loaded\":%d,\"note\":\"%s\"}",
-        frame, (void*)hWnd, (int)D2Client::ClientModeInGame::gdwAppMode,
+        frame, (void*)hWnd, (int)D2Client::ClientModeInGame::gnAppMode,
         (void*)(uintptr_t)D2Client::UNIT::CUnit::pPlayerUnit, D2Client::UNIT::CUnit::pPlayerUnit ? 1 : 0,
         g_enterStep, D2CONTROL_CountCharSelEntries(),
         nPlayerLevelId, nPlayerAct, (int)D2Client::GAME::Game::ServerLoadingComplete, g_enterNote);
