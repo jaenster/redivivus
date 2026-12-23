@@ -13,12 +13,12 @@
 #include <cstdio>
 #include <cstdarg>
 #include "Source/D2Headers/d2_platform.h"
-#include "Source/D2Common/D2RoomExStrc.h"
+#include "Source/D2Common/DRLG_ROOM.h"
 
 // Forward declarations
-struct D2DrlgActStrc;
+struct ACT;
 struct D2DrlgActWarpsInfoStrc;
-struct D2DrlgLevelStrc;
+struct DRLG_LEVEL;
 struct D2PoolManagerStrc;
 struct ROOM;
 struct D2TileLibraryHashStrc;
@@ -34,10 +34,10 @@ typedef void (__stdcall *fTownAutoMap)(eD2LevelId eD2LevelId, int FileIndex, int
 #endif
 
 // Data types
-#ifndef D2_DEFINED_D2DrlgStrc
-#define D2_DEFINED_D2DrlgStrc
+#ifndef D2_DEFINED_DRLG
+#define D2_DEFINED_DRLG
 #pragma pack(push, 1)
-struct D2DrlgStrc {
+struct DRLG {
     /* 0x000 */ D2SeedStrc nSeed;
     /* 0x008 */ int nRoomDataGeneration;
     /* 0x00C */ struct D2TileLibraryHashStrc * apTileProjects[32];
@@ -47,21 +47,21 @@ struct D2DrlgStrc {
     /* 0x098 */ uint8_t nRoomInitBatchCount;
     /* 0x099 */ uint8_t _pad099[3];
     /* 0x09C */ struct SGAMEDATA * pGame;
-    /* 0x0A0 */ D2RoomExStrc aSubA0[4]; // 4 RoomEx activation priority-queue sentinels (priority 0-3); intrusive circular doubly-linked list heads. Each is a D2RoomExStrc punned as a list sentinel (only pStatusNext/pStatusPrev/fRoomStatus used).
+    /* 0x0A0 */ DRLG_ROOM aSubA0[4]; // 4 RoomEx activation priority-queue sentinels (priority 0-3); intrusive circular doubly-linked list heads. Each is a DRLG_ROOM punned as a list sentinel (only pStatusNext/pStatusPrev/fRoomStatus used).
     /* 0x450 */ uint8_t nDifficulty;
     /* 0x451 */ uint8_t _pad451[3];
     /* 0x454 */ void (__stdcall *pfAutoMap)(struct ROOM *);
     /* 0x458 */ uint32_t dwGameLowSeed; // Unrolled act init seed (dwInitSeed param).
     /* 0x45C */ uint8_t nActivationCountdown;
     /* 0x45D */ uint8_t _pad45D[3];
-    /* 0x460 */ struct D2RoomExStrc * pActivationIterator; // struct D2RoomExStrc* - iterator for room activation loop
+    /* 0x460 */ struct DRLG_ROOM * pActivationIterator; // struct DRLG_ROOM* - iterator for room activation loop
     /* 0x464 */ struct D2PoolManagerStrc * pDS1MemPool;
     /* 0x468 */ int nRoomDataFreeGeneration;
-    /* 0x46C */ struct D2DrlgActStrc * pAct;
+    /* 0x46C */ struct ACT * pAct;
     /* 0x470 */ uint32_t dwStartSeed; // Rolled drlg seed (SEED_RollRandomNumber of nSeed); used to seed each level.
     /* 0x474 */ int bJungleInterlink; // Act III: jungle interlink flag = seed LSB.
     /* 0x478 */ struct D2PoolManagerStrc * pMemoryPool;
-    /* 0x47C */ struct D2DrlgLevelStrc * pLevel;
+    /* 0x47C */ struct DRLG_LEVEL * pLevel;
     /* 0x480 */ uint8_t nActNo;
     /* 0x481 */ uint8_t _pad481[3];
     /* 0x484 */ int nBossTombLevel; // Act II: Duriel/boss tomb level id (LEVEL_TALRASHASTOMB1 + bossOffset 0..6, != staff).
@@ -69,4 +69,4 @@ struct D2DrlgStrc {
 };
 #pragma pack(pop)
 
-#endif // D2_DEFINED_D2DrlgStrc
+#endif // D2_DEFINED_DRLG

@@ -5,7 +5,7 @@
 // 1.14d client reads. Sizes are docs/packets.md's S->C table (the client parser's
 // NET_D2GS_CLIENT_INCOMING_SIZE); field offsets are the client handlers' reads listed per opcode in
 // docs/packets/scmd-world.md, scmd-items-ui.md and gap.md. None needs the tables.
-#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/SCLIENT.h"
 #include "Source/D2Game/Game/Clients.h"
 #include "Source/D2Game/Game/SCmd.h"
 #include "Redivivus/Server/test/engine/engine_test.h"
@@ -21,7 +21,7 @@ namespace SCmd = D2Game::GAME::SCmd;
 
 // A client with no game; the queued bytes land in its one free packet list.
 struct Capture {
-    D2ClientStrc sClient;
+    SCLIENT sClient;
     D2PacketListStrc sList;
 
     Capture() { Reset(); }

@@ -9,7 +9,7 @@
 #include "Source/D2Common/D2UnitStrc.h"
 #include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2DynamicPathStrc.h"
-#include "Source/D2Common/Drlg/D2DrlgActStrc.h"
+#include "Source/D2Common/Drlg/ACT.h"
 #include "Source/D2Common/Unit.h"
 #include "Redivivus/Server/test/engine/d2common/d2common_fixtures.h"
 #include "Redivivus/Server/test/engine/engine_test.h"
@@ -23,7 +23,7 @@ namespace {
 // A zeroed room covering subtiles (0, 0)..(nSize - 1, nSize - 1), with an act of its own.
 struct TestRoom {
     ROOM room;
-    D2DrlgActStrc act;
+    ACT act;
 };
 
 TestRoom * NewRoom(int nSize) {

@@ -5860,7 +5860,7 @@ void __stdcall OpenInteraction(::UNIT * pUnit) {
       return;
     }
 
-    eD2Sounds nSoundId = GAME::Sound::SelectNpcGreetingSound(GetInteractedUnit(), 1);
+    ESOUND nSoundId = GAME::Sound::SelectNpcGreetingSound(GetInteractedUnit(), 1);
     if (nSoundId != SOUND_NONE) {
       UNIT::UnitSnd::StopAllSkillSounds(pUnit);
       Sound::SoundPlaySound(nSoundId, UNIT::Player::GetPlayerUnitUI(), 0, 1, 0);
@@ -5960,7 +5960,7 @@ void __fastcall HandleQuestItemPacket(uint8_t byUnitType, int32_t nUnitGUID) {
     ::UNIT* pInteractedUnit;
     pInteractedUnit = 0;
     if (byUnitType < 6) {
-      pInteractedUnit = UNIT::CUnit::UnitGetFromId(nUnitGUID, (eD2UnitType)byUnitType);
+      pInteractedUnit = UNIT::CUnit::UnitGetFromId(nUnitGUID, (UNIT_TYPE)byUnitType);
     }
 
     switch (byUnitType) {
@@ -6807,7 +6807,7 @@ static void __stdcall sHandleMenuSelection(::UNIT * pUnit, int32_t bReopenMenu) 
       }
     }
 
-    eD2Sounds nSoundId = GAME::Sound::SelectNpcGreetingSound(pUnit, nGreetingMode);
+    ESOUND nSoundId = GAME::Sound::SelectNpcGreetingSound(pUnit, nGreetingMode);
     if (nSoundId == SOUND_NONE) {
       return;
     }
@@ -7003,7 +7003,7 @@ void __fastcall HandleNpcInteractionPacket(uint8_t nUpdateType, int32_t nUnitGUI
       return;
     }
 
-    ::UNIT* pNpcUnit = UNIT::CUnit::UnitGetFromId(nUnitGUID, (eD2UnitType)nUpdateType);
+    ::UNIT* pNpcUnit = UNIT::CUnit::UnitGetFromId(nUnitGUID, (UNIT_TYPE)nUpdateType);
     if (!pNpcUnit) {
       pNpcUnit = UNIT::Player::GetPlayerUnitUI();
       if (pNpcUnit && UnitGetType(pNpcUnit) == UNIT_PLAYER && pNpcUnit->pUnitData.pUnitDataPlayer) {

@@ -823,7 +823,7 @@
         "D2RoomCoordListStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint16_t",
         "uint32_t"
@@ -1920,7 +1920,7 @@
         "UNIT",
         "SGAMEDATA",
         "eD2Difficulty",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "int64_t",
         "uint32_t"
@@ -1967,7 +1967,7 @@
         "D2DamageStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -2059,7 +2059,7 @@
         "D2SkillArgStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint16_t",
         "uint32_t"
@@ -2186,7 +2186,7 @@
       "usedTypes": [
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -2400,7 +2400,7 @@
         "D2SkillArgStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -2634,7 +2634,7 @@
         "D2SkillArgStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -3053,7 +3053,7 @@
         "D2SeedStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -3148,7 +3148,7 @@
         "D2SeedStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "eMissilesId",
         "int32_t",
         "uint32_t",

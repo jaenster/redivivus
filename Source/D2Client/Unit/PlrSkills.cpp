@@ -34,7 +34,7 @@
 namespace D2Client::UNIT::PlrSkills {
 
 static BOOL sStatesIsUnitTransformable(::UNIT * pUnit) {
-    eD2UnitType eUnitType = NUM_UNITTYPE;
+    UNIT_TYPE eUnitType = NUM_UNITTYPE;
     if (pUnit) {
       eUnitType = UnitGetType(pUnit);
     }
@@ -248,7 +248,7 @@ void __fastcall SetFuncSourceUnit(::UNIT * pUnit, eD2States eState) {
       return;
     }
 
-    eD2UnitType eUnitType = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_source_unit_type, 0);
+    UNIT_TYPE eUnitType = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_source_unit_type, 0);
     if (!(eUnitType < NUM_UNITTYPE)) {
       return;
     }

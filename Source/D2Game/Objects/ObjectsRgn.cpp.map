@@ -206,7 +206,7 @@
         "SendChatStart"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "char *"
       ],
       "dh": "bb779a05",
@@ -303,7 +303,7 @@
         "ROOM",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "3e339757",

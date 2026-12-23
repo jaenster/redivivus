@@ -2,7 +2,7 @@
 
 #include "Source/D2Common/Drlg/OutPlace.h"
 #include "Source/D2Common/DataTbls/LvlTbls.h"
-#include "Source/D2Common/Drlg/D2DrlgLevelStrc.h"
+#include "Source/D2Common/Drlg/DRLG_LEVEL.h"
 #include "Source/D2Common/Drlg/D2DrlgStrc.h"
 #include "Source/D2Common/Drlg/D2DrlgVertexStrc.h"
 #include "Source/D2Common/Drlg/Drlg.h"
@@ -38,7 +38,7 @@ typedef int (__fastcall *fpLevelDataFn1)(D2DrlgLevelPlacementStrc * pLevelPlacem
 #endif
 #ifndef RECON_FPTD_fpLevelDataFn2
 #define RECON_FPTD_fpLevelDataFn2
-typedef uint8_t (__fastcall *fpLevelDataFn2)(D2DrlgLevelStrc * pDrlgLevel, int nNodeIndex, int * param_1_00);
+typedef uint8_t (__fastcall *fpLevelDataFn2)(DRLG_LEVEL * pDrlgLevel, int nNodeIndex, int * param_1_00);
 #endif
 
 static int gRoadPresetIdLookupTable[24] = {
@@ -1049,7 +1049,7 @@ int32_t __fastcall GetAdjacentRoadPresetId(int32_t nDirX, int32_t nDirY, int32_t
 // The road style of a level type: the original expands it twice in PlaceAct1245OutdoorBorders (00675850);
 // forced, VC8 does not expand it as plain inline there. Its out-of-line copy (006757e0) has external
 // linkage and tests the flag as a byte.
-D2_FORCEINLINE int32_t __fastcall GetRoadTypeInline(D2DrlgLevelStrc * pLevel, bool bAlternate) {
+D2_FORCEINLINE int32_t __fastcall GetRoadTypeInline(DRLG_LEVEL * pLevel, bool bAlternate) {
     switch (pLevel->nLevelType) {
       case 2:
         return !bAlternate;
@@ -1066,7 +1066,7 @@ D2_FORCEINLINE int32_t __fastcall GetRoadTypeInline(D2DrlgLevelStrc * pLevel, bo
 
 // Iterates all four border edges of an outdoor DRLG level grid, scanning inward from each edge and marking contiguous non-solid cells with flag 0x100 (blank/border) until a solid cell is encountered. Used during outdoor level generation to suppress tile rendering at level boundaries.
 // 1.14d mac: 001584bf
-void __fastcall SetBlankBorderGridCells(D2DrlgLevelStrc * pLevel) {
+void __fastcall SetBlankBorderGridCells(DRLG_LEVEL * pLevel) {
     D2DrlgLevelDataWildernessLevel* pLevelData = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
     const int aCorners[4][4] = {
       { 0, 0, 1, 1 },
@@ -1102,7 +1102,7 @@ void __fastcall SetBlankBorderGridCells(D2DrlgLevelStrc * pLevel) {
 }
 
 // 1.14d mac: 001585c4
-void __fastcall SetOutGridLinkFlags(D2DrlgLevelStrc * pLevel) {
+void __fastcall SetOutGridLinkFlags(DRLG_LEVEL * pLevel) {
     int32_t nLinkVisFlag;
     D2DrlgLevelDataWildernessLevel* pLevelData = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
     D2DrlgVertexStrc* pDrlgVertex = pLevelData->pVertices;
@@ -1122,7 +1122,7 @@ void __fastcall SetOutGridLinkFlags(D2DrlgLevelStrc * pLevel) {
 
 // DRLG outdoor wilderness border/road generator: walks the level's polygon outline (linked list of D2DrlgVertexStrc edges) and stamps edge presets, corner presets and grid border flags into the outdoor preset grid. For each edge it picks a road/border preset type from the level type (case 2 dirt, 0x10, 0x1b, 0x1f siege-grid-division) and direction lookup tables (gaRoadPresetDirectionLookup / gaOutPlaceRoadPresetLookup / gRoadPresetIdLookupTable), then spawns presets along the edge via SpawnOutdoorLevelPresetEx and flags cells via AlterGridFlag. Has act-specific corner handling for acts I/II/IV/V (and special-cases level 0x11) plus joint/corner presets at each vertex. Finishes with SetBlankBorderGridCells. Used during outdoor level layout for acts 1,2,4,5.
 // 1.14d mac: 00158666
-void __fastcall PlaceAct1245OutdoorBorders(D2DrlgLevelStrc * pLevel) {
+void __fastcall PlaceAct1245OutdoorBorders(DRLG_LEVEL * pLevel) {
     // Static local variables (originally global data)
     static int gnOutPlaceGridHeightByAct[10] = {
     0x175,
@@ -2110,7 +2110,7 @@ int __fastcall CheckPlacementList2B(D2DrlgLevelPlacementStrc * pLevelPlacement, 
 
 // For outdoor (eDrlgType==3) Act 1 wilderness levels, walks the gaWildernessLevelSeedOffsets table and OR-writes orientation/connectivity flags into the level's pDrlgLevelData. Each 30-entry table record encodes five conditional rules matching level ID, excluded IDs, and two direction-table values; matching rules contribute a flag bit to the level data.
 // 1.14d mac: 0015b8f1
-void __fastcall SetWildernessLevelFlags(D2DrlgLevelStrc * pLevel, int nNodeOffset, int * nDirTableBase) {
+void __fastcall SetWildernessLevelFlags(DRLG_LEVEL * pLevel, int nNodeOffset, int * nDirTableBase) {
     if (pLevel->eDrlgType != 3) {
       return;
     }
@@ -2132,13 +2132,13 @@ static void * keep_00675f80 = (0 ? (sCalcCornerBorderCoords(*(D2DrlgCoordsStrc *
 namespace D2Common::Drlg::OutPlace {
 
 // Lays out a connected group of DRLG levels from a level-data list. Seeds a temporary placement struct from the DRLG seed, fills each node's world size from LevelDefs (per difficulty), then drives a placement callback per node with backtracking (failed placement rewinds to the previous node). Second pass allocates each level (GetLevelAndAlloc), copies computed world position/size, sets the preset file for Rogue Encampment (1) / Lut Gholein (0x28) from the placement direction, and for Black Marsh (6) picks the Outer Cloister (0x1b) layout file via seed advance, invokes the optional per-level callback, and wires prev/next warp connections (skipped for act 4). Inputs: level-data list, two optional callbacks, target DRLG.
-static void __stdcall sParseLevelData(D2DrlgLevelDataList * pLevelData, fpLevelDataFn1 fnPlacementValidator, fpLevelDataFn2 fnLevelDataCallback, D2DrlgStrc * pDrlg) {
+static void __stdcall sParseLevelData(D2DrlgLevelDataList * pLevelData, fpLevelDataFn1 fnPlacementValidator, fpLevelDataFn2 fnLevelDataCallback, DRLG * pDrlg) {
     D2DrlgLevelPlacementStrc tPlacement;
     memset(&tPlacement, 0, sizeof(tPlacement));
     D2DrlgLevelDataEntry* const pEntries = pLevelData->aEntry;
     D2DrlgLevelDataEntry* pEntry;
     D2DrlgLevelDataPresetArea* pPreset;
-    D2DrlgLevelStrc* pDrlgLevel;
+    DRLG_LEVEL* pDrlgLevel;
     int nNode;
 
     for (int i = 0; i < (int)_countof(tPlacement.aStepCounter); ++i) {
@@ -2209,7 +2209,7 @@ static void __stdcall sParseLevelData(D2DrlgLevelDataList * pLevelData, fpLevelD
       }
 
       if (pDrlgLevel->eLevelId == 6) {
-        D2DrlgLevelStrc* pOuterCloister = GetLevelAndAlloc(pDrlg, 0x1b);
+        DRLG_LEVEL* pOuterCloister = GetLevelAndAlloc(pDrlg, 0x1b);
         pPreset = pOuterCloister->pDrlgLevelData.pDrlgLevelPresetData;
         switch (tPlacement.aCurrentDir[nNode]) {
           case 1:
@@ -2247,14 +2247,14 @@ static void __stdcall sParseLevelData(D2DrlgLevelDataList * pLevelData, fpLevelD
 }
 
 // Coordinate-adjacency warp connector over level range [eLevelFirst, nLevelLast]. For each ordered pair (outer,inner) in the range, alloc both levels and outer's warps-info; if outer!=inner and their coords are adjacent/overlapping (IsAdjacentOrOverlapping(...,-1)), set a warp connection (SetWarpConnection(pWarps,inner,-1,-1)). Range params eLevelFirst(stack:0x4)/nLevelLast(stack:0x8) were dropped phantom stack params; pDrlgStrc in EBX (callee-saved). Act5 callers pass 0x6f..0x70 (recovered from call site 00678a96: PUSH 0x70; PUSH 0x6f; MOV EBX,ESI).
-static void __stdcall sSetWarpConnectionsBetweenTwoAreas(D2DrlgStrc * pDrlgStrc, eD2LevelId eLevelFirst, int nLevelLast) {
+static void __stdcall sSetWarpConnectionsBetweenTwoAreas(DRLG * pDrlgStrc, eD2LevelId eLevelFirst, int nLevelLast) {
     D2DrlgActWarpsInfoStrc* pDrlgActWarpsInfo;
-    D2DrlgLevelStrc* pLevel2;
+    DRLG_LEVEL* pLevel2;
     BOOL bAdjacent;
     eD2LevelId eLevelInner;
     eD2LevelId eLevelOuter;
     for (eLevelOuter = eLevelFirst; (int)eLevelOuter <= nLevelLast; eLevelOuter += LEVEL_RogueEncampment) {
-      D2DrlgLevelStrc* pLevel1;
+      DRLG_LEVEL* pLevel1;
       pLevel1 = GetLevelAndAlloc(pDrlgStrc, eLevelOuter);
       pDrlgActWarpsInfo = AllocWarpsInfo(pDrlgStrc, eLevelOuter);
       eLevelInner = eLevelFirst;
@@ -2274,25 +2274,25 @@ static void __stdcall sSetWarpConnectionsBetweenTwoAreas(D2DrlgStrc * pDrlgStrc,
 
 // Allocates a DrlgOrth connection between a level's RoomEx data and an adjacent level: allocates eLevel in pLevelData->pDrlg, computes the direction between the two levels' coordinate rects, then calls AllocDrlgOrth on the orth list at +0x264 of the level's wilderness data.
 // No caller in 1.14d (no call, jump or address reference in Game.exe).
-static void AllocOrthForAdjacentLevel(D2DrlgLevelStrc * pLevelData, eD2LevelId eLevel) {
-    D2DrlgStrc* pDrlg;
+static void AllocOrthForAdjacentLevel(DRLG_LEVEL * pLevelData, eD2LevelId eLevel) {
+    DRLG* pDrlg;
     D2DrlgLevelDataWildernessLevel* pLevelDataBase = pLevelData->pDrlgLevelData.pDrlgLevelOutdoorsData;
-    D2DrlgLevelStrc* pLevel = GetLevelAndAlloc(pLevelData->ptDrlg, eLevel);
+    DRLG_LEVEL* pLevel = GetLevelAndAlloc(pLevelData->ptDrlg, eLevel);
     eDrlgDirection eDirection = GetDirectionFromCoordinates(&pLevelData->sCoordinatesAndSize, &pLevel->sCoordinatesAndSize);
     DrlgRoom::AllocDrlgOrth(&pLevelDataBase->pOrthData, pLevel, eDirection, (uint32_t)(pLevel->eDrlgType == 2));
 }
 
 // 1.14d mac: 0015ae54
-static void __stdcall sAllocDrlgLevelFromLevelIdToLevelId(D2DrlgStrc * pDrlg, eD2LevelId eLevel, eD2LevelId nLevelIdStart) {
+static void __stdcall sAllocDrlgLevelFromLevelIdToLevelId(DRLG * pDrlg, eD2LevelId eLevel, eD2LevelId nLevelIdStart) {
     int* pVisArray;
     int* pWarpIds;
-    D2DrlgLevelStrc* pLevel;
+    DRLG_LEVEL* pLevel;
     eDrlgDirection eDirection;
     int nVisCount;
     D2DrlgLevelDataWildernessLevel* pLevelData;
     eD2LevelId nLevelId;
     for (nLevelId = nLevelIdStart; (int)nLevelId <= (int)eLevel; nLevelId += LEVEL_RogueEncampment) {
-      D2DrlgLevelStrc* pCurLevel;
+      DRLG_LEVEL* pCurLevel;
       pCurLevel = GetLevelAndAlloc(pDrlg, nLevelId);
       if (pCurLevel->eDrlgType == 3) {
         pVisArray = DrlgRoom::GetVisArrayFromLevelId(pDrlg, nLevelId);
@@ -2309,13 +2309,13 @@ static void __stdcall sAllocDrlgLevelFromLevelIdToLevelId(D2DrlgStrc * pDrlg, eD
     }
 }
 
-static void ActMiscInitAct1(D2DrlgStrc * pDrlg) {
+static void ActMiscInitAct1(DRLG * pDrlg) {
     sParseLevelData(&ACT1_D2DrlgLevelData1, (fpLevelDataFn1)CheckPlacementList1, (fpLevelDataFn2)SetWildernessLevelFlags, pDrlg);
     sParseLevelData(&ACT1_D2DrlgLevelData2, (fpLevelDataFn1)CheckPlacementList2WithGap, (fpLevelDataFn2)SetWildernessLevelFlags, pDrlg);
     sAllocDrlgLevelFromLevelIdToLevelId(pDrlg, LEVEL_BurialGrounds, LEVEL_RogueEncampment);
 }
 
-static void ActMiscInitAct2(D2DrlgStrc * pDrlg) {
+static void ActMiscInitAct2(DRLG * pDrlg) {
     sParseLevelData(&ACT2_D2DrlgLevelData1, (fpLevelDataFn1)CheckPlacementList1B, nullptr, pDrlg);
     sParseLevelData(&ACT2_D2DrlgLevelData2, (fpLevelDataFn1)CheckPlacementList2, nullptr, pDrlg);
     sAllocDrlgLevelFromLevelIdToLevelId(pDrlg, LEVEL_CanyonOfTheMagi, LEVEL_LutGholein);
@@ -2360,10 +2360,10 @@ static BOOL __stdcall Unknown1(void * pFirst, void * pSecond) {
 }
 
 // Server-side DRLG out-of-placement generator for the Spider Forest level (LEVEL_SpiderForest). Places three procedurally-connected sub-levels (ids 0x4c..0x4e) inside the forest using the drlg RNG seed: picks non-overlapping room placements (FreeRoomEx), allocates four scratch tile maps from the level memory pool, carves a maze of connecting paths/exits between sub-levels (flood/adjacency passes building per-cell connection-flag bitmasks 0x10/0x20/0x40/0x80), maps cell flags to tile codes via the gdwOutPlaceMap* lookup tables, writes the resulting grids back into each sub-level, sorts the three sub-levels, then GetLevelAndAllocs each and stores coords/size/automap. Frees the scratch maps and returns the last allocated sub-level. Halts via Fog ErrorManager on overflow/invalid tile. pLevel passed in EAX (custom convention); mutates pDrlg->nSeed throughout.
-static D2DrlgLevelStrc * sFixDrlgLevelForSpiderForest(D2DrlgLevelStrc * pLevel) {
+static DRLG_LEVEL * sFixDrlgLevelForSpiderForest(DRLG_LEVEL * pLevel) {
     D2DrlgSubLevelPlaceStrc aSubLevels[3];
     D2DrlgSubLevelPlaceStrc sSwap;
-    D2DrlgLevelStrc* pSubLevel;
+    DRLG_LEVEL* pSubLevel;
     int nBest;
     int i;
     int x = 0;
@@ -2372,7 +2372,7 @@ static D2DrlgLevelStrc * sFixDrlgLevelForSpiderForest(D2DrlgLevelStrc * pLevel) 
 
     D2LevelDefsTxt* pLevelDefs = DATATBLS::LvlTbls::LevelDefsGetLine(LEVEL_SpiderForest);
     int nPlaced = 1;
-    D2DrlgStrc* pDrlg = pLevel->ptDrlg;
+    DRLG* pDrlg = pLevel->ptDrlg;
     D2PoolManagerStrc* pMemPool = pDrlg->pMemoryPool;
     int nSizeX = pLevelDefs->SizeX[pDrlg->nDifficulty];
     int nSizeY = pLevelDefs->SizeY[pDrlg->nDifficulty];
@@ -2821,9 +2821,9 @@ retry:
     return pSubLevel;
 }
 
-D2DrlgLevelStrc * __stdcall FixDrlgLevelForLowerKurast(D2DrlgLevelStrc * pLevel) {
-    D2DrlgLevelStrc* pSubLevel;
-    D2DrlgStrc* pDrlgActMisc = pLevel->ptDrlg;
+DRLG_LEVEL * __stdcall FixDrlgLevelForLowerKurast(DRLG_LEVEL * pLevel) {
+    DRLG_LEVEL* pSubLevel;
+    DRLG* pDrlgActMisc = pLevel->ptDrlg;
     int nHalfParentSizeX = pLevel->sCoordinatesAndSize.WorldSize.x / 2;
     int nYOffset = 0;
     eD2LevelId eLevel = LEVEL_LowerKurast;
@@ -2843,8 +2843,8 @@ D2DrlgLevelStrc * __stdcall FixDrlgLevelForLowerKurast(D2DrlgLevelStrc * pLevel)
     return pSubLevel;
 }
 
-static void sActMiscInitAct3(D2DrlgStrc * pDrlg) {
-    D2DrlgLevelStrc* pLevel = GetLevelAndAlloc(pDrlg, 0x4b);
+static void sActMiscInitAct3(DRLG * pDrlg) {
+    DRLG_LEVEL* pLevel = GetLevelAndAlloc(pDrlg, 0x4b);
     D2LevelDefsTxt* pLevelDefs = DATATBLS::LvlTbls::LevelDefsGetLine(LEVEL_KurastDocktown);
     pLevel->sCoordinatesAndSize.WorldPosition.x = pLevelDefs->OffsetX;
     pLevel->sCoordinatesAndSize.WorldPosition.y = pLevelDefs->OffsetY;
@@ -2856,15 +2856,15 @@ static void sActMiscInitAct3(D2DrlgStrc * pDrlg) {
     sAllocDrlgLevelFromLevelIdToLevelId(pDrlg, LEVEL_Travincal, LEVEL_KurastDocktown);
 }
 
-static void ActMiscInitAct4(D2DrlgStrc * pDrlg) {
+static void ActMiscInitAct4(DRLG * pDrlg) {
     sParseLevelData(&ACT4_D2DrlgLevelData1, (fpLevelDataFn1)CheckPlacementList1C, nullptr, pDrlg);
     sParseLevelData(&ACT4_D2DrlgLevelData2, (fpLevelDataFn1)CheckPlacementList2B, nullptr, pDrlg);
-    D2DrlgLevelStrc* pLevel = GetLevelAndAlloc(pDrlg, 0x68);
+    DRLG_LEVEL* pLevel = GetLevelAndAlloc(pDrlg, 0x68);
     pLevel->pDrlgLevelData.pTxtLvlMaze->Level |= gdwDrlgLevelPlacementFlags;
     sAllocDrlgLevelFromLevelIdToLevelId(pDrlg, LEVEL_CityOfTheDamned, LEVEL_ThePandemoniumFortress);
 }
 
-static void ActMiscInitAct5(D2DrlgStrc * pDrlg) {
+static void ActMiscInitAct5(DRLG * pDrlg) {
     sParseLevelData(&ACT5_D2DrlgLevelData1, nullptr, nullptr, pDrlg);
     sParseLevelData(&ACT5_D2DrlgLevelData2, nullptr, nullptr, pDrlg);
     sSetWarpConnectionsBetweenTwoAreas(pDrlg, LEVEL_FrigidHighlands, 0x70);
@@ -2877,7 +2877,7 @@ static void ActMiscInitAct5(D2DrlgStrc * pDrlg) {
 // Act-specific level setup dispatcher: moves pDrlg to EAX and tail-jumps through a 5-entry table to ActMiscInitAct1..InitAct5 by nActNo; nActNo above 4 returns.
 // 1.14d: jump table at 00678afc, stubs 00678ae1..00678af5.
 // 1.14d mac: 00158be4
-void __fastcall AllocDrlgLevelForAct(D2DrlgStrc * pDrlg, eAct nActNo) {
+void __fastcall AllocDrlgLevelForAct(DRLG * pDrlg, eAct nActNo) {
     switch (nActNo) {
       case ACT_I:
         ActMiscInitAct1(pDrlg);
@@ -2898,8 +2898,8 @@ void __fastcall AllocDrlgLevelForAct(D2DrlgStrc * pDrlg, eAct nActNo) {
 }
 
 // 1.14d mac: 0015bffc
-D2RoomExStrc * __fastcall CreateOutdoorRoomEx(D2DrlgLevelStrc * pLevel, int32_t nX, int32_t nY, int32_t nWidth, int32_t nHeight, int32_t dwRoomFlags, int32_t dwOutdoorFlags, int32_t dwOutdoorFlagsEx, int32_t dwDT1Mask) {
-    D2RoomExStrc* pRoomEx = DrlgRoom::AllocRoomEx(pLevel, 1);
+DRLG_ROOM * __fastcall CreateOutdoorRoomEx(DRLG_LEVEL * pLevel, int32_t nX, int32_t nY, int32_t nWidth, int32_t nHeight, int32_t dwRoomFlags, int32_t dwOutdoorFlags, int32_t dwOutdoorFlagsEx, int32_t dwDT1Mask) {
+    DRLG_ROOM* pRoomEx = DrlgRoom::AllocRoomEx(pLevel, 1);
     pRoomEx->sCoords.WorldPosition.x = nX;
     pRoomEx->sCoords.WorldPosition.y = nY;
     pRoomEx->sCoords.WorldSize.x = nWidth;
@@ -2920,7 +2920,7 @@ D2RoomExStrc * __fastcall CreateOutdoorRoomEx(D2DrlgLevelStrc * pLevel, int32_t 
 
 // Selects and spawns border tiles and random preset rooms for the three Kurast outdoor levels (Docktown 0x4F, Upper Kurast 0x50, Causeway 0x51) and the spider-cavern placeholder (0x52). Dispatches to level-specific border builders then places fixed and randomly-seeded DS1 preset files.
 // 1.14d mac: 00157958
-void __fastcall BuildKurast(D2DrlgLevelStrc * pLevel) {
+void __fastcall BuildKurast(DRLG_LEVEL * pLevel) {
     int nLevelWidthCells = pLevel->eLevelId;
     switch (nLevelWidthCells) {
       case 0x4f:
@@ -2977,7 +2977,7 @@ void __fastcall BuildKurast(D2DrlgLevelStrc * pLevel) {
 }
 
 // 1.14d mac: 00157d10
-void __fastcall BuildTravincal(D2DrlgLevelStrc * pLevel) {
+void __fastcall BuildTravincal(DRLG_LEVEL * pLevel) {
     if (pLevel->eLevelId != 0x53) {
       return;
     }
@@ -2990,15 +2990,15 @@ void __fastcall BuildTravincal(D2DrlgLevelStrc * pLevel) {
     Outdoors::SpawnOutdoorLevelPresetEx(pLevel, 6, 4, 0x292, -1, 0);
 }
 
-void __fastcall InitAct3OutdoorLevel(D2DrlgLevelStrc * pLevel) {
+void __fastcall InitAct3OutdoorLevel(DRLG_LEVEL * pLevel) {
     SetOutGridLinkFlags(pLevel);
     OutJung::BuildJungle(pLevel);
     BuildKurast(pLevel);
     BuildTravincal(pLevel);
 }
 
-static void * keep_006757e0 = (0 ? (GetRoadTypeInline(*(D2DrlgLevelStrc * *)0, *(bool *)0), (void *)0) : (void *)0);
-static void * keep_00677640 = (0 ? (AllocOrthForAdjacentLevel(*(D2DrlgLevelStrc * *)0, *(eD2LevelId *)0), (void *)0) : (void *)0);
+static void * keep_006757e0 = (0 ? (GetRoadTypeInline(*(DRLG_LEVEL * *)0, *(bool *)0), (void *)0) : (void *)0);
+static void * keep_00677640 = (0 ? (AllocOrthForAdjacentLevel(*(DRLG_LEVEL * *)0, *(eD2LevelId *)0), (void *)0) : (void *)0);
 static void * keep_00677870 = (0 ? (Unknown1(*(void * *)0, *(void * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::Drlg::OutPlace

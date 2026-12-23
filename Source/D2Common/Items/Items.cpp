@@ -19,7 +19,7 @@
 #include "Source/D2Common/DataTbls/ItemStats.h"
 #include "Source/D2Common/DataTbls/ItemTbls.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.h"
-#include "Source/D2Common/Drlg/D2DrlgActStrc.h"
+#include "Source/D2Common/Drlg/ACT.h"
 #include "Source/D2Common/Drlg/Preset.h"
 #include "Source/D2Common/Inventory/Inventory.h"
 #include "Source/D2Common/Items/ItemMods.h"
@@ -182,7 +182,7 @@ void __stdcall Free(D2PoolManagerStrc * pMemory, UNIT * pUnit) {
 }
 
 // 1.14d mac: 0016f8cf
-eD2BodyLoc __stdcall GetBodyLocation(UNIT * pUnit) {
+EINVBODYLOC __stdcall GetBodyLocation(UNIT * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
       return pUnit->pUnitData.pUnitDataItem->eBodyLoc;
     }
@@ -191,7 +191,7 @@ eD2BodyLoc __stdcall GetBodyLocation(UNIT * pUnit) {
 }
 
 // 1.14d mac: 0016f8ef
-void __stdcall SetBodyLoc(UNIT * pUnit, eD2BodyLoc eBodyLoc) {
+void __stdcall SetBodyLoc(UNIT * pUnit, EINVBODYLOC eBodyLoc) {
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
       pUnit->pUnitData.pUnitDataItem->eBodyLoc = eBodyLoc;
     }
@@ -2374,7 +2374,7 @@ static int __stdcall sDeserializeItemHeader(int32_t bIsOnGround, uint32_t nFileV
       Units::SetXForStaticUnit(pItem, BitManipReadInline(pBitBuffer, 16));
       Units::SetYForStaticUnit(pItem, BitManipReadInline(pBitBuffer, 16));
     } else {
-      SetBodyLoc(pItem, (eD2BodyLoc)BitManipReadInline(pBitBuffer, 4));
+      SetBodyLoc(pItem, (EINVBODYLOC)BitManipReadInline(pBitBuffer, 4));
       Units::SetXForStaticUnit(pItem, BitManipReadInline(pBitBuffer, 4));
       Units::SetYForStaticUnit(pItem, BitManipReadInline(pBitBuffer, 4));
       SetItemDataPage(pItem, (eInventoryPage)(BitManipReadInline(pBitBuffer, 3) - 1));
@@ -4802,7 +4802,7 @@ uint32_t __stdcall GetTxtItemTypesNormal(UNIT * pUnit) {
 }
 
 // 1.14d mac: 001707be
-void __stdcall GetTxtItemTypesBodyLoc1andBodyLoc2(UNIT * pUnit, eD2BodyLoc * nBodyLoc1, eD2BodyLoc * nBodyLoc2) {
+void __stdcall GetTxtItemTypesBodyLoc1andBodyLoc2(UNIT * pUnit, EINVBODYLOC * nBodyLoc1, EINVBODYLOC * nBodyLoc2) {
     D2ItemTypesTxt* pItemTypesTxt;
     if (!pUnit || UnitGetType(pUnit) != UNIT_ITEM) {
       *nBodyLoc1 = BODYLOC_NONE;
@@ -4942,7 +4942,7 @@ BOOL __stdcall CheckEquipRequirements(UNIT * pUnit, UNIT * pCharUnit, int32_t bI
         return 0;
       }
 
-      const eD2UnitType eUnitType = UnitGetType(pCharUnit);
+      const UNIT_TYPE eUnitType = UnitGetType(pCharUnit);
       if (UnitGetType(pCharUnit) == UNIT_MONSTER && eClass == CLASS_BARBARIAN) {
         const int nBaseId = DATATBLS::MonsterTbls::CheckClassId(UnitGetClass(pCharUnit));
         if (nBaseId >= MonsterUnitHs1 && nBaseId <= MonsterUnitH2) {
@@ -4962,7 +4962,7 @@ int32_t __stdcall CheckBodyLocationFit(UNIT * pItem, uint32_t eBodyLoc) {
     if ((pItem ? UnitGetType(pItem) : NUM_UNITTYPE) == UNIT_ITEM) {
       uint8_t nBodyLoc1 = 0;
       uint8_t nBodyLoc2 = 0;
-      GetTxtItemTypesBodyLoc1andBodyLoc2(pItem, (eD2BodyLoc*)&nBodyLoc1, (eD2BodyLoc*)&nBodyLoc2);
+      GetTxtItemTypesBodyLoc1andBodyLoc2(pItem, (EINVBODYLOC*)&nBodyLoc1, (EINVBODYLOC*)&nBodyLoc2);
       if (nBodyLoc1 == eBodyLoc || nBodyLoc2 == eBodyLoc) {
         return 1;
       }
@@ -5377,8 +5377,8 @@ uint32_t __stdcall GetRequiredBodyType(UNIT * pItem) {
       return 0;
     }
 
-    eD2BodyLoc nBodyLoc1 = 0;
-    eD2BodyLoc nBodyLoc2 = 0;
+    EINVBODYLOC nBodyLoc1 = 0;
+    EINVBODYLOC nBodyLoc2 = 0;
     GetTxtItemTypesBodyLoc1andBodyLoc2(pItem, &nBodyLoc1, &nBodyLoc2);
     if (!nBodyLoc1 && !nBodyLoc2) {
       return 0;

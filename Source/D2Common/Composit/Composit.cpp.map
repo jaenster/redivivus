@@ -138,7 +138,7 @@
       "usedTypes": [
         "D2InventoryStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -209,7 +209,7 @@
       "usedTypes": [
         "D2InventoryStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "7f773e57",
@@ -344,7 +344,7 @@
       "usedTypes": [
         "D2InventoryStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],

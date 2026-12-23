@@ -50,9 +50,9 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2Wall2DrawListStrc {
 }; D2_PACKED_END
 
 #endif // D2_DEFINED_D2Wall2DrawListStrc
-#ifndef D2_DEFINED_D2GameViewStrc
-#define D2_DEFINED_D2GameViewStrc
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GameViewStrc {
+#ifndef D2_DEFINED_TVIEWDATA
+#define D2_DEFINED_TVIEWDATA
+D2_PACKED_BEGIN struct __attribute__((packed)) TVIEWDATA {
     /* 0x00 */ uint32_t nFlags;
     /* 0x04 */ tagRECT pView;
     /* 0x14 */ tagRECT rcExtendedView;
@@ -64,4 +64,4 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GameViewStrc {
     /* 0x38 */ D2Wall2DrawListStrc sWall2; // wall2 draw list: pass mask, 3000-entry pool, count and the cell grid. sIsInDrawGrid and the Add*/Insert* helpers take &sWall2 and reach the grid fields through it
 }; D2_PACKED_END
 
-#endif // D2_DEFINED_D2GameViewStrc
+#endif // D2_DEFINED_TVIEWDATA

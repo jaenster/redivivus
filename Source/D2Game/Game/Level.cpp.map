@@ -23,10 +23,10 @@
         "PacketUpdateForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "88347af5",
@@ -63,7 +63,7 @@
         "sDispatchUnitUpdate"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "ROOM",
         "UNIT",
         "SGAMEDATA",
@@ -105,7 +105,7 @@
         "sSendRoomUnitUpdates"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "ROOM",
         "SGAMEDATA",
         "int32_t",
@@ -148,12 +148,12 @@
         "exit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2DrlgDeleteStrc",
         "ROOM",
         "ROOM *",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -193,13 +193,13 @@
         "exit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2DrlgRoomCoordsStrc",
         "ROOM",
         "UNIT",
         "SGAMEDATA",
         "eD2LevelId",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "d2397dfd",
@@ -241,13 +241,13 @@
         "exit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2DrlgRoomCoordsStrc",
         "ROOM",
         "UNIT",
         "SGAMEDATA",
         "eD2LevelId",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "954eac9f",
@@ -285,7 +285,7 @@
         "DrlgRoomRemoveClientFromRoom"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "ROOM",
         "ROOM *",
         "int32_t",
@@ -322,7 +322,7 @@
         "SendActTimeOfDay"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x",
         "SGAMEDATA",
         "eD2LevelId",
@@ -360,7 +360,7 @@
         "InitTaintedSunForAct"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
+        "ACT",
         "SGAMEDATA",
         "eD2LevelId",
         "uint32_t"
@@ -415,8 +415,8 @@
         "exit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2DrlgActStrc *",
+        "SCLIENT",
+        "ACT *",
         "ROOM",
         "UNIT",
         "POINT",
@@ -473,7 +473,7 @@
         "RelocateUnit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "ROOM",
         "UNIT",
         "SGAMEDATA",
@@ -579,8 +579,8 @@
         "ClearUpdateFlag"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
-        "D2DrlgActStrc *",
+        "ACT",
+        "ACT *",
         "ROOM",
         "UNIT",
         "SGAMEDATA"

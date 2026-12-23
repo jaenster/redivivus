@@ -15,7 +15,7 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2ClientStrc;
+struct SCLIENT;
 struct D2PetListStrc;
 struct D2PetTypeTxt;
 struct ROOM;
@@ -94,7 +94,7 @@ void __fastcall PetsForEach(::SGAMEDATA * pGame, struct UNIT * pUnit, pfnPetForE
 struct UNIT * __fastcall GetUnitPetByTypeId(::SGAMEDATA * pGame, struct UNIT * pUnit, ePetType nePetType, int32_t bIncludeDead);
 int32_t __fastcall PetsGetTotalPetCount(struct UNIT * pUnit);
 // Sends the full pet roster of a player unit to a client. For each live pet across all type lists: mercs (type 7) get a 0x81 AssignMerc packet (with seed and name ID); all other pets get a 0x7A SummonLog packet. Used on game join or area transition to synchronise the client's summon display.
-void __fastcall SendPetListToClient(struct D2ClientStrc * pClient, struct UNIT * pUnit);
+void __fastcall SendPetListToClient(struct SCLIENT * pClient, struct UNIT * pUnit);
 // @sourcefile .\PLAYER\PlayerPets.cpp
 BOOL __fastcall PetsHasMercenary(::SGAMEDATA * pGame, struct UNIT * pUnit);
 void __fastcall RemovePetByGuidAndNotify(::SGAMEDATA * pGame, struct UNIT * pPlayer, DWORD nPetGUID, BOOL bKillHandler);

@@ -15,7 +15,7 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2ClientStrc;
+struct SCLIENT;
 struct D2MercSaveDataStrc;
 struct ROOM;
 struct D2SaveFileHeaderStrc;
@@ -77,11 +77,11 @@ BOOL __fastcall SaveGolemItems(::SGAMEDATA * pGame, struct UNIT * pUnit, char * 
 int __fastcall CreateSaveFile(::SGAMEDATA * pGame, struct UNIT * pUnit, uint8_t * pSaveBuffer, int * nStartOffset, int32_t nBufferSize, int32_t bUseTradeCopy, int32_t bCheckCanSave);
 // Computes the character-title/flag index (0–0x1a) used when saving or loading a character's title progress. Checks expansion/classic match between the character status bits and the game's bExpansion flag (returns 8 or 9 on mismatch). On BattleNet servers, validates file-time freshness and game type (returns 0x19/0x1a). Then checks hardcore arena flag and character status bit 2 to return the hardcore-normal title codes (0xb/0xc/10). Finally maps difficulty + title-progress bits to the levelled codes (0xd/0xe), returning 0 when fully progressed.
 // The file-time check calls BattleNetServerService->fpGetDatabaseFileTime with ECX = &ftDatabase (00569dcd), a __fastcall out-parameter, then compares it with the client's stored time.
-int __fastcall CalcGetFlags(::SGAMEDATA * pGame, uint16_t dwCharacterStatus, struct D2ClientStrc * pClient);
+int __fastcall CalcGetFlags(::SGAMEDATA * pGame, uint16_t dwCharacterStatus, struct SCLIENT * pClient);
 void __fastcall SetHotkey(struct D2SaveHotKeyStrc * pSaveHotKey, uint32_t * pnSkillId, uint32_t * pnHand, uint32_t * nItemIndex);
-void __fastcall LinkPlayerToUnit(::SGAMEDATA * pGame, struct UNIT * pUnit, struct D2ClientStrc * pClient);
+void __fastcall LinkPlayerToUnit(::SGAMEDATA * pGame, struct UNIT * pUnit, struct SCLIENT * pClient);
 // Parses the .d2s save-file header during game join/load, validates it, and creates the player's server unit. Verifies the stored checksum (zeroing the checksum field before recomputing), the recorded file size, and the file-version range (0x5c-0x60); confirms the saved character name matches the client's. Applies CalculateGetFlags policy (may reject or return code 2 for a 'hardcore dead' / status-bit-1 file). Sets the client's class, weapon-swap flag, file flags, create time, and current act from the per-difficulty progress byte; recovers the map seed for single-player. Creates the UNIT_PLAYER unit (pOutUnit), links it to the client, sends the init-unit packet, and restores all 16 hotkeys plus the L/R and weapon-swap skill assignments and guild info. ppSaveFileHeader is advanced past the consumed header on success. Returns 0 on success, 2 to signal a status-bit case, or error codes 3-7.
-int32_t __fastcall ParseHeaderAndCreateUnit(::SGAMEDATA * pGame, struct D2ClientStrc * pClient, struct D2SaveFileHeaderStrc * * ppSaveFileHeader, struct D2SaveFileHeaderStrc * pHeader, struct UNIT * * pOutUnit);
+int32_t __fastcall ParseHeaderAndCreateUnit(::SGAMEDATA * pGame, struct SCLIENT * pClient, struct D2SaveFileHeaderStrc * * ppSaveFileHeader, struct D2SaveFileHeaderStrc * pHeader, struct UNIT * * pOutUnit);
 int __fastcall PlrSaveReadQuestsFromBuffer(::SGAMEDATA * pGame, struct UNIT * pUnit, int * * ppQuestBuffer, int * pnBytesRead, uint32_t dwUnused);
 // NOTE: Register param types inferred (medium confidence): pGameStrc (ECX): SGAMEDATA *, pUnit (EDX): UNIT *
 int __fastcall ReadWaypoints(::SGAMEDATA * pGameStrc, struct UNIT * pUnit, short * * ppReadPos, short * pEndBuf, uint32_t dwUnused);
@@ -114,7 +114,7 @@ int32_t __fastcall HotkeyGetAssignedItemGUID(::SGAMEDATA * pGame, struct UNIT * 
 // @sourcefile .\PLAYER\PlrSave2.cpp
 void __fastcall SetStatsAndHotkeys(::SGAMEDATA * pGameStrc, struct UNIT * pUnit, int32_t nHitpoints, int32_t nMana);
 // Loads a player from a modern .d2s save buffer into a live server unit (fastcall pGame,pClient,pSaveHeader,nSaveDataOffset,ppUnit). Parses the header and creates the unit (ParseHeaderAndCreateUnit), then sequentially reads quests, waypoints, intro/NPC-greeting flags, stats, hard skills, items, corpse, mercenary, and golem from the buffer, threading a moving read pointer between pSaveHeader and the buffer end. Records pre-load HP/mana and restores them via SetStatsAndHotkeys on success. On parse error 2 at end-of-buffer it creates a fresh character. On any failure it frees the partially-built unit (and its DRLG room) and unlinks it from the client; returns gdwPlayerSaveVersion[errorCode] (0 = success). Writes the loaded unit to *ppUnit.
-int32_t __fastcall LoadModernFormat(::SGAMEDATA * pGame, struct D2ClientStrc * pClient, struct D2SaveFileHeaderStrc * pSaveHeader, int32_t nSaveDataOffset, struct UNIT * * ppUnit, struct ROOM * pRoom, uint32_t nSpawnX, uint32_t nSpawnY);
+int32_t __fastcall LoadModernFormat(::SGAMEDATA * pGame, struct SCLIENT * pClient, struct D2SaveFileHeaderStrc * pSaveHeader, int32_t nSaveDataOffset, struct UNIT * * ppUnit, struct ROOM * pRoom, uint32_t nSpawnX, uint32_t nSpawnY);
 #endif // D2_MODULE_D2Game
 // 3 internal functions (defined in .cpp)
 

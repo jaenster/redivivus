@@ -18,13 +18,13 @@
 // Forward declarations
 struct D2GfxDataStrc;
 struct D2PoolManagerStrc;
-typedef uint32_t eD2UnitType;
+typedef uint32_t UNIT_TYPE;
 
 // Data types
 #ifndef D2_DEFINED_D2CelCacheBlockStrc
 #define D2_DEFINED_D2CelCacheBlockStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2CelCacheBlockStrc {
-    /* 0x00 */ eD2UnitType eUnitType; // written by the DCC path only
+    /* 0x00 */ UNIT_TYPE eUnitType; // written by the DCC path only
     /* 0x04 */ int32_t nMode; // copied from D2GfxDataStrc
     /* 0x08 */ int32_t nClassId; // copied from D2GfxDataStrc
     /* 0x0C */ int32_t nUnitToken; // copied from D2GfxDataStrc

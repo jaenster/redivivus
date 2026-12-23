@@ -140,7 +140,7 @@ inline std::vector<UNIT *> NewUnits(::SGAMEDATA * pGame, int32_t nType, const st
             bOld = bOld || n == nGuid;
         }
         if (!bOld) {
-            UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, (eD2UnitType)nType, nGuid);
+            UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, (UNIT_TYPE)nType, nGuid);
             if (p) {
                 a.push_back(p);
             }

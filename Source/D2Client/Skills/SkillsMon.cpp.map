@@ -72,7 +72,7 @@
         "eD2CollisionShapeType",
         "eD2LevelId",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "eMissilesId",
         "int32_t"
       ],
@@ -114,7 +114,7 @@
         "UNIT",
         "eD2CollisionShapeType",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "593a435b",
@@ -191,7 +191,7 @@
         "D2SkillStrc",
         "UNIT",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "c594188d",
@@ -651,7 +651,7 @@
         "D2SkillArgStrc",
         "UNIT",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "2acfa680",
@@ -1334,7 +1334,7 @@
         "D2SkillsTxt",
         "UNIT",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "15b6e855",
@@ -1536,7 +1536,7 @@
       "usedTypes": [
         "UNIT",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "3a57016d",
@@ -1711,7 +1711,7 @@
         "D2SkillArgStrc",
         "D2SkillStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint32_t",
         "uint8_t"
       ],

@@ -6,7 +6,7 @@
 // the eclipse paths run; its environment is saved and put back by every case that darkens the sun.
 #include "Redivivus/Server/test/engine/d2game_quests/quests_a2_fixture.h"
 
-#include "Source/D2Common/Drlg/D2DrlgActStrc.h"
+#include "Source/D2Common/Drlg/ACT.h"
 #include "Source/D2Game/Quests/A2Q3.h"
 
 #include <cstring>

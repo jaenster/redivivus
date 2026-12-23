@@ -721,7 +721,7 @@ static BOOL __stdcall sSaveFileParseSaveData(char * szRealmName, char * szCharac
     pNewCharSel->bField_0x330 = pNewCharSel->bField_0x330 == 0xff ? 0 : pNewCharSel->bField_0x330;
     strncpy(pNewCharSel->szGuildTag, (char*)pbData, sizeof(pNewCharSel->szGuildTag));
 
-    eD2PlayerClassID nClass = pNewCharSel->ePlayerClassID;
+    PLAYER_CLASS nClass = pNewCharSel->ePlayerClassID;
     int32_t nMode = 5;
     if (pNewCharSel->nCharacterFlags & 4) {
       if (pNewCharSel->nCharacterFlags & 8) {
@@ -989,11 +989,11 @@ BOOL __stdcall UpdateSelectedCharDisplay() {
       D2Win::Src::D2WinTextBox::ClearAllLines(gpaCharSelectDisplay);
       wLocaleStrId = 0x2b3b;
     } else {
-      eD2PlayerClassID ePlayerClass = gpCharSelPendingEntry->ePlayerClassID;
+      PLAYER_CLASS ePlayerClass = gpCharSelPendingEntry->ePlayerClassID;
       int32_t nMode = 5;
       if (gpCharSelPendingEntry->nCharacterFlags & 4) {
         if (gpCharSelPendingEntry->nCharacterFlags & 8) {
-          ePlayerClass = (eD2PlayerClassID)(8 + (sClassHasAlternateDeath((uint32_t)ePlayerClass) != 0));
+          ePlayerClass = (PLAYER_CLASS)(8 + (sClassHasAlternateDeath((uint32_t)ePlayerClass) != 0));
         } else if (Fog::D2CheckExpansionGame() || gpCharSelPendingEntry->ePlayerClassID < CLASS_DRUID) {
           nMode = 1;
         }

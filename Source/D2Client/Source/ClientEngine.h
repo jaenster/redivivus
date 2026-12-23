@@ -20,7 +20,7 @@ struct ROOM;
 struct D2SeedStrc;
 struct UNIT;
 struct D2WardenModuleStrc;
-typedef uint32_t eD2UnitType;
+typedef uint32_t UNIT_TYPE;
 #ifndef RECON_FPTD_fnRoomUnitScanCallback
 #define RECON_FPTD_fnRoomUnitScanCallback
 typedef int32_t (__fastcall *fnRoomUnitScanCallback)(struct UNIT * pSourceUnit, struct UNIT * pCandidate, struct UNIT * * ppBestUnit, int32_t * pnBestValue);
@@ -77,7 +77,7 @@ void __fastcall SpawnMonstersAroundUnit(struct UNIT * pUnit, int32_t nMonsterCla
 void __fastcall DrlgRoomSpawnRandomMonsters(struct ROOM * pRoom);
 int32_t __fastcall ForEachUnitInAdjacentRooms(struct UNIT * pUnit, struct UNIT * * ppBestUnit, int32_t * pnBestValue, fnRoomUnitScanCallback pfnCallback);
 int __fastcall FindClosestDeadUnitCallback(struct UNIT * pSourceUnit, struct UNIT * pCandidate, struct UNIT * * ppBestUnit, int * pnBestDistance);
-eD2UnitType __fastcall FindNearbyCorpseCallback(struct UNIT * pSourceUnit, struct UNIT * pCandidate, struct UNIT * * ppBestUnit, int * pnBestDistance);
+UNIT_TYPE __fastcall FindNearbyCorpseCallback(struct UNIT * pSourceUnit, struct UNIT * pCandidate, struct UNIT * * ppBestUnit, int * pnBestDistance);
 void __fastcall RegisterActiveUnitInSlot(struct UNIT * nUnitId);
 void __fastcall UnregisterActiveUnitFromSlot(struct UNIT * nUnitId);
 void __stdcall ClearActiveUnitSlotArray();
@@ -91,7 +91,7 @@ void __stdcall ClearActiveUnitSlotArray();
 // Called from CUnitUpdateClientFramesAndAI
 void __fastcall DispatchMonsterAiBehavior(struct UNIT * pUnit);
 struct D2OverlayTxt * __fastcall OverlayGetLine(int nIndex);
-eD2UnitType __fastcall GetEffectiveUnitType(struct UNIT * pUnit);
+UNIT_TYPE __fastcall GetEffectiveUnitType(struct UNIT * pUnit);
 int __fastcall GetEffectiveAnimMode(struct UNIT * pUnit);
 DWORD __fastcall GetEffectiveClassId(struct UNIT * pUnit);
 void RenderingTogglePerspectiveThunk();

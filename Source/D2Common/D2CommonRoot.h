@@ -16,7 +16,7 @@
 
 // Forward declarations
 struct D2MissileCalcContextStrc;
-struct D2RoomExStrc;
+struct DRLG_ROOM;
 struct UNIT;
 
 namespace D2Common {

@@ -132,7 +132,7 @@ static D2MonSeqMonsterTbls * __stdcall GetMonsterSequenceTable(UNIT * pUnit) {
       return nullptr;
     }
 
-    eD2UnitType eUnitType = NUM_UNITTYPE;
+    UNIT_TYPE eUnitType = NUM_UNITTYPE;
     if (pUnit) {
       eUnitType = UnitGetType(pUnit);
     }

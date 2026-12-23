@@ -101,7 +101,7 @@ inline std::vector<uint32_t> NewGuids(const std::vector<uint32_t> & aBefore, con
 inline int32_t FreeNew(::SGAMEDATA * pGame, int32_t nType, const std::vector<uint32_t> & aBefore) {
     const std::vector<uint32_t> aNew = NewGuids(aBefore, D2GamePlayersTest::UnitGuids(pGame, nType));
     for (uint32_t n : aNew) {
-        UNIT * pUnit = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, (eD2UnitType)nType, n);
+        UNIT * pUnit = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, (UNIT_TYPE)nType, n);
         if (pUnit) {
             D2Game::UNIT::SUnit::FreeServerUnit(pGame, pUnit);
         }

@@ -20,7 +20,7 @@ struct ROOM;
 struct D2UnitFindArgStrc;
 struct D2UnitFindDataStrc;
 struct UNIT;
-typedef uint32_t eD2UnitType;
+typedef uint32_t UNIT_TYPE;
 #ifndef RECON_FPTD_UNITFINDTEST
 #define RECON_FPTD_UNITFINDTEST
 typedef int (__fastcall *UNITFINDTEST)(struct UNIT * pUnit, struct D2UnitFindArgStrc * pUnitFindArg);
@@ -58,7 +58,7 @@ namespace D2Common::Units::UnitFinds {
 // Returns TRUE if pUnit and pSrcUnit are in the same room or adjacent (neighbored) rooms. Gets the adjacent room list of pSrcUnit's room via DrlgRoomGetAdjacentRoomsList, then linearly scans for pUnit's room. Asserts non-null inputs; halts with an internal error if either unit is null.
 BOOL __stdcall AreUnitsInNeighboredRooms(struct UNIT * pUnit, struct UNIT * pSrcUnit);
 // Searches all rooms adjacent to pRoom for a unit matching eUnitType and nClassId. Gets the adjacent room list via DrlgRoomGetAdjacentRoomsList, then iterates each room's pUnitList chain comparing eUnitType and nClassId. Returns the first matching UNIT*, or NULL if not found. Halts with an internal error if pRoom is null.
-struct UNIT * __stdcall FindUnitInNeighboredRooms(struct ROOM * pRoom, eD2UnitType eUnitType, int32_t nClassId);
+struct UNIT * __stdcall FindUnitInNeighboredRooms(struct ROOM * pRoom, UNIT_TYPE eUnitType, int32_t nClassId);
 // Searches all rooms adjacent to pUnit's room for the nearest unit passing a caller-supplied predicate (fpUnitTest). Iterates each room's unit list, computes distance via GetDistanceToXY, and returns the closest unit within nRoomIdx tiles (0 = unlimited). Returns NULL if no candidate passes. Halts on bad function pointer.
 struct UNIT * __stdcall GetNearestTestedUnit(struct UNIT * pUnit, int32_t nX, int32_t nY, int32_t nRoomIdx, fpUnitTest nfpUnitTest);
 // @sourcefile .\UNITS\UnitFinds.cpp

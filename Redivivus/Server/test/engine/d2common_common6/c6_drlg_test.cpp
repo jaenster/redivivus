@@ -6,12 +6,12 @@
 // the preset getters, and the roof tile compaction RoomTile::CompactTileDataArray does.
 #include "Source/globals/globals.h"
 #include "Source/D2Common/D2Common.h"
-#include "Source/D2Common/D2RoomExStrc.h"
+#include "Source/D2Common/DRLG_ROOM.h"
 #include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/DataTbls/LvlTbls.h"
-#include "Source/D2Common/Drlg/D2DrlgActStrc.h"
+#include "Source/D2Common/Drlg/ACT.h"
 #include "Source/D2Common/Drlg/D2DrlgActWarpsInfoStrc.h"
-#include "Source/D2Common/Drlg/D2DrlgLevelStrc.h"
+#include "Source/D2Common/Drlg/DRLG_LEVEL.h"
 #include "Source/D2Common/Drlg/D2DrlgMapStrc.h"
 #include "Source/D2Common/Drlg/D2DrlgStrc.h"
 #include "Source/D2Common/Drlg/D2DrlgTileDataStrc.h"
@@ -41,27 +41,27 @@ namespace Dun = D2Common::DUNGEON::Dungeon;
 namespace Drlg = D2Common::Drlg;
 
 struct Act {
-    D2DrlgActStrc * p;
+    ACT * p;
     Act(int nAct, BOOL bClient, int32_t nSeed) {
         p = Dun::AllocAct((BYTE)nAct, nSeed, bClient, nullptr, 0, nullptr, Dun::GetTownLevelIdFromActNo((uint8_t)nAct), nullptr, nullptr);
     }
     ~Act() { Dun::FreeAct(p); }
-    D2DrlgStrc * Drlg() const { return p->pDrlg; }
-    D2DrlgLevelStrc * Level(int nLevel) const {
-        D2DrlgLevelStrc * pLevel = Drlg::GetLevelAndAlloc(p->pDrlg, nLevel);
+    DRLG * Drlg() const { return p->pDrlg; }
+    DRLG_LEVEL * Level(int nLevel) const {
+        DRLG_LEVEL * pLevel = Drlg::GetLevelAndAlloc(p->pDrlg, nLevel);
         if (pLevel && !pLevel->ptRoomFirst) {
             Drlg::InitLevel(pLevel);
         }
         return pLevel;
     }
-    ROOM * Load(D2RoomExStrc * pRoomEx) const {
+    ROOM * Load(DRLG_ROOM * pRoomEx) const {
         return Dun::DrlgRoomGetRoomFromActAndCoord(p, pRoomEx->sCoords.WorldPosition.x, pRoomEx->sCoords.WorldPosition.y);
     }
 };
 
 // The level if the act has allocated it, without allocating it.
-D2DrlgLevelStrc * Find(D2DrlgStrc * pDrlg, int nLevel) {
-    for (D2DrlgLevelStrc * p = pDrlg->pLevel; p; p = p->pLevelNext) {
+DRLG_LEVEL * Find(DRLG * pDrlg, int nLevel) {
+    for (DRLG_LEVEL * p = pDrlg->pLevel; p; p = p->pLevelNext) {
         if ((int)p->eLevelId == nLevel) {
             return p;
         }
@@ -70,7 +70,7 @@ D2DrlgLevelStrc * Find(D2DrlgStrc * pDrlg, int nLevel) {
 }
 
 // Act I levels.txt rows 9..39 (caves, crypts, the monastery): none is placed with the outdoors.
-int FirstUnallocated(D2DrlgStrc * pDrlg) {
+int FirstUnallocated(DRLG * pDrlg) {
     for (int n = 9; n <= 39; ++n) {
         if (!Find(pDrlg, n)) {
             return n;
@@ -96,14 +96,14 @@ TEST_CASE("d2common: c6 drlg counting a level's rooms allocates it first, then c
     CAPTURE(nLevel);
     // 00642be0: a level the act has not allocated is allocated (no rooms yet) and counts 0.
     CHECK(Drlg::ActMiscCountLevelRooms(tAct.Drlg(), (eD2LevelId)nLevel) == 0);
-    D2DrlgLevelStrc * pLevel = Find(tAct.Drlg(), nLevel);
+    DRLG_LEVEL * pLevel = Find(tAct.Drlg(), nLevel);
     REQUIRE(pLevel != nullptr);
     CHECK(pLevel->ptRoomFirst == nullptr);
     CHECK(Drlg::GetLevelAndAlloc(tAct.Drlg(), nLevel) == pLevel);
     // Laid out, it counts the rooms without flag 0x800000.
     Drlg::InitLevel(pLevel);
     int nWant = 0;
-    for (D2RoomExStrc * r = pLevel->ptRoomFirst; r; r = r->pRoomExNext) {
+    for (DRLG_ROOM * r = pLevel->ptRoomFirst; r; r = r->pRoomExNext) {
         nWant += ((uint32_t)r->eRoomExFlags & 0x800000u) == 0;
     }
     CHECK(nWant > 0);
@@ -113,7 +113,7 @@ TEST_CASE("d2common: c6 drlg counting a level's rooms allocates it first, then c
 TEST_CASE("d2common: c6 drlg a level's active count reaches its vis levels, allocating them, and stops at 0") {
     ENGINE_TEST_REQUIRE_DATA();
     Act tAct(0, TRUE, 0x4141);
-    D2DrlgStrc * pDrlg = tAct.Drlg();
+    DRLG * pDrlg = tAct.Drlg();
     // A level with a vis level the act has not allocated.
     int nLevel = -1;
     for (int n = 9; n <= 39 && nLevel < 0; ++n) {
@@ -126,12 +126,12 @@ TEST_CASE("d2common: c6 drlg a level's active count reaches its vis levels, allo
     }
     REQUIRE(nLevel > 0);
     CAPTURE(nLevel);
-    D2DrlgLevelStrc * pLevel = Drlg::GetLevelAndAlloc(pDrlg, nLevel);
+    DRLG_LEVEL * pLevel = Drlg::GetLevelAndAlloc(pDrlg, nLevel);
     const int * pVis = Drlg::DrlgRoom::GetVisArrayFromLevelId(pDrlg, (eD2LevelId)nLevel);
     std::map<int, int> tBefore;
     for (int i = 0; i < 8; ++i) {
         if (pVis[i] != LEVEL_None) {
-            D2DrlgLevelStrc * v = Find(pDrlg, pVis[i]);
+            DRLG_LEVEL * v = Find(pDrlg, pVis[i]);
             tBefore[pVis[i]] = v ? (int)v->nActiveCount : 0;
         }
     }
@@ -142,7 +142,7 @@ TEST_CASE("d2common: c6 drlg a level's active count reaches its vis levels, allo
     CHECK(pLevel->dwInactiveFrames == 10);
     for (std::map<int, int>::iterator it = tBefore.begin(); it != tBefore.end(); ++it) {
         CAPTURE(it->first);
-        D2DrlgLevelStrc * v = Find(pDrlg, it->first);
+        DRLG_LEVEL * v = Find(pDrlg, it->first);
         REQUIRE(v != nullptr);
         CHECK((int)v->nActiveCount == it->second + 1);
         CHECK(v->dwInactiveFrames == 10);
@@ -160,14 +160,14 @@ TEST_CASE("d2common: c6 drlg a room by coordinates lays out a placed level that 
     ENGINE_TEST_REQUIRE_DATA();
     // A client act places the outdoor levels but lays none out.
     Act tAct(0, TRUE, 0x5151);
-    D2DrlgLevelStrc * pPlains = Find(tAct.Drlg(), LEVEL_ColdPlains);
+    DRLG_LEVEL * pPlains = Find(tAct.Drlg(), LEVEL_ColdPlains);
     REQUIRE(pPlains != nullptr);
     REQUIRE(pPlains->ptRoomFirst == nullptr);
     const D2DrlgCoordsStrc c = pPlains->sCoordinatesAndSize;
     const int nX = c.WorldPosition.x + c.WorldSize.x / 2;
     const int nY = c.WorldPosition.y + c.WorldSize.y / 2;
     // 00642c30: no hint room and no level: the level is found by its rect and laid out first.
-    D2RoomExStrc * pRoomEx = Drlg::GetRoomOfCoords(nX, nY, tAct.Drlg(), nullptr, nullptr);
+    DRLG_ROOM * pRoomEx = Drlg::GetRoomOfCoords(nX, nY, tAct.Drlg(), nullptr, nullptr);
     CHECK(pPlains->ptRoomFirst != nullptr);
     REQUIRE(pRoomEx != nullptr);
     CHECK(pRoomEx->ptDrlgLevel == pPlains);
@@ -178,7 +178,7 @@ TEST_CASE("d2common: c6 drlg the DS1 cache holds a laid-out town's file and the 
     ENGINE_TEST_REQUIRE_DATA();
     namespace Preset = D2Common::Drlg::Preset;
     Act tAct(0, TRUE, 0x6161);
-    D2DrlgLevelStrc * pTown = tAct.Level(LEVEL_RogueEncampment);
+    DRLG_LEVEL * pTown = tAct.Level(LEVEL_RogueEncampment);
     REQUIRE(pTown != nullptr);
     REQUIRE(pTown->eDrlgType == DRLGTYPE_PresetArea);
     D2DrlgMapStrc * pMap = pTown->pDrlgLevelData.pDrlgLevelPresetData->pDrlgMap;
@@ -203,16 +203,16 @@ TEST_CASE("d2common: c6 drlg the DS1 cache holds a laid-out town's file and the 
     CHECK(strcmp(szLower + nLen - 4, ".ds1") == 0);
     // 00667420: the level's map's vertex list.
     CHECK(Preset::GetPresetMapVertices(pTown) == (D2DrlgVertexStrc *)pMap->pVertices);
-    for (D2RoomExStrc * r = pTown->ptRoomFirst; r; r = r->pRoomExNext) {
+    for (DRLG_ROOM * r = pTown->ptRoomFirst; r; r = r->pRoomExNext) {
         if (r->nPresetType == 2) {
             CHECK(Preset::GetPresetMazeGrid(r) == (D2DrlgGridStrc *)r->pRoomExData.pRoomExDataPreset->pMazeGrid);
         }
     }
     // An outdoor room's orientation grid cells.
-    D2DrlgLevelStrc * pMoor = tAct.Level(LEVEL_BloodMoor);
+    DRLG_LEVEL * pMoor = tAct.Level(LEVEL_BloodMoor);
     REQUIRE(pMoor != nullptr);
     int nOutdoor = 0;
-    for (D2RoomExStrc * r = pMoor->ptRoomFirst; r; r = r->pRoomExNext) {
+    for (DRLG_ROOM * r = pMoor->ptRoomFirst; r; r = r->pRoomExNext) {
         if (r->nPresetType == 1) {
             ++nOutdoor;
             CHECK(Preset::GetOrientationGridCellFlags(r) == (eD2GridCellFlags *)r->pRoomExData.pRoomExDataOutdoorRoom->pOrientationGrid.pCellsFlags);
@@ -225,10 +225,10 @@ TEST_CASE("d2common: c6 drlg compacting a room's roof tiles trims the array to t
     ENGINE_TEST_REQUIRE_DATA();
     // A server Act II lays out Lut Gholein, whose roofs give rooms several roof tiles.
     Act tAct(1, FALSE, 0x7171);
-    D2DrlgLevelStrc * pTown = tAct.Level(LEVEL_LutGholein);
+    DRLG_LEVEL * pTown = tAct.Level(LEVEL_LutGholein);
     REQUIRE(pTown != nullptr);
-    D2RoomExStrc * pPick = nullptr;
-    for (D2RoomExStrc * r = pTown->ptRoomFirst; r && !pPick; r = r->pRoomExNext) {
+    DRLG_ROOM * pPick = nullptr;
+    for (DRLG_ROOM * r = pTown->ptRoomFirst; r && !pPick; r = r->pRoomExNext) {
         tAct.Load(r);
         D2DrlgTileGridStrc * g = r->pRoomTiles;
         if (g && g->nShadows >= 2 && !g->pAnimTiles && g->sRoomTiles.pRoofTiles) {

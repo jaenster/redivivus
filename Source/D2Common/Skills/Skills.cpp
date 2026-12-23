@@ -7,7 +7,7 @@
 #include "Source/D2Common/D2InventoryStrc.h"
 #include "Source/D2Common/D2MissilesTxt.h"
 #include "Source/D2Common/D2MonStatsTxt.h"
-#include "Source/D2Common/D2RoomExStrc.h"
+#include "Source/D2Common/DRLG_ROOM.h"
 #include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2SkillStrc.h"
 #include "Source/D2Common/D2SkillsTxt.h"
@@ -21,7 +21,7 @@
 #include "Source/D2Common/DataTbls/MissileTbls.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.h"
 #include "Source/D2Common/Dungeon/Dungeon.h"
-#include "Source/D2Common/Drlg/D2DrlgActStrc.h"
+#include "Source/D2Common/Drlg/ACT.h"
 #include "Source/D2Common/Drlg/D2DrlgDeleteStrc.h"
 #include "Source/D2Common/Drlg/Preset.h"
 #include "Source/D2Common/Inventory/Inventory.h"
@@ -639,7 +639,7 @@ uint32_t __fastcall GetSequenceId(UNIT * pUnit, D2SkillStrc * pSkill) {
     if (!pUnit || !pSkill) {
       return 0;
     }
-    eD2UnitType eUnitType = GetTypeInline(pUnit);
+    UNIT_TYPE eUnitType = GetTypeInline(pUnit);
     int nClassId = GetClassIdInline(pUnit);
     if (eUnitType == UNIT_PLAYER) {
       return (uint32_t)(uint8_t)pSkill->pRecord->seqnum;
@@ -1665,7 +1665,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_3(UNIT * p) {
 }
 
 // Resolves the visual transform imposed on a unit by its active transformation state (flag 0x08 on eUnitFlagsEx). Iterates the global transform-state list; for each active state with gfxtype==1 (monster form) or gfxtype==2 (player form), writes the target unit type and gfx class to the out-params, and remaps *pAnimMode for cross-type animation compatibility. Returns without writing if no transform state is active or the unit lacks the transform flag.
-void __stdcall GetStateTransformGfx(UNIT * pUnit, eD2UnitType * pUnitType, int * pGfxClass, int * pAnimMode, char * szFile, int32_t nLine) {
+void __stdcall GetStateTransformGfx(UNIT * pUnit, UNIT_TYPE * pUnitType, int * pGfxClass, int * pAnimMode, char * szFile, int32_t nLine) {
     if (!FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit)) {
       return;
     }
@@ -2012,7 +2012,7 @@ uint32_t __stdcall HasLineOfSightToUnit(LONG nSrcX, LONG nSrcY, UNIT * pUnit, in
     int32_t nUnitY;
     POINT ptSrc;
     POINT ptUnitPos;
-    eD2UnitType eUnitType = UnitGetType(pUnit);
+    UNIT_TYPE eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nUnitY = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {

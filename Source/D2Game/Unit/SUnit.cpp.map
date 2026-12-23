@@ -176,7 +176,7 @@
       ],
       "usedTypes": [
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -232,7 +232,7 @@
       "usedTypes": [
         "UNIT *",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint32_t"
       ],
       "dh": "392649cb",
@@ -271,7 +271,7 @@
         "UNIT",
         "UNIT *",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -375,7 +375,7 @@
         "UNIT",
         "UNIT *",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "ccda753a",
@@ -407,7 +407,7 @@
         "UNIT",
         "UNIT *",
         "SGAMEDATA",
-        "eD2UnitType"
+        "UNIT_TYPE"
       ],
       "dh": "7126871b",
       "paramStorage": [
@@ -466,7 +466,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2UnitDataPlayerStrc",
         "UNIT",
         "int32_t"
@@ -498,7 +498,7 @@
         "GetPlayerData"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2UnitDataPlayerStrc",
         "UNIT",
         "int32_t"
@@ -535,7 +535,7 @@
         "InitUnitForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT"
       ],
       "dh": "87b5d983",
@@ -690,7 +690,7 @@
         "D2DynamicPathStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -796,7 +796,7 @@
         "D2DrlgRoomCoordsStrc",
         "ROOM",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "d2191710",
@@ -1264,7 +1264,7 @@
         "D2QServerUnitRecordStrc",
         "D2UnitDataPlayerStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -1447,7 +1447,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint32_t"
       ],
       "dh": "a92db8cc",
@@ -1485,7 +1485,7 @@
       "usedTypes": [
         "D2UnitDataPlayerStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint32_t"
       ],
       "dh": "87a38cc4",
@@ -1928,8 +1928,8 @@
         "exit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2ClientStrc *",
+        "SCLIENT",
+        "SCLIENT *",
         "ROOM",
         "UNIT",
         "SGAMEDATA",
@@ -2061,7 +2061,7 @@
         "SetCurrentRoomInvalid"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
+        "ACT",
         "D2ObjectsTxt",
         "ROOM",
         "UNIT",
@@ -2185,7 +2185,7 @@
         "UNIT",
         "SGAMEDATA",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint16_t",
         "uint32_t"
       ],
@@ -2278,7 +2278,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2DrlgRoomCoordsStrc",
         "D2DynamicPathStrc",
         "ROOM",
@@ -2422,7 +2422,7 @@
         "SGAMEDATA",
         "eAct",
         "eD2LevelId",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -2649,7 +2649,7 @@
         "ROOM",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -2752,7 +2752,7 @@
         "ROOM",
         "SGAMEDATA",
         "eD2LevelId",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint32_t"
       ],
       "dh": "45dd770c",
@@ -2804,7 +2804,7 @@
         "UNIT",
         "SGAMEDATA",
         "eD2InventoryGridType",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "eInventoryPage",
         "int32_t",
         "uint32_t"

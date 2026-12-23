@@ -136,7 +136,7 @@
       "usedTypes": [
         "UNIT",
         "eD2Skills",
-        "eD2Sounds",
+        "ESOUND",
         "int32_t",
         "uint32_t"
       ],
@@ -355,7 +355,7 @@
         "POINT",
         "eD2CollisionShapeType",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint16_t",
         "uint32_t"
@@ -469,7 +469,7 @@
         "UNIT",
         "POINT",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -609,7 +609,7 @@
         "ROOM",
         "D2SkillStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "9be876ff",
@@ -658,7 +658,7 @@
         "ROOM",
         "UNIT",
         "eD2CollisionShapeType",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "68370b62",
@@ -706,8 +706,8 @@
       "usedTypes": [
         "D2SkillStrc",
         "UNIT",
-        "eD2Sounds",
-        "eD2UnitType",
+        "ESOUND",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -756,7 +756,7 @@
         "D2SkillStrc",
         "UNIT",
         "eD2CollisionShapeType",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint16_t"
       ],
@@ -794,7 +794,7 @@
         "D2SkillStrc",
         "UNIT",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -906,8 +906,8 @@
         "D2SkillStrc",
         "UNIT",
         "eD2Skills",
-        "eD2Sounds",
-        "eD2UnitType",
+        "ESOUND",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],

@@ -726,7 +726,7 @@
         "UNIT",
         "eD2MonsterAnimMode",
         "eD2MonsterClassId",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "pfnMonsterSpawnClassIdCb",
         "uint32_t"

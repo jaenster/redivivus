@@ -25,7 +25,7 @@ namespace SE = D2Common::Stats::StatsEx;
 
 namespace {
 
-D2StatListExStrc * Child(eD2UnitType eOwnerType) {
+D2StatListExStrc * Child(UNIT_TYPE eOwnerType) {
     return (D2StatListExStrc *)SE::AllocStatList(nullptr, 0, 0, eOwnerType, 1);
 }
 
@@ -172,7 +172,7 @@ TEST_CASE("d2common: worn item stats switch on and off with SetItemStatActive") 
     SE::SetItemStatActive(pl, item, 1);
     CHECK(SE::StatsGetCurrentStat(pl, UNITSTAT_mindamage, 0) == 7);
 
-    tData.eBodyLoc = (eD2BodyLoc)11;   // the swap right arm
+    tData.eBodyLoc = (EINVBODYLOC)11;   // the swap right arm
     SE::SetItemStatActive(pl, item, 1);
     CHECK(SE::StatsGetCurrentStat(pl, UNITSTAT_strength, 0) == 0);
     CHECK(SE::StatsGetCurrentStat(pl, UNITSTAT_mindamage, 0) == 0);

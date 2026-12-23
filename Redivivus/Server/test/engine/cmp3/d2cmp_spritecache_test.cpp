@@ -538,7 +538,7 @@ TEST_CASE("d2cmp: missile and overlay DCCs load by file name") {
     struct Case {
         const char * szPath;
         const char * szName;
-        eD2UnitType eType;
+        UNIT_TYPE eType;
     };
     const Case aCases[] = {
         {"data\\global\\missiles\\Bigheadlightningexplosion.dcc", "Bigheadlightningexplosion", UNIT_MISSILE},

@@ -24,7 +24,7 @@ struct D2PoolManagerStrc;
 struct D2TileLibraryEntryStrc;
 struct D2TileLibraryHeaderStrc;
 struct DC6Block;
-typedef uint32_t eD2UnitType;
+typedef uint32_t UNIT_TYPE;
 struct D2SpriteDecodeRequestStrc;
 #ifndef RECON_FPTD_fnSpriteCacheEntryRelease
 #define RECON_FPTD_fnSpriteCacheEntryRelease
@@ -121,7 +121,7 @@ uint32_t __stdcall CelDataCacheGetMemLimit();
 uint32_t __stdcall CountPendingLoads();
 // TRUE when an LRU cache block keyed (eUnitType, nMode, nClassId) is still loading (IsComplete == 0).
 // It compares the block key at +0/+4/+8 and polls.
-BOOL __stdcall IsLoadPending(eD2UnitType eUnitType, int32_t nMode, int32_t nClassId);
+BOOL __stdcall IsLoadPending(UNIT_TYPE eUnitType, int32_t nMode, int32_t nClassId);
 // Frees the async request of every LRU cache block whose load is still pending and clears tDecode.pAsyncData.
 // Completed blocks are left untouched.
 void __stdcall CancelPendingLoads();

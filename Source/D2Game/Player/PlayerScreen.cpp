@@ -33,7 +33,7 @@ namespace D2Game::PLAYER::PlayerScreen {
 
 // Builds and sends a 0x5A event-message packet to a client. Zeroes a D2SCmdSystemMsgStrc, fills packet ID 0x5A, message type 0x07, the target unit GID, and maps nPartyEventCode (event subtype 1-11) to a color code. Dispatches via NET_D2GS_SERVER_Send_0x5A_EventMessages. Used for party/relationship notifications.
 // 1.14d mac: 001f69c3
-void __thiscall SendPlayerEvent(D2ClientStrc * pThis, uint32_t pUnitGid, uint8_t nPartyEventCode) {
+void __thiscall SendPlayerEvent(SCLIENT * pThis, uint32_t pUnitGid, uint8_t nPartyEventCode) {
     // codegen-chosen: a volatile read of the event code, which the original loads once into a register.
     const uint8_t nEventCode = *(volatile uint8_t*)&nPartyEventCode;
     D2SCmdSystemMsgStrc sEventPacket;
@@ -101,7 +101,7 @@ void __fastcall PartyScreenSetCorpseLootPermission(::SGAMEDATA * pGame, ::UNIT *
     uint32_t bIsConnected;
     int nPartyEventCode;
     uint8_t bEventType;
-    D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PartyScreen.cpp", 0x4a);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PartyScreen.cpp", 0x4a);
     uint32_t bIsConnectedFlag = GAME::Clients::TestFileFlags(pClient, 4);
     if (!bIsConnectedFlag) {
       return;
@@ -518,7 +518,7 @@ void __fastcall PartyScreenSetHostileRelation(::SGAMEDATA * pGame, ::UNIT * pUni
 uint32_t __fastcall CheckUnitsCanSeeEachOther(uint32_t dwUnused, ::UNIT * pUnit, ::UNIT * pOtherUnit) {
     uint32_t bCanSeeEachOther;
     uint32_t nFlags;
-    eD2UnitType eUnitTypeA = NUM_UNITTYPE;
+    UNIT_TYPE eUnitTypeA = NUM_UNITTYPE;
     if (pUnit) {
       eUnitTypeA = UnitGetType(pUnit);
     }

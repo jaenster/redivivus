@@ -81,7 +81,7 @@ TEST_CASE("d2game items: using the cube opens it as the player's interaction") {
     Hero tHero(0);
     UNIT * pCube = OpenCube(tHero.pPlayer);
     REQUIRE(pCube != nullptr);
-    eD2UnitType eType = NUM_UNITTYPE;
+    UNIT_TYPE eType = NUM_UNITTYPE;
     uint32_t nGuid = 0;
     REQUIRE(SUnit::GetInteractInfo(tHero.pPlayer, &eType, &nGuid));
     CHECK(eType == UNIT_ITEM);
@@ -191,7 +191,7 @@ TEST_CASE("d2game items: gold moves between pack and stash within both limits") 
     Stash tStash;
     REQUIRE(tStash.pStash != nullptr);
     tStash.Open(tHero.pPlayer);
-    eD2UnitType eType = NUM_UNITTYPE;
+    UNIT_TYPE eType = NUM_UNITTYPE;
     uint32_t nGuid = 0;
     REQUIRE(SUnit::GetInteractInfo(tHero.pPlayer, &eType, &nGuid));
     CHECK(eType == UNIT_OBJECT);

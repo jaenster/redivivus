@@ -1160,7 +1160,7 @@
         "SetConnectionState"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -1193,7 +1193,7 @@
         "SetConnectionState"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "SGAMEDATA"
       ],
       "dh": "2b386421",
@@ -1279,7 +1279,7 @@
       "usedTypes": [
         "D2GSMsg67GameLogonSPStrc",
         "eD2ArenaFlags",
-        "eD2PlayerClassID",
+        "PLAYER_CLASS",
         "int32_t",
         "uint32_t"
       ],
@@ -1382,7 +1382,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2CorpseStrc",
         "UNIT",
         "SGAMEDATA",
@@ -1417,7 +1417,7 @@
         "SendRemoveClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "SGAMEDATA",
         "uint32_t"
@@ -1660,7 +1660,7 @@
         "FreeServerMemory"
       ],
       "usedTypes": [
-        "D2DrlgActStrc *",
+        "ACT *",
         "LPCRITICAL_SECTION",
         "SGAMEDATA",
         "SGAMEDATA *",
@@ -1723,7 +1723,7 @@
         "GetUnitStat"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "FILETIME",
         "SGAMEDATA",
@@ -1763,7 +1763,7 @@
         "GetUnitStat"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "FILETIME",
         "SGAMEDATA",
@@ -1803,7 +1803,7 @@
         "__security_check_cookie"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdSystemMsgStrc",
         "SGAMEDATA",
         "int32_t",
@@ -2066,8 +2066,8 @@
         "DrlgRoomIsUnitInactiveProcessed"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
-        "D2DrlgActStrc *",
+        "ACT",
+        "ACT *",
         "ROOM",
         "SGAMEDATA",
         "int32_t"
@@ -2099,7 +2099,7 @@
         "DrlgRoomRemoveRoomFromAct"
       ],
       "usedTypes": [
-        "D2DrlgActStrc *",
+        "ACT *",
         "ROOM",
         "UNIT",
         "SGAMEDATA",
@@ -2180,7 +2180,7 @@
         "SaveAllPlayers"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "SGAMEDATA",
         "uint32_t"
@@ -2231,7 +2231,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdSystemMsgStrc",
         "UNIT",
         "SGAMEDATA",
@@ -2293,8 +2293,8 @@
         "SendActTimeOfDay"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2DrlgActStrc *",
+        "SCLIENT",
+        "ACT *",
         "D2GSPacketSrv0x",
         "UNIT",
         "SGAMEDATA",
@@ -2338,7 +2338,7 @@
         "sFreeUnusedItemsPeriodic"
       ],
       "usedTypes": [
-        "D2DrlgActStrc *",
+        "ACT *",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -2370,7 +2370,7 @@
         "SendLifeManaStaminaLocationUpdate"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2PacketListStrc",
         "UNIT",
         "int32_t"
@@ -2404,7 +2404,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2PacketListStrc",
         "UNIT",
         "int32_t",
@@ -2857,7 +2857,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "SGAMEDATA",
         "fpForEachClientFn",
         "int32_t"
@@ -2964,7 +2964,7 @@
         "SendRemoveUnit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "ROOM",
         "ROOM *",
         "UNIT",
@@ -3199,7 +3199,7 @@
         "DisconnectClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -3258,7 +3258,7 @@
         "SendSendSaveFile"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "SGAMEDATA"
       ],
@@ -3295,7 +3295,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2PacketListStrc",
         "SGAMEDATA",
         "int32_t"
@@ -3331,7 +3331,7 @@
         "sFlushClientPackets"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "SGAMEDATA"
       ],
       "dh": "757685eb",
@@ -3496,7 +3496,7 @@
         "QServerDestroyGameByToken"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "SGAMEDATA",
         "SGAMEDATA *",
@@ -4225,7 +4225,7 @@
         "SendStateCommand"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "SGAMEDATA",
         "int32_t",
         "uint16_t",
@@ -4340,7 +4340,7 @@
         "QServerDestroyGameByToken"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "LARGE_INTEGER",
         "SGAMEDATA",
         "int32_t",
@@ -4459,7 +4459,7 @@
         "SrvLog"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "ROOM",
         "UNIT",
         "SGAMEDATA",
@@ -4494,7 +4494,7 @@
         "Unlock"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -4565,7 +4565,7 @@
         "__security_check_cookie"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdSystemMsgStrc",
         "SGAMEDATA",
         "int32_t",
@@ -4617,7 +4617,7 @@
         "QServerKillConnection"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdSystemMsgStrc",
         "SGAMEDATA",
         "int32_t",
@@ -4652,7 +4652,7 @@
         "LeaveServer2"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -4708,7 +4708,7 @@
         "SendStateCommand"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "SGAMEDATA",
         "int32_t",
         "uint16_t",
@@ -4877,13 +4877,13 @@
         "exit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2TaskNodeStrc",
         "LPCRITICAL_SECTION",
         "SGAMEDATA",
         "eD2ArenaFlags",
         "eD2HostGameType",
-        "eD2PlayerClassID",
+        "PLAYER_CLASS",
         "int32_t",
         "uint32_t",
         "uint8_t"

@@ -31,7 +31,7 @@ struct SGAMEDATA;
 typedef int eD2ItemFlag;
 typedef uint32_t eD2ItemCmd;
 typedef uint32_t eD2PlayerClassIDDWORD;
-typedef uint8_t eD2BodyLoc;
+typedef uint8_t EINVBODYLOC;
 typedef uint8_t eInventoryPage;
 #ifndef RECON_FPTD_pfnItemTransactionCb
 #define RECON_FPTD_pfnItemTransactionCb
@@ -412,8 +412,8 @@ uint32_t __stdcall EvaluateItemFormula(struct UNIT * pUnit, struct UNIT * pItem,
 void __stdcall CreateDataItem(struct D2PoolManagerStrc * pMemory, struct UNIT * pUnit);
 // @sourcefile .\ITEMS\Items.cpp
 void __stdcall Free(struct D2PoolManagerStrc * pMemory, struct UNIT * pUnit);
-eD2BodyLoc __stdcall GetBodyLocation(struct UNIT * pUnit);
-void __stdcall SetBodyLoc(struct UNIT * pUnit, eD2BodyLoc eBodyLoc);
+EINVBODYLOC __stdcall GetBodyLocation(struct UNIT * pUnit);
+void __stdcall SetBodyLoc(struct UNIT * pUnit, EINVBODYLOC eBodyLoc);
 struct D2SeedStrc * __stdcall GetItemSeed(struct UNIT * pUnit);
 void __stdcall ResetItemSeed(struct UNIT * pUnit);
 uint32_t __stdcall GetModSeed(struct UNIT * pUnit);
@@ -570,7 +570,7 @@ D2Row_char_32 * __stdcall GetTxtItemTypesInvgfx(struct UNIT * pUnit, uint32_t nG
 uint32_t __stdcall GetTxtItemTypesRare(struct UNIT * pUnit);
 uint32_t __stdcall GetTxtItemTypesMagic(struct UNIT * pUnit);
 uint32_t __stdcall GetTxtItemTypesNormal(struct UNIT * pUnit);
-void __stdcall GetTxtItemTypesBodyLoc1andBodyLoc2(struct UNIT * pUnit, eD2BodyLoc * nBodyLoc1, eD2BodyLoc * nBodyLoc2);
+void __stdcall GetTxtItemTypesBodyLoc1andBodyLoc2(struct UNIT * pUnit, EINVBODYLOC * nBodyLoc1, EINVBODYLOC * nBodyLoc2);
 // Checks whether pCharUnit meets the strength/dexterity/level/class requirements to equip item pUnit. Reads Items.txt reqstr/reqdex, applies the item_req_percent stat modifier and the -10 ethereal reduction, compares against the character's strength/dexterity (optionally subtracting socketed-item contributions when bIncludeSocketedStats) and required level (CalcRequiredLevel vs unit level). Optional out-params pnStrength/pnDexterity/pnLevel each receive the per-requirement pass flag (1/0). Also enforces class restriction (item type class vs char class, with Assassin/Druid hand-to-hand and Barbarian exceptions) and book-quantity. Returns 1 if fully equippable, else 0.
 BOOL __stdcall CheckEquipRequirements(struct UNIT * pUnit, struct UNIT * pCharUnit, int32_t bIncludeSocketedStats, int * pnStrength, int * pnDexterity, int * pnLevel);
 int32_t __stdcall CheckBodyLocationFit(struct UNIT * pItem, uint32_t eBodyLoc);

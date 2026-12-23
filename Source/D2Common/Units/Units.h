@@ -27,12 +27,12 @@ struct UNIT;
 typedef uint32_t eD2PlayerAnimMode;
 typedef uint32_t eD2Skills;
 typedef uint32_t eD2UnitFlags;
-typedef uint32_t eD2UnitType;
+typedef uint32_t UNIT_TYPE;
 
 namespace D2Common::Units {
 
 // Function declarations
-inline eD2UnitType __fastcall GetType(struct UNIT * pUnit);
+inline UNIT_TYPE __fastcall GetType(struct UNIT * pUnit);
 __attribute__((noinline)) inline uint32_t __fastcall CheckFlags(struct UNIT * pUnit, eD2UnitFlags nFlagsC4);
 __attribute__((noinline)) inline int32_t __fastcall GetGUID(struct UNIT * pUnit);
 __attribute__((noinline)) inline int32_t __fastcall GetClassId(struct UNIT * pUnit);
@@ -48,7 +48,7 @@ struct D2SkillStrc * __stdcall GetRightSkill(struct UNIT * pUnit);
 void __stdcall SetCurrentSkill(struct UNIT * pUnit, struct D2SkillStrc * pSkill);
 struct D2SkillStrc * __stdcall GetCurrentSkill(struct UNIT * pUnit);
 // @sourcefile .\UNITS\Units.cpp
-struct UNIT * __stdcall AllocUnit(struct D2PoolManagerStrc * pMemory, eD2UnitType eUnitType);
+struct UNIT * __stdcall AllocUnit(struct D2PoolManagerStrc * pMemory, UNIT_TYPE eUnitType);
 // @sourcefile .\UNITS\Units.cpp
 void __stdcall Free(struct UNIT * pUnit);
 int32_t __stdcall GetPrecisionX(struct UNIT * pUnit);
@@ -91,7 +91,7 @@ struct D2ObjectsTxt * __stdcall GetObjectTxtRecordFromObject(struct UNIT * pUnit
 struct D2ShrinesTxt * __stdcall GetShrineTxtRecordFromObject(struct UNIT * pUnit);
 void __stdcall SetShrineTxtRecordInObjectData(struct UNIT * pUnit, struct D2ShrinesTxt * pShrinesTxt);
 void __stdcall UpdateDirectionAndSpeed(struct UNIT * pUnit, int32_t nX, int32_t nY);
-void __stdcall StoreOwnerInfo(struct UNIT * pUnit, eD2UnitType eUnitType, int32_t nOwnerId);
+void __stdcall StoreOwnerInfo(struct UNIT * pUnit, UNIT_TYPE eUnitType, int32_t nOwnerId);
 void __stdcall StoreOwner(struct UNIT * pUnit, struct UNIT * pOwner);
 void __stdcall StoreLastAttacker(struct UNIT * pUnit, struct UNIT * pKiller);
 int __stdcall GetDirectionToCoords(struct UNIT * pUnit, int32_t nNewX, int32_t nNewY);
@@ -193,14 +193,14 @@ void __stdcall SetScreenY(struct UNIT * pUnit, int32_t nTargetY);
 void __fastcall SetTargetXYForWarp(struct UNIT * pUnit, int32_t nTargetX, int32_t nTargetY);
 int32_t __fastcall GetCollisionType(struct UNIT * pUnit);
 void __stdcall ResetRoom(struct UNIT * pUnit);
-eD2UnitType __stdcall GetTargetTypeFromDynamicUnit(struct UNIT * pUnit);
+UNIT_TYPE __stdcall GetTargetTypeFromDynamicUnit(struct UNIT * pUnit);
 int32_t __stdcall GetTargetGUIDFromDynamicUnit(struct UNIT * pUnit);
 void __stdcall SetTargetUnitForPlayerOrMonster(struct UNIT * pUnit, struct UNIT * pTargetUnit);
 void __stdcall SetAnimSpeedForMonster(struct UNIT * pUnit);
 void __stdcall SetAnimOrSeqMode(struct UNIT * pUnit, int32_t nAnimMode);
 // Returns non-zero if the unit's current animation mode triggers at frame-end. Checks offset [3] of the anim-table entry for unconditional frame-end; if offset [2] is set, also checks the current skill's SkillsTxt nFlags bit 3 (animate-at-end flag). Dispatches per unit type (player vs monster) to the appropriate table (gaPlayerAnimModeCheckTable / gaAnimTableClassic / gaAnimTableExpansion).
 // @sourcefile .\UNITS\Units.cpp
-uint32_t __fastcall CanAnimModeUseAttackRate(int32_t nAnimMode, eD2UnitType eUnitType, struct UNIT * pUnit, int32_t nClassId);
+uint32_t __fastcall CanAnimModeUseAttackRate(int32_t nAnimMode, UNIT_TYPE eUnitType, struct UNIT * pUnit, int32_t nClassId);
 void __stdcall GetFrameMetrics(struct UNIT * pUnit, int * pCurrentFrame, int * pFrameCount);
 void __stdcall SetAnimActionFrame(struct UNIT * pUnit, int32_t nFrame);
 int32_t __stdcall GetEventFrameInfo(struct UNIT * pUnit, int32_t nFrame);

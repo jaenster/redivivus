@@ -38,7 +38,7 @@ struct UNIT;
 typedef uint32_t eD2ElementalDamageTypeDWORD;
 typedef uint32_t eD2Skills;
 typedef uint32_t eD2States;
-typedef uint32_t eD2UnitType;
+typedef uint32_t UNIT_TYPE;
 typedef uint32_t eSkillEType;
 
 struct D2TxtLinkSub0x08Strc;
@@ -1276,10 +1276,10 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DataTableTxtStrc {
     /* 0xC7C */ struct D2DifficultyLevelsTxt * pTxtDifficultyLevels;
     /* 0xC80 */ int nNumDifficultyLevels;
     /* 0xC84 */ BOOL bUseTxt;
-    /* 0xC88 */ int nRoomDataGenerationB; // copied from D2DrlgStrc.nRoomDataGeneration; a counter, not a pointer
-    /* 0xC8C */ int nRoomDataFreeGenerationB; // copied from D2DrlgStrc.nRoomDataFreeGeneration in DrlgRoomExUpdateClientRoomExActivation; a counter, not a pointer
-    /* 0xC90 */ int nRoomDataFreeGenerationA; // copied from D2DrlgStrc.nRoomDataFreeGeneration in DrlgRoomExUpdateClientRoomExActivation; a counter, not a pointer
-    /* 0xC94 */ int nRoomDataGenerationA; // copied from D2DrlgStrc.nRoomDataGeneration in DrlgRoomExUpdateClientRoomExActivation; a counter, not a pointer
+    /* 0xC88 */ int nRoomDataGenerationB; // copied from DRLG.nRoomDataGeneration; a counter, not a pointer
+    /* 0xC8C */ int nRoomDataFreeGenerationB; // copied from DRLG.nRoomDataFreeGeneration in DrlgRoomExUpdateClientRoomExActivation; a counter, not a pointer
+    /* 0xC90 */ int nRoomDataFreeGenerationA; // copied from DRLG.nRoomDataFreeGeneration in DrlgRoomExUpdateClientRoomExActivation; a counter, not a pointer
+    /* 0xC94 */ int nRoomDataGenerationA; // copied from DRLG.nRoomDataGeneration in DrlgRoomExUpdateClientRoomExActivation; a counter, not a pointer
 }; D2_PACKED_END
 
 #endif // D2_DEFINED_D2DataTableTxtStrc
@@ -1287,7 +1287,7 @@ namespace D2Common::Skills {
 
 // Function declarations
 __attribute__((noinline)) inline struct D2SkillsTxt * __fastcall GetLine(eD2Skills eSkill);
-__attribute__((noinline)) inline void __fastcall StoreLastSkillHit(eSkillEType pSkill, struct UNIT * pUnit, eD2UnitType nUnitType, uint32_t nUid);
+__attribute__((noinline)) inline void __fastcall StoreLastSkillHit(eSkillEType pSkill, struct UNIT * pUnit, UNIT_TYPE nUnitType, uint32_t nUid);
 inline struct D2SkillDescTxt * __fastcall GetSkillDescription(eD2Skills eSkillId);
 __attribute__((noinline)) inline int32_t __fastcall GetMaxLevelForSkill(int32_t skillId);
 inline int32_t __fastcall GetManaCostMultiplier(int32_t nSkillId);
@@ -1355,7 +1355,7 @@ uint32_t __stdcall GetCharClassFromSkillIdValidated(int32_t eSkillId, int * pOut
 int32_t __stdcall GetQuantity(struct D2SkillStrc * pSkill);
 void __stdcall SetQuantity(struct D2SkillStrc * pSkill, int32_t nQuantity);
 // Resolves the visual transform imposed on a unit by its active transformation state (flag 0x08 on eUnitFlagsEx). Iterates the global transform-state list; for each active state with gfxtype==1 (monster form) or gfxtype==2 (player form), writes the target unit type and gfx class to the out-params, and remaps *pAnimMode for cross-type animation compatibility. Returns without writing if no transform state is active or the unit lacks the transform flag.
-void __stdcall GetStateTransformGfx(struct UNIT * pUnit, eD2UnitType * pUnitType, int * pGfxClass, int * pAnimMode, char * szFile, int32_t nLine);
+void __stdcall GetStateTransformGfx(struct UNIT * pUnit, UNIT_TYPE * pUnitType, int * pGfxClass, int * pAnimMode, char * szFile, int32_t nLine);
 int32_t __stdcall GetSkillWeaponClass(struct UNIT * pUnit, struct D2SkillStrc * pSkill);
 uint32_t __stdcall D2CheckIfCorpseIsConsumable(struct UNIT * pUnit, int32_t bCheckDead);
 uint32_t __stdcall IsCorpseValidForRevive(struct UNIT * pUnit);

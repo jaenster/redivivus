@@ -10,13 +10,13 @@
 #include "Redivivus/Server/test/engine/d2game_players/player_fixture.h"
 
 #include "Source/globals/globals.h"
-#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/SCLIENT.h"
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Common/D2Common.h"
 #include "Source/D2Common/ROOM.h"
-#include "Source/D2Common/D2RoomExStrc.h"
+#include "Source/D2Common/DRLG_ROOM.h"
 #include "Source/D2Common/D2UnitStrc.h"
-#include "Source/D2Common/Drlg/D2DrlgActStrc.h"
+#include "Source/D2Common/Drlg/ACT.h"
 #include "Source/D2Common/Drlg/D2DrlgRoomCoordsStrc.h"
 #include "Source/D2Common/Dungeon/Dungeon.h"
 #include "Source/D2Common/Units/Units.h"
@@ -150,7 +150,7 @@ TEST_CASE("harness: FrameScope reaches FreeIdleRooms and the inactive-unit respa
         }
         eLevel--;
         REQUIRE(pRoom != nullptr);
-        D2DrlgActStrc * pAct = pRoom->pDrlgAct;
+        ACT * pAct = pRoom->pDrlgAct;
         D2DrlgRoomCoordsStrc tCoords;
         Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &tCoords);
         // The first frame's sInitNewRooms populates it (bit 0) since InitRoomEx set bRoomDirty.

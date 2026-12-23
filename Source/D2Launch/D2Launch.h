@@ -80,7 +80,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2CharSelStrc {
     /* 0x100 */ char szCommandStringTable[512]; // Byte-addressable chat command format string table (packed at fixed sub-offsets 0x8..0xfe); NOT wide chars despite original name
     /* 0x300 */ uint8_t abEquipSlot1[16]; // Character component appearance data set 1 (11 bytes used, rest 0xFF-padded)
     /* 0x310 */ uint8_t abEquipSlot2[16]; // Character component appearance data set 2 (11 bytes used, rest 0xFF-padded)
-    /* 0x320 */ eD2PlayerClassID ePlayerClassID; // Player class ID
+    /* 0x320 */ PLAYER_CLASS ePlayerClassID; // Player class ID
     /* 0x321 */ uint8_t pad_0x321;
     /* 0x322 */ uint16_t nLevel; // Character level (displayed in character select UI)
     /* 0x324 */ uint16_t nCharacterFlags; // Flags: 0x4=ladder, 0x8=hardcore, 0x20=died (hardcore death)

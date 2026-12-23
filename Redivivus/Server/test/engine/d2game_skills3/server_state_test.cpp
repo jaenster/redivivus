@@ -33,7 +33,7 @@ uint32_t Code(const char * sz) {
 }
 
 // Takes whatever the body location holds off the player and frees it.
-void EmptyHand(UNIT * pUnit, eD2BodyLoc eLoc) {
+void EmptyHand(UNIT * pUnit, EINVBODYLOC eLoc) {
     uint32_t bBad = 0;
     if (D2Game::ITEMS::ItemMode::TakeItemFromBodyLoc(Game(), pUnit, eLoc, 1, &bBad)) {
         UNIT * pOld = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pUnit->pInventory);
@@ -44,7 +44,7 @@ void EmptyHand(UNIT * pUnit, eD2BodyLoc eLoc) {
     }
 }
 
-UNIT * Hand(UNIT * pUnit, eD2BodyLoc eLoc) {
+UNIT * Hand(UNIT * pUnit, EINVBODYLOC eLoc) {
     return D2Common::INVENTORY::Inventory::GetItemByGridOffset(pUnit->pInventory, eLoc);
 }
 

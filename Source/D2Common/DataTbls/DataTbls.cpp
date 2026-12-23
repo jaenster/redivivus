@@ -523,7 +523,7 @@ char * __stdcall GetUnitClassIdToName(UNIT * pUnit, char * szResult, uint32_t nS
     return szResult;
 }
 
-char * __stdcall GetNameByClassIdAndType(eD2UnitType eUnitType, int16_t nClassId, char * szResult, uint32_t nSize) {
+char * __stdcall GetNameByClassIdAndType(UNIT_TYPE eUnitType, int16_t nClassId, char * szResult, uint32_t nSize) {
     *szResult = '\0';
     switch (eUnitType) {
       case UNIT_PLAYER:

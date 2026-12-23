@@ -41,7 +41,7 @@
         "UNIT",
         "SGAMEDATA",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -233,7 +233,7 @@
         "UNIT",
         "SGAMEDATA",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "4b99f709",
@@ -727,7 +727,7 @@
         "UNIT",
         "SGAMEDATA",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "3a62430c",
@@ -900,7 +900,7 @@
         "SGAMEDATA",
         "SKILLBAR_SrvStFn38_Whirlwind_Slotm",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint16_t",
         "uint32_t"
@@ -1158,7 +1158,7 @@
         "UNIT",
         "SGAMEDATA",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -1213,7 +1213,7 @@
         "POINT",
         "eD2CollisionShapeType",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -1369,7 +1369,7 @@
         "POINT",
         "SGAMEDATA",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -1475,7 +1475,7 @@
         "D2SkillStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -1544,7 +1544,7 @@
         "UNIT",
         "SGAMEDATA",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -1592,7 +1592,7 @@
         "UNIT",
         "SGAMEDATA",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -1642,7 +1642,7 @@
         "D2SkillStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],

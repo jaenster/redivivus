@@ -198,7 +198,7 @@
         "UNIT",
         "PFN_AreaEffectCallback",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -403,7 +403,7 @@
         "D2AreaHitNearestCtx",
         "D2SkillCallbackContextStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint32_t"
       ],
       "dh": "040d28d2",
@@ -438,7 +438,7 @@
         "D2AreaHitNearestCtx",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "fpAreaHitUnitFilter",
         "int32_t"
       ],
@@ -696,7 +696,7 @@
         "SendUpdateItemStats"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SkillStrc",
         "D2StatListExStrc",
         "UNIT",
@@ -979,7 +979,7 @@
         "PlrModesCheckWeaponQuantityAndDurability"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "SGAMEDATA",
         "int32_t",
@@ -1162,7 +1162,7 @@
         "SendSetSpellIcon"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "SGAMEDATA",
         "int32_t",
@@ -1793,7 +1793,7 @@
         "SGAMEDATA",
         "eAct",
         "eD2LevelId",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint8_t"
       ],
@@ -1923,7 +1923,7 @@
         "D2DynamicPathStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint32_t"
       ],
       "dh": "f4006403",
@@ -2018,7 +2018,7 @@
         "UNIT",
         "SGAMEDATA",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "eMissilesId",
         "int32_t"
       ],
@@ -2336,7 +2336,7 @@
         "ROOM",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -3237,7 +3237,7 @@
       "usedTypes": [
         "D2StatListExStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "06cb663d",
@@ -3555,7 +3555,7 @@
         "ROOM *",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "pfnSkillRangeCb",
         "uint32_t"
@@ -3681,7 +3681,7 @@
         "SGAMEDATA",
         "eD2Skills",
         "eD2States",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -3777,7 +3777,7 @@
         "UNIT",
         "SGAMEDATA",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "eMissilesId",
         "int32_t"
       ],
@@ -3907,7 +3907,7 @@
         "UNIT",
         "SGAMEDATA",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "eMissilesId",
         "int32_t"
       ],
@@ -4129,7 +4129,7 @@
         "UNIT",
         "SGAMEDATA",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "fc3fecf5",
@@ -4415,7 +4415,7 @@
         "UNIT",
         "SGAMEDATA",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -4594,7 +4594,7 @@
         "UNIT",
         "SGAMEDATA",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "c22ae40b",
@@ -4641,7 +4641,7 @@
         "UpdatePassiveSkillStats"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SkillStrc",
         "D2SkillsTxt",
         "UNIT",
@@ -4694,7 +4694,7 @@
         "sInitAuraSkill"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SkillStrc",
         "D2SkillsTxt",
         "D2StatListExStrc",
@@ -4749,7 +4749,7 @@
         "UpdatePlayerItemState"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SkillStrc",
         "UNIT",
         "SGAMEDATA",
@@ -4888,7 +4888,7 @@
         "SGAMEDATA",
         "eD2Skills",
         "eD2States",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],

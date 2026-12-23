@@ -131,7 +131,7 @@ BOOL __fastcall CltStFuncFindClosestMeleeTargetSetParams(::UNIT * pUnit, eD2Skil
     }
 
     D2Common::Skills::SetParam1(pSkill, pFoundTarget);
-    eD2UnitType eUnitType = UnitGetType(pConfirmedTarget);
+    UNIT_TYPE eUnitType = UnitGetType(pConfirmedTarget);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nSkillLvl = pConfirmedTarget->pPath.pStaticPath->nPosY;
     } else if (pConfirmedTarget->pPath.pDynamicPath) {
@@ -183,7 +183,7 @@ BOOL __fastcall CltStFuncFindMeleeTargetSetCalcParam(::UNIT * pUnit, eD2Skills e
     }
 
     D2Common::Skills::SetParam1(pSkill, D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[0], eSkill, nSkillLvl));
-    eD2UnitType eUnitType = UnitGetType(pConfirmedTarget);
+    UNIT_TYPE eUnitType = UnitGetType(pConfirmedTarget);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nSkillLvl = pConfirmedTarget->pPath.pStaticPath->nPosY;
     } else if (pConfirmedTarget->pPath.pDynamicPath) {
@@ -413,7 +413,7 @@ BOOL __fastcall CltDoFuncAmaStrafe(::UNIT * pUnit, eD2Skills eSkill, int32_t nSk
 
     int32_t nAuraRange = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->aurarangecalc, eCurrentSkill, nSkillLvl);
     eMissilesId nPrevTargetGUID = D2Common::Skills::GetParam3(pSkill);
-    eD2UnitType ePrevTargetType = D2Common::Skills::GetParam2(pSkill);
+    UNIT_TYPE ePrevTargetType = D2Common::Skills::GetParam2(pSkill);
     ::UNIT* pTargetUnit = UNIT::CUnit::UnitGetFromId(nPrevTargetGUID, ePrevTargetType);
     if (pTargetUnit || (pTargetUnit = Skills::FindClosestTargetWithStats(pUnit, 0, 0, nAuraRange, 3, nPrevTargetGUID, nullptr) , pTargetUnit != 0)) {
       D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, pTargetUnit);
@@ -487,7 +487,7 @@ BOOL __fastcall CltDoFuncAmaFend(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkil
     }
 
     int32_t nShotsLeft = D2Common::Skills::GetParam3(pSkill);
-    eD2UnitType ePrevTargetType = D2Common::Skills::GetParam2(pSkill);
+    UNIT_TYPE ePrevTargetType = D2Common::Skills::GetParam2(pSkill);
     ::UNIT* pNextTarget = UNIT::CUnit::UnitGetFromId(nShotsLeft, ePrevTargetType);
     int32_t nMeleeRange = Skills::GetMeleeRangePlusFour(pUnit);
     if (!pNextTarget || (bInMeleeRange = D2Common::Units::IsInMeleeRange(pUnit, pNextTarget, 0) , !bInMeleeRange)) {

@@ -238,12 +238,12 @@ TEST_CASE("units4: the QServer client counter counts expansion clients") {
 
         // The client visitors: the first visited client sticks, and the save-complete one is
         // reported only with that flag (bit 5 of fClientFlags, GetSaveCompleteFlag).
-        D2ClientStrc * pOut = nullptr;
+        SCLIENT * pOut = nullptr;
         D2Game::GetFirstActiveClient(tP.pClient, &pOut);
         CHECK(pOut == tP.pClient);
-        D2ClientStrc * pOther = (D2ClientStrc *)&pOut;
+        SCLIENT * pOther = (SCLIENT *)&pOut;
         D2Game::GetFirstActiveClient(tP.pClient, &pOther);
-        CHECK(pOther == (D2ClientStrc *)&pOut);
+        CHECK(pOther == (SCLIENT *)&pOut);
         pOut = nullptr;
         const bool bSaved = D2Game::GAME::Clients::GetSaveCompleteFlag(tP.pClient) != 0;
         D2Game::GetSaveCompleteClient(tP.pClient, &pOut);

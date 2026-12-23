@@ -316,7 +316,7 @@
         "D2StatListExStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -365,7 +365,7 @@
         "D2StatListExStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "60ffe3dc",
@@ -456,7 +456,7 @@
         "D2StatListExStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "d4704f1e",
@@ -541,7 +541,7 @@
         "D2StatListExStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "7b89aef8",
@@ -646,7 +646,7 @@
         "D2StatListExStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -908,7 +908,7 @@
         "UNIT",
         "SGAMEDATA",
         "eD2ElementalDamageType",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -1220,7 +1220,7 @@
         "D2MonStatsTxt",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uD2UnitMode",
         "uint32_t"
@@ -1288,7 +1288,7 @@
         "ROOM",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -1528,7 +1528,7 @@
         "D2ModeChangeStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "24c35f4d",
@@ -1676,7 +1676,7 @@
         "SGAMEDATA",
         "eD2Skills",
         "eD2States",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint16_t",
         "uint32_t"
@@ -1770,7 +1770,7 @@
         "D2DamageStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -1813,7 +1813,7 @@
         "D2CombatEntryStrc",
         "D2DamageStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "87e3b4be",
@@ -2027,7 +2027,7 @@
         "D2DamageStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint32_t",
         "uint8_t"
       ],
@@ -2514,7 +2514,7 @@
       "usedTypes": [
         "UNIT",
         "SGAMEDATA",
-        "eD2PlayerClassID",
+        "PLAYER_CLASS",
         "int32_t",
         "uint32_t"
       ],
@@ -2565,7 +2565,7 @@
       "usedTypes": [
         "UNIT",
         "SGAMEDATA",
-        "eD2PlayerClassID",
+        "PLAYER_CLASS",
         "int32_t",
         "uint32_t"
       ],
@@ -2615,7 +2615,7 @@
         "D2PartyExperienceStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "77761446",
@@ -2710,7 +2710,7 @@
         "D2StatListExStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint32_t"
       ],
       "dh": "f31cde1d",
@@ -2756,7 +2756,7 @@
         "DispatchEventsByType"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2HirelingTxt",
         "D2PetDataStrc",
         "UNIT",

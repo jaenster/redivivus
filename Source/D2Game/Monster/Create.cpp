@@ -429,7 +429,7 @@ BOOL __fastcall SpawnMinionsByPattern(::SGAMEDATA * pGame, ::UNIT * pUnit, int32
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     int nSpawnerGUID = UnitGetId(pUnit);
     int nUnitX;
-    eD2UnitType eUnitType = UnitGetType(pUnit);
+    UNIT_TYPE eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nUnitX = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -539,7 +539,7 @@ BOOL __stdcall FindDiagonalNonCollisionCoords(ROOM * pRoom, int * pX, int * pY) 
 // Spawns the initial minion pack for a monster whose MonStats entry defines minion1/minion2. Special-cases class 0x105 (uses AssignMinionOwner + SpawnMinions directly). For SetBoss monsters, assigns owner and interleaves spawns between minion1/minion2 type slots for a count drawn from PartyMin/PartyMax; registers each spawned minion via AssignMinionOwner + AddMinionToList. No-ops if the class id is out of range or MonStats is null.
 static void sSpawnMinionGroup(D2UnknownCreateMonsterStrc * pGame, ::UNIT * pUnit) {
     int32_t eUpgradeSkill;
-    eD2UnitType eUnitType;
+    UNIT_TYPE eUnitType;
     BOOL bMinionIsLeader;
     int32_t bIsLeader;
     int32_t nPartySize = pGame->nClassId;
@@ -875,7 +875,7 @@ static D2_FORCEINLINE uint32_t CreateMonster_RollSeed(D2SeedStrc * pSeed) {
     sSpawnParams.pRoom = D2Common::Units::UnitGetRoom(pUnit);
     sSpawnParams.nSpawnRadius = nSpawnRadius;
     sSpawnParams.nFlags = nFlags;
-    eD2UnitType eUnitTypeX = UnitGetType(pUnit);
+    UNIT_TYPE eUnitTypeX = UnitGetType(pUnit);
     sSpawnParams.pGame = pGame;
     sSpawnParams.pCoordList = pCoordList;
     int nXValue;
@@ -889,7 +889,7 @@ static D2_FORCEINLINE uint32_t CreateMonster_RollSeed(D2SeedStrc * pSeed) {
 
     sSpawnParams.nX = nXValue;
     int32_t nYValue;
-    eD2UnitType eUnitTypeY = UnitGetType(pUnit);
+    UNIT_TYPE eUnitTypeY = UnitGetType(pUnit);
     if (eUnitTypeY == UNIT_OBJECT || (int)eUnitTypeY > 3 && (int)eUnitTypeY <= 5) {
       nYValue = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -1133,7 +1133,7 @@ BOOL __fastcall SpawnPredefinedAtUnit(::SGAMEDATA * pGame, ROOM * pRoom, int32_t
         return nResult;
       }
 
-      eD2UnitType eUnitType = UnitGetType(pUnit);
+      UNIT_TYPE eUnitType = UnitGetType(pUnit);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nPosX = pUnit->pPath.pStaticPath->nPosX;
       } else if (pUnit->pPath.pDynamicPath) {

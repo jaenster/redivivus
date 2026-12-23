@@ -113,7 +113,7 @@
 include Source/D2Client/Game/Game/SGAMEDATA.h
 include Source/D2Game/D2Game.h
 include Source/D2Common/D2Common.h
-include Source/D2Client/D2ClientStrc.h
+include Source/D2Client/SCLIENT.h
 include Source/D2Common/D2UnitStrc.h
 include Source/D2Game/Unit/SUnitInactive.h
 include Source/D2Client/D2UnitPartyControlSub.h
@@ -233,7 +233,7 @@ D2UnitDataPlayerStrc.pPets own # alloc PlayerPets::AllocPets Player.cpp:128 / fr
 D2UnitDataPlayerStrc.pTradeCopyInventory own # alloc PlayerTrade.cpp:1307 / free PlayerTrade.cpp:1339 PlrTradeFreeTradeCopyInventory
 D2UnitDataPlayerStrc.pInteractedNPCs own # per difficulty: alloc PlayerIntro::AllocPlayerInteractedNPC Player.cpp:64 / free PlayerIntro::FreeInteractedNPCs Player.cpp:88
 D2UnitDataPlayerStrc.pPartyData own # list via pPrev: free sFreePartyData Player.cpp:42
-D2UnitDataPlayerStrc.pClient link # the game's D2ClientStrc (SGAMEDATA client list), set by SUnit::SetClient SUnit.cpp:451
+D2UnitDataPlayerStrc.pClient link # the game's SCLIENT (SGAMEDATA client list), set by SUnit::SetClient SUnit.cpp:451
 
 # == D2UnitDataMonsterStrc ==
 D2UnitDataMonsterStrc.pMonStatsTxt txt # row of pTxtMonStats
@@ -396,12 +396,12 @@ D2PetStrc.pNext link # list owned through D2PetListStrc.pPets
 D2MonsterAiCmdStrc.pNext link # list owned through D2AiGeneralStrc.pCmdCurrent
 D2MonsterAiCmdStrc.pPrev link # list owned through D2AiGeneralStrc.pCmdCurrent
 
-# == D2DrlgActStrc ==
-D2DrlgActStrc.pEnvironment own # alloc Dungeon.cpp:147 DrlgEnvAllocEnvironment / free Dungeon.cpp:1546 DrlgEnvFreeEnvironment
-D2DrlgActStrc.pRoom own # head of act room list: AllocRoom Dungeon.cpp:319 pushes / free loop Dungeon.cpp:1541 FreeRoom
-D2DrlgActStrc.pDrlg own # alloc Dungeon.cpp:141 AllocDrlgActMisc / free Dungeon.cpp:1534 FreeDrlgActMisc
-D2DrlgActStrc.pCallback func # room allocation callback
-D2DrlgActStrc.pMemory infra # server memory pool manager
+# == ACT ==
+ACT.pEnvironment own # alloc Dungeon.cpp:147 DrlgEnvAllocEnvironment / free Dungeon.cpp:1546 DrlgEnvFreeEnvironment
+ACT.pRoom own # head of act room list: AllocRoom Dungeon.cpp:319 pushes / free loop Dungeon.cpp:1541 FreeRoom
+ACT.pDrlg own # alloc Dungeon.cpp:141 AllocDrlgActMisc / free Dungeon.cpp:1534 FreeDrlgActMisc
+ACT.pCallback func # room allocation callback
+ACT.pMemory infra # server memory pool manager
 
 # == ROOM ==
 ROOM.ppRoomList own_array len=nRoomListCount cap=@$->pRoomEx->nDrlgRoomsExNearCount of link # near-room array of GetRoomsNearCount(pRoomEx) slots (alloc Dungeon.cpp:285, refilled in place :302 / free Dungeon.cpp:1155)
@@ -411,9 +411,9 @@ ROOM.pDrlgDelete own # alloc Dungeon.cpp:817 AllocDrlgDelete / free Dungeon.cpp:
 ROOM.pUnitUpdate unit # unit update list head
 ROOM.pCollisionGrid own # alloc Collisn.cpp:215 AllocRoomCollisionGrid / free Collisn.cpp:248 FreeRoomCollisionGrid (from FreeRoom Dungeon.cpp:1149)
 ROOM.pDrlgAct backref # parent act
-ROOM.phClients own_array len=nMaxClients of ref used=nNumClients # D2ClientStrc*[nMaxClients], nNumClients live (realloc Dungeon.cpp:1044 / free Dungeon.cpp:1152). Slots at and past nNumClients are no state: the remove path (0x61a774/0x61a778) moves the last slot into the hole and decrements the count (0x61a77b) without clearing the old last slot, and add grows by 4 with realloc (0x61a6de) without zeroing. Every 1.14d reader bounds its index by +0x78: D2Common DrlgRoomCheckClientList 0x61a550, sDrlgRoomSortClientList 0x61a5a0, the remove search 0x61a74b, DrlgRoomHasUniqueClient 0x61a7e0; D2Game IsUnitNearClient 0x5387fd, UpdateRoomClientVisibility 0x5546d5..0x5546f2, ForEachCallType1 0x5dcf1a
+ROOM.phClients own_array len=nMaxClients of ref used=nNumClients # SCLIENT*[nMaxClients], nNumClients live (realloc Dungeon.cpp:1044 / free Dungeon.cpp:1152). Slots at and past nNumClients are no state: the remove path (0x61a774/0x61a778) moves the last slot into the hole and decrements the count (0x61a77b) without clearing the old last slot, and add grows by 4 with realloc (0x61a6de) without zeroing. Every 1.14d reader bounds its index by +0x78: D2Common DrlgRoomCheckClientList 0x61a550, sDrlgRoomSortClientList 0x61a5a0, the remove search 0x61a74b, DrlgRoomHasUniqueClient 0x61a7e0; D2Game IsUnitNearClient 0x5387fd, UpdateRoomClientVisibility 0x5546d5..0x5546f2, ForEachCallType1 0x5dcf1a
 ROOM.pUnitList unit # room unit list head
-ROOM.pDrlgRoomNext link # next room in D2DrlgActStrc.pRoom list (Dungeon.cpp:327)
+ROOM.pDrlgRoomNext link # next room in ACT.pRoom list (Dungeon.cpp:327)
 
 # == D2DrlgTileDataStrc ==
 D2DrlgTileDataStrc.pRoomCoordList ref unread # a node of the room's D2DrlgCoordListStrc.pCoord chain (walked from there). Written for wall tiles only: FillTileGridFlags 0x66c9c0 loops pWallTiles (+0x14/+0x18 of the tile grid) and stores +0x10 at 0x66ca05/0x66ca0f/0x66ca29; CreateShadowTileData 0x66df40 writes every field of a roof tile but +0x10 and +0x2b, and GrowTileDataArray 0x66efb0 reallocs pRoofTiles leaving the tail as the pool had it, so a roof tile's value is whatever was there (the fourth original recording faulted following one). Read only for walls (client sIsTileOccludingPlayer 0x4dd060). Not walked: never dereferenced. Unread on the server: AllocTileDataArrays 0x66eee0 memsets the floor, wall and roof arrays (0x66ef27/0x66ef5e/0x66ef9c, the roof one only while still null, 0x66ef6d), GrowTileDataArray 0x66efb0 and CompactTileDataArray 0x66e090 realloc pRoofTiles (type 0xD shadow tiles) with the tail as it was; the only readers are the client's sIsTileOccludingPlayer 0x4dd072 (wall tiles, through sAddWallTile) and its debug overlay DrawDrawRoomWallTiles 0x45b5f0, no D2Game or D2Common code reads +0x10 of a tile
@@ -422,37 +422,37 @@ D2DrlgTileDataStrc.pTileLibraryEntry asset dt1 # DT1 tile library entry: a tile 
 D2DrlgTileDataStrc.nIntensity unread # +0x2B: the only byte accesses at [reg+0x2b] in 1.14d are 0x53f152 ProcessClientMessageGameSetup, 0x59e9d6 PlayerJoinedGameCallback, 0x59ea64/0x59eae1/0x59eaed PlayerDroppedWithQuestItemCallback, 0x64f79a BuildCofPath (none on a tile); the tile initialisers write +0x28..+0x2a only, and roof tiles come from a realloc (RoomTile.cpp 0x25f/0x561) whose tail nothing fills
 D2DrlgTileDataStrc.pNext link # next tile in list / array, tiles owned by D2DrlgRoomTilesStrc arrays
 
-# == D2DrlgStrc ==
-D2DrlgStrc.apTileProjects infra # DT1 tile library hash slots (TileProjectAllocSlot Drlg.cpp:320); loaded tile cache
-D2DrlgStrc.pWarpsInfo own # alloc Drlg.cpp:788 / free loop Drlg.cpp:428 FreeDrlgActMisc
-D2DrlgStrc.pGame backref # owning game
-D2DrlgStrc.pfAutoMap func # automap callback
-D2DrlgStrc.pActivationIterator ref # set Activate.cpp:545/559, never cleared when the RoomEx is freed (FreeDrlgRoomEx2); may dangle
-D2DrlgStrc.pDS1MemPool infra # DS1 pool (Drlg.cpp:1054)
-D2DrlgStrc.pAct backref # owning act
-D2DrlgStrc.pMemoryPool infra # drlg memory pool
-D2DrlgStrc.pLevel own # level list head: alloc Drlg.cpp:917 / free Drlg.cpp:417 FreeDrlgActMisc
-D2DrlgStrc.pfTownAutoMap func # town automap callback
+# == DRLG ==
+DRLG.apTileProjects infra # DT1 tile library hash slots (TileProjectAllocSlot Drlg.cpp:320); loaded tile cache
+DRLG.pWarpsInfo own # alloc Drlg.cpp:788 / free loop Drlg.cpp:428 FreeDrlgActMisc
+DRLG.pGame backref # owning game
+DRLG.pfAutoMap func # automap callback
+DRLG.pActivationIterator ref # set Activate.cpp:545/559, never cleared when the RoomEx is freed (FreeDrlgRoomEx2); may dangle
+DRLG.pDS1MemPool infra # DS1 pool (Drlg.cpp:1054)
+DRLG.pAct backref # owning act
+DRLG.pMemoryPool infra # drlg memory pool
+DRLG.pLevel own # level list head: alloc Drlg.cpp:917 / free Drlg.cpp:417 FreeDrlgActMisc
+DRLG.pfTownAutoMap func # town automap callback
 
 # == D2DrlgRoomTilesStrc ==
 D2DrlgRoomTilesStrc.pWallTiles own_array len=nWallTilesCount # alloc RoomTile.cpp:1067 / free RoomTile.cpp:1115 sFreeTileArrays
 D2DrlgRoomTilesStrc.pFloorTiles own_array len=nFloorTilesCount # alloc RoomTile.cpp:1062 / free RoomTile.cpp:1119 sFreeTileArrays
 D2DrlgRoomTilesStrc.pRoofTiles own_array len=nRoofTilesCount # alloc RoomTile.cpp:1072, realloc RoomTile.cpp:422/1086 / free RoomTile.cpp:1125 sFreeTileArrays
 
-# == D2RoomExStrc ==
-D2RoomExStrc.pOrth own # alloc DrlgRoom.cpp:499/617 / free DrlgRoom.cpp:1182 FreeRoomData
-D2RoomExStrc.pptVisibleRooms own_array len=nDrlgRoomsExNearCount of link # D2RoomExStrc*[nDrlgRoomsExNearCount] (alloc DrlgRoom.cpp:918 / free DrlgRoom.cpp:1150)
-D2RoomExStrc.pStatusNext link # activation priority list, sentinels in D2DrlgStrc.aSubA0; unlinked Activate.cpp:160-163
-when D2RoomExStrc.pRoomExData on nPresetType 1->pRoomExDataOutdoorRoom 2->pRoomExDataPreset else=skip
-D2RoomExStrc.pRoomExNext link # next RoomEx in D2DrlgLevelStrc.ptRoomFirst list
-D2RoomExStrc.pRoom link # active room, owned by D2DrlgActStrc.pRoom list; NULL when not tiled (DrlgRoom.cpp:1080, Drlg.cpp:502)
-D2RoomExStrc.pRoomTileNodes own # alloc DrlgRoom.cpp:998 sAllocRoomTile / free DrlgRoom.cpp:473 FreeDrlgRoomTile
-D2RoomExStrc.pRoomTiles own # alloc RoomTile.cpp:1048 AllocRoomTileGrid / free RoomTile.cpp:1149 FreeRoomTilesAll
-D2RoomExStrc.ptDrlgLevel backref # parent level
-D2RoomExStrc.pPresetUnit own # list head, alloc DrlgRoom.cpp:1048 / free loop DrlgRoom.cpp:1158 FreeDrlgRoomEx2
-D2RoomExStrc.pDrlgCoordList own # alloc DrlgLogic.cpp:215/441/600 / free DrlgLogic.cpp:260 FreeDrlgCoordList
-D2RoomExStrc.apTiles infra # D2TileLibraryHashStrc* tile cache slots (header comment)
-D2RoomExStrc.pStatusPrev link # activation priority list back link
+# == DRLG_ROOM ==
+DRLG_ROOM.pOrth own # alloc DrlgRoom.cpp:499/617 / free DrlgRoom.cpp:1182 FreeRoomData
+DRLG_ROOM.pptVisibleRooms own_array len=nDrlgRoomsExNearCount of link # DRLG_ROOM*[nDrlgRoomsExNearCount] (alloc DrlgRoom.cpp:918 / free DrlgRoom.cpp:1150)
+DRLG_ROOM.pStatusNext link # activation priority list, sentinels in DRLG.aSubA0; unlinked Activate.cpp:160-163
+when DRLG_ROOM.pRoomExData on nPresetType 1->pRoomExDataOutdoorRoom 2->pRoomExDataPreset else=skip
+DRLG_ROOM.pRoomExNext link # next RoomEx in DRLG_LEVEL.ptRoomFirst list
+DRLG_ROOM.pRoom link # active room, owned by ACT.pRoom list; NULL when not tiled (DrlgRoom.cpp:1080, Drlg.cpp:502)
+DRLG_ROOM.pRoomTileNodes own # alloc DrlgRoom.cpp:998 sAllocRoomTile / free DrlgRoom.cpp:473 FreeDrlgRoomTile
+DRLG_ROOM.pRoomTiles own # alloc RoomTile.cpp:1048 AllocRoomTileGrid / free RoomTile.cpp:1149 FreeRoomTilesAll
+DRLG_ROOM.ptDrlgLevel backref # parent level
+DRLG_ROOM.pPresetUnit own # list head, alloc DrlgRoom.cpp:1048 / free loop DrlgRoom.cpp:1158 FreeDrlgRoomEx2
+DRLG_ROOM.pDrlgCoordList own # alloc DrlgLogic.cpp:215/441/600 / free DrlgLogic.cpp:260 FreeDrlgCoordList
+DRLG_ROOM.apTiles infra # D2TileLibraryHashStrc* tile cache slots (header comment)
+DRLG_ROOM.pStatusPrev link # activation priority list back link
 
 # == D2DrlgRoomExDataUnion ==
 D2DrlgRoomExDataUnion.pRoomExDataOutdoorRoom own # alloc OutRoom.cpp:166 / free OutRoom.cpp:148 FreeDrlgOutdoorRoomData
@@ -476,26 +476,26 @@ D2TileLibraryEntryStrc.pLruNode infra # sprite-cache LRU node
 D2TileLibraryHashStrc.pNodes infra # tile library hash buckets
 
 # == D2DrlgActWarpsInfoStrc ==
-D2DrlgActWarpsInfoStrc.pNext link # list owned by D2DrlgStrc.pWarpsInfo (free loop Drlg.cpp:428)
+D2DrlgActWarpsInfoStrc.pNext link # list owned by DRLG.pWarpsInfo (free loop Drlg.cpp:428)
 
-# == D2DrlgLevelStrc ==
-D2DrlgLevelStrc.ptRoomFirst own # alloc DrlgRoom.cpp:421 AllocRoomEx / free loop Drlg.cpp:357 FreeDrlgRoomEx2
-when D2DrlgLevelStrc.pDrlgLevelData on eDrlgType 1->pTxtLvlMaze 2->pDrlgLevelPresetData 3->pDrlgLevelOutdoorsData else=skip
-D2DrlgLevelStrc.pLevelNext link # level list owned by D2DrlgStrc.pLevel (free loop Drlg.cpp:414)
-D2DrlgLevelStrc.pDrlgMapFirst own # alloc Preset.cpp:1448 AllocDrlgMap / free Drlg.cpp:365 FreeDrlgMapList
-D2DrlgLevelStrc.ptDrlg backref # owning drlg
-D2DrlgLevelStrc.pnJungleDefs undefined # int32 preset cell map (alloc OutPlace.cpp:2447 / free Drlg.cpp:391); length nCellsX*nCellsY not stored in the level
-D2DrlgLevelStrc.pLevelLinkNodeFirst own # alloc Maze.cpp:2815 / Outdoors.cpp:458 / free loop Drlg.cpp:401
-D2DrlgLevelStrc.pRoomExStateFlags own_array len=nRoomExCount # alloc Drlg.cpp:331 / free Drlg.cpp:341; count drops to 0 while kept (safe, short)
+# == DRLG_LEVEL ==
+DRLG_LEVEL.ptRoomFirst own # alloc DrlgRoom.cpp:421 AllocRoomEx / free loop Drlg.cpp:357 FreeDrlgRoomEx2
+when DRLG_LEVEL.pDrlgLevelData on eDrlgType 1->pTxtLvlMaze 2->pDrlgLevelPresetData 3->pDrlgLevelOutdoorsData else=skip
+DRLG_LEVEL.pLevelNext link # level list owned by DRLG.pLevel (free loop Drlg.cpp:414)
+DRLG_LEVEL.pDrlgMapFirst own # alloc Preset.cpp:1448 AllocDrlgMap / free Drlg.cpp:365 FreeDrlgMapList
+DRLG_LEVEL.ptDrlg backref # owning drlg
+DRLG_LEVEL.pnJungleDefs undefined # int32 preset cell map (alloc OutPlace.cpp:2447 / free Drlg.cpp:391); length nCellsX*nCellsY not stored in the level
+DRLG_LEVEL.pLevelLinkNodeFirst own # alloc Maze.cpp:2815 / Outdoors.cpp:458 / free loop Drlg.cpp:401
+DRLG_LEVEL.pRoomExStateFlags own_array len=nRoomExCount # alloc Drlg.cpp:331 / free Drlg.cpp:341; count drops to 0 while kept (safe, short)
 
 # == D2DrlgOrthStrc ==
 when D2DrlgOrthStrc.pLink on nType 0->pLevel 1->pRoomEx else=skip
 D2DrlgOrthStrc.psCoordinatesAndSize link # = &pLevel->sCoordinatesAndSize or &pRoomEx->sCoords of the link target (DrlgRoom.cpp:506/623)
-D2DrlgOrthStrc.pNext link # orth list owned by D2RoomExStrc.pOrth / D2DrlgLevelDataWildernessLevel.pOrthData (FreeRoomData)
+D2DrlgOrthStrc.pNext link # orth list owned by DRLG_ROOM.pOrth / D2DrlgLevelDataWildernessLevel.pOrthData (FreeRoomData)
 
 # == D2DrlgRoomExRoomTileNodeStrc ==
 D2DrlgRoomExRoomTileNodeStrc.pRoomEx ref # cross-level warp target RoomEx (DrlgRoom.cpp:1005); not unlinked when the target is freed (FreeDrlgRoomEx2 frees only own nodes)
-D2DrlgRoomExRoomTileNodeStrc.pRoomTileNext link # list owned by D2RoomExStrc.pRoomTileNodes (free loop DrlgRoom.cpp:470)
+D2DrlgRoomExRoomTileNodeStrc.pRoomTileNext link # list owned by DRLG_ROOM.pRoomTileNodes (free loop DrlgRoom.cpp:470)
 D2DrlgRoomExRoomTileNodeStrc.pTileListSetOnSelect link # tile list inside the room's tile arrays (header comment)
 D2DrlgRoomExRoomTileNodeStrc.pLvlWarpTxt txt # LvlWarp row from LvlWarpInit (DrlgWarp.cpp:94, DrlgRoom.cpp:1002)
 D2DrlgRoomExRoomTileNodeStrc.pTileListClearedOnSelect link # tile list inside the room's tile arrays (header comment)
@@ -539,10 +539,10 @@ D2DrlgMapStrc.pPopsIndex own_array len=@$->pTxtLevelPrest->Pops # allocated for 
 D2DrlgMapStrc.pPopsSubIndex own_array len=@$->pTxtLevelPrest->Pops # allocated for the preset's Pops (Preset.cpp:1842), nPops is set after (Preset.cpp:1394) and can be 0; alloc Preset.cpp:1862 / free Preset.cpp:2192
 D2DrlgMapStrc.pPopsOrientation own_array len=@$->pTxtLevelPrest->Pops # allocated for the preset's Pops (Preset.cpp:1842), nPops is set after (Preset.cpp:1394) and can be 0; alloc Preset.cpp:1863 / free Preset.cpp:2195
 D2DrlgMapStrc.pPosLocation own_array len=@$->pTxtLevelPrest->Pops # allocated for the preset's Pops (Preset.cpp:1842), nPops is set after (Preset.cpp:1394) and can be 0; alloc Preset.cpp:1864 / free Preset.cpp:2198
-D2DrlgMapStrc.pNext link # map list owned by D2DrlgLevelStrc.pDrlgMapFirst (FreeDrlgMapList)
+D2DrlgMapStrc.pNext link # map list owned by DRLG_LEVEL.pDrlgMapFirst (FreeDrlgMapList)
 
 # == D2DrlgLevelLinkNodeStrc ==
-D2DrlgLevelLinkNodeStrc.pNext link # list owned by D2DrlgLevelStrc.pLevelLinkNodeFirst (free loop Drlg.cpp:398)
+D2DrlgLevelLinkNodeStrc.pNext link # list owned by DRLG_LEVEL.pLevelLinkNodeFirst (free loop Drlg.cpp:398)
 
 # == D2DrlgOrthLinkUnion ==
 D2DrlgOrthLinkUnion.pRoomEx link # nType==1: removed both ways by FreeOrthToRoomEx (DrlgRoom.cpp:1177-1178)
@@ -644,19 +644,19 @@ D2PoolBlockStrc.pNext infra # memory pool allocator
 D2PoolBlockStrc.pPool infra # memory pool allocator
 # == TSLink<struct SGAMEDATA> ==
 TSLink<struct SGAMEDATA>.m_prevlink infra # Storm hash-table link to other games' slots
-# == D2ClientStrc ==
-D2ClientStrc.pRealm infra # pointer-sized uint, realm handle: Clients.cpp:1529
-D2ClientStrc.pPlayer unit # the client's player unit
-D2ClientStrc.pSaveGame infra # save file buffer: alloc Clients.cpp:1232,1293 / free Clients.cpp:1290,1309
-D2ClientStrc.pGame backref # owning game
-D2ClientStrc.hRoom link # "Current room of player": Clients.cpp:453,708,2177
-D2ClientStrc.pDispatchList infra # queued wire packets: Clients.cpp:1468-1496
-D2ClientStrc.pPacketList infra # queued wire packets: Clients.cpp:1473-1492
-D2ClientStrc.pEmpty infra # "Free packet list pool"
-# D2ClientStrc.tPlayerBasics is embedded (0x1C bytes at 0x48C, no pointers): walked inline, needs no label
-D2ClientStrc.pNext link # "Next in game client list"; list freed by FreeClientList Clients.cpp:337
-D2ClientStrc.ptSrvNext infra # "Next in server bucket by ID": server-wide bucket, crosses games (Clients.cpp:1846)
-D2ClientStrc.ptSrvByNameNext infra # "Next in server bucket by name hash": server-wide (Clients.cpp:1852)
+# == SCLIENT ==
+SCLIENT.pRealm infra # pointer-sized uint, realm handle: Clients.cpp:1529
+SCLIENT.pPlayer unit # the client's player unit
+SCLIENT.pSaveGame infra # save file buffer: alloc Clients.cpp:1232,1293 / free Clients.cpp:1290,1309
+SCLIENT.pGame backref # owning game
+SCLIENT.hRoom link # "Current room of player": Clients.cpp:453,708,2177
+SCLIENT.pDispatchList infra # queued wire packets: Clients.cpp:1468-1496
+SCLIENT.pPacketList infra # queued wire packets: Clients.cpp:1473-1492
+SCLIENT.pEmpty infra # "Free packet list pool"
+# SCLIENT.tPlayerBasics is embedded (0x1C bytes at 0x48C, no pointers): walked inline, needs no label
+SCLIENT.pNext link # "Next in game client list"; list freed by FreeClientList Clients.cpp:337
+SCLIENT.ptSrvNext infra # "Next in server bucket by ID": server-wide bucket, crosses games (Clients.cpp:1846)
+SCLIENT.ptSrvByNameNext infra # "Next in server bucket by name hash": server-wide (Clients.cpp:1852)
 # == D2PacketListStrc ==
 D2PacketListStrc.pNext infra # wire packet queue
 # == D2TimerQueueStrc ==

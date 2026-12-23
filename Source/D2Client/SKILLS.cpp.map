@@ -35,7 +35,7 @@
         "D2UnitFindDataStrc",
         "UNIT",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "11afcf34",
@@ -82,7 +82,7 @@
         "D2SkillsTxt",
         "UNIT",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "eMissilesId",
         "int32_t",
         "uint32_t"
@@ -513,7 +513,7 @@
         "D2PathPointStrc",
         "D2SeedStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "intptr_t",
         "uint32_t",
@@ -747,7 +747,7 @@
         "D2StatListExStrc",
         "UNIT",
         "eD2Skills",
-        "eD2Sounds",
+        "ESOUND",
         "eOverlayId",
         "int32_t"
       ],
@@ -789,7 +789,7 @@
         "D2StatListExStrc",
         "UNIT",
         "eD2Skills",
-        "eD2Sounds",
+        "ESOUND",
         "eOverlayId",
         "int32_t"
       ],

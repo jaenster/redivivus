@@ -29,7 +29,7 @@ struct PathFixture {
 // A zeroed unit of a type, for a path's owner.
 struct UnitFixture {
     UNIT * p;
-    explicit UnitFixture(eD2UnitType eType) : p((UNIT *)calloc(1, sizeof(UNIT))) { p->eType = eType; }
+    explicit UnitFixture(UNIT_TYPE eType) : p((UNIT *)calloc(1, sizeof(UNIT))) { p->eType = eType; }
     ~UnitFixture() { free(p); }
 };
 
@@ -308,7 +308,7 @@ TEST_CASE("d2common: dynamic path flags, coordinates and targets read back") {
     target.p->dwId = 0x1234;
     DynPath::SetTarget(p, target.p);
     CHECK(DynPath::GetTargetUnit(p) == target.p);
-    eD2UnitType eType = NUM_UNITTYPE;
+    UNIT_TYPE eType = NUM_UNITTYPE;
     int nGUID = 0;
     DynPath::GetTargetTypeAndGUID(p, &eType, &nGUID);
     CHECK(eType == UNIT_MONSTER);

@@ -20,7 +20,7 @@ struct D2MonSoundsTxt;
 struct ROOM;
 struct UNIT;
 typedef uint32_t eD2MonsterAnimMode;
-typedef uint32_t eD2UnitType;
+typedef uint32_t UNIT_TYPE;
 
 namespace D2Client::UNIT::UnitSnd {
 

@@ -40,7 +40,7 @@ const int kSwapRight = 11;
 
 // Equip at a body location, also recording it in the item data as the game does.
 void Equip(D2InventoryStrc * inv, D2cTestItem * t, int nLoc) {
-    t->data.eBodyLoc = (eD2BodyLoc)nLoc;
+    t->data.eBodyLoc = (EINVBODYLOC)nLoc;
     REQUIRE(Inv::GetItemAtBodyLoc(inv, &t->u, nLoc) == 1);
 }
 
@@ -160,7 +160,7 @@ TEST_CASE("d2common: an equipped weapon claims the primary role when it is free"
     Equip(inv, cap, kHead);
     Inv::UpdatePrimaryWeapon(inv, &cap->u);
     CHECK(inv->dwPrimaryWeaponGUID == -1);
-    other->data.eBodyLoc = (eD2BodyLoc)kTorso;   // not an arm
+    other->data.eBodyLoc = (EINVBODYLOC)kTorso;   // not an arm
     Inv::UpdatePrimaryWeapon(inv, &other->u);
     CHECK(inv->dwPrimaryWeaponGUID == -1);
     Inv::UpdatePrimaryWeapon(nullptr, &other->u);

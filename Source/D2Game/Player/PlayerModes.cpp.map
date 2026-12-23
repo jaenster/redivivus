@@ -549,7 +549,7 @@
         "ClearAnimTimerEvents"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "SGAMEDATA"
       ],
@@ -692,7 +692,7 @@
         "RefreshInventory"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2InventoryStrc",
         "UNIT"
       ],
@@ -743,7 +743,7 @@
         "GoldDropGoldFromInventory"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2InventoryStrc",
         "ROOM",
         "UNIT",
@@ -966,7 +966,7 @@
         "ROOM",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -1038,11 +1038,11 @@
         "ClearAnimTimerEvents"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "ROOM",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -1390,7 +1390,7 @@
       "usedTypes": [
         "UNIT",
         "SGAMEDATA",
-        "eD2BodyLoc",
+        "EINVBODYLOC",
         "eD2ItemTypes",
         "int32_t",
         "uint32_t"
@@ -1840,7 +1840,7 @@
         "DispatchUnchangedStatToCallback"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "SGAMEDATA",
         "uint32_t",
@@ -1948,7 +1948,7 @@
         "D2SkillStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "8ad357e4",
@@ -2103,7 +2103,7 @@
         "UNIT",
         "SGAMEDATA",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint8_t"
       ],
@@ -2161,7 +2161,7 @@
         "EndInteraction"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "SGAMEDATA",
         "int32_t"

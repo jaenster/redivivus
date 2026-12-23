@@ -95,7 +95,7 @@ static bool __stdcall SpawnNihlathakPortal(D2QuestDataStrc * pQuestData, ::UNIT 
       return false;
     }
 
-    eD2UnitType eUnitType = UnitGetType(pUnit);
+    UNIT_TYPE eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nPosY = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -766,7 +766,7 @@ void __fastcall NpcSpawnPortalInAct5(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       return;
     }
 
-    eD2UnitType eUnitType = UnitGetType(pUnit);
+    UNIT_TYPE eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nUnitPosY = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {

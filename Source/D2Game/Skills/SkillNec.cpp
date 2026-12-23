@@ -1213,7 +1213,7 @@ uint32_t __fastcall ApplyCorpseExplosionToUnit(D2SkillCallbackContextStrc * pCon
       return 0;
     }
 
-    eD2UnitType eUnitType = UnitGetType(pUnit);
+    UNIT_TYPE eUnitType = UnitGetType(pUnit);
     uint32_t* pDmgDataSrc = (uint32_t*)pExplosionArgs->pDamage;
     uint32_t* pDmgDataDst = (uint32_t*)&sDamage;
     memcpy(pDmgDataDst, pDmgDataSrc, sizeof(D2DamageStrc));
@@ -1362,7 +1362,7 @@ BOOL __fastcall SrvDoFuncSummonGolem(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Ski
     sSummonArgs.nSkillCalc = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->petmax, eSkill, nSkillLvl);
     ::UNIT* pSummon = SkillsServer::CreateSummon(pGame, (D2MonsterCastPetStrc*)&sSummonArgs);
     if (pSummon) {
-      D2ClientStrc* pClient;
+      SCLIENT* pClient;
       InitSummon(pGame, pUnit, pSummon, eSkill, nSkillLvl);
       pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\SKILLS\\SkillNec.cpp", 0x6fb);
       GAME::SCmd::SendAllyPartyInfo0x90PartyAutoMapInfo(pClient, pSummon);
@@ -1424,8 +1424,8 @@ BOOL __fastcall SrvDoFuncIronGolem(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skill
       D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UnitGetRoom(pTargetItem), !pTargetItem ? NUM_UNITTYPE : UnitGetType(pTargetItem), !pTargetItem ? -1 : UnitGetId(pTargetItem));
       D2Common::Units::RemoveCollisionVector(pTargetItem);
       D2Common::Unit::RemoveUnitFromRoom(pTargetItem);
-      eD2BodyLoc nBodyLoc1;
-      eD2BodyLoc nBodyLoc2;
+      EINVBODYLOC nBodyLoc1;
+      EINVBODYLOC nBodyLoc2;
       D2Common::ITEMS::Items::GetTxtItemTypesBodyLoc1andBodyLoc2(pTargetItem, &nBodyLoc1, &nBodyLoc2);
       D2Common::Units::ChangeAnimMode(pTargetItem, 4);
       ITEMS::ItemMode::EquipItemToBodyLoc(pGame, pGolem, !pTargetItem ? -1 : UnitGetId(pTargetItem), nBodyLoc1, 1, nullptr);
@@ -2055,7 +2055,7 @@ BOOL __fastcall ItemEventBloodGolemLifeSteal(::SGAMEDATA * pGame, uint32_t nUnit
       return 0;
     }
 
-    eD2UnitType eTargetType = UnitGetType(pTarget);
+    UNIT_TYPE eTargetType = UnitGetType(pTarget);
     if (eTargetType != UNIT_PLAYER && eTargetType != UNIT_MONSTER) {
       return 0;
     }

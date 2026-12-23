@@ -222,7 +222,7 @@
         "D2UnknownCreateMonsterStrc",
         "SGAMEDATA",
         "eD2MonsterAnimMode",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int16_t",
         "int32_t"
       ],
@@ -389,7 +389,7 @@
         "D2UnknownCreateMonsterStrc",
         "SGAMEDATA",
         "eD2MonsterAnimMode",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int16_t",
         "int32_t"
       ],
@@ -495,7 +495,7 @@
         "UNIT",
         "D2UnknownCreateMonsterStrc",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint16_t"
       ],
@@ -647,7 +647,7 @@
         "D2UnknownCreateMonsterStrc",
         "SGAMEDATA",
         "eD2MonsterAnimMode",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int16_t",
         "int32_t"
       ],
@@ -1022,7 +1022,7 @@
         "D2UnknownCreateMonsterStrc",
         "SGAMEDATA",
         "eD2MonsterAnimMode",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint16_t",
         "uint32_t"
@@ -1087,7 +1087,7 @@
         "ROOM",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint16_t"
       ],

@@ -11,7 +11,7 @@
 #include "Source/D2Common/DataTbls/AnimTbls.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.h"
 #include "Source/D2Common/DataTbls/TokTbls.h"
-#include "Source/D2Common/Drlg/D2DrlgActStrc.h"
+#include "Source/D2Common/Drlg/ACT.h"
 #include "Source/D2Common/Drlg/Preset.h"
 #include "Source/D2Common/Inventory/Inventory.h"
 #include "Source/D2Common/Items/Items.h"
@@ -308,7 +308,7 @@ uint32_t __stdcall GetWeaponClassWithTransform(UNIT * pUnit, D2InventoryStrc * p
       return 0x20687468;
     }
 
-    eD2UnitType eUnitType = UnitGetType(pUnit);
+    UNIT_TYPE eUnitType = UnitGetType(pUnit);
     int32_t nUnit = UnitGetClass(pUnit);
     if (nMode == -1) {
       nMode = Units::GetAnimOrSeqMode(pOrigUnit);
@@ -340,7 +340,7 @@ BOOL __stdcall HasWeaponDrawn(UNIT * pUnit) {
     UNIT* pOrigUnit = pUnit;
     int32_t nWeaponClassIndex = 0;
     int32_t nAnimMode = -1;
-    eD2UnitType eUnitType = UnitGetType(pUnit);
+    UNIT_TYPE eUnitType = UnitGetType(pUnit);
     D2InventoryStrc* pInventory = pUnit->pInventory;
     int32_t nUnit = UnitGetClass(pUnit);
     nAnimMode = Units::GetAnimOrSeqMode(pOrigUnit);
@@ -520,7 +520,7 @@ void __stdcall GetCofPathWithTransform(UNIT * pUnit, LPSTR szText, int * pnWeapo
       exit(-1);
     }
 
-    eD2UnitType eUnitType = UnitGetType(pUnit);
+    UNIT_TYPE eUnitType = UnitGetType(pUnit);
     uint32_t nClassId = UnitGetClass(pUnit);
     uint32_t nUnit = (uint32_t)Units::GetAnimOrSeqMode(pUnit);
     Skills::GetStateTransformGfx(pOrigUnit, &eUnitType, (int*)&nClassId, (int*)&nUnit, ".\\COMPOSIT\\Composit.cpp", 0x10c);

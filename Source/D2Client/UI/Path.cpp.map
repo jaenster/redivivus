@@ -273,7 +273,7 @@
         "ROOM",
         "UNIT",
         "RECT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "7dc3b827",
@@ -429,7 +429,7 @@
       ],
       "usedTypes": [
         "eD2RendererMode",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "15fea86f"

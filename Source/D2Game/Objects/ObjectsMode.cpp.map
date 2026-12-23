@@ -419,7 +419,7 @@
         "SendSkillXY"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2ObjectsTxt",
         "D2ShrinesTxt",
         "UNIT",
@@ -457,7 +457,7 @@
         "UnitQueuePacketSend"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "SGAMEDATA"
       ],
@@ -500,7 +500,7 @@
         "RoomLinkUnitToUpdateList"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2DrlgRoomCoordsStrc",
         "ROOM",
         "UNIT",
@@ -1220,7 +1220,7 @@
         "ClearInteractInfo"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x",
         "D2ObjectOperateFnArg",
         "UNIT",
@@ -1630,7 +1630,7 @@
         "__security_check_cookie"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2ItemGenContextStrc",
         "ROOM",
         "UNIT",
@@ -1736,7 +1736,7 @@
         "UNIT",
         "Shrines_StormShrineFunction_Slotm",
         "Shrines_StormShrineFunction_Slotmc",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -1773,7 +1773,7 @@
         "D2ObjectOperateFnArg",
         "D2ShrinesTxt",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "9ad29ee1",
@@ -1826,7 +1826,7 @@
         "D2ShrinesTxt",
         "UNIT",
         "POINT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "int64_t",
         "uint32_t",
@@ -1882,7 +1882,7 @@
         "D2ShrinesTxt",
         "UNIT",
         "POINT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "int64_t",
         "uint32_t",
@@ -2506,7 +2506,7 @@
         "ROOM",
         "UNIT",
         "POINT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "5eda1513",
@@ -2629,7 +2629,7 @@
         "D2UnitDataPlayerStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -2915,7 +2915,7 @@
       ],
       "usedTypes": [
         "D2BitBufferStrc",
-        "D2ClientStrc",
+        "SCLIENT",
         "D2LevelDefsTxt",
         "D2ObjectOperateFnArg",
         "D2ObjectsTxt",
@@ -2930,7 +2930,7 @@
         "eCollisionFlags",
         "eD2LevelId",
         "eD2Quests",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int16_t",
         "int32_t",
         "uint16_t",
@@ -3016,7 +3016,7 @@
         "__security_check_cookie"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x",
         "D2ObjectOperateFnArg",
         "D2ObjectsTxt",
@@ -3068,7 +3068,7 @@
         "AllocObjectControlSub0x1110"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2ObjectsTxt",
         "ROOM",
         "UNIT",
@@ -3421,7 +3421,7 @@
         "RemoveItemIfOnCursor"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x",
         "D2ItemsTxt",
         "D2ObjectsTxt",
@@ -3556,7 +3556,7 @@
         "UNIT",
         "SGAMEDATA",
         "eD2LevelId",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint8_t"
       ],
       "dh": "5d871f8a",
@@ -3709,7 +3709,7 @@
       "usedTypes": [
         "D2ObjectOperateFnArg",
         "D2ObjectsTxt",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint8_t"
       ],
@@ -3986,7 +3986,7 @@
         "sObjmodeDispatchOperateCallback"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2ObjectOperateFnArg",
         "D2ObjectsTxt",
         "ROOM",
@@ -4265,7 +4265,7 @@
         "D2SkillStrc",
         "UNIT",
         "eD2UnitFlags",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "740aa028",

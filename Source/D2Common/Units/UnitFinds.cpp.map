@@ -59,7 +59,7 @@
         "ROOM",
         "ROOM *",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "bcd67080",
@@ -403,7 +403,7 @@
         "UNIT",
         "eCollisionFlags",
         "eD2PlayerAnimMode",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],

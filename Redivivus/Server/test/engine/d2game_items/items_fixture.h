@@ -18,7 +18,7 @@
 #include "Source/D2Common/Items/Items.h"
 #include "Source/D2Common/Stats/StatsEx.h"
 #include "Source/D2Common/Units/Units.h"
-#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/SCLIENT.h"
 #include "Source/D2Game/Game/Clients.h"
 #include "Source/D2Game/Game/Level.h"
 #include "Source/D2Game/Items/ItemMode.h"
@@ -111,7 +111,7 @@ inline void FreePlayer(UNIT * pPlayer) {
 // trade packets, which queue on the client (no game tick runs while the cases do). The destructor
 // hands the queued lists back and removes client and player through CleanUpClient.
 struct Hero {
-    D2ClientStrc * pClient = nullptr;
+    SCLIENT * pClient = nullptr;
     UNIT * pPlayer = nullptr;
     uint32_t nClientId = 0;
 
@@ -244,7 +244,7 @@ inline UNIT * GiveItem(UNIT * pPlayer, const char * szCode, int nX, int nY, bool
 
 // A new item of the class worn at the body location (picked up, then equipped without the
 // requirement check); null when the slot refused it.
-inline UNIT * WearItem(UNIT * pPlayer, const char * szCode, eD2BodyLoc eLoc,
+inline UNIT * WearItem(UNIT * pPlayer, const char * szCode, EINVBODYLOC eLoc,
                              eD2ItemQuality eQuality = QUALITY_NORMAL) {
     UNIT * pItem = GroundItem(szCode, eQuality);
     if (!pItem) {

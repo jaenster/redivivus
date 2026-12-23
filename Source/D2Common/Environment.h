@@ -15,7 +15,7 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2DrlgActStrc;
+struct ACT;
 struct D2DrlgEnvironmentStrc;
 struct D2PoolManagerStrc;
 struct ROOM;
@@ -25,27 +25,27 @@ namespace D2Common::Environment {
 
 // Function declarations
 // Advances the day/night environment cycle for an act's DRLG environment by one tick and updates lighting. Increments nTicks (with act-specific bias for acts 2/3 and eclipse handling), wraps at nTimeRate*360, and when the tick threshold for the next time-index entry (from aENVIRONMENTDATA1/2/3 tables, chosen by eclipse flag and act) is passed, advances nTimeIndex and stores the new nEnvironmentData. Then recomputes global light intensity and color; forces a fixed sky-blue tint for level 0x78. Returns nonzero (TRUE) if the environment-data value changed this tick, signaling callers to refresh.
-BOOL __stdcall DrlgEnvUpdatePeriodOfDay(struct D2DrlgActStrc * pDrlgAct, struct ROOM * pRoom);
+BOOL __stdcall DrlgEnvUpdatePeriodOfDay(struct ACT * pDrlgAct, struct ROOM * pRoom);
 // Advances the day/night environment cycle for a DRLG act and reports whether the lighting/sky state changed. Fetches the act's environment struct; increments its tick counter, with act-specific adjustments (act 3 adds 0xF; act 2 adds extra ticks when the current ENVIRONMENTDATA1 phase flag==2) unless an eclipse is active. Wraps ticks at nTimeRate*0x168. Selects the next cycle index (0..5 wrap) from the appropriate ENVIRONMENTDATA table (1=normal, 2=eclipse/act!=3, 3=eclipse act 3); when ticks exceed that phase's duration*rate it advances nTimeIndex and updates nEnvironmentData/nTicks. Returns TRUE if the derived base-time bucket moved more than 0x10, or if env-data or time-index changed; FALSE otherwise. Drives sky color/light cycling in outdoor acts.
-BOOL __stdcall DrlgEnvUpdateCycleIndex(struct D2DrlgActStrc * pDrlgAct, int32_t nActNo);
-void __stdcall DrlgEnvGetLightColorFromAct(struct D2DrlgActStrc * pDrlgAct, uint8_t * nRed, uint8_t * nGreen, uint8_t * nBlue);
-int32_t __stdcall DrlgEnvGetIntensityFromAct(struct D2DrlgActStrc * pDrlgAct);
-int32_t __stdcall DrlgEnvGetPeriodOfDayFromAct(struct D2DrlgActStrc * pDrlgAct, int32_t * pBaseTime);
-int32_t __stdcall DrlgEnvGetCycleIndexFromAct(struct D2DrlgActStrc * pDrlgAct);
+BOOL __stdcall DrlgEnvUpdateCycleIndex(struct ACT * pDrlgAct, int32_t nActNo);
+void __stdcall DrlgEnvGetLightColorFromAct(struct ACT * pDrlgAct, uint8_t * nRed, uint8_t * nGreen, uint8_t * nBlue);
+int32_t __stdcall DrlgEnvGetIntensityFromAct(struct ACT * pDrlgAct);
+int32_t __stdcall DrlgEnvGetPeriodOfDayFromAct(struct ACT * pDrlgAct, int32_t * pBaseTime);
+int32_t __stdcall DrlgEnvGetCycleIndexFromAct(struct ACT * pDrlgAct);
 // Sets the time-of-day state (nIndex 0–5, nAngle ticks) and eclipse flag in the act's D2DrlgEnvironmentStrc, then updates ambient light intensity and color. Selects ENVIRONMENTDATA1 or ENVIRONMENTDATA2 based on bEclipse. Applies Act 4-specific global light color override. Halts with an internal error if nIndex or nAngle are out of range.
-void __stdcall DrlgEnvInitEnvironment(struct D2DrlgActStrc * pDrlgAct, struct ROOM * pRoom, int32_t nIndex, int32_t nAngle, BOOL bEclipse);
-void __stdcall DrlgEnvGetCycleIndexTicksEclipseFromAct(struct D2DrlgActStrc * pDrlgAct, int * pTimeIndex, int * pTicks, BOOL * pEclipse);
-void __stdcall DrlgEnvTaintedSunBegin(struct D2DrlgActStrc * pDrlgAct);
-void __stdcall DrlgEnvTaintedSunEnd(struct D2DrlgActStrc * pDrlgAct);
+void __stdcall DrlgEnvInitEnvironment(struct ACT * pDrlgAct, struct ROOM * pRoom, int32_t nIndex, int32_t nAngle, BOOL bEclipse);
+void __stdcall DrlgEnvGetCycleIndexTicksEclipseFromAct(struct ACT * pDrlgAct, int * pTimeIndex, int * pTicks, BOOL * pEclipse);
+void __stdcall DrlgEnvTaintedSunBegin(struct ACT * pDrlgAct);
+void __stdcall DrlgEnvTaintedSunEnd(struct ACT * pDrlgAct);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
 struct D2DrlgEnvironmentStrc * __fastcall DrlgEnvAllocEnvironment(struct D2PoolManagerStrc * pMemory);
 void __fastcall DrlgEnvFreeEnvironment(struct D2PoolManagerStrc * pMemory, struct D2DrlgEnvironmentStrc * pDrlgEnvironment);
-int32_t __stdcall DrlgEnvGetUnusedMember(struct D2DrlgActStrc * pDrlgAct);
-void __stdcall DrlgEnvNextEnvCycle(struct D2DrlgActStrc * pDrlgAct, struct ROOM * pRoom);
-void __stdcall DrlgEnvGetStatistics(struct D2DrlgActStrc * pDrlgAct, float * pCos, float * pLast, float * pSin, int * pnZeroedOut);
-int32_t __stdcall DrlgEnvGetTimeRateFromAct(struct D2DrlgActStrc * pDrlgAct);
-void __stdcall DrlgEnvSetNextTimeRate(struct D2DrlgActStrc * pDrlgAct, struct ROOM * pRoom);
+int32_t __stdcall DrlgEnvGetUnusedMember(struct ACT * pDrlgAct);
+void __stdcall DrlgEnvNextEnvCycle(struct ACT * pDrlgAct, struct ROOM * pRoom);
+void __stdcall DrlgEnvGetStatistics(struct ACT * pDrlgAct, float * pCos, float * pLast, float * pSin, int * pnZeroedOut);
+int32_t __stdcall DrlgEnvGetTimeRateFromAct(struct ACT * pDrlgAct);
+void __stdcall DrlgEnvSetNextTimeRate(struct ACT * pDrlgAct, struct ROOM * pRoom);
 #endif // D2_MODULE_D2Common
 // 4 internal functions (defined in .cpp)
 

@@ -132,7 +132,7 @@
         "D2StatListExStrc",
         "UNIT",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -180,7 +180,7 @@
         "D2SeedStrc",
         "D2StatListExStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint16_t",
         "uint32_t"

@@ -18,7 +18,7 @@
 
 // Forward declarations
 struct D2BattleNetEventCallbackTable;
-struct D2ClientStrc;
+struct SCLIENT;
 struct D2GSMsg67GameLogonSPStrc;
 struct D2GSMsg6CUploadSaveStrc;
 struct D2PoolManagerStrc;
@@ -27,11 +27,11 @@ struct UNIT;
 struct SGAMEDATA;
 typedef uint32_t eD2ArenaFlags;
 typedef uint32_t eD2UnitStat;
-typedef uint32_t eD2UnitType;
-typedef uint8_t eD2PlayerClassID;
+typedef uint32_t UNIT_TYPE;
+typedef uint8_t PLAYER_CLASS;
 #ifndef RECON_FPTD_fpForEachClientFn
 #define RECON_FPTD_fpForEachClientFn
-typedef void (__fastcall *fpForEachClientFn)(struct D2ClientStrc * pClient, void * pContext);
+typedef void (__fastcall *fpForEachClientFn)(struct SCLIENT * pClient, void * pContext);
 #endif
 
 // Data types
@@ -194,13 +194,13 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2QServerGameStatsStrc {
 
 #endif // D2_MODULE_D2Game
 D2_PACKED_BEGIN struct __attribute__((packed)) D2QServerUnitRecordStrc {
-    /* 0x00 */ eD2UnitType eUnitType; // unit type
+    /* 0x00 */ UNIT_TYPE eUnitType; // unit type
     /* 0x04 */ int32_t nClassId;
     /* 0x08 */ uint32_t nUnitGUID;
     /* 0x0C */ uD2UnitMode eAnimMode;
     /* 0x10 */ int32_t nPosX; // static path X, or DynamicPath::GetXPos
     /* 0x14 */ int32_t nPosY;
-    /* 0x18 */ eD2UnitType eOwnerType;
+    /* 0x18 */ UNIT_TYPE eOwnerType;
     /* 0x1C */ uint32_t nOwnerGUID;
     /* 0x20 */ uint32_t field_0x20; // never written
     /* 0x24 */ char szCharName[16]; // player units only; zeroed at [0] otherwise
@@ -307,7 +307,7 @@ extern ServerChatHook gpfnServerChatHook;
 // A character from the realm loaded (LoadPlayerFromNetworkSave), before anyone in the game is told
 // of the player: the host may set the client's guild tag and flags. The save sets them only in the
 // format older than 1.10's (OldSaveGameLoadingPart); a 1.10+ save leaves them empty. Null: as 1.14d.
-typedef void (__fastcall * ServerGuildHook)(D2ClientStrc * pClient);
+typedef void (__fastcall * ServerGuildHook)(SCLIENT * pClient);
 extern ServerGuildHook gpfnServerGuildHook;
 // Milliseconds until SrvProcessAllGames runs its next frame (0: due now), -1 before its first
 // call: the dedicated server's loop sleeps that long instead of a fixed time.
@@ -395,13 +395,13 @@ void __stdcall QServerPutNewGameOnTokenList(uint32_t dwGameToken, uint16_t nToke
 // Allocates a 16-bit server token from the global 1024-slot token array. Locks csTokenHash critical section, increments QServerNextToken_Maybe (wraps at 0x400), scans for first unused slot (value == 0), marks it as allocated (0xffffffff), and returns the token. If all slots occupied, returns without allocating (upper 16 bits zero).
 uint16_t __stdcall QServerGenerateToken();
 // Loads DRLG act and transitions client to state 2 (LoadingAct). Ensures act's dungeon generation is initialized, tells client to load act graphics/data, then advances connection state. Called after character validation during join flow.
-void __fastcall LoadActAndSetState2(::SGAMEDATA * pGame, struct D2ClientStrc * pClient);
+void __fastcall LoadActAndSetState2(::SGAMEDATA * pGame, struct SCLIENT * pClient);
 BOOL __fastcall InitGameChecks(int32_t nClientID2, struct D2GSMsg67GameLogonSPStrc * pMsg);
 void __stdcall QServerInitMemoryCounters(uint32_t nInitialValue);
 void __fastcall SendPong(uint32_t nClientID, int32_t nPingTime, int32_t nSeqNum, uint32_t dwPingData);
 // Broadcasts a player join event to all clients in the game. For each existing client pair, sends mutual 0x5B player-join packets. Also sends 0x8E corpse-assign packets for any corpses in each existing player's inventory. Finally sends the joining player's own 0x5B self-entry and triggers BroadcastScoreOnJoin.
-void __fastcall BroadcastPlayerJoin(::SGAMEDATA * pGame, struct D2ClientStrc * pClient);
-void __fastcall BroadcastPlayerLeave(::SGAMEDATA * pGame, struct D2ClientStrc * pClient);
+void __fastcall BroadcastPlayerJoin(::SGAMEDATA * pGame, struct SCLIENT * pClient);
+void __fastcall BroadcastPlayerLeave(::SGAMEDATA * pGame, struct SCLIENT * pClient);
 uint32_t __fastcall IsClientAllowedToJoin(uint32_t nClientID);
 void __fastcall LeaveHackPlayer(::SGAMEDATA * pGame, uint32_t nClientID, char * szPlayerName, int32_t nHackType);
 // Validates an incoming client join request before admitting them to a game. Checks: player name length ≤16 and language < 14, existing client name matches pPlayerName, token is valid, char class < 7, name contains no forbidden chars, then calls BattleNetServerService->fpFindPlayerToken to verify the BNet token. Calls GuardStack(1) on success, GuardStack(0) on any failure — callers treat the stack-cookie result as the admit/reject signal.
@@ -411,11 +411,11 @@ BOOL __fastcall IsValidChecks(int32_t nClientID, uint16_t nGameToken, uint8_t ch
 void __fastcall DestroyGame(uint32_t nGameToken, ::SGAMEDATA * pGame);
 uint32_t __fastcall IsClientAllowedToLeave(uint32_t nClientId);
 // Game-cleanup save: force-saves the disconnecting client's character (SaveGameAllGameTypes with bForceFullSave=1), then iterates all remaining clients in the game and soft-saves each (bForceFullSave=0). For non-singleplayer games, also invokes BattleNetServerService->fpUpdateCharacterLadder with the player's level, experience, char status, guild info, and file-time pointer so the ladder record stays current. No-ops if pClient or its player unit is null.
-void __fastcall SavePlayerOnCleanUp(struct D2ClientStrc * pClient, ::SGAMEDATA * pGame);
+void __fastcall SavePlayerOnCleanUp(struct SCLIENT * pClient, ::SGAMEDATA * pGame);
 // Saves all connected players to persistent storage. Iterates client list, gets player unit for each, calls SaveGameAllGameTypes to write character data (inventory/stats/quests/waypoints). For BNet non-singleplayer games, also updates ladder ranking via fpUpdateCharacterLadder callback with level, experience, character status, guild info (rank/emblem), and file timestamp. Called every 8192 frames (5.5 minutes) or on disconnects/timeouts. Critical for preventing rollback on crashes.
 void __fastcall SaveAllPlayers(::SGAMEDATA * pGame);
 // Gracefully disconnects a single client from a game. Broadcasts a 0x5A leave-game event message with char name and account name, calls CleanUpClient to remove the client from game state, sends 0xB0 ConnectionTerminated packet, then calls QServerKillConnection to close the network connection. nDisconnectReason byte is embedded in the event packet.
-void __fastcall DisconnectClient(::SGAMEDATA * pGame, struct D2ClientStrc * pClient, uint8_t nDisconnectReason);
+void __fastcall DisconnectClient(::SGAMEDATA * pGame, struct SCLIENT * pClient, uint8_t nDisconnectReason);
 BOOL __fastcall FindMe6EHandler(int32_t nClientId);
 void __fastcall KillConnection(int32_t nClientId);
 // SYSTEM PACKET HANDLER - Server (Mode 2)
@@ -455,7 +455,7 @@ void __fastcall MissileIdToname(char * szText, int32_t nId);
 void __fastcall ForEachClient(::SGAMEDATA * pGame, fpForEachClientFn fpFunction, void * pUnit);
 void __stdcall LeaveCriticalSectionLastGameServer();
 void __stdcall SetFrameRate(int32_t nFrameRate);
-void __fastcall RemoveObject(struct D2ClientStrc * pClient, struct UNIT * pUnit);
+void __fastcall RemoveObject(struct SCLIENT * pClient, struct UNIT * pUnit);
 void __fastcall RemoveObjects(struct UNIT * pUnit, ::SGAMEDATA * pGame);
 uint32_t __stdcall Unknown16();
 uint32_t __stdcall Unknown17();
@@ -519,16 +519,16 @@ void __stdcall QServerDisconnectClientFromGame(uint32_t nClientId);
 // Graceful player disconnect: saves all players (unless BNet with incomplete save), sends state 5 (leaving), sends pending save data (0xB3 for LAN/Open), sends state 6 (terminated), sends 0xB0 ConnectionTerminated, broadcasts 0x5A PlayerLeave event. If all clients gone, loops until empty. Sleeps 100ms for LAN/Open before closing socket.
 void __fastcall LeaveServer2(uint32_t nClientId, int32_t bBroadcastLeave);
 // Removes a client from the server by token, cleaning up their connection state.
-void __fastcall LeaveServer(::SGAMEDATA * pQServer, struct D2ClientStrc * nClientToken);
+void __fastcall LeaveServer(::SGAMEDATA * pQServer, struct SCLIENT * nClientToken);
 // Callback invoked when the character-server (CS) delivers save data for a joining client (JOIN step 3). Accumulates chunked save data; on completion with nCsResult==0 stores file-time fields into pClient and sends state-command 2 to advance the join sequence. On CS error or stale dwPlayerData, triggers disconnect.
 // @sourcefile .\GAME\Game.cpp
 uint32_t __stdcall OnDatabaseCharacterReceived(uint32_t nClientId, void * pSaveData, uint16_t nChunkSize, uint16_t nTotalSize, int32_t nCsResult, uint32_t dwCharFlags, int * pFileTimeData, uint32_t dwPlayerData);
 // CreateBattleNetGame - Creates BNet multiplayer game. Same subsystem init as SP but with 0x8000 pool size. Registers token on QSERVER, sets game metadata (name/pass/desc/difficulty/expansion/itemformat/seed).
 // @sourcefile .\GAME\Game.cpp
 uint32_t __stdcall CreateBattleNetGame(char * szGameName, char * szGamePassword, char * szGameDescription, eD2ArenaFlags flags, uint8_t bTemplate, uint8_t bReserved, uint8_t bLadder, uint16_t * pServerTokenOut);
-// Already-documented — existing description accurately covers SP/LAN game creation: allocates SGAMEDATA in hash map with generated token, initializes critical section and five unit-type lists, rolls seed, allocates Event/Arena/Party/MonsterRegion/ObjectControl/NpcControl/QuestControl subsystems, creates local D2ClientStrc, sends 0x01 GameFlags and state packets, and enqueues the game-loop task.
+// Already-documented — existing description accurately covers SP/LAN game creation: allocates SGAMEDATA in hash map with generated token, initializes critical section and five unit-type lists, rolls seed, allocates Event/Arena/Party/MonsterRegion/ObjectControl/NpcControl/QuestControl subsystems, creates local SCLIENT, sends 0x01 GameFlags and state packets, and enqueues the game-loop task.
 // @sourcefile .\GAME\Game.cpp
-void __fastcall CreateSingleplayerGame(int32_t nClientId, char * szGameName, eD2HostGameType neD2HostGameType, eD2PlayerClassID ePlayerClass, char * szCharName, int32_t nArena, eD2ArenaFlags eArenaFlags, uint8_t nTemplate, uint8_t nArenaReserved1, uint8_t nArenaReserved2, uint8_t nDifficulty, uint8_t nLanguageCode, uint32_t dwUnused, uint32_t dwUnused2);
+void __fastcall CreateSingleplayerGame(int32_t nClientId, char * szGameName, eD2HostGameType neD2HostGameType, PLAYER_CLASS ePlayerClass, char * szCharName, int32_t nArena, eD2ArenaFlags eArenaFlags, uint8_t nTemplate, uint8_t nArenaReserved1, uint8_t nArenaReserved2, uint8_t nDifficulty, uint8_t nLanguageCode, uint32_t dwUnused, uint32_t dwUnused2);
 void __fastcall SetStat(struct UNIT * pUnit, eD2UnitStat eUnitStat, int32_t nValue);
 void __stdcall Unknown18();
 void __stdcall Unknown19();

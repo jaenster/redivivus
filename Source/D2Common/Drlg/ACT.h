@@ -16,7 +16,7 @@
 #include "Source/D2Common/Drlg/D2DrlgTileDataStrc.h"
 
 // Forward declarations
-struct D2DrlgStrc;
+struct DRLG;
 struct D2PoolManagerStrc;
 struct ROOM;
 typedef uint32_t eD2LevelId;
@@ -28,9 +28,9 @@ typedef void (__fastcall *ACTCALLBACKFN)(struct ROOM * pRoom);
 struct D2DrlgEnvironmentStrc;
 
 // Data types
-#ifndef D2_DEFINED_D2DrlgActStrc
-#define D2_DEFINED_D2DrlgActStrc
-D2_PACKED_BEGIN struct __attribute__((packed)) D2DrlgActStrc {
+#ifndef D2_DEFINED_ACT
+#define D2_DEFINED_ACT
+D2_PACKED_BEGIN struct __attribute__((packed)) ACT {
     /* 0x00 */ eD2LevelId eLevelIdFirst; // First level in the act (used by client)
     /* 0x04 */ struct D2DrlgEnvironmentStrc * pEnvironment; // Day/night environment cycle
     /* 0x08 */ eD2LevelId nLevelId; // Server-side initial level ID
@@ -39,7 +39,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DrlgActStrc {
     /* 0x14 */ uint8_t nActNo; // Act number (0-4)
     /* 0x15 */ uint8_t pad15[3]; // Padding/alignment
     /* 0x18 */ D2DrlgTileDataStrc sTileCache; // Cached tile data, initialized via InitCache
-    /* 0x48 */ struct D2DrlgStrc * pDrlg; // DRLG act misc controller
+    /* 0x48 */ struct DRLG * pDrlg; // DRLG act misc controller
     /* 0x4C */ void (__fastcall *pCallback)(struct ROOM *); // Room allocation callback function
     /* 0x50 */ int fClient; // BOOL - TRUE if client-side act
     /* 0x54 */ int bRoomDirty; // BOOL - Set to 1 when a room is allocated (AllocRoom)
@@ -47,7 +47,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DrlgActStrc {
     /* 0x5C */ struct D2PoolManagerStrc * pMemory; // Server memory pool manager
 }; D2_PACKED_END
 
-#endif // D2_DEFINED_D2DrlgActStrc
+#endif // D2_DEFINED_ACT
 #ifndef D2_DEFINED_D2DrlgEnvironmentStrc
 #define D2_DEFINED_D2DrlgEnvironmentStrc
 struct D2DrlgEnvironmentStrc {

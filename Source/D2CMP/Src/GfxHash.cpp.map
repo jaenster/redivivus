@@ -147,7 +147,7 @@
       "usedTypes": [
         "D2CelFileCacheEntryStrc",
         "D2GfxDataStrc",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint32_t"
       ],
       "dh": "14338fb0",
@@ -187,7 +187,7 @@
       "usedTypes": [
         "D2CelFileCacheEntryStrc",
         "D2GfxDataStrc",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -229,7 +229,7 @@
         "D2CelFileCacheEntryStrc",
         "D2GfxDataStrc",
         "D2GfxHashEntryStrc",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint32_t",
         "uint8_t"
       ],
@@ -278,7 +278,7 @@
         "D2GfxDataStrc",
         "D2GfxHashEntryStrc",
         "D2PoolManagerStrc",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint32_t"
       ],
       "dh": "64b33965",

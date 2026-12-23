@@ -19,7 +19,7 @@ extern int gnSelectExclusionRectRight;
 
 namespace D2Client::_Selection {
 extern int nSelectedUnitGUID;
-extern eD2UnitType eSelectedUnitType;
+extern UNIT_TYPE eSelectedUnitType;
 extern BOOL bHasSelectedUnit;
 extern BOOL bCanSelectUnit;
 } // namespace D2Client::_Selection

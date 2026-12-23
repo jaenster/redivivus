@@ -56,7 +56,7 @@ struct D2DynamicPathStrc {
     /* 0x054 */ short eCollisionFlag; // Result collision flags from movement
     /* 0x056 */ short _pad56; // Alignment padding
     /* 0x058 */ struct UNIT * pTargetUnit; // Unit being targeted
-    /* 0x05C */ int eTargetType; // eD2UnitType of target
+    /* 0x05C */ int eTargetType; // UNIT_TYPE of target
     /* 0x060 */ int nTargetGUID; // GUID of target unit
     /* 0x064 */ uint8_t nDirection; // Current facing direction 0-63
     /* 0x065 */ uint8_t nNewDirection; // New direction being turned toward

@@ -24,7 +24,7 @@
       "usedTypes": [
         "UNIT",
         "eD2PlayerAnimMode",
-        "eD2UnitType"
+        "UNIT_TYPE"
       ],
       "dh": "409ac26c",
       "paramStorage": [
@@ -223,7 +223,7 @@
       "usedTypes": [
         "ROOM",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -301,7 +301,7 @@
         "POINT",
         "eCollisionFlags",
         "eD2PlayerAnimMode",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "496bdbb8",
@@ -703,7 +703,7 @@
         "D2UnderMouseStrc",
         "UNIT",
         "eD2States",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int16_t",
         "int32_t"
       ],
@@ -848,7 +848,7 @@
       ],
       "usedTypes": [
         "D2UnderMouseStrc",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -896,7 +896,7 @@
         "D2SkillsTxt",
         "D2UnderMouseStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -985,7 +985,7 @@
         "D2UnderMouseStrc",
         "UNIT",
         "eD2States",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -1034,7 +1034,7 @@
         "D2SkillsTxt",
         "D2UnderMouseStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -1095,7 +1095,7 @@
         "D2UnderMouseStrc",
         "UNIT",
         "eD2PlayerAnimMode",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -1180,7 +1180,7 @@
         "D2UnderMouseStrc",
         "UNIT",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint32_t"
       ],
       "dh": "2c239c66",
@@ -1222,7 +1222,7 @@
       "usedTypes": [
         "D2UnderMouseStrc",
         "eD2PlayerAnimMode",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint32_t"
       ],
       "dh": "9c5d9fbe",
@@ -1509,7 +1509,7 @@
       "usedTypes": [
         "D2InventoryStrc",
         "UNIT",
-        "eD2BodyLoc",
+        "EINVBODYLOC",
         "uint8_t"
       ],
       "dh": "9c19144c",
@@ -1571,8 +1571,8 @@
         "D2InventoryStrc",
         "ROOM",
         "UNIT",
-        "eD2BodyLoc",
-        "eD2UnitType",
+        "EINVBODYLOC",
+        "UNIT_TYPE",
         "int16_t",
         "int32_t",
         "uint32_t",
@@ -1795,7 +1795,7 @@
         "D2SkillStrc",
         "D2UnitDataPlayerStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"

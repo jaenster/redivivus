@@ -762,7 +762,7 @@
         "D2StatListExStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "766ae0ad",
@@ -1528,7 +1528,7 @@
         "SGAMEDATA",
         "eD2MonsterAnimMode",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint64_t"
@@ -1620,7 +1620,7 @@
         "UNIT",
         "SGAMEDATA",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "8c0759b3",
@@ -1671,7 +1671,7 @@
         "D2UnitFindDataStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "f3c0accf",

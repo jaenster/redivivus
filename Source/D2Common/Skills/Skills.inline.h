@@ -39,7 +39,7 @@ static inline D2SkillsTxt * TXT_Skills_GetLineInline(eD2Skills eSkill) {
     return nullptr;
 }
 
-__attribute__((noinline)) inline void __fastcall StoreLastSkillHit(eSkillEType pSkill, UNIT * pUnit, eD2UnitType nUnitType, uint32_t nUid) {
+__attribute__((noinline)) inline void __fastcall StoreLastSkillHit(eSkillEType pSkill, UNIT * pUnit, UNIT_TYPE nUnitType, uint32_t nUid) {
     if (!(pUnit && pUnit->eType == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer)) {
       return;
     }

@@ -95,7 +95,7 @@ void __fastcall MercItemFoundCallback(::UNIT * pUnit) {
 
 void __fastcall HandleMercListPacket(D2SCmdNpcHailStartStrc * pPacket) {
     ::UNIT* pInteractedNpc;
-    ::UNIT* pUnit = UNIT::CUnit::UnitGetFromId(pPacket->nUnitGUID, (eD2UnitType)pPacket->nUnitType);
+    ::UNIT* pUnit = UNIT::CUnit::UnitGetFromId(pPacket->nUnitGUID, (UNIT_TYPE)pPacket->nUnitType);
     if (!pUnit) {
       return;
     }

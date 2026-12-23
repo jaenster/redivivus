@@ -2,7 +2,7 @@
 
 #include "Source/D2Client/Source/ClientEngine.h"
 #include "Source/D2Client/D2ClientRoot.h"
-#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/SCLIENT.h"
 #include "Source/D2Client/Engine/Gfx.h"
 #include "Source/D2Client/Engine/Particle.h"
 #include "Source/D2Client/Game/SCmd.h"
@@ -22,7 +22,7 @@
 #include "Source/D2Common/D2InventoryStrc.h"
 #include "Source/D2Common/D2MissilesTxt.h"
 #include "Source/D2Common/D2MonStatsTxt.h"
-#include "Source/D2Common/D2RoomExStrc.h"
+#include "Source/D2Common/DRLG_ROOM.h"
 #include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2SeedStrc.h"
 #include "Source/D2Common/D2SkillArgStrc.h"
@@ -33,7 +33,7 @@
 #include "Source/D2Common/DataTbls/LvlTbls.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.h"
 #include "Source/D2Common/Dungeon/Dungeon.h"
-#include "Source/D2Common/Drlg/D2DrlgActStrc.h"
+#include "Source/D2Common/Drlg/ACT.h"
 #include "Source/D2Common/Drlg/D2DrlgDeleteStrc.h"
 #include "Source/D2Common/Drlg/D2DrlgRoomCoordsStrc.h"
 #include "Source/D2Common/Drlg/D2DrlgStrc.h"
@@ -338,7 +338,7 @@ void __stdcall QuestEventRestoreTaintedSun() {
       return;
     }
 
-    eD2UnitType eUnitType = UnitGetType(pObject);
+    UNIT_TYPE eUnitType = UnitGetType(pObject);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nY = pObject->pPath.pStaticPath->nPosY;
     } else if (pObject->pPath.pDynamicPath) {
@@ -433,7 +433,7 @@ void __fastcall SpawnOverseerControlMissile(::UNIT * pUnit) {
       return;
     }
 
-    eD2UnitType eUnitType = UnitGetType(pUnit);
+    UNIT_TYPE eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nY = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -546,7 +546,7 @@ void __fastcall SpawnAncientDeathMissile(::UNIT * pUnit) {
         }
     }
 
-    eD2UnitType eFindType = UNIT_OBJECT;
+    UNIT_TYPE eFindType = UNIT_OBJECT;
     ::UNIT* pTarget = D2Common::Units::UnitFinds::FindUnitInNeighboredRooms(D2Common::Units::UnitGetRoom(pUnit), eFindType, nTargetClassId);
     if (!pTarget) {
       return;
@@ -756,7 +756,7 @@ void __fastcall BossDeathRadament(::UNIT * pBossUnit) {
     int nY;
     int32_t nX;
     ::UNIT* pPlayerUnit_lcl = UNIT::Player::UnitGetControlUnit();
-    eD2UnitType eUnitType = UnitGetType(pBossUnit);
+    UNIT_TYPE eUnitType = UnitGetType(pBossUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nY = pBossUnit->pPath.pStaticPath->nPosY;
     } else if (pBossUnit->pPath.pDynamicPath) {
@@ -781,7 +781,7 @@ void __fastcall BossDeathSandMaggotQueen(::UNIT * pBossUnit) {
     int nY;
     int32_t nX;
     ::UNIT* pPlayerUnit_lcl = UNIT::Player::UnitGetControlUnit();
-    eD2UnitType eUnitType = UnitGetType(pBossUnit);
+    UNIT_TYPE eUnitType = UnitGetType(pBossUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nY = pBossUnit->pPath.pStaticPath->nPosY;
     } else if (pBossUnit->pPath.pDynamicPath) {
@@ -806,7 +806,7 @@ void __fastcall BossDeathDuriel(::UNIT * pBossUnit) {
     int nY;
     int32_t nX;
     ::UNIT* pPlayerUnit_lcl = UNIT::Player::UnitGetControlUnit();
-    eD2UnitType eUnitType = UnitGetType(pBossUnit);
+    UNIT_TYPE eUnitType = UnitGetType(pBossUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nY = pBossUnit->pPath.pStaticPath->nPosY;
     } else if (pBossUnit->pPath.pDynamicPath) {
@@ -850,7 +850,7 @@ void __stdcall BossDeathBaal() {
     int nX;
     ::UNIT* pPlayerUnit_lcl = UNIT::Player::UnitGetControlUnit();
     int32_t nSearchRange = 0x220;
-    eD2UnitType eSearchType = UNIT_MONSTER;
+    UNIT_TYPE eSearchType = UNIT_MONSTER;
     ::UNIT* pBaalUnit = D2Common::Units::UnitFinds::FindUnitInNeighboredRooms(D2Common::Units::UnitGetRoom(pPlayerUnit_lcl), eSearchType, nSearchRange);
     if (!pBaalUnit) {
       return;
@@ -1023,7 +1023,7 @@ void __fastcall SetQuestGameEndTimer(int32_t nSeconds) {
 // 1.14d mac: 0007fa06
 void __fastcall SpawnWorldstoneShakeParticle(::UNIT * pUnit) {
     int32_t nClassId = 0x271;
-    eD2UnitType eUnitType = UNIT_MISSILE;
+    UNIT_TYPE eUnitType = UNIT_MISSILE;
     ::UNIT* pMissileUnit = D2Common::Units::UnitFinds::FindUnitInNeighboredRooms(D2Common::Units::UnitGetRoom(pUnit), eUnitType, nClassId);
     if (!pMissileUnit) {
       return;
@@ -1236,14 +1236,14 @@ int __fastcall FindClosestDeadUnitCallback(::UNIT * pSourceUnit, ::UNIT * pCandi
 }
 
 // 1.14d mac: 00117c8d
-eD2UnitType __fastcall FindNearbyCorpseCallback(::UNIT * pSourceUnit, ::UNIT * pCandidate, ::UNIT * * ppBestUnit, int * pnBestDistance) {
+UNIT_TYPE __fastcall FindNearbyCorpseCallback(::UNIT * pSourceUnit, ::UNIT * pCandidate, ::UNIT * * ppBestUnit, int * pnBestDistance) {
     int32_t nPlayerDistance;
     uint32_t nRandPick;
     if (!pCandidate) {
       return UNIT_PLAYER;
     }
 
-    eD2UnitType eCandidateType = UnitGetType(pCandidate);
+    UNIT_TYPE eCandidateType = UnitGetType(pCandidate);
     if (!(eCandidateType == UNIT_PLAYER || eCandidateType == UNIT_MONSTER)) {
       return UNIT_PLAYER;
     }
@@ -1331,7 +1331,7 @@ static ::UNIT * __stdcall sFindClosestTrackedUnit(::UNIT * pUnit, int * pnCloses
 static void __stdcall sSendMonsterMoveToUnitMessage(int32_t nSenderId, int32_t nSkillLvl, ::UNIT * pUnit, ::UNIT * pTarget) {
     D2ServerMessageHandleStrc sMsgTargetPos;
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
-    eD2UnitType eTargetType = NUM_UNITTYPE;
+    UNIT_TYPE eTargetType = NUM_UNITTYPE;
     if (pTarget) {
       eTargetType = UnitGetType(pTarget);
     }
@@ -1360,7 +1360,7 @@ static uint32_t __stdcall sMonsterTryMoveTowardTarget(::UNIT * pUnit, uint8_t bM
     D2ServerMessageHandleStrc sMsg;
     uint32_t nUnitY;
     uint32_t nMonsterY;
-    eD2UnitType eUnitType = UnitGetType(pUnit);
+    UNIT_TYPE eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nMonsterY = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -1435,7 +1435,7 @@ static void __stdcall sSendMonsterMoveToRandomNearbyPosMessage(uint32_t nOffsetR
     D2ServerMessageHandleStrc sMsg;
     int nMonsterY;
     int32_t nMonsterX;
-    eD2UnitType eUnitType = UnitGetType(pUnit);
+    UNIT_TYPE eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nMonsterX = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -1497,7 +1497,7 @@ static void __stdcall sSendMonsterMoveToTargetMessage(int32_t nSenderId, ::UNIT 
 static void sSendMonsterAttackMessage(::UNIT * pUnit) {
     D2ServerMessageHandleStrc sMsg;
     memset(&sMsg, 0, sizeof(sMsg));
-    eD2UnitType eUnitType = UnitGetType(pUnit);
+    UNIT_TYPE eUnitType = UnitGetType(pUnit);
     uint32_t nSkillIdValue;
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nSkillIdValue = pUnit->pPath.pStaticPath->nPosX;
@@ -1526,7 +1526,7 @@ static void sSendMonsterAttackMessage(::UNIT * pUnit) {
 static void sSendMonsterWanderMessage(::UNIT * pUnit) {
     D2ServerMessageHandleStrc sMsg;
     memset(&sMsg, 0, sizeof(sMsg));
-    eD2UnitType eUnitType = UnitGetType(pUnit);
+    UNIT_TYPE eUnitType = UnitGetType(pUnit);
     uint32_t nSkillIdValue;
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nSkillIdValue = pUnit->pPath.pStaticPath->nPosX;
@@ -1573,7 +1573,7 @@ static uint32_t sCheckIfUnitPositionsMatch(::UNIT * pnUnit1, ::UNIT * pnUnit2) {
     int nUnit2X;
     int nUnit2Y;
     int nUnit1X;
-    eD2UnitType eUnitType = UnitGetType(pnUnit1);
+    UNIT_TYPE eUnitType = UnitGetType(pnUnit1);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nUnit1X = pnUnit1->pPath.pStaticPath->nPosX;
     } else if (pnUnit1->pPath.pDynamicPath) {
@@ -1907,7 +1907,7 @@ static void sMonsterSeekCorpse(::UNIT * pUnit) {
       return;
     }
 
-    eD2UnitType eUnitType = UnitGetType(pUnit);
+    UNIT_TYPE eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nY = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -2181,7 +2181,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_3(::UNIT * p) {
     return p->eUnitFlagsEx >> 3 & 1;
 }
 
-eD2UnitType __fastcall GetEffectiveUnitType(::UNIT * pUnit) {
+UNIT_TYPE __fastcall GetEffectiveUnitType(::UNIT * pUnit) {
     if (pUnit && !FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit)) {
       return UnitGetType(pUnit);
     }
@@ -2190,7 +2190,7 @@ eD2UnitType __fastcall GetEffectiveUnitType(::UNIT * pUnit) {
       return NUM_UNITTYPE;
     }
 
-    eD2UnitType eEffectiveType = UnitGetType(pUnit);
+    UNIT_TYPE eEffectiveType = UnitGetType(pUnit);
     int nClassId = UnitGetClass(pUnit);
     int32_t nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     D2Common::Skills::GetStateTransformGfx(pUnit, &eEffectiveType, &nClassId, &nAnimMode, "d:\\diablo2\\Diablo2\\Source\\D2Client/Engine.h", 0xf2);
@@ -2204,7 +2204,7 @@ int __fastcall GetEffectiveAnimMode(::UNIT * pUnit) {
       return D2Common::Units::GetAnimOrSeqMode(pUnit);
     }
 
-    eD2UnitType eUnitType;
+    UNIT_TYPE eUnitType;
     eUnitType = UnitGetType(pUnit);
     nClassId = UnitGetClass(pUnit);
     pnEffectiveAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
@@ -2221,7 +2221,7 @@ DWORD __fastcall GetEffectiveClassId(::UNIT * pUnit) {
       return -1;
     }
 
-    eD2UnitType eUnitType = UnitGetType(pUnit);
+    UNIT_TYPE eUnitType = UnitGetType(pUnit);
     DWORD nEffectiveClassId = UnitGetClass(pUnit);
     int32_t nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, (int*)&nEffectiveClassId, &nAnimMode, "d:\\diablo2\\Diablo2\\Source\\D2Client/Engine.h", 0x116);

@@ -142,7 +142,7 @@
         "D2ObjectsTxt",
         "UNIT",
         "DRAWMODE",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -332,7 +332,7 @@
         "AllocClientMemory"
       ],
       "usedTypes": [
-        "D2GameViewStrc",
+        "TVIEWDATA",
         "D2Wall2CellStrc"
       ],
       "dh": "81a63806",
@@ -357,7 +357,7 @@
         "ResetWall2Data"
       ],
       "usedTypes": [
-        "D2GameViewStrc"
+        "TVIEWDATA"
       ],
       "dh": "b3e7ee71",
       "paramStorage": [
@@ -382,7 +382,7 @@
         "FreeClientMemory"
       ],
       "usedTypes": [
-        "D2GameViewStrc"
+        "TVIEWDATA"
       ],
       "dh": "c0f73bb8",
       "paramStorage": [
@@ -444,7 +444,7 @@
         "D2Wall2CellStrc",
         "D2Wall2DrawEntryStrc",
         "D2Wall2DrawListStrc",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint32_t"
       ],
       "dh": "496b7a59",
@@ -689,7 +689,7 @@
         "D2Wall2CellStrc",
         "D2Wall2DrawEntryStrc",
         "D2Wall2DrawListStrc",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint32_t"
       ],
       "dh": "ac34eec1",
@@ -728,7 +728,7 @@
         "D2Wall2CellStrc",
         "D2Wall2DrawEntryStrc",
         "D2Wall2DrawListStrc",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint32_t"
       ],
       "dh": "beae5355",
@@ -782,7 +782,7 @@
       ],
       "usedTypes": [
         "D2DrlgTileDataStrc",
-        "D2GameViewStrc",
+        "TVIEWDATA",
         "ROOM",
         "D2TileLibraryEntryStrc",
         "UNIT",
@@ -833,12 +833,12 @@
         "exit"
       ],
       "usedTypes": [
-        "D2GameViewStrc",
+        "TVIEWDATA",
         "ROOM",
         "UNIT",
         "D2Wall2CellStrc",
         "D2Wall2DrawContextStrc",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],

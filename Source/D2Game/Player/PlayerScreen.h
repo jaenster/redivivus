@@ -15,7 +15,7 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2ClientStrc;
+struct SCLIENT;
 struct UNIT;
 struct SGAMEDATA;
 typedef uint32_t eD2ServerIncomingStatus;
@@ -37,7 +37,7 @@ namespace D2Game::PLAYER::PlayerScreen {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 // Builds and sends a 0x5A event-message packet to a client. Zeroes a D2SCmdSystemMsgStrc, fills packet ID 0x5A, message type 0x07, the target unit GID, and maps nPartyEventCode (event subtype 1-11) to a color code. Dispatches via NET_D2GS_SERVER_Send_0x5A_EventMessages. Used for party/relationship notifications.
-void __thiscall SendPlayerEvent(struct D2ClientStrc * pThis, uint32_t pUnitGid, uint8_t nPartyEventCode);
+void __thiscall SendPlayerEvent(struct SCLIENT * pThis, uint32_t pUnitGid, uint8_t nPartyEventCode);
 // @sourcefile .\PLAYER\PartyScreen.cpp
 void __fastcall PartyScreenSetCorpseLootPermission(::SGAMEDATA * pGame, struct UNIT * pUnit, struct UNIT * pTarget, uint32_t bNewState, int * pnError);
 void __fastcall PartyScreenUpdateMuteRelation(::SGAMEDATA * pGame, struct UNIT * pUnit, struct UNIT * pTarget, uint32_t bNewState, int * pnError);

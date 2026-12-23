@@ -22,7 +22,7 @@
       "usedTypes": [
         "D2DrlgGridStrc",
         "D2DrlgTileGridStrc",
-        "D2RoomExStrc",
+        "DRLG_ROOM",
         "D2TileLibraryEntryStrc",
         "int32_t",
         "uint32_t",
@@ -71,7 +71,7 @@
       ],
       "usedTypes": [
         "D2DrlgAnimTileGridStrc",
-        "D2RoomExStrc"
+        "DRLG_ROOM"
       ],
       "dh": "09e5d9ba",
       "paramStorage": [
@@ -96,7 +96,7 @@
         "sAnimateTile"
       ],
       "usedTypes": [
-        "D2RoomExStrc"
+        "DRLG_ROOM"
       ],
       "dh": "31670146",
       "paramStorage": [
@@ -138,7 +138,7 @@
         "D2DrlgTileDataStrc",
         "D2DrlgTileDataStrc *",
         "D2PoolManagerStrc",
-        "D2RoomExStrc",
+        "DRLG_ROOM",
         "D2TileLibraryEntryStrc",
         "D2TileLibraryEntryStrc *",
         "int32_t",
@@ -186,7 +186,7 @@
       "usedTypes": [
         "D2DrlgGridStrc",
         "D2DrlgTileGridStrc",
-        "D2RoomExStrc"
+        "DRLG_ROOM"
       ],
       "dh": "d3dd9abc",
       "paramStorage": [

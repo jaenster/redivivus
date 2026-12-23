@@ -9,7 +9,7 @@
 #include "Redivivus/Server/test/engine/engine_world.h"
 
 #include "Source/D2Common/D2MissilesTxt.h"
-#include "Source/D2Common/D2RoomExStrc.h"
+#include "Source/D2Common/DRLG_ROOM.h"
 #include "Source/D2Common/Units/Missile.h"
 #include "Source/D2Game/Missiles/MissilesMode.h"
 #include "Source/D2Game/Quests/QUESTS.h"
@@ -42,7 +42,7 @@ int CountNew(const UnitSet & tBefore, int nType, int nClass) {
         if (tBefore.count(k) || k.first != nType) {
             continue;
         }
-        UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(Game(), (eD2UnitType)k.first, k.second);
+        UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(Game(), (UNIT_TYPE)k.first, k.second);
         n += p && (nClass < 0 || (int)p->nClassId == nClass) ? 1 : 0;
     }
     return n;

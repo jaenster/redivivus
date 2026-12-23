@@ -950,7 +950,7 @@ void __fastcall SpawnExplodingArrowDeath(::UNIT * pUnit, int32_t nUMod, uint32_t
       return;
     }
 
-    eD2UnitType eUnitType = UnitGetType(pUnit);
+    UNIT_TYPE eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nPosY = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -981,7 +981,7 @@ void __fastcall SpawnSuicideExplosion(::UNIT * pUnit, int32_t nUMod, uint32_t nU
     int nTotalFrames;
     int nCurrentFrame;
     eD2Skills eSkill;
-    eD2UnitType eUnitType;
+    UNIT_TYPE eUnitType;
     if (!pUnit || (nClassId = UnitGetClass(pUnit) , nClassId < 0) || nClassId >= D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
       pMonStatsTxt = 0;
     } else {
@@ -1039,7 +1039,7 @@ void __fastcall SpawnSuicideExplosion(::UNIT * pUnit, int32_t nUMod, uint32_t nU
 void __fastcall PregnantCorpseBurst(::UNIT * pUnit) {
     int nPosX;
     int nPosY;
-    eD2UnitType eUnitType = UnitGetType(pUnit);
+    UNIT_TYPE eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nPosX = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {

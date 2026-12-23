@@ -7,7 +7,7 @@
 #include "Source/D2CMP/Src/SpriteCache.h"
 #include "Source/D2Client/Engine/Cursor.h"
 #include "Source/D2Client/D2ClientRoot.h"
-#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/SCLIENT.h"
 #include "Source/D2Client/D2GfxDataStrc.h"
 #include "Source/D2Client/D2GfxInfoStrc.h"
 #include "Source/D2Client/D2LightMapStrc.h"
@@ -46,7 +46,7 @@
 #include "Source/D2Common/D2InventoryStrc.h"
 #include "Source/D2Common/D2MissilesTxt.h"
 #include "Source/D2Common/D2MonStatsTxt.h"
-#include "Source/D2Common/D2RoomExStrc.h"
+#include "Source/D2Common/DRLG_ROOM.h"
 #include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2SeedStrc.h"
 #include "Source/D2Common/D2SkillStrc.h"
@@ -60,7 +60,7 @@
 #include "Source/D2Common/DataTbls/MonsterTbls.h"
 #include "Source/D2Common/DataTbls/ObjectTbls.h"
 #include "Source/D2Common/Dungeon/Dungeon.h"
-#include "Source/D2Common/Drlg/D2DrlgActStrc.h"
+#include "Source/D2Common/Drlg/ACT.h"
 #include "Source/D2Common/Drlg/D2DrlgDeleteStrc.h"
 #include "Source/D2Common/Drlg/D2DrlgRoomCoordsStrc.h"
 #include "Source/D2Common/Drlg/D2DrlgStrc.h"
@@ -233,19 +233,19 @@ namespace D2Client::UNIT::CUnit {
 // The hash table of server-side units of one unit type.
 // 00463920 is the out-of-line copy, with no callers; UnitGetFromId and MissileGetOwnerUnit
 // expand it (the Mac too).
-static inline ::UNIT * * GetServerSideHashTable(eD2UnitType eUnitType) {
+static inline ::UNIT * * GetServerSideHashTable(UNIT_TYPE eUnitType) {
     return ServerSideUnitHashTables[eUnitType];
 }
 
 // The hash table of client-side units of one unit type.
 // 00463930 is the out-of-line copy, with no callers; FindServerSideUnit and MissileGetOwnerUnit
 // expand it (the Mac too).
-static inline ::UNIT * * GetClientSideHashTable(eD2UnitType eUnitType) {
+static inline ::UNIT * * GetClientSideHashTable(UNIT_TYPE eUnitType) {
     return ClientSideUnitHashTables[eUnitType];
 }
 
 // 1.14d mac: 000fc60e
-static ::UNIT * __stdcall UnitGetFromClientId(::UNIT * * ppUnitHashTable, int32_t nListIndex, eD2UnitType eUnitType, int32_t nUnitGUID) {
+static ::UNIT * __stdcall UnitGetFromClientId(::UNIT * * ppUnitHashTable, int32_t nListIndex, UNIT_TYPE eUnitType, int32_t nUnitGUID) {
     ::UNIT* pCurUnit = ppUnitHashTable[nListIndex];
     while (true) {
       if (!pCurUnit) {
@@ -267,13 +267,13 @@ static ::UNIT * __stdcall UnitGetFromClientId(::UNIT * * ppUnitHashTable, int32_
 }
 
 // 1.14d mac: 000fc5ec
-::UNIT * __fastcall UnitGetFromId(int32_t nUnitGUID, eD2UnitType eUnitType) {
+::UNIT * __fastcall UnitGetFromId(int32_t nUnitGUID, UNIT_TYPE eUnitType) {
     ::UNIT* pUnit = UnitGetFromClientId(GetServerSideHashTable(eUnitType), nUnitGUID & 0x7f, eUnitType, nUnitGUID);
     return pUnit;
 }
 
 // 1.14d mac: 000fc668
-::UNIT * __fastcall FindServerSideUnit(int32_t nUnitGUID, eD2UnitType eUnitType) {
+::UNIT * __fastcall FindServerSideUnit(int32_t nUnitGUID, UNIT_TYPE eUnitType) {
     ::UNIT* pUnit = UnitGetFromClientId(GetClientSideHashTable(eUnitType), nUnitGUID & 0x7f, eUnitType, nUnitGUID);
     return pUnit;
 }
@@ -290,13 +290,13 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_10(::UNIT * p) {
 ::UNIT * __fastcall MissileGetOwnerUnit(::UNIT * pUnit) {
     uint32_t nUnitGUID;
     ::UNIT* pOwnerUnit;
-    eD2UnitType eOwnerType;
+    UNIT_TYPE eOwnerType;
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x83);
       exit(-1);
     }
     if (FlagBit_D2UnitStrc_eUnitFlagsEx_10(pUnit)) {
-      eD2UnitType eUnitType;
+      UNIT_TYPE eUnitType;
       eUnitType = pUnit->eOwnerType;
       nUnitGUID = pUnit->nOwnerGUID;
       if (eUnitType == UNIT_MISSILE) {
@@ -343,7 +343,7 @@ static uint32_t sInsertIntoHashTable(::UNIT * pUnit) {
 
     UnitSnd::MuteOrUnmuteUnitSounds(pUnit, 1);
     uint32_t nUnitGUID = UnitGetId(pUnit);
-    eD2UnitType eUnitType = UnitGetType(pUnit);
+    UNIT_TYPE eUnitType = UnitGetType(pUnit);
     ::UNIT** ppHashTable;
     uint32_t nHashBucket;
     if (FlagBit_D2UnitStrc_eUnitFlags_21(pUnit)) {
@@ -557,8 +557,8 @@ static uint32_t __stdcall sCalcSpriteBounds(::UNIT * pUnit, uint32_t nAnimMode, 
     return 0;
 }
 
-static void * keep_00463920 = (0 ? (GetServerSideHashTable(*(eD2UnitType *)0), (void *)0) : (void *)0);
-static void * keep_00463930 = (0 ? (GetClientSideHashTable(*(eD2UnitType *)0), (void *)0) : (void *)0);
+static void * keep_00463920 = (0 ? (GetServerSideHashTable(*(UNIT_TYPE *)0), (void *)0) : (void *)0);
+static void * keep_00463930 = (0 ? (GetClientSideHashTable(*(UNIT_TYPE *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::UNIT::CUnit
 
@@ -678,7 +678,7 @@ BOOL __fastcall IsPlayerOrMonster(::UNIT * pUnit) {
 }
 
 // 1.14d mac: 000ff7e0
-void __fastcall SetTargetByTypeAndGUID(::UNIT * pUnit, eD2UnitType eUnitType, int32_t nTargetGUID) {
+void __fastcall SetTargetByTypeAndGUID(::UNIT * pUnit, UNIT_TYPE eUnitType, int32_t nTargetGUID) {
     ::UNIT* pTargetUnit = UnitGetFromClientId(ServerSideUnitHashTables[eUnitType], nTargetGUID & 0x7f, eUnitType, nTargetGUID);
     D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, pTargetUnit);
 }
@@ -694,7 +694,7 @@ void __fastcall FacePlayer(::UNIT * pUnit) {
     }
 
     D2Common::Units::ChangeAnimMode(pUnit, 1);
-    eD2UnitType eUnitType = UnitGetType(pPlayer);
+    UNIT_TYPE eUnitType = UnitGetType(pPlayer);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nTargetY = pPlayer->pPath.pStaticPath->nPosY;
     } else if (pPlayer->pPath.pDynamicPath) {
@@ -723,7 +723,7 @@ void __fastcall TurnPlayerToFaceUnit(::UNIT * pUnit) {
       exit(-1);
     }
 
-    eD2UnitType eUnitType = UnitGetType(pUnit);
+    UNIT_TYPE eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nTargetY = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -1353,7 +1353,7 @@ void __fastcall SyncPathFromServer(::UNIT * pUnit) {
       exit(-1);
     }
 
-    eD2UnitType eUnitType = !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit);
+    UNIT_TYPE eUnitType = !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit);
     DWORD nUnitGUID = !pUnit ? -1 : UnitGetId(pUnit);
     ::UNIT* pServerUnit = D2Game::QServerFindUnitInFirstActiveGame(eUnitType, nUnitGUID);
     if (!pServerUnit) {
@@ -1827,13 +1827,13 @@ static void sFreeAny(::UNIT * pUnit) {
 // 1.14d mac: 000fdc2f
 void __stdcall FreeAllUnits() {
     // Static local variables (originally global data)
-    static eD2UnitType gFreeUnitsOrder[6] = { UNIT_MONSTER, UNIT_PLAYER, UNIT_OBJECT, UNIT_MISSILE, UNIT_ITEM, UNIT_ROOMTILE }; D2_STATIC_GUARD(gFreeUnitsOrder, "D2Client::UNIT::CUnit::FreeAllUnits::gFreeUnitsOrder");
+    static UNIT_TYPE gFreeUnitsOrder[6] = { UNIT_MONSTER, UNIT_PLAYER, UNIT_OBJECT, UNIT_MISSILE, UNIT_ITEM, UNIT_ROOMTILE }; D2_STATIC_GUARD(gFreeUnitsOrder, "D2Client::UNIT::CUnit::FreeAllUnits::gFreeUnitsOrder");
 
     int nTableOffset;
     int nBucket;
     ::UNIT* pNextUnit;
     ::UNIT* pUnit;
-    eD2UnitType* pFreeOrder = gFreeUnitsOrder;
+    UNIT_TYPE* pFreeOrder = gFreeUnitsOrder;
     do {
       nBucket = 0;
       nTableOffset = *pFreeOrder << 7;
@@ -1973,7 +1973,7 @@ static D2_FORCEINLINE int CUNIT_IsActiveInline(::UNIT * pUnit) {
 }
 
 uint32_t __fastcall CanInteractWith(::UNIT * pUnit, ::UNIT * pUnit2) {
-    eD2UnitType eUnitType1;
+    UNIT_TYPE eUnitType1;
     DWORD nUnitGUID1;
     if (!pUnit) {
       eUnitType1 = NUM_UNITTYPE;
@@ -1983,7 +1983,7 @@ uint32_t __fastcall CanInteractWith(::UNIT * pUnit, ::UNIT * pUnit2) {
       nUnitGUID1 = UnitGetId(pUnit);
     }
 
-    eD2UnitType eUnitType2 = !pUnit2 ? NUM_UNITTYPE : UnitGetType(pUnit2);
+    UNIT_TYPE eUnitType2 = !pUnit2 ? NUM_UNITTYPE : UnitGetType(pUnit2);
     DWORD nUnitGUID2 = !pUnit2 ? -1 : UnitGetId(pUnit2);
     if (D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Units::UnitGetRoom(pUnit))) {
       // codegen-chosen: the dead test is IsActive's body expanded in place, as the original does here
@@ -2064,7 +2064,7 @@ uint32_t __fastcall CanInteractWith(::UNIT * pUnit, ::UNIT * pUnit2) {
     return !D2Common::PATH::Path::IsAllyOf(pUnit, pUnit2);
 }
 
-static void RemoveObject(int32_t nUnitGUID, eD2UnitType eUnitType, ::UNIT * * ppUnitTable, int32_t nIndex) {
+static void RemoveObject(int32_t nUnitGUID, UNIT_TYPE eUnitType, ::UNIT * * ppUnitTable, int32_t nIndex) {
     ::UNIT** ppNextSlot;
     ::UNIT* pUnit = ppUnitTable[nIndex];
     ::UNIT* pPrevUnit = 0;
@@ -2095,7 +2095,7 @@ static void RemoveObject(int32_t nUnitGUID, eD2UnitType eUnitType, ::UNIT * * pp
 }
 
 // 1.14d mac: 000fc70f
-void __fastcall RemoveObjectFromServerObjectTable(uint32_t nUnitGUID, eD2UnitType eUnitType) {
+void __fastcall RemoveObjectFromServerObjectTable(uint32_t nUnitGUID, UNIT_TYPE eUnitType) {
     CUnit::RemoveObject(nUnitGUID, eUnitType, ServerSideUnitHashTables[eUnitType], nUnitGUID & 0x7f);
 }
 
@@ -2134,7 +2134,7 @@ static ::UNIT * sFinalizeCreation(::UNIT * pUnit) {
 
 // Client-side unit initialisation, counterpart to the server's CreateUnit. Populates a pre-allocated UNIT with GUID, class, type, expansion flag, seeds, and act/room from map coordinates. Dispatches to type-specific init routines (JoinRoomSetup for players, AllocObjectData for objects, InitMissileUnit for missiles, SetAnimModeAndPlace for items, static-path + collision for warps). Monsters are not supported client-side and halt with an error. Finalises via FinalizeCreation and adds visual overlays for objects.
 // @sourcefile .\UNIT\CUnit.cpp
-static ::UNIT * __stdcall sInitCommonData(::UNIT * pUnit, int32_t nUnitGUID, int32_t nClassId, int32_t nX, int32_t nY, eD2UnitType eUnitType, int32_t nItemAnimMode, uint32_t nObjectAnimMode) {
+static ::UNIT * __stdcall sInitCommonData(::UNIT * pUnit, int32_t nUnitGUID, int32_t nClassId, int32_t nX, int32_t nY, UNIT_TYPE eUnitType, int32_t nItemAnimMode, uint32_t nObjectAnimMode) {
     BOOL bIsExpansion = GAME::Game::CheckExpansion();
     ROOM* pRoom = nullptr;
     if (pUnit) {
@@ -2211,7 +2211,7 @@ static ::UNIT * __stdcall sInitCommonData(::UNIT * pUnit, int32_t nUnitGUID, int
 }
 
 // 1.14d mac: 000fcd18
-::UNIT * __fastcall CreateWarp(int32_t nUnitGUID, int32_t nClassId, int32_t nX, int32_t nY, eD2UnitType eUnitType, int32_t nItemAnimMode) {
+::UNIT * __fastcall CreateWarp(int32_t nUnitGUID, int32_t nClassId, int32_t nX, int32_t nY, UNIT_TYPE eUnitType, int32_t nItemAnimMode) {
     ::UNIT* pUnit = D2Common::Units::AllocUnit(nullptr, eUnitType);
     if (!pUnit) {
       return nullptr;
@@ -2276,7 +2276,7 @@ static ::UNIT * __stdcall sInitCommonData(::UNIT * pUnit, int32_t nUnitGUID, int
 }
 
 // 1.14d mac: 000fd07e
-::UNIT * __fastcall CreateObject(int32_t nUnitGUID, int32_t nClassId, int32_t nX, int32_t nY, eD2UnitType eUnitType, int32_t nUnused, int32_t nState, uint8_t nInteraction) {
+::UNIT * __fastcall CreateObject(int32_t nUnitGUID, int32_t nClassId, int32_t nX, int32_t nY, UNIT_TYPE eUnitType, int32_t nUnused, int32_t nState, uint8_t nInteraction) {
     ::UNIT* pUnit = D2Common::Units::AllocUnit(nullptr, eUnitType);
     if (!pUnit) {
       return nullptr;
@@ -2428,7 +2428,7 @@ static ::UNIT * __stdcall sInitCommonData(::UNIT * pUnit, int32_t nUnitGUID, int
 }
 
 // 1.14d mac: 000fda3d
-::UNIT * __fastcall CreateMissileOrMonster(int32_t nMonstatId, int32_t nX, int32_t nY, eD2UnitType eUnitType, int32_t nItemAnimMode) {
+::UNIT * __fastcall CreateMissileOrMonster(int32_t nMonstatId, int32_t nX, int32_t nY, UNIT_TYPE eUnitType, int32_t nItemAnimMode) {
     // Static local variables (originally global data)
     static uint32_t nNextGUID = 0x1; D2_STATIC_GUARD(nNextGUID, "D2Client::UNIT::CUnit::CreateMissileOrMonster::nNextGUID");
 
@@ -2548,7 +2548,7 @@ uint32_t __fastcall HitTestScreen(::UNIT * pUnit, int32_t nClickX, int32_t nClic
 
     int32_t nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     int nClassId = UnitGetClass(pUnit);
-    eD2UnitType eUnitType = UnitGetType(pUnit);
+    UNIT_TYPE eUnitType = UnitGetType(pUnit);
     D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\UNIT\\CUnit.cpp", 0x6ed);
     D2ObjectsTxt* pObjectTxt = nullptr;
     int32_t nScreenX = D2Common::Units::GetScreenX(pUnit);
@@ -2652,7 +2652,7 @@ uint32_t __fastcall HitTestScreen(::UNIT * pUnit, int32_t nClickX, int32_t nClic
 }
 
 // codegen-chosen: a forced-inline twin of UnitGetFromId, which CleanupInventory expands
-static D2_FORCEINLINE ::UNIT * UNITS_FindClientSideUnitInline(int32_t nUnitGUID, eD2UnitType eUnitType) {
+static D2_FORCEINLINE ::UNIT * UNITS_FindClientSideUnitInline(int32_t nUnitGUID, UNIT_TYPE eUnitType) {
     ::UNIT* pCurUnit = GetServerSideHashTable(eUnitType)[nUnitGUID & 0x7f];
     while (true) {
       if (!pCurUnit) {
@@ -2798,7 +2798,7 @@ void __stdcall CUnitUpdateClientFramesAndAI(::UNIT * * pUnitHashTable) {
       while (pCurUnit) {
         ::UNIT* pNextUnit = pCurUnit->pListNext; // steer-ok: next link saved before the frame update and AI dispatch can touch the node
         uint32_t nUnitGUID = UnitGetId(pCurUnit);
-        eD2UnitType eCurUnitType = UnitGetType(pCurUnit);
+        UNIT_TYPE eCurUnitType = UnitGetType(pCurUnit);
         Path::UpdateUnitFrame(pCurUnit);
         ::UNIT* pUnit = CUnit::UnitGetFromClientId(CUnit::ClientSideUnitHashTables[eCurUnitType], nUnitGUID & 0x7f, eCurUnitType, nUnitGUID);
         if (pUnit) {
@@ -2820,7 +2820,7 @@ void __fastcall HandshakeSetClientPlayerUnit(::UNIT * pUnit) {
     }
     if (pUnit) {
       D2Common::PATH::DynamicPath::SetDirectionAndNewDirection(pUnit->pPath.pDynamicPath, 0);
-      nD2PlayerClassID = (eD2PlayerClassID)CUnit::GetClassIdInline(pUnit);
+      nD2PlayerClassID = (PLAYER_CLASS)CUnit::GetClassIdInline(pUnit);
       GAME::Game::SetClickModifier(0);
       UI::ui::LoadAllPanelAssets();
     }

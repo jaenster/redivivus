@@ -15,7 +15,7 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2ClientStrc;
+struct SCLIENT;
 struct D2SCmdSystemMsgStrc;
 struct D2SkillStrc;
 struct D2StatListExStrc;
@@ -26,7 +26,7 @@ typedef uint32_t eD2LevelId;
 typedef uint32_t eD2MonsterAnimMode;
 typedef uint32_t eD2Skills;
 typedef uint32_t eD2States;
-typedef uint32_t eD2UnitType;
+typedef uint32_t UNIT_TYPE;
 
 struct D2SCmdChatStartStrc;
 struct D2ChatMessage;
@@ -150,7 +150,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdRSkillXYStrc {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdRStartSkillIDStrc {
     /* 0x00 */ uint8_t nCmd; // 0x0D opcode
-    /* 0x01 */ uint32_t nUnitType; // eD2UnitType (<6)
+    /* 0x01 */ uint32_t nUnitType; // UNIT_TYPE (<6)
     /* 0x05 */ uint32_t nGUID; // target unit GUID
 }; D2_PACKED_END
 
@@ -158,7 +158,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdRStartSkillIDStrc {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdRStartSkillIDShiftStrc {
     /* 0x00 */ uint8_t nCmd; // 0x0E opcode
-    /* 0x01 */ uint32_t nUnitType; // eD2UnitType (<6)
+    /* 0x01 */ uint32_t nUnitType; // UNIT_TYPE (<6)
     /* 0x05 */ uint32_t nGUID; // target unit GUID
 }; D2_PACKED_END
 
@@ -174,7 +174,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdRPathSkillXYStrc {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdRPathSkillIDStrc {
     /* 0x00 */ uint8_t nCmd; // 0x10 opcode
-    /* 0x01 */ uint32_t nUnitType; // eD2UnitType (<6)
+    /* 0x01 */ uint32_t nUnitType; // UNIT_TYPE (<6)
     /* 0x05 */ uint32_t nGUID; // target unit GUID
 }; D2_PACKED_END
 
@@ -182,7 +182,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdRPathSkillIDStrc {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdRPathSkillIDShiftStrc {
     /* 0x00 */ uint8_t nCmd; // 0x11 opcode
-    /* 0x01 */ uint32_t nUnitType; // eD2UnitType (<6)
+    /* 0x01 */ uint32_t nUnitType; // UNIT_TYPE (<6)
     /* 0x05 */ uint32_t nGUID; // target unit GUID
 }; D2_PACKED_END
 
@@ -198,7 +198,7 @@ struct D2CCmdStopChannelSkillStrc {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdInteractStrc {
     /* 0x00 */ uint8_t nCmd; // 0x13 opcode
-    /* 0x01 */ uint32_t nUnitType; // eD2UnitType (<=UNIT_ROOMTILE)
+    /* 0x01 */ uint32_t nUnitType; // UNIT_TYPE (<=UNIT_ROOMTILE)
     /* 0x05 */ uint32_t nGUID; // target unit GUID
 }; D2_PACKED_END
 
@@ -225,7 +225,7 @@ struct D2CCmdChatMessageStrc {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdOperateItemStrc {
     /* 0x00 */ uint8_t nCmd; // 0x16
-    /* 0x01 */ eD2UnitType eUnitType;
+    /* 0x01 */ UNIT_TYPE eUnitType;
     /* 0x05 */ uint32_t dwTargetGUID;
     /* 0x09 */ int bSetting; // BOOL passed to InteractOrPick
 }; D2_PACKED_END
@@ -580,7 +580,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdHireableInteractStrc {
     /* 0x00 */ uint8_t nCmd;
     /* 0x01 */ uint32_t nNpcGUID;
     /* 0x05 */ uint32_t nMercGUID;
-    /* 0x09 */ eD2UnitType eUnitType;
+    /* 0x09 */ UNIT_TYPE eUnitType;
 }; D2_PACKED_END
 
 #endif // D2_MODULE_D2Game
@@ -784,27 +784,27 @@ namespace D2Game::PLAYER::PlayerMsg {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 struct D2WaypointStrc * __fastcall GetWaypointsForCurrentDifficulty(::SGAMEDATA * pGame, struct UNIT * pUnit);
-void __fastcall UpgradeLifeAndHitClass(struct UNIT * pUnit, struct D2ClientStrc * pClient);
-void __fastcall SendReassignPlayer(struct UNIT * pUnitStrc, struct D2ClientStrc * pClient, uint8_t bWarpFade);
+void __fastcall UpgradeLifeAndHitClass(struct UNIT * pUnit, struct SCLIENT * pClient);
+void __fastcall SendReassignPlayer(struct UNIT * pUnitStrc, struct SCLIENT * pClient, uint8_t bWarpFade);
 // Broadcasts the player's current skill cast to nearby clients. If the skill has a valid target unit visible to the client, sends packet 0x4C (target-entity cast). Otherwise sends packet 0x4D (XY cast) using the caster's SP1 path coordinates. Skips if the skill has flag bit 2 set and the caster is the client's own player unit.
 // @sourcefile .\PLAYER\PlrMsg.cpp
-void __fastcall SendUnitCast0x4d(::SGAMEDATA * pGame, struct UNIT * pUnit, struct D2ClientStrc * pClient, ::SGAMEDATA * pGameParam);
+void __fastcall SendUnitCast0x4d(::SGAMEDATA * pGame, struct UNIT * pUnit, struct SCLIENT * pClient, ::SGAMEDATA * pGameParam);
 // Sends the appropriate movement packet to pClient for pUnit's current move-mode (index nModeIndex into gaPlayerModeNetMsgTable). If pUnit has a target entity visible to the client, sends 0x10 (CharToObj); otherwise sends 0x0F (PlayerMove) with the unit's current tile position and path sub-step target coordinates. Skips self-movement (pUnit == client's own player).
-void __fastcall SendPlayerMoveOrObject(::SGAMEDATA * pGame, struct UNIT * pUnit, struct D2ClientStrc * pClient, int32_t nModeIndex);
-void __fastcall SendPlayerMove(::SGAMEDATA * pGame, struct UNIT * pUnitRaw, struct D2ClientStrc * pClient, int32_t nModeIndex);
-void __fastcall SendPlayerStop(::SGAMEDATA * pGame, struct UNIT * pUnit, struct D2ClientStrc * pClient, eD2MonsterAnimMode eAnimMode);
-void __fastcall PlrMsgSendPlayerStopToOtherClient(::SGAMEDATA * pGame, struct UNIT * pUnit, struct D2ClientStrc * pClient, int32_t nModeIndex);
+void __fastcall SendPlayerMoveOrObject(::SGAMEDATA * pGame, struct UNIT * pUnit, struct SCLIENT * pClient, int32_t nModeIndex);
+void __fastcall SendPlayerMove(::SGAMEDATA * pGame, struct UNIT * pUnitRaw, struct SCLIENT * pClient, int32_t nModeIndex);
+void __fastcall SendPlayerStop(::SGAMEDATA * pGame, struct UNIT * pUnit, struct SCLIENT * pClient, eD2MonsterAnimMode eAnimMode);
+void __fastcall PlrMsgSendPlayerStopToOtherClient(::SGAMEDATA * pGame, struct UNIT * pUnit, struct SCLIENT * pClient, int32_t nModeIndex);
 // Reads pUnit->eAnimMode.ePlayerMode and indexes gaPlayerModeNetMsgTable @0x007319e8 (D2PlayerModeNetMsgStrc, stride 12, 20 entries - one per eD2PlayerAnimMode value), then calls that mode's pfnSend to push the matching network message to nearby clients when a player's animation state changes.
-void __fastcall DispatchPlayerModeNetMsg(::SGAMEDATA * pGameStrc, struct UNIT * pUnit, struct D2ClientStrc * pClient);
+void __fastcall DispatchPlayerModeNetMsg(::SGAMEDATA * pGameStrc, struct UNIT * pUnit, struct SCLIENT * pClient);
 // @sourcefile .\PLAYER\PlrMsg.cpp
 void __fastcall SendAttributeUpdate(struct UNIT * pUnit, int nStatId, uint32_t dwStatValue, struct UNIT * pOwnerUnit);
 // Server-side per-tick player vitals/position delta sync. For player pUnit observed by pUnit2's client, reads HP/mana/stamina/gold/exp stats and current XY (plus velocity from dynamic path), then sends the cheapest matching update packet vs the cached D2PlayerBasicsData: 0x18 PlayerHPMP if regen changed, else 0x95 LifeManaUpdate if HP/mana changed, else 0x96 WalkVerify for position; suppresses tiny HP changes (<10% delta) unless bForceUpdate; also fires 0x19 gold and 0x1A/1B/1C experience packets on change. Updates the cached basics and SkipTick throttle. Returns 1 if anything updated, 0 if skipped/invalid.
 // @sourcefile .\PLAYER\PlrMsg.cpp
 BOOL __fastcall SendLifeManaStaminaLocationUpdate(struct UNIT * pUnit, struct UNIT * pUnit2, int32_t bForceUpdate);
-void __fastcall SendInitUpdateAttributes(struct UNIT * pUnit, struct D2ClientStrc * pClient);
+void __fastcall SendInitUpdateAttributes(struct UNIT * pUnit, struct SCLIENT * pClient);
 uint32_t __fastcall AreInDifferentActs(struct UNIT * pUnit, struct UNIT * pUnit2);
 // Server-side interact/pickup dispatcher: given a source player pUnit, a target eUnitType and its uuid, resolves the target via FindUnitFromTable and acts based on type and distance. PLAYER: pickup corpse if dead+not-trading else open trade (or walk if >8). MONSTER: trigger NPC AI think/interact if interact+npc, begin NPC interaction when close, else walk. OBJECT: validate range/LOS then Interact(mode 2) or walk. ITEM: PickToCursor/PickToInventory (per bSetting) when adjacent and unobstructed, else walk. WARP: TakeStairs when adjacent. Beyond ~0x33 tiles it bails. Returns eD2ServerIncomingStatus (OK / BAD_PARAMS / BAD_TARGET).
-eD2ServerIncomingStatus __fastcall InteractOrPick(struct UNIT * pUnit, eD2UnitType eUnitType, uint32_t uuid, BOOL bSetting, ::SGAMEDATA * pGame);
+eD2ServerIncomingStatus __fastcall InteractOrPick(struct UNIT * pUnit, UNIT_TYPE eUnitType, uint32_t uuid, BOOL bSetting, ::SGAMEDATA * pGame);
 int32_t __stdcall GetMessagePriority(uint32_t nCompareValue);
 eD2ServerIncomingStatus __thiscall IsItemOnCursor(::SGAMEDATA * pThis, struct UNIT * pUnit, uint32_t dwItemGUID);
 eD2ServerIncomingStatus __thiscall IsPlayerTheOwner(::SGAMEDATA * pThis, struct UNIT * pOwner, uint32_t nItemGid);
@@ -889,10 +889,10 @@ eD2ServerIncomingStatus __fastcall ReceiveCancelChanneledSkill(::SGAMEDATA * pGa
 // Input sanitized via STRING_CutStringBeginingTillFoundString — filtered messages silently dropped.
 eD2ServerIncomingStatus __fastcall ReceiveOverheadMessage(::SGAMEDATA * pGame, struct UNIT * pUnit, struct D2CCmdOverheadMessageStrc * pPacket, uint32_t nSize);
 // ForEachClient callback for public chat broadcast. Checks squelch/mute flags and ignore list between sender and recipient, then sends 0x26 chat packet if not blocked.
-void __fastcall ChatBroadcastToClient(struct D2ClientStrc * pClient, struct D2ChatBroadcastCtx * pContext);
+void __fastcall ChatBroadcastToClient(struct SCLIENT * pClient, struct D2ChatBroadcastCtx * pContext);
 // ForEachClient callback for whisper delivery. Compares each client's character name to the target name. If matched and not squelched, delivers whisper via 0x26 packet and sets g_bWhisperDelivered=1. If matched but squelched, sets g_bWhisperSquelched=1.
-void __fastcall ChatDeliverWhisper(struct D2ClientStrc * pClient, struct D2ChatBroadcastCtx * pContext);
-void __fastcall SendChat(struct D2ClientStrc * pClient, struct D2SCmdChatStartStrc * pPacket);
+void __fastcall ChatDeliverWhisper(struct SCLIENT * pClient, struct D2ChatBroadcastCtx * pContext);
+void __fastcall SendChat(struct SCLIENT * pClient, struct D2SCmdChatStartStrc * pPacket);
 // C->S 0x15 Chat/Whisper (variable size)
 // [op:1][msgId:1][msgType:1][locale:1][msg:str][target:str]
 // Parses into D2ChatMessage, routes by target name presence:
@@ -1092,7 +1092,7 @@ eD2ServerIncomingStatus __fastcall HandleIncomingPacketAfterClientCheck(::SGAMED
 // Broadcasts a PvP kill-message (opcode 0x5a) to the game when a player is killed. Resolves the killer: if a monster, walks up to its owner player. Copies victim and killer names into fixed-length buffers (16 chars each); for monster killers it stores the boss number instead of a name. For player killers it encodes the killer's char name. Calls BroadcastEventMessage to send the assembled packet to all clients. Halts with an internal error if pVictim is not a player unit.
 // @sourcefile .\PLAYER\PlrMsg.cpp
 void __fastcall BroadcastPlayerSlain(::SGAMEDATA * pGame, struct UNIT * pUnit, struct UNIT * pVictim);
-void __fastcall SendPlayerStopAndAtributeUpdate(::SGAMEDATA * pGame, struct UNIT * pUnit, struct D2ClientStrc * pClient, int32_t nStopReason);
+void __fastcall SendPlayerStopAndAtributeUpdate(::SGAMEDATA * pGame, struct UNIT * pUnit, struct SCLIENT * pClient, int32_t nStopReason);
 #endif // D2_MODULE_D2Game
 // 27 internal functions (defined in .cpp)
 

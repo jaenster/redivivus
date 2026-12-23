@@ -237,7 +237,7 @@ int32_t __stdcall GetDistanceToXY(UNIT * pUnit, int32_t nX, int32_t nY) {
 uint32_t __stdcall IsUnitInRange(UNIT * pUnit, int * pnPosition, int32_t nRange) {
     int32_t nDx;
     int32_t nDy;
-    eD2UnitType eUnitType = UnitGetType(pUnit);
+    UNIT_TYPE eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nDx = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -300,7 +300,7 @@ static inline BOOL IsUnitTargetable(UNIT * pUnit) {
 // codegen-chosen: a range flag per size pair, the position reads as forced-inline helpers, and the
 // box tests reading the scan point back through a volatile access, as the original reloads it
 static D2_FORCEINLINE int COLLISION_GetScanUnitX(UNIT * pUnit) {
-    const eD2UnitType eUnitType = UnitGetType(pUnit);
+    const UNIT_TYPE eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       return pUnit->pPath.pStaticPath->nPosX;
     }
@@ -308,7 +308,7 @@ static D2_FORCEINLINE int COLLISION_GetScanUnitX(UNIT * pUnit) {
 }
 
 static D2_FORCEINLINE int COLLISION_GetScanUnitY(UNIT * pUnit) {
-    const eD2UnitType eUnitType = UnitGetType(pUnit);
+    const UNIT_TYPE eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       return pUnit->pPath.pStaticPath->nPosY;
     }

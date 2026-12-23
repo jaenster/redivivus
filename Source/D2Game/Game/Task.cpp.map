@@ -355,7 +355,7 @@
         "FreeClientMemory"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2TaskNodeStrc",
         "D2TaskQueueSlotStrc",
         "PD2TaskNodeLink",

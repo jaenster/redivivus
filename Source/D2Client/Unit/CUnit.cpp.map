@@ -112,7 +112,7 @@
       "usedTypes": [
         "UNIT",
         "UNIT *",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "dd12dc94",
@@ -151,7 +151,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "32759b73",
@@ -182,7 +182,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "6b72c900",
@@ -216,7 +216,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -450,7 +450,7 @@
       "usedTypes": [
         "UNIT",
         "UNIT *",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -743,7 +743,7 @@
         "D2LvlWarpTxt",
         "ROOM",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "a7d6f942",
@@ -781,7 +781,7 @@
       "usedTypes": [
         "D2ObjectsTxt",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -1069,7 +1069,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "d1c4cfc8",
@@ -1111,7 +1111,7 @@
       "usedTypes": [
         "D2DynamicPathStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "936df70a",
@@ -1144,7 +1144,7 @@
       "usedTypes": [
         "D2DynamicPathStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "2a42d1ef",
@@ -2026,7 +2026,7 @@
         "D2SkillStrc",
         "UNIT",
         "eD2PlayerAnimMode",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -2264,7 +2264,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType"
+        "UNIT_TYPE"
       ],
       "dh": "460d3eb4"
     },
@@ -2353,7 +2353,7 @@
         "ROOM",
         "UNIT",
         "eD2PlayerAnimMode",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -2387,7 +2387,7 @@
       "usedTypes": [
         "UNIT",
         "UNIT *",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "2a2bf6b6",
@@ -2425,7 +2425,7 @@
         "RemoveObject"
       ],
       "usedTypes": [
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint32_t"
       ],
       "dh": "133f11b8",
@@ -2545,7 +2545,7 @@
         "UNIT",
         "eAct",
         "eD2LevelId",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -2602,7 +2602,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "23d9fc53",
@@ -2710,7 +2710,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint8_t"
       ],
@@ -2863,7 +2863,7 @@
       "usedTypes": [
         "D2CreateMonsterUnitStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "2659dcef",
@@ -2993,7 +2993,7 @@
         "UNIT",
         "RECT",
         "eD2PlayerAnimMode",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"

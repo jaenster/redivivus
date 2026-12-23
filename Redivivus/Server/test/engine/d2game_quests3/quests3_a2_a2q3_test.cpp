@@ -6,7 +6,7 @@
 // index, ticks, eclipse; 10 bytes).
 #include "Redivivus/Server/test/engine/d2game_quests3/quests3_fixture.h"
 
-#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/SCLIENT.h"
 #include "Source/D2Game/Quests/A2Q3.h"
 
 using namespace quests3;
@@ -32,7 +32,7 @@ public:
     ClientAct & operator=(const ClientAct &) = delete;
 
 private:
-    D2ClientStrc * mpClient;
+    SCLIENT * mpClient;
     uint8_t mnOld;
 };
 

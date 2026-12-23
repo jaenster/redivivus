@@ -150,7 +150,7 @@ struct CollisionKeep {
     };
     std::vector<Grid> aGrids;
     std::vector<Placed> aPlaced;
-    static D2DrlgActStrc * Act() {
+    static ACT * Act() {
         World * w = GetWorld();
         return w && w->pRoom ? w->pRoom->pDrlgAct : nullptr;
     }
@@ -175,7 +175,7 @@ struct CollisionKeep {
         return a;
     }
     CollisionKeep() {
-        D2DrlgActStrc * pAct = Act();
+        ACT * pAct = Act();
         if (!pAct) {
             return;
         }
@@ -188,7 +188,7 @@ struct CollisionKeep {
         }
     }
     void Restore() {
-        D2DrlgActStrc * pAct = Act();
+        ACT * pAct = Act();
         if (!pAct || aGrids.empty()) {
             return;
         }
@@ -205,7 +205,7 @@ struct CollisionKeep {
             }
         };
         for (const Placed & u : aPlaced) {
-            UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(GetWorld()->pGame, (eD2UnitType)u.nType, u.nGuid);
+            UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(GetWorld()->pGame, (UNIT_TYPE)u.nType, u.nGuid);
             ROOM * pRoom = p ? D2Common::Units::UnitGetRoom(p) : nullptr;
             POINT tAt = u.tAt;
             if (pRoom) {
@@ -258,7 +258,7 @@ struct UnitScope {
                 return;
             }
             for (const auto & k : tNew) {
-                UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(GetWorld()->pGame, (eD2UnitType)k.first, k.second);
+                UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(GetWorld()->pGame, (UNIT_TYPE)k.first, k.second);
                 // A ground item or a monster (alive or a corpse) leaves its collision in the room
                 // unless it goes the way the game removes it: collision out first, then the unit
                 // (FreeServerUnit does not clear it). A dying monster's grid holds its corpse

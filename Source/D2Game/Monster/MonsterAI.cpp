@@ -252,7 +252,7 @@ static uint32_t __stdcall sNPCBeginInteraction(::SGAMEDATA * pGame, D2MonsterAiS
       }
     }
 
-    D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pPlayer, ".\\MONSTER\\MonsterAI.cpp", 0x1c4);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pPlayer, ".\\MONSTER\\MonsterAI.cpp", 0x1c4);
     D2MonsterAiSubStrc* pNewAiSub = D2_NEW_POOL_AT(pGame->pMemoryPool, D2MonsterAiSubStrc, ".\\MONSTER\\MonsterAI.cpp", 0x1c7);
     pNewAiSub->pUnit = pPlayer;
     D2MonsterAiSubStrc* pExistingAiSub = pAi->pAiSub;
@@ -425,7 +425,7 @@ void __fastcall FreeAndResetAiSub(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * 
     BOOL _bHasInteractInfo;
     bool bHasInteractInfo;
     uint32_t dwInteractUnitGUID;
-    eD2UnitType eInteractUnitType;
+    UNIT_TYPE eInteractUnitType;
     Quests::QUESTS::OnNpcDeactivate(pGame, pUnit, pMonster);
     D2MonsterAiSubStrc* pPrevSubAi = 0;
     D2MonsterAiSubStrc* pSubAi = pMonsterAi->pAiSub;
@@ -463,7 +463,7 @@ void __fastcall FreeAndResetAiSub(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * 
             pPrevSubAi->pNext = pSubAi->pNext;
           }
 
-          eD2UnitType eInteractType;
+          UNIT_TYPE eInteractType;
           uint32_t nInteractGUID;
           _bHasInteractInfo = UNIT::SUnit::GetInteractInfo(pUnit, &eInteractType, &nInteractGUID);
           if (_bHasInteractInfo && eInteractType == UNIT_MONSTER) {
@@ -601,7 +601,7 @@ uint32_t __fastcall NpcStateIsntZero(::UNIT * pUnit, ::UNIT * pPlayer) {
 void __fastcall ClearAISub(::SGAMEDATA * pGame, ::UNIT * pUnit, fpAiClear fpFunction, bool bClientSide) {
     uint32_t nMonsterGUID2;
     uint32_t nUnitGUID;
-    eD2UnitType eUnitType;
+    UNIT_TYPE eUnitType;
     D2MonsterAiSubStrc* pNext;
     if (!((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
       return;
@@ -679,7 +679,7 @@ void __fastcall MercHireAndReplaceMerc(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UN
     sPetData.nType = sMercHireData.nId;
     PLAYER::PlayerPets::RecastPetAndAssign(pGame, pUnit, pMinion, 7, &sPetData);
     pMinion->eUnitFlags |= UNITFLAG_ISREVIVE;
-    Ai::AiGeneral::AssignMinionOwner(pGame, pMinion, UnitGetId(pUnit), !pUnit ? (eD2UnitType)6 : UnitGetType(pUnit), 0, 0);
+    Ai::AiGeneral::AssignMinionOwner(pGame, pMinion, UnitGetId(pUnit), !pUnit ? (UNIT_TYPE)6 : UnitGetType(pUnit), 0, 0);
     if (nMercLevelOverride == 0xffff) {
       const int32_t nLevel = sMercHireData.nLevel;
       const int32_t nHirelingId = (uint16_t)sMercHireData.nId;

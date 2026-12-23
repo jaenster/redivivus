@@ -61,7 +61,7 @@ struct D2CelDecodeStateStrc {
 #ifndef D2_DEFINED_D2CelCacheBlockStrc
 #define D2_DEFINED_D2CelCacheBlockStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2CelCacheBlockStrc {
-    /* 0x00 */ eD2UnitType eUnitType; // written by the DCC path only
+    /* 0x00 */ UNIT_TYPE eUnitType; // written by the DCC path only
     /* 0x04 */ int32_t nMode; // copied from D2GfxDataStrc
     /* 0x08 */ int32_t nClassId; // copied from D2GfxDataStrc
     /* 0x0C */ int32_t nUnitToken; // copied from D2GfxDataStrc
@@ -369,7 +369,7 @@ uint32_t __stdcall CelDataCacheGetMemLimit();
 uint32_t __stdcall CountPendingLoads();
 // TRUE when an LRU cache block keyed (eUnitType, nMode, nClassId) is still loading (IsComplete == 0).
 // It compares the block key at +0/+4/+8 and polls.
-BOOL __stdcall IsLoadPending(eD2UnitType eUnitType, int32_t nMode, int32_t nClassId);
+BOOL __stdcall IsLoadPending(UNIT_TYPE eUnitType, int32_t nMode, int32_t nClassId);
 // Frees the async request of every LRU cache block whose load is still pending and clears tDecode.pAsyncData.
 // Completed blocks are left untouched.
 void __stdcall CancelPendingLoads();

@@ -67,7 +67,7 @@
       "usedTypes": [
         "D2TimerStrc *",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint32_t"
       ],
       "dh": "1bc42288",
@@ -249,7 +249,7 @@
         "D2TimerStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType"
+        "UNIT_TYPE"
       ],
       "dh": "7ad6e1cd",
       "paramStorage": [
@@ -758,7 +758,7 @@
         "D2TimerStrc *",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "fpTimerFunctionUnit",
         "int32_t"
       ],

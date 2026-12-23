@@ -15,7 +15,7 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2ClientStrc;
+struct SCLIENT;
 struct ROOM;
 struct D2SkillStrc;
 struct UNIT;
@@ -23,7 +23,7 @@ struct SGAMEDATA;
 typedef uint32_t eD2PlayerAnimMode;
 typedef uint32_t eD2Skills;
 typedef uint32_t eD2TimerTypeDWORD;
-typedef uint32_t eD2UnitType;
+typedef uint32_t UNIT_TYPE;
 
 namespace D2Game::PLAYER::PlayerModes {
 
@@ -63,12 +63,12 @@ uint8_t __fastcall PlrModesGetHpPercent128(struct UNIT * pUnit);
 void __fastcall PlrModesRemoveExpiredStatLists(::SGAMEDATA * pGame, struct UNIT * pUnit, int32_t nEventKey, int32_t nEventData);
 void __fastcall PlrModesPeriodicStatRegen(::SGAMEDATA * pGame, struct UNIT * pUnit, int32_t nEventKey, int32_t nEventData);
 // Flushes all pending per-unit network state to a single client after a mode change. Sends ReassignPlayer if the unit is warping or is a remote player. If bSendItems is set, sends updated inventory items (0x9C packet) plus two equipped-item-recalc packets (0x47, 0x48). Dispatches the mode-change net message if DOUPDATE is flagged. Then drains the unit's packet queue, sends pending sound/hover-text/life-class/state/overlay packets, and fires attribute-update callbacks for velocity, attack-rate, level, strength, and dexterity stats that changed.
-void __fastcall PacketUpdateForClient(::SGAMEDATA * pGame, struct UNIT * pUnit, struct D2ClientStrc * pClient, BOOL bSendItems);
+void __fastcall PacketUpdateForClient(::SGAMEDATA * pGame, struct UNIT * pUnit, struct SCLIENT * pClient, BOOL bSendItems);
 // Server-side player movement dispatcher. Checks whether the player's current mode can be interrupted (sPlrModesCanInterruptCurrentMode); if so, optionally cancels it (PlrModesTryCancelModeAndMoveToLocation), sets the active skill, then invokes the mode-specific move function from gaPlayerModeMoveFuncs[nIndex*2]. Halts on null game or invalid function pointer.
 void __fastcall PlrModesMoveToLocation(::SGAMEDATA * pGame, struct UNIT * pUnit, struct D2SkillStrc * pSkill, int32_t nIndex, int32_t nX, int32_t nY, int32_t bSkipCancelAttempt);
 // Initiates a targeted player animation/action mode by mode index. Looks up the target unit by (eUnitType, nUid), checks sPlrModesCanInterruptCurrentMode, cancels the current mode if interruptible or bSkipCancelAttempt!=0, clears queued skill and pending interact flags, then dispatches via gaPlayerModeMoveFuncs[nModeIndex*2+1]. Halts with an internal error if pGame is null or the mode function pointer is bad.
 // @sourcefile .\PLAYER\PlrModes.cpp
-void __fastcall StartModeID(::SGAMEDATA * pGame, struct UNIT * pUnit, struct D2SkillStrc * pSkill, int32_t nModeIndex, eD2UnitType eUnitType, DWORD nUid, int32_t bSkipCancelAttempt);
+void __fastcall StartModeID(::SGAMEDATA * pGame, struct UNIT * pUnit, struct D2SkillStrc * pSkill, int32_t nModeIndex, UNIT_TYPE eUnitType, DWORD nUid, int32_t bSkipCancelAttempt);
 void __fastcall HoverTextEvent(::SGAMEDATA * pGame, struct UNIT * pUnit, int32_t nEventKey, int32_t nEventData);
 void __fastcall PlrModesBroadcastAllyAndPartyInfo(::SGAMEDATA * pGame, struct UNIT * pUnit, int32_t nEventKey, int32_t nEventData);
 // Per-frame server mode tick for a player in Walk/Run mode. Refreshes target, runs Blaze trail if STATE_blaze is set, drains stamina (downgrading Run->Walk on empty), and advances movement via ProcessUnitMovement. Maintains the anti-teleport-hack trail: every ~25ms it records the player's path coords into a ring of 20 slots and, if movement exceeded a distance threshold, advances the slot. When movement completes (mode==2) it resolves any pending interact/queued skill: with no queued skill -> idle + InteractOrPick on the target unit; with a queued skill -> GetSkill/GetSkillMode then StartModeID to begin the skill. Clears bHasPendingInteract. Returns the resulting mode code.

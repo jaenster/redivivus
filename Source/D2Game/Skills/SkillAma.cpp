@@ -299,7 +299,7 @@ BOOL __fastcall SrvStFuncMultiStrike(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Ski
 
     nMeleeRangePlusFour = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[0], eSkill, nSkillLvl);
     D2Common::Skills::SetParam1(pSkill, nMeleeRangePlusFour);
-    eD2UnitType eTargetType = NUM_UNITTYPE;
+    UNIT_TYPE eTargetType = NUM_UNITTYPE;
     if (pTarget) {
       eTargetType = UnitGetType(pTarget);
     }
@@ -466,7 +466,7 @@ BOOL __fastcall SrvDoFuncMultipleShot(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Sk
     BOOL bHasTargetPos = SkillsServer::GetTargetOrCursorPos(pGame, pUnit, &nTargetX, &nTargetY);
     if (bHasTargetPos) {
       eD2Skills nArrowSpread = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[0], eSkill, nSkillLvl);
-      eD2UnitType eUnitType = UnitGetType(pUnit);
+      UNIT_TYPE eUnitType = UnitGetType(pUnit);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nDirX = pUnit->pPath.pStaticPath->nPosX;
       } else if (pUnit->pPath.pDynamicPath) {
@@ -840,7 +840,7 @@ BOOL __fastcall SrvDoFuncLightningStrike(::SGAMEDATA * pGame, ::UNIT * pUnit, eD
     UNIT::SUnitDmg::DamageProcessCombatQueueEntry(pGame, pUnit, pTarget, 0);
     int32_t nSearchRadius = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[0], eSkill, nSkillLvl);
     uint32_t nAfterGUID = UnitGetId(pTarget);
-    eD2UnitType eUnitType = UnitGetType(pTarget);
+    UNIT_TYPE eUnitType = UnitGetType(pTarget);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nTargetY = pTarget->pPath.pStaticPath->nPosY;
     } else if (pTarget->pPath.pDynamicPath) {

@@ -149,13 +149,13 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2AiGeneralStrc {
     /* 0x04 */ void (__fastcall *fpFunction)(::SGAMEDATA *, struct UNIT *, struct D2AiParamStrc *);
     /* 0x08 */ int nAiFlags;
     /* 0x0C */ int nOwnerGUID;
-    /* 0x10 */ eD2UnitType eOwnerType;
+    /* 0x10 */ UNIT_TYPE eOwnerType;
     /* 0x14 */ int nArgs[3];
     /* 0x20 */ struct D2MonsterAiCmdStrc * pCmdCurrent;
     /* 0x24 */ struct D2MonsterAiCmdStrc * pCmdLast;
     /* 0x28 */ struct SGAMEDATA * pGame;
     /* 0x2C */ int nOwnerGUIDEx;
-    /* 0x30 */ eD2UnitType eOwnerTypeEx;
+    /* 0x30 */ UNIT_TYPE eOwnerTypeEx;
     /* 0x34 */ struct D2MonsterDataMinionList * pMinionList;
     /* 0x38 */ struct D2MapAIStrc * pMapAi;
     /* 0x3C */ int nMinionSpawnClassId;
@@ -257,7 +257,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2CreateMonsterUnitStrc {
     /* 0x0C */ int32_t nY;
     /* 0x10 */ int32_t eMonsterType;
     /* 0x14 */ int32_t nOwnerGUID;
-    /* 0x18 */ eD2UnitType eUnitType;
+    /* 0x18 */ UNIT_TYPE eUnitType;
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2CreateMonsterUnitStrc
 #ifndef D2_DEFINED_D2DamageStrc
@@ -333,7 +333,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2EventEntryStrc {
     /* 0x04 */ int nFrame;
     /* 0x08 */ struct UNIT * pUnit; // unit the timer is assigned to
     /* 0x0C */ int nUnitGUID; // global unique identifier of the unit
-    /* 0x10 */ eD2UnitType eUnitType; // unit type of the unit this timer is assigned to
+    /* 0x10 */ UNIT_TYPE eUnitType; // unit type of the unit this timer is assigned to
     /* 0x14 */ int nUnitGid; // Mostly 0, sometimes set as item uid
     /* 0x18 */ struct D2TimerListStrc * pPreviousTimer; // previous timer overall
     /* 0x1C */ struct D2TimerListStrc * pNextTimerList; // next timer overall
@@ -399,7 +399,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSMsg67GameLogonSPStrc {
     /* 0x00 */ uint8_t nOpcode; // 0x67
     /* 0x01 */ char szGameName[16];
     /* 0x11 */ eD2HostGameType eHostGameType;
-    /* 0x12 */ eD2PlayerClassID ePlayerClass;
+    /* 0x12 */ PLAYER_CLASS ePlayerClass;
     /* 0x13 */ uint8_t nTemplate;
     /* 0x14 */ uint8_t nDifficulty;
     /* 0x15 */ char szCharName[16];
@@ -2375,9 +2375,9 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SUnitMsgA3Strc {
     /* 0x04 */ uint16_t nSkillLevel;
     /* 0x06 */ uint8_t field_0x6;
     /* 0x07 */ uint8_t field_0x7;
-    /* 0x08 */ eD2UnitType eUnitType;
+    /* 0x08 */ UNIT_TYPE eUnitType;
     /* 0x0C */ int32_t nUnitGUID;
-    /* 0x10 */ eD2UnitType eTargetType;
+    /* 0x10 */ UNIT_TYPE eTargetType;
     /* 0x14 */ int32_t nTargetGUID;
     /* 0x18 */ uint32_t dwTargetX;
     /* 0x1C */ uint32_t dwTargetY;
@@ -2474,7 +2474,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2TimerStrc {
     /* 0x04 */ int nFrame;
     /* 0x08 */ struct UNIT * pUnit; // the unit the timer is assigned to
     /* 0x0C */ int nUnitGUID; // the global unique identifier of the unit the list is assigned to
-    /* 0x10 */ eD2UnitType eUnitType; // the unit type of the unit this timer is assigned to
+    /* 0x10 */ UNIT_TYPE eUnitType; // the unit type of the unit this timer is assigned to
     /* 0x14 */ int32_t nEventKey; // passed to the timer callback as arg 4; mostly 0, sometimes an item GUID (was typed fnTimerCallback* as nUnitGid)
     /* 0x18 */ int32_t nEventData; // Second timer argument, passed to the callback as nEventData (asm: Dispatch* PUSH [timer+0x18])
     /* 0x1C */ struct D2TimerStrc * pNextTimerList; // next timer in the type/frame bucket list; also the free-list link inside a pool
@@ -2639,7 +2639,7 @@ struct D2WarpChanceStrc {
 namespace D2Game {
 // Sets the global DontNoSafeGameBool flag. When true, suppresses game-save on exit; used to mark games that should not persist (e.g. aborted/error states).
 void __fastcall PlayerSaveEnableSaveFileWriting(BOOL bEnable);
-struct UNIT * __stdcall QServerFindUnitInFirstActiveGame(eD2UnitType eUnitType, DWORD dwUnitId);
+struct UNIT * __stdcall QServerFindUnitInFirstActiveGame(UNIT_TYPE eUnitType, DWORD dwUnitId);
 } // namespace D2Game
 namespace D2Game::GAME::Event {
 // Public API for scheduling a delayed timer. Calculates absolute frame number (dwGameFrame + nDelay), calls SetEventInternal with NULL fpFunction (use type's default callback). Most heavily used timer entry point (265+ call sites). Used for skill durations, regen ticks, mode transitions, etc.

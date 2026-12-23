@@ -986,7 +986,7 @@ uint32_t __stdcall CountPendingLoads() {
 
 // TRUE when an LRU cache block keyed (eUnitType, nMode, nClassId) is still loading (IsComplete == 0).
 // It compares the block key at +0/+4/+8 and polls.
-BOOL __stdcall IsLoadPending(eD2UnitType eUnitType, int32_t nMode, int32_t nClassId) {
+BOOL __stdcall IsLoadPending(UNIT_TYPE eUnitType, int32_t nMode, int32_t nClassId) {
     D2AsyncData_Line0x128* pAsyncData;
     uint32_t bIsComplete;
     D2SpriteCacheEntryStrc* pLruEntry = gSpriteCacheMemory.pPriorityLruHead;

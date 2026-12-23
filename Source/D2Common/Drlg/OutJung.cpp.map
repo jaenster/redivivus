@@ -23,7 +23,7 @@
         "SpawnOutdoorLevelPresetEx"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2LevelDefsTxt",
         "int32_t",
         "uint32_t"
@@ -51,7 +51,7 @@
         "SpawnOutdoorLevelPresetEx"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc"
+        "DRLG_LEVEL"
       ],
       "dh": "65e1ddec",
       "paramStorage": [
@@ -76,7 +76,7 @@
         "SpawnOutdoorLevelPresetEx"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc"
+        "DRLG_LEVEL"
       ],
       "dh": "4a80b3f9",
       "paramStorage": [
@@ -101,7 +101,7 @@
         "SpawnOutdoorLevelPresetEx"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc"
+        "DRLG_LEVEL"
       ],
       "dh": "00787057",
       "paramStorage": [
@@ -130,7 +130,7 @@
       ],
       "usedTypes": [
         "D2CoordStrc",
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2PoolManagerStrc",
         "D2SeedStrc",
         "int32_t",

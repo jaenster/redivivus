@@ -558,7 +558,7 @@
         "D2ItemInventoryNodeStrc",
         "ROOM",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -2800,7 +2800,7 @@
         "D2UnitDataItemStrc",
         "UNIT",
         "eD2ItemTypes",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint32_t"
       ],
       "dh": "aa309185",
@@ -2840,7 +2840,7 @@
         "D2ItemsTxt",
         "D2UnitDataItemStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint32_t"
       ],
       "dh": "ff1d06e7",
@@ -2880,7 +2880,7 @@
         "D2ItemsTxt",
         "D2UnitDataItemStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint32_t"
       ],
       "dh": "c6f15d73",
@@ -2920,7 +2920,7 @@
         "D2InventoryGridInfoStrc",
         "D2InventoryStrc",
         "D2UnitDataItemStrc",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -2989,7 +2989,7 @@
       "usedTypes": [
         "D2InventoryStrc",
         "UNIT",
-        "eD2BodyLoc",
+        "EINVBODYLOC",
         "uint32_t"
       ],
       "dh": "a848fa96",
@@ -3024,7 +3024,7 @@
       "usedTypes": [
         "D2InventoryStrc",
         "UNIT",
-        "eD2BodyLoc",
+        "EINVBODYLOC",
         "uint32_t"
       ],
       "dh": "82f9e92d",
@@ -3143,7 +3143,7 @@
       "usedTypes": [
         "D2CorpseStrc",
         "D2InventoryStrc",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -3367,7 +3367,7 @@
       ],
       "usedTypes": [
         "D2CorpseStrc",
-        "eD2UnitType"
+        "UNIT_TYPE"
       ],
       "dh": "0d221e0e",
       "paramStorage": [
@@ -3491,7 +3491,7 @@
         "D2InventoryStrc",
         "D2ItemsTxt",
         "UNIT",
-        "eD2BodyLoc",
+        "EINVBODYLOC",
         "uint32_t",
         "uint8_t"
       ],
@@ -3702,7 +3702,7 @@
       "usedTypes": [
         "D2InventoryStrc",
         "UNIT",
-        "eD2BodyLoc",
+        "EINVBODYLOC",
         "eD2BodyLocDWORD",
         "int32_t",
         "uint32_t"
@@ -4116,7 +4116,7 @@
         "D2ItemsTxt",
         "D2UnitDataItemStrc",
         "UNIT",
-        "eD2BodyLoc",
+        "EINVBODYLOC",
         "int32_t",
         "uint32_t",
         "uint8_t"

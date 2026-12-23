@@ -820,7 +820,7 @@ TEST_CASE("quests: framework CheckNearbyPrisoners finds a dead prisoner in the r
     // No unit: the single-player first client, else the fallback unit.
     UNIT * pExpected = tPlayer.pUnit;
     if (pGame->nGameType == SGAMETYPE_SINGLEPLAYER) {
-        D2ClientStrc * pFirst = D2Game::GAME::Clients::GetFirstClientOfGame(pGame);
+        SCLIENT * pFirst = D2Game::GAME::Clients::GetFirstClientOfGame(pGame);
         if (pFirst && D2Game::GAME::Clients::ClientGetControlUnit(pFirst, 0)) {
             pExpected = D2Game::GAME::Clients::ClientGetControlUnit(pFirst, 0);
         }

@@ -10,7 +10,7 @@
 #include "Redivivus/Server/test/engine/d2game_items/npc_fixture.h"
 
 #include "Source/D2Common/Collision.h"
-#include "Source/D2Common/Drlg/D2DrlgActStrc.h"
+#include "Source/D2Common/Drlg/ACT.h"
 #include "Source/D2Game/Game/Clients.h"
 #include "Source/D2Game/Player/PlayerMsg.h"
 #include "Source/D2Game/Player/PlayerPets.h"
@@ -175,7 +175,7 @@ TEST_CASE("player3: a second hire dismisses the first hireling and queues its DR
     UNIT * pFirst = Pets::GetUnitPetByTypeId(tPlayer.pGame, tPlayer.pUnit, kHireable, 0);
     REQUIRE(pFirst != nullptr);
     const uint32_t nFirstGuid = UnitGetId(pFirst);
-    D2DrlgActStrc * pAct = D2Common::Units::UnitGetRoom(pFirst) ? tPlayer.pGame->pAct[0] : nullptr;
+    ACT * pAct = D2Common::Units::UnitGetRoom(pFirst) ? tPlayer.pGame->pAct[0] : nullptr;
     REQUIRE(pAct != nullptr);
     D2Game::GAME::Clients::FreePendingDrlgDeletes(tPlayer.pGame);
     CHECK(pAct->bDrlgDeleteIsSet == 0);

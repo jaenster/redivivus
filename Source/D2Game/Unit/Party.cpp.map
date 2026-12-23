@@ -609,7 +609,7 @@
         "SendAllyPartyInfo0x90PartyAutoMapInfo"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2UnitPartyControlSub",
         "D2UnitPartyControlSubSub",
         "UNIT",

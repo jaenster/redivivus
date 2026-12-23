@@ -16,8 +16,8 @@ namespace Inv = D2Common::INVENTORY::Inventory;
 namespace OMode = D2Game::Objects::ObjectsMode;
 namespace SUnit = D2Game::UNIT::SUnit;
 
-bool InteractsWith(UNIT * pPlayer, eD2UnitType eType, uint32_t nGuid) {
-    eD2UnitType eHas = (eD2UnitType)0;
+bool InteractsWith(UNIT * pPlayer, UNIT_TYPE eType, uint32_t nGuid) {
+    UNIT_TYPE eHas = (UNIT_TYPE)0;
     uint32_t nHas = 0;
     return SUnit::GetInteractInfo(pPlayer, &eHas, &nHas) && eHas == eType && nHas == nGuid;
 }

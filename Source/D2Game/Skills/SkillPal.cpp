@@ -505,7 +505,7 @@ using ::D2Common::Units::GetTypeInline;
 // 1.14d mac: 00273424
 BOOL __fastcall SrvDoFuncConviction(::SGAMEDATA * pGame, ::UNIT * pCaster, eD2Skills eSkill, int32_t nSkillLvl) {
     int nMana;
-    eD2UnitType eUnitType;
+    UNIT_TYPE eUnitType;
     ROOM* pRoom;
     BOOL bIsInTown;
     int32_t nCalcVal;
@@ -736,7 +736,7 @@ BOOL __fastcall SrvDoFuncCharge(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills e
     }
 
     const int32_t nAttackFrameIdx = GetAttackFrameIndex(pUnit);
-    const eD2UnitType eTargetUnitType = D2Common::Skills::GetParam1(pSkill);
+    const UNIT_TYPE eTargetUnitType = D2Common::Skills::GetParam1(pSkill);
     const uint32_t nTargetGUID = D2Common::Skills::GetParam2(pSkill);
     ::UNIT* pHitTarget = 0;
     if (eTargetUnitType != NUM_UNITTYPE) {
@@ -1142,7 +1142,7 @@ ProcessCombatQueue:
     D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pTarget, (int)pSkillsTxt->auratargetstate);
     if (!pStatList) {
       const int32_t nUnitGUID = D2Common::Units::GetGUIDInline(pUnit);
-      const eD2UnitType eUnitType = D2Common::Units::GetTypeInline(pUnit);
+      const UNIT_TYPE eUnitType = D2Common::Units::GetTypeInline(pUnit);
       pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 0x802, nExpireFrame, eUnitType, nUnitGUID);
       if (!pStatList) {
         return 0;
@@ -1169,7 +1169,7 @@ ProcessCombatQueue:
     const int nUnitLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
     if (nTargetLevel && nUnitLevel < nTargetLevel && !D2Common::Stats::StatsEx::GetStatsByState(pTarget, STATE_conversion_save)) {
       const int32_t nTargetGUID = UnitGetId(pTarget);
-      const eD2UnitType eTargetType = UnitGetType(pTarget);
+      const UNIT_TYPE eTargetType = UnitGetType(pTarget);
       D2StatListExStrc* pSaveStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 0, 0, eTargetType, nTargetGUID);
       if (pSaveStatList) {
         D2Common::Stats::StatsEx::SetState(pSaveStatList, STATE_conversion_save);

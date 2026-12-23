@@ -16,50 +16,50 @@
 
 // Forward declarations
 struct D2DrlgGridStrc;
-struct D2DrlgLevelStrc;
+struct DRLG_LEVEL;
 #ifndef RECON_FPTD_fnIsPresetFree
 #define RECON_FPTD_fnIsPresetFree
-typedef BOOL (__fastcall *fnIsPresetFree)(struct D2DrlgLevelStrc * pLevel, int32_t nX, int32_t nY);
+typedef BOOL (__fastcall *fnIsPresetFree)(struct DRLG_LEVEL * pLevel, int32_t nX, int32_t nY);
 #endif
 #ifndef RECON_FPTD_fpDrlgOutdoorGetBorderPreset
 #define RECON_FPTD_fpDrlgOutdoorGetBorderPreset
-typedef int32_t (__fastcall *fpDrlgOutdoorGetBorderPreset)(struct D2DrlgLevelStrc * pDrlgLevel, int32_t nBorderType, int32_t nPresetIndex);
+typedef int32_t (__fastcall *fpDrlgOutdoorGetBorderPreset)(struct DRLG_LEVEL * pDrlgLevel, int32_t nBorderType, int32_t nPresetIndex);
 #endif
 #ifndef RECON_FPTD_fpDrlgOutdoorGridCellOp
 #define RECON_FPTD_fpDrlgOutdoorGridCellOp
-typedef void (__fastcall *fpDrlgOutdoorGridCellOp)(struct D2DrlgLevelStrc * pDrlgLevel, int32_t nX, int32_t nY);
+typedef void (__fastcall *fpDrlgOutdoorGridCellOp)(struct DRLG_LEVEL * pDrlgLevel, int32_t nX, int32_t nY);
 #endif
 #ifndef RECON_FPTD_fpDrlgOutdoorSpawnPreset
 #define RECON_FPTD_fpDrlgOutdoorSpawnPreset
-typedef void (__fastcall *fpDrlgOutdoorSpawnPreset)(struct D2DrlgLevelStrc * pDrlgLevel, int nX, int nY, int nPresetId, int nFileIndex, int bFlag);
+typedef void (__fastcall *fpDrlgOutdoorSpawnPreset)(struct DRLG_LEVEL * pDrlgLevel, int nX, int nY, int nPresetId, int nFileIndex, int bFlag);
 #endif
 #ifndef RECON_FPTD_fpDrlgOutdoorTestPreset
 #define RECON_FPTD_fpDrlgOutdoorTestPreset
-typedef BOOL (__fastcall *fpDrlgOutdoorTestPreset)(struct D2DrlgLevelStrc * pLevel, int32_t nX, int32_t nY, int32_t nLevelPrestId, int32_t nOffset, char nFlags);
+typedef BOOL (__fastcall *fpDrlgOutdoorTestPreset)(struct DRLG_LEVEL * pLevel, int32_t nX, int32_t nY, int32_t nLevelPrestId, int32_t nOffset, char nFlags);
 #endif
 #ifndef RECON_FPTD_fpDrlgOutdoorValidateBorderCell
 #define RECON_FPTD_fpDrlgOutdoorValidateBorderCell
-typedef BOOL (__fastcall *fpDrlgOutdoorValidateBorderCell)(struct D2DrlgLevelStrc * pLevel, int32_t nX, int32_t nY, int32_t nExpectedPreset, int32_t nUnused, uint32_t nGridFlags);
+typedef BOOL (__fastcall *fpDrlgOutdoorValidateBorderCell)(struct DRLG_LEVEL * pLevel, int32_t nX, int32_t nY, int32_t nExpectedPreset, int32_t nUnused, uint32_t nGridFlags);
 #endif
 
 // Data types
 #ifndef D2_DEFINED_D2UnkOutdoorStrc
 #define D2_DEFINED_D2UnkOutdoorStrc
 struct D2UnkOutdoorStrc {
-    /* 0x00 */ struct D2DrlgLevelStrc * pLevel;
+    /* 0x00 */ struct DRLG_LEVEL * pLevel;
     /* 0x04 */ struct D2DrlgGridStrc * pCoordsGrid; // Pointer into pDrlgLevelData+0x54 (bounds/coord grid)
     /* 0x08 */ struct D2DrlgGridStrc * pPrimaryFloorGrid; // Pointer into pDrlgLevelData+0x04 (primary floor grid)
     /* 0x0C */ struct D2DrlgGridStrc * pWallGrid; // Pointer into pDrlgLevelData+0x2C (wall/collision grid)
     /* 0x10 */ int nLevelPrestId; // Base preset ID for border lookups
     /* 0x14 */ int nPrevBorderPresetId; // Previous border preset index to avoid repeats; init -1, max 0x3E
     /* 0x18 */ int nLvlSubId;
-    /* 0x1C */ BOOL (__fastcall *pfnIsPresetFree)(struct D2DrlgLevelStrc *, int32_t, int32_t); // Callback: test if grid cell preset slot is free (IsGridCellPresetFree)
-    /* 0x20 */ BOOL (__fastcall *pfnTestPreset)(struct D2DrlgLevelStrc *, int32_t, int32_t, int32_t, int32_t, int32_t); // Callback: test outdoor level preset. __fastcall, 6 args (ECX=pLevel, EDX=nX, 4 stack). Concrete callee: TestOutdoorLevelPreset @00674230.
-    /* 0x24 */ BOOL (__fastcall *pfnValidateBorderCell)(struct D2DrlgLevelStrc *, int32_t, int32_t, int32_t, int32_t, uint32_t); // Callback: validate secondary border cell; NULL for Acts 1-4. __fastcall, 6 args (ECX=pLevel, EDX=nX, 4 stack). Concrete callee: CheckSecondaryBorderCell @0067e080.
-    /* 0x28 */ int32_t (__fastcall *pfnGetBorderPreset)(struct D2DrlgLevelStrc *, int32_t, int32_t); // Call site 0066f60e (CALL EDI) in ApplySubTileToGrid: ECX=pDrlgLevel, EDX=(flags>>0x14)&0x3f, one pushed arg. Concrete callee: GetSecondaryBorderPresetFromLvlSub @0067e000.
-    /* 0x2C */ void (__fastcall *pfnAlterAdjacentCells)(struct D2DrlgLevelStrc *, int32_t, int32_t); // Call site 0066f680 (CALL EAX): ECX=pDrlgLevel, EDX=nX, one pushed arg nY. Concrete callee: AlterAdjacentPresetGridCells @00674160.
-    /* 0x30 */ void (__fastcall *pfnSetBlankCell)(struct D2DrlgLevelStrc *, int32_t, int32_t); // Call site 0066f687 (CALL EAX), same 3-arg fastcall shape. Concrete callee: SetBlankGridCell @006741a0.
-    /* 0x34 */ void (__fastcall *pfnSpawnPreset)(struct D2DrlgLevelStrc *, int, int, int, int, int); // Call site 0066f63b (CALL EAX): ECX=pDrlgLevel, EDX=nX, four pushed args. Concrete callee: SpawnOutdoorLevelPresetEx @006743c0.
+    /* 0x1C */ BOOL (__fastcall *pfnIsPresetFree)(struct DRLG_LEVEL *, int32_t, int32_t); // Callback: test if grid cell preset slot is free (IsGridCellPresetFree)
+    /* 0x20 */ BOOL (__fastcall *pfnTestPreset)(struct DRLG_LEVEL *, int32_t, int32_t, int32_t, int32_t, int32_t); // Callback: test outdoor level preset. __fastcall, 6 args (ECX=pLevel, EDX=nX, 4 stack). Concrete callee: TestOutdoorLevelPreset @00674230.
+    /* 0x24 */ BOOL (__fastcall *pfnValidateBorderCell)(struct DRLG_LEVEL *, int32_t, int32_t, int32_t, int32_t, uint32_t); // Callback: validate secondary border cell; NULL for Acts 1-4. __fastcall, 6 args (ECX=pLevel, EDX=nX, 4 stack). Concrete callee: CheckSecondaryBorderCell @0067e080.
+    /* 0x28 */ int32_t (__fastcall *pfnGetBorderPreset)(struct DRLG_LEVEL *, int32_t, int32_t); // Call site 0066f60e (CALL EDI) in ApplySubTileToGrid: ECX=pDrlgLevel, EDX=(flags>>0x14)&0x3f, one pushed arg. Concrete callee: GetSecondaryBorderPresetFromLvlSub @0067e000.
+    /* 0x2C */ void (__fastcall *pfnAlterAdjacentCells)(struct DRLG_LEVEL *, int32_t, int32_t); // Call site 0066f680 (CALL EAX): ECX=pDrlgLevel, EDX=nX, one pushed arg nY. Concrete callee: AlterAdjacentPresetGridCells @00674160.
+    /* 0x30 */ void (__fastcall *pfnSetBlankCell)(struct DRLG_LEVEL *, int32_t, int32_t); // Call site 0066f687 (CALL EAX), same 3-arg fastcall shape. Concrete callee: SetBlankGridCell @006741a0.
+    /* 0x34 */ void (__fastcall *pfnSpawnPreset)(struct DRLG_LEVEL *, int, int, int, int, int); // Call site 0066f63b (CALL EAX): ECX=pDrlgLevel, EDX=nX, four pushed args. Concrete callee: SpawnOutdoorLevelPresetEx @006743c0.
 };
 
 #endif // D2_DEFINED_D2UnkOutdoorStrc

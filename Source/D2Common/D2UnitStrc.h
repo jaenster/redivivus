@@ -18,7 +18,7 @@
 
 // Forward declarations
 struct D2AnimDataRecordStrc;
-struct D2DrlgActStrc;
+struct ACT;
 struct D2DynamicPathStrc;
 struct D2GfxInfoUnkStrc;
 struct D2GfxUnknown_0xa8;
@@ -31,7 +31,7 @@ struct D2SUnitMsgStrc;
 struct D2SkillStrc;
 struct D2StatListExStrc;
 struct D2TimerStrc;
-typedef uint32_t eD2UnitType;
+typedef uint32_t UNIT_TYPE;
 
 // Data types
 #ifndef D2_DEFINED_D2GfxInfoStrc
@@ -128,7 +128,7 @@ union uD2UnitMode {
 #endif // D2_DEFINED_uD2UnitMode
 #pragma pack(push, 1)
 struct UNIT {
-    /* 0x00 */ eD2UnitType eType; // 0=PLAYER 1=MONSTER 2=OBJECT 3=MISSILE 4=ITEM 5=WARP
+    /* 0x00 */ UNIT_TYPE eType; // 0=PLAYER 1=MONSTER 2=OBJECT 3=MISSILE 4=ITEM 5=WARP
     /* 0x04 */ int nClassId; // hcIdx from PlrClass/MonStats/Objects/Missiles/Items/LvlWarps txt
     /* 0x08 */ struct D2PoolManagerStrc * pMemory;
     /* 0x0C */ uint32_t dwId;
@@ -136,7 +136,7 @@ struct UNIT {
     /* 0x14 */ D2UnitDataUnion pUnitData;
     /* 0x18 */ eAct nAct;
     /* 0x19 */ uint8_t unk0x19[3]; // alignment padding
-    /* 0x1C */ struct D2DrlgActStrc * pDrlgAct;
+    /* 0x1C */ struct ACT * pDrlgAct;
     /* 0x20 */ D2SeedStrc sSeed;
     /* 0x28 */ int nInitSeed;
     /* 0x2C */ D2PathUnion pPath;
@@ -156,9 +156,9 @@ struct UNIT {
     /* 0x5C */ struct D2StatListExStrc * pStatsEx;
     /* 0x60 */ struct D2InventoryStrc * pInventory;
     /* 0x64 */ D2UnionData0x64 uSideData; // server/client union 0x64-0x90
-    /* 0x94 */ eD2UnitType eOwnerType;
+    /* 0x94 */ UNIT_TYPE eOwnerType;
     /* 0x98 */ uint32_t nOwnerGUID;
-    /* 0x9C */ eD2UnitType eKillerType;
+    /* 0x9C */ UNIT_TYPE eKillerType;
     /* 0xA0 */ uint32_t nKillerGUID;
     /* 0xA4 */ struct D2HoverTextStrc * pHoverText;
     /* 0xA8 */ struct D2SkillListStrc * pSkillsList;

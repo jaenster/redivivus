@@ -105,7 +105,7 @@
         "D2QuestDataA5Q4Strc",
         "D2QuestDataStrc",
         "UNIT",
-        "eD2UnitType"
+        "UNIT_TYPE"
       ],
       "dh": "1e59844b",
       "paramStorage": [
@@ -895,7 +895,7 @@
         "SGAMEDATA",
         "eAct",
         "eD2LevelId",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "175fcb77",

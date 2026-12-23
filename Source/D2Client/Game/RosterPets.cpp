@@ -304,7 +304,7 @@ uint32_t __fastcall AreUnitsHostile(::UNIT * pUnit, ::UNIT * pRosterUnit) {
 
     const int nUnitGUID = UnitGetId(pUnit);
     if (!pPet) {
-      const eD2UnitType eUnitType = UnitGetType(pUnit);
+      const UNIT_TYPE eUnitType = UnitGetType(pUnit);
       if (eUnitType == UNIT_MONSTER && UnitGetType(pRosterUnit) == eUnitType && D2Common::PATH::Path::IsAllyOf(pUnit, pRosterUnit)) {
         return 0;
       }

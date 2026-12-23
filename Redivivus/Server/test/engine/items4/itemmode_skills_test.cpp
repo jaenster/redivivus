@@ -13,7 +13,7 @@ namespace Inv = D2Common::INVENTORY::Inventory;
 namespace IMode = D2Game::ITEMS::ItemMode;
 
 // Takes the item off its body location and frees it.
-void Strip(UNIT * pUnit, eD2BodyLoc eLoc) {
+void Strip(UNIT * pUnit, EINVBODYLOC eLoc) {
     UNIT * pItem = Inv::GetItemByGridOffset(pUnit->pInventory, eLoc);
     if (!pItem) {
         return;

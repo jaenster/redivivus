@@ -7,9 +7,9 @@
 #include "Redivivus/Server/test/engine/engine_world.h"
 
 #include "Redivivus/Server/PandemoniumEvent.h"
-#include "Source/D2Common/D2RoomExStrc.h"
+#include "Source/D2Common/DRLG_ROOM.h"
 #include "Source/D2Common/ROOM.h"
-#include "Source/D2Common/Drlg/D2DrlgLevelStrc.h"
+#include "Source/D2Common/Drlg/DRLG_LEVEL.h"
 #include "Source/D2Common/Drlg/Preset.h"
 #include "Source/D2Game/Game/Server.h"
 #include "Source/D2Game/Monster/Monsters.h"
@@ -106,8 +106,8 @@ struct Preset {
 // and populated as the frame loop does it (SetSomeRoomFlags): once a game.
 std::vector<Preset> MakeLevel(::SGAMEDATA * pGame, UNIT * pUnit) {
     std::vector<Preset> aPresets;
-    D2DrlgLevelStrc * pLevel = D2Common::Units::UnitGetRoom(pUnit)->pRoomEx->ptDrlgLevel;
-    for (D2RoomExStrc * rx = pLevel->ptRoomFirst; rx; rx = rx->pRoomExNext) {
+    DRLG_LEVEL * pLevel = D2Common::Units::UnitGetRoom(pUnit)->pRoomEx->ptDrlgLevel;
+    for (DRLG_ROOM * rx = pLevel->ptRoomFirst; rx; rx = rx->pRoomExNext) {
         ROOM * pRoom = D2Common::DUNGEON::Dungeon::InitRoomEx(rx);
         if (pRoom && !(pRoom->eFlags & 1)) {
             for (D2PresetUnitStrc * p = rx->pPresetUnit; p; p = p->pPresetUnitNext) {

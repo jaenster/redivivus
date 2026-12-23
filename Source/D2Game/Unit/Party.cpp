@@ -464,7 +464,7 @@ static inline void __stdcall sGoldCalculations(::UNIT * pUnit, int * pnGoldAccep
 // 1.14d mac: 002772fc
 void __fastcall BroadcastAutomapAllyPartyInfo(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2UnitPartyControlSubSub* pSubSub;
-    D2ClientStrc* pClient = SUnit::UnitGetClient(pUnit, ".\\UNIT\\Party.cpp", 0x24f);
+    SCLIENT* pClient = SUnit::UnitGetClient(pUnit, ".\\UNIT\\Party.cpp", 0x24f);
     uint16_t nPartyId = SUnit::GetPartyId(pUnit);
     if (nPartyId == 0xffff) {
       return;

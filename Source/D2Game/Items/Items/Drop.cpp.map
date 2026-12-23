@@ -1720,7 +1720,7 @@
         "eD2ItemFlag",
         "eD2ItemQuality",
         "eD2ItemTypes",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uD2UnitMode",
         "uint16_t",
@@ -2339,7 +2339,7 @@
         "RefreshQuantity"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2ItemGenContextStrc",
         "D2ItemsTableStrc",
         "D2ItemsTxt",
@@ -2833,7 +2833,7 @@
         "RefreshDurability"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SeedStrc",
         "UNIT",
         "SGAMEDATA",
@@ -3123,7 +3123,7 @@
         "SGAMEDATA",
         "eD2ItemQuality",
         "eD2ItemTypes",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int16_t",
         "int32_t",
         "uint16_t",

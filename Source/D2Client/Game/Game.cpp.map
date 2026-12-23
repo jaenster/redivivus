@@ -1072,7 +1072,7 @@
         "AutoMapUpdate"
       ],
       "usedTypes": [
-        "D2DrlgStrc",
+        "DRLG",
         "ROOM"
       ],
       "dh": "cb1e13b9"

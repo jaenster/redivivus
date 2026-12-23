@@ -35,7 +35,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "821c965e",
@@ -63,7 +63,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "11a826da",
@@ -91,7 +91,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "d5282606",
@@ -254,7 +254,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -995,7 +995,7 @@
         "ROOM *",
         "D2SoundEnvironTxt",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -1030,7 +1030,7 @@
       "usedTypes": [
         "D2MonSoundsTxt",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "a76f8a68",
@@ -1072,8 +1072,8 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2Sounds",
-        "eD2UnitType",
+        "ESOUND",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -1159,7 +1159,7 @@
       "usedTypes": [
         "D2MonSoundsTxt",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "0ef94195",
@@ -1234,7 +1234,7 @@
       "usedTypes": [
         "D2MonSoundsTxt",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "66ad64b9",
@@ -1264,7 +1264,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2Sounds",
+        "ESOUND",
         "int32_t"
       ],
       "dh": "5586ca09",
@@ -1302,7 +1302,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2Sounds",
+        "ESOUND",
         "int32_t"
       ],
       "dh": "f5c8e21f",
@@ -1358,8 +1358,8 @@
         "D2MonSoundsTxt",
         "ROOM",
         "UNIT",
-        "eD2Sounds",
-        "eD2UnitType",
+        "ESOUND",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -1401,8 +1401,8 @@
       "usedTypes": [
         "D2MonSoundsTxt",
         "UNIT",
-        "eD2Sounds",
-        "eD2UnitType",
+        "ESOUND",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -1440,7 +1440,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2Sounds",
+        "ESOUND",
         "uint32_t"
       ],
       "dh": "a5211fa5",
@@ -1475,8 +1475,8 @@
         "D2MonSoundsTxt",
         "UNIT",
         "eD2MonsterAnimMode",
-        "eD2Sounds",
-        "eD2UnitType",
+        "ESOUND",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -1514,7 +1514,7 @@
       "usedTypes": [
         "D2MonSoundsTxt",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "c02805f1",
@@ -1551,7 +1551,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2Sounds",
+        "ESOUND",
         "int32_t",
         "uint16_t",
         "uint32_t"
@@ -1603,8 +1603,8 @@
         "D2StatListExStrc",
         "UNIT",
         "eD2Skills",
-        "eD2Sounds",
-        "eD2UnitType",
+        "ESOUND",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -1648,7 +1648,7 @@
       "usedTypes": [
         "D2MonSoundsTxt",
         "UNIT",
-        "eD2Sounds",
+        "ESOUND",
         "int32_t"
       ],
       "dh": "a89f18f8",
@@ -1737,8 +1737,8 @@
       "usedTypes": [
         "D2MonSoundsTxt",
         "UNIT",
-        "eD2Sounds",
-        "eD2UnitType",
+        "ESOUND",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -1779,8 +1779,8 @@
       "usedTypes": [
         "D2MonSoundsTxt",
         "UNIT",
-        "eD2Sounds",
-        "eD2UnitType",
+        "ESOUND",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -1822,7 +1822,7 @@
       "usedTypes": [
         "D2MonSoundsTxt",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "c6269916",

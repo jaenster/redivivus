@@ -358,7 +358,7 @@ D2MapAIStrc * * __stdcall GetMonsterMapAi(::UNIT * pMonster) {
 }
 
 // 1.14d mac: 001a1c58
-void __fastcall AssignMinionOwner(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nOwnerGUID, eD2UnitType eOwnerType, int32_t bIsLeader, BOOL bTransferBoss) {
+void __fastcall AssignMinionOwner(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nOwnerGUID, UNIT_TYPE eOwnerType, int32_t bIsLeader, BOOL bTransferBoss) {
     if (D2Common::Units::GetTypeInline(pUnit) != UNIT_MONSTER) {
       return;
     }
@@ -594,7 +594,7 @@ void __fastcall CallForEachMinion(::UNIT * pUnit, void * pContext, void * pArgum
 using ::D2Common::Units::GetTypeInline;
 
 // 1.14d mac: 001a2002
-void __fastcall GetAndRemoveMinionList(::UNIT * pUnit, int * pOwnerId, eD2UnitType * pType, uint32_t * nFlagBit1, uint32_t * nFlagBit2, D2MonsterDataMinionList * * pMinionList) {
+void __fastcall GetAndRemoveMinionList(::UNIT * pUnit, int * pOwnerId, UNIT_TYPE * pType, uint32_t * nFlagBit1, uint32_t * nFlagBit2, D2MonsterDataMinionList * * pMinionList) {
     D2AiGeneralStrc* pAiGeneral;
     if (GetTypeInline(pUnit) != UNIT_MONSTER) {
       *pOwnerId = -1;
@@ -622,7 +622,7 @@ void __fastcall GetAndRemoveMinionList(::UNIT * pUnit, int * pOwnerId, eD2UnitTy
 }
 
 // 1.14d mac: 001a208c
-void __fastcall ReplaceMinionList(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nUnitGUID, eD2UnitType eUnitType, int32_t bIsLeader, BOOL bTransferBoss, D2MonsterDataMinionList * pMinionList) {
+void __fastcall ReplaceMinionList(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nUnitGUID, UNIT_TYPE eUnitType, int32_t bIsLeader, BOOL bTransferBoss, D2MonsterDataMinionList * pMinionList) {
     // codegen-chosen: the type test through a null-guarded temporary
     const int nUnitType = !pUnit ? NUM_UNITTYPE : pUnit->eType;
     if (nUnitType != UNIT_MONSTER) {

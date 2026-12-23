@@ -294,7 +294,7 @@
         "D2MonStatsTxt",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -1671,7 +1671,7 @@
         "UNIT",
         "SGAMEDATA",
         "eD2PlayerAnimMode",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -1743,7 +1743,7 @@
         "UNIT",
         "SGAMEDATA",
         "eD2PlayerAnimMode",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -2230,7 +2230,7 @@
         "D2AiParamStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "a30cf79a",
@@ -2420,7 +2420,7 @@
         "ROOM",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -2639,7 +2639,7 @@
         "D2SeedStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "int64_t",
         "uint32_t"
@@ -3803,7 +3803,7 @@
         "D2AiParamStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType"
+        "UNIT_TYPE"
       ],
       "dh": "b63b24d3",
       "paramStorage": [
@@ -4062,7 +4062,7 @@
         "eD2CollisionShapeType",
         "eD2LevelId",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -4164,7 +4164,7 @@
         "UNIT",
         "SGAMEDATA",
         "eAct",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "fpAiTargetPredicate",
         "int32_t",
         "uint32_t"
@@ -4240,7 +4240,7 @@
         "D2MonsterAiCmdStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -4306,7 +4306,7 @@
         "eD2CollisionShapeType",
         "eD2LevelId",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint64_t"
@@ -4538,7 +4538,7 @@
         "D2AiParamStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType"
+        "UNIT_TYPE"
       ],
       "dh": "82c9e829",
       "paramStorage": [
@@ -4857,7 +4857,7 @@
         "UNIT",
         "SGAMEDATA",
         "eD2PlayerAnimMode",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int64_t",
         "uint32_t"
       ],
@@ -5606,7 +5606,7 @@
         "SGAMEDATA",
         "eD2Skills",
         "eD2UnitStat",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -6156,7 +6156,7 @@
         "UNIT",
         "SGAMEDATA",
         "eD2PlayerAnimMode",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "int64_t",
         "uint32_t"
@@ -6279,7 +6279,7 @@
         "D2SeedStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint64_t"
@@ -6470,13 +6470,13 @@
       ],
       "usedTypes": [
         "D2AiParamStrc",
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdNpcHailStartStrc",
         "ROOM",
         "D2SeedStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "int64_t",
         "uint16_t",
@@ -6960,7 +6960,7 @@
         "D2SkillStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "b3beb659",
@@ -7055,7 +7055,7 @@
         "D2SuperUniquesTxt",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int16_t",
         "int32_t",
         "uint32_t"
@@ -7151,7 +7151,7 @@
         "ROOM",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "da6ec213",

@@ -15,7 +15,7 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2ClientStrc;
+struct SCLIENT;
 struct D2ObjectInitFnArg;
 struct D2ObjectModeArg;
 struct D2ObjectRngShrines;
@@ -88,7 +88,7 @@ struct D2ObjectRngStrc * __fastcall GetObjectLevelRng(::SGAMEDATA * pGame, eD2Le
 struct D2SeedStrc * __fastcall GetObjectControlSeed(::SGAMEDATA * pGame, struct ROOM * pRoom);
 struct D2ObjectRngShrines * __fastcall GetShrinesRng(::SGAMEDATA * pGame);
 void __fastcall IncrementObjectTypeCount(::SGAMEDATA * pGame, uint32_t nObjectType);
-void __fastcall SendChat(struct D2ClientStrc * pClient, char * * ppMessage);
+void __fastcall SendChat(struct SCLIENT * pClient, char * * ppMessage);
 void __thiscall SendDebugMessageToEveryone(::SGAMEDATA * pThis, char * pMessage);
 // @sourcefile .\OBJECTS\objrgn.cpp
 void __fastcall AllocObjectControlSub0x1110(::SGAMEDATA * pGame, struct UNIT * pUnit, struct ROOM * pRoom);

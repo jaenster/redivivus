@@ -35,7 +35,7 @@ constexpr int kCasket = 1;    // objects.txt row 1: Restore 1, RestoreVirgins 0
 constexpr int kPortal = 0x3b; // objects.txt row 59, TownPortal: SaveOrFreeUnit keeps it (save_and_unlink)
 
 UNIT * Find(int eType, uint32_t nGuid) {
-    return SUnit::FindUnitFromTable(GetWorld()->pGame, (eD2UnitType)eType, nGuid);
+    return SUnit::FindUnitFromTable(GetWorld()->pGame, (UNIT_TYPE)eType, nGuid);
 }
 
 int X(UNIT * p) {

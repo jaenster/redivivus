@@ -27,7 +27,7 @@
 #include "Redivivus/Replay/recorder/redivivus_recorder.h"
 
 #include "Source/globals/globals.h"
-#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/SCLIENT.h"
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Common/D2UnitStrc.h"
 #include "Source/D2Common/Drlg/Path.h"
@@ -127,7 +127,7 @@ void PickQuestSet(::SGAMEDATA * pGame) {
 // game), then moved to the Blood Moor.
 struct Session {
     ::SGAMEDATA * pGame = nullptr;
-    D2ClientStrc * pClient = nullptr;
+    SCLIENT * pClient = nullptr;
     UNIT * pUnit = nullptr;
     std::unique_ptr<EngineTest::WildernessScope> pWild;
     uint8_t aReceive[Replay::kPacketBufferSize] = {};
@@ -202,7 +202,7 @@ struct Session {
     void Frame() {
         // A read on the game's behalf: captured like the game's own (ReplayClock.h).
         const uint32_t nNow = Replay::Clock::TickCount();
-        for (D2ClientStrc * p = pGame->pClient; p; p = p->pNext) {
+        for (SCLIENT * p = pGame->pClient; p; p = p->pNext) {
             p->dwTimeOut = nNow;
         }
         pGame->dwStatsTick = 0x400;
@@ -529,7 +529,7 @@ constexpr uint32_t kPerturbValue = 0x5a5a5a5au;
 
 // The fields the clock feeds each frame, by their last name: SGAMEDATA.dwTickCount and
 // dwCycleCount/dwCycleLastSecond (ServerGameLoop from GetTickCount), dwLastActivityTime
-// (GetHighResolutionTime), D2ClientStrc.dwTimeOut (the harness, GetTickCount), and
+// (GetHighResolutionTime), SCLIENT.dwTimeOut (the harness, GetTickCount), and
 // D2UnitDataPlayerStrc.dwPosHistoryTick (GetTickCount on a move).
 bool ClockFed(const std::string & sPath) {
     static const char * const aNames[] = {"dwTickCount", "dwCycleCount", "dwCycleLastSecond", "dwLastActivityTime", "dwTimeOut",
@@ -1522,7 +1522,7 @@ TEST_CASE_FIXTURE(ReplayIsolation, "replay: a roof tile's coord-list pointer is 
     TreeHostScope tHost;
     Session s;
     REQUIRE(s.Join("rooftile"));
-    D2RoomExStrc * pRoomEx = nullptr;
+    DRLG_ROOM * pRoomEx = nullptr;
     for (ROOM * pRoom = s.pGame->pAct[0] ? s.pGame->pAct[0]->pRoom : nullptr; pRoom && !pRoomEx; pRoom = pRoom->pDrlgRoomNext) {
         if (pRoom->pRoomEx && pRoom->pRoomEx->pRoomTiles && pRoom->pRoomTiles == &pRoom->pRoomEx->pRoomTiles->sRoomTiles) {
             pRoomEx = pRoom->pRoomEx;
@@ -2320,7 +2320,7 @@ OriginalGame ReplayOriginal(const std::string & sLog, uint32_t nLimit) {
     // with it in the game (a log that ends at the leave has freed it); after the report, so a fault
     // in the leave does not take the report with it. Its saves there have no recorded counterpart.
     s.pClient = nullptr;
-    for (D2ClientStrc * pc = s.pGame->pClient; pc; pc = pc->pNext) {
+    for (SCLIENT * pc = s.pGame->pClient; pc; pc = pc->pNext) {
         if (pc->nClientNo == nClientId) {
             s.pClient = pc;
         }

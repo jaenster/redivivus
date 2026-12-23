@@ -41,7 +41,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "98bf2da0",

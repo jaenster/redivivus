@@ -8,11 +8,11 @@
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Common/D2Common.h"
 #include "Source/D2Common/ROOM.h"
-#include "Source/D2Common/D2RoomExStrc.h"
+#include "Source/D2Common/DRLG_ROOM.h"
 #include "Source/D2Common/Dungeon/Dungeon.h"
-#include "Source/D2Common/Drlg/D2DrlgActStrc.h"
+#include "Source/D2Common/Drlg/ACT.h"
 #include "Source/D2Common/Drlg/D2DrlgDeleteStrc.h"
-#include "Source/D2Common/Drlg/D2DrlgLevelStrc.h"
+#include "Source/D2Common/Drlg/DRLG_LEVEL.h"
 #include "Source/D2Common/Collision.h"
 #include "Source/D2Game/Game/Level.h"
 #include "Source/Fog/Memory.h"
@@ -45,7 +45,7 @@ struct Room {
 };
 
 struct Act {
-    D2DrlgActStrc a;
+    ACT a;
     Act() { memset(&a, 0, sizeof(a)); }
 };
 
@@ -64,7 +64,7 @@ BOOL __stdcall StopAtFirst(ROOM *, void * pArgs) {
 // for the same loader): loaded for a case, removed again when it ends.
 struct World {
     ::SGAMEDATA * pGame;
-    D2DrlgActStrc * pAct;
+    ACT * pAct;
     ROOM * pRoom;
 };
 
@@ -95,7 +95,7 @@ World * GetWorld() {
     return &tWorld;
 }
 
-std::vector<ROOM *> ActRooms(D2DrlgActStrc * pAct) {
+std::vector<ROOM *> ActRooms(ACT * pAct) {
     std::vector<ROOM *> t;
     for (ROOM * p = pAct->pRoom; p; p = p->pDrlgRoomNext) {
         t.push_back(p);
@@ -104,13 +104,13 @@ std::vector<ROOM *> ActRooms(D2DrlgActStrc * pAct) {
 }
 
 struct LoadedNeighbours {
-    D2DrlgActStrc * pAct;
+    ACT * pAct;
     std::vector<ROOM *> tBefore;
     std::vector<ROOM *> tAdded;
     // Every neighbour cell's room after loading, whether this or an earlier case loaded it.
     std::vector<ROOM *> tNeighbours;
     explicit LoadedNeighbours(ROOM * pRoom) : pAct(pRoom->pDrlgAct), tBefore(ActRooms(pRoom->pDrlgAct)) {
-        D2DrlgLevelStrc * pLevel = pRoom->pRoomEx->ptDrlgLevel;
+        DRLG_LEVEL * pLevel = pRoom->pRoomEx->ptDrlgLevel;
         const int nLX = pLevel->sCoordinatesAndSize.WorldPosition.x;
         const int nLY = pLevel->sCoordinatesAndSize.WorldPosition.y;
         const int nLW = pLevel->sCoordinatesAndSize.WorldSize.x;
@@ -384,19 +384,19 @@ TEST_CASE("d2common: a room's tile arrays and the act's getters") {
     Act act;
     act.a.dwInitSeed = 0x1234;
     act.a.nLevelId = LEVEL_LutGholein;
-    act.a.pDrlg = (D2DrlgStrc *)0x4000;
+    act.a.pDrlg = (DRLG *)0x4000;
     act.a.pEnvironment = (D2DrlgEnvironmentStrc *)0x5000;
     act.a.pMemory = (D2PoolManagerStrc *)0x6000;
     CHECK(Dun::GetInitSeedFromAct(&act.a) == 0x1234);
     CHECK(Dun::GetTownLevelIdFromAct(&act.a) == LEVEL_LutGholein);
-    CHECK(Dun::GetDrlgFromAct(&act.a) == (D2DrlgStrc *)0x4000);
+    CHECK(Dun::GetDrlgFromAct(&act.a) == (DRLG *)0x4000);
     CHECK(Dun::DrlgEnvGetEnvironmentFromAct(&act.a) == (D2DrlgEnvironmentStrc *)0x5000);
     CHECK(Dun::GetMemPoolFromAct(&act.a) == (D2PoolManagerStrc *)0x6000);
     CHECK(Dun::GetTileDataFromAct(&act.a) == &act.a.sTileCache);
     Dun::SetActCallbackFunc(&act.a, nullptr);
     CHECK(act.a.pCallback == nullptr);
 
-    D2RoomExStrc * pEx = (D2RoomExStrc *)0x7000;
+    DRLG_ROOM * pEx = (DRLG_ROOM *)0x7000;
     p->pRoomEx = pEx;
     CHECK(Dun::GetRoomExFromRoom(p) == pEx);
     CHECK(Dun::GetRoomExFromRoom2(p) == pEx);
@@ -438,9 +438,9 @@ TEST_CASE("d2common: a room's client list stays sorted and grows four at a time"
     Room u(8, 0, 8, 8);
     ROOM * p = &t.r;
     p->pDrlgAct = &act.a;
-    D2ClientStrc * c[5];
+    SCLIENT * c[5];
     for (int i = 0; i < 5; ++i) {
-        c[i] = (D2ClientStrc *)(uintptr_t)(0x100 * (5 - i));  // 0x500, 0x400, ... 0x100
+        c[i] = (SCLIENT *)(uintptr_t)(0x100 * (5 - i));  // 0x500, 0x400, ... 0x100
     }
     for (int i = 0; i < 4; ++i) {
         Dun::DrlgRoomAddClientToRoom(p, c[i]);
@@ -451,12 +451,12 @@ TEST_CASE("d2common: a room's client list stays sorted and grows four at a time"
     CHECK(p->nNumClients == 5);
     CHECK(p->nMaxClients == 8);
     for (int i = 0; i < 5; ++i) {
-        CHECK(p->phClients[i] == (D2ClientStrc *)(uintptr_t)(0x100 * (i + 1)));
+        CHECK(p->phClients[i] == (SCLIENT *)(uintptr_t)(0x100 * (i + 1)));
     }
     CHECK(Dun::DrlgRoomGetIdleTicks(p) == 0);
 
     // A second room with a subset has no client the first lacks, and the other way round it does.
-    D2ClientStrc * aOther[2] = {c[0], c[2]};
+    SCLIENT * aOther[2] = {c[0], c[2]};
     u.r.phClients = aOther;
     u.r.nNumClients = 2;
     CHECK_FALSE(Dun::DrlgRoomHasUniqueClient(p, &u.r));
@@ -466,10 +466,10 @@ TEST_CASE("d2common: a room's client list stays sorted and grows four at a time"
 
     Dun::DrlgRoomRemoveClientFromRoom(p, c[2]);  // 0x300
     CHECK(p->nNumClients == 4);
-    CHECK(p->phClients[0] == (D2ClientStrc *)(uintptr_t)0x100);
-    CHECK(p->phClients[1] == (D2ClientStrc *)(uintptr_t)0x200);
-    CHECK(p->phClients[2] == (D2ClientStrc *)(uintptr_t)0x400);
-    CHECK(p->phClients[3] == (D2ClientStrc *)(uintptr_t)0x500);
+    CHECK(p->phClients[0] == (SCLIENT *)(uintptr_t)0x100);
+    CHECK(p->phClients[1] == (SCLIENT *)(uintptr_t)0x200);
+    CHECK(p->phClients[2] == (SCLIENT *)(uintptr_t)0x400);
+    CHECK(p->phClients[3] == (SCLIENT *)(uintptr_t)0x500);
     for (int i = 0; i < 5; ++i) {
         if (i != 2) {
             Dun::DrlgRoomRemoveClientFromRoom(p, c[i]);
@@ -493,7 +493,7 @@ TEST_CASE("d2common: an allocated room starts zeroed") {
 TEST_CASE("d2common: the shared game's Act I and its Blood Moor rooms") {
     DUNGEON_REQUIRE_WORLD();
     World * w = GetWorld();
-    D2DrlgActStrc * pAct = w->pAct;
+    ACT * pAct = w->pAct;
     // Level.cpp's EnsureDrlgActLoaded makes the act with the town's level and the game's seed.
     CHECK(Dun::GetTownLevelIdFromAct(pAct) == LEVEL_RogueEncampment);
     CHECK(Dun::GetInitSeedFromAct(pAct) == (int32_t)w->pGame->pInitSeed.nSeedLow);

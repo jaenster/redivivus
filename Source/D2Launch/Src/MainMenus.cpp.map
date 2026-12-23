@@ -2852,7 +2852,7 @@
         "sSetSelectedClassInINI"
       ],
       "usedTypes": [
-        "eD2PlayerClassID"
+        "PLAYER_CLASS"
       ],
       "dh": "bbcd759a",
       "paramStorage": [
@@ -4580,7 +4580,7 @@
       "usedTypes": [
         "D2CharSelStrc",
         "WCHAR",
-        "eD2PlayerClassID",
+        "PLAYER_CLASS",
         "eD2PlayerStatus",
         "int32_t",
         "uint16_t",

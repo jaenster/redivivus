@@ -16,7 +16,7 @@
 
 // Forward declarations
 struct D2BitBufferStrc;
-struct D2ClientStrc;
+struct SCLIENT;
 struct D2SCmdPresetTalkMessageListStrc;
 struct D2SCmdWelcomeBackStrc;
 struct D2InventoryStrc;
@@ -204,8 +204,8 @@ void __fastcall OnPlayerEnteredArea(::SGAMEDATA * pGame, int32_t ePreviousLevelI
 // Quest system hook called when a player disconnects. Iterates all items in the player's inventory looking for carried quest items (pItemTxt-&gt;bQuest != 0); for each found quest item fires fpQuestStateHandler[9] (the disconnect event handler) of the matching quest data node, validating the callback pointer with IsBadCodePtr first (halts on bad ptr). After the item loop, broadcasts quest event 10 (QUEST_EVENT_DISCONNECT_POST) to all quests via sDispatchBroadcast.
 void __fastcall OnPlayerDisconnect(::SGAMEDATA * pGame, struct UNIT * pPlayer);
 void __fastcall OnUnitInteraction(::SGAMEDATA * pGame, struct UNIT * pPlayer, struct UNIT * pUnit);
-// NOTE: Register param types inferred (medium confidence): pClient (ECX): D2ClientStrc *, pUnitStrc (EDX): UNIT *
-void __fastcall OnNpcInteraction(struct D2ClientStrc * pClient, struct UNIT * pUnitStrc, struct UNIT * pUnit, struct D2SCmdPresetTalkMessageListStrc * pGSPacketSrv0x27_Text);
+// NOTE: Register param types inferred (medium confidence): pClient (ECX): SCLIENT *, pUnitStrc (EDX): UNIT *
+void __fastcall OnNpcInteraction(struct SCLIENT * pClient, struct UNIT * pUnitStrc, struct UNIT * pUnit, struct D2SCmdPresetTalkMessageListStrc * pGSPacketSrv0x27_Text);
 // Takes THREE arguments and the entire 0x1c-byte frame (SUB ESP,0x1c) is ONE D2QuestArgStrc, which is also 28 bytes. The body fills it and hands it to sDispatchBroadcast in EDI:
 //   MOV [EBP-0x1c],ECX  -> questArg.pGame   (ECX)
 //   MOV [EBP-0x18],2    -> questArg.nEvent  (constant 2)
@@ -234,7 +234,7 @@ void __fastcall SetStateFlag(struct D2QuestDataStrc * pQuestData, int32_t nState
 void __fastcall OnNpcGossip(::SGAMEDATA * pGame, struct UNIT * pPlayer, uint32_t nNpcGUID, uint16_t nGossipIndex);
 int32_t __stdcall GetQuestSpecificDataPtr(::SGAMEDATA * pGame);
 uint32_t __stdcall CheckIntroductionFlagByInternalQuestId(::SGAMEDATA * pGame, eD2QuestsInternal nQuestNoInternal);
-void __fastcall SendGameQuestRecordPrepare(::SGAMEDATA * pGame, struct D2ClientStrc * pClient);
+void __fastcall SendGameQuestRecordPrepare(::SGAMEDATA * pGame, struct SCLIENT * pClient);
 // Server-side handler that determines whether an NPC wants to initiate a quest interaction with a player unit. Validates that pUnit is a player and that the target NPC's MonStats.interact flag is set. Iterates the game's quest list for the player's current act; for each quest calls pActiveFilter to check eligibility against the player's quest record. On first match, sends packet 0x8A (NpcWantsInteract) to the client and returns 1. Triggers fatal error if called with bad state (null quest-set, bad function pointer, null player data, null quest record).
 // @sourcefile .\QUESTS\QUESTS.CPP
 uint32_t __fastcall NpcWantsInteract(::SGAMEDATA * pGame, struct UNIT * pUnit, struct UNIT * pNpcUnit);

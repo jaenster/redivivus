@@ -98,7 +98,7 @@
       "usedTypes": [
         "D2DynamicPathStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -534,7 +534,7 @@
         "D2PathPointStrc",
         "D2PathTypeArg",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint16_t"
       ],

@@ -227,7 +227,7 @@
         "GetVisArrayFromLevelId"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "int32_t"
       ],
       "dh": "570ae36f",
@@ -259,7 +259,7 @@
       ],
       "usedTypes": [
         "D2DrlgLevelDataWildernessLevel",
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2DrlgOrthStrc",
         "D2DrlgVertexStrc",
         "eDrlgDirection",
@@ -293,7 +293,7 @@
       ],
       "usedTypes": [
         "D2DrlgLevelDataWildernessLevel",
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "int32_t",
         "uint32_t"
       ],
@@ -329,7 +329,7 @@
       ],
       "usedTypes": [
         "D2DrlgLevelDataWildernessLevel",
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "int32_t"
       ],
       "dh": "995fd14e",
@@ -364,7 +364,7 @@
       ],
       "usedTypes": [
         "D2DrlgLevelDataWildernessLevel",
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "int32_t"
       ],
       "dh": "754c86f0",
@@ -398,7 +398,7 @@
         "GetGridFlags"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "int32_t",
         "uint32_t"
       ],
@@ -433,7 +433,7 @@
         "GetGridFlags"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "int32_t",
         "uint32_t"
       ],
@@ -471,7 +471,7 @@
       ],
       "usedTypes": [
         "D2DrlgLevelDataWildernessLevel",
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2LvlPrestTxt",
         "int32_t",
         "uint32_t"
@@ -522,7 +522,7 @@
       ],
       "usedTypes": [
         "D2DrlgLevelLinkNodeStrc",
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2LvlPrestTxt",
         "D2PoolManagerStrc",
         "int32_t",
@@ -560,7 +560,7 @@
       "usedTypes": [
         "D2DrlgGridStrc",
         "D2DrlgLevelDataWildernessLevel",
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "int32_t"
       ],
       "dh": "21829591",
@@ -608,7 +608,7 @@
       ],
       "usedTypes": [
         "D2DrlgCoordStrc",
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2SeedStrc",
         "int32_t",
         "uint32_t"
@@ -657,7 +657,7 @@
         "SpawnOutdoorLevelPresetEx"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2SeedStrc",
         "int32_t",
         "int64_t",
@@ -707,7 +707,7 @@
       ],
       "usedTypes": [
         "D2DrlgLevelDataWildernessLevel",
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "int32_t",
         "int64_t",
         "uint32_t",
@@ -747,7 +747,7 @@
       ],
       "usedTypes": [
         "D2DrlgLevelDataWildernessLevel",
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "int32_t",
         "int64_t",
         "uint32_t"
@@ -777,7 +777,7 @@
       ],
       "usedTypes": [
         "D2DrlgLevelDataWildernessLevel",
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2SeedStrc",
         "int32_t",
         "int64_t",
@@ -847,7 +847,7 @@
       "usedTypes": [
         "D2DrlgCoordStrc",
         "D2DrlgLevelDataWildernessLevel",
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2DrlgMapStrc",
         "int32_t",
         "uint32_t"
@@ -874,7 +874,7 @@
         "GetAdjacentVertex"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2DrlgVertexStrc"
       ],
       "dh": "fa0327b9",
@@ -906,7 +906,7 @@
       ],
       "usedTypes": [
         "D2DrlgLevelDataWildernessLevel",
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2UnkOutdoorStrc",
         "int32_t"
       ],
@@ -943,7 +943,7 @@
       ],
       "usedTypes": [
         "D2DrlgLevelDataWildernessLevel",
-        "D2DrlgLevelStrc"
+        "DRLG_LEVEL"
       ],
       "dh": "d46d0b64",
       "paramStorage": [
@@ -978,7 +978,7 @@
       ],
       "usedTypes": [
         "D2DrlgLevelDataWildernessLevel",
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2PoolManagerStrc",
         "eAct",
         "int32_t"
@@ -1010,7 +1010,7 @@
         "FreeServerMemory"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2DrlgVertexStrc *",
         "D2PoolManagerStrc"
       ],
@@ -1041,7 +1041,7 @@
         "SpawnOutdoorLevelPresetEx"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc"
+        "DRLG_LEVEL"
       ],
       "dh": "01f645e4",
       "paramStorage": [
@@ -1066,7 +1066,7 @@
         "SpawnOutdoorLevelPreset"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc"
+        "DRLG_LEVEL"
       ],
       "dh": "b03c18de",
       "paramStorage": [
@@ -1091,7 +1091,7 @@
         "SpawnOutdoorLevelPresetEx"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "uint32_t"
       ],
       "dh": "20aebe86",
@@ -1122,7 +1122,7 @@
         "sBuildChaosSanctuary"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc"
+        "DRLG_LEVEL"
       ],
       "dh": "f2dbf73a",
       "paramStorage": [

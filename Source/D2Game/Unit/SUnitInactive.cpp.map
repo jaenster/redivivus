@@ -518,7 +518,7 @@
         "SGAMEDATA",
         "eAct",
         "eD2LevelId",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int16_t",
         "int32_t",
         "uint16_t",
@@ -780,7 +780,7 @@
       "usedTypes": [
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType"
+        "UNIT_TYPE"
       ],
       "dh": "33a29274",
       "paramStorage": [
@@ -946,7 +946,7 @@
         "UNIT",
         "SGAMEDATA",
         "eD2LevelId",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "09de8c3b",

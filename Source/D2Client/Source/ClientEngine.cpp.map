@@ -157,7 +157,7 @@
       "usedTypes": [
         "ROOM",
         "UNIT",
-        "eD2UnitType"
+        "UNIT_TYPE"
       ],
       "dh": "402c0db7"
     },
@@ -257,7 +257,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "39c0b25c",
@@ -361,7 +361,7 @@
         "ROOM",
         "D2SkillArgStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "27fc8f00",
@@ -452,7 +452,7 @@
         "ROOM",
         "D2SkillArgStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "7a887af6",
@@ -488,7 +488,7 @@
         "ROOM",
         "D2SkillArgStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "d999a864",
@@ -574,7 +574,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "c8e511f6",
@@ -604,7 +604,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "0b50b6d4",
@@ -634,7 +634,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "7291dfff",
@@ -719,7 +719,7 @@
       "usedTypes": [
         "ROOM",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "7e03214e"
@@ -957,7 +957,7 @@
       "usedTypes": [
         "ROOM",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "a1d7ea19",
@@ -1225,7 +1225,7 @@
         "UNIT",
         "UNIT *",
         "eD2PlayerAnimMode",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -1400,7 +1400,7 @@
         "D2ServerMessageHandleStrc",
         "UNIT",
         "eCollisionFlags",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -1452,7 +1452,7 @@
         "D2SeedStrc",
         "D2ServerMessageHandleStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -1543,7 +1543,7 @@
       "usedTypes": [
         "D2ServerMessageHandleStrc",
         "UNIT",
-        "eD2UnitType"
+        "UNIT_TYPE"
       ],
       "dh": "794f155d",
       "paramStorage": [
@@ -1572,7 +1572,7 @@
       "usedTypes": [
         "D2ServerMessageHandleStrc",
         "UNIT",
-        "eD2UnitType"
+        "UNIT_TYPE"
       ],
       "dh": "b6c47e35",
       "paramStorage": [
@@ -1629,7 +1629,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint32_t"
       ],
       "dh": "ac2bb279",
@@ -1737,7 +1737,7 @@
       "usedTypes": [
         "D2SeedStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "ffab7051",
@@ -1901,7 +1901,7 @@
         "ROOM",
         "UNIT",
         "eCollisionFlags",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -1943,7 +1943,7 @@
       "usedTypes": [
         "D2SeedStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "c91ad6f6",
@@ -2089,7 +2089,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "aca61ae2",
@@ -2117,7 +2117,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "99f875ff",
@@ -2145,7 +2145,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "7b4300b9",

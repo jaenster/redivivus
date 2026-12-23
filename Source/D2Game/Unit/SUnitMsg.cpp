@@ -2,7 +2,7 @@
 
 #include "Source/D2Game/Unit/SUnitMsg.h"
 #include "Source/D2Client/D2BattleNetEventCallbackTable.h"
-#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/SCLIENT.h"
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Client/Game/SCmd.h"
 #include "Source/D2Client/Unit/Monster.h"
@@ -23,7 +23,7 @@
 #include "Source/D2Common/DataTbls/DataTbls.h"
 #include "Source/D2Common/DataTbls/ItemStats.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.h"
-#include "Source/D2Common/Drlg/D2DrlgActStrc.h"
+#include "Source/D2Common/Drlg/ACT.h"
 #include "Source/D2Common/Drlg/Preset.h"
 #include "Source/D2Common/Inventory/Inventory.h"
 #include "Source/D2Common/Merc.h"
@@ -403,7 +403,7 @@ static inline int GetStateFlagWordCount() {
 
 // Send all active buff/debuff states for unit to client. Iterates state flags, encodes state list via bit buffer with per-state stat lists using ItemStatCost config. Sends via 0xA8 opcode.
 // 1.14d mac: 0028440d
-void __fastcall PlayerSendStateListToClient(::UNIT * pUnit, D2ClientStrc * pClient) {
+void __fastcall PlayerSendStateListToClient(::UNIT * pUnit, SCLIENT * pClient) {
     D2BitBufferStrc sBitBuffer;
     uint32_t aStateFlags[8];
     D2StatStrc aStats[16];
@@ -480,7 +480,7 @@ void __fastcall PlayerSendStateListToClient(::UNIT * pUnit, D2ClientStrc * pClie
 }
 
 // Send stat changes (buffs/debuffs) to client. Iterates state flags, checks which are new/ending, encodes changed stats into bit buffer with ItemStatCost config, sends via 0xA7/0xA8/0xA9 opcodes.
-void __fastcall PlayerSendStateDeltaToClient(::UNIT * pUnit, D2ClientStrc * pClient) {
+void __fastcall PlayerSendStateDeltaToClient(::UNIT * pUnit, SCLIENT * pClient) {
     if (!pUnit || !pClient) {
       return;
     }
@@ -489,7 +489,7 @@ void __fastcall PlayerSendStateDeltaToClient(::UNIT * pUnit, D2ClientStrc * pCli
     int* pGfxFlags = D2Common::DATATBLS::ItemStats::StatesAssertGetGfxFlags(pUnit);
     const int nFlagWordCount = GetStateFlagWordCount();
     memcpy(aStateFlags, pGfxFlags, nFlagWordCount * sizeof(aStateFlags[0]));
-    const eD2UnitType eUnitType = UnitGetType(pUnit);
+    const UNIT_TYPE eUnitType = UnitGetType(pUnit);
     const uint32_t nUnitGUID = UnitGetId(pUnit);
     for (int i = 0, nStateBase = 0; i < nFlagWordCount; i++, nStateBase += 32) {
       int nBit = Fog::SMem::GetLowestSetBitIndex(aStateFlags[i]);
@@ -555,7 +555,7 @@ void __fastcall PlayerSendStateDeltaToClient(::UNIT * pUnit, D2ClientStrc * pCli
     }
 }
 
-void __fastcall PlayerSendStateUpdate(::UNIT * pUnit, D2ClientStrc * pClient, int32_t nStateUpdateType) {
+void __fastcall PlayerSendStateUpdate(::UNIT * pUnit, SCLIENT * pClient, int32_t nStateUpdateType) {
     if (nStateUpdateType) {
       PlayerSendStateListToClient(pUnit, pClient);
       return;
@@ -564,7 +564,7 @@ void __fastcall PlayerSendStateUpdate(::UNIT * pUnit, D2ClientStrc * pClient, in
     PlayerSendStateDeltaToClient(pUnit, pClient);
 }
 
-void __fastcall PlayerSendOverlayToClient(::UNIT * pUnit, D2ClientStrc * pClient) {
+void __fastcall PlayerSendOverlayToClient(::UNIT * pUnit, SCLIENT * pClient) {
     D2StatListExStrc* pOverlayStatList = D2Common::Stats::StatsEx::GetStatsByFlags(pUnit, 0x80);
     if (!pOverlayStatList) {
       return;
@@ -579,13 +579,13 @@ void __fastcall PlayerSendOverlayToClient(::UNIT * pUnit, D2ClientStrc * pClient
 }
 
 // 1.14d mac: 00284c80
-void __fastcall SendRemoveObject(::UNIT * pItem, D2ClientStrc * pClient) {
-    GAME::SCmd::SendRemoveUnit(pClient, 10, (eD2UnitType)(uint8_t)(char)UnitGetType(pItem), UnitGetId(pItem));
+void __fastcall SendRemoveObject(::UNIT * pItem, SCLIENT * pClient) {
+    GAME::SCmd::SendRemoveUnit(pClient, 10, (UNIT_TYPE)(uint8_t)(char)UnitGetType(pItem), UnitGetId(pItem));
 }
 
 // Sends a unit's hover-text (name tag) to a specific client. If the unit has a D2HoverTextStrc, checks whether the viewing player has hostile/party relationship flags; if allowed, formats a 0x26 chat packet with language code and copies the hover message string. If the unit has no hover text, falls back to sending a 0x76 unit-type/GUID packet to clear the hover display.
 // 1.14d mac: 002842c0
-void __fastcall PlayerSendHoverTextToClient(::UNIT * pUnit, D2ClientStrc * pClient) {
+void __fastcall PlayerSendHoverTextToClient(::UNIT * pUnit, SCLIENT * pClient) {
     if (pUnit && pUnit->pHoverText) {
       D2HoverTextStrc* pHoverText = pUnit->pHoverText;
       GAME::Clients::GetGame(pClient);
@@ -599,7 +599,7 @@ void __fastcall PlayerSendHoverTextToClient(::UNIT * pUnit, D2ClientStrc * pClie
       D2SCmdChatStartStrc sPacket;
       memset(&sPacket, 0, sizeof(sPacket));
       sPacket.nUnitGUID = D2Common::Units::GetGUIDInline(pUnit);
-      const eD2UnitType eUnitType = D2Common::Units::GetTypeInline(pUnit);
+      const UNIT_TYPE eUnitType = D2Common::Units::GetTypeInline(pUnit);
       sPacket.nPacketId = 0x26;
       sPacket.nMsgSubType = (uint8_t)eUnitType;
       sPacket.szName[0] = '\0';
@@ -615,7 +615,7 @@ void __fastcall PlayerSendHoverTextToClient(::UNIT * pUnit, D2ClientStrc * pClie
 
 using ::D2Common::Units::GetTypeInline;
 
-void __fastcall SendSoundPacketToClient(::UNIT * pUnit, D2ClientStrc * pClient) {
+void __fastcall SendSoundPacketToClient(::UNIT * pUnit, SCLIENT * pClient) {
     D2SCmdPlaySoundStrc sPacket;
     ::UNIT* pUpdateUnit = pUnit->uSideData.pServerSide.pUpdateUnit;
     if (pUpdateUnit) {
@@ -835,13 +835,13 @@ void __fastcall QueueSetSkill(::UNIT * pMemory, int byTypeId, uint16_t wCoords, 
 
 // Drains a unit's outbound message queue and sends each pending packet to the given client. Iterates pUnit->pMsgFirst, dispatching on nPacketId: 0x23=SetSkill, 0x99=UnitCastSkill (targeted), 0x9A=UnitCastSkill (XY), 0x9E=MercAttribute, 0xA1=MercExperience, 0xA3=SkillAuraStat, 0xA4=BaalWaves, 0xA5=StateSkillMove, 0xAB=NpcHeal (only if attacker can legally attack the unit).
 // 1.14d mac: 00283fb9
-void __fastcall UnitQueuePacketSend(::UNIT * pUnit, D2ClientStrc * pClient) {
+void __fastcall UnitQueuePacketSend(::UNIT * pUnit, SCLIENT * pClient) {
     int32_t _byAttackerType;
     uint8_t byAttackerType;
     uint32_t dwSkillID;
     uint32_t bUpgradedLife;
     ::UNIT* pUnitEx;
-    eD2UnitType ePacketUnitType;
+    UNIT_TYPE ePacketUnitType;
     uint32_t dwAttackerGUID;
     uint8_t nSkillSlot;
     int32_t nCastDirection;
@@ -935,7 +935,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_4(::UNIT * p) {
 }
 
 // Server-side: sends the full set of init packets describing one unit (pUnit) to a single client when the unit enters that client's view. Switches on unit type: players get 0x59 AssignPlayer; monsters get 0xAC AddMonster plus seeded pierce stat, optional 0x98 EvilHut, and 0x21 oskill grants for each SendSkills bit; objects get 0x51 WorldObject and, for portals, 0x60 state and 0x82 ownership; missiles get a missile packet; ground items get 0x9C add/refresh. A second switch then sends follow-up state: player attributes/items/corpse-assign/state-list/mode/hover-text, monster updates and item lists, item drop packets. Halts via Fog ErrorManager if a player corpse's cursor item owner can't be found.
-void __fastcall SendInitUnitPacket(::SGAMEDATA * pGame, ::UNIT * pUnit, D2ClientStrc * pClient) {
+void __fastcall SendInitUnitPacket(::SGAMEDATA * pGame, ::UNIT * pUnit, SCLIENT * pClient) {
     const int32_t nClassId = !pUnit ? -1 : UnitGetClass(pUnit);
     POINT ptCoords;
     D2Common::Units::GetCoords(pUnit, &ptCoords);

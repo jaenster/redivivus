@@ -294,7 +294,7 @@ TEST_CASE("quests: framework OnMonsterKilled sends event 8 to the dead unit's qu
     REQUIRE(pAi != nullptr);
     if (pAi->pGame) {
         const int nOwnerWas = pAi->nOwnerGUIDEx;
-        const eD2UnitType eTypeWas = pAi->eOwnerTypeEx;
+        const UNIT_TYPE eTypeWas = pAi->eOwnerTypeEx;
         pAi->nOwnerGUIDEx = (int)UnitGetId(tPlayer.pUnit);
         pAi->eOwnerTypeEx = UNIT_PLAYER;
         SpyCalls().clear();
@@ -316,7 +316,7 @@ TEST_CASE("quests: framework OnMonsterKilled sends event 8 to the dead unit's qu
     REQUIRE(SpyCalls().size() == 1);
     UNIT * pExpected = nullptr;
     if (pGame->nGameType == SGAMETYPE_SINGLEPLAYER) {
-        D2ClientStrc * pFirst = D2Game::GAME::Clients::GetFirstClientOfGame(pGame);
+        SCLIENT * pFirst = D2Game::GAME::Clients::GetFirstClientOfGame(pGame);
         pExpected = pFirst ? D2Game::GAME::Clients::ClientGetControlUnit(pFirst, 0) : nullptr;
     }
     CHECK(SpyCalls()[0].pPlayer == pExpected);

@@ -155,7 +155,7 @@ static void __fastcall SendQuestStatePacket(uint8_t bStateByte, D2QuestDataStrc 
     aPacketFrame.nFilterStatus = bStateByte;
     aPacketFrame.nPacketId = ']';
     aPacketFrame.nQuestId = '\x10';
-    D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pQuestArgs->pPlayer, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q2.cpp", 0x238);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pQuestArgs->pPlayer, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q2.cpp", 0x238);
     GAME::SCmd::SendQuestState(pClient, &aPacketFrame);
 }
 

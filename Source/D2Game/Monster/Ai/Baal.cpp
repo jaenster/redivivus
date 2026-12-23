@@ -537,7 +537,7 @@ static int32_t __stdcall sEvaluateCombatAction(::UNIT * pUnit, ::SGAMEDATA * pGa
     int32_t eCollisionFlag;
     BOOL bInThroneRoom;
     BOOL bVeryFarFromAnchor;
-    eD2UnitType eUnitType;
+    UNIT_TYPE eUnitType;
     eD2CollisionShapeType nCollisionWidth;
     int nCombatAiState = pAiGeneral->nArgs[0];
     if (nCombatAiState) {
@@ -828,7 +828,7 @@ void __fastcall ResetInfernoAndReattach(::SGAMEDATA * pGame, ::UNIT * pUnit, D2A
 // Baal Crab (Baal's crab minion) AI tick. Selects best target via SelectTargetBaal, stores an anchor position AI-cmd (id=10) on first tick, then calls sEvaluateCombatAction to choose an action and ExecuteAction to perform it. Schedules next tick in 25 frames (RestartAiThink 0x19).
 // 1.14d mac: 0019fa16
 void __fastcall ThinkBaalCrab(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * pAiParam) {
-    eD2UnitType eUnitType;
+    UNIT_TYPE eUnitType;
     int nCandidateCount = 0;
     int nBestScore = 0;
     ::SGAMEDATA* pGameSaved = pGame;
@@ -876,7 +876,7 @@ void __fastcall SpawnTentacle(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     uint32_t aTentacleClassIds[3];
     eD2MonsterAnimMode aeAnimModes[3];
     POINT ptSpawn;
-    eD2UnitType eUnitType = UnitGetType(pUnit);
+    UNIT_TYPE eUnitType = UnitGetType(pUnit);
     long xValue;
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       xValue = pUnit->pPath.pStaticPath->nPosX;

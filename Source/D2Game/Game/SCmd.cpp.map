@@ -22,7 +22,7 @@
         "memcpy"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2PacketListStrc",
         "uint8_t"
       ],
@@ -57,7 +57,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "uint8_t"
       ],
       "dh": "b5805fa8",
@@ -88,7 +88,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x",
         "SGAMEDATA",
         "uint8_t"
@@ -124,7 +124,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x",
         "uint16_t",
         "uint32_t",
@@ -173,7 +173,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv_CMD_BYTE_INT",
         "int32_t",
         "uint8_t"
@@ -213,7 +213,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdPortalFlagsStrc",
         "uint32_t",
         "uint8_t"
@@ -249,7 +249,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdUnitChangeStrc",
         "uint32_t",
         "uint8_t"
@@ -301,7 +301,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdUnitChangeIDStrc",
         "uint32_t",
         "uint8_t"
@@ -356,7 +356,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdUnitChangeXYStrc",
         "int32_t",
         "uint16_t",
@@ -418,7 +418,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x",
         "uint16_t",
         "uint32_t",
@@ -482,7 +482,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdUnitChangeXYPosStrc",
         "int32_t",
         "uint16_t",
@@ -555,12 +555,12 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2DynamicPathStrc",
         "D2GSPacketSrv0x",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -619,7 +619,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2DynamicPathStrc",
         "D2GSPacketSrv0x",
         "UNIT",
@@ -682,12 +682,12 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2DynamicPathStrc",
         "D2GSPacketSrv0x",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -753,7 +753,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2DynamicPathStrc",
         "D2GSPacketSrv0x",
         "UNIT",
@@ -818,7 +818,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdUnitChangeMonsterIDNoPathStrc",
         "uint32_t",
         "uint8_t"
@@ -870,7 +870,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x",
         "uint16_t",
         "uint32_t",
@@ -927,7 +927,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdUnitChangeMonsterIDPositionStrc",
         "uint16_t",
         "uint32_t",
@@ -988,7 +988,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdUnitChangeMonsterXYPositionStrc",
         "uint16_t",
         "uint32_t",
@@ -1053,7 +1053,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdUnitChangeMonsterNeutralStrc",
         "uint16_t",
         "uint32_t",
@@ -1098,7 +1098,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x",
         "uint16_t",
         "uint32_t",
@@ -1151,7 +1151,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x",
         "uint16_t"
       ],
@@ -1190,7 +1190,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x",
         "uint16_t"
       ],
@@ -1229,7 +1229,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x",
         "uint16_t",
         "uint32_t",
@@ -1287,7 +1287,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x",
         "UNIT",
         "SGAMEDATA",
@@ -1351,9 +1351,9 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdRemoveUnitStrc",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint32_t",
         "uint8_t"
       ],
@@ -1392,7 +1392,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdStatChangeControlExpDwordStrc",
         "uint32_t"
       ],
@@ -1430,7 +1430,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdStatChangeControlDwordStrc",
         "int32_t",
         "uint16_t",
@@ -1470,7 +1470,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x9E_0x9F_0xA",
         "UNIT",
         "int32_t",
@@ -1515,7 +1515,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x9E_0x9F_0xA",
         "UNIT",
         "int32_t",
@@ -1561,7 +1561,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0xA",
         "uint16_t",
         "uint32_t",
@@ -1626,7 +1626,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdHealthUpdateStrc",
         "uint32_t",
         "uint8_t"
@@ -1666,7 +1666,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0xA",
         "uint16_t",
         "uint32_t",
@@ -1710,7 +1710,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x",
         "int32_t",
         "uint16_t",
@@ -1761,7 +1761,7 @@
       ],
       "usedTypes": [
         "D2BitBufferStrc",
-        "D2ClientStrc",
+        "SCLIENT",
         "uint16_t",
         "uint32_t",
         "uint8_t"
@@ -1830,7 +1830,7 @@
       ],
       "usedTypes": [
         "D2BitBufferStrc",
-        "D2ClientStrc",
+        "SCLIENT",
         "uint16_t",
         "uint32_t",
         "uint8_t"
@@ -1891,7 +1891,7 @@
       ],
       "usedTypes": [
         "D2BitBufferStrc",
-        "D2ClientStrc",
+        "SCLIENT",
         "uint16_t",
         "uint32_t",
         "uint8_t"
@@ -1942,7 +1942,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x22_0x",
         "UNIT",
         "eD2Skills",
@@ -1991,7 +1991,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x22_0x",
         "UNIT",
         "SGAMEDATA",
@@ -2038,7 +2038,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x",
         "uint16_t",
         "uint32_t",
@@ -2097,7 +2097,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SkillListStrc",
         "D2SkillStrc",
         "UNIT",
@@ -2133,7 +2133,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x",
         "int32_t",
         "int8_t",
@@ -2203,7 +2203,7 @@
         "__security_check_cookie"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x",
         "D2SCmdChatStartStrc",
         "int32_t",
@@ -2240,7 +2240,7 @@
         "__security_check_cookie"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdSystemMsgStrc",
         "int32_t",
         "uint32_t",
@@ -2273,7 +2273,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x",
         "D2SCmdPresetTalkStrc"
       ],
@@ -2304,7 +2304,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x",
         "D2SCmdActTimeOfDayStrc"
       ],
@@ -2335,7 +2335,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "uint8_t"
       ],
       "dh": "f68102c5",
@@ -2375,7 +2375,7 @@
         "__security_check_cookie"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdNewClientStrc",
         "D2UnitDataPlayerStrc",
         "UNIT"
@@ -2411,7 +2411,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdRemoveClientStrc",
         "uint32_t"
       ],
@@ -2442,7 +2442,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "uint16_t",
         "uint8_t"
       ],
@@ -2474,7 +2474,7 @@
         "__security_check_cookie"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x",
         "D2SCmdTradeNameStrc"
       ],
@@ -2505,7 +2505,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdUpdatePetStrc",
         "uint16_t",
         "uint32_t",
@@ -2554,7 +2554,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x",
         "uint16_t",
         "uint32_t",
@@ -2611,7 +2611,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x",
         "uint32_t",
         "uint8_t"
@@ -2812,7 +2812,7 @@
         "GetYPosFromDynamicPathUnit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x7F_0x",
         "ROOM",
         "UNIT",
@@ -2856,7 +2856,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdItemUnitExStrc",
         "UNIT",
         "eD2ItemFlag",
@@ -2914,7 +2914,7 @@
         "SendItemUnitEx"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "eD2ItemFlag",
         "eInventoryPage",
@@ -2955,7 +2955,7 @@
         "SendItemUnitEx"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "eD2ItemFlag"
       ],
@@ -2994,7 +2994,7 @@
         "SendItemUnitEx"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "eD2ItemFlag"
       ],
@@ -3033,7 +3033,7 @@
         "SendItemUnitEx"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "eD2ItemFlag"
       ],
@@ -3072,7 +3072,7 @@
         "SendItemUnitEx"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "eD2ItemFlag"
       ],
@@ -3111,7 +3111,7 @@
         "SendItemUnitEx"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "eD2ItemFlag"
       ],
@@ -3156,7 +3156,7 @@
       ],
       "usedTypes": [
         "D2BitBufferStrc",
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "int32_t",
         "uint16_t",
@@ -3206,7 +3206,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdSetSpellIconStrc",
         "UNIT",
         "int32_t",
@@ -3257,7 +3257,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "uint32_t",
         "uint8_t"
@@ -3297,7 +3297,7 @@
         "SendItemUnitEx"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "eD2ItemFlag"
       ],
@@ -3336,7 +3336,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x",
         "UNIT",
         "uint32_t"
@@ -3368,7 +3368,7 @@
         "SendItemUnitEx"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "eD2ItemFlag"
       ],
@@ -3407,7 +3407,7 @@
         "SendItemUnitEx"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "eD2ItemFlag"
       ],
@@ -3446,7 +3446,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x",
         "UNIT"
       ],
@@ -3477,7 +3477,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x",
         "UNIT",
         "uint8_t"
@@ -3513,7 +3513,7 @@
         "SendItemUnitEx"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "eD2ItemFlag"
       ],
@@ -3552,7 +3552,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdSetItemBrokenStrc",
         "UNIT",
         "uint32_t"
@@ -3596,7 +3596,7 @@
         "SendItemUnitEx"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "eD2ItemFlag"
       ],
@@ -3635,7 +3635,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdSkillXYStrc",
         "int32_t",
         "uint16_t",
@@ -3704,7 +3704,7 @@
         "GetXSP1"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdSkillUnion",
         "ROOM",
         "ROOM *",
@@ -3773,7 +3773,7 @@
       ],
       "usedTypes": [
         "D2BitBufferStrc",
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x",
         "uint32_t",
         "uint8_t"
@@ -3821,7 +3821,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x",
         "int32_t",
         "uint8_t"
@@ -3865,7 +3865,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "uint8_t"
       ],
       "dh": "0bd9212d",
@@ -3895,7 +3895,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdQuestAlertStrc"
       ],
       "dh": "072c2e0c",
@@ -3925,7 +3925,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdTransactionResultsStrc",
         "int32_t",
         "uint8_t"
@@ -3973,7 +3973,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdPlaySoundStrc"
       ],
       "dh": "c43e279f",
@@ -4003,7 +4003,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdAddToMercenaryListStrc"
       ],
       "dh": "3cc54b5f",
@@ -4034,7 +4034,7 @@
         "__security_check_cookie"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdQuestDataStrc",
         "uint32_t",
         "uint8_t"
@@ -4066,7 +4066,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdQuestPicksStrc"
       ],
       "dh": "02431068",
@@ -4096,7 +4096,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "uint8_t"
       ],
       "dh": "124296f8",
@@ -4127,7 +4127,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x",
         "uint16_t",
         "uint32_t",
@@ -4168,7 +4168,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x",
         "uint16_t",
         "uint32_t",
@@ -4221,7 +4221,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x",
         "D2SCmdItemAcceptStrc"
       ],
@@ -4253,7 +4253,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x",
         "UNIT"
       ],
@@ -4284,7 +4284,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x",
         "uint8_t"
       ],
@@ -4316,7 +4316,7 @@
         "__security_check_cookie"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdWaypointListStrc",
         "uint8_t"
       ],
@@ -4347,7 +4347,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x",
         "uint16_t",
         "uint32_t"
@@ -4401,7 +4401,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x",
         "D2SCmdCreateMissileStrc"
       ],
@@ -4432,7 +4432,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x",
         "UNIT",
         "uint8_t"
@@ -4477,7 +4477,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x",
         "UNIT",
         "uint16_t",
@@ -4510,7 +4510,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdSyncHotkeysStrc",
         "int32_t",
         "uint32_t",
@@ -4555,7 +4555,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdLoadMonsterCofsStrc",
         "uint32_t"
       ],
@@ -4591,7 +4591,7 @@
         "__security_check_cookie"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2UnitDataPlayerStrc",
         "UNIT",
         "SGAMEDATA",
@@ -4636,7 +4636,7 @@
         "__security_check_cookie"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdTextDataStrc",
         "uint16_t"
       ],
@@ -4685,7 +4685,7 @@
         "__security_check_cookie"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x",
         "uint16_t",
         "uint8_t"
@@ -4727,7 +4727,7 @@
         "__security_check_cookie"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdTextDataStrc",
         "uint16_t"
       ],
@@ -4774,7 +4774,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdPlayerButtonStrc",
         "uint32_t"
       ],
@@ -4810,7 +4810,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdPlayerFlagsStrc",
         "UNIT",
         "SGAMEDATA"
@@ -4887,7 +4887,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdPlayerFlagsStrc",
         "UNIT",
         "uint16_t",
@@ -4929,7 +4929,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "SGAMEDATA",
         "uint8_t"
@@ -4999,7 +4999,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdPlayerPartyStrc",
         "UNIT"
       ],
@@ -5031,7 +5031,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "SGAMEDATA",
         "uint8_t"
@@ -5106,7 +5106,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdLinkDeadBodyStrc",
         "uint32_t"
       ],
@@ -5145,7 +5145,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdQuestEventTriggerStrc"
       ],
       "dh": "a2382d5e",
@@ -5175,7 +5175,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdNpcHailStartStrc"
       ],
       "dh": "8015315b",
@@ -5205,7 +5205,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdHeartbeatPingStrc",
         "int32_t"
       ],
@@ -5237,7 +5237,7 @@
         "__security_check_cookie"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x",
         "D2SCmdWelcomeBackStrc",
         "uint16_t",
@@ -5270,7 +5270,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x",
         "uint16_t",
         "uint32_t"
@@ -5306,7 +5306,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdDeadHirelingStrc",
         "uint16_t",
         "uint32_t"
@@ -5342,7 +5342,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "uint8_t"
       ],
       "dh": "eeebd8d0",
@@ -5368,7 +5368,7 @@
         "GetDispatchList"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2ClientVisibilityEntryStrc",
         "D2PacketListStrc",
         "uint16_t",
@@ -5397,7 +5397,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "int16_t",
         "uint32_t"
       ],
@@ -5433,7 +5433,7 @@
         "__security_check_cookie"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "int16_t",
         "int32_t"
       ],
@@ -5476,7 +5476,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0xA",
         "uint32_t",
         "uint8_t"
@@ -5516,7 +5516,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0xA",
         "uint32_t",
         "uint8_t"
@@ -5604,14 +5604,14 @@
       ],
       "usedTypes": [
         "D2BitBufferStrc",
-        "D2ClientStrc",
+        "SCLIENT",
         "D2DataTableTxtStrc",
         "D2ItemStatCostTxt",
         "D2StatListExStrc",
         "D2StatStrc",
         "UNIT",
         "eD2MonsterAnimMode",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int16_t",
         "int32_t",
         "uint16_t",
@@ -5650,7 +5650,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdWardenDataStrc",
         "int32_t",
         "uint32_t"
@@ -5686,7 +5686,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "uint8_t"
       ],
       "dh": "ff301000",
@@ -5726,7 +5726,7 @@
         "__security_check_cookie"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "SGAMEDATA",
         "uint16_t",
@@ -5776,7 +5776,7 @@
         "sQueuePacketForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdStatChangeControlDwordStrc",
         "uint32_t"
       ],
@@ -5817,7 +5817,7 @@
         "SendItemUnitEx"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "uint32_t"
       ],
@@ -5863,7 +5863,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdItemExStrc",
         "UNIT",
         "eD2ItemFlag",
@@ -5910,7 +5910,7 @@
         "SendItemEx"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "eD2ItemFlag"
       ],
@@ -5951,7 +5951,7 @@
         "SendItemEx"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "eD2ItemFlag",
         "int32_t"
@@ -5995,7 +5995,7 @@
         "SendItemEx"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "eD2ItemFlag",
         "int32_t"
@@ -6039,7 +6039,7 @@
         "SendItemEx"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "eD2ItemFlag",
         "int32_t"
@@ -6083,7 +6083,7 @@
         "SendItemEx"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "eD2ItemFlag",
         "int32_t"
@@ -6127,7 +6127,7 @@
         "SendItemEx"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "eD2ItemFlag",
         "int32_t"
@@ -6171,7 +6171,7 @@
         "SendItemEx"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "eD2ItemFlag",
         "int32_t"
@@ -6215,7 +6215,7 @@
         "SendItemEx"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "eD2ItemFlag",
         "int32_t"
@@ -6255,7 +6255,7 @@
         "SendItemEx"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "eD2ItemFlag"
       ],
@@ -6294,7 +6294,7 @@
         "SendItemEx"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "eD2ItemFlag"
       ],
@@ -6333,7 +6333,7 @@
         "SendItemEx"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT"
       ],
       "dh": "f567bdfe",
@@ -6372,7 +6372,7 @@
         "SetItemDataPage"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "eInventoryPage",
         "uint32_t",
@@ -6435,7 +6435,7 @@
         "SendSystemMsg"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdSystemMsgStrc"
       ],
       "paramStorage": [

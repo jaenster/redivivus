@@ -373,7 +373,7 @@ static int __stdcall sCltSetReviveGfx(eMissilesId eMissileId, eD2Skills eSkill, 
 static BOOL __stdcall sCltCreateMissileAtUnit(eMissilesId neMissilesId, eD2Skills eSkill, int32_t nSkillLevel, int32_t bSetDead, ::UNIT * pUnit) {
     int nY;
     int nX;
-    eD2UnitType eUnitType = UnitGetType(pUnit);
+    UNIT_TYPE eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nY = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -590,7 +590,7 @@ BOOL __fastcall CltStFuncSetParamsFromTargetPositionEMon(::UNIT * pUnit, eD2Skil
       return 0;
     }
 
-    eD2UnitType eTargetType = UnitGetType(pTarget);
+    UNIT_TYPE eTargetType = UnitGetType(pTarget);
     if (eTargetType == UNIT_OBJECT || (int)eTargetType > 3 && (int)eTargetType <= 5) {
       nPosX = pTarget->pPath.pStaticPath->nPosX;
     } else if (pTarget->pPath.pDynamicPath) {

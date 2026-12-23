@@ -88,7 +88,7 @@ BOOL __stdcall AreUnitsInNeighboredRooms(UNIT * pUnit, UNIT * pSrcUnit) {
 
 // Searches all rooms adjacent to pRoom for a unit matching eUnitType and nClassId. Gets the adjacent room list via DrlgRoomGetAdjacentRoomsList, then iterates each room's pUnitList chain comparing eUnitType and nClassId. Returns the first matching UNIT*, or NULL if not found. Halts with an internal error if pRoom is null.
 // 1.14d mac: 0018d856
-UNIT * __stdcall FindUnitInNeighboredRooms(ROOM * pRoom, eD2UnitType eUnitType, int32_t nClassId) {
+UNIT * __stdcall FindUnitInNeighboredRooms(ROOM * pRoom, UNIT_TYPE eUnitType, int32_t nClassId) {
     ROOM** ppAdjacentRooms;
     int nRoom;
     if (!pRoom) {

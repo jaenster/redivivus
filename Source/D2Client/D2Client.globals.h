@@ -21,8 +21,8 @@ struct ButtonWrapper;
 struct D2AutomapLayerStrc;
 struct D2BitBufferStrc;
 struct D2DialogStrc;
-struct D2DrlgActStrc;
-struct D2GameViewStrc;
+struct ACT;
+struct TVIEWDATA;
 struct D2Game_Line0x546 {
     operator uint64_t() const { return *reinterpret_cast<const uint64_t*>(this); }
 
@@ -179,10 +179,10 @@ namespace D2Client::GAME::Game {
 // lpCriticalSection parameter of EnterCriticalSection
 extern _RTL_CRITICAL_SECTION gHostGameStateCs;
 extern int ServerLoadingComplete;
-extern D2DrlgActStrc * ghAct;
+extern ACT * ghAct;
 extern D2Game_Line0x546 * D2GameGame0x546;
 extern uint32_t gnWeatherOverlayActId;
-extern D2GameViewStrc * D2GameView;
+extern TVIEWDATA * D2GameView;
 extern uint32_t gnAlwaysRun;
 // NAME IS WRONG - this is the accelerator table, not a "loaded" flag. It was typed `bool` while all
 // three of its accesses are dword: LoadLNG stores LoadAcceleratorsA(ghLngLibrary,0x64) here,

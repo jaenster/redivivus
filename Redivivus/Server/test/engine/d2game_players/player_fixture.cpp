@@ -5,7 +5,7 @@
 #include "Redivivus/Server/test/engine/d2game_players/player_fixture.h"
 
 #include "Source/globals/globals.h"
-#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/SCLIENT.h"
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Common/D2UnitStrc.h"
 #include "Source/D2Common/Dungeon/Dungeon.h"
@@ -198,7 +198,7 @@ void ClearUnitCollision(UNIT * pUnit) {
     if (!pRoom) {
         return;
     }
-    const eD2UnitType eType = UnitGetType(pUnit);
+    const UNIT_TYPE eType = UnitGetType(pUnit);
     const uint32_t eMode = pUnit->eAnimMode.eMonsterMode;
     // PlrMode.txt DT 0 / DD 17, MonMode.txt DT 0 / DD 12.
     const bool bCorpse = (eType == UNIT_PLAYER && (eMode == 0 || eMode == 17)) || (eType == UNIT_MONSTER && (eMode == 0 || eMode == 12));

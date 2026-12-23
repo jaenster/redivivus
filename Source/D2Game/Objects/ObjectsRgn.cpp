@@ -36,7 +36,7 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2ObjectControlSub0x1110) == 0x10, 
 
 #ifndef RECON_FPTD_fpForEachClientFn
 #define RECON_FPTD_fpForEachClientFn
-typedef void (__fastcall *fpForEachClientFn)(D2ClientStrc * pClient, void * pContext);
+typedef void (__fastcall *fpForEachClientFn)(SCLIENT * pClient, void * pContext);
 #endif
 
 namespace D2Game::Objects::ObjectsRgn {
@@ -159,7 +159,7 @@ void __fastcall IncrementObjectTypeCount(::SGAMEDATA * pGame, uint32_t nObjectTy
     }
 }
 
-void __fastcall SendChat(D2ClientStrc * pClient, char * * ppMessage) {
+void __fastcall SendChat(SCLIENT * pClient, char * * ppMessage) {
     GAME::SCmd::SendChatStart(pClient, (D2SCmdChatStartStrc*)*ppMessage);
 }
 
@@ -208,7 +208,7 @@ void __fastcall AllocObjectControlSub0x1110(::SGAMEDATA * pGame, ::UNIT * pUnit,
     int32_t nCoord;
     D2ObjectControlStrc* pObjectControl = pGame->pObjectControl;
     D2ObjectControlSub0x1110* pNewSub = D2_NEW_POOL_AT(pGame->pMemoryPool, D2ObjectControlSub0x1110, ".\\OBJECTS\\objrgn.cpp", 0x177);
-    eD2UnitType eUnitType = UnitGetType(pUnit);
+    UNIT_TYPE eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nCoord = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {

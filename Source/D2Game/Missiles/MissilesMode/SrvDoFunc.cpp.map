@@ -98,7 +98,7 @@
       "usedTypes": [
         "D2MissileSrvCollideCtxStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "d2db5e2f",

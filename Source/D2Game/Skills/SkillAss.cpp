@@ -738,7 +738,7 @@ static void __fastcall SpawnMissileRing(uint32_t dwUnused, int32_t pUnit, ::SGAM
 // result that is stored once, where the D2Common twin GetXPosFromDynamicPathUnitInline stores each arm.
 static inline int32_t GetXPosFromDynamicPathUnitOneExit(::UNIT * pUnit) {
     int32_t nXPos;
-    eD2UnitType eUnitType = pUnit->eType;
+    UNIT_TYPE eUnitType = pUnit->eType;
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nXPos = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -753,7 +753,7 @@ static inline int32_t GetXPosFromDynamicPathUnitOneExit(::UNIT * pUnit) {
 // GetYPosFromDynamicPathUnit in the same one-result form.
 static inline int32_t GetYPosFromDynamicPathUnitOneExit(::UNIT * pUnit) {
     int32_t nYPos;
-    eD2UnitType eUnitType = pUnit->eType;
+    UNIT_TYPE eUnitType = pUnit->eType;
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nYPos = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -1836,7 +1836,7 @@ BOOL __fastcall SrvStFuncBladeFury(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skill
 
       int32_t nExpireFrame = pGame->dwGameFrame + 21;
       int32_t nUnitGUID = D2Common::Units::GetGUIDInline(pUnit);
-      eD2UnitType eUnitType = D2Common::Units::GetTypeInline(pUnit);
+      UNIT_TYPE eUnitType = D2Common::Units::GetTypeInline(pUnit);
       pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nExpireFrame, eUnitType, nUnitGUID);
       if (!pStatList) {
         return 0;
@@ -2171,7 +2171,7 @@ void __fastcall OnConversionExpire(::UNIT * pUnit, eD2States eState, D2StatListE
 
 // Server-side application of the Conversion effect (Assassin/Druid "convert enemy to ally") to pUnit, cast by pUnit2 with skill data at pMindBlastArg. RNG-rolls success; on success allocates/refreshes a STATE_conversion statlist with an expiry frame (game frame + base + random duration), sets the OnConversionExpire callback, frees the converted unit's existing minions, sets it to alignment 2 (ally), retargets it, and creates a unit node. Also caps the convert's level/HP/maxhp against the caster via a STATE_conversion_save snapshot when the convert out-levels the caster. Returns 1 on success, 0 if the roll fails or stat allocation fails. Custom register calling convention (pUnit@ECX, pMindBlastArg@EAX).
 static BOOL __stdcall sApplyConversionToUnit(::UNIT * pUnit, ::SGAMEDATA * pGame, ::UNIT * pUnit2, D2MindBlastArgStrc * pMindBlastArg) {
-    eD2UnitType eOwnerUnitType;
+    UNIT_TYPE eOwnerUnitType;
     int nHpResultLo;
     int32_t nMaxHpShifted;
     int nHpScaledFull;

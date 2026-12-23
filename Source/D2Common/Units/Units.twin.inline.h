@@ -50,7 +50,7 @@ static D2_FORCEINLINE int32_t GetYPosFromDynamicPathUnitInline(UNIT * pUnit) {
 // VC8 at /Ob1 leaves a header inline with external linkage as a call. They live here, in the
 // header only their callers include, because unused statics in Units.inline.h shift VC8's
 // register and frame choices in unrelated functions of every TU that includes it.
-static inline eD2UnitType GetTypeInline(UNIT * pUnit) {
+static inline UNIT_TYPE GetTypeInline(UNIT * pUnit) {
     if (!pUnit) {
       return NUM_UNITTYPE;
     }

@@ -7,7 +7,7 @@
 #include "Redivivus/Server/test/engine/d2common/d2common_world.h"
 #include "Redivivus/Server/test/engine/d2game_players/player_fixture.h"
 
-#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/SCLIENT.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
 #include <string.h>

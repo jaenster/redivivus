@@ -31,7 +31,7 @@ struct D2BooksTxt;
 struct D2CUnitEventStrc;
 struct D2ChangedStatArrayStrc;
 struct D2CharStatsTxt;
-struct D2ClientStrc;
+struct SCLIENT;
 struct D2ColorsTxt;
 struct D2CompCodeTxt;
 struct D2CompositTxt;
@@ -41,7 +41,7 @@ struct D2CubeMainTxt;
 struct D2CubeOutputStrc;
 struct D2DataTableTxtStrc;
 struct D2DifficultyLevelsTxt;
-struct D2DrlgActStrc;
+struct ACT;
 struct D2DrlgActWarpsInfoStrc;
 struct D2DrlgAnimTileGridStrc;
 struct D2DrlgCoordListStrc;
@@ -59,7 +59,7 @@ union D2DrlgLevelDataUnion;
 struct D2DrlgLevelDataWildernessLevel;
 struct D2DrlgLevelLinkNodeStrc;
 struct D2DrlgLevelPlacementStrc;
-struct D2DrlgLevelStrc;
+struct DRLG_LEVEL;
 struct D2DrlgLevelWarpCoordinatesStrc;
 struct D2DrlgMapStrc;
 union D2DrlgOrthLinkUnion;
@@ -73,7 +73,7 @@ union D2DrlgRoomExDataUnion;
 struct D2DrlgRoomExRoomTileNodeStrc;
 struct D2DrlgRoomTilesStrc;
 struct D2DrlgSpawnPointStrc;
-struct D2DrlgStrc;
+struct DRLG;
 struct D2DrlgSubstGroupStrc;
 struct D2DrlgTileDataStrc;
 struct D2DrlgTileGridStrc;
@@ -175,7 +175,7 @@ struct D2RareAffixTableStrc;
 struct D2RareAffixTxt;
 struct D2RoomCollisionGridStrc;
 struct D2RoomCoordListStrc;
-struct D2RoomExStrc;
+struct DRLG_ROOM;
 struct ROOM;
 struct D2RuneTableStrc;
 struct D2RunesTxt;
@@ -476,7 +476,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2CompositTxt {
 #ifndef D2_DEFINED_D2CorpseStrc
 #define D2_DEFINED_D2CorpseStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2CorpseStrc {
-    /* 0x00 */ eD2UnitType eUnitType; // corpse unit type; nCorpseCount counts non-player entries
+    /* 0x00 */ UNIT_TYPE eUnitType; // corpse unit type; nCorpseCount counts non-player entries
     /* 0x04 */ int nUnitGUID; // corpse unit GUID (RoomCorpseGetGUID)
     /* 0x08 */ uint32_t dwFlags; // third argument of AddCorpse
     /* 0x0C */ struct D2CorpseStrc * pNext; // next corpse (+0xc)
@@ -739,10 +739,10 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DataTableTxtStrc {
     /* 0xC7C */ struct D2DifficultyLevelsTxt * pTxtDifficultyLevels;
     /* 0xC80 */ int nNumDifficultyLevels;
     /* 0xC84 */ BOOL bUseTxt;
-    /* 0xC88 */ int nRoomDataGenerationB; // copied from D2DrlgStrc.nRoomDataGeneration; a counter, not a pointer
-    /* 0xC8C */ int nRoomDataFreeGenerationB; // copied from D2DrlgStrc.nRoomDataFreeGeneration in DrlgRoomExUpdateClientRoomExActivation; a counter, not a pointer
-    /* 0xC90 */ int nRoomDataFreeGenerationA; // copied from D2DrlgStrc.nRoomDataFreeGeneration in DrlgRoomExUpdateClientRoomExActivation; a counter, not a pointer
-    /* 0xC94 */ int nRoomDataGenerationA; // copied from D2DrlgStrc.nRoomDataGeneration in DrlgRoomExUpdateClientRoomExActivation; a counter, not a pointer
+    /* 0xC88 */ int nRoomDataGenerationB; // copied from DRLG.nRoomDataGeneration; a counter, not a pointer
+    /* 0xC8C */ int nRoomDataFreeGenerationB; // copied from DRLG.nRoomDataFreeGeneration in DrlgRoomExUpdateClientRoomExActivation; a counter, not a pointer
+    /* 0xC90 */ int nRoomDataFreeGenerationA; // copied from DRLG.nRoomDataFreeGeneration in DrlgRoomExUpdateClientRoomExActivation; a counter, not a pointer
+    /* 0xC94 */ int nRoomDataGenerationA; // copied from DRLG.nRoomDataGeneration in DrlgRoomExUpdateClientRoomExActivation; a counter, not a pointer
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2DataTableTxtStrc
 #ifndef D2_DEFINED_D2DrlgActEnvironmentData
@@ -773,9 +773,9 @@ struct D2DrlgTileDataStrc {
     /* 0x2C */ int nFadeEndTime; // GetTickCount() timestamp when fade animation ends
 };
 #endif // D2_DEFINED_D2DrlgTileDataStrc
-#ifndef D2_DEFINED_D2DrlgActStrc
-#define D2_DEFINED_D2DrlgActStrc
-D2_PACKED_BEGIN struct __attribute__((packed)) D2DrlgActStrc {
+#ifndef D2_DEFINED_ACT
+#define D2_DEFINED_ACT
+D2_PACKED_BEGIN struct __attribute__((packed)) ACT {
     /* 0x00 */ eD2LevelId eLevelIdFirst; // First level in the act (used by client)
     /* 0x04 */ struct D2DrlgEnvironmentStrc * pEnvironment; // Day/night environment cycle
     /* 0x08 */ eD2LevelId nLevelId; // Server-side initial level ID
@@ -784,14 +784,14 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DrlgActStrc {
     /* 0x14 */ uint8_t nActNo; // Act number (0-4)
     /* 0x15 */ uint8_t pad15[3]; // Padding/alignment
     /* 0x18 */ D2DrlgTileDataStrc sTileCache; // Cached tile data, initialized via InitCache
-    /* 0x48 */ struct D2DrlgStrc * pDrlg; // DRLG act misc controller
+    /* 0x48 */ struct DRLG * pDrlg; // DRLG act misc controller
     /* 0x4C */ void (__fastcall *pCallback)(struct ROOM *); // Room allocation callback function
     /* 0x50 */ int fClient; // BOOL - TRUE if client-side act
     /* 0x54 */ int bRoomDirty; // BOOL - Set to 1 when a room is allocated (AllocRoom)
     /* 0x58 */ int bDrlgDeleteIsSet; // BOOL - Set when DRLG delete is pending
     /* 0x5C */ struct D2PoolManagerStrc * pMemory; // Server memory pool manager
 }; D2_PACKED_END
-#endif // D2_DEFINED_D2DrlgActStrc
+#endif // D2_DEFINED_ACT
 #ifndef D2_DEFINED_D2DrlgActWarpsInfoStrc
 #define D2_DEFINED_D2DrlgActWarpsInfoStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2DrlgActWarpsInfoStrc {
@@ -814,7 +814,7 @@ struct D2DrlgAnimTileGridStrc {
 #ifndef D2_DEFINED_D2DrlgCoordIndexCtxStrc
 #define D2_DEFINED_D2DrlgCoordIndexCtxStrc
 struct D2DrlgCoordIndexCtxStrc {
-    /* 0x00 */ struct D2RoomExStrc * pRoomEx;
+    /* 0x00 */ struct DRLG_ROOM * pRoomEx;
     /* 0x04 */ struct D2DrlgGridStrc * pCoordGrid;
     /* 0x08 */ struct D2DrlgGridStrc * pOrientGrid;
     /* 0x0C */ struct D2DrlgGridStrc * nReserved0C; // zeroed, no reader found
@@ -863,7 +863,7 @@ struct D2DrlgCoordStrc {
 #ifndef D2_DEFINED_D2DrlgDeleteStrc
 #define D2_DEFINED_D2DrlgDeleteStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2DrlgDeleteStrc {
-    /* 0x00 */ eD2UnitType eUnitType;
+    /* 0x00 */ UNIT_TYPE eUnitType;
     /* 0x04 */ int nUnitGUID;
     /* 0x08 */ struct D2DrlgDeleteStrc * pNext;
 }; D2_PACKED_END
@@ -1029,22 +1029,22 @@ struct D2DrlgSpawnPointStrc {
     /* 0x08 */ int nSpawnType;
 };
 #endif // D2_DEFINED_D2DrlgSpawnPointStrc
-#ifndef D2_DEFINED_D2DrlgLevelStrc
-#define D2_DEFINED_D2DrlgLevelStrc
+#ifndef D2_DEFINED_DRLG_LEVEL
+#define D2_DEFINED_DRLG_LEVEL
 #pragma pack(push, 1)
-struct D2DrlgLevelStrc {
+struct DRLG_LEVEL {
     /* 0x000 */ int eDrlgType;
     /* 0x004 */ uint32_t dwFlags;
     /* 0x008 */ int nRoomExCount;
     /* 0x00C */ uint32_t nActiveCount;
-    /* 0x010 */ struct D2RoomExStrc * ptRoomFirst;
+    /* 0x010 */ struct DRLG_ROOM * ptRoomFirst;
     /* 0x014 */ D2DrlgLevelDataUnion pDrlgLevelData; // Union: struct D2LvlMazeTxt* (maze), struct D2DrlgLevelDataPresetArea* (preset), struct D2DrlgLevelDataWildernessLevel* (wilderness)
     /* 0x018 */ uint32_t nUnknown_018;
     /* 0x01C */ D2DrlgCoordsStrc sCoordinatesAndSize;
     /* 0x02C */ D2DrlgSpawnPointStrc aSpawnPoints[32]; // D2DrlgSpawnPointStrc[32] - 32 spawn points, 12 bytes each = 384 total
-    /* 0x1AC */ struct D2DrlgLevelStrc * pLevelNext;
+    /* 0x1AC */ struct DRLG_LEVEL * pLevelNext;
     /* 0x1B0 */ struct D2DrlgMapStrc * pDrlgMapFirst; // Head of linked list of DrlgMap entries for this level
-    /* 0x1B4 */ struct D2DrlgStrc * ptDrlg;
+    /* 0x1B4 */ struct DRLG * ptDrlg;
     /* 0x1B8 */ uint32_t nSpecialPresetCellCount;
     /* 0x1BC */ void * pnJungleDefs;
     /* 0x1C0 */ int nLevelType;
@@ -1058,7 +1058,7 @@ struct D2DrlgLevelStrc {
     /* 0x22C */ int * pRoomExStateFlags;
 };
 #pragma pack(pop)
-#endif // D2_DEFINED_D2DrlgLevelStrc
+#endif // D2_DEFINED_DRLG_LEVEL
 #ifndef D2_DEFINED_D2DrlgMapStrc
 #define D2_DEFINED_D2DrlgMapStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2DrlgMapStrc {
@@ -1087,8 +1087,8 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DrlgMapStrc {
 union D2DrlgOrthLinkUnion {
     operator uintptr_t() const { return *reinterpret_cast<const uintptr_t*>(this); }
 
-    /* 0x00 */ struct D2RoomExStrc * pRoomEx; // nType==1: linked room
-    /* 0x00 */ struct D2DrlgLevelStrc * pLevel; // nType==0: linked level
+    /* 0x00 */ struct DRLG_ROOM * pRoomEx; // nType==1: linked room
+    /* 0x00 */ struct DRLG_LEVEL * pLevel; // nType==0: linked level
 };
 #endif // D2_DEFINED_D2DrlgOrthLinkUnion
 #ifndef D2_DEFINED_D2DrlgOrthStrc
@@ -1097,7 +1097,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DrlgOrthStrc {
     /* 0x00 */ D2DrlgOrthLinkUnion pLink; // Linked level (nType==0) or room (nType==1)
     /* 0x04 */ eDrlgDirection neDrlgDirection;
     /* 0x08 */ int bIsDrlgTypePresetArea; // BOOL: whether linked level/room is a preset area
-    /* 0x0C */ int nType; // 0=level link (pRoomEx is struct D2DrlgLevelStrc*), 1=room link (pRoomEx is struct D2RoomExStrc*)
+    /* 0x0C */ int nType; // 0=level link (pRoomEx is struct DRLG_LEVEL*), 1=room link (pRoomEx is struct DRLG_ROOM*)
     /* 0x10 */ struct D2DrlgCoordsStrc * psCoordinatesAndSize; // Points to sCoordinatesAndSize of linked level or sCoords of linked room
     /* 0x14 */ struct D2DrlgOrthStrc * pNext; // Next node in linked list
 }; D2_PACKED_END
@@ -1200,7 +1200,7 @@ union D2DrlgRoomExDataUnion {
 #ifndef D2_DEFINED_D2DrlgRoomExRoomTileNodeStrc
 #define D2_DEFINED_D2DrlgRoomExRoomTileNodeStrc
 struct D2DrlgRoomExRoomTileNodeStrc {
-    /* 0x00 */ struct D2RoomExStrc * pRoomEx; // room on the other side of the warp; sAllocRoomTile stores the linked room, GetWarpDestinationRoom follows it
+    /* 0x00 */ struct DRLG_ROOM * pRoomEx; // room on the other side of the warp; sAllocRoomTile stores the linked room, GetWarpDestinationRoom follows it
     /* 0x04 */ struct D2DrlgRoomExRoomTileNodeStrc * pRoomTileNext;
     /* 0x08 */ BOOL bEnabled; // AllocRoomTile sets 1; GetShadows returns no warp record while 0
     /* 0x0C */ struct D2DrlgTileDataStrc * pTileListSetOnSelect; // tile list (linked via D2DrlgTileDataStrc.pNext) whose nFlags bit 8 UpdateWarpRoomExSelect sets
@@ -1219,18 +1219,18 @@ struct D2DrlgRoomTilesStrc {
     /* 0x14 */ int nRoofTilesCount; // Number of roof tiles allocated
 };
 #endif // D2_DEFINED_D2DrlgRoomTilesStrc
-#ifndef D2_DEFINED_D2RoomExStrc
-#define D2_DEFINED_D2RoomExStrc
+#ifndef D2_DEFINED_DRLG_ROOM
+#define D2_DEFINED_DRLG_ROOM
 #pragma pack(push, 1)
-struct D2RoomExStrc {
+struct DRLG_ROOM {
     /* 0x00 */ struct D2DrlgOrthStrc * pOrth; // struct D2DrlgOrthStrc* - linked list of orthogonal room connections
     /* 0x04 */ int nSeed; // Initial seed value
-    /* 0x08 */ struct D2RoomExStrc * * pptVisibleRooms; // struct D2RoomExStrc** - array of near room pointers
+    /* 0x08 */ struct DRLG_ROOM * * pptVisibleRooms; // struct DRLG_ROOM** - array of near room pointers
     /* 0x0C */ uint16_t awRoomsInList[4]; // Max near rooms array capacity
     /* 0x14 */ D2SeedStrc sSeed; // Room seed (nSeedLow + nSeedHigh)
-    /* 0x1C */ struct D2RoomExStrc * pStatusNext; // Forward link in activation priority doubly-linked list
+    /* 0x1C */ struct DRLG_ROOM * pStatusNext; // Forward link in activation priority doubly-linked list
     /* 0x20 */ D2DrlgRoomExDataUnion pRoomExData; // struct D2DrlgOutdoorRoomStrc* for outdoor rooms (nPresetType==1), struct D2DrlgPresetRoomStrc* for maze and preset rooms (nPresetType==2)
-    /* 0x24 */ struct D2RoomExStrc * pRoomExNext; // Next room in level list
+    /* 0x24 */ struct DRLG_ROOM * pRoomExNext; // Next room in level list
     /* 0x28 */ int eRoomExFlags; // D2DrlgRoomFlags bitmask
     /* 0x2C */ int nDrlgRoomsExNearCount; // Number of near rooms
     /* 0x30 */ struct ROOM * pRoom; // Active room (struct ROOM*), NULL when not tiled
@@ -1243,19 +1243,19 @@ struct D2RoomExStrc {
     /* 0x4C */ struct D2DrlgRoomExRoomTileNodeStrc * pRoomTileNodes; // warp tile nodes (D2DrlgRoomExRoomTileNodeStrc, 0x18 each), linked via pRoomTileNext; sAllocRoomTile pushes, FreeDrlgRoomTile frees
     /* 0x50 */ int nDT1Mask; // Bitmask of DT1 tile files to load
     /* 0x54 */ struct D2DrlgTileGridStrc * pRoomTiles; // Room tile data - holds walls/floors/shadows tile arrays
-    /* 0x58 */ struct D2DrlgLevelStrc * ptDrlgLevel; // Parent level
+    /* 0x58 */ struct DRLG_LEVEL * ptDrlgLevel; // Parent level
     /* 0x5C */ struct D2PresetUnitStrc * pPresetUnit; // Linked list head of preset units (monsters/objects/items)
     /* 0x60 */ int dwOtherFlags; // Secondary flags field
     /* 0x64 */ struct D2DrlgCoordListStrc * pDrlgCoordList; // Logical room info / coord regions
     /* 0x68 */ void * apTiles[32]; // struct D2TileLibraryHashStrc*[32] - tile cache slots
-    /* 0xE8 */ struct D2RoomExStrc * pStatusPrev; // Backward link in activation priority doubly-linked list
+    /* 0xE8 */ struct DRLG_ROOM * pStatusPrev; // Backward link in activation priority doubly-linked list
 };
 #pragma pack(pop)
-#endif // D2_DEFINED_D2RoomExStrc
-#ifndef D2_DEFINED_D2DrlgStrc
-#define D2_DEFINED_D2DrlgStrc
+#endif // D2_DEFINED_DRLG_ROOM
+#ifndef D2_DEFINED_DRLG
+#define D2_DEFINED_DRLG
 #pragma pack(push, 1)
-struct D2DrlgStrc {
+struct DRLG {
     /* 0x000 */ D2SeedStrc nSeed;
     /* 0x008 */ int nRoomDataGeneration;
     /* 0x00C */ struct D2TileLibraryHashStrc * apTileProjects[32];
@@ -1265,28 +1265,28 @@ struct D2DrlgStrc {
     /* 0x098 */ uint8_t nRoomInitBatchCount;
     /* 0x099 */ uint8_t _pad099[3];
     /* 0x09C */ struct SGAMEDATA * pGame;
-    /* 0x0A0 */ D2RoomExStrc aSubA0[4]; // 4 RoomEx activation priority-queue sentinels (priority 0-3); intrusive circular doubly-linked list heads. Each is a D2RoomExStrc punned as a list sentinel (only pStatusNext/pStatusPrev/fRoomStatus used).
+    /* 0x0A0 */ DRLG_ROOM aSubA0[4]; // 4 RoomEx activation priority-queue sentinels (priority 0-3); intrusive circular doubly-linked list heads. Each is a DRLG_ROOM punned as a list sentinel (only pStatusNext/pStatusPrev/fRoomStatus used).
     /* 0x450 */ uint8_t nDifficulty;
     /* 0x451 */ uint8_t _pad451[3];
     /* 0x454 */ void (__stdcall *pfAutoMap)(struct ROOM *);
     /* 0x458 */ uint32_t dwGameLowSeed; // Unrolled act init seed (dwInitSeed param).
     /* 0x45C */ uint8_t nActivationCountdown;
     /* 0x45D */ uint8_t _pad45D[3];
-    /* 0x460 */ struct D2RoomExStrc * pActivationIterator; // struct D2RoomExStrc* - iterator for room activation loop
+    /* 0x460 */ struct DRLG_ROOM * pActivationIterator; // struct DRLG_ROOM* - iterator for room activation loop
     /* 0x464 */ struct D2PoolManagerStrc * pDS1MemPool;
     /* 0x468 */ int nRoomDataFreeGeneration;
-    /* 0x46C */ struct D2DrlgActStrc * pAct;
+    /* 0x46C */ struct ACT * pAct;
     /* 0x470 */ uint32_t dwStartSeed; // Rolled drlg seed (SEED_RollRandomNumber of nSeed); used to seed each level.
     /* 0x474 */ int bJungleInterlink; // Act III: jungle interlink flag = seed LSB.
     /* 0x478 */ struct D2PoolManagerStrc * pMemoryPool;
-    /* 0x47C */ struct D2DrlgLevelStrc * pLevel;
+    /* 0x47C */ struct DRLG_LEVEL * pLevel;
     /* 0x480 */ uint8_t nActNo;
     /* 0x481 */ uint8_t _pad481[3];
     /* 0x484 */ int nBossTombLevel; // Act II: Duriel/boss tomb level id (LEVEL_TALRASHASTOMB1 + bossOffset 0..6, != staff).
     /* 0x488 */ void (__stdcall *pfTownAutoMap)(eD2LevelId, int, int, int);
 };
 #pragma pack(pop)
-#endif // D2_DEFINED_D2DrlgStrc
+#endif // D2_DEFINED_DRLG
 #ifndef D2_DEFINED_D2DrlgSubstGroupStrc
 #define D2_DEFINED_D2DrlgSubstGroupStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2DrlgSubstGroupStrc {
@@ -1298,7 +1298,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DrlgSubstGroupStrc {
 #ifndef D2_DEFINED_D2DrlgTileGridStrc
 #define D2_DEFINED_D2DrlgTileGridStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2DrlgTileGridStrc {
-    /* 0x00 */ struct D2DrlgTileLinkStrc * pMapLinks; // Linked list of tile links (wall/floor classification). In warp nodes: struct D2RoomExStrc* target room
+    /* 0x00 */ struct D2DrlgTileLinkStrc * pMapLinks; // Linked list of tile links (wall/floor classification). In warp nodes: struct DRLG_ROOM* target room
     /* 0x04 */ struct D2DrlgAnimTileGridStrc * pAnimTiles; // Linked list of animated tile grids. In warp nodes: pNext for linked list
     /* 0x08 */ int nWalls; // Current wall tile write index (used during tile creation)
     /* 0x0C */ int nFloors; // Current floor tile write index (used during tile creation)
@@ -1330,7 +1330,7 @@ struct D2DrlgVertexStrc {
 #ifndef D2_DEFINED_D2DrlgWallLayerGridsStrc
 #define D2_DEFINED_D2DrlgWallLayerGridsStrc
 struct D2DrlgWallLayerGridsStrc {
-    /* 0x00 */ struct D2RoomExStrc * pRoomEx; // Target room being processed
+    /* 0x00 */ struct DRLG_ROOM * pRoomEx; // Target room being processed
     /* 0x04 */ struct D2DrlgGridStrc * apTileTypeGrids[4]; // Per-wall-layer tile type grids (pDrlgGrid[0..3]); iterated in parallel with apWallGrids up to nWallLayerCount
     /* 0x14 */ struct D2DrlgGridStrc * apWallGrids[4]; // Per-wall-layer wall flag grids; array of 4, only first nWallLayerCount slots used
     /* 0x24 */ struct D2DrlgGridStrc * pFloorGrid; // Floor flags grid for the room
@@ -1397,7 +1397,7 @@ struct D2DynamicPathStrc {
     /* 0x054 */ short eCollisionFlag; // Result collision flags from movement
     /* 0x056 */ short _pad56; // Alignment padding
     /* 0x058 */ struct UNIT * pTargetUnit; // Unit being targeted
-    /* 0x05C */ int eTargetType; // eD2UnitType of target
+    /* 0x05C */ int eTargetType; // UNIT_TYPE of target
     /* 0x060 */ int nTargetGUID; // GUID of target unit
     /* 0x064 */ uint8_t nDirection; // Current facing direction 0-63
     /* 0x065 */ uint8_t nNewDirection; // New direction being turned toward
@@ -3115,7 +3115,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2PresetUnitStrc {
     /* 0x08 */ int nPosX; // X position in world coordinates (sub-tile units)
     /* 0x0C */ struct D2PresetUnitStrc * pPresetUnitNext; // Next preset unit in linked list
     /* 0x10 */ struct D2MapAIStrc * pMapAI; // path points: {nSize, D2PathPosStrc[nSize]}; ParsePresetsOfDrlgFile fills it, CopyMapAI deep-copies it
-    /* 0x14 */ eD2UnitType eType; // Unit type (UNIT_MONSTER=1, UNIT_OBJECT=2, UNIT_ITEM=4, UNIT_ROOMTILE=5)
+    /* 0x14 */ UNIT_TYPE eType; // Unit type (UNIT_MONSTER=1, UNIT_OBJECT=2, UNIT_ITEM=4, UNIT_ROOMTILE=5)
     /* 0x18 */ int nPosY; // Y position in world coordinates (sub-tile units)
     /* 0x1C */ int nFlags; // Flags bitmask (bit 0 = auto-generated object)
 }; D2_PACKED_END
@@ -3199,23 +3199,23 @@ struct ROOM {
     /* 0x04 */ uint32_t nMaxClients; // Capacity of phClients array
     /* 0x08 */ struct D2DrlgRoomTilesStrc * pRoomTiles; // Wall/floor/roof tile data arrays
     /* 0x0C */ int nIdleTicks; // Ticks since last client present (0 when clients in room)
-    /* 0x10 */ struct D2RoomExStrc * pRoomEx; // Back-pointer to DRLG room
+    /* 0x10 */ struct DRLG_ROOM * pRoomEx; // Back-pointer to DRLG room
     /* 0x14 */ int nCurrentDeathIndex; // Low byte is the write index into nLastDeadGUIDs; masked & 3 at DUNGEON 1876.
     /* 0x18 */ struct D2DrlgDeleteStrc * pDrlgDelete; // Linked list of pending deletions
     /* 0x1C */ struct UNIT * pUnitUpdate; // Head of unit update linked list (via pUnitNext_0)
     /* 0x20 */ struct D2RoomCollisionGridStrc * pCollisionGrid; // Subtile collision map
     /* 0x24 */ uint32_t nRoomListCount; // Number of entries in ppRoomList
     /* 0x28 */ int nPlayerUnits; // Count of allied units (players + friendly monsters)
-    /* 0x2C */ struct D2DrlgActStrc * pDrlgAct; // Parent act
+    /* 0x2C */ struct ACT * pDrlgAct; // Parent act
     /* 0x30 */ int dwUnk0x30; // Unknown field
     /* 0x34 */ int eFlags; // Room flags: bit0=initialized, bit1=unitInactiveProcessed, bit2=updateLocked
     /* 0x38 */ uint32_t nLastDeadGUIDs[4]; // Ring of the last four dead unit GUIDs. DUNGEON 1875 does (&base)[idx] = nUnitGUID with idx advanced as (idx + 1) & 3, so this is one array, not four scalars.
-    /* 0x48 */ struct D2ClientStrc * * phClients; // Array of client pointers (struct D2ClientStrc*[nMaxClients])
+    /* 0x48 */ struct SCLIENT * * phClients; // Array of client pointers (struct SCLIENT*[nMaxClients])
     /* 0x4C */ D2DrlgRoomCoordsStrc tCoords; // Room coordinates in subtile and tile space
     /* 0x6C */ D2SeedStrc sSeed; // Room RNG seed
     /* 0x74 */ struct UNIT * pUnitList; // Head of unit linked list (via pRoomFirstUnit)
     /* 0x78 */ int nNumClients; // Current number of clients in phClients array
-    /* 0x7C */ struct ROOM * pDrlgRoomNext; // Next room in act room linked list (D2DrlgActStrc.pRoom)
+    /* 0x7C */ struct ROOM * pDrlgRoomNext; // Next room in act room linked list (ACT.pRoom)
 };
 #pragma pack(pop)
 #endif // D2_DEFINED_ROOM
@@ -3890,7 +3890,7 @@ union D2StatKeyUnion {
 D2_PACKED_BEGIN struct __attribute__((packed)) D2StatListStrc {
     /* 0x00 */ struct D2PoolManagerStrc * pMemory; // Memory pool for allocations
     /* 0x04 */ struct UNIT * pUnitAttached; // Unit this stat list is attached to (the owner's unit)
-    /* 0x08 */ eD2UnitType eOwnerType; // Unit type of the stat list creator
+    /* 0x08 */ UNIT_TYPE eOwnerType; // Unit type of the stat list creator
     /* 0x0C */ int nOwnerGUID; // GUID of the stat list creator
     /* 0x10 */ int nFlags; // eD2StatListFlags bitmask
     /* 0x14 */ eD2States eState; // State associated with this list (e.g. frozen, amplify_damage)
@@ -4036,7 +4036,7 @@ struct D2UnitDataClientSide {
 #define D2_DEFINED_D2UnitDataServerSide
 D2_PACKED_BEGIN struct __attribute__((packed)) D2UnitDataServerSide {
     /* 0x00 */ uint32_t dwInteractGUID; // GUID of the unit being interacted with (-1 = none)
-    /* 0x04 */ eD2UnitType dwInteractType; // eD2UnitType of the interacted unit (6 = none)
+    /* 0x04 */ UNIT_TYPE dwInteractType; // UNIT_TYPE of the interacted unit (6 = none)
     /* 0x08 */ uint8_t bInteracting; // 1 if currently interacting with an NPC/object
     /* 0x09 */ uint8_t field_0x9;
     /* 0x0A */ int16_t nEventSound; // event sound (timer update type) set by InitUpdateEventAttachEventSound, sent by SendSoundPacketToClient
@@ -4137,7 +4137,7 @@ struct D2UnitDataItemStrc {
     /* 0x36 */ uint16_t wAutoMagic; // Automagic affix index
     /* 0x38 */ uint16_t wMagicPrefix[3]; // Magic prefix indices (up to 3)
     /* 0x3E */ uint16_t wMagicSuffix[3]; // Magic suffix indices (up to 3)
-    /* 0x44 */ eD2BodyLoc eBodyLoc; // Body location when equipped
+    /* 0x44 */ EINVBODYLOC eBodyLoc; // Body location when equipped
     /* 0x45 */ eInventoryPage ePage; // Current inventory page
     /* 0x46 */ uint8_t eExchangePage; // Exchange/trade page
     /* 0x47 */ uint8_t ePreviousPage; // Previous page before move
@@ -4161,9 +4161,9 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2UnitDataMissileStrc {
     /* 0x10 */ int16_t nCurrentFrame; // Current animation frame
     /* 0x12 */ int16_t unk0x12;
     /* 0x14 */ uint32_t dwMissileFlags; // Missile behavior flags
-    /* 0x18 */ eD2UnitType eOwnerType; // Unit type of the missile owner
+    /* 0x18 */ UNIT_TYPE eOwnerType; // Unit type of the missile owner
     /* 0x1C */ int32_t nOwnerGUID; // GUID of the owner unit, -1 if none
-    /* 0x20 */ eD2UnitType eTargetType; // Unit type of the target
+    /* 0x20 */ UNIT_TYPE eTargetType; // Unit type of the target
     /* 0x24 */ int32_t nTargetGUID; // GUID of the target unit
     /* 0x28 */ int nHomeStatus; // Homing status
     /* 0x2C */ int sCoords; // Target/origin coordinates (packed short x,y)
@@ -4234,20 +4234,20 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2UnitStatDiminishedEntryStrc {
 #ifndef D2_DEFINED_D2UnkOutdoorStrc
 #define D2_DEFINED_D2UnkOutdoorStrc
 struct D2UnkOutdoorStrc {
-    /* 0x00 */ struct D2DrlgLevelStrc * pLevel;
+    /* 0x00 */ struct DRLG_LEVEL * pLevel;
     /* 0x04 */ struct D2DrlgGridStrc * pCoordsGrid; // Pointer into pDrlgLevelData+0x54 (bounds/coord grid)
     /* 0x08 */ struct D2DrlgGridStrc * pPrimaryFloorGrid; // Pointer into pDrlgLevelData+0x04 (primary floor grid)
     /* 0x0C */ struct D2DrlgGridStrc * pWallGrid; // Pointer into pDrlgLevelData+0x2C (wall/collision grid)
     /* 0x10 */ int nLevelPrestId; // Base preset ID for border lookups
     /* 0x14 */ int nPrevBorderPresetId; // Previous border preset index to avoid repeats; init -1, max 0x3E
     /* 0x18 */ int nLvlSubId;
-    /* 0x1C */ BOOL (__fastcall *pfnIsPresetFree)(struct D2DrlgLevelStrc *, int32_t, int32_t); // Callback: test if grid cell preset slot is free (IsGridCellPresetFree)
-    /* 0x20 */ BOOL (__fastcall *pfnTestPreset)(struct D2DrlgLevelStrc *, int32_t, int32_t, int32_t, int32_t, int32_t); // Callback: test outdoor level preset. __fastcall, 6 args (ECX=pLevel, EDX=nX, 4 stack). Concrete callee: TestOutdoorLevelPreset @00674230.
-    /* 0x24 */ BOOL (__fastcall *pfnValidateBorderCell)(struct D2DrlgLevelStrc *, int32_t, int32_t, int32_t, int32_t, uint32_t); // Callback: validate secondary border cell; NULL for Acts 1-4. __fastcall, 6 args (ECX=pLevel, EDX=nX, 4 stack). Concrete callee: CheckSecondaryBorderCell @0067e080.
-    /* 0x28 */ int32_t (__fastcall *pfnGetBorderPreset)(struct D2DrlgLevelStrc *, int32_t, int32_t); // Call site 0066f60e (CALL EDI) in ApplySubTileToGrid: ECX=pDrlgLevel, EDX=(flags>>0x14)&0x3f, one pushed arg. Concrete callee: GetSecondaryBorderPresetFromLvlSub @0067e000.
-    /* 0x2C */ void (__fastcall *pfnAlterAdjacentCells)(struct D2DrlgLevelStrc *, int32_t, int32_t); // Call site 0066f680 (CALL EAX): ECX=pDrlgLevel, EDX=nX, one pushed arg nY. Concrete callee: AlterAdjacentPresetGridCells @00674160.
-    /* 0x30 */ void (__fastcall *pfnSetBlankCell)(struct D2DrlgLevelStrc *, int32_t, int32_t); // Call site 0066f687 (CALL EAX), same 3-arg fastcall shape. Concrete callee: SetBlankGridCell @006741a0.
-    /* 0x34 */ void (__fastcall *pfnSpawnPreset)(struct D2DrlgLevelStrc *, int, int, int, int, int); // Call site 0066f63b (CALL EAX): ECX=pDrlgLevel, EDX=nX, four pushed args. Concrete callee: SpawnOutdoorLevelPresetEx @006743c0.
+    /* 0x1C */ BOOL (__fastcall *pfnIsPresetFree)(struct DRLG_LEVEL *, int32_t, int32_t); // Callback: test if grid cell preset slot is free (IsGridCellPresetFree)
+    /* 0x20 */ BOOL (__fastcall *pfnTestPreset)(struct DRLG_LEVEL *, int32_t, int32_t, int32_t, int32_t, int32_t); // Callback: test outdoor level preset. __fastcall, 6 args (ECX=pLevel, EDX=nX, 4 stack). Concrete callee: TestOutdoorLevelPreset @00674230.
+    /* 0x24 */ BOOL (__fastcall *pfnValidateBorderCell)(struct DRLG_LEVEL *, int32_t, int32_t, int32_t, int32_t, uint32_t); // Callback: validate secondary border cell; NULL for Acts 1-4. __fastcall, 6 args (ECX=pLevel, EDX=nX, 4 stack). Concrete callee: CheckSecondaryBorderCell @0067e080.
+    /* 0x28 */ int32_t (__fastcall *pfnGetBorderPreset)(struct DRLG_LEVEL *, int32_t, int32_t); // Call site 0066f60e (CALL EDI) in ApplySubTileToGrid: ECX=pDrlgLevel, EDX=(flags>>0x14)&0x3f, one pushed arg. Concrete callee: GetSecondaryBorderPresetFromLvlSub @0067e000.
+    /* 0x2C */ void (__fastcall *pfnAlterAdjacentCells)(struct DRLG_LEVEL *, int32_t, int32_t); // Call site 0066f680 (CALL EAX): ECX=pDrlgLevel, EDX=nX, one pushed arg nY. Concrete callee: AlterAdjacentPresetGridCells @00674160.
+    /* 0x30 */ void (__fastcall *pfnSetBlankCell)(struct DRLG_LEVEL *, int32_t, int32_t); // Call site 0066f687 (CALL EAX), same 3-arg fastcall shape. Concrete callee: SetBlankGridCell @006741a0.
+    /* 0x34 */ void (__fastcall *pfnSpawnPreset)(struct DRLG_LEVEL *, int, int, int, int, int); // Call site 0066f63b (CALL EAX): ECX=pDrlgLevel, EDX=nX, four pushed args. Concrete callee: SpawnOutdoorLevelPresetEx @006743c0.
 };
 #endif // D2_DEFINED_D2UnkOutdoorStrc
 #ifndef D2_DEFINED_D2WaypointStrc
@@ -4565,9 +4565,9 @@ void __stdcall ScreenToWorldShift5(int32_t * pX, int32_t * pY);
 void __stdcall CoordsRoomToWorld(int32_t * pX, int32_t * pY);
 } // namespace D2Common::Drlg::Transform
 namespace D2Common::DUNGEON::Dungeon {
-// Allocates D2DrlgActStrc, fills core fields, allocates DRLG act misc (server/client path), allocates environment, and initializes tile cache.
+// Allocates ACT, fills core fields, allocates DRLG act misc (server/client path), allocates environment, and initializes tile cache.
 // @sourcefile .\DUNGEON\Dungeon.cpp
-struct D2DrlgActStrc * __stdcall AllocAct(BYTE nActNo, int32_t dwInitSeed, BOOL bClientSide, ::SGAMEDATA * pGame, BYTE nDifficulty, struct D2PoolManagerStrc * pMemory, eD2LevelId eLevel, fAutoMap pfAutoMap, fTownAutoMap pfTownAutoMap);
+struct ACT * __stdcall AllocAct(BYTE nActNo, int32_t dwInitSeed, BOOL bClientSide, ::SGAMEDATA * pGame, BYTE nDifficulty, struct D2PoolManagerStrc * pMemory, eD2LevelId eLevel, fAutoMap pfAutoMap, fTownAutoMap pfTownAutoMap);
 // The unit-list search loop leaves its found (or NULL) UNIT* result in EAX at the fallthrough return, unused by the body itself; caller evidence names the read pStaircaseUnit.
 struct UNIT * __stdcall TakeStairsInternal(struct ROOM * pRoom, eD2LevelId eLevelId, struct D2LvlWarpTxt * * ppRoomEx);
 // Returns the D2LvlWarpTxt record of the warp node whose Id matches the warp unit's class id, or NULL if the node is disabled.
@@ -4575,63 +4575,63 @@ struct D2LvlWarpTxt * __stdcall GetLvlWarpTxtForWarpUnit(struct ROOM * pRoom, st
 struct D2DrlgTileDataStrc * __stdcall DrlgRoomGetFloorTilesFromRoom(struct ROOM * pRoom, int * pFloorCount);
 struct D2DrlgTileDataStrc * __stdcall DrlgRoomGetWallTilesFromRoom(struct ROOM * pRoom, int * pWallCount);
 struct D2DrlgTileDataStrc * __stdcall DrlgRoomGetRoofTilesFromRoom(struct ROOM * pRoom, int * pRoofCount);
-struct D2DrlgTileDataStrc * __stdcall GetTileDataFromAct(struct D2DrlgActStrc * pDrlgAct);
+struct D2DrlgTileDataStrc * __stdcall GetTileDataFromAct(struct ACT * pDrlgAct);
 void __stdcall DrlgRoomGetRoomCoordinates(struct ROOM * pRoom, struct D2DrlgRoomCoordsStrc * pCoords);
 void __stdcall DrlgRoomGetAdjacentRoomsList(struct ROOM * pRoom, struct ROOM * * * pppRoomList, int * pNumRooms);
 void __stdcall CallRoomCallback(struct ROOM * pRoom, ROOMCALLBACKFN pfnRoomCallback, void * pArgs);
 // NOTE: Callee-saved register params inferred (medium confidence): param_ebx (EBX): DWORD
 int32_t * __stdcall DrlgRoomGetMinimapRect(struct ROOM * pRoom, int32_t * pRect);
 void __stdcall GetRGBIntensityFromRoom(struct ROOM * pRoom, char * nIntensity, char * nRed, char * nGreen, char * nBlue);
-struct ROOM * __stdcall FindRoomBySubtileCoordinates(struct D2DrlgActStrc * pDrlgAct, int32_t nX, int32_t nY);
-struct ROOM * __stdcall FindActSpawnLocation(struct D2DrlgActStrc * pDrlgAct, eD2LevelId eLevel, int32_t nSpawnTypeOrMode, int * pX, int * pY);
+struct ROOM * __stdcall FindRoomBySubtileCoordinates(struct ACT * pDrlgAct, int32_t nX, int32_t nY);
+struct ROOM * __stdcall FindActSpawnLocation(struct ACT * pDrlgAct, eD2LevelId eLevel, int32_t nSpawnTypeOrMode, int * pX, int * pY);
 struct UNIT * __stdcall DrlgRoomGetFirstUnitInRoom(struct ROOM * pRoom);
 void __stdcall DrlgRoomIncreaseAlliedCount(struct ROOM * pRoom);
 void __stdcall DrlgRoomDecreaseAlliedCount(struct ROOM * pRoom);
 struct D2PresetUnitStrc * __stdcall GetPresetUnitsFromRoom(struct ROOM * pRoom);
-void __stdcall AddRoomData(struct D2DrlgActStrc * pDrlgAct, eD2LevelId eLevel, int32_t nX, int32_t nY, struct ROOM * pRoomCache);
-void __stdcall RemoveRoomData(struct D2DrlgActStrc * pDrlgAct, eD2LevelId eLevel, int32_t nX, int32_t nY, struct ROOM * pRoom);
+void __stdcall AddRoomData(struct ACT * pDrlgAct, eD2LevelId eLevel, int32_t nX, int32_t nY, struct ROOM * pRoomCache);
+void __stdcall RemoveRoomData(struct ACT * pDrlgAct, eD2LevelId eLevel, int32_t nX, int32_t nY, struct ROOM * pRoom);
 // Extracts RoomEx pointers from two ROOM and calls DrlgRoomExSwapActiveRoomEx. Used when a client transitions between rooms to swap active room data.
 void __stdcall DrlgRoomSwapRoomDataForRoomEx(struct ROOM * pRoom, struct ROOM * pRoom2);
 // Tail-calls DrlgRoomExGetRoomByCoords (ROOM*) as its final statement, dropping the result.
-struct ROOM * __stdcall DrlgRoomGetRoomFromActAndCoord(struct D2DrlgActStrc * pDrlgAct, int32_t nX, int32_t nY);
-struct ROOM * __stdcall DrlgRoomGetRoomFromAct(struct D2DrlgActStrc * pDrlgAct);
+struct ROOM * __stdcall DrlgRoomGetRoomFromActAndCoord(struct ACT * pDrlgAct, int32_t nX, int32_t nY);
+struct ROOM * __stdcall DrlgRoomGetRoomFromAct(struct ACT * pDrlgAct);
 eD2LevelId __stdcall DrlgRoomGetLevelIdFromRoom(struct ROOM * pRoom);
 // Tail-calls GetWarpDestinationLevel (eD2LevelId) as its final statement, dropping the result. The null-pRoom early-out has no computed value (don't-care on that path only).
 eD2LevelId __stdcall GetWarpDestinationLevel(struct ROOM * pRoom, eD2LevelId eLevel);
 eD2LevelId __stdcall GetLevelIdFromPopulatedRoom(struct ROOM * pRoom);
 BOOL __stdcall HasWaypoint(struct ROOM * pRoom);
 // @sourcefile .\DUNGEON\Dungeon.cpp
-void __stdcall AllocDrlgDelete(struct ROOM * pRoom, eD2UnitType eUnitType, int32_t nUnitGUID);
+void __stdcall AllocDrlgDelete(struct ROOM * pRoom, UNIT_TYPE eUnitType, int32_t nUnitGUID);
 // @sourcefile .\DUNGEON\Dungeon.cpp
 void __stdcall DrlgRoomFreeDrlgDelete(struct ROOM * pRoom);
 struct D2DrlgDeleteStrc * __stdcall GetDrlgDeleteFromRoom(struct ROOM * pRoom);
-BOOL __stdcall DrlgRoomTestRoomCanUntile(struct D2DrlgActStrc * pDrlgAct, struct ROOM * pRoom);
+BOOL __stdcall DrlgRoomTestRoomCanUntile(struct ACT * pDrlgAct, struct ROOM * pRoom);
 // Checks if all near rooms in pRoom's adjacency list have the active flag (0x1) set, and that the count matches the RoomEx near count. Used by SendPacketsToClients.
 BOOL __stdcall DrlgRoomAreAllNearRoomsActive(struct ROOM * pRoom);
 int32_t __stdcall DrlgRoomIsUnitInactiveProcessed(struct ROOM * pRoom);
 void __stdcall DrlgRoomSetUnitInactiveProcessed(struct ROOM * pRoom, BOOL bSet);
 // Adds nClientId to the room's phClients array. Grows the array by 4 slots via ReAllocServerMemory when at capacity (nMaxClients). Appends the client ID, increments nClientsCount, then re-sorts the client list. Validates the room and client ID are non-null/non-zero before proceeding; halts on assertion failure. Called when a client enters a room's visibility range.
 // @sourcefile .\DUNGEON\Dungeon.cpp
-void __stdcall DrlgRoomAddClientToRoom(struct ROOM * pRoom, struct D2ClientStrc * nClientId);
+void __stdcall DrlgRoomAddClientToRoom(struct ROOM * pRoom, struct SCLIENT * nClientId);
 // Removes nClientId from the room's phClients array by linear search. Fills the vacated slot with the last element, decrements nClientsCount, then re-sorts the client list. Halts if the room pointer is null, the client ID is zero, the client is not found (assertion 0x490), or validation fails. Each halt pushes its __LINE__ and enters the shared tail DrlgRoomRemoveClientFromRoomHaltTail.
-void __stdcall DrlgRoomRemoveClientFromRoom(struct ROOM * pRoom, struct D2ClientStrc * nClientId);
+void __stdcall DrlgRoomRemoveClientFromRoom(struct ROOM * pRoom, struct SCLIENT * nClientId);
 int32_t __stdcall DrlgRoomGetIdleTicks(struct ROOM * pRoom);
 // Unlinks pRoom from pDrlgAct's room linked list and removes it from the adjacency lists of all neighboring rooms. After unlinking, frees the room's DrlgRoomEx data and the room itself via FreeRoom. Halts with an internal error if pRoom is null or not found in the act's list.
-void __stdcall DrlgRoomRemoveRoomFromAct(struct D2DrlgActStrc * pDrlgAct, struct ROOM * pRoom);
+void __stdcall DrlgRoomRemoveRoomFromAct(struct ACT * pDrlgAct, struct ROOM * pRoom);
 void __stdcall DrlgRoomSwapActiveRoomExBetweenLevels(struct ROOM * pRoom, struct ROOM * pRoom2);
-void __stdcall FreeDungeons(struct D2DrlgActStrc * pDrlgAct);
+void __stdcall FreeDungeons(struct ACT * pDrlgAct);
 // Tail-calls CheckLOSDraw (uint32_t) as its final statement, dropping the result. The null-pRoom early-out has no computed value (don't-care on that path only).
 uint32_t __stdcall DrlgRoomCheckLOSDraw(struct ROOM * pRoom);
-struct D2DrlgStrc * __stdcall GetDrlgFromAct(struct D2DrlgActStrc * pDrlgAct);
-int32_t __stdcall GetInitSeedFromAct(struct D2DrlgActStrc * pDrlgAct);
-struct D2RoomExStrc * __fastcall GetRoomExFromRoom(struct ROOM * pRoom);
+struct DRLG * __stdcall GetDrlgFromAct(struct ACT * pDrlgAct);
+int32_t __stdcall GetInitSeedFromAct(struct ACT * pDrlgAct);
+struct DRLG_ROOM * __fastcall GetRoomExFromRoom(struct ROOM * pRoom);
 BOOL __stdcall IsTownLevelId(int32_t nLevelId);
 BOOL __stdcall DrlgRoomIsRoomInTown(struct ROOM * pRoom);
 int32_t __stdcall Unknown1(struct ROOM * pRoom);
 eD2LevelId __stdcall GetTownLevelIdFromActNo(uint8_t nAct);
 // Checks whether a room has an outdoor border by examining its RoomEx preset type and outdoor border flag. Returns true for outdoor-type rooms with border flags set.
 BOOL __stdcall DrlgRoomHasOutdoorBorder(struct ROOM * pRoom);
-int32_t __stdcall GetNumberOfPopulatedRoomsInLevel(struct D2DrlgActStrc * pDrlgAct, eD2LevelId eLevel);
+int32_t __stdcall GetNumberOfPopulatedRoomsInLevel(struct ACT * pDrlgAct, eD2LevelId eLevel);
 struct D2DrlgLevelWarpCoordinatesStrc * __stdcall GetWarpCoordinatesFromRoom(struct ROOM * pRoom);
 void __stdcall UpdateWarpRoomSelect(struct ROOM * pRoom, eD2LevelId eLevel);
 void __stdcall UpdateWarpRoomDeselect(struct ROOM * pRoom, eD2LevelId eLevel);
@@ -4640,37 +4640,37 @@ void __stdcall UpdatePops(struct ROOM * pRoom, int32_t nX, int32_t nY, BOOL bOth
 struct D2RoomCoordListStrc * __stdcall DrlgRoomGetCoordListFromSubtilePos(struct ROOM * pRoom, int32_t nSubtileX, int32_t nSubtileY);
 struct D2RoomCoordListStrc * __stdcall GetCoordList(struct ROOM * pRoom);
 int32_t __stdcall GetPortalFlagFromLevelId(eD2LevelId eLevel);
-eD2LevelId __stdcall GetTownLevelIdFromAct(struct D2DrlgActStrc * pDrlgAct);
-eD2LevelId __stdcall GetHoradricStaffTombLevelId(struct D2DrlgActStrc * pDrlgAct);
+eD2LevelId __stdcall GetTownLevelIdFromAct(struct ACT * pDrlgAct);
+eD2LevelId __stdcall GetHoradricStaffTombLevelId(struct ACT * pDrlgAct);
 // @wasnamed ToggleHasPortalFlag - one name on two different functions.
 // @evidence ROOM NULL-check then forwards to the RoomEx implementation at
 // 0061bac0, which is what actually sets/clears bit 0x400000.
 void __stdcall ToggleHasPortalFlagRoom(struct ROOM * pRoom, BOOL bReset);
 void __stdcall AnimateTiles(struct ROOM * pRoom);
-void __stdcall InitRoomTileAnimation(struct D2DrlgActStrc * pDrlgAct, struct ROOM * pRoom, struct ROOM * pRoom2);
-void __stdcall SetActCallbackFunc(struct D2DrlgActStrc * pDrlgAct, ::ACTCALLBACKFN pFunc);
+void __stdcall InitRoomTileAnimation(struct ACT * pDrlgAct, struct ROOM * pRoom, struct ROOM * pRoom2);
+void __stdcall SetActCallbackFunc(struct ACT * pDrlgAct, ::ACTCALLBACKFN pFunc);
 void __stdcall SaveKilledUnitGUID(struct ROOM * pRoom, int32_t nUnitGUID);
 // @sourcefile .\DUNGEON\Dungeon.cpp
-void __stdcall FreeAct(struct D2DrlgActStrc * pDrlgAct);
-struct ROOM * __stdcall SpawnUnit(struct D2DrlgActStrc * pDrlgAct, eD2LevelId eLevel, int32_t nSpawnTypeOrMode, int * pnSpawnX, int * pnSpawnY, uint32_t nUnitSize);
+void __stdcall FreeAct(struct ACT * pDrlgAct);
+struct ROOM * __stdcall SpawnUnit(struct ACT * pDrlgAct, eD2LevelId eLevel, int32_t nSpawnTypeOrMode, int * pnSpawnX, int * pnSpawnY, uint32_t nUnitSize);
 int32_t __stdcall GetGridIndex(struct ROOM * pRoom, int32_t nX, int32_t nY);
 // Client-side RoomEx activation loop. Called each frame from ClientSideGameLoop. Caches actmisc state, then iterates RoomEx linked list activating rooms that need initialization (no pRoom, not flagged 0x100000). Throttled by a countdown timer and activation counter nRoomInitBatchCount.
-void __stdcall DrlgRoomExUpdateClientRoomExActivation(struct D2DrlgStrc * pDrlg);
+void __stdcall DrlgRoomExUpdateClientRoomExActivation(struct DRLG * pDrlg);
 } // namespace D2Common::DUNGEON::Dungeon
 namespace D2Common::Environment {
 // Advances the day/night environment cycle for an act's DRLG environment by one tick and updates lighting. Increments nTicks (with act-specific bias for acts 2/3 and eclipse handling), wraps at nTimeRate*360, and when the tick threshold for the next time-index entry (from aENVIRONMENTDATA1/2/3 tables, chosen by eclipse flag and act) is passed, advances nTimeIndex and stores the new nEnvironmentData. Then recomputes global light intensity and color; forces a fixed sky-blue tint for level 0x78. Returns nonzero (TRUE) if the environment-data value changed this tick, signaling callers to refresh.
-BOOL __stdcall DrlgEnvUpdatePeriodOfDay(struct D2DrlgActStrc * pDrlgAct, struct ROOM * pRoom);
+BOOL __stdcall DrlgEnvUpdatePeriodOfDay(struct ACT * pDrlgAct, struct ROOM * pRoom);
 // Advances the day/night environment cycle for a DRLG act and reports whether the lighting/sky state changed. Fetches the act's environment struct; increments its tick counter, with act-specific adjustments (act 3 adds 0xF; act 2 adds extra ticks when the current ENVIRONMENTDATA1 phase flag==2) unless an eclipse is active. Wraps ticks at nTimeRate*0x168. Selects the next cycle index (0..5 wrap) from the appropriate ENVIRONMENTDATA table (1=normal, 2=eclipse/act!=3, 3=eclipse act 3); when ticks exceed that phase's duration*rate it advances nTimeIndex and updates nEnvironmentData/nTicks. Returns TRUE if the derived base-time bucket moved more than 0x10, or if env-data or time-index changed; FALSE otherwise. Drives sky color/light cycling in outdoor acts.
-BOOL __stdcall DrlgEnvUpdateCycleIndex(struct D2DrlgActStrc * pDrlgAct, int32_t nActNo);
-void __stdcall DrlgEnvGetLightColorFromAct(struct D2DrlgActStrc * pDrlgAct, uint8_t * nRed, uint8_t * nGreen, uint8_t * nBlue);
-int32_t __stdcall DrlgEnvGetIntensityFromAct(struct D2DrlgActStrc * pDrlgAct);
-int32_t __stdcall DrlgEnvGetPeriodOfDayFromAct(struct D2DrlgActStrc * pDrlgAct, int32_t * pBaseTime);
-int32_t __stdcall DrlgEnvGetCycleIndexFromAct(struct D2DrlgActStrc * pDrlgAct);
+BOOL __stdcall DrlgEnvUpdateCycleIndex(struct ACT * pDrlgAct, int32_t nActNo);
+void __stdcall DrlgEnvGetLightColorFromAct(struct ACT * pDrlgAct, uint8_t * nRed, uint8_t * nGreen, uint8_t * nBlue);
+int32_t __stdcall DrlgEnvGetIntensityFromAct(struct ACT * pDrlgAct);
+int32_t __stdcall DrlgEnvGetPeriodOfDayFromAct(struct ACT * pDrlgAct, int32_t * pBaseTime);
+int32_t __stdcall DrlgEnvGetCycleIndexFromAct(struct ACT * pDrlgAct);
 // Sets the time-of-day state (nIndex 0–5, nAngle ticks) and eclipse flag in the act's D2DrlgEnvironmentStrc, then updates ambient light intensity and color. Selects ENVIRONMENTDATA1 or ENVIRONMENTDATA2 based on bEclipse. Applies Act 4-specific global light color override. Halts with an internal error if nIndex or nAngle are out of range.
-void __stdcall DrlgEnvInitEnvironment(struct D2DrlgActStrc * pDrlgAct, struct ROOM * pRoom, int32_t nIndex, int32_t nAngle, BOOL bEclipse);
-void __stdcall DrlgEnvGetCycleIndexTicksEclipseFromAct(struct D2DrlgActStrc * pDrlgAct, int * pTimeIndex, int * pTicks, BOOL * pEclipse);
-void __stdcall DrlgEnvTaintedSunBegin(struct D2DrlgActStrc * pDrlgAct);
-void __stdcall DrlgEnvTaintedSunEnd(struct D2DrlgActStrc * pDrlgAct);
+void __stdcall DrlgEnvInitEnvironment(struct ACT * pDrlgAct, struct ROOM * pRoom, int32_t nIndex, int32_t nAngle, BOOL bEclipse);
+void __stdcall DrlgEnvGetCycleIndexTicksEclipseFromAct(struct ACT * pDrlgAct, int * pTimeIndex, int * pTicks, BOOL * pEclipse);
+void __stdcall DrlgEnvTaintedSunBegin(struct ACT * pDrlgAct);
+void __stdcall DrlgEnvTaintedSunEnd(struct ACT * pDrlgAct);
 } // namespace D2Common::Environment
 namespace D2Common::INVENTORY::Inventory {
 // @sourcefile .\INVENTORY\Inventory.cpp
@@ -4753,7 +4753,7 @@ void __stdcall SetOwnerGUID(struct D2InventoryStrc * pInventory, int32_t nUnitGU
 int32_t __stdcall GetOwnerGUID(struct D2InventoryStrc * pInventory);
 // @sourcefile .\INVENTORY\Inventory.cpp
 // Appends a D2CorpseStrc {eUnitType, nUnitGUID, dwFlags, pNext} to pInventory->pCorpse/pCorpseLast and counts non-player corpses. The first arg carries the 0x1020304 inventory signature.
-void __stdcall AddCorpse(struct D2InventoryStrc * pInventory, int32_t nUnitGUID, uint32_t dwFlags, eD2UnitType eUnitType);
+void __stdcall AddCorpse(struct D2InventoryStrc * pInventory, int32_t nUnitGUID, uint32_t dwFlags, UNIT_TYPE eUnitType);
 // Removes a corpse entry from pInventory's pCorpse linked list, matched by nGUID and eUnitType. Unlinks it from the list (updating pCorpseLast when needed), decrements nCorpseCount if the entry is not a player corpse, then frees its memory. Returns 1 on successful removal, 0 if not found or inventory is invalid.
 // @sourcefile .\INVENTORY\Inventory.cpp
 BOOL __stdcall RemoveCorpse(struct D2InventoryStrc * pInventory, int32_t nGUID, int32_t eUnitType);
@@ -4763,7 +4763,7 @@ uint32_t __stdcall GetCorpseCount(struct D2InventoryStrc * pInventory);
 struct D2CorpseStrc * __stdcall GetNextCorpse(struct D2CorpseStrc * pCorpse);
 int32_t __stdcall RoomCorpseGetGUID(struct D2CorpseStrc * pCorpse);
 int32_t __stdcall CorpseGetMercClassId(struct D2CorpseStrc * pCorpse);
-eD2UnitType __stdcall CorpseGetData(struct D2CorpseStrc * pRoom);
+UNIT_TYPE __stdcall CorpseGetData(struct D2CorpseStrc * pRoom);
 // Returns the equip action code for placing pItem into body slot nBodyLoc on pUnit. First validates body location fit and equipment requirements. For arm slots (R_ARM/L_ARM and their swap pairs), retrieves both the current and paired slot items and delegates to sGetEquipSwapAction. For other slots, returns 1 (replace) if the slot is occupied or 1 if placing a new item; returns 3 (move to stash) if clearing an occupied slot. Returns 0 on null unit/inventory or failed fit/req check.
 int32_t __stdcall GetEquipActionForBodySlot(struct UNIT * pUnit, eD2BodyLocDWORD nBodyLoc, struct UNIT * pItem, int bSkipRequirementsCheck);
 struct UNIT * __stdcall GetNextItem(struct UNIT * pUnit);
@@ -4808,8 +4808,8 @@ uint32_t __stdcall EvaluateItemFormula(struct UNIT * pUnit, struct UNIT * pItem,
 void __stdcall CreateDataItem(struct D2PoolManagerStrc * pMemory, struct UNIT * pUnit);
 // @sourcefile .\ITEMS\Items.cpp
 void __stdcall Free(struct D2PoolManagerStrc * pMemory, struct UNIT * pUnit);
-eD2BodyLoc __stdcall GetBodyLocation(struct UNIT * pUnit);
-void __stdcall SetBodyLoc(struct UNIT * pUnit, eD2BodyLoc eBodyLoc);
+EINVBODYLOC __stdcall GetBodyLocation(struct UNIT * pUnit);
+void __stdcall SetBodyLoc(struct UNIT * pUnit, EINVBODYLOC eBodyLoc);
 struct D2SeedStrc * __stdcall GetItemSeed(struct UNIT * pUnit);
 void __stdcall ResetItemSeed(struct UNIT * pUnit);
 uint32_t __stdcall GetModSeed(struct UNIT * pUnit);
@@ -4966,7 +4966,7 @@ D2Row_char_32 * __stdcall GetTxtItemTypesInvgfx(struct UNIT * pUnit, uint32_t nG
 uint32_t __stdcall GetTxtItemTypesRare(struct UNIT * pUnit);
 uint32_t __stdcall GetTxtItemTypesMagic(struct UNIT * pUnit);
 uint32_t __stdcall GetTxtItemTypesNormal(struct UNIT * pUnit);
-void __stdcall GetTxtItemTypesBodyLoc1andBodyLoc2(struct UNIT * pUnit, eD2BodyLoc * nBodyLoc1, eD2BodyLoc * nBodyLoc2);
+void __stdcall GetTxtItemTypesBodyLoc1andBodyLoc2(struct UNIT * pUnit, EINVBODYLOC * nBodyLoc1, EINVBODYLOC * nBodyLoc2);
 // Checks whether pCharUnit meets the strength/dexterity/level/class requirements to equip item pUnit. Reads Items.txt reqstr/reqdex, applies the item_req_percent stat modifier and the -10 ethereal reduction, compares against the character's strength/dexterity (optionally subtracting socketed-item contributions when bIncludeSocketedStats) and required level (CalcRequiredLevel vs unit level). Optional out-params pnStrength/pnDexterity/pnLevel each receive the per-requirement pass flag (1/0). Also enforces class restriction (item type class vs char class, with Assassin/Druid hand-to-hand and Barbarian exceptions) and book-quantity. Returns 1 if fully equippable, else 0.
 BOOL __stdcall CheckEquipRequirements(struct UNIT * pUnit, struct UNIT * pCharUnit, int32_t bIncludeSocketedStats, int * pnStrength, int * pnDexterity, int * pnLevel);
 int32_t __stdcall CheckBodyLocationFit(struct UNIT * pItem, uint32_t eBodyLoc);
@@ -5069,7 +5069,7 @@ void __stdcall ResetNextRoom(struct D2DynamicPathStrc * pDynamicPath);
 void __stdcall SetSP1(struct D2DynamicPathStrc * pDynamicPath, int nX, int nY);
 void __stdcall SetUnset0x02Flag(struct D2DynamicPathStrc * pDynamicPath, BOOL bSetUnset);
 void __stdcall SetTarget(struct D2DynamicPathStrc * pDynamicPath, struct UNIT * pUnit);
-void __stdcall GetTargetTypeAndGUID(struct D2DynamicPathStrc * pDynamicPath, eD2UnitType * pUnitType, int * pTargetGUID);
+void __stdcall GetTargetTypeAndGUID(struct D2DynamicPathStrc * pDynamicPath, UNIT_TYPE * pUnitType, int * pTargetGUID);
 struct UNIT * __stdcall GetTargetUnit(struct D2DynamicPathStrc * pDynamicPath);
 int32_t __stdcall GetCollisionType(struct D2DynamicPathStrc * pDynamicPath);
 void __stdcall ChangeCollisionType(struct D2DynamicPathStrc * pDynamicPath, int32_t eCollisionFlag);
@@ -5160,7 +5160,7 @@ void __fastcall GetSeed(struct D2SeedStrc * pSeed, uint32_t * nSeedLow, uint32_t
 } // namespace D2Common::Seed
 namespace D2Common::Skills {
 __attribute__((noinline)) inline struct D2SkillsTxt * __fastcall GetLine(eD2Skills eSkill);
-__attribute__((noinline)) inline void __fastcall StoreLastSkillHit(eSkillEType pSkill, struct UNIT * pUnit, eD2UnitType nUnitType, uint32_t nUid);
+__attribute__((noinline)) inline void __fastcall StoreLastSkillHit(eSkillEType pSkill, struct UNIT * pUnit, UNIT_TYPE nUnitType, uint32_t nUid);
 inline struct D2SkillDescTxt * __fastcall GetSkillDescription(eD2Skills eSkillId);
 __attribute__((noinline)) inline int32_t __fastcall GetMaxLevelForSkill(int32_t skillId);
 inline int32_t __fastcall GetManaCostMultiplier(int32_t nSkillId);
@@ -5228,7 +5228,7 @@ uint32_t __stdcall GetCharClassFromSkillIdValidated(int32_t eSkillId, int * pOut
 int32_t __stdcall GetQuantity(struct D2SkillStrc * pSkill);
 void __stdcall SetQuantity(struct D2SkillStrc * pSkill, int32_t nQuantity);
 // Resolves the visual transform imposed on a unit by its active transformation state (flag 0x08 on eUnitFlagsEx). Iterates the global transform-state list; for each active state with gfxtype==1 (monster form) or gfxtype==2 (player form), writes the target unit type and gfx class to the out-params, and remaps *pAnimMode for cross-type animation compatibility. Returns without writing if no transform state is active or the unit lacks the transform flag.
-void __stdcall GetStateTransformGfx(struct UNIT * pUnit, eD2UnitType * pUnitType, int * pGfxClass, int * pAnimMode, char * szFile, int32_t nLine);
+void __stdcall GetStateTransformGfx(struct UNIT * pUnit, UNIT_TYPE * pUnitType, int * pGfxClass, int * pAnimMode, char * szFile, int32_t nLine);
 int32_t __stdcall GetSkillWeaponClass(struct UNIT * pUnit, struct D2SkillStrc * pSkill);
 uint32_t __stdcall D2CheckIfCorpseIsConsumable(struct UNIT * pUnit, int32_t bCheckDead);
 uint32_t __stdcall IsCorpseValidForRevive(struct UNIT * pUnit);
@@ -5288,8 +5288,8 @@ void __fastcall LoggingEnableLogFile(BOOL bEnable);
 } // namespace D2Common::Src::LogManager
 namespace D2Common::Stats::StatsEx {
 // Allocates a simple D2StatListStrc (60 bytes). Used for child stat lists (item bonuses, buff overlays, aura effects). Does NOT allocate the extended fields (full stats, state flags).
-struct D2StatListStrc * __stdcall AllocStatList(struct D2PoolManagerStrc * pMemory, int32_t nFlags, int32_t nFrame, eD2UnitType eUnitType, int32_t dwUnitGUID);
-eD2UnitType __stdcall GetOwnerType(struct D2StatListExStrc * pStatList);
+struct D2StatListStrc * __stdcall AllocStatList(struct D2PoolManagerStrc * pMemory, int32_t nFlags, int32_t nFrame, UNIT_TYPE eUnitType, int32_t dwUnitGUID);
+UNIT_TYPE __stdcall GetOwnerType(struct D2StatListExStrc * pStatList);
 int32_t __stdcall GetUnitTotalStats(struct UNIT * pUnit);
 int32_t __stdcall GetOwnerGUID(struct D2StatListExStrc * pStatList);
 void __stdcall SetState(struct D2StatListExStrc * pStatsEx, eD2States eState);
@@ -5394,7 +5394,7 @@ void __stdcall RoomClearUnitUpdateList(struct ROOM * pRoom);
 // DrlgRoomIsUnitInRoom - Checks whether a unit exists in a given room's unit list by iterating the pRoomFirstUnit chain. Returns 1 if found, 0 otherwise.
 BOOL __stdcall DrlgRoomIsUnitInRoom(struct ROOM * pRoom, struct UNIT * pUnit);
 // DrlgRoomAddUnitToRoomList - Core function that prepends a unit to a room's unit linked list. Checks collision flags, links via pRoomFirstUnit, increments allied count for players/allied monsters.
-BOOL __stdcall DrlgRoomAddUnitToRoomList(struct UNIT * pUnit, struct ROOM * pRoom, eD2UnitType nUnitType);
+BOOL __stdcall DrlgRoomAddUnitToRoomList(struct UNIT * pUnit, struct ROOM * pRoom, UNIT_TYPE nUnitType);
 // DrlgRoomAddUnitToRoom - Adds a unit to a room's unit list. Wrapper for DrlgRoomAddUnitToRoomList with bUpdate=1. Called by DropItem, AllocDynamicPath, AllocObjectData.
 void __stdcall DrlgRoomAddUnitToRoom(struct UNIT * pUnit, struct ROOM * pRoom);
 // Unlinks pUnit from its current room's unit linked-list and clears its room reference. Walks the room's unit list via pRoomNext, patches the predecessor's link when found, then calls DrlgRoomDecreaseAlliedCount if the unit is a player or an allied monster. Also removes the unit from the room update list and clears UNITFLAG_ISLINKREFRESHMSG. Halts with an internal error if pUnit is null or if it has a pRoomNext but no room pointer.
@@ -5403,7 +5403,7 @@ void __stdcall RemoveUnitFromRoom(struct UNIT * pUnit);
 void __stdcall DrlgRoomClearUnitRoomLink(struct UNIT * pUnit);
 } // namespace D2Common::Unit
 namespace D2Common::Units {
-inline eD2UnitType __fastcall GetType(struct UNIT * pUnit);
+inline UNIT_TYPE __fastcall GetType(struct UNIT * pUnit);
 __attribute__((noinline)) inline uint32_t __fastcall CheckFlags(struct UNIT * pUnit, eD2UnitFlags nFlagsC4);
 __attribute__((noinline)) inline int32_t __fastcall GetGUID(struct UNIT * pUnit);
 __attribute__((noinline)) inline int32_t __fastcall GetClassId(struct UNIT * pUnit);
@@ -5419,7 +5419,7 @@ struct D2SkillStrc * __stdcall GetRightSkill(struct UNIT * pUnit);
 void __stdcall SetCurrentSkill(struct UNIT * pUnit, struct D2SkillStrc * pSkill);
 struct D2SkillStrc * __stdcall GetCurrentSkill(struct UNIT * pUnit);
 // @sourcefile .\UNITS\Units.cpp
-struct UNIT * __stdcall AllocUnit(struct D2PoolManagerStrc * pMemory, eD2UnitType eUnitType);
+struct UNIT * __stdcall AllocUnit(struct D2PoolManagerStrc * pMemory, UNIT_TYPE eUnitType);
 // @sourcefile .\UNITS\Units.cpp
 void __stdcall Free(struct UNIT * pUnit);
 int32_t __stdcall GetPrecisionX(struct UNIT * pUnit);
@@ -5462,7 +5462,7 @@ struct D2ObjectsTxt * __stdcall GetObjectTxtRecordFromObject(struct UNIT * pUnit
 struct D2ShrinesTxt * __stdcall GetShrineTxtRecordFromObject(struct UNIT * pUnit);
 void __stdcall SetShrineTxtRecordInObjectData(struct UNIT * pUnit, struct D2ShrinesTxt * pShrinesTxt);
 void __stdcall UpdateDirectionAndSpeed(struct UNIT * pUnit, int32_t nX, int32_t nY);
-void __stdcall StoreOwnerInfo(struct UNIT * pUnit, eD2UnitType eUnitType, int32_t nOwnerId);
+void __stdcall StoreOwnerInfo(struct UNIT * pUnit, UNIT_TYPE eUnitType, int32_t nOwnerId);
 void __stdcall StoreOwner(struct UNIT * pUnit, struct UNIT * pOwner);
 void __stdcall StoreLastAttacker(struct UNIT * pUnit, struct UNIT * pKiller);
 int __stdcall GetDirectionToCoords(struct UNIT * pUnit, int32_t nNewX, int32_t nNewY);
@@ -5609,7 +5609,7 @@ namespace D2Common::Units::UnitFinds {
 // Returns TRUE if pUnit and pSrcUnit are in the same room or adjacent (neighbored) rooms. Gets the adjacent room list of pSrcUnit's room via DrlgRoomGetAdjacentRoomsList, then linearly scans for pUnit's room. Asserts non-null inputs; halts with an internal error if either unit is null.
 BOOL __stdcall AreUnitsInNeighboredRooms(struct UNIT * pUnit, struct UNIT * pSrcUnit);
 // Searches all rooms adjacent to pRoom for a unit matching eUnitType and nClassId. Gets the adjacent room list via DrlgRoomGetAdjacentRoomsList, then iterates each room's pUnitList chain comparing eUnitType and nClassId. Returns the first matching UNIT*, or NULL if not found. Halts with an internal error if pRoom is null.
-struct UNIT * __stdcall FindUnitInNeighboredRooms(struct ROOM * pRoom, eD2UnitType eUnitType, int32_t nClassId);
+struct UNIT * __stdcall FindUnitInNeighboredRooms(struct ROOM * pRoom, UNIT_TYPE eUnitType, int32_t nClassId);
 // Searches all rooms adjacent to pUnit's room for the nearest unit passing a caller-supplied predicate (fpUnitTest). Iterates each room's unit list, computes distance via GetDistanceToXY, and returns the closest unit within nRoomIdx tiles (0 = unlimited). Returns NULL if no candidate passes. Halts on bad function pointer.
 struct UNIT * __stdcall GetNearestTestedUnit(struct UNIT * pUnit, int32_t nX, int32_t nY, int32_t nRoomIdx, fpUnitTest nfpUnitTest);
 // @sourcefile .\UNITS\UnitFinds.cpp

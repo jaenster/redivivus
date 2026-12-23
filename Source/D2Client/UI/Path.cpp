@@ -351,7 +351,7 @@ void __stdcall DebugDrawLogicalRoomOverlay() {
     }
 
     ::UNIT* pUnit = UNIT::Player::UnitGetControlUnit();
-    eD2UnitType eUnitType = UnitGetType(pUnit);
+    UNIT_TYPE eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nX = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {

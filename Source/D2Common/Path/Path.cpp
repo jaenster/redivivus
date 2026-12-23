@@ -5,13 +5,13 @@
 #include "Source/D2Common/Collision.h"
 #include "Source/D2Common/D2DynamicPathStrc.h"
 #include "Source/D2Common/D2InventoryStrc.h"
-#include "Source/D2Common/D2RoomExStrc.h"
+#include "Source/D2Common/DRLG_ROOM.h"
 #include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2StatListExStrc.h"
 #include "Source/D2Common/D2UnitStrc.h"
 #include "Source/D2Common/DataTbls/AnimTbls.h"
 #include "Source/D2Common/Dungeon/Dungeon.h"
-#include "Source/D2Common/Drlg/D2DrlgActStrc.h"
+#include "Source/D2Common/Drlg/ACT.h"
 #include "Source/D2Common/Drlg/D2DrlgDeleteStrc.h"
 #include "Source/D2Common/Drlg/Path.h"
 #include "Source/D2Common/Drlg/Transform.h"
@@ -486,7 +486,7 @@ static BOOL sFindAlternateAroundObstacle(D2PathTypeArg * pPathState) {
     ROOM* pRoom = pPathState->hRoomStart;
     eD2CollisionShapeType nCollisionPattern = pPathState->nCollisionPattern;
     int32_t nCollisionMask = pPathState->nCollisionMask;
-    eD2UnitType nUnitType = Units::GetTypeInline(pDynamicPath->hUnit);
+    UNIT_TYPE nUnitType = Units::GetTypeInline(pDynamicPath->hUnit);
 
     D2PathPointStrc aTestPoints[3];
     aTestPoints[0].nX = nTargetX;
@@ -689,7 +689,7 @@ int32_t __stdcall GetInteractSize(UNIT * pUnit, int32_t nSizeX) {
 
 // 1.14d mac: 001807b8
 void __fastcall SetDirection(D2DynamicPathStrc * pDynamicPath, uint8_t bRawDirection) {
-    eD2UnitType eUnitType;
+    UNIT_TYPE eUnitType;
     uint8_t bDirection = bRawDirection & 0x3f;
     if (!pDynamicPath->hUnit) {
       eUnitType = NUM_UNITTYPE;
@@ -832,7 +832,7 @@ uint8_t __stdcall UpdateDirection(D2DynamicPathStrc * pDynamicPath) {
 
 // 1.14d mac: 00180c91
 void __stdcall SetNewDirection(D2DynamicPathStrc * pDynamicPath, uint8_t bRawDirection) {
-    eD2UnitType eUnitType;
+    UNIT_TYPE eUnitType;
     if (bRawDirection >= 0x40) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x672);
       exit(-1);
@@ -1059,7 +1059,7 @@ void __stdcall SetTarget(D2DynamicPathStrc * pDynamicPath, UNIT * pUnit) {
 }
 
 // 1.14d mac: 00180efa
-void __stdcall GetTargetTypeAndGUID(D2DynamicPathStrc * pDynamicPath, eD2UnitType * pUnitType, int * pTargetGUID) {
+void __stdcall GetTargetTypeAndGUID(D2DynamicPathStrc * pDynamicPath, UNIT_TYPE * pUnitType, int * pTargetGUID) {
     if (!pDynamicPath->pTargetUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7c0);
       exit(-1);
@@ -1563,7 +1563,7 @@ BOOL __stdcall RemoveUnitCollision(UNIT * pUnit, int32_t bForce) {
     int32_t nPosX;
     int32_t nPosY;
     int32_t nUnitWidth;
-    eD2UnitType eUnitType = NUM_UNITTYPE;
+    UNIT_TYPE eUnitType = NUM_UNITTYPE;
     if (pUnit) {
       eUnitType = UnitGetType(pUnit);
     }

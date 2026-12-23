@@ -2,8 +2,8 @@
 
 #include "Source/D2Client/Game/Select.h"
 #include "Source/D2Client/Engine/Cursor.h"
-#include "Source/D2Client/D2ClientStrc.h"
-#include "Source/D2Client/D2GameViewStrc.h"
+#include "Source/D2Client/SCLIENT.h"
+#include "Source/D2Client/TVIEWDATA.h"
 #include "Source/D2Client/Game/Game.h"
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Client/Game/Msg.h"
@@ -20,7 +20,7 @@
 #include "Source/D2Common/Collision.h"
 #include "Source/D2Common/D2InventoryStrc.h"
 #include "Source/D2Common/D2MonStatsTxt.h"
-#include "Source/D2Common/D2RoomExStrc.h"
+#include "Source/D2Common/DRLG_ROOM.h"
 #include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2SkillStrc.h"
 #include "Source/D2Common/D2SkillsTxt.h"
@@ -30,7 +30,7 @@
 #include "Source/D2Common/DataTbls/ItemStats.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.h"
 #include "Source/D2Common/Dungeon/Dungeon.h"
-#include "Source/D2Common/Drlg/D2DrlgActStrc.h"
+#include "Source/D2Common/Drlg/ACT.h"
 #include "Source/D2Common/Drlg/D2DrlgDeleteStrc.h"
 #include "Source/D2Common/Drlg/Transform.h"
 #include "Source/D2Common/Items/Items.h"
@@ -194,7 +194,7 @@ int gnSelectExclusionRectTop = 0; D2_GLOBAL_GUARD(gnSelectExclusionRectTop, "gnS
 int gnSelectExclusionRectRight = 0; D2_GLOBAL_GUARD(gnSelectExclusionRectRight, "gnSelectExclusionRectRight");
 static int gnSelectExclusionRectBottom = 0; D2_STATIC_GUARD(gnSelectExclusionRectBottom, "gnSelectExclusionRectBottom");
 namespace D2Client::_Selection {
-eD2UnitType eSelectedUnitType = 0; D2_GLOBAL_GUARD(eSelectedUnitType, "D2Client::_Selection::eSelectedUnitType");
+UNIT_TYPE eSelectedUnitType = 0; D2_GLOBAL_GUARD(eSelectedUnitType, "D2Client::_Selection::eSelectedUnitType");
 } // namespace D2Client::_Selection
 namespace D2Client::GAME::Select {
 uint32_t gbSuppressItemSelection = 0; D2_GLOBAL_GUARD(gbSuppressItemSelection, "D2Client::GAME::Select::gbSuppressItemSelection");
@@ -236,7 +236,7 @@ static void sSetSelectedUnitI(::UNIT * pUnit) {
 
     UI::Text::ClearNpcMenuSelection();
     BOOL bSameUnitAsLast = 0;
-    eD2UnitType eUnitType;
+    UNIT_TYPE eUnitType;
     int nUnitGUID;
     if (pUnit) {
       if (!UNIT::CUnit::HitTestScreen(pUnit, 0, 0, nullptr)) {
@@ -537,7 +537,7 @@ static ::UNIT * __stdcall sSkillFindTargetInRange(D2SkillStrc * pSkill, ::UNIT *
     uint32_t bHitTest;
     D2UnitFindArgStrc sUnitFindArg;
     D2UnitFindDataStrc sUnitFindData;
-    eD2UnitType eUnitType;
+    UNIT_TYPE eUnitType;
     int32_t nRadius;
     ::UNIT* pFoundUnit;
     if (pUnit) {
@@ -641,7 +641,7 @@ static ::UNIT * __stdcall FindTargetInFacingDirection(::UNIT * pPlayerUnit_lcl, 
     int nUnitX;
     int nUnitY;
     ::UNIT* pTargetUnit;
-    eD2UnitType eUnitType;
+    UNIT_TYPE eUnitType;
     uint32_t nDirBase = D2Common::Units::PathGetCurrentDirection(pPlayerUnit_lcl) >> 3;
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pPlayerUnit_lcl);
     for (int i = 0; i < (int)_countof(gaTargetSelectionAngleTable); i++) {
@@ -683,9 +683,9 @@ static ::UNIT * __stdcall FindTargetInFacingDirection(::UNIT * pPlayerUnit_lcl, 
 // Resolves world coordinates for a click target. If pUnit is null, reads X/Y directly from pnOutX/pnOutY. Otherwise extracts the unit's position from its static or dynamic path. Then checks the local player's room for movement collision; if blocked, calls GetFreeCoordinatesWithMaxDistance (radius 7) to find the nearest walkable tile and writes the adjusted coords back to pnOutX/pnOutY. Returns null on success, or pUnit if no adjustment was needed.
 static ::UNIT * __stdcall sGetTargetCoords(int * pnOutX, ::UNIT * pUnit, int * pnOutY) {
     POINT ptCoord;
-    eD2UnitType eUnitType;
+    UNIT_TYPE eUnitType;
     if (pUnit) {
-      eD2UnitType eUnitTypeForY;
+      UNIT_TYPE eUnitTypeForY;
       eUnitType = UnitGetType(pUnit);
       long xValue;
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
@@ -763,7 +763,7 @@ static ::UNIT * __stdcall sGetTargetCoords(int * pnOutX, ::UNIT * pUnit, int * p
       pUnit = 0;
     }
 
-    eD2UnitType eUnitType;
+    UNIT_TYPE eUnitType;
     eUnitType = UnitGetType(pPlayerUnit_lcl);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nUnitCoord = pPlayerUnit_lcl->pPath.pStaticPath->nPosX;

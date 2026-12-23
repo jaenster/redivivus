@@ -683,8 +683,8 @@ void __fastcall DamageCalcOffensiveDamage(::SGAMEDATA * pGame, ::UNIT * pUnit, :
     }
 
     PLAYER::Player::EquipmentRecalcDualWieldWeaponStats(pUnit, bResetWeaponStats);
-    eD2UnitType eAttackerType = UnitGetType(pUnit);
-    eD2UnitType eTargetType = UnitGetType(pTarget);
+    UNIT_TYPE eAttackerType = UnitGetType(pUnit);
+    UNIT_TYPE eTargetType = UnitGetType(pTarget);
     pDmgStrc->dwHitFlags |= 0x20;
     if ((eAttackerType == UNIT_PLAYER || D2Common::Stats::StatsEx::StatsGetAlignment(pUnit) == 2) && eTargetType == UNIT_MONSTER) {
       DamageApplyTargetArmorClassReduction(pUnit, pTarget);
@@ -1388,9 +1388,9 @@ static void __stdcall sDamageApplyLifeAndManaLeech(::SGAMEDATA * pGame, ::UNIT *
         pDmgStrc->dwManaLeech /= pDiffLevels->ManaStealDivisor;
       }
     } else if (!pAttacker || UnitGetType(pAttacker) != UNIT_MONSTER || !D2Common::Monsters::MONSTERS::GetMercType(pAttacker)) {
-      eD2UnitType eAttackerType;
+      UNIT_TYPE eAttackerType;
       {
-        eD2UnitType eTransformType = D2Common::Units::GetTypeInline(pAttacker);
+        UNIT_TYPE eTransformType = D2Common::Units::GetTypeInline(pAttacker);
         int nAttackerClassId = D2Common::Units::GetClassIdInline(pAttacker);
         int nAttackerMode = D2Common::Units::GetAnimModeInline(pAttacker);
         D2Common::Skills::GetStateTransformGfx(pAttacker, &eTransformType, &nAttackerClassId, &nAttackerMode, ".\\UNIT\\SUnitDmg.cpp", 0x64c);
@@ -1482,14 +1482,14 @@ void __fastcall DamageApplyDamageToUnit(::SGAMEDATA * pGame, ::UNIT * pUnit, ::U
       }
     }
 
-    eD2UnitType eAttackerType;
+    UNIT_TYPE eAttackerType;
     if (!pUnit) {
       eAttackerType = NUM_UNITTYPE;
     } else {
       eAttackerType = UnitGetType(pUnit);
     }
 
-    eD2UnitType eVictimType;
+    UNIT_TYPE eVictimType;
     if (!pVictim) {
       eVictimType = NUM_UNITTYPE;
     } else {
@@ -1758,7 +1758,7 @@ void __fastcall KillMonster(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pAttac
     uint8_t nDirection;
     BOOL bMonStats2_objCol;
     D2ModeChangeStrc pMonsterKill;
-    eD2UnitType eVictimType = NUM_UNITTYPE;
+    UNIT_TYPE eVictimType = NUM_UNITTYPE;
     if (pUnit) {
       eVictimType = UnitGetType(pUnit);
     }
@@ -1963,7 +1963,7 @@ void __fastcall GetHitCalculation(::SGAMEDATA * pGameIn, ::UNIT * pUnit, ::UNIT 
       return;
     }
 
-    eD2UnitType eVictimType = NUM_UNITTYPE;
+    UNIT_TYPE eVictimType = NUM_UNITTYPE;
     if (pVictim) {
       eVictimType = UnitGetType(pVictim);
     }
@@ -2246,7 +2246,7 @@ static void __stdcall sDamageReduceEquipmentDurability(::SGAMEDATA * pGame, ::UN
 void __fastcall DamageProcessCombatQueueEntry(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pVictim, uint32_t dwUnused) {
     BOOL _bInMeleeRange;
     bool bInMeleeRange;
-    eD2UnitType eEntryAttackerType;
+    UNIT_TYPE eEntryAttackerType;
     int32_t nGUID;
     int32_t nDefenderGUID;
     int nAttackerGUID;
@@ -2333,7 +2333,7 @@ D2DamageStrc * __fastcall DamageFindCombatEntry(::UNIT * pUnit, ::UNIT * pUnit2)
     int32_t nDefenderGUID;
     D2CombatEntryStrc* pCombatEntry;
     if (pUnit && pUnit2) {
-      eD2UnitType eUnitType;
+      UNIT_TYPE eUnitType;
       pCombatEntry = (D2CombatEntryStrc*)pUnit->pCombat;
       while (true) {
         if (!pCombatEntry) {
@@ -2597,7 +2597,7 @@ void __fastcall DamageCalcAndApplyDamage(::SGAMEDATA * pGame, ::UNIT * pUnit, ::
       return;
     }
 
-    eD2UnitType eAttackerType = UnitGetType(pUnit);
+    UNIT_TYPE eAttackerType = UnitGetType(pUnit);
     if (!(pDamage->wResultFlags & 0x8380U) && pDamage->wResultFlags & 1U) {
       uint32_t nCurHp;
       if (!(pDamage->dwHitFlags & 2)) {
@@ -3008,7 +3008,7 @@ static uint32_t __stdcall sCalcExperienceForUnit(::SGAMEDATA * pGame, ::UNIT * p
 
 // 1.14d mac: 00281222
 static void __stdcall sPlayerUpdateExperience(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nPrevLevel, int32_t nXpGain) {
-    eD2PlayerClassID ePlayerClass;
+    PLAYER_CLASS ePlayerClass;
     if (!(pUnit && UnitGetType(pUnit) == UNIT_PLAYER)) {
       return;
     }
@@ -3106,10 +3106,10 @@ static void __stdcall sPartyShareExperience(::SGAMEDATA * pGame, ::UNIT * pUnit,
 static ::UNIT * __stdcall sGetOwnerFromMonsterUnit(::SGAMEDATA * pGame, ::UNIT * pVictim, ::UNIT * pAttacker) {
     ::UNIT* pMonsterOwner;
     BOOL bHasCurse;
-    eD2UnitType eOwnerType;
+    UNIT_TYPE eOwnerType;
     uint32_t nOwnerGUID;
     D2StatListExStrc* pStatList;
-    eD2UnitType eUnitType = NUM_UNITTYPE;
+    UNIT_TYPE eUnitType = NUM_UNITTYPE;
     if (pAttacker) {
       eUnitType = UnitGetType(pAttacker);
     }

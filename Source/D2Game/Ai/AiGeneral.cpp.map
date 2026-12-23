@@ -439,7 +439,7 @@
         "D2AiGeneralStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "5a9589c4",
@@ -718,7 +718,7 @@
         "D2AiGeneralStrc",
         "D2MonsterDataMinionList *",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint32_t"
       ],
       "dh": "73971c55",
@@ -769,7 +769,7 @@
         "D2MonsterDataMinionList",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "de82b84f",

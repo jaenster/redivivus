@@ -216,7 +216,7 @@ D2GfxHashEntryStrc * __fastcall AllocCacheEntry(D2PoolManagerStrc * pMemory, D2G
     pNewEntry->nArmorToken = nGfxDataSaved->nArmorToken;
     pNewEntry->nModeToken = nGfxDataSaved->nModeToken;
     pNewEntry->nWeaponClass = nGfxDataSaved->nWeaponClass;
-    eD2UnitType nEntryType = nGfxDataSaved->eUnitType;
+    UNIT_TYPE nEntryType = nGfxDataSaved->eUnitType;
     if (nEntryType == NUM_UNITTYPE && nGfxDataSaved->dwFlags & 2) {
       pNewEntry->nClassOrOverlayId = nGfxDataSaved->nOverlayId;
     } else if (nEntryType == UNIT_ITEM || nEntryType == UNIT_MISSILE) {

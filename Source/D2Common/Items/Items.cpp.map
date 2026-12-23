@@ -145,7 +145,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2BodyLoc"
+        "EINVBODYLOC"
       ],
       "dh": "2cad2742",
       "paramStorage": [
@@ -170,7 +170,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2BodyLoc"
+        "EINVBODYLOC"
       ],
       "dh": "6862c7c0",
       "paramStorage": [
@@ -4145,7 +4145,7 @@
         "D2StatListExStrc",
         "UNIT",
         "eD2ItemAnimMode",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint16_t",
         "uint32_t"
@@ -4365,7 +4365,7 @@
         "D2UniqueItemsTxt",
         "UNIT",
         "eD2ItemQuality",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint16_t",
         "uint32_t",
@@ -5593,7 +5593,7 @@
       "usedTypes": [
         "D2ItemTypesTxt",
         "UNIT",
-        "eD2BodyLoc",
+        "EINVBODYLOC",
         "eD2ItemTypes"
       ],
       "dh": "ac230e24",
@@ -5641,7 +5641,7 @@
         "UNIT",
         "eD2ItemFlag",
         "eD2ItemTypes",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -6073,7 +6073,7 @@
         "eD2PlayerAnimMode",
         "eD2States",
         "eD2UnitStat",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint16_t",
         "uint32_t",

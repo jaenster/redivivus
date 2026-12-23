@@ -23,7 +23,7 @@ struct SGAMEDATA;
 typedef uint32_t eD2Skills;
 typedef uint32_t eD2States;
 typedef uint32_t eD2UnitStat;
-typedef uint32_t eD2UnitType;
+typedef uint32_t UNIT_TYPE;
 #ifndef RECON_FPTD_pfnAoEDamageFilter
 #define RECON_FPTD_pfnAoEDamageFilter
 typedef int32_t (__fastcall *pfnAoEDamageFilter)(::SGAMEDATA * pGame, struct UNIT * pSrcUnit, struct UNIT * pTargetUnit);
@@ -35,9 +35,9 @@ struct D2DifficultyLevelsTxt;
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 D2_PACKED_BEGIN struct __attribute__((packed)) D2CombatEntryStrc {
     /* 0x00 */ struct SGAMEDATA * field_0; // owning game, written on insert and never read
-    /* 0x04 */ eD2UnitType eAttackerType; // attacker unit type
+    /* 0x04 */ UNIT_TYPE eAttackerType; // attacker unit type
     /* 0x08 */ int nAttackerGUID; // attacker GUID
-    /* 0x0C */ eD2UnitType eDefenderType; // defender unit type
+    /* 0x0C */ UNIT_TYPE eDefenderType; // defender unit type
     /* 0x10 */ int nDefenderGUID; // defender GUID
     /* 0x14 */ D2DamageStrc sDamage; // queued damage block (0x70)
     /* 0x84 */ struct D2CombatEntryStrc * pNext; // next combat entry in list

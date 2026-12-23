@@ -59,13 +59,13 @@ ModeRow Drive(UNIT * pUnit, int nSkill, UNIT * pTarget, bool bAtPoint) {
     if (bAtPoint || !pTarget) {
         Modes::PlrModesMoveToLocation(pGame, pUnit, pSkill, nMode, pTarget ? X(pTarget) : nX0 + 4, pTarget ? Y(pTarget) + 1 : nY0, 0);
     } else {
-        Modes::StartModeID(pGame, pUnit, pSkill, nMode, (eD2UnitType)pTarget->eType, pTarget->dwId, 0);
+        Modes::StartModeID(pGame, pUnit, pSkill, nMode, (UNIT_TYPE)pTarget->eType, pTarget->dwId, 0);
     }
     t.bStarted = UnitGetMode(pUnit) != (uint32_t)kNeutral;
     // A start function that rolls to hit refuses the start on a miss (SrvStFuncDragonTail returns 0
     // without result flag 1); the hit roll is at most 95%, so a few tries.
     for (int i = 0; i < 8 && !t.bStarted && !bAtPoint && pTarget; i++) {
-        Modes::StartModeID(pGame, pUnit, pSkill, nMode, (eD2UnitType)pTarget->eType, pTarget->dwId, 0);
+        Modes::StartModeID(pGame, pUnit, pSkill, nMode, (UNIT_TYPE)pTarget->eType, pTarget->dwId, 0);
         t.bStarted = UnitGetMode(pUnit) != (uint32_t)kNeutral;
     }
     // Self and summon skills refuse a unit target (a client sends them at a point).
@@ -76,7 +76,7 @@ ModeRow Drive(UNIT * pUnit, int nSkill, UNIT * pTarget, bool bAtPoint) {
     std::set<std::pair<int, uint32_t>> tSeen = d2game_units::AllUnits();
     // The target can go during a frame (a corpse skill such as Raise Skeleton frees its corpse):
     // looked up again by its type and GUID each frame.
-    const eD2UnitType eTargetType = pTarget ? (eD2UnitType)pTarget->eType : UNIT_MONSTER;
+    const UNIT_TYPE eTargetType = pTarget ? (UNIT_TYPE)pTarget->eType : UNIT_MONSTER;
     const uint32_t nTargetGuid = pTarget ? pTarget->dwId : 0;
     while (t.bStarted && UnitGetMode(pUnit) != (uint32_t)kNeutral && t.nFrames < kMaxFrames && !UnitIsDead(pUnit)) {
         pTarget = pTarget ? D2Game::UNIT::SUnit::FindUnitFromTable(pGame, eTargetType, nTargetGuid) : nullptr;

@@ -36,7 +36,7 @@
       "usedTypes": [
         "D2SkillStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint16_t",
         "uint32_t"
@@ -365,7 +365,7 @@
       "usedTypes": [
         "D2ServerMessageHandleStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -467,7 +467,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -512,7 +512,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "4e7dad51",
@@ -564,7 +564,7 @@
         "UNIT",
         "eD2Skills",
         "eD2UnitModeAction",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "1bb94a95",
@@ -609,7 +609,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "f1cde975",
@@ -662,7 +662,7 @@
       "usedTypes": [
         "D2UnitDataPlayerStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint32_t"
       ],
       "dh": "45b47c56",

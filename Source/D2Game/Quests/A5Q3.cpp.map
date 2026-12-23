@@ -168,7 +168,7 @@
         "SendQuestState"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdQuestAlertStrc",
         "UNIT"
       ],
@@ -282,7 +282,7 @@
         "ROOM",
         "UNIT",
         "POINT",
-        "eD2UnitType"
+        "UNIT_TYPE"
       ],
       "dh": "8719c463",
       "paramStorage": [
@@ -367,7 +367,7 @@
         "D2QuestDataStrc",
         "ROOM",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "a7f27d6e",
@@ -447,7 +447,7 @@
       ],
       "usedTypes": [
         "D2BitBufferStrc",
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdQuestAlertStrc",
         "D2ItemsTxt",
         "D2QuestArgStrc",
@@ -735,7 +735,7 @@
         "D2StatListExStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -1518,7 +1518,7 @@
         "ROOM",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"

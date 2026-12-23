@@ -63,7 +63,7 @@ namespace D2Common::Drlg::Preset { D2DrlgFileCacheNodeStrc * DRLGPRESET_GetFileC
 #include "Source/D2Common/D2DynamicPathStrc.h"
 #include "Source/D2Client/D2AutomapLayerStrc.h"
 #include "Source/D2Client/UI/Automap.h"
-#include "Source/D2Client/D2GameViewStrc.h"
+#include "Source/D2Client/TVIEWDATA.h"
 #include "Source/D2Game/Unit/Monster.h"
 #include "Source/D2Client/Unit/Player.h"
 #include "Source/D2Client/Unit/CUnit.h"
@@ -632,7 +632,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
     // looked exactly like a broken renderer. Count the grid instead of guessing.
     if (!strncmp(line, "wall2", 5)) {
         static char wOut[1024];
-        D2GameViewStrc* pView = D2Client::GAME::Game::D2GameView;
+        TVIEWDATA* pView = D2Client::GAME::Game::D2GameView;
         if (!pView) { lstrcpynA(reply, "{\"err\":\"no game view\"}", replyMax); return; }
         int nCells = (int)pView->sWall2.nWall2GridDim * (int)pView->sWall2.nWall2GridDim;
         if (nCells < 0 || nCells > 65536) nCells = 0;
@@ -671,7 +671,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
     // tiles are absent from the loaded DT1 set rather than mis-lit.
     if (!strncmp(line, "walldir", 7)) {
         static char dOut[1024];
-        D2GameViewStrc* pView = D2Client::GAME::Game::D2GameView;
+        TVIEWDATA* pView = D2Client::GAME::Game::D2GameView;
         if (!pView) { lstrcpynA(reply, "{\"err\":\"no game view\"}", replyMax); return; }
         int nCells = (int)pView->sWall2.nWall2GridDim * (int)pView->sWall2.nWall2GridDim;
         if (nCells < 0 || nCells > 65536) nCells = 0;
@@ -735,7 +735,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
     // if they come back lit, the samples are fine and the defect is inside the blitter.
     if (!strncmp(line, "wlight", 6)) {
         static char lo[1024];
-        D2GameViewStrc* pView = D2Client::GAME::Game::D2GameView;
+        TVIEWDATA* pView = D2Client::GAME::Game::D2GameView;
         if (!pView) { lstrcpynA(reply, "{\"err\":\"no game view\"}", replyMax); return; }
         int nCells = (int)pView->sWall2.nWall2GridDim * (int)pView->sWall2.nWall2GridDim;
         if (nCells < 0 || nCells > 65536) nCells = 0;
@@ -910,26 +910,26 @@ static void HandleLine(char* line, char* reply, int replyMax) {
         UNIT* pPl = D2Client::UNIT::Player::GetPlayerUnitUI();
         ROOM* pRoom = pPl ? D2Common::Units::UnitGetRoom(pPl) : nullptr;
         if (!pRoom) { lstrcpynA(reply, "{\"err\":\"no room\"}", replyMax); return; }
-        D2GameViewStrc* pGV = D2Client::GAME::Game::D2GameView;
+        TVIEWDATA* pGV = D2Client::GAME::Game::D2GameView;
         int L = pGV ? pGV->nCenterX : 0, T = pGV ? pGV->nCenterY : 0;
         int R = pGV ? (pGV->pView.right - pGV->pView.left + pGV->nCenterX) : 0;
         int B = pGV ? (pGV->pView.bottom - pGV->pView.top + pGV->nCenterY) : 0;
-        D2RoomExStrc* pEx0 = pRoom->pRoomEx;
+        DRLG_ROOM* pEx0 = pRoom->pRoomEx;
         int nTotal = 0, nActive = 0, nPass = 0, nTiles = 0, nTilesPass = 0;
         int aT[24] = { 0 }, aPU[8] = { 0 }, aSkip[8] = { 0 }, nPreset = 0, nSkipFlag = 0;
         static char names[512]; names[0] = 0; int un = 0, nNamed = 0;
         // Start from the LEVEL's room-list head (pRoomEx->pLevel->pRoomExFirst), not from
         // the player's room - a forward walk only sees the tail of the list.
         int nLevelRooms = -1;
-        if (pEx0 && !IsBadReadPtr(pEx0, sizeof(D2RoomExStrc))) {
-            D2DrlgLevelStrc* pLvl = pEx0->pLevel;
-            if (pLvl && !IsBadReadPtr(pLvl, offsetof(D2DrlgLevelStrc, pRoomExFirst) + sizeof(pLvl->pRoomExFirst))) {
+        if (pEx0 && !IsBadReadPtr(pEx0, sizeof(DRLG_ROOM))) {
+            DRLG_LEVEL* pLvl = pEx0->pLevel;
+            if (pLvl && !IsBadReadPtr(pLvl, offsetof(DRLG_LEVEL, pRoomExFirst) + sizeof(pLvl->pRoomExFirst))) {
                 nLevelRooms = pLvl->nRoomExCount;
-                D2RoomExStrc* pHead = pLvl->pRoomExFirst;
-                if (pHead && !IsBadReadPtr(pHead, sizeof(D2RoomExStrc))) pEx0 = pHead;
+                DRLG_ROOM* pHead = pLvl->pRoomExFirst;
+                if (pHead && !IsBadReadPtr(pHead, sizeof(DRLG_ROOM))) pEx0 = pHead;
             }
         }
-        for (D2RoomExStrc* pEx = pEx0; pEx && !IsBadReadPtr(pEx, sizeof(D2RoomExStrc)) && nTotal < 4096;
+        for (DRLG_ROOM* pEx = pEx0; pEx && !IsBadReadPtr(pEx, sizeof(DRLG_ROOM)) && nTotal < 4096;
              pEx = pEx->pRoomExNext) {
             nTotal++;
             ROOM* pR = pEx->pRoom;
@@ -1025,7 +1025,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
         int aRejX[24] = { 0 }, aRejY[24] = { 0 }, aRejG[24] = { 0 }, aPass[24] = { 0 };
         int aMinR[24], aMaxR[24];
         for (int z = 0; z < (int)D2C_COUNTOF(aMinR); z++) { aMinR[z] = 1<<28; aMaxR[z] = -(1<<28); }
-        D2GameViewStrc* pGV = D2Client::GAME::Game::D2GameView;
+        TVIEWDATA* pGV = D2Client::GAME::Game::D2GameView;
         int nCullL = pGV ? pGV->nCenterX : 0, nCullT = pGV ? pGV->nCenterY : 0;
         int nCullR = pGV ? (pGV->pView.right - pGV->pView.left + pGV->nCenterX) : 0;
         int nCullB = pGV ? (pGV->pView.bottom - pGV->pView.top + pGV->nCenterY) : 0;
@@ -1038,8 +1038,8 @@ static void HandleLine(char* line, char* reply, int replyMax) {
         for (int i = -1; i < nList; i++) {
             ROOM* pR = (i < 0) ? pRoom : (ppList ? ppList[i] : nullptr);
             if (!pR || IsBadReadPtr(pR, sizeof(ROOM))) continue;
-            D2RoomExStrc* pEx = pR->pRoomEx;
-            if (!pEx || IsBadReadPtr(pEx, sizeof(D2RoomExStrc))) continue;
+            DRLG_ROOM* pEx = pR->pRoomEx;
+            if (!pEx || IsBadReadPtr(pEx, sizeof(DRLG_ROOM))) continue;
             const D2DrlgTileGridStrc* pTG = pEx->pRoomTiles;
             if (!pTG || IsBadReadPtr(pTG, sizeof(D2DrlgTileGridStrc))) continue;
             nRooms++;

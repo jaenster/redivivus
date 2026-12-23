@@ -123,7 +123,7 @@ UNIT * ToCursor(TestPlayer & tPlayer, const char * szCode) {
     return pItem;
 }
 
-UNIT * Worn(UNIT * pMerc, eD2BodyLoc eLoc) {
+UNIT * Worn(UNIT * pMerc, EINVBODYLOC eLoc) {
     return pMerc->pInventory ? Inv::GetItemByGridOffset(pMerc->pInventory, eLoc) : nullptr;
 }
 
@@ -133,7 +133,7 @@ int32_t Give(TestPlayer & tPlayer) {
 }
 
 // Offers the item and reports whether the merc took it: off the cursor, worn at eLoc as the class.
-bool Takes(MercPlayer & m, const char * szCode, eD2BodyLoc eLoc) {
+bool Takes(MercPlayer & m, const char * szCode, EINVBODYLOC eLoc) {
     UNIT * pItem = ToCursor(m.P(), szCode);
     if (!pItem) {
         return false;

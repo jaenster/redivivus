@@ -315,7 +315,7 @@ TEST_CASE("units4: the NPC's interaction list moves a talking player through its
     MAI::ClearAISub(pGame, tNpc.pNpc, nullptr, false);
     CHECK(pAi->pAiSub == nullptr);
     CHECK_FALSE(tHero.TakePackets().empty());
-    eD2UnitType eType = 0;
+    UNIT_TYPE eType = 0;
     uint32_t nGuid = 0;
     CHECK_FALSE(D2Game::UNIT::SUnit::GetInteractInfo(tHero.pPlayer, &eType, &nGuid));
     // Not a monster: nothing.

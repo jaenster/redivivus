@@ -15,13 +15,13 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-typedef uint32_t eD2UnitType;
+typedef uint32_t UNIT_TYPE;
 
 // Data types
 #ifndef D2_DEFINED_D2LightMapStrc
 #define D2_DEFINED_D2LightMapStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2LightMapStrc {
-    /* 0x00 */ eD2UnitType eUnitType;
+    /* 0x00 */ UNIT_TYPE eUnitType;
     /* 0x04 */ DWORD nUnitGUID;
     /* 0x08 */ uint8_t bServerSideUnit;
     /* 0x09 */ uint8_t field_0x9;

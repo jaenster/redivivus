@@ -231,7 +231,7 @@
         "D2StatListExStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "eMissilesId",
         "int32_t",
         "uint32_t"
@@ -272,7 +272,7 @@
         "SendMissileData"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x",
         "UNIT",
         "SGAMEDATA",

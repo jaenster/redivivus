@@ -28,7 +28,7 @@ struct SGAMEDATA;
 typedef uint32_t eD2Skills;
 typedef uint32_t eD2States;
 typedef uint32_t eD2UnitStat;
-typedef uint32_t eD2UnitType;
+typedef uint32_t UNIT_TYPE;
 #ifndef RECON_FPTD_PFN_StatExpireCallback
 #define RECON_FPTD_PFN_StatExpireCallback
 typedef void (__fastcall *PFN_StatExpireCallback)(struct UNIT * pUnit, eD2States eState, struct D2StatListExStrc * pStatList);
@@ -57,8 +57,8 @@ namespace D2Common::Stats::StatsEx {
 
 // Function declarations
 // Allocates a simple D2StatListStrc (60 bytes). Used for child stat lists (item bonuses, buff overlays, aura effects). Does NOT allocate the extended fields (full stats, state flags).
-struct D2StatListStrc * __stdcall AllocStatList(struct D2PoolManagerStrc * pMemory, int32_t nFlags, int32_t nFrame, eD2UnitType eUnitType, int32_t dwUnitGUID);
-eD2UnitType __stdcall GetOwnerType(struct D2StatListExStrc * pStatList);
+struct D2StatListStrc * __stdcall AllocStatList(struct D2PoolManagerStrc * pMemory, int32_t nFlags, int32_t nFrame, UNIT_TYPE eUnitType, int32_t dwUnitGUID);
+UNIT_TYPE __stdcall GetOwnerType(struct D2StatListExStrc * pStatList);
 int32_t __stdcall GetUnitTotalStats(struct UNIT * pUnit);
 int32_t __stdcall GetOwnerGUID(struct D2StatListExStrc * pStatList);
 void __stdcall SetState(struct D2StatListExStrc * pStatsEx, eD2States eState);

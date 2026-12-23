@@ -173,7 +173,7 @@ float __stdcall GetRainIntensity() {
 }
 
 void __stdcall ClearSoundReferenceCounts() {
-    eD2Sounds eSound = SOUND_ALKOR_ACT3_Q5_EARLY_VA;
+    ESOUND eSound = SOUND_ALKOR_ACT3_Q5_EARLY_VA;
     do {
       SoundHdr::ClearReferenceCounts(eSound);
       eSound += SOUND_CURSOR_BUTTON_CLICK;
@@ -224,7 +224,7 @@ void __fastcall UpdateEnvironmentAmbience(int32_t nTick) {
       return;
     }
 
-    eD2Sounds eAmbience = SOUND_NONE;
+    ESOUND eAmbience = SOUND_NONE;
     int32_t nEventSoundId = 0;
     int nRainVolume = 0;
     BOOL bNight;
@@ -373,7 +373,7 @@ static int gnSoundOffsetA = 0;
 static int gnSoundOffsetB = 0;
 
 // 1.14d mac: 0009475b
-BOOL __stdcall SOUND_IsClientSampleActive(D2ClientSoundChannelStrc * pSound) {
+BOOL __stdcall SOUND_IsClientSampleActive(TSOUNDCHANNEL * pSound) {
     if (!pSound || !pSound->pSoundSmp) {
       return 0;
     }

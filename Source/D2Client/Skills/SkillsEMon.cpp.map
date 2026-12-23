@@ -426,7 +426,7 @@
         "D2DynamicPathStrc",
         "UNIT",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "eMissilesId",
         "int32_t",
         "uint8_t"
@@ -692,7 +692,7 @@
         "D2SkillStrc",
         "UNIT",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "4a9245b1",

@@ -397,7 +397,7 @@
       "usedTypes": [
         "D2InventoryStrc",
         "UNIT",
-        "eD2BodyLoc",
+        "EINVBODYLOC",
         "int32_t"
       ],
       "dh": "d2cabc10",
@@ -461,7 +461,7 @@
       "usedTypes": [
         "D2InventoryStrc",
         "UNIT",
-        "eD2BodyLoc",
+        "EINVBODYLOC",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -585,7 +585,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2Sounds",
+        "ESOUND",
         "uint32_t"
       ],
       "dh": "4e936ba6",
@@ -965,7 +965,7 @@
       "usedTypes": [
         "D2InventoryStrc",
         "UNIT",
-        "eD2BodyLoc",
+        "EINVBODYLOC",
         "uint32_t"
       ],
       "dh": "328c3350",
@@ -1356,7 +1356,7 @@
       "usedTypes": [
         "D2StatListExStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "eaa29e45",
@@ -1731,7 +1731,7 @@
         "D2InventoryStrc",
         "D2UnitDataItemDetailsStrc",
         "UNIT",
-        "eD2BodyLoc",
+        "EINVBODYLOC",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -1780,8 +1780,8 @@
         "D2InventoryStrc",
         "D2ItemsTxt",
         "UNIT",
-        "eD2Sounds",
-        "eD2UnitType",
+        "ESOUND",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -2028,7 +2028,7 @@
         "D2InventoryStrc",
         "D2UnitDataItemDetailsStrc",
         "UNIT",
-        "eD2BodyLoc",
+        "EINVBODYLOC",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -2604,7 +2604,7 @@
         "D2InventoryStrc",
         "D2UnitDataItemDetailsStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -3062,7 +3062,7 @@
         "UNIT",
         "eD2InventoryGridType",
         "eD2PlayerAnimMode",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"

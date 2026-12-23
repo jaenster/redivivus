@@ -211,7 +211,7 @@
         "SendQuestState"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdQuestAlertStrc",
         "D2QuestArgStrc",
         "D2QuestDataStrc",

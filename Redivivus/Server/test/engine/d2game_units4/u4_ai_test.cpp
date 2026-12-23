@@ -216,7 +216,7 @@ TEST_CASE("units4: a boss's minion list releases its minions' owner links") {
     CHECK(pBossAi->pMinionList == nullptr);
     CHECK(V(pAi1->nOwnerGUIDEx) == -1);
     CHECK(V(pAi2->nOwnerGUIDEx) == -1);
-    CHECK(V(pAi1->eOwnerTypeEx) == (eD2UnitType)UNIT_MONSTER);
+    CHECK(V(pAi1->eOwnerTypeEx) == (UNIT_TYPE)UNIT_MONSTER);
 }
 
 TEST_CASE("units4: CommandWalkAwayFromUnit walks the monster away from the unit on both axes") {

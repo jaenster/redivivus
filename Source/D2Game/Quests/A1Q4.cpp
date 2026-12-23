@@ -406,7 +406,7 @@ void __fastcall SendQuestStatePacket(::UNIT * pUnit) {
     abyPacketBuf.nPacketId = ']';
     abyPacketBuf.nAlertFlags = '\x01';
     abyPacketBuf.nQuestId = '\x04';
-    D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q4.cpp", 0x265);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q4.cpp", 0x265);
     GAME::SCmd::SendQuestState(pClient, &abyPacketBuf);
 }
 
@@ -659,7 +659,7 @@ uint8_t __fastcall SpawnTristramPortal(::SGAMEDATA * pGame, D2QuestDataStrc * pQ
     D2QuestDataA1Q4Strc* pA1Q4Data = pQuestData->pQuestSpecificData.pA1Q4;
     ::UNIT* pUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, pA1Q4Data->sSub.nPortalGUID);
     if (pUnit) {
-      eD2UnitType eUnitType = UnitGetType(pUnit);
+      UNIT_TYPE eUnitType = UnitGetType(pUnit);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nStonesY = pUnit->pPath.pStaticPath->nPosY;
       } else if (pUnit->pPath.pDynamicPath) {
@@ -1389,7 +1389,7 @@ void __fastcall SendStonesOrderToClient(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2QuestDataA1Q4StonesStrc* pSubData;
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSearchForCain);
     if (pQuestData) {
-      D2ClientStrc* pClient;
+      SCLIENT* pClient;
       D2QuestDataA1Q4Strc* pA1Q4Data = pQuestData->pQuestSpecificData.pA1Q4;
       pSubData = (D2QuestDataA1Q4StonesStrc*)pA1Q4Data;
       if (!pA1Q4Data->sSub.bStoneOrderRolled) {

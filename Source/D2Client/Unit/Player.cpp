@@ -2,7 +2,7 @@
 
 #include "Source/D2Client/Unit/Player.h"
 #include "Source/D2Client/Engine/Cursor.h"
-#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/SCLIENT.h"
 #include "Source/D2Client/D2LightMapStrc.h"
 #include "Source/D2Client/D2UnderMouseStrc.h"
 #include "Source/D2Client/Draw/dLightMap.h"
@@ -37,7 +37,7 @@
 #include "Source/D2Common/D2InventoryStrc.h"
 #include "Source/D2Common/D2MissilesTxt.h"
 #include "Source/D2Common/D2MonStatsTxt.h"
-#include "Source/D2Common/D2RoomExStrc.h"
+#include "Source/D2Common/DRLG_ROOM.h"
 #include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2SeedStrc.h"
 #include "Source/D2Common/D2SkillStrc.h"
@@ -50,7 +50,7 @@
 #include "Source/D2Common/DataTbls/MonsterTbls.h"
 #include "Source/D2Common/DataTbls/ObjectTbls.h"
 #include "Source/D2Common/Dungeon/Dungeon.h"
-#include "Source/D2Common/Drlg/D2DrlgActStrc.h"
+#include "Source/D2Common/Drlg/ACT.h"
 #include "Source/D2Common/Drlg/D2DrlgDeleteStrc.h"
 #include "Source/D2Common/Drlg/D2DrlgStrc.h"
 #include "Source/D2Common/Drlg/Preset.h"
@@ -225,7 +225,7 @@ static void __stdcall sSetAnimModeAndMoveToCurrentPos(::UNIT * pUnit, eD2PlayerA
       return;
     }
 
-    eD2UnitType eUnitType = UnitGetType(pUnit);
+    UNIT_TYPE eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nX = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -421,7 +421,7 @@ static void sResolvePlayerCollision(::UNIT * pUnit) {
     eD2PlayerAnimMode eAnimMode;
     ROOM* pRoom;
     POINT sTilePos;
-    eD2UnitType eUnitType;
+    UNIT_TYPE eUnitType;
     if (!pUnit) {
       eAnimMode = Death;
     } else {
@@ -673,7 +673,7 @@ BOOL __fastcall PlayerMessage(int32_t nMessageType, ::UNIT * pUnit, D2ServerMess
         sSetAnimModeAndMoveToCurrentPos(pUnit, eIdleMode, 1);
         return 0;
       case 0:
-        if (Path::SetTargetUnitAndCalc(pUnit, (eD2UnitType)pMessage->nSkillId, pMessage->nItemId)) {
+        if (Path::SetTargetUnitAndCalc(pUnit, (UNIT_TYPE)pMessage->nSkillId, pMessage->nItemId)) {
           UnitMode::SetAnimMode(pUnit, eMoveMode);
           return 1;
         }
@@ -687,7 +687,7 @@ BOOL __fastcall PlayerMessage(int32_t nMessageType, ::UNIT * pUnit, D2ServerMess
         sSetAnimModeAndMoveToCurrentPos(pUnit, eIdleMode, 1);
         return 0;
       case 0x18:
-        if (Path::SetTargetUnitAndCalc(pUnit, (eD2UnitType)pMessage->nSkillId, pMessage->nItemId)) {
+        if (Path::SetTargetUnitAndCalc(pUnit, (UNIT_TYPE)pMessage->nSkillId, pMessage->nItemId)) {
           UnitMode::SetAnimMode(pUnit, eD2PlayerAnimMode_ns::Run);
           return 1;
         }
@@ -782,7 +782,7 @@ static void __stdcall sExecuteModeBasedAction(int32_t nActionContext, D2UnderMou
     }
 
     if (nActionContext == 1) {
-      eD2UnitType eTargetType = D2Common::Units::GetTypeInline(pUnderMouse->hSelected);
+      UNIT_TYPE eTargetType = D2Common::Units::GetTypeInline(pUnderMouse->hSelected);
       int32_t nTargetGUID = D2Common::Units::GetGUIDInline(pUnderMouse->hSelected);
       if (pUnderMouse->flags & 1) {
         if (pUnderMouse->flags & 0x20) {
@@ -940,7 +940,7 @@ uint32_t __fastcall SkillCheckAuraRange(D2SkillStrc * pSkill, ::UNIT * pUnit, in
 }
 
 // Client-side aura movement handler: checks SkillCheckAuraRange for the active aura skill; if the caster is in range, records last skill hits for LifeDrain and StaminaDrain|Poison aura types, then interpolates the caster's position along the remaining steps toward the target and calls sMovePlayerToPosition. Falls back to sExecuteModeBasedAction if the caster has left range.
-static int sExecuteSkillWithAura(D2UnderMouseStrc * pUnderMouse, eD2UnitType eTargetUnitType, int32_t nTargetGUID) {
+static int sExecuteSkillWithAura(D2UnderMouseStrc * pUnderMouse, UNIT_TYPE eTargetUnitType, int32_t nTargetGUID) {
     int32_t nSrcXPos;
     int32_t nDstX;
     int32_t nDstY;
@@ -998,7 +998,7 @@ static int sExecuteSkillWithAura(D2UnderMouseStrc * pUnderMouse, eD2UnitType eTa
 
 // Client-side skill execution targeting a specific unit GUID. Verifies skill usability, resolves the target unit, checks melee range, and dispatches via aura path (srvdofunc==0x13), ranged/bow path (StoreLastSkillHit), or the general sExecuteModeBasedAction depending on weapon class and range.
 // 1.14d mac: 00123acd
-static void __stdcall sExecuteSkillAtUnit(eD2UnitType eTargetUnitType, int32_t nTargetGUID, D2UnderMouseStrc * pUnderMouse) {
+static void __stdcall sExecuteSkillAtUnit(UNIT_TYPE eTargetUnitType, int32_t nTargetGUID, D2UnderMouseStrc * pUnderMouse) {
     D2SkillStrc** ppSkill = &pUnderMouse->pSkill;
     uint32_t bUsable = sCheckSkillUsability(ppSkill, nullptr, pUnderMouse->pPlayer);
     if (!bUsable) {
@@ -1079,7 +1079,7 @@ static D2_FORCEINLINE D2MonStatsTxt * PLAYER_GetMonStatsLineInline(int nClassId)
 }
 
 // Client-side: resolve and act on the local player's pending interaction with a target unit, dispatching on the target's unit type. PLAYER: if out of melee range or blocked, walk toward it (ExecuteSkillAction), else attack. MONSTER: NPCs (interact/npc flag) send the 0x59 NPC-interact request and face the player; non-interactive monsters fall through to a generic ranged/melee skill action with range 5. OBJECT: range/collision-checked interaction (with a special just_portaled guard for type-0x3B objects), moving the player into range or executing the interact skill. ITEM: pickup-range interact or move-to. WARP: rate-limited (500-tick cooldown via GAMEDATA_Get/SetValue007a04c8) move-or-use-portal. Common path issues NET_D2GS_CLIENT skill/interact messages and StoreLastSkillHit. Param: pSkillCtx (EAX) carries the interacting unit (dwStartLight), target (nPaletteIndex), and skill ticks. __thiscall-ish custom-reg convention.
-static void __stdcall sInteractWithUnitByType(eD2UnitType eTargetUnitType, int32_t nTargetGUID, D2UnderMouseStrc * pUnderMouse) {
+static void __stdcall sInteractWithUnitByType(UNIT_TYPE eTargetUnitType, int32_t nTargetGUID, D2UnderMouseStrc * pUnderMouse) {
     ::UNIT* pPlayerUnit = GetPlayerUnitUI();
     int nInteractRange;
     ::UNIT* pTarget = pUnderMouse->hSelected;
@@ -1175,7 +1175,7 @@ check_range:
         }
         pTargetUnit = pUnderMouse->hSelected;
         const int nUnitId = !pTargetUnit ? -1 : UnitGetId(pTargetUnit);
-        const eD2UnitType eUnitType = !pUnderMouse->hSelected ? NUM_UNITTYPE : UnitGetType(pUnderMouse->hSelected);
+        const UNIT_TYPE eUnitType = !pUnderMouse->hSelected ? NUM_UNITTYPE : UnitGetType(pUnderMouse->hSelected);
         const int32_t nTargetY = D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit);
         GAME::Msg::D2GSSendIntIntIntInt(0x59, eUnitType, nUnitId, D2Common::Units::GetXPosFromDynamicPathUnit(pUnderMouse->hSelected), nTargetY);
         pTargetUnit = pUnderMouse->hSelected;
@@ -1233,7 +1233,7 @@ static uint32_t sInputCheckSkillAction(D2UnderMouseStrc * pUnderMouse) {
     ROOM* pRoom;
     BOOL bRoomInTown;
     int nQueuedSkill;
-    eD2UnitType eUnitType;
+    UNIT_TYPE eUnitType;
     int32_t nWeaponClassOrGUID = D2Common::Skills::GetSkillWeaponClass(pUnderMouse->pPlayer, pUnderMouse->pSkill);
     if (pUnderMouse->pSkill && *(uint8_t*)&pUnderMouse->flags & 2 && nWeaponClassOrGUID != 1) {
       D2SkillsTxt* pSkillsTxt;
@@ -1265,7 +1265,7 @@ static uint32_t sInputCheckSkillAction(D2UnderMouseStrc * pUnderMouse) {
     nQueuedSkill = PLAYER_GetQueuedSkill(pUnderMouse->pPlayer);
     if (nQueuedSkill) {
       if (nQueuedSkill == 0x13) {
-        eUnitType = (eD2UnitType)PLAYER_GetQueuedTargetType(pUnderMouse->pPlayer);
+        eUnitType = (UNIT_TYPE)PLAYER_GetQueuedTargetType(pUnderMouse->pPlayer);
         nWeaponClassOrGUID = PLAYER_GetQueuedTargetGUID(pUnderMouse->pPlayer);
         if (CUnit::UnitGetFromId(nWeaponClassOrGUID, eUnitType)) {
           GAME::SCmd::ClearPlayerTradeFields(pUnderMouse->pPlayer);
@@ -1546,10 +1546,10 @@ use_on_target_unit:
               if (!sSkillIsPassiveSkill(*ppSkill)) {
                 return;
               }
-              sExecuteSkillAtUnit((eD2UnitType)nTargetType, nTargetUnitGUID, pUnderMouse);
+              sExecuteSkillAtUnit((UNIT_TYPE)nTargetType, nTargetUnitGUID, pUnderMouse);
               return;
             }
-            sExecuteSkillAtUnit((eD2UnitType)nTargetType, nTargetUnitGUID, pUnderMouse);
+            sExecuteSkillAtUnit((UNIT_TYPE)nTargetType, nTargetUnitGUID, pUnderMouse);
             return;
           }
         }
@@ -1568,7 +1568,7 @@ use_on_target_unit:
       }
 
       if (nTargetType != UNIT_MONSTER) {
-        sInteractWithUnitByType((eD2UnitType)nTargetType, nTargetUnitGUID, pUnderMouse);
+        sInteractWithUnitByType((UNIT_TYPE)nTargetType, nTargetUnitGUID, pUnderMouse);
         return;
       }
 
@@ -1949,7 +1949,7 @@ uint8_t __stdcall GetWeaponTypeForAnimation(::UNIT * pPlayerUnit, ::UNIT * pUnit
 // 1.14d mac: 001229d4
 void __fastcall HandlePlayerDeath(D2SCmdSynchDeadBodyStrc * pDeathMsg) {
     uint8_t nWeaponType;
-    eD2BodyLoc eBodyLoc;
+    EINVBODYLOC eBodyLoc;
     uint8_t nDirection;
     int32_t nTmpPos;
     ROOM* pRoom;
@@ -1957,7 +1957,7 @@ void __fastcall HandlePlayerDeath(D2SCmdSynchDeadBodyStrc * pDeathMsg) {
     ::UNIT* pItem;
     ::UNIT* pItemOwner;
     uint32_t nUnitGUID;
-    eD2UnitType eUnitType;
+    UNIT_TYPE eUnitType;
     int16_t nPosY;
     D2DynamicPathStrc* pDynamicPath;
     if (pDeathMsg->bAssign == '\0') {

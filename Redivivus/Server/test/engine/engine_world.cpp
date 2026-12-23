@@ -6,12 +6,12 @@
 #include "Redivivus/Server/test/engine/engine_world.h"
 
 #include "Source/globals/globals.h"
-#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/SCLIENT.h"
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Common/D2Common.h"
 #include "Source/D2Common/ROOM.h"
-#include "Source/D2Common/D2RoomExStrc.h"
-#include "Source/D2Common/Drlg/D2DrlgLevelStrc.h"
+#include "Source/D2Common/DRLG_ROOM.h"
+#include "Source/D2Common/Drlg/DRLG_LEVEL.h"
 #include "Source/D2Common/Drlg/D2DrlgRoomCoordsStrc.h"
 #include "Source/D2Common/D2UnitStrc.h"
 #include "Source/D2Common/Collision.h"
@@ -29,7 +29,7 @@
 #include "Source/D2Common/D2MonStatsTxt.h"
 #include "Source/D2Common/D2SkillsTxt.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.h"
-#include "Source/D2Common/Drlg/D2DrlgActStrc.h"
+#include "Source/D2Common/Drlg/ACT.h"
 #include "Source/D2Common/Drlg/D2DrlgStrc.h"
 #include "Source/D2Common/Inventory/Inventory.h"
 #include "Source/D2Common/Unit.h"
@@ -167,7 +167,7 @@ ROOM * PopulatedRoom(::SGAMEDATA * pGame, int32_t eLevel, int32_t * pX, int32_t 
         return nullptr;
     }
     ROOM * pRoom = nullptr;
-    for (D2RoomExStrc * pRoomEx = pEntry->pRoomEx->ptDrlgLevel->ptRoomFirst; pRoomEx && !pRoom; pRoomEx = pRoomEx->pRoomExNext) {
+    for (DRLG_ROOM * pRoomEx = pEntry->pRoomEx->ptDrlgLevel->ptRoomFirst; pRoomEx && !pRoom; pRoomEx = pRoomEx->pRoomExNext) {
         if (!((uint32_t)pRoomEx->eRoomExFlags & 0x800000u)) {
             pRoom = Dungeon::InitRoomEx(pRoomEx);
         }
@@ -253,7 +253,7 @@ void FreeUnitsExcept(::SGAMEDATA * pGame, const std::set<std::pair<int32_t, uint
             return;
         }
         for (const auto & k : aNew) {
-            UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, (eD2UnitType)k.first, k.second);
+            UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, (UNIT_TYPE)k.first, k.second);
             if (p) {
                 D2Game::UNIT::SUnit::FreeServerUnit(pGame, p);
             }
@@ -342,7 +342,7 @@ FrameScope::FrameScope(::SGAMEDATA * pGame) : m_pGame(pGame) {
         for (D2InactiveUnitListStrc * pList = pGame->pInactiveUnitList[nAct]; pList; pList = pList->pNext) {
             m_tInactive.insert(pList);
         }
-        D2DrlgActStrc * pAct = pGame->pAct[nAct];
+        ACT * pAct = pGame->pAct[nAct];
         if (!pAct) {
             continue;
         }
@@ -352,7 +352,7 @@ FrameScope::FrameScope(::SGAMEDATA * pGame) : m_pGame(pGame) {
             PinnedRoom r = {pRoom, pRoom->nIdleTicks, pRoom->eFlags};
             m_aRooms.push_back(r);
         }
-        for (D2DrlgLevelStrc * pLevel = pAct->pDrlg ? pAct->pDrlg->pLevel : nullptr; pLevel; pLevel = pLevel->pLevelNext) {
+        for (DRLG_LEVEL * pLevel = pAct->pDrlg ? pAct->pDrlg->pLevel : nullptr; pLevel; pLevel = pLevel->pLevelNext) {
             PinnedLevel l = {pLevel, pLevel->dwInactiveFrames};
             m_aLevels.push_back(l);
         }
@@ -381,7 +381,7 @@ bool FrameScope::Pinned(ROOM * pRoom) const {
     return false;
 }
 
-bool FrameScope::RoomActive(D2DrlgActStrc * pAct, ROOM * pRoom) const {
+bool FrameScope::RoomActive(ACT * pAct, ROOM * pRoom) const {
     for (ROOM * p = pAct ? Dungeon::DrlgRoomGetRoomFromAct(pAct) : nullptr; p; p = p->pDrlgRoomNext) {
         if (p == pRoom) {
             return true;
@@ -394,7 +394,7 @@ void FrameScope::Hold() {
     // A packet from the client sets dwTimeOut to now (CCmd.cpp ProcessClientMessage); with it
     // CheckClientTimeouts finds no client past its 10 or 45 seconds.
     const uint32_t nNow = (uint32_t)GetTickCount();
-    for (D2ClientStrc * pClient = m_pGame->pClient; pClient; pClient = pClient->pNext) {
+    for (SCLIENT * pClient = m_pGame->pClient; pClient; pClient = pClient->pNext) {
         pClient->dwTimeOut = nNow;
     }
     // FreeIdleRooms frees a room whose DrlgRoomGetIdleTicks passes 10; FreeInactiveLevelData frees a
@@ -471,7 +471,7 @@ FrameScope::~FrameScope() {
     // The populated bits (bit 0, and bit 1 unit-inactive-processed) the frames set on rooms that had
     // none, so the next population runs again; the pinned rooms get theirs back.
     for (int nAct = 0; nAct < 5; nAct++) {
-        D2DrlgActStrc * pAct = m_pGame->pAct[nAct];
+        ACT * pAct = m_pGame->pAct[nAct];
         if (!pAct) {
             continue;
         }
@@ -621,7 +621,7 @@ bool PickUpDuringTrade(::SGAMEDATA * pGame, UNIT * pPlayer, UNIT * pItem) {
     if (!pGame || !pPlayer || !pItem || UnitGetType(pPlayer) != UNIT_PLAYER) {
         return false;
     }
-    eD2UnitType eType = NUM_UNITTYPE;
+    UNIT_TYPE eType = NUM_UNITTYPE;
     uint32_t nGuid = 0;
     const BOOL bInteracting = D2Game::UNIT::SUnit::GetInteractInfo(pPlayer, &eType, &nGuid);
     D2UnitDataPlayerStrc * pData = D2Common::Units::GetPlayerData(pPlayer);
@@ -688,7 +688,7 @@ void RoomSeedScope::Take(::SGAMEDATA * pGame) {
         return;
     }
     for (int32_t nAct = 0; nAct < 5; nAct++) {
-        D2DrlgActStrc * pAct = pGame->pAct[nAct];
+        ACT * pAct = pGame->pAct[nAct];
         for (ROOM * p = pAct ? Dungeon::DrlgRoomGetRoomFromAct(pAct) : nullptr; p; p = p->pDrlgRoomNext) {
             Saved t;
             t.pRoom = p;
@@ -708,7 +708,7 @@ RoomSeedScope::~RoomSeedScope() {
     // the origin check also catches.
     std::set<ROOM *> tActive;
     for (int32_t nAct = 0; nAct < 5; nAct++) {
-        D2DrlgActStrc * pAct = m_pGame->pAct[nAct];
+        ACT * pAct = m_pGame->pAct[nAct];
         for (ROOM * p = pAct ? Dungeon::DrlgRoomGetRoomFromAct(pAct) : nullptr; p; p = p->pDrlgRoomNext) {
             tActive.insert(p);
         }
@@ -745,7 +745,7 @@ UNIT * WorldPlayer::Unit() const {
     return m_pPlayer->pUnit;
 }
 
-D2ClientStrc * WorldPlayer::Client() const {
+SCLIENT * WorldPlayer::Client() const {
     return m_pPlayer->pClient;
 }
 

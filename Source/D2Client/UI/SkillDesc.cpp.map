@@ -1910,7 +1910,7 @@
       "usedTypes": [
         "D2InventoryStrc",
         "UNIT",
-        "eD2BodyLoc",
+        "EINVBODYLOC",
         "uint32_t"
       ],
       "dh": "01708855",
@@ -1944,7 +1944,7 @@
       "usedTypes": [
         "D2InventoryStrc",
         "UNIT",
-        "eD2BodyLoc",
+        "EINVBODYLOC",
         "uint32_t"
       ],
       "dh": "b6acbf92",
@@ -3951,7 +3951,7 @@
         "D2SkillStrc",
         "D2SkillsTxt",
         "UNIT",
-        "eD2BodyLoc",
+        "EINVBODYLOC",
         "eD2Skills",
         "int32_t",
         "uint32_t"

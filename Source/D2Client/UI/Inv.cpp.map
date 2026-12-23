@@ -508,7 +508,7 @@
         "D2InventoryStrc",
         "D2ItemsTxt",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "eInventoryPage",
         "int32_t",
         "uint8_t"
@@ -2094,8 +2094,8 @@
         "D2InventoryStrc",
         "D2ItemsTxt",
         "UNIT",
-        "eD2Sounds",
-        "eD2UnitType",
+        "ESOUND",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -3293,7 +3293,7 @@
         "SoundPlaySound"
       ],
       "usedTypes": [
-        "eD2Sounds",
+        "ESOUND",
         "int32_t"
       ],
       "dh": "bc0c6802",
@@ -4603,7 +4603,7 @@
       "usedTypes": [
         "D2UIMouseMsgStrc",
         "UNIT",
-        "eD2Sounds",
+        "ESOUND",
         "int32_t",
         "uint32_t"
       ],
@@ -5336,7 +5336,7 @@
         "D2InventoryStrc",
         "D2ItemsTxt",
         "UNIT",
-        "eD2Sounds",
+        "ESOUND",
         "eInventoryPage",
         "int32_t",
         "uint16_t",
@@ -5410,7 +5410,7 @@
         "D2InventoryStrc",
         "UNIT",
         "eD2PlayerClassIDDWORD",
-        "eD2Sounds",
+        "ESOUND",
         "int32_t",
         "uint32_t"
       ],
@@ -5465,7 +5465,7 @@
         "D2InventoryStrc",
         "UNIT",
         "eD2PlayerClassIDDWORD",
-        "eD2Sounds",
+        "ESOUND",
         "int32_t",
         "uint32_t"
       ],
@@ -5520,7 +5520,7 @@
         "D2InventoryStrc",
         "UNIT",
         "eD2PlayerClassIDDWORD",
-        "eD2Sounds",
+        "ESOUND",
         "int32_t",
         "uint32_t"
       ],
@@ -5586,7 +5586,7 @@
         "D2InventoryStrc",
         "D2UIMouseMsgStrc",
         "UNIT",
-        "eD2Sounds",
+        "ESOUND",
         "int32_t",
         "uint32_t",
         "uint8_t"

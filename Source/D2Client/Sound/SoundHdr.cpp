@@ -492,7 +492,7 @@ void __fastcall AdjustReferenceCount(int32_t nSoundId, int32_t nDelta) {
 }
 
 // 1.14d mac: 00095475
-void __fastcall ClearReferenceCounts(eD2Sounds eSound) {
+void __fastcall ClearReferenceCounts(ESOUND eSound) {
     int nSoundsCount = nTxtSoundsSize;
     D2SoundsTxt* pSound = eSound != SOUND_NONE && sgptSoundHeaderTable && (int)eSound >= 0 && (int)eSound < nTxtSoundsSize ? sgptSoundHeaderTable + eSound : nullptr;
     if (!pSound) {
@@ -525,7 +525,7 @@ void __fastcall FreeSoundBuffer(int32_t nSoundId) {
       return;
     }
 
-    D2ClientSoundChannelStrc* pPlaying = GAME::Sound::SoundChannelFind(nSoundId);
+    TSOUNDCHANNEL* pPlaying = GAME::Sound::SoundChannelFind(nSoundId);
     if (pPlaying) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x259);
       exit(-1);

@@ -69,7 +69,7 @@ BOOL __fastcall CltStFuncMonInitAndSpawnCltMissile(::UNIT * pUnit, eD2Skills eSk
       UNIT::Missile::CreateMissileAtXY(pUnit, eMissileId, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), eSavedSkill, nSkillLvl);
     }
 
-    eD2UnitType eUnitType = UnitGetType(pUnit);
+    UNIT_TYPE eUnitType = UnitGetType(pUnit);
     long xValue;
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       xValue = pUnit->pPath.pStaticPath->nPosX;
@@ -118,7 +118,7 @@ BOOL __fastcall CltStFuncClearTargetableAndCollision(::UNIT * pUnit, eD2Skills e
       pUnit->eUnitFlags &= ~(UNITFLAG_ISVALIDTARGET | UNITFLAG_CANBEATTACKED | UNITFLAG_TARGETABLE);
     }
 
-    eD2UnitType eUnitType = UnitGetType(pUnit);
+    UNIT_TYPE eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nY = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -169,7 +169,7 @@ BOOL __fastcall CltStFuncSetParamsFromTargetPosition(::UNIT * pUnit, eD2Skills e
       return 0;
     }
 
-    eD2UnitType eTargetUnitType = UnitGetType(pTarget);
+    UNIT_TYPE eTargetUnitType = UnitGetType(pTarget);
     if (eTargetUnitType == UNIT_OBJECT || (int)eTargetUnitType > 3 && (int)eTargetUnitType <= 5) {
       nTargetX = pTarget->pPath.pStaticPath->nPosX;
     } else if (pTarget->pPath.pDynamicPath) {
@@ -683,7 +683,7 @@ static ::UNIT * __stdcall sCreateMissileWithSeed(int32_t * pVelocityOffsets, int
       sSkillArg.nFlags = 0x4025;
     }
 
-    eD2UnitType eUnitType = UnitGetType(pUnit);
+    UNIT_TYPE eUnitType = UnitGetType(pUnit);
     sSkillArg.nMissileTxtNo = nMissileId;
     int nXValue;
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
@@ -1538,7 +1538,7 @@ BOOL __fastcall CltDoFuncMonMeleeRepeat(::UNIT * pUnit, eD2Skills eSkill, int32_
       return 0;
     }
 
-    eD2UnitType eUnitType = D2Common::Skills::GetParam3(pSkill);
+    UNIT_TYPE eUnitType = D2Common::Skills::GetParam3(pSkill);
     int32_t nTargetGUID = D2Common::Skills::GetParam2(pSkill);
     ::UNIT* pTarget = UNIT::CUnit::UnitGetFromId(nTargetGUID, eUnitType);
     if (!pTarget) {
@@ -1697,7 +1697,7 @@ BOOL __fastcall CltStFuncCastHellMeteorMissiles(::UNIT * pUnit, eD2Skills eSkill
     int32_t nPosX;
     ::UNIT* pMissileDown = Skills::CastAttackWithDistanceCheck(pUnit, MISSILE_Hellmeteordown, eSkill, nSkillLvl);
     ::UNIT* pMissileBall = Skills::CastAttackWithDistanceCheck(pUnit, MISSILE_Hellmeteorball, eSkill, nSkillLvl);
-    eD2UnitType eUnitType = UnitGetType(pUnit);
+    UNIT_TYPE eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nPosY = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {

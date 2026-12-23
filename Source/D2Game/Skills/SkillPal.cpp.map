@@ -442,7 +442,7 @@
         "Skills_SrvDoFunc_066_Conviction_Slotm",
         "Skills_SrvDoFunc_066_Conviction_Slotmc",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "e947cae1",
@@ -640,7 +640,7 @@
         "UNIT",
         "SGAMEDATA",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint16_t",
         "uint32_t"
@@ -987,7 +987,7 @@
         "UNIT",
         "SGAMEDATA",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -1177,7 +1177,7 @@
         "Skills_SrvDoFunc_081_HolyFreeze_Slotm",
         "Skills_SrvDoFunc_081_HolyFreeze_Slotmc",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "1d7c8a2f",
@@ -1332,7 +1332,7 @@
         "UNIT",
         "SGAMEDATA",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "4b03c361",

@@ -2140,7 +2140,7 @@
         "DrawBackground"
       ],
       "usedTypes": [
-        "D2GameViewStrc",
+        "TVIEWDATA",
         "UNIT",
         "int32_t",
         "uint32_t"
@@ -2195,7 +2195,7 @@
         "UNIT",
         "RECT",
         "WCHAR",
-        "eD2Sounds",
+        "ESOUND",
         "int32_t",
         "uint16_t"
       ],
@@ -2249,7 +2249,7 @@
         "UNIT",
         "RECT",
         "WCHAR",
-        "eD2Sounds",
+        "ESOUND",
         "int32_t",
         "uint16_t"
       ],

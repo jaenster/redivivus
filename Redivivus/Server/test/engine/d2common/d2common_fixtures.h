@@ -37,13 +37,13 @@ struct D2cTestUnit {
     D2AnimDataRecordStrc anim;
 };
 
-inline bool D2cHasDynamicPath(eD2UnitType eType) {
+inline bool D2cHasDynamicPath(UNIT_TYPE eType) {
     return eType == UNIT_PLAYER || eType == UNIT_MONSTER || eType == UNIT_MISSILE;
 }
 
 // A zeroed unit of this type and class with its path and unit data wired up. Free it with free()
 // or D2cFreeUnit.
-inline D2cTestUnit * D2cMakeUnit(eD2UnitType eType, int nClass = 0, uint32_t nGUID = 0) {
+inline D2cTestUnit * D2cMakeUnit(UNIT_TYPE eType, int nClass = 0, uint32_t nGUID = 0) {
     D2cTestUnit * t = (D2cTestUnit *)calloc(1, sizeof(D2cTestUnit));
     t->u.eType = eType;
     t->u.nClassId = nClass;
@@ -65,7 +65,7 @@ inline D2cTestUnit * D2cMakeUnit(eD2UnitType eType, int nClass = 0, uint32_t nGU
 }
 
 // The same, standing at the centre of tile (nX, nY).
-inline D2cTestUnit * D2cMakeUnitAt(eD2UnitType eType, int nX, int nY) {
+inline D2cTestUnit * D2cMakeUnitAt(UNIT_TYPE eType, int nX, int nY) {
     D2cTestUnit * t = D2cMakeUnit(eType);
     if (D2cHasDynamicPath(eType)) {
         t->dyn.Coords.tFixed.x = (nX << 16) | 0x8000;
@@ -87,7 +87,7 @@ const uint32_t kD2cInventory = 2;
 
 // A unit with a root stat list (AllocStatListEx, with this change callback) and, as fParts asks,
 // an empty skill list and a player inventory. These need the tables. Free it with D2cFreeUnit.
-inline UNIT * D2cNewUnit(eD2UnitType eType, int nClass, uint32_t nGUID = 1, uint32_t fParts = 0,
+inline UNIT * D2cNewUnit(UNIT_TYPE eType, int nClass, uint32_t nGUID = 1, uint32_t fParts = 0,
                                fpStatListExChangeCb pfnCb = nullptr) {
     D2cTestUnit * t = D2cMakeUnit(eType, nClass, nGUID);
     D2Common::Stats::StatsEx::AllocStatListEx(&t->u, 0, pfnCb, nullptr);
@@ -176,7 +176,7 @@ inline void D2cFreeItem(UNIT * pItem) {
 
 // Worn at a body location in equipment mode (itemmodes.txt 1), as the game records it.
 inline void D2cWear(UNIT * pPlayer, UNIT * pItem, int nLoc) {
-    pItem->pUnitData.pUnitDataItem->eBodyLoc = (eD2BodyLoc)nLoc;
+    pItem->pUnitData.pUnitDataItem->eBodyLoc = (EINVBODYLOC)nLoc;
     pItem->eAnimMode.ePlayerMode = (eD2PlayerAnimMode)1;
     REQUIRE(D2Common::INVENTORY::Inventory::GetItemAtBodyLoc(pPlayer->pInventory, pItem, nLoc) == 1);
 }

@@ -17,9 +17,9 @@
 
 struct D2BattleNetEventCallbackTable;
 struct D2BNetSystemInfoStrc;
-struct D2ClientStrc;
-struct D2DrlgActStrc;
-struct D2DrlgLevelStrc;
+struct SCLIENT;
+struct ACT;
+struct DRLG_LEVEL;
 struct D2InactiveUnitListStrc;
 struct D2MissilesTxt;
 struct D2MonStats2Txt;
@@ -97,7 +97,7 @@ private:
 
     ::SGAMEDATA * m_pGame = nullptr;
     UNIT * m_pPlayer = nullptr;
-    D2ClientStrc * m_pClient = nullptr;
+    SCLIENT * m_pClient = nullptr;
     ROOM * m_pHomeRoom = nullptr;
     int32_t m_nHomeX = 0;
     int32_t m_nHomeY = 0;
@@ -216,7 +216,7 @@ public:
     // Whether pRoom is pinned: active when the scope began, or Pin()ned since.
     bool Pinned(ROOM * pRoom) const;
     // Whether pRoom is still on its act's active room list (FreeIdleRooms takes it off).
-    bool RoomActive(D2DrlgActStrc * pAct, ROOM * pRoom) const;
+    bool RoomActive(ACT * pAct, ROOM * pRoom) const;
 
 private:
     struct PinnedRoom {
@@ -225,7 +225,7 @@ private:
         int32_t nFlags;
     };
     struct PinnedLevel {
-        D2DrlgLevelStrc * pLevel;
+        DRLG_LEVEL * pLevel;
         int32_t nInactiveFrames;
     };
     struct Region {
@@ -373,7 +373,7 @@ public:
     bool Ok() const;
     ::SGAMEDATA * Game() const;
     UNIT * Unit() const;
-    D2ClientStrc * Client() const;
+    SCLIENT * Client() const;
     D2GamePlayersTest::TestPlayer & Player() const { return *m_pPlayer; }
     ROOM * Room() const;
     int32_t X() const;

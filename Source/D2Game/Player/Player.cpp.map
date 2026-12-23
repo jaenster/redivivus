@@ -402,7 +402,7 @@
       "usedTypes": [
         "UNIT",
         "SGAMEDATA",
-        "eD2BodyLoc",
+        "EINVBODYLOC",
         "int32_t",
         "uint32_t"
       ],
@@ -556,7 +556,7 @@
         "UNIT",
         "SGAMEDATA",
         "eD2UnitStat",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint16_t",
         "uint32_t"
@@ -647,7 +647,7 @@
         "SendItemPutInBelt"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "int32_t"
       ],
@@ -682,7 +682,7 @@
       "usedTypes": [
         "D2UnitDataPlayerStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -749,7 +749,7 @@
         "D2ItemsTxt",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint32_t"
       ],
       "dh": "5cf3dacc",
@@ -787,11 +787,11 @@
         "SendInteractionStop"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2ItemsTxt",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -992,7 +992,7 @@
         "UNIT",
         "POINT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint32_t"
       ],
       "dh": "19f58ded",
@@ -1038,7 +1038,7 @@
         "D2UnitDataPlayerStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint32_t"
       ],
       "dh": "36d0e73f",
@@ -1073,7 +1073,7 @@
         "SetGotkeyInfo"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "SGAMEDATA",
         "int32_t",
@@ -1319,7 +1319,7 @@
         "SetUnitStat"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "SGAMEDATA",
         "int32_t",

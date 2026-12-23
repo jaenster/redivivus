@@ -903,7 +903,7 @@
         "printf"
       ],
       "usedTypes": [
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int16_t"
       ],
       "dh": "13d3a569",

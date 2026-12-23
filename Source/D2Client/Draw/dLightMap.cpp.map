@@ -79,7 +79,7 @@
       "usedTypes": [
         "D2LightMapStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -533,7 +533,7 @@
       "usedTypes": [
         "D2LightMapStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint32_t",
         "uint8_t"
       ],
@@ -712,7 +712,7 @@
         "ROOM",
         "UNIT",
         "eCollisionFlags",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -783,7 +783,7 @@
       "usedTypes": [
         "D2LightMapStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "c08afff5",
@@ -866,7 +866,7 @@
       "usedTypes": [
         "D2LightMapStrc",
         "UNIT",
-        "eD2UnitType"
+        "UNIT_TYPE"
       ],
       "dh": "94fd4a5f"
     },
@@ -915,7 +915,7 @@
         "D2LightMapStrc",
         "ROOM",
         "UNIT",
-        "eD2UnitType"
+        "UNIT_TYPE"
       ],
       "dh": "c87e562e",
       "paramStorage": [

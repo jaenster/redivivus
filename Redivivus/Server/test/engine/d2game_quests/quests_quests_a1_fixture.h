@@ -38,7 +38,7 @@ class ScopedUnit {
 public:
     ScopedUnit(::SGAMEDATA * pGame, ROOM * pRoom, int eType, int nClass, int nX, int nY) : mpGame(pGame), meType(eType) {
         if (pRoom) {
-            mpUnit = D2Game::UNIT::SUnit::SpawnUnitByType(pGame, pRoom, (eD2UnitType)eType, nClass, nX, nY, 0, 0);
+            mpUnit = D2Game::UNIT::SUnit::SpawnUnitByType(pGame, pRoom, (UNIT_TYPE)eType, nClass, nX, nY, 0, 0);
         }
         mnGuid = mpUnit ? mpUnit->dwId : 0;
     }
@@ -53,11 +53,11 @@ public:
         mnGuid = mpUnit ? mpUnit->dwId : 0;
     }
     ~ScopedUnit() {
-        UNIT * p = mpUnit ? D2Game::UNIT::SUnit::FindUnitFromTable(mpGame, (eD2UnitType)meType, mnGuid) : nullptr;
+        UNIT * p = mpUnit ? D2Game::UNIT::SUnit::FindUnitFromTable(mpGame, (UNIT_TYPE)meType, mnGuid) : nullptr;
         if (p) {
             ROOM * pRoom = D2Common::Units::UnitGetRoom(p);
             if (pRoom) {
-                D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, (eD2UnitType)meType, mnGuid);
+                D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, (UNIT_TYPE)meType, mnGuid);
             }
             D2Game::UNIT::SUnit::FreeServerUnit(mpGame, p);
         }
@@ -89,13 +89,13 @@ public:
         static const int kOrder[3] = {UNIT_MISSILE, UNIT_MONSTER, UNIT_OBJECT};
         for (int nType : kOrder) {
             for (uint32_t nGuid : Added(nType)) {
-                UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(mpGame, (eD2UnitType)nType, nGuid);
+                UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(mpGame, (UNIT_TYPE)nType, nGuid);
                 if (!p) {
                     continue;
                 }
                 ROOM * pRoom = D2Common::Units::UnitGetRoom(p);
                 if (pRoom) {
-                    D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, (eD2UnitType)nType, nGuid);
+                    D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, (UNIT_TYPE)nType, nGuid);
                 }
                 D2Game::UNIT::SUnit::FreeServerUnit(mpGame, p);
             }
@@ -111,7 +111,7 @@ public:
             for (uint32_t m : maBefore[nSlot]) {
                 bOld = bOld || m == n;
             }
-            UNIT * p = bOld ? nullptr : D2Game::UNIT::SUnit::FindUnitFromTable(mpGame, (eD2UnitType)nType, n);
+            UNIT * p = bOld ? nullptr : D2Game::UNIT::SUnit::FindUnitFromTable(mpGame, (UNIT_TYPE)nType, n);
             if (p && (nType != UNIT_ITEM || D2Common::Units::UnitGetRoom(p))) {
                 a.push_back(n);
             }
@@ -122,7 +122,7 @@ public:
     int AddedOfClass(int nType, int nClass) const {
         int n = 0;
         for (uint32_t nGuid : Added(nType)) {
-            UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(mpGame, (eD2UnitType)nType, nGuid);
+            UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(mpGame, (UNIT_TYPE)nType, nGuid);
             n += p && (int)p->nClassId == nClass ? 1 : 0;
         }
         return n;

@@ -1003,7 +1003,7 @@
         "D2LightMapStrc",
         "D2MonStats2Txt",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],

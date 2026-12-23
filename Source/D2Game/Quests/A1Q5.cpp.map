@@ -821,7 +821,7 @@
         "ROOM",
         "UNIT",
         "POINT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],

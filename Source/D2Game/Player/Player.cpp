@@ -384,7 +384,7 @@ void __fastcall CreateAllStarterItems(::UNIT * pUnit, ::SGAMEDATA * pGame, uint8
 }
 
 // 1.14d mac: 001f77db
-void __fastcall SendAllItemsToClient(::UNIT * pUnit, D2ClientStrc * pClient) {
+void __fastcall SendAllItemsToClient(::UNIT * pUnit, SCLIENT * pClient) {
     ::UNIT* pItem;
     ::UNIT* pCarriedItem;
     ::UNIT* pOwnerUnit;
@@ -420,7 +420,7 @@ void __fastcall SendAllItemsToClient(::UNIT * pUnit, D2ClientStrc * pClient) {
 int32_t __fastcall GetPlayerTradeTickOrBusy(::UNIT * pPlayer) {
     ::UNIT* pCursorItem_lcl;
     D2UnitDataPlayerStrc* pPlayerData;
-    eD2UnitType eInteractUnitType;
+    UNIT_TYPE eInteractUnitType;
     uint32_t nInteractUnitId;
     if (pPlayer && UnitGetType(pPlayer) == UNIT_PLAYER) {
       BOOL bHasInteraction;
@@ -457,7 +457,7 @@ void __fastcall ClearCutsceneFlag(::UNIT * pUnit) {
 void __fastcall EndInteraction(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2ItemsTxt* pItemTxt;
     uint32_t nInteractUnitId;
-    eD2UnitType eInteractUnitType;
+    UNIT_TYPE eInteractUnitType;
     BOOL bHasInteraction = UNIT::SUnit::GetInteractInfo(pUnit, &eInteractUnitType, &nInteractUnitId);
     if (bHasInteraction) {
       ::UNIT* pInteractUnit;
@@ -492,7 +492,7 @@ void __fastcall EndInteraction(::SGAMEDATA * pGame, ::UNIT * pUnit) {
 // @sourcefile .\PLAYER\Player.cpp
 // 1.14d mac: 001f7a7c
 void __fastcall CancelInteraction(::SGAMEDATA * pGame, ::UNIT * pUnit) {
-    eD2UnitType eInteractUnitType;
+    UNIT_TYPE eInteractUnitType;
     uint32_t nInteractUnitId;
     if (UNIT::SUnit::GetInteractInfo(pUnit, &eInteractUnitType, &nInteractUnitId)) {
       ::UNIT* pInteractUnit = UNIT::SUnit::FindUnitFromTable(pGame, eInteractUnitType, nInteractUnitId);
@@ -688,7 +688,7 @@ BOOL __fastcall GoldDropGoldFromInventory(::SGAMEDATA * pGame, ::UNIT * pUnit, D
 
 uint32_t __fastcall CheckItemMovePermission(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pItem) {
     uint32_t nInteractUnitId;
-    eD2UnitType eInteractUnitType;
+    UNIT_TYPE eInteractUnitType;
     if (UNIT::SUnit::GetInteractInfo(pUnit, &eInteractUnitType, &nInteractUnitId)) {
       ::UNIT* pInteractUnit = UNIT::SUnit::FindUnitFromTable(pGame, eInteractUnitType, nInteractUnitId);
       if (!pInteractUnit) {
@@ -713,7 +713,7 @@ uint32_t __fastcall CheckItemMovePermission(::SGAMEDATA * pGame, ::UNIT * pUnit,
 // @sourcefile .\PLAYER\Player.cpp
 // 1.14d mac: 001f8253 D2Game::PLAYER::Player::SetHotkey
 int32_t __fastcall SetHotkey(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nHotkey, uint16_t wSkillId, int32_t byHand, int32_t nItemGUID) {
-    D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\Player.cpp", 0x2f3);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\Player.cpp", 0x2f3);
     if (!pClient) {
       return 0;
     }
@@ -919,7 +919,7 @@ static void __stdcall ExpApplyDeathExpPenalty(::SGAMEDATA * pGame, ::UNIT * pUni
       nNewExp = nExpPrevLevel + 1;
     }
 
-    D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\Player.cpp", 0x3c4);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\Player.cpp", 0x3c4);
     GAME::Clients::SetExperienceLoss(pClient, nExpPenalty);
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_experience, nNewExp, 0);
 }

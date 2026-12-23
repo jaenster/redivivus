@@ -25,7 +25,7 @@
         "SendSkillXY"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SkillStrc",
         "UNIT",
         "eD2Skills",
@@ -94,7 +94,7 @@
         "SendUnitChangeMonsterIDPosition"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2DynamicPathStrc",
         "D2SkillStrc",
         "UNIT",

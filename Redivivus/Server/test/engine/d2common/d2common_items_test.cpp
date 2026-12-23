@@ -611,8 +611,8 @@ TEST_CASE("d2common: body locations of an item type and the swap slots a weapon 
     UNIT * pCap = D2cNewItemOfCode("cap");
     UNIT * pRing = D2cNewItemOfCode("rin");
     UNIT * pCharm = D2cNewItemOfCode("cm1");
-    eD2BodyLoc n1 = 99;
-    eD2BodyLoc n2 = 99;
+    EINVBODYLOC n1 = 99;
+    EINVBODYLOC n2 = 99;
     CItems::GetTxtItemTypesBodyLoc1andBodyLoc2(pAxe, &n1, &n2);
     CHECK(n1 == BODYLOC_R_ARM);
     CHECK(n2 == BODYLOC_L_ARM);

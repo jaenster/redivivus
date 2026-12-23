@@ -9,9 +9,9 @@
 #include "Redivivus/Server/test/engine/d2common/d2common_world.h"
 #include "Redivivus/Server/test/engine/d2common/d2common_fixtures.h"
 #include "Source/D2Common/D2CoordStrc.h"
-#include "Source/D2Common/D2RoomExStrc.h"
+#include "Source/D2Common/DRLG_ROOM.h"
 #include "Source/D2Common/DataTbls/LvlTbls.h"
-#include "Source/D2Common/Drlg/D2DrlgLevelStrc.h"
+#include "Source/D2Common/Drlg/DRLG_LEVEL.h"
 #include "Source/D2Common/Drlg/D2DrlgMapStrc.h"
 #include "Source/D2Common/Drlg/D2DrlgStrc.h"
 #include "Source/D2Common/Drlg/D2DrlgTileDataStrc.h"
@@ -33,13 +33,13 @@ namespace {
 namespace Dun = D2Common::DUNGEON::Dungeon;
 namespace Drlg = D2Common::Drlg;
 
-D2DrlgActStrc * WorldAct() {
+ACT * WorldAct() {
     return D2cGetWorld()->pRoom->pDrlgAct;
 }
 
 // The level, laid out if it was not yet (its layout comes from the act seed and its id).
-D2DrlgLevelStrc * GetLevel(eD2LevelId eLevel) {
-    D2DrlgLevelStrc * pLevel = Drlg::GetLevelAndAlloc(WorldAct()->pDrlg, eLevel);
+DRLG_LEVEL * GetLevel(eD2LevelId eLevel) {
+    DRLG_LEVEL * pLevel = Drlg::GetLevelAndAlloc(WorldAct()->pDrlg, eLevel);
     if (pLevel && !pLevel->ptRoomFirst) {
         Drlg::InitLevel(pLevel);
     }
@@ -47,7 +47,7 @@ D2DrlgLevelStrc * GetLevel(eD2LevelId eLevel) {
 }
 
 // Loads a room of the act by its tile position, unless it is loaded.
-void LoadRoomEx(D2RoomExStrc * p) {
+void LoadRoomEx(DRLG_ROOM * p) {
     if (!p->pRoom) {
         Dun::DrlgRoomGetRoomFromActAndCoord(WorldAct(), p->sCoords.WorldPosition.x, p->sCoords.WorldPosition.y);
     }
@@ -55,9 +55,9 @@ void LoadRoomEx(D2RoomExStrc * p) {
 
 // Loads the rooms of the level that pPick accepts (all when null) and returns every loaded room
 // of the level, the ones loaded before included. D2cScope removes the ones loaded here.
-std::vector<ROOM *> LoadRooms(D2DrlgLevelStrc * pLevel, bool (*pPick)(D2RoomExStrc *)) {
+std::vector<ROOM *> LoadRooms(DRLG_LEVEL * pLevel, bool (*pPick)(DRLG_ROOM *)) {
     std::vector<ROOM *> t;
-    for (D2RoomExStrc * p = pLevel->ptRoomFirst; p; p = p->pRoomExNext) {
+    for (DRLG_ROOM * p = pLevel->ptRoomFirst; p; p = p->pRoomExNext) {
         if (!pPick || pPick(p)) {
             LoadRoomEx(p);
         }
@@ -68,11 +68,11 @@ std::vector<ROOM *> LoadRooms(D2DrlgLevelStrc * pLevel, bool (*pPick)(D2RoomExSt
     return t;
 }
 
-bool IsPresetRoom(D2RoomExStrc * p) {
+bool IsPresetRoom(DRLG_ROOM * p) {
     return p->nPresetType == 2;
 }
 
-D2LvlPrestTxt * PrestRow(D2RoomExStrc * p) {
+D2LvlPrestTxt * PrestRow(DRLG_ROOM * p) {
     if (p->nPresetType != 2 || !p->pRoomExData.pRoomExDataPreset || !p->pRoomExData.pRoomExDataPreset->pMap) {
         return nullptr;
     }
@@ -86,9 +86,9 @@ bool BoxHas(const RECT & r, int nTX, int nTY) {
 
 // Puts a level's seed back after a spawn search rolled it.
 struct LevelSeedGuard {
-    D2DrlgLevelStrc * pLevel;
+    DRLG_LEVEL * pLevel;
     D2SeedStrc tSeed;
-    explicit LevelSeedGuard(D2DrlgLevelStrc * p) : pLevel(p), tSeed(p->sSeed) {}
+    explicit LevelSeedGuard(DRLG_LEVEL * p) : pLevel(p), tSeed(p->sSeed) {}
     ~LevelSeedGuard() { pLevel->sSeed = tSeed; }
 };
 
@@ -97,7 +97,7 @@ struct LevelSeedGuard {
 TEST_CASE("d2common: a crypt room's logical regions tile its grid and answer the lookups") {
     D2C_REQUIRE_WORLD();
     D2cScope tScope;
-    D2DrlgLevelStrc * pLevel = GetLevel(LEVEL_Crypt);
+    DRLG_LEVEL * pLevel = GetLevel(LEVEL_Crypt);
     REQUIRE(pLevel != nullptr);
     const std::vector<ROOM *> tRooms = LoadRooms(pLevel, nullptr);
     REQUIRE(!tRooms.empty());
@@ -106,7 +106,7 @@ TEST_CASE("d2common: a crypt room's logical regions tile its grid and answer the
     for (size_t r = 0; r < tRooms.size(); ++r) {
         CAPTURE(r);
         ROOM * pRoom = tRooms[r];
-        D2RoomExStrc * pRoomEx = pRoom->pRoomEx;
+        DRLG_ROOM * pRoomEx = pRoom->pRoomEx;
         D2LvlPrestTxt * pRow = PrestRow(pRoomEx);
         // The Crypt is a maze of LvlPrest rooms.
         REQUIRE(pRow != nullptr);
@@ -202,13 +202,13 @@ TEST_CASE("d2common: a crypt room's logical regions tile its grid and answer the
 TEST_CASE("d2common: a room without logicals is one region of index 1 covering the room") {
     D2C_REQUIRE_WORLD();
     D2cScope tScope;
-    D2DrlgLevelStrc * pLevel = GetLevel(LEVEL_DenOfEvil);
+    DRLG_LEVEL * pLevel = GetLevel(LEVEL_DenOfEvil);
     REQUIRE(pLevel != nullptr);
     const std::vector<ROOM *> tRooms = LoadRooms(pLevel, nullptr);
     REQUIRE(!tRooms.empty());
     for (size_t r = 0; r < tRooms.size(); ++r) {
         CAPTURE(r);
-        D2RoomExStrc * pRoomEx = tRooms[r]->pRoomEx;
+        DRLG_ROOM * pRoomEx = tRooms[r]->pRoomEx;
         D2LvlPrestTxt * pRow = PrestRow(pRoomEx);
         if (pRow && pRow->Logicals) {
             continue;
@@ -240,7 +240,7 @@ TEST_CASE("d2common: a room without logicals is one region of index 1 covering t
 TEST_CASE("d2common: the Blood Moor's cave warp leads to the Den of Evil and back") {
     D2C_REQUIRE_WORLD();
     D2cScope tScope;
-    D2DrlgLevelStrc * pMoor = GetLevel(LEVEL_BloodMoor);
+    DRLG_LEVEL * pMoor = GetLevel(LEVEL_BloodMoor);
     REQUIRE(pMoor != nullptr);
     const std::vector<ROOM *> tRooms = LoadRooms(pMoor, IsPresetRoom);
     // The room whose warp node leads into the Den of Evil.
@@ -324,7 +324,7 @@ TEST_CASE("d2common: the Blood Moor's cave warp leads to the Den of Evil and bac
 TEST_CASE("d2common: selecting a warp swaps the hidden bit between its two tile lists") {
     D2C_REQUIRE_WORLD();
     D2cScope tScope;
-    D2DrlgLevelStrc * pMoor = GetLevel(LEVEL_BloodMoor);
+    DRLG_LEVEL * pMoor = GetLevel(LEVEL_BloodMoor);
     REQUIRE(pMoor != nullptr);
     const std::vector<ROOM *> tRooms = LoadRooms(pMoor, IsPresetRoom);
     ROOM * pRoom = nullptr;
@@ -387,12 +387,12 @@ TEST_CASE("d2common: every warp node of a crypt room matches the levels.txt vis 
     int nNodes = 0;
     for (int l = 0; l < (int)_countof(aLevels); ++l) {
         CAPTURE(l);
-        D2DrlgLevelStrc * pLevel = GetLevel(aLevels[l]);
+        DRLG_LEVEL * pLevel = GetLevel(aLevels[l]);
         REQUIRE(pLevel != nullptr);
         D2LevelDefsTxt * pDefs = D2Common::DATATBLS::LvlTbls::LevelDefsGetLine(aLevels[l]);
         const std::vector<ROOM *> tRooms = LoadRooms(pLevel, IsPresetRoom);
         for (size_t r = 0; r < tRooms.size(); ++r) {
-            D2RoomExStrc * p = tRooms[r]->pRoomEx;
+            DRLG_ROOM * p = tRooms[r]->pRoomEx;
             for (D2DrlgRoomExRoomTileNodeStrc * n = p->pRoomTileNodes; n; n = n->pRoomTileNext) {
                 ++nNodes;
                 REQUIRE(n->pRoomEx != nullptr);
@@ -423,7 +423,7 @@ TEST_CASE("d2common: every warp node of a crypt room matches the levels.txt vis 
 TEST_CASE("d2common: the Burial Grounds' grave points lie in their rooms") {
     D2C_REQUIRE_WORLD();
     D2cScope tScope;
-    D2DrlgLevelStrc * pLevel = GetLevel(LEVEL_BurialGrounds);
+    DRLG_LEVEL * pLevel = GetLevel(LEVEL_BurialGrounds);
     REQUIRE(pLevel != nullptr);
     const std::vector<ROOM *> tRooms = LoadRooms(pLevel, nullptr);
     REQUIRE(!tRooms.empty());
@@ -464,7 +464,7 @@ TEST_CASE("d2common: loaded rooms report their rects and minimap corners and the
     const eD2LevelId aLevels[3] = {LEVEL_Crypt, LEVEL_DenOfEvil, LEVEL_BurialGrounds};
     for (int l = 0; l < (int)_countof(aLevels); ++l) {
         CAPTURE(l);
-        D2DrlgLevelStrc * pLevel = GetLevel(aLevels[l]);
+        DRLG_LEVEL * pLevel = GetLevel(aLevels[l]);
         REQUIRE(pLevel != nullptr);
         const D2DrlgCoordsStrc tLevelBox = pLevel->sCoordinatesAndSize;
         D2LevelDefsTxt * pDefs = D2Common::DATATBLS::LvlTbls::LevelDefsGetLine(aLevels[l]);
@@ -473,7 +473,7 @@ TEST_CASE("d2common: loaded rooms report their rects and minimap corners and the
         for (size_t r = 0; r < tRooms.size(); ++r) {
             CAPTURE(r);
             ROOM * pRoom = tRooms[r];
-            D2RoomExStrc * pRoomEx = pRoom->pRoomEx;
+            DRLG_ROOM * pRoomEx = pRoom->pRoomEx;
             const RECT tTile = pRoom->tCoords.sTileRect;
             // The room lies in its level's box.
             CHECK(tTile.left >= tLevelBox.WorldPosition.x);
@@ -510,7 +510,7 @@ TEST_CASE("d2common: loaded rooms report their rects and minimap corners and the
             CHECK(nG == pDefs->ColorInfo.Green);
             CHECK(nB == pDefs->ColorInfo.Blue);
             CHECK(Drlg::DrlgRoom::GetDrlgTypeFromRoomEx(pRoomEx) == (int)pDefs->DrlgType);
-            D2DrlgStrc * pActDrlg = WorldAct()->pDrlg;
+            DRLG * pActDrlg = WorldAct()->pDrlg;
             CHECK(Drlg::DrlgRoom::GetDrlgFromRoomEx(pRoomEx) == pActDrlg);
             // A preset room names its picked .ds1, any other "None".
             const char * szFile = Dun::GetPickedLevelPrestFilePathFromRoom(pRoom);
@@ -557,15 +557,15 @@ TEST_CASE("d2common: loaded rooms report their rects and minimap corners and the
 TEST_CASE("d2common: a loaded room can be untiled unless it is flagged for a portal") {
     D2C_REQUIRE_WORLD();
     D2cScope tScope;
-    D2DrlgLevelStrc * pLevel = GetLevel(LEVEL_Crypt);
+    DRLG_LEVEL * pLevel = GetLevel(LEVEL_Crypt);
     REQUIRE(pLevel != nullptr);
     const std::vector<ROOM *> tRooms = LoadRooms(pLevel, nullptr);
     REQUIRE(!tRooms.empty());
-    D2DrlgActStrc * pAct = WorldAct();
+    ACT * pAct = WorldAct();
     for (size_t r = 0; r < tRooms.size(); ++r) {
         CAPTURE(r);
         ROOM * pRoom = tRooms[r];
-        D2RoomExStrc * pRoomEx = pRoom->pRoomEx;
+        DRLG_ROOM * pRoomEx = pRoom->pRoomEx;
         const int nSaved = pRoomEx->eRoomExFlags;
         // DrlgRoomExTestCanUntile: a room off the active lists (status above 1), outside the
         // towns and Arreat Summit, can go.
@@ -586,7 +586,7 @@ TEST_CASE("d2common: a loaded room can be untiled unless it is flagged for a por
         ROOM * pNext = Dun::DrlgRoomGetActMiscSubA0FromRoom(pAct, pRoom);
         if (pRoomEx->fRoomStatus != 0) {
             // Off status 0 the room's queue neighbour is returned as it is.
-            D2RoomExStrc * pStatusNext = pRoomEx->pStatusNext;
+            DRLG_ROOM * pStatusNext = pRoomEx->pStatusNext;
             CHECK(pNext == (pStatusNext ? pStatusNext->pRoom : nullptr));
         }
     }
@@ -595,16 +595,16 @@ TEST_CASE("d2common: a loaded room can be untiled unless it is flagged for a por
 TEST_CASE("d2common: adding and removing room data leaves the activation counts as they were") {
     D2C_REQUIRE_WORLD();
     D2cScope tScope;
-    D2DrlgLevelStrc * pLevel = GetLevel(LEVEL_Crypt);
+    DRLG_LEVEL * pLevel = GetLevel(LEVEL_Crypt);
     REQUIRE(pLevel != nullptr);
-    D2DrlgActStrc * pAct = WorldAct();
+    ACT * pAct = WorldAct();
     // A room of the level, loaded for the case.
     const std::vector<ROOM *> tRooms = LoadRooms(pLevel, nullptr);
     REQUIRE(!tRooms.empty());
     ROOM * pRoom = tRooms[0];
-    D2RoomExStrc * pRoomEx = pRoom->pRoomEx;
-    std::map<D2RoomExStrc *, std::vector<int> > tBefore;
-    for (D2RoomExStrc * p = pLevel->ptRoomFirst; p; p = p->pRoomExNext) {
+    DRLG_ROOM * pRoomEx = pRoom->pRoomEx;
+    std::map<DRLG_ROOM *, std::vector<int> > tBefore;
+    for (DRLG_ROOM * p = pLevel->ptRoomFirst; p; p = p->pRoomExNext) {
         std::vector<int> v;
         for (int i = 0; i < (int)_countof(p->awRoomsInList); ++i) {
             v.push_back(p->awRoomsInList[i]);
@@ -620,7 +620,7 @@ TEST_CASE("d2common: adding and removing room data leaves the activation counts 
     CHECK(pRoomEx->fRoomStatus <= 1);
     Dun::RemoveRoomData(pAct, LEVEL_Crypt, nTX, nTY, pRoom);
     if (!nHeld) {
-        for (D2RoomExStrc * p = pLevel->ptRoomFirst; p; p = p->pRoomExNext) {
+        for (DRLG_ROOM * p = pLevel->ptRoomFirst; p; p = p->pRoomExNext) {
             for (int i = 0; i < (int)_countof(p->awRoomsInList); ++i) {
                 CHECK(p->awRoomsInList[i] == tBefore[p][i]);
             }
@@ -632,11 +632,11 @@ TEST_CASE("d2common: adding and removing room data leaves the activation counts 
 TEST_CASE("d2common: spawn locations land in their level and at the waypoint when it has one") {
     D2C_REQUIRE_WORLD();
     D2cScope tScope;
-    D2DrlgStrc * pDrlg = WorldAct()->pDrlg;
+    DRLG * pDrlg = WorldAct()->pDrlg;
     const eD2LevelId aLevels[3] = {LEVEL_ColdPlains, LEVEL_Crypt, LEVEL_DenOfEvil};
     for (int l = 0; l < (int)_countof(aLevels); ++l) {
         CAPTURE(l);
-        D2DrlgLevelStrc * pLevel = GetLevel(aLevels[l]);
+        DRLG_LEVEL * pLevel = GetLevel(aLevels[l]);
         REQUIRE(pLevel != nullptr);
         LevelSeedGuard tGuard(pLevel);
         int nX = 0;
@@ -660,8 +660,8 @@ TEST_CASE("d2common: spawn locations land in their level and at the waypoint whe
         for (int d = -4; d <= 4; d += 4) {
             const int nCX = b.WorldPosition.x + b.WorldSize.x / 2 - 2 + d;
             const int nCY = b.WorldPosition.y + b.WorldSize.y / 2 - 2 - d;
-            D2RoomExStrc * pWant = nullptr;
-            for (D2RoomExStrc * p = pLevel->ptRoomFirst; p && !pWant; p = p->pRoomExNext) {
+            DRLG_ROOM * pWant = nullptr;
+            for (DRLG_ROOM * p = pLevel->ptRoomFirst; p && !pWant; p = p->pRoomExNext) {
                 const D2DrlgCoordsStrc c = p->sCoords;
                 if (nCX >= c.WorldPosition.x && nCX < c.WorldPosition.x + c.WorldSize.x && nCY >= c.WorldPosition.y && nCY < c.WorldPosition.y + c.WorldSize.y) {
                     pWant = p;
@@ -672,7 +672,7 @@ TEST_CASE("d2common: spawn locations land in their level and at the waypoint whe
     }
     // The Rogue Encampment has a waypoint: spawning at it (mode 0xd) finds its room, and any
     // other spawn lands in the town.
-    D2DrlgLevelStrc * pTown = GetLevel(LEVEL_RogueEncampment);
+    DRLG_LEVEL * pTown = GetLevel(LEVEL_RogueEncampment);
     REQUIRE(pTown != nullptr);
     LevelSeedGuard tTownGuard(pTown);
     const D2DrlgCoordsStrc tTown = pTown->sCoordinatesAndSize;

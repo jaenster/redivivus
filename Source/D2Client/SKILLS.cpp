@@ -56,7 +56,7 @@ BOOL __fastcall CltDoFuncBaalCorpseExplosion(::UNIT * pUnit, eD2Skills eSkill, i
       nExplosionRadius = (nSkillLvl - 1) * pSkillTxt->Param[5] + pSkillTxt->Param[4];
     }
 
-    eD2UnitType eUnitType = UnitGetType(pUnit);
+    UNIT_TYPE eUnitType = UnitGetType(pUnit);
     eD2Skills eSavedSkillNo = eSkill;
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nCorpseIdx = pUnit->pPath.pStaticPath->nPosX;
@@ -66,7 +66,7 @@ BOOL __fastcall CltDoFuncBaalCorpseExplosion(::UNIT * pUnit, eD2Skills eSkill, i
       nCorpseIdx = 0;
     }
 
-    eD2UnitType eUnitTypeTmp = UnitGetType(pUnit);
+    UNIT_TYPE eUnitTypeTmp = UnitGetType(pUnit);
     if (eUnitTypeTmp == UNIT_OBJECT || (int)eUnitTypeTmp > 3 && (int)eUnitTypeTmp <= 5) {
       nPosY = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -958,7 +958,7 @@ BOOL __fastcall CltDoFuncAuraLevelMissileAtTargetExtendedPath(::UNIT * pUnit, eD
 BOOL __fastcall CltDoFuncAuraStateOverlayOnTarget(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     int nAuraStat;
     eOverlayId eOverlay;
-    eD2Sounds nSoundId;
+    ESOUND nSoundId;
     short int sAuraState;
     D2SkillsTxt* pSkillTxt;
     pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
@@ -987,7 +987,7 @@ BOOL __fastcall CltDoFuncAuraStateOverlayOnTarget(::UNIT * pUnit, eD2Skills eSki
     }
 
     eOverlay = (eOverlayId)pSkillTxt->prgoverlay;
-    nSoundId = (eD2Sounds)pSkillTxt->prgsound;
+    nSoundId = (ESOUND)pSkillTxt->prgsound;
     apply_overlay_and_sound:
     Engine::Gfx::AddOverlayToUnit(pTargetUnit, eOverlay, 2, 0, 0, 0, 0, 0);
     Sound::SoundPlaySound(nSoundId, pUnit, 0, 0, 0);
@@ -999,7 +999,7 @@ BOOL __fastcall CltDoFuncAuraStateOverlayOnTarget(::UNIT * pUnit, eD2Skills eSki
 BOOL __fastcall CltDoFuncAuraStateOverlayOnCaster(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     int nAuraStat;
     eOverlayId eOverlay;
-    eD2Sounds nSoundId;
+    ESOUND nSoundId;
     short int sAuraState;
     D2SkillsTxt* pSkillTxt;
     pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
@@ -1022,7 +1022,7 @@ BOOL __fastcall CltDoFuncAuraStateOverlayOnCaster(::UNIT * pUnit, eD2Skills eSki
     }
 
     eOverlay = (eOverlayId)pSkillTxt->prgoverlay;
-    nSoundId = (eD2Sounds)pSkillTxt->prgsound;
+    nSoundId = (ESOUND)pSkillTxt->prgsound;
     play_overlay_and_sound:
     Engine::Gfx::AddOverlayToUnit(pUnit, eOverlay, 2, 0, 0, 0, 0, 0);
     Sound::SoundPlaySound(nSoundId, pUnit, 0, 0, 0);

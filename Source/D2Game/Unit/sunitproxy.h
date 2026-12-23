@@ -15,7 +15,7 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2ClientStrc;
+struct SCLIENT;
 struct D2InventoryStrc;
 struct D2MonsterAiStrc;
 struct D2SeedStrc;
@@ -189,7 +189,7 @@ void __stdcall UpdateNpcProxiesForAct(::SGAMEDATA * pGame, char nAct, BOOL bResu
 // Called when a player enters an act town level. For the town level (eLevel), counts the players already in that level (IterateAllUnits walks pUnitList[0], the player list) and updates the NPC proxy table for the corresponding act (acts I–V). For the destination level (eLevelIdTwo), fills the intro-NPC packet for the act; also force-starts Act I quest 4, The Search for Cain (A1Q4::ForceStartQuest, a1q4.cpp), when entering Lut Gholein.
 void __fastcall IterateNpcIntroUnits(::SGAMEDATA * pGame, struct UNIT * pUnit, eD2LevelId eLevel, eD2LevelId eLevelIdTwo);
 void __fastcall OnClientRemoved(::SGAMEDATA * pGame, struct UNIT * pPlayer);
-void __fastcall SendProxyItemsToClient(::SGAMEDATA * pGame, struct UNIT * pNpc, struct UNIT * pPlayer, struct D2ClientStrc * pClient);
+void __fastcall SendProxyItemsToClient(::SGAMEDATA * pGame, struct UNIT * pNpc, struct UNIT * pPlayer, struct SCLIENT * pClient);
 #endif // D2_MODULE_D2Game
 // 4 internal functions (defined in .cpp)
 

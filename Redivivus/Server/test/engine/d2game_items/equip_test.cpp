@@ -21,7 +21,7 @@ UNIT * Worn(UNIT * pPlayer, int nBodyLoc) {
 }
 
 // Picks the new item up and puts it on the body location; the item stays on the cursor on failure.
-bool Wear(UNIT * pPlayer, UNIT * pItem, eD2BodyLoc eLoc, BOOL * pbBad = nullptr) {
+bool Wear(UNIT * pPlayer, UNIT * pItem, EINVBODYLOC eLoc, BOOL * pbBad = nullptr) {
     BOOL bBad = 0;
     const BOOL bOk = IMode::EquipItemToBodyLoc(Town().pGame, pPlayer, UnitGetId(pItem), eLoc, 0, &bBad);
     if (pbBad) {
@@ -91,8 +91,8 @@ TEST_CASE("d2game items: wearing checks the items.txt strength and dexterity req
         UNIT * pItem = GroundItem(szCode);
         REQUIRE(pItem != nullptr);
         REQUIRE(PickUp(tHero.pPlayer, pItem));
-        eD2BodyLoc eLoc1 = 0;
-        eD2BodyLoc eLoc2 = 0;
+        EINVBODYLOC eLoc1 = 0;
+        EINVBODYLOC eLoc2 = 0;
         CItems::GetTxtItemTypesBodyLoc1andBodyLoc2(pItem, &eLoc1, &eLoc2);
         if (pTxt->nReqStr > 0) {
             BOOL bBad = 0;

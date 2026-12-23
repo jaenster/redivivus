@@ -19,7 +19,7 @@ struct D2TimerListStrc;
 struct D2TimerQueueStrc;
 struct UNIT;
 struct SGAMEDATA;
-typedef uint32_t eD2UnitType;
+typedef uint32_t UNIT_TYPE;
 #ifndef RECON_FPTD_fpTimerFunction
 #define RECON_FPTD_fpTimerFunction
 typedef void (__fastcall *fpTimerFunction)(::SGAMEDATA * pGame, struct UNIT * pUnit);
@@ -333,7 +333,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2EventEntryStrc {
     /* 0x04 */ int nFrame;
     /* 0x08 */ struct UNIT * pUnit; // unit the timer is assigned to
     /* 0x0C */ int nUnitGUID; // global unique identifier of the unit
-    /* 0x10 */ eD2UnitType eUnitType; // unit type of the unit this timer is assigned to
+    /* 0x10 */ UNIT_TYPE eUnitType; // unit type of the unit this timer is assigned to
     /* 0x14 */ int nUnitGid; // Mostly 0, sometimes set as item uid
     /* 0x18 */ struct D2TimerListStrc * pPreviousTimer; // previous timer overall
     /* 0x1C */ struct D2TimerListStrc * pNextTimerList; // next timer overall
@@ -353,7 +353,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2TimerStrc {
     /* 0x04 */ int nFrame;
     /* 0x08 */ struct UNIT * pUnit; // the unit the timer is assigned to
     /* 0x0C */ int nUnitGUID; // the global unique identifier of the unit the list is assigned to
-    /* 0x10 */ eD2UnitType eUnitType; // the unit type of the unit this timer is assigned to
+    /* 0x10 */ UNIT_TYPE eUnitType; // the unit type of the unit this timer is assigned to
     /* 0x14 */ int32_t nEventKey; // passed to the timer callback as arg 4; mostly 0, sometimes an item GUID (was typed fnTimerCallback* as nUnitGid)
     /* 0x18 */ int32_t nEventData; // Second timer argument, passed to the callback as nEventData (asm: Dispatch* PUSH [timer+0x18])
     /* 0x1C */ struct D2TimerStrc * pNextTimerList; // next timer in the type/frame bucket list; also the free-list link inside a pool

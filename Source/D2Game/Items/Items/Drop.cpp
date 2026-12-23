@@ -1615,7 +1615,7 @@ void __fastcall FillItemGenerationData(::SGAMEDATA * pGame, D2ItemGenContextStrc
     eD2ItemQuality eQuality;
     eQuality = D2Common::ITEMS::Items::GetItemQuality(pUnit);
     pItemGenCtx->eQuality = eQuality;
-    eD2UnitType eUnitType;
+    UNIT_TYPE eUnitType;
     eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nTmp = pUnit->pPath.pStaticPath->nPosX;
@@ -2249,7 +2249,7 @@ void __fastcall RemoveRuneword(::SGAMEDATA * pGame, ::UNIT * pUnit) {
 
         D2Common::ITEMS::Items::SetPlayerName(pItem, pPlayerData->szCharName);
         D2Common::ITEMS::Items::SetItemDataEarLevel(pItem, D2Common::Stats::StatsEx::StatsGetCurrentStat(pItemGenCtx->pUnit, UNITSTAT_level, 0));
-        D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pItemGenCtx->pUnit, ".\\ITEMS\\Items.cpp", 0x880);
+        SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pItemGenCtx->pUnit, ".\\ITEMS\\Items.cpp", 0x880);
         if (pClient) {
           D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEMFLAG_HARDCORE, GAME::Clients::TestFileFlags(pClient, 4));
         }

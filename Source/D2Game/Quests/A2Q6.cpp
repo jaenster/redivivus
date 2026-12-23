@@ -975,7 +975,7 @@ void __fastcall SendTombLevelInfo(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2QuestDataStrc* pSevenTombsData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSevenTombs);
     sPacket.nPacketId = 'P';
     sPacket.nMessageType = 0xd;
-    D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x45f);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x45f);
     eD2LevelId eTombLevel = D2Common::DUNGEON::Dungeon::GetHoradricStaffTombLevelId(pGame->pAct[1]);
     if (eTombLevel == LEVEL_None) {
       sPacket.aPayload[0] = 0;
@@ -1268,7 +1268,7 @@ BOOL __fastcall OperateFuncUseHoradricOrifice(D2ObjectOperateFnArg * pOperation)
     }
 
     ::UNIT* pVictim = UNIT::SUnit::GetInteractedNpc(pOperation->sArg.pGame, pOperation->pAttacker);
-    D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pOperation->pAttacker, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x635);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pOperation->pAttacker, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x635);
     ::UNIT* pInteractedNpc = pOperation->sArg.pVictim;
     if (!pInteractedNpc) {
       eOrificeAnimMode = eD2ObjectAnimMode_ns::Neutral;
@@ -1366,7 +1366,7 @@ void __fastcall OnStaffUsedInOrifice(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT
       exit(-1);
     }
 
-    eD2UnitType eUnitType = UnitGetType(pUnit2);
+    UNIT_TYPE eUnitType = UnitGetType(pUnit2);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nPosY = pUnit2->pPath.pStaticPath->nPosY;
     } else if (pUnit2->pPath.pDynamicPath) {

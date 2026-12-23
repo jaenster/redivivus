@@ -3,7 +3,7 @@
 #include "Source/D2Game/Player/PlayerSave2.h"
 #include "Source/D2Game/Player/Player.h"
 #include "Source/D2Client/D2BattleNetEventCallbackTable.h"
-#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/SCLIENT.h"
 #include "Source/D2Client/Unit/Item.h"
 #include "Source/D2Common/D2CharStatsTxt.h"
 #include "Source/D2Game/Game/Arena.h"
@@ -139,7 +139,7 @@ void __fastcall SaveMercData(::SGAMEDATA * pGame, ::UNIT * pUnit, D2SaveFileHead
 // 1.14d mac: 0020adb0
 int32_t __fastcall SaveHeader(::SGAMEDATA * pGame, ::UNIT * pUnit, uint8_t * * pStartAddress, uint8_t * pEndAddress) {
     uint8_t* pSection = *pStartAddress;
-    D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrSave2.cpp", 0x1b4);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrSave2.cpp", 0x1b4);
     if (!pClient) {
       return 2;
     }
@@ -591,7 +591,7 @@ int __fastcall CreateSaveFile(::SGAMEDATA * pGame, ::UNIT * pUnit, uint8_t * pSa
 // Computes the character-title/flag index (0–0x1a) used when saving or loading a character's title progress. Checks expansion/classic match between the character status bits and the game's bExpansion flag (returns 8 or 9 on mismatch). On BattleNet servers, validates file-time freshness and game type (returns 0x19/0x1a). Then checks hardcore arena flag and character status bit 2 to return the hardcore-normal title codes (0xb/0xc/10). Finally maps difficulty + title-progress bits to the levelled codes (0xd/0xe), returning 0 when fully progressed.
 // The file-time check calls BattleNetServerService->fpGetDatabaseFileTime with ECX = &ftDatabase (00569dcd), a __fastcall out-parameter, then compares it with the client's stored time.
 // 1.14d mac: 0020bf5a
-int __fastcall CalcGetFlags(::SGAMEDATA * pGame, uint16_t dwCharacterStatus, D2ClientStrc * pClient) {
+int __fastcall CalcGetFlags(::SGAMEDATA * pGame, uint16_t dwCharacterStatus, SCLIENT * pClient) {
     eD2ArenaFlags eArenaFlags;
     FILETIME ftDatabase;
     if (dwCharacterStatus & 0x20) {
@@ -670,7 +670,7 @@ void __fastcall SetHotkey(D2SaveHotKeyStrc * pSaveHotKey, uint32_t * pnSkillId, 
 }
 
 // 1.14d mac: 0020c0d4
-void __fastcall LinkPlayerToUnit(::SGAMEDATA * pGame, ::UNIT * pUnit, D2ClientStrc * pClient) {
+void __fastcall LinkPlayerToUnit(::SGAMEDATA * pGame, ::UNIT * pUnit, SCLIENT * pClient) {
     GAME::Clients::LinkServerPlayerUnitToClient(pClient, pUnit);
     UNIT::SUnit::SetClient(pUnit, pClient);
     char* szName = GAME::Clients::GetCharName(pClient);
@@ -685,7 +685,7 @@ void __fastcall LinkPlayerToUnit(::SGAMEDATA * pGame, ::UNIT * pUnit, D2ClientSt
 }
 
 // Bootstraps a brand-new player unit for a connecting client: creates the unit, links it to the client, sends the init packet, places starting items, sets default left/right skills to Attack, then selects the class-specific start skill from CharStats.txt if present. Fires OnPlayerJoinGame for act-0 quests. Outputs the created unit pointer.
-static int32_t __stdcall sCreateNewCharacter(::SGAMEDATA * pGameStrc, D2ClientStrc * pSaveContext, ::UNIT * * ppUnit) {
+static int32_t __stdcall sCreateNewCharacter(::SGAMEDATA * pGameStrc, SCLIENT * pSaveContext, ::UNIT * * ppUnit) {
     D2SkillStrc* pSkill;
     uint32_t nActId;
     int32_t nClassIdx;
@@ -719,7 +719,7 @@ static int32_t __stdcall sCreateNewCharacter(::SGAMEDATA * pGameStrc, D2ClientSt
 }
 
 // Parses the .d2s save-file header during game join/load, validates it, and creates the player's server unit. Verifies the stored checksum (zeroing the checksum field before recomputing), the recorded file size, and the file-version range (0x5c-0x60); confirms the saved character name matches the client's. Applies CalculateGetFlags policy (may reject or return code 2 for a 'hardcore dead' / status-bit-1 file). Sets the client's class, weapon-swap flag, file flags, create time, and current act from the per-difficulty progress byte; recovers the map seed for single-player. Creates the UNIT_PLAYER unit (pOutUnit), links it to the client, sends the init-unit packet, and restores all 16 hotkeys plus the L/R and weapon-swap skill assignments and guild info. ppSaveFileHeader is advanced past the consumed header on success. Returns 0 on success, 2 to signal a status-bit case, or error codes 3-7.
-int32_t __fastcall ParseHeaderAndCreateUnit(::SGAMEDATA * pGame, D2ClientStrc * pClient, D2SaveFileHeaderStrc * * ppSaveFileHeader, D2SaveFileHeaderStrc * pHeader, ::UNIT * * pOutUnit) {
+int32_t __fastcall ParseHeaderAndCreateUnit(::SGAMEDATA * pGame, SCLIENT * pClient, D2SaveFileHeaderStrc * * ppSaveFileHeader, D2SaveFileHeaderStrc * pHeader, ::UNIT * * pOutUnit) {
     D2SaveFileHeaderStrc* pSaveFile = *ppSaveFileHeader;
     *pOutUnit = nullptr;
     GAME::Clients::SetFileFlags(pClient, 0);
@@ -996,7 +996,7 @@ int __fastcall LoadHardSkills(::SGAMEDATA * pGameStrc, ::UNIT * pUnit, short * *
       return 0x13;
     }
 
-    D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrSave2.cpp", 0x6ed);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrSave2.cpp", 0x6ed);
     if (!pClient) {
       return 0x13;
     }
@@ -1053,7 +1053,7 @@ int __fastcall PlrSaveLoadCorpseFromBuffer(::SGAMEDATA * pGame, ::UNIT * pUnit, 
       int nCorpseCount;
       int nItemLoadError;
       int nCorpseIdx;
-      D2ClientStrc* pClient;
+      SCLIENT* pClient;
       uint8_t* pItemData;
     } sFrame;
     uint8_t* pReadPtr = *ppCorpseList;
@@ -1313,7 +1313,7 @@ BOOL __fastcall CreateItemIronGolemItem(::SGAMEDATA * pGame, ::UNIT * pUnit, ::U
 // 1.14d mac: 0020d269
 int __fastcall LoadGolem(::SGAMEDATA * pGame, ::UNIT * pUnit, uint8_t * * ppReadPos, uint8_t * pEndBuf, uint32_t nVersion) {
     BOOL bCreated;
-    D2ClientStrc* pClient;
+    SCLIENT* pClient;
     int32_t nGolemGUID;
     ::UNIT* pUnit2;
     uint8_t* pGolem = pEndBuf;
@@ -1405,7 +1405,7 @@ void __fastcall SetStatsAndHotkeys(::SGAMEDATA * pGameStrc, ::UNIT * pUnit, int3
     ::SGAMEDATA* pGameLocal;
     ::SGAMEDATA* pGameSaved;
     pGameSaved = pGameStrc;
-    D2ClientStrc* pClientLocal;
+    SCLIENT* pClientLocal;
     pClientLocal = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrSave2.cpp", 0x8ae);
     D2UnitDataPlayerStrc* pPlayerData;
     pPlayerData = D2Common::Units::GetPlayerData(pUnit);
@@ -1486,7 +1486,7 @@ void __fastcall SetStatsAndHotkeys(::SGAMEDATA * pGameStrc, ::UNIT * pUnit, int3
     nScratch = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_level, 0);
     DWORD dwNextLevelExp = D2Common::DATATBLS::DataTbls::ExperienceGetLineLevel(iHotkey, nScratch);
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_nextexp, dwNextLevelExp, 0);
-    D2ClientStrc* pClient = pClientLocal;
+    SCLIENT* pClient = pClientLocal;
     uint8_t bWeaponSwapped = GAME::Clients::HasWeaponSwapped(pClientLocal);
     if (bWeaponSwapped == '\0') {
       return;
@@ -1497,7 +1497,7 @@ void __fastcall SetStatsAndHotkeys(::SGAMEDATA * pGameStrc, ::UNIT * pUnit, int3
 
 // Loads a player from a modern .d2s save buffer into a live server unit (fastcall pGame,pClient,pSaveHeader,nSaveDataOffset,ppUnit). Parses the header and creates the unit (ParseHeaderAndCreateUnit), then sequentially reads quests, waypoints, intro/NPC-greeting flags, stats, hard skills, items, corpse, mercenary, and golem from the buffer, threading a moving read pointer between pSaveHeader and the buffer end. Records pre-load HP/mana and restores them via SetStatsAndHotkeys on success. On parse error 2 at end-of-buffer it creates a fresh character. On any failure it frees the partially-built unit (and its DRLG room) and unlinks it from the client; returns gdwPlayerSaveVersion[errorCode] (0 = success). Writes the loaded unit to *ppUnit.
 // 1.14d mac: 0020d707
-int32_t __fastcall LoadModernFormat(::SGAMEDATA * pGame, D2ClientStrc * pClient, D2SaveFileHeaderStrc * pSaveHeader, int32_t nSaveDataOffset, ::UNIT * * ppUnit, ROOM * pRoom, uint32_t nSpawnX, uint32_t nSpawnY) {
+int32_t __fastcall LoadModernFormat(::SGAMEDATA * pGame, SCLIENT * pClient, D2SaveFileHeaderStrc * pSaveHeader, int32_t nSaveDataOffset, ::UNIT * * ppUnit, ROOM * pRoom, uint32_t nSpawnX, uint32_t nSpawnY) {
     // Static local variables (originally global data)
     static uint32_t gdwPlayerSaveVersion[27] = {
     0x0,
@@ -1596,7 +1596,7 @@ int32_t __fastcall LoadModernFormat(::SGAMEDATA * pGame, D2ClientStrc * pClient,
       if (pUnit) {
         if (D2Common::Units::UnitGetRoom(pUnit)) {
           const int32_t nUnitGUID = UnitGetId(pUnit);
-          const eD2UnitType eUnitType = UnitGetType(pUnit);
+          const UNIT_TYPE eUnitType = UnitGetType(pUnit);
           D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UnitGetRoom(pUnit), eUnitType, nUnitGUID);
         }
 

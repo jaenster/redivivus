@@ -19,7 +19,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType"
+        "UNIT_TYPE"
       ],
       "dh": "c85e0b56",
       "paramStorage": [
@@ -155,7 +155,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "76937be7",
@@ -183,7 +183,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "601925ac",
@@ -476,7 +476,7 @@
         "D2PoolManagerStrc",
         "D2UnitDataMonsterStrc",
         "UNIT",
-        "eD2UnitType"
+        "UNIT_TYPE"
       ],
       "dh": "d1290dbb",
       "paramStorage": [
@@ -580,7 +580,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "38ecef93",
@@ -609,7 +609,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "c714e89d",
@@ -638,7 +638,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "6947bc1c",
@@ -671,7 +671,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "cac8f702",
@@ -765,7 +765,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "1f9635b8",
@@ -794,7 +794,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "dc2080be",
@@ -821,7 +821,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "a6b42ed9",
@@ -852,7 +852,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "b3b73a2c",
@@ -952,7 +952,7 @@
       "usedTypes": [
         "UNIT",
         "POINT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "542410de",
@@ -988,7 +988,7 @@
       "usedTypes": [
         "UNIT",
         "POINT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "ad0d064f",
@@ -1059,7 +1059,7 @@
       "usedTypes": [
         "D2ObjectsTxt",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "8ec73227",
@@ -1178,7 +1178,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "998da40b",
@@ -1209,7 +1209,7 @@
       "usedTypes": [
         "ROOM",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "1d64ee18",
@@ -1239,7 +1239,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "aa2ca320",
@@ -1273,7 +1273,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "c311cd1e",
@@ -1303,7 +1303,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -1435,7 +1435,7 @@
         "D2PoolManagerStrc",
         "D2StatListExStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "a37e8642",
@@ -1541,7 +1541,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "d28b22e1",
@@ -1603,7 +1603,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "eInventoryPage",
         "int32_t",
         "uint32_t",
@@ -1877,7 +1877,7 @@
         "sGetBaseWalkVelocity"
       ],
       "usedTypes": [
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "8d27e1c4",
@@ -1907,7 +1907,7 @@
       ],
       "usedTypes": [
         "D2MonStatsTxt",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "d84b881f",
@@ -1975,7 +1975,7 @@
       "usedTypes": [
         "D2SkillStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -2023,7 +2023,7 @@
         "D2SkillsTxt",
         "UNIT",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -2061,7 +2061,7 @@
         "sIsAnimModeSpeedFixed"
       ],
       "usedTypes": [
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "5d13376f",
@@ -2101,7 +2101,7 @@
         "D2SkillsTxt",
         "UNIT",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "b3b3abfd",
@@ -2227,7 +2227,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "d8b83d62",
@@ -2630,7 +2630,7 @@
       "usedTypes": [
         "D2StatListExStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "b49333ba",
@@ -2665,7 +2665,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "fd21e8a9",
@@ -2769,7 +2769,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -2812,7 +2812,7 @@
         "D2PoolManagerStrc",
         "D2StatListExStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -3281,7 +3281,7 @@
       "usedTypes": [
         "D2MonStats2Txt",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "6b2515df",
@@ -3407,7 +3407,7 @@
       "usedTypes": [
         "D2CharStatsTxt",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "781a9cf7",
@@ -3557,7 +3557,7 @@
       "usedTypes": [
         "ROOM",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "a003e42a",
@@ -3723,7 +3723,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -4525,7 +4525,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "9fbcac99",
@@ -4583,7 +4583,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -4621,7 +4621,7 @@
       "usedTypes": [
         "ROOM",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -4657,7 +4657,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -4732,7 +4732,7 @@
       "usedTypes": [
         "UNIT",
         "eD2PlayerAnimMode",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint16_t",
         "uint32_t"
       ],
@@ -4860,7 +4860,7 @@
       "usedTypes": [
         "D2InventoryStrc",
         "UNIT",
-        "eD2BodyLoc",
+        "EINVBODYLOC",
         "uint8_t"
       ],
       "dh": "614b0c44",
@@ -4990,7 +4990,7 @@
         "D2MissilesTxt",
         "D2ObjectsTxt",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint64_t"

@@ -152,7 +152,7 @@ int32_t __fastcall GetTransformGfx(::UNIT * pUnit, int32_t nDefaultGfx) {
     nUnitType = nTypeValue;
     const int nClassValue = !pUnit ? -1 : UnitGetClass(pUnit);
     nMonClassId = nClassValue;
-    D2Common::Skills::GetStateTransformGfx(pUnit, (eD2UnitType*)&nUnitType, &nMonClassId, &nGfxId, ".\\SKILLS\\SkillDruid.cpp", 0x9c);
+    D2Common::Skills::GetStateTransformGfx(pUnit, (UNIT_TYPE*)&nUnitType, &nMonClassId, &nGfxId, ".\\SKILLS\\SkillDruid.cpp", 0x9c);
     return nGfxId;
 }
 
@@ -301,7 +301,7 @@ BOOL __fastcall CastMultiMissile(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nM
     }
 
     memset(&sSkillArg, 0, sizeof(sSkillArg));
-    eD2UnitType eUnitType = UnitGetType(pUnit);
+    UNIT_TYPE eUnitType = UnitGetType(pUnit);
     sSkillArg.nFlags = 0x21;
     sSkillArg.pOwner = pUnit;
     int nXValue;
@@ -355,7 +355,7 @@ BOOL __fastcall SrvDoFuncFirestorm(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skill
     bool bHasTarget;
     int nRemainingMissiles;
     D2SkillArgStrc sSkillArg;
-    eD2UnitType eUnitType;
+    UNIT_TYPE eUnitType;
     D2SkillsTxt* pSkillTxtBase = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxtBase) {
       return 0;
@@ -776,7 +776,7 @@ static void __stdcall sCreateAuraMissile(::SGAMEDATA * pGame, ::UNIT * pUnit, ::
       return;
     }
 
-    eD2UnitType eOwnerType = NUM_UNITTYPE;
+    UNIT_TYPE eOwnerType = NUM_UNITTYPE;
     if (pUnit) {
       eOwnerType = UnitGetType(pUnit);
     }

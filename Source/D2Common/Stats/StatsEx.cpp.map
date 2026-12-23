@@ -481,7 +481,7 @@
       "usedTypes": [
         "D2PoolManagerStrc",
         "D2StatListStrc",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "08bc516c",
@@ -523,7 +523,7 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "eD2UnitType"
+        "UNIT_TYPE"
       ],
       "dh": "bbc17602",
       "paramStorage": [
@@ -2456,14 +2456,14 @@
       ],
       "usedTypes": [
         "D2CharStatsTxt",
-        "D2DrlgActStrc",
+        "ACT",
         "D2ItemStatCostTxt",
         "D2StatInfoStrc",
         "D2StatListExStrc",
         "D2StatStrc",
         "UNIT",
         "eD2UnitStat",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint16_t",
         "uint8_t"
@@ -2501,7 +2501,7 @@
         "D2ItemStatCostTxt",
         "D2StatListExStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint16_t",
         "uint32_t"
@@ -3607,7 +3607,7 @@
       "usedTypes": [
         "D2StatListExStrc",
         "UNIT",
-        "eD2BodyLoc",
+        "EINVBODYLOC",
         "int32_t"
       ],
       "dh": "b07b79d0",

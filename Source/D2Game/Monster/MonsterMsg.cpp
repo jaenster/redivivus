@@ -19,7 +19,7 @@
 namespace D2Game::Monster::MonsterMsg {
 
 // Sends a skill-cast network message (0x4C or 0x4D) to pClient for a monster (pMonster) casting its current skill. If pTarget is near the client, sends 0x4C (unit-targeted cast) with target GUID; otherwise sends 0x4D (XY-targeted cast) using pMonster's SP1 path position. Skill ID and level are read from pMonster's active skill. EDI is callee-saved here (PUSH EDI on entry, then overwritten), not a parameter.
-static void __stdcall sSendCastSkillMsg(D2ClientStrc * pClient, ::UNIT * pTarget, ::UNIT * pMonster) {
+static void __stdcall sSendCastSkillMsg(SCLIENT * pClient, ::UNIT * pTarget, ::UNIT * pMonster) {
     D2SkillStrc* pSkill = D2Common::Units::GetCurrentSkill(pMonster);
     if (!pSkill) {
       return;
@@ -37,7 +37,7 @@ static void __stdcall sSendCastSkillMsg(D2ClientStrc * pClient, ::UNIT * pTarget
 
 // Server-side: serialize a monster/NPC unit's current animation state into the appropriate D2GS update packet and send it to one client (pClientSide). Branches on the unit's player/anim mode (Death, Run, TownWalk, Kick, Skill1, Neutral, Walk, etc.) and on whether it has a valid target near the client, choosing the packet opcode (0x67 NpcMove / 0x68 NpcMoveToEntity / 0x69 NpcState / 0x6A NpcStateToEntity / 0x6B NpcAction / 0x6C NpcAttack / 0x6D NpcStop, plus cast-skill msg). Fills move params, HP%, direction, step number, last-hit class, and target position/GUID from the unit's dynamic path. Halts with an internal error if pUnit/pClientSide/path are NULL. __fastcall.
 // 1.14d mac: 001dd82a
-void __fastcall SendUpdateToClient(::SGAMEDATA * pGame, ::UNIT * pUnit, D2ClientStrc * pClientSide) {
+void __fastcall SendUpdateToClient(::SGAMEDATA * pGame, ::UNIT * pUnit, SCLIENT * pClientSide) {
     // Static local variables (originally global data)
     static int gaUnitModeUpdateFields[96] = {
     0x0,

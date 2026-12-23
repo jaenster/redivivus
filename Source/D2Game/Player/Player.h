@@ -16,7 +16,7 @@
 
 // Forward declarations
 struct D2CharStatsTxt;
-struct D2ClientStrc;
+struct SCLIENT;
 struct D2LevelPlayerCountArgStrc;
 struct ROOM;
 struct D2UnitDataPlayerStrc;
@@ -76,7 +76,7 @@ void __fastcall MoveToLocationWithTimeout(::SGAMEDATA * pGame, struct UNIT * pUn
 // Server-side: grants a class's starting equipment loop from a starter-item template entry (pCharItem: item code, body-loc, count byte at +5). For each of count copies it creates the item (PLAYER_CreateRewardItemFromTemplate), flags it ITEMFLAG_BEGINNER and sets its body-loc. Beltable items go to the belt (TryPlaceInBelt, fallback to inventory). Non-beltable: if a body-loc is set it equips (sEquipItemToBodyLoc, fallback inventory) else places in inventory; then seeds durability (or quantity 250 / charges 100 for bow-quiver ammo). Used during new-character creation. No return value.
 void __fastcall CreateStarterItems(::SGAMEDATA * pGame, struct UNIT * pUnit, struct D2CharStatsTxt * pCharStatsTxt, int32_t nItemIndex, struct D2CharItemStrc * pCharItem);
 void __fastcall CreateAllStarterItems(struct UNIT * pUnit, ::SGAMEDATA * pGame, uint8_t byAct);
-void __fastcall SendAllItemsToClient(struct UNIT * pUnit, struct D2ClientStrc * pClient);
+void __fastcall SendAllItemsToClient(struct UNIT * pUnit, struct SCLIENT * pClient);
 int32_t __fastcall GetPlayerTradeTickOrBusy(struct UNIT * pPlayer);
 void __fastcall ClearCutsceneFlag(struct UNIT * pUnit);
 void __fastcall EndInteraction(::SGAMEDATA * pGame, struct UNIT * pUnit);

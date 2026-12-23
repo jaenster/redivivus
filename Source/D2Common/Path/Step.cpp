@@ -5,13 +5,13 @@
 #include "Source/D2Common/Collision.h"
 #include "Source/D2Common/D2DynamicPathStrc.h"
 #include "Source/D2Common/D2InventoryStrc.h"
-#include "Source/D2Common/D2RoomExStrc.h"
+#include "Source/D2Common/DRLG_ROOM.h"
 #include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2StatListExStrc.h"
 #include "Source/D2Common/D2UnitStrc.h"
 #include "Source/D2Common/DataTbls/AnimTbls.h"
 #include "Source/D2Common/Dungeon/Dungeon.h"
-#include "Source/D2Common/Drlg/D2DrlgActStrc.h"
+#include "Source/D2Common/Drlg/ACT.h"
 #include "Source/D2Common/Drlg/D2DrlgDeleteStrc.h"
 #include "Source/D2Common/Drlg/Path.h"
 #include "Source/D2Common/Drlg/Transform.h"
@@ -687,7 +687,7 @@ static uint32_t sCheckIfTargetReached(D2DynamicPathStrc * pDynamicPath) {
 }
 
 BOOL __fastcall CheckPathCollision(UNIT * pUnit, D2DynamicPathStrc * pDynamicPath) {
-    eD2UnitType eOwnerType = NUM_UNITTYPE;
+    UNIT_TYPE eOwnerType = NUM_UNITTYPE;
     if (pUnit) {
       eOwnerType = UnitGetType(pUnit);
     }
@@ -1018,7 +1018,7 @@ BOOL __stdcall MoveUnitToRoomPosition(D2DynamicPathStrc * pDynamicPath, UNIT * d
 
 BOOL __stdcall TestLineOfSight(D2DynamicPathStrc * pDynamicPath, UNIT * pUnit, ROOM * pRoom, int32_t nTargetX, int32_t nTargetY) {
     ROOM* pBetterRoom;
-    const eD2UnitType eUnitType = pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE;
+    const UNIT_TYPE eUnitType = pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE;
     if (!(eUnitType == UNIT_PLAYER || eUnitType == UNIT_MONSTER)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x50d);
       exit(-1);

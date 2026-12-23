@@ -206,7 +206,7 @@
         "sDrlgEnvUpdateLightColor"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
+        "ACT",
         "D2DrlgEnvironmentStrc",
         "ROOM",
         "uint32_t"
@@ -239,7 +239,7 @@
         "sDrlgEnvUpdateEnvironmentCycle"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
+        "ACT",
         "D2DrlgEnvironmentStrc",
         "int32_t"
       ],
@@ -270,7 +270,7 @@
         "DrlgEnvGetEnvironmentFromAct"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
+        "ACT",
         "D2DrlgEnvironmentStrc",
         "uint8_t"
       ],
@@ -309,7 +309,7 @@
         "DrlgEnvGetEnvironmentFromAct"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
+        "ACT",
         "D2DrlgEnvironmentStrc",
         "int32_t"
       ],
@@ -336,7 +336,7 @@
         "DrlgEnvGetEnvironmentFromAct"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
+        "ACT",
         "D2DrlgEnvironmentStrc",
         "int32_t"
       ],
@@ -367,7 +367,7 @@
         "DrlgEnvGetEnvironmentFromAct"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
+        "ACT",
         "D2DrlgEnvironmentStrc",
         "int32_t"
       ],
@@ -398,7 +398,7 @@
         "sDrlgEnvUpdateLightColor"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
+        "ACT",
         "D2DrlgEnvironmentStrc",
         "ROOM",
         "eAct"
@@ -430,7 +430,7 @@
         "DrlgEnvGetEnvironmentFromAct"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
+        "ACT",
         "D2DrlgEnvironmentStrc",
         "int32_t"
       ],
@@ -465,7 +465,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
+        "ACT",
         "D2DrlgEnvironmentStrc",
         "ROOM",
         "eAct",
@@ -510,7 +510,7 @@
         "DrlgEnvGetEnvironmentFromAct"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
+        "ACT",
         "D2DrlgEnvironmentStrc"
       ],
       "dh": "1d00061f",
@@ -548,7 +548,7 @@
         "DrlgEnvGetEnvironmentFromAct"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
+        "ACT",
         "D2DrlgEnvironmentStrc"
       ],
       "dh": "f68f7e1e",
@@ -590,7 +590,7 @@
         "DrlgEnvGetEnvironmentFromAct"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
+        "ACT",
         "D2DrlgEnvironmentStrc",
         "int32_t"
       ],
@@ -621,7 +621,7 @@
         "sDrlgEnvUpdateLightColor"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
+        "ACT",
         "D2DrlgEnvironmentStrc",
         "ROOM",
         "eAct",
@@ -658,7 +658,7 @@
         "sDrlgEnvUpdateLightColor"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
+        "ACT",
         "D2DrlgEnvironmentStrc",
         "eAct"
       ],
@@ -687,7 +687,7 @@
         "sDrlgEnvUpdateLightIntensity"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
+        "ACT",
         "D2DrlgEnvironmentStrc",
         "eAct"
       ],

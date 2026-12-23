@@ -75,7 +75,7 @@
         "D2StatListExStrc",
         "UNIT",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "c36e1597",
@@ -231,7 +231,7 @@
         "D2SkillsTxt",
         "UNIT",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],

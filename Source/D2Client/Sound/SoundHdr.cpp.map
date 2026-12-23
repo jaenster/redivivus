@@ -467,7 +467,7 @@
       ],
       "usedTypes": [
         "D2SoundsTxt",
-        "eD2Sounds"
+        "ESOUND"
       ],
       "dh": "832104b6",
       "paramStorage": [
@@ -498,7 +498,7 @@
         "FreeClientMemory"
       ],
       "usedTypes": [
-        "D2ClientSoundChannelStrc",
+        "TSOUNDCHANNEL",
         "D2SoundsTxt",
         "int32_t"
       ],
@@ -526,7 +526,7 @@
         "FreeSoundBuffer"
       ],
       "usedTypes": [
-        "D2ClientSoundChannelStrc",
+        "TSOUNDCHANNEL",
         "D2SoundsTxt",
         "int32_t",
         "uint32_t"

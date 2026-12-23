@@ -10,9 +10,9 @@
 #include "Source/D2Client/Core/Archive.h"
 #include "Source/D2Client/Engine/Cursor.h"
 #include "Source/D2Client/D2ClientRoot.h"
-#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/SCLIENT.h"
 #include "Source/D2Client/D2DialogStrc.h"
-#include "Source/D2Client/D2GameViewStrc.h"
+#include "Source/D2Client/TVIEWDATA.h"
 #include "Source/D2Client/D2GfxDataStrc.h"
 #include "Source/D2Client/D2RosterStrc.h"
 #include "Source/D2Client/Game/Env.h"
@@ -63,7 +63,7 @@
 #include "Source/D2Common/D2InventoryStrc.h"
 #include "Source/D2Common/D2MissilesTxt.h"
 #include "Source/D2Common/D2MonStatsTxt.h"
-#include "Source/D2Common/D2RoomExStrc.h"
+#include "Source/D2Common/DRLG_ROOM.h"
 #include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2SkillsTxt.h"
 #include "Source/D2Common/D2StatInfoStrc.h"
@@ -77,7 +77,7 @@
 #include "Source/D2Common/DataTbls/MonsterTbls.h"
 #include "Source/D2Common/DataTbls/ObjectTbls.h"
 #include "Source/D2Common/Dungeon/Dungeon.h"
-#include "Source/D2Common/Drlg/D2DrlgActStrc.h"
+#include "Source/D2Common/Drlg/ACT.h"
 #include "Source/D2Common/Drlg/D2DrlgDeleteStrc.h"
 #include "Source/D2Common/Drlg/D2DrlgStrc.h"
 #include "Source/D2Common/Drlg/Drlg.h"
@@ -6171,7 +6171,7 @@ void __stdcall FreeDraw() {
 // GFX_bShowUIFlag controls visibility. UI drawn in screen space (not world).
 // EDI is not an argument: never read; the callee DrawInteraction does not take it either.
 // 1.14d mac: 000f76ce
-void __fastcall DrawUI(D2GameViewStrc * pGameView) {
+void __fastcall DrawUI(TVIEWDATA * pGameView) {
     uint32_t eBorderType;
     int bIsActive;
     eD2GSGameType eGameType;

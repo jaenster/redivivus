@@ -256,7 +256,7 @@
       ],
       "usedTypes": [
         "D2BitBufferStrc",
-        "D2ClientStrc",
+        "SCLIENT",
         "ROOM",
         "D2UnitDataPlayerStrc",
         "UNIT",
@@ -331,7 +331,7 @@
       ],
       "usedTypes": [
         "D2BitBufferStrc",
-        "D2ClientStrc",
+        "SCLIENT",
         "D2QuestDataStrc",
         "UNIT",
         "SGAMEDATA",
@@ -448,7 +448,7 @@
         "InitUpdateEventAttachEventSound"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdQuestAlertStrc",
         "D2UnitDataPlayerStrc",
         "UNIT",
@@ -553,7 +553,7 @@
         "D2UnitDataPlayerStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -587,7 +587,7 @@
         "__security_check_cookie"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x",
         "D2QuestDataStrc",
         "UNIT",
@@ -807,7 +807,7 @@
       ],
       "usedTypes": [
         "D2BitBufferStrc",
-        "D2ClientStrc",
+        "SCLIENT",
         "D2QuestArgStrc",
         "D2QuestDataStrc",
         "D2UnitDataPlayerStrc",
@@ -1021,7 +1021,7 @@
       ],
       "usedTypes": [
         "D2BitBufferStrc",
-        "D2ClientStrc",
+        "SCLIENT",
         "D2ObjectOperateFnArg",
         "D2QuestDataStrc",
         "D2UnitDataPlayerStrc",

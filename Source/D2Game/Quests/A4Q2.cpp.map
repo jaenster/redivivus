@@ -476,7 +476,7 @@
         "SendQuestSpecial"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x",
         "D2SCmdQuestAlertStrc",
         "D2QuestDataStrc",
@@ -1311,7 +1311,7 @@
       ],
       "usedTypes": [
         "D2BitBufferStrc",
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdQuestAlertStrc",
         "D2ObjectOperateFnArg",
         "ROOM",

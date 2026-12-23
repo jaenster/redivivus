@@ -2994,7 +2994,7 @@
         "DrawOverlaySecondsLeftToGameThunk"
       ],
       "usedTypes": [
-        "D2GameViewStrc",
+        "TVIEWDATA",
         "UNIT",
         "eD2GSGameType",
         "eD2UIvars",

@@ -43,7 +43,7 @@
         "SendItemAutoUnequip"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "SGAMEDATA",
         "eD2ItemAnimMode",
@@ -90,7 +90,7 @@
         "OnInventoryRefreshed"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2InventoryStrc",
         "D2InventoryToBeUpdatedStrc",
         "UNIT",
@@ -278,7 +278,7 @@
         "SendChangeMonsterUnit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "uint16_t",
         "uint32_t"
@@ -313,7 +313,7 @@
         "SendUnitChange"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "uint32_t",
         "uint8_t"
@@ -364,10 +364,10 @@
         "sMonsterSendNpcEnchantsToClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint16_t",
         "uint32_t"

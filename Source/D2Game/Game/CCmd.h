@@ -17,7 +17,7 @@
 // Forward declarations
 typedef uint32_t eD2ArenaFlags;
 typedef uint8_t eD2HostGameType;
-typedef uint8_t eD2PlayerClassID;
+typedef uint8_t PLAYER_CLASS;
 
 // Data types
 #ifndef D2_DEFINED_D2GSMsg67GameLogonSPStrc
@@ -26,7 +26,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSMsg67GameLogonSPStrc {
     /* 0x00 */ uint8_t nOpcode; // 0x67
     /* 0x01 */ char szGameName[16];
     /* 0x11 */ eD2HostGameType eHostGameType;
-    /* 0x12 */ eD2PlayerClassID ePlayerClass;
+    /* 0x12 */ PLAYER_CLASS ePlayerClass;
     /* 0x13 */ uint8_t nTemplate;
     /* 0x14 */ uint8_t nDifficulty;
     /* 0x15 */ char szCharName[16];

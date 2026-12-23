@@ -328,7 +328,7 @@ using ::D2Common::Units::GetTypeInline;
 
 // Sends packet 0x73 (MissileData) to the given client for a missile unit, but only if the missile's txt-row has the network-visible flag (0x20) set. Packs classId, current position, optional target coords, animation frame, owner type/GUID, missile level, and pierce index into the packet buffer.
 // 1.14d mac: 001cb225
-void __fastcall SendMissilePacket(D2ClientStrc * pClient, ::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nVelocity) {
+void __fastcall SendMissilePacket(SCLIENT * pClient, ::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nVelocity) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_MISSILE)) {
       return;
     }

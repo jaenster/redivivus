@@ -189,7 +189,7 @@ using ::D2Common::Units::GetTypeInline;
 BOOL __fastcall SrvStFuncTargetInAuraRange(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     int32_t nDistSq;
     int32_t nCasterY;
-    eD2UnitType eUnitType;
+    UNIT_TYPE eUnitType;
     ::UNIT* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
     if (!pTarget) {
       return 0;

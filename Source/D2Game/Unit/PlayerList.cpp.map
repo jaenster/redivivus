@@ -315,7 +315,7 @@
         "SendPlayerRelationship"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2UnitDataPlayerStrc",
         "D2UnitPlayerListStrc",
         "UNIT"

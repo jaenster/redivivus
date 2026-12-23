@@ -352,7 +352,7 @@ BOOL __fastcall PlayerCheckCompletionSendState(::SGAMEDATA * pGame, ::UNIT * pUn
     D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[pGame->nDifficulty];
     BOOL bJustCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TerrorsEnd, QUESTSTATE_JustCompleted);
     if (bJustCompleted) {
-      D2ClientStrc* pClient;
+      SCLIENT* pClient;
       pClient = UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q2.cpp", 0x1a4);
       D2SCmdQuestAlertStrc aQuestStatePacket;
       memset(&aQuestStatePacket, 0, sizeof(aQuestStatePacket));
@@ -370,7 +370,7 @@ BOOL __fastcall PlayerCheckCompletionSendState(::SGAMEDATA * pGame, ::UNIT * pUn
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a4q2.cpp
 static void __fastcall InitPandemoniumAndSendState(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     GAME::Level::InitLevel(pGame, pUnit, LEVEL_ThePandemoniumFortress, 0);
-    D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q2.cpp", 0x1b8);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q2.cpp", 0x1b8);
     D2SCmdQuestAlertStrc aQuestStatePacket;
     memset(&aQuestStatePacket, 0, sizeof(aQuestStatePacket));
     aQuestStatePacket.nPacketId = ']';
@@ -383,7 +383,7 @@ static void __fastcall InitPandemoniumAndSendState(::SGAMEDATA * pGame, ::UNIT *
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a4q2.cpp
 // 1.14d mac: 00239457
 BOOL __fastcall PlayerEnterGame(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
-    D2ClientStrc* pClient;
+    SCLIENT* pClient;
     D2SCmdQuestDataStrc sPacket50;
     memset(&sPacket50, 0, sizeof(sPacket50));
     PLAYER::Player::CancelInteraction(pGame, pUnit);
@@ -1170,7 +1170,7 @@ BOOL __fastcall OperateFuncPandemoniumFortressGate(D2ObjectOperateFnArg * pOpera
     /* GetQuestState(QUEST_AbleGoToAct5=0x1c, Completed=0): already granted Act5
                          access? if so skip the one-time grant block */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_AbleGoToAct5, QUESTSTATE_Completed);
     if (!bQuestState) {
-      D2ClientStrc* pPlayerClient;
+      SCLIENT* pPlayerClient;
       /* SetQuestState(QUEST_AbleGoToAct5=0x1c, Completed=0): permanently grant travel
                          to Act5/Harrogath */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_AbleGoToAct5, QUESTSTATE_Completed);
       /* SetQuestState(QUEST_AbleGoToAct5=0x1c, JustCompleted=0xd): mark newly-granted self game (drives the 0x5D/0x61 client packets below) */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_AbleGoToAct5, QUESTSTATE_JustCompleted);

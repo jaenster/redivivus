@@ -31,7 +31,7 @@ namespace IS = D2Common::DATATBLS::ItemStats;
 namespace {
 
 // The same with a root stat list and an empty skill list (these need the tables).
-D2cTestUnit * MakeStatUnit(eD2UnitType eType, int nClass) {
+D2cTestUnit * MakeStatUnit(UNIT_TYPE eType, int nClass) {
     return D2cTestUnitOf(D2cNewUnit(eType, nClass, 1, kD2cSkills));
 }
 

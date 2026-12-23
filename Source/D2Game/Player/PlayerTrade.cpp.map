@@ -47,7 +47,7 @@
         "RebuildBookScrollSkillQuantities"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2ObjectOperateFnArg",
         "ROOM",
         "UNIT",
@@ -90,7 +90,7 @@
         "ROOM",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint16_t",
         "uint32_t"
@@ -169,7 +169,7 @@
         "DeleteItemFromInventory"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "SGAMEDATA",
         "eD2ItemFlag",
@@ -513,7 +513,7 @@
         "OnPlayerCubeKhalimsWill"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2CubeMainTxt",
         "D2CubeOutputStrc",
         "D2CubeSetupStrc",
@@ -647,7 +647,7 @@
       "usedTypes": [
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint16_t",
         "uint32_t"
       ],
@@ -757,7 +757,7 @@
         "SendCmdByteInt"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "SGAMEDATA",
         "int32_t",
@@ -839,7 +839,7 @@
         "__security_check_cookie"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdSystemMsgStrc",
         "UNIT",
         "uint8_t"
@@ -915,7 +915,7 @@
         "ClearInteractInfo"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "ROOM",
         "D2UnitDataPlayerStrc",
         "UNIT",
@@ -956,7 +956,7 @@
         "SendTradeRequest"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2UnitDataPlayerStrc",
         "UNIT"
       ],
@@ -1054,7 +1054,7 @@
         "DeleteItemFromInventory"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "SGAMEDATA",
         "eInventoryPage",
@@ -1269,12 +1269,12 @@
         "TradeSendTradeCompleteToPlayers"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2TradeRecordStrc",
         "D2UnitDataPlayerStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -1364,12 +1364,12 @@
         "SendTradeRequest"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2ItemsTxt",
         "D2UnitDataPlayerStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -1409,7 +1409,7 @@
       "usedTypes": [
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint32_t"
       ],
       "dh": "4f2d854e",
@@ -1442,7 +1442,7 @@
       "usedTypes": [
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint32_t"
       ],
       "dh": "ff08c7e9",
@@ -1488,7 +1488,7 @@
         "TradeRestoreInventoryFromBackup"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2UnitDataPlayerStrc",
         "UNIT",
         "SGAMEDATA",
@@ -1534,7 +1534,7 @@
         "SetEvent"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2UnitDataPlayerStrc",
         "UNIT",
         "SGAMEDATA",
@@ -1589,7 +1589,7 @@
         "SetEvent"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2UnitDataPlayerStrc",
         "UNIT",
         "SGAMEDATA",
@@ -1647,7 +1647,7 @@
         "RebuildBookScrollSkillQuantities"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2TradeRecordStrc",
         "D2UnitDataPlayerStrc",
         "UNIT",
@@ -1715,13 +1715,13 @@
         "SendTradeGold"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x",
         "D2UnitDataPlayerStrc",
         "UNIT",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint16_t",
         "uint32_t",
         "uint8_t"
@@ -1769,11 +1769,11 @@
         "SendTradeRequest"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2UnitDataPlayerStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint32_t"
       ],
       "dh": "b4a10aef",
@@ -1843,11 +1843,11 @@
         "PlrTradeCancelTradeAndCleanup"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2UnitDataPlayerStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -1891,13 +1891,13 @@
         "SendTradeRequest"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2TradeRecordStrc",
         "D2UnitDataPlayerStrc",
         "UNIT",
         "SGAMEDATA",
         "eD2TradeState",
-        "eD2UnitType"
+        "UNIT_TYPE"
       ],
       "dh": "8d1ad09a",
       "paramStorage": [

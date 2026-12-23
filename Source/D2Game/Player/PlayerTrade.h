@@ -16,7 +16,7 @@
 
 // Forward declarations
 struct D2BitBufferStrc;
-struct D2ClientStrc;
+struct SCLIENT;
 struct D2CubeMainTxt;
 struct D2InventoryStrc;
 struct D2ObjectOperateFnArg;

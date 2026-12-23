@@ -429,7 +429,7 @@
       ],
       "usedTypes": [
         "D2GfxDataStrc",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint8_t"
       ],
@@ -519,7 +519,7 @@
         "D2CelDecodeStateStrc",
         "D2GfxDataStrc",
         "DC6Block",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint32_t",
         "uint8_t"
       ],
@@ -971,7 +971,7 @@
       ],
       "usedTypes": [
         "D2CelCacheBlockStrc",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -1232,7 +1232,7 @@
         "D2CelFileCacheEntryStrc",
         "D2GfxDataStrc",
         "D2SpriteDecodeRequestStrc",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],

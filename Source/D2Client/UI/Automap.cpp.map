@@ -642,7 +642,7 @@
         "D2AutomapCellStrc",
         "D2AutomapCellStrc *",
         "D2DrlgTileDataStrc",
-        "D2RoomExStrc",
+        "DRLG_ROOM",
         "int32_t"
       ],
       "dh": "0d1a92cc",
@@ -1116,7 +1116,7 @@
       "usedTypes": [
         "D2AutomapLayerStrc",
         "D2DrlgTileDataStrc",
-        "D2RoomExStrc",
+        "DRLG_ROOM",
         "ROOM",
         "int32_t",
         "uint32_t"
@@ -1359,7 +1359,7 @@
         "ROOM",
         "UNIT",
         "eD2LevelId",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int16_t",
         "int32_t",
         "uD2UnitMode",

@@ -4,7 +4,7 @@
 #include "Source/D2Common/D2UnkOutdoorStrc.h"
 #include "Source/D2Common/DataTbls/LvlTbls.h"
 #include "Source/D2Common/Drlg/D2DrlgFileStrc.h"
-#include "Source/D2Common/Drlg/D2DrlgLevelStrc.h"
+#include "Source/D2Common/Drlg/DRLG_LEVEL.h"
 #include "Source/D2Common/Drlg/Drlg.h"
 #include "Source/D2Common/Drlg/DrlgGrid.h"
 #include "Source/D2Common/Drlg/Outdoors.h"
@@ -22,7 +22,7 @@ namespace D2Common::Drlg::TileSub {
 
 static void __stdcall sApplySubstitutionGroup(D2UnkOutdoorStrc * pUnkOutdoor, D2LvlSubTxt * pLvlSub) {
     D2DrlgFileStrc* pFile = pLvlSub->ptFile;
-    D2DrlgLevelStrc* pLevel = pUnkOutdoor->pLevel;
+    DRLG_LEVEL* pLevel = pUnkOutdoor->pLevel;
     int nModulo = pFile->nSubstGroups;
     int nRandStartGroup = 0;
     if (!nModulo) {

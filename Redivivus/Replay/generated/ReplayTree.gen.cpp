@@ -8,7 +8,7 @@
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Game/D2Game.h"
 #include "Source/D2Common/D2Common.h"
-#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/SCLIENT.h"
 #include "Source/D2Common/D2UnitStrc.h"
 #include "Source/D2Game/Unit/SUnitInactive.h"
 #include "Source/D2Client/D2UnitPartyControlSub.h"

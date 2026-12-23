@@ -18,7 +18,7 @@
 struct D2ServerMessageHandleStrc;
 struct UNIT;
 typedef uint32_t eD2PlayerAnimMode;
-typedef uint32_t eD2UnitType;
+typedef uint32_t UNIT_TYPE;
 
 namespace D2Client::UNIT::UnitMode {
 

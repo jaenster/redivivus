@@ -7,7 +7,7 @@
 
 #include "Redivivus/Server/test/engine/d2game_players/quests_test_scope.h"
 
-#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/SCLIENT.h"
 #include "Source/D2Common/Drlg/Drlg.h"
 #include "Source/D2Game/Game/Clients.h"
 #include "Source/D2Game/Game/Level.h"

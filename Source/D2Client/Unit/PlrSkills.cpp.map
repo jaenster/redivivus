@@ -18,7 +18,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType"
+        "UNIT_TYPE"
       ],
       "dh": "286b50af",
       "paramStorage": [
@@ -342,7 +342,7 @@
         "D2StatListExStrc",
         "UNIT",
         "eD2States",
-        "eD2UnitType"
+        "UNIT_TYPE"
       ],
       "dh": "ada6bb0d",
       "paramStorage": [
@@ -1012,7 +1012,7 @@
         "D2ServerMessageHandleStrc",
         "UNIT",
         "eD2States",
-        "eD2UnitType"
+        "UNIT_TYPE"
       ],
       "dh": "e1d67471",
       "paramStorage": [

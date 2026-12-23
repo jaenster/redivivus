@@ -118,7 +118,7 @@
       "usedTypes": [
         "D2SoundChannelNodeStrc",
         "D2SoundChannelNodeStrc *",
-        "D2SoundChannelStrc",
+        "TSOUNDINST",
         "D2SoundsTxt",
         "int32_t"
       ],
@@ -146,7 +146,7 @@
         "StopChannelGracefully"
       ],
       "usedTypes": [
-        "D2SoundChannelStrc",
+        "TSOUNDINST",
         "D2SoundsTxt",
         "int32_t"
       ],
@@ -176,7 +176,7 @@
         "StopChannelGracefully"
       ],
       "usedTypes": [
-        "D2SoundChannelStrc",
+        "TSOUNDINST",
         "D2SoundsTxt"
       ],
       "dh": "4b05a8ac"
@@ -198,7 +198,7 @@
         "StopChannelGracefully"
       ],
       "usedTypes": [
-        "D2SoundChannelStrc",
+        "TSOUNDINST",
         "D2SoundsTxt",
         "int32_t"
       ],
@@ -231,7 +231,7 @@
         "StopChannelGracefully"
       ],
       "usedTypes": [
-        "D2SoundChannelStrc",
+        "TSOUNDINST",
         "D2SoundsTxt",
         "int32_t"
       ],
@@ -263,7 +263,7 @@
         "StopChannelGracefully"
       ],
       "usedTypes": [
-        "D2SoundChannelStrc",
+        "TSOUNDINST",
         "D2SoundsTxt",
         "int32_t"
       ],
@@ -288,7 +288,7 @@
       "usedTypes": [
         "D2SoundChannelNodeStrc",
         "D2SoundChannelNodeStrc *",
-        "D2SoundChannelStrc",
+        "TSOUNDINST",
         "D2SoundListNodeStrc",
         "D2SoundsTxt",
         "uint32_t",
@@ -538,7 +538,7 @@
       "usedTypes": [
         "D2SoundEnvironTxt",
         "eD2LevelId",
-        "eD2Sounds",
+        "ESOUND",
         "int32_t",
         "uint32_t"
       ],

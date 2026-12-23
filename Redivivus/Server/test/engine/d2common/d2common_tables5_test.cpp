@@ -414,7 +414,7 @@ TEST_CASE("d2common: class names into an empty buffer") {
     ENGINE_TEST_REQUIRE_DATA();
     char sz[4];
     for (int i = 0; i < 3; ++i) {
-        const eD2UnitType eType = i == 0 ? UNIT_PLAYER : (i == 1 ? UNIT_MONSTER : UNIT_OBJECT);
+        const UNIT_TYPE eType = i == 0 ? UNIT_PLAYER : (i == 1 ? UNIT_MONSTER : UNIT_OBJECT);
         memset(sz, 'x', sizeof(sz));
         CHECK(DT::GetNameByClassIdAndType(eType, 0, sz, 0) == sz);
         CHECK(sz[0] == '\0');

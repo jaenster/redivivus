@@ -2399,7 +2399,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2Sounds",
+        "ESOUND",
         "eD2UnitStat",
         "int32_t",
         "uint16_t"
@@ -3036,7 +3036,7 @@
       "usedTypes": [
         "D2NPCSpeechStrc",
         "UNIT",
-        "eD2Sounds",
+        "ESOUND",
         "eD2UnitStat",
         "int32_t",
         "uint16_t",

@@ -236,7 +236,7 @@ int __fastcall ApplyWarCryBuff(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pCa
     D2StatListExStrc* pStatsEx = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (eD2States)pSkillsTxt->aurastate);
     if (!pStatsEx) {
       int32_t nOwnerGUID = !pCaster ? -1 : UnitGetId(pCaster);
-      eD2UnitType eOwnerType = !pCaster ? NUM_UNITTYPE : UnitGetType(pCaster);
+      UNIT_TYPE eOwnerType = !pCaster ? NUM_UNITTYPE : UnitGetType(pCaster);
       pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nExpireFrame, eOwnerType, nOwnerGUID);
       if (!pStatsEx) {
         return 0;
@@ -742,7 +742,7 @@ BOOL __fastcall SrvStFuncWhirlwind(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skill
       }
     }
 
-    eD2UnitType eUnitType = NUM_UNITTYPE;
+    UNIT_TYPE eUnitType = NUM_UNITTYPE;
     if (pUnit) {
       eUnitType = UnitGetType(pUnit);
     }
@@ -1223,7 +1223,7 @@ BOOL __fastcall SrvStFuncLeap(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSk
       return 0;
     }
 
-    eD2UnitType eUnitType;
+    UNIT_TYPE eUnitType;
     eUnitType = NUM_UNITTYPE;
     if (pUnit) {
       eUnitType = UnitGetType(pUnit);
@@ -1415,7 +1415,7 @@ static BOOL __stdcall sUpdateLeap(::SGAMEDATA * pGame, D2SkillStrc * pSkill, ::U
       nMonBaseId = -1;
     }
 
-    eD2UnitType eUnitType = UnitGetType(pUnit);
+    UNIT_TYPE eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nUnitX = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -1486,7 +1486,7 @@ BOOL __fastcall SrvDoFuncLeap(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSk
     }
 
     GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ENDANIM, 0);
-    eD2UnitType eUnitType = NUM_UNITTYPE;
+    UNIT_TYPE eUnitType = NUM_UNITTYPE;
     if (pUnit) {
       eUnitType = UnitGetType(pUnit);
     }
@@ -1526,7 +1526,7 @@ static ::UNIT * __stdcall sAcquireNextTarget(::SGAMEDATA * pGame, ::UNIT * pUnit
       pTarget = 0;
     }
     if (!pTarget) {
-      const eD2UnitType eTargetUnitType = D2Common::Skills::GetParam3(pSkill);
+      const UNIT_TYPE eTargetUnitType = D2Common::Skills::GetParam3(pSkill);
       const uint32_t nParam4GUID = D2Common::Skills::GetParam4(pSkill);
       if (eTargetUnitType != NUM_UNITTYPE) {
         pTarget = UNIT::SUnit::FindUnitFromTable(pGame, eTargetUnitType, nParam4GUID);

@@ -1374,7 +1374,7 @@ void __fastcall OnClientRemoved(::SGAMEDATA * pGame, ::UNIT * pPlayer) {
 }
 
 // 1.14d mac: 0028c9b3
-void __fastcall SendProxyItemsToClient(::SGAMEDATA * pGame, ::UNIT * pNpc, ::UNIT * pPlayer, D2ClientStrc * pClient) {
+void __fastcall SendProxyItemsToClient(::SGAMEDATA * pGame, ::UNIT * pNpc, ::UNIT * pPlayer, SCLIENT * pClient) {
     SendUpdatedItemsToClient(pGame, pNpc, pClient, nullptr);
     D2InventoryStrc* pInventory = GetPlayerProxyInventory(pGame, pPlayer, pNpc);
     if (!pInventory) {

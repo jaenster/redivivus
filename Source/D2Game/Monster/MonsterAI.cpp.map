@@ -188,7 +188,7 @@
       ],
       "usedTypes": [
         "D2BitBufferStrc",
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x",
         "D2SCmdPresetTalkMessageListStrc",
         "D2MonsterAiStrc",
@@ -465,7 +465,7 @@
         "D2MonsterAiSubStrc *",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint32_t"
       ],
       "dh": "a9a64f38",
@@ -719,12 +719,12 @@
         "FreeServerMemory"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2MonsterAiStrc",
         "D2MonsterAiSubStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "fpAiClear",
         "int32_t",
         "uint32_t"
@@ -781,7 +781,7 @@
         "InitUmods"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2HirelingHireData",
         "D2HirelingTxt",
         "D2MercForHire",
@@ -789,7 +789,7 @@
         "ROOM",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int16_t",
         "int32_t",
         "uint32_t"

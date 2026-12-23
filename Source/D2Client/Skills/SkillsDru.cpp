@@ -69,7 +69,7 @@ BOOL __fastcall CltCreateElementalMissiles(::UNIT * pUnit, int32_t nNumMissiles,
     }
 
     memset(&sSkillArg, 0, sizeof(sSkillArg));
-    eD2UnitType eUnitType = UnitGetType(pUnit);
+    UNIT_TYPE eUnitType = UnitGetType(pUnit);
     sSkillArg.nFlags = 0x21;
     sSkillArg.pOwner = pUnit;
     int nXValue;
@@ -82,7 +82,7 @@ BOOL __fastcall CltCreateElementalMissiles(::UNIT * pUnit, int32_t nNumMissiles,
     }
 
     sSkillArg.nX = nXValue;
-    eD2UnitType eUnitTypeTmp = UnitGetType(pUnit);
+    UNIT_TYPE eUnitTypeTmp = UnitGetType(pUnit);
     int nYValue;
     if (eUnitTypeTmp == UNIT_OBJECT || (int)eUnitTypeTmp > 3 && (int)eUnitTypeTmp <= 5) {
       nYValue = pUnit->pPath.pStaticPath->nPosY;

@@ -18,8 +18,8 @@
         "GetSaveCompleteFlag"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2ClientStrc *",
+        "SCLIENT",
+        "SCLIENT *",
         "uint32_t"
       ],
       "dh": "6a5ab5b7",
@@ -108,7 +108,7 @@
       "usedTypes": [
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType"
+        "UNIT_TYPE"
       ],
       "dh": "3864a2fc",
       "paramStorage": [
@@ -141,7 +141,7 @@
         "LeaveCriticalSectionLastGameServer"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
+        "ACT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -416,8 +416,8 @@
         "QServerCountClientsWithStatusFlag0x20"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2ClientStrc *"
+        "SCLIENT",
+        "SCLIENT *"
       ],
       "dh": "729da989"
     },

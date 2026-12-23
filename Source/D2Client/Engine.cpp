@@ -664,7 +664,7 @@ void __fastcall UpdateUnitLightRadius(::UNIT * pUnit, int32_t nRadiusBonus) {
       return;
     }
 
-    eD2UnitType eUnitType = UnitGetType(pUnit);
+    UNIT_TYPE eUnitType = UnitGetType(pUnit);
     if (!(eUnitType == UNIT_PLAYER || eUnitType == UNIT_MONSTER)) {
       return;
     }

@@ -17,7 +17,7 @@
         "GetRoomExFromRoom2"
       ],
       "usedTypes": [
-        "D2RoomExStrc",
+        "DRLG_ROOM",
         "ROOM"
       ],
       "dh": "d22a99bc",
@@ -47,9 +47,9 @@
         "InitCache"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
+        "ACT",
         "D2DrlgEnvironmentStrc",
-        "D2DrlgStrc",
+        "DRLG",
         "D2PoolManagerStrc",
         "SGAMEDATA",
         "eD2LevelId",
@@ -111,7 +111,7 @@
         "GetMemPoolFromAct"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
+        "ACT",
         "D2PoolManagerStrc"
       ],
       "dh": "d0352daf",
@@ -339,7 +339,7 @@
         "GetTileDataFromAct"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
+        "ACT",
         "D2DrlgTileDataStrc"
       ],
       "dh": "2b6d0abc",
@@ -508,10 +508,10 @@
         "AllocRoomCollisionGrid"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
+        "ACT",
         "D2DrlgRoomCoordsStrc",
         "D2DrlgRoomTilesStrc",
-        "D2RoomExStrc",
+        "DRLG_ROOM",
         "ROOM",
         "int32_t"
       ],
@@ -658,7 +658,7 @@
         "FindRoomByTileCoordinates"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
+        "ACT",
         "ROOM",
         "int32_t"
       ],
@@ -875,7 +875,7 @@
         "FindRoomBySubtileCoordinates"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
+        "ACT",
         "ROOM",
         "int32_t"
       ],
@@ -949,7 +949,7 @@
         "FindSpawnLocationInLevel"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
+        "ACT",
         "ROOM",
         "eD2LevelId",
         "int32_t"
@@ -1257,8 +1257,8 @@
         "AddRoomDataPrepare"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
-        "D2RoomExStrc",
+        "ACT",
+        "DRLG_ROOM",
         "ROOM",
         "eD2LevelId",
         "int32_t"
@@ -1305,8 +1305,8 @@
         "DrlgRoomExRemoveRoomDataPrepare"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
-        "D2RoomExStrc",
+        "ACT",
+        "DRLG_ROOM",
         "ROOM",
         "eD2LevelId",
         "int32_t"
@@ -1350,7 +1350,7 @@
         "DrlgRoomExSwapActiveRoomEx"
       ],
       "usedTypes": [
-        "D2RoomExStrc",
+        "DRLG_ROOM",
         "ROOM"
       ],
       "dh": "239d8172",
@@ -1383,7 +1383,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
+        "ACT",
         "ROOM",
         "int32_t"
       ],
@@ -1420,7 +1420,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
+        "ACT",
         "ROOM",
         "int32_t"
       ],
@@ -1584,7 +1584,7 @@
       "usedTypes": [
         "D2DrlgDeleteStrc",
         "ROOM",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "16bbe375",
@@ -1681,7 +1681,7 @@
         "DrlgRoomExGetCurrentSubA0"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
+        "ACT",
         "ROOM",
         "int32_t"
       ],
@@ -1711,7 +1711,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
+        "ACT",
         "ROOM",
         "int32_t"
       ],
@@ -1745,7 +1745,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
+        "ACT",
         "ROOM",
         "int32_t"
       ],
@@ -1896,7 +1896,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2ClientStrc *",
+        "SCLIENT *",
         "ROOM",
         "int32_t",
         "uint32_t"
@@ -1927,8 +1927,8 @@
         "exit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2ClientStrc *",
+        "SCLIENT",
+        "SCLIENT *",
         "ROOM",
         "int32_t",
         "uint32_t"
@@ -1961,8 +1961,8 @@
         "exit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2ClientStrc *",
+        "SCLIENT",
+        "SCLIENT *",
         "ROOM",
         "int32_t",
         "uint32_t"
@@ -1999,8 +1999,8 @@
         "sDrlgRoomSortClientList"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2ClientStrc *",
+        "SCLIENT",
+        "SCLIENT *",
         "ROOM",
         "uint32_t"
       ],
@@ -2082,7 +2082,7 @@
         "DrlgRoomHasUniqueClient"
       ],
       "usedTypes": [
-        "D2ClientStrc *",
+        "SCLIENT *",
         "ROOM"
       ],
       "dh": "022c252d",
@@ -2177,7 +2177,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
+        "ACT",
         "ROOM",
         "ROOM *",
         "int32_t",
@@ -2210,7 +2210,7 @@
         "ChangeActiveRoomBetweenLevels"
       ],
       "usedTypes": [
-        "D2RoomExStrc",
+        "DRLG_ROOM",
         "ROOM"
       ],
       "dh": "dbe307a8",
@@ -2240,7 +2240,7 @@
         "FreeInactiveLevelData"
       ],
       "usedTypes": [
-        "D2DrlgActStrc"
+        "ACT"
       ],
       "dh": "96e6998c",
       "paramStorage": [
@@ -2293,7 +2293,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
+        "ACT",
         "D2DrlgEnvironmentStrc",
         "int32_t"
       ],
@@ -2322,8 +2322,8 @@
         "exit"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
-        "D2DrlgStrc",
+        "ACT",
+        "DRLG",
         "int32_t"
       ],
       "dh": "798da48b",
@@ -2348,7 +2348,7 @@
         "GetInitSeedFromAct"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
+        "ACT",
         "int32_t"
       ],
       "dh": "aa805dec",
@@ -2373,7 +2373,7 @@
         "GetRoomExFromRoom"
       ],
       "usedTypes": [
-        "D2RoomExStrc",
+        "DRLG_ROOM",
         "ROOM"
       ],
       "dh": "0144643d",
@@ -2562,7 +2562,7 @@
         "ActMiscCountLevelRooms"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
+        "ACT",
         "eD2LevelId",
         "int32_t"
       ],
@@ -2897,7 +2897,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
+        "ACT",
         "eD2LevelId",
         "int32_t"
       ],
@@ -2923,7 +2923,7 @@
         "GetHoradricStaffTombLevelId"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
+        "ACT",
         "eD2LevelId"
       ],
       "dh": "796218b9",
@@ -3002,8 +3002,8 @@
         "PropagateAnimationData"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
-        "D2RoomExStrc",
+        "ACT",
+        "DRLG_ROOM",
         "ROOM"
       ],
       "dh": "720a7ab2",
@@ -3040,7 +3040,7 @@
       ],
       "usedTypes": [
         "ACTCALLBACKFN",
-        "D2DrlgActStrc",
+        "ACT",
         "int32_t"
       ],
       "dh": "ee905bad",
@@ -3105,7 +3105,7 @@
         "FreeServerMemory"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
+        "ACT",
         "ROOM",
         "int32_t"
       ],
@@ -3138,7 +3138,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
+        "ACT",
         "ROOM",
         "POINT",
         "eD2LevelId",

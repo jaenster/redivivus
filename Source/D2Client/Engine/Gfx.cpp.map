@@ -730,7 +730,7 @@
         "D2GfxInfoUnkStrc",
         "D2InventoryStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t",
@@ -776,7 +776,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -818,7 +818,7 @@
       "usedTypes": [
         "D2ObjectsTxt",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -1115,7 +1115,7 @@
       "usedTypes": [
         "D2MonStatsTxt",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint8_t"
       ],
@@ -1567,7 +1567,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -1928,7 +1928,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint32_t"
       ],
       "dh": "773d825c",
@@ -1966,7 +1966,7 @@
       "usedTypes": [
         "D2GfxInfoUnkStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -2026,7 +2026,7 @@
         "D2GfxInfoUnkStrc",
         "D2InventoryStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -2067,7 +2067,7 @@
       "usedTypes": [
         "D2GfxInfoUnkStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "d5cd0e99",
@@ -2139,7 +2139,7 @@
       "usedTypes": [
         "D2GfxInfoUnkStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "f0aea1b2",
@@ -2184,7 +2184,7 @@
         "ROOM",
         "ROOM *",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -2367,7 +2367,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -2421,7 +2421,7 @@
         "D2InventoryStrc",
         "D2PathUnion",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -2476,7 +2476,7 @@
         "D2GfxInfoUnkStrc",
         "D2InventoryStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -2534,7 +2534,7 @@
         "D2GfxInfoUnkStrc",
         "D2InventoryStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -2611,7 +2611,7 @@
         "D2MonsterCofStatusEntryStrc",
         "ROOM",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "4ad58c12",
@@ -2732,7 +2732,7 @@
         "D2ObjectsTxt",
         "UNIT",
         "DRAWMODE",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -2803,7 +2803,7 @@
         "D2GfxDataStrc",
         "D2ObjectsTxt",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -2878,7 +2878,7 @@
         "D2InventoryStrc",
         "D2ObjectsTxt",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -2927,7 +2927,7 @@
         "D2GfxDataStrc",
         "D2ObjectsTxt",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -2993,7 +2993,7 @@
         "D2GfxDataStrc",
         "D2InventoryStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -3061,7 +3061,7 @@
         "UNIT",
         "DRAWMODE",
         "eD2ItemTypes",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"

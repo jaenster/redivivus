@@ -179,7 +179,7 @@
         "SendSetSpellIcon"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "SGAMEDATA",
         "eD2Skills"
@@ -269,7 +269,7 @@
         "SendSetSpellIcon"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT"
       ],
       "dh": "e9f14d09",
@@ -365,7 +365,7 @@
         "SendCmdByteInt"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "ROOM",
         "UNIT",
         "UNIT *",
@@ -455,7 +455,7 @@
         "eD2Skills",
         "eD2States",
         "eD2UnitStat",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -534,7 +534,7 @@
         "eD2Skills",
         "eD2States",
         "eD2UnitStat",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -614,7 +614,7 @@
         "eD2Skills",
         "eD2States",
         "eD2UnitStat",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -687,7 +687,7 @@
         "eD2Skills",
         "eD2States",
         "eD2UnitStat",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -859,7 +859,7 @@
         "SetInteractInfo"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "SGAMEDATA",
         "eD2Skills",
@@ -1033,7 +1033,7 @@
         "EditItemDataItemFlag"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2ItemsTxt",
         "UNIT",
         "SGAMEDATA",

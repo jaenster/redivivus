@@ -5,7 +5,7 @@
 #include "Redivivus/Server/test/engine/d2game_units/units_world.h"
 #include "Redivivus/Server/test/engine/d2game_players/player_fixture.h"
 
-#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/SCLIENT.h"
 #include "Source/D2Common/D2DynamicPathStrc.h"
 #include "Source/D2Game/Game/Clients.h"
 
@@ -84,7 +84,7 @@ TEST_CASE("unitgame: a pong records the round trip and answers with a 0x8f packe
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tP(1, "PingSorc");
     REQUIRE(tP.Ok());
-    D2ClientStrc * pClient = tP.pClient;
+    SCLIENT * pClient = tP.pClient;
     const uint32_t nSamples = pClient->tQServerExt.nHeartbeatSampleCount;
     tP.Drain();
     const int32_t nSend = (int32_t)GetTickCount() - 50;
@@ -113,7 +113,7 @@ TEST_CASE("unitgame: the nearest-players list starts with the client's own playe
     REQUIRE(tA.Ok());
     TestPlayer tB(3, "NearPal", tA);
     REQUIRE(tB.Ok());
-    D2ClientStrc * pClient = tA.pClient;
+    SCLIENT * pClient = tA.pClient;
     Clients::CollectNearbyUnitPositions(pClient, 8);
     // sAddUnitToProximitySortedList keeps only players, nearest (Manhattan distance) first; the
     // client's own player is at distance 0, so it heads the 9-byte records.
@@ -133,7 +133,7 @@ TEST_CASE("unitgame: the attached unit is returned only while flagged and near t
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tP(5, "AttachDruid");
     REQUIRE(tP.Ok());
-    D2ClientStrc * pClient = tP.pClient;
+    SCLIENT * pClient = tP.pClient;
     const int nFlags = pClient->fClientFlags;
     const int nType = pClient->nAttachedUnitType;
     const int nGuid = pClient->dwAttachedUnitGUID;

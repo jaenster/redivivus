@@ -44,7 +44,7 @@
         "SendUpdatePet"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2PetArgStrc",
         "UNIT",
         "SGAMEDATA",
@@ -166,7 +166,7 @@
         "FreeServerMemory"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2ModeChangeStrc",
         "D2PetArgStrc",
         "D2PetListStrc",
@@ -174,7 +174,7 @@
         "ROOM",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -370,7 +370,7 @@
         "SendUpdatePetParams"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2PetArgStrc",
         "UNIT",
         "SGAMEDATA",
@@ -823,7 +823,7 @@
         "SendUpdatePet"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2PetStrc",
         "D2UnitDataPlayerPetsStrc",
         "D2UnitDataPlayerStrc",
@@ -951,7 +951,7 @@
         "IterateAllUnits"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2PetStrc",
         "D2UnitDataPlayerPetsStrc",
         "D2UnitDataPlayerStrc",
@@ -1041,7 +1041,7 @@
       "usedTypes": [
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint8_t",
         "uint8_t *"
@@ -1172,7 +1172,7 @@
         "SendAllyPartyInfo0x90PartyAutoMapInfo"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2DataTableTxtStrc",
         "D2PetStrc",
         "D2UnitDataPlayerPetsStrc",

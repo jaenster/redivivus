@@ -757,7 +757,7 @@ void __stdcall SpawnCountessDeathEffect(D2QuestDataStrc * pQuestData, D2QuestDat
     uint32_t nPosX;
     LONG nY;
     POINT sCountessKillPos;
-    eD2UnitType eUnitType;
+    UNIT_TYPE eUnitType;
     if (!(pA1Q5Data->bRewardDistributed && !pA1Q5Data->bDeathEffectPlayed)) {
       return;
     }

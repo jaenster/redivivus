@@ -456,7 +456,7 @@
         "UNIT",
         "UNITFINDTEST",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -540,7 +540,7 @@
         "D2SkillsTxt",
         "UNIT",
         "eCollisionFlags",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint32_t"
       ],
       "dh": "aa2aca65",
@@ -578,7 +578,7 @@
         "UNIT",
         "POINT",
         "eCollisionFlags",
-        "eD2UnitType"
+        "UNIT_TYPE"
       ],
       "dh": "3ce0e8e7",
       "paramStorage": [
@@ -627,7 +627,7 @@
         "D2SkillStrc",
         "D2SkillsTxt",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -761,7 +761,7 @@
         "ROOM",
         "ROOM *",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],

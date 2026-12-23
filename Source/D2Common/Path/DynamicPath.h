@@ -22,7 +22,7 @@ struct D2PoolManagerStrc;
 struct ROOM;
 struct UNIT;
 typedef uint16_t eCollisionFlags;
-typedef uint32_t eD2UnitType;
+typedef uint32_t UNIT_TYPE;
 
 // Data types
 #ifndef D2_DEFINED_D2DynamicPathCoordsStrc
@@ -71,7 +71,7 @@ void __stdcall ResetNextRoom(struct D2DynamicPathStrc * pDynamicPath);
 void __stdcall SetSP1(struct D2DynamicPathStrc * pDynamicPath, int nX, int nY);
 void __stdcall SetUnset0x02Flag(struct D2DynamicPathStrc * pDynamicPath, BOOL bSetUnset);
 void __stdcall SetTarget(struct D2DynamicPathStrc * pDynamicPath, struct UNIT * pUnit);
-void __stdcall GetTargetTypeAndGUID(struct D2DynamicPathStrc * pDynamicPath, eD2UnitType * pUnitType, int * pTargetGUID);
+void __stdcall GetTargetTypeAndGUID(struct D2DynamicPathStrc * pDynamicPath, UNIT_TYPE * pUnitType, int * pTargetGUID);
 struct UNIT * __stdcall GetTargetUnit(struct D2DynamicPathStrc * pDynamicPath);
 int32_t __stdcall GetCollisionType(struct D2DynamicPathStrc * pDynamicPath);
 void __stdcall ChangeCollisionType(struct D2DynamicPathStrc * pDynamicPath, int32_t eCollisionFlag);

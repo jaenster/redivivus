@@ -3,7 +3,7 @@
 #include "Source/D2Client/Game/View.h"
 #include "Source/D2Client/Core/Archive.h"
 #include "Source/D2Client/D2ClientRoot.h"
-#include "Source/D2Client/D2GameViewStrc.h"
+#include "Source/D2Client/TVIEWDATA.h"
 #include "Source/D2Client/D2GfxDataStrc.h"
 #include "Source/D2Client/D2LightMapStrc.h"
 #include "Source/D2Client/Draw/dLightMap.h"
@@ -43,7 +43,7 @@
 #define D2_NEW_AT(T, szFile, nLine) ((T*)D2_ALLOC_AT(sizeof(T), (szFile), (nLine)))
 #endif
 
-static_assert(sizeof(void*) != 4 || sizeof(::D2GameViewStrc) == 0xeabc, "D2_NEW_AT(D2GameViewStrc): the 32-bit layout must be the 0xeabc bytes 1.14d allocates");
+static_assert(sizeof(void*) != 4 || sizeof(::TVIEWDATA) == 0xeabc, "D2_NEW_AT(TVIEWDATA): the 32-bit layout must be the 0xeabc bytes 1.14d allocates");
 
 static D2SeedStrc * gpArcaneStarsSeed = (D2SeedStrc *)&gArcaneStarSeed; D2_STATIC_GUARD(gpArcaneStarsSeed, "gpArcaneStarsSeed");
 namespace D2Client::GAME::View {
@@ -295,17 +295,17 @@ void __stdcall FreeLookupTables() {
 
 // @sourcefile .\GAME\View.cpp
 // 1.14d mac: 0007c913
-void __fastcall FreeGameView(D2GameViewStrc * pGameView) {
+void __fastcall FreeGameView(TVIEWDATA * pGameView) {
     Wall2::FreeWall2(pGameView);
     D2_FREE_AT(pGameView, ".\\GAME\\View.cpp", 0x141);
 }
 
 // 1.14d mac: 0007c908
-void __fastcall SetFlag0x1(D2GameViewStrc * pGameView) {
+void __fastcall SetFlag0x1(TVIEWDATA * pGameView) {
     pGameView->nFlags |= 1;
 }
 
-void __fastcall SetViewRectangleSize(D2GameViewStrc * pGameView, int32_t xLeft, int32_t yTop, int32_t xRight, int32_t yBottom) {
+void __fastcall SetViewRectangleSize(TVIEWDATA * pGameView, int32_t xLeft, int32_t yTop, int32_t xRight, int32_t yBottom) {
     uint32_t _bPerspective;
     bool bPerspective;
     if (!pGameView) {
@@ -325,7 +325,7 @@ void __fastcall SetViewRectangleSize(D2GameViewStrc * pGameView, int32_t xLeft, 
     pGameView->nFlags |= 1;
 }
 
-void __fastcall GetViewRect(D2GameViewStrc * pGameView, int * pLeft, int * pTop, int * pRight, int * pBottom) {
+void __fastcall GetViewRect(TVIEWDATA * pGameView, int * pLeft, int * pTop, int * pRight, int * pBottom) {
     *pLeft = pGameView->pView.left;
     *pTop = pGameView->pView.top;
     *pRight = pGameView->pView.right;
@@ -333,7 +333,7 @@ void __fastcall GetViewRect(D2GameViewStrc * pGameView, int * pLeft, int * pTop,
 }
 
 // 1.14d mac: 0007ca15
-void __fastcall SetCenterXY(D2GameViewStrc * pGameView, uint32_t x, uint32_t y) {
+void __fastcall SetCenterXY(TVIEWDATA * pGameView, uint32_t x, uint32_t y) {
     if (!(pGameView->nCenterX != x || pGameView->nCenterY != y)) {
       return;
     }
@@ -343,12 +343,12 @@ void __fastcall SetCenterXY(D2GameViewStrc * pGameView, uint32_t x, uint32_t y) 
     pGameView->nCenterY = y;
 }
 
-void __fastcall GetCenterXY(D2GameViewStrc * pGameView, int * nCenterX, int * nCenterY) {
+void __fastcall GetCenterXY(TVIEWDATA * pGameView, int * nCenterX, int * nCenterY) {
     *nCenterX = pGameView->nCenterX;
     *nCenterY = pGameView->nCenterY;
 }
 
-void __fastcall ConvertViewCoordsToIsometric(D2GameViewStrc * pGameView, int32_t nOffsetX, int32_t nOffsetY, int * pOutX, int * pOutY) {
+void __fastcall ConvertViewCoordsToIsometric(TVIEWDATA * pGameView, int32_t nOffsetX, int32_t nOffsetY, int * pOutX, int * pOutY) {
     if (!pGameView) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1cd);
       exit(-1);
@@ -368,7 +368,7 @@ void __fastcall ConvertViewCoordsToIsometric(D2GameViewStrc * pGameView, int32_t
 }
 
 // 1.14d mac: 0007ca52
-void __fastcall PrepareScene(D2GameViewStrc * pGameView, uint32_t nFlags) {
+void __fastcall PrepareScene(TVIEWDATA * pGameView, uint32_t nFlags) {
     if (!pGameView) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1dd);
       exit(-1);
@@ -710,11 +710,11 @@ void __stdcall ShakeReset() {
     SHAKE_OFFSET_Y = 0;
 }
 
-// Allocates and initializes a D2GameViewStrc (0xEABC bytes) for the game renderer. Validates that the three required palette tables are non-NULL (halts otherwise), calls SetRect to zero the viewport, copies palette table pointers into the struct, stubs and resets wall data, sets the active flag (nFlags|=1), and resets gnLastLightmapUpdateFrame. Returns the new view struct.
+// Allocates and initializes a TVIEWDATA (0xEABC bytes) for the game renderer. Validates that the three required palette tables are non-NULL (halts otherwise), calls SetRect to zero the viewport, copies palette table pointers into the struct, stubs and resets wall data, sets the active flag (nFlags|=1), and resets gnLastLightmapUpdateFrame. Returns the new view struct.
 // @sourcefile .\GAME\View.cpp
 // 1.14d mac: 0007c7e2
-D2GameViewStrc * __stdcall AllocGameView() {
-    D2GameViewStrc* pGameView;
+TVIEWDATA * __stdcall AllocGameView() {
+    TVIEWDATA* pGameView;
     uint8_t* pPalByteTable16x32;
     uint8_t* pPalByteTable32x16;
     uint8_t** pPalPointerTable;
@@ -730,7 +730,7 @@ D2GameViewStrc * __stdcall AllocGameView() {
         exit(-1);
       }
 
-      pGameView = D2_NEW_AT(D2GameViewStrc, ".\\GAME\\View.cpp", 0x11d);
+      pGameView = D2_NEW_AT(TVIEWDATA, ".\\GAME\\View.cpp", 0x11d);
       /* int yBottom for SetRect */ /* int xRight for SetRect */ /* int yTop for SetRect */ /* int xLeft for SetRect */ /* LPRECT lprc for SetRect */ SetRect(&pGameView->pView, 0, 0, 0, 0);
       pPalPointerTable = sgpGouraudTblX;
       pPalByteTable32x16 = sgpGouraudTblY;
@@ -751,11 +751,11 @@ D2GameViewStrc * __stdcall AllocGameView() {
 // view.bottom==0); perspective scale block; frame-gated lightmap update; dInitWallDraw; levelId 0x4a
 // (ArcaneSanctuary) overlay; levelId 0x78 (ArreatSummit) background else free; if (flags&1) underfloor;
 // floor; rain; if (flags&8) shadow pass; wall pass; if (flags&2) roof pass; weather; scene transition.
-// The guard constants 1/8/2 sit on the same struct field. TVIEWDATA == D2GameViewStrc.
+// The guard constants 1/8/2 sit on the same struct field. TVIEWDATA == TVIEWDATA.
 // @wasnamed Draw_AnythingInTheWorldNonUI
 // Already-documented — existing description is detailed and accurate (6-layer world rendering pipeline: background FX, underfloor, floor tiles, shadows, units, roofs/weather; handles perspective scale, lightmap updates, level-specific FX for Arcane Sanctuary and Arreat Summit).
 // 1.14d mac: 0007cab5
-void __fastcall ViewDraw2(D2GameViewStrc * pGameView) {
+void __fastcall ViewDraw2(TVIEWDATA * pGameView) {
     uint32_t _bPerspective;
     bool bPerspective;
     ::UNIT* pPlayerUnit_lcl;

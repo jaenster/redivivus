@@ -5,8 +5,8 @@
 #include "Source/D2CMP/Dungeon/Dungeon.h"
 #include "Source/D2CMP/Src/LRUCache.h"
 #include "Source/D2CMP/Src/SubTile.h"
-#include "Source/D2Client/D2ClientStrc.h"
-#include "Source/D2Client/D2GameViewStrc.h"
+#include "Source/D2Client/SCLIENT.h"
+#include "Source/D2Client/TVIEWDATA.h"
 #include "Source/D2Client/D2GfxInfoStrc.h"
 #include "Source/D2Client/D2IniConfigStrc.h"
 #include "Source/D2Client/Engine/Gfx.h"
@@ -24,7 +24,7 @@
 #include "Source/D2Common/D2InventoryStrc.h"
 #include "Source/D2Common/D2MissilesTxt.h"
 #include "Source/D2Common/D2RoomCoordListStrc.h"
-#include "Source/D2Common/D2RoomExStrc.h"
+#include "Source/D2Common/DRLG_ROOM.h"
 #include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2StatListExStrc.h"
 #include "Source/D2Common/D2TileLibraryEntryStrc.h"
@@ -34,7 +34,7 @@
 #include "Source/D2Common/DataTbls/MissileTbls.h"
 #include "Source/D2Common/DataTbls/ObjectTbls.h"
 #include "Source/D2Common/Dungeon/Dungeon.h"
-#include "Source/D2Common/Drlg/D2DrlgActStrc.h"
+#include "Source/D2Common/Drlg/ACT.h"
 #include "Source/D2Common/Drlg/D2DrlgDeleteStrc.h"
 #include "Source/D2Common/Drlg/D2DrlgRoomCoordsStrc.h"
 #include "Source/D2Common/Drlg/D2DrlgTileDataStrc.h"
@@ -354,7 +354,7 @@ void __fastcall DrawWorldUnit(::UNIT * pUnit, uint32_t nGamma, uint32_t bForce) 
       return;
     }
 
-    const eD2UnitType eUnitType = D2Common::Units::GetTypeInline(pUnit);
+    const UNIT_TYPE eUnitType = D2Common::Units::GetTypeInline(pUnit);
     if (bPerspective) {
       BOOL bOrder = 0;
       if (pUnit && UnitGetType(pUnit) == UNIT_OBJECT) {
@@ -590,7 +590,7 @@ void __fastcall UpdateScheduledSound(int32_t nDelayedSoundOffset, int32_t bPlayD
 }
 
 // @sourcefile .\GAME\Wall2.cpp
-static void sAllocDrawList(D2GameViewStrc * pGameView) {
+static void sAllocDrawList(TVIEWDATA * pGameView) {
     int nGridWidth = (pGameView->pView.right - pGameView->pView.left) / 0xa0 + 0xb;
     int nGridHeight = (pGameView->pView.bottom - pGameView->pView.top) / 0x50 + 0xc;
     int nGridDim = nGridHeight + nGridWidth - 1;
@@ -610,7 +610,7 @@ static void sAllocDrawList(D2GameViewStrc * pGameView) {
 }
 
 // 1.14d mac: 0007dc88
-void __fastcall ResetWall2Data(D2GameViewStrc * pGameView) {
+void __fastcall ResetWall2Data(TVIEWDATA * pGameView) {
     pGameView->sWall2.nWall2GridDim = 0;
     pGameView->sWall2.nWall2EntryCount = 0;
     pGameView->sWall2.dwWall2PassMask = 0;
@@ -619,7 +619,7 @@ void __fastcall ResetWall2Data(D2GameViewStrc * pGameView) {
 
 // @sourcefile .\GAME\Wall2.cpp
 // 1.14d mac: 0007dcb5
-void __fastcall FreeWall2(D2GameViewStrc * pGameView) {
+void __fastcall FreeWall2(TVIEWDATA * pGameView) {
     D2Wall2CellStrc* pMemoryToFree = pGameView->sWall2.pWall2;
     if (pMemoryToFree) {
       D2_FREE_AT(pMemoryToFree, ".\\GAME\\Wall2.cpp", 0x55);
@@ -670,7 +670,7 @@ static void sInsertUnitDrawBelow(D2Wall2DrawListStrc * pDrawList, ::UNIT * pUnit
     pEntry->dwType = 0;
     pEntry->pData = pUnit;
     pEntry->pNext = 0;
-    eD2UnitType eUnitType = UnitGetType(pUnit);
+    UNIT_TYPE eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nUnitPos = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -990,7 +990,7 @@ static void __stdcall sInsertUnitDraw(D2Wall2DrawListStrc * pDrawList, D2Wall2Ce
     pEntry->dwType = 0;
     pEntry->pData = pUnit;
     pEntry->pNext = 0;
-    eD2UnitType eUnitType = UnitGetType(pUnit);
+    UNIT_TYPE eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nUnitPos = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -1036,7 +1036,7 @@ static void __stdcall sInsertUnitShadowDraw(D2Wall2DrawListStrc * pDrawList, D2W
     pEntry->dwType = 2;
     pEntry->pData = pUnit;
     pEntry->pNext = 0;
-    eD2UnitType eUnitType = UnitGetType(pUnit);
+    UNIT_TYPE eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nUnitPos = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -1222,7 +1222,7 @@ BOOL __stdcall CollectRoomTilesAndUnits(ROOM * pRoom, D2Wall2DrawContextStrc * p
 
 // Client render-prep: rebuilds the per-frame "wall2" tile/unit draw list for the given game view. Allocates the draw list, computes the visible screen rect (expanding by 0x30 in perspective mode) and caches it in the RECT_* globals, then resets the wall2 entry/alloc counters and zero-fills the grid cell array. Maps the view center to iso grid coords (OrthToIsoCoordsDiv160), seeds each grid cell's iso row/col, caches the local player's tile coords (UNIT_CenterX/YCoordsDiv5, gnPlayerTileGridIndex), then walks the current room tree via CallRoomCallback(CollectRoomTilesAndUnits) to gather drawable tiles/units. Halts via Fog error if the wall2 buffer or the player unit is missing. Side effects: mutates view draw-list fields and several render globals.
 // 1.14d mac: 0007dd1c
-void __fastcall BuildSceneDrawList(D2GameViewStrc * pGameView, uint32_t nTickCount) {
+void __fastcall BuildSceneDrawList(TVIEWDATA * pGameView, uint32_t nTickCount) {
     // Static local variables (originally global data)
     static RECT rcLastCull; D2_STATIC_GUARD_BSS(rcLastCull, "D2Client::GAME::Wall2::BuildSceneDrawList::rcLastCull");
 

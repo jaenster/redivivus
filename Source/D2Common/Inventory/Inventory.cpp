@@ -627,7 +627,7 @@ BOOL __stdcall PutItemInInventory(D2InventoryStrc * pInventory, UNIT * pUnit, ui
       return 1;
     }
 
-    eD2UnitType eItemType;
+    UNIT_TYPE eItemType;
     if (!pUnit || (eItemType = UnitGetType(pUnit)) != UNIT_ITEM) {
       return 0;
     }
@@ -2188,7 +2188,7 @@ UNIT * __stdcall GetEquippedItemByType(D2InventoryStrc * pInventory, eD2ItemType
     while (pUnit) {
       if (ITEMS::Items::ITEMSIsA(pUnit, nItemTypeToFind)) {
         uint32_t nPosX;
-        eD2UnitType eUnitType = UnitGetType(pUnit);
+        UNIT_TYPE eUnitType = UnitGetType(pUnit);
         if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
           nPosX = pUnit->pPath.pStaticPath->nPosX;
         } else {
@@ -2224,7 +2224,7 @@ UNIT * __stdcall GetEquippedItemByType(D2InventoryStrc * pInventory, eD2ItemType
 
 // Searches the player's main inventory grid (page 0, grid index 0x4F) for an item matching nItemCode (4-char item code). Converts the code to a class id via ConvertItemCodeToClassIdAndGetItemsTxtLine, then walks the item linked list starting after pAfterItem (NULL = from the beginning). Returns the first matching UNIT* whose nClassId matches and whose X position is below column 11, or NULL if not found.
 UNIT * __stdcall FindItemByCodeInMain(D2InventoryStrc * pInventory, uint32_t nItemCode, UNIT * pAfterItem) {
-    eD2UnitType eUnitType;
+    UNIT_TYPE eUnitType;
     D2UnitDataItemStrc* pItemData;
     int nInventory;
     if (!pInventory) {
@@ -2316,7 +2316,7 @@ UNIT * __stdcall FindItemByCodeInMain(D2InventoryStrc * pInventory, uint32_t nIt
 
 // Same logic as FindItemByCodeInMain but targets the stash grid (page index 2, grid 0x4F). Searches the stash item linked list for the first item whose class id matches nItemCode and X position is below column 11, optionally starting after pAfterItem. Returns the matching UNIT* or NULL.
 UNIT * __stdcall FindItemByCodeInStash(D2InventoryStrc * pInventory, uint32_t nItemCode, UNIT * pAfterItem) {
-    eD2UnitType eUnitType;
+    UNIT_TYPE eUnitType;
     D2UnitDataItemStrc* pItemData;
     int nInventory;
     if (!pInventory) {
@@ -2410,7 +2410,7 @@ UNIT * __stdcall FindItemByCodeInStash(D2InventoryStrc * pInventory, uint32_t nI
 int32_t __stdcall CountEquippedSetItems(D2InventoryStrc * pInventory, int32_t nItemFileIndex) {
     int nItemQualityOrFileIdx;
     uint32_t nPosX;
-    eD2UnitType eUnitType;
+    UNIT_TYPE eUnitType;
     D2UnitDataItemStrc* pItemData;
     if (!pInventory) {
       return 0;
@@ -2494,7 +2494,7 @@ void __stdcall UpdatePrimaryWeapon(D2InventoryStrc * pInventory, UNIT * pUnit) {
       return;
     }
 
-    eD2BodyLoc eBodyLoc = ITEMS::Items::GetBodyLocation(pUnit);
+    EINVBODYLOC eBodyLoc = ITEMS::Items::GetBodyLocation(pUnit);
     if (eBodyLoc != BODYLOC_R_ARM && eBodyLoc != BODYLOC_L_ARM) {
       return;
     }
@@ -2625,7 +2625,7 @@ int32_t __stdcall GetOwnerGUID(D2InventoryStrc * pInventory) {
 // @sourcefile .\INVENTORY\Inventory.cpp
 // Appends a D2CorpseStrc {eUnitType, nUnitGUID, dwFlags, pNext} to pInventory->pCorpse/pCorpseLast and counts non-player corpses. The first arg carries the 0x1020304 inventory signature.
 // 1.14d mac: 001696d1
-void __stdcall AddCorpse(D2InventoryStrc * pInventory, int32_t nUnitGUID, uint32_t dwFlags, eD2UnitType eUnitType) {
+void __stdcall AddCorpse(D2InventoryStrc * pInventory, int32_t nUnitGUID, uint32_t dwFlags, UNIT_TYPE eUnitType) {
     if (!(pInventory && pInventory->nSignatureMagic == 0x1020304)) {
       return;
     }
@@ -2765,7 +2765,7 @@ int32_t __stdcall CorpseGetMercClassId(D2CorpseStrc * pCorpse) {
 }
 
 // 1.14d mac: 0016988f
-eD2UnitType __stdcall CorpseGetData(D2CorpseStrc * pRoom) {
+UNIT_TYPE __stdcall CorpseGetData(D2CorpseStrc * pRoom) {
     if (!pRoom) {
       return UNIT_PLAYER;
     }
@@ -4042,7 +4042,7 @@ static void __stdcall sUpdateCompositeWeaponGfx(char * pComponentGfx, char * pCo
 
     // codegen-chosen: nested tests with no early leave and the 0xFF sentinel as an unsigned byte,
     // the shape the original's blocks and its shared sentinel register come from
-    const eD2BodyLoc eBodyLoc = ITEMS::Items::GetBodyLocation(pUnit2);
+    const EINVBODYLOC eBodyLoc = ITEMS::Items::GetBodyLocation(pUnit2);
     if (eBodyLoc == BODYLOC_R_ARM || eBodyLoc == BODYLOC_L_ARM) {
       D2InventoryStrc* pInventory = pUnit->pInventory;
       int nWeaponClassOut;
@@ -4264,7 +4264,7 @@ int32_t __stdcall GetEquipActionForBodySlot(UNIT * pUnit, eD2BodyLocDWORD nBodyL
     UNIT* pPairedSlotItem;
     uint32_t uEquipAction;
     UNIT* pCurrentSlotItem;
-    eD2BodyLoc nGridOffset;
+    EINVBODYLOC nGridOffset;
     if (!pUnit) {
       return 0;
     }

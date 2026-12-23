@@ -3986,7 +3986,7 @@
         "D2MonStats2Txt",
         "D2StatListExStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int16_t",
         "int32_t",
         "uint16_t",
@@ -4124,7 +4124,7 @@
       "usedTypes": [
         "D2NET_CLIENT_D2GS_ServerToClient",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"

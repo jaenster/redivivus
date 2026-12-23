@@ -211,7 +211,7 @@
         "GetGuildInfo"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SaveFileHeaderStrc",
         "D2SkillStrc",
         "UNIT",
@@ -457,7 +457,7 @@
         "GetSkillLevel"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SkillStrc",
         "UNIT",
         "SGAMEDATA",
@@ -792,7 +792,7 @@
         "GetFlags"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "FILETIME",
         "SGAMEDATA",
         "eD2ArenaFlags",
@@ -874,7 +874,7 @@
         "GetPlayerData"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2UnitDataPlayerStrc",
         "UNIT",
         "SGAMEDATA"
@@ -923,7 +923,7 @@
       ],
       "usedTypes": [
         "D2CharStatsTxt",
-        "D2ClientStrc",
+        "SCLIENT",
         "D2UnitDataPlayerStrc",
         "UNIT",
         "UNIT *",
@@ -979,7 +979,7 @@
         "SetGuildInfo"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SaveFileHeaderStrc",
         "D2SaveFileHeaderStrc *",
         "D2SaveHotKeyStrc",
@@ -1319,7 +1319,7 @@
         "UpdatePassivesAndPets"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "SGAMEDATA",
         "eD2Skills",
@@ -1436,7 +1436,7 @@
         "SendCorpseAssignSender"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "ROOM",
         "UNIT",
         "SGAMEDATA",
@@ -1672,7 +1672,7 @@
         "SetGolem"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SkillStrc",
         "UNIT",
         "SGAMEDATA",
@@ -1770,7 +1770,7 @@
         "SendWeaponSwitch"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2UnitDataPlayerStrc",
         "UNIT",
         "SGAMEDATA",
@@ -1830,13 +1830,13 @@
         "LinkServerPlayerUnitToClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "ROOM",
         "D2SaveFileHeaderStrc",
         "UNIT",
         "UNIT *",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],

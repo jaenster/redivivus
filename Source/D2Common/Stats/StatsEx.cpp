@@ -420,7 +420,7 @@ static void __stdcall sSetFullStatValue(int32_t nStatKey, int32_t nNewValue, D2I
 
 // Allocates a simple D2StatListStrc (60 bytes). Used for child stat lists (item bonuses, buff overlays, aura effects). Does NOT allocate the extended fields (full stats, state flags).
 // 1.14d mac: 00195797
-D2StatListStrc * __stdcall AllocStatList(D2PoolManagerStrc * pMemory, int32_t nFlags, int32_t nFrame, eD2UnitType eUnitType, int32_t dwUnitGUID) {
+D2StatListStrc * __stdcall AllocStatList(D2PoolManagerStrc * pMemory, int32_t nFlags, int32_t nFrame, UNIT_TYPE eUnitType, int32_t dwUnitGUID) {
     D2StatListStrc* pNewStatList = D2_NEW_POOL_AT(pMemory, D2StatListStrc, ".\\Stats\\StatsEx.cpp", 0x56a);
     memset(pNewStatList, 0, sizeof(D2StatListStrc));
     pNewStatList->eOwnerType = eUnitType;
@@ -431,7 +431,7 @@ D2StatListStrc * __stdcall AllocStatList(D2PoolManagerStrc * pMemory, int32_t nF
     return pNewStatList;
 }
 
-eD2UnitType __stdcall GetOwnerType(D2StatListExStrc * pStatList) {
+UNIT_TYPE __stdcall GetOwnerType(D2StatListExStrc * pStatList) {
     if (!pStatList) {
       return NUM_UNITTYPE;
     }
@@ -1412,7 +1412,7 @@ int32_t __fastcall CalcCombinedStatValue(D2StatListExStrc * pStatList, int32_t n
 
         case 6:
           if (pStatList->pOwner) {
-            if (D2DrlgActStrc* pDrlgAct = pStatList->pOwner->pDrlgAct) {
+            if (ACT* pDrlgAct = pStatList->pOwner->pDrlgAct) {
               if (const int32_t nOpStatValue = CalcCombinedStatValue(pStatList, (uint32_t)(uint16_t)pOpRelation->nSourceStat << 0x10)) {
                 nPeriod = 0;
                 const int32_t nPeriodOfDay = Environment::DrlgEnvGetPeriodOfDayFromAct(pDrlgAct, &nPeriod);
@@ -1424,7 +1424,7 @@ int32_t __fastcall CalcCombinedStatValue(D2StatListExStrc * pStatList, int32_t n
 
         case 7:
           if (pStatList->pOwner) {
-            if (D2DrlgActStrc* pDrlgAct = pStatList->pOwner->pDrlgAct) {
+            if (ACT* pDrlgAct = pStatList->pOwner->pDrlgAct) {
               if (const int32_t nOpStatValue = CalcCombinedStatValue(pStatList, (uint32_t)(uint16_t)pOpRelation->nSourceStat << 0x10)) {
                 nPeriod2 = 0;
                 const int32_t nPeriodOfDay = Environment::DrlgEnvGetPeriodOfDayFromAct(pDrlgAct, &nPeriod2);
@@ -2389,7 +2389,7 @@ void __stdcall SetItemStatActive(UNIT * pUnit, UNIT * pItem, int32_t bActive) {
       return;
     }
     if (UnitGetType(pItem) == UNIT_ITEM) {
-      eD2BodyLoc eItemBodyLoc;
+      EINVBODYLOC eItemBodyLoc;
       eItemBodyLoc = ITEMS::Items::GetBodyLocation(pItem);
       if (eItemBodyLoc == BODYLOC_SWAPPED_R_ARM || eItemBodyLoc == BODYLOC_SWAPPED_L_ARM) {
         DetachAndRecalc(pStatsEx);

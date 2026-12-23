@@ -330,12 +330,12 @@ BOOL __fastcall CltStFuncInitHolyChargeMovement(::UNIT * pUnit, eD2Skills eSkill
 
     if (D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER) {
       if (pSkillsTxt->dosounda > 0) {
-        Sound::SoundPlaySound((eD2Sounds)pSkillsTxt->dosounda, pUnit, 0, 0, 0);
+        Sound::SoundPlaySound((ESOUND)pSkillsTxt->dosounda, pUnit, 0, 0, 0);
       }
     } else if (D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER) {
       int32_t nSound = CalcChargeSkillDuration(pUnit, eSkill);
       if (nSound > 0) {
-        Sound::SoundPlaySound((eD2Sounds)nSound, pUnit, 0, 0, 0);
+        Sound::SoundPlaySound((ESOUND)nSound, pUnit, 0, 0, 0);
       }
     }
 
@@ -416,7 +416,7 @@ int32_t __fastcall GetSequenceEventFrame(::UNIT * pUnit) {
 // Slot from skills.txt cltdofunc 37.
 // 1.14d mac: 00091bea
 BOOL __fastcall CltDoFuncPalCharge(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    eD2UnitType eUnitType;
+    UNIT_TYPE eUnitType;
     BOOL bInMeleeRange;
     ::UNIT* pFindResult;
     ::UNIT* pCurrentTarget;

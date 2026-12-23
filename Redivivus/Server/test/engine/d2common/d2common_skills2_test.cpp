@@ -436,7 +436,7 @@ TEST_CASE("d2common: shapeshift states give the unit another type and class for 
     // states.txt wolf (139): gfxtype 1 (monster), gfxclass 430. shadowwarrior (119): gfxtype 2
     // (player), gfxclass 6.
     UNIT * pUnit = D2cNewUnit(UNIT_PLAYER, kDruid, 1, kD2cSkills);
-    eD2UnitType eType = UNIT_PLAYER;
+    UNIT_TYPE eType = UNIT_PLAYER;
     int nClass = kDruid;
     int nMode = 3;
     SK::GetStateTransformGfx(pUnit, &eType, &nClass, &nMode, nullptr, 0);

@@ -11,9 +11,9 @@
 #include "Source/D2Common/D2UnitStrc.h"
 #include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2DynamicPathStrc.h"
-#include "Source/D2Common/D2RoomExStrc.h"
-#include "Source/D2Common/Drlg/D2DrlgActStrc.h"
-#include "Source/D2Common/Drlg/D2DrlgLevelStrc.h"
+#include "Source/D2Common/DRLG_ROOM.h"
+#include "Source/D2Common/Drlg/ACT.h"
+#include "Source/D2Common/Drlg/DRLG_LEVEL.h"
 #include "Source/D2Common/Collision.h"
 #include "Source/D2Common/Dungeon/Dungeon.h"
 #include "Source/D2Common/Path/Path.h"
@@ -123,10 +123,10 @@ bool AreaFree(ROOM * pNear, int nX, int nY, int nMask) {
 // again as the server removes an idle room (DrlgRoomRemoveRoomFromAct), so the act's room list
 // ends as it began. The shared game loads one room of the Blood Moor and none around it.
 struct LoadedNeighbours {
-    D2DrlgActStrc * pAct;
+    ACT * pAct;
     std::vector<ROOM *> tAdded;
     explicit LoadedNeighbours(ROOM * pRoom) : pAct(pRoom->pDrlgAct) {
-        D2DrlgLevelStrc * pLevel = pRoom->pRoomEx->ptDrlgLevel;
+        DRLG_LEVEL * pLevel = pRoom->pRoomEx->ptDrlgLevel;
         const int nLX = pLevel->sCoordinatesAndSize.WorldPosition.x;
         const int nLY = pLevel->sCoordinatesAndSize.WorldPosition.y;
         const int nLW = pLevel->sCoordinatesAndSize.WorldSize.x;
@@ -159,7 +159,7 @@ struct LoadedNeighbours {
 };
 
 // The act's rooms, in list order.
-std::vector<ROOM *> ActRooms(D2DrlgActStrc * pAct) {
+std::vector<ROOM *> ActRooms(ACT * pAct) {
     std::vector<ROOM *> t;
     for (ROOM * p = pAct->pRoom; p; p = p->pDrlgRoomNext) {
         t.push_back(p);
@@ -169,9 +169,9 @@ std::vector<ROOM *> ActRooms(D2DrlgActStrc * pAct) {
 
 // Checks, when the case ends, that the act holds the rooms it held when the case began.
 struct RoomListGuard {
-    D2DrlgActStrc * pAct;
+    ACT * pAct;
     std::vector<ROOM *> tRooms;
-    explicit RoomListGuard(D2DrlgActStrc * p) : pAct(p), tRooms(ActRooms(p)) {}
+    explicit RoomListGuard(ACT * p) : pAct(p), tRooms(ActRooms(p)) {}
     ~RoomListGuard() { CHECK(ActRooms(pAct) == tRooms); }
 };
 
@@ -601,7 +601,7 @@ TEST_CASE("d2common: a path towards another monster stops short of it and recalc
         Dyn::SetPathType(p, 2);
         Dyn::SetTarget(p, tTarget.pUnit);
         CHECK(Dyn::GetTargetUnit(p) == tTarget.pUnit);
-        eD2UnitType eType = 0;
+        UNIT_TYPE eType = 0;
         int nGuid = 0;
         Dyn::GetTargetTypeAndGUID(p, &eType, &nGuid);
         CHECK(eType == UNIT_MONSTER);

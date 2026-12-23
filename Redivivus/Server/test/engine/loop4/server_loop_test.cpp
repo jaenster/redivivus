@@ -11,7 +11,7 @@
 
 #include "Source/globals/globals.h"
 #include "Source/D2Client/D2BattleNetEventCallbackTable.h"
-#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/SCLIENT.h"
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Common/D2Common.h"
 #include "Source/D2Common/D2UnitStrc.h"
@@ -97,7 +97,7 @@ private:
 };
 
 void KeepAlive(::SGAMEDATA * pGame) {
-    for (D2ClientStrc * p = pGame->pClient; p; p = p->pNext) {
+    for (SCLIENT * p = pGame->pClient; p; p = p->pNext) {
         p->dwTimeOut = (int)GetTickCount();
     }
 }

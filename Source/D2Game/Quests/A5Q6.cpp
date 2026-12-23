@@ -316,7 +316,7 @@ static void __stdcall sCompleteQuestAndSetStatus(::UNIT * pUnit, ::SGAMEDATA * p
     /* SetQuestState(QUEST_EveOfDestruction, 0=Completed) — mark Baal quest
                          permanently complete */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_EveOfDestruction, QUESTSTATE_Completed);
     uint32_t nDifficulty = (uint32_t)pGame->nDifficulty;
-    D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q6.cpp", 0x1a2);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q6.cpp", 0x1a2);
     GAME::Clients::SetClientStatus(pClient, 5, nDifficulty);
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_EveOfDestruction);
     if (!pQuestData) {
@@ -371,7 +371,7 @@ BOOL __fastcall SendCompletionNotification(::SGAMEDATA * pGame, ::UNIT * pUnit, 
                          completion FX/packet if just killed Baal */ D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[pGame->nDifficulty];
     _bJustCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_EveOfDestruction, QUESTSTATE_JustCompleted);
     if (_bJustCompleted) {
-      D2ClientStrc* pClient;
+      SCLIENT* pClient;
       pClient = UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q6.cpp", 0x1d8);
       D2SCmdQuestAlertStrc abyQuestPacket;
       memset(&abyQuestPacket, 0, sizeof(abyQuestPacket));
@@ -485,7 +485,7 @@ void __fastcall CompleteQuestCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     }
 
     ::UNIT* pTargetUnit = pQuestArgs->pTarget;
-    eD2UnitType eUnitType = UnitGetType(pTargetUnit);
+    UNIT_TYPE eUnitType = UnitGetType(pTargetUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nPosY = pTargetUnit->pPath.pStaticPath->nPosY;
     } else if (pTargetUnit->pPath.pDynamicPath) {
@@ -495,7 +495,7 @@ void __fastcall CompleteQuestCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     }
 
     pTargetUnit = pQuestArgs->pTarget;
-    eD2UnitType eTargetUnitType = UnitGetType(pTargetUnit);
+    UNIT_TYPE eTargetUnitType = UnitGetType(pTargetUnit);
     if (eTargetUnitType == UNIT_OBJECT || (int)eTargetUnitType > 3 && (int)eTargetUnitType <= 5) {
       nPosX = pTargetUnit->pPath.pStaticPath->nPosX;
     } else if (pTargetUnit->pPath.pDynamicPath) {
@@ -520,7 +520,7 @@ static void sSendQuestSpecialPacket(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     int nSendResult;
     D2SCmdQuestDataStrc sPacket;
     memset(&sPacket, 0, sizeof(sPacket));
-    D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q6.cpp", 0x243);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q6.cpp", 0x243);
     sPacket.nPacketId = 'P';
     sPacket.nMessageType = 0x24;
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_EveOfDestruction);
@@ -831,7 +831,7 @@ BOOL __fastcall OperateFuncTyraelPortalToEnd(D2ObjectOperateFnArg * pOperation) 
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bJustCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_EveOfDestruction, QUESTSTATE_JustCompleted);
     if (bJustCompleted) {
-      D2ClientStrc* pClient;
+      SCLIENT* pClient;
       GAME::Level::InitLevel(pOperation->sArg.pGame, pOperation->pAttacker, LEVEL_Harrogath, 0);
       pClient = UNIT::SUnit::UnitGetClient(pOperation->pAttacker, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q6.cpp", 0x39b);
       pPlayerData = D2Common::Units::GetPlayerData(pOperation->pAttacker);

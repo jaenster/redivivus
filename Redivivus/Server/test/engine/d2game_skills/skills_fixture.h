@@ -152,7 +152,7 @@ struct FieldPlayer {
 
 private:
     // Takes off what the body location holds (freed) and wears a new item of szCode there, if given.
-    bool Replace(eD2BodyLoc eLoc, const char * szCode) {
+    bool Replace(EINVBODYLOC eLoc, const char * szCode) {
         ::SGAMEDATA * pGame = tPlayer.pGame;
         UNIT * pUnit = tPlayer.pUnit;
         uint32_t bBad = 0;
@@ -257,7 +257,7 @@ inline CastReport Cast(UNIT * pUnit, int nSkill, int nLevel) {
         if (tBefore.count(k)) {
             continue;
         }
-        UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(Game(), (eD2UnitType)k.first, k.second);
+        UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(Game(), (UNIT_TYPE)k.first, k.second);
         if (p && k.first == UNIT_MISSILE) {
             r.aMissiles.push_back(std::make_pair((int)p->nClassId, k.second));
         } else if (p && k.first == UNIT_MONSTER) {

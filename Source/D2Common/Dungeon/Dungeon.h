@@ -15,26 +15,26 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2ClientStrc;
+struct SCLIENT;
 struct D2CoordStrc;
-struct D2DrlgActStrc;
+struct ACT;
 struct D2DrlgCoordsStrc;
 struct D2DrlgDeleteStrc;
 struct D2DrlgEnvironmentStrc;
 struct D2DrlgLevelWarpCoordinatesStrc;
 struct D2DrlgRoomCoordsStrc;
-struct D2DrlgStrc;
+struct DRLG;
 struct D2DrlgTileDataStrc;
 struct D2LvlWarpTxt;
 struct D2PoolManagerStrc;
 struct D2PresetUnitStrc;
 struct D2RoomCollisionGridStrc;
 struct D2RoomCoordListStrc;
-struct D2RoomExStrc;
+struct DRLG_ROOM;
 struct ROOM;
 struct UNIT;
 struct SGAMEDATA;
-typedef uint32_t eD2UnitType;
+typedef uint32_t UNIT_TYPE;
 #ifndef RECON_FPTD_ACTCALLBACKFN
 #define RECON_FPTD_ACTCALLBACKFN
 typedef void (__fastcall *ACTCALLBACKFN)(struct ROOM * pRoom);
@@ -68,9 +68,9 @@ struct D2DrlgRoomTilesStrc {
 namespace D2Common::DUNGEON::Dungeon {
 
 // Function declarations
-// Allocates D2DrlgActStrc, fills core fields, allocates DRLG act misc (server/client path), allocates environment, and initializes tile cache.
+// Allocates ACT, fills core fields, allocates DRLG act misc (server/client path), allocates environment, and initializes tile cache.
 // @sourcefile .\DUNGEON\Dungeon.cpp
-struct D2DrlgActStrc * __stdcall AllocAct(BYTE nActNo, int32_t dwInitSeed, BOOL bClientSide, ::SGAMEDATA * pGame, BYTE nDifficulty, struct D2PoolManagerStrc * pMemory, eD2LevelId eLevel, fAutoMap pfAutoMap, fTownAutoMap pfTownAutoMap);
+struct ACT * __stdcall AllocAct(BYTE nActNo, int32_t dwInitSeed, BOOL bClientSide, ::SGAMEDATA * pGame, BYTE nDifficulty, struct D2PoolManagerStrc * pMemory, eD2LevelId eLevel, fAutoMap pfAutoMap, fTownAutoMap pfTownAutoMap);
 // The unit-list search loop leaves its found (or NULL) UNIT* result in EAX at the fallthrough return, unused by the body itself; caller evidence names the read pStaircaseUnit.
 struct UNIT * __stdcall TakeStairsInternal(struct ROOM * pRoom, eD2LevelId eLevelId, struct D2LvlWarpTxt * * ppRoomEx);
 // Returns the D2LvlWarpTxt record of the warp node whose Id matches the warp unit's class id, or NULL if the node is disabled.
@@ -78,63 +78,63 @@ struct D2LvlWarpTxt * __stdcall GetLvlWarpTxtForWarpUnit(struct ROOM * pRoom, st
 struct D2DrlgTileDataStrc * __stdcall DrlgRoomGetFloorTilesFromRoom(struct ROOM * pRoom, int * pFloorCount);
 struct D2DrlgTileDataStrc * __stdcall DrlgRoomGetWallTilesFromRoom(struct ROOM * pRoom, int * pWallCount);
 struct D2DrlgTileDataStrc * __stdcall DrlgRoomGetRoofTilesFromRoom(struct ROOM * pRoom, int * pRoofCount);
-struct D2DrlgTileDataStrc * __stdcall GetTileDataFromAct(struct D2DrlgActStrc * pDrlgAct);
+struct D2DrlgTileDataStrc * __stdcall GetTileDataFromAct(struct ACT * pDrlgAct);
 void __stdcall DrlgRoomGetRoomCoordinates(struct ROOM * pRoom, struct D2DrlgRoomCoordsStrc * pCoords);
 void __stdcall DrlgRoomGetAdjacentRoomsList(struct ROOM * pRoom, struct ROOM * * * pppRoomList, int * pNumRooms);
 void __stdcall CallRoomCallback(struct ROOM * pRoom, ROOMCALLBACKFN pfnRoomCallback, void * pArgs);
 // NOTE: Callee-saved register params inferred (medium confidence): param_ebx (EBX): DWORD
 int32_t * __stdcall DrlgRoomGetMinimapRect(struct ROOM * pRoom, int32_t * pRect);
 void __stdcall GetRGBIntensityFromRoom(struct ROOM * pRoom, char * nIntensity, char * nRed, char * nGreen, char * nBlue);
-struct ROOM * __stdcall FindRoomBySubtileCoordinates(struct D2DrlgActStrc * pDrlgAct, int32_t nX, int32_t nY);
-struct ROOM * __stdcall FindActSpawnLocation(struct D2DrlgActStrc * pDrlgAct, eD2LevelId eLevel, int32_t nSpawnTypeOrMode, int * pX, int * pY);
+struct ROOM * __stdcall FindRoomBySubtileCoordinates(struct ACT * pDrlgAct, int32_t nX, int32_t nY);
+struct ROOM * __stdcall FindActSpawnLocation(struct ACT * pDrlgAct, eD2LevelId eLevel, int32_t nSpawnTypeOrMode, int * pX, int * pY);
 struct UNIT * __stdcall DrlgRoomGetFirstUnitInRoom(struct ROOM * pRoom);
 void __stdcall DrlgRoomIncreaseAlliedCount(struct ROOM * pRoom);
 void __stdcall DrlgRoomDecreaseAlliedCount(struct ROOM * pRoom);
 struct D2PresetUnitStrc * __stdcall GetPresetUnitsFromRoom(struct ROOM * pRoom);
-void __stdcall AddRoomData(struct D2DrlgActStrc * pDrlgAct, eD2LevelId eLevel, int32_t nX, int32_t nY, struct ROOM * pRoomCache);
-void __stdcall RemoveRoomData(struct D2DrlgActStrc * pDrlgAct, eD2LevelId eLevel, int32_t nX, int32_t nY, struct ROOM * pRoom);
+void __stdcall AddRoomData(struct ACT * pDrlgAct, eD2LevelId eLevel, int32_t nX, int32_t nY, struct ROOM * pRoomCache);
+void __stdcall RemoveRoomData(struct ACT * pDrlgAct, eD2LevelId eLevel, int32_t nX, int32_t nY, struct ROOM * pRoom);
 // Extracts RoomEx pointers from two ROOM and calls DrlgRoomExSwapActiveRoomEx. Used when a client transitions between rooms to swap active room data.
 void __stdcall DrlgRoomSwapRoomDataForRoomEx(struct ROOM * pRoom, struct ROOM * pRoom2);
 // Tail-calls DrlgRoomExGetRoomByCoords (ROOM*) as its final statement, dropping the result.
-struct ROOM * __stdcall DrlgRoomGetRoomFromActAndCoord(struct D2DrlgActStrc * pDrlgAct, int32_t nX, int32_t nY);
-struct ROOM * __stdcall DrlgRoomGetRoomFromAct(struct D2DrlgActStrc * pDrlgAct);
+struct ROOM * __stdcall DrlgRoomGetRoomFromActAndCoord(struct ACT * pDrlgAct, int32_t nX, int32_t nY);
+struct ROOM * __stdcall DrlgRoomGetRoomFromAct(struct ACT * pDrlgAct);
 eD2LevelId __stdcall DrlgRoomGetLevelIdFromRoom(struct ROOM * pRoom);
 // Tail-calls GetWarpDestinationLevel (eD2LevelId) as its final statement, dropping the result. The null-pRoom early-out has no computed value (don't-care on that path only).
 eD2LevelId __stdcall GetWarpDestinationLevel(struct ROOM * pRoom, eD2LevelId eLevel);
 eD2LevelId __stdcall GetLevelIdFromPopulatedRoom(struct ROOM * pRoom);
 BOOL __stdcall HasWaypoint(struct ROOM * pRoom);
 // @sourcefile .\DUNGEON\Dungeon.cpp
-void __stdcall AllocDrlgDelete(struct ROOM * pRoom, eD2UnitType eUnitType, int32_t nUnitGUID);
+void __stdcall AllocDrlgDelete(struct ROOM * pRoom, UNIT_TYPE eUnitType, int32_t nUnitGUID);
 // @sourcefile .\DUNGEON\Dungeon.cpp
 void __stdcall DrlgRoomFreeDrlgDelete(struct ROOM * pRoom);
 struct D2DrlgDeleteStrc * __stdcall GetDrlgDeleteFromRoom(struct ROOM * pRoom);
-BOOL __stdcall DrlgRoomTestRoomCanUntile(struct D2DrlgActStrc * pDrlgAct, struct ROOM * pRoom);
+BOOL __stdcall DrlgRoomTestRoomCanUntile(struct ACT * pDrlgAct, struct ROOM * pRoom);
 // Checks if all near rooms in pRoom's adjacency list have the active flag (0x1) set, and that the count matches the RoomEx near count. Used by SendPacketsToClients.
 BOOL __stdcall DrlgRoomAreAllNearRoomsActive(struct ROOM * pRoom);
 int32_t __stdcall DrlgRoomIsUnitInactiveProcessed(struct ROOM * pRoom);
 void __stdcall DrlgRoomSetUnitInactiveProcessed(struct ROOM * pRoom, BOOL bSet);
 // Adds nClientId to the room's phClients array. Grows the array by 4 slots via ReAllocServerMemory when at capacity (nMaxClients). Appends the client ID, increments nClientsCount, then re-sorts the client list. Validates the room and client ID are non-null/non-zero before proceeding; halts on assertion failure. Called when a client enters a room's visibility range.
 // @sourcefile .\DUNGEON\Dungeon.cpp
-void __stdcall DrlgRoomAddClientToRoom(struct ROOM * pRoom, struct D2ClientStrc * nClientId);
+void __stdcall DrlgRoomAddClientToRoom(struct ROOM * pRoom, struct SCLIENT * nClientId);
 // Removes nClientId from the room's phClients array by linear search. Fills the vacated slot with the last element, decrements nClientsCount, then re-sorts the client list. Halts if the room pointer is null, the client ID is zero, the client is not found (assertion 0x490), or validation fails. Each halt pushes its __LINE__ and enters the shared tail DrlgRoomRemoveClientFromRoomHaltTail.
-void __stdcall DrlgRoomRemoveClientFromRoom(struct ROOM * pRoom, struct D2ClientStrc * nClientId);
+void __stdcall DrlgRoomRemoveClientFromRoom(struct ROOM * pRoom, struct SCLIENT * nClientId);
 int32_t __stdcall DrlgRoomGetIdleTicks(struct ROOM * pRoom);
 // Unlinks pRoom from pDrlgAct's room linked list and removes it from the adjacency lists of all neighboring rooms. After unlinking, frees the room's DrlgRoomEx data and the room itself via FreeRoom. Halts with an internal error if pRoom is null or not found in the act's list.
-void __stdcall DrlgRoomRemoveRoomFromAct(struct D2DrlgActStrc * pDrlgAct, struct ROOM * pRoom);
+void __stdcall DrlgRoomRemoveRoomFromAct(struct ACT * pDrlgAct, struct ROOM * pRoom);
 void __stdcall DrlgRoomSwapActiveRoomExBetweenLevels(struct ROOM * pRoom, struct ROOM * pRoom2);
-void __stdcall FreeDungeons(struct D2DrlgActStrc * pDrlgAct);
+void __stdcall FreeDungeons(struct ACT * pDrlgAct);
 // Tail-calls CheckLOSDraw (uint32_t) as its final statement, dropping the result. The null-pRoom early-out has no computed value (don't-care on that path only).
 uint32_t __stdcall DrlgRoomCheckLOSDraw(struct ROOM * pRoom);
-struct D2DrlgStrc * __stdcall GetDrlgFromAct(struct D2DrlgActStrc * pDrlgAct);
-int32_t __stdcall GetInitSeedFromAct(struct D2DrlgActStrc * pDrlgAct);
-struct D2RoomExStrc * __fastcall GetRoomExFromRoom(struct ROOM * pRoom);
+struct DRLG * __stdcall GetDrlgFromAct(struct ACT * pDrlgAct);
+int32_t __stdcall GetInitSeedFromAct(struct ACT * pDrlgAct);
+struct DRLG_ROOM * __fastcall GetRoomExFromRoom(struct ROOM * pRoom);
 BOOL __stdcall IsTownLevelId(int32_t nLevelId);
 BOOL __stdcall DrlgRoomIsRoomInTown(struct ROOM * pRoom);
 int32_t __stdcall Unknown1(struct ROOM * pRoom);
 eD2LevelId __stdcall GetTownLevelIdFromActNo(uint8_t nAct);
 // Checks whether a room has an outdoor border by examining its RoomEx preset type and outdoor border flag. Returns true for outdoor-type rooms with border flags set.
 BOOL __stdcall DrlgRoomHasOutdoorBorder(struct ROOM * pRoom);
-int32_t __stdcall GetNumberOfPopulatedRoomsInLevel(struct D2DrlgActStrc * pDrlgAct, eD2LevelId eLevel);
+int32_t __stdcall GetNumberOfPopulatedRoomsInLevel(struct ACT * pDrlgAct, eD2LevelId eLevel);
 struct D2DrlgLevelWarpCoordinatesStrc * __stdcall GetWarpCoordinatesFromRoom(struct ROOM * pRoom);
 void __stdcall UpdateWarpRoomSelect(struct ROOM * pRoom, eD2LevelId eLevel);
 void __stdcall UpdateWarpRoomDeselect(struct ROOM * pRoom, eD2LevelId eLevel);
@@ -143,26 +143,26 @@ void __stdcall UpdatePops(struct ROOM * pRoom, int32_t nX, int32_t nY, BOOL bOth
 struct D2RoomCoordListStrc * __stdcall DrlgRoomGetCoordListFromSubtilePos(struct ROOM * pRoom, int32_t nSubtileX, int32_t nSubtileY);
 struct D2RoomCoordListStrc * __stdcall GetCoordList(struct ROOM * pRoom);
 int32_t __stdcall GetPortalFlagFromLevelId(eD2LevelId eLevel);
-eD2LevelId __stdcall GetTownLevelIdFromAct(struct D2DrlgActStrc * pDrlgAct);
-eD2LevelId __stdcall GetHoradricStaffTombLevelId(struct D2DrlgActStrc * pDrlgAct);
+eD2LevelId __stdcall GetTownLevelIdFromAct(struct ACT * pDrlgAct);
+eD2LevelId __stdcall GetHoradricStaffTombLevelId(struct ACT * pDrlgAct);
 // @wasnamed ToggleHasPortalFlag - one name on two different functions.
 // @evidence ROOM NULL-check then forwards to the RoomEx implementation at
 // 0061bac0, which is what actually sets/clears bit 0x400000.
 void __stdcall ToggleHasPortalFlagRoom(struct ROOM * pRoom, BOOL bReset);
 void __stdcall AnimateTiles(struct ROOM * pRoom);
-void __stdcall InitRoomTileAnimation(struct D2DrlgActStrc * pDrlgAct, struct ROOM * pRoom, struct ROOM * pRoom2);
-void __stdcall SetActCallbackFunc(struct D2DrlgActStrc * pDrlgAct, ::ACTCALLBACKFN pFunc);
+void __stdcall InitRoomTileAnimation(struct ACT * pDrlgAct, struct ROOM * pRoom, struct ROOM * pRoom2);
+void __stdcall SetActCallbackFunc(struct ACT * pDrlgAct, ::ACTCALLBACKFN pFunc);
 void __stdcall SaveKilledUnitGUID(struct ROOM * pRoom, int32_t nUnitGUID);
 // @sourcefile .\DUNGEON\Dungeon.cpp
-void __stdcall FreeAct(struct D2DrlgActStrc * pDrlgAct);
-struct ROOM * __stdcall SpawnUnit(struct D2DrlgActStrc * pDrlgAct, eD2LevelId eLevel, int32_t nSpawnTypeOrMode, int * pnSpawnX, int * pnSpawnY, uint32_t nUnitSize);
+void __stdcall FreeAct(struct ACT * pDrlgAct);
+struct ROOM * __stdcall SpawnUnit(struct ACT * pDrlgAct, eD2LevelId eLevel, int32_t nSpawnTypeOrMode, int * pnSpawnX, int * pnSpawnY, uint32_t nUnitSize);
 int32_t __stdcall GetGridIndex(struct ROOM * pRoom, int32_t nX, int32_t nY);
 // Client-side RoomEx activation loop. Called each frame from ClientSideGameLoop. Caches actmisc state, then iterates RoomEx linked list activating rooms that need initialization (no pRoom, not flagged 0x100000). Throttled by a countdown timer and activation counter nRoomInitBatchCount.
-void __stdcall DrlgRoomExUpdateClientRoomExActivation(struct D2DrlgStrc * pDrlg);
+void __stdcall DrlgRoomExUpdateClientRoomExActivation(struct DRLG * pDrlg);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
-struct D2RoomExStrc * __fastcall GetRoomExFromRoom2(struct ROOM * pRoom);
-struct D2PoolManagerStrc * __fastcall GetMemPoolFromAct(struct D2DrlgActStrc * pDrlgAct);
+struct DRLG_ROOM * __fastcall GetRoomExFromRoom2(struct ROOM * pRoom);
+struct D2PoolManagerStrc * __fastcall GetMemPoolFromAct(struct ACT * pDrlgAct);
 // Sets warp tile selection state on a room's RoomEx warp tile list. Wraps SetAllWarpTilesSelectValue after null check and extracting pRoomEx from offset 0x10.
 void __stdcall DrlgRoomSetWarpTileSelect(struct ROOM * pRoom, BOOL bSelect);
 // Allocates and zero-initializes a ROOM (0x80 bytes) from the server memory pool.
@@ -170,12 +170,12 @@ void __stdcall DrlgRoomSetWarpTileSelect(struct ROOM * pRoom, BOOL bSelect);
 struct ROOM * __fastcall DrlgRoomAllocRoomStrc(struct D2PoolManagerStrc * pMemory);
 // Allocates and initialises a ROOM (0x80 bytes) from the act memory pool. Copies coordinate data from pDrlgCoords, seeds the RNG with nInitSeed/0x29A, links the room into the act's room list, marks the act dirty, sets pRoomEx back-pointer, updates neighbour counts, allocates the collision grid, and fires the act callback if set. Halts if pDrlgAct is null.
 // @sourcefile .\DUNGEON\Dungeon.cpp
-struct ROOM * __fastcall AllocRoom(struct D2DrlgActStrc * pDrlgAct, struct D2RoomExStrc * pRoomEx, struct D2DrlgRoomCoordsStrc * pDrlgCoords, struct D2DrlgRoomTilesStrc * pRoomTiles, int32_t nInitSeed, int32_t eFlags);
+struct ROOM * __fastcall AllocRoom(struct ACT * pDrlgAct, struct DRLG_ROOM * pRoomEx, struct D2DrlgRoomCoordsStrc * pDrlgCoords, struct D2DrlgRoomTilesStrc * pRoomTiles, int32_t nInitSeed, int32_t eFlags);
 uint32_t __stdcall DoRoomsTouchOrOverlap(struct ROOM * pRoom, struct ROOM * pRoom2);
 BOOL __stdcall AreTileCoordinatesInsideRoom(struct ROOM * pRoom, int32_t nX, int32_t nY);
 // Determines the shape/orientation of a room based on its tile coordinates. Returns 0 (invalid), 1 (zero width), 2 (mirrored width), 3 (zero height), or 4 (normal).
 int32_t __stdcall DrlgRoomGetRoomShape(struct ROOM * pRoom, int32_t nMode);
-struct ROOM * __stdcall FindRoomByTileCoordinates(struct D2DrlgActStrc * pDrlgAct, int32_t nX, int32_t nY);
+struct ROOM * __stdcall FindRoomByTileCoordinates(struct ACT * pDrlgAct, int32_t nX, int32_t nY);
 struct ROOM * __stdcall GetAdjacentRoomByCoordinates(struct ROOM * pRoom, int32_t nX, int32_t nY);
 void __stdcall GetSubtileRect(struct ROOM * pRoom, RECT * pRect);
 BOOL __fastcall AreSubtileCoordinatesInsideRoom(struct D2DrlgCoordsStrc * pDrlgCoords, int32_t nX, int32_t nY);
@@ -186,9 +186,9 @@ struct D2RoomCollisionGridStrc * __fastcall DrlgRoomGetCollisionGridFromRoom(str
 void __fastcall DrlgRoomSetCollisionGridInRoom(struct ROOM * pRoom, struct D2RoomCollisionGridStrc * pCollisionMap);
 char * __stdcall GetPickedLevelPrestFilePathFromRoom(struct ROOM * pRoom);
 // Gets the current ActMiscSubA0 data from a DrlgAct's Drlg pointer. Wrapper around DrlgRoomExGetCurrentSubA0 with null check.
-struct ROOM * __stdcall DrlgRoomGetActMiscSubA0FromAct(struct D2DrlgActStrc * pDrlgAct);
+struct ROOM * __stdcall DrlgRoomGetActMiscSubA0FromAct(struct ACT * pDrlgAct);
 // Gets ActMiscSubA0 data for a specific room by extracting pRoomEx from pRoom and calling DrlgRoomExGetSubA0ForRoom.
-struct ROOM * __stdcall DrlgRoomGetActMiscSubA0FromRoom(struct D2DrlgActStrc * pDrlgAct, struct ROOM * pRoom);
+struct ROOM * __stdcall DrlgRoomGetActMiscSubA0FromRoom(struct ACT * pDrlgAct, struct ROOM * pRoom);
 uint32_t __stdcall Is0x44Above2(struct ROOM * pRoom);
 void __stdcall DrlgRoomRemoveClientFromRoomHaltTail(int nLine);
 // Checks whether room2's client list contains any client ID not present in room1's list. Returns 1 if a unique client is found, 0 otherwise.
@@ -198,49 +198,49 @@ void __fastcall FreeRoom(struct D2PoolManagerStrc * pMemory, struct ROOM * pRoom
 // Sets pRoom->pRoomTiles to NULL; halts (Dungeon.cpp line 1260) on NULL.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 void __fastcall ClearRoomTiles(struct ROOM * pRoom);
-struct D2DrlgEnvironmentStrc * __fastcall DrlgEnvGetEnvironmentFromAct(struct D2DrlgActStrc * pDrlgAct);
+struct D2DrlgEnvironmentStrc * __fastcall DrlgEnvGetEnvironmentFromAct(struct ACT * pDrlgAct);
 BOOL __stdcall DrlgRoomIsUpdateLocked(struct ROOM * pRoom);
 void __stdcall GetTombStoneTileCoords(struct ROOM * pRoom, struct D2CoordStrc * * ppTombStoneTiles, int * pnTombStoneTiles);
 // Converts a bitmask of portal flags (nFlags) into an allocated array of level IDs. Fetches the master portal-level list from LvlTbls; iterates each bit in nFlags, collecting matching level IDs into a stack buffer (max 32). Allocates a server-memory copy of matched IDs into *ppLevels and sets *pnLevels. Outputs null/0 if no bits matched. Halts if the master list exceeds 32 entries.
 // @sourcefile .\DUNGEON\Dungeon.cpp
 void __stdcall GetPortalLevelArrayFromPortalFlags(struct D2PoolManagerStrc * pMemory, int32_t nFlags, int * * ppLevels, int * pnLevels);
 // Alternate entry point to set RoomEx activation priority to 0 (highest). Uses fastcall convention. Wrapper for sDrlgRoomExMoveToActivationList(pRoomEx, 0).
-void __fastcall ActivationHandler0SetRoomExPriority0(struct D2RoomExStrc * pRoomEx);
+void __fastcall ActivationHandler0SetRoomExPriority0(struct DRLG_ROOM * pRoomEx);
 // Activates a RoomEx if it has no ROOM allocated and is not flagged 0x100000. Calls sDrlgRoomExInitRoomExData to fully initialize room data, then resets the activation cooldown timer based on client/server mode.
-void __fastcall DrlgRoomExActivateRoomEx(struct D2RoomExStrc * pRoomEx);
+void __fastcall DrlgRoomExActivateRoomEx(struct DRLG_ROOM * pRoomEx);
 // Ensure tile data and monster presets are initialized for RoomEx. If fRoomStatus > 3, move room into activation list (decompiler omits args).
-void __fastcall DrlgRoomExInitTileDataAndPresets(struct D2RoomExStrc * pRoomEx);
+void __fastcall DrlgRoomExInitTileDataAndPresets(struct DRLG_ROOM * pRoomEx);
 // Recursively activates nearby RoomEx neighbours up to depth 3. For each adjacent room within pRoomEx->pptVisibleRooms[], calls InitNearRoomsAndVisTiles if not yet populated, increments the room's reference count at the current priority level, and dispatches gaRoomExActivationHandlers[priority] when the room's fRoomStatus meets the recursion priority threshold.
-void __fastcall InitNearRooms(struct D2PoolManagerStrc * pMemory, struct D2RoomExStrc * pRoomEx, uint8_t nRecursion);
-void __fastcall DrlgRoomExRecalcPriority(struct D2RoomExStrc * pRoomEx);
-void __fastcall DrlgRoomExRecalcPriority2(struct D2RoomExStrc * pRoomEx);
-void __fastcall DrlgRoomExRecalcPriority3(struct D2RoomExStrc * pRoomEx);
-void __fastcall ClearRoomExIfFlag0x01(struct D2RoomExStrc * pRoomEx);
+void __fastcall InitNearRooms(struct D2PoolManagerStrc * pMemory, struct DRLG_ROOM * pRoomEx, uint8_t nRecursion);
+void __fastcall DrlgRoomExRecalcPriority(struct DRLG_ROOM * pRoomEx);
+void __fastcall DrlgRoomExRecalcPriority2(struct DRLG_ROOM * pRoomEx);
+void __fastcall DrlgRoomExRecalcPriority3(struct DRLG_ROOM * pRoomEx);
+void __fastcall ClearRoomExIfFlag0x01(struct DRLG_ROOM * pRoomEx);
 // Recursively decrements reference counts on all near RoomEx nodes for a given priority level. Propagates to higher priority levels (nPriority+1) up to priority 3. Used during room deactivation.
-void __fastcall DrlgRoomExPropagateDecRefCount(struct D2RoomExStrc * pRoomEx, uint8_t nPriority);
-void __fastcall AddRoomDataPrepare(struct D2DrlgStrc * pDrlg, int32_t eLevelId, int32_t nX, int32_t nY, struct D2RoomExStrc * pRoomExCache);
+void __fastcall DrlgRoomExPropagateDecRefCount(struct DRLG_ROOM * pRoomEx, uint8_t nPriority);
+void __fastcall AddRoomDataPrepare(struct DRLG * pDrlg, int32_t eLevelId, int32_t nX, int32_t nY, struct DRLG_ROOM * pRoomExCache);
 // Removes room data for a RoomEx at given level/coordinates. Finds the RoomEx via GetRoomOfCoords, decrements its init ref count, recalculates priority, and propagates decrements to near rooms. Called by RemoveRoomData.
-void __fastcall DrlgRoomExRemoveRoomDataPrepare(struct D2DrlgStrc * pDrlg, eD2LevelId eLevelId, int32_t nX, int32_t nY, struct D2RoomExStrc * pRoomEx);
+void __fastcall DrlgRoomExRemoveRoomDataPrepare(struct DRLG * pDrlg, eD2LevelId eLevelId, int32_t nX, int32_t nY, struct DRLG_ROOM * pRoomEx);
 // Swaps the active room status between two room extensions. Updates the status-linked list pointers.
-void __fastcall DrlgRoomExSwapActiveRoomEx(struct D2RoomExStrc * pRoomExNew, struct D2RoomExStrc * pRoomExOld);
+void __fastcall DrlgRoomExSwapActiveRoomEx(struct DRLG_ROOM * pRoomExNew, struct DRLG_ROOM * pRoomExOld);
 // RoomEx initialization. If not flagged, build tile data, spawn monster presets (for preset type 2), init neighbor/vis tiles, build collision grid + tiles per drlg type, roll room seed, and bump DRLG init counters. Returns pRoomEx->pRoom.
-struct ROOM * __fastcall InitRoomEx(struct D2RoomExStrc * pRoomEx);
+struct ROOM * __fastcall InitRoomEx(struct DRLG_ROOM * pRoomEx);
 // Finds a RoomEx by world coordinates in the Drlg and initializes it into a ROOM via InitRoomEx. Returns the allocated room or NULL if no RoomEx found at those coordinates.
-struct ROOM * __fastcall DrlgRoomExGetRoomByCoords(struct D2DrlgStrc * pDrlg, int32_t nX, int32_t nY);
+struct ROOM * __fastcall DrlgRoomExGetRoomByCoords(struct DRLG * pDrlg, int32_t nX, int32_t nY);
 // Initialize the 4-entry RoomEx activation priority queues (aSubA0). Each queue is a self-linked empty list with its priority set to its index.
-void __fastcall DrlgActMiscInitSubA0(struct D2DrlgStrc * pDrlg);
+void __fastcall DrlgActMiscInitSubA0(struct DRLG * pDrlg);
 // Gets the current ActMiscSubA0 structure from the Drlg's linked list state. Returns NULL if the list head pointers equal the sentinel (empty list). Checks both aSubA0[0].pStatusNext and aSubA0[1].pStatusNext linked lists.
-struct ROOM * __fastcall DrlgRoomExGetCurrentSubA0(struct D2DrlgStrc * pDrlg);
+struct ROOM * __fastcall DrlgRoomExGetCurrentSubA0(struct DRLG * pDrlg);
 // Gets the ActMiscSubA0 for a specific RoomEx within its Drlg context. Checks the RoomEx's fRoomStatus priority and linked list position to determine the correct SubA0 entry. Returns NULL if at sentinel.
-struct ROOM * __fastcall DrlgRoomExGetSubA0ForRoom(struct D2DrlgStrc * pDrlg, struct D2RoomExStrc * pRoomEx);
+struct ROOM * __fastcall DrlgRoomExGetSubA0ForRoom(struct DRLG * pDrlg, struct DRLG_ROOM * pRoomEx);
 // Reads cached DrlgActMisc state from the static data table (sgtDataTables). Outputs nRoomDataGeneration and nRoomDataFreeGeneration values for both client-side (A) and server-side (B) actmisc instances.
 void __fastcall DrlgRoomGetActMiscCacheInfo(int32_t * pnCacheA, int32_t * pnCacheB, int32_t * pnCacheC, int32_t * pnCacheD);
-BOOL __fastcall DrlgRoomExTestCanUntile(struct D2RoomExStrc * pRoomEx);
-void __fastcall ToggleHasPortalFlag(struct D2RoomExStrc * pRoomEx, BOOL bReset);
-char __fastcall Get0x44FromRoomEx(struct D2RoomExStrc * pRoomEx);
+BOOL __fastcall DrlgRoomExTestCanUntile(struct DRLG_ROOM * pRoomEx);
+void __fastcall ToggleHasPortalFlag(struct DRLG_ROOM * pRoomEx, BOOL bReset);
+char __fastcall Get0x44FromRoomEx(struct DRLG_ROOM * pRoomEx);
 // Conditionally demotes a RoomEx to priority 2 if tile data (flag 0x1000000) and presets (type 2 + flag 0x2000000) are already initialized, and current priority is above 2. Then activates if init ref count is non-zero.
-void __fastcall DrlgRoomExDemoteIfReady(struct D2RoomExStrc * pRoomEx);
-void __fastcall DrlgRoomExActivateRoomExThunk(struct D2RoomExStrc * pRoomEx);
+void __fastcall DrlgRoomExDemoteIfReady(struct DRLG_ROOM * pRoomEx);
+void __fastcall DrlgRoomExActivateRoomExThunk(struct DRLG_ROOM * pRoomEx);
 #endif // D2_MODULE_D2Common
 // 13 internal functions (defined in .cpp)
 

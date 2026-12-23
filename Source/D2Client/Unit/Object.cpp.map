@@ -463,7 +463,7 @@
         "D2ShrinesTxt",
         "D2SkillArgStrc",
         "UNIT",
-        "eD2UnitType"
+        "UNIT_TYPE"
       ],
       "dh": "b1434c0c",
       "paramStorage": [
@@ -503,7 +503,7 @@
         "D2ShrinesTxt",
         "D2SkillArgStrc",
         "UNIT",
-        "eD2UnitType"
+        "UNIT_TYPE"
       ],
       "dh": "d785b6eb",
       "paramStorage": [
@@ -543,7 +543,7 @@
         "D2ShrinesTxt",
         "D2SkillArgStrc",
         "UNIT",
-        "eD2UnitType"
+        "UNIT_TYPE"
       ],
       "dh": "63b2e8a3",
       "paramStorage": [
@@ -1255,7 +1255,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint8_t"
       ],
       "dh": "8f7d0158",

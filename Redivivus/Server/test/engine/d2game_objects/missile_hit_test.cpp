@@ -52,7 +52,7 @@ UNIT * FireAtTarget(Pair & t, int nMissile, int nLevel) {
 }
 
 bool Alive(UNIT * pUnit, int eType) {
-    return D2Game::UNIT::SUnit::FindUnitFromTable(GetWorld()->pGame, (eD2UnitType)eType, pUnit->dwId) == pUnit;
+    return D2Game::UNIT::SUnit::FindUnitFromTable(GetWorld()->pGame, (UNIT_TYPE)eType, pUnit->dwId) == pUnit;
 }
 
 }  // namespace d2game_objects_missiles

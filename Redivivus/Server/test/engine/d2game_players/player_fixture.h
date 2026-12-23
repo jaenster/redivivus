@@ -12,7 +12,7 @@
 
 #include <vector>
 
-struct D2ClientStrc;
+struct SCLIENT;
 struct UNIT;
 struct SGAMEDATA;
 
@@ -20,7 +20,7 @@ namespace D2GamePlayersTest {
 
 struct TestPlayer {
     ::SGAMEDATA * pGame = nullptr;
-    D2ClientStrc * pClient = nullptr;
+    SCLIENT * pClient = nullptr;
     UNIT * pUnit = nullptr;
     uint32_t nClientId = 0;
     int32_t nJoinResult = -1;

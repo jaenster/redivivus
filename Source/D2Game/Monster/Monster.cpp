@@ -499,11 +499,11 @@ static D2_FORCEINLINE D2MonStats2Txt * MONSTER_GetMonStats2Txt(int nClassId) {
 }
 
 // MONSTER_GetUnitType: GetType as its callers inlined it: two returns, the value in a register of its own.
-static inline eD2UnitType MONSTER_GetUnitType(::UNIT * pUnit) {
+static inline UNIT_TYPE MONSTER_GetUnitType(::UNIT * pUnit) {
     if (pUnit) {
         return UnitGetType(pUnit);
     }
-    return (eD2UnitType)6;
+    return (UNIT_TYPE)6;
 }
 
 static void __stdcall sInitStats(::SGAMEDATA * pGame, ROOM * pRoom, D2MonsterRegionFieldStrc * pMonRegionField, ::UNIT * pUnit) {
@@ -511,7 +511,7 @@ static void __stdcall sInitStats(::SGAMEDATA * pGame, ROOM * pRoom, D2MonsterReg
       return;
     }
 
-    eD2UnitType eUnitType = MONSTER_GetUnitType(pUnit);
+    UNIT_TYPE eUnitType = MONSTER_GetUnitType(pUnit);
     int nClassId = UnitGetClass(pUnit);
     if (eUnitType != UNIT_MONSTER) {
       return;

@@ -45,7 +45,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "eSkillEType",
         "uint32_t"
       ],
@@ -428,7 +428,7 @@
         "D2StatListExStrc",
         "UNIT",
         "eD2States",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "c4e8d318",
@@ -2882,7 +2882,7 @@
       "usedTypes": [
         "UNIT",
         "eD2States",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "51081af8",
@@ -3347,7 +3347,7 @@
         "ROOM",
         "UNIT",
         "POINT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -3650,7 +3650,7 @@
       "usedTypes": [
         "UNIT",
         "POINT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -3926,7 +3926,7 @@
         "D2InventoryStrc",
         "D2ItemsTxt",
         "UNIT",
-        "eD2BodyLoc",
+        "EINVBODYLOC",
         "int16_t",
         "int32_t",
         "uint32_t"

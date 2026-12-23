@@ -2,7 +2,7 @@
 
 // The original's own type names, as aliases of the tree's types.
 //
-// The tree names most of its types after the community's conventions (UNIT, D2DrlgStrc ...).
+// The tree names most of its types after the community's conventions (D2InventoryStrc, D2SkillStrc ...).
 // The original source used other names, and some of them survive: in RTTI type descriptors, in the casts
 // and sizeof expressions its asserts quote, and in Storm's own signatures. Each alias below maps one
 // such name onto the type the evidence lands on. Only names whose mapping is proven or strong are
@@ -17,7 +17,8 @@
 // Names the original used for which the tree has no type yet are declared at the end, as incomplete
 // types only: the evidence gives their names (and some sizes), never their fields.
 //
-// ROOM, TCOFHEADER, ARCHIVEREC, FILEREC, REQUEST, AUDIOSTREAM, UNIT and MODSTATE carry the original's name themselves and need no alias.
+// ROOM, TCOFHEADER, ARCHIVEREC, FILEREC, REQUEST, AUDIOSTREAM, UNIT, MODSTATE, ACT, DRLG, DRLG_ROOM, DRLG_LEVEL, SCLIENT, TVIEWDATA, TSOUNDINST, TSOUNDCHANNEL,
+// UNIT_TYPE, PLAYER_CLASS, EINVBODYLOC and ESOUND carry the original's name themselves and need no alias.
 //
 // Left out on purpose: names that already denote a different declaration in the tree. HANDLER is a tag of
 // its own there (a Storm TSList instance); WNDREC, BREAKCMD,
@@ -28,25 +29,15 @@
 // ---- Units, rooms, the dungeon --------------------------------------------------------------
 typedef struct UNIT *HUNIT;         // proven: `(HUNIT) ptUnit` casts in 21 Windows builds
 typedef struct UNIT *PUNIT;         // strong: `((PUNIT) hUnit)->nListNo` (Mac 1.10b)
-typedef eD2UnitType UNIT_TYPE;            // strong: D2R mangled names, UNIT_PLAYER.. values
-typedef struct D2RoomExStrc DRLG_ROOM;    // strong: D2R level-translation signatures
-typedef struct D2DrlgLevelStrc DRLG_LEVEL; // strong: D2R signatures; ptDrlgLevel params
-typedef struct D2DrlgStrc DRLG;           // strong: D2R DrlgTilingUpdate(DRLG *)
-typedef struct D2DrlgActStrc ACT;         // strong: D2R DungeonRemovePastLevels(ACT *) = FreeDungeons
 typedef struct D2InventoryStrc *HINVENTORY; // strong: `(HINVENTORY)pInventory`
 
 // ---- Server ----------------------------------------------------------------------------------
 typedef struct HSGAMEDATA__ *HSGAMEDATA;         // proven: TSExportTableSimple<SGAMEDATA,HSGAMEDATA__*,0>
 typedef struct HSGAMEDATALOCK__ *HSGAMEDATALOCK; // proven: TSExportTableSync<..,HSGAMEDATALOCK__*,..>
-typedef struct D2ClientStrc SCLIENT;             // strong: `((SCLIENT*)hClient)->wPlayerFlags`
-typedef eD2PlayerClassID PLAYER_CLASS;           // strong: D2R mangled names
-typedef eD2BodyLoc EINVBODYLOC;                  // strong: D2R mangled names
 typedef void (__fastcall *PTOBJECTINIT)(struct D2ObjectInitFnArg *pInitArg); // proven name: the sgInitTable element (`sizeof(sgInitTable)/sizeof(PTOBJECTINIT)`), our OBJECTSINITFN
 
 // ---- Client, graphics, sound -----------------------------------------------------------------
-typedef struct D2GameViewStrc TVIEWDATA;         // proven: ViewDraw2(TVIEWDATA *) paired at 00476bc0
 typedef struct TCOFHEADER *PTCOFHEADER;     // proven: `(PTCOFHEADER)lpbCofData` in every build
-typedef eD2Sounds ESOUND;                        // strong: D2R SoundSelectRandom(ESOUND, ..)
 typedef struct HCELLIST__ *HCELLIST;             // proven: TSExportTableSync<CELLIST,HCELLIST__*,..>
 typedef struct HLOCKEDCELLIST__ *HLOCKEDCELLIST; // proven: same template
 
@@ -82,7 +73,6 @@ struct TCmd;                // the ptCmd records (fields bCmd, eCmd, wX, dwId, b
 struct D2NETCLTHEARTBEAT;   // D2Game CCmd.cpp: sizeof(D2NETCLTHEARTBEAT) == nLen
 struct D2NETCLTSYSCMD;      // D2Game CCmd.cpp: nLen == sizeof(D2NETCLTSYSCMD)
 struct D2NETCLTSYSCLOOP;    // D2Game CCmd.cpp: nLen == sizeof(D2NETCLTSYSCLOOP)
-struct TSOUNDINST;          // SoundInst.cpp ptInst (field hChannel); D2R sSoundChannelFindFree(TSOUNDINST*, ..)
 struct TCELDATA;            // SpriteCache.cpp/Codec.cpp ptCelData (fields tHeader, bFlags, dwOffsets)
 struct TGFXBLOCK;           // SpriteCache.cpp ptGfxNode->tGfxBlock
 struct TCELSTRIPPEDHEADER;  // SpriteCache.cpp: GetFileSize() % sizeof(TCELSTRIPPEDHEADER) == 0

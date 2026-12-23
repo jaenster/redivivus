@@ -369,7 +369,7 @@ TEST_CASE("ai3 shadow: the shadow master init takes the owner's skill level and 
     // A player owner without the aip8 skill (279, a sorceress has none): nArgs[2] stays 1, Attack is
     // added if missing and selected left, no right skill.
     const int nSavedGuid = pAi->nOwnerGUIDEx;
-    const eD2UnitType eSavedType = pAi->eOwnerTypeEx;
+    const UNIT_TYPE eSavedType = pAi->eOwnerTypeEx;
     pAi->nOwnerGUIDEx = (int)f.Player()->dwId;
     pAi->eOwnerTypeEx = UNIT_PLAYER;
     REQUIRE(D2Game::Ai::AiGeneral::GetOwnerUnit(pMon) == f.Player());

@@ -15,7 +15,7 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2ClientStrc;
+struct SCLIENT;
 struct D2SCmdSynchDeadBodyStrc;
 struct ROOM;
 struct D2ServerMessageHandleStrc;
@@ -23,7 +23,7 @@ struct D2SkillStrc;
 struct D2UnderMouseStrc;
 struct UNIT;
 struct SGAMEDATA;
-typedef uint32_t eD2UnitType;
+typedef uint32_t UNIT_TYPE;
 #ifndef RECON_FPTD_PFN_PlayerModeMoveFn
 #define RECON_FPTD_PFN_PlayerModeMoveFn
 typedef void (__fastcall *PFN_PlayerModeMoveFn)(::SGAMEDATA * pGame, struct UNIT * pUnit, DWORD nModeIndex, int32_t nX, int32_t nY);
@@ -34,7 +34,7 @@ typedef void (__fastcall *PFN_PlayerModeStartFn)(::SGAMEDATA * pGame, struct UNI
 #endif
 #ifndef RECON_FPTD_pfnPlayerModeNetMsg
 #define RECON_FPTD_pfnPlayerModeNetMsg
-typedef void (__fastcall *pfnPlayerModeNetMsg)(::SGAMEDATA * pGame, struct UNIT * pUnit, struct D2ClientStrc * pClient, int32_t nModeIndex);
+typedef void (__fastcall *pfnPlayerModeNetMsg)(::SGAMEDATA * pGame, struct UNIT * pUnit, struct SCLIENT * pClient, int32_t nModeIndex);
 #endif
 
 // Data types
@@ -66,7 +66,7 @@ struct D2PlayerModeFnPairStrc {
 #ifndef D2_DEFINED_D2PlayerModeNetMsgStrc
 #define D2_DEFINED_D2PlayerModeNetMsgStrc
 struct D2PlayerModeNetMsgStrc {
-    /* 0x00 */ void (__fastcall *pfnSend)(::SGAMEDATA *, struct UNIT *, struct D2ClientStrc *, int32_t); // Handler that sends the net message for this player animation mode
+    /* 0x00 */ void (__fastcall *pfnSend)(::SGAMEDATA *, struct UNIT *, struct SCLIENT *, int32_t); // Handler that sends the net message for this player animation mode
     /* 0x04 */ int32_t nMoveModeByte; // Mode byte sent in packet 0x0F PlayerMove (read as a byte by SendPlayerMoveOrObject / SendPlayerMove / SendPlayerStop)
     /* 0x08 */ int32_t nObjModeByte; // Mode byte sent in packet 0x10 CharToObj; equals nMoveModeByte except for the move/stop modes, where it is one higher
 };

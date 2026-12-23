@@ -6,7 +6,7 @@
 #include "Redivivus/Server/test/engine/d2game_items/items_fixture.h"
 
 #include "Source/globals/globals.h"
-#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/SCLIENT.h"
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Common/D2UnitStrc.h"
 #include "Source/D2Common/Inventory/Inventory.h"
@@ -26,8 +26,8 @@ namespace D2GamePlayer2Interact {
 namespace Player = D2Game::PLAYER::Player;
 namespace SUnit = D2Game::UNIT::SUnit;
 
-bool Interacting(UNIT * pUnit, eD2UnitType * peType = nullptr, uint32_t * pnGuid = nullptr) {
-    eD2UnitType eType = NUM_UNITTYPE;
+bool Interacting(UNIT * pUnit, UNIT_TYPE * peType = nullptr, uint32_t * pnGuid = nullptr) {
+    UNIT_TYPE eType = NUM_UNITTYPE;
     uint32_t nGuid = 0;
     const BOOL bHas = SUnit::GetInteractInfo(pUnit, &eType, &nGuid);
     if (peType) {
@@ -66,7 +66,7 @@ TEST_CASE("d2game player: cancelling a Horadric Cube interaction closes it and t
     // CancelInteraction with the cube (ItemsTxt code "box ", 0x20786f62): CubeOnCubeInteractionEnd
     // clears the interaction and 0x62 names the cube (type 4).
     SUnit::SetInteractInfo(pUnit, UNIT_ITEM, nCube);
-    eD2UnitType eType = NUM_UNITTYPE;
+    UNIT_TYPE eType = NUM_UNITTYPE;
     uint32_t nGuid = 0;
     REQUIRE(Interacting(pUnit, &eType, &nGuid));
     CHECK(eType == UNIT_ITEM);

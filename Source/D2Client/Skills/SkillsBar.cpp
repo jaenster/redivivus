@@ -538,7 +538,7 @@ static void __stdcall sUpdateSkillMissilePosition(D2SkillStrc * pSkill, int32_t 
 // Teleport/leap landing fixup: removes stale collision at the target tile and resets the unit's dynamic-path collision type, pattern and path type.
 // 1.14d mac: 00088993
 static void __stdcall sPathResetCollisionOnLanding(::UNIT * pUnit, int32_t nX, int32_t nY) {
-    eD2UnitType eUnitTypeLocal = !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit);
+    UNIT_TYPE eUnitTypeLocal = !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit);
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
     ROOM* pRoom2 = D2Common::Units::UnitGetRoom(pUnit);
     if (!(pDynamicPath && pRoom2)) {
@@ -753,7 +753,7 @@ BOOL __fastcall CltStFuncFindTeleportPositionForTarget(::UNIT * pUnit, eD2Skills
 // Client skill CltDoFunc for the Barbarian Leap/Leap-Attack: drives target acquisition, cast sound, and the leap arc particle. On the sound/init pass (skill flag 0x100) plays the cast sound, resolves the leap target from GetParam3/4 or finds the closest target, faces it and plays the appropriate hit-class cast sound. Depending on the skill flags, either arms a pending state (flag 0x1000) or sets up the leap path and creates the leap arc particle (InitLeapPath / CreateLeapArcParticle); the flag-2 branch plays the landing skill sound at the server-path destination. Returns TRUE when it performed work.
 // 1.14d mac: 0008921d
 BOOL __fastcall CltDoFuncBarLeapAttackArcParticle(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    eD2UnitType eUnitType;
+    UNIT_TYPE eUnitType;
     ::UNIT* pTargetUnit;
     int32_t nDestX;
     int32_t nDestY;
@@ -849,7 +849,7 @@ void __fastcall DrawUnitAtRotatedAngle(::UNIT * pUnit, uint32_t nGamma, int32_t 
 // @sourcefile .\SKILLS\SkillsBar.cpp
 // 1.14d mac: 00089505
 BOOL __fastcall CltStFuncCalcWhirlwindDestViaPathfind(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    eD2UnitType eUnitType = D2Common::Units::GetTypeInline(pUnit);
+    UNIT_TYPE eUnitType = D2Common::Units::GetTypeInline(pUnit);
     if (eUnitType != UNIT_PLAYER && eUnitType != UNIT_MONSTER) {
       return 0;
     }

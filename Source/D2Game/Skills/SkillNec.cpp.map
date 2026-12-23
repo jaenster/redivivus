@@ -1113,7 +1113,7 @@
         "D2PoolManagerStrc",
         "D2StatListExStrc",
         "UNIT",
-        "eD2UnitType"
+        "UNIT_TYPE"
       ],
       "dh": "dcb79678",
       "paramStorage": [
@@ -1329,7 +1329,7 @@
         "SGAMEDATA",
         "eD2Skills",
         "eD2UnitStat",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "int64_t",
         "uint32_t"
@@ -1445,7 +1445,7 @@
         "UNIT",
         "SGAMEDATA",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -1534,7 +1534,7 @@
         "D2DamageStrc",
         "D2SkillCallbackContextStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -1709,7 +1709,7 @@
         "CreateUnitNode"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2MonsterCastPetHeadStrc",
         "D2SkillsTxt",
         "UNIT",
@@ -1770,15 +1770,15 @@
         "CreateUnitNode"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2MonsterCastPetStrc",
         "ROOM",
         "D2SkillsTxt",
         "UNIT",
         "SGAMEDATA",
-        "eD2BodyLoc",
+        "EINVBODYLOC",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "d23b05d6",
@@ -1837,7 +1837,7 @@
         "POINT",
         "SGAMEDATA",
         "eD2CollisionShapeType",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "9cd6a5b5",
@@ -1879,7 +1879,7 @@
         "UNIT",
         "SGAMEDATA",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "b0b77f25",
@@ -2002,7 +2002,7 @@
         "UNIT",
         "SGAMEDATA",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -2115,7 +2115,7 @@
         "UNIT",
         "SGAMEDATA",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -2255,7 +2255,7 @@
         "UNIT",
         "SGAMEDATA",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -2325,7 +2325,7 @@
         "UNIT",
         "SGAMEDATA",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -2454,7 +2454,7 @@
         "UNIT",
         "SGAMEDATA",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"

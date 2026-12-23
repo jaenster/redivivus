@@ -7,7 +7,7 @@
 // form against the client's cached D2PlayerBasicsData and adds the gold and experience deltas.
 #include "Redivivus/Server/test/engine/d2game_player2/msg_common.h"
 
-#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/SCLIENT.h"
 #include "Source/D2Common/Path/DynamicPath.h"
 #include "Source/D2Common/Skills/Skills.h"
 

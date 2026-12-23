@@ -569,7 +569,7 @@
         "D2QuestDataStrc",
         "UNIT *",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint8_t"
       ],

@@ -30,7 +30,7 @@
 #include "Source/D2Common/DataTbls/ObjectTbls.h"
 #include "Source/D2Common/DataTbls/OverlayTbls.h"
 #include "Source/D2Common/DataTbls/TokTbls.h"
-#include "Source/D2Common/Drlg/D2DrlgActStrc.h"
+#include "Source/D2Common/Drlg/ACT.h"
 #include "Source/D2Common/Drlg/Preset.h"
 #include "Source/D2Common/Inventory/Inventory.h"
 #include "Source/D2Common/Items/Items.h"
@@ -363,9 +363,9 @@ void __fastcall FreeGfxNodeList(D2GfxUtilNodeStrc * * ppListHead, int * pnBytesA
     *ppListHead = 0;
 }
 
-// NOTE: Register param types inferred (medium confidence): pUnitStrc (ECX): UNIT *, eUnitType (EDX): eD2UnitType
+// NOTE: Register param types inferred (medium confidence): pUnitStrc (ECX): UNIT *, eUnitType (EDX): UNIT_TYPE
 // 1.14d mac: 00069d8c
-int32_t __fastcall GetUnitToken(::UNIT * pUnitStrc, eD2UnitType eUnitType, int nId) {
+int32_t __fastcall GetUnitToken(::UNIT * pUnitStrc, UNIT_TYPE eUnitType, int nId) {
     D2ObjTypeTxt* pTokenLine;
     switch (eUnitType) {
       case UNIT_PLAYER:
@@ -674,7 +674,7 @@ BOOL __fastcall UnitHasAnimMode(::UNIT * pUnit, uint32_t nMode) {
       return 0;
     }
 
-    eD2UnitType eType = GetTypeInline(pUnit);
+    UNIT_TYPE eType = GetTypeInline(pUnit);
     nClassId = GetClassIdInline(pUnit);
     int32_t nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     D2Common::Skills::GetStateTransformGfx(pUnit, &eType, &nClassId, &nAnimMode, ".\\ENGINE\\GfxUtil.cpp", 0x25b);
@@ -722,7 +722,7 @@ BOOL __fastcall UnitHasAnimMode(::UNIT * pUnit, uint32_t nMode) {
     return 0;
 }
 
-static int32_t __stdcall sGetNumDirectionsForUnit(::UNIT * pUnit, eD2UnitType eUnitType, int32_t nMode, int32_t nClassId) {
+static int32_t __stdcall sGetNumDirectionsForUnit(::UNIT * pUnit, UNIT_TYPE eUnitType, int32_t nMode, int32_t nClassId) {
     D2MonStats2Txt* pMonStats2;
     D2MonsterCofStatusEntryStrc* nModeStatus;
     D2MissilesTxt* pMissilesTxt;
@@ -886,7 +886,7 @@ static void __stdcall sUpdateDirectionForMode(uint32_t nDirection, int32_t nAnim
       return;
     }
 
-    eD2UnitType eType = GetTypeInline(pUnit);
+    UNIT_TYPE eType = GetTypeInline(pUnit);
     nClassId = GetClassIdInline(pUnit);
 
     nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
@@ -951,7 +951,7 @@ BOOL __fastcall GetEtherealTransparency(::UNIT * pUnit, int32_t nComponent, uint
     int nPlayerFade;
     ::UNIT* pValue;
     D2InventoryStrc* pInventory;
-    eD2UnitType eUnitType = Source::ClientEngine::GetEffectiveUnitType(pUnit);
+    UNIT_TYPE eUnitType = Source::ClientEngine::GetEffectiveUnitType(pUnit);
     switch (eUnitType) {
       case UNIT_PLAYER:
         {
@@ -1202,7 +1202,7 @@ static D2_FORCEINLINE D2InventoryStrc* GFXUTIL_GetCompositeInventory(::UNIT* pUn
 // @sourcefile .\ENGINE\GfxUtil.cpp
 static BOOL __stdcall sBuildCofParams(::UNIT * pUnit, D2GfxDataStrc * pGfxData, int32_t pEquipContext, int * pOutItemClassId)
 {
-    eD2UnitType eUnitType = NUM_UNITTYPE;
+    UNIT_TYPE eUnitType = NUM_UNITTYPE;
     if (pUnit) {
       eUnitType = UnitGetType(pUnit);
       int nClassId = UnitGetClass(pUnit);

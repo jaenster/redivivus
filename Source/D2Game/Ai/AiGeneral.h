@@ -20,7 +20,7 @@ struct D2MapAIStrc;
 struct D2MonsterAiCmdStrc;
 struct UNIT;
 struct SGAMEDATA;
-typedef uint32_t eD2UnitType;
+typedef uint32_t UNIT_TYPE;
 #ifndef RECON_FPTD_pfnMinionForEachCallback
 #define RECON_FPTD_pfnMinionForEachCallback
 typedef void (__fastcall *pfnMinionForEachCallback)(struct UNIT * pMinion, void * pContext, void * pArgument);
@@ -58,7 +58,7 @@ struct D2MonsterAiCmdStrc * __fastcall FindMonsterAiCmd(struct UNIT * pUnit, int
 void __fastcall CreateAiCmdAndFill(::SGAMEDATA * pGame, struct UNIT * pMonster, struct D2MonsterAiCmdStrc * pArgs);
 struct D2MonsterAiCmdStrc * __fastcall CreateCmdIfNotExists(::SGAMEDATA * pGame, struct UNIT * pUnit, int nId, int32_t nId2);
 struct D2MapAIStrc * * __stdcall GetMonsterMapAi(struct UNIT * pMonster);
-void __fastcall AssignMinionOwner(::SGAMEDATA * pGame, struct UNIT * pUnit, int32_t nOwnerGUID, eD2UnitType eOwnerType, int32_t bIsLeader, BOOL bTransferBoss);
+void __fastcall AssignMinionOwner(::SGAMEDATA * pGame, struct UNIT * pUnit, int32_t nOwnerGUID, UNIT_TYPE eOwnerType, int32_t bIsLeader, BOOL bTransferBoss);
 void __fastcall GetOwnerData(struct UNIT * pUnit, uint32_t * pnOwnerGUID, int * peOwnerType);
 // Returns the owner unit for a monster. Walks pMonsterData->pAiGeneralOrClientFlags.pAiGeneral->pGame to call FindUnitFromTable with the owner's type and GUID.
 struct UNIT * __fastcall GetOwnerUnit(struct UNIT * pUnit);
@@ -74,8 +74,8 @@ void __fastcall FreeAiOfMinionsLessSafe(struct UNIT * pUnit);
 void __fastcall ClearMinionList(::SGAMEDATA * pGame, struct D2MonsterDataMinionList * pMinionList);
 // Iterates all minions in pUnit's owner's pMinionList and calls pfnProc(pArgument) for each resolved minion unit. Validates pfnProc via IsBadCodePtr first — halts with an unrecoverable error if the pointer is bad. Traverses owner->pMinionList and calls the callback only when the minion unit resolves successfully.
 void __fastcall CallForEachMinion(struct UNIT * pUnit, void * pContext, void * pArgument, pfnMinionForEachCallback pfnProc);
-void __fastcall GetAndRemoveMinionList(struct UNIT * pUnit, int * pOwnerId, eD2UnitType * pType, uint32_t * nFlagBit1, uint32_t * nFlagBit2, struct D2MonsterDataMinionList * * pMinionList);
-void __fastcall ReplaceMinionList(::SGAMEDATA * pGame, struct UNIT * pUnit, int32_t nUnitGUID, eD2UnitType eUnitType, int32_t bIsLeader, BOOL bTransferBoss, struct D2MonsterDataMinionList * pMinionList);
+void __fastcall GetAndRemoveMinionList(struct UNIT * pUnit, int * pOwnerId, UNIT_TYPE * pType, uint32_t * nFlagBit1, uint32_t * nFlagBit2, struct D2MonsterDataMinionList * * pMinionList);
+void __fastcall ReplaceMinionList(::SGAMEDATA * pGame, struct UNIT * pUnit, int32_t nUnitGUID, UNIT_TYPE eUnitType, int32_t bIsLeader, BOOL bTransferBoss, struct D2MonsterDataMinionList * pMinionList);
 // Conditionally manages minion ownership based on AI flags 1 and 2. If flag 1 is set and flag 2 is NOT set, detaches all minions from the owner (resets their nOwnerGUIDEx to -1). If both flags are set, calls AddMinionToAi instead. No-ops when flag 1 is clear.
 void __fastcall RemoveMinionsFromAiIfFlag1Set2Not(struct UNIT * pUnit);
 int32_t __fastcall GetMinionSpawnClassId(struct UNIT * pUnit);

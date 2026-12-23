@@ -249,7 +249,7 @@
       "usedTypes": [
         "D2ObjTypeTxt",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "980167b3",
@@ -524,7 +524,7 @@
         "D2MonStats2Txt",
         "D2ObjectsTxt",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -563,7 +563,7 @@
         "D2MonStats2Txt",
         "D2MonsterCofStatusEntryStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -868,7 +868,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint8_t"
       ],
@@ -1019,7 +1019,7 @@
         "D2InventoryStrc",
         "D2ItemsTxt",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -1067,7 +1067,7 @@
       "usedTypes": [
         "D2InventoryStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint8_t"
       ],
@@ -1183,7 +1183,7 @@
         "D2ItemsTxt",
         "UNIT",
         "GFXUTIL_BuildCofParams_Slotmc",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"

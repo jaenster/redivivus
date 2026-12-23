@@ -8,7 +8,7 @@
 #include "Redivivus/Server/test/engine/d2game_players/player_fixture.h"
 
 #include "Source/globals/globals.h"
-#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/SCLIENT.h"
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Common/D2UnitStrc.h"
 #include "Source/D2Common/Inventory/Inventory.h"
@@ -240,7 +240,7 @@ TEST_CASE("d2game scmd: item senders 0x9D and 0x9C head each starter item's bits
     t.Drain();
     // 0x9D ITEMUNITEX: action @1, length @2 (the whole packet), component @3, item guid @4, owner type
     // @8, owner guid @9, bitstream from 13. One packet per call for an item with nothing socketed.
-    typedef void(__fastcall * UnitExSender)(D2ClientStrc *, UNIT *, UNIT *, eD2ItemFlag);
+    typedef void(__fastcall * UnitExSender)(SCLIENT *, UNIT *, UNIT *, eD2ItemFlag);
     struct UnitEx {
         UnitExSender fn;
         uint8_t nAction;
@@ -269,7 +269,7 @@ TEST_CASE("d2game scmd: item senders 0x9D and 0x9C head each starter item's bits
         // serialises to the same bitstream in both forms.
         SCmd::SendItemEquip(t.pClient, t.pUnit, pItem, (eD2ItemFlag)0);
         const std::vector<uint8_t> a9d = t.Drain();
-        typedef void(__fastcall * ExSender)(D2ClientStrc *, UNIT *, UNIT *, eD2ItemFlag);
+        typedef void(__fastcall * ExSender)(SCLIENT *, UNIT *, UNIT *, eD2ItemFlag);
         struct Ex {
             ExSender fn;
             uint8_t nAction;
@@ -361,7 +361,7 @@ TEST_CASE("d2game clients: guild, hotkey, golem and status fields round trip") {
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer t(6, "ClientFields");
     REQUIRE(t.Ok());
-    D2ClientStrc * c = t.pClient;
+    SCLIENT * c = t.pClient;
     char szTag[4] = "XYZ";
     char szOut[32];
     Clients::SetGuildTag(c, szTag);
@@ -428,7 +428,7 @@ TEST_CASE("d2game clients: status flags and quest progress") {
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer t(6, "ClientStatus");
     REQUIRE(t.Ok());
-    D2ClientStrc * c = t.pClient;
+    SCLIENT * c = t.pClient;
     // The fixture joins as an expansion character: status bit 0x20.
     CHECK(Clients::TestFileFlags(c, 0x20) == 0x20);
     CHECK(Clients::TestFileFlags(c, 0x04) == 0);
@@ -473,7 +473,7 @@ TEST_CASE("d2game clients: the id and name tables find the joined client") {
     CHECK(Clients::QServerIsClientAllowedToJoin(t.nClientId, 4) == 1);
     CHECK(Clients::QServerIsClientAllowedToJoin(t.nClientId, 3) == 0);
     bool bFound = false;
-    for (D2ClientStrc * p = Clients::GetFirstClientOfGame(t.pGame); p; p = Clients::GetNext(p)) {
+    for (SCLIENT * p = Clients::GetFirstClientOfGame(t.pGame); p; p = Clients::GetNext(p)) {
         bFound = bFound || p == t.pClient;
     }
     CHECK(bFound);

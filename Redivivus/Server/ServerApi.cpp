@@ -24,7 +24,7 @@
 #include <ctime>
 
 #include "Source/globals/globals.h"
-#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/SCLIENT.h"
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Game/D2Game.h"  // D2SCmdChatStartStrc
 #include "Source/D2Game/Game/Clients.h"
@@ -807,9 +807,9 @@ RD_SERVER_API rd_result RD_CALL rd_game_close(rd_server * pServer, rd_game_id nG
     // Each player leaves as a dropped connection does (DisconnectClient: the leave
     // event to the others, the save, the realm's leave, the connection closed); then the
     // empty game goes the way the engine's own idle cleanup sends it.
-    D2ClientStrc * pClient = pGame->pClient;
+    SCLIENT * pClient = pGame->pClient;
     while (pClient) {
-        D2ClientStrc * pNext = pClient->pNext;
+        SCLIENT * pNext = pClient->pNext;
         GS::DisconnectClient(pGame, pClient, 0);
         pClient = pNext;
     }
@@ -939,7 +939,7 @@ RD_SERVER_API rd_result RD_CALL rd_player_message(rd_server * pServer, const cha
     if (!pGame) {
         return RD_ERR_NOT_FOUND;
     }
-    D2ClientStrc * pClient = D2Game::GAME::Clients::GetClientFromGmeByClientId(pGame, nClientId);
+    SCLIENT * pClient = D2Game::GAME::Clients::GetClientFromGmeByClientId(pGame, nClientId);
     if (!pClient || pClient->ConnectionState != 4) {  // 4: in the game, its unit placed
         GS::Unlock(pGame);
         return RD_ERR_NOT_FOUND;

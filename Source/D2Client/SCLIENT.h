@@ -83,9 +83,9 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ClientVisibilityBufferStrc {
 }; D2_PACKED_END
 
 #endif // D2_DEFINED_D2ClientVisibilityBufferStrc
-#ifndef D2_DEFINED_D2ClientStrc
-#define D2_DEFINED_D2ClientStrc
-D2_PACKED_BEGIN struct __attribute__((packed)) D2ClientStrc {
+#ifndef D2_DEFINED_SCLIENT
+#define D2_DEFINED_SCLIENT
+D2_PACKED_BEGIN struct __attribute__((packed)) SCLIENT {
     /* 0x000 */ int nClientNo; // Unique client identifier
     /* 0x004 */ int ConnectionState; // 0=init,3=loading,4=inGame,5=actChange
     /* 0x008 */ uint8_t nClass; // Player class ID
@@ -142,9 +142,9 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ClientStrc {
     /* 0x484 */ int dwGolemGUID; // Iron Golem item GUID
     /* 0x488 */ int dwCreateTime; // Character creation timestamp
     /* 0x48C */ D2PlayerBasicsData tPlayerBasics; // held in place: GetPlayerBasicsData returns pClient + 0x48C (LEA 0x539353); 0x1C bytes, pNext follows
-    /* 0x4A8 */ struct D2ClientStrc * pNext; // Next in game client list
-    /* 0x4AC */ struct D2ClientStrc * ptSrvNext; // Next in server bucket by ID
-    /* 0x4B0 */ struct D2ClientStrc * ptSrvByNameNext; // Next in server bucket by name hash
+    /* 0x4A8 */ struct SCLIENT * pNext; // Next in game client list
+    /* 0x4AC */ struct SCLIENT * ptSrvNext; // Next in server bucket by ID
+    /* 0x4B0 */ struct SCLIENT * ptSrvByNameNext; // Next in server bucket by name hash
     /* 0x4B4 */ D2QServerClientStrcExt tQServerExt; // QSERVER-only runtime heartbeat/ping extension block
     /* 0x508 */ int nExpLoss;
     /* 0x50C */ int dwLangId;
@@ -152,4 +152,4 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ClientStrc {
     /* 0x514 */ int unk0x514;
 }; D2_PACKED_END
 
-#endif // D2_DEFINED_D2ClientStrc
+#endif // D2_DEFINED_SCLIENT

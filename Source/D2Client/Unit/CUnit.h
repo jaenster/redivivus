@@ -23,7 +23,7 @@ struct D2ServerCmdStrc;
 struct D2SkillStrc;
 struct UNIT;
 typedef uint32_t eD2Skills;
-typedef uint32_t eD2UnitType;
+typedef uint32_t UNIT_TYPE;
 typedef uint32_t eOverlayId;
 #ifndef RECON_FPTD_fnUnitIterCallback
 #define RECON_FPTD_fnUnitIterCallback
@@ -35,8 +35,8 @@ namespace D2Client::UNIT::CUnit {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-struct UNIT * __fastcall UnitGetFromId(int32_t nUnitGUID, eD2UnitType eUnitType);
-struct UNIT * __fastcall FindServerSideUnit(int32_t nUnitGUID, eD2UnitType eUnitType);
+struct UNIT * __fastcall UnitGetFromId(int32_t nUnitGUID, UNIT_TYPE eUnitType);
+struct UNIT * __fastcall FindServerSideUnit(int32_t nUnitGUID, UNIT_TYPE eUnitType);
 struct UNIT * __fastcall MissileGetOwnerUnit(struct UNIT * pUnit);
 // Thunk callback for sIterateHashTableWithCallback. Receives unit pointer in ECX and forwards to ClearChangedStatFlags. Called at end of UpdateUnitGfxState to clear changed-stat dirty flags on all client-side units (players, missiles, server units).
 void __fastcall ClearChangedStatFlagsThunk(struct UNIT * pUnit);
@@ -51,7 +51,7 @@ uint32_t __fastcall IsSelected(struct UNIT * pUnit);
 // TRUE when pUnit->eUnitType is UNIT_PLAYER or UNIT_MONSTER; halts (CUnit.cpp line 1939) on NULL.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 BOOL __fastcall IsPlayerOrMonster(struct UNIT * pUnit);
-void __fastcall SetTargetByTypeAndGUID(struct UNIT * pUnit, eD2UnitType eUnitType, int32_t nTargetGUID);
+void __fastcall SetTargetByTypeAndGUID(struct UNIT * pUnit, UNIT_TYPE eUnitType, int32_t nTargetGUID);
 void __fastcall FacePlayer(struct UNIT * pUnit);
 // Rotates the local player unit to face pUnit when the player is in Neutral or TownNeutral anim mode. Reads pUnit's position (static or dynamic path) and calls SetDirectionToTarget on the player's dynamic path. No-ops if the player is moving or has no dynamic path (halts fatally on null path).
 void __fastcall TurnPlayerToFaceUnit(struct UNIT * pUnit);
@@ -103,16 +103,16 @@ void __stdcall UpdateUnitGfxState();
 void __fastcall FaceTarget(struct UNIT * pUnit, int32_t bImmediate);
 // Determines whether pUnit may interact with / target pUnit2 (hostility & targetability check). Returns nonzero if interaction allowed, 0 if not. Resolves pets to their player owner via RosterPets::GetRosterOwnerGUID and charmed/owned units. In town: only allows player-vs-player when CheckPlayerCanLoot permits looting a dead party member. Out of town: rejects self/same-unit; player-vs-player uses loot rights then PlayerList party flag (8); against monsters consults MonStats2 alSel/noSel flags (always-selectable / never-selectable); players may always interact with items and objects; otherwise falls back to Path::IsAllyOf (returns true only if NOT an ally). Also blocks a player from interacting with an enemy pet they don't own.
 uint32_t __fastcall CanInteractWith(struct UNIT * pUnit, struct UNIT * pUnit2);
-void __fastcall RemoveObjectFromServerObjectTable(uint32_t nUnitGUID, eD2UnitType eUnitType);
+void __fastcall RemoveObjectFromServerObjectTable(uint32_t nUnitGUID, UNIT_TYPE eUnitType);
 void __fastcall RemoveFromClientHashTable(uint32_t dwUnitGUID, int32_t nUnitType);
-struct UNIT * __fastcall CreateWarp(int32_t nUnitGUID, int32_t nClassId, int32_t nX, int32_t nY, eD2UnitType eUnitType, int32_t nItemAnimMode);
+struct UNIT * __fastcall CreateWarp(int32_t nUnitGUID, int32_t nClassId, int32_t nX, int32_t nY, UNIT_TYPE eUnitType, int32_t nItemAnimMode);
 // Allocates and fully initialises a new player unit: sets class/GUID/expansion flag, finds the room at (nX,nY), seeds the unit RNG from the room seed, calls JoinRoomSetup + InitUnitGfx + UpdateAnimSpeed, finalises insertion into the hash table, then sets the player name. Returns the new unit or null on failure.
 // @sourcefile .\UNIT\CUnit.cpp
 struct UNIT * __fastcall CreatePlayer(int32_t nUnitGuid, int32_t nClassId, int32_t nX, int32_t nY, char * szName);
-struct UNIT * __fastcall CreateObject(int32_t nUnitGUID, int32_t nClassId, int32_t nX, int32_t nY, eD2UnitType eUnitType, int32_t nUnused, int32_t nState, uint8_t nInteraction);
+struct UNIT * __fastcall CreateObject(int32_t nUnitGUID, int32_t nClassId, int32_t nX, int32_t nY, UNIT_TYPE eUnitType, int32_t nUnused, int32_t nState, uint8_t nInteraction);
 // Client-side monster unit creation from a network create-monster packet. 00466723 is MOV EAX,ESI immediately before the epilogue: it returns the unit it made, and 0045f40c stores that into ESI and tests it. Typed void, the created monster was thrown away and sSCmd_NewMonsterEx read an uninitialised pUnit. The SIXTH parameter is real: 00466429 is CMP dword ptr [EBP+0x14],EBX - a client-unit flag at Stack[0x10]. Omitting it made the reconstruction read it as an uninitialised local and take the wrong branch.
 struct UNIT * __fastcall CreateMonster(struct D2CreateMonsterUnitStrc * pCreateData, uint8_t * pItemSeed, uint8_t * pMonUModList, uint16_t nNameSeed, int16_t nBossId, int32_t bClientUnit);
-struct UNIT * __fastcall CreateMissileOrMonster(int32_t nMonstatId, int32_t nX, int32_t nY, eD2UnitType eUnitType, int32_t nItemAnimMode);
+struct UNIT * __fastcall CreateMissileOrMonster(int32_t nMonstatId, int32_t nX, int32_t nY, UNIT_TYPE eUnitType, int32_t nItemAnimMode);
 void __fastcall CreateUnitsForMissiles(struct ROOM * pRoom);
 // Client-side hit-test: determines whether a screen-space click at (nClickX,nClickY) lands on the given unit and whether that unit is a valid selection/interaction target for the local player. Honors split-screen border halves, skips uninteractable/hidden units, validates interactability (CanInteractWith / owned-pet / allied / active-skill select proc), then performs geometric containment using monster hit-test rectangle (monstats2 noGfxHitTest box), object collision/door sprite bounds, item run-mode + hold-alt rules, warp click areas, or per-piece sprite-bounds iteration for multi-piece gfx. Returns nonzero if the click selects the unit, 0 otherwise. pObjectsTxt out-param scratch.
 // @sourcefile .\UNIT\CUnit.cpp

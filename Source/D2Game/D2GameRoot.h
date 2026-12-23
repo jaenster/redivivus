@@ -15,29 +15,29 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2ClientStrc;
-struct D2DrlgActStrc;
+struct SCLIENT;
+struct ACT;
 struct D2QuestDataStrc;
 struct ROOM;
 struct D2StatListExStrc;
 struct UNIT;
 struct SGAMEDATA;
 typedef uint32_t eD2States;
-typedef uint32_t eD2UnitType;
+typedef uint32_t UNIT_TYPE;
 
 namespace D2Game {
 
 // Function declarations
 // Sets the global DontNoSafeGameBool flag. When true, suppresses game-save on exit; used to mark games that should not persist (e.g. aborted/error states).
 void __fastcall PlayerSaveEnableSaveFileWriting(BOOL bEnable);
-struct UNIT * __stdcall QServerFindUnitInFirstActiveGame(eD2UnitType eUnitType, DWORD dwUnitId);
+struct UNIT * __stdcall QServerFindUnitInFirstActiveGame(UNIT_TYPE eUnitType, DWORD dwUnitId);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-void __fastcall GetSaveCompleteClient(struct D2ClientStrc * pClient, struct D2ClientStrc * * ppClientOut);
+void __fastcall GetSaveCompleteClient(struct SCLIENT * pClient, struct SCLIENT * * ppClientOut);
 // Callback for iterating active clients: if *ppActiveClient is 0 (not yet assigned), writes pClient into *ppActiveClient. Used as a visitor to capture the first active client slot index.
-void __fastcall GetFirstActiveClient(struct D2ClientStrc * pClient, struct D2ClientStrc * * ppActiveClient);
+void __fastcall GetFirstActiveClient(struct SCLIENT * pClient, struct SCLIENT * * ppActiveClient);
 int __stdcall QServerCountClientsWithStatusFlag0x20Thunk();
-struct D2DrlgActStrc * __stdcall QServerGetActFromFirstActiveGame(int32_t nActIndex);
+struct ACT * __stdcall QServerGetActFromFirstActiveGame(int32_t nActIndex);
 // Counts the units in pUnitList[UNIT_MONSTER] (128 hash chains, GetNextUnit) of the first active game, then LeaveCriticalSectionLastGameServer; halts (line 123) when there is no game.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 int __stdcall QServerCountMonstersInFirstActiveGame();

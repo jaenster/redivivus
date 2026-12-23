@@ -25,7 +25,7 @@ static BOOL __stdcall sDrlgRoomCheckUnitPosition(int32_t bHaltIfPresent, ROOM * 
     D2DrlgRoomCoordsStrc roomCoords;
     int nRoomXStart;
     DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &roomCoords);
-    eD2UnitType eUnitType = UnitGetType(pUnit);
+    UNIT_TYPE eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nUnitX = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -220,7 +220,7 @@ BOOL __stdcall DrlgRoomIsUnitInRoom(ROOM * pRoom, UNIT * pUnit) {
 
 // DrlgRoomAddUnitToRoomList - Core function that prepends a unit to a room's unit linked list. Checks collision flags, links via pRoomFirstUnit, increments allied count for players/allied monsters.
 // 1.14d mac: 0018e0b4
-BOOL __stdcall DrlgRoomAddUnitToRoomList(UNIT * pUnit, ROOM * pRoom, eD2UnitType nUnitType) {
+BOOL __stdcall DrlgRoomAddUnitToRoomList(UNIT * pUnit, ROOM * pRoom, UNIT_TYPE nUnitType) {
     BOOL _bValid;
     bool bValid;
     UNIT** ppUnitList;
@@ -343,7 +343,7 @@ void __stdcall DrlgRoomClearUnitRoomLink(UNIT * pUnit) {
       exit(-1);
     }
 
-    eD2UnitType eUnitType = UnitGetType(pUnit);
+    UNIT_TYPE eUnitType = UnitGetType(pUnit);
     if (eUnitType != UNIT_OBJECT && ((int)eUnitType <= 3 || (int)eUnitType > 5)) {
       PATH::Path::DrlgPathClearPathPosition(pUnit->pPath.pDynamicPath);
       return;

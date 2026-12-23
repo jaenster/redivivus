@@ -92,7 +92,7 @@ TEST_CASE("quests: QUESTS CheckNearbyPrisoners finds a dead 0x1b2 in the unit's 
     CHECK(Q::CheckNearbyPrisoners(pGame, nullptr, tPlayer.pUnit) == 1);
     // single player: the first client's unit stands in before the fallback
     pGame->nGameType = SGAMETYPE_SINGLEPLAYER;
-    D2ClientStrc * pFirst = D2Game::GAME::Clients::GetFirstClientOfGame(pGame);
+    SCLIENT * pFirst = D2Game::GAME::Clients::GetFirstClientOfGame(pGame);
     UNIT * pFirstUnit = pFirst ? D2Game::GAME::Clients::ClientGetControlUnit(pFirst, 0) : nullptr;
     if (pFirstUnit == tPlayer.pUnit) {
         CHECK(Q::CheckNearbyPrisoners(pGame, nullptr, nullptr) == 1);
@@ -124,7 +124,7 @@ TEST_CASE("quests: QUESTS OnMonsterKilled resolves single-player and minion kill
     // single player, no killer: pPlayer = the first client's control unit (00213930)
     const eD2HostGameType eType = pGame->nGameType;
     pGame->nGameType = SGAMETYPE_SINGLEPLAYER;
-    D2ClientStrc * pFirst = D2Game::GAME::Clients::GetFirstClientOfGame(pGame);
+    SCLIENT * pFirst = D2Game::GAME::Clients::GetFirstClientOfGame(pGame);
     UNIT * pFirstUnit = pFirst ? D2Game::GAME::Clients::ClientGetControlUnit(pFirst, 0) : nullptr;
     SpyCalls().clear();
     Q::OnMonsterKilled(pGame, pVictim, nullptr);
@@ -138,7 +138,7 @@ TEST_CASE("quests: QUESTS OnMonsterKilled resolves single-player and minion kill
     REQUIRE(pAi);
     ::SGAMEDATA * pAiGameWas = pAi->pGame;
     const int nOwnerWas = pAi->nOwnerGUIDEx;
-    const eD2UnitType eOwnerTypeWas = pAi->eOwnerTypeEx;
+    const UNIT_TYPE eOwnerTypeWas = pAi->eOwnerTypeEx;
     pAi->pGame = pGame;
     pAi->nOwnerGUIDEx = (int)UnitGetId(tPlayer.pUnit);
     pAi->eOwnerTypeEx = UNIT_PLAYER;

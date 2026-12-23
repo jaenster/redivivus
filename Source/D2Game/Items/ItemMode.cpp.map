@@ -20,7 +20,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "int32_t"
       ],
       "dh": "5a6a00c3",
@@ -48,7 +48,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "int32_t"
       ],
       "dh": "2d296697",
@@ -160,7 +160,7 @@
         "AddOrRemoveItemSkillThunk"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2ItemStatCostTxt",
         "D2MonStatsTxt",
         "D2SUnitEventStrc",
@@ -219,7 +219,7 @@
         "SendItemOnGround"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT"
       ],
       "dh": "ae356e6a",
@@ -249,7 +249,7 @@
         "SendDropItemPacket"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT"
       ],
       "dh": "cf1910ba",
@@ -286,9 +286,9 @@
         "SendSetSpellIcon"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint16_t"
       ],
@@ -390,11 +390,11 @@
         "exit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SkillStrc",
         "UNIT",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "b1da1c8d",
@@ -443,7 +443,7 @@
         "GetRightSkill"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SkillStrc",
         "UNIT",
         "eD2Skills",
@@ -893,7 +893,7 @@
         "ROOM",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint16_t",
         "uint32_t"
       ],
@@ -934,7 +934,7 @@
       "usedTypes": [
         "ROOM",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "b3dc8566",
@@ -1132,7 +1132,7 @@
         "UNIT",
         "SGAMEDATA",
         "eD2ItemTypes",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -1192,13 +1192,13 @@
         "exit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2InventoryStrc",
         "ROOM",
         "UNIT",
         "SGAMEDATA",
         "eD2ItemTypes",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint16_t",
         "uint32_t"
@@ -1249,12 +1249,12 @@
         "exit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2InventoryStrc",
         "ROOM",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint16_t",
         "uint32_t"
@@ -1372,7 +1372,7 @@
       "usedTypes": [
         "D2InventoryStrc",
         "UNIT",
-        "eD2BodyLoc",
+        "EINVBODYLOC",
         "eD2ItemTypes",
         "int32_t",
         "uint32_t"
@@ -1506,7 +1506,7 @@
         "D2InventoryStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2BodyLoc",
+        "EINVBODYLOC",
         "int32_t",
         "uint32_t"
       ],
@@ -1649,7 +1649,7 @@
         "GetOwnerUnit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT"
       ],
       "dh": "e61a7904",
@@ -1698,11 +1698,11 @@
         "SendItemUpdateRequirementsMet"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2InventoryStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2BodyLoc",
+        "EINVBODYLOC",
         "int32_t",
         "uint32_t"
       ],
@@ -1788,7 +1788,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2InventoryStrc",
         "UNIT",
         "SGAMEDATA",
@@ -1834,7 +1834,7 @@
         "DeleteItemFromInventory"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "SGAMEDATA",
         "eD2ItemFlag"
@@ -1913,7 +1913,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SkillStrc",
         "UNIT",
         "eD2Skills",
@@ -1981,14 +1981,14 @@
       ],
       "usedTypes": [
         "D2BitBufferStrc",
-        "D2ClientStrc",
+        "SCLIENT",
         "D2ItemsTxt",
         "D2SkillStrc",
         "UNIT",
         "SGAMEDATA",
         "eD2ItemTypes",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint16_t",
         "uint32_t"
@@ -2051,7 +2051,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2InventoryStrc",
         "UNIT",
         "SGAMEDATA",
@@ -2156,7 +2156,7 @@
         "D2ItemGenContextStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -2367,7 +2367,7 @@
         "D2InventoryStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "8f70d5cf",
@@ -2448,7 +2448,7 @@
         "DeleteItemAndFreeUnit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2InventoryStrc",
         "UNIT",
         "SGAMEDATA",
@@ -2505,7 +2505,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2InventoryStrc",
         "ROOM",
         "UNIT",
@@ -2626,7 +2626,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "SGAMEDATA",
         "eInventoryPage",
@@ -2688,7 +2688,7 @@
       "usedTypes": [
         "D2InventoryStrc",
         "UNIT",
-        "eD2BodyLoc",
+        "EINVBODYLOC",
         "eD2BodyLocDWORD"
       ],
       "dh": "00b94f12",
@@ -2729,7 +2729,7 @@
       "usedTypes": [
         "UNIT",
         "UNIT *",
-        "eD2BodyLoc",
+        "EINVBODYLOC",
         "eD2BodyLocDWORD",
         "eD2ItemTypes",
         "int32_t",
@@ -2968,7 +2968,7 @@
         "sUpdateBookSkillQuantity"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "SGAMEDATA",
         "eD2UnitStat",
@@ -3023,7 +3023,7 @@
         "sUpdateBookSkillQuantity"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "eD2ItemTypes",
         "eD2UnitStat",
@@ -3078,7 +3078,7 @@
         "InitUpdateEventAttachEventSound"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2InventoryStrc",
         "UNIT",
         "SGAMEDATA",
@@ -3127,7 +3127,7 @@
         "sCheckWeaponSkills"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2InventoryStrc",
         "UNIT",
         "SGAMEDATA",
@@ -3172,7 +3172,7 @@
         "SendUpdateItemSkill"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SkillStrc",
         "UNIT",
         "eD2Skills",
@@ -3495,7 +3495,7 @@
         "SendUpdateItemStats"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2StatStrc",
         "UNIT",
         "SGAMEDATA",
@@ -3640,7 +3640,7 @@
         "ROOM",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -3887,7 +3887,7 @@
         "D2InventoryStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2BodyLoc",
+        "EINVBODYLOC",
         "int32_t"
       ],
       "dh": "41e55c6e",
@@ -3972,14 +3972,14 @@
       ],
       "usedTypes": [
         "D2BeltsTxt",
-        "D2ClientStrc",
+        "SCLIENT",
         "D2InventoryStrc",
         "ROOM",
         "UNIT",
         "POINT",
         "SGAMEDATA",
         "eD2ItemFlag",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "eInventoryPage",
         "int32_t",
         "uint32_t",
@@ -4043,7 +4043,7 @@
         "D2InventoryStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2BodyLoc",
+        "EINVBODYLOC",
         "eD2ItemTypes",
         "int32_t",
         "uint32_t"
@@ -4123,7 +4123,7 @@
         "D2InventoryStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2BodyLoc",
+        "EINVBODYLOC",
         "eD2ItemTypes",
         "int32_t",
         "uint32_t"
@@ -4207,7 +4207,7 @@
         "D2InventoryStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2BodyLoc",
+        "EINVBODYLOC",
         "eD2BodyLocDWORD",
         "int32_t"
       ],
@@ -4289,7 +4289,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2InventoryStrc",
         "D2SkillStrc",
         "UNIT",
@@ -4423,7 +4423,7 @@
         "RemoveInventoryItem"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "SGAMEDATA",
         "uint32_t"
@@ -4478,7 +4478,7 @@
         "sConsumeItem"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "SGAMEDATA",
         "eD2ItemAnimMode",
@@ -4604,12 +4604,12 @@
         "exit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SkillStrc",
         "UNIT",
         "SGAMEDATA",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "e2b5ec58",
@@ -4875,7 +4875,7 @@
         "D2InventoryStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2BodyLoc",
+        "EINVBODYLOC",
         "eInventoryPage",
         "int32_t",
         "uint32_t"
@@ -4923,7 +4923,7 @@
         "SetEvent"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "SGAMEDATA",
         "eD2UnitStat",
@@ -5187,7 +5187,7 @@
       "usedTypes": [
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "94b0a01c",
@@ -5237,7 +5237,7 @@
         "RemoveItemIfOnCursor"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "SGAMEDATA",
         "eD2ItemAnimMode",
@@ -5315,7 +5315,7 @@
         "UNIT",
         "SGAMEDATA",
         "eD2ItemTypes",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -5393,7 +5393,7 @@
         "DropItem"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2InventoryStrc",
         "D2ItemsTxt",
         "ROOM",
@@ -5401,7 +5401,7 @@
         "POINT",
         "SGAMEDATA",
         "eD2ItemFlag",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "eInventoryPage",
         "int32_t",
         "uint32_t",
@@ -5551,7 +5551,7 @@
         "D2InventoryStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2BodyLoc",
+        "EINVBODYLOC",
         "eD2ItemTypes",
         "int32_t",
         "uint32_t"

@@ -120,7 +120,7 @@
         "GetMaxDurabilityFromUnit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "SGAMEDATA",
         "int32_t",
@@ -440,7 +440,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdAddToMercenaryListStrc",
         "D2GameNpcStrc",
         "D2HirelingTxt",
@@ -749,11 +749,11 @@
         "SendUpdateItemSkill"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SkillStrc",
         "UNIT",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "48db7e14",
@@ -968,7 +968,7 @@
         "ResetNpcHireListIfEmpty"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GameNpcStrc",
         "D2HirelingHireData",
         "D2MercForHire",
@@ -1021,7 +1021,7 @@
       "usedTypes": [
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -1092,7 +1092,7 @@
         "MercHireAndReplaceMerc"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GameNpcStrc",
         "D2HirelingTxt",
         "D2MercForHire",
@@ -1299,7 +1299,7 @@
       ],
       "usedTypes": [
         "D2BitBufferStrc",
-        "D2ClientStrc",
+        "SCLIENT",
         "D2InventoryStrc",
         "D2UnitDataPlayerStrc",
         "UNIT",
@@ -1368,7 +1368,7 @@
         "SendNpcTransaction"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "SGAMEDATA",
         "int32_t",
@@ -1432,7 +1432,7 @@
         "SendNpcTransaction"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "SGAMEDATA",
         "int32_t",
@@ -1499,7 +1499,7 @@
       ],
       "usedTypes": [
         "D2BitBufferStrc",
-        "D2ClientStrc",
+        "SCLIENT",
         "D2UnitDataPlayerStrc",
         "UNIT",
         "SGAMEDATA",
@@ -1566,7 +1566,7 @@
         "IdentifyItem"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2UnitDataPlayerStrc",
         "UNIT",
         "SGAMEDATA",
@@ -1747,7 +1747,7 @@
         "UNIT",
         "SGAMEDATA",
         "eD2ItemQuality",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -2032,7 +2032,7 @@
         "SendNpcTransaction"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "SGAMEDATA",
         "int32_t",
@@ -2197,7 +2197,7 @@
         "__security_check_cookie"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x",
         "D2GameNpcStrc",
         "D2HirelingTxt",
@@ -2388,14 +2388,14 @@
       "usedTypes": [
         "D2BitBufferStrc",
         "D2BooksTxt",
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GameNpcStrc",
         "D2InventoryStrc",
         "D2LowQualityItemsTxt",
         "D2NpcPlayerInteractionStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2BodyLoc",
+        "EINVBODYLOC",
         "eD2ItemTypes",
         "eD2ServerIncomingStatus",
         "eD2Skills",
@@ -2466,7 +2466,7 @@
         "ROOM",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint16_t"
       ],
@@ -2513,7 +2513,7 @@
         "SendNpcTransaction"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "SGAMEDATA",
         "int32_t",
@@ -2606,7 +2606,7 @@
       ],
       "usedTypes": [
         "D2BitBufferStrc",
-        "D2ClientStrc",
+        "SCLIENT",
         "D2ItemGenContextStrc",
         "D2MonsterAiStrc",
         "ROOM",

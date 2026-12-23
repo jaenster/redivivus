@@ -121,7 +121,7 @@ void __fastcall NpcDeactivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 static bool sKillAndRemoveAncient(::SGAMEDATA * pGame, DWORD nUnitGUID) {
     bool dwKillSuccess;
     bool bKillResult;
-    eD2UnitType eUnitType;
+    UNIT_TYPE eUnitType;
     ::UNIT* pAncientUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, nUnitGUID);
     if (!pAncientUnit) {
       return false;
@@ -683,7 +683,7 @@ static void __stdcall sFireAncientDeathMissile(D2QuestArgStrc * pQuestArg, D2Que
     sSkillArg.nMissileTxtNo = MISSILE_AncientDeathCenter;
     sSkillArg.pOwner = pQuestArg->pTarget;
     sSkillArg.pMissile = sSkillArg.pOwner;
-    eD2UnitType eUnitType = UnitGetType(pAncientUnit);
+    UNIT_TYPE eUnitType = UnitGetType(pAncientUnit);
     int nUnitXValue;
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nUnitXValue = pAncientUnit->pPath.pStaticPath->nPosX;

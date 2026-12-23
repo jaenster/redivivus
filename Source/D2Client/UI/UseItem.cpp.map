@@ -21,7 +21,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2Sounds",
+        "ESOUND",
         "int32_t"
       ],
       "dh": "70f60a2a",
@@ -478,7 +478,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2Sounds",
+        "ESOUND",
         "int32_t",
         "uint8_t"
       ],

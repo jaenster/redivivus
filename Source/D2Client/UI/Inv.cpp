@@ -3216,7 +3216,7 @@ static int32_t __stdcall sClickItemRight(int32_t nMouseX, int32_t nMouseY, uint8
 
     if (D2Common::ITEMS::Items::IsUseable(pItem)) {
       int32_t nPosX;
-      eD2UnitType eUnitType = UnitGetType(pPlayer);
+      UNIT_TYPE eUnitType = UnitGetType(pPlayer);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nPosX = pPlayer->pPath.pStaticPath->nPosX;
       } else if (pPlayer->pPath.pDynamicPath) {

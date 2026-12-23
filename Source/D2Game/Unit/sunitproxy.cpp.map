@@ -997,7 +997,7 @@
         "GetPlayerProxyInventory"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2InventoryStrc",
         "UNIT",
         "SGAMEDATA"

@@ -24,7 +24,7 @@ D2QuestDataStrc * Wanderer(TestPlayer & tPlayer) {
 }
 
 // Frees the units of the type that were not there before (what the case spawned).
-int FreeNewUnits(::SGAMEDATA * pGame, eD2UnitType eType, const std::vector<uint32_t> & aKeep) {
+int FreeNewUnits(::SGAMEDATA * pGame, UNIT_TYPE eType, const std::vector<uint32_t> & aKeep) {
     int n = 0;
     for (uint32_t nGuid : D2GamePlayersTest::UnitGuids(pGame, eType)) {
         if (std::find(aKeep.begin(), aKeep.end(), nGuid) == aKeep.end()) {

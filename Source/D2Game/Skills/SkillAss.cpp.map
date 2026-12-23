@@ -199,7 +199,7 @@
         "eD2Skills",
         "eD2States",
         "eD2UnitStat",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "f0db39f2",
@@ -931,7 +931,7 @@
         "D2PathPointStrc",
         "D2SeedStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "intptr_t",
         "uint32_t",
@@ -1347,7 +1347,7 @@
         "D2SeedStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2BodyLoc",
+        "EINVBODYLOC",
         "eD2Skills",
         "int32_t",
         "int64_t",
@@ -1573,7 +1573,7 @@
         "UNIT",
         "SGAMEDATA",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "eMissilesId",
         "int32_t",
         "uint32_t"
@@ -1697,7 +1697,7 @@
         "SGAMEDATA",
         "eD2MonsterAnimMode",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -2218,7 +2218,7 @@
         "UNIT",
         "SGAMEDATA",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "8263ed60",
@@ -2329,7 +2329,7 @@
         "UNIT",
         "SGAMEDATA",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "b9094c23",
@@ -2642,7 +2642,7 @@
         "D2StatListExStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],

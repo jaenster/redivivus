@@ -17,7 +17,7 @@
 // Forward declarations
 struct D2DrlgGridStrc;
 struct D2DrlgTileDataStrc;
-struct D2RoomExStrc;
+struct DRLG_ROOM;
 
 // Data types
 #ifndef D2_DEFINED_D2DrlgAnimTileGridStrc
@@ -37,13 +37,13 @@ namespace D2Common::Drlg::DrlgAnim {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
 // Scans every cell in the room's grid, looks up the tile in all tile projects, and for any tile whose library flags include bit 0x100 (animated) adds (matchCount-1) to the floor, wall, or roof animated tile counters in pRoomTiles and sets the animated-room flag 0x8000000 on pRoomEx.
-void __fastcall CountAnimTilesFromGrid(struct D2RoomExStrc * pRoomEx, struct D2DrlgGridStrc * pGrid, struct D2DrlgGridStrc * pOrientGrid, int32_t pUnused, int nKillEdgeX, int nKillEdgeY);
-void __fastcall AnimateTiles(struct D2RoomExStrc * pRoomEx);
+void __fastcall CountAnimTilesFromGrid(struct DRLG_ROOM * pRoomEx, struct D2DrlgGridStrc * pGrid, struct D2DrlgGridStrc * pOrientGrid, int32_t pUnused, int nKillEdgeX, int nKillEdgeY);
+void __fastcall AnimateTiles(struct DRLG_ROOM * pRoomEx);
 // AllocAnimatedTiles is file-local to DrlgAnim.cpp (VC8 picks its registers). This forward
 // declaration stands in its place so the declaration count, and with it VC8's symbol phase, stays put.
 struct D2DrlgAnimTilesPhaseMarker;
 // Wrapper calling AllocAnimatedTiles for wall/floor/shadow.
-void __fastcall AllocAnimTiles(struct D2RoomExStrc * pRoomEx, int nFrameStep, struct D2DrlgGridStrc * pWallGrids, int nUnused1, struct D2DrlgGridStrc * pFloorGrids, int nUnused2, struct D2DrlgGridStrc * pRoofGrids);
+void __fastcall AllocAnimTiles(struct DRLG_ROOM * pRoomEx, int nFrameStep, struct D2DrlgGridStrc * pWallGrids, int nUnused1, struct D2DrlgGridStrc * pFloorGrids, int nUnused2, struct D2DrlgGridStrc * pRoofGrids);
 int __fastcall GetOrientationFromIndex(int nAnimIndex);
 // Returns the tile orientation value for a given animation index by indexing the static gnDrlgAnimFrameCounter lookup table. Maps DS1 animation indices to their corresponding DRLG orientation constants.
 int __fastcall MapTileType(int nAnimIndex);

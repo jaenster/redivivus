@@ -15,7 +15,7 @@
 #include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2MonStatsTxt.h"
 #include "Source/D2Common/D2MissilesTxt.h"
-#include "Source/D2Common/Drlg/D2DrlgActStrc.h"
+#include "Source/D2Common/Drlg/ACT.h"
 #include "Source/D2Common/Collision.h"
 #include "Source/D2Common/Seed.h"
 #include "Source/D2Common/Dungeon/Dungeon.h"
@@ -218,14 +218,14 @@ struct D2cScope {
                 break;
             }
             for (const auto & k : tNew) {
-                UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, (eD2UnitType)k.first, k.second);
+                UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, (UNIT_TYPE)k.first, k.second);
                 if (p) {
                     D2Game::UNIT::SUnit::FreeServerUnit(pGame, p);
                 }
             }
         }
         // The rooms loaded during the case, removed as the server removes an idle room.
-        D2DrlgActStrc * pAct = D2cGetWorld()->pRoom->pDrlgAct;
+        ACT * pAct = D2cGetWorld()->pRoom->pDrlgAct;
         const std::set<ROOM *> tOld(tRooms.begin(), tRooms.end());
         const std::vector<ROOM *> tNow = D2cActRooms();
         for (size_t i = tNow.size(); i-- > 0;) {

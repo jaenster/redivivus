@@ -32,7 +32,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint8_t"
       ],
@@ -74,7 +74,7 @@
       "usedTypes": [
         "D2DynamicPathStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -387,7 +387,7 @@
         "D2SkillArgStrc",
         "UNIT",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "eMissilesId",
         "int32_t"
       ],
@@ -610,7 +610,7 @@
         "ROOM",
         "UNIT",
         "D2fpSkillFuncArg",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "fpSkillsFunc",
         "int32_t",
         "uint32_t"
@@ -1088,7 +1088,7 @@
         "eCollisionFlags",
         "eD2PlayerAnimMode",
         "eD2Skills",
-        "eD2Sounds",
+        "ESOUND",
         "eOverlayId",
         "int32_t",
         "uint32_t"
@@ -1534,7 +1534,7 @@
         "D2SkillArgStrc",
         "UNIT",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "eMissilesId",
         "int32_t"
       ],
@@ -1867,7 +1867,7 @@
         "D2SeedStrc",
         "UNIT",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "eMissilesId",
         "int32_t",
         "int64_t",
@@ -1963,7 +1963,7 @@
       "usedTypes": [
         "D2StatListExStrc",
         "UNIT",
-        "eD2UnitType"
+        "UNIT_TYPE"
       ],
       "dh": "aafafd46",
       "paramStorage": [
@@ -2114,7 +2114,7 @@
       "usedTypes": [
         "D2StatListExStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "204554b8",

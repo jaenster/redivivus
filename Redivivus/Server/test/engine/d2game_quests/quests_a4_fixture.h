@@ -9,7 +9,7 @@
 
 #include "Redivivus/Server/test/engine/d2game_players/quests_test_scope.h"
 
-#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/SCLIENT.h"
 #include "Source/D2Common/Collision.h"
 #include "Source/D2Common/DataTbls/ItemTbls.h"
 #include "Source/D2Common/Drlg/Drlg.h"
@@ -51,7 +51,7 @@ inline uint32_t NextClientId() {
 // spawns it at that act's town (Clients.cpp PlacePlayerInRoom: GetTownLevelIdFromAct of pAct[act]).
 struct ActPlayer {
     ::SGAMEDATA * pGame = nullptr;
-    D2ClientStrc * pClient = nullptr;
+    SCLIENT * pClient = nullptr;
     UNIT * pUnit = nullptr;
     uint32_t nClientId = 0;
     int32_t nJoinResult = -1;
@@ -186,7 +186,7 @@ public:
         std::vector<UNIT *> a;
         for (const auto & k : AllUnits(mpGame)) {
             if (k.first == nType && !mtBefore.count(k)) {
-                UNIT * p = SUnit::FindUnitFromTable(mpGame, (eD2UnitType)k.first, k.second);
+                UNIT * p = SUnit::FindUnitFromTable(mpGame, (UNIT_TYPE)k.first, k.second);
                 if (p) {
                     a.push_back(p);
                 }
@@ -227,7 +227,7 @@ public:
                 return;
             }
             for (const auto & k : tNew) {
-                UNIT * p = SUnit::FindUnitFromTable(mpGame, (eD2UnitType)k.first, k.second);
+                UNIT * p = SUnit::FindUnitFromTable(mpGame, (UNIT_TYPE)k.first, k.second);
                 if (!p) {
                     continue;
                 }
@@ -237,7 +237,7 @@ public:
                 }
                 ROOM * pRoom = D2Common::Units::UnitGetRoom(p);
                 if (pRoom) {
-                    D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, (eD2UnitType)k.first, UnitGetId(p));
+                    D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, (UNIT_TYPE)k.first, UnitGetId(p));
                 }
                 SUnit::FreeServerUnit(mpGame, p);
             }
@@ -322,7 +322,7 @@ inline uint32_t Code(const char * sz) {
 
 // A new item of code szCode equipped at eLoc: made by CreateFromTemplate, dropped beside the player,
 // picked to the cursor and equipped without the requirement check (as the items fixture's WearItem).
-inline UNIT * Wear(::SGAMEDATA * pGame, UNIT * pPlayer, const char * szCode, eD2BodyLoc eLoc) {
+inline UNIT * Wear(::SGAMEDATA * pGame, UNIT * pPlayer, const char * szCode, EINVBODYLOC eLoc) {
     const int32_t nClassId = D2Common::DATATBLS::ItemTbls::ItemsConvertItemCodeToItemClassId(Code(szCode));
     if (nClassId < 0) {
         return nullptr;

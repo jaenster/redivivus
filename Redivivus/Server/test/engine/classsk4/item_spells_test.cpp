@@ -24,7 +24,7 @@ std::vector<std::pair<int, uint32_t>> NewOfType(const UnitSet & tBefore, int eTy
         if (k.first != eType || tBefore.count(k)) {
             continue;
         }
-        UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(Game(), (eD2UnitType)eType, k.second);
+        UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(Game(), (UNIT_TYPE)eType, k.second);
         if (p) {
             a.push_back(std::make_pair((int)p->nClassId, k.second));
         }

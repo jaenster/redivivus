@@ -15,7 +15,7 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2ClientStrc;
+struct SCLIENT;
 struct D2ObjectModeArg;
 struct D2ObjectOperateFnArg;
 struct D2ObjectsTxt;
@@ -77,8 +77,8 @@ void __fastcall ObjmodeDispatchChestType(::SGAMEDATA * pGame, struct UNIT * pUni
 void __fastcall ObjmodeUpdateProximityStateMachine(::SGAMEDATA * pGame, struct UNIT * pUnit);
 void __fastcall QuestDispatchObjectActivation(::SGAMEDATA * pGame, struct UNIT * pObject);
 // Sends the current server-side object state to a single client. Emits SCMD 0x0E (ObjectState) with the object's GUID, active flag (bit 1 of eUnitFlags), and current anim mode. For shrine-subclass objects in Neutral mode also sends SCMD 0x4D (UnitCastSkill) carrying the shrine code and the last activating player GUID. For portal-subclass objects sends SCMD 0x60 (TownPortalState).
-void __fastcall SendStateToClient(struct UNIT * pUnit, struct D2ClientStrc * pClient);
-void __fastcall PacketUpdateForClient(::SGAMEDATA * pGame, struct UNIT * pUnit, struct D2ClientStrc * pClient);
+void __fastcall SendStateToClient(struct UNIT * pUnit, struct SCLIENT * pClient);
+void __fastcall PacketUpdateForClient(::SGAMEDATA * pGame, struct UNIT * pUnit, struct SCLIENT * pClient);
 // Object operate-fn of a teleport pad: looks for another object of the victim's classId in the victim's room, then in its adjacent rooms, and warps the operating player to the first one found (sObjmodeWarpPlayerToObject). Always returns 0.
 // @evidence UNIT_OBJECT test 00581c2a, same-classId test 00581c33. Contributor proposal #102; old name kept as a label.
 BOOL __fastcall OperateFuncUseTeleportPad(struct D2ObjectOperateFnArg * pOperation);

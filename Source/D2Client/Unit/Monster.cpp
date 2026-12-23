@@ -2,7 +2,7 @@
 
 #include "Source/D2Client/Unit/Monster.h"
 #include "Source/D2Client/D2ClientRoot.h"
-#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/SCLIENT.h"
 #include "Source/D2Client/D2LightMapStrc.h"
 #include "Source/D2Client/Draw/dLightMap.h"
 #include "Source/D2Client/Engine/Gfx.h"
@@ -34,7 +34,7 @@
 #include "Source/D2Common/D2InventoryStrc.h"
 #include "Source/D2Common/D2MissilesTxt.h"
 #include "Source/D2Common/D2MonStatsTxt.h"
-#include "Source/D2Common/D2RoomExStrc.h"
+#include "Source/D2Common/DRLG_ROOM.h"
 #include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2SeedStrc.h"
 #include "Source/D2Common/D2SkillArgStrc.h"
@@ -48,7 +48,7 @@
 #include "Source/D2Common/DataTbls/ItemStats.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.h"
 #include "Source/D2Common/Dungeon/Dungeon.h"
-#include "Source/D2Common/Drlg/D2DrlgActStrc.h"
+#include "Source/D2Common/Drlg/ACT.h"
 #include "Source/D2Common/Drlg/D2DrlgDeleteStrc.h"
 #include "Source/D2Common/Drlg/D2DrlgStrc.h"
 #include "Source/D2Common/Drlg/Preset.h"
@@ -476,7 +476,7 @@ static void sSpawnRandomAttachedMissile(::UNIT * pUnit) {
       exit(-1);
     }
 
-    eD2UnitType eUnitType = UnitGetType(pUnit);
+    UNIT_TYPE eUnitType = UnitGetType(pUnit);
     eMissilesId nMissileId = gaRandomAttachedMissileIds[nRandMissileIdx];
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nRandMissileIdx = pUnit->pPath.pStaticPath->nPosY;
@@ -1501,7 +1501,7 @@ static void sHandleBurrowTransition(::UNIT * pUnit, int32_t nMsgType) {
     int32_t nPosY;
     int32_t nPosX;
     eCollisionFlags eAddCollisionFlag;
-    eD2UnitType eUnitType;
+    UNIT_TYPE eUnitType;
     if (nMsgType == 0xc) {
       if (pUnit) {
         pUnit->eUnitFlags &= ~(UNITFLAG_ISVALIDTARGET | UNITFLAG_CANBEATTACKED | UNITFLAG_TARGETABLE);
@@ -2497,8 +2497,8 @@ void __fastcall UpdateUnitNameplate(::UNIT * pDynamicPath) {
     uint32_t nDistResult;
     int32_t nClassId;
     int32_t nTargetGUID;
-    eD2UnitType eTargetUnitType;
-    eD2UnitType eUnitType;
+    UNIT_TYPE eTargetUnitType;
+    UNIT_TYPE eUnitType;
     int32_t nZero;
     D2DynamicPathStrc* pUnitDynamicPath;
     if (!pDynamicPath) {

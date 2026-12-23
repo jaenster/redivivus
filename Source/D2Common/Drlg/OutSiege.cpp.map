@@ -20,7 +20,7 @@
       ],
       "usedTypes": [
         "D2DrlgLevelDataWildernessLevel",
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "int32_t"
       ],
       "dh": "11e58a7d",
@@ -48,7 +48,7 @@
       ],
       "usedTypes": [
         "D2DrlgLevelDataWildernessLevel",
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "uint32_t"
       ],
       "dh": "3756d8d1",
@@ -92,7 +92,7 @@
       ],
       "usedTypes": [
         "D2DrlgLevelDataWildernessLevel",
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "uint32_t"
       ],
       "dh": "0d737e48",
@@ -117,7 +117,7 @@
         "GetGridDivisionSize"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "int32_t"
       ],
       "dh": "412d3743",
@@ -149,7 +149,7 @@
       "usedTypes": [
         "D2DrlgGridStrc",
         "D2DrlgLevelDataWildernessLevel",
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2DrlgVertexStrc",
         "int32_t",
         "uint32_t"
@@ -179,7 +179,7 @@
       ],
       "usedTypes": [
         "D2DrlgLevelDataWildernessLevel",
-        "D2DrlgLevelStrc"
+        "DRLG_LEVEL"
       ],
       "dh": "0da070d1",
       "paramStorage": [
@@ -206,7 +206,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "int32_t",
         "uint32_t"
       ],
@@ -242,7 +242,7 @@
         "IsGridCellPresetFree"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "int32_t",
         "uint32_t"
       ],
@@ -291,7 +291,7 @@
       ],
       "usedTypes": [
         "D2DrlgLevelDataWildernessLevel",
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2UnkOutdoorStrc"
       ],
       "dh": "9be3dd74",
@@ -320,7 +320,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "int32_t"
       ],
       "dh": "34261ea6",
@@ -352,7 +352,7 @@
       ],
       "usedTypes": [
         "D2DrlgLevelDataWildernessLevel",
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2SeedStrc",
         "int32_t",
         "uint32_t"
@@ -385,7 +385,7 @@
       ],
       "usedTypes": [
         "D2DrlgLevelDataWildernessLevel",
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2LvlPrestTxt",
         "int32_t"
       ],
@@ -417,7 +417,7 @@
       ],
       "usedTypes": [
         "D2DrlgLevelDataWildernessLevel",
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2LvlPrestTxt",
         "int32_t"
       ],
@@ -453,7 +453,7 @@
         "PlaceAct5SceneryPresets"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc"
+        "DRLG_LEVEL"
       ],
       "dh": "49d03bce",
       "paramStorage": [

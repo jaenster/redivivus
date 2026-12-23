@@ -6,11 +6,11 @@
 // when its act goes. The units are the fixture's hand-made static-path units.
 #include "Source/globals/globals.h"
 #include "Source/D2Common/D2Common.h"
-#include "Source/D2Common/D2RoomExStrc.h"
+#include "Source/D2Common/DRLG_ROOM.h"
 #include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/DataTbls/LvlTbls.h"
-#include "Source/D2Common/Drlg/D2DrlgActStrc.h"
-#include "Source/D2Common/Drlg/D2DrlgLevelStrc.h"
+#include "Source/D2Common/Drlg/ACT.h"
+#include "Source/D2Common/Drlg/DRLG_LEVEL.h"
 #include "Source/D2Common/Drlg/D2DrlgStrc.h"
 #include "Source/D2Common/Drlg/Drlg.h"
 #include "Source/D2Common/Drlg/DrlgRoom.h"
@@ -30,7 +30,7 @@ namespace Dun = D2Common::DUNGEON::Dungeon;
 namespace Drlg = D2Common::Drlg;
 
 struct Act {
-    D2DrlgActStrc * p;
+    ACT * p;
     Act(int nAct, BOOL bClient, int32_t nSeed) {
         p = Dun::AllocAct((BYTE)nAct, nSeed, bClient, nullptr, 0, nullptr, Dun::GetTownLevelIdFromActNo((uint8_t)nAct), nullptr, nullptr);
     }
@@ -41,14 +41,14 @@ struct Act {
             p = nullptr;
         }
     }
-    D2DrlgLevelStrc * Level(int nLevel) const {
-        D2DrlgLevelStrc * pLevel = Drlg::GetLevelAndAlloc(p->pDrlg, nLevel);
+    DRLG_LEVEL * Level(int nLevel) const {
+        DRLG_LEVEL * pLevel = Drlg::GetLevelAndAlloc(p->pDrlg, nLevel);
         if (pLevel && !pLevel->ptRoomFirst) {
             Drlg::InitLevel(pLevel);
         }
         return pLevel;
     }
-    ROOM * Load(D2RoomExStrc * pRoomEx) const {
+    ROOM * Load(DRLG_ROOM * pRoomEx) const {
         return Dun::DrlgRoomGetRoomFromActAndCoord(p, pRoomEx->sCoords.WorldPosition.x, pRoomEx->sCoords.WorldPosition.y);
     }
     int CountRooms() const {
@@ -70,7 +70,7 @@ void __fastcall OnRoom(ROOM * pRoom) {
 }
 
 // A static-path unit standing at (nX, nY) in pRoom, linked into its unit list.
-D2cTestUnit * PlaceUnit(eD2UnitType eType, int nClass, ROOM * pRoom, int nX, int nY) {
+D2cTestUnit * PlaceUnit(UNIT_TYPE eType, int nClass, ROOM * pRoom, int nX, int nY) {
     D2cTestUnit * t = D2cMakeUnitAt(eType, nX, nY);
     t->u.nClassId = nClass;
     t->stat.pRoom = pRoom;
@@ -87,7 +87,7 @@ TEST_CASE("d2common: c6 dungeon the act callback sees every room AllocRoom makes
     Calls().clear();
     // A client act (flag 1) makes no room until one is asked for.
     Act tAct(0, TRUE, 0x51515);
-    D2DrlgLevelStrc * pMoor = tAct.Level(LEVEL_BloodMoor);
+    DRLG_LEVEL * pMoor = tAct.Level(LEVEL_BloodMoor);
     REQUIRE(pMoor != nullptr);
     REQUIRE(pMoor->ptRoomFirst != nullptr);
     const int nBefore = tAct.CountRooms();
@@ -108,8 +108,8 @@ TEST_CASE("d2common: c6 dungeon the act callback sees every room AllocRoom makes
     // Cleared, it is not called.
     Dun::SetActCallbackFunc(tAct.p, nullptr);
     const size_t nCalls = Calls().size();
-    D2RoomExStrc * pLast = pMoor->ptRoomFirst;
-    for (D2RoomExStrc * r = pMoor->ptRoomFirst; r; r = r->pRoomExNext) {
+    DRLG_ROOM * pLast = pMoor->ptRoomFirst;
+    for (DRLG_ROOM * r = pMoor->ptRoomFirst; r; r = r->pRoomExNext) {
         pLast = r;
     }
     const int nBefore2 = tAct.CountRooms();
@@ -122,12 +122,12 @@ TEST_CASE("d2common: c6 dungeon the act callback sees every room AllocRoom makes
 TEST_CASE("d2common: c6 dungeon stairs find the destination's warp unit and freeing the act unlinks its units") {
     ENGINE_TEST_REQUIRE_DATA();
     Act tAct(0, TRUE, 0x2a2a2);
-    D2DrlgLevelStrc * pMoor = tAct.Level(LEVEL_BloodMoor);
+    DRLG_LEVEL * pMoor = tAct.Level(LEVEL_BloodMoor);
     REQUIRE(pMoor != nullptr);
     // The Blood Moor room whose warp node leads into the Den of Evil (levels.txt Vis/Warp).
     ROOM * pRoom = nullptr;
     D2DrlgRoomExRoomTileNodeStrc * pNode = nullptr;
-    for (D2RoomExStrc * r = pMoor->ptRoomFirst; r && !pNode; r = r->pRoomExNext) {
+    for (DRLG_ROOM * r = pMoor->ptRoomFirst; r && !pNode; r = r->pRoomExNext) {
         if (r->nPresetType != 2) {
             continue;
         }

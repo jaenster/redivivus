@@ -53,10 +53,10 @@ bool StreamHas(const std::vector<uint8_t> & a, const char * sz) {
 
 struct Counter {
     int nCalls = 0;
-    D2ClientStrc * pLast = nullptr;
+    SCLIENT * pLast = nullptr;
 };
 
-void __fastcall CountClient(D2ClientStrc * pClient, void * pContext) {
+void __fastcall CountClient(SCLIENT * pClient, void * pContext) {
     Counter * p = (Counter *)pContext;
     p->nCalls++;
     p->pLast = pClient;

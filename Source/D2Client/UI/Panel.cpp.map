@@ -1016,7 +1016,7 @@
       "usedTypes": [
         "D2InventoryStrc",
         "UNIT",
-        "eD2Sounds",
+        "ESOUND",
         "int32_t",
         "uint32_t"
       ],
@@ -1153,7 +1153,7 @@
         "D2InventoryStrc",
         "D2ItemsTxt",
         "UNIT",
-        "eD2Sounds",
+        "ESOUND",
         "int32_t",
         "uint32_t"
       ],
@@ -1474,7 +1474,7 @@
         "UNIT",
         "WCHAR",
         "eD2ItemTypes",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"

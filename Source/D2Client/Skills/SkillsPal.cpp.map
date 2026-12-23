@@ -281,7 +281,7 @@
         "D2SkillsTxt",
         "UNIT",
         "eD2Skills",
-        "eD2Sounds",
+        "ESOUND",
         "int32_t",
         "uint32_t"
       ],
@@ -398,7 +398,7 @@
         "D2SkillStrc",
         "UNIT",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],

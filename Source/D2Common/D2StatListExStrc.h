@@ -21,7 +21,7 @@ struct UNIT;
 struct SGAMEDATA;
 typedef uint32_t eD2Skills;
 typedef uint32_t eD2States;
-typedef uint32_t eD2UnitType;
+typedef uint32_t UNIT_TYPE;
 struct D2StatListExStrc;
 #ifndef RECON_FPTD_PFN_StatExpireCallback
 #define RECON_FPTD_PFN_StatExpireCallback
@@ -49,7 +49,7 @@ struct D2ChangedStatArrayStrc {
 D2_PACKED_BEGIN struct __attribute__((packed)) D2StatListStrc {
     /* 0x00 */ struct D2PoolManagerStrc * pMemory; // Memory pool for allocations
     /* 0x04 */ struct UNIT * pUnitAttached; // Unit this stat list is attached to (the owner's unit)
-    /* 0x08 */ eD2UnitType eOwnerType; // Unit type of the stat list creator
+    /* 0x08 */ UNIT_TYPE eOwnerType; // Unit type of the stat list creator
     /* 0x0C */ int nOwnerGUID; // GUID of the stat list creator
     /* 0x10 */ int nFlags; // eD2StatListFlags bitmask
     /* 0x14 */ eD2States eState; // State associated with this list (e.g. frozen, amplify_damage)

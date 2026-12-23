@@ -8,7 +8,7 @@
 #include "Source/D2Client/Core/Archive.h"
 #include "Source/D2Client/D2AutomapCellStrc.h"
 #include "Source/D2Client/D2AutomapLayerStrc.h"
-#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/SCLIENT.h"
 #include "Source/D2Client/D2GfxDataStrc.h"
 #include "Source/D2Client/D2RosterStrc.h"
 #include "Source/D2Client/Game/Game.h"
@@ -28,7 +28,7 @@
 #include "Source/D2Common/D2MissilesTxt.h"
 #include "Source/D2Common/D2MonStatsTxt.h"
 #include "Source/D2Common/D2RoomCoordListStrc.h"
-#include "Source/D2Common/D2RoomExStrc.h"
+#include "Source/D2Common/DRLG_ROOM.h"
 #include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2SkillsTxt.h"
 #include "Source/D2Common/D2StatListExStrc.h"
@@ -41,9 +41,9 @@
 #include "Source/D2Common/DataTbls/MonsterTbls.h"
 #include "Source/D2Common/DataTbls/ObjectTbls.h"
 #include "Source/D2Common/Dungeon/Dungeon.h"
-#include "Source/D2Common/Drlg/D2DrlgActStrc.h"
+#include "Source/D2Common/Drlg/ACT.h"
 #include "Source/D2Common/Drlg/D2DrlgDeleteStrc.h"
-#include "Source/D2Common/Drlg/D2DrlgLevelStrc.h"
+#include "Source/D2Common/Drlg/DRLG_LEVEL.h"
 #include "Source/D2Common/Drlg/D2DrlgOrthStrc.h"
 #include "Source/D2Common/Drlg/D2DrlgStrc.h"
 #include "Source/D2Common/Drlg/D2DrlgTileDataStrc.h"
@@ -758,7 +758,7 @@ D2AutomapCellStrc * __stdcall AllocCell() {
 // get a Y offset of +24 pixels.
 // Source: .\\UI\\automap.cpp
 // 1.14d mac: 0009c08a
-static void __stdcall sRevealTile(D2DrlgTileDataStrc * pTileData, D2RoomExStrc * pRoomEx, D2AutomapCellStrc * * pAutomapCell) {
+static void __stdcall sRevealTile(D2DrlgTileDataStrc * pTileData, DRLG_ROOM * pRoomEx, D2AutomapCellStrc * * pAutomapCell) {
     int32_t nLevelType;
     int32_t nOrientation;
     int32_t nIndex;
@@ -1300,7 +1300,7 @@ static D2AutomapLayerStrc * sAddLayer(int32_t nLayer) {
 void __stdcall RevealUnitsInRoom(ROOM * pRoom, D2AutomapCellStrc * * pAutomapCell) {
     for (::UNIT* pUnit = pRoom->pUnitList; pUnit; pUnit = pUnit->ptRoomNext) {
       uint32_t bOnAutomap = D2Common::Units::CheckFlagsInline(pUnit, UNITFLAG_AUTOMAP);
-      eD2UnitType eUnitType = D2Common::Units::GetTypeInline(pUnit);
+      UNIT_TYPE eUnitType = D2Common::Units::GetTypeInline(pUnit);
       if (!bAutoMapRevealAll) {
         if (!bOnAutomap) {
           continue;
@@ -1373,7 +1373,7 @@ void __stdcall RevealUnitsInRoom(ROOM * pRoom, D2AutomapCellStrc * * pAutomapCel
 void __stdcall RevealRoom(ROOM * pRoom, int32_t bForceReveal, D2AutomapLayerStrc * pAutomapLayer) {
     int* pnTileFlags;
     uint32_t nTileCount = 0;
-    D2RoomExStrc* pRoomEx = D2Common::DUNGEON::Dungeon::GetRoomExFromRoom(pRoom);
+    DRLG_ROOM* pRoomEx = D2Common::DUNGEON::Dungeon::GetRoomExFromRoom(pRoom);
     D2DrlgTileDataStrc* pTiles = D2Common::DUNGEON::Dungeon::DrlgRoomGetFloorTilesFromRoom(pRoom, (int*)&nTileCount);
     uint32_t i = 0;
     if (nTileCount > 0) {
@@ -2018,7 +2018,7 @@ static uint32_t sGetUnitColor(::UNIT * pUnit, uint8_t * pbColorOut) {
             return 1;
           }
 
-          eD2UnitType eTransformType = D2Common::Units::GetTypeInline(pUnit);
+          UNIT_TYPE eTransformType = D2Common::Units::GetTypeInline(pUnit);
           int nTransformClassId = D2Common::Units::GetClassIdInline(pUnit);
           int nTransformMode = D2Common::Units::GetAnimModeInline(pUnit);
           D2Common::Skills::GetStateTransformGfx(pUnit, &eTransformType, &nTransformClassId, &nTransformMode, ".\\UI\\automap.cpp", 0x92d);
@@ -2575,7 +2575,7 @@ static void __stdcall sDrawXMarker(int32_t nX, uint8_t nColor, int32_t nY) {
 // Source: .\\UI\\automap.cpp
 // @sourcefile .\UI\automap.cpp
 static void sDrawUnitMarker(::UNIT * pUnit) {
-    eD2UnitType eUnitType;
+    UNIT_TYPE eUnitType;
     if (!pUnit) {
       eUnitType = NUM_UNITTYPE;
     } else {
@@ -2630,7 +2630,7 @@ static void sDrawUnitMarker(::UNIT * pUnit) {
         }
 
         if (AutoMapPartyNames && nAutoMapParty) {
-          eD2UnitType eGfxType = D2Common::Units::GetTypeInline(pUnit);
+          UNIT_TYPE eGfxType = D2Common::Units::GetTypeInline(pUnit);
           int nGfxClass = D2Common::Units::GetClassIdInline(pUnit);
           int nGfxMode = D2Common::Units::GetAnimModeInline(pUnit);
           D2Common::Skills::GetStateTransformGfx(pUnit, &eGfxType, &nGfxClass, &nGfxMode, ".\\UI\\automap.cpp", 0xa15);

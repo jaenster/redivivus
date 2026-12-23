@@ -6370,7 +6370,7 @@ int __stdcall CreateGameServerThreadPump(int nFrameIndex) {
 }
 
 // 1.14d mac: 002c7896
-static void sSetSelectedClassInINI(eD2PlayerClassID ePlayerClass) {
+static void sSetSelectedClassInINI(PLAYER_CLASS ePlayerClass) {
     D2IniData_launcher->eCTEMP_eD2PlayerClassID = ePlayerClass;
     D2IniData_launcher->bAMAZON = false;
     D2IniData_launcher->bBARBARIAN = false;
@@ -7425,7 +7425,7 @@ int __stdcall ClickOnClassCreate(D2ControlMsg * pControlMsg) {
       gnClassDescriptionTooltipState = nNewClassId;
     }
 
-    sSetSelectedClassInINI((eD2PlayerClassID)gnClassDescriptionTooltipState);
+    sSetSelectedClassInINI((PLAYER_CLASS)gnClassDescriptionTooltipState);
     if (gnClassDescriptionTooltipState == -1 && nAnimState != 1) {
       D2Win::Src::D2WinMain::SetControlActive(gpCtlCreateCharCancelButton, 0);
       D2Win::Src::D2WinMain::SetControlActive(&gpCtlCreateCharOKButton->sControl, 0);
@@ -7867,7 +7867,7 @@ uint32_t __fastcall UpgradeCharacterToExpansion(D2CharSelStrc * pCharSel, uint8_
 }
 
 // 1.14d mac: 002ca581
-int __fastcall SelectedCharBnetSingleTcpIp(D2CharSelStrc * charName, eD2PlayerStatus pPlayerStatus, eD2PlayerClassID nClassId, char * pRealm) {
+int __fastcall SelectedCharBnetSingleTcpIp(D2CharSelStrc * charName, eD2PlayerStatus pPlayerStatus, PLAYER_CLASS nClassId, char * pRealm) {
     // codegen-chosen: each launch mode keeps its own arena-flag block and exit, as the original duplicates them
     const int bHasRealm = *pRealm != '\0';
     strcpy(D2IniData_launcher->szNAME, charName->szCharname);

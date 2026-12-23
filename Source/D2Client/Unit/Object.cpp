@@ -762,7 +762,7 @@ void __fastcall SpawnExplosivePotionGrid(::UNIT * pUnit, ::UNIT * pPlayer, D2Shr
     D2SkillArgStrc sSkillArg;
     int anXOffsets[6] = { -6, -6, 0, 0, 6, 6 };
     int anYOffsets[6] = { 6, -6, 6, -6, 6, -6 };
-    eD2UnitType eUnitType;
+    UNIT_TYPE eUnitType;
     for (int i = 0; i < (int)_countof(anXOffsets); i++) {
       int nLevel;
       memset(&sSkillArg, 0, sizeof(sSkillArg));
@@ -813,7 +813,7 @@ void __fastcall SpawnChokingGasGrid(::UNIT * pUnit, ::UNIT * pPlayer, D2ShrinesT
     D2SkillArgStrc sSkillArg;
     int anXOffsets[6] = { -6, -6, 0, 0, 6, 6 };
     int anYOffsets[6] = { 6, -6, 6, -6, 6, -6 };
-    eD2UnitType eUnitType;
+    UNIT_TYPE eUnitType;
     int nIndex = 0;
     do {
       int nLevel;
@@ -1347,7 +1347,7 @@ bool __fastcall ClientFuncZoo(::UNIT * pUnit) {
       return true;
     }
 
-    eD2UnitType eUnitType = UnitGetType(pUnit);
+    UNIT_TYPE eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nSpawnY = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {

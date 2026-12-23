@@ -23,7 +23,7 @@ struct D2WinTextBox;
 struct FORMS_AnimFrameStrc;
 typedef uint16_t eD2PlayerStatus;
 typedef uint32_t DRAWMODE;
-typedef uint8_t eD2PlayerClassID;
+typedef uint8_t PLAYER_CLASS;
 struct D2ControlMsg;
 #ifndef RECON_FPTD_OnPress
 #define RECON_FPTD_OnPress
@@ -329,7 +329,7 @@ BOOL __stdcall OnPressDestroyListsAndReturnToMainMenu(struct D2ControlMsg * pCon
 BOOL __stdcall UIMenuConnectToServerCallback(struct D2ControlStrc * pUnusedArg);
 BOOL __fastcall DeleteCharacterOnRealm(struct D2CharSelStrc * pCharSel, uint8_t * pszRealm);
 uint32_t __fastcall UpgradeCharacterToExpansion(struct D2CharSelStrc * pCharSel, uint8_t * pszRealm);
-int __fastcall SelectedCharBnetSingleTcpIp(struct D2CharSelStrc * charName, eD2PlayerStatus pPlayerStatus, eD2PlayerClassID nClassId, char * pRealm);
+int __fastcall SelectedCharBnetSingleTcpIp(struct D2CharSelStrc * charName, eD2PlayerStatus pPlayerStatus, PLAYER_CLASS nClassId, char * pRealm);
 BOOL __stdcall UIMenuPlayIntroAndReturnToMainScreen(struct D2ControlMsg * pControlMsg);
 BOOL __stdcall UIMenuMainMenuThunk(struct D2ControlMsg * pControlMsg);
 BOOL __stdcall OnPressReturnToMainMenu(struct D2ControlMsg * pControlMsg);

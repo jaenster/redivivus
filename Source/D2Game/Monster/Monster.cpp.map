@@ -596,7 +596,7 @@
         "D2MonEquipEntryStrc *",
         "UNIT",
         "SGAMEDATA",
-        "eD2BodyLoc",
+        "EINVBODYLOC",
         "eD2ItemQuality",
         "int32_t",
         "uint32_t"

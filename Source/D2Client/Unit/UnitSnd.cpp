@@ -57,7 +57,7 @@ static int gaUnitSoundTable[28] = {
     0x0,
     0x0
 }; D2_STATIC_GUARD(gaUnitSoundTable, "gaUnitSoundTable");
-eD2Sounds gaObjectSoundsArcaneThingDummy[12] = { // 1.14d: 00727f48
+ESOUND gaObjectSoundsArcaneThingDummy[12] = { // 1.14d: 00727f48
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE,
@@ -71,7 +71,7 @@ eD2Sounds gaObjectSoundsArcaneThingDummy[12] = { // 1.14d: 00727f48
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsArcaneThingDummy, "gaObjectSoundsArcaneThingDummy");
-eD2Sounds gaObjectSoundsArmorStand[12] = { // 1.14d: 00727f78
+ESOUND gaObjectSoundsArmorStand[12] = { // 1.14d: 00727f78
     SOUND_NONE,
     SOUND_NONE,
     SOUND_PALADIN_ACT1_COMPLETE_TOWER,
@@ -85,7 +85,7 @@ eD2Sounds gaObjectSoundsArmorStand[12] = { // 1.14d: 00727f78
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsArmorStand, "gaObjectSoundsArmorStand");
-eD2Sounds gaObjectSoundsBarrelAndCrate[12] = { // 1.14d: 00727fa8
+ESOUND gaObjectSoundsBarrelAndCrate[12] = { // 1.14d: 00727fa8
     SOUND_NONE,
     SOUND_AKARA_GREETING_TIME_3,
     SOUND_NONE,
@@ -99,7 +99,7 @@ eD2Sounds gaObjectSoundsBarrelAndCrate[12] = { // 1.14d: 00727fa8
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsBarrelAndCrate, "gaObjectSoundsBarrelAndCrate");
-eD2Sounds gaObjectSoundsExplodingBarrel[12] = { // 1.14d: 00728008
+ESOUND gaObjectSoundsExplodingBarrel[12] = { // 1.14d: 00728008
     SOUND_NONE,
     SOUND_PALADIN_ACT1_FIND_BURIAL,
     SOUND_NONE,
@@ -113,7 +113,7 @@ eD2Sounds gaObjectSoundsExplodingBarrel[12] = { // 1.14d: 00728008
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsExplodingBarrel, "gaObjectSoundsExplodingBarrel");
-eD2Sounds gaObjectSoundsDrinker[12] = { // 1.14d: 00728038
+ESOUND gaObjectSoundsDrinker[12] = { // 1.14d: 00728038
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE,
@@ -127,7 +127,7 @@ eD2Sounds gaObjectSoundsDrinker[12] = { // 1.14d: 00728038
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsDrinker, "gaObjectSoundsDrinker");
-eD2Sounds gaObjectSoundsGesturer[12] = { // 1.14d: 00728068
+ESOUND gaObjectSoundsGesturer[12] = { // 1.14d: 00728068
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE,
@@ -141,7 +141,7 @@ eD2Sounds gaObjectSoundsGesturer[12] = { // 1.14d: 00728068
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsGesturer, "gaObjectSoundsGesturer");
-eD2Sounds gaObjectSoundsTurner[12] = { // 1.14d: 00728098
+ESOUND gaObjectSoundsTurner[12] = { // 1.14d: 00728098
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE,
@@ -155,7 +155,7 @@ eD2Sounds gaObjectSoundsTurner[12] = { // 1.14d: 00728098
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsTurner, "gaObjectSoundsTurner");
-eD2Sounds gaObjectSoundsBasket[12] = { // 1.14d: 007280c8
+ESOUND gaObjectSoundsBasket[12] = { // 1.14d: 007280c8
     SOUND_NONE,
     SOUND_PALADIN_ACT1_FIND_CAIRN,
     SOUND_NONE,
@@ -169,7 +169,7 @@ eD2Sounds gaObjectSoundsBasket[12] = { // 1.14d: 007280c8
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsBasket, "gaObjectSoundsBasket");
-eD2Sounds gaObjectSoundsBed[12] = { // 1.14d: 007280f8
+ESOUND gaObjectSoundsBed[12] = { // 1.14d: 007280f8
     SOUND_NONE,
     SOUND_PALADIN_ACT1_FIND_TOWER,
     SOUND_NONE,
@@ -183,7 +183,7 @@ eD2Sounds gaObjectSoundsBed[12] = { // 1.14d: 007280f8
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsBed, "gaObjectSoundsBed");
-eD2Sounds gaObjectSoundsIceCaveEvilUrn[12] = { // 1.14d: 00728128
+ESOUND gaObjectSoundsIceCaveEvilUrn[12] = { // 1.14d: 00728128
     SOUND_NONE,
     SOUND_PALADIN_ACT2_COMPLETE_TAINTED,
     SOUND_NONE,
@@ -197,7 +197,7 @@ eD2Sounds gaObjectSoundsIceCaveEvilUrn[12] = { // 1.14d: 00728128
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsIceCaveEvilUrn, "gaObjectSoundsIceCaveEvilUrn");
-eD2Sounds gaObjectSoundsIceCaveHiddenStash[12] = { // 1.14d: 00728188
+ESOUND gaObjectSoundsIceCaveHiddenStash[12] = { // 1.14d: 00728188
     SOUND_NONE,
     SOUND_SORCERESS_ACT2_FIND_TOMB_DECOY,
     SOUND_NONE,
@@ -211,7 +211,7 @@ eD2Sounds gaObjectSoundsIceCaveHiddenStash[12] = { // 1.14d: 00728188
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsIceCaveHiddenStash, "gaObjectSoundsIceCaveHiddenStash");
-eD2Sounds gaObjectSoundsBloodPool[12] = { // 1.14d: 007281b8
+ESOUND gaObjectSoundsBloodPool[12] = { // 1.14d: 007281b8
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE,
@@ -225,7 +225,7 @@ eD2Sounds gaObjectSoundsBloodPool[12] = { // 1.14d: 007281b8
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsBloodPool, "gaObjectSoundsBloodPool");
-eD2Sounds gaObjectSoundsRogueBonfire[12] = { // 1.14d: 007281e8
+ESOUND gaObjectSoundsRogueBonfire[12] = { // 1.14d: 007281e8
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE,
@@ -239,7 +239,7 @@ eD2Sounds gaObjectSoundsRogueBonfire[12] = { // 1.14d: 007281e8
     SOUND_SORCERESS_CHAT_A_1,
     SOUND_CURSOR_SELECT
 }; D2_GLOBAL_GUARD(gaObjectSoundsRogueBonfire, "gaObjectSoundsRogueBonfire");
-eD2Sounds gaObjectSoundsBookshelf[12] = { // 1.14d: 00728218
+ESOUND gaObjectSoundsBookshelf[12] = { // 1.14d: 00728218
     SOUND_NONE,
     SOUND_NONE,
     SOUND_PALADIN_ACT1_FIND_TRISTRAM,
@@ -253,7 +253,7 @@ eD2Sounds gaObjectSoundsBookshelf[12] = { // 1.14d: 00728218
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsBookshelf, "gaObjectSoundsBookshelf");
-eD2Sounds gaObjectSoundsBrazier[12] = { // 1.14d: 00728278
+ESOUND gaObjectSoundsBrazier[12] = { // 1.14d: 00728278
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE,
@@ -267,7 +267,7 @@ eD2Sounds gaObjectSoundsBrazier[12] = { // 1.14d: 00728278
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsBrazier, "gaObjectSoundsBrazier");
-eD2Sounds gaObjectSoundsAct3WaterBubbles[12] = { // 1.14d: 007282a8
+ESOUND gaObjectSoundsAct3WaterBubbles[12] = { // 1.14d: 007282a8
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE,
@@ -281,7 +281,7 @@ eD2Sounds gaObjectSoundsAct3WaterBubbles[12] = { // 1.14d: 007282a8
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsAct3WaterBubbles, "gaObjectSoundsAct3WaterBubbles");
-eD2Sounds gaObjectSoundsBurningTownBody[12] = { // 1.14d: 007282d8
+ESOUND gaObjectSoundsBurningTownBody[12] = { // 1.14d: 007282d8
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE,
@@ -295,7 +295,7 @@ eD2Sounds gaObjectSoundsBurningTownBody[12] = { // 1.14d: 007282d8
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsBurningTownBody, "gaObjectSoundsBurningTownBody");
-eD2Sounds gaObjectSoundsBurningTownBodySecond[12] = { // 1.14d: 00728308
+ESOUND gaObjectSoundsBurningTownBodySecond[12] = { // 1.14d: 00728308
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE,
@@ -309,7 +309,7 @@ eD2Sounds gaObjectSoundsBurningTownBodySecond[12] = { // 1.14d: 00728308
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsBurningTownBodySecond, "gaObjectSoundsBurningTownBodySecond");
-eD2Sounds gaObjectSoundsInvisibleObject[12] = { // 1.14d: 00728368
+ESOUND gaObjectSoundsInvisibleObject[12] = { // 1.14d: 00728368
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE,
@@ -323,7 +323,7 @@ eD2Sounds gaObjectSoundsInvisibleObject[12] = { // 1.14d: 00728368
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsInvisibleObject, "gaObjectSoundsInvisibleObject");
-eD2Sounds gaObjectSoundsCairnStone[12] = { // 1.14d: 00728398
+ESOUND gaObjectSoundsCairnStone[12] = { // 1.14d: 00728398
     SOUND_NONE,
     SOUND_CURSOR_BUTTON_CLICK,
     SOUND_NONE,
@@ -337,7 +337,7 @@ eD2Sounds gaObjectSoundsCairnStone[12] = { // 1.14d: 00728398
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsCairnStone, "gaObjectSoundsCairnStone");
-eD2Sounds gaObjectSoundsCasket[12] = { // 1.14d: 007283c8
+ESOUND gaObjectSoundsCasket[12] = { // 1.14d: 007283c8
     SOUND_NONE,
     SOUND_PALADIN_ACT2_BEGIN_TAINTED,
     SOUND_NONE,
@@ -351,7 +351,7 @@ eD2Sounds gaObjectSoundsCasket[12] = { // 1.14d: 007283c8
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsCasket, "gaObjectSoundsCasket");
-eD2Sounds gaObjectSoundsChestMedium[12] = { // 1.14d: 007283f8
+ESOUND gaObjectSoundsChestMedium[12] = { // 1.14d: 007283f8
     SOUND_NONE,
     SOUND_PALADIN_ACT2_COMPLETE_RADAMENT,
     SOUND_NONE,
@@ -365,7 +365,7 @@ eD2Sounds gaObjectSoundsChestMedium[12] = { // 1.14d: 007283f8
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsChestMedium, "gaObjectSoundsChestMedium");
-eD2Sounds gaObjectSoundsSnowyWoodChest[12] = { // 1.14d: 00728428
+ESOUND gaObjectSoundsSnowyWoodChest[12] = { // 1.14d: 00728428
     SOUND_NONE,
     SOUND_PALADIN_ACT2_COMPLETE_RADAMENT,
     SOUND_NONE,
@@ -379,7 +379,7 @@ eD2Sounds gaObjectSoundsSnowyWoodChest[12] = { // 1.14d: 00728428
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsSnowyWoodChest, "gaObjectSoundsSnowyWoodChest");
-eD2Sounds gaObjectSoundsChestLarge[12] = { // 1.14d: 00728458
+ESOUND gaObjectSoundsChestLarge[12] = { // 1.14d: 00728458
     SOUND_NONE,
     SOUND_PALADIN_ACT2_COMPLETE_SUMMONER,
     SOUND_NONE,
@@ -393,7 +393,7 @@ eD2Sounds gaObjectSoundsChestLarge[12] = { // 1.14d: 00728458
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsChestLarge, "gaObjectSoundsChestLarge");
-eD2Sounds gaObjectSoundsSpecialChest[12] = { // 1.14d: 00728488
+ESOUND gaObjectSoundsSpecialChest[12] = { // 1.14d: 00728488
     SOUND_NONE,
     SOUND_PALADIN_ACT2_COMPLETE_TAINTED,
     SOUND_NONE,
@@ -407,7 +407,7 @@ eD2Sounds gaObjectSoundsSpecialChest[12] = { // 1.14d: 00728488
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsSpecialChest, "gaObjectSoundsSpecialChest");
-eD2Sounds gaObjectSoundsExpansionChest[12] = { // 1.14d: 007284b8
+ESOUND gaObjectSoundsExpansionChest[12] = { // 1.14d: 007284b8
     SOUND_NONE,
     SOUND_SORCERESS_ACT1_COMPLETE_TOWER,
     SOUND_NONE,
@@ -421,7 +421,7 @@ eD2Sounds gaObjectSoundsExpansionChest[12] = { // 1.14d: 007284b8
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsExpansionChest, "gaObjectSoundsExpansionChest");
-eD2Sounds gaObjectSoundsChestLargeAct1[12] = { // 1.14d: 007284e8
+ESOUND gaObjectSoundsChestLargeAct1[12] = { // 1.14d: 007284e8
     SOUND_NONE,
     SOUND_NONE,
     SOUND_PALADIN_ACT2_COMPLETE_SUMMONER,
@@ -435,7 +435,7 @@ eD2Sounds gaObjectSoundsChestLargeAct1[12] = { // 1.14d: 007284e8
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsChestLargeAct1, "gaObjectSoundsChestLargeAct1");
-eD2Sounds gaObjectSoundsCoffinAndQuestChest[12] = { // 1.14d: 00728518
+ESOUND gaObjectSoundsCoffinAndQuestChest[12] = { // 1.14d: 00728518
     SOUND_NONE,
     SOUND_PALADIN_ACT2_COMPLETE_TAINTED,
     SOUND_NONE,
@@ -449,7 +449,7 @@ eD2Sounds gaObjectSoundsCoffinAndQuestChest[12] = { // 1.14d: 00728518
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsCoffinAndQuestChest, "gaObjectSoundsCoffinAndQuestChest");
-eD2Sounds gaObjectSoundsCocoon[12] = { // 1.14d: 00728548
+ESOUND gaObjectSoundsCocoon[12] = { // 1.14d: 00728548
     SOUND_NONE,
     SOUND_PALADIN_ACT2_COMPLETE_TIGHTSPOT,
     SOUND_NONE,
@@ -463,7 +463,7 @@ eD2Sounds gaObjectSoundsCocoon[12] = { // 1.14d: 00728548
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsCocoon, "gaObjectSoundsCocoon");
-eD2Sounds gaObjectSoundsCorpseOnStick[12] = { // 1.14d: 00728578
+ESOUND gaObjectSoundsCorpseOnStick[12] = { // 1.14d: 00728578
     SOUND_NONE,
     SOUND_PALADIN_ACT2_FIND_CLAWVIPER,
     SOUND_NONE,
@@ -477,7 +477,7 @@ eD2Sounds gaObjectSoundsCorpseOnStick[12] = { // 1.14d: 00728578
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsCorpseOnStick, "gaObjectSoundsCorpseOnStick");
-eD2Sounds gaObjectSoundsCorpse[12] = { // 1.14d: 007285a8
+ESOUND gaObjectSoundsCorpse[12] = { // 1.14d: 007285a8
     SOUND_NONE,
     SOUND_PALADIN_ACT2_FIND_SUMMONER,
     SOUND_NONE,
@@ -491,7 +491,7 @@ eD2Sounds gaObjectSoundsCorpse[12] = { // 1.14d: 007285a8
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsCorpse, "gaObjectSoundsCorpse");
-eD2Sounds gaObjectSoundsExplodingCowTrap[12] = { // 1.14d: 007285d8
+ESOUND gaObjectSoundsExplodingCowTrap[12] = { // 1.14d: 007285d8
     SOUND_NONE,
     SOUND_MONSTER_CAST_COLD,
     SOUND_NONE,
@@ -505,7 +505,7 @@ eD2Sounds gaObjectSoundsExplodingCowTrap[12] = { // 1.14d: 007285d8
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsExplodingCowTrap, "gaObjectSoundsExplodingCowTrap");
-eD2Sounds gaObjectSoundsDiabloSeal[12] = { // 1.14d: 00728608
+ESOUND gaObjectSoundsDiabloSeal[12] = { // 1.14d: 00728608
     SOUND_NONE,
     SOUND_PALADIN_ACT2_FIND_TOMB_DECOY,
     SOUND_NONE,
@@ -519,7 +519,7 @@ eD2Sounds gaObjectSoundsDiabloSeal[12] = { // 1.14d: 00728608
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsDiabloSeal, "gaObjectSoundsDiabloSeal");
-eD2Sounds gaObjectSoundsArcaneSanctuaryPortal[12] = { // 1.14d: 00728638
+ESOUND gaObjectSoundsArcaneSanctuaryPortal[12] = { // 1.14d: 00728638
     SOUND_NONE,
     SOUND_PALADIN_ACT2_FIND_TOMB_TRUE,
     SOUND_NONE,
@@ -533,7 +533,7 @@ eD2Sounds gaObjectSoundsArcaneSanctuaryPortal[12] = { // 1.14d: 00728638
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsArcaneSanctuaryPortal, "gaObjectSoundsArcaneSanctuaryPortal");
-eD2Sounds gaObjectSoundsMonasteryDoubleDoor[12] = { // 1.14d: 00728668
+ESOUND gaObjectSoundsMonasteryDoubleDoor[12] = { // 1.14d: 00728668
     SOUND_PALADIN_ACT3_FIND_LAMESEN,
     SOUND_PALADIN_ACT3_FIND_JADE,
     SOUND_NONE,
@@ -547,7 +547,7 @@ eD2Sounds gaObjectSoundsMonasteryDoubleDoor[12] = { // 1.14d: 00728668
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsMonasteryDoubleDoor, "gaObjectSoundsMonasteryDoubleDoor");
-eD2Sounds gaObjectSoundsDurielAndTyraelDoor[12] = { // 1.14d: 00728698
+ESOUND gaObjectSoundsDurielAndTyraelDoor[12] = { // 1.14d: 00728698
     SOUND_NONE,
     SOUND_PALADIN_ACT2_TRIGGER_FIELD,
     SOUND_NONE,
@@ -561,7 +561,7 @@ eD2Sounds gaObjectSoundsDurielAndTyraelDoor[12] = { // 1.14d: 00728698
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsDurielAndTyraelDoor, "gaObjectSoundsDurielAndTyraelDoor");
-eD2Sounds gaObjectSoundsCathedralDoor[12] = { // 1.14d: 007286c8
+ESOUND gaObjectSoundsCathedralDoor[12] = { // 1.14d: 007286c8
     SOUND_PALADIN_ACT3_COMPLETE_BLACKENED,
     SOUND_NONE,
     SOUND_PALADIN_ACT3_COMPLETE_BENEATH,
@@ -575,7 +575,7 @@ eD2Sounds gaObjectSoundsCathedralDoor[12] = { // 1.14d: 007286c8
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsCathedralDoor, "gaObjectSoundsCathedralDoor");
-eD2Sounds gaObjectSoundsHellGatePortal[12] = { // 1.14d: 007286f8
+ESOUND gaObjectSoundsHellGatePortal[12] = { // 1.14d: 007286f8
     SOUND_NONE,
     SOUND_PALADIN_ACT3_COMPLETE_BLADE,
     SOUND_NONE,
@@ -589,7 +589,7 @@ eD2Sounds gaObjectSoundsHellGatePortal[12] = { // 1.14d: 007286f8
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsHellGatePortal, "gaObjectSoundsHellGatePortal");
-eD2Sounds gaObjectSoundsGateAndGrateDoor[12] = { // 1.14d: 00728728
+ESOUND gaObjectSoundsGateAndGrateDoor[12] = { // 1.14d: 00728728
     SOUND_PALADIN_ACT3_FIND_BENEATH,
     SOUND_NONE,
     SOUND_PALADIN_ACT3_COMPLETE_LAMESEN,
@@ -603,7 +603,7 @@ eD2Sounds gaObjectSoundsGateAndGrateDoor[12] = { // 1.14d: 00728728
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsGateAndGrateDoor, "gaObjectSoundsGateAndGrateDoor");
-eD2Sounds gaObjectSoundsSecretDoor[12] = { // 1.14d: 00728758
+ESOUND gaObjectSoundsSecretDoor[12] = { // 1.14d: 00728758
     SOUND_NONE,
     SOUND_PALADIN_ACT3_FIND_BLACKENED,
     SOUND_NONE,
@@ -617,7 +617,7 @@ eD2Sounds gaObjectSoundsSecretDoor[12] = { // 1.14d: 00728758
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsSecretDoor, "gaObjectSoundsSecretDoor");
-eD2Sounds gaObjectSoundsLogAndSlimeDoor[12] = { // 1.14d: 00728788
+ESOUND gaObjectSoundsLogAndSlimeDoor[12] = { // 1.14d: 00728788
     SOUND_NONE,
     SOUND_PALADIN_ACT3_FIND_DRAIN,
     SOUND_NONE,
@@ -631,7 +631,7 @@ eD2Sounds gaObjectSoundsLogAndSlimeDoor[12] = { // 1.14d: 00728788
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsLogAndSlimeDoor, "gaObjectSoundsLogAndSlimeDoor");
-eD2Sounds gaObjectSoundsTombDoor[12] = { // 1.14d: 007287b8
+ESOUND gaObjectSoundsTombDoor[12] = { // 1.14d: 007287b8
     SOUND_PALADIN_ACT3_FIND_GUARDIAN,
     SOUND_PALADIN_ACT3_FIND_GUARDIAN,
     SOUND_NONE,
@@ -645,7 +645,7 @@ eD2Sounds gaObjectSoundsTombDoor[12] = { // 1.14d: 007287b8
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsTombDoor, "gaObjectSoundsTombDoor");
-eD2Sounds gaObjectSoundsWoodenDoor[12] = { // 1.14d: 007287e8
+ESOUND gaObjectSoundsWoodenDoor[12] = { // 1.14d: 007287e8
     SOUND_PALADIN_ACT3_FIND_LAMESEN,
     SOUND_NONE,
     SOUND_PALADIN_ACT3_FIND_JADE,
@@ -659,7 +659,7 @@ eD2Sounds gaObjectSoundsWoodenDoor[12] = { // 1.14d: 007287e8
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsWoodenDoor, "gaObjectSoundsWoodenDoor");
-eD2Sounds gaObjectSoundsDungeonBasket[12] = { // 1.14d: 00728848
+ESOUND gaObjectSoundsDungeonBasket[12] = { // 1.14d: 00728848
     SOUND_NONE,
     SOUND_PALADIN_ACT4_FREE_IZUAL,
     SOUND_NONE,
@@ -673,7 +673,7 @@ eD2Sounds gaObjectSoundsDungeonBasket[12] = { // 1.14d: 00728848
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsDungeonBasket, "gaObjectSoundsDungeonBasket");
-eD2Sounds gaObjectSoundsDungeonGuy[12] = { // 1.14d: 00728878
+ESOUND gaObjectSoundsDungeonGuy[12] = { // 1.14d: 00728878
     SOUND_NONE,
     SOUND_SORCERESS_CANTCARRY_1,
     SOUND_NONE,
@@ -687,7 +687,7 @@ eD2Sounds gaObjectSoundsDungeonGuy[12] = { // 1.14d: 00728878
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsDungeonGuy, "gaObjectSoundsDungeonGuy");
-eD2Sounds gaObjectSoundsFire[12] = { // 1.14d: 007288a8
+ESOUND gaObjectSoundsFire[12] = { // 1.14d: 007288a8
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE,
@@ -701,7 +701,7 @@ eD2Sounds gaObjectSoundsFire[12] = { // 1.14d: 007288a8
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsFire, "gaObjectSoundsFire");
-eD2Sounds gaObjectSoundsFissure[12] = { // 1.14d: 007288d8
+ESOUND gaObjectSoundsFissure[12] = { // 1.14d: 007288d8
     SOUND_NONE,
     SOUND_SORCERESS_CHAT_C_2,
     SOUND_NONE,
@@ -715,7 +715,7 @@ eD2Sounds gaObjectSoundsFissure[12] = { // 1.14d: 007288d8
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsFissure, "gaObjectSoundsFissure");
-eD2Sounds gaObjectSoundsTempleObject[12] = { // 1.14d: 00728908
+ESOUND gaObjectSoundsTempleObject[12] = { // 1.14d: 00728908
     SOUND_NONE,
     SOUND_SORCERESS_ACT2_FIND_TOMB_DECOY,
     SOUND_NONE,
@@ -729,7 +729,7 @@ eD2Sounds gaObjectSoundsTempleObject[12] = { // 1.14d: 00728908
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsTempleObject, "gaObjectSoundsTempleObject");
-eD2Sounds gaObjectSoundsFlies[12] = { // 1.14d: 00728938
+ESOUND gaObjectSoundsFlies[12] = { // 1.14d: 00728938
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE,
@@ -743,7 +743,7 @@ eD2Sounds gaObjectSoundsFlies[12] = { // 1.14d: 00728938
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsFlies, "gaObjectSoundsFlies");
-eD2Sounds gaObjectSoundsFloorTrap[12] = { // 1.14d: 00728968
+ESOUND gaObjectSoundsFloorTrap[12] = { // 1.14d: 00728968
     SOUND_NONE,
     SOUND_SORCERESS_ACT3_FIND_JADE,
     SOUND_NONE,
@@ -757,7 +757,7 @@ eD2Sounds gaObjectSoundsFloorTrap[12] = { // 1.14d: 00728968
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsFloorTrap, "gaObjectSoundsFloorTrap");
-eD2Sounds gaObjectSoundsRogueFountain[12] = { // 1.14d: 00728998
+ESOUND gaObjectSoundsRogueFountain[12] = { // 1.14d: 00728998
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE,
@@ -771,7 +771,7 @@ eD2Sounds gaObjectSoundsRogueFountain[12] = { // 1.14d: 00728998
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsRogueFountain, "gaObjectSoundsRogueFountain");
-eD2Sounds gaObjectSoundsCainGibbet[12] = { // 1.14d: 007289c8
+ESOUND gaObjectSoundsCainGibbet[12] = { // 1.14d: 007289c8
     SOUND_NONE,
     SOUND_SORCERESS_CHAT_F_1,
     SOUND_NONE,
@@ -785,7 +785,7 @@ eD2Sounds gaObjectSoundsCainGibbet[12] = { // 1.14d: 007289c8
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsCainGibbet, "gaObjectSoundsCainGibbet");
-eD2Sounds gaObjectSoundsGidbinnDecoy[12] = { // 1.14d: 007289f8
+ESOUND gaObjectSoundsGidbinnDecoy[12] = { // 1.14d: 007289f8
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE,
@@ -799,7 +799,7 @@ eD2Sounds gaObjectSoundsGidbinnDecoy[12] = { // 1.14d: 007289f8
     SOUND_SORCERESS_CHAT_G_1,
     SOUND_CURSOR_SELECT
 }; D2_GLOBAL_GUARD(gaObjectSoundsGidbinnDecoy, "gaObjectSoundsGidbinnDecoy");
-eD2Sounds gaObjectSoundsMaggotGooPile[12] = { // 1.14d: 00728a28
+ESOUND gaObjectSoundsMaggotGooPile[12] = { // 1.14d: 00728a28
     SOUND_NONE,
     SOUND_SORCERESS_NEEDKEY_1,
     SOUND_NONE,
@@ -813,7 +813,7 @@ eD2Sounds gaObjectSoundsMaggotGooPile[12] = { // 1.14d: 00728a28
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsMaggotGooPile, "gaObjectSoundsMaggotGooPile");
-eD2Sounds gaObjectSoundsBaalMrBox[12] = { // 1.14d: 00728a58
+ESOUND gaObjectSoundsBaalMrBox[12] = { // 1.14d: 00728a58
     SOUND_NONE,
     SOUND_AKARA_GREETING_TIME_3,
     SOUND_NONE,
@@ -827,7 +827,7 @@ eD2Sounds gaObjectSoundsBaalMrBox[12] = { // 1.14d: 00728a58
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsBaalMrBox, "gaObjectSoundsBaalMrBox");
-eD2Sounds gaObjectSoundsHoleInGround[12] = { // 1.14d: 00728a88
+ESOUND gaObjectSoundsHoleInGround[12] = { // 1.14d: 00728a88
     SOUND_NONE,
     SOUND_SORCERESS_NEEDMANA_2,
     SOUND_NONE,
@@ -841,7 +841,7 @@ eD2Sounds gaObjectSoundsHoleInGround[12] = { // 1.14d: 00728a88
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsHoleInGround, "gaObjectSoundsHoleInGround");
-eD2Sounds gaObjectSoundsHellBrazier[12] = { // 1.14d: 00728ab8
+ESOUND gaObjectSoundsHellBrazier[12] = { // 1.14d: 00728ab8
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE,
@@ -855,7 +855,7 @@ eD2Sounds gaObjectSoundsHellBrazier[12] = { // 1.14d: 00728ab8
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsHellBrazier, "gaObjectSoundsHellBrazier");
-eD2Sounds gaObjectSoundsHellforge[12] = { // 1.14d: 00728ae8
+ESOUND gaObjectSoundsHellforge[12] = { // 1.14d: 00728ae8
     SOUND_NONE,
     SOUND_QUEST_HORADRIC_STAFF_LIGHT,
     SOUND_NONE,
@@ -869,7 +869,7 @@ eD2Sounds gaObjectSoundsHellforge[12] = { // 1.14d: 00728ae8
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsHellforge, "gaObjectSoundsHellforge");
-eD2Sounds gaObjectSoundsHollowLog[12] = { // 1.14d: 00728b18
+ESOUND gaObjectSoundsHollowLog[12] = { // 1.14d: 00728b18
     SOUND_NONE,
     SOUND_PALADIN_AURA_PRAYER,
     SOUND_NONE,
@@ -883,7 +883,7 @@ eD2Sounds gaObjectSoundsHollowLog[12] = { // 1.14d: 00728b18
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsHollowLog, "gaObjectSoundsHollowLog");
-eD2Sounds gaObjectSoundsHoradricOrifice[12] = { // 1.14d: 00728b48
+ESOUND gaObjectSoundsHoradricOrifice[12] = { // 1.14d: 00728b48
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE,
@@ -897,7 +897,7 @@ eD2Sounds gaObjectSoundsHoradricOrifice[12] = { // 1.14d: 00728b48
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsHoradricOrifice, "gaObjectSoundsHoradricOrifice");
-eD2Sounds gaObjectSoundsSewerLever[12] = { // 1.14d: 00728b78
+ESOUND gaObjectSoundsSewerLever[12] = { // 1.14d: 00728b78
     SOUND_NONE,
     SOUND_SORCERESS_ACT1_FIND_BURIAL,
     SOUND_NONE,
@@ -911,7 +911,7 @@ eD2Sounds gaObjectSoundsSewerLever[12] = { // 1.14d: 00728b78
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsSewerLever, "gaObjectSoundsSewerLever");
-eD2Sounds gaObjectSoundsMalus[12] = { // 1.14d: 00728ba8
+ESOUND gaObjectSoundsMalus[12] = { // 1.14d: 00728ba8
     SOUND_NONE,
     SOUND_NONE,
     SOUND_SORCERESS_NOT_IN_TOWN_1,
@@ -925,7 +925,7 @@ eD2Sounds gaObjectSoundsMalus[12] = { // 1.14d: 00728ba8
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsMalus, "gaObjectSoundsMalus");
-eD2Sounds gaObjectSoundsMephistoBridge[12] = { // 1.14d: 00728bd8
+ESOUND gaObjectSoundsMephistoBridge[12] = { // 1.14d: 00728bd8
     SOUND_NONE,
     SOUND_PALADIN_ACT1_FIND_WILDERNESS,
     SOUND_NONE,
@@ -939,7 +939,7 @@ eD2Sounds gaObjectSoundsMephistoBridge[12] = { // 1.14d: 00728bd8
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsMephistoBridge, "gaObjectSoundsMephistoBridge");
-eD2Sounds gaObjectSoundsCompellingOrb[12] = { // 1.14d: 00728c08
+ESOUND gaObjectSoundsCompellingOrb[12] = { // 1.14d: 00728c08
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE,
@@ -953,7 +953,7 @@ eD2Sounds gaObjectSoundsCompellingOrb[12] = { // 1.14d: 00728c08
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsCompellingOrb, "gaObjectSoundsCompellingOrb");
-eD2Sounds gaObjectSoundsRatNest[12] = { // 1.14d: 00728c38
+ESOUND gaObjectSoundsRatNest[12] = { // 1.14d: 00728c38
     SOUND_NONE,
     SOUND_SORCERESS_ACT1_COMPLETE_ANDARIEL,
     SOUND_NONE,
@@ -967,7 +967,7 @@ eD2Sounds gaObjectSoundsRatNest[12] = { // 1.14d: 00728c38
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsRatNest, "gaObjectSoundsRatNest");
-eD2Sounds gaObjectSoundsRiverDummy[12] = { // 1.14d: 00728c68
+ESOUND gaObjectSoundsRiverDummy[12] = { // 1.14d: 00728c68
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE,
@@ -981,7 +981,7 @@ eD2Sounds gaObjectSoundsRiverDummy[12] = { // 1.14d: 00728c68
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsRiverDummy, "gaObjectSoundsRiverDummy");
-eD2Sounds gaObjectSoundsRockPileAndGroundTomb[12] = { // 1.14d: 00728c98
+ESOUND gaObjectSoundsRockPileAndGroundTomb[12] = { // 1.14d: 00728c98
     SOUND_NONE,
     SOUND_SORCERESS_ACT1_COMPLETE_TOWER,
     SOUND_NONE,
@@ -995,7 +995,7 @@ eD2Sounds gaObjectSoundsRockPileAndGroundTomb[12] = { // 1.14d: 00728c98
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsRockPileAndGroundTomb, "gaObjectSoundsRockPileAndGroundTomb");
-eD2Sounds gaObjectSoundsShrineHealthMana[12] = { // 1.14d: 00728cc8
+ESOUND gaObjectSoundsShrineHealthMana[12] = { // 1.14d: 00728cc8
     SOUND_NONE,
     SOUND_SORCERESS_ACT1_FIND_CATACOMBS,
     SOUND_NONE,
@@ -1009,7 +1009,7 @@ eD2Sounds gaObjectSoundsShrineHealthMana[12] = { // 1.14d: 00728cc8
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsShrineHealthMana, "gaObjectSoundsShrineHealthMana");
-eD2Sounds gaObjectSoundsShrineMagic[12] = { // 1.14d: 00728cf8
+ESOUND gaObjectSoundsShrineMagic[12] = { // 1.14d: 00728cf8
     SOUND_NONE,
     SOUND_SORCERESS_ACT1_FIND_DEN,
     SOUND_NONE,
@@ -1023,7 +1023,7 @@ eD2Sounds gaObjectSoundsShrineMagic[12] = { // 1.14d: 00728cf8
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsShrineMagic, "gaObjectSoundsShrineMagic");
-eD2Sounds gaObjectSoundsInnerHellShrine[12] = { // 1.14d: 00728d28
+ESOUND gaObjectSoundsInnerHellShrine[12] = { // 1.14d: 00728d28
     SOUND_NONE,
     SOUND_SORCERESS_ACT1_FIND_JAIL,
     SOUND_NONE,
@@ -1037,7 +1037,7 @@ eD2Sounds gaObjectSoundsInnerHellShrine[12] = { // 1.14d: 00728d28
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsInnerHellShrine, "gaObjectSoundsInnerHellShrine");
-eD2Sounds gaObjectSoundsInnerHellShrine2[12] = { // 1.14d: 00728d58
+ESOUND gaObjectSoundsInnerHellShrine2[12] = { // 1.14d: 00728d58
     SOUND_NONE,
     SOUND_SORCERESS_ACT1_FIND_MONASTERY,
     SOUND_NONE,
@@ -1051,7 +1051,7 @@ eD2Sounds gaObjectSoundsInnerHellShrine2[12] = { // 1.14d: 00728d58
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsInnerHellShrine2, "gaObjectSoundsInnerHellShrine2");
-eD2Sounds gaObjectSoundsInnerHellShrine3[12] = { // 1.14d: 00728d88
+ESOUND gaObjectSoundsInnerHellShrine3[12] = { // 1.14d: 00728d88
     SOUND_NONE,
     SOUND_SORCERESS_ACT1_FIND_TOWER,
     SOUND_NONE,
@@ -1065,7 +1065,7 @@ eD2Sounds gaObjectSoundsInnerHellShrine3[12] = { // 1.14d: 00728d88
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsInnerHellShrine3, "gaObjectSoundsInnerHellShrine3");
-eD2Sounds gaObjectSoundsHolyShrine[12] = { // 1.14d: 00728db8
+ESOUND gaObjectSoundsHolyShrine[12] = { // 1.14d: 00728db8
     SOUND_NONE,
     SOUND_SORCERESS_ACT1_FIND_TREE,
     SOUND_NONE,
@@ -1079,7 +1079,7 @@ eD2Sounds gaObjectSoundsHolyShrine[12] = { // 1.14d: 00728db8
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsHolyShrine, "gaObjectSoundsHolyShrine");
-eD2Sounds gaObjectSoundsSnakeWomanShrine[12] = { // 1.14d: 00728e18
+ESOUND gaObjectSoundsSnakeWomanShrine[12] = { // 1.14d: 00728e18
     SOUND_NONE,
     SOUND_SORCERESS_ACT1_FIND_WILDERNESS,
     SOUND_NONE,
@@ -1093,7 +1093,7 @@ eD2Sounds gaObjectSoundsSnakeWomanShrine[12] = { // 1.14d: 00728e18
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsSnakeWomanShrine, "gaObjectSoundsSnakeWomanShrine");
-eD2Sounds gaObjectSoundsSkeletonSpawnDummy[12] = { // 1.14d: 00728e48
+ESOUND gaObjectSoundsSkeletonSpawnDummy[12] = { // 1.14d: 00728e48
     SOUND_NONE,
     SOUND_SORCERESS_CHAT_C_2,
     SOUND_NONE,
@@ -1107,7 +1107,7 @@ eD2Sounds gaObjectSoundsSkeletonSpawnDummy[12] = { // 1.14d: 00728e48
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsSkeletonSpawnDummy, "gaObjectSoundsSkeletonSpawnDummy");
-eD2Sounds gaObjectSoundsSkullPile[12] = { // 1.14d: 00728e78
+ESOUND gaObjectSoundsSkullPile[12] = { // 1.14d: 00728e78
     SOUND_NONE,
     SOUND_SORCERESS_ACT2_BEGIN_TAINTED,
     SOUND_NONE,
@@ -1121,7 +1121,7 @@ eD2Sounds gaObjectSoundsSkullPile[12] = { // 1.14d: 00728e78
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsSkullPile, "gaObjectSoundsSkullPile");
-eD2Sounds gaObjectSoundsStairs[12] = { // 1.14d: 00728ea8
+ESOUND gaObjectSoundsStairs[12] = { // 1.14d: 00728ea8
     SOUND_NONE,
     SOUND_SORCERESS_ACT2_COMPLETE_TOMBS,
     SOUND_NONE,
@@ -1135,7 +1135,7 @@ eD2Sounds gaObjectSoundsStairs[12] = { // 1.14d: 00728ea8
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsStairs, "gaObjectSoundsStairs");
-eD2Sounds gaObjectSoundsPillarHObject2[12] = { // 1.14d: 00728ed8
+ESOUND gaObjectSoundsPillarHObject2[12] = { // 1.14d: 00728ed8
     SOUND_NONE,
     SOUND_SORCERESS_ACT2_FIND_ARCANE,
     SOUND_NONE,
@@ -1149,7 +1149,7 @@ eD2Sounds gaObjectSoundsPillarHObject2[12] = { // 1.14d: 00728ed8
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsPillarHObject2, "gaObjectSoundsPillarHObject2");
-eD2Sounds gaObjectSoundsPillarHObject1[12] = { // 1.14d: 00728f08
+ESOUND gaObjectSoundsPillarHObject1[12] = { // 1.14d: 00728f08
     SOUND_NONE,
     SOUND_SORCERESS_ACT2_FIND_CLAWVIPER,
     SOUND_NONE,
@@ -1163,7 +1163,7 @@ eD2Sounds gaObjectSoundsPillarHObject1[12] = { // 1.14d: 00728f08
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsPillarHObject1, "gaObjectSoundsPillarHObject1");
-eD2Sounds gaObjectSoundsHiddenStashHObject4[12] = { // 1.14d: 00728f38
+ESOUND gaObjectSoundsHiddenStashHObject4[12] = { // 1.14d: 00728f38
     SOUND_NONE,
     SOUND_SORCERESS_ACT2_FIND_RADAMENT,
     SOUND_NONE,
@@ -1177,7 +1177,7 @@ eD2Sounds gaObjectSoundsHiddenStashHObject4[12] = { // 1.14d: 00728f38
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsHiddenStashHObject4, "gaObjectSoundsHiddenStashHObject4");
-eD2Sounds gaObjectSoundsHiddenStashHObject5[12] = { // 1.14d: 00728f68
+ESOUND gaObjectSoundsHiddenStashHObject5[12] = { // 1.14d: 00728f68
     SOUND_NONE,
     SOUND_SORCERESS_ACT2_FIND_SUMMONER,
     SOUND_NONE,
@@ -1191,7 +1191,7 @@ eD2Sounds gaObjectSoundsHiddenStashHObject5[12] = { // 1.14d: 00728f68
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsHiddenStashHObject5, "gaObjectSoundsHiddenStashHObject5");
-eD2Sounds gaObjectSoundsJungleStashAndAltar[12] = { // 1.14d: 00728f98
+ESOUND gaObjectSoundsJungleStashAndAltar[12] = { // 1.14d: 00728f98
     SOUND_NONE,
     SOUND_SORCERESS_ACT2_FIND_TOMB_DECOY,
     SOUND_NONE,
@@ -1205,7 +1205,7 @@ eD2Sounds gaObjectSoundsJungleStashAndAltar[12] = { // 1.14d: 00728f98
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsJungleStashAndAltar, "gaObjectSoundsJungleStashAndAltar");
-eD2Sounds gaObjectSoundsJungleStash186[12] = { // 1.14d: 00728fc8
+ESOUND gaObjectSoundsJungleStash186[12] = { // 1.14d: 00728fc8
     SOUND_NONE,
     SOUND_SORCERESS_ACT2_FIND_TOMB_TRUE,
     SOUND_NONE,
@@ -1219,7 +1219,7 @@ eD2Sounds gaObjectSoundsJungleStash186[12] = { // 1.14d: 00728fc8
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsJungleStash186, "gaObjectSoundsJungleStash186");
-eD2Sounds gaObjectSoundsJungleStash187[12] = { // 1.14d: 00728ff8
+ESOUND gaObjectSoundsJungleStash187[12] = { // 1.14d: 00728ff8
     SOUND_NONE,
     SOUND_SORCERESS_ACT2_NEAR_TIGHTSPOT,
     SOUND_NONE,
@@ -1233,7 +1233,7 @@ eD2Sounds gaObjectSoundsJungleStash187[12] = { // 1.14d: 00728ff8
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsJungleStash187, "gaObjectSoundsJungleStash187");
-eD2Sounds gaObjectSoundsJungleStash188[12] = { // 1.14d: 00729028
+ESOUND gaObjectSoundsJungleStash188[12] = { // 1.14d: 00729028
     SOUND_NONE,
     SOUND_SORCERESS_ACT2_TRIGGER_FIELD,
     SOUND_NONE,
@@ -1247,7 +1247,7 @@ eD2Sounds gaObjectSoundsJungleStash188[12] = { // 1.14d: 00729028
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsJungleStash188, "gaObjectSoundsJungleStash188");
-eD2Sounds gaObjectSoundsMephistoLairStash[12] = { // 1.14d: 00729058
+ESOUND gaObjectSoundsMephistoLairStash[12] = { // 1.14d: 00729058
     SOUND_NONE,
     SOUND_SORCERESS_ACT3_COMPLETE_BENEATH,
     SOUND_NONE,
@@ -1261,7 +1261,7 @@ eD2Sounds gaObjectSoundsMephistoLairStash[12] = { // 1.14d: 00729058
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsMephistoLairStash, "gaObjectSoundsMephistoLairStash");
-eD2Sounds gaObjectSoundsStashBox[12] = { // 1.14d: 00729088
+ESOUND gaObjectSoundsStashBox[12] = { // 1.14d: 00729088
     SOUND_NONE,
     SOUND_SORCERESS_ACT3_COMPLETE_BLACKENED,
     SOUND_NONE,
@@ -1275,7 +1275,7 @@ eD2Sounds gaObjectSoundsStashBox[12] = { // 1.14d: 00729088
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsStashBox, "gaObjectSoundsStashBox");
-eD2Sounds gaObjectSoundsTrappedSoul[12] = { // 1.14d: 007290b8
+ESOUND gaObjectSoundsTrappedSoul[12] = { // 1.14d: 007290b8
     SOUND_NONE,
     SOUND_OBJECT_DOOR_DURIEL,
     SOUND_NONE,
@@ -1289,7 +1289,7 @@ eD2Sounds gaObjectSoundsTrappedSoul[12] = { // 1.14d: 007290b8
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsTrappedSoul, "gaObjectSoundsTrappedSoul");
-eD2Sounds gaObjectSoundsLooseRock[12] = { // 1.14d: 007290e8
+ESOUND gaObjectSoundsLooseRock[12] = { // 1.14d: 007290e8
     SOUND_NONE,
     SOUND_SORCERESS_ACT3_COMPLETE_BLADE,
     SOUND_NONE,
@@ -1303,7 +1303,7 @@ eD2Sounds gaObjectSoundsLooseRock[12] = { // 1.14d: 007290e8
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsLooseRock, "gaObjectSoundsLooseRock");
-eD2Sounds gaObjectSoundsHiddenStashRock[12] = { // 1.14d: 00729118
+ESOUND gaObjectSoundsHiddenStashRock[12] = { // 1.14d: 00729118
     SOUND_NONE,
     SOUND_SORCERESS_ACT3_COMPLETE_GUARDIAN,
     SOUND_NONE,
@@ -1317,7 +1317,7 @@ eD2Sounds gaObjectSoundsHiddenStashRock[12] = { // 1.14d: 00729118
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsHiddenStashRock, "gaObjectSoundsHiddenStashRock");
-eD2Sounds gaObjectSoundsTaintedSunAltar[12] = { // 1.14d: 00729148
+ESOUND gaObjectSoundsTaintedSunAltar[12] = { // 1.14d: 00729148
     SOUND_NONE,
     SOUND_SORCERESS_ACT3_COMPLETE_LAMESEN,
     SOUND_NONE,
@@ -1331,7 +1331,7 @@ eD2Sounds gaObjectSoundsTaintedSunAltar[12] = { // 1.14d: 00729148
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsTaintedSunAltar, "gaObjectSoundsTaintedSunAltar");
-eD2Sounds gaObjectSoundsTeleportPad[12] = { // 1.14d: 00729178
+ESOUND gaObjectSoundsTeleportPad[12] = { // 1.14d: 00729178
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE,
@@ -1345,7 +1345,7 @@ eD2Sounds gaObjectSoundsTeleportPad[12] = { // 1.14d: 00729178
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsTeleportPad, "gaObjectSoundsTeleportPad");
-eD2Sounds gaObjectSoundsQuestTome[12] = { // 1.14d: 007291a8
+ESOUND gaObjectSoundsQuestTome[12] = { // 1.14d: 007291a8
     SOUND_NONE,
     SOUND_SORCERESS_ACT3_FIND_BLACKENED,
     SOUND_NONE,
@@ -1359,7 +1359,7 @@ eD2Sounds gaObjectSoundsQuestTome[12] = { // 1.14d: 007291a8
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsQuestTome, "gaObjectSoundsQuestTome");
-eD2Sounds gaObjectSoundsTorch[12] = { // 1.14d: 007291d8
+ESOUND gaObjectSoundsTorch[12] = { // 1.14d: 007291d8
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE,
@@ -1373,7 +1373,7 @@ eD2Sounds gaObjectSoundsTorch[12] = { // 1.14d: 007291d8
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsTorch, "gaObjectSoundsTorch");
-eD2Sounds gaObjectSoundsPortal[12] = { // 1.14d: 00729208
+ESOUND gaObjectSoundsPortal[12] = { // 1.14d: 00729208
     SOUND_NONE,
     SOUND_SORCERESS_ACT3_FIND_DRAIN,
     SOUND_NONE,
@@ -1387,7 +1387,7 @@ eD2Sounds gaObjectSoundsPortal[12] = { // 1.14d: 00729208
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsPortal, "gaObjectSoundsPortal");
-eD2Sounds gaObjectSoundsUrnAndJar[12] = { // 1.14d: 00729238
+ESOUND gaObjectSoundsUrnAndJar[12] = { // 1.14d: 00729238
     SOUND_NONE,
     SOUND_SORCERESS_ACT3_FIND_LAMESEN,
     SOUND_NONE,
@@ -1401,7 +1401,7 @@ eD2Sounds gaObjectSoundsUrnAndJar[12] = { // 1.14d: 00729238
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsUrnAndJar, "gaObjectSoundsUrnAndJar");
-eD2Sounds gaObjectSoundsExplodingChest[12] = { // 1.14d: 00729268
+ESOUND gaObjectSoundsExplodingChest[12] = { // 1.14d: 00729268
     SOUND_NONE,
     SOUND_PALADIN_ACT1_FIND_BURIAL,
     SOUND_NONE,
@@ -1415,7 +1415,7 @@ eD2Sounds gaObjectSoundsExplodingChest[12] = { // 1.14d: 00729268
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsExplodingChest, "gaObjectSoundsExplodingChest");
-eD2Sounds gaObjectSoundsVileDogAfterglow[12] = { // 1.14d: 00729298
+ESOUND gaObjectSoundsVileDogAfterglow[12] = { // 1.14d: 00729298
     SOUND_NONE,
     SOUND_NONE,
     SOUND_SCENE_CATHEDRAL,
@@ -1429,7 +1429,7 @@ eD2Sounds gaObjectSoundsVileDogAfterglow[12] = { // 1.14d: 00729298
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsVileDogAfterglow, "gaObjectSoundsVileDogAfterglow");
-eD2Sounds gaObjectSoundsWaypoint[12] = { // 1.14d: 007292c8
+ESOUND gaObjectSoundsWaypoint[12] = { // 1.14d: 007292c8
     SOUND_NONE,
     SOUND_AKARA_GREETING_RETURN,
     SOUND_NONE,
@@ -1443,7 +1443,7 @@ eD2Sounds gaObjectSoundsWaypoint[12] = { // 1.14d: 007292c8
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsWaypoint, "gaObjectSoundsWaypoint");
-eD2Sounds gaObjectSoundsWeaponRack[12] = { // 1.14d: 007292f8
+ESOUND gaObjectSoundsWeaponRack[12] = { // 1.14d: 007292f8
     SOUND_NONE,
     SOUND_NONE,
     SOUND_AKARA_GREETING_TIME_1,
@@ -1457,7 +1457,7 @@ eD2Sounds gaObjectSoundsWeaponRack[12] = { // 1.14d: 007292f8
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsWeaponRack, "gaObjectSoundsWeaponRack");
-eD2Sounds gaUnitSoundTableModeChange[12] = {
+ESOUND gaUnitSoundTableModeChange[12] = {
     SOUND_NONE,
     SOUND_AKARA_GREETING_TIME_2,
     SOUND_AKARA_GREETING_TIME_2,
@@ -1471,7 +1471,7 @@ eD2Sounds gaUnitSoundTableModeChange[12] = {
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaUnitSoundTableModeChange, "gaUnitSoundTableModeChange");
-eD2Sounds gaObjectSoundsTownMainGate[12] = { // 1.14d: 00729358
+ESOUND gaObjectSoundsTownMainGate[12] = { // 1.14d: 00729358
     SOUND_NONE,
     SOUND_AKARA_ACT1_Q1_SUCCESS,
     SOUND_NONE,
@@ -1485,7 +1485,7 @@ eD2Sounds gaObjectSoundsTownMainGate[12] = { // 1.14d: 00729358
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsTownMainGate, "gaObjectSoundsTownMainGate");
-eD2Sounds gaObjectSoundsAncientStatue[12] = { // 1.14d: 00729388
+ESOUND gaObjectSoundsAncientStatue[12] = { // 1.14d: 00729388
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE,
@@ -1499,7 +1499,7 @@ eD2Sounds gaObjectSoundsAncientStatue[12] = { // 1.14d: 00729388
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsAncientStatue, "gaObjectSoundsAncientStatue");
-eD2Sounds gaObjectSoundsAncientsDoor[12] = { // 1.14d: 007293b8
+ESOUND gaObjectSoundsAncientsDoor[12] = { // 1.14d: 007293b8
     SOUND_NONE,
     SOUND_AKARA_ACT1_GOSSIP_5,
     SOUND_NONE,
@@ -1513,7 +1513,7 @@ eD2Sounds gaObjectSoundsAncientsDoor[12] = { // 1.14d: 007293b8
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsAncientsDoor, "gaObjectSoundsAncientsDoor");
-eD2Sounds gaObjectSoundsBaalPortal[12] = { // 1.14d: 007293e8
+ESOUND gaObjectSoundsBaalPortal[12] = { // 1.14d: 007293e8
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE,
@@ -1527,7 +1527,7 @@ eD2Sounds gaObjectSoundsBaalPortal[12] = { // 1.14d: 007293e8
     SOUND_AKARA_ACT1_Q1_INIT,
     SOUND_CURSOR_SELECT
 }; D2_GLOBAL_GUARD(gaObjectSoundsBaalPortal, "gaObjectSoundsBaalPortal");
-eD2Sounds gaObjectSoundsBurialChest[12] = { // 1.14d: 00729418
+ESOUND gaObjectSoundsBurialChest[12] = { // 1.14d: 00729418
     SOUND_NONE,
     SOUND_AKARA_ACT1_GOSSIP_6,
     SOUND_NONE,
@@ -1541,7 +1541,7 @@ eD2Sounds gaObjectSoundsBurialChest[12] = { // 1.14d: 00729418
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsBurialChest, "gaObjectSoundsBurialChest");
-eD2Sounds gaObjectSoundsPenDoor[12] = { // 1.14d: 00729448
+ESOUND gaObjectSoundsPenDoor[12] = { // 1.14d: 00729448
     SOUND_NONE,
     SOUND_AKARA_ACT1_GOSSIP_7,
     SOUND_NONE,
@@ -1555,7 +1555,7 @@ eD2Sounds gaObjectSoundsPenDoor[12] = { // 1.14d: 00729448
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsPenDoor, "gaObjectSoundsPenDoor");
-eD2Sounds gaObjectSoundsSkullRockPile[12] = { // 1.14d: 00729478
+ESOUND gaObjectSoundsSkullRockPile[12] = { // 1.14d: 00729478
     SOUND_NONE,
     SOUND_AKARA_ACT1_GOSSIP_8,
     SOUND_NONE,
@@ -1569,7 +1569,7 @@ eD2Sounds gaObjectSoundsSkullRockPile[12] = { // 1.14d: 00729478
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsSkullRockPile, "gaObjectSoundsSkullRockPile");
-eD2Sounds gaObjectSoundsSummitDoor[12] = { // 1.14d: 007294a8
+ESOUND gaObjectSoundsSummitDoor[12] = { // 1.14d: 007294a8
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE,
@@ -1583,7 +1583,7 @@ eD2Sounds gaObjectSoundsSummitDoor[12] = { // 1.14d: 007294a8
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsSummitDoor, "gaObjectSoundsSummitDoor");
-eD2Sounds gaObjectSoundsDeadPerson[12] = { // 1.14d: 007294d8
+ESOUND gaObjectSoundsDeadPerson[12] = { // 1.14d: 007294d8
     SOUND_NONE,
     SOUND_AKARA_ACT1_INTRO_SOR,
     SOUND_NONE,
@@ -1597,7 +1597,7 @@ eD2Sounds gaObjectSoundsDeadPerson[12] = { // 1.14d: 007294d8
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsDeadPerson, "gaObjectSoundsDeadPerson");
-eD2Sounds gaObjectSoundsDeadPersonSecond[12] = { // 1.14d: 00729508
+ESOUND gaObjectSoundsDeadPersonSecond[12] = { // 1.14d: 00729508
     SOUND_NONE,
     SOUND_AKARA_ACT1_Q1_AFTER,
     SOUND_NONE,
@@ -1611,7 +1611,7 @@ eD2Sounds gaObjectSoundsDeadPersonSecond[12] = { // 1.14d: 00729508
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsDeadPersonSecond, "gaObjectSoundsDeadPersonSecond");
-eD2Sounds gaObjectSoundsExpansionWoodChest[12] = { // 1.14d: 00729538
+ESOUND gaObjectSoundsExpansionWoodChest[12] = { // 1.14d: 00729538
     SOUND_NONE,
     SOUND_AKARA_ACT1_Q2_AFTER,
     SOUND_NONE,
@@ -1625,7 +1625,7 @@ eD2Sounds gaObjectSoundsExpansionWoodChest[12] = { // 1.14d: 00729538
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsExpansionWoodChest, "gaObjectSoundsExpansionWoodChest");
-eD2Sounds gaObjectSoundsWildernessBarrel[12] = { // 1.14d: 00729568
+ESOUND gaObjectSoundsWildernessBarrel[12] = { // 1.14d: 00729568
     SOUND_NONE,
     SOUND_AKARA_ACT1_GOSSIP_10,
     SOUND_NONE,
@@ -1639,7 +1639,7 @@ eD2Sounds gaObjectSoundsWildernessBarrel[12] = { // 1.14d: 00729568
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsWildernessBarrel, "gaObjectSoundsWildernessBarrel");
-eD2Sounds gaObjectSoundsSiegeHellGate[12] = { // 1.14d: 00729598
+ESOUND gaObjectSoundsSiegeHellGate[12] = { // 1.14d: 00729598
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE,
@@ -1653,7 +1653,7 @@ eD2Sounds gaObjectSoundsSiegeHellGate[12] = { // 1.14d: 00729598
     SOUND_AKARA_ACT1_GOSSIP_SOR,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsSiegeHellGate, "gaObjectSoundsSiegeHellGate");
-eD2Sounds gaObjectSoundsExpansionHiddenStash[12] = { // 1.14d: 007295c8
+ESOUND gaObjectSoundsExpansionHiddenStash[12] = { // 1.14d: 007295c8
     SOUND_NONE,
     SOUND_AKARA_ACT1_INTRO,
     SOUND_NONE,
@@ -1668,7 +1668,7 @@ eD2Sounds gaObjectSoundsExpansionHiddenStash[12] = { // 1.14d: 007295c8
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaObjectSoundsExpansionHiddenStash, "gaObjectSoundsExpansionHiddenStash");
 namespace D2Client::UNIT::UnitSnd {
-eD2Sounds * gaUnitSoundTableByClassIdExtra[573] = {
+ESOUND * gaUnitSoundTableByClassIdExtra[573] = {
     nullptr,
     gaObjectSoundsCasket,
     gaObjectSoundsShrineMagic,
@@ -2504,10 +2504,10 @@ int __fastcall GetLevelsTxtCount() {
 
 // 1.14d mac: 00128cfe
 static DWORD sGetSndUnitClassId(::UNIT * pUnit) {
-    eD2UnitType eUnitType;
+    UNIT_TYPE eUnitType;
     int nClassId;
     int32_t nAnimMode;
-    eD2UnitType eTypeValue = NUM_UNITTYPE;
+    UNIT_TYPE eTypeValue = NUM_UNITTYPE;
     if (pUnit) {
       eTypeValue = UnitGetType(pUnit);
     }
@@ -2522,11 +2522,11 @@ static DWORD sGetSndUnitClassId(::UNIT * pUnit) {
 }
 
 // 1.14d mac: 00128c80
-static eD2UnitType sGetSndUnitType(::UNIT * pUnit) {
-    eD2UnitType eUnitType;
+static UNIT_TYPE sGetSndUnitType(::UNIT * pUnit) {
+    UNIT_TYPE eUnitType;
     int nClassId;
     int32_t nAnimMode;
-    eD2UnitType eTypeValue = NUM_UNITTYPE;
+    UNIT_TYPE eTypeValue = NUM_UNITTYPE;
     if (pUnit) {
       eTypeValue = UnitGetType(pUnit);
     }
@@ -2542,7 +2542,7 @@ static eD2UnitType sGetSndUnitType(::UNIT * pUnit) {
 
 // 1.14d mac: 0012962f
 static int32_t sGetSndUnitMode(::UNIT * pUnit) {
-    eD2UnitType eUnitType = D2Common::Units::GetTypeInline(pUnit);
+    UNIT_TYPE eUnitType = D2Common::Units::GetTypeInline(pUnit);
     int nClassId = D2Common::Units::GetClassIdInline(pUnit);
     int32_t nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     if (eUnitType == UNIT_PLAYER) {
@@ -2666,7 +2666,7 @@ void __fastcall ResolveSoundFromFlags(::UNIT * pUnit, uint32_t nAnimFlags, int32
       exit(-1);
     }
 
-    eD2UnitType eUnitType = sGetSndUnitType(pUnit);
+    UNIT_TYPE eUnitType = sGetSndUnitType(pUnit);
     *pnSoundIdOut = 0;
     *pnSecondarySoundIdOut = 0;
     if (eUnitType == UNIT_MONSTER) {
@@ -3127,7 +3127,7 @@ int32_t __fastcall GetFootstepSound(::UNIT * pUnit, int32_t bIsRunning) {
     D2MonSoundsTxt* pMonSoundsLine;
     int nFootstepSound;
     int32_t nErrorLine;
-    eD2UnitType eUnitType = sGetSndUnitType(pUnit);
+    UNIT_TYPE eUnitType = sGetSndUnitType(pUnit);
     if (eUnitType == UNIT_PLAYER) {
       DWORD nClassId;
       nClassId = sGetSndUnitClassId(pUnit);
@@ -3177,7 +3177,7 @@ int32_t __fastcall GetFootstepSound(::UNIT * pUnit, int32_t bIsRunning) {
 
 // Plays a unit's footstep sound for the current animation frame. For monsters, gates on walk/run-like animation modes and MonStats class range. Computes the step interval from frame count, anim speed and footstep count (FsCnt, FootstepLayer/FsPrb/FsOff from MonSounds.txt for monsters), debounces against the last step tick (dwSfxStepTicks), and picks the loudest of three candidate frame offsets. Selects walk vs run footstep via GetFootstepSound, plays it with distance-scaled channel priority (quieter when not the local player), optionally plays the layered footstep sound by probability, and stamps dwSfxStepTicks. Client/sound side effect only.
 void __fastcall PlayUnitFootstepSound(::UNIT * pUnit) {
-    eD2UnitType eUnitType = sGetSndUnitType(pUnit);
+    UNIT_TYPE eUnitType = sGetSndUnitType(pUnit);
     int32_t nUnitMode = sGetSndUnitMode(pUnit);
     if (eUnitType == UNIT_MONSTER) {
       int32_t nMonClassId = sGetSndUnitClassId(pUnit);
@@ -3210,7 +3210,7 @@ void __fastcall PlayUnitFootstepSound(::UNIT * pUnit) {
 
     uint32_t nFsCount = 2;
     uint32_t nFsOffset = 0;
-    eD2Sounds eFootstepLayerSnd = SOUND_NONE;
+    ESOUND eFootstepLayerSnd = SOUND_NONE;
     uint32_t nFsProbability = 100;
     if (eUnitType == UNIT_MONSTER) {
       D2MonSoundsTxt* pMonSoundsTxt = sTxtGetSoundIdLineFromUnit(pUnit);
@@ -3293,7 +3293,7 @@ static int GetTauntSound(::UNIT * pUnit) {
 void __fastcall StopAllSkillSounds(::UNIT * pUnit) {
     int nSoundField60;
     int32_t nSfxChannelId;
-    eD2UnitType eUnitType = sGetSndUnitType(pUnit);
+    UNIT_TYPE eUnitType = sGetSndUnitType(pUnit);
     if (eUnitType != UNIT_MONSTER) {
       return;
     }
@@ -3365,7 +3365,7 @@ void __stdcall UpdateNeutralSound(::UNIT * pUnit, int32_t bForceStop) {
 void __stdcall StopAllCombatSounds(::UNIT * pUnit) {
     int nSoundField60;
     int32_t nSfxChannelId;
-    eD2UnitType eUnitType = sGetSndUnitType(pUnit);
+    UNIT_TYPE eUnitType = sGetSndUnitType(pUnit);
     if (eUnitType != UNIT_MONSTER) {
       return;
     }
@@ -3391,14 +3391,14 @@ void __stdcall StopAllCombatSounds(::UNIT * pUnit) {
     }
 }
 
-static eD2Sounds __stdcall sGetModeChangeSound(int32_t nPrevMode, ::UNIT * pUnit, int32_t nNewMode) {
+static ESOUND __stdcall sGetModeChangeSound(int32_t nPrevMode, ::UNIT * pUnit, int32_t nNewMode) {
     DWORD nClassId = sGetSndUnitClassId(pUnit);
     if (nClassId >= NUM_OBJECTS || nNewMode >= NUM_OBJECTMODES) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe72);
       exit(-1);
     }
 
-    eD2Sounds* pSoundTable = gaUnitSoundTableByClassIdExtra[nClassId];
+    ESOUND* pSoundTable = gaUnitSoundTableByClassIdExtra[nClassId];
     if (!pSoundTable) {
       return SOUND_NONE;
     }
@@ -3409,10 +3409,10 @@ static eD2Sounds __stdcall sGetModeChangeSound(int32_t nPrevMode, ::UNIT * pUnit
     return pSoundTable[nNewMode];
 }
 
-// Returns the eD2Sounds special-sound override for a unit in a given animation mode (0–7). Looks up the unit's sound table by class ID; returns SOUND_NONE if no override is configured or class ID / mode is out of range. Special-cases class 0x3D via a separate gaUnitSoundTableSpecialMode table.
-static eD2Sounds sGetSpecialSoundByMode(::UNIT * pUnit, int32_t nMode) {
+// Returns the ESOUND special-sound override for a unit in a given animation mode (0–7). Looks up the unit's sound table by class ID; returns SOUND_NONE if no override is configured or class ID / mode is out of range. Special-cases class 0x3D via a separate gaUnitSoundTableSpecialMode table.
+static ESOUND sGetSpecialSoundByMode(::UNIT * pUnit, int32_t nMode) {
     // Static local variables (originally global data)
-    static eD2Sounds gaUnitSoundTableSpecialMode[12] = {
+    static ESOUND gaUnitSoundTableSpecialMode[12] = {
     SOUND_NONE,
     SOUND_MONSTER_FIREBOLT_1,
     SOUND_MONSTER_FIREBOLT_2,
@@ -3433,7 +3433,7 @@ static eD2Sounds sGetSpecialSoundByMode(::UNIT * pUnit, int32_t nMode) {
       exit(-1);
     }
 
-    eD2Sounds* pSoundTable = gaUnitSoundTableByClassIdExtra[nSndClassId];
+    ESOUND* pSoundTable = gaUnitSoundTableByClassIdExtra[nSndClassId];
     if (!pSoundTable) {
       return SOUND_NONE;
     }
@@ -3441,7 +3441,7 @@ static eD2Sounds sGetSpecialSoundByMode(::UNIT * pUnit, int32_t nMode) {
       return gaUnitSoundTableSpecialMode[nMode];
     }
 
-    eD2Sounds eSpecialSound = pSoundTable[8];
+    ESOUND eSpecialSound = pSoundTable[8];
     if (!(eSpecialSound != SOUND_NONE || pSoundTable[10] != SOUND_NONE)) {
       return SOUND_NONE;
     }
@@ -3462,14 +3462,14 @@ static eD2Sounds sGetSpecialSoundByMode(::UNIT * pUnit, int32_t nMode) {
 void __fastcall UpdateUnitSfxOnModeChange(::UNIT * pUnit) {
     ::UNIT* pLocalPlayer;
     uint32_t nCurrentTick;
-    eD2Sounds eSpecialSound;
+    ESOUND eSpecialSound;
     D2MonSoundsTxt* pMonSoundsLine;
     BOOL bIsInTown;
     int32_t nRandRoll;
-    eD2Sounds eNeutralSound;
+    ESOUND eNeutralSound;
     int32_t nUnitMode;
     nUnitMode = sGetSndUnitMode(pUnit);
-    eD2UnitType eUnitType;
+    UNIT_TYPE eUnitType;
     eUnitType = sGetSndUnitType(pUnit);
     if (eUnitType == UNIT_OBJECT) {
       DWORD nClassId;
@@ -3603,10 +3603,10 @@ void __fastcall UpdateUnitSfxOnModeChange(::UNIT * pUnit) {
 // Plays the attack sound(s) for a unit's attack. For players: looks up the hit-class sound in gaUnitSoundTable and plays it (delay only when bPlayDelayed), recording the sfx tick into the unit's client-side data. For monsters: reads MonSounds.txt (Attack1/Attack2 + delay/probability for nAttackMode==4 vs other), rolls Att*Prb to decide whether to play the attack vocal (respecting a sound-channel cooldown), then always plays the corresponding Weapon1/Weapon2 sound scaled by the unit's anim speed and sets its channel priority by Wea*Vol. No-op for other unit types.
 // 1.14d mac: 00129cb7
 void __fastcall PlayAttackSound(::UNIT * pUnit, int32_t nAttackMode, uint32_t bPlayDelayed) {
-    eD2UnitType eUnitType = sGetSndUnitType(pUnit);
+    UNIT_TYPE eUnitType = sGetSndUnitType(pUnit);
     if (eUnitType == UNIT_PLAYER) {
       uint32_t nHitClass = D2Common::Units::GetHitClassForPlayerOrMonster(pUnit);
-      eD2Sounds eCastSound = (eD2Sounds)GetSkillCastSound(pUnit, nHitClass);
+      ESOUND eCastSound = (ESOUND)GetSkillCastSound(pUnit, nHitClass);
       uint32_t nStartDelay = GetSkillStartSound(pUnit, nHitClass);
       if (!bPlayDelayed) {
         nStartDelay = 0;
@@ -3627,7 +3627,7 @@ void __fastcall PlayAttackSound(::UNIT * pUnit, int32_t nAttackMode, uint32_t bP
     }
 
     // One variable: the original stores the weapon sound into the attack sound's slot [ebp-4]; two locals make VC8 use the dead bPlayDelayed slot and reorder the frame (measured INSN_MATCH).
-    eD2Sounds eSound;
+    ESOUND eSound;
     if (nAttackMode == 4) {
       eSound = pMonSoundsLine->Attack1;
     } else {
@@ -3706,7 +3706,7 @@ void __fastcall PlayAttackSound(::UNIT * pUnit, int32_t nAttackMode, uint32_t bP
 }
 
 static void sPlayGetHitSound(::UNIT * pUnit) {
-    eD2Sounds nSoundId = GetHitSound(pUnit, pUnit->dwLastHitClass);
+    ESOUND nSoundId = GetHitSound(pUnit, pUnit->dwLastHitClass);
     Sound::SoundPlaySound(nSoundId, pUnit, 0, 0, 0);
     uint32_t nRecordingIdx = GAME::Game::GnRecordingIndex();
     pUnit->uSideData.pClientSide.dwSfxTicks = nRecordingIdx;
@@ -3716,8 +3716,8 @@ static void sPlayGetHitSound(::UNIT * pUnit) {
 // Plays the appropriate skill sound for a monster unit based on its animation mode (Skill1–Skill4). Looks up the sound ID from MonSounds.txt via TxtGetSoundIdLineFromUnit. For sound ID 0 (SOUND_ALKOR_ACT3_GOSSIP_4 used as sentinel for throttled sounds), enforces a 25-frame cooldown via pUnit->dwSfxTicks. Calls SoundPlaySound and updates gdwSoundChannelIndex on success.
 // 1.14d mac: 0012a443
 static void sPlayMonsterSkillSound(::UNIT * pUnit, eD2MonsterAnimMode nAnimMode) {
-    eD2Sounds nSoundId;
-    eD2UnitType eUnitType = sGetSndUnitType(pUnit);
+    ESOUND nSoundId;
+    UNIT_TYPE eUnitType = sGetSndUnitType(pUnit);
     if (eUnitType != UNIT_MONSTER) {
       return;
     }
@@ -3764,7 +3764,7 @@ static void sPlayMonsterSkillSound(::UNIT * pUnit, eD2MonsterAnimMode nAnimMode)
 }
 
 static void sPlayFleeSound(::UNIT * pUnit) {
-    eD2UnitType eUnitType = sGetSndUnitType(pUnit);
+    UNIT_TYPE eUnitType = sGetSndUnitType(pUnit);
     if (eUnitType != UNIT_MONSTER) {
       return;
     }
@@ -3794,7 +3794,7 @@ void __fastcall PlayPlayerSound(::UNIT * pUnit, uint16_t nAnimModeParam) {
     }
 
     const uint32_t nMode = nAnimModeParam;
-    eD2Sounds eSoundId = SOUND_NONE;
+    ESOUND eSoundId = SOUND_NONE;
     ::UNIT* pSoundTarget = pUnit;
     if (pUnit == Player::GetPlayerUnitUI() && Player::IsPlayerDead()) {
       return;
@@ -3805,7 +3805,7 @@ void __fastcall PlayPlayerSound(::UNIT * pUnit, uint16_t nAnimModeParam) {
     }
 
     if (nMode >= 0x21 && nMode <= 0x53) {
-      const eD2Sounds eHintSound = pSoundTable[9] + nMode - 0x21;
+      const ESOUND eHintSound = pSoundTable[9] + nMode - 0x21;
       if (nMode == 0x23) {
         GAME::Wall2::ScheduleSoundSequence(0x1250, 0, 300, 1, eHintSound, 0xfa, 1);
         return;
@@ -3960,7 +3960,7 @@ void __fastcall PlayPlayerSound(::UNIT * pUnit, uint16_t nAnimModeParam) {
 // Client-side dispatcher that plays a contextual voice/ambience sound for a unit (mercenary/NPC/player) identified by GUID+type. Switches on a sound command (low 16 bits): quest-instruction lines, skill cast sound (from the unit's modifier-skill state via STATE_evade statlist), find-item/guardian/jade barks, taunt (from MonSounds.txt), flee sound, NPC greeting (cmd 0x12, SelectNpcGreetingSound), durability-break cursor sound, and class-specific (Necromancer/other 0x10f) action grunts whose sound id is then surfaced as overhead text. Falls through to PlayPlayerSound for player units. No-op if the unit can't be resolved.
 // 1.14d mac: 0012ab44
 void __fastcall PlaySoundForMercenary(int32_t nUnitGUID, uint8_t eUnitType, int32_t nSoundCmd) {
-    ::UNIT* pMercUnit = CUnit::UnitGetFromId(nUnitGUID, (eD2UnitType)eUnitType);
+    ::UNIT* pMercUnit = CUnit::UnitGetFromId(nUnitGUID, (UNIT_TYPE)eUnitType);
     if (!pMercUnit) {
       return;
     }
@@ -4073,7 +4073,7 @@ void __fastcall PlaySoundForMercenary(int32_t nUnitGUID, uint8_t eUnitType, int3
 void __fastcall MuteOrUnmuteUnitSounds(::UNIT * pUnit, int32_t nMuteDelta) {
     DWORD dwClassId;
     int nSoundTableIdx;
-    eD2Sounds* peSoundTable;
+    ESOUND* peSoundTable;
     int nUnitType = sGetSndUnitType(pUnit);
     if (HasActiveSound(pUnit)) {
       if (nMuteDelta > 0) {
@@ -4231,7 +4231,7 @@ mark_set_played:
 // 1.14d mac: 0012b36d
 void __fastcall PlayUnitInitSound(::UNIT * pUnit) {
     uint32_t dwSfxAsyncTicks;
-    eD2UnitType eUnitType = sGetSndUnitType(pUnit);
+    UNIT_TYPE eUnitType = sGetSndUnitType(pUnit);
     if (eUnitType != UNIT_MONSTER) {
       return;
     }
@@ -4242,7 +4242,7 @@ void __fastcall PlayUnitInitSound(::UNIT * pUnit) {
       return;
     }
 
-    eD2Sounds nSoundId = pMonSoundsLine->Init;
+    ESOUND nSoundId = pMonSoundsLine->Init;
     if (nSoundId != SOUND_NONE) {
       int nResult;
       nResult = CUnit::IsActive(pUnit);
@@ -4271,12 +4271,12 @@ static void __stdcall sPlayModeChangeSound(int32_t nMode, ::UNIT * pUnit) {
     BOOL eUnitState;
     D2MonSoundsTxt* pMonSoundsLine;
     DWORD nClassId;
-    eD2Sounds* pBaseSoundTable;
-    eD2Sounds eHitOrDeathSound;
+    ESOUND* pBaseSoundTable;
+    ESOUND eHitOrDeathSound;
     int32_t nDelay;
-    eD2Sounds eResolvedSound1;
-    eD2Sounds eResolvedSound2;
-    eD2UnitType eUnitType;
+    ESOUND eResolvedSound1;
+    ESOUND eResolvedSound2;
+    UNIT_TYPE eUnitType;
     eUnitType = sGetSndUnitType(pUnit);
     uint32_t nSfxTick;
     uint32_t nHitClass;
@@ -4344,7 +4344,7 @@ static void __stdcall sPlayModeChangeSound(int32_t nMode, ::UNIT * pUnit) {
       }
 
       nClassId = sGetSndUnitClassId(pUnit);
-      pBaseSoundTable = (eD2Sounds*)sGetBaseSoundId(nClassId);
+      pBaseSoundTable = (ESOUND*)sGetBaseSoundId(nClassId);
       if (!pBaseSoundTable) {
         goto record_sfx_time;
       }
@@ -4376,7 +4376,7 @@ static void __stdcall sPlayModeChangeSound(int32_t nMode, ::UNIT * pUnit) {
 // 1.14d mac: 00129f75
 void __fastcall DispatchModeChangeSound(::UNIT * pUnit, int32_t nAnimMode, int32_t nMode) {
     int32_t nAttackMode;
-    const eD2UnitType eUnitType = sGetSndUnitType(pUnit);
+    const UNIT_TYPE eUnitType = sGetSndUnitType(pUnit);
     const DWORD nClassId = sGetSndUnitClassId(pUnit);
     if (!nMode) {
       nAnimMode = sGetSndUnitMode(pUnit);

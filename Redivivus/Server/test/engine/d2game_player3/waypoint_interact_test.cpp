@@ -43,7 +43,7 @@ UNIT * Waypoint(UNIT * pPlayer, int nDx, int nDy) {
 }
 
 bool Interacting(UNIT * pPlayer, UNIT * pObject) {
-    eD2UnitType eType = 0;
+    UNIT_TYPE eType = 0;
     uint32_t nGuid = 0;
     return D2Game::UNIT::SUnit::GetInteractInfo(pPlayer, &eType, &nGuid) && eType == UNIT_OBJECT && nGuid == pObject->dwId;
 }

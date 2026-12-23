@@ -22,7 +22,7 @@ struct D2MonsterDataMinionList;
 struct ROOM;
 struct UNIT;
 struct SGAMEDATA;
-typedef uint32_t eD2UnitType;
+typedef uint32_t UNIT_TYPE;
 
 struct D2InactiveItemRecordStrc;
 struct D2InactiveUnitRecordStrc;
@@ -115,7 +115,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2InactiveUnitRecordStrc {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 union SUNITINACTIVE_RoomInit_Slotm14 {
     /* 0x00 */ struct D2InactiveItemRecordStrc * pInactiveItemList;
-    /* 0x00 */ eD2UnitType eUnitType;
+    /* 0x00 */ UNIT_TYPE eUnitType;
     /* 0x00 */ int32_t nGrowInterval;
 };
 

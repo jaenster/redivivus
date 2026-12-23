@@ -8,7 +8,7 @@
 #include "Redivivus/Server/test/engine/d2game_items/items_fixture.h"
 
 #include "Source/globals/globals.h"
-#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/SCLIENT.h"
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Common/D2UnitStrc.h"
 #include "Source/D2Common/D2InventoryStrc.h"
@@ -360,7 +360,7 @@ TEST_CASE("d2game player: interaction helpers and the unique id") {
     D2Game::UNIT::SUnit::SetInteractInfo(pUnit, UNIT_MONSTER, 0x7fff0001);
     CHECK(Player::GetPlayerTradeTickOrBusy(pUnit) == 1);
     CHECK(Player::CheckItemMovePermission(pGame, pUnit, nullptr) == 0);
-    eD2UnitType eType = NUM_UNITTYPE;
+    UNIT_TYPE eType = NUM_UNITTYPE;
     uint32_t nGuid = 0;
     CHECK(D2Game::UNIT::SUnit::GetInteractInfo(pUnit, &eType, &nGuid) == 0);
     // CancelInteraction with nothing to cancel still sends 0x62 with unit type 6 (NUM_UNITTYPE).

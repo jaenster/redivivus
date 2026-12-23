@@ -1380,7 +1380,7 @@
         "D2UnitDataPlayerStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType"
+        "UNIT_TYPE"
       ],
       "dh": "9a16cc3a",
       "paramStorage": [

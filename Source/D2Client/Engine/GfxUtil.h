@@ -23,7 +23,7 @@ struct D2MonStatsTxt;
 struct UNIT;
 struct DC6;
 struct DC6Block;
-typedef uint32_t eD2UnitType;
+typedef uint32_t UNIT_TYPE;
 
 // Data types
 #ifndef D2_DEFINED_TCOFHEADER
@@ -123,8 +123,8 @@ void __fastcall AllocGfxUtil(void * * ppListHead, uint32_t dwNodeData, uint32_t 
 struct D2GfxUtilNodeStrc * __fastcall FindGfxNodeByTypeAndId(struct D2GfxUtilNodeStrc * pNode, int32_t nType, int32_t nId);
 // @sourcefile .\ENGINE\GfxUtil.cpp
 void __fastcall FreeGfxNodeList(struct D2GfxUtilNodeStrc * * ppListHead, int * pnBytesAllocated);
-// NOTE: Register param types inferred (medium confidence): pUnitStrc (ECX): UNIT *, eUnitType (EDX): eD2UnitType
-int32_t __fastcall GetUnitToken(struct UNIT * pUnitStrc, eD2UnitType eUnitType, int nId);
+// NOTE: Register param types inferred (medium confidence): pUnitStrc (ECX): UNIT *, eUnitType (EDX): UNIT_TYPE
+int32_t __fastcall GetUnitToken(struct UNIT * pUnitStrc, UNIT_TYPE eUnitType, int nId);
 // Register params: pUnitStrc (ECX): UNIT *, pnMode (EDX): uint32_t *
 void __fastcall NormalizeItemMode(struct UNIT * pUnitStrc, uint32_t * pnMode);
 // NOTE: Register param types inferred (medium confidence): pUnitStrc (ECX): UNIT *, pInventory (EDX): D2InventoryStrc *

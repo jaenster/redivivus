@@ -19,8 +19,8 @@
 
 // Forward declarations
 struct D2BitBufferStrc;
-struct D2ClientStrc;
-struct D2DrlgActStrc;
+struct SCLIENT;
+struct ACT;
 struct D2InactiveUnitListStrc;
 struct D2ObjectControlSub0x1110;
 struct D2ObjectRngStrc;
@@ -165,7 +165,7 @@ struct SGAMEDATA : public TSHashObject<SGAMEDATA, HASHKEY_NONE> {
     /* 0x007A */ uint16_t pad_0x7A; // Alignment padding after wItemFormat
     /* 0x007C */ D2SeedStrc pInitSeed; // LoSeed set when GameSeed is created, HiSeed set when ObjectRegion is created
     /* 0x0084 */ int32_t bInitSeed; // 1 if GameSeed forced, 0 if random
-    /* 0x0088 */ struct D2ClientStrc * pClient; // ptClientLastJoined
+    /* 0x0088 */ struct SCLIENT * pClient; // ptClientLastJoined
     /* 0x008C */ int nClientsCount;
     /* 0x0090 */ uint32_t anUnitGuidCounters[6];
     /* 0x00A8 */ int dwGameFrame; // Current Frame (FrameCounter)
@@ -173,7 +173,7 @@ struct SGAMEDATA : public TSHashObject<SGAMEDATA, HASHKEY_NONE> {
     /* 0x00B0 */ int dwCycleCount;
     /* 0x00B4 */ int dwTickCount;
     /* 0x00B8 */ struct D2TimerQueueStrc * pTimerQueue;
-    /* 0x00BC */ struct D2DrlgActStrc * pAct[5];
+    /* 0x00BC */ struct ACT * pAct[5];
     /* 0x00D0 */ D2SeedStrc pGameSeed;
     /* 0x00D8 */ struct D2InactiveUnitListStrc * pInactiveUnitList[5];
     /* 0x00EC */ uint32_t dwMonSeed;

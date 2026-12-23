@@ -22,7 +22,7 @@ struct D2PoolManagerStrc;
 struct UNIT;
 typedef uint32_t eD2BodyLocDWORD;
 typedef uint32_t eD2ItemTypes;
-typedef uint32_t eD2UnitType;
+typedef uint32_t UNIT_TYPE;
 
 // Data types
 #ifndef D2_DEFINED_D2ArmTypeTxt
@@ -73,7 +73,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2BeltsTxt {
 #ifndef D2_DEFINED_D2CorpseStrc
 #define D2_DEFINED_D2CorpseStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2CorpseStrc {
-    /* 0x00 */ eD2UnitType eUnitType; // corpse unit type; nCorpseCount counts non-player entries
+    /* 0x00 */ UNIT_TYPE eUnitType; // corpse unit type; nCorpseCount counts non-player entries
     /* 0x04 */ int nUnitGUID; // corpse unit GUID (RoomCorpseGetGUID)
     /* 0x08 */ uint32_t dwFlags; // third argument of AddCorpse
     /* 0x0C */ struct D2CorpseStrc * pNext; // next corpse (+0xc)
@@ -279,7 +279,7 @@ void __stdcall SetOwnerGUID(struct D2InventoryStrc * pInventory, int32_t nUnitGU
 int32_t __stdcall GetOwnerGUID(struct D2InventoryStrc * pInventory);
 // @sourcefile .\INVENTORY\Inventory.cpp
 // Appends a D2CorpseStrc {eUnitType, nUnitGUID, dwFlags, pNext} to pInventory->pCorpse/pCorpseLast and counts non-player corpses. The first arg carries the 0x1020304 inventory signature.
-void __stdcall AddCorpse(struct D2InventoryStrc * pInventory, int32_t nUnitGUID, uint32_t dwFlags, eD2UnitType eUnitType);
+void __stdcall AddCorpse(struct D2InventoryStrc * pInventory, int32_t nUnitGUID, uint32_t dwFlags, UNIT_TYPE eUnitType);
 // Removes a corpse entry from pInventory's pCorpse linked list, matched by nGUID and eUnitType. Unlinks it from the list (updating pCorpseLast when needed), decrements nCorpseCount if the entry is not a player corpse, then frees its memory. Returns 1 on successful removal, 0 if not found or inventory is invalid.
 // @sourcefile .\INVENTORY\Inventory.cpp
 BOOL __stdcall RemoveCorpse(struct D2InventoryStrc * pInventory, int32_t nGUID, int32_t eUnitType);
@@ -289,7 +289,7 @@ uint32_t __stdcall GetCorpseCount(struct D2InventoryStrc * pInventory);
 struct D2CorpseStrc * __stdcall GetNextCorpse(struct D2CorpseStrc * pCorpse);
 int32_t __stdcall RoomCorpseGetGUID(struct D2CorpseStrc * pCorpse);
 int32_t __stdcall CorpseGetMercClassId(struct D2CorpseStrc * pCorpse);
-eD2UnitType __stdcall CorpseGetData(struct D2CorpseStrc * pRoom);
+UNIT_TYPE __stdcall CorpseGetData(struct D2CorpseStrc * pRoom);
 // Returns the equip action code for placing pItem into body slot nBodyLoc on pUnit. First validates body location fit and equipment requirements. For arm slots (R_ARM/L_ARM and their swap pairs), retrieves both the current and paired slot items and delegates to sGetEquipSwapAction. For other slots, returns 1 (replace) if the slot is occupied or 1 if placing a new item; returns 3 (move to stash) if clearing an occupied slot. Returns 0 on null unit/inventory or failed fit/req check.
 int32_t __stdcall GetEquipActionForBodySlot(struct UNIT * pUnit, eD2BodyLocDWORD nBodyLoc, struct UNIT * pItem, int bSkipRequirementsCheck);
 struct UNIT * __stdcall GetNextItem(struct UNIT * pUnit);

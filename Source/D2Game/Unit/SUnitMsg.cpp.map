@@ -407,7 +407,7 @@
       ],
       "usedTypes": [
         "D2BitBufferStrc",
-        "D2ClientStrc",
+        "SCLIENT",
         "D2DataTableTxtStrc",
         "D2SCmdUnitStateAllExStrc",
         "D2ItemStatCostTxt",
@@ -459,7 +459,7 @@
       ],
       "usedTypes": [
         "D2BitBufferStrc",
-        "D2ClientStrc",
+        "SCLIENT",
         "D2DataTableTxtStrc",
         "D2GSPacketSrv0xA",
         "D2ItemStatCostTxt",
@@ -467,7 +467,7 @@
         "D2StatStrc",
         "UNIT",
         "eD2States",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -500,7 +500,7 @@
         "PlayerSendStateDeltaToClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "int32_t"
       ],
@@ -537,7 +537,7 @@
         "SendUnitDoOverlay"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2StatListExStrc",
         "UNIT",
         "int32_t"
@@ -569,7 +569,7 @@
         "SendRemoveUnit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT"
       ],
       "dh": "64bda70d",
@@ -607,7 +607,7 @@
         "SendCmdByteInt"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x",
         "D2HoverTextStrc",
         "UNIT",
@@ -643,7 +643,7 @@
         "SendPlaySound"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdPlaySoundStrc",
         "UNIT"
       ],
@@ -926,7 +926,7 @@
         "D2PoolManagerStrc",
         "D2SUnitMsgStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint16_t",
         "uint32_t",
@@ -1103,11 +1103,11 @@
         "SendHealthUpdate"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SUnitMsgStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint16_t",
         "uint32_t",
@@ -1207,7 +1207,7 @@
         "SendDropItemPacket"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2MonStatsTxt",
         "D2SkillStrc",
         "UNIT",

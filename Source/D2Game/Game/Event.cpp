@@ -49,7 +49,7 @@ static D2TimerQueueStrc * GetTimerQueue(::SGAMEDATA * pGame) {
     return pGame->pTimerQueue;
 }
 
-static D2TimerStrc * * GetTimerListBucket(eD2UnitType eUnitType, int32_t nFrame, ::SGAMEDATA * pGame) {
+static D2TimerStrc * * GetTimerListBucket(UNIT_TYPE eUnitType, int32_t nFrame, ::SGAMEDATA * pGame) {
     const int nTypeIndex = Dispatch::aTimerIndexUnitTypeLookupTable[eUnitType];
     D2TimerQueueStrc* pTimerQueue = pGame->pTimerQueue;
     if (nFrame == -1) {
@@ -59,7 +59,7 @@ static D2TimerStrc * * GetTimerListBucket(eD2UnitType eUnitType, int32_t nFrame,
     return &pTimerQueue->pActiveTimersByType[nTypeIndex][nFrame % 64];
 }
 
-static D2TimerStrc * * __stdcall sGetDispatchBucketForFrame(eD2UnitType eUnitType, uint32_t nUnitGUID, ::SGAMEDATA * pGame) {
+static D2TimerStrc * * __stdcall sGetDispatchBucketForFrame(UNIT_TYPE eUnitType, uint32_t nUnitGUID, ::SGAMEDATA * pGame) {
     if (nUnitGUID == -1) {
       return nullptr;
     }
@@ -185,7 +185,7 @@ static D2TimerStrc * sAllocTimerToUnit(::SGAMEDATA * pGame, ::UNIT * pUnit) {
 
     pTimer->pPrevTimerOnUnit = 0;
     UNIT::SUnit::SetTimerListIfUnitExists(pUnit, pTimer);
-    eD2UnitType eUnitType = NUM_UNITTYPE;
+    UNIT_TYPE eUnitType = NUM_UNITTYPE;
     if (pUnit) {
       eUnitType = UnitGetType(pUnit);
     }
@@ -575,7 +575,7 @@ uint32_t __fastcall GetTimerFrame(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2TimerT
 // @sourcefile .\GAME\Event.cpp
 // 1.14d mac: 001aba72
 static void __stdcall sTriggerTimerInternal(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nTimerType, fpTimerFunctionUnit nfpTimerFunction, int32_t nEventKey, int32_t nEventData) {
-    eD2UnitType eUnitType;
+    UNIT_TYPE eUnitType;
     D2TimerStrc* pPrevHead;
     D2TimerStrc** ppTimerListHead;
     if (nTimerType >= 0xf) {
@@ -689,8 +689,8 @@ void __fastcall SetEventMapReveal(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2TimerT
 }
 
 static void * keep_00540b20 = (0 ? (GetTimerQueue(*(::SGAMEDATA * *)0), (void *)0) : (void *)0);
-static void * keep_00540b30 = (0 ? (GetTimerListBucket(*(eD2UnitType *)0, *(int32_t *)0, *(::SGAMEDATA * *)0), (void *)0) : (void *)0);
-static void * keep_00540b70 = (0 ? (sGetDispatchBucketForFrame(*(eD2UnitType *)0, *(uint32_t *)0, *(::SGAMEDATA * *)0), (void *)0) : (void *)0);
+static void * keep_00540b30 = (0 ? (GetTimerListBucket(*(UNIT_TYPE *)0, *(int32_t *)0, *(::SGAMEDATA * *)0), (void *)0) : (void *)0);
+static void * keep_00540b70 = (0 ? (sGetDispatchBucketForFrame(*(UNIT_TYPE *)0, *(uint32_t *)0, *(::SGAMEDATA * *)0), (void *)0) : (void *)0);
 static void * keep_00540c10 = (0 ? (LinkTimerAtHead(*(D2TimerStrc * * *)0, *(D2TimerStrc * *)0), (void *)0) : (void *)0);
 static void * keep_00540ca0 = (0 ? (ReturnTimerToPool(*(D2TimerQueueStrc * *)0, *(D2TimerStrc * *)0), (void *)0) : (void *)0);
 

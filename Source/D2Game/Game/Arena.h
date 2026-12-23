@@ -15,7 +15,7 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2ClientStrc;
+struct SCLIENT;
 struct UNIT;
 struct SGAMEDATA;
 typedef uint32_t eD2LevelId;
@@ -54,8 +54,8 @@ void __fastcall KillHandler(::SGAMEDATA * pGame, struct UNIT * pUnit, struct UNI
 // Clears bScoreDirty flag on player's D2UnitDataPlayerArenaStrc. Halts if unit is null, not player type, or has no arena data.
 void __fastcall ClearScoreDirty(::SGAMEDATA * pGameStrc, struct UNIT * pUnit);
 void __fastcall ClearUpdateFlag(::SGAMEDATA * pGame);
-void __fastcall UpdatePlayerKillState(::SGAMEDATA * pGame, struct D2ClientStrc * pClient);
-void __fastcall BroadcastScoreOnJoin(::SGAMEDATA * pGame, struct D2ClientStrc * pClient);
+void __fastcall UpdatePlayerKillState(::SGAMEDATA * pGame, struct SCLIENT * pClient);
+void __fastcall BroadcastScoreOnJoin(::SGAMEDATA * pGame, struct SCLIENT * pClient);
 uint32_t __fastcall GetClientUpdateFlag(::SGAMEDATA * pGame);
 uint32_t __fastcall IsArenaLevel(::SGAMEDATA * pGame);
 uint32_t __fastcall IsNoCubeRecipes(::SGAMEDATA * pGame);

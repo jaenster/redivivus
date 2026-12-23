@@ -16,7 +16,7 @@
 
 // Forward declarations
 struct D2DrlgTileDataStrc;
-struct D2GameViewStrc;
+struct TVIEWDATA;
 struct ROOM;
 struct UNIT;
 struct D2Wall2CellStrc;
@@ -25,7 +25,7 @@ struct D2Wall2DrawListStrc;
 // Data types
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 D2_PACKED_BEGIN struct __attribute__((packed)) D2Wall2DrawContextStrc {
-    /* 0x00 */ struct D2GameViewStrc * pGameView;
+    /* 0x00 */ struct TVIEWDATA * pGameView;
     /* 0x04 */ RECT rcCull;
     /* 0x14 */ struct ROOM * pRoom;
     /* 0x18 */ uint32_t nTickCount;
@@ -59,13 +59,13 @@ void __fastcall UpdateAmbientMusic(uint32_t nTickCount);
 // Schedules a cutscene/ambient sound sequence for deferred playback. Stops any active ambient music and saves the current block offset, then records the sequence sound ID, resume index (recordingIdx + nResumeOffset), end index (recordingIdx + nSequenceDuration), a delayed secondary sound ID, and its play index (recordingIdx + nDelayedSoundOffset). Sets gbSoundSequenceActive and gbPendingSoundSequencePlay/gbPendingDelayedSoundPlay flags for the game loop to act on.
 void __fastcall ScheduleSoundSequence(uint32_t dwSoundId, int32_t nResumeOffset, int32_t nSequenceDuration, int32_t nBlockIdx, uint32_t dwDelayedSoundId, int32_t nDelayedSoundOffset, uint32_t bPlayDelayed);
 void __fastcall UpdateScheduledSound(int32_t nDelayedSoundOffset, int32_t bPlayDelayed);
-void __fastcall ResetWall2Data(struct D2GameViewStrc * pGameView);
+void __fastcall ResetWall2Data(struct TVIEWDATA * pGameView);
 // @sourcefile .\GAME\Wall2.cpp
-void __fastcall FreeWall2(struct D2GameViewStrc * pGameView);
+void __fastcall FreeWall2(struct TVIEWDATA * pGameView);
 // Client-side draw-list builder for a single dungeon room within the wall2 (low-perspective wall/roof culling) view. Given pRoom and pDrawContext (game-view ptr + screen cull rectangle), early-rejects rooms outside the minimap rect, then walks the room's wall tiles and roof tiles: for each on-screen tile it computes iso grid coords (OrthToIsoCoordsDiv160), clears the grid cell's dwFlags, and dispatches to sAddShadowPassTile/AddRoofTile/AddLowerWallTile/AddWallTile by tile type/flags. Then (when pDrawContext[6]==0) inserts each unit in the room into its grid cell (draw/draw-below/shadow) based on alive state and unit flags. Halts via Fog error if a unit's grid index is out of range. Always returns 1.
 BOOL __stdcall CollectRoomTilesAndUnits(struct ROOM * pRoom, struct D2Wall2DrawContextStrc * pDrawContext);
 // Client render-prep: rebuilds the per-frame "wall2" tile/unit draw list for the given game view. Allocates the draw list, computes the visible screen rect (expanding by 0x30 in perspective mode) and caches it in the RECT_* globals, then resets the wall2 entry/alloc counters and zero-fills the grid cell array. Maps the view center to iso grid coords (OrthToIsoCoordsDiv160), seeds each grid cell's iso row/col, caches the local player's tile coords (UNIT_CenterX/YCoordsDiv5, gnPlayerTileGridIndex), then walks the current room tree via CallRoomCallback(CollectRoomTilesAndUnits) to gather drawable tiles/units. Halts via Fog error if the wall2 buffer or the player unit is missing. Side effects: mutates view draw-list fields and several render globals.
-void __fastcall BuildSceneDrawList(struct D2GameViewStrc * pGameView, uint32_t nTickCount);
+void __fastcall BuildSceneDrawList(struct TVIEWDATA * pGameView, uint32_t nTickCount);
 intptr_t __fastcall Unknown1(intptr_t pObject);
 void __stdcall OnAllocGameView();
 void __fastcall OnAllocGameView2(uint8_t * * pPalPointerTable, uint8_t * pPalByteTable32x16);

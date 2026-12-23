@@ -9,18 +9,18 @@
 #include "Source/D2Common/D2MissilesTxt.h"
 #include "Source/D2Common/D2MonStatsTxt.h"
 #include "Source/D2Common/D2RoomCoordListStrc.h"
-#include "Source/D2Common/D2RoomExStrc.h"
+#include "Source/D2Common/DRLG_ROOM.h"
 #include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2SkillsTxt.h"
 #include "Source/D2Common/D2StatListExStrc.h"
 #include "Source/D2Common/D2TileLibraryEntryStrc.h"
 #include "Source/D2Common/D2UnitStrc.h"
 #include "Source/D2Common/DataTbls/AnimTbls.h"
-#include "Source/D2Common/Drlg/D2DrlgActStrc.h"
+#include "Source/D2Common/Drlg/ACT.h"
 #include "Source/D2Common/Drlg/D2DrlgActWarpsInfoStrc.h"
 #include "Source/D2Common/Drlg/D2DrlgCoordsStrc.h"
 #include "Source/D2Common/Drlg/D2DrlgDeleteStrc.h"
-#include "Source/D2Common/Drlg/D2DrlgLevelStrc.h"
+#include "Source/D2Common/Drlg/DRLG_LEVEL.h"
 #include "Source/D2Common/Drlg/D2DrlgMapStrc.h"
 #include "Source/D2Common/Drlg/D2DrlgOrthStrc.h"
 #include "Source/D2Common/Drlg/D2DrlgRoomCoordsStrc.h"
@@ -71,11 +71,11 @@
 
 #ifndef RECON_FPTD_pfnRoomExActivationHandler
 #define RECON_FPTD_pfnRoomExActivationHandler
-typedef void (__fastcall *pfnRoomExActivationHandler)(D2RoomExStrc * pRoomEx);
+typedef void (__fastcall *pfnRoomExActivationHandler)(DRLG_ROOM * pRoomEx);
 #endif
 #ifndef RECON_FPTD_pfnRoomExDeactivationHandler
 #define RECON_FPTD_pfnRoomExDeactivationHandler
-typedef void (__fastcall *pfnRoomExDeactivationHandler)(D2RoomExStrc * pRoomEx);
+typedef void (__fastcall *pfnRoomExDeactivationHandler)(DRLG_ROOM * pRoomEx);
 #endif
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
@@ -88,7 +88,7 @@ typedef void (__fastcall *pfnRoomExDeactivationHandler)(D2RoomExStrc * pRoomEx);
 #define D2_NEW_POOL_AT(pPool, T, szFile, nLine) ((T*)D2_ALLOC_POOL_AT((pPool), sizeof(T), (szFile), (nLine)))
 #endif
 
-static_assert(sizeof(void*) != 4 || sizeof(::D2DrlgActStrc) == 0x60, "D2_NEW_AT(D2DrlgActStrc): the 32-bit layout must be the 0x60 bytes 1.14d allocates");
+static_assert(sizeof(void*) != 4 || sizeof(::ACT) == 0x60, "D2_NEW_AT(ACT): the 32-bit layout must be the 0x60 bytes 1.14d allocates");
 
 static_assert(sizeof(void*) != 4 || sizeof(::ROOM) == 0x80, "D2_NEW_AT(ROOM): the 32-bit layout must be the 0x80 bytes 1.14d allocates");
 
@@ -121,17 +121,17 @@ typedef BOOL (__stdcall *ROOMCALLBACKFN)(ROOM * pRoom, void * pArgs);
 
 namespace D2Common::DUNGEON::Dungeon {
 
-D2RoomExStrc * __fastcall GetRoomExFromRoom2(ROOM * pRoom) {
+DRLG_ROOM * __fastcall GetRoomExFromRoom2(ROOM * pRoom) {
     return pRoom->pRoomEx;
 }
 
-// Allocates D2DrlgActStrc, fills core fields, allocates DRLG act misc (server/client path), allocates environment, and initializes tile cache.
+// Allocates ACT, fills core fields, allocates DRLG act misc (server/client path), allocates environment, and initializes tile cache.
 // @sourcefile .\DUNGEON\Dungeon.cpp
 // 1.14d mac: 00164bbc
-D2DrlgActStrc * __stdcall AllocAct(BYTE nActNo, int32_t dwInitSeed, BOOL bClientSide, ::SGAMEDATA * pGame, BYTE nDifficulty, D2PoolManagerStrc * pMemory, eD2LevelId eLevel, fAutoMap pfAutoMap, fTownAutoMap pfTownAutoMap) {
-    D2DrlgStrc* pDrlg;
-    D2DrlgActStrc* pAct = D2_NEW_POOL_AT(pMemory, D2DrlgActStrc, ".\\DUNGEON\\Dungeon.cpp", 0x19);
-    memset(pAct, 0, sizeof(D2DrlgActStrc));
+ACT * __stdcall AllocAct(BYTE nActNo, int32_t dwInitSeed, BOOL bClientSide, ::SGAMEDATA * pGame, BYTE nDifficulty, D2PoolManagerStrc * pMemory, eD2LevelId eLevel, fAutoMap pfAutoMap, fTownAutoMap pfTownAutoMap) {
+    DRLG* pDrlg;
+    ACT* pAct = D2_NEW_POOL_AT(pMemory, ACT, ".\\DUNGEON\\Dungeon.cpp", 0x19);
+    memset(pAct, 0, sizeof(ACT));
     pAct->dwInitSeed = dwInitSeed;
     pAct->fClient = bClientSide;
     pAct->nActNo = nActNo;
@@ -151,7 +151,7 @@ D2DrlgActStrc * __stdcall AllocAct(BYTE nActNo, int32_t dwInitSeed, BOOL bClient
 }
 
 // 1.14d mac: 00164e6a
-D2PoolManagerStrc * __fastcall GetMemPoolFromAct(D2DrlgActStrc * pDrlgAct) {
+D2PoolManagerStrc * __fastcall GetMemPoolFromAct(ACT * pDrlgAct) {
     return pDrlgAct->pMemory;
 }
 
@@ -187,7 +187,7 @@ UNIT * __stdcall TakeStairsInternal(ROOM * pRoom, eD2LevelId eLevelId, D2LvlWarp
 
     UNIT* pWarp;
     for (pWarp = pDestRoom->pUnitList; pWarp; pWarp = pWarp->ptRoomNext) {
-      eD2UnitType eType = GetTypeInline(pWarp);
+      UNIT_TYPE eType = GetTypeInline(pWarp);
       int nClassId = GetClassIdInline(pWarp); // steer-ok: the original reads the type and the class id together, before the type test
       if (eType == UNIT_ROOMTILE && nClassId == nOrth) {
         break;
@@ -242,7 +242,7 @@ D2DrlgTileDataStrc * __stdcall DrlgRoomGetRoofTilesFromRoom(ROOM * pRoom, int * 
     return pRoom->pRoomTiles->pRoofTiles;
 }
 
-D2DrlgTileDataStrc * __stdcall GetTileDataFromAct(D2DrlgActStrc * pDrlgAct) {
+D2DrlgTileDataStrc * __stdcall GetTileDataFromAct(ACT * pDrlgAct) {
     return &pDrlgAct->sTileCache;
 }
 
@@ -309,7 +309,7 @@ static void __stdcall sDrlgRoomUpdateRoomsNearAndCount(D2PoolManagerStrc * pMemo
 
 // Allocates and initialises a ROOM (0x80 bytes) from the act memory pool. Copies coordinate data from pDrlgCoords, seeds the RNG with nInitSeed/0x29A, links the room into the act's room list, marks the act dirty, sets pRoomEx back-pointer, updates neighbour counts, allocates the collision grid, and fires the act callback if set. Halts if pDrlgAct is null.
 // @sourcefile .\DUNGEON\Dungeon.cpp
-ROOM * __fastcall AllocRoom(D2DrlgActStrc * pDrlgAct, D2RoomExStrc * pRoomEx, D2DrlgRoomCoordsStrc * pDrlgCoords, D2DrlgRoomTilesStrc * pRoomTiles, int32_t nInitSeed, int32_t eFlags) {
+ROOM * __fastcall AllocRoom(ACT * pDrlgAct, DRLG_ROOM * pRoomEx, D2DrlgRoomCoordsStrc * pDrlgCoords, D2DrlgRoomTilesStrc * pRoomTiles, int32_t nInitSeed, int32_t eFlags) {
     int i;
     if (!pDrlgAct) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x119);
@@ -423,7 +423,7 @@ int32_t __stdcall DrlgRoomGetRoomShape(ROOM * pRoom, int32_t nMode) {
     return 4;
 }
 
-ROOM * __stdcall FindRoomByTileCoordinates(D2DrlgActStrc * pDrlgAct, int32_t nX, int32_t nY) {
+ROOM * __stdcall FindRoomByTileCoordinates(ACT * pDrlgAct, int32_t nX, int32_t nY) {
     ROOM* pCurRoom = pDrlgAct->pRoom;
     while (true) {
       int nRoomEdge;
@@ -551,7 +551,7 @@ void __stdcall GetRGBIntensityFromRoom(ROOM * pRoom, char * nIntensity, char * n
 }
 
 // 1.14d mac: 00165464
-ROOM * __stdcall FindRoomBySubtileCoordinates(D2DrlgActStrc * pDrlgAct, int32_t nX, int32_t nY) {
+ROOM * __stdcall FindRoomBySubtileCoordinates(ACT * pDrlgAct, int32_t nX, int32_t nY) {
     if (!pDrlgAct) {
       return nullptr;
     }
@@ -585,7 +585,7 @@ BOOL __fastcall AreSubtileCoordinatesInsideRoom(D2DrlgCoordsStrc * pDrlgCoords, 
 }
 
 // 1.14d mac: 00165508
-ROOM * __stdcall FindActSpawnLocation(D2DrlgActStrc * pDrlgAct, eD2LevelId eLevel, int32_t nSpawnTypeOrMode, int * pX, int * pY) {
+ROOM * __stdcall FindActSpawnLocation(ACT * pDrlgAct, eD2LevelId eLevel, int32_t nSpawnTypeOrMode, int * pX, int * pY) {
     if (!pDrlgAct) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x221);
       exit(-1);
@@ -689,8 +689,8 @@ void __fastcall DrlgRoomSetCollisionGridInRoom(ROOM * pRoom, D2RoomCollisionGrid
 }
 
 // 1.14d mac: 001658e6
-void __stdcall AddRoomData(D2DrlgActStrc * pDrlgAct, eD2LevelId eLevel, int32_t nX, int32_t nY, ROOM * pRoomCache) {
-    D2RoomExStrc* pRoomEx;
+void __stdcall AddRoomData(ACT * pDrlgAct, eD2LevelId eLevel, int32_t nX, int32_t nY, ROOM * pRoomCache) {
+    DRLG_ROOM* pRoomEx;
     if (!pDrlgAct) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2d7);
       exit(-1);
@@ -705,8 +705,8 @@ void __stdcall AddRoomData(D2DrlgActStrc * pDrlgAct, eD2LevelId eLevel, int32_t 
 }
 
 // 1.14d mac: 00165953
-void __stdcall RemoveRoomData(D2DrlgActStrc * pDrlgAct, eD2LevelId eLevel, int32_t nX, int32_t nY, ROOM * pRoom) {
-    D2RoomExStrc* pRoomEx;
+void __stdcall RemoveRoomData(ACT * pDrlgAct, eD2LevelId eLevel, int32_t nX, int32_t nY, ROOM * pRoom) {
+    DRLG_ROOM* pRoomEx;
     if (!pDrlgAct) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2e9);
       exit(-1);
@@ -723,8 +723,8 @@ void __stdcall RemoveRoomData(D2DrlgActStrc * pDrlgAct, eD2LevelId eLevel, int32
 // Extracts RoomEx pointers from two ROOM and calls DrlgRoomExSwapActiveRoomEx. Used when a client transitions between rooms to swap active room data.
 // 1.14d mac: 001659c0
 void __stdcall DrlgRoomSwapRoomDataForRoomEx(ROOM * pRoom, ROOM * pRoom2) {
-    D2RoomExStrc* pRoomEx1 = 0;
-    D2RoomExStrc* pRoomEx2 = 0;
+    DRLG_ROOM* pRoomEx1 = 0;
+    DRLG_ROOM* pRoomEx2 = 0;
     if (pRoom) {
       pRoomEx1 = pRoom->pRoomEx;
     }
@@ -737,7 +737,7 @@ void __stdcall DrlgRoomSwapRoomDataForRoomEx(ROOM * pRoom, ROOM * pRoom2) {
 
 // Tail-calls DrlgRoomExGetRoomByCoords (ROOM*) as its final statement, dropping the result.
 // 1.14d mac: 001659f4
-ROOM * __stdcall DrlgRoomGetRoomFromActAndCoord(D2DrlgActStrc * pDrlgAct, int32_t nX, int32_t nY) {
+ROOM * __stdcall DrlgRoomGetRoomFromActAndCoord(ACT * pDrlgAct, int32_t nX, int32_t nY) {
     if (!pDrlgAct) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x313);
       exit(-1);
@@ -748,7 +748,7 @@ ROOM * __stdcall DrlgRoomGetRoomFromActAndCoord(D2DrlgActStrc * pDrlgAct, int32_
 }
 
 // 1.14d mac: 00165a4a
-ROOM * __stdcall DrlgRoomGetRoomFromAct(D2DrlgActStrc * pDrlgAct) {
+ROOM * __stdcall DrlgRoomGetRoomFromAct(ACT * pDrlgAct) {
     if (!pDrlgAct) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x31e);
       exit(-1);
@@ -809,7 +809,7 @@ char * __stdcall GetPickedLevelPrestFilePathFromRoom(ROOM * pRoom) {
 
 // @sourcefile .\DUNGEON\Dungeon.cpp
 // 1.14d mac: 00165b38
-void __stdcall AllocDrlgDelete(ROOM * pRoom, eD2UnitType eUnitType, int32_t nUnitGUID) {
+void __stdcall AllocDrlgDelete(ROOM * pRoom, UNIT_TYPE eUnitType, int32_t nUnitGUID) {
     if (!pRoom) {
       return;
     }
@@ -853,7 +853,7 @@ D2DrlgDeleteStrc * __stdcall GetDrlgDeleteFromRoom(ROOM * pRoom) {
 }
 
 // Gets the current ActMiscSubA0 data from a DrlgAct's Drlg pointer. Wrapper around DrlgRoomExGetCurrentSubA0 with null check.
-ROOM * __stdcall DrlgRoomGetActMiscSubA0FromAct(D2DrlgActStrc * pDrlgAct) {
+ROOM * __stdcall DrlgRoomGetActMiscSubA0FromAct(ACT * pDrlgAct) {
     if (!pDrlgAct) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3c5);
       exit(-1);
@@ -864,7 +864,7 @@ ROOM * __stdcall DrlgRoomGetActMiscSubA0FromAct(D2DrlgActStrc * pDrlgAct) {
 }
 
 // Gets ActMiscSubA0 data for a specific room by extracting pRoomEx from pRoom and calling DrlgRoomExGetSubA0ForRoom.
-ROOM * __stdcall DrlgRoomGetActMiscSubA0FromRoom(D2DrlgActStrc * pDrlgAct, ROOM * pRoom) {
+ROOM * __stdcall DrlgRoomGetActMiscSubA0FromRoom(ACT * pDrlgAct, ROOM * pRoom) {
     if (!pDrlgAct) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3ce);
       exit(-1);
@@ -880,7 +880,7 @@ ROOM * __stdcall DrlgRoomGetActMiscSubA0FromRoom(D2DrlgActStrc * pDrlgAct, ROOM 
     }
 }
 
-BOOL __stdcall DrlgRoomTestRoomCanUntile(D2DrlgActStrc * pDrlgAct, ROOM * pRoom) {
+BOOL __stdcall DrlgRoomTestRoomCanUntile(ACT * pDrlgAct, ROOM * pRoom) {
     BOOL bCanUntile;
     if (!pDrlgAct) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3dd);
@@ -964,7 +964,7 @@ void __stdcall DrlgRoomSetUnitInactiveProcessed(ROOM * pRoom, BOOL bSet) {
 // Validates the client list of a room by checking that all entries in the client array (offset 0x48) are non-null. Halts if any entry is null.
 // 1.14d mac: 00165eee
 static BOOL __fastcall DrlgRoomCheckClientList(ROOM * pRoom) {
-    D2ClientStrc** pClientIter;
+    SCLIENT** pClientIter;
     uint32_t i = 0;
     if ((uint32_t)pRoom->nNumClients > 0) {
       pClientIter = pRoom->phClients;
@@ -994,7 +994,7 @@ static void sDrlgRoomSortClientList(ROOM * pRoom) {
       BOOL bSwapped = FALSE;
       for (int i = 0; i < nLast; i++) {
         if (pRoom->phClients[i] > pRoom->phClients[i + 1]) {
-          D2ClientStrc* pSwap = pRoom->phClients[i];
+          SCLIENT* pSwap = pRoom->phClients[i];
           pRoom->phClients[i] = pRoom->phClients[i + 1];
           pRoom->phClients[i + 1] = pSwap;
           bSwapped = TRUE;
@@ -1017,9 +1017,9 @@ static void sDrlgRoomSortClientList(ROOM * pRoom) {
 // Adds nClientId to the room's phClients array. Grows the array by 4 slots via ReAllocServerMemory when at capacity (nMaxClients). Appends the client ID, increments nClientsCount, then re-sorts the client list. Validates the room and client ID are non-null/non-zero before proceeding; halts on assertion failure. Called when a client enters a room's visibility range.
 // @sourcefile .\DUNGEON\Dungeon.cpp
 // 1.14d mac: 00165df9
-void __stdcall DrlgRoomAddClientToRoom(ROOM * pRoom, D2ClientStrc * nClientId) {
+void __stdcall DrlgRoomAddClientToRoom(ROOM * pRoom, SCLIENT * nClientId) {
     BOOL bValidated;
-    D2ClientStrc** pNewClients;
+    SCLIENT** pNewClients;
     uint32_t nClientsMaxSnapshot;
     if (!pRoom) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x473);
@@ -1041,7 +1041,7 @@ void __stdcall DrlgRoomAddClientToRoom(ROOM * pRoom, D2ClientStrc * nClientId) {
         }
         if (t2_c1 == nClientsMaxSnapshot) {
           pRoom->nMaxClients = nClientsMaxSnapshot + 4;
-          pNewClients = (D2ClientStrc**)D2_REALLOC_POOL_AT(pRoom->pDrlgAct->pMemory, pRoom->phClients, (nClientsMaxSnapshot + 4) * sizeof(D2ClientStrc*), ".\\DUNGEON\\Dungeon.cpp", 0x47b);
+          pNewClients = (SCLIENT**)D2_REALLOC_POOL_AT(pRoom->pDrlgAct->pMemory, pRoom->phClients, (nClientsMaxSnapshot + 4) * sizeof(SCLIENT*), ".\\DUNGEON\\Dungeon.cpp", 0x47b);
           pRoom->phClients = pNewClients;
         }
 
@@ -1054,7 +1054,7 @@ void __stdcall DrlgRoomAddClientToRoom(ROOM * pRoom, D2ClientStrc * nClientId) {
 }
 
 // Removes nClientId from the room's phClients array by linear search. Fills the vacated slot with the last element, decrements nClientsCount, then re-sorts the client list. Halts if the room pointer is null, the client ID is zero, the client is not found (assertion 0x490), or validation fails. Each halt pushes its __LINE__ and enters the shared tail DrlgRoomRemoveClientFromRoomHaltTail.
-void __stdcall DrlgRoomRemoveClientFromRoom(ROOM * pRoom, D2ClientStrc * nClientId) {
+void __stdcall DrlgRoomRemoveClientFromRoom(ROOM * pRoom, SCLIENT * nClientId) {
     if (!pRoom) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x487);
       exit(-1);
@@ -1169,7 +1169,7 @@ void __fastcall ClearRoomTiles(ROOM * pRoom) {
 
 // Unlinks pRoom from pDrlgAct's room linked list and removes it from the adjacency lists of all neighboring rooms. After unlinking, frees the room's DrlgRoomEx data and the room itself via FreeRoom. Halts with an internal error if pRoom is null or not found in the act's list.
 // 1.14d mac: 001660bb
-void __stdcall DrlgRoomRemoveRoomFromAct(D2DrlgActStrc * pDrlgAct, ROOM * pRoom) {
+void __stdcall DrlgRoomRemoveRoomFromAct(ACT * pDrlgAct, ROOM * pRoom) {
     ROOM* pPrevRoom;
     int i;
     ROOM* nearRoom;
@@ -1217,7 +1217,7 @@ void __stdcall DrlgRoomRemoveRoomFromAct(D2DrlgActStrc * pDrlgAct, ROOM * pRoom)
 
 // 1.14d mac: 001661ca
 void __stdcall DrlgRoomSwapActiveRoomExBetweenLevels(ROOM * pRoom, ROOM * pRoom2) {
-    D2RoomExStrc* pRoomEx1 = pRoom ? pRoom->pRoomEx : 0;
+    DRLG_ROOM* pRoomEx1 = pRoom ? pRoom->pRoomEx : 0;
     if (pRoom2) {
       Drlg::ChangeActiveRoomBetweenLevels(pRoomEx1, pRoom2->pRoomEx);
       return;
@@ -1227,7 +1227,7 @@ void __stdcall DrlgRoomSwapActiveRoomExBetweenLevels(ROOM * pRoom, ROOM * pRoom2
 }
 
 // 1.14d mac: 001661fe
-void __stdcall FreeDungeons(D2DrlgActStrc * pDrlgAct) {
+void __stdcall FreeDungeons(ACT * pDrlgAct) {
     Drlg::FreeInactiveLevelData(pDrlgAct->pDrlg);
 }
 
@@ -1243,7 +1243,7 @@ uint32_t __stdcall DrlgRoomCheckLOSDraw(ROOM * pRoom) {
 }
 
 // 1.14d mac: 00166238
-D2DrlgEnvironmentStrc * __fastcall DrlgEnvGetEnvironmentFromAct(D2DrlgActStrc * pDrlgAct) {
+D2DrlgEnvironmentStrc * __fastcall DrlgEnvGetEnvironmentFromAct(ACT * pDrlgAct) {
     if (!pDrlgAct) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x547);
       exit(-1);
@@ -1253,7 +1253,7 @@ D2DrlgEnvironmentStrc * __fastcall DrlgEnvGetEnvironmentFromAct(D2DrlgActStrc * 
 }
 
 // 1.14d mac: 00166276
-D2DrlgStrc * __stdcall GetDrlgFromAct(D2DrlgActStrc * pDrlgAct) {
+DRLG * __stdcall GetDrlgFromAct(ACT * pDrlgAct) {
     if (!pDrlgAct) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x550);
       exit(-1);
@@ -1262,7 +1262,7 @@ D2DrlgStrc * __stdcall GetDrlgFromAct(D2DrlgActStrc * pDrlgAct) {
     return pDrlgAct->pDrlg;
 }
 
-int32_t __stdcall GetInitSeedFromAct(D2DrlgActStrc * pDrlgAct) {
+int32_t __stdcall GetInitSeedFromAct(ACT * pDrlgAct) {
     if (!pDrlgAct) {
       return 0;
     }
@@ -1271,7 +1271,7 @@ int32_t __stdcall GetInitSeedFromAct(D2DrlgActStrc * pDrlgAct) {
 }
 
 // 1.14d mac: 001662c7
-D2RoomExStrc * __fastcall GetRoomExFromRoom(ROOM * pRoom) {
+DRLG_ROOM * __fastcall GetRoomExFromRoom(ROOM * pRoom) {
     return pRoom->pRoomEx;
 }
 
@@ -1327,7 +1327,7 @@ BOOL __stdcall DrlgRoomHasOutdoorBorder(ROOM * pRoom) {
 }
 
 // 1.14d mac: 001663c5
-int32_t __stdcall GetNumberOfPopulatedRoomsInLevel(D2DrlgActStrc * pDrlgAct, eD2LevelId eLevel) {
+int32_t __stdcall GetNumberOfPopulatedRoomsInLevel(ACT * pDrlgAct, eD2LevelId eLevel) {
     int32_t nRoomCount = Drlg::ActMiscCountLevelRooms(pDrlgAct->pDrlg, eLevel);
     return nRoomCount;
 }
@@ -1442,7 +1442,7 @@ int32_t __stdcall GetPortalFlagFromLevelId(eD2LevelId eLevel) {
 }
 
 // 1.14d mac: 00166663
-eD2LevelId __stdcall GetTownLevelIdFromAct(D2DrlgActStrc * pDrlgAct) {
+eD2LevelId __stdcall GetTownLevelIdFromAct(ACT * pDrlgAct) {
     if (!pDrlgAct) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x634);
       exit(-1);
@@ -1451,7 +1451,7 @@ eD2LevelId __stdcall GetTownLevelIdFromAct(D2DrlgActStrc * pDrlgAct) {
     return pDrlgAct->nLevelId;
 }
 
-eD2LevelId __stdcall GetHoradricStaffTombLevelId(D2DrlgActStrc * pDrlgAct) {
+eD2LevelId __stdcall GetHoradricStaffTombLevelId(ACT * pDrlgAct) {
     if (pDrlgAct) {
       eD2LevelId eLevelId;
       eLevelId = Drlg::GetHoradricStaffTombLevelId(pDrlgAct->pDrlg);
@@ -1483,9 +1483,9 @@ void __stdcall AnimateTiles(ROOM * pRoom) {
 }
 
 // 1.14d mac: 00166703
-void __stdcall InitRoomTileAnimation(D2DrlgActStrc * pDrlgAct, ROOM * pRoom, ROOM * pRoom2) {
-    D2RoomExStrc* pRoomExSrc = 0;
-    D2RoomExStrc* pRoomExDst = 0;
+void __stdcall InitRoomTileAnimation(ACT * pDrlgAct, ROOM * pRoom, ROOM * pRoom2) {
+    DRLG_ROOM* pRoomExSrc = 0;
+    DRLG_ROOM* pRoomExDst = 0;
     if (pRoom) {
       ROOM* pRoomIter;
       for (pRoomIter = pDrlgAct->pRoom; pRoomIter; pRoomIter = pRoomIter->pDrlgRoomNext) {
@@ -1503,7 +1503,7 @@ void __stdcall InitRoomTileAnimation(D2DrlgActStrc * pDrlgAct, ROOM * pRoom, ROO
 }
 
 // 1.14d mac: 0016674c
-void __stdcall SetActCallbackFunc(D2DrlgActStrc * pDrlgAct, ::ACTCALLBACKFN pFunc) {
+void __stdcall SetActCallbackFunc(ACT * pDrlgAct, ::ACTCALLBACKFN pFunc) {
     if (!pDrlgAct) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x67f);
       exit(-1);
@@ -1524,7 +1524,7 @@ void __stdcall SaveKilledUnitGUID(ROOM * pRoom, int32_t nUnitGUID) {
 
 // @sourcefile .\DUNGEON\Dungeon.cpp
 // 1.14d mac: 00164cd2
-void __stdcall FreeAct(D2DrlgActStrc * pDrlgAct) {
+void __stdcall FreeAct(ACT * pDrlgAct) {
     ROOM* pNextRoom;
     if (!pDrlgAct) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3a);
@@ -1551,7 +1551,7 @@ void __stdcall FreeAct(D2DrlgActStrc * pDrlgAct) {
 }
 
 // 1.14d mac: 0016556c
-ROOM * __stdcall SpawnUnit(D2DrlgActStrc * pDrlgAct, eD2LevelId eLevel, int32_t nSpawnTypeOrMode, int * pnSpawnX, int * pnSpawnY, uint32_t nUnitSize) {
+ROOM * __stdcall SpawnUnit(ACT * pDrlgAct, eD2LevelId eLevel, int32_t nSpawnTypeOrMode, int * pnSpawnX, int * pnSpawnY, uint32_t nUnitSize) {
     ROOM* pSpawnRoom;
     ROOM* pFreeCoordRoom;
     POINT ptSpawnCoord;
@@ -1562,7 +1562,7 @@ ROOM * __stdcall SpawnUnit(D2DrlgActStrc * pDrlgAct, eD2LevelId eLevel, int32_t 
       exit(-1);
     } else {
       {
-        D2DrlgStrc** ppDrlg; // steer-ok: generated form, kept as emitted
+        DRLG** ppDrlg; // steer-ok: generated form, kept as emitted
         ppDrlg = &pDrlgAct->pDrlg;
         nDrlgAct = 0x0;
         nLocalY = 0;

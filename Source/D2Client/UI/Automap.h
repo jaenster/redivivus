@@ -18,7 +18,7 @@
 // Forward declarations
 struct D2AutomapLayerStrc;
 struct D2DrlgTileDataStrc;
-struct D2RoomExStrc;
+struct DRLG_ROOM;
 struct ROOM;
 struct D2RosterStrc;
 struct D2UIMouseMsgStrc;

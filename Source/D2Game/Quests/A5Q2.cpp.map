@@ -142,7 +142,7 @@
       ],
       "usedTypes": [
         "D2BitBufferStrc",
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdQuestAlertStrc",
         "D2QuestArgStrc",
         "D2QuestDataA5Q2Strc",

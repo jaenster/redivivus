@@ -15,7 +15,7 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2ClientStrc;
+struct SCLIENT;
 struct D2GameNpcStrc;
 struct D2InventoryStrc;
 struct D2NpcTradeStateStrc;
@@ -63,7 +63,7 @@ struct UNIT * __fastcall GenerateNpcItems(struct UNIT * pUnit, uint32_t dwItemCo
 void __fastcall RefreshNpcItem(struct UNIT * pPlayerUnit, struct UNIT * pUnit, struct UNIT * pItem, ::SGAMEDATA * pGame, int32_t bQueueDelete);
 void __fastcall RemoveStoreItem(struct UNIT * pNpc, struct UNIT * pItem, ::SGAMEDATA * pGame, int32_t bQueueDelete);
 // Server-side handler that sends the mercenary-for-hire list to a client when they interact with an NPC hireling vendor (Kashya, Greiz, Farah, Meshif). Validates the NPC class ID, initialises the NPC inventory on first interaction, then iterates the available hire slots and sends a 0x4E packet for each available (unsold, unstocked) mercenary entry. Calls ERROR_Halt on bad NPC or name-range data.
-void __fastcall SendMercForHireList(::SGAMEDATA * pGame, struct D2ClientStrc * pClient, struct UNIT * pNpcUnit, BOOL bFirstInteraction);
+void __fastcall SendMercForHireList(::SGAMEDATA * pGame, struct SCLIENT * pClient, struct UNIT * pNpcUnit, BOOL bFirstInteraction);
 // In Normal difficulty returns min(nLevel, {12,20,28,36,45}[npc act]); otherwise nLevel unchanged.
 int32_t __fastcall GetActCappedLevel(::SGAMEDATA * pGame, struct UNIT * pUnit, int32_t nLevel);
 // Rolls the quality of a store item: advances pSeed, takes roll = seed % 100, and returns QUALITY_LOW (1) for item level < 5 and roll > 90, QUALITY_SUPERIOR (3) for level 5..9 and roll > 85 or level >= 10 and roll > 74, else QUALITY_NORMAL (2).
@@ -142,7 +142,7 @@ void __fastcall HireMercFromNpc(::SGAMEDATA * pGame, struct UNIT * pPlayer, int3
 // @sourcefile .\UNIT\SUNITNPC.CPP
 BOOL __fastcall OpenTradeScreen(::SGAMEDATA * pGame, struct UNIT * pPlayer, struct UNIT * pNpc, struct UNIT * pItem, int32_t nNpcDataIdx);
 // Handles a player trade action with an NPC (buy/repair). Looks up the NPC's game proxy, marks it active, processes the NPC action, then conditionally resets the proxy and triggers item repair (single item if nMode!=0, all items if nMode==0) for repairable NPC types. Refreshes inventory after repair. Skips class IDs 0x96, 0xC6, and 0x203 (non-repairing NPCs).
-void __fastcall HandleTradeAction(::SGAMEDATA * pGame, struct UNIT * pUnit, struct UNIT * pNpc, struct D2ClientStrc * pClient, int32_t nMode);
+void __fastcall HandleTradeAction(::SGAMEDATA * pGame, struct UNIT * pUnit, struct UNIT * pNpc, struct SCLIENT * pClient, int32_t nMode);
 // Handle NPC sell transaction - transfer item from NPC to player inventory with cost calculation
 // @sourcefile .\UNIT\SUNITNPC.CPP
 eD2ServerIncomingStatus __fastcall SellItem(::SGAMEDATA * pGame, struct UNIT * pPlayer, int32_t nNpcGUID, int32_t nItemGUID, uint16_t nMode, int32_t nPrice);

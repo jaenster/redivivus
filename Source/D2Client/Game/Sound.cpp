@@ -19,7 +19,7 @@
 
 uint32_t gnDialogDataInitialized = 0x1; D2_GLOBAL_GUARD(gnDialogDataInitialized, "gnDialogDataInitialized");
 static uint32_t BackgroundSoundsActive = 0; D2_STATIC_GUARD(BackgroundSoundsActive, "BackgroundSoundsActive");
-static D2ClientSoundChannelStrc gaSoundChannels[16] = {}; D2_STATIC_GUARD(gaSoundChannels, "gaSoundChannels");
+static TSOUNDCHANNEL gaSoundChannels[16] = {}; D2_STATIC_GUARD(gaSoundChannels, "gaSoundChannels");
 
 namespace D2Client::GAME::Sound {
 
@@ -107,38 +107,38 @@ void __fastcall SetEaxEnvironment(int32_t nEnvId) {
 
 // Unreferenced in the original.
 uint32_t __thiscall MatchesSoundId(intptr_t pSoundEntry, int32_t nSoundId) {
-    return (uint32_t)(((D2SoundChannelStrc*)pSoundEntry)->nSoundId == nSoundId);
+    return (uint32_t)(((TSOUNDINST*)pSoundEntry)->nSoundId == nSoundId);
 }
 
 
-void __fastcall DetachUnit(D2ClientSoundChannelStrc * pSoundEntry) {
-    if (!pSoundEntry->pActiveSound) {
+void __fastcall DetachUnit(TSOUNDCHANNEL * pSoundEntry) {
+    if (!pSoundEntry->ptInst) {
       return;
     }
 
-    pSoundEntry->pActiveSound->nPlayMode = 2;
-    pSoundEntry->pActiveSound->hChannel = 0;
-    pSoundEntry->pActiveSound = 0;
+    pSoundEntry->ptInst->nPlayMode = 2;
+    pSoundEntry->ptInst->hChannel = 0;
+    pSoundEntry->ptInst = 0;
 }
 
 // 1.14d mac: 00094286
-void __fastcall StopAndDetach(D2ClientSoundChannelStrc * pChannel) {
+void __fastcall StopAndDetach(TSOUNDCHANNEL * pChannel) {
     if (pChannel->pSoundSmp) {
       uint32_t nStreamProgress;
-      if (pChannel->pActiveSound) {
+      if (pChannel->ptInst) {
         nStreamProgress = D2Sound::Src::D2SoundSmp::GetStreamProgress(pChannel->pSoundSmp);
-        *(uint32_t*)pChannel->pActiveSound->undefined_0x41 = nStreamProgress;
+        *(uint32_t*)pChannel->ptInst->undefined_0x41 = nStreamProgress;
       }
 
       D2Sound::Src::D2SoundSmp::Stop(pChannel->pSoundSmp);
     }
-    if (!pChannel->pActiveSound) {
+    if (!pChannel->ptInst) {
       return;
     }
 
-    pChannel->pActiveSound->nPlayMode = 2;
-    pChannel->pActiveSound->hChannel = 0;
-    pChannel->pActiveSound = 0;
+    pChannel->ptInst->nPlayMode = 2;
+    pChannel->ptInst->hChannel = 0;
+    pChannel->ptInst = 0;
 }
 
 // 1.14d mac: 000942d4
@@ -153,17 +153,17 @@ void __stdcall CleanUpGame() {
     int nChannel = 0;
     do {
       if (gaSoundChannels[nChannel].pSoundSmp) {
-        if (gaSoundChannels[nChannel].pActiveSound) {
+        if (gaSoundChannels[nChannel].ptInst) {
           nStreamProgress = D2Sound::Src::D2SoundSmp::GetStreamProgress(gaSoundChannels[nChannel].pSoundSmp);
-          *(uint32_t*)(gaSoundChannels[nChannel].pActiveSound)->undefined_0x41 = nStreamProgress;
+          *(uint32_t*)(gaSoundChannels[nChannel].ptInst)->undefined_0x41 = nStreamProgress;
         }
 
         D2Sound::Src::D2SoundSmp::Stop(gaSoundChannels[nChannel].pSoundSmp);
       }
-      if (gaSoundChannels[nChannel].pActiveSound) {
-        (gaSoundChannels[nChannel].pActiveSound)->nPlayMode = 2;
-        (gaSoundChannels[nChannel].pActiveSound)->hChannel = 0;
-        gaSoundChannels[nChannel].pActiveSound = 0;
+      if (gaSoundChannels[nChannel].ptInst) {
+        (gaSoundChannels[nChannel].ptInst)->nPlayMode = 2;
+        (gaSoundChannels[nChannel].ptInst)->hChannel = 0;
+        gaSoundChannels[nChannel].ptInst = 0;
       }
 
       nChannel++;
@@ -188,8 +188,8 @@ void __stdcall UpdateNonLoopingStreams() {
     uint32_t bIsStreaming;
     int nChannel = 0;
     do {
-      if (gaSoundChannels[nChannel].pActiveSound) {
-        pSoundsTxtLine = D2Client::Sound::SoundHdr::SoundsGetLineBySoundId((gaSoundChannels[nChannel].pActiveSound)->nSoundId);
+      if (gaSoundChannels[nChannel].ptInst) {
+        pSoundsTxtLine = D2Client::Sound::SoundHdr::SoundsGetLineBySoundId((gaSoundChannels[nChannel].ptInst)->nSoundId);
         if (!pSoundsTxtLine->Loop) {
           bIsPlaying = D2Sound::Src::D2SoundSmp::IsPlaying(gaSoundChannels[nChannel].pSoundSmp);
           if (!bIsPlaying) {
@@ -197,10 +197,10 @@ void __stdcall UpdateNonLoopingStreams() {
             if (bIsStreaming) {
               StopAndDetach(&gaSoundChannels[nChannel]);
             }
-            if (gaSoundChannels[nChannel].pActiveSound) {
-              (gaSoundChannels[nChannel].pActiveSound)->nPlayMode = 2;
-              (gaSoundChannels[nChannel].pActiveSound)->hChannel = 0;
-              gaSoundChannels[nChannel].pActiveSound = 0;
+            if (gaSoundChannels[nChannel].ptInst) {
+              (gaSoundChannels[nChannel].ptInst)->nPlayMode = 2;
+              (gaSoundChannels[nChannel].ptInst)->hChannel = 0;
+              gaSoundChannels[nChannel].ptInst = 0;
             }
           }
         }
@@ -211,7 +211,7 @@ void __stdcall UpdateNonLoopingStreams() {
 }
 
 // 1.14d mac: 000943f3
-uint32_t __fastcall GetStreamProgress(D2ClientSoundChannelStrc * pChannel) {
+uint32_t __fastcall GetStreamProgress(TSOUNDCHANNEL * pChannel) {
     uint32_t nProgress = D2Sound::Src::D2SoundSmp::GetStreamProgress(pChannel->pSoundSmp);
     return nProgress;
 }
@@ -246,27 +246,27 @@ uint32_t __stdcall IsEaxMixerActive() {
 // Body continues at 004df9e6, the JNZ target of 004df9de - a branch, not a call. Ghidra had a CALL_RETURN flow override there and a separate function named 'SOUND_FindPlayingById'; that made EBP look like a parameter and turned this frame's locals into wild pointers.
 // Retired notes from 'SOUND_FindPlayingById':
 // 1.14d mac: 00093e39
-D2ClientSoundChannelStrc * __fastcall SoundChannelFind(int32_t nId) {
-    D2SoundChannelStrc* pPlayingSound;
+TSOUNDCHANNEL * __fastcall SoundChannelFind(int32_t nId) {
+    TSOUNDINST* pPlayingSound;
     if (!pAudioMixerInterface) {
       return nullptr;
     }
 
-    D2ClientSoundChannelStrc* pBestChannel = 0;
-    D2SoundChannelStrc** ppActiveSound = &gaSoundChannels[0].pActiveSound;
+    TSOUNDCHANNEL* pBestChannel = 0;
+    TSOUNDINST** ppActiveSound = &gaSoundChannels[0].ptInst;
     do {
       int32_t bIsPlaying;
-      D2ClientSoundChannelStrc* pCur = CONTAINING_RECORD(ppActiveSound, D2ClientSoundChannelStrc, pActiveSound);
+      TSOUNDCHANNEL* pCur = CONTAINING_RECORD(ppActiveSound, TSOUNDCHANNEL, ptInst);
       bIsPlaying = D2Sound::Src::D2SoundSmp::IsPlaying(pCur->pSoundSmp);
       if (bIsPlaying) {
         pPlayingSound = *ppActiveSound;
-        if (pPlayingSound && pPlayingSound->nSoundId == nId && (!pBestChannel || pPlayingSound->nScheduledTime < pBestChannel->pActiveSound->nScheduledTime)) {
+        if (pPlayingSound && pPlayingSound->nSoundId == nId && (!pBestChannel || pPlayingSound->nScheduledTime < pBestChannel->ptInst->nScheduledTime)) {
           pBestChannel = pCur;
         }
       }
 
-      ppActiveSound = (D2SoundChannelStrc**)((D2ClientSoundChannelStrc*)ppActiveSound + 1);
-    } while ((intptr_t)ppActiveSound < (intptr_t)&gaSoundChannels[16].pActiveSound);
+      ppActiveSound = (TSOUNDINST**)((TSOUNDCHANNEL*)ppActiveSound + 1);
+    } while ((intptr_t)ppActiveSound < (intptr_t)&gaSoundChannels[16].ptInst);
 
     return pBestChannel;
 }
@@ -288,7 +288,7 @@ void __stdcall ShutdownAudio() {
     }
 
     CleanUpGame();
-    D2ClientSoundChannelStrc* ppSampleInst = gaSoundChannels;
+    TSOUNDCHANNEL* ppSampleInst = gaSoundChannels;
     do {
       D2Sound::Src::D2SoundSmp::Free(ppSampleInst->pSoundSmp);
       ppSampleInst->pSoundSmp = 0;
@@ -334,55 +334,55 @@ static BOOL sInitStreamChannels(int32_t nMixerMode) {
 }
 
 // Finds a free or preemptable sound channel for playback. First scans the global sound instance pool for a channel matching nChannelType (sound type/category) that is not currently playing and has no active sound. If none found, scans for the best occupied channel that can be preempted via IsChannelAvailable; if preemptable, stops the current sample, saves its stream progress, marks the channel free, and returns it. Returns NULL if no channel is available.
-static D2ClientSoundChannelStrc * __stdcall sFindAvailableChannel(D2SoundChannelStrc * pSound, int nChannelType) {
-    D2ClientSoundChannelStrc* pChannel;
+static TSOUNDCHANNEL * __stdcall sFindAvailableChannel(TSOUNDINST * pSound, int nChannelType) {
+    TSOUNDCHANNEL* pChannel;
     int i;
     for (i = 0; i < (int)_countof(gaSoundChannels); i++) {
       pChannel = &gaSoundChannels[i];
-      if (!pChannel->pActiveSound && pChannel->nChannelType == nChannelType && !D2Sound::Src::D2SoundSmp::IsPlaying(pChannel->pSoundSmp)) {
+      if (!pChannel->ptInst && pChannel->nChannelType == nChannelType && !D2Sound::Src::D2SoundSmp::IsPlaying(pChannel->pSoundSmp)) {
         return pChannel;
       }
     }
 
-    D2ClientSoundChannelStrc* pBestChannel = nullptr;
+    TSOUNDCHANNEL* pBestChannel = nullptr;
     for (i = 0; i < (int)_countof(gaSoundChannels); i++) {
       pChannel = &gaSoundChannels[i];
-      if (pChannel->nChannelType == nChannelType && pChannel->pActiveSound) {
-        if (!pBestChannel || D2Client::Sound::IsChannelAvailable(pBestChannel->pActiveSound, pChannel->pActiveSound, 1, 1)) {
+      if (pChannel->nChannelType == nChannelType && pChannel->ptInst) {
+        if (!pBestChannel || D2Client::Sound::IsChannelAvailable(pBestChannel->ptInst, pChannel->ptInst, 1, 1)) {
           pBestChannel = pChannel;
         }
       }
     }
 
-    if (!pBestChannel || !D2Client::Sound::IsChannelAvailable(pSound, pBestChannel->pActiveSound, 0, 0)) {
+    if (!pBestChannel || !D2Client::Sound::IsChannelAvailable(pSound, pBestChannel->ptInst, 0, 0)) {
       return nullptr;
     }
 
     if (pBestChannel->pSoundSmp) {
-      if (pBestChannel->pActiveSound) {
-        *(uint32_t*)pBestChannel->pActiveSound->undefined_0x41 = D2Sound::Src::D2SoundSmp::GetStreamProgress(pBestChannel->pSoundSmp);
+      if (pBestChannel->ptInst) {
+        *(uint32_t*)pBestChannel->ptInst->undefined_0x41 = D2Sound::Src::D2SoundSmp::GetStreamProgress(pBestChannel->pSoundSmp);
       }
 
       D2Sound::Src::D2SoundSmp::Stop(pBestChannel->pSoundSmp);
     }
 
-    if (pBestChannel->pActiveSound) {
-      pBestChannel->pActiveSound->nPlayMode = 2;
-      pBestChannel->pActiveSound->hChannel = 0;
-      pBestChannel->pActiveSound = 0;
+    if (pBestChannel->ptInst) {
+      pBestChannel->ptInst->nPlayMode = 2;
+      pBestChannel->ptInst->hChannel = 0;
+      pBestChannel->ptInst = 0;
     }
 
     return pBestChannel;
 }
 
 // Recomputes and re-applies a positional sound channel's mixing state (__fastcall, ECX=pSoundChannel). Reads the channel's sound descriptor (pSoundChannel[2]) and its sounds.txt line; halts via Fog::ErrorManager if descriptor is null. Computes effective volume by chaining music/master volume, per-channel left/right multipliers (skipping certain reserved sound-id ranges and Solo lines), and positional bias from the mixer. If the new volume and the descriptor's 3D position (offsets 0xC/0x10/0x14/0x20) match the channel's cached copy (pSoundChannel[3..7]) it returns 0 early (no change); otherwise distance-attenuates volume via falloff min/max, calls CalcVolumeAndPan/SetPan/Set3DPosition/SetEaxObstruction/SetVolume, caches the new pos+volume into the channel, and returns the descriptor pointer. Side-effects: drives the underlying audio mixer sample.
-void __fastcall UpdateChannelParams(D2ClientSoundChannelStrc * pSoundChannel) {
-    if (!pSoundChannel->pActiveSound) {
+void __fastcall UpdateChannelParams(TSOUNDCHANNEL * pSoundChannel) {
+    if (!pSoundChannel->ptInst) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1e7);
       exit(-1);
     }
 
-    D2SoundChannelStrc* pActiveSound = pSoundChannel->pActiveSound;
+    TSOUNDINST* pActiveSound = pSoundChannel->ptInst;
     const D2SoundPositionStrc* pPosition = &pActiveSound->sPosition;
     D2SoundsTxt* pSoundsTxt = D2Client::Sound::SoundHdr::SoundsGetLineBySoundId(pActiveSound->nSoundId);
     float fFalloffMin = D2Client::Sound::SoundHdr::GetFalloffMin(pActiveSound->nSoundId);
@@ -494,23 +494,23 @@ void __stdcall ShutdownAudioThunk() {
 
 // Plays a positioned (panned) sound effect using the game's channel system. Resolves the sound ID (randomizing from a group if flagged), checks for a duplicate already-playing instance, loads the sound file if needed, selects a mono/stereo/EAX channel, sets reverb and frequency, loads WAV data or opens a streaming file, and calls Play/OpenAndStreamFile. Returns the allocated channel slot on success, null on failure or if a duplicate throttle fires.
 // 1.14d mac: 00093b48
-D2ClientSoundChannelStrc * __fastcall PlaySoundWithPanning(D2SoundChannelStrc * pMemory) {
+TSOUNDCHANNEL * __fastcall PlaySoundWithPanning(TSOUNDINST * pMemory) {
     int32_t pRandomizedSoundId;
     BOOL bLoaded;
     int nResult;
     char szSoundPath[80];
     float fReverbLevel;
-    D2SoundChannelStrc* pSoundDesc = pMemory;
+    TSOUNDINST* pSoundDesc = pMemory;
     D2SoundsTxt* pSoundsTxtLine = D2Client::Sound::SoundHdr::SoundsGetLineBySoundId(pMemory->nSoundId);
     if (!(pMemory->nVolume & 1)) {
       pRandomizedSoundId = D2Client::Sound::SoundHdr::RandomizeSoundFromGroup(pMemory->nSoundId);
       pMemory->nSoundId = pRandomizedSoundId;
     }
 
-    D2ClientSoundChannelStrc* pPlayingChannel = SoundChannelFind(pMemory->nSoundId);
+    TSOUNDCHANNEL* pPlayingChannel = SoundChannelFind(pMemory->nSoundId);
     if (pPlayingChannel) {
-      D2SoundChannelStrc* pPlayingSound;
-      pPlayingSound = pPlayingChannel->pActiveSound;
+      TSOUNDINST* pPlayingSound;
+      pPlayingSound = pPlayingChannel->ptInst;
       if (!pPlayingSound->bStopFlag && pMemory->nScheduledTime - pPlayingSound->nScheduledTime < 2 && pPlayingSound->nPriorityByte >= pMemory->nPriorityByte) {
         return nullptr;
       }
@@ -554,7 +554,7 @@ D2ClientSoundChannelStrc * __fastcall PlaySoundWithPanning(D2SoundChannelStrc * 
       }
     }
 
-    pPlayingChannel->pActiveSound = pSoundDesc;
+    pPlayingChannel->ptInst = pSoundDesc;
     if (nChannelType & 4) {
       if (pSoundTxt->Reverb) {
         fReverbLevel = 1.0;
@@ -569,7 +569,7 @@ D2ClientSoundChannelStrc * __fastcall PlaySoundWithPanning(D2SoundChannelStrc * 
     pPlayingChannel->nLastVolume = -1;
     memset(&pPlayingChannel->sLastPosition, 0, sizeof(pPlayingChannel->sLastPosition));
     UpdateChannelParams(pPlayingChannel);
-    D2SoundChannelStrc* pSoundDescBackup = pSoundDesc;
+    TSOUNDINST* pSoundDescBackup = pSoundDesc;
     if (!pSoundTxt->Stream) {
       nResult = D2Sound::Src::D2SoundSmp::Play(pPlayingChannel->pSoundSmp);
     } else {
@@ -577,7 +577,7 @@ D2ClientSoundChannelStrc * __fastcall PlaySoundWithPanning(D2SoundChannelStrc * 
       nResult = D2Sound::Src::D2SoundSmp::OpenAndStreamFile(pPlayingChannel->pSoundSmp, szSoundPath, pSoundDescBackup->nStreamStartPos, (uint32_t)pSoundTxt->Loop);
     }
     if (!nResult) {
-      pPlayingChannel->pActiveSound = 0;
+      pPlayingChannel->ptInst = 0;
       return nullptr;
     }
 

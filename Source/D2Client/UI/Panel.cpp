@@ -1703,7 +1703,7 @@ void __stdcall DrawBottomPanel() {
     int aRectItem[4];
     char aRowVisible[4];
     uint8_t byRectColor;
-    eD2UnitType eUnitType;
+    UNIT_TYPE eUnitType;
     D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
     D2InventoryStrc* pInventory = UNIT::Player::GetPlayerUnitUI()->pInventory;
     ::UNIT* pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 8);

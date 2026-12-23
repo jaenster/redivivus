@@ -137,7 +137,7 @@
         "UNIT",
         "SGAMEDATA",
         "eD2States",
-        "eD2UnitType"
+        "UNIT_TYPE"
       ],
       "dh": "abfaa993",
       "paramStorage": [
@@ -620,7 +620,7 @@
         "D2QuestDataStrc",
         "D2SkillArgStrc",
         "UNIT",
-        "eD2UnitType"
+        "UNIT_TYPE"
       ],
       "dh": "443762c2",
       "paramStorage": [

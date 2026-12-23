@@ -17,7 +17,7 @@
         "DrlgRoomExSetFlagsFromNearCount"
       ],
       "usedTypes": [
-        "D2RoomExStrc"
+        "DRLG_ROOM"
       ],
       "dh": "3f775f02",
       "paramStorage": [

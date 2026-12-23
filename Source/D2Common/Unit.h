@@ -21,7 +21,7 @@
 struct D2AiGeneralStrc;
 struct D2BitBufferStrc;
 struct D2CUnitEventStrc;
-struct D2ClientStrc;
+struct SCLIENT;
 struct D2LightMapStrc;
 struct D2MissileStreamStrc;
 struct D2MonStatsTxt;
@@ -47,7 +47,7 @@ typedef uint32_t eD2ItemQuality;
 typedef uint32_t eD2LevelId;
 typedef uint32_t eD2Skills;
 typedef uint32_t eD2UnitStat;
-typedef uint32_t eD2UnitType;
+typedef uint32_t UNIT_TYPE;
 typedef uint32_t eSkillEType;
 typedef uint8_t eInventoryPage;
 #ifndef RECON_FPTD_UNITFINDTEST
@@ -126,7 +126,7 @@ struct D2UnitDataItemStrc {
     /* 0x36 */ uint16_t wAutoMagic; // Automagic affix index
     /* 0x38 */ uint16_t wMagicPrefix[3]; // Magic prefix indices (up to 3)
     /* 0x3E */ uint16_t wMagicSuffix[3]; // Magic suffix indices (up to 3)
-    /* 0x44 */ eD2BodyLoc eBodyLoc; // Body location when equipped
+    /* 0x44 */ EINVBODYLOC eBodyLoc; // Body location when equipped
     /* 0x45 */ eInventoryPage ePage; // Current inventory page
     /* 0x46 */ uint8_t eExchangePage; // Exchange/trade page
     /* 0x47 */ uint8_t ePreviousPage; // Previous page before move
@@ -151,9 +151,9 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2UnitDataMissileStrc {
     /* 0x10 */ int16_t nCurrentFrame; // Current animation frame
     /* 0x12 */ int16_t unk0x12;
     /* 0x14 */ uint32_t dwMissileFlags; // Missile behavior flags
-    /* 0x18 */ eD2UnitType eOwnerType; // Unit type of the missile owner
+    /* 0x18 */ UNIT_TYPE eOwnerType; // Unit type of the missile owner
     /* 0x1C */ int32_t nOwnerGUID; // GUID of the owner unit, -1 if none
-    /* 0x20 */ eD2UnitType eTargetType; // Unit type of the target
+    /* 0x20 */ UNIT_TYPE eTargetType; // Unit type of the target
     /* 0x24 */ int32_t nTargetGUID; // GUID of the target unit
     /* 0x28 */ int nHomeStatus; // Homing status
     /* 0x2C */ int sCoords; // Target/origin coordinates (packed short x,y)
@@ -230,7 +230,7 @@ struct D2UnitDataObjectStrc {
 D2_PACKED_BEGIN struct __attribute__((packed)) D2UnitDataPlayerSkillUnknown {
     /* 0x00 */ BOOL bUnknown;
     /* 0x04 */ eSkillEType eSkill;
-    /* 0x08 */ eD2UnitType nUnitType;
+    /* 0x08 */ UNIT_TYPE nUnitType;
     /* 0x0C */ uint32_t nUid;
 }; D2_PACKED_END
 
@@ -267,7 +267,7 @@ struct D2UnitDataPlayerStrc {
     /* 0x090 */ int nWeaponGUID; // Equipped weapon GUID
     /* 0x094 */ eD2Skills eUnknownSkill; // Secondary/aux skill slot
     /* 0x098 */ struct D2PartyDataStrc * pPartyData; // struct D2PartyDataStrc*
-    /* 0x09C */ struct D2ClientStrc * pClient; // struct D2ClientStrc*
+    /* 0x09C */ struct SCLIENT * pClient; // struct SCLIENT*
     /* 0x0A0 */ uint8_t nPosHistoryIndex; // ring index into aPosHistory (0..19); PlrModesModeCallbackWalkRunBlock increments it as a byte. Was nHostileDelay (that field lives in D2UnitPlayerListStrc)
     /* 0x0A1 */ uint8_t pad_0xA1[3];
     /* 0x0A4 */ uint32_t dwPosHistoryTick; // tick of the last aPosHistory write; WalkRunBlock samples every 0x19 ticks
@@ -288,7 +288,7 @@ struct D2UnitDataPlayerStrc {
 #define D2_DEFINED_D2UnitDataServerSide
 D2_PACKED_BEGIN struct __attribute__((packed)) D2UnitDataServerSide {
     /* 0x00 */ uint32_t dwInteractGUID; // GUID of the unit being interacted with (-1 = none)
-    /* 0x04 */ eD2UnitType dwInteractType; // eD2UnitType of the interacted unit (6 = none)
+    /* 0x04 */ UNIT_TYPE dwInteractType; // UNIT_TYPE of the interacted unit (6 = none)
     /* 0x08 */ uint8_t bInteracting; // 1 if currently interacting with an NPC/object
     /* 0x09 */ uint8_t field_0x9;
     /* 0x0A */ int16_t nEventSound; // event sound (timer update type) set by InitUpdateEventAttachEventSound, sent by SendSoundPacketToClient
@@ -371,7 +371,7 @@ void __stdcall RoomClearUnitUpdateList(struct ROOM * pRoom);
 // DrlgRoomIsUnitInRoom - Checks whether a unit exists in a given room's unit list by iterating the pRoomFirstUnit chain. Returns 1 if found, 0 otherwise.
 BOOL __stdcall DrlgRoomIsUnitInRoom(struct ROOM * pRoom, struct UNIT * pUnit);
 // DrlgRoomAddUnitToRoomList - Core function that prepends a unit to a room's unit linked list. Checks collision flags, links via pRoomFirstUnit, increments allied count for players/allied monsters.
-BOOL __stdcall DrlgRoomAddUnitToRoomList(struct UNIT * pUnit, struct ROOM * pRoom, eD2UnitType nUnitType);
+BOOL __stdcall DrlgRoomAddUnitToRoomList(struct UNIT * pUnit, struct ROOM * pRoom, UNIT_TYPE nUnitType);
 // DrlgRoomAddUnitToRoom - Adds a unit to a room's unit list. Wrapper for DrlgRoomAddUnitToRoomList with bUpdate=1. Called by DropItem, AllocDynamicPath, AllocObjectData.
 void __stdcall DrlgRoomAddUnitToRoom(struct UNIT * pUnit, struct ROOM * pRoom);
 // Unlinks pUnit from its current room's unit linked-list and clears its room reference. Walks the room's unit list via pRoomNext, patches the predecessor's link when found, then calls DrlgRoomDecreaseAlliedCount if the unit is a player or an allied monster. Also removes the unit from the room update list and clears UNITFLAG_ISLINKREFRESHMSG. Halts with an internal error if pUnit is null or if it has a pRoomNext but no room pointer.

@@ -80,7 +80,7 @@ TEST_CASE("d2game objects: a waypoint opens on first use and sends the waypoint 
     CHECK(Operate(tPlayer.pUnit, pWp));
     // OperateFuncActivateWaypoint: Neutral -> Operating, no list yet.
     CHECK(ModeOf(pWp) == 1u);
-    eD2UnitType eType = 0;
+    UNIT_TYPE eType = 0;
     uint32_t nGuid = 0;
     CHECK_FALSE(D2Game::UNIT::SUnit::GetInteractInfo(tPlayer.pUnit, &eType, &nGuid));
     CHECK(Operate(tPlayer.pUnit, pWp));
@@ -113,7 +113,7 @@ TEST_CASE("d2game objects: an obelisk refuses a player with no gem in the pack")
     // OperateFuncUseObelisk: without an item of type Gem only the sound plays; mode stays 0 and no
     // interaction starts.
     CHECK(ModeOf(pObelisk) == 0u);
-    eD2UnitType eType = 0;
+    UNIT_TYPE eType = 0;
     uint32_t nGuid = 0;
     CHECK_FALSE(D2Game::UNIT::SUnit::GetInteractInfo(tPlayer.pUnit, &eType, &nGuid));
 }

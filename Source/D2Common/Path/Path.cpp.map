@@ -114,7 +114,7 @@
       "usedTypes": [
         "D2PathTypeArg",
         "ROOM",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint16_t",
         "uint32_t"
@@ -324,7 +324,7 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint8_t"
       ],
       "dh": "19e24489",
@@ -789,7 +789,7 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint8_t"
       ],
@@ -1582,7 +1582,7 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "3bbea9a6",
@@ -2536,7 +2536,7 @@
         "D2DynamicPathStrc",
         "ROOM",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint16_t",
         "uint32_t"
@@ -2577,7 +2577,7 @@
         "D2DynamicPathStrc",
         "ROOM",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -2617,7 +2617,7 @@
         "ROOM",
         "UNIT",
         "eD2PlayerAnimMode",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -2695,7 +2695,7 @@
         "D2DynamicPathStrc",
         "D2PathTypeArg",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -2827,7 +2827,7 @@
         "D2PoolManagerStrc",
         "ROOM",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],

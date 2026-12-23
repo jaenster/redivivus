@@ -321,7 +321,7 @@
         "FreeClientMemory"
       ],
       "usedTypes": [
-        "D2GameViewStrc"
+        "TVIEWDATA"
       ],
       "dh": "83b3d692",
       "paramStorage": [
@@ -345,7 +345,7 @@
         "SetFlag0x1"
       ],
       "usedTypes": [
-        "D2GameViewStrc"
+        "TVIEWDATA"
       ],
       "dh": "b33b7399",
       "paramStorage": [
@@ -370,7 +370,7 @@
         "IsPerspectiveActive"
       ],
       "usedTypes": [
-        "D2GameViewStrc",
+        "TVIEWDATA",
         "int32_t",
         "tagRECT"
       ],
@@ -412,7 +412,7 @@
         "GetViewRect"
       ],
       "usedTypes": [
-        "D2GameViewStrc"
+        "TVIEWDATA"
       ],
       "dh": "1bf2f55d",
       "paramStorage": [
@@ -452,7 +452,7 @@
         "SetCenterXY"
       ],
       "usedTypes": [
-        "D2GameViewStrc",
+        "TVIEWDATA",
         "uint32_t"
       ],
       "dh": "6b5af31a",
@@ -485,7 +485,7 @@
         "GetCenterXY"
       ],
       "usedTypes": [
-        "D2GameViewStrc"
+        "TVIEWDATA"
       ],
       "dh": "1c37e5d4",
       "paramStorage": [
@@ -521,7 +521,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2GameViewStrc",
+        "TVIEWDATA",
         "int32_t"
       ],
       "dh": "3ff8a82c",
@@ -567,7 +567,7 @@
         "BuildSceneDrawList"
       ],
       "usedTypes": [
-        "D2GameViewStrc",
+        "TVIEWDATA",
         "int32_t",
         "uint32_t"
       ],
@@ -820,7 +820,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2GameViewStrc",
+        "TVIEWDATA",
         "int32_t",
         "uint8_t",
         "uint8_t *"
@@ -867,7 +867,7 @@
         "DSceneTransitionDraw"
       ],
       "usedTypes": [
-        "D2GameViewStrc",
+        "TVIEWDATA",
         "ROOM",
         "UNIT",
         "eD2LevelId",

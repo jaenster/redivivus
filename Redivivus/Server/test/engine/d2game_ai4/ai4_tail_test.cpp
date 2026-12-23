@@ -33,7 +33,7 @@ constexpr int kCorpseExplosion = 74;
 constexpr int kBoneSpirit = 93;
 
 struct Out {
-    eD2UnitType eType = (eD2UnitType)0x55;
+    UNIT_TYPE eType = (UNIT_TYPE)0x55;
     int nGuid = 0x55;
     uint32_t nX = 0x55;
     uint32_t nY = 0x55;
@@ -144,7 +144,7 @@ TEST_CASE("ai4 tail: the corpse cast targets a corpse in range and gives up with
     CHECK(t.nGuid == -1);
     UNIT * pCorpse = Corpse(f, kFallen, -3, 2, 0x4704);
     REQUIRE(pCorpse != nullptr);
-    eD2UnitType eType = NUM_UNITTYPE;
+    UNIT_TYPE eType = NUM_UNITTYPE;
     int nGuid = -1;
     if (AI::FindAndTargetCorpse(pGame, pMon, kCorpseExplosion, 1, &eType, &nGuid)) {
         CHECK(eType == UNIT_MONSTER);
@@ -167,10 +167,10 @@ TEST_CASE("ai4 tail: the killer cast keeps a target the caster has") {
     // AcquireKillerAsTarget (mac 0025c7c7) only looks for the killer when there is no target: with
     // the player set as the target it returns 1 and writes nothing.
     D2Common::Units::SetTargetUnitForDynamicUnit(pMon, f.Player());
-    eD2UnitType eType = (eD2UnitType)0x55;
+    UNIT_TYPE eType = (UNIT_TYPE)0x55;
     int nGuid = 0x55;
     CHECK(AI::AcquireKillerAsTarget(pGame, pMon, 0, 0, &eType, &nGuid) == 1);
-    CHECK(eType == (eD2UnitType)0x55);
+    CHECK(eType == (UNIT_TYPE)0x55);
     CHECK(nGuid == 0x55);
     // Through Bone Spirit (ItemTarget 4) with the player as pUnit2 the out values stay NUM_UNITTYPE.
     Out t;

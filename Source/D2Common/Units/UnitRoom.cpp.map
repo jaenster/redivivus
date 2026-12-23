@@ -26,7 +26,7 @@
         "D2DrlgRoomCoordsStrc",
         "ROOM",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "b60a2f53",
@@ -226,7 +226,7 @@
         "ROOM",
         "UNIT",
         "UNIT *",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "a2de4b1b",
@@ -332,7 +332,7 @@
       "usedTypes": [
         "D2StaticPathStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "37f94b97",

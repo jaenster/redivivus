@@ -27,7 +27,7 @@ void __stdcall SetState(UNIT * pUnit, eD2States eState, int32_t bSet) {
 // No register arguments: ECX is loaded from pUnit [EBP+8] at 00639df3 before any use (1.14d asm).
 // 1.14d mac: 0018a1cc
 BOOL __stdcall StatsGetState(UNIT * pUnit, eD2States eState) {
-    eD2UnitType eUnitType;
+    UNIT_TYPE eUnitType;
     if (pUnit) {
       eD2States eStateResult;
       eUnitType = UnitGetType(pUnit);

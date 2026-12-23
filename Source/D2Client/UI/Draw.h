@@ -15,7 +15,7 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2GameViewStrc;
+struct TVIEWDATA;
 struct D2PoolManagerStrc;
 struct D2TileLibraryEntryStrc;
 struct D2UIMouseMsgStrc;
@@ -53,7 +53,7 @@ void __stdcall FreeDraw();
 // All 38 UI panels: inventory, stats, skills, menus, tooltips, automap, chat.
 // GFX_bShowUIFlag controls visibility. UI drawn in screen space (not world).
 // EDI is not an argument: never read; the callee DrawInteraction does not take it either.
-void __fastcall DrawUI(struct D2GameViewStrc * pGameView);
+void __fastcall DrawUI(struct TVIEWDATA * pGameView);
 void __fastcall AdjustMemoryBudget(struct D2PoolManagerStrc * pMemory, int32_t bInitSpriteCache);
 void __fastcall GfxShutdownSpriteCacheAndCofSystem(int32_t nMemoryPoolHandle);
 void __fastcall Unknown1(int32_t nScreenMode);

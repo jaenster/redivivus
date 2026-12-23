@@ -269,7 +269,7 @@ BOOL __fastcall SrvStFuncMaggotUp(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills
     int32_t nNewPosX;
     int32_t nNewPosY;
     eD2CollisionShapeType nType;
-    eD2UnitType eUnitType = UnitGetType(pUnit);
+    UNIT_TYPE eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nPosY = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -326,7 +326,7 @@ BOOL __fastcall SrvStFuncMaggotDown(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skil
       pUnit->eUnitFlags &= ~(UNITFLAG_ISVALIDTARGET | UNITFLAG_CANBEATTACKED | UNITFLAG_TARGETABLE);
     }
 
-    eD2UnitType eUnitType = UnitGetType(pUnit);
+    UNIT_TYPE eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nY = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -432,7 +432,7 @@ BOOL __fastcall SrvStFuncAndrialSpray(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Sk
       return 0;
     }
 
-    eD2UnitType eUnitType = UnitGetType(pTarget);
+    UNIT_TYPE eUnitType = UnitGetType(pTarget);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nTargetX = pTarget->pPath.pStaticPath->nPosX;
     } else if (pTarget->pPath.pDynamicPath) {
@@ -1212,7 +1212,7 @@ BOOL __fastcall SrvDoFuncHealTarget(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skil
 int __fastcall ResurrectUnit(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     int nX;
     int32_t nPosY;
-    eD2UnitType eUnitType;
+    UNIT_TYPE eUnitType;
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
@@ -1285,7 +1285,7 @@ BOOL __fastcall SrvDoFuncResurrectDeadMonster(::SGAMEDATA * pGame, ::UNIT * pUni
     eD2MonsterAnimMode eReviveMode;
     D2ModeChangeStrc sMonKillData;
     int32_t nTargetX;
-    eD2UnitType eUnitType;
+    UNIT_TYPE eUnitType;
     short int nSrvOverlay;
     ::SGAMEDATA* pGameForResurrect;
     D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
@@ -1328,7 +1328,7 @@ BOOL __fastcall SrvDoFuncResurrectDeadMonster(::SGAMEDATA * pGame, ::UNIT * pUni
       D2Common::PATH::DynamicPath::SetTarget(pCasterSaved->pPath.pDynamicPath, pTarget);
       pGameForResurrect = pGameSaved;
       ResurrectUnit(pGameSaved, pTarget);
-      const eD2UnitType eResurrectedType = UnitGetType(pTarget);
+      const UNIT_TYPE eResurrectedType = UnitGetType(pTarget);
       if (eResurrectedType == UNIT_MONSTER) {
         eReviveMode = Monster::AI::GetResurrectMode(pTarget, static_cast<int32_t>(eResurrectedType));
         Monster::MonsterMode::MonmodeInitModeChange(pTarget, eReviveMode, &sMonKillData);
@@ -1651,7 +1651,7 @@ BOOL __fastcall SrvStFuncDiabRun(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills 
     D2Common::Skills::SetParam1(pSkill, GetGUIDInline(pTarget));
     D2Common::Skills::SetParam2(pSkill, GetTypeInline(pTarget));
     D2Common::PATH::DynamicPath::SetTarget(pUnit->pPath.pDynamicPath, nullptr);
-    eD2UnitType eUnitType = UnitGetType(pTarget);
+    UNIT_TYPE eUnitType = UnitGetType(pTarget);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nY = pTarget->pPath.pStaticPath->nPosY;
     } else if (pTarget->pPath.pDynamicPath) {
@@ -2024,7 +2024,7 @@ BOOL __fastcall SrvDoFuncDevourMinionForHP(::SGAMEDATA * pGame, ::UNIT * pUnit, 
 
     int32_t nTargetMaxHp = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pTarget);
     int nMaxHp = UnitGetId(pTarget);
-    eD2UnitType eUnitType = UNIT_MONSTER;
+    UNIT_TYPE eUnitType = UNIT_MONSTER;
     D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UnitGetRoom(pTarget), eUnitType, nMaxHp);
     UNIT::SUnit::FreeServerUnit(pGame, pTarget);
     int nCurHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);

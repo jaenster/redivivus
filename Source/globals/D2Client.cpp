@@ -508,10 +508,10 @@ HACCEL ghAccelTable = nullptr; D2_GLOBAL_GUARD(ghAccelTable, "D2Client::GAME::Ga
 // Initialized scalars
 // =============================================================================
 
-D2DrlgActStrc * ghAct = 0; D2_GLOBAL_GUARD(ghAct, "D2Client::GAME::Game::ghAct");
+ACT * ghAct = 0; D2_GLOBAL_GUARD(ghAct, "D2Client::GAME::Game::ghAct");
 D2Game_Line0x546 * D2GameGame0x546 = 0; D2_GLOBAL_GUARD(D2GameGame0x546, "D2Client::GAME::Game::D2GameGame0x546");
 uint32_t gnWeatherOverlayActId = 0; D2_GLOBAL_GUARD(gnWeatherOverlayActId, "D2Client::GAME::Game::gnWeatherOverlayActId");
-D2GameViewStrc * D2GameView = 0; D2_GLOBAL_GUARD(D2GameView, "D2Client::GAME::Game::D2GameView");
+TVIEWDATA * D2GameView = 0; D2_GLOBAL_GUARD(D2GameView, "D2Client::GAME::Game::D2GameView");
 
 } // namespace D2Client::GAME::Game
 

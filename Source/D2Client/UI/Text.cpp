@@ -3586,7 +3586,7 @@ void __fastcall ProcessChatMessage(MessageStrc * pMessage) {
       return;
     }
 
-    ::UNIT* unit = UNIT::CUnit::UnitGetFromId(pMessage->id, (eD2UnitType)pMessage->entityType);
+    ::UNIT* unit = UNIT::CUnit::UnitGetFromId(pMessage->id, (UNIT_TYPE)pMessage->entityType);
     char szNameBuf[0x11] = {0};
     if ((unit && UnitGetType(unit) == UNIT_PLAYER) || pMessage->name[0] != '\0') {
       if (unit) {
@@ -3697,7 +3697,7 @@ void __fastcall ProcessChatMessage(MessageStrc * pMessage) {
 
 // 1.14d mac: 000f2dd6
 void __fastcall ClearUnitHoverText(D2SCmdChatEndStrc * pPacket) {
-    ::UNIT* pUnit = UNIT::CUnit::UnitGetFromId(pPacket->nUnitGUID, (eD2UnitType)pPacket->nUnitType);
+    ::UNIT* pUnit = UNIT::CUnit::UnitGetFromId(pPacket->nUnitGUID, (UNIT_TYPE)pPacket->nUnitType);
     if (!pUnit) {
       return;
     }
@@ -6635,7 +6635,7 @@ void __fastcall DrawObjectHoverText(::UNIT * pUnit) {
 }
 
 // 1.14d mac: 000effb9
-void __fastcall DrawMessageLogAndOverhead(D2GameViewStrc * pGameView) {
+void __fastcall DrawMessageLogAndOverhead(TVIEWDATA * pGameView) {
     ::UNIT* pNpcUnit;
     RECT rcView;
     D2CoordStrc tCenter;
@@ -6790,7 +6790,7 @@ void __fastcall ShowNpcDialog(::UNIT * pUnit, uint16_t wDialogStringId, uint32_t
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
     Sound::DebugPrintChannels();
     gTextState.pTextScrollBoxBuffer = 0;
-    eD2Sounds nSoundId = UIGetDialogLineCount(wDialogStringId);
+    ESOUND nSoundId = UIGetDialogLineCount(wDialogStringId);
     if (nSoundId != SOUND_NONE) {
       UNIT::UnitSnd::StopAllSkillSounds(pUnit);
       gTextState.pTextScrollBoxBuffer = Sound::SoundPlaySound(nSoundId, UNIT::Player::GetPlayerUnitUI(), 5, 0, 0);
@@ -6857,7 +6857,7 @@ void __fastcall ShowScrollingText(uint16_t wDialogStringId, int32_t bAlignToPane
       _Message::RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUITextFlagInit, 7);
     }
 
-    eD2Sounds nSoundId = UIGetDialogLineCount(wDialogStringId);
+    ESOUND nSoundId = UIGetDialogLineCount(wDialogStringId);
     if (nSoundId != SOUND_NONE) {
       gTextState.pTextScrollBoxBuffer = Sound::SoundPlaySound(nSoundId, UNIT::Player::GetPlayerUnitUI(), 5, 0, 0);
       gpTextScrollBoxDC6 = nSoundId;

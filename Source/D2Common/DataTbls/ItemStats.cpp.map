@@ -82,7 +82,7 @@
       "usedTypes": [
         "UNIT",
         "eD2States",
-        "eD2UnitType"
+        "UNIT_TYPE"
       ],
       "dh": "16c56f5a",
       "paramStorage": [

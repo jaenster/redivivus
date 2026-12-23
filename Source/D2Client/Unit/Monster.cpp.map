@@ -483,7 +483,7 @@
       "usedTypes": [
         "D2SeedStrc",
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "eMissilesId",
         "int32_t"
       ],
@@ -988,7 +988,7 @@
         "D2SeedStrc",
         "UNIT",
         "eCollisionFlags",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "int64_t",
         "uint32_t",
@@ -1135,7 +1135,7 @@
         "ROOM",
         "UNIT",
         "eCollisionFlags",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "079e5df7",
@@ -1262,7 +1262,7 @@
         "eD2MonsterAnimMode",
         "eD2PlayerAnimMode",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "eOverlayId",
         "int32_t",
         "uint32_t",
@@ -1527,7 +1527,7 @@
         "D2MonStatsTxt",
         "UNIT",
         "eD2PlayerAnimMode",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],

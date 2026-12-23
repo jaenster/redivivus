@@ -15,7 +15,7 @@ namespace loop4_modes {
 
 namespace Modes = D2Game::PLAYER::PlayerModes;
 
-constexpr eD2BodyLoc kRightArm = (eD2BodyLoc)4;  // BODYLOC_RARM, the slot the check reads first
+constexpr EINVBODYLOC kRightArm = (EINVBODYLOC)4;  // BODYLOC_RARM, the slot the check reads first
 
 UNIT * InHand(UNIT * pPlayer) {
     return Inv::GetItemByGridOffset(InvOf(pPlayer), kRightArm);

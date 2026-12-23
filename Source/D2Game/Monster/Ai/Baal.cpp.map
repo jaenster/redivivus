@@ -82,7 +82,7 @@
         "UNIT",
         "SGAMEDATA",
         "eAct",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "fpAiTargetPredicate",
         "int32_t"
       ],
@@ -448,7 +448,7 @@
         "SGAMEDATA",
         "eD2CollisionShapeType",
         "eD2LevelId",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint16_t",
         "uint32_t"
@@ -557,7 +557,7 @@
         "UNIT",
         "SGAMEDATA",
         "eD2MonsterAnimMode",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint16_t",
         "uint32_t",
@@ -717,7 +717,7 @@
         "D2MonsterAiCmdStrc",
         "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "af322b23",
@@ -762,7 +762,7 @@
         "POINT",
         "SGAMEDATA",
         "eD2MonsterAnimMode",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],

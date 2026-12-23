@@ -1019,13 +1019,13 @@ uint32_t __fastcall CheckSkillAtPosition(::SGAMEDATA * pGame, struct UNIT * pUni
 uint32_t __fastcall GetResurrectMode(struct UNIT * pUnit, int32_t bUseResurrectConfig);
 // Picks a random walkable tile within ±20 units of the monster's current position. Iterates up to 10 times drawing from the unit's RNG seed; for each candidate (x,y) checks collision via CheckCollisionBlockAllType. On first clear tile writes it to DynamicPath SP1 (waypoint) and returns 1; returns 0 if no clear tile found or room is null.
 BOOL __fastcall FindRandomWalkPoint(::SGAMEDATA * pGame, struct UNIT * pUnit, eD2Skills nSkillId, int32_t nSubSkill);
-BOOL __fastcall FindAndTargetCorpse(::SGAMEDATA * pGame, struct UNIT * pUnit, int32_t nRange, int32_t nFlags, eD2UnitType * peUnitType, int * pTargetGUID);
-BOOL __fastcall AcquireKillerAsTarget(::SGAMEDATA * pGame, struct UNIT * pUnit, uint32_t nRange, uint32_t nFlags, eD2UnitType * peUnitType, int * pTargetGUID);
+BOOL __fastcall FindAndTargetCorpse(::SGAMEDATA * pGame, struct UNIT * pUnit, int32_t nRange, int32_t nFlags, UNIT_TYPE * peUnitType, int * pTargetGUID);
+BOOL __fastcall AcquireKillerAsTarget(::SGAMEDATA * pGame, struct UNIT * pUnit, uint32_t nRange, uint32_t nFlags, UNIT_TYPE * peUnitType, int * pTargetGUID);
 // Server-side helper that makes pUnit perform a skill's "ItemEffect" cast (eSkill/nSubSkill), used for item/charge-triggered monster skills. Looks up the SkillsTxt row; bails if Attack or the skill has no ItemEffect. Saves and temporarily overrides the unit's SP1 target coords/target unit (from pUnit2 or nTargetX/nTargetY), then per the skill's ItemTarget column selects a target: self(1), random walk point(2), corpse(3), or the unit's killer(4), writing the chosen unit type/GUID/coords through the optional out-params (peUnitType,pTargetGUID,pOutX,pOutY). Optionally starts the skill and spawns its missile, then restores the original target/coords and the SKSRVDOFUNC unit flag. Returns the spawned missile/unit pointer cast to int32.
-int32_t __fastcall MonsterCastItemEffectSkill(::SGAMEDATA * pGame, struct UNIT * pUnit, eD2Skills eSkill, int32_t nSubSkill, struct UNIT * pUnit2, int nTargetX, int nTargetY, eD2UnitType * peUnitType, int * pTargetGUID, uint32_t * pOutX, uint32_t * pOutY, int32_t bUseItemEffect);
+int32_t __fastcall MonsterCastItemEffectSkill(::SGAMEDATA * pGame, struct UNIT * pUnit, eD2Skills eSkill, int32_t nSubSkill, struct UNIT * pUnit2, int nTargetX, int nTargetY, UNIT_TYPE * peUnitType, int * pTargetGUID, uint32_t * pOutX, uint32_t * pOutY, int32_t bUseItemEffect);
 // Makes a monster cast a skill (eSkill/nSubSkill) on a specific target unit if the caster is not in STATE_uninterruptable. Calls MonsterCastItemEffectSkill; on success queues a 0x99 packet to broadcast the cast to nearby clients, encoding target type/GUID or fallback SP1 coordinates. Returns 1 on success, 0 otherwise.
 // Return: BOOL in EAX (XOR EAX,EAX at 5fdd16 / MOV EAX,1 at 5fdd47); ItemCastFireballOnTarget
-// passes it through as its own result. p4 (pTarget, Stack[0x8]) is reused as the eD2UnitType
+// passes it through as its own result. p4 (pTarget, Stack[0x8]) is reused as the UNIT_TYPE
 // out-argument of MonsterCastItemEffectSkill once its value is copied to EBX.
 BOOL __fastcall SkillCastOnTargetUnit(struct UNIT * pUnit, eD2Skills eSkill, int32_t nSubSkill, struct UNIT * pTarget, int32_t bUseItemEffect);
 BOOL __fastcall CastItemEffectSkill(struct UNIT * pUnit, eD2Skills eSkill, int32_t nSubSkill, uint32_t nCoordX, uint32_t nCoordY, int32_t bUseItemEffect);

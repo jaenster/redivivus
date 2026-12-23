@@ -276,7 +276,7 @@
         "D2UIMouseMsgStrc",
         "UNIT",
         "eD2PlayerAnimMode",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],

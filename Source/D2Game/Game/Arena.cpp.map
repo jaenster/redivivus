@@ -310,7 +310,7 @@
         "UNIT",
         "SGAMEDATA",
         "eD2ArenaFlags",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "58881158",
@@ -437,7 +437,7 @@
         "SendScoreUpdate"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2UnitDataPlayerArenaStrc",
         "D2UnitDataPlayerStrc",
         "UNIT",
@@ -475,7 +475,7 @@
         "sUpdatePlayerKillCount"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2UnitDataPlayerStrc",
         "UNIT",
         "SGAMEDATA",
@@ -516,7 +516,7 @@
         "sBroadcastKillToPlayers"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "SGAMEDATA"
       ],
@@ -549,7 +549,7 @@
         "sUpdatePlayerKillCount"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "SGAMEDATA"
       ],

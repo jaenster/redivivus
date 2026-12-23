@@ -15,7 +15,7 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2DrlgLevelStrc;
+struct DRLG_LEVEL;
 
 namespace D2Common::Drlg::DrlgWarp {
 
@@ -23,7 +23,7 @@ namespace D2Common::Drlg::DrlgWarp {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
 // Gets the warp destination level ID from the vis/warp array at the given warp index for a level.
-int __fastcall GetWarpDestinationFromArray(struct D2DrlgLevelStrc * pLevel, uint8_t nWarpIndex);
+int __fastcall GetWarpDestinationFromArray(struct DRLG_LEVEL * pLevel, uint8_t nWarpIndex);
 #endif // D2_MODULE_D2Common
 
 } // namespace D2Common::Drlg::DrlgWarp

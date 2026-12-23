@@ -19,7 +19,7 @@
         "__security_check_cookie"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdSystemMsgStrc",
         "uint32_t",
         "uint8_t"
@@ -105,7 +105,7 @@
         "SendPlayerEvent"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "SGAMEDATA",
         "uint32_t",
@@ -326,7 +326,7 @@
         "IterateAllUnits"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "SGAMEDATA",
         "uint16_t",
@@ -377,7 +377,7 @@
         "SendRelationshipStatus2"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "SGAMEDATA",
         "uint16_t",
@@ -428,7 +428,7 @@
         "SendRelationshipStatus2"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "SGAMEDATA",
         "uint32_t",
@@ -474,7 +474,7 @@
         "SendPlayerEvent"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "SGAMEDATA",
         "uint32_t",
@@ -597,7 +597,7 @@
         "SendPlayerEvent"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "SGAMEDATA",
         "int32_t",
@@ -640,7 +640,7 @@
         "ExecuteFuncForEveryPartyMember"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "UNIT",
         "SGAMEDATA",
         "int32_t",
@@ -697,7 +697,7 @@
         "PartySendRelationshipForPlayer"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "ROOM",
         "UNIT",
         "SGAMEDATA",
@@ -899,7 +899,7 @@
       ],
       "usedTypes": [
         "UNIT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint32_t"
       ],
       "dh": "4bdf6888",

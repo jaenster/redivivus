@@ -171,7 +171,7 @@ void __fastcall SendQuestStatePacket(::UNIT * pUnit) {
     aPacketBuf.nPacketId = ']';
     aPacketBuf.nAlertFlags = ' ';
     aPacketBuf.nQuestId = '!';
-    D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q3.cpp", 0x11e);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q3.cpp", 0x11e);
     GAME::SCmd::SendQuestState(pClient, &aPacketBuf);
 }
 
@@ -322,7 +322,7 @@ static void sCleanupQuestMonsters(D2QuestDataStrc * pQuestData) {
     ::UNIT* pAnyaUnit;
     BOOL bHasAiSubsystem;
     D2ModeChangeStrc sMonsterKill;
-    eD2UnitType eUnitType;
+    UNIT_TYPE eUnitType;
     D2QuestDataA5Q3Strc* pSpecificData = pQuestData->pQuestSpecificData.pA5Q3;
     if (pSpecificData->bFrozenAnyaSpawned && pSpecificData->nAnyaState != 2) {
       D2MonsterAiStrc* pMonsterAi;
@@ -541,7 +541,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
         }
 
         pQuestDataEx->nIceItemCount++;
-        D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pQuestArgs->pPlayer, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q3.cpp", 0x214);
+        SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pQuestArgs->pPlayer, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q3.cpp", 0x214);
         D2SCmdQuestAlertStrc sPacket;
         memset(&sPacket, 0, sizeof(sPacket));
         sPacket.nPacketId = 0x5d;
@@ -560,7 +560,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 
           // Malah's part (dialog 0x4ea4) is done: the "rt2 " gift was granted.
           D2Common::QuestRecord::SetQuestState(pQuestRecord, QUEST_PrisonOfIce, QUESTSTATE_Step0x08);
-          D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pQuestArgs->pPlayer, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q3.cpp", 0x22b);
+          SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pQuestArgs->pPlayer, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q3.cpp", 0x22b);
           D2SCmdQuestAlertStrc sPacket;
           memset(&sPacket, 0, sizeof(sPacket));
           sPacket.nPacketId = 0x5d;
@@ -1566,7 +1566,7 @@ uint8_t __fastcall TransformFrozenAnya(::SGAMEDATA * pGame, D2QuestDataStrc * pQ
     ::UNIT* pAnyaMonster;
     D2MapAIStrc** ppMapAi;
     uint32_t dwReturnVal;
-    eD2UnitType eUnitType;
+    UNIT_TYPE eUnitType;
     D2QuestDataA5Q3Strc* pA1Q4Specific = pQuestData->pQuestSpecificData.pA5Q3;
     if (!pA1Q4Specific->bAnyaTransformed) {
       ::UNIT* pFrozenAnyaObj = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, pA1Q4Specific->nPresetObjectUnit);

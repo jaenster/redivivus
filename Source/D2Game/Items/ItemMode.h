@@ -15,7 +15,7 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2ClientStrc;
+struct SCLIENT;
 struct D2InventoryStrc;
 struct D2ItemGenContextStrc;
 struct D2ItemsTxt;
@@ -26,7 +26,7 @@ struct SGAMEDATA;
 typedef uint32_t eD2Skills;
 typedef uint32_t eD2TimerTypeDWORD;
 typedef uint32_t eD2UnitStat;
-typedef uint8_t eD2BodyLoc;
+typedef uint8_t EINVBODYLOC;
 
 // Data types
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
@@ -43,18 +43,18 @@ namespace D2Game::ITEMS::ItemMode {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-int32_t __fastcall GetSaveChecksum(struct D2ClientStrc * pClient);
+int32_t __fastcall GetSaveChecksum(struct SCLIENT * pClient);
 // @wasnamed GetSavePacketList - one name on two different functions.
 // @evidence Writes pClient->pSavePacketList (line 0x80a). 00538350 reads it (line 0x7ff).
 // A setter had been given the getter's name.
-void __fastcall SetSaveChecksum(struct D2ClientStrc * pClient, int32_t nSaveChecksum);
+void __fastcall SetSaveChecksum(struct SCLIENT * pClient, int32_t nSaveChecksum);
 void __fastcall Unknown1(::SGAMEDATA * pGame, struct UNIT * pUnit);
 struct D2MonStatsTxt * __fastcall GetMonsterData(struct UNIT * pUnit);
 // Server-side callback invoked when an item/stat modifier (op-function) changes a unit stat by (nOldValue old -> nNewValue new). Extracts the stat index from the eSkill packed param, looks up its ItemStatCost.txt line, and fires associated aura item-events. Switches on the affected stat: maxhp/maxmana/maxstamina proportionally rescales the current hitpoints/mana/stamina; item_addclassskills/addskill_tab/nonclassskill/singleskill grant or remove the granted skill (allocating, broadcasting via 0x21, updating passive/pet stats, deselecting if leveled to 0); state toggles a unit state and gfx; item_aura activates/deactivates a periodic aura; item_charged_skill adds/removes a charged item skill. Pure side-effects on pUnit's stats/skills/states.
 // @sourcefile .\ITEMS\ItemMode.cpp
 void __fastcall StatsListExFuncCallback(::SGAMEDATA * pGame, struct UNIT * pUnit, struct UNIT * pItemOwner, eD2Skills eSkill, int nOldValue, int nNewValue);
-void __fastcall SendDropItemPacket(struct UNIT * pUnit, struct D2ClientStrc * pClient);
-void __fastcall PacketUpdateForClient(struct UNIT * pUnit, struct D2ClientStrc * pClient);
+void __fastcall SendDropItemPacket(struct UNIT * pUnit, struct SCLIENT * pClient);
+void __fastcall PacketUpdateForClient(struct UNIT * pUnit, struct SCLIENT * pClient);
 // @sourcefile .\ITEMS\ItemMode.cpp
 void __fastcall SendStackableUsagePackets(struct UNIT * pUnit, char * szFile, int32_t nLine);
 void __fastcall SendStackableUsagePacketsThunk(struct UNIT * pUnit);
@@ -77,13 +77,13 @@ void __fastcall PickToCursor(::SGAMEDATA * pGame, struct UNIT * pUnit, DWORD nIt
 // Server-side auto-stacking of a stackable item (pUnit2) into a matching tome/book in the player (pUnit) inventory. Finds the matching scroll-book via FindMatchingScrollBook, reads both quantity stats and the book's max stack. If the combined quantity exceeds max, fills the book to max and leaves the remainder on the source item, sending 0x3E item-stat updates for both. If it fits entirely, adds the full amount to the book, then removes the now-empty source item from its room, clears its targetable flag and deletes/frees the unit (CopyInventoryOfPlayerOrFree). Updates the book's tome skill quantity. Returns 1 on a successful stack, 0 when no matching book exists; halts via ErrorManager on invalid quantities/max-stack.
 // @sourcefile .\ITEMS\ItemMode.cpp
 BOOL __stdcall CheckAutoStack(::SGAMEDATA * pGame, struct UNIT * pUnit, struct UNIT * pUnit2);
-// Determines the body-location slot into which an item should be equipped on a unit, writing the chosen eD2BodyLoc to *pnBodyLoc. When bAutoEquip is clear it first verifies the item passes full equip requirements; otherwise only checks the required body type. Validates the item is identified, not broken/disabled, not a throwing potion. Handles quiver/ammo matching against the weapon already in the R/L arm, reads the item's two candidate body locations from ItemTypes.txt, and resolves conflicts between the new item and items already in those slots via sGetItemTypeFlags/CheckItemTypeConflict. Returns 1 (with slot written) if a placement was found, 0 otherwise; halts via ErrorManager on null unit/item.
+// Determines the body-location slot into which an item should be equipped on a unit, writing the chosen EINVBODYLOC to *pnBodyLoc. When bAutoEquip is clear it first verifies the item passes full equip requirements; otherwise only checks the required body type. Validates the item is identified, not broken/disabled, not a throwing potion. Handles quiver/ammo matching against the weapon already in the R/L arm, reads the item's two candidate body locations from ItemTypes.txt, and resolves conflicts between the new item and items already in those slots via sGetItemTypeFlags/CheckItemTypeConflict. Returns 1 (with slot written) if a placement was found, 0 otherwise; halts via ErrorManager on null unit/item.
 // @sourcefile .\ITEMS\ItemMode.cpp
 BOOL __fastcall FindBestBodyLocForItem(struct UNIT * pUnit, struct UNIT * pUnit2, uint32_t * pnBodyLoc, uint32_t bAutoEquip);
 void __fastcall Unknown2(::SGAMEDATA * pGame, struct UNIT * pUnit);
 void __fastcall Unknown3(struct UNIT * pUnit, struct UNIT * pItem, int32_t nUnused);
 int32_t __fastcall CheckItemRequirements(struct UNIT * pUnit, struct UNIT * pUnit2);
-struct D2ClientStrc * __fastcall GetPlayerOrOwnerClient(struct UNIT * pUnit);
+struct SCLIENT * __fastcall GetPlayerOrOwnerClient(struct UNIT * pUnit);
 // Server-side recalculation of all equipped/charm item enable states for a player (or hireling, eUnitFlags bit 9). Validates each item against the wearer's current requirements: enables qualifying active charms, disables body-slot items that fail requirements (unequipping their stats), then runs a convergence loop re-enabling items whose requirements are now met (handling primary-weapon swap and socketed/set bonuses), and re-applies set bonuses for quality-5 (set) items. Finishes by validating item quality and refreshing inventory; if bSendPacket, sends S2C 0x48 (RecalcEquippedItems2) to the owning player's client. Counterpart to the client-side 0x47/0x48 handlers.
 // @sourcefile .\ITEMS\ItemMode.cpp
 void __fastcall RecalcEquippedItemStates(::SGAMEDATA * pGame, struct UNIT * pUnit, int32_t bSendPacket);
@@ -175,19 +175,19 @@ int __fastcall ItemToInventory(char * szSourceFile, int32_t bAutoPlaceGrid2, ::S
 BOOL __fastcall TakeItemToCursor(::SGAMEDATA * pGame, struct UNIT * pUnit, DWORD nItemGUID, uint32_t * pdwResult, int32_t bFinalizeTake, int32_t bSetRemovedFlag, struct D2InventoryStrc * pInventory, int32_t bIgnoreHandItem);
 // Server-side equip: places item nItemGUID onto body slot eTargetBodyLoc of pUnit. Looks up the item by GUID, validates the equip action for the slot, and (unless bSkipRequirementsCheck bypasses) checks equip requirements. Handles weapon-swap slots specially, swaps out any currently equipped weapon, calls PutItemInInventory, sets body-loc, applies socketed mods, clears targetable flag, sets reload/cmd item flags, refreshes inventory and recalcs equipped-item states. Returns 1 on success, 0 on failure (with *pbBadParams set to a result code). Halts via Fog ErrorManager on null pGame/pUnit.
 // @sourcefile .\ITEMS\ItemMode.cpp
-BOOL __fastcall EquipItemToBodyLoc(::SGAMEDATA * pGame, struct UNIT * pUnit, DWORD nItemGUID, eD2BodyLoc eTargetBodyLoc, int32_t bSkipRequirementsCheck, BOOL * pbBadParams);
+BOOL __fastcall EquipItemToBodyLoc(::SGAMEDATA * pGame, struct UNIT * pUnit, DWORD nItemGUID, EINVBODYLOC eTargetBodyLoc, int32_t bSkipRequirementsCheck, BOOL * pbBadParams);
 // Server-side: removes all belt items beyond the belt's box capacity (e.g. after un-equipping a belt that shrinks slot count) and relocates or drops them. Looks up the belt's BeltsTxt record (from the equipped belt item, or row 2 default if none) to get nBoxes; iterates belt slots 0..15. For each occupied slot at or beyond nBoxes: sends a 0x9C remove-from-belt update to the client, validates the item belongs to this inventory, clears its belt state, sets its page to INVPAGE_INVENTORY, then tries to place it back into the player's main inventory grid (handling trade/stash special-case pages, applying owner item effects, charm/socketed reapply, reload/disabled flag fixups and refreshing the inventory). If it cannot be re-placed, finds the best floor spot near the player and drops it. Halts via Fog error on inventory/ownership inconsistencies. Stack-guarded.
 // @sourcefile .\ITEMS\ItemMode.cpp
 void __fastcall RemoveItemFromBelt(::SGAMEDATA * pGame, struct UNIT * pUnit, struct UNIT * pBeltItem);
 // Server-side unequip/take action for an equipped item by body location (eBodyLoc, read as a byte). Requires an empty cursor and an item at that body slot. Validates the equip action (must be 3 or 4) via GetEquipActionForBodySlot, then removes the item: swaps primary weapon, clears the body location, handles belt removal, either puts the item on the cursor (bRemoveItem == 0) or flags it ITEMFLAG_REMOVED (bRemoveItem != 0), unequips its stats, marks it for client update, sets RELOAD if it has sockets, clears ITEMFLAG_DISABLED, refreshes inventory and recomputes equipped item states. Writes status (0/1) to *pbBadParams; returns 1 on success, 0 on no-op, halts on consistency errors.
 // @sourcefile .\ITEMS\ItemMode.cpp
-BOOL __fastcall TakeItemFromBodyLoc(::SGAMEDATA * pGame, struct UNIT * pUnit, eD2BodyLoc eBodyLoc, int32_t bRemoveItem, uint32_t * pbBadParams);
+BOOL __fastcall TakeItemFromBodyLoc(::SGAMEDATA * pGame, struct UNIT * pUnit, EINVBODYLOC eBodyLoc, int32_t bRemoveItem, uint32_t * pbBadParams);
 // Server-side: swaps a cursor/source item (nItemGUID) into an equipped body-location slot (eTargetBodyLoc), handling the two-handed weapon special case. Validates the item is a UNIT_ITEM in cursor mode and that the equip action is a swap (action==5). If the requirement check fails (nForceEquip==0) it aborts and queues an attach-sound event. Otherwise unequips the current slot item, removes/returns it to the cursor, places the new item on the body loc, reapplies socketed stats, revalidates weapon skills and recalcs equipped-item states. Writes *pbBadParams=1 on placement failure. Returns 1 on success, 0 on failure/no-op. Halts on internal ownership inconsistencies.
 // @sourcefile .\ITEMS\ItemMode.cpp
-BOOL __fastcall Swap2HandItem(::SGAMEDATA * pGame, struct UNIT * pUnit, DWORD nItemGUID, eD2BodyLoc eTargetBodyLoc, int32_t nForceEquip, uint32_t * pbBadParams);
+BOOL __fastcall Swap2HandItem(::SGAMEDATA * pGame, struct UNIT * pUnit, DWORD nItemGUID, EINVBODYLOC eTargetBodyLoc, int32_t nForceEquip, uint32_t * pbBadParams);
 // Server-side: equips the item nItemGUID onto body slot eTargetBodyLoc for pUnit, specifically handling the weapon/shield arm-swap case (L_ARM<->R_ARM). Validates the item exists and is in the cursor/GetHit state, that the equip action resolves to slot type 7, and equip requirements pass. Frees the conflicting arm slot: unequips the existing arm item, places it back into the inventory grid (or fails), then equips the new item to the target slot, updating socketed stats, weapon skills, body-loc, page, and item command flags, and recalculates equipped item states. Writes a result token into pOutToken->nToken (1 = blocked). Returns 1 on full success, 0 otherwise; halts (Fog error) on null game/unit or inventory inconsistency.
 // @sourcefile .\ITEMS\ItemMode.cpp
-BOOL __fastcall EquipItemToBodyLoc2(::SGAMEDATA * pGame, struct UNIT * pUnit, DWORD nItemGUID, eD2BodyLoc eTargetBodyLoc, int * pOutToken);
+BOOL __fastcall EquipItemToBodyLoc2(::SGAMEDATA * pGame, struct UNIT * pUnit, DWORD nItemGUID, EINVBODYLOC eTargetBodyLoc, int * pOutToken);
 // Server-side weapon-swap (W key / weapon switch) for a player unit. Saves and resets the active left/right switch-skill ids+owners, collects items in the swapped weapon body locations, unequips their stats, removes them from the current weapon slots and equips the alternate-set items into the R_ARM/L_ARM (etc.) body locations, updating primary weapon, sockets, item flags (RELOAD/ADDED/TAKEN/DISABLED) and update lists. Recalculates equipped item states, toggles the client's weapon-swap flag, sends the 0x97 WeaponSwitch and 0x23 skill-select packets to re-select usable left/right skills. Writes a 4-byte pbSwapDone status block. Returns 1 on success, 0 on failure (item placement/ownership errors set pbSwapDone[0]); halts on null game/unit/client.
 // @sourcefile .\ITEMS\ItemMode.cpp
 BOOL __fastcall WeaponSwap(::SGAMEDATA * pGame, struct UNIT * pUnit, BOOL * pbSwapDone);
@@ -216,7 +216,7 @@ BOOL __fastcall PutItemInItem(::SGAMEDATA * pGame, struct UNIT * pUnit, DWORD nI
 BOOL __fastcall PlaceItemInCube(::SGAMEDATA * pGame, struct UNIT * pUnit, int32_t nCursorItemGUID, int32_t nCubeGUID, int * eResult);
 // Server-side handler that moves a shop item from a vendor's inventory to the player's equipped body location after purchase. Validates the item exists and meets equip requirements, unregisters it from the vendor inventory, places it at the requested eBodyLoc, updates the primary weapon slot, applies socketed effects, clears the disabled flag, and refreshes inventory stats. Calls UnrecoverableInternalErrorHalt on any invariant violation.
 // @sourcefile .\ITEMS\ItemMode.cpp
-BOOL __fastcall EquipStoredItem(::SGAMEDATA * pGame, struct UNIT * pUnit, int32_t nUnitGUID, eD2BodyLoc eBodyLoc);
+BOOL __fastcall EquipStoredItem(::SGAMEDATA * pGame, struct UNIT * pUnit, int32_t nUnitGUID, EINVBODYLOC eBodyLoc);
 // @sourcefile .\ITEMS\ItemMode.cpp
 void __fastcall ReplenishItem(::SGAMEDATA * pGame, struct UNIT * pItem);
 void __fastcall DefaultCallback(::SGAMEDATA * pGame, struct UNIT * pUnit, eD2TimerTypeDWORD eTimerType);
@@ -238,7 +238,7 @@ void __stdcall RemoveItemsFromCubeHaltTail(int nLine);
 void __fastcall DropItemFromPlayer(::SGAMEDATA * pGame, struct UNIT * pUnit, DWORD nItemGUID);
 // Server-side weapon-swap equip: equips item nItemGUID into the player's swap (alternate) weapon slot at eTargetBodyLoc (L_ARM->slot 4 / R_ARM->slot 5). Unequips and removes the currently-swapped item there (updating its stats, primary-weapon links, belt handling and inventory list), then places the new item, sets its body loc, applies socketed mods, flags ITEMCMD_BODYLOC_EXCHANGE_OPPOSITE_ITEM + RELOAD, revalidates weapon skills and recalcs equipped states, and refreshes the inventory. Returns 1 on success, 0 on rejected swap (sets *pbBadParams=1 on failure paths). Halts fatally on null pGame/pUnit or inventory ownership inconsistency.
 // @sourcefile .\ITEMS\ItemMode.cpp
-BOOL __fastcall EquipItemToSwapBodyLoc(::SGAMEDATA * pGame, struct UNIT * pUnit, DWORD nItemGUID, eD2BodyLoc eTargetBodyLoc, int32_t bSkipRequirementsCheck, BOOL * pbBadParams);
+BOOL __fastcall EquipItemToSwapBodyLoc(::SGAMEDATA * pGame, struct UNIT * pUnit, DWORD nItemGUID, EINVBODYLOC eTargetBodyLoc, int32_t bSkipRequirementsCheck, BOOL * pbBadParams);
 // Explicit GuardStack(0)/GuardStack(1) tails on the two normal-completion paths; all error paths tail into a noreturn halt.
 BOOL __fastcall Transmorgify(::SGAMEDATA * pGame, struct UNIT * pUnit, struct UNIT * pItem);
 void __fastcall InitListHead(void * pListHead);

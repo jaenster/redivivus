@@ -89,7 +89,7 @@ inline int AddedItemsOfCode(::SGAMEDATA * pGame, const SpawnScope & tSpawn, uint
 
 inline UNIT * AddedOfClass(::SGAMEDATA * pGame, const SpawnScope & tSpawn, int nType, int nClass) {
     for (uint32_t nGuid : tSpawn.Added(nType)) {
-        UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, (eD2UnitType)nType, nGuid);
+        UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, (UNIT_TYPE)nType, nGuid);
         if (p && (int)p->nClassId == nClass) {
             return p;
         }
