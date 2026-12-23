@@ -1003,7 +1003,7 @@ static void sSoundLocalizeSoundPath(char * pszOutPath, char * szFormat, char * p
 // it is what PlayCutScene declares for the parameter - and no call is made through either slot
 // here.
 // Passes LoaderRunInsertDiscPopup by address.
-void __fastcall ExitGamePlayCutScene(int32_t nCutsceneId) {
+void __fastcall ExitGamePlayCutScene(int32_t VideoId) {
     // Static local variables (originally global data)
     static int gnCutsceneCount = 0x8; D2_STATIC_GUARD(gnCutsceneCount, "D2Client::ExitGamePlayCutScene::gnCutsceneCount");
     static uint8_t bExitCutsceneActive; D2_STATIC_GUARD_BSS(bExitCutsceneActive, "D2Client::ExitGamePlayCutScene::bExitCutsceneActive");
@@ -1015,33 +1015,33 @@ void __fastcall ExitGamePlayCutScene(int32_t nCutsceneId) {
     char szSoundPath[260];
     int32_t nPlayMode;
 
-    if (nCutsceneId >= gnCutsceneCount) {
+    if (VideoId >= gnCutsceneCount) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xef);
       exit(-1);
     }
 
     gbItemDescDirtyFlag = 1;
-    Sound::SoundHdr::UpdateRegistryVersion(nCutsceneId);
+    Sound::SoundHdr::UpdateRegistryVersion(VideoId);
     if (bExitCutsceneActive) {
       return;
     }
 
-    if (nCutsceneId >= gnCutsceneCount) {
+    if (VideoId >= gnCutsceneCount) {
       GAME::Msg::D2GSSendCmd(0x48);
       gbItemDescDirtyFlag = 0;
       return;
     }
 
     nPlayMode = 0;
-    if (gdwSoundHeaderCacheIndex[nCutsceneId].bCharacterAnimationPlayed) {
+    if (gdwSoundHeaderCacheIndex[VideoId].bCharacterAnimationPlayed) {
       if (gbLoggerStateInactive) {
-        sprintf(szVideoPath, gdwSoundHeaderCacheIndex[nCutsceneId].pszVideoPath, "640x292");
+        sprintf(szVideoPath, gdwSoundHeaderCacheIndex[VideoId].pszVideoPath, "640x292");
       } else {
         nPlayMode = 2;
-        sprintf(szVideoPath, gdwSoundHeaderCacheIndex[nCutsceneId].pszVideoPath, "640x146");
+        sprintf(szVideoPath, gdwSoundHeaderCacheIndex[VideoId].pszVideoPath, "640x146");
       }
     } else {
-      strcpy(szVideoPath, gdwSoundHeaderCacheIndex[nCutsceneId].pszVideoPath);
+      strcpy(szVideoPath, gdwSoundHeaderCacheIndex[VideoId].pszVideoPath);
     }
 
     Sound::SoundHdr::Shutdown();
@@ -1050,7 +1050,7 @@ void __fastcall ExitGamePlayCutScene(int32_t nCutsceneId) {
 
     bExpansion = 0;
     bCutscenePlayed = bVideoLoaded = 0;
-    if (nCutsceneId == 7) {
+    if (VideoId == 7) {
       bExpansion = 1;
       char szInstallPath[260];
       Fog::Source::SFile::GetInstallPath(szInstallPath, 0x104);
@@ -1063,14 +1063,14 @@ void __fastcall ExitGamePlayCutScene(int32_t nCutsceneId) {
         // codegen-chosen: the missing-expansion path joins the exit arm below by goto
         goto expansion_missing;
       }
-    } else if (nCutsceneId == 6) {
+    } else if (VideoId == 6) {
       bExpansion = 1;
     }
 
     Engine::LoaderSetConnectionLostFlag(bExpansion);
     if (D2Win::Src::D2WinArchive::MPQLoadVideoMpqFiles(bExpansion ? (::fpRequiredUserAction)Engine::RequiredUserAction : (::fpRequiredUserAction)(void*)Engine::UIShowPopupDialog, 0, bExpansion)) {
       bVideoLoaded = 1;
-      if (gdwSoundHeaderCacheIndex[nCutsceneId].bHasAltSoundPath) {
+      if (gdwSoundHeaderCacheIndex[VideoId].bHasAltSoundPath) {
         sSoundLocalizeSoundPath(szSoundPath, "%s\\video\\%s\\%s", szVideoPath);
       } else {
         sprintf(szSoundPath, "%s\\video\\%s", "DATA\\GLOBAL", szVideoPath);
@@ -1088,7 +1088,7 @@ void __fastcall ExitGamePlayCutScene(int32_t nCutsceneId) {
         bCutscenePlayed = 1;
       }
 
-      if (nCutsceneId != 5 || !geCutsceneCurrentSoundId) {
+      if (VideoId != 5 || !geCutsceneCurrentSoundId) {
         D2Win::D2GFX::SetResolutionModeWithEndCutScene(D2gfx::D2GFX::GetResolutionMode());
         UI::ui::SetUIFlag(UI_NODRAW, UI_RESET, 0);
         bExitCutsceneActive = 0;
@@ -1105,15 +1105,15 @@ void __fastcall ExitGamePlayCutScene(int32_t nCutsceneId) {
 
       Engine::LoaderSetConnectionLostFlag(1);
       if (D2Win::Src::D2WinArchive::MPQLoadVideoMpqFiles((::fpRequiredUserAction)Engine::RequiredUserAction, 0, 1)) {
-        nCutsceneId = 6;
+        VideoId = 6;
         if (gbLoggerStateInactive) {
-          sprintf(szVideoPath, gdwSoundHeaderCacheIndex[nCutsceneId].pszVideoPath, "640x292");
+          sprintf(szVideoPath, gdwSoundHeaderCacheIndex[VideoId].pszVideoPath, "640x292");
         } else {
           nPlayMode = 2;
-          sprintf(szVideoPath, gdwSoundHeaderCacheIndex[nCutsceneId].pszVideoPath, "640x146");
+          sprintf(szVideoPath, gdwSoundHeaderCacheIndex[VideoId].pszVideoPath, "640x146");
         }
 
-        if (gdwSoundHeaderCacheIndex[nCutsceneId].bHasAltSoundPath) {
+        if (gdwSoundHeaderCacheIndex[VideoId].bHasAltSoundPath) {
           sSoundLocalizeSoundPath(szSoundPath, "%s\\video\\%s\\%s", szVideoPath);
         } else {
           sprintf(szSoundPath, "%s\\video\\%s", "DATA\\GLOBAL", szVideoPath);
@@ -1121,7 +1121,7 @@ void __fastcall ExitGamePlayCutScene(int32_t nCutsceneId) {
 
         if (D2Win::D2GFX::BeginCutSceneAtResolutionMode0()) {
           D2gfx::D2GFX::PlayCutScene(szSoundPath, nPlayMode, (void*)GAME::Msg::SendPing);
-          Sound::SoundHdr::UpdateRegistryVersion(nCutsceneId);
+          Sound::SoundHdr::UpdateRegistryVersion(VideoId);
         }
       }
 
@@ -1137,7 +1137,7 @@ void __fastcall ExitGamePlayCutScene(int32_t nCutsceneId) {
       gbCutsceneActive = 0;
       // codegen-chosen: called without loading its unused argument, as the original does
       ((void (__fastcall *)())&GAME::Game::ExitGame)();
-    } else if (nCutsceneId == 7) {
+    } else if (VideoId == 7) {
 expansion_missing:
       GAME::Game::SetPendingExitCutsceneId(0);
       gbCutsceneActive = 0;

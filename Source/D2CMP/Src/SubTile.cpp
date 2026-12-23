@@ -33,32 +33,32 @@ typedef uint8_t (__stdcall *pfnRGBToPaletteIndex)(uint8_t nRed, uint8_t nGreen, 
 
 namespace D2CMP::SRC::SubTile {
 
-int __fastcall CountRunLength(char byRunValue, char * pCur, char * pEnd, int32_t nMaxRunLen, BOOL * pbAtEnd, uint32_t * pbExactMatch) {
-    if (pCur >= pEnd) {
+int __fastcall CountRunLength(char byRunValue, char * pSrc, char * pEnd, int32_t nMaxRunLen, BOOL * pbAtEnd, uint32_t * pbExactMatch) {
+    if (pSrc >= pEnd) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x45);
       exit(-1);
     }
 
     int nCount = 0;
     do {
-      if (byRunValue != *pCur || nCount >= nMaxRunLen) {
+      if (byRunValue != *pSrc || nCount >= nMaxRunLen) {
         break;
       }
 
-      pCur++;
+      pSrc++;
       nCount++;
-    } while (pCur < pEnd);
+    } while (pSrc < pEnd);
 
-    if (pCur == pEnd) {
+    if (pSrc == pEnd) {
       *pbAtEnd = 1;
       *pbExactMatch = 0;
       return nCount;
     }
 
     *pbAtEnd = 0;
-    for (; pCur < pEnd && byRunValue == *pCur; pCur++) {}
+    for (; pSrc < pEnd && byRunValue == *pSrc; pSrc++) {}
 
-    *pbExactMatch = (uint32_t)(pCur == pEnd);
+    *pbExactMatch = (uint32_t)(pSrc == pEnd);
     return nCount;
 }
 

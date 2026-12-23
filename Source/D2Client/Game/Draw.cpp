@@ -418,60 +418,60 @@ static void __stdcall sWall2DrawUnderFloorTiles(TVIEWDATA * pViewData, D2Wall2Ce
 }
 
 // 1.14d mac: 00062b96
-void __stdcall Wall2DrawWallTilesWithAlpha(D2Wall2CellStrc * pWall2Cell, uint32_t eRenderPass, TVIEWDATA * pCameraView) {
+void __stdcall Wall2DrawWallTilesWithAlpha(D2Wall2CellStrc * pWall2Cell, uint32_t fOnlyDrawShadowLayer, TVIEWDATA * pCameraView) {
     const int nBorderType = UI::Path::DrawGetTypeOfBorder();
     const int bPerspective = D2gfx::D2GFX::IsPerspectiveActive();
     const int nEngine = Rendering::GetCurrentEngine();
     const uint32_t dwTickCount = GetTickCount();
     const BOOL bIs3DEngine = nEngine >= 4;
-    if (eRenderPass != 0 && eRenderPass != 1) {
+    if (fOnlyDrawShadowLayer != 0 && fOnlyDrawShadowLayer != 1) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf3);
       exit(-1);
     }
 
     for (D2Wall2DrawEntryStrc* pEntry = pWall2Cell->pWallList; pEntry; pEntry = pEntry->pNext) {
-      D2DrlgTileDataStrc* pTileData = (D2DrlgTileDataStrc*)pEntry->pData;
-      if (pTileData->nTileType == 0xf) {
+      D2DrlgTileDataStrc* pTile = (D2DrlgTileDataStrc*)pEntry->pData;
+      if (pTile->nTileType == 0xf) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf9);
         exit(-1);
       }
 
-      const uint32_t dwTransition = pTileData->nTransitionFlags;
+      const uint32_t dwTransition = pTile->nTransitionFlags;
       if (dwTransition & 2) {
         // codegen-chosen: the settle arm written out twice, once per failed test, storing the alpha
         // through a pointer
         if (bIs3DEngine) {
-          if (dwTickCount < (uint32_t)pTileData->nFadeEndTime) {
-            pTileData->nCurrentAlpha = pTileData->nAlphaStart + (pTileData->nAlphaEnd - pTileData->nAlphaStart) * (int)(dwTickCount - pTileData->nFadeEndTime + 500) / 500;
+          if (dwTickCount < (uint32_t)pTile->nFadeEndTime) {
+            pTile->nCurrentAlpha = pTile->nAlphaStart + (pTile->nAlphaEnd - pTile->nAlphaStart) * (int)(dwTickCount - pTile->nFadeEndTime + 500) / 500;
           } else {
-            uint8_t* pAlpha = &pTileData->nCurrentAlpha;
-            *pAlpha = pTileData->nAlphaEnd;
-            pTileData->nTransitionFlags = dwTransition & ~2;
+            uint8_t* pAlpha = &pTile->nCurrentAlpha;
+            *pAlpha = pTile->nAlphaEnd;
+            pTile->nTransitionFlags = dwTransition & ~2;
           }
         } else {
-          uint8_t* pAlpha = &pTileData->nCurrentAlpha;
-          *pAlpha = pTileData->nAlphaEnd;
-          pTileData->nTransitionFlags = dwTransition & ~2;
+          uint8_t* pAlpha = &pTile->nCurrentAlpha;
+          *pAlpha = pTile->nAlphaEnd;
+          pTile->nTransitionFlags = dwTransition & ~2;
         }
-        if (!pTileData->nCurrentAlpha) {
-          pTileData->nFlags |= 0x400;
+        if (!pTile->nCurrentAlpha) {
+          pTile->nFlags |= 0x400;
         } else {
-          pTileData->nFlags &= ~0x400;
+          pTile->nFlags &= ~0x400;
         }
       }
-      if ((pTileData->nTransitionFlags & 4) && dwTickCount >= (uint32_t)pTileData->nFadeEndTime) {
-        pTileData->nTransitionFlags &= ~4;
-        pTileData->nFlags |= 8;
+      if ((pTile->nTransitionFlags & 4) && dwTickCount >= (uint32_t)pTile->nFadeEndTime) {
+        pTile->nTransitionFlags &= ~4;
+        pTile->nFlags |= 8;
       }
-      if (pTileData->nFlags & 0x408) {
+      if (pTile->nFlags & 0x408) {
         continue;
       }
-      if (eRenderPass == ((pTileData->nFlags & 0x1c000) != 0)) {
+      if (fOnlyDrawShadowLayer == ((pTile->nFlags & 0x1c000) != 0)) {
         continue;
       }
 
       int nLightCount;
-      int32_t* pOffsets = DRAW_GetIntensityTableForModeInline(&nLightCount, pTileData->nTransitionFlags & 1, &pTileData->pTileLibraryEntry->nDirection);
+      int32_t* pOffsets = DRAW_GetIntensityTableForModeInline(&nLightCount, pTile->nTransitionFlags & 1, &pTile->pTileLibraryEntry->nDirection);
       // codegen-chosen: the lights as one struct of eight colour words
       struct { uint32_t aColor[8]; } tLights;
       for (uint32_t i = 0; i < (uint32_t)nLightCount; i++) {
@@ -484,24 +484,24 @@ void __stdcall Wall2DrawWallTilesWithAlpha(D2Wall2CellStrc * pWall2Cell, uint32_
         tLights.aColor[i] = (nBlue << 24) | (nGreen << 16) | (nRed << 8) | nIntensity;
       }
 
-      const uint8_t nAlpha = pTileData->nCurrentAlpha;
+      const uint8_t nAlpha = pTile->nCurrentAlpha;
       int nScreenX;
       int nScreenY;
       if (bPerspective) {
         nScreenX = pEntry->nX;
         nScreenY = pEntry->nY;
       } else {
-        nScreenX = pCameraView->pView.left - pCameraView->nCenterX + pTileData->nScreenX;
-        nScreenY = pTileData->nScreenY - pCameraView->nCenterY + pCameraView->pView.top;
+        nScreenX = pCameraView->pView.left - pCameraView->nCenterX + pTile->nScreenX;
+        nScreenY = pTile->nScreenY - pCameraView->nCenterY + pCameraView->pView.top;
       }
       BOOL bDrawn;
       if (nAlpha != 0xff) {
-        bDrawn = D2gfx::D2GFX::DrawTransWallTile(pTileData->pTileLibraryEntry, nScreenX, nScreenY, (D2GfxLightStrc*)&tLights, nBorderType, nAlpha);
+        bDrawn = D2gfx::D2GFX::DrawTransWallTile(pTile->pTileLibraryEntry, nScreenX, nScreenY, (D2GfxLightStrc*)&tLights, nBorderType, nAlpha);
       } else {
-        bDrawn = D2gfx::D2GFX::DrawWallTile(pTileData->pTileLibraryEntry, nScreenX, nScreenY, (D2GfxLightStrc*)&tLights, nBorderType);
+        bDrawn = D2gfx::D2GFX::DrawWallTile(pTile->pTileLibraryEntry, nScreenX, nScreenY, (D2GfxLightStrc*)&tLights, nBorderType);
       }
       if (bDrawn) {
-        pTileData->nFlags |= 0x20000;
+        pTile->nFlags |= 0x20000;
       }
     }
 }

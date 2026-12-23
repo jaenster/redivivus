@@ -61,8 +61,8 @@ void __fastcall ConvertPaletteRGBtoHSL(D2HSLColorStrc * pHSLOut, uint8_t * pRGBI
       const double dBlue = pRGBIn[2] / 255.0;
       const double dMax = DRAW_MaxChannel(dRed, DRAW_MaxChannel(dGreen, dBlue));
       const double dMin = DRAW_MinChannel(dRed, DRAW_MinChannel(dGreen, dBlue));
-      const double dLightness = (dMax + dMin) / 2.0;
-      if (!(dLightness >= 0.0 && dLightness <= 1.0)) {
+      const double dLum = (dMax + dMin) / 2.0;
+      if (!(dLum >= 0.0 && dLum <= 1.0)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3f);
         exit(-1);
       }
@@ -70,16 +70,16 @@ void __fastcall ConvertPaletteRGBtoHSL(D2HSLColorStrc * pHSLOut, uint8_t * pRGBI
       if (dMax == dMin) {
         pHSLOut->dHue = 0.0;
         pHSLOut->dSaturation = 0.0;
-        pHSLOut->dLightness = dLightness;
+        pHSLOut->dLightness = dLum;
       } else {
         const double dDelta = dMax - dMin;
-        double dSaturation;
-        if (dLightness <= 0.5) {
-          dSaturation = dDelta / (dMax + dMin);
+        double dSat;
+        if (dLum <= 0.5) {
+          dSat = dDelta / (dMax + dMin);
         } else {
-          dSaturation = dDelta / (2.0 - (dMax + dMin));
+          dSat = dDelta / (2.0 - (dMax + dMin));
         }
-        if (!(dSaturation >= 0.0 && dSaturation <= 1.0)) {
+        if (!(dSat >= 0.0 && dSat <= 1.0)) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4d);
           exit(-1);
         }
@@ -101,8 +101,8 @@ void __fastcall ConvertPaletteRGBtoHSL(D2HSLColorStrc * pHSLOut, uint8_t * pRGBI
           exit(-1);
         }
         pHSLOut->dHue = dHue;
-        pHSLOut->dSaturation = dSaturation;
-        pHSLOut->dLightness = dLightness;
+        pHSLOut->dSaturation = dSat;
+        pHSLOut->dLightness = dLum;
       }
 
       pRGBIn += 4;
@@ -120,8 +120,8 @@ static __attribute__((noinline)) void DRAW_ConvertPaletteRGBtoHSLLocal(uint8_t *
       const double dBlue = pRGBIn[2] / 255.0;
       const double dMax = DRAW_MaxChannel(dRed, DRAW_MaxChannel(dGreen, dBlue));
       const double dMin = DRAW_MinChannel(dRed, DRAW_MinChannel(dGreen, dBlue));
-      const double dLightness = (dMax + dMin) / 2.0;
-      if (!(dLightness >= 0.0 && dLightness <= 1.0)) {
+      const double dLum = (dMax + dMin) / 2.0;
+      if (!(dLum >= 0.0 && dLum <= 1.0)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3f);
         exit(-1);
       }
@@ -129,16 +129,16 @@ static __attribute__((noinline)) void DRAW_ConvertPaletteRGBtoHSLLocal(uint8_t *
       if (dMax == dMin) {
         pHSLOut->dHue = 0.0;
         pHSLOut->dSaturation = 0.0;
-        pHSLOut->dLightness = dLightness;
+        pHSLOut->dLightness = dLum;
       } else {
         const double dDelta = dMax - dMin;
-        double dSaturation;
-        if (dLightness <= 0.5) {
-          dSaturation = dDelta / (dMax + dMin);
+        double dSat;
+        if (dLum <= 0.5) {
+          dSat = dDelta / (dMax + dMin);
         } else {
-          dSaturation = dDelta / (2.0 - (dMax + dMin));
+          dSat = dDelta / (2.0 - (dMax + dMin));
         }
-        if (!(dSaturation >= 0.0 && dSaturation <= 1.0)) {
+        if (!(dSat >= 0.0 && dSat <= 1.0)) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4d);
           exit(-1);
         }
@@ -160,8 +160,8 @@ static __attribute__((noinline)) void DRAW_ConvertPaletteRGBtoHSLLocal(uint8_t *
           exit(-1);
         }
         pHSLOut->dHue = dHue;
-        pHSLOut->dSaturation = dSaturation;
-        pHSLOut->dLightness = dLightness;
+        pHSLOut->dSaturation = dSat;
+        pHSLOut->dLightness = dLum;
       }
 
       pRGBIn += 4;
@@ -345,7 +345,7 @@ BOOL __fastcall LoadPaletteFromPCX(LPCSTR szFilePath) {
     return 0;
 }
 
-BOOL __stdcall InitPalette(LPCSTR pszPalette, int nStartIndex, int nEndIndex) {
+BOOL __stdcall InitPalette(LPCSTR pszPalette, int PaletteStartEntry, int PaletteEndEntry) {
     // Static local variables (originally global data)
     static uint8_t aPaletteFileRgb[768] = {}; D2_STATIC_GUARD(aPaletteFileRgb, "D2CMP::Draw::InitPalette::aPaletteFileRgb");
 
@@ -359,19 +359,19 @@ BOOL __stdcall InitPalette(LPCSTR pszPalette, int nStartIndex, int nEndIndex) {
     if (!pszPalette) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3b6);
       exit(-1);
-    } else if (nStartIndex > nEndIndex) {
+    } else if (PaletteStartEntry > PaletteEndEntry) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3b7);
       exit(-1);
-    } else if (nStartIndex < 0) {
+    } else if (PaletteStartEntry < 0) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3b8);
       exit(-1);
     } else {
-      if (!(nEndIndex < 0x100)) {
+      if (!(PaletteEndEntry < 0x100)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3b9);
         exit(-1);
       }
 
-      gnPaletteMaxIndex = nEndIndex;
+      gnPaletteMaxIndex = PaletteEndEntry;
       gnPaletteColorDepth = 1;
       nDelta = -0x100;
       do {
@@ -390,7 +390,7 @@ BOOL __stdcall InitPalette(LPCSTR pszPalette, int nStartIndex, int nEndIndex) {
           return 0;
         }
 
-        /* LPDWORD lpFileSizeHigh for GetFileSize */ /* HANDLE hFile for GetFileSize */ dwFileSize = GetFileSize(hFile, (LPDWORD)&nStartIndex);
+        /* LPDWORD lpFileSizeHigh for GetFileSize */ /* HANDLE hFile for GetFileSize */ dwFileSize = GetFileSize(hFile, (LPDWORD)&PaletteStartEntry);
         if (dwFileSize == 0x300) {
           /* LPOVERLAPPED lpOverlapped for ReadFile */ /* LPDWORD lpNumberOfBytesRead for ReadFile */ /* DWORD nNumberOfBytesToRead for ReadFile */ /* LPVOID lpBuffer for ReadFile */ /* HANDLE hFile for ReadFile */ pszPalette = (LPCSTR)0x0;
           ReadFile(hFile, aPaletteFileRgb, sizeof(aPaletteFileRgb), (LPDWORD)&pszPalette, (LPOVERLAPPED)0x0);

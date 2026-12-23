@@ -167,7 +167,7 @@ void __stdcall DisconnectFromBnet() {
 
 // Displays out-of-game error/message dialogs. Error code determines which localized string to show. Custom data used for character names or custom messages.
 // 1.14d mac: 002ba973
-int __fastcall ShowOogErrorDialog(D2OogErrorDataStrc * pErrorData) {
+int __fastcall ShowOogErrorDialog(D2OogErrorDataStrc * errInfo) {
     // Static local variables (originally global data)
     static int gnBnetAccountLoginFailCount = 0x1; D2_STATIC_GUARD(gnBnetAccountLoginFailCount, "D2Launch::Launcher::ShowOogErrorDialog::gnBnetAccountLoginFailCount");
     static char gszOogLastIniStringCache[16] = {}; D2_STATIC_GUARD(gszOogLastIniStringCache, "D2Launch::Launcher::ShowOogErrorDialog::gszOogLastIniStringCache");
@@ -180,7 +180,7 @@ int __fastcall ShowOogErrorDialog(D2OogErrorDataStrc * pErrorData) {
     int nTitleStrId;
     int nBodyStrId;
     int nPopupType;
-    eOogErrorCode eErrorCode = pErrorData->eErrorCode;
+    eOogErrorCode eErrorCode = errInfo->eErrorCode;
     for (nTitleStrId = 0; nTitleStrId < (int)_countof(awszBody); nTitleStrId++) {
       awszBody[nTitleStrId] = L'\0';
     }
@@ -236,14 +236,14 @@ int __fastcall ShowOogErrorDialog(D2OogErrorDataStrc * pErrorData) {
 
       case OOG_ERROR_CHAR_NAME_DIALOG_2:
         Fog::File::CONTAINER_InitializeBuffer(awszCharName, 2, 0x200, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
-      if (!pErrorData->pCustomData) {
+      if (!errInfo->pCustomData) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ad);
         exit(-1);
       }
 
-      D2Lang::Unicode::UNISYS::win2Unicode(awszCharName, (char*)pErrorData->pCustomData, _countof(awszCharName));
+      D2Lang::Unicode::UNISYS::win2Unicode(awszCharName, (char*)errInfo->pCustomData, _countof(awszCharName));
       D2Lang::Unicode::UNISYS::strncpy(awszTitle, D2Lang::StrTable::strtable::GetLocaleString(0x147f), _countof(awszTitle));
-      D2Lang::Unicode::UNISYS::strncpy(awszBody, D2Lang::StrTable::strtable::GetLocaleString(pErrorData->eErrorCode != OOG_ERROR_CHAR_NAME_DIALOG ? 0x2aa2 : 0x1450), _countof(awszBody));
+      D2Lang::Unicode::UNISYS::strncpy(awszBody, D2Lang::StrTable::strtable::GetLocaleString(errInfo->eErrorCode != OOG_ERROR_CHAR_NAME_DIALOG ? 0x2aa2 : 0x1450), _countof(awszBody));
       D2Lang::Unicode::UNISYS::strncpy(awszFooter, D2Lang::StrTable::strtable::GetLocaleString(0x1451), _countof(awszFooter));
       MainMenus::UIMenuCrashingCantTestIt(awszTitle, awszBody, awszCharName, awszFooter, MainMenus::UIMenuMainMenu);
       return 0;
@@ -365,7 +365,7 @@ int __fastcall ShowOogErrorDialog(D2OogErrorDataStrc * pErrorData) {
       nPopupType = 1;
       break;
       case OOG_ERROR_CUSTOM_MESSAGE:
-        D2Lang::Unicode::UNISYS::StringConvertCharToWchar(awszBody, (char*)pErrorData->pCustomData, 0x200);
+        D2Lang::Unicode::UNISYS::StringConvertCharToWchar(awszBody, (char*)errInfo->pCustomData, 0x200);
       D2Lang::Unicode::UNISYS::strncpy(awszTitle, D2Lang::StrTable::strtable::GetLocaleString(0x147c), _countof(awszTitle));
       MainMenus::UIMenuCreatePopupWithContent(awszTitle, awszBody, MainMenus::UIMenuMainMenuAgain);
       return 0;

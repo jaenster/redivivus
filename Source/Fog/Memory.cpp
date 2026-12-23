@@ -713,15 +713,15 @@ int InitPoolSystem(D2PoolManagerStrc * * pPoolManager, char * szName, int32_t nM
     }
 
     int nValue = sCalcSizeClassIndex(nMaxBlockSize);
-    const int nPoolCount = nValue + 1;
-    if (nPoolCount > (int)_countof(pNewManager->pPools)) {
+    const int nPools = nValue + 1;
+    if (nPools > (int)_countof(pNewManager->pPools)) {
       Src::ErrorManager::UnrecoverableInternalErrorHalt("", Src::ErrorManager::GetInstructionPointer(), 0x866);
       exit(-1);
     }
 
-    pNewManager->nPools = nPoolCount;
+    pNewManager->nPools = nPools;
     pNewManager->pBlocks = nullptr;
-    for (int nPoolIndex = 0; nPoolIndex < nPoolCount; ++nPoolIndex) {
+    for (int nPoolIndex = 0; nPoolIndex < nPools; ++nPoolIndex) {
       InitializeCriticalSection(&pNewManager->pPools[nPoolIndex].pSync);
       int nBlockSize;
       if (nPoolIndex == 0) {
@@ -796,8 +796,8 @@ void * __fastcall Alloc(D2PoolManagerStrc * pMemory, size_t MemSize, char * szFi
     D2PoolStrc* pPool = &pMemory->pPools[nSizeClass];
     EnterCriticalSection(&pPool->pSync);
     D2PoolBlockStrc* pPoolBlock;
-    int nSlotIndex = sFindOrCreateBlockWithFreeSlots(&pPoolBlock, pMemory, pPool);
-    if (nSlotIndex >= pPool->nBlocks) {
+    int nBlockOffset = sFindOrCreateBlockWithFreeSlots(&pPoolBlock, pMemory, pPool);
+    if (nBlockOffset >= pPool->nBlocks) {
       Src::ErrorManager::UnrecoverableInternalErrorHalt("", Src::ErrorManager::GetInstructionPointer(), 0x4f3);
       exit(-1);
     }
@@ -808,12 +808,12 @@ void * __fastcall Alloc(D2PoolManagerStrc * pMemory, size_t MemSize, char * szFi
     }
 
     pPoolBlock->nBlocks++;
-    if (pPoolBlock->pUsage[nSlotIndex >> 5] & BitBuffer::gadwBitMasks[nSlotIndex & 0x1f]) {
+    if (pPoolBlock->pUsage[nBlockOffset >> 5] & BitBuffer::gadwBitMasks[nBlockOffset & 0x1f]) {
       Src::ErrorManager::UnrecoverableInternalErrorHalt("", Src::ErrorManager::GetInstructionPointer(), 0x4ff);
       exit(-1);
     }
 
-    pPoolBlock->pUsage[nSlotIndex >> 5] |= BitBuffer::gadwBitMasks[nSlotIndex & 0x1f];
+    pPoolBlock->pUsage[nBlockOffset >> 5] |= BitBuffer::gadwBitMasks[nBlockOffset & 0x1f];
     if ((int)pPoolBlock->nBlocks >= pPool->nBlocks && pPoolBlock->pNext && (int)pPoolBlock->pNext->nBlocks < pPool->nBlocks) {
       if (!pPoolBlock->pPrev) {
         pPool->pBlocks = pPoolBlock->pNext;
@@ -834,7 +834,7 @@ void * __fastcall Alloc(D2PoolManagerStrc * pMemory, size_t MemSize, char * szFi
       pPoolBlock->pNext = nullptr;
     }
 
-    void* pResult = pPoolBlock->pCommit + pPool->nBlockSize * nSlotIndex;
+    void* pResult = pPoolBlock->pCommit + pPool->nBlockSize * nBlockOffset;
     LeaveCriticalSection(&pPool->pSync);
     return pResult;
 }

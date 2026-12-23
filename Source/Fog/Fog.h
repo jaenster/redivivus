@@ -865,7 +865,7 @@ void __fastcall InitDataArray(struct D2DataArrayStrc * pDataArray);
 uint32_t __fastcall GetMissileField(struct D2DataArrayStrc * lptDataArray);
 void __fastcall CloseDataArray(struct D2DataArrayStrc * pDataArray);
 void __fastcall ArrayFreeAtIndex(struct D2DataArrayStrc * pDataArray, int nHandle);
-void __fastcall FillArrayWithRandomInts(int nArrayOffset, uint32_t * pArrayData, double fLinearPercent, int nElementSize, int nCount, int nMaxValue);
+void __fastcall FillArrayWithRandomInts(int nGammaValue, uint32_t * pArrayData, double flPercentLinear, int nGammaTableEntrySize, int nCount, int nMaxValue);
 } // namespace Fog::Src::DataArrays
 namespace Fog::Src::ErrorManager {
 void __stdcall CrashGame();

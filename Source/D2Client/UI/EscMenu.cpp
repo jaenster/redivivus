@@ -59261,12 +59261,12 @@ void __stdcall InputEscMenuExecuteSelection(PARAMS * pMsg) {
 }
 
 // Loads all localized DC6 images for an escape menu table. Iterates menu items, fetches language abbreviation from INI config (e.g., "ENG", "DEU"), constructs paths like "DATA\LOCAL\{lang}\UI\{item}.dc6" and loads main image plus up to 4 sub-images per item. Skips expansion-only items in classic mode. Calls item initialization callbacks after loading.
-void __fastcall LoadLocalizedImages(int * pMenuHeader, D2EscMenuItemStrc * pMenuTable) {
-    if (!pMenuHeader) {
+void __fastcall LoadLocalizedImages(int * pMenuInfo, D2EscMenuItemStrc * pMenuItem) {
+    if (!pMenuInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4e8);
       exit(-1);
     }
-    if (!pMenuTable) {
+    if (!pMenuItem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4e9);
       exit(-1);
     }
@@ -59274,30 +59274,30 @@ void __fastcall LoadLocalizedImages(int * pMenuHeader, D2EscMenuItemStrc * pMenu
     char szImagePath[260] = {0};
     char szLangAbbrev[4] = {0};
     D2Lang::StrTable::strtable::TablesGetLangAbbreviation(szLangAbbrev, 0);
-    for (int nItemIndex = 0; nItemIndex < *pMenuHeader; nItemIndex++) {
-      if (pMenuTable[nItemIndex].nExpansionOnly && !Fog::D2CheckExpansionGame()) {
+    for (int nItemIndex = 0; nItemIndex < *pMenuInfo; nItemIndex++) {
+      if (pMenuItem[nItemIndex].nExpansionOnly && !Fog::D2CheckExpansionGame()) {
         continue;
       }
-      if (pMenuTable[nItemIndex].szLocalizedImagePath[0]) {
-        sprintf(szImagePath, "%s\\UI\\%s\\%s", "DATA\\LOCAL", szLangAbbrev, pMenuTable[nItemIndex].szLocalizedImagePath);
-        pMenuTable[nItemIndex].pDC6Main = Core::Archive::ImageLoadDC6Ex(szImagePath, 0);
-        if (pMenuTable[nItemIndex].nMenuItemType == 1) {
-          if (!(pMenuTable[nItemIndex].nSubImageCount > 0 && pMenuTable[nItemIndex].nSubImageCount <= 4)) {
+      if (pMenuItem[nItemIndex].szLocalizedImagePath[0]) {
+        sprintf(szImagePath, "%s\\UI\\%s\\%s", "DATA\\LOCAL", szLangAbbrev, pMenuItem[nItemIndex].szLocalizedImagePath);
+        pMenuItem[nItemIndex].pDC6Main = Core::Archive::ImageLoadDC6Ex(szImagePath, 0);
+        if (pMenuItem[nItemIndex].nMenuItemType == 1) {
+          if (!(pMenuItem[nItemIndex].nSubImageCount > 0 && pMenuItem[nItemIndex].nSubImageCount <= 4)) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4fe);
             exit(-1);
           }
-          for (uint32_t nSubImageIndex = 0; nSubImageIndex < pMenuTable[nItemIndex].nSubImageCount; nSubImageIndex++) {
-            if (!pMenuTable[nItemIndex].szSubImagePath[nSubImageIndex][0]) {
+          for (uint32_t nSubImageIndex = 0; nSubImageIndex < pMenuItem[nItemIndex].nSubImageCount; nSubImageIndex++) {
+            if (!pMenuItem[nItemIndex].szSubImagePath[nSubImageIndex][0]) {
               Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x501);
               exit(-1);
             }
-            sprintf(szImagePath, "%s\\UI\\%s\\%s", "DATA\\LOCAL", szLangAbbrev, pMenuTable[nItemIndex].szSubImagePath[nSubImageIndex]);
-            pMenuTable[nItemIndex].pDC6SubImages[nSubImageIndex] = Core::Archive::ImageLoadDC6Ex(szImagePath, 0);
+            sprintf(szImagePath, "%s\\UI\\%s\\%s", "DATA\\LOCAL", szLangAbbrev, pMenuItem[nItemIndex].szSubImagePath[nSubImageIndex]);
+            pMenuItem[nItemIndex].pDC6SubImages[nSubImageIndex] = Core::Archive::ImageLoadDC6Ex(szImagePath, 0);
           }
         }
       }
-      if (pMenuTable[nItemIndex].fpInitCallback) {
-        pMenuTable[nItemIndex].fpInitCallback(&pMenuTable[nItemIndex], nullptr);
+      if (pMenuItem[nItemIndex].fpInitCallback) {
+        pMenuItem[nItemIndex].fpInitCallback(&pMenuItem[nItemIndex], nullptr);
       }
     }
 }
@@ -59368,31 +59368,31 @@ void __stdcall Init() {
 
 // Frees all DC6 images loaded for an escape menu table. Iterates through menu items and calls DC6FreeAndDelete on main image and all sub-images, zeroing the pointers after freeing.
 // 1.14d mac: 000da00c
-void __fastcall FreeLoadedImages(int * pnItemCount, D2EscMenuItemStrc * pMenuTable) {
-    if (!pnItemCount) {
+void __fastcall FreeLoadedImages(int * pMenuInfo, D2EscMenuItemStrc * pMenuItem) {
+    if (!pMenuInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x558);
       exit(-1);
     }
-    if (!pMenuTable) {
+    if (!pMenuItem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x559);
       exit(-1);
     }
 
-    for (int i = 0; i < *pnItemCount; i++) {
-      if (pMenuTable[i].pDC6Main) {
-        Core::Archive::DC6FreeAndDelete(pMenuTable[i].pDC6Main);
-        pMenuTable[i].pDC6Main = nullptr;
+    for (int i = 0; i < *pMenuInfo; i++) {
+      if (pMenuItem[i].pDC6Main) {
+        Core::Archive::DC6FreeAndDelete(pMenuItem[i].pDC6Main);
+        pMenuItem[i].pDC6Main = nullptr;
       }
-      if (pMenuTable[i].nMenuItemType == 1) {
-        if (!((uint32_t)pMenuTable[i].nSubImageCount > 0 && (uint32_t)pMenuTable[i].nSubImageCount <= 4)) {
+      if (pMenuItem[i].nMenuItemType == 1) {
+        if (!((uint32_t)pMenuItem[i].nSubImageCount > 0 && (uint32_t)pMenuItem[i].nSubImageCount <= 4)) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x565);
           exit(-1);
         }
 
-        for (uint32_t j = 0; j < pMenuTable[i].nSubImageCount; j++) {
-          if (pMenuTable[i].pDC6SubImages[j]) {
-            Core::Archive::DC6FreeAndDelete(pMenuTable[i].pDC6SubImages[j]);
-            pMenuTable[i].pDC6SubImages[j] = nullptr;
+        for (uint32_t j = 0; j < pMenuItem[i].nSubImageCount; j++) {
+          if (pMenuItem[i].pDC6SubImages[j]) {
+            Core::Archive::DC6FreeAndDelete(pMenuItem[i].pDC6SubImages[j]);
+            pMenuItem[i].pDC6SubImages[j] = nullptr;
           }
         }
       }

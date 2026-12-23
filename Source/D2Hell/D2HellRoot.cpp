@@ -206,23 +206,23 @@ DWORD __fastcall D2FileSeekFile(D2PoolManagerStrc * pMemory, FILEREC * pFile, in
     exit(-1);
 }
 
-// Reads nBytesToRead from an open MPQ file into pBuffer and halts if the handle is null or the read is short. ESI is callee-saved scratch (00516f98 PUSH ESI, 00516f99 MOV ESI,EDX), not an argument. Each halt pushes its __LINE__ (0x87 at 00516fa5, 0x8f at 00516fef, 0x92 at 00517000) and enters the shared tail D2FileReadFileHaltTail at 00516faa.
+// Reads dwBytesToRead from an open MPQ file into pBuffer and halts if the handle is null or the read is short. ESI is callee-saved scratch (00516f98 PUSH ESI, 00516f99 MOV ESI,EDX), not an argument. Each halt pushes its __LINE__ (0x87 at 00516fa5, 0x8f at 00516fef, 0x92 at 00517000) and enters the shared tail D2FileReadFileHaltTail at 00516faa.
 // 1.14d mac: 002b678f
-void __fastcall D2FileReadFile(D2PoolManagerStrc * pMemory, FILEREC * pFile, void * pBuffer, uint32_t nBytesToRead) {
-    uint32_t nBytesRead;
+void __fastcall D2FileReadFile(D2PoolManagerStrc * pMemory, FILEREC * pFile, void * pBuffer, uint32_t dwBytesToRead) {
+    uint32_t dwBytes;
     char szArchivePath[260];
     if (!pFile) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x87);
       exit(-1);
     }
 
-    int bReadOk = Fog::Source::SFile::ErrorManagerFReadFile(pFile, pBuffer, nBytesToRead, &nBytesRead, (LPOVERLAPPED)0x0, nullptr, 0);
+    int bReadOk = Fog::Source::SFile::ErrorManagerFReadFile(pFile, pBuffer, dwBytesToRead, &dwBytes, (LPOVERLAPPED)0x0, nullptr, 0);
     if (!bReadOk) {
       Storm::Source::SFile::SFileGetFileName(pFile, szArchivePath, 0x104);
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8f);
       exit(-1);
     }
-    if (nBytesToRead != nBytesRead) {
+    if (dwBytesToRead != dwBytes) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x92);
       exit(-1);
     }
@@ -1040,7 +1040,7 @@ bool __fastcall D2FileGetSignerOrganization(LPCSTR szFilePath, LPSTR szOrgOut, i
 }
 #endif
 
-uint32_t __fastcall CRC32Calc(uint8_t * pbData, int nLen) {
+uint32_t __fastcall CRC32Calc(uint8_t * pbData, int dwSize) {
     // Static local variables (originally global data)
     static uint32_t CRC32_LookupTable[2084] = {
     0x0,
@@ -3129,7 +3129,7 @@ uint32_t __fastcall CRC32Calc(uint8_t * pbData, int nLen) {
     0x6e1520c0
 }; D2_STATIC_GUARD(CRC32_LookupTable, "D2Hell::CRC32Calc::CRC32_LookupTable");
 
-    if (!nLen) {
+    if (!dwSize) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x40);
       exit(-1);
     }
@@ -3137,9 +3137,9 @@ uint32_t __fastcall CRC32Calc(uint8_t * pbData, int nLen) {
     uint32_t uCRC = -1;
     do {
       uCRC = uCRC >> 8 ^ CRC32_LookupTable[(uint32_t)*pbData ^ (uint8_t)uCRC];
-      nLen--;
+      dwSize--;
       pbData++;
-    } while (nLen);
+    } while (dwSize);
 
     return ~uCRC;
 }

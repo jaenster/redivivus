@@ -493,26 +493,26 @@ eD2ServerIncomingStatus __fastcall PartyScreenDispatchAction(::SGAMEDATA * pGame
 }
 
 // 1.14d mac: 00276564
-int __fastcall PartyScreenClearHostileRelation(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pTarget) {
-    if ((pUnit && UnitGetType(pUnit) == UNIT_PLAYER) == 0) {
+int __fastcall PartyScreenClearHostileRelation(::SGAMEDATA * pGame, ::UNIT * pPlayer, ::UNIT * pTarget) {
+    if ((pPlayer && UnitGetType(pPlayer) == UNIT_PLAYER) == 0) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15);
       exit(-1);
     } else {
-      UNIT::PlayerList::AddPlayerEntry(pGame, pUnit, pTarget);
-      UNIT::PlayerList::SendRelationshipStatus(pGame, pUnit, pTarget, 8, 0);
+      UNIT::PlayerList::AddPlayerEntry(pGame, pPlayer, pTarget);
+      UNIT::PlayerList::SendRelationshipStatus(pGame, pPlayer, pTarget, 8, 0);
       return 1;
     }
 }
 
 // 1.14d mac: 002765e1
-void __fastcall PartyScreenSetHostileRelation(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pTarget) {
-    if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_PLAYER) {
+void __fastcall PartyScreenSetHostileRelation(::SGAMEDATA * pGame, ::UNIT * pPlayer, ::UNIT * pTarget) {
+    if ((pPlayer ? UnitGetType(pPlayer) : NUM_UNITTYPE) != UNIT_PLAYER) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x24);
       exit(-1);
     }
 
-    UNIT::PlayerList::AddPlayerEntry(pGame, pUnit, pTarget);
-    UNIT::PlayerList::SendRelationshipStatus(pGame, pUnit, pTarget, 8, 1);
+    UNIT::PlayerList::AddPlayerEntry(pGame, pPlayer, pTarget);
+    UNIT::PlayerList::SendRelationshipStatus(pGame, pPlayer, pTarget, 8, 1);
 }
 
 uint32_t __fastcall CheckUnitsCanSeeEachOther(uint32_t dwUnused, ::UNIT * pUnit, ::UNIT * pOtherUnit) {

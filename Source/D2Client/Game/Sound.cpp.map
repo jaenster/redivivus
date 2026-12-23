@@ -74,7 +74,7 @@
       "dh": "d78d97ed",
       "paramStorage": [
         [
-          "pSoundStream",
+          "pHeader",
           "ECX:4"
         ]
       ]
@@ -531,7 +531,7 @@
       "dh": "92838e85",
       "paramStorage": [
         [
-          "pSoundChannel",
+          "pChannel",
           "ECX:4"
         ]
       ]

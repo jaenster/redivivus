@@ -68,15 +68,15 @@ namespace D2Game::GAME::Task {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-// Links pNode into a circular {next, prev} list in front of pPrev: node.next = pPrev, node.prev = pPrev.prev, then both neighbours point at it. Halts (Linklist.h lines 108/109, ptPrev) on NULL.
+// Links pLink into a circular {next, prev} list in front of pPrev: node.next = pPrev, node.prev = pPrev.prev, then both neighbours point at it. Halts (Linklist.h lines 108/109, ptPrev) on NULL.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-void __fastcall LinkListInsertBefore(struct D2LinkNodeStrc * pPrev, struct D2LinkNodeStrc * pNode);
+void __fastcall LinkListInsertBefore(struct D2LinkNodeStrc * pPrev, struct D2LinkNodeStrc * pLink);
 // Appends pLink to the circular {next, prev} list pList (inserted in front of the head): link.next = pList, link.prev = pList.prev, then both neighbours point at it. Halts (Linklist.h lines 119 ptList / 120 ptLink) on NULL.
 // Provenance: asm 00564278..00564282, same body as LinkListInsertBefore (lines 108/109); docs/data/win-assert-oracle.tsv.
 void __fastcall LinkTaskToList(struct D2LinkNodeStrc * pList, struct D2LinkNodeStrc * pLink);
-// Inserts pNode in front of the head *ppList, which makes it the tail of the circular list (inline LinkListInsertBefore). Halts (Linklist.h lines 127/128) on NULL and (line 108) on an empty list.
+// Inserts pLink in front of the head *ppList, which makes it the tail of the circular list (inline LinkListInsertBefore). Halts (Linklist.h lines 127/128) on NULL and (line 108) on an empty list.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-void __fastcall LinkListAppendToList(struct D2LinkNodeStrc * * ppList, struct D2LinkNodeStrc * pNode);
+void __fastcall LinkListAppendToList(struct D2LinkNodeStrc * * ppList, struct D2LinkNodeStrc * pLink);
 struct D2LinkNodeStrc * __fastcall UnlinkTaskFromList(struct D2LinkNodeStrc * pLink);
 // Returns the current millisecond tick used to timestamp tasks. Wraps GetTickCount; the return is 32 bits in EAX only - EDX is never written before RET, and the sole caller stores four bytes.
 uint32_t __stdcall GetTimestamp();

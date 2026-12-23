@@ -14,21 +14,21 @@ namespace D2CMP::DUNGEON::Dungeon {
 
 // Tail-calls TileProjects::Alloc (already int* returning) and passes its result straight through unmodified to RET.
 // 1.14d mac: 001353c2
-int * __stdcall TileProjectAllocSlot(void * pTileProject, char * szFilename) {
+int * __stdcall TileProjectAllocSlot(void * pTileLibrary, char * szName) {
     int i;
-    if (!pTileProject) {
+    if (!pTileLibrary) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c);
       exit(-1);
     }
-    if (!szFilename) {
+    if (!szName) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1d);
       exit(-1);
     }
 
     D2TileLibraryHeaderStrc* pTileLibHeader;
     for (i = 0; i < 0x20; i++) {
-      if (!((D2TileLibraryHashStrc**)pTileProject)[i]) {
-        pTileLibHeader = SRC::TileProjects::Alloc((D2TileLibraryHashStrc**)pTileProject + i, szFilename);
+      if (!((D2TileLibraryHashStrc**)pTileLibrary)[i]) {
+        pTileLibHeader = SRC::TileProjects::Alloc((D2TileLibraryHashStrc**)pTileLibrary + i, szName);
         break;
       }
     }
@@ -63,9 +63,9 @@ void __stdcall TileProjectFreeSlot(D2TileLibraryHashStrc * * ppProjectSlots, D2T
     ppProjectSlots[nSlotIndex] = 0;
 }
 
-uint32_t __stdcall TileProjectFindTilesInAllProjects(void * * ppProjects, int32_t nTileType, int32_t nTileSubType, int32_t nSubIndex, D2TileLibraryEntryStrc * * pnFoundTiles, uint32_t nMaxTiles) {
+uint32_t __stdcall TileProjectFindTilesInAllProjects(void * * pTileLibrary, int32_t nTileType, int32_t nTileSubType, int32_t nSubIndex, D2TileLibraryEntryStrc * * pnFoundTiles, uint32_t nMaxTiles) {
     int32_t nTotalFound;
-    if (!ppProjects) {
+    if (!pTileLibrary) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5d);
       exit(-1);
     }
@@ -74,11 +74,11 @@ uint32_t __stdcall TileProjectFindTilesInAllProjects(void * * ppProjects, int32_
     int iProjectIdx = 0;
     uint32_t nRemaining = nMaxTiles;
     do {
-      if (!ppProjects[iProjectIdx]) {
+      if (!pTileLibrary[iProjectIdx]) {
         break;
       }
 
-      nTotalFound = SRC::FindTiles::Find((D2TileLibraryHashStrc*)ppProjects[iProjectIdx], pnFoundTiles + nFoundInProjectAccum, nRemaining, nTileType, nTileSubType, nSubIndex);
+      nTotalFound = SRC::FindTiles::Find((D2TileLibraryHashStrc*)pTileLibrary[iProjectIdx], pnFoundTiles + nFoundInProjectAccum, nRemaining, nTileType, nTileSubType, nSubIndex);
       nRemaining -= nTotalFound;
       nFoundInProjectAccum += nTotalFound;
       if (!nRemaining) {
@@ -159,23 +159,23 @@ int __stdcall TileProjectGetTileOrientationIndex(D2TileLibraryEntryStrc * pTileL
 }
 
 // 1.14d mac: 00135637
-int __stdcall TileProjectGetRoofHeightIndex(D2TileLibraryEntryStrc * pTileLibraryEntry) {
-    if (!pTileLibraryEntry) {
+int __stdcall TileProjectGetRoofHeightIndex(D2TileLibraryEntryStrc * pTile) {
+    if (!pTile) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x80);
       exit(-1);
     }
 
-    return pTileLibraryEntry->nHeight;
+    return pTile->nHeight;
 }
 
 // 1.14d mac: 00135675
-BYTE * __stdcall TileGetTileFlags(D2TileLibraryEntryStrc * pTileLibraryEntry) {
-    if (!pTileLibraryEntry) {
+BYTE * __stdcall TileGetTileFlags(D2TileLibraryEntryStrc * pTile) {
+    if (!pTile) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x81);
       exit(-1);
     }
 
-    return pTileLibraryEntry->abSubTileFlags;
+    return pTile->abSubTileFlags;
 }
 
 } // namespace D2CMP::DUNGEON::Dungeon

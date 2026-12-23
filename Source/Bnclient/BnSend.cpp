@@ -1029,16 +1029,16 @@ DWORD __stdcall GetDnsResults(void * lpThreadParam) {
     Debug::BnclientDebugTrace3("Scrambled servlist:");
 
     srand(GetTickCount());
-    for (int i = 0; i < nAddrCount - 1; ++i) {
-      const int nSwap = rand() * (nAddrCount - 1 - i) / 0x8000 + i;
-      if (i > nSwap) {
+    for (int swapA = 0; swapA < nAddrCount - 1; ++swapA) {
+      const int swapB = rand() * (nAddrCount - 1 - swapA) / 0x8000 + swapA;
+      if (swapA > swapB) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ad);
         exit(-1);
       }
-      Debug::BnclientDebugTrace3("%d <-> %d SWAP", i, nSwap);
-      const uint32_t dwAddr = ((in_addr*)ppAddrList[i])->s_addr;
-      ((in_addr*)ppAddrList[i])->s_addr = ((in_addr*)ppAddrList[nSwap])->s_addr;
-      ((in_addr*)ppAddrList[nSwap])->s_addr = dwAddr;
+      Debug::BnclientDebugTrace3("%d <-> %d SWAP", swapA, swapB);
+      const uint32_t dwAddr = ((in_addr*)ppAddrList[swapA])->s_addr;
+      ((in_addr*)ppAddrList[swapA])->s_addr = ((in_addr*)ppAddrList[swapB])->s_addr;
+      ((in_addr*)ppAddrList[swapB])->s_addr = dwAddr;
     }
     Debug::BnclientDebugTrace3("");
 
@@ -1112,13 +1112,13 @@ void __fastcall GetBnetIp(char * szText, int32_t nBufferOutputLength) {
 
 // Returns current Battle.net connection state into output parameter. Validates param is non-null.
 // 1.14d mac: 00050e4a
-void __fastcall GetConnectionState(uint32_t * pdwOutState) {
-    if (!pdwOutState) {
+void __fastcall GetConnectionState(uint32_t * pState) {
+    if (!pState) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x280);
       exit(-1);
     }
 
-    *pdwOutState = g_nBNetConnectionState;
+    *pState = g_nBNetConnectionState;
 }
 
 // 1.14d mac: 00050e8d

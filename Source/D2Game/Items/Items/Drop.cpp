@@ -266,7 +266,7 @@ int32_t __fastcall RollMiscItemClass(::SGAMEDATA * pGame, D2SeedStrc * pSeed, in
 
 // Rolls the broad item quality tier (gold, exceptional, normal, or elite) for a monster drop at a given area level. Uses a 0-100 RNG roll with level-scaled thresholds: low levels skew toward gold; mid levels can yield normal/exceptional; high levels (≥0x42) halt. Delegates to ITEMDROP_RollExceptionalItemClass, RollNormalItemClass, or RollEliteItemClass based on the roll. One-time initializes the gold item class ID.
 // 1.14d mac: 001c4965
-static int32_t __stdcall sRollItemClassByLevel(::SGAMEDATA * pGame, D2SeedStrc * pSeed, int32_t nItemTypeFilter, int32_t bSkipRarityRoll, int32_t bIsMonsterDrop, uint32_t nItemLevel) {
+static int32_t __stdcall sRollItemClassByLevel(::SGAMEDATA * pGame, D2SeedStrc * pSeed, int32_t nItemTypeFilter, int32_t bSkipRarityRoll, int32_t bIsMonsterDrop, uint32_t nLevelId) {
     // Static local variables (originally global data)
     static uint32_t gnItemClassIdGold; D2_STATIC_GUARD_BSS(gnItemClassIdGold, "D2Game::ITEMS::Items::Drop::sRollItemClassByLevel::gnItemClassIdGold");
 
@@ -282,15 +282,15 @@ static int32_t __stdcall sRollItemClassByLevel(::SGAMEDATA * pGame, D2SeedStrc *
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x17f);
       exit(-1);
     }
-    if ((int32_t)nItemLevel > 0x41) {
+    if ((int32_t)nLevelId > 0x41) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x180);
       exit(-1);
     }
 
-    const int32_t nGoldChance = 0x41 - nItemLevel;
-    const int32_t nHalfLevel = (int32_t)nItemLevel >> 1;
+    const int32_t nGoldChance = 0x41 - nLevelId;
+    const int32_t nHalfLevel = (int32_t)nLevelId >> 1;
     int32_t nWeaponSpan = nHalfLevel + 10;
-    if ((int32_t)nItemLevel % 2) {
+    if ((int32_t)nLevelId % 2) {
       nWeaponSpan += 1;
     }
 
@@ -304,13 +304,13 @@ static int32_t __stdcall sRollItemClassByLevel(::SGAMEDATA * pGame, D2SeedStrc *
       return gnItemClassIdGold;
     }
     if (nRoll < nArmorChance) {
-      return RollArmorItemClass(pGame, pSeed, nItemLevel, nItemTypeFilter, bSkipRarityRoll);
+      return RollArmorItemClass(pGame, pSeed, nLevelId, nItemTypeFilter, bSkipRarityRoll);
     }
     if (nRoll < nWeaponChance) {
-      return RollWeaponItemClass(pGame, pSeed, nItemLevel, nItemTypeFilter, bSkipRarityRoll);
+      return RollWeaponItemClass(pGame, pSeed, nLevelId, nItemTypeFilter, bSkipRarityRoll);
     }
     if (nRoll < 100) {
-      return RollMiscItemClass(pGame, pSeed, nItemLevel, nItemTypeFilter, bSkipRarityRoll, bIsMonsterDrop);
+      return RollMiscItemClass(pGame, pSeed, nLevelId, nItemTypeFilter, bSkipRarityRoll, bIsMonsterDrop);
     }
 
     Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ba);
@@ -319,28 +319,28 @@ static int32_t __stdcall sRollItemClassByLevel(::SGAMEDATA * pGame, D2SeedStrc *
 
 static void sRollBaseArmorClass(::UNIT * pUnit) {
     uint32_t nClassId;
-    uint32_t nMaxAc;
+    uint32_t nMaxAC;
     if (!pUnit) {
       nClassId = -1;
     } else {
       nClassId = UnitGetClass(pUnit);
     }
 
-    D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nClassId);
-    if (!pItemsTxt) {
+    D2ItemsTxt* pItemStats = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nClassId);
+    if (!pItemStats) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c9);
       exit(-1);
     } else {
-      uint32_t nValue;
-      int t2_c3 = pItemsTxt->dwMinAc;
-      nMaxAc = pItemsTxt->dwMaxAc;
-      nValue = Seed::RollBetweenMinAndMax(&pUnit->sSeed, t2_c3, nMaxAc - t2_c3 + 1);
-      if (!(nValue <= nMaxAc)) {
+      uint32_t nACValue;
+      int t2_c3 = pItemStats->dwMinAc;
+      nMaxAC = pItemStats->dwMaxAc;
+      nACValue = Seed::RollBetweenMinAndMax(&pUnit->sSeed, t2_c3, nMaxAC - t2_c3 + 1);
+      if (!(nACValue <= nMaxAC)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ce);
         exit(-1);
       }
 
-      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_armorclass, nValue, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_armorclass, nACValue, 0);
       return;
     }
 }
@@ -855,19 +855,19 @@ uint32_t __stdcall RollItemQuality(::UNIT * pUnit, D2ItemGenContextStrc * pItemG
     }
 
     uint16_t nQualityTier = D2Common::ITEMS::Items::GetItemDataItemVersion(pUnit) >= 1 ? 100 : 0;
-    D2ItemRatioTxt* pQualityRatioRow = D2Common::DATATBLS::ItemTbls::QualityRatioGetLine(!pUnit ? -1 : UnitGetClass(pUnit), pGame->nDifficulty, nQualityTier);
-    if (!pQualityRatioRow) {
+    D2ItemRatioTxt* pRatio = D2Common::DATATBLS::ItemTbls::QualityRatioGetLine(!pUnit ? -1 : UnitGetClass(pUnit), pGame->nDifficulty, nQualityTier);
+    if (!pRatio) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x486);
       exit(-1);
     }
 
-    D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(!pUnit ? -1 : UnitGetClass(pUnit));
-    if (!pItemTxt) {
+    D2ItemsTxt* pItemStats = D2Common::DATATBLS::ItemTbls::ItemsGetLine(!pUnit ? -1 : UnitGetClass(pUnit));
+    if (!pItemStats) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x489);
       exit(-1);
     }
 
-    if (pItemTxt->bQuest) {
+    if (pItemStats->bQuest) {
       return QUALITY_NORMAL;
     }
 
@@ -877,7 +877,7 @@ uint32_t __stdcall RollItemQuality(::UNIT * pUnit, D2ItemGenContextStrc * pItemG
       if (D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Miscellaneous)) {
         nItemLevel = 1;
       } else {
-        nItemLevel -= pItemTxt->nLevel;
+        nItemLevel -= pItemStats->nLevel;
         if (nItemLevel < 1) {
           nItemLevel = 1;
         }
@@ -889,27 +889,27 @@ uint32_t __stdcall RollItemQuality(::UNIT * pUnit, D2ItemGenContextStrc * pItemG
       for (uint32_t i = 0; i < _countof(gaItemQualityTierTable); ++i) {
         switch (gaItemQualityTierTable[i]) {
           case QUALITY_UNIQUE:
-            nChance = pQualityRatioRow->Unique - nItemLevel / pQualityRatioRow->UniqueDivisor;
+            nChance = pRatio->Unique - nItemLevel / pRatio->UniqueDivisor;
             eQuality = QUALITY_UNIQUE;
             break;
           case QUALITY_RARE:
-            nChance = pQualityRatioRow->Rare - nItemLevel / pQualityRatioRow->RareDivisor;
+            nChance = pRatio->Rare - nItemLevel / pRatio->RareDivisor;
             eQuality = QUALITY_RARE;
             break;
           case QUALITY_SET:
-            nChance = pQualityRatioRow->Set - nItemLevel / pQualityRatioRow->SetDivisor;
+            nChance = pRatio->Set - nItemLevel / pRatio->SetDivisor;
             eQuality = QUALITY_SET;
             break;
           case QUALITY_MAGIC:
-            nChance = pQualityRatioRow->Magic - nItemLevel / pQualityRatioRow->MagicDivisor;
+            nChance = pRatio->Magic - nItemLevel / pRatio->MagicDivisor;
             eQuality = QUALITY_MAGIC;
             break;
           case QUALITY_SUPERIOR:
-            nChance = pQualityRatioRow->HiQuality - nItemLevel / pQualityRatioRow->HiQualityDivisor;
+            nChance = pRatio->HiQuality - nItemLevel / pRatio->HiQualityDivisor;
             eQuality = QUALITY_SUPERIOR;
             break;
           case QUALITY_NORMAL:
-            nChance = pQualityRatioRow->Normal - nItemLevel / pQualityRatioRow->NormalDivisor;
+            nChance = pRatio->Normal - nItemLevel / pRatio->NormalDivisor;
             eQuality = QUALITY_NORMAL;
             break;
         }
@@ -922,27 +922,27 @@ uint32_t __stdcall RollItemQuality(::UNIT * pUnit, D2ItemGenContextStrc * pItemG
       for (uint32_t i = 0; i < _countof(gaItemQualityTierTable); ++i) {
         switch (gaItemQualityTierTable[i]) {
           case QUALITY_UNIQUE:
-            nChance = pQualityRatioRow->Unique - nItemLevel;
+            nChance = pRatio->Unique - nItemLevel;
             eQuality = QUALITY_UNIQUE;
             break;
           case QUALITY_RARE:
-            nChance = pQualityRatioRow->Rare - nItemLevel;
+            nChance = pRatio->Rare - nItemLevel;
             eQuality = QUALITY_RARE;
             break;
           case QUALITY_SET:
-            nChance = pQualityRatioRow->Set - nItemLevel;
+            nChance = pRatio->Set - nItemLevel;
             eQuality = QUALITY_SET;
             break;
           case QUALITY_MAGIC:
-            nChance = pQualityRatioRow->Magic - nItemLevel / pQualityRatioRow->MagicDivisor;
+            nChance = pRatio->Magic - nItemLevel / pRatio->MagicDivisor;
             eQuality = QUALITY_MAGIC;
             break;
           case QUALITY_SUPERIOR:
-            nChance = pQualityRatioRow->HiQuality - nItemLevel / pQualityRatioRow->HiQualityDivisor;
+            nChance = pRatio->HiQuality - nItemLevel / pRatio->HiQualityDivisor;
             eQuality = QUALITY_SUPERIOR;
             break;
           case QUALITY_NORMAL:
-            nChance = pQualityRatioRow->Normal - nItemLevel / pQualityRatioRow->NormalDivisor;
+            nChance = pRatio->Normal - nItemLevel / pRatio->NormalDivisor;
             eQuality = QUALITY_NORMAL;
             break;
         }
@@ -1582,6 +1582,7 @@ int32_t __fastcall GetLevel(::UNIT * pUnit, eD2LevelId eLevel) {
 // 1.14d mac: 001c5ad7
 void __fastcall FillItemGenerationData(::SGAMEDATA * pGame, D2ItemGenContextStrc * pItemGenCtx, ::UNIT * pUnit) {
     int nClassId;
+    int nQuantity;
     uD2UnitMode uAnimMode;
     char* pcSrcName;
     BOOL bHasPlayerNameFlag;
@@ -1639,21 +1640,21 @@ void __fastcall FillItemGenerationData(::SGAMEDATA * pGame, D2ItemGenContextStrc
     eD2ItemTypes eItemType;
     eItemType = D2Common::ITEMS::Items::GetItemDataType(pUnit);
     if (eItemType == ITEMTYPE_GOLD) {
-      nClassId = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0);
+      nQuantity = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0);
     } else {
       bHasPlayerNameFlag = D2Common::ITEMS::Items::IsStackable(pUnit);
       if (!bHasPlayerNameFlag) {
         goto copy_seeds_and_flags;
       }
 
-      nClassId = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_quantity, 0);
-      if (nClassId < 0) {
+      nQuantity = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_quantity, 0);
+      if (nQuantity < 0) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xca9);
         exit(-1);
       }
     }
 
-    pItemGenCtx->nQuantity = nClassId;
+    pItemGenCtx->nQuantity = nQuantity;
     copy_seeds_and_flags:
     pItemGenCtx->pSeed = &pUnit->sSeed;
     pItemGenCtx->usually_one = 1;
@@ -1841,8 +1842,8 @@ static int32_t __stdcall sGetItemQuality(::SGAMEDATA * pGame, ::UNIT * pUnit, ::
       return QUALITY_UNIQUE;
     }
 
-    D2ItemRatioTxt* pQualityRatio = D2Common::DATATBLS::ItemTbls::QualityRatioGetLine(nItemClassId, pGame->nDifficulty, 100);
-    if (!pQualityRatio) {
+    D2ItemRatioTxt* pRatio = D2Common::DATATBLS::ItemTbls::QualityRatioGetLine(nItemClassId, pGame->nDifficulty, 100);
+    if (!pRatio) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe8d);
       exit(-1);
     }
@@ -1857,7 +1858,7 @@ static int32_t __stdcall sGetItemQuality(::SGAMEDATA * pGame, ::UNIT * pUnit, ::
 
       nMagicFind += 100;
 
-      nChance = (pQualityRatio->Unique - nLevelDiff / pQualityRatio->UniqueDivisor) * 128;
+      nChance = (pRatio->Unique - nLevelDiff / pRatio->UniqueDivisor) * 128;
       if (bHasMagicFind) {
         int32_t nAdjustedMagicFind = AdjustDrop(nMagicFind, 250, 250);
         if (nAdjustedMagicFind) {
@@ -1865,8 +1866,8 @@ static int32_t __stdcall sGetItemQuality(::SGAMEDATA * pGame, ::UNIT * pUnit, ::
         }
       }
 
-      if (nChance <= pQualityRatio->UniqueMin) {
-        nChance = pQualityRatio->UniqueMin;
+      if (nChance <= pRatio->UniqueMin) {
+        nChance = pRatio->UniqueMin;
       }
 
       nChance -= nChance * pQualityMods[3] / 1024;
@@ -1878,7 +1879,7 @@ static int32_t __stdcall sGetItemQuality(::SGAMEDATA * pGame, ::UNIT * pUnit, ::
         return QUALITY_UNIQUE;
       }
 
-      nChance = (pQualityRatio->Set - nLevelDiff / pQualityRatio->SetDivisor) * 128;
+      nChance = (pRatio->Set - nLevelDiff / pRatio->SetDivisor) * 128;
       if (bHasMagicFind) {
         int32_t nAdjustedMagicFind = AdjustDrop(nMagicFind, 500, 500);
         if (nAdjustedMagicFind) {
@@ -1886,8 +1887,8 @@ static int32_t __stdcall sGetItemQuality(::SGAMEDATA * pGame, ::UNIT * pUnit, ::
         }
       }
 
-      if (nChance <= pQualityRatio->SetMin) {
-        nChance = pQualityRatio->SetMin;
+      if (nChance <= pRatio->SetMin) {
+        nChance = pRatio->SetMin;
       }
 
       nChance -= nChance * pQualityMods[2] / 1024;
@@ -1900,7 +1901,7 @@ static int32_t __stdcall sGetItemQuality(::SGAMEDATA * pGame, ::UNIT * pUnit, ::
       }
 
       if (pItemTypeTxt->rare) {
-        nChance = (pQualityRatio->Rare - nLevelDiff / pQualityRatio->RareDivisor) * 128;
+        nChance = (pRatio->Rare - nLevelDiff / pRatio->RareDivisor) * 128;
         if (bHasMagicFind) {
           int32_t nAdjustedMagicFind = AdjustDrop(nMagicFind, 600, 600);
           if (nAdjustedMagicFind) {
@@ -1908,8 +1909,8 @@ static int32_t __stdcall sGetItemQuality(::SGAMEDATA * pGame, ::UNIT * pUnit, ::
           }
         }
 
-        if (nChance <= pQualityRatio->RareMin) {
-          nChance = pQualityRatio->RareMin;
+        if (nChance <= pRatio->RareMin) {
+          nChance = pRatio->RareMin;
         }
 
         nChance -= nChance * pQualityMods[1] / 1024;
@@ -1926,13 +1927,13 @@ static int32_t __stdcall sGetItemQuality(::SGAMEDATA * pGame, ::UNIT * pUnit, ::
         return QUALITY_MAGIC;
       }
 
-      nChance = (pQualityRatio->Magic - nLevelDiff / pQualityRatio->MagicDivisor) * 128;
+      nChance = (pRatio->Magic - nLevelDiff / pRatio->MagicDivisor) * 128;
       if (bHasMagicFind) {
         nChance = nChance * 100 / nMagicFind;
       }
 
-      if (nChance <= pQualityRatio->MagicMin) {
-        nChance = pQualityRatio->MagicMin;
+      if (nChance <= pRatio->MagicMin) {
+        nChance = pRatio->MagicMin;
       }
 
       nChance -= nChance * pQualityMods[0] / 1024;
@@ -1945,7 +1946,7 @@ static int32_t __stdcall sGetItemQuality(::SGAMEDATA * pGame, ::UNIT * pUnit, ::
       }
     }
 
-    nChance = (pQualityRatio->HiQuality - nLevelDiff / pQualityRatio->HiQualityDivisor) * 128;
+    nChance = (pRatio->HiQuality - nLevelDiff / pRatio->HiQualityDivisor) * 128;
     if (nChance <= 0) {
       return QUALITY_SUPERIOR;
     }
@@ -1954,7 +1955,7 @@ static int32_t __stdcall sGetItemQuality(::SGAMEDATA * pGame, ::UNIT * pUnit, ::
       return QUALITY_SUPERIOR;
     }
 
-    nChance = (pQualityRatio->Normal - nLevelDiff / pQualityRatio->NormalDivisor) * 128;
+    nChance = (pRatio->Normal - nLevelDiff / pRatio->NormalDivisor) * 128;
     if (nChance <= 0) {
       return QUALITY_NORMAL;
     }
@@ -2163,116 +2164,116 @@ void __fastcall RemoveRuneword(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       }
     }
 
-    D2ItemsTableStrc* pItemsTable = D2Common::DATATBLS::ItemTbls::ItemsGetSize();
-    if (!pItemsTable) {
+    D2ItemsTableStrc* pItemStats = D2Common::DATATBLS::ItemTbls::ItemsGetSize();
+    if (!pItemStats) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7f0);
       exit(-1);
     }
 
     const int nItemClassId = pItemGenCtx->nItemClassid;
-    if (nItemClassId < 0 || nItemClassId >= pItemsTable->nSize) {
+    if (nItemClassId < 0 || nItemClassId >= pItemStats->nSize) {
       return nullptr;
     }
 
-    ::UNIT* pItem = UNIT::SUnit::CreateUnit(UNIT_ITEM, nItemClassId, pItemGenCtx->nPosX, pItemGenCtx->nPosY, pItemGenCtx->pGame, pItemGenCtx->pDrlgRoom, pItemGenCtx->usually_one, pItemGenCtx->dwMode, 0);
-    ::UNIT* pInitItem = pItem;
-    if (!pItem) {
+    ::UNIT* pNewItem = UNIT::SUnit::CreateUnit(UNIT_ITEM, nItemClassId, pItemGenCtx->nPosX, pItemGenCtx->nPosY, pItemGenCtx->pGame, pItemGenCtx->pDrlgRoom, pItemGenCtx->usually_one, pItemGenCtx->dwMode, 0);
+    ::UNIT* pInitItem = pNewItem;
+    if (!pNewItem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x809);
       exit(-1);
     }
 
-    D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEM_FLAG_SERVER, 1);
-    D2Common::ITEMS::Items::SetItemDataItemVersion(pItem, pItemGenCtx->wItemFormat);
+    D2Common::ITEMS::Items::EditItemDataItemFlag(pNewItem, ITEM_FLAG_SERVER, 1);
+    D2Common::ITEMS::Items::SetItemDataItemVersion(pNewItem, pItemGenCtx->wItemFormat);
     if (bFromCustomData || pItemGenCtx->bFromCustomData) {
-      pItem->nInitSeed = pItemGenCtx->nInitSeed;
-      D2Common::Seed::InitSeedParam666(&pItem->sSeed, pItemGenCtx->nInitSeed);
-      D2Common::ITEMS::Items::SetModSeed(pItem, pItemGenCtx->nModSeed);
-      D2Common::Seed::InitSeedParam666(D2Common::ITEMS::Items::GetItemSeed(pItem), pItemGenCtx->nModSeed);
+      pNewItem->nInitSeed = pItemGenCtx->nInitSeed;
+      D2Common::Seed::InitSeedParam666(&pNewItem->sSeed, pItemGenCtx->nInitSeed);
+      D2Common::ITEMS::Items::SetModSeed(pNewItem, pItemGenCtx->nModSeed);
+      D2Common::Seed::InitSeedParam666(D2Common::ITEMS::Items::GetItemSeed(pNewItem), pItemGenCtx->nModSeed);
     }
     if (pItemGenCtx->nItemLevel <= 0) {
       pItemGenCtx->nItemLevel = 1;
     }
 
-    D2Common::ITEMS::Items::SetItemDataItemLevel(pItem, pItemGenCtx->nItemLevel);
+    D2Common::ITEMS::Items::SetItemDataItemLevel(pNewItem, pItemGenCtx->nItemLevel);
     if (!pItemGenCtx->bFromCustomData) {
-      D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEM_FLAG_NEW, 1);
+      D2Common::ITEMS::Items::EditItemDataItemFlag(pNewItem, ITEM_FLAG_NEW, 1);
     }
 
-    D2Common::ITEMS::Items::SetItemDataPage(pItem, INVPAGE_None);
+    D2Common::ITEMS::Items::SetItemDataPage(pNewItem, INVPAGE_None);
     if (!InitItemBaseStats(pGame, &pInitItem, pItemGenCtx, 1)) {
-      UNIT::SUnit::FreeServerUnit(pGame, pItem);
+      UNIT::SUnit::FreeServerUnit(pGame, pNewItem);
       return nullptr;
     }
 
     if (pItemGenCtx->bFromCustomData) {
-      D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEM_FLAG_IDENTIFIED, D2Common::ITEMS::Items::CheckFlag(pItemGenCtx->neD2ItemFlag, ITEM_FLAG_IDENTIFIED));
-      D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEM_FLAG_MONSTER, D2Common::ITEMS::Items::CheckFlag(pItemGenCtx->neD2ItemFlag, ITEM_FLAG_MONSTER));
-      if (!D2Common::ITEMS::Items::GetItemDataItemVersion(pItem) && !D2Common::ITEMS::Items::ITEMSIsA(pItem, ITEMTYPE_Armor) && D2Common::ITEMS::Items::CheckFlag(pItemGenCtx->neD2ItemFlag, ITEM_FLAG_SOCKETED) && !D2Common::ITEMS::Items::CheckFlag(D2Common::ITEMS::Items::GetItemDataD2ItemFlag(pItem), ITEM_FLAG_SOCKETED)) {
-        if (D2Common::ITEMS::Items::GetMaxSockCount(pItem)) {
-          D2Common::ITEMS::Items::RollSocketCount(pItem, D2Common::ITEMS::Items::GetModSeed(pItem) % D2Common::ITEMS::Items::GetMaxSockCount(pItem) + 1);
+      D2Common::ITEMS::Items::EditItemDataItemFlag(pNewItem, ITEM_FLAG_IDENTIFIED, D2Common::ITEMS::Items::CheckFlag(pItemGenCtx->neD2ItemFlag, ITEM_FLAG_IDENTIFIED));
+      D2Common::ITEMS::Items::EditItemDataItemFlag(pNewItem, ITEM_FLAG_MONSTER, D2Common::ITEMS::Items::CheckFlag(pItemGenCtx->neD2ItemFlag, ITEM_FLAG_MONSTER));
+      if (!D2Common::ITEMS::Items::GetItemDataItemVersion(pNewItem) && !D2Common::ITEMS::Items::ITEMSIsA(pNewItem, ITEMTYPE_Armor) && D2Common::ITEMS::Items::CheckFlag(pItemGenCtx->neD2ItemFlag, ITEM_FLAG_SOCKETED) && !D2Common::ITEMS::Items::CheckFlag(D2Common::ITEMS::Items::GetItemDataD2ItemFlag(pNewItem), ITEM_FLAG_SOCKETED)) {
+        if (D2Common::ITEMS::Items::GetMaxSockCount(pNewItem)) {
+          D2Common::ITEMS::Items::RollSocketCount(pNewItem, D2Common::ITEMS::Items::GetModSeed(pNewItem) % D2Common::ITEMS::Items::GetMaxSockCount(pNewItem) + 1);
         } else {
-          D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEM_FLAG_SOCKETED, 0);
+          D2Common::ITEMS::Items::EditItemDataItemFlag(pNewItem, ITEM_FLAG_SOCKETED, 0);
         }
       }
 
-      D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEM_FLAG_SOCKETED, D2Common::ITEMS::Items::CheckFlag(pItemGenCtx->neD2ItemFlag, ITEM_FLAG_SOCKETED));
-      D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEM_FLAG_BROKEN, D2Common::ITEMS::Items::CheckFlag(pItemGenCtx->neD2ItemFlag, ITEM_FLAG_BROKEN));
-      D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEM_FLAG_BEGINNER, D2Common::ITEMS::Items::CheckFlag(pItemGenCtx->neD2ItemFlag, ITEM_FLAG_BEGINNER));
-      if (D2Common::ITEMS::Items::GetItemDataType(pItem) == ITEMTYPE_GOLD) {
-        GAME::Server::SetStat(pItem, UNITSTAT_gold, pItemGenCtx->nQuantity);
+      D2Common::ITEMS::Items::EditItemDataItemFlag(pNewItem, ITEM_FLAG_SOCKETED, D2Common::ITEMS::Items::CheckFlag(pItemGenCtx->neD2ItemFlag, ITEM_FLAG_SOCKETED));
+      D2Common::ITEMS::Items::EditItemDataItemFlag(pNewItem, ITEM_FLAG_BROKEN, D2Common::ITEMS::Items::CheckFlag(pItemGenCtx->neD2ItemFlag, ITEM_FLAG_BROKEN));
+      D2Common::ITEMS::Items::EditItemDataItemFlag(pNewItem, ITEM_FLAG_BEGINNER, D2Common::ITEMS::Items::CheckFlag(pItemGenCtx->neD2ItemFlag, ITEM_FLAG_BEGINNER));
+      if (D2Common::ITEMS::Items::GetItemDataType(pNewItem) == ITEMTYPE_GOLD) {
+        GAME::Server::SetStat(pNewItem, UNITSTAT_gold, pItemGenCtx->nQuantity);
       } else {
-        D2Common::Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_quantity, pItemGenCtx->nQuantity, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(pNewItem, UNITSTAT_quantity, pItemGenCtx->nQuantity, 0);
       }
 
       pItemGenCtx->maxDurability = min(pItemGenCtx->maxDurability, 0xff);
       pItemGenCtx->durability = min(pItemGenCtx->durability, pItemGenCtx->maxDurability);
-      D2Common::Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_durability, pItemGenCtx->durability, 0);
-      D2Common::Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_maxdurability, pItemGenCtx->maxDurability, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pNewItem, UNITSTAT_durability, pItemGenCtx->durability, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pNewItem, UNITSTAT_maxdurability, pItemGenCtx->maxDurability, 0);
     }
 
-    if (D2Common::ITEMS::Items::GetItemDataType(pItem) == ITEMTYPE_PlayerBodyPart) {
+    if (D2Common::ITEMS::Items::GetItemDataType(pNewItem) == ITEMTYPE_PlayerBodyPart) {
       if (pItemGenCtx->bFromCustomData) {
-        D2Common::ITEMS::Items::SetPlayerName(pItem, pItemGenCtx->szCustomName);
-        D2Common::ITEMS::Items::SetItemDataEarLevel(pItem, pItemGenCtx->bGrade);
-        D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEM_FLAG_HARDCORE, D2Common::ITEMS::Items::CheckFlag(pItemGenCtx->neD2ItemFlag, ITEM_FLAG_HARDCORE));
+        D2Common::ITEMS::Items::SetPlayerName(pNewItem, pItemGenCtx->szCustomName);
+        D2Common::ITEMS::Items::SetItemDataEarLevel(pNewItem, pItemGenCtx->bGrade);
+        D2Common::ITEMS::Items::EditItemDataItemFlag(pNewItem, ITEM_FLAG_HARDCORE, D2Common::ITEMS::Items::CheckFlag(pItemGenCtx->neD2ItemFlag, ITEM_FLAG_HARDCORE));
       } else {
         if (!pItemGenCtx->pUnit || UnitGetType(pItemGenCtx->pUnit) != UNIT_PLAYER) {
-          UNIT::SUnit::FreeServerUnit(pGame, pItem);
+          UNIT::SUnit::FreeServerUnit(pGame, pNewItem);
           return nullptr;
         }
 
-        D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pItemGenCtx->pUnit);
-        if (!pPlayerData) {
-          UNIT::SUnit::FreeServerUnit(pGame, pItem);
+        D2UnitDataPlayerStrc* pPlayerInfo = D2Common::Units::GetPlayerData(pItemGenCtx->pUnit);
+        if (!pPlayerInfo) {
+          UNIT::SUnit::FreeServerUnit(pGame, pNewItem);
           return nullptr;
         }
 
-        D2Common::ITEMS::Items::SetPlayerName(pItem, pPlayerData->szCharName);
-        D2Common::ITEMS::Items::SetItemDataEarLevel(pItem, D2Common::Stats::StatsEx::StatsGetCurrentStat(pItemGenCtx->pUnit, UNITSTAT_level, 0));
+        D2Common::ITEMS::Items::SetPlayerName(pNewItem, pPlayerInfo->szCharName);
+        D2Common::ITEMS::Items::SetItemDataEarLevel(pNewItem, D2Common::Stats::StatsEx::StatsGetCurrentStat(pItemGenCtx->pUnit, UNITSTAT_level, 0));
         SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pItemGenCtx->pUnit, ".\\ITEMS\\Items.cpp", 0x880);
         if (pClient) {
-          D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEM_FLAG_HARDCORE, GAME::Clients::TestFileFlags(pClient, 4));
+          D2Common::ITEMS::Items::EditItemDataItemFlag(pNewItem, ITEM_FLAG_HARDCORE, GAME::Clients::TestFileFlags(pClient, 4));
         }
       }
     }
 
-    if (D2Common::ITEMS::Items::CheckFlag(D2Common::ITEMS::Items::GetItemDataD2ItemFlag(pItem), ITEM_FLAG_PLAYERNAME)) {
+    if (D2Common::ITEMS::Items::CheckFlag(D2Common::ITEMS::Items::GetItemDataD2ItemFlag(pNewItem), ITEM_FLAG_PLAYERNAME)) {
       if (pItemGenCtx->bFromCustomData) {
-        D2Common::ITEMS::Items::SetPlayerName(pItem, pItemGenCtx->szCustomName);
+        D2Common::ITEMS::Items::SetPlayerName(pNewItem, pItemGenCtx->szCustomName);
       } else {
-        D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pItemGenCtx->pUnit);
-        if (!pPlayerData) {
+        D2UnitDataPlayerStrc* pPlayerInfo = D2Common::Units::GetPlayerData(pItemGenCtx->pUnit);
+        if (!pPlayerInfo) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x892);
           exit(-1);
         }
 
-        D2Common::ITEMS::Items::SetPlayerName(pItem, pPlayerData->szCharName);
+        D2Common::ITEMS::Items::SetPlayerName(pNewItem, pPlayerInfo->szCharName);
       }
     }
 
-    RefreshDurability(pGame, pItem);
-    RefreshQuantity(pGame, pItem);
-    return pItem;
+    RefreshDurability(pGame, pNewItem);
+    RefreshQuantity(pGame, pNewItem);
+    return pNewItem;
 }
 
 // Spawns a single randomly-rolled item at or near pCoords inside pRoom. Derives item level from the room's level entry clamped to [1,64], rolls an item class via sRollItemClassByLevel, searches for a collision-free spawn tile, then creates the item instance via CreateItemInstance. If pItemGenCtxOut is non-null, copies the item-gen context (0x21 dwords) out to it. Returns the created item, or null when no free tile is found. Operates server-side; uses room seed for RNG.
@@ -2563,26 +2564,26 @@ static D2_FORCEINLINE int GetLevelInline(::UNIT * pUnit, eD2LevelId eLevel) {
     }
 
     *pnItemLevel = GetLevelInline(pUnit, LEVEL_None);
-    int32_t nItemClassId = -1;
+    int32_t nItemIndex = -1;
     if (!pUnit->dwDropItemCode) {
-      nItemClassId = sRollItemClassByLevel(pGame, pSeed, nItemTypeFilter, bSkipRarityRoll, bIsMonster, *pnItemLevel);
+      nItemIndex = sRollItemClassByLevel(pGame, pSeed, nItemTypeFilter, bSkipRarityRoll, bIsMonster, *pnItemLevel);
       if (eQuality == QUALITY_MAGIC) {
         int32_t nRollRetry = 0;
-        D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
+        D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nItemIndex);
         while (!pItemsTxt || !(pItemsTxt->dwBitfield1 & 1)) {
           if (nRollRetry > 10) {
-            nItemClassId = RollWeaponItemClass(pGame, pSeed, *pnItemLevel, nItemTypeFilter, bSkipRarityRoll);
+            nItemIndex = RollWeaponItemClass(pGame, pSeed, *pnItemLevel, nItemTypeFilter, bSkipRarityRoll);
           } else {
-            nItemClassId = sRollItemClassByLevel(pGame, pSeed, nItemTypeFilter, bSkipRarityRoll, bIsMonster, *pnItemLevel);
+            nItemIndex = sRollItemClassByLevel(pGame, pSeed, nItemTypeFilter, bSkipRarityRoll, bIsMonster, *pnItemLevel);
           }
 
-          pItemsTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
+          pItemsTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nItemIndex);
           nRollRetry += 1;
         }
       }
     } else {
-      nItemClassId = D2Common::DATATBLS::ItemTbls::ItemsConvertItemCodeToItemClassId(pUnit->dwDropItemCode);
-      if (nItemClassId == -1) {
+      nItemIndex = D2Common::DATATBLS::ItemTbls::ItemsConvertItemCodeToItemClassId(pUnit->dwDropItemCode);
+      if (nItemIndex == -1) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9ea);
         exit(-1);
       }
@@ -2604,7 +2605,7 @@ static D2_FORCEINLINE int GetLevelInline(::UNIT * pUnit, eD2LevelId eLevel) {
       sItemGenCtx.pUnit = pUnit;
       sItemGenCtx.pSeed = nullptr;
       sItemGenCtx.pGame = pGame;
-      sItemGenCtx.nItemClassid = nItemClassId;
+      sItemGenCtx.nItemClassid = nItemIndex;
       sItemGenCtx.dwMode = 3;
       sItemGenCtx.usually_one = 1;
       ::UNIT* pItem = CreateItemInstance(pGame, &sItemGenCtx, 0);
@@ -2989,10 +2990,10 @@ static ::UNIT * __stdcall sCreateItemFromClassIdAndQuality(int32_t nItemClassId,
 
 // TC iteration engine. 64-deep stack for nested TCs. NoDrop scales exponentially with party size (ratio^players). Classic: linear weight scan. Expansion: binary search on cumulative weights. Quality modifiers propagate through nesting (max of parent/child). Handles gold (0x01), quiver (0x02), nested TC (0x04) flags. Item generation via sCreateItemFromClassIdAndQuality.
 // 1.14d mac: 001c6747
-void __fastcall RollItemToDrop(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pAttacker, D2ParsedTreasureClassStrc * pTreasure, eD2ItemQuality eQuality, int32_t nVictimLevel, int32_t bIsItemFindDrop, ::UNIT * * pUnitTable, int * pUnitIndex, int32_t nItemsCountToGenerate) {
+void __fastcall RollItemToDrop(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pAttacker, D2ParsedTreasureClassStrc * pTreasure, eD2ItemQuality eQuality, int32_t nVictimLevel, int32_t bIsItemFindDrop, ::UNIT * * pUnitTable, int * pUnitIndex, int32_t nMaxItems) {
     D2TCStackEntryStrc aTCStack[64];
     int nItemsDropped;
-    int nTCStackDepth = 0;
+    int nTCStackTop = 0;
     const int bIsExpansion = pGame->bExpansion;
     int nThrowableCount = 0;
     if (!pTreasure) {
@@ -3005,33 +3006,33 @@ void __fastcall RollItemToDrop(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pAt
 
     *pUnitIndex = 0;
     if (!pUnitTable) {
-      if (nItemsCountToGenerate <= 0) {
-        nItemsCountToGenerate = 6;
+      if (nMaxItems <= 0) {
+        nMaxItems = 6;
       }
-    } else if (!nItemsCountToGenerate) {
+    } else if (!nMaxItems) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf44);
       exit(-1);
     }
 
-    aTCStack[nTCStackDepth].pTC = pTreasure;
+    aTCStack[nTCStackTop].pTC = pTreasure;
     int nPicks = pTreasure->nProb;
     if (nPicks < 0) {
       nPicks = -nPicks;
     }
-    aTCStack[nTCStackDepth].nPicks = nPicks;
+    aTCStack[nTCStackTop].nPicks = nPicks;
     if (nPicks <= 1) {
-      aTCStack[nTCStackDepth].nPicks = 1;
+      aTCStack[nTCStackTop].nPicks = 1;
     }
-    memcpy(aTCStack[nTCStackDepth].aQualityRatios, &pTreasure->nMagic, sizeof(aTCStack[nTCStackDepth].aQualityRatios));
+    memcpy(aTCStack[nTCStackTop].aQualityRatios, &pTreasure->nMagic, sizeof(aTCStack[nTCStackTop].aQualityRatios));
 
-    ++nTCStackDepth;
-    while (nTCStackDepth) {
-      nTCStackDepth--;
-      D2ParsedTreasureClassStrc* pTC = aTCStack[nTCStackDepth].pTC;
+    ++nTCStackTop;
+    while (nTCStackTop) {
+      nTCStackTop--;
+      D2ParsedTreasureClassStrc* pTC = aTCStack[nTCStackTop].pTC;
       if (pTC && (bIsExpansion ? pTC->nTotalWeightExpansion : pTC->nTotalWeightClassic)) {
-        if (aTCStack[nTCStackDepth].nPicks) {
+        if (aTCStack[nTCStackTop].nPicks) {
           do {
-            pTC = aTCStack[nTCStackDepth].pTC;
+            pTC = aTCStack[nTCStackTop].pTC;
             const int nTotalWeight = bIsExpansion ? pTC->nTotalWeightExpansion : pTC->nTotalWeightClassic;
             if (!nTotalWeight) {
               break;
@@ -3082,21 +3083,21 @@ void __fastcall RollItemToDrop(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pAt
               nRoll = D2_SeedRollLimited(&pUnit->sSeed, nRollRange);
               if (!bIsItemFindDrop) {
                 if ((int)nRoll < nNoDrop) {
-                  --aTCStack[nTCStackDepth].nPicks;
+                  --aTCStack[nTCStackTop].nPicks;
                   continue;
                 }
 
                 nRoll -= nNoDrop;
               }
             } else {
-              nRoll = (pTC->nProb < 0 ? -pTC->nProb : pTC->nProb) - aTCStack[nTCStackDepth].nPicks;
+              nRoll = (pTC->nProb < 0 ? -pTC->nProb : pTC->nProb) - aTCStack[nTCStackTop].nPicks;
               if ((int)nRoll >= nTotalWeight) {
                 break;
               }
             }
 
-            --aTCStack[nTCStackDepth].nPicks;
-            const int nPicksLeft = aTCStack[nTCStackDepth].nPicks;
+            --aTCStack[nTCStackTop].nPicks;
+            const int nPicksLeft = aTCStack[nTCStackTop].nPicks;
             int nIndex;
             if (bIsExpansion) {
               int nLow = 0;
@@ -3132,33 +3133,33 @@ void __fastcall RollItemToDrop(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pAt
 
             if (pTC->pEntries[nIndex].nFlags & TC_Monster) {
               D2ParsedTreasureClassStrc* pNestedTC = D2Common::DATATBLS::MonsterTbls::TcGetParsedTreasureClassByLevel(pTC->pEntries[nIndex].nItemClassId, 0);
-              const int nParentDepth = nTCStackDepth;
+              const int nParentDepth = nTCStackTop;
               if (nPicksLeft > 0) {
-                nTCStackDepth++;
+                nTCStackTop++;
               }
-              if (nTCStackDepth >= 64) {
+              if (nTCStackTop >= 64) {
                 Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfea);
                 exit(-1);
               }
 
-              aTCStack[nTCStackDepth].pTC = pNestedTC;
+              aTCStack[nTCStackTop].pTC = pNestedTC;
               nPicks = pNestedTC->nProb;
               if (nPicks < 0) {
                 nPicks = -nPicks;
               }
-              aTCStack[nTCStackDepth].nPicks = nPicks;
+              aTCStack[nTCStackTop].nPicks = nPicks;
               if (nPicks <= 1) {
                 nPicks = 1;
               }
-              aTCStack[nTCStackDepth].nPicks = nPicks;
+              aTCStack[nTCStackTop].nPicks = nPicks;
 
-              for (int i = 0; i < (int)_countof(aTCStack[nTCStackDepth].aQualityRatios); ++i) {
+              for (int i = 0; i < (int)_countof(aTCStack[nTCStackTop].aQualityRatios); ++i) {
                 if (aTCStack[nParentDepth].aQualityRatios[i] == 0) {
-                  aTCStack[nTCStackDepth].aQualityRatios[i] = ((const uint16_t*)&pNestedTC->nMagic)[i];
+                  aTCStack[nTCStackTop].aQualityRatios[i] = ((const uint16_t*)&pNestedTC->nMagic)[i];
                 } else if (((const uint16_t*)&pNestedTC->nMagic)[i] > aTCStack[nParentDepth].aQualityRatios[i]) {
-                  aTCStack[nTCStackDepth].aQualityRatios[i] = ((const uint16_t*)&pNestedTC->nMagic)[i];
+                  aTCStack[nTCStackTop].aQualityRatios[i] = ((const uint16_t*)&pNestedTC->nMagic)[i];
                 } else {
-                  aTCStack[nTCStackDepth].aQualityRatios[i] = aTCStack[nParentDepth].aQualityRatios[i];
+                  aTCStack[nTCStackTop].aQualityRatios[i] = aTCStack[nParentDepth].aQualityRatios[i];
                 }
               }
               continue;
@@ -3179,8 +3180,8 @@ void __fastcall RollItemToDrop(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pAt
               }
 
               for (int i = 0; i < (int)_countof(pTC->pEntries[nIndex].aQualityMods); ++i) {
-                if (pTC->pEntries[nIndex].aQualityMods[i] > aTCStack[nTCStackDepth].aQualityRatios[i]) {
-                  aTCStack[nTCStackDepth].aQualityRatios[i] = pTC->pEntries[nIndex].aQualityMods[i];
+                if (pTC->pEntries[nIndex].aQualityMods[i] > aTCStack[nTCStackTop].aQualityRatios[i]) {
+                  aTCStack[nTCStackTop].aQualityRatios[i] = pTC->pEntries[nIndex].aQualityMods[i];
                 }
               }
             }
@@ -3194,21 +3195,21 @@ void __fastcall RollItemToDrop(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pAt
               eItemQuality = QUALITY_SET;
               nFileIndex = (uint16_t)pTC->pEntries[nIndex].nItemLinkNodeId + 1;
             } else {
-              eItemQuality = eQuality != QUALITY_INVALID ? eQuality : sGetItemQuality(pGame, pUnit, pAttacker, nVictimLevel, nItemClassId, aTCStack[nTCStackDepth].aQualityRatios);
+              eItemQuality = eQuality != QUALITY_INVALID ? eQuality : sGetItemQuality(pGame, pUnit, pAttacker, nVictimLevel, nItemClassId, aTCStack[nTCStackTop].aQualityRatios);
             }
 
             int nDropFlags = 0;
-            uint16_t nChance = aTCStack[nTCStackDepth].aQualityRatios[4];
+            uint16_t nChance = aTCStack[nTCStackTop].aQualityRatios[4];
             if (nChance > 0 && (D2_SeedRoll(&pUnit->sSeed) & 0x3ff) < nChance) {
               nDropFlags = 4;
             }
-            nChance = aTCStack[nTCStackDepth].aQualityRatios[5];
+            nChance = aTCStack[nTCStackTop].aQualityRatios[5];
             if (nChance > 0 && (D2_SeedRoll(&pUnit->sSeed) & 0x3ff) < nChance) {
               nDropFlags |= 0x10;
             }
             if (!pGame->bExpansion && D2Common::ITEMS::Items::ItemTypesCheckIfTypeIsThrowable(D2Common::ITEMS::Items::GetType(nItemClassId))) {
               if (nThrowableCount++ < 10) {
-                ++aTCStack[nTCStackDepth].nPicks;
+                ++aTCStack[nTCStackTop].nPicks;
                 continue;
               }
 
@@ -3225,13 +3226,13 @@ void __fastcall RollItemToDrop(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pAt
               }
 
               (*pUnitIndex)++;
-              if (*pUnitIndex >= nItemsCountToGenerate) {
+              if (*pUnitIndex >= nMaxItems) {
                 return;
               }
 
               sApplyGoldBonus(pItem, pAttacker);
             }
-          } while (aTCStack[nTCStackDepth].nPicks);
+          } while (aTCStack[nTCStackTop].nPicks);
         }
       }
     }

@@ -392,10 +392,10 @@ void __stdcall InitAsBnetServer(D2BattleNetEventCallbackTable * pBnetCallbacks) 
 }
 
 // 1.14d mac: 001ac333
-void __stdcall QServerPutNewGameOnTokenList(uint32_t dwGameToken, uint16_t nToken) {
+void __stdcall QServerPutNewGameOnTokenList(uint32_t dwGameToken, uint16_t wGameId) {
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gQServerGameListCs);
-    if (gaQServerGameTokens[nToken - 1] == 0xffffffff) {
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ gaQServerGameTokens[nToken - 1] = dwGameToken;
+    if (gaQServerGameTokens[wGameId - 1] == 0xffffffff) {
+      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ gaQServerGameTokens[wGameId - 1] = dwGameToken;
       LeaveCriticalSection(&gQServerGameListCs);
       return;
     }
@@ -1497,8 +1497,8 @@ void __fastcall ServerGameLoop(::SGAMEDATA * pGame) {
 static void __stdcall SendPlayerVitalStats(SCLIENT * pClient) {
     D2PacketListStrc* pPacketList = Clients::GetDispatchList(pClient);
     int32_t bForceUpdate = 0;
-    ::UNIT* pPlayerUnit_lcl = Clients::ClientGetControlUnit(pClient, 0);
-    if (!pPlayerUnit_lcl) {
+    ::UNIT* pControl = Clients::ClientGetControlUnit(pClient, 0);
+    if (!pControl) {
       return;
     }
     if (pPacketList && pClient->dwRoomTicker >= 10) {
@@ -1507,12 +1507,12 @@ static void __stdcall SendPlayerVitalStats(SCLIENT * pClient) {
     if (pClient->dwRoomTicker >= 0x14) {
       bForceUpdate = 1;
     }
-    if (UnitGetType(pPlayerUnit_lcl) != UNIT_PLAYER) {
+    if (UnitGetType(pControl) != UNIT_PLAYER) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf05);
       exit(-1);
     }
 
-    BOOL bPacketSent = PLAYER::PlayerMsg::SendLifeManaStaminaLocationUpdate(pPlayerUnit_lcl, pPlayerUnit_lcl, bForceUpdate);
+    BOOL bPacketSent = PLAYER::PlayerMsg::SendLifeManaStaminaLocationUpdate(pControl, pControl, bForceUpdate);
     if (!bPacketSent) {
       return;
     }
@@ -1528,27 +1528,27 @@ static void sSendNearbyUnitPositions(SCLIENT * pClient) {
       return;
     }
 
-    ::UNIT* pPlayerUnit_lcl = Clients::ClientGetControlUnit(pClient, 0);
-    if (!pPlayerUnit_lcl || pClient->dwRoomTicker < 10) {
+    ::UNIT* pControl = Clients::ClientGetControlUnit(pClient, 0);
+    if (!pControl || pClient->dwRoomTicker < 10) {
       return;
     }
-    if (UnitGetType(pPlayerUnit_lcl) != UNIT_PLAYER) {
+    if (UnitGetType(pControl) != UNIT_PLAYER) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf19);
       exit(-1);
     }
 
     {
-      uint32_t nMaxUnitsToSend;
-      nMaxUnitsToSend = (499 - pPacketList->nSize) / 9;
-      if ((int)nMaxUnitsToSend <= 0) {
+      uint32_t nUpdateSize;
+      nUpdateSize = (499 - pPacketList->nSize) / 9;
+      if ((int)nUpdateSize <= 0) {
         return;
       }
-      if (!(nMaxUnitsToSend <= 0x37)) {
+      if (!(nUpdateSize <= 0x37)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf23);
         exit(-1);
       }
 
-      Clients::CollectNearbyUnitPositions(pClient, nMaxUnitsToSend);
+      Clients::CollectNearbyUnitPositions(pClient, nUpdateSize);
       SCmd::SendNearbyUnitPositionPacket(pClient);
       return;
     }
@@ -1658,25 +1658,25 @@ uint32_t __stdcall GetServerConstant() {
 
 // sTrackGameStatistics - Tracks per-game statistics (win/loss counters per game ID). Called periodically from game loop.
 // @sourcefile .\GAME\Game.cpp
-static void __stdcall sTrackGameStatistics(D2Game_Line0x13af * pStatRoot, int32_t nGameToken, int32_t nNodeValue) {
-    D2Game_Line0x13af* pHead = pStatRoot;
-    if (!pStatRoot) {
+static void __stdcall sTrackGameStatistics(D2Game_Line0x13af * pList, int32_t nGameToken, int32_t nNodeValue) {
+    D2Game_Line0x13af* pHead = pList;
+    if (!pList) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x139e);
       exit(-1);
     }
 
     do {
-      if (pStatRoot->nValue == nNodeValue) {
+      if (pList->nValue == nNodeValue) {
         if (nGameToken) {
-          pStatRoot->nWins++;
+          pList->nWins++;
         } else {
-          pStatRoot->nLosses++;
+          pList->nLosses++;
         }
         return;
       }
 
-      pStatRoot = pStatRoot->pNext;
-    } while (pStatRoot);
+      pList = pList->pNext;
+    } while (pList);
 
     D2Game_Line0x13af* pNewNode = D2_NEW_POOL_AT(nullptr, D2Game_Line0x13af, ".\\GAME\\Game.cpp", 0x13af);
     if (!pNewNode) {
@@ -1766,14 +1766,14 @@ void __fastcall MissileIdToname(char * szText, int32_t nId) {
 }
 
 // 1.14d mac: 001ad9f8
-void __fastcall ForEachClient(::SGAMEDATA * pGame, fpForEachClientFn fpFunction, void * pUnit) {
+void __fastcall ForEachClient(::SGAMEDATA * pGame, fpForEachClientFn pfn, void * pUnit) {
     SCLIENT* pClientIter;
     if (!pGame) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1578);
       exit(-1);
     } else {
       BOOL bBadCodePtr;
-      /* FARPROC lpfn for IsBadCodePtr */ bBadCodePtr = IsBadCodePtr((FARPROC)fpFunction);
+      /* FARPROC lpfn for IsBadCodePtr */ bBadCodePtr = IsBadCodePtr((FARPROC)pfn);
       if (bBadCodePtr) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1579);
         exit(-1);
@@ -1781,7 +1781,7 @@ void __fastcall ForEachClient(::SGAMEDATA * pGame, fpForEachClientFn fpFunction,
 
       for (pClientIter = pGame->pClient; pClientIter; pClientIter = pClientIter->pNext) {
         if (pClientIter->ConnectionState == 4) {
-          (*fpFunction)(pClientIter, pUnit);
+          (*pfn)(pClientIter, pUnit);
         }
       }
 
@@ -1816,11 +1816,11 @@ void __fastcall RemoveObject(SCLIENT * pClient, ::UNIT * pUnit) {
       exit(-1);
     }
 
-    ROOM** pAdjacentRooms;
+    ROOM** ppClientRooms;
     uint32_t nAdjacentCount;
-    D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pClientRoom, &pAdjacentRooms, (int*)&nAdjacentCount);
+    D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pClientRoom, &ppClientRooms, (int*)&nAdjacentCount);
     for (uint32_t i = 0; i < nAdjacentCount; ++i) {
-      ROOM* pRoom = pAdjacentRooms[i];
+      ROOM* pRoom = ppClientRooms[i];
       if (!pRoom) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15c3);
         exit(-1);
@@ -2451,20 +2451,20 @@ void __stdcall GetUnitList(uint16_t nServerId, D2Game_Line0x13af * pStatRoot, ui
       }
       LeaveCriticalSection(pGame->lpCriticalSection);
 
-      const uint32_t nType = nUnitId;
-      if (IsBadCodePtr((FARPROC)PFN_UnitTypeCallbackTable[nType])) {
+      const uint32_t eType = nUnitId;
+      if (IsBadCodePtr((FARPROC)PFN_UnitTypeCallbackTable[eType])) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1450);
         exit(-1);
       }
 
       for (D2Game_Line0x13af* pCursor = pList->pNext; pCursor; pCursor = pCursor->pNext) {
-        (*PFN_UnitTypeCallbackTable[nType])((char*)pCursor->pad, pCursor->nValue);
+        (*PFN_UnitTypeCallbackTable[eType])((char*)pCursor->pad, pCursor->nValue);
       }
     }
 }
 
-// Searches the game on nServerId for nCount specific units identified by (pClassIds[i], pOutBuffer[i]) pairs and exports their type+mode into pUnitTypes (stride 0xd). Uses FindUnitFromTable for each entry; non-player hits additionally call a PFN_UnitTypeToName_ARRAY dispatch. Returns the count of units found. Counterpart to QServerExportUnitListByServerId for targeted rather than bulk export.
-int32_t __stdcall QServerFindUnitsAndExportByServerId(uint16_t nServerId, int32_t nCount, D2QServerUnitRecordStrc * pUnitTypes, uint32_t * pClassIds, void * pOutBuffer) {
+// Searches the game on nServerId for nCount specific units identified by (peTOUs[i], pOutBuffer[i]) pairs and exports their type+mode into pUnitTypes (stride 0xd). Uses FindUnitFromTable for each entry; non-player hits additionally call a PFN_UnitTypeToName_ARRAY dispatch. Returns the count of units found. Counterpart to QServerExportUnitListByServerId for targeted rather than bulk export.
+int32_t __stdcall QServerFindUnitsAndExportByServerId(uint16_t nServerId, int32_t nCount, D2QServerUnitRecordStrc * pUnitTypes, uint32_t * peTOUs, void * pOutBuffer) {
     uint32_t nToken = 0;
     EnterCriticalSection(&gQServerGameListCs);
     uint32_t nSlotToken = gaQServerGameTokens[nServerId - 1];
@@ -2480,16 +2480,16 @@ int32_t __stdcall QServerFindUnitsAndExportByServerId(uint16_t nServerId, int32_
     }
 
     for (int i = 0; i < nCount; i++) {
-      ::UNIT* pUnit = UNIT::SUnit::FindUnitFromTable(pGame, pClassIds[i], ((uint32_t*)pOutBuffer)[i]);
+      ::UNIT* pUnit = UNIT::SUnit::FindUnitFromTable(pGame, peTOUs[i], ((uint32_t*)pOutBuffer)[i]);
       if (pUnit) {
         UNIT::SUnit::GetTypeAndMode(pUnit, &pUnitTypes[nFound]);
-        if (pClassIds[i] != UNIT_PLAYER) {
-          if (IsBadCodePtr((FARPROC)PFN_UnitTypeCallbackTable[pClassIds[i]])) {
+        if (peTOUs[i] != UNIT_PLAYER) {
+          if (IsBadCodePtr((FARPROC)PFN_UnitTypeCallbackTable[peTOUs[i]])) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1472);
             exit(-1);
           }
 
-          (*PFN_UnitTypeCallbackTable[pClassIds[i]])(pUnitTypes[nFound].szCharName, UnitGetClass(pUnit));
+          (*PFN_UnitTypeCallbackTable[peTOUs[i]])(pUnitTypes[nFound].szCharName, UnitGetClass(pUnit));
         }
 
         nFound++;
@@ -2754,21 +2754,21 @@ void __fastcall SetGameName(::SGAMEDATA * pGame, char * szGameName, uint32_t dwF
 
     memcpy(szDedupeName, szGameName, nBaseNameLen);
     sprintf(szDedupeName + nBaseNameLen, "~%d", (int)(intptr_t)szGameName, 0); // 1.14d formats the name pointer here (its low 32 bits), not a counter
-    int nDedupeIdx = 1;
+    int nGame = 1;
     bNameAvailable = CheckIfGameNameExistsSafely(szDedupeName);
     if (!bNameAvailable) {
       do {
-        if (nDedupeIdx >= 100) {
+        if (nGame >= 100) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x263);
           exit(-1);
         }
 
-        sprintf(szDedupeName, "%s~%d", szGameName, nDedupeIdx);
-        nDedupeIdx++;
+        sprintf(szDedupeName, "%s~%d", szGameName, nGame);
+        nGame++;
         bNameAvailable = CheckIfGameNameExistsSafely(szDedupeName);
       } while (!bNameAvailable);
 
-      if (nDedupeIdx >= 100) {
+      if (nGame >= 100) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x263);
         exit(-1);
       }

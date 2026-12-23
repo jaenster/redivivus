@@ -44,7 +44,7 @@ namespace D2CMP::SRC::SubTile {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2CMP)
-int __fastcall CountRunLength(char byRunValue, char * pCur, char * pEnd, int32_t nMaxRunLen, BOOL * pbAtEnd, uint32_t * pbExactMatch);
+int __fastcall CountRunLength(char byRunValue, char * pSrc, char * pEnd, int32_t nMaxRunLen, BOOL * pbAtEnd, uint32_t * pbExactMatch);
 char * __fastcall CompressToRLE(char * pDataStart, uint32_t * ppCompressedEnd);
 void __fastcall AllocAndCompress(uint32_t * pRawData, int bIsRaw);
 void __fastcall ConvertToIndexed(struct D2GroundSubTileStrc * pComp8, struct D2GroundSubTileStrc * pComp24, uint32_t dwColorKey, pfnRGBToPaletteIndex pfnGetPaletteIndex);

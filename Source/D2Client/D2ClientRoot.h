@@ -142,7 +142,7 @@ void __fastcall AutomapUpdatePartyNamesCallback(struct D2EscMenuItemStrc * pItem
 // it is what PlayCutScene declares for the parameter - and no call is made through either slot
 // here.
 // Passes LoaderRunInsertDiscPopup by address.
-void __fastcall ExitGamePlayCutScene(int32_t nCutsceneId);
+void __fastcall ExitGamePlayCutScene(int32_t VideoId);
 void __stdcall InvSetItemDescFlag();
 void __stdcall InvResetItemDescFlags();
 void __stdcall InvSetItemDescHighlight();

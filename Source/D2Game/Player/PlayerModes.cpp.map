@@ -663,7 +663,7 @@
           "EDI:4"
         ],
         [
-          "pUnit2",
+          "pItem",
           "ESI:4"
         ],
         [
@@ -877,7 +877,7 @@
           "ECX:4"
         ],
         [
-          "pUnit",
+          "pPlayer",
           "EDX:4"
         ],
         [
@@ -926,11 +926,11 @@
           "Stack[0x4]:4"
         ],
         [
-          "pCorpseUnitRaw",
+          "pDeadBody",
           "EAX:4"
         ],
         [
-          "pUnit",
+          "pPlayer",
           "ESI:4"
         ]
       ]

@@ -20,7 +20,7 @@ namespace D2Win::Forms {
 
 // Registers window message/command/key handler based on type. Type 0 = message handler (rejects 0x111/0x101/0x100), type 1 = command, type 2 = key up, type 3 = key down. Forwards to appropriate WND_Register* function.
 // 1.14d mac: 0004fa60
-void __fastcall RegisterWindowHandler(HWND hWnd, int32_t nHandlerType, int32_t nMessage, SEVTHANDLER pCallback) {
+void __fastcall RegisterWindowHandler(HWND hWnd, int32_t nHandlerType, int32_t id, SEVTHANDLER pCallback) {
     if (!hWnd) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13);
       exit(-1);
@@ -28,35 +28,35 @@ void __fastcall RegisterWindowHandler(HWND hWnd, int32_t nHandlerType, int32_t n
 
     switch (nHandlerType) {
       case 0:
-        if (nMessage == 0x111) {
+        if (id == 0x111) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x17);
           exit(-1);
         }
-        if (nMessage == 0x101) {
+        if (id == 0x101) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x18);
           exit(-1);
         }
-        if (nMessage == 0x100) {
+        if (id == 0x100) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x19);
           exit(-1);
         }
-        Storm::Source::SMsg::SMsgRegisterMessage(hWnd, nMessage, pCallback);
+        Storm::Source::SMsg::SMsgRegisterMessage(hWnd, id, pCallback);
         return;
       case 1:
-        Storm::Source::SMsg::SMsgRegisterCommand(hWnd, nMessage, pCallback);
+        Storm::Source::SMsg::SMsgRegisterCommand(hWnd, id, pCallback);
         return;
       case 2:
-        Storm::Source::SMsg::SMsgRegisterKeyUp(hWnd, nMessage, pCallback);
+        Storm::Source::SMsg::SMsgRegisterKeyUp(hWnd, id, pCallback);
         return;
       case 3:
-        Storm::Source::SMsg::SMsgRegisterKeyDown(hWnd, nMessage, pCallback);
+        Storm::Source::SMsg::SMsgRegisterKeyDown(hWnd, id, pCallback);
         return;
     }
 }
 
 // Unregisters window message/command/key handler. Type 0 = message (rejects 0x111/0x101/0x100), type 1 = command, type 2 = key up, type 3 = key down. Forwards to appropriate WND_Unregister* function.
 // 1.14d mac: 0004fb84
-void __fastcall UnregisterWindowHandler(HWND hWnd, int32_t nHandlerType, uint32_t nMessage, SEVTHANDLER pCallback) {
+void __fastcall UnregisterWindowHandler(HWND hWnd, int32_t nHandlerType, uint32_t id, SEVTHANDLER pCallback) {
     if (!hWnd) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x30);
       exit(-1);
@@ -64,28 +64,28 @@ void __fastcall UnregisterWindowHandler(HWND hWnd, int32_t nHandlerType, uint32_
 
     switch (nHandlerType) {
       case 0:
-        if (nMessage == 0x111) {
+        if (id == 0x111) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x34);
           exit(-1);
         }
-        if (nMessage == 0x101) {
+        if (id == 0x101) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x35);
           exit(-1);
         }
-        if (nMessage == 0x100) {
+        if (id == 0x100) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x36);
           exit(-1);
         }
-        Storm::Source::SMsg::SMsgUnregisterMessage(hWnd, nMessage, pCallback);
+        Storm::Source::SMsg::SMsgUnregisterMessage(hWnd, id, pCallback);
         return;
       case 1:
-        Storm::Source::SMsg::SMsgUnregisterCommand(hWnd, nMessage, pCallback);
+        Storm::Source::SMsg::SMsgUnregisterCommand(hWnd, id, pCallback);
         return;
       case 2:
-        Storm::Source::SMsg::SMsgUnregisterKeyUp(hWnd, nMessage, pCallback);
+        Storm::Source::SMsg::SMsgUnregisterKeyUp(hWnd, id, pCallback);
         return;
       case 3:
-        Storm::Source::SMsg::SMsgUnregisterKeyDown(hWnd, nMessage, pCallback);
+        Storm::Source::SMsg::SMsgUnregisterKeyDown(hWnd, id, pCallback);
         return;
     }
 }

@@ -74,7 +74,7 @@ int16_t __fastcall GetItemIndexInList(::SGAMEDATA * pGame, ::UNIT * pUnit, int32
       return 0;
     }
 
-    int nItemIdx = 1;
+    int nIdx = 1;
     ::UNIT* pCurItem = D2Common::INVENTORY::Inventory::GetFirstItem(pUnit->pInventory);
     while (true) {
       ::UNIT* pCarriedItem;
@@ -93,15 +93,15 @@ int16_t __fastcall GetItemIndexInList(::SGAMEDATA * pGame, ::UNIT * pUnit, int32
         break;
       }
 
-      nItemIdx++;
+      nIdx++;
     }
 
-    if (nItemIdx >= 0x7fff) {
+    if (nIdx >= 0x7fff) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x185);
       exit(-1);
     }
 
-    return (int16_t)nItemIdx;
+    return (int16_t)nIdx;
 }
 
 // 1.14d mac: 0020acba
@@ -185,16 +185,16 @@ int32_t __fastcall SaveHeader(::SGAMEDATA * pGame, ::UNIT * pUnit, uint8_t * * p
     }
 
     int nItemGUID;
-    int nSkillId;
+    int nSkill;
     for (int i = 0; i < (int)_countof(sSaveHeader.pHotKeys); i++) {
       uint32_t nHand;
-      GAME::Clients::GetHotKey(pClient, i, &nSkillId, &nHand, &nItemGUID);
-      if (nSkillId >= HOTKEY_LEFT_FLAG) {
+      GAME::Clients::GetHotKey(pClient, i, &nSkill, &nHand, &nItemGUID);
+      if (nSkill >= HOTKEY_LEFT_FLAG) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1eb);
         exit(-1);
       }
 
-      sSaveHeader.pHotKeys[i].nSkillIdAndHand = (uint16_t)nSkillId | (nHand ? 0x8000 : 0);
+      sSaveHeader.pHotKeys[i].nSkillIdAndHand = (uint16_t)nSkill | (nHand ? 0x8000 : 0);
       sSaveHeader.pHotKeys[i].nItemIndex = GetItemIndexInList(pGame, pUnit, nItemGUID);
     }
 

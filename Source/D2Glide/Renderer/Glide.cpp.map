@@ -432,7 +432,7 @@
           "Stack[0x4]:4"
         ],
         [
-          "pnBounds",
+          "prClip",
           "ECX:4"
         ],
         [
@@ -440,7 +440,7 @@
           "ESI:4"
         ],
         [
-          "pnXOffset",
+          "pnXScrollOffset",
           "EDI:4"
         ]
       ]

@@ -65,15 +65,15 @@ namespace D2Client::UI::Draw {
 
 void __fastcall AdjustMemoryBudget(D2PoolManagerStrc * pMemory, int32_t bInitSpriteCache) {
     float fPhysMemMB;
-    D2SystemInfoStrc* pStormGlobal;
-    pStormGlobal = Fog::Source::SFile::GetGlobalPointer();
-    if (!pStormGlobal) {
+    D2SystemInfoStrc* pSysInfo;
+    pSysInfo = Fog::Source::SFile::GetGlobalPointer();
+    if (!pSysInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x30);
       exit(-1);
     }
 
     uint32_t dwPhysicalMemory;
-    dwPhysicalMemory = pStormGlobal->dwTotalPhysicalMemory;
+    dwPhysicalMemory = pSysInfo->dwTotalPhysicalMemory;
     if (dwPhysicalMemory < 0x167d000) {
       fPhysMemMB = (float)dwPhysicalMemory;
       Fog::Src::LogManager::LogFileWriteStringToFile("This machine doesn\'t have enough physical memory (> %.2f MB) for minimal performance!", (double)(fPhysMemMB * 9.5367431640625e-7));

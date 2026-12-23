@@ -66,24 +66,24 @@ D2LinkNodeStrc * __fastcall LinkListGetFirst(D2LinkNodeStrc * pHead) {
     return pHead->pNext;
 }
 
-// Links pNode into a circular {next, prev} list in front of pPrev: node.next = pPrev, node.prev = pPrev.prev, then both neighbours point at it. Halts (Linklist.h lines 108/109, ptPrev) on NULL.
+// Links pLink into a circular {next, prev} list in front of pPrev: node.next = pPrev, node.prev = pPrev.prev, then both neighbours point at it. Halts (Linklist.h lines 108/109, ptPrev) on NULL.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-void __fastcall LinkListInsertBefore(D2LinkNodeStrc * pPrev, D2LinkNodeStrc * pNode) {
+void __fastcall LinkListInsertBefore(D2LinkNodeStrc * pPrev, D2LinkNodeStrc * pLink) {
     if (!pPrev) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6c);
       exit(-1);
     } else {
       D2LinkNodeStrc* pPrevNode;
-      if (!pNode) {
+      if (!pLink) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6d);
         exit(-1);
       }
 
-      pNode->pNext = pPrev;
+      pLink->pNext = pPrev;
       pPrevNode = pPrev->pPrev;
-      pNode->pPrev = pPrevNode;
-      pPrevNode->pNext = pNode;
-      pPrev->pPrev = pNode;
+      pLink->pPrev = pPrevNode;
+      pPrevNode->pNext = pLink;
+      pPrev->pPrev = pLink;
       return;
     }
 }
@@ -110,16 +110,16 @@ void __fastcall LinkTaskToList(D2LinkNodeStrc * pList, D2LinkNodeStrc * pLink) {
     }
 }
 
-// Inserts pNode in front of the head *ppList, which makes it the tail of the circular list (inline LinkListInsertBefore). Halts (Linklist.h lines 127/128) on NULL and (line 108) on an empty list.
+// Inserts pLink in front of the head *ppList, which makes it the tail of the circular list (inline LinkListInsertBefore). Halts (Linklist.h lines 127/128) on NULL and (line 108) on an empty list.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 // 1.14d mac: 001b4ea1
-void __fastcall LinkListAppendToList(D2LinkNodeStrc * * ppList, D2LinkNodeStrc * pNode) {
+void __fastcall LinkListAppendToList(D2LinkNodeStrc * * ppList, D2LinkNodeStrc * pLink) {
     D2LinkNodeStrc* pHead;
     D2LinkNodeStrc* pTail;
     if (!ppList) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7f);
       exit(-1);
-    } else if (!pNode) {
+    } else if (!pLink) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x80);
       exit(-1);
     } else {
@@ -129,11 +129,11 @@ void __fastcall LinkListAppendToList(D2LinkNodeStrc * * ppList, D2LinkNodeStrc *
         exit(-1);
       }
 
-      pNode->pNext = pHead;
+      pLink->pNext = pHead;
       pTail = pHead->pPrev;
-      pNode->pPrev = pTail;
-      pTail->pNext = pNode;
-      pHead->pPrev = pNode;
+      pLink->pPrev = pTail;
+      pTail->pNext = pLink;
+      pHead->pPrev = pLink;
       return;
     }
 }

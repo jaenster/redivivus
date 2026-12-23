@@ -55,7 +55,7 @@ int __stdcall HandleBnetConnect1(int nFrameIndex);
 int __stdcall PumpChangePasswordResponse(int nFrameIndex);
 void __stdcall DisconnectFromBnet();
 // Displays out-of-game error/message dialogs. Error code determines which localized string to show. Custom data used for character names or custom messages.
-int __fastcall ShowOogErrorDialog(struct D2OogErrorDataStrc * pErrorData);
+int __fastcall ShowOogErrorDialog(struct D2OogErrorDataStrc * errInfo);
 uint32_t __stdcall ConnectToBattleNet();
 int __fastcall EnterEmailMessagePumper(struct D2IniConfigStrc * pIniConfig, int32_t bCreateAccount, int32_t nResponseCode);
 void __stdcall UIMenuMainMenuWithoutMenuButWithDiabloLogo();

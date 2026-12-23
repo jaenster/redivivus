@@ -1797,10 +1797,10 @@ int32_t __fastcall SetPeriodicStatOrSkillTimer(::SGAMEDATA * pGame, ::UNIT * pUn
     int32_t nLine;
     eD2LevelId eSrcLevelId = eLevel;
     eAct neAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
-    ROOM* pRoom2 = D2Common::DUNGEON::Dungeon::SpawnUnit(pGame->pAct[neAct], eSrcLevelId, 0xb, &nSpawnX, &nSpawnY, 3);
-    ROOM* pSpawnRoom = pRoom2;
-    GAME::Server::SetSomeRoomFlags(pGame, pRoom2);
-    if (!pRoom2) {
+    ROOM* pRoomDest = D2Common::DUNGEON::Dungeon::SpawnUnit(pGame->pAct[neAct], eSrcLevelId, 0xb, &nSpawnX, &nSpawnY, 3);
+    ROOM* pSpawnRoom = pRoomDest;
+    GAME::Server::SetSomeRoomFlags(pGame, pRoomDest);
+    if (!pRoomDest) {
       if (!pUnit) {
         nUnitGUID = -1;
       } else {
@@ -1815,18 +1815,18 @@ int32_t __fastcall SetPeriodicStatOrSkillTimer(::SGAMEDATA * pGame, ::UNIT * pUn
 
     ptPortalPos.x = nSpawnX;
     ptPortalPos.y = nSpawnY;
-    BOOL bPortalFromDuriel = Quests::QUESTS::IsPortalFromDuriel(pGame, &ptPortalPos, nLevelId2, (ROOM**)&pRoom2);
+    BOOL bPortalFromDuriel = Quests::QUESTS::IsPortalFromDuriel(pGame, &ptPortalPos, nLevelId2, (ROOM**)&pRoomDest);
     if (bPortalFromDuriel) {
-      pRoom2 = D2Common::Collision::DungeonFindRoomGame(pRoom2, ptPortalPos.x, ptPortalPos.y);
+      pRoomDest = D2Common::Collision::DungeonFindRoomGame(pRoomDest, ptPortalPos.x, ptPortalPos.y);
     }
-    if (!pRoom2) {
-      pRoom2 = pSpawnRoom;
+    if (!pRoomDest) {
+      pRoomDest = pSpawnRoom;
       ptPortalPos.x = nSpawnX;
       ptPortalPos.y = nSpawnY;
     }
 
-    pRoom2 = D2Common::Collision::GetFreeCoordinatesWithIncrementValue(pRoom2, &ptPortalPos, 3, 0xbe11, 5);
-    if (!pRoom2 && (pRoom2 = D2Common::DUNGEON::Dungeon::SpawnUnit(pGame->pAct[neAct], eSrcLevelId, 0xb, &nSpawnX, &nSpawnY, 3) , !pRoom2) && (pRoom2 = pSpawnRoom , !pSpawnRoom)) {
+    pRoomDest = D2Common::Collision::GetFreeCoordinatesWithIncrementValue(pRoomDest, &ptPortalPos, 3, 0xbe11, 5);
+    if (!pRoomDest && (pRoomDest = D2Common::DUNGEON::Dungeon::SpawnUnit(pGame->pAct[neAct], eSrcLevelId, 0xb, &nSpawnX, &nSpawnY, 3) , !pRoomDest) && (pRoomDest = pSpawnRoom , !pSpawnRoom)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe08);
       exit(-1);
     } else {
@@ -1839,7 +1839,7 @@ int32_t __fastcall SetPeriodicStatOrSkillTimer(::SGAMEDATA * pGame, ::UNIT * pUn
         nLine = UnitGetClass(pUnit);
       }
 
-      pNewPortal = UNIT::SUnit::CreateUnit(UNIT_OBJECT, nLine, ptPortalPos.x, ptPortalPos.y, pGame, pRoom2, 1, 2, 0);
+      pNewPortal = UNIT::SUnit::CreateUnit(UNIT_OBJECT, nLine, ptPortalPos.x, ptPortalPos.y, pGame, pRoomDest, 1, 2, 0);
       if (!pNewPortal) {
         if (!pUnit) {
           nUnitGUID = -1;
@@ -1854,13 +1854,13 @@ int32_t __fastcall SetPeriodicStatOrSkillTimer(::SGAMEDATA * pGame, ::UNIT * pUn
       }
 
       pRoom = D2Common::Units::UnitGetRoom(pUnit);
-      eSrcLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-      if (!((int)eSrcLevelId <= 0xff)) {
+      eD2LevelId eLevelIdLocal = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
+      if (!((int)eLevelIdLocal <= 0xff)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe2b);
         exit(-1);
       }
 
-      pNewPortal->uTypeData.pUnitDataObject->nShrineId = (uint8_t)eSrcLevelId;
+      pNewPortal->uTypeData.pUnitDataObject->nShrineId = (uint8_t)eLevelIdLocal;
       byPortalFlags = D2Common::Units::GetObjectPortalFlags(pNewPortal);
       byPortalFlags |= 3;
       D2Common::Units::SetObjectPortalFlags(pNewPortal, byPortalFlags);
@@ -1876,11 +1876,11 @@ int32_t __fastcall SetPeriodicStatOrSkillTimer(::SGAMEDATA * pGame, ::UNIT * pUn
 // 1.14d mac: 0026cf5b
 BOOL __fastcall SpawnPortal(::SGAMEDATA * pGame, ::UNIT * pUnit, ROOM * pRoom, int32_t nX, int32_t nY, eD2LevelId eLevel, ::UNIT * * ppPortal, int32_t nClassId, BOOL bIgnoreFindSpawnLocationMaybe) {
     LONG nPosY;
-    eAct eDestAct;
+    eAct bAct;
     eAct eSrcAct;
     uint8_t byPortalFlags;
     BOOL bCasterInTown;
-    eD2LevelId eSourceLevel;
+    eD2LevelId eLevelIdLocal;
     ROOM* pSpawnRoom;
     ::UNIT* pPortal;
     POINT ptSpawnPos;
@@ -1901,10 +1901,10 @@ BOOL __fastcall SpawnPortal(::SGAMEDATA * pGame, ::UNIT * pUnit, ROOM * pRoom, i
           }
         }
 
-        eDestAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
-        eSourceLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-        eSrcAct = D2Common::Drlg::GetActNoFromLevelNumber(eSourceLevel);
-        if (eDestAct != eSrcAct) {
+        bAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+        eLevelIdLocal = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
+        eSrcAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevelIdLocal);
+        if (bAct != eSrcAct) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe5c);
           exit(-1);
         }
@@ -1928,7 +1928,7 @@ BOOL __fastcall SpawnPortal(::SGAMEDATA * pGame, ::UNIT * pUnit, ROOM * pRoom, i
         }
 
         D2Common::Units::ChangeAnimMode(pPortal, 1);
-        pPortal = LinkPortal(pGame, pUnit, pPortal, eLevel, eSourceLevel);
+        pPortal = LinkPortal(pGame, pUnit, pPortal, eLevel, eLevelIdLocal);
         if (!pPortal) {
           return 0;
         }
@@ -2197,9 +2197,9 @@ void __fastcall CreateMissileRing(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * 
     } while (nAngleIdx < 64);
 }
 
-// Spawns a star-pattern burst of missiles for skills like Meteor/Nova rings. Fires one central missile offset (+14,-14), then iterates ring rows (up to 7 rings, 5 missiles per ring) using gaSkillMissileStarOffsets lookup tables to compute symmetric X/Y offsets, calling CreatingMissile for each. Halts with an unrecoverable error if nMissileCount exceeds the supported ring table size.
+// Spawns a star-pattern burst of missiles for skills like Meteor/Nova rings. Fires one central missile offset (+14,-14), then iterates ring rows (up to 7 rings, 5 missiles per ring) using gaSkillMissileStarOffsets lookup tables to compute symmetric X/Y offsets, calling CreatingMissile for each. Halts with an unrecoverable error if nMissiles exceeds the supported ring table size.
 // 1.14d mac: 0026d382
-void __fastcall CreateMissileStar(::SGAMEDATA * pGame, int32_t nMissileCount, D2SkillArgStrc * pSkillArg) {
+void __fastcall CreateMissileStar(::SGAMEDATA * pGame, int32_t nMissiles, D2SkillArgStrc * pSkillArg) {
     // Static local variables (originally global data)
     static int gnSkillMissileOffset_SkillStar2[8] = { 0x0, 0x0, 0x14, -0x14, 0xe, 0xe, -0xe, -0xe }; D2_STATIC_GUARD(gnSkillMissileOffset_SkillStar2, "D2Game::SKILLS::SkillsServer::CreateMissileStar::gnSkillMissileOffset_SkillStar2");
     static int gnSkillMissileOffset_SkillStar1[8] = { 0x14, -0x14, 0x0, 0x0, 0xe, -0xe, -0xe, 0xe }; D2_STATIC_GUARD(gnSkillMissileOffset_SkillStar1, "D2Game::SKILLS::SkillsServer::CreateMissileStar::gnSkillMissileOffset_SkillStar1");
@@ -2210,7 +2210,7 @@ void __fastcall CreateMissileStar(::SGAMEDATA * pGame, int32_t nMissileCount, D2
 
     int iRingCol;
     D2SkillArgStrc* pSkillArgCopy = pSkillArg;
-    if ((int)(nMissileCount - 1) / 5 > 7) {
+    if ((int)(nMissiles - 1) / 5 > 7) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf0d);
       exit(-1);
     }
@@ -2218,7 +2218,7 @@ void __fastcall CreateMissileStar(::SGAMEDATA * pGame, int32_t nMissileCount, D2
     pSkillArg->nUnitX = 0xe;
     pSkillArg->nUnitY = -0xe;
     MISSILES::Missiles::CreatingMissile(pGame, pSkillArg);
-    int nRemaining = nMissileCount - 1;
+    int nRemaining = nMissiles - 1;
     for (int iRingRow = 0; iRingRow < 7 && nRemaining; ++iRingRow) {
       for (iRingCol = 0; iRingCol < 4 && nRemaining > 0; ++iRingCol) {
         pSkillArgCopy->nUnitX = gaSkillMissileStarOffsets_4[iRingCol] * gaSkillMissileStarOffsets_3[iRingRow];
@@ -2401,14 +2401,14 @@ static void __stdcall sInitSummonedPet(::UNIT * pUnit, ::SGAMEDATA * pGame, D2Mo
       return nullptr;
     }
 
-    ::UNIT* pMonster;
-    pMonster = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, nSpawnPosX, nTargetY, pPetCreation->classId, pPetCreation->nMode, -1, 0x42);
-    if (pMonster) {
+    ::UNIT* pPet;
+    pPet = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, nSpawnPosX, nTargetY, pPetCreation->classId, pPetCreation->nMode, -1, 0x42);
+    if (pPet) {
       BOOL eUnitState;
       init_summon:
-      sInitSummonedPet(pMonster, pGame, pPetCreation);
-      if (pMonster) {
-        pMonster->eUnitFlags |= UNITFLAG_NOTC;
+      sInitSummonedPet(pPet, pGame, pPetCreation);
+      if (pPet) {
+        pPet->eUnitFlags |= UNITFLAG_NOTC;
       }
 
       pOwner = pPetCreation->pPlayer;
@@ -2418,30 +2418,30 @@ static void __stdcall sInitSummonedPet(::UNIT * pUnit, ::SGAMEDATA * pGame, D2Mo
       }
       nOwnerUnitGUID = !pOwner ? -1 : UnitGetId(pOwner);
 
-      Ai::AiGeneral::AssignMinionOwner(pGame, pMonster, nOwnerUnitGUID, eUnitType, 0, 0);
-      eUnitState = D2Common::DATATBLS::ItemStats::StatsGetState(pMonster, UNIT_STATE_UNINTERRUPTABLE);
+      Ai::AiGeneral::AssignMinionOwner(pGame, pPet, nOwnerUnitGUID, eUnitType, 0, 0);
+      eUnitState = D2Common::DATATBLS::ItemStats::StatsGetState(pPet, UNIT_STATE_UNINTERRUPTABLE);
       if (eUnitState) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x100c);
         exit(-1);
       }
-      if (!pMonster || UnitGetType(pMonster) != UNIT_MONSTER || !pMonster->uTypeData.pUnitDataMonster) {
+      if (!pPet || UnitGetType(pPet) != UNIT_MONSTER || !pPet->uTypeData.pUnitDataMonster) {
         pMonsterAiGeneral = 0;
       } else {
-        pMonsterAiGeneral = pMonster->uTypeData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
+        pMonsterAiGeneral = pPet->uTypeData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
       }
 
-      Monster::AI::AttachCorrectAiFuncToMonster(pGame, pMonster, pMonsterAiGeneral, pPetCreation->nFunctionId);
-      Monster::RescheduleThink(pGame, pMonster);
-      GAME::Event::RemoveUnitTimersByType(pGame, pMonster, UNITEVENTCALLBACK_AITHINK, 0);
-      GAME::Event::SetEvent(pGame, pMonster, 2, pGame->dwGameFrame + 0x19, 0, 0);
-      return pMonster;
+      Monster::AI::AttachCorrectAiFuncToMonster(pGame, pPet, pMonsterAiGeneral, pPetCreation->nFunctionId);
+      Monster::RescheduleThink(pGame, pPet);
+      GAME::Event::RemoveUnitTimersByType(pGame, pPet, UNITEVENTCALLBACK_AITHINK, 0);
+      GAME::Event::SetEvent(pGame, pPet, 2, pGame->dwGameFrame + 0x19, 0, 0);
+      return pPet;
     }
     if (*(uint8_t*)&pPetCreation->nFlags & 4) {
       return nullptr;
     }
 
-    pMonster = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, nTargetX, nTargetY, pPetCreation->classId, pPetCreation->nMode, 4, 0x42);
-    if (!pMonster) {
+    pPet = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, nTargetX, nTargetY, pPetCreation->classId, pPetCreation->nMode, 4, 0x42);
+    if (!pPet) {
       return nullptr;
     }
 
@@ -2883,17 +2883,17 @@ int32_t __fastcall UnitFindTestCallback(::UNIT * pUnit, D2UnitFindArgStrc * pSki
 
 // 1.14d mac: 0026e956
 uint32_t __fastcall CheckMissileCollision(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t nMissileId) {
-    D2MissilesTxt* pMissileTxt;
+    D2MissilesTxt* pStats;
     if ((int)nMissileId < 0 || (int)nMissileId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
-      pMissileTxt = 0;
+      pStats = 0;
     } else {
-      pMissileTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nMissileId;
+      pStats = D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nMissileId;
     }
 
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     nMissileId = 0;
     uint32_t nTargetY = 0;
-    if (!pMissileTxt) {
+    if (!pStats) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1281);
       exit(-1);
     }
@@ -2904,7 +2904,7 @@ uint32_t __fastcall CheckMissileCollision(::SGAMEDATA * pGame, ::UNIT * pUnit, u
     GetTargetOrCursorPos(pGame, pUnit, &nMissileId, &nTargetY);
     if (nMissileId && nTargetY) {
       eCollisionFlags nCollisionResult;
-      nCollisionResult = D2Common::Collision::CheckCollisionVector(pRoom, nMissileId, nTargetY, (uint32_t)pMissileTxt->Size, (uint32_t)pMissileTxt->Size, 5);
+      nCollisionResult = D2Common::Collision::CheckCollisionVector(pRoom, nMissileId, nTargetY, (uint32_t)pStats->Size, (uint32_t)pStats->Size, 5);
       return (uint32_t)(nCollisionResult == COLBIT_NONE);
     }
 
@@ -3314,7 +3314,7 @@ D2StatListExStrc * __fastcall SetStateWithExpiryTime(D2StateExArgStrc * pStateEx
 
 // Register params: pUnitStrc (ECX): UNIT *, pAttacker (EDX): UNIT *
 // 1.14d mac: 00269b0f
-void __fastcall SetStateWithCurse(::UNIT * pUnitStrc, ::UNIT * pTarget, eD2Skills eSkill, int32_t nSkillLvl, eD2UnitStat eStat, eD2States eAuraState, PFN_StatExpireCallback pFunction) {
+void __fastcall SetStateWithCurse(::UNIT * pUnitStrc, ::UNIT * pTarget, eD2Skills eSkill, int32_t nSkillLvl, eD2UnitStat eStat, eD2States eAuraState, PFN_StatExpireCallback pfnRemove) {
     D2SkillsTxt* pSkillsTxt;
     if ((int)eSkill < 0 || (int)eSkill >= D2Common::ITEMS::Items::sgptDataTable->nNumSkills) {
       pSkillsTxt = 0;
@@ -3332,10 +3332,10 @@ void __fastcall SetStateWithCurse(::UNIT * pUnitStrc, ::UNIT * pTarget, eD2Skill
     sStateExArg.eStat = eStat;
     sStateExArg.nSkillCalc = (nSkillLvl - 1) * pSkillsTxt->Param[2] + pSkillsTxt->Param[0];
     sStateExArg.eAuraState = eAuraState;
-    sStateExArg.pFunction = pFunction;
-    if (pFunction) {
+    sStateExArg.pFunction = pfnRemove;
+    if (pfnRemove) {
       BOOL bIsBadCode;
-      /* FARPROC lpfn for IsBadCodePtr */ bIsBadCode = IsBadCodePtr((FARPROC)pFunction);
+      /* FARPROC lpfn for IsBadCodePtr */ bIsBadCode = IsBadCodePtr((FARPROC)pfnRemove);
       if (bIsBadCode) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x52b);
         exit(-1);

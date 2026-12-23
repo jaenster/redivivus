@@ -26,11 +26,11 @@
       "dh": "b62804a5",
       "paramStorage": [
         [
-          "pTileProject",
+          "pTileLibrary",
           "Stack[0x4]:4"
         ],
         [
-          "szFilename",
+          "szName",
           "Stack[0x8]:4"
         ]
       ]
@@ -91,7 +91,7 @@
       "dh": "6cca5393",
       "paramStorage": [
         [
-          "ppProjects",
+          "pTileLibrary",
           "Stack[0x4]:4"
         ],
         [
@@ -336,7 +336,7 @@
       "dh": "26d8bf0c",
       "paramStorage": [
         [
-          "pTileLibraryEntry",
+          "pTile",
           "Stack[0x4]:4"
         ]
       ]
@@ -364,7 +364,7 @@
       "dh": "d8aca622",
       "paramStorage": [
         [
-          "pTileLibraryEntry",
+          "pTile",
           "Stack[0x4]:4"
         ]
       ]

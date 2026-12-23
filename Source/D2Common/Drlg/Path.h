@@ -219,9 +219,9 @@ void __fastcall NormalizeFixedPointPair(int * pnStepX, int * pnStepY);
 // position is at the sentinel value -0x7FFF8000.
 uint32_t __fastcall StepPathWithCollisionCheck(struct D2PathTypeArg * pPathTypeArg, struct D2PathSegmentStrc * pPath);
 // Applies a directional offset to a missile's position based on the owner's facing direction and an offset radius. Uses sin/cos lookup tables to compute the X/Y displacement.
-void __fastcall ApplyMissileOffset(struct D2DynamicPathStrc * pDynamicPath);
+void __fastcall ApplyMissileOffset(struct D2DynamicPathStrc * pPath);
 // Writes the effective target position (pOutPos->nX, pOutPos->nY) for a missile by reading its owner unit's position via pGfxDataCopy (static or dynamic path). If the missile carries a non-zero offset radius in uSideData[4], applies a direction-based polar offset using the sinTable, allowing missiles to spiral or orbit around their target point.
-void __fastcall GetMissileTargetPosition(struct D2PathPointStrc * pOutPos, struct D2DynamicPathStrc * pDynamicPath);
+void __fastcall GetMissileTargetPosition(struct D2PathPointStrc * pOutPos, struct D2DynamicPathStrc * pPath);
 // Computes a weighted distance between two packed coordinates. Uses a lookup table for distances within 8 tiles, falls back to a simple heuristic (minor + major*2) for larger distances.
 int32_t __stdcall GetWeightedDistancePacked(uint32_t nPackedPos1, uint32_t nPackedPos2);
 // Smooths a path by iterating through waypoints, choosing the best non-blocked direction at each step using direction triplets and collision checks. Builds a refined path with fewer unnecessary turns. Returns the waypoint count, which it also stores into pDynamicPath->dwPathPoints - the tail is MOV [ECX+0x28],EAX at 00679c71, so the count is live in EAX at the RET. FindPathToward tail-returns it for the nDirOffset case; typing this void made that caller return an uninitialised local, which reached CalcPath as a waypoint count of ~2e9 and indexed PathPoints[] off the end.

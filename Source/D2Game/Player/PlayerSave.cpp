@@ -993,10 +993,10 @@ static void __stdcall sSaveToBuffer(::SGAMEDATA * pGame, int32_t nSaveParam, ::U
       GAME::Clients::DeleteCurrentSave(pClient);
     }
 
-    uint32_t nSaveSize = 0;
-    PlayerSave2::CreateSaveFile(pGame, pUnit, charSaveBuffer, (int*)&nSaveSize, 0x2000, nSaveParam, 0);
-    uint32_t nSizeSave = nSaveSize;
-    if ((int)nSaveSize <= 0) {
+    uint32_t nLength = 0;
+    PlayerSave2::CreateSaveFile(pGame, pUnit, charSaveBuffer, (int*)&nLength, 0x2000, nSaveParam, 0);
+    uint32_t nSizeSave = nLength;
+    if ((int)nLength <= 0) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0xb32);
       exit(-1);
     }

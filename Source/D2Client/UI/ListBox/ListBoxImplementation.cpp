@@ -468,19 +468,19 @@ int __thiscall GetValue(::ListBoxImplementation * pThis) {
     return pThis->nSelectedIndex;
 }
 
-uint32_t __thiscall GetItemUserData(::ListBoxImplementation * pThis, int nIndex) {
-    if (nIndex >= 0 && nIndex < (int)(uint32_t)pThis->nItemCount && nIndex < 0x80) {
-      return pThis->aItems[nIndex].dwItemData;
+uint32_t __thiscall GetItemUserData(::ListBoxImplementation * pThis, int Selection) {
+    if (Selection >= 0 && Selection < (int)(uint32_t)pThis->nItemCount && Selection < 0x80) {
+      return pThis->aItems[Selection].dwItemData;
     }
     if (!(pThis->nItemCount < 0x80)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x46c);
       exit(-1);
     }
-    if (!((int)(uint32_t)pThis->nItemCount < nIndex)) {
+    if (!((int)(uint32_t)pThis->nItemCount < Selection)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x46d);
       exit(-1);
     }
-    if (!(nIndex >= 0)) {
+    if (!(Selection >= 0)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x46e);
       exit(-1);
     }

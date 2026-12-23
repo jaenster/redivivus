@@ -4499,10 +4499,10 @@ struct D2MonSoundsTxt * __stdcall GetMonSoundsTxtRecord(int32_t nMonStatsId);
 int32_t __stdcall MapSuperUniqueId(int32_t nType, int32_t nSuperUniqueId);
 } // namespace D2Common::DATATBLS::MonsterTbls
 namespace D2Common::DATATBLS::ObjectTbls {
-struct D2ObjectsTxt * __stdcall ObjectsGetLine(int32_t nClassId);
+struct D2ObjectsTxt * __stdcall ObjectsGetLine(int32_t nIndex);
 // Returns the D2ObjGroupTxt record at the given index, or NULL if the index is out of range (>= nTxtObjGroupSize).
 struct D2ObjGroupTxt * __stdcall GetObjGroupTxtRecord(int32_t nIndex);
-struct D2ShrinesTxt * __stdcall ShrinesGetLine(int32_t nShrineId);
+struct D2ShrinesTxt * __stdcall ShrinesGetLine(int32_t nIndex);
 int32_t __stdcall GetShrinesSize();
 } // namespace D2Common::DATATBLS::ObjectTbls
 namespace D2Common::DATATBLS::OverlayTbls {

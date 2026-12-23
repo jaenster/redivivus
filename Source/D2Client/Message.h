@@ -58,9 +58,9 @@ void __stdcall OnClose(struct PARAMS * pMsg);
 // Windows message pump + optional per-tick callback. If no messages, call callback each tick; exit when callback returns nonzero or WM_QUIT.
 int32_t __fastcall MessageGameLoop(::fpGameLoopFunction nfpGameLoopFunction);
 // Registers a Windows event handler (message/command/keyup/keydown) based on eEventType. Filters out WM_COMMAND (0x111) from generic message handlers.
-void __fastcall RegisterEventHandler(HWND hWnd, int32_t eEventType, int32_t nMessageOrKeyCode, SEVTHANDLER pfnHandler);
+void __fastcall RegisterEventHandler(HWND hWnd, int32_t eEventType, int32_t id, SEVTHANDLER pfnHandler);
 // Unregisters a Windows event handler (message/command/keyup/keydown) based on eEventType. Filters out WM_COMMAND (0x111) from generic message handlers.
-void __fastcall UnregisterEventHandler(HWND hWnd, int32_t eEventType, int32_t nMessageOrKeyCode, SEVTHANDLER pfnHandler);
+void __fastcall UnregisterEventHandler(HWND hWnd, int32_t eEventType, int32_t id, SEVTHANDLER pfnHandler);
 // Iterates D2UIFlagInitStrc array and registers nCount event handlers via RegisterEventHandler. Used during UI state initialization.
 void __fastcall RegisterEventHandlerBatch(HWND hWnd, struct D2UIFlagInitStrc * pEventHandlers, int32_t nCount);
 // Iterates D2UIFlagInitStrc array and unregisters nCount event handlers via UnregisterEventHandler. Used during UI state cleanup.

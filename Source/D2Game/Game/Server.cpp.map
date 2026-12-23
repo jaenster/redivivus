@@ -1115,7 +1115,7 @@
           "Stack[0x4]:4"
         ],
         [
-          "nToken",
+          "wGameId",
           "Stack[0x8]:2"
         ]
       ]
@@ -2676,7 +2676,7 @@
       "dh": "c705862f",
       "paramStorage": [
         [
-          "pStatRoot",
+          "pList",
           "EAX:4"
         ],
         [
@@ -2869,7 +2869,7 @@
           "ECX:4"
         ],
         [
-          "fpFunction",
+          "pfn",
           "EDX:4"
         ],
         [
@@ -3870,7 +3870,7 @@
           "Stack[0xc]:4"
         ],
         [
-          "pClassIds",
+          "peTOUs",
           "Stack[0x10]:4"
         ],
         [

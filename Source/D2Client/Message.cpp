@@ -140,7 +140,7 @@ int32_t __fastcall MessageGameLoop(::fpGameLoopFunction nfpGameLoopFunction) {
 
 // Registers a Windows event handler (message/command/keyup/keydown) based on eEventType. Filters out WM_COMMAND (0x111) from generic message handlers.
 // 1.14d mac: 0005e3d9
-void __fastcall RegisterEventHandler(HWND hWnd, int32_t eEventType, int32_t nMessageOrKeyCode, SEVTHANDLER pfnHandler) {
+void __fastcall RegisterEventHandler(HWND hWnd, int32_t eEventType, int32_t id, SEVTHANDLER pfnHandler) {
     if (!hWnd) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x110);
       exit(-1);
@@ -151,22 +151,22 @@ void __fastcall RegisterEventHandler(HWND hWnd, int32_t eEventType, int32_t nMes
       switch (eEventType) {
         case 0:
           {
-            if (nMessageOrKeyCode == 0x111) {
+            if (id == 0x111) {
               Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x114);
               exit(-1);
             }
 
-            Storm::Source::SMsg::SMsgRegisterMessage(hWnd, nMessageOrKeyCode, pfnHandler);
+            Storm::Source::SMsg::SMsgRegisterMessage(hWnd, id, pfnHandler);
             return;
           }
         case 1:
-          Storm::Source::SMsg::SMsgRegisterCommand(hWnd, nMessageOrKeyCode, pfnHandler);
+          Storm::Source::SMsg::SMsgRegisterCommand(hWnd, id, pfnHandler);
         return;
         case 2:
-          Storm::Source::SMsg::SMsgRegisterKeyUp(hWnd, nMessageOrKeyCode, pfnHandler);
+          Storm::Source::SMsg::SMsgRegisterKeyUp(hWnd, id, pfnHandler);
         return;
         case 3:
-          Storm::Source::SMsg::SMsgRegisterKeyDown(hWnd, nMessageOrKeyCode, pfnHandler);
+          Storm::Source::SMsg::SMsgRegisterKeyDown(hWnd, id, pfnHandler);
         default:
           return;
       }
@@ -177,7 +177,7 @@ void __fastcall RegisterEventHandler(HWND hWnd, int32_t eEventType, int32_t nMes
 
 // Unregisters a Windows event handler (message/command/keyup/keydown) based on eEventType. Filters out WM_COMMAND (0x111) from generic message handlers.
 // 1.14d mac: 0005e4b8
-void __fastcall UnregisterEventHandler(HWND hWnd, int32_t eEventType, int32_t nMessageOrKeyCode, SEVTHANDLER pfnHandler) {
+void __fastcall UnregisterEventHandler(HWND hWnd, int32_t eEventType, int32_t id, SEVTHANDLER pfnHandler) {
     if (!hWnd) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x131);
       exit(-1);
@@ -188,22 +188,22 @@ void __fastcall UnregisterEventHandler(HWND hWnd, int32_t eEventType, int32_t nM
       switch (eEventType) {
         case 0:
           {
-            if (nMessageOrKeyCode == 0x111) {
+            if (id == 0x111) {
               Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x135);
               exit(-1);
             }
 
-            Storm::Source::SMsg::SMsgUnregisterMessage(hWnd, nMessageOrKeyCode, pfnHandler);
+            Storm::Source::SMsg::SMsgUnregisterMessage(hWnd, id, pfnHandler);
             return;
           }
         case 1:
-          Storm::Source::SMsg::SMsgUnregisterCommand(hWnd, nMessageOrKeyCode, pfnHandler);
+          Storm::Source::SMsg::SMsgUnregisterCommand(hWnd, id, pfnHandler);
         return;
         case 2:
-          Storm::Source::SMsg::SMsgUnregisterKeyUp(hWnd, nMessageOrKeyCode, pfnHandler);
+          Storm::Source::SMsg::SMsgUnregisterKeyUp(hWnd, id, pfnHandler);
         return;
         case 3:
-          Storm::Source::SMsg::SMsgUnregisterKeyDown(hWnd, nMessageOrKeyCode, pfnHandler);
+          Storm::Source::SMsg::SMsgUnregisterKeyDown(hWnd, id, pfnHandler);
         default:
           return;
       }

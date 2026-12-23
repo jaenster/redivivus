@@ -1398,11 +1398,11 @@
       "dh": "1ba0d01f",
       "paramStorage": [
         [
-          "pMenuHeader",
+          "pMenuInfo",
           "ECX:4"
         ],
         [
-          "pMenuTable",
+          "pMenuItem",
           "EDX:4"
         ]
       ]
@@ -1489,11 +1489,11 @@
       "dh": "06ebfd4a",
       "paramStorage": [
         [
-          "pnItemCount",
+          "pMenuInfo",
           "ECX:4"
         ],
         [
-          "pMenuTable",
+          "pMenuItem",
           "EDX:4"
         ]
       ]

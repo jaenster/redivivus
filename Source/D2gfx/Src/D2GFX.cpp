@@ -2038,19 +2038,19 @@ void __fastcall DrawGroundTileWithPerspective(int32_t nClipOriginX, int32_t nScr
 void __stdcall InitLineBuffer() {
     for (int i = 0; i < (int)_countof(gpLineBufferTileArray); i++) {
       for (int j = 0; j < (int)_countof(gpLineBufferTileArray[0]); j++) {
-        int nValue = i << 0x18;
+        int nVal = i << 0x18;
         int nStep = ((j - i) << 0x18) >> 5;
         for (int k = 0; k < (int)_countof(gpLineBufferTileArray[0][0]); k++) {
-          nValue = nValue <= 0 ? 0 : nValue;
-          if (nValue >= 0x1f000000) {
-            nValue = 0x1f000000;
+          nVal = nVal <= 0 ? 0 : nVal;
+          if (nVal >= 0x1f000000) {
+            nVal = 0x1f000000;
           }
 
-          gpLineBufferTileArray[i][j][k] = (uint8_t)(nValue >> 0x18);
-          nValue += nStep;
+          gpLineBufferTileArray[i][j][k] = (uint8_t)(nVal >> 0x18);
+          nVal += nStep;
         }
 
-        if (nValue >> GOURAUD_SHIFT != j) {
+        if (nVal >> GOURAUD_SHIFT != j) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x285);
           exit(-1);
         }

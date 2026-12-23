@@ -119,7 +119,7 @@ static D2MonSeqMonsterTbls * __stdcall GetMonsterSequenceTable(UNIT * pUnit) {
     (D2MonSeqMonsterTbls*)&D2Common::Merc::gaPlayerSeqTblsBladeFury
 }; D2_STATIC_GUARD(apFixedSequenceTable, "D2Common::Merc::GetMonsterSequenceTable::apFixedSequenceTable");
 
-    int32_t nWeaponClass;
+    int32_t nMonsterClass;
     D2MonStatsTxt* pMonStatsTxt;
     D2MonSeqMonsterTbls* pFixedSeqTable;
     D2SkillStrc* pCurSkill = Units::GetCurrentSkill(pUnit);
@@ -140,21 +140,21 @@ static D2MonSeqMonsterTbls * __stdcall GetMonsterSequenceTable(UNIT * pUnit) {
     D2MonSeqMonsterTbls* pSeqTable = 0;
     if (eUnitType == UNIT_PLAYER) {
       pFixedSeqTable = apFixedSequenceTable[nSequenceId];
-      nWeaponClass = sGetWeaponAnimIndex(pUnit);
-      if (nWeaponClass == -1) {
+      int nWClassIndex = sGetWeaponAnimIndex(pUnit);
+      if (nWClassIndex == -1) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x533);
         exit(-1);
       }
 
-      pSeqTable = pFixedSeqTable + nWeaponClass;
+      pSeqTable = pFixedSeqTable + nWClassIndex;
     } else if (eUnitType == UNIT_MONSTER) {
       if (!pUnit) {
-        nWeaponClass = -1;
+        nMonsterClass = -1;
       } else {
-        nWeaponClass = UnitGetClass(pUnit);
+        nMonsterClass = UnitGetClass(pUnit);
       }
 
-      pMonStatsTxt = DATATBLS::MonsterTbls::MonStatsGetLine(nWeaponClass);
+      pMonStatsTxt = DATATBLS::MonsterTbls::MonStatsGetLine(nMonsterClass);
       if (pMonStatsTxt) {
         pSeqTable = DATATBLS::MonsterTbls::GetMonsterSequenceTableByIndex(nSequenceId);
       }

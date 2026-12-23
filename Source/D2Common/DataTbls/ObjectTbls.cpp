@@ -208,17 +208,17 @@ void __fastcall AllocTxtObjects(D2PoolManagerStrc * pMemory) {
 }
 
 // 1.14d mac: 0014ac81
-D2ObjectsTxt * __stdcall ObjectsGetLine(int32_t nClassId) {
-    if (!(nClassId < nTxtObjectsSize)) {
+D2ObjectsTxt * __stdcall ObjectsGetLine(int32_t nIndex) {
+    if (!(nIndex < nTxtObjectsSize)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdd);
       exit(-1);
     }
-    if (!(nClassId >= 0)) {
+    if (!(nIndex >= 0)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xde);
       exit(-1);
     }
 
-    return sgpTxtObjects + nClassId;
+    return sgpTxtObjects + nIndex;
 }
 
 // 1.14d mac: 0014acef
@@ -300,17 +300,17 @@ void __fastcall AllocTxtShrines(D2PoolManagerStrc * pMemory) {
 }
 
 // 1.14d mac: 0014ae82
-D2ShrinesTxt * __stdcall ShrinesGetLine(int32_t nShrineId) {
-    if (!(nShrineId < nTxtShrinesSize)) {
+D2ShrinesTxt * __stdcall ShrinesGetLine(int32_t nIndex) {
+    if (!(nIndex < nTxtShrinesSize)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15f);
       exit(-1);
     }
-    if (!(nShrineId >= 0)) {
+    if (!(nIndex >= 0)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x160);
       exit(-1);
     }
 
-    return pTxtShrines + nShrineId;
+    return pTxtShrines + nIndex;
 }
 
 // 1.14d mac: 0014aef0

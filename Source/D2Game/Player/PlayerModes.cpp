@@ -478,7 +478,7 @@ static void sPlrModesClearModeAndSetDead(::SGAMEDATA * pGame, ::UNIT * pUnit) {
 void __fastcall ServerUnitGoldAmmountForDeadBody(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pDeadBody, uint32_t nGoldAmmount, uint32_t nGoldPileCount) {
     int32_t nErrorAddr;
     ::UNIT* apGoldItems[32];
-    ::UNIT* pGoldItem;
+    ::UNIT* pGold;
     uint32_t nGoldTotal = nGoldAmmount;
     int i = 0;
     if ((int)nGoldAmmount <= 0) {
@@ -493,55 +493,55 @@ void __fastcall ServerUnitGoldAmmountForDeadBody(::SGAMEDATA * pGame, ::UNIT * p
 
     do {
       eD2ItemTypes eItemType;
-      pGoldItem = apGoldItems[i];
-      eItemType = D2Common::ITEMS::Items::GetItemDataType(pGoldItem);
+      pGold = apGoldItems[i];
+      eItemType = D2Common::ITEMS::Items::GetItemDataType(pGold);
       if (eItemType != ITEMTYPE_GOLD) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x24c);
         exit(-1);
       }
 
       nErrorAddr = D2Common::Units::GetGUID(pUnit);
-      D2Common::ITEMS::Items::SetItemDataPlayerGUID(pGoldItem, nErrorAddr);
+      D2Common::ITEMS::Items::SetItemDataPlayerGUID(pGold, nErrorAddr);
       i++;
     } while (i < (int)nGoldAmmount);
 }
 
-// Removes an equipped item (pUnit2) from the player's body at nBodyLoc and prepares it for dropping. Swaps primary weapon if needed, nulls the body-loc slot, handles belt removal for belt-type items, unequips item stats, marks item as REMOVED, issues ITEMCMD_DELETE and ITEMCMD_BODYLOC_TAKE_ITEM, refreshes inventory. Halts with error if item doesn't belong to the player's inventory.
+// Removes an equipped item (pItem) from the player's body at nBodyLoc and prepares it for dropping. Swaps primary weapon if needed, nulls the body-loc slot, handles belt removal for belt-type items, unequips item stats, marks item as REMOVED, issues ITEMCMD_DELETE and ITEMCMD_BODYLOC_TAKE_ITEM, refreshes inventory. Halts with error if item doesn't belong to the player's inventory.
 // 1.14d mac: 001fd0a9
-static void __stdcall sPlrModesUnequipAndPrepareItemForDrop(::SGAMEDATA * pGame, int32_t nBodyLoc, ::UNIT * pUnit2, ::UNIT * pUnit) {
+static void __stdcall sPlrModesUnequipAndPrepareItemForDrop(::SGAMEDATA * pGame, int32_t nBodyLoc, ::UNIT * pItem, ::UNIT * pUnit) {
     D2InventoryStrc* pInventory = pUnit->pInventory;
-    int32_t bShouldReturnItem = D2Common::ITEMS::Items::Unknown1(pUnit, pUnit2);
-    D2Common::INVENTORY::Inventory::SwapPrimaryWeaponOnRemoval(pInventory, pUnit2);
-    ::UNIT* pRemove = D2Common::INVENTORY::Inventory::RemoveItem(pInventory, pUnit2);
+    int32_t bShouldReturnItem = D2Common::ITEMS::Items::Unknown1(pUnit, pItem);
+    D2Common::INVENTORY::Inventory::SwapPrimaryWeaponOnRemoval(pInventory, pItem);
+    ::UNIT* pRemove = D2Common::INVENTORY::Inventory::RemoveItem(pInventory, pItem);
     if (!pRemove) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x25d);
       exit(-1);
     } else {
       eD2ItemTypes eItemType;
-      if (pUnit2 != pRemove) {
+      if (pItem != pRemove) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x25e);
         exit(-1);
       }
 
       D2Common::INVENTORY::Inventory::Unknown5(pInventory, nBodyLoc);
-      eItemType = D2Common::ITEMS::Items::GetItemDataType(pUnit2);
+      eItemType = D2Common::ITEMS::Items::GetItemDataType(pItem);
       if (eItemType == ITEMTYPE_Belt) {
         ITEMS::ItemMode::RemoveItemFromBelt(pGame, pUnit, nullptr);
       }
-      if (pUnit2) {
-        pUnit2->eUnitFlags &= ~UNITFLAG_TARGETABLE;
+      if (pItem) {
+        pItem->eUnitFlags &= ~UNITFLAG_TARGETABLE;
       }
 
-      ITEMS::ItemMode::UnequipItemStats(pGame, pUnit2, pUnit, 0, 1);
-      D2Common::ITEMS::Items::EditItemDataItemFlag(pUnit2, ITEM_FLAG_REMOVED, 1);
-      D2Common::ITEMS::Items::EditItemDataD2ItemCmd(pUnit2, ITEMCMD_DELETE, 1);
-      D2Common::ITEMS::Items::EditItemDataD2ItemCmd(pUnit2, ITEMCMD_BODYLOC_TAKE_ITEM, 1);
-      D2Common::INVENTORY::Inventory::UpsertToUpdateList(pInventory, pUnit2);
+      ITEMS::ItemMode::UnequipItemStats(pGame, pItem, pUnit, 0, 1);
+      D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEM_FLAG_REMOVED, 1);
+      D2Common::ITEMS::Items::EditItemDataD2ItemCmd(pItem, ITEMCMD_DELETE, 1);
+      D2Common::ITEMS::Items::EditItemDataD2ItemCmd(pItem, ITEMCMD_BODYLOC_TAKE_ITEM, 1);
+      D2Common::INVENTORY::Inventory::UpsertToUpdateList(pInventory, pItem);
       if (bShouldReturnItem) {
-        ITEMS::ItemMode::Unknown3(pUnit, pUnit2, 0);
+        ITEMS::ItemMode::Unknown3(pUnit, pItem, 0);
       }
 
-      D2Common::ProcessSetItemEquip(pUnit, pUnit2, 1, 1);
+      D2Common::ProcessSetItemEquip(pUnit, pItem, 1, 1);
       D2Common::Units::RefreshInventory(pUnit, 1);
       return;
     }
@@ -637,11 +637,11 @@ static int32_t __stdcall sPlrModesCleanupInvalidCorpses(::SGAMEDATA * pGame, ::U
 
 // @sourcefile .\PLAYER\PlrModes.cpp
 // 1.14d mac: 001fc6be
-::UNIT * __fastcall PlrModesCreateDeadBody(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nX, int32_t nY, ROOM * pRoom) {
-    sPlrModesCleanupInvalidCorpses(pGame, pUnit);
-    D2InventoryStrc* pInventory = pUnit->pInventory;
+::UNIT * __fastcall PlrModesCreateDeadBody(::SGAMEDATA * pGame, ::UNIT * pPlayer, int32_t nX, int32_t nY, ROOM * pRoom) {
+    sPlrModesCleanupInvalidCorpses(pGame, pPlayer);
+    D2InventoryStrc* pInventory = pPlayer->pInventory;
     if (D2Common::INVENTORY::Inventory::GetCorpseCount(pInventory) > 0xf) {
-      sPlrModesDropAllEquipmentAndGold(pGame, pUnit);
+      sPlrModesDropAllEquipmentAndGold(pGame, pPlayer);
       return nullptr;
     }
 
@@ -659,32 +659,32 @@ static int32_t __stdcall sPlrModesCleanupInvalidCorpses(::SGAMEDATA * pGame, ::U
       exit(-1);
     }
 
-    ::UNIT* pCorpse = UNIT::SUnit::CreateUnit(UNIT_PLAYER, UnitGetClass(pUnit), nX, nY, pGame, pCorpseRoom, 1, eD2PlayerAnimMode_ns::Dead, 0);
-    if (!pCorpse) {
+    ::UNIT* pDeadBody = UNIT::SUnit::CreateUnit(UNIT_PLAYER, UnitGetClass(pPlayer), nX, nY, pGame, pCorpseRoom, 1, eD2PlayerAnimMode_ns::Dead, 0);
+    if (!pDeadBody) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x304);
       exit(-1);
     }
 
-    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrModes.cpp", 0x306);
-    pCorpse->eUnitFlags &= ~UNITFLAG_CANBEATTACKED;
-    UNIT::SUnit::SetClient(pCorpse, pClient);
-    D2Common::Units::SetNameInPlayerData(pCorpse, GAME::Clients::GetCharName(pClient));
-    UNIT::SUnit::SetSeed(pCorpse, &pGame->pGameSeed);
-    D2Common::Units::ChangeAnimMode(pCorpse, eD2PlayerAnimMode_ns::Dead);
-    D2Common::DATATBLS::ItemStats::SetState(pCorpse, UNIT_STATE_PLAYERBODY, 1);
-    pCorpse->eUnitFlagsEx |= UNITFLAGEX_ISCORPSE;
-    pCorpse->eUnitFlags |= UNITFLAG_TARGETABLE;
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pPlayer, ".\\PLAYER\\PlrModes.cpp", 0x306);
+    pDeadBody->eUnitFlags &= ~UNITFLAG_CANBEATTACKED;
+    UNIT::SUnit::SetClient(pDeadBody, pClient);
+    D2Common::Units::SetNameInPlayerData(pDeadBody, GAME::Clients::GetCharName(pClient));
+    UNIT::SUnit::SetSeed(pDeadBody, &pGame->pGameSeed);
+    D2Common::Units::ChangeAnimMode(pDeadBody, eD2PlayerAnimMode_ns::Dead);
+    D2Common::DATATBLS::ItemStats::SetState(pDeadBody, UNIT_STATE_PLAYERBODY, 1);
+    pDeadBody->eUnitFlagsEx |= UNITFLAGEX_ISCORPSE;
+    pDeadBody->eUnitFlags |= UNITFLAG_TARGETABLE;
     int nExperience = D2Common::DATATBLS::DataTbls::D2ApplyPercentInline(GAME::Clients::GetExperienceLoss(pClient), 75, 100);
     GAME::Clients::SetExperienceLoss(pClient, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pCorpse, UNITSTAT_experience, nExperience, 0);
-    D2Common::INVENTORY::Inventory::AddCorpse(pInventory, GetGUIDInline(pCorpse), 0, UNIT_MONSTER);
-    D2InventoryStrc* pCorpseInventory = pCorpse->pInventory;
-    if (GetGUIDInline(pCorpse) == GetGUIDInline(pUnit)) {
+    D2Common::Stats::StatsEx::SetUnitStat(pDeadBody, UNITSTAT_experience, nExperience, 0);
+    D2Common::INVENTORY::Inventory::AddCorpse(pInventory, GetGUIDInline(pDeadBody), 0, UNIT_MONSTER);
+    D2InventoryStrc* pCorpseInventory = pDeadBody->pInventory;
+    if (GetGUIDInline(pDeadBody) == GetGUIDInline(pPlayer)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x31a);
       exit(-1);
     }
 
-    D2Common::INVENTORY::Inventory::SetOwnerGUID(pCorpseInventory, GetGUIDInline(pUnit));
+    D2Common::INVENTORY::Inventory::SetOwnerGUID(pCorpseInventory, GetGUIDInline(pPlayer));
     // -1 is the cursor item, then every body location.
     for (int nBodyLoc = -1; nBodyLoc < 0xd; nBodyLoc++) {
       ::UNIT* pItem;
@@ -699,20 +699,20 @@ static int32_t __stdcall sPlrModesCleanupInvalidCorpses(::SGAMEDATA * pGame, ::U
       }
 
       if (nBodyLoc == -1) {
-        sPlrModesClearCursorAndDeleteItem(pItem, pUnit);
+        sPlrModesClearCursorAndDeleteItem(pItem, pPlayer);
       } else {
         if (UnitGetMode(pItem) != eD2ItemAnimMode_ns::Equipment) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x339);
           exit(-1);
         }
 
-        sPlrModesUnequipAndPrepareItemForDrop(pGame, nBodyLoc, pItem, pUnit);
+        sPlrModesUnequipAndPrepareItemForDrop(pGame, nBodyLoc, pItem, pPlayer);
       }
 
       D2Common::ITEMS::Items::SetItemDataPage(pItem, INVPAGE_INVENTORY);
-      ::UNIT* pCorpseItem = ITEMS::Items::Drop::DuplicateFromSerializedData(pGame, pItem, pUnit, 1);
+      ::UNIT* pCorpseItem = ITEMS::Items::Drop::DuplicateFromSerializedData(pGame, pItem, pPlayer, 1);
       if (nBodyLoc == -1) {
-        int nInventoryRecord = D2Common::Units::GetInventoryRecordId(pCorpse, 0, pGame->bExpansion);
+        int nInventoryRecord = D2Common::Units::GetInventoryRecordId(pDeadBody, 0, pGame->bExpansion);
         if (D2Common::INVENTORY::Inventory::AutoPlaceItemInGrid(pCorpseInventory, pCorpseItem, nInventoryRecord, 0, 0, ".\\PLAYER\\PlrModes.cpp", 0x349)
             && D2Common::INVENTORY::Inventory::PutItemInInventory(pCorpseInventory, pCorpseItem, 1)) {
           if (pCorpseItem) {
@@ -726,8 +726,8 @@ static int32_t __stdcall sPlrModesCleanupInvalidCorpses(::SGAMEDATA * pGame, ::U
 
           D2Common::ITEMS::Items::EditItemDataD2ItemCmd(pCorpseItem, ITEMCMD_INVENTORY_PUT_ITEM, 1);
           D2Common::INVENTORY::Inventory::UpsertToUpdateList(pCorpseInventory, pCorpseItem);
-          D2Common::Units::RefreshInventory(pCorpse, 1);
-          Quests::QUESTS::OnItemPickedUp(pGame, pCorpse, pCorpseItem);
+          D2Common::Units::RefreshInventory(pDeadBody, 1);
+          Quests::QUESTS::OnItemPickedUp(pGame, pDeadBody, pCorpseItem);
           continue;
         }
       } else if (D2Common::INVENTORY::Inventory::GetItemAtBodyLoc(pCorpseInventory, pCorpseItem, nBodyLoc)) {
@@ -750,55 +750,55 @@ static int32_t __stdcall sPlrModesCleanupInvalidCorpses(::SGAMEDATA * pGame, ::U
           }
 
           D2Common::INVENTORY::Inventory::UpsertToUpdateList(pCorpseInventory, pCorpseItem);
-          D2Common::Units::RefreshInventory(pCorpse, 1);
-          Quests::QUESTS::OnItemPickedUp(pGame, pCorpse, pCorpseItem);
+          D2Common::Units::RefreshInventory(pDeadBody, 1);
+          Quests::QUESTS::OnItemPickedUp(pGame, pDeadBody, pCorpseItem);
           continue;
         }
       }
 
       POINT sUnitCoords;
       POINT sDropCoords;
-      D2Common::Units::GetCoords(pUnit, &sUnitCoords);
-      ROOM* pDropRoom = ITEMS::Items::Drop::FindBestSpotToSpawnItem(D2Common::Units::UnitGetRoom(pUnit), &sUnitCoords, &sDropCoords, 1, 1);
-      ITEMS::Items::Drop::DropItem(pGame, pUnit, pCorpseItem, pDropRoom, sDropCoords.x, sDropCoords.y);
+      D2Common::Units::GetCoords(pPlayer, &sUnitCoords);
+      ROOM* pDropRoom = ITEMS::Items::Drop::FindBestSpotToSpawnItem(D2Common::Units::UnitGetRoom(pPlayer), &sUnitCoords, &sDropCoords, 1, 1);
+      ITEMS::Items::Drop::DropItem(pGame, pPlayer, pCorpseItem, pDropRoom, sDropCoords.x, sDropCoords.y);
     }
 
-    uint32_t nGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0);
-    if (UnitGetType(pUnit) == UNIT_PLAYER) {
-      D2Common::Units::GetInventoryGoldLimit(pUnit);
+    uint32_t nGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, UNITSTAT_gold, 0);
+    if (UnitGetType(pPlayer) == UNIT_PLAYER) {
+      D2Common::Units::GetInventoryGoldLimit(pPlayer);
     }
 
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_gold, 0, 0);
-    ServerUnitGoldAmmountForDeadBody(pGame, pUnit, pCorpse, nGold, 1);
-    GAME::SCmd::SendCorpseAssignSender(pGame, GetGUIDInline(pUnit), GetGUIDInline(pCorpse), true);
-    return pCorpse;
+    D2Common::Stats::StatsEx::SetUnitStat(pPlayer, UNITSTAT_gold, 0, 0);
+    ServerUnitGoldAmmountForDeadBody(pGame, pPlayer, pDeadBody, nGold, 1);
+    GAME::SCmd::SendCorpseAssignSender(pGame, GetGUIDInline(pPlayer), GetGUIDInline(pDeadBody), true);
+    return pDeadBody;
 }
 
-static uint32_t __stdcall sPlrModesIsCorpseOwnedByPlayer(::SGAMEDATA * pGame, ::UNIT * pCorpseUnitRaw, ::UNIT * pUnit) {
+static uint32_t __stdcall sPlrModesIsCorpseOwnedByPlayer(::SGAMEDATA * pGame, ::UNIT * pDeadBody, ::UNIT * pPlayer) {
     ::UNIT* pCorpseOwner;
     uint32_t nPartyFlags;
-    if (!pUnit) {
+    if (!pPlayer) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x38d);
       exit(-1);
-    } else if (!pCorpseUnitRaw) {
+    } else if (!pDeadBody) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x38e);
       exit(-1);
     } else {
-      if (UnitGetType(pUnit) != UNIT_PLAYER) {
+      if (UnitGetType(pPlayer) != UNIT_PLAYER) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x38f);
         exit(-1);
       }
 
       {
-        D2InventoryStrc* pInventory = pCorpseUnitRaw->pInventory;
+        D2InventoryStrc* pInventory = pDeadBody->pInventory;
         nPartyFlags = D2Common::INVENTORY::Inventory::GetOwnerGUID(pInventory);
-        if (UnitGetId(pUnit) == nPartyFlags) {
+        if (UnitGetId(pPlayer) == nPartyFlags) {
           return 1;
         }
 
         pCorpseOwner = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, nPartyFlags);
         if (pCorpseOwner) {
-          nPartyFlags = UNIT::PlayerList::GetFlagsMasked(pCorpseOwner, pUnit, 1);
+          nPartyFlags = UNIT::PlayerList::GetFlagsMasked(pCorpseOwner, pPlayer, 1);
           return nPartyFlags;
         }
 

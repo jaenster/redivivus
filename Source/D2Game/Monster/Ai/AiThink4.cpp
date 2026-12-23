@@ -5088,9 +5088,9 @@ int32_t __fastcall DiabloDecideAction(D2AiGeneralStrc * pDiabloAiCtx, ::UNIT * p
 }
 
 // 1.14d mac: 002a7c1a
-BOOL __fastcall IsTargetWithinBossRange(::UNIT * pSource, ::UNIT * pTarget) {
+BOOL __fastcall IsTargetWithinBossRange(::UNIT * pUnit, ::UNIT * pTarget) {
     int32_t nY;
-    if (!pSource) {
+    if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x36c);
       exit(-1);
     } else {
@@ -5099,12 +5099,12 @@ BOOL __fastcall IsTargetWithinBossRange(::UNIT * pSource, ::UNIT * pTarget) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x36d);
         exit(-1);
       }
-      if (pSource->nAct != pTarget->nAct) {
+      if (pUnit->nAct != pTarget->nAct) {
         return 0;
       }
 
-      nY = D2Common::Units::GetYPosFromDynamicPathUnit(pSource);
-      nRange = GetCollisionDistanceFromXY(pTarget, D2Common::Units::GetXPosFromDynamicPathUnit(pSource), nY);
+      nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+      nRange = GetCollisionDistanceFromXY(pTarget, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), nY);
       return (uint32_t)(nRange < 0x3fc);
     }
 }
@@ -5122,18 +5122,18 @@ BOOL __fastcall IsTargetWithinBossRange(::UNIT * pSource, ::UNIT * pTarget) {
     int nCandidateCount = 0;
     int nBestRisk = 0;
     D2UnitNodeStrc** ppUnitNodes = pGame->pUnitNodes;
-    D2UnitNodeStrc* pNode = *ppUnitNodes;
+    D2UnitNodeStrc* pTargetNode = *ppUnitNodes;
     const int32_t nUnitPosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
     const int32_t nUnitPosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
     const eAct eUnitAct = pUnit->nAct;
     for (int nNodeListIdx = 0; nNodeListIdx < D2_MAX_PLAYERS; ++nNodeListIdx) {
-      if (pNode) {
-        if (!pNode->pUnit || UnitGetType(pNode->pUnit) != UNIT_PLAYER) {
+      if (pTargetNode) {
+        if (!pTargetNode->pUnit || UnitGetType(pTargetNode->pUnit) != UNIT_PLAYER) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x395);
           exit(-1);
         }
 
-        ::UNIT* pCandidate = pNode->pUnit;
+        ::UNIT* pCandidate = pTargetNode->pUnit;
         if (pfnCull(pUnit, pCandidate)) {
           int nRisk;
           if (pCandidate && UnitGetMode(pCandidate) != eD2PlayerAnimMode_ns::Dead && UnitGetMode(pCandidate) != Death) {
@@ -5148,23 +5148,23 @@ BOOL __fastcall IsTargetWithinBossRange(::UNIT * pSource, ::UNIT * pTarget) {
               pBestTarget = pCandidate;
             }
 
-            pNode = pNode->pPrev;
+            pTargetNode = pTargetNode->pPrev;
             ++nCandidateCount;
-            if (!pNode) {
+            if (!pTargetNode) {
               break;
             }
 
-            pCandidate = pNode->pUnit;
+            pCandidate = pTargetNode->pUnit;
             nRisk = CalcRiskAncientsAndDiablo(pGame, pUnit, pCandidate, pAi);
           }
         }
       }
 
-      pNode = *++ppUnitNodes;
+      pTargetNode = *++ppUnitNodes;
     }
 
-    while (pNode) {
-      ::UNIT* pCandidate = pNode->pUnit;
+    while (pTargetNode) {
+      ::UNIT* pCandidate = pTargetNode->pUnit;
       if (eUnitAct == pCandidate->nAct) {
         const int nRisk = CalcRiskAncientsAndDiablo(pGame, pUnit, pCandidate, pAi);
         if (nBestRisk < nRisk) {
@@ -5174,15 +5174,15 @@ BOOL __fastcall IsTargetWithinBossRange(::UNIT * pSource, ::UNIT * pTarget) {
         ++nCandidateCount;
       }
 
-      pNode = pNode->pPrev;
+      pTargetNode = pTargetNode->pPrev;
     }
 
-    pNode = ppUnitNodes[1];
+    pTargetNode = ppUnitNodes[1];
     ::UNIT* pSecondTarget = nullptr;
     int nSecondRisk = 0;
-    if (pNode) {
+    if (pTargetNode) {
       do {
-        ::UNIT* pCandidate = pNode->pUnit;
+        ::UNIT* pCandidate = pTargetNode->pUnit;
         if (eUnitAct == pCandidate->nAct) {
           const int nRisk = CalcRiskAncientsAndDiablo(pGame, pUnit, pCandidate, pAi);
           if (nSecondRisk < nRisk) {
@@ -5191,8 +5191,8 @@ BOOL __fastcall IsTargetWithinBossRange(::UNIT * pSource, ::UNIT * pTarget) {
           }
         }
 
-        pNode = pNode->pPrev;
-      } while (pNode);
+        pTargetNode = pTargetNode->pPrev;
+      } while (pTargetNode);
 
       if (pSecondTarget && GetCollisionDistanceFromXY(pSecondTarget, nUnitPosX, nUnitPosY) < 5 && !D2Common::Units::IsInMeleeRange(pUnit, pBestTarget, 0)) {
         D2DynamicPathStrc* pPath = pUnit->pPath.pDynamicPath;
@@ -8286,10 +8286,10 @@ void __fastcall ThinkAncientStatue(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPara
 }
 
 // 1.14d mac: 002af457
-BOOL __fastcall SelectTargetSameLevelFilter(::UNIT * pSelf, ::UNIT * pTarget) {
+BOOL __fastcall SelectTargetSameLevelFilter(::UNIT * pUnit, ::UNIT * pTarget) {
     eD2LevelId eSelfLevelId;
     eD2LevelId eTargetLevelId;
-    if (!pSelf) {
+    if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15ca);
       exit(-1);
     } else {
@@ -8298,7 +8298,7 @@ BOOL __fastcall SelectTargetSameLevelFilter(::UNIT * pSelf, ::UNIT * pTarget) {
         exit(-1);
       }
 
-      eSelfLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(pSelf));
+      eSelfLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(pUnit));
       eTargetLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(pTarget));
       return (uint32_t)(eSelfLevelId == eTargetLevelId);
     }

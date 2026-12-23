@@ -199,7 +199,7 @@
           "EDX:4"
         ],
         [
-          "nMessageOrKeyCode",
+          "id",
           "Stack[0x4]:4"
         ],
         [
@@ -242,7 +242,7 @@
           "EDX:4"
         ],
         [
-          "nMessageOrKeyCode",
+          "id",
           "Stack[0x4]:4"
         ],
         [

@@ -420,7 +420,7 @@
           "Stack[0x14]:4"
         ],
         [
-          "nItemLevel",
+          "nLevelId",
           "EDI:4"
         ]
       ]
@@ -3169,7 +3169,7 @@
           "Stack[0x1c]:4"
         ],
         [
-          "nItemsCountToGenerate",
+          "nMaxItems",
           "Stack[0x20]:4"
         ]
       ]

@@ -277,7 +277,7 @@ void SendBnserverIniFileTimeRequest();
 struct D2BNetGatewayAccessStr * __stdcall BnetLoadAndReturn();
 void __fastcall GetBnetIp(char * szText, int32_t nBufferOutputLength);
 // Returns current Battle.net connection state into output parameter. Validates param is non-null.
-void __fastcall GetConnectionState(uint32_t * pdwOutState);
+void __fastcall GetConnectionState(uint32_t * pState);
 int __fastcall SendLogonRequest(char * szUsername, char * szPassword);
 BOOL __stdcall WaitForLogonResponse();
 int __fastcall SendCreateAccountRequest(char * szUsername, char * szPassword);

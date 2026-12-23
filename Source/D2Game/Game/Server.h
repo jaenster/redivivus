@@ -391,7 +391,7 @@ uint8_t * NotifyBattleNetLoadComplete();
 int GetActiveGameCount();
 uint32_t __fastcall IsTokenValid(uint16_t nToken);
 void __stdcall InitAsBnetServer(struct D2BattleNetEventCallbackTable * pBnetCallbacks);
-void __stdcall QServerPutNewGameOnTokenList(uint32_t dwGameToken, uint16_t nToken);
+void __stdcall QServerPutNewGameOnTokenList(uint32_t dwGameToken, uint16_t wGameId);
 // Allocates a 16-bit server token from the global 1024-slot token array. Locks csTokenHash critical section, increments QServerNextToken_Maybe (wraps at 0x400), scans for first unused slot (value == 0), marks it as allocated (0xffffffff), and returns the token. If all slots occupied, returns without allocating (upper 16 bits zero).
 uint16_t __stdcall QServerGenerateToken();
 // Loads DRLG act and transitions client to state 2 (LoadingAct). Ensures act's dungeon generation is initialized, tells client to load act graphics/data, then advances connection state. Called after character validation during join flow.
@@ -452,7 +452,7 @@ void __fastcall MonsterIdToName(char * szText, int32_t nId);
 void __fastcall ObjectIdToName(char * szText, int32_t nId);
 void __fastcall ItemIdToName(char * szText, int32_t nId);
 void __fastcall MissileIdToname(char * szText, int32_t nId);
-void __fastcall ForEachClient(::SGAMEDATA * pGame, fpForEachClientFn fpFunction, void * pUnit);
+void __fastcall ForEachClient(::SGAMEDATA * pGame, fpForEachClientFn pfn, void * pUnit);
 void __stdcall LeaveCriticalSectionLastGameServer();
 void __stdcall SetFrameRate(int32_t nFrameRate);
 void __fastcall RemoveObject(struct SCLIENT * pClient, struct UNIT * pUnit);
@@ -483,8 +483,8 @@ BOOL __stdcall QServerExportGameStats(uint16_t nServerId, struct D2QServerGameSt
 int32_t __stdcall QServerFillServerTokenArray(uint16_t * pOutArray, int32_t nMaxCount);
 // Exports up to nMaxCount unit type+mode records into pOutBuffer from the game currently assigned to nServerId. Looks up the game token via DATA_LastGameServer[nServerId] under the global hash lock, locks the game, then iterates all 128 player-unit buckets calling GetTypeAndMode for each unit (output stride 0x34 bytes). Returns the number of units exported. Used by external server-management queries.
 int32_t __stdcall QServerExportUnitListByServerId(uint32_t nServerId, struct D2QServerUnitRecordStrc * pOutBuffer, int32_t nMaxCount);
-// Searches the game on nServerId for nCount specific units identified by (pClassIds[i], pOutBuffer[i]) pairs and exports their type+mode into pUnitTypes (stride 0xd). Uses FindUnitFromTable for each entry; non-player hits additionally call a PFN_UnitTypeToName_ARRAY dispatch. Returns the count of units found. Counterpart to QServerExportUnitListByServerId for targeted rather than bulk export.
-int32_t __stdcall QServerFindUnitsAndExportByServerId(uint16_t nServerId, int32_t nCount, struct D2QServerUnitRecordStrc * pUnitTypes, uint32_t * pClassIds, void * pOutBuffer);
+// Searches the game on nServerId for nCount specific units identified by (peTOUs[i], pOutBuffer[i]) pairs and exports their type+mode into pUnitTypes (stride 0xd). Uses FindUnitFromTable for each entry; non-player hits additionally call a PFN_UnitTypeToName_ARRAY dispatch. Returns the count of units found. Counterpart to QServerExportUnitListByServerId for targeted rather than bulk export.
+int32_t __stdcall QServerFindUnitsAndExportByServerId(uint16_t nServerId, int32_t nCount, struct D2QServerUnitRecordStrc * pUnitTypes, uint32_t * peTOUs, void * pOutBuffer);
 // Aggregates unit statistics across all active games in the global token table. For each game, iterates all 128 unit buckets and counts: players (bucket-type 0, increments pBucketCountdown[3]) and objects/monsters at bucket offset 0x19 (increments pBucketCountdown[1]). Also increments pBucketCountdown[0] per game found. Used for server-capacity and monitoring queries.
 void __stdcall QServerCountObjectsAndPlayersAllGames(int32_t * pBucketCountdown);
 // Iterates every token slot in the game-server token table and, for each live game, sends a message to all connected clients. nMsgType==1 sends a structured 0x5A event packet (category 4, event 0xF, payload dwEventPayload) via BroadcastEventMessage. Any other type sends the raw pszMessage string via ChatBroadcastMessageToAllClients, truncating to 255 bytes if needed. Locks and unlocks each game around the send.

@@ -63,13 +63,13 @@ void __fastcall PlayerSaveEnableSaveFileWriting(BOOL bEnable) {
 }
 
 ACT * __stdcall QServerGetActFromFirstActiveGame(int32_t nActIndex) {
-    ::SGAMEDATA* pFirstGame = GAME::Server::QServerGetFirstActiveGame();
-    if (!pFirstGame) {
+    ::SGAMEDATA* pGame = GAME::Server::QServerGetFirstActiveGame();
+    if (!pGame) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x69);
       exit(-1);
     }
 
-    ACT* pAct = pFirstGame->pAct[nActIndex];
+    ACT* pAct = pGame->pAct[nActIndex];
     GAME::Server::LeaveCriticalSectionLastGameServer();
     return pAct;
 }
@@ -100,14 +100,14 @@ int __stdcall QServerCountMonstersInFirstActiveGame() {
     return nMonsterCount;
 }
 
-ROOM * __stdcall QServerFindRoomInFirstActiveGame(uint8_t byActIndex, int32_t nSubtileX, int32_t nSubtileY) {
+ROOM * __stdcall QServerFindRoomInFirstActiveGame(uint8_t bAct, int32_t nSubtileX, int32_t nSubtileY) {
     ::SGAMEDATA* pFirstGame = GAME::Server::QServerGetFirstActiveGame();
-    if (byActIndex >= 5) {
+    if (bAct >= 5) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8d);
       exit(-1);
     }
 
-    ROOM* pFoundRoom = D2Common::DUNGEON::Dungeon::FindRoomBySubtileCoordinates(pFirstGame->pAct[byActIndex], nSubtileX, nSubtileY);
+    ROOM* pFoundRoom = D2Common::DUNGEON::Dungeon::FindRoomBySubtileCoordinates(pFirstGame->pAct[bAct], nSubtileX, nSubtileY);
     GAME::Server::LeaveCriticalSectionLastGameServer();
     return pFoundRoom;
 }

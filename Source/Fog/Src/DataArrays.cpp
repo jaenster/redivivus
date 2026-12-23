@@ -164,18 +164,18 @@ void __fastcall ArrayFreeAtIndex(D2DataArrayStrc * pDataArray, int nHandle) {
     pDataArray->nTotalCount--;
 }
 
-void __fastcall FillArrayWithRandomInts(int nArrayOffset, uint32_t * pArrayData, double fLinearPercent, int nElementSize, int nCount, int nMaxValue) {
-    if (nElementSize != 1 && nElementSize != 2 && nElementSize != 4) {
+void __fastcall FillArrayWithRandomInts(int nGammaValue, uint32_t * pArrayData, double flPercentLinear, int nGammaTableEntrySize, int nCount, int nMaxValue) {
+    if (nGammaTableEntrySize != 1 && nGammaTableEntrySize != 2 && nGammaTableEntrySize != 4) {
       ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0xe);
       exit(-1);
     }
 
-    if (nArrayOffset < 0) {
+    if (nGammaValue < 0) {
       ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0xf);
       exit(-1);
     }
 
-    if (!(fLinearPercent >= 0.0 && fLinearPercent <= 100.0)) {
+    if (!(flPercentLinear >= 0.0 && flPercentLinear <= 100.0)) {
       ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x10);
       exit(-1);
     }
@@ -183,17 +183,17 @@ void __fastcall FillArrayWithRandomInts(int nArrayOffset, uint32_t * pArrayData,
     uint8_t* pByteOut = (uint8_t*)pArrayData;
     uint16_t* pWordOut = (uint16_t*)pArrayData;
     uint32_t* pDwordOut = pArrayData;
-    double fCurveWeight = 100.0 - fLinearPercent;
-    double fLinearScale = (double)nArrayOffset / 100.0;
-    double fCurveExponent = 100.0 / (double)nArrayOffset;
+    double fCurveWeight = 100.0 - flPercentLinear;
+    double fLinearScale = (double)nGammaValue / 100.0;
+    double fCurveExponent = 100.0 / (double)nGammaValue;
     double fLast = (double)nCount - 1.0;
     double fMax = (double)nMaxValue;
     for (double fIndex = 0.0; fIndex <= fLast; fIndex += 1.0) {
       double fLinear = fIndex * fLinearScale * fMax / fLast;
       double fClamped = fLinear < fMax ? fLinear : fMax;
       double fCurve = pow(fIndex / fLast, fCurveExponent);
-      int nOutValue = (int)((fClamped * fLinearPercent + fCurve * fMax * fCurveWeight) / 100.0);
-      switch (nElementSize) {
+      int nOutValue = (int)((fClamped * flPercentLinear + fCurve * fMax * fCurveWeight) / 100.0);
+      switch (nGammaTableEntrySize) {
         case 1:
           *pByteOut = (uint8_t)nOutValue;
           pByteOut++;

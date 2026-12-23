@@ -54,23 +54,23 @@ BOOL __stdcall IsInitializedForNpcSpeechItem() {
 }
 
 // 1.14d mac: 000939b3
-BOOL __fastcall ParseStreamWavHeader(D2SoundsTxt * pSoundStream) {
+BOOL __fastcall ParseStreamWavHeader(D2SoundsTxt * pHeader) {
     WAVEFORMATEX sWaveFormat;
-    if (pSoundStream->eDataState != 2) {
+    if (pHeader->eDataState != 2) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5d);
       exit(-1);
     }
 
-    uint32_t nBufSize = pSoundStream->dwWaveSize;
-    int* pWavData = D2Sound::Src::D2SoundSmp::ParseWavHeader((int*)pSoundStream->pbWaveData, &nBufSize, &sWaveFormat);
+    uint32_t nBufSize = pHeader->dwWaveSize;
+    int* pWavData = D2Sound::Src::D2SoundSmp::ParseWavHeader((int*)pHeader->pbWaveData, &nBufSize, &sWaveFormat);
     if (pWavData && sWaveFormat.wBitsPerSample == 0x10 && sWaveFormat.nSamplesPerSec == 0x5622) {
-      pSoundStream->pWavData = pWavData;
-      pSoundStream->nWavDataSize = nBufSize;
-      pSoundStream->Stereo = sWaveFormat.nChannels == 2;
+      pHeader->pWavData = pWavData;
+      pHeader->nWavDataSize = nBufSize;
+      pHeader->Stereo = sWaveFormat.nChannels == 2;
       return 1;
     }
 
-    pSoundStream->bFileNotFound = 1;
+    pHeader->bFileNotFound = 1;
     return 0;
 }
 
@@ -375,14 +375,14 @@ static TSOUNDCHANNEL * __stdcall sFindAvailableChannel(TSOUNDINST * pSound, int 
     return pBestChannel;
 }
 
-// Recomputes and re-applies a positional sound channel's mixing state (__fastcall, ECX=pSoundChannel). Reads the channel's sound descriptor (pSoundChannel[2]) and its sounds.txt line; halts via Fog::ErrorManager if descriptor is null. Computes effective volume by chaining music/master volume, per-channel left/right multipliers (skipping certain reserved sound-id ranges and Solo lines), and positional bias from the mixer. If the new volume and the descriptor's 3D position (offsets 0xC/0x10/0x14/0x20) match the channel's cached copy (pSoundChannel[3..7]) it returns 0 early (no change); otherwise distance-attenuates volume via falloff min/max, calls CalcVolumeAndPan/SetPan/Set3DPosition/SetEaxObstruction/SetVolume, caches the new pos+volume into the channel, and returns the descriptor pointer. Side-effects: drives the underlying audio mixer sample.
-void __fastcall UpdateChannelParams(TSOUNDCHANNEL * pSoundChannel) {
-    if (!pSoundChannel->ptInst) {
+// Recomputes and re-applies a positional sound channel's mixing state (__fastcall, ECX=pChannel). Reads the channel's sound descriptor (pChannel[2]) and its sounds.txt line; halts via Fog::ErrorManager if descriptor is null. Computes effective volume by chaining music/master volume, per-channel left/right multipliers (skipping certain reserved sound-id ranges and Solo lines), and positional bias from the mixer. If the new volume and the descriptor's 3D position (offsets 0xC/0x10/0x14/0x20) match the channel's cached copy (pChannel[3..7]) it returns 0 early (no change); otherwise distance-attenuates volume via falloff min/max, calls CalcVolumeAndPan/SetPan/Set3DPosition/SetEaxObstruction/SetVolume, caches the new pos+volume into the channel, and returns the descriptor pointer. Side-effects: drives the underlying audio mixer sample.
+void __fastcall UpdateChannelParams(TSOUNDCHANNEL * pChannel) {
+    if (!pChannel->ptInst) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1e7);
       exit(-1);
     }
 
-    TSOUNDINST* pActiveSound = pSoundChannel->ptInst;
+    TSOUNDINST* pActiveSound = pChannel->ptInst;
     const D2SoundPositionStrc* pPosition = &pActiveSound->sPosition;
     D2SoundsTxt* pSoundsTxt = D2Client::Sound::SoundHdr::SoundsGetLineBySoundId(pActiveSound->nSoundId);
     float fFalloffMin = D2Client::Sound::SoundHdr::GetFalloffMin(pActiveSound->nSoundId);
@@ -407,17 +407,17 @@ void __fastcall UpdateChannelParams(TSOUNDCHANNEL * pSoundChannel) {
       int nMixer = D2Sound::Src::D2SoundFast::GetSoundMixer();
       if ((nMixer == 1 || nMixer == 2) && D2Sound::Src::D2SoundFast::GetPositionalBias() != 50) {
         int nBias = (D2Sound::Src::D2SoundFast::GetPositionalBias() * 2 - 100) / 3;
-        if (pSoundChannel->pSoundSmp && nBias > 0) {
+        if (pChannel->pSoundSmp && nBias > 0) {
           nVolume = (0xff - nBias * 0xff / 50) * nVolume / 0xff;
         }
 
-        if (pSoundChannel->nChannelType & 2 && nBias < 0) {
+        if (pChannel->nChannelType & 2 && nBias < 0) {
           nVolume = (nBias * 0xff / 50 + 0xff) * nVolume / 0xff;
         }
       }
     }
 
-    if (nVolume == pSoundChannel->nLastVolume && pActiveSound->fUnitDistance == pSoundChannel->dwLastEaxObstruction && !memcmp(pPosition, &pSoundChannel->sLastPosition, sizeof(D2SoundPositionStrc))) {
+    if (nVolume == pChannel->nLastVolume && pActiveSound->fUnitDistance == pChannel->dwLastEaxObstruction && !memcmp(pPosition, &pChannel->sLastPosition, sizeof(D2SoundPositionStrc))) {
       return;
     }
 
@@ -433,23 +433,23 @@ void __fastcall UpdateChannelParams(TSOUNDCHANNEL * pSoundChannel) {
     float fX = pPosition->fX * 0.0031250000465661287;
     float fY = pPosition->fY * 0.0031250000465661287;
     float fZ = pPosition->fZ * 0.0031250000465661287;
-    if (!pSoundChannel->nChannelType) {
+    if (!pChannel->nChannelType) {
       int nPanVolume;
       uint32_t nPan;
       D2Sound::Src::D2SoundSmp::CalcVolumeAndPan((uint32_t*)&nPanVolume, &nPan, fX, fY, fZ);
-      D2Sound::Src::D2SoundSmp::SetPan(pSoundChannel->pSoundSmp, nPan);
+      D2Sound::Src::D2SoundSmp::SetPan(pChannel->pSoundSmp, nPan);
       nFinalVolume = nPanVolume * nFinalVolume / 0xff;
     }
 
-    if (pSoundChannel->nChannelType & 2) {
-      D2Sound::Src::D2SoundSmp::Set3DPosition(pSoundChannel->pSoundSmp, fX, fY, fZ);
+    if (pChannel->nChannelType & 2) {
+      D2Sound::Src::D2SoundSmp::Set3DPosition(pChannel->pSoundSmp, fX, fY, fZ);
     }
 
-    D2Sound::Src::D2SoundSmp::SetEaxObstruction(pSoundChannel->pSoundSmp, pActiveSound->fUnitDistance);
-    D2Sound::Src::D2SoundSmp::SetVolume(pSoundChannel->pSoundSmp, nFinalVolume);
-    pSoundChannel->sLastPosition = *pPosition;
-    pSoundChannel->nLastVolume = nVolume;
-    pSoundChannel->dwLastEaxObstruction = pActiveSound->fUnitDistance;
+    D2Sound::Src::D2SoundSmp::SetEaxObstruction(pChannel->pSoundSmp, pActiveSound->fUnitDistance);
+    D2Sound::Src::D2SoundSmp::SetVolume(pChannel->pSoundSmp, nFinalVolume);
+    pChannel->sLastPosition = *pPosition;
+    pChannel->nLastVolume = nVolume;
+    pChannel->dwLastEaxObstruction = pActiveSound->fUnitDistance;
 }
 
 static inline BOOL SOUND_SetSoundMixerInline(int32_t nMixer) {

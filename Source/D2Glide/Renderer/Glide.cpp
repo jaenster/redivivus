@@ -1130,40 +1130,40 @@ void __fastcall ClearScreen(BOOL bPartial) {
     (*GLIDEDLL_grBufferClear_12)(0, '\0', 0);
 }
 
-static inline void __stdcall sCalcScreenBounds(int32_t nViewportMode, int32_t nScreenPanels, RECT * pnBounds, int * pnXOffset) {
-    if (!pnBounds) {
+static inline void __stdcall sCalcScreenBounds(int32_t nViewportMode, int32_t nScreenPanels, RECT * prClip, int * pnXScrollOffset) {
+    if (!prClip) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x54);
         exit(-1);
     }
 
-    pnBounds->left = 0;
-    pnBounds->right = RENDERER_nWindowWidth;
-    pnBounds->top = 0;
-    pnBounds->bottom = RENDERER_nWindowHeight - 0x2f;
+    prClip->left = 0;
+    prClip->right = RENDERER_nWindowWidth;
+    prClip->top = 0;
+    prClip->bottom = RENDERER_nWindowHeight - 0x2f;
     if (!nViewportMode) {
-        pnBounds->left = -0x20;
-        pnBounds->bottom += 0x20;
+        prClip->left = -0x20;
+        prClip->bottom += 0x20;
         if (nScreenPanels == 1) {
-            pnBounds->right += -(RENDERER_nWindowWidth / 2);
+            prClip->right += -(RENDERER_nWindowWidth / 2);
         } else if (nScreenPanels == 2) {
-            pnBounds->left = RENDERER_nWindowWidth / 2 - 0x20;
+            prClip->left = RENDERER_nWindowWidth / 2 - 0x20;
         }
     } else {
-        if (!pnXOffset) {
+        if (!pnXScrollOffset) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x68);
             exit(-1);
         }
 
         int nQuarterWidth = RENDERER_nWindowWidth / 4;
         if (nScreenPanels == 1) {
-            *pnXOffset = -nQuarterWidth;
+            *pnXScrollOffset = -nQuarterWidth;
         } else if (nScreenPanels == 2) {
-            *pnXOffset = nQuarterWidth;
+            *pnXScrollOffset = nQuarterWidth;
         } else {
             return;
         }
-        pnBounds->right -= nQuarterWidth;
-        pnBounds->left += nQuarterWidth;
+        prClip->right -= nQuarterWidth;
+        prClip->left += nQuarterWidth;
     }
 }
 
@@ -1396,26 +1396,26 @@ static int32_t __stdcall DrawWallTilePerspective(D2TileLibraryEntryStrc * pTile,
 
     nPosY <<= 13;
     nPosX <<= 13;
-    int nDirection = pTile->nDirection;
-    if (nDirection < 0 || nDirection > 9) {
+    int nType = pTile->nDirection;
+    if (nType < 0 || nType > 9) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1b4);
         exit(-1);
     }
 
     for (int i = 0; i < pTile->nSubTiles; ++i) {
-        int nCol = pTile->ptCompArray[i].nOffsetX >> 5;
+        int nOffsetX = pTile->ptCompArray[i].nOffsetX >> 5;
         int nHeight = pTile->ptCompArray[i].nOffsetY;
-        if (nCol < 0 || nCol > 4) {
+        if (nOffsetX < 0 || nOffsetX > 4) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1bc);
             exit(-1);
         }
 
-        int nX0 = gaGlideWallCornerTable[nDirection][nCol].nX + nPosX;
-        int nY0 = gaGlideWallCornerTable[nDirection][nCol].nY + nPosY;
-        int nZ0 = gaGlideWallCornerTable[nDirection][nCol].nZ - nHeight;
-        int nX1 = gaGlideWallCornerTable[nDirection][nCol + 1].nX + nPosX;
-        int nY1 = gaGlideWallCornerTable[nDirection][nCol + 1].nY + nPosY;
-        int nZ1 = gaGlideWallCornerTable[nDirection][nCol + 1].nZ - nHeight;
+        int nX0 = gaGlideWallCornerTable[nType][nOffsetX].nX + nPosX;
+        int nY0 = gaGlideWallCornerTable[nType][nOffsetX].nY + nPosY;
+        int nZ0 = gaGlideWallCornerTable[nType][nOffsetX].nZ - nHeight;
+        int nX1 = gaGlideWallCornerTable[nType][nOffsetX + 1].nX + nPosX;
+        int nY1 = gaGlideWallCornerTable[nType][nOffsetX + 1].nY + nPosY;
+        int nZ1 = gaGlideWallCornerTable[nType][nOffsetX + 1].nZ - nHeight;
         int nScreenX;
         int nScreenY;
 
@@ -1440,8 +1440,8 @@ static int32_t __stdcall DrawWallTilePerspective(D2TileLibraryEntryStrc * pTile,
             int nMidY = (nY0 + nY1) >> 1;
             int nMidZ = (nZ0 + nZ1) >> 1;
             uint32_t aColors[3];
-            aColors[0] = pLight[nCol];
-            aColors[2] = pLight[nCol + 1];
+            aColors[0] = pLight[nOffsetX];
+            aColors[2] = pLight[nOffsetX + 1];
             int nMixA = (uint8_t)(((uint8_t)(aColors[2] >> 24) + (uint8_t)(aColors[0] >> 24)) >> 1);
             int nMixR = (uint8_t)(((uint8_t)(aColors[2] >> 16) + (uint8_t)(aColors[0] >> 16)) >> 1);
             int nMixG = (uint8_t)(((uint8_t)(aColors[2] >> 8) + (uint8_t)(aColors[0] >> 8)) >> 1);

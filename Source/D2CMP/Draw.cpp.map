@@ -300,11 +300,11 @@
           "Stack[0x4]:4"
         ],
         [
-          "nStartIndex",
+          "PaletteStartEntry",
           "Stack[0x8]:4"
         ],
         [
-          "nEndIndex",
+          "PaletteEndEntry",
           "Stack[0xc]:4"
         ]
       ]

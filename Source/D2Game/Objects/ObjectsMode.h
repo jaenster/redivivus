@@ -122,10 +122,10 @@ void __fastcall ShrinesWarpingShrineFunc(struct D2ObjectOperateFnArg * pArgument
 void __fastcall ShrinesExplodingShrineFunc(struct D2ObjectOperateFnArg * pArguments, struct D2ShrinesTxt * pTxtShrines);
 // Object operate handler for a Poison shrine. Using the shrine unit's seed, spawns dwArg0..dwArg1 random potion items ("gpm" item code) at the best free spot near the attacker via FindBestSpotToSpawnItem + CreateItemInstance (quantity 1, DOUPDATE). Then fires 6 poison missiles in a fixed offset spread (the aMissileOffsets ring) centered on the shrine, with skill level scaled by attacker level/5 (clamped 1..8). Side effect: advances the shrine seed.
 void __fastcall ShrinesPoisonShrineFunc(struct D2ObjectOperateFnArg * pArguments, struct D2ShrinesTxt * pTxtShrines);
-void __fastcall ShrinesCombatBoostFunc(struct D2ObjectOperateFnArg * pArguments, struct D2ShrinesTxt * pTxtShrines);
+void __fastcall ShrinesCombatBoostFunc(struct D2ObjectOperateFnArg * pArguments, struct D2ShrinesTxt * pShrineData);
 void __fastcall ShrineOnStaminaExpire(struct UNIT * pUnit, eD2States eState, struct D2StatListExStrc * pStatList);
-void __fastcall ShrinesStaminaBoostFunc(struct D2ObjectOperateFnArg * pArguments, struct D2ShrinesTxt * pTxtShrines);
-void __fastcall ShrinesStatBoostFunc(struct D2ObjectOperateFnArg * pArguments, struct D2ShrinesTxt * pTxtShrines);
+void __fastcall ShrinesStaminaBoostFunc(struct D2ObjectOperateFnArg * pArguments, struct D2ShrinesTxt * pShrineData);
+void __fastcall ShrinesStatBoostFunc(struct D2ObjectOperateFnArg * pArguments, struct D2ShrinesTxt * pShrineData);
 void __fastcall SkillsUpdatePassivesAndPetsThunk(::SGAMEDATA * pGame, struct UNIT * pUnit);
 void __fastcall ShrineOnSkillExpire(struct UNIT * pUnit, eD2States eState, struct D2StatListExStrc * pStatList);
 void __fastcall ShrinesSkillBoostFunc(struct D2ObjectOperateFnArg * pArguments, struct D2ShrinesTxt * pTxtShrines);
@@ -151,9 +151,9 @@ BOOL __fastcall OperateFuncPortalToAct4(struct D2ObjectOperateFnArg * pOperation
 void __fastcall ObjmodeClearObjectUnitLink(::SGAMEDATA * pGame, struct UNIT * pUnit, struct UNIT * pObject);
 // Object operate-handler #15: a player activating a town/level portal object. Validates the attacker (not trading/busy, hostility/party checks vs portal owner, 5s hostile-attack cooldown). For a blue town portal (objclass 0x3b) it spawns/locates the destination level via Dungeon::SpawnUnit and checks the matching quest-completion flag; otherwise teleports to the linked portal unit's position. Finds free destination coordinates (GetFreeCoordinatesWithNeighboorRooms), relocates the attacker (RelocateUnit) and broadcasts a 0x0D PlayerStop. For a red portal (objclass 0x3c) consumes/frees both portal endpoints (Arreat-summit special-case) or schedules a close event. Sets UNIT_STATE_JUST_PORTALED and a 0x4b-frame stat-list cooldown. Halts with an unrecoverable error if relocation fails. Always returns FALSE.
 // @sourcefile .\OBJECTS\ObjMode.cpp
-BOOL __fastcall OperateFuncPortal(struct D2ObjectOperateFnArg * pOperation);
+BOOL __fastcall OperateFuncPortal(struct D2ObjectOperateFnArg * pObjectParam);
 // Object-operate callback that activates a portal object (e.g. Duriel's lair portal or a Rift). Only processes UNIT_PLAYER attackers; halts otherwise. Sets portal flags |= 5 on the victim object. Determines destination level (LEVEL_DurielsLair for classId 100, or Components[0] for classId 0x179). Calls SpawnUnit on the destination act, finds free collision-safe coordinates, then relocates the attacking player to that position via RelocateUnit. Halts with an internal error if the act index is out of range, no room is found, or relocation fails.
-BOOL __fastcall OperateFuncActivatePortalObject(struct D2ObjectOperateFnArg * pOperation);
+BOOL __fastcall OperateFuncActivatePortalObject(struct D2ObjectOperateFnArg * pObjectParam);
 // Object operate callback invoked when a player interacts with a waypoint object. Unlocks the corresponding waypoint in the player's per-difficulty save data via FindWaypointIdByLevelId/EnableWaypoint, then either plays the activation animation (if the object is in Death/Neutral mode) or opens the waypoint menu packet (NET_D2GS_SERVER_Send_0x63_WaypointMenu) and sets the player's interact-info if the player is idle/walking and not trade-busy.
 // @sourcefile .\OBJECTS\ObjMode.cpp
 BOOL __fastcall OperateFuncActivateWaypoint(struct D2ObjectOperateFnArg * pOperation);
@@ -182,7 +182,7 @@ BOOL __fastcall OperateFuncActivateHealingWell(struct D2ObjectOperateFnArg * pOp
 struct UNIT * __fastcall SpawnDrop(::SGAMEDATA * pGame, struct UNIT * pUnit, uint32_t sCode, eD2ItemQuality eItemQuality);
 struct UNIT * __fastcall ObjmodeDropItemAtPosition(::SGAMEDATA * pGame, struct UNIT * pUnit, int32_t nItemClassId, eD2ItemTypes eItemType);
 // Server-side loot roll for an opened chest object. Resolves the chest's room level, determines act and difficulty-scaled monster level tier, selects the appropriate treasure class via RollTreasureClass, and calls RollItemToDrop to generate up to 6 drop items. Returns the first dropped item unit, or NULL on any lookup failure.
-struct UNIT * * __fastcall RollChestDrops(struct D2ObjectOperateFnArg * pUnitKill, eD2ItemQuality eQuality);
+struct UNIT * * __fastcall RollChestDrops(struct D2ObjectOperateFnArg * pObjectParam, eD2ItemQuality eQuality);
 // Drives the death/destruction sequence of an object unit based on its current animation mode. In Neutral mode, schedules a death event 10 frames out. In Walk mode, increments a hit-count component; on the first hit triggers a proximity effect and re-schedules; on the second hit rolls chest drops and schedules the final death animation. In Run mode, marks the unit destroyed immediately (update flag 4). No-ops for any other mode.
 void __fastcall KillUnit(::SGAMEDATA * pGame, struct UNIT * pUnit);
 // Object operate callback for missile-killed barrel/urn-type objects. Early-exits if the victim is not already in Death mode. Rolls three gold drops via RollChestDrops, then queries the victim's max HP and MP char-codes: for each non-zero code it stores dwDropItemCode and calls RewardItemToDrop twice (HP then MP). After drops, either queues an open animation (Mode[1] flag) or marks the object destroyed and clears UNITFLAG_TARGETABLE. Halts with an error if char-codes are unexpectedly zero.

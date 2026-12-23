@@ -1154,7 +1154,7 @@
           "EDI:4"
         ],
         [
-          "nFunctionId",
+          "bTrapType",
           "Stack[0x4]:1"
         ]
       ]
@@ -2027,7 +2027,7 @@
           "ECX:4"
         ],
         [
-          "pTxtShrines",
+          "pShrineData",
           "EDX:4"
         ]
       ]
@@ -2105,7 +2105,7 @@
           "ECX:4"
         ],
         [
-          "pTxtShrines",
+          "pShrineData",
           "EDX:4"
         ]
       ]
@@ -2141,7 +2141,7 @@
           "ECX:4"
         ],
         [
-          "pTxtShrines",
+          "pShrineData",
           "EDX:4"
         ]
       ]
@@ -2940,7 +2940,7 @@
       "dh": "d20377d7",
       "paramStorage": [
         [
-          "pOperation",
+          "pObjectParam",
           "ECX:4"
         ]
       ]
@@ -2983,7 +2983,7 @@
       "dh": "1d1ba105",
       "paramStorage": [
         [
-          "pOperation",
+          "pObjectParam",
           "ECX:4"
         ]
       ]
@@ -3864,7 +3864,7 @@
       "dh": "f7d20e7f",
       "paramStorage": [
         [
-          "pUnitKill",
+          "pObjectParam",
           "ECX:4"
         ],
         [
@@ -4343,7 +4343,7 @@
           "EDX:4"
         ],
         [
-          "eTimerType",
+          "eEventType",
           "Stack[0x4]:4"
         ]
       ]

@@ -1371,9 +1371,9 @@ void __fastcall SendRemoveItemDisplayPacket0x92(::SGAMEDATA * pGame, ::UNIT * pU
 void __fastcall TradeRestoreInventoryFromBackup(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     int i;
     short int* pSavePtr;
-    D2TradeRecordStrc* pTradeCopy;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-    if (!pPlayerData) {
+    D2TradeRecordStrc* pTradeRecord;
+    D2UnitDataPlayerStrc* pPlayerInfo = D2Common::Units::GetPlayerData(pUnit);
+    if (!pPlayerInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x880);
       exit(-1);
     } else {
@@ -1384,14 +1384,14 @@ void __fastcall TradeRestoreInventoryFromBackup(::SGAMEDATA * pGame, ::UNIT * pU
         i++;
       } while (i < 0xd);
 
-      pTradeCopy = pPlayerData->pTradeCopyInventory;
-      if (!pTradeCopy) {
+      pTradeRecord = pPlayerInfo->pTradeCopyInventory;
+      if (!pTradeRecord) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x888);
         exit(-1);
       }
 
       GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_PERIODICSTATS, 0);
-      PlayerSave::PlrSaveDispatchItemLoadByFormat(pGame, pUnit, pTradeCopy->pSaveBuffer, 0x60, 0x2000, 0, (uint32_t*)&pSavePtr);
+      PlayerSave::PlrSaveDispatchItemLoadByFormat(pGame, pUnit, pTradeRecord->pSaveBuffer, 0x60, 0x2000, 0, (uint32_t*)&pSavePtr);
       iInvPage = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0);
       uD2UnitMode t1_c1 = pUnit->eAnimMode;
       if (!(iInvPage > 0 && t1_c1.ePlayerMode != Death && t1_c1.ePlayerMode != eD2PlayerAnimMode_ns::Dead)) {
@@ -1399,7 +1399,7 @@ void __fastcall TradeRestoreInventoryFromBackup(::SGAMEDATA * pGame, ::UNIT * pU
       }
 
       UNIT::Party::ChangeGoldForPlayer(pUnit, UNITSTAT_gold, -iInvPage);
-      UNIT::Party::ChangeGoldForPlayer(pUnit, UNITSTAT_gold, pTradeCopy->nGold);
+      UNIT::Party::ChangeGoldForPlayer(pUnit, UNITSTAT_gold, pTradeRecord->nGold);
       return;
     }
 }
@@ -1736,7 +1736,7 @@ uint32_t __fastcall PlrTradeCheckAndInitiateTrade(::SGAMEDATA * pGame, ::UNIT * 
     UNIT_TYPE eInteractType;
     D2ItemsTxt* pItemTxt;
     uint32_t bTradeAllowed;
-    D2UnitDataPlayerStrc* pSelfData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerInfo1 = D2Common::Units::GetPlayerData(pUnit);
     _bInteractValid = UNIT::SUnit::GetInteractInfo(pUnit, &eInteractType, &dwInteractGUID);
     if (_bInteractValid) {
       if (eInteractType != UNIT_PLAYER) {
@@ -1765,13 +1765,13 @@ uint32_t __fastcall PlrTradeCheckAndInitiateTrade(::SGAMEDATA * pGame, ::UNIT * 
         if (dwOtherDeadFlag) {
           return 0;
         }
-        if (!pSelfData->pTradeCopyInventory) {
+        if (!pPlayerInfo1->pTradeCopyInventory) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd3c);
           exit(-1);
         }
   
         bTradeAllowed = 1;
-        if (pSelfData->dwTradeState == 4) {
+        if (pPlayerInfo1->dwTradeState == 4) {
           bTradeAllowed = 0;
         }
         if (pItemUnit && UnitGetType(pItemUnit) == UNIT_ITEM) {
@@ -1802,7 +1802,7 @@ uint32_t __fastcall PlrTradeCheckAndInitiateTrade(::SGAMEDATA * pGame, ::UNIT * 
           pUnit->eUnitFlagsEx |= 0x400000;
         }
   
-        pSelfData->dwTradeState = 7;
+        pPlayerInfo1->dwTradeState = 7;
         pOtherData->dwTradeState = 7;
         GAME::Event::SetEvent(pGame, pUnit, 0xd, pGame->dwGameFrame + 1, 0, 0);
         GAME::Event::SetEvent(pGame, pOtherUnit, 0xd, pGame->dwGameFrame + 1, 0, 0);
@@ -1815,7 +1815,7 @@ uint32_t __fastcall PlrTradeCheckAndInitiateTrade(::SGAMEDATA * pGame, ::UNIT * 
   
     }
 
-    return (uint32_t)(pSelfData->dwTradeState <= 4);
+    return (uint32_t)(pPlayerInfo1->dwTradeState <= 4);
 }
 
 // 1.14d mac: 00212834

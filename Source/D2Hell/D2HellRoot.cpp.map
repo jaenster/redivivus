@@ -263,7 +263,7 @@
           "Stack[0x4]:4"
         ],
         [
-          "nBytesToRead",
+          "dwBytesToRead",
           "Stack[0x8]:4"
         ]
       ]
@@ -1493,7 +1493,7 @@
           "ECX:4"
         ],
         [
-          "nLen",
+          "dwSize",
           "EDX:4"
         ]
       ]

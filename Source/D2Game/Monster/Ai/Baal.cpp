@@ -139,18 +139,18 @@ static ::UNIT * __stdcall sSelectTargetBaal(::SGAMEDATA * pGame, int * pBestScor
     int nBestRisk = 0;
     int nCandidateCount = 0;
     D2UnitNodeStrc** ppUnitNodes = pGame->pUnitNodes;
-    D2UnitNodeStrc* pNode = *ppUnitNodes;
+    D2UnitNodeStrc* pTargetNode = *ppUnitNodes;
     const int32_t nUnitPosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit2);
     const int32_t nUnitPosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit2);
     const eAct eUnitAct = pUnit2->nAct;
     for (int nNodeListIdx = 0; nNodeListIdx < D2_MAX_PLAYERS; ++nNodeListIdx) {
-      if (pNode) {
-        if (!pNode->pUnit || UnitGetType(pNode->pUnit) != UNIT_PLAYER) {
+      if (pTargetNode) {
+        if (!pTargetNode->pUnit || UnitGetType(pTargetNode->pUnit) != UNIT_PLAYER) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb3);
           exit(-1);
         }
 
-        ::UNIT* pCandidate = pNode->pUnit;
+        ::UNIT* pCandidate = pTargetNode->pUnit;
         if (pfnCull(pUnit2, pCandidate)) {
           int nRisk;
           if (pCandidate && UnitGetMode(pCandidate) != eD2PlayerAnimMode_ns::Dead && UnitGetMode(pCandidate) != Death) {
@@ -165,23 +165,23 @@ static ::UNIT * __stdcall sSelectTargetBaal(::SGAMEDATA * pGame, int * pBestScor
               pBestTarget = pCandidate;
             }
 
-            pNode = pNode->pPrev;
+            pTargetNode = pTargetNode->pPrev;
             ++nCandidateCount;
-            if (!pNode) {
+            if (!pTargetNode) {
               break;
             }
 
-            pCandidate = pNode->pUnit;
+            pCandidate = pTargetNode->pUnit;
             nRisk = sRiskAssignmentBaal(pUnit2, pCandidate, pAnchorData);
           }
         }
       }
 
-      pNode = *++ppUnitNodes;
+      pTargetNode = *++ppUnitNodes;
     }
 
-    while (pNode) {
-      ::UNIT* pCandidate = pNode->pUnit;
+    while (pTargetNode) {
+      ::UNIT* pCandidate = pTargetNode->pUnit;
       if (eUnitAct == pCandidate->nAct) {
         const int nRisk = sRiskAssignmentBaal(pUnit2, pCandidate, pAnchorData);
         if (nBestRisk < nRisk) {
@@ -191,15 +191,15 @@ static ::UNIT * __stdcall sSelectTargetBaal(::SGAMEDATA * pGame, int * pBestScor
         ++nCandidateCount;
       }
 
-      pNode = pNode->pPrev;
+      pTargetNode = pTargetNode->pPrev;
     }
 
-    pNode = ppUnitNodes[1];
+    pTargetNode = ppUnitNodes[1];
     ::UNIT* pSecondTarget = nullptr;
     int nSecondRisk = 0;
-    if (pNode) {
+    if (pTargetNode) {
       do {
-        ::UNIT* pCandidate = pNode->pUnit;
+        ::UNIT* pCandidate = pTargetNode->pUnit;
         if (eUnitAct == pCandidate->nAct) {
           const int nRisk = sRiskAssignmentBaal(pUnit2, pCandidate, pAnchorData);
           if (nSecondRisk < nRisk) {
@@ -208,8 +208,8 @@ static ::UNIT * __stdcall sSelectTargetBaal(::SGAMEDATA * pGame, int * pBestScor
           }
         }
 
-        pNode = pNode->pPrev;
-      } while (pNode);
+        pTargetNode = pTargetNode->pPrev;
+      } while (pTargetNode);
 
       if (pSecondTarget && GetCollisionDistanceFromXY(pSecondTarget, nUnitPosX, nUnitPosY) < 5 && !D2Common::Units::IsInMeleeRange(pUnit2, pBestTarget, 0)) {
         D2DynamicPathStrc* pPath = pUnit2->pPath.pDynamicPath;
@@ -228,23 +228,23 @@ static ::UNIT * __stdcall sSelectTargetBaal(::SGAMEDATA * pGame, int * pBestScor
     return pBestTarget;
 }
 
-uint32_t __fastcall IsUnitInRange(::UNIT * pBaal, int * pCandidate) {
+uint32_t __fastcall IsUnitInRange(::UNIT * pBaal, int * pTarget) {
     int32_t nLine;
     if (!pBaal) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x11d);
       exit(-1);
     } else {
       uint32_t nDist;
-      if (!pCandidate) {
+      if (!pTarget) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x11e);
         exit(-1);
       }
-      if (pBaal->nAct != ((::UNIT*)pCandidate)->nAct) {
+      if (pBaal->nAct != ((::UNIT*)pTarget)->nAct) {
         return 0;
       }
 
       nLine = D2Common::Units::GetYPosFromDynamicPathUnit(pBaal);
-      nDist = GetCollisionDistanceFromXY((::UNIT*)pCandidate, D2Common::Units::GetXPosFromDynamicPathUnit(pBaal), nLine);
+      nDist = GetCollisionDistanceFromXY((::UNIT*)pTarget, D2Common::Units::GetXPosFromDynamicPathUnit(pBaal), nLine);
       return (uint32_t)(nDist < 0x3fc);
     }
 }

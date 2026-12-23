@@ -42,7 +42,7 @@ int __thiscall OnRightArrow(::ListBoxImplementation * pThis, struct PARAMS * pMs
 int __thiscall OnMouseMove(::ListBoxImplementation * pThis, struct PARAMS * pMsg);
 int __thiscall OnChar(::ListBoxImplementation * pThis, struct PARAMS * pMsg);
 int __thiscall GetValue(::ListBoxImplementation * pThis);
-uint32_t __thiscall GetItemUserData(::ListBoxImplementation * pThis, int nIndex);
+uint32_t __thiscall GetItemUserData(::ListBoxImplementation * pThis, int Selection);
 void __thiscall Draw(::ListBoxImplementation * pThis);
 int __thiscall OnMouseDown(::ListBoxImplementation * pThis, struct PARAMS * pMsg);
 int __thiscall OnMouseUp(::ListBoxImplementation * pThis, struct PARAMS * pMsg);

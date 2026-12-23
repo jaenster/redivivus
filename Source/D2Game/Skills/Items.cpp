@@ -623,7 +623,7 @@ static BOOL __stdcall sGenerateRareAffixes(D2ItemGenContextStrc * pItemGenContex
     D2Common::ITEMS::Items::SetRarePrefix(pUnit, nRarePrefix);
     D2Common::ITEMS::Items::SetRareSuffix(pUnit, nRareSuffix);
     int nPrefixes = 0;
-    int nSuffixes = 0;
+    int nSuffixIndex = 0;
     D2SeedStrc* pSeed = D2Common::ITEMS::Items::GetItemSeed(pUnit);
     int nAffixCount;
     if (D2Common::ITEMS::Items::GetItemDataType(pUnit) == ITEMTYPE_Jewel) {
@@ -664,16 +664,16 @@ static BOOL __stdcall sGenerateRareAffixes(D2ItemGenContextStrc * pItemGenContex
           --nRoll;
         }
       } else {
-        if (nSuffixes >= 3) {
+        if (nSuffixIndex >= 3) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x32e);
           exit(-1);
         }
 
-        const uint16_t nSuffix = RollMagicAffix(pUnit, 1, 1, 0, 0, pItemGenContext->nForceSuffix[nSuffixes], 0);
+        const uint16_t nSuffix = RollMagicAffix(pUnit, 1, 1, 0, 0, pItemGenContext->nForceSuffix[nSuffixIndex], 0);
         if (nSuffix > 0) {
-          D2Common::ITEMS::Items::SetMagicSuffix(pUnit, nSuffix, nSuffixes);
-          ++nSuffixes;
-          if (nSuffixes >= 3) {
+          D2Common::ITEMS::Items::SetMagicSuffix(pUnit, nSuffix, nSuffixIndex);
+          ++nSuffixIndex;
+          if (nSuffixIndex >= 3) {
             bSuffixesDone = TRUE;
           }
         } else {
@@ -683,7 +683,7 @@ static BOOL __stdcall sGenerateRareAffixes(D2ItemGenContextStrc * pItemGenContex
       }
     }
 
-    if (!nPrefixes && !nSuffixes) {
+    if (!nPrefixes && !nSuffixIndex) {
       return FALSE;
     }
 

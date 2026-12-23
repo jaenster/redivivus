@@ -337,19 +337,19 @@ static DRLG_ROOM * sCheckWarpFlagsAgainstVis(DRLG_LEVEL * pLevel) {
         for (; nRoomFlagMask & 0xff0; nRoomFlagMask <<= 1) {
           if (pRoomEx->eRoomExFlags & nRoomFlagMask) {
             int* pWarpArray;
-            D2DrlgActWarpsInfoStrc* pWarpsInfo = pLevel->ptDrlg->pWarpsInfo;
+            D2DrlgActWarpsInfoStrc* pVisInfo = pLevel->ptDrlg->pWarpsInfo;
             eD2LevelId eLevel = pLevel->eLevelId;
-            for (; pWarpsInfo; pWarpsInfo = pWarpsInfo->pNext) {
-              if (pWarpsInfo->eLevelId == LEVEL_None) {
+            for (; pVisInfo; pVisInfo = pVisInfo->pNext) {
+              if (pVisInfo->eLevelId == LEVEL_None) {
                 Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a2);
                 exit(-1);
               }
-              if (eLevel == pWarpsInfo->eLevelId) {
+              if (eLevel == pVisInfo->eLevelId) {
                 break;
               }
             }
 
-            pWarpArray = pWarpsInfo ? pWarpsInfo->nWarpId : DATATBLS::LvlTbls::LevelDefsGetLine(eLevel)->Warp;
+            pWarpArray = pVisInfo ? pVisInfo->nWarpId : DATATBLS::LvlTbls::LevelDefsGetLine(eLevel)->Warp;
             if (pWarpArray[nWarpIndex] != -1) {
               return pRoomEx;
             }

@@ -2083,7 +2083,7 @@
           "ECX:4"
         ],
         [
-          "nMissileCount",
+          "nMissiles",
           "EDX:4"
         ],
         [
@@ -3747,7 +3747,7 @@
           "Stack[0x10]:4"
         ],
         [
-          "pFunction",
+          "pfnRemove",
           "Stack[0x14]:4"
         ]
       ]

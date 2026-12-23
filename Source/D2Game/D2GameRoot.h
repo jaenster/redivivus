@@ -41,7 +41,7 @@ struct ACT * __stdcall QServerGetActFromFirstActiveGame(int32_t nActIndex);
 // Counts the units in pUnitList[UNIT_MONSTER] (128 hash chains, GetNextUnit) of the first active game, then LeaveCriticalSectionLastGameServer; halts (line 123) when there is no game.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 int __stdcall QServerCountMonstersInFirstActiveGame();
-struct ROOM * __stdcall QServerFindRoomInFirstActiveGame(uint8_t byActIndex, int32_t nSubtileX, int32_t nSubtileY);
+struct ROOM * __stdcall QServerFindRoomInFirstActiveGame(uint8_t bAct, int32_t nSubtileX, int32_t nSubtileY);
 void __stdcall ClearGlobalFlagThunk();
 void __fastcall DebugTraceHitRoll(::SGAMEDATA * pGame, struct UNIT * pAttacker, struct UNIT * pDefender, int32_t nChance, int32_t nRoll);
 // @wasnamed nullsub - one name on two different functions.

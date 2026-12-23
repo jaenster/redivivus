@@ -156,10 +156,10 @@ static_assert(sizeof(void*) != 4 || sizeof(D2ObjectsTxt) == 0x1C0, "D2ObjectsTxt
 namespace D2Common::DATATBLS::ObjectTbls {
 
 // Function declarations
-struct D2ObjectsTxt * __stdcall ObjectsGetLine(int32_t nClassId);
+struct D2ObjectsTxt * __stdcall ObjectsGetLine(int32_t nIndex);
 // Returns the D2ObjGroupTxt record at the given index, or NULL if the index is out of range (>= nTxtObjGroupSize).
 struct D2ObjGroupTxt * __stdcall GetObjGroupTxtRecord(int32_t nIndex);
-struct D2ShrinesTxt * __stdcall ShrinesGetLine(int32_t nShrineId);
+struct D2ShrinesTxt * __stdcall ShrinesGetLine(int32_t nIndex);
 int32_t __stdcall GetShrinesSize();
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)

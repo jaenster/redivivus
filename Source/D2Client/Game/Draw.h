@@ -121,7 +121,7 @@ void __fastcall DFloorDraw(struct TVIEWDATA * pGameView);
 // Per-frame refresh of the global wall/tile light colour and intensity from the current act, overridden by the player's room when the room carries its own colour.
 void __stdcall DInitWallDraw();
 // Draws all wall tiles in DRLG with alpha blending. Iterates wall tile linked list, applies alpha fading effects, checks viewport clipping, calls DrawTransWallTile for blended tiles.
-void __stdcall Wall2DrawWallTilesWithAlpha(struct D2Wall2CellStrc * pWall2Cell, uint32_t eRenderPass, struct TVIEWDATA * pCameraView);
+void __stdcall Wall2DrawWallTilesWithAlpha(struct D2Wall2CellStrc * pWall2Cell, uint32_t fOnlyDrawShadowLayer, struct TVIEWDATA * pCameraView);
 // Per-frame world renderer for one game view: walks the Wall2 cell grid (nWall2GridDim^2 cells). For each cell it draws the wall-tile list, advancing each tile's fade animation (nCurrentAlpha interpolated between nAlphaStart/nAlphaEnd until nFadeEndTime, with the 3D-engine path), gathering per-tile light samples (DrawCoordIsInCoord into a D2GfxLightStrc[8]), computing screen coords (perspective vs ortho via the view center), and blitting via DrawWallTile or DrawTransWallTile depending on alpha. It then walks the cell's unit list and renders each unit through DrawWorldUnit with its sampled light color. Pure client draw; mutates only per-tile draw/state flags and alpha.
 void __fastcall DWallPass(struct TVIEWDATA * pGameView);
 void __fastcall UnderFloor(struct TVIEWDATA * pGameView);
