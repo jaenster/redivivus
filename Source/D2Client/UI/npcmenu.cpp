@@ -3831,7 +3831,7 @@ static bool sInlineNPCIsInteractableSideNpc(int32_t nNpcClassId) {
 // 1.14d mac: 000cb17c
 int __stdcall ShowSelectedDialogOption() {
     D2SCmdPresetTalkMessageListStrc* pOverheadText;
-    int32_t nSelectedIndex = Dialog::GetSelectedIndex(gNpcMenuState.pGossipDialog);
+    int32_t nSelectedIndex = Dialog::GetSelectedIndex(gNpcMenuState.hDialogTalkMenu);
     int nDialogBaseOffset = D2NPCSpeech[gNpcMenuState.nCainIdentifyGUID].bNoIntro ? 2 : 3;
     if (!(nSelectedIndex >= nDialogBaseOffset && gNpcMenuState.bInteractingWithNpc)) {
       return 0;
@@ -3840,7 +3840,7 @@ int __stdcall ShowSelectedDialogOption() {
     ::UNIT* pNpcUnit = UNIT::CUnit::UnitGetFromId(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER);
     if (pNpcUnit) {
       uint16_t wDialogStringId;
-      int nMessageIndex = Dialog::GetSelectedIndex(gNpcMenuState.pGossipDialog) - nDialogBaseOffset;
+      int nMessageIndex = Dialog::GetSelectedIndex(gNpcMenuState.hDialogTalkMenu) - nDialogBaseOffset;
       pOverheadText = Text::GetOverheadGlobalPointer();
       if (!pOverheadText) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x710);
@@ -3858,8 +3858,8 @@ int __stdcall ShowSelectedDialogOption() {
       Text::ShowNpcDialog(pNpcUnit, wDialogStringId, 0);
       gNpcMenuState.nActiveMode = 1;
       Text::SetScrollCompleteCallback(ScrollCompleteShowNextMessage, nullptr);
-      Dialog::FreeDialogStrc(gNpcMenuState.pGossipDialog);
-      gNpcMenuState.pGossipDialog = 0;
+      Dialog::FreeDialogStrc(gNpcMenuState.hDialogTalkMenu);
+      gNpcMenuState.hDialogTalkMenu = 0;
       return 1;
     }
 
@@ -3881,8 +3881,8 @@ int __stdcall ShowGossipDialog() {
         Text::ShowNpcDialog(pNpcUnit, 0xfe, 0);
         gNpcMenuState.nActiveMode = 1;
         Text::SetScrollCompleteCallback(ScrollCompleteShowNextMessage, nullptr);
-        Dialog::FreeDialogStrc(gNpcMenuState.pGossipDialog);
-        gNpcMenuState.pGossipDialog = 0;
+        Dialog::FreeDialogStrc(gNpcMenuState.hDialogTalkMenu);
+        gNpcMenuState.hDialogTalkMenu = 0;
       }
     }
 
@@ -3904,8 +3904,8 @@ int __stdcall ShowIntroduceDialog() {
         Text::ShowNpcDialog(pNpcUnit, 0x152, 0);
         gNpcMenuState.nActiveMode = 1;
         Text::SetScrollCompleteCallback(ScrollCompleteShowNextMessage, nullptr);
-        Dialog::FreeDialogStrc(gNpcMenuState.pGossipDialog);
-        gNpcMenuState.pGossipDialog = 0;
+        Dialog::FreeDialogStrc(gNpcMenuState.hDialogTalkMenu);
+        gNpcMenuState.hDialogTalkMenu = 0;
       }
     }
 
@@ -3956,9 +3956,9 @@ int __stdcall EmptyDialogDrawHandler2() {
 
 int __stdcall RequestMercResurrect() {
     POINT ptDialogPos;
-    if (gNpcMenuState.pInteractionDialog) {
-      Dialog::FreeDialogStrc(gNpcMenuState.pInteractionDialog);
-      gNpcMenuState.pInteractionDialog = 0;
+    if (gNpcMenuState.hDialogMainMenu) {
+      Dialog::FreeDialogStrc(gNpcMenuState.hDialogMainMenu);
+      gNpcMenuState.hDialogMainMenu = 0;
     }
 
     GAME::Msg::D2GSSendInt(0x62, gNpcMenuState.nCurrentInteractedNpcGUID);
@@ -3966,12 +3966,12 @@ int __stdcall RequestMercResurrect() {
     ptDialogPos.x = 0;
     ptDialogPos.y = 0;
     sCalcDialogPosition(&ptDialogPos);
-    gNpcMenuState.pTransactionWaitDialog = Dialog::AllocDialogStrc(ptDialogPos.x, ptDialogPos.y, EmptyDialogDrawHandler2, nullptr, 0, 0, 1, 0, 0, 0, 1);
+    gNpcMenuState.hDialogWaiting = Dialog::AllocDialogStrc(ptDialogPos.x, ptDialogPos.y, EmptyDialogDrawHandler2, nullptr, 0, 0, 1, 0, 0, 0, 1);
     DWORD dwTickCount = GetTickCount();
     gNpcMenuState.nCurrentNpcClassId = dwTickCount + 60000;
     gNpcMenuState.nCurrentNpcGUID = 0;
-    Dialog::SetHighlightStyle(gNpcMenuState.pTransactionWaitDialog, 0);
-    Dialog::AddStringData(gNpcMenuState.pTransactionWaitDialog, D2Lang::StrTable::strtable::GetLocaleString(0xd19), 0xf, 0, 0, 1, 0, 0);
+    Dialog::SetHighlightStyle(gNpcMenuState.hDialogWaiting, 0);
+    Dialog::AddStringData(gNpcMenuState.hDialogWaiting, D2Lang::StrTable::strtable::GetLocaleString(0xd19), 0xf, 0, 0, 1, 0, 0);
     return 1;
 }
 
@@ -3993,12 +3993,12 @@ void __stdcall HireMerc() {
     ptDialogPos.x = 0;
     ptDialogPos.y = 0;
     sCalcDialogPosition(&ptDialogPos);
-    gNpcMenuState.pTransactionWaitDialog = Dialog::AllocDialogStrc(ptDialogPos.x, ptDialogPos.y, EmptyDialogDrawHandler2, nullptr, 0, 0, 1, 0, 0, 0, 1);
+    gNpcMenuState.hDialogWaiting = Dialog::AllocDialogStrc(ptDialogPos.x, ptDialogPos.y, EmptyDialogDrawHandler2, nullptr, 0, 0, 1, 0, 0, 0, 1);
     DWORD dwTickCount = GetTickCount();
     gNpcMenuState.nCurrentNpcClassId = dwTickCount + 60000;
     gNpcMenuState.nCurrentNpcGUID = 0;
-    Dialog::SetHighlightStyle(gNpcMenuState.pTransactionWaitDialog, 0);
-    Dialog::AddStringData(gNpcMenuState.pTransactionWaitDialog, D2Lang::StrTable::strtable::GetLocaleString(0xd19), 0xf, 0, 0, 1, 0, 0);
+    Dialog::SetHighlightStyle(gNpcMenuState.hDialogWaiting, 0);
+    Dialog::AddStringData(gNpcMenuState.hDialogWaiting, D2Lang::StrTable::strtable::GetLocaleString(0xd19), 0xf, 0, 0, 1, 0, 0);
 }
 
 static BOOL sIsItemIdentified(::UNIT * pUnit) {
@@ -4058,11 +4058,11 @@ int __stdcall EmptyDialogDrawHandler3() {
 // Halts if the transaction-wait dialog (gpNpcHireMercDialog) is already open. Otherwise opens it with 3353 "Waiting for confirmation of transaction...", sets a 60 s deadline, NPC UI state 10, gnNpcMenuTransactionType = 4, and sends C->S 0x34 (NPC GUID) = identify all items. Returns 1.
 int __stdcall CainIdentifyOptionCallback() {
     POINT sDialogPos;
-    if (gNpcMenuState.pInteractionDialog) {
-      Dialog::FreeDialogStrc(gNpcMenuState.pInteractionDialog);
-      gNpcMenuState.pInteractionDialog = 0;
+    if (gNpcMenuState.hDialogMainMenu) {
+      Dialog::FreeDialogStrc(gNpcMenuState.hDialogMainMenu);
+      gNpcMenuState.hDialogMainMenu = 0;
     }
-    if (gNpcMenuState.pTransactionWaitDialog) {
+    if (gNpcMenuState.hDialogWaiting) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa2d);
       exit(-1);
     }
@@ -4070,12 +4070,12 @@ int __stdcall CainIdentifyOptionCallback() {
     sDialogPos.x = 0;
     sDialogPos.y = 0;
     sCalcDialogPosition(&sDialogPos);
-    gNpcMenuState.pTransactionWaitDialog = Dialog::AllocDialogStrc(sDialogPos.x, sDialogPos.y, EmptyDialogDrawHandler2, nullptr, 0, 0, 1, 0, 0, 0, 1);
+    gNpcMenuState.hDialogWaiting = Dialog::AllocDialogStrc(sDialogPos.x, sDialogPos.y, EmptyDialogDrawHandler2, nullptr, 0, 0, 1, 0, 0, 0, 1);
     DWORD dwTickCount = GetTickCount();
     gNpcMenuState.nCurrentNpcClassId = dwTickCount + 60000;
     gNpcMenuState.nCurrentNpcGUID = 0;
-    Dialog::SetHighlightStyle(gNpcMenuState.pTransactionWaitDialog, 0);
-    Dialog::AddStringData(gNpcMenuState.pTransactionWaitDialog, D2Lang::StrTable::strtable::GetLocaleString(0xd19), 0xf, 0, 0, 1, 0, 0);
+    Dialog::SetHighlightStyle(gNpcMenuState.hDialogWaiting, 0);
+    Dialog::AddStringData(gNpcMenuState.hDialogWaiting, D2Lang::StrTable::strtable::GetLocaleString(0xd19), 0xf, 0, 0, 1, 0, 0);
     gNpcMenuState.eNpcUiState = NPCUI_WAIT_SERVER;
     gNpcMenuState.nTransactionType = 4;
     gNpcMenuState.nActiveContainer = 0;
@@ -4085,33 +4085,33 @@ int __stdcall CainIdentifyOptionCallback() {
 
 // 1.14d mac: 000c5ca6
 void __stdcall CloseAllDialogs() {
-    if (gNpcMenuState.pGossipDialog) {
-      Dialog::FreeDialogStrc(gNpcMenuState.pGossipDialog);
-      gNpcMenuState.pGossipDialog = 0;
+    if (gNpcMenuState.hDialogTalkMenu) {
+      Dialog::FreeDialogStrc(gNpcMenuState.hDialogTalkMenu);
+      gNpcMenuState.hDialogTalkMenu = 0;
     }
     if (gNpcMenuState.pActionConfirmDialog) {
       Dialog::FreeDialogStrc(gNpcMenuState.pActionConfirmDialog);
       gNpcMenuState.pActionConfirmDialog = 0;
     }
-    if (gNpcMenuState.pInteractionDialog) {
-      Dialog::FreeDialogStrc(gNpcMenuState.pInteractionDialog);
-      gNpcMenuState.pInteractionDialog = 0;
-    }
     if (gNpcMenuState.hDialogMainMenu) {
       Dialog::FreeDialogStrc(gNpcMenuState.hDialogMainMenu);
       gNpcMenuState.hDialogMainMenu = 0;
     }
-    if (gNpcMenuState.pTransactionConfirmDialog) {
-      Dialog::FreeDialogStrc(gNpcMenuState.pTransactionConfirmDialog);
-      gNpcMenuState.pTransactionConfirmDialog = 0;
+    if (gNpcMenuState.hDialogInterrupt) {
+      Dialog::FreeDialogStrc(gNpcMenuState.hDialogInterrupt);
+      gNpcMenuState.hDialogInterrupt = 0;
     }
-    if (gNpcMenuState.pTradeErrorDialog) {
-      Dialog::FreeDialogStrc(gNpcMenuState.pTradeErrorDialog);
-      gNpcMenuState.pTradeErrorDialog = 0;
+    if (gNpcMenuState.hDialogConfirm) {
+      Dialog::FreeDialogStrc(gNpcMenuState.hDialogConfirm);
+      gNpcMenuState.hDialogConfirm = 0;
     }
-    if (gNpcMenuState.pTransactionWaitDialog) {
-      Dialog::FreeDialogStrc(gNpcMenuState.pTransactionWaitDialog);
-      gNpcMenuState.pTransactionWaitDialog = 0;
+    if (gNpcMenuState.hDialogResults) {
+      Dialog::FreeDialogStrc(gNpcMenuState.hDialogResults);
+      gNpcMenuState.hDialogResults = 0;
+    }
+    if (gNpcMenuState.hDialogWaiting) {
+      Dialog::FreeDialogStrc(gNpcMenuState.hDialogWaiting);
+      gNpcMenuState.hDialogWaiting = 0;
     }
     if (!gNpcMenuState.pMercListDialog) {
       return;
@@ -4261,33 +4261,33 @@ void __stdcall Shutdown() {
       gNpcMenuState.pMercListBox->pVtable->ScalarDeletingDestructor(gNpcMenuState.pMercListBox, 1);
       gNpcMenuState.pMercListBox = 0;
     }
-    if (gNpcMenuState.pTransactionConfirmDialog) {
-      Dialog::FreeDialogStrc(gNpcMenuState.pTransactionConfirmDialog);
-      gNpcMenuState.pTransactionConfirmDialog = 0;
+    if (gNpcMenuState.hDialogConfirm) {
+      Dialog::FreeDialogStrc(gNpcMenuState.hDialogConfirm);
+      gNpcMenuState.hDialogConfirm = 0;
     }
-    if (gNpcMenuState.pTradeErrorDialog) {
-      Dialog::FreeDialogStrc(gNpcMenuState.pTradeErrorDialog);
-      gNpcMenuState.pTradeErrorDialog = 0;
+    if (gNpcMenuState.hDialogResults) {
+      Dialog::FreeDialogStrc(gNpcMenuState.hDialogResults);
+      gNpcMenuState.hDialogResults = 0;
     }
-    if (gNpcMenuState.pTransactionWaitDialog) {
-      Dialog::FreeDialogStrc(gNpcMenuState.pTransactionWaitDialog);
-      gNpcMenuState.pTransactionWaitDialog = 0;
-    }
-    if (gNpcMenuState.pInteractionDialog) {
-      Dialog::FreeDialogStrc(gNpcMenuState.pInteractionDialog);
-      gNpcMenuState.pInteractionDialog = 0;
-    }
-    if (gNpcMenuState.pMercListDialog) {
-      Dialog::FreeDialogStrc(gNpcMenuState.pMercListDialog);
-      gNpcMenuState.pMercListDialog = 0;
+    if (gNpcMenuState.hDialogWaiting) {
+      Dialog::FreeDialogStrc(gNpcMenuState.hDialogWaiting);
+      gNpcMenuState.hDialogWaiting = 0;
     }
     if (gNpcMenuState.hDialogMainMenu) {
       Dialog::FreeDialogStrc(gNpcMenuState.hDialogMainMenu);
       gNpcMenuState.hDialogMainMenu = 0;
     }
-    if (gNpcMenuState.pGossipDialog) {
-      Dialog::FreeDialogStrc(gNpcMenuState.pGossipDialog);
-      gNpcMenuState.pGossipDialog = 0;
+    if (gNpcMenuState.pMercListDialog) {
+      Dialog::FreeDialogStrc(gNpcMenuState.pMercListDialog);
+      gNpcMenuState.pMercListDialog = 0;
+    }
+    if (gNpcMenuState.hDialogInterrupt) {
+      Dialog::FreeDialogStrc(gNpcMenuState.hDialogInterrupt);
+      gNpcMenuState.hDialogInterrupt = 0;
+    }
+    if (gNpcMenuState.hDialogTalkMenu) {
+      Dialog::FreeDialogStrc(gNpcMenuState.hDialogTalkMenu);
+      gNpcMenuState.hDialogTalkMenu = 0;
     }
     if (!gNpcMenuState.pActionConfirmDialog) {
       return;
@@ -4415,7 +4415,7 @@ void __stdcall ExecuteShopTransaction(int32_t bSkipConfirm, uint8_t byMode) {
       GAME::Msg::D2GSSendIntIntIntInt(byTransactionCmd, gNpcMenuState.nCurrentInteractedNpcGUID, gnNpcMenuTransactionItemGUID, (uint16_t)nItemMode, gNpcMenuState.nTransactionCost);
     }
 
-    if (gNpcMenuState.pTransactionWaitDialog) {
+    if (gNpcMenuState.hDialogWaiting) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x11b6);
       exit(-1);
     }
@@ -4424,17 +4424,17 @@ void __stdcall ExecuteShopTransaction(int32_t bSkipConfirm, uint8_t byMode) {
     sDialogPos.x = 0;
     sDialogPos.y = 0;
     sCalcDialogPosition(&sDialogPos);
-    gNpcMenuState.pTransactionWaitDialog = Dialog::AllocDialogStrc(sDialogPos.x, sDialogPos.y, EmptyDialogDrawHandler2, nullptr, 0, 0, 1, 0, 0, 0, 1);
+    gNpcMenuState.hDialogWaiting = Dialog::AllocDialogStrc(sDialogPos.x, sDialogPos.y, EmptyDialogDrawHandler2, nullptr, 0, 0, 1, 0, 0, 0, 1);
     gNpcMenuState.nCurrentNpcClassId = GetTickCount() + 60000;
     gNpcMenuState.nCurrentNpcGUID = 0;
-    Dialog::SetHighlightStyle(gNpcMenuState.pTransactionWaitDialog, 0);
-    Dialog::AddStringData(gNpcMenuState.pTransactionWaitDialog, D2Lang::StrTable::strtable::GetLocaleString(0xd19), 0xf, 0, 0, 1, 0, 0);
+    Dialog::SetHighlightStyle(gNpcMenuState.hDialogWaiting, 0);
+    Dialog::AddStringData(gNpcMenuState.hDialogWaiting, D2Lang::StrTable::strtable::GetLocaleString(0xd19), 0xf, 0, 0, 1, 0, 0);
 }
 
 void __stdcall CancelShopTransaction() {
-    if (gNpcMenuState.pTransactionWaitDialog) {
-      Dialog::FreeDialogStrc(gNpcMenuState.pTransactionWaitDialog);
-      gNpcMenuState.pTransactionWaitDialog = 0;
+    if (gNpcMenuState.hDialogWaiting) {
+      Dialog::FreeDialogStrc(gNpcMenuState.hDialogWaiting);
+      gNpcMenuState.hDialogWaiting = 0;
     }
 
     gNpcMenuState.eNpcUiState = NPCUI_SHOP;
@@ -4466,9 +4466,9 @@ void __stdcall HandleTransactionComplete() {
     if (eGameType != GT_SINGLE_PLAYER) {
       return;
     }
-    if (gNpcMenuState.pTransactionWaitDialog) {
-      Dialog::FreeDialogStrc(gNpcMenuState.pTransactionWaitDialog);
-      gNpcMenuState.pTransactionWaitDialog = 0;
+    if (gNpcMenuState.hDialogWaiting) {
+      Dialog::FreeDialogStrc(gNpcMenuState.hDialogWaiting);
+      gNpcMenuState.hDialogWaiting = 0;
     }
 
     gNpcMenuState.eNpcUiState = NPCUI_SHOP;
@@ -4674,17 +4674,17 @@ static int32_t sFindMenuIndexByNpcId(::UNIT * pNpcUnit) {
 // 1.14d mac: 000cb7c6
 BOOL __stdcall ConfirmTransactionCallback() {
     if (gNpcMenuState.nTransactionType == 5) {
-      if (gNpcMenuState.pTransactionConfirmDialog) {
-        Dialog::FreeDialogStrc(gNpcMenuState.pTransactionConfirmDialog);
-        gNpcMenuState.pTransactionConfirmDialog = 0;
+      if (gNpcMenuState.hDialogConfirm) {
+        Dialog::FreeDialogStrc(gNpcMenuState.hDialogConfirm);
+        gNpcMenuState.hDialogConfirm = 0;
       }
 
       HireMerc();
     } else {
       if (gNpcMenuState.eNpcUiState == NPCUI_CONFIRM_TRANSACTION) {
-        if (gNpcMenuState.pTransactionConfirmDialog) {
-          Dialog::FreeDialogStrc(gNpcMenuState.pTransactionConfirmDialog);
-          gNpcMenuState.pTransactionConfirmDialog = 0;
+        if (gNpcMenuState.hDialogConfirm) {
+          Dialog::FreeDialogStrc(gNpcMenuState.hDialogConfirm);
+          gNpcMenuState.hDialogConfirm = 0;
         }
 
         ExecuteShopTransaction(0, 0);
@@ -4702,8 +4702,8 @@ BOOL __stdcall ConfirmTransactionCallback() {
 }
 
 int __stdcall ConfirmTransactionReturn() {
-    Dialog::FreeDialogStrc(gNpcMenuState.pTransactionConfirmDialog);
-    gNpcMenuState.pTransactionConfirmDialog = 0;
+    Dialog::FreeDialogStrc(gNpcMenuState.hDialogConfirm);
+    gNpcMenuState.hDialogConfirm = 0;
     if (gNpcMenuState.nTransactionType == 5) {
       BuildMercHireMenu();
     } else {
@@ -4717,35 +4717,35 @@ int __stdcall ConfirmTransactionReturn() {
 
 // 1.14d mac: 000c80e7
 void __stdcall ShowTransactionConfirmDialog() {
-    if (gNpcMenuState.pTransactionConfirmDialog) {
+    if (gNpcMenuState.hDialogConfirm) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x151b);
       exit(-1);
     }
 
     gNpcMenuState.eNpcUiState = NPCUI_CONFIRM_TRANSACTION;
-    gNpcMenuState.pTransactionConfirmDialog = Dialog::AllocDialogStrc(Cursor::GetMouseX(), Cursor::GetMouseY(), ConfirmTransactionReturn, nullptr, 0, 1, 1, 0, 0, 0, 1);
-    Dialog::SetHighlightStyle(gNpcMenuState.pTransactionConfirmDialog, 1);
+    gNpcMenuState.hDialogConfirm = Dialog::AllocDialogStrc(Cursor::GetMouseX(), Cursor::GetMouseY(), ConfirmTransactionReturn, nullptr, 0, 1, 1, 0, 0, 0, 1);
+    Dialog::SetHighlightStyle(gNpcMenuState.hDialogConfirm, 1);
     int32_t bService;
     BOOL bShowItem = TRUE;
     switch (gNpcMenuState.nTransactionType) {
       case 1:
-        Dialog::AddStringData(gNpcMenuState.pTransactionConfirmDialog, D2Lang::StrTable::strtable::GetLocaleString(0xd14), 0x15, 0, 4, 1, nullptr, 0);
+        Dialog::AddStringData(gNpcMenuState.hDialogConfirm, D2Lang::StrTable::strtable::GetLocaleString(0xd14), 0x15, 0, 4, 1, nullptr, 0);
         bService = 0;
         break;
       case 2:
-        Dialog::AddStringData(gNpcMenuState.pTransactionConfirmDialog, D2Lang::StrTable::strtable::GetLocaleString(0xd13), 0x15, 0, 4, 1, nullptr, 0);
+        Dialog::AddStringData(gNpcMenuState.hDialogConfirm, D2Lang::StrTable::strtable::GetLocaleString(0xd13), 0x15, 0, 4, 1, nullptr, 0);
         bService = 1;
         break;
       case 3:
         bService = 1;
-        Dialog::AddStringData(gNpcMenuState.pTransactionConfirmDialog, D2Lang::StrTable::strtable::GetLocaleString(0xd17), 0x15, 0, 4, 1, nullptr, 0);
+        Dialog::AddStringData(gNpcMenuState.hDialogConfirm, D2Lang::StrTable::strtable::GetLocaleString(0xd17), 0x15, 0, 4, 1, nullptr, 0);
         break;
       case 4:
         bService = 1;
-        Dialog::AddStringData(gNpcMenuState.pTransactionConfirmDialog, D2Lang::StrTable::strtable::GetLocaleString(0xd16), 0x15, 0, 4, 1, nullptr, 0);
+        Dialog::AddStringData(gNpcMenuState.hDialogConfirm, D2Lang::StrTable::strtable::GetLocaleString(0xd16), 0x15, 0, 4, 1, nullptr, 0);
         break;
       case 5:
-        Dialog::AddStringData(gNpcMenuState.pTransactionConfirmDialog, D2Lang::StrTable::strtable::GetLocaleString(0xd18), 0x15, 0, 4, 1, nullptr, 0);
+        Dialog::AddStringData(gNpcMenuState.hDialogConfirm, D2Lang::StrTable::strtable::GetLocaleString(0xd18), 0x15, 0, 4, 1, nullptr, 0);
         bShowItem = FALSE;
         break;
       default:
@@ -4776,7 +4776,7 @@ void __stdcall ShowTransactionConfirmDialog() {
         }
       }
 
-      Dialog::AddStringData(gNpcMenuState.pTransactionConfirmDialog, wszItemName, 0xf, 0, 4, 1, (fpDialogFunc)ConfirmTransactionCallback, 0);
+      Dialog::AddStringData(gNpcMenuState.hDialogConfirm, wszItemName, 0xf, 0, 4, 1, (fpDialogFunc)ConfirmTransactionCallback, 0);
       int nCost;
       gNpcMenuConfirmDialogStrings[0] = L'\0';
       CalcItemTransactionCost(pItem, bService, &nCost, gNpcMenuConfirmDialogStrings, 0x28);
@@ -4786,12 +4786,12 @@ void __stdcall ShowTransactionConfirmDialog() {
       wsprintfA(szCost, "%d", nCost);
       D2Lang::Unicode::UNISYS::win2Unicode(wszCost, szCost, _countof(wszCost) - 1);
       D2Lang::Unicode::UNISYS::strcpy(gNpcMenuConfirmDialogStrings, wszCost);
-      Dialog::AddStringData(gNpcMenuState.pTransactionConfirmDialog, D2Lang::StrTable::strtable::GetLocaleString(0xd12), 0xf, 0, 4, 1, (fpDialogFunc)ConfirmTransactionCallback, 0);
-      Dialog::AddStringData(gNpcMenuState.pTransactionConfirmDialog, gNpcMenuConfirmDialogStrings, 0xf, 0, 4, 1, (fpDialogFunc)ConfirmTransactionCallback, 0);
+      Dialog::AddStringData(gNpcMenuState.hDialogConfirm, D2Lang::StrTable::strtable::GetLocaleString(0xd12), 0xf, 0, 4, 1, (fpDialogFunc)ConfirmTransactionCallback, 0);
+      Dialog::AddStringData(gNpcMenuState.hDialogConfirm, gNpcMenuConfirmDialogStrings, 0xf, 0, 4, 1, (fpDialogFunc)ConfirmTransactionCallback, 0);
     }
 
-    Dialog::AddStringData(gNpcMenuState.pTransactionConfirmDialog, D2Lang::StrTable::strtable::GetLocaleString(0xd10), 0xf, 0, 0, 1, (fpDialogFunc)ConfirmTransactionCallback, 1);
-    Dialog::AddStringData(gNpcMenuState.pTransactionConfirmDialog, D2Lang::StrTable::strtable::GetLocaleString(0xd11), 0xf, 0, 0, 1, ConfirmTransactionReturn, 1);
+    Dialog::AddStringData(gNpcMenuState.hDialogConfirm, D2Lang::StrTable::strtable::GetLocaleString(0xd10), 0xf, 0, 0, 1, (fpDialogFunc)ConfirmTransactionCallback, 1);
+    Dialog::AddStringData(gNpcMenuState.hDialogConfirm, D2Lang::StrTable::strtable::GetLocaleString(0xd11), 0xf, 0, 0, 1, ConfirmTransactionReturn, 1);
 }
 
 // 1.14d mac: 000c8c9d
@@ -4845,7 +4845,7 @@ int __stdcall IsNpcMenuStateActive() {
 // Returns 1 when any NPC menu dialog is open: transaction confirm, trade error, transaction wait, interaction, talk, action confirm, merc list or main menu. Otherwise 0.
 // 1.14d mac: 000c8ff0
 int __stdcall IsAnyNpcDialogOpen() {
-    if (!gNpcMenuState.pTransactionConfirmDialog && !gNpcMenuState.pTradeErrorDialog && !gNpcMenuState.pTransactionWaitDialog && !gNpcMenuState.pInteractionDialog && !gNpcMenuState.pGossipDialog && !gNpcMenuState.pActionConfirmDialog && !gNpcMenuState.pMercListDialog && !gNpcMenuState.hDialogMainMenu) {
+    if (!gNpcMenuState.hDialogConfirm && !gNpcMenuState.hDialogResults && !gNpcMenuState.hDialogWaiting && !gNpcMenuState.hDialogMainMenu && !gNpcMenuState.hDialogTalkMenu && !gNpcMenuState.pActionConfirmDialog && !gNpcMenuState.pMercListDialog && !gNpcMenuState.hDialogInterrupt) {
       return 0;
     }
 
@@ -4886,9 +4886,9 @@ uint8_t * __fastcall Unknown1(uint8_t * pData) {
 // Shared callback of the Imbue (Charsi, string 4017), Add Sockets (Larzuk, 22748) and Personalize (Anya, 22749) menu options: frees the NPC dialog, closes UI_NPCMENU, resets the cursor and hover state, sets the NPC UI state to 7 and gnNpcMenuTransactionType to 0, then opens the cube-style item panel for the current NPC (OpenHoradricCubeWithNpcInteraction(nCurrentInteractedNpcGUID)). Returns 1.
 // Evidence: the only 3 references are the NPCMENU_Enable{CharsiImbue,LarzukSocket,AnyaPersonalize}Option stores; which service runs is chosen by the NPC, not here.
 int __stdcall ItemServiceOptionCallback() {
-    if (gNpcMenuState.pInteractionDialog) {
-      Dialog::FreeDialogStrc(gNpcMenuState.pInteractionDialog);
-      gNpcMenuState.pInteractionDialog = 0;
+    if (gNpcMenuState.hDialogMainMenu) {
+      Dialog::FreeDialogStrc(gNpcMenuState.hDialogMainMenu);
+      gNpcMenuState.hDialogMainMenu = 0;
     }
 
     ui::SetUIFlag(UI_NPCMENU, UI_RESET, 0);
@@ -5133,9 +5133,9 @@ void __fastcall CloseScrollAndInteraction(int32_t nNpcGUID) {
 
 // 1.14d mac: 000c9ca4
 int __stdcall OpenNpcShop() {
-    if (gNpcMenuState.pInteractionDialog) {
-      Dialog::FreeDialogStrc(gNpcMenuState.pInteractionDialog);
-      gNpcMenuState.pInteractionDialog = 0;
+    if (gNpcMenuState.hDialogMainMenu) {
+      Dialog::FreeDialogStrc(gNpcMenuState.hDialogMainMenu);
+      gNpcMenuState.hDialogMainMenu = 0;
     }
 
     ::UNIT* pNpc = UNIT::CUnit::UnitGetFromId(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER);
@@ -5277,9 +5277,9 @@ int __stdcall CloseGossipDialog() {
     if (gNpcMenuState.nActiveMode != '\0') {
       return 0;
     }
-    if (gNpcMenuState.pGossipDialog) {
-      Dialog::FreeDialogStrc(gNpcMenuState.pGossipDialog);
-      gNpcMenuState.pGossipDialog = 0;
+    if (gNpcMenuState.hDialogTalkMenu) {
+      Dialog::FreeDialogStrc(gNpcMenuState.hDialogTalkMenu);
+      gNpcMenuState.hDialogTalkMenu = 0;
       CloseAndResetAll();
     }
 
@@ -5312,8 +5312,8 @@ static void __stdcall sSendCainIdentifyItems(char bUseGossip, int32_t nSpeechInd
 
     gNpcMenuState.nActiveMode = 1;
     Text::SetScrollCompleteCallback(ScrollCompleteShowNextMessage, nullptr);
-    Dialog::FreeDialogStrc(gNpcMenuState.pGossipDialog);
-    gNpcMenuState.pGossipDialog = 0;
+    Dialog::FreeDialogStrc(gNpcMenuState.hDialogTalkMenu);
+    gNpcMenuState.hDialogTalkMenu = 0;
     gNpcMenuState.pCurrentSpeech->bSpoken = true;
     if (gNpcMenuState.bRandomDialogSeed == '\0') {
       RandomizeAllNpcDialogs();
@@ -5409,9 +5409,9 @@ int __stdcall TradeOptionCallback() {
 
       gNpcMenuState.nNpcSoundIndex = 0;
     }
-    if (gNpcMenuState.pInteractionDialog) {
-      Dialog::FreeDialogStrc(gNpcMenuState.pInteractionDialog);
-      gNpcMenuState.pInteractionDialog = 0;
+    if (gNpcMenuState.hDialogMainMenu) {
+      Dialog::FreeDialogStrc(gNpcMenuState.hDialogMainMenu);
+      gNpcMenuState.hDialogMainMenu = 0;
     }
 
     ::UNIT* pNpcUnit = UNIT::CUnit::UnitGetFromId(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER);
@@ -5440,26 +5440,26 @@ void DrawInteraction() {
       CloseAllDialogs();
       CloseAndResetAll();
     }
-    if (gNpcMenuState.pGossipDialog) {
-      Dialog::DrawBackground(gNpcMenuState.pGossipDialog);
+    if (gNpcMenuState.hDialogTalkMenu) {
+      Dialog::DrawBackground(gNpcMenuState.hDialogTalkMenu);
       return;
     }
     if (gNpcMenuState.pActionConfirmDialog) {
       Dialog::DrawBackground(gNpcMenuState.pActionConfirmDialog);
       return;
     }
-    if (gNpcMenuState.pInteractionDialog) {
+    if (gNpcMenuState.hDialogMainMenu) {
       GAME::Game::UIResetInputState();
-      Dialog::DrawBackground(gNpcMenuState.pInteractionDialog);
+      Dialog::DrawBackground(gNpcMenuState.hDialogMainMenu);
       return;
     }
 
     DWORD dwNow;
-    if (gNpcMenuState.pTradeErrorDialog) {
-      Dialog::DrawBackground(gNpcMenuState.pTradeErrorDialog);
+    if (gNpcMenuState.hDialogResults) {
+      Dialog::DrawBackground(gNpcMenuState.hDialogResults);
       return;
     }
-    if (gNpcMenuState.pTransactionWaitDialog) {
+    if (gNpcMenuState.hDialogWaiting) {
       pNpcUnit = GetInteractedUnit();
       if (pNpcUnit) {
         pNpcUnit = GetInteractedUnit();
@@ -5496,13 +5496,13 @@ void DrawInteraction() {
         return;
       }
     } else {
-      if (gNpcMenuState.pTransactionConfirmDialog) {
+      if (gNpcMenuState.hDialogConfirm) {
         pNpcUnit = UNIT::Player::GetPlayerUnitUI();
         pNpcUnit = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pNpcUnit->pInventory);
         if (!pNpcUnit) {
           pNpcUnit = Cursor::GetCursorItem();
           if (!pNpcUnit) {
-            Dialog::DrawBackground(gNpcMenuState.pTransactionConfirmDialog);
+            Dialog::DrawBackground(gNpcMenuState.hDialogConfirm);
             return;
           }
         }
@@ -5511,16 +5511,16 @@ void DrawInteraction() {
         Inv::HandleGambleMessage();
         gbNpcMenuShopTransactionActive = GetTickCount();
         gnNpcMenuShopTransactionCost++;
-        Dialog::FreeDialogStrc(gNpcMenuState.pTransactionConfirmDialog);
-        gNpcMenuState.pTransactionConfirmDialog = 0;
+        Dialog::FreeDialogStrc(gNpcMenuState.hDialogConfirm);
+        gNpcMenuState.hDialogConfirm = 0;
         return;
       }
       if (gNpcMenuState.pMercListDialog) {
         Dialog::DrawBackground(gNpcMenuState.pMercListDialog);
         return;
       }
-      if (gNpcMenuState.hDialogMainMenu) {
-        Dialog::DrawBackground(gNpcMenuState.hDialogMainMenu);
+      if (gNpcMenuState.hDialogInterrupt) {
+        Dialog::DrawBackground(gNpcMenuState.hDialogInterrupt);
         return;
       }
     }
@@ -5530,9 +5530,9 @@ void DrawInteraction() {
 
 // 1.14d mac: 000c9ae0
 int __stdcall GambleDrawCallback() {
-    if (gNpcMenuState.pInteractionDialog) {
-      Dialog::FreeDialogStrc(gNpcMenuState.pInteractionDialog);
-      gNpcMenuState.pInteractionDialog = 0;
+    if (gNpcMenuState.hDialogMainMenu) {
+      Dialog::FreeDialogStrc(gNpcMenuState.hDialogMainMenu);
+      gNpcMenuState.hDialogMainMenu = 0;
     }
 
     CloseAndResetAll();
@@ -5541,9 +5541,9 @@ int __stdcall GambleDrawCallback() {
 
 // 1.14d mac: 000c9b17
 int __stdcall GambleMouseCallback() {
-    if (gNpcMenuState.pInteractionDialog) {
-      Dialog::FreeDialogStrc(gNpcMenuState.pInteractionDialog);
-      gNpcMenuState.pInteractionDialog = 0;
+    if (gNpcMenuState.hDialogMainMenu) {
+      Dialog::FreeDialogStrc(gNpcMenuState.hDialogMainMenu);
+      gNpcMenuState.hDialogMainMenu = 0;
     }
 
     CloseAndResetAll();
@@ -5552,9 +5552,9 @@ int __stdcall GambleMouseCallback() {
 
 // 1.14d mac: 000cc282
 int __stdcall RepairDrawCallback() {
-    if (gNpcMenuState.hDialogMainMenu) {
-      Dialog::FreeDialogStrc(gNpcMenuState.hDialogMainMenu);
-      gNpcMenuState.hDialogMainMenu = 0;
+    if (gNpcMenuState.hDialogInterrupt) {
+      Dialog::FreeDialogStrc(gNpcMenuState.hDialogInterrupt);
+      gNpcMenuState.hDialogInterrupt = 0;
       GAME::Msg::D2GSSendIntInt(0x31, gNpcMenuState.nCurrentInteractedNpcGUID, (uint32_t)gNpcMenuState.nRepairCostGold);
     }
 
@@ -5564,9 +5564,9 @@ int __stdcall RepairDrawCallback() {
 
 // 1.14d mac: 000cc2dc
 int __stdcall RepairMouseCallback() {
-    if (gNpcMenuState.hDialogMainMenu) {
-      Dialog::FreeDialogStrc(gNpcMenuState.hDialogMainMenu);
-      gNpcMenuState.hDialogMainMenu = 0;
+    if (gNpcMenuState.hDialogInterrupt) {
+      Dialog::FreeDialogStrc(gNpcMenuState.hDialogInterrupt);
+      gNpcMenuState.hDialogInterrupt = 0;
       GAME::Msg::D2GSSendIntInt(0x31, gNpcMenuState.nCurrentInteractedNpcGUID, (uint32_t)gNpcMenuState.nRepairCostGold);
     }
 
@@ -5576,9 +5576,9 @@ int __stdcall RepairMouseCallback() {
 
 // 1.14d mac: 000cc336
 int __stdcall TradeDrawCallback() {
-    if (gNpcMenuState.hDialogMainMenu) {
-      Dialog::FreeDialogStrc(gNpcMenuState.hDialogMainMenu);
-      gNpcMenuState.hDialogMainMenu = 0;
+    if (gNpcMenuState.hDialogInterrupt) {
+      Dialog::FreeDialogStrc(gNpcMenuState.hDialogInterrupt);
+      gNpcMenuState.hDialogInterrupt = 0;
     }
 
     ::UNIT* pNpcUnit;
@@ -5612,7 +5612,7 @@ int __stdcall TradeDrawCallback() {
 
 // 1.14d mac: 000c92be
 void __stdcall OpenInteractionDialog() {
-    if (gNpcMenuState.pInteractionDialog) {
+    if (gNpcMenuState.hDialogMainMenu) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc74);
       exit(-1);
     }
@@ -5631,8 +5631,8 @@ void __stdcall OpenInteractionDialog() {
     tDialogPos.x = 0;
     tDialogPos.y = 0;
     sCalcDialogPosition(&tDialogPos);
-    gNpcMenuState.pInteractionDialog = Dialog::AllocDialogStrc(tDialogPos.x, tDialogPos.y, GambleDrawCallback, GambleMouseCallback, 0, 0, 1, 0, 0, 0, 1);
-    Dialog::SetHighlightStyle(gNpcMenuState.pInteractionDialog, 1);
+    gNpcMenuState.hDialogMainMenu = Dialog::AllocDialogStrc(tDialogPos.x, tDialogPos.y, GambleDrawCallback, GambleMouseCallback, 0, 0, 1, 0, 0, 0, 1);
+    Dialog::SetHighlightStyle(gNpcMenuState.hDialogMainMenu, 1);
     uint16_t wszNpcName[80];
     for (int nCharIdx = 0; nCharIdx < (int)_countof(wszNpcName); nCharIdx++) {
       wszNpcName[nCharIdx] = L'\0';
@@ -5640,7 +5640,7 @@ void __stdcall OpenInteractionDialog() {
 
     D2Lang::Unicode::UNISYS::strcpy(wszNpcName, UNIT::CUnit::GetName(NPCMENU_GetInteractedNpcInline()));
     D2Lang::Unicode::UNISYS::strlen(wszNpcName);
-    Dialog::AddStringData(gNpcMenuState.pInteractionDialog, wszNpcName, 0x15, 0, 4, 1, nullptr, 0);
+    Dialog::AddStringData(gNpcMenuState.hDialogMainMenu, wszNpcName, 0x15, 0, 4, 1, nullptr, 0);
     const int nMenuIndex = NPCMENU_FindMenuIndexInline(NPCMENU_GetInteractedNpcInline());
     if (nMenuIndex < 0 || nMenuIndex >= NPC::D2NpcMenuOptionsCount) {
       return;
@@ -5723,10 +5723,10 @@ void __stdcall OpenInteractionDialog() {
         D2Lang::Unicode::UNISYS::strcpy(wszOptionText, D2Lang::StrTable::strtable::GetLocaleString(nStringId));
       }
 
-      Dialog::AddStringData(gNpcMenuState.pInteractionDialog, wszOptionText, 0xf, 0, 0, 1, (fpDialogFunc)NPC::D2NpcMenuOptions[nMenuIndex].nOptionCallback[nOption], bEnabled);
+      Dialog::AddStringData(gNpcMenuState.hDialogMainMenu, wszOptionText, 0xf, 0, 0, 1, (fpDialogFunc)NPC::D2NpcMenuOptions[nMenuIndex].nOptionCallback[nOption], bEnabled);
     }
 
-    Dialog::AddStringData(gNpcMenuState.pInteractionDialog, D2Lang::StrTable::strtable::GetLocaleString(0x102e), 0xf, 0, 0, 1, GambleDrawCallback, 1);
+    Dialog::AddStringData(gNpcMenuState.hDialogMainMenu, D2Lang::StrTable::strtable::GetLocaleString(0x102e), 0xf, 0, 0, 1, GambleDrawCallback, 1);
 }
 
 } // namespace D2Client::UI::npcmenu
@@ -5736,8 +5736,8 @@ namespace D2Client {
 int __stdcall NpcmenuGetCurrentMenuId() {
     GAME::Select::ClearSelectedUnit();
     Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
-    UI::Dialog::FreeDialogStrc(UI::npcmenu::gNpcMenuState.pTradeErrorDialog);
-    UI::npcmenu::gNpcMenuState.pTradeErrorDialog = 0;
+    UI::Dialog::FreeDialogStrc(UI::npcmenu::gNpcMenuState.hDialogResults);
+    UI::npcmenu::gNpcMenuState.hDialogResults = 0;
     if (UI::npcmenu::gNpcMenuState.eNpcUiState == NPCUI_TRADE_REJECTED) {
       if (UI::npcmenu::gNpcMenuState.nTransactionType == 5) {
         UI::npcmenu::CloseNpcInteraction(UI::npcmenu::gNpcMenuState.nCurrentInteractedNpcGUID);
@@ -5774,7 +5774,7 @@ void __stdcall ShowMainMenuDialog() {
       CloseAndResetAll();
       return;
     }
-    if (gNpcMenuState.hDialogMainMenu) {
+    if (gNpcMenuState.hDialogInterrupt) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd69);
       exit(-1);
     }
@@ -5783,8 +5783,8 @@ void __stdcall ShowMainMenuDialog() {
     ptDialogPos.x = 0;
     ptDialogPos.y = 0;
     sCalcDialogPosition(&ptDialogPos);
-    gNpcMenuState.hDialogMainMenu = Dialog::AllocDialogStrc(ptDialogPos.x, ptDialogPos.y, RepairDrawCallback, RepairMouseCallback, 0, 0, 1, 0, 0, 0, 1);
-    Dialog::SetHighlightStyle(gNpcMenuState.hDialogMainMenu, 1);
+    gNpcMenuState.hDialogInterrupt = Dialog::AllocDialogStrc(ptDialogPos.x, ptDialogPos.y, RepairDrawCallback, RepairMouseCallback, 0, 0, 1, 0, 0, 0, 1);
+    Dialog::SetHighlightStyle(gNpcMenuState.hDialogInterrupt, 1);
 
     uint16_t wszNpcName[80];
     for (int nCharIdx = 0; nCharIdx < (int)_countof(wszNpcName); nCharIdx++) {
@@ -5797,7 +5797,7 @@ void __stdcall ShowMainMenuDialog() {
       wszNpcName[nCharIdx] = ((UnicodeChar*)&wszNpcName[nCharIdx])->toLower().wChar;
     }
 
-    Dialog::AddStringData(gNpcMenuState.hDialogMainMenu, wszNpcName, 0x15, 0, 4, 1, nullptr, 0);
+    Dialog::AddStringData(gNpcMenuState.hDialogInterrupt, wszNpcName, 0x15, 0, 4, 1, nullptr, 0);
     gNpcMenuState.eNpcUiState = NPCUI_MENU;
 
     uint16_t aGreetingStrIds[5];
@@ -5809,9 +5809,9 @@ void __stdcall ShowMainMenuDialog() {
     aGreetingStrIds[nGreetings++] = 0xd3e;
     ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     uint32_t nGreeting = D2_SeedRoll(&pPlayer->sSeed) % nGreetings;
-    Dialog::AddStringData(gNpcMenuState.hDialogMainMenu, D2Lang::StrTable::strtable::GetLocaleString(aGreetingStrIds[nGreeting]), 0xf, 0, 0, 1, TradeDrawCallback, 1);
-    Dialog::AddStringData(gNpcMenuState.hDialogMainMenu, D2Lang::StrTable::strtable::GetLocaleString(0x102e), 0xf, 0, 0, 1, RepairDrawCallback, 1);
-    Dialog::SetSelectedLine(gNpcMenuState.hDialogMainMenu, 1);
+    Dialog::AddStringData(gNpcMenuState.hDialogInterrupt, D2Lang::StrTable::strtable::GetLocaleString(aGreetingStrIds[nGreeting]), 0xf, 0, 0, 1, TradeDrawCallback, 1);
+    Dialog::AddStringData(gNpcMenuState.hDialogInterrupt, D2Lang::StrTable::strtable::GetLocaleString(0x102e), 0xf, 0, 0, 1, RepairDrawCallback, 1);
+    Dialog::SetSelectedLine(gNpcMenuState.hDialogInterrupt, 1);
 }
 
 void __stdcall OpenInteraction(::UNIT * pUnit) {
@@ -5873,9 +5873,9 @@ void __stdcall OpenInteraction(::UNIT * pUnit) {
 // Evidence: stored into D2NpcMenuOptions row 13 (npc 155 Warriv) slot 1 by EnableWarrivGoEastOption; PUSH 0x28 = level 40; same shape as 004b52c0 (Warriv act 2, string 3383 WarrivMenu1c, level 1).
 // 1.14d mac: 000cbf48
 int __stdcall WarrivGoEastOptionCallback() {
-    if (gNpcMenuState.pInteractionDialog) {
-      Dialog::FreeDialogStrc(gNpcMenuState.pInteractionDialog);
-      gNpcMenuState.pInteractionDialog = 0;
+    if (gNpcMenuState.hDialogMainMenu) {
+      Dialog::FreeDialogStrc(gNpcMenuState.hDialogMainMenu);
+      gNpcMenuState.hDialogMainMenu = 0;
     }
 
     gNpcMenuState.eNpcUiState = NPCUI_NONE;
@@ -5890,9 +5890,9 @@ int __stdcall WarrivGoEastOptionCallback() {
 // Evidence: stored into D2NpcMenuOptions row 15 (npc 210 Meshif) slot 1 by EnableMeshifSailEastOption; PUSH 0x4b = level 75; same shape as 004b5260 (Meshif act 3, string 3385 MeshifMenuWest, level 40).
 // 1.14d mac: 000cbf05
 int __stdcall MeshifSailEastOptionCallback() {
-    if (gNpcMenuState.pInteractionDialog) {
-      Dialog::FreeDialogStrc(gNpcMenuState.pInteractionDialog);
-      gNpcMenuState.pInteractionDialog = 0;
+    if (gNpcMenuState.hDialogMainMenu) {
+      Dialog::FreeDialogStrc(gNpcMenuState.hDialogMainMenu);
+      gNpcMenuState.hDialogMainMenu = 0;
     }
 
     gNpcMenuState.eNpcUiState = NPCUI_NONE;
@@ -5907,9 +5907,9 @@ int __stdcall MeshifSailEastOptionCallback() {
 // Evidence: stored into D2NpcMenuOptions row 21 (npc 367 Tyrael) slot 1 by EnableTyraelTravelToHarrogathOption; PUSH 0x6d = level 109.
 // 1.14d mac: 000cbb31
 int __stdcall TyraelTravelToHarrogathOptionCallback() {
-    if (gNpcMenuState.pInteractionDialog) {
-      Dialog::FreeDialogStrc(gNpcMenuState.pInteractionDialog);
-      gNpcMenuState.pInteractionDialog = 0;
+    if (gNpcMenuState.hDialogMainMenu) {
+      Dialog::FreeDialogStrc(gNpcMenuState.hDialogMainMenu);
+      gNpcMenuState.hDialogMainMenu = 0;
     }
 
     gNpcMenuState.eNpcUiState = NPCUI_NONE;
@@ -5925,9 +5925,9 @@ int __stdcall TyraelTravelToHarrogathOptionCallback() {
 // Same body as the other travel option callbacks; only the level id differs.
 // 1.14d mac: 000ca8ea
 int __stdcall MeshifSailWestOptionCallback() {
-    if (gNpcMenuState.pInteractionDialog) {
-      Dialog::FreeDialogStrc(gNpcMenuState.pInteractionDialog);
-      gNpcMenuState.pInteractionDialog = 0;
+    if (gNpcMenuState.hDialogMainMenu) {
+      Dialog::FreeDialogStrc(gNpcMenuState.hDialogMainMenu);
+      gNpcMenuState.hDialogMainMenu = 0;
     }
 
     gNpcMenuState.eNpcUiState = NPCUI_NONE;
@@ -5942,9 +5942,9 @@ int __stdcall MeshifSailWestOptionCallback() {
 // Frees the NPC interaction dialog, resets the NPC UI state, closes the NPC interaction and the NPC menu UI flag, then sends C->S 0x38 (action 0, NPC GUID, level 1 = Rogue Encampment) to travel. Returns 1.
 // 1.14d mac: 000ca70e
 int __stdcall WarrivGoWestOptionCallback() {
-    if (gNpcMenuState.pInteractionDialog) {
-      Dialog::FreeDialogStrc(gNpcMenuState.pInteractionDialog);
-      gNpcMenuState.pInteractionDialog = 0;
+    if (gNpcMenuState.hDialogMainMenu) {
+      Dialog::FreeDialogStrc(gNpcMenuState.hDialogMainMenu);
+      gNpcMenuState.hDialogMainMenu = 0;
     }
 
     gNpcMenuState.eNpcUiState = NPCUI_NONE;
@@ -6036,9 +6036,9 @@ void __stdcall HandleTradeAccepted() {
       }
 
       gNpcMenuState.nActiveContainer = 0;
-      if (gNpcMenuState.pTransactionWaitDialog) {
-        Dialog::FreeDialogStrc(gNpcMenuState.pTransactionWaitDialog);
-        gNpcMenuState.pTransactionWaitDialog = 0;
+      if (gNpcMenuState.hDialogWaiting) {
+        Dialog::FreeDialogStrc(gNpcMenuState.hDialogWaiting);
+        gNpcMenuState.hDialogWaiting = 0;
       }
 
       GAME::Select::ClearSelectedUnit();
@@ -6050,9 +6050,9 @@ void __stdcall HandleTradeAccepted() {
       Inv::HandleShopReturnAction();
       return;
     }
-    if (gNpcMenuState.pTransactionWaitDialog) {
-      Dialog::FreeDialogStrc(gNpcMenuState.pTransactionWaitDialog);
-      gNpcMenuState.pTransactionWaitDialog = 0;
+    if (gNpcMenuState.hDialogWaiting) {
+      Dialog::FreeDialogStrc(gNpcMenuState.hDialogWaiting);
+      gNpcMenuState.hDialogWaiting = 0;
     }
 
     switch (gNpcMenuState.tTradePacket.nResult) {
@@ -6086,7 +6086,7 @@ void __stdcall HandleTradeAccepted() {
         ::UNIT* pTradeItem;
         gNpcMenuState.eNpcUiState = NPCUI_TRANSACTION_ACCEPTED;
         Inv::SetIdentifyMode();
-        if (gNpcMenuState.pTradeErrorDialog) {
+        if (gNpcMenuState.hDialogResults) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1399);
           exit(-1);
         }
@@ -6100,10 +6100,10 @@ void __stdcall HandleTradeAccepted() {
           }
         }
 
-        gNpcMenuState.pTradeErrorDialog = Dialog::AllocDialogStrc(Cursor::GetMouseX(), Cursor::GetMouseY(), NpcmenuGetCurrentMenuId, 0, 0, 1, 1, 0, 0, 0, 1);
-        Dialog::SetHighlightStyle(gNpcMenuState.pTradeErrorDialog, 1);
-        Dialog::AddStringData(gNpcMenuState.pTradeErrorDialog, D2Lang::StrTable::strtable::GetLocaleString(nErrorStringId), 0x15, 0, 1, 1, 0, 0);
-        Dialog::AddStringData(gNpcMenuState.pTradeErrorDialog, D2Lang::StrTable::strtable::GetLocaleString(0xd4b), 0xf, 0, 0, 1, NpcmenuGetCurrentMenuId, 1);
+        gNpcMenuState.hDialogResults = Dialog::AllocDialogStrc(Cursor::GetMouseX(), Cursor::GetMouseY(), NpcmenuGetCurrentMenuId, 0, 0, 1, 1, 0, 0, 0, 1);
+        Dialog::SetHighlightStyle(gNpcMenuState.hDialogResults, 1);
+        Dialog::AddStringData(gNpcMenuState.hDialogResults, D2Lang::StrTable::strtable::GetLocaleString(nErrorStringId), 0x15, 0, 1, 1, 0, 0);
+        Dialog::AddStringData(gNpcMenuState.hDialogResults, D2Lang::StrTable::strtable::GetLocaleString(0xd4b), 0xf, 0, 0, 1, NpcmenuGetCurrentMenuId, 1);
         return;
       }
     }
@@ -6115,9 +6115,9 @@ void __stdcall HandleTradeAccepted() {
 void __stdcall HandleTradeRejected() {
     uint16_t nErrorStringId;
     uint32_t nNpcClass;
-    if (gNpcMenuState.pTransactionWaitDialog) {
-      Dialog::FreeDialogStrc(gNpcMenuState.pTransactionWaitDialog);
-      gNpcMenuState.pTransactionWaitDialog = 0;
+    if (gNpcMenuState.hDialogWaiting) {
+      Dialog::FreeDialogStrc(gNpcMenuState.hDialogWaiting);
+      gNpcMenuState.hDialogWaiting = 0;
     }
     if (gNpcMenuState.tTradePacket.nResult != 5) {
       if (gNpcMenuState.tTradePacket.nResult != 6 && gNpcMenuState.tTradePacket.nResult != 3) {
@@ -6148,15 +6148,15 @@ void __stdcall HandleTradeRejected() {
         }
 
         gNpcMenuState.eNpcUiState = NPCUI_TRADE_REJECTED;
-        if (gNpcMenuState.pTradeErrorDialog) {
+        if (gNpcMenuState.hDialogResults) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1413);
           exit(-1);
         }
 
-        gNpcMenuState.pTradeErrorDialog = Dialog::AllocDialogStrc(Cursor::GetMouseX(), Cursor::GetMouseY(), NpcmenuGetCurrentMenuId, 0, 0, 1, 1, 0, 0, 0, 1);
-        Dialog::SetHighlightStyle(gNpcMenuState.pTradeErrorDialog, 1);
-        Dialog::AddStringData(gNpcMenuState.pTradeErrorDialog, D2Lang::StrTable::strtable::GetLocaleString(nErrorStringId), 0x15, 0, 1, 1, 0, 0);
-        Dialog::AddStringData(gNpcMenuState.pTradeErrorDialog, D2Lang::StrTable::strtable::GetLocaleString(0xd4b), 0xf, 0, 0, 1, NpcmenuGetCurrentMenuId, 1);
+        gNpcMenuState.hDialogResults = Dialog::AllocDialogStrc(Cursor::GetMouseX(), Cursor::GetMouseY(), NpcmenuGetCurrentMenuId, 0, 0, 1, 1, 0, 0, 0, 1);
+        Dialog::SetHighlightStyle(gNpcMenuState.hDialogResults, 1);
+        Dialog::AddStringData(gNpcMenuState.hDialogResults, D2Lang::StrTable::strtable::GetLocaleString(nErrorStringId), 0x15, 0, 1, 1, 0, 0);
+        Dialog::AddStringData(gNpcMenuState.hDialogResults, D2Lang::StrTable::strtable::GetLocaleString(0xd4b), 0xf, 0, 0, 1, NpcmenuGetCurrentMenuId, 1);
         return;
       }
     } else {
@@ -6194,10 +6194,10 @@ int __stdcall MercDrawCallback1() {
     if (gNpcMenuState.nActiveMode != '\0') {
       return 0;
     }
-    if (gNpcMenuState.pGossipDialog) {
-      Dialog::FreeDialogStrc(gNpcMenuState.pGossipDialog);
+    if (gNpcMenuState.hDialogTalkMenu) {
+      Dialog::FreeDialogStrc(gNpcMenuState.hDialogTalkMenu);
       Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
-      gNpcMenuState.pGossipDialog = 0;
+      gNpcMenuState.hDialogTalkMenu = 0;
       OpenInteractionDialog();
     }
 
@@ -6239,7 +6239,7 @@ void __stdcall ShowTalkDialog(uint16_t nTitleStringId, int32_t nSpeechIdx) {
     uint32_t dwFontArg;
     int32_t nAddStringEnabled;
     int32_t nErrorLine;
-    if (gNpcMenuState.pGossipDialog) {
+    if (gNpcMenuState.hDialogTalkMenu) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x76f);
       exit(-1);
     }
@@ -6247,9 +6247,9 @@ void __stdcall ShowTalkDialog(uint16_t nTitleStringId, int32_t nSpeechIdx) {
     sDialogPos.x = 0;
     sDialogPos.y = 0;
     sCalcDialogPosition(&sDialogPos);
-    gNpcMenuState.pGossipDialog = Dialog::AllocDialogStrc(sDialogPos.x, sDialogPos.y, MercDrawCallback1, CloseGossipDialog, 0, 0, 1, 0, 0, 0, 1);
-    Dialog::SetHighlightStyle(gNpcMenuState.pGossipDialog, 1);
-    Dialog::AddStringData(gNpcMenuState.pGossipDialog, D2Lang::StrTable::strtable::GetLocaleString(nTitleStringId), 0x15, 0, 4, 1, 0, 0);
+    gNpcMenuState.hDialogTalkMenu = Dialog::AllocDialogStrc(sDialogPos.x, sDialogPos.y, MercDrawCallback1, CloseGossipDialog, 0, 0, 1, 0, 0, 0, 1);
+    Dialog::SetHighlightStyle(gNpcMenuState.hDialogTalkMenu, 1);
+    Dialog::AddStringData(gNpcMenuState.hDialogTalkMenu, D2Lang::StrTable::strtable::GetLocaleString(nTitleStringId), 0x15, 0, 4, 1, 0, 0);
     D2SCmdPresetTalkMessageListStrc* pMsgLog = Text::GetOverheadGlobalPointer();
     if (!pMsgLog) {
       nEnabled = 1;
@@ -6259,7 +6259,7 @@ void __stdcall ShowTalkDialog(uint16_t nTitleStringId, int32_t nSpeechIdx) {
       dwFontArg = 0xf;
       fpDialogFunc pfnMercOnClick = MercDrawCallback1;
       uint16_t* pszDialogLine = D2Lang::StrTable::strtable::GetLocaleString(0xd48);
-      Dialog::AddStringData(gNpcMenuState.pGossipDialog, pszDialogLine, dwFontArg, dwColorArg, nErrorLine, dwEnabledArg, pfnMercOnClick, nEnabled);
+      Dialog::AddStringData(gNpcMenuState.hDialogTalkMenu, pszDialogLine, dwFontArg, dwColorArg, nErrorLine, dwEnabledArg, pfnMercOnClick, nEnabled);
     } else {
       uint16_t nSoundId;
       nErrorLine = D2Common::Text::CountMessagesOfType2(pMsgLog);
@@ -6267,23 +6267,23 @@ void __stdcall ShowTalkDialog(uint16_t nTitleStringId, int32_t nSpeechIdx) {
       if (!D2NPCSpeech[nSpeechIdx].bNoIntro) {
         nAddStringEnabled = 1;
         pfnDrawCallback = CainIdentifyCallback;
-        Dialog::AddStringData(gNpcMenuState.pGossipDialog, D2Lang::StrTable::strtable::GetLocaleString(0xd47), 0xf, 0, 0, 1, pfnDrawCallback, nAddStringEnabled);
+        Dialog::AddStringData(gNpcMenuState.hDialogTalkMenu, D2Lang::StrTable::strtable::GetLocaleString(0xd47), 0xf, 0, 0, 1, pfnDrawCallback, nAddStringEnabled);
       }
 
       nAddStringEnabled = 1;
       pfnShowCurrentGossip = (fpDialogFunc)ShowCurrentGossipCallback;
-      Dialog::AddStringData(gNpcMenuState.pGossipDialog, D2Lang::StrTable::strtable::GetLocaleString(0xd43), 0xf, 0, 0, 1, pfnShowCurrentGossip, nAddStringEnabled);
+      Dialog::AddStringData(gNpcMenuState.hDialogTalkMenu, D2Lang::StrTable::strtable::GetLocaleString(0xd43), 0xf, 0, 0, 1, pfnShowCurrentGossip, nAddStringEnabled);
       for (nMsgLoopIdx = 0; nMsgLoopIdx < nErrorLine; nMsgLoopIdx++) {
         nSoundId = D2Common::Text::GetMessageByIndex(pMsgLog, nMsgLoopIdx);
         nAddStringEnabled = 1;
         pfnShowSelectedOption = ShowSelectedDialogOption;
-        Dialog::AddStringData(gNpcMenuState.pGossipDialog, Text::FindSoundStringIndex(nSoundId), 0xf, 0, 0, 1, pfnShowSelectedOption, nAddStringEnabled);
+        Dialog::AddStringData(gNpcMenuState.hDialogTalkMenu, Text::FindSoundStringIndex(nSoundId), 0xf, 0, 0, 1, pfnShowSelectedOption, nAddStringEnabled);
       }
 
       if (gNpcMenuState.nCurrentInteractedNpcClassId == 0xc9) {
         nEnabled = 1;
         pfnShowGossip = ShowGossipDialog;
-        Dialog::AddStringData(gNpcMenuState.pGossipDialog, D2Lang::StrTable::strtable::GetLocaleString(0xd40), 0xf, 0, 0, 1, pfnShowGossip, nEnabled);
+        Dialog::AddStringData(gNpcMenuState.hDialogTalkMenu, D2Lang::StrTable::strtable::GetLocaleString(0xd40), 0xf, 0, 0, 1, pfnShowGossip, nEnabled);
       }
       if (gNpcMenuState.nCurrentInteractedNpcClassId == 0x109 || gNpcMenuState.nCurrentInteractedNpcClassId == 0xf4 || gNpcMenuState.nCurrentInteractedNpcClassId == 0xf5 || gNpcMenuState.nCurrentInteractedNpcClassId == 0x208 || gNpcMenuState.nCurrentInteractedNpcClassId == 0xf6) {
         pPlayerUnit_lcl = UNIT::Player::GetPlayerUnitUI();
@@ -6295,7 +6295,7 @@ void __stdcall ShowTalkDialog(uint16_t nTitleStringId, int32_t nSpeechIdx) {
               if (dwFontArg == 0x20786f62) {
                 nEnabled = 1;
                 pfnShowIntroduce = ShowIntroduceDialog;
-                Dialog::AddStringData(gNpcMenuState.pGossipDialog, D2Lang::StrTable::strtable::GetLocaleString(0x8b7), 0xf, 0, 0, 1, pfnShowIntroduce, nEnabled);
+                Dialog::AddStringData(gNpcMenuState.hDialogTalkMenu, D2Lang::StrTable::strtable::GetLocaleString(0x8b7), 0xf, 0, 0, 1, pfnShowIntroduce, nEnabled);
                 break;
               }
             }
@@ -6310,7 +6310,7 @@ void __stdcall ShowTalkDialog(uint16_t nTitleStringId, int32_t nSpeechIdx) {
       dwFontArg = 0xf;
       fpDialogFunc pfnMercOnClick = MercDrawCallback1;
       uint16_t* pszDialogLine = D2Lang::StrTable::strtable::GetLocaleString(0xd48);
-      Dialog::AddStringData(gNpcMenuState.pGossipDialog, pszDialogLine, dwFontArg, dwColorArg, nErrorLine, dwEnabledArg, pfnMercOnClick, nEnabled);
+      Dialog::AddStringData(gNpcMenuState.hDialogTalkMenu, pszDialogLine, dwFontArg, dwColorArg, nErrorLine, dwEnabledArg, pfnMercOnClick, nEnabled);
     }
 }
 
@@ -6374,9 +6374,9 @@ int __stdcall MercListDrawCallback() {
 
 // 1.14d mac: 000c9d69
 int __stdcall BuildMercHireMenu() {
-    if (gNpcMenuState.pInteractionDialog) {
-      Dialog::FreeDialogStrc(gNpcMenuState.pInteractionDialog);
-      gNpcMenuState.pInteractionDialog = 0;
+    if (gNpcMenuState.hDialogMainMenu) {
+      Dialog::FreeDialogStrc(gNpcMenuState.hDialogMainMenu);
+      gNpcMenuState.hDialogMainMenu = 0;
     }
 
     if (gNpcMenuState.pMercListDialog) {
@@ -6946,9 +6946,9 @@ int __stdcall TalkOptionCallback() {
       CloseAndResetAll();
       return 0;
     }
-    if (gNpcMenuState.pInteractionDialog) {
-      Dialog::FreeDialogStrc(gNpcMenuState.pInteractionDialog);
-      gNpcMenuState.pInteractionDialog = 0;
+    if (gNpcMenuState.hDialogMainMenu) {
+      Dialog::FreeDialogStrc(gNpcMenuState.hDialogMainMenu);
+      gNpcMenuState.hDialogMainMenu = 0;
     }
 
     gNpcMenuState.eNpcUiState = NPCUI_MENU;
@@ -6968,9 +6968,9 @@ int __stdcall AkaraRespecOptionCallback() {
       CloseAndResetAll();
       return 0;
     }
-    if (gNpcMenuState.pInteractionDialog) {
-      Dialog::FreeDialogStrc(gNpcMenuState.pInteractionDialog);
-      gNpcMenuState.pInteractionDialog = 0;
+    if (gNpcMenuState.hDialogMainMenu) {
+      Dialog::FreeDialogStrc(gNpcMenuState.hDialogMainMenu);
+      gNpcMenuState.hDialogMainMenu = 0;
     }
 
     gNpcMenuState.eNpcUiState = NPCUI_MENU;
