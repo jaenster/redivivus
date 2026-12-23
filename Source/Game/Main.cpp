@@ -1133,6 +1133,8 @@ int __fastcall ApplicationMain(HINSTANCE hInstance, D2IniConfigStrc * pD2IniData
 #if D2_RENDERER_OPENGL
 #if D2_OS_LINUX && D2_TARGET_CLIENT
     BOOL bOpenGL = D2OpenGL::oglMac::OGL_SdlPreferOpenGL(pD2IniData->bOPENGL);
+    // The client sets its engine from the config, and lights a floor tile by that engine.
+    pD2IniData->bOPENGL = bOpenGL != 0;
 #else
     BOOL bOpenGL = pD2IniData->bOPENGL;
 #endif
