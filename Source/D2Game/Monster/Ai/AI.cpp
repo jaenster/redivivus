@@ -686,7 +686,7 @@ void __fastcall ThinkSandRaider(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamSt
       if (nLifePercent < pMonStats->aip[0][pGame->bDifficultyLevel]) {
         sNearestEvilParams.pBestUnit = 0;
         sNearestEvilParams.nBestDistance = 0x7fffffff;
-        ForEach(pGame, pUnitCopy, &sNearestEvilParams, (fpMonsterAiForEach)FindNearestEvilMonster, 1);
+        ForEach(pGame, pUnitCopy, &sNearestEvilParams, (fpMonsterAiForEach)FindNearestEvilMonster, AIFIND_SPECIAL);
         if (sNearestEvilParams.pBestUnit) {
           CommandWalkToUnit(pGame, pUnitCopy, sNearestEvilParams.pBestUnit, 0);
           return;
@@ -1069,7 +1069,7 @@ void __fastcall ThinkFallenShaman(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParam
     if (!nMonsterTypeFlag || (nMonsterTypeFlag = Monsters::CheckMonsterType(pUnit, 4) , nMonsterTypeFlag != 0)) {
       ForEach(pGame, pUnit, (D2MonsterAiParameterStruct*)&sCorpseScan, 0, 9);
     } else {
-      ForEach(pGame, pUnit, (D2MonsterAiParameterStruct*)&sCorpseScan, (fpMonsterAiForEach)FindFallenForRevival, 1);
+      ForEach(pGame, pUnit, (D2MonsterAiParameterStruct*)&sCorpseScan, (fpMonsterAiForEach)FindFallenForRevival, AIFIND_SPECIAL);
     }
 
     sNewSeed = D2_SeedRoll(&pUnit->sSeed);
@@ -1475,7 +1475,7 @@ void __fastcall ThinkPantherWoman(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParam
     D2MonsterAiParameterStruct aiForEachParam;
     aiForEachParam.pBestUnit = 0;
     aiForEachParam.nBestDistance = 0x7fffffff;
-    ForEach(pGame, pUnit, &aiForEachParam, (fpMonsterAiForEach)FindClosestAllyOfSameType, 1);
+    ForEach(pGame, pUnit, &aiForEachParam, (fpMonsterAiForEach)FindClosestAllyOfSameType, AIFIND_SPECIAL);
     ::UNIT* pNearestAlly = aiForEachParam.pBestUnit;
     if (pNearestAlly && (int)aiForEachParam.nBestDistance > (int)pMonStats->aip[2][pGame->bDifficultyLevel] * (int)pMonStats->aip[2][pGame->bDifficultyLevel]) {
       SetPathOverrides(pUnit, 0, 0x4b, '\0');
@@ -1770,7 +1770,7 @@ void __fastcall ThinkGreaterMummy(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParam
       }
     }
 
-    ForEach(pGame, pUnit, (D2MonsterAiParameterStruct*)&sScan, (fpMonsterAiForEach)FindMonsterToResurrect, 1);
+    ForEach(pGame, pUnit, (D2MonsterAiParameterStruct*)&sScan, (fpMonsterAiForEach)FindMonsterToResurrect, AIFIND_SPECIAL);
     ::UNIT* pActionTarget = sScan.pDamagedAlly;
     if (pMonStats->aSkill[1] >= 0 && pActionTarget && (int32_t)(D2_SeedRoll(&pUnit->sSeed) % 100) < pMonStats->aip[2][pGame->bDifficultyLevel]) {
       D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, sScan.pDamagedAlly);
@@ -2007,7 +2007,7 @@ void __fastcall ThinkVulture(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc 
     sLowLifeScan.pBestUnit = 0;
     sLowLifeScan.nBestDistance = 121;
     sLowLifeScan.nLifePctThreshold = (int)pMonStats->aip[2][pGame->bDifficultyLevel];
-    ForEach(pGame, pUnit, (D2MonsterAiParameterStruct*)&sLowLifeScan, (fpMonsterAiForEach)FindLowHpTarget, 1);
+    ForEach(pGame, pUnit, (D2MonsterAiParameterStruct*)&sLowLifeScan, (fpMonsterAiForEach)FindLowHpTarget, AIFIND_SPECIAL);
     if (nFlightTurns > 1) {
       if (sLowLifeScan.pBestUnit) {
         goto start_landing;
@@ -3950,7 +3950,7 @@ void __fastcall ThinkZakarumPriest(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPara
     int nScanRadius;
     nScanRadius = (int)pMonStats->aip[5][pGame->bDifficultyLevel];
     sWoundedScan.nMaxScanRadius = nScanRadius * nScanRadius;
-    ForEach(pGame, pSelf, (D2MonsterAiParameterStruct*)&sWoundedScan, (fpMonsterAiForEach)ZakarumPriestFindWoundedAllyCallback, 1);
+    ForEach(pGame, pSelf, (D2MonsterAiParameterStruct*)&sWoundedScan, (fpMonsterAiForEach)ZakarumPriestFindWoundedAllyCallback, AIFIND_SPECIAL);
     if (pMonStats->aSkill[0] >= 0 && sWoundedScan.pWoundedAlly) {
       sNewSeed = D2_SeedRoll(pSeed);
       if ((int32_t)(sNewSeed % 100) < 0x19) {
@@ -4049,7 +4049,7 @@ void __fastcall ThinkZakarumPriest(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPara
     searchParams.nNearestDistance = 0x7fffffff;
     searchParams.nWeakestLife = 0x7fffffff;
     searchParams.nNearestWhenPlayerDistance = 0x7fffffff;
-    ForEach(pGame, pUnit, (D2MonsterAiParameterStruct*)&searchParams, (fpMonsterAiForEach)CollectMephistoTargetInfo, 1);
+    ForEach(pGame, pUnit, (D2MonsterAiParameterStruct*)&searchParams, (fpMonsterAiForEach)CollectMephistoTargetInfo, AIFIND_SPECIAL);
     if (searchParams.pWeakestUnit) {
       dwRoll = D2_SeedRoll(&pUnit->sSeed);
       if ((int)(dwRoll % 100) < (int)nMonStatsOffset->aip[1][pGame->bDifficultyLevel]) {
@@ -5047,7 +5047,7 @@ void __fastcall ThinkFetishShaman(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParam
     sSummonScan.nNearestLivingDistance = 0x7fffffff;
     sSummonScan.nLivingCount = 0;
     sSummonScan.nSearchMode = (int32_t)pMonStats->aip[1][pGame->bDifficultyLevel];
-    ForEach(pGame, pUnit, (D2MonsterAiParameterStruct*)&sSummonScan, (fpMonsterAiForEach)FetishShamanFindFetishCallback, 1);
+    ForEach(pGame, pUnit, (D2MonsterAiParameterStruct*)&sSummonScan, (fpMonsterAiForEach)FetishShamanFindFetishCallback, AIFIND_SPECIAL);
     ::UNIT* pSummonTarget = sSummonScan.pNearestCorpse;
     if (pSummonTarget && (int)(D2_SeedRoll(&pUnit->sSeed) % 100) < (int)pMonStats->aip[0][pGame->bDifficultyLevel] && CheckSkillAtPosition(pGame, pUnit, (int)pMonStats->aSkill[2], sSummonScan.pNearestCorpse, 0, 0)) {
       D2MonsterAiCmdStrc aiCmdArgs;
@@ -5439,7 +5439,7 @@ void __fastcall ThinkRegurgitator(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParam
     searchParams.pBestUnit = nullptr;
     const int32_t nSearchRadius = pMonStats->aip[5][pGame->bDifficultyLevel];
     searchParams.nBestDistance = nSearchRadius * nSearchRadius;
-    ForEach(pGame, pUnit, &searchParams, (fpMonsterAiForEach)FindCorpseForRaising, 1);
+    ForEach(pGame, pUnit, &searchParams, (fpMonsterAiForEach)FindCorpseForRaising, AIFIND_SPECIAL);
     pCorpse = searchParams.pBestUnit;
     if (pAiGeneral->nArgs[0] == 1) {
       if (pCorpse) {
@@ -5694,7 +5694,7 @@ void __fastcall ThinkOblivionKnight(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPar
     sBloodLordScan.nMaxDistance = 2500;
     sBloodLordScan.nNearestDist = 0x7fffffff;
     sBloodLordScan.nWoundedDist = 0x7fffffff;
-    ForEach(pGame, pUnit, &sBloodLordScanParams, (fpMonsterAiForEach)OblivionKnightScanCallback, 1);
+    ForEach(pGame, pUnit, &sBloodLordScanParams, (fpMonsterAiForEach)OblivionKnightScanCallback, AIFIND_SPECIAL);
     ::UNIT* pBloodLord = sBloodLordScan.pNearestBloodLord;
     if (nDistanceToTarget < pMonStatsTxt->aip[0][pGame->bDifficultyLevel]) {
       if (pMonStatsTxt->aSkill[3] > 0) {

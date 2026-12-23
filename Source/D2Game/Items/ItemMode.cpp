@@ -3958,7 +3958,7 @@ void __fastcall RemoveItemFromBelt(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT *
       D2Common::DATATBLS::BeltsTbls::GetBeltsLine(2, 0, &sBeltRecord);
     }
 
-    for (int32_t nSlot = 0; nSlot < 16; ++nSlot) {
+    for (int32_t nSlot = 0; nSlot < MAX_INV_BELT_SLOTS; ++nSlot) {
       ::UNIT* pItem = D2Common::INVENTORY::Inventory::GetItemInBeltSlot(pInventory, nSlot);
       if (nSlot < sBeltRecord.nBoxes || !pItem) {
         continue;

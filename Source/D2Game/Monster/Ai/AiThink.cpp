@@ -356,7 +356,7 @@ void __fastcall AttachCorrectAiFuncToMonster(::SGAMEDATA * pGame, ::UNIT * pUnit
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a6);
       exit(-1);
     }
-    if (!pGame || !pUnit || !pMonsterAiGeneral || nFunctionId >= 0x12 || D2Common::Units::GetTypeInline(pUnit) != UNIT_MONSTER) {
+    if (!pGame || !pUnit || !pMonsterAiGeneral || nFunctionId >= NUM_THINK_TYPES || D2Common::Units::GetTypeInline(pUnit) != UNIT_MONSTER) {
       return;
     }
 

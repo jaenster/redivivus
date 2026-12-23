@@ -295,7 +295,7 @@ using ::D2Common::Units::GetAnimModeInline;
 
     sAiParams.pBestUnit = 0;
     sAiParams.nBestDistance = 0x7fffffff;
-    ForEach(pGame, pUnit, &sAiParams, (fpMonsterAiForEach)TargetCallbackFindNearbyPlayer, 2);
+    ForEach(pGame, pUnit, &sAiParams, (fpMonsterAiForEach)TargetCallbackFindNearbyPlayer, AIFIND_SPECIAL_CONTROL);
     if (!sAiParams.pBestUnit) {
       return pUnit;
     }
@@ -790,7 +790,7 @@ int32_t __fastcall StartMonsterMove(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT 
     if (nResult) {
       return nResult;
     }
-    if (nFlags & 4) {
+    if (nFlags & AIMOVE_EVENTDELETE) {
       GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
     }
     if (nFlags & 1 && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.ptMonsterInfo) {

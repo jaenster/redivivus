@@ -1795,7 +1795,7 @@ void __fastcall AllocTxtStates(D2PoolManagerStrc * pMemory) {
       {"hide", FIELDTYPE_BIT, 2, 0x10, 0},
       {"transform", FIELDTYPE_BIT, 3, 0x10, 0},
       {"aura", FIELDTYPE_BIT, 1, 0x10, 0},
-      {"pgsv", FIELDTYPE_BIT, 4, 0x10, 0},
+      {"pgsv", FIELDTYPE_BIT, STATEFLAG_PROGRESSIVE, 0x10, 0},
       {"active", FIELDTYPE_BIT, 5, 0x10, 0},
       {"remhit", FIELDTYPE_BIT, 6, 0x10, 0},
       {"damblue", FIELDTYPE_BIT, 7, 0x10, 0},

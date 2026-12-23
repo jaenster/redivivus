@@ -27,7 +27,7 @@ static uint32_t gnBlizzardSoundPlayed = 0x1; D2_STATIC_GUARD(gnBlizzardSoundPlay
 static int DC6_UncompOverlays_bubble_FrameCount[4] = {}; D2_STATIC_GUARD(DC6_UncompOverlays_bubble_FrameCount, "DC6_UncompOverlays_bubble_FrameCount");
 static DC6 * DC6_UncompOverlays_bubble[4] = {}; D2_STATIC_GUARD(DC6_UncompOverlays_bubble, "DC6_UncompOverlays_bubble");
 static char gWeatherPaletteRain1Colors[12] = {}; D2_STATIC_GUARD(gWeatherPaletteRain1Colors, "gWeatherPaletteRain1Colors");
-static int gnWeatherRainTimingMin[4] = {}; D2_STATIC_GUARD(gnWeatherRainTimingMin, "gnWeatherRainTimingMin");
+static int gnWeatherRainTimingMin[NUMBER_OF_RAIN_STATES] = {}; D2_STATIC_GUARD(gnWeatherRainTimingMin, "gnWeatherRainTimingMin");
 static int gnWeatherTransitionCountdown = 0; D2_STATIC_GUARD(gnWeatherTransitionCountdown, "gnWeatherTransitionCountdown");
 static int gnWeatherTransitionState = 0; D2_STATIC_GUARD(gnWeatherTransitionState, "gnWeatherTransitionState");
 static int gnWeatherRainParticleTimingMs[2] = {}; D2_STATIC_GUARD(gnWeatherRainParticleTimingMs, "gnWeatherRainParticleTimingMs");
@@ -1155,7 +1155,7 @@ void __stdcall UpdateTransition(D2SeedStrc * pSeed) {
       nCurrentState = gnWeatherCurrentTransitionState;
       if (!gnWeatherTransitionTicksRemaining) {
         nCurrentState = gnWeatherCurrentTransitionState + 1;
-        if (nCurrentState == 4) {
+        if (nCurrentState == NUMBER_OF_RAIN_STATES) {
           nCurrentState = 0;
         }
 

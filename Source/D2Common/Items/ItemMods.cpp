@@ -284,7 +284,7 @@ void __stdcall UnpackSkillTab(int32_t nPackedValue, uint32_t * pnPlayerClass, ui
       const int nClassTab = nPackedValue & 0x1f;
       const int nClass = nClassTab / 3;
       *pnPlayerClass = nClass;
-      *pnSkillTab = nClassTab - nClass * 3;
+      *pnSkillTab = nClassTab - nClass * NUM_SKILLTABS;
       *pnSkillLevels = nPackedValue >> 5 & 0x1f;
       return;
     }
@@ -294,7 +294,7 @@ void __stdcall UnpackSkillTab(int32_t nPackedValue, uint32_t * pnPlayerClass, ui
 }
 
 int32_t __stdcall GetQualityField3(int32_t nPlayerClass, int32_t nSkillTab, int32_t nSkillLevels) {
-    return nSkillLevels * 0x20 + nPlayerClass * 3 + nSkillTab;
+    return nSkillLevels * 0x20 + nPlayerClass * NUM_SKILLTABS + nSkillTab;
 }
 
 // Returns an existing stat list on pUnit (or pUnitUnknown if non-null) matching nState+nFlags, creating and attaching one if absent. Allocates via AllocStatList using the unit's memory pool and GUID, sets the state, then halts unrecoverably if allocation fails.

@@ -543,7 +543,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2CubeMainTxt {
 #ifndef D2_DEFINED_D2ParsedChestTreasureClassStrc
 #define D2_DEFINED_D2ParsedChestTreasureClassStrc
 struct D2ParsedChestTreasureClassStrc {
-    /* 0x00 */ struct D2ParsedTreasureClassStrc * Chest[3];
+    /* 0x00 */ struct D2ParsedTreasureClassStrc * Chest[OBJECT_TREASURE_LEVEL_MAX];
 };
 #endif // D2_DEFINED_D2ParsedChestTreasureClassStrc
 #ifndef D2_DEFINED_D2ParsedActTreasureClassStrc
@@ -3407,7 +3407,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SetsTxt {
     /* 0x00C */ int nTxtSetItemsCount;
     /* 0x010 */ D2SetsTxtPStrc aPartialBonus[4];
     /* 0x090 */ D2SetsTxtFStrc aFullBonus[8];
-    /* 0x110 */ struct D2SetItemsTxt * pTxtSetItems[6];
+    /* 0x110 */ struct D2SetItemsTxt * pTxtSetItems[MAX_ITEMS_PER_SET];
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2SetsTxt
 #ifndef D2_DEFINED_D2SkillArgStrc

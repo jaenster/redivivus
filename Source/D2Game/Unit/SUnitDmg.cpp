@@ -790,7 +790,7 @@ void __fastcall DamageCalcOffensiveDamage(::SGAMEDATA * pGame, ::UNIT * pUnit, :
       pDmgStrc->dwBurnLen += D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_FIRELENGTH, 0) * byScale / 128;
     }
     if ((eAttackerType == UNIT_PLAYER || nMercType) && !(pDmgStrc->wResultFlags & 0x20)) {
-      SUnitEvent::DispatchEventsByType(pGame, 3, pTarget, pUnit, pDmgStrc);
+      SUnitEvent::DispatchEventsByType(pGame, UNITEVENT_ATTACKEDINMELEE, pTarget, pUnit, pDmgStrc);
     }
 
     if (pDmgStrc->nConvType > 0) {
@@ -1518,7 +1518,7 @@ void __fastcall DamageApplyDamageToUnit(::SGAMEDATA * pGame, ::UNIT * pUnit, ::U
         }
       } else {
         SUnitEvent::DispatchEventsByType(pGame, 5, pUnit, pVictim, pDamage);
-        SUnitEvent::DispatchEventsByType(pGame, 1, pVictim, pUnit, pDamage);
+        SUnitEvent::DispatchEventsByType(pGame, UNITEVENT_DAMAGEDINMELEE, pVictim, pUnit, pDamage);
       }
     }
 
@@ -2300,7 +2300,7 @@ void __fastcall DamageProcessCombatQueueEntry(::SGAMEDATA * pGame, ::UNIT * pUni
       }
 
       SUnitEvent::DispatchEventsByType(pGame, 7, pUnit, pVictim, &sDamage);
-      SUnitEvent::DispatchEventsByType(pGame, 3, pVictim, pUnit, &sDamage);
+      SUnitEvent::DispatchEventsByType(pGame, UNITEVENT_ATTACKEDINMELEE, pVictim, pUnit, &sDamage);
       if ((uint8_t)sDamage.wResultFlags & 1) {
         eEntryAttackerType = UnitGetType(pUnit);
         if (eEntryAttackerType != UNIT_OBJECT) {

@@ -36,7 +36,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2BeltsTxt {
     /* 0x01 */ uint8_t pad0x01[3];
     /* 0x04 */ uint8_t nBoxes;
     /* 0x05 */ uint8_t pad0x05[3];
-    /* 0x08 */ D2BeltsEntryStrc beltBoxes[16];
+    /* 0x08 */ D2BeltsEntryStrc beltBoxes[MAX_INV_BELT_SLOTS];
 }; D2_PACKED_END
 
 #endif // D2_DEFINED_D2BeltsTxt

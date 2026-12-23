@@ -762,7 +762,7 @@ void __fastcall ScaleVelocityVector(int32_t nVelocityScale, POINT * pPoint, uint
     int nVelY = pPoint->y * nVelocityScale >> 8;
     pPoint->x = nVelX;
     pPoint->y = nVelY;
-    if (((nVelX < 0 ? -nVelX : nVelX) > (nVelY < 0 ? -nVelY : nVelY) ? (nVelX < 0 ? -nVelX : nVelX) : (nVelY < 0 ? -nVelY : nVelY)) >= 0x200000) {
+    if (((nVelX < 0 ? -nVelX : nVelX) > (nVelY < 0 ? -nVelY : nVelY) ? (nVelX < 0 ? -nVelX : nVelX) : (nVelY < 0 ? -nVelY : nVelY)) >= (32 << GAME_FIXED_SHIFT)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x331);
       exit(-1);
     }

@@ -156,7 +156,7 @@ static BOOL __stdcall sIsItemClassEligible(D2SeedStrc * pSeed, int32_t bSkipRari
 // Selects a random exceptional-tier item class index for a drop roll. Iterates the exceptional slice of the Items txt table (between the exceptional and elite size offsets), filters candidates via MONSTER_ShouldSpawnSuperUnique against level/TC constraints, respects the expansion flag, then picks one uniformly at random using the D2SeedStrc PRNG (power-of-two fast path or modulo). Returns the Items txt index of the chosen class, or -1 if none qualify.
 // 1.14d mac: 001c19be
 int32_t __fastcall RollArmorItemClass(::SGAMEDATA * pGame, D2SeedStrc * pSeed, int32_t nItemLevel, int32_t nItemTypeFilter, int32_t bSkipRarityRoll) {
-    D2ItemClassCandidateStrc aCandidates[1024];
+    D2ItemClassCandidateStrc aCandidates[MAX_CHOOSE_LIST];
     D2ItemsTableStrc* pItemsTable = D2Common::DATATBLS::ItemTbls::ItemsGetSize();
     D2ItemsTxt* pItemTxt = pItemsTable->pArmor;
     int nStartIdx = (int)(pItemTxt - pItemsTable->ptItemStats);
@@ -195,7 +195,7 @@ int32_t __fastcall RollArmorItemClass(::SGAMEDATA * pGame, D2SeedStrc * pSeed, i
 // Selects a random normal-tier item class index for a drop roll. Iterates the normal slice of the Items txt table (between the normal-start and exceptional-start size offsets), filters candidates via MONSTER_ShouldSpawnSuperUnique against level/TC constraints, respects the expansion flag, then picks one uniformly at random using the D2SeedStrc PRNG (power-of-two fast path or modulo). Returns the Items txt index of the chosen class, or -1 if none qualify. Structurally identical to ITEMDROP_RollExceptionalItemClass but over the normal tier.
 // 1.14d mac: 001c1b8e
 int32_t __fastcall RollWeaponItemClass(::SGAMEDATA * pGame, D2SeedStrc * pSeed, int32_t nItemLevel, int32_t nItemTypeFilter, int32_t bSkipRarityRoll) {
-    D2ItemClassCandidateStrc aCandidates[1024];
+    D2ItemClassCandidateStrc aCandidates[MAX_CHOOSE_LIST];
     D2ItemsTableStrc* pItemsTable = D2Common::DATATBLS::ItemTbls::ItemsGetSize();
     D2ItemsTxt* pItemTxt = pItemsTable->pWeapons;
     int nStartIdx = (int)(pItemTxt - pItemsTable->ptItemStats);
@@ -234,7 +234,7 @@ int32_t __fastcall RollWeaponItemClass(::SGAMEDATA * pGame, D2SeedStrc * pSeed, 
 // Rolls a random elite item class index for a drop. Iterates all elite-tier ItemsTxt entries (from the elite start offset), filtering candidates via MONSTER_ShouldSpawnSuperUnique using the monster level, area level, and TC filter; also excludes non-expansion items when not in expansion. Picks a random candidate from the eligible list using the RNG seed and returns its ItemsTxt index, or -1 if none qualify.
 // 1.14d mac: 001c1cbd
 int32_t __fastcall RollMiscItemClass(::SGAMEDATA * pGame, D2SeedStrc * pSeed, int32_t nItemLevel, int32_t nItemTypeFilter, int32_t bSkipRarityRoll, int32_t bIsMonsterDrop) {
-    D2ItemClassCandidateStrc aiCandidateArr[1024];
+    D2ItemClassCandidateStrc aiCandidateArr[MAX_CHOOSE_LIST];
     D2ItemsTableStrc* pItemsTable = D2Common::DATATBLS::ItemTbls::ItemsGetSize();
     D2ItemsTxt* pItemTxt = pItemsTable->pMisc;
     int nFirstIndex = (int)(pItemTxt - pItemsTable->ptItemStats);

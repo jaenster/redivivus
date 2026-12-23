@@ -149,7 +149,7 @@ static void __stdcall sStatesRemoveOverlayById(::UNIT * pUnit, int32_t nOverlayI
 // 1.14d mac: 00125f1b
 void __fastcall SetFuncProgressiveCharge(::UNIT * pUnit, eD2States eState) {
     D2StatesTxt* pStatesTxt = (int)eState >= 0 && (int)eState < D2Common::ITEMS::Items::sgptDataTable->nStates ? D2Common::ITEMS::Items::sgptDataTable->pTxtStates + eState : nullptr;
-    if (!(pStatesTxt && pStatesTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4] && pStatesTxt->pgsvoverlay > 0 && (int)pStatesTxt->pgsvoverlay < D2Common::ITEMS::Items::sgptDataTable->nTxtOverlaySize && pStatesTxt->stat >= 0 && (int)pStatesTxt->stat <= D2Common::ITEMS::Items::sgptDataTable->nNumStats)) {
+    if (!(pStatesTxt && pStatesTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[STATEFLAG_PROGRESSIVE] && pStatesTxt->pgsvoverlay > 0 && (int)pStatesTxt->pgsvoverlay < D2Common::ITEMS::Items::sgptDataTable->nTxtOverlaySize && pStatesTxt->stat >= 0 && (int)pStatesTxt->stat <= D2Common::ITEMS::Items::sgptDataTable->nNumStats)) {
       return;
     }
 
@@ -170,7 +170,7 @@ void __fastcall SetFuncProgressiveCharge(::UNIT * pUnit, eD2States eState) {
 // 1.14d mac: 0012614d
 void __fastcall RemFuncProgressiveCharge(::UNIT * pUnit, eD2States eState) {
     D2StatesTxt* pStatesTxt = (int)eState >= 0 && (int)eState < D2Common::ITEMS::Items::sgptDataTable->nStates ? D2Common::ITEMS::Items::sgptDataTable->pTxtStates + eState : nullptr;
-    if (!(pStatesTxt && pStatesTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4] && pStatesTxt->pgsvoverlay > 0 && (int)pStatesTxt->pgsvoverlay < D2Common::ITEMS::Items::sgptDataTable->nTxtOverlaySize && pStatesTxt->stat >= 0 && (int)pStatesTxt->stat <= D2Common::ITEMS::Items::sgptDataTable->nNumStats)) {
+    if (!(pStatesTxt && pStatesTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[STATEFLAG_PROGRESSIVE] && pStatesTxt->pgsvoverlay > 0 && (int)pStatesTxt->pgsvoverlay < D2Common::ITEMS::Items::sgptDataTable->nTxtOverlaySize && pStatesTxt->stat >= 0 && (int)pStatesTxt->stat <= D2Common::ITEMS::Items::sgptDataTable->nNumStats)) {
       return;
     }
 

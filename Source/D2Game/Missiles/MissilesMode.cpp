@@ -4361,7 +4361,7 @@ int __fastcall Hits(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pTarget, int32
         }
         if (!UNIT::SUnitDmg::DamageRollAttackHit(pOwner, pTarget, nToHit, 1)) {
           sApplyNextHitState(pUnit, pTarget);
-          UNIT::SUnitEvent::DispatchEventsByType(pGame, 0, pTarget, pUnit, nullptr);
+          UNIT::SUnitEvent::DispatchEventsByType(pGame, UNITEVENT_HITBYMISSILE, pTarget, pUnit, nullptr);
           if (pMissilesTxt->AlwaysExplode) {
             int16_t nFuncIdx = pMissilesTxt->nSrvHitFunc;
             if (nFuncIdx > 0 && nFuncIdx < MISSILESSRVHITFUNCS_SIZE) {
@@ -4379,7 +4379,7 @@ int __fastcall Hits(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pTarget, int32
     if (pTarget || bForceHit || pMissilesTxt->AlwaysExplode) {
       if (nHitResult & 2) {
         sApplyNextHitState(pUnit, pTarget);
-        UNIT::SUnitEvent::DispatchEventsByType(pGame, 0, pTarget, pUnit, nullptr);
+        UNIT::SUnitEvent::DispatchEventsByType(pGame, UNITEVENT_HITBYMISSILE, pTarget, pUnit, nullptr);
         int16_t nFuncIdx = pMissilesTxt->nSrvHitFunc;
         if (nFuncIdx > 0 && nFuncIdx < MISSILESSRVHITFUNCS_SIZE) {
           nKillFlags = (*MISSILESSRVHITFUNCS[nFuncIdx])(pGame, pUnit, pTarget);
@@ -5737,7 +5737,7 @@ int __fastcall SrvDoFuncTwinWaveMaker(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       if (pMissileTxt->AlwaysExplode != '\0') {
         sApplyNextHitState(pUnit, nullptr);
         pGameLocal = pGameSaved;
-        UNIT::SUnitEvent::DispatchEventsByType(pGameSaved, 0, nullptr, pUnit, nullptr);
+        UNIT::SUnitEvent::DispatchEventsByType(pGameSaved, UNITEVENT_HITBYMISSILE, nullptr, pUnit, nullptr);
         nProgOverlay = pMissileTxt->nSrvHitFunc;
         if (nProgOverlay > 0 && nProgOverlay < MISSILESSRVHITFUNCS_SIZE) {
           nOwner = (uint32_t)(*MISSILESSRVHITFUNCS[nProgOverlay])(pGameLocal, pUnit, nullptr);

@@ -40,7 +40,7 @@ typedef BOOL (__fastcall *fpTimerFunctionUnit)(::SGAMEDATA * pGame, ::UNIT * pUn
 #endif
 
 namespace D2Game::GAME::Event::Dispatch {
-int aTimerIndexUnitTypeLookupTable[6] = { 0x0, 0x1, 0x3, 0x2, 0x4, -0x1 }; D2_GLOBAL_GUARD(aTimerIndexUnitTypeLookupTable, "D2Game::GAME::Event::Dispatch::aTimerIndexUnitTypeLookupTable");
+int aTimerIndexUnitTypeLookupTable[6] = { 0x0, 0x1, 0x3, 0x2, 0x4, EVENT_LIST_NONE }; D2_GLOBAL_GUARD(aTimerIndexUnitTypeLookupTable, "D2Game::GAME::Event::Dispatch::aTimerIndexUnitTypeLookupTable");
 } // namespace D2Game::GAME::Event::Dispatch
 
 namespace D2Game::GAME::Event {

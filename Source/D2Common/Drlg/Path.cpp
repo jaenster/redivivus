@@ -764,8 +764,8 @@ uint32_t __fastcall StepPathWithCollisionCheck(D2PathTypeArg * pPathTypeArg, D2P
 
       const int nNewX = nX + nStepX;
       const int nNewY = nY + nStepY;
-      if ((short)(nX >> 16) != (short)(nNewX >> 16) || (short)(nY >> 16) != (short)(nNewY >> 16)) {
-        if (Collision::CheckCollisionBlockAllWidth(pRoom, (uint16_t)(nNewX >> 16), (uint16_t)(nNewY >> 16), nUnitSize, nCollisionMask)) {
+      if ((short)(nX >> GAME_FIXED_SHIFT) != (short)(nNewX >> GAME_FIXED_SHIFT) || (short)(nY >> GAME_FIXED_SHIFT) != (short)(nNewY >> GAME_FIXED_SHIFT)) {
+        if (Collision::CheckCollisionBlockAllWidth(pRoom, (uint16_t)(nNewX >> GAME_FIXED_SHIFT), (uint16_t)(nNewY >> GAME_FIXED_SHIFT), nUnitSize, nCollisionMask)) {
           return 0;
         }
       }

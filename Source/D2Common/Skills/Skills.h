@@ -1014,7 +1014,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SetsTxt {
     /* 0x00C */ int nTxtSetItemsCount;
     /* 0x010 */ D2SetsTxtPStrc aPartialBonus[4];
     /* 0x090 */ D2SetsTxtFStrc aFullBonus[8];
-    /* 0x110 */ struct D2SetItemsTxt * pTxtSetItems[6];
+    /* 0x110 */ struct D2SetItemsTxt * pTxtSetItems[MAX_ITEMS_PER_SET];
 }; D2_PACKED_END
 
 #endif // D2_DEFINED_D2SetsTxt

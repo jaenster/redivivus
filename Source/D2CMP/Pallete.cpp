@@ -71,7 +71,7 @@ void __stdcall PaletteSetAct(int32_t nAct) {
 
 // 1.14d mac: 00132244
 uint8_t * __stdcall PaletteGetItemPalette(int32_t nPaletteSet, int32_t nRow) {
-    if (nPaletteSet < 9 && nRow < 0x15 && nPaletteSet && (nPaletteSet <= 2 || nPaletteSet > 4)) {
+    if (nPaletteSet < NUM_ICLASSES && nRow < NUM_ITRANSFORMS && nPaletteSet && (nPaletteSet <= 2 || nPaletteSet > 4)) {
       return gaItemPaletteData + (nPaletteSet * 0x69 + nRow) * 0x100;
     }
 

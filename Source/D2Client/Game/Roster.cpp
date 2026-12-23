@@ -814,7 +814,7 @@ void __fastcall ClickPartyI(D2RosterStrc * pRoster) {
       RebuildPlayerParty();
       UI::Party::ResetPartyUi();
       return;
-      case 1:
+      case PARTYBUTTON_NONE:
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4c7);
       exit(-1);
       case 2:
