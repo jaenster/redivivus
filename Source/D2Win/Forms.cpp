@@ -40,16 +40,16 @@ void __fastcall RegisterWindowHandler(HWND hWnd, int32_t nHandlerType, int32_t n
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x19);
           exit(-1);
         }
-        Storm::WindowHandle::SMsgRegisterMessage(hWnd, nMessage, pCallback);
+        Storm::Source::SMsg::SMsgRegisterMessage(hWnd, nMessage, pCallback);
         return;
       case 1:
-        Storm::WindowHandle::SMsgRegisterCommand(hWnd, nMessage, pCallback);
+        Storm::Source::SMsg::SMsgRegisterCommand(hWnd, nMessage, pCallback);
         return;
       case 2:
-        Storm::WindowHandle::SMsgRegisterKeyUp(hWnd, nMessage, pCallback);
+        Storm::Source::SMsg::SMsgRegisterKeyUp(hWnd, nMessage, pCallback);
         return;
       case 3:
-        Storm::WindowHandle::SMsgRegisterKeyDown(hWnd, nMessage, pCallback);
+        Storm::Source::SMsg::SMsgRegisterKeyDown(hWnd, nMessage, pCallback);
         return;
     }
 }
@@ -76,16 +76,16 @@ void __fastcall UnregisterWindowHandler(HWND hWnd, int32_t nHandlerType, uint32_
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x36);
           exit(-1);
         }
-        Storm::WindowHandle::SMsgUnregisterMessage(hWnd, nMessage, pCallback);
+        Storm::Source::SMsg::SMsgUnregisterMessage(hWnd, nMessage, pCallback);
         return;
       case 1:
-        Storm::WindowHandle::SMsgUnregisterCommand(hWnd, nMessage, pCallback);
+        Storm::Source::SMsg::SMsgUnregisterCommand(hWnd, nMessage, pCallback);
         return;
       case 2:
-        Storm::WindowHandle::SMsgUnregisterKeyUp(hWnd, nMessage, pCallback);
+        Storm::Source::SMsg::SMsgUnregisterKeyUp(hWnd, nMessage, pCallback);
         return;
       case 3:
-        Storm::WindowHandle::SMsgUnregisterKeyDown(hWnd, nMessage, pCallback);
+        Storm::Source::SMsg::SMsgUnregisterKeyDown(hWnd, nMessage, pCallback);
         return;
     }
 }

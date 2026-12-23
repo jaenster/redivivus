@@ -33,7 +33,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) StormWndRecStrc {
 }; D2_PACKED_END
 
 #endif // D2_MODULE_Storm
-namespace Storm::WindowHandle {
+namespace Storm::Source::SMsg {
 
 // Function declarations
 // @blizzard SMsgPopRegisterState (SMSG.CPP)
@@ -112,4 +112,4 @@ void StaticFiniGWndTrackingList();
 #endif // D2_MODULE_Storm
 // 3 internal functions (defined in .cpp)
 
-} // namespace Storm::WindowHandle
+} // namespace Storm::Source::SMsg

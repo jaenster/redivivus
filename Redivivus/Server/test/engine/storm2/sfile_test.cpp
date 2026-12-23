@@ -16,7 +16,7 @@
 #include "Source/Storm/Source/SFile.h"
 #include "Source/Storm/Source/SMem.h"
 #include "Source/Storm/Source/SSignature.h"
-#include "Source/Storm/WindowHandle.h"
+#include "Source/Storm/Source/SMsg.h"
 #include "Source/Storm/3rdparty/zlib/crc32.h"
 #include "Redivivus/Server/test/engine/engine_test.h"
 
@@ -219,7 +219,7 @@ void CheckSeeksAndPartialReads(FILEREC * h, uint32_t nSize) {
     uint8_t aTail[32];
     CHECK(!F::SFileReadFile(h, aTail, sizeof(aTail), &nRead, nullptr));
     CHECK(nRead == 16);
-    CHECK(Storm::WindowHandle::SErrGetLastError() == 0x26u);
+    CHECK(Storm::Source::SMsg::SErrGetLastError() == 0x26u);
     CHECK(memcmp(aTail, vAll.data() + vAll.size() - 16, 16) == 0);
     CHECK(F::SFileSetFilePointer(h, -1000000, nullptr, 2) == 0);
     // A non-zero high dword is refused.
@@ -229,7 +229,7 @@ void CheckSeeksAndPartialReads(FILEREC * h, uint32_t nSize) {
     CHECK(F::SFileReadFile(h, aTail, 0, &nRead, nullptr));
     CHECK(nRead == 0);
     CHECK(!F::SFileReadFile(h, nullptr, 4, &nRead, nullptr));
-    CHECK(Storm::WindowHandle::SErrGetLastError() == 0x57u);
+    CHECK(Storm::Source::SMsg::SErrGetLastError() == 0x57u);
     // Reading the last sector on its own, from 100 bytes into it to the end of the file.
     const uint32_t nLastStart = (nSize - 1) / 4096 * 4096 + 100;
     REQUIRE(nLastStart < nSize);
@@ -473,14 +473,14 @@ TEST_CASE("storm: SFileOpenFileEx and SFileOpenArchive refuse what does not exis
     // An empty name is an invalid parameter (a null one is read before it is tested, as in 1.14d).
     CHECK(!F::SFileOpenArchive((char *)"", 1, 0, &p));
     CHECK(p == nullptr);
-    CHECK(Storm::WindowHandle::SErrGetLastError() == 0x57u);
+    CHECK(Storm::Source::SMsg::SErrGetLastError() == 0x57u);
     std::string sMissing = DataPath("no-such-archive.mpq");
     CHECK(!F::SFileOpenArchive((char *)sMissing.c_str(), 1, 0, &p));
     CHECK(p == nullptr);
     // Flag 1 asks for a CD-ROM archive; a hard-disk file is refused with ERROR_INVALID_DRIVE.
     std::string sPatch = DataPath(kPatchMpq);
     CHECK(!F::SFileOpenArchive((char *)sPatch.c_str(), 1, 1, &p));
-    CHECK(Storm::WindowHandle::SErrGetLastError() == 0xfu);
+    CHECK(Storm::Source::SMsg::SErrGetLastError() == 0xfu);
 
     Archive a(kPatchMpq, 0);
     REQUIRE(a.p != nullptr);
@@ -488,13 +488,13 @@ TEST_CASE("storm: SFileOpenFileEx and SFileOpenArchive refuse what does not exis
     void * h = (void *)1;
     CHECK(!F::SFileOpenFileEx(a.p, "data\\no\\such\\file.txt", 0, &h));
     CHECK(h == nullptr);
-    CHECK(Storm::WindowHandle::SErrGetLastError() == 2u);
+    CHECK(Storm::Source::SMsg::SErrGetLastError() == 2u);
     CHECK(!F::SFileOpenFileEx(a.p, "", 0, &h));
-    CHECK(Storm::WindowHandle::SErrGetLastError() == 0x57u);
+    CHECK(Storm::Source::SMsg::SErrGetLastError() == 0x57u);
     // Flag 4 refuses compressed entries (any of 0x1ff00, here the implode bit; ERROR 0x3ee) and
     // opens the raw handle otherwise.
     CHECK(!F::SFileOpenFileEx(a.p, (char *)szPacked, 4, &h));
-    CHECK(Storm::WindowHandle::SErrGetLastError() == 0x3eeu);
+    CHECK(Storm::Source::SMsg::SErrGetLastError() == 0x3eeu);
     CHECK(F::SFileFileExistsEx(a.p, (char *)szPacked, 0) == 1);
     CHECK(F::SFileFileExistsEx(a.p, (char *)szPacked, 4) == 0);
     CHECK(F::SFileFileExistsEx(a.p, "data\\no\\such\\file.txt", 0) == 0);
@@ -502,7 +502,7 @@ TEST_CASE("storm: SFileOpenFileEx and SFileOpenArchive refuse what does not exis
     // An MPQ inside an MPQ must be stored uncompressed: a compressed entry is refused with 0x3ee.
     ARCHIVEREC * pInner = nullptr;
     CHECK(!F::SFileOpenFileAsArchive(a.p, (char *)szPacked, 1, 0, &pInner));
-    CHECK(Storm::WindowHandle::SErrGetLastError() == 0x3eeu);
+    CHECK(Storm::Source::SMsg::SErrGetLastError() == 0x3eeu);
 }
 
 TEST_CASE("storm: SFileLoadFileEx2 loads a whole file and zeroes the padding") {
@@ -543,7 +543,7 @@ TEST_CASE("storm: EnumFilesInternal opens a prefixed view of an archive") {
     CHECK(F::SFileCloseArchive(pView));
     // A null base archive or an empty prefix is an invalid parameter.
     CHECK(!F::EnumFilesInternal(nullptr, "x", 1, 0, &pView));
-    CHECK(Storm::WindowHandle::SErrGetLastError() == 0x57u);
+    CHECK(Storm::Source::SMsg::SErrGetLastError() == 0x57u);
     CHECK(!F::EnumFilesInternal(a.p, "x", 1, 0, nullptr));
 }
 
@@ -737,7 +737,7 @@ TEST_CASE("storm: AuthenticateArchiveEx checks a strong signature appended to an
         nResult = 99;
         CHECK(!F::SFileAuthenticateArchive(a.p, &nResult));
         CHECK(nResult == 1);
-        CHECK(Storm::WindowHandle::SErrGetLastError() == 0x4dcu);
+        CHECK(Storm::Source::SMsg::SErrGetLastError() == 0x4dcu);
     }
     // Sign the archive with the test key: archive || "NGIS" || signature, as Storm lays it out.
     size_t nArchive = vMpq.size();

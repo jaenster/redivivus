@@ -9,7 +9,7 @@
 #include "Source/D2Client/D2Hell/Src/Archive.h"
 #include "Source/Storm/Source/SErr.h"
 #include "Source/Storm/Source/SSTR.h"
-#include "Source/Storm/WindowHandle.h"
+#include "Source/Storm/Source/SMsg.h"
 #include "Redivivus/Server/test/engine/engine_test.h"
 
 #include <stdio.h>
@@ -121,7 +121,7 @@ using namespace stormfog4;
 TEST_CASE("storm: SMemHeapCreate refuses a reserved argument and rounds the size to pages") {
     Storm::Source::SErr::SErrSetLastError(0);
     CHECK(M::SMemHeapCreate(1, 0x1000, 0) == 0u);
-    CHECK(Storm::WindowHandle::SErrGetLastError() == kErrBadParameter);
+    CHECK(Storm::Source::SMsg::SErrGetLastError() == kErrBadParameter);
 
     // Created heap ids count up from 0x80000000 (SMemHeapCreate 0041b8b0); named heaps are below.
     Heap tHeap(0x1801);
@@ -193,7 +193,7 @@ TEST_CASE("storm: SMemHeapAlloc sizes, zeroes and frees blocks and knows their h
     // (FreeHeapBlock), so the check fails on the signature before the free flag.
     Storm::Source::SErr::SErrSetLastError(0);
     CHECK(M::SMemHeapFree(tHeap.h, 0, p) == 0);
-    CHECK(Storm::WindowHandle::SErrGetLastError() == kErrBadSignature);
+    CHECK(Storm::Source::SMsg::SErrGetLastError() == kErrBadSignature);
     CHECK(M::SMemGetSize(p, nullptr, 0) == -1);
     CHECK(M::SMemGetHeapByPtr(p) == 0u);
     REQUIRE(FindHeap(tHeap.h, &t));
@@ -202,10 +202,10 @@ TEST_CASE("storm: SMemHeapAlloc sizes, zeroes and frees blocks and knows their h
 
     // A null pointer and a pointer with no block signature.
     CHECK(M::SMemHeapFree(tHeap.h, 0, nullptr) == 0);
-    CHECK(Storm::WindowHandle::SErrGetLastError() == kErrNullBlock);
+    CHECK(Storm::Source::SMsg::SErrGetLastError() == kErrNullBlock);
     uint8_t aNotABlock[32] = {};
     CHECK(M::SMemHeapFree(tHeap.h, 0, aNotABlock + 16) == 0);
-    CHECK(Storm::WindowHandle::SErrGetLastError() == kErrBadSignature);
+    CHECK(Storm::Source::SMsg::SErrGetLastError() == kErrBadSignature);
     CHECK(M::SMemHeapSize(tHeap.h, 0, aNotABlock + 16) == -1);
 
     // The freed slot is handed out again for the same size.

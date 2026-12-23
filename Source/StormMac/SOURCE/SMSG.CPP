@@ -1,6 +1,6 @@
 // Storm's SMsg, 1.14d Intel Mac build (DiabloII_macho): window messages routed through
 // SEvt. Band 00018cdb..00019532, ended by the file's static initialiser (000194e0).
-// The Windows twin is Source/Storm/WindowHandle.cpp.
+// The Windows twin is Source/Storm/Source/SMsg.cpp.
 //
 // A message handler is an SEvt handler under one of five event types, keyed by the window.
 // Every window that has had a handler registered or removed is tracked in a list; deleting
@@ -116,7 +116,7 @@ static void DeleteWindow(void* window) {
 }
 
 // 1.14d mac: 00018ddd
-int Storm::WindowHandle::SMsgDispatchMessage(Win32MacWindow* window, uint32_t message, uint32_t wparam, int32_t lparam, int* useresult,
+int Storm::Source::SMsg::SMsgDispatchMessage(Win32MacWindow* window, uint32_t message, uint32_t wparam, int32_t lparam, int* useresult,
                         int* pnResult) {
     SMsgEventData tData;
     if (useresult) {
@@ -185,7 +185,7 @@ void* SMsgGetDefaultWindow(void) {
 }
 
 // 1.14d mac: 00018f51
-int Storm::WindowHandle::SMsgPopRegisterState(Win32MacWindow* window) {
+int Storm::Source::SMsg::SMsgPopRegisterState(Win32MacWindow* window) {
     uint32_t dwParam = (uint32_t)window;
     SEvtPopState(SMSG_EVENT_COMMAND, dwParam);
     SEvtPopState(SMSG_EVENT_SYSCOMMAND, dwParam);
@@ -196,7 +196,7 @@ int Storm::WindowHandle::SMsgPopRegisterState(Win32MacWindow* window) {
 }
 
 // 1.14d mac: 00018fb6
-int Storm::WindowHandle::SMsgPushRegisterState(Win32MacWindow* window) {
+int Storm::Source::SMsg::SMsgPushRegisterState(Win32MacWindow* window) {
     uint32_t dwParam = (uint32_t)window;
     SEvtPushState(SMSG_EVENT_COMMAND, dwParam);
     SEvtPushState(SMSG_EVENT_SYSCOMMAND, dwParam);
@@ -207,7 +207,7 @@ int Storm::WindowHandle::SMsgPushRegisterState(Win32MacWindow* window) {
 }
 
 // 1.14d mac: 0001901b
-void Storm::WindowHandle::SMsgRegisterCommand(Win32MacWindow* window, uint32_t id, void (*handler)(void*)) {
+void Storm::Source::SMsg::SMsgRegisterCommand(Win32MacWindow* window, uint32_t id, void (*handler)(void*)) {
     InternalRegister(SMSG_EVENT_COMMAND, window, id, (void*)handler);
 }
 
@@ -225,22 +225,22 @@ static int InternalRegister(uint32_t dwEventType, void* pWindow, uint32_t dwKey,
 }
 
 // 1.14d mac: 000190c9
-void Storm::WindowHandle::SMsgRegisterKeyDown(Win32MacWindow* window, uint32_t id, void (*handler)(void*)) {
+void Storm::Source::SMsg::SMsgRegisterKeyDown(Win32MacWindow* window, uint32_t id, void (*handler)(void*)) {
     InternalRegister(SMSG_EVENT_KEYDOWN, window, id, (void*)handler);
 }
 
 // 1.14d mac: 000190ee
-void Storm::WindowHandle::SMsgRegisterKeyUp(Win32MacWindow* window, uint32_t id, void (*handler)(void*)) {
+void Storm::Source::SMsg::SMsgRegisterKeyUp(Win32MacWindow* window, uint32_t id, void (*handler)(void*)) {
     InternalRegister(SMSG_EVENT_KEYUP, window, id, (void*)handler);
 }
 
 // 1.14d mac: 00019113
-void Storm::WindowHandle::SMsgRegisterMessage(Win32MacWindow* window, uint32_t id, void (*handler)(void*)) {
+void Storm::Source::SMsg::SMsgRegisterMessage(Win32MacWindow* window, uint32_t id, void (*handler)(void*)) {
     InternalRegister(SMSG_EVENT_MESSAGE, window, id, (void*)handler);
 }
 
 // 1.14d mac: 00019138
-void Storm::WindowHandle::SMsgUnregisterCommand(Win32MacWindow* window, uint32_t id, void (*handler)(void*)) {
+void Storm::Source::SMsg::SMsgUnregisterCommand(Win32MacWindow* window, uint32_t id, void (*handler)(void*)) {
     InternalUnregister(SMSG_EVENT_COMMAND, window, id, (void*)handler);
 }
 
@@ -254,17 +254,17 @@ static int InternalUnregister(uint32_t dwEventType, void* pWindow, uint32_t id, 
 }
 
 // 1.14d mac: 000191c6
-void Storm::WindowHandle::SMsgUnregisterKeyDown(Win32MacWindow* window, uint32_t id, void (*handler)(void*)) {
+void Storm::Source::SMsg::SMsgUnregisterKeyDown(Win32MacWindow* window, uint32_t id, void (*handler)(void*)) {
     InternalUnregister(SMSG_EVENT_KEYDOWN, window, id, (void*)handler);
 }
 
 // 1.14d mac: 000191eb
-void Storm::WindowHandle::SMsgUnregisterKeyUp(Win32MacWindow* window, uint32_t id, void (*handler)(void*)) {
+void Storm::Source::SMsg::SMsgUnregisterKeyUp(Win32MacWindow* window, uint32_t id, void (*handler)(void*)) {
     InternalUnregister(SMSG_EVENT_KEYUP, window, id, (void*)handler);
 }
 
 // 1.14d mac: 00019210
-void Storm::WindowHandle::SMsgUnregisterMessage(Win32MacWindow* window, uint32_t id, void (*handler)(void*)) {
+void Storm::Source::SMsg::SMsgUnregisterMessage(Win32MacWindow* window, uint32_t id, void (*handler)(void*)) {
     InternalUnregister(SMSG_EVENT_MESSAGE, window, id, (void*)handler);
 }
 

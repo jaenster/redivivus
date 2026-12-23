@@ -139,7 +139,7 @@ set(D2_MODULE_Storm_UNITS
     Source/Storm/Source/SEVT.cpp  # 004177c0, 23 runs
     Source/Storm/Source/SSystem.cpp  # 0041beb0, 5 runs
     Source/Storm/Source/SErr.cpp  # 0041c0e0, 9 runs
-    Source/Storm/WindowHandle.cpp  # 0041c2a0, 8 runs
+    Source/Storm/Source/SMsg.cpp  # 0041c2a0, 8 runs
     Source/Storm/Source/SComp.cpp  # 0041c3d0, 10 runs
     Source/Storm/Source/SMemOps.cpp  # 0041d200, 1 run
     Source/Storm/Source/SSignature.cpp  # 0041d320, 3 runs

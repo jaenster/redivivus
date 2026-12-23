@@ -13,7 +13,7 @@
 #include "Source/Storm/Source/SCMD.h"
 #include "Source/Storm/Source/SSystem.h"
 #include "Source/Storm/Source/SMem.h"
-#include "Source/Storm/WindowHandle.h"
+#include "Source/Storm/Source/SMsg.h"
 #include "Source/Storm/H/stpl.h"
 #include "Redivivus/Server/test/engine/engine_test.h"
 
@@ -29,7 +29,7 @@ namespace CO = Storm::Source::SComp;
 namespace ER = Storm::Source::SErr;
 namespace SY = Storm::Source::SSystem;
 namespace CM = Storm::Source;
-namespace WH = Storm::WindowHandle;
+namespace WH = Storm::Source::SMsg;
 
 struct Node {
     StormLinkStrc link;

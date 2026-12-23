@@ -10,7 +10,7 @@
 #include "Source/Storm/Source/SErr.h"
 #include "Source/Storm/Source/SMem.h"
 #include "Source/Storm/StormRoot.h"
-#include "Source/Storm/WindowHandle.h"
+#include "Source/Storm/Source/SMsg.h"
 #include "Source/Storm/ARCHIVEREC.h"
 #include "Source/Storm/FILEREC.h"
 #include "Redivivus/Server/test/engine/engine_test.h"
@@ -273,10 +273,10 @@ TEST_CASE("storm: the async cancels refuse a null handle and find no request for
     // A null handle: 0x57 (ERROR_INVALID_PARAMETER) and 0.
     Storm::Source::SErr::SErrSetLastError(0);
     CHECK(F::CancelAsyncRequestWithStatus(nullptr) == 0);
-    CHECK(Storm::WindowHandle::SErrGetLastError() == 0x57u);
+    CHECK(Storm::Source::SMsg::SErrGetLastError() == 0x57u);
     Storm::Source::SErr::SErrSetLastError(0);
     F::CancelAsyncRequestNoReturn(nullptr);
-    CHECK(Storm::WindowHandle::SErrGetLastError() == 0x57u);
+    CHECK(Storm::Source::SMsg::SErrGetLastError() == 0x57u);
     // A buffer no queued request reads into: nothing is cancelled.
     char aBuffer[16];
     CHECK(F::CancelAsyncRequestWithStatus(aBuffer) == 0);

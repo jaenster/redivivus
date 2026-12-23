@@ -724,7 +724,7 @@ LRESULT __stdcall WndProc(HWND hWnd, uint32_t uMsg, WPARAM nWParam, LPARAM lPara
       return 0;
     }
 
-    BOOL bDispatched = Storm::WindowHandle::SMsgDispatchMessage(hWnd, uMsg, nWParam, lParam, &bHandled, &lReturnValue);
+    BOOL bDispatched = Storm::Source::SMsg::SMsgDispatchMessage(hWnd, uMsg, nWParam, lParam, &bHandled, &lReturnValue);
     if (bDispatched && bHandled) {
       return lReturnValue;
     }

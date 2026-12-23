@@ -9,7 +9,7 @@
 // goes backwards, a header 0x200 bytes into the file, and an MPQ stored as a file of another MPQ.
 // The expected bytes are what the writer put in. Pure: no tables, no game data.
 #include "Source/Storm/Source/SFile.h"
-#include "Source/Storm/WindowHandle.h"
+#include "Source/Storm/Source/SMsg.h"
 #include "Source/Storm/3rdparty/zlib/crc32.h"
 #include "Redivivus/Server/test/engine/engine_test.h"
 
@@ -345,7 +345,7 @@ TEST_CASE("storm: SFile stops at the end of the archive and at a sector table th
         CHECK(F::SFileGetFileSize(h, nullptr) == 3000u);
         std::vector<uint8_t> v = Read(h, 3000, &nResult);
         CHECK(nResult == 0);
-        CHECK(Storm::WindowHandle::SErrGetLastError() == 0x26u);
+        CHECK(Storm::Source::SMsg::SErrGetLastError() == 0x26u);
         REQUIRE(v.size() == 100u);
         CHECK(memcmp(v.data(), a.o.vTrunc.data(), 100) == 0);
         F::SFileCloseFile(h);
@@ -385,7 +385,7 @@ TEST_CASE("storm: SFileOpenFileAsArchive opens an MPQ stored inside another") {
     // A compressed or encrypted entry is no archive: ERROR_INVALID_ACCESS-like 0x3ee.
     ARCHIVEREC * pBad = nullptr;
     CHECK(F::SFileOpenFileAsArchive(a.p, (char *)"dir\\enc.bin", 1, 0, &pBad) == 0);
-    CHECK(Storm::WindowHandle::SErrGetLastError() == 0x3eeu);
+    CHECK(Storm::Source::SMsg::SErrGetLastError() == 0x3eeu);
     // A name the archive lacks fails in SFileOpenFileEx.
     CHECK(F::SFileOpenFileAsArchive(a.p, (char *)"none.mpq", 1, 0, &pBad) == 0);
 }
@@ -411,7 +411,7 @@ TEST_CASE("storm: SFileOpenArchive scans for the header in 0x200 steps and fails
     REQUIRE(WriteFile(szJunk, std::vector<uint8_t>(5000, 0x5A)));
     p = nullptr;
     CHECK(F::SFileOpenArchive((char *)szJunk, 1, 0, &p) == 0);
-    CHECK(Storm::WindowHandle::SErrGetLastError() == 0x8510006cu);
+    CHECK(Storm::Source::SMsg::SErrGetLastError() == 0x8510006cu);
     CHECK(p == nullptr);
     remove(szJunk);
 }

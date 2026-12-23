@@ -24,7 +24,7 @@ struct SSignatureData {
     uint32_t magicBufferUsed;  // 0x08: bytes in pDataBuffer
     uint32_t magicBufferSize;     // 0x0C: nModulusLen + 4, the "SIGN" magic and the signature
     uint8_t* magicBuffer;     // 0x10
-    uint32_t aSha1State[23];  // 0x14: the Sha1 object (unknown_sha1.cpp), opaque here
+    uint32_t aSha1State[23];  // 0x14: the Sha1 object (Sha1.cpp), opaque here
 };
 typedef SSignatureData SsigContext;
 

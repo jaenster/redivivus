@@ -7,7 +7,7 @@
 #include "Source/Storm/Source/SSTR.h"
 #include "Source/Storm/Source/SSystem.h"
 #include "Source/Storm/StormRoot.h"
-#include "Source/Storm/WindowHandle.h"
+#include "Source/Storm/Source/SMsg.h"
 #include "Source/Storm/Storm.globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/Storm/Source/SErr.data.h"
@@ -735,7 +735,7 @@ int __stdcall SErrDisplayError(uint32_t errorcode, char * filename, int32_t line
     for (;;) {
       if ((intptr_t)pHandler <= 0) {
         if (!pfnBlizzardErrorCallback) {
-          HWND hWnd = WindowHandle::SMsgGetDefaultWindow();
+          HWND hWnd = SMsg::SMsgGetDefaultWindow();
           if (!IsWindow(hWnd) || !IsWindowVisible(hWnd)) {
             hWnd = nullptr;
           }

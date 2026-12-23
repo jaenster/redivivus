@@ -1,7 +1,7 @@
 {
   "source": "Redivivus, https://github.com/jaenster/redivivus (MIT, the Redivivus contributors)",
   "version": 2,
-  "file": "Source/Storm/WindowHandle.cpp",
+  "file": "Source/Storm/Source/SMsg.cpp",
   "functions": [
     {
       "name": "SErrGetLastError",
@@ -12,7 +12,7 @@
           "address": "0041c2a0"
         }
       ],
-      "namespace": "Storm::WindowHandle",
+      "namespace": "Storm::Source::SMsg",
       "calledFunctions": [
         "SErrGetLastError"
       ],
@@ -27,7 +27,7 @@
           "address": "0041c2b0"
         }
       ],
-      "namespace": "Storm::WindowHandle",
+      "namespace": "Storm::Source::SMsg",
       "calledFunctions": [
         "SErrIsErrorDialogActive"
       ],
@@ -45,7 +45,7 @@
           "address": "004202a0"
         }
       ],
-      "namespace": "Storm::WindowHandle",
+      "namespace": "Storm::Source::SMsg",
       "calledFunctions": [
         "SMsgDoMessageLoop"
       ],
@@ -74,7 +74,7 @@
           "address": "00420310"
         }
       ],
-      "namespace": "Storm::WindowHandle",
+      "namespace": "Storm::Source::SMsg",
       "calledFunctions": [
         "SMsgGetDefaultWindow"
       ],
@@ -89,7 +89,7 @@
           "address": "00420320"
         }
       ],
-      "namespace": "Storm::WindowHandle",
+      "namespace": "Storm::Source::SMsg",
       "calledFunctions": [
         "SMsgPopRegisterState",
         "SEvtPopState"
@@ -111,7 +111,7 @@
           "address": "00420360"
         }
       ],
-      "namespace": "Storm::WindowHandle",
+      "namespace": "Storm::Source::SMsg",
       "calledFunctions": [
         "SMsgPushRegisterState",
         "SEvtPushState"
@@ -133,7 +133,7 @@
           "address": "004203a0"
         }
       ],
-      "namespace": "Storm::WindowHandle",
+      "namespace": "Storm::Source::SMsg",
       "calledFunctions": [
         "SMsgSetDefaultWindow"
       ],
@@ -154,7 +154,7 @@
           "address": "004203c0"
         }
       ],
-      "namespace": "Storm::WindowHandle",
+      "namespace": "Storm::Source::SMsg",
       "calledFunctions": [
         "TSLinkNext"
       ],
@@ -178,7 +178,7 @@
           "address": "004203d0"
         }
       ],
-      "namespace": "Storm::WindowHandle",
+      "namespace": "Storm::Source::SMsg",
       "calledFunctions": [
         "TSLinkRawNext"
       ],
@@ -203,7 +203,7 @@
           "address": "004203f0"
         }
       ],
-      "namespace": "Storm::WindowHandle",
+      "namespace": "Storm::Source::SMsg",
       "calledFunctions": [
         "WndResolveListOffset"
       ],
@@ -233,7 +233,7 @@
           "address": "00420470"
         }
       ],
-      "namespace": "Storm::WindowHandle",
+      "namespace": "Storm::Source::SMsg",
       "calledFunctions": [
         "TSListInitTerminator"
       ],
@@ -257,7 +257,7 @@
           "address": "004204f0"
         }
       ],
-      "namespace": "Storm::WindowHandle",
+      "namespace": "Storm::Source::SMsg",
       "calledFunctions": [
         "TSLinkNext2"
       ],
@@ -281,7 +281,7 @@
           "address": "00420500"
         }
       ],
-      "namespace": "Storm::WindowHandle",
+      "namespace": "Storm::Source::SMsg",
       "calledFunctions": [
         "TSListConstruct"
       ],
@@ -305,7 +305,7 @@
           "address": "00420520"
         }
       ],
-      "namespace": "Storm::WindowHandle",
+      "namespace": "Storm::Source::SMsg",
       "calledFunctions": [
         "WndGetNodeOrDefault"
       ],
@@ -333,7 +333,7 @@
           "address": "00420540"
         }
       ],
-      "namespace": "Storm::WindowHandle",
+      "namespace": "Storm::Source::SMsg",
       "calledFunctions": [
         "WndInsertListNode"
       ],
@@ -373,7 +373,7 @@
           "address": "004205f0"
         }
       ],
-      "namespace": "Storm::WindowHandle",
+      "namespace": "Storm::Source::SMsg",
       "calledFunctions": [
         "WndGetNodeMaskedOffset"
       ],
@@ -403,7 +403,7 @@
           "address": "00420610"
         }
       ],
-      "namespace": "Storm::WindowHandle",
+      "namespace": "Storm::Source::SMsg",
       "calledFunctions": [
         "LinkedListUnlinkSelf"
       ],
@@ -427,7 +427,7 @@
           "address": "00420650"
         }
       ],
-      "namespace": "Storm::WindowHandle",
+      "namespace": "Storm::Source::SMsg",
       "calledFunctions": [
         "WndUnlinkListNode"
       ],
@@ -458,7 +458,7 @@
           "address": "004206a0"
         }
       ],
-      "namespace": "Storm::WindowHandle",
+      "namespace": "Storm::Source::SMsg",
       "calledFunctions": [
         "TSListConstruct2"
       ],
@@ -482,7 +482,7 @@
           "address": "004206c0"
         }
       ],
-      "namespace": "Storm::WindowHandle",
+      "namespace": "Storm::Source::SMsg",
       "calledFunctions": [
         "TSListIsEmpty"
       ],
@@ -506,7 +506,7 @@
           "address": "004206e0"
         }
       ],
-      "namespace": "Storm::WindowHandle",
+      "namespace": "Storm::Source::SMsg",
       "calledFunctions": [
         "WndGetNodeData"
       ],
@@ -536,7 +536,7 @@
           "address": "00420700"
         }
       ],
-      "namespace": "Storm::WindowHandle"
+      "namespace": "Storm::Source::SMsg"
     },
     {
       "name": "LinkedListUnlinkSelf2",
@@ -547,7 +547,7 @@
           "address": "00420710"
         }
       ],
-      "namespace": "Storm::WindowHandle",
+      "namespace": "Storm::Source::SMsg",
       "calledFunctions": [
         "LinkedListUnlinkSelf2"
       ],
@@ -592,7 +592,7 @@
           "address": "00420790"
         }
       ],
-      "namespace": "Storm::WindowHandle",
+      "namespace": "Storm::Source::SMsg",
       "calledFunctions": [
         "WndDetachAndClearChildren",
         "UnlinkAll"
@@ -620,7 +620,7 @@
           "address": "004207d0"
         }
       ],
-      "namespace": "Storm::WindowHandle",
+      "namespace": "Storm::Source::SMsg",
       "calledFunctions": [
         "TSLinkConstruct2"
       ],
@@ -644,7 +644,7 @@
           "address": "004207e0"
         }
       ],
-      "namespace": "Storm::WindowHandle",
+      "namespace": "Storm::Source::SMsg",
       "calledFunctions": [
         "LinkedListUnlinkSelf3"
       ],
@@ -668,7 +668,7 @@
           "address": "00420820"
         }
       ],
-      "namespace": "Storm::WindowHandle",
+      "namespace": "Storm::Source::SMsg",
       "calledFunctions": [
         "WndAllocRecord",
         "SMemAlloc",
@@ -708,7 +708,7 @@
           "address": "00420880"
         }
       ],
-      "namespace": "Storm::WindowHandle",
+      "namespace": "Storm::Source::SMsg",
       "calledFunctions": [
         "WndUnlinkAndFreeRecord",
         "SMemFree"
@@ -738,7 +738,7 @@
           "address": "004208e0"
         }
       ],
-      "namespace": "Storm::WindowHandle",
+      "namespace": "Storm::Source::SMsg",
       "calledFunctions": [
         "AddWindow",
         "SMemAlloc"
@@ -766,7 +766,7 @@
           "address": "00420970"
         }
       ],
-      "namespace": "Storm::WindowHandle",
+      "namespace": "Storm::Source::SMsg",
       "calledFunctions": [
         "WndRemoveAndFreeRecord",
         "SMemFree"
@@ -799,7 +799,7 @@
           "address": "004209e0"
         }
       ],
-      "namespace": "Storm::WindowHandle",
+      "namespace": "Storm::Source::SMsg",
       "calledFunctions": [
         "FindWindow"
       ],
@@ -823,7 +823,7 @@
           "address": "00420a10"
         }
       ],
-      "namespace": "Storm::WindowHandle",
+      "namespace": "Storm::Source::SMsg",
       "calledFunctions": [
         "DeleteWindow",
         "FindWindow",
@@ -850,7 +850,7 @@
           "address": "00420a70"
         }
       ],
-      "namespace": "Storm::WindowHandle",
+      "namespace": "Storm::Source::SMsg",
       "calledFunctions": [
         "InternalRegister",
         "SErrSetLastError",
@@ -892,7 +892,7 @@
           "address": "00420ab0"
         }
       ],
-      "namespace": "Storm::WindowHandle",
+      "namespace": "Storm::Source::SMsg",
       "calledFunctions": [
         "InternalUnregister",
         "FindWindow",
@@ -932,7 +932,7 @@
           "address": "00420ae0"
         }
       ],
-      "namespace": "Storm::WindowHandle",
+      "namespace": "Storm::Source::SMsg",
       "calledFunctions": [
         "DeleteAllWindows",
         "DeleteWindow"
@@ -948,7 +948,7 @@
           "address": "00420b00"
         }
       ],
-      "namespace": "Storm::WindowHandle",
+      "namespace": "Storm::Source::SMsg",
       "calledFunctions": [
         "SMsgDispatchMessage",
         "SEvtDispatch",
@@ -995,7 +995,7 @@
           "address": "00420bf0"
         }
       ],
-      "namespace": "Storm::WindowHandle",
+      "namespace": "Storm::Source::SMsg",
       "calledFunctions": [
         "SMsgRegisterCommand",
         "InternalRegister"
@@ -1029,7 +1029,7 @@
           "address": "00420c10"
         }
       ],
-      "namespace": "Storm::WindowHandle",
+      "namespace": "Storm::Source::SMsg",
       "calledFunctions": [
         "SMsgRegisterKeyDown",
         "InternalRegister"
@@ -1063,7 +1063,7 @@
           "address": "00420c30"
         }
       ],
-      "namespace": "Storm::WindowHandle",
+      "namespace": "Storm::Source::SMsg",
       "calledFunctions": [
         "SMsgRegisterKeyUp",
         "InternalRegister"
@@ -1097,7 +1097,7 @@
           "address": "00420c50"
         }
       ],
-      "namespace": "Storm::WindowHandle",
+      "namespace": "Storm::Source::SMsg",
       "calledFunctions": [
         "SMsgRegisterMessage",
         "InternalRegister"
@@ -1131,7 +1131,7 @@
           "address": "00420c70"
         }
       ],
-      "namespace": "Storm::WindowHandle",
+      "namespace": "Storm::Source::SMsg",
       "calledFunctions": [
         "SMsgUnregisterCommand",
         "InternalUnregister"
@@ -1164,7 +1164,7 @@
           "address": "00420c90"
         }
       ],
-      "namespace": "Storm::WindowHandle",
+      "namespace": "Storm::Source::SMsg",
       "calledFunctions": [
         "SMsgUnregisterKeyDown",
         "InternalUnregister"
@@ -1197,7 +1197,7 @@
           "address": "00420cb0"
         }
       ],
-      "namespace": "Storm::WindowHandle",
+      "namespace": "Storm::Source::SMsg",
       "calledFunctions": [
         "SMsgUnregisterKeyUp",
         "InternalUnregister"
@@ -1230,7 +1230,7 @@
           "address": "00420cd0"
         }
       ],
-      "namespace": "Storm::WindowHandle",
+      "namespace": "Storm::Source::SMsg",
       "calledFunctions": [
         "SMsgUnregisterMessage",
         "InternalUnregister"
@@ -1263,7 +1263,7 @@
           "address": "00420cf0"
         }
       ],
-      "namespace": "Storm::WindowHandle",
+      "namespace": "Storm::Source::SMsg",
       "calledFunctions": [
         "GenericWndProc",
         "SMsgDispatchMessage"
@@ -1300,7 +1300,7 @@
           "address": "00420d50"
         }
       ],
-      "namespace": "Storm::WindowHandle",
+      "namespace": "Storm::Source::SMsg",
       "calledFunctions": [
         "SMsgGetGenericWndProc",
         "SErrSetLastError"
@@ -1325,7 +1325,7 @@
           "address": "00420d80"
         }
       ],
-      "namespace": "Storm::WindowHandle",
+      "namespace": "Storm::Source::SMsg",
       "calledFunctions": [
         "Unknown1"
       ],
@@ -1349,7 +1349,7 @@
           "address": "00420da0"
         }
       ],
-      "namespace": "Storm::WindowHandle",
+      "namespace": "Storm::Source::SMsg",
       "calledFunctions": [
         "BigBufferGetCount"
       ],
@@ -1373,7 +1373,7 @@
           "address": "00420db0"
         }
       ],
-      "namespace": "Storm::WindowHandle",
+      "namespace": "Storm::Source::SMsg",
       "calledFunctions": [
         "WndByteBufferHasRoom"
       ],
@@ -1403,7 +1403,7 @@
           "address": "00420dd0"
         }
       ],
-      "namespace": "Storm::WindowHandle",
+      "namespace": "Storm::Source::SMsg",
       "calledFunctions": [
         "WndEntryArrayAllocNext"
       ],
@@ -1432,7 +1432,7 @@
           "address": "00420e00"
         }
       ],
-      "namespace": "Storm::WindowHandle",
+      "namespace": "Storm::Source::SMsg",
       "calledFunctions": [
         "WndEntryArrayFreeEntries"
       ],
@@ -1461,7 +1461,7 @@
           "address": "00420e10"
         }
       ],
-      "namespace": "Storm::WindowHandle",
+      "namespace": "Storm::Source::SMsg",
       "calledFunctions": [
         "WndEntryArrayAllocOrReuse"
       ],
@@ -1495,7 +1495,7 @@
           "address": "006ca8e0"
         }
       ],
-      "namespace": "Storm::WindowHandle",
+      "namespace": "Storm::Source::SMsg",
       "calledFunctions": [
         "StaticInitGWndTrackingList",
         "atexit"
@@ -1511,7 +1511,7 @@
           "address": "006cb310"
         }
       ],
-      "namespace": "Storm::WindowHandle",
+      "namespace": "Storm::Source::SMsg",
       "calledFunctions": [
         "StaticFiniGWndTrackingList",
         "UnlinkAll"

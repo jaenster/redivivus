@@ -29,7 +29,7 @@ typedef int (*Fn3)(CMDPARAMS*, char*);
 typedef int (*Fn4)(void*, uint32_t, int);
 
 struct Win32MacWindow;
-namespace Storm { namespace WindowHandle {
+namespace Storm { namespace Source { namespace SMsg {
 void SMsgRegisterKeyUp(Win32MacWindow*, uint32_t, Fn0);
 int SMsgDispatchMessage(Win32MacWindow*, uint32_t, uint32_t, int32_t, int*, int*);
 void SMsgRegisterCommand(Win32MacWindow*, uint32_t, Fn0);
@@ -41,7 +41,7 @@ int SMsgPushRegisterState(Win32MacWindow*);
 void SMsgUnregisterCommand(Win32MacWindow*, uint32_t, Fn0);
 void SMsgUnregisterKeyDown(Win32MacWindow*, uint32_t, Fn0);
 void SMsgUnregisterMessage(Win32MacWindow*, uint32_t, Fn0);
-}}
+}}}
 
 namespace Storm {
 int SMsgBreakHandlerChain(void*);
@@ -171,7 +171,7 @@ int SFileFileExistsEx(ARCHIVEREC*, const char*, uint32_t);
 
 // Storm's own code names these unqualified, as the original's source does.
 using namespace Storm;
-using namespace Storm::WindowHandle;
+using namespace Storm::Source::SMsg;
 using namespace Storm::Source;
 using namespace Storm::Source::SBig;
 using namespace Storm::Source::SBMP;

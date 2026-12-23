@@ -10,7 +10,7 @@
 #include "Source/Storm/Source/SFile.h"
 #include "Source/Storm/Source/SFile.data.h"
 #include "Source/Storm/FILEREC.h"
-#include "Source/Storm/WindowHandle.h"
+#include "Source/Storm/Source/SMsg.h"
 #include "Redivivus/Server/test/engine/cmp4/cmp4_mpq.h"
 #include "Redivivus/Server/test/engine/engine_test.h"
 
@@ -224,11 +224,11 @@ TEST_CASE("storm: SFileDda streams a WAVE from an MPQ into a DirectSound buffer"
 
     // No device yet: 0x85100071. A zero buffer size is ERROR_INVALID_PARAMETER first.
     CHECK(!F::SFileDdaBeginEx(h, 0, 0, 0, 0, 0, nullptr));
-    CHECK(Storm::WindowHandle::SErrGetLastError() == 0x57u);
+    CHECK(Storm::Source::SMsg::SErrGetLastError() == 0x57u);
     CHECK(!F::SFileDdaBeginEx(h, 0x5000, 0, 0, 0, 0, nullptr));
-    CHECK(Storm::WindowHandle::SErrGetLastError() == 0x85100071u);
+    CHECK(Storm::Source::SMsg::SErrGetLastError() == 0x85100071u);
     CHECK(!F::SFileDdaInitialize(nullptr));
-    CHECK(Storm::WindowHandle::SErrGetLastError() == 0x57u);
+    CHECK(Storm::Source::SMsg::SErrGetLastError() == 0x57u);
 
     FakeDevice ds;
     FakeBuffer buf(0x8000);
@@ -285,7 +285,7 @@ TEST_CASE("storm: SFileDda streams a WAVE from an MPQ into a DirectSound buffer"
     buf.nPlayCursor = 0x3000;
     REQUIRE(WaitFor([&] { return buf.nStops > 0; }));
     CHECK(!F::SFileDdaGetPos(h, &nCur, &nEnd));
-    CHECK(Storm::WindowHandle::SErrGetLastError() == 0x85100072u);
+    CHECK(Storm::Source::SMsg::SErrGetLastError() == 0x85100072u);
     CHECK(nEnd == 0x3000u);
 
     CHECK(F::SFileDdaEnd(h));
@@ -293,7 +293,7 @@ TEST_CASE("storm: SFileDda streams a WAVE from an MPQ into a DirectSound buffer"
     // Storm made the buffer, so it releases it.
     CHECK(WaitFor([&] { return buf.nReleases == 1; }));
     CHECK(!F::SFileDdaGetVolume(h, &nVol, &nPan));
-    CHECK(Storm::WindowHandle::SErrGetLastError() == 0x85100072u);
+    CHECK(Storm::Source::SMsg::SErrGetLastError() == 0x85100072u);
     CHECK(nVol == 0);
     CHECK(!F::SFileDdaSetVolume(h, 5, 5));
     CHECK(!F::SFileDdaGetPos(h, &nCur, &nEnd));
@@ -304,12 +304,12 @@ TEST_CASE("storm: SFileDda streams a WAVE from an MPQ into a DirectSound buffer"
     FILEREC * hPlain = a.Open("dda\\plain.bin");
     REQUIRE(hPlain != nullptr);
     CHECK(!F::SFileDdaBeginEx(hPlain, 0x4000, 0, 0, 0, 0, nullptr));
-    CHECK(Storm::WindowHandle::SErrGetLastError() == 0xdu);
+    CHECK(Storm::Source::SMsg::SErrGetLastError() == 0xdu);
     F::SFileCloseFile(hPlain);
     FILEREC * hNoData = a.Open("dda\\nodata.wav");
     REQUIRE(hNoData != nullptr);
     CHECK(!F::SFileDdaBeginEx(hNoData, 0x4000, 0, 0, 0, 0, nullptr));
-    CHECK(Storm::WindowHandle::SErrGetLastError() == 0xdu);
+    CHECK(Storm::Source::SMsg::SErrGetLastError() == 0xdu);
     F::SFileCloseFile(hNoData);
     CHECK(ds.nCreates == 1);
 
@@ -318,7 +318,7 @@ TEST_CASE("storm: SFileDda streams a WAVE from an MPQ into a DirectSound buffer"
     FILEREC * hAgain = a.Open("dda\\mono8.wav");
     REQUIRE(hAgain != nullptr);
     CHECK(!F::SFileDdaBeginEx(hAgain, 0x5000, 0, 0, 0, 0, nullptr));
-    CHECK(Storm::WindowHandle::SErrGetLastError() == 0x85100071u);
+    CHECK(Storm::Source::SMsg::SErrGetLastError() == 0x85100071u);
     F::SFileCloseFile(hAgain);
 }
 
@@ -391,14 +391,14 @@ TEST_CASE("storm: SFileDda loops a 16-bit WAVE in a caller's buffer and frees st
     nVol = 7;
     nPan = 7;
     CHECK(!F::SFileDdaGetVolume(h2, &nVol, &nPan));
-    CHECK(Storm::WindowHandle::SErrGetLastError() == 0x85100072u);
+    CHECK(Storm::Source::SMsg::SErrGetLastError() == 0x85100072u);
     CHECK(nVol == 0);
     CHECK(nPan == 0);
     CHECK(!F::SFileDdaSetVolume(h2, 1, 1));
-    CHECK(Storm::WindowHandle::SErrGetLastError() == 0x85100072u);
+    CHECK(Storm::Source::SMsg::SErrGetLastError() == 0x85100072u);
     CHECK(!F::SFileDdaGetVolume(nullptr, &nVol, &nPan));
     CHECK(!F::SFileDdaSetVolume(nullptr, 1, 1));
-    CHECK(Storm::WindowHandle::SErrGetLastError() == 0x85100072u);
+    CHECK(Storm::Source::SMsg::SErrGetLastError() == 0x85100072u);
     F::SFileCloseFile(h2);
 
     // SFileDdaDestroy drops the open stream and releases the buffer Storm made.
@@ -406,6 +406,6 @@ TEST_CASE("storm: SFileDda loops a 16-bit WAVE in a caller's buffer and frees st
     CHECK(WaitFor([&] { return buf2.nReleases == 1; }));
     uint32_t nCur = 1, nEnd = 1;
     CHECK(!F::SFileDdaGetPos(h, &nCur, &nEnd));
-    CHECK(Storm::WindowHandle::SErrGetLastError() == 0x85100072u);
+    CHECK(Storm::Source::SMsg::SErrGetLastError() == 0x85100072u);
     F::SFileCloseFile(h);
 }

@@ -12,7 +12,7 @@
 #include "Source/Storm/Source/SMem.h"
 #include "Source/Storm/ARCHIVEREC.h"
 #include "Source/Storm/FILEREC.h"
-#include "Source/Storm/WindowHandle.h"
+#include "Source/Storm/Source/SMsg.h"
 #include "Redivivus/Server/test/engine/cmp4/cmp4_mpq.h"
 #include "Redivivus/Server/test/engine/engine_test.h"
 
@@ -29,7 +29,7 @@ namespace F = Storm::Source::SFile;
 using namespace cmp4_mpq;
 
 uint32_t LastError() {
-    return Storm::WindowHandle::SErrGetLastError();
+    return Storm::Source::SMsg::SErrGetLastError();
 }
 
 struct Archive {

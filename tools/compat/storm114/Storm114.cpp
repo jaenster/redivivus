@@ -18,7 +18,7 @@
 #include "Source/Storm/Source/SBig.h"
 #include "Source/Storm/Source/SSignature.h"
 #include "Source/Storm/Source/SSystem.h"
-#include "Source/Storm/WindowHandle.h"
+#include "Source/Storm/Source/SMsg.h"
 #include "Storm114.h"
 
 namespace SMem = Storm::Source::SMem;
@@ -48,7 +48,7 @@ extern "C" __attribute__((constructor(200))) void Storm114StaticInitializers() {
     Storm::Source::SSystem::StaticInitSSystem();
     Storm::Source::SErr::StaticInitGStormErrorCallbackList();
     Storm::Source::SComp::StaticInitSCompCriticalSection();
-    Storm::WindowHandle::StaticInitGWndTrackingList();
+    Storm::Source::SMsg::StaticInitGWndTrackingList();
     Storm::Source::SEVT::StaticInitGSevtBreakCmdList();
     Storm::Source::SEVT::StaticInitSEvtCriticalSection();
     Storm::Source::StaticInitGStormCmdListBackslash();
@@ -326,20 +326,20 @@ int BmpDecodeImage(uint32_t format, const void *data, uint32_t bytes, void *pale
 
 int MsgDispatchMessage(void *window, uint32_t message, uintptr_t wparam, intptr_t lparam, int *useresult,
                        intptr_t *result) {
-    return Storm::WindowHandle::SMsgDispatchMessage((HWND)window, message, wparam, lparam, (BOOL *)useresult,
+    return Storm::Source::SMsg::SMsgDispatchMessage((HWND)window, message, wparam, lparam, (BOOL *)useresult,
                                                     (LRESULT *)result);
 }
 
 int MsgPushRegisterState(void *window) {
-    return (int)Storm::WindowHandle::SMsgPushRegisterState((HWND)window);
+    return (int)Storm::Source::SMsg::SMsgPushRegisterState((HWND)window);
 }
 
 void MsgRegisterMessage(void *window, uint32_t message, MsgHandler handler) {
-    Storm::WindowHandle::SMsgRegisterMessage((HWND)window, message, (SEVTHANDLER)handler);
+    Storm::Source::SMsg::SMsgRegisterMessage((HWND)window, message, (SEVTHANDLER)handler);
 }
 
 void MsgUnregisterMessage(void *window, uint32_t message, MsgHandler handler) {
-    Storm::WindowHandle::SMsgUnregisterMessage((HWND)window, message, (SEVTHANDLER)handler);
+    Storm::Source::SMsg::SMsgUnregisterMessage((HWND)window, message, (SEVTHANDLER)handler);
 }
 
 int EvtDestroy() {

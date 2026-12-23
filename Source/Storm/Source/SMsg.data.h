@@ -1,5 +1,5 @@
 /**
- * Data defined in Storm/WindowHandle.cpp that other translation units name.
+ * Data defined in Storm/SMsg.cpp that other translation units name.
  * Binary: Game.exe
  */
 

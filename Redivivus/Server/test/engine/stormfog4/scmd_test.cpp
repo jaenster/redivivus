@@ -8,7 +8,7 @@
 #include "Source/Storm/Source/SCMD.h"
 #include "Source/Storm/Source/SCMD.data.h"
 #include "Source/Storm/Source/SComp.h"  // StormLinkedListStrc
-#include "Source/Storm/WindowHandle.h"
+#include "Source/Storm/Source/SMsg.h"
 #include "Redivivus/Server/test/engine/engine_test.h"
 
 #include <stdio.h>
@@ -99,7 +99,7 @@ TEST_CASE("storm: SCmdProcess reports unknown flags, missing arguments and respo
     CHECK(gaErrors[0].sItem == "nosuch");
     // No string resource on the server: the fallback text, with the item and a newline.
     CHECK(gaErrors[0].sText == "Invalid argument: nosuch\n");
-    CHECK(Storm::WindowHandle::SErrGetLastError() == kErrBadArgument);
+    CHECK(Storm::Source::SMsg::SErrGetLastError() == kErrBadArgument);
 
     // A positional token with no slot and no unknown-argument callback.
     gaErrors.clear();
@@ -258,7 +258,7 @@ TEST_CASE("storm: an optional positional argument rules out a required one after
     REQUIRE(C::SCmdRegisterArgument(0x1020000, 351, nullptr, szA, sizeof(szA), 0, 0, nullptr));
     // s_addedoptional is set by the optional one.
     CHECK(C::SCmdRegisterArgument(0x2020000, 352, nullptr, szB, sizeof(szB), 0, 0, nullptr) == 0);
-    CHECK(Storm::WindowHandle::SErrGetLastError() == 0x57u);
+    CHECK(Storm::Source::SMsg::SErrGetLastError() == 0x57u);
     // A positional argument without a name is fine, a flag without one is not.
     CHECK(C::SCmdRegisterArgument(0, 353, nullptr, nullptr, 0, 0, 0, nullptr) == 0);
     // A bool flag needs a 4-byte variable; a number may use fewer bytes.

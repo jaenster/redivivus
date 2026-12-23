@@ -1316,7 +1316,7 @@ BOOL __stdcall SetSystemOption(uint32_t nOptionId, uint32_t * pValue, int32_t nV
 #define RECON_FPTD_pfnSEvtHandler
 typedef void (__stdcall *SEVTHANDLER)(void * pData);
 #endif
-namespace Storm::WindowHandle {
+namespace Storm::Source::SMsg {
 // @blizzard SMsgPopRegisterState (SMSG.CPP)
 int __stdcall SMsgPopRegisterState(HWND window);
 // @blizzard SMsgPushRegisterState (SMSG.CPP)
@@ -1339,7 +1339,7 @@ void __stdcall SMsgUnregisterKeyDown(HWND window, uint32_t id, SEVTHANDLER handl
 void __stdcall SMsgUnregisterKeyUp(HWND window, uint32_t id, SEVTHANDLER handler);
 // @blizzard SMsgUnregisterMessage (SMSG.CPP)
 void __stdcall SMsgUnregisterMessage(HWND window, uint32_t id, SEVTHANDLER handler);
-} // namespace Storm::WindowHandle
+} // namespace Storm::Source::SMsg
 
 // Globals
 extern void * ExceptionList;

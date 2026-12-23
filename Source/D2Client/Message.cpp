@@ -72,7 +72,7 @@ LRESULT __stdcall WndProcB(HWND hWnd, uint32_t uMsg, WPARAM wParam, LPARAM lPara
     GAME::Record::HandleWinProcMsg(uMsg, wParam, lParam);
     BOOL nHandled = GAME::Record::IsPlaybackActive();
     if (!nHandled || uMsg == 0x10) {
-      nHandled = Storm::WindowHandle::SMsgDispatchMessage(hWnd, uMsg, wParam, lParam, &bHandled, &lDispatchResult);
+      nHandled = Storm::Source::SMsg::SMsgDispatchMessage(hWnd, uMsg, wParam, lParam, &bHandled, &lDispatchResult);
       if (nHandled && bHandled) {
         return lDispatchResult;
       }
@@ -156,17 +156,17 @@ void __fastcall RegisterEventHandler(HWND hWnd, int32_t eEventType, int32_t nMes
               exit(-1);
             }
 
-            Storm::WindowHandle::SMsgRegisterMessage(hWnd, nMessageOrKeyCode, pfnHandler);
+            Storm::Source::SMsg::SMsgRegisterMessage(hWnd, nMessageOrKeyCode, pfnHandler);
             return;
           }
         case 1:
-          Storm::WindowHandle::SMsgRegisterCommand(hWnd, nMessageOrKeyCode, pfnHandler);
+          Storm::Source::SMsg::SMsgRegisterCommand(hWnd, nMessageOrKeyCode, pfnHandler);
         return;
         case 2:
-          Storm::WindowHandle::SMsgRegisterKeyUp(hWnd, nMessageOrKeyCode, pfnHandler);
+          Storm::Source::SMsg::SMsgRegisterKeyUp(hWnd, nMessageOrKeyCode, pfnHandler);
         return;
         case 3:
-          Storm::WindowHandle::SMsgRegisterKeyDown(hWnd, nMessageOrKeyCode, pfnHandler);
+          Storm::Source::SMsg::SMsgRegisterKeyDown(hWnd, nMessageOrKeyCode, pfnHandler);
         default:
           return;
       }
@@ -193,17 +193,17 @@ void __fastcall UnregisterEventHandler(HWND hWnd, int32_t eEventType, int32_t nM
               exit(-1);
             }
 
-            Storm::WindowHandle::SMsgUnregisterMessage(hWnd, nMessageOrKeyCode, pfnHandler);
+            Storm::Source::SMsg::SMsgUnregisterMessage(hWnd, nMessageOrKeyCode, pfnHandler);
             return;
           }
         case 1:
-          Storm::WindowHandle::SMsgUnregisterCommand(hWnd, nMessageOrKeyCode, pfnHandler);
+          Storm::Source::SMsg::SMsgUnregisterCommand(hWnd, nMessageOrKeyCode, pfnHandler);
         return;
         case 2:
-          Storm::WindowHandle::SMsgUnregisterKeyUp(hWnd, nMessageOrKeyCode, pfnHandler);
+          Storm::Source::SMsg::SMsgUnregisterKeyUp(hWnd, nMessageOrKeyCode, pfnHandler);
         return;
         case 3:
-          Storm::WindowHandle::SMsgUnregisterKeyDown(hWnd, nMessageOrKeyCode, pfnHandler);
+          Storm::Source::SMsg::SMsgUnregisterKeyDown(hWnd, nMessageOrKeyCode, pfnHandler);
         default:
           return;
       }
@@ -257,7 +257,7 @@ BOOL __fastcall RegisterWindowMessageHandlers(HWND hWnd) {
     }
 
     RegisterEventHandlerBatch(hWnd, gaUIFlagInitMessageHandlers, 4);
-    Storm::WindowHandle::SMsgPushRegisterState(hWnd);
+    Storm::Source::SMsg::SMsgPushRegisterState(hWnd);
     return 1;
 }
 
@@ -273,20 +273,20 @@ void __fastcall UnregisterWindowMessageHandlers(HWND hWnd) {
       nByteOffset++;
     } while (nByteOffset < 4);
 
-    Storm::WindowHandle::SMsgPopRegisterState(hWnd);
+    Storm::Source::SMsg::SMsgPopRegisterState(hWnd);
 }
 
 // Gets the current HWND and snapshots all registered event handlers. Used for save/restore state during modal dialogs.
 // 1.14d mac: 0005e670
 void __stdcall SnapshotEventHandlers() {
     HWND hWnd = D2gfx::D2GFX::GetHwnd();
-    Storm::WindowHandle::SMsgPushRegisterState(hWnd);
+    Storm::Source::SMsg::SMsgPushRegisterState(hWnd);
 }
 
 // Gets the current HWND and undoes the last batch of event registrations. Restores previous snapshot state.
 void __stdcall UndoLastEventRegistrations() {
     HWND hWnd = D2gfx::D2GFX::GetHwnd();
-    Storm::WindowHandle::SMsgPopRegisterState(hWnd);
+    Storm::Source::SMsg::SMsgPopRegisterState(hWnd);
 }
 
 } // namespace D2Client::_Message

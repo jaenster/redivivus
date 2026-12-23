@@ -238,7 +238,7 @@ void __fastcall ReplayRecordedWindowMessage(D2GameRecordEntryStrc * pIndex) {
 
     LRESULT* pOutResult2 = &__frame0.nOutResult2;
     BOOL* pOutResult1 = &__frame0.nOutResult1;
-    Storm::WindowHandle::SMsgDispatchMessage(D2gfx::D2GFX::GetHwnd(), pIndex->uMsg, pIndex->wParam, pIndex->lParam, pOutResult1, pOutResult2);
+    Storm::Source::SMsg::SMsgDispatchMessage(D2gfx::D2GFX::GetHwnd(), pIndex->uMsg, pIndex->wParam, pIndex->lParam, pOutResult1, pOutResult2);
 }
 
 // 1.14d mac: 0007478d

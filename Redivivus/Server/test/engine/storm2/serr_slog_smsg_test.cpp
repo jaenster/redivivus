@@ -6,7 +6,7 @@
 // strings in the decompiled bodies. No tables.
 #include "Source/Storm/Source/SErr.h"
 #include "Source/Storm/Source/SLog.h"
-#include "Source/Storm/WindowHandle.h"
+#include "Source/Storm/Source/SMsg.h"
 #include "Source/D2Client/UI/EscMenu.h"  // PARAMS, the record SMsgDispatchMessage passes
 #include "Redivivus/Server/test/engine/engine_test.h"
 
@@ -20,7 +20,7 @@ namespace storm2_serr {
 
 namespace E = Storm::Source::SErr;
 namespace L = Storm::Source::SLog;
-namespace W = Storm::WindowHandle;
+namespace W = Storm::Source::SMsg;
 
 std::string ReadText(const char * szPath) {
     std::string s;
