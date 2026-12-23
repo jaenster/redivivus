@@ -3525,28 +3525,28 @@ void __stdcall SetScreenY(D2CharSelCompStrc * pUnit, int32_t nScreenY) {
 }
 
 // 1.14d mac: 00041f33
-uint32_t __stdcall GetFlags(D2CharSelCompStrc * pCompositeUnit) {
-    if (!pCompositeUnit) {
+uint32_t __stdcall GetFlags(D2CharSelCompStrc * pUnit) {
+    if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd95);
       exit(-1);
     }
 
-    return pCompositeUnit->nFlags;
+    return pUnit->nFlags;
 }
 
 // 1.14d mac: 00041f70
-void __stdcall SetFlags(D2CharSelCompStrc * pCompositeUnit, uint32_t dwFlags) {
-    if (!pCompositeUnit) {
+void __stdcall SetFlags(D2CharSelCompStrc * pUnit, uint32_t dwFlags) {
+    if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xda2);
       exit(-1);
     }
 
-    pCompositeUnit->nFlags = dwFlags;
+    pUnit->nFlags = dwFlags;
 }
 
-void __stdcall LoadGuildEmblemIcon(D2CharSelCompStrc * pCompositeUnit, uint8_t byEmblemIcon, uint8_t byPrimaryColor, uint8_t bySecondaryColor) {
+void __stdcall LoadGuildEmblemIcon(D2CharSelCompStrc * pUnit, uint8_t byEmblemIcon, uint8_t byPrimaryColor, uint8_t bySecondaryColor) {
     char szEmblemPath[512];
-    if (!pCompositeUnit) {
+    if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdb0);
       exit(-1);
     }
@@ -3556,21 +3556,21 @@ void __stdcall LoadGuildEmblemIcon(D2CharSelCompStrc * pCompositeUnit, uint8_t b
 
     wsprintfA(szEmblemPath, "%s\\ui\\emblems\\icon%02dc", "DATA\\GLOBAL", byEmblemIcon - 1);
     DC6* pEmblemDC6 = D2WinArchive::ImageLoadDC6(szEmblemPath, 0);
-    pCompositeUnit->pGuildEmblemImage = pEmblemDC6;
+    pUnit->pGuildEmblemImage = pEmblemDC6;
     uint8_t nGuildEmblemColor1Value;
     if ((uint8_t)(byPrimaryColor - 1) <= 9) {
       nGuildEmblemColor1Value = gaGlideEmblemPrimaryColorTableEntries[byPrimaryColor - 1];
-      pCompositeUnit->nGuildEmblemColor1 = nGuildEmblemColor1Value;
+      pUnit->nGuildEmblemColor1 = nGuildEmblemColor1Value;
     } else {
       nGuildEmblemColor1Value = 0;
-      pCompositeUnit->nGuildEmblemColor1 = nGuildEmblemColor1Value;
+      pUnit->nGuildEmblemColor1 = nGuildEmblemColor1Value;
     }
     if ((uint8_t)(bySecondaryColor - 1) <= 9) {
-      pCompositeUnit->nGuildEmblemColor2 = gaGlideEmblemSecondaryColorTableEntries[bySecondaryColor - 1];
+      pUnit->nGuildEmblemColor2 = gaGlideEmblemSecondaryColorTableEntries[bySecondaryColor - 1];
       return;
     }
 
-    pCompositeUnit->nGuildEmblemColor2 = 0;
+    pUnit->nGuildEmblemColor2 = 0;
 }
 
 // 1.14d mac: 00042042

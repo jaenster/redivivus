@@ -186,10 +186,10 @@ static D2_FORCEINLINE D2QuestDataStrc * GetQuestDataInline(::SGAMEDATA * pGame, 
 using ::D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline;
 
 // 1.14d mac: 0021326f
-D2QuestDataStrc * __fastcall GetQuestDataByQuestNoInternal(::SGAMEDATA * pGame, eD2QuestsInternal eQuestNoInternal) {
+D2QuestDataStrc * __fastcall GetQuestDataByQuestNoInternal(::SGAMEDATA * pGame, eD2QuestsInternal nId) {
     D2QuestDataStrc* pQuestData;
     struct D2QuestControlStrc* t2_c0 = pGame->pQuestControl;
-    if ((int)eQuestNoInternal < 0) {
+    if ((int)nId < 0) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x77);
       exit(-1);
     }
@@ -198,7 +198,7 @@ D2QuestDataStrc * __fastcall GetQuestDataByQuestNoInternal(::SGAMEDATA * pGame, 
     }
 
     for (pQuestData = t2_c0->pQuestData; pQuestData; pQuestData = pQuestData->pPrev) {
-      if (pQuestData->nQuestNoInternal == eQuestNoInternal) {
+      if (pQuestData->nQuestNoInternal == nId) {
         return pQuestData;
       }
     }
@@ -899,19 +899,19 @@ void __fastcall SendGameQuestRecordPrepare(::SGAMEDATA * pGame, SCLIENT * pClien
 // Server-side handler that determines whether an NPC wants to initiate a quest interaction with a player unit. Validates that pPlayer is a player and that the target NPC's MonStats.interact flag is set. Iterates the game's quest list for the player's current act; for each quest calls pActiveFilter to check eligibility against the player's quest record. On first match, sends packet 0x8A (NpcWantsInteract) to the client and returns 1. Triggers fatal error if called with bad state (null quest-set, bad function pointer, null player data, null quest record).
 // @sourcefile .\QUESTS\QUESTS.CPP
 // 1.14d mac: 00214e8a
-uint32_t __fastcall NpcWantsInteract(::SGAMEDATA * pGame, ::UNIT * pPlayer, ::UNIT * pNpcUnit) {
+uint32_t __fastcall NpcWantsInteract(::SGAMEDATA * pGame, ::UNIT * pPlayer, ::UNIT * pNPC) {
     const bool bIsPlayer = pPlayer && UnitGetType(pPlayer) == UNIT_PLAYER;
     if (!bIsPlayer) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7ec);
       exit(-1);
     }
 
-    if (D2Common::Units::GetTypeInline(pNpcUnit) != UNIT_MONSTER) {
+    if (D2Common::Units::GetTypeInline(pNPC) != UNIT_MONSTER) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7ed);
       exit(-1);
     }
 
-    const int32_t nNpcClassId = UnitGetClass(pNpcUnit);
+    const int32_t nNpcClassId = UnitGetClass(pNPC);
     if (!D2Common::DATATBLS::MonsterTbls::MONSTATS_TestFlagInline(D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nNpcClassId), TxtMonStatsField0x0c_ns::interact)) {
       return 0;
     }
@@ -942,11 +942,11 @@ uint32_t __fastcall NpcWantsInteract(::SGAMEDATA * pGame, ::UNIT * pPlayer, ::UN
             exit(-1);
           }
 
-          if (pQuest->pActiveFilter(pQuest, nNpcClassId, pPlayer, pQuestRecord, pNpcUnit)) {
+          if (pQuest->pActiveFilter(pQuest, nNpcClassId, pPlayer, pQuestRecord, pNPC)) {
             D2SCmdNpcHailStartStrc sPacket;
             sPacket.nPacketId = 0x8a;
             sPacket.nUnitType = UNIT_MONSTER;
-            sPacket.nUnitGUID = UnitGetId(pNpcUnit);
+            sPacket.nUnitGUID = UnitGetId(pNPC);
             GAME::SCmd::SendNpcWantsInteract(UNIT::SUnit::UnitGetClient(pPlayer, ".\\QUESTS\\QUESTS.CPP", 0x80d), &sPacket);
             return 1;
           }

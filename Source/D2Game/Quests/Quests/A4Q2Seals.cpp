@@ -64,7 +64,7 @@
 
 namespace D2Game::Quests::QUESTS {
 
-D2QuestDataStrc * __fastcall GetQuestDataByQuestNoInternal(::SGAMEDATA * pGame, eD2QuestsInternal eQuestNoInternal);
+D2QuestDataStrc * __fastcall GetQuestDataByQuestNoInternal(::SGAMEDATA * pGame, eD2QuestsInternal nId);
 void __fastcall FindSpawnableLocation(struct ROOM * pRoom, POINT * pPoint, uint32_t nScanRadius, int32_t neCollisionFlags, struct ROOM * * pRoomsNear, int32_t nMaxTries, int32_t nSearchIterations);
 
 // 1.14d mac: 0023756f

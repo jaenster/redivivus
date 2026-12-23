@@ -855,10 +855,10 @@ BOOL __fastcall CheckFlag0x1(DRLG * pDrlg) {
     return pDrlg->dwFlags & 1;
 }
 
-// Initializes the per-act tile cache entry (D2DrlgTileDataStrc) for a given DRLG by looking up the first matching tile from all tile projects using TileProjectFindTilesInAllProjects, then populating pDrlgActSub18 via FillTileData. Act 0 uses tile type 0/subtype 0, Act 1 uses subtype 1, Act 2 uses type 0x1d/subtype 0xC. Halts on null inputs or no tile found.
+// Initializes the per-act tile cache entry (D2DrlgTileDataStrc) for a given DRLG by looking up the first matching tile from all tile projects using TileProjectFindTilesInAllProjects, then populating pTile via FillTileData. Act 0 uses tile type 0/subtype 0, Act 1 uses subtype 1, Act 2 uses type 0x1d/subtype 0xC. Halts on null inputs or no tile found.
 // 1.14d mac: 0014d635
-void __fastcall InitCache(DRLG * pDrlg, D2DrlgTileDataStrc * pDrlgActSub18) {
-    uint32_t nTileCount;
+void __fastcall InitCache(DRLG * pDrlg, D2DrlgTileDataStrc * pTile) {
+    uint32_t nSize;
     int32_t nSubIndex;
     int32_t nTileSubType;
     D2TileLibraryEntryStrc* nTileIndices[40];
@@ -866,11 +866,11 @@ void __fastcall InitCache(DRLG * pDrlg, D2DrlgTileDataStrc * pDrlgActSub18) {
     if (!pDrlg) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x437);
       exit(-1);
-    } else if (!pDrlgActSub18) {
+    } else if (!pTile) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x438);
       exit(-1);
     } else {
-      memset(pDrlgActSub18, 0, sizeof(D2DrlgTileDataStrc));
+      memset(pTile, 0, sizeof(D2DrlgTileDataStrc));
       byActNo = pDrlg->nActNo;
       nSubIndex = 0;
       nTileSubType = 0;
@@ -896,13 +896,13 @@ void __fastcall InitCache(DRLG * pDrlg, D2DrlgTileDataStrc * pDrlgActSub18) {
           }
       }
 
-      nTileCount = D2CMP::DUNGEON::Dungeon::TileProjectFindTilesInAllProjects((void**)pDrlg->apTileProjects, 0, nTileSubType, nSubIndex, nTileIndices, 0x28);
-      if (!nTileCount) {
+      nSize = D2CMP::DUNGEON::Dungeon::TileProjectFindTilesInAllProjects((void**)pDrlg->apTileProjects, 0, nTileSubType, nSubIndex, nTileIndices, 0x28);
+      if (!nSize) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x44c);
         exit(-1);
       }
 
-      RoomTile::FillTileData(nullptr, pDrlgActSub18, 0, 0, 0, nTileIndices[0]);
+      RoomTile::FillTileData(nullptr, pTile, 0, 0, 0, nTileIndices[0]);
       return;
     }
 }

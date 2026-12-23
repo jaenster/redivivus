@@ -512,15 +512,15 @@ static uint32_t __stdcall sIsClickInSpriteBounds(int32_t nClickY, ::UNIT * pUnit
 
 // Computes the screen-space bounding rectangle [left, top, right, bottom] for a unit's sprite at the given animation frame and mode. Loads the DC6 cel via GetOrLoadSprite, reads DC6 offset/width/height, maps to target-screen coords, enforces a minimum 32x32 extent, and applies particle-system offsets. Returns 1 on success, 0 if the anim mode is absent or the sprite cannot be loaded.
 // 1.14d mac: 000ff615
-static uint32_t __stdcall sCalcSpriteBounds(::UNIT * pUnit, uint32_t nAnimMode, uint32_t nFrame, int * pBoundsRect) {
+static uint32_t __stdcall sCalcSpriteBounds(::UNIT * pUnit, uint32_t nAnimMode, uint32_t nAnimFrame, int * pBoundsRect) {
     if (Engine::GfxUtil::UnitHasAnimMode(pUnit, nAnimMode)) {
-      D2GfxDataStrc sGfxData;
-      memset(&sGfxData, 0, sizeof(sGfxData));
+      D2GfxDataStrc tCelContext;
+      memset(&tCelContext, 0, sizeof(tCelContext));
       int nFrameCount;
-      if (Engine::GfxUtil::DC6AssignParams(&sGfxData, pUnit, nullptr, D2Common::Units::GetDirection(pUnit), nFrame, &nFrameCount, (uint8_t)nAnimMode, -1) && D2CMP::SRC::SpriteCache::GetOrLoadSprite(&sGfxData, 0, 1)) {
-        DC6Block* pDC6Block = sGfxData.hCel;
+      if (Engine::GfxUtil::DC6AssignParams(&tCelContext, pUnit, nullptr, D2Common::Units::GetDirection(pUnit), nAnimFrame, &nFrameCount, (uint8_t)nAnimMode, -1) && D2CMP::SRC::SpriteCache::GetOrLoadSprite(&tCelContext, 0, 1)) {
+        DC6Block* pDC6Block = tCelContext.hCel;
         if (pDC6Block) {
-          if (nFrame > sGfxData.dwCelsPerDirection) {
+          if (nAnimFrame > tCelContext.dwCelsPerDirection) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5df);
             exit(-1);
           }

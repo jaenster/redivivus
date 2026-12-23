@@ -2232,23 +2232,23 @@ int32_t __stdcall GetBonusManaBasedOnClass(UNIT * pPlayer, int32_t nValue) {
 }
 
 // 1.14d mac: 0017377c
-uint16_t __stdcall GetItemDataItemVersion(UNIT * pControlUnit) {
-    if (!pControlUnit) {
+uint16_t __stdcall GetItemDataItemVersion(UNIT * pItem) {
+    if (!pItem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1504);
       exit(-1);
     }
 
-    if (UnitGetType(pControlUnit) != UNIT_ITEM) {
+    if (UnitGetType(pItem) != UNIT_ITEM) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1505);
       exit(-1);
     }
 
-    if (!pControlUnit->uTypeData.pUnitDataItem) {
+    if (!pItem->uTypeData.pUnitDataItem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1507);
       exit(-1);
     }
 
-    return pControlUnit->uTypeData.pUnitDataItem->wItemVersion;
+    return pItem->uTypeData.pUnitDataItem->wItemVersion;
 }
 
 // 1.14d mac: 00175e52

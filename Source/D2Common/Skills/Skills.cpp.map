@@ -1920,7 +1920,7 @@
       "dh": "df158ba4",
       "paramStorage": [
         [
-          "pInfo",
+          "pSkill",
           "Stack[0x4]:4"
         ]
       ]
@@ -2742,7 +2742,7 @@
           "Stack[0x4]:4"
         ],
         [
-          "pOutCharClass",
+          "pnPlayerClass",
           "Stack[0x8]:4"
         ]
       ]

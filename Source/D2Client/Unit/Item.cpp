@@ -2892,14 +2892,14 @@ void __fastcall HandleItemInSocket(uint8_t * pPacket) {
     if (D2Common::INVENTORY::Inventory::PutItemInInventory(pOwner->pInventory, pSocketItem, 1)) {
       if (!D2Common::ITEMS::Items::CheckFlag(stItemDetails.flags, ITEMFLAG_IGNORE)) {
         ::UNIT* pLocalPlayer = Player::GetPlayerUnitUI();
-        D2InventoryStrc* pInventory = pLocalPlayer->pInventory;
-        if (!pInventory) {
+        D2InventoryStrc* pCtrlInventory = pLocalPlayer->pInventory;
+        if (!pCtrlInventory) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb3a);
           exit(-1);
         }
 
-        D2Common::INVENTORY::Inventory::SetCursorItem(pInventory, nullptr);
-        Cursor::ItemSetItemOnHand(D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory));
+        D2Common::INVENTORY::Inventory::SetCursorItem(pCtrlInventory, nullptr);
+        Cursor::ItemSetItemOnHand(D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pCtrlInventory));
       }
 
       sApplySocketableAndEquipStats(pSocketItem, pOwner, 0);

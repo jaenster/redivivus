@@ -78,7 +78,7 @@ void __stdcall ChangeCollisionType(struct D2DynamicPathStrc * pDynamicPath, int3
 int32_t __stdcall GetMoveTestCollisionMask(struct D2DynamicPathStrc * pDynamicPath);
 void __stdcall SetMoveTestCollisionMask(struct D2DynamicPathStrc * pDynamicPath, int32_t nCollisionMask);
 // Sets the dynamic-path movement mode (ePathType) on a unit's D2DynamicPathStrc. Looks up the type's flag bits in PATHTYPEFLAGS: saves the previous path type when flag 0x2000 is set, snapshots current velocity when flag 0x8000 is set, merges the flag bits into nFlags (clearing the 0xfff800ff mask), stores ePathType and its PATHTYPEPOINTS direction offset. Halts fatally (ERROR_Unrecoverable) on invalid combinations: players using path type 2, a prev path type of 8/0xb, or path type 4 with nDistMax >= 0x4e. No return.
-void __stdcall SetPathType(struct D2DynamicPathStrc * pDynamicPath, int ePathType);
+void __stdcall SetPathType(struct D2DynamicPathStrc * pPath, int ePathType);
 void __stdcall RestoreVelocityAndPathType(struct D2DynamicPathStrc * pDynamicPath);
 int __stdcall GetPathType(struct D2DynamicPathStrc * pDynamicPath);
 void __stdcall SetDistance(struct D2DynamicPathStrc * pDynamicPath, uint8_t nDistance);

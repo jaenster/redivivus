@@ -1122,12 +1122,12 @@ void __fastcall ClearAnimAndTriggerEndAnim(::SGAMEDATA * pGame, ::UNIT * pUnit) 
 }
 
 // Serialises a unit's identity into a caller-supplied UNIT_TYPE buffer (treated as a flat struct). Writes: unit type, class ID, GUID, anim mode, X/Y world position (from static or dynamic path), owner type, owner GUID, and — for player units — the character name string at offset +0x24. Halts with an internal error if pUnit or the output buffer is null.
-void __fastcall GetTypeAndMode(::UNIT * pUnit, D2QServerUnitRecordStrc * pOutRecord) {
+void __fastcall GetTypeAndMode(::UNIT * pUnit, D2QServerUnitRecordStrc * pInfo) {
     int32_t nPosCoord;
     int32_t nPosY;
     char cNameChar;
     UNIT_TYPE eUnitType;
-    if (!pOutRecord) {
+    if (!pInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9aa);
       exit(-1);
     } else {
@@ -1138,7 +1138,7 @@ void __fastcall GetTypeAndMode(::UNIT * pUnit, D2QServerUnitRecordStrc * pOutRec
       }
       if (UnitGetType(pUnit) == UNIT_PLAYER && (pPlayerData = D2Common::Units::GetPlayerData(pUnit) , pPlayerData != 0)) {
         const char* pSource = pPlayerData->szCharName;
-        char* pDestination = pOutRecord->szCharName;
+        char* pDestination = pInfo->szCharName;
         do {
           cNameChar = *pSource;
           *pDestination = cNameChar;
@@ -1146,13 +1146,13 @@ void __fastcall GetTypeAndMode(::UNIT * pUnit, D2QServerUnitRecordStrc * pOutRec
           ++pDestination;
         } while (cNameChar != '\0');
       } else {
-        pOutRecord->szCharName[0] = '\0';
+        pInfo->szCharName[0] = '\0';
       }
 
-      pOutRecord->eUnitType = UnitGetType(pUnit);
-      pOutRecord->nClassId = UnitGetClass(pUnit);
-      pOutRecord->nUnitGUID = UnitGetId(pUnit);
-      pOutRecord->eAnimMode = pUnit->eAnimMode;
+      pInfo->eUnitType = UnitGetType(pUnit);
+      pInfo->nClassId = UnitGetClass(pUnit);
+      pInfo->nUnitGUID = UnitGetId(pUnit);
+      pInfo->eAnimMode = pUnit->eAnimMode;
       eUnitType = UnitGetType(pUnit);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nPosCoord = pUnit->pPath.pStaticPath->nPosX;
@@ -1162,7 +1162,7 @@ void __fastcall GetTypeAndMode(::UNIT * pUnit, D2QServerUnitRecordStrc * pOutRec
         nPosCoord = 0;
       }
 
-      pOutRecord->nPosX = nPosCoord;
+      pInfo->nPosX = nPosCoord;
       eUnitType = UnitGetType(pUnit);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nPosY = pUnit->pPath.pStaticPath->nPosY;
@@ -1172,9 +1172,9 @@ void __fastcall GetTypeAndMode(::UNIT * pUnit, D2QServerUnitRecordStrc * pOutRec
         nPosY = 0;
       }
 
-      pOutRecord->nPosY = nPosY;
-      pOutRecord->eOwnerType = pUnit->eOwnerType;
-      pOutRecord->nOwnerGUID = pUnit->nOwnerGUID;
+      pInfo->nPosY = nPosY;
+      pInfo->eOwnerType = pUnit->eOwnerType;
+      pInfo->nOwnerGUID = pUnit->nOwnerGUID;
       return;
     }
 }

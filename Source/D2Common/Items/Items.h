@@ -514,7 +514,7 @@ BOOL __stdcall CheckIfItemIsNotBrokenAndNotDisabled(struct UNIT * pUnit);
 int32_t __stdcall PlayerGetUnidentifiedItemsCount(struct UNIT * pUnit);
 int32_t __stdcall GetBonusLifeBasedOnClass(struct UNIT * pPlayer, int32_t nValue);
 int32_t __stdcall GetBonusManaBasedOnClass(struct UNIT * pPlayer, int32_t nValue);
-uint16_t __stdcall GetItemDataItemVersion(struct UNIT * pControlUnit);
+uint16_t __stdcall GetItemDataItemVersion(struct UNIT * pItem);
 void __stdcall SetItemDataItemVersion(struct UNIT * pItem, int16_t wItemVersion);
 // Calculates frames-per-attack for a weapon held by pControlUnit. Builds the COF path from unit/inventory state, looks up frame count and animation speed via ANIMDATA, then computes (frames&lt;&lt;8) / (((IAS+baseAttackRate+100)*animSpeed)/100). Halts with internal error if item is not a weapon or COF data is missing.
 int __stdcall CalcWeaponAttackSpeed(struct UNIT * pControlUnit, struct UNIT * pItem);

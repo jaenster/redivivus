@@ -1293,34 +1293,34 @@ void __fastcall PetsFreeAllPetsByType(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     }
 }
 
-// Enforces the per-type pet cap when the player recasts a summoning skill. If pPetList->nMax is 0, recalculates limits first; if still 0, kills the given minion (or all pets if null). If at cap, kills the oldest pet in the list (FIFO). Otherwise allocates a new D2PetStrc node from the game memory pool, fills it from pPetArgs and pMinion's GUID, and appends it to pPetList. Halts with an internal error if the count exceeds nMax after insertion.
+// Enforces the per-type pet cap when the player recasts a summoning skill. If pSet->nMax is 0, recalculates limits first; if still 0, kills the given minion (or all pets if null). If at cap, kills the oldest pet in the list (FIFO). Otherwise allocates a new D2PetStrc node from the game memory pool, fills it from pPetArgs and pMinion's GUID, and appends it to pSet. Halts with an internal error if the count exceeds nMax after insertion.
 // @sourcefile .\PLAYER\PlayerPets.cpp
 // 1.14d mac: 001f9d3d
-static BOOL __stdcall sKillPetOnRecast(::SGAMEDATA * pGame, ::UNIT * pUnit, D2PetListStrc * pPetList, ::UNIT * pMinion, D2PetArguments * pPetArgs) {
+static BOOL __stdcall sKillPetOnRecast(::SGAMEDATA * pGame, ::UNIT * pUnit, D2PetListStrc * pSet, ::UNIT * pMinion, D2PetArguments * pPetArgs) {
     D2PetStrc* pNewPetNode;
-    int nMax = pPetList->nMax;
+    int nMax = pSet->nMax;
     if (!nMax) {
       PetsRecalculateAllPetLimits(pGame, pUnit);
-      nMax = pPetList->nMax;
+      nMax = pSet->nMax;
       if (!nMax) {
         sKillHandlerPet(!pMinion ? -1 : UnitGetId(pMinion), pGame);
         return 0;
       }
     }
-    if (pPetList->nCurrent == nMax) {
-      if (!pPetList->pPets) {
+    if (pSet->nCurrent == nMax) {
+      if (!pSet->pPets) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x312);
         exit(-1);
       }
 
-      sKillingPets(pGame, pPetList->pPets->nPetGUID, pPetList, 1);
-      if (pPetList->nCurrent == pPetList->nMax) {
+      sKillingPets(pGame, pSet->pPets->nPetGUID, pSet, 1);
+      if (pSet->nCurrent == pSet->nMax) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x316);
         exit(-1);
       }
     }
 
-    D2PetStrc* pLastPetNode = pPetList->pPets;
+    D2PetStrc* pLastPetNode = pSet->pPets;
     if (pLastPetNode) {
       while (pLastPetNode->pNext) {
         pLastPetNode = pLastPetNode->pNext;
@@ -1336,11 +1336,11 @@ static BOOL __stdcall sKillPetOnRecast(::SGAMEDATA * pGame, ::UNIT * pUnit, D2Pe
     if (pLastPetNode) {
       pLastPetNode->pNext = pNewPetNode;
     } else {
-      pPetList->pPets = pNewPetNode;
+      pSet->pPets = pNewPetNode;
     }
 
-    pPetList->nCurrent++;
-    if (!(pPetList->nCurrent <= pPetList->nMax)) {
+    pSet->nCurrent++;
+    if (!(pSet->nCurrent <= pSet->nMax)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x330);
       exit(-1);
     }

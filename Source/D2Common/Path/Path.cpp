@@ -1131,7 +1131,7 @@ void __stdcall SetMoveTestCollisionMask(D2DynamicPathStrc * pDynamicPath, int32_
 
 // Sets the dynamic-path movement mode (ePathType) on a unit's D2DynamicPathStrc. Looks up the type's flag bits in PATHTYPEFLAGS: saves the previous path type when flag 0x2000 is set, snapshots current velocity when flag 0x8000 is set, merges the flag bits into nFlags (clearing the 0xfff800ff mask), stores ePathType and its PATHTYPEPOINTS direction offset. Halts fatally (ERROR_Unrecoverable) on invalid combinations: players using path type 2, a prev path type of 8/0xb, or path type 4 with nDistMax >= 0x4e. No return.
 // 1.14d mac: 001806a6
-void __stdcall SetPathType(D2DynamicPathStrc * pDynamicPath, int ePathType) {
+void __stdcall SetPathType(D2DynamicPathStrc * pPath, int ePathType) {
     // Static local variables (originally global data)
     static int PATHTYPEPOINTS[18] = {
     0x0,
@@ -1174,7 +1174,7 @@ void __stdcall SetPathType(D2DynamicPathStrc * pDynamicPath, int ePathType) {
     0x0
 }; D2_STATIC_GUARD(PATHTYPEFLAGS, "D2Common::PATH::DynamicPath::SetPathType::PATHTYPEFLAGS");
 
-    if (!(!pDynamicPath->hUnit || UnitGetType(pDynamicPath->hUnit) != UNIT_PLAYER || ePathType != 2)) {
+    if (!(!pPath->hUnit || UnitGetType(pPath->hUnit) != UNIT_PLAYER || ePathType != 2)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x861);
       exit(-1);
     }
@@ -1184,24 +1184,24 @@ void __stdcall SetPathType(D2DynamicPathStrc * pDynamicPath, int ePathType) {
       // Duriel's charge sets path type 0x65 (005cba56), past both tables; the shipped reads
       // (00648d29, 00648d73) land on zeros in .rdata. Read those zeros here.
       ePathTypeFlags = (uint32_t)ePathType < _countof(PATHTYPEFLAGS) ? PATHTYPEFLAGS[ePathType] : 0;
-      if (ePathTypeFlags & 0x2000 && !(pDynamicPath->dwFlags & 0x4000U)) {
-        pDynamicPath->ePrevType = pDynamicPath->eType;
+      if (ePathTypeFlags & 0x2000 && !(pPath->dwFlags & 0x4000U)) {
+        pPath->ePrevType = pPath->eType;
       }
-      if (ePathTypeFlags & 0x8000 && !(pDynamicPath->dwFlags & 0x10000U)) {
-        pDynamicPath->nCurrentVelocity = pDynamicPath->dwVelocity;
+      if (ePathTypeFlags & 0x8000 && !(pPath->dwFlags & 0x10000U)) {
+        pPath->nCurrentVelocity = pPath->dwVelocity;
       }
 
-      pDynamicPath->dwFlags = pDynamicPath->dwFlags & 0xfff800ffU | ePathTypeFlags;
-      pDynamicPath->eType = ePathType;
-      pDynamicPath->nDirOffset = (uint32_t)ePathType < _countof(PATHTYPEPOINTS) ? PATHTYPEPOINTS[ePathType] : 0;
-      if (pDynamicPath->ePrevType == 0xb) {
+      pPath->dwFlags = pPath->dwFlags & 0xfff800ffU | ePathTypeFlags;
+      pPath->eType = ePathType;
+      pPath->nDirOffset = (uint32_t)ePathType < _countof(PATHTYPEPOINTS) ? PATHTYPEPOINTS[ePathType] : 0;
+      if (pPath->ePrevType == 0xb) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x871);
         exit(-1);
-      } else if (pDynamicPath->ePrevType == 8) {
+      } else if (pPath->ePrevType == 8) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x872);
         exit(-1);
       } else {
-        if (!(ePathType != 4 || pDynamicPath->bDistMax < 0x4e)) {
+        if (!(ePathType != 4 || pPath->bDistMax < 0x4e)) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x873);
           exit(-1);
         }

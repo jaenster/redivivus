@@ -1275,7 +1275,7 @@
           "ECX:4"
         ],
         [
-          "pOutRecord",
+          "pInfo",
           "EDX:4"
         ]
       ]

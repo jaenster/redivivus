@@ -87,7 +87,7 @@ void __fastcall SetTextFromAnsi(::D2WinTextBox * pChild, char * szText, int32_t 
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Win)
 // @sourcefile .\Src\D2WinTextBox.cpp
-int __fastcall SetLineCellTextW(::D2WinTextBox * pChild, uint16_t * wszText, int32_t nRow, int32_t nCol);
+int __fastcall SetLineCellTextW(::D2WinTextBox * pChild, uint16_t * wszText, int32_t nRow, int32_t nColumn);
 // Sets the active state of a text box and of its scrollbar (+0x90) via SetControlActive; halts (D2WinTextBox.cpp lines 800/801, hChild) on NULL or a non-D2WIN_TEXTBOX control.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 void __fastcall SetActive(::D2WinTextBox * pChild, BOOL bActive);

@@ -165,10 +165,10 @@ int __fastcall SetLinePadding(::D2WinTextBox * pChild, int32_t nPadLeft, int32_t
 
 // @sourcefile .\Src\D2WinTextBox.cpp
 // 1.14d mac: 0004ead1
-int __fastcall SetLineCellTextW(::D2WinTextBox * pChild, uint16_t * wszText, int32_t nRow, int32_t nCol) {
+int __fastcall SetLineCellTextW(::D2WinTextBox * pChild, uint16_t * wszText, int32_t nRow, int32_t nColumn) {
     int nLineNode;
     uint16_t* wszAllocDst;
-    D2WinTextBoxLineStrc* nCurLineNode;
+    D2WinTextBoxLineStrc* pLine;
     uint16_t wszLocalBuf[1024];
     if (!pChild) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1f9);
@@ -177,30 +177,30 @@ int __fastcall SetLineCellTextW(::D2WinTextBox * pChild, uint16_t * wszText, int
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1fa);
       exit(-1);
     } else {
-      if (!(pChild->sListState.nColumnCount > nCol)) {
+      if (!(pChild->sListState.nColumnCount > nColumn)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1fb);
         exit(-1);
       }
 
       Fog::File::CONTAINER_InitializeBuffer(wszLocalBuf, 2, 0x400, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
       D2Lang::Unicode::UNISYS::strcpy(wszLocalBuf, wszText);
-      nCurLineNode = pChild->sListState.pLineHead;
+      pLine = pChild->sListState.pLineHead;
       for (nLineNode = 0; nLineNode < nRow; nLineNode++) {
-        if (!nCurLineNode) {
+        if (!pLine) {
           return 1;
         }
 
-        nCurLineNode = nCurLineNode->pNext;
+        pLine = pLine->pNext;
       }
 
-      if (nCurLineNode) {
-        if (nCurLineNode->szText[nCol]) {
+      if (pLine) {
+        if (pLine->szText[nColumn]) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x20f);
           exit(-1);
         }
 
         wszAllocDst = (uint16_t*)D2_ALLOC_AT(D2Lang::Unicode::UNISYS::strlen(wszLocalBuf) * sizeof(uint16_t) + sizeof(uint16_t), ".\\Src\\D2WinTextBox.cpp", 0x210);
-        nCurLineNode->szText[nCol] = wszAllocDst;
+        pLine->szText[nColumn] = wszAllocDst;
         D2Lang::Unicode::UNISYS::strcpy(wszAllocDst, wszLocalBuf);
       }
 

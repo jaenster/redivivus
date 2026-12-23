@@ -667,13 +667,13 @@ void __stdcall DrawLocalCharsInSelectionScreen0() {
 // @sourcefile .\Src\CharSel.cpp
 // 1.14d mac: 002bd359
 static BOOL __stdcall sSaveFileParseSaveData(char * szRealmName, char * szCharacterName, char * aSaveData, uint32_t dwRealmParam, FILETIME ftLastWriteTime) {
-    D2CharSelStrc* pNewCharSel = D2_NEW_AT(D2CharSelStrc, ".\\Src\\CharSel.cpp", 0x414);
-    pNewCharSel->ftLastWriteTimeLow = ftLastWriteTime.dwLowDateTime;
-    pNewCharSel->ftLastWriteTimeHigh = ftLastWriteTime.dwHighDateTime;
-    pNewCharSel->dwRealmParam = dwRealmParam;
-    Storm::Source::SSTR::SStrCopy(pNewCharSel->szCharname, szCharacterName, 0x7fffffff);
+    D2CharSelStrc* pNode = D2_NEW_AT(D2CharSelStrc, ".\\Src\\CharSel.cpp", 0x414);
+    pNode->ftLastWriteTimeLow = ftLastWriteTime.dwLowDateTime;
+    pNode->ftLastWriteTimeHigh = ftLastWriteTime.dwHighDateTime;
+    pNode->dwRealmParam = dwRealmParam;
+    Storm::Source::SSTR::SStrCopy(pNode->szCharname, szCharacterName, 0x7fffffff);
 
-    uint16_t* pwszRealmName = (uint16_t*)pNewCharSel->szCommandStringTable;
+    uint16_t* pwszRealmName = (uint16_t*)pNode->szCommandStringTable;
     if (szRealmName) {
       D2Lang::Unicode::UNISYS::win2Unicode(pwszRealmName, szRealmName, 0xff);
     } else {
@@ -681,74 +681,74 @@ static BOOL __stdcall sSaveFileParseSaveData(char * szRealmName, char * szCharac
     }
 
     uint8_t* pbData = (uint8_t*)aSaveData;
-    pNewCharSel->nRealmCharCount = (uint16_t)Fog::Save::ReadEncodedInt14Bit(pbData);
+    pNode->nRealmCharCount = (uint16_t)Fog::Save::ReadEncodedInt14Bit(pbData);
     pbData += 2;
     if (sIsBetaRealm(pwszRealmName)) {
       char szRealmNameAnsi[256];
       D2Lang::Unicode::UNISYS::WideToMultiByte(szRealmNameAnsi, pwszRealmName, 0xff);
-      Launcher::DeleteCharacterFiles(pNewCharSel, szRealmNameAnsi);
+      Launcher::DeleteCharacterFiles(pNode, szRealmNameAnsi);
       return FALSE;
     }
 
     int i;
     for (i = 0; i < 11; i++) {
-      pNewCharSel->abEquipSlot1[i] = *pbData++;
+      pNode->abEquipSlot1[i] = *pbData++;
     }
-    for (; i < (int)_countof(pNewCharSel->abEquipSlot1); i++) {
-      pNewCharSel->abEquipSlot1[i] = 0xff;
+    for (; i < (int)_countof(pNode->abEquipSlot1); i++) {
+      pNode->abEquipSlot1[i] = 0xff;
     }
 
-    pNewCharSel->ePlayerClassID = *pbData - 1;
+    pNode->ePlayerClassID = *pbData - 1;
     pbData++;
     for (i = 0; i < 11; i++) {
-      pNewCharSel->abEquipSlot2[i] = *pbData++;
+      pNode->abEquipSlot2[i] = *pbData++;
     }
-    for (; i < (int)_countof(pNewCharSel->abEquipSlot2); i++) {
-      pNewCharSel->abEquipSlot2[i] = 0xff;
+    for (; i < (int)_countof(pNode->abEquipSlot2); i++) {
+      pNode->abEquipSlot2[i] = 0xff;
     }
 
-    pNewCharSel->pNext = 0;
-    pNewCharSel->nLevel = *pbData++;
-    pNewCharSel->nCharacterFlags = (uint16_t)Fog::Save::ReadEncodedInt14Bit(pbData);
+    pNode->pNext = 0;
+    pNode->nLevel = *pbData++;
+    pNode->nCharacterFlags = (uint16_t)Fog::Save::ReadEncodedInt14Bit(pbData);
     pbData += 2;
-    pNewCharSel->wEncodedField9 = (uint16_t)Fog::Save::ReadEncodedInt14Bit(pbData);
+    pNode->wEncodedField9 = (uint16_t)Fog::Save::ReadEncodedInt14Bit(pbData);
     pbData += 2;
-    pNewCharSel->bAct = *pbData++;
-    pNewCharSel->bAct = pNewCharSel->bAct == 0xff ? 0 : pNewCharSel->bAct;
-    pNewCharSel->bField_0x32f = *pbData++;
-    pNewCharSel->bField_0x32f = pNewCharSel->bField_0x32f == 0xff ? 0 : pNewCharSel->bField_0x32f;
-    pNewCharSel->bField_0x330 = *pbData++;
-    pNewCharSel->bField_0x330 = pNewCharSel->bField_0x330 == 0xff ? 0 : pNewCharSel->bField_0x330;
-    strncpy(pNewCharSel->szGuildTag, (char*)pbData, sizeof(pNewCharSel->szGuildTag));
+    pNode->bAct = *pbData++;
+    pNode->bAct = pNode->bAct == 0xff ? 0 : pNode->bAct;
+    pNode->bField_0x32f = *pbData++;
+    pNode->bField_0x32f = pNode->bField_0x32f == 0xff ? 0 : pNode->bField_0x32f;
+    pNode->bField_0x330 = *pbData++;
+    pNode->bField_0x330 = pNode->bField_0x330 == 0xff ? 0 : pNode->bField_0x330;
+    strncpy(pNode->szGuildTag, (char*)pbData, sizeof(pNode->szGuildTag));
 
-    PLAYER_CLASS nClass = pNewCharSel->ePlayerClassID;
+    PLAYER_CLASS nClass = pNode->ePlayerClassID;
     int32_t nMode = 5;
-    if (pNewCharSel->nCharacterFlags & 4) {
-      if (pNewCharSel->nCharacterFlags & 8) {
+    if (pNode->nCharacterFlags & 4) {
+      if (pNode->nCharacterFlags & 8) {
         nClass = sClassHasAlternateDeath(nClass) ? 9 : 8;
-      } else if (Fog::D2CheckExpansionGame() || pNewCharSel->ePlayerClassID < CLASS_DRUID) {
+      } else if (Fog::D2CheckExpansionGame() || pNode->ePlayerClassID < CLASS_DRUID) {
         nMode = 1;
       }
     }
 
-    pNewCharSel->hUnit = D2Win::Src::D2Comp::AllocCharSelectComponent(nClass, nMode, pNewCharSel->abEquipSlot1, (char*)pNewCharSel->abEquipSlot2);
-    if (!pNewCharSel->hUnit) {
-      for (int j = 0; j < (int)_countof(pNewCharSel->abEquipSlot1); j++) {
-        pNewCharSel->abEquipSlot1[j] = 0;
-        pNewCharSel->abEquipSlot2[j] = 0xff;
+    pNode->hUnit = D2Win::Src::D2Comp::AllocCharSelectComponent(nClass, nMode, pNode->abEquipSlot1, (char*)pNode->abEquipSlot2);
+    if (!pNode->hUnit) {
+      for (int j = 0; j < (int)_countof(pNode->abEquipSlot1); j++) {
+        pNode->abEquipSlot1[j] = 0;
+        pNode->abEquipSlot2[j] = 0xff;
       }
-      pNewCharSel->abEquipSlot1[1] = 1;
-      pNewCharSel->hUnit = D2Win::Src::D2Comp::AllocCharSelectComponent(7, 5, pNewCharSel->abEquipSlot1, (char*)pNewCharSel->abEquipSlot2);
+      pNode->abEquipSlot1[1] = 1;
+      pNode->hUnit = D2Win::Src::D2Comp::AllocCharSelectComponent(7, 5, pNode->abEquipSlot1, (char*)pNode->abEquipSlot2);
     }
-    if (!pNewCharSel->hUnit) {
+    if (!pNode->hUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4be);
       exit(-1);
     }
 
-    pNewCharSel->nEntryType = 0;
-    D2Win::Src::D2Comp::SetAnimationSpeed(pNewCharSel->hUnit, 0);
-    D2Win::Src::D2Comp::SetCurrentFrame(pNewCharSel->hUnit, 0);
-    D2Win::Src::D2Comp::SetAnimationMode(pNewCharSel->hUnit, 5);
+    pNode->nEntryType = 0;
+    D2Win::Src::D2Comp::SetAnimationSpeed(pNode->hUnit, 0);
+    D2Win::Src::D2Comp::SetCurrentFrame(pNode->hUnit, 0);
+    D2Win::Src::D2Comp::SetAnimationMode(pNode->hUnit, 5);
 
     if (D2CharSelStrcFirst) {
       D2CharSelStrc* pPrev = 0;
@@ -763,20 +763,20 @@ static BOOL __stdcall sSaveFileParseSaveData(char * szRealmName, char * szCharac
           pCur = pCur->pNext;
         }
         if (pPrev) {
-          pNewCharSel->pNext = pPrev->pNext;
-          pPrev->pNext = pNewCharSel;
+          pNode->pNext = pPrev->pNext;
+          pPrev->pNext = pNode;
         } else {
-          pNewCharSel->pNext = D2CharSelStrcFirst;
-          D2CharSelStrcFirst = pNewCharSel;
+          pNode->pNext = D2CharSelStrcFirst;
+          D2CharSelStrcFirst = pNode;
         }
       } else {
         while (pCur->pNext) {
           pCur = pCur->pNext;
         }
-        pCur->pNext = pNewCharSel;
+        pCur->pNext = pNode;
       }
     } else {
-      D2CharSelStrcFirst = pNewCharSel;
+      D2CharSelStrcFirst = pNode;
     }
 
     TotalCurrentChars++;

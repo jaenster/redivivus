@@ -186,7 +186,7 @@
           "ECX:4"
         ],
         [
-          "eQuestNoInternal",
+          "nId",
           "EDX:4"
         ]
       ]
@@ -1400,7 +1400,7 @@
           "EDX:4"
         ],
         [
-          "pNpcUnit",
+          "pNPC",
           "Stack[0x4]:4"
         ]
       ]

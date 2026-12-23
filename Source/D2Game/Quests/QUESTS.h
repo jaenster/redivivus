@@ -190,7 +190,7 @@ struct D2BitBufferStrc * __fastcall GetQuestBitBuffer(::SGAMEDATA * pGame, struc
 struct D2UnitDataPlayerInteractedNPCStrc * __fastcall GetPlayerInteractedNpcs(::SGAMEDATA * pGame, struct UNIT * pUnit);
 // @sourcefile .\QUESTS\QUESTS.CPP
 void __fastcall FreeQuestDataList(::SGAMEDATA * pGame, struct D2UnitQuestDataListStrc * pQuestDataList);
-struct D2QuestDataStrc * __fastcall GetQuestDataByQuestNoInternal(::SGAMEDATA * pGame, eD2QuestsInternal eQuestNoInternal);
+struct D2QuestDataStrc * __fastcall GetQuestDataByQuestNoInternal(::SGAMEDATA * pGame, eD2QuestsInternal nId);
 int * __fastcall Unknown1(intptr_t pQuestGUID, int nGuid);
 // Looks up quest data by internal quest ID and attaches it to a unit. For QUESTINT_TheSearchForCain attaches to the cage object (classId 0x3d) and calls SetRescueTrigger; for QUESTINT_RadamentsLair attaches to Radament (0xe5); for QUESTINT_TheSummoner runs Q14 join noop on the Summoner (0xfa). Falls through to sAttachToUnit for all others.
 BOOL __fastcall AttachToUnitByQuestId(::SGAMEDATA * pGame, struct UNIT * pUnit, eD2QuestsInternal nQuestNoInternal);

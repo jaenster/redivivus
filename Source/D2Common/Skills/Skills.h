@@ -1322,7 +1322,7 @@ int32_t __stdcall GetSkillBonus(struct UNIT * pUnit, eD2Skills eSkill);
 void __stdcall SetSkillMode(struct D2SkillStrc * pSkill, uint32_t nMode);
 int32_t __stdcall GetMode(struct D2SkillStrc * pSkill);
 int32_t __stdcall GetParam1(struct D2SkillStrc * pSkill);
-int32_t __stdcall GetParam2(struct D2SkillStrc * pInfo);
+int32_t __stdcall GetParam2(struct D2SkillStrc * pSkill);
 int32_t __stdcall GetParam3(struct D2SkillStrc * pSkill);
 int32_t __stdcall GetParam4(struct D2SkillStrc * pSkill);
 void __stdcall SetParam1(struct D2SkillStrc * pSkill, int32_t nPar1);
@@ -1351,7 +1351,7 @@ int32_t __stdcall MaxDamage(struct UNIT * pUnit, int32_t eSkillId, int32_t nSkil
 // Computes the synergy duration/length bonus for a skill at a given level. Uses the ELevLen breakpoint array (three tiers: levels 1-8, 9-16, 17+) to compute a scaled length offset added to ELen, then optionally evaluates ELenSymPerCalc formula for a percent modifier. Used to calculate e.g. cold duration granted by a synergy skill. Returns 0 if skill or level is invalid.
 int32_t __stdcall GetElementalLength(struct UNIT * pUnit, int32_t eSkillId, int32_t nSkillLevel, int32_t nUnused);
 int32_t __stdcall GetCharClassFromSkillId(int32_t eSkillId);
-uint32_t __stdcall GetCharClassFromSkillIdValidated(int32_t eSkillId, int * pOutCharClass);
+uint32_t __stdcall GetCharClassFromSkillIdValidated(int32_t eSkillId, int * pnPlayerClass);
 int32_t __stdcall GetQuantity(struct D2SkillStrc * pSkill);
 void __stdcall SetQuantity(struct D2SkillStrc * pSkill, int32_t nQuantity);
 // Resolves the visual transform imposed on a unit by its active transformation state (flag 0x08 on eUnitFlagsEx). Iterates the global transform-state list; for each active state with gfxtype==1 (monster form) or gfxtype==2 (player form), writes the target unit type and gfx class to the out-params, and remaps *pAnimMode for cross-type animation compatibility. Returns without writing if no transform state is active or the unit lacks the transform flag.

@@ -1527,8 +1527,8 @@ static inline BOOL DRLGPRESET_IsTileInsideCoords(D2DrlgCoordsStrc * pCoords, DRL
 
 // Already documented — existing description is accurate and meaningful.
 // 1.14d mac: 00160da8
-static void __stdcall sUpdatePopTiles(DRLG_ROOM * pRoomEx, uint32_t nMatchTileLibIndex, D2DrlgCoordsStrc * pPopLocation, int nTickCount, uint32_t bFadeIn) {
-    if (!pRoomEx->ptDrlgTiles) {
+static void __stdcall sUpdatePopTiles(DRLG_ROOM * pRoom, uint32_t nMatchTileLibIndex, D2DrlgCoordsStrc * pPopLocation, int nTickCount, uint32_t bFadeIn) {
+    if (!pRoom->ptDrlgTiles) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 2619);
       exit(-1);
     }
@@ -1538,11 +1538,11 @@ static void __stdcall sUpdatePopTiles(DRLG_ROOM * pRoomEx, uint32_t nMatchTileLi
     searchBox.WorldPosition.y = pPopLocation->WorldPosition.y - 1;
     searchBox.WorldSize.x = pPopLocation->WorldSize.x + 2;
     searchBox.WorldSize.y = pPopLocation->WorldSize.y + 2;
-    int nWallTiles = pRoomEx->ptDrlgTiles->sRoomTiles.nWallTilesCount;
-    D2DrlgTileDataStrc* pWallTiles = pRoomEx->ptDrlgTiles->sRoomTiles.pWallTiles;
+    int nWallTiles = pRoom->ptDrlgTiles->sRoomTiles.nWallTilesCount;
+    D2DrlgTileDataStrc* pWallTiles = pRoom->ptDrlgTiles->sRoomTiles.pWallTiles;
     for (int i = 0; i < nWallTiles; ++i) {
       D2DrlgTileDataStrc* pTileData = &pWallTiles[i];
-      if (pTileData->nFlags & 0x200 && DRLGPRESET_IsTileInsideCoords(&searchBox, pRoomEx, pTileData)) {
+      if (pTileData->nFlags & 0x200 && DRLGPRESET_IsTileInsideCoords(&searchBox, pRoom, pTileData)) {
         if (bFadeIn) {
           pTileData->nTransitionFlags |= 4;
           pTileData->nFadeEndTime = nTickCount;
@@ -1550,7 +1550,7 @@ static void __stdcall sUpdatePopTiles(DRLG_ROOM * pRoomEx, uint32_t nMatchTileLi
           pTileData->nTransitionFlags &= ~4;
           pTileData->nFlags &= ~8;
         }
-      } else if (!(pTileData->nFlags & 0x100) && D2CMP::DUNGEON::Dungeon::GetIndex(pTileData->pTileLibraryEntry) == nMatchTileLibIndex && DRLGPRESET_IsTileInsideCoords(&searchBox, pRoomEx, pTileData)) {
+      } else if (!(pTileData->nFlags & 0x100) && D2CMP::DUNGEON::Dungeon::GetIndex(pTileData->pTileLibraryEntry) == nMatchTileLibIndex && DRLGPRESET_IsTileInsideCoords(&searchBox, pRoom, pTileData)) {
         pTileData->nTransitionFlags |= 2;
         if (bFadeIn) {
           pTileData->nAlphaStart = 0;

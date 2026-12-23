@@ -362,8 +362,8 @@ int __stdcall GetNumFrames(struct D2CharSelCompStrc * pUnit);
 void __stdcall SetCurrentFrame(struct D2CharSelCompStrc * pUnit, uint32_t nTargetFrame);
 void __stdcall SetScreenX(struct D2CharSelCompStrc * pUnit, int32_t nScreenX);
 void __stdcall SetScreenY(struct D2CharSelCompStrc * pUnit, int32_t nScreenY);
-uint32_t __stdcall GetFlags(struct D2CharSelCompStrc * pCompositeUnit);
-void __stdcall SetFlags(struct D2CharSelCompStrc * pCompositeUnit, uint32_t dwFlags);
+uint32_t __stdcall GetFlags(struct D2CharSelCompStrc * pUnit);
+void __stdcall SetFlags(struct D2CharSelCompStrc * pUnit, uint32_t dwFlags);
 char * __stdcall GetTitlePrefix(uint32_t nCharClass, uint32_t nTitleRank, int32_t bExpansion);
 struct D2CharSelCompStrc * __stdcall AllocCharSelectComponent(uint32_t nPlayerClassId, int32_t nAnimMode, uint8_t * pbyEquipSlots, char * szText);
 } // namespace D2Win::Src::D2Comp

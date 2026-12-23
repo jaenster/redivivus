@@ -5707,36 +5707,36 @@ uint16_t * __stdcall LoadCreditsFile(uint32_t * pnCharCount) {
     }
 
     const int nFileSize = Fog::Source::SFile::ErrorManagerFGetFileSize(pArchive, nullptr);
-    char* pFileBuf = (char*)D2_ALLOC_AT(nFileSize, ".\\Src\\MainMenus.cpp", 0x138b);
-    if (!pFileBuf) {
+    char* pFile = (char*)D2_ALLOC_AT(nFileSize, ".\\Src\\MainMenus.cpp", 0x138b);
+    if (!pFile) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x138c);
       exit(-1);
     }
 
-    memset(pFileBuf, 0, nFileSize);
+    memset(pFile, 0, nFileSize);
     uint16_t* pwText = nullptr;
-    Fog::Source::SFile::ErrorManagerFReadFile(pArchive, pFileBuf, nFileSize, nullptr, nullptr, nullptr, 0);
+    Fog::Source::SFile::ErrorManagerFReadFile(pArchive, pFile, nFileSize, nullptr, nullptr, nullptr, 0);
     Fog::Source::SFile::ErrorManagerFCloseFile(pArchive);
     if (nFileSize <= 2) {
       *pnCharCount = 0;
-    } else if (*(uint16_t*)pFileBuf == 0xfeff) {
+    } else if (*(uint16_t*)pFile == 0xfeff) {
       const int nCharCount = (nFileSize - 2) / 2;
       *pnCharCount = nCharCount;
       pwText = (uint16_t*)D2_ALLOC_AT(nCharCount * sizeof(uint16_t), ".\\Src\\MainMenus.cpp", 0x13b8);
-      memcpy(pwText, pFileBuf + 2, *pnCharCount * sizeof(uint16_t));
-    } else if (*(uint16_t*)pFileBuf == 0xfffe) {
+      memcpy(pwText, pFile + 2, *pnCharCount * sizeof(uint16_t));
+    } else if (*(uint16_t*)pFile == 0xfffe) {
       const int nCharCount = (nFileSize - 2) / 2;
       *pnCharCount = nCharCount;
       pwText = (uint16_t*)D2_ALLOC_AT(nCharCount * sizeof(uint16_t), ".\\Src\\MainMenus.cpp", 0x13bf);
-      memcpy(pwText, pFileBuf + 2, *pnCharCount * sizeof(uint16_t));
+      memcpy(pwText, pFile + 2, *pnCharCount * sizeof(uint16_t));
       CryptoByteSwap16Array(pwText, *pnCharCount);
     } else {
       *pnCharCount = nFileSize;
       pwText = (uint16_t*)D2_ALLOC_AT(nFileSize * sizeof(uint16_t) + 1, ".\\Src\\MainMenus.cpp", 0x13c8);
-      D2Lang::Unicode::UNISYS::win2Unicode(pwText, pFileBuf, nFileSize);
+      D2Lang::Unicode::UNISYS::win2Unicode(pwText, pFile, nFileSize);
     }
 
-    D2_FREE_AT(pFileBuf, ".\\Src\\MainMenus.cpp", 0x13cc);
+    D2_FREE_AT(pFile, ".\\Src\\MainMenus.cpp", 0x13cc);
     int i = 0;
     while (i < (int)*pnCharCount) {
       if (pwText[i] != L'\n' && pwText[i] != L'\r') {

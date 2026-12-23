@@ -1622,7 +1622,7 @@
           "EDX:4"
         ],
         [
-          "nFrameGroupIndex",
+          "dwDirBlock",
           "Stack[0x4]:4"
         ],
         [

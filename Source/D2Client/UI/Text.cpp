@@ -2438,40 +2438,40 @@ static D2_FORCEINLINE void TEXT_DrawCroppedScrollLine(D2TextLineStrc * pLine, in
     }
 }
 
-static BOOL sDrawScrollingTextBox(D2TextBoxStrc * pTextBox) {
+static BOOL sDrawScrollingTextBox(D2TextBoxStrc * pTextNode) {
     // Static local variables (originally global data)
     static uint32_t gnTextScrollBoxLineHeight; D2_STATIC_GUARD_BSS(gnTextScrollBoxLineHeight, "D2Client::UI::Text::sDrawScrollingTextBox::gnTextScrollBoxLineHeight");
 
-    if (!pTextBox) {
+    if (!pTextNode) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x70d);
       exit(-1);
     }
 
     int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(8);
     DWORD dwNow = timeGetTime();
-    if (!pTextBox->dwUnused1E) {
-      pTextBox->dwUnused1A = dwNow;
-      pTextBox->dwUnused1E = dwNow;
+    if (!pTextNode->dwUnused1E) {
+      pTextNode->dwUnused1A = dwNow;
+      pTextNode->dwUnused1E = dwNow;
     } else {
-      uint32_t nElapsed = (dwNow - pTextBox->dwUnused1E) >> 2;
+      uint32_t nElapsed = (dwNow - pTextNode->dwUnused1E) >> 2;
       uint32_t nExtra = 0;
-      if (pTextBox->dwUnused1A == dwNow) {
-        if (!pTextBox->dwUnused22) {
-          pTextBox->wUnused2A++;
+      if (pTextNode->dwUnused1A == dwNow) {
+        if (!pTextNode->dwUnused22) {
+          pTextNode->wUnused2A++;
         } else {
-          pTextBox->dwUnused26 += pTextBox->dwUnused22;
-          nExtra = pTextBox->dwUnused26;
+          pTextNode->dwUnused26 += pTextNode->dwUnused22;
+          nExtra = pTextNode->dwUnused26;
         }
       } else {
-        pTextBox->dwUnused26 = 0;
-        if (!pTextBox->dwUnused22 && pTextBox->wUnused2A) {
-          pTextBox->dwUnused22 = (dwNow - pTextBox->dwUnused1A) / pTextBox->wUnused2A;
+        pTextNode->dwUnused26 = 0;
+        if (!pTextNode->dwUnused22 && pTextNode->wUnused2A) {
+          pTextNode->dwUnused22 = (dwNow - pTextNode->dwUnused1A) / pTextNode->wUnused2A;
         }
 
-        pTextBox->dwUnused1A = dwNow;
+        pTextNode->dwUnused1A = dwNow;
       }
 
-      pTextBox->nScrollPos = (nExtra + nElapsed) * pTextBox->nScrollRateCopy;
+      pTextNode->nScrollPos = (nExtra + nElapsed) * pTextNode->nScrollRateCopy;
     }
 
     if (!sgTextState.nTextScrollBoxHeight && (sgTextState.nTextDisplayMode || sgTextState.bTextScrollBoxVisible)) {
@@ -2484,11 +2484,11 @@ static BOOL sDrawScrollingTextBox(D2TextBoxStrc * pTextBox) {
       ui::DrawDirectRectFrame(&rcFrame);
     }
 
-    D2TextLineStrc* pLine = pTextBox->pLineList;
+    D2TextLineStrc* pLine = pTextNode->pLineList;
     D2TextLineStrc* pLastLine = nullptr;
     uint32_t nFirstPos = 0;
     uint32_t nLastPos = 0;
-    uint32_t nPos = pTextBox->nScrollPos;
+    uint32_t nPos = pTextNode->nScrollPos;
     D2TextLineStrc* pFirstLine = nullptr;
     if (nPos && pLine) {
       do {
@@ -2516,7 +2516,7 @@ static BOOL sDrawScrollingTextBox(D2TextBoxStrc * pTextBox) {
 
       if (pFirstLine) {
         D2TextLineStrc* pPrevLine = nullptr;
-        D2TextLineStrc* pNode = pTextBox->pLineList;
+        D2TextLineStrc* pNode = pTextNode->pLineList;
         while (pNode != pFirstLine) {
           pPrevLine = pNode;
           pNode = pNode->pNext;
@@ -2545,8 +2545,8 @@ static BOOL sDrawScrollingTextBox(D2TextBoxStrc * pTextBox) {
     }
 
     if (!pFirstLine && !pLastLine) {
-      D2TextLineStrc* pTailLine = pTextBox->pLineList;
-      uint32_t nTailPos = pTextBox->nScrollPos;
+      D2TextLineStrc* pTailLine = pTextNode->pLineList;
+      uint32_t nTailPos = pTextNode->nScrollPos;
       while (pTailLine->pNext) {
         pTailLine = pTailLine->pNext;
         nTailPos -= 0x4800;
@@ -2562,11 +2562,11 @@ static BOOL sDrawScrollingTextBox(D2TextBoxStrc * pTextBox) {
     }
 
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
-    int nMaxLineIndex = pTextBox->nLineCount - 1;
+    int nMaxLineIndex = pTextNode->nLineCount - 1;
     if (nMaxLineIndex <= 0) {
       nMaxLineIndex = 1;
     }
-    if ((uint32_t)pTextBox->nScrollPos >> 10 > nMaxLineIndex * 0x12 + 0x70U) {
+    if ((uint32_t)pTextNode->nScrollPos >> 10 > nMaxLineIndex * 0x12 + 0x70U) {
       if (gnTextScrollBoxLineHeight == 1) {
         gnTextScrollBoxLineHeight = 0;
       }
@@ -3061,13 +3061,13 @@ void __fastcall PrintGameString(uint16_t * wMessage, uint8_t nColor) {
 
     pNewMsg->color = nColor;
     if (sgTextState.GlobalMessageDisplayList.pHead) {
-      uint16_t nQueued = 0;
+      uint16_t wCount = 0;
       ScreenMessage_t* pTailMsg = sgTextState.GlobalMessageDisplayList.pHead;
       while (pTailMsg->pNext) {
         pTailMsg = pTailMsg->pNext;
-        nQueued++;
+        wCount++;
       }
-      if (nQueued != sgTextState.GlobalMessageDisplayList.nCount - 1) {
+      if (wCount != sgTextState.GlobalMessageDisplayList.nCount - 1) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd6c);
         exit(-1);
       }

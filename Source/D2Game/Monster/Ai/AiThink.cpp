@@ -1790,29 +1790,29 @@ uint32_t __fastcall AiDecideTarget(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPara
 // Called every frame by EndOfFrameAiDispatch for active monsters
 // 1.14d mac: 001a5023
 void __fastcall ExecuteAiFunc(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nUnused, int32_t nUnused2) {
-    D2AiParamStrc aiParam;
-    memset(&aiParam, 0, sizeof(aiParam));
-    aiParam.ptAi = Ai::AiGeneral::GetAiGeneralFromUnitInline(pUnit);
-    aiParam.pMonStats = MonsterMode::GetMonStatsTxtFromUnitInline(pUnit);
-    aiParam.pMonStats2 = MonsterRegion::GetMonStats2TxtFromUnitInline(pUnit);
-    if (!aiParam.pMonStats || !aiParam.pMonStats2) {
+    D2AiParamStrc tAiParms;
+    memset(&tAiParms, 0, sizeof(tAiParms));
+    tAiParms.ptAi = Ai::AiGeneral::GetAiGeneralFromUnitInline(pUnit);
+    tAiParms.pMonStats = MonsterMode::GetMonStatsTxtFromUnitInline(pUnit);
+    tAiParms.pMonStats2 = MonsterRegion::GetMonStats2TxtFromUnitInline(pUnit);
+    if (!tAiParms.pMonStats || !tAiParms.pMonStats2) {
       return;
     }
-    if (CheckStunnedOpenDoorAndParent(pGame, pUnit, &aiParam)) {
+    if (CheckStunnedOpenDoorAndParent(pGame, pUnit, &tAiParms)) {
       return;
     }
-    if (AiDecideTarget(pGame, pUnit, &aiParam)) {
+    if (AiDecideTarget(pGame, pUnit, &tAiParms)) {
       return;
     }
-    if (DistanceAndCollisionChecks(pGame, pUnit, &aiParam)) {
+    if (DistanceAndCollisionChecks(pGame, pUnit, &tAiParms)) {
       return;
     }
-    if (IsBadCodePtr((FARPROC)aiParam.ptAi->pfnAi)) {
+    if (IsBadCodePtr((FARPROC)tAiParms.ptAi->pfnAi)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x39e);
       exit(-1);
     }
 
-    aiParam.ptAi->pfnAi(pGame, pUnit, &aiParam);
+    tAiParms.ptAi->pfnAi(pGame, pUnit, &tAiParms);
 }
 
 void __fastcall ThinkUnknown2(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * pAiParam) {

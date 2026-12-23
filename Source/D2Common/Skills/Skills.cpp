@@ -555,8 +555,8 @@ BOOL __stdcall SetCharges(D2SkillStrc * pSkill, int32_t nCharges) {
 
 // 1.14d mac: 00186b3c
 void __stdcall SelectSkillLeft(UNIT * pUnit, eD2Skills eSkill, int32_t nOwnerGUID) {
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nNumSkills ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
-    if (!pSkillsTxt) {
+    D2SkillsTxt* pTable = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nNumSkills ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    if (!pTable) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x668);
       exit(-1);
     }
@@ -573,7 +573,7 @@ void __stdcall SelectSkillLeft(UNIT * pUnit, eD2Skills eSkill, int32_t nOwnerGUI
       if (bFound) {
         goto select_found_skill;
       }
-      if (pMatchSkill->pRecord == pSkillsTxt && pMatchSkill->nOwnerGUID == nOwnerGUID) {
+      if (pMatchSkill->pRecord == pTable && pMatchSkill->nOwnerGUID == nOwnerGUID) {
         bFound = 1;
       } else {
         pMatchSkill = pMatchSkill->pNext;
@@ -590,8 +590,8 @@ void __stdcall SelectSkillLeft(UNIT * pUnit, eD2Skills eSkill, int32_t nOwnerGUI
 
 // 1.14d mac: 00186bd2
 void __stdcall SelectSkillRight(UNIT * pUnit, int32_t nSkillId, int32_t nOwnerGUID) {
-    D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nNumSkills ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
-    if (!pSkillsTxt) {
+    D2SkillsTxt* pTable = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nNumSkills ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
+    if (!pTable) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x67f);
       exit(-1);
     }
@@ -608,7 +608,7 @@ void __stdcall SelectSkillRight(UNIT * pUnit, int32_t nSkillId, int32_t nOwnerGU
       if (bFound) {
         goto select_found_skill;
       }
-      if (pMatchSkill->pRecord == pSkillsTxt && pMatchSkill->nOwnerGUID == nOwnerGUID) {
+      if (pMatchSkill->pRecord == pTable && pMatchSkill->nOwnerGUID == nOwnerGUID) {
         bFound = 1;
       } else {
         pMatchSkill = pMatchSkill->pNext;
@@ -1043,13 +1043,13 @@ int32_t __stdcall GetParam1(D2SkillStrc * pSkill) {
 }
 
 // 1.14d mac: 00187e58
-int32_t __stdcall GetParam2(D2SkillStrc * pInfo) {
-    if (!pInfo) {
+int32_t __stdcall GetParam2(D2SkillStrc * pSkill) {
+    if (!pSkill) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa5b);
       exit(-1);
     }
 
-    return pInfo->nPar2;
+    return pSkill->nPar2;
 }
 
 // 1.14d mac: 00187e96
@@ -1545,8 +1545,8 @@ int32_t __stdcall GetCharClassFromSkillId(int32_t eSkillId) {
 }
 
 // 1.14d mac: 00188c31
-uint32_t __stdcall GetCharClassFromSkillIdValidated(int32_t eSkillId, int * pOutCharClass) {
-    if (!pOutCharClass) {
+uint32_t __stdcall GetCharClassFromSkillIdValidated(int32_t eSkillId, int * pnPlayerClass) {
+    if (!pnPlayerClass) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd79);
       exit(-1);
     }
@@ -1559,7 +1559,7 @@ uint32_t __stdcall GetCharClassFromSkillIdValidated(int32_t eSkillId, int * pOut
       nCharClass = 7;
     }
 
-    *pOutCharClass = nCharClass;
+    *pnPlayerClass = nCharClass;
     return nCharClass != 7;
 }
 
@@ -3159,7 +3159,7 @@ static BOOL sHasEnoughManaForSkill(UNIT * pUnitStrc, D2SkillStrc * pSkillStrc) {
     int nEffectiveLevel;
     int nLevel;
     int32_t nManaCost;
-    D2SkillsTxt* pSkillTxt;
+    D2SkillsTxt* pData;
     if (!pSkillStrc) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x637);
       exit(-1);
@@ -3168,7 +3168,7 @@ static BOOL sHasEnoughManaForSkill(UNIT * pUnitStrc, D2SkillStrc * pSkillStrc) {
       return (uint32_t)(pSkillStrc->nCharges > 0);
     }
 
-    pSkillTxt = pSkillStrc->pRecord;
+    pData = pSkillStrc->pRecord;
     if (pUnitStrc) {
       nEffectiveLevel = pSkillStrc->nLevel;
       nEffectiveLevel += sGetLevelBonus(pSkillStrc, pUnitStrc);
@@ -3183,7 +3183,7 @@ static BOOL sHasEnoughManaForSkill(UNIT * pUnitStrc, D2SkillStrc * pSkillStrc) {
     }
 
     nClampedLevel = nLevel - 1;
-    if (!pSkillTxt) {
+    if (!pData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6ee);
       exit(-1);
     }
@@ -3191,11 +3191,11 @@ static BOOL sHasEnoughManaForSkill(UNIT * pUnitStrc, D2SkillStrc * pSkillStrc) {
       nClampedLevel = 0;
     }
 
-    nManaCost = pSkillTxt->lvlmana * nClampedLevel + (int)pSkillTxt->mana << D2_SHIFT_COUNT(pSkillTxt->manashift);
+    nManaCost = pData->lvlmana * nClampedLevel + (int)pData->mana << D2_SHIFT_COUNT(pData->manashift);
     if (DATATBLS::ItemStats::StatsGetState(pUnitStrc, STATE_blood_mana)) {
       return (uint32_t)(Stats::StatsEx::StatsGetCurrentStat(pUnitStrc, UNITSTAT_hitpoints, 0) >= nManaCost);
     }
-    if (pSkillTxt->srvdofunc == 0x74 && DATATBLS::ItemStats::UnitsIsShapeshifted(pUnitStrc)) {
+    if (pData->srvdofunc == 0x74 && DATATBLS::ItemStats::UnitsIsShapeshifted(pUnitStrc)) {
       return 1;
     }
 

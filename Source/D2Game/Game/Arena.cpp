@@ -117,22 +117,22 @@ static D2_FORCEINLINE int __stdcall GetArenaTxtRecord(::SGAMEDATA * pGame) {
     return pGame->pArenaCtrl->nArenaTxtRecord;
 }
 
-// Adjusts an arena participant's score by the modifier indexed by nScoreType (0-6) from the arena's ArenaTxt record. Cases 0/1/3/4/6 add the flat column value; cases 2/5 add a percentage of the opposing unit's current score. Sets the score-dirty flag and links the unit to the update list. Halts with an internal error if pUnit2 is null, not a player, the game has no arena control, or nScoreType is out of range.
+// Adjusts an arena participant's score by the modifier indexed by nScoreType (0-6) from the arena's ArenaTxt record. Cases 0/1/3/4/6 add the flat column value; cases 2/5 add a percentage of the opposing unit's current score. Sets the score-dirty flag and links the unit to the update list. Halts with an internal error if pDestUnit is null, not a player, the game has no arena control, or nScoreType is out of range.
 // Windows expands it at every call in KillHandler (the Mac calls it); forced inline because that caller calls exit.
 // 1.14d mac: 001a7289
-static void __stdcall sApplyScoreModifier(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pUnit2, int32_t nScoreType, DWORD dwUnused) {
+static void __stdcall sApplyScoreModifier(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pDestUnit, int32_t nScoreType, DWORD dwUnused) {
     D2ArenaTxt* pArenaTxt;
-    D2UnitDataPlayerArenaStrc* pArenaData;
+    D2UnitDataPlayerArenaStrc* pArenaUnit;
     D2UnitDataPlayerStrc* pPlayerData;
     eD2ArenaFlags* peArenaFlags;
-    if (D2Common::Units::GetTypeInline(pUnit2) != UNIT_PLAYER) {
+    if (D2Common::Units::GetTypeInline(pDestUnit) != UNIT_PLAYER) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x73);
       exit(-1);
     }
 
-    pPlayerData = D2Common::Units::GetPlayerData(pUnit2);
-    pArenaData = pPlayerData->pArena;
-    if (!pArenaData) {
+    pPlayerData = D2Common::Units::GetPlayerData(pDestUnit);
+    pArenaUnit = pPlayerData->pArena;
+    if (!pArenaUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x77);
       exit(-1);
     }
@@ -149,7 +149,7 @@ static void __stdcall sApplyScoreModifier(::SGAMEDATA * pGame, ::UNIT * pUnit, :
       case 3:
       case 4:
       case 6:
-        pArenaData->nScore += (&pArenaTxt->dwSuicide)[nScoreType];
+        pArenaUnit->nScore += (&pArenaTxt->dwSuicide)[nScoreType];
         break;
       case 2:
       case 5:
@@ -159,10 +159,10 @@ static void __stdcall sApplyScoreModifier(::SGAMEDATA * pGame, ::UNIT * pUnit, :
           exit(-1);
         }
 
-        pArenaData->nScore += (&pArenaTxt->dwSuicide)[nScoreType] * pPlayerData->pArena->nScore / 100;
+        pArenaUnit->nScore += (&pArenaTxt->dwSuicide)[nScoreType] * pPlayerData->pArena->nScore / 100;
     }
 
-    pArenaData->bScoreDirty = 1;
+    pArenaUnit->bScoreDirty = 1;
     if (!pGame->pArenaCtrl) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x94);
       exit(-1);

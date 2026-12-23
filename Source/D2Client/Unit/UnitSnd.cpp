@@ -2756,8 +2756,8 @@ void __fastcall ResolveSoundFromFlags(::UNIT * pUnit, uint32_t nAnimFlags, int32
 }
 
 // 1.14d mac: 00128d8f
-int __fastcall GetHitSound(::UNIT * pSoundTable, uint32_t nAnimMode) {
-    if (!pSoundTable) {
+int __fastcall GetHitSound(::UNIT * pUnit, uint32_t nAnimMode) {
+    if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc08);
       exit(-1);
     }

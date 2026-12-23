@@ -4518,8 +4518,8 @@ namespace D2Common::DATATBLS::TokTbls {
 struct D2PlrTypeModeTxt * __stdcall TxtGetPlrTypeModeLine(uint32_t nMode, int32_t nModeIndex);
 struct D2MonModeTxt * __stdcall TxtGetMonModeLine(uint32_t nId, int32_t nModeIndex);
 struct D2ObjTypeTxt * __stdcall TxtGetObjTypeModeLine(uint32_t nId, int32_t nModeIndex);
-struct D2CompositTxt * __stdcall TxtCompositGetLine(int32_t nId);
-struct D2ArmTypeTxt * __stdcall TxtGetArmTypeLine(int32_t nId);
+struct D2CompositTxt * __stdcall TxtCompositGetLine(int32_t eComponent);
+struct D2ArmTypeTxt * __stdcall TxtGetArmTypeLine(int32_t nIndex);
 void __stdcall GetInvDimensions(int32_t neInventoryPage, int32_t nScreenMode, struct D2InventoryScreenCoordinates * pOutput);
 // Fills a D2GridScreenCoordinates struct with grid layout data for the given inventory page and screen mode. Indexes sgptInventoryInitStats by (nScreenMode*16 + eInventoryPage) and copies gridX/Y, pixel bounds (left/right/top/bottom), and cell size (width/height). Halts with an internal error if the table is null or index is out of range.
 void __stdcall GetGridDimensions(int32_t neInventoryPage, int32_t nScreenMode, struct D2GridScreenCoordinates * pOutput);
@@ -4910,7 +4910,7 @@ BOOL __stdcall CheckIfItemIsNotBrokenAndNotDisabled(struct UNIT * pUnit);
 int32_t __stdcall PlayerGetUnidentifiedItemsCount(struct UNIT * pUnit);
 int32_t __stdcall GetBonusLifeBasedOnClass(struct UNIT * pPlayer, int32_t nValue);
 int32_t __stdcall GetBonusManaBasedOnClass(struct UNIT * pPlayer, int32_t nValue);
-uint16_t __stdcall GetItemDataItemVersion(struct UNIT * pControlUnit);
+uint16_t __stdcall GetItemDataItemVersion(struct UNIT * pItem);
 void __stdcall SetItemDataItemVersion(struct UNIT * pItem, int16_t wItemVersion);
 // Calculates frames-per-attack for a weapon held by pControlUnit. Builds the COF path from unit/inventory state, looks up frame count and animation speed via ANIMDATA, then computes (frames&lt;&lt;8) / (((IAS+baseAttackRate+100)*animSpeed)/100). Halts with internal error if item is not a weapon or COF data is missing.
 int __stdcall CalcWeaponAttackSpeed(struct UNIT * pControlUnit, struct UNIT * pItem);
@@ -5076,7 +5076,7 @@ void __stdcall ChangeCollisionType(struct D2DynamicPathStrc * pDynamicPath, int3
 int32_t __stdcall GetMoveTestCollisionMask(struct D2DynamicPathStrc * pDynamicPath);
 void __stdcall SetMoveTestCollisionMask(struct D2DynamicPathStrc * pDynamicPath, int32_t nCollisionMask);
 // Sets the dynamic-path movement mode (ePathType) on a unit's D2DynamicPathStrc. Looks up the type's flag bits in PATHTYPEFLAGS: saves the previous path type when flag 0x2000 is set, snapshots current velocity when flag 0x8000 is set, merges the flag bits into nFlags (clearing the 0xfff800ff mask), stores ePathType and its PATHTYPEPOINTS direction offset. Halts fatally (ERROR_Unrecoverable) on invalid combinations: players using path type 2, a prev path type of 8/0xb, or path type 4 with nDistMax >= 0x4e. No return.
-void __stdcall SetPathType(struct D2DynamicPathStrc * pDynamicPath, int ePathType);
+void __stdcall SetPathType(struct D2DynamicPathStrc * pPath, int ePathType);
 void __stdcall RestoreVelocityAndPathType(struct D2DynamicPathStrc * pDynamicPath);
 int __stdcall GetPathType(struct D2DynamicPathStrc * pDynamicPath);
 void __stdcall SetDistance(struct D2DynamicPathStrc * pDynamicPath, uint8_t nDistance);
@@ -5195,7 +5195,7 @@ int32_t __stdcall GetSkillBonus(struct UNIT * pUnit, eD2Skills eSkill);
 void __stdcall SetSkillMode(struct D2SkillStrc * pSkill, uint32_t nMode);
 int32_t __stdcall GetMode(struct D2SkillStrc * pSkill);
 int32_t __stdcall GetParam1(struct D2SkillStrc * pSkill);
-int32_t __stdcall GetParam2(struct D2SkillStrc * pInfo);
+int32_t __stdcall GetParam2(struct D2SkillStrc * pSkill);
 int32_t __stdcall GetParam3(struct D2SkillStrc * pSkill);
 int32_t __stdcall GetParam4(struct D2SkillStrc * pSkill);
 void __stdcall SetParam1(struct D2SkillStrc * pSkill, int32_t nPar1);
@@ -5224,7 +5224,7 @@ int32_t __stdcall MaxDamage(struct UNIT * pUnit, int32_t eSkillId, int32_t nSkil
 // Computes the synergy duration/length bonus for a skill at a given level. Uses the ELevLen breakpoint array (three tiers: levels 1-8, 9-16, 17+) to compute a scaled length offset added to ELen, then optionally evaluates ELenSymPerCalc formula for a percent modifier. Used to calculate e.g. cold duration granted by a synergy skill. Returns 0 if skill or level is invalid.
 int32_t __stdcall GetElementalLength(struct UNIT * pUnit, int32_t eSkillId, int32_t nSkillLevel, int32_t nUnused);
 int32_t __stdcall GetCharClassFromSkillId(int32_t eSkillId);
-uint32_t __stdcall GetCharClassFromSkillIdValidated(int32_t eSkillId, int * pOutCharClass);
+uint32_t __stdcall GetCharClassFromSkillIdValidated(int32_t eSkillId, int * pnPlayerClass);
 int32_t __stdcall GetQuantity(struct D2SkillStrc * pSkill);
 void __stdcall SetQuantity(struct D2SkillStrc * pSkill, int32_t nQuantity);
 // Resolves the visual transform imposed on a unit by its active transformation state (flag 0x08 on eUnitFlagsEx). Iterates the global transform-state list; for each active state with gfxtype==1 (monster form) or gfxtype==2 (player form), writes the target unit type and gfx class to the out-params, and remaps *pAnimMode for cross-type animation compatibility. Returns without writing if no transform state is active or the unit lacks the transform flag.

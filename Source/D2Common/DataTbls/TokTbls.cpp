@@ -302,23 +302,23 @@ D2ObjTypeTxt * __stdcall TxtGetObjTypeModeLine(uint32_t nId, int32_t nModeIndex)
 }
 
 // 1.14d mac: 0014badc
-D2CompositTxt * __stdcall TxtCompositGetLine(int32_t nId) {
-    if (!(sgptComponentTokenStats + nId)) {
+D2CompositTxt * __stdcall TxtCompositGetLine(int32_t eComponent) {
+    if (!(sgptComponentTokenStats + eComponent)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x147);
       exit(-1);
     }
 
-    return sgptComponentTokenStats + nId;
+    return sgptComponentTokenStats + eComponent;
 }
 
 // 1.14d mac: 0014bb2a
-D2ArmTypeTxt * __stdcall TxtGetArmTypeLine(int32_t nId) {
-    if (!(sgptArmorTokenStats + nId)) {
+D2ArmTypeTxt * __stdcall TxtGetArmTypeLine(int32_t nIndex) {
+    if (!(sgptArmorTokenStats + nIndex)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x150);
       exit(-1);
     }
 
-    return sgptArmorTokenStats + nId;
+    return sgptArmorTokenStats + nIndex;
 }
 
 static int32_t __stdcall sGetTokenIndex(int32_t nRow, int32_t nColumn) {
