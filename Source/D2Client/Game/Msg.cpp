@@ -96,7 +96,7 @@ void __fastcall SendCreateGame(char * szGameName, uint32_t nArenaFlags) {
     packet.nUnused2B = ClientModeInGame::D2IniData_client->nArenaReserved1;
     packet.nUnused2C = ClientModeInGame::D2IniData_client->nArenaReserved2;
     packet.nDifficulty = ClientModeInGame::D2IniData_client->nDifficulty;
-    Storm::Source::SSTR::SStrCopy(packet.szCharName, D2Game::Save::szSaveCharacterName, 0x7fffffff);
+    Storm::Source::SSTR::SStrCopy(packet.szCharName, D2Game::Save::gszPlrName, 0x7fffffff);
     D2Net::SRC::Client::SendPacketAfterChecks(0x2e, 0, (char*)&packet);
     gnD2GSBytesSentTotal += 0x2e;
     gnD2GSPacketsSentTotal++;
@@ -217,7 +217,7 @@ void __fastcall SendGameLogon(int16_t nGameToken, int32_t nGameHash) {
       packet.nCharClass = nD2PlayerClassID;
     }
 
-    Storm::Source::SSTR::SStrCopy(packet.szCharName, D2Game::Save::szSaveCharacterName, 0x7fffffff);
+    Storm::Source::SSTR::SStrCopy(packet.szCharName, D2Game::Save::gszPlrName, 0x7fffffff);
     D2Net::SRC::Client::SendPacketAfterChecks(0x25, 0, (char*)&packet);
     gnD2GSBytesSentTotal += 0x25;
     gnD2GSPacketsSentTotal++;
@@ -237,13 +237,13 @@ static uint8_t * sReadSaveFileToBuffer(uint32_t * pnFileSize) {
     uint8_t* pBuffer;
     char szFilePath[1024];
     char szFullPath[500];
-    if (D2Game::Save::szSaveCharacterName[0] == '\0') {
+    if (D2Game::Save::gszPlrName[0] == '\0') {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1eb);
       exit(-1);
     }
 
     Fog::Source::SFile::GetAndCreateSavePath(szFilePath, 0x400);
-    sprintf(szFullPath, "%s%s.d2s", szFilePath, D2Game::Save::szSaveCharacterName);
+    sprintf(szFullPath, "%s%s.d2s", szFilePath, D2Game::Save::gszPlrName);
     FILE* pFile = fopen(szFullPath, "rb");
     if (!pFile) {
       return nullptr;

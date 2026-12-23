@@ -483,7 +483,7 @@ void __fastcall RollSeed(DRLG * pDrlg, DRLG_ROOM * pRoomEx) {
     sCoordinatesAndSize.nSizeGameY = pRoomEx->sCoords.WorldSize.y;
     Transform::CoordsRoomToWorld(&sCoordinatesAndSize.nBackCornerGameX, &sCoordinatesAndSize.nBackCornerGameY);
     Transform::CoordsRoomToWorld(&sCoordinatesAndSize.nSizeGameX, &sCoordinatesAndSize.nSizeGameY);
-    D2DrlgRoomTilesStrc* pRoomTiles = &pRoomEx->pRoomTiles->sRoomTiles;
+    D2DrlgRoomTilesStrc* pRoomTiles = &pRoomEx->ptDrlgTiles->sRoomTiles;
     if (!(pRoomTiles->nWallTilesCount || pRoomTiles->nFloorTilesCount)) {
       return;
     }
@@ -1313,7 +1313,7 @@ void __fastcall InitOutdoorRoom(DRLG_ROOM * pRoomEx) {
     RoomTile::AllocTileDataArrays(pRoomEx);
     RoomTile::InitRoomTiles(pRoomEx, pFloorGrid, &pOrientGrid->pOrientationGrid, 0, 0, 0);
     RoomTile::InitRoomTiles(pRoomEx, &pOrientGrid->pFloorGrid, nullptr, 0, 0, 0);
-    D2DrlgTileGridStrc* pRoomTiles = pRoomEx->pRoomTiles;
+    D2DrlgTileGridStrc* pRoomTiles = pRoomEx->ptDrlgTiles;
     D2DrlgRoomTilesStrc* pTiles = &pRoomTiles->sRoomTiles;
     pTiles->nWallTilesCount = pRoomTiles->nWalls;
     pTiles->nFloorTilesCount = pRoomTiles->nFloors;

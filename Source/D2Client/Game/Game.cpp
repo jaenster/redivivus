@@ -177,7 +177,7 @@ static HANDLE HostGameThread = 0; D2_STATIC_GUARD(HostGameThread, "HostGameThrea
 static uint32_t gnTcpIpComInt = 0; D2_STATIC_GUARD(gnTcpIpComInt, "gnTcpIpComInt");
 namespace D2Game::Save {
 // also labelled: lpBuffer_007a05c4
-char szSaveCharacterName[16] = {}; D2_GLOBAL_GUARD(szSaveCharacterName, "D2Game::Save::szSaveCharacterName");
+char gszPlrName[16] = {}; D2_GLOBAL_GUARD(gszPlrName, "D2Game::Save::gszPlrName");
 } // namespace D2Game::Save
 static uint32_t gnConnectionRefusedReason = 0; D2_STATIC_GUARD(gnConnectionRefusedReason, "gnConnectionRefusedReason");
 static char CLIENT_GameName[20] = {}; D2_STATIC_GUARD(CLIENT_GameName, "CLIENT_GameName");
@@ -1718,12 +1718,12 @@ void __fastcall CharName(D2IniConfigStrc * pIniConfig) {
 
     int nLength = strlen(szName);
     nLength++;
-    memset(D2Game::Save::szSaveCharacterName, 0, sizeof(D2Game::Save::szSaveCharacterName));
+    memset(D2Game::Save::gszPlrName, 0, sizeof(D2Game::Save::gszPlrName));
     if (nLength > 0x10) {
       nLength = 0x10;
     }
 
-    strncpy(D2Game::Save::szSaveCharacterName, szName, nLength);
+    strncpy(D2Game::Save::gszPlrName, szName, nLength);
 }
 
 // Apply realm selection from config.

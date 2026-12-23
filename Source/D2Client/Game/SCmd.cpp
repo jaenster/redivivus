@@ -1192,7 +1192,7 @@ int GetSkillsCount() {
 void __stdcall SaveCharacter() {
     char szFilePath[1024];
     char szFullPath[500];
-    if (D2Game::Save::szSaveCharacterName[0] == '\0') {
+    if (D2Game::Save::gszPlrName[0] == '\0') {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x25);
       exit(-1);
     }
@@ -1229,7 +1229,7 @@ void __stdcall SaveCharacter() {
     }
 
     Fog::Source::SFile::GetAndCreateSavePath(szFilePath, 0x400);
-    sprintf(szFullPath, "%s%s.d2s", szFilePath, D2Game::Save::szSaveCharacterName);
+    sprintf(szFullPath, "%s%s.d2s", szFilePath, D2Game::Save::gszPlrName);
     FILE* pFile = fopen(szFullPath, "wb");
     if (!pFile) {
       return;
@@ -3552,7 +3552,7 @@ static D2ServerCmdStrc * sCreateAndPreprareServerCmd(::UNIT * pUnit) {
     int nMaxPacketSize;
     if (!nD2PacketsClientBufferSize) {
       for (int i = 0; i < (int)_countof(NET_D2GS_CLIENT_INCOMING); i++) {
-        if (NET_D2GS_CLIENT_INCOMING[i].fpIncomingHandlerUnit && NET_D2GS_CLIENT_INCOMING[i].nExpectedSize > nD2PacketsClientBufferSize) {
+        if (NET_D2GS_CLIENT_INCOMING[i].pfProcessUnit && NET_D2GS_CLIENT_INCOMING[i].nExpectedSize > nD2PacketsClientBufferSize) {
           nD2PacketsClientBufferSize = NET_D2GS_CLIENT_INCOMING[i].nExpectedSize;
         }
       }
@@ -3638,7 +3638,7 @@ void __fastcall D2GSPacketHandleTo0xAF(char * pBytes, uint32_t nSize) {
       }
 
       if (pEntry->nExpectedSize == -1 || (uint16_t)nPacketSize == pEntry->nExpectedSize) {
-        if (pEntry->fpIncomingHandlerUnit) {
+        if (pEntry->pfProcessUnit) {
           int32_t nUnitId;
           UNIT_TYPE eUnitType;
           switch (bCmd) {
@@ -3748,12 +3748,12 @@ void __fastcall ProcessIncomingPacketBuffer(::UNIT * pUnit) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1534);
         exit(-1);
       }
-      if (!pMsgStruct->fpIncomingHandlerUnit) {
+      if (!pMsgStruct->pfProcessUnit) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1536);
         exit(-1);
       }
 
-      pMsgStruct->fpIncomingHandlerUnit(pUnit, (char*)pBytes);
+      pMsgStruct->pfProcessUnit(pUnit, (char*)pBytes);
     }
 
     if (pServerCmd->nUsedBuffersCount) {

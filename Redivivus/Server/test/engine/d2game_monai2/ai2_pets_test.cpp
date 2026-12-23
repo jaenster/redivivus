@@ -86,7 +86,7 @@ TEST_CASE("ai2 pets: the shadow master scores its assassin skills by aitype and 
         // monstats.txt 418 shadowmaster, AI ShadowMaster.
         UNIT * pSm = f.Spawn(418, 2, 2, 0x3000 + (uint32_t)nLife);
         REQUIRE(pSm != nullptr);
-        REQUIRE(V(AiOf(pSm)->fpFunction) == &AI::ThinkShadowMaster);
+        REQUIRE(V(AiOf(pSm)->pfnAi) == &AI::ThinkShadowMaster);
         Own(f, pSm);
         for (int nSkill : kSkills) {
             D2Common::Skills::AddSkill(pSm, (eD2Skills)nSkill, 5, 0, (char *)__FILE__, __LINE__);

@@ -37,12 +37,12 @@ SavedTarget AimAt(UNIT * pMon, UNIT * pTarget) {
     const uint32_t nFlags = p->dwFlags;
     p->eType = 2;
     p->dwFlags &= ~(0x800u | 0x1000u);
-    p->pTargetUnit = pTarget;
+    p->hTarget = pTarget;
     p->tSavedTargetCoord.nX = 0;
     p->tSavedTargetCoord.nY = 0;
     Dyn::CalcPath(p, pMon, 1);
     SavedTarget t = {p->tSavedTargetCoord.nX, p->tSavedTargetCoord.nY};
-    p->pTargetUnit = nullptr;
+    p->hTarget = nullptr;
     p->eType = nType;
     p->dwFlags = nFlags;
     p->dwPathPoints = 0;
@@ -67,7 +67,7 @@ SavedTarget AroundWall(UNIT * pMon, int nTx, int nTy, int nWx, int nWy) {
     p->dwFlags = (nFlags & ~0x800u) | 0x1000u;
     p->nCollisionPattern = COLLISION_PATTERN_NONE;
     p->nMoveTestCollisionMask = 1;
-    p->pTargetUnit = nullptr;
+    p->hTarget = nullptr;
     p->tTargetCoord.nX = (uint16_t)nTx;
     p->tTargetCoord.nY = (uint16_t)nTy;
     p->tSavedTargetCoord.nX = 0;

@@ -146,7 +146,7 @@ struct D2AiCmdArgumentsStrc {
 #define D2_DEFINED_D2AiGeneralStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2AiGeneralStrc {
     /* 0x00 */ int nFunctionId;
-    /* 0x04 */ void (__fastcall *fpFunction)(::SGAMEDATA *, struct UNIT *, struct D2AiParamStrc *);
+    /* 0x04 */ void (__fastcall *pfnAi)(::SGAMEDATA *, struct UNIT *, struct D2AiParamStrc *);
     /* 0x08 */ int nAiFlags;
     /* 0x0C */ int nOwnerGUID;
     /* 0x10 */ UNIT_TYPE eOwnerType;
@@ -1228,7 +1228,7 @@ struct D2PetDataStrc {
 #define D2_DEFINED_D2PetListStrc
 struct D2PetListStrc {
     /* 0x00 */ struct D2PetStrc * pPets;
-    /* 0x04 */ int nPets2;
+    /* 0x04 */ int nCurrent;
     /* 0x08 */ int nMax;
 };
 #endif // D2_DEFINED_D2PetListStrc

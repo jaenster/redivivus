@@ -916,7 +916,7 @@ struct D2DrlgFileStrc {
     /* 0x3C */ void * pFloorLayer[2]; // Floor cell data pointers per floor layer
     /* 0x44 */ void * pShadowLayer; // Shadow layer data pointer
     /* 0x48 */ void * pSubstGroupTags; // Substitution group tag layer data. Present when nAct is 1 or 2.
-    /* 0x4C */ int nSubstGroups; // Number of substitution groups (version >= 12)
+    /* 0x4C */ int nClusters; // Number of substitution groups (version >= 12)
     /* 0x50 */ struct D2DrlgSubstGroupStrc * pSubstGroups; // Array of substitution groups. Separately allocated, freed with FreeServerMemory.
     /* 0x54 */ struct D2PresetUnitStrc * pPresetUnit; // Linked list head of preset units (objects, monsters, items parsed from DS1)
     /* 0x58 */ int unk0x58; // Unknown. Zeroed on init, no known writes.
@@ -1242,7 +1242,7 @@ struct DRLG_ROOM {
     /* 0x48 */ int nPresetType; // 1=outdoor room, 2=preset/maze room
     /* 0x4C */ struct D2DrlgRoomExRoomTileNodeStrc * pRoomTileNodes; // warp tile nodes (D2DrlgRoomExRoomTileNodeStrc, 0x18 each), linked via pRoomTileNext; sAllocRoomTile pushes, FreeDrlgRoomTile frees
     /* 0x50 */ int nDT1Mask; // Bitmask of DT1 tile files to load
-    /* 0x54 */ struct D2DrlgTileGridStrc * pRoomTiles; // Room tile data - holds walls/floors/shadows tile arrays
+    /* 0x54 */ struct D2DrlgTileGridStrc * ptDrlgTiles; // Room tile data - holds walls/floors/shadows tile arrays
     /* 0x58 */ struct DRLG_LEVEL * ptDrlgLevel; // Parent level
     /* 0x5C */ struct D2PresetUnitStrc * pPresetUnit; // Linked list head of preset units (monsters/objects/items)
     /* 0x60 */ int dwOtherFlags; // Secondary flags field
@@ -1396,7 +1396,7 @@ struct D2DynamicPathStrc {
     /* 0x050 */ int nMoveTestCollisionMask; // Collision check pattern / AI flags
     /* 0x054 */ short eCollisionFlag; // Result collision flags from movement
     /* 0x056 */ short _pad56; // Alignment padding
-    /* 0x058 */ struct UNIT * pTargetUnit; // Unit being targeted
+    /* 0x058 */ struct UNIT * hTarget; // Unit being targeted
     /* 0x05C */ int eTargetType; // UNIT_TYPE of target
     /* 0x060 */ int nTargetGUID; // GUID of target unit
     /* 0x064 */ uint8_t nDirection; // Current facing direction 0-63
@@ -3974,9 +3974,9 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2TileLibraryEntryStrc {
     /* 0x48 */ int dwBlockDataOffset; // Archive byte offset of tile block data; passed to D2FileSeekFile in AllocEntry
     /* 0x4C */ int nBlockDataSize;
     /* 0x50 */ int nSubTiles; // subtile record count; every tile renderer loops 0..nSubTiles over pSubTiles
-    /* 0x54 */ struct D2GroundSubTileStrc * pSubTiles; // 0x14-byte subtile records (x,y at +0/+2, flags at +8, pixel data at +0x10) (D2GroundSubTileStrc; the renderers index it by byte offset)
+    /* 0x54 */ struct D2GroundSubTileStrc * ptCompArray; // 0x14-byte subtile records (x,y at +0/+2, flags at +8, pixel data at +0x10) (D2GroundSubTileStrc; the renderers index it by byte offset)
     /* 0x58 */ char * szFilePath; // DT1 file path; AllocEntry passes it to CheckIfFileExists and reads nBlockDataSize bytes from it into pSubTiles
-    /* 0x5C */ struct D2LRUCacheNodeStrc * pLruNode; // sprite-cache LRU node; AllocEntry moves it to front, FreeEntry frees it
+    /* 0x5C */ struct D2LRUCacheNodeStrc * ptLRUCache; // sprite-cache LRU node; AllocEntry moves it to front, FreeEntry frees it
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2TileLibraryEntryStrc
 #ifndef D2_DEFINED_D2TimerArgStrc
@@ -4000,8 +4000,8 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2TxtLinkNodeStrc {
 struct D2TxtLinkStrc {
     /* 0x00 */ int nRecords;
     /* 0x04 */ int nCapacity; // Current capacity of pEntries array (doubles on realloc)
-    /* 0x08 */ struct D2TxtLinkSub0x08Strc * pTxtLinkSub0x08;
-    /* 0x0C */ struct D2TxtLinkNodeStrc * pTxtLinkNode;
+    /* 0x08 */ struct D2TxtLinkSub0x08Strc * pTbl;
+    /* 0x0C */ struct D2TxtLinkNodeStrc * pStrTbl;
 };
 #endif // D2_DEFINED_D2TxtLinkStrc
 #ifndef D2_DEFINED_D2TxtLinkSub0x08Strc
@@ -5108,7 +5108,7 @@ int32_t __stdcall GetDistanceSquaredXY(int32_t x1, int32_t y1, int32_t x2, int32
 void __stdcall AddUnitCollision(struct UNIT * pUnit);
 // Removes a unit's collision footprint from its room's collision grid, choosing the removal method by unit type. For players (Dead anim) and monsters (Kick/Death anim), and any unit when forced via bForce, it removes using the dynamic path's target coords + nUnitWidth (RemoveCollisionType). For objects it removes a size-X box at the unit's position (RemoveCollisionWidth). For other unit types it removes a full sizeX-by-sizeY rectangle (RemoveCollisionVector). Objects/monsters that have no collision and aren't forced (bForce==0) return 0 without acting. Position is read from the static path (objects/types 4-5) or dynamic path Get X/YPos. Returns 1 if collision was removed, 0 if skipped. Called before moving a unit so its old footprint is cleared.
 BOOL __stdcall RemoveUnitCollision(struct UNIT * pUnit, int32_t bForce);
-// Computes a movement path for a unit's dynamic path toward its target, populating pPath->PathPoints. Asserts the path's owner matches pUnit (Fog halt otherwise). For missile paths (flag 0x40000) delegates to sCalcMissilePath. Otherwise: requires a valid current and target position; resolves the target via sResolveTargetPosition; bounds-checks the delta (<100 tiles) and finds the destination room. Calls sCanMonsterPathInArea (proceeds anyway if bIgnoreAreaCheck set), temporarily removes the unit's (and optionally the target unit's, flag 0x800) collision, optionally routes around a blocking obstacle (flag 0x1000), then dispatches to the path-type function in PATHTYPEFUNC[ePathType] (guarded by IsBadCodePtr) to fill the point list. Re-adds collisions, advances one step along the points, sets/clears the 0x20 (path-active) flag and updates target X/Y. Returns the number of path points found, or 0 if no path (clearing dwPathPoints and the 0x20 flag). Server-side monster/unit pathfinding entry.
+// Computes a movement path for a unit's dynamic path toward its target, populating pPath->PathPoints. Asserts the path's owner matches pUnit (Fog halt otherwise). For missile paths (flag 0x40000) delegates to sCalcMissilePath. Otherwise: requires a valid current and target position; resolves the target via sResolveTargetPosition; bounds-checks the delta (<100 tiles) and finds the destination room. Calls sCanMonsterPathInArea (proceeds anyway if bIgnoreAreaCheck set), temporarily removes the unit's (and optionally the target unit's, flag 0x800) collision, optionally routes around a blocking obstacle (flag 0x1000), then dispatches to the path-type function in scpfnPathFunction[ePathType] (guarded by IsBadCodePtr) to fill the point list. Re-adds collisions, advances one step along the points, sets/clears the 0x20 (path-active) flag and updates target X/Y. Returns the number of path points found, or 0 if no path (clearing dwPathPoints and the 0x20 flag). Server-side monster/unit pathfinding entry.
 uint32_t __stdcall CalcPath(struct D2DynamicPathStrc * pPath, struct UNIT * pUnit, int32_t bIgnoreAreaCheck);
 void __stdcall UpdateCollisionWidth(struct UNIT * pUnit);
 // Allocates and initializes the dynamic path structure for a unit. Allocates a 0x200-byte D2DynamicPathStrc from the server memory pool, zeroes it, links it to pUnit->pPath.pDynamicPath and sets pOwner, unit size/interact width, sub-tile world coords (centered at +0x8000) for (nX,nY), velocity 0x800 and the seed SaveCoords entry. Configures collision flags/pattern, path type and search params per eUnitType (PLAYER, MONSTER, MISSILE); monster branch derives the collision pattern from MonStats and halts via ErrorManager on invalid pet-path states. If pRoom is set, adds the unit's collision and registers it to the room; computes the screen position via MapWorldToScreenCoords; sets flag 0x10 when bClient!=0.

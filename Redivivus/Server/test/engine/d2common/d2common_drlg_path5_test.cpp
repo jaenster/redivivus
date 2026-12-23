@@ -185,7 +185,7 @@ TEST_CASE("d2common: the local A* gives up at once when all eight cells around a
     D2cTestUnit * pTarget = D2cMakeUnitAt(UNIT_MONSTER, nTX, nTY);
     D2PathTypeArg tArg = PathArg(pOwner, nX, nTY, nTX, nTY);
     tArg.nIdaStarVariable = 1;
-    pOwner->dyn.pTargetUnit = &pTarget->u;
+    pOwner->dyn.hTarget = &pTarget->u;
     // sCheckSurroundingCollisions tries (-2,-2), (-2,+2), (+2,-2), (+2,+2), (-2,0), (0,-2),
     // (+2,0) and (0,+2) in turn; the first free one lets the search run.
     const int aCells[8][2] = {{-2, -2}, {-2, 2}, {2, -2}, {2, 2}, {-2, 0}, {0, -2}, {2, 0}, {0, 2}};
@@ -214,7 +214,7 @@ TEST_CASE("d2common: a missile offset moves the target point by its radius aroun
     D2cTestUnit * pMissile = D2cMakeUnitAt(UNIT_MISSILE, 100, 200);
     D2cTestUnit * pTarget = D2cMakeUnitAt(UNIT_MONSTER, 300, 400);
     D2DynamicPathStrc * p = &pMissile->dyn;
-    p->pTargetUnit = &pTarget->u;
+    p->hTarget = &pTarget->u;
     const int aRadius[3] = {6, 20, 33};
     for (int r = 0; r < (int)_countof(aRadius); ++r) {
         for (int nDir = 0; nDir < 64; nDir += 7) {

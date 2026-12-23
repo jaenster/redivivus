@@ -108,15 +108,15 @@ void __fastcall PropagateAnimationData(DRLG_ROOM * pRoomExSrc, DRLG_ROOM * pRoom
     int nCurrentFrame = 0;
     if (pRoomExSrc) {
       for (i = 0; i < pRoomExSrc->nDrlgRoomsExNearCount; i++) {
-        if (pRoomExSrc->pptVisibleRooms[i]->pRoomTiles && pRoomExSrc->pptVisibleRooms[i]->pRoomTiles->pAnimTiles) {
-          nCurrentFrame = pRoomExSrc->pptVisibleRooms[i]->pRoomTiles->pAnimTiles->nCurrentFrame;
+        if (pRoomExSrc->pptVisibleRooms[i]->ptDrlgTiles && pRoomExSrc->pptVisibleRooms[i]->ptDrlgTiles->pAnimTiles) {
+          nCurrentFrame = pRoomExSrc->pptVisibleRooms[i]->ptDrlgTiles->pAnimTiles->nCurrentFrame;
           break;
         }
       }
     }
 
     for (i = 0; i < pRoomExDst->nDrlgRoomsExNearCount; i++) {
-      pRoomTiles = pRoomExDst->pptVisibleRooms[i]->pRoomTiles;
+      pRoomTiles = pRoomExDst->pptVisibleRooms[i]->ptDrlgTiles;
       if (pRoomTiles) {
         for (pAnimTile = pRoomTiles->pAnimTiles; pAnimTile; pAnimTile = pAnimTile->pNext) {
           pAnimTile->nCurrentFrame = nCurrentFrame;
@@ -301,7 +301,7 @@ static void __stdcall sWorldToTileScreenPos(D2DrlgTileDataStrc * pTileData, DRLG
 // Allocates the next wall tile slot in pRoomEx's tile grid, links it into the *ppTileHead list, converts minimap coords to screen coords, sets colour/type/flags, then recursively creates a shadow tile (type 4) when nTileType==3 and propagates nGridFlags bits into that shadow tile's flags.
 // 1.14d mac: 0016169e
 D2DrlgTileDataStrc * __fastcall CreateWallTileData(DRLG_ROOM * pRoomEx, D2DrlgTileDataStrc * * ppTileHead, int nPosX, int nPosY, uint32_t nGridFlags, D2TileLibraryEntryStrc * pTileLibEntry, int nTileType) {
-    D2DrlgTileGridStrc* pTileGrid = pRoomEx->pRoomTiles;
+    D2DrlgTileGridStrc* pTileGrid = pRoomEx->ptDrlgTiles;
     D2DrlgTileDataStrc* pTileData = pTileGrid->sRoomTiles.pWallTiles + pTileGrid->nWalls;
     if (ppTileHead) {
       pTileData->pNext = *ppTileHead;
@@ -352,7 +352,7 @@ void __fastcall FillTileData(DRLG_ROOM * pRoomEx, D2DrlgTileDataStrc * pTileData
 // Allocates from floor tile array, links into floor list, calls FillTileData.
 // 1.14d mac: 001619aa
 D2DrlgTileDataStrc * __fastcall CreateFloorTileData(DRLG_ROOM * pRoomEx, D2DrlgTileDataStrc * * ppTileHead, int nPosX, int nPosY, uint32_t nGridFlags, D2TileLibraryEntryStrc * pTileLibEntry) {
-    D2DrlgTileGridStrc* pTileGrid = pRoomEx->pRoomTiles;
+    D2DrlgTileGridStrc* pTileGrid = pRoomEx->ptDrlgTiles;
     D2DrlgTileDataStrc* pTileData = pTileGrid->sRoomTiles.pFloorTiles + pTileGrid->nFloors;
     if (ppTileHead) {
       pTileData->pNext = *ppTileHead;
@@ -369,7 +369,7 @@ D2DrlgTileDataStrc * __fastcall CreateFloorTileData(DRLG_ROOM * pRoomEx, D2DrlgT
 // Allocates the next shadow tile entry from the room's pRoofTiles array, links it into the ppTileHead list, increments the shadow count, converts world coords to room-relative and screen coords (with +0x28 Y bias), copies RGB=white, hardcodes nTileType=0xD, and maps nGridFlags bits to nFlags (flip/lighting/transition bits).
 // 1.14d mac: 00161a23
 D2DrlgTileDataStrc * __fastcall CreateShadowTileData(DRLG_ROOM * pRoomEx, D2DrlgTileDataStrc * * ppTileHead, int nPosX, int nPosY, uint32_t nGridFlags, D2TileLibraryEntryStrc * pTileLibEntry) {
-    D2DrlgTileGridStrc* pTileGrid = pRoomEx->pRoomTiles;
+    D2DrlgTileGridStrc* pTileGrid = pRoomEx->ptDrlgTiles;
     D2DrlgTileDataStrc* pTileData = pTileGrid->sRoomTiles.pRoofTiles + pTileGrid->nShadows;
     if (ppTileHead) {
       pTileData->pNext = *ppTileHead;
@@ -403,7 +403,7 @@ void __fastcall CreateShadowTileFromGrid(DRLG_ROOM * pRoomEx, int nPosX, int nPo
 void __fastcall CompactTileDataArray(DRLG_ROOM * pRoomEx) {
     D2DrlgTileDataStrc* pReallocated;
     D2PoolManagerStrc* pMemory = pRoomEx->ptDrlgLevel->ptDrlg->pMemoryPool;
-    D2DrlgTileGridStrc* pTileGrid = pRoomEx->pRoomTiles;
+    D2DrlgTileGridStrc* pTileGrid = pRoomEx->ptDrlgTiles;
     int nRoofCount = pTileGrid->nShadows;
     if (!nRoofCount) {
       pReallocated = pTileGrid->sRoomTiles.pRoofTiles;
@@ -560,8 +560,8 @@ static void __stdcall sInitWarpCacheTiles(uint32_t nPackedTileFlags, DRLG_ROOM *
           pTileData->nFlags |= 8;
         }
 
-        D2DrlgTileDataStrc* pFloorTile = pRoomEx->pRoomTiles->sRoomTiles.pFloorTiles;
-        for (int i = 0; i < pRoomEx->pRoomTiles->nFloors; ++i, ++pFloorTile) {
+        D2DrlgTileDataStrc* pFloorTile = pRoomEx->ptDrlgTiles->sRoomTiles.pFloorTiles;
+        for (int i = 0; i < pRoomEx->ptDrlgTiles->nFloors; ++i, ++pFloorTile) {
           if (D2CMP::DUNGEON::Dungeon::GetIndex(pFloorTile->pTileLibraryEntry) == nTileSubIndex && (uint32_t)D2CMP::DUNGEON::Dungeon::GetSubIndex(pFloorTile->pTileLibraryEntry) < 4) {
             pFloorTile->pNext = pWarpNode->pTileListSetOnSelect;
             pWarpNode->pTileListSetOnSelect = pFloorTile;
@@ -573,7 +573,7 @@ static void __stdcall sInitWarpCacheTiles(uint32_t nPackedTileFlags, DRLG_ROOM *
 
 // Searches a room's tile links for a tile at the given X/Y position matching the specified floor/wall type and orientation flags.
 static D2DrlgTileDataStrc * __stdcall sFindTileAtPosition(DRLG_ROOM * pRoomEx, int bFloor, int32_t nX, int nY, uint32_t nFlags) {
-    if (!pRoomEx->pRoomTiles) {
+    if (!pRoomEx->ptDrlgTiles) {
       return nullptr;
     }
 
@@ -581,7 +581,7 @@ static D2DrlgTileDataStrc * __stdcall sFindTileAtPosition(DRLG_ROOM * pRoomEx, i
       return nullptr;
     }
 
-    for (D2DrlgTileLinkStrc* pTileLink = pRoomEx->pRoomTiles->pMapLinks; pTileLink; pTileLink = pTileLink->pNext) {
+    for (D2DrlgTileLinkStrc* pTileLink = pRoomEx->ptDrlgTiles->pMapLinks; pTileLink; pTileLink = pTileLink->pNext) {
       D2DrlgTileDataStrc* pTileData = pTileLink->pTileData;
       if (*(int*)pTileLink) {
         if (!bFloor) {
@@ -629,8 +629,8 @@ static inline D2DrlgTileLinkStrc * __stdcall sAllocTileLink(D2PoolManagerStrc * 
     D2DrlgTileLinkStrc* pTileLink = D2_NEW_POOL_AT(pPoolManager, D2DrlgTileLinkStrc, ".\\DRLG\\RoomTile.cpp", 0x37b);
     *(int*)pTileLink = nTileId;
     pTileLink->pTileData = 0;
-    pTileLink->pNext = pRoomEx->pRoomTiles->pMapLinks;
-    pRoomEx->pRoomTiles->pMapLinks = pTileLink;
+    pTileLink->pNext = pRoomEx->ptDrlgTiles->pMapLinks;
+    pRoomEx->ptDrlgTiles->pMapLinks = pTileLink;
     return pTileLink;
 }
 
@@ -650,7 +650,7 @@ static D2DrlgTileDataStrc * __stdcall sAddTileData(D2PoolManagerStrc * pPoolMana
     }
 
     uint32_t nIsFloorLink = !nTileType;
-    pTileLink = pRoomEx->pRoomTiles->pMapLinks;
+    pTileLink = pRoomEx->ptDrlgTiles->pMapLinks;
     while (pTileLink) {
       if (*(int*)pTileLink) {
         if (nIsFloorLink) {
@@ -804,7 +804,7 @@ tile_type_chosen:
         pTileData->nFlags |= 0xc008;
         Collision::TileLibraryUpdateCollision(pNeighborRoom->pRoom, pTileData, nullptr);
         D2DrlgTileLinkStrc* pTileLink;
-        for (pTileLink = pRoomExStrc->pRoomTiles->pMapLinks; pTileLink; pTileLink = pTileLink->pNext) {
+        for (pTileLink = pRoomExStrc->ptDrlgTiles->pMapLinks; pTileLink; pTileLink = pTileLink->pNext) {
           if (!*(int*)pTileLink) {
             break;
           }
@@ -963,7 +963,7 @@ void __fastcall CountTilesFromGrid(DRLG_ROOM * pRoomEx, D2DrlgGridStrc * pGrid, 
     int nWorldPosX = pRoomEx->sCoords.WorldPosition.x;
     int nWorldPosY = pRoomEx->sCoords.WorldPosition.y;
 
-    D2DrlgRoomTilesStrc* pRoomTiles = &pRoomEx->pRoomTiles->sRoomTiles;
+    D2DrlgRoomTilesStrc* pRoomTiles = &pRoomEx->ptDrlgTiles->sRoomTiles;
     for (int nY = 0; nY < nHeight; ++nY) {
       for (int nX = 0; nX < nWidth; ++nX) {
         eD2GridCellFlags* pCellFlags = DrlgGrid::GetOffset(pGrid, nX, nY);
@@ -987,7 +987,7 @@ void __fastcall CountTilesFromGrid(DRLG_ROOM * pRoomEx, D2DrlgGridStrc * pGrid, 
 void __fastcall CountWallTilesFromGrid(DRLG_ROOM * pRoomEx, D2DrlgGridStrc * pFloorGrid, D2DrlgGridStrc * pOrientGrid, int bKillEdgeX, int bKillEdgeY) {
     int nWidth = (uint32_t)!bKillEdgeX + pRoomEx->sCoords.WorldSize.x;
     int nHeight = (uint32_t)!bKillEdgeY + pRoomEx->sCoords.WorldSize.y;
-    D2DrlgRoomTilesStrc* pRoomTiles = &pRoomEx->pRoomTiles->sRoomTiles;
+    D2DrlgRoomTilesStrc* pRoomTiles = &pRoomEx->ptDrlgTiles->sRoomTiles;
     for (int nY = 0; nY < nHeight; nY++) {
       for (int nX = 0; nX < nWidth; nX++) {
         int nTileType = DrlgGrid::GetGridFlags(pOrientGrid, nX, nY);
@@ -1043,12 +1043,12 @@ void __fastcall InitializorForDrlgType(DRLG_ROOM * pRoomEx) {
 // @sourcefile .\DRLG\RoomTile.cpp
 // 1.14d mac: 001622e9
 void __fastcall AllocRoomTileGrid(DRLG_ROOM * pRoomEx) {
-    if (pRoomEx->pRoomTiles) {
+    if (pRoomEx->ptDrlgTiles) {
       return;
     }
 
     D2DrlgTileGridStrc* pTileGrid = D2_NEW_POOL_AT(pRoomEx->ptDrlgLevel->ptDrlg->pMemoryPool, D2DrlgTileGridStrc, ".\\DRLG\\RoomTile.cpp", 0x533);
-    pRoomEx->pRoomTiles = pTileGrid;
+    pRoomEx->ptDrlgTiles = pTileGrid;
     memset(pTileGrid, 0, sizeof(D2DrlgTileGridStrc));
 }
 
@@ -1057,7 +1057,7 @@ void __fastcall AllocRoomTileGrid(DRLG_ROOM * pRoomEx) {
 // 1.14d mac: 00162351
 void __fastcall AllocTileDataArrays(DRLG_ROOM * pRoomEx) {
     D2PoolManagerStrc* pMemory = pRoomEx->ptDrlgLevel->ptDrlg->pMemoryPool;
-    D2DrlgRoomTilesStrc* pRoomTiles = &pRoomEx->pRoomTiles->sRoomTiles;
+    D2DrlgRoomTilesStrc* pRoomTiles = &pRoomEx->ptDrlgTiles->sRoomTiles;
     if (pRoomTiles->nFloorTilesCount) {
       pRoomTiles->pFloorTiles = (D2DrlgTileDataStrc*)D2_ALLOC_POOL_AT(pMemory, pRoomTiles->nFloorTilesCount * sizeof(D2DrlgTileDataStrc), ".\\DRLG\\RoomTile.cpp", 0x545);
       memset(pRoomTiles->pFloorTiles, 0, pRoomTiles->nFloorTilesCount * sizeof(D2DrlgTileDataStrc));
@@ -1099,13 +1099,13 @@ int __fastcall GetRoomShadowCount(ROOM * pRoom) {
     }
 
     DRLG_ROOM* pRoomEx = DUNGEON::Dungeon::GetRoomExFromRoom(pRoom);
-    return pRoomEx->pRoomTiles->nShadows;
+    return pRoomEx->ptDrlgTiles->nShadows;
 }
 
 // NOTE: Callee-saved register params inferred (medium confidence): pPoolManagerStrc (EDI): D2PoolManagerStrc*
 // @sourcefile .\DRLG\RoomTile.cpp
 static void sFreeTileArrays(DRLG_ROOM * pLevelCtx, D2PoolManagerStrc * pPoolManagerStrc) {
-    D2DrlgTileGridStrc* pTileGrid = pLevelCtx->pRoomTiles;
+    D2DrlgTileGridStrc* pTileGrid = pLevelCtx->ptDrlgTiles;
     D2DrlgRoomTilesStrc* pTiles = pTileGrid ? &pTileGrid->sRoomTiles : 0;
     if (!pTiles) {
       return;
@@ -1133,7 +1133,7 @@ static void sFreeTileArrays(DRLG_ROOM * pLevelCtx, D2PoolManagerStrc * pPoolMana
 void __fastcall FreeRoomTilesAll(DRLG_ROOM * pRoomEx) {
     D2PoolManagerStrc* pMemory = pRoomEx->ptDrlgLevel->ptDrlg->pMemoryPool;
     sFreeTileArrays(pRoomEx, pMemory);
-    D2DrlgTileGridStrc* pTileGrid = pRoomEx->pRoomTiles;
+    D2DrlgTileGridStrc* pTileGrid = pRoomEx->ptDrlgTiles;
     if (!pTileGrid) {
       return;
     }
@@ -1155,7 +1155,7 @@ void __fastcall FreeRoomTilesAll(DRLG_ROOM * pRoomEx) {
     }
 
     D2_FREE_POOL_AT(pMemory, pTileGrid, ".\\DRLG\\RoomTile.cpp", 0x5bd);
-    pRoomEx->pRoomTiles = 0;
+    pRoomEx->ptDrlgTiles = 0;
 }
 
 } // namespace D2Common::Drlg::RoomTile
@@ -1261,7 +1261,7 @@ static void __stdcall ApplyLvlSubTileData(D2PoolManagerStrc * pMemory, int32_t b
     const int nBaseX = pRect[0] + rectOffsetY;
     const int nWallLayers = pSubTxt->ptFile->nWallLayers;
     DRLG_ROOM* pRoomEx = pRoomCtx->pRoomEx;
-    D2DrlgTileGridStrc* pTileGrid = pRoomEx->pRoomTiles;
+    D2DrlgTileGridStrc* pTileGrid = pRoomEx->ptDrlgTiles;
     const int nBaseY = pRect[1];
     int nShadowCount = 0;
     int nFlags;
@@ -1359,7 +1359,7 @@ void __stdcall CheckAll(D2DrlgWallLayerGridsStrc * pWallLayerGrids, D2LvlSubTxt 
     D2PoolManagerStrc* pMemory = pRoomExWall->ptDrlgLevel->ptDrlg->pMemoryPool;
     D2DrlgFileStrc* pFile = pSubTxt->ptFile;
     int local_28_groupOffset = 0;
-    if (pFile->nSubstGroups <= 0) {
+    if (pFile->nClusters <= 0) {
       return;
     }
 
@@ -1400,7 +1400,7 @@ void __stdcall CheckAll(D2DrlgWallLayerGridsStrc * pWallLayerGrids, D2LvlSubTxt 
       }
 
       local_28_groupOffset++;
-    } while (local_28_groupOffset < pFile->nSubstGroups);
+    } while (local_28_groupOffset < pFile->nClusters);
 }
 
 // DRLG outdoor preset placement - place multiple preset objects without overlap checking all positions
@@ -1410,12 +1410,12 @@ static __attribute__((noinline)) void __stdcall DoNotCheckAll(D2DrlgWallLayerGri
     D2PoolManagerStrc* pMemory = pRoomEx->ptDrlgLevel->ptDrlg->pMemoryPool;
     D2DrlgFileStrc* pDsOneFile = pSubTxt->ptFile;
     const int nMax = pSubTxt->Max[pRoomCtx->nSubTypeIndex];
-    if (!pDsOneFile->nSubstGroups) {
+    if (!pDsOneFile->nClusters) {
       return;
     }
 
     for (int nCount = 0; nCount < nMax; ++nCount) {
-      D2DrlgSubstGroupStrc* pSubstGroup = &pDsOneFile->pSubstGroups[D2_SeedRollLimited(&pRoomEx->sSeed, pDsOneFile->nSubstGroups)];
+      D2DrlgSubstGroupStrc* pSubstGroup = &pDsOneFile->pSubstGroups[D2_SeedRollLimited(&pRoomEx->sSeed, pDsOneFile->nClusters)];
       int nHeight = pRoomEx->sCoords.WorldSize.y - pSubstGroup->tBox.nHeight + 1;
       int nWidth = pRoomEx->sCoords.WorldSize.x - pSubstGroup->tBox.nWidth + 1;
       if (nWidth > 1 && nHeight > 1) {

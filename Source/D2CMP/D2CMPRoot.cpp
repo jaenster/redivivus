@@ -33,14 +33,14 @@ void __fastcall SpriteCacheLRUFreeEntryCallback(D2LRUCacheNodeStrc * pEntry) {
       (*gpfnSpriteCacheFreeEntry)(pCacheData);
     }
 
-    pCacheData->pSubTiles = 0;
-    pCacheData->pLruNode = 0;
+    pCacheData->ptCompArray = 0;
+    pCacheData->ptLRUCache = 0;
 }
 
 // 1.14d mac: 00132439
 void __fastcall SpriteCacheLRURemoveCacheEntryCallback(D2LRUCacheNodeStrc * pEntry) {
     D2CelDataHashEntryStrc* pHashEntry = (D2CelDataHashEntryStrc*)pEntry->pUserData;
-    pHashEntry->pData = 0;
+    pHashEntry->lpBlock = 0;
     SRC::CelDataHash::GfxRemoveCacheEntry((D2PoolManagerStrc*)gCelDataCacheLru.pAllocator, &gaCelDataHashTable, pHashEntry);
 }
 

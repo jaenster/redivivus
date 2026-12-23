@@ -69,7 +69,7 @@ void SweepRows(Field & f, int nFirst, int nLast, uint32_t nSeedBase, Tally & t, 
         CAPTURE(nClass);
         UnitScope tScope;
         UNIT * pMon = f.Spawn(nClass, 3, 0, nSeedBase + (uint32_t)nClass);
-        if (!pMon || !AiOf(pMon) || !AiOf(pMon)->fpFunction) {
+        if (!pMon || !AiOf(pMon) || !AiOf(pMon)->pfnAi) {
             continue;
         }
         t.nRows++;
@@ -92,13 +92,13 @@ void SweepRows(Field & f, int nFirst, int nLast, uint32_t nSeedBase, Tally & t, 
                         nGuid = pMon->dwId;
                     }
                     D2AiGeneralStrc * pAi = AiOf(pMon);
-                    if (!pAi || !pAi->fpFunction) {
+                    if (!pAi || !pAi->pfnAi) {
                         break;
                     }
                     ToNeutral(f.Game(), pMon);
                     // The catapult spotter's state is UnitGetModuloFromSeed(, 5) and indexes a
                     // 5-entry skill table (ThinkCatapultSpotter): only 0..4 are reachable.
-                    const int nArg0 = pAi->fpFunction == &D2Game::Monster::AI::ThinkCatapultSpotter ? nState % 5 : nState;
+                    const int nArg0 = pAi->pfnAi == &D2Game::Monster::AI::ThinkCatapultSpotter ? nState % 5 : nState;
                     pAi->nArgs[0] = nArg0;
                     pAi->nArgs[1] = nVariant == 1 ? nState : nState % 3;
                     pAi->nArgs[2] = nVariant == 1 ? nState : nState >> 1;
@@ -114,7 +114,7 @@ void SweepRows(Field & f, int nFirst, int nLast, uint32_t nSeedBase, Tally & t, 
                     const uint32_t eModeBefore = Mode(pMon);
                     const int32_t nThinkBefore = ThinkIn(f.Game(), pMon);
                     D2AiParamStrc tParam = Param(pMon, f.Player(), nDist, bEngaged);
-                    pAi->fpFunction(f.Game(), pMon, &tParam);
+                    pAi->pfnAi(f.Game(), pMon, &tParam);
                     t.nCalls++;
                     UNIT * pAfter = FindMonster(nGuid);
                     if (pAfter) {

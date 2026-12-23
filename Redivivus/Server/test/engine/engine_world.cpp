@@ -625,10 +625,10 @@ bool PickUpDuringTrade(::SGAMEDATA * pGame, UNIT * pPlayer, UNIT * pItem) {
     uint32_t nGuid = 0;
     const BOOL bInteracting = D2Game::UNIT::SUnit::GetInteractInfo(pPlayer, &eType, &nGuid);
     D2UnitDataPlayerStrc * pData = D2Common::Units::GetPlayerData(pPlayer);
-    const int32_t bCutscene = pData ? pData->bCutscenePending : 0;
+    const int32_t bCutscene = pData ? pData->bBusy : 0;
     D2Game::UNIT::SUnit::ClearInteractInfo(pPlayer);
     if (pData) {
-        pData->bCutscenePending = 0;
+        pData->bBusy = 0;
     }
     uint32_t nResult = 0;
     D2Game::ITEMS::ItemMode::PickToCursor(pGame, pPlayer, UnitGetId(pItem), &nResult);
@@ -636,7 +636,7 @@ bool PickUpDuringTrade(::SGAMEDATA * pGame, UNIT * pPlayer, UNIT * pItem) {
         D2Game::UNIT::SUnit::SetInteractInfo(pPlayer, eType, nGuid);
     }
     if (pData) {
-        pData->bCutscenePending = bCutscene;
+        pData->bBusy = bCutscene;
     }
     return D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pPlayer->pInventory) == pItem;
 }

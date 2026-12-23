@@ -69,7 +69,7 @@ TEST_CASE("quests: A4Q2 the fortress gate grants Act V once Diablo is dead and s
     // a4q2.cpp:0x55a block: AbleGoToAct5 Completed + JustCompleted, bCutscenePending, 0x5D (0x17, 2), 0x61 5
     CHECK(Has(pRecord, QUEST_AbleGoToAct5, QUESTSTATE_Completed));
     CHECK(Has(pRecord, QUEST_AbleGoToAct5, QUESTSTATE_JustCompleted));
-    CHECK(D2Common::Units::GetPlayerData(tPlayer.pUnit)->bCutscenePending == 1);
+    CHECK(D2Common::Units::GetPlayerData(tPlayer.pUnit)->bBusy == 1);
     const std::vector<uint8_t> aStream = tPlayer.Drain();
     CHECK(HasBytes(aStream, {0x5d, 0x17, 0x02}));
     CHECK(HasBytes(aStream, {0x61, 0x05}));
@@ -92,14 +92,14 @@ TEST_CASE("quests: A4Q2 the fortress gate skips the grant for a player who alrea
     Set(pRecord, QUEST_TerrorsEnd, QUESTSTATE_JustCompleted);
     Set(pRecord, QUEST_AbleGoToAct5, QUESTSTATE_Completed);
     Unset(pRecord, QUEST_AbleGoToAct5, QUESTSTATE_JustCompleted);
-    D2Common::Units::GetPlayerData(tPlayer.pUnit)->bCutscenePending = 0;
+    D2Common::Units::GetPlayerData(tPlayer.pUnit)->bBusy = 0;
     tPlayer.Drain();
 
     D2ObjectOperateFnArg tOp = Operate(tPlayer.pGame, nullptr, tPlayer.pUnit, kLastPortal);
     CHECK(A4Q2::OperateFuncPandemoniumFortressGate(&tOp) == 0);
     // AbleGoToAct5 Completed already: the grant block (JustCompleted, 0x61) is skipped
     CHECK_FALSE(Has(pRecord, QUEST_AbleGoToAct5, QUESTSTATE_JustCompleted));
-    CHECK(D2Common::Units::GetPlayerData(tPlayer.pUnit)->bCutscenePending == 0);
+    CHECK(D2Common::Units::GetPlayerData(tPlayer.pUnit)->bBusy == 0);
     CHECK_FALSE(HasBytes(tPlayer.Drain(), {0x61, 0x05}));
     D2Game::GAME::Clients::SetConnectionState(tPlayer.pClient, 4);
 }

@@ -1588,7 +1588,7 @@ namespace D2Client::UI::Dialog {
 
 D2DialogStrc * gpDialog = 0; D2_GLOBAL_GUARD(gpDialog, "D2Client::UI::Dialog::gpDialog");
 D2DialogStrc * gpTradeAgreeDialog = 0; D2_GLOBAL_GUARD(gpTradeAgreeDialog, "D2Client::UI::Dialog::gpTradeAgreeDialog");
-D2DialogStrc * gpTradeCancelDialog = 0; D2_GLOBAL_GUARD(gpTradeCancelDialog, "D2Client::UI::Dialog::gpTradeCancelDialog");
+D2DialogStrc * sghDialogWaitingForOther = 0; D2_GLOBAL_GUARD(sghDialogWaitingForOther, "D2Client::UI::Dialog::sghDialogWaitingForOther");
 D2DialogStrc * gpHoradricCubeDialog = 0; D2_GLOBAL_GUARD(gpHoradricCubeDialog, "D2Client::UI::Dialog::gpHoradricCubeDialog");
 
 } // namespace D2Client::UI::Dialog

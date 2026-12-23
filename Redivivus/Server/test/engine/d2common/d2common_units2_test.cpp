@@ -458,7 +458,7 @@ TEST_CASE("d2common: AllocPlayerData gives three acts of quests and waypoints, F
         CHECK(pData->pQuestRecord[i] != nullptr);
         CHECK(pData->pWaypoint[i] != nullptr);
     }
-    CHECK(pData->bCutscenePending == 0);
+    CHECK(pData->bBusy == 0);
     CHECK(pData->nPortalFlags != 0);   // the Rogue Encampment's portal flag
     CHECK(pData->nWeaponGUID == 0);
     Units::FreePlayerData(nullptr, &pl->u);

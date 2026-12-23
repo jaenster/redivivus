@@ -305,7 +305,7 @@ void __fastcall InitDrlgCoordList(DRLG_ROOM * pRoomEx, int nMatchIndex, int nNew
 
 // Sets grid flag 8 (door) for tiles with flag 4 and no orientation.
 static void __stdcall sSetGridDoorFlags(D2DrlgGridStrc * pGrid, DRLG_ROOM * pRoomEx) {
-    D2DrlgRoomTilesStrc* pRoomTiles = &pRoomEx->pRoomTiles->sRoomTiles;
+    D2DrlgRoomTilesStrc* pRoomTiles = &pRoomEx->ptDrlgTiles->sRoomTiles;
     for (uint32_t nTileIndex = 0; nTileIndex < (uint32_t)pRoomTiles->nWallTilesCount; nTileIndex++) {
       if (pRoomTiles->pWallTiles[nTileIndex].nFlags & 4 && !(pRoomTiles->pWallTiles[nTileIndex].nFlags & 0x1c000)) {
         DrlgGrid::AlterGridFlag(pGrid, pRoomTiles->pWallTiles[nTileIndex].nPosX, pRoomTiles->pWallTiles[nTileIndex].nPosY, 8, 0);
@@ -331,7 +331,7 @@ int __fastcall IsPlainWallTile(D2DrlgTileDataStrc * pTileData) {
 
 // Two-pass wall flagging for DRLG layout grids. First pass: iterates pRoomEx's own wall tile array and calls AlterGridFlag for tiles that are standard left-side wall type (nFlags bits 0x1c000==0x4000, tileType!=15, non-special). Second pass: checks neighbouring rooms' map-link tile chains for matching wall tiles that project into pRoomEx bounds, flagging them with coordinate-transformed positions.
 void __stdcall SetGridWallFlags(DRLG_ROOM * pRoomEx, D2DrlgGridStrc * pGrid) {
-    D2DrlgRoomTilesStrc* pRoomTiles = &pRoomEx->pRoomTiles->sRoomTiles;
+    D2DrlgRoomTilesStrc* pRoomTiles = &pRoomEx->ptDrlgTiles->sRoomTiles;
     for (uint32_t nTileIndex = 0; nTileIndex < (uint32_t)pRoomTiles->nWallTilesCount; nTileIndex++) {
       D2DrlgTileDataStrc* pWallTile = &pRoomTiles->pWallTiles[nTileIndex];
       if (DRLGLOGIC_IsPlainWallTileInline(pWallTile)) {
@@ -341,8 +341,8 @@ void __stdcall SetGridWallFlags(DRLG_ROOM * pRoomEx, D2DrlgGridStrc * pGrid) {
 
     for (uint32_t nNearIndex = 0; nNearIndex < (uint32_t)pRoomEx->nDrlgRoomsExNearCount; nNearIndex++) {
       DRLG_ROOM* pNearRoomEx = pRoomEx->pptVisibleRooms[nNearIndex];
-      if (pNearRoomEx != pRoomEx && pNearRoomEx->pRoomTiles) {
-        for (D2DrlgTileLinkStrc* pMapLink = pNearRoomEx->pRoomTiles->pMapLinks; pMapLink; pMapLink = pMapLink->pNext) {
+      if (pNearRoomEx != pRoomEx && pNearRoomEx->ptDrlgTiles) {
+        for (D2DrlgTileLinkStrc* pMapLink = pNearRoomEx->ptDrlgTiles->pMapLinks; pMapLink; pMapLink = pMapLink->pNext) {
           if (!*(int*)pMapLink) {
             for (D2DrlgTileDataStrc* pTileData = pMapLink->pTileData; pTileData; pTileData = pTileData->pNext) {
               if (DRLGLOGIC_IsPlainWallTileInline(pTileData)) {
@@ -361,7 +361,7 @@ void __stdcall SetGridWallFlags(DRLG_ROOM * pRoomEx, D2DrlgGridStrc * pGrid) {
 
 // Reads grid flags at each tile position and stores in tile entry offset +0x10.
 void __stdcall FillTileGridFlags(DRLG_ROOM * pRoomEx) {
-    D2DrlgRoomTilesStrc* pRoomTiles = &pRoomEx->pRoomTiles->sRoomTiles;
+    D2DrlgRoomTilesStrc* pRoomTiles = &pRoomEx->ptDrlgTiles->sRoomTiles;
     for (uint32_t nTileIndex = 0; nTileIndex < (uint32_t)pRoomTiles->nWallTilesCount; ++nTileIndex) {
       D2DrlgTileDataStrc* pTileData = &pRoomTiles->pWallTiles[nTileIndex];
       DRLGLOGIC_SetTileCoordListInline(pRoomEx, pTileData, pTileData->nPosX + pRoomEx->sCoords.WorldPosition.x, pTileData->nPosY + pRoomEx->sCoords.WorldPosition.y);

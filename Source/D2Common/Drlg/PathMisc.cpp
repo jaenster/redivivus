@@ -39,13 +39,13 @@ void __fastcall ApplyMissileOffset(D2DynamicPathStrc * pDynamicPath) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ea);
       exit(-1);
     }
-    if (!pDynamicPath->pTargetUnit) {
+    if (!pDynamicPath->hTarget) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1eb);
       exit(-1);
     }
     D2_STALE_TARGET_READ("ApplyMissileOffset", pDynamicPath);
 
-    int nAngle = PATH::DynamicPath::GetDirection(pDynamicPath->pTargetUnit->pPath.pDynamicPath) * 8;
+    int nAngle = PATH::DynamicPath::GetDirection(pDynamicPath->hTarget->pPath.pDynamicPath) * 8;
     nAngle = (nAngle - (pDynamicPath->nMissileOffset << 8)) & 0x1ff;
     const float fOffsetRadius = pDynamicPath->nMissileOffset;
     pDynamicPath->tTargetCoord.nX += (short int)(Fog::MathSinTableF32GetOffset(nAngle) * fOffsetRadius);
@@ -59,16 +59,16 @@ void __fastcall GetMissileTargetPosition(D2PathPointStrc * pOutPos, D2DynamicPat
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x201);
       exit(-1);
     }
-    if (!pDynamicPath->pTargetUnit) {
+    if (!pDynamicPath->hTarget) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x202);
       exit(-1);
     }
     D2_STALE_TARGET_READ("GetMissileTargetPosition", pDynamicPath);
 
-    pOutPos->nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pDynamicPath->pTargetUnit);
-    pOutPos->nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pDynamicPath->pTargetUnit);
+    pOutPos->nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pDynamicPath->hTarget);
+    pOutPos->nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pDynamicPath->hTarget);
     if (pDynamicPath->nMissileOffset) {
-      int nAngle = PATH::DynamicPath::GetDirection(pDynamicPath->pTargetUnit->pPath.pDynamicPath) * 8;
+      int nAngle = PATH::DynamicPath::GetDirection(pDynamicPath->hTarget->pPath.pDynamicPath) * 8;
       nAngle = (nAngle - (pDynamicPath->nMissileOffset << 8)) & 0x1ff;
       const float fOffsetRadius = pDynamicPath->nMissileOffset;
       pOutPos->nX += (short int)(Fog::MathSinTableF32GetOffset(nAngle) * fOffsetRadius);
@@ -652,10 +652,10 @@ int32_t __fastcall FindPathKnockback(D2PathTypeArg * pPathTypeArg) {
     const int nKnockDist = (pDynamicPath->nDist >> 1) + 1;
     D2PathPointStrc tFinal;
     D2_STALE_TARGET_READ("FindPathKnockback", pDynamicPath);
-    if (pDynamicPath->pTargetUnit) {
+    if (pDynamicPath->hTarget) {
       tFinal = pPathTypeArg->tStartCoord;
-      const int nTargetX = Units::GetXPosFromDynamicPathUnitInline(pDynamicPath->pTargetUnit);
-      const int nTargetY = Units::GetYPosFromDynamicPathUnitInline(pDynamicPath->pTargetUnit);
+      const int nTargetX = Units::GetXPosFromDynamicPathUnitInline(pDynamicPath->hTarget);
+      const int nTargetY = Units::GetYPosFromDynamicPathUnitInline(pDynamicPath->hTarget);
       nDeltaX = pPathTypeArg->tStartCoord.nX - nTargetX;
       nDeltaY = pPathTypeArg->tStartCoord.nY - nTargetY;
       if (const int nMax = (nDeltaX < 0 ? -nDeltaX : nDeltaX) > (nDeltaY < 0 ? -nDeltaY : nDeltaY) ? (nDeltaX < 0 ? -nDeltaX : nDeltaX) : (nDeltaY < 0 ? -nDeltaY : nDeltaY)) {

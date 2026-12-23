@@ -82,7 +82,7 @@ static uint32_t gnCharSelBNetLoadState = 0; D2_STATIC_GUARD(gnCharSelBNetLoadSta
 static char * gszPendingRealmName = 0; D2_STATIC_GUARD(gszPendingRealmName, "gszPendingRealmName");
 static uint32_t gbCharSelScreenWaitTimeout = 0; D2_STATIC_GUARD(gbCharSelScreenWaitTimeout, "gbCharSelScreenWaitTimeout");
 static uint32_t gbCharSelArrowsHidden = 0; D2_STATIC_GUARD(gbCharSelArrowsHidden, "gbCharSelArrowsHidden");
-static D2CharSelStrc * gpCharSelPendingEntry = 0; D2_STATIC_GUARD(gpCharSelPendingEntry, "gpCharSelPendingEntry");
+static D2CharSelStrc * sgptSelected = 0; D2_STATIC_GUARD(sgptSelected, "sgptSelected");
 namespace D2Launch::CharSel {
 static int TotalCurrentChars = 0; D2_STATIC_GUARD(TotalCurrentChars, "D2Launch::CharSel::TotalCurrentChars");
 } // namespace D2Launch::CharSel
@@ -357,15 +357,15 @@ static inline BOOL __stdcall sClassHasAlternateDeath(int nPlayerClass) {
 // @sourcefile .\Src\CharSel.cpp
 // 1.14d mac: 002bd155
 void __stdcall FreeSelectedChar() {
-    if (!gpCharSelPendingEntry) {
+    if (!sgptSelected) {
       return;
     }
-    if (!gpCharSelPendingEntry->nEntryType) {
-      D2Win::Src::D2Comp::DestroyCompositeUnit(gpCharSelPendingEntry->pCharSelCompStrc, 1);
+    if (!sgptSelected->nEntryType) {
+      D2Win::Src::D2Comp::DestroyCompositeUnit(sgptSelected->hUnit, 1);
     }
 
-    D2_FREE_AT(gpCharSelPendingEntry, ".\\Src\\CharSel.cpp", 0x2a1);
-    gpCharSelPendingEntry = 0;
+    D2_FREE_AT(sgptSelected, ".\\Src\\CharSel.cpp", 0x2a1);
+    sgptSelected = 0;
 }
 
 static uint32_t sGetDaysUntilExpiry(uint32_t nExpiryTime) {
@@ -408,8 +408,8 @@ void __stdcall DrawLocalCharsInSelectionScreen() {
     while (pCharSel) {
       if (nNavigationIndex >= g_nCharSelNavigationIndex && nNavigationIndex < g_nCharSelNavigationIndex + gnCharSelScreenSlotCount) {
         const int nRow = nNavigationIndex - g_nCharSelNavigationIndex;
-        D2Win::Src::D2Comp::SetScreenX(pCharSel->pCharSelCompStrc, nSlotBoxX + 0x1e);
-        D2Win::Src::D2Comp::SetScreenY(pCharSel->pCharSelCompStrc, nSlotBoxY);
+        D2Win::Src::D2Comp::SetScreenX(pCharSel->hUnit, nSlotBoxX + 0x1e);
+        D2Win::Src::D2Comp::SetScreenY(pCharSel->hUnit, nSlotBoxY);
         const int bHardcore = pCharSel->nCharacterFlags & 4;
         uint32_t dwCompFlags = 1;
         if (pCharSel->nCharacterFlags & 8) {
@@ -423,7 +423,7 @@ void __stdcall DrawLocalCharsInSelectionScreen() {
           dwCompFlags &= Fog::BitBuffer::gadwInvBitMasks[5];
         }
 
-        D2Win::Src::D2Comp::SetFlags(pCharSel->pCharSelCompStrc, dwCompFlags);
+        D2Win::Src::D2Comp::SetFlags(pCharSel->hUnit, dwCompFlags);
         if (pCharSel->nEntryType == 2) {
           D2Win::Src::D2WinTextBox::SetText(gaCharSelScreenSlotControls[nRow], D2Lang::StrTable::strtable::GetLocaleString(0x2b3b), 1, false, 0);
         } else if (!pCharSel->nEntryType) {
@@ -521,7 +521,7 @@ void __stdcall DrawLocalCharsInSelectionScreen() {
           nSlotBoxX = 0x25;
         }
       } else {
-        D2Win::Src::D2Comp::SetFlags(pCharSel->pCharSelCompStrc, 0);
+        D2Win::Src::D2Comp::SetFlags(pCharSel->hUnit, 0);
       }
 
       pCharSel = pCharSel->pNext;
@@ -557,10 +557,10 @@ void __stdcall DrawLocalCharsInSelectionScreen0() {
     for (; pCharEntry; pCharEntry = pCharEntry->pNext, nCharIndex++) {
       if (nCharIndex >= g_nCharSelNavigationIndex && nCharIndex < g_nCharSelNavigationIndex + gnCharSelScreenSlotCount) {
         int nRow = nCharIndex - g_nCharSelNavigationIndex;
-        D2Win::Src::D2Comp::SetScreenX(pCharEntry->pCharSelCompStrc, 0x221);
-        D2Win::Src::D2Comp::SetScreenY(pCharEntry->pCharSelCompStrc, nSlotBoxY);
+        D2Win::Src::D2Comp::SetScreenX(pCharEntry->hUnit, 0x221);
+        D2Win::Src::D2Comp::SetScreenY(pCharEntry->hUnit, nSlotBoxY);
         if (pCharEntry->nEntryType == 1) {
-          D2Win::Src::D2Comp::SetFlags(pCharEntry->pCharSelCompStrc, 0);
+          D2Win::Src::D2Comp::SetFlags(pCharEntry->hUnit, 0);
           D2Win::Src::D2WinImage::SetPosition((::D2WinImage*)gpControlCharSelArrows, 0x200, gnCharSlotYPositions[nRow] - 3);
           D2Win::Src::D2WinMain::SetControlActive(gpControlCharSelArrows, 1);
           D2Win::Src::D2WinTextBox::SetText(gaCharSelScreenSlotControls[nRow], D2Lang::StrTable::strtable::GetLocaleString(0x1419), 1, false, 0);
@@ -584,7 +584,7 @@ void __stdcall DrawLocalCharsInSelectionScreen0() {
           } else {
             dwCompFlags &= Fog::BitBuffer::gadwInvBitMasks[5];
           }
-          D2Win::Src::D2Comp::SetFlags(pCharEntry->pCharSelCompStrc, dwCompFlags);
+          D2Win::Src::D2Comp::SetFlags(pCharEntry->hUnit, dwCompFlags);
           if (pCharEntry->nEntryType == 2) {
             D2Win::Src::D2WinTextBox::SetText(gaCharSelScreenSlotControls[nRow], D2Lang::StrTable::strtable::GetLocaleString(0x2b3b), 1, false, 0);
           } else {
@@ -659,7 +659,7 @@ void __stdcall DrawLocalCharsInSelectionScreen0() {
         }
         nSlotBoxY += 0x5d;
       } else {
-        D2Win::Src::D2Comp::SetFlags(pCharEntry->pCharSelCompStrc, 0);
+        D2Win::Src::D2Comp::SetFlags(pCharEntry->hUnit, 0);
       }
     }
 }
@@ -731,24 +731,24 @@ static BOOL __stdcall sSaveFileParseSaveData(char * szRealmName, char * szCharac
       }
     }
 
-    pNewCharSel->pCharSelCompStrc = D2Win::Src::D2Comp::AllocCharSelectComponent(nClass, nMode, pNewCharSel->abEquipSlot1, (char*)pNewCharSel->abEquipSlot2);
-    if (!pNewCharSel->pCharSelCompStrc) {
+    pNewCharSel->hUnit = D2Win::Src::D2Comp::AllocCharSelectComponent(nClass, nMode, pNewCharSel->abEquipSlot1, (char*)pNewCharSel->abEquipSlot2);
+    if (!pNewCharSel->hUnit) {
       for (int j = 0; j < (int)_countof(pNewCharSel->abEquipSlot1); j++) {
         pNewCharSel->abEquipSlot1[j] = 0;
         pNewCharSel->abEquipSlot2[j] = 0xff;
       }
       pNewCharSel->abEquipSlot1[1] = 1;
-      pNewCharSel->pCharSelCompStrc = D2Win::Src::D2Comp::AllocCharSelectComponent(7, 5, pNewCharSel->abEquipSlot1, (char*)pNewCharSel->abEquipSlot2);
+      pNewCharSel->hUnit = D2Win::Src::D2Comp::AllocCharSelectComponent(7, 5, pNewCharSel->abEquipSlot1, (char*)pNewCharSel->abEquipSlot2);
     }
-    if (!pNewCharSel->pCharSelCompStrc) {
+    if (!pNewCharSel->hUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4be);
       exit(-1);
     }
 
     pNewCharSel->nEntryType = 0;
-    D2Win::Src::D2Comp::SetAnimationSpeed(pNewCharSel->pCharSelCompStrc, 0);
-    D2Win::Src::D2Comp::SetCurrentFrame(pNewCharSel->pCharSelCompStrc, 0);
-    D2Win::Src::D2Comp::SetAnimationMode(pNewCharSel->pCharSelCompStrc, 5);
+    D2Win::Src::D2Comp::SetAnimationSpeed(pNewCharSel->hUnit, 0);
+    D2Win::Src::D2Comp::SetCurrentFrame(pNewCharSel->hUnit, 0);
+    D2Win::Src::D2Comp::SetAnimationMode(pNewCharSel->hUnit, 5);
 
     if (D2CharSelStrcFirst) {
       D2CharSelStrc* pPrev = 0;
@@ -792,7 +792,7 @@ void __stdcall FreeAllCharEntries() {
     while (pMemoryToFree) {
       D2CharSelStrc* pNextMemory;
       pNextMemory = pMemoryToFree->pNext;
-      D2Win::Src::D2Comp::DestroyCompositeUnit(pMemoryToFree->pCharSelCompStrc, 1);
+      D2Win::Src::D2Comp::DestroyCompositeUnit(pMemoryToFree->hUnit, 1);
       D2_FREE_AT(pMemoryToFree, ".\\Src\\CharSel.cpp", 0x518);
       pMemoryToFree = pNextMemory;
     }
@@ -801,15 +801,15 @@ void __stdcall FreeAllCharEntries() {
     TotalCurrentChars = 0;
     g_nCharSelNavigationIndex = 0;
     gnCharSelLoadedCharCount = 0;
-    if (!gpCharSelPendingEntry) {
+    if (!sgptSelected) {
       return;
     }
-    if (!gpCharSelPendingEntry->nEntryType) {
-      D2Win::Src::D2Comp::DestroyCompositeUnit(gpCharSelPendingEntry->pCharSelCompStrc, 1);
+    if (!sgptSelected->nEntryType) {
+      D2Win::Src::D2Comp::DestroyCompositeUnit(sgptSelected->hUnit, 1);
     }
 
-    D2_FREE_AT(gpCharSelPendingEntry, ".\\Src\\CharSel.cpp", 0x2a1);
-    gpCharSelPendingEntry = 0;
+    D2_FREE_AT(sgptSelected, ".\\Src\\CharSel.cpp", 0x2a1);
+    sgptSelected = 0;
 }
 
 // 1.14d mac: 002bd1c3
@@ -970,16 +970,16 @@ BOOL __stdcall UpdateSelectedCharDisplay() {
       return 1;
     }
 
-    if (gpCharSelPendingEntry) {
-      if (!gpCharSelPendingEntry->nEntryType) {
-        D2Win::Src::D2Comp::DestroyCompositeUnit(gpCharSelPendingEntry->pCharSelCompStrc, 1);
+    if (sgptSelected) {
+      if (!sgptSelected->nEntryType) {
+        D2Win::Src::D2Comp::DestroyCompositeUnit(sgptSelected->hUnit, 1);
       }
-      D2_FREE_AT(gpCharSelPendingEntry, ".\\Src\\CharSel.cpp", 0x5de);
-      gpCharSelPendingEntry = 0;
+      D2_FREE_AT(sgptSelected, ".\\Src\\CharSel.cpp", 0x5de);
+      sgptSelected = 0;
     }
-    gpCharSelPendingEntry = D2_NEW_AT(D2CharSelStrc, ".\\Src\\CharSel.cpp", 0x5e2);
-    Storm::Source::SMem::SMemCopy(gpCharSelPendingEntry, pSelectedChar, sizeof(D2CharSelStrc));
-    gpCharSelPendingEntry->pNext = 0;
+    sgptSelected = D2_NEW_AT(D2CharSelStrc, ".\\Src\\CharSel.cpp", 0x5e2);
+    Storm::Source::SMem::SMemCopy(sgptSelected, pSelectedChar, sizeof(D2CharSelStrc));
+    sgptSelected->pNext = 0;
 
     uint16_t wLocaleStrId;
     if (pSelectedChar->nEntryType == 1) {
@@ -989,65 +989,65 @@ BOOL __stdcall UpdateSelectedCharDisplay() {
       D2Win::Src::D2WinTextBox::ClearAllLines(gpaCharSelectDisplay);
       wLocaleStrId = 0x2b3b;
     } else {
-      PLAYER_CLASS ePlayerClass = gpCharSelPendingEntry->ePlayerClassID;
+      PLAYER_CLASS ePlayerClass = sgptSelected->ePlayerClassID;
       int32_t nMode = 5;
-      if (gpCharSelPendingEntry->nCharacterFlags & 4) {
-        if (gpCharSelPendingEntry->nCharacterFlags & 8) {
+      if (sgptSelected->nCharacterFlags & 4) {
+        if (sgptSelected->nCharacterFlags & 8) {
           ePlayerClass = (PLAYER_CLASS)(8 + (sClassHasAlternateDeath((uint32_t)ePlayerClass) != 0));
-        } else if (Fog::D2CheckExpansionGame() || gpCharSelPendingEntry->ePlayerClassID < CLASS_DRUID) {
+        } else if (Fog::D2CheckExpansionGame() || sgptSelected->ePlayerClassID < CLASS_DRUID) {
           nMode = 1;
         }
       }
 
-      gpCharSelPendingEntry->pCharSelCompStrc = D2Win::Src::D2Comp::AllocCharSelectComponent((uint32_t)ePlayerClass, nMode, gpCharSelPendingEntry->abEquipSlot1, (char*)gpCharSelPendingEntry->abEquipSlot2);
-      if (!gpCharSelPendingEntry->pCharSelCompStrc) {
+      sgptSelected->hUnit = D2Win::Src::D2Comp::AllocCharSelectComponent((uint32_t)ePlayerClass, nMode, sgptSelected->abEquipSlot1, (char*)sgptSelected->abEquipSlot2);
+      if (!sgptSelected->hUnit) {
         for (int i = 0; i < 16; i++) {
-          gpCharSelPendingEntry->abEquipSlot1[i] = 0;
-          gpCharSelPendingEntry->abEquipSlot2[i] = 0xff;
+          sgptSelected->abEquipSlot1[i] = 0;
+          sgptSelected->abEquipSlot2[i] = 0xff;
         }
-        gpCharSelPendingEntry->abEquipSlot1[1] = 1;
-        gpCharSelPendingEntry->pCharSelCompStrc = D2Win::Src::D2Comp::AllocCharSelectComponent(7, 5, gpCharSelPendingEntry->abEquipSlot1, (char*)gpCharSelPendingEntry->abEquipSlot2);
+        sgptSelected->abEquipSlot1[1] = 1;
+        sgptSelected->hUnit = D2Win::Src::D2Comp::AllocCharSelectComponent(7, 5, sgptSelected->abEquipSlot1, (char*)sgptSelected->abEquipSlot2);
       }
-      if (!gpCharSelPendingEntry->pCharSelCompStrc) {
+      if (!sgptSelected->hUnit) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x619);
         exit(-1);
       }
 
-      D2Win::Src::D2Comp::SetAnimationSpeed(gpCharSelPendingEntry->pCharSelCompStrc, 0);
-      D2Win::Src::D2Comp::SetCurrentFrame(gpCharSelPendingEntry->pCharSelCompStrc, 0);
-      D2Win::Src::D2Comp::SetAnimationMode(gpCharSelPendingEntry->pCharSelCompStrc, 5);
-      D2Win::Src::D2Comp::SetScreenX(gpCharSelPendingEntry->pCharSelCompStrc, 0x118);
-      D2Win::Src::D2Comp::SetScreenY(gpCharSelPendingEntry->pCharSelCompStrc, 0x172);
+      D2Win::Src::D2Comp::SetAnimationSpeed(sgptSelected->hUnit, 0);
+      D2Win::Src::D2Comp::SetCurrentFrame(sgptSelected->hUnit, 0);
+      D2Win::Src::D2Comp::SetAnimationMode(sgptSelected->hUnit, 5);
+      D2Win::Src::D2Comp::SetScreenX(sgptSelected->hUnit, 0x118);
+      D2Win::Src::D2Comp::SetScreenY(sgptSelected->hUnit, 0x172);
       uint32_t dwFlags = 5;
-      if (gpCharSelPendingEntry->nCharacterFlags & 8) {
+      if (sgptSelected->nCharacterFlags & 8) {
         dwFlags |= Fog::BitBuffer::gadwBitMasks[4];
       } else {
         dwFlags &= Fog::BitBuffer::gadwInvBitMasks[4];
       }
-      if (gpCharSelPendingEntry->nCharacterFlags & 4) {
+      if (sgptSelected->nCharacterFlags & 4) {
         dwFlags |= Fog::BitBuffer::gadwBitMasks[5];
       } else {
         dwFlags &= Fog::BitBuffer::gadwInvBitMasks[5];
       }
-      if (gpCharSelPendingEntry->nCharacterFlags & 0x20) {
+      if (sgptSelected->nCharacterFlags & 0x20) {
         dwFlags |= Fog::BitBuffer::gadwBitMasks[0xc];
       } else {
         dwFlags &= Fog::BitBuffer::gadwInvBitMasks[0xc];
       }
-      D2Win::Src::D2Comp::SetFlags(gpCharSelPendingEntry->pCharSelCompStrc, dwFlags);
+      D2Win::Src::D2Comp::SetFlags(sgptSelected->hUnit, dwFlags);
 
       uint16_t wszClassName[100];
       Fog::File::CONTAINER_InitializeBuffer(wszClassName, 2, 100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
       char szTmpBuf[100];
       D2Win::Src::D2WinTextBox::ClearAllLines(gpaCharSelectDisplay);
-      if (strlen(gpCharSelPendingEntry->szGuildTag)) {
-        sprintf(szTmpBuf, "%s {%s}", gpCharSelPendingEntry->szCharname, gpCharSelPendingEntry->szGuildTag);
+      if (strlen(sgptSelected->szGuildTag)) {
+        sprintf(szTmpBuf, "%s {%s}", sgptSelected->szCharname, sgptSelected->szGuildTag);
         D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpaCharSelectDisplay, szTmpBuf, 0);
       } else {
-        D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpaCharSelectDisplay, gpCharSelPendingEntry->szCharname, 0);
+        D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpaCharSelectDisplay, sgptSelected->szCharname, 0);
       }
       D2Win::Src::D2WinTextBox::ClearAllLines(gpCharSelDeleteButton);
-      sGetClassNameString((uint32_t)gpCharSelPendingEntry->ePlayerClassID, wszClassName);
+      sGetClassNameString((uint32_t)sgptSelected->ePlayerClassID, wszClassName);
       uint16_t wszLineBuf[100];
       Fog::File::CONTAINER_InitializeBuffer(wszLineBuf, 2, 100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
       uint16_t wszLevelStr[10];
@@ -1059,8 +1059,8 @@ BOOL __stdcall UpdateSelectedCharDisplay() {
       D2Lang::Unicode::UNISYS::toUnicode(wszLineBuf, wszClassName);
       D2Win::Src::D2WinTextBox::SetText(gpCharSelDeleteButton, wszLineBuf, 0, false, 0);
       D2Win::Src::D2WinTextBox::ClearAllLines(gpCharSelExpansionToggle);
-      if (*(uint16_t*)gpCharSelPendingEntry->szCommandStringTable) {
-        D2Win::Src::D2WinTextBox::SetText(gpCharSelExpansionToggle, (uint16_t*)gpCharSelPendingEntry->szCommandStringTable, 0, false, 0);
+      if (*(uint16_t*)sgptSelected->szCommandStringTable) {
+        D2Win::Src::D2WinTextBox::SetText(gpCharSelExpansionToggle, (uint16_t*)sgptSelected->szCommandStringTable, 0, false, 0);
       } else {
         D2Win::Src::D2WinTextBox::SetText(gpCharSelExpansionToggle, D2Lang::StrTable::strtable::GetLocaleString(0x142c), 0, false, 0);
       }
@@ -1560,7 +1560,7 @@ int __stdcall CreateCharEntry(uint16_t * wszCharName, uint16_t * wszCommandStrin
     pCharSel->bAct = 0;
     pCharSel->bField_0x32f = 0;
     pCharSel->bField_0x330 = 0;
-    pCharSel->pCharSelCompStrc = 0;
+    pCharSel->hUnit = 0;
     pCharSel->pNext = 0;
     for (int i = 0; i < (int)_countof(pCharSel->abEquipSlot1); i++) {
       pCharSel->abEquipSlot1[i] = 0;
@@ -1568,11 +1568,11 @@ int __stdcall CreateCharEntry(uint16_t * wszCharName, uint16_t * wszCommandStrin
     }
 
     pCharSel->abEquipSlot1[1] = 1;
-    pCharSel->pCharSelCompStrc = D2Win::Src::D2Comp::AllocCharSelectComponent((uint32_t)pCharSel->ePlayerClassID, 5, pCharSel->abEquipSlot1, (char*)pCharSel->abEquipSlot2);
+    pCharSel->hUnit = D2Win::Src::D2Comp::AllocCharSelectComponent((uint32_t)pCharSel->ePlayerClassID, 5, pCharSel->abEquipSlot1, (char*)pCharSel->abEquipSlot2);
     pCharSel->nEntryType = nEntryType;
-    D2Win::Src::D2Comp::SetAnimationSpeed(pCharSel->pCharSelCompStrc, 0);
-    D2Win::Src::D2Comp::SetCurrentFrame(pCharSel->pCharSelCompStrc, 0);
-    D2Win::Src::D2Comp::SetAnimationMode(pCharSel->pCharSelCompStrc, 5);
+    D2Win::Src::D2Comp::SetAnimationSpeed(pCharSel->hUnit, 0);
+    D2Win::Src::D2Comp::SetCurrentFrame(pCharSel->hUnit, 0);
+    D2Win::Src::D2Comp::SetAnimationMode(pCharSel->hUnit, 5);
     if (!D2CharSelStrcFirst) {
       D2CharSelStrcFirst = pCharSel;
     } else {
@@ -1613,13 +1613,13 @@ void __stdcall AddRetrievingEntry() {
 
 // @sourcefile .\Src\CharSel.cpp
 void __stdcall ClearCharDetailUI() {
-    if (gpCharSelPendingEntry) {
-      if (!gpCharSelPendingEntry->nEntryType) {
-        D2Win::Src::D2Comp::DestroyCompositeUnit(gpCharSelPendingEntry->pCharSelCompStrc, 1);
+    if (sgptSelected) {
+      if (!sgptSelected->nEntryType) {
+        D2Win::Src::D2Comp::DestroyCompositeUnit(sgptSelected->hUnit, 1);
       }
 
-      D2_FREE_AT(gpCharSelPendingEntry, ".\\Src\\CharSel.cpp", 0x2a1);
-      gpCharSelPendingEntry = 0;
+      D2_FREE_AT(sgptSelected, ".\\Src\\CharSel.cpp", 0x2a1);
+      sgptSelected = 0;
     }
 
     D2Win::Src::D2WinTextBox::ClearAllLines(gpaCharSelectDisplay);

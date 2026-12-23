@@ -875,8 +875,8 @@ struct D2SuperUniquesTxt {
 struct D2TxtLinkStrc {
     /* 0x00 */ int nRecords;
     /* 0x04 */ int nCapacity; // Current capacity of pEntries array (doubles on realloc)
-    /* 0x08 */ struct D2TxtLinkSub0x08Strc * pTxtLinkSub0x08;
-    /* 0x0C */ struct D2TxtLinkNodeStrc * pTxtLinkNode;
+    /* 0x08 */ struct D2TxtLinkSub0x08Strc * pTbl;
+    /* 0x0C */ struct D2TxtLinkNodeStrc * pStrTbl;
 };
 
 #endif // D2_DEFINED_D2TxtLinkStrc

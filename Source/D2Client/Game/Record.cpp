@@ -72,7 +72,7 @@ D2GameRecordStrc gsGameRecordContext = {}; D2_GLOBAL_GUARD(gsGameRecordContext, 
 namespace D2Client::GAME::Record {
 pfnFaultError CleanUpFn = (pfnFaultError)0; D2_GLOBAL_GUARD(CleanUpFn, "D2Client::GAME::Record::CleanUpFn");
 } // namespace D2Client::GAME::Record
-static D2GameRecordFileHeaderStrc gGameRecordHeader = {}; D2_STATIC_GUARD(gGameRecordHeader, "gGameRecordHeader");
+static D2GameRecordFileHeaderStrc sgtReadFileHeader = {}; D2_STATIC_GUARD(sgtReadFileHeader, "sgtReadFileHeader");
 namespace D2Client::GAME::Record {
 uint32_t NotRecording = 0; D2_GLOBAL_GUARD(NotRecording, "D2Client::GAME::Record::NotRecording");
 BOOL SettedUp = 0; D2_GLOBAL_GUARD(SettedUp, "D2Client::GAME::Record::SettedUp");
@@ -170,12 +170,12 @@ void __stdcall LoadGameRecordFromFile() {
     DWORD dwBytesRead;
     HANDLE hFile = CreateFileA("Record.dr1", 0x80000000, 0, (LPSECURITY_ATTRIBUTES)0x0, 3, 0x80, (HANDLE)0x0);
     /* LPOVERLAPPED lpOverlapped for ReadFile */ /* LPDWORD lpNumberOfBytesRead for ReadFile */ /* DWORD nNumberOfBytesToRead for ReadFile */ /* LPVOID lpBuffer for ReadFile */ /* HANDLE hFile for ReadFile */ ReadFile(hFile, &dwHeaderSize, 4, &dwBytesRead, (LPOVERLAPPED)0x0);
-    /* LPOVERLAPPED lpOverlapped for ReadFile */ /* LPDWORD lpNumberOfBytesRead for ReadFile */ /* DWORD nNumberOfBytesToRead for ReadFile */ /* LPVOID lpBuffer for ReadFile */ /* HANDLE hFile for ReadFile */ ReadFile(hFile, &gGameRecordHeader, 0x14, &dwBytesRead, (LPOVERLAPPED)0x0);
-    if (gGameRecordHeader.nVersion != 1) {
+    /* LPOVERLAPPED lpOverlapped for ReadFile */ /* LPDWORD lpNumberOfBytesRead for ReadFile */ /* DWORD nNumberOfBytesToRead for ReadFile */ /* LPVOID lpBuffer for ReadFile */ /* HANDLE hFile for ReadFile */ ReadFile(hFile, &sgtReadFileHeader, 0x14, &dwBytesRead, (LPOVERLAPPED)0x0);
+    if (sgtReadFileHeader.nVersion != 1) {
       /* HANDLE hObject for CloseHandle */ gbIsRecording = 0;
       gbIsPlaybackActive = 0;
     } else {
-      for (nBlockIndex = 0; nBlockIndex < gGameRecordHeader.nHolders; nBlockIndex++) {
+      for (nBlockIndex = 0; nBlockIndex < sgtReadFileHeader.nHolders; nBlockIndex++) {
         if (nBlockIndex) {
           pBlock = D2_NEW_AT(D2GameRecordStrc, ".\\GAME\\Record.cpp", 0x35);
           pBlock->nEntrySize = 0;
@@ -184,9 +184,9 @@ void __stdcall LoadGameRecordFromFile() {
           pBlock->pNext = 0;
           gpCurrentGameRecord = pBlock;
         }
-        if (gGameRecordHeader.nLastBlockEntries <= 0x1f4) {
-          gsGameRecordContext.nEntrySize = gGameRecordHeader.nLastBlockEntries;
-          if (nBlockIndex + 1 != gGameRecordHeader.nHolders) {
+        if (sgtReadFileHeader.nLastBlockEntries <= 0x1f4) {
+          gsGameRecordContext.nEntrySize = sgtReadFileHeader.nLastBlockEntries;
+          if (nBlockIndex + 1 != sgtReadFileHeader.nHolders) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x100);
             exit(-1);
           }
@@ -250,7 +250,7 @@ void __stdcall InitRecording() {
 
     gbIsRecording = 1;
     LoadGameRecordFromFile();
-    D2Game::GAME::Server::SetForcedGameSeed(gGameRecordHeader.dwSeed);
+    D2Game::GAME::Server::SetForcedGameSeed(sgtReadFileHeader.dwSeed);
 }
 
 // 1.14d mac: 00074981
@@ -309,7 +309,7 @@ void __stdcall RecordCurrentStep() {
     }
 
     int32_t nEntryIndex = Game::GetEntryIndex();
-    if (nEntryIndex >= gGameRecordHeader.nStepCount) {
+    if (nEntryIndex >= sgtReadFileHeader.nStepCount) {
       gbIsPlaybackActive = 0;
       return;
     }

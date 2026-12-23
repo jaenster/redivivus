@@ -30,7 +30,7 @@ void SeedStep(uint32_t & nLow, uint32_t & nHigh) {
 D2AiParamStrc Param(UNIT * pMon, UNIT * pTarget, int nDistance) {
     D2AiParamStrc t;
     memset(&t, 0, sizeof(t));
-    t.pMonsterAiGeneral = AiOf(pMon);
+    t.ptAi = AiOf(pMon);
     t.pTarget = pTarget;
     t.nDistanceToTarget = nDistance;
     return t;

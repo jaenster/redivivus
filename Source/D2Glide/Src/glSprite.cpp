@@ -241,12 +241,12 @@ void __stdcall FreeSpriteBuffers() {
       D2_FREE_AT(sgpbDecompressionBuffer, ".\\Src\\glSprite.cpp", 0x74);
       sgpbDecompressionBuffer = 0;
     }
-    if (!gpGlideSpritePixelBuffer) {
+    if (!sgpbHighlightBuffer) {
       return;
     }
 
-    D2_FREE_AT(gpGlideSpritePixelBuffer, ".\\Src\\glSprite.cpp", 0x7a);
-    gpGlideSpritePixelBuffer = 0;
+    D2_FREE_AT(sgpbHighlightBuffer, ".\\Src\\glSprite.cpp", 0x7a);
+    sgpbHighlightBuffer = 0;
 }
 
 void __fastcall PixelDataFreeCallbackClearCacheNodes(int * pCacheIndices) {
@@ -526,7 +526,7 @@ static int32_t __stdcall sUploadTextureToCache(BYTE * pPalette, uint8_t nOutline
 
             case 3: {
                 D2CMP::SRC::CelCmp::DrawCelFrame(pTexInfo->pSprite, 1 - pTexInfo->nLeft, pTexInfo->nTexHeight - pTexInfo->nTop - 2, 0, 0, pBuffer, pTexInfo->nTexHeight, pTexInfo->nTexWidth, nullptr, nullptr, nullptr);
-                uint8_t* pOutline = (uint8_t*)gpGlideSpritePixelBuffer;
+                uint8_t* pOutline = (uint8_t*)sgpbHighlightBuffer;
                 if (!pOutline) {
                     Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ad);
                     exit(-1);
@@ -1122,13 +1122,13 @@ void __stdcall InitSpriteCache() {
 
     {
       BOOL bIsPerspective;
-      if (gpGlideSpritePixelBuffer) {
+      if (sgpbHighlightBuffer) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4b);
         exit(-1);
       }
 
       sgpbDecompressionBuffer = (uint8_t*)D2_ALLOC_AT(0x10000, ".\\Src\\glSprite.cpp", 0x4c);
-      gpGlideSpritePixelBuffer = D2_ALLOC_AT(0x10000, ".\\Src\\glSprite.cpp", 0x4d);
+      sgpbHighlightBuffer = D2_ALLOC_AT(0x10000, ".\\Src\\glSprite.cpp", 0x4d);
       D2CMP::SRC::CelCmp::SetPixelDataFreeCallback(PixelDataFreeCallbackClearCacheNodes);
       gnGlideSpriteSecondaryTMUEnabled = 0;
       gnGlideTMUIndex = (uint32_t)(gnGlideTextureMemoryUsed > 1);

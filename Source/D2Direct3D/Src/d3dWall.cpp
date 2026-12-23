@@ -550,13 +550,13 @@ int32_t __fastcall BuildShadowTileVertices(D2TileLibraryEntryStrc * pTileLibrary
 
     nTilePosY += 32;
     for (int i = 0; i < pTileLibraryEntryStrc->nSubTiles; ++i) {
-      const int nLeft = pTileLibraryEntryStrc->pSubTiles[i].nOffsetX + nTilePosX;
-      const int nBottom = pTileLibraryEntryStrc->pSubTiles[i].nOffsetY + nTilePosY;
+      const int nLeft = pTileLibraryEntryStrc->ptCompArray[i].nOffsetX + nTilePosX;
+      const int nBottom = pTileLibraryEntryStrc->ptCompArray[i].nOffsetY + nTilePosY;
       if (nLeft >= tClip.left && nLeft < tClip.right && nBottom >= tClip.top && nBottom < tClip.bottom) {
         const int nTop = nBottom - 32;
         bRendered = 1;
         const int nRight = nLeft + 32;
-        d3dFloorCache::DrawSubtileToTexture(&pTileLibraryEntryStrc->pSubTiles[i]);
+        d3dFloorCache::DrawSubtileToTexture(&pTileLibraryEntryStrc->ptCompArray[i]);
         gaD3DPerspectiveVertices[0].fX = (float)nLeft;
         gaD3DPerspectiveVertices[0].fY = (float)nTop;
         gaD3DPerspectiveVertices[1].fX = (float)nLeft;
@@ -590,8 +590,8 @@ int __fastcall DrawShadowTileWithPerspective(D2TileLibraryEntryStrc * pTileEntry
     nTilePosX <<= 13;
     nTilePosY <<= 13;
     for (int nSubtileIndex = 0; nSubtileIndex < pTileEntry->nSubTiles; ++nSubtileIndex) {
-      const int nSubtileCol = pTileEntry->pSubTiles[nSubtileIndex].nOffsetX >> 5;
-      const int nSubtileRow = (pTileEntry->pSubTiles[nSubtileIndex].nOffsetY + 0x60) >> 5;
+      const int nSubtileCol = pTileEntry->ptCompArray[nSubtileIndex].nOffsetX >> 5;
+      const int nSubtileRow = (pTileEntry->ptCompArray[nSubtileIndex].nOffsetY + 0x60) >> 5;
       const int nCornerX = ((nSubtileCol + 2 * nSubtileRow) << 16) - 0x38000;
       const int nCornerY = (((nSubtileRow << nOne) - nSubtileCol) << 16) + 0x18000;
       int nStartY = nCornerY + nTilePosY;
@@ -611,7 +611,7 @@ int __fastcall DrawShadowTileWithPerspective(D2TileLibraryEntryStrc * pTileEntry
       gaD3DPerspectiveStripVertices[2].fY = (float)nScreenSplitIndex;
       if (D3D_VERTEX_IN_VIEWPORT(gaD3DPerspectiveStripVertices[0], tViewport)) {
 draw_subtile:
-        d3dFloorCache::DrawSubtileToTexture(&pTileEntry->pSubTiles[nSubtileIndex]);
+        d3dFloorCache::DrawSubtileToTexture(&pTileEntry->ptCompArray[nSubtileIndex]);
         const float fPanelXOffset = (float)nPanelXOffset;
         D2D3DVertexStrc* pfVertex = gaD3DPerspectiveStripVertices;
         int nRowY = nStartY;
@@ -695,9 +695,9 @@ static BOOL __stdcall BuildWallTileVerticesNoPerspective(D2TileLibraryEntryStrc 
     if (pTile->nSubTiles > 0) {
       int nSubTileOffset = 0;
       do {
-        const int nOffsetX = ((D2GroundSubTileStrc*)((char*)pTile->pSubTiles + nSubTileOffset))->nOffsetX;
+        const int nOffsetX = ((D2GroundSubTileStrc*)((char*)pTile->ptCompArray + nSubTileOffset))->nOffsetX;
         const int nX = nPosX + nOffsetX;
-        const int nY = nPosY + ((D2GroundSubTileStrc*)((char*)pTile->pSubTiles + nSubTileOffset))->nOffsetY;
+        const int nY = nPosY + ((D2GroundSubTileStrc*)((char*)pTile->ptCompArray + nSubTileOffset))->nOffsetY;
         if (nX >= tClip.left && nX < tClip.right && nY >= tClip.top && nY < tClip.bottom) {
           const int nColumn = nOffsetX >> 5;
           const uint32_t nLeftLight = pLight[nColumn];
@@ -705,7 +705,7 @@ static BOOL __stdcall BuildWallTileVerticesNoPerspective(D2TileLibraryEntryStrc 
           const int nTop = nY - 32;
           const int nRight = nX + 32;
           bRendered = 1;
-          d3dFloorCache::DrawSubtileToTexture((D2GroundSubTileStrc*)((char*)pTile->pSubTiles + nSubTileOffset));
+          d3dFloorCache::DrawSubtileToTexture((D2GroundSubTileStrc*)((char*)pTile->ptCompArray + nSubTileOffset));
           gaD3DPerspectiveVertices[0].fX = (float)nX;
           gaD3DPerspectiveVertices[0].fY = (float)nTop;
           gaD3DPerspectiveVertices[1].fX = (float)nX;
@@ -744,8 +744,8 @@ static BOOL __stdcall DrawWallTileWithPerspective(D2TileLibraryEntryStrc * pTile
     }
 
     for (int i = 0; i < pTile->nSubTiles; ++i) {
-        int nCol = pTile->pSubTiles[i].nOffsetX >> 5;
-        int nHeight = pTile->pSubTiles[i].nOffsetY;
+        int nCol = pTile->ptCompArray[i].nOffsetX >> 5;
+        int nHeight = pTile->ptCompArray[i].nOffsetY;
         if (nCol < 0 || nCol > 4) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x21b);
             exit(-1);
@@ -788,7 +788,7 @@ static BOOL __stdcall DrawWallTileWithPerspective(D2TileLibraryEntryStrc * pTile
             int nMixG = (uint8_t)(((uint8_t)(aColors[2] >> 8) + (uint8_t)(aColors[0] >> 8)) >> 1);
             int nMixB = (uint8_t)(((uint8_t)aColors[2] + (uint8_t)aColors[0]) >> 1);
             aColors[1] = (((((nMixA << 8) + nMixR) << 8) + nMixG) << 8) + nMixB;
-            d3dFloorCache::DrawSubtileToTexture(&pTile->pSubTiles[i]);
+            d3dFloorCache::DrawSubtileToTexture(&pTile->ptCompArray[i]);
 
             for (int nRow = 0; nRow < 5; ++nRow) {
                 int nDepth = nRow << 3;

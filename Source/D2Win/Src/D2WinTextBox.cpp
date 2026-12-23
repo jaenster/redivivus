@@ -128,8 +128,8 @@ BOOL __fastcall ClearAllLines(::D2WinTextBox * pTextBox) {
       pNextLineNode = pLineToFree->pNext;
       nColIdx = 0;
       do {
-        if (pLineToFree->apwszCells[nColIdx]) {
-          D2_FREE_AT(pLineToFree->apwszCells[nColIdx], ".\\Src\\D2WinTextBox.cpp", 0xe7);
+        if (pLineToFree->szText[nColIdx]) {
+          D2_FREE_AT(pLineToFree->szText[nColIdx], ".\\Src\\D2WinTextBox.cpp", 0xe7);
         }
 
         nColIdx++;
@@ -194,13 +194,13 @@ int __fastcall SetLineCellTextW(::D2WinTextBox * pChild, uint16_t * wszText, int
       }
 
       if (nCurLineNode) {
-        if (nCurLineNode->apwszCells[nCol]) {
+        if (nCurLineNode->szText[nCol]) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x20f);
           exit(-1);
         }
 
         wszAllocDst = (uint16_t*)D2_ALLOC_AT(D2Lang::Unicode::UNISYS::strlen(wszLocalBuf) * sizeof(uint16_t) + sizeof(uint16_t), ".\\Src\\D2WinTextBox.cpp", 0x210);
-        nCurLineNode->apwszCells[nCol] = wszAllocDst;
+        nCurLineNode->szText[nCol] = wszAllocDst;
         D2Lang::Unicode::UNISYS::strcpy(wszAllocDst, wszLocalBuf);
       }
 
@@ -251,9 +251,9 @@ void __fastcall ClearLineRow(::D2WinTextBox * pChild, int32_t nLineNum) {
 
       nCurNode = 0;
       do {
-        if (pLine->apwszCells[nCurNode]) {
-          D2_FREE_AT(pLine->apwszCells[nCurNode], ".\\Src\\D2WinTextBox.cpp", 0x231);
-          pLine->apwszCells[nCurNode] = 0;
+        if (pLine->szText[nCurNode]) {
+          D2_FREE_AT(pLine->szText[nCurNode], ".\\Src\\D2WinTextBox.cpp", 0x231);
+          pLine->szText[nCurNode] = 0;
         }
 
         nCurNode++;
@@ -407,7 +407,7 @@ uint16_t * __fastcall GetSelectedLineText(::D2WinTextBox * pChild) {
         pLineNode = pChild->sListState.pLineHead;
         for (nSelectedLine = 0; pLineNode; nSelectedLine++) {
           if (nSelectedIndex == nSelectedLine) {
-            return pLineNode->apwszCells[0];
+            return pLineNode->szText[0];
           }
 
           pLineNode = pLineNode->pNext;
@@ -462,7 +462,7 @@ uint16_t * __fastcall GetLineCellValue(::D2WinTextBox * pChild, int32_t nLineNum
         exit(-1);
       }
 
-      return pLine->apwszCells[nColIndex];
+      return pLine->szText[nColIndex];
     }
 }
 
@@ -712,7 +712,7 @@ BOOL __fastcall Draw(::D2WinTextBox * pChild) {
       D2WinTextBoxLineStrc* pTopLine = pChild->sListState.pTopLine;
       if (pTopLine) {
         pChild->nExtraLineSpacingA -= 2;
-        if (pChild->nExtraLineSpacingA < -D2WinFont::DrawText0(pTopLine->apwszCells[0])) {
+        if (pChild->nExtraLineSpacingA < -D2WinFont::DrawText0(pTopLine->szText[0])) {
           pChild->nExtraLineSpacingA = nTextWidth;
         }
       }
@@ -733,7 +733,7 @@ BOOL __fastcall Draw(::D2WinTextBox * pChild) {
     if (pCurLine) {
       do {
         for (int nColIndex = 0; nColIndex < pChild->sListState.nColumnCount; nColIndex++) {
-          uint16_t* pCellText = pCurLine->apwszCells[nColIndex];
+          uint16_t* pCellText = pCurLine->szText[nColIndex];
           if (!pCellText) {
             break;
           }
@@ -767,13 +767,13 @@ BOOL __fastcall Draw(::D2WinTextBox * pChild) {
               nDrawX += nColWidth - nCellWidth;
             }
           } else if (pChild->sListState.dwStyleFlags & 2) {
-            int nOffset = (pChild->sControl.dwSizeX - D2WinFont::DrawText0(pCurLine->apwszCells[0])) / 2;
+            int nOffset = (pChild->sControl.dwSizeX - D2WinFont::DrawText0(pCurLine->szText[0])) / 2;
             if (nOffset < 0) {
               nOffset = 0;
             }
             nDrawX = pChild->sControl.dwPosX + nOffset;
           } else if (pChild->sListState.dwStyleFlags & 0x10) {
-            int nCellWidth = D2WinFont::DrawText0(pCurLine->apwszCells[0]);
+            int nCellWidth = D2WinFont::DrawText0(pCurLine->szText[0]);
             if (nCellWidth < 0) {
               nCellWidth = 0;
             }
@@ -786,7 +786,7 @@ BOOL __fastcall Draw(::D2WinTextBox * pChild) {
           for (int i = 0; i < (int)_countof(wszCellText); i++) {
             wszCellText[i] = L'\0';
           }
-          D2Lang::Unicode::UNISYS::strcpy(wszCellText, pCurLine->apwszCells[nColIndex]);
+          D2Lang::Unicode::UNISYS::strcpy(wszCellText, pCurLine->szText[nColIndex]);
           sTruncateStringToFitWidth(nColWidth, wszCellText);
 
           if (pChild->sListState.nSelectedLine == pChild->sListState.nTopLineIndex + nLineIndex && (pChild->sListState.dwStyleFlags & 1)) {
@@ -797,7 +797,7 @@ BOOL __fastcall Draw(::D2WinTextBox * pChild) {
               D2WinFont::D2WinFontDrawText(wszCellText, nDrawX, nCurY, nColor, 0);
             }
           } else if (pChild->sListState.dwStyleFlags & 0x40) {
-            D2WinFont::DrawTickerText(pCurLine->apwszCells[nColIndex], nDrawX, nCurY, pCurLine->nLineStyle, pChild->nExtraLineSpacingA, nTextWidth);
+            D2WinFont::DrawTickerText(pCurLine->szText[nColIndex], nDrawX, nCurY, pCurLine->nLineStyle, pChild->nExtraLineSpacingA, nTextWidth);
           } else if (pChild->sListState.dwStyleFlags & 0x80) {
             D2WinFont::D2WinFontDrawText(wszCellText, nDrawX, nCurY + pChild->nExtraLineSpacingA, pCurLine->nLineStyle, 0);
           } else {
@@ -1231,22 +1231,22 @@ BOOL __fastcall SetText(::D2WinTextBox * pChild, uint16_t * szText, int32_t nLin
 
     D2WinTextBoxLineStrc* pLineEntry = D2_NEW_AT(D2WinTextBoxLineStrc, ".\\Src\\D2WinTextBox.cpp", 0x15d);
     if (nAlignment == 2) {
-      pLineEntry->apwszCells[0] = (uint16_t*)D2_ALLOC_AT(sizeof(uint16_t) * (D2Lang::Unicode::UNISYS::strlen(pszText) + 6), ".\\Src\\D2WinTextBox.cpp", 0x161);
-      pLineEntry->apwszCells[0][4] = L' ';
-      pLineEntry->apwszCells[0][3] = pLineEntry->apwszCells[0][4];
-      pLineEntry->apwszCells[0][2] = pLineEntry->apwszCells[0][3];
-      pLineEntry->apwszCells[0][1] = pLineEntry->apwszCells[0][2];
-      pLineEntry->apwszCells[0][0] = pLineEntry->apwszCells[0][1];
-      D2Lang::Unicode::UNISYS::strcpy(pLineEntry->apwszCells[0] + 5, pszText);
+      pLineEntry->szText[0] = (uint16_t*)D2_ALLOC_AT(sizeof(uint16_t) * (D2Lang::Unicode::UNISYS::strlen(pszText) + 6), ".\\Src\\D2WinTextBox.cpp", 0x161);
+      pLineEntry->szText[0][4] = L' ';
+      pLineEntry->szText[0][3] = pLineEntry->szText[0][4];
+      pLineEntry->szText[0][2] = pLineEntry->szText[0][3];
+      pLineEntry->szText[0][1] = pLineEntry->szText[0][2];
+      pLineEntry->szText[0][0] = pLineEntry->szText[0][1];
+      D2Lang::Unicode::UNISYS::strcpy(pLineEntry->szText[0] + 5, pszText);
     } else {
-      pLineEntry->apwszCells[0] = (uint16_t*)D2_ALLOC_AT(sizeof(uint16_t) * (D2Lang::Unicode::UNISYS::strlen(pszText) + 1), ".\\Src\\D2WinTextBox.cpp", 0x167);
-      D2Lang::Unicode::UNISYS::strcpy(pLineEntry->apwszCells[0], pszText);
+      pLineEntry->szText[0] = (uint16_t*)D2_ALLOC_AT(sizeof(uint16_t) * (D2Lang::Unicode::UNISYS::strlen(pszText) + 1), ".\\Src\\D2WinTextBox.cpp", 0x167);
+      D2Lang::Unicode::UNISYS::strcpy(pLineEntry->szText[0], pszText);
     }
 
-    pLineEntry->apwszCells[1] = 0;
-    pLineEntry->apwszCells[2] = 0;
-    pLineEntry->apwszCells[3] = 0;
-    pLineEntry->apwszCells[4] = 0;
+    pLineEntry->szText[1] = 0;
+    pLineEntry->szText[2] = 0;
+    pLineEntry->szText[3] = 0;
+    pLineEntry->szText[4] = 0;
     pLineEntry->nLineStyle = nLineStyle;
     pLineEntry->bIndent = bIndent;
     pLineEntry->pNext = 0;
@@ -1303,9 +1303,9 @@ int __fastcall AddLines(::D2WinTextBox * pChild, uint16_t * wszText, int nRepeat
       for (int i = 0; i < nRepeatCount; i++) {
           pNewEntry = D2_NEW_AT(D2WinTextBoxLineStrc, ".\\Src\\D2WinTextBox.cpp", 0x1af);
           pAllocedText = (uint16_t*)D2_ALLOC_AT(nAllocSize, ".\\Src\\D2WinTextBox.cpp", 0x1b0);
-          pNewEntry->apwszCells[0] = pAllocedText;
+          pNewEntry->szText[0] = pAllocedText;
           D2Lang::Unicode::UNISYS::strcpy(pAllocedText, wszText);
-          memset(pNewEntry->apwszCells + 1, 0, sizeof(pNewEntry->apwszCells) - sizeof(pNewEntry->apwszCells[0]));
+          memset(pNewEntry->szText + 1, 0, sizeof(pNewEntry->szText) - sizeof(pNewEntry->szText[0]));
           pNewEntry->nLineStyle = nLineStyle;
           pNewEntry->bIndent = bIndent;
           pNewEntry->pNext = 0;

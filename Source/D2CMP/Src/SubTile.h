@@ -35,7 +35,7 @@ struct D2GroundSubTileStrc {
     /* 0x0C */ uint8_t field_0xc;
     /* 0x0D */ uint8_t field_0xd;
     /* 0x0E */ uint16_t wField0E; // Unknown (no reader found)
-    /* 0x10 */ uint8_t * pPixelData; // Pointer to tile pixel/palette data
+    /* 0x10 */ uint8_t * ptData; // Pointer to tile pixel/palette data
 };
 
 #endif // D2_DEFINED_D2GroundSubTileStrc

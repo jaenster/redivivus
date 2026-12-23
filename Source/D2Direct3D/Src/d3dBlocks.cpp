@@ -101,11 +101,11 @@ static void DecompressRLESubtileToBuffer(const uint8_t * pSrc, uint8_t * pDest) 
 void __stdcall DrawTileComponentsToPixelBuffer(D2TileLibraryEntryStrc * pTileEntry, uint16_t * pwDstPixels, int nPitchPixels) {
     memset(pwDstPixels, 0, gnD3DTextureCacheCount * nPitchPixels * sizeof(uint16_t));
     for (int i = 0; i < pTileEntry->nSubTiles; ++i) {
-      D2GroundSubTileStrc* pSubTile = &pTileEntry->pSubTiles[i];
+      D2GroundSubTileStrc* pSubTile = &pTileEntry->ptCompArray[i];
       uint16_t* pwDest = pwDstPixels + pSubTile->nOffsetY * nPitchPixels + pSubTile->nOffsetX;
       if (pSubTile->wFormat & 1) {
         if (pSubTile->wFormat & 4) {
-          const uint8_t* pData = pSubTile->pPixelData;
+          const uint8_t* pData = pSubTile->ptData;
           int nRowsLeft = 15;
           uint16_t* pwRow = pwDest;
           uint16_t* pwPixel = pwDest;
@@ -127,7 +127,7 @@ void __stdcall DrawTileComponentsToPixelBuffer(D2TileLibraryEntryStrc * pTileEnt
         } else {
           int nRowWidth = 4;
           uint16_t* pwRow = pwDest + 14;
-          const uint8_t* pData = pSubTile->pPixelData;
+          const uint8_t* pData = pSubTile->ptData;
           int nRow = 0;
           do {
             uint16_t* pwPixel = pwRow;
@@ -160,17 +160,17 @@ BOOL __fastcall DrawFloorTileToTexture(D2TileLibraryEntryStrc * pTileLibraryEntr
         exit(-1);
       }
       if (pTileLibraryEntry->nTextureCacheIndex == 0) {
-        pTileLibraryEntry->nTextureCacheIndex = EnsureAvailableNode(&gD3DFloorTextureCache);
+        pTileLibraryEntry->nTextureCacheIndex = EnsureAvailableNode(&gtFloorCache);
         const int nNodeIndex = pTileLibraryEntry->nTextureCacheIndex - 1;
         if (nNodeIndex < 0) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x19c);
           exit(-1);
         }
-        if (nNodeIndex >= gD3DFloorTextureCache.nMaxNodes) {
+        if (nNodeIndex >= gtFloorCache.nMaxNumItems) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x19d);
           exit(-1);
         }
-        D3DFloorCacheNodeStrc* pNode = &gD3DFloorTextureCache.tItems[pTileLibraryEntry->nTextureCacheIndex - 1];
+        D3DFloorCacheNodeStrc* pNode = &gtFloorCache.tItems[pTileLibraryEntry->nTextureCacheIndex - 1];
         pNode->pTile = pTileLibraryEntry;
         {
           DDSURFACEDESC2 ddsd = { sizeof(ddsd) };
@@ -195,8 +195,8 @@ BOOL __fastcall DrawFloorTileToTexture(D2TileLibraryEntryStrc * pTileLibraryEntr
         }
         g_pD3DDevice->SetTexture(0, pNode->pTexture);
       } else {
-        D3DFloorCacheNodeStrc* pNode = &gD3DFloorTextureCache.tItems[pTileLibraryEntry->nTextureCacheIndex - 1];
-        PromoteNodeToMRU(&gD3DFloorTextureCache, pTileLibraryEntry->nTextureCacheIndex);
+        D3DFloorCacheNodeStrc* pNode = &gtFloorCache.tItems[pTileLibraryEntry->nTextureCacheIndex - 1];
+        PromoteNodeToMRU(&gtFloorCache, pTileLibraryEntry->nTextureCacheIndex);
         g_pD3DDevice->SetTexture(0, pNode->pTexture);
       }
       bResult = TRUE;
@@ -214,19 +214,19 @@ void __fastcall DrawSubtileToTexture(D2GroundSubTileStrc * pSubTile) {
     }
 
     if (!pSubTile->nTextureCacheIndex) {
-      DecompressRLESubtileToBuffer(pSubTile->pPixelData, gfD3DSmackerVertex1RhwOrZ);
-      pSubTile->nTextureCacheIndex = d3dSubtileCache::EnsureAvailableNode(&gD3DSubtileTextureCache);
+      DecompressRLESubtileToBuffer(pSubTile->ptData, gfD3DSmackerVertex1RhwOrZ);
+      pSubTile->nTextureCacheIndex = d3dSubtileCache::EnsureAvailableNode(&gtSubtileCache);
       const int nNodeIndex = pSubTile->nTextureCacheIndex - 1;
       if (nNodeIndex < 0) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1fc);
         exit(-1);
       }
-      if (nNodeIndex >= gD3DSubtileTextureCache.nMaxNodes) {
+      if (nNodeIndex >= gtSubtileCache.nMaxNumItems) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1fd);
         exit(-1);
       }
 
-      D3DSubtileCacheNodeStrc* pNode = &gD3DSubtileTextureCache.pNodeBuffer[pSubTile->nTextureCacheIndex - 1];
+      D3DSubtileCacheNodeStrc* pNode = &gtSubtileCache.pNodeBuffer[pSubTile->nTextureCacheIndex - 1];
       pNode->pSubTile = pSubTile;
 
       DDSURFACEDESC2 ddsd = { sizeof(ddsd) };
@@ -252,8 +252,8 @@ void __fastcall DrawSubtileToTexture(D2GroundSubTileStrc * pSubTile) {
       }
       g_pD3DDevice->SetTexture(0, pNode->pTexture);
     } else {
-      D3DSubtileCacheNodeStrc* pNode = &gD3DSubtileTextureCache.pNodeBuffer[pSubTile->nTextureCacheIndex - 1];
-      d3dSubtileCache::PromoteNodeToMRU(&gD3DSubtileTextureCache, pSubTile->nTextureCacheIndex);
+      D3DSubtileCacheNodeStrc* pNode = &gtSubtileCache.pNodeBuffer[pSubTile->nTextureCacheIndex - 1];
+      d3dSubtileCache::PromoteNodeToMRU(&gtSubtileCache, pSubTile->nTextureCacheIndex);
       g_pD3DDevice->SetTexture(0, pNode->pTexture);
     }
 }

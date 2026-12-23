@@ -79,13 +79,13 @@ D2LvlWarpTxt * sgptWarpDefs = 0; D2_GLOBAL_GUARD(sgptWarpDefs, "D2Common::DATATB
 int nTxtLvlWarpSize = 0; D2_GLOBAL_GUARD(nTxtLvlWarpSize, "D2Common::DATATBLS::LvlTbls::nTxtLvlWarpSize");
 D2LvlMazeTxt * sgptMazeDefs = 0; D2_GLOBAL_GUARD(sgptMazeDefs, "D2Common::DATATBLS::LvlTbls::sgptMazeDefs");
 int nTxtLvlMazeSize = 0; D2_GLOBAL_GUARD(nTxtLvlMazeSize, "D2Common::DATATBLS::LvlTbls::nTxtLvlMazeSize");
-D2LvlSubTxt * sgpTxtLvlSub = 0; D2_GLOBAL_GUARD(sgpTxtLvlSub, "D2Common::DATATBLS::LvlTbls::sgpTxtLvlSub");
+D2LvlSubTxt * sgptTileSubs = 0; D2_GLOBAL_GUARD(sgptTileSubs, "D2Common::DATATBLS::LvlTbls::sgptTileSubs");
 int nTxtLvlSubSize = 0; D2_GLOBAL_GUARD(nTxtLvlSubSize, "D2Common::DATATBLS::LvlTbls::nTxtLvlSubSize");
 } // namespace D2Common::DATATBLS::LvlTbls
-int * gpnLvlSubTypeToIndex = 0; D2_GLOBAL_GUARD(gpnLvlSubTypeToIndex, "gpnLvlSubTypeToIndex");
+int * sgpnTileSubsTypeStart = 0; D2_GLOBAL_GUARD(sgpnTileSubsTypeStart, "sgpnTileSubsTypeStart");
 static D2LvlTypeTileLibrariesStrc * gpLvlTypeTileLibraries = 0; D2_STATIC_GUARD(gpLvlTypeTileLibraries, "gpLvlTypeTileLibraries");
 static D2DrlgFileStrc * * pTxtLvlTbls = 0; D2_STATIC_GUARD(pTxtLvlTbls, "pTxtLvlTbls");
-static D2DrlgFileStrc * * gpaDrlgLvlSubPresetFiles = 0; D2_STATIC_GUARD(gpaDrlgLvlSubPresetFiles, "gpaDrlgLvlSubPresetFiles");
+static D2DrlgFileStrc * * sgpptSubsFiles = 0; D2_STATIC_GUARD(sgpptSubsFiles, "sgpptSubsFiles");
 static D2AutoMapLvlTbls * pAutoMapLvlTbls = 0; D2_STATIC_GUARD(pAutoMapLvlTbls, "pAutoMapLvlTbls");
 
 namespace D2Common::DATATBLS::LvlTbls {
@@ -819,7 +819,7 @@ D2LvlMazeTxt * __fastcall LvlMazeFindLineByLevelId(int32_t nLevelId) {
     exit(-1);
 }
 
-// Loads and compiles the lvlsub.txt data table into sgpTxtLvlSub via CompileTxt, defining the column layout (Type, File, CheckAll, BordType, GridSize, Dt1Mask, and Prob/Trials/Max for sub-types 0-4, plus Expansion). Builds gpnLvlSubTypeToIndex, a Type->first-row-index lookup sized to the max Type id. When DRLG preset files are needed (bLoadDrlgFiles or bGametypeIsOBNetHost set), allocates gpaDrlgLvlSubPresetFiles and preloads each row's preset .ds1 file via AllocDrlgFile (fixing path slashes, skipping expansion-only rows in classic), halting on load failure. Called once during data-table init; no return value.
+// Loads and compiles the lvlsub.txt data table into sgptTileSubs via CompileTxt, defining the column layout (Type, File, CheckAll, BordType, GridSize, Dt1Mask, and Prob/Trials/Max for sub-types 0-4, plus Expansion). Builds sgpnTileSubsTypeStart, a Type->first-row-index lookup sized to the max Type id. When DRLG preset files are needed (bLoadDrlgFiles or bGametypeIsOBNetHost set), allocates sgpptSubsFiles and preloads each row's preset .ds1 file via AllocDrlgFile (fixing path slashes, skipping expansion-only rows in classic), halting on load failure. Called once during data-table init; no return value.
 // @sourcefile .\DATATBLS\LvlTbls.cpp
 // 1.14d mac: 00145bc6
 void __fastcall AllocTxtLvlsub(D2PoolManagerStrc * pMemory, int32_t bLoadDrlgFiles, BOOL bGametypeIsOBNetHost) {
@@ -859,7 +859,7 @@ void __fastcall AllocTxtLvlsub(D2PoolManagerStrc * pMemory, int32_t bLoadDrlgFil
       pTxtRows = (D2LvlSubTxt*)DataTbls::WidenBinTable(pTxtRows, nTxtLvlSubSize, 0x15c, sizeof(D2LvlSubTxt), aLvlSubSpans, 2);
     }
 #endif
-    sgpTxtLvlSub = pTxtRows;
+    sgptTileSubs = pTxtRows;
     // codegen-chosen: the type scan under its own row-count test, and the type-start walk as a
     // while loop with the new-type store written in two identical arms
     if (nTxtLvlSubSize > 0) {
@@ -871,19 +871,19 @@ void __fastcall AllocTxtLvlsub(D2PoolManagerStrc * pMemory, int32_t bLoadDrlgFil
 
       if (nMaxType) {
         int nAllocSize = (int)sizeof(int) * (nMaxType + 1);
-        gpnLvlSubTypeToIndex = (int*)D2_ALLOC_POOL_AT(nullptr, nAllocSize, ".\\DATATBLS\\LvlTbls.cpp", 0x3a6);
-        memset(gpnLvlSubTypeToIndex, 0, nAllocSize);
+        sgpnTileSubsTypeStart = (int*)D2_ALLOC_POOL_AT(nullptr, nAllocSize, ".\\DATATBLS\\LvlTbls.cpp", 0x3a6);
+        memset(sgpnTileSubsTypeStart, 0, nAllocSize);
         int nLastType = 0;
-        D2LvlSubTxt* pLvlSubTxt = sgpTxtLvlSub;
+        D2LvlSubTxt* pLvlSubTxt = sgptTileSubs;
         int i = 0;
         while (i < nTxtLvlSubSize) {
           if (pLvlSubTxt[i].Type != nLastType) {
             if (pLvlSubTxt[i].Type > nLastType) {
               nLastType = pLvlSubTxt[i].Type;
-              gpnLvlSubTypeToIndex[nLastType] = i;
+              sgpnTileSubsTypeStart[nLastType] = i;
             } else {
               nLastType = pLvlSubTxt[i].Type;
-              gpnLvlSubTypeToIndex[nLastType] = i;
+              sgpnTileSubsTypeStart[nLastType] = i;
             }
             ++i;
             continue;
@@ -894,17 +894,17 @@ void __fastcall AllocTxtLvlsub(D2PoolManagerStrc * pMemory, int32_t bLoadDrlgFil
     }
 
     if (bLoadDrlgFiles || bGametypeIsOBNetHost) {
-      gpaDrlgLvlSubPresetFiles = (D2DrlgFileStrc**)D2_ALLOC_AT(nTxtLvlSubSize * sizeof(D2DrlgFileStrc*), ".\\DATATBLS\\LvlTbls.cpp", 0x3b6);
-      memset(gpaDrlgLvlSubPresetFiles, 0, nTxtLvlSubSize * sizeof(D2DrlgFileStrc*));
+      sgpptSubsFiles = (D2DrlgFileStrc**)D2_ALLOC_AT(nTxtLvlSubSize * sizeof(D2DrlgFileStrc*), ".\\DATATBLS\\LvlTbls.cpp", 0x3b6);
+      memset(sgpptSubsFiles, 0, nTxtLvlSubSize * sizeof(D2DrlgFileStrc*));
     }
 
-    D2LvlSubTxt* pLvlSubTxt = sgpTxtLvlSub;
+    D2LvlSubTxt* pLvlSubTxt = sgptTileSubs;
     BOOL bIsExpansion = Fog::D2CheckExpansionGame();
     for (int i = 0; i < nTxtLvlSubSize; i++, pLvlSubTxt++) {
       FixPathSlashes("DATA\\GLOBAL\\TILES", pLvlSubTxt->File);
       if ((bIsExpansion || !pLvlSubTxt->Expansion) && (bLoadDrlgFiles || bGametypeIsOBNetHost)) {
-        Drlg::Preset::AllocDrlgFile(&gpaDrlgLvlSubPresetFiles[i], nullptr, pLvlSubTxt->File);
-        if (!gpaDrlgLvlSubPresetFiles[i]->nSubstGroups) {
+        Drlg::Preset::AllocDrlgFile(&sgpptSubsFiles[i], nullptr, pLvlSubTxt->File);
+        if (!sgpptSubsFiles[i]->nClusters) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3c8);
           exit(-1);
         }
@@ -912,42 +912,42 @@ void __fastcall AllocTxtLvlsub(D2PoolManagerStrc * pMemory, int32_t bLoadDrlgFil
     }
 }
 
-// Frees all resources associated with the LvlSub (level sub-preset) table. Releases each preset DS1 file handle in gpaDrlgLvlSubPresetFiles, frees the file array, calls DRLGMAZE_FreeRoomPresetData on each sgpTxtLvlSub entry, unloads the compiled bin, and frees the gpnLvlSubTypeToIndex lookup array. Nulls all pointers on completion.
+// Frees all resources associated with the LvlSub (level sub-preset) table. Releases each preset DS1 file handle in sgpptSubsFiles, frees the file array, calls DRLGMAZE_FreeRoomPresetData on each sgptTileSubs entry, unloads the compiled bin, and frees the sgpnTileSubsTypeStart lookup array. Nulls all pointers on completion.
 // @sourcefile .\DATATBLS\LvlTbls.cpp
 // 1.14d mac: 00145e52
 void __stdcall FreeTxtLvlSub() {
     int i;
-    if (gpaDrlgLvlSubPresetFiles) {
+    if (sgpptSubsFiles) {
       D2DrlgFileStrc** pMemoryToFree;
-      pMemoryToFree = gpaDrlgLvlSubPresetFiles;
+      pMemoryToFree = sgpptSubsFiles;
       for (i = 0; i < nTxtLvlSubSize; i++) {
         if (pMemoryToFree[i]) {
           Drlg::Preset::ReleaseDrlgFile(pMemoryToFree + i);
-          pMemoryToFree = gpaDrlgLvlSubPresetFiles;
+          pMemoryToFree = sgpptSubsFiles;
         }
       }
 
       D2_FREE_AT(pMemoryToFree, ".\\DATATBLS\\LvlTbls.cpp", 0x3d8);
-      gpaDrlgLvlSubPresetFiles = 0;
+      sgpptSubsFiles = 0;
     }
-    if (sgpTxtLvlSub) {
+    if (sgptTileSubs) {
       i = 0;
       if (nTxtLvlSubSize > 0) {
         do {
-          Drlg::FreeDrlgFile(&sgpTxtLvlSub[i]);
+          Drlg::FreeDrlgFile(&sgptTileSubs[i]);
           i++;
         } while (i < nTxtLvlSubSize);
       }
 
-      DataTbls::UnloadBin(sgpTxtLvlSub);
-      sgpTxtLvlSub = 0;
+      DataTbls::UnloadBin(sgptTileSubs);
+      sgptTileSubs = 0;
     }
-    if (!gpnLvlSubTypeToIndex) {
+    if (!sgpnTileSubsTypeStart) {
       return;
     }
 
-    D2_FREE_POOL_AT(nullptr, gpnLvlSubTypeToIndex, ".\\DATATBLS\\LvlTbls.cpp", 1000);
-    gpnLvlSubTypeToIndex = 0;
+    D2_FREE_POOL_AT(nullptr, sgpnTileSubsTypeStart, ".\\DATATBLS\\LvlTbls.cpp", 1000);
+    sgpnTileSubsTypeStart = 0;
 }
 
 // 1.14d mac: 00145f5a
@@ -955,16 +955,16 @@ D2LvlSubTxt * __fastcall LvlSubGetLineFromSubType(int32_t nType) {
     if (nType < 0) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3f1);
       exit(-1);
-    } else if (!sgpTxtLvlSub) {
+    } else if (!sgptTileSubs) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3f2);
       exit(-1);
     } else {
-      if (!gpnLvlSubTypeToIndex) {
+      if (!sgpnTileSubsTypeStart) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3f3);
         exit(-1);
       }
 
-      return sgpTxtLvlSub + gpnLvlSubTypeToIndex[nType];
+      return sgptTileSubs + sgpnTileSubsTypeStart[nType];
     }
 }
 

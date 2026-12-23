@@ -39,5 +39,5 @@ extern int gnCameraWorldDeltaY;
 namespace D2Game::Save {
 // lpBuffer parameter of GetUserNameA
 
-extern char szSaveCharacterName[16];
+extern char gszPlrName[16];
 } // namespace D2Game::Save

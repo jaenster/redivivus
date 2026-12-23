@@ -140,7 +140,7 @@ extern D2LvlWarpTxt * sgptWarpDefs;
 extern int nTxtLvlWarpSize;
 extern D2LvlMazeTxt * sgptMazeDefs;
 extern int nTxtLvlMazeSize;
-extern D2LvlSubTxt * sgpTxtLvlSub;
+extern D2LvlSubTxt * sgptTileSubs;
 extern int nTxtLvlSubSize;
 } // namespace D2Common::DATATBLS::LvlTbls
 namespace D2Common::DATATBLS::MonsterTbls {

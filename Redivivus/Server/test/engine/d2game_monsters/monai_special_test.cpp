@@ -63,7 +63,7 @@ TEST_CASE("monai: each special AI state installs its table think and runs") {
             const uint32_t nGuid = pMon->dwId;
             D2AiGeneralStrc * pAi = D2Game::Ai::AiGeneral::GetAiGeneralFromUnitInline(pMon);
             REQUIRE(pAi != nullptr);
-            const AI_Main pGeneral = pAi->fpFunction;
+            const AI_Main pGeneral = pAi->pfnAi;
             if (nState == 3) {
                 // Function0AttachedCasterInit halts without an owner (0xe17): the master of a pack
                 // owns itself, as SpawnMonsterSetOwnOwner makes one.
@@ -77,10 +77,10 @@ TEST_CASE("monai: each special AI state installs its table think and runs") {
             const bool bSwitchable = nState < 10 || nState > 12 || D2Common::Units::CanSwitchAI(nClass);
             if (bSwitchable) {
                 CHECK(pAi->nFunctionId == nState);
-                CHECK(pAi->fpFunction == kSpecialThink[nState]);
+                CHECK(pAi->pfnAi == kSpecialThink[nState]);
             } else {
                 // A class CanSwitchAI refuses keeps its monstats.txt AI (GetAiFuncFromTable falls back).
-                CHECK(pAi->fpFunction == pGeneral);
+                CHECK(pAi->pfnAi == pGeneral);
             }
             for (int i = 0; i < 120; i++) {
                 tArena.Run(1);

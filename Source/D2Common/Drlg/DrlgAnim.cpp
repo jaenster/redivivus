@@ -80,7 +80,7 @@ void __fastcall CountAnimTilesFromGrid(DRLG_ROOM * pRoomEx, D2DrlgGridStrc * pGr
     D2TileLibraryEntryStrc* aTileResults[40];
     int nWidth = (uint32_t)!nKillEdgeX + pRoomEx->sCoords.WorldSize.x;
     int nHeight = (uint32_t)!nKillEdgeY + pRoomEx->sCoords.WorldSize.y;
-    D2DrlgRoomTilesStrc* pRoomTiles = &pRoomEx->pRoomTiles->sRoomTiles;
+    D2DrlgRoomTilesStrc* pRoomTiles = &pRoomEx->ptDrlgTiles->sRoomTiles;
     for (int nY = 0; nY < nHeight; nY++) {
       for (int nX = 0; nX < nWidth; nX++) {
         uint32_t nGridFlags = DrlgGrid::GetGridFlags(pGrid, nX, nY);
@@ -115,11 +115,11 @@ void __fastcall CountAnimTilesFromGrid(DRLG_ROOM * pRoomEx, D2DrlgGridStrc * pGr
 
 static void sAnimateTile(DRLG_ROOM * pRoomEx) {
     D2DrlgAnimTileGridStrc* pAnimTile;
-    if (!(pRoomEx->eRoomExFlags & 0x8000000U && pRoomEx->pRoomTiles)) {
+    if (!(pRoomEx->eRoomExFlags & 0x8000000U && pRoomEx->ptDrlgTiles)) {
       return;
     }
 
-    for (pAnimTile = pRoomEx->pRoomTiles->pAnimTiles; pAnimTile; pAnimTile = pAnimTile->pNext) {
+    for (pAnimTile = pRoomEx->ptDrlgTiles->pAnimTiles; pAnimTile; pAnimTile = pAnimTile->pNext) {
       int nFrameIndex;
       nFrameIndex = pAnimTile->nCurrentFrame >> 8;
       if (pAnimTile->ppTileData[nFrameIndex]) {
@@ -182,8 +182,8 @@ static __attribute__((noinline)) void __fastcall AllocAnimatedTiles(DRLG_ROOM * 
         pAnimTileGrid->ppTileData = (D2DrlgTileDataStrc**)D2_ALLOC_POOL_AT(pMemory, nFrames * sizeof(D2DrlgTileDataStrc*), ".\\DRLG\\DrlgAnim.cpp", 0xa1);
         memset(pAnimTileGrid->ppTileData, 0, nFrames * sizeof(D2DrlgTileDataStrc*));
         pAnimTileGrid->nFrameStep = nFrameStep;
-        pAnimTileGrid->pNext = pRoomEx->pRoomTiles->pAnimTiles;
-        pRoomEx->pRoomTiles->pAnimTiles = pAnimTileGrid;
+        pAnimTileGrid->pNext = pRoomEx->ptDrlgTiles->pAnimTiles;
+        pRoomEx->ptDrlgTiles->pAnimTiles = pAnimTileGrid;
 
         uint32_t nEntryIndex;
         for (nEntryIndex = 0; nEntryIndex < nFrames; ++nEntryIndex) {
@@ -239,7 +239,7 @@ static __attribute__((noinline)) void __fastcall AllocAnimatedTiles(DRLG_ROOM * 
 // Wrapper calling AllocAnimatedTiles for wall/floor/shadow.
 // 1.14d mac: 0014d9b9
 void __fastcall AllocAnimTiles(DRLG_ROOM * pRoomEx, int nFrameStep, D2DrlgGridStrc * pWallGrids, int nUnused1, D2DrlgGridStrc * pFloorGrids, int nUnused2, D2DrlgGridStrc * pRoofGrids) {
-    D2DrlgTileGridStrc* pTileGrid = pRoomEx->pRoomTiles;
+    D2DrlgTileGridStrc* pTileGrid = pRoomEx->ptDrlgTiles;
     AllocAnimatedTiles(pRoomEx, nFrameStep, pTileGrid->sRoomTiles.pWallTiles, pTileGrid->nWalls, pWallGrids, nUnused1);
     AllocAnimatedTiles(pRoomEx, nFrameStep, pTileGrid->sRoomTiles.pFloorTiles, pTileGrid->nFloors, pFloorGrids, nUnused2);
     AllocAnimatedTiles(pRoomEx, nFrameStep, pTileGrid->sRoomTiles.pRoofTiles, pTileGrid->nShadows, pRoofGrids, 1);

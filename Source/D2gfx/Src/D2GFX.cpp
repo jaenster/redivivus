@@ -2455,11 +2455,11 @@ void __fastcall DrawRoofTile(uint8_t * pTileData, int32_t nScreenX, int32_t nScr
 
 void __fastcall DrawGroundTileDispatch1(D2GroundSubTileStrc * pSubTile, uint8_t * pDst, uint8_t byLightVal) {
     if (pSubTile->wFormat & 4) {
-      D2GFX::DrawWallTileBasic(pSubTile->pPixelData, pDst, D2GFX::gaPaletteColorLUT[byLightVal >> 3], 0xf);
+      D2GFX::DrawWallTileBasic(pSubTile->ptData, pDst, D2GFX::gaPaletteColorLUT[byLightVal >> 3], 0xf);
       return;
     }
 
-    D2GFX::DrawTileSimple(pSubTile->pPixelData, pDst, D2GFX::gaPaletteColorLUT[byLightVal >> 3]);
+    D2GFX::DrawTileSimple(pSubTile->ptData, pDst, D2GFX::gaPaletteColorLUT[byLightVal >> 3]);
 }
 
 void __fastcall DrawGroundTileDispatch2(D2GroundSubTileStrc * nSubTilePtr, uint8_t * pDst, int * pLightCorners) {
@@ -2468,17 +2468,17 @@ void __fastcall DrawGroundTileDispatch2(D2GroundSubTileStrc * nSubTilePtr, uint8
     int nLightX = pLightCorners[1] << 4;
     int nDeltaY = pLightCorners[2] - pLightCorners[1];
     if (nSubTilePtr->wFormat & 4) {
-      D2GFX::DrawWallTileWithPerspective(nSubTilePtr->pPixelData, pDst, nLightY, nDeltaX, nLightX, nDeltaY, 0xf, 7);
+      D2GFX::DrawWallTileWithPerspective(nSubTilePtr->ptData, pDst, nLightY, nDeltaX, nLightX, nDeltaY, 0xf, 7);
       return;
     }
 
-    D2GFX::DrawTileAdvanced(nSubTilePtr->pPixelData, pDst, nLightY, nDeltaX, nLightX, nDeltaY);
+    D2GFX::DrawTileAdvanced(nSubTilePtr->ptData, pDst, nLightY, nDeltaX, nLightX, nDeltaY);
 }
 
 void __fastcall DrawGroundTileWithLight(D2GroundSubTileStrc * pSubTile, int32_t nScreenX, int32_t nScreenY, uint8_t * pDstBase, uint8_t nLightVal) {
     uint8_t* pPalette = D2GFX::gaPaletteColorLUT[nLightVal >> 3];
     if (pSubTile->wFormat & 4) {
-      D2GFX::DrawGroundTileBasic(nScreenX, nScreenY, pSubTile->pPixelData, pDstBase, pPalette, 0xf);
+      D2GFX::DrawGroundTileBasic(nScreenX, nScreenY, pSubTile->ptData, pDstBase, pPalette, 0xf);
       return;
     }
 
@@ -2488,7 +2488,7 @@ void __fastcall DrawGroundTileWithLight(D2GroundSubTileStrc * pSubTile, int32_t 
     for (int nRow = nStartRow; nRow < nEndRow; nRow++) {
       int nRowX = -(D2GFX::gaGroundTileRowOffsets[nRow] + nScreenX);
       uint8_t* pDst = pDstRow + D2GFX::gaGroundTileRowOffsets[nRow];
-      uint8_t* pbSrc = pSubTile->pPixelData + D2GFX::gaGroundTileSrcPointers[nRow];
+      uint8_t* pbSrc = pSubTile->ptData + D2GFX::gaGroundTileSrcPointers[nRow];
       int nClipLeft = gnTileClipLeft + nRowX;
       nClipLeft = nClipLeft <= 0 ? 0 : nClipLeft;
       int nClipRight = nRowX + gnTileClipRight;
@@ -2514,7 +2514,7 @@ void __fastcall DrawGroundTileWithPerspectiveLight(D2GroundSubTileStrc * pSubTil
     int nLightY = pLightCorners[1] << 4;
     int nDeltaY = pLightCorners[2] - pLightCorners[1];
     if (pSubTile->wFormat & 4) {
-      D2GFX::DrawGroundTileWithPerspective(nScreenX, nScreenY, pSubTile->pPixelData, pDstBase, nLightX, nDeltaX, nLightY, nDeltaY, 0xf, 7);
+      D2GFX::DrawGroundTileWithPerspective(nScreenX, nScreenY, pSubTile->ptData, pDstBase, nLightX, nDeltaX, nLightY, nDeltaY, 0xf, 7);
       return;
     }
 
@@ -2525,7 +2525,7 @@ void __fastcall DrawGroundTileWithPerspectiveLight(D2GroundSubTileStrc * pSubTil
       int nRowX = -(nScreenX + D2GFX::gaGroundTileRowOffsets[nRow]);
       uint8_t* pbLight = D2GFX::gpLineBufferTileArray[nLightX >> 7][nLightY >> 7] + D2GFX::gaGroundTileRowOffsets[nRow];
       uint8_t* pDst = pDstRow + D2GFX::gaGroundTileRowOffsets[nRow];
-      uint8_t* pbSrc = pSubTile->pPixelData + D2GFX::gaGroundTileSrcPointers[nRow];
+      uint8_t* pbSrc = pSubTile->ptData + D2GFX::gaGroundTileSrcPointers[nRow];
       int nClipLeft = gnTileClipLeft + nRowX;
       nClipLeft = nClipLeft <= 0 ? 0 : nClipLeft;
       int nClipRight = nRowX + gnTileClipRight;
@@ -2562,7 +2562,7 @@ void __fastcall DrawGroundTile(D2TileLibraryEntryStrc * nTileBlockPtr, int32_t n
     int nSubTileX = 0;
     uint8_t* pScreen = gRenderBufferPitch * nScreenY + pRenderSurfaceBuffer + nScreenX;
     for (int i = 0; i < nTileBlockPtr->nSubTiles; i++) {
-      D2GroundSubTileStrc* pSubTile = &nTileBlockPtr->pSubTiles[i];
+      D2GroundSubTileStrc* pSubTile = &nTileBlockPtr->ptCompArray[i];
       uint8_t* pDst = pSubTile->nOffsetY * gRenderBufferPitch + pSubTile->nOffsetX + pScreen;
       if (!(pSubTile->wFormat & 1)) {
         continue;

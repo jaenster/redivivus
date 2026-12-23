@@ -103,7 +103,7 @@ D2CelDataHashEntryStrc * __fastcall FindByFilename(D2CelDataHashTableStrc * pHas
 // 1.14d mac: 0012ca68
 D2CelDataHashEntryStrc * __fastcall AllocEntry(D2PoolManagerStrc * pPoolManager, D2CelDataHashTableStrc * pHashTable, void * nRefCount, char * szFileName) {
     D2CelDataHashEntryStrc* pNewEntry = D2_NEW_POOL_AT(pPoolManager, D2CelDataHashEntryStrc, ".\\SRC\\CelDataHash.cpp", 0x88);
-    pNewEntry->pData = nRefCount;
+    pNewEntry->lpBlock = nRefCount;
     uint32_t nBucketIdx = GetBucketIndex(szFileName);
     pNewEntry->pPrev = 0;
     D2CelDataHashEntryStrc* nPrevHead = pHashTable->apBuckets[nBucketIdx];

@@ -355,7 +355,7 @@ TEST_CASE("d2common: a monster's path to a free point ends there and its walk ke
     LoadedNeighbours tNear(w->pRoom);
     GridSnapshot tBefore(w->pRoom);
     // Path types: 1 = A* on the local pool, 0 = A*, 2 = toward, 15 = toward with the wall-follow
-    // fallback (PathWF), 7 = toward with A* fallback (CalcPath's PATHTYPEFUNC).
+    // fallback (PathWF), 7 = toward with A* fallback (CalcPath's scpfnPathFunction).
     const int aTypes[5] = {1, 0, 2, 15, 7};
     for (int t = 0; t < 5; ++t) {
         CAPTURE(aTypes[t]);

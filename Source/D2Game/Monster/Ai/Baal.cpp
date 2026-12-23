@@ -797,7 +797,7 @@ void __fastcall ExecuteAction(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiGeneralSt
 
 // 1.14d mac: 0019f926
 void __fastcall ResetInfernoAndReattach(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * pAiParam) {
-    D2AiGeneralStrc* pSavedAiGeneral = pAiParam->pMonsterAiGeneral;
+    D2AiGeneralStrc* pSavedAiGeneral = pAiParam->ptAi;
     int nAnchorX = 0;
     int nAnchorY = 0;
     D2MonsterAiCmdStrc* pInfernoCommand = Ai::AiGeneral::FindMonsterAiCmd(pUnit, 10, 0);
@@ -811,7 +811,7 @@ void __fastcall ResetInfernoAndReattach(::SGAMEDATA * pGame, ::UNIT * pUnit, D2A
       D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_inferno, 0);
     }
 
-    AttachCorrectAiFuncToMonster(pGame, pUnit, pAiParam->pMonsterAiGeneral, pSavedAiGeneral->nFunctionId);
+    AttachCorrectAiFuncToMonster(pGame, pUnit, pAiParam->ptAi, pSavedAiGeneral->nFunctionId);
     pInfernoCommand = Ai::AiGeneral::FindMonsterAiCmd(pUnit, 10, 0);
     if (!pInfernoCommand && nAnchorX && nAnchorY) {
       D2MonsterAiCmdStrc cmdArgs;
@@ -864,7 +864,7 @@ void __fastcall ThinkBaalCrab(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc
       pAnchorCmd = Ai::AiGeneral::FindMonsterAiCmd(pUnit, 10, 0);
     }
 
-    D2AiGeneralStrc* pMonsterAiGeneral = pAiParam->pMonsterAiGeneral;
+    D2AiGeneralStrc* pMonsterAiGeneral = pAiParam->ptAi;
     int32_t nSelectedAction = sEvaluateCombatAction(pUnit, pGameSaved, pMonsterAiGeneral, nCandidateCount, nBestScore, pAnchorCmd, pBestTarget);
     ::SGAMEDATA* pGameCopy = pGameSaved;
     ExecuteAction(pGameSaved, pUnit, pMonsterAiGeneral, pBestTarget, nSelectedAction, pAnchorCmd);
@@ -986,7 +986,7 @@ void __fastcall ThinkBaalCrabClone(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPara
           pAiCmd = Ai::AiGeneral::FindMonsterAiCmd(pUnit, 10, 0);
         }
 
-        pMonsterAiGeneral = pAiParam->pMonsterAiGeneral;
+        pMonsterAiGeneral = pAiParam->ptAi;
         nAction = sEvaluateCombatAction(pUnit, pGame, pMonsterAiGeneral, nCandidateCount, nBestScore, pAiCmd, pBestTarget);
         if (nAction == 7 || nAction == 9 || nAction == 0xe || nAction == 0xf) {
           nAction = 2;

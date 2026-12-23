@@ -23,7 +23,7 @@ namespace D2Common::Drlg::TileSub {
 static void __stdcall sApplySubstitutionGroup(D2UnkOutdoorStrc * pUnkOutdoor, D2LvlSubTxt * pLvlSub) {
     D2DrlgFileStrc* pFile = pLvlSub->ptFile;
     DRLG_LEVEL* pLevel = pUnkOutdoor->pLevel;
-    int nModulo = pFile->nSubstGroups;
+    int nModulo = pFile->nClusters;
     int nRandStartGroup = 0;
     if (!nModulo) {
       return;
@@ -59,7 +59,7 @@ void __fastcall InitDrlgFile(D2PoolManagerStrc * pMemory, D2LvlSubTxt * pLvlSubT
     tDrlgCoord.nPosY = 0;
     tDrlgCoord.nWidth = nGridWidth;
     tDrlgCoord.nHeight = nGridHeight;
-    if (!pLvlSubTxtRecord->ptFile->nSubstGroups) {
+    if (!pLvlSubTxtRecord->ptFile->nClusters) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2b6);
       exit(-1);
     }

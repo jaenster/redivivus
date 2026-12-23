@@ -866,7 +866,7 @@ HANDLE __stdcall GetMapFileHandle() {
     if (RealmName[0] != '\0') {
       Storm::Source::SSTR::SStrPrintf(szRealmPath, sizeof(szRealmPath), "%s%s\\", szSavePath, RealmName);
       Fog::Source::SFile::SafeCreateDirectoryTree(szRealmPath);
-      Storm::Source::SSTR::SStrPrintf(szFileName, sizeof(szFileName), "%s%s.map", szRealmPath, D2Game::Save::szSaveCharacterName);
+      Storm::Source::SSTR::SStrPrintf(szFileName, sizeof(szFileName), "%s%s.map", szRealmPath, D2Game::Save::gszPlrName);
       hFile = Fog::Source::SFile::CreateFileAThunk(szFileName, 0xc0000000, 0, (LPSECURITY_ATTRIBUTES)0x0, 4, 0x80, (HANDLE)0x0);
       if (hFile == (HANDLE)-1) {
         goto open_in_save_dir;
@@ -875,7 +875,7 @@ HANDLE __stdcall GetMapFileHandle() {
       Storm::Source::SSTR::SStrCopy(szSavePath, szRealmPath, sizeof(szSavePath));
     } else {
       open_in_save_dir:
-      sprintf(szFileName, "%s%s.map", szSavePath, D2Game::Save::szSaveCharacterName);
+      sprintf(szFileName, "%s%s.map", szSavePath, D2Game::Save::gszPlrName);
       hFile = Fog::Source::SFile::CreateFileAThunk(szFileName, 0xc0000000, 0, (LPSECURITY_ATTRIBUTES)0x0, 4, 0x80, (HANDLE)0x0);
       if (hFile == (HANDLE)-1) {
         return (HANDLE)-1;
@@ -893,7 +893,7 @@ HANDLE __stdcall GetMapFileHandle() {
       sSeedHeader.nSlotCursor = 1;
       sSeedHeader.anSeedSlots[0] = GAME::Game::D2GameGame0x546->nInitSeed;
       for (nSlot = 0; nSlot < 4; nSlot++) {
-        sprintf(szFileName, "%s%s.ma%d", szSavePath, D2Game::Save::szSaveCharacterName, nSlot);
+        sprintf(szFileName, "%s%s.ma%d", szSavePath, D2Game::Save::gszPlrName, nSlot);
         Fog::Source::SFile::DeleteFileAThunk(szFileName);
       }
 
@@ -912,7 +912,7 @@ HANDLE __stdcall GetMapFileHandle() {
       nSlot = sSeedHeader.nSlotCursor;
       sSeedHeader.nSlotCursor = (int)(nSlot + 1) % 4;
       sSeedHeader.anSeedSlots[nSlot] = GAME::Game::D2GameGame0x546->nInitSeed;
-      sprintf(szFileName, "%s%s.ma%d", szSavePath, D2Game::Save::szSaveCharacterName, nSlot);
+      sprintf(szFileName, "%s%s.ma%d", szSavePath, D2Game::Save::gszPlrName, nSlot);
       Fog::Source::SFile::DeleteFileAThunk(szFileName);
     }
 
@@ -920,7 +920,7 @@ HANDLE __stdcall GetMapFileHandle() {
     Fog::Source::SFile::WriteFileThunk(hFile, (LPCVOID)&sSeedHeader, 0x18, &dwBytesRead, (LPOVERLAPPED)0x0);
     open_slot_file:
     Fog::Source::SFile::Win32CloseHandle(hFile);
-    sprintf(szFileName, "%s%s.ma%d", szSavePath, D2Game::Save::szSaveCharacterName, nSlot);
+    sprintf(szFileName, "%s%s.ma%d", szSavePath, D2Game::Save::gszPlrName, nSlot);
     return Fog::Source::SFile::CreateFileAThunk(szFileName, 0xc0000000, 0, (LPSECURITY_ATTRIBUTES)0x0, 4, 0x80, (HANDLE)0x0);
 }
 
@@ -975,21 +975,21 @@ static void sSaveLayerToFile(D2AutomapFileEntryStrc * pEntry) {
     Fog::Source::SFile::WriteFileThunk(hFile, (LPCVOID)&pEntry->nTileCount, 4, &__frame0.dwBytesTransferred, (LPOVERLAPPED)0x0);
     Fog::Source::SFile::WriteFileThunk(hFile, (LPCVOID)&pEntry->nMapType, 4, &__frame0.dwBytesTransferred, (LPOVERLAPPED)0x0);
     Fog::Source::SFile::WriteFileThunk(hFile, (LPCVOID)&pEntry->dwFloorSize, 4, &__frame0.dwBytesTransferred, (LPOVERLAPPED)0x0);
-    Fog::Source::SFile::WriteFileThunk(hFile, (LPCVOID)&pEntry->dwWallDataSize, 4, &__frame0.dwBytesTransferred, (LPOVERLAPPED)0x0);
-    Fog::Source::SFile::WriteFileThunk(hFile, (LPCVOID)&pEntry->dwObjectDataSize, 4, &__frame0.dwBytesTransferred, (LPOVERLAPPED)0x0);
-    Fog::Source::SFile::WriteFileThunk(hFile, (LPCVOID)&pEntry->dwExtraDataSize, 4, &__frame0.dwBytesTransferred, (LPOVERLAPPED)0x0);
+    Fog::Source::SFile::WriteFileThunk(hFile, (LPCVOID)&pEntry->dwWallsSize, 4, &__frame0.dwBytesTransferred, (LPOVERLAPPED)0x0);
+    Fog::Source::SFile::WriteFileThunk(hFile, (LPCVOID)&pEntry->dwUnitsSize, 4, &__frame0.dwBytesTransferred, (LPOVERLAPPED)0x0);
+    Fog::Source::SFile::WriteFileThunk(hFile, (LPCVOID)&pEntry->dwExtraSize, 4, &__frame0.dwBytesTransferred, (LPOVERLAPPED)0x0);
     DWORD nNumberOfBytesToWrite = pEntry->dwFloorSize;
     if (nNumberOfBytesToWrite) {
       Fog::Source::SFile::WriteFileThunk(hFile, pEntry->pFloorData, nNumberOfBytesToWrite, &__frame0.dwBytesTransferred, (LPOVERLAPPED)0x0);
     }
-    if (pEntry->dwWallDataSize) {
-      Fog::Source::SFile::WriteFileThunk(hFile, pEntry->pWallData, pEntry->dwWallDataSize, &__frame0.dwBytesTransferred, (LPOVERLAPPED)0x0);
+    if (pEntry->dwWallsSize) {
+      Fog::Source::SFile::WriteFileThunk(hFile, pEntry->pWallData, pEntry->dwWallsSize, &__frame0.dwBytesTransferred, (LPOVERLAPPED)0x0);
     }
-    if (pEntry->dwObjectDataSize) {
-      Fog::Source::SFile::WriteFileThunk(hFile, pEntry->pObjectData, pEntry->dwObjectDataSize, &__frame0.dwBytesTransferred, (LPOVERLAPPED)0x0);
+    if (pEntry->dwUnitsSize) {
+      Fog::Source::SFile::WriteFileThunk(hFile, pEntry->pObjectData, pEntry->dwUnitsSize, &__frame0.dwBytesTransferred, (LPOVERLAPPED)0x0);
     }
-    if (pEntry->dwExtraDataSize) {
-      Fog::Source::SFile::WriteFileThunk(hFile, pEntry->pExtraData, pEntry->dwExtraDataSize, &__frame0.dwBytesTransferred, (LPOVERLAPPED)0x0);
+    if (pEntry->dwExtraSize) {
+      Fog::Source::SFile::WriteFileThunk(hFile, pEntry->pExtraData, pEntry->dwExtraSize, &__frame0.dwBytesTransferred, (LPOVERLAPPED)0x0);
     }
 
     Fog::Source::SFile::Win32CloseHandle(hFile);
@@ -1033,10 +1033,10 @@ void __stdcall SaveCurrentLayer() {
     sEntry.nTileCount = pLayer->fSaved;
     sEntry.nMapType = GAME::Game::D2GameGame0x546->nAutomap;
     CalcCellTreeSize(pLayer->pFloors, &sEntry.dwFloorSize);
-    CalcCellTreeSize(pLayer->pWalls, &sEntry.dwWallDataSize);
-    CalcCellTreeSize(pLayer->pObjects, &sEntry.dwObjectDataSize);
-    CalcCellTreeSize(pLayer->pExtras, &sEntry.dwExtraDataSize);
-    if (!sEntry.dwFloorSize && !sEntry.dwWallDataSize && !sEntry.dwObjectDataSize && !sEntry.dwExtraDataSize) {
+    CalcCellTreeSize(pLayer->pWalls, &sEntry.dwWallsSize);
+    CalcCellTreeSize(pLayer->pObjects, &sEntry.dwUnitsSize);
+    CalcCellTreeSize(pLayer->pExtras, &sEntry.dwExtraSize);
+    if (!sEntry.dwFloorSize && !sEntry.dwWallsSize && !sEntry.dwUnitsSize && !sEntry.dwExtraSize) {
       return;
     }
 
@@ -1046,20 +1046,20 @@ void __stdcall SaveCurrentLayer() {
       SerializeCellTree(sgpAutomapLayerEx->pFloors);
     }
 
-    if (sEntry.dwWallDataSize) {
-      sEntry.pWallData = D2_ALLOC_AT(sEntry.dwWallDataSize, ".\\UI\\automap.cpp", 0x4f1);
+    if (sEntry.dwWallsSize) {
+      sEntry.pWallData = D2_ALLOC_AT(sEntry.dwWallsSize, ".\\UI\\automap.cpp", 0x4f1);
       pClientAutomapCellActual = (uint16_t*)sEntry.pWallData;
       SerializeCellTree(sgpAutomapLayerEx->pWalls);
     }
 
-    if (sEntry.dwObjectDataSize) {
-      sEntry.pObjectData = D2_ALLOC_AT(sEntry.dwObjectDataSize, ".\\UI\\automap.cpp", 0x4f8);
+    if (sEntry.dwUnitsSize) {
+      sEntry.pObjectData = D2_ALLOC_AT(sEntry.dwUnitsSize, ".\\UI\\automap.cpp", 0x4f8);
       pClientAutomapCellActual = (uint16_t*)sEntry.pObjectData;
       SerializeCellTree(sgpAutomapLayerEx->pObjects);
     }
 
-    if (sEntry.dwExtraDataSize) {
-      sEntry.pExtraData = D2_ALLOC_AT(sEntry.dwExtraDataSize, ".\\UI\\automap.cpp", 0x4ff);
+    if (sEntry.dwExtraSize) {
+      sEntry.pExtraData = D2_ALLOC_AT(sEntry.dwExtraSize, ".\\UI\\automap.cpp", 0x4ff);
       pClientAutomapCellActual = (uint16_t*)sEntry.pExtraData;
       SerializeCellTree(sgpAutomapLayerEx->pExtras);
     }
@@ -1148,9 +1148,9 @@ void __stdcall LoadLayerFromFile() {
         Fog::Source::SFile::ReadFileThunk(hFile, &tAutoData.nTileCount, 4, &dwBytes, (LPOVERLAPPED)0x0);
         Fog::Source::SFile::ReadFileThunk(hFile, &tAutoData.nMapType, 4, &dwBytes, (LPOVERLAPPED)0x0);
         Fog::Source::SFile::ReadFileThunk(hFile, &tAutoData.dwFloorSize, 4, &dwBytes, (LPOVERLAPPED)0x0);
-        Fog::Source::SFile::ReadFileThunk(hFile, &tAutoData.dwWallDataSize, 4, &dwBytes, (LPOVERLAPPED)0x0);
-        Fog::Source::SFile::ReadFileThunk(hFile, &tAutoData.dwObjectDataSize, 4, &dwBytes, (LPOVERLAPPED)0x0);
-        Fog::Source::SFile::ReadFileThunk(hFile, &tAutoData.dwExtraDataSize, 4, &dwBytes, (LPOVERLAPPED)0x0);
+        Fog::Source::SFile::ReadFileThunk(hFile, &tAutoData.dwWallsSize, 4, &dwBytes, (LPOVERLAPPED)0x0);
+        Fog::Source::SFile::ReadFileThunk(hFile, &tAutoData.dwUnitsSize, 4, &dwBytes, (LPOVERLAPPED)0x0);
+        Fog::Source::SFile::ReadFileThunk(hFile, &tAutoData.dwExtraSize, 4, &dwBytes, (LPOVERLAPPED)0x0);
         if (tAutoData.nLayer != sgpAutomapLayerEx->nLayer) {
           sInvalidateLayerEntry(nEntryOffset, hFile, anLayerOffsets);
           break;
@@ -1177,11 +1177,11 @@ void __stdcall LoadLayerFromFile() {
           D2_FREE_AT(pCellData, ".\\UI\\automap.cpp", 0x586);
         }
 
-        if (tAutoData.dwWallDataSize) {
-          pCellData = (uint16_t*)D2_ALLOC_AT(tAutoData.dwWallDataSize, ".\\UI\\automap.cpp", 0x58a);
-          nWordCount = tAutoData.dwWallDataSize / 2;
-          Fog::Source::SFile::ReadFileThunk(hFile, pCellData, tAutoData.dwWallDataSize, &dwBytes, (LPOVERLAPPED)0x0);
-          if (dwBytes != tAutoData.dwWallDataSize) {
+        if (tAutoData.dwWallsSize) {
+          pCellData = (uint16_t*)D2_ALLOC_AT(tAutoData.dwWallsSize, ".\\UI\\automap.cpp", 0x58a);
+          nWordCount = tAutoData.dwWallsSize / 2;
+          Fog::Source::SFile::ReadFileThunk(hFile, pCellData, tAutoData.dwWallsSize, &dwBytes, (LPOVERLAPPED)0x0);
+          if (dwBytes != tAutoData.dwWallsSize) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (uint16_t*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x58f);
             exit(-1);
           }
@@ -1198,12 +1198,12 @@ void __stdcall LoadLayerFromFile() {
           D2_FREE_AT(pCellData, ".\\UI\\automap.cpp", 0x59b);
         }
 
-        if (tAutoData.dwObjectDataSize) {
+        if (tAutoData.dwUnitsSize) {
           if (tAutoData.nMapType == GAME::Game::D2GameGame0x546->nAutomap) {
-            pCellData = (uint16_t*)D2_ALLOC_AT(tAutoData.dwObjectDataSize, ".\\UI\\automap.cpp", 0x5a2);
-            nWordCount = tAutoData.dwObjectDataSize / 2;
-            Fog::Source::SFile::ReadFileThunk(hFile, pCellData, tAutoData.dwObjectDataSize, &dwBytes, (LPOVERLAPPED)0x0);
-            if (dwBytes != tAutoData.dwObjectDataSize) {
+            pCellData = (uint16_t*)D2_ALLOC_AT(tAutoData.dwUnitsSize, ".\\UI\\automap.cpp", 0x5a2);
+            nWordCount = tAutoData.dwUnitsSize / 2;
+            Fog::Source::SFile::ReadFileThunk(hFile, pCellData, tAutoData.dwUnitsSize, &dwBytes, (LPOVERLAPPED)0x0);
+            if (dwBytes != tAutoData.dwUnitsSize) {
               Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (uint16_t*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a7);
               exit(-1);
             }
@@ -1219,15 +1219,15 @@ void __stdcall LoadLayerFromFile() {
 
             D2_FREE_AT(pCellData, ".\\UI\\automap.cpp", 0x5b3);
           } else {
-            Fog::Source::SFile::Win32SetFilePointer(hFile, tAutoData.dwObjectDataSize, (PLONG)0x0, 1);
+            Fog::Source::SFile::Win32SetFilePointer(hFile, tAutoData.dwUnitsSize, (PLONG)0x0, 1);
           }
         }
 
-        if (tAutoData.dwExtraDataSize) {
-          pCellData = (uint16_t*)D2_ALLOC_AT(tAutoData.dwExtraDataSize, ".\\UI\\automap.cpp", 0x5bd);
-          nWordCount = tAutoData.dwExtraDataSize / 2;
-          Fog::Source::SFile::ReadFileThunk(hFile, pCellData, tAutoData.dwExtraDataSize, &dwBytes, (LPOVERLAPPED)0x0);
-          if (dwBytes != tAutoData.dwExtraDataSize) {
+        if (tAutoData.dwExtraSize) {
+          pCellData = (uint16_t*)D2_ALLOC_AT(tAutoData.dwExtraSize, ".\\UI\\automap.cpp", 0x5bd);
+          nWordCount = tAutoData.dwExtraSize / 2;
+          Fog::Source::SFile::ReadFileThunk(hFile, pCellData, tAutoData.dwExtraSize, &dwBytes, (LPOVERLAPPED)0x0);
+          if (dwBytes != tAutoData.dwExtraSize) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (uint16_t*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x5c2);
             exit(-1);
           }

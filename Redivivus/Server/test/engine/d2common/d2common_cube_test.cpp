@@ -27,7 +27,7 @@ D2DataTableTxtStrc * Data() {
 
 // A name link GetLinkNodeIndex can search without halting: one with records has its node tree.
 bool LinkSearchable(D2TxtLinkStrc * pLink) {
-    return pLink && (pLink->nRecords == 0 || pLink->pTxtLinkNode);
+    return pLink && (pLink->nRecords == 0 || pLink->pStrTbl);
 }
 
 uint32_t Code(const char * sz) {

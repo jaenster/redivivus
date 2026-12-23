@@ -35,7 +35,7 @@ typedef struct D2InventoryStrc *HINVENTORY; // strong: `(HINVENTORY)pInventory`
 // ---- Server ----------------------------------------------------------------------------------
 typedef struct HSGAMEDATA__ *HSGAMEDATA;         // proven: TSExportTableSimple<SGAMEDATA,HSGAMEDATA__*,0>
 typedef struct HSGAMEDATALOCK__ *HSGAMEDATALOCK; // proven: TSExportTableSync<..,HSGAMEDATALOCK__*,..>
-typedef void (__fastcall *PTOBJECTINIT)(struct D2ObjectInitFnArg *pInitArg); // proven name: the sgInitTable element (`sizeof(sgInitTable)/sizeof(PTOBJECTINIT)`), our OBJECTSINITFN
+typedef void (__fastcall *PTOBJECTINIT)(struct D2ObjectInitFnArg *pInitArg); // proven name: the sgInitTable element (`sizeof(sgInitTable)/sizeof(PTOBJECTINIT)`), our sgInitTable
 
 // ---- Client, graphics, sound -----------------------------------------------------------------
 typedef struct TCOFHEADER *PTCOFHEADER;     // proven: `(PTCOFHEADER)lpbCofData` in every build

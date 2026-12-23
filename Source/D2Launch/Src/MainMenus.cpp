@@ -4210,7 +4210,7 @@ static ::D2WinTextBox * gpPatchProgressTextBox = 0; D2_STATIC_GUARD(gpPatchProgr
 static ::D2WinImage * gpCtlPatchProgressAnimImage = 0; D2_STATIC_GUARD(gpCtlPatchProgressAnimImage, "gpCtlPatchProgressAnimImage");
 static uint32_t gbMainMenuShowBNetRealmPanel = 0; D2_STATIC_GUARD(gbMainMenuShowBNetRealmPanel, "gbMainMenuShowBNetRealmPanel");
 int gbCreateCharDialogShown = 0; D2_GLOBAL_GUARD(gbCreateCharDialogShown, "gbCreateCharDialogShown");
-static D2BNetRealmEntryStrc * * g_pBNetRealmList = 0; D2_STATIC_GUARD(g_pBNetRealmList, "g_pBNetRealmList");
+static D2BNetRealmEntryStrc * * sgptShardArray = 0; D2_STATIC_GUARD(sgptShardArray, "sgptShardArray");
 static int gnRealmListCount = 0; D2_STATIC_GUARD(gnRealmListCount, "gnRealmListCount");
 static uint32_t gnBnetConnectionSuccessFlag = 0; D2_STATIC_GUARD(gnBnetConnectionSuccessFlag, "gnBnetConnectionSuccessFlag");
 static uint32_t gnMCPConnectThreadHandle = 0; D2_STATIC_GUARD(gnMCPConnectThreadHandle, "gnMCPConnectThreadHandle");
@@ -5552,14 +5552,14 @@ void __stdcall SetExitAppModeResult() {
 
 BOOL __stdcall AddRealmToList(D2BNetRealmEntryStrc * pRealmEntry) {
     int i;
-    if (!g_pBNetRealmList) {
+    if (!sgptShardArray) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x111f);
       exit(-1);
     }
 
     for (i = 0; i < gnRealmListCount; i++) {
-      if (!g_pBNetRealmList[i]) {
-        g_pBNetRealmList[i] = pRealmEntry;
+      if (!sgptShardArray[i]) {
+        sgptShardArray[i] = pRealmEntry;
         return 1;
       }
     }
@@ -5572,9 +5572,9 @@ BOOL __stdcall AddRealmToList(D2BNetRealmEntryStrc * pRealmEntry) {
 BOOL __stdcall FreeRealmList() {
     D2BNetRealmEntryStrc** pList;
     int i;
-    if (g_pBNetRealmList) {
+    if (sgptShardArray) {
       char* pMemoryToFree;
-      pList = g_pBNetRealmList;
+      pList = sgptShardArray;
       for (i = 0; i < gnRealmListCount; i++) {
         if (pList[i]) {
           pMemoryToFree = pList[i]->szDescription;
@@ -5584,25 +5584,25 @@ BOOL __stdcall FreeRealmList() {
           }
 
           D2_FREE_AT(pMemoryToFree, ".\\Src\\MainMenus.cpp", 0x113a);
-          if (!g_pBNetRealmList[i]->szName) {
+          if (!sgptShardArray[i]->szName) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x113b);
             exit(-1);
           }
 
-          D2_FREE_AT(g_pBNetRealmList[i]->szName, ".\\Src\\MainMenus.cpp", 0x113c);
-          D2_FREE_AT(g_pBNetRealmList[i], ".\\Src\\MainMenus.cpp", 0x113e);
-          pList = g_pBNetRealmList;
+          D2_FREE_AT(sgptShardArray[i]->szName, ".\\Src\\MainMenus.cpp", 0x113c);
+          D2_FREE_AT(sgptShardArray[i], ".\\Src\\MainMenus.cpp", 0x113e);
+          pList = sgptShardArray;
         }
       }
 
       D2_FREE_AT(pList, ".\\Src\\MainMenus.cpp", 0x1141);
-      g_pBNetRealmList = 0;
+      sgptShardArray = 0;
     }
 
     return 1;
 }
 
-// qsort comparator for the realm list (g_pBNetRealmList elements): strcmp of the two entries' szName.
+// qsort comparator for the realm list (sgptShardArray elements): strcmp of the two entries' szName.
 // Provenance: asm 00430b00 (loads [[arg]]), qsort callback pushed at 004341cc.
 // 1.14d mac: 002c7bf7
 int CompareRealmNames(LPCVOID pRealmA, LPCVOID pRealmB) {
@@ -5616,23 +5616,23 @@ int __stdcall GetRealmCount() {
 
 // 1.14d mac: 002c7c2d
 char * __fastcall GetRealmName(int32_t nIndex) {
-    if (!g_pBNetRealmList[nIndex]) {
+    if (!sgptShardArray[nIndex]) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x115c);
       exit(-1);
     }
 
-    return g_pBNetRealmList[nIndex]->szName;
+    return sgptShardArray[nIndex]->szName;
 }
 
-// Returns the description string of realm entry nIndex (g_pBNetRealmList[nIndex][1], filled by QueryAndBuildRealmList); halts (MainMenus.cpp line 4450) on an empty slot.
+// Returns the description string of realm entry nIndex (sgptShardArray[nIndex][1], filled by QueryAndBuildRealmList); halts (MainMenus.cpp line 4450) on an empty slot.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 char * __fastcall GetRealmDescription(int nIndex) {
-    if (!g_pBNetRealmList[nIndex]) {
+    if (!sgptShardArray[nIndex]) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1162);
       exit(-1);
     }
 
-    return g_pBNetRealmList[nIndex]->szDescription;
+    return sgptShardArray[nIndex]->szDescription;
 }
 
 int __stdcall MenuFrameCallback(int nControlIndex) {
@@ -7534,9 +7534,9 @@ void __stdcall QueryAndBuildRealmList() {
       return;
     }
 
-    nAllocSize = nCount * sizeof(*g_pBNetRealmList);
-    g_pBNetRealmList = (D2BNetRealmEntryStrc**)D2_ALLOC_AT(nAllocSize, ".\\Src\\MainMenus.cpp", 0x118c);
-    memset(g_pBNetRealmList, 0, nAllocSize);
+    nAllocSize = nCount * sizeof(*sgptShardArray);
+    sgptShardArray = (D2BNetRealmEntryStrc**)D2_ALLOC_AT(nAllocSize, ".\\Src\\MainMenus.cpp", 0x118c);
+    memset(sgptShardArray, 0, nAllocSize);
     for (int i = 0; i < nCount; i++) {
       {
         pRealmEntry = D2_NEW_AT(D2BNetRealmEntryStrc, ".\\Src\\MainMenus.cpp", 0x1192);
@@ -7555,7 +7555,7 @@ void __stdcall QueryAndBuildRealmList() {
       }
     }
 
-    qsort(g_pBNetRealmList, gnRealmListCount, sizeof(*g_pBNetRealmList), CompareRealmNames);
+    qsort(sgptShardArray, gnRealmListCount, sizeof(*sgptShardArray), CompareRealmNames);
     return;
 }
 
@@ -8219,7 +8219,7 @@ void __stdcall PlaysBlizzardNorthCutScene() {
     uint32_t bBnetIpFlag;
     ARCHIVEREC* pVideoArchive;
     int32_t nLine; // steer-ok: generated form, kept as emitted
-    if (D2IniData_launcher->bMainMenuEntered) {
+    if (D2IniData_launcher->bShownLogo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8d4);
       exit(-1);
     }
@@ -8522,7 +8522,7 @@ int32_t __fastcall AppModeLauncherReturnAppModeCaller(D2IniConfigStrc * pD2IniDa
         int32_t nSkipToOpen = 0;
         Storm::Source::SReg::SRegLoadValue("Diablo II", "Skip To Open", 0, &nSkipToOpen);
         D2IniData_launcher->bSKIPTOBNET = false;
-        D2IniData_launcher->bMainMenuEntered = 1;
+        D2IniData_launcher->bShownLogo = 1;
         D2Win::D2GFX::SetVideoMode(1);
 #if !D2_MAC_CARBON
         D2gfx::D2GFX::UpdateWindowSize(1);
@@ -8530,14 +8530,14 @@ int32_t __fastcall AppModeLauncherReturnAppModeCaller(D2IniConfigStrc * pD2IniDa
         OogCurrentCharSelectionMode = nSkipToOpen ? CHAR_SELECTION_BNET_OPEN_Unsure : CHAR_SELECTION_BNET;
         UIMenuMainMenuAgain();
       } else {
-        if (!D2IniData_launcher->bMainMenuEntered) {
+        if (!D2IniData_launcher->bShownLogo) {
           OogCurrentCharSelectionMode = CHAR_SELECTION_SP;
           D2Win::D2GFX::SetVideoMode(1);
 #if !D2_MAC_CARBON
           D2gfx::D2GFX::UpdateWindowSize(1);
 #endif
           /* Show intro and first screen without menus */ PlaysBlizzardNorthCutScene();
-          D2IniData_launcher->bMainMenuEntered = 1;
+          D2IniData_launcher->bShownLogo = 1;
         } else {
           OogCurrentCharSelectionMode = CHAR_SELECTION_SP;
           D2Win::D2GFX::SetVideoMode(1);

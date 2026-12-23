@@ -46,7 +46,7 @@ struct D2MonsterNameStrc;
 #ifndef D2_DEFINED_D2AiParamStrc
 #define D2_DEFINED_D2AiParamStrc
 struct D2AiParamStrc {
-    /* 0x00 */ struct D2AiGeneralStrc * pMonsterAiGeneral;
+    /* 0x00 */ struct D2AiGeneralStrc * ptAi;
     /* 0x04 */ void (__fastcall *fpAiFunction)(::SGAMEDATA *, struct UNIT *, struct D2AiParamStrc *);
     /* 0x08 */ struct UNIT * pTarget;
     /* 0x0C */ int field_0xC;

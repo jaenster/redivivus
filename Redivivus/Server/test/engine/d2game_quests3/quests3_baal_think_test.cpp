@@ -376,7 +376,7 @@ bool ModeFits(int nClass, UNIT * pTarget, int nAction, uint32_t eMode) {
 D2AiParamStrc Param(UNIT * pMon) {
     D2AiParamStrc t;
     memset(&t, 0, sizeof(t));
-    t.pMonsterAiGeneral = AiOf(pMon);
+    t.ptAi = AiOf(pMon);
     return t;
 }
 

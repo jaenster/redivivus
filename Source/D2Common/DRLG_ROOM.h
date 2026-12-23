@@ -73,7 +73,7 @@ struct DRLG_ROOM {
     /* 0x48 */ int nPresetType; // 1=outdoor room, 2=preset/maze room
     /* 0x4C */ struct D2DrlgRoomExRoomTileNodeStrc * pRoomTileNodes; // warp tile nodes (D2DrlgRoomExRoomTileNodeStrc, 0x18 each), linked via pRoomTileNext; sAllocRoomTile pushes, FreeDrlgRoomTile frees
     /* 0x50 */ int nDT1Mask; // Bitmask of DT1 tile files to load
-    /* 0x54 */ struct D2DrlgTileGridStrc * pRoomTiles; // Room tile data - holds walls/floors/shadows tile arrays
+    /* 0x54 */ struct D2DrlgTileGridStrc * ptDrlgTiles; // Room tile data - holds walls/floors/shadows tile arrays
     /* 0x58 */ struct DRLG_LEVEL * ptDrlgLevel; // Parent level
     /* 0x5C */ struct D2PresetUnitStrc * pPresetUnit; // Linked list head of preset units (monsters/objects/items)
     /* 0x60 */ int dwOtherFlags; // Secondary flags field

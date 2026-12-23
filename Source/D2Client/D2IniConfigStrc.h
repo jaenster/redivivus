@@ -395,7 +395,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2IniConfigStrc {
     /* 0x25D */ char szGameDescription[256];
     /* 0x35D */ bool bSKIPTOBNET;
     /* 0x35E */ uint8_t nScreenToShow;
-    /* 0x35F */ bool bMainMenuEntered; // set once the main menu has been entered (after the intro, or on SKIPTOBNET); MainMenus halts if already set
+    /* 0x35F */ bool bShownLogo; // set once the main menu has been entered (after the intro, or on SKIPTOBNET); MainMenus halts if already set
     /* 0x360 */ uint8_t padding_0x360;
     /* 0x361 */ char szChannel[32]; // current chat channel
     /* 0x381 */ char szFirstChannel[32]; // first channel joined; listed first in the channel dialog

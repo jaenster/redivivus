@@ -69,7 +69,7 @@ TEST_CASE("ai2 bosses: the Ancients stand idle until the fight starts, then atta
         UNIT * pMon = f.Spawn(nClass, 3, 0, 0x2d00 + (uint32_t)nClass);
         REQUIRE(pMon != nullptr);
         const uint32_t nGuid = pMon->dwId;
-        REQUIRE(V(AiOf(pMon)->fpFunction) == &AI::ThinkAncient);
+        REQUIRE(V(AiOf(pMon)->pfnAi) == &AI::ThinkAncient);
         // GetQuestDataAncients is !bAncientsFightStarted: each Ancient only plans its next think.
         CHECK(FramesToHurt(f, nGuid, 120) == 120);
         {
@@ -100,7 +100,7 @@ TEST_CASE("ai2 bosses: Baal's throne with no wave alive sends the next wave and 
     UNIT * pMon = f.Spawn(543, 6, 0, 0x2d10);
     REQUIRE(pMon != nullptr);
     D2AiGeneralStrc * pAi = AiOf(pMon);
-    REQUIRE(V(pAi->fpFunction) == &AI::ThinkBaalThrone);
+    REQUIRE(V(pAi->pfnAi) == &AI::ThinkBaalThrone);
     // Wave 2 announced (nArgs[1] bit 0) and its timer (nArgs[2]) passed: BaalThroneClearFunc
     // (0x002afe11 mac) gives Baal SKILL_BaalMonsterSpawn with the wave's preset id, casts it, counts
     // the wave and waits 100 frames, bit 1 set and bit 0 cleared.
@@ -141,7 +141,7 @@ TEST_CASE("ai2 bosses: Baal's throne after the fifth wave becomes the stairs Baa
     CHECK(D2Common::DATATBLS::ItemStats::StatsGetState(pMon, STATE_changeclass));
     D2AiGeneralStrc * pNew = AiOf(pMon);
     REQUIRE(pNew != nullptr);
-    CHECK(V(pNew->fpFunction) == &AI::ThinkBaalToStairs);
+    CHECK(V(pNew->pfnAi) == &AI::ThinkBaalToStairs);
     // ThinkBaalToStairs looks for a portal within 25 tiles; with none it only waits, staying put.
     const POINT tAt = Coords(pMon);
     f.Run(60);
@@ -190,7 +190,7 @@ TEST_CASE("ai2 bosses: a stored Diablo decision runs its skill on the next think
         REQUIRE(pDiablo != nullptr);
         const uint32_t nGuid = pDiablo->dwId;
         D2AiGeneralStrc * pAi = AiOf(pDiablo);
-        REQUIRE(V(pAi->fpFunction) == &AI::ThinkDiablo);
+        REQUIRE(V(pAi->pfnAi) == &AI::ThinkDiablo);
         pAi->nArgs[0] = c.nDecision;
         uint32_t eSeen = eD2MonsterAnimMode_ns::Neutral;
         for (int i = 0; i < 40 && pAi->nArgs[0] == c.nDecision; i++) {

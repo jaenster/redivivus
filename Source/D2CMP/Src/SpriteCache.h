@@ -54,8 +54,8 @@ struct D2CelDecodeStateStrc {
     /* 0x06 */ uint8_t field_0x6;
     /* 0x07 */ uint8_t field_0x7;
     /* 0x08 */ int32_t bFramesBuilt; // tested 0 and set 1 by sLoadAndCacheDC6
-    /* 0x0C */ int32_t aDirOffsets[33]; // DecompressAllFrames writes [nStart+i]
-    /* 0x90 */ struct D2AsyncData_Line0x128 * pAsyncData;
+    /* 0x0C */ int32_t nOffsets[33]; // DecompressAllFrames writes [nStart+i]
+    /* 0x90 */ struct D2AsyncData_Line0x128 * lpAsyncData;
     /* 0x94 */ struct D2SpriteCacheEntryStrc * pCacheEntry;
 };
 

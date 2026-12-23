@@ -32,7 +32,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2CelCacheBlockStrc {
     /* 0x14 */ int32_t nArmorToken; // copied from D2GfxDataStrc
     /* 0x18 */ int32_t nModeToken; // copied from D2GfxDataStrc
     /* 0x1C */ int32_t nWeaponClass; // copied from D2GfxDataStrc
-    /* 0x20 */ D2CelDecodeStateStrc tDecode;
+    /* 0x20 */ D2CelDecodeStateStrc tGfxBlock;
 }; D2_PACKED_END
 
 #endif // D2_DEFINED_D2CelCacheBlockStrc

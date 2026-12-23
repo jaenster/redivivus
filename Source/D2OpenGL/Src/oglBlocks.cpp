@@ -171,12 +171,12 @@ static void OGL_DecodeGroundTileBlocks(D2TileLibraryEntryStrc * pTile, BYTE * pD
 
     int nBlock = 0;
     do {
-      D2GroundSubTileStrc* pSubTile = &pTile->pSubTiles[nBlock];
+      D2GroundSubTileStrc* pSubTile = &pTile->ptCompArray[nBlock];
       if (pSubTile->wFormat & 1) {
         int nOffset = pSubTile->nOffsetY * nPitch + pSubTile->nOffsetX;
         if (!(pSubTile->wFormat & 4)) {
           BYTE* pDest = pDst + nOffset + 0xe;
-          BYTE* pSrc = pSubTile->pPixelData;
+          BYTE* pSrc = pSubTile->ptData;
           int nSize = 4;
           int nRow = 0;
           do {
@@ -191,7 +191,7 @@ static void OGL_DecodeGroundTileBlocks(D2TileLibraryEntryStrc * pTile, BYTE * pD
         } else {
           BYTE* pLine = pDst + nOffset;
           BYTE* pDest = pLine;
-          BYTE* pSrc = pSubTile->pPixelData;
+          BYTE* pSrc = pSubTile->ptData;
           int nLines = 0xf;
           do {
             while (true) {
@@ -252,7 +252,7 @@ void OGL_BindWallBlockTexture(D2GroundSubTileStrc * pBlock) {
     uint8_t* pRowDst = (uint8_t*)gpWallBlockBuffer;
     if (!nTextureId) {
       uint8_t nCount;
-      pRunStart = pBlock->pPixelData;
+      pRunStart = pBlock->ptData;
       Storm::Source::SMem::SMemZero((void*)gpWallBlockBuffer, 0x400);
       nRows = 0x20;
       do {
@@ -315,7 +315,7 @@ void __fastcall OGL_ReleaseTileTextures(D2TileLibraryEntryStrc * pTile) {
     int nSubTile = 0;
     do {
       int nTextureId;
-      nTextureId = (int)pTile->pSubTiles[nSubTile].nTextureCacheIndex;
+      nTextureId = (int)pTile->ptCompArray[nSubTile].nTextureCacheIndex;
       if (0 < nTextureId) {
         CD2Textures::CD2TEXTURES_ReleaseById(gpTextures, nTextureId);
         nSubTiles = pTile->nSubTiles;

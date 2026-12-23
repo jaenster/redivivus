@@ -32,7 +32,7 @@ typedef void (__stdcall *fpD2WinScrollbarOnChange)(struct D2UIMouseMsgStrc * pUn
 #ifndef D2_DEFINED_D2WinTextBoxLineStrc
 #define D2_DEFINED_D2WinTextBoxLineStrc
 struct D2WinTextBoxLineStrc {
-    /* 0x00 */ uint16_t * apwszCells[5];
+    /* 0x00 */ uint16_t * szText[5];
     /* 0x14 */ int32_t nLineStyle;
     /* 0x18 */ bool bIndent;
     /* 0x19 */ uint8_t field_0x19;

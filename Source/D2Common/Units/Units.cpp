@@ -1960,7 +1960,7 @@ void __stdcall AllocPlayerData(UNIT * pUnit) {
 
       nLine = DUNGEON::Dungeon::GetPortalFlagFromLevelId(LEVEL_RogueEncampment);
       pUnit->uTypeData.ptPlrInfo->nPortalFlags = nLine;
-      pUnit->uTypeData.ptPlrInfo->bCutscenePending = 0;
+      pUnit->uTypeData.ptPlrInfo->bBusy = 0;
       Txt::Cube::FieldTblsAllocPlayerData2(pUnit);
       return;
     }

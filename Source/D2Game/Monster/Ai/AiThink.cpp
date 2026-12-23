@@ -365,11 +365,11 @@ void __fastcall AttachCorrectAiFuncToMonster(::SGAMEDATA * pGame, ::UNIT * pUnit
       nFunctionId = 1;
     }
 
-    if (pMonsterAiGeneral->fpFunction) {
+    if (pMonsterAiGeneral->pfnAi) {
       D2AiListStrc* pCurrentEntry = GetAiFuncFromTable(pUnit, pMonsterAiGeneral->nFunctionId);
-      if (pMonsterAiGeneral->fpFunction == pCurrentEntry->fpMain && pCurrentEntry->fpSecondary) {
+      if (pMonsterAiGeneral->pfnAi == pCurrentEntry->fpMain && pCurrentEntry->fpSecondary) {
         pMonsterAiGeneral->nFunctionId = nFunctionId;
-        pMonsterAiGeneral->fpFunction = (AI_Main)pCurrentEntry->fpSecondary;
+        pMonsterAiGeneral->pfnAi = (AI_Main)pCurrentEntry->fpSecondary;
         return;
       }
     }
@@ -385,7 +385,7 @@ void __fastcall AttachCorrectAiFuncToMonster(::SGAMEDATA * pGame, ::UNIT * pUnit
     if (pAiListEntry->fpInit) {
       D2AiParamStrc sAiParam;
       memset(&sAiParam, 0, sizeof(sAiParam));
-      sAiParam.pMonsterAiGeneral = pMonsterAiGeneral;
+      sAiParam.ptAi = pMonsterAiGeneral;
       sAiParam.pMonStats = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nMonsterClassId);
       sAiParam.pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(nMonsterClassId);
       if (!sAiParam.pMonStats || !sAiParam.pMonStats2) {
@@ -401,7 +401,7 @@ void __fastcall AttachCorrectAiFuncToMonster(::SGAMEDATA * pGame, ::UNIT * pUnit
     }
 
     pMonsterAiGeneral->nFunctionId = nFunctionId;
-    pMonsterAiGeneral->fpFunction = pfnFunction;
+    pMonsterAiGeneral->pfnAi = pfnFunction;
     if (IsBadCodePtr((FARPROC)pfnFunction)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1f2);
       exit(-1);
@@ -434,7 +434,7 @@ BOOL __fastcall MonsterNeedsToOpenDoor(::SGAMEDATA * pGame, ::UNIT * pUnit, D2Ai
 BOOL __fastcall SummonCheckOwnerAlive(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * pAiParam) {
     // codegen-chosen: the AI block re-read through a volatile view of its local, the owner id read volatile once
     int32_t nOwnerGUID = 0;
-    D2AiGeneralStrc* pAi = pAiParam->pMonsterAiGeneral;
+    D2AiGeneralStrc* pAi = pAiParam->ptAi;
     nOwnerGUID = *(volatile int32_t*)&pAi->nOwnerGUID;
     if (nOwnerGUID == -1) {
       return 0;
@@ -514,10 +514,10 @@ BOOL __fastcall MonsterIsBossHasCloseByPlayerTarget(::SGAMEDATA * pGame, ::UNIT 
     isBoss = TRUE;
     react_to_close_player:
     /* 0xfa == 250 == summoner */ if ((pUnit && (nClassId = UnitGetClass(pUnit) , nClassId >= 0) && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats && nClassId == 0xfa || isBoss) && (uint32_t)pAiParam->nDistanceToTarget < 0x14 && pAiParam->pTarget && UnitGetType(pAiParam->pTarget) == UNIT_PLAYER) {
-      bBossCheck = GetFlagBit(pAiParam->pMonsterAiGeneral, 0x10);
+      bBossCheck = GetFlagBit(pAiParam->ptAi, 0x10);
       if (!bBossCheck) {
         UNIT::SUnit::InitUpdateEventAttachEventSound(pUnit, 0x10, nullptr);
-        SetUnsetAiFlag(pAiParam->pMonsterAiGeneral, 0x10, 1);
+        SetUnsetAiFlag(pAiParam->ptAi, 0x10, 1);
         PlanNextAiMove(pGame, pUnit, 0x14);
         return 1;
       }
@@ -532,7 +532,7 @@ BOOL __fastcall CheckIfBossNeedsToTeleport(::SGAMEDATA * pGame, ::UNIT * pUnit, 
       return 0;
     }
 
-    if (!GetFlagBit(pAiGeneral->pMonsterAiGeneral, 0x20)) {
+    if (!GetFlagBit(pAiGeneral->ptAi, 0x20)) {
       return 0;
     }
 
@@ -675,12 +675,12 @@ void __fastcall HirelingFarWander(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParam
     ::UNIT* pTarget = pAiParam->pTarget;
     BOOL bMonAttacking = IsMonsterAttacking(pUnit);
     if (bMonAttacking || nOwnerDist < 4) {
-      AttachCorrectAiFuncToMonster(pGame, pUnit, pAiParam->pMonsterAiGeneral, 0);
+      AttachCorrectAiFuncToMonster(pGame, pUnit, pAiParam->ptAi, 0);
       PlanNextAiMove(pGame, pUnit, 10);
       return;
     }
 
-    D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
+    D2AiGeneralStrc* pAiGeneral = pAiParam->ptAi;
     if (nOwnerDist > 10 && !pAiGeneral->nArgs[0]) {
       pAiGeneral->nArgs[0] = 1;
       WalkRandomOffsetAroundUnit(pGame, pUnit, pTarget, 0xc);
@@ -1756,25 +1756,25 @@ D2AiListStrc * __fastcall GetAiFuncFromTable(::UNIT * pUnit, int32_t nFunctionId
 // 1.14d mac: 001a487a
 uint32_t __fastcall AiDecideTarget(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * pAiParam) {
     ::UNIT* pTarget;
-    struct D2AiGeneralStrc* t2_c0 = pAiParam->pMonsterAiGeneral;
+    struct D2AiGeneralStrc* t2_c0 = pAiParam->ptAi;
     D2AiListStrc* pAiListEntry = GetAiFuncFromTable(pUnit, t2_c0->nFunctionId);
     switch (pAiListEntry->eAIType) {
       case AI_DEFAULT:
         return 0;
       case AI_BASIC:
-        pTarget = GetTargetWithWander(pGame, pUnit, pAiParam->pMonsterAiGeneral, &pAiParam->nDistanceToTarget, &pAiParam->bEngagedInCombat);
+        pTarget = GetTargetWithWander(pGame, pUnit, pAiParam->ptAi, &pAiParam->nDistanceToTarget, &pAiParam->bEngagedInCombat);
       pAiParam->pTarget = pTarget;
       return (uint32_t)!pTarget;
       case AI_ADVANCED:
-        pTarget = FindBestTarget(pGame, pUnit, pAiParam->pMonsterAiGeneral, &pAiParam->nDistanceToTarget, &pAiParam->bEngagedInCombat);
+        pTarget = FindBestTarget(pGame, pUnit, pAiParam->ptAi, &pAiParam->nDistanceToTarget, &pAiParam->bEngagedInCombat);
       pAiParam->pTarget = pTarget;
       return 0;
       case AI_MULTILAYER:
-        pTarget = GetTargetHidden(pGame, pUnit, pAiParam->pMonsterAiGeneral, (D2AiParamStrc*)&pAiParam->nDistanceToTarget, &pAiParam->bEngagedInCombat);
+        pTarget = GetTargetHidden(pGame, pUnit, pAiParam->ptAi, (D2AiParamStrc*)&pAiParam->nDistanceToTarget, &pAiParam->bEngagedInCombat);
       pAiParam->pTarget = pTarget;
       return (uint32_t)!pTarget;
       case AI_HIDDEN:
-        pTarget = GetTargetHidden(pGame, pUnit, pAiParam->pMonsterAiGeneral, (D2AiParamStrc*)&pAiParam->nDistanceToTarget, &pAiParam->bEngagedInCombat);
+        pTarget = GetTargetHidden(pGame, pUnit, pAiParam->ptAi, (D2AiParamStrc*)&pAiParam->nDistanceToTarget, &pAiParam->bEngagedInCombat);
       pAiParam->pTarget = pTarget;
       return 0;
     }
@@ -1792,7 +1792,7 @@ uint32_t __fastcall AiDecideTarget(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPara
 void __fastcall ExecuteAiFunc(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nUnused, int32_t nUnused2) {
     D2AiParamStrc aiParam;
     memset(&aiParam, 0, sizeof(aiParam));
-    aiParam.pMonsterAiGeneral = Ai::AiGeneral::GetAiGeneralFromUnitInline(pUnit);
+    aiParam.ptAi = Ai::AiGeneral::GetAiGeneralFromUnitInline(pUnit);
     aiParam.pMonStats = MonsterMode::GetMonStatsTxtFromUnitInline(pUnit);
     aiParam.pMonStats2 = MonsterRegion::GetMonStats2TxtFromUnitInline(pUnit);
     if (!aiParam.pMonStats || !aiParam.pMonStats2) {
@@ -1807,12 +1807,12 @@ void __fastcall ExecuteAiFunc(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nUnus
     if (DistanceAndCollisionChecks(pGame, pUnit, &aiParam)) {
       return;
     }
-    if (IsBadCodePtr((FARPROC)aiParam.pMonsterAiGeneral->fpFunction)) {
+    if (IsBadCodePtr((FARPROC)aiParam.ptAi->pfnAi)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x39e);
       exit(-1);
     }
 
-    aiParam.pMonsterAiGeneral->fpFunction(pGame, pUnit, &aiParam);
+    aiParam.ptAi->pfnAi(pGame, pUnit, &aiParam);
 }
 
 void __fastcall ThinkUnknown2(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * pAiParam) {

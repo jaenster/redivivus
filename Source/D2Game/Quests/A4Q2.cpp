@@ -388,7 +388,7 @@ BOOL __fastcall PlayerEnterGame(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg
     memset(&sPacket50, 0, sizeof(sPacket50));
     PLAYER::Player::CancelInteraction(pGame, pUnit);
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-    pPlayerData->bCutscenePending = 1;
+    pPlayerData->bBusy = 1;
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TerrorsEnd);
     pQuestData->pQuestSpecificData.pA4Q2->pPlayerUnit = pUnit;
     BOOL bJustCompleted = D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pGame, pUnit), QUEST_TerrorsEnd, QUESTSTATE_JustCompleted);
@@ -1180,7 +1180,7 @@ BOOL __fastcall OperateFuncPandemoniumFortressGate(D2ObjectOperateFnArg * pOpera
         nTradeTick = PLAYER::Player::GetPlayerTradeTickOrBusy(pOperation->pAttacker);
         if (!nTradeTick) {
           UNIT::SUnit::ClearInteractInfo(pOperation->pAttacker);
-          pPlayerData->bCutscenePending = 1;
+          pPlayerData->bBusy = 1;
           D2SCmdQuestAlertStrc aQuestStatePacket;
           memset(&aQuestStatePacket, 0, sizeof(aQuestStatePacket));
           aQuestStatePacket.nPacketId = ']';

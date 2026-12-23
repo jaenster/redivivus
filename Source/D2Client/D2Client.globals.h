@@ -254,7 +254,7 @@ namespace D2Client::UI::Dialog {
 extern D2DialogStrc * gpDialog;
 extern uint32_t gnDialogCounter_b;
 extern D2DialogStrc * gpTradeAgreeDialog;
-extern D2DialogStrc * gpTradeCancelDialog;
+extern D2DialogStrc * sghDialogWaitingForOther;
 extern D2DialogStrc * gpHoradricCubeDialog;
 } // namespace D2Client::UI::Dialog
 namespace D2Client::UI::Draw {

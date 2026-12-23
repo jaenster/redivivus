@@ -411,15 +411,15 @@ BOOL __fastcall DrawShadowTile(D2TileLibraryEntryStrc * pTile, int32_t nPosX, in
       }
 
       for (int i = 0; i < pTile->nSubTiles; i++) {
-        D2GroundSubTileStrc* pSubTile = &pTile->pSubTiles[i];
+        D2GroundSubTileStrc* pSubTile = &pTile->ptCompArray[i];
         const int nSubtileX = pSubTile->nOffsetX + nPosX;
-        const int nSubtileY = pTile->pSubTiles[i].nOffsetY + nPosY;
+        const int nSubtileY = pTile->ptCompArray[i].nOffsetY + nPosY;
         if (nSubtileX >= nClipLeft && nSubtileX < nClipRight && nSubtileY >= -0x20 && nSubtileY < nClipBottom) {
           bAnyDrawn = 1;
           if (CheckBlendedShadowsEnabled()) {
-            D2GfxRendereInitFunctionsStrc->nfpDrawBlendedVisTile(pTile->pSubTiles[i].pPixelData, nSubtileX, nSubtileY, 0xc0);
+            D2GfxRendereInitFunctionsStrc->nfpDrawBlendedVisTile(pTile->ptCompArray[i].ptData, nSubtileX, nSubtileY, 0xc0);
           } else {
-            D2GfxRendereInitFunctionsStrc->nfpDrawVisTile(pTile->pSubTiles[i].pPixelData, nSubtileX, nSubtileY);
+            D2GfxRendereInitFunctionsStrc->nfpDrawVisTile(pTile->ptCompArray[i].ptData, nSubtileX, nSubtileY);
           }
         }
       }
@@ -444,18 +444,18 @@ BOOL __fastcall DrawTransWallTile(D2TileLibraryEntryStrc * pTile, int nPosX, int
       }
 
       for (int i = 0; i < pTile->nSubTiles; i++) {
-        const int nSubtileX = pTile->pSubTiles[i].nOffsetX + nPosX;
-        const int nSubtileY = pTile->pSubTiles[i].nOffsetY + nPosY;
+        const int nSubtileX = pTile->ptCompArray[i].nOffsetX + nPosX;
+        const int nSubtileY = pTile->ptCompArray[i].nOffsetY + nPosY;
         if (nSubtileX >= nClipLeft && nSubtileX < nClipRight && nSubtileY >= -0x20 && nSubtileY < nClipBottom) {
-          const int nLightIndex = pTile->pSubTiles[i].nOffsetX >> 5;
-          D2GroundSubTileStrc* pSubTile = i + pTile->pSubTiles; // steer-ok: placement kept from the matching body
+          const int nLightIndex = pTile->ptCompArray[i].nOffsetX >> 5;
+          D2GroundSubTileStrc* pSubTile = i + pTile->ptCompArray; // steer-ok: placement kept from the matching body
           int32_t aCornerLight[4];
           bAnyDrawn = 1;
           aCornerLight[0] = pLight[nLightIndex].nIntensity;
           aCornerLight[3] = pLight[nLightIndex].nIntensity;
           aCornerLight[1] = pLight[nLightIndex + 1].nIntensity;
           aCornerLight[2] = pLight[nLightIndex + 1].nIntensity;
-          D2GfxRendereInitFunctionsStrc->nfpDrawRoofTile(pSubTile->pPixelData, nSubtileX, nSubtileY, aCornerLight, nAlpha);
+          D2GfxRendereInitFunctionsStrc->nfpDrawRoofTile(pSubTile->ptData, nSubtileX, nSubtileY, aCornerLight, nAlpha);
         }
       }
     }
@@ -479,16 +479,16 @@ BOOL __fastcall DrawWallTile(D2TileLibraryEntryStrc * pTile, int nPosX, int nPos
       }
 
       for (int i = 0; i < pTile->nSubTiles; i++) {
-        const int nSubtileX = pTile->pSubTiles[i].nOffsetX + nPosX;
-        const int nSubtileY = pTile->pSubTiles[i].nOffsetY + nPosY;
+        const int nSubtileX = pTile->ptCompArray[i].nOffsetX + nPosX;
+        const int nSubtileY = pTile->ptCompArray[i].nOffsetY + nPosY;
         if (nSubtileX >= nClipLeft && nSubtileX < nClipRight && nSubtileY >= -0x20 && nSubtileY < nClipBottom) {
-          const int nLightIndex = pTile->pSubTiles[i].nOffsetX >> 5;
-          D2GroundSubTileStrc* pSubTile = i + pTile->pSubTiles; // steer-ok: placement kept from the matching body
+          const int nLightIndex = pTile->ptCompArray[i].nOffsetX >> 5;
+          D2GroundSubTileStrc* pSubTile = i + pTile->ptCompArray; // steer-ok: placement kept from the matching body
           int32_t aCornerLight[4];
           aCornerLight[3] = aCornerLight[0] = pLight[nLightIndex].nIntensity;
           aCornerLight[2] = aCornerLight[1] = pLight[nLightIndex + 1].nIntensity;
           bAnyDrawn = 1;
-          D2GfxRendereInitFunctionsStrc->nfpDrawWallTile(pSubTile->pPixelData, nSubtileX, nSubtileY, aCornerLight);
+          D2GfxRendereInitFunctionsStrc->nfpDrawWallTile(pSubTile->ptData, nSubtileX, nSubtileY, aCornerLight);
         }
       }
     }

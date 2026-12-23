@@ -293,7 +293,7 @@ void ThinkBaal(::SGAMEDATA * pGame, UNIT * pUnit, D2AiParamStrc * pAiParam) {
     if (!Enabled()) {
         return;
     }
-    D2AiGeneralStrc * pAiGeneral = pAiParam->pMonsterAiGeneral;
+    D2AiGeneralStrc * pAiGeneral = pAiParam->ptAi;
     const D2MonStatsTxt * pMonStats = pAiParam->pMonStats;
     int nScore = 0;
     int nCandidates = 0;

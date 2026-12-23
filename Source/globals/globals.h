@@ -896,7 +896,7 @@ struct D2QuestIconsPositionningStrc {
 #ifndef D2_DEFINED_D2QuestInitDataSimple
 #define D2_DEFINED_D2QuestInitDataSimple
 struct D2QuestInitDataSimple {
-    /* 0x00 */ void (__fastcall *fpQuestData)(D2QuestDataStrc *);
+    /* 0x00 */ void (__fastcall *pQuestInit)(D2QuestDataStrc *);
     /* 0x04 */ int nAct;
 };
 #endif // D2_DEFINED_D2QuestInitDataSimple

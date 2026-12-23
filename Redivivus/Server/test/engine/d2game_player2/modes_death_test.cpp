@@ -349,12 +349,12 @@ TEST_CASE("d2game player: interaction helpers and the unique id") {
     D2UnitDataPlayerStrc * pData = D2Common::Units::GetPlayerData(pUnit);
     // Idle: not busy. A pending cutscene is returned as is.
     CHECK(Player::GetPlayerTradeTickOrBusy(pUnit) == 0);
-    pData->bCutscenePending = 1;
+    pData->bBusy = 1;
     CHECK(Player::GetPlayerTradeTickOrBusy(pUnit) == 1);
     // A pending cutscene forbids moving items (CheckItemMovePermission returns 0 before the trade check).
     CHECK(Player::CheckItemMovePermission(pGame, pUnit, nullptr) == 0);
     Player::ClearCutsceneFlag(pUnit);
-    CHECK(pData->bCutscenePending == 0);
+    CHECK(pData->bBusy == 0);
     CHECK(Player::GetPlayerTradeTickOrBusy(nullptr) == 0);
     // An interaction makes the player busy; one with a unit that is gone is cleared.
     D2Game::UNIT::SUnit::SetInteractInfo(pUnit, UNIT_MONSTER, 0x7fff0001);

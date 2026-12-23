@@ -35,8 +35,8 @@ struct D3DSubtileCacheNodeStrc {
 #ifndef D2_DEFINED_D3DSubtileCacheStrc
 #define D2_DEFINED_D3DSubtileCacheStrc
 struct D3DSubtileCacheStrc {
-    /* 0x00 */ int nMaxNodes;
-    /* 0x04 */ int nUsedCount;
+    /* 0x00 */ int nMaxNumItems;
+    /* 0x04 */ int nNumItems;
     /* 0x08 */ struct D3DSubtileCacheNodeStrc * pUsedHead;
     /* 0x0C */ struct D3DSubtileCacheNodeStrc * pUsedTail;
     /* 0x10 */ struct D3DSubtileCacheNodeStrc * pFreeHead;

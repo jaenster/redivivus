@@ -70,7 +70,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2NpcMenuStateStrc {
     /* 0x000 */ uint8_t bInitialized;
     /* 0x001 */ uint8_t nActiveMode;
     /* 0x002 */ uint8_t bRandomDialogSeed;
-    /* 0x003 */ eD2NpcUiState eNpcUiState;
+    /* 0x003 */ eD2NpcUiState CurrentState;
     /* 0x007 */ uint32_t dwUnk0x07;
     /* 0x00B */ int nPlayerGold;
     /* 0x00F */ uint16_t nRepairCostGold;
@@ -82,7 +82,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2NpcMenuStateStrc {
     /* 0x0BD */ int nCurrentInteractedNpcGUID;
     /* 0x0C1 */ BOOL bInteractingWithNpc;
     /* 0x0C5 */ int nCurrentInteractedNpcClassId;
-    /* 0x0C9 */ uint32_t nTransactionType;
+    /* 0x0C9 */ uint32_t Transaction;
     /* 0x0CD */ uint32_t dwUnk0xCD;
     /* 0x0D1 */ BOOL bTransactionMode1;
     /* 0x0D5 */ short bTransactionMode2;
@@ -120,5 +120,5 @@ static_assert(sizeof(void*) != 4 || sizeof(D2NpcMenuStateStrc) == 0x160, "D2NpcM
 
 namespace D2Client::UI::npcmenu {
 extern uint16_t nMercNameId;
-extern D2NpcMenuStateStrc gNpcMenuState;
+extern D2NpcMenuStateStrc sgUIState;
 } // namespace D2Client::UI::npcmenu

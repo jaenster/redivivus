@@ -177,7 +177,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2QuestArgStrc {
 
 namespace D2Game::Quests::QUESTS {
 
-extern D2QuestInitDataExtended sgQuestIntro[37];
+extern D2QuestInitDataExtended sgQuestInit[37];
 
 } // namespace D2Game::Quests::QUESTS
 
@@ -305,7 +305,7 @@ uint32_t __fastcall CheckSpecialLevelCondition(::SGAMEDATA * pGame, struct UNIT 
 struct UNIT * __fastcall SpawnSuperUniqueAtPoint(::SGAMEDATA * pGame, struct UNIT * pUnit, POINT * pPoint, int32_t nType, int32_t nSuperUnique);
 void __fastcall DispatchPresetObjectLoad(::SGAMEDATA * pGame, struct UNIT * pUnit, struct D2MapAIStrc * pMapAI);
 void __fastcall AttachToUnit(::SGAMEDATA * pGame, struct UNIT * pUnit, struct ROOM * pRoom, BOOL bExpectedResult);
-// Builds the game's quest-state object graph at game creation. Allocates one 0xF8-byte D2QuestDataStrc per entry in sgQuestIntro (the real act quests) and per entry in QuestInitDataSimple (sub-quests/QUESTINT_SimpleQuest1+), linking them into a singly-linked list via pPrev, stamping nAct/nQuestNoInternal/pGame and calling each entry's pQuestInit/fpQuestData callback (validated with IsBadCodePtr). Then allocates the 0x24-byte D2QuestControlStrc head (pQuestData=list, fresh seed derived from the game seed with nSeedHigh=0x29A, a quest-flag BitBuffer) and stores it in pGame->pQuestControl. Halts via ERROR_UnrecoverableInternalError on a bad callback pointer.
+// Builds the game's quest-state object graph at game creation. Allocates one 0xF8-byte D2QuestDataStrc per entry in sgQuestInit (the real act quests) and per entry in sgQuestIntro (sub-quests/QUESTINT_SimpleQuest1+), linking them into a singly-linked list via pPrev, stamping nAct/nQuestNoInternal/pGame and calling each entry's pQuestInit/fpQuestData callback (validated with IsBadCodePtr). Then allocates the 0x24-byte D2QuestControlStrc head (pQuestData=list, fresh seed derived from the game seed with nSeedHigh=0x29A, a quest-flag BitBuffer) and stores it in pGame->pQuestControl. Halts via ERROR_UnrecoverableInternalError on a bad callback pointer.
 // @sourcefile .\QUESTS\QUESTS.CPP
 void __fastcall AllocQuestControl(::SGAMEDATA * pGame);
 // Searches the quest-control timer list for the entry matching both pQuestUpdate (callback) and pQuestData (quest), unlinks it from the singly-linked list, and frees its memory. Asserts the timer list is not currently being executed (bExecuting). Logs a debug message if no matching timer is found. The game comes from pQuestData->pGame. No caller in 1.14d.

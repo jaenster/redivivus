@@ -213,7 +213,7 @@ void __stdcall FreeTxtLink(D2TxtLinkStrc * pTxtLink) {
       return;
     }
 
-    D2TxtLinkNodeStrc* pTxtLinkNode = pTxtLink->pTxtLinkNode;
+    D2TxtLinkNodeStrc* pTxtLinkNode = pTxtLink->pStrTbl;
     if (pTxtLinkNode) {
       if (pTxtLinkNode->pPrevious) {
         FreeTxtLinkNode(pTxtLinkNode->pPrevious);
@@ -224,8 +224,8 @@ void __stdcall FreeTxtLink(D2TxtLinkStrc * pTxtLink) {
 
       D2_FREE_POOL_AT(nullptr, pTxtLinkNode, ".\\Src\\Excel\\Excel.cpp", 0x346);
     }
-    if (pTxtLink->pTxtLinkSub0x08) {
-      D2_FREE_POOL_AT(nullptr, pTxtLink->pTxtLinkSub0x08, ".\\Src\\Excel\\Excel.cpp", 0x35d);
+    if (pTxtLink->pTbl) {
+      D2_FREE_POOL_AT(nullptr, pTxtLink->pTbl, ".\\Src\\Excel\\Excel.cpp", 0x35d);
     }
 
     D2_FREE_POOL_AT(nullptr, pTxtLink, ".\\Src\\Excel\\Excel.cpp", 0x360);
@@ -235,7 +235,7 @@ void __stdcall FreeTxtLink(D2TxtLinkStrc * pTxtLink) {
 int32_t __stdcall GetClassIdFromName(D2TxtLinkStrc * pTxtLink, uint32_t pItemsTxt, uint32_t dwUnused) {
     int nLow = 0;
     int nHigh = pTxtLink->nRecords;
-    D2TxtLinkSub0x08Strc* pEntries = pTxtLink->pTxtLinkSub0x08;
+    D2TxtLinkSub0x08Strc* pEntries = pTxtLink->pTbl;
     while (nLow < nHigh) {
       int nMid = (nHigh - nLow) / 2 + nLow;
       uint32_t dwCode = *(uint32_t*)pEntries[nMid].szItemCode;
@@ -252,7 +252,7 @@ int32_t __stdcall GetClassIdFromName(D2TxtLinkStrc * pTxtLink, uint32_t pItemsTx
 }
 
 BOOL __stdcall GetTxtLinkRecord(D2TxtLinkStrc * pTxtLink, int nRecordId, char * pResult) {
-    D2TxtLinkSub0x08Strc* pSubRecord = pTxtLink->pTxtLinkSub0x08;
+    D2TxtLinkSub0x08Strc* pSubRecord = pTxtLink->pTbl;
     if (!pSubRecord) {
       return FALSE;
     }
@@ -282,20 +282,20 @@ uint32_t __stdcall AddTxtLinkRecord(D2TxtLinkStrc * pTxtLink, uint32_t nItemCode
       exit(-1);
     }
 
-    if (pTxtLink->pTxtLinkNode) {
+    if (pTxtLink->pStrTbl) {
       ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x3d8);
       exit(-1);
     }
 
     if (pTxtLink->nCapacity <= pTxtLink->nRecords) {
       int nNewCapacity = pTxtLink->nCapacity + 0x40;
-      D2TxtLinkSub0x08Strc* pNewEntries = (D2TxtLinkSub0x08Strc*)D2_REALLOC_POOL_AT(nullptr, pTxtLink->pTxtLinkSub0x08, nNewCapacity * sizeof(D2TxtLinkSub0x08Strc), ".\\Src\\Excel\\Excel.cpp", 0x3df);
-      pTxtLink->pTxtLinkSub0x08 = pNewEntries;
+      D2TxtLinkSub0x08Strc* pNewEntries = (D2TxtLinkSub0x08Strc*)D2_REALLOC_POOL_AT(nullptr, pTxtLink->pTbl, nNewCapacity * sizeof(D2TxtLinkSub0x08Strc), ".\\Src\\Excel\\Excel.cpp", 0x3df);
+      pTxtLink->pTbl = pNewEntries;
       memset(pNewEntries + pTxtLink->nCapacity, 0, 0x40 * sizeof(*pNewEntries));
       pTxtLink->nCapacity = nNewCapacity;
     }
 
-    D2TxtLinkSub0x08Strc* pEntries = pTxtLink->pTxtLinkSub0x08;
+    D2TxtLinkSub0x08Strc* pEntries = pTxtLink->pTbl;
     while (true) {
       D2TxtLinkSub0x08Strc newEntry;
       *(uint32_t*)newEntry.szItemCode = nItemCode;
@@ -308,9 +308,9 @@ uint32_t __stdcall AddTxtLinkRecord(D2TxtLinkStrc * pTxtLink, uint32_t nItemCode
             memmove(pEntries + nLowIndex + 1, pEntries + nLowIndex, (pTxtLink->nRecords - nLowIndex) * sizeof(*pEntries));
           }
 
-          *(uint32_t*)pTxtLink->pTxtLinkSub0x08[nLowIndex].szItemCode = *(uint32_t*)newEntry.szItemCode;
-          pTxtLink->pTxtLinkSub0x08[nLowIndex].nRecords = pTxtLink->nRecords;
-          newEntry.nRecords = pTxtLink->pTxtLinkSub0x08[nLowIndex].nRecords;
+          *(uint32_t*)pTxtLink->pTbl[nLowIndex].szItemCode = *(uint32_t*)newEntry.szItemCode;
+          pTxtLink->pTbl[nLowIndex].nRecords = pTxtLink->nRecords;
+          newEntry.nRecords = pTxtLink->pTbl[nLowIndex].nRecords;
           pTxtLink->nRecords++;
           return newEntry.nRecords;
         }
@@ -363,7 +363,7 @@ char * __stdcall ParseIntField(D2TxtLinkStrc * pTxtLink, int nLinkIndex, int bRe
     }
 
     {
-      pRecord = GetRecordField(pTxtLink->pTxtLinkNode, nLinkIndex);
+      pRecord = GetRecordField(pTxtLink->pStrTbl, nLinkIndex);
       if ((!pRecord || pRecord == gnExcelRecordFieldNotFound) && bReturnNotFoundString) {
         return gnExcelRecordFieldNotFound;
       }
@@ -378,7 +378,7 @@ int32_t __stdcall GetLinkNodeIndex(D2TxtLinkStrc * pLink, char * szItemCode, uin
     uint8_t szUpperItemCode[32];
     Storm::Source::SSTR::SStrCopy((char*)szUpperItemCode, szItemCode, sizeof(szUpperItemCode));
     String::FogString::SMemStringToUppercase((char*)szUpperItemCode, 0x20);
-    D2TxtLinkNodeStrc* pCurNode = pLink->pTxtLinkNode;
+    D2TxtLinkNodeStrc* pCurNode = pLink->pStrTbl;
     if (pLink->nRecords) {
       if (!pCurNode) {
         ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x475);
@@ -435,7 +435,7 @@ int __stdcall ParseStringField(D2TxtLinkStrc * pIndex, char * szText) {
       exit(-1);
     } else {
       uint8_t* pKey;
-      if (pIndex->pTxtLinkSub0x08) {
+      if (pIndex->pTbl) {
         ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x4b6);
         exit(-1);
       }
@@ -445,7 +445,7 @@ int __stdcall ParseStringField(D2TxtLinkStrc * pIndex, char * szText) {
       Storm::Source::SSTR::SStrCopy(((D2TxtLinkNodeStrc*)pKey)->szText, szText, sizeof(((D2TxtLinkNodeStrc*)pKey)->szText));
       String::FogString::SMemStringToUppercase(((D2TxtLinkNodeStrc*)pKey)->szText, sizeof(((D2TxtLinkNodeStrc*)pKey)->szText));
       ((D2TxtLinkNodeStrc*)pKey)->nLinkIndex = pIndex->nRecords;
-      CheckBytePtr(&pIndex->pTxtLinkNode, (D2TxtLinkNodeStrc*)pKey);
+      CheckBytePtr(&pIndex->pStrTbl, (D2TxtLinkNodeStrc*)pKey);
       nRecordIndex = pIndex->nRecords;
       pIndex->nRecords = nRecordIndex + 1;
       return nRecordIndex;
@@ -460,7 +460,7 @@ int __fastcall ParseTxtLink(D2TxtLinkStrc * pTxtLink, char * szText) {
       exit(-1);
     } else {
       int nRecordIndex;
-      if (pTxtLink->pTxtLinkSub0x08) {
+      if (pTxtLink->pTbl) {
         ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x4d0);
         exit(-1);
       }
@@ -472,7 +472,7 @@ int __fastcall ParseTxtLink(D2TxtLinkStrc * pTxtLink, char * szText) {
         Storm::Source::SSTR::SStrCopy(((D2TxtLinkNodeStrc*)pKey)->szText, szText, sizeof(((D2TxtLinkNodeStrc*)pKey)->szText));
         String::FogString::SMemStringToUppercase(((D2TxtLinkNodeStrc*)pKey)->szText, sizeof(((D2TxtLinkNodeStrc*)pKey)->szText));
         ((D2TxtLinkNodeStrc*)pKey)->nLinkIndex = pTxtLink->nRecords;
-        CheckBytePtr(&pTxtLink->pTxtLinkNode, (D2TxtLinkNodeStrc*)pKey);
+        CheckBytePtr(&pTxtLink->pStrTbl, (D2TxtLinkNodeStrc*)pKey);
         nRecordIndex = pTxtLink->nRecords;
         pTxtLink->nRecords = nRecordIndex + 1;
       }

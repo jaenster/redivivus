@@ -657,7 +657,7 @@ uint32_t gnGlideSpriteSecondaryTMUEnabled = 0; D2_GLOBAL_GUARD(gnGlideSpriteSeco
 uint32_t gnGlideTMUIndex = 0; D2_GLOBAL_GUARD(gnGlideTMUIndex, "gnGlideTMUIndex");
 D2GlideVertexTexCacheBlockStrc gGlideVertex0 = {}; D2_GLOBAL_GUARD(gGlideVertex0, "gGlideVertex0");
 uint8_t * sgpbDecompressionBuffer = 0; D2_GLOBAL_GUARD(sgpbDecompressionBuffer, "sgpbDecompressionBuffer");
-void * gpGlideSpritePixelBuffer = 0; D2_GLOBAL_GUARD(gpGlideSpritePixelBuffer, "gpGlideSpritePixelBuffer");
+void * sgpbHighlightBuffer = 0; D2_GLOBAL_GUARD(sgpbHighlightBuffer, "sgpbHighlightBuffer");
 uint32_t gaGlideColorDebugGradientIndices[1024] = {}; D2_GLOBAL_GUARD(gaGlideColorDebugGradientIndices, "gaGlideColorDebugGradientIndices");
 namespace D2Glide::Renderer::Glide {
 uint32_t gaGlideDebugFontTexStartAddrs[96] = {}; D2_GLOBAL_GUARD(gaGlideDebugFontTexStartAddrs, "D2Glide::Renderer::Glide::gaGlideDebugFontTexStartAddrs");
@@ -1230,13 +1230,13 @@ BOOL __fastcall DrawShadowTileSimple(D2TileLibraryEntryStrc * pTile, int32_t nPo
 
     nPosY += 32;
     for (int i = 0; i < pTile->nSubTiles; ++i) {
-      const int nLeft = pTile->pSubTiles[i].nOffsetX + nPosX;
-      const int nBottom = pTile->pSubTiles[i].nOffsetY + nPosY;
+      const int nLeft = pTile->ptCompArray[i].nOffsetX + nPosX;
+      const int nBottom = pTile->ptCompArray[i].nOffsetY + nPosY;
       if (nLeft >= tClip.left && nLeft < tClip.right && nBottom >= tClip.top && nBottom < tClip.bottom) {
         const int nTop = nBottom - 32;
         bDrawn = 1;
         const int nRight = nLeft + 32;
-        glBlocks::LoadWallSubtileTexture(&pTile->pSubTiles[i]);
+        glBlocks::LoadWallSubtileTexture(&pTile->ptCompArray[i]);
         gGlidePerspectiveVertexBuffer[0].fX = (float)nLeft;
         gGlidePerspectiveVertexBuffer[0].fY = (float)nTop;
         gGlidePerspectiveVertexBuffer[1].fX = (float)nLeft;
@@ -1270,8 +1270,8 @@ BOOL __fastcall DrawShadowTilePerspective(D2TileLibraryEntryStrc * pTile, int32_
     nPosX <<= 13;
     nPosY <<= 13;
     for (int nSubtileIdx = 0; nSubtileIdx < pTile->nSubTiles; ++nSubtileIdx) {
-      const int nSubtileCol = pTile->pSubTiles[nSubtileIdx].nOffsetX >> 5;
-      const int nSubtileRow = (pTile->pSubTiles[nSubtileIdx].nOffsetY + 0x60) >> 5;
+      const int nSubtileCol = pTile->ptCompArray[nSubtileIdx].nOffsetX >> 5;
+      const int nSubtileRow = (pTile->ptCompArray[nSubtileIdx].nOffsetY + 0x60) >> 5;
       const int nCornerX = ((nSubtileCol + nSubtileRow * 2) << 16) - 0x38000;
       const int nCornerY = (((nSubtileRow << nOne) - nSubtileCol) << 16) + 0x18000;
       const int nStartY = nPosY + nCornerY;
@@ -1294,7 +1294,7 @@ BOOL __fastcall DrawShadowTilePerspective(D2TileLibraryEntryStrc * pTile, int32_
 
       if (GLIDE_VERTEX_IN_BOUNDS(gaGlidePerspectiveVertices[0], tBounds)) {
 draw_subtile:
-        glBlocks::LoadWallSubtileTexture(&pTile->pSubTiles[nSubtileIdx]);
+        glBlocks::LoadWallSubtileTexture(&pTile->ptCompArray[nSubtileIdx]);
         const float fScreenXOffset = (float)nScreenXOffset;
         D2GlideVertexStrc* pVertex = gaGlidePerspectiveVertices;
         int nRowY = nStartY;
@@ -1357,9 +1357,9 @@ static BOOL __thiscall sDrawWallTileSimple(int32_t nScreenPanels, D2TileLibraryE
     sCalcScreenBounds(0, nScreenPanels, &tBounds, nullptr);
     nPosY += 0x20;
     for (int i = 0; i < pTile->nSubTiles; i++) {
-      int nSubtileX = pTile->pSubTiles[i].nOffsetX;
+      int nSubtileX = pTile->ptCompArray[i].nOffsetX;
       int nScreenX = nPosX + nSubtileX;
-      int nScreenY = pTile->pSubTiles[i].nOffsetY + nPosY;
+      int nScreenY = pTile->ptCompArray[i].nOffsetY + nPosY;
       if (nScreenX >= tBounds.left && nScreenX < tBounds.right && nScreenY >= tBounds.top && nScreenY < tBounds.bottom) {
         int nColumn = nSubtileX >> 5;
         D2GfxLightStrc dwColor0 = pColorTable[nColumn];
@@ -1367,7 +1367,7 @@ static BOOL __thiscall sDrawWallTileSimple(int32_t nScreenPanels, D2TileLibraryE
         int nTopY = nScreenY - 0x20;
         int nRightX = nScreenX + 0x20;
         bDrawn = 1;
-        glBlocks::LoadWallSubtileTexture(&pTile->pSubTiles[i]);
+        glBlocks::LoadWallSubtileTexture(&pTile->ptCompArray[i]);
         gGlidePerspectiveVertexBuffer[0].fX = (float)nScreenX;
         gGlidePerspectiveVertexBuffer[0].fY = (float)nTopY;
         gGlidePerspectiveVertexBuffer[1].fX = (float)nScreenX;
@@ -1403,8 +1403,8 @@ static int32_t __stdcall DrawWallTilePerspective(D2TileLibraryEntryStrc * pTile,
     }
 
     for (int i = 0; i < pTile->nSubTiles; ++i) {
-        int nCol = pTile->pSubTiles[i].nOffsetX >> 5;
-        int nHeight = pTile->pSubTiles[i].nOffsetY;
+        int nCol = pTile->ptCompArray[i].nOffsetX >> 5;
+        int nHeight = pTile->ptCompArray[i].nOffsetY;
         if (nCol < 0 || nCol > 4) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1bc);
             exit(-1);
@@ -1447,7 +1447,7 @@ static int32_t __stdcall DrawWallTilePerspective(D2TileLibraryEntryStrc * pTile,
             int nMixG = (uint8_t)(((uint8_t)(aColors[2] >> 8) + (uint8_t)(aColors[0] >> 8)) >> 1);
             int nMixB = (uint8_t)(((uint8_t)aColors[2] + (uint8_t)aColors[0]) >> 1);
             aColors[1] = (((((nMixA << 8) + nMixR) << 8) + nMixG) << 8) + nMixB;
-            glBlocks::LoadWallSubtileTexture(&pTile->pSubTiles[i]);
+            glBlocks::LoadWallSubtileTexture(&pTile->ptCompArray[i]);
 
             float fXOffset = (float)nScreenXOffset;
             for (int nRow = 0; nRow < 5; ++nRow) {

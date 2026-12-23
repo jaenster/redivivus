@@ -436,7 +436,7 @@ int32_t __fastcall GetPlayerTradeTickOrBusy(::UNIT * pPlayer) {
       }
 
       pPlayerData = D2Common::Units::GetPlayerData(pPlayer);
-      return pPlayerData->bCutscenePending;
+      return pPlayerData->bBusy;
     }
 
     return 0;
@@ -445,12 +445,12 @@ int32_t __fastcall GetPlayerTradeTickOrBusy(::UNIT * pPlayer) {
 // 1.14d mac: 001f7953
 void __fastcall ClearCutsceneFlag(::UNIT * pUnit) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-    if (!pPlayerData->bCutscenePending) {
+    if (!pPlayerData->bBusy) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c7);
       exit(-1);
     }
 
-    pPlayerData->bCutscenePending = 0;
+    pPlayerData->bBusy = 0;
 }
 
 // 1.14d mac: 001f79a1
@@ -702,7 +702,7 @@ uint32_t __fastcall CheckItemMovePermission(::SGAMEDATA * pGame, ::UNIT * pUnit,
         case UNIT_MONSTER:
           return Monster::MonsterAI::NpcStateIsntZero(pInteractUnit, pUnit);
       }
-    } else if (D2Common::Units::GetPlayerData(pUnit)->bCutscenePending) {
+    } else if (D2Common::Units::GetPlayerData(pUnit)->bBusy) {
       return 0;
     }
 

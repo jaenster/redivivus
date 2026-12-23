@@ -27,8 +27,8 @@ struct D3DTextureCacheNodeStrc {
     /* 0x04 */ struct D2GfxCellNodeStrc * pAssociatedTilePtr; // the cel frame whose texture this node holds
     /* 0x08 */ int32_t nTileSlotIndex; // its D2GfxCellNodeStrc::aModes slot
     /* 0x0C */ void * pPalette;
-    /* 0x10 */ struct IDirectDrawSurface7 * pSurface;
-    /* 0x14 */ struct IDirect3DTexture2 * pTexture;
+    /* 0x10 */ struct IDirectDrawSurface7 * lpddsDeviceSurface;
+    /* 0x14 */ struct IDirect3DTexture2 * lptexDevice;
     /* 0x18 */ struct D3DTextureCacheNodeStrc * pNext;
     /* 0x1C */ struct D3DTextureCacheNodeStrc * pPrev;
 };
@@ -37,8 +37,8 @@ struct D3DTextureCacheNodeStrc {
 #ifndef D2_DEFINED_D3DTextureCacheStrc
 #define D2_DEFINED_D3DTextureCacheStrc
 struct D3DTextureCacheStrc {
-    /* 0x00 */ int nMaxNodes;
-    /* 0x04 */ int nUsedCount;
+    /* 0x00 */ int nMaxNumItems;
+    /* 0x04 */ int nNumItems;
     /* 0x08 */ struct D3DTextureCacheNodeStrc * pUsedHead;
     /* 0x0C */ struct D3DTextureCacheNodeStrc * pUsedTail;
     /* 0x10 */ struct D3DTextureCacheNodeStrc * pFreeHead;

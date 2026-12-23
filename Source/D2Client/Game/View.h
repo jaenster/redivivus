@@ -35,7 +35,7 @@ uint8_t * * __stdcall AllocPalettePointerTable2(uint32_t nDim, int32_t nSteps);
 void __fastcall FreePalettePointerTable2(LPVOID pMemory);
 void __stdcall InitLookupTables();
 void __stdcall FreeDC6Images();
-// Frees all five global palette lookup tables (sgpGouraudTblX, sgpGouraudTblY, gpViewPalByteTable16x32, gpViewPalPointerTable32x32, gpViewPalByteTable32x40) via D2MemVirtualFree, NULLs them, resets gnSoundShakeVolume to 0, and calls FreeDC6Images. Halts with an internal error if any table is NULL while an earlier one is not.
+// Frees all five global palette lookup tables (sgpGouraudTblX, sgpGouraudTblY, sgpGouraudTblXVal, gpSubtileGouraudTbl, gpTileGouraudTbl) via D2MemVirtualFree, NULLs them, resets gnSoundShakeVolume to 0, and calls FreeDC6Images. Halts with an internal error if any table is NULL while an earlier one is not.
 void __stdcall FreeLookupTables();
 // @sourcefile .\GAME\View.cpp
 void __fastcall FreeGameView(struct TVIEWDATA * pGameView);

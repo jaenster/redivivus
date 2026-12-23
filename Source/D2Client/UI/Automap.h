@@ -56,9 +56,9 @@ struct D2AutomapFileEntryStrc {
     /* 0x04 */ int nTileCount;
     /* 0x08 */ int nMapType;
     /* 0x0C */ uint32_t dwFloorSize; // read from the .map file with a 4-byte ReadFile (LoadLayerFromFile)
-    /* 0x10 */ uint32_t dwWallDataSize; // read from the .map file with a 4-byte ReadFile (LoadLayerFromFile)
-    /* 0x14 */ uint32_t dwObjectDataSize; // read from the .map file with a 4-byte ReadFile (LoadLayerFromFile)
-    /* 0x18 */ uint32_t dwExtraDataSize; // read from the .map file with a 4-byte ReadFile (LoadLayerFromFile)
+    /* 0x10 */ uint32_t dwWallsSize; // read from the .map file with a 4-byte ReadFile (LoadLayerFromFile)
+    /* 0x14 */ uint32_t dwUnitsSize; // read from the .map file with a 4-byte ReadFile (LoadLayerFromFile)
+    /* 0x18 */ uint32_t dwExtraSize; // read from the .map file with a 4-byte ReadFile (LoadLayerFromFile)
     /* 0x1C */ void * pFloorData; // serialized floor cells (SaveCurrentLayer); written after the header by sSaveLayerToFile, not stored in the file
     /* 0x20 */ void * pWallData; // serialized wall cells; save side only
     /* 0x24 */ void * pObjectData; // serialized object cells; save side only

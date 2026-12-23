@@ -251,7 +251,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) CMDPARAMS {
 #ifndef D2_DEFINED_D2AiParamStrc
 #define D2_DEFINED_D2AiParamStrc
 struct D2AiParamStrc {
-    /* 0x00 */ struct D2AiGeneralStrc * pMonsterAiGeneral;
+    /* 0x00 */ struct D2AiGeneralStrc * ptAi;
     /* 0x04 */ void (__fastcall *fpAiFunction)(::SGAMEDATA *, struct UNIT *, struct D2AiParamStrc *);
     /* 0x08 */ struct UNIT * pTarget;
     /* 0x0C */ int field_0xC;
@@ -1041,7 +1041,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GfxDataStrc {
     /* 0x10 */ int nMode; // Animation mode index
     /* 0x14 */ int nOverlayId; // Overlay texture ID (used for UNIT_ROOMTILE/overlays)
     /* 0x18 */ union {
-        /* 0x18 */ uint32_t nUnitToken; // Four-character COF token for the unit, the first of the token group with nCompositToken / nArmorToken / nModeToken. GetUnitToken @004daa00 returns it in EAX as a dword (MOV EAX,[EAX+0x10] / [EAX+0x20]); it was typed void * and its one caller round-tripped the dword through a float conversion.
+        /* 0x18 */ uint32_t dwUnitToken; // Four-character COF token for the unit, the first of the token group with nCompositToken / nArmorToken / nModeToken. GetUnitToken @004daa00 returns it in EAX as a dword (MOV EAX,[EAX+0x10] / [EAX+0x20]); it was typed void * and its one caller round-tripped the dword through a float conversion.
         /* 0x18 */ char szUnitToken[4]; // the same token read byte by byte: sLoadDC6 @005fe610 builds the path from the bytes at +0x18..+0x1a (MOVZX byte loads)
     };
     /* 0x1C */ union {
@@ -1052,7 +1052,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GfxDataStrc {
     /* 0x24 */ uint32_t nModeToken; // Mode token (from gPlrModeTokens/gMonModeTokens/gObjModeTokens)
     /* 0x28 */ uint32_t nWeaponClass; // Weapon class / COF weapon configuration index
     /* 0x2C */ char * szFilename; // DC6/COF filename pointer (used for overlays: pTxtOverlay.Filename)
-    /* 0x30 */ uint32_t nFrameCount; // frames in the loaded sprite: SPRITECACHE_FindByHash copies it from the cache entry byte +0x24; sCalcSpriteBounds halts (line 0x5df) when the requested frame exceeds it
+    /* 0x30 */ uint32_t dwCelsPerDirection; // frames in the loaded sprite: SPRITECACHE_FindByHash copies it from the cache entry byte +0x24; sCalcSpriteBounds halts (line 0x5df) when the requested frame exceeds it
     /* 0x34 */ struct DC6 * pDC6; // DC6 sprite file pointer
     /* 0x38 */ int bLoaded; // Sprite loaded/valid flag
     /* 0x3C */ struct DC6Block * hCel; // DC6 frame block (specific frame data, loaded by sprite cache)
@@ -2077,7 +2077,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2IniConfigStrc {
     /* 0x25D */ char szGameDescription[256];
     /* 0x35D */ bool bSKIPTOBNET;
     /* 0x35E */ uint8_t nScreenToShow;
-    /* 0x35F */ bool bMainMenuEntered; // set once the main menu has been entered (after the intro, or on SKIPTOBNET); MainMenus halts if already set
+    /* 0x35F */ bool bShownLogo; // set once the main menu has been entered (after the intro, or on SKIPTOBNET); MainMenus halts if already set
     /* 0x360 */ uint8_t padding_0x360;
     /* 0x361 */ char szChannel[32]; // current chat channel
     /* 0x381 */ char szFirstChannel[32]; // first channel joined; listed first in the channel dialog
@@ -2551,7 +2551,7 @@ struct D2MonsterUModHandlerRowStrc {
 struct D2NET_CLIENT_D2GS_ServerToClient {
     /* 0x00 */ void (__fastcall *fpIncomingHandler)(char *);
     /* 0x04 */ int32_t nExpectedSize;
-    /* 0x08 */ void (__fastcall *fpIncomingHandlerUnit)(struct UNIT *, char *);
+    /* 0x08 */ void (__fastcall *pfProcessUnit)(struct UNIT *, char *);
 };
 #endif // D2_DEFINED_D2NET_CLIENT_D2GS_ServerToClient
 #ifndef D2_DEFINED_D2NpcCashTabStrc
@@ -3256,7 +3256,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2UiPartyStrc {
 #define D2_DEFINED_D2UnderMouseStrc
 struct D2UnderMouseStrc {
     /* 0x00 */ uint32_t flags;
-    /* 0x04 */ struct UNIT * pPlayer;
+    /* 0x04 */ struct UNIT * hUnit;
     /* 0x08 */ struct UNIT * hSelected;
     /* 0x0C */ uint32_t nX;
     /* 0x10 */ uint32_t nY;

@@ -185,7 +185,7 @@ TEST_CASE("d2common: a crypt room's logical regions tile its grid and answer the
             }
         }
         // FillTileGridFlags gave each wall tile the region of its tile.
-        D2DrlgRoomTilesStrc * pTiles = &pRoomEx->pRoomTiles->sRoomTiles;
+        D2DrlgRoomTilesStrc * pTiles = &pRoomEx->ptDrlgTiles->sRoomTiles;
         for (int i = 0; i < pTiles->nWallTilesCount; ++i) {
             D2DrlgTileDataStrc * w = &pTiles->pWallTiles[i];
             if (w->nPosX < 0 || w->nPosY < 0 || w->nPosX > nW || w->nPosY > nH) {
@@ -538,7 +538,7 @@ TEST_CASE("d2common: loaded rooms report their rects and minimap corners and the
                 CHECK(strcmp(szFile, "None") == 0);
                 CHECK(Dun::DrlgRoomCheckLOSDraw(pRoom) == (pRoomEx->nPresetType == 1 ? 1u : 0u));
             }
-            const int nShadows = pRoomEx->pRoomTiles->nShadows;
+            const int nShadows = pRoomEx->ptDrlgTiles->nShadows;
             CHECK(Drlg::RoomTile::GetRoomShadowCount(pRoom) == nShadows);
             CHECK(Drlg::RoomTile::GetRoomShadowCount(pRoom) >= 0);
             CHECK(Dun::Is0x44Above2(pRoom) == (uint32_t)(pRoomEx->fRoomStatus >= 3));

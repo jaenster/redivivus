@@ -102,7 +102,7 @@ extern uint32_t gbGlidePerspectiveMode;
 extern uint32_t gnGlideSpriteSecondaryTMUEnabled;
 extern uint32_t gnGlideTMUIndex;
 extern uint8_t * sgpbDecompressionBuffer;
-extern void * gpGlideSpritePixelBuffer;
+extern void * sgpbHighlightBuffer;
 extern GrTexInfo gTexInfoDebugFontGlide;
 extern GrTexInfo gTexInfoBlocks0Glide;
 extern GrTexInfo gTexInfoBlocks1Glide;

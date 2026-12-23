@@ -228,7 +228,7 @@ TEST_CASE("d2common: a missile's circular path has 77 points and its direct path
 
     // Direct: 100 subtiles or more on one axis is too far (sBuildDirectPathToTarget).
     p->eType = 4;
-    p->pTargetUnit = nullptr;
+    p->hTarget = nullptr;
     p->tTargetCoord = Pt(nX0 + 100, nY0);
     CHECK(Dyn::CalcPath(p, pMissile, 0) == 0);
     CHECK((p->dwFlags & 0x20) == 0);
@@ -289,7 +289,7 @@ TEST_CASE("d2common: path acceleration clamps the velocity to its maximum and to
     const int nY0 = D2cY(pMissile);
 
     p->eType = 4;
-    p->pTargetUnit = nullptr;
+    p->hTarget = nullptr;
     p->tTargetCoord = Pt(nX0 + 7, nY0);
     REQUIRE(Dyn::CalcPath(p, pMissile, 0) == 1);
     p->dwVelocity = 0x100;

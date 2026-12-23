@@ -547,7 +547,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdWardenDataStrc {
 struct D2NET_CLIENT_D2GS_ServerToClient {
     /* 0x00 */ void (__fastcall *fpIncomingHandler)(char *);
     /* 0x04 */ int32_t nExpectedSize;
-    /* 0x08 */ void (__fastcall *fpIncomingHandlerUnit)(struct UNIT *, char *);
+    /* 0x08 */ void (__fastcall *pfProcessUnit)(struct UNIT *, char *);
 };
 
 #endif // D2_DEFINED_D2NET_CLIENT_D2GS_ServerToClient

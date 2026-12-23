@@ -117,7 +117,7 @@ void __stdcall DrawTileSubBlocks(D2TileLibraryEntryStrc * pTileEntry, uint8_t * 
 
     do {
       short int* pSubtile;
-      pSubtile = &pTileEntry->pSubTiles[nSubBlockIdx].nOffsetX;
+      pSubtile = &pTileEntry->ptCompArray[nSubBlockIdx].nOffsetX;
       pbDstRow = pbDstBuf + ((int)*pSubtile + pSubtile[1] * 0x100);
       if (pSubtile[4] & 1U) {
         if (pSubtile[4] & 4U) {
@@ -225,7 +225,7 @@ void __fastcall LoadWallSubtileTexture(D2GroundSubTileStrc * pSubTile) {
     } else {
       FxU32 startAddress;
       if (!nTexCacheIdx) {
-        sDecodeRLEBlock(pSubTile->pPixelData, (uint8_t*)gpGlBlocksWallBuffer);
+        sDecodeRLEBlock(pSubTile->ptData, (uint8_t*)gpGlBlocksWallBuffer);
         const int nNewIndex = glSubtileCache::EnsureCapacity(&gGlideSubtileTextureCache);
         pSubTile->nTextureCacheIndex = (short int)nNewIndex;
         nNodeIdx0 = (short int)nNewIndex - 1;
@@ -264,7 +264,7 @@ void __fastcall ReleaseTileTextures(D2TileLibraryEntryStrc * pTile) {
 
     do {
       short int nSubtileCacheIdx;
-      nSubtileCacheIdx = pTile->pSubTiles[nSubBlockIdx].nTextureCacheIndex;
+      nSubtileCacheIdx = pTile->ptCompArray[nSubBlockIdx].nTextureCacheIndex;
       if (nSubtileCacheIdx > 0) {
         glSubtileCache::InvalidateByIndex(&gGlideSubtileTextureCache, (int)(short int)(nSubtileCacheIdx - 1));
       }

@@ -22,7 +22,7 @@ struct D2PoolManagerStrc;
 struct D2CelDataHashEntryStrc {
     /* 0x00 */ uint32_t nBucket;
     /* 0x04 */ char szFileName[32];
-    /* 0x24 */ void * pData;
+    /* 0x24 */ void * lpBlock;
     /* 0x28 */ struct D2CelDataHashEntryStrc * pPrev;
     /* 0x2C */ struct D2CelDataHashEntryStrc * pNext;
 };

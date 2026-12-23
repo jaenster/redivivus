@@ -40,8 +40,8 @@ struct D3DFloorCacheNodeStrc {
 #ifndef D2_DEFINED_D3DFloorCacheStrc
 #define D2_DEFINED_D3DFloorCacheStrc
 struct D3DFloorCacheStrc {
-    /* 0x00 */ int nMaxNodes;
-    /* 0x04 */ int nUsedCount;
+    /* 0x00 */ int nMaxNumItems;
+    /* 0x04 */ int nNumItems;
     /* 0x08 */ struct D3DFloorCacheNodeStrc * pUsedHead;
     /* 0x0C */ struct D3DFloorCacheNodeStrc * pUsedTail;
     /* 0x10 */ struct D3DFloorCacheNodeStrc * pFreeHead;

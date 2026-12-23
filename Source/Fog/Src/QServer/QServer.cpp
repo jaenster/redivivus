@@ -1118,7 +1118,7 @@ D2QServerStrc * __stdcall QSInit(eD2GSConnectionType neD2GSConnectionType, int n
     pQServer->nClientBucketCount = TokenHashMapBucketSize;
     pQServer->nClientHashMask = nTokenBucketMask;
     pQServer->nIpConnCountModulo = gnQServerIpConnCountModulo;
-    pQServer->bUseDedicatedIoWorkers = gbQServerUseDedicatedIoWorkers;
+    pQServer->readInThread = gbQServerUseDedicatedIoWorkers;
     pQServer->nClientBucketCountForScan = TokenHashMapBucketSize;
     pQServer->pQServerClientList = (D2QServerClientConnectionStrc**)D2_ALLOC_AT(TokenHashMapBucketSize * sizeof(D2QServerClientConnectionStrc*), ".\\Src\\QServer\\QServer.cpp", 0x9f);
     memset(pQServer->pQServerClientList, 0, TokenHashMapBucketSize * sizeof(D2QServerClientConnectionStrc*));

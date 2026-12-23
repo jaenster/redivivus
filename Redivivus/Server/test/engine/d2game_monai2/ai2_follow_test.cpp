@@ -122,7 +122,7 @@ TEST_CASE("ai2 follow: the hireable think follows a far owner and fights beside 
         D2AiGeneralStrc * pAi = AiOf(pMon);
         REQUIRE(pAi != nullptr);
         AI::AttachCorrectAiFuncToMonster(f.Game(), pMon, pAi, 4);
-        REQUIRE(V(pAi->fpFunction) == &AI::ThinkHireable);
+        REQUIRE(V(pAi->pfnAi) == &AI::ThinkHireable);
         // A hostile monster beside the owner for it to fight.
         UNIT * pFoe = f.Spawn(0, -3, 2, 0x2c40 + (uint32_t)nDx);
         const int nStart = Distance(pMon, f.Player());
@@ -138,7 +138,7 @@ TEST_CASE("ai2 follow: the hireable think follows a far owner and fights beside 
             }
         }
         // It keeps its think (the owner is a player) and closes on a far owner.
-        CHECK(V(pAi->fpFunction) == &AI::ThinkHireable);
+        CHECK(V(pAi->pfnAi) == &AI::ThinkHireable);
         if (nStart > 24) {
             CHECK(nClosest < nStart);
         }
@@ -154,12 +154,12 @@ TEST_CASE("ai2 follow: the hireable think without a player owner hands over to t
     REQUIRE(pMon != nullptr);
     D2AiGeneralStrc * pAi = AiOf(pMon);
     AI::AttachCorrectAiFuncToMonster(f.Game(), pMon, pAi, 4);
-    REQUIRE(V(pAi->fpFunction) == &AI::ThinkHireable);
+    REQUIRE(V(pAi->pfnAi) == &AI::ThinkHireable);
     // ThinkHireable with no owner: special state 6 (5 only for the rogue scout), whose think is
     // ThinkSpecialHireNoOwner in arrSpecialStateAiList.
     f.Run(40);
     CHECK(V(pAi->nFunctionId) == 6);
-    CHECK(V(pAi->fpFunction) == &AI::ThinkSpecialHireNoOwner);
+    CHECK(V(pAi->pfnAi) == &AI::ThinkSpecialHireNoOwner);
 }
 
 TEST_CASE("ai2 follow: over many seeds the walking behaviours take their rarer arms soundly") {

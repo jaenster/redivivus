@@ -24,8 +24,8 @@ struct IDirectDrawSurface7;
 
 extern unsigned int gnD3DTextureCacheBlockSize;
 extern uint16_t g_Palette16Bit[256];
-extern D3DSubtileCacheStrc gD3DSubtileTextureCache;
-extern D3DFloorCacheStrc gD3DFloorTextureCache;
+extern D3DSubtileCacheStrc gtSubtileCache;
+extern D3DFloorCacheStrc gtFloorCache;
 extern int gnD3DTextureCacheCount;
 extern IDirectDrawSurface7 * g_pD3DSurfaceBackbuffer;
 extern IDirect3DDevice * g_pD3DDevice;

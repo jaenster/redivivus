@@ -257,7 +257,7 @@ D2DynamicPathStrc.pRoom backref # room the unit occupies
 D2DynamicPathStrc.pRoomNext ref stale # the room the unit left (+0x20; written 0x64faa9, 0x64fb5c, 0x64fc4b with the old pRoom, cleared only by ResetNextRoom 0x648ab6 from GetTargetRoom). FreeRoom 0x61a840 leaves it in units that left the room before, so it keeps a freed room's address; GetTargetRoom 0x5545c0 only compares it with the act's rooms (0x554601-0x55460d) and never reads through it. A room allocated at that address later is the one 1.14d then finds (UpdateRoomClientVisibility 0x5546a1, InitUnitForClient 0x53843a): the recording names it, ours dangles or names the room our allocator put there; where 1.14d's dangles and ours names a room, ours is pointed at an address no room has
 D2DynamicPathStrc.pServerPath client # header: server path copy synced by SyncPathFromServer (client)
 D2DynamicPathStrc.hUnit unit # unit that owns this path
-D2DynamicPathStrc.pTargetUnit unit stale # +0x58, the path's target; SetTarget 0x648b90 stores it with its type and GUID (+0x5c, +0x60), SetSP1 0x648aea clears it. Nothing clears it when the target unit is freed, so it keeps a freed unit's address. Readers: GetTarget 0x553490 looks the stored type and GUID up and clears it when that unit is not at this address (compares only, never reads through it); GetTargetEx 0x553540, ProcessUnitMovement 0x554ca0 (then AdvanceUnitAlongPath, sCheckIfTargetReached 0x6503f0, GetMissileTargetPosition 0x679250) and the guided missile call GetTarget first; sGetPathCount 0x5a6290 compares it with pLastTarget, sAddGamePathCount 0x5a63f0 and sCalcMovementStep 0x65074c test it for null, sCheckSwitchTarget 0x5dd553 saves it and restores it with SetTarget, which reads the saved unit's type and GUID through it; the client's readers (PeriodicPathRecalc 0x649210 from UpdateUnitNameplate, HasReachedTarget) run on client units. CalcPath 0x649970 and its helpers read through it, and sGetPathCount and a missile's StepAndCreateTrailEffects (AdvanceUnitAlongPath) reach a reader without GetTarget, so a stale target there would be read through: in every recording a freed target was read only by GetTarget (the leave frame, the freed player), never through. The recording names the unit 1.14d's allocator put at the address, ours dangles or names another (rec7 game 1: a monster no reader reached while its target was freed, Mac only). A replay reports each read through it that finds a freed unit, another unit or none as a red finding of its frame (Redivivus/Replay/ReplayStale.h, the sites in Source/D2Common/StaleRead.h)
+D2DynamicPathStrc.hTarget unit stale # +0x58, the path's target; SetTarget 0x648b90 stores it with its type and GUID (+0x5c, +0x60), SetSP1 0x648aea clears it. Nothing clears it when the target unit is freed, so it keeps a freed unit's address. Readers: GetTarget 0x553490 looks the stored type and GUID up and clears it when that unit is not at this address (compares only, never reads through it); GetTargetEx 0x553540, ProcessUnitMovement 0x554ca0 (then AdvanceUnitAlongPath, sCheckIfTargetReached 0x6503f0, GetMissileTargetPosition 0x679250) and the guided missile call GetTarget first; sGetPathCount 0x5a6290 compares it with pLastTarget, sAddGamePathCount 0x5a63f0 and sCalcMovementStep 0x65074c test it for null, sCheckSwitchTarget 0x5dd553 saves it and restores it with SetTarget, which reads the saved unit's type and GUID through it; the client's readers (PeriodicPathRecalc 0x649210 from UpdateUnitNameplate, HasReachedTarget) run on client units. CalcPath 0x649970 and its helpers read through it, and sGetPathCount and a missile's StepAndCreateTrailEffects (AdvanceUnitAlongPath) reach a reader without GetTarget, so a stale target there would be read through: in every recording a freed target was read only by GetTarget (the leave frame, the freed player), never through. The recording names the unit 1.14d's allocator put at the address, ours dangles or names another (rec7 game 1: a monster no reader reached while its target was freed, Mac only). A replay reports each read through it that finds a freed unit, another unit or none as a red finding of its frame (Redivivus/Replay/ReplayStale.h, the sites in Source/D2Common/StaleRead.h)
 
 # == D2GfxInfoUnkStrc ==
 D2GfxInfoUnkStrc.pCofDataArray client # client COF cache
@@ -375,7 +375,7 @@ D2PetListStrc.pPets own # pet list head: alloc PlayerPets.cpp:240 / free PlayerP
 D2TradeItemUidPairStrc.pNext link # list owned through D2TradeRecordStrc.pUidPairList
 
 # == D2AiGeneralStrc ==
-D2AiGeneralStrc.fpFunction func # AI function
+D2AiGeneralStrc.pfnAi func # AI function
 D2AiGeneralStrc.pCmdCurrent own # AI command list head: alloc AiGeneral.cpp:130 / free sFreeAiCmds AiGeneral.cpp:739
 D2AiGeneralStrc.pCmdLast link # tail of pCmdCurrent list
 D2AiGeneralStrc.pGame backref # game
@@ -447,7 +447,7 @@ when DRLG_ROOM.pRoomExData on nPresetType 1->pRoomExDataOutdoorRoom 2->pRoomExDa
 DRLG_ROOM.pRoomExNext link # next RoomEx in DRLG_LEVEL.ptRoomFirst list
 DRLG_ROOM.pRoom link # active room, owned by ACT.pRoom list; NULL when not tiled (DrlgRoom.cpp:1080, Drlg.cpp:502)
 DRLG_ROOM.pRoomTileNodes own # alloc DrlgRoom.cpp:998 sAllocRoomTile / free DrlgRoom.cpp:473 FreeDrlgRoomTile
-DRLG_ROOM.pRoomTiles own # alloc RoomTile.cpp:1048 AllocRoomTileGrid / free RoomTile.cpp:1149 FreeRoomTilesAll
+DRLG_ROOM.ptDrlgTiles own # alloc RoomTile.cpp:1048 AllocRoomTileGrid / free RoomTile.cpp:1149 FreeRoomTilesAll
 DRLG_ROOM.ptDrlgLevel backref # parent level
 DRLG_ROOM.pPresetUnit own # list head, alloc DrlgRoom.cpp:1048 / free loop DrlgRoom.cpp:1158 FreeDrlgRoomEx2
 DRLG_ROOM.pDrlgCoordList own # alloc DrlgLogic.cpp:215/441/600 / free DrlgLogic.cpp:260 FreeDrlgCoordList
@@ -468,9 +468,9 @@ D2RoomCollisionGridStrc.pMapStart own_array len=tCoords.nSizeGameX*tCoords.nSize
 D2RoomCoordListStrc.pNext link # list owned by D2DrlgCoordListStrc.pCoord (free loop DrlgLogic.cpp:252)
 
 # == D2TileLibraryEntryStrc ==
-D2TileLibraryEntryStrc.pSubTiles infra # DT1 subtile block read from file (tile library cache)
+D2TileLibraryEntryStrc.ptCompArray infra # DT1 subtile block read from file (tile library cache)
 D2TileLibraryEntryStrc.szFilePath infra # DT1 file path
-D2TileLibraryEntryStrc.pLruNode infra # sprite-cache LRU node
+D2TileLibraryEntryStrc.ptLRUCache infra # sprite-cache LRU node
 
 # == D2TileLibraryHashStrc ==
 D2TileLibraryHashStrc.pNodes infra # tile library hash buckets
@@ -513,7 +513,7 @@ D2DrlgCoordListStrc.sCoordIndexGrid identities # each cell holds the D2RoomCoord
 D2DrlgCoordListStrc.pCoord own # array of nListSize (DrlgLogic.cpp:229/628) or pushed node list (DrlgLogic.cpp:387); one object + pNext chain is the safe walk; free DrlgLogic.cpp:256
 
 # == D2GroundSubTileStrc ==
-D2GroundSubTileStrc.pPixelData infra # DT1 pixel data
+D2GroundSubTileStrc.ptData infra # DT1 pixel data
 
 # == D2LRUCacheNodeStrc ==
 D2LRUCacheNodeStrc.pBuf infra # LRU cache buffer

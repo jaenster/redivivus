@@ -126,7 +126,7 @@ void __fastcall AllocAndCompress(uint32_t * pRawData, int bIsRaw) {
     }
 
     pSubTileEntry->wDataLength = (uint16_t)nDataLength;
-    pSubTileEntry->pPixelData = pPixelData;
+    pSubTileEntry->ptData = pPixelData;
 }
 
 void __fastcall ConvertToIndexed(D2GroundSubTileStrc * pComp8, D2GroundSubTileStrc * pComp24, uint32_t dwColorKey, pfnRGBToPaletteIndex pfnGetPaletteIndex) {
@@ -144,13 +144,13 @@ void __fastcall ConvertToIndexed(D2GroundSubTileStrc * pComp8, D2GroundSubTileSt
     } else if (!pComp24) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x83);
       exit(-1);
-    } else if (!pComp24->pPixelData) {
+    } else if (!pComp24->ptData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x84);
       exit(-1);
     } else {
-      memcpy(pComp8, pComp24, offsetof(D2GroundSubTileStrc, pPixelData));
+      memcpy(pComp8, pComp24, offsetof(D2GroundSubTileStrc, ptData));
       pComp8->wFormat &= 0xfffe;
-      pComp8->pPixelData = 0;
+      pComp8->ptData = 0;
       pComp8->wDataLength = 0;
       nSize = pComp24->wDataLength / 3;
       if (!nSize) {
@@ -161,7 +161,7 @@ void __fastcall ConvertToIndexed(D2GroundSubTileStrc * pComp8, D2GroundSubTileSt
         exit(-1);
       } else {
         pDstIdx = (uint8_t*)D2_ALLOC_AT(nSize, ".\\SRC\\SubTile.cpp", 0x90);
-        pComp8->pPixelData = pDstIdx;
+        pComp8->ptData = pDstIdx;
         if (!pDstIdx) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x91);
           exit(-1);
@@ -170,8 +170,8 @@ void __fastcall ConvertToIndexed(D2GroundSubTileStrc * pComp8, D2GroundSubTileSt
         memset(pDstIdx, 0, nSize);
         pComp8->wFormat |= 1;
         pComp8->wDataLength = (uint16_t)nSize;
-        pDstIdx = pComp24->pPixelData;
-        pSrcRGB = pComp8->pPixelData;
+        pDstIdx = pComp24->ptData;
+        pSrcRGB = pComp8->ptData;
         for (i = 0; i < (int)nSize; i++) {
           bColor = 0;
           if (*pDstIdx != ((uint8_t*)&dwColorKey)[0] || pDstIdx[1] != ((uint8_t*)&dwColorKey)[1] || pDstIdx[2] != ((uint8_t*)&dwColorKey)[2]) {
@@ -324,7 +324,7 @@ static void __stdcall sCompressIsometricShape(D2GroundSubTileStrc * pSubTileEntr
 
     memset(pNewData, 0, nSize);
     memcpy(pNewData, pDestBuffer, nSize);
-    pSubTileEntry->pPixelData = pNewData;
+    pSubTileEntry->ptData = pNewData;
     pSubTileEntry->wDataLength = (uint16_t)nSize;
     pSubTileEntry->wFormat |= 5;
     D2_FREE_AT(pDestBuffer, ".\\SRC\\SubTile.cpp", 0x176);
@@ -359,15 +359,15 @@ void __stdcall ExtractIsometricPixels(D2GroundSubTileStrc * pSubTileEntry, uint8
 
     pSubTileEntry->wFormat = 1;
     pSubTileEntry->wDataLength = 0x100;
-    pSubTileEntry->pPixelData = pPixelBuf;
+    pSubTileEntry->ptData = pPixelBuf;
 }
 
 static void __stdcall sCompressWithColorKey(pfnRGBToPaletteIndex pfnGetPaletteIndex, D2GroundSubTileStrc * pSrcSubTile, D2GroundSubTileStrc * pDstSubTile, PALETTEENTRY tColorKey) {
-    uint8_t* pPixels = (uint8_t*)ConvertRGBToIndexed((char*)pSrcSubTile->pPixelData, (uint32_t)pSrcSubTile->wDataLength, tColorKey, pfnGetPaletteIndex);
+    uint8_t* pPixels = (uint8_t*)ConvertRGBToIndexed((char*)pSrcSubTile->ptData, (uint32_t)pSrcSubTile->wDataLength, tColorKey, pfnGetPaletteIndex);
     if (IsBlockEmpty(pPixels)) {
       pDstSubTile->wFormat = 0;
       pDstSubTile->wDataLength = 0;
-      pDstSubTile->pPixelData = 0;
+      pDstSubTile->ptData = 0;
       D2_FREE_AT(pPixels, ".\\SRC\\SubTile.cpp", 0x1b8);
       return;
     }
@@ -382,7 +382,7 @@ static void __stdcall sCompressWithColorKey(pfnRGBToPaletteIndex pfnGetPaletteIn
 }
 
 void __fastcall RecompressExisting(D2GroundSubTileStrc * pSubTileEntry) {
-    uint8_t* pMemoryToFree = pSubTileEntry->pPixelData;
+    uint8_t* pMemoryToFree = pSubTileEntry->ptData;
     BOOL bIsEmpty = sCheckIfIsometricEmpty(pMemoryToFree);
     if (bIsEmpty) {
       sCompressIsometricShape(pSubTileEntry, (char*)pMemoryToFree);
@@ -412,11 +412,11 @@ void __fastcall CelCmpCompressAllFramesWithColorKey(D2TileLibraryEntryStrc * pSr
     }
 
     for (int iFrame = 0; iFrame < pSrcCelFile->nSubTiles; iFrame++) {
-      D2GroundSubTileStrc* pDstFrame = &pDstCelFile->pSubTiles[iFrame];
-      D2GroundSubTileStrc* pSrcFrameData = &pSrcCelFile->pSubTiles[iFrame];
+      D2GroundSubTileStrc* pDstFrame = &pDstCelFile->ptCompArray[iFrame];
+      D2GroundSubTileStrc* pSrcFrameData = &pSrcCelFile->ptCompArray[iFrame];
       *pDstFrame = *pSrcFrameData;
-      pDstFrame->pPixelData = nullptr;
-      if (pSrcFrameData->pPixelData) {
+      pDstFrame->ptData = nullptr;
+      if (pSrcFrameData->ptData) {
         sCompressWithColorKey((pfnRGBToPaletteIndex)pfnGetPaletteIndex, pSrcFrameData, pDstFrame, *(PALETTEENTRY*)&dwColorKey);
         if (pDstFrame->wFormat & 4) {
           ((uint8_t*)&pDstCelFile->field14_0x44)[2] |= 0x10;
@@ -428,7 +428,7 @@ void __fastcall CelCmpCompressAllFramesWithColorKey(D2TileLibraryEntryStrc * pSr
 // Hands each of the 0x400 three-byte pixels of an uncompressed subtile to pfnVisit, packed as
 // (p[2] << 16) + (p[1] << 8) + p[0]. Unreferenced in 1.14d.
 void __fastcall EnumPaletteColors(D2GroundSubTileStrc * pSubTile, void (__stdcall * pfnVisit)(uint32_t nColor)) {
-    uint8_t* pPixel = pSubTile->pPixelData;
+    uint8_t* pPixel = pSubTile->ptData;
     for (int i = 0; i < 0x400; i++) {
       pfnVisit((((pPixel[2] << 8) + pPixel[1]) << 8) + pPixel[0]);
       pPixel += 3;

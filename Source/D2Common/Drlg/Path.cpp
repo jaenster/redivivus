@@ -1174,7 +1174,7 @@ static int32_t sExtractPathFromResult2(D2PathTypeArg * pPathTypeArg, D2DrlgPathN
 // Already has a meaningful description.
 static int32_t sCheckSurroundingCollisions(D2PathTypeArg * pPathTypeArg) {
     eCollisionFlags eCollisionFlag;
-    if (!pPathTypeArg->ptPath->pTargetUnit) {
+    if (!pPathTypeArg->ptPath->hTarget) {
       return 1;
     }
 

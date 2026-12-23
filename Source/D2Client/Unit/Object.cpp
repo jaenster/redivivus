@@ -256,12 +256,12 @@ static fnObjectClientFn gpObjectClientFunctionDispatchTable[19] = {
 namespace D2Client::UNIT::Object {
 
 void __stdcall DialogFreeNpcInteractionDialog() {
-    if (!UI::npcmenu::gNpcMenuState.hDialogMainMenu) {
+    if (!UI::npcmenu::sgUIState.hDialogMainMenu) {
       return;
     }
 
-    UI::Dialog::FreeDialogStrc(UI::npcmenu::gNpcMenuState.hDialogMainMenu);
-    UI::npcmenu::gNpcMenuState.hDialogMainMenu = 0;
+    UI::Dialog::FreeDialogStrc(UI::npcmenu::sgUIState.hDialogMainMenu);
+    UI::npcmenu::sgUIState.hDialogMainMenu = 0;
 }
 
 // 1.14d mac: 0011eefb

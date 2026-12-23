@@ -230,13 +230,13 @@ TEST_CASE("d2common: c6 drlg compacting a room's roof tiles trims the array to t
     DRLG_ROOM * pPick = nullptr;
     for (DRLG_ROOM * r = pTown->ptRoomFirst; r && !pPick; r = r->pRoomExNext) {
         tAct.Load(r);
-        D2DrlgTileGridStrc * g = r->pRoomTiles;
+        D2DrlgTileGridStrc * g = r->ptDrlgTiles;
         if (g && g->nShadows >= 2 && !g->pAnimTiles && g->sRoomTiles.pRoofTiles) {
             pPick = r;
         }
     }
     REQUIRE(pPick != nullptr);
-    D2DrlgTileGridStrc * g = pPick->pRoomTiles;
+    D2DrlgTileGridStrc * g = pPick->ptDrlgTiles;
     const int n = g->nShadows;
     CHECK(g->sRoomTiles.nRoofTilesCount == n);
     std::vector<int> tX;

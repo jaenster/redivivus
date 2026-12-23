@@ -40,9 +40,9 @@ void __fastcall AddMercForHireToGlobalList(D2SCmdAddToMercenaryListStrc * pPacke
       return;
     }
 
-    for (int nMercSlot = 0; nMercSlot < (int)(sizeof(gNpcMenuState.aMercForHire) / sizeof(gNpcMenuState.aMercForHire[0])); nMercSlot++) {
-      if (!gNpcMenuState.aMercForHire[nMercSlot].bActive) {
-        D2MercForHire* pMercForHire = &gNpcMenuState.aMercForHire[nMercSlot];
+    for (int nMercSlot = 0; nMercSlot < (int)(sizeof(sgUIState.aMercForHire) / sizeof(sgUIState.aMercForHire[0])); nMercSlot++) {
+      if (!sgUIState.aMercForHire[nMercSlot].bActive) {
+        D2MercForHire* pMercForHire = &sgUIState.aMercForHire[nMercSlot];
         pMercForHire->nNameStringId = pPacket->nNameStringID;
         pMercForHire->nSeed = pPacket->nSeed;
         pMercForHire->bActive = 1;
@@ -53,33 +53,33 @@ void __fastcall AddMercForHireToGlobalList(D2SCmdAddToMercenaryListStrc * pPacke
 
 // 1.14d mac: 000c5ea3
 void __fastcall SCmdInitMercenaryList(char * pBytes) {
-    gNpcMenuState.aMercForHire[0].bActive = 0;
-    gNpcMenuState.aMercForHire[1].bActive = 0;
-    gNpcMenuState.aMercForHire[2].bActive = 0;
-    gNpcMenuState.aMercForHire[3].bActive = 0;
-    gNpcMenuState.aMercForHire[4].bActive = 0;
-    gNpcMenuState.aMercForHire[5].bActive = 0;
-    gNpcMenuState.aMercForHire[6].bActive = 0;
-    gNpcMenuState.aMercForHire[7].bActive = 0;
-    gNpcMenuState.aMercForHire[8].bActive = 0;
-    gNpcMenuState.aMercForHire[9].bActive = 0;
+    sgUIState.aMercForHire[0].bActive = 0;
+    sgUIState.aMercForHire[1].bActive = 0;
+    sgUIState.aMercForHire[2].bActive = 0;
+    sgUIState.aMercForHire[3].bActive = 0;
+    sgUIState.aMercForHire[4].bActive = 0;
+    sgUIState.aMercForHire[5].bActive = 0;
+    sgUIState.aMercForHire[6].bActive = 0;
+    sgUIState.aMercForHire[7].bActive = 0;
+    sgUIState.aMercForHire[8].bActive = 0;
+    sgUIState.aMercForHire[9].bActive = 0;
 }
 
 // 1.14d mac: 000c8d0e
 D2BitBufferStrc * __stdcall GetGameQuestRecord() {
-    return gNpcMenuState.pGameQuestRecord;
+    return sgUIState.pGameQuestRecord;
 }
 
 // 1.14d mac: 000c8d62
 void __fastcall SetSelectedMercIndex(uint16_t wMercNameId) {
-    D2MercForHire* pMercEntry = gNpcMenuState.aMercForHire;
+    D2MercForHire* pMercEntry = sgUIState.aMercForHire;
     do {
       if (pMercEntry->nNameStringId == wMercNameId) {
         break;
       }
 
       pMercEntry++;
-    } while ((intptr_t)pMercEntry < (intptr_t)((char*)&gNpcMenuState.aMercForHire + sizeof(gNpcMenuState.aMercForHire)));
+    } while ((intptr_t)pMercEntry < (intptr_t)((char*)&sgUIState.aMercForHire + sizeof(sgUIState.aMercForHire)));
 
     Hireables::InitHirelingIconsUI();
 }
@@ -110,8 +110,8 @@ void __fastcall HandleMercListPacket(D2SCmdNpcHailStartStrc * pPacket) {
       Sound::SoundPlaySound(0x11ff, pUnit, 0, 0, 0);
       return;
     }
-    if (gNpcMenuState.bInteractingWithNpc) {
-      pInteractedNpc = UNIT::CUnit::UnitGetFromId(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER);
+    if (sgUIState.bInteractingWithNpc) {
+      pInteractedNpc = UNIT::CUnit::UnitGetFromId(sgUIState.nCurrentInteractedNpcGUID, UNIT_MONSTER);
     } else {
       pInteractedNpc = 0;
     }
@@ -125,16 +125,16 @@ void __fastcall HandleMercListPacket(D2SCmdNpcHailStartStrc * pPacket) {
     }
 
     pInteractedNpc = GetInteractedUnit();
-    if (!(!pInteractedNpc && gNpcMenuState.pBitBuffer)) {
+    if (!(!pInteractedNpc && sgUIState.pBitBuffer)) {
       return;
     }
 
-    BOOL bQuestState = D2Common::QuestRecord::GetQuestState(gNpcMenuState.pBitBuffer, QUEST_TheArcaneSanctuary, QUESTSTATE_Step0x08);
+    BOOL bQuestState = D2Common::QuestRecord::GetQuestState(sgUIState.pBitBuffer, QUEST_TheArcaneSanctuary, QUESTSTATE_Step0x08);
     if (bQuestState) {
       return;
     }
 
-    bQuestState = D2Common::QuestRecord::GetQuestState(gNpcMenuState.pBitBuffer, QUEST_TheArcaneSanctuary, QUESTSTATE_RewardAwaits);
+    bQuestState = D2Common::QuestRecord::GetQuestState(sgUIState.pBitBuffer, QUEST_TheArcaneSanctuary, QUESTSTATE_RewardAwaits);
     if (bQuestState) {
       return;
     }
@@ -149,30 +149,30 @@ void __fastcall HandleMercListPacket(D2SCmdNpcHailStartStrc * pPacket) {
 }
 
 void __stdcall ResurrectMerc() {
-    if (gNpcMenuState.pMercListDialog) {
-      Dialog::FreeDialogStrc(gNpcMenuState.pMercListDialog);
-      if (gNpcMenuState.pMercListBox) {
-        gNpcMenuState.pMercListBox->pVtable->ScalarDeletingDestructor(gNpcMenuState.pMercListBox, 1);
+    if (sgUIState.pMercListDialog) {
+      Dialog::FreeDialogStrc(sgUIState.pMercListDialog);
+      if (sgUIState.pMercListBox) {
+        sgUIState.pMercListBox->pVtable->ScalarDeletingDestructor(sgUIState.pMercListBox, 1);
       }
 
-      gNpcMenuState.pMercListBox = 0;
-      gNpcMenuState.pMercListDialog = 0;
+      sgUIState.pMercListBox = 0;
+      sgUIState.pMercListDialog = 0;
     }
 
-    gNpcMenuState.nTransactionType = 5;
+    sgUIState.Transaction = 5;
     ShowTransactionConfirmDialog();
 }
 
 // 1.14d mac: 000ca934
 int __stdcall ShowMercResurrectDialog() {
     Sound::SoundPlaySound(SOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
-    gnNpcMenuMercHireCost1 = gNpcMenuState.pMercListBox->pVtable->GetValue(gNpcMenuState.pMercListBox);
-    gnNpcMenuMercHireCost2 = gNpcMenuState.nCurrentInteractedNpcGUID;
+    gnNpcMenuMercHireCost1 = sgUIState.pMercListBox->pVtable->GetValue(sgUIState.pMercListBox);
+    gnNpcMenuMercHireCost2 = sgUIState.nCurrentInteractedNpcGUID;
     if ((int)gnNpcMenuMercHireCost1 >= 10) {
       return 0;
     }
 
-    uint32_t nMercIndex = gNpcMenuState.pMercListBox->pVtable->GetItemUserData(gNpcMenuState.pMercListBox, gnNpcMenuMercHireCost1);
+    uint32_t nMercIndex = sgUIState.pMercListBox->pVtable->GetItemUserData(sgUIState.pMercListBox, gnNpcMenuMercHireCost1);
     if (nMercIndex >= 10) {
       return 0;
     }
@@ -190,16 +190,16 @@ using ::D2Common::Units::GetTypeInline;
 using ::D2Common::Units::GetGUIDInline;
 void __fastcall ClearHireInventory(::UNIT * pUnit) {
     ::UNIT* pCarried;
-    gNpcMenuState.aMercForHire[0].bActive = 0;
-    gNpcMenuState.aMercForHire[1].bActive = 0;
-    gNpcMenuState.aMercForHire[2].bActive = 0;
-    gNpcMenuState.aMercForHire[3].bActive = 0;
-    gNpcMenuState.aMercForHire[4].bActive = 0;
-    gNpcMenuState.aMercForHire[5].bActive = 0;
-    gNpcMenuState.aMercForHire[6].bActive = 0;
-    gNpcMenuState.aMercForHire[7].bActive = 0;
-    gNpcMenuState.aMercForHire[8].bActive = 0;
-    gNpcMenuState.aMercForHire[9].bActive = 0;
+    sgUIState.aMercForHire[0].bActive = 0;
+    sgUIState.aMercForHire[1].bActive = 0;
+    sgUIState.aMercForHire[2].bActive = 0;
+    sgUIState.aMercForHire[3].bActive = 0;
+    sgUIState.aMercForHire[4].bActive = 0;
+    sgUIState.aMercForHire[5].bActive = 0;
+    sgUIState.aMercForHire[6].bActive = 0;
+    sgUIState.aMercForHire[7].bActive = 0;
+    sgUIState.aMercForHire[8].bActive = 0;
+    sgUIState.aMercForHire[9].bActive = 0;
     if (!pUnit) {
       return;
     }

@@ -823,9 +823,9 @@ void __fastcall ParsePresetsOfDrlgFile(D2DrlgFileStrc * pFile, D2PoolManagerStrc
         ++pData;
       }
 
-      pFile->nSubstGroups = *pData++;
-      pFile->pSubstGroups = (D2DrlgSubstGroupStrc*)D2_ALLOC_POOL_AT(nullptr, pFile->nSubstGroups * sizeof(D2DrlgSubstGroupStrc), ".\\DRLG\\Preset.cpp", 0x476);
-      for (int i = 0; i < pFile->nSubstGroups; ++i) {
+      pFile->nClusters = *pData++;
+      pFile->pSubstGroups = (D2DrlgSubstGroupStrc*)D2_ALLOC_POOL_AT(nullptr, pFile->nClusters * sizeof(D2DrlgSubstGroupStrc), ".\\DRLG\\Preset.cpp", 0x476);
+      for (int i = 0; i < pFile->nClusters; ++i) {
         pFile->pSubstGroups[i].tBox.nPosX = *pData++;
         pFile->pSubstGroups[i].tBox.nPosY = *pData++;
         pFile->pSubstGroups[i].tBox.nWidth = *pData++;
@@ -1358,7 +1358,7 @@ void __fastcall InitPresetRoom(DRLG_ROOM * pRoomEx) {
       DrlgAnim::AllocAnimTiles(pRoomEx, pPresetRoom->pMap->pTxtLevelPrest->nFrameStep, pPresetRoom->pWallGrid, nWallLayers, pPresetRoom->pFloorGrid, nFloorLayers, &pPresetRoom->pCellGrid);
     }
 
-    D2DrlgTileGridStrc* pTileGrid = pRoomEx->pRoomTiles;
+    D2DrlgTileGridStrc* pTileGrid = pRoomEx->ptDrlgTiles;
     D2DrlgRoomTilesStrc* pRoomTiles = &pTileGrid->sRoomTiles;
     pRoomTiles->nWallTilesCount = pTileGrid->nWalls;
     pRoomTiles->nFloorTilesCount = pTileGrid->nFloors;
@@ -1528,7 +1528,7 @@ static inline BOOL DRLGPRESET_IsTileInsideCoords(D2DrlgCoordsStrc * pCoords, DRL
 // Already documented — existing description is accurate and meaningful.
 // 1.14d mac: 00160da8
 static void __stdcall sUpdatePopTiles(DRLG_ROOM * pRoomEx, uint32_t nMatchTileLibIndex, D2DrlgCoordsStrc * pPopLocation, int nTickCount, uint32_t bFadeIn) {
-    if (!pRoomEx->pRoomTiles) {
+    if (!pRoomEx->ptDrlgTiles) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 2619);
       exit(-1);
     }
@@ -1538,8 +1538,8 @@ static void __stdcall sUpdatePopTiles(DRLG_ROOM * pRoomEx, uint32_t nMatchTileLi
     searchBox.WorldPosition.y = pPopLocation->WorldPosition.y - 1;
     searchBox.WorldSize.x = pPopLocation->WorldSize.x + 2;
     searchBox.WorldSize.y = pPopLocation->WorldSize.y + 2;
-    int nWallTiles = pRoomEx->pRoomTiles->sRoomTiles.nWallTilesCount;
-    D2DrlgTileDataStrc* pWallTiles = pRoomEx->pRoomTiles->sRoomTiles.pWallTiles;
+    int nWallTiles = pRoomEx->ptDrlgTiles->sRoomTiles.nWallTilesCount;
+    D2DrlgTileDataStrc* pWallTiles = pRoomEx->ptDrlgTiles->sRoomTiles.pWallTiles;
     for (int i = 0; i < nWallTiles; ++i) {
       D2DrlgTileDataStrc* pTileData = &pWallTiles[i];
       if (pTileData->nFlags & 0x200 && DRLGPRESET_IsTileInsideCoords(&searchBox, pRoomEx, pTileData)) {

@@ -33,7 +33,7 @@ struct D2DrlgFileStrc {
     /* 0x3C */ void * pFloorLayer[2]; // Floor cell data pointers per floor layer
     /* 0x44 */ void * pShadowLayer; // Shadow layer data pointer
     /* 0x48 */ void * pSubstGroupTags; // Substitution group tag layer data. Present when nAct is 1 or 2.
-    /* 0x4C */ int nSubstGroups; // Number of substitution groups (version >= 12)
+    /* 0x4C */ int nClusters; // Number of substitution groups (version >= 12)
     /* 0x50 */ struct D2DrlgSubstGroupStrc * pSubstGroups; // Array of substitution groups. Separately allocated, freed with FreeServerMemory.
     /* 0x54 */ struct D2PresetUnitStrc * pPresetUnit; // Linked list head of preset units (objects, monsters, items parsed from DS1)
     /* 0x58 */ int unk0x58; // Unknown. Zeroed on init, no known writes.

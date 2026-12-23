@@ -308,7 +308,7 @@ BOOL OGL_DrawShadowTile(D2TileLibraryEntryStrc * pTile, int nX, int nY, int nDra
         nSubTileOrWorldX = 0;
         bResult = 0;
         do {
-          pSubTile = pTile->pSubTiles;
+          pSubTile = pTile->ptCompArray;
           nTileXOrWorldY = *(short int*)((uintptr_t)&pSubTile->nOffsetX + nOffset) + nX;
           if (nMinX <= nTileXOrWorldY && nTileXOrWorldY < nMaxX) {
             nOffsetY = (int)*(short int*)((uintptr_t)&pSubTile->nOffsetY + nOffset);
@@ -370,8 +370,8 @@ BOOL OGL_DrawShadowTile(D2TileLibraryEntryStrc * pTile, int nX, int nY, int nDra
         nValue = 0;
         bResult = 0;
         do {
-          nOffsetY = pTile->pSubTiles[nValue].nOffsetY + 0x60 >> 5;
-          nOffset = (int)pTile->pSubTiles[nValue].nOffsetX >> 5;
+          nOffsetY = pTile->ptCompArray[nValue].nOffsetY + 0x60 >> 5;
+          nOffset = (int)pTile->ptCompArray[nValue].nOffsetX >> 5;
           nPosY = (nOffset * 2 + nOffsetY * 4) * 0x8000;
           nCount = nSubTileOrWorldX - 0x38000 + nPosY;
           nWorldDelta = (nOffsetY * 4 + nOffset * -2) * 0x8000;
@@ -389,7 +389,7 @@ BOOL OGL_DrawShadowTile(D2TileLibraryEntryStrc * pTile, int nX, int nY, int nDra
           gaWallBlockVertices[0][2].fX = (float)__frame0.nScreenX;
           gaWallBlockVertices[0][2].fY = (float)(*pnScreenHeight - __frame0.nScreenY);
           if (fMinX <= gaWallBlockVertices[0][0].fX && gaWallBlockVertices[0][0].fX < fMaxX && 47.0 <= gaWallBlockVertices[0][0].fY && gaWallBlockVertices[0][0].fY < fScreenHeight || fMinX <= gaWallBlockVertices[4][0].fX && gaWallBlockVertices[4][0].fX < fMaxX && 47.0 <= gaWallBlockVertices[4][0].fY && gaWallBlockVertices[4][0].fY < fScreenHeight || fMinX <= gaWallBlockVertices[4][2].fX && gaWallBlockVertices[4][2].fX < fMaxX && 47.0 <= gaWallBlockVertices[4][2].fY && gaWallBlockVertices[4][2].fY < fScreenHeight || gaWallBlockVertices[0][2].fY < fScreenHeight && gaWallBlockVertices[0][2].fX < fMaxX && fMinX <= gaWallBlockVertices[0][2].fX && 47.0 <= gaWallBlockVertices[0][2].fY) {
-            OGL_BindWallBlockTexture(pTile->pSubTiles + nValue);
+            OGL_BindWallBlockTexture(pTile->ptCompArray + nValue);
             nPosY = 0;
             pfRowY = &gaWallBlockVertices[0][0].fY;
             do {
@@ -574,7 +574,7 @@ BOOL OGL_DrawWallTileBlocks(D2TileLibraryEntryStrc * pTile, int nX, int nY, D2Gf
           nIndex = 0;
           bResult = 0;
           do {
-            pSubTile = pTile->pSubTiles;
+            pSubTile = pTile->ptCompArray;
             nNextX = (int)*(short int*)((uintptr_t)&pSubTile->nOffsetX + nOffset);
             nTileXOrHeight = nNextX + nX;
             if (nMinX <= nTileXOrHeight && nTileXOrHeight < nMaxX) {
@@ -644,8 +644,8 @@ BOOL OGL_DrawWallTileBlocks(D2TileLibraryEntryStrc * pTile, int nX, int nY, D2Gf
           nValue = 0;
           bResult = 0;
           do {
-            nIndex = (int)pTile->pSubTiles[nValue].nOffsetY;
-            nColumn = (int)pTile->pSubTiles[nValue].nOffsetX >> 5;
+            nIndex = (int)pTile->ptCompArray[nValue].nOffsetY;
+            nColumn = (int)pTile->ptCompArray[nValue].nOffsetX >> 5;
             if (4 < nColumn) {
               pInstruction = Fog::Src::ErrorManager::GetInstructionPointer();
               fp_fatal("Unrecoverable internal error %08x line %d", pInstruction, 0x274);
@@ -675,7 +675,7 @@ BOOL OGL_DrawWallTileBlocks(D2TileLibraryEntryStrc * pTile, int nX, int nY, D2Gf
               aColumnLight[0] = pLight[nColumn];
               aColumnLight[2] = pLight[nColumn + 1];
               aColumnLight[1] = (uint32_t)((((uint32_t)d2_bits_of(aColumnLight[2]) >> 0x10 & 0xff) + ((uint32_t)d2_bits_of(aColumnLight[0]) >> 0x10 & 0xff) & 0x1fe) << 0xf | (((uint32_t)d2_bits_of(aColumnLight[2]) >> 8 & 0xff) + ((uint32_t)d2_bits_of(aColumnLight[0]) >> 8 & 0xff) & 0x1fe) << 7 | ((uint32_t)d2_bits_of(aColumnLight[2]) & 0xff) + ((uint32_t)d2_bits_of(aColumnLight[0]) & 0xff) >> 1 | (((uint32_t)d2_bits_of(aColumnLight[2]) >> 0x18) + ((uint32_t)d2_bits_of(aColumnLight[0]) >> 0x18) & -2) << 0x17);
-              OGL_BindWallBlockTexture(pTile->pSubTiles + nValue);
+              OGL_BindWallBlockTexture(pTile->ptCompArray + nValue);
               nColumn = 0;
               do {
                 if ((nColumn | 4) != 4) {

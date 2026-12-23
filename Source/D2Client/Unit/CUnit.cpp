@@ -520,7 +520,7 @@ static uint32_t __stdcall sCalcSpriteBounds(::UNIT * pUnit, uint32_t nAnimMode, 
       if (Engine::GfxUtil::DC6AssignParams(&sGfxData, pUnit, nullptr, D2Common::Units::GetDirection(pUnit), nFrame, &nFrameCount, (uint8_t)nAnimMode, -1) && D2CMP::SRC::SpriteCache::GetOrLoadSprite(&sGfxData, 0, 1)) {
         DC6Block* pDC6Block = sGfxData.hCel;
         if (pDC6Block) {
-          if (nFrame > sGfxData.nFrameCount) {
+          if (nFrame > sGfxData.dwCelsPerDirection) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5df);
             exit(-1);
           }

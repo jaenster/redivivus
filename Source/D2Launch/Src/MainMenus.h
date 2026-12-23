@@ -231,12 +231,12 @@ void __stdcall SetExitAppModeResult();
 BOOL __stdcall AddRealmToList(struct D2BNetRealmEntryStrc * pRealmEntry);
 // @sourcefile .\Src\MainMenus.cpp
 BOOL __stdcall FreeRealmList();
-// qsort comparator for the realm list (g_pBNetRealmList elements): strcmp of the two entries' szName.
+// qsort comparator for the realm list (sgptShardArray elements): strcmp of the two entries' szName.
 // Provenance: asm 00430b00 (loads [[arg]]), qsort callback pushed at 004341cc.
 int CompareRealmNames(LPCVOID pRealmA, LPCVOID pRealmB);
 int __stdcall GetRealmCount();
 char * __fastcall GetRealmName(int32_t nIndex);
-// Returns the description string of realm entry nIndex (g_pBNetRealmList[nIndex][1], filled by QueryAndBuildRealmList); halts (MainMenus.cpp line 4450) on an empty slot.
+// Returns the description string of realm entry nIndex (sgptShardArray[nIndex][1], filled by QueryAndBuildRealmList); halts (MainMenus.cpp line 4450) on an empty slot.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 char * __fastcall GetRealmDescription(int nIndex);
 int __stdcall MenuFrameCallback(int nControlIndex);

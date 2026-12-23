@@ -58,7 +58,7 @@ TEST_CASE("ai2 retreat: a baboon in retreat counts its ticks down, clearing its 
             }
             const uint32_t nGuid = p->dwId;
             D2AiGeneralStrc * pAi = AiOf(p);
-            REQUIRE(V(pAi->fpFunction) == &AI::ThinkBaboon);
+            REQUIRE(V(pAi->pfnAi) == &AI::ThinkBaboon);
             const int nRegen = Stat(p, UNITSTAT_hpregen);
             SetLife(p, nLife);
             pAi->nArgs[0] = 3;
@@ -127,7 +127,7 @@ TEST_CASE("ai2 retreat: Mephisto far from his target closes in, near and wounded
                 continue;
             }
             const uint32_t nGuid = p->dwId;
-            REQUIRE(V(AiOf(p)->fpFunction) == &AI::ThinkMephisto);
+            REQUIRE(V(AiOf(p)->pfnAi) == &AI::ThinkMephisto);
             const int nStart = Distance(p, f.Player());
             int nClosest = nStart;
             for (int i = 0; i < 200; i++) {

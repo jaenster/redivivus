@@ -2064,12 +2064,12 @@ static D2_FORCEINLINE void InitQuestDataInline(D2QuestDataStrc * pQuestData, ::S
     pQuestData->sQuestGUID.nPlayerCount = 0;
 }
 
-// Builds the game's quest-state object graph at game creation. Allocates one 0xF8-byte D2QuestDataStrc per entry in sgQuestIntro (the real act quests) and per entry in QuestInitDataSimple (sub-quests/QUESTINT_SimpleQuest1+), linking them into a singly-linked list via pPrev, stamping nAct/nQuestNoInternal/pGame and calling each entry's pQuestInit/fpQuestData callback (validated with IsBadCodePtr). Then allocates the 0x24-byte D2QuestControlStrc head (pQuestData=list, fresh seed derived from the game seed with nSeedHigh=0x29A, a quest-flag BitBuffer) and stores it in pGame->pQuestControl. Halts via ERROR_UnrecoverableInternalError on a bad callback pointer.
+// Builds the game's quest-state object graph at game creation. Allocates one 0xF8-byte D2QuestDataStrc per entry in sgQuestInit (the real act quests) and per entry in sgQuestIntro (sub-quests/QUESTINT_SimpleQuest1+), linking them into a singly-linked list via pPrev, stamping nAct/nQuestNoInternal/pGame and calling each entry's pQuestInit/fpQuestData callback (validated with IsBadCodePtr). Then allocates the 0x24-byte D2QuestControlStrc head (pQuestData=list, fresh seed derived from the game seed with nSeedHigh=0x29A, a quest-flag BitBuffer) and stores it in pGame->pQuestControl. Halts via ERROR_UnrecoverableInternalError on a bad callback pointer.
 // @sourcefile .\QUESTS\QUESTS.CPP
 // 1.14d mac: 00213579
 void __fastcall AllocQuestControl(::SGAMEDATA * pGame) {
     // Static local variables (originally global data)
-    static D2QuestInitDataSimple QuestInitDataSimple[4] = {
+    static D2QuestInitDataSimple sgQuestIntro[4] = {
     {
         /* .fpQuestData = */ &D2Game::Quests::QUESTS::Quest37::InitData,
         /* .nAct = */ 0x0
@@ -2086,7 +2086,7 @@ void __fastcall AllocQuestControl(::SGAMEDATA * pGame) {
         /* .fpQuestData = */ &D2Game::Quests::QUESTS::Quest40::InitData,
         /* .nAct = */ 0x4
     }
-}; D2_STATIC_GUARD(QuestInitDataSimple, "D2Game::Quests::QUESTS::AllocQuestControl::QuestInitDataSimple");
+}; D2_STATIC_GUARD(sgQuestIntro, "D2Game::Quests::QUESTS::AllocQuestControl::sgQuestIntro");
     static int nQuestDataSimpleSize = 0x4; D2_STATIC_GUARD(nQuestDataSimpleSize, "D2Game::Quests::QUESTS::AllocQuestControl::nQuestDataSimpleSize");
 
     D2QuestDataStrc* pQuestDataPrev = nullptr;
@@ -2094,16 +2094,16 @@ void __fastcall AllocQuestControl(::SGAMEDATA * pGame) {
     int nIndex;
     for (nIndex = 0; nIndex < nQuestDataExtendedSize; ++nIndex) {
       pQuestData = D2_NEW_POOL_AT(pGame->pMemoryPool, D2QuestDataStrc, ".\\QUESTS\\QUESTS.CPP", 0x195);
-      InitQuestDataInline(pQuestData, pGame, sgQuestIntro[nIndex].nQuestNoInternal, sgQuestIntro[nIndex].nAct);
+      InitQuestDataInline(pQuestData, pGame, sgQuestInit[nIndex].nQuestNoInternal, sgQuestInit[nIndex].nAct);
       pQuestData->pPrev = pQuestDataPrev;
       pQuestDataPrev = pQuestData;
-      if (sgQuestIntro[nIndex].pQuestInit) {
-        if (IsBadCodePtr((FARPROC)sgQuestIntro[nIndex].pQuestInit)) {
+      if (sgQuestInit[nIndex].pQuestInit) {
+        if (IsBadCodePtr((FARPROC)sgQuestInit[nIndex].pQuestInit)) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x19b);
           exit(-1);
         }
 
-        sgQuestIntro[nIndex].pQuestInit(pQuestData);
+        sgQuestInit[nIndex].pQuestInit(pQuestData);
       }
     }
 
@@ -2115,16 +2115,16 @@ void __fastcall AllocQuestControl(::SGAMEDATA * pGame) {
       pQuestData->bIsActive = 1;
       pQuestData->nStateFlagPrev = 0;
       pQuestData->bIsNotIntroduction = 0;
-      pQuestData->nAct = (uint8_t)QuestInitDataSimple[nIndex].nAct;
+      pQuestData->nAct = (uint8_t)sgQuestIntro[nIndex].nAct;
       pQuestData->pPrev = pQuestDataPrev;
       pQuestDataPrev = pQuestData;
-      if (QuestInitDataSimple[nIndex].fpQuestData) {
-        if (IsBadCodePtr((FARPROC)QuestInitDataSimple[nIndex].fpQuestData)) {
+      if (sgQuestIntro[nIndex].pQuestInit) {
+        if (IsBadCodePtr((FARPROC)sgQuestIntro[nIndex].pQuestInit)) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ad);
           exit(-1);
         }
 
-        QuestInitDataSimple[nIndex].fpQuestData(pQuestData);
+        sgQuestIntro[nIndex].pQuestInit(pQuestData);
       }
     }
 
@@ -2274,7 +2274,7 @@ void __fastcall OnPlayerJoinGame(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nE
       if (!nExperienceFrame) {
         if (gbQuestReconnectMode) {
           for (int i = 0; i < nQuestDataExtendedSize; ++i) {
-            D2QuestInitDataExtended* pQuestInit = &sgQuestIntro[i];
+            D2QuestInitDataExtended* pQuestInit = &sgQuestInit[i];
             if (pQuestInit->nAct >= 5) {
               Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x637);
               exit(-1);
@@ -2285,7 +2285,7 @@ void __fastcall OnPlayerJoinGame(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nE
                     || D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestInit->nQuestIdReal, QUESTSTATE_FinishedInPreviousGame))) {
               sResetQuestDataForReconnect(pGame, pQuestInit->nQuestNoInternal);
               ++anActQuestCount[pQuestInit->nAct];
-              D2Common::QuestRecord::SetQuestState(pQuestControl->pQuestFlags, sgQuestIntro[i].nQuestIdReal, QUESTSTATE_FinishedInPreviousGame);
+              D2Common::QuestRecord::SetQuestState(pQuestControl->pQuestFlags, sgQuestInit[i].nQuestIdReal, QUESTSTATE_FinishedInPreviousGame);
             }
           }
         }
@@ -2361,7 +2361,7 @@ void __fastcall OnPlayerJoinGame(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nE
     D2SCmdQuestPicksStrc sPacket0x5E;
     sPacket0x5E.nPacketId = 0x5e;
     for (int i = 0; i < nQuestDataExtendedSize; ++i) {
-      D2QuestDataStrc* pQuestData = GetQuestDataInline(pGame, sgQuestIntro[i].nQuestNoInternal);
+      D2QuestDataStrc* pQuestData = GetQuestDataInline(pGame, sgQuestInit[i].nQuestNoInternal);
       if (!pQuestData) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x67c);
         exit(-1);
@@ -2466,8 +2466,8 @@ void __fastcall ProcessActTransition(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT
             D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_AbleGoToAct2, QUESTSTATE_JustCompleted);
             SendQuestInfoToUnit(pGame, pUnit);
             pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0xad3);
-            if (pPlayerDataSaved->bCutscenePending != 1) {
-              pPlayerDataSaved->bCutscenePending = 1;
+            if (pPlayerDataSaved->bBusy != 1) {
+              pPlayerDataSaved->bBusy = 1;
               GAME::SCmd::SendCanGoToAct(pClient, 2);
             }
 
@@ -2531,8 +2531,8 @@ void __fastcall ProcessActTransition(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT
             sSetActNpcIntroFlags(pGame, pUnit, ACT_II);
             SendQuestInfoToUnit(pGame, pUnit);
             pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0xb0f);
-            if (pPlayerDataSaved->bCutscenePending != 1) {
-              pPlayerDataSaved->bCutscenePending = 1;
+            if (pPlayerDataSaved->bBusy != 1) {
+              pPlayerDataSaved->bBusy = 1;
               GAME::SCmd::SendCanGoToAct(pClient, 3);
               return;
             }
@@ -2549,8 +2549,8 @@ void __fastcall ProcessActTransition(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT
             sSetActNpcIntroFlags(pGame, pUnit, ACT_II);
             SendQuestInfoToUnit(pGame, pUnit);
             pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0xb1f);
-            if (pPlayerDataSaved->bCutscenePending != 1) {
-              pPlayerDataSaved->bCutscenePending = 1;
+            if (pPlayerDataSaved->bBusy != 1) {
+              pPlayerDataSaved->bBusy = 1;
               D2SCmdQuestAlertStrc packet;
               memset(&packet, 0, sizeof(packet));
               packet.nPacketId = 0x5d;
@@ -2615,8 +2615,8 @@ void __fastcall HellPortalActChange(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Leve
         sSetActNpcIntroFlags(pGame, pUnit, ACT_III);
         SendQuestInfoToUnit(pGame, pUnit);
         pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0xb56);
-        if (pPlayerData->bCutscenePending != 1) {
-          pPlayerData->bCutscenePending = 1;
+        if (pPlayerData->bBusy != 1) {
+          pPlayerData->bBusy = 1;
           GAME::SCmd::SendCanGoToAct(pClient, 4);
           return;
         }
@@ -2689,7 +2689,7 @@ namespace D2Game::Quests::QUESTS {
 
 // Initialized data
 
-D2QuestInitDataExtended sgQuestIntro[37] = {
+D2QuestInitDataExtended sgQuestInit[37] = {
     {
         /* .pQuestInit = */ &D2Game::Quests::QUESTS::A1Q0::InitData,
         /* .nAct = */ 0x0,
@@ -3060,6 +3060,6 @@ D2QuestInitDataExtended sgQuestIntro[37] = {
         /* .nQuestNoInternal = */ QUESTINT_EveOfDestruction,
         /* .nQuestIdReal = */ QUEST_EveOfDestruction
     }
-}; D2_GLOBAL_GUARD(sgQuestIntro, "D2Game::Quests::QUESTS::sgQuestIntro");
+}; D2_GLOBAL_GUARD(sgQuestInit, "D2Game::Quests::QUESTS::sgQuestInit");
 
 } // namespace D2Game::Quests::QUESTS

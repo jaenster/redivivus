@@ -51,7 +51,7 @@ inline void SetSeed(UNIT * p, uint32_t n) {
 inline D2AiParamStrc Param(UNIT * pMon, UNIT * pTarget, int32_t nDistance, int32_t bEngaged) {
     D2AiParamStrc t;
     memset(&t, 0, sizeof(t));
-    t.pMonsterAiGeneral = AiOf(pMon);
+    t.ptAi = AiOf(pMon);
     t.pMonStats = D2Game::Monster::MonsterMode::GetMonStatsTxtFromUnitInline(pMon);
     t.pMonStats2 = D2Game::Monster::MonsterRegion::GetMonStats2TxtFromUnitInline(pMon);
     t.pTarget = pTarget;

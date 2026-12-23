@@ -1027,14 +1027,14 @@ static HANDLE sGetKeyFileHandle(DWORD dwDesiredAccess, DWORD dwCreationDispositi
     if (RealmName[0] != '\0') {
       Storm::Source::SSTR::SStrPrintf(szRealmDir, sizeof(szRealmDir), "%s%s\\", szPath, RealmName);
       Fog::Source::SFile::SafeCreateDirectoryTree(szRealmDir);
-      Storm::Source::SSTR::SStrPrintf(szKeyFilePath, sizeof(szKeyFilePath), "%s%s.key", szRealmDir, D2Game::Save::szSaveCharacterName);
+      Storm::Source::SSTR::SStrPrintf(szKeyFilePath, sizeof(szKeyFilePath), "%s%s.key", szRealmDir, D2Game::Save::gszPlrName);
       hFile = Fog::Source::SFile::CreateFileAThunk(szKeyFilePath, dwDesiredAccess, 0, (LPSECURITY_ATTRIBUTES)0x0, dwCreationDisposition, 0x80, (HANDLE)0x0);
       if (hFile != (HANDLE)-1) {
         return hFile;
       }
     }
 
-    Storm::Source::SSTR::SStrPrintf(szKeyFilePath, sizeof(szKeyFilePath), "%s%s.key", szPath, D2Game::Save::szSaveCharacterName);
+    Storm::Source::SSTR::SStrPrintf(szKeyFilePath, sizeof(szKeyFilePath), "%s%s.key", szPath, D2Game::Save::gszPlrName);
     hFile = Fog::Source::SFile::CreateFileAThunk(szKeyFilePath, dwDesiredAccess, 0, (LPSECURITY_ATTRIBUTES)0x0, dwCreationDisposition, 0x80, (HANDLE)0x0);
     return hFile;
 }

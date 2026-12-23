@@ -34,7 +34,7 @@ D2MonsterAiCmdStrc * Queue(Field & f, UNIT * p, int a0, int a1, int a2, int a3, 
 bool Execute(Field & f, UNIT * p) {
     D2AiParamStrc tParam;
     memset(&tParam, 0, sizeof(tParam));
-    tParam.pMonsterAiGeneral = AiOf(p);
+    tParam.ptAi = AiOf(p);
     return AI::ExecuteAiCommands(f.Game(), p, &tParam);
 }
 
@@ -178,7 +178,7 @@ TEST_CASE("ai2 cmds: the Countess's guard think keeps a home command and goes ba
         const uint32_t nGuid = p->dwId;
         D2AiGeneralStrc * pAi = AiOf(p);
         AI::AttachCorrectAiFuncToMonster(f.Game(), p, pAi, 13);
-        REQUIRE(V(pAi->fpFunction) == &AI::ThinkSpecialCountess);
+        REQUIRE(V(pAi->pfnAi) == &AI::ThinkSpecialCountess);
         const POINT tSpawn = Coords(p);
         // A home command placed nAway tiles off, across the player's open ground (0: let the think
         // make its own).
@@ -208,7 +208,7 @@ TEST_CASE("ai2 cmds: the Countess's guard think keeps a home command and goes ba
             nBest = d < nBest ? d : nBest;
         }
         // It keeps its think, and a unit sent home 30 tiles off gets closer to it.
-        CHECK(V(AiOf(p)->fpFunction) == &AI::ThinkSpecialCountess);
+        CHECK(V(AiOf(p)->pfnAi) == &AI::ThinkSpecialCountess);
         if (nAway) {
             CHECK(nBest < nStart);
         }

@@ -255,7 +255,7 @@ BOOL __stdcall CmdLineSetAppMode(CMDPARAMS * pParams, char * szCmdLine) {
     return 0;
 }
 
-// LoadDataForGameAndSetupServer: registers cmdline options, loads core data, parses default command line from registry, ensures Save::szSaveCharacterName (username or "noname").
+// LoadDataForGameAndSetupServer: registers cmdline options, loads core data, parses default command line from registry, ensures Save::gszPlrName (username or "noname").
 BOOL __stdcall LoadDataForGameAndInitServer(D2IniConfigStrc * D2IniData) {
     // Static local variables (originally global data)
     static fnCmdLineOptionInit gCmdLineOptionTable[1] = { &D2Client::GAME::Game::RegisterCmdLineLngOption }; D2_STATIC_GUARD(gCmdLineOptionTable, "D2Client::ClientModeInGame::LoadDataForGameAndInitServer::gCmdLineOptionTable");
@@ -284,16 +284,16 @@ BOOL __stdcall LoadDataForGameAndInitServer(D2IniConfigStrc * D2IniData) {
     }
 
     D2IniData = (D2IniConfigStrc*)0xf;
-    /* LPDWORD pcbBuffer for GetUserNameA */ /* LPSTR lpBuffer for GetUserNameA */ if (D2Game::Save::szSaveCharacterName[0] != '\0') {
+    /* LPDWORD pcbBuffer for GetUserNameA */ /* LPSTR lpBuffer for GetUserNameA */ if (D2Game::Save::gszPlrName[0] != '\0') {
       return 1;
     }
 
-    gotUserName = GetUserNameA(D2Game::Save::szSaveCharacterName, (LPDWORD)&D2IniData);
+    gotUserName = GetUserNameA(D2Game::Save::gszPlrName, (LPDWORD)&D2IniData);
     if (gotUserName) {
       return 1;
     }
 
-    wsprintfA(D2Game::Save::szSaveCharacterName, "%s", "noname");
+    wsprintfA(D2Game::Save::gszPlrName, "%s", "noname");
     return 1;
 }
 

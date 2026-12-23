@@ -387,7 +387,7 @@ TEST_CASE("d2common: lava tiles of the River of Flame cycle one visible frame at
     // flags a room 0x8000000 once its tiles hold an animated one.
     for (DRLG_ROOM * p = pLevel->ptRoomFirst; p && !pRoom; p = p->pRoomExNext) {
         ROOM * pMade = tAct.Room(p);
-        if (pMade && (p->eRoomExFlags & 0x8000000) && p->pRoomTiles && p->pRoomTiles->pAnimTiles) {
+        if (pMade && (p->eRoomExFlags & 0x8000000) && p->ptDrlgTiles && p->ptDrlgTiles->pAnimTiles) {
             pRoom = pMade;
         }
     }
@@ -397,8 +397,8 @@ TEST_CASE("d2common: lava tiles of the River of Flame cycle one visible frame at
     std::map<D2DrlgAnimTileGridStrc *, int> tVisits;
     for (int i = 0; i < pRoomEx->nDrlgRoomsExNearCount; ++i) {
         DRLG_ROOM * pNear = pRoomEx->pptVisibleRooms[i];
-        if ((pNear->eRoomExFlags & 0x8000000) && pNear->pRoomTiles) {
-            for (D2DrlgAnimTileGridStrc * g = pNear->pRoomTiles->pAnimTiles; g; g = g->pNext) {
+        if ((pNear->eRoomExFlags & 0x8000000) && pNear->ptDrlgTiles) {
+            for (D2DrlgAnimTileGridStrc * g = pNear->ptDrlgTiles->pAnimTiles; g; g = g->pNext) {
                 ++tVisits[g];
             }
         }
@@ -454,7 +454,7 @@ TEST_CASE("d2common: lava tiles of the River of Flame cycle one visible frame at
     REQUIRE(pOther != nullptr);
     int nSourceFrame = 0;
     for (int i = 0; i < pRoomEx->nDrlgRoomsExNearCount; ++i) {
-        D2DrlgTileGridStrc * t = pRoomEx->pptVisibleRooms[i]->pRoomTiles;
+        D2DrlgTileGridStrc * t = pRoomEx->pptVisibleRooms[i]->ptDrlgTiles;
         if (t && t->pAnimTiles) {
             nSourceFrame = t->pAnimTiles->nCurrentFrame;
             break;
@@ -463,7 +463,7 @@ TEST_CASE("d2common: lava tiles of the River of Flame cycle one visible frame at
     Dun::InitRoomTileAnimation(tAct.p, pRoom, pOther);
     DRLG_ROOM * pOtherEx = pOther->pRoomEx;
     for (int i = 0; i < pOtherEx->nDrlgRoomsExNearCount; ++i) {
-        D2DrlgTileGridStrc * t = pOtherEx->pptVisibleRooms[i]->pRoomTiles;
+        D2DrlgTileGridStrc * t = pOtherEx->pptVisibleRooms[i]->ptDrlgTiles;
         for (D2DrlgAnimTileGridStrc * g = t ? t->pAnimTiles : nullptr; g; g = g->pNext) {
             CHECK(g->nCurrentFrame == nSourceFrame);
         }
@@ -472,7 +472,7 @@ TEST_CASE("d2common: lava tiles of the River of Flame cycle one visible frame at
     memset(&tStranger, 0, sizeof(tStranger));
     Dun::InitRoomTileAnimation(tAct.p, &tStranger, pOther);
     for (int i = 0; i < pOtherEx->nDrlgRoomsExNearCount; ++i) {
-        D2DrlgTileGridStrc * t = pOtherEx->pptVisibleRooms[i]->pRoomTiles;
+        D2DrlgTileGridStrc * t = pOtherEx->pptVisibleRooms[i]->ptDrlgTiles;
         for (D2DrlgAnimTileGridStrc * g = t ? t->pAnimTiles : nullptr; g; g = g->pNext) {
             CHECK(g->nCurrentFrame == 0);
         }
@@ -534,7 +534,7 @@ TEST_CASE("d2common: standing under a Kurast Docks roof pop fades it out and lea
     }
     int nFading = 0;
     for (size_t r = 0; r < tShare.size(); ++r) {
-        D2DrlgRoomTilesStrc * t = &tShare[r]->pRoomTiles->sRoomTiles;
+        D2DrlgRoomTilesStrc * t = &tShare[r]->ptDrlgTiles->sRoomTiles;
         for (int k = 0; k < t->nWallTilesCount; ++k) {
             D2DrlgTileDataStrc * w = &t->pWallTiles[k];
             for (int j = 0; j < pMap->nPops; ++j) {
@@ -561,7 +561,7 @@ TEST_CASE("d2common: standing under a Kurast Docks roof pop fades it out and lea
     Dun::UpdatePops(pRoomEx->pRoom, -1000, -1000, FALSE);
     CHECK(pMap->pPopsOrientation[nPop] == 0);
     for (size_t r = 0; r < tShare.size(); ++r) {
-        D2DrlgRoomTilesStrc * t = &tShare[r]->pRoomTiles->sRoomTiles;
+        D2DrlgRoomTilesStrc * t = &tShare[r]->ptDrlgTiles->sRoomTiles;
         for (int k = 0; k < t->nWallTilesCount; ++k) {
             D2DrlgTileDataStrc * w = &t->pWallTiles[k];
             if (!InPopBox(tShare[r], w, pMap->pPosLocation[nPop]) || InOtherPop(tShare[r], w, pMap, nIndex)) {
@@ -663,8 +663,8 @@ TEST_CASE("d2common: every room of Acts II to V builds inside its tile rect and 
                 CHECK(c.WorldPosition.x + c.WorldSize.x <= tBox.WorldPosition.x + tBox.WorldSize.x);
                 CHECK(c.WorldPosition.y + c.WorldSize.y <= tBox.WorldPosition.y + tBox.WorldSize.y);
                 // Tiles sit on the room's (W + 1) x (H + 1) corner grid.
-                REQUIRE(p->pRoomTiles != nullptr);
-                const D2DrlgRoomTilesStrc * t = &p->pRoomTiles->sRoomTiles;
+                REQUIRE(p->ptDrlgTiles != nullptr);
+                const D2DrlgRoomTilesStrc * t = &p->ptDrlgTiles->sRoomTiles;
                 bool bInside = true;
                 for (int i = 0; i < t->nWallTilesCount; ++i) {
                     bInside = bInside && t->pWallTiles[i].nPosX >= 0 && t->pWallTiles[i].nPosX <= c.WorldSize.x && t->pWallTiles[i].nPosY >= 0

@@ -82,7 +82,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2CharSelStrc {
     /* 0x330 */ uint8_t bField_0x330;
     /* 0x331 */ uint8_t pad_0x331[3];
     /* 0x334 */ uint32_t nEntryType; // 0=normal char, 1=Create New placeholder, 2=Retrieving placeholder
-    /* 0x338 */ struct D2CharSelCompStrc * pCharSelCompStrc; // Composite unit for character animation display
+    /* 0x338 */ struct D2CharSelCompStrc * hUnit; // Composite unit for character animation display
     /* 0x33C */ uint8_t pad_0x33c[4];
     /* 0x340 */ uint32_t ftLastWriteTimeLow; // FILETIME.dwLowDateTime of .d2s (sort key)
     /* 0x344 */ uint32_t ftLastWriteTimeHigh; // FILETIME.dwHighDateTime of .d2s (sort key)

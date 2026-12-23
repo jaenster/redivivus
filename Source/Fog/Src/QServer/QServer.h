@@ -326,7 +326,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2QServerClientConnectionStrc {
     /* 0x24 */ uint32_t dwSpamWindowStartTick;
     /* 0x28 */ int nSpamBytesAccum;
     /* 0x2C */ CRITICAL_SECTION clientLock;
-    /* 0x44 */ _OVERLAPPED ovRead;
+    /* 0x44 */ _OVERLAPPED tReadOverlapped;
     /* 0x58 */ D2QServerClientReadFlags dwReadFlags;
     /* 0x5C */ _OVERLAPPED ovWrite;
     /* 0x70 */ D2QServerClientWriteFlags dwWriteFlags;

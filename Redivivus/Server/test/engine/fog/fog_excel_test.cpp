@@ -180,7 +180,7 @@ TEST_CASE("fog: txt code and name columns build link tables another table looks 
     D2TxtLinkStrc * pRefs2 = Excel::CreateTxtLinkStrc(gszFile, __LINE__);
     REQUIRE(pCodes != nullptr);
     CHECK(pCodes->nRecords == 0);
-    CHECK(pCodes->pTxtLinkSub0x08 == nullptr);
+    CHECK(pCodes->pTbl == nullptr);
 
     D2BinFieldExcelStrc * pTypes = Load("code\tname\r\nax\tAxe\r\nswrd\tSword\r\nbow\tBow\r\n");
     REQUIRE(pTypes != nullptr);
@@ -295,7 +295,7 @@ TEST_CASE("fog: code link table keeps codes sorted and gives back their row") {
     CHECK(Excel::GetClassIdFromName(pLink, Code("mmmn"), 0) == -1);
     // Sorted by the code as a little-endian dword.
     for (int i = 1; i < pLink->nRecords; i++) {
-        CHECK(Code(pLink->pTxtLinkSub0x08[i - 1].szItemCode) < Code(pLink->pTxtLinkSub0x08[i].szItemCode));
+        CHECK(Code(pLink->pTbl[i - 1].szItemCode) < Code(pLink->pTbl[i].szItemCode));
     }
 
     // The code of a row, its blank padding dropped.
@@ -358,7 +358,7 @@ TEST_CASE("fog: name link table folds case and finds each name's index") {
     CHECK(strcmp(Excel::ParseIntField(pLink, -1, 0), "???") == 0);
     CHECK(strcmp(Excel::ParseIntField(nullptr, 0, 0), "???") == 0);
     CHECK(strcmp(Excel::GetRecordField(nullptr, 0), "???") == 0);
-    CHECK(strcmp(Excel::GetRecordField(pLink->pTxtLinkNode, 4), "poison") == 0);
+    CHECK(strcmp(Excel::GetRecordField(pLink->pStrTbl, 4), "poison") == 0);
     Excel::FreeTxtLink(pLink);
 }
 

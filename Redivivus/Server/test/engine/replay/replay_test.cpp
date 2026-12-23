@@ -1524,12 +1524,12 @@ TEST_CASE_FIXTURE(ReplayIsolation, "replay: a roof tile's coord-list pointer is 
     REQUIRE(s.Join("rooftile"));
     DRLG_ROOM * pRoomEx = nullptr;
     for (ROOM * pRoom = s.pGame->pAct[0] ? s.pGame->pAct[0]->pRoom : nullptr; pRoom && !pRoomEx; pRoom = pRoom->pDrlgRoomNext) {
-        if (pRoom->pRoomEx && pRoom->pRoomEx->pRoomTiles && pRoom->pRoomTiles == &pRoom->pRoomEx->pRoomTiles->sRoomTiles) {
+        if (pRoom->pRoomEx && pRoom->pRoomEx->ptDrlgTiles && pRoom->pRoomTiles == &pRoom->pRoomEx->ptDrlgTiles->sRoomTiles) {
             pRoomEx = pRoom->pRoomEx;
         }
     }
     REQUIRE(pRoomEx);
-    D2DrlgTileGridStrc * pTileGrid = pRoomEx->pRoomTiles;
+    D2DrlgTileGridStrc * pTileGrid = pRoomEx->ptDrlgTiles;
     const Replay::Snapshot tBefore = Replay::Take(Replay::GeneratedSchema(), s.pGame);
     D2Common::Drlg::RoomTile::GrowTileDataArray(pRoomEx->ptDrlgLevel->ptDrlg->pMemoryPool, pTileGrid, 1);
     D2DrlgTileDataStrc * pTail = &pTileGrid->sRoomTiles.pRoofTiles[pTileGrid->sRoomTiles.nRoofTilesCount - 1];
@@ -2953,7 +2953,7 @@ TEST_CASE_FIXTURE(ReplayIsolation, "replay: a read through a stale pointer is re
     tMissile.dwId = 900;
     D2DynamicPathStrc tPath{};
     tPath.hUnit = &tMissile;
-    tPath.pTargetUnit = &tTarget;
+    tPath.hTarget = &tTarget;
     tPath.eTargetType = UNIT_MONSTER;
     tPath.nTargetGUID = 68;
     D2PathPointStrc tAt{};
@@ -3005,13 +3005,13 @@ TEST_CASE_FIXTURE(ReplayIsolation, "replay: a read through a stale pointer is re
     tTarget.dwId = 76;
     D2Common::Drlg::Path::GetMissileTargetPosition(&tAt, &tPath);
     p.Stale().Frame(nFrame2);
-    p.Stale().Compared({{(uintptr_t)&tPath.pTargetUnit, (uintptr_t)&tTarget}});
+    p.Stale().Compared({{(uintptr_t)&tPath.hTarget, (uintptr_t)&tTarget}});
     D2Common::Drlg::Path::GetMissileTargetPosition(&tAt, &tPath);
     // No unit at the address: where the recording's held none (only the hook; nothing to read there).
-    tPath.pTargetUnit = (UNIT *)Replay::StaleNowhere();
+    tPath.hTarget = (UNIT *)Replay::StaleNowhere();
     D2_STALE_TARGET_READ("CalcPath", &tPath);
     // A null target is no read.
-    tPath.pTargetUnit = nullptr;
+    tPath.hTarget = nullptr;
     D2_STALE_TARGET_READ("CalcPath", &tPath);
     r = p.EndFrame(s.pGame, {}, false);
     REQUIRE(r.aStaleReads.size() == 3);

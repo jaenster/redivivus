@@ -4040,7 +4040,7 @@ eD2ServerIncomingStatus __fastcall ReceiveCutsceneOver(::SGAMEDATA * pGame, ::UN
     }
 
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-    if (!pPlayerData->bCutscenePending) {
+    if (!pPlayerData->bBusy) {
       return SERVERSTATUS_BAD_DATA;
     }
 

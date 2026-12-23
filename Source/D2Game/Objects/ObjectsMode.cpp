@@ -2516,7 +2516,7 @@ BOOL __fastcall InteractWithObject(::SGAMEDATA * pGame, ::UNIT * pUnit, uint16_t
     D2ObjectsTxt* pObjTxt = D2Common::Units::GetObjectTxtRecordFromObject(pObject);
     if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER) {
       UNIT_TYPE eInteractType;
-      if (UNIT::SUnit::GetInteractInfo(pUnit, &eInteractType, (uint32_t*)&pUId) || D2Common::Units::GetPlayerData(pUnit)->bCutscenePending) {
+      if (UNIT::SUnit::GetInteractInfo(pUnit, &eInteractType, (uint32_t*)&pUId) || D2Common::Units::GetPlayerData(pUnit)->bBusy) {
         return 0;
       }
 

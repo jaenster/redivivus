@@ -108,7 +108,7 @@ D2CutsceneDescStrc gdwSoundHeaderCacheIndex[8] = {
 static void * pSoundChannelDataArray = 0; D2_STATIC_GUARD(pSoundChannelDataArray, "pSoundChannelDataArray");
 D2SoundsTxt * sgptSoundHeaderTable = 0; D2_GLOBAL_GUARD(sgptSoundHeaderTable, "sgptSoundHeaderTable");
 static int nTxtSoundsSize = 0; D2_STATIC_GUARD(nTxtSoundsSize, "nTxtSoundsSize");
-static D2SoundEnvironTxt * pTxtSoundEnviron = 0; D2_STATIC_GUARD(pTxtSoundEnviron, "pTxtSoundEnviron");
+static D2SoundEnvironTxt * sgptSoundEnvironTable = 0; D2_STATIC_GUARD(sgptSoundEnvironTable, "sgptSoundEnvironTable");
 static int nTxtSoundEnvironSize = 0; D2_STATIC_GUARD(nTxtSoundEnvironSize, "nTxtSoundEnvironSize");
 static int gpSoundHdrGlobal = 0; D2_STATIC_GUARD(gpSoundHdrGlobal, "gpSoundHdrGlobal");
 static int gnSoundIdRangeMax = 0; D2_STATIC_GUARD(gnSoundIdRangeMax, "gnSoundIdRangeMax");
@@ -274,8 +274,8 @@ uint32_t __fastcall GetSoundLoopFlag(int32_t nSoundId) {
 }
 
 D2SoundEnvironTxt * __fastcall GetSoundEnvironLine(int32_t nSoundEnviron) {
-    if (pTxtSoundEnviron && nSoundEnviron >= 0 && nSoundEnviron < nTxtSoundEnvironSize) {
-      return pTxtSoundEnviron + nSoundEnviron;
+    if (sgptSoundEnvironTable && nSoundEnviron >= 0 && nSoundEnviron < nTxtSoundEnvironSize) {
+      return sgptSoundEnvironTable + nSoundEnviron;
     }
 
     return nullptr;
@@ -353,7 +353,7 @@ void __stdcall AllocTxtSoundsSoundenviron() {
     }
 
     {
-      if (pTxtSoundEnviron) {
+      if (sgptSoundEnvironTable) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfd);
         exit(-1);
       }
@@ -378,7 +378,7 @@ void __stdcall AllocTxtSoundsSoundenviron() {
       pBinExcel = Fog::Src::Excel::CreateBinFieldExcelAndFillData(pD2File, nFileSize);
       nTxtSoundEnvironSize = Fog::Src::Excel::GetLinesCountFromBinFieldExcel(pBinExcel);
       pSoundEnviron = (D2SoundEnvironTxt*)D2_ALLOC_AT(nTxtSoundEnvironSize * sizeof(D2SoundEnvironTxt), ".\\Sound\\SoundHdr.cpp", 0x112);
-      pTxtSoundEnviron = pSoundEnviron;
+      sgptSoundEnvironTable = pSoundEnviron;
       memset(pSoundEnviron, 0, nTxtSoundEnvironSize * sizeof(D2SoundEnvironTxt));
       Fog::Src::Excel::ParseDataAndPutIntoStructure(pBinExcel, soundenviron, (char*)pSoundEnviron, nTxtSoundEnvironSize, sizeof(D2SoundEnvironTxt));
       Fog::Src::Excel::FreeBinFieldExcel(pBinExcel);
@@ -416,7 +416,7 @@ void __stdcall AllocTxtSoundsSoundenviron() {
 
       gpSoundHdrGlobal = nTxtSoundsSize;
       gnSoundIdRangeMax = 0;
-      pEnvironRow = pTxtSoundEnviron;
+      pEnvironRow = sgptSoundEnvironTable;
       int nEnvCount = nTxtSoundEnvironSize;
       if (nEnvCount > 0) {
         nEnvRemaining = nEnvCount;
@@ -704,9 +704,9 @@ void __fastcall UpdateLRUTimestamp(int32_t nSoundId) {
 
 // @sourcefile .\Sound\SoundHdr.cpp
 void __stdcall Shutdown2() {
-    if (pTxtSoundEnviron) {
-      D2_FREE_AT(pTxtSoundEnviron, ".\\Sound\\SoundHdr.cpp", 0x181);
-      pTxtSoundEnviron = 0;
+    if (sgptSoundEnvironTable) {
+      D2_FREE_AT(sgptSoundEnvironTable, ".\\Sound\\SoundHdr.cpp", 0x181);
+      sgptSoundEnvironTable = 0;
       nTxtSoundEnvironSize = 0;
     }
     if (sgptSoundHeaderTable) {

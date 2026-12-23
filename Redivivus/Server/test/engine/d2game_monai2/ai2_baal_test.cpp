@@ -181,7 +181,7 @@ TEST_CASE("ai2 baal: the crab Baal fights a player beside it") {
     UNIT * pBaal = f.Spawn(kBaalCrab, 6, 0, 0x2f60);
     REQUIRE(pBaal != nullptr);
     const uint32_t nBaal = pBaal->dwId;
-    REQUIRE(V(AiOf(pBaal)->fpFunction) == &D2Game::Monster::AI::Baal::ThinkBaalCrab);
+    REQUIRE(V(AiOf(pBaal)->pfnAi) == &D2Game::Monster::AI::Baal::ThinkBaalCrab);
     // ThinkBaalCrab: a target, the anchor command (10, Baal's spawn spot) made on the first think, an
     // action, the next think in 25 frames.
     int nHurt = 0;
@@ -272,11 +272,11 @@ TEST_CASE("ai2 baal: the inferno reset drops the state, keeps the think and give
     // as its fpSecondary, so the first re-attach, from ThinkBaalCrab, only swaps the think to it.
     D2AiParamStrc tParam;
     memset(&tParam, 0, sizeof(tParam));
-    tParam.pMonsterAiGeneral = pAi;
+    tParam.ptAi = pAi;
     Baal::ResetInfernoAndReattach(f.Game(), pBaal, &tParam);
     CHECK(!D2Common::DATATBLS::ItemStats::StatsGetState(pBaal, STATE_inferno));
     CHECK(V(pAi->nFunctionId) == nFunction);
-    CHECK(V(pAi->fpFunction) == &Baal::ResetInfernoAndReattach);
+    CHECK(V(pAi->pfnAi) == &Baal::ResetInfernoAndReattach);
     D2MonsterAiCmdStrc * pAnchor = D2Game::Ai::AiGeneral::FindMonsterAiCmd(pBaal, 10, 0);
     REQUIRE(pAnchor != nullptr);
     CHECK(V(pAnchor->nCmdArg[1]) == 0x1234);
@@ -284,7 +284,7 @@ TEST_CASE("ai2 baal: the inferno reset drops the state, keeps the think and give
     // The second, from the secondary, is a full re-attach (the AI commands reset) back to
     // ThinkBaalCrab, and the anchor is made again at the saved spot.
     Baal::ResetInfernoAndReattach(f.Game(), pBaal, &tParam);
-    CHECK(V(pAi->fpFunction) == &Baal::ThinkBaalCrab);
+    CHECK(V(pAi->pfnAi) == &Baal::ThinkBaalCrab);
     pAnchor = D2Game::Ai::AiGeneral::FindMonsterAiCmd(pBaal, 10, 0);
     REQUIRE(pAnchor != nullptr);
     CHECK(V(pAnchor->nCmdArg[1]) == 0x1234);
@@ -319,6 +319,6 @@ TEST_CASE("ai2 baal: the crab Baal with its anchor far from the target still fig
             MakeSturdy(p);
             CHECK(D2Common::Units::UnitGetRoom(p) != nullptr);
         }
-        CHECK(V(AiOf(FindMonster(nBaal))->fpFunction) == &Baal::ThinkBaalCrab);
+        CHECK(V(AiOf(FindMonster(nBaal))->pfnAi) == &Baal::ThinkBaalCrab);
     }
 }

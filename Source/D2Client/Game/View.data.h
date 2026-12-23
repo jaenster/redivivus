@@ -24,7 +24,7 @@ extern D2SeedStrc gAncientsCloudSeed;
 extern int gnSoundShakeVolume;
 extern uint8_t * * sgpGouraudTblX;
 extern uint8_t * sgpGouraudTblY;
-extern uint8_t * gpViewPalByteTable16x32;
-extern uint8_t * * gpViewPalPointerTable32x32;
-extern uint8_t * gpViewPalByteTable32x40;
+extern uint8_t * sgpGouraudTblXVal;
+extern uint8_t * * gpSubtileGouraudTbl;
+extern uint8_t * gpTileGouraudTbl;
 } // namespace D2Client::GAME::View

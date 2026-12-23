@@ -37,6 +37,11 @@ const struct {
     const char * szOld;
     const char * szNew;
 } kRenamedFields[] = {
+    {"D2AiGeneralStrc", "fpFunction", "pfnAi"},
+    {"DRLG_ROOM", "pRoomTiles", "ptDrlgTiles"},
+    {"D2DynamicPathStrc", "pTargetUnit", "hTarget"},
+    {"D2UnitDataPlayerStrc", "bCutscenePending", "bBusy"},
+    {"D2PetListStrc", "nPets2", "nCurrent"},
     {"D2DrlgRoomCoordsStrc", "dwXStart", "nBackCornerGameX"},
     {"D2DrlgRoomCoordsStrc", "dwYStart", "nBackCornerGameY"},
     {"D2DrlgRoomCoordsStrc", "dwXSize", "nSizeGameX"},

@@ -23,7 +23,7 @@ struct UNIT;
 #define D2_DEFINED_D2UnderMouseStrc
 struct D2UnderMouseStrc {
     /* 0x00 */ uint32_t flags;
-    /* 0x04 */ struct UNIT * pPlayer;
+    /* 0x04 */ struct UNIT * hUnit;
     /* 0x08 */ struct UNIT * hSelected;
     /* 0x0C */ uint32_t nX;
     /* 0x10 */ uint32_t nY;

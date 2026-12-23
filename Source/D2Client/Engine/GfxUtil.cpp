@@ -1241,7 +1241,7 @@ static BOOL __stdcall sBuildCofParams(::UNIT * pUnit, D2GfxDataStrc * pGfxData, 
         }
 
         pGfxData->nArmorToken = 0x2074696c;
-        pGfxData->nUnitToken = GetUnitToken(pUnit, pGfxData->eUnitType, pGfxData->nClassId);
+        pGfxData->dwUnitToken = GetUnitToken(pUnit, pGfxData->eUnitType, pGfxData->nClassId);
 
         // codegen-chosen: the layer search leaves through a goto when it finds the component, as the original's loop does
         D2CofLayerDisk* pLayer = (D2CofLayerDisk*)(pCofData + sizeof(TCOFHEADER));
@@ -1313,7 +1313,7 @@ found_layer:
         int32_t nPadToken = 0;
         sPadTokenString(pLayer->szWeaponClass, (char*)&nPadToken);
         pGfxData->nWeaponClass = nPadToken;
-        if (!pGfxData->nCompositToken || !pGfxData->nUnitToken || !nPadToken) {
+        if (!pGfxData->nCompositToken || !pGfxData->dwUnitToken || !nPadToken) {
           return 0;
         }
 
@@ -1381,7 +1381,7 @@ static BOOL __stdcall sBuildMonsterCofParams(D2CofTextureCacheEntryStrc * pCofFi
     pGfxData->nCompositToken = gTxtCompositTokens[nComponent];
     pGfxData->nWeaponClass = dwWClass;
     pGfxData->nArmorToken = 0x2074696c;
-    pGfxData->nUnitToken = *(int*)pMonStatsTxt->Code;
+    pGfxData->dwUnitToken = *(int*)pMonStatsTxt->Code;
 
     uint8_t* pCofData = pCofFile->pFileData;
     if (!pCofData) {
@@ -1422,7 +1422,7 @@ found:
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x425);
         exit(-1);
       }
-      if (!pGfxData->nUnitToken) {
+      if (!pGfxData->dwUnitToken) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x426);
         exit(-1);
       }
@@ -1510,7 +1510,7 @@ int32_t __fastcall GetOverlayFrameDelay(::UNIT * pUnit, D2GfxUnknown_0xa8 * pOve
       return 1;
     }
 
-    return sGfxData.nFrameCount << 8;
+    return sGfxData.dwCelsPerDirection << 8;
 }
 
 // 1.14d mac: 00069e89

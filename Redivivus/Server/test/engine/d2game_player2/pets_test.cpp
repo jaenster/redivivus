@@ -60,7 +60,7 @@ UNIT * SpawnPet(int nDx) {
 
 int32_t ListCount(UNIT * pUnit, int32_t nType) {
     D2UnitDataPlayerStrc * pData = D2Common::Units::GetPlayerData(pUnit);
-    return pData->pPets ? pData->pPets->pPetList[nType].nPets2 : -1;
+    return pData->pPets ? pData->pPets->pPetList[nType].nCurrent : -1;
 }
 
 void __fastcall CountPet(::SGAMEDATA *, UNIT *, UNIT *, void * pArg) {

@@ -2211,7 +2211,7 @@ D2SoundStringKeyStrc gaClassSoundStringKeys[7][74] = {
     }
 }; D2_GLOBAL_GUARD(gaClassSoundStringKeys, "gaClassSoundStringKeys");
 static uint16_t gnQuestScrollLine[6] = {}; D2_STATIC_GUARD(gnQuestScrollLine, "gnQuestScrollLine");
-static D2TextBoxStrc * gpTextScrollingBox = 0; D2_STATIC_GUARD(gpTextScrollingBox, "gpTextScrollingBox");
+static D2TextBoxStrc * sgpTextNodeScrolling = 0; D2_STATIC_GUARD(sgpTextNodeScrolling, "sgpTextNodeScrolling");
 static RECT gnTextBoxExclusionLeft[16] = {}; D2_STATIC_GUARD(gnTextBoxExclusionLeft, "gnTextBoxExclusionLeft");
 static RECT gnTextBoxExclusionTop[16] = { 0 }; D2_STATIC_GUARD(gnTextBoxExclusionTop, "gnTextBoxExclusionTop");
 static RECT gnTextBoxExclusionRight[16] = { 0 }; D2_STATIC_GUARD(gnTextBoxExclusionRight, "gnTextBoxExclusionRight");
@@ -5851,9 +5851,9 @@ uint16_t * __fastcall FindSoundStringIndex(uint16_t nSoundId) {
 void __stdcall CloseScrollingText() {
     int32_t nHandlerCount;
     GAME::Select::SetExclusionRect(nullptr);
-    if (gpTextScrollingBox) {
-      FreeTextBox(gpTextScrollingBox);
-      gpTextScrollingBox = 0;
+    if (sgpTextNodeScrolling) {
+      FreeTextBox(sgpTextNodeScrolling);
+      sgpTextNodeScrolling = 0;
     }
     if (gpTextScrollBoxDC6) {
       int nChannel;
@@ -6107,7 +6107,7 @@ void __fastcall OpenQuestScroll(::UNIT * pUnit, D2ItemsTxt * pTextBlock) {
 
 // 1.14d mac: 000f3682
 uint32_t __stdcall IsScrollingTextActive() {
-    return (uint32_t)(gpTextScrollingBox != 0);
+    return (uint32_t)(sgpTextNodeScrolling != 0);
 }
 
 void __stdcall FreeChatAndLogMessages() {
@@ -6334,9 +6334,9 @@ void __stdcall FreeEverything() {
       gpOverHeadStrc = 0;
     }
 
-    if (gpTextScrollingBox) {
-      FreeTextBox(gpTextScrollingBox);
-      gpTextScrollingBox = 0;
+    if (sgpTextNodeScrolling) {
+      FreeTextBox(sgpTextNodeScrolling);
+      sgpTextNodeScrolling = 0;
     }
 
     if (gpStaticTextPopup) {
@@ -6381,9 +6381,9 @@ static int __stdcall sUpdateScrollingText(int32_t bClose, D2TextBoxStrc * pTextB
     BOOL bDrawDone = sDrawScrollingTextBox(pTextBox);
     if (bDrawDone) {
       sgTextState.bTextScrollBoxAnimating = 1;
-      if (!sgTextState.nTextNpcInteractGuid && gpTextScrollingBox) {
-        FreeTextBox(gpTextScrollingBox);
-        gpTextScrollingBox = 0;
+      if (!sgTextState.nTextNpcInteractGuid && sgpTextNodeScrolling) {
+        FreeTextBox(sgpTextNodeScrolling);
+        sgpTextNodeScrolling = 0;
         GAME::Select::SetExclusionRect(nullptr);
       }
 
@@ -6658,9 +6658,9 @@ void __fastcall DrawMessageLogAndOverhead(TVIEWDATA * pGameView) {
     UNIT::CUnit::IterateServerUnitsWithCallback((fnUnitIterCallback)DrawMonsterHoverText);
     UNIT::CUnit::IterateMissilesWithCallback((fnUnitIterCallback)DrawObjectHoverText);
     UNIT::CUnit::IterateItemsWithCallback((fnUnitIterCallback)DrawObjectHoverText);
-    if (sgTextState.bTextScrollBoxActive == 1 && gpTextScrollingBox && (gpTextScrollingBox->nState == 1 || !gpTextScrollingBox->nState)) {
+    if (sgTextState.bTextScrollBoxActive == 1 && sgpTextNodeScrolling && (sgpTextNodeScrolling->nState == 1 || !sgpTextNodeScrolling->nState)) {
       uint32_t bPlayerDead;
-      nVisibleCount = sUpdateScrollingText(sgTextState.bTextScrollBoxAnimating, gpTextScrollingBox);
+      nVisibleCount = sUpdateScrollingText(sgTextState.bTextScrollBoxAnimating, sgpTextNodeScrolling);
       pNpcUnit = 0;
       if (sgTextState.nTextNpcInteractGuid) {
         pNpcUnit = UNIT::CUnit::UnitGetFromId(sgTextState.nTextNpcGuid, UNIT_MONSTER);
@@ -6774,15 +6774,15 @@ void __fastcall ShowNpcDialog(::UNIT * pUnit, uint16_t wDialogStringId, uint32_t
 
     SetTextBoxExclusionRect();
     sgTextState.nTextScrollBoxWidth = wDialogStringId;
-    if (gpTextScrollingBox) {
+    if (sgpTextNodeScrolling) {
       return;
     }
 
     sgTextState.bTextScrollBoxAnimating = 0;
     int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(8);
     uint16_t* pwszDialogText = D2Lang::StrTable::strtable::GetLocaleString(wDialogStringId);
-    gpTextScrollingBox = AllocTextBox(pwszDialogText, 2);
-    if (!gpTextScrollingBox) {
+    sgpTextNodeScrolling = AllocTextBox(pwszDialogText, 2);
+    if (!sgpTextNodeScrolling) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1024);
       exit(-1);
     }
@@ -6798,7 +6798,7 @@ void __fastcall ShowNpcDialog(::UNIT * pUnit, uint16_t wDialogStringId, uint32_t
     }
 
     int bNeedRegister = !gbTextEventHandlersRegistered;
-    gpTextScrollingBox->nState = 0;
+    sgpTextNodeScrolling->nState = 0;
     sgTextState.bTextScrollBoxActive = 1;
     if (!bNeedRegister) {
       return;
@@ -6835,20 +6835,20 @@ void __fastcall ShowScrollingText(uint16_t wDialogStringId, int32_t bAlignToPane
     sgTextState.nTextNpcInteractGuid = 0;
     SetTextBoxExclusionRect();
     sgTextState.nTextScrollBoxWidth = wDialogStringId;
-    if (gpTextScrollingBox) {
+    if (sgpTextNodeScrolling) {
       return;
     }
 
     sgTextState.bTextScrollBoxAnimating = 0;
     int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(8);
-    gpTextScrollingBox = AllocTextBox(D2Lang::StrTable::strtable::GetLocaleString(wDialogStringId), 2);
-    if (!gpTextScrollingBox) {
+    sgpTextNodeScrolling = AllocTextBox(D2Lang::StrTable::strtable::GetLocaleString(wDialogStringId), 2);
+    if (!sgpTextNodeScrolling) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1063);
       exit(-1);
     }
 
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
-    gpTextScrollingBox->nState = 0;
+    sgpTextNodeScrolling->nState = 0;
     sgTextState.bTextScrollBoxActive = 1;
     sgTextState.bTextScrollBoxVisible = 1;
     if (!gbTextEventHandlersRegistered) {

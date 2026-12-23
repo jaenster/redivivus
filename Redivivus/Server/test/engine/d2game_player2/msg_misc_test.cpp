@@ -50,11 +50,11 @@ TEST_CASE("d2game player: 0x48 ends a pending cutscene only") {
     REQUIRE(tPlayer.Ok());
     D2UnitDataPlayerStrc * pData = D2Common::Units::GetPlayerData(tPlayer.pUnit);
     // No cutscene pending: bad data. Pending: ClearCutsceneFlag clears it.
-    pData->bCutscenePending = 0;
+    pData->bBusy = 0;
     CHECK(Send(tPlayer, Pkt(0x48)) == kBadData);
-    pData->bCutscenePending = 1;
+    pData->bBusy = 1;
     CHECK(Send(tPlayer, Pkt(0x48)) == kOk);
-    CHECK(pData->bCutscenePending == 0);
+    CHECK(pData->bBusy == 0);
 }
 
 TEST_CASE("d2game player: 0x4B refreshes a unit near the player and marks it teleported") {

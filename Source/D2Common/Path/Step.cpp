@@ -642,7 +642,7 @@ static uint32_t sCheckIfTargetReached(D2DynamicPathStrc * pDynamicPath) {
       break;
     }
 
-    UNIT* pTargetUnit = pDynamicPath->pTargetUnit;
+    UNIT* pTargetUnit = pDynamicPath->hTarget;
     UNIT* pUnit = pDynamicPath->hUnit;
     D2_STALE_TARGET_READ("sCheckIfTargetReached", pDynamicPath);
     if (!pTargetUnit) {
@@ -670,7 +670,7 @@ static uint32_t sCheckIfTargetReached(D2DynamicPathStrc * pDynamicPath) {
     tCoord.nY = pDynamicPath->Coords.tSubtile.nPosY;
     D2PathPointStrc tTarget;
     Drlg::Path::GetMissileTargetPosition(&tTarget, pDynamicPath);
-    pTargetUnit = pDynamicPath->pTargetUnit;
+    pTargetUnit = pDynamicPath->hTarget;
     if (pTargetUnit && (int)UnitGetType(pTargetUnit) >= 0 && (int)UnitGetType(pTargetUnit) <= 1) {
       const int nDeltaX = pDynamicPath->tPrevTargetCoord.nX - tTarget.nX;
       const int nDeltaY = pDynamicPath->tPrevTargetCoord.nY - tTarget.nY;
@@ -719,9 +719,9 @@ BOOL __stdcall HasReachedTarget(UNIT * pUnit) {
       return 1;
     }
     D2_STALE_TARGET_READ("HasReachedTarget", pDynamicPath);
-    if (pDynamicPath->pTargetUnit) {
+    if (pDynamicPath->hTarget) {
       int32_t nDistance;
-      nDistance = Collision::GetDistanceBetweenUnits(pDynamicPath->pTargetUnit, pUnit);
+      nDistance = Collision::GetDistanceBetweenUnits(pDynamicPath->hTarget, pUnit);
       if (nDistance <= (int)(uint32_t)pDynamicPath->nStepNum) {
         return 1;
       }
@@ -817,7 +817,7 @@ static BOOL __stdcall sCalcMovementStep(POINT * pNewPos, uint32_t * pnSteps, D2D
 
       if (sTraceCollisionPath(sVelocity, pNewPos, pnSteps, pSkillsTxt)) {
         if (bRecalcOnCollision) {
-          return !RecalculatePath(pUnit, pSkillsTxt->pTargetUnit != nullptr);
+          return !RecalculatePath(pUnit, pSkillsTxt->hTarget != nullptr);
         }
 
         pSkillsTxt->nPathPointIndex = pSkillsTxt->dwPathPoints;

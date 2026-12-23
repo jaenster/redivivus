@@ -73,9 +73,9 @@ static uint32_t SHAKE_OFFSET_X = 0; D2_STATIC_GUARD(SHAKE_OFFSET_X, "SHAKE_OFFSE
 namespace D2Client::GAME::View {
 uint8_t * * sgpGouraudTblX = 0; D2_GLOBAL_GUARD(sgpGouraudTblX, "D2Client::GAME::View::sgpGouraudTblX");
 uint8_t * sgpGouraudTblY = 0; D2_GLOBAL_GUARD(sgpGouraudTblY, "D2Client::GAME::View::sgpGouraudTblY");
-uint8_t * gpViewPalByteTable16x32 = 0; D2_GLOBAL_GUARD(gpViewPalByteTable16x32, "D2Client::GAME::View::gpViewPalByteTable16x32");
-uint8_t * * gpViewPalPointerTable32x32 = 0; D2_GLOBAL_GUARD(gpViewPalPointerTable32x32, "D2Client::GAME::View::gpViewPalPointerTable32x32");
-uint8_t * gpViewPalByteTable32x40 = 0; D2_GLOBAL_GUARD(gpViewPalByteTable32x40, "D2Client::GAME::View::gpViewPalByteTable32x40");
+uint8_t * sgpGouraudTblXVal = 0; D2_GLOBAL_GUARD(sgpGouraudTblXVal, "D2Client::GAME::View::sgpGouraudTblXVal");
+uint8_t * * gpSubtileGouraudTbl = 0; D2_GLOBAL_GUARD(gpSubtileGouraudTbl, "D2Client::GAME::View::gpSubtileGouraudTbl");
+uint8_t * gpTileGouraudTbl = 0; D2_GLOBAL_GUARD(gpTileGouraudTbl, "D2Client::GAME::View::gpTileGouraudTbl");
 } // namespace D2Client::GAME::View
 static DC6 * gpAncientsBgDC6 = 0; D2_STATIC_GUARD(gpAncientsBgDC6, "gpAncientsBgDC6");
 static DC6 * gpCloudBackgroundDC6 = 0; D2_STATIC_GUARD(gpCloudBackgroundDC6, "gpCloudBackgroundDC6");
@@ -212,15 +212,15 @@ void __stdcall InitLookupTables() {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcb);
       exit(-1);
     }
-    if (gpViewPalByteTable16x32) {
+    if (sgpGouraudTblXVal) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcc);
       exit(-1);
     }
-    if (gpViewPalPointerTable32x32) {
+    if (gpSubtileGouraudTbl) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcd);
       exit(-1);
     }
-    if (gpViewPalByteTable32x40) {
+    if (gpTileGouraudTbl) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xce);
       exit(-1);
     }
@@ -228,9 +228,9 @@ void __stdcall InitLookupTables() {
     D2Win::Src::D2WinPalette::CopyPalette(gPaletteTransitionTable);
     sgpGouraudTblX = AllocPalettePointerTable(0x20, 8);
     sgpGouraudTblY = AllocByteTable(0x20, 0x10);
-    gpViewPalByteTable16x32 = AllocByteTable(0x20, 0x20);
-    gpViewPalPointerTable32x32 = AllocPalettePointerTable2(0x20, 0x20);
-    gpViewPalByteTable32x40 = AllocByteTable(0x20, 0x28);
+    sgpGouraudTblXVal = AllocByteTable(0x20, 0x20);
+    gpSubtileGouraudTbl = AllocPalettePointerTable2(0x20, 0x20);
+    gpTileGouraudTbl = AllocByteTable(0x20, 0x28);
     return;
 }
 
@@ -247,7 +247,7 @@ void __stdcall FreeDC6Images() {
     gpCloudBackgroundDC6 = 0;
 }
 
-// Frees all five global palette lookup tables (sgpGouraudTblX, sgpGouraudTblY, gpViewPalByteTable16x32, gpViewPalPointerTable32x32, gpViewPalByteTable32x40) via D2MemVirtualFree, NULLs them, resets gnSoundShakeVolume to 0, and calls FreeDC6Images. Halts with an internal error if any table is NULL while an earlier one is not.
+// Frees all five global palette lookup tables (sgpGouraudTblX, sgpGouraudTblY, sgpGouraudTblXVal, gpSubtileGouraudTbl, gpTileGouraudTbl) via D2MemVirtualFree, NULLs them, resets gnSoundShakeVolume to 0, and calls FreeDC6Images. Halts with an internal error if any table is NULL while an earlier one is not.
 // 1.14d mac: 0007c5c3
 void __stdcall FreeLookupTables() {
     if (!sgpGouraudTblX) {
@@ -256,14 +256,14 @@ void __stdcall FreeLookupTables() {
     if (!sgpGouraudTblY) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfb);
       exit(-1);
-    } else if (!gpViewPalByteTable16x32) {
+    } else if (!sgpGouraudTblXVal) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfc);
       exit(-1);
-    } else if (!gpViewPalPointerTable32x32) {
+    } else if (!gpSubtileGouraudTbl) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfd);
       exit(-1);
     } else {
-      if (!gpViewPalByteTable32x40) {
+      if (!gpTileGouraudTbl) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfe);
         exit(-1);
       }
@@ -272,21 +272,21 @@ void __stdcall FreeLookupTables() {
       if (sgpGouraudTblY) {
         D2Hell::D2MemVirtualFree(sgpGouraudTblY);
       }
-      if (gpViewPalByteTable16x32) {
-        D2Hell::D2MemVirtualFree(gpViewPalByteTable16x32);
+      if (sgpGouraudTblXVal) {
+        D2Hell::D2MemVirtualFree(sgpGouraudTblXVal);
       }
-      if (gpViewPalPointerTable32x32) {
-        D2Hell::D2MemVirtualFree(gpViewPalPointerTable32x32);
+      if (gpSubtileGouraudTbl) {
+        D2Hell::D2MemVirtualFree(gpSubtileGouraudTbl);
       }
-      if (gpViewPalByteTable32x40) {
-        D2Hell::D2MemVirtualFree(gpViewPalByteTable32x40);
+      if (gpTileGouraudTbl) {
+        D2Hell::D2MemVirtualFree(gpTileGouraudTbl);
       }
 
       sgpGouraudTblX = 0;
       sgpGouraudTblY = 0;
-      gpViewPalByteTable16x32 = 0;
-      gpViewPalPointerTable32x32 = 0;
-      gpViewPalByteTable32x40 = 0;
+      sgpGouraudTblXVal = 0;
+      gpSubtileGouraudTbl = 0;
+      gpTileGouraudTbl = 0;
       gnSoundShakeVolume = 0;
       FreeDC6Images();
       return;
@@ -725,7 +725,7 @@ TVIEWDATA * __stdcall AllocGameView() {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x11a);
       exit(-1);
     } else {
-      if (!gpViewPalByteTable16x32) {
+      if (!sgpGouraudTblXVal) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x11b);
         exit(-1);
       }
@@ -734,7 +734,7 @@ TVIEWDATA * __stdcall AllocGameView() {
       /* int yBottom for SetRect */ /* int xRight for SetRect */ /* int yTop for SetRect */ /* int xLeft for SetRect */ /* LPRECT lprc for SetRect */ SetRect(&pGameView->pView, 0, 0, 0, 0);
       pPalPointerTable = sgpGouraudTblX;
       pPalByteTable32x16 = sgpGouraudTblY;
-      pPalByteTable16x32 = gpViewPalByteTable16x32;
+      pPalByteTable16x32 = sgpGouraudTblXVal;
       pGameView->nFlags = 0;
       pGameView->pPalPointerTable32x8 = pPalPointerTable;
       pGameView->pPalByteTable32x16 = pPalByteTable32x16;

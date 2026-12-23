@@ -40,7 +40,7 @@ struct D2CompCofCacheEntryStrc {
     /* 0x08 */ int32_t nPlayerClassId;
     /* 0x0C */ uint32_t dwWeaponClassToken;
     /* 0x10 */ uint32_t nCofFileSize;
-    /* 0x14 */ uint8_t * pCofData;
+    /* 0x14 */ uint8_t * lpbCofFile;
     /* 0x18 */ struct D2CompCofCacheEntryStrc * pNext;
     /* 0x1C */ struct D2CompCofCacheEntryStrc * pPrev;
 };

@@ -40,7 +40,7 @@ static int gnAsyncDataPriorityDeferDepth = 0; D2_STATIC_GUARD(gnAsyncDataPriorit
 static D2AsyncData_Line0x128 * gpAsyncDataDeferredList = 0; D2_STATIC_GUARD(gpAsyncDataDeferredList, "gpAsyncDataDeferredList");
 static uint32_t sgfAsyncDataEnabled = 0; D2_STATIC_GUARD(sgfAsyncDataEnabled, "sgfAsyncDataEnabled");
 static uint32_t gnAsyncDataHandleBufferSize = 0; D2_STATIC_GUARD(gnAsyncDataHandleBufferSize, "gnAsyncDataHandleBufferSize");
-static D2AsyncDataSlotStrc * pD2AsyncDataStrc = 0; D2_STATIC_GUARD(pD2AsyncDataStrc, "pD2AsyncDataStrc");
+static D2AsyncDataSlotStrc * sgptAsyncEventArray = 0; D2_STATIC_GUARD(sgptAsyncEventArray, "sgptAsyncEventArray");
 
 namespace Fog::Src::AsyncData {
 
@@ -58,15 +58,15 @@ void __fastcall AllocAsyncData(int32_t nEnable, int32_t nReserved) {
       return;
     }
 
-    pD2AsyncDataStrc = (D2AsyncDataSlotStrc*)D2_ALLOC_AT(0x400 * sizeof(D2AsyncDataSlotStrc), ".\\Src\\AsyncData.cpp", 0x88);
-    if (!pD2AsyncDataStrc) {
+    sgptAsyncEventArray = (D2AsyncDataSlotStrc*)D2_ALLOC_AT(0x400 * sizeof(D2AsyncDataSlotStrc), ".\\Src\\AsyncData.cpp", 0x88);
+    if (!sgptAsyncEventArray) {
       ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x89);
       exit(-1);
     }
 
     for (int i = 0; i < 256; i++) {
-      pD2AsyncDataStrc[i].hEvent = CreateEventA(nullptr, TRUE, FALSE, nullptr);
-      pD2AsyncDataStrc[i].bFree = TRUE;
+      sgptAsyncEventArray[i].hEvent = CreateEventA(nullptr, TRUE, FALSE, nullptr);
+      sgptAsyncEventArray[i].bFree = TRUE;
     }
 
     gnAsyncDataHandleBufferSize = 0x100;
@@ -77,16 +77,16 @@ void __fastcall AllocAsyncData(int32_t nEnable, int32_t nReserved) {
 void __stdcall FreeAsyncData() {
     uint32_t nIndex;
     void* pSlot;
-    if (pD2AsyncDataStrc) {
+    if (sgptAsyncEventArray) {
       D2AsyncDataSlotStrc* pMemoryToFree;
       nIndex = 0;
-      pMemoryToFree = pD2AsyncDataStrc;
+      pMemoryToFree = sgptAsyncEventArray;
       if (gnAsyncDataHandleBufferSize > 0) {
         do {
           pSlot = (void*)&pMemoryToFree[nIndex].hEvent;
           if (pSlot && *(HANDLE*)pSlot) {
             /* HANDLE hObject for CloseHandle */ CloseHandle(*(HANDLE*)pSlot);
-            pMemoryToFree = pD2AsyncDataStrc;
+            pMemoryToFree = sgptAsyncEventArray;
             *(HANDLE*)pSlot = 0;
           }
 
@@ -95,7 +95,7 @@ void __stdcall FreeAsyncData() {
       }
 
       D2_FREE_AT(pMemoryToFree, ".\\Src\\AsyncData.cpp", 0xae);
-      pD2AsyncDataStrc = 0;
+      sgptAsyncEventArray = 0;
       gnAsyncDataHandleBufferSize = 0;
     }
 
@@ -143,7 +143,7 @@ D2AsyncDataSlotStrc * __stdcall AllocSlot() {
     uint32_t nSlotIndex = 0;
     D2AsyncDataSlotStrc* pSlot;
     if (gnAsyncDataHandleBufferSize > 0) {
-      pSlot = pD2AsyncDataStrc;
+      pSlot = sgptAsyncEventArray;
       do {
         if (pSlot->bFree) {
           pSlot->bFree = 0;
@@ -158,8 +158,8 @@ D2AsyncDataSlotStrc * __stdcall AllocSlot() {
     nSlotIndex = 0;
     if (gnAsyncDataHandleBufferSize > 0) {
       do {
-        pCandidateSlot = &pD2AsyncDataStrc[nSlotIndex];
-        /* DWORD dwMilliseconds for WaitForSingleObject */ /* HANDLE hHandle for WaitForSingleObject */ dwWaitResult = WaitForSingleObject(pD2AsyncDataStrc[nSlotIndex].hEvent, 0);
+        pCandidateSlot = &sgptAsyncEventArray[nSlotIndex];
+        /* DWORD dwMilliseconds for WaitForSingleObject */ /* HANDLE hHandle for WaitForSingleObject */ dwWaitResult = WaitForSingleObject(sgptAsyncEventArray[nSlotIndex].hEvent, 0);
         if (!dwWaitResult) {
           CancelAndCleanup(pCandidateSlot->pRequest);
           pCandidateSlot->bFree = 0;
@@ -171,7 +171,7 @@ D2AsyncDataSlotStrc * __stdcall AllocSlot() {
     }
     if (gnAsyncDataHandleBufferSize < 0x400) {
       D2AsyncDataSlotStrc* pNewSlot;
-      /* LPCSTR lpName for CreateEventA */ /* BOOL bInitialState for CreateEventA */ /* BOOL bManualReset for CreateEventA */ /* LPSECURITY_ATTRIBUTES lpEventAttributes for CreateEventA */ pNewSlot = pD2AsyncDataStrc + gnAsyncDataHandleBufferSize;
+      /* LPCSTR lpName for CreateEventA */ /* BOOL bInitialState for CreateEventA */ /* BOOL bManualReset for CreateEventA */ /* LPSECURITY_ATTRIBUTES lpEventAttributes for CreateEventA */ pNewSlot = sgptAsyncEventArray + gnAsyncDataHandleBufferSize;
       gnAsyncDataHandleBufferSize++;
       hEvent = CreateEventA((LPSECURITY_ATTRIBUTES)0x0, 1, 0, (LPCSTR)0x0);
       pNewSlot->hEvent = hEvent;

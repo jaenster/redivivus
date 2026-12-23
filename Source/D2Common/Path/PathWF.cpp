@@ -493,7 +493,7 @@ int32_t __fastcall FindPathTowardFallback(D2PathTypeArg * pPathTypeArg) {
     const D2PathPointStrc tTarget = pPathTypeArg->tTargetCoord;
     D2PathPointStrc tPrev = tStart;
     int nDistMax = nDist;
-    if (pDynamicPath->pTargetUnit && nDist < 40) {
+    if (pDynamicPath->hTarget && nDist < 40) {
       nDistMax = 40;
     }
 

@@ -53,8 +53,8 @@ struct D2CelDecodeStateStrc {
     /* 0x06 */ uint8_t field_0x6;
     /* 0x07 */ uint8_t field_0x7;
     /* 0x08 */ int32_t bFramesBuilt; // tested 0 and set 1 by sLoadAndCacheDC6
-    /* 0x0C */ int32_t aDirOffsets[33]; // DecompressAllFrames writes [nStart+i]
-    /* 0x90 */ struct D2AsyncData_Line0x128 * pAsyncData;
+    /* 0x0C */ int32_t nOffsets[33]; // DecompressAllFrames writes [nStart+i]
+    /* 0x90 */ struct D2AsyncData_Line0x128 * lpAsyncData;
     /* 0x94 */ struct D2SpriteCacheEntryStrc * pCacheEntry;
 };
 #endif // D2_DEFINED_D2CelDecodeStateStrc
@@ -69,7 +69,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2CelCacheBlockStrc {
     /* 0x14 */ int32_t nArmorToken; // copied from D2GfxDataStrc
     /* 0x18 */ int32_t nModeToken; // copied from D2GfxDataStrc
     /* 0x1C */ int32_t nWeaponClass; // copied from D2GfxDataStrc
-    /* 0x20 */ D2CelDecodeStateStrc tDecode;
+    /* 0x20 */ D2CelDecodeStateStrc tGfxBlock;
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2CelCacheBlockStrc
 #ifndef D2_DEFINED_D2CelFileCacheEntryStrc
@@ -151,7 +151,7 @@ struct D2GroundSubTileStrc {
     /* 0x0C */ uint8_t field_0xc;
     /* 0x0D */ uint8_t field_0xd;
     /* 0x0E */ uint16_t wField0E; // Unknown (no reader found)
-    /* 0x10 */ uint8_t * pPixelData; // Pointer to tile pixel/palette data
+    /* 0x10 */ uint8_t * ptData; // Pointer to tile pixel/palette data
 };
 #endif // D2_DEFINED_D2GroundSubTileStrc
 #ifndef D2_DEFINED_D2LRUCacheNodeStrc
@@ -293,8 +293,8 @@ struct D2TileLibraryHeaderStrc {
     /* 0x000 */ int dwVersion; // DT1 header major version
     /* 0x004 */ int dwFlags; // DT1 header second dword; FreeTileCache tests 4 (single block, free only the header) and 8 (halt)
     /* 0x008 */ char szLibraryName[260];
-    /* 0x10C */ int nTiles; // tile count; FreeTileCache walks pTiles[0..nTiles)
-    /* 0x110 */ struct D2TileLibraryEntryStrc * pTiles; // 0x60-byte tile records (file offset relocated to a pointer)
+    /* 0x10C */ int nNumTiles; // tile count; FreeTileCache walks pTiles[0..nTiles)
+    /* 0x110 */ struct D2TileLibraryEntryStrc * ptTileArray; // 0x60-byte tile records (file offset relocated to a pointer)
 };
 #endif // D2_DEFINED_D2TileLibraryHeaderStrc
 #ifndef D2_DEFINED_D2TileProjectStrc

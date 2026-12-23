@@ -50,9 +50,9 @@ void __thiscall UnlinkCacheEntry(D2GfxHashTableStrc * pHashTable, D2PoolManagerS
     }
 
     D2CelCacheBlockStrc* pCacheBlock = pEntry->pCacheBlock;
-    D2AsyncData_Line0x128* pAsyncData = pCacheBlock->tDecode.pAsyncData;
+    D2AsyncData_Line0x128* pAsyncData = pCacheBlock->tGfxBlock.lpAsyncData;
     if (pAsyncData) {
-      if (pCacheBlock->tDecode.bFramesBuilt) {
+      if (pCacheBlock->tGfxBlock.bFramesBuilt) {
         pFreeCallback = CelCmp::GetPixelDataFreeCallback(pHashTable);
         lpbData = (uint8_t*)Fog::Src::AsyncData::GetResult(pAsyncData);
         if (!lpbData) {
@@ -63,7 +63,7 @@ void __thiscall UnlinkCacheEntry(D2GfxHashTableStrc * pHashTable, D2PoolManagerS
         nErrAddress = (void*)((DC6Block*)lpbData)->nNextBlock;
         nFrameByteOffset = 0;
         nFrameIdx = 0;
-        if ((uint32_t)((uint32_t)pCacheBlock->tDecode.nFramesPerDir * (uint32_t)pCacheBlock->tDecode.nDirCount) > 0) {
+        if ((uint32_t)((uint32_t)pCacheBlock->tGfxBlock.nFramesPerDir * (uint32_t)pCacheBlock->tGfxBlock.nDirCount) > 0) {
           do {
             DC6Block* pFrameBlock = (DC6Block*)(lpbData + nFrameByteOffset);
             if (pFrameBlock->nNextBlock) {
@@ -76,7 +76,7 @@ void __thiscall UnlinkCacheEntry(D2GfxHashTableStrc * pHashTable, D2PoolManagerS
 
             nFrameByteOffset = nFrameByteOffset + sizeof(DC6Block) + 3 + pFrameBlock->nLength + pFrameBlock->nAllocSize;
             nFrameIdx++;
-          } while (nFrameIdx < (uint32_t)pCacheBlock->tDecode.nFramesPerDir * (uint32_t)pCacheBlock->tDecode.nDirCount);
+          } while (nFrameIdx < (uint32_t)pCacheBlock->tGfxBlock.nFramesPerDir * (uint32_t)pCacheBlock->tGfxBlock.nDirCount);
         }
         if (nErrAddress) {
           D2_FREE_POOL_AT(pMemory, nErrAddress, ".\\SRC\\GfxHash.cpp", 0x82);
@@ -84,7 +84,7 @@ void __thiscall UnlinkCacheEntry(D2GfxHashTableStrc * pHashTable, D2PoolManagerS
       }
 
       Fog::Src::AsyncData::Free(pAsyncData);
-      pCacheBlock->tDecode.pAsyncData = 0;
+      pCacheBlock->tGfxBlock.lpAsyncData = 0;
     }
 
     D2_FREE_POOL_AT(pMemory, pEntry, ".\\SRC\\GfxHash.cpp", 0x8e);
@@ -170,7 +170,7 @@ static uint32_t sCalcHashKey(D2GfxDataStrc * pGfxData, uint32_t * pnDirectionDiv
       nHashAccum = Storm::Source::SSTR::SStrHash(pGfxData->szFilename, 1, 0);
       nHashAccum += *pnDirectionIndex;
     } else {
-      nHashAccum = pGfxData->nWeaponClass + pGfxData->nModeToken + pGfxData->nArmorToken + pGfxData->nCompositToken + pGfxData->nUnitToken + nDirIdx;
+      nHashAccum = pGfxData->nWeaponClass + pGfxData->nModeToken + pGfxData->nArmorToken + pGfxData->nCompositToken + pGfxData->dwUnitToken + nDirIdx;
     }
 
     return ((nHashAccum >> 8 ^ nHashAccum) >> 0x10 ^ nHashAccum >> 8 ^ nHashAccum) & 0x1fff;
@@ -178,7 +178,7 @@ static uint32_t sCalcHashKey(D2GfxDataStrc * pGfxData, uint32_t * pnDirectionDiv
 
 D2GfxHashEntryStrc * __fastcall FindEntryByGfxData(D2GfxHashTableStrc * pHashTable, D2GfxDataStrc * pGfxData, int * pnDirIdx, uint32_t * pnFrameStep, D2CelFileCacheEntryStrc * pCelEntry) {
     uint32_t nHashKey = sCalcHashKey(pGfxData, pnFrameStep, (uint32_t*)pnDirIdx, pCelEntry);
-    int nUnitToken = pGfxData->nUnitToken;
+    int nUnitToken = pGfxData->dwUnitToken;
     int nCompositToken = pGfxData->nCompositToken;
     int nArmorToken = pGfxData->nArmorToken;
     for (D2GfxHashEntryStrc* pEntry = pHashTable->apBuckets[nHashKey]; pEntry; pEntry = pEntry->pNext) {
@@ -211,7 +211,7 @@ D2GfxHashEntryStrc * __fastcall AllocCacheEntry(D2PoolManagerStrc * pMemory, D2G
     pNewEntry->pCacheBlock = pCacheBlock;
     pCacheBlock = 0;
     uint32_t nHashKey = sCalcHashKey(pGfxData, (uint32_t*)&pCacheBlock, (uint32_t*)&pNewEntry->nDirIndex, pCelEntry);
-    pNewEntry->nUnitToken = nGfxDataSaved->nUnitToken;
+    pNewEntry->nUnitToken = nGfxDataSaved->dwUnitToken;
     pNewEntry->nCompositToken = nGfxDataSaved->nCompositToken;
     pNewEntry->nArmorToken = nGfxDataSaved->nArmorToken;
     pNewEntry->nModeToken = nGfxDataSaved->nModeToken;

@@ -29,7 +29,7 @@ D2DataTableTxtStrc * Data() {
 
 // A name link GetLinkNodeIndex can search without halting: one with records has its node tree.
 bool LinkSearchable(D2TxtLinkStrc * pLink) {
-    return pLink && (pLink->nRecords == 0 || pLink->pTxtLinkNode);
+    return pLink && (pLink->nRecords == 0 || pLink->pStrTbl);
 }
 
 // A treasure class of three entries weighing 10, 20 and 30 in both modes.

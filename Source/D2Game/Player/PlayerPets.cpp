@@ -252,12 +252,12 @@ static void __stdcall sPetsFreeOrKillPetList(::UNIT * pUnit, D2PetListStrc * pPe
         sKillHandlerPet(pPetStrc->nPetGUID, pGame);
       }
       if (!bIsHireable || !bKillForRevive) {
-        pPetList->nPets2--;
+        pPetList->nCurrent--;
         pPetList->nMax--;
         D2_FREE_POOL_AT(pGame->pMemoryPool, pPetStrc, ".\\PLAYER\\PlayerPets.cpp", 0xe8);
       }
     }
-    if (!pPetList->nPets2) {
+    if (!pPetList->nCurrent) {
       pPetList->pPets = 0;
     }
 }
@@ -385,7 +385,7 @@ static void __stdcall sKillingPets(::SGAMEDATA * pGame, uint32_t nTargetGUID, D2
     }
 
     D2_FREE_POOL_AT(pGame->pMemoryPool, pMemoryToFree, ".\\PLAYER\\PlayerPets.cpp", 0x25c);
-    int* pnPetCount = &pPetList->nPets2;
+    int* pnPetCount = &pPetList->nCurrent;
     (*pnPetCount)--;
     if (*pnPetCount >= 0) {
       return;
@@ -553,7 +553,7 @@ static void __stdcall sFreeAllPetsInList(D2PetListStrc * pPetList, ::SGAMEDATA *
     }
 
     pPetList->pPets = 0;
-    pPetList->nPets2 = 0;
+    pPetList->nCurrent = 0;
 }
 
 // Instantly relocates a pet monster unit to the target room and tile position. Updates collision, act assignment, pDrlgAct pointer, and client visibility if the room changed. Sets UNITFLAGEX_TELEPORTED and switches collision type back to COLLIDE_MONSTER if the unit is alive. Also triggers mage-AI rethink.
@@ -693,7 +693,7 @@ int32_t __fastcall PetsGetTotalPetCount(::UNIT * pUnit) {
     if (nPetTypeSize > 0) {
       D2PetListStrc* pPetList = pPlayerData->pPets->pPetList;
       do {
-        nTotal += pPetList->nPets2;
+        nTotal += pPetList->nCurrent;
         pPetList++;
         nPetTypeSize--;
       } while (nPetTypeSize);
@@ -1136,7 +1136,7 @@ void __fastcall PetsSetMaxAndTrimExcess(::SGAMEDATA * pGame, ::UNIT * pUnit, int
     }
 
     pPetListEntry->nMax = nBaseMax;
-    while (pPetListEntry->nPets2 > nBaseMax && pPetListEntry->nPets2 > 0 && nIndex != 7) {
+    while (pPetListEntry->nCurrent > nBaseMax && pPetListEntry->nCurrent > 0 && nIndex != 7) {
       RemovePetByGuidAndNotify(pGame, pUnit, sGetPetUidByIndex(nIndex, pUnit), 1);
     }
 }
@@ -1307,14 +1307,14 @@ static BOOL __stdcall sKillPetOnRecast(::SGAMEDATA * pGame, ::UNIT * pUnit, D2Pe
         return 0;
       }
     }
-    if (pPetList->nPets2 == nMax) {
+    if (pPetList->nCurrent == nMax) {
       if (!pPetList->pPets) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x312);
         exit(-1);
       }
 
       sKillingPets(pGame, pPetList->pPets->nPetGUID, pPetList, 1);
-      if (pPetList->nPets2 == pPetList->nMax) {
+      if (pPetList->nCurrent == pPetList->nMax) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x316);
         exit(-1);
       }
@@ -1339,8 +1339,8 @@ static BOOL __stdcall sKillPetOnRecast(::SGAMEDATA * pGame, ::UNIT * pUnit, D2Pe
       pPetList->pPets = pNewPetNode;
     }
 
-    pPetList->nPets2++;
-    if (!(pPetList->nPets2 <= pPetList->nMax)) {
+    pPetList->nCurrent++;
+    if (!(pPetList->nCurrent <= pPetList->nMax)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x330);
       exit(-1);
     }

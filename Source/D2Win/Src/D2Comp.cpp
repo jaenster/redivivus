@@ -1731,8 +1731,8 @@ static D2CompCofCacheEntryStrc * __stdcall sFindOrAllocCOFCacheEntry(int32_t nPl
     }
 
     gpCOFCacheHead = pNewCofNode;
-    pNewCofNode->pCofData = sLoadAndCheckCOFFile(szText, &pNewCofNode->nCofFileSize);
-    if (!pNewCofNode->pCofData) {
+    pNewCofNode->lpbCofFile = sLoadAndCheckCOFFile(szText, &pNewCofNode->nCofFileSize);
+    if (!pNewCofNode->lpbCofFile) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (uint8_t*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x446);
       exit(-1);
     }
@@ -1757,8 +1757,8 @@ static void __stdcall sReleaseCOFCacheEntry(int32_t bFreeData, D2CompCofCacheEnt
     D2CompCofCacheEntryStrc* pNextNode = pRemCofNode->pPrev;
     D2CompCofCacheEntryStrc* pPrevNode = pRemCofNode->pNext;
     if (bFreeData) {
-      D2_FREE_AT(pRemCofNode->pCofData, ".\\Src\\D2Comp.cpp", 0x461);
-      pRemCofNode->pCofData = 0;
+      D2_FREE_AT(pRemCofNode->lpbCofFile, ".\\Src\\D2Comp.cpp", 0x461);
+      pRemCofNode->lpbCofFile = 0;
     }
     if (!pNextNode) {
       gpCOFCacheHead = pPrevNode;
@@ -1869,7 +1869,7 @@ static uint8_t * __stdcall sGetOrLoadCOF(D2CompCofListNodeStrc * * pGfxInfo, int
       *pGfxInfo = pUnitCofNode;
     }
 
-    uint8_t* pCofData = pUnitCofNode->pCacheEntry->pCofData;
+    uint8_t* pCofData = pUnitCofNode->pCacheEntry->lpbCofFile;
     if (!pCofData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4e2);
       exit(-1);
@@ -1907,7 +1907,7 @@ void __fastcall PopulateComponentFromCOF(D2CharSelCompStrc * pCOFData, D2GfxData
     uint32_t nComponentType = (uint32_t)pGfxData->nComponentType;
     pGfxData->nCompositToken = gaCompCompositTokens[nComponentType];
     pGfxData->nWeaponClass = gaCompWeaponClassTokens[pCOFData->nWeaponClass];
-    pGfxData->nUnitToken = gaCompCharClassTokens[pCOFData->nPlayerClassId];
+    pGfxData->dwUnitToken = gaCompCharClassTokens[pCOFData->nPlayerClassId];
     pGfxData->nArmorToken = 0x2074696c;
     if (pCOFData->dwComponentCodes[nComponentType]) {
       pGfxData->nArmorToken = pCOFData->dwComponentCodes[nComponentType];
@@ -1953,7 +1953,7 @@ void __fastcall PopulateComponentFromCOF(D2CharSelCompStrc * pCOFData, D2GfxData
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x52b);
           exit(-1);
         }
-        if (!pGfxData->nUnitToken) {
+        if (!pGfxData->dwUnitToken) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x52c);
           exit(-1);
         }
@@ -2539,7 +2539,7 @@ void __fastcall DrawUnitShadow(D2CharSelCompStrc * pCompositeUnit) {
       return;
     }
 
-    uint8_t* pCofData = pCOFEntry->pCacheEntry->pCofData;
+    uint8_t* pCofData = pCOFEntry->pCacheEntry->lpbCofFile;
     if (!pCofData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5cb);
       exit(-1);
@@ -2589,15 +2589,15 @@ BOOL __fastcall DrawCompositeUnit(D2CharSelCompStrc * pCompositeUnit, int32_t nD
 
     D2GfxDataStrc sGfxData;
     if (pCompositeUnit->nFlags & Fog::BitBuffer::gadwBitMasks[10]) {
-      DC6* pPentaSpinDC6 = gpPentaSpinCursorDC6;
-      if (!pPentaSpinDC6) {
+      DC6* sghSelectedCelFile = gpPentaSpinCursorDC6;
+      if (!sghSelectedCelFile) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5fe);
         exit(-1);
       }
 
       memset(&sGfxData, 0, sizeof(sGfxData));
       sGfxData.nFrameNumber = gnPentaSpinCursorFrame;
-      sGfxData.pDC6 = pPentaSpinDC6;
+      sGfxData.pDC6 = sghSelectedCelFile;
       sGfxData.nDirection = 0;
       D2gfx::D2GFX::DrawImage(&sGfxData, pCompositeUnit->nScreenX + 5, pCompositeUnit->nScreenY - 5, -1, DRAW_LIGHTTRANSPARENT, nullptr);
     }
@@ -2626,7 +2626,7 @@ BOOL __fastcall DrawCompositeUnit(D2CharSelCompStrc * pCompositeUnit, int32_t nD
       return FALSE;
     }
 
-    uint8_t* lpbCofData = pCOFEntry->pCacheEntry->pCofData;
+    uint8_t* lpbCofData = pCOFEntry->pCacheEntry->lpbCofFile;
     if (!lpbCofData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x62b);
       exit(-1);
@@ -2689,15 +2689,15 @@ BOOL __fastcall DrawCompositeUnit(D2CharSelCompStrc * pCompositeUnit, int32_t nD
     }
 
     if (pCompositeUnit->nFlags & Fog::BitBuffer::gadwBitMasks[9]) {
-      DC6* pUniqueCursorDC6 = gpUniqueCursorDC6;
-      if (!pUniqueCursorDC6) {
+      DC6* sghSquelchCelFile = gpUniqueCursorDC6;
+      if (!sghSquelchCelFile) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x671);
         exit(-1);
       }
 
       memset(&sGfxData, 0, sizeof(sGfxData));
       sGfxData.nFrameNumber = gnUniqueCursorFrame;
-      sGfxData.pDC6 = pUniqueCursorDC6;
+      sGfxData.pDC6 = sghSquelchCelFile;
       sGfxData.nDirection = 0;
       D2gfx::D2GFX::DrawImage(&sGfxData, pCompositeUnit->nScreenX, pCompositeUnit->nScreenY + 10, -1, DRAW_LIGHTTRANSPARENT, nullptr);
     }
@@ -2908,7 +2908,7 @@ BOOL __fastcall SetAnimationMode(D2CharSelCompStrc * pCompositeUnit, int32_t nAn
           pCOFEntry = pCOFEntry->pNext;
         }
 
-        pCOFLayerData = pCOFEntry->pCacheEntry->pCofData;
+        pCOFLayerData = pCOFEntry->pCacheEntry->lpbCofFile;
         if (!pCOFLayerData) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3dd);
           exit(-1);

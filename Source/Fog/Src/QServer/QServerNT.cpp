@@ -38,7 +38,7 @@ void __fastcall AwaitAndClose(D2QServerStrc * pQserver) {
       }
 
       pQserver->aAcceptThreadStopFlags[i] = 1;
-      if (pQserver->bUseDedicatedIoWorkers && pQserver->aIoWorkerThreadHandles[i]) {
+      if (pQserver->readInThread && pQserver->aIoWorkerThreadHandles[i]) {
         aWaitHandles[nCount] = pQserver->aIoWorkerThreadHandles[i];
         nCount++;
       }
@@ -58,7 +58,7 @@ void __fastcall AwaitAndClose(D2QServerStrc * pQserver) {
         *pHandleSlot = (HANDLE)0x0;
         pHandleSlot[4] = (HANDLE)0x0;
       }
-      if (pQserver->bUseDedicatedIoWorkers && pHandleSlot[0x11]) {
+      if (pQserver->readInThread && pHandleSlot[0x11]) {
         /* HANDLE hObject for CloseHandle */ CloseHandle(pHandleSlot[0x11]);
         pHandleSlot[0x11] = (HANDLE)0x0;
         pHandleSlot[0x15] = (HANDLE)0x0;
@@ -84,7 +84,7 @@ static BOOL __stdcall BeginAsyncReadForClient(D2QServerStrc * pQServer, D2QServe
     }
 
     pClient->dwReadFlags |= QSRV_READFLAG_PENDING_IO;
-    if (pClient->ovRead.hEvent) {
+    if (pClient->tReadOverlapped.hEvent) {
       ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x3f8);
       exit(-1);
     }
@@ -97,7 +97,7 @@ static BOOL __stdcall BeginAsyncReadForClient(D2QServerStrc * pQServer, D2QServe
     }
 
     IncrementClientRefCount(pQServer, pClient);
-    BOOL bReadOk = ReadFile((HANDLE)pClient->socket, pReadPos, nRoom, (LPDWORD)&pClient->dwReadTransferSize, &pClient->ovRead);
+    BOOL bReadOk = ReadFile((HANDLE)pClient->socket, pReadPos, nRoom, (LPDWORD)&pClient->dwReadTransferSize, &pClient->tReadOverlapped);
     if (!bReadOk) {
       if (GetLastError() == ERROR_IO_PENDING) {
         bReadOk = TRUE;
@@ -438,7 +438,7 @@ int __fastcall NTRdQ(D2QServerStrc * pQServer, int nWorkerIndex, uint32_t dwTime
         bIsRead = (nOverlapFlags & QSRV_READFLAG_ENABLED) == QSRV_READFLAG_ENABLED;
         bIsWrite = (nOverlapFlags & (QSRV_READFLAG_ENABLED | QSRV_WRITEFLAG_ENABLED)) == QSRV_WRITEFLAG_ENABLED;
         if (bIsRead) {
-          pOwner = (D2QServerClientConnectionStrc*)((char*)pOverlapped - offsetof(D2QServerClientConnectionStrc, ovRead));
+          pOwner = (D2QServerClientConnectionStrc*)((char*)pOverlapped - offsetof(D2QServerClientConnectionStrc, tReadOverlapped));
         } else if (bIsWrite) {
           pOwner = (D2QServerClientConnectionStrc*)((char*)pOverlapped - offsetof(D2QServerClientConnectionStrc, ovWrite));
         }
@@ -491,7 +491,7 @@ int __fastcall NTRdQ(D2QServerStrc * pQServer, int nWorkerIndex, uint32_t dwTime
           RemoveClientAndClearLog(pQServer, pClient);
         } else {
           Log("QSRV", "WARNING: IO Completion on unknown overlapped structure.");
-          Log("QSRV", "  IOCP = 0x%08X/0x%08X, ptClient = 0x%08X/0x%08X.", (char*)pOverlapped - offsetof(D2QServerClientConnectionStrc, ovRead), pOverlapped, pClient, &pClient->ovRead);
+          Log("QSRV", "  IOCP = 0x%08X/0x%08X, ptClient = 0x%08X/0x%08X.", (char*)pOverlapped - offsetof(D2QServerClientConnectionStrc, tReadOverlapped), pOverlapped, pClient, &pClient->tReadOverlapped);
         }
       } else if (pOverlapped && pClient) {
         Log("QSRV", "[NTRdQ]          I/O err %d on client %d refcount=%d", dwError, pClient->nClientToken, pClient->nRefCount);
@@ -517,7 +517,7 @@ DWORD __stdcall IoWorkerThreadMain(D2QServerWorkerThreadContextStrc * lpThreadPa
     D2QServerStrc* pQServer = lpThreadParam->pQServer;
     int nWorkerIndex = lpThreadParam->nWorkerIndex;
     D2_FREE_AT(lpThreadParam, ".\\Src\\QServer\\QServerNT.cpp", 0x2ae);
-    if (!pQServer->bUseDedicatedIoWorkers) {
+    if (!pQServer->readInThread) {
       ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x2af);
       exit(-1);
     }
@@ -539,7 +539,7 @@ DWORD __stdcall IoWorkerThreadMain(D2QServerWorkerThreadContextStrc * lpThreadPa
 }
 
 int __fastcall PumpIoCompletionQueues(D2QServerStrc * pQServer, uint32_t dwTimeoutMs) {
-    if (pQServer->bUseDedicatedIoWorkers) {
+    if (pQServer->readInThread) {
       return 1;
     }
 
@@ -622,7 +622,7 @@ SOCKET __fastcall QSNTInit(D2QServerStrc * pQServer, uint32_t nPort) {
 #endif
     pQServer->aAcceptThreadHandles[nResult] = hThread;
     ErrorManager::RegisterThread(pQServer->aAcceptThreadIds[nResult], hThread);
-    if (pQServer->bUseDedicatedIoWorkers) {
+    if (pQServer->readInThread) {
       pThreadArgs = (D2QServerWorkerThreadContextStrc*)D2_ALLOC_AT(sizeof(D2QServerWorkerThreadContextStrc), ".\\Src\\QServer\\QServerNT.cpp", 0xb5);
       /* LPDWORD lpThreadId for CreateThread */ /* DWORD dwCreationFlags for CreateThread */ /* LPVOID lpParameter for CreateThread */ /* LPTHREAD_START_ROUTINE lpStartAddress for CreateThread */ /* SIZE_T dwStackSize for CreateThread */ /* LPSECURITY_ATTRIBUTES lpThreadAttributes for CreateThread */ pThreadArgs->pQServer = pQServer;
       pThreadArgs->nWorkerIndex = nResult;

@@ -296,9 +296,9 @@ TEST_CASE("quests: framework OnPlayerJoinGame later joiner gets event 14 and the
     std::vector<uint8_t> a = tPlayer.Drain();
     REQUIRE(a.size() == 0x26 + 0x67 + 0x61);
     CHECK(a[0] == 0x5e);
-    // 0x5E: bIsNotIntroduction of each sgQuestIntro row's quest, in table order.
+    // 0x5E: bIsNotIntroduction of each sgQuestInit row's quest, in table order.
     for (int i = 0; i < 37; i++) {
-        CHECK(a[1 + i] == Quest(pGame, Q::sgQuestIntro[i].nQuestNoInternal)->bIsNotIntroduction);
+        CHECK(a[1 + i] == Quest(pGame, Q::sgQuestInit[i].nQuestNoInternal)->bIsNotIntroduction);
     }
     CHECK(a[0x26] == 0x28);
     CHECK(SameBytes(a, 0x26 + 7, RecordBytes(Record(tPlayer))));
@@ -423,12 +423,12 @@ TEST_CASE("quests: framework Warriv opens Act II once, introduces Act I and repl
     // No intro npc met yet in Act I: no 0x91.
     CHECK(Welcome(tPlayer, ACT_I).empty());
 
-    pData->bCutscenePending = 0;
+    pData->bBusy = 0;
     tPlayer.Drain();
     Q::ProcessActTransition(pGame, tPlayer.pUnit, pWarriv, 1, 0);
     CHECK(Has(pRecord, QUEST_AbleGoToAct2, QUESTSTATE_Completed));
     CHECK(Has(pRecord, QUEST_AbleGoToAct2, QUESTSTATE_JustCompleted));
-    CHECK(pData->bCutscenePending == 1);
+    CHECK(pData->bBusy == 1);
     std::vector<uint8_t> a = tPlayer.Drain();
     REQUIRE(a.size() == 0x67 + 2);
     CHECK(a[0] == 0x28);
@@ -498,7 +498,7 @@ TEST_CASE("quests: framework Meshif completes the Horadric Staff and opens Act I
 
     // Meshif: The Horadric Staff not done is completed here and its items ("msf ", "vip ") taken;
     // then Able to go to Act III, the Act II intros, 0x28 and CanGoToAct(3).
-    pData->bCutscenePending = 0;
+    pData->bBusy = 0;
     tPlayer.Drain();
     Q::ProcessActTransition(pGame, tPlayer.pUnit, pMeshif, 2, 0);
     CHECK(Has(pRecord, QUEST_TheHoradricStaff, QUESTSTATE_Completed));
@@ -511,20 +511,20 @@ TEST_CASE("quests: framework Meshif completes the Horadric Staff and opens Act I
     std::vector<uint8_t> aGo = FindGoToAct(a);
     REQUIRE(aGo.size() == 2);
     CHECK(aGo[1] == 3);
-    CHECK(pData->bCutscenePending == 1);
+    CHECK(pData->bBusy == 1);
     std::vector<uint8_t> aWelcome = Welcome(tPlayer, ACT_II);
     REQUIRE(aWelcome.size() == 0x1a);
     const std::vector<int> aAct2 = {0xaf, 0xb0, 0xb1, 0xb2, 0xca, 0xc8, 0xd2, 0xc9, 0xc6, 0xc7, 0xf4};
     CHECK(WelcomeIds(aWelcome) == aAct2);
     // Done: nothing more.
-    pData->bCutscenePending = 0;
+    pData->bBusy = 0;
     Q::ProcessActTransition(pGame, tPlayer.pUnit, pMeshif, 2, 0);
     CHECK(tPlayer.Drain().empty());
     // Staff already done but Act III not yet: only the Act III bits; the staff's JustCompleted
     // stays as it was.
     QR::UnsetQuestState(pRecord, QUEST_AbleGoToAct3, QUESTSTATE_Completed);
     QR::UnsetQuestState(pRecord, QUEST_TheHoradricStaff, QUESTSTATE_JustCompleted);
-    pData->bCutscenePending = 1;
+    pData->bBusy = 1;
     Q::ProcessActTransition(pGame, tPlayer.pUnit, pMeshif, 2, 0);
     CHECK(Has(pRecord, QUEST_AbleGoToAct3, QUESTSTATE_Completed));
     CHECK(!Has(pRecord, QUEST_TheHoradricStaff, QUESTSTATE_JustCompleted));
@@ -537,7 +537,7 @@ TEST_CASE("quests: framework Meshif completes the Horadric Staff and opens Act I
     REQUIRE(pGame->bExpansion);
     UNIT * pTyrael = MonsterNear(tPlayer, MonsterUnitTyrael, -3, 3);
     REQUIRE(pTyrael != nullptr);
-    pData->bCutscenePending = 0;
+    pData->bBusy = 0;
     tPlayer.Drain();
     Q::ProcessActTransition(pGame, tPlayer.pUnit, pTyrael, 4, 0);
     CHECK(Has(pRecord, QUEST_AbleGoToAct5, QUESTSTATE_Completed));
@@ -574,7 +574,7 @@ TEST_CASE("quests: framework the Durance portal completes Khalim's Will, takes h
     }
     const int nItems = d2game_items::CountItems(tPlayer.pUnit);
 
-    pData->bCutscenePending = 0;
+    pData->bBusy = 0;
     tPlayer.Drain();
     Q::HellPortalActChange(pGame, tPlayer.pUnit, LEVEL_DuranceOfHateLevel3, nullptr);
     CHECK(Has(pRecord, QUEST_KhalimsWill, QUESTSTATE_Completed));
@@ -598,14 +598,14 @@ TEST_CASE("quests: framework the Durance portal completes Khalim's Will, takes h
     const std::vector<int> aAct3 = {0xf5, 0xfc, 0xfd, 0xfe, 0xff, 0x108, 0x129};
     CHECK(WelcomeIds(aWelcome) == aAct3);
     // Done: nothing more.
-    pData->bCutscenePending = 0;
+    pData->bBusy = 0;
     Q::HellPortalActChange(pGame, tPlayer.pUnit, LEVEL_DuranceOfHateLevel3, nullptr);
     CHECK(tPlayer.Drain().empty());
     // Khalim's Will done before, Act IV not yet: only the Act IV bits; bCutscenePending set keeps
     // CanGoToAct back.
     QR::UnsetQuestState(pRecord, QUEST_AbleGoToAct4, QUESTSTATE_Completed);
     QR::UnsetQuestState(pRecord, QUEST_KhalimsWill, QUESTSTATE_JustCompleted);
-    pData->bCutscenePending = 1;
+    pData->bBusy = 1;
     Q::HellPortalActChange(pGame, tPlayer.pUnit, LEVEL_DuranceOfHateLevel3, nullptr);
     CHECK(Has(pRecord, QUEST_AbleGoToAct4, QUESTSTATE_Completed));
     CHECK(!Has(pRecord, QUEST_KhalimsWill, QUESTSTATE_JustCompleted));

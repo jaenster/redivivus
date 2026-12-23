@@ -127,7 +127,7 @@ struct D2CompCofCacheEntryStrc {
     /* 0x08 */ int32_t nPlayerClassId;
     /* 0x0C */ uint32_t dwWeaponClassToken;
     /* 0x10 */ uint32_t nCofFileSize;
-    /* 0x14 */ uint8_t * pCofData;
+    /* 0x14 */ uint8_t * lpbCofFile;
     /* 0x18 */ struct D2CompCofCacheEntryStrc * pNext;
     /* 0x1C */ struct D2CompCofCacheEntryStrc * pPrev;
 };
@@ -244,7 +244,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2WinPopupEntry {
 #ifndef D2_DEFINED_D2WinTextBoxLineStrc
 #define D2_DEFINED_D2WinTextBoxLineStrc
 struct D2WinTextBoxLineStrc {
-    /* 0x00 */ uint16_t * apwszCells[5];
+    /* 0x00 */ uint16_t * szText[5];
     /* 0x14 */ int32_t nLineStyle;
     /* 0x18 */ bool bIndent;
     /* 0x19 */ uint8_t field_0x19;

@@ -190,7 +190,7 @@ bool AssetKey(const char * szKind, const void * p, std::string * psName, uint32_
         if (!h) {
             return false;
         }
-        const uintptr_t d = q - (uintptr_t)h->pTiles;
+        const uintptr_t d = q - (uintptr_t)h->ptTileArray;
         *psName = h->szLibraryName;
         *pnIndex = (uint32_t)(d / sizeof(D2TileLibraryEntryStrc));
         *pnOffset = (uint32_t)(d % sizeof(D2TileLibraryEntryStrc));
@@ -249,10 +249,10 @@ void * AssetFind(const char * szKind, const std::string & sName, uint32_t nIndex
         char sz[260];
         snprintf(sz, sizeof(sz), "%s", sName.c_str());
         D2TileLibraryHeaderStrc * h = D2CMP::SRC::TileProjects::Alloc(&pHash, sz);
-        if (!h || nIndex >= (uint32_t)h->nTiles) {
+        if (!h || nIndex >= (uint32_t)h->nNumTiles) {
             return nullptr;
         }
-        return (char *)&h->pTiles[nIndex] + nOffset;
+        return (char *)&h->ptTileArray[nIndex] + nOffset;
     }
     if (!strcmp(szKind, "ds1")) {
         char sz[260];

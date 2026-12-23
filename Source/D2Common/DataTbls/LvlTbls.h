@@ -290,10 +290,10 @@ struct D2LvlWarpTxt * __fastcall LvlWarpInit(int32_t nWarpId, uint8_t nDirection
 void __fastcall AllocTxtLvlmaze(struct D2PoolManagerStrc * pMemory);
 void __stdcall FreeTxtLvlMaze();
 struct D2LvlMazeTxt * __fastcall LvlMazeFindLineByLevelId(int32_t nLevelId);
-// Loads and compiles the lvlsub.txt data table into sgpTxtLvlSub via CompileTxt, defining the column layout (Type, File, CheckAll, BordType, GridSize, Dt1Mask, and Prob/Trials/Max for sub-types 0-4, plus Expansion). Builds gpnLvlSubTypeToIndex, a Type->first-row-index lookup sized to the max Type id. When DRLG preset files are needed (bLoadDrlgFiles or bGametypeIsOBNetHost set), allocates gpaDrlgLvlSubPresetFiles and preloads each row's preset .ds1 file via AllocDrlgFile (fixing path slashes, skipping expansion-only rows in classic), halting on load failure. Called once during data-table init; no return value.
+// Loads and compiles the lvlsub.txt data table into sgptTileSubs via CompileTxt, defining the column layout (Type, File, CheckAll, BordType, GridSize, Dt1Mask, and Prob/Trials/Max for sub-types 0-4, plus Expansion). Builds sgpnTileSubsTypeStart, a Type->first-row-index lookup sized to the max Type id. When DRLG preset files are needed (bLoadDrlgFiles or bGametypeIsOBNetHost set), allocates sgpptSubsFiles and preloads each row's preset .ds1 file via AllocDrlgFile (fixing path slashes, skipping expansion-only rows in classic), halting on load failure. Called once during data-table init; no return value.
 // @sourcefile .\DATATBLS\LvlTbls.cpp
 void __fastcall AllocTxtLvlsub(struct D2PoolManagerStrc * pMemory, int32_t bLoadDrlgFiles, BOOL bGametypeIsOBNetHost);
-// Frees all resources associated with the LvlSub (level sub-preset) table. Releases each preset DS1 file handle in gpaDrlgLvlSubPresetFiles, frees the file array, calls DRLGMAZE_FreeRoomPresetData on each sgpTxtLvlSub entry, unloads the compiled bin, and frees the gpnLvlSubTypeToIndex lookup array. Nulls all pointers on completion.
+// Frees all resources associated with the LvlSub (level sub-preset) table. Releases each preset DS1 file handle in sgpptSubsFiles, frees the file array, calls DRLGMAZE_FreeRoomPresetData on each sgptTileSubs entry, unloads the compiled bin, and frees the sgpnTileSubsTypeStart lookup array. Nulls all pointers on completion.
 // @sourcefile .\DATATBLS\LvlTbls.cpp
 void __stdcall FreeTxtLvlSub();
 struct D2LvlSubTxt * __fastcall LvlSubGetLineFromSubType(int32_t nType);

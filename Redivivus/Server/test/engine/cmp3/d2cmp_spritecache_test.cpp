@@ -108,7 +108,7 @@ D2GfxDataStrc MonsterOy(int32_t nDirection, int32_t nFrame) {
     t.eUnitType = UNIT_MONSTER;
     t.nClassId = 0;
     t.nMode = 0;
-    t.nUnitToken = Token("OY  ");
+    t.dwUnitToken = Token("OY  ");
     t.nCompositToken = Token("TR  ");
     t.nArmorToken = Token("LIT ");
     t.nModeToken = Token("TN  ");
@@ -308,7 +308,7 @@ TEST_CASE("d2cmp: a sprite missing from the MPQs is cached as unloadable") {
     ENGINE_TEST_REQUIRE_DATA();
     CacheScope tScope;
     D2GfxDataStrc t = MonsterOy(0, 0);
-    t.nUnitToken = Token("QQ  ");
+    t.dwUnitToken = Token("QQ  ");
     CHECK(SpriteCache::GetOrLoadSprite(&t, 0, 0) == 0);
     CHECK(t.hCel == nullptr);
     // The monster path is compressed by default, so the render flag asks for the codec.
@@ -317,7 +317,7 @@ TEST_CASE("d2cmp: a sprite missing from the MPQs is cached as unloadable") {
     CHECK(SpriteCache::GetOrLoadSprite(&t, 0, 0) == 0);
     CHECK(SpriteCache::GetOrLoadSprite(&t, 1, 0) == 0);
     D2GfxDataStrc t2 = MonsterOy(0, 0);
-    t2.nUnitToken = Token("QQ  ");
+    t2.dwUnitToken = Token("QQ  ");
     CHECK(SpriteCache::PrecacheSpriteSync(&t2) == 1);
     CHECK((t2.dwRenderFlags & 4) == 4u);
 }
@@ -342,7 +342,7 @@ TEST_CASE("d2cmp: GetOrLoadSprite hands back the frames of a monster DC6") {
         // sFindOrLoad sets render flag 1 on every request; only sLoadDC6, reached while the cel
         // header is not yet cached, clears it for this name.
         CHECK(t.dwRenderFlags == (f == 0 ? 0u : 1u));
-        CHECK(t.nFrameCount == (uint32_t)tFile.nFrames);
+        CHECK(t.dwCelsPerDirection == (uint32_t)tFile.nFrames);
         CheckBlock(t.hCel, tFile.aFrames[f]);
         // A loaded sprite answers the check-only request with 1.
         D2GfxDataStrc tCheck = MonsterOy(0, f);
@@ -457,12 +457,12 @@ TEST_CASE("d2cmp: a monster DCC decodes into the frames its headers describe") {
     REQUIRE(tFile.nDirections == 8);
     CacheScope tScope;
     D2GfxDataStrc tFirst = MonsterOy(0, 0);
-    tFirst.nUnitToken = Token("ZM  ");
+    tFirst.dwUnitToken = Token("ZM  ");
     tFirst.nModeToken = Token("NU  ");
     tFirst.nMode = 1;
     CHECK(SpriteCache::GetOrLoadSprite(&tFirst, 0, 0) == 1);
     CHECK((tFirst.dwRenderFlags & 1) == 1u);
-    CHECK(tFirst.nFrameCount == (uint32_t)tFile.nFrames);
+    CHECK(tFirst.dwCelsPerDirection == (uint32_t)tFile.nFrames);
     // The group 1 load by the conversion step fetched the frame last, for game direction 0 again.
     CHECK(tFirst.nDirection == 0);
     CheckDccBlock(tFirst.hCel, tFile, 4, 0);
@@ -495,7 +495,7 @@ TEST_CASE("d2cmp: a precached monster DCC serves the directions of its group") {
     REQUIRE(tFile.nDirections == 8);
     CacheScope tScope;
     D2GfxDataStrc tBase = MonsterOy(8, 0);
-    tBase.nUnitToken = Token("ZM  ");
+    tBase.dwUnitToken = Token("ZM  ");
     tBase.nModeToken = Token("NU  ");
     tBase.nMode = 1;
     D2GfxDataStrc tPre = tBase;
