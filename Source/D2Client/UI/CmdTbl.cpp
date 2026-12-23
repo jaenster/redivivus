@@ -679,7 +679,7 @@ void __stdcall ToggleRunMode() {
       return;
     }
 
-    int nStamina = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_stamina, 0);
+    int nStamina = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_STAMINA, 0);
     if (!nStamina) {
       return;
     }

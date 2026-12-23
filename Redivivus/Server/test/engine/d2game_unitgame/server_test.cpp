@@ -361,21 +361,21 @@ TEST_CASE("unitgame: SetStat clamps negative values and gold above the carry lim
     // Level 1: gold limit 10000 * level (charstats/inventory rule), stash limit from the bank table.
     const uint32_t nLimit = D2Common::Units::GetInventoryGoldLimit(p);
     REQUIRE(nLimit > 0);
-    Srv::SetStat(p, UNITSTAT_gold, (int32_t)nLimit);
-    CHECK(Stat(p, UNITSTAT_gold) == (int32_t)nLimit);
-    Srv::SetStat(p, UNITSTAT_gold, (int32_t)nLimit + 1);
-    CHECK(Stat(p, UNITSTAT_gold) == 0);
+    Srv::SetStat(p, STATS_GOLD, (int32_t)nLimit);
+    CHECK(Stat(p, STATS_GOLD) == (int32_t)nLimit);
+    Srv::SetStat(p, STATS_GOLD, (int32_t)nLimit + 1);
+    CHECK(Stat(p, STATS_GOLD) == 0);
     const uint32_t nBank = D2Common::Units::GetStashGoldLimit(p);
-    Srv::SetStat(p, UNITSTAT_goldbank, (int32_t)nBank + 1);
-    CHECK(Stat(p, UNITSTAT_goldbank) == 0);
-    Srv::SetStat(p, UNITSTAT_goldbank, 77);
-    CHECK(Stat(p, UNITSTAT_goldbank) == 77);
-    Srv::SetStat(p, UNITSTAT_strength, -5);
-    CHECK(Stat(p, UNITSTAT_strength) == 0);
-    Srv::SetStat(p, UNITSTAT_strength, 30);
-    CHECK(Stat(p, UNITSTAT_strength) == 30);
+    Srv::SetStat(p, STATS_GOLDBANK, (int32_t)nBank + 1);
+    CHECK(Stat(p, STATS_GOLDBANK) == 0);
+    Srv::SetStat(p, STATS_GOLDBANK, 77);
+    CHECK(Stat(p, STATS_GOLDBANK) == 77);
+    Srv::SetStat(p, STATS_STRENGTH, -5);
+    CHECK(Stat(p, STATS_STRENGTH) == 0);
+    Srv::SetStat(p, STATS_STRENGTH, 30);
+    CHECK(Stat(p, STATS_STRENGTH) == 30);
     // No unit: nothing happens.
-    Srv::SetStat(nullptr, UNITSTAT_gold, 1);
+    Srv::SetStat(nullptr, STATS_GOLD, 1);
 }
 
 TEST_CASE("unitgame: the trivial server getters return what their asm returns") {

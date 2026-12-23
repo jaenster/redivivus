@@ -876,7 +876,7 @@ static void __stdcall sProcessTile(DRLG_ROOM * pRoom, eD2GridCellFlags nFlags, D
         case 9:
           switch (pRoom->ptDrlgLevel->eLevelId) {
             case LEVEL_FrozenTundra:
-            case LEVEL_FrigidHighlands:
+            case LEVEL_ID_ACT5_BARRICADE_1:
             case LEVEL_ArreatPlateau:
               break;
 

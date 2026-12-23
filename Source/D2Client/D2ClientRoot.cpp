@@ -91,7 +91,7 @@ typedef D2WardenModuleObjectStrc * (__fastcall *pfnWardenCreateInterface)(::Ward
 #endif
 
 static eD2ArenaFlags CLIENT_ArenaFlags = ARENAFLAG_ClientUpdate; D2_STATIC_GUARD(CLIENT_ArenaFlags, "CLIENT_ArenaFlags");
-static eD2PlayerClassIDDWORD geDefaultCharClass = CLASS_SORCERESS; D2_STATIC_GUARD(geDefaultCharClass, "geDefaultCharClass");
+static eD2PlayerClassIDDWORD geDefaultCharClass = PLAYERCLASS_SORCERESS; D2_STATIC_GUARD(geDefaultCharClass, "geDefaultCharClass");
 static uint8_t aQuestAvailabilityPacket[37] = {}; D2_STATIC_GUARD(aQuestAvailabilityPacket, "aQuestAvailabilityPacket");
 static uint32_t gdwWarpFadeExpireTime = 0; D2_STATIC_GUARD(gdwWarpFadeExpireTime, "gdwWarpFadeExpireTime");
 
@@ -818,7 +818,7 @@ void __stdcall UpdateRoomLightPulse() {
 
     gRoomLightPulse.nCurrentTick++;
     ROOM* pRoom = UNIT::CUnit::GetCurrentRoom();
-    eD2LevelId eLevelId = LEVEL_None;
+    eD2LevelId eLevelId = LEVEL_ID_NONE;
     if (pRoom) {
       eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     }
@@ -944,7 +944,7 @@ int __stdcall GetTradePlayerGoldAmount() {
 // 1.14d mac: 000f47e8
 void __fastcall TradeSendGoldToPartner(uint32_t nGoldAmount) {
     if (UI::Trade::g_nTradeWindowState != 4 && UI::Trade::g_nTradeWindowState != 5 && UI::Trade::g_nTradeWindowState != 6) {
-      uint32_t nPlayerGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), UNITSTAT_gold, 0);
+      uint32_t nPlayerGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), STATS_GOLD, 0);
       if (nGoldAmount >= nPlayerGold) {
         gnTradePlayerGoldAmount = nPlayerGold;
         GAME::Msg::D2GSSendShortShortShort(0x4f, 8, (int16_t)(nPlayerGold >> 0x10), (int16_t)nPlayerGold);

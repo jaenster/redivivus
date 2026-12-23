@@ -92,14 +92,14 @@ TEST_CASE("classsk4: a Hurricane tick in the field re-arms itself Param4 frames 
     GiveState(pUnit, nState, 500);
     UNIT * pMonster = SpawnNear(pUnit, 0, 2, 0);
     REQUIRE(pMonster != nullptr);
-    D2Common::Stats::StatsEx::SetUnitStat(pMonster, UNITSTAT_maxhp, 100000 << 8, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pMonster, UNITSTAT_hitpoints, 100000 << 8, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pMonster, STATS_MAXHP, 100000 << 8, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pMonster, STATS_HITPOINTS, 100000 << 8, 0);
     // skills.txt Hurricane: aurarangecalc par3 = 9 (the radius) and Param4 20 (GetSkilParam3 reads
     // Param[3], the next tick): event 5 at now + 20, and its cold damage on the skeleton 2 away.
     const uint32_t nNow = Game()->dwGameFrame;
     CHECK(Dru::SrvDoFuncHurricane(Game(), pUnit, (eD2Skills)kHurricane, 5));
     CHECK(ActiveTimer(pUnit) == nNow + 20);
-    CHECK(Stat(pMonster, UNITSTAT_hitpoints) < (100000 << 8));
+    CHECK(Stat(pMonster, STATS_HITPOINTS) < (100000 << 8));
     D2Game::GAME::Event::RemoveUnitTimersByType(Game(), pUnit, UNITEVENTCALLBACK_ACTIVESTATE, kHurricane);
     RestoreStates(pUnit, aBefore);
     tScope.FreeAdded();

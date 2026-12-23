@@ -70,7 +70,7 @@ TEST_CASE("d2common: Fire Bolt damage grows with Fire Ball and with fire mastery
     CHECK(SK::MinDamage(sorc, kFireBolt, 1, 0) == nMin);
     CHECK(SK::MaxDamage(sorc, kFireBolt, 1, 0) == nMax);
 
-    SE::SetUnitStat(sorc, UNITSTAT_passive_fire_mastery, 30, 0);
+    SE::SetUnitStat(sorc, STATS_PASSIVE_FIRE_MASTERY, 30, 0);
     CHECK(SK::MinDamage(sorc, kFireBolt, 1, 1) == nMin + Pct(nMin, 30));
     CHECK(SK::MaxDamage(sorc, kFireBolt, 1, 1) == nMax + Pct(nMax, 30));
     // Without bApplyMastery, or without a unit, the mastery is not read.
@@ -88,9 +88,9 @@ TEST_CASE("d2common: each element's skill reads only its own mastery") {
         eD2UnitStat eMastery;
     };
     const Case aCases[3] = {
-        {kChargedBolt, UNITSTAT_passive_ltng_mastery},
-        {kIceBolt, UNITSTAT_passive_cold_mastery},
-        {kPoisonDagger, UNITSTAT_passive_pois_mastery},
+        {kChargedBolt, STATS_PASSIVE_LTNG_MASTERY},
+        {kIceBolt, STATS_PASSIVE_COLD_MASTERY},
+        {kPoisonDagger, STATS_PASSIVE_POIS_MASTERY},
     };
     for (int i = 0; i < (int)_countof(aCases); ++i) {
         UNIT * pUnit = D2cNewUnit(UNIT_PLAYER, kSorceress, 1, kD2cSkills);
@@ -100,7 +100,7 @@ TEST_CASE("d2common: each element's skill reads only its own mastery") {
         REQUIRE(nMin > 0);
         REQUIRE(nMax >= nMin);
         // The fire mastery does nothing for these.
-        SE::SetUnitStat(pUnit, UNITSTAT_passive_fire_mastery, 50, 0);
+        SE::SetUnitStat(pUnit, STATS_PASSIVE_FIRE_MASTERY, 50, 0);
         CHECK(SK::MinDamage(pUnit, aCases[i].eSkill, 1, 1) == nMin);
         SE::SetUnitStat(pUnit, aCases[i].eMastery, 40, 0);
         CHECK(SK::MinDamage(pUnit, aCases[i].eSkill, 1, 1) == nMin + Pct(nMin, 40));
@@ -134,7 +134,7 @@ TEST_CASE("d2common: a skill with a third prerequisite needs it learned") {
     pTxt->reqskill[2] = (short)kBash;
 
     UNIT * barb = D2cNewUnit(UNIT_PLAYER, kBarbarian, 1, kD2cSkills);
-    SE::SetUnitStat(barb, UNITSTAT_level, 30, 0);
+    SE::SetUnitStat(barb, STATS_LEVEL, 30, 0);
     Learn(barb, kLeapAttack, 1);
     Learn(barb, kConcentrate, 1);
     CHECK(SK::SkillCalcIfWeCanSkillThisSkill(barb, kWhirlwind) == 0);
@@ -153,7 +153,7 @@ TEST_CASE("d2common: a skill with a third prerequisite needs it learned") {
 TEST_CASE("d2common: CheckRequiredAttributes refuses a skill id outside skills.txt") {
     ENGINE_TEST_REQUIRE_DATA();
     UNIT * pUnit = D2cNewUnit(UNIT_PLAYER, kSorceress, 1, kD2cSkills);
-    SE::SetUnitStat(pUnit, UNITSTAT_level, 99, 0);
+    SE::SetUnitStat(pUnit, STATS_LEVEL, 99, 0);
     CHECK(SK::CheckRequiredAttributes(pUnit, (eD2Skills)-1) == 0);
     CHECK(SK::CheckRequiredAttributes(pUnit, (eD2Skills)D2Common::ITEMS::Items::sgptDataTable->nNumSkills) == 0);
     D2cFreeUnit(pUnit);

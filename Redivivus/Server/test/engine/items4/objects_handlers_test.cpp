@@ -33,11 +33,11 @@ TEST_CASE("items4: the stat shrine helpers add their amount to strength, dexteri
         uint32_t(__fastcall * pfn)(::SGAMEDATA *, UNIT *, int32_t);
         eD2UnitStat eStat;
     };
-    const Row aRows[5] = {{OMode::ObjmodeShrineStrengthBoost, UNITSTAT_strength},
-                          {OMode::ObjmodeShrineDexterityBoost, UNITSTAT_dexterity},
-                          {OMode::ObjmodeShrineVitalityBoost, UNITSTAT_vitality},
-                          {OMode::ObjmodeShrineEnergyBoost, UNITSTAT_energy},
-                          {OMode::ObjmodeShrineSkillPointBoost, UNITSTAT_newskills}};
+    const Row aRows[5] = {{OMode::ObjmodeShrineStrengthBoost, STATS_STRENGTH},
+                          {OMode::ObjmodeShrineDexterityBoost, STATS_DEXTERITY},
+                          {OMode::ObjmodeShrineVitalityBoost, STATS_VITALITY},
+                          {OMode::ObjmodeShrineEnergyBoost, STATS_ENERGY},
+                          {OMode::ObjmodeShrineSkillPointBoost, STATS_NEWSKILLS}};
     for (const Row & r : aRows) {
         CAPTURE((int)r.eStat);
         const int32_t nBefore = Base(pUnit, r.eStat);
@@ -52,15 +52,15 @@ TEST_CASE("items4: the health refill helper raises life and maximum life to the 
     TestPlayer tPlayer(4, "I4HpShr");
     REQUIRE(tPlayer.Ok());
     UNIT * pUnit = tPlayer.pUnit;
-    const int32_t nMax = Base(pUnit, UNITSTAT_maxhp);
-    const int32_t nHp = Base(pUnit, UNITSTAT_hitpoints);
+    const int32_t nMax = Base(pUnit, STATS_MAXHP);
+    const int32_t nHp = Base(pUnit, STATS_HITPOINTS);
     const int32_t nMaxLife = StatsEx::GetMaxLifeFromUnit(pUnit);
     // 0x005851e0: v = GetMaxLifeFromUnit + (amount << 8); SetUnitStat(hitpoints 6, v), (maxhp 7, v).
     CHECK(OMode::ObjmodeShrineHealthRefill(tPlayer.pGame, pUnit, 10) == 1u);
-    CHECK(Base(pUnit, UNITSTAT_maxhp) == nMaxLife + 10 * 256);
-    CHECK(Base(pUnit, UNITSTAT_hitpoints) == nMaxLife + 10 * 256);
-    StatsEx::SetUnitStat(pUnit, UNITSTAT_maxhp, nMax, 0);
-    StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, nHp, 0);
+    CHECK(Base(pUnit, STATS_MAXHP) == nMaxLife + 10 * 256);
+    CHECK(Base(pUnit, STATS_HITPOINTS) == nMaxLife + 10 * 256);
+    StatsEx::SetUnitStat(pUnit, STATS_MAXHP, nMax, 0);
+    StatsEx::SetUnitStat(pUnit, STATS_HITPOINTS, nHp, 0);
 }
 
 TEST_CASE("items4: the stamina shrine's expiry fills stamina to its maximum") {
@@ -70,10 +70,10 @@ TEST_CASE("items4: the stamina shrine's expiry fills stamina to its maximum") {
     UNIT * pUnit = tPlayer.pUnit;
     const int32_t nMax = StatsEx::GetMaxStaminaFromUnit(pUnit);
     REQUIRE(nMax > 256);
-    StatsEx::SetUnitStat(pUnit, UNITSTAT_stamina, 256, 0);
+    StatsEx::SetUnitStat(pUnit, STATS_STAMINA, 256, 0);
     // 0x00583a40: DefaultExpireFunc, then SetUnitStat(stamina, GetMaxStaminaFromUnit).
     OMode::ShrineOnStaminaExpire(pUnit, UNIT_STATE_STAMINA, nullptr);
-    CHECK(Base(pUnit, UNITSTAT_stamina) == nMax);
+    CHECK(Base(pUnit, STATS_STAMINA) == nMax);
 }
 
 TEST_CASE("items4: HandleUnitRevival heals to maximum life and reports it only when life was short") {
@@ -83,15 +83,15 @@ TEST_CASE("items4: HandleUnitRevival heals to maximum life and reports it only w
     UNIT * pUnit = tPlayer.pUnit;
     const int32_t nMax = StatsEx::GetMaxLifeFromUnit(pUnit);
     // 0x005856a0: hitpoints < GetMaxLifeFromUnit sets them to it and the flag.
-    StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, nMax / 2, 0);
+    StatsEx::SetUnitStat(pUnit, STATS_HITPOINTS, nMax / 2, 0);
     bool bRevived = false;
     OMode::HandleUnitRevival(tPlayer.pGame, nullptr, pUnit, &bRevived);
     CHECK(bRevived);
-    CHECK(Base(pUnit, UNITSTAT_hitpoints) == nMax);
+    CHECK(Base(pUnit, STATS_HITPOINTS) == nMax);
     bRevived = false;
     OMode::HandleUnitRevival(tPlayer.pGame, nullptr, pUnit, &bRevived);
     CHECK_FALSE(bRevived);
-    CHECK(Base(pUnit, UNITSTAT_hitpoints) == nMax);
+    CHECK(Base(pUnit, STATS_HITPOINTS) == nMax);
 }
 
 TEST_CASE("items4: a finished waypoint goes back to mode 0 and object 0x151 only drops its player link") {

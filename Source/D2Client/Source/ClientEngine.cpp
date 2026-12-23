@@ -219,7 +219,7 @@ void __stdcall QuestEventCairnStonesPortal() {
 
     int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnit(pCairnStone);
     int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnit(pCairnStone);
-    UNIT::Missile::CastAttack(pUnit, MISSILE_Cairnstones, nX, nY, SKILL_Attack, 1);
+    UNIT::Missile::CastAttack(pUnit, MISSILE_CAIRNSTONES, nX, nY, SKILL_ATTACK, 1);
     if (D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize <= 0x120) {
       pMissilesTxt = 0;
     } else {
@@ -244,9 +244,9 @@ void __stdcall DenOfEvilSpecific(ROOM * pRoom) {
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nFlags = 0x2003;
     sSkillArg.pOwner = pPlayer;
-    sSkillArg.eSkillNo = SKILL_Attack;
+    sSkillArg.eSkillNo = SKILL_ATTACK;
     sSkillArg.nSkillLevel = 1;
-    sSkillArg.nMissileTxtNo = MISSILE_Denofevillight;
+    sSkillArg.nMissileTxtNo = MISSILE_DENOFEVILLIGHT;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &sRoomCoords);
     int nMissilesPlaced = 0;
     int nAttempt = 0;
@@ -309,7 +309,7 @@ void __stdcall QuestEventPlaceHoradricStaff() {
     GAME::Wall2::ScheduleSoundSequence(0x1252, 0, 0x2d5, 1, 0, 0, 0);
     int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
     int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-    pPlayer = UNIT::Missile::CastAttack(pPlayer, MISSILE_Horadricstaff, nX, nY, SKILL_Attack, 1);
+    pPlayer = UNIT::Missile::CastAttack(pPlayer, MISSILE_HORADRICSTAFF, nX, nY, SKILL_ATTACK, 1);
     if (pPlayer) {
       Engine::Particle::SetPosVectorShifted(pPlayer, 0, 0, 0x28);
       Engine::Particle::SetOffsetVector(pPlayer, 0, 0, 0x200, 0);
@@ -356,7 +356,7 @@ void __stdcall QuestEventRestoreTaintedSun() {
       nX = 0;
     }
 
-    pPlayer = UNIT::Missile::CastAttack(pPlayer, MISSILE_Taintedsuncontrol, nX, nY, SKILL_Attack, 1);
+    pPlayer = UNIT::Missile::CastAttack(pPlayer, MISSILE_TAINTEDSUNCONTROL, nX, nY, SKILL_ATTACK, 1);
     if (!pPlayer) {
       return;
     }
@@ -384,7 +384,7 @@ void __stdcall QuestEventDiabloSpawnInChaosSanctuary() {
 
     int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnit(pPlayer);
     int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnit(pPlayer);
-    UNIT::Missile::CastAttack(pPlayer, MISSILE_DiabloAppears, nX, nY, SKILL_Attack, 1);
+    UNIT::Missile::CastAttack(pPlayer, MISSILE_DIABLOAPPEARS, nX, nY, SKILL_ATTACK, 1);
     Engine::Gfx::PrecacheMonsterAllModes(0xf3, 1);
 }
 
@@ -406,10 +406,10 @@ void __stdcall QuestEventHoradricForge() {
     }
 
     GAME::Wall2::ScheduleSoundSequence(0x1251, 0, 0x15e, 0, 0, 0, 0);
-    Sound::SoundPlaySound(SOUND_QUEST_RADAMENT_HOLYBOLT_1, pUnit, 0, 0, 0);
+    Sound::SoundPlaySound(ESOUND_QUEST_RADAMENT_HOLYBOLT_1, pUnit, 0, 0, 0);
     int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
     int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-    pPlayer = UNIT::Missile::CastAttack(pPlayer, MISSILE_Hfcontrol, nX, nY, SKILL_Attack, 1);
+    pPlayer = UNIT::Missile::CastAttack(pPlayer, MISSILE_HFCONTROL, nX, nY, SKILL_ATTACK, 1);
     if (!pPlayer) {
       return;
     }
@@ -451,7 +451,7 @@ void __fastcall SpawnOverseerControlMissile(::UNIT * pUnit) {
       nX = 0;
     }
 
-    ::UNIT* pMissile = UNIT::Missile::CastAttack(pUnit, MISSILE_Overseercontrol, nX, nY, SKILL_Attack, 1);
+    ::UNIT* pMissile = UNIT::Missile::CastAttack(pUnit, MISSILE_OVERSEERCONTROL, nX, nY, SKILL_ATTACK, 1);
     if (!pMissile) {
       return;
     }
@@ -477,8 +477,8 @@ void __stdcall QuestEventFreeAnyaFromIce() {
     }
 
     int32_t nSkillLevel = 1;
-    eD2Skills eSkill = SKILL_Attack;
-    pPlayer = UNIT::Missile::CastAttack(pPlayer, MISSILE_AnyaCenter, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), eSkill, nSkillLevel);
+    eD2Skills eSkill = SKILL_ATTACK;
+    pPlayer = UNIT::Missile::CastAttack(pPlayer, MISSILE_ANYACENTER, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), eSkill, nSkillLevel);
     if (!pPlayer) {
       return;
     }
@@ -505,8 +505,8 @@ void __stdcall QuestEventNihlathakTransformation() {
 
     int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnit(pNihlathak);
     int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnit(pNihlathak);
-    UNIT::Missile::CastAttack(pPlayer, MISSILE_Nehlithakcontrol, nX, nY, SKILL_Attack, 1);
-    UNIT::Missile::CastAttack(pPlayer, MISSILE_Nihlithak1, nX, nY, SKILL_Attack, 1);
+    UNIT::Missile::CastAttack(pPlayer, MISSILE_NEHLITHAKCONTROL, nX, nY, SKILL_ATTACK, 1);
+    UNIT::Missile::CastAttack(pPlayer, MISSILE_NIHLITHAK1, nX, nY, SKILL_ATTACK, 1);
     pNihlathak->eUnitFlagsEx |= UNITFLAGEX_NODRAW;
 }
 
@@ -554,7 +554,7 @@ void __fastcall SpawnAncientDeathMissile(::UNIT * pUnit) {
 
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nFlags = 0x420;
-    sSkillArg.nMissileTxtNo = MISSILE_AncientDeathCenter;
+    sSkillArg.nMissileTxtNo = MISSILE_ANCIENTDEATHCENTER;
     sSkillArg.pOwner = pUnit;
     sSkillArg.pMissile = pUnit;
     eFindType = UnitGetType(pTarget);
@@ -636,7 +636,7 @@ void __fastcall DispatchQuestEvent(int32_t nEventId) {
 void __fastcall BossDeathBloodRaven(::UNIT * pUnit) {
     D2SkillArgStrc sSkillArg;
     memset(&sSkillArg, 0, sizeof(sSkillArg));
-    sSkillArg.nMissileTxtNo = MISSILE_Brdeathcontrol;
+    sSkillArg.nMissileTxtNo = MISSILE_BRDEATHCONTROL;
     sSkillArg.pOwner = pUnit;
     sSkillArg.pMissile = pUnit;
     sSkillArg.nSkillLevel = 1;
@@ -646,12 +646,12 @@ void __fastcall BossDeathBloodRaven(::UNIT * pUnit) {
     }
 
     memset(&sSkillArg, 0, sizeof(sSkillArg));
-    sSkillArg.nMissileTxtNo = MISSILE_Brdeathspirits1;
+    sSkillArg.nMissileTxtNo = MISSILE_BRDEATHSPIRITS1;
     sSkillArg.pOwner = pUnit;
     sSkillArg.pMissile = pUnit;
     sSkillArg.nSkillLevel = 1;
     UNIT::Missile::CreateMissile(&sSkillArg);
-    sSkillArg.nMissileTxtNo = MISSILE_Brdeathsmokes1;
+    sSkillArg.nMissileTxtNo = MISSILE_BRDEATHSMOKES1;
     UNIT::Missile::CreateMissile(&sSkillArg);
 }
 
@@ -671,14 +671,14 @@ void __fastcall SpawnTowerMistEffect(::UNIT * pUnit) {
     D2SkillArgStrc sSkillArg;
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nFlags = 0x420;
-    sSkillArg.nMissileTxtNo = MISSILE_Towermist;
+    sSkillArg.nMissileTxtNo = MISSILE_TOWERMIST;
     sSkillArg.pOwner = pUnit;
     sSkillArg.pMissile = pUnit;
     sSkillArg.nUnitX = nX;
     sSkillArg.nUnitY = nY;
     sSkillArg.nSkillLevel = 1;
     UNIT::Missile::CreateMissile(&sSkillArg);
-    ::UNIT* pMissile = UNIT::Missile::CastAttack(pUnit, MISSILE_Towerchestspawner, nX, nY, SKILL_Attack, 1);
+    ::UNIT* pMissile = UNIT::Missile::CastAttack(pUnit, MISSILE_TOWERCHESTSPAWNER, nX, nY, SKILL_ATTACK, 1);
     if (pMissile) {
       D2Common::Units::Missile::SetTargetY(pMissile, 0);
     }
@@ -701,7 +701,7 @@ void __fastcall SpawnOrbMistEffect(::UNIT * pUnit) {
     D2SkillArgStrc sSkillArg;
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nFlags = 0x420;
-    sSkillArg.nMissileTxtNo = MISSILE_Orbmist;
+    sSkillArg.nMissileTxtNo = MISSILE_ORBMIST;
     sSkillArg.pOwner = pUnit;
     sSkillArg.pMissile = pUnit;
     sSkillArg.nUnitX = nX;
@@ -717,7 +717,7 @@ void __fastcall SpawnOrbMistEffect(::UNIT * pUnit) {
 void __fastcall BossDeathMephisto(::UNIT * pUnit) {
     D2SkillArgStrc sSkillArg;
     memset(&sSkillArg, 0, sizeof(sSkillArg));
-    sSkillArg.nMissileTxtNo = MISSILE_Mephistodeathcontrol;
+    sSkillArg.nMissileTxtNo = MISSILE_MEPHISTODEATHCONTROL;
     sSkillArg.pOwner = pUnit;
     sSkillArg.pMissile = pUnit;
     sSkillArg.nSkillLevel = 1;
@@ -731,10 +731,10 @@ void __fastcall BossDeathMephisto(::UNIT * pUnit) {
     sSkillArg.pOwner = pUnit;
     sSkillArg.nSkillLevel = 1;
     sSkillArg.pMissile = pUnit;
-    sSkillArg.nMissileTxtNo = MISSILE_Mephistoholedelay;
+    sSkillArg.nMissileTxtNo = MISSILE_MEPHISTOHOLEDELAY;
     UNIT::Missile::CreateMissile(&sSkillArg);
     memset(&sSkillArg, 0, sizeof(sSkillArg));
-    sSkillArg.nMissileTxtNo = MISSILE_Mephistodonotdraw;
+    sSkillArg.nMissileTxtNo = MISSILE_MEPHISTODONOTDRAW;
     sSkillArg.pOwner = pUnit;
     sSkillArg.pMissile = pUnit;
     sSkillArg.nSkillLevel = 1;
@@ -745,7 +745,7 @@ void __fastcall BossDeathMephisto(::UNIT * pUnit) {
 void __fastcall BossDeathAndariel(::UNIT * pUnit) {
     D2SkillArgStrc sSkillArg;
     memset(&sSkillArg, 0, sizeof(sSkillArg));
-    sSkillArg.nMissileTxtNo = MISSILE_Andycontrol0;
+    sSkillArg.nMissileTxtNo = MISSILE_ANDYCONTROL0;
     sSkillArg.pOwner = pUnit;
     sSkillArg.pMissile = pUnit;
     sSkillArg.nSkillLevel = 1;
@@ -774,7 +774,7 @@ void __fastcall BossDeathRadament(::UNIT * pBossUnit) {
       nX = 0;
     }
 
-    UNIT::Missile::CastAttack(pPlayerUnit_lcl, MISSILE_Radamentdeath, nX, nY, SKILL_Attack, 1);
+    UNIT::Missile::CastAttack(pPlayerUnit_lcl, MISSILE_RADAMENTDEATH, nX, nY, SKILL_ATTACK, 1);
 }
 
 void __fastcall BossDeathSandMaggotQueen(::UNIT * pBossUnit) {
@@ -799,7 +799,7 @@ void __fastcall BossDeathSandMaggotQueen(::UNIT * pBossUnit) {
       nX = 0;
     }
 
-    UNIT::Missile::CastAttack(pPlayerUnit_lcl, MISSILE_Queendeathcenter, nX, nY, SKILL_Attack, 1);
+    UNIT::Missile::CastAttack(pPlayerUnit_lcl, MISSILE_QUEENDEATHCENTER, nX, nY, SKILL_ATTACK, 1);
 }
 
 void __fastcall BossDeathDuriel(::UNIT * pBossUnit) {
@@ -824,7 +824,7 @@ void __fastcall BossDeathDuriel(::UNIT * pBossUnit) {
       nX = 0;
     }
 
-    UNIT::Missile::CastAttack(pPlayerUnit_lcl, MISSILE_Durieldeathcontrol, nX, nY, SKILL_Attack, 1);
+    UNIT::Missile::CastAttack(pPlayerUnit_lcl, MISSILE_DURIELDEATHCONTROL, nX, nY, SKILL_ATTACK, 1);
 }
 
 // 1.14d mac: 0007f8a9
@@ -832,7 +832,7 @@ void __fastcall BossDeathIzual(::UNIT * pUnit) {
     D2SkillArgStrc sSkillArg;
     GAME::Wall2::ScheduleSoundSequence(0x1253, 0, 0xfa, 0, 0, 0, 0);
     memset(&sSkillArg, 0, sizeof(sSkillArg));
-    sSkillArg.nMissileTxtNo = MISSILE_IzualControl;
+    sSkillArg.nMissileTxtNo = MISSILE_IZUALCONTROL;
     sSkillArg.pOwner = pUnit;
     sSkillArg.pMissile = pUnit;
     sSkillArg.nSkillLevel = 1;
@@ -874,7 +874,7 @@ void __stdcall BossDeathBaal() {
       nX = 0;
     }
 
-    UNIT::Missile::CastAttack(pPlayerUnit_lcl, MISSILE_BaalfxControl, nX, nY, SKILL_Attack, 1);
+    UNIT::Missile::CastAttack(pPlayerUnit_lcl, MISSILE_BAALFXCONTROL, nX, nY, SKILL_ATTACK, 1);
 }
 
 // The red light of Diablo's spawn in the River of Flame, while it is lit.
@@ -990,7 +990,7 @@ void __fastcall CheckWorldstoneShake(ROOM * pRoom) {
       if (!gbWorldstoneShakeFired && gbWorldstoneShouldShake) {
         pPlayerUnit_lcl = UNIT::Player::UnitGetControlUnit();
         if (pPlayerUnit_lcl) {
-          SKILLS::Skills::CreateMissileAtSkillTarget(pPlayerUnit_lcl, MISSILE_WorldstoneShake, SKILL_Attack, 1);
+          SKILLS::Skills::CreateMissileAtSkillTarget(pPlayerUnit_lcl, MISSILE_WORLDSTONESHAKE, SKILL_ATTACK, 1);
           gbWorldstoneShakeFired = 1;
           return;
         }
@@ -1149,7 +1149,7 @@ void __fastcall DrlgRoomSpawnRandomMonsters(ROOM * pRoom) {
     D2SeedStrc* pSeed;
     D2MonStatsTxt* pMonStats;
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    if (eLevelId == LEVEL_None) {
+    if (eLevelId == LEVEL_ID_NONE) {
       return;
     }
 
@@ -1988,10 +1988,10 @@ static void sSpawnWorldstoneChipDebris(::UNIT * pUnit) {
       D2SeedStrc& rSeed = pUnit->sSeed;
       rSeed.nSeedLow = sSeed.nSeedLow;
       rSeed.nSeedHigh = sSeed.nSeedHigh;
-      nMissileId = (sSeed.nSeedLow & 3) + MISSILE_WorldStoneChip1;
+      nMissileId = (sSeed.nSeedLow & 3) + MISSILE_WORLDSTONECHIP1;
       nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit) + D2_SeedRoll(&pUnit->sSeed) % 60 - 30;
       nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit) + D2_SeedRoll(&pUnit->sSeed) % 60 - 30;
-      pMissile = UNIT::Missile::CastAttack(pUnit, (eMissilesId)nMissileId, nX, nY, SKILL_Attack, 1);
+      pMissile = UNIT::Missile::CastAttack(pUnit, (eMissilesId)nMissileId, nX, nY, SKILL_ATTACK, 1);
       if (pMissile) {
         if (D2_SeedRoll(&pUnit->sSeed) & 1) {
           Engine::Particle::SetPosVectorShifted(pMissile, 0, 0, -100);

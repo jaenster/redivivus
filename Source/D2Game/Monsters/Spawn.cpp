@@ -51,7 +51,7 @@ static BOOL __stdcall sCheckWarpSpawnCoords(ROOM * pRoom, ::SGAMEDATA * pGame, i
     }
 
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    if (eLevel == LEVEL_None) {
+    if (eLevel == LEVEL_ID_NONE) {
       return 0;
     }
 
@@ -703,7 +703,7 @@ static BOOL sCanSpawnInRoom(::SGAMEDATA * pGame, ROOM * pRoom) {
 
     pMonsterRegion->nRoomsCount++;
     eLevelId = D2Common::DUNGEON::Dungeon::GetLevelIdFromPopulatedRoom(pRoom);
-    if (eLevelId == LEVEL_None) {
+    if (eLevelId == LEVEL_ID_NONE) {
       return 0;
     }
     if (pMonsterRegion->nLevelRoomsCount < 0) {

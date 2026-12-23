@@ -390,11 +390,11 @@ int32_t __fastcall CheckItemEquipRequirements(::UNIT * pUnit, ::UNIT * pUnit2) {
 static void sSaveSkillSelections(::UNIT * pUnit, int * pnSavedState) {
     int32_t nSkillOwnerGUID;
     eD2Skills eSkillId;
-    int nStatValue = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
+    int nStatValue = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_HITPOINTS, 0);
     *pnSavedState = nStatValue;
-    nStatValue = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_mana, 0);
+    nStatValue = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_MANA, 0);
     pnSavedState[1] = nStatValue;
-    nStatValue = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_stamina, 0);
+    nStatValue = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_STAMINA, 0);
     pnSavedState[2] = nStatValue;
     D2SkillStrc* pSkill = D2Common::Units::GetLeftSkill(pUnit);
     if (pSkill) {
@@ -420,12 +420,12 @@ static void sSaveSkillSelections(::UNIT * pUnit, int * pnSavedState) {
     pnSavedState[3] = 0;
 }
 
-// Restores a player's left- and right-skill selections from a saved skill state (pSkillSaveState). For each hand: if the saved skill is not SKILL_Attack and the skill exists and differs from the current selection, calls CanUseSkillCheck and, if usable (not error codes 2 or 7), re-selects it via SelectSkillLeft/SelectSkillRight. Typically called after an item swap.
+// Restores a player's left- and right-skill selections from a saved skill state (pSkillSaveState). For each hand: if the saved skill is not SKILL_ATTACK and the skill exists and differs from the current selection, calls CanUseSkillCheck and, if usable (not error codes 2 or 7), re-selects it via SelectSkillLeft/SelectSkillRight. Typically called after an item swap.
 static void sRestoreSkillSelections(::UNIT * pUnit, int * pSkillSaveState) {
     D2SkillStrc* pSkillLeft;
     D2SkillStrc* pCurrentSkill;
     int32_t nCanUseResult;
-    if (pSkillSaveState[4] != SKILL_Attack) {
+    if (pSkillSaveState[4] != SKILL_ATTACK) {
       pSkillLeft = D2Common::Skills::GetSkillByIdAndOwner(pUnit, pSkillSaveState[4], pSkillSaveState[6]);
       if (pSkillLeft) {
         pCurrentSkill = D2Common::Units::GetLeftSkill(pUnit);
@@ -445,7 +445,7 @@ static void sRestoreSkillSelections(::UNIT * pUnit, int * pSkillSaveState) {
         }
       }
     }
-    if (pSkillSaveState[3] == SKILL_Attack) {
+    if (pSkillSaveState[3] == SKILL_ATTACK) {
       return;
     }
 
@@ -723,7 +723,7 @@ static int32_t sGetItemUseSound(::UNIT * pUnit) {
 static void sPlayItemDropSound(::UNIT * pUnit) {
     uint32_t nSoundVolume = 0xc;
     ESOUND nSoundId = sGetItemDropSound(&nSoundVolume, pUnit);
-    Sound::SoundPlaySound(SOUND_ITEM_JAVELINS, pUnit, 0, 0, 0);
+    Sound::SoundPlaySound(ESOUND_ITEM_JAVELINS, pUnit, 0, 0, 0);
     if ((int)nSoundId <= 0) {
       return;
     }
@@ -767,7 +767,7 @@ void __fastcall SetAnimModeAndPlace(::UNIT * pUnit, ROOM * pRoom, int32_t nX, in
       D2Common::Units::InitAnimMode(pUnit);
       break;
       case ITEM_MODE_HAND:
-        Sound::SoundPlaySound(SOUND_ITEM_WAND, nullptr, 0, 0, 0);
+        Sound::SoundPlaySound(ESOUND_ITEM_WAND, nullptr, 0, 0, 0);
       case ITEM_MODE_INVGRID:
 
       case ITEM_MODE_INVBODY:
@@ -1034,7 +1034,7 @@ void __stdcall ResetWeaponHandClassIds() {
     gnWeaponHandClassId_Left = 0;
 }
 
-// Finds the UNITSTAT_item_charged_skill stat matching nSkillId/nStatLevel on pUnit or any item in its inventory (recursive), then resets the charge count to min(level, nMaxCharge). Used when charged skill charges are restored (e.g. town portal refresh). Returns 1 if the stat was found and updated, 0 otherwise.
+// Finds the STATS_ITEM_CHARGED_SKILL stat matching nSkillId/nStatLevel on pUnit or any item in its inventory (recursive), then resets the charge count to min(level, nMaxCharge). Used when charged skill charges are restored (e.g. town portal refresh). Returns 1 if the stat was found and updated, 0 otherwise.
 // 1.14d mac: 0010458c
 // codegen-chosen: nMaxCharge is signed, so the stat-update handler passes its value masked with and, not movzx
 BOOL __fastcall UpdateChargedSkillStat(::UNIT * pUnit, int32_t nSkillId, uint32_t nStatLevel, int32_t nMaxCharge) {
@@ -1047,7 +1047,7 @@ BOOL __fastcall UpdateChargedSkillStat(::UNIT * pUnit, int32_t nSkillId, uint32_
     uint32_t nStatParamPacked = (nSkillId << D2_SHIFT_COUNT(D2Common::ITEMS::Items::sgptDataTable->nChargedSkillLevelBits)) + (D2Common::ITEMS::Items::sgptDataTable->dwChargedSkillLevelMask & nStatLevel);
     for (pStatList = D2Common::Stats::StatsEx::GetStatsByFlags(pUnit, 0x40); pStatList; pStatList = D2Common::Stats::StatsEx::FindStatListWithFlags(pStatList, 0x40)) {
       int nStatValue;
-      nStatValue = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_item_charged_skill, nStatParamPacked);
+      nStatValue = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, STATS_ITEM_CHARGED_SKILL, nStatParamPacked);
       if (nStatValue) {
         nLevel = nStatValue >> 8;
         if (!(nLevel - 1 <= 0xfe)) {
@@ -1061,7 +1061,7 @@ BOOL __fastcall UpdateChargedSkillStat(::UNIT * pUnit, int32_t nSkillId, uint32_
           nMaxCharge = (int32_t)nChargeCount;
         }
 
-        D2Common::Stats::StatsEx::SetStatValueInBaseArraySafe(pStatList, UNITSTAT_item_charged_skill, (nLevel << 8) + ((uint32_t)nMaxCharge & 0xff), nStatParamPacked, pUnit);
+        D2Common::Stats::StatsEx::SetStatValueInBaseArraySafe(pStatList, STATS_ITEM_CHARGED_SKILL, (nLevel << 8) + ((uint32_t)nMaxCharge & 0xff), nStatParamPacked, pUnit);
         return 1;
       }
     }
@@ -1081,7 +1081,7 @@ BOOL __fastcall UpdateChargedSkillStat(::UNIT * pUnit, int32_t nSkillId, uint32_
     return 0;
 }
 
-// Client-side handler for an item stat-update network message: applies a stat change to a client-side item (located by GUID) and re-evaluates which equipped/charm items remain valid. For UNITSTAT_item_charged_skill it forwards to UpdateChargedSkillStat. Otherwise, if bSetStat it writes the stat (SetUnitStat), then (unless the stat is quantity) re-runs equip validation over the player: re-enables active charms whose requirements are now met, disables/removes equipped body-loc items that no longer meet requirements (iterating body locs 0-0xA, looping up to 100 passes until stable), handles weapon-swap and gfx mode flags, reapplies socketable/equip stats, and for set items recalculates owner stats. Saves/restores skill selections around the pass and, if anything changed (bNeedsGfxReload), reloads the unit's mode COF (player) or sends MonsterMessage 7. For quantity>0 it just clears the item's cursor/disabled flags. No return.
+// Client-side handler for an item stat-update network message: applies a stat change to a client-side item (located by GUID) and re-evaluates which equipped/charm items remain valid. For STATS_ITEM_CHARGED_SKILL it forwards to UpdateChargedSkillStat. Otherwise, if bSetStat it writes the stat (SetUnitStat), then (unless the stat is quantity) re-runs equip validation over the player: re-enables active charms whose requirements are now met, disables/removes equipped body-loc items that no longer meet requirements (iterating body locs 0-0xA, looping up to 100 passes until stable), handles weapon-swap and gfx mode flags, reapplies socketable/equip stats, and for set items recalculates owner stats. Saves/restores skill selections around the pass and, if anything changed (bNeedsGfxReload), reloads the unit's mode COF (player) or sends MonsterMessage 7. For quantity>0 it just clears the item's cursor/disabled flags. No return.
 // @sourcefile .\UNIT\Item.cpp
 // 1.14d mac: 001046b6
 void __fastcall HandleStatUpdatePacket(DWORD nUnitGUID, char bSetStat, eD2UnitStat eUnitStat, int32_t nValue, uint16_t nStatParam) {
@@ -1092,7 +1092,7 @@ void __fastcall HandleStatUpdatePacket(DWORD nUnitGUID, char bSetStat, eD2UnitSt
     if (!pItem) {
       return;
     }
-    if (eUnitStat == UNITSTAT_item_charged_skill) {
+    if (eUnitStat == STATS_ITEM_CHARGED_SKILL) {
       pPlayerUnit_lcl = Player::GetPlayerUnitUI();
       if (pPlayerUnit_lcl) {
         UpdateChargedSkillStat(pItem, (uint32_t)(nStatParam >> D2_SHIFT_COUNT(D2Common::ITEMS::Items::sgptDataTable->nChargedSkillLevelBits)), D2Common::ITEMS::Items::sgptDataTable->dwChargedSkillLevelMask & (uint32_t)nStatParam, nValue & 0xff);
@@ -1106,7 +1106,7 @@ void __fastcall HandleStatUpdatePacket(DWORD nUnitGUID, char bSetStat, eD2UnitSt
 
       pPlayerUnit_lcl = Player::GetPlayerUnitUI();
       if (pPlayerUnit_lcl) {
-        if (eUnitStat != UNITSTAT_quantity) {
+        if (eUnitStat != STATS_QUANTITY) {
           pItem = Player::GetPlayerUnitUI();
           sRecalcAllEquippedItemsEBX(pItem);
           return;
@@ -1323,7 +1323,7 @@ void __fastcall HandleItemCopyToCursor(uint8_t * pBytes) {
       exit(-1);
     }
 
-    D2Common::Stats::StatsEx::SetUnitStat(pNewItem, UNITSTAT_quantity, 1, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pNewItem, STATS_QUANTITY, 1, 0);
     D2InventoryStrc* pInventory = pPlayer->pInventory;
     D2Common::INVENTORY::Inventory::SetCursorItem(pInventory, pNewItem);
     pPlayer = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory);
@@ -1721,7 +1721,7 @@ void __fastcall HandleItemRemoveFromContainer(uint8_t * pBytes) {
       CUnit::RemoveObjectFromServerObjectTable(UnitGetId(pItem), UNIT_ITEM);
       if (pOwnerUnit == Player::GetPlayerUnitUI()) {
         if (stItemDetails.nInvPage == INVPAGE_TRADEGRID1) {
-          Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
+          Sound::SoundPlaySound(ESOUND_CURSOR_PASS, nullptr, 0, 0, 0);
         } else {
           Cursor::ItemSetItemOnHand(nullptr);
         }

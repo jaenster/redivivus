@@ -90,15 +90,15 @@ TEST_CASE("d2common: classic difficulty scaling scales life, defense and experie
     const int aExp[2] = {1000, 653};   // 1700 * 10 / 17, 1700 * 10 / 26
     for (int i = 0; i < (int)_countof(aDifficulty); ++i) {
         UNIT * pUnit = D2cNewUnit(UNIT_MONSTER, kZombie3);
-        SE::SetUnitStat(pUnit, UNITSTAT_maxhp, 1000, 0);
-        SE::SetUnitStat(pUnit, UNITSTAT_armorclass, 30, 0);
-        SE::SetUnitStat(pUnit, UNITSTAT_experience, 1700, 0);
+        SE::SetUnitStat(pUnit, STATS_MAXHP, 1000, 0);
+        SE::SetUnitStat(pUnit, STATS_ARMORCLASS, 30, 0);
+        SE::SetUnitStat(pUnit, STATS_EXPERIENCE, 1700, 0);
         Mon::ApplyDifficultyScaling(pUnit, 0, aDifficulty[i]);
         CAPTURE(i);
-        CHECK(D2cStat(pUnit, UNITSTAT_maxhp) == 500);
-        CHECK(D2cStat(pUnit, UNITSTAT_armorclass) == 25);
-        CHECK(D2cStat(pUnit, UNITSTAT_experience) == aExp[i]);
-        CHECK(D2cStat(pUnit, UNITSTAT_level) == nLevel + 25 * aDifficulty[i]);
+        CHECK(D2cStat(pUnit, STATS_MAXHP) == 500);
+        CHECK(D2cStat(pUnit, STATS_ARMORCLASS) == 25);
+        CHECK(D2cStat(pUnit, STATS_EXPERIENCE) == aExp[i]);
+        CHECK(D2cStat(pUnit, STATS_LEVEL) == nLevel + 25 * aDifficulty[i]);
         D2cFreeUnit(pUnit);
     }
 }

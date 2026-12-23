@@ -439,9 +439,9 @@ static inline uint32_t GetUserSortRank(D2ChannelUserStrc * pUser) {
 // the Mac (002d71f4) expands it too.
 static BOOL IsMaleClass(int nClass) {
     switch (nClass) {
-      case CLASS_AMAZON:
-      case CLASS_SORCERESS:
-      case CLASS_ASSASSIN:
+      case PLAYERCLASS_AMAZON:
+      case PLAYERCLASS_SORCERESS:
+      case PLAYERCLASS_ASSASSIN:
       case 9:
         return 0;
     }

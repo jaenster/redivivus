@@ -158,7 +158,7 @@ ROOM * PopulatedRoom(::SGAMEDATA * pGame, int32_t eLevel, int32_t * pX, int32_t 
     }
     // SpawnUnit lays the level out and gives its entry room; the entry of a level beside a town is
     // a room flagged 0x800000 (DrlgRoom.cpp, set on rooms bordering a town level), which
-    // GetLevelIdFromPopulatedRoomEx reports as LEVEL_None. The first room of the level's list
+    // GetLevelIdFromPopulatedRoomEx reports as LEVEL_ID_NONE. The first room of the level's list
     // without that flag is activated as the DRLG activates a room for a client (InitRoomEx).
     int nX = 0;
     int nY = 0;

@@ -27,7 +27,7 @@ TEST_CASE("d2game items2: FillItemGenerationData copies a ground item's level, c
     ITEMS_TEST_REQUIRE_TOWN();
     UNIT * pCap = GroundItem("cap", QUALITY_MAGIC, 17);
     REQUIRE(pCap != nullptr);
-    SetStat(pCap, UNITSTAT_durability, 7);
+    SetStat(pCap, STATS_DURABILITY, 7);
     const D2ItemGenContextStrc s = Fill(pCap);
     const int nLevel = s.nItemLevel;
     const int nClass = s.nItemClassid;
@@ -61,7 +61,7 @@ TEST_CASE("d2game items2: FillItemGenerationData copies a ground item's level, c
     // Neither gold nor stackable: the quantity stays as the memset left it (0).
     CHECK(nQuantity == 0);
     CHECK(nDur == 7u);
-    CHECK(nMaxDur == (uint32_t)D2Common::Stats::StatsEx::GetUnitStat(pCap, UNITSTAT_maxdurability, 0));
+    CHECK(nMaxDur == (uint32_t)D2Common::Stats::StatsEx::GetUnitStat(pCap, STATS_MAXDURABILITY, 0));
     CHECK(nFile == CItems::GetItemDataFileIndex(pCap));
     CHECK(nInit == (int)pCap->nInitSeed);
     CHECK(nMod == (int)CItems::GetModSeed(pCap));
@@ -84,7 +84,7 @@ TEST_CASE("d2game items2: FillItemGenerationData takes gold's amount and a stack
     ITEMS_TEST_REQUIRE_TOWN();
     UNIT * pGold = GroundItem("gld");
     REQUIRE(pGold != nullptr);
-    SetStat(pGold, UNITSTAT_gold, 1234);
+    SetStat(pGold, STATS_GOLD, 1234);
     const D2ItemGenContextStrc sGold = Fill(pGold);
     const int nGold = sGold.nQuantity;
     CHECK(nGold == 1234);
@@ -93,7 +93,7 @@ TEST_CASE("d2game items2: FillItemGenerationData takes gold's amount and a stack
     UNIT * pArrows = GroundItem("aqv");
     REQUIRE(pArrows != nullptr);
     REQUIRE(CItems::IsStackable(pArrows));
-    SetStat(pArrows, UNITSTAT_quantity, 77);
+    SetStat(pArrows, STATS_QUANTITY, 77);
     const D2ItemGenContextStrc sArrows = Fill(pArrows);
     const int nArrows = sArrows.nQuantity;
     CHECK(nArrows == 77);

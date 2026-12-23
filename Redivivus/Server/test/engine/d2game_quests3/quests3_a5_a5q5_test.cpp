@@ -70,23 +70,23 @@ TEST_CASE("quests: A5Q5 the Ancients' fall credits level 20 players on the summi
     // 1,400,000 on normal capped to one level), and the party member in Act V (Harrogath) shares it.
     SetLevel(pA->pUnit, 20);
     SetLevel(pB->pUnit, 20);
-    const int32_t nExpA = Stat(pA->pUnit, UNITSTAT_experience);
-    const int32_t nExpB = Stat(pB->pUnit, UNITSTAT_experience);
+    const int32_t nExpA = Stat(pA->pUnit, STATS_EXPERIENCE);
+    const int32_t nExpB = Stat(pB->pUnit, STATS_EXPERIENCE);
     {
         ScopedParty tParty(pGame, pA->pUnit, pB->pUnit);
         A5Q5::OnAncientsDefeated(pGame, pA->pUnit, nullptr);
     }
     CHECK(Has(pRecA, QUEST_RiteOfPassage, QUESTSTATE_Completed));
     CHECK(Has(pRecA, QUEST_RiteOfPassage, QUESTSTATE_JustCompleted));
-    CHECK(Stat(pA->pUnit, UNITSTAT_experience) > nExpA);
+    CHECK(Stat(pA->pUnit, STATS_EXPERIENCE) > nExpA);
     CHECK(Has(pRecB, QUEST_RiteOfPassage, QUESTSTATE_Completed));
     CHECK(Has(pRecB, QUEST_RiteOfPassage, QUESTSTATE_JustCompleted));
-    CHECK(Stat(pB->pUnit, UNITSTAT_experience) > nExpB);
+    CHECK(Stat(pB->pUnit, STATS_EXPERIENCE) > nExpB);
 
     // Already Completed: no second reward.
-    const int32_t nExpA2 = Stat(pA->pUnit, UNITSTAT_experience);
+    const int32_t nExpA2 = Stat(pA->pUnit, STATS_EXPERIENCE);
     A5Q5::OnAncientsDefeated(pGame, pA->pUnit, nullptr);
-    CHECK(Stat(pA->pUnit, UNITSTAT_experience) == nExpA2);
+    CHECK(Stat(pA->pUnit, STATS_EXPERIENCE) == nExpA2);
 
     // The party share has the same level gate.
     ClearQuest(pRecB, QUEST_RiteOfPassage);

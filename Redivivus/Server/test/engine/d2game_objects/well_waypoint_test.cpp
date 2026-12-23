@@ -35,31 +35,31 @@ TEST_CASE("d2game objects: a well heals Parm1/256 of maximum life and mana and s
     UNIT * p = tPlayer.pUnit;
     const uint32_t nMaxLife = (uint32_t)StatsEx::GetMaxLifeFromUnit(p);
     const uint32_t nMaxMana = (uint32_t)StatsEx::GetMaxManaFromUnit(p);
-    SetStat(p, UNITSTAT_hitpoints, 1 << 8);
-    SetStat(p, UNITSTAT_mana, 0);
+    SetStat(p, STATS_HITPOINTS, 1 << 8);
+    SetStat(p, STATS_MANA, 0);
     Operate(p, pWell);
     // sObjmodeApplyWellHealing: current + (Parm1 * max >> 8), clamped to the maximum.
     uint32_t nLife = (1 << 8) + ((uint32_t)pTxt->Param[1] * nMaxLife >> 8);
     uint32_t nMana = (uint32_t)pTxt->Param[1] * nMaxMana >> 8;
-    CHECK((uint32_t)Stat(p, UNITSTAT_hitpoints) == (nLife < nMaxLife ? nLife : nMaxLife));
-    CHECK((uint32_t)Stat(p, UNITSTAT_mana) == (nMana < nMaxMana ? nMana : nMaxMana));
+    CHECK((uint32_t)Stat(p, STATS_HITPOINTS) == (nLife < nMaxLife ? nLife : nMaxLife));
+    CHECK((uint32_t)Stat(p, STATS_MANA) == (nMana < nMaxMana ? nMana : nMaxMana));
     CHECK(pWell->uTypeData.pUnitDataObject->nShrineId == nCharges - 1);
 
     // A player who needs nothing is not healed and spends no charge.
-    SetStat(p, UNITSTAT_hitpoints, (int32_t)nMaxLife);
-    SetStat(p, UNITSTAT_mana, (int32_t)nMaxMana);
-    SetStat(p, UNITSTAT_stamina, StatsEx::GetMaxStaminaFromUnit(p));
+    SetStat(p, STATS_HITPOINTS, (int32_t)nMaxLife);
+    SetStat(p, STATS_MANA, (int32_t)nMaxMana);
+    SetStat(p, STATS_STAMINA, StatsEx::GetMaxStaminaFromUnit(p));
     Operate(p, pWell);
     CHECK(pWell->uTypeData.pUnitDataObject->nShrineId == nCharges - 1);
 
     // The last charge spent; an empty well heals nothing.
-    SetStat(p, UNITSTAT_hitpoints, 1 << 8);
+    SetStat(p, STATS_HITPOINTS, 1 << 8);
     Operate(p, pWell);
     CHECK(pWell->uTypeData.pUnitDataObject->nShrineId == nCharges - 2);
-    SetStat(p, UNITSTAT_hitpoints, 1 << 8);
+    SetStat(p, STATS_HITPOINTS, 1 << 8);
     if (pWell->uTypeData.pUnitDataObject->nShrineId == 0) {
         Operate(p, pWell);
-        CHECK(Stat(p, UNITSTAT_hitpoints) == 1 << 8);
+        CHECK(Stat(p, STATS_HITPOINTS) == 1 << 8);
     }
     // The refill event (event 2 at Parm0 + 1 frames) brings the fill back up over time.
     Tick(pTxt->Param[0] + 2);
@@ -168,7 +168,7 @@ TEST_CASE("d2game objects: an item given to an obelisk is used up and its bonus 
     // have a 100 threshold, so they always fire: current and maximum become max + flag * 256.
     UNIT * pGem = d2game_items::NewItem("gcv");
     REQUIRE(pGem != nullptr);
-    D2Common::Stats::StatsEx::SetUnitStat(pGem, UNITSTAT_quantity, 1, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pGem, STATS_QUANTITY, 1, 0);
     d2game_items::OnGround(pGem);
     REQUIRE(d2game_items::PickUp(p, pGem));
     const uint32_t nGemGuid = pGem->dwId;
@@ -185,18 +185,18 @@ TEST_CASE("d2game objects: an item given to an obelisk is used up and its bonus 
     if (nSubType >= 0 && nSubType <= 2) {
         const int32_t nExpect = nMaxMana + (nSubType == 2 ? 2 : 1) * 0x100;
         CHECK(nState == 1);
-        CHECK(Stat(p, UNITSTAT_mana) == nExpect);
-        CHECK(Stat(p, UNITSTAT_maxmana) == nExpect);
+        CHECK(Stat(p, STATS_MANA) == nExpect);
+        CHECK(Stat(p, STATS_MAXMANA) == nExpect);
     } else if (nSubType >= 15 && nSubType <= 17) {
         const int32_t nExpect = nMaxLife + (nSubType == 17 ? 2 : 1) * 0x100;
         CHECK(nState == 1);
-        CHECK(Stat(p, UNITSTAT_hitpoints) == nExpect);
+        CHECK(Stat(p, STATS_HITPOINTS) == nExpect);
     } else if (nSubType >= 21) {
         // Past the 21-entry table the dispatch answers 0.
         CHECK(nState == 0);
     }
     // A state of 1 puts the obelisk into mode 1 (operating), anything else back to 0.
     CHECK(ModeOf(pObelisk) == (nState == 1 ? 1u : 0u));
-    D2Common::Stats::StatsEx::SetUnitStat(p, UNITSTAT_maxmana, nMaxMana, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(p, UNITSTAT_maxhp, nMaxLife, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(p, STATS_MAXMANA, nMaxMana, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(p, STATS_MAXHP, nMaxLife, 0);
 }

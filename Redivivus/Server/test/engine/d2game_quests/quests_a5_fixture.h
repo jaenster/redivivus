@@ -63,11 +63,11 @@ inline std::unique_ptr<TestPlayer> MakeAct5Player(uint8_t nClass, const char * s
 
 inline eD2LevelId LevelOf(UNIT * pUnit) {
     ROOM * pRoom = D2Common::Units::UnitGetRoom(pUnit);
-    return pRoom ? D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom) : LEVEL_None;
+    return pRoom ? D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom) : LEVEL_ID_NONE;
 }
 
 inline void SetLevel(UNIT * pUnit, int32_t nLevel) {
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_level, nLevel, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_LEVEL, nLevel, 0);
 }
 
 // Two players in one party (CreateParty, AddUnitToParty); the party is left again when the scope ends.

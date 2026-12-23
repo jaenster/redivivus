@@ -1224,7 +1224,7 @@ static uint8_t sGetUnitHealthBarColor(::UNIT * pUnit) {
       return gbHealthBarColorGreen;
     }
 
-    const int nHpPercent = 100 * D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0) / nMaxHp;
+    const int nHpPercent = 100 * D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_HITPOINTS, 0) / nMaxHp;
     if (nHpPercent < 33) {
       return gbHealthBarColorRed;
     }
@@ -1251,7 +1251,7 @@ uint32_t __fastcall DrawItemGfx(::UNIT * pUnit, int32_t nX, int32_t nY) {
     int32_t nSavedX = nX;
     eD2ItemTypes eItemType = D2Common::ITEMS::Items::ITEMSGetType(pUnit);
     if (eItemType == ITEMTYPE_GOLD) {
-      nGoldAmount = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0);
+      nGoldAmount = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0);
       if (nGoldAmount >= 100) {
         if (nGoldAmount < 500) {
           nDC6Height = 1;
@@ -3166,7 +3166,7 @@ BOOL __fastcall DrawWorldUnit1(::UNIT * pUnit, uint32_t nGamma, int32_t nX, int3
 
     uint32_t nCelDirection = nDirection;
     if (eUnitType == UNIT_ITEM && D2Common::ITEMS::Items::ITEMSGetType(pUnit) == ITEMTYPE_GOLD) {
-      const uint32_t nGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0);
+      const uint32_t nGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0);
       if (nGold < 100) {
         nCelDirection = 0;
       } else if (nGold < 500) {

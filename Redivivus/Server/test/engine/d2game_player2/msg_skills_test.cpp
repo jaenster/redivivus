@@ -2,7 +2,7 @@
 //
 // The skill packets of PlayerMsg (0x05 to 0x12) from a joined fixture player, in the Rogue Encampment
 // and moved to the Blood Moor (units_world.h) where skills may be used. Every accepted skill packet
-// raises UNITSTAT_pierce_idx by one before the cast (ReceiveLeftSkillOnLocation and its siblings).
+// raises STATS_PIERCE_IDX by one before the cast (ReceiveLeftSkillOnLocation and its siblings).
 #include "Redivivus/Server/test/engine/d2game_player2/msg_common.h"
 #include "Redivivus/Server/test/engine/d2game_units/units_world.h"
 
@@ -70,17 +70,17 @@ TEST_CASE("d2game player: skill packets in town count pierce_idx but start no at
     UNIT * pUnit = tPlayer.pUnit;
     const POINT tAt = At(pUnit);
     const uint32_t eMode = UnitGetMode(pUnit);
-    CHECK(Stat(pUnit, UNITSTAT_pierce_idx) == 0);
+    CHECK(Stat(pUnit, STATS_PIERCE_IDX) == 0);
     // A point more than 0x32 tiles away is a bad target and counts nothing.
     CHECK(Send(tPlayer, XY(0x05, tAt.x + 0x40, tAt.y)) == kBadTarget);
     CHECK(Send(tPlayer, XY(0x0c, tAt.x, tAt.y - 0x40)) == kBadTarget);
-    CHECK(Stat(pUnit, UNITSTAT_pierce_idx) == 0);
+    CHECK(Stat(pUnit, STATS_PIERCE_IDX) == 0);
     // Each location packet counts once; 0x08 and 0x0F hand over to 0x05 and 0x0C after their own checks.
     int32_t nCount = 0;
     for (uint8_t nOpcode : {0x05, 0x08, 0x0c, 0x0f}) {
         INFO("opcode " << (int)nOpcode);
         CHECK(Send(tPlayer, XY(nOpcode, tAt.x + 2, tAt.y)) == kOk);
-        CHECK(Stat(pUnit, UNITSTAT_pierce_idx) == ++nCount);
+        CHECK(Stat(pUnit, STATS_PIERCE_IDX) == ++nCount);
     }
     // Attack is not usable in town (Skills.txt Attack, InTown 0): the mode stays.
     CHECK(UnitGetMode(pUnit) == eMode);
@@ -88,16 +88,16 @@ TEST_CASE("d2game player: skill packets in town count pierce_idx but start no at
     // neither counts. Aimed at another player beside it, each counts once.
     CHECK(Send(tPlayer, Target(0x06, 6, 1)) == kBadData);
     CHECK(Send(tPlayer, Target(0x06, UNIT_MONSTER, 0x7fffff00)) == kBadTarget);
-    CHECK(Stat(pUnit, UNITSTAT_pierce_idx) == nCount);
+    CHECK(Stat(pUnit, STATS_PIERCE_IDX) == nCount);
     TestPlayer tOther(0, "MsgSkillOther", tPlayer);
     REQUIRE(tOther.Ok());
     for (uint8_t nOpcode : {0x06, 0x07, 0x09, 0x0a, 0x0d, 0x0e, 0x10, 0x11}) {
         INFO("opcode " << (int)nOpcode);
         CHECK(Send(tPlayer, Target(nOpcode, UNIT_PLAYER, UnitGetId(tOther.pUnit))) == kOk);
-        CHECK(Stat(pUnit, UNITSTAT_pierce_idx) == ++nCount);
+        CHECK(Stat(pUnit, STATS_PIERCE_IDX) == ++nCount);
     }
     CHECK(UnitGetMode(pUnit) == eMode);
-    StatsEx::SetUnitStat(pUnit, UNITSTAT_pierce_idx, 0, 0);
+    StatsEx::SetUnitStat(pUnit, STATS_PIERCE_IDX, 0, 0);
 }
 
 TEST_CASE("d2game player: 0x12 ends a channelled skill by clearing the inferno state") {
@@ -170,8 +170,8 @@ TEST_CASE("d2game player: outside town 0x06 goes to a monster and attacks it") {
         bAttacked = eMode == kModeAttack1 || eMode == kModeAttack2;
     }
     CHECK(bAttacked);
-    CHECK(Stat(pUnit, UNITSTAT_pierce_idx) == 1);
-    StatsEx::SetUnitStat(pUnit, UNITSTAT_pierce_idx, 0, 0);
+    CHECK(Stat(pUnit, STATS_PIERCE_IDX) == 1);
+    StatsEx::SetUnitStat(pUnit, STATS_PIERCE_IDX, 0, 0);
 }
 
 TEST_CASE("d2game player: outside town the sorceress casts Fire Bolt with 0x0C and pays its mana") {
@@ -186,15 +186,15 @@ TEST_CASE("d2game player: outside town the sorceress casts Fire Bolt with 0x0C a
     const POINT tAt = At(pUnit);
     // Fire Bolt (36) on the right hand, as 0x3C selects it.
     CHECK(Send(tPlayer, Pkt(0x3c).U16(36).U8(0).U8(0x00).U32(0xffffffff)) == kOk);
-    const int32_t nMana = Stat(pUnit, UNITSTAT_mana);
+    const int32_t nMana = Stat(pUnit, STATS_MANA);
     CHECK(Send(tPlayer, XY(0x0c, tAt.x + 5, tAt.y)) == kOk);
     CHECK(UnitGetMode(pUnit) == kModeCast);
     d2game_units::Tick(40);
     // Skills.txt Fire Bolt costs mana: less after the cast, never more than the maximum.
-    CHECK(Stat(pUnit, UNITSTAT_mana) < nMana);
+    CHECK(Stat(pUnit, STATS_MANA) < nMana);
     CHECK(UnitGetMode(pUnit) != kModeCast);
     // Without mana the cast is refused (CanUseSkill): the mode does not become cast.
-    StatsEx::SetUnitStat(pUnit, UNITSTAT_mana, 0, 0);
+    StatsEx::SetUnitStat(pUnit, STATS_MANA, 0, 0);
     D2Common::Units::ChangeAnimMode(pUnit, PMODE_NEUTRAL);
     CHECK(Send(tPlayer, XY(0x0c, tAt.x + 5, tAt.y)) == kOk);
     CHECK(UnitGetMode(pUnit) != kModeCast);

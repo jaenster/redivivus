@@ -55,7 +55,7 @@ TEST_CASE("player3: 0x28 sockets the cursor gem into a held item and refuses the
     ITEMS_TEST_REQUIRE_TOWN();
     Hero tHero(0, "p3socket");
     REQUIRE(tHero.pPlayer != nullptr);
-    SetStat(tHero.pPlayer, UNITSTAT_level, 30);
+    SetStat(tHero.pPlayer, STATS_LEVEL, 30);
     UNIT * pSword = GiveItem(tHero.pPlayer, "lsd", 0, 0, true);
     REQUIRE(pSword != nullptr);
     CItems::SetSocketCount(pSword, 2);

@@ -28,19 +28,19 @@ void Strike(Field & f, UNIT * pMon, bool bHeavy) {
     D2DamageStrc t;
     memset(&t, 0, sizeof(t));
     t.wResultFlags = 1 | 4;
-    t.dwDmgTotal = bHeavy ? Stat(pMon, UNITSTAT_maxhp) : 1;
+    t.dwDmgTotal = bHeavy ? Stat(pMon, STATS_MAXHP) : 1;
     t.dwPhysDamage = t.dwDmgTotal;
     t.dwHitClass = 1;
     D2Game::UNIT::SUnitDmg::GetHitCalculation(f.Game(), f.Player(), pMon, &t);
 }
 
 void Wound(UNIT * pMon, int nPercent) {
-    const int nMax = Stat(pMon, UNITSTAT_maxhp);
+    const int nMax = Stat(pMon, STATS_MAXHP);
     if (nMax <= 0) {
         return;
     }
     int32_t n = (int32_t)((int64_t)nMax * nPercent / 100);
-    D2Common::Stats::StatsEx::SetUnitStat(pMon, UNITSTAT_hitpoints, n < 0x100 ? 0x100 : n, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pMon, STATS_HITPOINTS, n < 0x100 ? 0x100 : n, 0);
 }
 
 struct Kind {
@@ -101,10 +101,10 @@ TEST_CASE("ai2 struck: a struck monster goes into GetHit and its think keeps it 
                     break;
                 }
                 CHECK(D2Common::Units::UnitGetRoom(p) != nullptr);
-                const int nHp = Stat(p, UNITSTAT_hitpoints);
+                const int nHp = Stat(p, STATS_HITPOINTS);
                 CHECK(nHp >= 0);
                 // Rows spawned without hit points (maxhp 0) live on with what they have.
-                const int nMaxNow = D2Common::Stats::StatsEx::StatsGetCurrentStat(p, UNITSTAT_maxhp, 0);
+                const int nMaxNow = D2Common::Stats::StatsEx::StatsGetCurrentStat(p, STATS_MAXHP, 0);
                 if (nMaxNow > 0) {
                     CHECK(nHp <= nMaxNow);
                 }

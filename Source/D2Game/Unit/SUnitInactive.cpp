@@ -667,9 +667,9 @@ static void __stdcall sDeactivateMonster(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       pInactiveRec->nTypeFlags |= 0x400;
     }
 
-    pInactiveRec->nExperience = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_experience, 0);
+    pInactiveRec->nExperience = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_EXPERIENCE, 0);
     pInactiveRec->nMaxHp = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
-    pInactiveRec->nHitpoints = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
+    pInactiveRec->nHitpoints = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_HITPOINTS, 0);
     pInactiveRec->eLevelId = D2Game::Monster::GetMonsterArea(pUnit);
     uint8_t* pbyUModList = Monsters::GetMonUModList(pUnit);
     if (pbyUModList) {
@@ -806,13 +806,13 @@ static void __stdcall sRoomInitMonsters(::SGAMEDATA * pGame, ROOM * pRoom) {
 
         if (pMonster) {
           Ai::AiGeneral::ReplaceMinionList(pGame, pMonster, pRecord->nOwnerId, UNIT_MONSTER, pRecord->nTypeFlags & 8, pRecord->nTypeFlags & 0x10, pRecord->pMinionList);
-          D2Common::Stats::StatsEx::SetUnitStat(pMonster, UNITSTAT_experience, pRecord->nExperience, 0);
+          D2Common::Stats::StatsEx::SetUnitStat(pMonster, STATS_EXPERIENCE, pRecord->nExperience, 0);
           if ((uint32_t)(pGame->dwGameFrame - pRecord->nGameFrame) >= 7500) {
-            D2Common::Stats::StatsEx::SetUnitStat(pMonster, UNITSTAT_maxhp, pRecord->nMaxHp, 0);
-            D2Common::Stats::StatsEx::SetUnitStat(pMonster, UNITSTAT_hitpoints, pRecord->nMaxHp, 0);
+            D2Common::Stats::StatsEx::SetUnitStat(pMonster, STATS_MAXHP, pRecord->nMaxHp, 0);
+            D2Common::Stats::StatsEx::SetUnitStat(pMonster, STATS_HITPOINTS, pRecord->nMaxHp, 0);
           } else {
-            D2Common::Stats::StatsEx::SetUnitStat(pMonster, UNITSTAT_maxhp, pRecord->nMaxHp, 0);
-            D2Common::Stats::StatsEx::SetUnitStat(pMonster, UNITSTAT_hitpoints, pRecord->nHitpoints, 0);
+            D2Common::Stats::StatsEx::SetUnitStat(pMonster, STATS_MAXHP, pRecord->nMaxHp, 0);
+            D2Common::Stats::StatsEx::SetUnitStat(pMonster, STATS_HITPOINTS, pRecord->nHitpoints, 0);
           }
 
           D2Game::Monster::AI::AttachCorrectAiFuncToMonster(pGame, pMonster, GetAiGeneralInline(pMonster), pRecord->nAiCmdType);

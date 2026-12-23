@@ -86,7 +86,7 @@ TEST_CASE("d2game player: an empty javelin stack is taken from the hand") {
     REQUIRE(pJav != nullptr);
     REQUIRE((int32_t)UnitGetClass(pJav) == ClassOf("jav"));
     // With some left nothing happens.
-    REQUIRE(StatsEx::GetUnitStat(pJav, UNITSTAT_quantity, 0) > 0);
+    REQUIRE(StatsEx::GetUnitStat(pJav, STATS_QUANTITY, 0) > 0);
     Modes::PlrModesCheckWeaponQuantityAndDurability(pGame, pUnit);
     CHECK(Inv::INVENTORYGetBodyItemByLocation(pUnit->pInventory, kRightArm) == pJav);
     // The right skill is Kick (skill 1, ownerless): whatever taking the stack off does to the
@@ -97,7 +97,7 @@ TEST_CASE("d2game player: an empty javelin stack is taken from the hand") {
     REQUIRE(D2Common::Skills::GetSkillId(D2Common::Units::GetRightSkill(pUnit), szFile, 0) == 1);
     // At 0 the normal-quality stack is taken off the body (no reload stack is carried) and the
     // owner put to mode 1.
-    StatsEx::SetUnitStat(pJav, UNITSTAT_quantity, 0, 0);
+    StatsEx::SetUnitStat(pJav, STATS_QUANTITY, 0, 0);
     D2Common::Units::ChangeAnimMode(pUnit, PMODE_THROW);
     Modes::PlrModesOnModeComplete(pGame, pUnit, 0, 0);
     CHECK(Inv::INVENTORYGetBodyItemByLocation(pUnit->pInventory, kRightArm) == nullptr);
@@ -121,7 +121,7 @@ TEST_CASE("d2game player: a worn weapon at zero durability breaks once") {
     REQUIRE((int32_t)UnitGetClass(pStaff) == ClassOf("sst"));
     Modes::PlrModesBreakZeroDurabilityWeapons(pGame, pUnit);
     CHECK_FALSE(Broken(pStaff));
-    StatsEx::SetUnitStat(pStaff, UNITSTAT_durability, 0, 0);
+    StatsEx::SetUnitStat(pStaff, STATS_DURABILITY, 0, 0);
     D2Common::Units::ChangeAnimMode(pUnit, PMODE_TOWNNEUTRAL);
     Modes::PlrModesBreakZeroDurabilityWeapons(pGame, pUnit);
     CHECK(Broken(pStaff));
@@ -285,38 +285,38 @@ TEST_CASE("d2game player: running outside town drains twice CharStats.txt RunDra
         return false;
     };
     REQUIRE(Run());
-    const int32_t nStamina = StatsEx::GetUnitStat(pUnit, UNITSTAT_stamina, 0);
+    const int32_t nStamina = StatsEx::GetUnitStat(pUnit, STATS_STAMINA, 0);
     REQUIRE(nStamina > 2 * nDrain);
     Modes::PlrModesProcessPlayerMode(pGame, pUnit, 0, 0);
-    CHECK(StatsEx::GetUnitStat(pUnit, UNITSTAT_stamina, 0) == nStamina - nDrain);
+    CHECK(StatsEx::GetUnitStat(pUnit, STATS_STAMINA, 0) == nStamina - nDrain);
     // The item_staminadrainpct stat cuts the drain: -50% halves it.
     REQUIRE(Run());
-    StatsEx::SetUnitStat(pUnit, UNITSTAT_item_staminadrainpct, 50, 0);
-    int32_t nBefore = StatsEx::GetUnitStat(pUnit, UNITSTAT_stamina, 0);
+    StatsEx::SetUnitStat(pUnit, STATS_ITEM_STAMINADRAINPCT, 50, 0);
+    int32_t nBefore = StatsEx::GetUnitStat(pUnit, STATS_STAMINA, 0);
     Modes::PlrModesProcessPlayerMode(pGame, pUnit, 0, 0);
-    CHECK(StatsEx::GetUnitStat(pUnit, UNITSTAT_stamina, 0) == nBefore - (nDrain - nDrain / 2));
+    CHECK(StatsEx::GetUnitStat(pUnit, STATS_STAMINA, 0) == nBefore - (nDrain - nDrain / 2));
     // -100% or more still drains 1.
     REQUIRE(Run());
-    nBefore = StatsEx::GetUnitStat(pUnit, UNITSTAT_stamina, 0);
-    StatsEx::SetUnitStat(pUnit, UNITSTAT_item_staminadrainpct, 200, 0);
+    nBefore = StatsEx::GetUnitStat(pUnit, STATS_STAMINA, 0);
+    StatsEx::SetUnitStat(pUnit, STATS_ITEM_STAMINADRAINPCT, 200, 0);
     Modes::PlrModesProcessPlayerMode(pGame, pUnit, 0, 0);
-    CHECK(StatsEx::GetUnitStat(pUnit, UNITSTAT_stamina, 0) == nBefore - 1);
-    StatsEx::SetUnitStat(pUnit, UNITSTAT_item_staminadrainpct, 0, 0);
+    CHECK(StatsEx::GetUnitStat(pUnit, STATS_STAMINA, 0) == nBefore - 1);
+    StatsEx::SetUnitStat(pUnit, STATS_ITEM_STAMINADRAINPCT, 0, 0);
     // Body armour multiplies the drain by its Items.txt speed / 10 + 1 (plate mail).
     {
         const D2ItemsTxt * pPlate = d2game_items::ItemsTxt("plt");
         REQUIRE(pPlate != nullptr);
         REQUIRE(d2game_items::WearItem(pUnit, "plt", INVBODYLOC_TORSO) != nullptr);
         REQUIRE(Run());
-        nBefore = StatsEx::GetUnitStat(pUnit, UNITSTAT_stamina, 0);
+        nBefore = StatsEx::GetUnitStat(pUnit, STATS_STAMINA, 0);
         Modes::PlrModesProcessPlayerMode(pGame, pUnit, 0, 0);
-        CHECK(StatsEx::GetUnitStat(pUnit, UNITSTAT_stamina, 0) == nBefore - nDrain * (int32_t)(pPlate->dwSpeed / 10 + 1));
+        CHECK(StatsEx::GetUnitStat(pUnit, STATS_STAMINA, 0) == nBefore - nDrain * (int32_t)(pPlate->dwSpeed / 10 + 1));
     }
     // Running dry ends at 0 stamina and in a walk (mode 2, out of town).
     REQUIRE(Run());
-    StatsEx::SetUnitStat(pUnit, UNITSTAT_stamina, 1, 0);
+    StatsEx::SetUnitStat(pUnit, STATS_STAMINA, 1, 0);
     Modes::PlrModesProcessPlayerMode(pGame, pUnit, 0, 0);
-    CHECK(StatsEx::GetUnitStat(pUnit, UNITSTAT_stamina, 0) == 0);
+    CHECK(StatsEx::GetUnitStat(pUnit, STATS_STAMINA, 0) == 0);
     CHECK((UnitGetMode(pUnit) == PMODE_WALK || UnitGetMode(pUnit) == PMODE_NEUTRAL));
     Modes::PlrModesSetIdleMode(pGame, pUnit, PMODE_NEUTRAL, 0, 0);
 }

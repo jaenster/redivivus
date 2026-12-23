@@ -29,7 +29,7 @@ namespace D2Common::Monsters::MONSTERS {
 
 // Function declarations
 inline int32_t __fastcall GetMonsterClassByDifficulty(int32_t nMonstatId, int32_t nDifficulty);
-// Returns the missile id that a monster should fire at its current animation event frame. If pCurrentFrame is nonzero, scans forward through GetEventFrameInfo to find a throw/shoot event (type 1 or 2) within the delta since the last frame; returns ~MISSILE_Arrow (-1) if none found. Then indexes aMonstatsIndexUnknown by anim mode and monster class to get the missile id.
+// Returns the missile id that a monster should fire at its current animation event frame. If pCurrentFrame is nonzero, scans forward through GetEventFrameInfo to find a throw/shoot event (type 1 or 2) within the delta since the last frame; returns ~MISSILE_ARROW (-1) if none found. Then indexes aMonstatsIndexUnknown by anim mode and monster class to get the missile id.
 eMissilesId __stdcall GetMissileForAnimEvent(struct UNIT * pUnit, int32_t pCurrentFrame);
 uint8_t __stdcall GetGfxOffsetTable2(uint8_t byDirection);
 void __stdcall GetCompositeDimensions(uint8_t nDirection, int * pnOffsetX, int * pnOffsetY);

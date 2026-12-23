@@ -44,11 +44,11 @@ struct ClassicGame {
 
 // ReduceDurability calls until the item's durability or quantity changes; the number of calls.
 int RollUntilChanged(::SGAMEDATA * pGame, UNIT * pUnit, UNIT * pItem, int nLimit = 4000) {
-    const int32_t nDur = Stat(pItem, UNITSTAT_durability);
-    const int32_t nQty = Stat(pItem, UNITSTAT_quantity);
+    const int32_t nDur = Stat(pItem, STATS_DURABILITY);
+    const int32_t nQty = Stat(pItem, STATS_QUANTITY);
     for (int i = 1; i <= nLimit; i++) {
         Drop::ReduceDurability(pGame, pUnit, pItem);
-        if (Stat(pItem, UNITSTAT_durability) != nDur || Stat(pItem, UNITSTAT_quantity) != nQty || Broken(pItem)) {
+        if (Stat(pItem, STATS_DURABILITY) != nDur || Stat(pItem, STATS_QUANTITY) != nQty || Broken(pItem)) {
             return i;
         }
     }
@@ -88,14 +88,14 @@ TEST_CASE("d2game items3: armour wears at 10 in 100 hits, weapons at 4, from the
     REQUIRE(nAxeMax > 1);
     REQUIRE(nCapMax > 1);
     for (int i = 0; i < kRolls; i++) {
-        SetStat(pAxe, UNITSTAT_durability, nAxeMax);
+        SetStat(pAxe, STATS_DURABILITY, nAxeMax);
         Drop::ReduceDurability(pGame, pUnit, pAxe);
-        const int32_t nAxe = Stat(pAxe, UNITSTAT_durability);
+        const int32_t nAxe = Stat(pAxe, STATS_DURABILITY);
         CHECK((nAxe == nAxeMax || nAxe == nAxeMax - 1));
         nAxeHits += nAxe != nAxeMax ? 1 : 0;
-        SetStat(pCap, UNITSTAT_durability, nCapMax);
+        SetStat(pCap, STATS_DURABILITY, nCapMax);
         Drop::ReduceDurability(pGame, pUnit, pCap);
-        const int32_t nCap = Stat(pCap, UNITSTAT_durability);
+        const int32_t nCap = Stat(pCap, STATS_DURABILITY);
         CHECK((nCap == nCapMax || nCap == nCapMax - 1));
         nCapHits += nCap != nCapMax ? 1 : 0;
     }
@@ -111,19 +111,19 @@ TEST_CASE("d2game items3: armour wears at 10 in 100 hits, weapons at 4, from the
     d2game_items::FreeItem(pRing);
 
     // Armour at its last point breaks (BreakItem: broken flag, durability 0).
-    SetStat(pCap, UNITSTAT_durability, 1);
+    SetStat(pCap, STATS_DURABILITY, 1);
     CHECK(RollUntilChanged(pGame, pUnit, pCap) > 0);
     CHECK(Broken(pCap));
-    CHECK(Stat(pCap, UNITSTAT_durability) == 0);
+    CHECK(Stat(pCap, STATS_DURABILITY) == 0);
     d2game_items::FreeItem(pCap);
 
     // A weapon at its last point is not broken here: durability and quantity go to 0.
-    SetStat(pAxe, UNITSTAT_durability, 1);
+    SetStat(pAxe, STATS_DURABILITY, 1);
     CHECK(RollUntilChanged(pGame, pUnit, pAxe) > 0);
     CHECK_FALSE(Broken(pAxe));
-    CHECK(Stat(pAxe, UNITSTAT_durability) == 0);
-    CHECK(Stat(pAxe, UNITSTAT_quantity) == 0);
-    SetStat(pAxe, UNITSTAT_durability, nAxeMax);
+    CHECK(Stat(pAxe, STATS_DURABILITY) == 0);
+    CHECK(Stat(pAxe, STATS_QUANTITY) == 0);
+    SetStat(pAxe, STATS_DURABILITY, nAxeMax);
 }
 
 TEST_CASE("d2game items3: a throwing weapon at its last point gives up one of its stack instead") {
@@ -142,23 +142,23 @@ TEST_CASE("d2game items3: a throwing weapon at its last point gives up one of it
     D2Common::Seed::InitSeedParam666(&pUnit->sSeed, 0x7654321);
 
     // Quantity 5 at durability 1: one fewer in the stack and the durability back to the maximum.
-    SetStat(pJav, UNITSTAT_quantity, 5);
-    SetStat(pJav, UNITSTAT_durability, 1);
+    SetStat(pJav, STATS_QUANTITY, 5);
+    SetStat(pJav, STATS_DURABILITY, 1);
     CHECK(RollUntilChanged(pGame, pUnit, pJav) > 0);
-    CHECK(Stat(pJav, UNITSTAT_quantity) == 4);
-    CHECK(Stat(pJav, UNITSTAT_durability) == nMax);
+    CHECK(Stat(pJav, STATS_QUANTITY) == 4);
+    CHECK(Stat(pJav, STATS_DURABILITY) == nMax);
     // The last one: durability and quantity 0.
-    SetStat(pJav, UNITSTAT_quantity, 1);
-    SetStat(pJav, UNITSTAT_durability, 1);
+    SetStat(pJav, STATS_QUANTITY, 1);
+    SetStat(pJav, STATS_DURABILITY, 1);
     CHECK(RollUntilChanged(pGame, pUnit, pJav) > 0);
-    CHECK(Stat(pJav, UNITSTAT_quantity) == 0);
-    CHECK(Stat(pJav, UNITSTAT_durability) == 0);
+    CHECK(Stat(pJav, STATS_QUANTITY) == 0);
+    CHECK(Stat(pJav, STATS_DURABILITY) == 0);
     CHECK_FALSE(Broken(pJav));
     // A classic game never wears a throwing weapon (the bExpansion test returns first).
     {
         ClassicGame tClassic(pGame);
-        SetStat(pJav, UNITSTAT_quantity, 5);
-        SetStat(pJav, UNITSTAT_durability, 1);
+        SetStat(pJav, STATS_QUANTITY, 5);
+        SetStat(pJav, STATS_DURABILITY, 1);
         CHECK(RollUntilChanged(pGame, pUnit, pJav, 400) == -1);
     }
 }

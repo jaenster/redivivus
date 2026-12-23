@@ -171,13 +171,13 @@ TEST_CASE("d2common: the five towns by act number") {
         CHECK_FALSE(Dun::IsTownLevelId(aNot[i]));
     }
     CHECK_FALSE(Dun::DrlgRoomIsRoomInTown(nullptr));
-    CHECK(Dun::DrlgRoomGetLevelIdFromRoom(nullptr) == LEVEL_None);
-    CHECK(Dun::GetLevelIdFromPopulatedRoom(nullptr) == LEVEL_None);
-    CHECK(Dun::GetWarpDestinationLevel(nullptr, LEVEL_ColdPlains) == LEVEL_None);
+    CHECK(Dun::DrlgRoomGetLevelIdFromRoom(nullptr) == LEVEL_ID_NONE);
+    CHECK(Dun::GetLevelIdFromPopulatedRoom(nullptr) == LEVEL_ID_NONE);
+    CHECK(Dun::GetWarpDestinationLevel(nullptr, LEVEL_ColdPlains) == LEVEL_ID_NONE);
     CHECK(Dun::GetPickedLevelPrestFilePathFromRoom(nullptr) == nullptr);
     CHECK(Dun::DrlgRoomCheckLOSDraw(nullptr) == 0);
     CHECK(Dun::GetInitSeedFromAct(nullptr) == 0);
-    CHECK(Dun::GetHoradricStaffTombLevelId(nullptr) == LEVEL_None);
+    CHECK(Dun::GetHoradricStaffTombLevelId(nullptr) == LEVEL_ID_NONE);
 }
 
 TEST_CASE("d2common: tile and subtile bounds of a room are half-open") {
@@ -552,7 +552,7 @@ TEST_CASE("d2common: the shared game's Act I and its Blood Moor rooms") {
         CHECK(Dun::DrlgRoomGetLevelIdFromRoom(p) == LEVEL_BloodMoor);
         // A room flagged 0x800000 (not populated, DrlgRoom.cpp line 0x26b) reports no level.
         const bool bUnpopulated = (p->pRoomEx->eRoomExFlags & 0x800000) != 0;
-        CHECK(Dun::GetLevelIdFromPopulatedRoom(p) == (bUnpopulated ? LEVEL_None : LEVEL_BloodMoor));
+        CHECK(Dun::GetLevelIdFromPopulatedRoom(p) == (bUnpopulated ? LEVEL_ID_NONE : LEVEL_BloodMoor));
         CHECK_FALSE(Dun::DrlgRoomIsRoomInTown(p));
         // The Blood Moor has no waypoint (Act I's first is in the Cold Plains).
         CHECK_FALSE(Dun::HasWaypoint(p));

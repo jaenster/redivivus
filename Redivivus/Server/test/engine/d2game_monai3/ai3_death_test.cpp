@@ -81,7 +81,7 @@ void KillRows(Field & f, int nFirst, int nLast, uint32_t nSeedBase, Tally & t) {
         }
         p = FindMonster(nGuid);
         if (p && p->nClassId == nClass && D2Common::Units::UnitGetRoom(p)) {
-            CHECK(Stat(p, UNITSTAT_hitpoints) >= 0);
+            CHECK(Stat(p, STATS_HITPOINTS) >= 0);
         }
         if (d2game_units::UnitsOfType(UNIT_ITEM).size() > nItemsBefore) {
             t.nDropped++;

@@ -191,7 +191,7 @@ void __stdcall SetIdentifyMode();
 void __stdcall ExitIdentifyMode();
 void __stdcall InitNpcButtonsByClass();
 void __stdcall PanelClearInvMousePosition();
-// Draws gold amount and coin icon in inventory UI for three contexts: stash (param=0), inventory (param=1), and trade (param=2). Retrieves player's gold from appropriate stat (UNITSTAT_goldbank for stash, UNITSTAT_gold for inventory), formats the number, renders text and animated coin icon at context-specific screen coordinates.
+// Draws gold amount and coin icon in inventory UI for three contexts: stash (param=0), inventory (param=1), and trade (param=2). Retrieves player's gold from appropriate stat (STATS_GOLDBANK for stash, STATS_GOLD for inventory), formats the number, renders text and animated coin icon at context-specific screen coordinates.
 void __fastcall DrawGold(int32_t nGoldPanelMode);
 void __stdcall DrawInventoryDrawShop();
 void __stdcall DrawNpcButtonTooltip();

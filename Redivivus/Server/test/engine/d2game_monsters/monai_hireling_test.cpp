@@ -49,7 +49,7 @@ UNIT * Hire(Arena & tArena, D2HirelingTxt * pRow, int nLevel) {
     tPet.nSeed = 0x1234;
     tPet.nNameId = pRow->wNameFirst;
     tPet.nType = pRow->nId;
-    D2Game::PLAYER::PlayerPets::PetsUpdatePetData(tArena.Player(), PETTYPE_hireable, (int32_t)pMerc->dwId, &tPet);
+    D2Game::PLAYER::PlayerPets::PetsUpdatePetData(tArena.Player(), EPETTYPE_HIREABLE, (int32_t)pMerc->dwId, &tPet);
     D2Game::Monster::MonsterAI::MercApplyLevelStats(GetWorld()->pGame, tArena.Player(), pMerc, nLevel);
     // The join places the merc beside its player (PlacePlayerInRoom).
     D2Game::UNIT::SUNITNPC::UpdateHirelingPosition(GetWorld()->pGame, tArena.Player());
@@ -91,13 +91,13 @@ TEST_CASE("monai: hireling.txt has the four mercenary classes and each hires as 
         D2HirelingTxt * pAt = D2Common::DATATBLS::MonsterTbls::GetHirelingText(1, pRow->nId, nLevel);
         REQUIRE(pAt != nullptr);
         const int nUps = nLevel - pAt->level;
-        CHECK(Stat(pMerc, UNITSTAT_level) == nLevel);
-        CHECK(Stat(pMerc, UNITSTAT_strength) == AtLeast(pAt->str + nUps * pAt->strPerlvl / 8, 10));
-        CHECK(Stat(pMerc, UNITSTAT_dexterity) == AtLeast(pAt->dex + nUps * pAt->dexPerlvl / 8, 10));
-        CHECK(D2Common::Stats::StatsEx::StatsGetCurrentStat(pMerc, UNITSTAT_maxhp, 0) == AtLeast((pAt->hp << 8) + nUps * (pAt->hpPerlvl << 8), 0x2800));
-        CHECK(D2Common::Stats::StatsEx::StatsGetCurrentStat(pMerc, UNITSTAT_armorclass, 0) == AtLeast(pAt->defense + nUps * pAt->defPerlvl, 0));
-        CHECK(D2Common::Stats::StatsEx::StatsGetCurrentStat(pMerc, UNITSTAT_tohit, 0) == AtLeast(pAt->ar + nUps * pAt->arPerlvl, 0));
-        CHECK(D2Common::Stats::StatsEx::StatsGetCurrentStat(pMerc, UNITSTAT_secondary_mindamage, 0) == AtLeast(pAt->dmgMin + nUps * pAt->dmgPerlvl / 8, 0));
+        CHECK(Stat(pMerc, STATS_LEVEL) == nLevel);
+        CHECK(Stat(pMerc, STATS_STRENGTH) == AtLeast(pAt->str + nUps * pAt->strPerlvl / 8, 10));
+        CHECK(Stat(pMerc, STATS_DEXTERITY) == AtLeast(pAt->dex + nUps * pAt->dexPerlvl / 8, 10));
+        CHECK(D2Common::Stats::StatsEx::StatsGetCurrentStat(pMerc, STATS_MAXHP, 0) == AtLeast((pAt->hp << 8) + nUps * (pAt->hpPerlvl << 8), 0x2800));
+        CHECK(D2Common::Stats::StatsEx::StatsGetCurrentStat(pMerc, STATS_ARMORCLASS, 0) == AtLeast(pAt->defense + nUps * pAt->defPerlvl, 0));
+        CHECK(D2Common::Stats::StatsEx::StatsGetCurrentStat(pMerc, STATS_TOHIT, 0) == AtLeast(pAt->ar + nUps * pAt->arPerlvl, 0));
+        CHECK(D2Common::Stats::StatsEx::StatsGetCurrentStat(pMerc, STATS_SECONDARY_MINDAMAGE, 0) == AtLeast(pAt->dmgMin + nUps * pAt->dmgPerlvl / 8, 0));
     }
 }
 
@@ -130,7 +130,7 @@ TEST_CASE("monai: each hireling fights a hostile monster beside its owner") {
             }
             UNIT * p = FindMonsterOrNull(nFoe);
             REQUIRE(p != nullptr);
-            nLost += kSturdyHp - Stat(p, UNITSTAT_hitpoints);
+            nLost += kSturdyHp - Stat(p, STATS_HITPOINTS);
             MakeSturdy(p);
         }
         // HirelingCombatThink: the merc attacks the hostile nearest its owner.

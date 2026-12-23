@@ -119,7 +119,7 @@ TEST_CASE("d2common: c6 drlg a level's active count reaches its vis levels, allo
     for (int n = 9; n <= 39 && nLevel < 0; ++n) {
         const int * pVis = Drlg::DrlgRoom::GetVisArrayFromLevelId(pDrlg, (eD2LevelId)n);
         for (int i = 0; i < 8; ++i) {
-            if (pVis[i] != LEVEL_None && !Find(pDrlg, pVis[i])) {
+            if (pVis[i] != LEVEL_ID_NONE && !Find(pDrlg, pVis[i])) {
                 nLevel = n;
             }
         }
@@ -130,7 +130,7 @@ TEST_CASE("d2common: c6 drlg a level's active count reaches its vis levels, allo
     const int * pVis = Drlg::DrlgRoom::GetVisArrayFromLevelId(pDrlg, (eD2LevelId)nLevel);
     std::map<int, int> tBefore;
     for (int i = 0; i < 8; ++i) {
-        if (pVis[i] != LEVEL_None) {
+        if (pVis[i] != LEVEL_ID_NONE) {
             DRLG_LEVEL * v = Find(pDrlg, pVis[i]);
             tBefore[pVis[i]] = v ? (int)v->nActiveCount : 0;
         }

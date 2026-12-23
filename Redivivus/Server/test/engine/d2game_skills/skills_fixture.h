@@ -105,9 +105,9 @@ inline int32_t Stat(UNIT * pUnit, eD2UnitStat eStat) {
 
 // Hit points, mana and stamina back to their maxima (stats hold them in 1/256).
 inline void Refill(UNIT * pUnit) {
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, Stat(pUnit, UNITSTAT_maxhp), 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_mana, Stat(pUnit, UNITSTAT_maxmana), 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_stamina, Stat(pUnit, UNITSTAT_maxstamina), 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_HITPOINTS, Stat(pUnit, STATS_MAXHP), 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_MANA, Stat(pUnit, STATS_MAXMANA), 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_STAMINA, Stat(pUnit, STATS_MAXSTAMINA), 0);
 }
 
 // The weapons a player holds for a skill: item codes for the right and left hand, null to keep what
@@ -134,10 +134,10 @@ struct FieldPlayer {
                      (!tLoadout.szLeft || Replace(INVBODYLOC_LARM, tLoadout.szLeft));
         }
         bPlaced = D2Game::UNIT::SUnit::RelocateUnit(pWorld->pGame, tPlayer.pUnit, pWorld->pRoom, pWorld->nX, pWorld->nY, 1, 0) != 0;
-        D2Common::Stats::StatsEx::SetUnitStat(tPlayer.pUnit, UNITSTAT_strength, 200, 0);
-        D2Common::Stats::StatsEx::SetUnitStat(tPlayer.pUnit, UNITSTAT_dexterity, 200, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(tPlayer.pUnit, STATS_STRENGTH, 200, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(tPlayer.pUnit, STATS_DEXTERITY, 200, 0);
         // Enough life (in 1/256) to outlast the monster spells cast beside it.
-        D2Common::Stats::StatsEx::SetUnitStat(tPlayer.pUnit, UNITSTAT_maxhp, 50000 << 8, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(tPlayer.pUnit, STATS_MAXHP, 50000 << 8, 0);
         Refill(tPlayer.pUnit);
     }
     UNIT * Unit() const { return tPlayer.pUnit; }
@@ -276,7 +276,7 @@ inline CastReport Cast(UNIT * pUnit, int nSkill, int nLevel) {
 // Undoes what a cast left on the caster: its current and right skill, its periodic timers and the
 // states it gained since aBefore.
 inline void Uncast(UNIT * pUnit, const std::vector<bool> & aBefore) {
-    SkSrv::SelectSkill(pUnit, 0, SKILL_Attack, (uint32_t)-1);
+    SkSrv::SelectSkill(pUnit, 0, SKILL_ATTACK, (uint32_t)-1);
     D2Common::Units::SetCurrentSkill(pUnit, nullptr);
     D2Game::GAME::Event::RemoveUnitTimersByType(Game(), pUnit, UNITEVENTCALLBACK_PERIODICSKILLS, 0);
     RestoreStates(pUnit, aBefore);

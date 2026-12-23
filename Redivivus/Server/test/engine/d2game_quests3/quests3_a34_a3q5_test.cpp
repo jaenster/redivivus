@@ -93,7 +93,7 @@ TEST_CASE("quests: A3Q5 the orb's second blow makes its guardian launch the orb 
     CHECK_FALSE(Has(pRecord, QUEST_TheBlackenedTemple, QUESTSTATE_Completed));
     CHECK_FALSE(Holds(tPlayer, kWill));
     // BossLaunchOrbAtObject: an Orbmist missile aimed at the 0x182 object
-    UNIT * pMist = quests3::AddedOfClass(pGame, tSpawn, UNIT_MISSILE, MISSILE_Orbmist);
+    UNIT * pMist = quests3::AddedOfClass(pGame, tSpawn, UNIT_MISSILE, MISSILE_ORBMIST);
     REQUIRE(pMist);
     CHECK((uint32_t)D2Common::Units::Missile::GetTargetX(pMist) == UnitGetId(tTarget.Get()));
     CHECK(UnitGetMode(tOrb.Get()) == OBJECT_MODE_OPERATING);

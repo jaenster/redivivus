@@ -40,10 +40,10 @@ void CheckWithoutRootList(UNIT * pUnit) {
     D2StatStrc aBuf[4];
     memset(aBuf, 0, sizeof(aBuf));
     CHECK(SE::CopyStatsToBuffer2(pUnit, aBuf, 4) == 0);
-    CHECK(SE::GetItemStatBonusValues(pUnit, UNITSTAT_strength, aBuf, 4) == 0);
-    CHECK(SE::UnitsCalcCombinedStatValue(pUnit, UNITSTAT_strength) == 0);
+    CHECK(SE::GetItemStatBonusValues(pUnit, STATS_STRENGTH, aBuf, 4) == 0);
+    CHECK(SE::UnitsCalcCombinedStatValue(pUnit, STATS_STRENGTH) == 0);
     gnCallbacks = 0;
-    SE::DispatchUnchangedStatToCallback(pUnit, pUnit, UNITSTAT_strength, CountCallback);
+    SE::DispatchUnchangedStatToCallback(pUnit, pUnit, STATS_STRENGTH, CountCallback);
     SE::IterateChangedStats(pUnit, pUnit, CountCallback);
     CHECK(gnCallbacks == 0);
     SE::SetUnitState(pUnit, UNIT_STATE_POISON, 1);
@@ -60,7 +60,7 @@ TEST_CASE("d2common: a unit without a root stat list reads no stats and keeps no
     // No list at all.
     D2cTestUnit * pBare = D2cMakeUnit(UNIT_MONSTER, 0, 1);
     CheckWithoutRootList(&pBare->u);
-    CHECK(SE::GetUnitStat(&pBare->u, UNITSTAT_strength, 0) == 0);
+    CHECK(SE::GetUnitStat(&pBare->u, STATS_STRENGTH, 0) == 0);
     CHECK(SE::GetUnitTotalStats(&pBare->u) == 0);
     SE::SetOverlayPending(&pBare->u);
     CHECK(pBare->u.pStatsEx == nullptr);
@@ -68,8 +68,8 @@ TEST_CASE("d2common: a unit without a root stat list reads no stats and keeps no
 
     // A list without the root flag (the unit's own, the flag taken away for the case).
     UNIT * pUnit = D2cNewUnit(UNIT_MONSTER, 0, 2);
-    SE::SetUnitStat(pUnit, UNITSTAT_strength, 9, 0);
-    REQUIRE(SE::GetUnitStat(pUnit, UNITSTAT_strength, 0) == 9);
+    SE::SetUnitStat(pUnit, STATS_STRENGTH, 9, 0);
+    REQUIRE(SE::GetUnitStat(pUnit, STATS_STRENGTH, 0) == 9);
     const uint32_t nFlags = pUnit->pStatsEx->sStatList.nFlags;
     REQUIRE((nFlags & kRootList) != 0);
     pUnit->pStatsEx->sStatList.nFlags = nFlags & ~kRootList;
@@ -79,8 +79,8 @@ TEST_CASE("d2common: a unit without a root stat list reads no stats and keeps no
     D2StatListExStrc * pChild = (D2StatListExStrc *)SE::AllocStatList(nullptr, 0, 0, UNIT_MONSTER, 2);
     SE::AttachStatListToUnit(pUnit, pChild, 1);
     pUnit->pStatsEx->sStatList.nFlags = nFlags;
-    CHECK(SE::GetUnitStat(pUnit, UNITSTAT_strength, 0) == 9);
-    CHECK(SE::StatsGetCurrentStat(pUnit, UNITSTAT_strength, 0) == 9);
+    CHECK(SE::GetUnitStat(pUnit, STATS_STRENGTH, 0) == 9);
+    CHECK(SE::StatsGetCurrentStat(pUnit, STATS_STRENGTH, 0) == 9);
     SE::FreeStatList(&pChild->sStatList);
     D2cFreeUnit(pUnit);
 }
@@ -92,9 +92,9 @@ TEST_CASE("d2common: stat list helpers ignore a missing list or unit") {
     SE::SetExpireFunc(nullptr, nullptr);
     SE::DetachAndRecalc(nullptr);
     SE::FreeStatListEx(nullptr);
-    CHECK(SE::SetStatValueInBaseArray(nullptr, UNITSTAT_strength, 3, 0, nullptr) == 0);
-    CHECK(SE::GetStatFromBaseArray(nullptr, UNITSTAT_strength, 0) == 0);
-    CHECK(SE::GetStatBonusFromList(nullptr, UNITSTAT_strength, 0) == 0);
+    CHECK(SE::SetStatValueInBaseArray(nullptr, STATS_STRENGTH, 3, 0, nullptr) == 0);
+    CHECK(SE::GetStatFromBaseArray(nullptr, STATS_STRENGTH, 0) == 0);
+    CHECK(SE::GetStatBonusFromList(nullptr, STATS_STRENGTH, 0) == 0);
     CHECK(SE::GetStateBitFlag(nullptr, UNIT_STATE_POISON) == UNIT_STATE_NONE);
     CHECK(SE::GetStateFlags(nullptr) == nullptr);
     CHECK(SE::GetUnitGfxFlags(nullptr) == nullptr);
@@ -106,7 +106,7 @@ TEST_CASE("d2common: stat list helpers ignore a missing list or unit") {
     CHECK(SE::SeverItemGetOwner(nullptr, &bNotDynamic) == nullptr);
     CHECK(bNotDynamic == 0);
     gnCallbacks = 0;
-    SE::DispatchUnchangedStatToCallback(nullptr, nullptr, UNITSTAT_strength, CountCallback);
+    SE::DispatchUnchangedStatToCallback(nullptr, nullptr, STATS_STRENGTH, CountCallback);
     SE::IterateChangedStats(nullptr, nullptr, CountCallback);
     CHECK(gnCallbacks == 0);
     SE::ClearChangedStatFlags(nullptr);
@@ -125,10 +125,10 @@ TEST_CASE("d2common: stat list helpers ignore a missing list or unit") {
     CHECK(SE::ActivateItemStats(pl, &pBareItem->u) == 0);
     CHECK(SE::DeactivateItemStats(pl, &pBareItem->u) == 0);
     SE::ItemUpdateStatsAfterSocketing(pl, &pBareItem->u);
-    SE::SetUnitStat(pl, UNITSTAT_strength, 4, 0);
+    SE::SetUnitStat(pl, STATS_STRENGTH, 4, 0);
     SE::IterateChangedStats(pl, nullptr, CountCallback);
     CHECK(gnCallbacks == 0);
-    CHECK(SE::StatsGetCurrentStat(pl, UNITSTAT_strength, 0) == 4);
+    CHECK(SE::StatsGetCurrentStat(pl, STATS_STRENGTH, 0) == 4);
     free(pBareItem);
     D2cFreeUnit(pl);
 }
@@ -143,23 +143,23 @@ TEST_CASE("d2common: activating or deactivating an unattached item attaches it")
     memset(&tData, 0, sizeof(tData));
     UNIT * item = D2cNewUnit(UNIT_ITEM, 0, 2);
     item->uTypeData.pUnitDataItem = &tData;
-    SE::SetUnitStat(item, UNITSTAT_strength, 5, 0);
-    SE::SetUnitStat(item, UNITSTAT_mindamage, 7, 0);
+    SE::SetUnitStat(item, STATS_STRENGTH, 5, 0);
+    SE::SetUnitStat(item, STATS_MINDAMAGE, 7, 0);
     CHECK(SE::ActivateItemStats(pl, item) == 0);
     CHECK(item->pStatsEx->sStatList.pUnitAttached == pl);
-    CHECK(SE::StatsGetCurrentStat(pl, UNITSTAT_strength, 0) == 5);
-    CHECK(SE::StatsGetCurrentStat(pl, UNITSTAT_mindamage, 0) == 7);
+    CHECK(SE::StatsGetCurrentStat(pl, STATS_STRENGTH, 0) == 5);
+    CHECK(SE::StatsGetCurrentStat(pl, STATS_MINDAMAGE, 0) == 7);
     SE::RemoveFromOwnerAndRecalc(pl, item);
-    CHECK(SE::StatsGetCurrentStat(pl, UNITSTAT_strength, 0) == 0);
+    CHECK(SE::StatsGetCurrentStat(pl, STATS_STRENGTH, 0) == 0);
 
     UNIT * item2 = D2cNewUnit(UNIT_ITEM, 0, 3);
     item2->uTypeData.pUnitDataItem = &tData;
-    SE::SetUnitStat(item2, UNITSTAT_strength, 2, 0);
-    SE::SetUnitStat(item2, UNITSTAT_mindamage, 3, 0);
+    SE::SetUnitStat(item2, STATS_STRENGTH, 2, 0);
+    SE::SetUnitStat(item2, STATS_MINDAMAGE, 3, 0);
     CHECK(SE::DeactivateItemStats(pl, item2) == 0);
     CHECK(item2->pStatsEx->sStatList.pUnitAttached == pl);
-    CHECK(SE::StatsGetCurrentStat(pl, UNITSTAT_strength, 0) == 2);
-    CHECK(SE::StatsGetCurrentStat(pl, UNITSTAT_mindamage, 0) == 0);
+    CHECK(SE::StatsGetCurrentStat(pl, STATS_STRENGTH, 0) == 2);
+    CHECK(SE::StatsGetCurrentStat(pl, STATS_MINDAMAGE, 0) == 0);
     SE::RemoveFromOwnerAndRecalc(pl, item2);
     item->uTypeData.pUnitDataItem = nullptr;
     item2->uTypeData.pUnitDataItem = nullptr;

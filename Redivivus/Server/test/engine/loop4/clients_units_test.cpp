@@ -285,7 +285,7 @@ TEST_CASE("loop4 units: an active charm is freed with the player that carries it
         pGame = tPlayer.pGame;
         // A magic small charm (cm1) in the inventory grid whose requirements the player meets is an
         // active charm (IsActiveCharm: a charm, page INVPAGE_INVENTORY, CheckEquipRequirements).
-        D2Common::Stats::StatsEx::SetUnitStat(tPlayer.pUnit, UNITSTAT_level, 90, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(tPlayer.pUnit, STATS_LEVEL, 90, 0);
         UNIT * pCharm = d2game_items::GiveItem(tPlayer.pUnit, "cm1", 0, 0, true, QUALITY_MAGIC);
         REQUIRE(pCharm != nullptr);
         CHECK(D2Common::ITEMS::Items::IsActiveCharm(pCharm, tPlayer.pUnit) != 0);

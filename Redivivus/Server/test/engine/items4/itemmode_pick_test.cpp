@@ -124,13 +124,13 @@ TEST_CASE("items4: PickToInventory wears gear on an empty body location and pack
     // A helm the player is too weak for (armor.txt hlm: strength 26) is not worn: FindBestBodyLocForItem
     // fails CheckEquipRequirements.
     REQUIRE(d2game_items::ItemsTxt("hlm")->nReqStr == 26);
-    const int32_t nStr = StatsEx::GetUnitStat(pUnit, UNITSTAT_strength, 0);
-    StatsEx::SetUnitStat(pUnit, UNITSTAT_strength, 10, 0);
+    const int32_t nStr = StatsEx::GetUnitStat(pUnit, STATS_STRENGTH, 0);
+    StatsEx::SetUnitStat(pUnit, STATS_STRENGTH, 10, 0);
     UNIT * pHelm = d2game_items::GroundItem("hlm");
     REQUIRE(pHelm != nullptr);
     CHECK(IMode::PickToInventory(tPlayer.pGame, pUnit, UnitGetId(pHelm), &nResult));
     CHECK(UnitGetMode(pHelm) == ITEM_MODE_INVGRID);
-    StatsEx::SetUnitStat(pUnit, UNITSTAT_strength, nStr, 0);
+    StatsEx::SetUnitStat(pUnit, STATS_STRENGTH, nStr, 0);
     D2GamePlayersTest::RemoveGroundItemsExcept(tPlayer.pGame, aKeep);
 }
 
@@ -149,20 +149,20 @@ TEST_CASE("items4: the scroll-to-tome finder returns the matching pack tome belo
     REQUIRE(pCap != nullptr);
     // misc.txt ibk: maxstack 20.
     REQUIRE(CItems::GetMaxStack(pTome) == 20);
-    StatsEx::SetUnitStat(pTome, UNITSTAT_quantity, 5, 0);
+    StatsEx::SetUnitStat(pTome, STATS_QUANTITY, 5, 0);
     // Not a scroll: null.
     CHECK(IMode::HandleItemDurability(0, pUnit, pCap, 1) == nullptr);
     // An identify scroll: the identify tome; a dry run leaves the count, a real one adds the scroll's 1.
     CHECK(IMode::HandleItemDurability(0, pUnit, pScroll, 1) == pTome);
-    CHECK(StatsEx::GetUnitStat(pTome, UNITSTAT_quantity, 0) == 5);
+    CHECK(StatsEx::GetUnitStat(pTome, STATS_QUANTITY, 0) == 5);
     CHECK(IMode::HandleItemDurability(0, pUnit, pScroll, 0) == pTome);
-    CHECK(StatsEx::GetUnitStat(pTome, UNITSTAT_quantity, 0) == 6);
+    CHECK(StatsEx::GetUnitStat(pTome, STATS_QUANTITY, 0) == 6);
     // A town portal scroll does not match an identify tome (the barbarian starts with none of tbk).
     if (FindCarried(pUnit, "tbk") == nullptr) {
         CHECK(IMode::HandleItemDurability(0, pUnit, pOther, 1) == nullptr);
     }
     // A full tome takes no more.
-    StatsEx::SetUnitStat(pTome, UNITSTAT_quantity, 20, 0);
+    StatsEx::SetUnitStat(pTome, STATS_QUANTITY, 20, 0);
     CHECK(IMode::HandleItemDurability(0, pUnit, pScroll, 1) == nullptr);
     d2game_items::FreeItem(pScroll);
     d2game_items::FreeItem(pOther);

@@ -49,7 +49,7 @@ struct Dojo {
             return;
         }
         aBefore = States(tPlayer.Unit());
-        SetStat(tPlayer.Unit(), UNITSTAT_tohit, 100000);
+        SetStat(tPlayer.Unit(), STATS_TOHIT, 100000);
         pTarget = SpawnNear(tPlayer.Unit(), kSkeleton, 1, 0);
         if (pTarget) {
             // The spawn may land a few tiles off when the spot is taken; the Assassin steps beside it.
@@ -60,14 +60,14 @@ struct Dojo {
     ~Dojo() {
         if (tPlayer.Ok()) {
             Uncast(tPlayer.Unit(), aBefore);
-            SetStat(tPlayer.Unit(), UNITSTAT_tohit, 0);
+            SetStat(tPlayer.Unit(), STATS_TOHIT, 0);
             tPlayer.Reset();
         }
     }
     void Toughen() {
-        SetStat(pTarget, UNITSTAT_maxhp, 1000000 << 8);
-        SetStat(pTarget, UNITSTAT_hitpoints, 1000000 << 8);
-        SetStat(pTarget, UNITSTAT_armorclass, 0);
+        SetStat(pTarget, STATS_MAXHP, 1000000 << 8);
+        SetStat(pTarget, STATS_HITPOINTS, 1000000 << 8);
+        SetStat(pTarget, STATS_ARMORCLASS, 0);
     }
     bool Ok() const {
         return tPlayer.Ok() && pTarget != nullptr && abs(X(pTarget) - X(Unit())) <= 2 && abs(Y(pTarget) - Y(Unit())) <= 2;

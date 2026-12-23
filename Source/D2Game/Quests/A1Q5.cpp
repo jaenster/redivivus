@@ -671,7 +671,7 @@ void __fastcall SetPartyMemberRewardStates(::SGAMEDATA * pGame, ::UNIT * pUnit, 
     }
 
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    if (eLevel == LEVEL_None) {
+    if (eLevel == LEVEL_ID_NONE) {
       return;
     }
 
@@ -746,7 +746,7 @@ uint8_t __fastcall TimerNotifyCompletion(::SGAMEDATA * pGame, D2QuestDataStrc * 
 // Walks the list of tracked chest object GUIDs (+0x68): for the first valid chest, spawns the death
 // "actor" monster (type 0x146, Dead anim mode) in a good nearby room at the recorded kill position
 // (falls back to the chest's own coords). Marks the effect as fired (+0x119=1), then for each chest
-// launches a SKILL_Attack missile aimed at the chest and toggles its room portal flag — this drives
+// launches a SKILL_ATTACK missile aimed at the chest and toggles its room portal flag — this drives
 // the gold/treasure-burst visual from the Countess's chests. No quest-state changes here (pure FX).
 // 1.14d mac: 0021e35e
 void __stdcall SpawnCountessDeathEffect(D2QuestDataStrc * pQuestData, D2QuestDataA1Q5Strc * pA1Q5Data) {
@@ -812,7 +812,7 @@ void __stdcall SpawnCountessDeathEffect(D2QuestDataStrc * pQuestData, D2QuestDat
           nPosX = 0;
         }
 
-        pChestUnit = SKILLS::SkillsServer::CreateMissileAtTarget(pQuestData->pGame, pCountessDeathActor, SKILL_Attack, 1, MISSILE_Towerchestspawner, nPosX, nPosY);
+        pChestUnit = SKILLS::SkillsServer::CreateMissileAtTarget(pQuestData->pGame, pCountessDeathActor, SKILL_ATTACK, 1, MISSILE_TOWERCHESTSPAWNER, nPosX, nPosY);
         if (pChestUnit) {
           D2Common::Units::Missile::SetTargetX(pChestUnit, *pnChestGUIDList);
           D2Common::Units::Missile::SetTargetY(pChestUnit, 0);

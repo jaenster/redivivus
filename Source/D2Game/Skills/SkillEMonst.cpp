@@ -47,7 +47,7 @@ namespace D2Game::SKILLS::SkillEMonst {
 // The attacker's thorns percent against pUnit, an eighth of it against players and mercenaries.
 // 005d1080 is the out-of-line copy, with no callers; ApplyReflectedDamage expands it (the Mac too).
 static inline int GetThornsPercent(::UNIT * pAttacker, ::UNIT * pUnit) {
-    const int nThornsPercent = D2Common::Stats::StatsEx::StatsGetCurrentStat(pAttacker, UNITSTAT_thorns_percent, 0);
+    const int nThornsPercent = D2Common::Stats::StatsEx::StatsGetCurrentStat(pAttacker, STATS_THORNS_PERCENT, 0);
     if (nThornsPercent <= 0) {
       return 0;
     }
@@ -284,12 +284,12 @@ BOOL __fastcall SrvDoFuncSuckBlood(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skill
         }
       }
 
-      int nLife = D2Common::Stats::StatsEx::StatsGetCurrentStat(pOwner, UNITSTAT_hitpoints, 0);
+      int nLife = D2Common::Stats::StatsEx::StatsGetCurrentStat(pOwner, STATS_HITPOINTS, 0);
       int nMaxLife = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pOwner);
-      int nAmount = min((int)pDamage->dwPhysDamage, D2Common::Stats::StatsEx::StatsGetCurrentStat(pTargetUnit, UNITSTAT_hitpoints, 0)); // steer-ok: windef.h min/max macros
+      int nAmount = min((int)pDamage->dwPhysDamage, D2Common::Stats::StatsEx::StatsGetCurrentStat(pTargetUnit, STATS_HITPOINTS, 0)); // steer-ok: windef.h min/max macros
       nLife += D2Common::DATATBLS::DataTbls::D2ApplyPercent(nAmount, D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTable->calc[0], eSkill, nSkillLvl), 100);
       nLife = min(max(1, nLife), nMaxLife); // steer-ok: windef.h min/max macros
-      D2Common::Stats::StatsEx::SetUnitStat(pOwner, UNITSTAT_hitpoints, nLife, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pOwner, STATS_HITPOINTS, nLife, 0);
     }
 
     UNIT::SUnitDmg::DamageProcessCombatQueueEntry(pGame, pUnit, pTargetUnit, 0);
@@ -551,7 +551,7 @@ static void __stdcall sApplyAuraBuff(::UNIT * pUnit, ::UNIT * pTarget, eD2Skills
     sStateExArg.eSkill = eSkill;
     sStateExArg.nSkillLvl = nSkillLvl;
     sStateExArg.nDurationInFrames = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillRecord->auralencalc, eSkill, nSkillLvl);
-    sStateExArg.eStat = ~UNITSTAT_strength;
+    sStateExArg.eStat = ~STATS_STRENGTH;
     sStateExArg.eAuraState = (eD2States)pSkillRecord->auratargetstate;
     D2StatListExStrc* pStatList = SkillsServer::SetStateWithExpiryTime(&sStateExArg);
     if (!pStatList) {
@@ -563,7 +563,7 @@ static void __stdcall sApplyAuraBuff(::UNIT * pUnit, ::UNIT * pTarget, eD2Skills
 
 using ::D2Common::Units::GetClassIdInline;
 
-// Transforms a target monster into a new class derived from the skill's summon monster class (difficulty-scaled). Calls TransformMonsterClass, reattaches AI, fires lifecycle transition, applies UNIT_STATE_CHANGECLASS, attaches a stat list (UNITSTAT_shortparam1 = new class id), and initialises sumumod umod slots on the target.
+// Transforms a target monster into a new class derived from the skill's summon monster class (difficulty-scaled). Calls TransformMonsterClass, reattaches AI, fires lifecycle transition, applies UNIT_STATE_CHANGECLASS, attaches a stat list (STATS_SHORTPARAM1 = new class id), and initialises sumumod umod slots on the target.
 static void __stdcall sTransformMonsterClass(::UNIT * pUnit, DWORD dwSkillLvlOrMode, ::SGAMEDATA * pGame, ::UNIT * pUnit2, int32_t nSkillId) {
     D2SkillsTxt* pSkillRecord = nSkillId >= 0 && nSkillId < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
     if (!pSkillRecord) {
@@ -595,7 +595,7 @@ static void __stdcall sTransformMonsterClass(::UNIT * pUnit, DWORD dwSkillLvlOrM
     if (pStatsEx) {
       D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit2, pStatsEx, 1);
       D2Common::Stats::StatsEx::SetState(pStatsEx, UNIT_STATE_CHANGECLASS);
-      D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_shortparam1, nUpgradedClassId, 0);
+      D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_SHORTPARAM1, nUpgradedClassId, 0);
     }
 
     if (pSkillRecord->sumumod <= 0 || pSkillRecord->sumumod >= 0x2b) {
@@ -755,7 +755,7 @@ BOOL __fastcall SrvDoFuncSetDeathSpawnState(::SGAMEDATA * pGame, ::UNIT * pUnit,
     sStateArg.pTarget = pTarget;
     sStateArg.eSkill = eSkill;
     sStateArg.nSkillLvl = nSkillLvl;
-    sStateArg.eStat = ~UNITSTAT_strength;
+    sStateArg.eStat = ~STATS_STRENGTH;
     sStateArg.eAuraState = UNIT_STATE_PREGNANT;
     sStateArg.pFunction = OnDeathSpawnExpire;
     SkillsServer::SetStateWithExpiryTime(&sStateArg);
@@ -1087,17 +1087,17 @@ int __fastcall ProcessBloodMana(::UNIT * pUnit, int32_t nHpCost) {
     D2SkillsTxt* pSkillRecord;
     D2StatListExStrc* pBloodManaStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, UNIT_STATE_BLOOD_MANA);
     int32_t nSkillId = D2Common::Stats::StatsEx::GetSkillId(pBloodManaStatList);
-    int32_t nCurrentHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
+    int32_t nCurrentHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_HITPOINTS, 0);
     if (nCurrentHp >= nHpCost) {
       int nCurrentHpAfter;
-      D2Common::Stats::StatsEx::AddUnitStat(pUnit, UNITSTAT_hitpoints, -nHpCost, 0);
+      D2Common::Stats::StatsEx::AddUnitStat(pUnit, STATS_HITPOINTS, -nHpCost, 0);
       if (nSkillId < 0 || nSkillId >= D2Common::ITEMS::Items::sgptDataTable->nNumSkills) {
         pSkillRecord = 0;
       } else {
         pSkillRecord = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId;
       }
 
-      nCurrentHpAfter = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
+      nCurrentHpAfter = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_HITPOINTS, 0);
       if (nCurrentHpAfter < pSkillRecord->Param[4] * 0x100) {
         pBloodManaStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, UNIT_STATE_BLOOD_MANA);
         if (pBloodManaStatList) {
@@ -1115,7 +1115,7 @@ int __fastcall ProcessBloodMana(::UNIT * pUnit, int32_t nHpCost) {
       D2Common::Stats::StatsEx::FreeStatList(&pBloodManaStatList->sStatList);
     }
 
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, 0x100, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_HITPOINTS, 0x100, 0);
     return 0;
 }
 
@@ -1181,7 +1181,7 @@ BOOL __fastcall BaalWaveFunc(::SGAMEDATA * pGame, ::UNIT * pAttacker, ::UNIT * p
     BOOL _bResult;
     bool bResult;
     D2Common::Units::SetTargetUnitForDynamicUnit(pAttacker, pUnit);
-    _bResult = SkillNec::CorpseExplosionDispatch(pGame, pAttacker, SKILL_BaalCorpseExplode, nSkillLvl);
+    _bResult = SkillNec::CorpseExplosionDispatch(pGame, pAttacker, SKILL_BAALCORPSEEXPLODE, nSkillLvl);
     return _bResult;
 }
 
@@ -1205,7 +1205,7 @@ static inline int GetLinearParam56Inline(eD2Skills eSkill, int32_t nSkillLvl) {
     return (nSkillLvl - 1) * pSkillsTxt->Param[5] + pSkillsTxt->Param[4];
 }
 
-// SrvDoFunc 141: initiates Baal's corpse explosion wave. Builds a D2BaalWaveParamStrc from the caster's position, sets skill to SKILL_BaalCorpseExplode, computes wave distance from Param[4]+Param[5]*(lvl-1), assigns fpBaalWaveFunction callback, then calls ForEachUnitBaalWave to propagate the wave.
+// SrvDoFunc 141: initiates Baal's corpse explosion wave. Builds a D2BaalWaveParamStrc from the caster's position, sets skill to SKILL_BAALCORPSEEXPLODE, computes wave distance from Param[4]+Param[5]*(lvl-1), assigns fpBaalWaveFunction callback, then calls ForEachUnitBaalWave to propagate the wave.
 // 1.14d mac: 00258808
 BOOL __fastcall SrvDoFuncBaalCorpseExplosionWave(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2BaalWaveParamStrc sBaalWaveParam;
@@ -1214,7 +1214,7 @@ BOOL __fastcall SrvDoFuncBaalCorpseExplosionWave(::SGAMEDATA * pGame, ::UNIT * p
     sBaalWaveParam.nX = GetXPosFromDynamicPathUnitInline(pUnit);
     sBaalWaveParam.nY = GetYPosFromDynamicPathUnitInline(pUnit);
     sBaalWaveParam.pAttacker = pUnit;
-    sBaalWaveParam.eSkillId = SKILL_BaalCorpseExplode;
+    sBaalWaveParam.eSkillId = SKILL_BAALCORPSEEXPLODE;
     sBaalWaveParam.nSkillLevel = nSkillLvl;
     sBaalWaveParam.pfnAreaAffect = BaalWaveFunc;
     sBaalWaveParam.nDistance = GetLinearParam56Inline(eSkill, nSkillLvl);

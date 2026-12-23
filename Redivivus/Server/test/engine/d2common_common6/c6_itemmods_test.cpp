@@ -82,7 +82,7 @@ TEST_CASE("d2common: c6 itemmods a socketed item's charged skill is found and re
     const uint16_t nKey = (uint16_t)((kTeleport << nBits) | 3);
     UNIT * pParent = NewItem("hax");
     UNIT * pChild = NewItem("hax");
-    SE::SetStatValue(ModList(pChild), UNITSTAT_item_charged_skill, (20 << 8) | 5, nKey);
+    SE::SetStatValue(ModList(pChild), STATS_ITEM_CHARGED_SKILL, (20 << 8) | 5, nKey);
     ModList(pParent);
     REQUIRE(Inv::CreatePlayerInventory(nullptr, pParent) != nullptr);
     REQUIRE(Inv::PutItemInInventory(pParent->pInventory, pChild, 1) == 1);
@@ -98,8 +98,8 @@ TEST_CASE("d2common: c6 itemmods a socketed item's charged skill is found and re
     CHECK(pList == nullptr);
 
     CHECK(IM::SetChargedSkillCharges(pParent, kTeleport, 3, 9) == 1);
-    CHECK(Mod(pChild, UNITSTAT_item_charged_skill, nKey) == ((20 << 8) | 9));
-    CHECK(Mod(pParent, UNITSTAT_item_charged_skill, nKey) == 0);
+    CHECK(Mod(pChild, STATS_ITEM_CHARGED_SKILL, nKey) == ((20 << 8) | 9));
+    CHECK(Mod(pParent, STATS_ITEM_CHARGED_SKILL, nKey) == 0);
     CHECK(IM::SetChargedSkillCharges(pParent, kTeleport + 1, 3, 9) == 0);
 
     D2cFreeItem(pChild);
@@ -115,18 +115,18 @@ TEST_CASE("d2common: c6 itemmods a negative level steeper than the level span gi
     const int nBits = D2cTables()->nChargedSkillLevelBits;
     UNIT * pClassic = NewItem("hax", kClassic);
     D2SetsTxtFStrc p = Prop(243, kTeleport, 5, -200);
-    CHECK(IM::PropertyFuncCharges(0, nullptr, pClassic, &p, UNITSTAT_item_charged_skill, 0, 0, kModFlags, nullptr) == 1);
-    CHECK((Mod(pClassic, UNITSTAT_item_charged_skill, (uint32_t)((kTeleport << nBits) + 12)) >> 8) == 5);
+    CHECK(IM::PropertyFuncCharges(0, nullptr, pClassic, &p, STATS_ITEM_CHARGED_SKILL, 0, 0, kModFlags, nullptr) == 1);
+    CHECK((Mod(pClassic, STATS_ITEM_CHARGED_SKILL, (uint32_t)((kTeleport << nBits) + 12)) >> 8) == 5);
     D2cFreeItem(pClassic);
 
     UNIT * pCharged = NewItem("hax");
     Apply(pCharged, Prop(243, kTeleport, 5, -200));
-    CHECK((Mod(pCharged, UNITSTAT_item_charged_skill, (uint32_t)((kTeleport << nBits) + 12)) >> 8) == 5);
+    CHECK((Mod(pCharged, STATS_ITEM_CHARGED_SKILL, (uint32_t)((kTeleport << nBits) + 12)) >> 8) == 5);
     D2cFreeItem(pCharged);
 
     UNIT * pEvent = NewItem("hax");
     Apply(pEvent, Prop(127, kTeleport, 10, -200));
-    CHECK(Mod(pEvent, UNITSTAT_item_skillonhit, (uint32_t)((kTeleport << 6) + 12)) == 10);
+    CHECK(Mod(pEvent, STATS_ITEM_SKILLONHIT, (uint32_t)((kTeleport << 6) + 12)) == 10);
     D2cFreeItem(pEvent);
 }
 
@@ -137,21 +137,21 @@ TEST_CASE("d2common: c6 itemmods a preserved roll of zero is rolled and maximize
     // items.txt values of both hands), and a zero roll is rolled from min..max.
     UNIT * pCap = NewItem("cap");
     D2SetsTxtFStrc p = Prop(16, 0, 30, 30);
-    CHECK(IM::AddStatPreserveRolledValueEnhancedIfItem(1, nullptr, pCap, &p, 0, UNITSTAT_item_armor_percent, 0, 0, 0,
+    CHECK(IM::AddStatPreserveRolledValueEnhancedIfItem(1, nullptr, pCap, &p, 0, STATS_ITEM_ARMOR_PERCENT, 0, 0, 0,
                                                        kModFlags, nullptr) != 0u);
-    CHECK(Root(pCap, UNITSTAT_armorclass) == D2cItemTxt("cap")->dwMaxAc + 1);
-    CHECK(Mod(pCap, UNITSTAT_item_armor_percent) == 30);
+    CHECK(Root(pCap, STATS_ARMORCLASS) == D2cItemTxt("cap")->dwMaxAc + 1);
+    CHECK(Mod(pCap, STATS_ITEM_ARMOR_PERCENT) == 30);
     D2cFreeItem(pCap);
 
     // Two-handed sword: min damage 2, two-handed 8 (items.txt 2hs).
     UNIT * pSword = NewItem("2hs");
     p = Prop(18, 0, 15, 15);
-    IM::AddStatPreserveRolledValueEnhancedIfItem(1, nullptr, pSword, &p, 0, UNITSTAT_item_mindamage_percent, 0, 0, 0,
+    IM::AddStatPreserveRolledValueEnhancedIfItem(1, nullptr, pSword, &p, 0, STATS_ITEM_MINDAMAGE_PERCENT, 0, 0, 0,
                                                  kModFlags, nullptr);
-    CHECK(Root(pSword, UNITSTAT_mindamage) == D2cItemTxt("2hs")->nMinDam);
-    CHECK(Root(pSword, UNITSTAT_secondary_mindamage) == D2cItemTxt("2hs")->n2HandMinDam);
+    CHECK(Root(pSword, STATS_MINDAMAGE) == D2cItemTxt("2hs")->nMinDam);
+    CHECK(Root(pSword, STATS_SECONDARY_MINDAMAGE) == D2cItemTxt("2hs")->n2HandMinDam);
     CHECK(D2cItemTxt("2hs")->n2HandMinDam != 0);
-    CHECK(Mod(pSword, UNITSTAT_item_mindamage_percent) == 15);
+    CHECK(Mod(pSword, STATS_ITEM_MINDAMAGE_PERCENT) == 15);
     D2cFreeItem(pSword);
 }
 
@@ -163,9 +163,9 @@ TEST_CASE("d2common: c6 itemmods expansion enhanced damage too small for a two-h
     UNIT * pSword = NewItem("2hs");
     D2SetsTxtFStrc p = Prop(29, 0, 5, 5);
     IM::PropertyFuncEnhancedDamage(0, nullptr, pSword, &p, (eD2UnitStat)-1, 0, 0, kModFlags, nullptr);
-    CHECK(Mod(pSword, UNITSTAT_item_maxdamage_percent) == 0);
-    CHECK(Mod(pSword, UNITSTAT_maxdamage) == 1);
-    CHECK(Mod(pSword, UNITSTAT_secondary_maxdamage) == 1);
+    CHECK(Mod(pSword, STATS_ITEM_MAXDAMAGE_PERCENT) == 0);
+    CHECK(Mod(pSword, STATS_MAXDAMAGE) == 1);
+    CHECK(Mod(pSword, STATS_SECONDARY_MAXDAMAGE) == 1);
     D2cFreeItem(pSword);
 }
 
@@ -183,21 +183,21 @@ TEST_CASE("d2common: c6 itemmods property adders refuse a missing property or an
     CHECK(IM::AddStatWithLayerFromParam7(0, nullptr, pAxe, nullptr, 0, 0, 0, 0, 0, kModFlags, nullptr) == 0u);
     CHECK(IM::AddStatLayerFromParam4Lo(0, nullptr, pAxe, nullptr, 0, 0, 0, 0, 0, kModFlags, nullptr) == 0u);
     CHECK(IM::ApplyEthereal(0, nullptr, pAxe, nullptr, 0, 0, 0, 0, 0, kModFlags, nullptr) == 0u);
-    CHECK(Mod(pAxe, UNITSTAT_mindamage) == 0);
-    CHECK(Mod(pAxe, UNITSTAT_maxdamage) == 0);
+    CHECK(Mod(pAxe, STATS_MINDAMAGE) == 0);
+    CHECK(Mod(pAxe, STATS_MAXDAMAGE) == 0);
 
     D2cTestUnit * pMon = D2cMakeUnit(UNIT_MONSTER);
     D2SetsTxtFStrc p = Prop(194, 0, 2, 2);   // properties.txt sock
     CHECK(IM::SetSockets(0, nullptr, &pMon->u, &p, 0, 0, 0, 0, 0, kModFlags, nullptr) == 0u);
     p = Prop(243, kTeleport, 5, 3);
-    CHECK(IM::AddSkillCharges(0, nullptr, &pMon->u, &p, 0, UNITSTAT_item_charged_skill, 0, 0, 0, kModFlags, nullptr) == 0u);
+    CHECK(IM::AddSkillCharges(0, nullptr, &pMon->u, &p, 0, STATS_ITEM_CHARGED_SKILL, 0, 0, 0, kModFlags, nullptr) == 0u);
     free(pMon);
 
     // A class past items.txt: no row to take the base damage from.
     D2cTestItem * pOdd = D2cMakeItem(100000, 77);
     p = Prop(21, 0, 3, 3);
-    CHECK(IM::AddMinDamage(0, nullptr, &pOdd->u, &p, 0, UNITSTAT_mindamage, 0, 3, 0, kModFlags, nullptr) == 0u);
-    CHECK(IM::AddMaxDamage(0, nullptr, &pOdd->u, &p, 0, UNITSTAT_maxdamage, 0, 3, 0, kModFlags, nullptr) == 0u);
+    CHECK(IM::AddMinDamage(0, nullptr, &pOdd->u, &p, 0, STATS_MINDAMAGE, 0, 3, 0, kModFlags, nullptr) == 0u);
+    CHECK(IM::AddMaxDamage(0, nullptr, &pOdd->u, &p, 0, STATS_MAXDAMAGE, 0, 3, 0, kModFlags, nullptr) == 0u);
     CHECK(IM::AddEnhancedDamage(0, nullptr, &pOdd->u, &p, 0, 0, 0, 30, 0, kModFlags, nullptr) == 0u);
     CHECK(pOdd->u.pStatsEx == nullptr);
     free(pOdd);
@@ -210,9 +210,9 @@ TEST_CASE("d2common: c6 itemmods a charge record without a maximum is not rechar
     const int nBits = D2cTables()->nChargedSkillLevelBits;
     const uint16_t nKey = (uint16_t)((kTeleport << nBits) | 3);
     UNIT * pAxe = NewItem("hax");
-    SE::SetStatValue(ModList(pAxe), UNITSTAT_item_charged_skill, 5, nKey);
+    SE::SetStatValue(ModList(pAxe), STATS_ITEM_CHARGED_SKILL, 5, nKey);
     CHECK(IM::SetChargedSkillCharges(pAxe, kTeleport, 3, 2) == 0);
-    CHECK(Mod(pAxe, UNITSTAT_item_charged_skill, nKey) == 5);
+    CHECK(Mod(pAxe, STATS_ITEM_CHARGED_SKILL, nKey) == 5);
     D2cFreeItem(pAxe);
 }
 

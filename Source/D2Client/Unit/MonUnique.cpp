@@ -327,8 +327,8 @@ void __fastcall ApplyModifierBloodRaven(::UNIT * pUnit, int32_t eModifier, int32
       return;
     }
 
-    D2Common::Skills::AddSkill(pUnit, SKILL_MonTeleport, 1, 1, ".\\UNIT\\MonUnique.cpp", 0x157);
-    D2Common::Skills::SetSkillMode(D2Common::Skills::GetSkillByEnum(pUnit, SKILL_MonTeleport), MMODE_ATTACK1);
+    D2Common::Skills::AddSkill(pUnit, SKILL_MONTELEPORT, 1, 1, ".\\UNIT\\MonUnique.cpp", 0x157);
+    D2Common::Skills::SetSkillMode(D2Common::Skills::GetSkillByEnum(pUnit, SKILL_MONTELEPORT), MMODE_ATTACK1);
 }
 
 // Applies a unique/champion monster resistance modifier to a unit (eModifier = the monster modifier/affix id). For mod 0x1c (stone skin) also doubles armorclass. Reads the unit's current fire/light/cold/poison/magic/damage resists and counts how many are already >=100 (maxed); if 2+ are maxed it skips additive mods (prevents over-stacking). mod 8 = +40 cold/fire/light (cold-resistant style), mod 0x1b = +20 to those, mods 9/0x12/0x11/0x17 = +75 single elemental resist, 0x19 = +20 magic resist, 0x1c = +50 damage resist. Does nothing unless bApply is non-zero. Mutates unit stats via SetUnitStat and returns nothing. __fastcall: pUnit in ECX, eModifier in EDX, bApply on the stack.
@@ -339,17 +339,17 @@ void __fastcall SetResistances(::UNIT * pUnit, int32_t eModifier, int32_t bApply
     }
 
     if (eModifier == 0x1c) {
-      int nArmorClass = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_armorclass, 0) * 2;
-      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_armorclass, nArmorClass, 0);
+      int nArmorClass = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_ARMORCLASS, 0) * 2;
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_ARMORCLASS, nArmorClass, 0);
     }
 
     int nImmunities = 0;
-    int nFireRes = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_fireresist, 0);
-    int nLightRes = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_lightresist, 0);
-    int nColdRes = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_coldresist, 0);
-    int nPoisonRes = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_poisonresist, 0);
-    int nDamageRes = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_damageresist, 0);
-    int nMagicRes = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_magicresist, 0);
+    int nFireRes = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_FIRERESIST, 0);
+    int nLightRes = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LIGHTRESIST, 0);
+    int nColdRes = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_COLDRESIST, 0);
+    int nPoisonRes = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_POISONRESIST, 0);
+    int nDamageRes = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_DAMAGERESIST, 0);
+    int nMagicRes = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_MAGICRESIST, 0);
     if (nFireRes >= 100) {
       nImmunities++;
     }
@@ -376,7 +376,7 @@ void __fastcall SetResistances(::UNIT * pUnit, int32_t eModifier, int32_t bApply
     if (eModifier == 8) {
       if (nColdRes < 100) {
         int nNewColdRes = nColdRes + 40;
-        D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_coldresist, nNewColdRes, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_COLDRESIST, nNewColdRes, 0);
         if (nNewColdRes >= 100) {
           nImmunities++;
         }
@@ -386,7 +386,7 @@ void __fastcall SetResistances(::UNIT * pUnit, int32_t eModifier, int32_t bApply
       }
       if (nFireRes < 100) {
         int nNewFireRes = nFireRes + 40;
-        D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_fireresist, nNewFireRes, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_FIRERESIST, nNewFireRes, 0);
         if (nNewFireRes >= 100) {
           nImmunities++;
         }
@@ -396,7 +396,7 @@ void __fastcall SetResistances(::UNIT * pUnit, int32_t eModifier, int32_t bApply
       }
       if (nLightRes < 100) {
         int nNewLightRes = nLightRes + 40;
-        D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_lightresist, nNewLightRes, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_LIGHTRESIST, nNewLightRes, 0);
         if (nNewLightRes >= 100) {
           nImmunities++;
         }
@@ -407,19 +407,19 @@ void __fastcall SetResistances(::UNIT * pUnit, int32_t eModifier, int32_t bApply
     }
 
     if (eModifier == 9) {
-      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_fireresist, nFireRes + 75, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_FIRERESIST, nFireRes + 75, 0);
     } else if (eModifier == 0x12) {
-      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_coldresist, nColdRes + 75, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_COLDRESIST, nColdRes + 75, 0);
     } else if (eModifier == 0x11) {
-      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_lightresist, nLightRes + 75, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_LIGHTRESIST, nLightRes + 75, 0);
     } else if (eModifier == 0x17) {
-      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_poisonresist, nPoisonRes + 75, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_POISONRESIST, nPoisonRes + 75, 0);
     } else if (eModifier == 0x19) {
-      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_magicresist, nMagicRes + 20, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_MAGICRESIST, nMagicRes + 20, 0);
     } else if (eModifier == 0x1b) {
       if (nColdRes < 75) {
         int nNewColdRes = nColdRes + 20;
-        D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_coldresist, nNewColdRes, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_COLDRESIST, nNewColdRes, 0);
         if (nNewColdRes >= 100) {
           nImmunities++;
         }
@@ -429,7 +429,7 @@ void __fastcall SetResistances(::UNIT * pUnit, int32_t eModifier, int32_t bApply
       }
       if (nFireRes < 75) {
         int nNewFireRes = nFireRes + 20;
-        D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_fireresist, nNewFireRes, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_FIRERESIST, nNewFireRes, 0);
         if (nNewFireRes >= 100) {
           nImmunities++;
         }
@@ -439,7 +439,7 @@ void __fastcall SetResistances(::UNIT * pUnit, int32_t eModifier, int32_t bApply
       }
       if (nLightRes < 75) {
         int nNewLightRes = nLightRes + 20;
-        D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_lightresist, nNewLightRes, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_LIGHTRESIST, nNewLightRes, 0);
         if (nNewLightRes >= 100) {
           nImmunities++;
         }
@@ -450,7 +450,7 @@ void __fastcall SetResistances(::UNIT * pUnit, int32_t eModifier, int32_t bApply
     }
 
     if (eModifier == 0x1c) {
-      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_damageresist, nDamageRes + 50, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_DAMAGERESIST, nDamageRes + 50, 0);
     }
 }
 
@@ -578,13 +578,13 @@ void __fastcall MakeFireExposionAttack(::UNIT * pUnit, int32_t nUMod, int32_t bA
 
     int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
     int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-    Missile::CastAttack(pUnit, MISSILE_Fireexplosion, nX, nY, SKILL_Attack, 1);
+    Missile::CastAttack(pUnit, MISSILE_FIREEXPLOSION, nX, nY, SKILL_ATTACK, 1);
     int nYp1 = nY + 1;
-    Missile::CastAttack(pUnit, MISSILE_Fireexplosion, nX + 1, nYp1, SKILL_Attack, 1);
-    Missile::CastAttack(pUnit, MISSILE_Fireexplosion, nX + 1, nY - 1, SKILL_Attack, 1);
-    Missile::CastAttack(pUnit, MISSILE_Fireexplosion, nX - 1, nYp1, SKILL_Attack, 1);
-    Missile::CastAttack(pUnit, MISSILE_Fireexplosion, nX - 1, nY - 1, SKILL_Attack, 1);
-    Sound::SoundPlaySound(SOUND_NECROMANCER_NEEDMANA_1, pUnit, 0, 0, 0);
+    Missile::CastAttack(pUnit, MISSILE_FIREEXPLOSION, nX + 1, nYp1, SKILL_ATTACK, 1);
+    Missile::CastAttack(pUnit, MISSILE_FIREEXPLOSION, nX + 1, nY - 1, SKILL_ATTACK, 1);
+    Missile::CastAttack(pUnit, MISSILE_FIREEXPLOSION, nX - 1, nYp1, SKILL_ATTACK, 1);
+    Missile::CastAttack(pUnit, MISSILE_FIREEXPLOSION, nX - 1, nY - 1, SKILL_ATTACK, 1);
+    Sound::SoundPlaySound(ESOUND_NECROMANCER_NEEDMANA_1, pUnit, 0, 0, 0);
 }
 
 // 1.14d mac: 0011d829
@@ -602,24 +602,24 @@ void __fastcall MakeMonsterCorpseExplodeAttack(::UNIT * pUnit, int32_t nUMod, in
 
     int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
     int32_t nY2 = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-    Missile::CastAttack(pUnit, MISSILE_Monstercorpseexplode, nX, nY2, SKILL_Attack, 1);
+    Missile::CastAttack(pUnit, MISSILE_MONSTERCORPSEEXPLODE, nX, nY2, SKILL_ATTACK, 1);
     int nYp1 = nY2 + 1;
     int32_t nXp1 = nX + 1;
-    Missile::CastAttack(pUnit, MISSILE_Monstercorpseexplode, nXp1, nYp1, SKILL_Attack, 1);
+    Missile::CastAttack(pUnit, MISSILE_MONSTERCORPSEEXPLODE, nXp1, nYp1, SKILL_ATTACK, 1);
     int nY = nY2 - 1;
-    Missile::CastAttack(pUnit, MISSILE_Monstercorpseexplode, nXp1, nY, SKILL_Attack, 1);
+    Missile::CastAttack(pUnit, MISSILE_MONSTERCORPSEEXPLODE, nXp1, nY, SKILL_ATTACK, 1);
     int32_t nXm1 = nX - 1;
-    Missile::CastAttack(pUnit, MISSILE_Monstercorpseexplode, nXm1, nYp1, SKILL_Attack, 1);
-    Missile::CastAttack(pUnit, MISSILE_Monstercorpseexplode, nXm1, nY, SKILL_Attack, 1);
-    Missile::CastAttack(pUnit, MISSILE_Fireexplosion, nX, nY2, SKILL_Attack, 1);
+    Missile::CastAttack(pUnit, MISSILE_MONSTERCORPSEEXPLODE, nXm1, nYp1, SKILL_ATTACK, 1);
+    Missile::CastAttack(pUnit, MISSILE_MONSTERCORPSEEXPLODE, nXm1, nY, SKILL_ATTACK, 1);
+    Missile::CastAttack(pUnit, MISSILE_FIREEXPLOSION, nX, nY2, SKILL_ATTACK, 1);
     int nYp1_copy = nYp1;
     nX = nXp1;
-    Missile::CastAttack(pUnit, MISSILE_Fireexplosion, nXp1, nYp1, SKILL_Attack, 1);
-    Missile::CastAttack(pUnit, MISSILE_Fireexplosion, nX, nY, SKILL_Attack, 1);
+    Missile::CastAttack(pUnit, MISSILE_FIREEXPLOSION, nXp1, nYp1, SKILL_ATTACK, 1);
+    Missile::CastAttack(pUnit, MISSILE_FIREEXPLOSION, nX, nY, SKILL_ATTACK, 1);
     nX = nXm1;
-    Missile::CastAttack(pUnit, MISSILE_Fireexplosion, nXm1, nYp1_copy, SKILL_Attack, 1);
-    Missile::CastAttack(pUnit, MISSILE_Fireexplosion, nX, nY, SKILL_Attack, 1);
-    Sound::SoundPlaySound(SOUND_NECROMANCER_NEEDMANA_1, pUnit, 0, 0, 0);
+    Missile::CastAttack(pUnit, MISSILE_FIREEXPLOSION, nXm1, nYp1_copy, SKILL_ATTACK, 1);
+    Missile::CastAttack(pUnit, MISSILE_FIREEXPLOSION, nX, nY, SKILL_ATTACK, 1);
+    Sound::SoundPlaySound(ESOUND_NECROMANCER_NEEDMANA_1, pUnit, 0, 0, 0);
 }
 
 } // namespace D2Client::UNIT::MonUnique
@@ -722,7 +722,7 @@ void __fastcall SpawnDeathMissile(::UNIT * pUnit, int32_t eModifier, int32_t bAp
     }
     if (eModifier == 0x2a && (!pUnit || UnitGetMode(pUnit) == MMODE_DEATH)) {
       nVelocity = D2Common::DATATBLS::MissileTbls::CalcVelocity(0x5a, 0);
-      SKILLS::Skills::SpawnMissilesAtTarget(pUnit, pUnit, MISSILE_Nova, ~MISSILE_Arrow, SKILL_Attack, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0), nVelocity);
+      SKILLS::Skills::SpawnMissilesAtTarget(pUnit, pUnit, MISSILE_NOVA, ~MISSILE_ARROW, SKILL_ATTACK, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LEVEL, 0), nVelocity);
     }
 
     D2Common::Units::GetShiftedFrameMetrics(pUnit, &bApply, &nTotalFrames);
@@ -731,9 +731,9 @@ void __fastcall SpawnDeathMissile(::UNIT * pUnit, int32_t eModifier, int32_t bAp
     }
     if (eModifier == 10) {
       int nLevel;
-      nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
-      eSkill = SKILL_Attack;
-      Missile::CreateMissileAtXY(pUnit, MISSILE_Corpsepoisoncloud, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), eSkill, nLevel);
+      nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LEVEL, 0);
+      eSkill = SKILL_ATTACK;
+      Missile::CreateMissileAtXY(pUnit, MISSILE_CORPSEPOISONCLOUD, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), eSkill, nLevel);
       return;
     }
     if (eModifier != 0x12) {
@@ -741,7 +741,7 @@ void __fastcall SpawnDeathMissile(::UNIT * pUnit, int32_t eModifier, int32_t bAp
     }
 
     nVelocity = D2Common::DATATBLS::MissileTbls::CalcVelocity(0x77, 0);
-    SKILLS::Skills::SpawnMissilesAtTarget(pUnit, pUnit, MISSILE_Coldunique, ~MISSILE_Arrow, SKILL_Attack, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0), nVelocity);
+    SKILLS::Skills::SpawnMissilesAtTarget(pUnit, pUnit, MISSILE_COLDUNIQUE, ~MISSILE_ARROW, SKILL_ATTACK, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LEVEL, 0), nVelocity);
 }
 
 // 1.14d mac: 0011dc9a
@@ -777,7 +777,7 @@ void __fastcall DurielDeathAndSpawn(::UNIT * pUnit, int32_t nUMod, int32_t nUnus
     }
 }
 
-// Fires a ring of 4 directional missiles (N/S/E/W, 2 copies each = 8 total) from a unique monster. Skips MISSILE_Lightunique unless the monster has the 0x100 unique-type flag. For each of 4 cardinal directions, places sSkillArg.nUnitX/Y at unitPos + direction offset and calls MakeMissile twice (pMissileEx index 0 and 1). Uses SetMissilePathLinear for all except MISSILE_Queenpoisoncloud. nToHit defaults to 1 if passed as 0.
+// Fires a ring of 4 directional missiles (N/S/E/W, 2 copies each = 8 total) from a unique monster. Skips MISSILE_LIGHTUNIQUE unless the monster has the 0x100 unique-type flag. For each of 4 cardinal directions, places sSkillArg.nUnitX/Y at unitPos + direction offset and calls MakeMissile twice (pMissileEx index 0 and 1). Uses SetMissilePathLinear for all except MISSILE_QUEENPOISONCLOUD. nToHit defaults to 1 if passed as 0.
 // 1.14d mac: 0011e7c9
 static void __stdcall sSpawnDirectionalMissiles(::UNIT * pUnit, eMissilesId eMissileId, int32_t nToHit) {
     int nPosX;
@@ -788,7 +788,7 @@ static void __stdcall sSpawnDirectionalMissiles(::UNIT * pUnit, eMissilesId eMis
     if (!nToHit) {
       nToHit = 1;
     }
-    if (!(eMissileId != MISSILE_Lightunique || pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster && pUnit->uTypeData.pUnitDataMonster->eMonsterType & 0x100)) {
+    if (!(eMissileId != MISSILE_LIGHTUNIQUE || pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster && pUnit->uTypeData.pUnitDataMonster->eMonsterType & 0x100)) {
       return;
     }
 
@@ -797,10 +797,10 @@ static void __stdcall sSpawnDirectionalMissiles(::UNIT * pUnit, eMissilesId eMis
     sSkillArg.pOwner = pUnit;
     sSkillArg.nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
     sSkillArg.nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
-    sSkillArg.eSkillNo = SKILL_Attack;
+    sSkillArg.eSkillNo = SKILL_ATTACK;
     sSkillArg.nSkillLevel = nToHit;
     sSkillArg.nMissileTxtNo = eMissileId;
-    if (eMissileId != MISSILE_Queenpoisoncloud) {
+    if (eMissileId != MISSILE_QUEENPOISONCLOUD) {
       sSkillArg.fpFunction = SKILLS::SkillsMon::SetMissilePathLinear;
     }
 
@@ -839,8 +839,8 @@ void __fastcall ApplyModifierGriswold(::UNIT * pUnit, int32_t nUMod, int32_t bIs
       return;
     }
 
-    int nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0) >> 1;
-    sSpawnDirectionalMissiles(pUnit, MISSILE_Lightunique, nLevel);
+    int nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LEVEL, 0) >> 1;
+    sSpawnDirectionalMissiles(pUnit, MISSILE_LIGHTUNIQUE, nLevel);
 }
 
 // 1.14d mac: 0011de76
@@ -849,8 +849,8 @@ void __fastcall ApplyModifierTheSmith(::UNIT * pUnit, int32_t nUMod, int32_t bIs
       return;
     }
 
-    int nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0) >> 1;
-    sSpawnDirectionalMissiles(pUnit, MISSILE_Lightunique, nLevel);
+    int nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LEVEL, 0) >> 1;
+    sSpawnDirectionalMissiles(pUnit, MISSILE_LIGHTUNIQUE, nLevel);
 }
 
 // 1.14d mac: 0011debf
@@ -862,8 +862,8 @@ void __fastcall SpawnBugLightning(::UNIT * pUnit, int32_t nUMod, int32_t nUnused
       return;
     }
 
-    int nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
-    sSpawnDirectionalMissiles(pUnit, MISSILE_Buglightning, nLevel);
+    int nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LEVEL, 0);
+    sSpawnDirectionalMissiles(pUnit, MISSILE_BUGLIGHTNING, nLevel);
 }
 
 // Nihlathak unique-modifier callback invoked when a missile he owns hits. When bIsChampion is non-zero and the unit is a missile whose txt has no MULTISHOT-owner flag, fires two flanking sub-missiles offset ±1 tile orthogonally from the original target direction using MakeMissile. Temporarily sets MONTYPE bit 0x80 on the owner monster to suppress recursion, then clears it.
@@ -968,10 +968,10 @@ void __fastcall SpawnExplodingArrowDeath(::UNIT * pUnit, int32_t nUMod, uint32_t
       nPosX = 0;
     }
 
-    Missile::CreateMissileAtXY(pUnit, MISSILE_Explodingarrowexp, nPosX, nPosY, SKILL_Attack, 1);
+    Missile::CreateMissileAtXY(pUnit, MISSILE_EXPLODINGARROWEXP, nPosX, nPosY, SKILL_ATTACK, 1);
 }
 
-// Per-frame callback for suicide-exploder monsters (e.g. Flesh Beast). Fires only at Death animation frame 4. Reads the monster's treasure class index (difficulty-adjusted) to decide the explosion type: index 1 spawns MISSILE_Suicidefireexplode, index>=2 spawns MISSILE_Suicideiceexplode. Always spawns MISSILE_Suicidecorpseexplode at the unit's position as the secondary corpse-burst effect.
+// Per-frame callback for suicide-exploder monsters (e.g. Flesh Beast). Fires only at Death animation frame 4. Reads the monster's treasure class index (difficulty-adjusted) to decide the explosion type: index 1 spawns MISSILE_SUICIDEFIREEXPLODE, index>=2 spawns MISSILE_SUICIDEICEEXPLODE. Always spawns MISSILE_SUICIDECORPSEEXPLODE at the unit's position as the secondary corpse-burst effect.
 // 1.14d mac: 0011e5bd
 void __fastcall SpawnSuicideExplosion(::UNIT * pUnit, int32_t nUMod, uint32_t nUnused) {
     int32_t nPosY;
@@ -999,8 +999,8 @@ void __fastcall SpawnSuicideExplosion(::UNIT * pUnit, int32_t nUMod, uint32_t nU
       return;
     }
     if (nClassId == 1) {
-      eSkill = SKILL_Attack;
-      eMissileId = MISSILE_Suicidefireexplode;
+      eSkill = SKILL_ATTACK;
+      eMissileId = MISSILE_SUICIDEFIREEXPLODE;
       Missile::CreateMissileAtXY(pUnit, eMissileId, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), eSkill, nClassId);
     } else {
       if (nClassId < 2) {
@@ -1008,8 +1008,8 @@ void __fastcall SpawnSuicideExplosion(::UNIT * pUnit, int32_t nUMod, uint32_t nU
       }
 
       nClassId = 1;
-      eSkill = SKILL_Attack;
-      eMissileId = MISSILE_Suicideiceexplode;
+      eSkill = SKILL_ATTACK;
+      eMissileId = MISSILE_SUICIDEICEEXPLODE;
       Missile::CreateMissileAtXY(pUnit, eMissileId, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), eSkill, nClassId);
     }
 
@@ -1032,7 +1032,7 @@ void __fastcall SpawnSuicideExplosion(::UNIT * pUnit, int32_t nUMod, uint32_t nU
       nPosY = 0;
     }
 
-    Missile::CreateMissileAtXY(pUnit, MISSILE_Suicidecorpseexplode, nPosY, nClassId, SKILL_Attack, 1);
+    Missile::CreateMissileAtXY(pUnit, MISSILE_SUICIDECORPSEEXPLODE, nPosY, nClassId, SKILL_ATTACK, 1);
 }
 
 // 1.14d mac: 0011d3a5
@@ -1057,9 +1057,9 @@ void __fastcall PregnantCorpseBurst(::UNIT * pUnit) {
       nPosY = 0;
     }
 
-    Missile::CastAttack(pUnit, MISSILE_Monstercorpseexplode, nPosX, nPosY, SKILL_Attack, 1);
-    Missile::CastAttack(pUnit, MISSILE_PainWormAppear, nPosX, nPosY, SKILL_Attack, 1);
-    Sound::SoundPlaySound(SOUND_NECROMANCER_NEEDMANA_1, pUnit, 0, 0, 0);
+    Missile::CastAttack(pUnit, MISSILE_MONSTERCORPSEEXPLODE, nPosX, nPosY, SKILL_ATTACK, 1);
+    Missile::CastAttack(pUnit, MISSILE_PAINWORMAPPEAR, nPosX, nPosY, SKILL_ATTACK, 1);
+    Sound::SoundPlaySound(ESOUND_NECROMANCER_NEEDMANA_1, pUnit, 0, 0, 0);
 }
 
 } // namespace D2Client::UNIT::MonUnique

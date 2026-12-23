@@ -136,13 +136,13 @@ TEST_CASE("skills4: the venom area pulse hands an unflagged damage to the area a
     SkSrv::SetSkill(pUnit, (eD2Skills)kHolyFire, 20, 1);
     UNIT * pTarget = SpawnNear(pUnit, 0, 2, 0);
     REQUIRE(pTarget != nullptr);
-    const int nHp = Stat(pTarget, UNITSTAT_hitpoints);
+    const int nHp = Stat(pTarget, STATS_HITPOINTS);
     // 0x005d7b60: the skill's damage (AddRandomSkillDamage, SetDamageOnEvent) with hit flags 2 and
     // result flags 0 goes to every unit within aurarangecalc through AreaCallbackApplyCopiedDamage,
     // and ApplyDamageToTarget (0x0056b9c0) returns at once on result flags 0: no hit lands.
     namespace Ass = D2Game::SKILLS::SkillAss;
     CHECK(Ass::SrvDoFuncVenomBladeShieldAreaPulse(Game(), pUnit, (eD2Skills)kHolyFire, 20) == 1);
-    CHECK(Stat(pTarget, UNITSTAT_hitpoints) == nHp);
+    CHECK(Stat(pTarget, STATS_HITPOINTS) == nHp);
     CHECK_FALSE(UnitIsDead(pTarget));
     // An out-of-range skill id returns 0.
     CHECK(Ass::SrvDoFuncVenomBladeShieldAreaPulse(Game(), pUnit, (eD2Skills)SkillCount(), 1) == 0);

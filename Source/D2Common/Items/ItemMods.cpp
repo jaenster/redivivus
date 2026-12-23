@@ -160,7 +160,7 @@ int __stdcall FindChargedSkill(UNIT * pUnit, int32_t nSkillId, int32_t nSkillLev
 
     const int32_t nLayer = (nSkillId << D2_SHIFT_COUNT(Items::sgptDataTable->nChargedSkillLevelBits)) + (nSkillLevel & Items::sgptDataTable->dwChargedSkillLevelMask);
     for (D2StatListExStrc* pStatList = Stats::StatsEx::GetStatsByFlags(pUnit, 0x40); pStatList; pStatList = Stats::StatsEx::FindStatListWithFlags(pStatList, 0x40)) {
-      const int32_t nValue = Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_item_charged_skill, nLayer);
+      const int32_t nValue = Stats::StatsEx::GetBaseStatValue(pStatList, STATS_ITEM_CHARGED_SKILL, nLayer);
       if (nValue) {
         if (pnCharges) {
           *pnCharges = nValue & 0xff;
@@ -184,7 +184,7 @@ int __stdcall FindChargedSkill(UNIT * pUnit, int32_t nSkillId, int32_t nSkillLev
     return 0;
 }
 
-// Sets the current charge count of a charged skill on an item. Searches stat lists (flag 0x40) for UNITSTAT_item_charged_skill keyed by nSkillId+nChargeSlot. Clamps nNewChargeCount to [0, maxCharges], packs as (maxCharges*0x100 | newCharges), and writes back via SetStatValueInBaseArraySafe. Recurses into socketed/carried items if not found on the item directly.
+// Sets the current charge count of a charged skill on an item. Searches stat lists (flag 0x40) for STATS_ITEM_CHARGED_SKILL keyed by nSkillId+nChargeSlot. Clamps nNewChargeCount to [0, maxCharges], packs as (maxCharges*0x100 | newCharges), and writes back via SetStatValueInBaseArraySafe. Recurses into socketed/carried items if not found on the item directly.
 // 1.14d mac: 0016acfd
 BOOL __stdcall SetChargedSkillCharges(UNIT * pUnit, int32_t nSkillId, uint32_t nChargeSlot, uint32_t nNewChargeCount) {
     D2StatListExStrc* pStatList;
@@ -199,7 +199,7 @@ BOOL __stdcall SetChargedSkillCharges(UNIT * pUnit, int32_t nSkillId, uint32_t n
     uint32_t nStatKey = (nSkillId << D2_SHIFT_COUNT(Items::sgptDataTable->nChargedSkillLevelBits)) + (Items::sgptDataTable->dwChargedSkillLevelMask & nChargeSlot);
     for (pStatList = Stats::StatsEx::GetStatsByFlags(pUnit, 0x40); pStatList; pStatList = Stats::StatsEx::FindStatListWithFlags(pStatList, 0x40)) {
       int nChargedSkillVal;
-      nChargedSkillVal = Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_item_charged_skill, nStatKey);
+      nChargedSkillVal = Stats::StatsEx::GetBaseStatValue(pStatList, STATS_ITEM_CHARGED_SKILL, nStatKey);
       if (nChargedSkillVal) {
         nMaxCharges = nChargedSkillVal >> 8;
         if (!(nMaxCharges - 1 <= 0xfe)) {
@@ -211,7 +211,7 @@ BOOL __stdcall SetChargedSkillCharges(UNIT * pUnit, int32_t nSkillId, uint32_t n
           nNewChargeCount = nMaxCharges;
         }
 
-        Stats::StatsEx::SetStatValueInBaseArraySafe(pStatList, UNITSTAT_item_charged_skill, (nMaxCharges << 8) + (nNewChargeCount & 0xff), nStatKey, pUnit);
+        Stats::StatsEx::SetStatValueInBaseArraySafe(pStatList, STATS_ITEM_CHARGED_SKILL, (nMaxCharges << 8) + (nNewChargeCount & 0xff), nStatKey, pUnit);
         return 1;
       }
     }
@@ -350,57 +350,57 @@ static void __stdcall sMaximizeStatForEnhanced(eD2UnitStat eEnhancedProp, UNIT *
     }
 
     switch (eEnhancedProp) {
-      case UNITSTAT_item_armor_percent:
+      case STATS_ITEM_ARMOR_PERCENT:
 
-      case UNITSTAT_armorclass:
+      case STATS_ARMORCLASS:
         bIsType = Items::ITEMSIsA(pUnit, ITEMTYPE_AnyArmor);
       if (bIsType && pItemsTxt->dwMaxAc) {
-        nNewAC = Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_armorclass, 0);
+        nNewAC = Stats::StatsEx::GetUnitStat(pUnit, STATS_ARMORCLASS, 0);
         nNewAC += 1;
         if (nNewAC <= pItemsTxt->dwMaxAc) {
           nNewAC = pItemsTxt->dwMaxAc + 1;
         }
 
-        Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_armorclass, nNewAC, 0);
+        Stats::StatsEx::SetUnitStat(pUnit, STATS_ARMORCLASS, nNewAC, 0);
         return;
       }
 
       break;
-      case UNITSTAT_item_maxdamage_percent:
+      case STATS_ITEM_MAXDAMAGE_PERCENT:
 
-      case UNITSTAT_maxdamage:
+      case STATS_MAXDAMAGE:
         bIsType = Items::ITEMSIsA(pUnit, ITEMTYPE_WEAPON_TYPE);
       if (bIsType) {
         if (pItemsTxt->nMaxDam) {
-          Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_maxdamage, (uint32_t)pItemsTxt->nMaxDam, 0);
+          Stats::StatsEx::SetUnitStat(pUnit, STATS_MAXDAMAGE, (uint32_t)pItemsTxt->nMaxDam, 0);
         }
         if (pItemsTxt->n2HandMaxDam) {
-          Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_secondary_maxdamage, (uint32_t)pItemsTxt->n2HandMaxDam, 0);
+          Stats::StatsEx::SetUnitStat(pUnit, STATS_SECONDARY_MAXDAMAGE, (uint32_t)pItemsTxt->n2HandMaxDam, 0);
         }
 
         nCurrentAC = Items::GetTxtItemTypesThrowable(pUnit);
         if (nCurrentAC && pItemsTxt->nMaxMisDam) {
-          Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_item_throw_maxdamage, (uint32_t)pItemsTxt->nMaxMisDam, 0);
+          Stats::StatsEx::SetUnitStat(pUnit, STATS_ITEM_THROW_MAXDAMAGE, (uint32_t)pItemsTxt->nMaxMisDam, 0);
           return;
         }
       }
 
       break;
-      case UNITSTAT_item_mindamage_percent:
+      case STATS_ITEM_MINDAMAGE_PERCENT:
 
-      case UNITSTAT_mindamage:
+      case STATS_MINDAMAGE:
         bIsType = Items::ITEMSIsA(pUnit, ITEMTYPE_WEAPON_TYPE);
       if (bIsType) {
         if (pItemsTxt->nMinDam) {
-          Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_mindamage, (uint32_t)pItemsTxt->nMinDam, 0);
+          Stats::StatsEx::SetUnitStat(pUnit, STATS_MINDAMAGE, (uint32_t)pItemsTxt->nMinDam, 0);
         }
         if (pItemsTxt->n2HandMinDam) {
-          Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_secondary_mindamage, (uint32_t)pItemsTxt->n2HandMinDam, 0);
+          Stats::StatsEx::SetUnitStat(pUnit, STATS_SECONDARY_MINDAMAGE, (uint32_t)pItemsTxt->n2HandMinDam, 0);
         }
 
         nCurrentAC = Items::GetTxtItemTypesThrowable(pUnit);
         if (nCurrentAC && pItemsTxt->nMinMisDam) {
-          Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_item_throw_mindamage, (uint32_t)pItemsTxt->nMinMisDam, 0);
+          Stats::StatsEx::SetUnitStat(pUnit, STATS_ITEM_THROW_MINDAMAGE, (uint32_t)pItemsTxt->nMinMisDam, 0);
         }
       }
     }
@@ -409,21 +409,21 @@ static void __stdcall sMaximizeStatForEnhanced(eD2UnitStat eEnhancedProp, UNIT *
 // Scales stat values by shifting left 8 bits for specific stat types (life, mana, stamina, resistances). Twenty-eight bytes: an ADD, a jump table and a shift through ECX, touching EDX not at all. PropertyFuncMinMaxDamagePair loads the max-stat code into EDX before calling this and reads it back afterwards, so declaring EDX killed lost the code and every elemental and poison MAX damage value was scaled with garbage.
 static void __stdcall ScaleValueForStatType(eD2UnitStat eStatType, int * pnValue) {
     switch (eStatType) {
-      case UNITSTAT_hitpoints:
+      case STATS_HITPOINTS:
 
-      case UNITSTAT_maxhp:
+      case STATS_MAXHP:
 
-      case UNITSTAT_mana:
+      case STATS_MANA:
 
-      case UNITSTAT_maxmana:
+      case STATS_MAXMANA:
 
-      case UNITSTAT_stamina:
+      case STATS_STAMINA:
 
-      case UNITSTAT_maxstamina:
+      case STATS_MAXSTAMINA:
 
-      case UNITSTAT_item_hp_perlevel:
+      case STATS_ITEM_HP_PERLEVEL:
 
-      case UNITSTAT_item_mana_perlevel:
+      case STATS_ITEM_MANA_PERLEVEL:
         *pnValue <<= 8;
       case 57:
 
@@ -463,8 +463,8 @@ static int32_t __stdcall sApplyRandomStatValue(int32_t nType, UNIT * pUnit, UNIT
     }
 
     Stats::StatsEx::AddStatValue(pStatsList, eUnitStat, nValue, 0);
-    if (eUnitStat == UNITSTAT_poisonmaxdam) {
-      Stats::StatsEx::AddStatValue(pStatsList, UNITSTAT_poison_count, 1, 0);
+    if (eUnitStat == STATS_POISONMAXDAM) {
+      Stats::StatsEx::AddStatValue(pStatsList, STATS_POISON_COUNT, 1, 0);
     }
 
     return 1;
@@ -590,8 +590,8 @@ int32_t __fastcall ApplySocketCount(int32_t nType, UNIT * pUnit, UNIT * pItemUni
 // - Formula: Sets both to 0 (special flag value)
 // Logic:
 // 1. Determine target item (nContext if non-NULL and its unit type is 4 (UNIT_ITEM), else pItemUnit)
-// 2. Set UNITSTAT_maxdurability = 0
-// 3. Set UNITSTAT_durability = 0
+// 2. Set STATS_MAXDURABILITY = 0
+// 3. Set STATS_DURABILITY = 0
 // Setting durability stats to 0 is the game's way of marking an item as
 // indestructible. The display code interprets 0 durability as "Indestructible"
 // rather than "Broken".
@@ -607,8 +607,8 @@ int32_t __fastcall ApplyIndestructible(int32_t nType, UNIT * pUnit, UNIT * pItem
       pContextUnit = pItemUnit;
     }
 
-    Stats::StatsEx::SetUnitStat(pContextUnit, UNITSTAT_maxdurability, 0, 0);
-    Stats::StatsEx::SetUnitStat(pContextUnit, UNITSTAT_durability, 0, 0);
+    Stats::StatsEx::SetUnitStat(pContextUnit, STATS_MAXDURABILITY, 0, 0);
+    Stats::StatsEx::SetUnitStat(pContextUnit, STATS_DURABILITY, 0, 0);
     return 1;
 }
 
@@ -661,15 +661,15 @@ int32_t __fastcall PropertyFuncAllResistances(int32_t nType, UNIT * pUnit, UNIT 
       }
 
       int32_t nValue = RollPropertyValueInline(pItemUnit, pProperty->nModMin, pProperty->nModMax);
-      sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, UNITSTAT_fireresist, dwStatListFlags);
-      sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, UNITSTAT_lightresist, dwStatListFlags);
-      sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, UNITSTAT_coldresist, dwStatListFlags);
-      sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, UNITSTAT_poisonresist, dwStatListFlags);
+      sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, STATS_FIRERESIST, dwStatListFlags);
+      sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, STATS_LIGHTRESIST, dwStatListFlags);
+      sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, STATS_COLDRESIST, dwStatListFlags);
+      sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, STATS_POISONRESIST, dwStatListFlags);
     } else {
-      sApplyRandomStatValue(nType, pUnit, pItemUnit, pProperty, UNITSTAT_fireresist, bClearStat, 0, nState, dwStatListFlags);
-      sApplyRandomStatValue(nType, pUnit, pItemUnit, pProperty, UNITSTAT_lightresist, bClearStat, 0, nState, dwStatListFlags);
-      sApplyRandomStatValue(nType, pUnit, pItemUnit, pProperty, UNITSTAT_coldresist, bClearStat, 0, nState, dwStatListFlags);
-      sApplyRandomStatValue(nType, pUnit, pItemUnit, pProperty, UNITSTAT_poisonresist, bClearStat, 0, nState, dwStatListFlags);
+      sApplyRandomStatValue(nType, pUnit, pItemUnit, pProperty, STATS_FIRERESIST, bClearStat, 0, nState, dwStatListFlags);
+      sApplyRandomStatValue(nType, pUnit, pItemUnit, pProperty, STATS_LIGHTRESIST, bClearStat, 0, nState, dwStatListFlags);
+      sApplyRandomStatValue(nType, pUnit, pItemUnit, pProperty, STATS_COLDRESIST, bClearStat, 0, nState, dwStatListFlags);
+      sApplyRandomStatValue(nType, pUnit, pItemUnit, pProperty, STATS_POISONRESIST, bClearStat, 0, nState, dwStatListFlags);
     }
 
     return eStatCode;
@@ -685,15 +685,15 @@ int32_t __fastcall PropertyFuncAllMaxResistances(int32_t nType, UNIT * pUnit, UN
       }
 
       int32_t nValue = RollPropertyValueInline(pItemUnit, pProperty->nModMin, pProperty->nModMax);
-      sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, UNITSTAT_maxfireresist, dwStatListFlags);
-      sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, UNITSTAT_maxlightresist, dwStatListFlags);
-      sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, UNITSTAT_maxcoldresist, dwStatListFlags);
-      sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, UNITSTAT_maxpoisonresist, dwStatListFlags);
+      sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, STATS_MAXFIRERESIST, dwStatListFlags);
+      sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, STATS_MAXLIGHTRESIST, dwStatListFlags);
+      sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, STATS_MAXCOLDRESIST, dwStatListFlags);
+      sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, STATS_MAXPOISONRESIST, dwStatListFlags);
     } else {
-      sApplyRandomStatValue(nType, pUnit, pItemUnit, pProperty, UNITSTAT_maxfireresist, bClearStat, 0, nState, dwStatListFlags);
-      sApplyRandomStatValue(nType, pUnit, pItemUnit, pProperty, UNITSTAT_maxlightresist, bClearStat, 0, nState, dwStatListFlags);
-      sApplyRandomStatValue(nType, pUnit, pItemUnit, pProperty, UNITSTAT_maxcoldresist, bClearStat, 0, nState, dwStatListFlags);
-      sApplyRandomStatValue(nType, pUnit, pItemUnit, pProperty, UNITSTAT_maxpoisonresist, bClearStat, 0, nState, dwStatListFlags);
+      sApplyRandomStatValue(nType, pUnit, pItemUnit, pProperty, STATS_MAXFIRERESIST, bClearStat, 0, nState, dwStatListFlags);
+      sApplyRandomStatValue(nType, pUnit, pItemUnit, pProperty, STATS_MAXLIGHTRESIST, bClearStat, 0, nState, dwStatListFlags);
+      sApplyRandomStatValue(nType, pUnit, pItemUnit, pProperty, STATS_MAXCOLDRESIST, bClearStat, 0, nState, dwStatListFlags);
+      sApplyRandomStatValue(nType, pUnit, pItemUnit, pProperty, STATS_MAXPOISONRESIST, bClearStat, 0, nState, dwStatListFlags);
     }
 
     return eStatCode;
@@ -709,7 +709,7 @@ D2ItemsTxt * __fastcall GetItemsTxtLineWithFallback(UNIT * pUnit, UNIT * pFallba
     return DATATBLS::ItemTbls::ItemsGetLine(!pFallback ? -1 : UnitGetClass(pFallback));
 }
 
-// Item-property callback that rolls and applies minimum-damage stats (UNITSTAT_mindamage, UNITSTAT_secondary_mindamage, UNITSTAT_item_throw_mindamage) to a unit. Reads min/max range from pPropData[8/12], rolls a random value in [min,max] via RandomRandomNumberSelector on the item seed (range is exclusive for older item versions). Looks up the item's Items.txt row to decide which damage stats apply: one-hand vs. two-hand min damage are written separately for weapons; throw-min is applied for throwable weapons or non-weapons. Calls sPropertyFuncSimpleStat for each applicable stat. Halts with an internal error if pPropData is null.
+// Item-property callback that rolls and applies minimum-damage stats (STATS_MINDAMAGE, STATS_SECONDARY_MINDAMAGE, STATS_ITEM_THROW_MINDAMAGE) to a unit. Reads min/max range from pPropData[8/12], rolls a random value in [min,max] via RandomRandomNumberSelector on the item seed (range is exclusive for older item versions). Looks up the item's Items.txt row to decide which damage stats apply: one-hand vs. two-hand min damage are written separately for weapons; throw-min is applied for throwable weapons or non-weapons. Calls sPropertyFuncSimpleStat for each applicable stat. Halts with an internal error if pPropData is null.
 // 1.14d mac: 0016dab5
 int32_t __fastcall PropertyFuncMinDamage(int32_t nType, UNIT * pUnit, UNIT * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, UNIT * pContextUnit) {
     if (!pProperty) {
@@ -741,13 +741,13 @@ int32_t __fastcall PropertyFuncMinDamage(int32_t nType, UNIT * pUnit, UNIT * pIt
 
     D2ItemsTxt* pItemsTxt = GetItemsTxtLineWithFallback(pUnit, pItemUnit);
     if (!Items::ITEMSIsA(pItemUnit, ITEMTYPE_WEAPON_TYPE) || pItemsTxt->nMinDam || !pItemsTxt->n2HandMinDam) {
-      sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, UNITSTAT_mindamage, dwStatListFlags);
+      sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, STATS_MINDAMAGE, dwStatListFlags);
     }
     if (!Items::ITEMSIsA(pItemUnit, ITEMTYPE_WEAPON_TYPE) || pItemsTxt->n2HandMinDam || !pItemsTxt->nMinDam) {
-      sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, UNITSTAT_secondary_mindamage, dwStatListFlags);
+      sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, STATS_SECONDARY_MINDAMAGE, dwStatListFlags);
     }
     if (!Items::ITEMSIsA(pItemUnit, ITEMTYPE_WEAPON_TYPE) || Items::GetTxtItemTypesThrowable(pItemUnit)) {
-      sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, UNITSTAT_item_throw_mindamage, dwStatListFlags);
+      sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, STATS_ITEM_THROW_MINDAMAGE, dwStatListFlags);
     }
 
     return 1;
@@ -802,13 +802,13 @@ int32_t __fastcall PropertyFuncMaxDamage(int32_t nType, UNIT * pUnit, UNIT * pIt
 
     D2ItemsTxt* pItemsTxt = GetItemsTxtLineWithFallback(pUnit, pItemUnit);
     if (!Items::ITEMSIsA(pItemUnit, ITEMTYPE_WEAPON_TYPE) || pItemsTxt->nMaxDam || !pItemsTxt->n2HandMaxDam) {
-      sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, UNITSTAT_maxdamage, dwStatListFlags);
+      sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, STATS_MAXDAMAGE, dwStatListFlags);
     }
     if (!Items::ITEMSIsA(pItemUnit, ITEMTYPE_WEAPON_TYPE) || pItemsTxt->n2HandMaxDam || !pItemsTxt->nMinDam) {
-      sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, UNITSTAT_secondary_maxdamage, dwStatListFlags);
+      sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, STATS_SECONDARY_MAXDAMAGE, dwStatListFlags);
     }
     if (!Items::ITEMSIsA(pItemUnit, ITEMTYPE_WEAPON_TYPE) || Items::GetTxtItemTypesThrowable(pItemUnit)) {
-      sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, UNITSTAT_item_throw_maxdamage, dwStatListFlags);
+      sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, STATS_ITEM_THROW_MAXDAMAGE, dwStatListFlags);
     }
 
     return 1;
@@ -859,38 +859,38 @@ int32_t __fastcall PropertyFuncEnhancedDamage(int32_t nType, UNIT * pUnit, UNIT 
 
       if (Items::ITEMSIsA(pItemUnit, ITEMTYPE_WEAPON_TYPE) && nMaxDam + nValue * nMaxDam / 100 <= nMaxDam) {
         if (pItemStats->nMinDam) {
-          sPropertyFuncSimpleStat(nType, pUnit, 1, bClearStat, 0, nState, pItemUnit, UNITSTAT_maxdamage, dwStatListFlags);
+          sPropertyFuncSimpleStat(nType, pUnit, 1, bClearStat, 0, nState, pItemUnit, STATS_MAXDAMAGE, dwStatListFlags);
         }
         if (pItemStats->n2HandMinDam) {
-          sPropertyFuncSimpleStat(nType, pUnit, 1, bClearStat, 0, nState, pItemUnit, UNITSTAT_secondary_maxdamage, dwStatListFlags);
+          sPropertyFuncSimpleStat(nType, pUnit, 1, bClearStat, 0, nState, pItemUnit, STATS_SECONDARY_MAXDAMAGE, dwStatListFlags);
         }
         if (Items::GetTxtItemTypesThrowable(pItemUnit)) {
-          sPropertyFuncSimpleStat(nType, pUnit, 1, bClearStat, 0, nState, pItemUnit, UNITSTAT_item_throw_maxdamage, dwStatListFlags);
+          sPropertyFuncSimpleStat(nType, pUnit, 1, bClearStat, 0, nState, pItemUnit, STATS_ITEM_THROW_MAXDAMAGE, dwStatListFlags);
         }
         return eStatCode;
       }
 
-      sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 1, nState, pItemUnit, UNITSTAT_item_maxdamage_percent, dwStatListFlags);
-      sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 1, nState, pItemUnit, UNITSTAT_item_mindamage_percent, dwStatListFlags);
+      sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 1, nState, pItemUnit, STATS_ITEM_MAXDAMAGE_PERCENT, dwStatListFlags);
+      sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 1, nState, pItemUnit, STATS_ITEM_MINDAMAGE_PERCENT, dwStatListFlags);
       return eStatCode;
     }
 
-    sApplyRandomStatValue(nType, pUnit, pItemUnit, pProperty, UNITSTAT_item_maxdamage_percent, bClearStat, 1, nState, dwStatListFlags);
-    sApplyRandomStatValue(nType, pUnit, pItemUnit, pProperty, UNITSTAT_item_mindamage_percent, bClearStat, 1, nState, dwStatListFlags);
+    sApplyRandomStatValue(nType, pUnit, pItemUnit, pProperty, STATS_ITEM_MAXDAMAGE_PERCENT, bClearStat, 1, nState, dwStatListFlags);
+    sApplyRandomStatValue(nType, pUnit, pItemUnit, pProperty, STATS_ITEM_MINDAMAGE_PERCENT, bClearStat, 1, nState, dwStatListFlags);
     return eStatCode;
 }
 
 // Property function for +All Skills bonus.
 // Property→Stat Conversion:
 // - Property code: 30? (need to verify dispatch table index)
-// - Target stat: UNITSTAT_item_allskills (0x61)
+// - Target stat: STATS_ITEM_ALLSKILLS (0x61)
 // - Formula: property.min/max → RNG roll → stat value
 // - Classic/Expansion: Both use same path (sApplyRandomStatValue)
 // This is a simple wrapper that applies a randomized value from the property's
 // min/max range to the all-skills stat.
 // 1.14d mac: 0016e716
 int32_t __fastcall PropertyFuncAllSkills(int32_t nType, UNIT * pUnit, UNIT * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, UNIT * pContextUnit) {
-    sApplyRandomStatValue(nType, pUnit, pItemUnit, pProperty, UNITSTAT_item_allskills, bClearStat, 0, nState, dwStatListFlags);
+    sApplyRandomStatValue(nType, pUnit, pItemUnit, pProperty, STATS_ITEM_ALLSKILLS, bClearStat, 0, nState, dwStatListFlags);
     return eStatCode;
 }
 
@@ -1020,16 +1020,16 @@ int32_t __fastcall PropertyFuncPackedStat(int32_t nType, UNIT * pUnit, UNIT * pI
 // - nModMin: Minimum value (for min stat)
 // - nModMax: Maximum value (for max stat)
 // Two modes based on eStatCode:
-// MODE 1: Physical damage (eStatCode == UNITSTAT_mindamage)
+// MODE 1: Physical damage (eStatCode == STATS_MINDAMAGE)
 // - Applies to weapon damage stats (mindamage/maxdamage pairs)
 // - Handles 1H, 2H, and throwing damage separately
 // - Same weapon-type logic as PropertyFuncMinDamage/MaxDamage
 // - Applies min value to mindamage stat, max value to maxdamage stat
 // MODE 2: Elemental/Poison damage (other stats)
 // - Scales both values (8-bit shift for damage/poison)
-// - Applies min value to base stat (e.g., UNITSTAT_poisonmindam)
-// - Applies max value to base+1 stat (e.g., UNITSTAT_poisonmaxdam = poisonmindam+1)
-// - Special: If poisonmindam, increments UNITSTAT_poison_count
+// - Applies min value to base stat (e.g., STATS_POISONMINDAM)
+// - Applies max value to base+1 stat (e.g., STATS_POISONMAXDAM = poisonmindam+1)
+// - Special: If poisonmindam, increments STATS_POISON_COUNT
 // Examples:
 // - Fire Damage: firemin (+48) → firemax (+49)
 // - Lightning Damage: lightmin (+50) → lightmax (+51)
@@ -1045,19 +1045,19 @@ int32_t __fastcall PropertyFuncMinMaxDamagePair(int32_t nType, UNIT * pUnit, UNI
     eD2UnitStat eMaxStat = eStatCode + 1;
     ScaleValueForStatType(eStatCode, &nMin);
     ScaleValueForStatType(eMaxStat, &nMax);
-    if (eStatCode == UNITSTAT_mindamage) {
+    if (eStatCode == STATS_MINDAMAGE) {
       D2ItemsTxt* pItemsTxt = GetItemsTxtLineWithFallback(pUnit, pItemUnit);
       if (!Items::ITEMSIsA(pItemUnit, ITEMTYPE_WEAPON_TYPE) || pItemsTxt->nMaxDam || !pItemsTxt->n2HandMaxDam) {
-        sPropertyFuncSimpleStat(nType, pUnit, nMin, bClearStat, 0, nState, pItemUnit, UNITSTAT_mindamage, dwStatListFlags);
-        sPropertyFuncSimpleStat(nType, pUnit, nMax, bClearStat, 0, nState, pItemUnit, UNITSTAT_maxdamage, dwStatListFlags);
+        sPropertyFuncSimpleStat(nType, pUnit, nMin, bClearStat, 0, nState, pItemUnit, STATS_MINDAMAGE, dwStatListFlags);
+        sPropertyFuncSimpleStat(nType, pUnit, nMax, bClearStat, 0, nState, pItemUnit, STATS_MAXDAMAGE, dwStatListFlags);
       }
       if (!Items::ITEMSIsA(pItemUnit, ITEMTYPE_WEAPON_TYPE) || pItemsTxt->n2HandMaxDam || !pItemsTxt->nMinDam) {
-        sPropertyFuncSimpleStat(nType, pUnit, nMin, bClearStat, 0, nState, pItemUnit, UNITSTAT_secondary_mindamage, dwStatListFlags);
-        sPropertyFuncSimpleStat(nType, pUnit, nMax, bClearStat, 0, nState, pItemUnit, UNITSTAT_secondary_maxdamage, dwStatListFlags);
+        sPropertyFuncSimpleStat(nType, pUnit, nMin, bClearStat, 0, nState, pItemUnit, STATS_SECONDARY_MINDAMAGE, dwStatListFlags);
+        sPropertyFuncSimpleStat(nType, pUnit, nMax, bClearStat, 0, nState, pItemUnit, STATS_SECONDARY_MAXDAMAGE, dwStatListFlags);
       }
       if (Items::GetTxtItemTypesThrowable(pItemUnit)) {
-        sPropertyFuncSimpleStat(nType, pUnit, nMin, bClearStat, 0, nState, pItemUnit, UNITSTAT_item_throw_mindamage, dwStatListFlags);
-        sPropertyFuncSimpleStat(nType, pUnit, nMax, bClearStat, 0, nState, pItemUnit, UNITSTAT_item_throw_maxdamage, dwStatListFlags);
+        sPropertyFuncSimpleStat(nType, pUnit, nMin, bClearStat, 0, nState, pItemUnit, STATS_ITEM_THROW_MINDAMAGE, dwStatListFlags);
+        sPropertyFuncSimpleStat(nType, pUnit, nMax, bClearStat, 0, nState, pItemUnit, STATS_ITEM_THROW_MAXDAMAGE, dwStatListFlags);
       }
     } else {
       D2StatListExStrc* pStatsList = sGetOrCreateStatList(pUnit, pItemUnit, nState, dwStatListFlags);
@@ -1073,15 +1073,15 @@ int32_t __fastcall PropertyFuncMinMaxDamagePair(int32_t nType, UNIT * pUnit, UNI
 
       Stats::StatsEx::AddStatValue(pStatsList, eStatCode, nMin, 0);
       Stats::StatsEx::AddStatValue(pStatsList, eMaxStat, nMax, 0);
-      if (eStatCode == UNITSTAT_poisonmindam) {
-        Stats::StatsEx::AddStatValue(pStatsList, UNITSTAT_poison_count, 1, 0);
+      if (eStatCode == STATS_POISONMINDAM) {
+        Stats::StatsEx::AddStatValue(pStatsList, STATS_POISON_COUNT, 1, 0);
       }
     }
 
     return 1;
 }
 
-// Applies three consecutive stat values (min, max, length/duration at eUnitStat+0, +1, +2) from a property entry to an item's stat list. Scales each value by stat type, gets or creates the stat list, and optionally negates existing values (remove mode when bClearStat!=0). Increments UNITSTAT_poison_count when base stat is poisonmindam.
+// Applies three consecutive stat values (min, max, length/duration at eUnitStat+0, +1, +2) from a property entry to an item's stat list. Scales each value by stat type, gets or creates the stat list, and optionally negates existing values (remove mode when bClearStat!=0). Increments STATS_POISON_COUNT when base stat is poisonmindam.
 // 1.14d mac: 0016ec21
 int32_t __fastcall ApplyTripleStat(int32_t nType, UNIT * pUnit, UNIT * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, UNIT * pContextUnit) {
     const eD2UnitStat eMinStat = eStatCode;
@@ -1108,14 +1108,14 @@ int32_t __fastcall ApplyTripleStat(int32_t nType, UNIT * pUnit, UNIT * pItemUnit
     Stats::StatsEx::AddStatValue(pStatsList, eMinStat, nMinValue, 0);
     Stats::StatsEx::AddStatValue(pStatsList, eMaxStat, nMaxValue, 0);
     Stats::StatsEx::AddStatValue(pStatsList, eLenStat, nLenValue, 0);
-    if (eMinStat == UNITSTAT_poisonmindam) {
-      Stats::StatsEx::AddStatValue(pStatsList, UNITSTAT_poison_count, 1, 0);
+    if (eMinStat == STATS_POISONMINDAM) {
+      Stats::StatsEx::AddStatValue(pStatsList, STATS_POISON_COUNT, 1, 0);
     }
 
     return 1;
 }
 
-// Property function for +X to Skill Y bonus. Reads skill ID from pPropEntry+4 and rolls level value from pPropEntry+8/C range (inclusive upper bound for expansion items). Adds UNITSTAT_item_singleskill with skill ID as layer to the item's stat list. Returns 0 if skill ID out of range or stat list unavailable.
+// Property function for +X to Skill Y bonus. Reads skill ID from pPropEntry+4 and rolls level value from pPropEntry+8/C range (inclusive upper bound for expansion items). Adds STATS_ITEM_SINGLESKILL with skill ID as layer to the item's stat list. Returns 0 if skill ID out of range or stat list unavailable.
 // 1.14d mac: 0016e761
 int32_t __fastcall PropertyFuncSingleSkillBonus(int32_t nType, UNIT * pUnit, UNIT * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, UNIT * pContextUnit) {
     if (!pProperty) {
@@ -1135,14 +1135,14 @@ int32_t __fastcall PropertyFuncSingleSkillBonus(int32_t nType, UNIT * pUnit, UNI
     }
 
     if (bClearStat) {
-      nValue = -Stats::StatsEx::GetStatFromBaseArrayThunk(pStatsEx, UNITSTAT_item_singleskill, nSkillId);
+      nValue = -Stats::StatsEx::GetStatFromBaseArrayThunk(pStatsEx, STATS_ITEM_SINGLESKILL, nSkillId);
     }
 
-    Stats::StatsEx::AddStatValue(pStatsEx, UNITSTAT_item_singleskill, nValue, nSkillId);
+    Stats::StatsEx::AddStatValue(pStatsEx, STATS_ITEM_SINGLESKILL, nValue, nSkillId);
     return 1;
 }
 
-// Property function for +X to Elemental Skills bonus (e.g. +2 to Fire Skills). Rolls value from property min/max range (inclusive for expansion items), then adds UNITSTAT_item_elemskill with hardcoded layer 1 to the item's stat list. Returns 0 if rolled value is zero or stat list unavailable.
+// Property function for +X to Elemental Skills bonus (e.g. +2 to Fire Skills). Rolls value from property min/max range (inclusive for expansion items), then adds STATS_ITEM_ELEMSKILL with hardcoded layer 1 to the item's stat list. Returns 0 if rolled value is zero or stat list unavailable.
 // 1.14d mac: 0016e684
 int32_t __fastcall PropertyFuncElemSkillBonus(int32_t nType, UNIT * pUnit, UNIT * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, UNIT * pContextUnit) {
     int32_t nValue;
@@ -1177,14 +1177,14 @@ int32_t __fastcall PropertyFuncElemSkillBonus(int32_t nType, UNIT * pUnit, UNIT 
     }
 
     if (bClearStat) {
-      nValue = -Stats::StatsEx::GetStatFromBaseArrayThunk(pStatsEx, UNITSTAT_item_elemskill, 1);
+      nValue = -Stats::StatsEx::GetStatFromBaseArrayThunk(pStatsEx, STATS_ITEM_ELEMSKILL, 1);
     }
 
-    Stats::StatsEx::AddStatValue(pStatsEx, UNITSTAT_item_elemskill, nValue, 1);
+    Stats::StatsEx::AddStatValue(pStatsEx, STATS_ITEM_ELEMSKILL, nValue, 1);
     return 1;
 }
 
-// Property function for +X to [Class] Skills bonus (e.g. +2 to Sorceress Skills). Maps property code 0x53-0x57,0xb3-0xb4 to class skill layers 0-6 for UNITSTAT_item_addclassskills. Rolls value from property min/max range.
+// Property function for +X to [Class] Skills bonus (e.g. +2 to Sorceress Skills). Maps property code 0x53-0x57,0xb3-0xb4 to class skill layers 0-6 for STATS_ITEM_ADDCLASSSKILLS. Rolls value from property min/max range.
 // 1.14d mac: 0016e582
 int32_t __fastcall PropertyFuncClassSkillsBonus(int32_t nType, UNIT * pUnit, UNIT * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, UNIT * pContextUnit) {
     int32_t nValue;
@@ -1220,34 +1220,34 @@ int32_t __fastcall PropertyFuncClassSkillsBonus(int32_t nType, UNIT * pUnit, UNI
 
     int32_t nClass = 0;
     switch (eStatCode) {
-      case UNITSTAT_item_addclassskills:
+      case STATS_ITEM_ADDCLASSSKILLS:
         nClass = 0;
         break;
-      case UNITSTAT_unsentparam1:
+      case STATS_UNSENTPARAM1:
         nClass = 1;
         break;
-      case UNITSTAT_item_addexperience:
+      case STATS_ITEM_ADDEXPERIENCE:
         nClass = 2;
         break;
-      case UNITSTAT_item_healafterkill:
+      case STATS_ITEM_HEALAFTERKILL:
         nClass = 3;
         break;
-      case UNITSTAT_item_reducedprices:
+      case STATS_ITEM_REDUCEDPRICES:
         nClass = 4;
         break;
-      case UNITSTAT_attack_vs_montype:
+      case STATS_ATTACK_VS_MONTYPE:
         nClass = 5;
         break;
-      case UNITSTAT_damage_vs_montype:
+      case STATS_DAMAGE_VS_MONTYPE:
         nClass = 6;
         break;
     }
 
     if (bClearStat) {
-      nValue = -Stats::StatsEx::GetStatFromBaseArrayThunk(pStatsEx, UNITSTAT_item_addclassskills, nClass);
+      nValue = -Stats::StatsEx::GetStatFromBaseArrayThunk(pStatsEx, STATS_ITEM_ADDCLASSSKILLS, nClass);
     }
 
-    Stats::StatsEx::AddStatValue(pStatsEx, UNITSTAT_item_addclassskills, nValue, nClass);
+    Stats::StatsEx::AddStatValue(pStatsEx, STATS_ITEM_ADDCLASSSKILLS, nValue, nClass);
     return 1;
 }
 
@@ -1296,16 +1296,16 @@ void __stdcall ApplyEtherealBonus(UNIT * pItem) {
     uint32_t bIsWeapon = Items::ITEMSIsA(pItem, ITEMTYPE_WEAPON_TYPE);
     uint16_t nLayer = 0;
     if (bIsWeapon) {
-      Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_mindamage, Stats::StatsEx::GetUnitStat(pItem, UNITSTAT_mindamage, 0) * 3 / 2, nLayer);
-      Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_maxdamage, Stats::StatsEx::GetUnitStat(pItem, UNITSTAT_maxdamage, 0) * 3 / 2, 0);
-      Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_secondary_mindamage, Stats::StatsEx::GetUnitStat(pItem, UNITSTAT_secondary_mindamage, 0) * 3 / 2, 0);
-      Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_secondary_maxdamage, Stats::StatsEx::GetUnitStat(pItem, UNITSTAT_secondary_maxdamage, 0) * 3 / 2, 0);
-      Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_item_throw_mindamage, Stats::StatsEx::GetUnitStat(pItem, UNITSTAT_item_throw_mindamage, 0) * 3 / 2, 0);
-      Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_item_throw_maxdamage, Stats::StatsEx::GetUnitStat(pItem, UNITSTAT_item_throw_maxdamage, 0) * 3 / 2, 0);
+      Stats::StatsEx::SetUnitStat(pItem, STATS_MINDAMAGE, Stats::StatsEx::GetUnitStat(pItem, STATS_MINDAMAGE, 0) * 3 / 2, nLayer);
+      Stats::StatsEx::SetUnitStat(pItem, STATS_MAXDAMAGE, Stats::StatsEx::GetUnitStat(pItem, STATS_MAXDAMAGE, 0) * 3 / 2, 0);
+      Stats::StatsEx::SetUnitStat(pItem, STATS_SECONDARY_MINDAMAGE, Stats::StatsEx::GetUnitStat(pItem, STATS_SECONDARY_MINDAMAGE, 0) * 3 / 2, 0);
+      Stats::StatsEx::SetUnitStat(pItem, STATS_SECONDARY_MAXDAMAGE, Stats::StatsEx::GetUnitStat(pItem, STATS_SECONDARY_MAXDAMAGE, 0) * 3 / 2, 0);
+      Stats::StatsEx::SetUnitStat(pItem, STATS_ITEM_THROW_MINDAMAGE, Stats::StatsEx::GetUnitStat(pItem, STATS_ITEM_THROW_MINDAMAGE, 0) * 3 / 2, 0);
+      Stats::StatsEx::SetUnitStat(pItem, STATS_ITEM_THROW_MAXDAMAGE, Stats::StatsEx::GetUnitStat(pItem, STATS_ITEM_THROW_MAXDAMAGE, 0) * 3 / 2, 0);
       return;
     }
 
-    Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_armorclass, Stats::StatsEx::GetUnitStat(pItem, UNITSTAT_armorclass, 0) * 3 / 2, nLayer);
+    Stats::StatsEx::SetUnitStat(pItem, STATS_ARMORCLASS, Stats::StatsEx::GetUnitStat(pItem, STATS_ARMORCLASS, 0) * 3 / 2, nLayer);
 }
 
 // The number of a set's pieces worn, from the mask of equipped set pieces (one bit per piece, at most six).
@@ -1577,7 +1577,7 @@ void __stdcall RollGemRuneType(UNIT * pUnit) {
       nValue = 1;
     }
 
-    Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_value, nValue, 0);
+    Stats::StatsEx::SetUnitStat(pUnit, STATS_VALUE, nValue, 0);
 }
 
 // Rolls a random integer in [nMin, nMax] using the item's seed (via GetItemSeed for UNIT_ITEM, pUnit->sSeed otherwise). If min==max returns min with no RNG call. Returns the rolled value in EAX.
@@ -1607,7 +1607,7 @@ int32_t __fastcall RollRandomValue(UNIT * pUnit, int32_t nMin, int32_t nMax) {
     return Seed::RandomRandomNumberSelector(pSeed, nMax - nMin + 1) + nMin;
 }
 
-// Adds a stat to an item's stat list. Validates stat ID against ItemStatCost table, then calls sGetOrCreateStatList to obtain or create the target stat list. Adds the shifted stat value via AddStatValue or D2AddStatToStatsListEx depending on bSet. Special-cases poison (stat 0x3A) to also add/check UNITSTAT_poison_count. Returns nValue (the stat value) on success, 0 on invalid stat or missing stat list.
+// Adds a stat to an item's stat list. Validates stat ID against ItemStatCost table, then calls sGetOrCreateStatList to obtain or create the target stat list. Adds the shifted stat value via AddStatValue or D2AddStatToStatsListEx depending on bSet. Special-cases poison (stat 0x3A) to also add/check STATS_POISON_COUNT. Returns nValue (the stat value) on success, 0 on invalid stat or missing stat list.
 // 1.14d mac: 0016c1ac
 int32_t __fastcall AddStatToItem(UNIT * pUnit2, uint32_t dwFlags, UNIT * pUnit, D2SetsTxtFStrc * pProperty, int32_t bSet, int16_t nStatId, int16_t nSubIndex, int32_t nValue, int32_t nState) {
     if (!pProperty) {
@@ -1633,16 +1633,16 @@ int32_t __fastcall AddStatToItem(UNIT * pUnit2, uint32_t dwFlags, UNIT * pUnit, 
       const char nValShift = pItemStatCost->valshift;
       Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, eTargetStat, *(volatile int*)&nValue << D2_SHIFT_COUNT(nValShift), nSubIndex);
       if (nStatId == 0x3a) {
-        nPoisonCount = Stats::StatsEx::GetBaseStatValue(pStatsEx, UNITSTAT_poison_count, 0);
+        nPoisonCount = Stats::StatsEx::GetBaseStatValue(pStatsEx, STATS_POISON_COUNT, 0);
         if (!nPoisonCount) {
-          Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_poison_count, 1, 0);
+          Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_POISON_COUNT, 1, 0);
           return nValue;
         }
       }
     } else {
       Stats::StatsEx::AddStatValue(pStatsEx, eTargetStat, nValue << D2_SHIFT_COUNT(pItemStatCost->valshift), (uint16_t)nSubIndex);
       if (nStatId == 0x3a) {
-        Stats::StatsEx::AddStatValue(pStatsEx, UNITSTAT_poison_count, 1, 0);
+        Stats::StatsEx::AddStatValue(pStatsEx, STATS_POISON_COUNT, 1, 0);
       }
     }
 
@@ -1734,7 +1734,7 @@ uint32_t __fastcall AddMinDamage(uint32_t nType, UNIT * pUnit, UNIT * pUnit2, D2
         nValue = 1 - pItemsTxt->nMinDam;
       }
       if (nValue) {
-        AddStatToItem(pUnit2, dwFlags, pUnit, pProperty, nSet, UNITSTAT_mindamage, 0, nValue, nState);
+        AddStatToItem(pUnit2, dwFlags, pUnit, pProperty, nSet, STATS_MINDAMAGE, 0, nValue, nState);
       }
     }
 
@@ -1744,7 +1744,7 @@ uint32_t __fastcall AddMinDamage(uint32_t nType, UNIT * pUnit, UNIT * pUnit2, D2
         nValue = 1 - pItemsTxt->n2HandMinDam;
       }
       if (nValue) {
-        AddStatToItem(pUnit2, dwFlags, pUnit, pProperty, nSet, UNITSTAT_secondary_mindamage, 0, nValue, nState);
+        AddStatToItem(pUnit2, dwFlags, pUnit, pProperty, nSet, STATS_SECONDARY_MINDAMAGE, 0, nValue, nState);
       }
     }
 
@@ -1757,7 +1757,7 @@ uint32_t __fastcall AddMinDamage(uint32_t nType, UNIT * pUnit, UNIT * pUnit2, D2
       nValue = 1 - pItemsTxt->nMinMisDam;
     }
     if (nValue) {
-      AddStatToItem(pUnit2, dwFlags, pUnit, pProperty, nSet, UNITSTAT_item_throw_mindamage, 0, nValue, nState);
+      AddStatToItem(pUnit2, dwFlags, pUnit, pProperty, nSet, STATS_ITEM_THROW_MINDAMAGE, 0, nValue, nState);
     }
 
     return nRolledValue;
@@ -1788,7 +1788,7 @@ uint32_t __fastcall AddMaxDamage(uint32_t nType, UNIT * pUnit, UNIT * pUnit2, D2
         nValue = -pItemsTxt->nMaxDam;
       }
       if (nValue) {
-        AddStatToItem(pUnit2, dwFlags, pUnit, pProperty, nSet, UNITSTAT_maxdamage, 0, nValue, nState);
+        AddStatToItem(pUnit2, dwFlags, pUnit, pProperty, nSet, STATS_MAXDAMAGE, 0, nValue, nState);
       }
     }
 
@@ -1798,7 +1798,7 @@ uint32_t __fastcall AddMaxDamage(uint32_t nType, UNIT * pUnit, UNIT * pUnit2, D2
         nValue = -pItemsTxt->n2HandMaxDam;
       }
       if (nValue) {
-        AddStatToItem(pUnit2, dwFlags, pUnit, pProperty, nSet, UNITSTAT_secondary_maxdamage, 0, nValue, nState);
+        AddStatToItem(pUnit2, dwFlags, pUnit, pProperty, nSet, STATS_SECONDARY_MAXDAMAGE, 0, nValue, nState);
       }
     }
 
@@ -1811,7 +1811,7 @@ uint32_t __fastcall AddMaxDamage(uint32_t nType, UNIT * pUnit, UNIT * pUnit2, D2
       nValue = -pItemsTxt->nMaxMisDam;
     }
     if (nValue) {
-      AddStatToItem(pUnit2, dwFlags, pUnit, pProperty, nSet, UNITSTAT_item_throw_maxdamage, 0, nValue, nState);
+      AddStatToItem(pUnit2, dwFlags, pUnit, pProperty, nSet, STATS_ITEM_THROW_MAXDAMAGE, 0, nValue, nState);
     }
 
     return nRolledValue;
@@ -1844,26 +1844,26 @@ uint32_t __fastcall AddEnhancedDamage(uint32_t nType, UNIT * pUnit, UNIT * pUnit
     D2ItemsTxt* pBaseTxt = DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(Items::GetItemsTxtCode(pItem), &nBaseClassId);
     if (pBaseTxt && Items::ITEMSIsA(pItem, ITEMTYPE_WEAPON_TYPE)) {
       if (pBaseTxt->nMinDam) {
-        Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_mindamage, pBaseTxt->nMinDam, 0);
+        Stats::StatsEx::SetUnitStat(pItem, STATS_MINDAMAGE, pBaseTxt->nMinDam, 0);
       }
       if (pBaseTxt->n2HandMinDam) {
-        Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_secondary_mindamage, pBaseTxt->n2HandMinDam, 0);
+        Stats::StatsEx::SetUnitStat(pItem, STATS_SECONDARY_MINDAMAGE, pBaseTxt->n2HandMinDam, 0);
       }
       if (Items::GetTxtItemTypesThrowable(pItem) && pBaseTxt->nMinMisDam) {
-        Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_item_throw_mindamage, pBaseTxt->nMinMisDam, 0);
+        Stats::StatsEx::SetUnitStat(pItem, STATS_ITEM_THROW_MINDAMAGE, pBaseTxt->nMinMisDam, 0);
       }
     }
 
     pBaseTxt = DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(Items::GetItemsTxtCode(pItem), &nBaseClassId);
     if (pBaseTxt && Items::ITEMSIsA(pItem, ITEMTYPE_WEAPON_TYPE)) {
       if (pBaseTxt->nMaxDam) {
-        Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_maxdamage, pBaseTxt->nMaxDam, 0);
+        Stats::StatsEx::SetUnitStat(pItem, STATS_MAXDAMAGE, pBaseTxt->nMaxDam, 0);
       }
       if (pBaseTxt->n2HandMaxDam) {
-        Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_secondary_maxdamage, pBaseTxt->n2HandMaxDam, 0);
+        Stats::StatsEx::SetUnitStat(pItem, STATS_SECONDARY_MAXDAMAGE, pBaseTxt->n2HandMaxDam, 0);
       }
       if (Items::GetTxtItemTypesThrowable(pItem) && pBaseTxt->nMaxMisDam) {
-        Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_item_throw_maxdamage, pBaseTxt->nMaxMisDam, 0);
+        Stats::StatsEx::SetUnitStat(pItem, STATS_ITEM_THROW_MAXDAMAGE, pBaseTxt->nMaxMisDam, 0);
       }
     }
 
@@ -1994,7 +1994,7 @@ uint32_t __fastcall AddSkillOnEvent(uint32_t nType, UNIT * pUnit, UNIT * pUnit2,
     return AddStatToItem(pUnit2, dwFlags, pUnit, pProperty, nSet, (int16_t)nStatId, (eSkill << 6) + (nSkillLevel & 0x3fU), nMaxCharges, nState);
 }
 
-// Sets the socket count on an item unit. Computes the socket cap from the item's grid dimensions (width*height, max 6) and the item's own max socket limit, rolls a random socket count if none supplied, clamps to [1, cap], then sets ITEM_FLAG_SOCKETED and UNITSTAT_item_numsockets on the item. Returns the final socket count, or 0 if the item is invalid or has zero area.
+// Sets the socket count on an item unit. Computes the socket cap from the item's grid dimensions (width*height, max 6) and the item's own max socket limit, rolls a random socket count if none supplied, clamps to [1, cap], then sets ITEM_FLAG_SOCKETED and STATS_ITEM_NUMSOCKETS on the item. Returns the final socket count, or 0 if the item is invalid or has zero area.
 // 1.14d mac: 0016ce8c
 uint32_t __fastcall SetSockets(uint32_t nType, UNIT * pUnit, UNIT * pUnit2, D2SetsTxtFStrc * pProperty, uint32_t nSet, int32_t nStatId, uint32_t nVal, int nRolledValue, int32_t nState, uint32_t dwFlags, UNIT * pContextUnit) {
     if (!pProperty) {
@@ -2029,7 +2029,7 @@ uint32_t __fastcall SetSockets(uint32_t nType, UNIT * pUnit, UNIT * pUnit2, D2Se
     }
 
     Items::EditItemDataItemFlag(pUnit2, ITEM_FLAG_SOCKETED, 1);
-    Stats::StatsEx::SetUnitStat(pUnit2, UNITSTAT_item_numsockets, nCount, 0);
+    Stats::StatsEx::SetUnitStat(pUnit2, STATS_ITEM_NUMSOCKETS, nCount, 0);
     return nCount;
 }
 
@@ -2177,7 +2177,7 @@ uint32_t __fastcall SetIndestructible(uint32_t nType, UNIT * pUnit, UNIT * pUnit
     if (!pProperty) {
       return 0;
     }
-    if (!ITEMS::Items::ITEMS_GetItemStatCostTxtInline(UNITSTAT_item_indesctructible)) {
+    if (!ITEMS::Items::ITEMS_GetItemStatCostTxtInline(STATS_ITEM_INDESCTRUCTIBLE)) {
       return 0;
     }
 
@@ -2186,7 +2186,7 @@ uint32_t __fastcall SetIndestructible(uint32_t nType, UNIT * pUnit, UNIT * pUnit
       return 0;
     }
 
-    Stats::StatsEx::AddStatValue(pStatsEx, UNITSTAT_item_indesctructible, 1, 0);
+    Stats::StatsEx::AddStatValue(pStatsEx, STATS_ITEM_INDESCTRUCTIBLE, 1, 0);
     return 1;
 }
 
@@ -2248,7 +2248,7 @@ uint32_t __fastcall AddStatWithMaxDurabilityReset(int32_t nType, UNIT * pUnit, U
     if (uRetVal) {
       nMaxDurability = Stats::StatsEx::GetMaxDurabilityFromUnit(pUnit2);
       if (nMaxDurability > 0) {
-        Stats::StatsEx::SetUnitStat(pUnit2, UNITSTAT_durability, nMaxDurability, 0);
+        Stats::StatsEx::SetUnitStat(pUnit2, STATS_DURABILITY, nMaxDurability, 0);
       }
 
       return uRetVal;

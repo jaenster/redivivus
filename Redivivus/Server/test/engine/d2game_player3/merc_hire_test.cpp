@@ -122,9 +122,9 @@ struct Kashya {
 };
 
 void Prepare(TestPlayer & tPlayer, int32_t nLevel, int32_t nGold) {
-    SX::SetUnitStat(tPlayer.pUnit, UNITSTAT_level, nLevel, 0);
-    SX::SetUnitStat(tPlayer.pUnit, UNITSTAT_gold, nGold, 0);
-    SX::SetUnitStat(tPlayer.pUnit, UNITSTAT_goldbank, 0, 0);
+    SX::SetUnitStat(tPlayer.pUnit, STATS_LEVEL, nLevel, 0);
+    SX::SetUnitStat(tPlayer.pUnit, STATS_GOLD, nGold, 0);
+    SX::SetUnitStat(tPlayer.pUnit, STATS_GOLDBANK, 0, 0);
 }
 
 }  // namespace player3_merc
@@ -148,19 +148,19 @@ TEST_CASE("player3: a hire is refused below level 8, outside the name range, for
     CHECK(tKashya.Hire(nName) == 0xc);
     CHECK(Pets::GetUnitPetByTypeId(tPlayer.pGame, tPlayer.pUnit, kHireable, 0) == nullptr);
     // Outside hireling.txt NameFirst..NameLast: 9.
-    SX::SetUnitStat(tPlayer.pUnit, UNITSTAT_gold, 100000, 0);
+    SX::SetUnitStat(tPlayer.pUnit, STATS_GOLD, 100000, 0);
     CHECK(tKashya.Hire((uint16_t)(nLast + 1)) == 9);
     CHECK(tKashya.Hire((uint16_t)(nFirst - 1)) == 9);
     // Level 5 without Sisters' Burial Grounds completed: 0xb (Kashya only).
-    SX::SetUnitStat(tPlayer.pUnit, UNITSTAT_level, 5, 0);
+    SX::SetUnitStat(tPlayer.pUnit, STATS_LEVEL, 5, 0);
     CHECK(tKashya.Hire(nName) == 0xb);
-    SX::SetUnitStat(tPlayer.pUnit, UNITSTAT_level, 30, 0);
+    SX::SetUnitStat(tPlayer.pUnit, STATS_LEVEL, 30, 0);
     // The slot already taken: 9.
     const uint8_t nWasActive = (uint8_t)tKashya.pSlots[nName - nFirst].bActive;
     tKashya.pSlots[nName - nFirst].bActive = 1;
     CHECK(tKashya.Hire(nName) == 9);
     tKashya.pSlots[nName - nFirst].bActive = nWasActive;
-    CHECK(SX::GetUnitStat(tPlayer.pUnit, UNITSTAT_gold, 0) == 100000);
+    CHECK(SX::GetUnitStat(tPlayer.pUnit, STATS_GOLD, 0) == 100000);
     CHECK(Pets::GetUnitPetByTypeId(tPlayer.pGame, tPlayer.pUnit, kHireable, 0) == nullptr);
 }
 

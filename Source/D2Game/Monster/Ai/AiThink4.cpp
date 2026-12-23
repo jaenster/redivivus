@@ -931,7 +931,7 @@ void __fastcall ThinkReanimatedHorde(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPa
     if (D2Common::Monsters::MONSTERS::CheckIfMonsterIsDead(pCandidate)) {
       return nullptr;
     }
-    if (D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pCandidate) != D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline(MonsterUnitImp1)) {
+    if (D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pCandidate) != D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline(MONSTERCLASS_IMP1)) {
       return nullptr;
     }
     if (!D2Common::PATH::Path::IsAllyOf(pUnit, pCandidate)) {
@@ -1589,7 +1589,7 @@ void __fastcall ThinkImp(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * pA
     D2AiGeneralStrc* pAiGeneral = pAiParam->ptAi;
     D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
     D2MonStatsTxt* apImpMonStats[4] = {
-      D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(MonsterUnitImp1),
+      D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(MONSTERCLASS_IMP1),
       D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(MonsterUnitImp2),
       D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(MonsterUnitImp3),
       D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(MonsterUnitImp4),
@@ -2551,7 +2551,7 @@ void __fastcall HirelingSelectAndCastSkill(::SGAMEDATA * pGame, ::UNIT * pUnit, 
       return;
     }
 
-    int32_t nUnitLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
+    int32_t nUnitLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LEVEL, 0);
     D2HirelingTxt* pHirelingTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingText(pGame->bExpansion, nHirelingType, nUnitLevel);
     if (!pHirelingTxt) {
       return;
@@ -2585,7 +2585,7 @@ void __fastcall HirelingSelectAndCastSkill(::SGAMEDATA * pGame, ::UNIT * pUnit, 
         continue;
       }
 
-      if (eSkillId == SKILL_Inferno) {
+      if (eSkillId == SKILL_INFERNO) {
         pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkillId, -1);
         if (pUnit2 && D2Common::Collision::GetCollisionDistance(pUnit, pUnit2) > D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1) / 2 + 4) {
           continue;
@@ -2648,7 +2648,7 @@ void __fastcall HirelingCombatThink(::SGAMEDATA * pGame, ::UNIT * pMerc, int32_t
       nChance = 98;
     } else {
       int32_t nBaseChance = pAiGeneral->nArgs[0] + 40;
-      nChance = nBaseChance + 2 * D2Common::Stats::StatsEx::StatsGetCurrentStat(pMerc, UNITSTAT_level, 0);
+      nChance = nBaseChance + 2 * D2Common::Stats::StatsEx::StatsGetCurrentStat(pMerc, STATS_LEVEL, 0);
       if (nChance >= 95) {
         nChance = 95;
       }
@@ -3339,7 +3339,7 @@ void __fastcall InitGenericSpawner(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPara
     pAiParam->ptAi->nMinionSpawnClassId = -1;
 }
 
-// AI Function1 for generic nest/spawner monsters. On first tick picks a random level-appropriate monster class via GetRandomMonsterClassForLevel. While target is in range and spawn cap (nArgs[1]) not reached, fires SKILL_Nest on a cooldown (nArgs[0]) to spawn a minion. Idles if no target or cooldown active.
+// AI Function1 for generic nest/spawner monsters. On first tick picks a random level-appropriate monster class via GetRandomMonsterClassForLevel. While target is in range and spawn cap (nArgs[1]) not reached, fires SKILL_NEST on a cooldown (nArgs[0]) to spawn a minion. Idles if no target or cooldown active.
 // 1.14d mac: 002a3dfb
 void __fastcall ThinkGenericSpawner(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * pAiParam) {
     BOOL bCanSpawn;
@@ -3380,7 +3380,7 @@ void __fastcall ThinkGenericSpawner(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPar
           bCanSpawn = CanSpawnMonsterAt(nSpawnClassId, D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), 0);
           if (bCanSpawn) {
             pAiGeneral->nArgs[1]++;
-            CommandSkillSequence(pGame, pUnit, SKILL_Nest, pTarget, 0, 0);
+            CommandSkillSequence(pGame, pUnit, SKILL_NEST, pTarget, 0, 0);
             return;
           }
         }
@@ -4188,7 +4188,7 @@ uint32_t __fastcall QuestNpcInitQuestPhase(::SGAMEDATA * pGame, ::UNIT * pUnit, 
       bCoordsStored = (*pfnStoreCoordsFunc)(pGame, pUnit);
       if (!bCoordsStored) {
         (*pfnInitFunc)(pGame, pUnit);
-        D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, 0, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_HITPOINTS, 0, 0);
         nPos = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
         CommandSkillAtPosition(pGame, pUnit, MMODE_DEAD, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), nPos);
       }
@@ -4260,7 +4260,7 @@ void __fastcall ThinkNpcOutOfTown(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParam
           }
 
           (*pfnGameMechanicQuest)(pGame, pUnit);
-          D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, 0, 0);
+          D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_HITPOINTS, 0, 0);
           nDistToTarget = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
           CommandSkillAtPosition(pGame, pUnit, MMODE_DEAD, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), nDistToTarget);
           return;
@@ -4747,23 +4747,23 @@ int32_t __fastcall CalcRiskAncientsAndDiablo(::SGAMEDATA * pGameStrc, ::UNIT * p
       }
     }
 
-    int nPlayerDr = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_damageresist, 0);
-    int nPlayerFireRes = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_fireresist, 0);
-    int nPlayerLightRes = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_lightresist, 0);
-    int nPlayerMagicRes = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_magicresist, 0);
+    int nPlayerDr = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, STATS_DAMAGERESIST, 0);
+    int nPlayerFireRes = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, STATS_FIRERESIST, 0);
+    int nPlayerLightRes = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, STATS_LIGHTRESIST, 0);
+    int nPlayerMagicRes = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, STATS_MAGICRESIST, 0);
     int nPlayerColdRes;
     if (!bIsInMeleeRange) {
       nPlayerColdRes = 0;
     } else {
-      nPlayerColdRes = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_coldresist, 0);
+      nPlayerColdRes = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, STATS_COLDRESIST, 0);
     }
     int nResistRisk = (nPlayerColdRes + (nPlayerDr + nPlayerMagicRes * 2) * 4 + nPlayerLightRes + nPlayerFireRes) / 0xf; // steer-ok: the original divides the resist sum by 15 here, before the damage stat calls (005e85ce)
-    int nMaxDmg = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_maxdamage, 0);
-    int nFireMaxDmg = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_firemaxdam, 0);
-    int nLightMaxDmg = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_lightmaxdam, 0);
-    int nMagicMaxDmg = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_magicmaxdam, 0);
-    int nColdMaxDmg = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_coldmaxdam, 0);
-    int nPoisonMaxDmg = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_poisonmaxdam, 0) >> 8;
+    int nMaxDmg = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, STATS_MAXDAMAGE, 0);
+    int nFireMaxDmg = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, STATS_FIREMAXDAM, 0);
+    int nLightMaxDmg = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, STATS_LIGHTMAXDAM, 0);
+    int nMagicMaxDmg = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, STATS_MAGICMAXDAM, 0);
+    int nColdMaxDmg = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, STATS_COLDMAXDAM, 0);
+    int nPoisonMaxDmg = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, STATS_POISONMAXDAM, 0) >> 8;
     int nDamageRisk = (nPoisonMaxDmg + nColdMaxDmg + nMagicMaxDmg + nLightMaxDmg + nFireMaxDmg + nMaxDmg) / 2; // steer-ok: the original halves the damage sum here, before the cold-state call (005e8639)
     int nColdRisk = D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, UNIT_STATE_COLD) ? 100 : 0;
     int nLowLifeRisk = D2Common::Units::GetCurrentLifePercentage(pTarget) < 0x14 ? 100 : 0;
@@ -4898,14 +4898,14 @@ int32_t __fastcall DiabloDecideAction(D2AiGeneralStrc * pDiabloAiCtx, ::UNIT * p
     pSkill = D2Common::Units::GetLeftSkill(pTargetEnemyUnit);
     if (pSkill) {
       eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\Ai\\AiThink4.cpp", 0x27f);
-      if (eSkillId == SKILL_Blizzard || eSkillId == SKILL_Meteor) {
+      if (eSkillId == SKILL_BLIZZARD || eSkillId == SKILL_METEOR) {
         bTargetHasFearedSkill = TRUE;
       }
-      if (eSkillId == SKILL_FireWall) {
+      if (eSkillId == SKILL_FIREWALL) {
         if (D2Common::Skills::GetSkillLevel(pTargetEnemyUnit, pSkill, 1) > 3) {
           bTargetHasFearedSkill = TRUE;
         }
-      } else if (eSkillId == SKILL_ImmolationArrow) {
+      } else if (eSkillId == SKILL_IMMOLATIONARROW) {
         if (D2Common::Skills::GetSkillLevel(pTargetEnemyUnit, pSkill, 1) > 7) {
           bTargetHasFearedSkill = TRUE;
         }
@@ -4915,14 +4915,14 @@ int32_t __fastcall DiabloDecideAction(D2AiGeneralStrc * pDiabloAiCtx, ::UNIT * p
     pSkill = D2Common::Units::GetRightSkill(pTargetEnemyUnit);
     if (pSkill) {
       eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\Ai\\AiThink4.cpp", 0x286);
-      if (eSkillId == SKILL_Blizzard || eSkillId == SKILL_Meteor) {
+      if (eSkillId == SKILL_BLIZZARD || eSkillId == SKILL_METEOR) {
         bTargetHasFearedSkill = TRUE;
       }
-      if (eSkillId == SKILL_FireWall) {
+      if (eSkillId == SKILL_FIREWALL) {
         if (D2Common::Skills::GetSkillLevel(pTargetEnemyUnit, pSkill, 1) > 3) {
           bTargetHasFearedSkill = TRUE;
         }
-      } else if (eSkillId == SKILL_ImmolationArrow) {
+      } else if (eSkillId == SKILL_IMMOLATIONARROW) {
         if (D2Common::Skills::GetSkillLevel(pTargetEnemyUnit, pSkill, 1) > 7) {
           bTargetHasFearedSkill = TRUE;
         }
@@ -4946,9 +4946,9 @@ int32_t __fastcall DiabloDecideAction(D2AiGeneralStrc * pDiabloAiCtx, ::UNIT * p
     BOOL bCanAttack;
     bCanAttack = CollisionWithWall(pDiabloUnit, pTargetEnemyUnit);
     int nFireResist;
-    nFireResist = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTargetEnemyUnit, UNITSTAT_fireresist, 0);
+    nFireResist = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTargetEnemyUnit, STATS_FIRERESIST, 0);
     int nLightResist;
-    nLightResist = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTargetEnemyUnit, UNITSTAT_lightresist, 0);
+    nLightResist = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTargetEnemyUnit, STATS_LIGHTRESIST, 0);
     int32_t aActionWeights[17];
     BOOL bInitialized;
     bInitialized = FALSE;
@@ -5505,14 +5505,14 @@ int32_t __fastcall BaalChooseCombatAction(D2AiGeneralStrc * nAiContext, ::UNIT *
     pSkill = D2Common::Units::GetLeftSkill(pTargetUnit);
     if (pSkill) {
       eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\Ai\\AiThink4.cpp", 0x54c);
-      if (eSkillId == SKILL_Blizzard || eSkillId == SKILL_Meteor) {
+      if (eSkillId == SKILL_BLIZZARD || eSkillId == SKILL_METEOR) {
         bTargetHasFearedSkill = TRUE;
       }
-      if (eSkillId == SKILL_FireWall) {
+      if (eSkillId == SKILL_FIREWALL) {
         if (D2Common::Skills::GetSkillLevel(pTargetUnit, pSkill, 1) > 3) {
           bTargetHasFearedSkill = TRUE;
         }
-      } else if (eSkillId == SKILL_ImmolationArrow) {
+      } else if (eSkillId == SKILL_IMMOLATIONARROW) {
         if (D2Common::Skills::GetSkillLevel(pTargetUnit, pSkill, 1) > 7) {
           bTargetHasFearedSkill = TRUE;
         }
@@ -5522,14 +5522,14 @@ int32_t __fastcall BaalChooseCombatAction(D2AiGeneralStrc * nAiContext, ::UNIT *
     pSkill = D2Common::Units::GetRightSkill(pTargetUnit);
     if (pSkill) {
       eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\Ai\\AiThink4.cpp", 0x553);
-      if (eSkillId == SKILL_Blizzard || eSkillId == SKILL_Meteor) {
+      if (eSkillId == SKILL_BLIZZARD || eSkillId == SKILL_METEOR) {
         bTargetHasFearedSkill = TRUE;
       }
-      if (eSkillId == SKILL_FireWall) {
+      if (eSkillId == SKILL_FIREWALL) {
         if (D2Common::Skills::GetSkillLevel(pTargetUnit, pSkill, 1) > 3) {
           bTargetHasFearedSkill = TRUE;
         }
-      } else if (eSkillId == SKILL_ImmolationArrow) {
+      } else if (eSkillId == SKILL_IMMOLATIONARROW) {
         if (D2Common::Skills::GetSkillLevel(pTargetUnit, pSkill, 1) > 7) {
           bTargetHasFearedSkill = TRUE;
         }
@@ -5553,9 +5553,9 @@ int32_t __fastcall BaalChooseCombatAction(D2AiGeneralStrc * nAiContext, ::UNIT *
     BOOL bCanAttack;
     bCanAttack = CollisionWithWall(pUnit, pTargetUnit);
     int nFireResist;
-    nFireResist = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTargetUnit, UNITSTAT_fireresist, 0);
+    nFireResist = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTargetUnit, STATS_FIRERESIST, 0);
     int nLightResist;
-    nLightResist = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTargetUnit, UNITSTAT_lightresist, 0);
+    nLightResist = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTargetUnit, STATS_LIGHTRESIST, 0);
     int32_t aActionWeights[17];
     BOOL bInitialized;
     bInitialized = FALSE;
@@ -6047,14 +6047,14 @@ void __fastcall ThinkBladeCreeper(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParam
         if (pMissile) {
           D2Common::Units::StoreOwner(pMissile, pUnit);
           const int32_t nAttackRate = D2Common::Units::GetAttackRate(pOwner);
-          D2Common::Stats::StatsEx::AddUnitStat(pUnit, UNITSTAT_tohit, nAttackRate, 0);
-          int32_t nToHitPercent = D2Common::Stats::StatsEx::StatsGetCurrentStat(pOwner, UNITSTAT_item_tohit_percent, 0);
+          D2Common::Stats::StatsEx::AddUnitStat(pUnit, STATS_TOHIT, nAttackRate, 0);
+          int32_t nToHitPercent = D2Common::Stats::StatsEx::StatsGetCurrentStat(pOwner, STATS_ITEM_TOHIT_PERCENT, 0);
           ::UNIT* pWeapon = PLAYER::Player::GetActiveWeaponForSkill(pOwner);
           if (pWeapon) {
             nToHitPercent += D2Common::Skills::GetItemBonusDamage(pOwner, pWeapon, nullptr, 0);
           }
 
-          D2Common::Stats::StatsEx::AddUnitStat(pUnit, UNITSTAT_item_tohit_percent, nToHitPercent, 0);
+          D2Common::Stats::StatsEx::AddUnitStat(pUnit, STATS_ITEM_TOHIT_PERCENT, nToHitPercent, 0);
         }
 
         pAiGeneral->nArgs[2] = 1;
@@ -6094,7 +6094,7 @@ void __fastcall ThinkBladeCreeper(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParam
     }
 }
 
-// AI tick for an invisible pet (InvisoPet) follower. Reads pAiParam range from MonStats TreasureClass fields scaled by difficulty; halves it when owner is Running. If the cooldown (nArgs[0]) has not expired and owner is not running and monster is not attacking, schedules the next move via PlanNextAiMove and returns. Otherwise picks a random position within ±range of the owner using the unit's internal seed (LCG), then casts SKILL_Teleport2 to that tile. Resets nArgs[0] cooldown to current frame + move-interval. Key I/O: pGame, pUnit (the pet), pAiParam. Side-effect: mutates pUnit->sSeed and pAiGeneral->nArgs[0].
+// AI tick for an invisible pet (InvisoPet) follower. Reads pAiParam range from MonStats TreasureClass fields scaled by difficulty; halves it when owner is Running. If the cooldown (nArgs[0]) has not expired and owner is not running and monster is not attacking, schedules the next move via PlanNextAiMove and returns. Otherwise picks a random position within ±range of the owner using the unit's internal seed (LCG), then casts SKILL_TELEPORT2 to that tile. Resets nArgs[0] cooldown to current frame + move-interval. Key I/O: pGame, pUnit (the pet), pAiParam. Side-effect: mutates pUnit->sSeed and pAiGeneral->nArgs[0].
 // 1.14d mac: 002a937c
 void __fastcall ThinkInvisoPet(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * pAiParam) {
     D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
@@ -6136,7 +6136,7 @@ void __fastcall ThinkInvisoPet(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStr
       nOwnerY = 0;
     }
 
-    UnitCastSkill(pGame, pUnit, MMODE_SKILL2, SKILL_Teleport2, nullptr, nTargetX, D2_SeedRollLimited(&pUnit->sSeed, nRandRange) - nAiParam + nOwnerY);
+    UnitCastSkill(pGame, pUnit, MMODE_SKILL2, SKILL_TELEPORT2, nullptr, nTargetX, D2_SeedRollLimited(&pUnit->sSeed, nRandRange) - nAiParam + nOwnerY);
     pAiGeneral->nArgs[0] = (int)pMonStats->aip[1][pGame->nDifficulty] + pGame->dwGameFrame;
 }
 
@@ -6412,18 +6412,18 @@ void __fastcall ThinkShadowWarrior(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPara
           int32_t nAttackChance = pMonStats->aip[2][pGame->nDifficulty] - 2 * nUseCount;
           nAttackChance = D2_MIN(D2_MAX(nAttackChance, 5), 100);
           if (bEngagedInCombat && (int32_t)D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, 100) < nAttackChance) {
-            pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, SKILL_Attack, -1);
-            eSkillId = SKILL_Attack;
+            pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, SKILL_ATTACK, -1);
+            eSkillId = SKILL_ATTACK;
           }
 
           if (!ShouldCastSkill(pGame, pUnit, pOwner, pSkill, eSkillId, bEngagedInCombat, pAiParam)) {
             pSkill = pSkill == pLeftSkill ? pRightSkill : pLeftSkill;
             eD2Skills eOtherSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\Ai\\AiThink4.cpp", 0xb79);
             if (!ShouldCastSkill(pGame, pUnit, pOwner, pSkill, eOtherSkillId, bEngagedInCombat, pAiParam)) {
-              pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, SKILL_Attack, -1);
+              pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, SKILL_ATTACK, -1);
               if (!pSkill) {
-                D2Common::Skills::AddSkill(pUnit, SKILL_Attack, 1, 0, ".\\Ai\\AiThink4.cpp", 0xb81);
-                pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, SKILL_Attack, -1);
+                D2Common::Skills::AddSkill(pUnit, SKILL_ATTACK, 1, 0, ".\\Ai\\AiThink4.cpp", 0xb81);
+                pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, SKILL_ATTACK, -1);
               }
             }
           }
@@ -6485,7 +6485,7 @@ int32_t __fastcall CalcEffectiveSkillLevel(::SGAMEDATA * pGame, ::UNIT * pAiUnit
     return 0x18;
 }
 
-// Initialisation AI tick (Function0) for the Shadow Master summon. Resets nArgs[0]/[1] to 0 and nArgs[2] to 1. Looks up the owner player's Shadow Master skill level (aip8) and stores it in nArgs[2]. Ensures SKILL_Attack is present on the shadow, selects it left-hand. Then iterates all class skills of the owner, calls CanSummonPetType to filter, and AddSkills each eligible skill to the shadow at a scaled level via CalcEffectiveSkillLevel. Side-effect: populates the shadow's skill list to mirror owner's class skills.
+// Initialisation AI tick (Function0) for the Shadow Master summon. Resets nArgs[0]/[1] to 0 and nArgs[2] to 1. Looks up the owner player's Shadow Master skill level (aip8) and stores it in nArgs[2]. Ensures SKILL_ATTACK is present on the shadow, selects it left-hand. Then iterates all class skills of the owner, calls CanSummonPetType to filter, and AddSkills each eligible skill to the shadow at a scaled level via CalcEffectiveSkillLevel. Side-effect: populates the shadow's skill list to mirror owner's class skills.
 // 1.14d mac: 002aa3a7
 void __fastcall InitShadowMaster(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * pAiParam) {
     eD2Skills eSkill;
@@ -6507,12 +6507,12 @@ void __fastcall InitShadowMaster(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamS
     }
 
     int32_t nBaseSkillLevel = pAiGeneral->nArgs[2];
-    pOwnerSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, SKILL_Attack, -1);
+    pOwnerSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, SKILL_ATTACK, -1);
     if (!pOwnerSkill) {
-      D2Common::Skills::AddSkill(pUnit, SKILL_Attack, 1, 0, ".\\Ai\\AiThink4.cpp", 0xbee);
+      D2Common::Skills::AddSkill(pUnit, SKILL_ATTACK, 1, 0, ".\\Ai\\AiThink4.cpp", 0xbee);
     }
 
-    D2Common::Skills::SelectSkillLeft(pUnit, SKILL_Attack, -1);
+    D2Common::Skills::SelectSkillLeft(pUnit, SKILL_ATTACK, -1);
     D2Common::Skills::SelectSkillRight(pUnit, 0, -1);
     int nAiParam = 0x0;
     uint32_t nClassId = D2Common::Units::GetClassId(pOwner);
@@ -6552,12 +6552,12 @@ void __fastcall InitShadowMasterNoInit(::SGAMEDATA * pGame, ::UNIT * pUnit, D2Ai
       pAiGeneral->nArgs[2] = nSkillLevel;
     }
 
-    pOwnerSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, SKILL_Attack, -1);
+    pOwnerSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, SKILL_ATTACK, -1);
     if (!pOwnerSkill) {
-      D2Common::Skills::AddSkill(pUnit, SKILL_Attack, 1, 0, ".\\Ai\\AiThink4.cpp", 0xc1d);
+      D2Common::Skills::AddSkill(pUnit, SKILL_ATTACK, 1, 0, ".\\Ai\\AiThink4.cpp", 0xc1d);
     }
 
-    D2Common::Skills::SelectSkillLeft(pUnit, SKILL_Attack, -1);
+    D2Common::Skills::SelectSkillLeft(pUnit, SKILL_ATTACK, -1);
     D2Common::Skills::SelectSkillRight(pUnit, 0, -1);
 }
 
@@ -6898,7 +6898,7 @@ void __fastcall ThinkShadowMaster(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParam
         nAttackChance = 100;
       }
     }
-    if (bInCombat && (int)D2Common::Seed::UnitGetModuloFromSeed(pSeed, 100) < nAttackChance && CastSkillOnTarget(pGame, pOwner, pUnit, SKILL_Attack, bInCombat, pTarget, 0, 0, pAiParam)) {
+    if (bInCombat && (int)D2Common::Seed::UnitGetModuloFromSeed(pSeed, 100) < nAttackChance && CastSkillOnTarget(pGame, pOwner, pUnit, SKILL_ATTACK, bInCombat, pTarget, 0, 0, pAiParam)) {
       return;
     }
 
@@ -6964,7 +6964,7 @@ void __fastcall ThinkShadowMaster(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParam
     int nAuraStatBonus;
     nAuraStatBonus = 0;
     D2AiSkillCandidateStrc aSkillCandidates[48];
-    aSkillCandidates[0].eSkillId = SKILL_Attack;
+    aSkillCandidates[0].eSkillId = SKILL_ATTACK;
     aSkillCandidates[0].nScore = 0;
     aSkillCandidates[0].pTarget = pTarget;
     aSkillCandidates[0].nUnused0C = 0;
@@ -6985,23 +6985,23 @@ void __fastcall ThinkShadowMaster(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParam
         nResist = 0;
         switch (pSkillTxt->EType) {
           case ELEMENTAL_NONE:
-            nResist = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_damageresist, 0);
+            nResist = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, STATS_DAMAGERESIST, 0);
             break;
           case ELEMENTAL_FIRE:
-            nResist = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_fireresist, 0);
+            nResist = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, STATS_FIRERESIST, 0);
             break;
           case ELEMENTAL_LIGHTNING:
-            nResist = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_lightresist, 0);
+            nResist = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, STATS_LIGHTRESIST, 0);
             break;
           case ELEMENTAL_COLD:
           case ELEMENTAL_FREEZE:
-            nResist = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_coldresist, 0);
+            nResist = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, STATS_COLDRESIST, 0);
             break;
           case ELEMENTAL_POISON:
-            nResist = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_poisonresist, 0);
+            nResist = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, STATS_POISONRESIST, 0);
             break;
           case ELEMENTAL_MAGIC:
-            nResist = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_magicresist, 0);
+            nResist = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, STATS_MAGICRESIST, 0);
             break;
         }
         nBase += nResist / -10;
@@ -7240,7 +7240,7 @@ void __fastcall ThinkShadowMaster(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParam
     }
     if (pTarget) {
       BOOL bInMeleeRange = D2Common::Units::IsInMeleeRange(pUnit, pTarget, 0);
-      if (CastSkillOnTarget(pGame, pOwner, pUnit, SKILL_Attack, bInMeleeRange, pTarget, 0, 0, pAiParam)) {
+      if (CastSkillOnTarget(pGame, pOwner, pUnit, SKILL_ATTACK, bInMeleeRange, pTarget, 0, 0, pAiParam)) {
         return;
       }
     }
@@ -7291,7 +7291,7 @@ void __fastcall ThinkVines(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * 
       if (!nMovePriority) {
         if (pTarget) {
           bIsInTown = D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, UNIT_STATE_POISON);
-          if (bIsInTown || (nMovePriority = D2Common::Stats::StatsEx::StatsGetCurrentStat(pOwner, UNITSTAT_poisonresist, 0) , nMovePriority == 100)) {
+          if (bIsInTown || (nMovePriority = D2Common::Stats::StatsEx::StatsGetCurrentStat(pOwner, STATS_POISONRESIST, 0) , nMovePriority == 100)) {
             WalkTowardsUnitOffset(pGame, pUnit, pOwner, (uint8_t)pMonStats->aip[3][pGame->nDifficulty], 0);
             return;
           }
@@ -7360,14 +7360,14 @@ void __fastcall ThinkCycleOfLife(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamS
 
     switch (!pUnit ? -1 : UnitGetClass(pUnit)) {
       case 0x1aa: {
-        int nLife = D2Common::Stats::StatsEx::StatsGetCurrentStat(pOwner, UNITSTAT_hitpoints, 0); // steer-ok: the original reads the owner's life before its maximum
+        int nLife = D2Common::Stats::StatsEx::StatsGetCurrentStat(pOwner, STATS_HITPOINTS, 0); // steer-ok: the original reads the owner's life before its maximum
         if (nLife >= D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pOwner)) {
           bOwnerNeedsHeal = FALSE;
         }
         break;
       }
       case 0x1ab: {
-        int nMana = D2Common::Stats::StatsEx::StatsGetCurrentStat(pOwner, UNITSTAT_mana, 0); // steer-ok: the original reads the owner's mana before its maximum
+        int nMana = D2Common::Stats::StatsEx::StatsGetCurrentStat(pOwner, STATS_MANA, 0); // steer-ok: the original reads the owner's mana before its maximum
         if (nMana >= D2Common::Stats::StatsEx::GetMaxManaFromUnit(pOwner)) {
           bOwnerNeedsHeal = FALSE;
         }
@@ -8276,7 +8276,7 @@ void __fastcall ThinkAncientStatue(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPara
         if (!nQuestResult) {
           D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(D2Common::Units::UnitGetRoom(pUnit), nQuestResult);
           nTargetY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-          UnitCastSkill(pGame, pUnit, MMODE_ATTACK1, SKILL_MinionSpawner, nullptr, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), nTargetY);
+          UnitCastSkill(pGame, pUnit, MMODE_ATTACK1, SKILL_MINIONSPAWNER, nullptr, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), nTargetY);
           return;
         }
       }
@@ -8512,14 +8512,14 @@ void __fastcall SetClearFlags(D2AiParamStrc * pAiParam, uint32_t nFlags, int32_t
     pAiParam->ptAi->nArgs[1] &= ~nFlags;
 }
 
-// Callback invoked to spawn a Baal throne wave. Ensures SKILL_BaalMonsterSpawn is present on pUnit, sets its nPar1 to nMonsterPresetId, then fires UnitCastSkill in mode 10 at the unit's own position +13 Y (spawning monsters at that location). Increments pMonsterAiGeneral->nArgs[0] (wave counter), records next-wave frame in nArgs[2] (currentFrame+100), and toggles nArgs[1] bit-1 on then off (transient spawn-in-progress flag).
+// Callback invoked to spawn a Baal throne wave. Ensures SKILL_BAALMONSTERSPAWN is present on pUnit, sets its nPar1 to nMonsterPresetId, then fires UnitCastSkill in mode 10 at the unit's own position +13 Y (spawning monsters at that location). Increments pMonsterAiGeneral->nArgs[0] (wave counter), records next-wave frame in nArgs[2] (currentFrame+100), and toggles nArgs[1] bit-1 on then off (transient spawn-in-progress flag).
 // 1.14d mac: 002afe11
 void __fastcall BaalThroneClearFunc(::UNIT * pUnit, int32_t nMonsterPresetId, D2AiParamStrc * pAiParam) {
     void* nPosX;
     int nPosY;
     int32_t nErrorCode;
-    D2Common::Skills::AddSkill(pUnit, SKILL_BaalMonsterSpawn, 1, 0, ".\\Ai\\AiThink4.cpp", 0x1700);
-    D2SkillStrc* pSkill = D2Common::Skills::GetSkillByEnum(pUnit, SKILL_BaalMonsterSpawn);
+    D2Common::Skills::AddSkill(pUnit, SKILL_BAALMONSTERSPAWN, 1, 0, ".\\Ai\\AiThink4.cpp", 0x1700);
+    D2SkillStrc* pSkill = D2Common::Skills::GetSkillByEnum(pUnit, SKILL_BAALMONSTERSPAWN);
     if (!pSkill) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1702);
       exit(-1);
@@ -8545,7 +8545,7 @@ void __fastcall BaalThroneClearFunc(::UNIT * pUnit, int32_t nMonsterPresetId, D2
       nErrorCode = 0;
     }
 
-    UnitCastSkill(pGame, pUnit, MMODE_SKILL3, SKILL_BaalMonsterSpawn, nullptr, nErrorCode, nPosY + 0xd);
+    UnitCastSkill(pGame, pUnit, MMODE_SKILL3, SKILL_BAALMONSTERSPAWN, nullptr, nErrorCode, nPosY + 0xd);
     pAiParam->ptAi->nArgs[0]++;
     pAiParam->ptAi->nArgs[2] = pGame->dwGameFrame + 100;
     pAiParam->ptAi->nArgs[1] |= 2;
@@ -8611,7 +8611,7 @@ void __fastcall ThinkBaalThrone(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamSt
           }
         }
 
-        UnitCastSkill(pGame, pUnit, MMODE_SKILL3, SKILL_BaalCorpseExplode, pUnit, 0, 0);
+        UnitCastSkill(pGame, pUnit, MMODE_SKILL3, SKILL_BAALCORPSEEXPLODE, pUnit, 0, 0);
         pAiParam->ptAi->nArgs[1] |= 1;
         pAiParam->ptAi->nArgs[2] = pGame->dwGameFrame + 250;
         UNIT::SUnit::InitUpdateEventAttachEventSound(pUnit, 0x10, nullptr);
@@ -8626,7 +8626,7 @@ void __fastcall ThinkBaalThrone(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamSt
         if (pStatsEx) {
           D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit, pStatsEx, 1);
           D2Common::Stats::StatsEx::SetState(pStatsEx, UNIT_STATE_CHANGECLASS);
-          D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_shortparam1, 0x22f, 0);
+          D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_SHORTPARAM1, 0x22f, 0);
         }
 
         PlanNextAiMove(pGame, pUnit, 5);
@@ -8707,7 +8707,7 @@ void __fastcall ThinkBaalToStairs(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParam
     return;
 }
 
-// Baal's taunt AI tick. If the target is in Neutral mode, increments nArgs[0] and casts SKILL_BaalTaunt once the counter exceeds the MonStats TreasureClass threshold; then resets nArgs[0]. If the target is outside the outer range threshold, teleports Baal adjacent to the target via RelocateUnit. Falls back to ResetCombatTargetAndIdle if within a close band but no action triggered, otherwise calls PlanNextAiMove(0x19).
+// Baal's taunt AI tick. If the target is in Neutral mode, increments nArgs[0] and casts SKILL_BAALTAUNT once the counter exceeds the MonStats TreasureClass threshold; then resets nArgs[0]. If the target is outside the outer range threshold, teleports Baal adjacent to the target via RelocateUnit. Falls back to ResetCombatTargetAndIdle if within a close band but no action triggered, otherwise calls PlanNextAiMove(0x19).
 // 1.14d mac: 002b050a
 void __fastcall ThinkBaalTaunt(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * pAiParam) {
     ::UNIT* pTarget = pAiParam->pTarget;
@@ -8733,7 +8733,7 @@ void __fastcall ThinkBaalTaunt(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStr
       if (!bTargetNeutral || bTaunt) {
         pAiParam->ptAi->nArgs[0] = 0;
         if (bTaunt) {
-          UnitCastSkill(pGame, pUnit, MMODE_ATTACK1, SKILL_BaalTaunt, pTarget, 0, 0);
+          UnitCastSkill(pGame, pUnit, MMODE_ATTACK1, SKILL_BAALTAUNT, pTarget, 0, 0);
           return;
         }
       }
@@ -8848,7 +8848,7 @@ void __fastcall ThinkPutridDefiler(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPara
     if (pTarget) {
       BOOL bInMeleeRange = D2Common::Units::IsInMeleeRange(pUnit, pTarget, 0);
       if (bInMeleeRange) {
-        UnitCastSkill(pGame, pUnit, MMODE_SKILL1, SKILL_Impregnate, pTarget, 0, 0);
+        UnitCastSkill(pGame, pUnit, MMODE_SKILL1, SKILL_IMPREGNATE, pTarget, 0, 0);
         return;
       }
 

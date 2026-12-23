@@ -38,7 +38,7 @@ int32_t NewGroundGold(::SGAMEDATA * pGame, const std::vector<uint32_t> & aBefore
         }
         UNIT * pItem = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nGuid);
         if (!bOld && pItem && D2Common::Units::UnitGetRoom(pItem)) {
-            nGold += Stat(pItem, UNITSTAT_gold);
+            nGold += Stat(pItem, STATS_GOLD);
         }
     }
     return nGold;
@@ -60,16 +60,16 @@ TEST_CASE("d2game items3: 0x16 to the pack picks gold up to the level's gold lim
     ::SGAMEDATA * pGame = tPlayer.pGame;
     UNIT * pUnit = tPlayer.pUnit;
     const std::vector<uint32_t> aBefore = D2GamePlayersTest::UnitGuids(pGame, UNIT_ITEM);
-    SetStat(pUnit, UNITSTAT_gold, 0);
+    SetStat(pUnit, STATS_GOLD, 0);
     // GetInventoryGoldLimit: 10000 per character level; a new character is level 1.
-    REQUIRE(Stat(pUnit, UNITSTAT_level) == 1);
+    REQUIRE(Stat(pUnit, STATS_LEVEL) == 1);
 
     UNIT * pPile = GoldPile(pUnit, 2500);
     REQUIRE(pPile != nullptr);
     const uint32_t nPile = UnitGetId(pPile);
     // [op][unit type][guid][0]: to the pack. The pile goes away and its gold is the player's.
     CHECK(Send(tPlayer, Pkt(0x16).U32(UNIT_ITEM).U32(nPile).U32(0)) == kOk);
-    CHECK(Stat(pUnit, UNITSTAT_gold) == 2500);
+    CHECK(Stat(pUnit, STATS_GOLD) == 2500);
     CHECK(D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nPile) == nullptr);
     CHECK(NewGroundGold(pGame, aBefore) == 0);
 
@@ -78,7 +78,7 @@ TEST_CASE("d2game items3: 0x16 to the pack picks gold up to the level's gold lim
     REQUIRE(pPile != nullptr);
     const uint32_t nPile2 = UnitGetId(pPile);
     CHECK(Send(tPlayer, Pkt(0x16).U32(UNIT_ITEM).U32(nPile2).U32(0)) == kOk);
-    CHECK(Stat(pUnit, UNITSTAT_gold) == 10000);
+    CHECK(Stat(pUnit, STATS_GOLD) == 10000);
     CHECK(D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nPile2) == nullptr);
     CHECK(NewGroundGold(pGame, aBefore) == 1500);
     D2GamePlayersTest::RemoveGroundItemsExcept(pGame, aBefore);
@@ -99,19 +99,19 @@ TEST_CASE("d2game items3: a broken weapon is restored to full durability by the 
     // BreakItem: the broken flag and no durability.
     IMode::BreakItem(pGame, pUnit, pWeapon);
     CHECK(Flag(pWeapon, ITEM_FLAG_BROKEN));
-    CHECK(Stat(pWeapon, UNITSTAT_durability) == 0);
+    CHECK(Stat(pWeapon, STATS_DURABILITY) == 0);
 
     // RepairItem finds it broken and hands it to ProcessItemFlags: restored, not broken, the item's
     // maximum durability back.
     D2Game::UNIT::SUNITNPC::RepairItem(pGame, pWeapon, pUnit);
     CHECK_FALSE(Flag(pWeapon, ITEM_FLAG_BROKEN));
     CHECK(Flag(pWeapon, ITEM_FLAG_RESTORED));
-    CHECK(Stat(pWeapon, UNITSTAT_durability) == nMax);
+    CHECK(Stat(pWeapon, STATS_DURABILITY) == nMax);
 
     // A worn but unbroken item: RepairItem sets the durability to the maximum directly.
-    SetStat(pWeapon, UNITSTAT_durability, 1);
+    SetStat(pWeapon, STATS_DURABILITY, 1);
     D2Game::UNIT::SUNITNPC::RepairItem(pGame, pWeapon, pUnit);
-    CHECK(Stat(pWeapon, UNITSTAT_durability) == nMax);
+    CHECK(Stat(pWeapon, STATS_DURABILITY) == nMax);
 }
 
 TEST_CASE("d2game items3: the replenish stats add one durability or one quantity per timer") {
@@ -126,22 +126,22 @@ TEST_CASE("d2game items3: the replenish stats add one durability or one quantity
     REQUIRE(nMax > 2);
 
     // No item_replenish_durability: sReplenishItemStat returns at once, nothing changes.
-    SetStat(pWeapon, UNITSTAT_durability, nMax - 2);
+    SetStat(pWeapon, STATS_DURABILITY, nMax - 2);
     IMode::ReplenishItem(pGame, pWeapon);
-    CHECK(Stat(pWeapon, UNITSTAT_durability) == nMax - 2);
+    CHECK(Stat(pWeapon, STATS_DURABILITY) == nMax - 2);
     // With the stat: one point per call, never past the maximum.
-    SetStat(pWeapon, UNITSTAT_item_replenish_durability, 10);
+    SetStat(pWeapon, STATS_ITEM_REPLENISH_DURABILITY, 10);
     IMode::ReplenishItem(pGame, pWeapon);
-    CHECK(Stat(pWeapon, UNITSTAT_durability) == nMax - 1);
+    CHECK(Stat(pWeapon, STATS_DURABILITY) == nMax - 1);
     IMode::ReplenishItem(pGame, pWeapon);
-    CHECK(Stat(pWeapon, UNITSTAT_durability) == nMax);
+    CHECK(Stat(pWeapon, STATS_DURABILITY) == nMax);
     IMode::ReplenishItem(pGame, pWeapon);
-    CHECK(Stat(pWeapon, UNITSTAT_durability) == nMax);
+    CHECK(Stat(pWeapon, STATS_DURABILITY) == nMax);
     // A broken item is skipped for durability (CheckItemFlag ITEM_FLAG_BROKEN first).
     IMode::BreakItem(pGame, pUnit, pWeapon);
     IMode::ReplenishItem(pGame, pWeapon);
-    CHECK(Stat(pWeapon, UNITSTAT_durability) == 0);
-    SetStat(pWeapon, UNITSTAT_item_replenish_durability, 0);
+    CHECK(Stat(pWeapon, STATS_DURABILITY) == 0);
+    SetStat(pWeapon, STATS_ITEM_REPLENISH_DURABILITY, 0);
     D2Game::UNIT::SUNITNPC::RepairItem(pGame, pWeapon, pUnit);
 
     // A quiver (stackable, items.txt aqv maxstack 350) refills its quantity the same way.
@@ -149,12 +149,12 @@ TEST_CASE("d2game items3: the replenish stats add one durability or one quantity
     REQUIRE(pQuiver != nullptr);
     REQUIRE(CItems::IsStackable(pQuiver));
     CHECK(CItems::GetMaxStack(pQuiver) == 350);
-    SetStat(pQuiver, UNITSTAT_quantity, 349);
-    SetStat(pQuiver, UNITSTAT_item_replenish_quantity, 5);
+    SetStat(pQuiver, STATS_QUANTITY, 349);
+    SetStat(pQuiver, STATS_ITEM_REPLENISH_QUANTITY, 5);
     IMode::ReplenishItem(pGame, pQuiver);
-    CHECK(Stat(pQuiver, UNITSTAT_quantity) == 350);
+    CHECK(Stat(pQuiver, STATS_QUANTITY) == 350);
     IMode::ReplenishItem(pGame, pQuiver);
-    CHECK(Stat(pQuiver, UNITSTAT_quantity) == 350);
+    CHECK(Stat(pQuiver, STATS_QUANTITY) == 350);
     d2game_items::FreeItem(pQuiver);
 }
 

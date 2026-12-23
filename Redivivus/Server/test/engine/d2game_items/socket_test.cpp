@@ -99,11 +99,11 @@ TEST_CASE("d2game items: a chipped amethyst adds 40 attack rating to a weapon") 
     // Arreat Summit gem table: chipped amethyst, weapon +40 to attack rating.
     UNIT * pSword = SocketedItem(tHero.pPlayer, "lsd", 1);
     REQUIRE(pSword != nullptr);
-    const int32_t nBefore = Stat(pSword, UNITSTAT_tohit);
+    const int32_t nBefore = Stat(pSword, STATS_TOHIT);
     UNIT * pGem = OnCursor(tHero.pPlayer, "gcv");
     REQUIRE(pGem != nullptr);
     REQUIRE(Socket(tHero.pPlayer, pGem, pSword));
-    CHECK(Stat(pSword, UNITSTAT_tohit) - nBefore == 40);
+    CHECK(Stat(pSword, STATS_TOHIT) - nBefore == 40);
 }
 
 TEST_CASE("d2game items: Tal then Eth in two-socket body armor makes the Stealth runeword") {

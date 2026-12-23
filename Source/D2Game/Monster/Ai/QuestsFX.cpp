@@ -331,7 +331,7 @@ void __fastcall MephistoSpawnDeathMissile(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2SkillArgStrc sSkillArg;
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nFlags = 0x8000;
-    sSkillArg.nMissileTxtNo = MISSILE_Mephistodeathcontrol;
+    sSkillArg.nMissileTxtNo = MISSILE_MEPHISTODEATHCONTROL;
     sSkillArg.pOwner = pUnit;
     sSkillArg.pMissile = pUnit;
     sSkillArg.nSkillLevel = 1;
@@ -374,10 +374,10 @@ void __fastcall QuestFxRadamentDeath(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       nPosX = 0;
     }
 
-    SKILLS::SkillsServer::CreateMissileAtTarget(pGame, pUnit, SKILL_Attack, 1, MISSILE_Radamentdeath, nPosX, nPosY);
+    SKILLS::SkillsServer::CreateMissileAtTarget(pGame, pUnit, SKILL_ATTACK, 1, MISSILE_RADAMENTDEATH, nPosX, nPosY);
 }
 
-// Finds object 0x182 (Uber Tristram pentagram) in neighboring rooms and fires a MISSILE_Orbmist at it. Sets the missile's target X to the object's GUID and clears the room's portal flag. If missile creation fails and the object is in Death mode, schedules an object respawn event.
+// Finds object 0x182 (Uber Tristram pentagram) in neighboring rooms and fires a MISSILE_ORBMIST at it. Sets the missile's target X to the object's GUID and clears the room's portal flag. If missile creation fails and the object is in Death mode, schedules an object respawn event.
 // 1.14d mac: 002459d1
 void __fastcall BossLaunchOrbAtObject(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2SkillArgStrc sSkillArg;
@@ -391,7 +391,7 @@ void __fastcall BossLaunchOrbAtObject(::SGAMEDATA * pGame, ::UNIT * pUnit) {
 
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nFlags = 0x420;
-    sSkillArg.nMissileTxtNo = MISSILE_Orbmist;
+    sSkillArg.nMissileTxtNo = MISSILE_ORBMIST;
     sSkillArg.pOwner = pUnit;
     sSkillArg.pMissile = pUnit;
     eObjectUnitType = UnitGetType(pPentagram);

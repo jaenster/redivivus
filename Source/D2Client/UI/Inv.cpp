@@ -1472,14 +1472,14 @@ static void __stdcall sFormatQuantityText(D2ItemsTxt * pQualityRecord, uint16_t 
     wszNumBuffer[9] = 0;
     uint16_t* pwColorPrefix = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b);
     uint16_t* pwColorSuffix = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e);
-    int nQuantity = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_quantity, 0);
+    int nQuantity = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_QUANTITY, 0);
     if (nQuantity <= 0) {
       return;
     }
 
     uint16_t* pwLocaleStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xd86);
     D2Lang::Unicode::UNISYS::strcpy(wszText, pwLocaleStr);
-    nQuantity = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_quantity, 0);
+    nQuantity = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_QUANTITY, 0);
     Storm::Source::SSTR::SStrPrintf(szNumBuffer, 10, "%ld", (long)nQuantity);
     D2Lang::Unicode::UNISYS::win2Unicode(wszNumBuffer, szNumBuffer, _countof(wszNumBuffer) - 1);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pwColorPrefix);
@@ -1519,14 +1519,14 @@ static void sFormatDurabilityText(uint16_t * wszText, ::UNIT * pUnit) {
     }
 
     int32_t bHasDurabilityBonus = 0;
-    nDurabilityBonus = D2Common::Stats::StatsEx::GetStatBonusFromLists(pUnit, UNITSTAT_item_maxdurability_percent, 0);
+    nDurabilityBonus = D2Common::Stats::StatsEx::GetStatBonusFromLists(pUnit, STATS_ITEM_MAXDURABILITY_PERCENT, 0);
     if (nDurabilityBonus) {
       bHasDurabilityBonus = 1;
     }
 
     uint16_t* pwLabelStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xd81);
     D2Lang::Unicode::UNISYS::strcpy(wszText, pwLabelStr);
-    int nCurDurability = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_durability, 0);
+    int nCurDurability = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_DURABILITY, 0);
     Storm::Source::SSTR::SStrPrintf(szNumBuffer, 10, "%i", nCurDurability);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pwColorPrefix);
     D2Lang::Unicode::UNISYS::win2Unicode(wszNumBuf, szNumBuffer, _countof(wszNumBuf) - 1);
@@ -1668,8 +1668,8 @@ static void __stdcall sCalcWeaponDamageRange(::UNIT * pUnit, eD2UnitStat eMinDmg
       nMaxDamage = nMinDamage;
     }
 
-    int nMaxDamageByTime = D2Common::Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_item_maxdamage_bytime, 0);
-    if (nMaxDamageByTime && (int)UNITSTAT_item_maxdamage_bytime < D2Common::ITEMS::Items::sgptDataTable->nNumStats && &D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost[UNITSTAT_item_maxdamage_bytime] && pUnit->pDrlgAct) {
+    int nMaxDamageByTime = D2Common::Stats::StatsEx::StatsGetCurrentStat(pItem, STATS_ITEM_MAXDAMAGE_BYTIME, 0);
+    if (nMaxDamageByTime && (int)STATS_ITEM_MAXDAMAGE_BYTIME < D2Common::ITEMS::Items::sgptDataTable->nNumStats && &D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost[STATS_ITEM_MAXDAMAGE_BYTIME] && pUnit->pDrlgAct) {
       int nBaseTime = 0;
       int nPeriod = D2Common::Environment::DrlgEnvGetPeriodOfDayFromAct(pUnit->pDrlgAct, &nBaseTime);
       int nTimeBonus = D2Common::ITEMS::ItemMods::GetByTimeAdjustment(nMaxDamageByTime, nPeriod, nBaseTime, nullptr, nullptr, nullptr);
@@ -1679,8 +1679,8 @@ static void __stdcall sCalcWeaponDamageRange(::UNIT * pUnit, eD2UnitStat eMinDmg
       }
     }
 
-    int nMaxDamagePercentByTime = D2Common::Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_item_maxdamage_percent_bytime, 0);
-    if (nMaxDamagePercentByTime && (int)UNITSTAT_item_maxdamage_percent_bytime < D2Common::ITEMS::Items::sgptDataTable->nNumStats && &D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost[UNITSTAT_item_maxdamage_percent_bytime] && pUnit->pDrlgAct) {
+    int nMaxDamagePercentByTime = D2Common::Stats::StatsEx::StatsGetCurrentStat(pItem, STATS_ITEM_MAXDAMAGE_PERCENT_BYTIME, 0);
+    if (nMaxDamagePercentByTime && (int)STATS_ITEM_MAXDAMAGE_PERCENT_BYTIME < D2Common::ITEMS::Items::sgptDataTable->nNumStats && &D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost[STATS_ITEM_MAXDAMAGE_PERCENT_BYTIME] && pUnit->pDrlgAct) {
       int nBaseTime = 0;
       int nPeriod = D2Common::Environment::DrlgEnvGetPeriodOfDayFromAct(pUnit->pDrlgAct, &nBaseTime);
       int nTimeBonus = D2Common::ITEMS::ItemMods::GetByTimeAdjustment(nMaxDamagePercentByTime, nPeriod, nBaseTime, nullptr, nullptr, nullptr);
@@ -1780,7 +1780,7 @@ void __stdcall PrintfBuffer(::UNIT * pUnit, uint16_t * wszText) {
       uint16_t wszTwoHand[128];
       uint16_t wszOneHand[128];
 
-      sCalcWeaponDamageRange(pPlayer, UNITSTAT_secondary_mindamage, UNITSTAT_secondary_maxdamage, &nMinDamage, &nMaxDamage, &bModified, pUnit);
+      sCalcWeaponDamageRange(pPlayer, STATS_SECONDARY_MINDAMAGE, STATS_SECONDARY_MAXDAMAGE, &nMinDamage, &nMaxDamage, &bModified, pUnit);
       for (int i = 0; i < (int)_countof(wszTwoHand); i++) {
         wszTwoHand[i] = L'\0';
       }
@@ -1802,7 +1802,7 @@ void __stdcall PrintfBuffer(::UNIT * pUnit, uint16_t * wszText) {
       D2Lang::Unicode::UNISYS::toUnicode(wszTwoHand, wszValue);
       D2Lang::Unicode::UNISYS::toUnicode(wszTwoHand, pwszNewLine);
 
-      sCalcWeaponDamageRange(pPlayer, UNITSTAT_mindamage, UNITSTAT_maxdamage, &nMinDamage, &nMaxDamage, &bModified, pUnit);
+      sCalcWeaponDamageRange(pPlayer, STATS_MINDAMAGE, STATS_MAXDAMAGE, &nMinDamage, &nMaxDamage, &bModified, pUnit);
       for (int i = 0; i < (int)_countof(wszOneHand); i++) {
         wszOneHand[i] = L'\0';
       }
@@ -1831,10 +1831,10 @@ void __stdcall PrintfBuffer(::UNIT * pUnit, uint16_t * wszText) {
     } else {
       uint16_t wStringId;
       if (D2Common::ITEMS::Items::IsTwoHanded(pUnit)) {
-        sCalcWeaponDamageRange(pPlayer, UNITSTAT_secondary_mindamage, UNITSTAT_secondary_maxdamage, &nMinDamage, &nMaxDamage, &bModified, pUnit);
+        sCalcWeaponDamageRange(pPlayer, STATS_SECONDARY_MINDAMAGE, STATS_SECONDARY_MAXDAMAGE, &nMinDamage, &nMaxDamage, &bModified, pUnit);
         wStringId = 0xd8a;
       } else {
-        sCalcWeaponDamageRange(pPlayer, UNITSTAT_mindamage, UNITSTAT_maxdamage, &nMinDamage, &nMaxDamage, &bModified, pUnit);
+        sCalcWeaponDamageRange(pPlayer, STATS_MINDAMAGE, STATS_MAXDAMAGE, &nMinDamage, &nMaxDamage, &bModified, pUnit);
         wStringId = 0xd89;
       }
       if (nMaxDamage <= nMinDamage + 1) {
@@ -1860,10 +1860,10 @@ void __stdcall PrintfBuffer(::UNIT * pUnit, uint16_t * wszText) {
     }
 
     bModified = 0;
-    if (D2Common::Stats::StatsEx::GetStatBonusFromLists(pUnit, UNITSTAT_item_mindamage_percent, 0)
-        || D2Common::Stats::StatsEx::GetStatBonusFromLists(pUnit, UNITSTAT_item_maxdamage_percent, 0)
-        || D2Common::Stats::StatsEx::GetStatBonusFromLists(pUnit, UNITSTAT_item_throw_mindamage, 0)
-        || D2Common::Stats::StatsEx::GetStatBonusFromLists(pUnit, UNITSTAT_item_throw_maxdamage, 0)) {
+    if (D2Common::Stats::StatsEx::GetStatBonusFromLists(pUnit, STATS_ITEM_MINDAMAGE_PERCENT, 0)
+        || D2Common::Stats::StatsEx::GetStatBonusFromLists(pUnit, STATS_ITEM_MAXDAMAGE_PERCENT, 0)
+        || D2Common::Stats::StatsEx::GetStatBonusFromLists(pUnit, STATS_ITEM_THROW_MINDAMAGE, 0)
+        || D2Common::Stats::StatsEx::GetStatBonusFromLists(pUnit, STATS_ITEM_THROW_MAXDAMAGE, 0)) {
       bModified = 1;
     }
 
@@ -1875,7 +1875,7 @@ void __stdcall PrintfBuffer(::UNIT * pUnit, uint16_t * wszText) {
 
       D2Lang::Unicode::UNISYS::strcpy(wszLine, D2Lang::StrTable::strtable::StrGetStringByIndex(0xd8b));
       ui::AppendAsWideChar(wszLine, 0);
-      sCalcWeaponDamageRange(pPlayer, UNITSTAT_item_throw_mindamage, UNITSTAT_item_throw_maxdamage, &nMinDamage, &nMaxDamage, &bModified, pUnit);
+      sCalcWeaponDamageRange(pPlayer, STATS_ITEM_THROW_MINDAMAGE, STATS_ITEM_THROW_MAXDAMAGE, &nMinDamage, &nMaxDamage, &bModified, pUnit);
       Storm::Source::SSTR::SStrPrintf(szValue, sizeof(szValue), "%i", nMinDamage);
       D2Lang::Unicode::UNISYS::win2Unicode(wszValue, szValue, 9);
       const int nColor = bModified ? 3 : 0;
@@ -1904,7 +1904,7 @@ static void __stdcall sFormatBlockChanceText(uint16_t * wszText, D2ItemsTxt * pI
     char szNumBuffer[32];
     uint16_t wszNumBuffer[32];
     int nBlockChance;
-    nBlockChance = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_toblock, 0);
+    nBlockChance = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_TOBLOCK, 0);
     ::UNIT* pPlayerUnit_lcl;
     pPlayerUnit_lcl = UNIT::Player::GetPlayerUnitUI();
     if (pPlayerUnit_lcl) {
@@ -1917,7 +1917,7 @@ static void __stdcall sFormatBlockChanceText(uint16_t * wszText, D2ItemsTxt * pI
       }
 
       nBlockChance += (uint32_t)pCharStats->BlockFactor;
-      pSkill = D2Common::Skills::GetSkillByEnum(pPlayerUnit_lcl, SKILL_HolyShield);
+      pSkill = D2Common::Skills::GetSkillByEnum(pPlayerUnit_lcl, SKILL_HOLYSHIELD);
       if (pSkill) {
         eHolyShieldState = D2Common::DATATBLS::ItemStats::StatsGetState(pPlayerUnit_lcl, UNIT_STATE_HOLYSHIELD);
         if (eHolyShieldState) {
@@ -1980,7 +1980,7 @@ static void __stdcall sFormatDefenseRangeText(::UNIT * pUnit, D2ItemsTxt * pStat
     if (D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_AnyShield)) {
       nStringId = 0xd8c;
       ::UNIT* pPlayer = UNIT::Player::UnitGetControlUnit();
-      D2SkillStrc* pSkill = D2Common::Skills::GetSkillByEnum(pPlayer, SKILL_HolyShield);
+      D2SkillStrc* pSkill = D2Common::Skills::GetSkillByEnum(pPlayer, SKILL_HOLYSHIELD);
       if (pSkill && D2Common::DATATBLS::ItemStats::StatsGetState(pPlayer, UNIT_STATE_HOLYSHIELD)) {
         int nSkillLevel = D2Common::Skills::GetSkillLevel(pPlayer, pSkill, 1);
         nMinDefense += D2Common::Skills::CalcMinDamage(pPlayer, 0x75, nSkillLevel, 1) >> 8;
@@ -2042,12 +2042,12 @@ void __stdcall FormatArmorClassText(::UNIT * pUnit, ::UNIT * pUnit2, uint16_t * 
     }
 
     BOOL bIsModified = FALSE;
-    if (D2Common::Stats::StatsEx::GetUnitStat(pUnit2, UNITSTAT_armorclass, 0) != nArmorClass) {
+    if (D2Common::Stats::StatsEx::GetUnitStat(pUnit2, STATS_ARMORCLASS, 0) != nArmorClass) {
       bIsModified = TRUE;
     }
 
-    int nArmorByTime = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit2, UNITSTAT_item_armor_bytime, 0);
-    if (nArmorByTime && (int)UNITSTAT_item_armor_bytime < D2Common::ITEMS::Items::sgptDataTable->nNumStats && &D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost[UNITSTAT_item_armor_bytime] && pUnit->pDrlgAct) {
+    int nArmorByTime = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit2, STATS_ITEM_ARMOR_BYTIME, 0);
+    if (nArmorByTime && (int)STATS_ITEM_ARMOR_BYTIME < D2Common::ITEMS::Items::sgptDataTable->nNumStats && &D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost[STATS_ITEM_ARMOR_BYTIME] && pUnit->pDrlgAct) {
       int nBaseTime = 0;
       int nPeriod = D2Common::Environment::DrlgEnvGetPeriodOfDayFromAct(pUnit->pDrlgAct, &nBaseTime);
       int nTimeBonus = D2Common::ITEMS::ItemMods::GetByTimeAdjustment(nArmorByTime, nPeriod, nBaseTime, nullptr, nullptr, nullptr);
@@ -2057,8 +2057,8 @@ void __stdcall FormatArmorClassText(::UNIT * pUnit, ::UNIT * pUnit2, uint16_t * 
       }
     }
 
-    int nArmorPercentByTime = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit2, UNITSTAT_item_armorpercent_bytime, 0);
-    if (nArmorPercentByTime && (int)UNITSTAT_item_armorpercent_bytime < D2Common::ITEMS::Items::sgptDataTable->nNumStats && &D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost[UNITSTAT_item_armorpercent_bytime] && pUnit->pDrlgAct) {
+    int nArmorPercentByTime = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit2, STATS_ITEM_ARMORPERCENT_BYTIME, 0);
+    if (nArmorPercentByTime && (int)STATS_ITEM_ARMORPERCENT_BYTIME < D2Common::ITEMS::Items::sgptDataTable->nNumStats && &D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost[STATS_ITEM_ARMORPERCENT_BYTIME] && pUnit->pDrlgAct) {
       int nBaseTime = 0;
       int nPeriod = D2Common::Environment::DrlgEnvGetPeriodOfDayFromAct(pUnit->pDrlgAct, &nBaseTime);
       int nTimeBonus = D2Common::ITEMS::ItemMods::GetByTimeAdjustment(nArmorPercentByTime, nPeriod, nBaseTime, nullptr, nullptr, nullptr);
@@ -2080,7 +2080,7 @@ void __stdcall FormatArmorClassText(::UNIT * pUnit, ::UNIT * pUnit2, uint16_t * 
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pwColorSuffix);
 }
 
-// Appends quantity text to item tooltip for stackable items (arrows, bolts, keys, etc.). Checks item's quantity stat (UNITSTAT_quantity) or max stack size, formats the number, and appends it to the output buffer with proper separators.
+// Appends quantity text to item tooltip for stackable items (arrows, bolts, keys, etc.). Checks item's quantity stat (STATS_QUANTITY) or max stack size, formats the number, and appends it to the output buffer with proper separators.
 static void sAppendQuanity(uint16_t * wszText, ::UNIT * pUnit) {
     uint16_t wszTempBuffer[10];
     char PrintfBuffer[12];
@@ -2096,7 +2096,7 @@ static void sAppendQuanity(uint16_t * wszText, ::UNIT * pUnit) {
     wszTempBuffer[9] = 0;
     uint16_t* pwColorPrefix = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b);
     uint16_t* wszText2 = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e);
-    int nQuantity = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_quantity, 0);
+    int nQuantity = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_QUANTITY, 0);
     if (nQuantity <= 0) {
       nQuantity = D2Common::ITEMS::Items::GetMaxStack(pUnit);
       if (nQuantity <= 0) {
@@ -2105,7 +2105,7 @@ static void sAppendQuanity(uint16_t * wszText, ::UNIT * pUnit) {
     }
 
     D2Lang::Unicode::UNISYS::strcpy(wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0xd86));
-    nQuantity = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_quantity, 0);
+    nQuantity = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_QUANTITY, 0);
     Storm::Source::SSTR::SStrPrintf(PrintfBuffer, 10, "%ld", (long)nQuantity);
     D2Lang::Unicode::UNISYS::win2Unicode(wszTempBuffer, PrintfBuffer, _countof(wszTempBuffer) - 1);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pwColorPrefix);
@@ -2315,7 +2315,7 @@ static void __stdcall sFormatAttackSpeedText(uint16_t * wszText, ::UNIT * pUnit)
     ::UNIT* pPlayer = UNIT::Player::UnitGetControlUnit();
     int nWeaponSpeed = D2Common::ITEMS::Items::CalcWeaponAttackSpeed(pPlayer, pUnit);
     BOOL bHasFasterAttack = 0;
-    if (D2Common::Stats::StatsEx::GetStatBonusFromLists(pUnit, UNITSTAT_item_fasterattackrate, 0)) {
+    if (D2Common::Stats::StatsEx::GetStatBonusFromLists(pUnit, STATS_ITEM_FASTERATTACKRATE, 0)) {
       bHasFasterAttack = 1;
     }
 
@@ -3614,7 +3614,7 @@ void __stdcall PanelClearInvMousePosition() {
     gnInvMouseY = 0;
 }
 
-// Draws gold amount and coin icon in inventory UI for three contexts: stash (param=0), inventory (param=1), and trade (param=2). Retrieves player's gold from appropriate stat (UNITSTAT_goldbank for stash, UNITSTAT_gold for inventory), formats the number, renders text and animated coin icon at context-specific screen coordinates.
+// Draws gold amount and coin icon in inventory UI for three contexts: stash (param=0), inventory (param=1), and trade (param=2). Retrieves player's gold from appropriate stat (STATS_GOLDBANK for stash, STATS_GOLD for inventory), formats the number, renders text and animated coin icon at context-specific screen coordinates.
 void __fastcall DrawGold(int32_t nGoldPanelMode) {
     const int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
     D2GfxDataStrc sGfxData;
@@ -3629,7 +3629,7 @@ void __fastcall DrawGold(int32_t nGoldPanelMode) {
     uint32_t nCoinFrame;
     switch (nGoldPanelMode) {
       case 0:
-        nGoldAmount = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), UNITSTAT_goldbank, 0);
+        nGoldAmount = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), STATS_GOLDBANK, 0);
         nTextX = gnPanelOffsetX + 0xa5;
         if (GAME::Game::CheckExpansion()) {
           nTextY = ScreenSizeY + gnPanelOffsetY - 0x1b8;
@@ -3652,7 +3652,7 @@ void __fastcall DrawGold(int32_t nGoldPanelMode) {
         break;
 
       case 1:
-        nGoldAmount = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), UNITSTAT_gold, 0);
+        nGoldAmount = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), STATS_GOLD, 0);
         nTextX = ui::ScreenSizeX - gnPanelOffsetX - 0xd4;
         nTextY = ScreenSizeY + gnPanelOffsetY - 0x48;
         nCoinY = ScreenSizeY + gnPanelOffsetY - 0x45;
@@ -3661,7 +3661,7 @@ void __fastcall DrawGold(int32_t nGoldPanelMode) {
         break;
 
       default:
-        nGoldAmount = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), UNITSTAT_goldbank, 0);
+        nGoldAmount = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), STATS_GOLDBANK, 0);
         nTextX = D2Win::Src::D2WinFont::DrawText0(D2Lang::StrTable::strtable::StrGetStringByIndex(0xcf3)) + gnPanelOffsetX + 0x15;
         nTextY = ScreenSizeY + gnPanelOffsetY - 0x6a;
         nCoinX = 0;
@@ -4199,7 +4199,7 @@ void __stdcall FreeShopTabImages() {
 // 1.14d mac: 000b7e0b
 void __fastcall InitTradeMode(int32_t nTradeMode) {
     if (gbInvTradeWindowOpen || gbInvTradeWindowOpen2) {
-      Sound::SoundPlaySound(SOUND_CURSOR_ERROR, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(ESOUND_CURSOR_ERROR, nullptr, 0, 0, 0);
     }
 
     gbInvTradeWindowOpen = 0;
@@ -4405,9 +4405,9 @@ void __stdcall HandleTradeEscapeKey(PARAMS * pMsg) {
 // 1.14d mac: 000b863d
 void __fastcall PlayTradeStatusSound(int32_t bLocalAcceptState, int32_t bPartnerAcceptState) {
     if ((gbInvTradeWindowOpen || gbInvTradeWindowOpen2) && (!bLocalAcceptState || !bPartnerAcceptState)) {
-      Sound::SoundPlaySound(SOUND_CURSOR_ERROR, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(ESOUND_CURSOR_ERROR, nullptr, 0, 0, 0);
     } else if ((!gbInvTradeWindowOpen && bLocalAcceptState) || (bPartnerAcceptState && !gbInvTradeWindowOpen2)) {
-      Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(ESOUND_CURSOR_PASS, nullptr, 0, 0, 0);
     }
 
     gbInvTradeWindowOpen = bLocalAcceptState;
@@ -5186,7 +5186,7 @@ void __stdcall SwapWeaponSet() {
       return;
     }
 
-    Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
+    Sound::SoundPlaySound(ESOUND_CURSOR_PASS, nullptr, 0, 0, 0);
     GAME::Msg::D2GSSendCmd(0x60);
     ::UNIT* pWeaponItem = UNIT::Player::GetPlayerUnitUI();
     D2InventoryStrc* pInventory = pWeaponItem->pInventory;
@@ -5428,7 +5428,7 @@ static void sDrawHirelingStats(::UNIT * pUnit) {
       int nY = gaHirelingStatRows[nRow * 5 + 2] - gnPanelOffsetY - 2;
 
       switch (gaHirelingStatRows[nRow * 5 + 4]) {
-        case UNITSTAT_hitpoints: {
+        case STATS_HITPOINTS: {
           const int nMaxLife = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit) >> 8;
           int nLife = GAME::RosterPets::GetRosterPerHPPercent(D2Common::Units::GetGUID(pUnit)) * nMaxLife / 100;
           if (!UNIT::CUnit::IsActive(pUnit) && nLife < 0) {
@@ -5437,17 +5437,17 @@ static void sDrawHirelingStats(::UNIT * pUnit) {
 
           Storm::Source::SSTR::SStrPrintf(szStatText, sizeof(szStatText), "%d / %d", nLife, nMaxLife);
           D2Lang::toUnicode(wszStatText, szStatText, _countof(wszStatText));
-          if (D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_maxhp, 0) >> 8 < nMaxLife) {
+          if (D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_MAXHP, 0) >> 8 < nMaxLife) {
             nColor = 3;
           }
           break;
         }
-        case UNITSTAT_mindamage: {
+        case STATS_MINDAMAGE: {
           ::UNIT* pWeapon = nullptr;
           int nFlatDamage = 0;
-          int nDamagePercent = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_damagepercent, 0);
-          const int nMinPercent = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_item_mindamage_percent, 0);
-          const int nMaxPercent = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_item_maxdamage_percent, 0);
+          int nDamagePercent = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_DAMAGEPERCENT, 0);
+          const int nMinPercent = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_ITEM_MINDAMAGE_PERCENT, 0);
+          const int nMaxPercent = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_ITEM_MAXDAMAGE_PERCENT, 0);
           if (nMinPercent + nDamagePercent > 0) {
             nColor = 3;
           } else if (nMinPercent + nDamagePercent < 0) {
@@ -5458,31 +5458,31 @@ static void sDrawHirelingStats(::UNIT * pUnit) {
             pWeapon = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pUnit->pInventory, 4);
           }
 
-          int nMaxDamage = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_maxdamage, 0);
+          int nMaxDamage = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_MAXDAMAGE, 0);
           if (pWeapon) {
             if (D2Common::ITEMS::Items::IsTwoHanded(pWeapon)) {
-              nValue -= D2Common::Stats::StatsEx::StatsGetCurrentStat(pWeapon, UNITSTAT_mindamage, 0);
-              nMaxDamage -= D2Common::Stats::StatsEx::StatsGetCurrentStat(pWeapon, UNITSTAT_maxdamage, 0);
-              nValue += D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_secondary_mindamage, 0);
-              nMaxDamage += D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_secondary_maxdamage, 0);
+              nValue -= D2Common::Stats::StatsEx::StatsGetCurrentStat(pWeapon, STATS_MINDAMAGE, 0);
+              nMaxDamage -= D2Common::Stats::StatsEx::StatsGetCurrentStat(pWeapon, STATS_MAXDAMAGE, 0);
+              nValue += D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_SECONDARY_MINDAMAGE, 0);
+              nMaxDamage += D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_SECONDARY_MAXDAMAGE, 0);
             }
 
             nFlatDamage = D2Common::ITEMS::Items::GetItemsTxtStrBonus(pWeapon);
             if (nFlatDamage) {
-              nDamagePercent += D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_strength, 0) * nFlatDamage / 100;
+              nDamagePercent += D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_STRENGTH, 0) * nFlatDamage / 100;
             }
 
             nFlatDamage = D2Common::ITEMS::Items::GetItemsTxtDexBonus(pWeapon);
             if (nFlatDamage) {
-              nDamagePercent += D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_dexterity, 0) * nFlatDamage / 100;
+              nDamagePercent += D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_DEXTERITY, 0) * nFlatDamage / 100;
             }
 
             nDamagePercent += D2Common::Skills::GetItemBonusDamage(pUnit, pWeapon, nullptr, 1);
-            nFlatDamage = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pWeapon, UNITSTAT_item_normaldamage, 0);
+            nFlatDamage = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pWeapon, STATS_ITEM_NORMALDAMAGE, 0);
           } else if (D2Common::Units::GetClassId(pUnit) == 0x10f) {
-            nDamagePercent += D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_dexterity, 0);
+            nDamagePercent += D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_DEXTERITY, 0);
           } else {
-            nDamagePercent += D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_strength, 0);
+            nDamagePercent += D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_STRENGTH, 0);
           }
 
           if (nDamagePercent <= -90) {
@@ -5497,10 +5497,10 @@ static void sDrawHirelingStats(::UNIT * pUnit) {
             eD2UnitStat eMaxStat;
             int nColor;
           } aElemDamage[4] = {
-            {UNITSTAT_firemindam, UNITSTAT_firemaxdam, 1},
-            {UNITSTAT_lightmindam, UNITSTAT_lightmaxdam, 9},
-            {UNITSTAT_magicmindam, UNITSTAT_magicmaxdam, 3},
-            {UNITSTAT_coldmindam, UNITSTAT_coldmaxdam, 3},
+            {STATS_FIREMINDAM, STATS_FIREMAXDAM, 1},
+            {STATS_LIGHTMINDAM, STATS_LIGHTMAXDAM, 9},
+            {STATS_MAGICMINDAM, STATS_MAGICMAXDAM, 3},
+            {STATS_COLDMINDAM, STATS_COLDMAXDAM, 3},
           };
           for (int i = 0; i < 4; i++) {
             nValue = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, aElemDamage[i].eMinStat, 0);
@@ -5513,17 +5513,17 @@ static void sDrawHirelingStats(::UNIT * pUnit) {
             nMax += nElemMax;
           }
 
-          nValue = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_poisonmindam, 0);
-          nFlatDamage = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_poisonmaxdam, 0);
+          nValue = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_POISONMINDAM, 0);
+          nFlatDamage = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_POISONMAXDAM, 0);
           if (nValue || nFlatDamage) {
-            int nLength = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_skill_poison_override_length, 0);
+            int nLength = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_SKILL_POISON_OVERRIDE_LENGTH, 0);
             if (nLength <= 0) {
-              int nCount = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_poison_count, 0);
+              int nCount = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_POISON_COUNT, 0);
               if (nCount < 1) {
                 nCount = 1;
               }
 
-              nLength = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_poisonlength, 0) / nCount;
+              nLength = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_POISONLENGTH, 0) / nCount;
             }
 
             nMin += nLength * nValue >> 8;
@@ -5535,7 +5535,7 @@ static void sDrawHirelingStats(::UNIT * pUnit) {
           D2Lang::toUnicode(wszStatText, szStatText, _countof(wszStatText));
           break;
         }
-        case UNITSTAT_armorclass: {
+        case STATS_ARMORCLASS: {
           const int nDefense = D2Common::Units::GetDefense(pUnit);
           if (D2Common::DATATBLS::ItemStats::StatesHasArmBlueFlagState(pUnit)) {
             nColor = 3;
@@ -5544,48 +5544,48 @@ static void sDrawHirelingStats(::UNIT * pUnit) {
           D2Lang::UIFormatNumberWithCommas(wszStatText, nDefense, 0x80);
           break;
         }
-        case UNITSTAT_fireresist:
-        case UNITSTAT_lightresist:
-        case UNITSTAT_coldresist:
-        case UNITSTAT_poisonresist: {
+        case STATS_FIRERESIST:
+        case STATS_LIGHTRESIST:
+        case STATS_COLDRESIST:
+        case STATS_POISONRESIST: {
           D2DifficultyLevelsTxt* pDifficultyTxt = D2Common::DATATBLS::DataTbls::GetDifficultyLevels(GAME::Game::GetDificulity());
           int nMaxResist = 0;
           switch (gaHirelingStatRows[nRow * 5 + 4]) {
-            case UNITSTAT_fireresist:
+            case STATS_FIRERESIST:
               if (D2Common::DATATBLS::ItemStats::StatesHasRfBlueFlagState(pUnit)) {
                 nColor = 3;
               }
               if (D2Common::DATATBLS::ItemStats::StatesHasRfRedFlagState(pUnit)) {
                 nColor = 1;
               }
-              nMaxResist = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_maxfireresist, 0);
+              nMaxResist = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_MAXFIRERESIST, 0);
               break;
-            case UNITSTAT_lightresist:
+            case STATS_LIGHTRESIST:
               if (D2Common::DATATBLS::ItemStats::StatesHasRlBlueFlagState(pUnit)) {
                 nColor = 3;
               }
               if (D2Common::DATATBLS::ItemStats::StatesHasRlRedFlagState(pUnit)) {
                 nColor = 1;
               }
-              nMaxResist = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_maxlightresist, 0);
+              nMaxResist = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_MAXLIGHTRESIST, 0);
               break;
-            case UNITSTAT_coldresist:
+            case STATS_COLDRESIST:
               if (D2Common::DATATBLS::ItemStats::StatesHasRcBlueFlagState(pUnit)) {
                 nColor = 3;
               }
               if (D2Common::DATATBLS::ItemStats::StatesHasRcRedFlagState(pUnit)) {
                 nColor = 1;
               }
-              nMaxResist = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_maxcoldresist, 0);
+              nMaxResist = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_MAXCOLDRESIST, 0);
               break;
-            case UNITSTAT_poisonresist:
+            case STATS_POISONRESIST:
               if (D2Common::DATATBLS::ItemStats::StatesHasRpBlueFlagState(pUnit)) {
                 nColor = 3;
               }
               if (D2Common::DATATBLS::ItemStats::StatesHasRpRedFlagState(pUnit)) {
                 nColor = 1;
               }
-              nMaxResist = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_maxpoisonresist, 0);
+              nMaxResist = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_MAXPOISONRESIST, 0);
               break;
           }
 
@@ -5836,7 +5836,7 @@ void __stdcall HandleMercInvLeftDown(PARAMS * pMsg) {
       gnInvMercBodySlot2 = 1;
       pMsg->useresult = 1;
       pMsg->result = 0;
-      Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(ESOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
@@ -6452,7 +6452,7 @@ void __fastcall GetItemName(::UNIT * pUnit, uint16_t * wBuffer, int nSize) {
     sFormatPlayerNameOnItem(pUnit, wBuffer);
     ui::MoveArgumentToEAX(wBuffer);
     if (pItemStats->bQuest) {
-      if (pItemStats->bQuestDiffCheck && D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_questitemdifficulty, 0) < GAME::Game::GetDificulity()) {
+      if (pItemStats->bQuestDiffCheck && D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_QUESTITEMDIFFICULTY, 0) < GAME::Game::GetDificulity()) {
         ui::AppendAsWideChar(wBuffer, 1);
       } else if (pItemStats->dwCode != 0x2067656c) {
         ui::AppendAsWideChar(wBuffer, 4);
@@ -6707,7 +6707,7 @@ void __fastcall ItemBuildSetItemTooltip(::UNIT * pUnit) {
     if (D2Common::ITEMS::Items::ITEMSIsA(pItemToDescribe, ITEMTYPE_WEAPON_TYPE) || D2Common::ITEMS::Items::ITEMSIsA(pItemToDescribe, ITEMTYPE_AnyArmor)) {
       int nReqStrAdjust = 0;
       int nReqDexAdjust = 0;
-      const int nReqPercent = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pItemToDescribe, UNITSTAT_item_req_percent, 0);
+      const int nReqPercent = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pItemToDescribe, STATS_ITEM_REQ_PERCENT, 0);
       if (nReqPercent) {
         nReqStrAdjust = D2Common::DATATBLS::DataTbls::D2ApplyPercent((uint32_t)pItemStats->nReqStr, nReqPercent, 100);
         nReqDexAdjust = D2Common::DATATBLS::DataTbls::D2ApplyPercent((uint32_t)pItemStats->wReqDex, nReqPercent, 100);
@@ -6766,7 +6766,7 @@ void __fastcall ItemBuildSetItemTooltip(::UNIT * pUnit) {
     if (D2Common::ITEMS::Items::ITEMSIsA(pItemToDescribe, ITEMTYPE_AnyShield)) {
       if (pOwner && UnitGetType(pOwner) == UNIT_PLAYER) {
         const uint32_t nOwnerClass = UnitGetClass(pOwner);
-        if (nOwnerClass == CLASS_PALADIN && (!D2Common::ITEMS::Items::ItemTypesCheckClass(pItemToDescribe) || D2Common::ITEMS::Items::ItemTypesGetClass(pItemToDescribe) == nOwnerClass)) {
+        if (nOwnerClass == PLAYERCLASS_PALADIN && (!D2Common::ITEMS::Items::ItemTypesCheckClass(pItemToDescribe) || D2Common::ITEMS::Items::ItemTypesGetClass(pItemToDescribe) == nOwnerClass)) {
           sFormatDefenseRangeText(pItemToDescribe, pItemStats, wszDefenseRange);
           ui::AppendAsWideChar(wszDefenseRange, 0);
           D2Lang::Unicode::UNISYS::toUnicode(wszStatsBlock, wszDefenseRange);
@@ -7230,7 +7230,7 @@ void __stdcall LoadItemDesc(::UNIT * pUnit, int32_t bUsePlayer) {
         if (eItemClass != CLASS_COUNT) {
           D2Lang::Unicode::UNISYS::toUnicode(wszClassReq, D2Lang::StrTable::strtable::StrGetStringByIndex((short int)eItemClass + 0x2aa5));
           D2Lang::Unicode::UNISYS::toUnicode(wszClassReq, pwszNewLine);
-          if ((!pOwnerUnit ? ~CLASS_AMAZON : UnitGetClass(pOwnerUnit)) != eItemClass) {
+          if ((!pOwnerUnit ? ~PLAYERCLASS_AMAZON : UnitGetClass(pOwnerUnit)) != eItemClass) {
             nClassReqColor = 1;
           }
         }
@@ -7273,7 +7273,7 @@ void __stdcall LoadItemDesc(::UNIT * pUnit, int32_t bUsePlayer) {
           sFormatEtherealSocketedText(pItemToDescribe, wszEtherealSock);
           int nReqStrBonus = 0;
           int nReqDexBonus = 0;
-          int nReqPercent = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pItemToDescribe, UNITSTAT_item_req_percent, 0);
+          int nReqPercent = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pItemToDescribe, STATS_ITEM_REQ_PERCENT, 0);
           if (nReqPercent) {
             nReqStrBonus = D2Common::DATATBLS::DataTbls::D2ApplyPercent((uint32_t)pItemStats->nReqStr, nReqPercent, 100);
             nReqDexBonus = D2Common::DATATBLS::DataTbls::D2ApplyPercent((uint32_t)pItemStats->wReqDex, nReqPercent, 100);
@@ -7301,7 +7301,7 @@ void __stdcall LoadItemDesc(::UNIT * pUnit, int32_t bUsePlayer) {
             sFormatAttackSpeedText(wszAttackSpeed, pItemToDescribe);
           }
           if (D2Common::ITEMS::Items::ITEMSIsA(pItemToDescribe, ITEMTYPE_AnyShield)) {
-            if (pOwnerUnit && UnitGetClass(pOwnerUnit) == 3 && (!D2Common::ITEMS::Items::ItemTypesCheckClass(pItemToDescribe) || D2Common::ITEMS::Items::ItemTypesGetClass(pItemToDescribe) == CLASS_PALADIN)) {
+            if (pOwnerUnit && UnitGetClass(pOwnerUnit) == 3 && (!D2Common::ITEMS::Items::ItemTypesCheckClass(pItemToDescribe) || D2Common::ITEMS::Items::ItemTypesGetClass(pItemToDescribe) == PLAYERCLASS_PALADIN)) {
               sFormatDefenseRangeText(pItemToDescribe, pItemStats, wszDefenseRange);
             }
             sFormatBlockChanceText(wszBlockChance, pItemStats, pItemToDescribe);
@@ -7881,7 +7881,7 @@ static BOOL __stdcall sClickItemLeft(::UNIT * pUnit, D2InventoryStrc * pInventor
               }
             } else if ((targetItem & 4) && D2Common::ITEMS::Items::GetTxtItemTypesBeltable(pItem) && !D2Common::ITEMS::Items::GetContainingInventoryPage(pItem)) {
               /* shift left-click: to the belt */ GAME::Msg::D2GSSendInt(99, UnitGetId(pItem));
-              Sound::SoundPlaySound(SOUND_ITEM_WAND, nullptr, 0, 0, 0);
+              Sound::SoundPlaySound(ESOUND_ITEM_WAND, nullptr, 0, 0, 0);
             } else {
               /* pick the item up */ GAME::Msg::D2GSSendInt(0x19, UnitGetId(pItem));
               DrawShopRelated = 1;
@@ -8310,14 +8310,14 @@ void __stdcall ClickItemHandler(PARAMS * pMsg) {
     if (!Panel::GetBeltSlotHoverFlag()) {
       if (sIsMouseOverGoldButton(nMouseX, nMouseY) && (!sgInventoryMode || sgInventoryMode == 0xb || sgInventoryMode == 0xc || sgInventoryMode == 0xf)) {
         gnInvInventoryGold = 1;
-        Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+        Sound::SoundPlaySound(ESOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       }
 
       if (IsMouseOverCloseButton(nMouseX, nMouseY) && (!sgInventoryMode || sgInventoryMode == 0x13)) {
         gbInvPanelButtonPressed = 1;
         pMsg->useresult = 1;
         pMsg->result = 0;
-        Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+        Sound::SoundPlaySound(ESOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
         Storm::SMsgBreakHandlerChain(pMsg);
         return;
       }
@@ -8401,7 +8401,7 @@ void __stdcall ClickItemHandler(PARAMS * pMsg) {
       ui::SetUIFlag(UI_INVENTORY, UI_RESET, 0);
       pMsg->useresult = 1;
       pMsg->result = 0;
-      Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(ESOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
@@ -8684,7 +8684,7 @@ void __stdcall InputInventoryLeftClick(PARAMS * pMsg) {
       gbInvPanelButtonPressed = 1;
       pMsg->useresult = 1;
       pMsg->result = 0;
-      Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(ESOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
@@ -8736,25 +8736,25 @@ void __stdcall InputInventoryLeftClick(PARAMS * pMsg) {
     if (x >= gnPanelOffsetX && x <= ui::ScreenSizeX / 2 - 1 && y >= ScreenSizeY + gnPanelOffsetY - 0x1df && y <= gnPanelOffsetY + ScreenSizeY - 0x1c1) {
       if (x >= gnPanelOffsetX && x <= gnPanelOffsetX + 0x50) {
         if (gaNpcShopTabs[0].nHasItems && CurrentInventoryPage != 0) {
-          Sound::SoundPlaySound(SOUND_CURSOR_SWITCH, nullptr, 0, 0, 0);
+          Sound::SoundPlaySound(ESOUND_CURSOR_SWITCH, nullptr, 0, 0, 0);
           gnInvShopPage = 0;
           SetShopPageFromNpc(0);
         }
       } else if (x >= gnPanelOffsetX + 0x50 && x <= gnPanelOffsetX + 0xa0) {
         if (gaNpcShopTabs[1].nHasItems && CurrentInventoryPage != 1) {
-          Sound::SoundPlaySound(SOUND_CURSOR_SWITCH, nullptr, 0, 0, 0);
+          Sound::SoundPlaySound(ESOUND_CURSOR_SWITCH, nullptr, 0, 0, 0);
           gnInvShopPage = 0;
           SetShopPageFromNpc(1);
         }
       } else if (x >= gnPanelOffsetX + 0xa0 && x <= gnPanelOffsetX + 0xf0) {
         if (gaNpcShopTabs[2].nHasItems && CurrentInventoryPage != 2) {
-          Sound::SoundPlaySound(SOUND_CURSOR_SWITCH, nullptr, 0, 0, 0);
+          Sound::SoundPlaySound(ESOUND_CURSOR_SWITCH, nullptr, 0, 0, 0);
           gnInvShopPage = 0;
           SetShopPageFromNpc(2);
         }
       } else if (x > gnPanelOffsetX + 0xf0 && x < gnPanelOffsetX + 0x140) {
         if (gaNpcShopTabs[3].nHasItems && CurrentInventoryPage != 3) {
-          Sound::SoundPlaySound(SOUND_CURSOR_SWITCH, nullptr, 0, 0, 0);
+          Sound::SoundPlaySound(ESOUND_CURSOR_SWITCH, nullptr, 0, 0, 0);
           gnInvShopPage = 0;
           SetShopPageFromNpc(3);
         }
@@ -8793,7 +8793,7 @@ void __stdcall InputInventoryLeftClick(PARAMS * pMsg) {
 
         if (nClicked != -1) {
           if (gaNpcShopButtons[nClicked].nSelectedState == 1) {
-            Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
+            Sound::SoundPlaySound(ESOUND_CURSOR_PASS, nullptr, 0, 0, 0);
             if (bHasSelected == 1) {
               if (nClicked == nSelected) {
                 gaNpcShopButtons[nClicked].nDrawCallback = 0;
@@ -8882,7 +8882,7 @@ void __stdcall InputTradeScreenLeftClick(PARAMS * pMsg) {
       gbInvPanelButtonPressed = 1;
       pMsg->useresult = 1;
       pMsg->result = 0;
-      Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(ESOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
@@ -8917,7 +8917,7 @@ void __stdcall InputTradeScreenLeftClick(PARAMS * pMsg) {
       } else {
         gbTradeConfirmationPending = 1;
         gShopTradeUIState = 1;
-        Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+        Sound::SoundPlaySound(ESOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       }
 
       pMsg->useresult = 1;
@@ -8932,7 +8932,7 @@ void __stdcall InputTradeScreenLeftClick(PARAMS * pMsg) {
       gShopTradeUIState = 1;
       pMsg->useresult = 1;
       pMsg->result = 0;
-      Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(ESOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
@@ -8943,7 +8943,7 @@ void __stdcall InputTradeScreenLeftClick(PARAMS * pMsg) {
       gbTradeConfirmationPending = 0;
       gShopTradeUIState = 0;
       gbInvTradeAcceptClicked = 0;
-      Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(ESOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
     } else if (Panel::CalcBeltSlotIndex(pMsg) == 1) {
       gbTradeConfirmationPending = 0;
       gShopTradeUIState = 0;
@@ -8974,7 +8974,7 @@ void __stdcall InputStashLeftClick(PARAMS * pMsg) {
       gbInvPanelButtonPressed = 1;
       pMsg->useresult = 1;
       pMsg->result = 0;
-      Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(ESOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
@@ -8982,7 +8982,7 @@ void __stdcall InputStashLeftClick(PARAMS * pMsg) {
       gnInvStashGold = 1;
       pMsg->useresult = 1;
       pMsg->result = 0;
-      Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(ESOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
@@ -8992,7 +8992,7 @@ void __stdcall InputStashLeftClick(PARAMS * pMsg) {
       gShopTradeUIState = 1;
       pMsg->useresult = 1;
       pMsg->result = 0;
-      Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(ESOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
@@ -9031,7 +9031,7 @@ void __stdcall InputStashLeftClick(PARAMS * pMsg) {
       gbInvStashPageOpen = 0;
       pMsg->useresult = 1;
       pMsg->result = 0;
-      Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(ESOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       Storm::SMsgBreakHandlerChain(pMsg);
       gbInventoryDragInProgress = 0;
       gbInvStashDepositClicked = 0;
@@ -9045,7 +9045,7 @@ void __stdcall InputStashLeftClick(PARAMS * pMsg) {
       gbInvStashPageOpen = 0;
       pMsg->useresult = 1;
       pMsg->result = 0;
-      Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(ESOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       Storm::SMsgBreakHandlerChain(pMsg);
       gbInvStashDepositClicked = 0;
       return;
@@ -9106,7 +9106,7 @@ void __stdcall InputCubeLeftClick(PARAMS * pMsg) {
         gbInvPanelButtonPressed = 1;
         pMsg->result = 0;
         pMsg->useresult = 1;
-        Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+        Sound::SoundPlaySound(ESOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
         Storm::SMsgBreakHandlerChain(pMsg);
         return;
       }
@@ -9121,7 +9121,7 @@ void __stdcall InputCubeLeftClick(PARAMS * pMsg) {
       gShopTradeUIState = 1;
       pMsg->result = 0;
       pMsg->useresult = 1;
-      Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(ESOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
@@ -9137,7 +9137,7 @@ void __stdcall InputCubeLeftClick(PARAMS * pMsg) {
         gbInvCubePageOpen2 = 1;
         gShopTradeUIState = 1;
         pMsg->useresult = 1;
-        Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+        Sound::SoundPlaySound(ESOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       }
 
       pMsg->result = 0;
@@ -9169,7 +9169,7 @@ void __stdcall InputCubeLeftClick(PARAMS * pMsg) {
         gnInvInventoryGold = 1;
         pMsg->useresult = 1;
         pMsg->result = 0;
-        Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+        Sound::SoundPlaySound(ESOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       } else {
         if (IsInTransmogrifyBoxScreenRange(nX, nY)) {
           gbInventoryDragInProgress = 0;

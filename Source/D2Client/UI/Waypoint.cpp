@@ -292,7 +292,7 @@ void __stdcall PopulateList() {
     NoOtherWaypointAvailableBool = 0;
     eD2LevelId eCurrentLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(UNIT::Player::GetPlayerUnitUI()));
     for (int i = 0; i < (int)_countof(gaWaypointListEntries); ++i) {
-      gaWaypointListEntries[i].eLevelId = LEVEL_None;
+      gaWaypointListEntries[i].eLevelId = LEVEL_ID_NONE;
       gaWaypointListEntries[i].bActivated = 0;
     }
 
@@ -351,7 +351,7 @@ void __stdcall SetWaypointAreaToPlayerAct() {
       pRoom = D2Common::Units::UnitGetRoom(pUnit);
       if (pRoom) {
         eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-        if (eLevel != LEVEL_None) {
+        if (eLevel != LEVEL_ID_NONE) {
           eActNo = D2Common::Drlg::DrlgGetActNum(eLevel);
           sSetWaypointArea((uint32_t)eActNo);
           PopulateList();
@@ -551,7 +551,7 @@ void __fastcall Init(uint8_t * pPacket) {
       pRoom = D2Common::Units::UnitGetRoom(pUnit);
       if (pRoom) {
         eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-        if (eLevel != LEVEL_None) {
+        if (eLevel != LEVEL_ID_NONE) {
           neAct = D2Common::Drlg::DrlgGetActNum(eLevel);
           sSetWaypointArea((uint32_t)neAct);
           goto apply_waypoint_packet;
@@ -594,7 +594,7 @@ void __stdcall InputWaypointMouseUp(PARAMS * pMsg) {
         gbWaypointButtonPressed = 0;
         ClickingDownOnWaypointEntry = -1;
         ui::SetUIFlag(UI_WAYPOINT, UI_RESET, 0);
-        Sound::SoundPlaySound(SOUND_HEAVY_RUN_DIRT_3, nullptr, 0, 0, 0);
+        Sound::SoundPlaySound(ESOUND_HEAVY_RUN_DIRT_3, nullptr, 0, 0, 0);
         pMsg->useresult = 1;
         pMsg->result = 0;
         Storm::SMsgBreakHandlerChain(pMsg);
@@ -632,7 +632,7 @@ void __stdcall InputWaypointMouseDown(PARAMS * pMsg) {
     int32_t nAct = sGetActIndexFromMouse(nMouseX, nMouseY);
     if (nAct != -1) {
       if (nAct != WaypointCurrentSelectedAct) {
-        Sound::SoundPlaySound(SOUND_CURSOR_SWITCH, nullptr, 0, 0, 0);
+        Sound::SoundPlaySound(ESOUND_CURSOR_SWITCH, nullptr, 0, 0, 0);
       }
 
       sSetWaypointArea(nAct);
@@ -645,11 +645,11 @@ void __stdcall InputWaypointMouseDown(PARAMS * pMsg) {
     ClickingDownOnWaypointEntry = -1;
     if (IsOnCloseButton(nMouseX, nMouseY)) {
       gbWaypointButtonPressed = 1;
-      Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(ESOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
     } else {
       ClickingDownOnWaypointEntry = sGetWaypointIndexFromMouse(nMouseX, nMouseY);
       if (ClickingDownOnWaypointEntry != -1) {
-        Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+        Sound::SoundPlaySound(ESOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       }
     }
 

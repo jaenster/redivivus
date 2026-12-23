@@ -119,7 +119,7 @@ void __fastcall PlayerCompleteForgeInAct4(::SGAMEDATA * pGame, ::UNIT * pUnit, v
     }
 
     eD2LevelId ePlayerLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pPlayerRoom);
-    if (ePlayerLevel == LEVEL_None) {
+    if (ePlayerLevel == LEVEL_ID_NONE) {
       return;
     }
 

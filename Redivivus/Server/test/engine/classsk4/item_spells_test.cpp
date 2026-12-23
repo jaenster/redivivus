@@ -44,22 +44,22 @@ TEST_CASE("classsk4: the stat elixir spell adds the item's value to the stat its
     UNIT * pItem = d2game_items::NewItem("hp1");
     REQUIRE(pItem != nullptr);
     // PSpell08AddItemValueToStat (mac 0025c1c4): the file index is an itemstatcost row; the item's
-    // UNITSTAT_value is added to it on the user (AddUnitStat) and the spell is TRUE.
-    const int32_t nVit = Stat(pUnit, UNITSTAT_vitality);
-    D2Common::ITEMS::Items::SetItemDataFileIndex(pItem, UNITSTAT_vitality);
-    D2Common::Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_value, 7, 0);
+    // STATS_VALUE is added to it on the user (AddUnitStat) and the spell is TRUE.
+    const int32_t nVit = Stat(pUnit, STATS_VITALITY);
+    D2Common::ITEMS::Items::SetItemDataFileIndex(pItem, STATS_VITALITY);
+    D2Common::Stats::StatsEx::SetUnitStat(pItem, STATS_VALUE, 7, 0);
     CHECK(SkItem::PSpell08AddItemValueToStat(Game(), pUnit, pItem, nullptr, 0, 0, 0));
-    CHECK(Stat(pUnit, UNITSTAT_vitality) == nVit + 7);
+    CHECK(Stat(pUnit, STATS_VITALITY) == nVit + 7);
     // A value of 0 adds nothing and is FALSE.
-    D2Common::Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_value, 0, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pItem, STATS_VALUE, 0, 0);
     CHECK_FALSE(SkItem::PSpell08AddItemValueToStat(Game(), pUnit, pItem, nullptr, 0, 0, 0));
-    CHECK(Stat(pUnit, UNITSTAT_vitality) == nVit + 7);
+    CHECK(Stat(pUnit, STATS_VITALITY) == nVit + 7);
     // A file index past itemstatcost.txt is refused before the value is read.
     D2Common::ITEMS::Items::SetItemDataFileIndex(pItem, 0xffff);
-    D2Common::Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_value, 7, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pItem, STATS_VALUE, 7, 0);
     CHECK_FALSE(SkItem::PSpell08AddItemValueToStat(Game(), pUnit, pItem, nullptr, 0, 0, 0));
-    CHECK(Stat(pUnit, UNITSTAT_vitality) == nVit + 7);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_vitality, nVit, 0);
+    CHECK(Stat(pUnit, STATS_VITALITY) == nVit + 7);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_VITALITY, nVit, 0);
     d2game_items::FreeItem(pItem);
 }
 
@@ -101,7 +101,7 @@ TEST_CASE("classsk4: the fireball item spell casts Fire Ball at the target or th
     // ItemCastFireballOnTarget (mac 0025c4db): no item, no items.txt row: FALSE.
     CHECK_FALSE(SkItem::ItemCastFireballOnTarget(Game(), pUnit, nullptr, nullptr, 0, 0, 0));
     CHECK_FALSE(SkItem::CastExplosivePotionSkill(Game(), pUnit, nullptr, nullptr, 0, 0, 0));
-    // With a target unit: SkillCastOnTargetUnit(SKILL_FireBall, level 1) spawns its srvmissile.
+    // With a target unit: SkillCastOnTargetUnit(SKILL_FIREBALL, level 1) spawns its srvmissile.
     UNIT * pTarget = SpawnNear(pUnit, 0, 5, 0);
     REQUIRE(pTarget != nullptr);
     Aim(pUnit, pTarget);
@@ -136,13 +136,13 @@ TEST_CASE("classsk4: a skill cast from the inventory uses the tome or scroll who
     // which opens a portal pair out in the field (TownPortalScrollSpell spawns object 0x3b twice).
     UNIT * pTome = d2game_items::GiveItem(pUnit, "tbk", 0, 0, true);
     REQUIRE(pTome != nullptr);
-    D2Common::Stats::StatsEx::SetUnitStat(pTome, UNITSTAT_quantity, 5, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pTome, STATS_QUANTITY, 5, 0);
     tBefore = d2game_units::AllUnits();
     CHECK(SkItem::SrvDoFuncUseScrollOrBook(Game(), pUnit, (eD2Skills)kTownPortal, 1));
     CHECK(CountClass(NewOfType(tBefore, UNIT_OBJECT), 0x3b) == 2);
     D2Game::PLAYER::Player::DestroyPortalPair(Game(), pUnit);
     // An empty tome is passed over: nothing else carries the spell, so 0.
-    D2Common::Stats::StatsEx::SetUnitStat(pTome, UNITSTAT_quantity, 0, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pTome, STATS_QUANTITY, 0, 0);
     CHECK_FALSE(SkItem::SrvDoFuncUseScrollOrBook(Game(), pUnit, (eD2Skills)kTownPortal, 1));
     tPlayer.Reset();
 }
@@ -161,7 +161,7 @@ TEST_CASE("classsk4: an aura's periodic tick re-arms it and DeactivateAura takes
     REQUIRE(HasState(pUnit, nState));
     // DeactivateAura (mac 002590be): only for an aura row (flag bit 5); it clears the aurastate and
     // frees its stat list. A row without the aura flag (Attack) leaves the state alone.
-    SkItem::DeactivateAura(Game(), pUnit, D2Common::Units::GetGUID(pUnit), SKILL_Attack);
+    SkItem::DeactivateAura(Game(), pUnit, D2Common::Units::GetGUID(pUnit), SKILL_ATTACK);
     CHECK(HasState(pUnit, nState));
     SkItem::DeactivateAura(Game(), nullptr, 0, (eD2Skills)kMight);
     CHECK(HasState(pUnit, nState));
@@ -170,11 +170,11 @@ TEST_CASE("classsk4: an aura's periodic tick re-arms it and DeactivateAura takes
     CHECK(D2Common::Stats::StatsEx::GetStatsByState(pUnit, (eD2States)nState) == nullptr);
     Uncast(pUnit, aBefore);
     // ProcessPeriodicAuraTick (mac 00258f7e), which the item stat callback runs for an item aura
-    // (UNITSTAT_item_aura): an aura row re-arms the periodic-stats timer (9) at the row's perdelay
+    // (STATS_ITEM_AURA): an aura row re-arms the periodic-stats timer (9) at the row's perdelay
     // (CalcPerDelayInterval, a frame ahead of now); a non-aura row or no unit arms nothing.
     const uint32_t nGuid = D2Common::Units::GetGUID(pUnit);
     D2Game::GAME::Event::RemoveUnitTimersByType(Game(), pUnit, UNITEVENTCALLBACK_PERIODICSTATS, nGuid);
-    SkItem::ProcessPeriodicAuraTick(Game(), pUnit, nGuid, SKILL_Attack, 1);
+    SkItem::ProcessPeriodicAuraTick(Game(), pUnit, nGuid, SKILL_ATTACK, 1);
     SkItem::ProcessPeriodicAuraTick(Game(), nullptr, nGuid, (eD2Skills)kMight, 1);
     CHECK(D2Game::GAME::Event::GetTimerFrame(Game(), pUnit, UNITEVENTCALLBACK_PERIODICSTATS) == 0);
     SkItem::ProcessPeriodicAuraTick(Game(), pUnit, nGuid, (eD2Skills)kMight, 5);

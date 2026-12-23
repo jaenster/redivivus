@@ -4784,7 +4784,7 @@ void __stdcall SaveCharAppearance(struct UNIT * pUnit, char * pArray1, char * pA
 namespace D2Common::ITEMS::ItemMods {
 // Searches an item unit's stat lists (flag 0x40) for a charged-skill stat matching nSkillId (skill ID) and nSkillLevel (charge slot). Recurses into socketed/carried items via inventory. On match, writes current charge count (low byte) to *pnCharges and the stat list pointer to *ppStatList. Returns 1 if found, 0 otherwise.
 int __stdcall FindChargedSkill(struct UNIT * pUnit, int32_t nSkillId, int32_t nSkillLevel, int32_t * pnCharges, struct D2StatListExStrc * * ppStatList);
-// Sets the current charge count of a charged skill on an item. Searches stat lists (flag 0x40) for UNITSTAT_item_charged_skill keyed by nSkillId+nChargeSlot. Clamps nNewChargeCount to [0, maxCharges], packs as (maxCharges*0x100 | newCharges), and writes back via SetStatValueInBaseArraySafe. Recurses into socketed/carried items if not found on the item directly.
+// Sets the current charge count of a charged skill on an item. Searches stat lists (flag 0x40) for STATS_ITEM_CHARGED_SKILL keyed by nSkillId+nChargeSlot. Clamps nNewChargeCount to [0, maxCharges], packs as (maxCharges*0x100 | newCharges), and writes back via SetStatValueInBaseArraySafe. Recurses into socketed/carried items if not found on the item directly.
 BOOL __stdcall SetChargedSkillCharges(struct UNIT * pUnit, int32_t nSkillId, uint32_t nChargeSlot, uint32_t nNewChargeCount);
 int32_t __stdcall GetByTimeAdjustment(int nPackedByTime, uint32_t nPeriodOfDay, int32_t nTimeOfDay, uint32_t * pnTimePeriod, int * pnMinValue, int * pnMaxValue);
 void __stdcall ApplyEtherealBonus(struct UNIT * pItem);
@@ -4930,7 +4930,7 @@ int32_t __stdcall GetTxtItemTypesBeltable(struct UNIT * pUnit);
 int __stdcall GetSpellIcon(struct UNIT * pItem);
 int32_t __stdcall GetTxtItemTypesStaffmods(struct UNIT * pUnit);
 uint8_t __stdcall GetMaxSockCount(struct UNIT * pUnit);
-// Determines and assigns the socket count for an item unit during socketing. Computes the maximum allowed sockets from the item's grid area (width*height, capped at 6), then clamps further by item quality (magic=4, rare=2, crafted/tampered=3, set/unique use existing stat or force 1). Calls GetMaxSockCount for a hard cap, rolls the final count, sets ITEM_FLAG_SOCKETED, and writes UNITSTAT_item_numsockets via SetUnitStat.
+// Determines and assigns the socket count for an item unit during socketing. Computes the maximum allowed sockets from the item's grid area (width*height, capped at 6), then clamps further by item quality (magic=4, rare=2, crafted/tampered=3, set/unique use existing stat or force 1). Calls GetMaxSockCount for a hard cap, rolls the final count, sets ITEM_FLAG_SOCKETED, and writes STATS_ITEM_NUMSOCKETS via SetUnitStat.
 void __stdcall RollSocketCount(struct UNIT * pUnit, int nMaxSocksRandom);
 uint32_t __stdcall IsSocketable(struct UNIT * pUnit);
 // Determines which runeword (if any) an item currently forms from its socketed runes. Collects the class-ids of the items socketed into pItem, then scans the runes.txt rune table for a completed row whose rune sequence exactly matches the socketed runes (in order, count == socket count) and whose itype/etype constraints the base item satisfies (must be of an allowed itype and not of any excluded etype) via IsOfType. Returns the matching D2RuneTableStrc row, or NULL if none / the item is ineligible (not a normal-quality non-quest socketed item, or has no inventory). Read-only lookup, no state change.
@@ -5011,7 +5011,7 @@ BOOL __fastcall RollMercStats(int32_t nVersion, struct UNIT * pUnit, int32_t nMe
 } // namespace D2Common::Merc
 namespace D2Common::Monsters::MONSTERS {
 inline int32_t __fastcall GetMonsterClassByDifficulty(int32_t nMonstatId, int32_t nDifficulty);
-// Returns the missile id that a monster should fire at its current animation event frame. If pCurrentFrame is nonzero, scans forward through GetEventFrameInfo to find a throw/shoot event (type 1 or 2) within the delta since the last frame; returns ~MISSILE_Arrow (-1) if none found. Then indexes aMonstatsIndexUnknown by anim mode and monster class to get the missile id.
+// Returns the missile id that a monster should fire at its current animation event frame. If pCurrentFrame is nonzero, scans forward through GetEventFrameInfo to find a throw/shoot event (type 1 or 2) within the delta since the last frame; returns ~MISSILE_ARROW (-1) if none found. Then indexes aMonstatsIndexUnknown by anim mode and monster class to get the missile id.
 eMissilesId __stdcall GetMissileForAnimEvent(struct UNIT * pUnit, int32_t pCurrentFrame);
 uint8_t __stdcall GetGfxOffsetTable2(uint8_t byDirection);
 void __stdcall GetCompositeDimensions(uint8_t nDirection, int * pnOffsetX, int * pnOffsetY);
@@ -5250,7 +5250,7 @@ int32_t __stdcall GetParam01WithDiminishing(int32_t nLevel, int32_t nSkillId);
 int32_t __stdcall GetParam45WithDiminishing(int32_t nLevel, int32_t nSkillId);
 // Computes a valid teleport/leap destination for pUnit. Returns 0 immediately if pUnit2 is given and already in melee range. Otherwise derives a target point (pUnit2's position, or the caster's SP1 target if pUnit2 is null), extends 2 tiles past it along the caster->target vector, and validates it: if the cell blocks players (CheckCollisionBlockPlayerType) it searches for free coordinates in the room/neighbors (GetFreeCoordinatesWithNeighboorRooms), failing with 0 if none. Then requires line of sight (HasLineOfSight, COLLISION_LOS_WALL) from caster to the point. On success writes the chosen tile to *pnDestX/*pnDestY and returns whether that coordinate is inside town (sIsCoordInTown). Returns 0 on any failure. Halts via ErrorManager if the caster has no room.
 uint32_t __stdcall FindTeleportPosition(struct UNIT * pUnit, struct UNIT * pUnit2, uint32_t * pnDestX, uint32_t * pnDestY);
-// Returns the arrow-modifier skill ID active on pUnit (player or monster with bow/xbow): checks UNITSTAT_item_magicarrow and UNITSTAT_item_explosivearrow stats; writes the stat level to *pnStatLevel if provided. Returns 0x1b (Magic Arrow), 0x29 (Explosive Arrow), 0x1f (default), or 0/–1 if no bow or not applicable.
+// Returns the arrow-modifier skill ID active on pUnit (player or monster with bow/xbow): checks STATS_ITEM_MAGICARROW and STATS_ITEM_EXPLOSIVEARROW stats; writes the stat level to *pnStatLevel if provided. Returns 0x1b (Magic Arrow), 0x29 (Explosive Arrow), 0x1f (default), or 0/–1 if no bow or not applicable.
 int __stdcall GetArrowModifierSkill(struct UNIT * pUnit, int * pnStatLevel);
 uint32_t __stdcall CheckSkillFlagBit1(int32_t nSkillId);
 // Removes the disguise (shapeshift) states from a unit. Iterates sgptDataTable->pAllStatesDataTblFlag0x10 (the list built with bit index 0x10, the disguise states), and for each state currently active on pUnit, removes the associated stat list via RemoveAndRecalc + FreeStatList and clears the state via SetState. Returns 1 if the unit type is eligible (ITEMSTATS_CheckItemStatCostFlag200Bit3), 0 otherwise.
@@ -5486,10 +5486,10 @@ uint8_t __stdcall GetObjectPortalFlags(struct UNIT * pUnit);
 void __stdcall SetObjectPortalFlags(struct UNIT * pUnit, uint8_t nPortalFlag);
 BOOL __stdcall CheckObjectPortalFlag(struct UNIT * pUnit, uint8_t nPortalFlag);
 int32_t __stdcall GetOverlayHeight(struct UNIT * pUnit);
-// Computes the effective defense rating for a unit. Starts from UNITSTAT_armorclass, adds dex/4, then applies skill_armor_percent and item_armor_percent bonuses. If the unit has the Holy Shield state active and a shield equipped, adds the Holy Shield calc[0] bonus. Applies armor_override_percent on top. Returns total defense; returns at least 0 (negative base is divided, not floored).
+// Computes the effective defense rating for a unit. Starts from STATS_ARMORCLASS, adds dex/4, then applies skill_armor_percent and item_armor_percent bonuses. If the unit has the Holy Shield state active and a shield equipped, adds the Holy Shield calc[0] bonus. Applies armor_override_percent on top. Returns total defense; returns at least 0 (negative base is divided, not floored).
 int32_t __stdcall GetDefense(struct UNIT * pUnit);
 int32_t __stdcall GetAttackRate(struct UNIT * pUnit);
-// Returns the effective block chance (0–75, capped at 0x4B) for a unit. For players: requires a shield equipped; sums UNITSTAT_toblock with the class BlockFactor from CharStats.txt; in Expansion mode applies the dex/level scaling formula ((dex-15)*toblock)/(level*2). For monsters: uses UNITSTAT_toblock if the monster has NoShldBlock set or HasShield returns true. Returns 0 for all other unit types.
+// Returns the effective block chance (0–75, capped at 0x4B) for a unit. For players: requires a shield equipped; sums STATS_TOBLOCK with the class BlockFactor from CharStats.txt; in Expansion mode applies the dex/level scaling formula ((dex-15)*toblock)/(level*2). For monsters: uses STATS_TOBLOCK if the monster has NoShldBlock set or HasShield returns true. Returns 0 for all other unit types.
 int32_t __stdcall GetBlockRate(struct UNIT * pUnit, BOOL bExpansion);
 int32_t __stdcall GetMeleeRange(struct UNIT * pUnit);
 BOOL __stdcall TestCollisionByCoordinates(struct UNIT * pUnit, int32_t nX, int32_t nY, int32_t eCollisionFlag);

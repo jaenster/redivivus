@@ -3155,7 +3155,7 @@ static int32_t __stdcall sResolveWeaponClass(int32_t nPlayerClassId, uint8_t * p
       }
 
       int32_t nItemType = gaCompCharacterCompositeItems[nItem].nItemTypeIndex;
-      if ((nRightClass == 0xd || nRightClass == 0xe) && nPlayerClassId != CLASS_ASSASSIN || IsItemTypeDescendant(nItemType, 0x32)) {
+      if ((nRightClass == 0xd || nRightClass == 0xe) && nPlayerClassId != PLAYERCLASS_ASSASSIN || IsItemTypeDescendant(nItemType, 0x32)) {
         nRightClass = gaCompDefaultCompositeItems[pEquipData[5]].nWeaponClass;
       }
     }
@@ -3165,15 +3165,15 @@ static int32_t __stdcall sResolveWeaponClass(int32_t nPlayerClassId, uint8_t * p
       int32_t nItem = pEquipData[6];
       nLeftClass = bBothHandsEquipped ? gaCompTwoHandedWeaponClass[nItem] : gaCompCharacterCompositeItems[nItem].nWeaponClass;
       int32_t nItemType = gaCompCharacterCompositeItems[nItem].nItemTypeIndex;
-      if ((nLeftClass == 0xd || nLeftClass == 0xe) && nPlayerClassId != CLASS_ASSASSIN || IsItemTypeDescendant(nItemType, 0x32)) {
+      if ((nLeftClass == 0xd || nLeftClass == 0xe) && nPlayerClassId != PLAYERCLASS_ASSASSIN || IsItemTypeDescendant(nItemType, 0x32)) {
         nLeftClass = gaCompDefaultCompositeItems[pEquipData[6]].nWeaponClass;
       }
     }
 
-    if ((nRightClass == 0xd || nRightClass == 0xe) && nPlayerClassId != CLASS_ASSASSIN) {
+    if ((nRightClass == 0xd || nRightClass == 0xe) && nPlayerClassId != PLAYERCLASS_ASSASSIN) {
       nRightClass = 0;
     }
-    if ((nLeftClass == 0xd || nLeftClass == 0xe) && nPlayerClassId != CLASS_ASSASSIN) {
+    if ((nLeftClass == 0xd || nLeftClass == 0xe) && nPlayerClassId != PLAYERCLASS_ASSASSIN) {
       nLeftClass = 0;
     }
 
@@ -3683,9 +3683,9 @@ void __stdcall InitEmblemColorTables() {
 // also keeps an unreferenced out-of-line copy (keep_ below).
 static inline BOOL IsMaleTitleClass(uint32_t nCharClass) {
     switch (nCharClass) {
-      case CLASS_AMAZON:
-      case CLASS_SORCERESS:
-      case CLASS_ASSASSIN:
+      case PLAYERCLASS_AMAZON:
+      case PLAYERCLASS_SORCERESS:
+      case PLAYERCLASS_ASSASSIN:
       case 9:
         return FALSE;
       default:

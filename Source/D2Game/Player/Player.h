@@ -88,7 +88,7 @@ void __fastcall SetUniqueId(struct UNIT * pUnit, uint32_t dwUniqueId);
 uint32_t __fastcall GetPlayerUniqueId(struct UNIT * pUnit);
 // Destroys the town-portal object (classId 0x3b) owned by the player and its paired destination portal. Fires the A5Q5 Arreat Summit leave callback for each portal, removes them from the dungeon via AllocDrlgDelete and FreeServerUnit, and clears the HasPortal room flag on both sides.
 void __fastcall DestroyPortalPair(::SGAMEDATA * pGame, struct UNIT * pUnit);
-// Validates and executes a gold-drop request: confirms the requester matches the acting player, checks the requested amount against current gold and inventory gold limit, spawns gold pile units via SpawnGoldPiles, marks them owned by the player, and deducts each pile's value from the player's UNITSTAT_gold.
+// Validates and executes a gold-drop request: confirms the requester matches the acting player, checks the requested amount against current gold and inventory gold limit, spawns gold pile units via SpawnGoldPiles, marks them owned by the player, and deducts each pile's value from the player's STATS_GOLD.
 BOOL __fastcall GoldDropGoldFromInventory(::SGAMEDATA * pGame, struct UNIT * pUnit, DWORD dwRequesterId, int32_t nGoldAmount);
 uint32_t __fastcall CheckItemMovePermission(::SGAMEDATA * pGame, struct UNIT * pUnit, struct UNIT * pItem);
 // NOTE: Register params: pGame (ECX): SGAMEDATA *, pUnit (EDX): UNIT *

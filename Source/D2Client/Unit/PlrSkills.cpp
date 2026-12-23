@@ -193,8 +193,8 @@ void __fastcall SetFuncCloakOfShadows(::UNIT * pUnit, eD2States eState) {
       return;
     }
 
-    eD2Skills eSkill = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0);
-    int nSkillLvl = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_level, 0);
+    eD2Skills eSkill = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, STATS_MODIFIERLIST_SKILL, 0);
+    int nSkillLvl = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, STATS_MODIFIERLIST_LEVEL, 0);
     D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return;
@@ -219,8 +219,8 @@ void __fastcall SetFuncBlaze(::UNIT * pUnit, eD2States eState) {
       return;
     }
 
-    eD2Skills eSkill = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0);
-    int nSkillLevel = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_level, 0);
+    eD2Skills eSkill = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, STATS_MODIFIERLIST_SKILL, 0);
+    int nSkillLevel = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, STATS_MODIFIERLIST_LEVEL, 0);
     D2SkillStrc* pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkill, -1);
     if (pSkill) {
       nCurSkillLvl = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1);
@@ -248,12 +248,12 @@ void __fastcall SetFuncSourceUnit(::UNIT * pUnit, eD2States eState) {
       return;
     }
 
-    UNIT_TYPE eUnitType = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_source_unit_type, 0);
+    UNIT_TYPE eUnitType = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, STATS_SOURCE_UNIT_TYPE, 0);
     if (!(eUnitType < NUM_UNITTYPE)) {
       return;
     }
 
-    int nOwnerId = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_source_unit_id, 0);
+    int nOwnerId = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, STATS_SOURCE_UNIT_ID, 0);
     D2Common::Units::StoreOwnerInfo(pUnit, eUnitType, nOwnerId);
 }
 
@@ -273,7 +273,7 @@ void __fastcall SetFuncChangeClass(::UNIT * pUnit, eD2States eState) {
       return;
     }
 
-    int nMonClassId = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_shortparam1, 0);
+    int nMonClassId = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, STATS_SHORTPARAM1, 0);
     eD2MonsterAnimMode ePrevAnimMode = UnitGetMode(pUnit);
     Monster::TransformToClassId(pUnit, nMonClassId);
     if (ePrevAnimMode == MMODE_SKILL1) {
@@ -363,7 +363,7 @@ void __fastcall RemFuncBoneArmor(::UNIT * pUnit, eD2States eState) {
     sStatesRemoveOverlayById(pUnit, nOverlay3);
 }
 
-// Bone Armor state update callback. Computes a 3-tier armor tier from current vs. max bone armor values (UNITSTAT_bonearmor/bonearmormax), stores the new tier in shortparam1, then adds or removes tier-keyed overlays via AddOverlayToUnit / sStatesRemoveOverlayById. Called each tick while Bone Armor state is active.
+// Bone Armor state update callback. Computes a 3-tier armor tier from current vs. max bone armor values (STATS_BONEARMOR/bonearmormax), stores the new tier in shortparam1, then adds or removes tier-keyed overlays via AddOverlayToUnit / sStatesRemoveOverlayById. Called each tick while Bone Armor state is active.
 // 1.14d mac: 00124e29
 void __fastcall SetFuncBoneArmor(::UNIT * pUnit, eD2States eState) {
     D2StatesTxt* pStatesTxt = (int)eState >= 0 && (int)eState < D2Common::ITEMS::Items::sgptDataTable->nStates ? D2Common::ITEMS::Items::sgptDataTable->pTxtStates + eState : nullptr;
@@ -376,14 +376,14 @@ void __fastcall SetFuncBoneArmor(::UNIT * pUnit, eD2States eState) {
       return;
     }
 
-    int nBoneArmor = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_bonearmor, 0);
-    int nBoneArmorMax = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_bonearmormax, 0);
+    int nBoneArmor = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, STATS_BONEARMOR, 0);
+    int nBoneArmorMax = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, STATS_BONEARMORMAX, 0);
     int nCastOverlay = pStatesTxt->castoverlay >= 0 ? pStatesTxt->castoverlay : -1;
     int nOverlay1 = pStatesTxt->overlay[0] >= 0 ? pStatesTxt->overlay[0] : -1;
     int nOverlay2 = pStatesTxt->overlay[1] >= 0 ? pStatesTxt->overlay[1] : -1;
     int nOverlay3 = pStatesTxt->overlay[2] >= 0 ? pStatesTxt->overlay[2] : -1;
     int nOverlay4 = pStatesTxt->overlay[3] >= 0 ? pStatesTxt->overlay[3] : -1;
-    int nPrevTier = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_shortparam1, 0);
+    int nPrevTier = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, STATS_SHORTPARAM1, 0);
     int nOneThird = nBoneArmorMax / 3;
     int nTwoThirds = nOneThird * 2; // steer-ok: the original computes both tier boundaries before the first compare, as in sStatesCalcDamageSeverityTier
     int nNewTier = 3;
@@ -394,7 +394,7 @@ void __fastcall SetFuncBoneArmor(::UNIT * pUnit, eD2States eState) {
       nNewTier--;
     }
 
-    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_shortparam1, nNewTier, 0);
+    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, STATS_SHORTPARAM1, nNewTier, 0);
     if (nNewTier > nPrevTier) {
       RemFuncBoneArmor(pUnit, eState);
       if (nOverlay3 != -1 && nNewTier >= 3) {
@@ -484,12 +484,12 @@ void __fastcall SetFuncCycloneArmor(::UNIT * pUnit, eD2States eState) {
       return;
     }
 
-    int nBoneArmor = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_bonearmor, 0);
-    int nBoneArmorMax = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_bonearmormax, 0);
+    int nBoneArmor = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, STATS_BONEARMOR, 0);
+    int nBoneArmorMax = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, STATS_BONEARMORMAX, 0);
     int nOverlay1 = pStatesTxt->overlay[0] >= 0 ? pStatesTxt->overlay[0] : -1;
     int nOverlay2 = pStatesTxt->overlay[1] >= 0 ? pStatesTxt->overlay[1] : -1;
     int nOverlay3 = pStatesTxt->overlay[2] >= 0 ? pStatesTxt->overlay[2] : -1;
-    int nPrevTier = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_shortparam1, 0);
+    int nPrevTier = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, STATS_SHORTPARAM1, 0);
     int nOneThird = nBoneArmorMax / 3;
     int nTwoThirds = nOneThird * 2; // steer-ok: the original computes both tier boundaries before the first compare, as in sStatesCalcDamageSeverityTier
     int nNewTier = 3;
@@ -500,7 +500,7 @@ void __fastcall SetFuncCycloneArmor(::UNIT * pUnit, eD2States eState) {
       nNewTier--;
     }
 
-    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_shortparam1, nNewTier, 0);
+    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, STATS_SHORTPARAM1, nNewTier, 0);
     if (nNewTier > nPrevTier) {
       RemFuncCycloneArmor(pUnit, eState);
       if (nOverlay3 != -1 && nNewTier >= 3) {
@@ -538,7 +538,7 @@ void __fastcall SetFuncHurricane(::UNIT * pUnit, eD2States eState) {
       return;
     }
 
-    eD2Skills eSkill = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0);
+    eD2Skills eSkill = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, STATS_MODIFIERLIST_SKILL, 0);
     D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return;
@@ -559,7 +559,7 @@ void __fastcall RemFuncHurricane(::UNIT * pUnit, eD2States eState) {
       return;
     }
 
-    eD2Skills eSkill = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0);
+    eD2Skills eSkill = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, STATS_MODIFIERLIST_SKILL, 0);
     D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return;
@@ -630,7 +630,7 @@ void __fastcall RemFuncUninterruptable(::UNIT * pUnit, eD2States eState) {
     }
 
     eD2Skills eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\UNIT\\PlrSkills.cpp", 0x2f7);
-    if (eSkillId != SKILL_Nest) {
+    if (eSkillId != SKILL_NEST) {
       return;
     }
 
@@ -718,7 +718,7 @@ void __fastcall SetFuncRevive(::UNIT * pUnit, eD2States eState) {
     D2Common::PATH::DynamicPath::UpdateCollisionWidth(pUnit);
 }
 
-// State overlay update function for Frenzy (state func 16). Reads the Frenzy stack count (UNITSTAT_skill_frenzy) and calculates the maximum overlay count from the skill's calc[1] expression. Iterates overlay ranges from pTxtStates->overlay[0..1] and overlay[2..3], adding the correct overlay for the current stack tier and removing all others, so the visual effect steps proportionally with Frenzy stacks.
+// State overlay update function for Frenzy (state func 16). Reads the Frenzy stack count (STATS_SKILL_FRENZY) and calculates the maximum overlay count from the skill's calc[1] expression. Iterates overlay ranges from pTxtStates->overlay[0..1] and overlay[2..3], adding the correct overlay for the current stack tier and removing all others, so the visual effect steps proportionally with Frenzy stacks.
 // 1.14d mac: 00125a81
 void __fastcall SetFuncStackOverlay(::UNIT * pUnit, eD2States eState) {
     D2StatesTxt* pStatesTxt = (int)eState >= 0 && (int)eState < D2Common::ITEMS::Items::sgptDataTable->nStates ? D2Common::ITEMS::Items::sgptDataTable->pTxtStates + eState : nullptr;
@@ -731,9 +731,9 @@ void __fastcall SetFuncStackOverlay(::UNIT * pUnit, eD2States eState) {
       return;
     }
 
-    int nStackCount = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_skill_frenzy, 0);
-    eD2Skills eSkill = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0);
-    int nSkillLvl = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_level, 0);
+    int nStackCount = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, STATS_SKILL_FRENZY, 0);
+    eD2Skills eSkill = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, STATS_MODIFIERLIST_SKILL, 0);
+    int nSkillLvl = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, STATS_MODIFIERLIST_LEVEL, 0);
     D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return;
@@ -819,7 +819,7 @@ void __fastcall SetFuncRestInPeace(::UNIT * pUnit, eD2States eState) {
     if (pStatesTxt->skill >= 0) {
       sSkillArg.eSkillNo = (eD2Skills)pStatesTxt->skill;
     } else {
-      sSkillArg.eSkillNo = SKILL_Attack;
+      sSkillArg.eSkillNo = SKILL_ATTACK;
     }
 
     sSkillArg.nSkillLevel = 1;
@@ -842,7 +842,7 @@ void __fastcall SetFuncCorpseExp(::UNIT * pUnit, eD2States eState) {
     if (pStatesTxt->skill >= 0) {
       sSkillArg.eSkillNo = (eD2Skills)pStatesTxt->skill;
     } else {
-      sSkillArg.eSkillNo = SKILL_Attack;
+      sSkillArg.eSkillNo = SKILL_ATTACK;
     }
     sSkillArg.nSkillLevel = 1;
     Missile::CreateMissile(&sSkillArg);
@@ -1094,7 +1094,7 @@ D2StatListExStrc * __fastcall D2GSHandleAddSTatUnit(::UNIT * pUnit, D2StatListEx
     }
 
     int byOldAlignment = '\0';
-    if (eUnitStat == UNITSTAT_alignment) {
+    if (eUnitStat == STATS_ALIGNMENT) {
       byOldAlignment = '\x04';
     }
     if (!pStatList) {
@@ -1111,7 +1111,7 @@ D2StatListExStrc * __fastcall D2GSHandleAddSTatUnit(::UNIT * pUnit, D2StatListEx
     }
 
     D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, eUnitStat, eSkill, nLayer);
-    if (eUnitStat == UNITSTAT_alignment) {
+    if (eUnitStat == STATS_ALIGNMENT) {
       Player::UpdateMonsterAllegiance(pUnit, (uint8_t)byOldAlignment, (uint8_t)eSkill);
     }
 
@@ -1177,8 +1177,8 @@ void __fastcall StatesDispatchSetFunc(::UNIT * pUnit, eD2States eState) {
       return;
     }
 
-    eD2Skills eModSkill = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0);
-    int nModLevel = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_level, 0);
+    eD2Skills eModSkill = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, STATS_MODIFIERLIST_SKILL, 0);
+    int nModLevel = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, STATS_MODIFIERLIST_LEVEL, 0);
     SKILLS::Skills::AttachClientStateHandler(pUnit, (int)pStatesTxt->cltevent, eModSkill, nModLevel, (int)pStatesTxt->clteventfunc, 1, eState);
 }
 

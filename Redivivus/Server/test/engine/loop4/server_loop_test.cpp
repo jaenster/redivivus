@@ -184,7 +184,7 @@ TEST_CASE("loop4 server: SaveAllPlayers stores every player's save and reports e
     TestPlayer tB(6, "l4saveB", tA);
     REQUIRE(tB.Ok());
     RealmScope tRealm;
-    D2Common::Stats::StatsEx::SetUnitStat(tB.pUnit, UNITSTAT_experience, 600, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(tB.pUnit, STATS_EXPERIENCE, 600, 0);
     Server::SaveAllPlayers(pGame);
     // SaveGameAllGameTypes keeps the image on each client (save_misc_test.cpp), of the size
     // CreateSaveFile makes.
@@ -212,10 +212,10 @@ TEST_CASE("loop4 server: the packet flush sends the vital stats and keeps the li
     ::SGAMEDATA * pGame = tPlayer.pGame;
     REQUIRE(tPlayer.pClient->ConnectionState == 4);
     const int32_t nMax = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(tPlayer.pUnit);
-    const int32_t nHp = D2Common::Stats::StatsEx::GetUnitStat(tPlayer.pUnit, UNITSTAT_hitpoints, 0);
+    const int32_t nHp = D2Common::Stats::StatsEx::GetUnitStat(tPlayer.pUnit, STATS_HITPOINTS, 0);
     REQUIRE(nMax > 0x200);
     // Half its life: the last life the client was told differs, so the update goes out.
-    D2Common::Stats::StatsEx::SetUnitStat(tPlayer.pUnit, UNITSTAT_hitpoints, (nMax / 2) & ~0xff, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(tPlayer.pUnit, STATS_HITPOINTS, (nMax / 2) & ~0xff, 0);
     tPlayer.Drain();
     tPlayer.pClient->dwRoomTicker = 0x14;
     tPlayer.pClient->dwPacketsInList = 0;
@@ -237,7 +237,7 @@ TEST_CASE("loop4 server: the packet flush sends the vital stats and keeps the li
     Server::FlushAllClientPackets(pGame, 0);
     tPlayer.Drain();
     tPlayer.pClient->dwPacketsInList = 0;
-    D2Common::Stats::StatsEx::SetUnitStat(tPlayer.pUnit, UNITSTAT_hitpoints, nHp, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(tPlayer.pUnit, STATS_HITPOINTS, nHp, 0);
 }
 
 TEST_CASE("loop4 server: RemoveObject tells a client of a unit in its rooms, and RemoveObjects frees it") {

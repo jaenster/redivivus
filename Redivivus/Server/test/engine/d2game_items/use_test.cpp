@@ -52,7 +52,7 @@ TEST_CASE("d2game items: a tome of identify spends one charge per use and stays"
     Hero tHero(0);
     UNIT * pTome = GiveItem(tHero.pPlayer, "ibk", 0, 0);
     REQUIRE(pTome != nullptr);
-    SetStat(pTome, UNITSTAT_quantity, 2);
+    SetStat(pTome, STATS_QUANTITY, 2);
     UNIT * pA = UnidentifiedRing(tHero.pPlayer, 2, 0);
     UNIT * pB = UnidentifiedRing(tHero.pPlayer, 3, 0);
     UNIT * pC = UnidentifiedRing(tHero.pPlayer, 4, 0);
@@ -60,9 +60,9 @@ TEST_CASE("d2game items: a tome of identify spends one charge per use and stays"
     REQUIRE(pB != nullptr);
     REQUIRE(pC != nullptr);
     CHECK(UseOn(tHero.pPlayer, pTome, pA));
-    CHECK(Stat(pTome, UNITSTAT_quantity) == 1);
+    CHECK(Stat(pTome, STATS_QUANTITY) == 1);
     CHECK(UseOn(tHero.pPlayer, pTome, pB));
-    CHECK(Stat(pTome, UNITSTAT_quantity) == 0);
+    CHECK(Stat(pTome, STATS_QUANTITY) == 0);
     CHECK(Identified(pA));
     CHECK(Identified(pB));
     // An empty tome casts nothing (UseItemOnItem's quantity <= 0 branch).

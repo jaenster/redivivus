@@ -382,7 +382,7 @@ void __fastcall ObjmodeCreateRedPortal(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     eD2LevelId nLevelId2 = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(pUnit));
     eD2LevelId eLevel = LEVEL_InfernalPit;
     switch (nLevelId2) {
-      case LEVEL_FrigidHighlands:
+      case LEVEL_ID_ACT5_BARRICADE_1:
         {
           eLevel = LEVEL_Abaddon;
           break;
@@ -1389,7 +1389,7 @@ D2StatListExStrc * __fastcall ApplyShrineBonus(::UNIT * pUnit, ::UNIT * pAttacke
     D2StateExArgStrc stateArg;
     memset(&stateArg, 0, sizeof(stateArg));
     stateArg.pUnit = pUnit;
-    stateArg.eSkill = SKILL_Attack;
+    stateArg.eSkill = SKILL_ATTACK;
     stateArg.nSkillLvl = 0;
     stateArg.pTarget = pAttacker;
     stateArg.nDurationInFrames = nDurationInFrames;
@@ -1403,57 +1403,57 @@ D2StatListExStrc * __fastcall ApplyShrineBonus(::UNIT * pUnit, ::UNIT * pAttacke
 
 // 1.14d mac: 001f3b76
 void __fastcall ShrinesHealthBoostFunc(D2ObjectOperateFnArg * pArguments, D2ShrinesTxt * pTxtShrines) {
-    int nCurrentHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pArguments->hPlayer, UNITSTAT_hitpoints, 0);
+    int nCurrentHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pArguments->hPlayer, STATS_HITPOINTS, 0);
     int32_t nMaxHp = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pArguments->hPlayer);
     if (!(nMaxHp - nCurrentHp)) {
       return;
     }
 
-    D2Common::Stats::StatsEx::AddUnitStat(pArguments->hPlayer, UNITSTAT_hitpoints, nMaxHp - nCurrentHp, 0);
+    D2Common::Stats::StatsEx::AddUnitStat(pArguments->hPlayer, STATS_HITPOINTS, nMaxHp - nCurrentHp, 0);
 }
 
 // 1.14d mac: 001f3bd5
 void __fastcall ShrinesManaBoostFunc(D2ObjectOperateFnArg * pArguments, D2ShrinesTxt * pTxtShrines) {
-    int nCurrentMana = D2Common::Stats::StatsEx::StatsGetCurrentStat(pArguments->hPlayer, UNITSTAT_mana, 0);
+    int nCurrentMana = D2Common::Stats::StatsEx::StatsGetCurrentStat(pArguments->hPlayer, STATS_MANA, 0);
     int32_t nMaxMana = D2Common::Stats::StatsEx::GetMaxManaFromUnit(pArguments->hPlayer);
     if (!(nMaxMana - nCurrentMana)) {
       return;
     }
 
-    D2Common::Stats::StatsEx::AddUnitStat(pArguments->hPlayer, UNITSTAT_mana, nMaxMana - nCurrentMana, 0);
+    D2Common::Stats::StatsEx::AddUnitStat(pArguments->hPlayer, STATS_MANA, nMaxMana - nCurrentMana, 0);
 }
 
 // 1.14d mac: 001f3b55
 void __fastcall ShrinesRefillFunc(D2ObjectOperateFnArg * pArguments, D2ShrinesTxt * pTxtShrines) {
-    int nCurrentStat = D2Common::Stats::StatsEx::StatsGetCurrentStat(pArguments->hPlayer, UNITSTAT_hitpoints, 0);
+    int nCurrentStat = D2Common::Stats::StatsEx::StatsGetCurrentStat(pArguments->hPlayer, STATS_HITPOINTS, 0);
     int32_t nMaxStat = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pArguments->hPlayer);
     if (nMaxStat - nCurrentStat) {
-      D2Common::Stats::StatsEx::AddUnitStat(pArguments->hPlayer, UNITSTAT_hitpoints, nMaxStat - nCurrentStat, 0);
+      D2Common::Stats::StatsEx::AddUnitStat(pArguments->hPlayer, STATS_HITPOINTS, nMaxStat - nCurrentStat, 0);
     }
 
-    nCurrentStat = D2Common::Stats::StatsEx::StatsGetCurrentStat(pArguments->hPlayer, UNITSTAT_mana, 0);
+    nCurrentStat = D2Common::Stats::StatsEx::StatsGetCurrentStat(pArguments->hPlayer, STATS_MANA, 0);
     nMaxStat = D2Common::Stats::StatsEx::GetMaxManaFromUnit(pArguments->hPlayer);
     if (!(nMaxStat - nCurrentStat)) {
       return;
     }
 
-    D2Common::Stats::StatsEx::AddUnitStat(pArguments->hPlayer, UNITSTAT_mana, nMaxStat - nCurrentStat, 0);
+    D2Common::Stats::StatsEx::AddUnitStat(pArguments->hPlayer, STATS_MANA, nMaxStat - nCurrentStat, 0);
 }
 
 // 1.14d mac: 001f3c34
 void __fastcall ShrinesHealthExchangeFunc(D2ObjectOperateFnArg * pArguments, D2ShrinesTxt * pTxtShrines) {
-    int nCurrentHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pArguments->hPlayer, UNITSTAT_hitpoints, 0) >> 8;
+    int nCurrentHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pArguments->hPlayer, STATS_HITPOINTS, 0) >> 8;
     uint32_t uHpDelta = (pTxtShrines->dwArg0 * nCurrentHp / 100) << 8;
-    D2Common::Stats::StatsEx::AddUnitStat(pArguments->hPlayer, UNITSTAT_hitpoints, -uHpDelta, 0);
-    D2Common::Stats::StatsEx::AddUnitStat(pArguments->hPlayer, UNITSTAT_mana, pTxtShrines->dwArg1 * uHpDelta / 100, 0);
+    D2Common::Stats::StatsEx::AddUnitStat(pArguments->hPlayer, STATS_HITPOINTS, -uHpDelta, 0);
+    D2Common::Stats::StatsEx::AddUnitStat(pArguments->hPlayer, STATS_MANA, pTxtShrines->dwArg1 * uHpDelta / 100, 0);
 }
 
 // 1.14d mac: 001f3cce
 void __fastcall ShrinesManaExchangeFunc(D2ObjectOperateFnArg * pArguments, D2ShrinesTxt * pTxtShrines) {
-    int nCurrentMana = D2Common::Stats::StatsEx::StatsGetCurrentStat(pArguments->hPlayer, UNITSTAT_mana, 0);
+    int nCurrentMana = D2Common::Stats::StatsEx::StatsGetCurrentStat(pArguments->hPlayer, STATS_MANA, 0);
     uint32_t uManaDelta = pTxtShrines->dwArg0 * nCurrentMana / 100;
-    D2Common::Stats::StatsEx::AddUnitStat(pArguments->hPlayer, UNITSTAT_mana, -uManaDelta, 0);
-    D2Common::Stats::StatsEx::AddUnitStat(pArguments->hPlayer, UNITSTAT_hitpoints, pTxtShrines->dwArg1 * uManaDelta / 100, 0);
+    D2Common::Stats::StatsEx::AddUnitStat(pArguments->hPlayer, STATS_MANA, -uManaDelta, 0);
+    D2Common::Stats::StatsEx::AddUnitStat(pArguments->hPlayer, STATS_HITPOINTS, pTxtShrines->dwArg1 * uManaDelta / 100, 0);
 }
 
 // 1.14d mac: 001f4117
@@ -1522,9 +1522,9 @@ static BOOL __stdcall sShrinesGemShrineSpawnGem(int32_t nItemClassId, ::UNIT * p
       sItemGenCtx.pDrlgRoom = (ROOM*)uSpawnSlot.pSpawnedItem;
       sItemGenCtx.usually_one = 1;
       sItemGenCtx.eQuality = QUALITY_NORMAL;
-      sItemGenCtx.nItemLevel = ITEMS::Items::Drop::GetLevel(pUnit2, LEVEL_None);
+      sItemGenCtx.nItemLevel = ITEMS::Items::Drop::GetLevel(pUnit2, LEVEL_ID_NONE);
       uSpawnSlot.pSpawnedItem = ITEMS::Items::Drop::CreateItemInstance(pGame, &sItemGenCtx, 0);
-      D2Common::Stats::StatsEx::SetUnitStat(uSpawnSlot.pSpawnedItem, UNITSTAT_quantity, 1, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(uSpawnSlot.pSpawnedItem, STATS_QUANTITY, 1, 0);
       D2Common::Unit::RoomLinkUnitToUpdateList(uSpawnSlot.pSpawnedItem);
       if (uSpawnSlot.pSpawnedItem) {
         uSpawnSlot.pSpawnedItem->eUnitFlags |= UNITFLAG_DOUPDATE;
@@ -1617,7 +1617,7 @@ void __fastcall ShrinesGemShrineFunc(D2ObjectOperateFnArg * pArguments, D2Shrine
     return;
 }
 
-// Server-side activation effect for a Storm/Tempest shrine (operate handler, D2ObjectOperateFnArg + ShrinesTxt). Two-phase: (1) finds all alive units within ShrinesTxt.dwArg1 tiles of the operating unit via InitializeUnitFindData/FindAllMatchingUnitsInNeighboredRooms and drains a percentage (dwArg0-based, ~ /100) of each monster/player target's hitpoints via AddUnitStat; (2) spawns a 5x5 ring/grid of MISSILE_Fireball missiles around the unit (offsets -5..+25 step 5, alternating sides), owned by pAttacker, with missile level capped 1..8 from the owner's level/5. No return.
+// Server-side activation effect for a Storm/Tempest shrine (operate handler, D2ObjectOperateFnArg + ShrinesTxt). Two-phase: (1) finds all alive units within ShrinesTxt.dwArg1 tiles of the operating unit via InitializeUnitFindData/FindAllMatchingUnitsInNeighboredRooms and drains a percentage (dwArg0-based, ~ /100) of each monster/player target's hitpoints via AddUnitStat; (2) spawns a 5x5 ring/grid of MISSILE_FIREBALL missiles around the unit (offsets -5..+25 step 5, alternating sides), owned by pAttacker, with missile level capped 1..8 from the owner's level/5. No return.
 // 1.14d mac: 001f4397
 void __fastcall ShrinesStormShrineFunc(D2ObjectOperateFnArg * pArguments, D2ShrinesTxt * pTxtShrines) {
     BOOL bIsDead;
@@ -1665,8 +1665,8 @@ void __fastcall ShrinesStormShrineFunc(D2ObjectOperateFnArg * pArguments, D2Shri
       if (pTargetUnit && (UnitGetType(pTargetUnit) == UNIT_MONSTER || UnitGetType(pTargetUnit) == UNIT_PLAYER)) {
         bIsDead = UnitIsDead(pTargetUnit);
         if (!bIsDead) {
-          nHpReduction = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTargetUnit, UNITSTAT_hitpoints, 0) >> 8;
-          D2Common::Stats::StatsEx::AddUnitStat(pTargetUnit, UNITSTAT_hitpoints, (int)(uSlot8.pTxtShrinesLocal->dwArg0 * nHpReduction) / -100 * 0x100, 0);
+          nHpReduction = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTargetUnit, STATS_HITPOINTS, 0) >> 8;
+          D2Common::Stats::StatsEx::AddUnitStat(pTargetUnit, STATS_HITPOINTS, (int)(uSlot8.pTxtShrinesLocal->dwArg0 * nHpReduction) / -100 * 0x100, 0);
         }
       }
     }
@@ -1720,8 +1720,8 @@ void __fastcall ShrinesStormShrineFunc(D2ObjectOperateFnArg * pArguments, D2Shri
         }
 
         sSkillArg.pOwner = pArguments->hPlayer;
-        sSkillArg.nMissileTxtNo = MISSILE_Fireball;
-        int nSkillLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(sSkillArg.pOwner, UNITSTAT_level, 0) / 5;
+        sSkillArg.nMissileTxtNo = MISSILE_FIREBALL;
+        int nSkillLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(sSkillArg.pOwner, STATS_LEVEL, 0) / 5;
         if (nSkillLevel < 1) {
           nSkillLevel = 1;
         } else if (nSkillLevel > 8) {
@@ -1817,10 +1817,10 @@ void __fastcall ShrinesExplodingShrineFunc(D2ObjectOperateFnArg * pArguments, D2
         sItemGenCtx.pDrlgRoom = pSpawnRoom;
         sItemGenCtx.usually_one = 1;
         sItemGenCtx.eQuality = QUALITY_INVALID;
-        sItemGenCtx.nItemLevel = ITEMS::Items::Drop::GetLevel(pArguments->hPlayer, LEVEL_None);
+        sItemGenCtx.nItemLevel = ITEMS::Items::Drop::GetLevel(pArguments->hPlayer, LEVEL_ID_NONE);
         sItemGenCtx.nPresetQuantity = 1;
         ::UNIT* pCreatedItem = ITEMS::Items::Drop::CreateItemInstance(pArguments->sArg.pGame, &sItemGenCtx, 0);
-        D2Common::Stats::StatsEx::SetUnitStat(pCreatedItem, UNITSTAT_quantity, 1, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(pCreatedItem, STATS_QUANTITY, 1, 0);
         D2Common::Unit::RoomLinkUnitToUpdateList(pCreatedItem);
         if (pCreatedItem) {
           pCreatedItem->eUnitFlags |= UNITFLAG_DOUPDATE;
@@ -1874,8 +1874,8 @@ void __fastcall ShrinesExplodingShrineFunc(D2ObjectOperateFnArg * pArguments, D2
       sSkillArg.pOwner = pArguments->hPlayer;
       sSkillArg.pMissile = pArguments->sArg.hObject;
       sSkillArg.nParticleParam = 1;
-      sSkillArg.nMissileTxtNo = MISSILE_Explosivepotion;
-      int nSkillLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pArguments->hPlayer, UNITSTAT_level, 0) / 5;
+      sSkillArg.nMissileTxtNo = MISSILE_EXPLOSIVEPOTION;
+      int nSkillLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pArguments->hPlayer, STATS_LEVEL, 0) / 5;
       if (nSkillLevel < 1) {
         nSkillLevel = 1;
       } else if (nSkillLevel > 8) {
@@ -1932,10 +1932,10 @@ void __fastcall ShrinesPoisonShrineFunc(D2ObjectOperateFnArg * pArguments, D2Shr
         sItemGenCtx.pDrlgRoom = pSpawnRoom;
         sItemGenCtx.usually_one = 1;
         sItemGenCtx.eQuality = QUALITY_INVALID;
-        sItemGenCtx.nItemLevel = ITEMS::Items::Drop::GetLevel(pArguments->hPlayer, LEVEL_None);
+        sItemGenCtx.nItemLevel = ITEMS::Items::Drop::GetLevel(pArguments->hPlayer, LEVEL_ID_NONE);
         sItemGenCtx.nPresetQuantity = 1;
         ::UNIT* pCreatedItem = ITEMS::Items::Drop::CreateItemInstance(pArguments->sArg.pGame, &sItemGenCtx, 0);
-        D2Common::Stats::StatsEx::SetUnitStat(pCreatedItem, UNITSTAT_quantity, 1, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(pCreatedItem, STATS_QUANTITY, 1, 0);
         D2Common::Unit::RoomLinkUnitToUpdateList(pCreatedItem);
         if (pCreatedItem) {
           pCreatedItem->eUnitFlags |= UNITFLAG_DOUPDATE;
@@ -1989,8 +1989,8 @@ void __fastcall ShrinesPoisonShrineFunc(D2ObjectOperateFnArg * pArguments, D2Shr
       sSkillArg.pOwner = pArguments->hPlayer;
       sSkillArg.pMissile = pArguments->sArg.hObject;
       sSkillArg.nParticleParam = 1;
-      sSkillArg.nMissileTxtNo = MISSILE_Chokinggaspoition;
-      int nSkillLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pArguments->hPlayer, UNITSTAT_level, 0) / 5;
+      sSkillArg.nMissileTxtNo = MISSILE_CHOKINGGASPOITION;
+      int nSkillLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pArguments->hPlayer, STATS_LEVEL, 0) / 5;
       if (nSkillLevel < 1) {
         nSkillLevel = 1;
       } else if (nSkillLevel > 8) {
@@ -2003,7 +2003,7 @@ void __fastcall ShrinesPoisonShrineFunc(D2ObjectOperateFnArg * pArguments, D2Shr
     } while (iMissileIdx < 6);
 }
 
-// Computes the effective to-hit (attack rate) for a skill+weapon pair and writes it into *pnToHit. Starts from the unit's base attack rate; if no explicit weapon is provided (pUnit2==null), falls back to the equipped weapon. Missile-potion weapons force *pnToHit=0. Final value combines skill's LevToHit/ToHit columns, item bonus damage, UNITSTAT_item_tohit_percent, and the character class's ToHitFactor from CharStats.txt. Halts if pSkill is null.
+// Computes the effective to-hit (attack rate) for a skill+weapon pair and writes it into *pnToHit. Starts from the unit's base attack rate; if no explicit weapon is provided (pUnit2==null), falls back to the equipped weapon. Missile-potion weapons force *pnToHit=0. Final value combines skill's LevToHit/ToHit columns, item bonus damage, STATS_ITEM_TOHIT_PERCENT, and the character class's ToHitFactor from CharStats.txt. Halts if pSkill is null.
 static void __stdcall sSkillGetAttackRateForWeapon(::UNIT * pUnit, D2SkillStrc * pSkill, ::UNIT * pUnit2, int * pnToHit, int32_t nSkillLevel) {
     *pnToHit = D2Common::Units::GetAttackRate(pUnit);
     if (!pSkill) {
@@ -2019,7 +2019,7 @@ static void __stdcall sSkillGetAttackRateForWeapon(::UNIT * pUnit, D2SkillStrc *
       *pnToHit = 0;
     }
 
-    const int nBonus = D2Common::Skills::GetItemBonusDamage(pUnit, pUnit2, pSkill, 0) + D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_tohit_percent, 0);
+    const int nBonus = D2Common::Skills::GetItemBonusDamage(pUnit, pUnit2, pSkill, 0) + D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, STATS_ITEM_TOHIT_PERCENT, 0);
     D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetSkillsTxt(pSkill);
     const int nToHit = *pnToHit;
     *pnToHit = nToHit + nToHit * (pSkillsTxt->ToHit + (nSkillLevel - 1) * pSkillsTxt->LevToHit + nBonus) / 100;
@@ -2036,7 +2036,7 @@ static void __stdcall sSkillGetAttackRateForWeapon(::UNIT * pUnit, D2SkillStrc *
     }
 }
 
-// Returns a shrine's effective stat bonus for the given unit stat. For most stats (resistances, stamina, experience, etc.) returns nBoostValue unchanged. For UNITSTAT_tohit, computes the attack rate via sSkillGetAttackRateForWeapon. For UNITSTAT_mindamage, resolves whether to use primary or secondary min-damage stat based on dual-wield handedness, then fetches the raw stat value and scales it as (statValue * nBoostValue) / 100.
+// Returns a shrine's effective stat bonus for the given unit stat. For most stats (resistances, stamina, experience, etc.) returns nBoostValue unchanged. For STATS_TOHIT, computes the attack rate via sSkillGetAttackRateForWeapon. For STATS_MINDAMAGE, resolves whether to use primary or secondary min-damage stat based on dual-wield handedness, then fetches the raw stat value and scales it as (statValue * nBoostValue) / 100.
 // 1.14d mac: 001f5203
 static int32_t __stdcall sObjmodeGetModifiedStatValueFromShrine(eD2UnitStat eUnitStat, int32_t nBoostValue, ::UNIT * pUnit) {
     D2SkillStrc* pSkill;
@@ -2048,27 +2048,27 @@ static int32_t __stdcall sObjmodeGetModifiedStatValueFromShrine(eD2UnitStat eUni
     }
 
     switch (eUnitStat) {
-      case UNITSTAT_maxstamina:
+      case STATS_MAXSTAMINA:
 
-      case UNITSTAT_manarecoverybonus:
+      case STATS_MANARECOVERYBONUS:
 
-      case UNITSTAT_fireresist:
+      case STATS_FIRERESIST:
 
-      case UNITSTAT_lightresist:
+      case STATS_LIGHTRESIST:
 
-      case UNITSTAT_coldresist:
+      case STATS_COLDRESIST:
 
-      case UNITSTAT_poisonresist:
+      case STATS_POISONRESIST:
 
-      case UNITSTAT_item_addexperience:
+      case STATS_ITEM_ADDEXPERIENCE:
 
-      case UNITSTAT_skill_armor_percent:
+      case STATS_SKILL_ARMOR_PERCENT:
         return nBoostValue;
-      case UNITSTAT_tohit:
-        pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, SKILL_Attack, -1);
+      case STATS_TOHIT:
+        pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, SKILL_ATTACK, -1);
       sSkillGetAttackRateForWeapon(pUnit, pSkill, pWeapon, (int*)&eUnitStat, 1);
       return (int)(eUnitStat * nBoostValue) / 100;
-      case UNITSTAT_mindamage:
+      case STATS_MINDAMAGE:
         pWeaponBySkill = D2Common::Units::GetWeaponBySkill(pUnit, 1);
       bDual = 0;
       if (pWeaponBySkill || pWeapon) {
@@ -2076,9 +2076,9 @@ static int32_t __stdcall sObjmodeGetModifiedStatValueFromShrine(eD2UnitStat eUni
       }
 
       if (bDual) {
-        eUnitStat = (eD2UnitStat)D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_secondary_mindamage, 0);
+        eUnitStat = (eD2UnitStat)D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_SECONDARY_MINDAMAGE, 0);
       } else {
-        eUnitStat = (eD2UnitStat)D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_mindamage, 0);
+        eUnitStat = (eD2UnitStat)D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_MINDAMAGE, 0);
       }
 
       return (int)(eUnitStat * nBoostValue) / 100;
@@ -2096,16 +2096,16 @@ void __fastcall ShrinesCombatBoostFunc(D2ObjectOperateFnArg * pArguments, D2Shri
     }
 
     D2ShrinesTableEntryStrc* pShrine = &sgcptShrineChart[pShrineData->bCode];
-    int32_t nValue = sObjmodeGetModifiedStatValueFromShrine(UNITSTAT_tohit, pShrineData->dwArg0, pArguments->hPlayer);
-    D2StatListExStrc* pStatEx = ApplyShrineBonus(pArguments->sArg.hObject, pArguments->hPlayer, pShrineData->dwDurationInFrames, pShrineData->dwArg1, UNITSTAT_damagepercent, pShrine->nState, nullptr);
-    D2Common::Stats::StatsEx::SetStatValue(pStatEx, UNITSTAT_tohit, nValue, 0);
+    int32_t nValue = sObjmodeGetModifiedStatValueFromShrine(STATS_TOHIT, pShrineData->dwArg0, pArguments->hPlayer);
+    D2StatListExStrc* pStatEx = ApplyShrineBonus(pArguments->sArg.hObject, pArguments->hPlayer, pShrineData->dwDurationInFrames, pShrineData->dwArg1, STATS_DAMAGEPERCENT, pShrine->nState, nullptr);
+    D2Common::Stats::StatsEx::SetStatValue(pStatEx, STATS_TOHIT, nValue, 0);
 }
 
 // 1.14d mac: 001f5465
 void __fastcall ShrineOnStaminaExpire(::UNIT * pUnit, eD2States eState, D2StatListExStrc * pStatList) {
     SKILLS::SkillsServer::DefaultExpireFunc(pUnit, eState, pStatList);
     int32_t nValue = D2Common::Stats::StatsEx::GetMaxStaminaFromUnit(pUnit);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_stamina, nValue, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_STAMINA, nValue, 0);
 }
 
 // 1.14d mac: 001f3fd0
@@ -2117,11 +2117,11 @@ void __fastcall ShrinesStaminaBoostFunc(D2ObjectOperateFnArg * pArguments, D2Shr
 
     D2ShrinesTableEntryStrc* pShrine = &sgcptShrineChart[pShrineData->bCode];
     int32_t nMaxStamina = D2Common::Stats::StatsEx::GetMaxStaminaFromUnit(pArguments->hPlayer);
-    D2Common::Stats::StatsEx::SetUnitStat(pArguments->hPlayer, UNITSTAT_stamina, nMaxStamina, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pArguments->hPlayer, STATS_STAMINA, nMaxStamina, 0);
     int32_t nValue = sObjmodeGetModifiedStatValueFromShrine(pShrine->eStat, pShrineData->dwArg0, pArguments->hPlayer);
     D2StatListExStrc* pStatEx = ApplyShrineBonus(pArguments->sArg.hObject, pArguments->hPlayer, pShrineData->dwDurationInFrames, nValue, pShrine->eStat, pShrine->nState, ShrineOnStaminaExpire);
-    D2Common::Stats::StatsEx::SetStatValue(pStatEx, UNITSTAT_stamina, nValue * 2, 0);
-    D2Common::Stats::StatsEx::SetStatValue(pStatEx, UNITSTAT_staminarecoverybonus, 1000, 0);
+    D2Common::Stats::StatsEx::SetStatValue(pStatEx, STATS_STAMINA, nValue * 2, 0);
+    D2Common::Stats::StatsEx::SetStatValue(pStatEx, STATS_STAMINARECOVERYBONUS, 1000, 0);
 }
 
 // 1.14d mac: 001f3d62
@@ -2132,7 +2132,7 @@ void __fastcall ShrinesStatBoostFunc(D2ObjectOperateFnArg * pArguments, D2Shrine
     }
 
     D2ShrinesTableEntryStrc* pShrine = &sgcptShrineChart[pShrineData->bCode];
-    int32_t nValue = pShrine->eStat != ~UNITSTAT_strength ? sObjmodeGetModifiedStatValueFromShrine(pShrine->eStat, pShrineData->dwArg0, pArguments->hPlayer) : 0;
+    int32_t nValue = pShrine->eStat != ~STATS_STRENGTH ? sObjmodeGetModifiedStatValueFromShrine(pShrine->eStat, pShrineData->dwArg0, pArguments->hPlayer) : 0;
     ApplyShrineBonus(pArguments->sArg.hObject, pArguments->hPlayer, pShrineData->dwDurationInFrames, nValue, pShrine->eStat, pShrine->nState, nullptr);
 }
 
@@ -2152,11 +2152,11 @@ void __fastcall ShrinesSkillBoostFunc(D2ObjectOperateFnArg * pArguments, D2Shrin
     memset(&stateArg, 0, sizeof(stateArg));
     stateArg.pUnit = pArguments->sArg.hObject;
     stateArg.pTarget = pArguments->hPlayer;
-    stateArg.eSkill = SKILL_Attack;
+    stateArg.eSkill = SKILL_ATTACK;
     stateArg.nSkillLvl = 0;
     stateArg.nDurationInFrames = pTxtShrines->dwDurationInFrames;
     stateArg.nSkillCalc = 0;
-    stateArg.eStat = UNITSTAT_maxstamina;
+    stateArg.eStat = STATS_MAXSTAMINA;
     stateArg.eAuraState = sgcptShrineChart[pTxtShrines->bCode].nState;
     stateArg.pFunction = ShrineOnSkillExpire;
     SKILLS::SkillsServer::SetStateWithExpiryTime(&stateArg);
@@ -2823,7 +2823,7 @@ BOOL __fastcall OperateFuncPortal(D2ObjectOperateFnArg * pObjectParam) {
     return 0;
 }
 
-// Object-operate callback that activates a portal object (e.g. Duriel's lair portal or a Rift). Only processes UNIT_PLAYER attackers; halts otherwise. Sets portal flags |= 5 on the victim object. Determines destination level (LEVEL_DurielsLair for classId 100, or Components[0] for classId 0x179). Calls SpawnUnit on the destination act, finds free collision-safe coordinates, then relocates the attacking player to that position via RelocateUnit. Halts with an internal error if the act index is out of range, no room is found, or relocation fails.
+// Object-operate callback that activates a portal object (e.g. Duriel's lair portal or a Rift). Only processes UNIT_PLAYER attackers; halts otherwise. Sets portal flags |= 5 on the victim object. Determines destination level (LEVEL_ID_ACT2_DURIELS_LAIR for classId 100, or Components[0] for classId 0x179). Calls SpawnUnit on the destination act, finds free collision-safe coordinates, then relocates the attacking player to that position via RelocateUnit. Halts with an internal error if the act index is out of range, no room is found, or relocation fails.
 // 1.14d mac: 001f2c16
 BOOL __fastcall OperateFuncActivatePortalObject(D2ObjectOperateFnArg * pObjectParam) {
     if (GetTypeInline(pObjectParam->hPlayer) != UNIT_PLAYER) {
@@ -2834,12 +2834,12 @@ BOOL __fastcall OperateFuncActivatePortalObject(D2ObjectOperateFnArg * pObjectPa
     const uint8_t nPortalFlags = D2Common::Units::GetObjectPortalFlags(pObjectParam->sArg.hObject) | 5;
     D2Common::Units::SetObjectPortalFlags(pObjectParam->sArg.hObject, nPortalFlags);
 
-    eD2LevelId eLevel = LEVEL_None;
+    eD2LevelId eLevel = LEVEL_ID_NONE;
     ::UNIT* pVictim = pObjectParam->sArg.hObject;
     if (pVictim) {
       switch (UnitGetClass(pVictim)) {
         case 100:
-          eLevel = LEVEL_DurielsLair;
+          eLevel = LEVEL_ID_ACT2_DURIELS_LAIR;
           break;
 
         case 0x179:
@@ -2980,32 +2980,32 @@ void __fastcall TakeWaypoint(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nwpId, u
 uint32_t __fastcall ObjmodeShrineManaRefill(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nBoostAmount) {
     int32_t nMaxMana = D2Common::Stats::StatsEx::GetMaxManaFromUnit(pUnit);
     int nValue = nMaxMana + nBoostAmount * 0x100;
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_mana, nValue, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_maxmana, nValue, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_MANA, nValue, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_MAXMANA, nValue, 0);
     return 1;
 }
 
 // 1.14d mac: 001f06a1
 uint32_t __fastcall ObjmodeShrineEnergyBoost(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nBoostAmount) {
-    D2Common::Stats::StatsEx::AddUnitStat(pUnit, UNITSTAT_energy, nBoostAmount, 0);
+    D2Common::Stats::StatsEx::AddUnitStat(pUnit, STATS_ENERGY, nBoostAmount, 0);
     return 1;
 }
 
 // 1.14d mac: 001f06d3
 uint32_t __fastcall ObjmodeShrineDexterityBoost(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nBoostAmount) {
-    D2Common::Stats::StatsEx::AddUnitStat(pUnit, UNITSTAT_dexterity, nBoostAmount, 0);
+    D2Common::Stats::StatsEx::AddUnitStat(pUnit, STATS_DEXTERITY, nBoostAmount, 0);
     return 1;
 }
 
 // 1.14d mac: 001f0705
 uint32_t __fastcall ObjmodeShrineVitalityBoost(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nBoostAmount) {
-    D2Common::Stats::StatsEx::AddUnitStat(pUnit, UNITSTAT_vitality, nBoostAmount, 0);
+    D2Common::Stats::StatsEx::AddUnitStat(pUnit, STATS_VITALITY, nBoostAmount, 0);
     return 1;
 }
 
 // 1.14d mac: 001f0737
 uint32_t __fastcall ObjmodeShrineStrengthBoost(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nBoostAmount) {
-    D2Common::Stats::StatsEx::AddUnitStat(pUnit, UNITSTAT_strength, nBoostAmount, 0);
+    D2Common::Stats::StatsEx::AddUnitStat(pUnit, STATS_STRENGTH, nBoostAmount, 0);
     return 1;
 }
 
@@ -3013,14 +3013,14 @@ uint32_t __fastcall ObjmodeShrineStrengthBoost(::SGAMEDATA * pGame, ::UNIT * pUn
 uint32_t __fastcall ObjmodeShrineHealthRefill(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nBoostAmount) {
     int32_t nMaxHp = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
     int nValue = nMaxHp + nBoostAmount * 0x100;
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, nValue, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_maxhp, nValue, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_HITPOINTS, nValue, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_MAXHP, nValue, 0);
     return 1;
 }
 
 // 1.14d mac: 001f07cc
 uint32_t __fastcall ObjmodeShrineSkillPointBoost(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nBoostAmount) {
-    D2Common::Stats::StatsEx::AddUnitStat(pUnit, UNITSTAT_newskills, nBoostAmount, 0);
+    D2Common::Stats::StatsEx::AddUnitStat(pUnit, STATS_NEWSKILLS, nBoostAmount, 0);
     return 1;
 }
 
@@ -3327,10 +3327,10 @@ void __stdcall ObjmodeFinalizePortalLinkHaltTail(int nLine) {
 
 // 1.14d mac: 001f3a53
 void __fastcall HandleUnitRevival(::SGAMEDATA * pGame, ::UNIT * pOwner, ::UNIT * pUnit, bool * pbRevived) {
-    int nCurHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
+    int nCurHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_HITPOINTS, 0);
     int32_t nValue = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
     if (nCurHp < nValue) {
-      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, nValue, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_HITPOINTS, nValue, 0);
       *pbRevived = true;
     }
 
@@ -3353,7 +3353,7 @@ void __fastcall HandleUnitRevival(::SGAMEDATA * pGame, ::UNIT * pOwner, ::UNIT *
 static BOOL __stdcall sObjmodeApplyWellHealing(::SGAMEDATA * pGame, D2ObjectsTxt * pTxtObjects, ::UNIT * pUnit) {
     BOOL eHealed = 0;
     uint32_t nMaxStat = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
-    uint32_t nCurStat = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
+    uint32_t nCurStat = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_HITPOINTS, 0);
     uint32_t dwWellFlags = pTxtObjects->Param[3];
     if (nCurStat < nMaxStat && dwWellFlags & 2) {
       uint32_t nNewStat = (pTxtObjects->Param[1] * nMaxStat >> 8) + nCurStat;
@@ -3361,33 +3361,33 @@ static BOOL __stdcall sObjmodeApplyWellHealing(::SGAMEDATA * pGame, D2ObjectsTxt
         nNewStat = nMaxStat;
       }
 
-      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, nNewStat, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_HITPOINTS, nNewStat, 0);
       PLAYER::PlayerMsg::SendAttributeUpdate(pUnit, 6, nNewStat, pUnit);
       eHealed = 1;
     }
 
     nMaxStat = D2Common::Stats::StatsEx::GetMaxManaFromUnit(pUnit);
-    nCurStat = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_mana, 0);
+    nCurStat = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_MANA, 0);
     if (nCurStat < nMaxStat && dwWellFlags & 1) {
       uint32_t nNewStat = (pTxtObjects->Param[1] * nMaxStat >> 8) + nCurStat;
       if (nNewStat > nMaxStat) {
         nNewStat = nMaxStat;
       }
 
-      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_mana, nNewStat, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_MANA, nNewStat, 0);
       PLAYER::PlayerMsg::SendAttributeUpdate(pUnit, 8, nNewStat, pUnit);
       eHealed = 1;
     }
 
     nCurStat = D2Common::Stats::StatsEx::GetMaxStaminaFromUnit(pUnit);
-    dwWellFlags = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_stamina, 0);
+    dwWellFlags = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_STAMINA, 0);
     if (dwWellFlags < nCurStat) {
       uint32_t nNewStat = (pTxtObjects->Param[1] * nCurStat >> 8) + dwWellFlags;
       if (nNewStat > nCurStat) {
         nNewStat = nCurStat;
       }
 
-      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_stamina, nNewStat, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_STAMINA, nNewStat, 0);
       PLAYER::PlayerMsg::SendAttributeUpdate(pUnit, 10, nNewStat, pUnit);
       eHealed = 1;
     }
@@ -3466,7 +3466,7 @@ BOOL __fastcall OperateFuncActivateHealingWell(D2ObjectOperateFnArg * pOperation
         sItemGenCtx.eQuality = eItemQuality;
         sItemGenCtx.pDrlgRoom = pRoom;
         sItemGenCtx.usually_one = 1;
-        sItemGenCtx.nItemLevel = ITEMS::Items::Drop::GetLevel(pUnit, LEVEL_None);
+        sItemGenCtx.nItemLevel = ITEMS::Items::Drop::GetLevel(pUnit, LEVEL_ID_NONE);
         pItemUnit = ITEMS::Items::Drop::CreateItemInstance(pGame, &sItemGenCtx, 0);
         return pItemUnit;
       }
@@ -3504,7 +3504,7 @@ BOOL __fastcall OperateFuncActivateHealingWell(D2ObjectOperateFnArg * pOperation
     sItemGenCtx.eQuality = eItemType;
     sItemGenCtx.pDrlgRoom = pSpawnRoom;
     sItemGenCtx.usually_one = 1;
-    sItemGenCtx.nItemLevel = ITEMS::Items::Drop::GetLevel(pUnit, LEVEL_None);
+    sItemGenCtx.nItemLevel = ITEMS::Items::Drop::GetLevel(pUnit, LEVEL_ID_NONE);
     ::UNIT* pItemUnit = ITEMS::Items::Drop::CreateItemInstance(pGame, &sItemGenCtx, 0);
     return pItemUnit;
 }
@@ -3515,7 +3515,7 @@ BOOL __fastcall OperateFuncActivateHealingWell(D2ObjectOperateFnArg * pOperation
     // Static local variables (originally global data)
     static eD2LevelId eLevelId_ActLevels[5][2] = {
     { LEVEL_BloodMoor, LEVEL_CatacombsLevel4 },
-    { LEVEL_RockyWaste, LEVEL_DurielsLair },
+    { LEVEL_RockyWaste, LEVEL_ID_ACT2_DURIELS_LAIR },
     { LEVEL_SpiderForest, LEVEL_DuranceOfHateLevel3 },
     { LEVEL_OuterSteppes, LEVEL_ChaosSanctuary },
     { LEVEL_Harrogath, LEVEL_UberTristram }
@@ -3711,7 +3711,7 @@ BOOL __fastcall OperateFuncOpenSparklyChest(D2ObjectOperateFnArg * pOperation) {
     const uint8_t nShrineId = pOperation->sArg.hObject->uTypeData.pUnitDataObject->nShrineId;
     if (nShrineId & 0x80) {
       BOOL bUnlocked = 1;
-      if (!pOperation->hPlayer || UnitGetClass(pOperation->hPlayer) != CLASS_ASSASSIN) {
+      if (!pOperation->hPlayer || UnitGetClass(pOperation->hPlayer) != PLAYERCLASS_ASSASSIN) {
         bUnlocked = ITEMS::ItemMode::ConsumeKey(pOperation->sArg.pGame, pOperation->hPlayer);
       }
       if (!bUnlocked) {
@@ -4079,7 +4079,7 @@ BOOL __fastcall OperateFuncOpenTrapChestSkillTrigger(D2ObjectOperateFnArg * pOpe
       D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
       pUnit = pOperation->hPlayer;
       if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER) {
-        pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, SKILL_Kick, -1);
+        pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, SKILL_KICK, -1);
         if (pSkill) {
           D2Common::Units::SetTargetUnitForDynamicUnit(pOperation->hPlayer, pOperation->sArg.hObject);
           pUnit = pOperation->sArg.hObject;

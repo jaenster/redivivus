@@ -434,7 +434,7 @@ void __fastcall UpdateLifeAndArea(DWORD nRosterGUID, int32_t nHpPercent, uint16_
       return;
     }
 
-    D2Common::Stats::StatsEx::SetUnitStat(pRosterUnit, UNITSTAT_hitpoints, D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pRosterUnit) * nHpPercent / 100, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pRosterUnit, STATS_HITPOINTS, D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pRosterUnit) * nHpPercent / 100, 0);
 }
 
 // 1.14d mac: 000769a3
@@ -479,7 +479,7 @@ eD2LevelId __fastcall GetRosterPetLevel(int32_t nRosterGUID) {
     D2RosterPetStrc* pPet = pRosterPet;
     while (true) {
       if (!pPet) {
-        return LEVEL_None;
+        return LEVEL_ID_NONE;
       }
       if (pPet->nRosterGUID == nRosterGUID) {
         break;

@@ -613,7 +613,7 @@ static int32_t __fastcall Chat(::SGAMEDATA * pGame, UNIT * pUnit, const char * s
     t.char_name = szName;
     t.account_name = tAccount.sz;
     t.char_class = pClient->nClass;
-    t.char_level = (uint32_t)D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
+    t.char_level = (uint32_t)D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LEVEL, 0);
     t.char_status = pClient->nCharacterStatus;
     t.act = pClient->bAct;
     t.area = pRoom ? (uint32_t)D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom) : 0;

@@ -238,7 +238,7 @@ TEST_CASE("quests: A1Q4 the fifth stone finds StoneLambda in the rooms when no t
     CHECK(UnitGetMode(tAlpha.Get()) == OBJECT_MODE_OPERATING);
     CHECK_FALSE(HasItem(tPlayer, d2game_quests_a1::kDecipheredScroll));
     // Lambda found by the room walk: the Cairnstones missile goes up beside it
-    CHECK(tSpawn.AddedOfClass(UNIT_MISSILE, MISSILE_Cairnstones) == 1);
+    CHECK(tSpawn.AddedOfClass(UNIT_MISSILE, MISSILE_CAIRNSTONES) == 1);
     CHECK_FALSE(Has(pRec, QUEST_TheSearchForCain, QUESTSTATE_Step0x04));
 
     // a stone already operated: the index moves on but nothing animates (mode != Neutral)

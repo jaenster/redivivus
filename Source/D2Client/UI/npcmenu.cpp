@@ -4026,7 +4026,7 @@ static int sCanItemBeRepaired(::UNIT * pUnit) {
       int32_t nMaxDurability;
       nMaxDurability = D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pUnit);
       if (nMaxDurability) {
-        nCurrentDurability = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_durability, 0);
+        nCurrentDurability = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_DURABILITY, 0);
         if (nCurrentDurability < nMaxDurability) {
           return 1;
         }
@@ -4035,7 +4035,7 @@ static int sCanItemBeRepaired(::UNIT * pUnit) {
 
     int nIsStackable = D2Common::ITEMS::Items::IsStackable(pUnit);
     if (nIsStackable) {
-      nCurrentDurability = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_quantity, 0);
+      nCurrentDurability = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_QUANTITY, 0);
       nMaxStack = D2Common::ITEMS::Items::GetMaxStack(pUnit);
       if (nCurrentDurability < nMaxStack) {
         return 1;
@@ -4346,7 +4346,7 @@ void __stdcall ExecuteShopTransaction(int32_t bSkipConfirm, uint8_t byMode) {
         break;
       case 3:
         byTransactionCmd = 0x35;
-        Sound::SoundPlaySound(SOUND_CURSOR_AMAZON_SELECT, nullptr, 0, 0, 0);
+        Sound::SoundPlaySound(ESOUND_CURSOR_AMAZON_SELECT, nullptr, 0, 0, 0);
         break;
       default:
         sgUIState.CurrentState = NPCUI_SHOP;
@@ -4407,7 +4407,7 @@ void __stdcall ExecuteShopTransaction(int32_t bSkipConfirm, uint8_t byMode) {
       if (Inv::GetGambleFlag()) {
         GAME::Msg::D2GSSendIntIntIntInt(byTransactionCmd, sgUIState.nCurrentInteractedNpcGUID, gnNpcMenuTransactionItemGUID, (uint16_t)nItemMode, 0x80000000);
       } else if (pUnit) {
-        GAME::Msg::D2GSSendIntIntIntInt(0x35, sgUIState.nCurrentInteractedNpcGUID, gnNpcMenuTransactionItemGUID, (uint16_t)nItemMode, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_durability, 0));
+        GAME::Msg::D2GSSendIntIntIntInt(0x35, sgUIState.nCurrentInteractedNpcGUID, gnNpcMenuTransactionItemGUID, (uint16_t)nItemMode, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_DURABILITY, 0));
       } else {
         GAME::Msg::D2GSSendIntIntIntInt(0x35, sgUIState.nCurrentInteractedNpcGUID, gnNpcMenuTransactionItemGUID, (uint16_t)nItemMode, 0);
       }
@@ -5059,7 +5059,7 @@ int __fastcall ShopAction(::UNIT * pUnit, ::UNIT * pItem, DWORD dwSell, DWORD un
       gbNpcMenuTransactionConfirmed = D2Common::Units::GetClassIdInline(pItem);
       GAME::Select::UpdateUnitSelection(nullptr);
       if (!((sgUIState.Transaction == 2 && _2) || (sgUIState.Transaction == 1 && _2))) {
-        Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
+        Sound::SoundPlaySound(ESOUND_CURSOR_PASS, nullptr, 0, 0, 0);
         sgUIState.CurrentState = UIStateGraphicVerifyingAction;
         ShowTransactionConfirmDialog();
         return 1;
@@ -5663,7 +5663,7 @@ void __stdcall OpenInteractionDialog() {
 
         D2Lang::Unicode::UNISYS::sprintf(0x200, wszOptionText, D2Lang::StrTable::strtable::StrGetStringByIndex(0x58a8), pwszMercName, D2Client::Merc::nMercReviveCost);
       } else if (nStringId == 0xd09) {
-        const int nHitpoints = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), UNITSTAT_hitpoints, 0);
+        const int nHitpoints = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), STATS_HITPOINTS, 0);
         if (nHitpoints >= D2Common::Stats::StatsEx::GetMaxLifeFromUnit(UNIT::Player::GetPlayerUnitUI())) {
           continue;
         }
@@ -5735,7 +5735,7 @@ namespace D2Client {
 
 int __stdcall NpcmenuGetCurrentMenuId() {
     GAME::Select::ClearSelectedUnit();
-    Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
+    Sound::SoundPlaySound(ESOUND_CURSOR_PASS, nullptr, 0, 0, 0);
     UI::Dialog::FreeDialogStrc(UI::npcmenu::sgUIState.hDialogResults);
     UI::npcmenu::sgUIState.hDialogResults = 0;
     if (UI::npcmenu::sgUIState.CurrentState == NPCUI_TRADE_REJECTED) {
@@ -5833,7 +5833,7 @@ void __stdcall OpenInteraction(::UNIT * pUnit) {
 
     sgUIState.CurrentState = NPCUI_MENU;
     sgUIState.Transaction = 0;
-    sgUIState.nPlayerGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), UNITSTAT_gold, 0);
+    sgUIState.nPlayerGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), STATS_GOLD, 0);
     ui::CloseActivePanels(0, 0);
     GAME::Game::UIResetInputState();
     if (sgUIState.bInteractingWithNpc && UNIT::CUnit::UnitGetFromId(sgUIState.nCurrentInteractedNpcGUID, UNIT_MONSTER)) {
@@ -5861,7 +5861,7 @@ void __stdcall OpenInteraction(::UNIT * pUnit) {
     }
 
     ESOUND nSoundId = GAME::Sound::SelectNpcGreetingSound(GetInteractedUnit(), 1);
-    if (nSoundId != SOUND_NONE) {
+    if (nSoundId != ESOUND_NONE) {
       UNIT::UnitSnd::StopAllSkillSounds(pUnit);
       Sound::SoundPlaySound(nSoundId, UNIT::Player::GetPlayerUnitUI(), 0, 1, 0);
     }
@@ -6008,7 +6008,7 @@ void __stdcall HandleTradeAccepted() {
         case 0:
           {
             Sound::SoundPlaySound(sgUIState.nLastTransactionGold, nullptr, 0, 0, 0);
-            sgUIState.nLastTransactionGold = SOUND_NONE;
+            sgUIState.nLastTransactionGold = ESOUND_NONE;
             pPlayerUnit_lcl = UNIT::CUnit::UnitGetFromId(sgUIState.tTradePacket.nUnitGUID, UNIT_ITEM);
             if (!pPlayerUnit_lcl) {
               sgUIState.nActiveContainer = 1;
@@ -6019,7 +6019,7 @@ void __stdcall HandleTradeAccepted() {
           }
         case 1:
           {
-            Sound::SoundPlaySound(SOUND_ITEM_METALSHIELD, nullptr, 0, 0, 0);
+            Sound::SoundPlaySound(ESOUND_ITEM_METALSHIELD, nullptr, 0, 0, 0);
             pPlayerUnit_lcl = UNIT::CUnit::UnitGetFromId(sgUIState.tTradePacket.nUnitGUID, UNIT_ITEM);
             if (pPlayerUnit_lcl) {
               sgUIState.nActiveContainer = 1;
@@ -6196,7 +6196,7 @@ int __stdcall MercDrawCallback1() {
     }
     if (sgUIState.hDialogTalkMenu) {
       Dialog::FreeDialogStrc(sgUIState.hDialogTalkMenu);
-      Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(ESOUND_CURSOR_PASS, nullptr, 0, 0, 0);
       sgUIState.hDialogTalkMenu = 0;
       OpenInteractionDialog();
     }
@@ -6213,7 +6213,7 @@ int __stdcall ConfirmDialogCancelCallback() {
     }
     if (sgUIState.pActionConfirmDialog) {
       Dialog::FreeDialogStrc(sgUIState.pActionConfirmDialog);
-      Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(ESOUND_CURSOR_PASS, nullptr, 0, 0, 0);
       sgUIState.pActionConfirmDialog = 0;
       OpenInteractionDialog();
     }
@@ -6398,7 +6398,7 @@ int __stdcall BuildMercHireMenu() {
     for (int i = 0; i < (int)_countof(wszGold); i++) {
       wszGold[i] = 0;
     }
-    D2Lang::Unicode::UNISYS::sprintf(300, wszGold, D2Lang::StrTable::strtable::StrGetStringByIndex(0xd24), D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), UNITSTAT_goldbank, 0) + D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), UNITSTAT_gold, 0));
+    D2Lang::Unicode::UNISYS::sprintf(300, wszGold, D2Lang::StrTable::strtable::StrGetStringByIndex(0xd24), D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), STATS_GOLDBANK, 0) + D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), STATS_GOLD, 0));
     Dialog::AddStringData(sgUIState.pMercListDialog, wszGold, 0x15, 0, 4, 1, nullptr, 0);
     Dialog::AddStringData(sgUIState.pMercListDialog, D2Lang::StrTable::strtable::StrGetStringByIndex(0xd48), 0x13b, 0, 0, 1, MercListDrawCallback, 1);
 
@@ -6526,7 +6526,7 @@ int __stdcall BuildMercHireMenu() {
 void __fastcall HandleTradePacket(D2SCmdTransactionResultsStrc * pPacket) {
     sgUIState.tTradePacket = *pPacket;
     uint16_t wStatLayer = 0;
-    eD2UnitStat eUnitStat = UNITSTAT_gold;
+    eD2UnitStat eUnitStat = STATS_GOLD;
     sgUIState.nPlayerGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), eUnitStat, wStatLayer);
     if (sgUIState.CurrentState == NPCUI_TRANSACTION_PENDING) {
       HandleTradeAccepted();
@@ -6540,7 +6540,7 @@ void __fastcall HandleTradePacket(D2SCmdTransactionResultsStrc * pPacket) {
       return;
     }
 
-    Sound::SoundPlaySound(SOUND_ITEM_METALSHIELD, nullptr, 0, 0, 0);
+    Sound::SoundPlaySound(ESOUND_ITEM_METALSHIELD, nullptr, 0, 0, 0);
 }
 
 // Kashya (monstats 150) menu row 11: adds option string 3397 (NPCMenuHire, "Hire") with callback BuildMercHireMenu (count 2->3). Returns 1.
@@ -6729,7 +6729,7 @@ static void __stdcall sHandleMenuSelection(::UNIT * pUnit, int32_t bReopenMenu) 
 
     sgUIState.CurrentState = NPCUI_MENU;
     sgUIState.Transaction = 0;
-    sgUIState.nPlayerGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), UNITSTAT_gold, 0);
+    sgUIState.nPlayerGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), STATS_GOLD, 0);
     ui::CloseActivePanels(0, 0);
     if (!bReopenMenu) {
       if (pUnit == (sgUIState.bInteractingWithNpc ? UNIT::CUnit::UnitGetFromId(sgUIState.nCurrentInteractedNpcGUID, UNIT_MONSTER) : nullptr)) {
@@ -6759,7 +6759,7 @@ static void __stdcall sHandleMenuSelection(::UNIT * pUnit, int32_t bReopenMenu) 
 
     switch ((uint32_t)UnitGetClass(pUnit)) {
       case 0x96:
-        if (D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), UNITSTAT_level, 0) >= 8) {
+        if (D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), STATS_LEVEL, 0) >= 8) {
           EnableKashyaHireOption();
         }
         sConfigureMenuOption(nMercNameId != 0xffff, 0xb);
@@ -6808,7 +6808,7 @@ static void __stdcall sHandleMenuSelection(::UNIT * pUnit, int32_t bReopenMenu) 
     }
 
     ESOUND nSoundId = GAME::Sound::SelectNpcGreetingSound(pUnit, nGreetingMode);
-    if (nSoundId == SOUND_NONE) {
+    if (nSoundId == ESOUND_NONE) {
       return;
     }
 
@@ -6862,10 +6862,10 @@ int __fastcall OnScrollComplete(void * pUserParam, int32_t nReason, int32_t nScr
     int32_t nMenuIndex;
     sgUIState.nTradeActionGold = FindNextUnhandledMessage(sgUIState.nRepairCostGold);
     if (sgUIState.nRepairCostGold == 0x251) {
-      Sound::SoundPlaySound(SOUND_WEAPON_PUNCH_4, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(ESOUND_WEAPON_PUNCH_4, nullptr, 0, 0, 0);
     }
     if (sgUIState.nRepairCostGold == 0x21a) {
-      Sound::SoundPlaySound(SOUND_ITEM_WOODSHIELD, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(ESOUND_ITEM_WOODSHIELD, nullptr, 0, 0, 0);
     }
     if (sgUIState.nActiveMode == '\x01') {
       bool bIsSideNpc;

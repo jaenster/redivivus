@@ -1110,7 +1110,7 @@ void __stdcall InputSkillTreeScroll(PARAMS * pMsg) {
     int nScrollDelta = (int)*(short int*)((intptr_t)&pMsg->wparam + 2) / 0x78;
     if (nScrollDelta) {
       ScrollConfigListVertical(nScrollDelta * -2);
-      Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(ESOUND_CURSOR_PASS, nullptr, 0, 0, 0);
     }
 
     pMsg->useresult = 1;
@@ -1133,7 +1133,7 @@ void __stdcall InputSkillTreeNavigateUp(PARAMS * pMsg) {
     } while (pStatTable[g_ControlConfigUIState].nCmdIndex == 0x39);
 
     if (nPrevRow != g_ControlConfigUIState) {
-      Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(ESOUND_CURSOR_PASS, nullptr, 0, 0, 0);
     }
 
     pMsg->useresult = 1;
@@ -1157,7 +1157,7 @@ void __stdcall InputSkillTreeNavigateDown(PARAMS * pMsg) {
     } while (pStatTable[g_ControlConfigUIState].nCmdIndex == 0x39);
 
     if (nPrevRow != g_ControlConfigUIState) {
-      Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(ESOUND_CURSOR_PASS, nullptr, 0, 0, 0);
     }
 
     pMsg->useresult = 1;
@@ -1175,7 +1175,7 @@ void __stdcall InputConfigToggleLeft(PARAMS * pMsg) {
     }
     if (!nConfigControlSelected) {
       nConfigControlSelected = 1;
-      Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(ESOUND_CURSOR_PASS, nullptr, 0, 0, 0);
     }
 
     pMsg->useresult = 1;
@@ -1192,7 +1192,7 @@ void __stdcall InputConfigToggleRight(PARAMS * pMsg) {
     }
     if (nConfigControlSelected == 1) {
       nConfigControlSelected = 0;
-      Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(ESOUND_CURSOR_PASS, nullptr, 0, 0, 0);
     }
 
     pMsg->useresult = 1;
@@ -1210,7 +1210,7 @@ void __stdcall InputConfigAcceptBinding(PARAMS * pMsg) {
     if (gnConfigBindingFirstClick) {
       if (!(pMsg->lparam.nLParam & 0x40000000U)) {
         CmdTbl::UnbindCommand(gpStatDescriptorTable[g_ControlConfigUIState].nCmdIndex, nConfigControlSelected);
-        Sound::SoundPlaySound(SOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
+        Sound::SoundPlaySound(ESOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
       }
     } else {
       gnConfigBindingFirstClick = 1;
@@ -1233,7 +1233,7 @@ void __stdcall InputConfigCancel(PARAMS * pMsg) {
         CmdTbl::RevertKeyBindings();
         SetUIFlag(UI_CONFIG, UI_RESET, 0);
         EscMenu::ShowMenu(0, 1);
-        Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
+        Sound::SoundPlaySound(ESOUND_CURSOR_PASS, nullptr, 0, 0, 0);
       }
     } else {
       gnConfigBindingFirstClick = 1;
@@ -1294,7 +1294,7 @@ static void sConfigHandleMouseClick(int32_t nMouseX, int32_t nMouseY) {
       bCellClickable = sIsControlConfigCellClickable(nMouseX, nMouseY);
       if (bCellClickable && gpStatDescriptorTable[g_ControlConfigUIState].nCmdIndex != 0x39) {
         ConfigKeyBindModeEnable();
-        Sound::SoundPlaySound(SOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
+        Sound::SoundPlaySound(ESOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
       }
     }
 
@@ -1303,7 +1303,7 @@ static void sConfigHandleMouseClick(int32_t nMouseX, int32_t nMouseY) {
       nTabIndex = sGetControlConfigTabIndex(nMouseX, nMouseY);
       if (nTabIndex == nActiveButton) {
         g_UIConfigTabTable[nActiveButton].pfnAction();
-        Sound::SoundPlaySound(SOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
+        Sound::SoundPlaySound(ESOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
       }
     }
 
@@ -1345,7 +1345,7 @@ void __stdcall InputConfigConfirmEntry(PARAMS * pMsg) {
     if (gnConfigBindingFirstClick) {
       if (!(pMsg->lparam.nLParam & 0x40000000U) && gpStatDescriptorTable[g_ControlConfigUIState].nCmdIndex != 0x39) {
         ConfigKeyBindModeEnable();
-        Sound::SoundPlaySound(SOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
+        Sound::SoundPlaySound(ESOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
         gnConfigBindingFirstClick = 0;
       }
     } else {
@@ -1395,13 +1395,13 @@ void __stdcall InputConfigKeyBind(PARAMS * pMsg) {
       WPARAM pTargetKey;
       if (pMsg->wparam == 0x1b) {
         ConfigKeyBindModeDisable(1);
-        Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
+        Sound::SoundPlaySound(ESOUND_CURSOR_PASS, nullptr, 0, 0, 0);
         gnConfigBindingFirstClick = 0;
       } else {
         bExitFlag = CmdTbl::SetKeyBinding(gpStatDescriptorTable[g_ControlConfigUIState].nCmdIndex, nConfigControlSelected, (uint32_t)(uint16_t)pMsg->wparam, (uint16_t*)&nPendingKeyStrId);
         if (bExitFlag) {
           ConfigKeyBindModeDisable(1);
-          Sound::SoundPlaySound(SOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
+          Sound::SoundPlaySound(ESOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
           pTargetKey = pMsg->wparam;
           if (pTargetKey == 0xd || pTargetKey == 0x2e || pTargetKey == 8 || pTargetKey == 0x20) {
             gnConfigBindingFirstClick = 0;
@@ -1434,7 +1434,7 @@ void __stdcall InputConfigKeyBindAlternate(PARAMS * pMsg) {
     if (gnConfigBindingFirstClick) {
       if (CmdTbl::SetKeyBinding(gpStatDescriptorTable[g_ControlConfigUIState].nCmdIndex, nConfigControlSelected, (uint32_t)(uint16_t)pMsg->wparam, (uint16_t*)&nPendingKeyStrId)) {
         ConfigKeyBindModeDisable(1);
-        Sound::SoundPlaySound(SOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
+        Sound::SoundPlaySound(ESOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
       }
     } else {
       gnConfigBindingFirstClick = 1;

@@ -150,8 +150,8 @@ inline std::vector<SweepRow> Sweep(int nClass, const std::vector<int> & aSkip, i
         }
         if (pCaster == pUnit) {
             tRow.bCasterAlive = !UnitIsDead(pUnit);
-            tRow.nCasterHp = Stat(pUnit, UNITSTAT_hitpoints);
-            tRow.nCasterMaxHp = Stat(pUnit, UNITSTAT_maxhp);
+            tRow.nCasterHp = Stat(pUnit, STATS_HITPOINTS);
+            tRow.nCasterMaxHp = Stat(pUnit, STATS_MAXHP);
         }
         aRows.push_back(tRow);
         Uncast(pUnit, aBefore);

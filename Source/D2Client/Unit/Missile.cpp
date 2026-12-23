@@ -829,10 +829,10 @@ static int sCheckAndDecrementPierce(::UNIT * pUnit) {
 
     {
       int nPierceCount;
-      nPierceCount = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_pierce_idx, 0);
+      nPierceCount = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_PIERCE_IDX, 0);
       if (nPierceCount) {
         nResult = 2;
-        D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_pierce_idx, nPierceCount - 1, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_PIERCE_IDX, nPierceCount - 1, 0);
       }
     }
     return nResult;
@@ -891,7 +891,7 @@ void __fastcall RemoveClientSide(::UNIT * pUnit) {
     CUnit::RemoveObjectFromServerObjectTable(UnitGetId(pUnit), UnitGetType(pUnit));
 }
 
-// Computes and stores the pierce count for missile pUnit against target pUnit2 (player or monster only). Checks MissilesTxt pierce flag (bit 2); if set, sums UNITSTAT_skill_pierce + UNITSTAT_item_pierce on the target, then runs a seeded RNG loop (up to 4 iterations) comparing random%100 against pierce chance to count successful pierces. Writes the result to missile's UNITSTAT_pierce_idx stat. Uses UNITSTAT_pierce_idx on the target as the RNG seed index for non-local players.
+// Computes and stores the pierce count for missile pUnit against target pUnit2 (player or monster only). Checks MissilesTxt pierce flag (bit 2); if set, sums STATS_SKILL_PIERCE + STATS_ITEM_PIERCE on the target, then runs a seeded RNG loop (up to 4 iterations) comparing random%100 against pierce chance to count successful pierces. Writes the result to missile's STATS_PIERCE_IDX stat. Uses STATS_PIERCE_IDX on the target as the RNG seed index for non-local players.
 static void __stdcall sCalcPierceCount(::UNIT * pUnit, ::UNIT * pUnit2) {
     D2MissilesTxt* pMissileTxt;
     ::UNIT* pLocalPlayer;
@@ -911,7 +911,7 @@ static void __stdcall sCalcPierceCount(::UNIT * pUnit, ::UNIT * pUnit2) {
       return;
     }
 
-    int nPierceChance = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit2, UNITSTAT_skill_pierce, 0) + D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit2, UNITSTAT_item_pierce, 0);
+    int nPierceChance = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit2, STATS_SKILL_PIERCE, 0) + D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit2, STATS_ITEM_PIERCE, 0);
     if (!nPierceChance) {
       return;
     }
@@ -919,7 +919,7 @@ static void __stdcall sCalcPierceCount(::UNIT * pUnit, ::UNIT * pUnit2) {
       nPierceChance = 100;
       D2Common::Seed::InitSeedParam666(&sSeed, 0);
     } else {
-      D2Common::Seed::InitSeedParam666(&sSeed, D2Common::Stats::StatsEx::GetUnitStat(pUnit2, UNITSTAT_pierce_idx, 0));
+      D2Common::Seed::InitSeedParam666(&sSeed, D2Common::Stats::StatsEx::GetUnitStat(pUnit2, STATS_PIERCE_IDX, 0));
     }
 
     while (true) {
@@ -931,7 +931,7 @@ static void __stdcall sCalcPierceCount(::UNIT * pUnit, ::UNIT * pUnit2) {
       nPierceCount++;
     }
 
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_pierce_idx, nPierceCount, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_PIERCE_IDX, nPierceCount, 0);
 }
 
 // Scales nValue by nMultiplier / nDivisor without overflowing 32 bits: large operands go through a
@@ -1015,7 +1015,7 @@ static inline int32_t MISSILE_ApplyRatio(int32_t nValue, int32_t nMultiplier, in
         && D2Common::DATATBLS::ItemStats::StatsGetState(pSkillArg->pOwner, UNIT_STATE_SLOWMISSILES)) {
       D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pSkillArg->pOwner, UNIT_STATE_SLOWMISSILES);
       if (pStatList) {
-        nSlowPct = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_skill_handofathena, 0);
+        nSlowPct = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, STATS_SKILL_HANDOFATHENA, 0);
         nVelocity = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nVelocity, nSlowPct, 100);
       }
     }
@@ -1160,7 +1160,7 @@ static inline int32_t MISSILE_ApplyRatio(int32_t nValue, int32_t nMultiplier, in
 
     if (pMissileTxt->TravelSound) {
       ESOUND nTravelSound = pMissileTxt->TravelSound;
-      if (nTravelSound != SOUND_NONE) {
+      if (nTravelSound != ESOUND_NONE) {
         Sound::SoundPlaySound(nTravelSound, pMissile, 0, 0, 0);
         if (pSkillArg->pOwner) {
           int32_t nOwnerSound = UnitSnd::GetMissileSound(pSkillArg->pOwner, 0x13a);
@@ -1861,7 +1861,7 @@ void __fastcall CreatePatternAtUnitPos(::UNIT * pUnit, int32_t nRadius, eMissile
     SpawnMissilesInArea(pUnit, nPosX, nPosY, nRadius, nMissileId, eSkill, nSkillLevel, nChance, nStep);
 }
 
-// Spawns a full 360-degree burst of missiles around pUnit using precomputed spread tables (gaRadialBurstMissileSpreadY/X). Iterates 0x40 entries stepping by nStep for the primary ring (velocity from MissileTxt.Param1) and, if nSecondaryCount > 0, a secondary ring of 0x3C entries stepping by nSecondaryCount (velocity from Param2). Copies skill ID and level from the source missile. No-ops for MISSILE_Arrow.
+// Spawns a full 360-degree burst of missiles around pUnit using precomputed spread tables (gaRadialBurstMissileSpreadY/X). Iterates 0x40 entries stepping by nStep for the primary ring (velocity from MissileTxt.Param1) and, if nSecondaryCount > 0, a secondary ring of 0x3C entries stepping by nSecondaryCount (velocity from Param2). Copies skill ID and level from the source missile. No-ops for MISSILE_ARROW.
 // 1.14d mac: 0010e239
 void __fastcall CreateRadialBurst(::UNIT * pUnit, eMissilesId nMissileId, int32_t nSecondaryCount, int32_t nStep, int32_t nSubLoopMult) {
     // Static local variables (originally global data)
@@ -1909,7 +1909,7 @@ void __fastcall CreateRadialBurst(::UNIT * pUnit, eMissilesId nMissileId, int32_
     } else {
       pMissileTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nMissileId;
     }
-    if (nMissileId == MISSILE_Arrow) {
+    if (nMissileId == MISSILE_ARROW) {
       return;
     }
 
@@ -2037,7 +2037,7 @@ int32_t __fastcall CltHitFuncFireExplosion(::UNIT * pUnit, ::UNIT * pTarget) {
     }
 
     uint32_t nHitPar2 = pMissileTxt->cHitPar2;
-    CreatePatternAtUnitPos(pUnit, pMissileTxt->cHitPar1, MISSILE_Fireexplosion2, D2Common::Units::Missile::GetSkillId(pUnit), D2Common::Units::Missile::GetLevel(pUnit), nHitPar2, 1);
+    CreatePatternAtUnitPos(pUnit, pMissileTxt->cHitPar1, MISSILE_FIREEXPLOSION2, D2Common::Units::Missile::GetSkillId(pUnit), D2Common::Units::Missile::GetLevel(pUnit), nHitPar2, 1);
     return 1;
 }
 
@@ -2129,7 +2129,7 @@ int32_t __fastcall CltHitFuncHolyBolt(::UNIT * pUnit, ::UNIT * pTarget) {
       sSkillArg.pMissile = pUnit;
       sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
       sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
-      sSkillArg.nMissileTxtNo = MISSILE_Teethexplode;
+      sSkillArg.nMissileTxtNo = MISSILE_TEETHEXPLODE;
       Missile::CreateMissile(&sSkillArg);
     }
     return 1;
@@ -3439,7 +3439,7 @@ static void __stdcall sCreateFlyingRockDebris(::UNIT * pMissileUnit, int32_t nSp
       sSkillArg.nFlags = 0x524;
       sSkillArg.pOwner = pOwner;
       sSkillArg.pMissile = pMissileUnit;
-      sSkillArg.nMissileTxtNo = MISSILE_MoltenboulderFlyingrocks;
+      sSkillArg.nMissileTxtNo = MISSILE_MOLTENBOULDERFLYINGROCKS;
       sSkillArg.nVelocityOverride = nVelocity;
       sSkillArg.eSkillNo = eSkill;
       sSkillArg.nSkillLevel = nSkillLevel;
@@ -3777,18 +3777,18 @@ int32_t __fastcall CltHitFuncIceBreak(::UNIT * pUnit, ::UNIT * pTarget) {
       return 0;
     }
 
-    eMissilesId eMeltMissileId = ~MISSILE_Arrow;
+    eMissilesId eMeltMissileId = ~MISSILE_ARROW;
     int32_t nPosY = D2Common::Units::Missile::GetClassId(pUnit);
     switch (nPosY) {
       case 0x110:
-        eMeltMissileId = MISSILE_Icebreaksmallmelt;
+        eMeltMissileId = MISSILE_ICEBREAKSMALLMELT;
       break;
       case 0x111:
 
       case 0x112:
 
       case 0x1a1:
-        eMeltMissileId = MISSILE_Icebreaklargemelt;
+        eMeltMissileId = MISSILE_ICEBREAKLARGEMELT;
     }
 
     UNIT_TYPE eUnitType = UnitGetType(pUnit);
@@ -3830,7 +3830,7 @@ int32_t __fastcall CltHitFuncIceBreak(::UNIT * pUnit, ::UNIT * pTarget) {
       memset(&sSkillArg, 0, sizeof(sSkillArg));
       sSkillArg.pOwner = pUnit;
       sSkillArg.pMissile = pUnit;
-      sSkillArg.nMissileTxtNo = MISSILE_Footprint;
+      sSkillArg.nMissileTxtNo = MISSILE_FOOTPRINT;
       sSkillArg.nSkillLevel = 1;
       pFootprint = Missile::CreateMissile(&sSkillArg);
       if (pFootprint) {
@@ -3846,7 +3846,7 @@ int32_t __fastcall CltHitFuncIceBreak(::UNIT * pUnit, ::UNIT * pTarget) {
     return pFootprint;
 }
 
-// Creates a client-side tracking missile (MISSILE_Hfspirit1) aimed from pUnit toward a world object looked up by nObjectId. Resolves both units' positions (static or dynamic path), computes the offset vector, allocates a particle, and sets its velocity direction. Called for Holy Freeze/spirit visual effects.
+// Creates a client-side tracking missile (MISSILE_HFSPIRIT1) aimed from pUnit toward a world object looked up by nObjectId. Resolves both units' positions (static or dynamic path), computes the offset vector, allocates a particle, and sets its velocity direction. Called for Holy Freeze/spirit visual effects.
 void __thiscall CreateTowardObject(int32_t nObjectId, ::UNIT * pUnit, ::UNIT * pUnit2) {
     D2SkillArgStrc sSkillArg;
     ::UNIT* pTargetObject = CUnit::UnitGetFromId(nObjectId, UNIT_OBJECT);
@@ -3862,7 +3862,7 @@ void __thiscall CreateTowardObject(int32_t nObjectId, ::UNIT * pUnit, ::UNIT * p
     sSkillArg.pMissile = pUnit;
     sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
     sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
-    sSkillArg.nMissileTxtNo = MISSILE_Hfspirit1;
+    sSkillArg.nMissileTxtNo = MISSILE_HFSPIRIT1;
     pTargetObject = Missile::CreateMissile(&sSkillArg);
     if (!pTargetObject) {
       return;
@@ -3886,7 +3886,7 @@ int32_t __fastcall CltHitFuncHfFragment1(::UNIT * pUnit, ::UNIT * pTarget) {
       memset(&sSkillArg, 0, sizeof(sSkillArg));
       sSkillArg.pOwner = pOwnerUnit;
       sSkillArg.pMissile = pUnit;
-      sSkillArg.nMissileTxtNo = MISSILE_Hffragment2;
+      sSkillArg.nMissileTxtNo = MISSILE_HFFRAGMENT2;
       sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
       sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
       pFragment = Missile::CreateMissile(&sSkillArg);
@@ -3899,7 +3899,7 @@ int32_t __fastcall CltHitFuncHfFragment1(::UNIT * pUnit, ::UNIT * pTarget) {
     return 1;
 }
 
-// Client hit handler for missile 043 (Hffragment / hellfire). Spawns a MISSILE_Hffragment3 sub-missile at the impact position using the range from missile TXT entry 0x175; applies a random Y-target offset derived from the parent missile's seed; sets target X from the parent. Flags 0x8005 mark it as a special fragment.
+// Client hit handler for missile 043 (Hffragment / hellfire). Spawns a MISSILE_HFFRAGMENT3 sub-missile at the impact position using the range from missile TXT entry 0x175; applies a random Y-target offset derived from the parent missile's seed; sets target X from the parent. Flags 0x8005 mark it as a special fragment.
 // 1.14d mac: 00115017
 int32_t __fastcall CltHitFuncHfFragment2(::UNIT * pUnit, ::UNIT * pTarget) {
     ::UNIT* pNewMissile;
@@ -3919,7 +3919,7 @@ int32_t __fastcall CltHitFuncHfFragment2(::UNIT * pUnit, ::UNIT * pTarget) {
       memset(&sSkillArg, 0, sizeof(sSkillArg));
       sSkillArg.nFlags = 0x8005;
       sSkillArg.pOwner = pOwnerUnit;
-      sSkillArg.nMissileTxtNo = MISSILE_Hffragment3;
+      sSkillArg.nMissileTxtNo = MISSILE_HFFRAGMENT3;
       sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
       sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
       sSkillArg.nVelocityOverride = 0;
@@ -3958,9 +3958,9 @@ int32_t __fastcall CltHitFuncHfFragment2(::UNIT * pUnit, ::UNIT * pTarget) {
     return 1;
 }
 
-// Spawns a fixed ring of 14 fragment missiles (MISSILE_Hffragment1) radiating outward from a parent missile unit, used by the Frozen Orb / Hydra-style ring-burst effect. Uses a hardcoded table of 14 (dx, dy) offset pairs to define the ring geometry; computes per-fragment travel distance via Manhattan-distance approximation to set nTotalFrames proportional to pTxtMissiles->Range. After spawning each fragment, sets its target X (from nTargetX) and a seeded random target Y offset (+/-11 frames) for spread. Iterates all 14 slots regardless of spawn failures.
+// Spawns a fixed ring of 14 fragment missiles (MISSILE_HFFRAGMENT1) radiating outward from a parent missile unit, used by the Frozen Orb / Hydra-style ring-burst effect. Uses a hardcoded table of 14 (dx, dy) offset pairs to define the ring geometry; computes per-fragment travel distance via Manhattan-distance approximation to set nTotalFrames proportional to pTxtMissiles->Range. After spawning each fragment, sets its target X (from nTargetX) and a seeded random target Y offset (+/-11 frames) for spread. Iterates all 14 slots regardless of spawn failures.
 static void __stdcall sCreateCircularRing(::UNIT * pUnit, int32_t nTargetX) {
-    D2MissilesTxt* pRingMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleByIdInline(MISSILE_Hffragment1);
+    D2MissilesTxt* pRingMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleByIdInline(MISSILE_HFFRAGMENT1);
     int32_t aRingOffsetX[14] = { -4, 2, 4, -3, -2, 3, 5, -3, -5, 5, -6, -1, 0, 6 };
     int32_t aRingOffsetY[14] = { 6, 4, -4, -2, 1, 7, 0, 3, -4, -3, 4, -5, 5, -3 };
     ::UNIT* pOwnerUnit = CUnit::MissileGetOwnerUnit(pUnit);
@@ -3971,7 +3971,7 @@ static void __stdcall sCreateCircularRing(::UNIT * pUnit, int32_t nTargetX) {
     D2SkillArgStrc sSkillArg;
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nFlags = 0x8102;
-    sSkillArg.nMissileTxtNo = MISSILE_Hffragment1;
+    sSkillArg.nMissileTxtNo = MISSILE_HFFRAGMENT1;
     sSkillArg.pOwner = pOwnerUnit;
     sSkillArg.pMissile = pUnit;
     sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
@@ -4038,7 +4038,7 @@ int32_t __fastcall CltHitFuncRadamentHandOfGod(::UNIT * pUnit, ::UNIT * pTarget)
     sSkillArg.pOwner = CUnit::MissileGetOwnerUnit(pUnit);
     sSkillArg.nX = nPosX;
     sSkillArg.nY = nPosY;
-    sSkillArg.nMissileTxtNo = MISSILE_Radamentholybolt;
+    sSkillArg.nMissileTxtNo = MISSILE_RADAMENTHOLYBOLT;
     sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
     sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
     for (int nIndex = 0; nIndex < nMissileCount; nIndex++) {
@@ -4067,7 +4067,7 @@ int32_t __fastcall CltHitFuncRadamentHandOfGod(::UNIT * pUnit, ::UNIT * pTarget)
 
 using ::D2Common::Units::GetGUIDInline;
 
-// Client missile hit callback for missile index 0x38 (Tainted Sun Ball chain). When pTarget is null (terrain hit): looks up the orbiting sun-ball missile by GUID stored in TargetX, builds a D2SkillArgStrc from the triggering missile's position/level/frame, spawns a new MISSILE_Taintedsunball, and stores the sun-ball GUID in the new missile's TargetX for tracking.
+// Client missile hit callback for missile index 0x38 (Tainted Sun Ball chain). When pTarget is null (terrain hit): looks up the orbiting sun-ball missile by GUID stored in TargetX, builds a D2SkillArgStrc from the triggering missile's position/level/frame, spawns a new MISSILE_TAINTEDSUNBALL, and stores the sun-ball GUID in the new missile's TargetX for tracking.
 // 1.14d mac: 00114c88
 int32_t __fastcall CltHitFuncTaintedSunFlash(::UNIT * pUnit, ::UNIT * pTarget) {
     D2SkillArgStrc sSkillArg;
@@ -4083,7 +4083,7 @@ int32_t __fastcall CltHitFuncTaintedSunFlash(::UNIT * pUnit, ::UNIT * pTarget) {
       memset(&sSkillArg, 0, sizeof(sSkillArg));
       sSkillArg.nFlags = 0xa021;
       sSkillArg.pOwner = CUnit::MissileGetOwnerUnit(pUnit);
-      sSkillArg.nMissileTxtNo = MISSILE_Taintedsunball;
+      sSkillArg.nMissileTxtNo = MISSILE_TAINTEDSUNBALL;
       sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
       sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
       sSkillArg.nTotalFrames = D2Common::Units::Missile::GetCurrentFrame(pSunBallMissile);
@@ -4166,9 +4166,9 @@ int32_t __fastcall CltHitFuncDurielDeathRock(::UNIT * pUnit, ::UNIT * pTarget) {
     }
 
     int32_t nLevel = D2Common::Units::Missile::GetLevel(pUnit);
-    SKILLS::Skills::SpawnRandomMissilesInArea(pUnit, MISSILE_Durieldeathdebris, 3, 6, D2Common::Units::Missile::GetSkillId(pUnit), nLevel);
+    SKILLS::Skills::SpawnRandomMissilesInArea(pUnit, MISSILE_DURIELDEATHDEBRIS, 3, 6, D2Common::Units::Missile::GetSkillId(pUnit), nLevel);
     nLevel = D2Common::Units::Missile::GetLevel(pUnit);
-    CreateMissileAtXY(pUnit, MISSILE_Durieldeathsmoke, 0, 0, D2Common::Units::Missile::GetSkillId(pUnit), nLevel);
+    CreateMissileAtXY(pUnit, MISSILE_DURIELDEATHSMOKE, 0, 0, D2Common::Units::Missile::GetSkillId(pUnit), nLevel);
     return 1;
 }
 
@@ -4220,7 +4220,7 @@ static void __stdcall sCreateAtMonsterFacing(::UNIT * pUnit, eMissilesId nMissil
     Engine::Particle::UpdatePosition(pNewMissile);
 }
 
-// Spawns a randomized debris missile around a source unit (pUnit2), used for the Nihlathak debris/swoosh effect. Advances pUnit2's RNG seed to pick one of four cardinal offset directions from the source position and a random depth offset, then selects one of MISSILE_Nehlithakdebris1..4 (or Nehlithakswoosh) via seed % 30. Builds a D2SkillArgStrc (owner=pUnit, skill/level taken from pUnit2) and calls MakeMissile; on success sets the new missile's shifted Z position and its target X/Y to the source unit's current position. No return value.
+// Spawns a randomized debris missile around a source unit (pUnit2), used for the Nihlathak debris/swoosh effect. Advances pUnit2's RNG seed to pick one of four cardinal offset directions from the source position and a random depth offset, then selects one of MISSILE_NEHLITHAKDEBRIS1..4 (or Nehlithakswoosh) via seed % 30. Builds a D2SkillArgStrc (owner=pUnit, skill/level taken from pUnit2) and calls MakeMissile; on success sets the new missile's shifted Z position and its target X/Y to the source unit's current position. No return value.
 // 1.14d mac: 00115cb9
 static void __stdcall sCreateRandomCardinal(::UNIT * pUnit, ::UNIT * pUnit2) {
     int32_t aOffsetX[4] = { 1, 0, -1, 0 };
@@ -4236,19 +4236,19 @@ static void __stdcall sCreateRandomCardinal(::UNIT * pUnit, ::UNIT * pUnit2) {
     eMissilesId eMissileType;
     switch (D2_SeedRoll(&pUnit2->sSeed) % 0x1e) {
       case 0:
-        eMissileType = MISSILE_Nehlithakdebris1;
+        eMissileType = MISSILE_NEHLITHAKDEBRIS1;
         break;
       case 1:
-        eMissileType = MISSILE_Nehlithakdebris2;
+        eMissileType = MISSILE_NEHLITHAKDEBRIS2;
         break;
       case 2:
-        eMissileType = MISSILE_Nehlithakdebris3;
+        eMissileType = MISSILE_NEHLITHAKDEBRIS3;
         break;
       case 3:
-        eMissileType = MISSILE_Nehlithakdebris4;
+        eMissileType = MISSILE_NEHLITHAKDEBRIS4;
         break;
       default:
-        eMissileType = MISSILE_Nehlithakswoosh;
+        eMissileType = MISSILE_NEHLITHAKSWOOSH;
     }
 
     D2SkillArgStrc sSkillArg;
@@ -4272,7 +4272,7 @@ static void __stdcall sCreateRandomCardinal(::UNIT * pUnit, ::UNIT * pUnit2) {
     D2Common::Units::Missile::SetTargetY(pNewMissile, D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit2));
 }
 
-// Spawns a MISSILE_Brdeathlightningbolt (Baal death lightning) at a seeded-random offset target. Derives nTargetX/Y from pUnit2's RNG seed (range ±0x14 in both axes); falls back to a nonzero X if both are zero. Sets the new missile's target coords and applies a -10 Z shift (SetPosVectorShifted) for visual depth.
+// Spawns a MISSILE_BRDEATHLIGHTNINGBOLT (Baal death lightning) at a seeded-random offset target. Derives nTargetX/Y from pUnit2's RNG seed (range ±0x14 in both axes); falls back to a nonzero X if both are zero. Sets the new missile's target coords and applies a -10 Z shift (SetPosVectorShifted) for visual depth.
 static void __stdcall sCreateBaalLightningBolt(::UNIT * pUnit, ::UNIT * pUnit2) {
     D2SkillArgStrc sSkillArg;
     memset(&sSkillArg, 0, sizeof(sSkillArg));
@@ -4283,7 +4283,7 @@ static void __stdcall sCreateBaalLightningBolt(::UNIT * pUnit, ::UNIT * pUnit2) 
     sSkillArg.nUnitX = nTargetX;
     int32_t nTargetY = 20 - (int)(D2_SeedRoll(&pUnit2->sSeed) % 40);
     sSkillArg.nUnitY = nTargetY;
-    sSkillArg.nMissileTxtNo = MISSILE_Brdeathlightningbolt;
+    sSkillArg.nMissileTxtNo = MISSILE_BRDEATHLIGHTNINGBOLT;
     sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit2);
     sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit2);
     if (!nTargetX && !nTargetY) {
@@ -4317,7 +4317,7 @@ static void __stdcall sCreateDebrisWithCollision(int32_t nPosX, ::UNIT * pUnit, 
     sSkillArg.nFlags = 0x2001;
     sSkillArg.pOwner = CUnit::MissileGetOwnerUnit(pUnit);
     uint32_t dwRoll = D2_SeedRoll(&pUnit->sSeed);
-    sSkillArg.nMissileTxtNo = dwRoll % 3 + MISSILE_BaalfxTyrealDebris1;
+    sSkillArg.nMissileTxtNo = dwRoll % 3 + MISSILE_BAALFXTYREALDEBRIS1;
     sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
     sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
     sSkillArg.nX = nPosX;
@@ -4339,7 +4339,7 @@ static void __stdcall sCreateDebrisWithCollision(int32_t nPosX, ::UNIT * pUnit, 
 void __fastcall CltDoFuncWorldStoneShake(::UNIT * pUnit) {
     ::UNIT* pOwner = CUnit::MissileGetOwnerUnit(pUnit);
     BOOL bInWorldstoneArea = 0;
-    int32_t nLevelId = LEVEL_None;
+    int32_t nLevelId = LEVEL_ID_NONE;
     if (pOwner) {
       nLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(pOwner));
     }
@@ -4383,16 +4383,16 @@ int32_t __fastcall CltHitFuncCatapultColdBall(::UNIT * pUnit, ::UNIT * pTarget) 
 
     const int nPosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
     const int nPosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
-    CreateMissileAtXY(pUnit, MISSILE_Freezingarrowexp1, 0, 0, D2Common::Units::Missile::GetSkillId(pUnit), D2Common::Units::Missile::GetLevel(pUnit));
+    CreateMissileAtXY(pUnit, MISSILE_FREEZINGARROWEXP1, 0, 0, D2Common::Units::Missile::GetSkillId(pUnit), D2Common::Units::Missile::GetLevel(pUnit));
     for (int i = 0; i < 8; ++i) {
       const int nTargetX = aOffsetX[i] + nPosX;
       const int nTargetY = aOffsetY[i] + nPosY;
-      ::UNIT* pSubMissile = CreateMissileAtXY(pUnit, MISSILE_Freezingarrowexp2, 0, 0, D2Common::Units::Missile::GetSkillId(pUnit), D2Common::Units::Missile::GetLevel(pUnit));
+      ::UNIT* pSubMissile = CreateMissileAtXY(pUnit, MISSILE_FREEZINGARROWEXP2, 0, 0, D2Common::Units::Missile::GetSkillId(pUnit), D2Common::Units::Missile::GetLevel(pUnit));
       if (pSubMissile) {
         D2Common::PATH::DynamicPath::SetDirectionToTarget(pSubMissile->pPath.pDynamicPath, nTargetX, nTargetY, 0);
       }
 
-      ::UNIT* pExplosion = CreateMissileAtXY(pUnit, MISSILE_CatapultColdExplosion, nTargetX, nTargetY, D2Common::Units::Missile::GetSkillId(pUnit), D2Common::Units::Missile::GetLevel(pUnit));
+      ::UNIT* pExplosion = CreateMissileAtXY(pUnit, MISSILE_CATAPULTCOLDEXPLOSION, nTargetX, nTargetY, D2Common::Units::Missile::GetSkillId(pUnit), D2Common::Units::Missile::GetLevel(pUnit));
       if (pExplosion) {
         int nFrames = D2Common::Units::Missile::GetTotalFrames(pExplosion);
         nFrames -= D2_SeedRollLimited(&pUnit->sSeed, nFrames / 2);
@@ -4406,7 +4406,7 @@ int32_t __fastcall CltHitFuncCatapultColdBall(::UNIT * pUnit, ::UNIT * pTarget) 
     return 1;
 }
 
-// Spawns Anya's steam vent missiles (MISSILE_Anyasteamvent + MISSILE_Anyasteam) at a randomly chosen unblocked tile near (nX, nY). Up to 4 attempts: each iteration advances pMissile's RNG seed to pick a random offset within a ~34x34 tile window, then calls CheckCollisionBlockPlayerMissile to reject blocked tiles. On success, fills a D2SkillArgStrc with the owner, skill ID, level, and chosen coordinates, then calls MakeMissile twice for the vent and steam sub-missiles.
+// Spawns Anya's steam vent missiles (MISSILE_ANYASTEAMVENT + MISSILE_ANYASTEAM) at a randomly chosen unblocked tile near (nX, nY). Up to 4 attempts: each iteration advances pMissile's RNG seed to pick a random offset within a ~34x34 tile window, then calls CheckCollisionBlockPlayerMissile to reject blocked tiles. On success, fills a D2SkillArgStrc with the owner, skill ID, level, and chosen coordinates, then calls MakeMissile twice for the vent and steam sub-missiles.
 static void __stdcall sCreateSteamVent(::UNIT * pUnit, int32_t nX, int32_t nY, ::UNIT * pMissile) {
     D2SkillArgStrc sSkillArg;
     BOOL bNotPlaced = TRUE;
@@ -4450,10 +4450,10 @@ static void __stdcall sCreateSteamVent(::UNIT * pUnit, int32_t nX, int32_t nY, :
     sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pMissile);
     sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pMissile);
     sSkillArg.nX = nX;
-    sSkillArg.nMissileTxtNo = MISSILE_Anyasteamvent;
+    sSkillArg.nMissileTxtNo = MISSILE_ANYASTEAMVENT;
     sSkillArg.nY = nY;
     Missile::CreateMissile(&sSkillArg);
-    sSkillArg.nMissileTxtNo = MISSILE_Anyasteam;
+    sSkillArg.nMissileTxtNo = MISSILE_ANYASTEAM;
     Missile::CreateMissile(&sSkillArg);
 }
 
@@ -4779,7 +4779,7 @@ void __fastcall ClientFrameUpdate(::UNIT * pUnit) {
       }
 
       if (pOwner && pTarget && (pMissileTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) && UnitGetType(pOwner) <= UNIT_MONSTER) {
-        if (D2Common::DATATBLS::ItemStats::StatsGetState(pOwner, UNIT_STATE_PIERCE) || D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pOwner, UNITSTAT_item_pierce, 0)) {
+        if (D2Common::DATATBLS::ItemStats::StatsGetState(pOwner, UNIT_STATE_PIERCE) || D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pOwner, STATS_ITEM_PIERCE, 0)) {
           nPierceResult = sCheckAndDecrementPierce(pUnit);
         }
       }
@@ -4815,7 +4815,7 @@ void __fastcall ClientFrameUpdate(::UNIT * pUnit) {
             Engine::Particle::SetPosVectorShifted(pExplosion, Engine::Particle::GetPosXShifted(pUnit), Engine::Particle::GetPosYShifted(pUnit), Engine::Particle::GetPosZShifted(pUnit));
             Engine::Particle::SetStopped(pExplosion);
             Engine::Particle::SetStoppedWithFade(pExplosion);
-            if (UnitGetClass(pExplosion) != MISSILE_Spidergoo) {
+            if (UnitGetClass(pExplosion) != MISSILE_SPIDERGOO) {
               D2Common::PATH::DynamicPath::SetNewDirection(pExplosion->pPath.pDynamicPath, D2Common::PATH::DynamicPath::GetDirection(pUnit->pPath.pDynamicPath));
             } else {
               D2Common::PATH::DynamicPath::SetNewDirection(pExplosion->pPath.pDynamicPath, (uint8_t)D2Common::Seed::UnitGetModuloFromSeed(&pExplosion->sSeed, 0x40));
@@ -5684,7 +5684,7 @@ void __fastcall CltDoFuncCurseCenter(::UNIT * pUnit) {
     }
 
     eMissilesId eStreamMissile = D2Common::Units::Missile::GetStreamMissile(pUnit);
-    if (eStreamMissile == MISSILE_Arrow) {
+    if (eStreamMissile == MISSILE_ARROW) {
       eStreamMissile = (eMissilesId)pMissileTxt->CltSubMissile1;
     }
     if ((int)eStreamMissile < 0) {
@@ -7134,7 +7134,7 @@ void __fastcall CltDoFuncHfControl(::UNIT * pUnit) {
     CltDoFuncBasicMissile(pUnit);
 }
 
-// Client-side tick for Izual's mist aura missile. Every frame calls sCreateRandomOffsetHit (radius 10, MISSILE_IzualMistLoop). In the window between (Range-Param2) and (Range-Param1) frames, spawns a MISSILE_IzualLightning sub-missile near the owner with seeded RNG position scatter (±5), then sets a randomised vertical velocity offset and initialises it as a projectile particle with no lifetime. Always falls through to CltDoFunc_001.
+// Client-side tick for Izual's mist aura missile. Every frame calls sCreateRandomOffsetHit (radius 10, MISSILE_IZUALMISTLOOP). In the window between (Range-Param2) and (Range-Param1) frames, spawns a MISSILE_IZUALLIGHTNING sub-missile near the owner with seeded RNG position scatter (±5), then sets a randomised vertical velocity offset and initialises it as a projectile particle with no lifetime. Always falls through to CltDoFunc_001.
 // 1.14d mac: 001130b8
 void __fastcall CltDoFuncIzualControl(::UNIT * pUnit) {
     uint32_t nRandSpread;
@@ -7149,7 +7149,7 @@ void __fastcall CltDoFuncIzualControl(::UNIT * pUnit) {
       pIzualTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + 0x17b;
     }
 
-    sCreateRandomOffsetHit(10, MISSILE_IzualMistLoop, pUnit);
+    sCreateRandomOffsetHit(10, MISSILE_IZUALMISTLOOP, pUnit);
     if (nCurrentFrame < (int)pIzualTxt->Range - pIzualTxt->Param1 && nCurrentFrame > (int)pIzualTxt->Range - pIzualTxt->Param2) {
       ::UNIT* pOwner = CUnit::MissileGetOwnerUnit(pUnit);
       D2SeedStrc* pSeed = &pUnit->sSeed;
@@ -7165,7 +7165,7 @@ void __fastcall CltDoFuncIzualControl(::UNIT * pUnit) {
         sSkillArg.nUnitY = nTargetY;
         sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
         sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
-        sSkillArg.nMissileTxtNo = MISSILE_IzualLightning;
+        sSkillArg.nMissileTxtNo = MISSILE_IZUALLIGHTNING;
         pSubMissile = Missile::CreateMissile(&sSkillArg);
         if (pSubMissile) {
           int nRoll = D2Common::Seed::UnitGetModuloFromSeed(pSeed, 3);
@@ -7250,7 +7250,7 @@ void __fastcall CltDoFuncHoradricStaff(::UNIT * pUnit) {
           sSkillArg.nY = pSpread->nOffsetY + nY;
           sSkillArg.eSkillNo = eSkillId;
           sSkillArg.nSkillLevel = nLevel;
-          sSkillArg.nMissileTxtNo = MISSILE_Horadriclight;
+          sSkillArg.nMissileTxtNo = MISSILE_HORADRICLIGHT;
           pNewMissile = Missile::CreateMissile(&sSkillArg);
           if (pNewMissile) {
             D2Common::PATH::DynamicPath::SetDirectionAndNewDirection(pNewMissile->pPath.pDynamicPath, pSpread->nDirection);
@@ -7271,7 +7271,7 @@ void __fastcall CltDoFuncHoradricStaff(::UNIT * pUnit) {
       sSkillArg.nUnitY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit) + 3;
       sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
       sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
-      sSkillArg.nMissileTxtNo = MISSILE_Horadriclightning;
+      sSkillArg.nMissileTxtNo = MISSILE_HORADRICLIGHTNING;
       pNewMissile = Missile::CreateMissile(&sSkillArg);
       if (pNewMissile) {
         Engine::Particle::SetPosVectorShifted(pNewMissile, 0, 0, 0x46);
@@ -7298,7 +7298,7 @@ void __fastcall CltDoFuncHoradricStaff(::UNIT * pUnit) {
       sSkillArg.nUnitY = nDustY + (int)((uint32_t)lSecondRoll % 10) - 5;
       sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
       sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
-      sSkillArg.nMissileTxtNo = MISSILE_Dust;
+      sSkillArg.nMissileTxtNo = MISSILE_DUST;
       pNewMissile = Missile::CreateMissile(&sSkillArg);
       if (pNewMissile) {
         D2Common::Units::SetAnimationSpeed(pNewMissile, 0x40);
@@ -7308,7 +7308,7 @@ void __fastcall CltDoFuncHoradricStaff(::UNIT * pUnit) {
     CltDoFuncBasicMissile(pUnit);
 }
 
-// Client-side per-frame tick for missile 032 (Radament Hand of God spread pattern). Looks up the current frame in a spread table (gaMissile032SpreadConstData) to determine spawn interval and angle; when the frame matches, spawns a MISSILE_Radamenthandofgod child missile at the current position owned by the missile's owner unit, encoding spread angle in TargetX. Calls CltDoFunc_001 to advance the frame.
+// Client-side per-frame tick for missile 032 (Radament Hand of God spread pattern). Looks up the current frame in a spread table (gaMissile032SpreadConstData) to determine spawn interval and angle; when the frame matches, spawns a MISSILE_RADAMENTHANDOFGOD child missile at the current position owned by the missile's owner unit, encoding spread angle in TargetX. Calls CltDoFunc_001 to advance the frame.
 // 1.14d mac: 00111d8b
 void __fastcall CltDoFuncRadamentDeath(::UNIT * pUnit) {
     eD2Skills eSkillId;
@@ -7356,7 +7356,7 @@ void __fastcall CltDoFuncRadamentDeath(::UNIT * pUnit) {
         sSkillArg.nY = nPosY;
         sSkillArg.eSkillNo = eSkillId;
         sSkillArg.nSkillLevel = nLevel;
-        sSkillArg.nMissileTxtNo = MISSILE_Radamenthandofgod;
+        sSkillArg.nMissileTxtNo = MISSILE_RADAMENTHANDOFGOD;
         pOwner = Missile::CreateMissile(&sSkillArg);
         if (pOwner) {
           D2Common::Units::Missile::SetTargetX(pOwner, gaMissile032SpreadConstData[nSpreadIdx].nTargetX);
@@ -7368,7 +7368,7 @@ void __fastcall CltDoFuncRadamentDeath(::UNIT * pUnit) {
     CltDoFuncBasicMissile(pUnit);
 }
 
-// Client-side missile DoFunc 33 (per-frame missile update; appears to drive a Horadric/sunflash-style emitter, e.g. the Horadric Cube light effect). Reads the missile's current frame, walks the gaMissile033 angle/timing lookup tables to pick the active phase. On phase-cadence frames it spawns a burst of MISSILE_Taintedsunflash child missiles at randomized offsets (RNG from the unit seed) around the emitter's position, inheriting the owner, skill id, and level via a D2SkillArgStrc, linking each new missile's target to the parent GUID. Adjusts the emitter's light radius by frame (3 early, 2 mid). On the first frame, finds the client-side object via its target-Y GUID and adds OVERLAY_horadric_light plus a light map (AllocLightMap) to it. Finally chains to Missiles_CltDoFunc_001 for the base per-frame behavior. Client/visual only; no return value.
+// Client-side missile DoFunc 33 (per-frame missile update; appears to drive a Horadric/sunflash-style emitter, e.g. the Horadric Cube light effect). Reads the missile's current frame, walks the gaMissile033 angle/timing lookup tables to pick the active phase. On phase-cadence frames it spawns a burst of MISSILE_TAINTEDSUNFLASH child missiles at randomized offsets (RNG from the unit seed) around the emitter's position, inheriting the owner, skill id, and level via a D2SkillArgStrc, linking each new missile's target to the parent GUID. Adjusts the emitter's light radius by frame (3 early, 2 mid). On the first frame, finds the client-side object via its target-Y GUID and adds OVERLAY_horadric_light plus a light map (AllocLightMap) to it. Finally chains to Missiles_CltDoFunc_001 for the base per-frame behavior. Client/visual only; no return value.
 // 1.14d mac: 00111ea6
 void __fastcall CltDoFuncTaintedSunControl(::UNIT * pUnit) {
     // Static local variables (originally global data)
@@ -7406,7 +7406,7 @@ void __fastcall CltDoFuncTaintedSunControl(::UNIT * pUnit) {
       memset(&sSkillArg, 0, sizeof(sSkillArg));
       sSkillArg.nFlags = 1;
       sSkillArg.pOwner = CUnit::MissileGetOwnerUnit(pUnit);
-      sSkillArg.nMissileTxtNo = MISSILE_Taintedsunflash;
+      sSkillArg.nMissileTxtNo = MISSILE_TAINTEDSUNFLASH;
       D2Common::Units::Missile::GetSkillId(pUnit);
       sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
       sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
@@ -7525,7 +7525,7 @@ void __fastcall CltDoFuncTaintedSunBall(::UNIT * pUnit) {
     CltDoFuncBasicMissile(pUnit);
 }
 
-// Client-side tick for a Queen (Andariel/Spider) death projectile emitter. Every 8 frames (frame & 3 == 0) fires one MISSILE_Queendeathglob sub-missile at a seeded random offset (±6 X, ±6.5 Y tiles) from the missile's current position, inheriting the parent's skill ID and level. Falls through to CltDoFunc_001.
+// Client-side tick for a Queen (Andariel/Spider) death projectile emitter. Every 8 frames (frame & 3 == 0) fires one MISSILE_QUEENDEATHGLOB sub-missile at a seeded random offset (±6 X, ±6.5 Y tiles) from the missile's current position, inheriting the parent's skill ID and level. Falls through to CltDoFunc_001.
 // 1.14d mac: 00112781
 void __fastcall CltDoFuncQueenDeathCenter(::UNIT * pUnit) {
     D2SkillArgStrc sSkillArg;
@@ -7535,7 +7535,7 @@ void __fastcall CltDoFuncQueenDeathCenter(::UNIT * pUnit) {
       memset(&sSkillArg, 0, sizeof(sSkillArg));
       sSkillArg.nFlags = 0x2521;
       sSkillArg.pOwner = CUnit::MissileGetOwnerUnit(pUnit);
-      sSkillArg.nMissileTxtNo = MISSILE_Queendeathglob;
+      sSkillArg.nMissileTxtNo = MISSILE_QUEENDEATHGLOB;
       sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
       sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
       int nPosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
@@ -7549,7 +7549,7 @@ void __fastcall CltDoFuncQueenDeathCenter(::UNIT * pUnit) {
     CltDoFuncBasicMissile(pUnit);
 }
 
-// Client-side per-frame tick for missile 036 (Exploding Arrow flight). At frame 0x145 triggers a screen shake. Each frame consults a spread-data table (gaMissile036ClientSpreadData) to decide spawn intervals, emitting MISSILE_Explodingarrowexp sparks and MISSILE_Durieldeathrock rocks at random offsets around the current position using a stepped RNG. Falls through to Missiles_CltDoFunc_001.
+// Client-side per-frame tick for missile 036 (Exploding Arrow flight). At frame 0x145 triggers a screen shake. Each frame consults a spread-data table (gaMissile036ClientSpreadData) to decide spawn intervals, emitting MISSILE_EXPLODINGARROWEXP sparks and MISSILE_DURIELDEATHROCK rocks at random offsets around the current position using a stepped RNG. Falls through to Missiles_CltDoFunc_001.
 // 1.14d mac: 001128bb
 void __fastcall CltDoFuncDurielDeathControl(::UNIT * pUnit) {
     // Static local variables (originally global data)
@@ -7598,7 +7598,7 @@ void __fastcall CltDoFuncDurielDeathControl(::UNIT * pUnit) {
       memset(&sSkillArg, 0, sizeof(sSkillArg));
       sSkillArg.nFlags = 0x2001;
       sSkillArg.pOwner = CUnit::MissileGetOwnerUnit(pUnit);
-      sSkillArg.nMissileTxtNo = MISSILE_Explodingarrowexp;
+      sSkillArg.nMissileTxtNo = MISSILE_EXPLODINGARROWEXP;
       sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
       sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
       D2SeedStrc sSeed = D2_SEED_NEXT(pUnit->sSeed);
@@ -7614,7 +7614,7 @@ void __fastcall CltDoFuncDurielDeathControl(::UNIT * pUnit) {
       memset(&sSkillArg, 0, sizeof(sSkillArg));
       sSkillArg.nFlags = 0x2001;
       sSkillArg.pOwner = CUnit::MissileGetOwnerUnit(pUnit);
-      sSkillArg.nMissileTxtNo = MISSILE_Durieldeathrock;
+      sSkillArg.nMissileTxtNo = MISSILE_DURIELDEATHROCK;
       sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
       sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
       D2SeedStrc sSeed = D2_SEED_NEXT(pUnit->sSeed);
@@ -7649,9 +7649,9 @@ void __fastcall CltDoFuncOverseerControl(::UNIT * pUnit) {
       uint32_t dwRoll;
       dwRoll = D2_SeedRoll(&pUnit->sSeed);
       if (dwRoll & 1) {
-        sCreateAtMonsterFacing(pOwner, MISSILE_CatapultColdBall, pUnit);
+        sCreateAtMonsterFacing(pOwner, MISSILE_CATAPULTCOLDBALL, pUnit);
       } else {
-        sCreateAtMonsterFacing(pOwner, MISSILE_CatapultMeteorBall, pUnit);
+        sCreateAtMonsterFacing(pOwner, MISSILE_CATAPULTMETEORBALL, pUnit);
       }
 
       nRemainingFrames = D2Common::Units::Missile::GetRemainingFrames(pUnit);
@@ -7662,7 +7662,7 @@ void __fastcall CltDoFuncOverseerControl(::UNIT * pUnit) {
     CltDoFuncBasicMissile(pUnit);
 }
 
-// Client-side per-frame tick handler (index 062) for Baal's Nehlithak tentacle attack. Each frame: spawns two random cardinal sub-missiles; every 20 frames (while >60 remain) also spawns a Baal lightning bolt. At frame 25 remaining, fires both the light-hole (MISSILE_Nehlithakholelight) and the hole itself (MISSILE_Nehlithakhole) at position+2. Falls through to CltDoFunc_001 for standard movement.
+// Client-side per-frame tick handler (index 062) for Baal's Nehlithak tentacle attack. Each frame: spawns two random cardinal sub-missiles; every 20 frames (while >60 remain) also spawns a Baal lightning bolt. At frame 25 remaining, fires both the light-hole (MISSILE_NEHLITHAKHOLELIGHT) and the hole itself (MISSILE_NEHLITHAKHOLE) at position+2. Falls through to CltDoFunc_001 for standard movement.
 // 1.14d mac: 00113c15
 void __fastcall CltDoFuncNehlithakControl(::UNIT * pUnit) {
     int nPosX;
@@ -7699,7 +7699,7 @@ void __fastcall CltDoFuncNehlithakControl(::UNIT * pUnit) {
         }
 
         nLevel = D2Common::Units::Missile::GetLevel(pUnit);
-        CastAttack(pOwner, MISSILE_Nehlithakholelight, nPosX + 2, nPosY + 2, D2Common::Units::Missile::GetSkillId(pUnit), nLevel);
+        CastAttack(pOwner, MISSILE_NEHLITHAKHOLELIGHT, nPosX + 2, nPosY + 2, D2Common::Units::Missile::GetSkillId(pUnit), nLevel);
         eUnitType = UnitGetType(pUnit);
         if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
           nHolePosY = pUnit->pPath.pStaticPath->nPosY;
@@ -7719,7 +7719,7 @@ void __fastcall CltDoFuncNehlithakControl(::UNIT * pUnit) {
         }
 
         nRemainingFrames = D2Common::Units::Missile::GetLevel(pUnit);
-        CastAttack(pOwner, MISSILE_Nehlithakhole, nHolePosX + 2, nHolePosY + 2, D2Common::Units::Missile::GetSkillId(pUnit), nRemainingFrames);
+        CastAttack(pOwner, MISSILE_NEHLITHAKHOLE, nHolePosX + 2, nHolePosY + 2, D2Common::Units::Missile::GetSkillId(pUnit), nRemainingFrames);
       }
     }
 
@@ -7739,7 +7739,7 @@ void __fastcall CltDoFuncNehlithakOrbit(::UNIT * pUnit) {
     CltDoFuncBasicMissile(pUnit);
 }
 
-// Per-frame client missile update for Baal-fx missile type 064 (Baal head / spirit spawns). Resolves the missile owner; if absent falls back to CltDoFuncBasicMissile. Walks gaBaalFxSpiritSpawnSchedule (D2BaalFxSpiritSpawnStrc[5]) by current frame, and on matching frames spawns a randomized child spirit missile (MISSILE_BaalfxSpirit1) at a seed-randomized offset via MakeMissile. Sets target-X by frame threshold, and at scripted frame counts (0x145/0x177/0x1a9/0x1c2) casts the Baal-head appear/head missiles at the unit position via CastAttack. If a target-Y flag is set, finds a nearby monster and creates collision debris at seed-randomized offsets. Advances the missile's RNG seed throughout. Tail-calls CltDoFuncBasicMissile.
+// Per-frame client missile update for Baal-fx missile type 064 (Baal head / spirit spawns). Resolves the missile owner; if absent falls back to CltDoFuncBasicMissile. Walks gaBaalFxSpiritSpawnSchedule (D2BaalFxSpiritSpawnStrc[5]) by current frame, and on matching frames spawns a randomized child spirit missile (MISSILE_BAALFXSPIRIT1) at a seed-randomized offset via MakeMissile. Sets target-X by frame threshold, and at scripted frame counts (0x145/0x177/0x1a9/0x1c2) casts the Baal-head appear/head missiles at the unit position via CastAttack. If a target-Y flag is set, finds a nearby monster and creates collision debris at seed-randomized offsets. Advances the missile's RNG seed throughout. Tail-calls CltDoFuncBasicMissile.
 // 1.14d mac: 00113faf
 void __fastcall CltDoFuncBaalFxControl(::UNIT * pUnit) {
     // Static local variables (originally global data)
@@ -7797,7 +7797,7 @@ static D2BaalFxSpiritSpawnStrc gaBaalFxSpiritSpawnSchedule[5] = {
       sSkillArg.nFlags = 2;
       sSkillArg.pMissile = pUnit;
       sSkillArg.nUnitY = nOffsetY;
-      sSkillArg.nMissileTxtNo = MISSILE_BaalfxSpirit1;
+      sSkillArg.nMissileTxtNo = MISSILE_BAALFXSPIRIT1;
       sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
       sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
       ::UNIT* pSpawnedMissile = Missile::CreateMissile(&sSkillArg);
@@ -7816,25 +7816,25 @@ static D2BaalFxSpiritSpawnStrc gaBaalFxSpiritSpawnSchedule[5] = {
       case 450: {
         const int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
         const int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-        CastAttack(pOwner, MISSILE_BaalfxBaalHeadAppear, nX + 1, nY + 1, D2Common::Units::Missile::GetSkillId(pUnit), D2Common::Units::Missile::GetLevel(pUnit));
+        CastAttack(pOwner, MISSILE_BAALFXBAALHEADAPPEAR, nX + 1, nY + 1, D2Common::Units::Missile::GetSkillId(pUnit), D2Common::Units::Missile::GetLevel(pUnit));
         break;
       }
       case 425: {
         const int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
         const int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-        CastAttack(pOwner, MISSILE_BaalfxBaalHead1, nX, nY, D2Common::Units::Missile::GetSkillId(pUnit), D2Common::Units::Missile::GetLevel(pUnit));
+        CastAttack(pOwner, MISSILE_BAALFXBAALHEAD1, nX, nY, D2Common::Units::Missile::GetSkillId(pUnit), D2Common::Units::Missile::GetLevel(pUnit));
         break;
       }
       case 375: {
         const int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
         const int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-        CastAttack(pOwner, MISSILE_BaalfxBaalHead2, nX, nY, D2Common::Units::Missile::GetSkillId(pUnit), D2Common::Units::Missile::GetLevel(pUnit));
+        CastAttack(pOwner, MISSILE_BAALFXBAALHEAD2, nX, nY, D2Common::Units::Missile::GetSkillId(pUnit), D2Common::Units::Missile::GetLevel(pUnit));
         break;
       }
       case 325: {
         const int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
         const int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-        CastAttack(pOwner, MISSILE_BaalfxBaalHead3, nX, nY, D2Common::Units::Missile::GetSkillId(pUnit), D2Common::Units::Missile::GetLevel(pUnit));
+        CastAttack(pOwner, MISSILE_BAALFXBAALHEAD3, nX, nY, D2Common::Units::Missile::GetSkillId(pUnit), D2Common::Units::Missile::GetLevel(pUnit));
         break;
       }
     }
@@ -7921,7 +7921,7 @@ void __fastcall CltDoFuncWorldStoneChip(::UNIT * pUnit) {
     RemoveClientSide(pUnit);
 }
 
-// Client-side per-frame do-function for Anya's ice-magic missile (missile 054). On the final frame (nRemainingFrames==0) casts MISSILE_AnyaIcemagic at the missile position. Spawns 1, 4, or 8 MISSILE_Anyasteam1 particle missiles per frame depending on remaining-frame thresholds, applying random velocity offsets from the missile's seed. Creates a steam-vent every 7 frames. At frame 5 triggers a screen shake (magnitude 3, dur 600, freq 4000/3000). Delegates animation to Missiles_CltDoFunc_001.
+// Client-side per-frame do-function for Anya's ice-magic missile (missile 054). On the final frame (nRemainingFrames==0) casts MISSILE_ANYAICEMAGIC at the missile position. Spawns 1, 4, or 8 MISSILE_ANYASTEAM1 particle missiles per frame depending on remaining-frame thresholds, applying random velocity offsets from the missile's seed. Creates a steam-vent every 7 frames. At frame 5 triggers a screen shake (magnitude 3, dur 600, freq 4000/3000). Delegates animation to Missiles_CltDoFunc_001.
 // 1.14d mac: 00113487
 void __fastcall CltDoFuncAnyaCenter(::UNIT * pUnit) {
     ::UNIT* pOwner = CUnit::MissileGetOwnerUnit(pUnit);
@@ -7931,7 +7931,7 @@ void __fastcall CltDoFuncAnyaCenter(::UNIT * pUnit) {
     if (nFrame < 0x6e) {
       int nCount;
       if (!nFrame) {
-        CastAttack(pOwner, MISSILE_AnyaIcemagic, nPosX, nPosY, D2Common::Units::Missile::GetSkillId(pUnit), D2Common::Units::Missile::GetLevel(pUnit));
+        CastAttack(pOwner, MISSILE_ANYAICEMAGIC, nPosX, nPosY, D2Common::Units::Missile::GetSkillId(pUnit), D2Common::Units::Missile::GetLevel(pUnit));
         nCount = 8;
       } else if (nFrame < 0x32) {
         nCount = 8;
@@ -7951,7 +7951,7 @@ void __fastcall CltDoFuncAnyaCenter(::UNIT * pUnit) {
           sSkillArg.nY = nPosY + 2;
           sSkillArg.eSkillNo = eSkill;
           sSkillArg.nSkillLevel = nLevel;
-          sSkillArg.nMissileTxtNo = MISSILE_Anyasteam1;
+          sSkillArg.nMissileTxtNo = MISSILE_ANYASTEAM1;
           ::UNIT* pNewMissile = Missile::CreateMissile(&sSkillArg);
           if (pNewMissile) {
             const uint32_t nRoll1 = D2_SeedRoll(&pUnit->sSeed);
@@ -7975,7 +7975,7 @@ void __fastcall CltDoFuncAnyaCenter(::UNIT * pUnit) {
     CltDoFuncBasicMissile(pUnit);
 }
 
-// Client-side tick for the Ancient Warriors death cloud emitter. Every 3 remaining frames, advances the missile's seed twice and fires one MISSILE_AncientDeathCloud sub-missile; origin is the missile's current tile (±1 random offset from seed LSB), and the sub-missile target is a seeded ±10-tile random scatter from that origin. Falls through to CltDoFunc_001.
+// Client-side tick for the Ancient Warriors death cloud emitter. Every 3 remaining frames, advances the missile's seed twice and fires one MISSILE_ANCIENTDEATHCLOUD sub-missile; origin is the missile's current tile (±1 random offset from seed LSB), and the sub-missile target is a seeded ±10-tile random scatter from that origin. Falls through to CltDoFunc_001.
 // 1.14d mac: 0011389c
 void __fastcall CltDoFuncAncientDeathCenter(::UNIT * pUnit) {
     const int32_t nRemainingFrames = D2Common::Units::Missile::GetRemainingFrames(pUnit);
@@ -8022,7 +8022,7 @@ void __fastcall CltDoFuncAncientDeathCenter(::UNIT * pUnit) {
       sSkillArg.nUnitY = nDestY + nOffsetY;
       sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
       sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
-      sSkillArg.nMissileTxtNo = MISSILE_AncientDeathCloud;
+      sSkillArg.nMissileTxtNo = MISSILE_ANCIENTDEATHCLOUD;
       Missile::CreateMissile(&sSkillArg);
     }
 

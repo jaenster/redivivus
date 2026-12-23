@@ -183,8 +183,8 @@ TEST_CASE("ai4 druid: the vines heal a hurt owner from a corpse in reach, on the
         // cycleoflife (0x1aa) heals life, vinecreature (0x1ab) mana: the owner is short of it, the
         // corpse in melee reach and aip1 + nArgs[1] behind the frame: Skill1 on the corpse, nArgs[1]
         // the frame.
-        const eD2UnitStat eStat = nClass == kCycleOfLife ? UNITSTAT_hitpoints : UNITSTAT_mana;
-        const eD2UnitStat eMax = nClass == kCycleOfLife ? UNITSTAT_maxhp : UNITSTAT_maxmana;
+        const eD2UnitStat eStat = nClass == kCycleOfLife ? STATS_HITPOINTS : STATS_MANA;
+        const eD2UnitStat eMax = nClass == kCycleOfLife ? STATS_MAXHP : STATS_MAXMANA;
         D2Common::Stats::StatsEx::SetUnitStat(f.Player(), eMax, 100 << 8, 0);
         D2Common::Stats::StatsEx::SetUnitStat(f.Player(), eStat, 50 << 8, 0);
         pAi->nArgs[1] = 0;

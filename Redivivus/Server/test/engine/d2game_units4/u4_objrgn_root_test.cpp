@@ -263,7 +263,7 @@ TEST_CASE("units4: Tools of the Trade auto-completes for a party member of level
     D2Game::AutoCompleteIfHighLevel(tP.pGame, tP.pUnit, nullptr);
     CHECK_FALSE(QR::GetQuestState(pRec, QUEST_ToolsOfTheTrade, QUESTSTATE_RewardAwaits));
     CHECK_FALSE(QR::GetQuestState(pRec, QUEST_ToolsOfTheTrade, QUESTSTATE_JustCompleted));
-    D2Common::Stats::StatsEx::SetUnitStat(tP.pUnit, UNITSTAT_level, 8, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(tP.pUnit, STATS_LEVEL, 8, 0);
     D2Game::AutoCompleteIfHighLevel(tP.pGame, tP.pUnit, nullptr);
     CHECK(QR::GetQuestState(pRec, QUEST_ToolsOfTheTrade, QUESTSTATE_JustCompleted));
     CHECK(QR::GetQuestState(pRec, QUEST_ToolsOfTheTrade, QUESTSTATE_RewardAwaits));

@@ -600,7 +600,7 @@ void __stdcall InputMiniPanelMouseDown(PARAMS * pMsg) {
 
     gnMiniPanelButtonState[nButtonIndex] = 1;
     consume_click:
-    Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+    Sound::SoundPlaySound(ESOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
     gnMiniPanelHoverState = 1;
     pMsg->useresult = 1;
     pMsg->result = 0;

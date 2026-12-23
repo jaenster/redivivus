@@ -66,7 +66,7 @@ TEST_CASE("d2game items2: each unique of a base drops once per game, then the ro
         std::set<int> tSeen;
         UNIT * pNormal = Make(szCode, QUALITY_NORMAL, 99, 0x100);
         REQUIRE(pNormal != nullptr);
-        const int32_t nBaseDur = D2Common::Stats::StatsEx::GetUnitStat(pNormal, UNITSTAT_maxdurability, 0);
+        const int32_t nBaseDur = D2Common::Stats::StatsEx::GetUnitStat(pNormal, STATS_MAXDURABILITY, 0);
         FreeItem(pNormal);
         bool bFellBack = false;
         for (int nTry = 0; nTry < (int)tRows.size() + 2 && !bFellBack; nTry++) {
@@ -87,7 +87,7 @@ TEST_CASE("d2game items2: each unique of a base drops once per game, then the ro
                 CHECK(tSeen.size() == tRows.size());
                 CHECK(CItems::GetItemQuality(pItem) == QUALITY_RARE);
                 const int32_t nWant = 3 * nBaseDur < 0xff ? 3 * nBaseDur : 0xff;
-                CHECK(D2Common::Stats::StatsEx::GetUnitStat(pItem, UNITSTAT_maxdurability, 0) >= nWant);
+                CHECK(D2Common::Stats::StatsEx::GetUnitStat(pItem, STATS_MAXDURABILITY, 0) >= nWant);
                 bFellBack = true;
             }
             FreeItem(pItem);
@@ -141,7 +141,7 @@ TEST_CASE("d2game items2: a set item takes a setitems.txt row of its base, else 
         }
         UNIT * pNormal = Make(szCode, QUALITY_NORMAL, 99, 0x400);
         REQUIRE(pNormal != nullptr);
-        const int32_t nBaseDur = D2Common::Stats::StatsEx::GetUnitStat(pNormal, UNITSTAT_maxdurability, 0);
+        const int32_t nBaseDur = D2Common::Stats::StatsEx::GetUnitStat(pNormal, STATS_MAXDURABILITY, 0);
         FreeItem(pNormal);
         UNIT * pItem = Make(szCode, QUALITY_SET, 99, 0x500);
         REQUIRE(pItem != nullptr);
@@ -159,7 +159,7 @@ TEST_CASE("d2game items2: a set item takes a setitems.txt row of its base, else 
             CHECK(nRows == 0);
             CHECK(CItems::GetItemQuality(pItem) == QUALITY_MAGIC);
             const int32_t nWant = 2 * nBaseDur < 0xff ? 2 * nBaseDur : 0xff;
-            CHECK(D2Common::Stats::StatsEx::GetUnitStat(pItem, UNITSTAT_maxdurability, 0) >= nWant);
+            CHECK(D2Common::Stats::StatsEx::GetUnitStat(pItem, STATS_MAXDURABILITY, 0) >= nWant);
             nFallback++;
         }
         FreeItem(pItem);

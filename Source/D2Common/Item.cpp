@@ -182,7 +182,7 @@ BOOL __fastcall ManageSetBonusStatList(UNIT * pUnit, UNIT * pUnit2, int32_t nMod
       eState = gaSetItemBonusStates[nSlot];
       pStatList = Stats::StatsEx::GetStatsByState(pUnit, eState);
       if (pStatList) {
-        if (nSetId == Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_value, 0)) {
+        if (nSetId == Stats::StatsEx::GetBaseStatValue(pStatList, STATS_VALUE, 0)) {
           if (nMode == 0) {
             Stats::StatsEx::RemoveAllStats(pStatList);
           }
@@ -213,7 +213,7 @@ BOOL __fastcall ManageSetBonusStatList(UNIT * pUnit, UNIT * pUnit2, int32_t nMod
 apply_or_remove_set_bonus:
     switch (nMode) {
       case 0:
-        Stats::StatsEx::AddStatValue(pStatList, UNITSTAT_value, nSetId, 0);
+        Stats::StatsEx::AddStatValue(pStatList, STATS_VALUE, nSetId, 0);
         ITEMS::ItemMods::ApplySetBonuses(pUnit, pUnit2, eState);
         break;
       case 1:

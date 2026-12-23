@@ -37,8 +37,8 @@ UNIT * SpawnShrine(UNIT * pPlayer, int nCode) {
 
 // Life and mana at half, so the refills and exchanges have room to move.
 void HalfLifeAndMana(UNIT * pPlayer) {
-    SetStat(pPlayer, UNITSTAT_hitpoints, StatsEx::GetMaxLifeFromUnit(pPlayer) / 2);
-    SetStat(pPlayer, UNITSTAT_mana, StatsEx::GetMaxManaFromUnit(pPlayer) / 2);
+    SetStat(pPlayer, STATS_HITPOINTS, StatsEx::GetMaxLifeFromUnit(pPlayer) / 2);
+    SetStat(pPlayer, STATS_MANA, StatsEx::GetMaxManaFromUnit(pPlayer) / 2);
 }
 
 }  // namespace
@@ -65,8 +65,8 @@ TEST_CASE("d2game objects: a refill shrine fills life and mana and marks the shr
     REQUIRE(pShrine != nullptr);
     HalfLifeAndMana(tHero.pUnit);
     CHECK(Operate(tHero.pUnit, pShrine));
-    CHECK(Stat(tHero.pUnit, UNITSTAT_hitpoints) == StatsEx::GetMaxLifeFromUnit(tHero.pUnit));
-    CHECK(Stat(tHero.pUnit, UNITSTAT_mana) == StatsEx::GetMaxManaFromUnit(tHero.pUnit));
+    CHECK(Stat(tHero.pUnit, STATS_HITPOINTS) == StatsEx::GetMaxLifeFromUnit(tHero.pUnit));
+    CHECK(Stat(tHero.pUnit, STATS_MANA) == StatsEx::GetMaxManaFromUnit(tHero.pUnit));
     // OperateFuncActivateShrine: activating GUID + 1, mode 1 (operating), the update flag.
     CHECK(pShrine->uTypeData.pUnitDataObject->nActivatingPlayerGUID == (int32_t)tHero.pUnit->dwId + 1);
     CHECK(ModeOf(pShrine) == OBJECT_MODE_OPERATING);
@@ -75,7 +75,7 @@ TEST_CASE("d2game objects: a refill shrine fills life and mana and marks the shr
     // A used shrine refuses a second activation (the nActivatingPlayerGUID guard).
     HalfLifeAndMana(tHero.pUnit);
     CHECK_FALSE(Operate(tHero.pUnit, pShrine));
-    CHECK(Stat(tHero.pUnit, UNITSTAT_hitpoints) == StatsEx::GetMaxLifeFromUnit(tHero.pUnit) / 2);
+    CHECK(Stat(tHero.pUnit, STATS_HITPOINTS) == StatsEx::GetMaxLifeFromUnit(tHero.pUnit) / 2);
 }
 
 TEST_CASE("d2game objects: health and mana boost shrines top up their own pool only") {
@@ -92,12 +92,12 @@ TEST_CASE("d2game objects: health and mana boost shrines top up their own pool o
     HalfLifeAndMana(tHero.pUnit);
     CHECK(Operate(tHero.pUnit, pHealth));
     // ShrinesHealthBoostFunc adds max - current life; mana untouched.
-    CHECK(Stat(tHero.pUnit, UNITSTAT_hitpoints) == nMaxLife);
-    CHECK(Stat(tHero.pUnit, UNITSTAT_mana) == nMaxMana / 2);
+    CHECK(Stat(tHero.pUnit, STATS_HITPOINTS) == nMaxLife);
+    CHECK(Stat(tHero.pUnit, STATS_MANA) == nMaxMana / 2);
     HalfLifeAndMana(tHero.pUnit);
     CHECK(Operate(tHero.pUnit, pMana));
-    CHECK(Stat(tHero.pUnit, UNITSTAT_mana) == nMaxMana);
-    CHECK(Stat(tHero.pUnit, UNITSTAT_hitpoints) == nMaxLife / 2);
+    CHECK(Stat(tHero.pUnit, STATS_MANA) == nMaxMana);
+    CHECK(Stat(tHero.pUnit, STATS_HITPOINTS) == nMaxLife / 2);
 }
 
 TEST_CASE("d2game objects: the exchange shrines move Arg0 percent of one pool times Arg1 percent into the other") {
@@ -112,21 +112,21 @@ TEST_CASE("d2game objects: the exchange shrines move Arg0 percent of one pool ti
 
     // ShrinesHealthExchangeFunc: delta = (Arg0 * (hp >> 8) / 100) << 8 off life, Arg1 * delta / 100
     // onto mana, with AddUnitStat and no clamp (shrines.txt: "gives 5 times that number to current mana").
-    SetStat(tHero.pUnit, UNITSTAT_hitpoints, 40 << 8);
-    SetStat(tHero.pUnit, UNITSTAT_mana, 0);
+    SetStat(tHero.pUnit, STATS_HITPOINTS, 40 << 8);
+    SetStat(tHero.pUnit, STATS_MANA, 0);
     CHECK(Operate(tHero.pUnit, pHealthEx));
     const int32_t nDelta = (50 * 40 / 100) << 8;
-    CHECK(Stat(tHero.pUnit, UNITSTAT_hitpoints) == (40 << 8) - nDelta);
+    CHECK(Stat(tHero.pUnit, STATS_HITPOINTS) == (40 << 8) - nDelta);
     const int32_t nManaGain = 500 * nDelta / 100;
-    CHECK(Stat(tHero.pUnit, UNITSTAT_mana) == nManaGain);
+    CHECK(Stat(tHero.pUnit, STATS_MANA) == nManaGain);
 
     // ShrinesManaExchangeFunc: Arg0 percent of mana off, Arg1 percent of that onto life.
-    SetStat(tHero.pUnit, UNITSTAT_mana, 10 << 8);
-    SetStat(tHero.pUnit, UNITSTAT_hitpoints, 1 << 8);
+    SetStat(tHero.pUnit, STATS_MANA, 10 << 8);
+    SetStat(tHero.pUnit, STATS_HITPOINTS, 1 << 8);
     CHECK(Operate(tHero.pUnit, pManaEx));
     const int32_t nManaDelta = 50 * (10 << 8) / 100;
-    CHECK(Stat(tHero.pUnit, UNITSTAT_mana) == (10 << 8) - nManaDelta);
-    CHECK(Stat(tHero.pUnit, UNITSTAT_hitpoints) == (1 << 8) + 500 * nManaDelta / 100);
+    CHECK(Stat(tHero.pUnit, STATS_MANA) == (10 << 8) - nManaDelta);
+    CHECK(Stat(tHero.pUnit, STATS_HITPOINTS) == (1 << 8) + 500 * nManaDelta / 100);
 }
 
 TEST_CASE("d2game objects: booster shrines put their states.txt shrine state and stat on the player") {
@@ -143,13 +143,13 @@ TEST_CASE("d2game objects: booster shrines put their states.txt shrine state and
         eD2UnitStat eStat;
     };
     const Case aCases[] = {
-        {6, UNIT_STATE_SHRINE_ARMOR, UNITSTAT_skill_armor_percent},
-        {8, UNIT_STATE_SHRINE_RESIST_FIRE, UNITSTAT_fireresist},
-        {9, UNIT_STATE_SHRINE_RESIST_COLD, UNITSTAT_coldresist},
-        {10, UNIT_STATE_SHRINE_RESIST_LIGHTNING, UNITSTAT_lightresist},
-        {11, UNIT_STATE_SHRINE_RESIST_POISON, UNITSTAT_poisonresist},
-        {13, UNIT_STATE_SHRINE_MANA_REGEN, UNITSTAT_manarecoverybonus},
-        {15, UNIT_STATE_SHRINE_EXPERIENCE, UNITSTAT_item_addexperience},
+        {6, UNIT_STATE_SHRINE_ARMOR, STATS_SKILL_ARMOR_PERCENT},
+        {8, UNIT_STATE_SHRINE_RESIST_FIRE, STATS_FIRERESIST},
+        {9, UNIT_STATE_SHRINE_RESIST_COLD, STATS_COLDRESIST},
+        {10, UNIT_STATE_SHRINE_RESIST_LIGHTNING, STATS_LIGHTRESIST},
+        {11, UNIT_STATE_SHRINE_RESIST_POISON, STATS_POISONRESIST},
+        {13, UNIT_STATE_SHRINE_MANA_REGEN, STATS_MANARECOVERYBONUS},
+        {15, UNIT_STATE_SHRINE_EXPERIENCE, STATS_ITEM_ADDEXPERIENCE},
     };
     for (const Case & c : aCases) {
         CAPTURE(c.nCode);
@@ -173,19 +173,19 @@ TEST_CASE("d2game objects: combat, skill and stamina shrines set their states") 
     REQUIRE(pCombat != nullptr);
     REQUIRE(pSkill != nullptr);
     REQUIRE(pStamina != nullptr);
-    const int32_t nDamagePct = Stat(tHero.pUnit, UNITSTAT_damagepercent);
+    const int32_t nDamagePct = Stat(tHero.pUnit, STATS_DAMAGEPERCENT);
     CHECK(Operate(tHero.pUnit, pCombat));
     CHECK(StatsEx::GetStatsByState(tHero.pUnit, UNIT_STATE_SHRINE_COMBAT) != nullptr);
     // ShrinesCombatBoostFunc: damagepercent + Arg1 (200).
-    CHECK(Stat(tHero.pUnit, UNITSTAT_damagepercent) == nDamagePct + 200);
+    CHECK(Stat(tHero.pUnit, STATS_DAMAGEPERCENT) == nDamagePct + 200);
     CHECK(Operate(tHero.pUnit, pSkill));
     CHECK(StatsEx::GetStatsByState(tHero.pUnit, UNIT_STATE_SHRINE_SKILL) != nullptr);
-    SetStat(tHero.pUnit, UNITSTAT_stamina, 0);
+    SetStat(tHero.pUnit, STATS_STAMINA, 0);
     CHECK(Operate(tHero.pUnit, pStamina));
     CHECK(StatsEx::GetStatsByState(tHero.pUnit, UNIT_STATE_SHRINE_STAMINA) != nullptr);
     // ShrinesStaminaBoostFunc fills stamina to the maximum first, and adds staminarecoverybonus 1000.
-    CHECK(Stat(tHero.pUnit, UNITSTAT_stamina) >= StatsEx::GetMaxStaminaFromUnit(tHero.pUnit));
-    CHECK(Stat(tHero.pUnit, UNITSTAT_staminarecoverybonus) >= 1000);
+    CHECK(Stat(tHero.pUnit, STATS_STAMINA) >= StatsEx::GetMaxStaminaFromUnit(tHero.pUnit));
+    CHECK(Stat(tHero.pUnit, STATS_STAMINARECOVERYBONUS) >= 1000);
 }
 
 TEST_CASE("d2game objects: the shrine of Enirhs reverses the character's name") {
@@ -258,16 +258,16 @@ TEST_CASE("d2game objects: a storm shrine takes Arg0 percent of the player's lif
     UNIT * pShrine = SpawnShrine(tHero.pUnit, 19);
     REQUIRE(pShrine != nullptr);
     const int32_t nMaxLife = StatsEx::GetMaxLifeFromUnit(tHero.pUnit);
-    SetStat(tHero.pUnit, UNITSTAT_hitpoints, nMaxLife);
+    SetStat(tHero.pUnit, STATS_HITPOINTS, nMaxLife);
     CHECK(Operate(tHero.pUnit, pShrine));
     // Storm shrine: "all players and monsters lose 1/2 current HP" (shrines.txt Arg0 50).
-    const int32_t nLife = Stat(tHero.pUnit, UNITSTAT_hitpoints);
+    const int32_t nLife = Stat(tHero.pUnit, STATS_HITPOINTS);
     CHECK(nLife < nMaxLife);
     CHECK(nLife >= nMaxLife / 2 - 256);
     const std::vector<UNIT *> tMissiles = AddedOfType(tScope, UNIT_MISSILE);
     CHECK_FALSE(tMissiles.empty());
     for (UNIT * p : tMissiles) {
-        CHECK(p->nClassId == MISSILE_Fireball);
+        CHECK(p->nClassId == MISSILE_FIREBALL);
     }
 }
 

@@ -137,8 +137,8 @@ TEST_CASE("quests: QuestsFX Radament's death sweeps with the missile's range and
     AI::QuestFxRadamentDeath(tPlayer.pGame, pBoss);
     CHECK(DueWithin(tPlayer.pGame, t.pSkeleton, 0x28, (uint32_t)nMax));
     CHECK(DueWithin(tPlayer.pGame, t.pFallen, 0x28, (uint32_t)nMax));
-    // CreateMissileAtTarget(..., MISSILE_Radamentdeath, boss x, boss y)
-    CHECK(tSpawn.AddedOfClass(UNIT_MISSILE, MISSILE_Radamentdeath) == 1);
+    // CreateMissileAtTarget(..., MISSILE_RADAMENTDEATH, boss x, boss y)
+    CHECK(tSpawn.AddedOfClass(UNIT_MISSILE, MISSILE_RADAMENTDEATH) == 1);
 }
 
 TEST_CASE("quests: QuestsFX Mephisto's death spawns the death control missile he owns") {
@@ -152,7 +152,7 @@ TEST_CASE("quests: QuestsFX Mephisto's death spawns the death control missile he
     REQUIRE(pBoss);
 
     AI::MephistoSpawnDeathMissile(tPlayer.pGame, pBoss);
-    CHECK(tSpawn.AddedOfClass(UNIT_MISSILE, MISSILE_Mephistodeathcontrol) == 1);
+    CHECK(tSpawn.AddedOfClass(UNIT_MISSILE, MISSILE_MEPHISTODEATHCONTROL) == 1);
 }
 
 TEST_CASE("quests: QuestsFX the Compelling Orb launch aims an orb mist missile at the orb object") {
@@ -170,7 +170,7 @@ TEST_CASE("quests: QuestsFX the Compelling Orb launch aims an orb mist missile a
     REQUIRE(pCaster);
 
     AI::BossLaunchOrbAtObject(tPlayer.pGame, pCaster);
-    UNIT * pMissile = AddedOfClass(tPlayer.pGame, tSpawn, UNIT_MISSILE, MISSILE_Orbmist);
+    UNIT * pMissile = AddedOfClass(tPlayer.pGame, tSpawn, UNIT_MISSILE, MISSILE_ORBMIST);
     REQUIRE(pMissile);
     // SetTargetX(missile, object GUID)
     CHECK((uint32_t)D2Common::Units::Missile::GetTargetX(pMissile) == tOrb.Guid());

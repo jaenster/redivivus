@@ -906,7 +906,7 @@ void __fastcall SavePlayerOnCleanUp(SCLIENT * pClient, ::SGAMEDATA * pGame) {
           Clients::GetGuildInfo(pClientLoop, &nGuildRank, &nGuildEmblem, &nGuildUnknown);
           nClassId = UnitGetClass(pPlayer);
           ppfpUpdateLadder = &pEventCallbackTable->fpUpdateCharacterLadder;
-          (*ppfpUpdateLadder)(Clients::GetCharName(pClientLoop), (uint16_t)nClassId, D2Common::Stats::StatsEx::GetUnitStat(pPlayer, UNITSTAT_level, 0), (uint32_t)D2Common::Stats::StatsEx::GetUnitStat(pPlayer, UNITSTAT_experience, 0), (uint16_t)Clients::GetCharacterStatus(pClientLoop), &pClientLoop->ftFileTime);
+          (*ppfpUpdateLadder)(Clients::GetCharName(pClientLoop), (uint16_t)nClassId, D2Common::Stats::StatsEx::GetUnitStat(pPlayer, STATS_LEVEL, 0), (uint32_t)D2Common::Stats::StatsEx::GetUnitStat(pPlayer, STATS_EXPERIENCE, 0), (uint16_t)Clients::GetCharacterStatus(pClientLoop), &pClientLoop->ftFileTime);
         }
       }
     }
@@ -932,7 +932,7 @@ void __fastcall SaveAllPlayers(::SGAMEDATA * pGame) {
           Clients::GetGuildInfo(pClient, &nGuildRank, &nGuildEmblem, &nGuildUnknown);
           nClassId = UnitGetClass(pPlayerUnit_lcl); // steer-ok: the original reads the class id before the argument calls GetCharName and GetUnitStat; the order of call arguments is unspecified
           pfpUpdateLadder = &pEventCallbackTable->fpUpdateCharacterLadder;
-          (*pfpUpdateLadder)(Clients::GetCharName(pClient), (uint16_t)nClassId, D2Common::Stats::StatsEx::GetUnitStat(pPlayerUnit_lcl, UNITSTAT_level, 0), (uint32_t)D2Common::Stats::StatsEx::GetUnitStat(pPlayerUnit_lcl, UNITSTAT_experience, 0), (uint16_t)Clients::GetCharacterStatus(pClient), &pClient->ftFileTime);
+          (*pfpUpdateLadder)(Clients::GetCharName(pClient), (uint16_t)nClassId, D2Common::Stats::StatsEx::GetUnitStat(pPlayerUnit_lcl, STATS_LEVEL, 0), (uint32_t)D2Common::Stats::StatsEx::GetUnitStat(pPlayerUnit_lcl, STATS_EXPERIENCE, 0), (uint16_t)Clients::GetCharacterStatus(pClient), &pClient->ftFileTime);
         }
       }
     }
@@ -1336,7 +1336,7 @@ static void sUpdateClients(::SGAMEDATA * pGame) {
                 pPlayer = Clients::ClientGetControlUnit(pClient, 0);
                 if (pPlayer && pEventCallbackTable->fpEnterGame) {
                   int nClassId = UnitGetClass(pPlayer);
-                  pEventCallbackTable->fpEnterGame(pGame->nServerToken, pClient->szCharName, nClassId, D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, UNITSTAT_level, 0), pClient->nCharacterStatus);
+                  pEventCallbackTable->fpEnterGame(pGame->nServerToken, pClient->szCharName, nClassId, D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_LEVEL, 0), pClient->nCharacterStatus);
                 }
               }
 
@@ -3433,21 +3433,21 @@ void __fastcall SetStat(::UNIT * pUnit, eD2UnitStat eUnitStat, int32_t nValue) {
     if (UnitGetType(pUnit) == UNIT_PLAYER) {
       uint32_t nGoldLimit;
       switch (eUnitStat) {
-        case UNITSTAT_gold:
+        case STATS_GOLD:
           {
             nGoldLimit = D2Common::Units::GetInventoryGoldLimit(pUnit);
             if (nValue > (int)nGoldLimit) {
-              D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_gold, 0, 0);
+              D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_GOLD, 0, 0);
               return;
             }
 
             break;
           }
-        case UNITSTAT_goldbank:
+        case STATS_GOLDBANK:
           {
             nGoldLimit = D2Common::Units::GetStashGoldLimit(pUnit);
             if (nValue > (int)nGoldLimit) {
-              D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_goldbank, 0, 0);
+              D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_GOLDBANK, 0, 0);
               return;
             }
 

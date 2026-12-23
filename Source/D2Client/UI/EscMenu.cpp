@@ -59042,7 +59042,7 @@ static void __stdcall ClickMenuItem(PARAMS * pMsg) {
         {
           if (pItemData->fpClickCallback) {
             pItemData->fpClickCallback(pItemData, pMsg);
-            Sound::SoundPlaySound(SOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
+            Sound::SoundPlaySound(ESOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
           }
 
           break;
@@ -59057,7 +59057,7 @@ static void __stdcall ClickMenuItem(PARAMS * pMsg) {
             pItemData->fpClickCallback(pItemData, pMsg);
           }
 
-          Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
+          Sound::SoundPlaySound(ESOUND_CURSOR_PASS, nullptr, 0, 0, 0);
           return;
         }
     }
@@ -59113,7 +59113,7 @@ static void sHandleSliderDrag(int32_t nMouseX, int32_t nMouseY) {
         sgptMenuItem[gnEscMenuSelectedIndex].fpClickCallback(&sgptMenuItem[gnEscMenuSelectedIndex], nullptr);
       }
 
-      Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(ESOUND_CURSOR_PASS, nullptr, 0, 0, 0);
     }
 }
 
@@ -59163,7 +59163,7 @@ void __stdcall InputEscMenuNavigateNext(PARAMS * pMsg) {
       }
     } while (sgptMenuItem[gnEscMenuSelectedIndex].nMenuItemType == -1 || (pfnEnableCallback = sgptMenuItem[gnEscMenuSelectedIndex].fpVisibilityCheck , pfnEnableCallback && (nNextIndex = (*pfnEnableCallback)() , !nNextIndex)));
 
-    Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
+    Sound::SoundPlaySound(ESOUND_CURSOR_PASS, nullptr, 0, 0, 0);
     pMsg->useresult = 1;
     pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
@@ -59181,7 +59181,7 @@ void __stdcall InputEscMenuNavigatePrev(PARAMS * pMsg) {
       }
     } while (sgptMenuItem[gnEscMenuSelectedIndex].nMenuItemType == -1 || (pfnEnableCallback = sgptMenuItem[gnEscMenuSelectedIndex].fpVisibilityCheck , pfnEnableCallback && (nPrevIndex = (*pfnEnableCallback)() , !nPrevIndex)));
 
-    Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
+    Sound::SoundPlaySound(ESOUND_CURSOR_PASS, nullptr, 0, 0, 0);
     pMsg->useresult = 1;
     pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
@@ -59212,7 +59212,7 @@ void __stdcall InputEscMenuOptionDecrease(PARAMS * pMsg) {
         sgptMenuItem[gnEscMenuSelectedIndex].fpClickCallback(&sgptMenuItem[gnEscMenuSelectedIndex], nullptr);
       }
 
-      Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(ESOUND_CURSOR_PASS, nullptr, 0, 0, 0);
     }
 
     pMsg->useresult = 1;
@@ -59245,7 +59245,7 @@ void __stdcall InputEscMenuOptionIncrease(PARAMS * pMsg) {
         sgptMenuItem[gnEscMenuSelectedIndex].fpClickCallback(&sgptMenuItem[gnEscMenuSelectedIndex], nullptr);
       }
 
-      Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(ESOUND_CURSOR_PASS, nullptr, 0, 0, 0);
     }
 
     pMsg->useresult = 1;

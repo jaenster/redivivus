@@ -149,7 +149,7 @@ namespace D2Common::Waypoints {
 
 // 1.14d mac: 00193af0
 BOOL __stdcall FindLevelIdByWaypointId(uint16_t nWaypointId, eD2LevelId * pLevelId) {
-    *pLevelId = LEVEL_None;
+    *pLevelId = LEVEL_ID_NONE;
     if (nWaypointId < 0xff) {
       eD2LevelId eLevel = LEVEL_RogueEncampment;
       if (1 >= ITEMS::Items::sgptDataTable->nTxtLevelsSize) {

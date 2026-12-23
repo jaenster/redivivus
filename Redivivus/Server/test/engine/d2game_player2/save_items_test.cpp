@@ -130,7 +130,7 @@ TEST_CASE("d2game player: items on every page and in sockets survive a save and 
         TestPlayer tPlayer(0, "TestSaveItems");
         REQUIRE(tPlayer.Ok());
         UNIT * pUnit = tPlayer.pUnit;
-        d2game_items::SetStat(pUnit, UNITSTAT_level, 30);
+        d2game_items::SetStat(pUnit, STATS_LEVEL, 30);
         // A magic ring in the pack, a rare cap in the stash, a jewel in the cube (with the cube in the pack),
         // a two-socket shield with a gem in one socket.
         REQUIRE(d2game_items::GiveItem(pUnit, "rin", 5, 0, false, QUALITY_MAGIC) != nullptr);
@@ -290,12 +290,12 @@ TEST_CASE("d2game player: the header's merc record makes the merc and jf gives i
         TestPlayer tLoaded(aImage.data(), (uint32_t)aImage.size(), 0, "TestSaveMerc");
         INFO("join result " << tLoaded.nJoinResult);
         REQUIRE(tLoaded.Ok());
-        UNIT * pMerc = D2Game::PLAYER::PlayerPets::GetUnitPetByTypeId(pGame, tLoaded.pUnit, PETTYPE_hireable, 1);
+        UNIT * pMerc = D2Game::PLAYER::PlayerPets::GetUnitPetByTypeId(pGame, tLoaded.pUnit, EPETTYPE_HIREABLE, 1);
         REQUIRE(pMerc != nullptr);
         CHECK(UnitGetType(pMerc) == UNIT_MONSTER);
         CHECK(UnitGetClass(pMerc) == 271);
-        CHECK(d2game_items::Stat(pMerc, UNITSTAT_level) == 10);
-        CHECK(d2game_items::Stat(pMerc, UNITSTAT_experience) == 110000);
+        CHECK(d2game_items::Stat(pMerc, STATS_LEVEL) == 10);
+        CHECK(d2game_items::Stat(pMerc, STATS_EXPERIENCE) == 110000);
         D2PetDataStrc * pPet = D2Game::PLAYER::PlayerPets::GetPlayersPetData(tLoaded.pUnit, (int32_t)UnitGetId(pMerc));
         REQUIRE(pPet != nullptr);
         CHECK(pPet->nSeed == 0x01234567);
@@ -305,7 +305,7 @@ TEST_CASE("d2game player: the header's merc record makes the merc and jf gives i
         UNIT * pWorn = d2game_items::Inv::INVENTORYGetBodyItemByLocation(pMerc->pInventory, INVBODYLOC_HEAD);
         REQUIRE(pWorn != nullptr);
         CHECK(pWorn->nClassId == ClassIdOf("cap"));
-        CHECK(d2game_items::Stat(pMerc, UNITSTAT_hitpoints) == D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pMerc));
+        CHECK(d2game_items::Stat(pMerc, STATS_HITPOINTS) == D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pMerc));
         aResave = tLoaded.Save();
     }
     // SaveMercData writes the record back with the name as an offset from hireling.txt NameFirst.
@@ -368,7 +368,7 @@ TEST_CASE("d2game player: the kf golem item loads only for an iron golem caster"
         CHECK(UnitGetMode(pRing) == ITEM_MODE_GROUND);
         CHECK(d2game_items::CItems::GetItemQuality(pRing) == QUALITY_MAGIC);
         // No golem pet stands in the game (no frame ran to raise it), so SaveGolemItems writes "kf" 0.
-        CHECK(D2Game::PLAYER::PlayerPets::GetUnitPetByTypeId(pGame, tLoaded.pUnit, PETTYPE_golem, 1) == nullptr);
+        CHECK(D2Game::PLAYER::PlayerPets::GetUnitPetByTypeId(pGame, tLoaded.pUnit, EPETTYPE_GOLEM, 1) == nullptr);
         CHECK(HasEmptyTail(tLoaded.Save()));
     }
     FreeNew(pGame, UNIT_MONSTER, aMonsters);
@@ -524,8 +524,8 @@ TEST_CASE("d2game player: a header-only save with status bit 1 makes a new chara
         REQUIRE(tLoaded.Ok());
         CHECK(UnitGetClass(tLoaded.pUnit) == 4);
         // CharStats.txt, Barbarian: level 1, str 30, and the starter items (hax, buc, hp1 in the belt).
-        CHECK(d2game_items::Stat(tLoaded.pUnit, UNITSTAT_level) == 1);
-        CHECK(d2game_items::Stat(tLoaded.pUnit, UNITSTAT_strength) == 30);
+        CHECK(d2game_items::Stat(tLoaded.pUnit, STATS_LEVEL) == 1);
+        CHECK(d2game_items::Stat(tLoaded.pUnit, STATS_STRENGTH) == 30);
         CHECK(FirstOf(tLoaded.pUnit, "hax") != nullptr);
         CHECK(FirstOf(tLoaded.pUnit, "buc") != nullptr);
     }

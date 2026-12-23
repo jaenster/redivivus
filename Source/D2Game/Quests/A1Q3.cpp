@@ -209,7 +209,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
 
     ::UNIT* pCompletedCheck = ITEMS::Items::Drop::HasQuestItem(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x206d6468);
     if (pCompletedCheck) {
-      nPlayerLevel2 = D2Common::Stats::StatsEx::GetUnitStat(pQuestArgs->pPlayer, UNITSTAT_level, 0);
+      nPlayerLevel2 = D2Common::Stats::StatsEx::GetUnitStat(pQuestArgs->pPlayer, STATS_LEVEL, 0);
       if (nPlayerLevel2 >= 8) {
         /* GetQuestState(Completed=0) — has Malus & lvl>=8: offer "return Malus" line
                          if not done */ bCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_ToolsOfTheTrade, QUESTSTATE_Completed);
@@ -447,7 +447,7 @@ BOOL __fastcall OperateFuncUseMalus(D2ObjectOperateFnArg * pOperation) {
         return 0;
       }
 
-      int32_t nPlayerLevel = D2Common::Stats::StatsEx::GetUnitStat(pOperation->hPlayer, UNITSTAT_level, 0);
+      int32_t nPlayerLevel = D2Common::Stats::StatsEx::GetUnitStat(pOperation->hPlayer, STATS_LEVEL, 0);
       if (nPlayerLevel < 8) {
         UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->hPlayer, 0x13, pOperation->hPlayer);
         return 0;
@@ -503,7 +503,7 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassI
         }
       }
 
-      /* Check if the hero has the min required level (= 8) */ nPlayerLevel = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_level, 0);
+      /* Check if the hero has the min required level (= 8) */ nPlayerLevel = D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_LEVEL, 0);
       if (nPlayerLevel >= 8) {
         /* Horadric Hammer item code */ pMalusItem = ITEMS::Items::Drop::HasQuestItem(UNIT::SUnit::GetGamePointer(pUnit), pUnit, 0x206d6468);
         /* If the player carries the Horadric Hammer: active */ if (pMalusItem) {
@@ -589,7 +589,7 @@ bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, ::UNIT * pUnit, D2Bit
 
         nRecordState = GetQuestRecordState(pQuestData->pGame, QUEST_ToolsOfTheTrade, 0xd);
         if (nRecordState) {
-          nCompletionState = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_level, 0);
+          nCompletionState = D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_LEVEL, 0);
           *pbyStatusCode = nCompletionState < 8 ? 0x4 : 0xc;
         }
       }

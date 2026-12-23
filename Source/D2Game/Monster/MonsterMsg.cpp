@@ -241,7 +241,7 @@ void __fastcall SendUpdateToClient(::SGAMEDATA * pGame, ::UNIT * pMonster, SCLIE
       nModeData = Monsters::GetHpPercent128(pMonster);
       uint32_t dwGUID = UnitGetId(pMonster);
       GAME::SCmd::SendUnitChangeMonsterNeutral(pClient, dwGUID, (uint16_t)D2Common::Units::GetXPosFromDynamicPathUnit(pMonster), (uint16_t)D2Common::Units::GetYPosFromDynamicPathUnit(pMonster), nModeData);
-      D2Common::Stats::StatsEx::SetUnitStat(pMonster, UNITSTAT_pierce_idx, D2Common::Stats::StatsEx::GetUnitStat(pMonster, UNITSTAT_pierce_idx, 0) + 1, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pMonster, STATS_PIERCE_IDX, D2Common::Stats::StatsEx::GetUnitStat(pMonster, STATS_PIERCE_IDX, 0) + 1, 0);
       return;
     }
     if (eAnimMode == MMODE_KNOCKBACK) {

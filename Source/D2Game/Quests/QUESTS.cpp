@@ -1771,7 +1771,7 @@ void __fastcall SendNpcGossipPacket(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT 
 }
 
 BOOL __fastcall IsPortalFromDuriel(::SGAMEDATA * pGame, POINT * pPoint, eD2LevelId eLevelId, ROOM * * ppRoom) {
-    if (eLevelId == LEVEL_DurielsLair) {
+    if (eLevelId == LEVEL_ID_ACT2_DURIELS_LAIR) {
       BOOL nResult;
       nResult = A2Q7::GetTyraelSpawnCoords(pGame, pPoint, ppRoom);
       return nResult;
@@ -1824,7 +1824,7 @@ void __fastcall SendQuestStatePacket(::UNIT * pUnit, int bQuestId, uint8_t bReas
     if (pRoom) {
       eAct eActNo;
       eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-      if (eLevel == LEVEL_None) {
+      if (eLevel == LEVEL_ID_NONE) {
         return;
       }
 
@@ -1947,7 +1947,7 @@ uint32_t __fastcall CheckSpecialLevelCondition(::SGAMEDATA * pGame, ::UNIT * pUn
     uint32_t nCheckResult;
     uint32_t nResult;
     switch (eDestLevelId) {
-      case LEVEL_DurielsLair:
+      case LEVEL_ID_ACT2_DURIELS_LAIR:
         nResult = A2Q6::IsPortalNotCreated(pGame);
       return nResult;
       case LEVEL_DuranceOfHateLevel1:
@@ -2013,7 +2013,7 @@ void __fastcall AttachToUnit(::SGAMEDATA * pGame, ::UNIT * pUnit, ROOM * pRoom, 
     BOOL nAttachResult;
     bool bAttachFailed;
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    if (eLevel == LEVEL_None) {
+    if (eLevel == LEVEL_ID_NONE) {
       return;
     }
 
@@ -2398,7 +2398,7 @@ using ::D2Common::Units::GetGUIDInline;
     ROOM* pRoomNear;
     D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(szRewardCode, &szRewardCode);
     if (pItemsTxt) {
-      int nItemLvl = ITEMS::Items::Drop::GetLevel(pUnit, LEVEL_None);
+      int nItemLvl = ITEMS::Items::Drop::GetLevel(pUnit, LEVEL_ID_NONE);
       if (nRewardLevel) {
         nItemLvl = nRewardLevel;
       }
@@ -2410,7 +2410,7 @@ using ::D2Common::Units::GetGUIDInline;
 
       int32_t nMaxDurability = D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pRewardItem);
       if (nMaxDurability > 0) {
-        D2Common::Stats::StatsEx::SetUnitStat(pRewardItem, UNITSTAT_durability, nMaxDurability, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(pRewardItem, STATS_DURABILITY, nMaxDurability, 0);
       }
 
       D2Common::ITEMS::Items::SetItemDataPage(pRewardItem, INVPAGE_INVENTORY);

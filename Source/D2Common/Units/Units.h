@@ -114,10 +114,10 @@ uint8_t __stdcall GetObjectPortalFlags(struct UNIT * pUnit);
 void __stdcall SetObjectPortalFlags(struct UNIT * pUnit, uint8_t nPortalFlag);
 BOOL __stdcall CheckObjectPortalFlag(struct UNIT * pUnit, uint8_t nPortalFlag);
 int32_t __stdcall GetOverlayHeight(struct UNIT * pUnit);
-// Computes the effective defense rating for a unit. Starts from UNITSTAT_armorclass, adds dex/4, then applies skill_armor_percent and item_armor_percent bonuses. If the unit has the Holy Shield state active and a shield equipped, adds the Holy Shield calc[0] bonus. Applies armor_override_percent on top. Returns total defense; returns at least 0 (negative base is divided, not floored).
+// Computes the effective defense rating for a unit. Starts from STATS_ARMORCLASS, adds dex/4, then applies skill_armor_percent and item_armor_percent bonuses. If the unit has the Holy Shield state active and a shield equipped, adds the Holy Shield calc[0] bonus. Applies armor_override_percent on top. Returns total defense; returns at least 0 (negative base is divided, not floored).
 int32_t __stdcall GetDefense(struct UNIT * pUnit);
 int32_t __stdcall GetAttackRate(struct UNIT * pUnit);
-// Returns the effective block chance (0–75, capped at 0x4B) for a unit. For players: requires a shield equipped; sums UNITSTAT_toblock with the class BlockFactor from CharStats.txt; in Expansion mode applies the dex/level scaling formula ((dex-15)*toblock)/(level*2). For monsters: uses UNITSTAT_toblock if the monster has NoShldBlock set or HasShield returns true. Returns 0 for all other unit types.
+// Returns the effective block chance (0–75, capped at 0x4B) for a unit. For players: requires a shield equipped; sums STATS_TOBLOCK with the class BlockFactor from CharStats.txt; in Expansion mode applies the dex/level scaling formula ((dex-15)*toblock)/(level*2). For monsters: uses STATS_TOBLOCK if the monster has NoShldBlock set or HasShield returns true. Returns 0 for all other unit types.
 int32_t __stdcall GetBlockRate(struct UNIT * pUnit, BOOL bExpansion);
 int32_t __stdcall GetMeleeRange(struct UNIT * pUnit);
 BOOL __stdcall TestCollisionByCoordinates(struct UNIT * pUnit, int32_t nX, int32_t nY, int32_t eCollisionFlag);

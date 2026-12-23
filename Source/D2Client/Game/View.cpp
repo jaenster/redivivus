@@ -625,7 +625,7 @@ void __stdcall ToggleFrameDrawCounter() {
     gnFrameDrawCounter = (uint32_t)!gnFrameDrawCounter;
 }
 
-// Adjusts the looping screen-shake rumble sound (SOUND_BABOONDEMON_HIT_4) to match the current shake intensity. Converts nShakeIntensity (0–20) to a 0–255 target volume, starts the channel if not already playing, stops it if volume reaches 0, otherwise ramps the current volume toward the target by ±6 per call via SetChannelPriority.
+// Adjusts the looping screen-shake rumble sound (ESOUND_BABOONDEMON_HIT_4) to match the current shake intensity. Converts nShakeIntensity (0–20) to a 0–255 target volume, starts the channel if not already playing, stops it if volume reaches 0, otherwise ramps the current volume toward the target by ±6 per call via SetChannelPriority.
 // 1.14d mac: 0007d9d7
 static void sShakeUpdateShakeSoundVolume(int32_t nShakeIntensity) {
     uint32_t nNewVolume;
@@ -637,7 +637,7 @@ static void sShakeUpdateShakeSoundVolume(int32_t nShakeIntensity) {
     }
     if (nTargetVolume) {
       if (!gnSoundShakeVolume) {
-        gnSoundShakeVolume = D2Client::Sound::SoundPlaySound(SOUND_BABOONDEMON_HIT_4, nullptr, 0, 0, 0);
+        gnSoundShakeVolume = D2Client::Sound::SoundPlaySound(ESOUND_BABOONDEMON_HIT_4, nullptr, 0, 0, 0);
         if (!gnSoundShakeVolume) {
           return;
         }

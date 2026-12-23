@@ -1647,8 +1647,8 @@ TEST_CASE_FIXTURE(ReplayIsolation, "replay: a send that fails is no outgoing pac
     // Half the player's life, and the ticker at 0x14: the flush queues the vital stats
     // (SendPlayerVitalStats, as loop4's flush case): something to send.
     const int32_t nMax = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(s.pUnit);
-    const int32_t nHp = D2Common::Stats::StatsEx::GetUnitStat(s.pUnit, UNITSTAT_hitpoints, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(s.pUnit, UNITSTAT_hitpoints, (nMax / 2) & ~0xff, 0);
+    const int32_t nHp = D2Common::Stats::StatsEx::GetUnitStat(s.pUnit, STATS_HITPOINTS, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(s.pUnit, STATS_HITPOINTS, (nMax / 2) & ~0xff, 0);
     s.pClient->dwRoomTicker = 0x14;
     s.pClient->dwPacketsInList = 0;
     tNet.Fail(1);
@@ -1670,7 +1670,7 @@ TEST_CASE_FIXTURE(ReplayIsolation, "replay: a send that fails is no outgoing pac
     CHECK(nSame == 1);
     CHECK(s.pClient->dwPacketsInList == 0);
     CHECK(s.pClient->pDispatchList == nullptr);
-    D2Common::Stats::StatsEx::SetUnitStat(s.pUnit, UNITSTAT_hitpoints, nHp, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(s.pUnit, STATS_HITPOINTS, nHp, 0);
     CHECK(s.Leave());
 }
 

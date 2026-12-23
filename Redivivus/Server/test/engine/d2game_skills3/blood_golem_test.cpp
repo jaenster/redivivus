@@ -73,8 +73,8 @@ TEST_CASE("skills3: the Blood Golem's stolen life goes Param3 percent to its own
     UNIT * pTarget = SpawnNear(pNec, nPartial, 4, 0);
     REQUIRE(pTarget != nullptr);
     REQUIRE(StatsEx::StatsGetAlignment(pTarget) == 0);
-    StatsEx::SetUnitStat(pTarget, UNITSTAT_maxhp, 1000 << 8, 0);
-    StatsEx::SetUnitStat(pTarget, UNITSTAT_hitpoints, 1000 << 8, 0);
+    StatsEx::SetUnitStat(pTarget, STATS_MAXHP, 1000 << 8, 0);
+    StatsEx::SetUnitStat(pTarget, STATS_HITPOINTS, 1000 << 8, 0);
     const int nDrain = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nPartial)->aDrain[0];
 
     // 0x005c6530: phys * Drain / 100 (capped at the target's life), times the skill's diminishing
@@ -82,12 +82,12 @@ TEST_CASE("skills3: the Blood Golem's stolen life goes Param3 percent to its own
     // the owner whatever the golem cannot hold.
     const int32_t nOwnerMax = StatsEx::GetMaxLifeFromUnit(pNec);
     const int32_t nGolemMax = StatsEx::GetMaxLifeFromUnit(pGolem);
-    StatsEx::SetUnitStat(pNec, UNITSTAT_hitpoints, 0x100, 0);
-    StatsEx::SetUnitStat(pGolem, UNITSTAT_hitpoints, 0x100, 0);
+    StatsEx::SetUnitStat(pNec, STATS_HITPOINTS, 0x100, 0);
+    StatsEx::SetUnitStat(pGolem, STATS_HITPOINTS, 0x100, 0);
     D2DamageStrc tDmg;
     memset(&tDmg, 0, sizeof(tDmg));
     tDmg.dwPhysDamage = 40 << 8;
-    REQUIRE((int32_t)tDmg.dwPhysDamage < StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_hitpoints, 0));
+    REQUIRE((int32_t)tDmg.dwPhysDamage < StatsEx::StatsGetCurrentStat(pTarget, STATS_HITPOINTS, 0));
     int32_t nLeech = (int32_t)tDmg.dwPhysDamage * nDrain / 100;
     const int32_t nPct = D2Common::Skills::GetParam01WithDiminishing(nLevel, kBloodGolem);
     REQUIRE(nPct > 0);
@@ -100,25 +100,25 @@ TEST_CASE("skills3: the Blood Golem's stolen life goes Param3 percent to its own
     REQUIRE(0x100 + nToOwner < nOwnerMax);
     REQUIRE(0x100 + (nLeech - nToOwner) < nGolemMax);
     CHECK(Nec::ItemEventBloodGolemLifeSteal(pGame, 0, pGolem, pTarget, &tDmg, (eD2Skills)kBloodGolem, nLevel) == 1);
-    CHECK(StatsEx::StatsGetCurrentStat(pNec, UNITSTAT_hitpoints, 0) == 0x100 + nToOwner);
-    CHECK(StatsEx::StatsGetCurrentStat(pGolem, UNITSTAT_hitpoints, 0) == 0x100 + nLeech - nToOwner);
+    CHECK(StatsEx::StatsGetCurrentStat(pNec, STATS_HITPOINTS, 0) == 0x100 + nToOwner);
+    CHECK(StatsEx::StatsGetCurrentStat(pGolem, STATS_HITPOINTS, 0) == 0x100 + nLeech - nToOwner);
 
     // A golem with almost full life passes what it cannot hold on to the owner.
-    StatsEx::SetUnitStat(pNec, UNITSTAT_hitpoints, 0x100, 0);
-    StatsEx::SetUnitStat(pGolem, UNITSTAT_hitpoints, nGolemMax - 1, 0);
+    StatsEx::SetUnitStat(pNec, STATS_HITPOINTS, 0x100, 0);
+    StatsEx::SetUnitStat(pGolem, STATS_HITPOINTS, nGolemMax - 1, 0);
     const int32_t nGolemTakes = 1;
     REQUIRE(nLeech - nToOwner > nGolemTakes);
     CHECK(Nec::ItemEventBloodGolemLifeSteal(pGame, 0, pGolem, pTarget, &tDmg, (eD2Skills)kBloodGolem, nLevel) == 1);
-    CHECK(StatsEx::StatsGetCurrentStat(pGolem, UNITSTAT_hitpoints, 0) == nGolemMax);
-    CHECK(StatsEx::StatsGetCurrentStat(pNec, UNITSTAT_hitpoints, 0) == 0x100 + nLeech - nGolemTakes);
+    CHECK(StatsEx::StatsGetCurrentStat(pGolem, STATS_HITPOINTS, 0) == nGolemMax);
+    CHECK(StatsEx::StatsGetCurrentStat(pNec, STATS_HITPOINTS, 0) == 0x100 + nLeech - nGolemTakes);
 
     // A converted (non-hostile) target gives nothing, nor does a dead owner.
-    StatsEx::SetUnitStat(pGolem, UNITSTAT_hitpoints, 0x100, 0);
+    StatsEx::SetUnitStat(pGolem, STATS_HITPOINTS, 0x100, 0);
     D2Game::UNIT::SUnit::SetAlignment(pTarget, 2, 1);
     CHECK(Nec::ItemEventBloodGolemLifeSteal(pGame, 0, pGolem, pTarget, &tDmg, (eD2Skills)kBloodGolem, nLevel) == 0);
     D2Game::UNIT::SUnit::SetAlignment(pTarget, 0, 1);
-    CHECK(StatsEx::StatsGetCurrentStat(pGolem, UNITSTAT_hitpoints, 0) == 0x100);
-    StatsEx::SetUnitStat(pNec, UNITSTAT_hitpoints, nOwnerMax, 0);
+    CHECK(StatsEx::StatsGetCurrentStat(pGolem, STATS_HITPOINTS, 0) == 0x100);
+    StatsEx::SetUnitStat(pNec, STATS_HITPOINTS, nOwnerMax, 0);
     Uncast(pNec, aBefore);
     tNec.Reset();
 }
@@ -141,12 +141,12 @@ TEST_CASE("skills3: a hit on the Blood Golem costs its owner nothing in 1.14d, t
     REQUIRE(pRow->Param[4] == 0);
     {
         const int32_t nOwnerMax = StatsEx::GetMaxLifeFromUnit(pNec);
-        StatsEx::SetUnitStat(pNec, UNITSTAT_hitpoints, nOwnerMax, 0);
+        StatsEx::SetUnitStat(pNec, STATS_HITPOINTS, nOwnerMax, 0);
         D2DamageStrc tDmg;
         memset(&tDmg, 0, sizeof(tDmg));
         tDmg.dwDmgTotal = 20 << 8;
         CHECK(Nec::ItemEventBloodGolemShareDamage(pGame, 0, pGolem, nullptr, &tDmg, (eD2Skills)kBloodGolem, 3) == 1);
-        CHECK(StatsEx::StatsGetCurrentStat(pNec, UNITSTAT_hitpoints, 0) == nOwnerMax);
+        CHECK(StatsEx::StatsGetCurrentStat(pNec, STATS_HITPOINTS, 0) == nOwnerMax);
         CHECK((int32_t)tDmg.dwDmgTotal == 20 << 8);
     }
     // With a Param5 of 40 put in for the arithmetic, restored after.
@@ -154,26 +154,26 @@ TEST_CASE("skills3: a hit on the Blood Golem costs its owner nothing in 1.14d, t
     pRow->Param[4] = nParam4;
     // 0x005c6690: the owner loses total * Param4 / 100 (never under 1 life), the hit drops by as much.
     const int32_t nOwnerMax = StatsEx::GetMaxLifeFromUnit(pNec);
-    StatsEx::SetUnitStat(pNec, UNITSTAT_hitpoints, nOwnerMax, 0);
+    StatsEx::SetUnitStat(pNec, STATS_HITPOINTS, nOwnerMax, 0);
     D2DamageStrc tDmg;
     memset(&tDmg, 0, sizeof(tDmg));
     tDmg.dwDmgTotal = 20 << 8;
     const int32_t nShare = (20 << 8) * nParam4 / 100;
     CHECK(Nec::ItemEventBloodGolemShareDamage(pGame, 0, pGolem, nullptr, &tDmg, (eD2Skills)kBloodGolem, 3) == 1);
-    CHECK(StatsEx::StatsGetCurrentStat(pNec, UNITSTAT_hitpoints, 0) == nOwnerMax - nShare);
+    CHECK(StatsEx::StatsGetCurrentStat(pNec, STATS_HITPOINTS, 0) == nOwnerMax - nShare);
     CHECK((int32_t)tDmg.dwDmgTotal == (20 << 8) - nShare);
     // An owner at 1.5 life stops at 1.
-    StatsEx::SetUnitStat(pNec, UNITSTAT_hitpoints, 0x180, 0);
+    StatsEx::SetUnitStat(pNec, STATS_HITPOINTS, 0x180, 0);
     tDmg.dwDmgTotal = 20 << 8;
     REQUIRE(nShare > 0x80);
     CHECK(Nec::ItemEventBloodGolemShareDamage(pGame, 0, pGolem, nullptr, &tDmg, (eD2Skills)kBloodGolem, 3) == 1);
-    CHECK(StatsEx::StatsGetCurrentStat(pNec, UNITSTAT_hitpoints, 0) == 0x100);
+    CHECK(StatsEx::StatsGetCurrentStat(pNec, STATS_HITPOINTS, 0) == 0x100);
     // Under 1 life, or with no hit, nothing.
-    StatsEx::SetUnitStat(pNec, UNITSTAT_hitpoints, 0x80, 0);
+    StatsEx::SetUnitStat(pNec, STATS_HITPOINTS, 0x80, 0);
     tDmg.dwDmgTotal = 20 << 8;
     CHECK(Nec::ItemEventBloodGolemShareDamage(pGame, 0, pGolem, nullptr, &tDmg, (eD2Skills)kBloodGolem, 3) == 0);
     CHECK((int32_t)tDmg.dwDmgTotal == 20 << 8);
-    StatsEx::SetUnitStat(pNec, UNITSTAT_hitpoints, nOwnerMax, 0);
+    StatsEx::SetUnitStat(pNec, STATS_HITPOINTS, nOwnerMax, 0);
     tDmg.dwDmgTotal = 0;
     CHECK(Nec::ItemEventBloodGolemShareDamage(pGame, 0, pGolem, nullptr, &tDmg, (eD2Skills)kBloodGolem, 3) == 0);
     // A player is not a golem.

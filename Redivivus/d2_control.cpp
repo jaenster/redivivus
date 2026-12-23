@@ -1418,9 +1418,9 @@ static void HandleLine(char* line, char* reply, int replyMax) {
             "\"right\":{\"usable\":%d,\"code\":%d,\"can\":%d},"
             "\"left\":{\"usable\":%d,\"code\":%d,\"can\":%d},"
             "\"mouse\":[%d,%d],\"panelY\":%d}",
-            (int)D2Common::Stats::StatsEx::StatsGetCurrentStat(pPl, UNITSTAT_hitpoints, 0) >> 8,
-            (int)D2Common::Stats::StatsEx::StatsGetCurrentStat(pPl, UNITSTAT_mana, 0) >> 8,
-            (int)D2Common::Stats::StatsEx::StatsGetCurrentStat(pPl, UNITSTAT_maxmana, 0) >> 8,
+            (int)D2Common::Stats::StatsEx::StatsGetCurrentStat(pPl, STATS_HITPOINTS, 0) >> 8,
+            (int)D2Common::Stats::StatsEx::StatsGetCurrentStat(pPl, STATS_MANA, 0) >> 8,
+            (int)D2Common::Stats::StatsEx::StatsGetCurrentStat(pPl, STATS_MAXMANA, 0) >> 8,
             (int)D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom),
             bUsableR, nCodeR,
             pRight ? (int)D2Client::UNIT::PlrSkills::CanUseSkillCheck(pPl, pRight) : -1,

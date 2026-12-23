@@ -369,14 +369,14 @@ BOOL __fastcall SrvDoFuncSelfHeal(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills
 
     int32_t nHealAmt = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[0], eSkill, nSkillLvl);
     if (nHealAmt > 0) {
-      int nHitpoints = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
+      int nHitpoints = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_HITPOINTS, 0);
       int nMaxHitpoints = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
       nHitpoints += D2Common::DATATBLS::DataTbls::D2ApplyPercent(nHitpoints, nHealAmt, 100);
       if (nHitpoints >= nMaxHitpoints) {
         nHitpoints = nMaxHitpoints;
       }
 
-      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, nHitpoints, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_HITPOINTS, nHitpoints, 0);
     }
 
     return 1;
@@ -1202,9 +1202,9 @@ BOOL __fastcall SrvDoFuncHealTarget(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skil
     nMinHealPct = min(max(nMinHealPct, 0), nMaxHealPct); // steer-ok: windef.h min/max macros
     int nHealPct = D2Common::Seed::RandomRandomNumberSelector(&pUnit->sSeed, nMaxHealPct - nMinHealPct) + nMinHealPct;
     int nMaxHitpoints = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pTarget);
-    int nHitpoints = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nMaxHitpoints, nHealPct, 100) + D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_hitpoints, 0);
+    int nHitpoints = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nMaxHitpoints, nHealPct, 100) + D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, STATS_HITPOINTS, 0);
     nHitpoints = min(max(nHitpoints, 1), nMaxHitpoints); // steer-ok: windef.h min/max macros
-    D2Common::Stats::StatsEx::SetUnitStat(pTarget, UNITSTAT_hitpoints, nHitpoints, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pTarget, STATS_HITPOINTS, nHitpoints, 0);
     return 1;
 }
 
@@ -1218,8 +1218,8 @@ int __fastcall ResurrectUnit(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       return 0;
     }
 
-    int nMaxHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_maxhp, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, nMaxHp, 0);
+    int nMaxHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_MAXHP, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_HITPOINTS, nMaxHp, 0);
     if (pUnit) {
       pUnit->eUnitFlags |= UNITFLAG_ISVALIDTARGET | UNITFLAG_CANBEATTACKED | UNITFLAG_TARGETABLE;
       if (UnitGetType(pUnit) == UNIT_MONSTER) {
@@ -1498,7 +1498,7 @@ BOOL __fastcall SrvDoFuncFreezingMeleeAttack(::SGAMEDATA * pGame, ::UNIT * pUnit
       sDamage.dwFrzLength = D2Common::Skills::GetElementalLength(pUnit, eSkill, nSkillLvl, 1);
       SkillsServer::SetDamageOnEvent(pUnit, &sDamage, eSkill, nSkillLvl);
       UNIT::SUnitDmg::DamageApplyDamageToUnit(pGame, pUnit, pTarget, 1, &sDamage);
-      nTargetHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_hitpoints, 0);
+      nTargetHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, STATS_HITPOINTS, 0);
       if (!nTargetHp) {
         sDamage.wResultFlags |= 2;
       }
@@ -1707,7 +1707,7 @@ BOOL __fastcall SrvDoFuncChargeAndMeleeStrike(::SGAMEDATA * pGame, ::UNIT * pUni
         nVelocity = 0x100;
       }
 
-      const int32_t nVelocityPct = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_velocitypercent, 0);
+      const int32_t nVelocityPct = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_VELOCITYPERCENT, 0);
       D2Common::PATH::DynamicPath::SetVelocities(pDynamicPath, D2Common::DATATBLS::DataTbls::D2ApplyPercent(nVelocity, nVelocityPct, 100), ".\\SKILLS\\SkillMonst.cpp", 0x731);
       D2Common::PATH::DynamicPath::SetPathType(pDynamicPath, PATH_TYPE_ASTAR_ALT);
       D2Common::PATH::DynamicPath::CalcPath(pDynamicPath, pUnit, 0);
@@ -1737,7 +1737,7 @@ BOOL __fastcall SrvDoFuncChargeAndMeleeStrike(::SGAMEDATA * pGame, ::UNIT * pUni
           SkillsServer::AddRandomSkillDamage(pUnit, &sDamage.dwHitFlags, eSkill, nSkillLvl);
           SkillsServer::SetDamageOnEvent(pUnit, &sDamage, eSkill, nSkillLvl);
           UNIT::SUnitDmg::DamageApplyDamageToUnit(pGame, pUnit, pTarget, 1, &sDamage);
-          if (!D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_hitpoints, 0)) {
+          if (!D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, STATS_HITPOINTS, 0)) {
             sDamage.wResultFlags |= 2;
           }
 
@@ -1979,16 +1979,16 @@ BOOL __fastcall SrvDoFuncLeechMeleeMultiHit(::SGAMEDATA * pGame, ::UNIT * pUnit,
     sDamage.wResultFlags = 1;
     int32_t nDmgShifted = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxtLeech->calc[2], eSkill, nSkillLvl);
     nDmgShifted = D2Common::DATATBLS::DataTbls::D2ApplyPercent(sDamage.dwPhysDamage, nDmgShifted, 100);
-    int nCurHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
+    int nCurHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_HITPOINTS, 0);
     nNewHp = nCurHp + nDmgShifted;
     int32_t nMaxHp = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
     if (nNewHp >= nMaxHp) {
       nNewHp = nMaxHp;
     }
 
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, nNewHp, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_HITPOINTS, nNewHp, 0);
     UNIT::SUnitDmg::DamageApplyDamageToUnit(pGame, pUnit, pTarget, 1, &sDamage);
-    nNewHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_hitpoints, 0);
+    nNewHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, STATS_HITPOINTS, 0);
     if (!nNewHp) {
       sDamage.wResultFlags |= 2;
     }
@@ -2027,7 +2027,7 @@ BOOL __fastcall SrvDoFuncDevourMinionForHP(::SGAMEDATA * pGame, ::UNIT * pUnit, 
     UNIT_TYPE eUnitType = UNIT_MONSTER;
     D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UnitGetRoom(pTarget), eUnitType, nMaxHp);
     UNIT::SUnit::FreeServerUnit(pGame, pTarget);
-    int nCurHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
+    int nCurHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_HITPOINTS, 0);
     nMaxHp = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
     if (nTargetMaxHp > 0) {
       int nNewHpClamped;
@@ -2045,7 +2045,7 @@ BOOL __fastcall SrvDoFuncDevourMinionForHP(::SGAMEDATA * pGame, ::UNIT * pUnit, 
         nCurHp = nMaxHp;
       }
 
-      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, nCurHp, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_HITPOINTS, nCurHp, 0);
     }
 
     return 1;
@@ -2280,7 +2280,7 @@ BOOL __fastcall SrvDoFuncFireArrowModMissile(::SGAMEDATA * pGame, ::UNIT * pUnit
     }
 
     eMissilesId eMissileId = D2Common::Skills::GetArrowModifierSkill(pUnit, &nSkillLvl);
-    if (eMissileId != MISSILE_Arrow && eMissileId != MISSILE_Bolt) {
+    if (eMissileId != MISSILE_ARROW && eMissileId != MISSILE_BOLT) {
       if (D2Common::DATATBLS::MissileTbls::GetMissleById(eMissileId)) {
         SkillsServer::CreatingAMissile(pGame, eMissileId, pUnit, eSkill, nSkillLvl, 0, 0, 0, 0, 0);
         return 1;
@@ -2387,7 +2387,7 @@ BOOL __fastcall SrvDoFuncRandomCurse(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Ski
     return SkillsServer::ApplyEffectToUnitsInRange(pGame, 3, pUnit, nRadius, (pfnSkillRangeCb)SkillNec::ApplyCurseToUnit, &sNecroSkillArg);
 }
 
-// Server tick function called each frame for spider-type monsters: if the unit is moving (path flags non-zero), computes a directional offset from the spider's current facing, then spawns a MISSILE_Spidergoolay missile (SKILL_SpiderLay) at the offset position behind the spider, forming a persistent web trail.
+// Server tick function called each frame for spider-type monsters: if the unit is moving (path flags non-zero), computes a directional offset from the spider's current facing, then spawns a MISSILE_SPIDERGOOLAY missile (SKILL_SPIDERLAY) at the offset position behind the spider, forming a persistent web trail.
 // 1.14d mac: 00262300
 ::UNIT * __fastcall SpiderLayTrail(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     ::UNIT* pMissile = nullptr;
@@ -2400,7 +2400,7 @@ BOOL __fastcall SrvDoFuncRandomCurse(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Ski
         uint8_t byDirection = abyDirLookup[D2Common::Monsters::MONSTERS::GetGfxOffsetTable2(D2Common::PATH::DynamicPath::UpdateDirection(pDynamicPath))];
         D2Common::Monsters::MONSTERS::GetCompositeDimensions(byDirection, &nOffsetX, &nOffsetY);
       }
-      int32_t nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, D2Common::Skills::GetSkillByEnum(pUnit, SKILL_SpiderLay), 1);
+      int32_t nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, D2Common::Skills::GetSkillByEnum(pUnit, SKILL_SPIDERLAY), 1);
       int32_t nUnitX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
       int32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
       int32_t nPosX = nUnitX + nOffsetX;
@@ -2416,16 +2416,16 @@ BOOL __fastcall SrvDoFuncRandomCurse(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Ski
       sSkillArg.nUnitX = nPosX + nOffsetX * 2;
       sSkillArg.nUnitY = nPosY + nOffsetY * 2;
       sSkillArg.nVelocityOverride = 3;
-      sSkillArg.eSkillNo = SKILL_SpiderLay;
+      sSkillArg.eSkillNo = SKILL_SPIDERLAY;
       sSkillArg.nSkillLevel = nSkillLevel;
-      sSkillArg.nMissileTxtNo = MISSILE_Spidergoolay;
+      sSkillArg.nMissileTxtNo = MISSILE_SPIDERGOOLAY;
       pMissile = MISSILES::Missiles::CreatingMissile(pGame, &sSkillArg);
     }
 
     return pMissile;
 }
 
-// Monster skill server do-func: applies the Fetish Aura (UNIT_STATE_FETISHAURA) to nearby enemy units. Resolves target/cursor position, finds units within range (Param[3] + nSkillLvl*2), filters by CanAttack and CheckAttackableTarget, then calls SetStateWithCurse with UNITSTAT_attackrate on each valid target.
+// Monster skill server do-func: applies the Fetish Aura (UNIT_STATE_FETISHAURA) to nearby enemy units. Resolves target/cursor position, finds units within range (Param[3] + nSkillLvl*2), filters by CanAttack and CheckAttackableTarget, then calls SetStateWithCurse with STATS_ATTACKRATE on each valid target.
 // 1.14d mac: 002624a5
 BOOL __fastcall SrvDoFuncApplyFetishAura(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillsTxt;
@@ -2460,7 +2460,7 @@ BOOL __fastcall SrvDoFuncApplyFetishAura(::SGAMEDATA * pGame, ::UNIT * pUnit, eD
           if (nClassId <= 0x190 && (nClassId >= 0x18c || nClassId - 0x8d <= 4)) {
             bCanAttack = SkillNec::CheckAttackableTarget(pGameSaved, pUnit, pFoundUnit);
             if (bCanAttack) {
-              SkillsServer::SetStateWithCurse(pUnit, pFoundUnit, eSkill, nSkillLvl, UNITSTAT_attackrate, UNIT_STATE_FETISHAURA, nullptr);
+              SkillsServer::SetStateWithCurse(pUnit, pFoundUnit, eSkill, nSkillLvl, STATS_ATTACKRATE, UNIT_STATE_FETISHAURA, nullptr);
             }
           }
         }

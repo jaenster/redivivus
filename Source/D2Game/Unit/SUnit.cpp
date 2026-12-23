@@ -539,7 +539,7 @@ void __fastcall ClearUpdateData(::SGAMEDATA * pGame, ::UNIT * pUnit) {
 
       switch (UnitGetType(pUnit)) {
         case UNIT_PLAYER:
-          D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_lastexp, -1, 0);
+          D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_LASTEXP, -1, 0);
         pUnit->eUnitFlags &= ~UNITFLAG_HASTXTMSG;
         GAME::Arena::ClearScoreDirty(pGame, pUnit);
         return;
@@ -1417,10 +1417,10 @@ void __fastcall SetAlignment(::UNIT * pUnit, uint8_t nAlignment, int32_t nOldAli
       D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit, pList, 1);
       D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_ALIGNMENT, 1);
     } else {
-      nPrevAlignmentStat = D2Common::Stats::StatsEx::GetBaseStatValue(pList, UNITSTAT_alignment, 0);
+      nPrevAlignmentStat = D2Common::Stats::StatsEx::GetBaseStatValue(pList, STATS_ALIGNMENT, 0);
     }
 
-    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pList, UNITSTAT_alignment, eAlignNew, 0);
+    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pList, STATS_ALIGNMENT, eAlignNew, 0);
     D2Common::DATATBLS::ItemStats::D2StatesTogglegfx(pUnit, 0x69, 1);
     sOnAlignmentChanged(nOldAlignment, nPrevAlignmentStat, pUnit, eAlignNew);
 }
@@ -1484,7 +1484,7 @@ ROOM * __fastcall GetTargetRoom(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     ROOM* pNextRoom = D2Common::PATH::DynamicPath::GetNextRoom(pDynamicPath);
     ROOM* pCurrentRoom = D2Common::Units::UnitGetRoom(pUnit);
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pCurrentRoom);
-    if (eLevel != LEVEL_None) {
+    if (eLevel != LEVEL_ID_NONE) {
       eAct neAct;
       neAct = D2Common::Drlg::DrlgGetActNum(eLevel);
       for (pCurrentRoom = D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomFromAct(pGame->pAct[neAct]); pCurrentRoom; pCurrentRoom = pCurrentRoom->pDrlgRoomNext) {
@@ -2042,7 +2042,7 @@ void __fastcall TakeStairs(::SGAMEDATA * pGame, ::UNIT * pTarget, ::UNIT * pObje
 
     eSourceLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     eDestLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pFreeRoom);
-    if (!(eDestLevelId != LEVEL_DurielsLair && eDestLevelId != LEVEL_TheWorldstoneKeepLevel1 && eDestLevelId != LEVEL_TheWorldstoneChamber && eDestLevelId != LEVEL_AncientsWay && eDestLevelId != LEVEL_DuranceOfHateLevel1 || (bRelocated = Quests::QUESTS::CheckSpecialLevelCondition(sD2SUnitStairs.pGame, pTarget, eSourceLevelId, eDestLevelId) , !bRelocated))) {
+    if (!(eDestLevelId != LEVEL_ID_ACT2_DURIELS_LAIR && eDestLevelId != LEVEL_TheWorldstoneKeepLevel1 && eDestLevelId != LEVEL_TheWorldstoneChamber && eDestLevelId != LEVEL_AncientsWay && eDestLevelId != LEVEL_DuranceOfHateLevel1 || (bRelocated = Quests::QUESTS::CheckSpecialLevelCondition(sD2SUnitStairs.pGame, pTarget, eSourceLevelId, eDestLevelId) , !bRelocated))) {
       return;
     }
 

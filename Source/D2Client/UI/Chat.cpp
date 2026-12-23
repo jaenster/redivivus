@@ -203,7 +203,7 @@ void __stdcall InputHandleIMEComposition(PARAMS * pMsg) {
             if (nCompLen >= 32) {
               D2Lang::Unicode::UNISYS::strncpy(gwcIMECompositionString, wszWide, _countof(gwcIMECompositionString) - 1);
               gwcIMECompositionString[31] = L'\0';
-              Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
+              Sound::SoundPlaySound(ESOUND_CURSOR_PASS, nullptr, 0, 0, 0);
             } else {
               D2Lang::Unicode::UNISYS::strcpy(gwcIMECompositionString, wszWide);
             }

@@ -117,7 +117,7 @@ TEST_CASE("d2game player: the realm save stores a changed image and skips an unc
     CHECK((uint32_t)D2Game::ITEMS::ItemMode::GetSaveChecksum(tPlayer.pClient) == PlayerSave::CalcChecksum((D2SaveFileHeaderStrc *)aStored.data(), (int32_t)aStored.size()));
     // Unchanged: 0. With more gold: stored again.
     CHECK(PlayerSave::SaveGameAllGameTypes(pGame, tPlayer.pUnit, szName, 0) == 0);
-    D2Common::Stats::StatsEx::SetUnitStat(tPlayer.pUnit, UNITSTAT_gold, 777, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(tPlayer.pUnit, STATS_GOLD, 777, 0);
     CHECK(PlayerSave::SaveGameAllGameTypes(pGame, tPlayer.pUnit, szName, 0) == 1);
     CHECK(D2Game::GAME::Clients::GetSaveGameSize(tPlayer.pClient) >= nStored);
 }

@@ -1001,7 +1001,7 @@ eD2LevelId __fastcall GetRosterArea(D2RosterStrc * pRoster) {
       return pRoster->eLevelId;
     }
 
-    return LEVEL_None;
+    return LEVEL_ID_NONE;
 }
 
 // @wasnamed GetRosterName - one name on two different functions.

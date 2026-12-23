@@ -77,8 +77,8 @@ struct Hands {
 void GiveHolyShield(UNIT * pUnit, int nLevel) {
     D2StatListExStrc * pList = (D2StatListExStrc *)SE::AllocStatList(nullptr, 0, 0, UNIT_PLAYER, 1);
     SE::SetState(pList, UNIT_STATE_HOLYSHIELD);
-    SE::SetStatValue(pList, UNITSTAT_modifierlist_skill, SKILL_HolyShield, 0);
-    SE::SetStatValue(pList, UNITSTAT_modifierlist_level, nLevel, 0);
+    SE::SetStatValue(pList, STATS_MODIFIERLIST_SKILL, SKILL_HOLYSHIELD, 0);
+    SE::SetStatValue(pList, STATS_MODIFIERLIST_LEVEL, nLevel, 0);
     SE::AttachStatListToUnit(pUnit, pList, 1);
     IS::SetState(pUnit, UNIT_STATE_HOLYSHIELD, 1);
 }
@@ -95,24 +95,24 @@ TEST_CASE("d2common: Holy Shield adds its defense percent while a shield is worn
     ENGINE_TEST_REQUIRE_DATA();
     {
         Hands h(kPaladin, 0, kBuckler);
-        SE::SetUnitStat(h.pUnit, UNITSTAT_armorclass, 100, 0);
+        SE::SetUnitStat(h.pUnit, STATS_ARMORCLASS, 100, 0);
         CHECK(Units::GetDefense(h.pUnit) == 100);
         GiveHolyShield(h.pUnit, 3);
         CHECK(Units::GetDefense(h.pUnit) == 100 + 55);
         // It adds to the other armor percents before they apply.
-        SE::SetUnitStat(h.pUnit, UNITSTAT_item_armor_percent, 20, 0);
+        SE::SetUnitStat(h.pUnit, STATS_ITEM_ARMOR_PERCENT, 20, 0);
         CHECK(Units::GetDefense(h.pUnit) == 100 + 75);
     }
     {
         Hands h(kPaladin, 0, kBuckler);
-        SE::SetUnitStat(h.pUnit, UNITSTAT_armorclass, 200, 0);
+        SE::SetUnitStat(h.pUnit, STATS_ARMORCLASS, 200, 0);
         GiveHolyShield(h.pUnit, 1);
         CHECK(Units::GetDefense(h.pUnit) == 200 + 50);
     }
     {
         // No shield: the state alone does nothing.
         Hands h(kPaladin, kHandAxe, 0);
-        SE::SetUnitStat(h.pUnit, UNITSTAT_armorclass, 100, 0);
+        SE::SetUnitStat(h.pUnit, STATS_ARMORCLASS, 100, 0);
         GiveHolyShield(h.pUnit, 3);
         CHECK(Units::GetDefense(h.pUnit) == 100);
     }
@@ -132,7 +132,7 @@ TEST_CASE("d2common: Holy Shield doubles the base block speed") {
     Units::UpdateAnimSpeed(h.pUnit, nullptr, 0);
     CHECK(h.pUnit->nAnimSpeed == 100 * nBase / 100);
     // Faster block rate is diminished: 120 * 40 / (120 + 40) = 30.
-    SE::SetUnitStat(h.pUnit, UNITSTAT_item_fasterblockrate, 40, 0);
+    SE::SetUnitStat(h.pUnit, STATS_ITEM_FASTERBLOCKRATE, 40, 0);
     Units::UpdateAnimSpeed(h.pUnit, nullptr, 0);
     CHECK(h.pUnit->nAnimSpeed == 130 * nBase / 100);
 }
@@ -142,17 +142,17 @@ TEST_CASE("d2common: attack and other anim rates stop at 175 percent") {
     ENGINE_TEST_REQUIRE_DATA();
     UNIT * pUnit = D2cNewUnit(UNIT_PLAYER, kBarbarian, 1, kD2cSkills);
     SetMode(pUnit, 7);   // A1
-    SE::SetUnitStat(pUnit, UNITSTAT_attackrate, 300, 0);
+    SE::SetUnitStat(pUnit, STATS_ATTACKRATE, 300, 0);
     Units::UpdateAnimSpeed(pUnit, nullptr, 0);
     REQUIRE(pUnit->pAnimData != nullptr);
     int32_t nBase = (int32_t)pUnit->pAnimData->nAnimSpeed;
     CHECK(pUnit->nAnimSpeed == 175 * nBase / 100);
-    SE::SetUnitStat(pUnit, UNITSTAT_attackrate, 120, 0);
+    SE::SetUnitStat(pUnit, STATS_ATTACKRATE, 120, 0);
     Units::UpdateAnimSpeed(pUnit, nullptr, 0);
     CHECK(pUnit->nAnimSpeed == 120 * nBase / 100);
 
     SetMode(pUnit, 1);   // NU
-    SE::SetUnitStat(pUnit, UNITSTAT_other_animrate, 500, 0);
+    SE::SetUnitStat(pUnit, STATS_OTHER_ANIMRATE, 500, 0);
     Units::UpdateAnimSpeed(pUnit, nullptr, 0);
     nBase = (int32_t)pUnit->pAnimData->nAnimSpeed;
     CHECK(pUnit->nAnimSpeed == 175 * nBase / 100);

@@ -111,36 +111,36 @@ TEST_CASE("d2game players: 0x3A spends stat points one at a time or with a repea
     REQUIRE(tPlayer.Ok());
     UNIT * pUnit = tPlayer.pUnit;
     // Without points PlayerAssignStatPoint (SUnitMsg) fails: bad data.
-    CHECK(Stat(pUnit, UNITSTAT_statpts) == 0);
+    CHECK(Stat(pUnit, STATS_STATPTS) == 0);
     CHECK(Send(tPlayer, {0x3a, 0x00, 0x00}) == kBadData);
-    StatsEx::SetUnitStat(pUnit, UNITSTAT_statpts, 10, 0);
+    StatsEx::SetUnitStat(pUnit, STATS_STATPTS, 10, 0);
     // Stat 0 strength, 1 energy, 2 dexterity, 3 vitality (PlayerAssignStatPoint's switch).
     CHECK(Send(tPlayer, {0x3a, 0x00, 0x00}) == kOk);
-    CHECK(Stat(pUnit, UNITSTAT_strength) == 11);
-    CHECK(Stat(pUnit, UNITSTAT_statpts) == 9);
+    CHECK(Stat(pUnit, STATS_STRENGTH) == 11);
+    CHECK(Stat(pUnit, STATS_STATPTS) == 9);
     // The high byte is a repeat count less one: three points into dexterity.
     CHECK(Send(tPlayer, {0x3a, 0x02, 0x02}) == kOk);
-    CHECK(Stat(pUnit, UNITSTAT_dexterity) == 28);
-    CHECK(Stat(pUnit, UNITSTAT_statpts) == 6);
+    CHECK(Stat(pUnit, STATS_DEXTERITY) == 28);
+    CHECK(Stat(pUnit, STATS_STATPTS) == 6);
     // Sorceress, CharStats.txt: two life per vitality and two mana per energy, 1 stamina per vitality.
-    const int32_t nMaxHp = Stat(pUnit, UNITSTAT_maxhp);
-    const int32_t nMaxMana = Stat(pUnit, UNITSTAT_maxmana);
-    const int32_t nMaxStamina = Stat(pUnit, UNITSTAT_maxstamina);
+    const int32_t nMaxHp = Stat(pUnit, STATS_MAXHP);
+    const int32_t nMaxMana = Stat(pUnit, STATS_MAXMANA);
+    const int32_t nMaxStamina = Stat(pUnit, STATS_MAXSTAMINA);
     CHECK(Send(tPlayer, {0x3a, 0x03, 0x00}) == kOk);
-    CHECK(Stat(pUnit, UNITSTAT_vitality) == 11);
-    CHECK(Stat(pUnit, UNITSTAT_maxhp) == nMaxHp + (2 << 8));
-    CHECK(Stat(pUnit, UNITSTAT_maxstamina) == nMaxStamina + (1 << 8));
+    CHECK(Stat(pUnit, STATS_VITALITY) == 11);
+    CHECK(Stat(pUnit, STATS_MAXHP) == nMaxHp + (2 << 8));
+    CHECK(Stat(pUnit, STATS_MAXSTAMINA) == nMaxStamina + (1 << 8));
     CHECK(Send(tPlayer, {0x3a, 0x01, 0x00}) == kOk);
-    CHECK(Stat(pUnit, UNITSTAT_energy) == 36);
-    CHECK(Stat(pUnit, UNITSTAT_maxmana) == nMaxMana + (2 << 8));
-    CHECK(Stat(pUnit, UNITSTAT_statpts) == 4);
+    CHECK(Stat(pUnit, STATS_ENERGY) == 36);
+    CHECK(Stat(pUnit, STATS_MAXMANA) == nMaxMana + (2 << 8));
+    CHECK(Stat(pUnit, STATS_STATPTS) == 4);
     // Stat ids 4..15 pass the range test but assign nothing: bad data. 16 and up: bad params.
     CHECK(Send(tPlayer, {0x3a, 0x04, 0x00}) == kBadData);
     CHECK(Send(tPlayer, {0x3a, 0x10, 0x00}) == kBadParams);
     // A repeat larger than the points left spends them all, then fails.
     CHECK(Send(tPlayer, {0x3a, 0x00, 0x09}) == kBadData);
-    CHECK(Stat(pUnit, UNITSTAT_statpts) == 0);
-    CHECK(Stat(pUnit, UNITSTAT_strength) == 15);
+    CHECK(Stat(pUnit, STATS_STATPTS) == 0);
+    CHECK(Stat(pUnit, STATS_STRENGTH) == 15);
 }
 
 TEST_CASE("d2game players: 0x3B raises a skill only with a point and its requirements") {
@@ -150,15 +150,15 @@ TEST_CASE("d2game players: 0x3B raises a skill only with a point and its require
     UNIT * pUnit = tPlayer.pUnit;
     // Skills.txt: Fire Bolt is 36, a level 1 sorceress skill; Frozen Orb is 64, required level 30.
     CHECK(D2Common::Skills::GetSkillByEnum(pUnit, (eD2Skills)36) != nullptr);  // the CharStats start skill
-    StatsEx::SetUnitStat(pUnit, UNITSTAT_newskills, 2, 0);
+    StatsEx::SetUnitStat(pUnit, STATS_NEWSKILLS, 2, 0);
     CHECK(Send(tPlayer, {0x3b, 37, 0}) == kOk);  // Warmth (37), level 1
     D2SkillStrc * pWarmth = D2Common::Skills::GetSkillByEnum(pUnit, (eD2Skills)37);
     REQUIRE(pWarmth != nullptr);
     CHECK(D2Common::Skills::GetSkillLevel(pUnit, pWarmth, 0) == 1);
-    CHECK(Stat(pUnit, UNITSTAT_newskills) == 1);
+    CHECK(Stat(pUnit, STATS_NEWSKILLS) == 1);
     CHECK(Send(tPlayer, {0x3b, 64, 0}) != kOk);
     CHECK(D2Common::Skills::GetSkillByEnum(pUnit, (eD2Skills)64) == nullptr);
-    CHECK(Stat(pUnit, UNITSTAT_newskills) == 1);
+    CHECK(Stat(pUnit, STATS_NEWSKILLS) == 1);
     // Another class's skill (Amazon's Magic Arrow, 6) is refused.
     CHECK(Send(tPlayer, {0x3b, 6, 0}) != kOk);
     CHECK(D2Common::Skills::GetSkillByEnum(pUnit, (eD2Skills)6) == nullptr);
@@ -216,7 +216,7 @@ TEST_CASE("d2game players: 0x53 and 0x54 switch between walk and run") {
     CHECK(UnitGetMode(pUnit) == PMODE_WALK);
     CHECK(Send(tPlayer, {0x54}) == kOk);
     CHECK(UnitGetMode(pUnit) == PMODE_WALK);
-    StatsEx::SetUnitStat(pUnit, UNITSTAT_stamina, 0, 0);
+    StatsEx::SetUnitStat(pUnit, STATS_STAMINA, 0, 0);
     CHECK(Send(tPlayer, {0x53}) == kOk);
     CHECK(UnitGetMode(pUnit) == PMODE_WALK);
     D2Common::Units::ChangeAnimMode(pUnit, eMode);
@@ -242,13 +242,13 @@ TEST_CASE("d2game players: 0x50 drops gold from the inventory onto the ground") 
     UNIT * pUnit = tPlayer.pUnit;
     const uint32_t nGuid = UnitGetId(pUnit);
     const std::vector<uint32_t> aItems = UnitGuids(tPlayer.pGame, UNIT_ITEM);
-    StatsEx::SetUnitStat(pUnit, UNITSTAT_gold, 100, 0);
+    StatsEx::SetUnitStat(pUnit, STATS_GOLD, 100, 0);
     // [op][player guid][amount]: more than carried fails, 40 of 100 leaves 60.
     CHECK(Send(tPlayer, {0x50, (int)(nGuid & 0xff), (int)((nGuid >> 8) & 0xff), (int)((nGuid >> 16) & 0xff), (int)(nGuid >> 24), 0xe8, 0x03, 0, 0}) == kBadParams);
-    CHECK(Stat(pUnit, UNITSTAT_gold) == 100);
+    CHECK(Stat(pUnit, STATS_GOLD) == 100);
     CHECK(Send(tPlayer, {0x50, (int)(nGuid & 0xff), (int)((nGuid >> 8) & 0xff), (int)((nGuid >> 16) & 0xff), (int)(nGuid >> 24), 40, 0, 0, 0}) == kOk);
-    CHECK(Stat(pUnit, UNITSTAT_gold) == 60);
+    CHECK(Stat(pUnit, STATS_GOLD) == 60);
     // One pile of 40 on the ground (SpawnGoldPiles), removed again.
     CHECK(RemoveGroundItemsExcept(tPlayer.pGame, aItems) == 1);
-    StatsEx::SetUnitStat(pUnit, UNITSTAT_gold, 0, 0);
+    StatsEx::SetUnitStat(pUnit, STATS_GOLD, 0, 0);
 }

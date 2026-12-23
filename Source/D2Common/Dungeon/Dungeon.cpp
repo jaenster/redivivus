@@ -137,7 +137,7 @@ ACT * __stdcall AllocAct(BYTE nActNo, int32_t dwInitSeed, BOOL bClientSide, ::SG
     pAct->nActNo = nActNo;
     pAct->pMemory = pMemory;
     if (bClientSide) {
-      pDrlg = Drlg::AllocDrlgActMisc(pAct, nActNo, nullptr, dwInitSeed, LEVEL_None, 1, pGame, nDifficulty, pfAutoMap, pfTownAutoMap);
+      pDrlg = Drlg::AllocDrlgActMisc(pAct, nActNo, nullptr, dwInitSeed, LEVEL_ID_NONE, 1, pGame, nDifficulty, pfAutoMap, pfTownAutoMap);
     } else {
       pAct->nLevelId = eLevel;
       pDrlg = Drlg::AllocDrlgActMisc(pAct, nActNo, nullptr, dwInitSeed, eLevel, 0, pGame, nDifficulty, pfAutoMap, pfTownAutoMap);
@@ -760,7 +760,7 @@ ROOM * __stdcall DrlgRoomGetRoomFromAct(ACT * pAct) {
 // 1.14d mac: 00165a88
 eD2LevelId __stdcall DrlgRoomGetLevelIdFromRoom(ROOM * pRoom) {
     if (!pRoom) {
-      return LEVEL_None;
+      return LEVEL_ID_NONE;
     }
 
     eD2LevelId eLevelId = Drlg::DrlgRoom::GetLevelId(pRoom->pRoomEx);
@@ -771,7 +771,7 @@ eD2LevelId __stdcall DrlgRoomGetLevelIdFromRoom(ROOM * pRoom) {
 // 1.14d mac: 00165aa9
 eD2LevelId __stdcall GetWarpDestinationLevel(ROOM * pRoom, eD2LevelId eLevel) {
     if (!pRoom) {
-      return LEVEL_None;
+      return LEVEL_ID_NONE;
     }
 
     eD2LevelId eDestLevel = Drlg::DrlgRoom::GetWarpDestinationLevel(pRoom->pRoomEx, eLevel);
@@ -780,7 +780,7 @@ eD2LevelId __stdcall GetWarpDestinationLevel(ROOM * pRoom, eD2LevelId eLevel) {
 
 eD2LevelId __stdcall GetLevelIdFromPopulatedRoom(ROOM * pRoom) {
     if (!pRoom) {
-      return LEVEL_None;
+      return LEVEL_ID_NONE;
     }
 
     eD2LevelId neD2LevelId = Drlg::DrlgRoom::GetLevelIdFromPopulatedRoomEx(pRoom->pRoomEx);
@@ -1293,7 +1293,7 @@ BOOL __stdcall DrlgRoomIsRoomInTown(ROOM * pRoom) {
 }
 
 int32_t __stdcall Unknown1(ROOM * pRoom) {
-    return Drlg::Unknown1(!pRoom ? LEVEL_None : Drlg::DrlgRoom::GetLevelId(pRoom->pRoomEx));
+    return Drlg::Unknown1(!pRoom ? LEVEL_ID_NONE : Drlg::DrlgRoom::GetLevelId(pRoom->pRoomEx));
 }
 
 // 1.14d mac: 0016632d
@@ -1458,7 +1458,7 @@ eD2LevelId __stdcall GetHoradricStaffTombLevelId(ACT * pDrlgAct) {
       return eLevelId;
     }
 
-    return LEVEL_None;
+    return LEVEL_ID_NONE;
 }
 
 // @wasnamed ToggleHasPortalFlag - one name on two different functions.

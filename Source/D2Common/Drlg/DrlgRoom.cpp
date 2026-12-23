@@ -340,7 +340,7 @@ static DRLG_ROOM * sCheckWarpFlagsAgainstVis(DRLG_LEVEL * pLevel) {
             D2DrlgActWarpsInfoStrc* pVisInfo = pLevel->ptDrlg->pWarpsInfo;
             eD2LevelId eLevel = pLevel->eLevelId;
             for (; pVisInfo; pVisInfo = pVisInfo->pNext) {
-              if (pVisInfo->eLevelId == LEVEL_None) {
+              if (pVisInfo->eLevelId == LEVEL_ID_NONE) {
                 Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a2);
                 exit(-1);
               }
@@ -852,7 +852,7 @@ eD2LevelId __fastcall GetLevelIdFromPopulatedRoomEx(DRLG_ROOM * pRoom) {
       exit(-1);
     }
     if (pRoom->eRoomExFlags & 0x800000U) {
-      return LEVEL_None;
+      return LEVEL_ID_NONE;
     }
 
     return pRoom->ptDrlgLevel->eLevelId;
@@ -1103,7 +1103,7 @@ int * __fastcall GetVisArrayFromLevelId(DRLG * pDrlg, eD2LevelId eLevelId) {
         pLevelDefs = DATATBLS::LvlTbls::LevelDefsGetLine(eLevelId);
         return pLevelDefs->Vis;
       }
-      if (pWarpsInfo->eLevelId == LEVEL_None) {
+      if (pWarpsInfo->eLevelId == LEVEL_ID_NONE) {
         break;
       }
       if (eLevelId == pWarpsInfo->eLevelId) {

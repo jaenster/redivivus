@@ -13,10 +13,10 @@ namespace {
 namespace AI = D2Game::Monster::AI;
 
 void SetLife(UNIT * p, int nPercent) {
-    const int nMax = Stat(p, UNITSTAT_maxhp);
+    const int nMax = Stat(p, STATS_MAXHP);
     if (nMax > 0) {
         const int32_t n = (int32_t)((int64_t)nMax * nPercent / 100);
-        D2Common::Stats::StatsEx::SetUnitStat(p, UNITSTAT_hitpoints, n < 0x100 ? 0x100 : n, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(p, STATS_HITPOINTS, n < 0x100 ? 0x100 : n, 0);
     }
 }
 
@@ -59,7 +59,7 @@ TEST_CASE("ai2 retreat: a baboon in retreat counts its ticks down, clearing its 
             const uint32_t nGuid = p->dwId;
             D2AiGeneralStrc * pAi = AiOf(p);
             REQUIRE(V(pAi->pfnAi) == &AI::ThinkBaboon);
-            const int nRegen = Stat(p, UNITSTAT_hpregen);
+            const int nRegen = Stat(p, STATS_HPREGEN);
             SetLife(p, nLife);
             pAi->nArgs[0] = 3;
             pAi->nArgs[1] = 1;
@@ -75,7 +75,7 @@ TEST_CASE("ai2 retreat: a baboon in retreat counts its ticks down, clearing its 
             }
             CHECK(V(pAi->nArgs[1]) == 0);
             // A bonus of 0 taken off leaves the regen as it was.
-            CHECK(Stat(p, UNITSTAT_hpregen) == nRegen);
+            CHECK(Stat(p, STATS_HPREGEN) == nRegen);
             SetLife(p, nLife);
             ThinkOnce(f, nGuid, V(pAi->nArgs[0]), 60);
             CHECK(V(AiOf(FindMonster(nGuid))->nArgs[0]) >= 0);

@@ -56,21 +56,21 @@ void __fastcall ChangeGoldForPlayer(::UNIT * pUnit, eD2UnitStat eUnitStat, int32
     if (UnitGetType(pUnit) == UNIT_PLAYER) {
       uint32_t nGoldLimit;
       switch (eUnitStat) {
-        case UNITSTAT_gold:
+        case STATS_GOLD:
           {
             nGoldLimit = D2Common::Units::GetInventoryGoldLimit(pUnit);
             if (nCurrentGold > (int)nGoldLimit) {
-              D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_gold, 0, 0);
+              D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_GOLD, 0, 0);
               return;
             }
 
             break;
           }
-        case UNITSTAT_goldbank:
+        case STATS_GOLDBANK:
           {
             nGoldLimit = D2Common::Units::GetStashGoldLimit(pUnit);
             if (nCurrentGold > (int)nGoldLimit) {
-              D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_goldbank, 0, 0);
+              D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_GOLDBANK, 0, 0);
               return;
             }
 
@@ -368,7 +368,7 @@ int32_t __fastcall CountPartyControlSubSize(::SGAMEDATA * pGame, int16_t nPartyI
 BOOL __fastcall CountAliveUnitsLevelSum(int32_t nContext, ::UNIT * pUnit, int * pLevelSum) {
     BOOL bIsDead = UnitIsDead(pUnit);
     if (!bIsDead) {
-      bIsDead = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
+      bIsDead = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LEVEL, 0);
       *pLevelSum += bIsDead;
     }
 
@@ -451,7 +451,7 @@ void __fastcall IteratePartyMembersInSameLevel(::SGAMEDATA * pGame, ::UNIT * pUn
 // 1.14d mac: 002772a8
 static inline void __stdcall sGoldCalculations(::UNIT * pUnit, int * pnGoldAccepted, int * pnGoldOverflow, int32_t nGoldAmount) {
     uint32_t nGoldLimit = D2Common::Units::GetInventoryGoldLimit(pUnit);
-    int nCurrentGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0);
+    int nCurrentGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0);
     *pnGoldOverflow = 0;
     *pnGoldAccepted = nGoldAmount;
     if (nCurrentGold + nGoldAmount > (int)nGoldLimit) {
@@ -581,7 +581,7 @@ uint32_t __fastcall GetPartiedUnitsLevelSum(::SGAMEDATA * pGame, ::UNIT * pUnit)
     uint16_t nPartyId = SUnit::GetPartyId(pUnit);
     if (nPartyId == 0xffff) {
       uint32_t nLevel;
-      nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
+      nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LEVEL, 0);
       return nLevel;
     }
 
@@ -604,7 +604,7 @@ DWORD __fastcall SplitGoldToPartyMembers(::SGAMEDATA * pGame, ::UNIT * pUnit, in
     int nGoldOverflow;
     if ((int)nLivingMembers <= 1) {
       sGoldCalculations(pUnit, &nGoldAccepted, &nGoldOverflow, nAmount);
-      ChangeGoldForPlayerInline(pUnit, UNITSTAT_gold, nGoldAccepted);
+      ChangeGoldForPlayerInline(pUnit, STATS_GOLD, nGoldAccepted);
       return nGoldOverflow;
     }
 
@@ -612,7 +612,7 @@ DWORD __fastcall SplitGoldToPartyMembers(::SGAMEDATA * pGame, ::UNIT * pUnit, in
     D2UnitPartyControlSub* pParty = sFindPartyControlSub(pGame, nPartyId);
     if (!pParty) {
       sGoldCalculations(pUnit, &nGoldAccepted, &nGoldOverflow, nAmount);
-      ChangeGoldForPlayer(pUnit, UNITSTAT_gold, nGoldAccepted);
+      ChangeGoldForPlayer(pUnit, STATS_GOLD, nGoldAccepted);
       return nGoldOverflow;
     }
 
@@ -626,14 +626,14 @@ DWORD __fastcall SplitGoldToPartyMembers(::SGAMEDATA * pGame, ::UNIT * pUnit, in
           nGoldAccepted = 0;
           nGoldOverflow = 0;
           sGoldCalculations(pPartyMember, &nGoldAccepted, &nGoldOverflow, nShare);
-          ChangeGoldForPlayer(pPartyMember, UNITSTAT_gold, nGoldAccepted);
+          ChangeGoldForPlayer(pPartyMember, STATS_GOLD, nGoldAccepted);
           nAmount += nGoldOverflow - nShare;
         }
       }
     }
 
     sGoldCalculations(pUnit, &nGoldAccepted, &nGoldOverflow, nAmount);
-    ChangeGoldForPlayer(pUnit, UNITSTAT_gold, nGoldAccepted);
+    ChangeGoldForPlayer(pUnit, STATS_GOLD, nGoldAccepted);
     return nGoldOverflow;
 }
 

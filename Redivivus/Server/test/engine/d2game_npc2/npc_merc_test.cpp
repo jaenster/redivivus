@@ -145,7 +145,7 @@ struct Hire {
         if (aList.empty()) {
             return;
         }
-        nGoldBefore = SX::GetUnitStat(tPlayer.pUnit, UNITSTAT_gold, 0);
+        nGoldBefore = SX::GetUnitStat(tPlayer.pUnit, STATS_GOLD, 0);
         Send(tPlayer, Pkt3(0x36, nNpc, aList[0].first));
         tTxn = FindTxn(tPlayer.Drain());
         pMerc = Pets::GetUnitPetByTypeId(tPlayer.pGame, tPlayer.pUnit, kHireable, 0);
@@ -161,9 +161,9 @@ struct Hire {
 };
 
 void Prepare(TestPlayer & tPlayer, int32_t nGold) {
-    SX::SetUnitStat(tPlayer.pUnit, UNITSTAT_level, 30, 0);
-    SX::SetUnitStat(tPlayer.pUnit, UNITSTAT_gold, nGold, 0);
-    SX::SetUnitStat(tPlayer.pUnit, UNITSTAT_goldbank, 0, 0);
+    SX::SetUnitStat(tPlayer.pUnit, STATS_LEVEL, 30, 0);
+    SX::SetUnitStat(tPlayer.pUnit, STATS_GOLD, nGold, 0);
+    SX::SetUnitStat(tPlayer.pUnit, STATS_GOLDBANK, 0, 0);
 }
 
 }  // namespace npc2_merc
@@ -202,13 +202,13 @@ TEST_CASE("npc2: Kashya's hire list and a hire at the hireling.txt price") {
     REQUIRE(tHire.pMerc != nullptr);
     CHECK(tHire.tTxn.nResult == 5);
     CHECK(tHire.tTxn.nGuid == UnitGetId(tHire.pMerc));
-    const int32_t nGold = SX::GetUnitStat(tPlayer.pUnit, UNITSTAT_gold, 0);
+    const int32_t nGold = SX::GetUnitStat(tPlayer.pUnit, STATS_GOLD, 0);
     CHECK(tHire.tTxn.nGold == nGold);
     CHECK(tHire.tSlots.pSlots[tHire.aList[0].first - nFirst].bActive == 1);
     // RollMercStats (006637f0): level = buyer level - 5 + (roll % 5), price = max(gold,
     // (diff * 15 + 100) * gold / 100) with diff = level - level of the hireling.txt row it picked (the
     // pet's type; the act 1 normal rows differ in gold).
-    const int32_t nLevel = SX::StatsGetCurrentStat(tHire.pMerc, UNITSTAT_level, 0);
+    const int32_t nLevel = SX::StatsGetCurrentStat(tHire.pMerc, STATS_LEVEL, 0);
     CHECK(nLevel >= 25);
     CHECK(nLevel <= 29);
     D2PetDataStrc * pPet = Pets::GetPlayersPetData(tPlayer.pUnit, UnitGetId(tHire.pMerc));
@@ -256,7 +256,7 @@ TEST_CASE("npc2: Kashya revives a dead hireling for 15 x level squared / 2 gold"
     REQUIRE(Pets::GetUnitPetByTypeId(tPlayer.pGame, tPlayer.pUnit, kHireable, 1) == pMerc);
 
     // GetReviveCost (006637b0): level * level / 2 * 15, at most 50000.
-    const int32_t nLevel = SX::StatsGetCurrentStat(pMerc, UNITSTAT_level, 0);
+    const int32_t nLevel = SX::StatsGetCurrentStat(pMerc, STATS_LEVEL, 0);
     int32_t nCost = nLevel * nLevel / 2 * 15;
     if (nCost > 50000) {
         nCost = 50000;
@@ -264,23 +264,23 @@ TEST_CASE("npc2: Kashya revives a dead hireling for 15 x level squared / 2 gold"
     CHECK(D2Common::Merc::GetReviveCost(pMerc) == (uint32_t)nCost);
 
     // Without the gold: result 0xC and the hireling stays dead.
-    SX::SetUnitStat(tPlayer.pUnit, UNITSTAT_gold, nCost - 1, 0);
+    SX::SetUnitStat(tPlayer.pUnit, STATS_GOLD, nCost - 1, 0);
     tPlayer.Drain();
     CHECK(Send(tPlayer, aRevive) == kOk);
     CHECK(FindTxn(tPlayer.Drain()).nResult == 0xc);
     CHECK(Pets::GetUnitPetByTypeId(tPlayer.pGame, tPlayer.pUnit, kHireable, 0) == nullptr);
 
     // With it: result 5 naming the hireling, the price paid, alive at full life.
-    SX::SetUnitStat(tPlayer.pUnit, UNITSTAT_gold, nCost + 1000, 0);
+    SX::SetUnitStat(tPlayer.pUnit, STATS_GOLD, nCost + 1000, 0);
     tPlayer.Drain();
     CHECK(Send(tPlayer, aRevive) == kOk);
     const std::vector<uint8_t> aStream = tPlayer.Drain();
     const Txn t = FindTxn(aStream);
     CHECK(t.nResult == 5);
     CHECK(t.nGuid == UnitGetId(pMerc));
-    CHECK(SX::GetUnitStat(tPlayer.pUnit, UNITSTAT_gold, 0) == 1000);
+    CHECK(SX::GetUnitStat(tPlayer.pUnit, STATS_GOLD, 0) == 1000);
     CHECK(Pets::GetUnitPetByTypeId(tPlayer.pGame, tPlayer.pUnit, kHireable, 0) == pMerc);
-    CHECK(SX::StatsGetCurrentStat(pMerc, UNITSTAT_hitpoints, 0) == SX::GetMaxLifeFromUnit(pMerc));
+    CHECK(SX::StatsGetCurrentStat(pMerc, STATS_HITPOINTS, 0) == SX::GetMaxLifeFromUnit(pMerc));
     CHECK((pMerc->eUnitFlags & UNITFLAG_ISDEAD) == 0);
 }
 
@@ -304,11 +304,11 @@ TEST_CASE("npc2: Akara heals the hireling with the player") {
     UNIT * pMerc = tHire.pMerc;
     const int32_t nMax = SX::GetMaxLifeFromUnit(pMerc);
     REQUIRE(nMax > 512);
-    SX::SetUnitStat(pMerc, UNITSTAT_hitpoints, 256, 0);
+    SX::SetUnitStat(pMerc, STATS_HITPOINTS, 256, 0);
     // OnInteractHeal heals for Akara (0x94); HealByPlayerByNPC runs HealByPlayerPetsByNPC over the
     // pets, which sets each to its maximum life.
     It::NPC::OnInteractHeal(tPlayer.pGame, tPlayer.pUnit, tAkara.Get());
-    CHECK(SX::StatsGetCurrentStat(pMerc, UNITSTAT_hitpoints, 0) == nMax);
+    CHECK(SX::StatsGetCurrentStat(pMerc, STATS_HITPOINTS, 0) == nMax);
     It::NPC::CloseNpcInteraction(tPlayer.pGame, tPlayer.pUnit, pAkara);
 }
 
@@ -317,8 +317,8 @@ TEST_CASE("npc2: 0x61 gives the rogue hireling a bow and takes it back") {
     TestPlayer tPlayer(0, "Npc2Equip");
     REQUIRE(tPlayer.Ok());
     Prepare(tPlayer, 100000);
-    SX::SetUnitStat(tPlayer.pUnit, UNITSTAT_strength, 200, 0);
-    SX::SetUnitStat(tPlayer.pUnit, UNITSTAT_dexterity, 200, 0);
+    SX::SetUnitStat(tPlayer.pUnit, STATS_STRENGTH, 200, 0);
+    SX::SetUnitStat(tPlayer.pUnit, STATS_DEXTERITY, 200, 0);
     const std::vector<uint32_t> aGround = UnitGuids(tPlayer.pGame, UNIT_ITEM);
     Hire tHire(tPlayer);
     REQUIRE(tHire.pMerc != nullptr);

@@ -34,9 +34,9 @@ TEST_CASE("loop4 modes: an emptied javelin stack is replaced by the next stack o
     UNIT * pSpare = GiveItem(tHero.pPlayer, "jav", 0, 0, true);
     // EquipStoredItem checks the requirements (CheckEquipRequirements); a bare player has 0 in every
     // attribute.
-    SetStat(tHero.pPlayer, UNITSTAT_strength, 100);
-    SetStat(tHero.pPlayer, UNITSTAT_dexterity, 100);
-    SetStat(tHero.pPlayer, UNITSTAT_level, 30);
+    SetStat(tHero.pPlayer, STATS_STRENGTH, 100);
+    SetStat(tHero.pPlayer, STATS_DEXTERITY, 100);
+    SetStat(tHero.pPlayer, STATS_LEVEL, 30);
     REQUIRE(pSpare != nullptr);
     // itemtypes.txt Javelin: Throwable 1 and Reload 1, so the empty stack looks for another of its class.
     REQUIRE(CItems::GetTxtItemTypesThrowable(pHand) != 0);
@@ -46,7 +46,7 @@ TEST_CASE("loop4 modes: an emptied javelin stack is replaced by the next stack o
     Modes::PlrModesCheckWeaponQuantityAndDurability(Town().pGame, tHero.pPlayer);
     CHECK(InHand(tHero.pPlayer) == pHand);
     // Quantity 0: TakeItemFromBodyLoc, ITEMCMD_DELETE on it, and the spare stack equipped in its place.
-    SetStat(pHand, UNITSTAT_quantity, 0);
+    SetStat(pHand, STATS_QUANTITY, 0);
     Modes::PlrModesCheckWeaponQuantityAndDurability(Town().pGame, tHero.pPlayer);
     UNIT * pNow = InHand(tHero.pPlayer);
     REQUIRE(pNow != nullptr);
@@ -64,7 +64,7 @@ TEST_CASE("loop4 modes: an emptied magic javelin stack breaks instead of leaving
     REQUIRE(pHand != nullptr);
     REQUIRE(CItems::CheckItemDataItemQualityIsMagicOrBetter(pHand));
     char szFile[] = "loop4_modes";
-    SetStat(pHand, UNITSTAT_quantity, 0);
+    SetStat(pHand, STATS_QUANTITY, 0);
     REQUIRE_FALSE(CItems::CheckItemFlag(pHand, ITEM_FLAG_BROKEN, __LINE__, szFile));
     // A weapon of magic quality or better: BreakItem (ITEM_FLAG_BROKEN), and it stays in the slot.
     Modes::PlrModesCheckWeaponQuantityAndDurability(Town().pGame, tHero.pPlayer);

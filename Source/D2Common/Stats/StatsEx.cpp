@@ -194,15 +194,15 @@ static void __stdcall sTrackChangedStat(int32_t nShiftedStat, D2StatListExStrc *
 
     eD2UnitStat nUnitStatId = nShiftedStat >> 0x10 & 0xffff;
     switch (nUnitStatId) {
-      case UNITSTAT_hitpoints:
+      case STATS_HITPOINTS:
 
-      case UNITSTAT_mana:
+      case STATS_MANA:
 
-      case UNITSTAT_stamina:
+      case STATS_STAMINA:
 
-      case UNITSTAT_experience:
+      case STATS_EXPERIENCE:
 
-      case UNITSTAT_gold:
+      case STATS_GOLD:
         return;
     }
 
@@ -871,7 +871,7 @@ int32_t __stdcall StatsGetAlignment(UNIT * pUnit) {
         return 0;
       }
 
-      int32_t nAlignment = GetStatValueByIdAndLayer(pStatsEx, UNITSTAT_alignment, 0);
+      int32_t nAlignment = GetStatValueByIdAndLayer(pStatsEx, STATS_ALIGNMENT, 0);
       return nAlignment;
     }
 
@@ -1101,11 +1101,11 @@ int32_t __stdcall GetMaxStaminaFromUnit(UNIT * pUnit) {
 
 // 1.14d mac: 001975ac
 int32_t __stdcall GetMaxDurabilityFromUnit(UNIT * pUnit) {
-    if (!GetUnitStat(pUnit, UNITSTAT_maxdurability, 0)) {
+    if (!GetUnitStat(pUnit, STATS_MAXDURABILITY, 0)) {
       return 0;
     }
 
-    return GetStatValueByIdAndLayer(pUnit->pStatsEx, UNITSTAT_maxdurability, 0);
+    return GetStatValueByIdAndLayer(pUnit->pStatsEx, STATS_MAXDURABILITY, 0);
 }
 
 // 1.14d mac: 001975f4
@@ -1458,7 +1458,7 @@ int32_t __fastcall CalcCombinedStatValue(D2StatListExStrc * pStatList, int32_t n
 
               const int32_t nBonus = CalcCombinedStatValue(pStatList, (uint32_t)(uint16_t)pOpRelation->nSourceStat << 0x10) - nBaseStatValue;
               if (nBonus) {
-                if (nStatId == UNITSTAT_maxstamina) {
+                if (nStatId == STATS_MAXSTAMINA) {
                   nCombinedValue += nBonus * pCharStatsTxt->StaminaPerVitality << 6;
                 } else {
                   nCombinedValue += nBonus * pCharStatsTxt->LifePerVitality << 6;
@@ -2232,32 +2232,32 @@ void __stdcall UpdateResourceStats(UNIT * pUnit) {
     }
 
     D2StatListExStrc* pStatsEx = pUnit->pStatsEx;
-    int32_t nValue = StatsGetCurrentStat(pUnit, UNITSTAT_stamina, 0);
+    int32_t nValue = StatsGetCurrentStat(pUnit, STATS_STAMINA, 0);
     int32_t nMaxValue = GetMaxStaminaFromUnit(pUnit);
     if (nValue > nMaxValue) {
       const int32_t nDiff = nMaxValue - nValue;
       if (nDiff) {
-        AddStatValue(pStatsEx, UNITSTAT_stamina, nDiff, 0);
+        AddStatValue(pStatsEx, STATS_STAMINA, nDiff, 0);
       }
     }
 
     pStatsEx = pUnit->pStatsEx;
-    nValue = StatsGetCurrentStat(pUnit, UNITSTAT_mana, 0);
+    nValue = StatsGetCurrentStat(pUnit, STATS_MANA, 0);
     nMaxValue = GetMaxManaFromUnit(pUnit);
     if (nValue > nMaxValue) {
       const int32_t nDiff = nMaxValue - nValue;
       if (nDiff) {
-        AddStatValue(pStatsEx, UNITSTAT_mana, nDiff, 0);
+        AddStatValue(pStatsEx, STATS_MANA, nDiff, 0);
       }
     }
 
     pStatsEx = pUnit->pStatsEx;
-    nValue = StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
+    nValue = StatsGetCurrentStat(pUnit, STATS_HITPOINTS, 0);
     nMaxValue = GetMaxLifeFromUnit(pUnit);
     if (nValue > nMaxValue) {
       const int32_t nDiff = nMaxValue - nValue;
       if (nDiff) {
-        AddStatValue(pStatsEx, UNITSTAT_hitpoints, nDiff, 0);
+        AddStatValue(pStatsEx, STATS_HITPOINTS, nDiff, 0);
       }
     }
 }
@@ -2556,7 +2556,7 @@ int32_t __fastcall UnitsGetStatValueByType(eD2UnitStat eUnitStat, int32_t nQuery
     if (!(pUnitDeref && (int)eUnitStat >= 0 && (int)eUnitStat < ITEMS::Items::sgptDataTable->nNumStats)) {
       return 0;
     }
-    if (eUnitStat == UNITSTAT_tohit) {
+    if (eUnitStat == STATS_TOHIT) {
       nStatValue = Units::GetAttackRate(pUnitDeref);
       return nStatValue;
     }

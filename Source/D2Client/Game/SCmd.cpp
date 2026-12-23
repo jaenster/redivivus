@@ -1751,7 +1751,7 @@ void __fastcall SCmdUnitChangeMonsterNeutral(::UNIT * pUnit, D2SCmdUnitChangeMon
     sMsg.nMaxDistance = 4;
     sMsg.nTargetX = 0;
     UNIT::Path::MoveUnitToPoint(pUnit, nX, nY, 0, 0, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_pierce_idx, D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_pierce_idx, 0) + 1, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_PIERCE_IDX, D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_PIERCE_IDX, 0) + 1, 0);
     UNIT::UnitMode::HandleMessage(7, pUnit, &sMsg, 1);
 }
 
@@ -1967,7 +1967,7 @@ void __fastcall RecalcInventoryItemStats(::UNIT * pUnit) {
     if (pSkill) {
       nLeftSkill = (eD2Skills)pSkill->pRecord->skill;
     } else {
-      nLeftSkill = SKILL_Attack;
+      nLeftSkill = SKILL_ATTACK;
     }
 
     pSkill = pUnit->pSkillsList->pRightSkill;
@@ -2007,14 +2007,14 @@ static void __stdcall sHandleStatChangeEffect(::UNIT * pUnit, eD2UnitStat eUnitS
     }
 
     switch (eUnitStat) {
-      case UNITSTAT_hitpoints:
+      case STATS_HITPOINTS:
         if (nValue && UnitGetMode(pUnit) == PMODE_DEAD) {
           UNIT::UnitMode::SetAnimMode(pUnit, PMODE_TOWNNEUTRAL);
           UNIT::CUnit::ClearDeadSetAttackable(pUnit);
           return;
         }
       break;
-      case UNITSTAT_level:
+      case STATS_LEVEL:
         pPlayerUnit_lcl = UNIT::Player::GetPlayerUnitUI();
       sItemCltRecalcEquippedFromUnit(pPlayerUnit_lcl);
       pPlayerUnit_lcl = UNIT::Player::GetPlayerUnitUI();
@@ -2023,14 +2023,14 @@ static void __stdcall sHandleStatChangeEffect(::UNIT * pUnit, eD2UnitStat eUnitS
       }
 
       RecalcInventoryItemStats(pUnit);
-      case UNITSTAT_strength:
+      case STATS_STRENGTH:
 
-      case UNITSTAT_dexterity:
+      case STATS_DEXTERITY:
         UNIT::RecalcAllEquippedItemsECX(pUnit);
     }
 }
 
-// Server→client handler for stat-update opcodes 0x9E–0xA2 targeting a monster unit. Decodes the stat id (byte 1) and a value (bytes 6+, width varies by opcode: byte/word/dword). Opcodes 0xA1/0xA2 add to the stat (AddUnitStat); others set it (SetUnitStat). If the stat is UNITSTAT_level, also triggers sItemCltRecalcEquippedFromUnit to refresh item-level requirements.
+// Server→client handler for stat-update opcodes 0x9E–0xA2 targeting a monster unit. Decodes the stat id (byte 1) and a value (bytes 6+, width varies by opcode: byte/word/dword). Opcodes 0xA1/0xA2 add to the stat (AddUnitStat); others set it (SetUnitStat). If the stat is STATS_LEVEL, also triggers sItemCltRecalcEquippedFromUnit to refresh item-level requirements.
 // 1.14d mac: 00079d64
 void __fastcall SCmdUpdateMonsterStat(uint8_t * pBytes) {
     int32_t bIsAdd = 0;
@@ -2064,7 +2064,7 @@ void __fastcall SCmdUpdateMonsterStat(uint8_t * pBytes) {
     if (!pUnit) {
       return;
     }
-    if (eUnitStat == UNITSTAT_level) {
+    if (eUnitStat == STATS_LEVEL) {
       sItemCltRecalcEquippedFromUnit(pUnit);
     }
     if (bIsAdd) {
@@ -2155,20 +2155,20 @@ void __fastcall SCmdStatChangeControlGoldByteDelta(char * pBytes) {
 
     switch (nPacketId) {
       case 0x19:
-        nStatId = UNITSTAT_gold;
-        nValue = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0) + (uint8_t)pBytes[1];
+        nStatId = STATS_GOLD;
+        nValue = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0) + (uint8_t)pBytes[1];
         break;
       case 0x1a:
-        nStatId = UNITSTAT_experience;
-        nValue = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_experience, 0) + (uint8_t)pBytes[1];
+        nStatId = STATS_EXPERIENCE;
+        nValue = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_EXPERIENCE, 0) + (uint8_t)pBytes[1];
         break;
       case 0x1b:
-        nStatId = UNITSTAT_experience;
-        nValue = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_experience, 0) + *(uint16_t*)(pBytes + 1);
+        nStatId = STATS_EXPERIENCE;
+        nValue = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_EXPERIENCE, 0) + *(uint16_t*)(pBytes + 1);
         break;
       case 0x1c:
         nValue = *(uint32_t*)(pBytes + 1);
-        nStatId = UNITSTAT_experience;
+        nStatId = STATS_EXPERIENCE;
         break;
       case 0x1d:
         nValue = (uint8_t)pBytes[2];
@@ -2251,11 +2251,11 @@ void __fastcall SCmdPlayerCommonStatChangeBig(char * pBytes) {
     }
 
     int nHitpoints = sDecoded.nHP << 8;
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, nHitpoints, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_mana, sDecoded.nMP << 8, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_stamina, sDecoded.nStamina << 8, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hpregen, sDecoded.nHPRegen, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_manarecovery, sDecoded.nMPRegen, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_HITPOINTS, nHitpoints, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_MANA, sDecoded.nMP << 8, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_STAMINA, sDecoded.nStamina << 8, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_HPREGEN, sDecoded.nHPRegen, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_MANARECOVERY, sDecoded.nMPRegen, 0);
     int nDeltaX = sDecoded.dX;
     int nDeltaY = sDecoded.dY;
     if (nDeltaX > 0x80) {
@@ -2306,9 +2306,9 @@ void __fastcall SCmdPlayerCommonStatChangeMedium(char * pBytes) {
     }
 
     int nHitpoints = sDecoded.nHP << 8;
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, nHitpoints, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_mana, sDecoded.nMP << 8, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_stamina, sDecoded.nStamina << 8, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_HITPOINTS, nHitpoints, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_MANA, sDecoded.nMP << 8, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_STAMINA, sDecoded.nStamina << 8, 0);
     int nDeltaX = sDecoded.dX;
     int nDeltaY = sDecoded.dY;
     if (nDeltaX > 0x80) {
@@ -2352,7 +2352,7 @@ void __fastcall SCmdUpdateStaminaAndPosition(char * pBytes) {
       return;
     }
 
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_stamina, sDecoded.nStamina << 8, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_STAMINA, sDecoded.nStamina << 8, 0);
     int nDeltaX = sDecoded.dX;
     int nDeltaY = sDecoded.dY;
     if (nDeltaX > 0x80) {
@@ -2842,7 +2842,7 @@ void __fastcall SCmdIgnore6(char * pBytes) {
 // Server-to-client SCMD 0x73 handler: spawns a missile on the client from a D2SCmdCreateMissileStrc descriptor. Reads missile class, owner GUID/type, spawn coords, target coords, skill level, pierce index, and current frame. Builds a D2SkillArgStrc (flags 0x40000001; adds 0x20 if target coords are non-zero), calls MakeMissile, stores owner info, sets pierce-idx stat if present, sets the current frame, then randomises nGfxCurrentFrame within the frame count.
 // Blizzard packet name SCMD_CREATEMISSILE. The body memsets a D2SkillArgStrc, fills
 // nMissileTxtNo / nX / nY / nUnitX / nUnitY / nToHit, and calls
-// D2Common::Unit::Missile::MakeMissile, then StoreOwnerInfo, SetUnitStat(UNITSTAT_pierce_idx)
+// D2Common::Unit::Missile::MakeMissile, then StoreOwnerInfo, SetUnitStat(STATS_PIERCE_IDX)
 // and Missile::SetCurrentFrame on the returned unit. It creates a missile.
 // 1.14d mac: 000790e1
 void __fastcall SCmdCreateMissile(D2SCmdCreateMissileStrc * pBytes) {
@@ -2875,7 +2875,7 @@ void __fastcall SCmdCreateMissile(D2SCmdCreateMissileStrc * pBytes) {
 
     D2Common::Units::StoreOwnerInfo(pMissile, (UNIT_TYPE)pBytes->nOwnerType, nOwnerGUID);
     if (pBytes->nPierceIdxValue) {
-      D2Common::Stats::StatsEx::SetUnitStat(pMissile, UNITSTAT_pierce_idx, pBytes->nPierceIdxValue, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pMissile, STATS_PIERCE_IDX, pBytes->nPierceIdxValue, 0);
     }
 
     D2Common::Units::Missile::SetCurrentFrame(pMissile, nCurrentFrame);
@@ -3388,7 +3388,7 @@ void __fastcall SCmdUpdateLifePercent(D2SCmdHealthUpdateStrc * pBytes) {
       return;
     }
     if (UnitGetType(pUnit) == UNIT_MONSTER) {
-      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, (uint32_t)pBytes->nHpPercent128 << 8, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_HITPOINTS, (uint32_t)pBytes->nHpPercent128 << 8, 0);
       return;
     }
 
@@ -3481,15 +3481,15 @@ void __fastcall sSCmd_NewMonsterEx(char * pPacketData) {
 
     Engine::Gfx::AnimResetMonsterFrameCache(pUnit);
     if (!D2Common::Monsters::MONSTERS::GetMercType(pUnit) || nUnitGUID != RosterPets::GetRosterPetGUID(UNIT::Player::GetPlayerUnitUI(), 7, 1)) {
-      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_maxhp, 0x8000, 0);
-      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, (uint8_t)pPacketData[0xb] << 8, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_MAXHP, 0x8000, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_HITPOINTS, (uint8_t)pPacketData[0xb] << 8, 0);
     }
 
     if (D2Common::Monsters::MONSTERS::GetMercType(pUnit) && nMode == 1) {
       pUnit->eUnitFlagsEx &= ~UNITFLAGEX_NODRAW;
     }
 
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_pierce_idx, (uint16_t)(nX + nY), 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_PIERCE_IDX, (uint16_t)(nX + nY), 0);
     if (Fog::BitBuffer::ReadUnsigned(&bitBuffer, 1)) {
       D2Common::Units::StoreOwnerInfo(pUnit, UNIT_PLAYER, Fog::BitBuffer::ReadUnsigned(&bitBuffer, 31));
     }

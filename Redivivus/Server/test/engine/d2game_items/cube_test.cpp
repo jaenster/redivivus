@@ -112,7 +112,7 @@ TEST_CASE("d2game items: three chipped gems of a kind transmute into the flawed 
     for (const auto & tPair : kPairs) {
         INFO(tPair[0]);
         Hero tHero(0);
-        SetStat(tHero.pPlayer, UNITSTAT_level, 30);
+        SetStat(tHero.pPlayer, STATS_LEVEL, 30);
         UNIT * pCube = GiveCube(tHero.pPlayer);
         REQUIRE(pCube != nullptr);
         REQUIRE(IntoCube(tHero.pPlayer, tPair[0], 0, 0) != nullptr);
@@ -139,7 +139,7 @@ TEST_CASE("d2game items: three runes of a kind transmute into the next rune") {
     for (const auto & tPair : kPairs) {
         INFO(tPair[0]);
         Hero tHero(0);
-        SetStat(tHero.pPlayer, UNITSTAT_level, 30);
+        SetStat(tHero.pPlayer, STATS_LEVEL, 30);
         UNIT * pCube = GiveCube(tHero.pPlayer);
         REQUIRE(pCube != nullptr);
         for (int i = 0; i < 3; i++) {
@@ -155,7 +155,7 @@ TEST_CASE("d2game items: three runes of a kind transmute into the next rune") {
 TEST_CASE("d2game items: three healing and three mana potions with a chipped gem make a rejuvenation") {
     ITEMS_TEST_REQUIRE_TOWN();
     Hero tHero(0);
-    SetStat(tHero.pPlayer, UNITSTAT_level, 30);
+    SetStat(tHero.pPlayer, STATS_LEVEL, 30);
     UNIT * pCube = GiveCube(tHero.pPlayer);
     REQUIRE(pCube != nullptr);
     // cubemain.txt: "hpot,qty=3" + "mpot,qty=3" + "gem0" -> rvs (Rejuvenation Potion).
@@ -186,8 +186,8 @@ TEST_CASE("d2game items: transmuting with the cube closed does nothing") {
 TEST_CASE("d2game items: gold moves between pack and stash within both limits") {
     ITEMS_TEST_REQUIRE_TOWN();
     Hero tHero(0);
-    SetStat(tHero.pPlayer, UNITSTAT_level, 10);  // pack limit 10 x 10000
-    SetStat(tHero.pPlayer, UNITSTAT_gold, 60000);
+    SetStat(tHero.pPlayer, STATS_LEVEL, 10);  // pack limit 10 x 10000
+    SetStat(tHero.pPlayer, STATS_GOLD, 60000);
     Stash tStash;
     REQUIRE(tStash.pStash != nullptr);
     tStash.Open(tHero.pPlayer);
@@ -197,25 +197,25 @@ TEST_CASE("d2game items: gold moves between pack and stash within both limits") 
     CHECK(eType == UNIT_OBJECT);
     // 0x14 deposits.
     Trade::ClickButton(Town().pGame, tHero.pPlayer, 0x14, 25000);
-    CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) == 35000);
-    CHECK(Stat(tHero.pPlayer, UNITSTAT_goldbank) == 25000);
+    CHECK(Stat(tHero.pPlayer, STATS_GOLD) == 35000);
+    CHECK(Stat(tHero.pPlayer, STATS_GOLDBANK) == 25000);
     // More than carried: nothing moves.
     Trade::ClickButton(Town().pGame, tHero.pPlayer, 0x14, 35001);
-    CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) == 35000);
+    CHECK(Stat(tHero.pPlayer, STATS_GOLD) == 35000);
     // 0x13 withdraws.
     Trade::ClickButton(Town().pGame, tHero.pPlayer, 0x13, 5000);
-    CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) == 40000);
-    CHECK(Stat(tHero.pPlayer, UNITSTAT_goldbank) == 20000);
+    CHECK(Stat(tHero.pPlayer, STATS_GOLD) == 40000);
+    CHECK(Stat(tHero.pPlayer, STATS_GOLDBANK) == 20000);
     // A withdrawal past the pack limit (100000) is refused whole.
-    SetStat(tHero.pPlayer, UNITSTAT_goldbank, 90000);
+    SetStat(tHero.pPlayer, STATS_GOLDBANK, 90000);
     Trade::ClickButton(Town().pGame, tHero.pPlayer, 0x13, 70000);
-    CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) == 40000);
-    CHECK(Stat(tHero.pPlayer, UNITSTAT_goldbank) == 90000);
+    CHECK(Stat(tHero.pPlayer, STATS_GOLD) == 40000);
+    CHECK(Stat(tHero.pPlayer, STATS_GOLDBANK) == 90000);
     // A deposit past the stash limit (2500000) fills the stash to the limit.
-    SetStat(tHero.pPlayer, UNITSTAT_goldbank, 2500000 - 1000);
+    SetStat(tHero.pPlayer, STATS_GOLDBANK, 2500000 - 1000);
     Trade::ClickButton(Town().pGame, tHero.pPlayer, 0x14, 5000);
-    CHECK(Stat(tHero.pPlayer, UNITSTAT_goldbank) == 2500000);
-    CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) == 39000);
+    CHECK(Stat(tHero.pPlayer, STATS_GOLDBANK) == 2500000);
+    CHECK(Stat(tHero.pPlayer, STATS_GOLD) == 39000);
     // 0x12 closes the stash.
     Trade::ClickButton(Town().pGame, tHero.pPlayer, 0x12, 0);
     CHECK_FALSE(SUnit::GetInteractInfo(tHero.pPlayer, &eType, &nGuid));

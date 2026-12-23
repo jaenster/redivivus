@@ -108,7 +108,7 @@ namespace D2Common::ITEMS::ItemMods {
 // Function declarations
 // Searches an item unit's stat lists (flag 0x40) for a charged-skill stat matching nSkillId (skill ID) and nSkillLevel (charge slot). Recurses into socketed/carried items via inventory. On match, writes current charge count (low byte) to *pnCharges and the stat list pointer to *ppStatList. Returns 1 if found, 0 otherwise.
 int __stdcall FindChargedSkill(struct UNIT * pUnit, int32_t nSkillId, int32_t nSkillLevel, int32_t * pnCharges, struct D2StatListExStrc * * ppStatList);
-// Sets the current charge count of a charged skill on an item. Searches stat lists (flag 0x40) for UNITSTAT_item_charged_skill keyed by nSkillId+nChargeSlot. Clamps nNewChargeCount to [0, maxCharges], packs as (maxCharges*0x100 | newCharges), and writes back via SetStatValueInBaseArraySafe. Recurses into socketed/carried items if not found on the item directly.
+// Sets the current charge count of a charged skill on an item. Searches stat lists (flag 0x40) for STATS_ITEM_CHARGED_SKILL keyed by nSkillId+nChargeSlot. Clamps nNewChargeCount to [0, maxCharges], packs as (maxCharges*0x100 | newCharges), and writes back via SetStatValueInBaseArraySafe. Recurses into socketed/carried items if not found on the item directly.
 BOOL __stdcall SetChargedSkillCharges(struct UNIT * pUnit, int32_t nSkillId, uint32_t nChargeSlot, uint32_t nNewChargeCount);
 int32_t __stdcall GetByTimeAdjustment(int nPackedByTime, uint32_t nPeriodOfDay, int32_t nTimeOfDay, uint32_t * pnTimePeriod, int * pnMinValue, int * pnMaxValue);
 void __stdcall ApplyEtherealBonus(struct UNIT * pItem);
@@ -181,8 +181,8 @@ int32_t __fastcall ApplySocketCount(int32_t nType, struct UNIT * pUnit, struct U
 // - Formula: Sets both to 0 (special flag value)
 // Logic:
 // 1. Determine target item (nContext if non-NULL and its unit type is 4 (UNIT_ITEM), else pItemUnit)
-// 2. Set UNITSTAT_maxdurability = 0
-// 3. Set UNITSTAT_durability = 0
+// 2. Set STATS_MAXDURABILITY = 0
+// 3. Set STATS_DURABILITY = 0
 // Setting durability stats to 0 is the game's way of marking an item as
 // indestructible. The display code interprets 0 durability as "Indestructible"
 // rather than "Broken".
@@ -226,7 +226,7 @@ int32_t __fastcall PropFuncApplyRolledStatAndMaximize(int32_t nType, struct UNIT
 int32_t __fastcall PropertyFuncAllResistances(int32_t nType, struct UNIT * pUnit, struct UNIT * pItemUnit, struct D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, struct UNIT * pContextUnit);
 // Property function for All Maximum Resistances (+X% max fire/light/cold/poison resist). Classic items: 4 independent RNG rolls via sApplyRandomStatValue. Expansion items: single RNG roll from property min/max applied identically to all four max-resist stats via sPropertyFuncSimpleStat. Halts if property data pointer is null.
 int32_t __fastcall PropertyFuncAllMaxResistances(int32_t nType, struct UNIT * pUnit, struct UNIT * pItemUnit, struct D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, struct UNIT * pContextUnit);
-// Item-property callback that rolls and applies minimum-damage stats (UNITSTAT_mindamage, UNITSTAT_secondary_mindamage, UNITSTAT_item_throw_mindamage) to a unit. Reads min/max range from pPropData[8/12], rolls a random value in [min,max] via RandomRandomNumberSelector on the item seed (range is exclusive for older item versions). Looks up the item's Items.txt row to decide which damage stats apply: one-hand vs. two-hand min damage are written separately for weapons; throw-min is applied for throwable weapons or non-weapons. Calls sPropertyFuncSimpleStat for each applicable stat. Halts with an internal error if pPropData is null.
+// Item-property callback that rolls and applies minimum-damage stats (STATS_MINDAMAGE, STATS_SECONDARY_MINDAMAGE, STATS_ITEM_THROW_MINDAMAGE) to a unit. Reads min/max range from pPropData[8/12], rolls a random value in [min,max] via RandomRandomNumberSelector on the item seed (range is exclusive for older item versions). Looks up the item's Items.txt row to decide which damage stats apply: one-hand vs. two-hand min damage are written separately for weapons; throw-min is applied for throwable weapons or non-weapons. Calls sPropertyFuncSimpleStat for each applicable stat. Halts with an internal error if pPropData is null.
 int32_t __fastcall PropertyFuncMinDamage(int32_t nType, struct UNIT * pUnit, struct UNIT * pItemUnit, struct D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, struct UNIT * pContextUnit);
 // Property function for Maximum Damage bonus.
 // Property→Stat Conversion:
@@ -273,7 +273,7 @@ int32_t __fastcall PropertyFuncEnhancedDamage(int32_t nType, struct UNIT * pUnit
 // Property function for +All Skills bonus.
 // Property→Stat Conversion:
 // - Property code: 30? (need to verify dispatch table index)
-// - Target stat: UNITSTAT_item_allskills (0x61)
+// - Target stat: STATS_ITEM_ALLSKILLS (0x61)
 // - Formula: property.min/max → RNG roll → stat value
 // - Classic/Expansion: Both use same path (sApplyRandomStatValue)
 // This is a simple wrapper that applies a randomized value from the property's
@@ -320,16 +320,16 @@ int32_t __fastcall PropertyFuncPackedStat(int32_t nType, struct UNIT * pUnit, st
 // - nModMin: Minimum value (for min stat)
 // - nModMax: Maximum value (for max stat)
 // Two modes based on eStatCode:
-// MODE 1: Physical damage (eStatCode == UNITSTAT_mindamage)
+// MODE 1: Physical damage (eStatCode == STATS_MINDAMAGE)
 // - Applies to weapon damage stats (mindamage/maxdamage pairs)
 // - Handles 1H, 2H, and throwing damage separately
 // - Same weapon-type logic as PropertyFuncMinDamage/MaxDamage
 // - Applies min value to mindamage stat, max value to maxdamage stat
 // MODE 2: Elemental/Poison damage (other stats)
 // - Scales both values (8-bit shift for damage/poison)
-// - Applies min value to base stat (e.g., UNITSTAT_poisonmindam)
-// - Applies max value to base+1 stat (e.g., UNITSTAT_poisonmaxdam = poisonmindam+1)
-// - Special: If poisonmindam, increments UNITSTAT_poison_count
+// - Applies min value to base stat (e.g., STATS_POISONMINDAM)
+// - Applies max value to base+1 stat (e.g., STATS_POISONMAXDAM = poisonmindam+1)
+// - Special: If poisonmindam, increments STATS_POISON_COUNT
 // Examples:
 // - Fire Damage: firemin (+48) → firemax (+49)
 // - Lightning Damage: lightmin (+50) → lightmax (+51)
@@ -339,13 +339,13 @@ int32_t __fastcall PropertyFuncPackedStat(int32_t nType, struct UNIT * pUnit, st
 // This function is why elemental damage properties always have both min and max
 // values - they're applied as a pair to consecutive stats.
 int32_t __fastcall PropertyFuncMinMaxDamagePair(int32_t nType, struct UNIT * pUnit, struct UNIT * pItemUnit, struct D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, struct UNIT * pContextUnit);
-// Applies three consecutive stat values (min, max, length/duration at eUnitStat+0, +1, +2) from a property entry to an item's stat list. Scales each value by stat type, gets or creates the stat list, and optionally negates existing values (remove mode when bClearStat!=0). Increments UNITSTAT_poison_count when base stat is poisonmindam.
+// Applies three consecutive stat values (min, max, length/duration at eUnitStat+0, +1, +2) from a property entry to an item's stat list. Scales each value by stat type, gets or creates the stat list, and optionally negates existing values (remove mode when bClearStat!=0). Increments STATS_POISON_COUNT when base stat is poisonmindam.
 int32_t __fastcall ApplyTripleStat(int32_t nType, struct UNIT * pUnit, struct UNIT * pItemUnit, struct D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, struct UNIT * pContextUnit);
-// Property function for +X to Skill Y bonus. Reads skill ID from pPropEntry+4 and rolls level value from pPropEntry+8/C range (inclusive upper bound for expansion items). Adds UNITSTAT_item_singleskill with skill ID as layer to the item's stat list. Returns 0 if skill ID out of range or stat list unavailable.
+// Property function for +X to Skill Y bonus. Reads skill ID from pPropEntry+4 and rolls level value from pPropEntry+8/C range (inclusive upper bound for expansion items). Adds STATS_ITEM_SINGLESKILL with skill ID as layer to the item's stat list. Returns 0 if skill ID out of range or stat list unavailable.
 int32_t __fastcall PropertyFuncSingleSkillBonus(int32_t nType, struct UNIT * pUnit, struct UNIT * pItemUnit, struct D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, struct UNIT * pContextUnit);
-// Property function for +X to Elemental Skills bonus (e.g. +2 to Fire Skills). Rolls value from property min/max range (inclusive for expansion items), then adds UNITSTAT_item_elemskill with hardcoded layer 1 to the item's stat list. Returns 0 if rolled value is zero or stat list unavailable.
+// Property function for +X to Elemental Skills bonus (e.g. +2 to Fire Skills). Rolls value from property min/max range (inclusive for expansion items), then adds STATS_ITEM_ELEMSKILL with hardcoded layer 1 to the item's stat list. Returns 0 if rolled value is zero or stat list unavailable.
 int32_t __fastcall PropertyFuncElemSkillBonus(int32_t nType, struct UNIT * pUnit, struct UNIT * pItemUnit, struct D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, struct UNIT * pContextUnit);
-// Property function for +X to [Class] Skills bonus (e.g. +2 to Sorceress Skills). Maps property code 0x53-0x57,0xb3-0xb4 to class skill layers 0-6 for UNITSTAT_item_addclassskills. Rolls value from property min/max range.
+// Property function for +X to [Class] Skills bonus (e.g. +2 to Sorceress Skills). Maps property code 0x53-0x57,0xb3-0xb4 to class skill layers 0-6 for STATS_ITEM_ADDCLASSSKILLS. Rolls value from property min/max range.
 int32_t __fastcall PropertyFuncClassSkillsBonus(int32_t nType, struct UNIT * pUnit, struct UNIT * pItemUnit, struct D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, struct UNIT * pContextUnit);
 // No-op property handler: ignores all args and returns 1 (success). Default/placeholder entry in the ItemMods property-function dispatch table for properties with no stat-apply behavior.
 int32_t __fastcall PropertyFuncNoStat(int32_t nType, struct UNIT * pUnit, struct UNIT * pItemUnit, struct D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, struct UNIT * pContextUnit);
@@ -355,7 +355,7 @@ void __stdcall Unknown1(int32_t nUnused1, int32_t nUnused2, int32_t nUnused3);
 struct D2ItemsTxt * __fastcall GetItemsTxtLineWithFallback(struct UNIT * pUnit, struct UNIT * pFallback);
 // Rolls a random integer in [nMin, nMax] using the item's seed (via GetItemSeed for UNIT_ITEM, pUnit->sSeed otherwise). If min==max returns min with no RNG call. Returns the rolled value in EAX.
 int32_t __fastcall RollRandomValue(struct UNIT * pUnit, int32_t nMin, int32_t nMax);
-// Adds a stat to an item's stat list. Validates stat ID against ItemStatCost table, then calls sGetOrCreateStatList to obtain or create the target stat list. Adds the shifted stat value via AddStatValue or D2AddStatToStatsListEx depending on bSet. Special-cases poison (stat 0x3A) to also add/check UNITSTAT_poison_count. Returns nValue (the stat value) on success, 0 on invalid stat or missing stat list.
+// Adds a stat to an item's stat list. Validates stat ID against ItemStatCost table, then calls sGetOrCreateStatList to obtain or create the target stat list. Adds the shifted stat value via AddStatValue or D2AddStatToStatsListEx depending on bSet. Special-cases poison (stat 0x3A) to also add/check STATS_POISON_COUNT. Returns nValue (the stat value) on success, 0 on invalid stat or missing stat list.
 int32_t __fastcall AddStatToItem(struct UNIT * pUnit2, uint32_t dwFlags, struct UNIT * pUnit, struct D2SetsTxtFStrc * pProperty, int32_t bSet, int16_t nStatId, int16_t nSubIndex, int32_t nValue, int32_t nState);
 uint32_t __fastcall AddStatEnhancedIfItem(int32_t nType, struct UNIT * pUnit, struct UNIT * pUnit2, struct D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, struct UNIT * pContextUnit);
 uint32_t __fastcall AddStatEnhancedAlways(uint32_t nType, struct UNIT * pUnit, struct UNIT * pUnit2, struct D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, struct UNIT * pContextUnit);
@@ -373,7 +373,7 @@ uint32_t __fastcall AddStatWithLayerFromParam4(uint32_t nType, struct UNIT * pUn
 uint32_t __fastcall AddSkillTabBonus(uint32_t nType, struct UNIT * pUnit, struct UNIT * pUnit2, struct D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, struct UNIT * pContextUnit);
 // Properties func 11 (att-skill/hit-skill/gethit-skill/kill-skill/death-skill/levelup-skill): resolves the skill level (derived from item level vs. skill req level when <= 0, clamped to max), takes the chance (default 5), and adds the stat with param skill<<6 | level via AddStatToItem. No RNG draw.
 uint32_t __fastcall AddSkillOnEvent(uint32_t nType, struct UNIT * pUnit, struct UNIT * pUnit2, struct D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, uint32_t nRolledValue, int32_t nState, uint32_t dwFlags, struct UNIT * pContextUnit);
-// Sets the socket count on an item unit. Computes the socket cap from the item's grid dimensions (width*height, max 6) and the item's own max socket limit, rolls a random socket count if none supplied, clamps to [1, cap], then sets ITEM_FLAG_SOCKETED and UNITSTAT_item_numsockets on the item. Returns the final socket count, or 0 if the item is invalid or has zero area.
+// Sets the socket count on an item unit. Computes the socket cap from the item's grid dimensions (width*height, max 6) and the item's own max socket limit, rolls a random socket count if none supplied, clamps to [1, cap], then sets ITEM_FLAG_SOCKETED and STATS_ITEM_NUMSOCKETS on the item. Returns the final socket count, or 0 if the item is invalid or has zero area.
 uint32_t __fastcall SetSockets(uint32_t nType, struct UNIT * pUnit, struct UNIT * pUnit2, struct D2SetsTxtFStrc * pProperty, uint32_t nSet, int32_t nStatId, uint32_t nVal, int nRolledValue, int32_t nState, uint32_t dwFlags, struct UNIT * pContextUnit);
 // Item-property applier for "skill charges" / charged-skill modifiers (the prop pointed to by pProperty holds skill id at +4, charge spec at +8, level spec at +0xc). Validates pUnit2 is an item and the skill id is valid. Resolves the granted skill level: explicit value, or derived from (item level - skill req level)/4 +1 (clamped to 1..skill max level), or a negative spec meaning a per-level scaling. Resolves the max charge count (explicit, default 5, or per-skill-level computed), clamped to 1..0xff. Rolls a random initial current-charge count from the item seed (RandomRandomNumberSelector). Then adds the charges stat onto the item's stat list (sGetOrCreateStatList + D2AddStatToStatsListEx), packing current/max charges and the skill id+level into the stat value/param using the itemstatcost shift fields. Returns the max charge count (0 on validation failure).
 uint32_t __fastcall AddSkillCharges(uint32_t nType, struct UNIT * pUnit, struct UNIT * pUnit2, struct D2SetsTxtFStrc * pProperty, uint32_t nSet, int32_t nStatId, uint32_t nVal, uint32_t nRolledValue, int32_t nState, uint32_t dwFlags, struct UNIT * pContextUnit);

@@ -21,8 +21,8 @@ using d2game_units::World;
 constexpr int32_t kSturdyHp = 200000 << 8;
 
 inline void MakeSturdy(UNIT * pUnit) {
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_maxhp, kSturdyHp, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, kSturdyHp, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_MAXHP, kSturdyHp, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_HITPOINTS, kSturdyHp, 0);
 }
 
 inline POINT Coords(UNIT * pUnit) {

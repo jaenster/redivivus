@@ -83,7 +83,7 @@ struct CasterSnapshot {
     int32_t nHp;
     int32_t nMana;
     int nMode;
-    explicit CasterSnapshot(UNIT * p) : nHp(Stat(p, UNITSTAT_hitpoints)), nMana(Stat(p, UNITSTAT_mana)), nMode((int)p->eAnimMode.ePlayerMode) {}
+    explicit CasterSnapshot(UNIT * p) : nHp(Stat(p, STATS_HITPOINTS)), nMana(Stat(p, STATS_MANA)), nMode((int)p->eAnimMode.ePlayerMode) {}
 };
 
 // Runs entry i with a row of its own on pCaster (a player or a skeleton) aimed at a point or at
@@ -116,7 +116,7 @@ bool CastRow(UNIT * pPlayer, UNIT * pCaster, UNIT * pTarget, int i, int nLevel) 
     }
     d2game_units::Tick(3);
     CHECK_FALSE(UnitIsDead(pPlayer));
-    CHECK(Stat(pPlayer, UNITSTAT_hitpoints) <= Stat(pPlayer, UNITSTAT_maxhp));
+    CHECK(Stat(pPlayer, STATS_HITPOINTS) <= Stat(pPlayer, STATS_MAXHP));
     return true;
 }
 
@@ -155,8 +155,8 @@ TEST_CASE("skills4: every skill do-function refuses a skill id past skills.txt a
             continue;
         }
         CHECK(d2game_units::AllUnits() == tUnits);
-        CHECK(Stat(pUnit, UNITSTAT_hitpoints) == tSnap.nHp);
-        CHECK(Stat(pUnit, UNITSTAT_mana) == tSnap.nMana);
+        CHECK(Stat(pUnit, STATS_HITPOINTS) == tSnap.nHp);
+        CHECK(Stat(pUnit, STATS_MANA) == tSnap.nMana);
         CHECK((int)pUnit->eAnimMode.ePlayerMode == tSnap.nMode);
         CHECK(States(pUnit) == aBefore);
         RestoreStates(pUnit, aBefore);

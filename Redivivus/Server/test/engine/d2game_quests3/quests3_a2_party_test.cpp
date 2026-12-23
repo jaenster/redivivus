@@ -160,7 +160,7 @@ TEST_CASE("quests: A2Q6 entering Duriel's lair marks the true tomb for the party
     CHECK_FALSE(Has(pB, QUEST_TheSevenTombs, QUESTSTATE_Step0x05));
 
     Party tParty(pGame, tA.pUnit, tB.pUnit);
-    Act2Move tMoveA(tA, LEVEL_DurielsLair);
+    Act2Move tMoveA(tA, LEVEL_ID_ACT2_DURIELS_LAIR);
     Act2Move tMoveB(tB, LEVEL_RockyWaste);
     REQUIRE((tMoveA.Ok() && tMoveB.Ok()));
 
@@ -214,7 +214,7 @@ TEST_CASE("quests: A2Q6 Duriel's death credits the lair and then the party") {
     A2Q6::PropagateRewardToParty(pGame, tA.pUnit, nullptr);
     CHECK_FALSE(Has(pB, QUEST_TheSevenTombs, QUESTSTATE_JustCompleted));
 
-    Act2Move tMoveA(tA, LEVEL_DurielsLair);
+    Act2Move tMoveA(tA, LEVEL_ID_ACT2_DURIELS_LAIR);
     Act2Move tMoveB(tB, LEVEL_RockyWaste);
     REQUIRE((tMoveA.Ok() && tMoveB.Ok()));
 

@@ -140,7 +140,7 @@ void __fastcall SetInfernoFrames(::UNIT * pUnit, int32_t nTotalFrames) {
 
     eMissilesId eMissileIdB = (eMissilesId)pSkillTxt->cltmissile[2];
     if ((int)eMissileIdB < 0 || (int)eMissileIdB >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
-      eMissileIdB = ~MISSILE_Arrow;
+      eMissileIdB = ~MISSILE_ARROW;
     }
 
     BOOL bGotCoords = Skills::GetCooordinates(pUnit, &nTargetX, &nTargetY);
@@ -244,7 +244,7 @@ BOOL __fastcall CltDoFuncNova(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLv
 
       nBaseVelocity = D2Common::DATATBLS::MissileTbls::CalcVelocity(eMissileId, nSkillLvl);
       nBaseVelocity += (int32_t)D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->cltcalc[0], eSkill, nSkillLvl);
-      Skills::SpawnMissilesAtTarget(pUnit, pUnit, eMissileId, ~MISSILE_Arrow, eSkill, nSkillLvl, nBaseVelocity);
+      Skills::SpawnMissilesAtTarget(pUnit, pUnit, eMissileId, ~MISSILE_ARROW, eSkill, nSkillLvl, nBaseVelocity);
       return 1;
     }
 
@@ -486,8 +486,8 @@ void __fastcall CltCreateBlazeMissile(::UNIT * pUnit) {
       return;
     }
 
-    eD2Skills eSkill = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0);
-    int nSkillLvl = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_level, 0);
+    eD2Skills eSkill = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, STATS_MODIFIERLIST_SKILL, 0);
+    int nSkillLvl = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, STATS_MODIFIERLIST_LEVEL, 0);
     if (!((int)eSkill > 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills)) {
       return;
     }

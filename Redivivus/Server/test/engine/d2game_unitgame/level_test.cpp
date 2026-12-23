@@ -82,13 +82,13 @@ TEST_CASE("unitgame: outside town a player gets hit or blocks by the result flag
 
     // Block (0x10) starts mode 9 and stamps the block frame, unless the last block is still within
     // the faster-block-rate recovery (rate / 8 + 15 frames).
-    D2Common::Stats::StatsEx::SetUnitStat(p, UNITSTAT_lastblockframe, (int32_t)pGame->dwGameFrame - 100, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(p, UNITSTAT_item_fasterblockrate, 0, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(p, STATS_LASTBLOCKFRAME, (int32_t)pGame->dwGameFrame - 100, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(p, STATS_ITEM_FASTERBLOCKRATE, 0, 0);
     D2Common::Units::ChangeAnimMode(p, PMODE_NEUTRAL);
     D2DamageStrc b = Hit(0x10, 0);
     Dmg::GetHitCalculation(pGame, pMon, p, &b);
     CHECK(PlayerMode(p) == PMODE_BLOCK);
-    CHECK(Stat(p, UNITSTAT_lastblockframe) == (int32_t)pGame->dwGameFrame);
+    CHECK(Stat(p, STATS_LASTBLOCKFRAME) == (int32_t)pGame->dwGameFrame);
     D2Common::Units::ChangeAnimMode(p, PMODE_NEUTRAL);
     Dmg::GetHitCalculation(pGame, pMon, p, &b);
     CHECK(PlayerMode(p) == PMODE_NEUTRAL);
@@ -122,10 +122,10 @@ TEST_CASE("unitgame: a player's life and mana leech scale by percent, the victim
     REQUIRE(pDiff != nullptr);
     // The physical damage is first cut to the victim's life, so the zombie gets plenty.
     const int32_t nPhys = 1000 << 8;
-    D2Common::Stats::StatsEx::SetUnitStat(pMon, UNITSTAT_maxhp, 2000 << 8, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pMon, UNITSTAT_hitpoints, 2000 << 8, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(p, UNITSTAT_hitpoints, 1 << 8, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(p, UNITSTAT_mana, 0, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pMon, STATS_MAXHP, 2000 << 8, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pMon, STATS_HITPOINTS, 2000 << 8, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(p, STATS_HITPOINTS, 1 << 8, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(p, STATS_MANA, 0, 0);
     const int32_t nMaxHp = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(p);
     const int32_t nMaxMana = D2Common::Stats::StatsEx::GetMaxManaFromUnit(p);
     D2DamageStrc d;
@@ -154,9 +154,9 @@ TEST_CASE("unitgame: a player's life and mana leech scale by percent, the victim
         nLife = nLife < nMaxHp - (1 << 8) ? nLife : nMaxHp - (1 << 8);
         nMana = nMana < nMaxMana ? nMana : nMaxMana;
         REQUIRE(nLife > 0);
-        CHECK(Stat(p, UNITSTAT_hitpoints) == (1 << 8) + nLife);
-        CHECK(Stat(p, UNITSTAT_mana) == nMana);
+        CHECK(Stat(p, STATS_HITPOINTS) == (1 << 8) + nLife);
+        CHECK(Stat(p, STATS_MANA) == nMana);
     }
-    D2Common::Stats::StatsEx::SetUnitStat(p, UNITSTAT_hitpoints, nMaxHp, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(p, STATS_HITPOINTS, nMaxHp, 0);
     Level::InitLevel(pGame, p, LEVEL_RogueEncampment, 0);
 }

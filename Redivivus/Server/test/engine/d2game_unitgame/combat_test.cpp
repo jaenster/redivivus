@@ -102,12 +102,12 @@ TEST_CASE("unitgame: a monster's resistances scale each element and 100 makes it
     UNITS_TEST_REQUIRE_WORLD();
     Pair t(0xc001);
     REQUIRE(t.Ok());
-    SetStat(t.pVictim, UNITSTAT_damageresist, 10);
-    SetStat(t.pVictim, UNITSTAT_fireresist, 25);
-    SetStat(t.pVictim, UNITSTAT_coldresist, 100);
-    SetStat(t.pVictim, UNITSTAT_lightresist, -50);
-    SetStat(t.pVictim, UNITSTAT_magicresist, 150);
-    SetStat(t.pVictim, UNITSTAT_poisonresist, -250);
+    SetStat(t.pVictim, STATS_DAMAGERESIST, 10);
+    SetStat(t.pVictim, STATS_FIRERESIST, 25);
+    SetStat(t.pVictim, STATS_COLDRESIST, 100);
+    SetStat(t.pVictim, STATS_LIGHTRESIST, -50);
+    SetStat(t.pVictim, STATS_MAGICRESIST, 150);
+    SetStat(t.pVictim, STATS_POISONRESIST, -250);
     D2DamageStrc d = NoDamage();
     d.dwPhysDamage = 1000;
     d.dwFireDmg = 1000;
@@ -134,14 +134,14 @@ TEST_CASE("unitgame: damage reduction comes off before resistance, absorb after 
     UNITS_TEST_REQUIRE_WORLD();
     Pair t(0xc002);
     REQUIRE(t.Ok());
-    SetStat(t.pVictim, UNITSTAT_normal_damage_reduction, 1);
-    SetStat(t.pVictim, UNITSTAT_magic_damage_reduction, 2);
-    SetStat(t.pVictim, UNITSTAT_fireresist, 50);
-    SetStat(t.pVictim, UNITSTAT_item_absorbfire_percent, 30);
-    SetStat(t.pVictim, UNITSTAT_lightresist, 0);
-    SetStat(t.pVictim, UNITSTAT_item_absorblight_percent, 90);
-    SetStat(t.pVictim, UNITSTAT_coldresist, 0);
-    SetStat(t.pVictim, UNITSTAT_item_absorbcold, 3);
+    SetStat(t.pVictim, STATS_NORMAL_DAMAGE_REDUCTION, 1);
+    SetStat(t.pVictim, STATS_MAGIC_DAMAGE_REDUCTION, 2);
+    SetStat(t.pVictim, STATS_FIRERESIST, 50);
+    SetStat(t.pVictim, STATS_ITEM_ABSORBFIRE_PERCENT, 30);
+    SetStat(t.pVictim, STATS_LIGHTRESIST, 0);
+    SetStat(t.pVictim, STATS_ITEM_ABSORBLIGHT_PERCENT, 90);
+    SetStat(t.pVictim, STATS_COLDRESIST, 0);
+    SetStat(t.pVictim, STATS_ITEM_ABSORBCOLD, 3);
     D2DamageStrc d = NoDamage();
     d.dwPhysDamage = 1000;
     d.dwFireDmg = 2048;
@@ -163,9 +163,9 @@ TEST_CASE("unitgame: a bypass hit ignores positive resistance and the damage red
     UNITS_TEST_REQUIRE_WORLD();
     Pair t(0xc003);
     REQUIRE(t.Ok());
-    SetStat(t.pVictim, UNITSTAT_fireresist, 60);
-    SetStat(t.pVictim, UNITSTAT_lightresist, -20);
-    SetStat(t.pVictim, UNITSTAT_magic_damage_reduction, 2);
+    SetStat(t.pVictim, STATS_FIRERESIST, 60);
+    SetStat(t.pVictim, STATS_LIGHTRESIST, -20);
+    SetStat(t.pVictim, STATS_MAGIC_DAMAGE_REDUCTION, 2);
     // Skeletons are undead: hit flag 0x100 bypasses for undead, 0x400 only for neither undead nor demon.
     for (int nFlags : {0x100, 0x400}) {
         CAPTURE(nFlags);
@@ -189,13 +189,13 @@ TEST_CASE("unitgame: a player's resistances are capped at 75 plus max resist, ne
     TestPlayer tP(0, "ResistAma");
     REQUIRE(tP.Ok());
     UNIT * p = tP.pUnit;
-    SetStat(p, UNITSTAT_fireresist, 90);
-    SetStat(p, UNITSTAT_maxfireresist, 0);
-    SetStat(p, UNITSTAT_coldresist, 90);
-    SetStat(p, UNITSTAT_maxcoldresist, 10);
-    SetStat(p, UNITSTAT_lightresist, 120);
-    SetStat(p, UNITSTAT_maxlightresist, 40);
-    SetStat(p, UNITSTAT_damageresist, 80);
+    SetStat(p, STATS_FIRERESIST, 90);
+    SetStat(p, STATS_MAXFIRERESIST, 0);
+    SetStat(p, STATS_COLDRESIST, 90);
+    SetStat(p, STATS_MAXCOLDRESIST, 10);
+    SetStat(p, STATS_LIGHTRESIST, 120);
+    SetStat(p, STATS_MAXLIGHTRESIST, 40);
+    SetStat(p, STATS_DAMAGERESIST, 80);
     D2DamageStrc d = NoDamage();
     d.dwPhysDamage = 1000;
     d.dwFireDmg = 1000;
@@ -216,20 +216,20 @@ TEST_CASE("unitgame: applied damage takes the total off life and a lethal hit se
     Pair t(0xc004);
     REQUIRE(t.Ok());
     ::SGAMEDATA * pGame = GetWorld()->pGame;
-    SetStat(t.pVictim, UNITSTAT_hitpoints, 40 << 8);
+    SetStat(t.pVictim, STATS_HITPOINTS, 40 << 8);
     D2DamageStrc d = NoDamage();
     d.wResultFlags = 1;
     d.dwPhysDamage = 10 << 8;
     d.dwDmgTotal = 10 << 8;
     Dmg::DamageApplyDamageToUnit(pGame, t.pAttacker, t.pVictim, 0, &d);
-    CHECK(Stat(t.pVictim, UNITSTAT_hitpoints) == 30 << 8);
+    CHECK(Stat(t.pVictim, STATS_HITPOINTS) == 30 << 8);
     CHECK((d.wResultFlags & 2) == 0);
     // Less than one point (256) left is zero, and the hit is lethal.
     D2DamageStrc k = NoDamage();
     k.wResultFlags = 1;
     k.dwDmgTotal = (30 << 8) - 100;
     Dmg::DamageApplyDamageToUnit(pGame, t.pAttacker, t.pVictim, 0, &k);
-    CHECK(Stat(t.pVictim, UNITSTAT_hitpoints) == 0);
+    CHECK(Stat(t.pVictim, STATS_HITPOINTS) == 0);
     CHECK((k.wResultFlags & 2) != 0);
 }
 
@@ -238,13 +238,13 @@ TEST_CASE("unitgame: damage on a unit of the attacker's own side is refused") {
     Pair t(0xc005);
     REQUIRE(t.Ok());
     SUnit::SetAlignment(t.pVictim, 0, 0);
-    const int32_t nHp = Stat(t.pVictim, UNITSTAT_hitpoints);
+    const int32_t nHp = Stat(t.pVictim, STATS_HITPOINTS);
     D2DamageStrc d = NoDamage();
     d.wResultFlags = 3;
     d.dwDmgTotal = 5 << 8;
     Dmg::DamageApplyDamageToUnit(GetWorld()->pGame, t.pAttacker, t.pVictim, 0, &d);
     // CheckIfCanAttackTarget fails: result bits 1 and 2 cleared, life untouched.
-    CHECK(Stat(t.pVictim, UNITSTAT_hitpoints) == nHp);
+    CHECK(Stat(t.pVictim, STATS_HITPOINTS) == nHp);
     CHECK((d.wResultFlags & 3) == 0);
 }
 
@@ -253,9 +253,9 @@ TEST_CASE("unitgame: poison, burning, stun and cold hits put their states on the
     Pair t(0xc006);
     REQUIRE(t.Ok());
     ::SGAMEDATA * pGame = GetWorld()->pGame;
-    SetStat(t.pVictim, UNITSTAT_hitpoints, 500 << 8);
-    SetStat(t.pVictim, UNITSTAT_maxhp, 500 << 8);
-    const int32_t nRegen = Current(t.pVictim, UNITSTAT_hpregen);
+    SetStat(t.pVictim, STATS_HITPOINTS, 500 << 8);
+    SetStat(t.pVictim, STATS_MAXHP, 500 << 8);
+    const int32_t nRegen = Current(t.pVictim, STATS_HPREGEN);
     D2DamageStrc d = NoDamage();
     d.wResultFlags = 1;
     d.dwPoisDamage = 20;
@@ -271,21 +271,21 @@ TEST_CASE("unitgame: poison, burning, stun and cold hits put their states on the
     // skeleton1 has a velocity (monstats.txt Velocity 3) and is no boss, so the stun lands.
     CHECK(HasState(t.pVictim, UNIT_STATE_STUNNED));
     // The poison and burn stat lists drain life: hpregen -20 and -30 on top of the monster's own.
-    CHECK(Current(t.pVictim, UNITSTAT_hpregen) == nRegen - 50);
+    CHECK(Current(t.pVictim, STATS_HPREGEN) == nRegen - 50);
     // A stronger poison hit extends the list and replaces its drain with -40 (poison does not stack).
     D2DamageStrc e = NoDamage();
     e.wResultFlags = 1;
     e.dwPoisDamage = 40;
     e.dwPoisLength = 80;
     Dmg::DamageApplyDamageToUnit(pGame, t.pAttacker, t.pVictim, 0, &e);
-    CHECK(Current(t.pVictim, UNITSTAT_hpregen) == nRegen - 70);
+    CHECK(Current(t.pVictim, STATS_HPREGEN) == nRegen - 70);
     // A weaker one changes nothing.
     D2DamageStrc w = NoDamage();
     w.wResultFlags = 1;
     w.dwPoisDamage = 5;
     w.dwPoisLength = 10;
     Dmg::DamageApplyDamageToUnit(pGame, t.pAttacker, t.pVictim, 0, &w);
-    CHECK(Current(t.pVictim, UNITSTAT_hpregen) == nRegen - 70);
+    CHECK(Current(t.pVictim, STATS_HPREGEN) == nRegen - 70);
     // Once the lengths run out the states expire through the timers.
     Tick(120);
     UNIT * pVictim = FindMonster(t.pVictim->dwId);
@@ -319,19 +319,19 @@ TEST_CASE("unitgame: the to-hit roll stays within its 5 and 95 percent bounds") 
     REQUIRE(t.Ok());
     // Monster attacker: rating = tohit + 5 * dex. A huge rating against no defense is capped at 95%,
     // no rating against a huge defense floors at 5% (DamageRollAttackHit's clamp).
-    SetStat(t.pAttacker, UNITSTAT_level, 10);
-    SetStat(t.pVictim, UNITSTAT_level, 10);
-    SetStat(t.pAttacker, UNITSTAT_dexterity, 0);
-    SetStat(t.pAttacker, UNITSTAT_tohit, 100000);
-    SetStat(t.pVictim, UNITSTAT_armorclass, 0);
+    SetStat(t.pAttacker, STATS_LEVEL, 10);
+    SetStat(t.pVictim, STATS_LEVEL, 10);
+    SetStat(t.pAttacker, STATS_DEXTERITY, 0);
+    SetStat(t.pAttacker, STATS_TOHIT, 100000);
+    SetStat(t.pVictim, STATS_ARMORCLASS, 0);
     int nHits = 0;
     for (int i = 0; i < 2000; i++) {
         nHits += Dmg::DamageRollAttackHit(t.pAttacker, t.pVictim, 0, 0) ? 1 : 0;
     }
     CHECK(nHits > 1800);
     CHECK(nHits < 1980);
-    SetStat(t.pAttacker, UNITSTAT_tohit, 0);
-    SetStat(t.pVictim, UNITSTAT_armorclass, 100000);
+    SetStat(t.pAttacker, STATS_TOHIT, 0);
+    SetStat(t.pVictim, STATS_ARMORCLASS, 100000);
     nHits = 0;
     for (int i = 0; i < 2000; i++) {
         nHits += Dmg::DamageRollAttackHit(t.pAttacker, t.pVictim, 0, 1) ? 1 : 0;
@@ -346,10 +346,10 @@ TEST_CASE("unitgame: rolled damage ranges stay inside their bounds and scale by 
     UNITS_TEST_REQUIRE_WORLD();
     Pair t(0xc009);
     REQUIRE(t.Ok());
-    SetStat(t.pAttacker, UNITSTAT_damagepercent, 0);
-    SetStat(t.pAttacker, UNITSTAT_item_mindamage_percent, 0);
-    SetStat(t.pAttacker, UNITSTAT_item_maxdamage_percent, 0);
-    SetStat(t.pAttacker, UNITSTAT_item_normaldamage, 0);
+    SetStat(t.pAttacker, STATS_DAMAGEPERCENT, 0);
+    SetStat(t.pAttacker, STATS_ITEM_MINDAMAGE_PERCENT, 0);
+    SetStat(t.pAttacker, STATS_ITEM_MAXDAMAGE_PERCENT, 0);
+    SetStat(t.pAttacker, STATS_ITEM_NORMALDAMAGE, 0);
     for (int i = 0; i < 200; i++) {
         const uint32_t n = Dmg::DamageCalcPhysicalDamage(t.pAttacker, 0, nullptr, 10 << 8, 20 << 8, 0, 0, 0x80);
         CHECK(n >= (10u << 8));
@@ -379,8 +379,8 @@ TEST_CASE("unitgame: a queued melee hit is resolved from the combat list and the
     Pair t(0xc00a, 1);
     REQUIRE(t.Ok());
     ::SGAMEDATA * pGame = GetWorld()->pGame;
-    SetStat(t.pVictim, UNITSTAT_hitpoints, 50 << 8);
-    SetStat(t.pVictim, UNITSTAT_damageresist, 0);
+    SetStat(t.pVictim, STATS_HITPOINTS, 50 << 8);
+    SetStat(t.pVictim, STATS_DAMAGERESIST, 0);
     D2DamageStrc d = NoDamage();
     // Result bit 1 (hit), hit flag 2 (damage already rolled: no offensive calculation).
     d.wResultFlags = 1;
@@ -395,11 +395,11 @@ TEST_CASE("unitgame: a queued melee hit is resolved from the combat list and the
     CHECK(pEntry->dwDmgTotal == 12 << 8);
     CHECK(Dmg::Unknown1(t.pAttacker, t.pVictim) == 1);
     CHECK(Dmg::DamageFindCombatEntry(t.pVictim, t.pAttacker) == nullptr);
-    CHECK(Stat(t.pVictim, UNITSTAT_hitpoints) == 50 << 8);
+    CHECK(Stat(t.pVictim, STATS_HITPOINTS) == 50 << 8);
 
     Dmg::DamageProcessCombatQueueEntry(pGame, t.pAttacker, t.pVictim, 0);
     CHECK(Dmg::DamageFindCombatEntry(t.pAttacker, t.pVictim) == nullptr);
-    CHECK(Stat(t.pVictim, UNITSTAT_hitpoints) == 38 << 8);
+    CHECK(Stat(t.pVictim, STATS_HITPOINTS) == 38 << 8);
 }
 
 TEST_CASE("unitgame: a lethal queued hit kills the victim and FreeCombat drops the attacker's entries") {
@@ -407,8 +407,8 @@ TEST_CASE("unitgame: a lethal queued hit kills the victim and FreeCombat drops t
     Pair t(0xc00b, 1);
     REQUIRE(t.Ok());
     ::SGAMEDATA * pGame = GetWorld()->pGame;
-    SetStat(t.pVictim, UNITSTAT_hitpoints, 5 << 8);
-    SetStat(t.pVictim, UNITSTAT_damageresist, 0);
+    SetStat(t.pVictim, STATS_HITPOINTS, 5 << 8);
+    SetStat(t.pVictim, STATS_DAMAGERESIST, 0);
     D2DamageStrc d = NoDamage();
     d.wResultFlags = 1;
     d.dwHitFlags = 2;
@@ -417,7 +417,7 @@ TEST_CASE("unitgame: a lethal queued hit kills the victim and FreeCombat drops t
     // More damage than life (both rounded down to whole points) marks the queued hit lethal.
     CHECK((d.wResultFlags & 2) != 0);
     Dmg::DamageProcessCombatQueueEntry(pGame, t.pAttacker, t.pVictim, 0);
-    CHECK(Stat(t.pVictim, UNITSTAT_hitpoints) == 0);
+    CHECK(Stat(t.pVictim, STATS_HITPOINTS) == 0);
     // GetHitCalculation kills a monster on the lethal flag.
     CHECK(t.pVictim->eAnimMode.eMonsterMode == MMODE_DEATH);
 
@@ -443,8 +443,8 @@ TEST_CASE("unitgame: the melee hit check needs a hostile target in melee range")
     Pair tNear(0xc00d, 1);
     REQUIRE(tNear.Ok());
     ::SGAMEDATA * pGame = GetWorld()->pGame;
-    SetStat(tNear.pAttacker, UNITSTAT_tohit, 100000);
-    SetStat(tNear.pVictim, UNITSTAT_armorclass, 0);
+    SetStat(tNear.pAttacker, STATS_TOHIT, 100000);
+    SetStat(tNear.pVictim, STATS_ARMORCLASS, 0);
     int nHits = 0;
     for (int i = 0; i < 50; i++) {
         const uint16_t w = Dmg::DamageCalcHitCheck(pGame, tNear.pAttacker, tNear.pVictim, 0, 0);
@@ -470,23 +470,23 @@ TEST_CASE("unitgame: DamageSetUnitToLevel grants the experience.txt row of the t
     TestPlayer tP(0, "LevelAma");
     REQUIRE(tP.Ok());
     UNIT * p = tP.pUnit;
-    REQUIRE(Stat(p, UNITSTAT_level) == 1);
-    const int32_t nStatPts = Stat(p, UNITSTAT_statpts);
-    const int32_t nSkills = Stat(p, UNITSTAT_newskills);
+    REQUIRE(Stat(p, STATS_LEVEL) == 1);
+    const int32_t nStatPts = Stat(p, STATS_STATPTS);
+    const int32_t nSkills = Stat(p, STATS_NEWSKILLS);
     Dmg::DamageSetUnitToLevel(tP.pGame, p, 10);
     // 0057eb10 passes the target level to ExperienceGetLineLevel, which reads experience.txt row
     // "10" (72144); 72144 is the threshold of level 11 (row "10"), so the player is level 11.
-    CHECK((uint32_t)Stat(p, UNITSTAT_experience) == 72144u);
-    CHECK(Stat(p, UNITSTAT_level) == 11);
+    CHECK((uint32_t)Stat(p, STATS_EXPERIENCE) == 72144u);
+    CHECK(Stat(p, STATS_LEVEL) == 11);
     // PlayerStatsLevelUp: charstats.txt Amazon StatPerLevel 5 per level gained, one skill point each.
-    CHECK(Stat(p, UNITSTAT_statpts) == nStatPts + 5 * 10);
-    CHECK(Stat(p, UNITSTAT_newskills) == nSkills + 10);
+    CHECK(Stat(p, STATS_STATPTS) == nStatPts + 5 * 10);
+    CHECK(Stat(p, STATS_NEWSKILLS) == nSkills + 10);
     // nextexp is row "11" (90180); lastexp the gain.
-    CHECK((uint32_t)Stat(p, UNITSTAT_nextexp) == 90180u);
-    CHECK((uint32_t)Stat(p, UNITSTAT_lastexp) == 72144u);
+    CHECK((uint32_t)Stat(p, STATS_NEXTEXP) == 90180u);
+    CHECK((uint32_t)Stat(p, STATS_LASTEXP) == 72144u);
     // A lower target does nothing.
     Dmg::DamageSetUnitToLevel(tP.pGame, p, 5);
-    CHECK(Stat(p, UNITSTAT_level) == 11);
+    CHECK(Stat(p, STATS_LEVEL) == 11);
 }
 
 TEST_CASE("unitgame: awarded experience stops at the level 99 threshold") {
@@ -495,16 +495,16 @@ TEST_CASE("unitgame: awarded experience stops at the level 99 threshold") {
     REQUIRE(tP.Ok());
     UNIT * p = tP.pUnit;
     Dmg::DamageAwardKillExperience(tP.pGame, p, 400);
-    CHECK(Stat(p, UNITSTAT_experience) == 400);
-    CHECK(Stat(p, UNITSTAT_level) == 1);
+    CHECK(Stat(p, STATS_EXPERIENCE) == 400);
+    CHECK(Stat(p, STATS_LEVEL) == 1);
     Dmg::DamageAwardKillExperience(tP.pGame, p, 100);
     // experience.txt row "1": 500 reaches level 2.
-    CHECK(Stat(p, UNITSTAT_level) == 2);
+    CHECK(Stat(p, STATS_LEVEL) == 2);
     // experience.txt row "98", 3520485254, is the most a character holds.
-    SetStat(p, UNITSTAT_experience, (int32_t)(3520485254u - 10));
+    SetStat(p, STATS_EXPERIENCE, (int32_t)(3520485254u - 10));
     Dmg::DamageAwardKillExperience(tP.pGame, p, 1000);
-    CHECK((uint32_t)Stat(p, UNITSTAT_experience) == 3520485254u);
-    CHECK(Stat(p, UNITSTAT_lastexp) == 10);
+    CHECK((uint32_t)Stat(p, STATS_EXPERIENCE) == 3520485254u);
+    CHECK(Stat(p, STATS_LASTEXP) == 10);
 }
 
 TEST_CASE("unitgame: a solo kill gives the victim's experience at an equal level") {
@@ -517,17 +517,17 @@ TEST_CASE("unitgame: a solo kill gives the victim's experience at an equal level
     const int nY = D2Common::Units::GetYPosFromDynamicPathUnit(tP.pUnit);
     UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(tP.pGame, pRoom, kSkeleton, nX + 3, nY, MMODE_NEUTRAL);
     REQUIRE(pMon != nullptr);
-    SetStat(pMon, UNITSTAT_level, 1);
-    SetStat(pMon, UNITSTAT_experience, 300);
+    SetStat(pMon, STATS_LEVEL, 1);
+    SetStat(pMon, STATS_EXPERIENCE, 300);
     REQUIRE(D2Game::UNIT::SUnit::GetPartyId(tP.pUnit) == 0xffff);
     Dmg::KillExperience(tP.pGame, tP.pUnit, pMon);
     // Equal levels: no level penalty (0x100 of 0x100), experience.txt ExpRatio 1024 of 1024 at
     // level 1, no +experience stat: the victim's 300.
-    CHECK(Stat(tP.pUnit, UNITSTAT_experience) == 300);
+    CHECK(Stat(tP.pUnit, STATS_EXPERIENCE) == 300);
     // No experience stat, nothing; a victim's experience is never given to a monster killer.
-    SetStat(pMon, UNITSTAT_experience, 0);
+    SetStat(pMon, STATS_EXPERIENCE, 0);
     Dmg::KillExperience(tP.pGame, tP.pUnit, pMon);
-    CHECK(Stat(tP.pUnit, UNITSTAT_experience) == 300);
+    CHECK(Stat(tP.pUnit, STATS_EXPERIENCE) == 300);
     tScope.FreeAdded();
 }
 
@@ -556,13 +556,13 @@ TEST_CASE("unitgame: a party kill shares 1 + 89/256 per extra member by level") 
         const int nY = D2Common::Units::GetYPosFromDynamicPathUnit(tA.pUnit);
         UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(pGame, pRoom, kSkeleton, nX + 2, nY, MMODE_NEUTRAL);
         REQUIRE(pMon != nullptr);
-        SetStat(pMon, UNITSTAT_level, 1);
-        SetStat(pMon, UNITSTAT_experience, 1000);
+        SetStat(pMon, STATS_LEVEL, 1);
+        SetStat(pMon, STATS_EXPERIENCE, 1000);
         Dmg::KillExperience(pGame, tA.pUnit, pMon);
         // sPartyShareExperience: 1000 + 89 * 1000 * 1 / 256 = 1347, each level-1 member gets
         // 1 * 1347 / 2 = 673 (the float share truncated).
-        CHECK(Stat(tA.pUnit, UNITSTAT_experience) == 673);
-        CHECK(Stat(tB.pUnit, UNITSTAT_experience) == 673);
+        CHECK(Stat(tA.pUnit, STATS_EXPERIENCE) == 673);
+        CHECK(Stat(tB.pUnit, STATS_EXPERIENCE) == 673);
     }
     Party::RemoveUnitFromParty(pGame, tB.pUnit);
     CHECK(Party::GetPartyIdFromUnit(pGame, tB.pUnit) == -1);
@@ -580,10 +580,10 @@ TEST_CASE("unitgame: a player's kill awards experience and starts the monster's 
     const int nY = D2Common::Units::GetYPosFromDynamicPathUnit(tP.pUnit);
     UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(tP.pGame, pRoom, kSkeleton, nX + 2, nY + 1, MMODE_NEUTRAL);
     REQUIRE(pMon != nullptr);
-    SetStat(pMon, UNITSTAT_level, 1);
-    SetStat(pMon, UNITSTAT_experience, 77);
+    SetStat(pMon, STATS_LEVEL, 1);
+    SetStat(pMon, STATS_EXPERIENCE, 77);
     Dmg::KillMonster(tP.pGame, pMon, tP.pUnit, 1);
     CHECK(pMon->eAnimMode.eMonsterMode == MMODE_DEATH);
-    CHECK(Stat(tP.pUnit, UNITSTAT_experience) == 77);
+    CHECK(Stat(tP.pUnit, STATS_EXPERIENCE) == 77);
     tScope.FreeAdded();
 }

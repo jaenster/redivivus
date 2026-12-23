@@ -48,7 +48,7 @@ TEST_CASE("d2game items3: a red portal leads where its level's pair is") {
     const Link aLinks[] = {
         {LEVEL_ArcaneSanctuary, LEVEL_CanyonOfTheMagi},
         {LEVEL_CanyonOfTheMagi, LEVEL_ArcaneSanctuary},
-        {LEVEL_Abaddon, LEVEL_FrigidHighlands},
+        {LEVEL_Abaddon, LEVEL_ID_ACT5_BARRICADE_1},
         {LEVEL_PitOfAcheron, LEVEL_ArreatPlateau},
         {LEVEL_InfernalPit, LEVEL_FrozenTundra},
     };
@@ -67,8 +67,8 @@ TEST_CASE("d2game items3: a red portal leads where its level's pair is") {
     if (eTomb > 0) {
         UNIT * pTomb = SpawnIn(pGame, eTomb);
         REQUIRE(pTomb != nullptr);
-        CHECK(pTomb->uTypeData.pUnitDataObject->nShrineId == LEVEL_DurielsLair);
-        UNIT * pLair = SpawnIn(pGame, LEVEL_DurielsLair);
+        CHECK(pTomb->uTypeData.pUnitDataObject->nShrineId == LEVEL_ID_ACT2_DURIELS_LAIR);
+        UNIT * pLair = SpawnIn(pGame, LEVEL_ID_ACT2_DURIELS_LAIR);
         if (pLair) {
             CHECK(pLair->uTypeData.pUnitDataObject->nShrineId == eTomb);
         }
@@ -81,7 +81,7 @@ TEST_CASE("d2game items3: an Act V red portal opens its far end one frame later"
     UnitScope tScope;
     // Frigid Highlands -> Abaddon, Arreat Plateau -> Pit of Acheron, Frozen Tundra -> Infernal Pit.
     const Link aLinks[] = {
-        {LEVEL_FrigidHighlands, LEVEL_Abaddon},
+        {LEVEL_ID_ACT5_BARRICADE_1, LEVEL_Abaddon},
         {LEVEL_ArreatPlateau, LEVEL_PitOfAcheron},
         {LEVEL_FrozenTundra, LEVEL_InfernalPit},
     };

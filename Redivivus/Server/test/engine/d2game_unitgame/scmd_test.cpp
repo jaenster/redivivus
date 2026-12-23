@@ -67,7 +67,7 @@ TEST_CASE("unitgame: the move-to-point packet carries the destination, path type
     pPath->bDistMax = 17;
     pPath->dwPathPoints = 2;
     pPath->PathPoints[1] = D2PathPointStrc(0x1234, 0x2345);
-    D2Common::Stats::StatsEx::SetUnitStat(s.pMon, UNITSTAT_velocitypercent, 40000, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(s.pMon, STATS_VELOCITYPERCENT, 40000, 0);
     s.tP.Drain();
 
     // A walk (path type 0) goes out as given: [0x67][guid][move][x][y][step][hitclass=0][type][velocity][maxdist].
@@ -94,7 +94,7 @@ TEST_CASE("unitgame: the move-to-point packet carries the destination, path type
     CHECK(ReadU16(&p[6]) == 0x1234);
     CHECK(ReadU16(&p[8]) == 0x2345);
     pPath->eType = 8;
-    D2Common::Stats::StatsEx::SetUnitStat(s.pMon, UNITSTAT_velocitypercent, -40000, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(s.pMon, STATS_VELOCITYPERCENT, -40000, 0);
     SCmd::SendUnitChangeMonsterXYPath(s.tP.pClient, 0x67, s.pMon->dwId, 2, 100, 200, 9);
     p = FindPacket(s.tP.Drain(), 0x67, 0x10);
     REQUIRE(p.size() == 0x10);
@@ -104,7 +104,7 @@ TEST_CASE("unitgame: the move-to-point packet carries the destination, path type
 
     // The extended form carries the caller's distance, hit class and hp byte instead of the max distance.
     pPath->eType = 6;
-    D2Common::Stats::StatsEx::SetUnitStat(s.pMon, UNITSTAT_velocitypercent, 25, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(s.pMon, STATS_VELOCITYPERCENT, 25, 0);
     SCmd::SendUnitChangeMonsterXYPathEx(s.tP.pClient, 0x67, s.pMon->dwId, 3, 100, 200, 4, 0x60, 0x21);
     p = FindPacket(s.tP.Drain(), 0x67, 0x10);
     REQUIRE(p.size() == 0x10);
@@ -120,7 +120,7 @@ TEST_CASE("unitgame: the move-to-point packet carries the destination, path type
     SCmd::SendUnitChangeMonsterXYPath(s.tP.pClient, 0x67, 0x7ffffff0u, 2, 100, 200, 9);
     SCmd::SendUnitChangeMonsterXYPathEx(s.tP.pClient, 0x67, 0x7ffffff0u, 2, 100, 200, 9, 0, 0);
     CHECK(s.tP.Drain().empty());
-    D2Common::Stats::StatsEx::SetUnitStat(s.pMon, UNITSTAT_velocitypercent, 0, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(s.pMon, STATS_VELOCITYPERCENT, 0, 0);
 }
 
 TEST_CASE("unitgame: the move-to-unit packet carries the target and the monster's own position") {
@@ -248,7 +248,7 @@ TEST_CASE("unitgame: a unit's pending flags flush as warp and life packets to a 
     CHECK(p[6] == 0x13);
     CHECK(p[7] == 0x0a);
     CHECK(p[8] == 127);
-    CHECK(Stat(pMon, UNITSTAT_last_sent_hp_pct) == 128);
+    CHECK(Stat(pMon, STATS_LAST_SENT_HP_PCT) == 128);
     pMon->eUnitFlags = nFlags;
     pMon->eUnitFlagsEx = nFlagsEx;
     pMon->dwLastHitClass = nHitClass;

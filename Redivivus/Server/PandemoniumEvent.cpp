@@ -73,7 +73,7 @@ int32_t Roll(UNIT * pUnit, int32_t nLimit) {
 
 eD2LevelId LevelOf(UNIT * pUnit) {
     ROOM * pRoom = Units::UnitGetRoom(pUnit);
-    return pRoom ? D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom) : LEVEL_None;
+    return pRoom ? D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom) : LEVEL_ID_NONE;
 }
 
 // The monsters in the rooms around pCentre, by kind.

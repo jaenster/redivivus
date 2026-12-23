@@ -197,7 +197,7 @@ struct PathGuard {
 
 void CheckWorld(UNIT * pPlayer) {
     CHECK_FALSE(UnitIsDead(pPlayer));
-    CHECK(Stat(pPlayer, UNITSTAT_hitpoints) <= Stat(pPlayer, UNITSTAT_maxhp));
+    CHECK(Stat(pPlayer, STATS_HITPOINTS) <= Stat(pPlayer, STATS_MAXHP));
 }
 
 }  // namespace skills4_stsweep
@@ -321,10 +321,10 @@ TEST_CASE("skills4: every item event function refuses a skill id past skills.txt
             if (nVariant == 0) {
                 // A skill id past the table: nothing new in the world, the target's life as it was.
                 const UnitSet tUnits = d2game_units::AllUnits();
-                const int32_t nHp = Stat(pMonster, UNITSTAT_hitpoints);
+                const int32_t nHp = Stat(pMonster, STATS_HITPOINTS);
                 e.pfn(Game(), 0, pUnit, pMonster, &tDmg, eBad, 1);
                 CHECK(d2game_units::AllUnits() == tUnits);
-                CHECK(Stat(pMonster, UNITSTAT_hitpoints) == nHp);
+                CHECK(Stat(pMonster, STATS_HITPOINTS) == nHp);
             } else if (nSkill >= 0) {
                 // 1 the player's event on the monster, 2 the monster's on the player.
                 UNIT * pOwner = nVariant == 1 ? pUnit : pMonster;

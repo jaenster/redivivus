@@ -6380,31 +6380,31 @@ static void sSetSelectedClassInINI(PLAYER_CLASS ePlayerClass) {
     gptParams->bSORCERESS = false;
     gptParams->bDRUID = false;
     gptParams->bASSASSIN = false;
-    if (ePlayerClass == CLASS_AMAZON) {
+    if (ePlayerClass == PLAYERCLASS_AMAZON) {
       gptParams->bAMAZON = true;
       return;
     }
-    if (ePlayerClass == CLASS_BARBARIAN) {
+    if (ePlayerClass == PLAYERCLASS_BARBARIAN) {
       gptParams->bBARBARIAN = true;
       return;
     }
-    if (ePlayerClass == CLASS_NECROMANCER) {
+    if (ePlayerClass == PLAYERCLASS_NECROMANCER) {
       gptParams->bNECROMANCER = true;
       return;
     }
-    if (ePlayerClass == CLASS_PALADIN) {
+    if (ePlayerClass == PLAYERCLASS_PALADIN) {
       gptParams->bPALADIN = true;
       return;
     }
-    if (ePlayerClass == CLASS_SORCERESS) {
+    if (ePlayerClass == PLAYERCLASS_SORCERESS) {
       gptParams->bSORCERESS = true;
       return;
     }
-    if (ePlayerClass == CLASS_DRUID) {
+    if (ePlayerClass == PLAYERCLASS_DRUID) {
       gptParams->bDRUID = true;
       return;
     }
-    if (ePlayerClass != CLASS_ASSASSIN) {
+    if (ePlayerClass != PLAYERCLASS_ASSASSIN) {
       return;
     }
 
@@ -8809,7 +8809,7 @@ int __stdcall OnPressBackToMainMenu(int nValue) {
 
 // 1.14d mac: 002c37a0
 BOOL __stdcall OnPressCommitNewCharacterAndStartGame(D2ControlMsg * pControlMsg) {
-    if (gptParams->eCTEMP_eD2PlayerClassID == CLASS_ASSASSIN || gptParams->eCTEMP_eD2PlayerClassID == CLASS_DRUID) {
+    if (gptParams->eCTEMP_eD2PlayerClassID == PLAYERCLASS_ASSASSIN || gptParams->eCTEMP_eD2PlayerClassID == PLAYERCLASS_DRUID) {
       gptParams->eCTEMP_eD2PlayerStatus |= PLAYERSTATUS_Expansion;
     }
     if (OogCurrentCharSelectionMode == CHAR_SELECTION_BNET_OPEN_Unsure) {
@@ -8882,7 +8882,7 @@ void __stdcall UIMenuConfirmCreateCharacter() {
       UIMenuCreateSmallPopup(wszCharName, FormsFreeList);
       return;
     }
-    if (gptParams->eCTEMP_eD2PlayerClassID == CLASS_ASSASSIN || gptParams->eCTEMP_eD2PlayerClassID == CLASS_DRUID) {
+    if (gptParams->eCTEMP_eD2PlayerClassID == PLAYERCLASS_ASSASSIN || gptParams->eCTEMP_eD2PlayerClassID == PLAYERCLASS_DRUID) {
       gptParams->eCTEMP_eD2PlayerStatus |= PLAYERSTATUS_Expansion;
     }
 

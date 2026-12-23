@@ -1077,7 +1077,7 @@ int32_t __stdcall IsQuestItem(UNIT * pItem) {
 // 1.14d mac: 00171b92
 int32_t __fastcall CalcChargedSkillPriceModifier(UNIT * pUnit, int32_t nMultiplier) {
     D2StatStrc aStats[64];
-    int32_t nStats = Stats::StatsEx::GetItemStatBonusValues(pUnit, UNITSTAT_item_charged_skill, aStats, _countof(aStats));
+    int32_t nStats = Stats::StatsEx::GetItemStatBonusValues(pUnit, STATS_ITEM_CHARGED_SKILL, aStats, _countof(aStats));
     int nCost = 0;
     int i = 0;
     if (nStats > 0) {
@@ -1309,7 +1309,7 @@ int __stdcall GetMaxStack(UNIT * pItem) {
     }
 
     nMaxStack = ItemsGetMaxStack(UnitGetClass(pItem));
-    nMaxStack += Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_item_extra_stack, 0);
+    nMaxStack += Stats::StatsEx::StatsGetCurrentStat(pItem, STATS_ITEM_EXTRA_STACK, 0);
     if (nMaxStack >= 0x1ff) {
       nMaxStack = 0x1ff;
     }
@@ -1507,7 +1507,7 @@ uint32_t __stdcall CheckIfItemHasDurability(UNIT * pUnit) {
     int32_t nMaxDurability = Stats::StatsEx::GetMaxDurabilityFromUnit(pUnit);
     if (nMaxDurability) {
       int nMaxDurabilityFromStats;
-      nMaxDurabilityFromStats = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_item_indesctructible, 0);
+      nMaxDurabilityFromStats = Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_ITEM_INDESCTRUCTIBLE, 0);
       return (uint32_t)(nMaxDurabilityFromStats <= 0);
     }
 
@@ -1535,7 +1535,7 @@ uint8_t __stdcall GetSocketsCount(UNIT * pItem) {
         exit(-1);
       }
 
-      nSocketCount = Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_item_numsockets, 0);
+      nSocketCount = Stats::StatsEx::StatsGetCurrentStat(pItem, STATS_ITEM_NUMSOCKETS, 0);
       return (uint8_t)nSocketCount;
     }
 }
@@ -2028,14 +2028,14 @@ static BOOL sQualityCanHaveSockets(eD2ItemQuality eQuality) {
 // 1.14d mac: 00175a1c
 BOOL __stdcall CheckItemQuantity(UNIT * pUnit) {
     if (pUnit) {
-      int nQuantity = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_quantity, 0);
+      int nQuantity = Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_QUANTITY, 0);
       if (nQuantity > 0) {
         return 1;
       }
 
-      int32_t nThrowableMinVal = Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_throwable, 0);
+      int32_t nThrowableMinVal = Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, STATS_ITEM_THROWABLE, 0);
       if (nThrowableMinVal) {
-        Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_quantity, 0, 0);
+        Stats::StatsEx::SetUnitStat(pUnit, STATS_QUANTITY, 0, 0);
         return 1;
       }
 
@@ -2302,8 +2302,8 @@ int __stdcall CalcWeaponAttackSpeed(UNIT * pControlUnit, UNIT * pItem) {
       exit(-1);
     }
 
-    int32_t nSpeed = Stats::StatsEx::UnitGetStatValueUnchecked(pItem, UNITSTAT_item_fasterattackrate, 0) + 100;
-    nSpeed += Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_attackrate, 0);
+    int32_t nSpeed = Stats::StatsEx::UnitGetStatValueUnchecked(pItem, STATS_ITEM_FASTERATTACKRATE, 0) + 100;
+    nSpeed += Stats::StatsEx::StatsGetCurrentStat(pItem, STATS_ATTACKRATE, 0);
     return (int32_t)(nLength << 8) / (nAnimSpeed * nSpeed / 100);
 }
 
@@ -2316,7 +2316,7 @@ BOOL __stdcall CheckChargedSkillFullyCharged(UNIT * pItem, BOOL * pOutFullyCharg
     }
 
     BOOL bHasCharges = FALSE;
-    int nStatCount = Stats::StatsEx::GetItemStatBonusValues(pItem, UNITSTAT_item_charged_skill, aChargeStats, _countof(aChargeStats));
+    int nStatCount = Stats::StatsEx::GetItemStatBonusValues(pItem, STATS_ITEM_CHARGED_SKILL, aChargeStats, _countof(aChargeStats));
     if (nStatCount > 0) {
       bHasCharges = TRUE;
       if (pOutFullyCharged) {
@@ -2397,9 +2397,9 @@ static int __stdcall sDeserializeItemHeader(int32_t bIsOnGround, uint32_t nFileV
 
       if (ITEMSIsA(pItem, ITEMTYPE_GOLD)) {
         if (BitManipReadInline(pBitBuffer, 1)) {
-          Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_gold, BitManipReadInline(pBitBuffer, 32), 0);
+          Stats::StatsEx::SetUnitStat(pItem, STATS_GOLD, BitManipReadInline(pBitBuffer, 32), 0);
         } else {
-          Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_gold, BitManipReadInline(pBitBuffer, 12), 0);
+          Stats::StatsEx::SetUnitStat(pItem, STATS_GOLD, BitManipReadInline(pBitBuffer, 12), 0);
         }
       }
 
@@ -2420,7 +2420,7 @@ static int __stdcall sDeserializeItemHeader(int32_t bIsOnGround, uint32_t nFileV
       }
 
       if (pItemsTxt->bQuest && pItemsTxt->bQuestDiffCheck) {
-        D2ItemStatCostTxt* pStatsDesc = TXT_ItemStatCost_GetLineInline(UNITSTAT_questitemdifficulty);
+        D2ItemStatCostTxt* pStatsDesc = TXT_ItemStatCost_GetLineInline(STATS_QUESTITEMDIFFICULTY);
         if (!pStatsDesc) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1607);
           exit(-1);
@@ -2431,7 +2431,7 @@ static int __stdcall sDeserializeItemHeader(int32_t bIsOnGround, uint32_t nFileV
           pStatList = (D2StatListExStrc*)Stats::StatsEx::AllocStatList(!pItem ? nullptr : pItem->pMemory, 0x40, 0, UNIT_ITEM, !pItem ? -1 : UnitGetId(pItem));
           Stats::StatsEx::AttachStatListToUnit(pItem, pStatList, 1);
         }
-        Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_questitemdifficulty, nQuestDifficulty, 0);
+        Stats::StatsEx::D2AddStatToStatsListEx(pStatList, STATS_QUESTITEMDIFFICULTY, nQuestDifficulty, 0);
       }
     }
 
@@ -2461,80 +2461,80 @@ static void __stdcall sDeserializeSingleStat(D2BitBufferStrc * pBitBuffer, D2Sta
     int32_t nSaveAdd = pItemStatCost->saveAdd[nStatIndex];
     int32_t nParamLo = 0;
     switch (eUnitStat) {
-      case UNITSTAT_secondary_mindamage:
+      case STATS_SECONDARY_MINDAMAGE:
         if (nFileVersion <= 0x59) {
           nSaveBits = 5;
         }
       break;
-      case UNITSTAT_secondary_maxdamage:
+      case STATS_SECONDARY_MAXDAMAGE:
         if (nFileVersion <= 0x59) {
           nSaveBits = 6;
         }
       break;
-      case UNITSTAT_hpregen:
+      case STATS_HPREGEN:
         if (nFileVersion <= 0x59) {
           nSaveBits = 5;
           nSaveAdd = 10;
         }
       break;
-      case UNITSTAT_item_goldbonus:
+      case STATS_ITEM_GOLDBONUS:
         if (nFileVersion <= 0x59) {
           nSaveBits = 8;
           nSaveAdd = 0x14;
         }
       break;
-      case UNITSTAT_item_magicbonus:
+      case STATS_ITEM_MAGICBONUS:
         if (nFileVersion <= 0x59) {
           nSaveBits = 7;
           nSaveAdd = 0x14;
         }
       break;
-      case UNITSTAT_item_fasterattackrate:
+      case STATS_ITEM_FASTERATTACKRATE:
 
-      case UNITSTAT_item_fastermovevelocity:
+      case STATS_ITEM_FASTERMOVEVELOCITY:
 
-      case UNITSTAT_item_fastergethitrate:
+      case STATS_ITEM_FASTERGETHITRATE:
 
-      case UNITSTAT_item_fasterblockrate:
+      case STATS_ITEM_FASTERBLOCKRATE:
 
-      case UNITSTAT_item_fastercastrate:
+      case STATS_ITEM_FASTERCASTRATE:
         if (nFileVersion <= 0x57) {
           nSaveBits = 6;
         }
       break;
-      case UNITSTAT_item_levelreq:
+      case STATS_ITEM_LEVELREQ:
 
-      case UNITSTAT_item_levelreqpct:
+      case STATS_ITEM_LEVELREQPCT:
         if (nFileVersion < 0x5d) {
-          eUnitStat = UNITSTAT_item_fasterattackrate;
+          eUnitStat = STATS_ITEM_FASTERATTACKRATE;
         }
       break;
-      case UNITSTAT_lastblockframe:
+      case STATS_LASTBLOCKFRAME:
 
-      case UNITSTAT_item_nonclassskill:
+      case STATS_ITEM_NONCLASSSKILL:
         if (nFileVersion < 0x5d) {
-          eUnitStat = UNITSTAT_item_fastermovevelocity;
+          eUnitStat = STATS_ITEM_FASTERMOVEVELOCITY;
         }
       break;
-      case UNITSTAT_state:
+      case STATS_STATE:
 
-      case UNITSTAT_monster_playercount:
+      case STATS_MONSTER_PLAYERCOUNT:
         if (nFileVersion < 0x5d) {
-          eUnitStat = UNITSTAT_item_fastergethitrate;
+          eUnitStat = STATS_ITEM_FASTERGETHITRATE;
         }
       break;
-      case UNITSTAT_skill_poison_override_length:
+      case STATS_SKILL_POISON_OVERRIDE_LENGTH:
 
-      case UNITSTAT_skill_bypass_undead:
+      case STATS_SKILL_BYPASS_UNDEAD:
         if (nFileVersion < 0x5d) {
-          eUnitStat = UNITSTAT_item_fasterblockrate;
+          eUnitStat = STATS_ITEM_FASTERBLOCKRATE;
         }
       break;
-      case UNITSTAT_skill_bypass_demons:
+      case STATS_SKILL_BYPASS_DEMONS:
 
-      case UNITSTAT_skill_bypass_beasts:
+      case STATS_SKILL_BYPASS_BEASTS:
         if (nFileVersion < 0x5d) {
-          eUnitStat = UNITSTAT_item_fastercastrate;
+          eUnitStat = STATS_ITEM_FASTERCASTRATE;
         }
     }
 
@@ -2654,20 +2654,20 @@ static void __stdcall SerializeSimpleItem(UNIT * pItem, D2BitBufferStrc * pBitBu
     } else {
       ITEMS_WriteClampedValueInline(pBitBuffer, GetItemsTxtCode(pItem), 32);
       if (ITEMSIsA(pItem, ITEMTYPE_GOLD)) {
-        int nGold = Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_gold, 0);
+        int nGold = Stats::StatsEx::StatsGetCurrentStat(pItem, STATS_GOLD, 0);
         ITEMS_WriteClampedValueInline(pBitBuffer, nGold >= 0x1000, 1);
         WriteClampedValueToBitBuffer(pBitBuffer, nGold, nGold >= 0x1000 ? 32 : 12);
       }
     }
 
     if (pItemsTxt->bQuest && pItemsTxt->bQuestDiffCheck) {
-      D2ItemStatCostTxt* pStatCostTxt = TXT_ItemStatCost_GetLineInline(UNITSTAT_questitemdifficulty);
+      D2ItemStatCostTxt* pStatCostTxt = TXT_ItemStatCost_GetLineInline(STATS_QUESTITEMDIFFICULTY);
       if (!pStatCostTxt) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c7a);
         exit(-1);
       }
 
-      int nQuestDifficulty = (Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_questitemdifficulty, 0) >> D2_SHIFT_COUNT(pStatCostTxt->valshift)) + pStatCostTxt->saveAdd[0];
+      int nQuestDifficulty = (Stats::StatsEx::StatsGetCurrentStat(pItem, STATS_QUESTITEMDIFFICULTY, 0) >> D2_SHIFT_COUNT(pStatCostTxt->valshift)) + pStatCostTxt->saveAdd[0];
       WriteClampedValueToBitBuffer(pBitBuffer, nQuestDifficulty, pStatCostTxt->saveBits[0]);
     }
 
@@ -2888,7 +2888,7 @@ uint32_t __fastcall CalcRequiredLevel(UNIT * pUnit, UNIT * pUnit2) {
     }
 
     D2StatStrc aStats[64];
-    const int nSingleSkillCount = Stats::StatsEx::GetItemStatBonusValues(pUnit, UNITSTAT_item_singleskill, aStats, _countof(aStats));
+    const int nSingleSkillCount = Stats::StatsEx::GetItemStatBonusValues(pUnit, STATS_ITEM_SINGLESKILL, aStats, _countof(aStats));
     for (int i = 0; i < nSingleSkillCount; i++) {
       D2SkillsTxt* pSkillsTxt = Skills::TXT_Skills_GetLineInline(aStats[i].uKey.sKey.wSubIndex);
       if (pSkillsTxt && pSkillsTxt->reqlevel > nMaxLvlReq) {
@@ -2896,7 +2896,7 @@ uint32_t __fastcall CalcRequiredLevel(UNIT * pUnit, UNIT * pUnit2) {
       }
     }
 
-    const int nNonClassSkillCount = Stats::StatsEx::GetItemStatBonusValues(pUnit, UNITSTAT_item_nonclassskill, aStats, _countof(aStats));
+    const int nNonClassSkillCount = Stats::StatsEx::GetItemStatBonusValues(pUnit, STATS_ITEM_NONCLASSSKILL, aStats, _countof(aStats));
     for (int i = 0; i < nNonClassSkillCount; i++) {
       D2SkillsTxt* pSkillsTxt = Skills::TXT_Skills_GetLineInline(aStats[i].uKey.sKey.wSubIndex);
       if (!pSkillsTxt) {
@@ -2917,7 +2917,7 @@ uint32_t __fastcall CalcRequiredLevel(UNIT * pUnit, UNIT * pUnit2) {
       }
     }
 
-    nMaxLvlReq += Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_item_levelreq, 0);
+    nMaxLvlReq += Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_ITEM_LEVELREQ, 0);
     return nMaxLvlReq > 0 ? nMaxLvlReq : 0;
 }
 
@@ -3042,7 +3042,7 @@ uint8_t __stdcall GetMaxSockCount(UNIT * pUnit) {
     return 0;
 }
 
-// Determines and assigns the socket count for an item unit during socketing. Computes the maximum allowed sockets from the item's grid area (width*height, capped at 6), then clamps further by item quality (magic=4, rare=2, crafted/tampered=3, set/unique use existing stat or force 1). Calls GetMaxSockCount for a hard cap, rolls the final count, sets ITEM_FLAG_SOCKETED, and writes UNITSTAT_item_numsockets via SetUnitStat.
+// Determines and assigns the socket count for an item unit during socketing. Computes the maximum allowed sockets from the item's grid area (width*height, capped at 6), then clamps further by item quality (magic=4, rare=2, crafted/tampered=3, set/unique use existing stat or force 1). Calls GetMaxSockCount for a hard cap, rolls the final count, sets ITEM_FLAG_SOCKETED, and writes STATS_ITEM_NUMSOCKETS via SetUnitStat.
 // 1.14d mac: 001742ac D2Common::ITEMS::Items::RollSocketCount
 void __stdcall RollSocketCount(UNIT * pUnit, int nMaxSocksRandom) {
     if (GetTypeInline(pUnit) != UNIT_ITEM) {
@@ -3065,7 +3065,7 @@ void __stdcall RollSocketCount(UNIT * pUnit, int nMaxSocksRandom) {
     switch (nQuality) {
       case QUALITY_SET:
       case QUALITY_UNIQUE: {
-        int nStatSockets = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_item_numsockets, 0);
+        int nStatSockets = Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_ITEM_NUMSOCKETS, 0);
         if (nStatSockets > 0) {
           nMaxSocksRandom = nStatSockets;
         } else if (nMaxSockets >= 1) {
@@ -3101,10 +3101,10 @@ void __stdcall RollSocketCount(UNIT * pUnit, int nMaxSocksRandom) {
     }
 
     EditItemDataItemFlag(pUnit, ITEM_FLAG_SOCKETED, TRUE);
-    Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_item_numsockets, nMaxSocksRandom, 0);
+    Stats::StatsEx::SetUnitStat(pUnit, STATS_ITEM_NUMSOCKETS, nMaxSocksRandom, 0);
 }
 
-// Sets the socket count on an item, clamping to [1, min(6, itemArea, GetMaxSockCount)]. Only acts on UNIT_ITEM with nonzero grid area (width*height). Sets ITEM_FLAG_SOCKETED on item flags and writes UNITSTAT_item_numsockets via SetUnitStat.
+// Sets the socket count on an item, clamping to [1, min(6, itemArea, GetMaxSockCount)]. Only acts on UNIT_ITEM with nonzero grid area (width*height). Sets ITEM_FLAG_SOCKETED on item flags and writes STATS_ITEM_NUMSOCKETS via SetUnitStat.
 // 1.14d mac: 001743fc
 void __stdcall SetSocketCount(UNIT * pUnit, int nSockCount) {
     if (GetTypeInline(pUnit) != UNIT_ITEM) {
@@ -3133,7 +3133,7 @@ void __stdcall SetSocketCount(UNIT * pUnit, int nSockCount) {
     }
 
     EditItemDataItemFlag(pUnit, ITEM_FLAG_SOCKETED, TRUE);
-    Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_item_numsockets, nSockCount, 0);
+    Stats::StatsEx::SetUnitStat(pUnit, STATS_ITEM_NUMSOCKETS, nSockCount, 0);
 }
 
 // 1.14d mac: 00174572
@@ -3555,23 +3555,23 @@ BOOL __stdcall AreStackablesEqual(UNIT * pItem1, UNIT * pItem2) {
             eQuality = GetItemQuality(pItem2);
             bIsStackable = sQualityCanHaveSockets(eQuality);
             if (bIsStackable) {
-              nClassId = Stats::StatsEx::StatsGetCurrentStat(pItem1, UNITSTAT_mindamage, 0);
-              nClassId2 = Stats::StatsEx::StatsGetCurrentStat(pItem2, UNITSTAT_mindamage, 0);
+              nClassId = Stats::StatsEx::StatsGetCurrentStat(pItem1, STATS_MINDAMAGE, 0);
+              nClassId2 = Stats::StatsEx::StatsGetCurrentStat(pItem2, STATS_MINDAMAGE, 0);
               if (nClassId == nClassId2) {
-                nClassId = Stats::StatsEx::StatsGetCurrentStat(pItem1, UNITSTAT_maxdamage, 0);
-                nClassId2 = Stats::StatsEx::StatsGetCurrentStat(pItem2, UNITSTAT_maxdamage, 0);
+                nClassId = Stats::StatsEx::StatsGetCurrentStat(pItem1, STATS_MAXDAMAGE, 0);
+                nClassId2 = Stats::StatsEx::StatsGetCurrentStat(pItem2, STATS_MAXDAMAGE, 0);
                 if (nClassId == nClassId2) {
-                  nClassId = Stats::StatsEx::StatsGetCurrentStat(pItem1, UNITSTAT_secondary_mindamage, 0);
-                  nClassId2 = Stats::StatsEx::StatsGetCurrentStat(pItem2, UNITSTAT_secondary_mindamage, 0);
+                  nClassId = Stats::StatsEx::StatsGetCurrentStat(pItem1, STATS_SECONDARY_MINDAMAGE, 0);
+                  nClassId2 = Stats::StatsEx::StatsGetCurrentStat(pItem2, STATS_SECONDARY_MINDAMAGE, 0);
                   if (nClassId == nClassId2) {
-                    nClassId = Stats::StatsEx::StatsGetCurrentStat(pItem1, UNITSTAT_secondary_maxdamage, 0);
-                    nClassId2 = Stats::StatsEx::StatsGetCurrentStat(pItem2, UNITSTAT_secondary_maxdamage, 0);
+                    nClassId = Stats::StatsEx::StatsGetCurrentStat(pItem1, STATS_SECONDARY_MAXDAMAGE, 0);
+                    nClassId2 = Stats::StatsEx::StatsGetCurrentStat(pItem2, STATS_SECONDARY_MAXDAMAGE, 0);
                     if (nClassId == nClassId2) {
-                      nClassId = Stats::StatsEx::StatsGetCurrentStat(pItem1, UNITSTAT_item_throw_mindamage, 0);
-                      nClassId2 = Stats::StatsEx::StatsGetCurrentStat(pItem2, UNITSTAT_item_throw_mindamage, 0);
+                      nClassId = Stats::StatsEx::StatsGetCurrentStat(pItem1, STATS_ITEM_THROW_MINDAMAGE, 0);
+                      nClassId2 = Stats::StatsEx::StatsGetCurrentStat(pItem2, STATS_ITEM_THROW_MINDAMAGE, 0);
                       if (nClassId == nClassId2) {
-                        nClassId = Stats::StatsEx::StatsGetCurrentStat(pItem1, UNITSTAT_item_throw_maxdamage, 0);
-                        nClassId2 = Stats::StatsEx::StatsGetCurrentStat(pItem2, UNITSTAT_item_throw_maxdamage, 0);
+                        nClassId = Stats::StatsEx::StatsGetCurrentStat(pItem1, STATS_ITEM_THROW_MAXDAMAGE, 0);
+                        nClassId2 = Stats::StatsEx::StatsGetCurrentStat(pItem2, STATS_ITEM_THROW_MAXDAMAGE, 0);
                         if (nClassId == nClassId2) {
                           nSockets = GetSocketsCount(pItem1);
                           if ((uint8_t)(char)nSockets <= '\0') {
@@ -3595,7 +3595,7 @@ BOOL __stdcall AreStackablesEqual(UNIT * pItem1, UNIT * pItem2) {
     return 0;
 }
 
-// Item-load helper called by DeserializeFromBitBuffer: given an eD2UnitStat percent-stat selector (item_armor_percent 0x10/0x1f, item_maxdamage_percent 0x11/0x16, item_mindamage_percent 0x12/0x15), resolves the corresponding absolute base value from the item's D2ItemsTxt caps (dwMaxAc, nMaxDam/n2HandMaxDam/nMaxMisDam, nMinDam/n2HandMinDam/nMinMisDam) and writes it onto pUnit via SetUnitStat (UNITSTAT_armorclass / max/mindamage, secondary, and throw variants). Not a cube recipe transform.
+// Item-load helper called by DeserializeFromBitBuffer: given an eD2UnitStat percent-stat selector (item_armor_percent 0x10/0x1f, item_maxdamage_percent 0x11/0x16, item_mindamage_percent 0x12/0x15), resolves the corresponding absolute base value from the item's D2ItemsTxt caps (dwMaxAc, nMaxDam/n2HandMaxDam/nMaxMisDam, nMinDam/n2HandMinDam/nMinMisDam) and writes it onto pUnit via SetUnitStat (STATS_ARMORCLASS / max/mindamage, secondary, and throw variants). Not a cube recipe transform.
 // 1.14d mac: 0017af04
 static void __stdcall sResolvePercentStatToBaseValue(eD2UnitStat nRecipeType, UNIT * pUnit) {
     uint32_t bIsType;
@@ -3611,98 +3611,98 @@ static void __stdcall sResolvePercentStatToBaseValue(eD2UnitStat nRecipeType, UN
     }
 
     switch (nRecipeType) {
-      case UNITSTAT_item_armor_percent:
+      case STATS_ITEM_ARMOR_PERCENT:
 
-      case UNITSTAT_armorclass:
+      case STATS_ARMORCLASS:
         bIsType = ITEMSIsA(pUnit, ITEMTYPE_AnyArmor);
       if (bIsType && pItemsTxt->dwMaxAc) {
-        nValue = Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_armorclass, 0);
+        nValue = Stats::StatsEx::GetUnitStat(pUnit, STATS_ARMORCLASS, 0);
         nValue += 1;
         if (nValue <= pItemsTxt->dwMaxAc) {
           nValue = pItemsTxt->dwMaxAc + 1;
         }
 
-        Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_armorclass, nValue, 0);
+        Stats::StatsEx::SetUnitStat(pUnit, STATS_ARMORCLASS, nValue, 0);
         return;
       }
 
       break;
-      case UNITSTAT_item_maxdamage_percent:
+      case STATS_ITEM_MAXDAMAGE_PERCENT:
 
-      case UNITSTAT_maxdamage:
+      case STATS_MAXDAMAGE:
         bIsType = ITEMSIsA(pUnit, ITEMTYPE_WEAPON_TYPE);
       if (bIsType) {
-        nCurStat = Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_maxdamage, 0);
+        nCurStat = Stats::StatsEx::GetUnitStat(pUnit, STATS_MAXDAMAGE, 0);
         nTxtMax = pItemsTxt->nMaxDam;
         if (nTxtMax && nCurStat < (int)(uint32_t)nTxtMax) {
-          Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_maxdamage, (uint32_t)nTxtMax, 0);
+          Stats::StatsEx::SetUnitStat(pUnit, STATS_MAXDAMAGE, (uint32_t)nTxtMax, 0);
         }
 
-        nCurStat = Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_secondary_maxdamage, 0);
+        nCurStat = Stats::StatsEx::GetUnitStat(pUnit, STATS_SECONDARY_MAXDAMAGE, 0);
         nTxtMax = pItemsTxt->n2HandMaxDam;
         if (nTxtMax && nCurStat < (int)(uint32_t)nTxtMax) {
-          Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_secondary_maxdamage, (uint32_t)nTxtMax, 0);
+          Stats::StatsEx::SetUnitStat(pUnit, STATS_SECONDARY_MAXDAMAGE, (uint32_t)nTxtMax, 0);
         }
 
-        nCurStat = Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_item_throw_maxdamage, 0);
+        nCurStat = Stats::StatsEx::GetUnitStat(pUnit, STATS_ITEM_THROW_MAXDAMAGE, 0);
         bThrowable = GetTxtItemTypesThrowable(pUnit);
         if (bThrowable) {
           nTxtMax = pItemsTxt->nMaxMisDam;
           if (nTxtMax && nCurStat < (int)(uint32_t)nTxtMax) {
-            Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_item_throw_maxdamage, (uint32_t)nTxtMax, 0);
+            Stats::StatsEx::SetUnitStat(pUnit, STATS_ITEM_THROW_MAXDAMAGE, (uint32_t)nTxtMax, 0);
             return;
           }
         }
       }
 
       break;
-      case UNITSTAT_item_mindamage_percent:
+      case STATS_ITEM_MINDAMAGE_PERCENT:
 
-      case UNITSTAT_mindamage:
+      case STATS_MINDAMAGE:
         bIsType = ITEMSIsA(pUnit, ITEMTYPE_WEAPON_TYPE);
       if (bIsType) {
-        nCurStat = Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_mindamage, 0);
+        nCurStat = Stats::StatsEx::GetUnitStat(pUnit, STATS_MINDAMAGE, 0);
         nTxtMax = pItemsTxt->nMinDam;
         if (nTxtMax && nCurStat < (int)(uint32_t)nTxtMax) {
-          Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_mindamage, (uint32_t)nTxtMax, 0);
+          Stats::StatsEx::SetUnitStat(pUnit, STATS_MINDAMAGE, (uint32_t)nTxtMax, 0);
         }
 
-        nCurStat = Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_secondary_mindamage, 0);
+        nCurStat = Stats::StatsEx::GetUnitStat(pUnit, STATS_SECONDARY_MINDAMAGE, 0);
         nTxtMax = pItemsTxt->n2HandMinDam;
         if (nTxtMax && nCurStat < (int)(uint32_t)nTxtMax) {
-          Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_secondary_mindamage, (uint32_t)nTxtMax, 0);
+          Stats::StatsEx::SetUnitStat(pUnit, STATS_SECONDARY_MINDAMAGE, (uint32_t)nTxtMax, 0);
         }
 
-        nCurStat = Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_item_throw_mindamage, 0);
+        nCurStat = Stats::StatsEx::GetUnitStat(pUnit, STATS_ITEM_THROW_MINDAMAGE, 0);
         bThrowable = GetTxtItemTypesThrowable(pUnit);
         if (bThrowable) {
           nTxtMax = pItemsTxt->nMinMisDam;
           if (nTxtMax && nCurStat < (int)(uint32_t)nTxtMax) {
-            Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_item_throw_mindamage, (uint32_t)nTxtMax, 0);
+            Stats::StatsEx::SetUnitStat(pUnit, STATS_ITEM_THROW_MINDAMAGE, (uint32_t)nTxtMax, 0);
           }
         }
       }
 
       break;
-      case UNITSTAT_tohit:
+      case STATS_TOHIT:
 
-      case UNITSTAT_toblock:
+      case STATS_TOBLOCK:
 
-      case UNITSTAT_secondary_mindamage:
+      case STATS_SECONDARY_MINDAMAGE:
 
-      case UNITSTAT_secondary_maxdamage:
+      case STATS_SECONDARY_MAXDAMAGE:
 
-      case UNITSTAT_damagepercent:
+      case STATS_DAMAGEPERCENT:
 
-      case UNITSTAT_manarecovery:
+      case STATS_MANARECOVERY:
 
-      case UNITSTAT_manarecoverybonus:
+      case STATS_MANARECOVERYBONUS:
 
-      case UNITSTAT_staminarecoverybonus:
+      case STATS_STAMINARECOVERYBONUS:
 
-      case UNITSTAT_lastexp:
+      case STATS_LASTEXP:
 
-      case UNITSTAT_nextexp:
+      case STATS_NEXTEXP:
         break;
       default:
         return;
@@ -4001,9 +4001,9 @@ static int32_t __stdcall DeserializeFromBitBuffer(UNIT * pUnit, D2BitBufferStrc 
     }
 
     if (ITEMSIsA(pUnit, ITEMTYPE_AnyArmor)) {
-      pStatCostTxt = ITEMS_GetItemStatCostTxtInline(UNITSTAT_armorclass);
+      pStatCostTxt = ITEMS_GetItemStatCostTxtInline(STATS_ARMORCLASS);
       nValue = BitManipReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
-      Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_armorclass, nValue, 0);
+      Stats::StatsEx::SetUnitStat(pUnit, STATS_ARMORCLASS, nValue, 0);
 
       pItemStats = DATATBLS::ItemTbls::ItemsGetLine(Units::GetClassIdInline(pUnit));
       if (!pItemStats) {
@@ -4011,20 +4011,20 @@ static int32_t __stdcall DeserializeFromBitBuffer(UNIT * pUnit, D2BitBufferStrc 
         exit(-1);
       }
 
-      Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_toblock, pItemStats->bBlock, 0);
-      Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_velocitypercent, -pItemStats->dwSpeed, 0);
+      Stats::StatsEx::SetUnitStat(pUnit, STATS_TOBLOCK, pItemStats->bBlock, 0);
+      Stats::StatsEx::SetUnitStat(pUnit, STATS_VELOCITYPERCENT, -pItemStats->dwSpeed, 0);
 
-      pStatCostTxt = ITEMS_GetItemStatCostTxtInline(UNITSTAT_maxdurability);
+      pStatCostTxt = ITEMS_GetItemStatCostTxtInline(STATS_MAXDURABILITY);
       nValue = BitManipReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
-      Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_maxdurability, nValue, 0);
+      Stats::StatsEx::SetUnitStat(pUnit, STATS_MAXDURABILITY, nValue, 0);
       if (nValue) {
-        pStatCostTxt = ITEMS_GetItemStatCostTxtInline(UNITSTAT_durability);
+        pStatCostTxt = ITEMS_GetItemStatCostTxtInline(STATS_DURABILITY);
         nBits = pStatCostTxt->saveBits[nStatIndex];
         if (nFileVersion <= 0x5f) {
           nBits = 8;
         }
         nValue = BitManipReadInline(pBitBuffer, nBits) - pStatCostTxt->saveAdd[nStatIndex];
-        Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_durability, nValue, 0);
+        Stats::StatsEx::SetUnitStat(pUnit, STATS_DURABILITY, nValue, 0);
       }
     } else if (ITEMSIsA(pUnit, ITEMTYPE_WEAPON_TYPE)) {
       pItemStats = DATATBLS::ItemTbls::ItemsGetLine(Units::GetClassIdInline(pUnit));
@@ -4033,99 +4033,99 @@ static int32_t __stdcall DeserializeFromBitBuffer(UNIT * pUnit, D2BitBufferStrc 
         exit(-1);
       }
 
-      Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_attackrate, -pItemStats->dwSpeed, 0);
+      Stats::StatsEx::SetUnitStat(pUnit, STATS_ATTACKRATE, -pItemStats->dwSpeed, 0);
       if (GetItemQuality(pUnit) == QUALITY_LOW) {
         if (pItemStats->nMaxDam) {
           nValue = pItemStats->nMaxDam * 3 / 4;
           if (nValue < 2) {
             nValue = 2;
           }
-          Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_maxdamage, nValue, 0);
+          Stats::StatsEx::SetUnitStat(pUnit, STATS_MAXDAMAGE, nValue, 0);
         }
         if (pItemStats->nMinDam) {
           nValue = pItemStats->nMinDam * 3 / 4;
           if (nValue < 1) {
             nValue = 1;
           }
-          Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_mindamage, nValue, 0);
+          Stats::StatsEx::SetUnitStat(pUnit, STATS_MINDAMAGE, nValue, 0);
         }
         if (pItemStats->n2HandMaxDam) {
           nValue = pItemStats->n2HandMaxDam * 3 / 4;
           if (nValue < 2) {
             nValue = 2;
           }
-          Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_secondary_maxdamage, nValue, 0);
+          Stats::StatsEx::SetUnitStat(pUnit, STATS_SECONDARY_MAXDAMAGE, nValue, 0);
         }
         if (pItemStats->n2HandMinDam) {
           nValue = pItemStats->n2HandMinDam * 3 / 4;
           if (nValue < 1) {
             nValue = 1;
           }
-          Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_secondary_mindamage, nValue, 0);
+          Stats::StatsEx::SetUnitStat(pUnit, STATS_SECONDARY_MINDAMAGE, nValue, 0);
         }
         if (pItemStats->nMaxMisDam) {
           nValue = pItemStats->nMinMisDam * 3 / 4;
           if (nValue < 1) {
             nValue = 1;
           }
-          Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_item_throw_mindamage, nValue, 0);
+          Stats::StatsEx::SetUnitStat(pUnit, STATS_ITEM_THROW_MINDAMAGE, nValue, 0);
 
           nValue = pItemStats->nMaxMisDam * 3 / 4;
           if (nValue < 2) {
             nValue = 2;
           }
-          Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_item_throw_maxdamage, nValue, 0);
+          Stats::StatsEx::SetUnitStat(pUnit, STATS_ITEM_THROW_MAXDAMAGE, nValue, 0);
         }
       } else {
-        Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_maxdamage, pItemStats->nMaxDam, 0);
-        Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_mindamage, pItemStats->nMinDam, 0);
-        Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_secondary_maxdamage, pItemStats->n2HandMaxDam, 0);
-        Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_secondary_mindamage, pItemStats->n2HandMinDam, 0);
+        Stats::StatsEx::SetUnitStat(pUnit, STATS_MAXDAMAGE, pItemStats->nMaxDam, 0);
+        Stats::StatsEx::SetUnitStat(pUnit, STATS_MINDAMAGE, pItemStats->nMinDam, 0);
+        Stats::StatsEx::SetUnitStat(pUnit, STATS_SECONDARY_MAXDAMAGE, pItemStats->n2HandMaxDam, 0);
+        Stats::StatsEx::SetUnitStat(pUnit, STATS_SECONDARY_MINDAMAGE, pItemStats->n2HandMinDam, 0);
         if (pItemStats->nMaxMisDam) {
-          Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_item_throw_mindamage, pItemStats->nMinMisDam, 0);
-          Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_item_throw_maxdamage, pItemStats->nMaxMisDam, 0);
+          Stats::StatsEx::SetUnitStat(pUnit, STATS_ITEM_THROW_MINDAMAGE, pItemStats->nMinMisDam, 0);
+          Stats::StatsEx::SetUnitStat(pUnit, STATS_ITEM_THROW_MAXDAMAGE, pItemStats->nMaxMisDam, 0);
         }
       }
 
       if (GetItemDataD2ItemFlagIsEthereal(pUnit)) {
-        Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_mindamage, Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_mindamage, 0) * 3 / 2, 0);
-        Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_maxdamage, Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_maxdamage, 0) * 3 / 2, 0);
-        Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_secondary_mindamage, Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_secondary_mindamage, 0) * 3 / 2, 0);
-        Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_secondary_maxdamage, Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_secondary_maxdamage, 0) * 3 / 2, 0);
-        Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_item_throw_mindamage, Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_item_throw_mindamage, 0) * 3 / 2, 0);
-        Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_item_throw_maxdamage, Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_item_throw_maxdamage, 0) * 3 / 2, 0);
+        Stats::StatsEx::SetUnitStat(pUnit, STATS_MINDAMAGE, Stats::StatsEx::GetUnitStat(pUnit, STATS_MINDAMAGE, 0) * 3 / 2, 0);
+        Stats::StatsEx::SetUnitStat(pUnit, STATS_MAXDAMAGE, Stats::StatsEx::GetUnitStat(pUnit, STATS_MAXDAMAGE, 0) * 3 / 2, 0);
+        Stats::StatsEx::SetUnitStat(pUnit, STATS_SECONDARY_MINDAMAGE, Stats::StatsEx::GetUnitStat(pUnit, STATS_SECONDARY_MINDAMAGE, 0) * 3 / 2, 0);
+        Stats::StatsEx::SetUnitStat(pUnit, STATS_SECONDARY_MAXDAMAGE, Stats::StatsEx::GetUnitStat(pUnit, STATS_SECONDARY_MAXDAMAGE, 0) * 3 / 2, 0);
+        Stats::StatsEx::SetUnitStat(pUnit, STATS_ITEM_THROW_MINDAMAGE, Stats::StatsEx::GetUnitStat(pUnit, STATS_ITEM_THROW_MINDAMAGE, 0) * 3 / 2, 0);
+        Stats::StatsEx::SetUnitStat(pUnit, STATS_ITEM_THROW_MAXDAMAGE, Stats::StatsEx::GetUnitStat(pUnit, STATS_ITEM_THROW_MAXDAMAGE, 0) * 3 / 2, 0);
       }
 
-      pStatCostTxt = ITEMS_GetItemStatCostTxtInline(UNITSTAT_maxdurability);
+      pStatCostTxt = ITEMS_GetItemStatCostTxtInline(STATS_MAXDURABILITY);
       nValue = BitManipReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
-      Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_maxdurability, nValue, 0);
+      Stats::StatsEx::SetUnitStat(pUnit, STATS_MAXDURABILITY, nValue, 0);
       if (nValue) {
-        pStatCostTxt = ITEMS_GetItemStatCostTxtInline(UNITSTAT_durability);
+        pStatCostTxt = ITEMS_GetItemStatCostTxtInline(STATS_DURABILITY);
         nBits = pStatCostTxt->saveBits[nStatIndex];
         if (nFileVersion <= 0x5f) {
           nBits = 8;
         }
         nValue = BitManipReadInline(pBitBuffer, nBits) - pStatCostTxt->saveAdd[nStatIndex];
-        Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_durability, nValue, 0);
+        Stats::StatsEx::SetUnitStat(pUnit, STATS_DURABILITY, nValue, 0);
       }
     } else if (ITEMSIsA(pUnit, ITEMTYPE_GOLD)) {
       if (BitManipReadInline(pBitBuffer, 1)) {
-        Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_gold, BitManipReadInline(pBitBuffer, 0x20), 0);
+        Stats::StatsEx::SetUnitStat(pUnit, STATS_GOLD, BitManipReadInline(pBitBuffer, 0x20), 0);
       } else {
-        Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_gold, BitManipReadInline(pBitBuffer, 0xc), 0);
+        Stats::StatsEx::SetUnitStat(pUnit, STATS_GOLD, BitManipReadInline(pBitBuffer, 0xc), 0);
       }
     }
 
     if (IsStackable(pUnit)) {
       if (nFileVersion <= 0x50) {
-        Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_quantity, BitManipReadInline(pBitBuffer, 8), 0);
+        Stats::StatsEx::SetUnitStat(pUnit, STATS_QUANTITY, BitManipReadInline(pBitBuffer, 8), 0);
       } else {
-        Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_quantity, BitManipReadInline(pBitBuffer, 9), 0);
+        Stats::StatsEx::SetUnitStat(pUnit, STATS_QUANTITY, BitManipReadInline(pBitBuffer, 9), 0);
       }
     }
 
     if (ITEM_GetItemData_eD2ItemFlagInline(pUnit) & ITEM_FLAG_SOCKETED) {
-      pStatCostTxt = ITEMS_GetItemStatCostTxtInline(UNITSTAT_item_numsockets);
+      pStatCostTxt = ITEMS_GetItemStatCostTxtInline(STATS_ITEM_NUMSOCKETS);
       SetSocketCount(pUnit, BitManipReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]));
     }
 
@@ -4168,7 +4168,7 @@ static int32_t __stdcall DeserializeFromBitBuffer(UNIT * pUnit, D2BitBufferStrc 
         eStatId = BitManipReadInline(pBitBuffer, 9);
         if (eStatId != 0x1ff) {
           do {
-            if (eStatId == UNITSTAT_strength && eLastStatId == UNITSTAT_strength) {
+            if (eStatId == STATS_STRENGTH && eLastStatId == STATS_STRENGTH) {
               bError = 1;
               break;
             }
@@ -4180,265 +4180,265 @@ static int32_t __stdcall DeserializeFromBitBuffer(UNIT * pUnit, D2BitBufferStrc 
             }
 
             switch (eStatId) {
-              case UNITSTAT_strength:
-              case UNITSTAT_dexterity:
+              case STATS_STRENGTH:
+              case STATS_DEXTERITY:
                 nValue = BitManipReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
                 Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, eStatId, nValue, 0);
                 break;
-              case UNITSTAT_vitality:
+              case STATS_VITALITY:
                 nValue = BitManipReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
-                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_vitality, nValue, 0);
+                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_VITALITY, nValue, 0);
                 if (nFileVersion <= 0x55) {
-                  pStatCostTxt = ITEMS_GetStatCostRecordInline(UNITSTAT_maxhp);
+                  pStatCostTxt = ITEMS_GetStatCostRecordInline(STATS_MAXHP);
                   nValue = BitManipReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
-                  Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_maxhp, nValue << 8, 0);
+                  Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_MAXHP, nValue << 8, 0);
                 }
                 break;
-              case UNITSTAT_energy:
+              case STATS_ENERGY:
                 nValue = BitManipReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
-                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_energy, nValue, 0);
+                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_ENERGY, nValue, 0);
                 if (nFileVersion <= 0x55) {
-                  pStatCostTxt = ITEMS_GetStatCostRecordInline(UNITSTAT_maxmana);
+                  pStatCostTxt = ITEMS_GetStatCostRecordInline(STATS_MAXMANA);
                   nValue = BitManipReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
-                  Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_maxmana, nValue, 0);
+                  Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_MAXMANA, nValue, 0);
                 }
                 break;
-              case UNITSTAT_item_maxdamage_percent:
-                sResolvePercentStatToBaseValue(UNITSTAT_item_maxdamage_percent, pUnit);
+              case STATS_ITEM_MAXDAMAGE_PERCENT:
+                sResolvePercentStatToBaseValue(STATS_ITEM_MAXDAMAGE_PERCENT, pUnit);
                 nValue = BitManipReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
-                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_item_maxdamage_percent, nValue, 0);
-                sResolvePercentStatToBaseValue(UNITSTAT_item_mindamage_percent, pUnit);
-                pStatCostTxt = ITEMS_GetStatCostRecordInline(UNITSTAT_item_mindamage_percent);
+                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_ITEM_MAXDAMAGE_PERCENT, nValue, 0);
+                sResolvePercentStatToBaseValue(STATS_ITEM_MINDAMAGE_PERCENT, pUnit);
+                pStatCostTxt = ITEMS_GetStatCostRecordInline(STATS_ITEM_MINDAMAGE_PERCENT);
                 nValue = BitManipReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
-                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_item_mindamage_percent, nValue, 0);
+                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_ITEM_MINDAMAGE_PERCENT, nValue, 0);
                 break;
-              case UNITSTAT_firemindam:
+              case STATS_FIREMINDAM:
                 nBits = pStatCostTxt->saveBits[nStatIndex];
                 if (nFileVersion <= 0x51) {
                   nBits = 6;
                 }
                 nValue = BitManipReadInline(pBitBuffer, nBits) - pStatCostTxt->saveAdd[nStatIndex];
-                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_firemindam, nValue, 0);
-                pStatCostTxt = ITEMS_GetStatCostRecordInline(UNITSTAT_firemaxdam);
+                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_FIREMINDAM, nValue, 0);
+                pStatCostTxt = ITEMS_GetStatCostRecordInline(STATS_FIREMAXDAM);
                 nBits = pStatCostTxt->saveBits[nStatIndex];
                 if (nFileVersion <= 0x51) {
                   nBits = 7;
                 }
                 nValue = BitManipReadInline(pBitBuffer, nBits) - pStatCostTxt->saveAdd[nStatIndex];
-                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_firemaxdam, nValue, 0);
+                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_FIREMAXDAM, nValue, 0);
                 break;
-              case UNITSTAT_lightmindam:
+              case STATS_LIGHTMINDAM:
                 nValue = BitManipReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
-                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_lightmindam, nValue, 0);
-                pStatCostTxt = ITEMS_GetStatCostRecordInline(UNITSTAT_lightmaxdam);
+                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_LIGHTMINDAM, nValue, 0);
+                pStatCostTxt = ITEMS_GetStatCostRecordInline(STATS_LIGHTMAXDAM);
                 nBits = pStatCostTxt->saveBits[nStatIndex];
                 if (nFileVersion <= 0x51) {
                   nBits = 7;
                 }
                 nValue = BitManipReadInline(pBitBuffer, nBits) - pStatCostTxt->saveAdd[nStatIndex];
-                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_lightmaxdam, nValue, 0);
+                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_LIGHTMAXDAM, nValue, 0);
                 break;
-              case UNITSTAT_magicmindam:
+              case STATS_MAGICMINDAM:
                 nValue = BitManipReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
-                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_magicmindam, nValue, 0);
-                pStatCostTxt = ITEMS_GetStatCostRecordInline(UNITSTAT_magicmaxdam);
+                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_MAGICMINDAM, nValue, 0);
+                pStatCostTxt = ITEMS_GetStatCostRecordInline(STATS_MAGICMAXDAM);
                 nValue = BitManipReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
-                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_magicmaxdam, nValue, 0);
+                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_MAGICMAXDAM, nValue, 0);
                 break;
-              case UNITSTAT_coldmindam:
+              case STATS_COLDMINDAM:
                 nValue = BitManipReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
-                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_coldmindam, nValue, 0);
-                pStatCostTxt = ITEMS_GetStatCostRecordInline(UNITSTAT_coldmaxdam);
+                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_COLDMINDAM, nValue, 0);
+                pStatCostTxt = ITEMS_GetStatCostRecordInline(STATS_COLDMAXDAM);
                 nBits = pStatCostTxt->saveBits[nStatIndex];
                 if (nFileVersion <= 0x51) {
                   nBits = 7;
                 }
                 nValue = BitManipReadInline(pBitBuffer, nBits) - pStatCostTxt->saveAdd[nStatIndex];
-                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_coldmaxdam, nValue, 0);
-                pStatCostTxt = ITEMS_GetStatCostRecordInline(UNITSTAT_coldlength);
+                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_COLDMAXDAM, nValue, 0);
+                pStatCostTxt = ITEMS_GetStatCostRecordInline(STATS_COLDLENGTH);
                 nValue = BitManipReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
-                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_coldlength, nValue, 0);
+                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_COLDLENGTH, nValue, 0);
                 break;
-              case UNITSTAT_poisonmindam:
+              case STATS_POISONMINDAM:
                 nBits = pStatCostTxt->saveBits[nStatIndex];
                 if (nFileVersion <= 0x51) {
                   nBits = 7;
                 }
                 nValue = BitManipReadInline(pBitBuffer, nBits) - pStatCostTxt->saveAdd[nStatIndex];
-                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_poisonmindam, nValue, 0);
-                pStatCostTxt = ITEMS_GetStatCostRecordInline(UNITSTAT_poisonmaxdam);
+                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_POISONMINDAM, nValue, 0);
+                pStatCostTxt = ITEMS_GetStatCostRecordInline(STATS_POISONMAXDAM);
                 nBits = pStatCostTxt->saveBits[nStatIndex];
                 if (nFileVersion <= 0x51) {
                   nBits = 8;
                 }
                 nValue = BitManipReadInline(pBitBuffer, nBits) - pStatCostTxt->saveAdd[nStatIndex];
-                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_poisonmaxdam, nValue, 0);
-                pStatCostTxt = ITEMS_GetStatCostRecordInline(UNITSTAT_poisonlength);
+                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_POISONMAXDAM, nValue, 0);
+                pStatCostTxt = ITEMS_GetStatCostRecordInline(STATS_POISONLENGTH);
                 nValue = BitManipReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
-                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_poisonlength, nValue, 0);
-                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_poison_count, 1, 0);
+                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_POISONLENGTH, nValue, 0);
+                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_POISON_COUNT, 1, 0);
                 break;
-              case UNITSTAT_item_freeze:
+              case STATS_ITEM_FREEZE:
                 if (nFileVersion <= 0x59) {
                   BitManipReadInline(pBitBuffer, 0x10);
-                  Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_item_freeze, 1, 0);
+                  Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_ITEM_FREEZE, 1, 0);
                 } else {
-                  sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, UNITSTAT_item_freeze, nFileVersion, nStatIndex);
+                  sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, STATS_ITEM_FREEZE, nFileVersion, nStatIndex);
                 }
                 break;
-              case UNITSTAT_item_addclassskills:
+              case STATS_ITEM_ADDCLASSSKILLS:
                 if (nFileVersion <= 0x5c) {
                   nValue = BitManipReadInline(pBitBuffer, 3);
-                  Stats::StatsEx::SetStatValue(pStatsEx, UNITSTAT_item_addclassskills, nValue, 0);
+                  Stats::StatsEx::SetStatValue(pStatsEx, STATS_ITEM_ADDCLASSSKILLS, nValue, 0);
                 } else {
-                  sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, UNITSTAT_item_addclassskills, nFileVersion, nStatIndex);
+                  sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, STATS_ITEM_ADDCLASSSKILLS, nFileVersion, nStatIndex);
                 }
                 break;
-              case UNITSTAT_unsentparam1:
+              case STATS_UNSENTPARAM1:
                 if (nFileVersion <= 0x5c) {
                   nValue = BitManipReadInline(pBitBuffer, 3);
-                  Stats::StatsEx::SetStatValue(pStatsEx, UNITSTAT_item_addclassskills, nValue, 3);
+                  Stats::StatsEx::SetStatValue(pStatsEx, STATS_ITEM_ADDCLASSSKILLS, nValue, 3);
                 } else {
-                  sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, UNITSTAT_unsentparam1, nFileVersion, nStatIndex);
+                  sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, STATS_UNSENTPARAM1, nFileVersion, nStatIndex);
                 }
                 break;
-              case UNITSTAT_item_addexperience:
+              case STATS_ITEM_ADDEXPERIENCE:
                 if (nFileVersion <= 0x5c) {
                   nValue = BitManipReadInline(pBitBuffer, 3);
-                  Stats::StatsEx::SetStatValue(pStatsEx, UNITSTAT_item_addclassskills, nValue, 2);
+                  Stats::StatsEx::SetStatValue(pStatsEx, STATS_ITEM_ADDCLASSSKILLS, nValue, 2);
                 } else {
-                  sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, UNITSTAT_item_addexperience, nFileVersion, nStatIndex);
+                  sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, STATS_ITEM_ADDEXPERIENCE, nFileVersion, nStatIndex);
                 }
                 break;
-              case UNITSTAT_item_healafterkill:
+              case STATS_ITEM_HEALAFTERKILL:
                 if (nFileVersion <= 0x5c) {
                   nValue = BitManipReadInline(pBitBuffer, 3);
-                  Stats::StatsEx::SetStatValue(pStatsEx, UNITSTAT_item_addclassskills, nValue, 1);
+                  Stats::StatsEx::SetStatValue(pStatsEx, STATS_ITEM_ADDCLASSSKILLS, nValue, 1);
                 } else {
-                  sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, UNITSTAT_item_healafterkill, nFileVersion, nStatIndex);
+                  sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, STATS_ITEM_HEALAFTERKILL, nFileVersion, nStatIndex);
                 }
                 break;
-              case UNITSTAT_item_reducedprices:
+              case STATS_ITEM_REDUCEDPRICES:
                 if (nFileVersion <= 0x5c) {
                   nValue = BitManipReadInline(pBitBuffer, 3);
-                  Stats::StatsEx::SetStatValue(pStatsEx, UNITSTAT_item_addclassskills, nValue, 4);
+                  Stats::StatsEx::SetStatValue(pStatsEx, STATS_ITEM_ADDCLASSSKILLS, nValue, 4);
                 } else {
-                  sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, UNITSTAT_item_reducedprices, nFileVersion, nStatIndex);
+                  sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, STATS_ITEM_REDUCEDPRICES, nFileVersion, nStatIndex);
                 }
                 break;
-              case UNITSTAT_attack_vs_montype:
+              case STATS_ATTACK_VS_MONTYPE:
                 if (nFileVersion <= 0x5c) {
                   nValue = BitManipReadInline(pBitBuffer, 3);
-                  Stats::StatsEx::SetStatValue(pStatsEx, UNITSTAT_item_addclassskills, nValue, 5);
+                  Stats::StatsEx::SetStatValue(pStatsEx, STATS_ITEM_ADDCLASSSKILLS, nValue, 5);
                 } else {
-                  sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, UNITSTAT_attack_vs_montype, nFileVersion, nStatIndex);
+                  sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, STATS_ATTACK_VS_MONTYPE, nFileVersion, nStatIndex);
                 }
                 break;
-              case UNITSTAT_damage_vs_montype:
+              case STATS_DAMAGE_VS_MONTYPE:
                 if (nFileVersion <= 0x5c) {
                   nValue = BitManipReadInline(pBitBuffer, 3);
-                  Stats::StatsEx::SetStatValue(pStatsEx, UNITSTAT_item_addclassskills, nValue, 6);
+                  Stats::StatsEx::SetStatValue(pStatsEx, STATS_ITEM_ADDCLASSSKILLS, nValue, 6);
                 } else {
-                  sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, UNITSTAT_damage_vs_montype, nFileVersion, nStatIndex);
+                  sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, STATS_DAMAGE_VS_MONTYPE, nFileVersion, nStatIndex);
                 }
                 break;
-              case UNITSTAT_item_addskill_tab:
-              case UNITSTAT_unused189:
-              case UNITSTAT_unused190:
-              case UNITSTAT_unused191:
-              case UNITSTAT_unused192:
-              case UNITSTAT_unused193:
+              case STATS_ITEM_ADDSKILL_TAB:
+              case STATS_UNUSED189:
+              case STATS_UNUSED190:
+              case STATS_UNUSED191:
+              case STATS_UNUSED192:
+              case STATS_UNUSED193:
                 if (nFileVersion <= 0x5c) {
                   nValue = BitManipReadInline(pBitBuffer, 10);
                   ItemMods::UnpackSkillTab(nValue, &nSkillTabGroup, &nSkillTabIdx, &nSkillTabLevel);
                   if ((int)nSkillTabLevel > 7) {
                     nSkillTabLevel = 7;
                   }
-                  Stats::StatsEx::SetStatValue(pStatsEx, UNITSTAT_item_addskill_tab, nSkillTabLevel, nSkillTabIdx + nSkillTabGroup * 8);
+                  Stats::StatsEx::SetStatValue(pStatsEx, STATS_ITEM_ADDSKILL_TAB, nSkillTabLevel, nSkillTabIdx + nSkillTabGroup * 8);
                 } else {
                   sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, eStatId, nFileVersion, nStatIndex);
                 }
                 break;
-              case UNITSTAT_item_elemskill:
+              case STATS_ITEM_ELEMSKILL:
                 if (nFileVersion <= 0x5c) {
                   nValue = BitManipReadInline(pBitBuffer, 4);
-                  Stats::StatsEx::SetStatValue(pStatsEx, UNITSTAT_item_elemskill, nValue, 1);
+                  Stats::StatsEx::SetStatValue(pStatsEx, STATS_ITEM_ELEMSKILL, nValue, 1);
                 } else {
-                  sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, UNITSTAT_item_elemskill, nFileVersion, nStatIndex);
+                  sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, STATS_ITEM_ELEMSKILL, nFileVersion, nStatIndex);
                 }
                 break;
-              case UNITSTAT_item_singleskill:
-              case UNITSTAT_item_restinpeace:
-              case UNITSTAT_curse_resistance:
-              case UNITSTAT_fade:
-              case UNITSTAT_armor_override_percent:
-              case UNITSTAT_unused183:
-              case UNITSTAT_unused184:
-              case UNITSTAT_unused185:
-              case UNITSTAT_unused186:
-              case UNITSTAT_unused187:
+              case STATS_ITEM_SINGLESKILL:
+              case STATS_ITEM_RESTINPEACE:
+              case STATS_CURSE_RESISTANCE:
+              case STATS_FADE:
+              case STATS_ARMOR_OVERRIDE_PERCENT:
+              case STATS_UNUSED183:
+              case STATS_UNUSED184:
+              case STATS_UNUSED185:
+              case STATS_UNUSED186:
+              case STATS_UNUSED187:
                 if (nFileVersion <= 0x5c) {
                   nValue = BitManipReadInline(pBitBuffer, 0xe);
                   ItemMods::UnpackSkillAndLevel(nValue, &nSkillId, &nSkillLevel);
 
                   int nMaxLevel = 7;
-                  D2ItemStatCostTxt* pSingleSkillTxt = DATATBLS::ItemStats::ItemStatCostGetLine(UNITSTAT_item_singleskill);
+                  D2ItemStatCostTxt* pSingleSkillTxt = DATATBLS::ItemStats::ItemStatCostGetLine(STATS_ITEM_SINGLESKILL);
                   if (pSingleSkillTxt) {
                     nMaxLevel = (1 << pSingleSkillTxt->saveBits[0]) - 1;
                   }
 
                   if ((int)nSkillLevel > 0 && (int)nSkillLevel <= nMaxLevel) {
                     if (Stats::StatsEx::SkillsCheckSkillDescIndex(nSkillId)) {
-                      Stats::StatsEx::SetStatValue(pStatsEx, UNITSTAT_item_singleskill, nSkillLevel, nSkillId);
+                      Stats::StatsEx::SetStatValue(pStatsEx, STATS_ITEM_SINGLESKILL, nSkillLevel, nSkillId);
                     }
                   }
                 } else {
                   sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, eStatId, nFileVersion, nStatIndex);
                 }
                 break;
-              case UNITSTAT_item_skillonattack:
-              case UNITSTAT_item_skillonkill:
-              case UNITSTAT_item_skillondeath:
+              case STATS_ITEM_SKILLONATTACK:
+              case STATS_ITEM_SKILLONKILL:
+              case STATS_ITEM_SKILLONDEATH:
                 if (nFileVersion <= 0x5c) {
                   nValue = BitManipReadInline(pBitBuffer, 0x15);
                   ItemMods::UnpackSkillLevelChance(nValue, &nOnAttackSkillId, &nOnAttackSkillLevel, &nOnAttackChance);
-                  Stats::StatsEx::SetStatValue(pStatsEx, UNITSTAT_item_skillonattack, nOnAttackChance, (nOnAttackSkillLevel & 0x3f) + ((uint16_t)nOnAttackSkillId << 6));
+                  Stats::StatsEx::SetStatValue(pStatsEx, STATS_ITEM_SKILLONATTACK, nOnAttackChance, (nOnAttackSkillLevel & 0x3f) + ((uint16_t)nOnAttackSkillId << 6));
                 } else {
                   sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, eStatId, nFileVersion, nStatIndex);
                 }
                 break;
-              case UNITSTAT_item_skillonhit:
-              case UNITSTAT_item_skillonlevelup:
-              case UNITSTAT_unused200:
+              case STATS_ITEM_SKILLONHIT:
+              case STATS_ITEM_SKILLONLEVELUP:
+              case STATS_UNUSED200:
                 if (nFileVersion <= 0x5c) {
                   nValue = BitManipReadInline(pBitBuffer, 0x15);
                   ItemMods::UnpackSkillLevelChance(nValue, &nOnHitSkillId, &nOnHitSkillLevel, &nOnHitChance);
-                  Stats::StatsEx::SetStatValue(pStatsEx, UNITSTAT_item_skillonhit, nOnHitChance, (nOnHitSkillLevel & 0x3f) + ((uint16_t)nOnHitSkillId << 6));
+                  Stats::StatsEx::SetStatValue(pStatsEx, STATS_ITEM_SKILLONHIT, nOnHitChance, (nOnHitSkillLevel & 0x3f) + ((uint16_t)nOnHitSkillId << 6));
                 } else {
                   sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, eStatId, nFileVersion, nStatIndex);
                 }
                 break;
-              case UNITSTAT_item_skillongethit:
-              case UNITSTAT_unused202:
-              case UNITSTAT_unused203:
+              case STATS_ITEM_SKILLONGETHIT:
+              case STATS_UNUSED202:
+              case STATS_UNUSED203:
                 if (nFileVersion <= 0x5c) {
                   nValue = BitManipReadInline(pBitBuffer, 0x15);
                   ItemMods::UnpackSkillLevelChance(nValue, &nOnGetHitSkillId, &nOnGetHitSkillLevel, &nOnGetHitChance);
-                  Stats::StatsEx::SetStatValue(pStatsEx, UNITSTAT_item_skillongethit, nOnGetHitChance, (nOnGetHitSkillLevel & 0x3f) + ((uint16_t)nOnGetHitSkillId << 6));
+                  Stats::StatsEx::SetStatValue(pStatsEx, STATS_ITEM_SKILLONGETHIT, nOnGetHitChance, (nOnGetHitSkillLevel & 0x3f) + ((uint16_t)nOnGetHitSkillId << 6));
                 } else {
                   sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, eStatId, nFileVersion, nStatIndex);
                 }
                 break;
-              case UNITSTAT_item_charged_skill:
-              case UNITSTAT_unused204:
-              case UNITSTAT_unused205:
-              case UNITSTAT_unused206:
-              case UNITSTAT_unused207:
-              case UNITSTAT_unused208:
-              case UNITSTAT_unused209:
-              case UNITSTAT_unused210:
-              case UNITSTAT_unused211:
-              case UNITSTAT_unused212:
+              case STATS_ITEM_CHARGED_SKILL:
+              case STATS_UNUSED204:
+              case STATS_UNUSED205:
+              case STATS_UNUSED206:
+              case STATS_UNUSED207:
+              case STATS_UNUSED208:
+              case STATS_UNUSED209:
+              case STATS_UNUSED210:
+              case STATS_UNUSED211:
+              case STATS_UNUSED212:
                 if (nFileVersion <= 0x5c) {
                   if (nFileVersion <= 0x49) {
                     nValue = BitManipReadInline(pBitBuffer, 0x1d);
@@ -4446,7 +4446,7 @@ static int32_t __stdcall DeserializeFromBitBuffer(UNIT * pUnit, D2BitBufferStrc 
                     nValue = BitManipReadInline(pBitBuffer, 0x1e);
                   }
                   ItemMods::UnpackChargedSkill(nValue, &nChargeSkillId, &nChargeSkillLevel, &nCharges, &nMaxCharges);
-                  Stats::StatsEx::SetStatValue(pStatsEx, UNITSTAT_item_charged_skill, (nCharges & 0xff) + (nMaxCharges << 8), (nChargeSkillLevel & (uint16_t)sgptDataTable->dwChargedSkillLevelMask) + ((uint16_t)nChargeSkillId << sgptDataTable->nChargedSkillLevelBits));
+                  Stats::StatsEx::SetStatValue(pStatsEx, STATS_ITEM_CHARGED_SKILL, (nCharges & 0xff) + (nMaxCharges << 8), (nChargeSkillLevel & (uint16_t)sgptDataTable->dwChargedSkillLevelMask) + ((uint16_t)nChargeSkillId << sgptDataTable->nChargedSkillLevelBits));
                 } else {
                   sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, eStatId, nFileVersion, nStatIndex);
                 }
@@ -4459,17 +4459,17 @@ static int32_t __stdcall DeserializeFromBitBuffer(UNIT * pUnit, D2BitBufferStrc 
         }
 
         if (nFileVersion <= 0x5c) {
-          int nAddClassSkills = Stats::StatsEx::GetBaseStatValue(pStatsEx, UNITSTAT_item_addclassskills, 0);
+          int nAddClassSkills = Stats::StatsEx::GetBaseStatValue(pStatsEx, STATS_ITEM_ADDCLASSSKILLS, 0);
           if (nAddClassSkills > 0) {
-            if (nAddClassSkills == Stats::StatsEx::GetBaseStatValue(pStatsEx, UNITSTAT_item_addclassskills, 1)
-              && nAddClassSkills == Stats::StatsEx::GetBaseStatValue(pStatsEx, UNITSTAT_item_addclassskills, 2)
-              && nAddClassSkills == Stats::StatsEx::GetBaseStatValue(pStatsEx, UNITSTAT_item_addclassskills, 3)
-              && nAddClassSkills == Stats::StatsEx::GetBaseStatValue(pStatsEx, UNITSTAT_item_addclassskills, 4)) {
+            if (nAddClassSkills == Stats::StatsEx::GetBaseStatValue(pStatsEx, STATS_ITEM_ADDCLASSSKILLS, 1)
+              && nAddClassSkills == Stats::StatsEx::GetBaseStatValue(pStatsEx, STATS_ITEM_ADDCLASSSKILLS, 2)
+              && nAddClassSkills == Stats::StatsEx::GetBaseStatValue(pStatsEx, STATS_ITEM_ADDCLASSSKILLS, 3)
+              && nAddClassSkills == Stats::StatsEx::GetBaseStatValue(pStatsEx, STATS_ITEM_ADDCLASSSKILLS, 4)) {
               for (int nClass = 0; nClass < 7; nClass++) {
-                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_item_addclassskills, 0, nClass);
+                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_ITEM_ADDCLASSSKILLS, 0, nClass);
               }
 
-              Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_item_allskills, nAddClassSkills, 0);
+              Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_ITEM_ALLSKILLS, nAddClassSkills, 0);
             }
           }
         }
@@ -4865,7 +4865,7 @@ BOOL __stdcall CheckEquipRequirements(UNIT * pUnit, UNIT * pCharUnit, int32_t bI
     nBaseReqDex = pItemsTxt->wReqDex;
     int nStrAdjust = 0;
     int nDexAdjust = 0;
-    if (const int nReqPercent = Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_req_percent, 0)) {
+    if (const int nReqPercent = Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, STATS_ITEM_REQ_PERCENT, 0)) {
       nStrAdjust = DATATBLS::DataTbls::D2ApplyPercent(nBaseReqStr, nReqPercent, 100);
       nDexAdjust = DATATBLS::DataTbls::D2ApplyPercent(nBaseReqDex, nReqPercent, 100);
     }
@@ -4875,7 +4875,7 @@ BOOL __stdcall CheckEquipRequirements(UNIT * pUnit, UNIT * pCharUnit, int32_t bI
       nDexAdjust -= 10;
     }
 
-    const int nStrength = Stats::StatsEx::StatsGetCurrentStat(pCharUnit, UNITSTAT_strength, 0);
+    const int nStrength = Stats::StatsEx::StatsGetCurrentStat(pCharUnit, STATS_STRENGTH, 0);
     if (nStrength <= 0) {
       bStrOk = 0;
     } else {
@@ -4884,7 +4884,7 @@ BOOL __stdcall CheckEquipRequirements(UNIT * pUnit, UNIT * pCharUnit, int32_t bI
         bStrOk = 0;
       } else if (bIncludeSocketedStats && Stats::StatsEx::SeverItemGetOwner(pUnit, nullptr)) {
         nSocketedStr = 0;
-        sSumSocketedItemStats(UNITSTAT_strength, &nSocketedStr, pUnit);
+        sSumSocketedItemStats(STATS_STRENGTH, &nSocketedStr, pUnit);
         const int nOwnStrength = nStrength - nSocketedStr;
         if (nOwnStrength <= 0) {
           bStrOk = 0;
@@ -4894,7 +4894,7 @@ BOOL __stdcall CheckEquipRequirements(UNIT * pUnit, UNIT * pCharUnit, int32_t bI
       }
     }
 
-    const int nDexterity = Stats::StatsEx::StatsGetCurrentStat(pCharUnit, UNITSTAT_dexterity, 0);
+    const int nDexterity = Stats::StatsEx::StatsGetCurrentStat(pCharUnit, STATS_DEXTERITY, 0);
     if (nDexterity <= 0) {
       bDexOk = 0;
     } else {
@@ -4903,7 +4903,7 @@ BOOL __stdcall CheckEquipRequirements(UNIT * pUnit, UNIT * pCharUnit, int32_t bI
         bDexOk = 0;
       } else if (bIncludeSocketedStats) {
         int nSocketedDex = 0;
-        sSumSocketedItemStats(UNITSTAT_dexterity, &nSocketedDex, pUnit);
+        sSumSocketedItemStats(STATS_DEXTERITY, &nSocketedDex, pUnit);
         const int nOwnDexterity = nDexterity - nSocketedDex;
         if (nOwnDexterity <= 0) {
           bDexOk = 0;
@@ -4915,7 +4915,7 @@ BOOL __stdcall CheckEquipRequirements(UNIT * pUnit, UNIT * pCharUnit, int32_t bI
     }
 
     const int nReqLevel = CalcRequiredLevel(pUnit, pCharUnit);
-    if (nReqLevel != -1 && Stats::StatsEx::StatsGetCurrentStat(pCharUnit, UNITSTAT_level, 0) < nReqLevel) {
+    if (nReqLevel != -1 && Stats::StatsEx::StatsGetCurrentStat(pCharUnit, STATS_LEVEL, 0) < nReqLevel) {
       bLevelOk = 0;
     }
 
@@ -4930,7 +4930,7 @@ BOOL __stdcall CheckEquipRequirements(UNIT * pUnit, UNIT * pCharUnit, int32_t bI
     }
 
     if (bStrOk && bDexOk && bLevelOk && bIdentified) {
-      if (ITEMSGetType(pUnit) == ITEMTYPE_BOOK && Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_quantity, 0) <= 0) {
+      if (ITEMSGetType(pUnit) == ITEMTYPE_BOOK && Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_QUANTITY, 0) <= 0) {
         return 0;
       }
 
@@ -4943,7 +4943,7 @@ BOOL __stdcall CheckEquipRequirements(UNIT * pUnit, UNIT * pCharUnit, int32_t bI
       }
 
       const UNIT_TYPE eUnitType = UnitGetType(pCharUnit);
-      if (UnitGetType(pCharUnit) == UNIT_MONSTER && eClass == CLASS_BARBARIAN) {
+      if (UnitGetType(pCharUnit) == UNIT_MONSTER && eClass == PLAYERCLASS_BARBARIAN) {
         const int nBaseId = DATATBLS::MonsterTbls::CheckClassId(UnitGetClass(pCharUnit));
         if (nBaseId >= MonsterUnitHs1 && nBaseId <= MonsterUnitH2) {
           return 1;
@@ -4982,7 +4982,7 @@ static void __stdcall sCalcStaffModsPriceModifier(UNIT * pItem, int * pSellPrice
       uint32_t nSellDelta = 0;
       uint32_t nBuyDelta = 0;
       uint32_t nRepairDelta = 0;
-      const int nStats = Stats::StatsEx::GetItemStatBonusValues(pItem, UNITSTAT_item_singleskill, aStats, _countof(aStats));
+      const int nStats = Stats::StatsEx::GetItemStatBonusValues(pItem, STATS_ITEM_SINGLESKILL, aStats, _countof(aStats));
       for (int i = 0; i < nStats; i++) {
         const int nSkillId = (uint16_t)aStats[i].uKey.sKey.wSubIndex;
         const int nSkillLevel = aStats[i].nStatValue;
@@ -5019,7 +5019,7 @@ int32_t __fastcall CalcTransactionCost(UNIT * pUnit, UNIT * pItem, int32_t nDiff
       return 0x7fffffff;
     }
 
-    const int nPlayerLevel = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
+    const int nPlayerLevel = Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LEVEL, 0);
     if (nTransactionType == 3 && !CanBeRepaired(pItem)) {
       return 0;
     }
@@ -5029,12 +5029,12 @@ int32_t __fastcall CalcTransactionCost(UNIT * pUnit, UNIT * pItem, int32_t nDiff
 
     const int nClassId = UnitGetClass(pItem);
     D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nClassId);
-    int nQuantity = Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_quantity, 0);
+    int nQuantity = Stats::StatsEx::StatsGetCurrentStat(pItem, STATS_QUANTITY, 0);
     if (nQuantity <= 0) {
       nQuantity = 1;
     }
 
-    int nReducedPrices = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_item_reducedprices, 0);
+    int nReducedPrices = Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_ITEM_REDUCEDPRICES, 0);
     if (nReducedPrices >= 99) {
       nReducedPrices = 99;
     }
@@ -5086,7 +5086,7 @@ int32_t __fastcall CalcTransactionCost(UNIT * pUnit, UNIT * pItem, int32_t nDiff
     }
 
     if (ITEMSIsA(pItem, ITEMTYPE_AnyArmor)) {
-      const int nArmorClass = Stats::StatsEx::GetUnitStat(pItem, UNITSTAT_armorclass, 0);
+      const int nArmorClass = Stats::StatsEx::GetUnitStat(pItem, STATS_ARMORCLASS, 0);
       if (pItemsTxt->dwMaxAc - pItemsTxt->dwMinAc + 1 != 0 && pItemsTxt->dwMaxAc) {
         nSellPrice = pItemsTxt->dwCost * nArmorClass / pItemsTxt->dwMaxAc;
         nBuyPrice = pItemsTxt->dwCost * nArmorClass / pItemsTxt->dwMaxAc;
@@ -5247,7 +5247,7 @@ int32_t __fastcall CalcTransactionCost(UNIT * pUnit, UNIT * pItem, int32_t nDiff
       case 1:
         if (GetItemDataD2ItemFlagIsEthereal(pItem) && CheckIfItemHasDurability(pItem)) {
           const int nMaxDurability = Stats::StatsEx::GetMaxDurabilityFromUnit(pItem);
-          const int nDurability = Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_durability, 0);
+          const int nDurability = Stats::StatsEx::StatsGetCurrentStat(pItem, STATS_DURABILITY, 0);
           if (nMaxDurability && nDurability <= 0) {
             nBuyPrice = 0;
           }
@@ -5256,10 +5256,10 @@ int32_t __fastcall CalcTransactionCost(UNIT * pUnit, UNIT * pItem, int32_t nDiff
 
       case 3:
         if (!GetTxtItemTypesQuiver(pItem) && !GetTxtItemTypesThrowable(pItem) && CheckIfItemHasDurability(pItem)) {
-          const int nDurability = Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_durability, 0);
+          const int nDurability = Stats::StatsEx::StatsGetCurrentStat(pItem, STATS_DURABILITY, 0);
           const int nMaxDurability = Stats::StatsEx::GetMaxDurabilityFromUnit(pItem);
           if (nMaxDurability && nDurability < nMaxDurability) {
-            if (Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_item_replenish_durability, 0)) {
+            if (Stats::StatsEx::StatsGetCurrentStat(pItem, STATS_ITEM_REPLENISH_DURABILITY, 0)) {
               if (nDurability >= nMaxDurability - 1) {
                 nRepairPrice = 0;
               } else {
@@ -5327,7 +5327,7 @@ int32_t __fastcall CalcTransactionCost(UNIT * pUnit, UNIT * pItem, int32_t nDiff
         if (nQuantity > nMaxStack) {
           nQuantity = nMaxStack;
         }
-        if (nQuantity < nMaxStack && !Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_item_replenish_quantity, 0)) {
+        if (nQuantity < nMaxStack && !Stats::StatsEx::StatsGetCurrentStat(pItem, STATS_ITEM_REPLENISH_QUANTITY, 0)) {
           nRepairPrice *= nMaxStack - nQuantity;
         } else {
           nRepairPrice = 0;
@@ -5424,7 +5424,7 @@ int32_t __stdcall CalcRepairAllCost(::SGAMEDATA * unk, UNIT * pPlayer, int32_t n
           bCanRepair = CheckIfItemHasDurability(pItem);
           if (bCanRepair) {
             nRepairCost = Stats::StatsEx::GetMaxDurabilityFromUnit(pItem);
-            nMaxStack = Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_durability, 0);
+            nMaxStack = Stats::StatsEx::StatsGetCurrentStat(pItem, STATS_DURABILITY, 0);
             if (nRepairCost && nMaxStack != nRepairCost) {
               bRepairNeeded = TRUE;
             }
@@ -5434,7 +5434,7 @@ int32_t __stdcall CalcRepairAllCost(::SGAMEDATA * unk, UNIT * pPlayer, int32_t n
         bCheckResult = sIsReplenishable(pItem);
         if (bCheckResult) {
           nMaxStack = GetMaxStack(pItem);
-          nCurStack = Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_quantity, 0);
+          nCurStack = Stats::StatsEx::StatsGetCurrentStat(pItem, STATS_QUANTITY, 0);
           if (nCurStack < nMaxStack) {
             bRepairNeeded = TRUE;
           }
@@ -5810,36 +5810,36 @@ static void __stdcall SerializeComplexItem(UNIT * pItemUnit, D2BitBufferStrc * p
     }
 
     if (ITEMSIsA(pItemUnit, ITEMTYPE_AnyArmor)) {
-      D2ItemStatCostTxt* pStatCostTxt = ITEMS_GetItemStatCostTxtInline(UNITSTAT_armorclass);
-      ITEMS_WriteBitsInline(pBitBuffer, Stats::StatsEx::GetUnitStat(pItemUnit, UNITSTAT_armorclass, 0) + pStatCostTxt->saveAdd[0], pStatCostTxt->saveBits[0]);
-      pStatCostTxt = ITEMS_GetItemStatCostTxtInline(UNITSTAT_maxdurability);
-      const int nMaxDurability = Stats::StatsEx::GetUnitStat(pItemUnit, UNITSTAT_maxdurability, 0);
+      D2ItemStatCostTxt* pStatCostTxt = ITEMS_GetItemStatCostTxtInline(STATS_ARMORCLASS);
+      ITEMS_WriteBitsInline(pBitBuffer, Stats::StatsEx::GetUnitStat(pItemUnit, STATS_ARMORCLASS, 0) + pStatCostTxt->saveAdd[0], pStatCostTxt->saveBits[0]);
+      pStatCostTxt = ITEMS_GetItemStatCostTxtInline(STATS_MAXDURABILITY);
+      const int nMaxDurability = Stats::StatsEx::GetUnitStat(pItemUnit, STATS_MAXDURABILITY, 0);
       ITEMS_WriteBitsInline(pBitBuffer, pStatCostTxt->saveAdd[0] + nMaxDurability, pStatCostTxt->saveBits[0]);
       if (nMaxDurability) {
-        pStatCostTxt = ITEMS_GetItemStatCostTxtInline(UNITSTAT_durability);
-        ITEMS_WriteBitsInline(pBitBuffer, Stats::StatsEx::StatsGetCurrentStat(pItemUnit, UNITSTAT_durability, 0) + pStatCostTxt->saveAdd[0], pStatCostTxt->saveBits[0]);
+        pStatCostTxt = ITEMS_GetItemStatCostTxtInline(STATS_DURABILITY);
+        ITEMS_WriteBitsInline(pBitBuffer, Stats::StatsEx::StatsGetCurrentStat(pItemUnit, STATS_DURABILITY, 0) + pStatCostTxt->saveAdd[0], pStatCostTxt->saveBits[0]);
       }
     } else if (ITEMSIsA(pItemUnit, ITEMTYPE_WEAPON_TYPE)) {
-      D2ItemStatCostTxt* pStatCostTxt = ITEMS_GetItemStatCostTxtInline(UNITSTAT_maxdurability);
-      const int nMaxDurability = Stats::StatsEx::GetUnitStat(pItemUnit, UNITSTAT_maxdurability, 0);
+      D2ItemStatCostTxt* pStatCostTxt = ITEMS_GetItemStatCostTxtInline(STATS_MAXDURABILITY);
+      const int nMaxDurability = Stats::StatsEx::GetUnitStat(pItemUnit, STATS_MAXDURABILITY, 0);
       ITEMS_WriteBitsInline(pBitBuffer, pStatCostTxt->saveAdd[0] + nMaxDurability, pStatCostTxt->saveBits[0]);
       if (nMaxDurability) {
-        pStatCostTxt = ITEMS_GetItemStatCostTxtInline(UNITSTAT_durability);
-        WriteClampedValueToBitBuffer(pBitBuffer, Stats::StatsEx::StatsGetCurrentStat(pItemUnit, UNITSTAT_durability, 0) + pStatCostTxt->saveAdd[0], pStatCostTxt->saveBits[0]);
+        pStatCostTxt = ITEMS_GetItemStatCostTxtInline(STATS_DURABILITY);
+        WriteClampedValueToBitBuffer(pBitBuffer, Stats::StatsEx::StatsGetCurrentStat(pItemUnit, STATS_DURABILITY, 0) + pStatCostTxt->saveAdd[0], pStatCostTxt->saveBits[0]);
       }
     } else if (ITEMSIsA(pItemUnit, ITEMTYPE_GOLD)) {
-      const int nGold = Stats::StatsEx::StatsGetCurrentStat(pItemUnit, UNITSTAT_gold, 0);
+      const int nGold = Stats::StatsEx::StatsGetCurrentStat(pItemUnit, STATS_GOLD, 0);
       ITEMS_WriteBitsInline(pBitBuffer, nGold >= 0x1000, 1);
       WriteClampedValueToBitBuffer(pBitBuffer, nGold, nGold >= 0x1000 ? 32 : 12);
     }
 
     if (IsStackable(pItemUnit)) {
-      ITEMS_WriteBitsInline(pBitBuffer, Stats::StatsEx::StatsGetCurrentStat(pItemUnit, UNITSTAT_quantity, 0), 9);
+      ITEMS_WriteBitsInline(pBitBuffer, Stats::StatsEx::StatsGetCurrentStat(pItemUnit, STATS_QUANTITY, 0), 9);
     }
 
     if (ITEMS_GetItemFlagsInline(pItemUnit) & ITEM_FLAG_SOCKETED) {
-      D2ItemStatCostTxt* pStatCostTxt = ITEMS_GetItemStatCostTxtInline(UNITSTAT_item_numsockets);
-      ITEMS_WriteBitsInline(pBitBuffer, Stats::StatsEx::GetUnitStat(pItemUnit, UNITSTAT_item_numsockets, 0), pStatCostTxt->saveBits[0]);
+      D2ItemStatCostTxt* pStatCostTxt = ITEMS_GetItemStatCostTxtInline(STATS_ITEM_NUMSOCKETS);
+      ITEMS_WriteBitsInline(pBitBuffer, Stats::StatsEx::GetUnitStat(pItemUnit, STATS_ITEM_NUMSOCKETS, 0), pStatCostTxt->saveBits[0]);
     }
 
     if (!pStatListEx && !(ITEMS_GetItemFlagsInline(pItemUnit) & ITEM_FLAG_IDENTIFIED)) {
@@ -5921,13 +5921,13 @@ NoRecord:
           }
 
           ITEMS_WriteBitsInline(pBitBuffer, nStatId, 9);
-          if (nStatId <= (int)UNITSTAT_firemindam) {
-            if (nStatId != UNITSTAT_firemindam) {
-              if (nStatId == UNITSTAT_item_maxdamage_percent) {
+          if (nStatId <= (int)STATS_FIREMINDAM) {
+            if (nStatId != STATS_FIREMINDAM) {
+              if (nStatId == STATS_ITEM_MAXDAMAGE_PERCENT) {
                 ITEMS_WriteBitsInline(pBitBuffer, pStatCostTxt->saveAdd[0] + nValue, pStatCostTxt->saveBits[0]);
-                D2ItemStatCostTxt* pNextStatCostTxt = DATATBLS::ItemStats::ItemStatCostGetLine(UNITSTAT_item_mindamage_percent);
-                anStatSeenValues[UNITSTAT_item_mindamage_percent] = Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_item_mindamage_percent, 0);
-                ITEMS_WriteBitsInline(pBitBuffer, pNextStatCostTxt->saveAdd[0] + anStatSeenValues[UNITSTAT_item_mindamage_percent], pNextStatCostTxt->saveBits[0]);
+                D2ItemStatCostTxt* pNextStatCostTxt = DATATBLS::ItemStats::ItemStatCostGetLine(STATS_ITEM_MINDAMAGE_PERCENT);
+                anStatSeenValues[STATS_ITEM_MINDAMAGE_PERCENT] = Stats::StatsEx::GetBaseStatValue(pStatList, STATS_ITEM_MINDAMAGE_PERCENT, 0);
+                ITEMS_WriteBitsInline(pBitBuffer, pNextStatCostTxt->saveAdd[0] + anStatSeenValues[STATS_ITEM_MINDAMAGE_PERCENT], pNextStatCostTxt->saveBits[0]);
               } else {
                 if (pStatCostTxt->saveParamBits > 0) {
                   ITEMS_WriteBitsInline(pBitBuffer, wLayer, pStatCostTxt->saveParamBits);
@@ -5939,47 +5939,47 @@ NoRecord:
               }
             } else {
               ITEMS_WriteBitsInline(pBitBuffer, pStatCostTxt->saveAdd[0] + nValue, pStatCostTxt->saveBits[0]);
-              D2ItemStatCostTxt* pNextStatCostTxt = DATATBLS::ItemStats::ItemStatCostGetLine(UNITSTAT_firemaxdam);
-              anStatSeenValues[UNITSTAT_firemaxdam] = Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_firemaxdam, 0);
-              ITEMS_WriteBitsInline(pBitBuffer, pNextStatCostTxt->saveAdd[0] + anStatSeenValues[UNITSTAT_firemaxdam], pNextStatCostTxt->saveBits[0]);
+              D2ItemStatCostTxt* pNextStatCostTxt = DATATBLS::ItemStats::ItemStatCostGetLine(STATS_FIREMAXDAM);
+              anStatSeenValues[STATS_FIREMAXDAM] = Stats::StatsEx::GetBaseStatValue(pStatList, STATS_FIREMAXDAM, 0);
+              ITEMS_WriteBitsInline(pBitBuffer, pNextStatCostTxt->saveAdd[0] + anStatSeenValues[STATS_FIREMAXDAM], pNextStatCostTxt->saveBits[0]);
             }
           } else {
             switch (nStatId) {
-              case UNITSTAT_lightmindam: {
+              case STATS_LIGHTMINDAM: {
                 WriteClampedValueToBitBuffer(pBitBuffer, pStatCostTxt->saveAdd[0] + nValue, pStatCostTxt->saveBits[0]);
-                D2ItemStatCostTxt* pNextStatCostTxt = DATATBLS::ItemStats::ItemStatCostGetLine(UNITSTAT_lightmaxdam);
-                anStatSeenValues[UNITSTAT_lightmaxdam] = Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_lightmaxdam, 0);
-                WriteClampedValueToBitBuffer(pBitBuffer, pNextStatCostTxt->saveAdd[0] + anStatSeenValues[UNITSTAT_lightmaxdam], pNextStatCostTxt->saveBits[0]);
+                D2ItemStatCostTxt* pNextStatCostTxt = DATATBLS::ItemStats::ItemStatCostGetLine(STATS_LIGHTMAXDAM);
+                anStatSeenValues[STATS_LIGHTMAXDAM] = Stats::StatsEx::GetBaseStatValue(pStatList, STATS_LIGHTMAXDAM, 0);
+                WriteClampedValueToBitBuffer(pBitBuffer, pNextStatCostTxt->saveAdd[0] + anStatSeenValues[STATS_LIGHTMAXDAM], pNextStatCostTxt->saveBits[0]);
                 break;
               }
-              case UNITSTAT_magicmindam: {
+              case STATS_MAGICMINDAM: {
                 WriteClampedValueToBitBuffer(pBitBuffer, pStatCostTxt->saveAdd[0] + nValue, pStatCostTxt->saveBits[0]);
-                D2ItemStatCostTxt* pNextStatCostTxt = DATATBLS::ItemStats::ItemStatCostGetLine(UNITSTAT_magicmaxdam);
-                anStatSeenValues[UNITSTAT_magicmaxdam] = Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_magicmaxdam, 0);
-                WriteClampedValueToBitBuffer(pBitBuffer, pNextStatCostTxt->saveAdd[0] + anStatSeenValues[UNITSTAT_magicmaxdam], pNextStatCostTxt->saveBits[0]);
+                D2ItemStatCostTxt* pNextStatCostTxt = DATATBLS::ItemStats::ItemStatCostGetLine(STATS_MAGICMAXDAM);
+                anStatSeenValues[STATS_MAGICMAXDAM] = Stats::StatsEx::GetBaseStatValue(pStatList, STATS_MAGICMAXDAM, 0);
+                WriteClampedValueToBitBuffer(pBitBuffer, pNextStatCostTxt->saveAdd[0] + anStatSeenValues[STATS_MAGICMAXDAM], pNextStatCostTxt->saveBits[0]);
                 break;
               }
-              case UNITSTAT_coldmindam: {
+              case STATS_COLDMINDAM: {
                 WriteClampedValueToBitBuffer(pBitBuffer, pStatCostTxt->saveAdd[0] + nValue, pStatCostTxt->saveBits[0]);
-                D2ItemStatCostTxt* pNextStatCostTxt = DATATBLS::ItemStats::ItemStatCostGetLine(UNITSTAT_coldmaxdam);
-                anStatSeenValues[UNITSTAT_coldmaxdam] = Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_coldmaxdam, 0);
-                WriteClampedValueToBitBuffer(pBitBuffer, pNextStatCostTxt->saveAdd[0] + anStatSeenValues[UNITSTAT_coldmaxdam], pNextStatCostTxt->saveBits[0]);
-                pNextStatCostTxt = DATATBLS::ItemStats::ItemStatCostGetLine(UNITSTAT_coldlength);
-                anStatSeenValues[UNITSTAT_coldlength] = Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_coldlength, 0);
-                WriteClampedValueToBitBuffer(pBitBuffer, pNextStatCostTxt->saveAdd[0] + anStatSeenValues[UNITSTAT_coldlength], pNextStatCostTxt->saveBits[0]);
+                D2ItemStatCostTxt* pNextStatCostTxt = DATATBLS::ItemStats::ItemStatCostGetLine(STATS_COLDMAXDAM);
+                anStatSeenValues[STATS_COLDMAXDAM] = Stats::StatsEx::GetBaseStatValue(pStatList, STATS_COLDMAXDAM, 0);
+                WriteClampedValueToBitBuffer(pBitBuffer, pNextStatCostTxt->saveAdd[0] + anStatSeenValues[STATS_COLDMAXDAM], pNextStatCostTxt->saveBits[0]);
+                pNextStatCostTxt = DATATBLS::ItemStats::ItemStatCostGetLine(STATS_COLDLENGTH);
+                anStatSeenValues[STATS_COLDLENGTH] = Stats::StatsEx::GetBaseStatValue(pStatList, STATS_COLDLENGTH, 0);
+                WriteClampedValueToBitBuffer(pBitBuffer, pNextStatCostTxt->saveAdd[0] + anStatSeenValues[STATS_COLDLENGTH], pNextStatCostTxt->saveBits[0]);
                 break;
               }
-              case UNITSTAT_poisonmindam: {
+              case STATS_POISONMINDAM: {
                 WriteClampedValueToBitBuffer(pBitBuffer, pStatCostTxt->saveAdd[0] + nValue, pStatCostTxt->saveBits[0]);
-                D2ItemStatCostTxt* pNextStatCostTxt = DATATBLS::ItemStats::ItemStatCostGetLine(UNITSTAT_poisonmaxdam);
-                anStatSeenValues[UNITSTAT_poisonmaxdam] = Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_poisonmaxdam, 0);
-                WriteClampedValueToBitBuffer(pBitBuffer, pNextStatCostTxt->saveAdd[0] + anStatSeenValues[UNITSTAT_poisonmaxdam], pNextStatCostTxt->saveBits[0]);
-                pNextStatCostTxt = DATATBLS::ItemStats::ItemStatCostGetLine(UNITSTAT_poisonlength);
-                anStatSeenValues[UNITSTAT_poisonlength] = Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_poisonlength, 0);
-                WriteClampedValueToBitBuffer(pBitBuffer, pNextStatCostTxt->saveAdd[0] + anStatSeenValues[UNITSTAT_poisonlength], pNextStatCostTxt->saveBits[0]);
+                D2ItemStatCostTxt* pNextStatCostTxt = DATATBLS::ItemStats::ItemStatCostGetLine(STATS_POISONMAXDAM);
+                anStatSeenValues[STATS_POISONMAXDAM] = Stats::StatsEx::GetBaseStatValue(pStatList, STATS_POISONMAXDAM, 0);
+                WriteClampedValueToBitBuffer(pBitBuffer, pNextStatCostTxt->saveAdd[0] + anStatSeenValues[STATS_POISONMAXDAM], pNextStatCostTxt->saveBits[0]);
+                pNextStatCostTxt = DATATBLS::ItemStats::ItemStatCostGetLine(STATS_POISONLENGTH);
+                anStatSeenValues[STATS_POISONLENGTH] = Stats::StatsEx::GetBaseStatValue(pStatList, STATS_POISONLENGTH, 0);
+                WriteClampedValueToBitBuffer(pBitBuffer, pNextStatCostTxt->saveAdd[0] + anStatSeenValues[STATS_POISONLENGTH], pNextStatCostTxt->saveBits[0]);
                 break;
               }
-              case UNITSTAT_poison_count:
+              case STATS_POISON_COUNT:
                 break;
               default:
                 if (pStatCostTxt->saveParamBits > 0) {

@@ -37,7 +37,7 @@ static inline int SKILLDRUID_IsValidPetType(int nPetType) {
     return nPetType >= 0 && nPetType < D2Common::ITEMS::Items::sgptDataTable->nPetTypes;
 }
 
-// Server DoFunc for Druid skill 114 (Raven). Resolves the raven monster class ID and pet type, sets UNITFLAG_SKSRVDOFUNC, creates the summon via CreateSummon, then clears UNITSTAT_hpregen and UNITFLAG_CANBEATTACKED on the raven. Applies SKILLNEC_ReviveCorpseAsMinion (level from calc[1]) and ApplySummonBuffs. Returns TRUE if the raven was created.
+// Server DoFunc for Druid skill 114 (Raven). Resolves the raven monster class ID and pet type, sets UNITFLAG_SKSRVDOFUNC, creates the summon via CreateSummon, then clears STATS_HPREGEN and UNITFLAG_CANBEATTACKED on the raven. Applies SKILLNEC_ReviveCorpseAsMinion (level from calc[1]) and ApplySummonBuffs. Returns TRUE if the raven was created.
 // 1.14d mac: 00252c0f
 BOOL __fastcall SrvDoFuncSummonRaven(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
@@ -74,7 +74,7 @@ BOOL __fastcall SrvDoFuncSummonRaven(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Ski
     }
 
     pSummon->eUnitFlags &= ~UNITFLAG_CANBEATTACKED;
-    D2Common::Stats::StatsEx::SetUnitStat(pSummon, UNITSTAT_hpregen, 0, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pSummon, STATS_HPREGEN, 0, 0);
     int32_t nSummonLvl = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[1], eSkill, nSkillLvl);
     if (nSummonLvl < 1) {
       nSummonLvl = 1;
@@ -128,7 +128,7 @@ BOOL __fastcall SrvDoFuncSummonPoisonCreeper(::SGAMEDATA * pGame, ::UNIT * pUnit
       nSummonLvl = 1;
     }
 
-    D2Common::Stats::StatsEx::SetUnitStat(pSummon, UNITSTAT_level, nSummonLvl, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pSummon, STATS_LEVEL, nSummonLvl, 0);
     SkillNec::ApplySummonBuffs(pGame, pUnit, pSummon, eSkill, nSkillLvl, 0);
     return 1;
 }
@@ -163,7 +163,7 @@ void __fastcall OnShapeshiftExpire(::UNIT * pUnit, eD2States eState, D2StatListE
       return;
     }
 
-    eD2Skills eSkill = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0);
+    eD2Skills eSkill = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, STATS_MODIFIERLIST_SKILL, 0);
     D2SkillStrc* pSkill = D2Common::Skills::GetSkillByEnum(pUnit, eSkill);
     if (!pSkill) {
       return;
@@ -197,8 +197,8 @@ void __fastcall D2SetAurastatsFromSkills(::UNIT * pUnit, D2StatListExStrc * pSta
         const int32_t nValue = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->aurastatcalc[i], eSkill, nSkillLvl);
         if (nValue) {
           D2Common::Stats::StatsEx::SetStatValue(pStatList, eUnitStat, nValue, 0);
-          if (eUnitStat == UNITSTAT_attackrate) {
-            D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_other_animrate, nValue, 0);
+          if (eUnitStat == STATS_ATTACKRATE) {
+            D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, STATS_OTHER_ANIMRATE, nValue, 0);
           }
         }
       }
@@ -230,8 +230,8 @@ void __fastcall D2SetPassiveStatsFromSkills(::UNIT * pUnit, D2StatListExStrc * p
         const int32_t nValue = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->passivecalc[i], eSkill, nSkillLvl);
         if (nValue) {
           D2Common::Stats::StatsEx::SetStatValue(pStatList, eUnitStat, nValue, 0);
-          if (eUnitStat == UNITSTAT_attackrate) {
-            D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_other_animrate, nValue, 0);
+          if (eUnitStat == STATS_ATTACKRATE) {
+            D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, STATS_OTHER_ANIMRATE, nValue, 0);
           }
         }
       }
@@ -271,8 +271,8 @@ BOOL __fastcall SrvDoFuncWerewolf(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills
           D2Common::DATATBLS::ItemStats::SetState(pUnit, (int)pSkillTxt->aurastate, 1);
           GAME::Event::SetEvent(pGame, pUnit, 0xc, pGame->dwGameFrame + nAuraLen, 0, 0);
           D2SetAurastatsFromSkills(pUnit, pStatList, pSkillTxt, eSkill, nSkillLvl);
-          D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_modifierlist_skill, eSkill, 0);
-          D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_modifierlist_level, nSkillLvl, 0);
+          D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, STATS_MODIFIERLIST_SKILL, eSkill, 0);
+          D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, STATS_MODIFIERLIST_LEVEL, nSkillLvl, 0);
           pSkill = D2Common::Skills::GetSkillByEnum(pUnit, eSkill);
           if (pSkill) {
             D2Common::Skills::SetSkillMode(pSkill, PMODE_CAST);
@@ -602,7 +602,7 @@ BOOL __fastcall SrvStFuncFeralRageMaul(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2S
     return 1;
 }
 
-// Server DoFunc for Druid skill Feral Rage (skill 120). Validates the skill is active as the unit's current skill, marks the unit UNITFLAG_SKSRVDOFUNC, and processes any pending combat queue entry against the current target. If a hit occurred (skill nPar1 != 0): computes or retrieves the aura state stat-list, extends its timeout, increments the frenzy stack counter (UNITSTAT_skill_frenzy) up to the calc[1] cap, writes modifierlist_skill/level stats, and applies aura stats via D2SetAurastatsFromSkills. Refreshes the aura GFX toggle. Returns 1 on success, 0 if preconditions fail.
+// Server DoFunc for Druid skill Feral Rage (skill 120). Validates the skill is active as the unit's current skill, marks the unit UNITFLAG_SKSRVDOFUNC, and processes any pending combat queue entry against the current target. If a hit occurred (skill nPar1 != 0): computes or retrieves the aura state stat-list, extends its timeout, increments the frenzy stack counter (STATS_SKILL_FRENZY) up to the calc[1] cap, writes modifierlist_skill/level stats, and applies aura stats via D2SetAurastatsFromSkills. Refreshes the aura GFX toggle. Returns 1 on success, 0 if preconditions fail.
 // @sourcefile .\SKILLS\SkillDruid.cpp
 // 1.14d mac: 00253d0e
 BOOL __fastcall SrvDoFuncFeralRage(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
@@ -649,10 +649,10 @@ BOOL __fastcall SrvDoFuncFeralRage(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skill
     GAME::Event::SetEvent(pGame, pUnit, 0xc, nExpireFrame, 0, 0);
     D2Common::DATATBLS::ItemStats::D2StatesTogglegfx(pUnit, (int)pSkillTxt->aurastate, 1);
     int nMaxFrenzy = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[1], eSkill, nSkillLvl);
-    int nFrenzy = min(nMaxFrenzy, D2Common::Stats::StatsEx::GetBaseStatValue(pStatsEx, UNITSTAT_skill_frenzy, 0) + 1); // steer-ok: windef.h min/max macros
-    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_skill_frenzy, nFrenzy, 0);
-    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_modifierlist_skill, eSkill, 0);
-    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_modifierlist_level, nSkillLvl, 0);
+    int nFrenzy = min(nMaxFrenzy, D2Common::Stats::StatsEx::GetBaseStatValue(pStatsEx, STATS_SKILL_FRENZY, 0) + 1); // steer-ok: windef.h min/max macros
+    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_SKILL_FRENZY, nFrenzy, 0);
+    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_MODIFIERLIST_SKILL, eSkill, 0);
+    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_MODIFIERLIST_LEVEL, nSkillLvl, 0);
     D2SetAurastatsFromSkills(pUnit, pStatsEx, pSkillTxt, eSkill, nFrenzy);
     return 1;
 }
@@ -968,8 +968,8 @@ BOOL __fastcall SrvDoFuncArmageddon(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skil
     D2Common::Stats::StatsEx::SetStatListTimeout(pStatsEx, nEndFrame);
     GAME::Event::SetEvent(pGame, pUnit, 0xc, nEndFrame, 0, 0);
     D2SetAurastatsFromSkills(pUnit, pStatsEx, pSkillTxt, eSkill, nSkillLvl);
-    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_modifierlist_skill, eSkill, 0);
-    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_modifierlist_level, nSkillLvl, 0);
+    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_MODIFIERLIST_SKILL, eSkill, 0);
+    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_MODIFIERLIST_LEVEL, nSkillLvl, 0);
     int nTimerFrame = D2Common::Skills::GetSkilParam3(eSkill) + pGame->dwGameFrame;
     GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ACTIVESTATE, eSkill);
     GAME::Event::SetEvent(pGame, pUnit, 5, nTimerFrame, eSkill, nSkillLvl);
@@ -1127,7 +1127,7 @@ static int32_t sGetSummonHealthBonus(int * pnAbsorb, int32_t nAbsorbDelta) {
     return nAbsorbDelta;
 }
 
-// Item-event / aura-tick callback for the Druid summon HP-sharing aura (Heart of Wolverine / Spirit of Barbs style). Reads the aura's stat list from the caster, sums health contributions from up to three summon slots in pDamage via sGetSummonHealthBonus, converts the total to a percentage of the reference value (aurastat[1]), and compares against the previous cached percentage (UNITSTAT_unsentparam1). If the change exceeds 4 percentage points it refreshes the aura GFX and updates the cached value. If the computed absorption drops to zero, deactivates the state, removes and frees the stat list entirely. Returns 1 on any handled path, 0 on invalid inputs.
+// Item-event / aura-tick callback for the Druid summon HP-sharing aura (Heart of Wolverine / Spirit of Barbs style). Reads the aura's stat list from the caster, sums health contributions from up to three summon slots in pDamage via sGetSummonHealthBonus, converts the total to a percentage of the reference value (aurastat[1]), and compares against the previous cached percentage (STATS_UNSENTPARAM1). If the change exceeds 4 percentage points it refreshes the aura GFX and updates the cached value. If the computed absorption drops to zero, deactivates the state, removes and frees the stat list entirely. Returns 1 on any handled path, 0 on invalid inputs.
 // 1.14d mac: 00255a80
 BOOL __fastcall ItemEventCycloneArmorAbsorb(::SGAMEDATA * pGame, uint32_t nUnitEvent, ::UNIT * pUnit, ::UNIT * pTarget, D2DamageStrc * pDamage, eD2Skills eSkill, int32_t nSkillLvl) {
     if (!pUnit) {
@@ -1179,10 +1179,10 @@ BOOL __fastcall ItemEventCycloneArmorAbsorb(::SGAMEDATA * pGame, uint32_t nUnitE
 
     if (nAbsorb > 0) {
       const int nNewPct = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nAbsorb, 100, nMaxAbsorb);
-      const int nOldPct = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_unsentparam1, 0);
+      const int nOldPct = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, STATS_UNSENTPARAM1, 0);
       if (SKILLDRUID_Abs(nNewPct - nOldPct >= 5)) {
         D2Common::DATATBLS::ItemStats::D2StatesTogglegfx(pUnit, (int)pSkillTxt->aurastate, 1);
-        D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_unsentparam1, nNewPct, 0);
+        D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, STATS_UNSENTPARAM1, nNewPct, 0);
       }
     } else {
       D2Common::DATATBLS::ItemStats::SetState(pUnit, (int)pSkillTxt->aurastate, 0);
@@ -1210,7 +1210,7 @@ BOOL __fastcall ApplyAccumulatedStateDamage(::SGAMEDATA * pGame, ::UNIT * pUnit,
       if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, (eD2States)nState) && TXT_States_GetLineInline(nState)) {
         D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (eD2States)nState);
         if (pStatList) {
-          eD2Skills eSkill = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0);
+          eD2Skills eSkill = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, STATS_MODIFIERLIST_SKILL, 0);
           if ((int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills) {
             nTotalToHit += D2Common::Skills::CalcToHit(pUnit, eSkill, nSkillLvl);
             D2SkillsTxt* pSkillTxt = D2Common::Skills::GetLine(eSkill);

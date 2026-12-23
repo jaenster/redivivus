@@ -199,7 +199,7 @@ void __fastcall InteractAnyObject(uint16_t eUnitType, DWORD nUnitGUID) {
 
           int aSkillCastMsg[7];
           memset(aSkillCastMsg, 0, sizeof(aSkillCastMsg));
-          aSkillCastMsg[0] = D2Common::Skills::GetSkillId(D2Common::Skills::GetSkillByEnum(pPlayerUnit, SKILL_Kick), ".\\UNIT\\UnitMode.cpp", 525);
+          aSkillCastMsg[0] = D2Common::Skills::GetSkillId(D2Common::Skills::GetSkillByEnum(pPlayerUnit, SKILL_KICK), ".\\UNIT\\UnitMode.cpp", 525);
           if (UnitGetClass(pTargetUnit) == 0x194) {
             if (UnitGetMode(pTargetUnit) == OBJECT_MODE_NEUTRAL) {
               ::UNIT* pWeapon = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pPlayerUnit->pInventory);
@@ -208,7 +208,7 @@ void __fastcall InteractAnyObject(uint16_t eUnitType, DWORD nUnitGUID) {
                 return;
               }
 
-              aSkillCastMsg[0] = D2Common::Skills::GetSkillId(D2Common::Skills::GetSkillByIdAndOwner(pPlayerUnit, SKILL_Attack, -1), ".\\UNIT\\UnitMode.cpp", 536);
+              aSkillCastMsg[0] = D2Common::Skills::GetSkillId(D2Common::Skills::GetSkillByIdAndOwner(pPlayerUnit, SKILL_ATTACK, -1), ".\\UNIT\\UnitMode.cpp", 536);
             }
           } else if (UnitGetClass(pTargetUnit) == 0x178) {
             if (UnitGetMode(pTargetUnit) == OBJECT_MODE_NEUTRAL) {
@@ -223,7 +223,7 @@ void __fastcall InteractAnyObject(uint16_t eUnitType, DWORD nUnitGUID) {
                 return;
               }
 
-              aSkillCastMsg[0] = D2Common::Skills::GetSkillId(D2Common::Skills::GetSkillByIdAndOwner(pPlayerUnit, SKILL_Attack, -1), ".\\UNIT\\UnitMode.cpp", 558);
+              aSkillCastMsg[0] = D2Common::Skills::GetSkillId(D2Common::Skills::GetSkillByIdAndOwner(pPlayerUnit, SKILL_ATTACK, -1), ".\\UNIT\\UnitMode.cpp", 558);
             }
           }
 
@@ -688,7 +688,7 @@ void __fastcall ExecuteSkillAction(eD2UnitModeAction nActionType, ::UNIT * pUnit
         case UNITMODEACTION_RIGHTSKILL_COORD2:
         case UNITMODEACTION_RIGHTSKILL_UNIT3:
         case UNITMODEACTION_RIGHTSKILL_UNIT4:
-          D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_pierce_idx, D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_pierce_idx, 0) + 1, 0);
+          D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_PIERCE_IDX, D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_PIERCE_IDX, 0) + 1, 0);
           break;
       }
 

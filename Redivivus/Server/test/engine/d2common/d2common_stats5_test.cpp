@@ -41,19 +41,19 @@ UNIT * PlayerInAct() {
 TEST_CASE("d2common: a by-time stat adds its value to strength in an act") {
     D2C_REQUIRE_WORLD();
     UNIT * pUnit = PlayerInAct();
-    SE::SetUnitStat(pUnit, UNITSTAT_strength, 50, 0);
-    SE::SetUnitStat(pUnit, UNITSTAT_item_strength_bytime, ByTime(0, 12, 12), 0);
-    CHECK(SE::UnitsCalcCombinedStatValue(pUnit, UNITSTAT_strength) == 62);
-    SE::SetUnitStat(pUnit, UNITSTAT_item_strength_bytime, ByTime(2, -5, -5), 0);
-    CHECK(SE::UnitsCalcCombinedStatValue(pUnit, UNITSTAT_strength) == 45);
+    SE::SetUnitStat(pUnit, STATS_STRENGTH, 50, 0);
+    SE::SetUnitStat(pUnit, STATS_ITEM_STRENGTH_BYTIME, ByTime(0, 12, 12), 0);
+    CHECK(SE::UnitsCalcCombinedStatValue(pUnit, STATS_STRENGTH) == 62);
+    SE::SetUnitStat(pUnit, STATS_ITEM_STRENGTH_BYTIME, ByTime(2, -5, -5), 0);
+    CHECK(SE::UnitsCalcCombinedStatValue(pUnit, STATS_STRENGTH) == 45);
     // Between min and max otherwise, whatever the hour.
-    SE::SetUnitStat(pUnit, UNITSTAT_item_strength_bytime, ByTime(1, 10, 40), 0);
-    const int32_t nStr = SE::UnitsCalcCombinedStatValue(pUnit, UNITSTAT_strength);
+    SE::SetUnitStat(pUnit, STATS_ITEM_STRENGTH_BYTIME, ByTime(1, 10, 40), 0);
+    const int32_t nStr = SE::UnitsCalcCombinedStatValue(pUnit, STATS_STRENGTH);
     CHECK(nStr >= 60);
     CHECK(nStr <= 90);
     // Outside an act the op adds nothing.
     pUnit->pDrlgAct = nullptr;
-    CHECK(SE::UnitsCalcCombinedStatValue(pUnit, UNITSTAT_strength) == 50);
+    CHECK(SE::UnitsCalcCombinedStatValue(pUnit, STATS_STRENGTH) == 50);
     D2cFreeUnit(pUnit);
 }
 
@@ -61,14 +61,14 @@ TEST_CASE("d2common: a by-time stat adds its value to strength in an act") {
 TEST_CASE("d2common: a by-time percent raises defense by its percent in an act") {
     D2C_REQUIRE_WORLD();
     UNIT * pUnit = PlayerInAct();
-    SE::SetUnitStat(pUnit, UNITSTAT_armorclass, 200, 0);
-    SE::SetUnitStat(pUnit, UNITSTAT_item_armorpercent_bytime, ByTime(3, 30, 30), 0);
-    CHECK(SE::UnitsCalcCombinedStatValue(pUnit, UNITSTAT_armorclass) == 200 + 60);
-    SE::SetUnitStat(pUnit, UNITSTAT_item_armorpercent_bytime, ByTime(0, -50, -50), 0);
-    CHECK(SE::UnitsCalcCombinedStatValue(pUnit, UNITSTAT_armorclass) == 100);
+    SE::SetUnitStat(pUnit, STATS_ARMORCLASS, 200, 0);
+    SE::SetUnitStat(pUnit, STATS_ITEM_ARMORPERCENT_BYTIME, ByTime(3, 30, 30), 0);
+    CHECK(SE::UnitsCalcCombinedStatValue(pUnit, STATS_ARMORCLASS) == 200 + 60);
+    SE::SetUnitStat(pUnit, STATS_ITEM_ARMORPERCENT_BYTIME, ByTime(0, -50, -50), 0);
+    CHECK(SE::UnitsCalcCombinedStatValue(pUnit, STATS_ARMORCLASS) == 100);
     // A zero adjustment adds nothing.
-    SE::SetUnitStat(pUnit, UNITSTAT_item_armorpercent_bytime, ByTime(0, 0, 0), 0);
-    CHECK(SE::UnitsCalcCombinedStatValue(pUnit, UNITSTAT_armorclass) == 200);
+    SE::SetUnitStat(pUnit, STATS_ITEM_ARMORPERCENT_BYTIME, ByTime(0, 0, 0), 0);
+    CHECK(SE::UnitsCalcCombinedStatValue(pUnit, STATS_ARMORCLASS) == 200);
     D2cFreeUnit(pUnit);
 }
 
@@ -76,14 +76,14 @@ TEST_CASE("d2common: a by-time percent raises defense by its percent in an act")
 TEST_CASE("d2common: the stat reader answers tohit with the attack rating") {
     ENGINE_TEST_REQUIRE_DATA();
     UNIT * pUnit = D2cNewUnit(UNIT_PLAYER, kSorceress, 1);
-    SE::SetUnitStat(pUnit, UNITSTAT_dexterity, 27, 0);
-    SE::SetUnitStat(pUnit, UNITSTAT_tohit, 30, 0);
+    SE::SetUnitStat(pUnit, STATS_DEXTERITY, 27, 0);
+    SE::SetUnitStat(pUnit, STATS_TOHIT, 30, 0);
     UNIT * p = pUnit;
     const int32_t nRating = D2Common::Units::GetAttackRate(pUnit);
     // 5 per dexterity above 7, plus tohit, plus charstats.txt ToHitFactor (sorceress -15).
     CHECK(nRating == 5 * 20 + 30 - 15);
-    CHECK(SE::UnitsGetStatValueByType(UNITSTAT_tohit, 0, 0, &p) == nRating);
-    CHECK(SE::UnitsGetStatValueByType(UNITSTAT_tohit, 1, 0, &p) == nRating);
+    CHECK(SE::UnitsGetStatValueByType(STATS_TOHIT, 0, 0, &p) == nRating);
+    CHECK(SE::UnitsGetStatValueByType(STATS_TOHIT, 1, 0, &p) == nRating);
     D2cFreeUnit(pUnit);
 }
 

@@ -19,8 +19,8 @@ constexpr int kConcentration = 113;
 constexpr int kHolyShield = 117;
 
 void Bulk(UNIT * pMonster) {
-    D2Common::Stats::StatsEx::SetUnitStat(pMonster, UNITSTAT_maxhp, 1000000 << 8, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pMonster, UNITSTAT_hitpoints, 1000000 << 8, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pMonster, STATS_MAXHP, 1000000 << 8, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pMonster, STATS_HITPOINTS, 1000000 << 8, 0);
 }
 
 // The magic damage of the hammer SrvDoFuncBlessedHammer makes (its charge-up missile), called
@@ -37,7 +37,7 @@ int32_t HammerMinDamage(UNIT * pUnit) {
         }
         UNIT * pMissile = D2Game::UNIT::SUnit::FindUnitFromTable(Game(), UNIT_MISSILE, k.second);
         if (pMissile) {
-            return D2Common::Stats::StatsEx::GetUnitStat(pMissile, UNITSTAT_magicmindam, 0);
+            return D2Common::Stats::StatsEx::GetUnitStat(pMissile, STATS_MAGICMINDAM, 0);
         }
     }
     return -1;
@@ -67,7 +67,7 @@ TEST_CASE("classsk4: Smite always strikes with the shield, Holy Shield adding to
         Aim(pUnit, pMonster);
         SkSrv::SetSkill(pUnit, (eD2Skills)kSmite, 5, 1);
         CHECK(Pal::SrvDoFuncSmite(Game(), pUnit, (eD2Skills)kSmite, 5));
-        CHECK(Stat(pMonster, UNITSTAT_hitpoints) < (1000000 << 8));
+        CHECK(Stat(pMonster, STATS_HITPOINTS) < (1000000 << 8));
     }
     Uncast(pUnit, aBefore);
     tScope.FreeAdded();
@@ -87,7 +87,7 @@ TEST_CASE("classsk4: Smite without a shield does nothing") {
     Aim(pUnit, pMonster);
     SkSrv::SetSkill(pUnit, (eD2Skills)kSmite, 5, 1);
     CHECK_FALSE(Pal::SrvDoFuncSmite(Game(), pUnit, (eD2Skills)kSmite, 5));
-    CHECK(Stat(pMonster, UNITSTAT_hitpoints) == (1000000 << 8));
+    CHECK(Stat(pMonster, STATS_HITPOINTS) == (1000000 << 8));
     // Out of melee reach the shield does not matter either.
     tScope.FreeAdded();
     tPlayer.Reset();

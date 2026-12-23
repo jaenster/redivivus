@@ -177,17 +177,17 @@ TEST_CASE("d2game player: a version 0x5b save loads through the old-format reade
         REQUIRE(tLoaded.Ok());
         UNIT * pUnit = tLoaded.pUnit;
         CHECK(UnitGetClass(pUnit) == 0);
-        CHECK(Stat(pUnit, UNITSTAT_strength) == 50);
-        CHECK(Stat(pUnit, UNITSTAT_energy) == 20);
-        CHECK(Stat(pUnit, UNITSTAT_dexterity) == 40);
-        CHECK(Stat(pUnit, UNITSTAT_vitality) == 30);
-        CHECK(Stat(pUnit, UNITSTAT_statpts) == 5);
-        CHECK(Stat(pUnit, UNITSTAT_newskills) == 2);
-        CHECK(Stat(pUnit, UNITSTAT_level) == 12);
-        CHECK(Stat(pUnit, UNITSTAT_experience) == 60000);
-        CHECK(Stat(pUnit, UNITSTAT_gold) == 5000);
-        CHECK(Stat(pUnit, UNITSTAT_goldbank) == 0);
-        CHECK(Stat(pUnit, UNITSTAT_stamina) == Stat(pUnit, UNITSTAT_maxstamina));
+        CHECK(Stat(pUnit, STATS_STRENGTH) == 50);
+        CHECK(Stat(pUnit, STATS_ENERGY) == 20);
+        CHECK(Stat(pUnit, STATS_DEXTERITY) == 40);
+        CHECK(Stat(pUnit, STATS_VITALITY) == 30);
+        CHECK(Stat(pUnit, STATS_STATPTS) == 5);
+        CHECK(Stat(pUnit, STATS_NEWSKILLS) == 2);
+        CHECK(Stat(pUnit, STATS_LEVEL) == 12);
+        CHECK(Stat(pUnit, STATS_EXPERIENCE) == 60000);
+        CHECK(Stat(pUnit, STATS_GOLD) == 5000);
+        CHECK(Stat(pUnit, STATS_GOLDBANK) == 0);
+        CHECK(Stat(pUnit, STATS_STAMINA) == Stat(pUnit, STATS_MAXSTAMINA));
         D2SkillStrc * pMagic = D2Common::Skills::GetSkillByEnum(pUnit, (eD2Skills)6);
         D2SkillStrc * pFire = D2Common::Skills::GetSkillByEnum(pUnit, (eD2Skills)7);
         REQUIRE(pMagic != nullptr);
@@ -227,8 +227,8 @@ TEST_CASE("d2game player: a version 0x5b save loads through the old-format reade
     CHECK(aResave[0x2b] == 12);
     TestPlayer tAgain(aResave.data(), (uint32_t)aResave.size(), 0, "TestOldSave");
     REQUIRE(tAgain.Ok());
-    CHECK(Stat(tAgain.pUnit, UNITSTAT_strength) == 50);
-    CHECK(Stat(tAgain.pUnit, UNITSTAT_gold) == 5000);
+    CHECK(Stat(tAgain.pUnit, STATS_STRENGTH) == 50);
+    CHECK(Stat(tAgain.pUnit, STATS_GOLD) == 5000);
 }
 
 // Version 0x47 reads its items with PlrSaveRestoreItemsFromStream and has an 8-byte merc record
@@ -243,8 +243,8 @@ TEST_CASE("d2game player: a version 0x47 save loads with the oldest item and mer
     TestPlayer tLoaded(aImage.data(), (uint32_t)aImage.size(), 0, "TestOld47");
     INFO("join result " << tLoaded.nJoinResult);
     REQUIRE(tLoaded.Ok());
-    CHECK(Stat(tLoaded.pUnit, UNITSTAT_level) == 12);
-    CHECK(D2Game::PLAYER::PlayerPets::GetUnitPetByTypeId(tLoaded.pGame, tLoaded.pUnit, PETTYPE_hireable, 1) == nullptr);
+    CHECK(Stat(tLoaded.pUnit, STATS_LEVEL) == 12);
+    CHECK(D2Game::PLAYER::PlayerPets::GetUnitPetByTypeId(tLoaded.pGame, tLoaded.pUnit, EPETTYPE_HIREABLE, 1) == nullptr);
     int nSkill = 0;
     uint32_t nHand = 0;
     int nItem = 0;
@@ -333,19 +333,19 @@ TEST_CASE("d2game player: an old save's merc record makes the merc") {
         TestPlayer tLoaded(aImage.data(), (uint32_t)aImage.size(), 0, "TestOldMerc");
         INFO("join result " << tLoaded.nJoinResult);
         REQUIRE(tLoaded.Ok());
-        UNIT * pMerc = D2Game::PLAYER::PlayerPets::GetUnitPetByTypeId(pGame, tLoaded.pUnit, PETTYPE_hireable, 1);
+        UNIT * pMerc = D2Game::PLAYER::PlayerPets::GetUnitPetByTypeId(pGame, tLoaded.pUnit, EPETTYPE_HIREABLE, 1);
         REQUIRE(pMerc != nullptr);
         CHECK(UnitGetClass(pMerc) == 271);
         D2PetDataStrc * pPet = D2Game::PLAYER::PlayerPets::GetPlayersPetData(tLoaded.pUnit, (int32_t)UnitGetId(pMerc));
         REQUIRE(pPet != nullptr);
         CHECK(pPet->nSeed == 0x00abcdef);
         CHECK(pPet->nType == 0);
-        CHECK(Stat(pMerc, UNITSTAT_hitpoints) == D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pMerc));
+        CHECK(Stat(pMerc, STATS_HITPOINTS) == D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pMerc));
         if (nVersion == 0x5b) {
-            CHECK(Stat(pMerc, UNITSTAT_experience) == 110000);
-            CHECK(Stat(pMerc, UNITSTAT_level) == 10);
+            CHECK(Stat(pMerc, STATS_EXPERIENCE) == 110000);
+            CHECK(Stat(pMerc, STATS_LEVEL) == 10);
         } else {
-            CHECK((uint32_t)Stat(pMerc, UNITSTAT_experience) >= 110000u);
+            CHECK((uint32_t)Stat(pMerc, STATS_EXPERIENCE) >= 110000u);
         }
     }
     FreeNew(pGame, UNIT_MONSTER, aMonsters);
@@ -370,11 +370,11 @@ TEST_CASE("d2game player: an old save's merc of each hireling id gets its hireli
         TestPlayer tLoaded(aImage.data(), (uint32_t)aImage.size(), 0, "TestOldMercId");
         INFO("join result " << tLoaded.nJoinResult);
         REQUIRE(tLoaded.Ok());
-        UNIT * pMerc = D2Game::PLAYER::PlayerPets::GetUnitPetByTypeId(pGame, tLoaded.pUnit, PETTYPE_hireable, 1);
+        UNIT * pMerc = D2Game::PLAYER::PlayerPets::GetUnitPetByTypeId(pGame, tLoaded.pUnit, EPETTYPE_HIREABLE, 1);
         REQUIRE(pMerc != nullptr);
         const int32_t nClass = nId < 6 ? 271 : nId < 15 ? 338 : nId < 24 ? 359 : 561;
         CHECK(UnitGetClass(pMerc) == nClass);
-        CHECK((uint32_t)Stat(pMerc, UNITSTAT_experience) >= 3000u);
+        CHECK((uint32_t)Stat(pMerc, STATS_EXPERIENCE) >= 3000u);
         D2PetDataStrc * pPet = D2Game::PLAYER::PlayerPets::GetPlayersPetData(tLoaded.pUnit, (int32_t)UnitGetId(pMerc));
         REQUIRE(pPet != nullptr);
         CHECK(pPet->nType == nId);
@@ -594,7 +594,7 @@ TEST_CASE("d2game player: a 0x47 item list with a damaged record tag stops the l
         REQUIRE(tLoaded.Ok());
         CHECK(Carried(tLoaded.pUnit, "cap") == nullptr);
         CHECK(D2Common::INVENTORY::Inventory::GetCorpse(tLoaded.pUnit->pInventory) == nullptr);
-        CHECK(D2Common::Stats::StatsEx::GetUnitStat(tLoaded.pUnit, UNITSTAT_level, 0) == 12);
+        CHECK(D2Common::Stats::StatsEx::GetUnitStat(tLoaded.pUnit, STATS_LEVEL, 0) == 12);
     }
     // The player leaves through ~TestPlayer first; FreeNew then frees what it left behind.
     FreeNew(pGame, UNIT_PLAYER, aPlayers);

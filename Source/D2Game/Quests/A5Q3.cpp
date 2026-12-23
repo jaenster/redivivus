@@ -144,7 +144,7 @@ void __fastcall SetCompleteForPartyMember(::SGAMEDATA * pGame, ::UNIT * pUnit, v
     }
 
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    if (eLevel == LEVEL_None) {
+    if (eLevel == LEVEL_ID_NONE) {
       return;
     }
 
@@ -305,7 +305,7 @@ static void __fastcall KillMonsterInstantly(::UNIT * pUnitStrc, D2QuestDataStrc 
 
     D2Common::PATH::DynamicPath::ZeroPathPointsSize(pUnitStrc->pPath.pDynamicPath);
     GAME::Event::RemoveUnitTimersByType(pQuestData->pGame, pUnitStrc, UNITEVENTCALLBACK_AITHINK, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnitStrc, UNITSTAT_hitpoints, 0, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnitStrc, STATS_HITPOINTS, 0, 0);
     Monster::MonsterMode::MonmodeInitModeChange(pUnitStrc, MMODE_DEAD, &sKillInfo);
     sKillInfo.nTargetX = 0;
     sKillInfo.nTargetY = 0;
@@ -608,7 +608,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
       }
 
       D2Quest33RewardListStrc* pClassRewards = &D2Quest33RewardListStrc_NORMAL;
-      uint32_t nPlayerLevel = D2Common::Stats::StatsEx::GetUnitStat(pQuestArgs->pPlayer, UNITSTAT_level, 0);
+      uint32_t nPlayerLevel = D2Common::Stats::StatsEx::GetUnitStat(pQuestArgs->pPlayer, STATS_LEVEL, 0);
       switch (pQuestArgs->pGame->nDifficulty) {
         case 1:
           if (pQuestArgs->pGame->nGameType == SGAMETYPE_SINGLEPLAYER || nPlayerLevel > 45) {
@@ -630,7 +630,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
       int nPlayerClassId = !pQuestArgs->pPlayer ? -1 : UnitGetClass(pQuestArgs->pPlayer);
       uint32_t nRandIndex = D2Common::Seed::UnitGetModuloFromSeed(GetQuestControlSeed(pQuestArgs->pGame), pClassRewards->sClassRewads[nPlayerClassId].nPriceCount);
       int32_t nItemCode = ((const int32_t*)pClassRewards->sClassRewads[nPlayerClassId].szPriceList)[nRandIndex];
-      ::UNIT* pItem = ItemRewardItemInInventory(pQuestArgs->pGame, pQuestArgs->pPlayer, nItemCode, ITEMS::Items::Drop::GetLevel(pQuestArgs->pPlayer, LEVEL_None), QUALITY_RARE, 1);
+      ::UNIT* pItem = ItemRewardItemInInventory(pQuestArgs->pGame, pQuestArgs->pPlayer, nItemCode, ITEMS::Items::Drop::GetLevel(pQuestArgs->pPlayer, LEVEL_ID_NONE), QUALITY_RARE, 1);
       if (!pItem) {
         return;
       }
@@ -961,10 +961,10 @@ void __fastcall AddBonusResistances(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_
     }
 
     D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit, pStatsEx, 1);
-    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_fireresist, nBonusValue, 0);
-    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_lightresist, nBonusValue, 0);
-    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_coldresist, nBonusValue, 0);
-    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_poisonresist, nBonusValue, 0);
+    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_FIRERESIST, nBonusValue, 0);
+    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_LIGHTRESIST, nBonusValue, 0);
+    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_COLDRESIST, nBonusValue, 0);
+    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_POISONRESIST, nBonusValue, 0);
     PLAYER::PlayerMsg::SendAttributeUpdate(pUnit, 0x27, nBonusValue, pUnit);
     PLAYER::PlayerMsg::SendAttributeUpdate(pUnit, 0x29, nBonusValue, pUnit);
     PLAYER::PlayerMsg::SendAttributeUpdate(pUnit, 0x2b, nBonusValue, pUnit);

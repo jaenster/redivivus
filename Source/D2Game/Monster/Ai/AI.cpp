@@ -847,8 +847,8 @@ void __fastcall ThinkBaboon(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc *
       pMonsterAiGeneral->nArgs[1] = 0;
       pMonsterAiGeneral->nArgs[0] = nRetreatTicks;
       if (!nRetreatTicks || nLifePct > 0x4b) {
-        int nHpRegen = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hpregen, 0); // steer-ok: the original reads hpregen before pushing the SetUnitStat arguments
-        D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hpregen, nHpRegen - pMonsterAiGeneral->nArgs[2], 0);
+        int nHpRegen = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_HPREGEN, 0); // steer-ok: the original reads hpregen before pushing the SetUnitStat arguments
+        D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_HPREGEN, nHpRegen - pMonsterAiGeneral->nArgs[2], 0);
       }
       if (!bEngagedInCombat) {
         if (nLifePct > 0x4b) {
@@ -898,11 +898,11 @@ void __fastcall ThinkBaboon(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc *
     if (IsMonsterAttacking(pUnit)) {
       if (nLifePct < pMonStats->aip[0][pGame->nDifficulty] && (int)D2Common::Seed::UnitGetModuloFromSeed(pSeed, 100) < 0x32) {
         pMonsterAiGeneral->nArgs[0] = D2Common::Seed::UnitGetModuloFromSeed(pSeed, 5) + 2;
-        int nHpRegen = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hpregen, 0);
+        int nHpRegen = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_HPREGEN, 0);
         if (nHpRegen) {
           int nRegenBonus = pMonStats->aip[4][pGame->nDifficulty] * nHpRegen / 8;
           pMonsterAiGeneral->nArgs[2] = nRegenBonus;
-          D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hpregen, nRegenBonus + nHpRegen, 0);
+          D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_HPREGEN, nRegenBonus + nHpRegen, 0);
         } else {
           pMonsterAiGeneral->nArgs[2] = 0;
         }
@@ -1725,7 +1725,7 @@ void __fastcall ThinkMummy(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * 
       }
     }
 
-    bIsAlly = D2Common::Stats::StatsEx::StatsGetCurrentStat(pCandidate, UNITSTAT_hitpoints, 0);
+    bIsAlly = D2Common::Stats::StatsEx::StatsGetCurrentStat(pCandidate, STATS_HITPOINTS, 0);
     nDistance = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pCandidate);
     if (nDistance != bIsAlly && UnitGetMode(pCandidate) != MMODE_DEATH) {
       pScan->nMatchCount++;
@@ -1935,7 +1935,7 @@ BOOL __fastcall ShrinkCollisionSize(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       if (!bIsDead) {
         nDist = GetDistanceBetween(pUnit, pCandidate);
         if (nDist <= pScan->nBestDistance) {
-          nCurrentHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pCandidate, UNITSTAT_hitpoints, 0);
+          nCurrentHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pCandidate, STATS_HITPOINTS, 0);
           nMaxHp = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pCandidate);
           if (nCurrentHp <= nMaxHp / 100 * pScan->nLifePctThreshold) {
             pScan->pBestUnit = pCandidate;
@@ -2210,7 +2210,7 @@ uint32_t __fastcall IsSpecificMonsterAlive(::UNIT * pUnit, D2UnitFindArgStrc * p
     return 1;
 }
 
-// Per-frame primary AI for the Will-o-Wisp / Burning Soul monster, driven by a state machine in pMonsterAiGeneral->nArgs[0] plus a large hardcoded table of per-state X/Y move offsets (anFormationPos / anFormationStrike). State 4: locates the group of 4-5 sibling wisps via FindAllMatchingUnitsInNeighboredRooms and synchronizes their AI args/timers so they teleport-strike in formation. Other states drive approach (CommandWalkToUnit), random offset moves, blink/skill casts at offset positions (CommandSkillAtPosition skill 7), and end-of-behavior transitions (CalledOnEndAiFunction1). On a successful melee window against a live player it attaches a timed mana-burn/magic stat (UNITSTAT_item_magicbonus) curse with a SetEvent timeout. Reschedules itself with PlanNextAiMove on a 0x151/0x43-frame cadence. Server-side AI think; no return.
+// Per-frame primary AI for the Will-o-Wisp / Burning Soul monster, driven by a state machine in pMonsterAiGeneral->nArgs[0] plus a large hardcoded table of per-state X/Y move offsets (anFormationPos / anFormationStrike). State 4: locates the group of 4-5 sibling wisps via FindAllMatchingUnitsInNeighboredRooms and synchronizes their AI args/timers so they teleport-strike in formation. Other states drive approach (CommandWalkToUnit), random offset moves, blink/skill casts at offset positions (CommandSkillAtPosition skill 7), and end-of-behavior transitions (CalledOnEndAiFunction1). On a successful melee window against a live player it attaches a timed mana-burn/magic stat (STATS_ITEM_MAGICBONUS) curse with a SetEvent timeout. Reschedules itself with PlanNextAiMove on a 0x151/0x43-frame cadence. Server-side AI think; no return.
 // 1.14d mac: 00291e67
 void __fastcall ThinkWillOWisp(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * pAiParam) {
     int32_t bEngagedInCombat = pAiParam->bEngagedInCombat;
@@ -2341,7 +2341,7 @@ void __fastcall ThinkWillOWisp(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStr
         int32_t nExpireFrame = pGame->dwGameFrame + 1728000;
         D2StatListExStrc* pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nExpireFrame, GetTypeInline(pTarget), GetGUIDInline(pTarget));
         if (pStatList) {
-          D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_item_magicbonus, 50 * (pGame->nDifficulty + 1), 0);
+          D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, STATS_ITEM_MAGICBONUS, 50 * (pGame->nDifficulty + 1), 0);
           D2Common::Stats::StatsEx::SetStatListTimeout(pStatList, nExpireFrame);
           GAME::Event::SetEvent(pGame, pTarget, 12, nExpireFrame, 0, 0);
           D2Common::Stats::StatsEx::AttachStatListToUnit(pTarget, pStatList, 1);
@@ -2853,10 +2853,10 @@ void __fastcall ThinkBatDemon(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc
       RestartAiThink(pGame, pUnit, 8);
       pMonsterAiGeneral->nArgs[0] = 1;
       pMonsterAiGeneral->nArgs[1] = 0;
-      nHpRegen = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hpregen, 0);
+      nHpRegen = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_HPREGEN, 0);
       if (nHpRegen) {
         pMonsterAiGeneral->nArgs[2] = pMonStats->aip[4][pGame->nDifficulty] * nHpRegen / 8;
-        D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hpregen, nHpRegen + pMonsterAiGeneral->nArgs[2], 0);
+        D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_HPREGEN, nHpRegen + pMonsterAiGeneral->nArgs[2], 0);
         return;
       }
 
@@ -2867,8 +2867,8 @@ void __fastcall ThinkBatDemon(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc
       if (1 < pMonsterAiGeneral->nArgs[1]) {
         if (bInCombat || nDistToTarget < 7 || IsMonsterAttacking(pUnit) || (nDistToTarget < 0xe && nAiState > 0x32)) {
           if (pMonsterAiGeneral->nArgs[2]) {
-            nCurHpRegen = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hpregen, 0);
-            D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hpregen, nCurHpRegen - pMonsterAiGeneral->nArgs[2], 0);
+            nCurHpRegen = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_HPREGEN, 0);
+            D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_HPREGEN, nCurHpRegen - pMonsterAiGeneral->nArgs[2], 0);
           }
 
           ChangeModeAndTargetUnit(pGame, pUnit, MMODE_SKILL2, nullptr);
@@ -4024,7 +4024,7 @@ void __fastcall ThinkZakarumPriest(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPara
               pScan->nNearestDistance = nDistance;
             }
 
-            nHitpoints = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_hitpoints, 0) >> 8;
+            nHitpoints = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, STATS_HITPOINTS, 0) >> 8;
             if (nHitpoints < pScan->nWeakestLife) {
               pScan->pWeakestUnit = pTarget;
               pScan->nWeakestLife = nHitpoints;
@@ -4456,7 +4456,7 @@ void __fastcall ThinkSummoner(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc
       WalkTowardsUnitOffset(pGame, pUnit, pTarget, 6, 0);
     }
 
-    BOOL bUseColdSkill = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_fireresist, 0) >= D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_coldresist, 0);
+    BOOL bUseColdSkill = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, STATS_FIRERESIST, 0) >= D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, STATS_COLDRESIST, 0);
     int32_t nTargetX = GetXPosFromDynamicPathUnitInline(pTarget);
     int32_t nTargetY = GetYPosFromDynamicPathUnitInline(pTarget);
     if ((int32_t)(D2_SeedRoll(pSeed) % 100) < pMonStats->aip[0][pGame->nDifficulty]) {

@@ -3178,7 +3178,7 @@ int32_t __fastcall GetMonsterHpBarValue(::UNIT * pUnit) {
         if (!nMaxHp) {
           nBarValue = 0x80;
         } else {
-          const int32_t nHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
+          const int32_t nHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_HITPOINTS, 0);
           nBarValue = min(max((nHp << 7) / nMaxHp, 2), 0x80);
         }
       }
@@ -3325,7 +3325,7 @@ void __fastcall FormatItemNameWithQuality(::UNIT * pUnit, uint16_t * wszText, in
     uint16_t* wszName = &aName[0].wChar;
     if (D2Common::ITEMS::Items::ITEMSGetType(pUnit) == ITEMTYPE_GOLD) {
       char szGold[12];
-      int nGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0);
+      int nGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0);
       UiWideChar aGold[10];
       uint16_t* wszGold = &aGold[0].wChar;
       wsprintfA(szGold, "%i", nGold);
@@ -3635,10 +3635,10 @@ void __stdcall DrawDeathMessage() {
       if (ClientModeInGame::IsHardcoreCharacter()) {
         D2Lang::Unicode::UNISYS::strcpy(wszDeathMessage, D2Lang::StrTable::strtable::StrGetStringByIndex(0x13e8));
       } else {
-        if (!D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_goldlost, 0)) {
+        if (!D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLDLOST, 0)) {
           goto difficulty_message;
         }
-        D2Lang::Unicode::UNISYS::sprintf(0x100, wszDeathMessage, D2Lang::StrTable::strtable::StrGetStringByIndex(0x13e6), D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_goldlost, 0));
+        D2Lang::Unicode::UNISYS::sprintf(0x100, wszDeathMessage, D2Lang::StrTable::strtable::StrGetStringByIndex(0x13e6), D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLDLOST, 0));
       }
       nY += 0x30;
       D2Win::Src::D2WinFont::SetAndReturnLastFont(2);
@@ -4313,9 +4313,9 @@ int __stdcall GoldDialogScrollCallback() {
     uint32_t uGoldAmount = gnGoldDialogTransactionMode;
     uint16_t nLayer = 0;
     if (gnGoldDialogTransactionType == 4) {
-      uMaxGoldAvailable = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), UNITSTAT_goldbank, nLayer);
+      uMaxGoldAvailable = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), STATS_GOLDBANK, nLayer);
     } else {
-      uMaxGoldAvailable = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), UNITSTAT_gold, nLayer);
+      uMaxGoldAvailable = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), STATS_GOLD, nLayer);
     }
     if (nScrollDirection == 1) {
       uGoldAmount += uScrollDelta;
@@ -4379,7 +4379,7 @@ int GoldDialogConfirmCallback() {
         return 1;
     }
 
-    Sound::SoundPlaySound(SOUND_ITEM_METALSHIELD, nullptr, 0, 0, 0);
+    Sound::SoundPlaySound(ESOUND_ITEM_METALSHIELD, nullptr, 0, 0, 0);
     return 1;
 }
 
@@ -4423,27 +4423,27 @@ void __fastcall ShowGoldTransactionDialog(int32_t nTransactionType) {
       case 0:
         SetGoldStashMode();
         wPromptLocaleId = 0xfc1;
-        pnCurrentGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), UNITSTAT_gold, 0);
+        pnCurrentGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), STATS_GOLD, 0);
         break;
       case 1:
         wPromptLocaleId = 0xfc1;
         Inv::StashOpenedWithGold(1);
-        pnCurrentGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), UNITSTAT_gold, 0);
+        pnCurrentGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), STATS_GOLD, 0);
         break;
       case 2:
         wPromptLocaleId = 0xfce;
         Inv::StashOpenedWithGold(2);
-        pnCurrentGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), UNITSTAT_gold, 0);
+        pnCurrentGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), STATS_GOLD, 0);
         break;
       case 3:
         wPromptLocaleId = 0xfd1;
         Inv::StashOpenedWithGold(3);
-        pnCurrentGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), UNITSTAT_gold, 0);
+        pnCurrentGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), STATS_GOLD, 0);
         break;
       case 4:
         wPromptLocaleId = 0xfd2;
         Inv::StashOpenedWithGold(4);
-        pnCurrentGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), UNITSTAT_goldbank, 0);
+        pnCurrentGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), STATS_GOLDBANK, 0);
         break;
       default:
         CloseCurrentDialog();
@@ -4457,8 +4457,8 @@ void __fastcall ShowGoldTransactionDialog(int32_t nTransactionType) {
     Fog::File::CONTAINER_InitializeBuffer(wszPromptText, 2, 0x100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
     memset(wszPromptText, 0, sizeof(wszPromptText));
     if (nTransactionType == 5) {
-        int nGoldBank = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), UNITSTAT_goldbank, 0);
-        nGoldBank += D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), UNITSTAT_gold, 0);
+        int nGoldBank = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), STATS_GOLDBANK, 0);
+        nGoldBank += D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), STATS_GOLD, 0);
         D2Lang::Unicode::UNISYS::sprintf(0x100, wszPromptText, D2Lang::StrTable::strtable::StrGetStringByIndex(wPromptLocaleId), nGoldBank);
     } else {
         pwszPrompt = D2Lang::StrTable::strtable::StrGetStringByIndex(wPromptLocaleId);
@@ -5082,7 +5082,7 @@ void __stdcall DrawOverlayEnteringAreaX() {
           Core::Archive::DC6FreeAndDelete(DC6_EnteredAreaName);
           DC6_EnteredAreaName = 0;
         }
-        if (gnAreaNameCurrentLevelId == LEVEL_None) {
+        if (gnAreaNameCurrentLevelId == LEVEL_ID_NONE) {
           gnAreaNameOverlay.dwStartTick = 0;
           gnAreaNameOverlay.dwDurationMs = 0;
           gnAreaNameCurrentLevelId = eRoomLevel;

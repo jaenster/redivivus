@@ -15,11 +15,11 @@ using namespace d2game_items;
 namespace player3_npc {
 
 void Prepare(Hero & tHero, int32_t nGold, int32_t nBank = 0) {
-    SetStat(tHero.pPlayer, UNITSTAT_level, 30);
-    SetStat(tHero.pPlayer, UNITSTAT_strength, 200);
-    SetStat(tHero.pPlayer, UNITSTAT_dexterity, 200);
-    SetStat(tHero.pPlayer, UNITSTAT_gold, nGold);
-    SetStat(tHero.pPlayer, UNITSTAT_goldbank, nBank);
+    SetStat(tHero.pPlayer, STATS_LEVEL, 30);
+    SetStat(tHero.pPlayer, STATS_STRENGTH, 200);
+    SetStat(tHero.pPlayer, STATS_DEXTERITY, 200);
+    SetStat(tHero.pPlayer, STATS_GOLD, nGold);
+    SetStat(tHero.pPlayer, STATS_GOLDBANK, nBank);
 }
 
 // The result byte of the last 15-byte 0x2A transaction answer in the stream, -1 when none.
@@ -54,7 +54,7 @@ TEST_CASE("player3: a repair the gold cannot cover repairs as many points as the
     REQUIRE(pAxe != nullptr);
     const int32_t nMax = D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pAxe);
     REQUIRE(nMax > 4);
-    SetStat(pAxe, UNITSTAT_durability, 1);
+    SetStat(pAxe, STATS_DURABILITY, 1);
     Npc tNpc(kCharsi);
     REQUIRE(tNpc.pNpc != nullptr);
     const int32_t nCost = RepairCost(tNpc, "gax", nMax, 1);
@@ -70,13 +70,13 @@ TEST_CASE("player3: a repair the gold cannot cover repairs as many points as the
     if (nExpected > nMax) {
         nExpected = nMax;
     }
-    CHECK(Stat(pAxe, UNITSTAT_durability) == nExpected);
-    CHECK(Stat(pAxe, UNITSTAT_durability) < nMax);
-    CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) == 0);
+    CHECK(Stat(pAxe, STATS_DURABILITY) == nExpected);
+    CHECK(Stat(pAxe, STATS_DURABILITY) < nMax);
+    CHECK(Stat(tHero.pPlayer, STATS_GOLD) == 0);
     CHECK(TxnResult(tHero.TakePackets()) == 2);
     // No gold at all: nothing changes and the answer is 0xc.
     CHECK(NPC::ProcessRepair(Town().pGame, tHero.pPlayer, tNpc.Guid(), UnitGetId(pAxe), 0, 0) == 0);
-    CHECK(Stat(pAxe, UNITSTAT_durability) == nExpected);
+    CHECK(Stat(pAxe, STATS_DURABILITY) == nExpected);
     CHECK(TxnResult(tHero.TakePackets()) == 0xc);
     tNpc.Close(tHero.pPlayer);
 }
@@ -89,7 +89,7 @@ TEST_CASE("player3: a repair takes what the carried gold lacks from the stash") 
     UNIT * pAxe = GiveItem(tHero.pPlayer, "gax", 0, 0, true);
     REQUIRE(pAxe != nullptr);
     const int32_t nMax = D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pAxe);
-    SetStat(pAxe, UNITSTAT_durability, 1);
+    SetStat(pAxe, STATS_DURABILITY, 1);
     Npc tNpc(kCharsi);
     const int32_t nCost = RepairCost(tNpc, "gax", nMax, 1);
     REQUIRE(nCost > 3);
@@ -97,9 +97,9 @@ TEST_CASE("player3: a repair takes what the carried gold lacks from the stash") 
     tNpc.Talk(tHero.pPlayer);
     tNpc.Menu(tHero.pPlayer, 1);
     CHECK(NPC::ProcessRepair(Town().pGame, tHero.pPlayer, tNpc.Guid(), UnitGetId(pAxe), 0, 0) == 0);
-    CHECK(Stat(pAxe, UNITSTAT_durability) == nMax);
-    CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) == 0);
-    CHECK(Stat(tHero.pPlayer, UNITSTAT_goldbank) == 100000 - (nCost - 3));
+    CHECK(Stat(pAxe, STATS_DURABILITY) == nMax);
+    CHECK(Stat(tHero.pPlayer, STATS_GOLD) == 0);
+    CHECK(Stat(tHero.pPlayer, STATS_GOLDBANK) == 100000 - (nCost - 3));
     tNpc.Close(tHero.pPlayer);
 }
 
@@ -112,7 +112,7 @@ TEST_CASE("player3: repair is refused by a non-smith and for an item not held") 
     Prepare(tHero, 10000);
     UNIT * pAxe = GiveItem(tHero.pPlayer, "hax", 0, 0, true);
     REQUIRE(pAxe != nullptr);
-    SetStat(pAxe, UNITSTAT_durability, 1);
+    SetStat(pAxe, STATS_DURABILITY, 1);
     UNIT * pSword = WearItem(tHero.pPlayer, "ssd", INVBODYLOC_RARM);
     REQUIRE(pSword != nullptr);
     {
@@ -121,7 +121,7 @@ TEST_CASE("player3: repair is refused by a non-smith and for an item not held") 
         tHero.TakePackets();
         CHECK(NPC::ProcessRepair(Town().pGame, tHero.pPlayer, tNpc.Guid(), UnitGetId(pAxe), 0, 0) == 1);
         CHECK(TxnResult(tHero.TakePackets()) == 9);
-        CHECK(Stat(pAxe, UNITSTAT_durability) == 1);
+        CHECK(Stat(pAxe, STATS_DURABILITY) == 1);
         tNpc.Close(tHero.pPlayer);
     }
     {
@@ -135,11 +135,11 @@ TEST_CASE("player3: repair is refused by a non-smith and for an item not held") 
         CHECK(TxnResult(tHero.TakePackets()) == 9);
         FreeGround(pLoose);
         // A repair-all costing more than the player has answers 0xc and mends nothing.
-        SetStat(pSword, UNITSTAT_durability, 1);
-        SetStat(tHero.pPlayer, UNITSTAT_gold, 0);
+        SetStat(pSword, STATS_DURABILITY, 1);
+        SetStat(tHero.pPlayer, STATS_GOLD, 0);
         CHECK(NPC::ProcessRepair(Town().pGame, tHero.pPlayer, tNpc.Guid(), 0, 0, 0x80000000u) == 1);
         CHECK(TxnResult(tHero.TakePackets()) == 0xc);
-        CHECK(Stat(pSword, UNITSTAT_durability) == 1);
+        CHECK(Stat(pSword, STATS_DURABILITY) == 1);
         tNpc.Close(tHero.pPlayer);
     }
 }
@@ -155,15 +155,15 @@ TEST_CASE("player3: a smith refills a throwing stack") {
     REQUIRE(pKnives != nullptr);
     const int32_t nMaxStack = CItems::GetMaxStack(pKnives);
     REQUIRE(nMaxStack > 2);
-    SetStat(pKnives, UNITSTAT_quantity, 2);
-    SetStat(pKnives, UNITSTAT_durability, D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pKnives));
+    SetStat(pKnives, STATS_QUANTITY, 2);
+    SetStat(pKnives, STATS_DURABILITY, D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pKnives));
     Npc tNpc(kCharsi);
     tNpc.Talk(tHero.pPlayer);
     tNpc.Menu(tHero.pPlayer, 1);
     tHero.TakePackets();
     CHECK(NPC::ProcessRepair(Town().pGame, tHero.pPlayer, tNpc.Guid(), UnitGetId(pKnives), 0, 0) == 0);
-    CHECK(Stat(pKnives, UNITSTAT_quantity) == nMaxStack);
-    CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) < 100000);
+    CHECK(Stat(pKnives, STATS_QUANTITY) == nMaxStack);
+    CHECK(Stat(tHero.pPlayer, STATS_GOLD) < 100000);
     CHECK(TxnResult(tHero.TakePackets()) == 2);
     tNpc.Close(tHero.pPlayer);
 }
@@ -179,28 +179,28 @@ TEST_CASE("player3: the unused pray service heals for level times the missing li
     tNpc.Talk(tHero.pPlayer);
     UNIT * p = tHero.pPlayer;
     // A player made without a join has no life yet: give it 100 points (stored << 8).
-    SetStat(p, UNITSTAT_maxhp, 100 << 8);
+    SetStat(p, STATS_MAXHP, 100 << 8);
     const int32_t nMaxLife = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(p);
     REQUIRE(nMaxLife == 100 << 8);
-    SetStat(p, UNITSTAT_hitpoints, nMaxLife);
-    SetStat(p, UNITSTAT_mana, D2Common::Stats::StatsEx::GetMaxManaFromUnit(p));
-    SetStat(p, UNITSTAT_stamina, D2Common::Stats::StatsEx::GetMaxStaminaFromUnit(p));
+    SetStat(p, STATS_HITPOINTS, nMaxLife);
+    SetStat(p, STATS_MANA, D2Common::Stats::StatsEx::GetMaxManaFromUnit(p));
+    SetStat(p, STATS_STAMINA, D2Common::Stats::StatsEx::GetMaxStaminaFromUnit(p));
     tHero.TakePackets();
     NPC::ExecutePray(Town().pGame, p, tNpc.Guid());
     CHECK(TxnResult(tHero.TakePackets()) == 0xe);
 
-    SetStat(p, UNITSTAT_hitpoints, nMaxLife - (20 << 8));
+    SetStat(p, STATS_HITPOINTS, nMaxLife - (20 << 8));
     const int32_t nCost = 30 * 20 >> 2;
-    SetStat(p, UNITSTAT_gold, nCost - 1);
+    SetStat(p, STATS_GOLD, nCost - 1);
     NPC::ExecutePray(Town().pGame, p, tNpc.Guid());
     CHECK(TxnResult(tHero.TakePackets()) == 0xc);
-    CHECK(Stat(p, UNITSTAT_gold) == nCost - 1);
+    CHECK(Stat(p, STATS_GOLD) == nCost - 1);
 
-    SetStat(p, UNITSTAT_gold, nCost + 10);
+    SetStat(p, STATS_GOLD, nCost + 10);
     NPC::ExecutePray(Town().pGame, p, tNpc.Guid());
     CHECK(TxnResult(tHero.TakePackets()) == 6);
-    CHECK(Stat(p, UNITSTAT_gold) == 10);
-    CHECK(Stat(p, UNITSTAT_hitpoints) == nMaxLife);
+    CHECK(Stat(p, STATS_GOLD) == 10);
+    CHECK(Stat(p, STATS_HITPOINTS) == nMaxLife);
     // Not talking to that NPC: no answer at all.
     tNpc.Close(tHero.pPlayer);
     NPC::ExecutePray(Town().pGame, p, tNpc.Guid());

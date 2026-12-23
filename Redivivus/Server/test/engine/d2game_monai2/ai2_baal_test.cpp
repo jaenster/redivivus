@@ -62,7 +62,7 @@ TEST_CASE("ai2 baal: each skill action casts its monstats skill in the mode Exec
         Baal::ExecuteAction(f.Game(), pBaal, AiOf(pBaal), f.Player(), c.nAction, nullptr);
         CHECK(Mode(pBaal) == c.eMode);
         if (c.nAction == 11) {
-            CHECK(D2Common::Skills::GetSkillByEnum(pBaal, SKILL_BaalNova) != nullptr);
+            CHECK(D2Common::Skills::GetSkillByEnum(pBaal, SKILL_BAALNOVA) != nullptr);
         }
         f.Run(40);
     }
@@ -122,8 +122,8 @@ TEST_CASE("ai2 baal: the clone action splits off one clone with a third of Baal'
     CHECK(V(pAi->nArgs[1]) == nClonesBefore + 1);
     CHECK((V(pClone->eUnitFlags) & UNITFLAG_NOXP) != 0);
     CHECK((V(pClone->eUnitFlags) & UNITFLAG_NOTC) != 0);
-    CHECK(Stat(pClone, UNITSTAT_maxhp) == D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pBaal) / 3);
-    CHECK(Stat(pClone, UNITSTAT_hpregen) == 0);
+    CHECK(Stat(pClone, STATS_MAXHP) == D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pBaal) / 3);
+    CHECK(Stat(pClone, STATS_HPREGEN) == 0);
     CHECK(D2Game::Ai::AiGeneral::GetOwnerUnit(pClone) == pBaal);
     CHECK(Distance(pClone, f.Player()) <= 13);
     // A living clone holds a second one back.
@@ -187,7 +187,7 @@ TEST_CASE("ai2 baal: the crab Baal fights a player beside it") {
     int nHurt = 0;
     for (int i = 0; i < 400; i++) {
         d2game_units::Tick();
-        nHurt += Stat(f.Player(), UNITSTAT_hitpoints) < kSturdyHp ? 1 : 0;
+        nHurt += Stat(f.Player(), STATS_HITPOINTS) < kSturdyHp ? 1 : 0;
         f.UpdateClient();
         MakeSturdy(f.Player());
         UNIT * p = FindMonster(nBaal);

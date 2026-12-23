@@ -53,9 +53,9 @@ void Mod(UNIT * pItem, eD2UnitStat eStat, int32_t nValue, uint16_t nLayer = 0) {
 
 UNIT * NewPlayer(int nClass, int nLevel, int nStr, int nDex, bool bInventory = false) {
     UNIT * p = D2cNewUnit(UNIT_PLAYER, nClass, 1, bInventory ? kD2cInventory : 0);
-    Stat(p, UNITSTAT_level, nLevel);
-    Stat(p, UNITSTAT_strength, nStr);
-    Stat(p, UNITSTAT_dexterity, nDex);
+    Stat(p, STATS_LEVEL, nLevel);
+    Stat(p, STATS_STRENGTH, nStr);
+    Stat(p, STATS_DEXTERITY, nDex);
     return p;
 }
 
@@ -290,7 +290,7 @@ TEST_CASE("d2common: a gem in the first socket tints a normal item") {
     // gems.txt transform of the socketed gem (items.txt gemoffset); a rune or nothing: no colour.
     const D2ItemsTxt * pAxeTxt = D2cItemTxt("hax");
     UNIT * pAxe = D2cNewItemOfCode("hax");
-    Stat(pAxe, UNITSTAT_item_numsockets, 2);
+    Stat(pAxe, STATS_ITEM_NUMSOCKETS, 2);
     char cColour = 0;
     D2cItemFlag(pAxe, ITEM_FLAG_SOCKETED);
     CHECK(CItems::GetItemColor(nullptr, pAxe, &cColour, 0) == nullptr);   // empty sockets
@@ -310,7 +310,7 @@ TEST_CASE("d2common: a gem in the first socket tints a normal item") {
     D2cFreeItem(pAxe);
 
     UNIT * pSword = D2cNewItemOfCode("hax");
-    Stat(pSword, UNITSTAT_item_numsockets, 1);
+    Stat(pSword, STATS_ITEM_NUMSOCKETS, 1);
     D2cItemFlag(pSword, ITEM_FLAG_SOCKETED);
     UNIT * pRune = D2cNewItemOfCode("r01");
     Socket(pSword, pRune);
@@ -358,10 +358,10 @@ TEST_CASE("d2common: weapon attack speed falls as attack rate rises") {
     const int nBase = CItems::CalcWeaponAttackSpeed(pPlayer, pAxe);
     REQUIRE(nBase > 1);
     CHECK(nBase != 45);   // 45 is the answer when the animation is missing
-    Stat(pAxe, UNITSTAT_item_fasterattackrate, 100);
+    Stat(pAxe, STATS_ITEM_FASTERATTACKRATE, 100);
     CHECK(CItems::CalcWeaponAttackSpeed(pPlayer, pAxe) == nBase / 2);
-    Stat(pAxe, UNITSTAT_item_fasterattackrate, 0);
-    Stat(pAxe, UNITSTAT_attackrate, -50);
+    Stat(pAxe, STATS_ITEM_FASTERATTACKRATE, 0);
+    Stat(pAxe, STATS_ATTACKRATE, -50);
     const int nSlow = CItems::CalcWeaponAttackSpeed(pPlayer, pAxe);
     CHECK(nSlow / 2 == nBase);
     D2cFreeItem(pAxe);
@@ -388,12 +388,12 @@ TEST_CASE("d2common: missing charges add to the price by the skill's cost column
     // (max - charges) / max of (level + 2 * (reqlevel / 6) + 2) * mult / 1024 * costmult + costadd.
     UNIT * pAxe = D2cNewItemOfCode("hax");
     CHECK(CItems::CalcChargedSkillPriceModifier(pAxe, 10000) == 0);
-    Mod(pAxe, UNITSTAT_item_charged_skill, (15 << 8) | 7, ChargeLayer(42, 5));   // Static Field
-    Mod(pAxe, UNITSTAT_item_charged_skill, (10 << 8) | 10, ChargeLayer(54, 3));  // full: no cost
+    Mod(pAxe, STATS_ITEM_CHARGED_SKILL, (15 << 8) | 7, ChargeLayer(42, 5));   // Static Field
+    Mod(pAxe, STATS_ITEM_CHARGED_SKILL, (10 << 8) | 10, ChargeLayer(54, 3));  // full: no cost
     const int nExpect = ChargeCost(42, 5, 7, 15, 10000);
     CHECK(CItems::CalcChargedSkillPriceModifier(pAxe, 10000) == nExpect);
     CHECK(CItems::CalcChargedSkillPriceModifier(pAxe, 1) == ChargeCost(42, 5, 7, 15, 1));
-    Mod(pAxe, UNITSTAT_item_charged_skill, (10 << 8) | 4, ChargeLayer(54, 3));
+    Mod(pAxe, STATS_ITEM_CHARGED_SKILL, (10 << 8) | 4, ChargeLayer(54, 3));
     CHECK(CItems::CalcChargedSkillPriceModifier(pAxe, 10000) == nExpect + ChargeCost(54, 3, 4, 10, 10000));
     D2cFreeItem(pAxe);
 }
@@ -404,12 +404,12 @@ TEST_CASE("d2common: stat costs add to the three prices by each stat's encoding"
     // (dividing first once price * value passes 0xffff); a charged skill (encode 3) uses the
     // skill's costmult/costadd with its level, the buy price over 4096; each sum is divided by
     // nDivisor.
-    const D2ItemStatCostTxt * pStr = StatCost(UNITSTAT_strength);
+    const D2ItemStatCostTxt * pStr = StatCost(STATS_STRENGTH);
     const int nMul = pStr->multiply;
     const int nAdd = pStr->add;
     REQUIRE(pStr->valshift == 0);
     UNIT * pAxe = D2cNewItemOfCode("hax");
-    Mod(pAxe, UNITSTAT_strength, 5);
+    Mod(pAxe, STATS_STRENGTH, 5);
     int nSell = 1000;
     int nBuy = 2000;
     int nRepair = 500;
@@ -429,9 +429,9 @@ TEST_CASE("d2common: stat costs add to the three prices by each stat's encoding"
     D2cFreeItem(pAxe);
 
     // A charged skill: StatCost(item_charged_skill) has encode 3.
-    REQUIRE(StatCost(UNITSTAT_item_charged_skill)->encode == 3);
+    REQUIRE(StatCost(STATS_ITEM_CHARGED_SKILL)->encode == 3);
     UNIT * pWand = D2cNewItemOfCode("hax");
-    Mod(pWand, UNITSTAT_item_charged_skill, (20 << 8) | 20, ChargeLayer(42, 6));
+    Mod(pWand, STATS_ITEM_CHARGED_SKILL, (20 << 8) | 20, ChargeLayer(42, 6));
     const D2SkillsTxt * pSkill = SkillTxt(42);
     nSell = 1000;
     nBuy = 1000;
@@ -532,7 +532,7 @@ TEST_CASE("d2common: class items, socketed items and staff mods change an npc pr
 
     // Socketed items add half their cost each (sAddInventoryValueToTotal).
     UNIT * pAxe = D2cNewItemOfCode("hax");
-    Stat(pAxe, UNITSTAT_item_numsockets, 2);
+    Stat(pAxe, STATS_ITEM_NUMSOCKETS, 2);
     UNIT * pEl = D2cNewItemOfCode("r01");
     UNIT * pTir = D2cNewItemOfCode("r03");
     Socket(pAxe, pEl);
@@ -549,7 +549,7 @@ TEST_CASE("d2common: class items, socketed items and staff mods change an npc pr
     UNIT * pWand = D2cNewItemOfCode("wnd");
     const int nWandCost = D2cItemTxt("wnd")->dwCost;
     const D2SkillsTxt * pSkill = SkillTxt(66);   // Amplify Damage
-    Mod(pWand, UNITSTAT_item_singleskill, 2, 66);
+    Mod(pWand, STATS_ITEM_SINGLESKILL, 2, 66);
     const int nWandBase = nWandCost + 3 * (pSkill->costadd + pSkill->costmult * nWandCost / 1024);
     CHECK(Price(pPlayer, pWand, kTypeSell, q) == NpcMul(pNpc->sellMult, nWandBase));
     // Magic and unidentified: no staff mods (they count only once a magic item is identified).
@@ -568,11 +568,11 @@ TEST_CASE("d2common: an ethereal item at no durability is worth 1 to the npc") {
     UNIT * pPlayer = NewPlayer(0, 10, 10, 10);
     UNIT * pAxe = D2cNewItemOfCode("hax");
     D2cItemFlag(pAxe, ITEM_FLAG_ETHEREAL);
-    Stat(pAxe, UNITSTAT_maxdurability, 28);
-    Stat(pAxe, UNITSTAT_durability, 10);
+    Stat(pAxe, STATS_MAXDURABILITY, 28);
+    Stat(pAxe, STATS_DURABILITY, 10);
     const int nCost = D2cItemTxt("hax")->dwCost;
     CHECK(Price(pPlayer, pAxe, kTypeBuy, q) == Mul1024(pNpc->buyMult, nCost / 4));
-    Stat(pAxe, UNITSTAT_durability, 0);
+    Stat(pAxe, STATS_DURABILITY, 0);
     CHECK(Price(pPlayer, pAxe, kTypeBuy, q) == 1);
     D2cFreeItem(pAxe);
     D2cFreeUnit(pPlayer);
@@ -588,7 +588,7 @@ TEST_CASE("d2common: a price past 0xffff divides before each multiply and caps a
     Quests q;
     UNIT * pPlayer = NewPlayer(0, 10, 10, 10);
     UNIT * pCap = D2cNewItemOfCode("cap");
-    Stat(pCap, UNITSTAT_armorclass, 30000);
+    Stat(pCap, STATS_ARMORCLASS, 30000);
     const int nBase = pCapTxt->dwCost * 30000 / pCapTxt->dwMaxAc;
     REQUIRE(nBase > 0xffff);
     const int nSell = NpcMul(pNpc->sellMult, nBase);
@@ -632,7 +632,7 @@ TEST_CASE("d2common: a stack of throwing knives is repaired by the missing count
     const int nMax = CItems::GetMaxStack(pKnives);
     REQUIRE(nMax > 4);
     const int nQty = nMax - 4;
-    Stat(pKnives, UNITSTAT_quantity, nQty);
+    Stat(pKnives, STATS_QUANTITY, nQty);
     const int nCost = D2cItemTxt(szCode)->dwCost;
     const int nRepairEach = Mul1024(pNpc->repMult, nCost);
     const int nRepair = nRepairEach * 4;
@@ -644,13 +644,13 @@ TEST_CASE("d2common: a stack of throwing knives is repaired by the missing count
     CHECK(Price(pPlayer, pKnives, kTypeBuy, q) == (nBuy < 1 ? 1 : nBuy));
     CHECK(Price(pPlayer, pKnives, kTypeRepair, q) == (nRepair < 1 ? 1 : nRepair));
     // Self-replenishing: no repair, the NPC pays for a full stack.
-    Stat(pKnives, UNITSTAT_item_replenish_quantity, 1);
+    Stat(pKnives, STATS_ITEM_REPLENISH_QUANTITY, 1);
     CHECK(Price(pPlayer, pKnives, kTypeRepair, q) == 1);
-    Stat(pKnives, UNITSTAT_item_replenish_quantity, 0);
+    Stat(pKnives, STATS_ITEM_REPLENISH_QUANTITY, 0);
     // item_reducedprices takes its percent off the repair too.
-    Stat(pPlayer, UNITSTAT_item_reducedprices, 25);
+    Stat(pPlayer, STATS_ITEM_REDUCEDPRICES, 25);
     CHECK(Price(pPlayer, pKnives, kTypeRepair, q) == nRepair - nRepair * 25 / 100);
-    Stat(pPlayer, UNITSTAT_item_reducedprices, 0);
+    Stat(pPlayer, STATS_ITEM_REDUCEDPRICES, 0);
     D2cFreeItem(pKnives);
     D2cFreeUnit(pPlayer);
 }
@@ -662,9 +662,9 @@ TEST_CASE("d2common: repairing an item recharges its charged skills at their cos
     UNIT * pPlayer = NewPlayer(0, 10, 10, 10);
     UNIT * pAxe = D2cNewItemOfCode("hax");
     D2cItemFlag(pAxe, ITEM_FLAG_IDENTIFIED);
-    Stat(pAxe, UNITSTAT_maxdurability, 28);
-    Stat(pAxe, UNITSTAT_durability, 28);
-    Mod(pAxe, UNITSTAT_item_charged_skill, (15 << 8) | 7, ChargeLayer(42, 5));
+    Stat(pAxe, STATS_MAXDURABILITY, 28);
+    Stat(pAxe, STATS_DURABILITY, 28);
+    Mod(pAxe, STATS_ITEM_CHARGED_SKILL, (15 << 8) | 7, ChargeLayer(42, 5));
     CHECK(CItems::CanBeRepaired(pAxe) == 1u);
     const int nCharges = ChargeCost(42, 5, 7, 15, 10000);
     CHECK(Price(pPlayer, pAxe, kTypeRepair, q) == (nCharges < 1 ? 1 : nCharges));
@@ -688,10 +688,10 @@ TEST_CASE("d2common: equip checks leave out the strength and dexterity of socket
     UNIT * pPlayer = NewPlayer(1, 50, nReqStr + 5, nReqDex + 5, true);
     UNIT * pSword = D2cNewItemOfCode("2hs");
     D2cItemFlag(pSword, ITEM_FLAG_IDENTIFIED);
-    Stat(pSword, UNITSTAT_item_numsockets, 1);
+    Stat(pSword, STATS_ITEM_NUMSOCKETS, 1);
     UNIT * pJewel = D2cNewItemOfCode("jew");
-    Stat(pJewel, UNITSTAT_strength, 10);
-    Stat(pJewel, UNITSTAT_dexterity, 10);
+    Stat(pJewel, STATS_STRENGTH, 10);
+    Stat(pJewel, STATS_DEXTERITY, 10);
     Socket(pSword, pJewel);
     pJewel->eAnimMode.eItemMode = ITEM_MODE_ITEMINV;   // itemmodes: socketed
     D2cWear(pPlayer, pSword, INVBODYLOC_RARM);
@@ -707,15 +707,15 @@ TEST_CASE("d2common: equip checks leave out the strength and dexterity of socket
     CHECK(nDex == 0);
     CHECK(nLvl == 1);
     // Strength all from the jewel: nothing of the player's own.
-    Stat(pJewel, UNITSTAT_strength, nReqStr + 5);
+    Stat(pJewel, STATS_STRENGTH, nReqStr + 5);
     CHECK(CItems::CheckEquipRequirements(pSword, pPlayer, 1, &nStr, &nDex, &nLvl) == 0);
     CHECK(nStr == 0);
-    Stat(pJewel, UNITSTAT_strength, 0);
-    Stat(pJewel, UNITSTAT_dexterity, nReqDex + 5);
+    Stat(pJewel, STATS_STRENGTH, 0);
+    Stat(pJewel, STATS_DEXTERITY, nReqDex + 5);
     CHECK(CItems::CheckEquipRequirements(pSword, pPlayer, 1, &nStr, &nDex, &nLvl) == 0);
     CHECK(nStr == 1);
     CHECK(nDex == 0);
-    Stat(pJewel, UNITSTAT_dexterity, 0);
+    Stat(pJewel, STATS_DEXTERITY, 0);
     CHECK(CItems::CheckEquipRequirements(pSword, pPlayer, 1, &nStr, &nDex, &nLvl) == 1);
     D2cFreeItem(pJewel);
     D2cFreeItem(pSword);
@@ -728,27 +728,27 @@ TEST_CASE("d2common: the act 5 mercenary may wear barbarian class items, a book 
     // (monstats.txt act5hire1/act5hire2); other class items only a player of that class. A book
     // with no quantity left fails.
     UNIT * pMerc = D2cNewUnit(UNIT_MONSTER, MonsterUnitHs1, 2);
-    Stat(pMerc, UNITSTAT_level, 99);
-    Stat(pMerc, UNITSTAT_strength, 500);
-    Stat(pMerc, UNITSTAT_dexterity, 500);
+    Stat(pMerc, STATS_LEVEL, 99);
+    Stat(pMerc, STATS_STRENGTH, 500);
+    Stat(pMerc, STATS_DEXTERITY, 500);
     UNIT * pHelm = D2cNewItemOfCode("ba1");   // armor.txt Jawbone Cap, itemtypes phlm class bar
     D2cItemFlag(pHelm, ITEM_FLAG_IDENTIFIED);
-    REQUIRE(CItems::ItemTypesGetClass(pHelm) == CLASS_BARBARIAN);
+    REQUIRE(CItems::ItemTypesGetClass(pHelm) == PLAYERCLASS_BARBARIAN);
     CHECK(CItems::CheckEquipRequirements(pHelm, pMerc, 0, nullptr, nullptr, nullptr) == 1);
     UNIT * pOrb = D2cNewItemOfCode("ob1");    // weapons.txt Eagle Orb, class sor
     D2cItemFlag(pOrb, ITEM_FLAG_IDENTIFIED);
     CHECK(CItems::CheckEquipRequirements(pOrb, pMerc, 0, nullptr, nullptr, nullptr) == 0);
     UNIT * pOther = D2cNewUnit(UNIT_MONSTER, 0, 3);   // a skeleton
-    Stat(pOther, UNITSTAT_level, 99);
-    Stat(pOther, UNITSTAT_strength, 500);
-    Stat(pOther, UNITSTAT_dexterity, 500);
+    Stat(pOther, STATS_LEVEL, 99);
+    Stat(pOther, STATS_STRENGTH, 500);
+    Stat(pOther, STATS_DEXTERITY, 500);
     CHECK(CItems::CheckEquipRequirements(pHelm, pOther, 0, nullptr, nullptr, nullptr) == 0);
 
     UNIT * pPlayer = NewPlayer(0, 10, 100, 100);
     UNIT * pBook = D2cNewItemOfCode("tbk");
     D2cItemFlag(pBook, ITEM_FLAG_IDENTIFIED);
     CHECK(CItems::CheckEquipRequirements(pBook, pPlayer, 0, nullptr, nullptr, nullptr) == 0);
-    Stat(pBook, UNITSTAT_quantity, 3);
+    Stat(pBook, STATS_QUANTITY, 3);
     CHECK(CItems::CheckEquipRequirements(pBook, pPlayer, 0, nullptr, nullptr, nullptr) == 1);
     D2cFreeItem(pBook);
     D2cFreeUnit(pPlayer);

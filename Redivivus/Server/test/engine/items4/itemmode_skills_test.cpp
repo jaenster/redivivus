@@ -44,24 +44,24 @@ TEST_CASE("items4: throwing potions in both hands select Throw and Left Hand Thr
     Strip(pUnit, INVBODYLOC_LARM);
     REQUIRE(Inv::INVENTORYGetBodyItemByLocation(pUnit->pInventory, INVBODYLOC_RARM) == nullptr);
     REQUIRE(Inv::INVENTORYGetBodyItemByLocation(pUnit->pInventory, INVBODYLOC_LARM) == nullptr);
-    REQUIRE(SkillIdOf(D2Common::Units::GetLeftSkill(pUnit)) == SKILL_Attack);
+    REQUIRE(SkillIdOf(D2Common::Units::GetLeftSkill(pUnit)) == SKILL_ATTACK);
     // weapons.txt ops (Oil Potion): type tpot. With Attack selected, sCanUseSkillWithWeapon answers 0
     // (skills.txt Attack has no thrown itypea1), so the left skill is re-initialised to Throw.
     UNIT * pRight = d2game_items::WearItem(pUnit, "ops", INVBODYLOC_RARM);
     REQUIRE(pRight != nullptr);
-    CHECK(SkillIdOf(D2Common::Units::GetLeftSkill(pUnit)) == SKILL_Throw);
+    CHECK(SkillIdOf(D2Common::Units::GetLeftSkill(pUnit)) == SKILL_THROW);
     // A second one in the other hand (the barbarian can hold two one-hand weapons): the right skill
     // becomes Left Hand Throw.
     UNIT * pLeft = d2game_items::WearItem(pUnit, "gps", INVBODYLOC_LARM);
     if (pLeft) {
-        CHECK(SkillIdOf(D2Common::Units::GetRightSkill(pUnit)) == SKILL_LeftHandThrow);
+        CHECK(SkillIdOf(D2Common::Units::GetRightSkill(pUnit)) == SKILL_LEFTHANDTHROW);
     }
     // Any later validation snapshots the selected skills (sCheckItemForPlayer) and keeps them, as the
     // skill is still the active one (sRestoreSelectedSkills).
     REQUIRE(d2game_items::WearItem(pUnit, "cap", INVBODYLOC_HEAD) != nullptr);
-    CHECK(SkillIdOf(D2Common::Units::GetLeftSkill(pUnit)) == SKILL_Throw);
+    CHECK(SkillIdOf(D2Common::Units::GetLeftSkill(pUnit)) == SKILL_THROW);
     if (pLeft) {
-        CHECK(SkillIdOf(D2Common::Units::GetRightSkill(pUnit)) == SKILL_LeftHandThrow);
+        CHECK(SkillIdOf(D2Common::Units::GetRightSkill(pUnit)) == SKILL_LEFTHANDTHROW);
     }
     D2GamePlayersTest::RemoveGroundItemsExcept(tPlayer.pGame, aKeep);
 }

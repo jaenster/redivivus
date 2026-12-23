@@ -108,7 +108,7 @@ TEST_CASE("quests: A5Q6 Baal's death in the chamber drops gold for each player p
     for (uint32_t nGuid : tSpawn.Added(UNIT_ITEM)) {
         UNIT * pItem = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nGuid);
         if (pItem && ItemCode(pItem) == Code4('g', 'l', 'd', ' ')) {
-            const int nAmount = D2Common::Stats::StatsEx::GetUnitStat(pItem, UNITSTAT_gold, 0);
+            const int nAmount = D2Common::Stats::StatsEx::GetUnitStat(pItem, STATS_GOLD, 0);
             CHECK(nAmount >= 1500);
             CHECK(nAmount <= 3000);
         }

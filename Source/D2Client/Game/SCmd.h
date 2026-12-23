@@ -711,7 +711,7 @@ void __fastcall SCmdInteractionStop(struct D2SCmdInteractionStopStrc * pBytes);
 void __fastcall SCmdGameQuestRecord(struct D2SCmdGameQuestRecordStrc * pBytes);
 // Recomputes stat contributions of all items in pUnit's inventory. Snapshots the unit's current left/right skills, iterates every item via GetFirstItem/GetNextItem, and for each carried item whose owner is confirmed, strips and re-applies its stat list via RemoveFromOwnerAndRecalc + SetItemStatActive. Finally re-selects the saved left/right skills to update skill state. Called after inventory changes that may alter active stats.
 void __fastcall RecalcInventoryItemStats(struct UNIT * pUnit);
-// Server→client handler for stat-update opcodes 0x9E–0xA2 targeting a monster unit. Decodes the stat id (byte 1) and a value (bytes 6+, width varies by opcode: byte/word/dword). Opcodes 0xA1/0xA2 add to the stat (AddUnitStat); others set it (SetUnitStat). If the stat is UNITSTAT_level, also triggers sItemCltRecalcEquippedFromUnit to refresh item-level requirements.
+// Server→client handler for stat-update opcodes 0x9E–0xA2 targeting a monster unit. Decodes the stat id (byte 1) and a value (bytes 6+, width varies by opcode: byte/word/dword). Opcodes 0xA1/0xA2 add to the stat (AddUnitStat); others set it (SetUnitStat). If the stat is STATS_LEVEL, also triggers sItemCltRecalcEquippedFromUnit to refresh item-level requirements.
 void __fastcall SCmdUpdateMonsterStat(uint8_t * pBytes);
 void __fastcall SCmdProgressiveSkill(struct D2SCmdProgressiveSkillStrc * pBytes);
 void __fastcall SCmdForceStopSkill(struct D2SCmdForceStopSkillStrc * pBytes);
@@ -774,7 +774,7 @@ void __fastcall SCmdIgnore6(char * pBytes);
 // Server-to-client SCMD 0x73 handler: spawns a missile on the client from a D2SCmdCreateMissileStrc descriptor. Reads missile class, owner GUID/type, spawn coords, target coords, skill level, pierce index, and current frame. Builds a D2SkillArgStrc (flags 0x40000001; adds 0x20 if target coords are non-zero), calls MakeMissile, stores owner info, sets pierce-idx stat if present, sets the current frame, then randomises nGfxCurrentFrame within the frame count.
 // Blizzard packet name SCMD_CREATEMISSILE. The body memsets a D2SkillArgStrc, fills
 // nMissileTxtNo / nX / nY / nUnitX / nUnitY / nToHit, and calls
-// D2Common::Unit::Missile::MakeMissile, then StoreOwnerInfo, SetUnitStat(UNITSTAT_pierce_idx)
+// D2Common::Unit::Missile::MakeMissile, then StoreOwnerInfo, SetUnitStat(STATS_PIERCE_IDX)
 // and Missile::SetCurrentFrame on the returned unit. It creates a missile.
 void __fastcall SCmdCreateMissile(struct D2SCmdCreateMissileStrc * pBytes);
 void __fastcall SCmdAssignPlayerToCorpse(struct D2SCmdSynchDeadBodyStrc * pBytes);

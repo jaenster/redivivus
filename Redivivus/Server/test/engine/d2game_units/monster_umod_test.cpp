@@ -135,7 +135,7 @@ TEST_CASE("units: every monumod.txt modifier added to a skeleton lands in its mo
         Tick(10);
         pUnit = D2Game::UNIT::SUnit::FindUnitFromTable(pWorld->pGame, UNIT_MONSTER, pUnit->dwId);
         if (pUnit) {
-            CHECK(Stat(pUnit, UNITSTAT_hitpoints) <= Stat(pUnit, UNITSTAT_maxhp));
+            CHECK(Stat(pUnit, STATS_HITPOINTS) <= Stat(pUnit, STATS_MAXHP));
         }
     }
 }

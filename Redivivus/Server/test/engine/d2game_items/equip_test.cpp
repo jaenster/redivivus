@@ -36,9 +36,9 @@ UNIT * CursorItem(UNIT * pPlayer) {
 
 // Strong enough for any base item.
 void MakeStrong(UNIT * pPlayer) {
-    SetStat(pPlayer, UNITSTAT_strength, 250);
-    SetStat(pPlayer, UNITSTAT_dexterity, 250);
-    SetStat(pPlayer, UNITSTAT_level, 99);
+    SetStat(pPlayer, STATS_STRENGTH, 250);
+    SetStat(pPlayer, STATS_DEXTERITY, 250);
+    SetStat(pPlayer, STATS_LEVEL, 99);
 }
 
 }  // namespace
@@ -60,8 +60,8 @@ TEST_CASE("d2game items: an item is worn only where its item type may go") {
     CHECK(CItems::GetBodyLocation(pCap) == INVBODYLOC_HEAD);
     CHECK(CursorItem(tHero.pPlayer) == nullptr);
     // The cap's armor class now counts on the player (items.txt minac >= 3 for cap).
-    CHECK(Stat(tHero.pPlayer, UNITSTAT_armorclass) >= Stat(pCap, UNITSTAT_armorclass));
-    CHECK(Stat(pCap, UNITSTAT_armorclass) >= 3);
+    CHECK(Stat(tHero.pPlayer, STATS_ARMORCLASS) >= Stat(pCap, STATS_ARMORCLASS));
+    CHECK(Stat(pCap, STATS_ARMORCLASS) >= 3);
 
     // Taking it off puts it back on the cursor.
     uint32_t nBad = 0;
@@ -84,10 +84,10 @@ TEST_CASE("d2game items: wearing checks the items.txt strength and dexterity req
         INFO(std::string(szCode) << " str " << pTxt->nReqStr << " dex " << pTxt->wReqDex);
         Hero tHero(4);
         REQUIRE(tHero.pPlayer != nullptr);
-        SetStat(tHero.pPlayer, UNITSTAT_level, 99);
+        SetStat(tHero.pPlayer, STATS_LEVEL, 99);
         // CheckEquipRequirements fails any stat <= 0 even against a requirement of 0, so 1 is the floor.
-        SetStat(tHero.pPlayer, UNITSTAT_strength, pTxt->nReqStr > 1 ? pTxt->nReqStr - 1 : 1);
-        SetStat(tHero.pPlayer, UNITSTAT_dexterity, pTxt->wReqDex > 1 ? pTxt->wReqDex : 1);
+        SetStat(tHero.pPlayer, STATS_STRENGTH, pTxt->nReqStr > 1 ? pTxt->nReqStr - 1 : 1);
+        SetStat(tHero.pPlayer, STATS_DEXTERITY, pTxt->wReqDex > 1 ? pTxt->wReqDex : 1);
         UNIT * pItem = GroundItem(szCode);
         REQUIRE(pItem != nullptr);
         REQUIRE(PickUp(tHero.pPlayer, pItem));
@@ -99,10 +99,10 @@ TEST_CASE("d2game items: wearing checks the items.txt strength and dexterity req
             CHECK_FALSE(Wear(tHero.pPlayer, pItem, eLoc1, &bBad));
             CHECK(CItems::CheckEquipRequirements(pItem, tHero.pPlayer, 0, nullptr, nullptr, nullptr) == 0);
         }
-        SetStat(tHero.pPlayer, UNITSTAT_strength, pTxt->nReqStr);
-        SetStat(tHero.pPlayer, UNITSTAT_dexterity, pTxt->wReqDex > 1 ? pTxt->wReqDex - 1 : 0);
+        SetStat(tHero.pPlayer, STATS_STRENGTH, pTxt->nReqStr);
+        SetStat(tHero.pPlayer, STATS_DEXTERITY, pTxt->wReqDex > 1 ? pTxt->wReqDex - 1 : 0);
         CHECK_FALSE(Wear(tHero.pPlayer, pItem, eLoc1));
-        SetStat(tHero.pPlayer, UNITSTAT_dexterity, pTxt->wReqDex > 1 ? pTxt->wReqDex : 1);
+        SetStat(tHero.pPlayer, STATS_DEXTERITY, pTxt->wReqDex > 1 ? pTxt->wReqDex : 1);
         CHECK(Wear(tHero.pPlayer, pItem, eLoc1));
         CHECK(IMode::CheckItemRequirements(tHero.pPlayer, pItem) != 0);
     }
@@ -244,30 +244,30 @@ TEST_CASE("d2game items: stacking merges quantities up to the items.txt maxstack
     REQUIRE(pTxt->bStackable);
     UNIT * pStack = GiveItem(tHero.pPlayer, "key", 0, 0);
     REQUIRE(pStack != nullptr);
-    SetStat(pStack, UNITSTAT_quantity, 5);
+    SetStat(pStack, STATS_QUANTITY, 5);
     UNIT * pMore = GroundItem("key");
     REQUIRE(pMore != nullptr);
-    SetStat(pMore, UNITSTAT_quantity, 7);
+    SetStat(pMore, STATS_QUANTITY, 7);
     REQUIRE(PickUp(tHero.pPlayer, pMore));
     BOOL bBad = 0;
     REQUIRE(IMode::StackItem(Town().pGame, tHero.pPlayer, UnitGetId(pMore), UnitGetId(pStack), &bBad));
-    CHECK(Stat(pStack, UNITSTAT_quantity) == 12);
+    CHECK(Stat(pStack, STATS_QUANTITY) == 12);
     CHECK(CountItems(tHero.pPlayer, pStack->nClassId) == 1);
     // Over maxstack: the target fills to maxstack and the rest stays on the cursor.
     UNIT * pBig = GroundItem("key");
     REQUIRE(pBig != nullptr);
-    SetStat(pBig, UNITSTAT_quantity, pTxt->dwMaxStack - 2);
+    SetStat(pBig, STATS_QUANTITY, pTxt->dwMaxStack - 2);
     REQUIRE(PickUp(tHero.pPlayer, pBig));
     IMode::StackItem(Town().pGame, tHero.pPlayer, UnitGetId(pBig), UnitGetId(pStack), &bBad);
-    CHECK(Stat(pStack, UNITSTAT_quantity) == pTxt->dwMaxStack);
-    CHECK(Stat(pBig, UNITSTAT_quantity) == 12 - 2);
+    CHECK(Stat(pStack, STATS_QUANTITY) == pTxt->dwMaxStack);
+    CHECK(Stat(pBig, STATS_QUANTITY) == 12 - 2);
     CHECK(CursorItem(tHero.pPlayer) == pBig);
     // Different classes never stack.
     REQUIRE(ToGrid(tHero.pPlayer, pBig, 2, 0));
     UNIT * pArrows = GroundItem("aqv");
     REQUIRE(PickUp(tHero.pPlayer, pArrows));
     IMode::StackItem(Town().pGame, tHero.pPlayer, UnitGetId(pArrows), UnitGetId(pStack), &bBad);
-    CHECK(Stat(pStack, UNITSTAT_quantity) == pTxt->dwMaxStack);
+    CHECK(Stat(pStack, STATS_QUANTITY) == pTxt->dwMaxStack);
     CHECK(CursorItem(tHero.pPlayer) == pArrows);
     REQUIRE(ToGrid(tHero.pPlayer, pArrows, 4, 0));
 }
@@ -278,20 +278,20 @@ TEST_CASE("d2game items: a scroll goes into the matching tome and adds one charg
     REQUIRE(tHero.pPlayer != nullptr);
     UNIT * pTome = GiveItem(tHero.pPlayer, "ibk", 0, 0);
     REQUIRE(pTome != nullptr);
-    SetStat(pTome, UNITSTAT_quantity, 3);
+    SetStat(pTome, STATS_QUANTITY, 3);
     UNIT * pScroll = GroundItem("isc");
     REQUIRE(pScroll != nullptr);
     REQUIRE(PickUp(tHero.pPlayer, pScroll));
     BOOL bBad = 0;
     const int32_t nScrollGUID = (int32_t)UnitGetId(pScroll);
     REQUIRE(IMode::InsertScrollIntoBook(Town().pGame, tHero.pPlayer, nScrollGUID, UnitGetId(pTome), &bBad));
-    CHECK(Stat(pTome, UNITSTAT_quantity) == 4);
+    CHECK(Stat(pTome, STATS_QUANTITY) == 4);
     // The scroll is consumed.
     CHECK(SUnit::FindUnitFromTable(Town().pGame, UNIT_ITEM, nScrollGUID) == nullptr);
     CHECK(CursorItem(tHero.pPlayer) == nullptr);
     // (A scroll of the other kind halts the server, InsertScrollIntoBook line 0x149c: never sent here.)
     // A full tome (items.txt maxstack 20) takes no more.
-    SetStat(pTome, UNITSTAT_quantity, ItemsTxt("ibk")->dwMaxStack);
+    SetStat(pTome, STATS_QUANTITY, ItemsTxt("ibk")->dwMaxStack);
     UNIT * pMore = GroundItem("isc");
     REQUIRE(PickUp(tHero.pPlayer, pMore));
     CHECK_FALSE(IMode::InsertScrollIntoBook(Town().pGame, tHero.pPlayer, UnitGetId(pMore), UnitGetId(pTome), &bBad));

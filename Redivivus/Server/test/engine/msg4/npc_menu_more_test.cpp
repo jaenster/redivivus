@@ -231,7 +231,7 @@ TEST_CASE("msg4: Larzuk gives a magic item one or two sockets") {
     UNIT * pNew = FindCarried(tPlayer, nClass, aBefore);
     REQUIRE(pNew != nullptr);
     CHECK(It::CItems::GetItemQuality(pNew) == QUALITY_MAGIC);
-    const int32_t nSockets = It::Stat(pNew, UNITSTAT_item_numsockets);
+    const int32_t nSockets = It::Stat(pNew, STATS_ITEM_NUMSOCKETS);
     CHECK(nSockets >= 1);
     CHECK(nSockets <= 2);
 }
@@ -270,7 +270,7 @@ TEST_CASE("msg4: with a full pack the imbued, socketed and named items drop at t
     REQUIRE(tPlayer.Ok());
     QT::QuestScope tQuests(tPlayer.pGame);
     GroundGuard tGround(tPlayer);
-    It::SetStat(tPlayer.pUnit, UNITSTAT_level, 30);
+    It::SetStat(tPlayer.pUnit, STATS_LEVEL, 30);
     FillPack(tPlayer);
     D2BitBufferStrc * pRecord = QT::Record(tPlayer);
     struct Row {

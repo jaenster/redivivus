@@ -75,7 +75,7 @@ TEST_CASE("msg4: a gamble screen shows only the player's own gamble items") {
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tPlayer(0, "Msg4Store2");
     REQUIRE(tPlayer.Ok());
-    StatsEx::SetUnitStat(tPlayer.pUnit, UNITSTAT_level, 30, 0);
+    StatsEx::SetUnitStat(tPlayer.pUnit, STATS_LEVEL, 30, 0);
     Vendor v(tPlayer, It::kGheed, 2);
     REQUIRE(v.Unit() != nullptr);
     D2InventoryStrc * pProxy = Proxy::GetPlayerProxyInventory(tPlayer.pGame, tPlayer.pUnit, v.Unit());

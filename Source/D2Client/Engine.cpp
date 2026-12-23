@@ -201,7 +201,7 @@ void __stdcall InputCharScreenOkDown(PARAMS * pMsg) {
     if (sUIIsMouseInRect(UI::Inv::gnPanelOffsetX + 0x110, 0x136 - UI::Inv::gnPanelOffsetY, 0x60, 0x20)) {
       gnCharScreenOkButtonPressed = 1;
       gnCharScreenInputState = 1;
-      Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(ESOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       pMsg->useresult = 1;
       pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
@@ -315,7 +315,7 @@ void __stdcall InputCharScreenDualButtonDown(PARAMS * pMsg) {
     if (sUIIsMouseInRect(UI::Inv::gnPanelOffsetX + 0xce, 0x136 - UI::Inv::gnPanelOffsetY, 0x60, 0x20)) {
       gnCharScreenOkButtonPressed = 1;
       gnCharScreenInputState = 1;
-      Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(ESOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       pMsg->useresult = 1;
       pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
@@ -325,7 +325,7 @@ void __stdcall InputCharScreenDualButtonDown(PARAMS * pMsg) {
     if (sUIIsMouseInRect(UI::Inv::gnPanelOffsetX + 0x152, 0x136 - UI::Inv::gnPanelOffsetY, 0x60, 0x20)) {
       gnConnectionLostScreenState = 1;
       gnCharScreenInputState = 1;
-      Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(ESOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       pMsg->useresult = 1;
       pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);

@@ -310,7 +310,7 @@ D2ShrinesTableEntryStrc sgcptShrineChart[24] = {
     },
     {
         /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesStatBoostFunc,
-        /* .eStat = */ UNITSTAT_skill_armor_percent,
+        /* .eStat = */ STATS_SKILL_ARMOR_PERCENT,
         /* .nState = */ UNIT_STATE_SHRINE_ARMOR
     },
     {
@@ -320,42 +320,42 @@ D2ShrinesTableEntryStrc sgcptShrineChart[24] = {
     },
     {
         /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesStatBoostFunc,
-        /* .eStat = */ UNITSTAT_fireresist,
+        /* .eStat = */ STATS_FIRERESIST,
         /* .nState = */ UNIT_STATE_SHRINE_RESIST_FIRE
     },
     {
         /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesStatBoostFunc,
-        /* .eStat = */ UNITSTAT_coldresist,
+        /* .eStat = */ STATS_COLDRESIST,
         /* .nState = */ UNIT_STATE_SHRINE_RESIST_COLD
     },
     {
         /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesStatBoostFunc,
-        /* .eStat = */ UNITSTAT_lightresist,
+        /* .eStat = */ STATS_LIGHTRESIST,
         /* .nState = */ UNIT_STATE_SHRINE_RESIST_LIGHTNING
     },
     {
         /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesStatBoostFunc,
-        /* .eStat = */ UNITSTAT_poisonresist,
+        /* .eStat = */ STATS_POISONRESIST,
         /* .nState = */ UNIT_STATE_SHRINE_RESIST_POISON
     },
     {
         /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesSkillBoostFunc,
-        /* .eStat = */ UNITSTAT_maxstamina,
+        /* .eStat = */ STATS_MAXSTAMINA,
         /* .nState = */ UNIT_STATE_SHRINE_SKILL
     },
     {
         /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesStatBoostFunc,
-        /* .eStat = */ UNITSTAT_manarecoverybonus,
+        /* .eStat = */ STATS_MANARECOVERYBONUS,
         /* .nState = */ UNIT_STATE_SHRINE_MANA_REGEN
     },
     {
         /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesStaminaBoostFunc,
-        /* .eStat = */ UNITSTAT_skill_staminapercent,
+        /* .eStat = */ STATS_SKILL_STAMINAPERCENT,
         /* .nState = */ UNIT_STATE_SHRINE_STAMINA
     },
     {
         /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesStatBoostFunc,
-        /* .eStat = */ UNITSTAT_item_addexperience,
+        /* .eStat = */ STATS_ITEM_ADDEXPERIENCE,
         /* .nState = */ UNIT_STATE_SHRINE_EXPERIENCE
     },
     {

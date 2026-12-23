@@ -140,7 +140,7 @@ TEST_CASE("harness: PopulatedRoom gives a room spawn code 3 rolls a Cold Plains 
     ENGINE_TEST_REQUIRE_DATA();
     ::SGAMEDATA * pGame = EngineTest::SharedGame();
     REQUIRE(pGame != nullptr);
-    // A town has no populated level: GetLevelIdFromPopulatedRoomEx (0x0066bb20) gives LEVEL_None.
+    // A town has no populated level: GetLevelIdFromPopulatedRoomEx (0x0066bb20) gives LEVEL_ID_NONE.
     CHECK(EngineTest::PopulatedRoom(pGame, kRogueEncampment, nullptr, nullptr) == nullptr);
     int32_t nX = 0;
     int32_t nY = 0;

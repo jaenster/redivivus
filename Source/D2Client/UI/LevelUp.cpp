@@ -63,14 +63,14 @@ void __stdcall UpdateNewStatSkillIcons() {
     pUnit = UNIT::Player::GetPlayerUnitUI();
     bUIFlag = GetUIFlag(UI_NEWSTATS);
     if (bUIFlag) {
-      nPointsAvailable = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_statpts, 0);
+      nPointsAvailable = D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_STATPTS, 0);
       if (nPointsAvailable) {
         goto update_new_skills_icon;
       }
 
       neD2UIvarsSetType = UI_RESET;
     } else {
-      nPointsAvailable = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_statpts, 0);
+      nPointsAvailable = D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_STATPTS, 0);
       if (!nPointsAvailable || (bUIFlag = GetUIFlag(UI_STATSCREEN) , bUIFlag != 0)) {
         goto update_new_skills_icon;
       }
@@ -82,13 +82,13 @@ void __stdcall UpdateNewStatSkillIcons() {
     update_new_skills_icon:
     bUIFlag = GetUIFlag(UI_NEWSKILLS);
     if (bUIFlag) {
-      nPointsAvailable = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_newskills, 0);
+      nPointsAvailable = D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_NEWSKILLS, 0);
       if (nPointsAvailable <= 0) {
         SetUIFlag(UI_NEWSKILLS, UI_RESET, 0);
         return;
       }
     } else {
-      nPointsAvailable = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_newskills, 0);
+      nPointsAvailable = D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_NEWSKILLS, 0);
       if (nPointsAvailable > 0) {
         bUIFlag = GetUIFlag(UI_SKILLTREE);
         if (!bUIFlag) {
@@ -168,7 +168,7 @@ void __stdcall InputStatScreenButtonDown(PARAMS * pMsg) {
     if (D2gfx::D2GFX::GetResolutionMode() != 2) {
       if (IsMouseOnStatButton(eBorderType, nMouseX, nMouseY)) {
         gbUIStatButtonHovered = 1;
-        Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+        Sound::SoundPlaySound(ESOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
         Cursor::UIHandleCursorMouseMove(pMsg);
         if (eBorderType == 2 && npcmenu::IsNpcMenuStateActive()) {
           return;
@@ -181,7 +181,7 @@ void __stdcall InputStatScreenButtonDown(PARAMS * pMsg) {
     } else {
       if (GetNewStatPointsCount()) {
         gbUIStatButtonHovered = 1;
-        Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+        Sound::SoundPlaySound(ESOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
         Cursor::UIHandleCursorMouseMove(pMsg);
         if (eBorderType == 2 && npcmenu::IsNpcMenuStateActive()) {
           return;
@@ -208,7 +208,7 @@ void __stdcall InputSkillTreeButtonDown(PARAMS * pMsg) {
     if (D2gfx::D2GFX::GetResolutionMode() != 2) {
       if (IsMouseOnSkillButton(eBorderType, nMouseX, nMouseY)) {
         gbUISkillButtonHovered = 1;
-        Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+        Sound::SoundPlaySound(ESOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
         Cursor::UIHandleCursorMouseMove(pMsg);
         if (eBorderType == 1 && npcmenu::IsNpcMenuStateActive()) {
           return;
@@ -221,7 +221,7 @@ void __stdcall InputSkillTreeButtonDown(PARAMS * pMsg) {
     } else {
       if (GetNewSkillPointsCount()) {
         gbUISkillButtonHovered = 1;
-        Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+        Sound::SoundPlaySound(ESOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
         Cursor::UIHandleCursorMouseMove(pMsg);
         if (eBorderType == 1 && npcmenu::IsNpcMenuStateActive()) {
           return;

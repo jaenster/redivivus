@@ -53,7 +53,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2CharTemplateTxt {
     /* 0x20 */ char act;
     /* 0x21 */ char str;
     /* 0x22 */ char dex;
-    /* 0x23 */ char _int; // CharTemplate.txt column 'int' - the stat D2 displays as Energy (UNITSTAT_energy); a Diablo 1 Magic/Intelligence holdover. Underscore-prefixed: 'int' is a C++ keyword.
+    /* 0x23 */ char _int; // CharTemplate.txt column 'int' - the stat D2 displays as Energy (STATS_ENERGY); a Diablo 1 Magic/Intelligence holdover. Underscore-prefixed: 'int' is a C++ keyword.
     /* 0x24 */ char vit;
     /* 0x25 */ char Mana;
     /* 0x26 */ char Hitpoints;

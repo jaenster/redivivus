@@ -82,7 +82,7 @@ void __fastcall SetClearPartyFlags(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t
 static void __fastcall EquipFromClassTable(::UNIT * pUnit) {
     const int nClassId = !pUnit ? -1 : UnitGetClass(pUnit);
     ::SGAMEDATA* pGame = UNIT::SUnit::GetGamePointer(pUnit);
-    const int nMonsterLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
+    const int nMonsterLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LEVEL, 0);
     const D2MonEquipEntryStrc* pEquipEntry = (const D2MonEquipEntryStrc*)&gaMonsterEquipTable[0][nClassId - 540];
 
     int nItemId;
@@ -334,7 +334,7 @@ static void sApplySpecialUmods(::UNIT * pUnit, D2UnknownCreateMonsterStrc * pCre
 ::UNIT * __fastcall SpawnMonsterBase(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nMonsterId, eD2MonsterAnimMode eMode, int32_t nSpawnRadius, int16_t nFlags) {
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::GetLevelIdFromPopulatedRoom(pRoom);
-    if (eLevelId == LEVEL_None) {
+    if (eLevelId == LEVEL_ID_NONE) {
       return nullptr;
     }
 

@@ -167,7 +167,7 @@ TEST_CASE("quests: A3Q1 Alkor accepts, then the tome hand-in credits Act III pla
     // 0x234 with the tome: taken, hand-in sound armed on slot 2, completion over all players.
     REQUIRE(GiveQuestItem(tPlayer, kTome) != nullptr);
     pBlock->bCanComplete = 1;
-    const int32_t nStatPts = StatOf(tPlayer.pUnit, UNITSTAT_statpts);
+    const int32_t nStatPts = StatOf(tPlayer.pUnit, STATS_STATPTS);
     D2QuestArgStrc tHandIn = MakeMessageArg(tPlayer.pGame, tPlayer.pUnit, kAlkor, 0x234);
     tHandIn.pTarget = tAlkor.Get();
     A3Q1::ScrollMessageCallback(pQuest, &tHandIn);
@@ -181,7 +181,7 @@ TEST_CASE("quests: A3Q1 Alkor accepts, then the tome hand-in credits Act III pla
     CHECK(Has(pRecord, QUEST_LamEsensTome, QUESTSTATE_Completed));
     CHECK(Has(pRecord, QUEST_LamEsensTome, QUESTSTATE_JustCompleted));
     CHECK_FALSE(Has(pRecord, QUEST_LamEsensTome, QUESTSTATE_RewardAwaits));
-    CHECK(StatOf(tPlayer.pUnit, UNITSTAT_statpts) == nStatPts + 5);
+    CHECK(StatOf(tPlayer.pUnit, STATS_STATPTS) == nStatPts + 5);
     // The Act I player: not credited, locked out for this game.
     CHECK_FALSE(Has(pAway, QUEST_LamEsensTome, QUESTSTATE_Completed));
     CHECK(Has(pAway, QUEST_LamEsensTome, QUESTSTATE_CannotCompleteQuestInGame));
@@ -247,9 +247,9 @@ TEST_CASE("quests: A3Q1 per-player writers and the completion notify") {
     A3Q1::CompleteQuestStates(tPlayer.pGame, tPlayer.pUnit, nullptr);
     CHECK_FALSE(Has(pRecord, QUEST_LamEsensTome, QUESTSTATE_Completed));
     Unset(pRecord, QUEST_LamEsensTome, QUESTSTATE_RewardAwaits);
-    const int32_t nStatPts = StatOf(tPlayer.pUnit, UNITSTAT_statpts);
+    const int32_t nStatPts = StatOf(tPlayer.pUnit, STATS_STATPTS);
     A3Q1::RewardStatPoints(tPlayer.pGame, tPlayer.pUnit, nullptr);
-    CHECK(StatOf(tPlayer.pUnit, UNITSTAT_statpts) == nStatPts);
+    CHECK(StatOf(tPlayer.pUnit, STATS_STATPTS) == nStatPts);
     // LockCompletingQuest leaves a player with RewardAwaits alone.
     Set(pRecord, QUEST_LamEsensTome, QUESTSTATE_RewardAwaits);
     A3Q1::LockCompletingQuest(tPlayer.pGame, tPlayer.pUnit, nullptr);

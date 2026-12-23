@@ -395,7 +395,7 @@ void __fastcall SendUnitChangeMonsterIDPath(SCLIENT * pClient, uint8_t nPacketId
       }
     }
 
-    nVelocityPct = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_velocitypercent, 0);
+    nVelocityPct = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_VELOCITYPERCENT, 0);
     nVelocityPct = min(max(nVelocityPct, -0x8000), 0x7fff); // steer-ok: windef.h min/max macros
 
     sPacket.wVelocityPct = (uint16_t)nVelocityPct;
@@ -438,7 +438,7 @@ void __fastcall SendUnitChangeMonsterXYPath(SCLIENT * pClient, uint8_t nPacketId
       }
     }
 
-    int nVelocityPct = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_velocitypercent, 0);
+    int nVelocityPct = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_VELOCITYPERCENT, 0);
     nVelocityPct = min(max(nVelocityPct, -0x8000), 0x7fff); // steer-ok: windef.h min/max macros
 
     sPacket.wVelocityPct = (uint16_t)nVelocityPct;
@@ -471,7 +471,7 @@ void __fastcall SendUnitChangeMonsterIDPathEx(SCLIENT * pClient, uint8_t nPacket
       sPacket.nPathType = PATH_TYPE_KNOCKBACK_CLIENT;
     }
 
-    int nVelocityPct = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_velocitypercent, 0);
+    int nVelocityPct = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_VELOCITYPERCENT, 0);
     nVelocityPct = min(max(nVelocityPct, -0x8000), 0x7fff);
 
     sPacket.wVelocityPct = (uint16_t)nVelocityPct;
@@ -515,7 +515,7 @@ void __fastcall SendUnitChangeMonsterXYPathEx(SCLIENT * pClient, uint8_t nPacket
       }
     }
 
-    int nVelocityPct = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_velocitypercent, 0);
+    int nVelocityPct = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_VELOCITYPERCENT, 0);
     nVelocityPct = min(max(nVelocityPct, -0x8000), 0x7fff); // steer-ok: windef.h min/max macros
 
     byPacketBuf.wVelocityPct = (uint16_t)nVelocityPct;
@@ -1145,7 +1145,7 @@ void __fastcall SendPlayerJoin(SCLIENT * pClient, ::UNIT * pUnit, SCLIENT * pOth
     }
 
     packet.nCharType = nClassId;
-    packet.nPlayerLevel = (short int)D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
+    packet.nPlayerLevel = (short int)D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LEVEL, 0);
     packet.nPartyId = UNIT::SUnit::GetPartyId(pUnit);
     packet.nUnused = 0;
     packet.bInParty = 0;
@@ -1931,7 +1931,7 @@ void __fastcall SendUpdateRoster(::UNIT * pUnit, ::UNIT * pTargetUnit) {
     }
 
     aPacket.dwUnitGUID = nGUID;
-    aPacket.nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTargetUnit, UNITSTAT_level, 0);
+    aPacket.nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTargetUnit, STATS_LEVEL, 0);
     aPacket.nPartyId = UNIT::SUnit::GetPartyId(pTargetUnit);
     aPacket.wFlags = UNIT::PlayerList::GetFlags(pUnit, pTargetUnit);
     aPacket.wIsPartied = UNIT::PlayerList::IsPartied(pUnit, pTargetUnit);
@@ -2502,7 +2502,7 @@ void __fastcall SendStatChangeControlGoldByteDelta(SCLIENT * pClient, uint32_t n
     if (nNewValue < 0xff) {
       uint8_t aPacket0x1D[3];
       aPacket0x1D[0] = 0x1d;
-      aPacket0x1D[1] = UNITSTAT_gold;
+      aPacket0x1D[1] = STATS_GOLD;
       aPacket0x1D[2] = (uint8_t)nNewValue;
       sQueuePacketForClient(pClient, aPacket0x1D, 3);
       return;
@@ -2510,7 +2510,7 @@ void __fastcall SendStatChangeControlGoldByteDelta(SCLIENT * pClient, uint32_t n
     if (nNewValue < 0xffff) {
       uint8_t aPacket0x1E[4];
       aPacket0x1E[0] = 0x1e;
-      aPacket0x1E[1] = UNITSTAT_gold;
+      aPacket0x1E[1] = STATS_GOLD;
       *(uint16_t*)&aPacket0x1E[2] = (uint16_t)nNewValue;
       sQueuePacketForClient(pClient, aPacket0x1E, 4);
       return;
@@ -2518,7 +2518,7 @@ void __fastcall SendStatChangeControlGoldByteDelta(SCLIENT * pClient, uint32_t n
 
     D2SCmdStatChangeControlDwordStrc aPacket;
     aPacket.nPacketId = 0x1f;
-    aPacket.nStatId = UNITSTAT_gold;
+    aPacket.nStatId = STATS_GOLD;
     aPacket.dwValue = nNewValue;
     sQueuePacketForClient(pClient, &aPacket.nPacketId, 6);
 }

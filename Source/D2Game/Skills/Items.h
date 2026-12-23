@@ -103,7 +103,7 @@ namespace D2Game::SKILLS::Items {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-// Rolls 1-3 staff mod skills. Classic: tier-based (5 skills per tier). Expansion: type-restricted (skill.itypea1 must match item). Skill level: [1, 3]. Applies via AddStatValue(UNITSTAT_item_singleskill).
+// Rolls 1-3 staff mod skills. Classic: tier-based (5 skills per tier). Expansion: type-restricted (skill.itypea1 must match item). Skill level: [1, 3]. Applies via AddStatValue(STATS_ITEM_SINGLESKILL).
 void __stdcall RollStaffModSkills(struct UNIT * pUnit, int32_t nItemLevel, int32_t nClassFirstSkill);
 // Expansion staff mod skill roller. Filters skills by itypea1/itypeb1/itypec1 matching item type. Counts valid, rolls RNG % count, walks to nth skill. Returns skill ID + level [1, 3].
 void __stdcall StaffModRollStaffModSkills(struct UNIT * pUnit, int32_t nItemLevel, int32_t nClassFirstSkill, int32_t nLevelBonus);

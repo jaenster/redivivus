@@ -91,10 +91,10 @@ void CheckSound(UNIT * pUnit) {
         return;
     }
     CHECK(D2Common::Units::UnitGetRoom(pUnit) != nullptr);
-    const int nHp = Stat(pUnit, UNITSTAT_hitpoints);
+    const int nHp = Stat(pUnit, STATS_HITPOINTS);
     CHECK(nHp >= 0);
-    CHECK(nHp <= Stat(pUnit, UNITSTAT_maxhp));
-    if (nHp == 0 && Stat(pUnit, UNITSTAT_maxhp) > 0) {
+    CHECK(nHp <= Stat(pUnit, STATS_MAXHP));
+    if (nHp == 0 && Stat(pUnit, STATS_MAXHP) > 0) {
         const uint32_t eMode = pUnit->eAnimMode.eMonsterMode;
         CHECK((eMode == MMODE_DEATH || eMode == MMODE_DEAD));
     }
@@ -122,7 +122,7 @@ TEST_CASE("units: a skeleton beside a hostile target attacks and wounds it") {
     // (SUnit.cpp), so the to-hit and damage rolls would differ per run: seed both units fixed.
     D2Common::Seed::InitSeedParam666(&t.pMonster->sSeed, 0x2007);
     D2Common::Seed::InitSeedParam666(&t.pTarget->sSeed, 0x2008);
-    const int nFullHp = Stat(t.pTarget, UNITSTAT_maxhp);
+    const int nFullHp = Stat(t.pTarget, STATS_MAXHP);
     bool bWounded = false;
     for (int i = 0; i < 400 && !bWounded; i++) {
         if (!Think(t)) {
@@ -130,7 +130,7 @@ TEST_CASE("units: a skeleton beside a hostile target attacks and wounds it") {
         }
         Tick();
         UNIT * pTarget = Find(t.nTargetGuid);
-        bWounded = !pTarget || Stat(pTarget, UNITSTAT_hitpoints) < nFullHp;
+        bWounded = !pTarget || Stat(pTarget, STATS_HITPOINTS) < nFullHp;
     }
     // ThinkSkeleton walks to and swings at a target in melee range (monstats.txt skeleton1: isMelee,
     // A1 damage 1-2 at level 2); over 400 frames it lands a hit.

@@ -746,12 +746,12 @@ BOOL __fastcall ItemApplyConsumableEffects(::SGAMEDATA * pGame, ::UNIT * pUnit, 
 
       int nValue = D2Common::ITEMS::Items::EvaluateItemFormula(pUnit, pItem, *(uint32_t*)(pItemTxt->szSetInvFile + (nIndex * 4 + 0x44)));
       switch (nStat) {
-        case UNITSTAT_hpregen:
+        case STATS_HPREGEN:
           nValue <<= 8;
-        case UNITSTAT_hitpoints:
+        case STATS_HITPOINTS:
           {
             nValue = D2Common::ITEMS::Items::GetBonusLifeBasedOnClass(pUnit, nValue);
-            const int nVitality = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_vitality, 0);
+            const int nVitality = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_VITALITY, 0);
             if (nVitality > 0) {
               const uint32_t nChance = D2Common::Seed::RandomRandomNumberSelector(pSeed, nVitality) >> 1;
               if ((int)D2Common::Seed::UnitGetModuloFromSeed(pSeed, 100) < (int)nChance) {
@@ -760,12 +760,12 @@ BOOL __fastcall ItemApplyConsumableEffects(::SGAMEDATA * pGame, ::UNIT * pUnit, 
             }
             break;
           }
-        case UNITSTAT_manarecovery:
+        case STATS_MANARECOVERY:
           nValue <<= 8;
-        case UNITSTAT_mana:
+        case STATS_MANA:
           {
             nValue = D2Common::ITEMS::Items::GetBonusManaBasedOnClass(pUnit, nValue);
-            const int nEnergy = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_energy, 0);
+            const int nEnergy = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_ENERGY, 0);
             if (nEnergy > 0) {
               const uint32_t nChance = D2Common::Seed::RandomRandomNumberSelector(pSeed, nEnergy) >> 1;
               if ((int)D2Common::Seed::UnitGetModuloFromSeed(pSeed, 100) < (int)nChance) {
@@ -782,9 +782,9 @@ BOOL __fastcall ItemApplyConsumableEffects(::SGAMEDATA * pGame, ::UNIT * pUnit, 
       }
 
       switch (nStat) {
-        case UNITSTAT_hitpoints:
+        case STATS_HITPOINTS:
           bLifeRestored = TRUE;
-        case UNITSTAT_hpregen:
+        case STATS_HPREGEN:
           if (D2Common::Units::GetType(pUnit) == UNIT_PLAYER) {
             nValue = SkillNec::BloodGolemLifeLeech(pGame, pUnit, nValue);
           }
@@ -838,7 +838,7 @@ BOOL __fastcall ItemApplyConsumableEffects(::SGAMEDATA * pGame, ::UNIT * pUnit, 
     }
 
     if (bLifeRestored && pUnit && UnitGetType(pUnit) == UNIT_PLAYER) {
-      const uint8_t nLastSentPercent = (uint8_t)D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_last_sent_hp_pct, 0);
+      const uint8_t nLastSentPercent = (uint8_t)D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LAST_SENT_HP_PCT, 0);
       const uint8_t nHpPercent = PLAYER::PlayerModes::PlrModesGetHpPercent128(pUnit);
       int nDelta = nLastSentPercent - nHpPercent;
       if (nDelta < 0) {
@@ -846,7 +846,7 @@ BOOL __fastcall ItemApplyConsumableEffects(::SGAMEDATA * pGame, ::UNIT * pUnit, 
       }
       if (nDelta > 4) {
         UNIT::SUnitMsg::QueueUnitLifePercent(pUnit, nHpPercent);
-        D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_last_sent_hp_pct, nHpPercent, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_LAST_SENT_HP_PCT, nHpPercent, 0);
       }
     }
 
@@ -890,7 +890,7 @@ BOOL __fastcall ItemApplyConsumableEffectsSimple(::SGAMEDATA * pGame, ::UNIT * p
       }
 
       int nValue = D2Common::ITEMS::Items::EvaluateItemFormula(pUnit, pItem, *(uint32_t*)(pItemTxt->szSetInvFile + (nIndex * 4 + 0x44)));
-      if (nStat == UNITSTAT_manarecovery || nStat == UNITSTAT_hpregen) {
+      if (nStat == STATS_MANARECOVERY || nStat == STATS_HPREGEN) {
         nValue <<= 8;
       }
 
@@ -900,9 +900,9 @@ BOOL __fastcall ItemApplyConsumableEffectsSimple(::SGAMEDATA * pGame, ::UNIT * p
       }
 
       switch (nStat) {
-        case UNITSTAT_hitpoints:
+        case STATS_HITPOINTS:
           bLifeRestored = TRUE;
-        case UNITSTAT_hpregen:
+        case STATS_HPREGEN:
           if (D2Common::Units::GetType(pUnit) == UNIT_PLAYER) {
             nValue = SkillNec::BloodGolemLifeLeech(pGame, pUnit, nValue);
           }
@@ -956,7 +956,7 @@ BOOL __fastcall ItemApplyConsumableEffectsSimple(::SGAMEDATA * pGame, ::UNIT * p
     }
 
     if (bLifeRestored && pUnit && UnitGetType(pUnit) == UNIT_PLAYER) {
-      const uint8_t nLastSentPercent = (uint8_t)D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_last_sent_hp_pct, 0);
+      const uint8_t nLastSentPercent = (uint8_t)D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LAST_SENT_HP_PCT, 0);
       const uint8_t nHpPercent = PLAYER::PlayerModes::PlrModesGetHpPercent128(pUnit);
       int nDelta = nLastSentPercent - nHpPercent;
       if (nDelta < 0) {
@@ -964,7 +964,7 @@ BOOL __fastcall ItemApplyConsumableEffectsSimple(::SGAMEDATA * pGame, ::UNIT * p
       }
       if (nDelta > 4) {
         UNIT::SUnitMsg::QueueUnitLifePercent(pUnit, nHpPercent);
-        D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_last_sent_hp_pct, nHpPercent, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_LAST_SENT_HP_PCT, nHpPercent, 0);
       }
     }
 
@@ -982,7 +982,7 @@ static D2_FORCEINLINE D2ItemStatCostTxt * SKILLITEM_GetItemStatCostLine(int nSta
     return &D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost[nStat];
 }
 
-// Item-skill handler that restores a percentage of capped stats (e.g. healing/mana/rejuvenation potions). Looks up the item's ItemsTxt row, reads its state (wState) and a duration via ITEMS_SearchItemCodeTable. Iterates up to 3 stat slots encoded in the item's szCode block: for each, scales the stat's max value by a percent (D2ApplyPercent), applies BloodGolemLifeLeech adjustment when restoring HP/HP-regen on a player. If duration<=0 the restore is instant (AddUnitStat, clamped to max). If duration>0 it instead attaches/refreshes a timed state-list, blending the buffed amount over remaining frames and registering regen timer events. After processing all slots, if HP was modified on a player it sends the new HP-percent (UnitQueuePacket 0xAB) and updates UNITSTAT_last_sent_hp_pct. Returns bApplied: TRUE if any stat was applied (EAX from [EBP-0x24] at 005bed90).
+// Item-skill handler that restores a percentage of capped stats (e.g. healing/mana/rejuvenation potions). Looks up the item's ItemsTxt row, reads its state (wState) and a duration via ITEMS_SearchItemCodeTable. Iterates up to 3 stat slots encoded in the item's szCode block: for each, scales the stat's max value by a percent (D2ApplyPercent), applies BloodGolemLifeLeech adjustment when restoring HP/HP-regen on a player. If duration<=0 the restore is instant (AddUnitStat, clamped to max). If duration>0 it instead attaches/refreshes a timed state-list, blending the buffed amount over remaining frames and registering regen timer events. After processing all slots, if HP was modified on a player it sends the new HP-percent (UnitQueuePacket 0xAB) and updates STATS_LAST_SENT_HP_PCT. Returns bApplied: TRUE if any stat was applied (EAX from [EBP-0x24] at 005bed90).
 // 1.14d mac: 0025bb09
 BOOL __fastcall ItemApplyPercentRestoration(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pItem, ::UNIT * pTarget, int nX, int nY, eD2Skills eSkill) {
     D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(D2Common::Units::GetClassIdInline(pItem));
@@ -1020,9 +1020,9 @@ BOOL __fastcall ItemApplyPercentRestoration(::SGAMEDATA * pGame, ::UNIT * pUnit,
           }
 
           switch ((int)eUnitStat) {
-            case UNITSTAT_hitpoints:
+            case STATS_HITPOINTS:
               bHpModified = TRUE;
-            case UNITSTAT_hpregen:
+            case STATS_HPREGEN:
               // codegen-chosen: the player tests written as the original's zero tests of the unit type.
               if (!D2Common::Units::GetType(pUnit)) {
                 nAddValue = SkillNec::BloodGolemLifeLeech(pGame, pUnit, nAddValue);
@@ -1075,13 +1075,13 @@ BOOL __fastcall ItemApplyPercentRestoration(::SGAMEDATA * pGame, ::UNIT * pUnit,
     if (bHpModified && pUnit && UnitGetType(pUnit) == UNIT_PLAYER) {
       const uint8_t nHpPercent128 = PLAYER::PlayerModes::PlrModesGetHpPercent128(pUnit);
       UNIT::SUnitMsg::QueueUnitLifePercent(pUnit, nHpPercent128);
-      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_last_sent_hp_pct, nHpPercent128, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_LAST_SENT_HP_PCT, nHpPercent128, 0);
     }
 
     return bApplied;
 }
 
-// Applies timed buff stats from a consumable item (e.g. potions with duration) to pUnit. Looks up the item's TXT row, validates the associated state, computes stacked duration (existing remaining frames + new duration), allocates or reuses a stat-list for the state, sets a game-event timer for expiry, then iterates the item's three stat/calc pairs adding each to the stat list. Handles stamina fill-to-max as a special case for UNITSTAT_staminarecoverybonus.
+// Applies timed buff stats from a consumable item (e.g. potions with duration) to pUnit. Looks up the item's TXT row, validates the associated state, computes stacked duration (existing remaining frames + new duration), allocates or reuses a stat-list for the state, sets a game-event timer for expiry, then iterates the item's three stat/calc pairs adding each to the stat list. Handles stamina fill-to-max as a special case for STATS_STAMINARECOVERYBONUS.
 // 1.14d mac: 0025c23f
 BOOL __fastcall ItemApplyTimedBuffStats(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pItem, ::UNIT * pTarget, int nX, int nY, eD2Skills eSkill) {
     uint32_t nItemDuration;
@@ -1145,11 +1145,11 @@ BOOL __fastcall ItemApplyTimedBuffStats(::SGAMEDATA * pGame, ::UNIT * pUnit, ::U
           nItemDuration = D2Common::ITEMS::Items::EvaluateItemFormula(pUnit, pItem, *pCalcPtr);
           if (nItemDuration) {
             D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, eUnitStat, nItemDuration, 0);
-            if (eUnitStat == UNITSTAT_staminarecoverybonus && (int)nItemDuration > 0) {
-              nStatValue = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_maxstamina, 0);
-              nCurrentStamina = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_stamina, 0);
+            if (eUnitStat == STATS_STAMINARECOVERYBONUS && (int)nItemDuration > 0) {
+              nStatValue = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_MAXSTAMINA, 0);
+              nCurrentStamina = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_STAMINA, 0);
               if (nCurrentStamina < nStatValue) {
-                D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_stamina, nStatValue + 0x100, 0);
+                D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_STAMINA, nStatValue + 0x100, 0);
               }
             }
           }
@@ -1220,7 +1220,7 @@ BOOL __fastcall PSpell08AddItemValueToStat(::SGAMEDATA * pGame, ::UNIT * pUnit, 
       return 0;
     }
 
-    int nValue = D2Common::Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_value, 0);
+    int nValue = D2Common::Stats::StatsEx::StatsGetCurrentStat(pItem, STATS_VALUE, 0);
     if (nValue) {
       D2Common::Stats::StatsEx::AddUnitStat(pUnit, eUnitStat, nValue, 0);
       return 1;
@@ -1272,7 +1272,7 @@ BOOL __fastcall PSpell07OpenCube(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * p
 }
 
 // sgtItemSpellTbl[10] pSpellInit (D2ItemSpellInit): returns 0 when ItemsGetLine
-// fails for pItem's class (-1 when pItem is NULL); otherwise casts SKILL_FireBall at level 1 with
+// fails for pItem's class (-1 when pItem is NULL); otherwise casts SKILL_FIREBALL at level 1 with
 // SkillCastOnTargetUnit at GetTargetEx's unit, or with CastItemEffectSkill at the path
 // target coords (GetXSP1/GetYSP1), and returns that BOOL. pTarget/nX/nY/eSkill are unused (table signature).
 // 1.14d mac: 0025c4db
@@ -1293,13 +1293,13 @@ BOOL __fastcall ItemCastFireballOnTarget(::SGAMEDATA * pGame, ::UNIT * pUnit, ::
     ::UNIT* pCastTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
     int32_t nCastParam = 0;
     if (pCastTarget) {
-      bResult = Monster::AI::SkillCastOnTargetUnit(pUnit, SKILL_FireBall, 1, pCastTarget, 0);
+      bResult = Monster::AI::SkillCastOnTargetUnit(pUnit, SKILL_FIREBALL, 1, pCastTarget, 0);
       return bResult;
     }
 
     uint32_t nItemClassId_2 = D2Common::PATH::DynamicPath::GetYSP1(pUnit->pPath.pDynamicPath);
     uint32_t nTargetX = D2Common::PATH::DynamicPath::GetXSP1(pUnit->pPath.pDynamicPath);
-    bResult = Monster::AI::CastItemEffectSkill(pUnit, SKILL_FireBall, 1, nTargetX, nItemClassId_2, nCastParam);
+    bResult = Monster::AI::CastItemEffectSkill(pUnit, SKILL_FIREBALL, 1, nTargetX, nItemClassId_2, nCastParam);
     return bResult;
 }
 
@@ -1311,7 +1311,7 @@ BOOL __fastcall CastExplosivePotionSkill(::SGAMEDATA * pGame, ::UNIT * pUnit, ::
       return 0;
     }
 
-    BOOL bResult = Monster::AI::CastItemEffectSkill(pUnit, SKILL_FireBall, 1, nX & 0xffff, nY & 0xffff, 0);
+    BOOL bResult = Monster::AI::CastItemEffectSkill(pUnit, SKILL_FIREBALL, 1, nX & 0xffff, nY & 0xffff, 0);
     return bResult;
 }
 
@@ -1423,7 +1423,7 @@ BOOL __fastcall SrvDoFuncUseScrollOrBook(::SGAMEDATA * pGame, ::UNIT * pUnit, eD
         if (bIsItemType) {
           pBooksTxt = D2Common::DATATBLS::ItemTbls::BooksGetLine(static_cast<uint16_t>(D2Common::ITEMS::Items::GetMagicSuffix(pItem, 0)));
           if (pBooksTxt && pBooksTxt->bookskill == eSkillWanted) {
-            nQuantity = D2Common::Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_quantity, 0);
+            nQuantity = D2Common::Stats::StatsEx::StatsGetCurrentStat(pItem, STATS_QUANTITY, 0);
             if (nQuantity > 0) {
               useSpellItem:
               if (!pInvItem) {
@@ -1615,8 +1615,8 @@ BOOL __fastcall ItemEventColdDamageWithFreezeLength(::SGAMEDATA * pGame, uint32_
       return 0;
     }
 
-    int nTargetLvl = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_level, 0);
-    int nAttackerLvl = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
+    int nTargetLvl = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, STATS_LEVEL, 0);
+    int nAttackerLvl = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LEVEL, 0);
     int nUnit = 0x19;
     if (nAttackerLvl > nTargetLvl) {
       nUnit = (int)((nAttackerLvl - nTargetLvl) * 10 + 0x19);
@@ -1705,8 +1705,8 @@ BOOL __fastcall ItemEventChanceToDimVision(::SGAMEDATA * pGame, uint32_t nUnitEv
       return 0;
     }
 
-    int nEffectivePct = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
-    int nTargetLvl = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_level, 0);
+    int nEffectivePct = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LEVEL, 0);
+    int nTargetLvl = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, STATS_LEVEL, 0);
     nEffectivePct = (nEffectivePct + nChance * 4 - nTargetLvl + 6) * 5;
     if (nUnitEvent == 6 && nEffectivePct > 0) {
       nEffectivePct /= 3;
@@ -1745,14 +1745,14 @@ BOOL __fastcall ItemEventDamageToMana(::SGAMEDATA * pGame, uint32_t nUnitEvent, 
     }
 
     int nMaxMana = D2Common::Stats::StatsEx::GetMaxManaFromUnit(pUnit);
-    int nCurMana = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_mana, 0);
+    int nCurMana = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_MANA, 0);
     if (nCurMana >= nMaxMana) {
       return 0;
     }
 
     int nNewMana = D2Common::DATATBLS::DataTbls::D2ApplyPercent(pDamage->dwDmgTotal, nStatPct, 100) + nCurMana;
     nNewMana = nNewMana > 0 ? nNewMana : 0;
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_mana, nNewMana < nMaxMana ? nNewMana : nMaxMana, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_MANA, nNewMana < nMaxMana ? nNewMana : nMaxMana, 0);
     D2Common::Units::SetOverlay(pUnit, 0x98, 0);
     return 1;
 }
@@ -1770,8 +1770,8 @@ BOOL __fastcall ItemEventFreezeTarget(::SGAMEDATA * pGame, uint32_t nUnitEvent, 
       return 0;
     }
 
-    int nAttackerLvl = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
-    int nTargetLvl = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_level, 0);
+    int nAttackerLvl = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LEVEL, 0);
+    int nTargetLvl = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, STATS_LEVEL, 0);
     int nBonusLvl = nStatLvl - 1;
     if (nBonusLvl < 0) {
       nBonusLvl = 0;
@@ -1820,7 +1820,7 @@ int32_t __fastcall CalcOpenWoundsHpRegen(int32_t nLevel, int * pValues) {
     return (nLevel - 1) * *pValues;
 }
 
-// Item-event handler that applies the Open Wounds on-hit effect. Reads the proc chance from ITEM_GetMinimalStatValueShifted, rolls the unit's seed against it, then computes a level-scaled HP-regen-drain magnitude (via SKILLITEM_CalculateStaminaPotionValue with a 5-tier table). Halves damage for players (non-attack hit) or undead monsters. Applies UNIT_STATE_OPENWOUNDS via SetStateWithExpiryTime with UNITSTAT_hpregen as the drain stat for 200 frames.
+// Item-event handler that applies the Open Wounds on-hit effect. Reads the proc chance from ITEM_GetMinimalStatValueShifted, rolls the unit's seed against it, then computes a level-scaled HP-regen-drain magnitude (via SKILLITEM_CalculateStaminaPotionValue with a 5-tier table). Halves damage for players (non-attack hit) or undead monsters. Applies UNIT_STATE_OPENWOUNDS via SetStateWithExpiryTime with STATS_HPREGEN as the drain stat for 200 frames.
 // 1.14d mac: 00259b8a
 BOOL __fastcall ItemEventOpenWounds(::SGAMEDATA * pGame, uint32_t nUnitEvent, ::UNIT * pUnit, ::UNIT * pTarget, D2DamageStrc * pDamage, uint32_t eSkill, int32_t nSkillLvl) {
     if (!pUnit || !pTarget) {
@@ -1835,7 +1835,7 @@ BOOL __fastcall ItemEventOpenWounds(::SGAMEDATA * pGame, uint32_t nUnitEvent, ::
       return 0;
     }
 
-    int nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
+    int nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LEVEL, 0);
     if (nLevel <= 1) {
       nLevel = 1;
     }
@@ -1855,10 +1855,10 @@ BOOL __fastcall ItemEventOpenWounds(::SGAMEDATA * pGame, uint32_t nUnitEvent, ::
     memset(&sStateArg, 0, sizeof(sStateArg));
     sStateArg.pUnit = pUnit;
     sStateArg.pTarget = pTarget;
-    sStateArg.eSkill = SKILL_Attack;
+    sStateArg.eSkill = SKILL_ATTACK;
     sStateArg.nSkillLvl = 1;
     sStateArg.nDurationInFrames = 200;
-    sStateArg.eStat = UNITSTAT_hpregen;
+    sStateArg.eStat = STATS_HPREGEN;
     sStateArg.nSkillCalc = -nHpRegen;
     sStateArg.eAuraState = UNIT_STATE_OPENWOUNDS;
     SkillsServer::SetStateWithExpiryTime(&sStateArg);
@@ -1900,7 +1900,7 @@ BOOL __fastcall ItemEventCrushingBlow(::SGAMEDATA * pGame, uint32_t nUnitEvent, 
           nCrushDivisor = 8;
         }
 
-        nChance = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_monster_playercount, 0);
+        nChance = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, STATS_MONSTER_PLAYERCOUNT, 0);
         if (nChance < 1) {
           nChance = 1;
         }
@@ -1917,9 +1917,9 @@ BOOL __fastcall ItemEventCrushingBlow(::SGAMEDATA * pGame, uint32_t nUnitEvent, 
     }
 
     int nTargetHP;
-    nTargetHP = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_hitpoints, 0);
+    nTargetHP = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, STATS_HITPOINTS, 0);
     nCrushDivisor = nTargetHP / nCrushDivisor;
-    nChance = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_damageresist, 0);
+    nChance = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, STATS_DAMAGERESIST, 0);
     if (nChance >= 100) {
       nChance = 100;
     } else {
@@ -1933,7 +1933,7 @@ BOOL __fastcall ItemEventCrushingBlow(::SGAMEDATA * pGame, uint32_t nUnitEvent, 
     apply_crush_damage:
     nTargetHP -= nCrushDivisor;
     nNewHP = nTargetHP <= 0 ? 0 : nTargetHP;
-    D2Common::Stats::StatsEx::SetUnitStat(pTarget, UNITSTAT_hitpoints, nNewHP, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pTarget, STATS_HITPOINTS, nNewHP, 0);
     if ((int)nNewHP <= 0 && pDamage) {
       pDamage->wResultFlags |= 2;
     }
@@ -1956,14 +1956,14 @@ BOOL __fastcall ItemEventReplenishManaFlat(::SGAMEDATA * pGame, uint32_t nUnitEv
     }
 
     int nMaxMana = D2Common::Stats::StatsEx::GetMaxManaFromUnit(pUnit);
-    int nCurMana = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_mana, 0);
+    int nCurMana = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_MANA, 0);
     if (nCurMana >= nMaxMana) {
       return 0;
     }
 
     nCurMana += nStatPct << 8;
     nCurMana = nCurMana <= 0 ? 0 : nCurMana;
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_mana, nCurMana < nMaxMana ? nCurMana : nMaxMana, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_MANA, nCurMana < nMaxMana ? nCurMana : nMaxMana, 0);
     D2Common::Units::SetOverlay(pUnit, 0x98, 0);
     return 1;
 }
@@ -1980,14 +1980,14 @@ BOOL __fastcall ItemEventReplenishLifeFlat(::SGAMEDATA * pGame, uint32_t nUnitEv
     }
 
     int nMaxLife = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
-    int nCurLife = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
+    int nCurLife = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_HITPOINTS, 0);
     if (nCurLife >= nMaxLife) {
       return 0;
     }
 
     nCurLife += nStatPct << 8;
     nCurLife = nCurLife <= 0 ? 0 : nCurLife;
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, nCurLife < nMaxLife ? nCurLife : nMaxLife, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_HITPOINTS, nCurLife < nMaxLife ? nCurLife : nMaxLife, 0);
     D2Common::Units::SetOverlay(pUnit, 0x97, 0);
     return 1;
 }
@@ -2004,19 +2004,19 @@ BOOL __fastcall ItemEventLifeDrainDemon(::SGAMEDATA * pGame, uint32_t nUnitEvent
     }
 
     int nMaxLife = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
-    int nCurLife = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
+    int nCurLife = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_HITPOINTS, 0);
     if (nCurLife >= nMaxLife) {
       return 0;
     }
 
     nCurLife += nStatPct << 8;
     nCurLife = nCurLife <= 0 ? 0 : nCurLife;
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, nCurLife < nMaxLife ? nCurLife : nMaxLife, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_HITPOINTS, nCurLife < nMaxLife ? nCurLife : nMaxLife, 0);
     D2Common::Units::SetOverlay(pUnit, 0x97, 0);
     return 1;
 }
 
-// Server-side item hit-event handler that applies a slow state to a target. Reads the slow percentage from the item's stat (via ITEM_GetMinimalStatValueShifted). Clamps the slow to 50% for players/bosses/mercs/champions, 75% for normal monsters, 90% for others. Applies UNIT_STATE_SLOWED with UNITSTAT_velocitypercent, attackrate, and other_animrate for 750 frames. Returns 1 if state was successfully applied.
+// Server-side item hit-event handler that applies a slow state to a target. Reads the slow percentage from the item's stat (via ITEM_GetMinimalStatValueShifted). Clamps the slow to 50% for players/bosses/mercs/champions, 75% for normal monsters, 90% for others. Applies UNIT_STATE_SLOWED with STATS_VELOCITYPERCENT, attackrate, and other_animrate for 750 frames. Returns 1 if state was successfully applied.
 // @sourcefile .\SKILLS\SkillItem.cpp
 // 1.14d mac: 0025a268
 BOOL __fastcall ItemEventSlowTarget(::SGAMEDATA * pGame, uint32_t nUnitEvent, ::UNIT * pUnit, ::UNIT * pTarget, D2DamageStrc * pDamage, uint32_t eSkill, int32_t nSkillLvl) {
@@ -2076,10 +2076,10 @@ BOOL __fastcall ItemEventSlowTarget(::SGAMEDATA * pGame, uint32_t nUnitEvent, ::
     nSlowAmount = -nSlowAmount;
     sStateArg.pUnit = pUnit;
     sStateArg.pTarget = pTarget;
-    sStateArg.eSkill = SKILL_Attack;
+    sStateArg.eSkill = SKILL_ATTACK;
     sStateArg.nSkillLvl = 1;
     sStateArg.nDurationInFrames = 0x2ee;
-    sStateArg.eStat = UNITSTAT_velocitypercent;
+    sStateArg.eStat = STATS_VELOCITYPERCENT;
     sStateArg.nSkillCalc = nSlowAmount;
     sStateArg.eAuraState = UNIT_STATE_SLOWED;
     D2StatListExStrc* pSlowedStatList = SkillsServer::SetStateWithExpiryTime(&sStateArg);
@@ -2087,8 +2087,8 @@ BOOL __fastcall ItemEventSlowTarget(::SGAMEDATA * pGame, uint32_t nUnitEvent, ::
       return 0;
     }
 
-    D2Common::Stats::StatsEx::SetStatValue(pSlowedStatList, UNITSTAT_attackrate, nSlowAmount, 0);
-    D2Common::Stats::StatsEx::SetStatValue(pSlowedStatList, UNITSTAT_other_animrate, nSlowAmount, 0);
+    D2Common::Stats::StatsEx::SetStatValue(pSlowedStatList, STATS_ATTACKRATE, nSlowAmount, 0);
+    D2Common::Stats::StatsEx::SetStatValue(pSlowedStatList, STATS_OTHER_ANIMRATE, nSlowAmount, 0);
     D2Common::Units::UpdateAnimSpeed(pTarget, ".\\SKILLS\\SkillItem.cpp", 0x88a);
     return 1;
 }
@@ -2289,7 +2289,7 @@ BOOL __fastcall ReanimateMonsterCallback(::SGAMEDATA * pGame, uint32_t nUnitEven
     if (pMonStats2->byResurrectMode == '\x0e') {
       D2SkillStrc* pSkill;
       Monster::MonsterMode::MonmodeInitModeChange(pRevived, MMODE_SEQUENCE, &sKillStrc);
-      pSkill = D2Common::Skills::GetSkillByIdAndOwner(pRevived, SKILL_SkeletonRaise, -1);
+      pSkill = D2Common::Skills::GetSkillByIdAndOwner(pRevived, SKILL_SKELETONRAISE, -1);
       D2Common::Units::SetCurrentSkill(pRevived, pSkill);
       D2Common::PATH::DynamicPath::SetStepNum(pRevived->pPath.pDynamicPath, 1);
       sKillStrc.pTargetUnit = 0;

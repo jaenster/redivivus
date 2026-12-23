@@ -204,7 +204,7 @@ BOOL __fastcall CltStFuncCastBaalTauntMissile(::UNIT * pUnit, eD2Skills eSkill, 
         Sound::SoundPlaySound((int)nSoundId, nullptr, 0, 0, 0);
       }
 
-      Skills::CastAttackWithDistanceCheck(pUnit, MISSILE_BaalTauntControl, eSkill, nSkillLvl);
+      Skills::CastAttackWithDistanceCheck(pUnit, MISSILE_BAALTAUNTCONTROL, eSkill, nSkillLvl);
       return 1;
     }
 
@@ -739,7 +739,7 @@ int __fastcall SkillsCltCheckSkillIsValid(::UNIT * pUnit, ::SGAMEDATA * pGame) {
 
 namespace D2Client::SKILLS::SkillsEMon {
 
-// Client-side do-function for the Evil Monster vine-attack skill. Ensures the monster has a SKILL_VineAttack skill entry (creating it if absent), then increments the hit-count param. In Neutral anim mode fires a collision-based hit (ClientHitExplode) when range or hit-count threshold is reached, then selects missile type cltmissiled; in Walk mode picks randomly between cltmissilec variants. Spawns the chosen missile via sCltCreateMissileAtUnit when the fire condition is met, resetting params.
+// Client-side do-function for the Evil Monster vine-attack skill. Ensures the monster has a SKILL_VINEATTACK skill entry (creating it if absent), then increments the hit-count param. In Neutral anim mode fires a collision-based hit (ClientHitExplode) when range or hit-count threshold is reached, then selects missile type cltmissiled; in Walk mode picks randomly between cltmissilec variants. Spawns the chosen missile via sCltCreateMissileAtUnit when the fire condition is met, resetting params.
 // @sourcefile .\SKILLS\SkillsEMon.cpp
 // 1.14d mac: 0008bf38
 BOOL __fastcall CltDoFuncEMonVineAttack(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
@@ -747,10 +747,10 @@ BOOL __fastcall CltDoFuncEMonVineAttack(::UNIT * pUnit, eD2Skills eSkill, int32_
       return 0;
     }
 
-    D2SkillStrc* pVineSkill = D2Common::Skills::GetSkillByEnum(pUnit, SKILL_VineAttack);
+    D2SkillStrc* pVineSkill = D2Common::Skills::GetSkillByEnum(pUnit, SKILL_VINEATTACK);
     if (!pVineSkill) {
-      D2Common::Skills::AddSkill(pUnit, SKILL_VineAttack, 1, 0, ".\\SKILLS\\SkillsEMon.cpp", 0x35c);
-      pVineSkill = D2Common::Skills::GetSkillByEnum(pUnit, SKILL_VineAttack);
+      D2Common::Skills::AddSkill(pUnit, SKILL_VINEATTACK, 1, 0, ".\\SKILLS\\SkillsEMon.cpp", 0x35c);
+      pVineSkill = D2Common::Skills::GetSkillByEnum(pUnit, SKILL_VINEATTACK);
       if (!pVineSkill) {
         return 0;
       }

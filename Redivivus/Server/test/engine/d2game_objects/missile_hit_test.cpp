@@ -95,8 +95,8 @@ TEST_CASE("d2game objects: every missile forced onto a target returns a Hits cod
             } else {
                 CHECK((nSecond == 1 || nSecond == 2));
             }
-            const int32_t nLife = Stat(t.pTarget, UNITSTAT_hitpoints);
-            CHECK(nLife <= Stat(t.pTarget, UNITSTAT_maxhp));
+            const int32_t nLife = Stat(t.pTarget, STATS_HITPOINTS);
+            CHECK(nLife <= Stat(t.pTarget, STATS_MAXHP));
         }
         Tick(20);
     }
@@ -173,8 +173,8 @@ TEST_CASE("d2game objects: every missile a player owns, forced onto a monster, r
         CHECK((nResult == 1 || nResult == 2));
         Tick(30);
         // The player's own missiles never take the owner below 0 life or above its maximum.
-        CHECK(Stat(pPlayer, UNITSTAT_hitpoints) >= 0);
-        CHECK(Stat(pPlayer, UNITSTAT_hitpoints) <= Stat(pPlayer, UNITSTAT_maxhp));
+        CHECK(Stat(pPlayer, STATS_HITPOINTS) >= 0);
+        CHECK(Stat(pPlayer, STATS_HITPOINTS) <= Stat(pPlayer, STATS_MAXHP));
     }
     CHECK(nCreated > 600);
 }

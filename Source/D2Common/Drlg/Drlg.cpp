@@ -440,7 +440,7 @@ eD2LevelId __fastcall GetHoradricStaffTombLevelId(DRLG * pDrlg) {
       return pDrlg->nStaffTombLevel;
     }
 
-    return LEVEL_None;
+    return LEVEL_ID_NONE;
 }
 
 // 1.14d mac: 0014cf41
@@ -1106,7 +1106,7 @@ void __fastcall AddActiveCountToDrlgLevel(DRLG_LEVEL * pLevel, int32_t nCount) {
     i = 0;
     do {
       nVisLevelId = pVisLevelIds[i];
-      if (nVisLevelId != LEVEL_None) {
+      if (nVisLevelId != LEVEL_ID_NONE) {
         for (pVisLevel = pLevel->ptDrlg->pLevel; pVisLevel; pVisLevel = pVisLevel->pLevelNext) {
           if (pVisLevel->eLevelId == nVisLevelId) {
             goto add_vis_active_count;
@@ -1166,7 +1166,7 @@ BOOL __stdcall FreeAdjacentLevelRoomData(DRLG_LEVEL * pLevel) {
     int* pVisLevelIds = DrlgRoom::GetVisArrayFromLevelId(pLevel->ptDrlg, pLevel->eLevelId);
     for (int i = 0; i < 8; i++) {
       eD2LevelId eVisLevelId = pVisLevelIds[i];
-      if (eVisLevelId == LEVEL_None) {
+      if (eVisLevelId == LEVEL_ID_NONE) {
         continue;
       }
 

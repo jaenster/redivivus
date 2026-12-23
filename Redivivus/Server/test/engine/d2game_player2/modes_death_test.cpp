@@ -70,7 +70,7 @@ int32_t NewGroundGold(::SGAMEDATA * pGame, const std::vector<uint32_t> & aBefore
         }
         UNIT * pItem = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nGuid);
         if (!bOld && pItem && D2Common::Units::UnitGetRoom(pItem)) {
-            nGold += Stat(pItem, UNITSTAT_gold);
+            nGold += Stat(pItem, STATS_GOLD);
         }
     }
     return nGold;
@@ -105,10 +105,10 @@ TEST_CASE("d2game player: death in hell takes gold and experience, the corpse ke
     ::SGAMEDATA * pGame = tPlayer.pGame;
     UNIT * pUnit = tPlayer.pUnit;
     const int32_t nFloor = (int32_t)D2Common::DATATBLS::DataTbls::ExperienceGetLineLevel(1, 9);
-    SetStat(pUnit, UNITSTAT_level, 10);
-    SetStat(pUnit, UNITSTAT_experience, nFloor + 5000);
-    SetStat(pUnit, UNITSTAT_gold, 1000);
-    SetStat(pUnit, UNITSTAT_goldbank, 0);
+    SetStat(pUnit, STATS_LEVEL, 10);
+    SetStat(pUnit, STATS_EXPERIENCE, nFloor + 5000);
+    SetStat(pUnit, STATS_GOLD, 1000);
+    SetStat(pUnit, STATS_GOLDBANK, 0);
     const std::vector<int32_t> aWorn = Worn(pUnit);
     int nWorn = 0;
     for (int32_t n : aWorn) {
@@ -126,13 +126,13 @@ TEST_CASE("d2game player: death in hell takes gold and experience, the corpse ke
     }
     // Mode 0 (Death) with no life; the client's dead flag (8) is set.
     CHECK(UnitGetMode(pUnit) == PMODE_DEATH);
-    CHECK(Stat(pUnit, UNITSTAT_hitpoints) == 0);
+    CHECK(Stat(pUnit, STATS_HITPOINTS) == 0);
     // sApplyGoldPenaltyOnDeath: min(level, 20) = 10% of the 1000 gold is lost, the other 900 is
     // dropped on the ground and the inventory gold zeroed; goldlost records the 100.
-    CHECK(Stat(pUnit, UNITSTAT_gold) == 0);
-    CHECK(Stat(pUnit, UNITSTAT_goldlost) == 100);
+    CHECK(Stat(pUnit, STATS_GOLD) == 0);
+    CHECK(Stat(pUnit, STATS_GOLDLOST) == 100);
     CHECK(NewGroundGold(pGame, aItems) == 900);
-    CHECK(Stat(pUnit, UNITSTAT_experience) == nFloor + 5000 - nPenalty);
+    CHECK(Stat(pUnit, STATS_EXPERIENCE) == nFloor + 5000 - nPenalty);
     CHECK(D2Game::GAME::Clients::GetExperienceLoss(tPlayer.pClient) == nPenalty);
 
     // The death animation ends: PlrModesHandlePlayerDeath makes the corpse and sets mode 0x11.
@@ -149,7 +149,7 @@ TEST_CASE("d2game player: death in hell takes gold and experience, the corpse ke
     CHECK((pCorpse->eUnitFlagsEx & UNITFLAGEX_ISCORPSE) != 0);
     CHECK((uint32_t)Inv::GetOwnerGUID(pCorpse->pInventory) == UnitGetId(pUnit));
     // D2ApplyPercent(loss, 75, 100) on the corpse; the client's loss is cleared.
-    CHECK(Stat(pCorpse, UNITSTAT_experience) == nPenalty * 75 / 100);
+    CHECK(Stat(pCorpse, STATS_EXPERIENCE) == nPenalty * 75 / 100);
     CHECK(D2Game::GAME::Clients::GetExperienceLoss(tPlayer.pClient) == 0);
     // Every worn item moved to the same body location of the corpse.
     CHECK(Worn(pCorpse) == aWorn);
@@ -161,16 +161,16 @@ TEST_CASE("d2game player: death in hell takes gold and experience, the corpse ke
     char aRestart[1] = {0x41};
     CHECK(D2Game::PLAYER::PlayerMsg::HandleIncomingPacketAfterClientCheck(pGame, pUnit, aRestart, 1) == 0);
     CHECK(UnitGetMode(pUnit) != PMODE_DEAD);
-    CHECK(Stat(pUnit, UNITSTAT_hitpoints) == StatsEx::GetMaxLifeFromUnit(pUnit));
-    CHECK(Stat(pUnit, UNITSTAT_mana) == StatsEx::GetMaxManaFromUnit(pUnit));
+    CHECK(Stat(pUnit, STATS_HITPOINTS) == StatsEx::GetMaxLifeFromUnit(pUnit));
+    CHECK(Stat(pUnit, STATS_MANA) == StatsEx::GetMaxManaFromUnit(pUnit));
 
     // Picking the corpse up gives back the gear and the corpse's experience and frees the corpse.
-    const int32_t nExpBefore = Stat(pUnit, UNITSTAT_experience);
+    const int32_t nExpBefore = Stat(pUnit, STATS_EXPERIENCE);
     Modes::PlrModesPickupCorpse(pGame, pUnit, pCorpse);
     CHECK(Inv::GetCorpseCount(pUnit->pInventory) == 0);
     CHECK(D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, nCorpse) == nullptr);
     CHECK(Worn(pUnit) == aWorn);
-    CHECK(Stat(pUnit, UNITSTAT_experience) == nExpBefore + nPenalty * 75 / 100);
+    CHECK(Stat(pUnit, STATS_EXPERIENCE) == nExpBefore + nPenalty * 75 / 100);
 
     CHECK(RemoveGroundItemsExcept(pGame, aItems) >= 1);
     D2Game::GAME::Clients::SetFlagIf(tPlayer.pClient, 8, 0);
@@ -185,35 +185,35 @@ TEST_CASE("d2game player: the experience penalty never drops below the previous 
     const int32_t nFloor = (int32_t)D2Common::DATATBLS::DataTbls::ExperienceGetLineLevel(0, 9);
     const int32_t nPenalty = ExpPenalty(0, 10, kHellExpPenaltyPct);
     REQUIRE(nPenalty > 100);
-    SetStat(pUnit, UNITSTAT_level, 10);
-    SetStat(pUnit, UNITSTAT_gold, 0);
-    SetStat(pUnit, UNITSTAT_goldbank, 0);
+    SetStat(pUnit, STATS_LEVEL, 10);
+    SetStat(pUnit, STATS_GOLD, 0);
+    SetStat(pUnit, STATS_GOLDBANK, 0);
     // 100 above the floor: the new value would pass it, so it is set to floor + 1 and the recorded
     // loss becomes penalty + (exp - penalty - floor) = 100.
-    SetStat(pUnit, UNITSTAT_experience, nFloor + 100);
+    SetStat(pUnit, STATS_EXPERIENCE, nFloor + 100);
     {
         Difficulty tHell(pGame, 2);
         Player::HandleDeathPenalties(pGame, pUnit, nullptr);
     }
-    CHECK(Stat(pUnit, UNITSTAT_experience) == nFloor + 1);
+    CHECK(Stat(pUnit, STATS_EXPERIENCE) == nFloor + 1);
     CHECK(D2Game::GAME::Clients::GetExperienceLoss(tPlayer.pClient) == 100);
     // Normal difficulty has no experience penalty at all.
     D2Game::GAME::Clients::SetExperienceLoss(tPlayer.pClient, 0);
-    SetStat(pUnit, UNITSTAT_experience, nFloor + 5000);
+    SetStat(pUnit, STATS_EXPERIENCE, nFloor + 5000);
     {
         Difficulty tNormal(pGame, 0);
         Player::HandleDeathPenalties(pGame, pUnit, nullptr);
     }
-    CHECK(Stat(pUnit, UNITSTAT_experience) == nFloor + 5000);
+    CHECK(Stat(pUnit, STATS_EXPERIENCE) == nFloor + 5000);
     CHECK(D2Game::GAME::Clients::GetExperienceLoss(tPlayer.pClient) == 0);
     // Level 1 is never penalised (the level <= 1 return).
-    SetStat(pUnit, UNITSTAT_level, 1);
-    SetStat(pUnit, UNITSTAT_experience, 300);
+    SetStat(pUnit, STATS_LEVEL, 1);
+    SetStat(pUnit, STATS_EXPERIENCE, 300);
     {
         Difficulty tHell(pGame, 2);
         Player::HandleDeathPenalties(pGame, pUnit, nullptr);
     }
-    CHECK(Stat(pUnit, UNITSTAT_experience) == 300);
+    CHECK(Stat(pUnit, STATS_EXPERIENCE) == 300);
 }
 
 TEST_CASE("d2game player: a player's kill drops only the lost gold and costs no experience") {
@@ -226,29 +226,29 @@ TEST_CASE("d2game player: a player's kill drops only the lost gold and costs no 
     UNIT * pUnit = tVictim.pUnit;
     const std::vector<uint32_t> aItems = UnitGuids(pGame, UNIT_ITEM);
     const int32_t nFloor = (int32_t)D2Common::DATATBLS::DataTbls::ExperienceGetLineLevel(0, 9);
-    SetStat(pUnit, UNITSTAT_level, 10);
-    SetStat(pUnit, UNITSTAT_experience, nFloor + 5000);
-    SetStat(pUnit, UNITSTAT_gold, 1000);
-    SetStat(pUnit, UNITSTAT_goldbank, 0);
+    SetStat(pUnit, STATS_LEVEL, 10);
+    SetStat(pUnit, STATS_EXPERIENCE, nFloor + 5000);
+    SetStat(pUnit, STATS_GOLD, 1000);
+    SetStat(pUnit, STATS_GOLDBANK, 0);
     {
         Difficulty tHell(pGame, 2);
         Player::HandleDeathPenalties(pGame, pUnit, tKiller.pUnit);
     }
     // Killed by a player: the 10% (100) goes on the ground, the rest stays carried.
-    CHECK(Stat(pUnit, UNITSTAT_gold) == 900);
-    CHECK(Stat(pUnit, UNITSTAT_goldlost) == 100);
+    CHECK(Stat(pUnit, STATS_GOLD) == 900);
+    CHECK(Stat(pUnit, STATS_GOLDLOST) == 100);
     CHECK(NewGroundGold(pGame, aItems) == 100);
-    CHECK(Stat(pUnit, UNITSTAT_experience) == nFloor + 5000);
+    CHECK(Stat(pUnit, STATS_EXPERIENCE) == nFloor + 5000);
     RemoveGroundItemsExcept(pGame, aItems);
 
     // A loss larger than the carried gold comes out of the stash: 10% of 50 + 10000 is 1005; the
     // stash keeps 10000 - 1005 + 50, the carried gold is set to the 1005 and dropped.
-    SetStat(pUnit, UNITSTAT_gold, 50);
-    SetStat(pUnit, UNITSTAT_goldbank, 10000);
+    SetStat(pUnit, STATS_GOLD, 50);
+    SetStat(pUnit, STATS_GOLDBANK, 10000);
     Player::HandleDeathPenalties(pGame, pUnit, tKiller.pUnit);
-    CHECK(Stat(pUnit, UNITSTAT_goldbank) == 9045);
-    CHECK(Stat(pUnit, UNITSTAT_gold) == 0);
-    CHECK(Stat(pUnit, UNITSTAT_goldlost) == 1005);
+    CHECK(Stat(pUnit, STATS_GOLDBANK) == 9045);
+    CHECK(Stat(pUnit, STATS_GOLD) == 0);
+    CHECK(Stat(pUnit, STATS_GOLDLOST) == 1005);
     CHECK(NewGroundGold(pGame, aItems) == 1005);
     RemoveGroundItemsExcept(pGame, aItems);
 }
@@ -260,32 +260,32 @@ TEST_CASE("d2game player: a monster's kill takes a large loss out of the stash")
     ::SGAMEDATA * pGame = tPlayer.pGame;
     UNIT * pUnit = tPlayer.pUnit;
     const std::vector<uint32_t> aItems = UnitGuids(pGame, UNIT_ITEM);
-    SetStat(pUnit, UNITSTAT_level, 10);
-    SetStat(pUnit, UNITSTAT_gold, 50);
-    SetStat(pUnit, UNITSTAT_goldbank, 10000);
+    SetStat(pUnit, STATS_LEVEL, 10);
+    SetStat(pUnit, STATS_GOLD, 50);
+    SetStat(pUnit, STATS_GOLDBANK, 10000);
     Player::HandleDeathPenalties(pGame, pUnit, nullptr);
     if (pGame->nGameType != SGAMETYPE_SINGLEPLAYER) {
         // 1005 lost: more than carried, so the stash pays 10000 - 1005 + 50; nothing is dropped.
-        CHECK(Stat(pUnit, UNITSTAT_goldbank) == 9045);
-        CHECK(Stat(pUnit, UNITSTAT_goldlost) == 1005);
+        CHECK(Stat(pUnit, STATS_GOLDBANK) == 9045);
+        CHECK(Stat(pUnit, STATS_GOLDLOST) == 1005);
         CHECK(NewGroundGold(pGame, aItems) == 0);
     } else {
         // Single player caps the loss at the carried gold.
-        CHECK(Stat(pUnit, UNITSTAT_goldbank) == 10000);
-        CHECK(Stat(pUnit, UNITSTAT_goldlost) == 50);
+        CHECK(Stat(pUnit, STATS_GOLDBANK) == 10000);
+        CHECK(Stat(pUnit, STATS_GOLDLOST) == 50);
     }
-    CHECK(Stat(pUnit, UNITSTAT_gold) == 0);
+    CHECK(Stat(pUnit, STATS_GOLD) == 0);
     // A stash past GetStashGoldLimit (2,500,000) after the payment is emptied instead.
-    SetStat(pUnit, UNITSTAT_gold, 0);
-    SetStat(pUnit, UNITSTAT_goldbank, 2600000);
+    SetStat(pUnit, STATS_GOLD, 0);
+    SetStat(pUnit, STATS_GOLDBANK, 2600000);
     Player::HandleDeathPenalties(pGame, pUnit, nullptr);
     if (pGame->nGameType != SGAMETYPE_SINGLEPLAYER) {
-        CHECK(Stat(pUnit, UNITSTAT_goldbank) == 2340000);
-        SetStat(pUnit, UNITSTAT_goldbank, 2800000);
+        CHECK(Stat(pUnit, STATS_GOLDBANK) == 2340000);
+        SetStat(pUnit, STATS_GOLDBANK, 2800000);
         Player::HandleDeathPenalties(pGame, pUnit, nullptr);
         // 2,800,000 - 280,000 is past the limit.
-        CHECK(Stat(pUnit, UNITSTAT_goldbank) == 0);
-        CHECK(Stat(pUnit, UNITSTAT_goldlost) == 280000);
+        CHECK(Stat(pUnit, STATS_GOLDBANK) == 0);
+        CHECK(Stat(pUnit, STATS_GOLDLOST) == 280000);
     }
     RemoveGroundItemsExcept(pGame, aItems);
 }
@@ -396,21 +396,21 @@ TEST_CASE("d2game player: dropping gold checks the requester, the amount and the
     ::SGAMEDATA * pGame = tPlayer.pGame;
     UNIT * pUnit = tPlayer.pUnit;
     const std::vector<uint32_t> aItems = UnitGuids(pGame, UNIT_ITEM);
-    SetStat(pUnit, UNITSTAT_gold, 5000);
+    SetStat(pUnit, STATS_GOLD, 5000);
     // Another GUID, a negative amount, more than carried: refused.
     CHECK(Player::GoldDropGoldFromInventory(pGame, pUnit, UnitGetId(pUnit) + 1, 10) == 0);
     CHECK(Player::GoldDropGoldFromInventory(pGame, pUnit, UnitGetId(pUnit), -1) == 0);
     CHECK(Player::GoldDropGoldFromInventory(pGame, pUnit, UnitGetId(pUnit), 5001) == 0);
     // GetInventoryGoldLimit is level * 10000; at level 1 at most 10000 may be dropped at once.
-    SetStat(pUnit, UNITSTAT_gold, 20000);
+    SetStat(pUnit, STATS_GOLD, 20000);
     CHECK(Player::GoldDropGoldFromInventory(pGame, pUnit, UnitGetId(pUnit), 10001) == 0);
     CHECK(Player::GoldDropGoldFromInventory(pGame, pUnit, UnitGetId(pUnit), 0) == 1);
-    CHECK(Stat(pUnit, UNITSTAT_gold) == 20000);
+    CHECK(Stat(pUnit, STATS_GOLD) == 20000);
     CHECK(Player::GoldDropGoldFromInventory(pGame, pUnit, UnitGetId(pUnit), 10000) == 1);
-    CHECK(Stat(pUnit, UNITSTAT_gold) == 10000);
+    CHECK(Stat(pUnit, STATS_GOLD) == 10000);
     CHECK(NewGroundGold(pGame, aItems) == 10000);
     RemoveGroundItemsExcept(pGame, aItems);
-    SetStat(pUnit, UNITSTAT_gold, 0);
+    SetStat(pUnit, STATS_GOLD, 0);
 }
 
 TEST_CASE("d2game player: a player's kill drops the victim's ear and announces the death") {
@@ -422,8 +422,8 @@ TEST_CASE("d2game player: a player's kill drops the victim's ear and announces t
     ::SGAMEDATA * pGame = tVictim.pGame;
     UNIT * pUnit = tVictim.pUnit;
     const std::vector<uint32_t> aItems = UnitGuids(pGame, UNIT_ITEM);
-    SetStat(pUnit, UNITSTAT_level, 7);
-    SetStat(pUnit, UNITSTAT_gold, 0);
+    SetStat(pUnit, STATS_LEVEL, 7);
+    SetStat(pUnit, STATS_GOLD, 0);
     tKiller.Drain();
     // Mode index 0 with a target is PlrModesDeath with the killer (StartModeID's mode table).
     Modes::StartModeID(pGame, pUnit, nullptr, PMODE_DEATH, UNIT_PLAYER, UnitGetId(tKiller.pUnit), 1);
@@ -480,7 +480,7 @@ TEST_CASE("d2game player: after sixteen corpses the next death makes no corpse a
         D2Common::Units::GetCoords(pUnit, &tAt);
         ROOM * pRoom = D2Common::Units::UnitGetRoom(pUnit);
         const std::vector<int32_t> aWorn = Worn(pUnit);
-        SetStat(pUnit, UNITSTAT_gold, 300);
+        SetStat(pUnit, STATS_GOLD, 300);
         // The first corpse takes the gear and the gold (ServerUnitGoldAmmountForDeadBody spawns it
         // as a pile owned by the player); the next fifteen are empty.
         for (int i = 0; i < 16; i++) {
@@ -489,7 +489,7 @@ TEST_CASE("d2game player: after sixteen corpses the next death makes no corpse a
             aCorpses.push_back(UnitGetId(pCorpse));
             if (i == 0) {
                 CHECK(Worn(pCorpse) == aWorn);
-                CHECK(Stat(pUnit, UNITSTAT_gold) == 0);
+                CHECK(Stat(pUnit, STATS_GOLD) == 0);
                 CHECK(NewGroundGold(pGame, aItems) == 300);
             }
         }
@@ -527,10 +527,10 @@ TEST_CASE("d2game player: after sixteen corpses the next death makes no corpse a
         // The seventeenth makes no corpse (more than 15 already): sPlrModesDropAllEquipmentAndGold.
         // Its asm (0057f632-0057f65f) zeroes the gold stat before calling GoldDropGoldFromInventory,
         // which refuses more than is carried, so in the original the gold is simply lost.
-        SetStat(pUnit, UNITSTAT_gold, 200);
+        SetStat(pUnit, STATS_GOLD, 200);
         CHECK(D2Game::PLAYER::PlayerModes::PlrModesCreateDeadBody(pGame, pUnit, tAt.x, tAt.y, pRoom) == nullptr);
         CHECK(Inv::GetCorpseCount(pUnit->pInventory) == 16);
-        CHECK(Stat(pUnit, UNITSTAT_gold) == 0);
+        CHECK(Stat(pUnit, STATS_GOLD) == 0);
         CHECK(NewGroundGold(pGame, aItems) == 0);
         // Both caps (worn and held) are copied onto the ground; head and cursor are empty.
         CHECK(Inv::INVENTORYGetBodyItemByLocation(pUnit->pInventory, INVBODYLOC_HEAD) == nullptr);
@@ -571,17 +571,17 @@ TEST_CASE("d2game player: a player's kill past the stash limit empties the stash
     ::SGAMEDATA * pGame = tVictim.pGame;
     UNIT * pUnit = tVictim.pUnit;
     const std::vector<uint32_t> aItems = UnitGuids(pGame, UNIT_ITEM);
-    SetStat(pUnit, UNITSTAT_level, 10);
+    SetStat(pUnit, STATS_LEVEL, 10);
     // sApplyGoldPenaltyOnDeath, killed by a player: 10% of 2,800,000 is 280,000, more than carried.
     // The stash would hold 2,520,000, past GetStashGoldLimit, so it is set to 0; the carried gold
     // would be 280,000, past GetInventoryGoldLimit (level x 10000), so it is set to 0 as well and
     // GoldDropGoldFromInventory refuses to drop more than is carried.
-    SetStat(pUnit, UNITSTAT_gold, 0);
-    SetStat(pUnit, UNITSTAT_goldbank, 2800000);
+    SetStat(pUnit, STATS_GOLD, 0);
+    SetStat(pUnit, STATS_GOLDBANK, 2800000);
     Player::HandleDeathPenalties(pGame, pUnit, tKiller.pUnit);
-    CHECK(Stat(pUnit, UNITSTAT_goldbank) == 0);
-    CHECK(Stat(pUnit, UNITSTAT_gold) == 0);
-    CHECK(Stat(pUnit, UNITSTAT_goldlost) == 280000);
+    CHECK(Stat(pUnit, STATS_GOLDBANK) == 0);
+    CHECK(Stat(pUnit, STATS_GOLD) == 0);
+    CHECK(Stat(pUnit, STATS_GOLDLOST) == 280000);
     CHECK(NewGroundGold(pGame, aItems) == 0);
 
     // Single player (game type 3): the loss is cut so that level x 500 (5000) stays, and never
@@ -589,24 +589,24 @@ TEST_CASE("d2game player: a player's kill past the stash limit empties the stash
     // drops gold - lost (all 1000).
     const eD2HostGameType eSavedType = pGame->nGameType;
     pGame->nGameType = SGAMETYPE_SINGLEPLAYER;
-    SetStat(pUnit, UNITSTAT_gold, 1000);
-    SetStat(pUnit, UNITSTAT_goldbank, 0);
+    SetStat(pUnit, STATS_GOLD, 1000);
+    SetStat(pUnit, STATS_GOLDBANK, 0);
     Player::HandleDeathPenalties(pGame, pUnit, nullptr);
-    CHECK(Stat(pUnit, UNITSTAT_gold) == 0);
-    CHECK(Stat(pUnit, UNITSTAT_goldlost) == 0);
+    CHECK(Stat(pUnit, STATS_GOLD) == 0);
+    CHECK(Stat(pUnit, STATS_GOLDLOST) == 0);
     CHECK(NewGroundGold(pGame, aItems) == 1000);
     RemoveGroundItemsExcept(pGame, aItems);
     // 1000 + 10000: 1100 lost leaves 9900 >= 5000, then capped at the 1000 carried, so nothing drops
     // and the stash is untouched.
-    SetStat(pUnit, UNITSTAT_gold, 1000);
-    SetStat(pUnit, UNITSTAT_goldbank, 10000);
+    SetStat(pUnit, STATS_GOLD, 1000);
+    SetStat(pUnit, STATS_GOLDBANK, 10000);
     Player::HandleDeathPenalties(pGame, pUnit, nullptr);
-    CHECK(Stat(pUnit, UNITSTAT_gold) == 0);
-    CHECK(Stat(pUnit, UNITSTAT_goldbank) == 10000);
-    CHECK(Stat(pUnit, UNITSTAT_goldlost) == 1000);
+    CHECK(Stat(pUnit, STATS_GOLD) == 0);
+    CHECK(Stat(pUnit, STATS_GOLDBANK) == 10000);
+    CHECK(Stat(pUnit, STATS_GOLDLOST) == 1000);
     CHECK(NewGroundGold(pGame, aItems) == 0);
     pGame->nGameType = eSavedType;
-    SetStat(pUnit, UNITSTAT_goldbank, 0);
+    SetStat(pUnit, STATS_GOLDBANK, 0);
     RemoveGroundItemsExcept(pGame, aItems);
 }
 
@@ -619,7 +619,7 @@ TEST_CASE("d2game player: a shapeshifted druid's death only ends the shapeshift"
     // PlrModesDeath (001fe800 mac): when StatesRemoveDisguiseStates reports a shapeshift (unit flag
     // Ex bit 3) and the class is 5 (the druid; the code calls it bIsNecro), the death is replaced by
     // mode index 1 (idle, TownNeutral in town), unless an item is on the cursor: then nothing.
-    const int32_t nHp = Stat(pUnit, UNITSTAT_hitpoints);
+    const int32_t nHp = Stat(pUnit, STATS_HITPOINTS);
     REQUIRE(nHp > 0);
     pUnit->eUnitFlagsEx = (decltype(pUnit->eUnitFlagsEx))(pUnit->eUnitFlagsEx | 8);
     D2Common::Units::ChangeAnimMode(pUnit, PMODE_GETHIT);
@@ -628,7 +628,7 @@ TEST_CASE("d2game player: a shapeshifted druid's death only ends the shapeshift"
     REQUIRE(d2game_items::PickUp(pUnit, pHeld));
     Modes::PlrModesDeath(pGame, pUnit, PMODE_DEATH, nullptr);
     CHECK(UnitGetMode(pUnit) == PMODE_GETHIT);
-    CHECK(Stat(pUnit, UNITSTAT_hitpoints) == nHp);
+    CHECK(Stat(pUnit, STATS_HITPOINTS) == nHp);
     // Knock-back completion with an item on the cursor also does nothing.
     D2Common::Units::ChangeAnimMode(pUnit, PMODE_KNOCKBACK);
     Modes::PlrModesOnModeComplete(pGame, pUnit, 0, 0);
@@ -638,6 +638,6 @@ TEST_CASE("d2game player: a shapeshifted druid's death only ends the shapeshift"
     D2Common::Units::ChangeAnimMode(pUnit, PMODE_GETHIT);
     Modes::PlrModesDeath(pGame, pUnit, PMODE_DEATH, nullptr);
     CHECK(UnitGetMode(pUnit) == PMODE_TOWNNEUTRAL);
-    CHECK(Stat(pUnit, UNITSTAT_hitpoints) == nHp);
+    CHECK(Stat(pUnit, STATS_HITPOINTS) == nHp);
     pUnit->eUnitFlagsEx = (decltype(pUnit->eUnitFlagsEx))(pUnit->eUnitFlagsEx & ~8u);
 }

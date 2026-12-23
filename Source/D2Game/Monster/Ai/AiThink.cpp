@@ -525,7 +525,7 @@ BOOL __fastcall MonsterIsBossHasCloseByPlayerTarget(::SGAMEDATA * pGame, ::UNIT 
     return 0;
 }
 
-// Decides whether a boss monster should emergency-teleport. Returns 1 and triggers teleport if: unit is alive, AI flag 0x20 is set, a 40% seed roll passes, and either HP is below 30% or the monster is melee-type with nDistanceToTarget below 10 — and a 15% secondary roll hits. Finds a valid non-town spawn position; if HP &lt; 30% and a 25% roll hits and UNIT_STATE_PREVENTHEAL is absent, heals the boss by level*256 HP (capped at max). Casts SKILL_MonTeleport to the new position. Returns 0 if any check fails.
+// Decides whether a boss monster should emergency-teleport. Returns 1 and triggers teleport if: unit is alive, AI flag 0x20 is set, a 40% seed roll passes, and either HP is below 30% or the monster is melee-type with nDistanceToTarget below 10 — and a 15% secondary roll hits. Finds a valid non-town spawn position; if HP &lt; 30% and a 25% roll hits and UNIT_STATE_PREVENTHEAL is absent, heals the boss by level*256 HP (capped at max). Casts SKILL_MONTELEPORT to the new position. Returns 0 if any check fails.
 // 1.14d mac: 001a4a78
 BOOL __fastcall CheckIfBossNeedsToTeleport(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * pAiGeneral) {
     if (UnitIsDead(pUnit)) {
@@ -567,17 +567,17 @@ BOOL __fastcall CheckIfBossNeedsToTeleport(::SGAMEDATA * pGame, ::UNIT * pUnit, 
         ROOM* pTargetRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, nSpawnX, nSpawnY);
         if (pTargetRoom && !D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pTargetRoom)) {
           if (nLifePct < 0x1e && (int)D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, 100) < 0x19 && !D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_PREVENTHEAL)) {
-            int nHeal = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0) << 8;
-            const int nCurrentHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
+            int nHeal = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LEVEL, 0) << 8;
+            const int nCurrentHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_HITPOINTS, 0);
             const int32_t nMaxHp = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
             if (nCurrentHp + nHeal > nMaxHp) {
               nHeal = nMaxHp - nCurrentHp;
             }
 
-            D2Common::Stats::StatsEx::AddUnitStat(pUnit, UNITSTAT_hitpoints, nHeal, 0);
+            D2Common::Stats::StatsEx::AddUnitStat(pUnit, STATS_HITPOINTS, nHeal, 0);
           }
 
-          UnitCastSkill(pGame, pUnit, MMODE_ATTACK1, SKILL_MonTeleport, nullptr, nSpawnX, nSpawnY);
+          UnitCastSkill(pGame, pUnit, MMODE_ATTACK1, SKILL_MONTELEPORT, nullptr, nSpawnX, nSpawnY);
           return 1;
         }
       }

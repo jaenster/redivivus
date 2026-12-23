@@ -1383,7 +1383,7 @@ void __stdcall SetActiveActFromPlayerRoom() {
       pRoom = D2Common::Units::UnitGetRoom(pUnit);
       if (pRoom) {
         eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-        if (eLevel != LEVEL_None) {
+        if (eLevel != LEVEL_ID_NONE) {
           eActNo = D2Common::Drlg::DrlgGetActNum(eLevel);
           sSetActiveAct((uint32_t)eActNo);
           return;
@@ -1743,7 +1743,7 @@ void __stdcall OnQuestLogMouseDown(PARAMS * pMsg) {
     const int nMouseY = pMsg->lparam.sMousePos.nMouseY;
     if (IsPointInQuestLog(nMouseX, nMouseY)) {
       sgQuestLog.bQuestLogWindowOpen = '\x01';
-      Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(ESOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       pMsg->useresult = 1;
       pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
@@ -1904,7 +1904,7 @@ void __fastcall HandleQuestStatePacket(uint32_t dwUnused, D2SCmdQuestAlertStrc *
             GAME::Game::InitEclipseEnvironment();
           return;
           case 0x21:
-            Sound::SoundPlaySound(SOUND_ITEM_WOODSHIELD, nullptr, 0, 0, 0);
+            Sound::SoundPlaySound(ESOUND_ITEM_WOODSHIELD, nullptr, 0, 0, 0);
           return;
         }
       }
@@ -1923,15 +1923,15 @@ void __fastcall HandleQuestStatePacket(uint32_t dwUnused, D2SCmdQuestAlertStrc *
               return;
             }
           case 4:
-            Sound::SoundPlaySound(SOUND_WEAPON_PUNCH_4, nullptr, 0, 0, 0);
+            Sound::SoundPlaySound(ESOUND_WEAPON_PUNCH_4, nullptr, 0, 0, 0);
           return;
           default:
             return;
           case 0x20:
-            Sound::SoundPlaySound(SOUND_ITEM_KEY, nullptr, 0, 0, 0);
+            Sound::SoundPlaySound(ESOUND_ITEM_KEY, nullptr, 0, 0, 0);
           return;
           case 0x21:
-            Sound::SoundPlaySound(SOUND_WEAPON_KICK_2, nullptr, 0, 0, 0);
+            Sound::SoundPlaySound(ESOUND_WEAPON_KICK_2, nullptr, 0, 0, 0);
           return;
           case 8:
 
@@ -1942,7 +1942,7 @@ void __fastcall HandleQuestStatePacket(uint32_t dwUnused, D2SCmdQuestAlertStrc *
           case 0x16:
 
           case 0x23:
-            Sound::SoundPlaySound(SOUND_CURSOR_LEVEL_UP, nullptr, 0, 0, 0);
+            Sound::SoundPlaySound(ESOUND_CURSOR_LEVEL_UP, nullptr, 0, 0, 0);
           return;
           case 0x24:
             GAME::Game::SetPendingExitCutsceneId(1);
@@ -1951,8 +1951,8 @@ void __fastcall HandleQuestStatePacket(uint32_t dwUnused, D2SCmdQuestAlertStrc *
       }
       if (byToggleFlags == 0x10) {
         if (pPacket->nQuestId == 10) {
-          Sound::SoundPlaySound(SOUND_NECROMANCER_NEEDKEY_1, nullptr, 0, 0, 0);
-          Sound::SoundPlaySound(SOUND_NECROMANCER_ACT1_FIND_TREE, nullptr, 0, 0, 0);
+          Sound::SoundPlaySound(ESOUND_NECROMANCER_NEEDKEY_1, nullptr, 0, 0, 0);
+          Sound::SoundPlaySound(ESOUND_NECROMANCER_ACT1_FIND_TREE, nullptr, 0, 0, 0);
           return;
         }
         if (pPacket->nQuestId != 0x21) {
@@ -2471,7 +2471,7 @@ void __stdcall DrawQuest() {
                   sgQuestLog.aQuestLogIconLastTick[sgQuestLog.nPageActiveButtonCount] = dwTick;
                   sgQuestLog.aQuestLogIconFrame[sgQuestLog.nPageActiveButtonCount]++;
                   if (sgQuestLog.aQuestLogIconFrame[sgQuestLog.nPageActiveButtonCount] == 1 && Fog::D2CheckExpansionGame()) {
-                    Sound::SoundPlaySound(SOUND_CURSOR_HOSTILE, nullptr, 0, 0, 0);
+                    Sound::SoundPlaySound(ESOUND_CURSOR_HOSTILE, nullptr, 0, 0, 0);
                   }
                 }
               }
@@ -2641,7 +2641,7 @@ void __stdcall OnMouseDown(PARAMS * pMsg) {
             if (nIconIndex == sgQuestLog.aQuestLogEntries[i].nQuestTableIndex && sgQuestLog.aQuestLogEntries[i].bHasDescription) {
               sgQuestLog.bQuestLogIconPressed = 1;
               sgQuestLog.nQuestLogSelectedIcon = nIconIndex;
-              Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+              Sound::SoundPlaySound(ESOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
             }
           }
 
@@ -2653,10 +2653,10 @@ void __stdcall OnMouseDown(PARAMS * pMsg) {
 
         if (sHitTestOpenButton(nX, nY)) {
           sgQuestLog.bQuestLogOpenBtnPressed = 1;
-          Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+          Sound::SoundPlaySound(ESOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
         } else if (sHitTestCloseButton(nX, nY)) {
           sgQuestLog.bQuestLogCloseBtnPressed = 1;
-          Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+          Sound::SoundPlaySound(ESOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
         }
       }
     }

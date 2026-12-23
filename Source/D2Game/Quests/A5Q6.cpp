@@ -131,7 +131,7 @@ BOOL __fastcall SetStep0x2And0x3(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pAr
     }
 
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    if (eLevel == LEVEL_None) {
+    if (eLevel == LEVEL_ID_NONE) {
       return 0;
     }
 
@@ -285,7 +285,7 @@ void __fastcall SetCompleteForPartyMember(::SGAMEDATA * pGame, ::UNIT * pUnit, v
     }
 
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    if (eLevel == LEVEL_None) {
+    if (eLevel == LEVEL_ID_NONE) {
       return;
     }
 
@@ -504,7 +504,7 @@ void __fastcall CompleteQuestCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
       nPosX = 0;
     }
 
-    ::UNIT* pMissile = SKILLS::SkillsServer::CreateMissileAtTarget(pQuestArgs->pGame, pQuestArgs->pTarget, SKILL_Attack, 1, MISSILE_BaalfxControl, nPosX, nPosY);
+    ::UNIT* pMissile = SKILLS::SkillsServer::CreateMissileAtTarget(pQuestArgs->pGame, pQuestArgs->pTarget, SKILL_ATTACK, 1, MISSILE_BAALFXCONTROL, nPosX, nPosY);
     if (!pMissile) {
       return;
     }

@@ -279,7 +279,7 @@ void __fastcall SetRadamentRewardOnPartyMember(::SGAMEDATA * pGame, ::UNIT * pUn
     }
 
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    if (eLevelId == LEVEL_None) {
+    if (eLevelId == LEVEL_ID_NONE) {
       return;
     }
 

@@ -71,10 +71,10 @@ int Risk(UNIT * pBaal, UNIT * pTarget, const Anchor & a) {
     if (a.bHas && AI::GetWeightedDistanceToPoint(pBaal, a.nX, a.nY) > 0x4b && AI::GetWeightedDistanceToPoint(pTarget, a.nX, a.nY) < 0x4b) {
         nAnchor = 100;
     }
-    int nRes = (StatOf(pTarget, UNITSTAT_coldresist) + StatOf(pTarget, UNITSTAT_lightresist) +
-                (StatOf(pTarget, UNITSTAT_damageresist) + StatOf(pTarget, UNITSTAT_magicresist) * 2) * 4 + StatOf(pTarget, UNITSTAT_fireresist)) / 0xf;
-    const int nDam = ((StatOf(pTarget, UNITSTAT_poisonmaxdam) >> 8) + StatOf(pTarget, UNITSTAT_coldmaxdam) + StatOf(pTarget, UNITSTAT_magicmaxdam) +
-                      StatOf(pTarget, UNITSTAT_lightmaxdam) + StatOf(pTarget, UNITSTAT_firemaxdam) + StatOf(pTarget, UNITSTAT_maxdamage)) / 2;
+    int nRes = (StatOf(pTarget, STATS_COLDRESIST) + StatOf(pTarget, STATS_LIGHTRESIST) +
+                (StatOf(pTarget, STATS_DAMAGERESIST) + StatOf(pTarget, STATS_MAGICRESIST) * 2) * 4 + StatOf(pTarget, STATS_FIRERESIST)) / 0xf;
+    const int nDam = ((StatOf(pTarget, STATS_POISONMAXDAM) >> 8) + StatOf(pTarget, STATS_COLDMAXDAM) + StatOf(pTarget, STATS_MAGICMAXDAM) +
+                      StatOf(pTarget, STATS_LIGHTMAXDAM) + StatOf(pTarget, STATS_FIREMAXDAM) + StatOf(pTarget, STATS_MAXDAMAGE)) / 2;
     const int nCold = D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, UNIT_STATE_COLD) ? 100 : 0;
     const int nLife = D2Common::Units::GetCurrentLifePercentage(pTarget) < 0x14 ? 100 : 0;
     uint32_t nLeft = 0;
@@ -163,13 +163,13 @@ bool SkillPowerful(UNIT * pUnit, D2SkillStrc * pSkill) {
         return false;
     }
     const int n = (int)D2Common::Skills::GetSkillId(pSkill, (char *)__FILE__, __LINE__);
-    if (n == SKILL_Blizzard || n == SKILL_Meteor) {
+    if (n == SKILL_BLIZZARD || n == SKILL_METEOR) {
         return true;
     }
-    if (n == SKILL_FireWall) {
+    if (n == SKILL_FIREWALL) {
         return D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1) > 3;
     }
-    if (n == SKILL_ImmolationArrow) {
+    if (n == SKILL_IMMOLATIONARROW) {
         return D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1) > 7;
     }
     return false;
@@ -571,7 +571,7 @@ TEST_CASE("quests: Baal AI behind a wall it takes the throne-room weights") {
     s.nAnchorDx = 0;
     UNIT * pPl = f.Player();
     SkillSwap tSwap(pPl);
-    pPl->pSkillsList->pRightSkill = tSwap.Give(SKILL_Blizzard, 1);
+    pPl->pSkillsList->pRightSkill = tSwap.Give(SKILL_BLIZZARD, 1);
     t = RunThinks(f, s, 0x54a00, 12);
     CHECK(t.nMisfits == 0);
 }
@@ -588,7 +588,7 @@ TEST_CASE("quests: Baal AI the think in melee reach weighs a wounded and chilled
     CHECK(t.nMisfits == 0);
     // under a third of life: weight 10 (Attack2) becomes 200; chilled: 8, 11 and 13 drop to 0
     UNIT * pPl = f.Player();
-    Stats::SetUnitStat(pPl, UNITSTAT_hitpoints, Stats::GetMaxLifeFromUnit(pPl) / 10, 0);
+    Stats::SetUnitStat(pPl, STATS_HITPOINTS, Stats::GetMaxLifeFromUnit(pPl) / 10, 0);
     D2Common::DATATBLS::ItemStats::SetState(pPl, UNIT_STATE_COLD, 1);
     t = RunThinks(f, s, 0x56000, 20);
     CHECK(t.nMisfits == 0);
@@ -599,8 +599,8 @@ TEST_CASE("quests: Baal AI the think in melee reach weighs a wounded and chilled
     // sSelectActionWeighted raises weight 8 to 0x46
     s.bReach = false;
     s.nDx = 10;
-    const int nMaxDam = StatOf(pPl, UNITSTAT_maxdamage);
-    Stats::SetUnitStat(pPl, UNITSTAT_maxdamage, 2000, 0);
+    const int nMaxDam = StatOf(pPl, STATS_MAXDAMAGE);
+    Stats::SetUnitStat(pPl, STATS_MAXDAMAGE, 2000, 0);
     UNIT * pProbe = SpawnAt(f, kBaalCrab, 10, 0, 0x56fff);
     REQUIRE(pProbe);
     const Anchor tAt = {true, Coords(pProbe).x, Coords(pProbe).y};
@@ -611,7 +611,7 @@ TEST_CASE("quests: Baal AI the think in melee reach weighs a wounded and chilled
     s.nAnchorDx = 0x50;
     t = RunThinks(f, s, 0x57100, 8);
     CHECK(t.nMisfits == 0);
-    Stats::SetUnitStat(pPl, UNITSTAT_maxdamage, nMaxDam, 0);
+    Stats::SetUnitStat(pPl, STATS_MAXDAMAGE, nMaxDam, 0);
     D2Common::DATATBLS::ItemStats::SetState(pPl, UNIT_STATE_COLD, 0);
     MakeSturdy(pPl);
 }
@@ -632,11 +632,11 @@ TEST_CASE("quests: Baal AI the target's powerful skills move the weights") {
         bool bPowerful;  // sIsSkillPowerful: Blizzard, Meteor, Fire Wall above 3, Immolation Arrow above 7
     };
     const Case kCases[] = {
-        {SKILL_Blizzard, 1, true, true},        {SKILL_Meteor, 1, true, true},         {SKILL_FireWall, 3, true, false},
-        {SKILL_FireWall, 5, true, true},        {SKILL_ImmolationArrow, 7, true, false}, {SKILL_ImmolationArrow, 9, true, true},
-        {SKILL_Blizzard, 1, false, true},       {SKILL_Meteor, 1, false, true},        {SKILL_FireWall, 2, false, false},
-        {SKILL_FireWall, 6, false, true},       {SKILL_ImmolationArrow, 8, false, true}, {SKILL_ImmolationArrow, 4, false, false},
-        {SKILL_Attack, 1, false, false},
+        {SKILL_BLIZZARD, 1, true, true},        {SKILL_METEOR, 1, true, true},         {SKILL_FIREWALL, 3, true, false},
+        {SKILL_FIREWALL, 5, true, true},        {SKILL_IMMOLATIONARROW, 7, true, false}, {SKILL_IMMOLATIONARROW, 9, true, true},
+        {SKILL_BLIZZARD, 1, false, true},       {SKILL_METEOR, 1, false, true},        {SKILL_FIREWALL, 2, false, false},
+        {SKILL_FIREWALL, 6, false, true},       {SKILL_IMMOLATIONARROW, 8, false, true}, {SKILL_IMMOLATIONARROW, 4, false, false},
+        {SKILL_ATTACK, 1, false, false},
     };
     uint32_t nBase = 0x58000;
     for (const Case & c : kCases) {
@@ -654,8 +654,8 @@ TEST_CASE("quests: Baal AI the target's powerful skills move the weights") {
             pPl->pSkillsList->pRightSkill = tSwap.pLeft;
         }
         const int nLevel = D2Common::Skills::GetSkillLevel(pPl, pSkill, 1);
-        const bool bExpect = (c.eSkill == SKILL_Blizzard || c.eSkill == SKILL_Meteor) || (c.eSkill == SKILL_FireWall && nLevel > 3) ||
-                             (c.eSkill == SKILL_ImmolationArrow && nLevel > 7);
+        const bool bExpect = (c.eSkill == SKILL_BLIZZARD || c.eSkill == SKILL_METEOR) || (c.eSkill == SKILL_FIREWALL && nLevel > 3) ||
+                             (c.eSkill == SKILL_IMMOLATIONARROW && nLevel > 7);
         CHECK(bExpect == c.bPowerful);
         CHECK(Powerful(pPl) == c.bPowerful);
         Tally t = RunThinks(f, s, nBase, 8);
@@ -870,11 +870,11 @@ TEST_CASE("quests: Baal AI ExecuteAction's fallbacks, the idle delay by difficul
     // 8 at a player whose mana is above its life: Skill7 when the row has one
     UNIT * pPl = f.Player();
     const int nMana = Stats::GetMaxManaFromUnit(pPl);
-    Stats::SetUnitStat(pPl, UNITSTAT_maxmana, (Stats::GetMaxLifeFromUnit(pPl) + (64 << 8)), 0);
+    Stats::SetUnitStat(pPl, STATS_MAXMANA, (Stats::GetMaxLifeFromUnit(pPl) + (64 << 8)), 0);
     REQUIRE(Stats::GetMaxManaFromUnit(pPl) > Stats::GetMaxLifeFromUnit(pPl));
     Baal::ExecuteAction(pGame, pBaal, AiOf(pBaal), pPl, 8, nullptr);
     CHECK(ModeFits(kBaalCrab, pPl, 8, Mode(pBaal)));
-    Stats::SetUnitStat(pPl, UNITSTAT_maxmana, nMana, 0);
+    Stats::SetUnitStat(pPl, STATS_MAXMANA, nMana, 0);
     f.Free(pBaal);
 
     // 14 on Uber Baal: Skill5 straight at the target's spot, no free-spot search

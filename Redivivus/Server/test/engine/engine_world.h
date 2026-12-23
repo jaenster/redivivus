@@ -115,7 +115,7 @@ bool RoomLoadedAt(ROOM * pNear, int32_t nX, int32_t nY);
 // The monster region of a level (pGame->pMonsterRegion, made for every levels.txt row when the game
 // was created) and a room the spawner reads it through. The spawn paths that roll a monster from the
 // region (SpawnMonster codes 2 and 3, the random spawns) look the region up by the room's populated
-// level (GetLevelIdFromPopulatedRoom), which is LEVEL_None, and so no region, for a town room.
+// level (GetLevelIdFromPopulatedRoom), which is LEVEL_ID_NONE, and so no region, for a town room.
 D2MonsterRegionStrc * MonsterRegion(::SGAMEDATA * pGame, int32_t eLevel);
 // A room of eLevel in a populated level with a monster region that can roll a monster, and a free
 // spot in it; null when the level is a town or its act could not be loaded. The room is activated
@@ -255,7 +255,7 @@ D2MissilesTxt * MissilesRow(int32_t nMissile);
 
 // Saves a txt row's bytes when made and writes them back when destroyed, also when a REQUIRE throws:
 // a case edits the row through Row() for the scope. T must be complete where the scope is made.
-//   EngineTest::TxtRowScope<D2SkillsTxt> tRow(EngineTest::SkillsRow(SKILL_FireBolt));
+//   EngineTest::TxtRowScope<D2SkillsTxt> tRow(EngineTest::SkillsRow(SKILL_FIREBOLT));
 //   tRow.Row()->wSrvStartFunc = 0;
 template <typename T>
 class TxtRowScope {

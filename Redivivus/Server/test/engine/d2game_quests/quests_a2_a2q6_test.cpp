@@ -579,19 +579,19 @@ TEST_CASE("quests: A2Q6 level changes advance the state at the true tomb, Duriel
     Unset(pRecord, QUEST_TheSevenTombs, QUESTSTATE_Step0x02);
     pQuest->nStateFlag = 1;
     pQuest->nStateFlagPrev = 0;
-    Level(LEVEL_TalRashasTomb3, LEVEL_DurielsLair);
+    Level(LEVEL_TalRashasTomb3, LEVEL_ID_ACT2_DURIELS_LAIR);
     CHECK(pQuest->nStateFlag == 2);
     CHECK(pQuest->nStateFlagPrev == 2);
     CHECK(Has(pRecord, QUEST_TheSevenTombs, QUESTSTATE_Step0x02));
     // prev > 1: state only.
     pQuest->nStateFlag = 0;
     pQuest->nStateFlagPrev = 4;
-    Level(LEVEL_TalRashasTomb3, LEVEL_DurielsLair);
+    Level(LEVEL_TalRashasTomb3, LEVEL_ID_ACT2_DURIELS_LAIR);
     CHECK(pQuest->nStateFlag == 2);
     CHECK(pQuest->nStateFlagPrev == 4);
     // State > 1: nothing; another level: nothing.
     pQuest->nStateFlag = 3;
-    Level(LEVEL_TalRashasTomb3, LEVEL_DurielsLair);
+    Level(LEVEL_TalRashasTomb3, LEVEL_ID_ACT2_DURIELS_LAIR);
     Level(LEVEL_TalRashasTomb3, 0x2f);
     CHECK(pQuest->nStateFlag == 3);
 }

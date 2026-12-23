@@ -219,7 +219,7 @@ void WithBadClass(UNIT * pPlayer, UNIT * pTarget, int nMissile, bool bRowless, F
     UNIT * pMissile = Launch(pPlayer, nMissile, pTarget);
     REQUIRE(pMissile != nullptr);
     const UnitSet tBefore = d2game_units::AllUnits();
-    const int32_t nHp = Stat(pTarget, UNITSTAT_hitpoints);
+    const int32_t nHp = Stat(pTarget, STATS_HITPOINTS);
     const uint32_t nClass = pMissile->nClassId;
     pMissile->nClassId = (uint32_t)MissileCount();
     pfnCall(pMissile);
@@ -234,16 +234,16 @@ void WithBadClass(UNIT * pPlayer, UNIT * pTarget, int nMissile, bool bRowless, F
         return;
     }
     CHECK(d2game_units::AllUnits() == tBefore);
-    CHECK(Stat(pTarget, UNITSTAT_hitpoints) == nHp);
+    CHECK(Stat(pTarget, STATS_HITPOINTS) == nHp);
 }
 
 void CheckWorld(UNIT * pPlayer, UNIT * pTarget) {
     CHECK_FALSE(UnitIsDead(pPlayer));
-    CHECK(Stat(pPlayer, UNITSTAT_hitpoints) <= Stat(pPlayer, UNITSTAT_maxhp));
+    CHECK(Stat(pPlayer, STATS_HITPOINTS) <= Stat(pPlayer, STATS_MAXHP));
     UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(Game(), UNIT_MONSTER, pTarget->dwId);
     if (p) {
-        CHECK(Stat(p, UNITSTAT_hitpoints) >= 0);
-        CHECK(Stat(p, UNITSTAT_hitpoints) <= Stat(p, UNITSTAT_maxhp));
+        CHECK(Stat(p, STATS_HITPOINTS) >= 0);
+        CHECK(Stat(p, STATS_HITPOINTS) <= Stat(p, STATS_MAXHP));
     }
 }
 
@@ -359,7 +359,7 @@ TEST_CASE("skills4: every missile damage-function refuses a class past missiles.
         tDmg.dwPoisLength = 50;
         e.pfn(pGame, pMissile, pTarget, &tDmg);
         // A damage function only rewrites the damage record: the target's life is untouched.
-        CHECK(Stat(pTarget, UNITSTAT_hitpoints) <= Stat(pTarget, UNITSTAT_maxhp));
+        CHECK(Stat(pTarget, STATS_HITPOINTS) <= Stat(pTarget, STATS_MAXHP));
         CheckWorld(pUnit, pTarget);
         Uncast(pUnit, aBefore);
         tPlayer.Reset();

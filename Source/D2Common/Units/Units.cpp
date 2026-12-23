@@ -1010,7 +1010,7 @@ void __stdcall SetAnimSpeedForMonster(UNIT * pUnit) {
             return;
           }
 
-          int nVelocityPct = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_velocitypercent, 0);
+          int nVelocityPct = Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_VELOCITYPERCENT, 0);
           short int nBaseAnimSpeed;
           if (UnitGetMode(pUnit) == MMODE_RUN) {
             nBaseAnimSpeed = pMonStatsTxt->wRunAnimSpeed;
@@ -1041,7 +1041,7 @@ static void sAddRunVelocityBonus(UNIT * pUnit, int32_t ePlayerClassId) {
       return;
     }
 
-    Stats::StatsEx::SetStatValue(pStatEx, UNITSTAT_velocitypercent, pCharStatsTxt->RunVelocity * 100 / nWalkVelocity - 100, 0);
+    Stats::StatsEx::SetStatValue(pStatEx, STATS_VELOCITYPERCENT, pCharStatsTxt->RunVelocity * 100 / nWalkVelocity - 100, 0);
     Stats::StatsEx::AttachStatListToUnit(pUnit, pStatEx, 1);
 }
 
@@ -1495,27 +1495,27 @@ static int32_t sGetDiminishedStat(UNIT * pUnit, int32_t nIndex) {
     {
         /* .nDiminishedFlag = */ 0x1,
         /* .nBaseOffset = */ 0x78,
-        /* .eStat = */ UNITSTAT_item_fasterattackrate
+        /* .eStat = */ STATS_ITEM_FASTERATTACKRATE
     },
     {
         /* .nDiminishedFlag = */ 0x1,
         /* .nBaseOffset = */ 0x78,
-        /* .eStat = */ UNITSTAT_item_fastergethitrate
+        /* .eStat = */ STATS_ITEM_FASTERGETHITRATE
     },
     {
         /* .nDiminishedFlag = */ 0x1,
         /* .nBaseOffset = */ 0x78,
-        /* .eStat = */ UNITSTAT_item_fastercastrate
+        /* .eStat = */ STATS_ITEM_FASTERCASTRATE
     },
     {
         /* .nDiminishedFlag = */ 0x1,
         /* .nBaseOffset = */ 0x78,
-        /* .eStat = */ UNITSTAT_item_fasterblockrate
+        /* .eStat = */ STATS_ITEM_FASTERBLOCKRATE
     },
     {
         /* .nDiminishedFlag = */ 0x1,
         /* .nBaseOffset = */ 0x96,
-        /* .eStat = */ UNITSTAT_item_fastermovevelocity
+        /* .eStat = */ STATS_ITEM_FASTERMOVEVELOCITY
     }
 }; D2_STATIC_GUARD(gaUnitStatDiminished, "D2Common::Units::sGetDiminishedStat::gaUnitStatDiminished");
 
@@ -1785,8 +1785,8 @@ static void __stdcall sStoreOwnerTypeAndGUID(UNIT * pUnit, UNIT_TYPE eUnitType, 
         Stats::StatsEx::AttachStatListToUnit(pUnit, pStatsEx, 1);
       }
 
-      Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_source_unit_type, eUnitType, 0);
-      Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_source_unit_id, nOwnerGUID, 0);
+      Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_SOURCE_UNIT_TYPE, eUnitType, 0);
+      Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_SOURCE_UNIT_ID, nOwnerGUID, 0);
     }
 
     pUnit->eUnitFlagsEx |= UNITFLAGEX_STOREOWNERINFO;
@@ -1884,7 +1884,7 @@ void __stdcall SetOverlay(UNIT * pUnit, uint32_t nOverlay, int32_t nLayer) {
     }
 
     Stats::StatsEx::SetOverlayPending(pUnit);
-    Stats::StatsEx::SetStatValueSimple(pStatsEx, UNITSTAT_unit_dooverlay, (uint16_t)nOverlay, nLayer);
+    Stats::StatsEx::SetStatValueSimple(pStatsEx, STATS_UNIT_DOOVERLAY, (uint16_t)nOverlay, nLayer);
     Unit::RoomLinkUnitToUpdateList(pUnit);
 }
 
@@ -1908,7 +1908,7 @@ int32_t __stdcall GetBeltType(UNIT * pUnit) {
 
 // 1.14d mac: 0019107b
 int32_t __stdcall GetCurrentLifePercentage(UNIT * pUnit) {
-    int nCurHp = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0) >> 8;
+    int nCurHp = Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_HITPOINTS, 0) >> 8;
     int32_t nMaxHp = Stats::StatsEx::GetMaxLifeFromUnit(pUnit) >> 8;
     if (nMaxHp) {
       return nCurHp * 100 / nMaxHp;
@@ -2171,7 +2171,7 @@ int32_t __stdcall GetOverlayHeight(UNIT * pUnit) {
     return 0;
 }
 
-// Computes the effective defense rating for a unit. Starts from UNITSTAT_armorclass, adds dex/4, then applies skill_armor_percent and item_armor_percent bonuses. If the unit has the Holy Shield state active and a shield equipped, adds the Holy Shield calc[0] bonus. Applies armor_override_percent on top. Returns total defense; returns at least 0 (negative base is divided, not floored).
+// Computes the effective defense rating for a unit. Starts from STATS_ARMORCLASS, adds dex/4, then applies skill_armor_percent and item_armor_percent bonuses. If the unit has the Holy Shield state active and a shield equipped, adds the Holy Shield calc[0] bonus. Applies armor_override_percent on top. Returns total defense; returns at least 0 (negative base is divided, not floored).
 // 1.14d mac: 00191715
 int32_t __stdcall GetDefense(UNIT * pUnit) {
     int32_t nSkillArmorPct;
@@ -2182,18 +2182,18 @@ int32_t __stdcall GetDefense(UNIT * pUnit) {
     int32_t nHolyShieldEcx;
     int32_t nHolyShieldEdx;
     D2StatListExStrc* pStatListEx;
-    int nBaseArmor = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_armorclass, 0);
-    int nDexBonus = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_dexterity, 0);
+    int nBaseArmor = Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_ARMORCLASS, 0);
+    int nDexBonus = Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_DEXTERITY, 0);
     nBaseArmor += nDexBonus / 4;
-    nDexBonus = Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, UNITSTAT_skill_armor_percent, 0);
-    nDexBonus += Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_armor_percent, 0);
+    nDexBonus = Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, STATS_SKILL_ARMOR_PERCENT, 0);
+    nDexBonus += Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, STATS_ITEM_ARMOR_PERCENT, 0);
     eHolyShieldState = DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_HOLYSHIELD);
     if (eHolyShieldState != UNIT_STATE_NONE) {
       eD2Skills eSkill;
       pStatListEx = Stats::StatsEx::GetStatsByState(pUnit, UNIT_STATE_HOLYSHIELD);
       if ((UNIT*)pStatListEx) {
-        eSkill = Stats::StatsEx::GetBaseStatValue(pStatListEx, UNITSTAT_modifierlist_skill, 0);
-        nSkillLvl = Stats::StatsEx::GetBaseStatValue(pStatListEx, UNITSTAT_modifierlist_level, 0);
+        eSkill = Stats::StatsEx::GetBaseStatValue(pStatListEx, STATS_MODIFIERLIST_SKILL, 0);
+        nSkillLvl = Stats::StatsEx::GetBaseStatValue(pStatListEx, STATS_MODIFIERLIST_LEVEL, 0);
         if ((int)eSkill > 0 && nSkillLvl > 0) {
           pSkillsTxt = Skills::GetLine(eSkill);
           if (pSkillsTxt) {
@@ -2212,7 +2212,7 @@ int32_t __stdcall GetDefense(UNIT * pUnit) {
       nBaseArmor += nDexBonus * nBaseArmor / -100;
     }
 
-    int nOverridePct = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_armor_override_percent, 0);
+    int nOverridePct = Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_ARMOR_OVERRIDE_PERCENT, 0);
     if (nOverridePct) {
       nBaseArmor += DATATBLS::DataTbls::D2ApplyPercent(nBaseArmor, nOverridePct, 100);
     }
@@ -2242,8 +2242,8 @@ int32_t __stdcall GetAttackRate(UNIT * pUnit) {
       exit(-1);
     }
 
-    int nToHit = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_tohit, 0);
-    int nDexterity = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_dexterity, 0);
+    int nToHit = Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_TOHIT, 0);
+    int nDexterity = Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_DEXTERITY, 0);
     nDexterity -= 7;
     nToHit += 5 * nDexterity;
     return nToHit + GetToHitFactor(pUnit);
@@ -2287,7 +2287,7 @@ BOOL __fastcall HasShield(UNIT * pUnit) {
     return 0;
 }
 
-// Returns the effective block chance (0–75, capped at 0x4B) for a unit. For players: requires a shield equipped; sums UNITSTAT_toblock with the class BlockFactor from CharStats.txt; in Expansion mode applies the dex/level scaling formula ((dex-15)*toblock)/(level*2). For monsters: uses UNITSTAT_toblock if the monster has NoShldBlock set or HasShield returns true. Returns 0 for all other unit types.
+// Returns the effective block chance (0–75, capped at 0x4B) for a unit. For players: requires a shield equipped; sums STATS_TOBLOCK with the class BlockFactor from CharStats.txt; in Expansion mode applies the dex/level scaling formula ((dex-15)*toblock)/(level*2). For monsters: uses STATS_TOBLOCK if the monster has NoShldBlock set or HasShield returns true. Returns 0 for all other unit types.
 int32_t __stdcall GetBlockRate(UNIT * pUnit, BOOL bExpansion) {
     int nToBlock = 0;
     D2MonStatsTxt* pMonStats;
@@ -2303,12 +2303,12 @@ int32_t __stdcall GetBlockRate(UNIT * pUnit, BOOL bExpansion) {
     switch (eUnitType) {
       case UNIT_PLAYER:
         if (INVENTORY::Inventory::GetEquippedShield(pUnit->pInventory, nullptr)) {
-          nToBlock = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_toblock, 0);
+          nToBlock = Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_TOBLOCK, 0);
           nClassId = UnitGetClass(pUnit);
           nToBlock += (nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nTxtCharStatsSize ? ITEMS::Items::sgptDataTable->pTxtCharStats + nClassId : nullptr)->BlockFactor;
           if (bExpansion) {
-            nDexterity = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_dexterity, 0);
-            nLevel = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
+            nDexterity = Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_DEXTERITY, 0);
+            nLevel = Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LEVEL, 0);
             if (nLevel <= 1) {
               nLevel = 1;
             }
@@ -2327,7 +2327,7 @@ int32_t __stdcall GetBlockRate(UNIT * pUnit, BOOL bExpansion) {
           }
         }
         if (nShieldFlag || HasShield(pUnit)) {
-          nToBlock = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_toblock, 0);
+          nToBlock = Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_TOBLOCK, 0);
         }
         break;
     }
@@ -2665,8 +2665,8 @@ uint32_t __stdcall GetHealingCost(UNIT * nMpDeficit) {
     UNIT* pUnit = nMpDeficit;
     uint32_t nMaxHp = Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
     uint32_t nMaxMp = Stats::StatsEx::GetMaxManaFromUnit(pUnit);
-    uint32_t nHp = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
-    uint32_t nMp = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_mana, 0);
+    uint32_t nHp = Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_HITPOINTS, 0);
+    uint32_t nMp = Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_MANA, 0);
     uint32_t nHpLack = 0;
     uint32_t nMpLack = 0;
     if (nMaxHp > nHp) {
@@ -2679,13 +2679,13 @@ uint32_t __stdcall GetHealingCost(UNIT * nMpDeficit) {
       return 0;
     }
 
-    int nLevel = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
+    int nLevel = Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LEVEL, 0);
     return (uint32_t)(nLevel * (nHpLack + nMpLack)) >> 2;
 }
 
 // 1.14d mac: 001927a7
 int32_t __stdcall GetInventoryGoldLimit(UNIT * pUnit) {
-    int32_t nLevel = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
+    int32_t nLevel = Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LEVEL, 0);
     return nLevel * 10000;
 }
 
@@ -2780,7 +2780,7 @@ void __stdcall InitSwitchLeftSkill(UNIT * pUnit) {
 // 1.14d mac: 00192ace
 void __stdcall GetRightSkillData(UNIT * pUnit, eD2Skills * pRightSkillId, int * pRightSkillOwnerGUID) {
     if (GetTypeInline(pUnit) != UNIT_PLAYER) {
-      *pRightSkillId = SKILL_Attack;
+      *pRightSkillId = SKILL_ATTACK;
       *pRightSkillOwnerGUID = -1;
       return;
     }
@@ -2798,7 +2798,7 @@ void __stdcall GetRightSkillData(UNIT * pUnit, eD2Skills * pRightSkillId, int * 
 // 1.14d mac: 00192b3b
 void __stdcall GetLeftSkillData(UNIT * pUnit, eD2Skills * pLeftSkillId, int * pLeftSkillOwnerGUID) {
     if (GetTypeInline(pUnit) != UNIT_PLAYER) {
-      *pLeftSkillId = SKILL_Attack;
+      *pLeftSkillId = SKILL_ATTACK;
       *pLeftSkillOwnerGUID = -1;
       return;
     }
@@ -2816,7 +2816,7 @@ void __stdcall GetLeftSkillData(UNIT * pUnit, eD2Skills * pLeftSkillId, int * pL
 // 1.14d mac: 00192ba8
 void __stdcall GetSwitchRightSkillDataResetRightSkill(UNIT * pUnit, eD2Skills * pShiftRightSkillId, int * pShiftRightSkillOwnerGUID) {
     if (GetTypeInline(pUnit) != UNIT_PLAYER) {
-      *pShiftRightSkillId = SKILL_Attack;
+      *pShiftRightSkillId = SKILL_ATTACK;
       *pShiftRightSkillOwnerGUID = -1;
       return;
     }
@@ -2829,16 +2829,16 @@ void __stdcall GetSwitchRightSkillDataResetRightSkill(UNIT * pUnit, eD2Skills * 
 
     *pShiftRightSkillId = pInfo->eSwitchRightSkillId;
     *pShiftRightSkillOwnerGUID = pInfo->nSwitchRightSkillOwnerGUID;
-    pInfo->eRightSkillId = SKILL_Attack;
+    pInfo->eRightSkillId = SKILL_ATTACK;
     pInfo->nRightSkillOwnerGUID = -1;
     pInfo->nWeaponGUID = -1;
-    pInfo->eUnknownSkill = SKILL_Attack;
+    pInfo->eUnknownSkill = SKILL_ATTACK;
 }
 
 // 1.14d mac: 00192c44
 void __stdcall GetSwitchLeftSkillDataResetLeftSkill(UNIT * pUnit, eD2Skills * pShiftLeftSkillId, int * pShiftLeftSkillOwnerGUID) {
     if (GetTypeInline(pUnit) != UNIT_PLAYER) {
-      *pShiftLeftSkillId = SKILL_Attack;
+      *pShiftLeftSkillId = SKILL_ATTACK;
       *pShiftLeftSkillOwnerGUID = -1;
       return;
     }
@@ -2851,16 +2851,16 @@ void __stdcall GetSwitchLeftSkillDataResetLeftSkill(UNIT * pUnit, eD2Skills * pS
 
     *pShiftLeftSkillId = pInfo->eSwitchLeftSkillId;
     *pShiftLeftSkillOwnerGUID = pInfo->nSwitchLeftSkillOwnerGUID;
-    pInfo->eLeftSkillId = SKILL_Attack;
+    pInfo->eLeftSkillId = SKILL_ATTACK;
     pInfo->nLeftSkillOwnerGUID = -1;
     pInfo->nWeaponGUID = -1;
-    pInfo->eUnknownSkill = SKILL_Attack;
+    pInfo->eUnknownSkill = SKILL_ATTACK;
 }
 
 // 1.14d mac: 00192ce0
 void __stdcall GetShiftLeftSkillData(UNIT * pUnit, eD2Skills * pShiftLeftSkillId, int * pShiftLeftSkillOwnerGUID) {
     if (GetTypeInline(pUnit) != UNIT_PLAYER) {
-      *pShiftLeftSkillId = SKILL_Attack;
+      *pShiftLeftSkillId = SKILL_ATTACK;
       *pShiftLeftSkillOwnerGUID = -1;
       return;
     }
@@ -2878,7 +2878,7 @@ void __stdcall GetShiftLeftSkillData(UNIT * pUnit, eD2Skills * pShiftLeftSkillId
 // 1.14d mac: 00192d53
 void __stdcall GetShiftRightSkillData(UNIT * pUnit, eD2Skills * pShiftRightSkillId, int * pShiftRightSkillOwnerGUID) {
     if (GetTypeInline(pUnit) != UNIT_PLAYER) {
-      *pShiftRightSkillId = SKILL_Attack;
+      *pShiftRightSkillId = SKILL_ATTACK;
       *pShiftRightSkillOwnerGUID = -1;
       return;
     }
@@ -3058,9 +3058,9 @@ BOOL __stdcall CanDualWield(UNIT * pUnit) {
         return 0;
       case UNIT_PLAYER:
         switch (nClassId) {
-          case CLASS_BARBARIAN:
+          case PLAYERCLASS_BARBARIAN:
             return 1;
-          case CLASS_ASSASSIN:
+          case PLAYERCLASS_ASSASSIN:
             return 1;
         }
         break;
@@ -3738,7 +3738,7 @@ void __stdcall UpdateAnimSpeed(UNIT * pUnit, char * szFile, int32_t nLine) {
     if (sCanAnimModeUseVelocityModifier(eUnitType, nAnimMode, pUnit, nClassId)) {
       if (pUnit->pPath.pDynamicPath) {
         int32_t nFasterMove = sGetDiminishedStat(pUnit, 4);
-        int32_t nVelocityPercent = nFasterMove + Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_velocitypercent, 0);
+        int32_t nVelocityPercent = nFasterMove + Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_VELOCITYPERCENT, 0);
         if (nVelocityPercent < 25) {
           nVelocityPercent = 25;
         }
@@ -3752,7 +3752,7 @@ void __stdcall UpdateAnimSpeed(UNIT * pUnit, char * szFile, int32_t nLine) {
     if (CanAnimModeUseAttackRate(nAnimMode, eUnitType, pUnit, nClassId)) {
       UpdateDualWieldStats(pUnit, 1);
       int32_t nFasterAttackRate = sGetDiminishedStat(pUnit, 0);
-      int32_t nRate = nFasterAttackRate + Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_attackrate, 0);
+      int32_t nRate = nFasterAttackRate + Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_ATTACKRATE, 0);
       if (CanDualWield(pUnit)) {
         D2InventoryStrc* pInventory = pUnit->pInventory;
         UNIT* pRightHandItem = INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, 4);
@@ -3766,8 +3766,8 @@ void __stdcall UpdateAnimSpeed(UNIT * pUnit, char * szFile, int32_t nLine) {
         }
 
         if (ITEMS::Items::ITEMSIsA(pRightHandItem, ITEMTYPE_WEAPON_TYPE) && ITEMS::Items::ITEMSIsA(pLeftHandItem, ITEMTYPE_WEAPON_TYPE)) {
-          int32_t nRightAttackRate = Stats::StatsEx::StatsGetCurrentStat(pRightHandItem, UNITSTAT_attackrate, 0);
-          int32_t nLeftAttackRate = Stats::StatsEx::StatsGetCurrentStat(pLeftHandItem, UNITSTAT_attackrate, 0);
+          int32_t nRightAttackRate = Stats::StatsEx::StatsGetCurrentStat(pRightHandItem, STATS_ATTACKRATE, 0);
+          int32_t nLeftAttackRate = Stats::StatsEx::StatsGetCurrentStat(pLeftHandItem, STATS_ATTACKRATE, 0);
           nRate += (nRightAttackRate + nLeftAttackRate) / 2 - nRightAttackRate;
         }
       }
@@ -3800,7 +3800,7 @@ void __stdcall UpdateAnimSpeed(UNIT * pUnit, char * szFile, int32_t nLine) {
       return;
     }
 
-    int32_t nOtherAnimRate = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_other_animrate, 0);
+    int32_t nOtherAnimRate = Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_OTHER_ANIMRATE, 0);
     if (nOtherAnimRate < 15) {
       nOtherAnimRate = 15;
     } else if (nOtherAnimRate > 0xaf) {

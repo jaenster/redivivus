@@ -42,7 +42,7 @@ struct AncientsFight {
 int FramesToHurt(Field & f, uint32_t nGuid, int nFrames) {
     for (int i = 0; i < nFrames; i++) {
         d2game_units::Tick();
-        if (d2game_units::Stat(f.Player(), UNITSTAT_hitpoints) < kSturdyHp) {
+        if (d2game_units::Stat(f.Player(), STATS_HITPOINTS) < kSturdyHp) {
             MakeSturdy(f.Player());
             return i;
         }
@@ -81,7 +81,7 @@ TEST_CASE("ai2 bosses: the Ancients stand idle until the fight starts, then atta
             UNIT * p = FindMonster(nGuid);
             REQUIRE(p != nullptr);
             for (int i = 0; i < 150; i++) {
-                D2Common::Stats::StatsEx::SetUnitStat(p, UNITSTAT_hitpoints, d2game_units::Stat(p, UNITSTAT_maxhp) / 5, 0);
+                D2Common::Stats::StatsEx::SetUnitStat(p, STATS_HITPOINTS, d2game_units::Stat(p, STATS_MAXHP) / 5, 0);
                 f.Run(1);
                 p = FindMonster(nGuid);
                 REQUIRE(p != nullptr);
@@ -102,7 +102,7 @@ TEST_CASE("ai2 bosses: Baal's throne with no wave alive sends the next wave and 
     D2AiGeneralStrc * pAi = AiOf(pMon);
     REQUIRE(V(pAi->pfnAi) == &AI::ThinkBaalThrone);
     // Wave 2 announced (nArgs[1] bit 0) and its timer (nArgs[2]) passed: BaalThroneClearFunc
-    // (0x002afe11 mac) gives Baal SKILL_BaalMonsterSpawn with the wave's preset id, casts it, counts
+    // (0x002afe11 mac) gives Baal SKILL_BAALMONSTERSPAWN with the wave's preset id, casts it, counts
     // the wave and waits 100 frames, bit 1 set and bit 0 cleared.
     pAi->nArgs[0] = 2;
     pAi->nArgs[1] = 1;
@@ -115,7 +115,7 @@ TEST_CASE("ai2 bosses: Baal's throne with no wave alive sends the next wave and 
     CHECK((V(pAi->nArgs[1]) & 2) != 0);
     CHECK(V(pAi->nArgs[2]) > (int32_t)f.Game()->dwGameFrame);
     CHECK(V(pAi->nArgs[2]) <= (int32_t)f.Game()->dwGameFrame + 100);
-    CHECK(D2Common::Skills::GetSkillByEnum(pMon, SKILL_BaalMonsterSpawn) != nullptr);
+    CHECK(D2Common::Skills::GetSkillByEnum(pMon, SKILL_BAALMONSTERSPAWN) != nullptr);
 }
 
 TEST_CASE("ai2 bosses: Baal's throne after the fifth wave becomes the stairs Baal") {

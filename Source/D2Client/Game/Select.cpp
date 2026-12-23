@@ -573,7 +573,7 @@ static ::UNIT * __stdcall sSkillFindTargetInRange(D2SkillStrc * pSkill, ::UNIT *
     nFindFlags = pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0] ? 0x3002 : 0x2003;
     UNITFINDTEST nfpUnitTest = 0;
     eD2Skills eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\GAME\\Select.cpp", 0x301);
-    if (eSkillId == SKILL_IronGolem) {
+    if (eSkillId == SKILL_IRONGOLEM) {
       if (pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
         int32_t nItemClassId = UnitGetClass(pUnit);
         bHitTest = D2Common::ITEMS::Items::GetBitFieldAnd0x02(nItemClassId);

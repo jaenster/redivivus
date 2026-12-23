@@ -28,8 +28,8 @@ UNIT * FindMonster(uint32_t nGuid) {
 // points, which nothing clamps until the monster regenerates.
 void CheckMonsterSound(UNIT * pUnit) {
     CHECK(D2Common::Units::UnitGetRoom(pUnit) != nullptr);
-    const int nHp = Stat(pUnit, UNITSTAT_hitpoints);
-    const int nMax = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_maxhp, 0);
+    const int nHp = Stat(pUnit, STATS_HITPOINTS);
+    const int nMax = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_MAXHP, 0);
     CHECK(nHp >= 0);
     CHECK(nHp <= nMax);
     if (nHp == 0 && nMax > 0) {
@@ -84,10 +84,10 @@ SweepResult Sweep(Arena & tArena, int nDistance, int nLifePercent, int nFrames, 
         }
         tResult.nSpawned++;
         const uint32_t nGuid = pMon->dwId;
-        if (nLifePercent < 100 && Stat(pMon, UNITSTAT_maxhp) > 0) {
-            const int nMax = Stat(pMon, UNITSTAT_maxhp);
+        if (nLifePercent < 100 && Stat(pMon, STATS_MAXHP) > 0) {
+            const int nMax = Stat(pMon, STATS_MAXHP);
             int32_t nHp = (int32_t)((int64_t)nMax * nLifePercent / 100);
-            D2Common::Stats::StatsEx::SetUnitStat(pMon, UNITSTAT_hitpoints, nHp < 0x100 ? 0x100 : nHp, 0);
+            D2Common::Stats::StatsEx::SetUnitStat(pMon, STATS_HITPOINTS, nHp < 0x100 ? 0x100 : nHp, 0);
         }
         bool bActed = false;
         bool bHurt = false;
@@ -98,7 +98,7 @@ SweepResult Sweep(Arena & tArena, int nDistance, int nLifePercent, int nFrames, 
                 break;
             }
             bActed = bActed || p->eAnimMode.eMonsterMode != MMODE_NEUTRAL;
-            bHurt = bHurt || Stat(tArena.Player(), UNITSTAT_hitpoints) < kSturdyHp;
+            bHurt = bHurt || Stat(tArena.Player(), STATS_HITPOINTS) < kSturdyHp;
             if (i % 16 == 15) {
                 CheckMonsterSound(p);
             }

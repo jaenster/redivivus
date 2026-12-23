@@ -118,10 +118,10 @@ static __attribute__((noinline)) int __stdcall ParseBinField(short * pOutMapping
     D2BinFieldInputStrc* pFieldCheck = pBinFieldInput;
     if (pFieldCheck->eType != FIELDTYPE_END) {
       do {
-        if (pFieldCheck->eType == FIELDTYPE_BOOL) {
+        if (pFieldCheck->eType == EXCEL_TYPE_BYTE_OR) {
           for (uint32_t nBoolIndex = 1; nBoolIndex < pFieldCheck->nSize; nBoolIndex++) {
             pFieldCheck++;
-            if (pFieldCheck->eType != FIELDTYPE_BOOL) {
+            if (pFieldCheck->eType != EXCEL_TYPE_BYTE_OR) {
               ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0xc4);
               exit(-1);
             }
@@ -812,7 +812,7 @@ void __stdcall ParseDataAndPutIntoStructure(D2BinFieldExcelStrc * pBinFieldExcel
           case FIELDTYPE_INT:
           case FIELDTYPE_SHORT:
           case FIELDTYPE_CHAR:
-          case FIELDTYPE_BOOL:
+          case EXCEL_TYPE_BYTE_OR:
           case FIELDTYPE_BYTE:
           case FIELDTYPE_UINT:
           case FIELDTYPE_BIT: {
@@ -839,7 +839,7 @@ void __stdcall ParseDataAndPutIntoStructure(D2BinFieldExcelStrc * pBinFieldExcel
               case FIELDTYPE_BYTE:
                 *pDst = (char)nValue;
                 break;
-              case FIELDTYPE_BOOL:
+              case EXCEL_TYPE_BYTE_OR:
                 if (pCellStart + 1 != pCursor) {
                   *pDst = (char)nValue;
                 }
@@ -921,7 +921,7 @@ void __stdcall ParseDataAndPutIntoStructure(D2BinFieldExcelStrc * pBinFieldExcel
           case FIELDTYPE_CHAR:
             *pDst = 0;
             break;
-          case FIELDTYPE_BOOL:
+          case EXCEL_TYPE_BYTE_OR:
             *pDst = 0;
             break;
           case FIELDTYPE_BYTE:

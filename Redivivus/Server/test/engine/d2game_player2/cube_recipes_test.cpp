@@ -30,7 +30,7 @@ struct Cube {
     UNIT * pCube = nullptr;
     Cube() {
         if (tHero.pPlayer) {
-            SetStat(tHero.pPlayer, UNITSTAT_level, 60);
+            SetStat(tHero.pPlayer, STATS_LEVEL, 60);
             pCube = GiveItem(tHero.pPlayer, "box", 0, 0);
         }
     }
@@ -214,7 +214,7 @@ TEST_CASE("d2game player: cube a crafting recipe makes a crafted item with its r
     REQUIRE(pOut != nullptr);
     CHECK(pOut->nClassId == ClassIdOf("rin"));
     CHECK(CItems::GetItemQuality(pOut) == QUALITY_CRAFTED);
-    const int32_t nThorns = Stat(pOut, UNITSTAT_item_attackertakesdamage);
+    const int32_t nThorns = Stat(pOut, STATS_ITEM_ATTACKERTAKESDAMAGE);
     CHECK(nThorns >= 3);
     CHECK(nThorns <= 6);
 }
@@ -251,9 +251,9 @@ TEST_CASE("d2game player: cube Ort repairs a weapon that is not ethereal") {
         REQUIRE(c.Ok());
         UNIT * pSword = c.Put("lsd");
         REQUIRE(pSword != nullptr);
-        const int32_t nMax = Stat(pSword, UNITSTAT_maxdurability);
+        const int32_t nMax = Stat(pSword, STATS_MAXDURABILITY);
         REQUIRE(nMax > 1);
-        SetStat(pSword, UNITSTAT_durability, 1);
+        SetStat(pSword, STATS_DURABILITY, 1);
         if (nForm == 2) {
             CItems::EditItemDataItemFlag(pSword, ITEM_FLAG_ETHEREAL, 1);
         }
@@ -263,14 +263,14 @@ TEST_CASE("d2game player: cube Ort repairs a weapon that is not ethereal") {
         }
         c.Transmute();
         if (nForm == 2) {
-            CHECK(Stat(pSword, UNITSTAT_durability) == 1);
+            CHECK(Stat(pSword, STATS_DURABILITY) == 1);
             CHECK(c.Contents().size() == 2);
         } else {
             // useitem hands back the same item as a new unit.
             UNIT * pOut = c.Only();
             REQUIRE(pOut != nullptr);
             CHECK(pOut->nClassId == ClassIdOf("lsd"));
-            CHECK(Stat(pOut, UNITSTAT_durability) == nMax);
+            CHECK(Stat(pOut, STATS_DURABILITY) == nMax);
         }
     }
 }

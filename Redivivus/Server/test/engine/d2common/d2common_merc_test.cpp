@@ -237,16 +237,16 @@ TEST_CASE("d2common: revive cost is level^2 / 2 * 15, at most 50000") {
     D2cScope tScope;
     UNIT * pUnit = D2cSpawnMonster(271, 0, 0);
     REQUIRE(pUnit != nullptr);
-    const int32_t nLevel = D2cStat(pUnit, UNITSTAT_level);
-    SE::SetUnitStat(pUnit, UNITSTAT_level, 10, 0);
+    const int32_t nLevel = D2cStat(pUnit, STATS_LEVEL);
+    SE::SetUnitStat(pUnit, STATS_LEVEL, 10, 0);
     CHECK(Merc::GetReviveCost(pUnit) == 750);
-    SE::SetUnitStat(pUnit, UNITSTAT_level, 11, 0);
+    SE::SetUnitStat(pUnit, STATS_LEVEL, 11, 0);
     CHECK(Merc::GetReviveCost(pUnit) == 60 * 15);  // 121 / 2 = 60
-    SE::SetUnitStat(pUnit, UNITSTAT_level, 81, 0);
+    SE::SetUnitStat(pUnit, STATS_LEVEL, 81, 0);
     CHECK(Merc::GetReviveCost(pUnit) == 49200);
-    SE::SetUnitStat(pUnit, UNITSTAT_level, 82, 0);
+    SE::SetUnitStat(pUnit, STATS_LEVEL, 82, 0);
     CHECK(Merc::GetReviveCost(pUnit) == 50000);
-    SE::SetUnitStat(pUnit, UNITSTAT_level, nLevel, 0);
+    SE::SetUnitStat(pUnit, STATS_LEVEL, nLevel, 0);
 }
 
 TEST_CASE("d2common: RollMercStats picks a hireling.txt row and levels it to the buyer") {
@@ -254,11 +254,11 @@ TEST_CASE("d2common: RollMercStats picks a hireling.txt row and levels it to the
     D2cScope tScope;
     UNIT * pBuyer = D2cSpawnMonster(0, 0, 0);
     REQUIRE(pBuyer != nullptr);
-    const int32_t nSavedLevel = D2cStat(pBuyer, UNITSTAT_level);
+    const int32_t nSavedLevel = D2cStat(pBuyer, STATS_LEVEL);
     // hireling.txt expansion act 1 normal at its first level (3): Rogue Scouts id 0 (gold 100) and 1 (150).
     bool aSeen[2] = {false, false};
     for (int nBuyerLevel : {1, 30}) {
-        SE::SetUnitStat(pBuyer, UNITSTAT_level, nBuyerLevel, 0);
+        SE::SetUnitStat(pBuyer, STATS_LEVEL, nBuyerLevel, 0);
         for (int nSeed = 1; nSeed <= 40; nSeed++) {
             CAPTURE(nBuyerLevel);
             CAPTURE(nSeed);
@@ -319,7 +319,7 @@ TEST_CASE("d2common: RollMercStats picks a hireling.txt row and levels it to the
     // hireling.txt has no act 4 hirelings.
     D2HirelingHireData t;
     CHECK(Merc::RollMercStats(1, pBuyer, 5, 3, 0, &t) == 0);
-    SE::SetUnitStat(pBuyer, UNITSTAT_level, nSavedLevel, 0);
+    SE::SetUnitStat(pBuyer, STATS_LEVEL, nSavedLevel, 0);
 }
 
 TEST_CASE("d2common: a monster's sequence skill gives its monseq frames and events") {

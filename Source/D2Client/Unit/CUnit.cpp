@@ -795,19 +795,19 @@ BOOL __fastcall PlayerCanBeInterrupted(::UNIT * pUnit, D2SkillStrc * pSkill) {
       case PMODE_SEQUENCE:
         return sSkillIsSequenceInputReady(pUnit, pSkill);
       case PMODE_SKILL1:
-        if (UnitGetClass(pUnit) == CLASS_PALADIN) {
+        if (UnitGetClass(pUnit) == PLAYERCLASS_PALADIN) {
           return 0;
         }
       break;
       case PMODE_SKILL2:
-        if (UnitGetClass(pUnit) == CLASS_ASSASSIN) {
+        if (UnitGetClass(pUnit) == PLAYERCLASS_ASSASSIN) {
           return 0;
         }
       break;
       case PMODE_SKILL3:
 
       case PMODE_SKILL4:
-        if (UnitGetClass(pUnit) == CLASS_BARBARIAN || UnitGetClass(pUnit) == CLASS_ASSASSIN || UnitGetClass(pUnit) == CLASS_DRUID) {
+        if (UnitGetClass(pUnit) == PLAYERCLASS_BARBARIAN || UnitGetClass(pUnit) == PLAYERCLASS_ASSASSIN || UnitGetClass(pUnit) == PLAYERCLASS_DRUID) {
           return 0;
         }
       break;
@@ -1054,9 +1054,9 @@ static ::UNIT * sIterateUntilWarp(int * pUnit) {
 
 // 1.14d mac: 0010007e
 uint16_t * __fastcall RoomGetWarpDestinationName(ROOM * pRoom, ::UNIT * pWarpUnit) {
-    eD2LevelId eDestLevel = !pWarpUnit ? ~LEVEL_None : UnitGetClass(pWarpUnit);
+    eD2LevelId eDestLevel = !pWarpUnit ? ~LEVEL_ID_NONE : UnitGetClass(pWarpUnit);
     eDestLevel = D2Common::DUNGEON::Dungeon::GetWarpDestinationLevel(pRoom, eDestLevel);
-    if (eDestLevel != LEVEL_None) {
+    if (eDestLevel != LEVEL_ID_NONE) {
       D2LevelsTxt* pLevelsTxt;
       pLevelsTxt = D2Common::DATATBLS::LvlTbls::LevelsGetLine(eDestLevel);
       return pLevelsTxt->wszLevelWarp;
@@ -1241,10 +1241,10 @@ static uint32_t __stdcall sIsItemInAnyInventory(::UNIT * pExcludeUnit, ::UNIT * 
 static inline void PlayOverlaySound(::UNIT * pUnit, eOverlayId eOverlay) {
     switch (eOverlay) {
       case OVERLAY_steallife:
-        Sound::SoundPlaySound(SOUND_EXPLOSION_MEDIUM_3, pUnit, 0, 0, 0);
+        Sound::SoundPlaySound(ESOUND_EXPLOSION_MEDIUM_3, pUnit, 0, 0, 0);
         break;
       case OVERLAY_stealmana:
-        Sound::SoundPlaySound(SOUND_EXPLOSION_LARGE_1, pUnit, 0, 0, 0);
+        Sound::SoundPlaySound(ESOUND_EXPLOSION_LARGE_1, pUnit, 0, 0, 0);
         break;
     }
 }

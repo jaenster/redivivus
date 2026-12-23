@@ -205,7 +205,7 @@ TEST_CASE("d2game player: running in town costs no stamina and needs some to sta
     ::SGAMEDATA * pGame = tPlayer.pGame;
     UNIT * pUnit = tPlayer.pUnit;
     Modes::PlrModesSetIdleMode(pGame, pUnit, PMODE_NEUTRAL, 0, 0);
-    const int32_t nStamina = Stat(pUnit, UNITSTAT_stamina);
+    const int32_t nStamina = Stat(pUnit, STATS_STAMINA);
     REQUIRE(nStamina > 0);
     POINT tTarget = {0, 0};
     REQUIRE(StartWalk(pGame, pUnit, kRun, tTarget));
@@ -214,14 +214,14 @@ TEST_CASE("d2game player: running in town costs no stamina and needs some to sta
         Modes::PlrModesProcessPlayerMode(pGame, pUnit, 0, 0);
     }
     // sPlrModesDrainStamina returns at once in town.
-    CHECK(Stat(pUnit, UNITSTAT_stamina) == nStamina);
+    CHECK(Stat(pUnit, STATS_STAMINA) == nStamina);
     Modes::PlrModesSetIdleMode(pGame, pUnit, PMODE_NEUTRAL, 0, 0);
     // Without stamina a run becomes a (town) walk.
-    SetStat(pUnit, UNITSTAT_stamina, 0);
+    SetStat(pUnit, STATS_STAMINA, 0);
     REQUIRE(StartWalk(pGame, pUnit, kRun, tTarget));
     CHECK(UnitGetMode(pUnit) == kTownWalk);
     Modes::PlrModesSetIdleMode(pGame, pUnit, PMODE_NEUTRAL, 0, 0);
-    SetStat(pUnit, UNITSTAT_stamina, nStamina);
+    SetStat(pUnit, STATS_STAMINA, nStamina);
 }
 
 TEST_CASE("d2game player: StartModeID needs a target and the mode table dispatches block and get hit") {
@@ -283,63 +283,63 @@ TEST_CASE("d2game player: periodic regeneration of life, stamina and mana") {
     const int32_t nMaxStamina = StatsEx::GetMaxStaminaFromUnit(pUnit);
     REQUIRE(nMaxHp == 40 << 8);
     REQUIRE(nMaxStamina == 74 << 8);
-    SetStat(pUnit, UNITSTAT_hitpoints, 20 << 8);
-    SetStat(pUnit, UNITSTAT_hpregen, 1 << 8);
-    SetStat(pUnit, UNITSTAT_last_sent_hp_pct, 0);
-    SetStat(pUnit, UNITSTAT_stamina, 0);
-    SetStat(pUnit, UNITSTAT_mana, 0);
+    SetStat(pUnit, STATS_HITPOINTS, 20 << 8);
+    SetStat(pUnit, STATS_HPREGEN, 1 << 8);
+    SetStat(pUnit, STATS_LAST_SENT_HP_PCT, 0);
+    SetStat(pUnit, STATS_STAMINA, 0);
+    SetStat(pUnit, STATS_MANA, 0);
     Modes::PlrModesPeriodicStatRegen(pGame, pUnit, 0, 0);
     // Life: one point of hpregen; the 7-bit percent 21 * 128 / 40 = 67 is sent (more than 4 off).
-    CHECK(Stat(pUnit, UNITSTAT_hitpoints) == 21 << 8);
-    CHECK(Stat(pUnit, UNITSTAT_last_sent_hp_pct) == 67);
+    CHECK(Stat(pUnit, STATS_HITPOINTS) == 21 << 8);
+    CHECK(Stat(pUnit, STATS_LAST_SENT_HP_PCT) == 67);
     CHECK(Modes::PlrModesGetHpPercent128(pUnit) == 67);
     // Stamina standing in town: max >> 8 per tick.
-    CHECK(Stat(pUnit, UNITSTAT_stamina) == nMaxStamina >> 8);
+    CHECK(Stat(pUnit, STATS_STAMINA) == nMaxStamina >> 8);
     // Mana: max / (CharStats ManaRegen * 25), at least 1.
     const D2CharStatsTxt * pCharStats = D2Common::ITEMS::Items::sgptDataTable->pTxtCharStats + 1;
     int32_t nManaTick = nMaxMana / (pCharStats->ManaRegen * 25);
     if (nManaTick < 1) {
         nManaTick = 1;
     }
-    CHECK(Stat(pUnit, UNITSTAT_mana) == nManaTick);
+    CHECK(Stat(pUnit, STATS_MANA) == nManaTick);
     // The next tick changes the percent by 3 (70): not resent.
     Modes::PlrModesPeriodicStatRegen(pGame, pUnit, 0, 0);
-    CHECK(Stat(pUnit, UNITSTAT_hitpoints) == 22 << 8);
-    CHECK(Stat(pUnit, UNITSTAT_last_sent_hp_pct) == 67);
-    CHECK(Stat(pUnit, UNITSTAT_stamina) == 2 * (nMaxStamina >> 8));
+    CHECK(Stat(pUnit, STATS_HITPOINTS) == 22 << 8);
+    CHECK(Stat(pUnit, STATS_LAST_SENT_HP_PCT) == 67);
+    CHECK(Stat(pUnit, STATS_STAMINA) == 2 * (nMaxStamina >> 8));
     // Regeneration stops at the maximum.
-    SetStat(pUnit, UNITSTAT_hitpoints, nMaxHp - 0x10);
-    SetStat(pUnit, UNITSTAT_stamina, nMaxStamina - 1);
-    SetStat(pUnit, UNITSTAT_mana, nMaxMana - 1);
+    SetStat(pUnit, STATS_HITPOINTS, nMaxHp - 0x10);
+    SetStat(pUnit, STATS_STAMINA, nMaxStamina - 1);
+    SetStat(pUnit, STATS_MANA, nMaxMana - 1);
     Modes::PlrModesPeriodicStatRegen(pGame, pUnit, 0, 0);
-    CHECK(Stat(pUnit, UNITSTAT_hitpoints) == nMaxHp);
-    CHECK(Stat(pUnit, UNITSTAT_stamina) == nMaxStamina);
-    CHECK(Stat(pUnit, UNITSTAT_mana) == nMaxMana);
+    CHECK(Stat(pUnit, STATS_HITPOINTS) == nMaxHp);
+    CHECK(Stat(pUnit, STATS_STAMINA) == nMaxStamina);
+    CHECK(Stat(pUnit, STATS_MANA) == nMaxMana);
     CHECK(Modes::PlrModesGetHpPercent128(pUnit) == 0x80);
     // A negative regeneration never takes life below one point (0x100).
-    SetStat(pUnit, UNITSTAT_hitpoints, 1 << 8);
-    SetStat(pUnit, UNITSTAT_hpregen, -(4 << 8));
+    SetStat(pUnit, STATS_HITPOINTS, 1 << 8);
+    SetStat(pUnit, STATS_HPREGEN, -(4 << 8));
     Modes::PlrModesPeriodicStatRegen(pGame, pUnit, 0, 0);
-    CHECK(Stat(pUnit, UNITSTAT_hitpoints) == 0x100);
+    CHECK(Stat(pUnit, STATS_HITPOINTS) == 0x100);
     // The bonus scales the stamina tick: +100% doubles it.
-    SetStat(pUnit, UNITSTAT_hpregen, 0);
-    SetStat(pUnit, UNITSTAT_stamina, 0);
-    SetStat(pUnit, UNITSTAT_staminarecoverybonus, 100);
+    SetStat(pUnit, STATS_HPREGEN, 0);
+    SetStat(pUnit, STATS_STAMINA, 0);
+    SetStat(pUnit, STATS_STAMINARECOVERYBONUS, 100);
     Modes::PlrModesPeriodicStatRegen(pGame, pUnit, 0, 0);
-    CHECK(Stat(pUnit, UNITSTAT_stamina) == 2 * (nMaxStamina >> 8));
-    SetStat(pUnit, UNITSTAT_staminarecoverybonus, 0);
+    CHECK(Stat(pUnit, STATS_STAMINA) == 2 * (nMaxStamina >> 8));
+    SetStat(pUnit, STATS_STAMINARECOVERYBONUS, 0);
     // A walking player recovers at half the rate (shift 9), a dead one not at all.
-    SetStat(pUnit, UNITSTAT_stamina, 0x100);
+    SetStat(pUnit, STATS_STAMINA, 0x100);
     D2Common::Units::ChangeAnimMode(pUnit, kTownWalk);
     Modes::PlrModesPeriodicStatRegen(pGame, pUnit, 0, 0);
-    CHECK(Stat(pUnit, UNITSTAT_stamina) == 0x100 + (nMaxStamina >> 9));
+    CHECK(Stat(pUnit, STATS_STAMINA) == 0x100 + (nMaxStamina >> 9));
     D2Common::Units::ChangeAnimMode(pUnit, kDead);
     Modes::PlrModesPeriodicStatRegen(pGame, pUnit, 0, 0);
-    CHECK(Stat(pUnit, UNITSTAT_stamina) == 0x100 + (nMaxStamina >> 9));
+    CHECK(Stat(pUnit, STATS_STAMINA) == 0x100 + (nMaxStamina >> 9));
     // Attacking recovers nothing unless the bonus is 1000% or more.
     D2Common::Units::ChangeAnimMode(pUnit, kAttack1);
     Modes::PlrModesPeriodicStatRegen(pGame, pUnit, 0, 0);
-    CHECK(Stat(pUnit, UNITSTAT_stamina) == 0x100 + (nMaxStamina >> 9));
+    CHECK(Stat(pUnit, STATS_STAMINA) == 0x100 + (nMaxStamina >> 9));
     Modes::PlrModesSetIdleMode(pGame, pUnit, PMODE_NEUTRAL, 0, 0);
     Modes::PlrModesRemoveExpiredStatLists(pGame, pUnit, 0, 0);
     CHECK(Modes::PlrModesGetHpPercent128(nullptr) == 0x80);
@@ -496,21 +496,21 @@ TEST_CASE("d2game player: without mana regeneration only manarecovery counts, an
     ::SGAMEDATA * pGame = tPlayer.pGame;
     UNIT * pUnit = tPlayer.pUnit;
     Modes::PlrModesSetIdleMode(pGame, pUnit, PMODE_NEUTRAL, 0, 0);
-    // sPlrModesRegenMana: UNIT_STATE_NOMANAREGEN skips the CharStats.txt part; UNITSTAT_manarecovery is
+    // sPlrModesRegenMana: UNIT_STATE_NOMANAREGEN skips the CharStats.txt part; STATS_MANARECOVERY is
     // added either way, and the result is clamped to [-mana, max - mana].
     D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_NOMANAREGEN, 1);
-    SetStat(pUnit, UNITSTAT_mana, 0x200);
+    SetStat(pUnit, STATS_MANA, 0x200);
     Modes::PlrModesPeriodicStatRegen(pGame, pUnit, 0, 0);
-    CHECK(Stat(pUnit, UNITSTAT_mana) == 0x200);
-    SetStat(pUnit, UNITSTAT_manarecovery, 5);
+    CHECK(Stat(pUnit, STATS_MANA) == 0x200);
+    SetStat(pUnit, STATS_MANARECOVERY, 5);
     Modes::PlrModesPeriodicStatRegen(pGame, pUnit, 0, 0);
-    CHECK(Stat(pUnit, UNITSTAT_mana) == 0x205);
-    SetStat(pUnit, UNITSTAT_manarecovery, -(10 << 8));
+    CHECK(Stat(pUnit, STATS_MANA) == 0x205);
+    SetStat(pUnit, STATS_MANARECOVERY, -(10 << 8));
     Modes::PlrModesPeriodicStatRegen(pGame, pUnit, 0, 0);
-    CHECK(Stat(pUnit, UNITSTAT_mana) == 0);
+    CHECK(Stat(pUnit, STATS_MANA) == 0);
     Modes::PlrModesPeriodicStatRegen(pGame, pUnit, 0, 0);
-    CHECK(Stat(pUnit, UNITSTAT_mana) == 0);
-    SetStat(pUnit, UNITSTAT_manarecovery, 0);
+    CHECK(Stat(pUnit, STATS_MANA) == 0);
+    SetStat(pUnit, STATS_MANARECOVERY, 0);
     D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_NOMANAREGEN, 0);
     // With regeneration back the tick is max / (ManaRegen * 25), raised by manarecoverybonus:
     // +100% doubles it (D2ApplyPercent(base, 200, 100)).
@@ -520,8 +520,8 @@ TEST_CASE("d2game player: without mana regeneration only manarecovery counts, an
     if (nBase < 1) {
         nBase = 1;
     }
-    SetStat(pUnit, UNITSTAT_manarecoverybonus, 100);
+    SetStat(pUnit, STATS_MANARECOVERYBONUS, 100);
     Modes::PlrModesPeriodicStatRegen(pGame, pUnit, 0, 0);
-    CHECK(Stat(pUnit, UNITSTAT_mana) == 2 * nBase);
-    SetStat(pUnit, UNITSTAT_manarecoverybonus, 0);
+    CHECK(Stat(pUnit, STATS_MANA) == 2 * nBase);
+    SetStat(pUnit, STATS_MANARECOVERYBONUS, 0);
 }

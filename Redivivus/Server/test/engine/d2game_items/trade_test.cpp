@@ -94,10 +94,10 @@ TEST_CASE("d2game items: a trade request links both players and the accept opens
 TEST_CASE("d2game items: an accepted trade moves the offered item and gold across") {
     ITEMS_TEST_REQUIRE_TOWN();
     Pair tPair;
-    SetStat(tPair.A(), UNITSTAT_level, 20);
-    SetStat(tPair.B(), UNITSTAT_level, 20);
-    SetStat(tPair.A(), UNITSTAT_gold, 1000);
-    SetStat(tPair.B(), UNITSTAT_gold, 2000);
+    SetStat(tPair.A(), STATS_LEVEL, 20);
+    SetStat(tPair.B(), STATS_LEVEL, 20);
+    SetStat(tPair.A(), STATS_GOLD, 1000);
+    SetStat(tPair.B(), STATS_GOLD, 2000);
     UNIT * pCap = GiveItem(tPair.A(), "cap", 0, 0);
     REQUIRE(pCap != nullptr);
     tPair.Open();
@@ -109,12 +109,12 @@ TEST_CASE("d2game items: an accepted trade moves the offered item and gold acros
     Flush(tPair.B());
     Trade::ClickButton(Town().pGame, tPair.A(), kAcceptTrade, 0);
     CHECK(Data(tPair.A())->dwTradeState == 4);
-    CHECK(Stat(tPair.B(), UNITSTAT_gold) == 2000);
+    CHECK(Stat(tPair.B(), STATS_GOLD) == 2000);
     CHECK(Owns(tPair.A(), pCap));
     Trade::ClickButton(Town().pGame, tPair.B(), kAcceptTrade, 0);
     // Gold is conserved: 500 left B and reached A.
-    CHECK(Stat(tPair.A(), UNITSTAT_gold) == 1500);
-    CHECK(Stat(tPair.B(), UNITSTAT_gold) == 1500);
+    CHECK(Stat(tPair.A(), STATS_GOLD) == 1500);
+    CHECK(Stat(tPair.B(), STATS_GOLD) == 1500);
     CHECK(CountItems(tPair.A(), ClassIdOf("cap")) == 0);
     CHECK(CountItems(tPair.B(), ClassIdOf("cap")) == 1);
 }
@@ -123,36 +123,36 @@ TEST_CASE("d2game items: gold offered in a trade is capped at the receiver's pac
     ITEMS_TEST_REQUIRE_TOWN();
     Pair tPair;
     // A at level 1 carries at most 1 x 10000.
-    SetStat(tPair.A(), UNITSTAT_level, 1);
-    SetStat(tPair.B(), UNITSTAT_level, 30);
-    SetStat(tPair.A(), UNITSTAT_gold, 9000);
-    SetStat(tPair.B(), UNITSTAT_gold, 50000);
+    SetStat(tPair.A(), STATS_LEVEL, 1);
+    SetStat(tPair.B(), STATS_LEVEL, 30);
+    SetStat(tPair.A(), STATS_GOLD, 9000);
+    SetStat(tPair.B(), STATS_GOLD, 50000);
     tPair.Open();
     Trade::ClickButton(Town().pGame, tPair.B(), kOfferGold, 5000);
     REQUIRE(Data(tPair.B())->hTrade != nullptr);
     CHECK(Data(tPair.B())->hTrade->nGoldOffered == 1000);
     tPair.BothAccept();
-    CHECK(Stat(tPair.A(), UNITSTAT_gold) == 10000);
-    CHECK(Stat(tPair.B(), UNITSTAT_gold) == 49000);
+    CHECK(Stat(tPair.A(), STATS_GOLD) == 10000);
+    CHECK(Stat(tPair.B(), STATS_GOLD) == 49000);
 }
 
 TEST_CASE("d2game items: offering more gold than carried cancels the trade") {
     ITEMS_TEST_REQUIRE_TOWN();
     Pair tPair;
-    SetStat(tPair.B(), UNITSTAT_level, 30);
-    SetStat(tPair.B(), UNITSTAT_gold, 100);
+    SetStat(tPair.B(), STATS_LEVEL, 30);
+    SetStat(tPair.B(), STATS_GOLD, 100);
     tPair.Open();
     Trade::ClickButton(Town().pGame, tPair.B(), kOfferGold, 101);
     CHECK(Data(tPair.A())->dwTradeState != 3);
     CHECK(Data(tPair.B())->dwTradeState != 3);
-    CHECK(Stat(tPair.B(), UNITSTAT_gold) == 100);
+    CHECK(Stat(tPair.B(), STATS_GOLD) == 100);
 }
 
 TEST_CASE("d2game items: cancelling a trade returns the offered item to its owner") {
     ITEMS_TEST_REQUIRE_TOWN();
     Pair tPair;
-    SetStat(tPair.B(), UNITSTAT_level, 30);
-    SetStat(tPair.B(), UNITSTAT_gold, 3000);
+    SetStat(tPair.B(), STATS_LEVEL, 30);
+    SetStat(tPair.B(), STATS_GOLD, 3000);
     UNIT * pCap = GiveItem(tPair.A(), "cap", 0, 0);
     REQUIRE(pCap != nullptr);
     tPair.Open();
@@ -163,7 +163,7 @@ TEST_CASE("d2game items: cancelling a trade returns the offered item to its owne
     Trade::ClickButton(Town().pGame, tPair.A(), kCancel, 0);
     CHECK(Data(tPair.A())->dwTradeState != 3);
     CHECK(Data(tPair.B())->dwTradeState != 3);
-    CHECK(Stat(tPair.B(), UNITSTAT_gold) == 3000);
+    CHECK(Stat(tPair.B(), STATS_GOLD) == 3000);
     CHECK(CountItems(tPair.A(), ClassIdOf("cap")) == 1);
     CHECK(CountItems(tPair.B(), ClassIdOf("cap")) == 0);
     for (UNIT * p = Inv::GetFirstItem(InvOf(tPair.A())); p; p = Inv::GetNextItem(p)) {

@@ -118,8 +118,8 @@ TEST_CASE("skills3: IsSkillEquipped finds the skill on either hand and nowhere e
     SkSrv::SelectSkill(pUnit, 1, (eD2Skills)kChargedBolt, (uint32_t)-1);
     CHECK(SkSrv::IsSkillEquipped(pUnit, (eD2Skills)kChargedBolt));
     CHECK(SkSrv::IsSkillEquipped(pUnit, (eD2Skills)kFireBolt));
-    SkSrv::SelectSkill(pUnit, 0, SKILL_Attack, (uint32_t)-1);
-    SkSrv::SelectSkill(pUnit, 1, SKILL_Attack, (uint32_t)-1);
+    SkSrv::SelectSkill(pUnit, 0, SKILL_ATTACK, (uint32_t)-1);
+    SkSrv::SelectSkill(pUnit, 1, SKILL_ATTACK, (uint32_t)-1);
     CHECK_FALSE(SkSrv::IsSkillEquipped(pUnit, (eD2Skills)kFireBolt));
     CHECK_FALSE(SkSrv::IsSkillEquipped(pUnit, (eD2Skills)kChargedBolt));
 }
@@ -145,14 +145,14 @@ TEST_CASE("skills3: SetPeriodicStatOrSkillTimer sets the next perdelay frame for
     REQUIRE(tPlayer.Ok());
     UNIT * pUnit = tPlayer.Unit();
     ::SGAMEDATA * pGame = Game();
-    SkSrv::SetSkill(pUnit, SKILL_Might, 3, 1);
+    SkSrv::SetSkill(pUnit, SKILL_MIGHT, 3, 1);
     D2Game::GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_PERIODICSKILLS, -1);
-    const int nPerDelay = Calc(pUnit, SkillTxt(SKILL_Might)->perdelay, SKILL_Might, 3);
+    const int nPerDelay = Calc(pUnit, SkillTxt(SKILL_MIGHT)->perdelay, SKILL_MIGHT, 3);
     const int nExpect = PeriodicFrame((int)pGame->dwGameFrame, nPerDelay);
     // Might carries the aura flag (skills.txt aura=1), so 0x0056ce70 sets the timer.
-    CHECK(SkSrv::SetPeriodicStatOrSkillTimer(pGame, pUnit, 7, SKILL_Might, 3, 0) == 1);
+    CHECK(SkSrv::SetPeriodicStatOrSkillTimer(pGame, pUnit, 7, SKILL_MIGHT, 3, 0) == 1);
     CHECK((int)D2Game::GAME::Event::GetTimerFrame(pGame, pUnit, UNITEVENTCALLBACK_PERIODICSTATS) == nExpect);
-    CHECK(SkSrv::SetPeriodicStatOrSkillTimer(pGame, pUnit, 7, SKILL_Might, 3, 1) == 1);
+    CHECK(SkSrv::SetPeriodicStatOrSkillTimer(pGame, pUnit, 7, SKILL_MIGHT, 3, 1) == 1);
     CHECK((int)D2Game::GAME::Event::GetTimerFrame(pGame, pUnit, UNITEVENTCALLBACK_PERIODICSKILLS) == nExpect);
     D2Game::GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_PERIODICSTATS, 7);
     D2Game::GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_PERIODICSKILLS, -1);
@@ -170,9 +170,9 @@ TEST_CASE("skills3: PeriodicStatsCallback drops its timer once the item aura is 
     UNIT * pUnit = tPlayer.Unit();
     ::SGAMEDATA * pGame = Game();
     // 0x0056fe40: with no item_aura stat of the skill the timer keyed by the owner GUID goes.
-    D2Game::GAME::Event::SetEvent(pGame, pUnit, UNITEVENTCALLBACK_PERIODICSTATS, (int)pGame->dwGameFrame + 50, 11, SKILL_Might);
+    D2Game::GAME::Event::SetEvent(pGame, pUnit, UNITEVENTCALLBACK_PERIODICSTATS, (int)pGame->dwGameFrame + 50, 11, SKILL_MIGHT);
     REQUIRE(D2Game::GAME::Event::GetTimerFrame(pGame, pUnit, UNITEVENTCALLBACK_PERIODICSTATS) != 0);
-    SkSrv::PeriodicStatsCallback(pGame, pUnit, 11, SKILL_Might);
+    SkSrv::PeriodicStatsCallback(pGame, pUnit, 11, SKILL_MIGHT);
     CHECK(D2Game::GAME::Event::GetTimerFrame(pGame, pUnit, UNITEVENTCALLBACK_PERIODICSTATS) == 0);
     // Smite has no aurastate (-1 in skills.txt): the same.
     REQUIRE(SkillTxt(97)->aurastate < 0);
@@ -182,13 +182,13 @@ TEST_CASE("skills3: PeriodicStatsCallback drops its timer once the item aura is 
     // With item_aura of Might at level 2 it fires the aura and sets the next periodic frame.
     const std::vector<bool> aBefore = States(pUnit);
     d2game_units::UnitScope tScope;
-    StatsEx::SetUnitStat(pUnit, UNITSTAT_item_aura, 2, SKILL_Might);
-    REQUIRE(StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_item_aura, SKILL_Might) == 2);
-    const int nExpect = PeriodicFrame((int)pGame->dwGameFrame, Calc(pUnit, SkillTxt(SKILL_Might)->perdelay, SKILL_Might, 2));
-    SkSrv::PeriodicStatsCallback(pGame, pUnit, 13, SKILL_Might);
+    StatsEx::SetUnitStat(pUnit, STATS_ITEM_AURA, 2, SKILL_MIGHT);
+    REQUIRE(StatsEx::StatsGetCurrentStat(pUnit, STATS_ITEM_AURA, SKILL_MIGHT) == 2);
+    const int nExpect = PeriodicFrame((int)pGame->dwGameFrame, Calc(pUnit, SkillTxt(SKILL_MIGHT)->perdelay, SKILL_MIGHT, 2));
+    SkSrv::PeriodicStatsCallback(pGame, pUnit, 13, SKILL_MIGHT);
     CHECK((int)D2Game::GAME::Event::GetTimerFrame(pGame, pUnit, UNITEVENTCALLBACK_PERIODICSTATS) == nExpect);
     D2Game::GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_PERIODICSTATS, 13);
-    StatsEx::SetUnitStat(pUnit, UNITSTAT_item_aura, 0, SKILL_Might);
+    StatsEx::SetUnitStat(pUnit, STATS_ITEM_AURA, 0, SKILL_MIGHT);
     RestoreStates(pUnit, aBefore);
 }
 
@@ -199,12 +199,12 @@ TEST_CASE("skills3: ApplySkillDelay puts the skill delay state on a player for t
     UNIT * pUnit = tPlayer.Unit();
     ::SGAMEDATA * pGame = Game();
     const std::vector<bool> aBefore = States(pUnit);
-    const int nDelay = Calc(pUnit, SkillTxt(SKILL_FrozenOrb)->delay, SKILL_FrozenOrb, 1);
+    const int nDelay = Calc(pUnit, SkillTxt(SKILL_FROZENORB)->delay, SKILL_FROZENORB, 1);
     // skills.txt gives Frozen Orb a delay (25 frames in 1.14d).
     REQUIRE(nDelay > 0);
     REQUIRE_FALSE(HasState(pUnit, UNIT_STATE_SKILLDELAY));
     // 0x0056f020 -> 0x0056ef90: a UNIT_STATE_SKILLDELAY stat list that expires delay frames from now.
-    SkSrv::ApplySkillDelay(pGame, pUnit, SKILL_FrozenOrb, 1);
+    SkSrv::ApplySkillDelay(pGame, pUnit, SKILL_FROZENORB, 1);
     CHECK(HasState(pUnit, UNIT_STATE_SKILLDELAY));
     D2StatListExStrc * pList = StatsEx::GetStatsByState(pUnit, UNIT_STATE_SKILLDELAY);
     REQUIRE(pList != nullptr);
@@ -215,7 +215,7 @@ TEST_CASE("skills3: ApplySkillDelay puts the skill delay state on a player for t
     d2game_units::UnitScope tScope;
     UNIT * pSkeleton = SpawnNear(pUnit, 0, 3, 0);
     REQUIRE(pSkeleton != nullptr);
-    SkSrv::ApplySkillDelay(pGame, pSkeleton, SKILL_FrozenOrb, 1);
+    SkSrv::ApplySkillDelay(pGame, pSkeleton, SKILL_FROZENORB, 1);
     CHECK_FALSE(HasState(pSkeleton, UNIT_STATE_SKILLDELAY));
     d2game_units::Tick(nDelay + 1);
     CHECK_FALSE(HasState(pUnit, UNIT_STATE_SKILLDELAY));
@@ -231,35 +231,35 @@ TEST_CASE("skills3: SetStateWithCurse lasts Param2 per level and adds Param1 plu
     ::SGAMEDATA * pGame = Game();
     UNIT * pSkeleton = SpawnNear(pUnit, 0, 3, 0);
     REQUIRE(pSkeleton != nullptr);
-    const D2SkillsTxt * pTxt = SkillTxt(SKILL_FetishAura);
+    const D2SkillsTxt * pTxt = SkillTxt(SKILL_FETISHAURA);
     const int nLevel = 4;
     // 0x0056ebe0: duration Param2 * level, value (level - 1) * Param3 + Param1, under the state.
     const int nDuration = pTxt->Param[1] * nLevel;
     const int nValue = (nLevel - 1) * pTxt->Param[2] + pTxt->Param[0];
     REQUIRE(nDuration > 0);
-    const int32_t nRateBefore = Stat(pSkeleton, UNITSTAT_attackrate);
-    SkSrv::SetStateWithCurse(pUnit, pSkeleton, SKILL_FetishAura, nLevel, UNITSTAT_attackrate, UNIT_STATE_FETISHAURA, nullptr);
+    const int32_t nRateBefore = Stat(pSkeleton, STATS_ATTACKRATE);
+    SkSrv::SetStateWithCurse(pUnit, pSkeleton, SKILL_FETISHAURA, nLevel, STATS_ATTACKRATE, UNIT_STATE_FETISHAURA, nullptr);
     REQUIRE(HasState(pSkeleton, UNIT_STATE_FETISHAURA));
     D2StatListExStrc * pList = StatsEx::GetStatsByState(pSkeleton, UNIT_STATE_FETISHAURA);
     REQUIRE(pList != nullptr);
     CHECK(StatsEx::GetExpireFrame(pList) == (int)pGame->dwGameFrame + nDuration);
     CHECK(StatsEx::GetOwnerGUID(pList) == (int32_t)pUnit->dwId);
     CHECK(StatsEx::GetOwnerType(pList) == UNIT_PLAYER);
-    CHECK(Stat(pSkeleton, UNITSTAT_attackrate) == nRateBefore + nValue);
+    CHECK(Stat(pSkeleton, STATS_ATTACKRATE) == nRateBefore + nValue);
     // The same skill and level again only moves the expiry; a lower level is refused.
     d2game_units::Tick(3);
-    SkSrv::SetStateWithCurse(pUnit, pSkeleton, SKILL_FetishAura, nLevel, UNITSTAT_attackrate, UNIT_STATE_FETISHAURA, nullptr);
+    SkSrv::SetStateWithCurse(pUnit, pSkeleton, SKILL_FETISHAURA, nLevel, STATS_ATTACKRATE, UNIT_STATE_FETISHAURA, nullptr);
     CHECK(StatsEx::GetStatsByState(pSkeleton, UNIT_STATE_FETISHAURA) == pList);
     CHECK(StatsEx::GetExpireFrame(pList) == (int)pGame->dwGameFrame + nDuration);
-    SkSrv::SetStateWithCurse(pUnit, pSkeleton, SKILL_FetishAura, nLevel - 1, UNITSTAT_attackrate, UNIT_STATE_FETISHAURA, nullptr);
+    SkSrv::SetStateWithCurse(pUnit, pSkeleton, SKILL_FETISHAURA, nLevel - 1, STATS_ATTACKRATE, UNIT_STATE_FETISHAURA, nullptr);
     CHECK(StatsEx::GetStatsByState(pSkeleton, UNIT_STATE_FETISHAURA) == pList);
-    CHECK(Stat(pSkeleton, UNITSTAT_attackrate) == nRateBefore + nValue);
+    CHECK(Stat(pSkeleton, STATS_ATTACKRATE) == nRateBefore + nValue);
     // A higher level replaces the list.
-    SkSrv::SetStateWithCurse(pUnit, pSkeleton, SKILL_FetishAura, nLevel + 1, UNITSTAT_attackrate, UNIT_STATE_FETISHAURA, nullptr);
-    CHECK(Stat(pSkeleton, UNITSTAT_attackrate) == nRateBefore + nLevel * pTxt->Param[2] + pTxt->Param[0]);
+    SkSrv::SetStateWithCurse(pUnit, pSkeleton, SKILL_FETISHAURA, nLevel + 1, STATS_ATTACKRATE, UNIT_STATE_FETISHAURA, nullptr);
+    CHECK(Stat(pSkeleton, STATS_ATTACKRATE) == nRateBefore + nLevel * pTxt->Param[2] + pTxt->Param[0]);
     d2game_units::Tick(pTxt->Param[1] * (nLevel + 1) + 1);
     CHECK_FALSE(HasState(pSkeleton, UNIT_STATE_FETISHAURA));
-    CHECK(Stat(pSkeleton, UNITSTAT_attackrate) == nRateBefore);
+    CHECK(Stat(pSkeleton, STATS_ATTACKRATE) == nRateBefore);
 }
 
 TEST_CASE("skills3: a curse state set through SetStateWithCurse is cut by curse resistance") {
@@ -271,12 +271,12 @@ TEST_CASE("skills3: a curse state set through SetStateWithCurse is cut by curse 
     ::SGAMEDATA * pGame = Game();
     UNIT * pSkeleton = SpawnNear(pUnit, 0, 3, 0);
     REQUIRE(pSkeleton != nullptr);
-    const D2SkillsTxt * pTxt = SkillTxt(SKILL_FetishAura);
+    const D2SkillsTxt * pTxt = SkillTxt(SKILL_FETISHAURA);
     // Weaken (states.txt curse=1) through the curse branch: curse_resistance 50 halves the duration
     // (D2ApplyPercent(d, 50, 100) taken off), 100 or more refuses the state.
     const int nDuration = pTxt->Param[1] * 2;
-    StatsEx::SetUnitStat(pSkeleton, UNITSTAT_curse_resistance, 50, 0);
-    SkSrv::SetStateWithCurse(pUnit, pSkeleton, SKILL_FetishAura, 2, (eD2UnitStat)~UNITSTAT_strength, UNIT_STATE_WEAKEN, nullptr);
+    StatsEx::SetUnitStat(pSkeleton, STATS_CURSE_RESISTANCE, 50, 0);
+    SkSrv::SetStateWithCurse(pUnit, pSkeleton, SKILL_FETISHAURA, 2, (eD2UnitStat)~STATS_STRENGTH, UNIT_STATE_WEAKEN, nullptr);
     REQUIRE(HasState(pSkeleton, UNIT_STATE_WEAKEN));
     D2StatListExStrc * pList = StatsEx::GetStatsByState(pSkeleton, UNIT_STATE_WEAKEN);
     REQUIRE(pList != nullptr);
@@ -284,8 +284,8 @@ TEST_CASE("skills3: a curse state set through SetStateWithCurse is cut by curse 
     StatsEx::RemoveAndRecalc(pSkeleton, pList);
     StatsEx::FreeStatList(&pList->sStatList);
     D2Common::DATATBLS::ItemStats::SetState(pSkeleton, UNIT_STATE_WEAKEN, 0);
-    StatsEx::SetUnitStat(pSkeleton, UNITSTAT_curse_resistance, 100, 0);
-    SkSrv::SetStateWithCurse(pUnit, pSkeleton, SKILL_FetishAura, 2, (eD2UnitStat)~UNITSTAT_strength, UNIT_STATE_WEAKEN, nullptr);
+    StatsEx::SetUnitStat(pSkeleton, STATS_CURSE_RESISTANCE, 100, 0);
+    SkSrv::SetStateWithCurse(pUnit, pSkeleton, SKILL_FETISHAURA, 2, (eD2UnitStat)~STATS_STRENGTH, UNIT_STATE_WEAKEN, nullptr);
     CHECK_FALSE(HasState(pSkeleton, UNIT_STATE_WEAKEN));
 }
 
@@ -299,8 +299,8 @@ TEST_CASE("skills3: CreateTimedAuraStatList puts the state on the target for the
     UNIT * pSkeleton = SpawnNear(pUnit, 0, 3, 0);
     REQUIRE(pSkeleton != nullptr);
     // 0x00570590: expiry frame + auralencalc, owned by the caster, STATE on the target.
-    const int nLength = Calc(pUnit, SkillTxt(SKILL_Might)->auralencalc, SKILL_Might, 2);
-    D2StatListStrc * pList = SkSrv::CreateTimedAuraStatList(pGame, pUnit, pSkeleton, UNIT_STATE_MIGHT, SKILL_Might, 2);
+    const int nLength = Calc(pUnit, SkillTxt(SKILL_MIGHT)->auralencalc, SKILL_MIGHT, 2);
+    D2StatListStrc * pList = SkSrv::CreateTimedAuraStatList(pGame, pUnit, pSkeleton, UNIT_STATE_MIGHT, SKILL_MIGHT, 2);
     REQUIRE(pList != nullptr);
     CHECK(HasState(pSkeleton, UNIT_STATE_MIGHT));
     D2StatListExStrc * pEx = StatsEx::GetStatsByState(pSkeleton, UNIT_STATE_MIGHT);

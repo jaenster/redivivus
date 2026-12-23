@@ -42,7 +42,7 @@ void __fastcall RemFuncSourceUnit(struct UNIT * pUnit, eD2States eState);
 void __fastcall SetFuncChangeClass(struct UNIT * pUnit, eD2States eState);
 // State removal callback (index 03) invoked when a buff/state expires on a unit. Reads the castoverlay and all four overlay IDs from the D2StatesTxt entry for eState, then calls sStatesRemoveOverlayById three times each for castoverlay, overlay[0], overlay[1] (triple removal, likely for multi-layer overlays), and once each for overlay[2] and overlay[3]. Skips any overlay with a negative (invalid) ID.
 void __fastcall RemFuncBoneArmor(struct UNIT * pUnit, eD2States eState);
-// Bone Armor state update callback. Computes a 3-tier armor tier from current vs. max bone armor values (UNITSTAT_bonearmor/bonearmormax), stores the new tier in shortparam1, then adds or removes tier-keyed overlays via AddOverlayToUnit / sStatesRemoveOverlayById. Called each tick while Bone Armor state is active.
+// Bone Armor state update callback. Computes a 3-tier armor tier from current vs. max bone armor values (STATS_BONEARMOR/bonearmormax), stores the new tier in shortparam1, then adds or removes tier-keyed overlays via AddOverlayToUnit / sStatesRemoveOverlayById. Called each tick while Bone Armor state is active.
 void __fastcall SetFuncBoneArmor(struct UNIT * pUnit, eD2States eState);
 // State-removal overlay cleanup: reads overlay[0..2] from the states.txt row for eState and removes each valid overlay (and overlay+1) from pUnit via sStatesRemoveOverlayById. Called as part of the state removal pipeline (RemFunc slot 5).
 void __fastcall RemFuncCycloneArmor(struct UNIT * pUnit, eD2States eState);
@@ -63,7 +63,7 @@ void __fastcall RemFuncAttached(struct UNIT * pUnit, eD2States eState);
 void __fastcall RemFuncPregnant(struct UNIT * pUnit);
 void __fastcall SetFuncShapeshift(struct UNIT * pUnit, eD2States eState);
 void __fastcall SetFuncRevive(struct UNIT * pUnit, eD2States eState);
-// State overlay update function for Frenzy (state func 16). Reads the Frenzy stack count (UNITSTAT_skill_frenzy) and calculates the maximum overlay count from the skill's calc[1] expression. Iterates overlay ranges from pTxtStates->overlay[0..1] and overlay[2..3], adding the correct overlay for the current stack tier and removing all others, so the visual effect steps proportionally with Frenzy stacks.
+// State overlay update function for Frenzy (state func 16). Reads the Frenzy stack count (STATS_SKILL_FRENZY) and calculates the maximum overlay count from the skill's calc[1] expression. Iterates overlay ranges from pTxtStates->overlay[0..1] and overlay[2..3], adding the correct overlay for the current stack tier and removing all others, so the visual effect steps proportionally with Frenzy stacks.
 void __fastcall SetFuncStackOverlay(struct UNIT * pUnit, eD2States eState);
 void __fastcall RemFuncStackOverlay(struct UNIT * pUnit, eD2States eState);
 void __fastcall SetFuncRestInPeace(struct UNIT * pUnit, eD2States eState);

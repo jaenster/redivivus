@@ -1084,8 +1084,8 @@ static BOOL __stdcall sCreatePlayerUnit(::SGAMEDATA * pGameStrc, SCLIENT * pClie
     UNIT::SUnitMsg::PlayerInitBaseStats(pGameStrc, pUnit, byAct);
     Player::CreateAllStarterItems(pUnit, pGameStrc, byAct);
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    pPlayerData->eLeftSkillId = SKILL_Attack;
-    pPlayerData->eRightSkillId = SKILL_Attack;
+    pPlayerData->eLeftSkillId = SKILL_ATTACK;
+    pPlayerData->eRightSkillId = SKILL_ATTACK;
     if (!byAct && pUnit) {
       nClassIdCheck = UnitGetClass(pUnit);
       D2CharStatsTxt* pCharStatsTxt = nClassIdCheck >= 0 && nClassIdCheck < D2Common::ITEMS::Items::sgptDataTable->nTxtCharStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtCharStats + nClassIdCheck : nullptr;
@@ -1372,13 +1372,13 @@ int __fastcall OldSaveGameLoadingPart5(::SGAMEDATA * pGame, ::UNIT * pUnit, uint
     const int nBytesConsumed = frame.nStoredCount * 4 + 5;
     if (GAME::Arena::IsArenaLevel(pGame)) {
       const int32_t nMaxLife = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
-      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, nMaxLife, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_HITPOINTS, nMaxLife, 0);
       const int32_t nMaxMana = D2Common::Stats::StatsEx::GetMaxManaFromUnit(pUnit);
-      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_mana, nMaxMana, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_MANA, nMaxMana, 0);
     }
 
     const int32_t nMaxStamina = D2Common::Stats::StatsEx::GetMaxStaminaFromUnit(pUnit);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_stamina, nMaxStamina, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_STAMINA, nMaxStamina, 0);
     *pnBytesConsumed = nBytesConsumed;
     return 0;
 }
@@ -2034,16 +2034,16 @@ static int32_t __stdcall sOldSaveGameLoadingPart8(::UNIT * pUnit, uint8_t * pdwR
           sPetData.nSeed = pMercSave->dwSeed;
           sPetData.nNameId = pMercSave->wNameIndex;
           sPetData.nType = pMercSave->wHirelingId;
-          PlayerPets::PetsUpdatePetData(pUnit, PETTYPE_hireable, D2Common::Units::GetGUIDInline(pMerc), &sPetData);
-          D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
+          PlayerPets::PetsUpdatePetData(pUnit, EPETTYPE_HIREABLE, D2Common::Units::GetGUIDInline(pMerc), &sPetData);
+          D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LEVEL, 0);
           const int32_t nMaxLevel = D2Common::DATATBLS::DataTbls::ExperienceGetMaxLevel(0);
           int32_t nLevel = 1;
           const uint32_t dwExperience = pMercSave->dwExperience;
-          if ((uint32_t)D2Common::Stats::StatsEx::StatsGetCurrentStat(pMerc, UNITSTAT_experience, 0) < dwExperience) {
-            D2Common::Stats::StatsEx::SetUnitStat(pMerc, UNITSTAT_experience, dwExperience, 0);
+          if ((uint32_t)D2Common::Stats::StatsEx::StatsGetCurrentStat(pMerc, STATS_EXPERIENCE, 0) < dwExperience) {
+            D2Common::Stats::StatsEx::SetUnitStat(pMerc, STATS_EXPERIENCE, dwExperience, 0);
           }
 
-          UNIT::SUnitMsg::QueueUnitStat(pMerc, UNITSTAT_experience, dwExperience);
+          UNIT::SUnitMsg::QueueUnitStat(pMerc, STATS_EXPERIENCE, dwExperience);
           while (true) {
             D2HirelingTxt* pLevelTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingText(pGame->bExpansion, pMercSave->wHirelingId, nLevel);
             if (!pLevelTxt) {
@@ -2083,7 +2083,7 @@ static int32_t __stdcall sOldSaveGameLoadingPart8(::UNIT * pUnit, uint8_t * pdwR
 
           ITEMS::ItemMode::RecalcAndRefreshInventory(pGame, pMerc, 0, 0);
           ITEMS::ItemMode::OnInventoryRefreshed(pGame, pMerc, 0);
-          D2Common::Stats::StatsEx::SetUnitStat(pMerc, UNITSTAT_hitpoints, D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pMerc), 0);
+          D2Common::Stats::StatsEx::SetUnitStat(pMerc, STATS_HITPOINTS, D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pMerc), 0);
           Monster::MonsterAI::SendMercPackets(pGame, pUnit, 1);
           *pnBytesConsumed = pdwReadPos + nItemBytes - pStart;
         }
@@ -2189,25 +2189,25 @@ int32_t __fastcall SeverLoadFromOldSavegame(::SGAMEDATA * pGame, SCLIENT * pClie
       return nResult;
     }
 
-    const int32_t nHitpoints = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
-    const int32_t nMana = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_mana, 0);
-    int32_t nGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0);
+    const int32_t nHitpoints = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_HITPOINTS, 0);
+    const int32_t nMana = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_MANA, 0);
+    int32_t nGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0);
     if (nGold < 0 || nGold > D2Common::Units::GetInventoryGoldLimit(pUnit)) {
       if (pUnit) {
         if (UnitGetType(pUnit) == UNIT_PLAYER) {
           D2Common::Units::GetInventoryGoldLimit(pUnit);
         }
-        D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_gold, 0, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_GOLD, 0, 0);
       }
     }
 
-    nGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_goldbank, 0);
+    nGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLDBANK, 0);
     if (nGold < 0 || nGold > (int32_t)D2Common::Units::GetStashGoldLimit(pUnit)) {
       if (pUnit) {
         if (UnitGetType(pUnit) == UNIT_PLAYER) {
           D2Common::Units::GetStashGoldLimit(pUnit);
         }
-        D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_goldbank, 0, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_GOLDBANK, 0, 0);
       }
     }
 
@@ -2219,10 +2219,10 @@ int32_t __fastcall SeverLoadFromOldSavegame(::SGAMEDATA * pGame, SCLIENT * pClie
     }
 
     PlayerSave2::Unknown1(pGame, pUnit);
-    if (eLeftSkill != SKILL_Attack) {
+    if (eLeftSkill != SKILL_ATTACK) {
       SKILLS::SkillsServer::SelectSkill(pUnit, 1, eLeftSkill, -1);
     }
-    if (eRightSkill != SKILL_Attack) {
+    if (eRightSkill != SKILL_ATTACK) {
       SKILLS::SkillsServer::SelectSkill(pUnit, 0, eRightSkill, -1);
     }
 
@@ -2248,11 +2248,11 @@ int32_t __fastcall SeverLoadFromOldSavegame(::SGAMEDATA * pGame, SCLIENT * pClie
       }
     }
 
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, nHitpoints, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_mana, nMana, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_attackrate, 100, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_velocitypercent, 100, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_other_animrate, 100, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_HITPOINTS, nHitpoints, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_MANA, nMana, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_ATTACKRATE, 100, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_VELOCITYPERCENT, 100, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_OTHER_ANIMRATE, 100, 0);
     int32_t nClassId;
     if (!pUnit) {
       nClassId = -1;
@@ -2260,9 +2260,9 @@ int32_t __fastcall SeverLoadFromOldSavegame(::SGAMEDATA * pGame, SCLIENT * pClie
       nClassId = UnitGetClass(pUnit);
     }
 
-    const int32_t nLevel = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_level, 0);
+    const int32_t nLevel = D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_LEVEL, 0);
     const uint32_t nNextExp = D2Common::DATATBLS::DataTbls::ExperienceGetLineLevel(nClassId, nLevel);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_nextexp, nNextExp, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_NEXTEXP, nNextExp, 0);
     if (GAME::Clients::HasWeaponSwapped(pClient)) {
       GAME::SCmd::SendWeaponSwitch(pClient);
     }

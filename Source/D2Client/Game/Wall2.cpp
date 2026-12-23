@@ -440,7 +440,7 @@ void __stdcall ResetAmbientSound() {
 // 1.14d mac: 0009660b
 void __fastcall UpdateAmbientMusic(uint32_t nTickCount) {
     eD2LevelId eCurrentLevel = D2Client::Sound::SoundHdr::GetCurrentLevelId();
-    if (eCurrentLevel == LEVEL_None) {
+    if (eCurrentLevel == LEVEL_ID_NONE) {
       return;
     }
     if (eCurrentLevel != geAmbientMusicLevelId) {

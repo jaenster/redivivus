@@ -207,7 +207,7 @@ void __fastcall AutoCompleteIfHighLevel(::SGAMEDATA * pGame, ::UNIT * pUnit, voi
       return;
     }
 
-    int32_t nLevel = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_level, 0);
+    int32_t nLevel = D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_LEVEL, 0);
     if (nLevel < 8) {
       return;
     }
@@ -239,7 +239,7 @@ void __fastcall SetTaintedSunRewardOnPartyMember(::SGAMEDATA * pGame, ::UNIT * p
     }
 
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    if (eLevel == LEVEL_None) {
+    if (eLevel == LEVEL_ID_NONE) {
       return;
     }
 

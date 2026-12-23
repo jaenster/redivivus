@@ -116,12 +116,12 @@ TEST_CASE("classsk4: the crude quality dispatch keeps 75 percent of a weapon's d
             UNIT * pAxe = MakeSeeded("lsd", nSeed);
             REQUIRE(pAxe != nullptr);
             CItems::SetItemDataItemVersion(pAxe, (uint16_t)nVersion);
-            const int32_t nMax = D2Common::Stats::StatsEx::GetUnitStat(pAxe, UNITSTAT_maxdamage, 0);
-            const int32_t nMin = D2Common::Stats::StatsEx::GetUnitStat(pAxe, UNITSTAT_mindamage, 0);
+            const int32_t nMax = D2Common::Stats::StatsEx::GetUnitStat(pAxe, STATS_MAXDAMAGE, 0);
+            const int32_t nMin = D2Common::Stats::StatsEx::GetUnitStat(pAxe, STATS_MINDAMAGE, 0);
             CHECK(GItems::ApplyCrudeQualityVersioned(pAxe, &tCtx));
             CHECK(D2Common::DATATBLS::ItemTbls::LowQualityItemsGetLine(CItems::GetItemDataFileIndex(pAxe)) != nullptr);
-            CHECK(D2Common::Stats::StatsEx::GetUnitStat(pAxe, UNITSTAT_maxdamage, 0) == (nMax * 75 / 100 < 2 ? 2 : nMax * 75 / 100));
-            CHECK(D2Common::Stats::StatsEx::GetUnitStat(pAxe, UNITSTAT_mindamage, 0) == (nMin * 75 / 100 < 1 ? 1 : nMin * 75 / 100));
+            CHECK(D2Common::Stats::StatsEx::GetUnitStat(pAxe, STATS_MAXDAMAGE, 0) == (nMax * 75 / 100 < 2 ? 2 : nMax * 75 / 100));
+            CHECK(D2Common::Stats::StatsEx::GetUnitStat(pAxe, STATS_MINDAMAGE, 0) == (nMin * 75 / 100 < 1 ? 1 : nMin * 75 / 100));
             d2game_items::FreeItem(pAxe);
         }
     }

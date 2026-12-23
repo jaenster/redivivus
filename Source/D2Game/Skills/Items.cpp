@@ -52,7 +52,7 @@ static int32_t __stdcall ApplyPercentWithMinimum(int32_t nValue, int32_t nMinimu
     return nPercentValue;
 }
 
-// Rolls 1-3 staff mod skills for classic (version 0) items: base tier from the item level, 5 skills per tier, never Poison Dagger or a repeat. Skill level: [1, 3]. Applies via AddStatValue(UNITSTAT_item_singleskill).
+// Rolls 1-3 staff mod skills for classic (version 0) items: base tier from the item level, 5 skills per tier, never Poison Dagger or a repeat. Skill level: [1, 3]. Applies via AddStatValue(STATS_ITEM_SINGLESKILL).
 void __stdcall RollStaffModSkills(::UNIT * pUnit, int32_t nItemLevel, int32_t nClassFirstSkill) {
     int anSkillIds[3] = { -1, -1, -1 };
     int nRoll = D2_SeedRoll(D2Common::ITEMS::Items::GetItemSeed(pUnit)) % 100;
@@ -98,7 +98,7 @@ void __stdcall RollStaffModSkills(::UNIT * pUnit, int32_t nItemLevel, int32_t nC
       do {
         const int nSkillRoll = D2_SeedRoll(D2Common::ITEMS::Items::GetItemSeed(pUnit)) % 5;
         nPickedSkill = nClassFirstSkill + 5 * (nSkillTier - 1) + nSkillRoll;
-      } while (nPickedSkill == SKILL_PoisonDagger || nPickedSkill == anSkillIds[0] || nPickedSkill == anSkillIds[1] || nPickedSkill == anSkillIds[2]);
+      } while (nPickedSkill == SKILL_POISONDAGGER || nPickedSkill == anSkillIds[0] || nPickedSkill == anSkillIds[1] || nPickedSkill == anSkillIds[2]);
       anSkillIds[nSlot] = nPickedSkill;
 
       int nSkillLevel = 1;
@@ -116,7 +116,7 @@ void __stdcall RollStaffModSkills(::UNIT * pUnit, int32_t nItemLevel, int32_t nC
       }
 
       if (pStatsEx) {
-        D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_item_singleskill, nSkillLevel, nPickedSkill);
+        D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_ITEM_SINGLESKILL, nSkillLevel, nPickedSkill);
       }
     }
 }
@@ -202,7 +202,7 @@ void __stdcall StaffModRollStaffModSkills(::UNIT * pUnit, int32_t nItemLevel, in
       }
 
       if (pStatsEx) {
-        D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_item_singleskill, nSkillLevel, nPickedSkill);
+        D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_ITEM_SINGLESKILL, nSkillLevel, nPickedSkill);
       }
     }
 }
@@ -987,20 +987,20 @@ BOOL __stdcall GenerateLegacySetItem(::UNIT * pItem) {
 
     const uint32_t nSavedSeed = D2Common::Seed::GetSeedSeedLow2(D2Common::ITEMS::Items::GetItemSeed(pItem));
     const uint16_t wItemVersion = D2Common::ITEMS::Items::GetItemDataItemVersion(pItem);
-    const int nDurability = D2Common::Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_durability, 0);
-    const int nMaxDurability = D2Common::Stats::StatsEx::GetUnitStat(pItem, UNITSTAT_maxdurability, 0);
+    const int nDurability = D2Common::Stats::StatsEx::StatsGetCurrentStat(pItem, STATS_DURABILITY, 0);
+    const int nMaxDurability = D2Common::Stats::StatsEx::GetUnitStat(pItem, STATS_MAXDURABILITY, 0);
     int nNewDurability = 2 * nDurability;
     if (nNewDurability >= 0xff) {
       nNewDurability = 0xff;
     }
 
-    D2Common::Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_durability, nNewDurability, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pItem, STATS_DURABILITY, nNewDurability, 0);
     int nNewMaxDurability = 2 * nMaxDurability;
     if (nNewMaxDurability >= 0xff) {
       nNewMaxDurability = 0xff;
     }
 
-    D2Common::Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_maxdurability, nNewMaxDurability, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pItem, STATS_MAXDURABILITY, nNewMaxDurability, 0);
     D2SetsTxt* pSetsTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtSets;
     int nSet = 0;
     for (; nSet < D2Common::ITEMS::Items::sgptDataTable->nNumSets; nSet++) {
@@ -1165,60 +1165,60 @@ BOOL __fastcall ApplyCrudeQuality(::UNIT * pUnit, D2ItemGenContextStrc * pItemGe
           nStatValue = 1;
         }
 
-        D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_durability, nStatValue, 0);
-        D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_maxdurability, nDurabilityThird, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_DURABILITY, nStatValue, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_MAXDURABILITY, nDurabilityThird, 0);
       }
     }
 
     nClassId = D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_WEAPON_TYPE);
     if (nClassId) {
-      nStatValue = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_maxdamage, 0);
+      nStatValue = D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_MAXDAMAGE, 0);
       nScaledStat = nStatValue * 0x4b / 100;
       if (nScaledStat < 2) {
         nScaledStat = 2;
       }
 
-      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_maxdamage, nScaledStat, 0);
-      nStatValue = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_mindamage, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_MAXDAMAGE, nScaledStat, 0);
+      nStatValue = D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_MINDAMAGE, 0);
       nScaledStat = nStatValue * 0x4b / 100;
       if (nScaledStat < 1) {
         nScaledStat = 1;
       }
 
-      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_mindamage, nScaledStat, 0);
-      nStatValue = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_secondary_maxdamage, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_MINDAMAGE, nScaledStat, 0);
+      nStatValue = D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_SECONDARY_MAXDAMAGE, 0);
       nScaledStat = nStatValue * 0x4b / 100;
       if (nScaledStat < 2) {
         nScaledStat = 2;
       }
 
-      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_secondary_maxdamage, nScaledStat, 0);
-      nStatValue = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_secondary_mindamage, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_SECONDARY_MAXDAMAGE, nScaledStat, 0);
+      nStatValue = D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_SECONDARY_MINDAMAGE, 0);
       nScaledStat = nStatValue * 0x4b / 100;
       if (nScaledStat < 1) {
         nScaledStat = 1;
       }
 
-      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_secondary_mindamage, nScaledStat, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_SECONDARY_MINDAMAGE, nScaledStat, 0);
       nStatValue = D2Common::ITEMS::Items::GetTxtItemTypesThrowable(pUnit);
       if (nStatValue) {
-      nStatValue = ApplyPercentWithMinimum(D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_throw_mindamage, 0), 2, 0x4b);
-      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_item_throw_mindamage, nStatValue, 0);
-      nScaledStat = ApplyPercentWithMinimum(D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_throw_maxdamage, 0), 1, 0x4b);
-      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_item_throw_maxdamage, nScaledStat, 0);
+      nStatValue = ApplyPercentWithMinimum(D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, STATS_ITEM_THROW_MINDAMAGE, 0), 2, 0x4b);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_ITEM_THROW_MINDAMAGE, nStatValue, 0);
+      nScaledStat = ApplyPercentWithMinimum(D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, STATS_ITEM_THROW_MAXDAMAGE, 0), 1, 0x4b);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_ITEM_THROW_MAXDAMAGE, nScaledStat, 0);
       }
       bResult = TRUE;
     } else {
       nClassId = D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_AnyArmor);
       if (nClassId) {
 
-      nStatValue = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_armorclass, 0);
+      nStatValue = D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_ARMORCLASS, 0);
       nScaledStat = nStatValue * 0x4b / 100;
       if (nScaledStat <= 0) {
         nScaledStat = 1;
       }
 
-      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_armorclass, nScaledStat, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_ARMORCLASS, nScaledStat, 0);
       bResult = TRUE;
       }
     }
@@ -1279,47 +1279,47 @@ BOOL __fastcall ApplyCrudeQualityClassic(::UNIT * pUnit, D2ItemGenContextStrc * 
           nStatValue = 1;
         }
 
-        D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_durability, nStatValue, 0);
-        D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_maxdurability, nDurabilityThird, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_DURABILITY, nStatValue, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_MAXDURABILITY, nDurabilityThird, 0);
       }
     }
 
     nClassId = D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_WEAPON_TYPE);
     if (nClassId) {
-      nStatValue = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_maxdamage, 0);
+      nStatValue = D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_MAXDAMAGE, 0);
       nScaledStat = nStatValue * 0x4b / 100;
       if (nScaledStat < 2) {
         nScaledStat = 2;
       }
 
-      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_maxdamage, nScaledStat, 0);
-      nStatValue = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_mindamage, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_MAXDAMAGE, nScaledStat, 0);
+      nStatValue = D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_MINDAMAGE, 0);
       nScaledStat = nStatValue * 0x4b / 100;
       if (nScaledStat < 1) {
         nScaledStat = 1;
       }
 
-      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_mindamage, nScaledStat, 0);
-      nStatValue = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_secondary_maxdamage, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_MINDAMAGE, nScaledStat, 0);
+      nStatValue = D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_SECONDARY_MAXDAMAGE, 0);
       nScaledStat = nStatValue * 0x4b / 100;
       if (nScaledStat < 2) {
         nScaledStat = 2;
       }
 
-      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_secondary_maxdamage, nScaledStat, 0);
-      nStatValue = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_secondary_mindamage, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_SECONDARY_MAXDAMAGE, nScaledStat, 0);
+      nStatValue = D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_SECONDARY_MINDAMAGE, 0);
       nScaledStat = nStatValue * 0x4b / 100;
       if (nScaledStat < 1) {
         nScaledStat = 1;
       }
 
-      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_secondary_mindamage, nScaledStat, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_SECONDARY_MINDAMAGE, nScaledStat, 0);
       nStatValue = D2Common::ITEMS::Items::GetTxtItemTypesThrowable(pUnit);
       if (nStatValue) {
-        nStatValue = ApplyPercentWithMinimum(D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_throw_mindamage, 0), 2, 0x4b);
-        D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_item_throw_mindamage, nStatValue, 0);
-        nScaledStat = ApplyPercentWithMinimum(D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_throw_maxdamage, 0), 1, 0x4b);
-        eUnitStat = UNITSTAT_item_throw_maxdamage;
+        nStatValue = ApplyPercentWithMinimum(D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, STATS_ITEM_THROW_MINDAMAGE, 0), 2, 0x4b);
+        D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_ITEM_THROW_MINDAMAGE, nStatValue, 0);
+        nScaledStat = ApplyPercentWithMinimum(D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, STATS_ITEM_THROW_MAXDAMAGE, 0), 1, 0x4b);
+        eUnitStat = STATS_ITEM_THROW_MAXDAMAGE;
         D2Common::Stats::StatsEx::SetUnitStat(pUnit, eUnitStat, nScaledStat, 0);
       }
     } else {
@@ -1328,13 +1328,13 @@ BOOL __fastcall ApplyCrudeQualityClassic(::UNIT * pUnit, D2ItemGenContextStrc * 
         goto apply_staff_mods;
       }
 
-      nStatValue = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_armorclass, 0);
+      nStatValue = D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_ARMORCLASS, 0);
       nScaledStat = nStatValue * 0x4b / 100;
       if (nScaledStat <= 0) {
         nScaledStat = 1;
       }
 
-      eUnitStat = UNITSTAT_armorclass;
+      eUnitStat = STATS_ARMORCLASS;
       D2Common::Stats::StatsEx::SetUnitStat(pUnit, eUnitStat, nScaledStat, 0);
     }
 

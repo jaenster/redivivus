@@ -158,7 +158,7 @@ static void sScrollNpcMenuList(D2DialogStrc * pDialog, int32_t nScrollDelta) {
       }
     } while (!pDialog->aStringData[iSelectedIndex].nCallbackParam);
 
-    Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
+    Sound::SoundPlaySound(ESOUND_CURSOR_PASS, nullptr, 0, 0, 0);
     pDialog->nSelectedLine = iSelectedIndex;
 }
 
@@ -203,7 +203,7 @@ static int __stdcall sHandleMouseDownEvent(D2DialogStrc * pDialog, PARAMS * pMsg
     pDialog->nSelectedLine = nErrorLine;
     pDialog->nHighlightFrame = nErrorLine;
     if (nErrorLine != nPrevHighlight && nErrorLine != -1) {
-      Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(ESOUND_CURSOR_PASS, nullptr, 0, 0, 0);
       return 1;
     }
 

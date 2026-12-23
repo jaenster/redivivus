@@ -1530,28 +1530,28 @@ void __fastcall JoinMcpServer(D2IniConfigStrc * pIniConfig) {
 // 1.14d mac: 00071a7a
 void __fastcall PlayerClass(D2IniConfigStrc * pIniConfig) {
     if (pIniConfig->bAMAZON) {
-      gbPlayerType = CLASS_AMAZON;
+      gbPlayerType = PLAYERCLASS_AMAZON;
     }
     if (pIniConfig->bPALADIN) {
-      gbPlayerType = CLASS_PALADIN;
+      gbPlayerType = PLAYERCLASS_PALADIN;
     }
     if (pIniConfig->bSORCERESS) {
-      gbPlayerType = CLASS_SORCERESS;
+      gbPlayerType = PLAYERCLASS_SORCERESS;
     }
     if (pIniConfig->bNECROMANCER) {
-      gbPlayerType = CLASS_NECROMANCER;
+      gbPlayerType = PLAYERCLASS_NECROMANCER;
     }
     if (pIniConfig->bBARBARIAN) {
-      gbPlayerType = CLASS_BARBARIAN;
+      gbPlayerType = PLAYERCLASS_BARBARIAN;
     }
     if (pIniConfig->bDRUID) {
-      gbPlayerType = CLASS_DRUID;
+      gbPlayerType = PLAYERCLASS_DRUID;
     }
     if (!pIniConfig->bASSASSIN) {
       return;
     }
 
-    gbPlayerType = CLASS_ASSASSIN;
+    gbPlayerType = PLAYERCLASS_ASSASSIN;
 }
 
 // 1.14d mac: 00071bbc

@@ -102,8 +102,8 @@ TEST_CASE("classsk4: Energy Shield's absorb refuses what it cannot pay for and s
     Cast(pUnit, kEnergyShield, 5);
     REQUIRE(HasState(pUnit, SkillTxt(kEnergyShield)->aurastate));
     // Mana enough for every absorb below (the cap is mana * 16 / calc2 per field).
-    const int32_t nMaxMana = Stat(pUnit, UNITSTAT_maxmana);
-    StatsEx::SetUnitStat(pUnit, UNITSTAT_maxmana, 5000 << 8, 0);
+    const int32_t nMaxMana = Stat(pUnit, STATS_MAXMANA);
+    StatsEx::SetUnitStat(pUnit, STATS_MAXMANA, 5000 << 8, 0);
     Refill(pUnit);
     // The three leech fields (0x38..0x40) are absorbed only when the striker is a plain monster: a
     // player striker leaves them whole while the elemental fields are still absorbed.
@@ -121,12 +121,12 @@ TEST_CASE("classsk4: Energy Shield's absorb refuses what it cannot pay for and s
     CHECK(tDamage.dwLifeLeech < (30 << 8));
     CHECK(tDamage.dwManaLeech < (30 << 8));
     // With no mana left the shield pays nothing more and drops its state (the stat list goes).
-    StatsEx::SetUnitStat(pUnit, UNITSTAT_mana, 0, 0);
+    StatsEx::SetUnitStat(pUnit, STATS_MANA, 0, 0);
     tDamage.dwFireDmg = 40 << 8;
     CHECK(Sor::ItemEventSorAuraManaAbsorb(Game(), 0, pUnit, pMonster, &tDamage, (eD2Skills)kEnergyShield, 5));
     CHECK(tDamage.dwFireDmg == (40 << 8));
     CHECK_FALSE(HasState(pUnit, SkillTxt(kEnergyShield)->aurastate));
-    StatsEx::SetUnitStat(pUnit, UNITSTAT_maxmana, nMaxMana, 0);
+    StatsEx::SetUnitStat(pUnit, STATS_MAXMANA, nMaxMana, 0);
     Uncast(pUnit, aBefore);
     tPlayer.Reset();
 }
@@ -169,7 +169,7 @@ TEST_CASE("classsk4: Telekinesis starts only on a target within its aura range")
     CHECK_FALSE(Sor::SrvStFuncTargetInAuraRange(Game(), pUnit, (eD2Skills)-1, 1));
     // Out of reach: 25 subtiles away is the edge, 26 is beyond it (Attack's aurarangecalc is empty,
     // range 0, so any distance but 0 fails too).
-    CHECK_FALSE(Sor::SrvStFuncTargetInAuraRange(Game(), pUnit, SKILL_Attack, 1));
+    CHECK_FALSE(Sor::SrvStFuncTargetInAuraRange(Game(), pUnit, SKILL_ATTACK, 1));
     UNIT * pFar = SpawnNear(pUnit, 0, 26, 0);
     if (pFar && X(pFar) - X(pUnit) >= 26) {
         Aim(pUnit, pFar);

@@ -281,7 +281,7 @@ static void sSetVelocityPercent(::UNIT * pUnit, D2MonsterPathParamStrc * pPathPa
       D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit, pStatList, 1);
     }
 
-    D2Common::Stats::StatsEx::SetStatValue(pStatList, UNITSTAT_velocitypercent, nVelocityPct, 0);
+    D2Common::Stats::StatsEx::SetStatValue(pStatList, STATS_VELOCITYPERCENT, nVelocityPct, 0);
     D2Common::Units::UpdateAnimSpeed(pUnit, ".\\MONSTER\\MonsterMode.cpp", 0x10d);
 }
 
@@ -574,14 +574,14 @@ static void SetAiState(::UNIT * pUnit, uint32_t nNewAiState) {
     D2Game::Monster::SetAiState(pUnit, nNewAiState);
 }
 
-// Periodic server HP-regen/poison-tick event handler for a unit (reschedules itself each game frame). Computes net HP regen (subtracting the server-side hpregen component when a progressive state applies); unless UNIT_STATE_PREVENTHEAL blocks healing, applies the delta to UNITSTAT_hitpoints clamped to TxtMaxHp. Town rooms skip damage so you don't die in town. When the HP% changes by more than the threshold it broadcasts packet 0xAB and updates last_sent_hp_pct. If HP reaches zero (and not already dying), it locates the poison/state attacker via GetStatsByState/owner-GUID lookup and either sets UNIT_STATE_DEATH_DELAY (if uninterruptable) or calls KillMonster and dispatches death (event 10) and kill-credit (event 9) events.
+// Periodic server HP-regen/poison-tick event handler for a unit (reschedules itself each game frame). Computes net HP regen (subtracting the server-side hpregen component when a progressive state applies); unless UNIT_STATE_PREVENTHEAL blocks healing, applies the delta to STATS_HITPOINTS clamped to TxtMaxHp. Town rooms skip damage so you don't die in town. When the HP% changes by more than the threshold it broadcasts packet 0xAB and updates last_sent_hp_pct. If HP reaches zero (and not already dying), it locates the poison/state attacker via GetStatsByState/owner-GUID lookup and either sets UNIT_STATE_DEATH_DELAY (if uninterruptable) or calls KillMonster and dispatches death (event 10) and kill-credit (event 9) events.
 // 1.14d mac: 001dba79
 void __fastcall RegenAndPsnDecreaser(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nUnused, int32_t nUnused2) {
     ROOM* pUnitRoom;
     eD2States aPoisonStateSearch[2];
-    int32_t nHpRegen = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hpregen, 0);
+    int32_t nHpRegen = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_HPREGEN, 0);
     if (D2Common::DATATBLS::ItemStats::StatesHasLifeFlagState(pUnit)) {
-      nHpRegen -= D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_hpregen, 0);
+      nHpRegen -= D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_HPREGEN, 0);
     }
 
     if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_PREVENTHEAL) && nHpRegen >= 0) {
@@ -594,7 +594,7 @@ void __fastcall RegenAndPsnDecreaser(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_
       return;
     }
 
-    int nHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
+    int nHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_HITPOINTS, 0);
     int nMaxHp = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
     if (nHpRegen < 0 && nHp < 0x100) {
       pUnitRoom = D2Common::Units::UnitGetRoom(pUnit);
@@ -612,8 +612,8 @@ void __fastcall RegenAndPsnDecreaser(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_
       nHp = 0;
     }
 
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, nHp, 0);
-    uint8_t nPrevHpPct = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_last_sent_hp_pct, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_HITPOINTS, nHp, 0);
+    uint8_t nPrevHpPct = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LAST_SENT_HP_PCT, 0);
     uint8_t nHpPct = Monsters::GetHpPercent128(pUnit);
     int nDiff = nPrevHpPct - nHpPct;
     if (nDiff < 0) {
@@ -621,7 +621,7 @@ void __fastcall RegenAndPsnDecreaser(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_
     }
     if (nDiff > 4) {
       UNIT::SUnitMsg::QueueUnitLifePercent(pUnit, nHpPct);
-      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_last_sent_hp_pct, nHpPct, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_LAST_SENT_HP_PCT, nHpPct, 0);
     }
     if (nHp || !pUnit || UnitGetMode(pUnit) == MMODE_DEATH || UnitGetMode(pUnit) == MMODE_DEAD) {
       return;
@@ -811,7 +811,7 @@ void __stdcall MissileSpawnFromMaggot(::SGAMEDATA * pGame, ::UNIT * pUnit, eMiss
       }
 
       D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, nSpreadX + nTargetX, nSpreadY + nTargetY);
-      SKILLS::SkillsServer::CreatingAMissile(pGame, eMissileId, pUnit, SKILL_Attack, 1, 0, 0, 0, 0, 0);
+      SKILLS::SkillsServer::CreatingAMissile(pGame, eMissileId, pUnit, SKILL_ATTACK, 1, 0, 0, 0, 0, 0);
     }
 
     D2Common::PATH::DynamicPath::SetTarget(pDynamicPath, pTarget);
@@ -839,10 +839,10 @@ BOOL __fastcall FireSpecialMissile(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t 
     D2DifficultyLevelsTxt* pDifficultyLvl = D2Common::DATATBLS::DataTbls::GetDifficultyLevels((uint32_t)pGame->nDifficulty);
     int32_t nSkillBonus = pDifficultyLvl->MonsterSkillBonus + 1;
     if (FlagBit_D2UnitStrc_eUnitFlags_9(pUnit)) {
-      nSkillBonus = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
+      nSkillBonus = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LEVEL, 0);
     }
 
-    ::UNIT* pMissileUnit = SKILLS::SkillsServer::CreatingAMissile(pGame, eMissileId, pUnit, SKILL_Attack, nSkillBonus, 0, 0, 0, 0, 1);
+    ::UNIT* pMissileUnit = SKILLS::SkillsServer::CreatingAMissile(pGame, eMissileId, pUnit, SKILL_ATTACK, nSkillBonus, 0, 0, 0, 0, 1);
     if (pMissileUnit) {
       MissileSpawnFromMaggot(pGame, pUnit, eMissileId);
     }
@@ -874,7 +874,7 @@ static void sApplyDeathAreaDamage(::SGAMEDATA * pGame, ::UNIT * pUnit) {
           _bInRange = D2Common::Units::TestCollisionBetweenInteractingUnits(pTarget, pUnit, 0x3c01);
           if (!_bInRange) {
             memset(&sDamage, 0, sizeof(sDamage));
-            nTargetHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_hitpoints, 0) >> 5;
+            nTargetHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, STATS_HITPOINTS, 0) >> 5;
             sDamage.dwPhysDamage = nTargetHp;
             sDamage.wResultFlags = 1;
             _bInRange = D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, UNIT_STATE_UNINTERRUPTABLE);
@@ -962,7 +962,7 @@ BOOL __fastcall OnDeathDispatch(::SGAMEDATA * pGame, D2ModeChangeStrc * pMonster
         {
           int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
           int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
-          ::UNIT* pMissile = SKILLS::SkillsServer::CreatingAMissile(pGame, MISSILE_Monstercorpseexplode, pUnit, SKILL_Attack, 1, 0, 0, nX, nY, 1);
+          ::UNIT* pMissile = SKILLS::SkillsServer::CreatingAMissile(pGame, MISSILE_MONSTERCORPSEEXPLODE, pUnit, SKILL_ATTACK, 1, 0, 0, nX, nY, 1);
           if (!pMissile) {
             return 1;
           }
@@ -975,7 +975,7 @@ BOOL __fastcall OnDeathDispatch(::SGAMEDATA * pGame, D2ModeChangeStrc * pMonster
           D2MonStatsInitStrc sMonStatsInit;
           memset(&sMonStatsInit, 0, sizeof(sMonStatsInit));
           int32_t nClassId = UnitGetClass(pUnit);
-          D2Common::DATATBLS::MonsterTbls::CalcLevelScaledStats(nClassId, pGame->eGameType, pGame->nDifficulty, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0), 1, &sMonStatsInit);
+          D2Common::DATATBLS::MonsterTbls::CalcLevelScaledStats(nClassId, pGame->eGameType, pGame->nDifficulty, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LEVEL, 0), 1, &sMonStatsInit);
           int32_t nMaxDamage = D2Common::DATATBLS::DataTbls::D2ApplyPercent(sMonStatsInit.nMaxHP, pDifficultyLevels->MonsterCEDamagePercent, 100);
           int32_t nMinDamage = D2Common::DATATBLS::DataTbls::D2ApplyPercentInline(nMaxDamage, 60, 100);
           D2DamageStrc sDamage;

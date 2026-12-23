@@ -86,8 +86,8 @@ TEST_CASE("d2game items3: corpse gear the player is too weak to wear goes into t
     REQUIRE(d2game_items::ItemsTxt("hlm")->nReqStr == 26);
     UNIT * pHelm = d2game_items::WearItem(pUnit, "hlm", INVBODYLOC_HEAD);
     REQUIRE(pHelm != nullptr);
-    StatsEx::SetUnitStat(pUnit, UNITSTAT_gold, 0, 0);
-    StatsEx::SetUnitStat(pUnit, UNITSTAT_goldbank, 0, 0);
+    StatsEx::SetUnitStat(pUnit, STATS_GOLD, 0, 0);
+    StatsEx::SetUnitStat(pUnit, STATS_GOLDBANK, 0, 0);
     {
         NormalDifficulty tNormal(pGame);
         Modes::PlrModesDeath(pGame, pUnit, PMODE_DEATH, nullptr);
@@ -106,7 +106,7 @@ TEST_CASE("d2game items3: corpse gear the player is too weak to wear goes into t
 
     // Strength 10: the helm fails CheckEquipRequirements in the body-location pass and stays on the
     // corpse; the second pass finds no body location for it, then allows the pack.
-    StatsEx::SetUnitStat(pUnit, UNITSTAT_strength, 10, 0);
+    StatsEx::SetUnitStat(pUnit, STATS_STRENGTH, 10, 0);
     Modes::PlrModesPickupCorpse(pGame, pUnit, pCorpse);
     CHECK(Inv::GetCorpseCount(pUnit->pInventory) == 0);
     CHECK(Inv::INVENTORYGetBodyItemByLocation(pUnit->pInventory, INVBODYLOC_HEAD) == nullptr);

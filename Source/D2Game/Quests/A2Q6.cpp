@@ -285,7 +285,7 @@ BOOL __fastcall CheckDurielLairAndComplete(::SGAMEDATA * pGame, ::UNIT * pUnit, 
     }
 
     bool bInDurielsLair = false;
-    if (D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(frame.pRoom) == LEVEL_DurielsLair) {
+    if (D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(frame.pRoom) == LEVEL_ID_ACT2_DURIELS_LAIR) {
       bInDurielsLair = true;
     }
 
@@ -641,7 +641,7 @@ BOOL __fastcall CheckTombEntryAndPropagate(::SGAMEDATA * pGame, ::UNIT * pUnit, 
     if (pRoom) {
       uint16_t nPartyId;
       eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-      if (eLevelId == LEVEL_DurielsLair) {
+      if (eLevelId == LEVEL_ID_ACT2_DURIELS_LAIR) {
         /* GetQuestState(TheSevenTombs, 0=Completed) */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Completed);
         if (!bQuestState) {
           /* GetQuestState(TheSevenTombs, 3=Step0x03=Duriel-dead) */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Step0x03);
@@ -977,7 +977,7 @@ void __fastcall SendTombLevelInfo(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     sPacket.nMessageType = 0xd;
     SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x45f);
     eD2LevelId eTombLevel = D2Common::DUNGEON::Dungeon::GetHoradricStaffTombLevelId(pGame->pAct[1]);
-    if (eTombLevel == LEVEL_None) {
+    if (eTombLevel == LEVEL_ID_NONE) {
       sPacket.aPayload[0] = 0;
     } else {
       sPacket.aPayload[0] = (short int)eTombLevel - 0x42;
@@ -994,7 +994,7 @@ uint32_t __fastcall GetNextFalseTombPortalClassId(D2QuestDataStrc * pQuestData) 
     static uint32_t gaArkaneThingIdTable[7] = { 0x139, 0x138, 0x134, 0x136, 0x137, 0x135, 0x133 }; D2_STATIC_GUARD(gaArkaneThingIdTable, "D2Game::Quests::QUESTS::A2Q6::GetNextFalseTombPortalClassId::gaArkaneThingIdTable");
 
     eD2LevelId eTombLevel = D2Common::DUNGEON::Dungeon::GetHoradricStaffTombLevelId(pQuestData->pGame->pAct[1]);
-    if (eTombLevel != LEVEL_None) {
+    if (eTombLevel != LEVEL_ID_NONE) {
       D2QuestDataA2Q6Strc* pSpecificData = pQuestData->pQuestSpecificData.pA2Q6;
       int nRealTomb = eTombLevel - LEVEL_TalRashasTomb1;
       if (!pSpecificData->bFalseTombRingInit) {

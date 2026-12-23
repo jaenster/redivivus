@@ -282,7 +282,7 @@ static ::UNIT * __stdcall sCreateStartItemUnit(::SGAMEDATA * pGame, int32_t nIte
       return nullptr;
     }
 
-    int32_t nItemLevel = ITEMS::Items::Drop::GetLevel(pUnit, LEVEL_None);
+    int32_t nItemLevel = ITEMS::Items::Drop::GetLevel(pUnit, LEVEL_ID_NONE);
     ::UNIT* pCreatedItem = ITEMS::Items::Drop::CreateFromTemplate(pUnit, nItemClassId, pGame, 4, QUALITY_NORMAL, 1, 1, nItemLevel, 0, 0, 0);
     if (pCreatedItem) {
       D2StatListExStrc* pStatList;
@@ -299,13 +299,13 @@ static ::UNIT * __stdcall sCreateStartItemUnit(::SGAMEDATA * pGame, int32_t nIte
           D2Common::Stats::StatsEx::AttachStatListToUnit(pCreatedItem, pStatList, 1);
         }
 
-        D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_item_singleskill, 1, (uint32_t)(uint16_t)pTemplateTxt->StartSkill);
+        D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, STATS_ITEM_SINGLESKILL, 1, (uint32_t)(uint16_t)pTemplateTxt->StartSkill);
       }
 
       bIsStackable = D2Common::ITEMS::Items::IsStackable(pCreatedItem);
       if (bIsStackable) {
         nValue = D2Common::ITEMS::Items::GetMaxStack(pCreatedItem);
-        D2Common::Stats::StatsEx::SetUnitStat(pCreatedItem, UNITSTAT_quantity, nValue, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(pCreatedItem, STATS_QUANTITY, nValue, 0);
       }
     }
 
@@ -347,20 +347,20 @@ void __fastcall CreateStarterItems(::SGAMEDATA * pGame, ::UNIT * pUnit, D2CharSt
         }
 
         if (D2Common::ITEMS::Items::ITEMSIsA(pItem, ITEMTYPE_BowQuiver)) {
-          D2Common::Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_quantity, 250, 0);
+          D2Common::Stats::StatsEx::SetUnitStat(pItem, STATS_QUANTITY, 250, 0);
         } else {
-          D2Common::Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_durability, D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pItem), 0);
+          D2Common::Stats::StatsEx::SetUnitStat(pItem, STATS_DURABILITY, D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pItem), 0);
         }
       } else {
         sPlaceItemInInventory(pGame, 1, pUnit, pItem);
         if (D2Common::ITEMS::Items::ITEMSIsA(pItem, ITEMTYPE_BowQuiver)) {
-          D2Common::Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_quantity, 250, 0);
+          D2Common::Stats::StatsEx::SetUnitStat(pItem, STATS_QUANTITY, 250, 0);
         } else {
-          D2Common::Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_durability, D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pItem), 0);
+          D2Common::Stats::StatsEx::SetUnitStat(pItem, STATS_DURABILITY, D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pItem), 0);
         }
 
         if (D2Common::ITEMS::Items::ITEMSIsA(pItem, ITEMTYPE_BowQuiver)) {
-          D2Common::Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_quantity, 100, 0);
+          D2Common::Stats::StatsEx::SetUnitStat(pItem, STATS_QUANTITY, 100, 0);
         }
       }
     }
@@ -637,14 +637,14 @@ void __fastcall DestroyPortalPair(::SGAMEDATA * pGame, ::UNIT * pPlayer) {
     }
 }
 
-// Validates and executes a gold-drop request: confirms the requester matches the acting player, checks the requested amount against current gold and inventory gold limit, spawns gold pile units via SpawnGoldPiles, marks them owned by the player, and deducts each pile's value from the player's UNITSTAT_gold.
+// Validates and executes a gold-drop request: confirms the requester matches the acting player, checks the requested amount against current gold and inventory gold limit, spawns gold pile units via SpawnGoldPiles, marks them owned by the player, and deducts each pile's value from the player's STATS_GOLD.
 // 1.14d mac: 001f7fe5
 BOOL __fastcall GoldDropGoldFromInventory(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD dwRequesterId, int32_t nGoldAmount) {
     if (UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, dwRequesterId) != pUnit) {
       return 0;
     }
 
-    if (nGoldAmount > D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0)) {
+    if (nGoldAmount > D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0)) {
       return 0;
     }
 
@@ -677,8 +677,8 @@ BOOL __fastcall GoldDropGoldFromInventory(::SGAMEDATA * pGame, ::UNIT * pUnit, D
             D2Common::Units::StoreOwner(pGoldPile, pUnit);
           }
 
-          const int nPileGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pGoldPile, UNITSTAT_gold, 0);
-          GAME::Server::SetStat(pUnit, UNITSTAT_gold, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0) - nPileGold);
+          const int nPileGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pGoldPile, STATS_GOLD, 0);
+          GAME::Server::SetStat(pUnit, STATS_GOLD, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0) - nPileGold);
         }
       }
     }
@@ -785,11 +785,11 @@ int32_t __fastcall CountPlayers(::SGAMEDATA * pGame) {
     return ModeZeroCount;
 }
 
-// Applies the on-death gold penalty to the dying player pUnit2 (killer = pUnit). Penalty = min(level,20)% of (inventory gold + stash/bank gold). In single-player it is further capped so the player keeps at least level*500. If killed by another player (or a player-owned monster), the lost gold is moved into the bank (clamped to stash limit); otherwise it is dropped on the ground via GoldDropGoldFromInventory and inventory gold zeroed. Records the amount in UNITSTAT_goldlost. Note: uses a custom calling convention (pUnit2 in ESI, pGame/pUnit on stack).
+// Applies the on-death gold penalty to the dying player pUnit2 (killer = pUnit). Penalty = min(level,20)% of (inventory gold + stash/bank gold). In single-player it is further capped so the player keeps at least level*500. If killed by another player (or a player-owned monster), the lost gold is moved into the bank (clamped to stash limit); otherwise it is dropped on the ground via GoldDropGoldFromInventory and inventory gold zeroed. Records the amount in STATS_GOLDLOST. Note: uses a custom calling convention (pUnit2 in ESI, pGame/pUnit on stack).
 static void __stdcall sApplyGoldPenaltyOnDeath(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pUnit2) {
-    int nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit2, UNITSTAT_level, 0);
-    int nGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit2, UNITSTAT_gold, 0);
-    int nBankGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit2, UNITSTAT_goldbank, 0);
+    int nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit2, STATS_LEVEL, 0);
+    int nGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit2, STATS_GOLD, 0);
+    int nBankGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit2, STATS_GOLDBANK, 0);
     int nTotalGold = nBankGold + nGold;
     const int nLevelCap = nLevel < 20 ? nLevel : 20;
 
@@ -826,19 +826,19 @@ static void __stdcall sApplyGoldPenaltyOnDeath(::SGAMEDATA * pGame, ::UNIT * pUn
         int nNewBankGold = nBankGold - nGoldLost + nGold;
         if (pUnit2) {
           if (nNewBankGold < 0) {
-            D2Common::Stats::StatsEx::SetUnitStat(pUnit2, UNITSTAT_goldbank, 0, 0);
+            D2Common::Stats::StatsEx::SetUnitStat(pUnit2, STATS_GOLDBANK, 0, 0);
           } else if (UnitGetType(pUnit2) == UNIT_PLAYER && nNewBankGold > (int)D2Common::Units::GetStashGoldLimit(pUnit2)) {
-            D2Common::Stats::StatsEx::SetUnitStat(pUnit2, UNITSTAT_goldbank, 0, 0);
+            D2Common::Stats::StatsEx::SetUnitStat(pUnit2, STATS_GOLDBANK, 0, 0);
           } else {
-            D2Common::Stats::StatsEx::SetUnitStat(pUnit2, UNITSTAT_goldbank, nNewBankGold, 0);
+            D2Common::Stats::StatsEx::SetUnitStat(pUnit2, STATS_GOLDBANK, nNewBankGold, 0);
           }
 
           if (nGoldLost < 0) {
-            D2Common::Stats::StatsEx::SetUnitStat(pUnit2, UNITSTAT_gold, 0, 0);
+            D2Common::Stats::StatsEx::SetUnitStat(pUnit2, STATS_GOLD, 0, 0);
           } else if (UnitGetType(pUnit2) == UNIT_PLAYER && nGoldLost > (int)D2Common::Units::GetInventoryGoldLimit(pUnit2)) {
-            D2Common::Stats::StatsEx::SetUnitStat(pUnit2, UNITSTAT_gold, 0, 0);
+            D2Common::Stats::StatsEx::SetUnitStat(pUnit2, STATS_GOLD, 0, 0);
           } else {
-            D2Common::Stats::StatsEx::SetUnitStat(pUnit2, UNITSTAT_gold, nGoldLost, 0);
+            D2Common::Stats::StatsEx::SetUnitStat(pUnit2, STATS_GOLD, nGoldLost, 0);
           }
         }
       }
@@ -855,11 +855,11 @@ static void __stdcall sApplyGoldPenaltyOnDeath(::SGAMEDATA * pGame, ::UNIT * pUn
         }
 
         if (nNewBankGold < 0) {
-          D2Common::Stats::StatsEx::SetUnitStat(pUnit2, UNITSTAT_goldbank, 0, 0);
+          D2Common::Stats::StatsEx::SetUnitStat(pUnit2, STATS_GOLDBANK, 0, 0);
         } else if (UnitGetType(pUnit2) == UNIT_PLAYER && nNewBankGold > (int)D2Common::Units::GetStashGoldLimit(pUnit2)) {
-          D2Common::Stats::StatsEx::SetUnitStat(pUnit2, UNITSTAT_goldbank, 0, 0);
+          D2Common::Stats::StatsEx::SetUnitStat(pUnit2, STATS_GOLDBANK, 0, 0);
         } else {
-          D2Common::Stats::StatsEx::SetUnitStat(pUnit2, UNITSTAT_goldbank, nNewBankGold, 0);
+          D2Common::Stats::StatsEx::SetUnitStat(pUnit2, STATS_GOLDBANK, nNewBankGold, 0);
         }
       }
 
@@ -871,16 +871,16 @@ static void __stdcall sApplyGoldPenaltyOnDeath(::SGAMEDATA * pGame, ::UNIT * pUn
         D2Common::Units::GetInventoryGoldLimit(pUnit2);
       }
 
-      D2Common::Stats::StatsEx::SetUnitStat(pUnit2, UNITSTAT_gold, 0, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit2, STATS_GOLD, 0, 0);
     }
 
     if (pUnit2) {
       if (nGoldLost < 0) {
-        D2Common::Stats::StatsEx::SetUnitStat(pUnit2, UNITSTAT_goldlost, 0, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(pUnit2, STATS_GOLDLOST, 0, 0);
         return;
       }
 
-      D2Common::Stats::StatsEx::SetUnitStat(pUnit2, UNITSTAT_goldlost, nGoldLost, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit2, STATS_GOLDLOST, nGoldLost, 0);
     }
 }
 
@@ -896,14 +896,14 @@ static void __stdcall ExpApplyDeathExpPenalty(::SGAMEDATA * pGame, ::UNIT * pUni
       eClassId = UnitGetClass(pUnit);
     }
 
-    int nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
+    int nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LEVEL, 0);
     if (nLevel <= 1) {
       return;
     }
 
     int nExpPrevLevel = D2Common::DATATBLS::DataTbls::ExperienceGetLineLevel(eClassId, nLevel - 1);
     int nExpRange = D2Common::DATATBLS::DataTbls::ExperienceGetLineLevel(eClassId, nLevel) - nExpPrevLevel;
-    int nNewExp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_experience, 0);
+    int nNewExp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_EXPERIENCE, 0);
     int nExpPenalty = pDiffLevelTxt[1] * nExpRange / 100;
     if (!nExpPenalty) {
       return;
@@ -921,7 +921,7 @@ static void __stdcall ExpApplyDeathExpPenalty(::SGAMEDATA * pGame, ::UNIT * pUni
 
     SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\Player.cpp", 0x3c4);
     GAME::Clients::SetExperienceLoss(pClient, nExpPenalty);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_experience, nNewExp, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_EXPERIENCE, nNewExp, 0);
 }
 
 // 1.14d mac: 001f8346

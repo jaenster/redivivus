@@ -100,7 +100,7 @@ BOOL __fastcall CltDoFuncBarDoubleSwingSound(::UNIT * pUnit, eD2Skills eSkill, i
     return 1;
 }
 
-// Client DoFunc for Barbarian throwing skills (Throw, Double Throw). Retrieves the equipped throwable weapon. Sets UNITFLAG_SKSRVDOFUNC past frame 0x8FF. Validates the item is throwable (item type or UNITSTAT_item_throwable stat). Reads wMissileType from the item's txt entry; if the item is a MissilePotion uses CreateFromUnitWithOffset directly, otherwise calls Skills::MakeMissile.
+// Client DoFunc for Barbarian throwing skills (Throw, Double Throw). Retrieves the equipped throwable weapon. Sets UNITFLAG_SKSRVDOFUNC past frame 0x8FF. Validates the item is throwable (item type or STATS_ITEM_THROWABLE stat). Reads wMissileType from the item's txt entry; if the item is a MissilePotion uses CreateFromUnitWithOffset directly, otherwise calls Skills::MakeMissile.
 // 1.14d mac: 000879c9
 BOOL __fastcall CltDoFuncBarThrowItem(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     int32_t _bIsThrowableItem;
@@ -118,7 +118,7 @@ BOOL __fastcall CltDoFuncBarThrowItem(::UNIT * pUnit, eD2Skills eSkill, int32_t 
 
     _bIsThrowableItem = D2Common::ITEMS::Items::GetTxtItemTypesThrowable(pWeapon);
     if (!_bIsThrowableItem) {
-      _bIsThrowableItem = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pWeapon, UNITSTAT_item_throwable, 0);
+      _bIsThrowableItem = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pWeapon, STATS_ITEM_THROWABLE, 0);
       if (_bIsThrowableItem) {
         return 0;
       }
@@ -172,7 +172,7 @@ BOOL __fastcall CltDoFuncBarSoftMonsterBloodParticles(::UNIT * pUnit, eD2Skills 
     return 1;
 }
 
-// Client do-func 41: Grim Ward. Confirms the target is a usable corpse, finds a free nearby coordinate, picks the size-based cltmissile (small/normal/large from MonStats2) and spawns it plus MISSILE_Corpseexplosion there. Sets UNITFLAG_SKSRVDOFUNC on the player.
+// Client do-func 41: Grim Ward. Confirms the target is a usable corpse, finds a free nearby coordinate, picks the size-based cltmissile (small/normal/large from MonStats2) and spawns it plus MISSILE_CORPSEEXPLOSION there. Sets UNITFLAG_SKSRVDOFUNC on the player.
 // Slot from skills.txt cltdofunc 41.
 // 1.14d mac: 00087b7e
 BOOL __fastcall CltDoFuncBarGrimWard(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
@@ -237,7 +237,7 @@ BOOL __fastcall CltDoFuncBarGrimWard(::UNIT * pUnit, eD2Skills eSkill, int32_t n
       sSkillArg.nX = nFreeCoordTmp.x;
       sSkillArg.nY = nFreeCoordTmp.y;
       UNIT::Missile::CreateMissile(&sSkillArg);
-      sSkillArg.nMissileTxtNo = MISSILE_Corpseexplosion;
+      sSkillArg.nMissileTxtNo = MISSILE_CORPSEEXPLOSION;
       UNIT::Missile::CreateMissile(&sSkillArg);
       return 1;
     }
@@ -620,7 +620,7 @@ static BOOL __stdcall sPlaySkillSound(D2SkillStrc * pSkill, int32_t bAddDust, ::
     }
 
     Sound::SoundPlaySound(UNIT::UnitSnd::GetFootstepSound(pUnit, 1), pUnit, 0, 0, 0);
-    Sound::SoundPlaySound(SOUND_PALADIN_CHAT_F_1, pUnit, 0, 0, 0);
+    Sound::SoundPlaySound(ESOUND_PALADIN_CHAT_F_1, pUnit, 0, 0, 0);
     return 1;
 }
 

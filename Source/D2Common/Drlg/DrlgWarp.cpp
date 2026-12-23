@@ -53,7 +53,7 @@ int * __fastcall GetWarpsIdIfExists(DRLG * pDrlg, eD2LevelId eLevel) {
         pLevelDefs = DATATBLS::LvlTbls::LevelDefsGetLine(eLevel);
         return pLevelDefs->Warp;
       }
-      if (pWarpsInfo->eLevelId == LEVEL_None) {
+      if (pWarpsInfo->eLevelId == LEVEL_ID_NONE) {
         break;
       }
       if (eLevel == pWarpsInfo->eLevelId) {

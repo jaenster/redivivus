@@ -131,9 +131,9 @@ TEST_CASE("d2common: c6 inv the worn stack search starts after the given item") 
     UNIT * second = D2cNewItemOfCode("tkf");
     UNIT * loose = D2cNewItemOfCode("tkf");
     UNIT * stranger = D2cNewItemOfCode("tkf");
-    SE::SetUnitStat(first, UNITSTAT_quantity, 10, 0);
-    SE::SetUnitStat(second, UNITSTAT_quantity, 10, 0);
-    SE::SetUnitStat(loose, UNITSTAT_quantity, 10, 0);
+    SE::SetUnitStat(first, STATS_QUANTITY, 10, 0);
+    SE::SetUnitStat(second, STATS_QUANTITY, 10, 0);
+    SE::SetUnitStat(loose, STATS_QUANTITY, 10, 0);
     D2cWear(pl, first, kRightArm);
     D2cWear(pl, second, kLeftArm);
     REQUIRE(inv->pGrids[0].pFirstItem == first);
@@ -141,9 +141,9 @@ TEST_CASE("d2common: c6 inv the worn stack search starts after the given item") 
     CHECK(Inv::FindEquippedItemForStack(inv, loose, nullptr) == first);
     CHECK(Inv::FindEquippedItemForStack(inv, loose, second) == second);
     CHECK(Inv::FindEquippedItemForStack(inv, loose, stranger) == nullptr);
-    SE::SetUnitStat(second, UNITSTAT_quantity, 160, 0);   // full
+    SE::SetUnitStat(second, STATS_QUANTITY, 160, 0);   // full
     CHECK(Inv::FindEquippedItemForStack(inv, loose, second) == nullptr);
-    SE::SetUnitStat(first, UNITSTAT_quantity, 160, 0);
+    SE::SetUnitStat(first, STATS_QUANTITY, 160, 0);
     CHECK(Inv::FindEquippedItemForStack(inv, loose, nullptr) == nullptr);
 
     D2cFreeItem(stranger);

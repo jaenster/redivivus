@@ -726,7 +726,7 @@ static BOOL __stdcall sSaveFileParseSaveData(char * szRealmName, char * szCharac
     if (pNode->nCharacterFlags & 4) {
       if (pNode->nCharacterFlags & 8) {
         nClass = sClassHasAlternateDeath(nClass) ? 9 : 8;
-      } else if (Fog::D2CheckExpansionGame() || pNode->ePlayerClassID < CLASS_DRUID) {
+      } else if (Fog::D2CheckExpansionGame() || pNode->ePlayerClassID < PLAYERCLASS_DRUID) {
         nMode = 1;
       }
     }
@@ -994,7 +994,7 @@ BOOL __stdcall UpdateSelectedCharDisplay() {
       if (sgptSelected->nCharacterFlags & 4) {
         if (sgptSelected->nCharacterFlags & 8) {
           ePlayerClass = (PLAYER_CLASS)(8 + (sClassHasAlternateDeath((uint32_t)ePlayerClass) != 0));
-        } else if (Fog::D2CheckExpansionGame() || sgptSelected->ePlayerClassID < CLASS_DRUID) {
+        } else if (Fog::D2CheckExpansionGame() || sgptSelected->ePlayerClassID < PLAYERCLASS_DRUID) {
           nMode = 1;
         }
       }

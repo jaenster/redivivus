@@ -129,7 +129,7 @@ TEST_CASE("msg4: the death net message stops the unit and gives its own client t
     REQUIRE(tA.Ok());
     TestPlayer tB(4, "Msg4StopB", tA);
     REQUIRE(tB.Ok());
-    StatsEx::SetUnitStat(tA.pUnit, UNITSTAT_goldlost, 77, 0);
+    StatsEx::SetUnitStat(tA.pUnit, STATS_GOLDLOST, 77, 0);
     tA.Drain();
     // About another player: only 0x0d [0d][type][guid][mode 8][x][y][hit class][life %].
     PlayerMsg::SendPlayerStopAndAtributeUpdate(tA.pGame, tB.pUnit, tA.pClient, 0);
@@ -168,7 +168,7 @@ TEST_CASE("msg4: the vitals sync picks its packet by what changed against the cl
     CHECK(pBasics->SkipTick == 0);
     CHECK(pBasics->x == X(pUnit));
     CHECK(pBasics->y == Y(pUnit));
-    CHECK(pBasics->health == (uint16_t)(StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0) >> 8));
+    CHECK(pBasics->health == (uint16_t)(StatsEx::StatsGetCurrentStat(pUnit, STATS_HITPOINTS, 0) >> 8));
     // Nothing changed: no packet, the skip count goes up.
     CHECK(PlayerMsg::SendLifeManaStaminaLocationUpdate(pUnit, pUnit, 1) == 1);
     CHECK(tA.Drain().empty());
@@ -197,10 +197,10 @@ TEST_CASE("msg4: the vitals sync picks its packet by what changed against the cl
     CHECK(PlayerMsg::SendLifeManaStaminaLocationUpdate(pUnit, pUnit, 1) == 1);
     CHECK(FindFramedPacket(tA.Drain(), 0x95, 13).size() == 13);
     // Gold up by 5 and experience up by 100: [19][5] and [1a][100] after the vitals.
-    const uint32_t nGold = (uint32_t)StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0);
-    StatsEx::SetUnitStat(pUnit, UNITSTAT_gold, (int32_t)(nGold + 5), 0);
-    const uint32_t nExp = (uint32_t)StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_experience, 0);
-    StatsEx::SetUnitStat(pUnit, UNITSTAT_experience, (int32_t)(nExp + 100), 0);
+    const uint32_t nGold = (uint32_t)StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0);
+    StatsEx::SetUnitStat(pUnit, STATS_GOLD, (int32_t)(nGold + 5), 0);
+    const uint32_t nExp = (uint32_t)StatsEx::StatsGetCurrentStat(pUnit, STATS_EXPERIENCE, 0);
+    StatsEx::SetUnitStat(pUnit, STATS_EXPERIENCE, (int32_t)(nExp + 100), 0);
     std::vector<uint8_t> aStream;
     CHECK(PlayerMsg::SendLifeManaStaminaLocationUpdate(pUnit, pUnit, 1) == 1);
     aStream = tA.Drain();

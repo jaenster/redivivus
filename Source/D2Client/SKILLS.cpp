@@ -36,7 +36,7 @@ typedef int (__fastcall *UNITFINDTEST)(::UNIT * pUnit, D2UnitFindArgStrc * pUnit
 
 namespace D2Client::SKILLS {
 
-// Client-side skill handler for Baal's Corpse Explosion (skill 0x11D). Finds all units within the explosion radius centred on pUnit using UnitFinds, then casts MISSILE_Baalcorpseexplodedelay at each corpse position. Randomises the missile start frame using the unit seed to stagger the visual burst. Returns TRUE always.
+// Client-side skill handler for Baal's Corpse Explosion (skill 0x11D). Finds all units within the explosion radius centred on pUnit using UnitFinds, then casts MISSILE_BAALCORPSEEXPLODEDELAY at each corpse position. Randomises the missile start frame using the unit seed to stagger the visual burst. Returns TRUE always.
 // 1.14d mac: 0008c74c
 BOOL __fastcall CltDoFuncBaalCorpseExplosion(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     int32_t nPosY;
@@ -110,7 +110,7 @@ BOOL __fastcall CltDoFuncBaalCorpseExplosion(::UNIT * pUnit, eD2Skills eSkill, i
         nCorpsePosX = 0;
       }
 
-      pCorpse = UNIT::Missile::CastAttack(pUnit, MISSILE_Baalcorpseexplodedelay, nCorpsePosX, nCorpsePosY, eSavedSkillNo, nSkillLvl);
+      pCorpse = UNIT::Missile::CastAttack(pUnit, MISSILE_BAALCORPSEEXPLODEDELAY, nCorpsePosX, nCorpsePosY, eSavedSkillNo, nSkillLvl);
       if (pCorpse) {
         nCorpseMissileFrames = D2Common::Units::Missile::GetTotalFrames(pCorpse);
         nCorpseMissileFrames = nCorpseMissileFrames + D2_SeedRoll(&pUnit->sSeed) % 20 - 10;
@@ -891,7 +891,7 @@ BOOL __fastcall CltDoFuncAuraLevelMissilesOnTargetVelocity(::UNIT * pUnit, eD2Sk
     }
 
     int32_t nVelocity = D2Common::DATATBLS::MissileTbls::CalcVelocity(eMissileId, nSkillLvl);
-    Skills::SpawnMissilesAtTarget(pUnit, pTargetUnit, eMissileId, ~MISSILE_Arrow, eSkill, nSkillLvl, nVelocity);
+    Skills::SpawnMissilesAtTarget(pUnit, pTargetUnit, eMissileId, ~MISSILE_ARROW, eSkill, nSkillLvl, nVelocity);
     return 1;
 }
 
@@ -1126,7 +1126,7 @@ uint32_t __fastcall CheckSkillAndMissile(::UNIT * pUnit, int32_t nMonId, uint32_
     uint32_t nResult = nMissileId;
     if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
       int32_t nBaseId = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetBaseIdInline(UnitGetClass(pUnit));
-      if (nBaseId >= 0 && nBaseId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats && nBaseId == MonsterUnitBloodraven && nMonId == SKILL_Nest) {
+      if (nBaseId >= 0 && nBaseId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats && nBaseId == MonsterUnitBloodraven && nMonId == SKILL_NEST) {
         Engine::Gfx::AddOverlayToUnit(pUnit, OVERLAY_brraiseback, 2, 0, 0, 0, 0, 0);
         nResult = 0x54;
       }

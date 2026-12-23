@@ -414,11 +414,11 @@ TEST_CASE("d2common: stack sizes come from items.txt and item_extra_stack, cappe
     CHECK(CItems::GetItemsTxtMinStack(pKnife) == nMin);
     CHECK(CItems::GetItemsTxtSpawnStack(pKnife) == nSpawn);
     CHECK(CItems::GetMaxStack(pKnife) == nMax);
-    ItemStat(pKnife, UNITSTAT_item_extra_stack, 30);
+    ItemStat(pKnife, STATS_ITEM_EXTRA_STACK, 30);
     CHECK(CItems::GetMaxStack(pKnife) == nMax + 30);
-    ItemStat(pKnife, UNITSTAT_item_extra_stack, 511 - nMax);
+    ItemStat(pKnife, STATS_ITEM_EXTRA_STACK, 511 - nMax);
     CHECK(CItems::GetMaxStack(pKnife) == 511);
-    ItemStat(pKnife, UNITSTAT_item_extra_stack, 1000);
+    ItemStat(pKnife, STATS_ITEM_EXTRA_STACK, 1000);
     CHECK(CItems::GetMaxStack(pKnife) == 511);
     D2cFreeItem(pKnife);
 
@@ -680,18 +680,18 @@ TEST_CASE("d2common: stackables are equal only with the same class, quality, dam
     ENGINE_TEST_REQUIRE_DATA();
     UNIT * pA = D2cNewItemOfCode("tkf");
     UNIT * pB = D2cNewItemOfCode("tkf");
-    ItemStat(pA, UNITSTAT_mindamage, 2);
-    ItemStat(pB, UNITSTAT_mindamage, 2);
+    ItemStat(pA, STATS_MINDAMAGE, 2);
+    ItemStat(pB, STATS_MINDAMAGE, 2);
     CHECK(CItems::AreStackablesEqual(pA, pB) == 1);
 
-    ItemStat(pB, UNITSTAT_item_throw_maxdamage, 9);
+    ItemStat(pB, STATS_ITEM_THROW_MAXDAMAGE, 9);
     CHECK(CItems::AreStackablesEqual(pA, pB) == 0);
-    ItemStat(pA, UNITSTAT_item_throw_maxdamage, 9);
+    ItemStat(pA, STATS_ITEM_THROW_MAXDAMAGE, 9);
     CHECK(CItems::AreStackablesEqual(pA, pB) == 1);
 
-    ItemStat(pA, UNITSTAT_maxdamage, 5);
+    ItemStat(pA, STATS_MAXDAMAGE, 5);
     CHECK(CItems::AreStackablesEqual(pA, pB) == 0);
-    ItemStat(pA, UNITSTAT_maxdamage, 0);
+    ItemStat(pA, STATS_MAXDAMAGE, 0);
 
     D2cItemFlag(pA, ITEM_FLAG_ETHEREAL);
     CHECK(CItems::AreStackablesEqual(pA, pB) == 0);
@@ -709,9 +709,9 @@ TEST_CASE("d2common: stackables are equal only with the same class, quality, dam
     CHECK(CItems::AreStackablesEqual(pA, pB) == 0);   // quality differs
     CItems::SetItemQuality(pA, QUALITY_NORMAL);
 
-    ItemStat(pA, UNITSTAT_item_numsockets, 1);
+    ItemStat(pA, STATS_ITEM_NUMSOCKETS, 1);
     CHECK(CItems::AreStackablesEqual(pA, pB) == 0);
-    ItemStat(pA, UNITSTAT_item_numsockets, 0);
+    ItemStat(pA, STATS_ITEM_NUMSOCKETS, 0);
     CHECK(CItems::AreStackablesEqual(pA, pB) == 1);
 
     // Different classes, and a non-stackable pair of one class.
@@ -731,15 +731,15 @@ TEST_CASE("d2common: durability, repair and quantity checks of an item") {
     ENGINE_TEST_REQUIRE_DATA();
     // weapons.txt hax: durability 28; sbw: nodurability 1; itemtypes axe repair 1, ring repair 0.
     UNIT * pAxe = D2cNewItemOfCode("hax");
-    ItemStat(pAxe, UNITSTAT_maxdurability, 28);
-    ItemStat(pAxe, UNITSTAT_durability, 10);
+    ItemStat(pAxe, STATS_MAXDURABILITY, 28);
+    ItemStat(pAxe, STATS_DURABILITY, 10);
     CHECK(CItems::CheckIfItemHasDurability(pAxe) == 1u);
-    ItemStat(pAxe, UNITSTAT_item_indesctructible, 1);
+    ItemStat(pAxe, STATS_ITEM_INDESCTRUCTIBLE, 1);
     CHECK(CItems::CheckIfItemHasDurability(pAxe) == 0u);
-    ItemStat(pAxe, UNITSTAT_item_indesctructible, 0);
-    ItemStat(pAxe, UNITSTAT_maxdurability, 0);
+    ItemStat(pAxe, STATS_ITEM_INDESCTRUCTIBLE, 0);
+    ItemStat(pAxe, STATS_MAXDURABILITY, 0);
     CHECK(CItems::CheckIfItemHasDurability(pAxe) == 0u);
-    ItemStat(pAxe, UNITSTAT_maxdurability, 28);
+    ItemStat(pAxe, STATS_MAXDURABILITY, 28);
 
     // CanBeRepaired (0062e660): identified, not ethereal, repairable type, durability.
     CHECK(CItems::CanBeRepaired(pAxe) == 0u);
@@ -751,7 +751,7 @@ TEST_CASE("d2common: durability, repair and quantity checks of an item") {
 
     UNIT * pBow = D2cNewItemOfCode("sbw");
     D2cItemFlag(pBow, ITEM_FLAG_IDENTIFIED);
-    ItemStat(pBow, UNITSTAT_maxdurability, 20);
+    ItemStat(pBow, STATS_MAXDURABILITY, 20);
     CHECK(CItems::CheckIfItemHasDurability(pBow) == 0u);
     CHECK(CItems::CanBeRepaired(pBow) == 0u);
 
@@ -763,17 +763,17 @@ TEST_CASE("d2common: durability, repair and quantity checks of an item") {
     // Throwing knives replenish: repairable while not ethereal.
     UNIT * pKnife = D2cNewItemOfCode("tkf");
     D2cItemFlag(pKnife, ITEM_FLAG_IDENTIFIED);
-    ItemStat(pKnife, UNITSTAT_quantity, 10);
+    ItemStat(pKnife, STATS_QUANTITY, 10);
     CHECK(CItems::CanBeRepaired(pKnife) == 1u);
 
     // CheckItemQuantity (00175a1c): a quantity, else a throwable flag (which zeroes the quantity).
     CHECK(CItems::CheckItemQuantity(pKnife) == 1);
     CHECK(CItems::CheckItemQuantity(nullptr) == 0);
-    ItemStat(pKnife, UNITSTAT_quantity, 0);
+    ItemStat(pKnife, STATS_QUANTITY, 0);
     CHECK(CItems::CheckItemQuantity(pKnife) == 0);   // maxstack 75 > 0
-    ItemStat(pKnife, UNITSTAT_item_throwable, 1);
+    ItemStat(pKnife, STATS_ITEM_THROWABLE, 1);
     CHECK(CItems::CheckItemQuantity(pKnife) == 1);
-    CHECK(SE::StatsGetCurrentStat(pKnife, UNITSTAT_quantity, 0) == 0);
+    CHECK(SE::StatsGetCurrentStat(pKnife, STATS_QUANTITY, 0) == 0);
     // An item with no max stack passes.
     CHECK(CItems::CheckItemQuantity(pAxe) == 1);
 
@@ -834,7 +834,7 @@ TEST_CASE("d2common: socket counts are capped by item level, size and quality") 
     // A unique that already has a socket stat keeps that count.
     UNIT * pUnique = D2cNewItemOfCode("gix", QUALITY_UNIQUE);
     CItems::SetItemDataItemLevel(pUnique, 41);
-    ItemStat(pUnique, UNITSTAT_item_numsockets, 3);
+    ItemStat(pUnique, STATS_ITEM_NUMSOCKETS, 3);
     CItems::RollSocketCount(pUnique, 6);
     CHECK(CItems::GetSocketsCount(pUnique) == 3);
     D2cFreeItem(pUnique);

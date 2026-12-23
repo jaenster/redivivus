@@ -25,7 +25,7 @@ constexpr int16_t kIzualGhost = 0x196;  // izualghost
 constexpr int16_t kCain = 0xf6;         // cain4
 
 int32_t NewSkills(UNIT * pUnit) {
-    return D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_newskills, 0);
+    return D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_NEWSKILLS, 0);
 }
 
 void ClearFallenAngel(D2BitBufferStrc * pRecord) {

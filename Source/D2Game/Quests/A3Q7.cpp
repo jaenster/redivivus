@@ -261,7 +261,7 @@ BOOL __fastcall PartyMemberSetAbleGoToAct4(::SGAMEDATA * pGame, ::UNIT * pUnit, 
       if (pRoom) {
         pRoom = D2Common::Units::UnitGetRoom(pUnit);
         eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-        if (eLevel != LEVEL_None) {
+        if (eLevel != LEVEL_ID_NONE) {
           eActNo = D2Common::Drlg::DrlgGetActNum(eLevel);
           if (eActNo == ACT_III) {
             D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_UnknownDuplicate1, QUESTSTATE_Completed);

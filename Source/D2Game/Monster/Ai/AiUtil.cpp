@@ -1710,7 +1710,7 @@ static BOOL __stdcall sFindSwitchAiTarget(int32_t bNeedLOS, int32_t bRequireLOS,
     return pTarget;
 }
 
-// Applies the Terror state to a target monster on behalf of pUnit. Guards: target must be alive, a UNIT_MONSTER, not uninterruptable, CanSwitchAI, not monster-type 10, and AI_CanApplyColdState must pass. Calls SetStateWithExpiryTime(UNIT_STATE_TERROR, SKILL_Terror, nTerrorDurationFrames), redirects the target's path toward pUnit, reassigns AI to mode 0xb, then fires UNITEVENTCALLBACK_AITHINK and schedules a frame-advance event.
+// Applies the Terror state to a target monster on behalf of pUnit. Guards: target must be alive, a UNIT_MONSTER, not uninterruptable, CanSwitchAI, not monster-type 10, and AI_CanApplyColdState must pass. Calls SetStateWithExpiryTime(UNIT_STATE_TERROR, SKILL_TERROR, nTerrorDurationFrames), redirects the target's path toward pUnit, reassigns AI to mode 0xb, then fires UNITEVENTCALLBACK_AITHINK and schedules a frame-advance event.
 // 1.14d mac: 001a6a60
 void __fastcall ApplyTerrorToMonster(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pTargetMonster, uint32_t nUnused, uint32_t nUnused2, int32_t nTerrorDurationFrames) {
     D2AiGeneralStrc* pMonsterAiGeneral;
@@ -1754,8 +1754,8 @@ void __fastcall ApplyTerrorToMonster(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT
     sStateArg.pTarget = pTargetMonster;
     sStateArg.nSkillLvl = 1;
     sStateArg.nDurationInFrames = nTerrorDurationFrames;
-    sStateArg.eStat = ~UNITSTAT_strength;
-    sStateArg.eSkill = SKILL_Terror;
+    sStateArg.eStat = ~STATS_STRENGTH;
+    sStateArg.eSkill = SKILL_TERROR;
     sStateArg.eAuraState = UNIT_STATE_TERROR;
     SKILLS::SkillsServer::SetStateWithExpiryTime(&sStateArg);
     D2Common::Units::SetTargetUnitForDynamicUnit(pTargetMonster, pUnit);

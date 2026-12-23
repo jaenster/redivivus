@@ -143,7 +143,7 @@ TEST_CASE("quests: A5Q3 level changes open the quest, clean up and lock out on t
     CHECK(D2Common::Units::UnitGetRoom(pAnyaUnit) == nullptr);
     CHECK(IsDead(pAnyaUnit));
     CHECK(pBlock->bAnyaMonsterAlive == 0);
-    CHECK(Stat(pGuard, UNITSTAT_hitpoints) == 0);
+    CHECK(Stat(pGuard, STATS_HITPOINTS) == 0);
     CHECK(IsDead(pGuard));
     CHECK(pBlock->nAnyaStateExtra == 1);
     // Units gone from the table: the clean-up removes their inactive records instead.
@@ -348,28 +348,28 @@ TEST_CASE("quests: A5Q3 the read Scroll of Resistance adds 10 resistance per dif
     REQUIRE(p);
     REQUIRE(p->Ok());
     D2UnitDataPlayerStrc * pData = D2Common::Units::UnitGetPlayerInfo(p->pUnit);
-    const int32_t nFire = Stat(p->pUnit, UNITSTAT_fireresist);
-    const int32_t nLight = Stat(p->pUnit, UNITSTAT_lightresist);
-    const int32_t nCold = Stat(p->pUnit, UNITSTAT_coldresist);
-    const int32_t nPoison = Stat(p->pUnit, UNITSTAT_poisonresist);
+    const int32_t nFire = Stat(p->pUnit, STATS_FIRERESIST);
+    const int32_t nLight = Stat(p->pUnit, STATS_LIGHTRESIST);
+    const int32_t nCold = Stat(p->pUnit, STATS_COLDRESIST);
+    const int32_t nPoison = Stat(p->pUnit, STATS_POISONRESIST);
     // None read: nothing.
     A5Q3::CalcBonusResistances(p->pGame, p->pUnit);
-    CHECK(Stat(p->pUnit, UNITSTAT_fireresist) == nFire);
+    CHECK(Stat(p->pUnit, STATS_FIRERESIST) == nFire);
     // Step0x07 on normal and hell: +20 to all four (CalcBonusResistances sums 10 per record).
     Set(pData->pQuestRecord[0], QUEST_PrisonOfIce, QUESTSTATE_Step0x07);
     Set(pData->pQuestRecord[2], QUEST_PrisonOfIce, QUESTSTATE_Step0x07);
     p->Drain();
     A5Q3::CalcBonusResistances(p->pGame, p->pUnit);
-    CHECK(Stat(p->pUnit, UNITSTAT_fireresist) == nFire + 20);
-    CHECK(Stat(p->pUnit, UNITSTAT_lightresist) == nLight + 20);
-    CHECK(Stat(p->pUnit, UNITSTAT_coldresist) == nCold + 20);
-    CHECK(Stat(p->pUnit, UNITSTAT_poisonresist) == nPoison + 20);
+    CHECK(Stat(p->pUnit, STATS_FIRERESIST) == nFire + 20);
+    CHECK(Stat(p->pUnit, STATS_LIGHTRESIST) == nLight + 20);
+    CHECK(Stat(p->pUnit, STATS_COLDRESIST) == nCold + 20);
+    CHECK(Stat(p->pUnit, STATS_POISONRESIST) == nPoison + 20);
     CHECK(!p->Drain().empty());
     // Nightmare too: +30 more in one list.
     Set(pData->pQuestRecord[1], QUEST_PrisonOfIce, QUESTSTATE_Step0x07);
     A5Q3::CalcBonusResistances(p->pGame, p->pUnit);
-    CHECK(Stat(p->pUnit, UNITSTAT_fireresist) == nFire + 50);
-    CHECK(Stat(p->pUnit, UNITSTAT_poisonresist) == nPoison + 50);
+    CHECK(Stat(p->pUnit, STATS_FIRERESIST) == nFire + 50);
+    CHECK(Stat(p->pUnit, STATS_POISONRESIST) == nPoison + 50);
 }
 
 TEST_CASE("quests: A5Q3 join handlers restore the stage and lock Betrayal until the rescue") {
@@ -501,7 +501,7 @@ TEST_CASE("quests: A5Q3 the frozen Anya objects, the escort and the rescue porta
     CHECK(pTaken->pPosition[1].nXpos == 30);
     // KillAnyaMonsterTimer kills it instantly.
     A5Q3::KillAnyaMonsterTimer(pGame, nullptr);
-    CHECK(Stat(pTownUnit, UNITSTAT_hitpoints) == 0);
+    CHECK(Stat(pTownUnit, STATS_HITPOINTS) == 0);
     CHECK(IsDead(pTownUnit));
     // Spawned once: a second init spawns nothing more.
     const int32_t nTown = pBlock->nAnyaCorpseGUID;

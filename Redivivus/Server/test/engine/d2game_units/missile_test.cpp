@@ -102,8 +102,8 @@ TEST_CASE("units: every missiles.txt row is created with its owner, range and sp
         for (UNIT * pUnit : {t.pShooter, t.pTarget}) {
             UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(pWorld->pGame, UNIT_MONSTER, pUnit->dwId);
             if (p) {
-                CHECK(Stat(p, UNITSTAT_hitpoints) >= 0);
-                CHECK(Stat(p, UNITSTAT_hitpoints) <= Stat(p, UNITSTAT_maxhp));
+                CHECK(Stat(p, STATS_HITPOINTS) >= 0);
+                CHECK(Stat(p, STATS_HITPOINTS) <= Stat(p, STATS_MAXHP));
             }
         }
     }

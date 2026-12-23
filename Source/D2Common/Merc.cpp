@@ -636,7 +636,7 @@ int32_t __stdcall GetBaseExperience(int32_t nLevel, int32_t nExpPerLevel) {
 // 2022.01.09 - dzik
 // 1.14d mac: 0017beb6
 uint32_t __stdcall GetReviveCost(UNIT * pUnit) {
-    int nLevel = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
+    int nLevel = Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LEVEL, 0);
     uint32_t nCost = nLevel * nLevel / 2 * 0xf;
     if (nCost <= 50000) {
       return nCost;
@@ -669,7 +669,7 @@ BOOL __fastcall RollMercStats(int32_t nVersion, UNIT * pUnit, int32_t nMercSeed,
     D2HirelingTxt* pHirelingTxt = pHirelingList[Seed::RandomRandomNumberSelector(&tSeed, nEntries)];
     pHireData->nId = pHirelingTxt->nId;
 
-    int32_t nBaseLevel = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0) - 5;
+    int32_t nBaseLevel = Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LEVEL, 0) - 5;
     int32_t nLevel = nBaseLevel + D2_SeedRoll(&tSeed) % 5;
     if (nLevel < 2) {
       nLevel = 2;

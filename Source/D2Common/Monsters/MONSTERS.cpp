@@ -43,7 +43,7 @@ void __stdcall OnInitMonster2(UNIT * pUnit, uint32_t dwUnused) {
 
 }
 
-// Returns the missile id that a monster should fire at its current animation event frame. If pCurrentFrame is nonzero, scans forward through GetEventFrameInfo to find a throw/shoot event (type 1 or 2) within the delta since the last frame; returns ~MISSILE_Arrow (-1) if none found. Then indexes gaMonStatsMissileFieldOffsets by anim mode and monster class to get the missile id.
+// Returns the missile id that a monster should fire at its current animation event frame. If pCurrentFrame is nonzero, scans forward through GetEventFrameInfo to find a throw/shoot event (type 1 or 2) within the delta since the last frame; returns ~MISSILE_ARROW (-1) if none found. Then indexes gaMonStatsMissileFieldOffsets by anim mode and monster class to get the missile id.
 eMissilesId __stdcall GetMissileForAnimEvent(UNIT * pUnit, int32_t pCurrentFrame) {
     // Static local variables (originally global data)
     static int gaMonStatsMissileFieldOffsets[16] = {
@@ -67,7 +67,7 @@ eMissilesId __stdcall GetMissileForAnimEvent(UNIT * pUnit, int32_t pCurrentFrame
 
     if (pCurrentFrame) {
       if (!pUnit->nActionFrame) {
-        return ~MISSILE_Arrow;
+        return ~MISSILE_ARROW;
       }
 
       int nFrameCount;
@@ -76,7 +76,7 @@ eMissilesId __stdcall GetMissileForAnimEvent(UNIT * pUnit, int32_t pCurrentFrame
       pCurrentFrame >>= 8;
       nPrevFrame >>= 8;
       if (nPrevFrame >= pCurrentFrame) {
-        return ~MISSILE_Arrow;
+        return ~MISSILE_ARROW;
       }
 
       int nEventFrame;
@@ -87,7 +87,7 @@ eMissilesId __stdcall GetMissileForAnimEvent(UNIT * pUnit, int32_t pCurrentFrame
       }
 
       if (nEventFrame > pCurrentFrame || nEventFrame <= nPrevFrame) {
-        return ~MISSILE_Arrow;
+        return ~MISSILE_ARROW;
       }
     }
 
@@ -100,7 +100,7 @@ eMissilesId __stdcall GetMissileForAnimEvent(UNIT * pUnit, int32_t pCurrentFrame
 
     int nMissileFieldOffset = gaMonStatsMissileFieldOffsets[eAnimMode];
     if (!nMissileFieldOffset) {
-      return ~MISSILE_Arrow;
+      return ~MISSILE_ARROW;
     }
     D2MonStatsTxt* pMonStatsTxt;
     if (pUnit && UnitGetClass(pUnit) >= 0 && UnitGetClass(pUnit) < ITEMS::Items::sgptDataTable->nMonsterStats) {
@@ -719,7 +719,7 @@ void __stdcall ApplyDifficultyScaling(UNIT * pUnit, int32_t bExpansion, uint8_t 
       pRow += 5;
     }
 
-    Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_level, (int)pMonStats->aLevel[0] + (uint32_t)byDifficulty * 0x19, 0);
+    Stats::StatsEx::SetUnitStat(pUnit, STATS_LEVEL, (int)pMonStats->aLevel[0] + (uint32_t)byDifficulty * 0x19, 0);
 }
 
 // Computes the monster class id, spawn X/Y position and spawn-mode for a unit that spawns/generates other monsters (super-uniques and generator-type monsters such as nests, spawners, statues, Blood Raven, Maggot Queen, Izual, etc.). Outputs via pnMonId/pnPosX/pnPosY/pdwSpawnMode. Resolves the unit's MonStats BaseId, then switches on it: each generator case picks the spawned monster (via GetMonsterClassByDifficulty/upgrade data, clamped to MonStats table size) and an offset position relative to the parent's path coords, using the unit seed for randomized cases. pfnSpawnClass supplies the class id for hut/NPC cases. Default/unknown returns monId 0, pos (0,0), mode 1. Uses nRandSeed for seeded variants.

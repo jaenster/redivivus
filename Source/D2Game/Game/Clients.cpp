@@ -1701,13 +1701,13 @@ void __fastcall PlacePlayerInRoom(SCLIENT * pClient, ::UNIT * pUnit, ::SGAMEDATA
     if (dwGolemGUID && dwGolemGUID != -1) {
       ::UNIT* pGolemItem = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, dwGolemGUID);
       if (pGolemItem) {
-        D2SkillStrc* pSkill = D2Common::Skills::GetSkillByEnum(pUnit, SKILL_IronGolem);
+        D2SkillStrc* pSkill = D2Common::Skills::GetSkillByEnum(pUnit, SKILL_IRONGOLEM);
         if (pSkill) {
           const int32_t nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1);
           D2Common::Units::SetXForStaticUnit(pGolemItem, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit));
           D2Common::Units::SetYForStaticUnit(pGolemItem, D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
           D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, pGolemItem);
-          SKILLS::SkillsServer::SpawnMissileFunc(pGame, pUnit, SKILL_IronGolem, nSkillLevel, 1, 0, 0);
+          SKILLS::SkillsServer::SpawnMissileFunc(pGame, pUnit, SKILL_IRONGOLEM, nSkillLevel, 1, 0, 0);
         }
       }
 
@@ -1923,7 +1923,7 @@ void __fastcall FillCharacterPreviewInfo(SCLIENT * pClient, uint8_t * pPreview) 
       char aColors[16];
       char aComponents[16];
       char aGfx[16];
-      const uint8_t nLevel = (uint8_t)D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
+      const uint8_t nLevel = (uint8_t)D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LEVEL, 0);
       const uint32_t nClassId = UnitGetClass(pUnit);
 
       memset(aComponents, 0xff, sizeof(aComponents));
@@ -2081,9 +2081,9 @@ void __fastcall CleanUpClient(::SGAMEDATA * pGame, uint32_t nClientId, int32_t b
     Server::BroadcastPlayerLeave(pGame, pClient);
     ::UNIT* pUnit = ClientGetControlUnit(pClient, 0);
     if (pUnit) {
-      const int64_t nExperience = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_experience, 0);
+      const int64_t nExperience = D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_EXPERIENCE, 0);
       const int nClassId = UnitGetClass(pUnit);
-      const int nLevel = (uint16_t)D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_level, 0);
+      const int nLevel = (uint16_t)D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_LEVEL, 0);
       UNIT::Party::RemoveUnitFromParty(pGame, pUnit);
       PLAYER::PlayerPets::FreePets(pGame, pUnit);
       UNIT::sunitproxy::OnClientRemoved(pGame, pUnit);

@@ -39,25 +39,25 @@ TEST_CASE("d2game objects: a tome picked up onto a tome merges its charges up to
     const int32_t nMax = ItemsTxt("tbk")->dwMaxStack;
     // items.txt Tome of Town Portal: maxstack 20.
     CHECK(nMax == 20);
-    SetStat(pTome, UNITSTAT_quantity, 5);
+    SetStat(pTome, STATS_QUANTITY, 5);
     UNIT * pOther = GroundItem("tbk");
     REQUIRE(pOther != nullptr);
-    SetStat(pOther, UNITSTAT_quantity, 7);
+    SetStat(pOther, STATS_QUANTITY, 7);
     const uint32_t nOtherGuid = UnitGetId(pOther);
     PickToPack(tHero.pPlayer, pOther);
     // CheckAutoStack: the book in the pack takes the charges; the picked tome is used up.
-    CHECK(Stat(pTome, UNITSTAT_quantity) == 12);
+    CHECK(Stat(pTome, STATS_QUANTITY) == 12);
     CHECK_FALSE(StillExists(pOther, nOtherGuid));
     CHECK(CountItems(tHero.pPlayer, ClassIdOf("tbk")) == 1);
 
     // Past the maximum the pack tome is capped and the rest stays on the ground tome.
     UNIT * pThird = GroundItem("tbk");
     REQUIRE(pThird != nullptr);
-    SetStat(pThird, UNITSTAT_quantity, 15);
+    SetStat(pThird, STATS_QUANTITY, 15);
     PickToPack(tHero.pPlayer, pThird);
-    CHECK(Stat(pTome, UNITSTAT_quantity) == nMax);
+    CHECK(Stat(pTome, STATS_QUANTITY) == nMax);
     if (StillExists(pThird, UnitGetId(pThird)) && ModeOf(pThird) == ITEM_MODE_GROUND) {
-        CHECK(Stat(pThird, UNITSTAT_quantity) == 12 + 15 - nMax);
+        CHECK(Stat(pThird, STATS_QUANTITY) == 12 + 15 - nMax);
         FreeGround(pThird);
     }
 }
@@ -68,13 +68,13 @@ TEST_CASE("d2game objects: a scroll picked up with its tome in the pack goes int
     REQUIRE(tHero.pPlayer != nullptr);
     UNIT * pTome = GiveItem(tHero.pPlayer, "ibk", 0, 0);
     REQUIRE(pTome != nullptr);
-    SetStat(pTome, UNITSTAT_quantity, 3);
+    SetStat(pTome, STATS_QUANTITY, 3);
     UNIT * pScroll = GroundItem("isc");
     REQUIRE(pScroll != nullptr);
     const uint32_t nGuid = UnitGetId(pScroll);
     PickToPack(tHero.pPlayer, pScroll);
     // sCheckInventorySlot -> InsertScrollIntoBook: one charge more, the scroll gone.
-    CHECK(Stat(pTome, UNITSTAT_quantity) == 4);
+    CHECK(Stat(pTome, STATS_QUANTITY) == 4);
     CHECK_FALSE(StillExists(pScroll, nGuid));
     CHECK(CountItems(tHero.pPlayer, ClassIdOf("isc")) == 0);
 }
@@ -87,14 +87,14 @@ TEST_CASE("d2game objects: arrows picked up stack onto the quiver in the pack") 
     REQUIRE(pQuiver != nullptr);
     const int32_t nMax = ItemsTxt("aqv")->dwMaxStack;
     REQUIRE(nMax > 40);
-    SetStat(pQuiver, UNITSTAT_quantity, 10);
+    SetStat(pQuiver, STATS_QUANTITY, 10);
     UNIT * pMore = GroundItem("aqv");
     REQUIRE(pMore != nullptr);
-    SetStat(pMore, UNITSTAT_quantity, 20);
+    SetStat(pMore, STATS_QUANTITY, 20);
     const uint32_t nGuid = UnitGetId(pMore);
     PickToPack(tHero.pPlayer, pMore);
     // itemtypes.txt arrows autostack: sAutoStackItem adds the picked quantity to the pack stack.
-    CHECK(Stat(pQuiver, UNITSTAT_quantity) == 30);
+    CHECK(Stat(pQuiver, STATS_QUANTITY) == 30);
     CHECK_FALSE(StillExists(pMore, nGuid));
 }
 

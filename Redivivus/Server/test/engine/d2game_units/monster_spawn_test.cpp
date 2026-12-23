@@ -72,17 +72,17 @@ TEST_CASE("units: skeleton1 spawns with the normal stats monstats.txt and monlvl
     REQUIRE(pUnit != nullptr);
     // monstats.txt skeleton1: Level 2, minHP 86, maxHP 129, AC 84, Exp 86, ResDm..ResPo 0.
     // monlvl.txt level 2: HP 9, AC 12, XP 40 (equal to the L- columns at this level).
-    CHECK(Stat(pUnit, UNITSTAT_level) == 2);
-    const int nHp = Stat(pUnit, UNITSTAT_maxhp) >> 8;
+    CHECK(Stat(pUnit, STATS_LEVEL) == 2);
+    const int nHp = Stat(pUnit, STATS_MAXHP) >> 8;
     CHECK(nHp >= 86 * 9 / 100);
     CHECK(nHp <= 129 * 9 / 100);
-    CHECK(Stat(pUnit, UNITSTAT_hitpoints) == Stat(pUnit, UNITSTAT_maxhp));
-    CHECK(Stat(pUnit, UNITSTAT_armorclass) == 84 * 12 / 100);
-    CHECK(Stat(pUnit, UNITSTAT_experience) == 86 * 40 / 100);
-    CHECK(Stat(pUnit, UNITSTAT_fireresist) == 0);
+    CHECK(Stat(pUnit, STATS_HITPOINTS) == Stat(pUnit, STATS_MAXHP));
+    CHECK(Stat(pUnit, STATS_ARMORCLASS) == 84 * 12 / 100);
+    CHECK(Stat(pUnit, STATS_EXPERIENCE) == 86 * 40 / 100);
+    CHECK(Stat(pUnit, STATS_FIRERESIST) == 0);
     // Set for every monster by sInitStats.
-    CHECK(Stat(pUnit, UNITSTAT_velocitypercent) == 75);
-    CHECK(Stat(pUnit, UNITSTAT_attackrate) == 100);
+    CHECK(Stat(pUnit, STATS_VELOCITYPERCENT) == 75);
+    CHECK(Stat(pUnit, STATS_ATTACKRATE) == 100);
 }
 
 TEST_CASE("units: Andariel spawns with her fixed monstats.txt hit points") {
@@ -93,10 +93,10 @@ TEST_CASE("units: Andariel spawns with her fixed monstats.txt hit points") {
     REQUIRE(pUnit != nullptr);
     // monstats.txt andariel: Level 12, minHP = maxHP = 2562, AC 84, Exp 916; monlvl.txt level 12:
     // HP 40, AC 72, XP 140 (the L- columns equal), so her hit points are fixed at 2562 * 40 / 100.
-    CHECK(Stat(pUnit, UNITSTAT_level) == 12);
-    CHECK((Stat(pUnit, UNITSTAT_maxhp) >> 8) == 2562 * 40 / 100);
-    CHECK(Stat(pUnit, UNITSTAT_armorclass) == 84 * 72 / 100);
-    CHECK(Stat(pUnit, UNITSTAT_experience) == 916 * 140 / 100);
+    CHECK(Stat(pUnit, STATS_LEVEL) == 12);
+    CHECK((Stat(pUnit, STATS_MAXHP) >> 8) == 2562 * 40 / 100);
+    CHECK(Stat(pUnit, STATS_ARMORCLASS) == 84 * 72 / 100);
+    CHECK(Stat(pUnit, STATS_EXPERIENCE) == 916 * 140 / 100);
 }
 
 TEST_CASE("units: every monstats row spawns findable, in the Blood Moor, with its stats, and is gone once freed") {
@@ -126,10 +126,10 @@ TEST_CASE("units: every monstats row spawns findable, in the Blood Moor, with it
         CHECK(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom) == pWorld->eLevel);
 
         const Expected t = ExpectedStats(nClass);
-        CHECK(Stat(pUnit, UNITSTAT_level) == t.nLevel);
-        const int nMaxHp = Stat(pUnit, UNITSTAT_maxhp);
+        CHECK(Stat(pUnit, STATS_LEVEL) == t.nLevel);
+        const int nMaxHp = Stat(pUnit, STATS_MAXHP);
         CHECK((nMaxHp & 0xff) == 0);
-        CHECK(Stat(pUnit, UNITSTAT_hitpoints) == nMaxHp);
+        CHECK(Stat(pUnit, STATS_HITPOINTS) == nMaxHp);
         if (t.nMaxHp >= t.nMinHp) {
             CHECK((nMaxHp >> 8) >= t.nMinHp);
             CHECK((nMaxHp >> 8) <= t.nMaxHp);
@@ -138,8 +138,8 @@ TEST_CASE("units: every monstats row spawns findable, in the Blood Moor, with it
             // (RandomRandomNumberSelector), so the monster gets the minimum.
             CHECK((nMaxHp >> 8) == t.nMinHp);
         }
-        CHECK(Stat(pUnit, UNITSTAT_armorclass) == t.nAc);
-        CHECK(Stat(pUnit, UNITSTAT_experience) == t.nExp);
+        CHECK(Stat(pUnit, STATS_ARMORCLASS) == t.nAc);
+        CHECK(Stat(pUnit, STATS_EXPERIENCE) == t.nExp);
 
         tScope.FreeAdded();
         CHECK(D2Game::UNIT::SUnit::FindUnitFromTable(pWorld->pGame, UNIT_MONSTER, nGuid) == nullptr);

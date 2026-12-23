@@ -72,9 +72,9 @@ TEST_CASE("unitgame: a live monster saved with its room returns with its GUID, p
     const int nY = Y(pMon);
     ROOM * pRoom = D2Common::Units::UnitGetRoom(pMon);
     REQUIRE(pRoom != nullptr);
-    const int32_t nMaxHp = Stat(pMon, UNITSTAT_maxhp);
+    const int32_t nMaxHp = Stat(pMon, STATS_MAXHP);
     const int32_t nHp = nMaxHp / 2 & ~0xff;
-    D2Common::Stats::StatsEx::SetUnitStat(pMon, UNITSTAT_hitpoints, nHp, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pMon, STATS_HITPOINTS, nHp, 0);
 
     Inactive::SaveOrFreeUnit(pWorld->pGame, pMon);
     CHECK(Monster(nGuid) == nullptr);
@@ -89,8 +89,8 @@ TEST_CASE("unitgame: a live monster saved with its room returns with its GUID, p
     CHECK(Y(pBack) == nY);
     // sRoomInitMonsters: fewer than 7500 frames away keeps the saved life, and the unit is marked
     // resurrected and initialised.
-    CHECK(Stat(pBack, UNITSTAT_maxhp) == nMaxHp);
-    CHECK(Stat(pBack, UNITSTAT_hitpoints) == nHp);
+    CHECK(Stat(pBack, STATS_MAXHP) == nMaxHp);
+    CHECK(Stat(pBack, STATS_HITPOINTS) == nHp);
     CHECK((pBack->eUnitFlags & UNITFLAG_ISRESURRECT) != 0);
     CHECK(pBack->eAnimMode.eMonsterMode != MMODE_DEAD);
 
@@ -109,8 +109,8 @@ TEST_CASE("unitgame: a monster away for 7500 frames comes back at full life") {
     REQUIRE(pMon != nullptr);
     const uint32_t nGuid = pMon->dwId;
     ROOM * pRoom = D2Common::Units::UnitGetRoom(pMon);
-    const int32_t nMaxHp = Stat(pMon, UNITSTAT_maxhp);
-    D2Common::Stats::StatsEx::SetUnitStat(pMon, UNITSTAT_hitpoints, 0x100, 0);
+    const int32_t nMaxHp = Stat(pMon, STATS_MAXHP);
+    D2Common::Stats::StatsEx::SetUnitStat(pMon, STATS_HITPOINTS, 0x100, 0);
     Inactive::SaveOrFreeUnit(pWorld->pGame, pMon);
 
     const uint32_t nFrame = pWorld->pGame->dwGameFrame;
@@ -119,7 +119,7 @@ TEST_CASE("unitgame: a monster away for 7500 frames comes back at full life") {
     pWorld->pGame->dwGameFrame = nFrame;
     UNIT * pBack = Monster(nGuid);
     REQUIRE(pBack != nullptr);
-    CHECK(Stat(pBack, UNITSTAT_hitpoints) == nMaxHp);
+    CHECK(Stat(pBack, STATS_HITPOINTS) == nMaxHp);
 }
 
 TEST_CASE("unitgame: a killed monster is remembered as a corpse and comes back dead") {

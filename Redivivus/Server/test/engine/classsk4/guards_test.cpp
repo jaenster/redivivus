@@ -147,7 +147,7 @@ TEST_CASE("classsk4: handlers that need a missile, state or summon refuse the em
         CAPTURE(h.szName);
         const bool bHad = (t.Unit()->eUnitFlags & UNITFLAG_SKSRVDOFUNC) != 0;
         t.Mark();
-        CHECK_FALSE(h.pfn(Game(), t.Unit(), SKILL_Attack, 1));
+        CHECK_FALSE(h.pfn(Game(), t.Unit(), SKILL_ATTACK, 1));
         CHECK(t.Unchanged());
         ClearDoFlag(t.Unit(), bHad);
     }

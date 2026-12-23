@@ -37,8 +37,8 @@ struct ModeRow {
 };
 
 void Toughen(UNIT * pMonster) {
-    D2Common::Stats::StatsEx::SetUnitStat(pMonster, UNITSTAT_maxhp, 1000000 << 8, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pMonster, UNITSTAT_hitpoints, 1000000 << 8, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pMonster, STATS_MAXHP, 1000000 << 8, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pMonster, STATS_HITPOINTS, 1000000 << 8, 0);
 }
 
 // Starts the skill's mode at pTarget (or at the point beside it when the skill wants a location) and
@@ -110,7 +110,7 @@ std::vector<ModeRow> ModeSweep(int nClass) {
             return aRows;
         }
         // Mana for the dearest skill (the mode refuses to start what the player cannot pay for).
-        D2Common::Stats::StatsEx::SetUnitStat(aPlayers.back()->Unit(), UNITSTAT_maxmana, 5000 << 8, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(aPlayers.back()->Unit(), STATS_MAXMANA, 5000 << 8, 0);
         aPlayers.back()->Reset();
     }
     for (int nSkill = 0; nSkill < SkillCount(); nSkill++) {

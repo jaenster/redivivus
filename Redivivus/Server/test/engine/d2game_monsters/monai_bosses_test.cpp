@@ -103,7 +103,7 @@ TEST_CASE("monai: the act bosses fight a player at close and middle range") {
                 REQUIRE(p != nullptr);
                 MakeSturdy(p);
                 Tick();
-                nHurt += Stat(tArena.Player(), UNITSTAT_hitpoints) < kSturdyHp ? 1 : 0;
+                nHurt += Stat(tArena.Player(), STATS_HITPOINTS) < kSturdyHp ? 1 : 0;
                 tArena.UpdateClient();
                 MakeSturdy(tArena.Player());
             }

@@ -3105,7 +3105,7 @@ void __fastcall PrintGameString(uint16_t * wMessage, uint8_t nColor) {
       }
     }
 
-    Sound::SoundPlaySound(SOUND_CURSOR_SWITCH, nullptr, 0, 0, 0);
+    Sound::SoundPlaySound(ESOUND_CURSOR_SWITCH, nullptr, 0, 0, 0);
     if (ui::GetUIFlag(UI_MSGLOG) && sgTextState.pTextMessageLogHead) {
       sgTextState.pTextMessageLogHead->pVtable->Clear(sgTextState.pTextMessageLogHead);
       DrawAllMessageLog();
@@ -3200,7 +3200,7 @@ void __fastcall PrintPartyMessage(uint16_t * wszText, uint8_t byColor) {
     }
 
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
-    Sound::SoundPlaySound(SOUND_CURSOR_SWITCH, nullptr, 0, 0, 0);
+    Sound::SoundPlaySound(ESOUND_CURSOR_SWITCH, nullptr, 0, 0, 0);
 }
 
 // 1.14d mac: 000f1629
@@ -3283,7 +3283,7 @@ static BOOL sFormatEventMessage(D2SCmdSystemMsgStrc * pEventData, uint16_t * wsz
       case 3:
         D2Lang::Unicode::UNISYS::strcpy(wszText, wszPlayerName);
         D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0xfba));
-        Sound::SoundPlaySound(SOUND_CURSOR_AMAZON_DESELECT, nullptr, 0, 0, 0);
+        Sound::SoundPlaySound(ESOUND_CURSOR_AMAZON_DESELECT, nullptr, 0, 0, 0);
         return 1;
       case 4:
         D2Lang::Unicode::UNISYS::strcpy(wszText, wszPlayerName);
@@ -5970,7 +5970,7 @@ void __stdcall DrawQuestScrollAnimation(int32_t bDraw) {
         sGfxData.nFrameNumber = nFrameIdx;
         DRAWMODE eDrawMode = DRAW_SOLID;
         if (nElapsed == 1) {
-          Sound::SoundPlaySound(SOUND_AKARA_ACT1_Q4_EARLY_SCROLL, nullptr, 0, 0, 0);
+          Sound::SoundPlaySound(ESOUND_AKARA_ACT1_Q4_EARLY_SCROLL, nullptr, 0, 0, 0);
         }
         if (nElapsed < 5) {
           eDrawMode = DRAW_VERYTRANSPARENT;
@@ -6734,14 +6734,14 @@ void __fastcall ShowNpcDialog(::UNIT * pUnit, uint16_t wDialogStringId, uint32_t
     gnTextBoxExclusionX = (ui::ScreenSizeX - 0x145) / 2;
     sgTextState.pTextScrollBoxImage = 0;
     GAME::Game::UIResetInputState();
-    if (gpTextScrollBoxDC6 != SOUND_NONE) {
+    if (gpTextScrollBoxDC6 != ESOUND_NONE) {
       int nStopResult;
       nStopResult = Sound::StopSound(gpTextScrollBoxDC6);
       if (nStopResult) {
         Sound::StopChannelGracefully(nStopResult, 0, 0, 4);
       }
 
-      gpTextScrollBoxDC6 = SOUND_NONE;
+      gpTextScrollBoxDC6 = ESOUND_NONE;
     }
 
     sgTextState.pTextScrollBoxBuffer = 0;
@@ -6789,7 +6789,7 @@ void __fastcall ShowNpcDialog(::UNIT * pUnit, uint16_t wDialogStringId, uint32_t
     Sound::DebugPrintChannels();
     sgTextState.pTextScrollBoxBuffer = 0;
     ESOUND nSoundId = UIGetDialogLineCount(wDialogStringId);
-    if (nSoundId != SOUND_NONE) {
+    if (nSoundId != ESOUND_NONE) {
       UNIT::UnitSnd::StopAllSkillSounds(pUnit);
       sgTextState.pTextScrollBoxBuffer = Sound::SoundPlaySound(nSoundId, UNIT::Player::GetPlayerUnitUI(), 5, 0, 0);
       gpTextScrollBoxDC6 = nSoundId;
@@ -6820,13 +6820,13 @@ void __fastcall ShowScrollingText(uint16_t wDialogStringId, int32_t bAlignToPane
     }
 
     GAME::Game::UIResetInputState();
-    if (gpTextScrollBoxDC6 != SOUND_NONE) {
+    if (gpTextScrollBoxDC6 != ESOUND_NONE) {
       int nStopResult = Sound::StopSound(gpTextScrollBoxDC6);
       if (nStopResult) {
         Sound::StopChannelGracefully(nStopResult, 0, 0, 4);
       }
 
-      gpTextScrollBoxDC6 = SOUND_NONE;
+      gpTextScrollBoxDC6 = ESOUND_NONE;
     }
 
     sgTextState.pTextScrollBoxBuffer = 0;
@@ -6856,7 +6856,7 @@ void __fastcall ShowScrollingText(uint16_t wDialogStringId, int32_t bAlignToPane
     }
 
     ESOUND nSoundId = UIGetDialogLineCount(wDialogStringId);
-    if (nSoundId != SOUND_NONE) {
+    if (nSoundId != ESOUND_NONE) {
       sgTextState.pTextScrollBoxBuffer = Sound::SoundPlaySound(nSoundId, UNIT::Player::GetPlayerUnitUI(), 5, 0, 0);
       gpTextScrollBoxDC6 = nSoundId;
     }

@@ -70,8 +70,8 @@ TEST_CASE("ai4 succubus: in range it curses a player whose life beats its mana, 
     }
     CHECK(nCasts > 0);
     // With more mana than life the player gets Skill4 (Blood Mana: players only).
-    const int32_t nMana = Stat(f.Player(), UNITSTAT_maxmana);
-    D2Common::Stats::StatsEx::SetUnitStat(f.Player(), UNITSTAT_maxmana, kSturdyHp * 2, 0);
+    const int32_t nMana = Stat(f.Player(), STATS_MAXMANA);
+    D2Common::Stats::StatsEx::SetUnitStat(f.Player(), STATS_MAXMANA, kSturdyHp * 2, 0);
     for (uint32_t nSeed = 1; nSeed <= 24; nSeed++) {
         Reset(pGame, pMon, nSeed);
         if ((int)Roll(pMon, 0, 100) >= Aip(pMon, pGame, 3)) {
@@ -83,7 +83,7 @@ TEST_CASE("ai4 succubus: in range it curses a player whose life beats its mana, 
         CHECK(t.nMode == SkMode(pMon, 4));
         break;
     }
-    D2Common::Stats::StatsEx::SetUnitStat(f.Player(), UNITSTAT_maxmana, nMana, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(f.Player(), STATS_MAXMANA, nMana, 0);
     f.Free(pMon);
 }
 
@@ -191,12 +191,12 @@ TEST_CASE("ai4 succubus witch: the curse goes by target life, own life and the t
     Think(&AI::ThinkSuccubusWitch, pGame, pMon, f.Player(), nDist, 0);
     CHECK(After(pMon).nSkill == Skill(pMon, 3));
     // More mana than life: Skill4 (Blood Mana) on the player.
-    const int32_t nMana = Stat(f.Player(), UNITSTAT_maxmana);
-    D2Common::Stats::StatsEx::SetUnitStat(f.Player(), UNITSTAT_maxmana, kSturdyHp * 2, 0);
+    const int32_t nMana = Stat(f.Player(), STATS_MAXMANA);
+    D2Common::Stats::StatsEx::SetUnitStat(f.Player(), STATS_MAXMANA, kSturdyHp * 2, 0);
     Reset(pGame, pMon, 8);
     Think(&AI::ThinkSuccubusWitch, pGame, pMon, f.Player(), nDist, 0);
     CHECK(After(pMon).nSkill == Skill(pMon, 4));
-    D2Common::Stats::StatsEx::SetUnitStat(f.Player(), UNITSTAT_maxmana, nMana, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(f.Player(), STATS_MAXMANA, nMana, 0);
     // Beyond aip4 no curse: engaged, the walk-in roll (< aip3, now 100) runs WalkTowardsUnitOffset.
     Reset(pGame, pMon, 9);
     Think(&AI::ThinkSuccubusWitch, pGame, pMon, f.Player(), 30, 1);

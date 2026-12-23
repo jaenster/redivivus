@@ -101,61 +101,61 @@ D2DrlgLevelDataList ACT1_D2DrlgLevelData1 = {
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ -0x1,
             /* .nNodeLevelEntryIdNext = */ -0x1
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         }
@@ -195,61 +195,61 @@ D2DrlgLevelDataList ACT1_D2DrlgLevelData2 = {
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ -0x1,
             /* .nNodeLevelEntryIdNext = */ -0x1
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         }
@@ -295,55 +295,55 @@ D2DrlgLevelDataList ACT2_D2DrlgLevelData1 = {
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ -0x1,
             /* .nNodeLevelEntryIdNext = */ -0x1
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         }
@@ -359,85 +359,85 @@ D2DrlgLevelDataList ACT2_D2DrlgLevelData2 = {
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ -0x1,
             /* .nNodeLevelEntryIdNext = */ -0x1
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         }
@@ -459,79 +459,79 @@ D2DrlgLevelDataList ACT5_D2DrlgLevelData3 = {
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ -0x1,
             /* .nNodeLevelEntryIdNext = */ -0x1
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         }
@@ -565,67 +565,67 @@ D2DrlgLevelDataList ACT4_D2DrlgLevelData1 = {
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ -0x1,
             /* .nNodeLevelEntryIdNext = */ -0x1
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         }
@@ -641,85 +641,85 @@ D2DrlgLevelDataList ACT4_D2DrlgLevelData2 = {
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ -0x1,
             /* .nNodeLevelEntryIdNext = */ -0x1
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         }
@@ -741,7 +741,7 @@ static D2DrlgLevelDataList ACT5_D2DrlgLevelData1 = {
         },
         {
             /* .nfpLevelDataEntry = */ &D2Common::Drlg::OrientedFixedOffset,
-            /* .neD2LevelId = */ LEVEL_FrigidHighlands,
+            /* .neD2LevelId = */ LEVEL_ID_ACT5_BARRICADE_1,
             /* .nNodeLevelEntryIdPrev = */ 0x1,
             /* .nNodeLevelEntryIdNext = */ -0x1
         },
@@ -753,67 +753,67 @@ static D2DrlgLevelDataList ACT5_D2DrlgLevelData1 = {
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ -0x1,
             /* .nNodeLevelEntryIdNext = */ -0x1
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         }
@@ -829,85 +829,85 @@ static D2DrlgLevelDataList ACT5_D2DrlgLevelData2 = {
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ -0x1,
             /* .nNodeLevelEntryIdNext = */ -0x1
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         },
         {
             /* .nfpLevelDataEntry = */ nullptr,
-            /* .neD2LevelId = */ LEVEL_None,
+            /* .neD2LevelId = */ LEVEL_ID_NONE,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ 0x0
         }
@@ -2117,7 +2117,7 @@ void __fastcall SetWildernessLevelFlags(DRLG_LEVEL * pLevel, int nNodeOffset, in
 
     D2DrlgLevelDataWildernessLevel* pOutdoorsData = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
     for (int i = 0; i < 15; i++) {
-      if ((pLevel->eLevelId == gaWildernessLevelSeedOffsets[i * 6] || gaWildernessLevelSeedOffsets[i * 6] == LEVEL_None) && pLevel->eLevelId != gaWildernessLevelSeedOffsets[i * 6 + 1] && pLevel->eLevelId != gaWildernessLevelSeedOffsets[i * 6 + 2] && nDirTableBase[nNodeOffset] == gaWildernessLevelSeedOffsets[i * 6 + 3] && nDirTableBase[nNodeOffset + 1] == gaWildernessLevelSeedOffsets[i * 6 + 4]) {
+      if ((pLevel->eLevelId == gaWildernessLevelSeedOffsets[i * 6] || gaWildernessLevelSeedOffsets[i * 6] == LEVEL_ID_NONE) && pLevel->eLevelId != gaWildernessLevelSeedOffsets[i * 6 + 1] && pLevel->eLevelId != gaWildernessLevelSeedOffsets[i * 6 + 2] && nDirTableBase[nNodeOffset] == gaWildernessLevelSeedOffsets[i * 6 + 3] && nDirTableBase[nNodeOffset + 1] == gaWildernessLevelSeedOffsets[i * 6 + 4]) {
         pOutdoorsData->dwFlags |= gaWildernessLevelSeedOffsets[i * 6 + 5];
       }
     }
@@ -2182,14 +2182,14 @@ static void __stdcall sParseLevelData(D2DrlgLevelDataList * pLevelData, fpLevelD
       const eD2LevelId eLevelId = pEntry->neD2LevelId;
       eD2LevelId eLevelIdPrev;
       if (pEntry->nNodeLevelEntryIdPrev == -1) {
-        eLevelIdPrev = LEVEL_None;
+        eLevelIdPrev = LEVEL_ID_NONE;
       } else {
         eLevelIdPrev = pEntries[pEntry->nNodeLevelEntryIdPrev].neD2LevelId;
       }
 
       eD2LevelId eLevelIdNext;
       if (pEntry->nNodeLevelEntryIdNext == -1) {
-        eLevelIdNext = LEVEL_None;
+        eLevelIdNext = LEVEL_ID_NONE;
       } else {
         eLevelIdNext = pEntries[pEntry->nNodeLevelEntryIdNext].neD2LevelId;
       }
@@ -2867,8 +2867,8 @@ static void ActMiscInitAct4(DRLG * pDrlg) {
 static void ActMiscInitAct5(DRLG * pDrlg) {
     sParseLevelData(&ACT5_D2DrlgLevelData1, nullptr, nullptr, pDrlg);
     sParseLevelData(&ACT5_D2DrlgLevelData2, nullptr, nullptr, pDrlg);
-    sSetWarpConnectionsBetweenTwoAreas(pDrlg, LEVEL_FrigidHighlands, 0x70);
-    sAllocDrlgLevelFromLevelIdToLevelId(pDrlg, LEVEL_ArreatPlateau, LEVEL_FrigidHighlands);
+    sSetWarpConnectionsBetweenTwoAreas(pDrlg, LEVEL_ID_ACT5_BARRICADE_1, 0x70);
+    sAllocDrlgLevelFromLevelIdToLevelId(pDrlg, LEVEL_ArreatPlateau, LEVEL_ID_ACT5_BARRICADE_1);
     sSetWarpConnectionsBetweenTwoAreas(pDrlg, LEVEL_BloodyFoothills, 0x6f);
     sSetWarpConnectionsBetweenTwoAreas(pDrlg, LEVEL_Harrogath, 0x6e);
     sParseLevelData(&ACT5_D2DrlgLevelData3, (fpLevelDataFn1)CheckPlacementList3, nullptr, pDrlg);

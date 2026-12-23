@@ -30,7 +30,7 @@ struct Cube {
     UNIT * pCube = nullptr;
     Cube() {
         if (tHero.pPlayer) {
-            SetStat(tHero.pPlayer, UNITSTAT_level, 60);
+            SetStat(tHero.pPlayer, STATS_LEVEL, 60);
             pCube = GiveItem(tHero.pPlayer, "box", 0, 0);
         }
     }
@@ -126,13 +126,13 @@ bool RingsTransmute(int nOp, int nParam, int nValue, int32_t nStrength = 25, int
     if (!c.Ok()) {
         return false;
     }
-    SetStat(c.tHero.pPlayer, UNITSTAT_strength, nStrength);
+    SetStat(c.tHero.pPlayer, STATS_STRENGTH, nStrength);
     for (int i = 0; i < 3; i++) {
         UNIT * pRing = c.Put("rin", QUALITY_MAGIC);
         if (!pRing) {
             return false;
         }
-        D2Common::Stats::StatsEx::SetUnitStat(pRing, UNITSTAT_questitemdifficulty, nItemStat, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(pRing, STATS_QUESTITEMDIFFICULTY, nItemStat, 0);
         if (i == 0 && ppFirstRing) {
             *ppFirstRing = pRing;
         }
@@ -157,40 +157,40 @@ using namespace player3_cube;
 TEST_CASE("player3: cube recipe ops 3 to 6 gate on the player's current stat") {
     ITEMS_TEST_REQUIRE_TOWN();
     REQUIRE(RingRow() != nullptr);
-    CHECK(RingsTransmute(3, UNITSTAT_strength, 25));
-    CHECK_FALSE(RingsTransmute(3, UNITSTAT_strength, 26));
-    CHECK(RingsTransmute(4, UNITSTAT_strength, 25));
-    CHECK_FALSE(RingsTransmute(4, UNITSTAT_strength, 24));
-    CHECK(RingsTransmute(5, UNITSTAT_strength, 24));
-    CHECK_FALSE(RingsTransmute(5, UNITSTAT_strength, 25));
-    CHECK(RingsTransmute(6, UNITSTAT_strength, 25));
-    CHECK_FALSE(RingsTransmute(6, UNITSTAT_strength, 26));
+    CHECK(RingsTransmute(3, STATS_STRENGTH, 25));
+    CHECK_FALSE(RingsTransmute(3, STATS_STRENGTH, 26));
+    CHECK(RingsTransmute(4, STATS_STRENGTH, 25));
+    CHECK_FALSE(RingsTransmute(4, STATS_STRENGTH, 24));
+    CHECK(RingsTransmute(5, STATS_STRENGTH, 24));
+    CHECK_FALSE(RingsTransmute(5, STATS_STRENGTH, 25));
+    CHECK(RingsTransmute(6, STATS_STRENGTH, 25));
+    CHECK_FALSE(RingsTransmute(6, STATS_STRENGTH, 26));
 }
 
 // Ops 7..10 are the same compares on GetUnitStat (the total; a player with nothing worn has its base).
 TEST_CASE("player3: cube recipe ops 7 to 10 gate on the player's total stat") {
     ITEMS_TEST_REQUIRE_TOWN();
-    CHECK(RingsTransmute(7, UNITSTAT_strength, 30, 30));
-    CHECK_FALSE(RingsTransmute(7, UNITSTAT_strength, 31, 30));
-    CHECK(RingsTransmute(8, UNITSTAT_strength, 30, 30));
-    CHECK_FALSE(RingsTransmute(8, UNITSTAT_strength, 29, 30));
-    CHECK(RingsTransmute(9, UNITSTAT_strength, 29, 30));
-    CHECK_FALSE(RingsTransmute(9, UNITSTAT_strength, 30, 30));
-    CHECK(RingsTransmute(10, UNITSTAT_strength, 30, 30));
-    CHECK_FALSE(RingsTransmute(10, UNITSTAT_strength, 31, 30));
+    CHECK(RingsTransmute(7, STATS_STRENGTH, 30, 30));
+    CHECK_FALSE(RingsTransmute(7, STATS_STRENGTH, 31, 30));
+    CHECK(RingsTransmute(8, STATS_STRENGTH, 30, 30));
+    CHECK_FALSE(RingsTransmute(8, STATS_STRENGTH, 29, 30));
+    CHECK(RingsTransmute(9, STATS_STRENGTH, 29, 30));
+    CHECK_FALSE(RingsTransmute(9, STATS_STRENGTH, 30, 30));
+    CHECK(RingsTransmute(10, STATS_STRENGTH, 30, 30));
+    CHECK_FALSE(RingsTransmute(10, STATS_STRENGTH, 31, 30));
 }
 
 // Ops 11..14 compare GetStatBonusFromLists, total minus base: 0 for a player wearing nothing.
 TEST_CASE("player3: cube recipe ops 11 to 14 gate on the player's stat bonus") {
     ITEMS_TEST_REQUIRE_TOWN();
-    CHECK(RingsTransmute(11, UNITSTAT_strength, 0));
-    CHECK_FALSE(RingsTransmute(11, UNITSTAT_strength, 1));
-    CHECK(RingsTransmute(12, UNITSTAT_strength, 0));
-    CHECK_FALSE(RingsTransmute(12, UNITSTAT_strength, -1));
-    CHECK(RingsTransmute(13, UNITSTAT_strength, 1));
-    CHECK_FALSE(RingsTransmute(13, UNITSTAT_strength, 0));
-    CHECK(RingsTransmute(14, UNITSTAT_strength, 0));
-    CHECK_FALSE(RingsTransmute(14, UNITSTAT_strength, 5));
+    CHECK(RingsTransmute(11, STATS_STRENGTH, 0));
+    CHECK_FALSE(RingsTransmute(11, STATS_STRENGTH, 1));
+    CHECK(RingsTransmute(12, STATS_STRENGTH, 0));
+    CHECK_FALSE(RingsTransmute(12, STATS_STRENGTH, -1));
+    CHECK(RingsTransmute(13, STATS_STRENGTH, 1));
+    CHECK_FALSE(RingsTransmute(13, STATS_STRENGTH, 0));
+    CHECK(RingsTransmute(14, STATS_STRENGTH, 0));
+    CHECK_FALSE(RingsTransmute(14, STATS_STRENGTH, 5));
 }
 
 // The value is shifted right by the stat's valshift, the stat is not: hitpoints (valshift 8) stored
@@ -203,11 +203,11 @@ TEST_CASE("player3: cube recipe stat ops shift the value, not the stat") {
         RowScope tRow(pRow);
         Cube c;
         REQUIRE(c.Ok());
-        D2Common::Stats::StatsEx::SetUnitStat(c.tHero.pPlayer, UNITSTAT_hitpoints, 100 << 8, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(c.tHero.pPlayer, STATS_HITPOINTS, 100 << 8, 0);
         for (int i = 0; i < 3; i++) {
             REQUIRE(c.Put("rin", QUALITY_MAGIC) != nullptr);
         }
-        SetOp(pRow, 3, UNITSTAT_hitpoints, nValue);
+        SetOp(pRow, 3, STATS_HITPOINTS, nValue);
         c.Transmute();
         CHECK((c.Contents().size() == 1) == (nValue == (25600 << 8)));
     }
@@ -234,7 +234,7 @@ TEST_CASE("player3: cube recipe ops 1 and 2 gate on the day of the month and of 
 // 17 cur != value, 18 cur == value; every candidate ring is tested, so all three carry the stat.
 TEST_CASE("player3: cube input ops 15 to 18 gate on the item's current stat") {
     ITEMS_TEST_REQUIRE_TOWN();
-    const int nStat = UNITSTAT_questitemdifficulty;
+    const int nStat = STATS_QUESTITEMDIFFICULTY;
     CHECK(RingsTransmute(15, nStat, 2, 25, 2));
     CHECK_FALSE(RingsTransmute(15, nStat, 3, 25, 2));
     CHECK(RingsTransmute(16, nStat, 2, 25, 2));
@@ -248,7 +248,7 @@ TEST_CASE("player3: cube input ops 15 to 18 gate on the item's current stat") {
 // Ops 19..22 are the same on GetUnitStat (base plus the ring's affixes; none gives this stat).
 TEST_CASE("player3: cube input ops 19 to 22 gate on the item's total stat") {
     ITEMS_TEST_REQUIRE_TOWN();
-    const int nStat = UNITSTAT_questitemdifficulty;
+    const int nStat = STATS_QUESTITEMDIFFICULTY;
     CHECK(RingsTransmute(19, nStat, 1, 25, 1));
     CHECK_FALSE(RingsTransmute(19, nStat, 2, 25, 1));
     CHECK(RingsTransmute(20, nStat, 1, 25, 1));
@@ -262,7 +262,7 @@ TEST_CASE("player3: cube input ops 19 to 22 gate on the item's total stat") {
 // Ops 23..26 compare GetStatBonusFromLists, total minus base: 0 for a stat set in the base list.
 TEST_CASE("player3: cube input ops 23 to 26 gate on the item's stat bonus") {
     ITEMS_TEST_REQUIRE_TOWN();
-    const int nStat = UNITSTAT_questitemdifficulty;
+    const int nStat = STATS_QUESTITEMDIFFICULTY;
     CHECK(RingsTransmute(23, nStat, 0, 25, 2));
     CHECK_FALSE(RingsTransmute(23, nStat, 1, 25, 2));
     CHECK(RingsTransmute(24, nStat, 0, 25, 2));
@@ -301,7 +301,7 @@ TEST_CASE("player3: cube a created stackable output gets the row's quantity capp
         const std::vector<UNIT *> a = c.Contents();
         REQUIRE(a.size() == 1);
         CHECK(a[0]->nClassId == ClassIdOf("key"));
-        CHECK(Stat(a[0], UNITSTAT_quantity) == (nQty < 12 ? nQty : 12));
+        CHECK(Stat(a[0], STATS_QUANTITY) == (nQty < 12 ? nQty : 12));
     }
 }
 

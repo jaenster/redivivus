@@ -168,7 +168,7 @@ BOOL __fastcall SrvStFuncInfernoChannel(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2
     BOOL bResult = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_INFERNO);
     if (!bResult) {
       int nMana;
-      nMana = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_mana, 0);
+      nMana = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_MANA, 0);
       if (nMana < pSkillTxt->startmana * 0x100) {
         return 0;
       }
@@ -208,7 +208,7 @@ BOOL __fastcall SrvStFuncTargetInAuraRange(::SGAMEDATA * pGame, ::UNIT * pUnit, 
     } else if (pTarget->pPath.pDynamicPath) {
       eSkill = D2Common::PATH::DynamicPath::GetYPos(pTarget->pPath.pDynamicPath);
     } else {
-      eSkill = SKILL_Attack;
+      eSkill = SKILL_ATTACK;
     }
 
     eUnitType = UnitGetType(pTarget);
@@ -391,7 +391,7 @@ BOOL __fastcall SrvDoFuncArmor(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eS
     sStateArgs.eSkill = eSkill;
     sStateArgs.nSkillLvl = nSkillLvl;
     sStateArgs.nDurationInFrames = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->auralencalc, eSkill, nSkillLvl);
-    sStateArgs.eStat = ~UNITSTAT_strength;
+    sStateArgs.eStat = ~STATS_STRENGTH;
     sStateArgs.eAuraState = (eD2States)pSkillTxt->aurastate;
     sStateArgs.pFunction = SetFrozenArmorState;
     D2StatListExStrc* pStatsExTmp = SkillsServer::SetStateWithExpiryTime(&sStateArgs);
@@ -400,8 +400,8 @@ BOOL __fastcall SrvDoFuncArmor(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eS
       pStatsEx = pStatsExTmp;
       SkillDruid::D2SetAurastatsFromSkills(pUnit, pStatsExTmp, pSkillTxt, eSkill, nSkillLvl);
       SkillDruid::D2SetPassiveStatsFromSkills(pUnit, pStatsExTmp, pSkillTxt, eSkill, nSkillLvl);
-      D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsExTmp, UNITSTAT_modifierlist_skill, eSkill, 0);
-      D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsExTmp, UNITSTAT_modifierlist_level, nSkillLvl, 0);
+      D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsExTmp, STATS_MODIFIERLIST_SKILL, eSkill, 0);
+      D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsExTmp, STATS_MODIFIERLIST_LEVEL, nSkillLvl, 0);
       if (pSkillTxt->auraevent[0] >= 0) {
         UNIT::SUnitEvent::RemoveEventsByQueueAndOwner(pGameCtx, pUnit, 1, (int)pSkillTxt->aurastate);
         iAuraEvent = 0;
@@ -453,7 +453,7 @@ uint32_t __fastcall ApplyStaticFieldToUnit(D2SkillCallbackContextStrc * pContext
     ::UNIT* pAttackerUnit = pContext->pUnit;
     int* pDmgEvent = (int*)pContext->pCallbackArg;
     ::UNIT* pVictimSaved = pUnit;
-    int nHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
+    int nHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_HITPOINTS, 0);
     nHp >>= 8;
     if (nHp < 1) {
       return 0;
@@ -478,7 +478,7 @@ uint32_t __fastcall ApplyStaticFieldToUnit(D2SkillCallbackContextStrc * pContext
     }
 
     memset(&sDamage, 0, sizeof(sDamage));
-    eStatType = ~UNITSTAT_strength;
+    eStatType = ~STATS_STRENGTH;
     eElemType = pDmgEvent[4];
     SkillsServer::AppendDamageToUnitEvent(pAttackerUnit, &sDamage, eElemType, nHpDrain, pDmgEvent[3], &eStatType, (int*)&eElemType);
     if ((int)eStatType >= 0) {
@@ -645,7 +645,7 @@ BOOL __fastcall SrvDoFuncBlazeEnergyShield(::SGAMEDATA * pGame, ::UNIT * pUnit, 
     sStateArgs.nSkillLvl = nSkillLvl;
     ::SGAMEDATA* pGameSaved = pGame;
     sStateArgs.nDurationInFrames = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->auralencalc, eSkill, nSkillLvl);
-    sStateArgs.eStat = ~UNITSTAT_strength;
+    sStateArgs.eStat = ~STATS_STRENGTH;
     sStateArgs.nSkillCalc = 0;
     sStateArgs.eAuraState = (eD2States)pSkillTxt->aurastate;
     D2StatListExStrc* pStatsEx = SkillsServer::SetStateWithExpiryTime(&sStateArgs);
@@ -654,8 +654,8 @@ BOOL __fastcall SrvDoFuncBlazeEnergyShield(::SGAMEDATA * pGame, ::UNIT * pUnit, 
     }
 
     SkillDruid::D2SetPassiveStatsFromSkills(pUnit, pStatsEx, pSkillTxt, eSkill, nSkillLvl);
-    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_modifierlist_skill, eSkill, 0);
-    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_modifierlist_level, nSkillLvl, 0);
+    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_MODIFIERLIST_SKILL, eSkill, 0);
+    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_MODIFIERLIST_LEVEL, nSkillLvl, 0);
     short int* psAuraEvent = pSkillTxt->auraevent;
     if (pSkillTxt->auraevent[0] < 0) {
       return 1;
@@ -694,8 +694,8 @@ void __fastcall BlazePath(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       return;
     }
 
-    eD2Skills eSkill = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0);
-    int nSkillLvlSaved = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_level, 0);
+    eD2Skills eSkill = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, STATS_MODIFIERLIST_SKILL, 0);
+    int nSkillLvlSaved = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, STATS_MODIFIERLIST_LEVEL, 0);
     if (!((int)eSkill > 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills)) {
       return;
     }
@@ -834,7 +834,7 @@ BOOL __fastcall SrvDoFuncEnchant(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills 
     sStateArg.eSkill = eSkill;
     sStateArg.nSkillLvl = nSkillLvl;
     sStateArg.nDurationInFrames = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->auralencalc, eSkill, nSkillLvl);
-    sStateArg.eStat = ~UNITSTAT_strength;
+    sStateArg.eStat = ~STATS_STRENGTH;
     sStateArg.eAuraState = (eD2States)pSkillTxt->aurastate;
     D2StatListExStrc* pStatsEx = SkillsServer::SetStateWithExpiryTime(&sStateArg);
     if (!pStatsEx) {
@@ -1041,13 +1041,13 @@ BOOL __fastcall SrvDoFuncThunderStorm(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Sk
       sStateArgs.eSkill = eSkill;
       sStateArgs.nSkillLvl = nSkillLvl;
       sStateArgs.nDurationInFrames = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->auralencalc, eSkill, nSkillLvl);
-      sStateArgs.eStat = ~UNITSTAT_strength;
+      sStateArgs.eStat = ~STATS_STRENGTH;
       sStateArgs.nSkillCalc = 0;
       sStateArgs.eAuraState = (eD2States)pSkillsTxt->aurastate;
       D2StatListExStrc* pStatsEx = SkillsServer::SetStateWithExpiryTime(&sStateArgs);
       if (pStatsEx) {
-        D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_modifierlist_skill, eSkill, 0);
-        D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_modifierlist_level, nSkillLvl, 0);
+        D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_MODIFIERLIST_SKILL, eSkill, 0);
+        D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_MODIFIERLIST_LEVEL, nSkillLvl, 0);
       }
     }
 
@@ -1114,7 +1114,7 @@ BOOL __fastcall ItemEventSorAuraManaAbsorb(::SGAMEDATA * pGame, uint32_t nUnitEv
       return 0;
     }
 
-    int32_t nCurMana = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_mana, 0);
+    int32_t nCurMana = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_MANA, 0);
     int32_t nManaPerDamage = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[1], eSkill, nSkillLvl);
     if (nManaPerDamage <= 0) {
       nManaPerDamage = 1;
@@ -1147,7 +1147,7 @@ BOOL __fastcall ItemEventSorAuraManaAbsorb(::SGAMEDATA * pGame, uint32_t nUnitEv
     }
 
     nCurMana = nCurMana > 0 ? nCurMana : 0;
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_mana, nCurMana, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_MANA, nCurMana, 0);
     if (pTarget && nAbsorbedTotal > 0 && pSkillTxt->prgoverlay >= 0 && pSkillTxt->prgoverlay <= D2Common::ITEMS::Items::sgptDataTable->nTxtOverlaySize) {
       const int nDirection = (uint8_t)D2Common::Units::GetDirectionToCoords(pUnit, D2Common::Units::GetXPosFromDynamicPathUnit(pTarget), D2Common::Units::GetYPosFromDynamicPathUnit(pTarget));
       const int nOffset = D2Common::Monsters::MONSTERS::GetGfxOffsetTable2(nDirection);

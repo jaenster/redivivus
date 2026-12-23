@@ -643,7 +643,7 @@ TEST_CASE("quests: framework ItemRewardItemInInventory gives identified full-dur
     REQUIRE(pAxe != nullptr);
     const int32_t nMax = D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pAxe);
     CHECK(nMax > 0);
-    CHECK(D2Common::Stats::StatsEx::GetUnitStat(pAxe, UNITSTAT_durability, 0) == nMax);
+    CHECK(D2Common::Stats::StatsEx::GetUnitStat(pAxe, STATS_DURABILITY, 0) == nMax);
 
     // Fill the grid with rings; the first one that does not fit is deleted (null) without bMustDrop.
     int nGiven = 0;
@@ -767,17 +767,17 @@ TEST_CASE("quests: framework party credit, the client quest-item message and the
     D2QuestDataStrc * pTombs = Quest(pGame, QUESTINT_TheSevenTombs);
     pTombs->bIsNotIntroduction = 1;
     pTombs->pQuestSpecificData.pA2Q6->bPortalCreated = 0;
-    CHECK(Q::CheckSpecialLevelCondition(pGame, tPlayer.pUnit, LEVEL_None, LEVEL_DurielsLair) == 1);
+    CHECK(Q::CheckSpecialLevelCondition(pGame, tPlayer.pUnit, LEVEL_ID_NONE, LEVEL_ID_ACT2_DURIELS_LAIR) == 1);
     pTombs->pQuestSpecificData.pA2Q6->bPortalCreated = 1;
-    CHECK(Q::CheckSpecialLevelCondition(pGame, tPlayer.pUnit, LEVEL_None, LEVEL_DurielsLair) == 0);
+    CHECK(Q::CheckSpecialLevelCondition(pGame, tPlayer.pUnit, LEVEL_ID_NONE, LEVEL_ID_ACT2_DURIELS_LAIR) == 0);
     pTombs->bIsNotIntroduction = 0;
     pTombs->pQuestSpecificData.pA2Q6->bPortalCreated = 0;
-    CHECK(Q::CheckSpecialLevelCondition(pGame, tPlayer.pUnit, LEVEL_None, LEVEL_DurielsLair) == 0);
+    CHECK(Q::CheckSpecialLevelCondition(pGame, tPlayer.pUnit, LEVEL_ID_NONE, LEVEL_ID_ACT2_DURIELS_LAIR) == 0);
     D2QuestDataStrc * pTemple = Quest(pGame, QUESTINT_TheBlackenedTemple);
     pTemple->pQuestSpecificData.pA3Q5->bOrbSmashed = 0;
-    CHECK(Q::CheckSpecialLevelCondition(pGame, tPlayer.pUnit, LEVEL_None, LEVEL_DuranceOfHateLevel1) == 1);
+    CHECK(Q::CheckSpecialLevelCondition(pGame, tPlayer.pUnit, LEVEL_ID_NONE, LEVEL_DuranceOfHateLevel1) == 1);
     pTemple->pQuestSpecificData.pA3Q5->bOrbSmashed = 1;
-    CHECK(Q::CheckSpecialLevelCondition(pGame, tPlayer.pUnit, LEVEL_None, LEVEL_DuranceOfHateLevel1) == 0);
+    CHECK(Q::CheckSpecialLevelCondition(pGame, tPlayer.pUnit, LEVEL_ID_NONE, LEVEL_DuranceOfHateLevel1) == 0);
     D2QuestDataStrc * pRite = Quest(pGame, QUESTINT_RiteOfPassage);
     pRite->bIsNotIntroduction = 1;
     pRite->pQuestSpecificData.pA5Q5->bAncientsDefeated = 0;
@@ -791,15 +791,15 @@ TEST_CASE("quests: framework party credit, the client quest-item message and the
     CHECK(Q::CheckSpecialLevelCondition(pGame, tPlayer.pUnit, LEVEL_ArreatSummit, LEVEL_TheWorldstoneKeepLevel1) == 0);
     D2QuestDataA5Q6Strc * pA5Q6 = Quest(pGame, QUESTINT_EveOfDestruction)->pQuestSpecificData.pA5Q6;
     pA5Q6->bAcceptedQuest = 1;
-    CHECK(Q::CheckSpecialLevelCondition(pGame, tPlayer.pUnit, LEVEL_None, LEVEL_TheWorldstoneChamber) == 0);
+    CHECK(Q::CheckSpecialLevelCondition(pGame, tPlayer.pUnit, LEVEL_ID_NONE, LEVEL_TheWorldstoneChamber) == 0);
     pA5Q6->bAcceptedQuest = 0;
-    CHECK(Q::CheckSpecialLevelCondition(pGame, tPlayer.pUnit, LEVEL_None, LEVEL_TheWorldstoneChamber) == 1);
-    CHECK(Q::CheckSpecialLevelCondition(pGame, tPlayer.pUnit, LEVEL_None, LEVEL_BloodMoor) == 0);
+    CHECK(Q::CheckSpecialLevelCondition(pGame, tPlayer.pUnit, LEVEL_ID_NONE, LEVEL_TheWorldstoneChamber) == 1);
+    CHECK(Q::CheckSpecialLevelCondition(pGame, tPlayer.pUnit, LEVEL_ID_NONE, LEVEL_BloodMoor) == 0);
     // IsPortalFromDuriel @00545830: only Duriel's Lair asks A2Q7; nothing in progress gives 0.
     POINT tPoint = {0, 0};
     ROOM * pRoom = nullptr;
     pTombs->pQuestSpecificData.pA2Q6->bPortalSpawnInProgress = 0;
-    CHECK(Q::IsPortalFromDuriel(pGame, &tPoint, LEVEL_DurielsLair, &pRoom) == 0);
+    CHECK(Q::IsPortalFromDuriel(pGame, &tPoint, LEVEL_ID_ACT2_DURIELS_LAIR, &pRoom) == 0);
     CHECK(Q::IsPortalFromDuriel(pGame, &tPoint, LEVEL_BloodMoor, &pRoom) == 0);
 }
 

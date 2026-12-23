@@ -62,8 +62,8 @@ void RunCycler(const CyclerCase & c, const char * szName) {
     REQUIRE(nMissile > 0);
     REQUIRE(nMissile < MissileCount());
     const D2MissilesTxt * pMis = D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nMissile;
-    if (c.eStat == UNITSTAT_mana) {
-        StatsEx::SetUnitStat(pDruid, UNITSTAT_maxmana, 1000 << 8, 0);
+    if (c.eStat == STATS_MANA) {
+        StatsEx::SetUnitStat(pDruid, STATS_MAXMANA, 1000 << 8, 0);
     }
     // The owner down to a tenth of its maximum, so the gift is not cut at the maximum.
     const int32_t nMax = StatsEx::StatsGetCurrentStat(pDruid, c.eMaxStat, 0) >> 8;
@@ -130,11 +130,11 @@ using namespace d2game_skills3_cycler;
 TEST_CASE("skills3: a carrion vine eats a corpse and its recycler heals the owner by calc1 percent") {
     SKILLS_TEST_REQUIRE_WORLD();
     // 0x005afd70 SrvDoFuncRecyclerDelay: hit points.
-    RunCycler(CyclerCase{SKILL_CorpseCycler, UNITSTAT_hitpoints, UNITSTAT_maxhp}, "SkCarrion");
+    RunCycler(CyclerCase{SKILL_CORPSECYCLER, STATS_HITPOINTS, STATS_MAXHP}, "SkCarrion");
 }
 
 TEST_CASE("skills3: a solar creeper eats a corpse and its recycler restores calc1 percent of mana") {
     SKILLS_TEST_REQUIRE_WORLD();
     // 0x005afec0 SrvDoFuncVineRecyclerDelay: mana.
-    RunCycler(CyclerCase{SKILL_VineCycler, UNITSTAT_mana, UNITSTAT_maxmana}, "SkSolar");
+    RunCycler(CyclerCase{SKILL_VINECYCLER, STATS_MANA, STATS_MAXMANA}, "SkSolar");
 }

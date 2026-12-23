@@ -68,18 +68,18 @@ static int32_t __stdcall sRiskAssignmentBaal(::UNIT * pUnit, ::UNIT * pTarget, D
       nAnchorBonus = 100;
     }
 
-    int nPhysRes = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_damageresist, 0);
-    int nFireRes = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_fireresist, 0);
-    int nLightRes = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_lightresist, 0);
-    int nMagicRes = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_magicresist, 0);
-    int nColdRes = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_coldresist, 0);
+    int nPhysRes = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, STATS_DAMAGERESIST, 0);
+    int nFireRes = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, STATS_FIRERESIST, 0);
+    int nLightRes = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, STATS_LIGHTRESIST, 0);
+    int nMagicRes = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, STATS_MAGICRESIST, 0);
+    int nColdRes = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, STATS_COLDRESIST, 0);
     int nRisk = (nColdRes + nLightRes + (nPhysRes + nMagicRes * 2) * 4 + nFireRes) / 0xf;
-    int nTotalMaxDam = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_maxdamage, 0);
-    int nFireMaxDam = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_firemaxdam, 0);
-    int nLightMaxDam = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_lightmaxdam, 0);
-    int nMagicMaxDam = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_magicmaxdam, 0);
-    int nColdMaxDam = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_coldmaxdam, 0);
-    int nDamScore = ((D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_poisonmaxdam, 0) >> 8) + nColdMaxDam + nMagicMaxDam + nLightMaxDam + nFireMaxDam + nTotalMaxDam) / 2;
+    int nTotalMaxDam = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, STATS_MAXDAMAGE, 0);
+    int nFireMaxDam = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, STATS_FIREMAXDAM, 0);
+    int nLightMaxDam = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, STATS_LIGHTMAXDAM, 0);
+    int nMagicMaxDam = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, STATS_MAGICMAXDAM, 0);
+    int nColdMaxDam = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, STATS_COLDMAXDAM, 0);
+    int nDamScore = ((D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, STATS_POISONMAXDAM, 0) >> 8) + nColdMaxDam + nMagicMaxDam + nLightMaxDam + nFireMaxDam + nTotalMaxDam) / 2;
     int nColdScore = D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, UNIT_STATE_COLD) ? 100 : 0;
     int nLifeScore = D2Common::Units::GetCurrentLifePercentage(pTarget) < 0x14 ? 100 : 0;
     int nLeftSkillLevel = 0;
@@ -257,15 +257,15 @@ static BOOL sIsSkillPowerful(::UNIT * pUnit, D2SkillStrc * pSkill) {
     }
 
     eD2Skills eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\Ai\\AiBaal.cpp", 0x131);
-    if (eSkillId == SKILL_Blizzard || eSkillId == SKILL_Meteor) {
+    if (eSkillId == SKILL_BLIZZARD || eSkillId == SKILL_METEOR) {
       return 1;
     }
 
-    if (eSkillId == SKILL_FireWall) {
+    if (eSkillId == SKILL_FIREWALL) {
       if (D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1) > 3) {
         return 1;
       }
-    } else if (eSkillId == SKILL_ImmolationArrow) {
+    } else if (eSkillId == SKILL_IMMOLATIONARROW) {
       if (D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1) > 7) {
         return 1;
       }
@@ -282,15 +282,15 @@ static BOOL sHasPowerfulSkill(::UNIT * pUnit) {
     if (pSkill) {
       eD2Skills eSkillId;
       eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\Ai\\AiBaal.cpp", 0x131);
-      if (eSkillId == SKILL_Blizzard || eSkillId == SKILL_Meteor) {
+      if (eSkillId == SKILL_BLIZZARD || eSkillId == SKILL_METEOR) {
         return 1;
       }
-      if (eSkillId == SKILL_FireWall) {
+      if (eSkillId == SKILL_FIREWALL) {
         nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1);
         if (nSkillLevel > 3) {
           return 1;
         }
-      } else if (eSkillId == SKILL_ImmolationArrow && (nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1) , nSkillLevel > 7)) {
+      } else if (eSkillId == SKILL_IMMOLATIONARROW && (nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1) , nSkillLevel > 7)) {
         return 1;
       }
     }
@@ -667,9 +667,9 @@ static bool __stdcall sSpawnClone(::SGAMEDATA * pGame, D2AiGeneralStrc * pAiGene
       Ai::AiGeneral::AssignMinionOwner(pGame, pUnit, D2Common::Units::GetGUIDInline(pUnit), D2Common::Units::GetTypeInline(pUnit), 1, 0);
       Ai::AiGeneral::AddMinionToList(pGame, pUnit, pClone);
       Ai::AiGeneral::AssignMinionOwner(pGame, pClone, D2Common::Units::GetGUIDInline(pUnit), D2Common::Units::GetTypeInline(pUnit), 1, 0);
-      D2Common::Stats::StatsEx::SetUnitStat(pClone, UNITSTAT_maxhp, D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit) / 3, 0);
-      D2Common::Stats::StatsEx::SetUnitStat(pClone, UNITSTAT_hitpoints, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0) / 3, 0);
-      D2Common::Stats::StatsEx::SetUnitStat(pClone, UNITSTAT_hpregen, 0, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pClone, STATS_MAXHP, D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit) / 3, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pClone, STATS_HITPOINTS, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_HITPOINTS, 0) / 3, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pClone, STATS_HPREGEN, 0, 0);
       D2Common::Units::StoreOwner(pClone, pUnit);
       D2Common::Units::StoreOwner(pUnit, pClone);
       UNIT::SUnit::InitUpdateEventAttachEventSound(pUnit, 0x10, nullptr);
@@ -713,20 +713,20 @@ void __fastcall ExecuteAction(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiGeneralSt
         CommandWalkToDistance(pGame, pUnit, pTarget, 12, 0);
         return;
       case 9:
-        UnitCastSkill(pGame, pUnit, MMODE_SKILL2, SKILL_BaalTentacle, pTarget, 0, 0);
+        UnitCastSkill(pGame, pUnit, MMODE_SKILL2, SKILL_BAALTENTACLE, pTarget, 0, 0);
         return;
       case 11:
-        D2Common::Skills::AddSkill(pUnit, SKILL_BaalNova, 1, 0, ".\\Ai\\AiBaal.cpp", 0x452);
-        UnitCastSkill(pGame, pUnit, MMODE_SKILL3, SKILL_BaalNova, pTarget, 0, 0);
+        D2Common::Skills::AddSkill(pUnit, SKILL_BAALNOVA, 1, 0, ".\\Ai\\AiBaal.cpp", 0x452);
+        UnitCastSkill(pGame, pUnit, MMODE_SKILL3, SKILL_BAALNOVA, pTarget, 0, 0);
         return;
       case 13:
-        UnitCastSkill(pGame, pUnit, MMODE_ATTACK1, SKILL_BaalColdMissiles, pTarget, 0, 0);
+        UnitCastSkill(pGame, pUnit, MMODE_ATTACK1, SKILL_BAALCOLDMISSILES, pTarget, 0, 0);
         return;
       case 10:
         ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK2, pTarget);
         return;
       case 12:
-        UnitCastSkill(pGame, pUnit, MMODE_SKILL1, SKILL_BaalInferno, pTarget, 0, 0);
+        UnitCastSkill(pGame, pUnit, MMODE_SKILL1, SKILL_BAALINFERNO, pTarget, 0, 0);
         return;
       case 8:
         if (!pTarget) {

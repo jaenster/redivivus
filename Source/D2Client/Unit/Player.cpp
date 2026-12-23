@@ -258,15 +258,15 @@ void __fastcall OnStatChanged(uint32_t dwUnused, ::UNIT * pUnit, ::UNIT * pItem,
 
     eD2UnitStat eUnitStat = dwStatIdAndSubIndex >> 0x10;
     switch (eUnitStat) {
-      case UNITSTAT_item_lightradius:
+      case STATS_ITEM_LIGHTRADIUS:
         Engine::UpdateUnitLightRadius(pUnit, nValue);
         break;
-      case UNITSTAT_item_lightcolor:
+      case STATS_ITEM_LIGHTCOLOR:
         Engine::SetUnitLightColor(pUnit, nValue);
         break;
-      case UNITSTAT_item_nonclassskill:
+      case STATS_ITEM_NONCLASSSKILL:
 
-      case UNITSTAT_item_singleskill:
+      case STATS_ITEM_SINGLESKILL:
         if (D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER) {
           int nSkillId = (uint16_t)dwStatIdAndSubIndex;
           D2SkillStrc* pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, nSkillId, -1);
@@ -276,13 +276,13 @@ void __fastcall OnStatChanged(uint32_t dwUnused, ::UNIT * pUnit, ::UNIT * pItem,
             }
           } else if (!pSkill) {
             D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetLine((eD2Skills)nSkillId);
-            if (eUnitStat == UNITSTAT_item_nonclassskill || pSkillsTxt && (int)pSkillsTxt->charclass == D2Common::Units::GetClassIdInline(pUnit)) {
+            if (eUnitStat == STATS_ITEM_NONCLASSSKILL || pSkillsTxt && (int)pSkillsTxt->charclass == D2Common::Units::GetClassIdInline(pUnit)) {
               D2Common::Skills::AddSkill(pUnit, nSkillId, 0, 0, ".\\UNIT\\Player.cpp", 0xe8);
             }
           }
         }
         break;
-      case UNITSTAT_item_charged_skill:
+      case STATS_ITEM_CHARGED_SKILL:
         if (D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER) {
           int nLayer = (uint16_t)dwStatIdAndSubIndex;
           int nSkillId = nLayer >> D2Common::ITEMS::Items::sgptDataTable->nChargedSkillLevelBits;
@@ -316,9 +316,9 @@ void __fastcall JoinRoomSetup(::UNIT * pUnit, ROOM * pRoom, int32_t nX, int32_t 
     pUnit->pSkillsList = pSkills;
     D2Common::Skills::FillSkillsList(pUnit);
     D2Common::Stats::StatsEx::AllocStatListEx(pUnit, 0, (fpStatListExChangeCb)OnStatChanged, nullptr);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_attackrate, 100, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_velocitypercent, 100, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_other_animrate, 100, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_ATTACKRATE, 100, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_VELOCITYPERCENT, 100, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_OTHER_ANIMRATE, 100, 0);
     gbPlayerInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
     D2Common::Units::ChangeAnimMode(pUnit, PMODE_TOWNNEUTRAL);
     pUnit->eUnitFlags = pUnit->eUnitFlags & ~UNITFLAG_DRAWSHADOW | UNITFLAG_ISVALIDTARGET | UNITFLAG_CANBEATTACKED | UNITFLAG_TARGETABLE;
@@ -491,7 +491,7 @@ static void sHandlePlayerDeath(::UNIT * pUnit) {
 
     Engine::Gfx::FreeNonBaseGfxInfoEntries(pUnit);
     Engine::Gfx::SetAllGfxInfoFlags(pUnit, '\0');
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, 0, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_HITPOINTS, 0, 0);
 }
 
 static void __stdcall sPlayIndexedUnitSound(::UNIT * pUnit, int32_t eStatus) {
@@ -541,7 +541,7 @@ static uint32_t __stdcall sCheckSkillUsability(D2SkillStrc * * ppSkill, int * pn
         return 0;
       }
       if (nUsabilityCode > 0 && (nUsabilityCode <= 2 || nUsabilityCode == 4) && pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4]) {
-        pSkill = D2Common::Skills::GetSkillByEnum(pUnit, SKILL_Attack);
+        pSkill = D2Common::Skills::GetSkillByEnum(pUnit, SKILL_ATTACK);
         *ppSkill = pSkill;
         nUsabilityCode = PlrSkills::CanUseSkillCheck(pUnit, pSkill);
       }
@@ -1469,7 +1469,7 @@ cast_or_move_to_point:
           return;
         }
         D2SkillStrc* pSkill = *ppSkill;
-        if (pSkill && D2Common::Skills::GetSkillId(pSkill, ".\\UNIT\\Player.cpp", 0x7af) == SKILL_Attack && nUseState == 1 && !bNoTarget) {
+        if (pSkill && D2Common::Skills::GetSkillId(pSkill, ".\\UNIT\\Player.cpp", 0x7af) == SKILL_ATTACK && nUseState == 1 && !bNoTarget) {
           if (!sCalcMovementTarget(pUnderMouse->hUnit, pUnderMouse)) {
             return;
           }
@@ -1700,7 +1700,7 @@ static uint32_t sWalkToCoordOrUnit(D2UnderMouseStrc * pMouse) {
     D2Common::Units::GetRunAndWalkVelocityForPlayer(pPlayerUnit_lcl, nClassId, &nWalkVelocity, &nRunVelocity);
     nWalkVelocity <<= 8;
     pDynamicPath = pMouse->hUnit->pPath.pDynamicPath;
-    nClassId = D2Common::Stats::StatsEx::StatsGetCurrentStat(pMouse->hUnit, UNITSTAT_velocitypercent, 0) * nWalkVelocity / 100;
+    nClassId = D2Common::Stats::StatsEx::StatsGetCurrentStat(pMouse->hUnit, STATS_VELOCITYPERCENT, 0) * nWalkVelocity / 100;
     nCurVelocity = D2Common::PATH::DynamicPath::GetVelocity(pDynamicPath);
     dwFlags = pMouse->flags;
     if (nCurVelocity == nClassId) {
@@ -1870,7 +1870,7 @@ int __fastcall ClickMap(int32_t clickType, int32_t nX, int32_t nY, uint16_t mous
     uint16_t wMouseEventFlags = mouseEventFlags;
     if (mouseEventFlags & 8) {
       int nStamina;
-      nStamina = D2Common::Stats::StatsEx::StatsGetCurrentStat(mouse.hUnit, UNITSTAT_stamina, 0);
+      nStamina = D2Common::Stats::StatsEx::StatsGetCurrentStat(mouse.hUnit, STATS_STAMINA, 0);
       if (nStamina) {
         mouse.flags |= 0x40;
       }
@@ -2099,7 +2099,7 @@ static void sCancelRunAndWalk(::UNIT * pUnit) {
     if (pUnit != UnitGetControlUnit()) {
       return;
     }
-    if (D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_stamina, 0)) {
+    if (D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_STAMINA, 0)) {
       return;
     }
 

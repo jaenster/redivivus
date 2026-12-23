@@ -919,7 +919,7 @@ void __fastcall InitFuncPermanentPortal(D2ObjectInitFnArg * pInitArg) {
         pInitArg->pObject->uTypeData.pUnitDataObject->nShrineId = 0x4a;
         return;
 
-      case LEVEL_DurielsLair:
+      case LEVEL_ID_ACT2_DURIELS_LAIR:
         pInitArg->pObject->uTypeData.pUnitDataObject->nShrineId = (uint8_t)eHoradricTombLevelId;
         return;
 
@@ -943,7 +943,7 @@ void __fastcall InitFuncPermanentPortal(D2ObjectInitFnArg * pInitArg) {
         pInitArg->pObject->uTypeData.pUnitDataObject->nShrineId = 0x75;
         return;
 
-      case LEVEL_FrigidHighlands:
+      case LEVEL_ID_ACT5_BARRICADE_1:
         if (pInitArg->pObject->uTypeData.pUnitDataObject->nShrineId != 0x7d) {
           pInitArg->pObject->uTypeData.pUnitDataObject->nShrineId = 0x7d;
           GAME::Event::SetEvent(pInitArg->pGame, pInitArg->pObject, 0xb, pInitArg->pGame->dwGameFrame + 1, 0, 0);
@@ -2002,7 +2002,7 @@ static BOOL __stdcall sPopulateRoomSpecialObjects(::SGAMEDATA * pGame, D2LevelsT
 
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::GetLevelIdFromPopulatedRoom(pRoom);
     D2ObjectRngStrc* pObjRng = ObjectsRgn::GetObjectLevelRng(pGame, eLevelId);
-    if (eLevelId == LEVEL_None) {
+    if (eLevelId == LEVEL_ID_NONE) {
       return 0;
     }
 
@@ -2107,7 +2107,7 @@ void __fastcall CallPopulateFunc(::SGAMEDATA * pGame, ROOM * pRoom, int32_t nObj
     int _bBadCodePtr;
     bool bBadCodePtr;
     eD2LevelId eRoomLevelId = D2Common::DUNGEON::Dungeon::GetLevelIdFromPopulatedRoom(pRoom);
-    if (eRoomLevelId == LEVEL_None) {
+    if (eRoomLevelId == LEVEL_ID_NONE) {
       return;
     }
 
@@ -2131,7 +2131,7 @@ void __fastcall CallPopulateFunc(::SGAMEDATA * pGame, ROOM * pRoom, int32_t nObj
 
 // Spawns one object from an ObjGroup.txt group entry into pRoom during level population. Rolls the game control seed against a cumulative probability table (up to 8 entries); on a hit, looks up the Objects.txt bPopulateFunction index and dispatches to sgPopulateTable[fn](pGame, pRoom, density, classId, 100). Validates the fn index and code pointer; halts with a fatal error on invalid entries. Skips if the room has no valid level ID.
 void __fastcall PopulateFromObjGroup(::SGAMEDATA * pGame, ROOM * pRoom, int32_t nObjGroupId) {
-    if (D2Common::DUNGEON::Dungeon::GetLevelIdFromPopulatedRoom(pRoom) == LEVEL_None) {
+    if (D2Common::DUNGEON::Dungeon::GetLevelIdFromPopulatedRoom(pRoom) == LEVEL_ID_NONE) {
       return;
     }
 

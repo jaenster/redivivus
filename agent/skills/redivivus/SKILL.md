@@ -230,6 +230,8 @@ because the call would bind to ours.
 - A variable or parameter the original writes `ptX` or `hX` is `pX` here (`pUnit`).
 - Other fields use the variable prefixes: `pNext`, `nNumClients`, `dwFlags`, `char szName[N]`.
 - Enums: an `eD2<Thing>` type with ALLCAPS constants under a family prefix: `UNIT_PLAYER`.
+  A constant for a row of a data table is the original's prefix and the table's name in capitals:
+  `STATS_HITPOINTS`, `SKILL_LEAPATTACK`, `EPETTYPE_RAVEN`, `MISSILE_ARROW`, `ESOUND_NONE`.
 
 ## Evidence, strongest first
 

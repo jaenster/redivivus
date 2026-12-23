@@ -62,7 +62,7 @@ struct Hands {
     UNIT * pLeft;
     Hands(int nClass, uint32_t nRight, uint32_t nLeft, int32_t nPrimary) {
         pUnit = D2cNewUnit(UNIT_PLAYER, nClass, 1, kD2cSkills | kD2cInventory);
-        SE::SetUnitStat(pUnit, UNITSTAT_mana, 500 << 8, 0);
+        SE::SetUnitStat(pUnit, STATS_MANA, 500 << 8, 0);
         pRight = nRight ? D2cNewItemByCode(nRight, 20) : nullptr;
         pLeft = nLeft ? D2cNewItemByCode(nLeft, 21) : nullptr;
         if (pRight) {
@@ -195,9 +195,9 @@ TEST_CASE("d2common: Left Hand Swing swings the second weapon of a dual wielder"
 TEST_CASE("d2common: the skill delay state holds back skills with a delay") {
     ENGINE_TEST_REQUIRE_DATA();
     UNIT * sorc = D2cNewUnit(UNIT_PLAYER, kSorceress, 1, kD2cSkills);
-    SE::SetUnitStat(sorc, UNITSTAT_mana, 500 << 8, 0);
+    SE::SetUnitStat(sorc, STATS_MANA, 500 << 8, 0);
     D2SkillStrc * pOrb = Learn(sorc, kFrozenOrb, 1);
-    D2SkillStrc * pBolt = Learn(sorc, SKILL_FireBolt, 1);
+    D2SkillStrc * pBolt = Learn(sorc, SKILL_FIREBOLT, 1);
     REQUIRE(pOrb != nullptr);
     REQUIRE(pBolt != nullptr);
     const D2SkillsTxt * pOrbTxt = SK::GetLine(kFrozenOrb);
@@ -213,7 +213,7 @@ TEST_CASE("d2common: the skill delay state holds back skills with a delay") {
     UNIT * mon = D2cNewUnit(UNIT_MONSTER, 0, 2, kD2cSkills);
     D2SkillStrc * pMonOrb = Learn(mon, kFrozenOrb, 1);
     REQUIRE(pMonOrb != nullptr);
-    SE::SetUnitStat(mon, UNITSTAT_mana, 500 << 8, 0);
+    SE::SetUnitStat(mon, STATS_MANA, 500 << 8, 0);
     IS::SetState(mon, UNIT_STATE_SKILLDELAY, 1);
     CHECK(SK::CanUseSkill(mon, pMonOrb) != 8);
     IS::SetState(mon, UNIT_STATE_SKILLDELAY, 0);
@@ -226,16 +226,16 @@ TEST_CASE("d2common: the skill delay state holds back skills with a delay") {
 TEST_CASE("d2common: the calc stat callback reads tohit as the attack rating") {
     ENGINE_TEST_REQUIRE_DATA();
     UNIT * pl = D2cNewUnit(UNIT_PLAYER, kAmazon, 1);
-    SE::SetUnitStat(pl, UNITSTAT_dexterity, 40, 0);
-    SE::SetUnitStat(pl, UNITSTAT_tohit, 7, 0);
+    SE::SetUnitStat(pl, STATS_DEXTERITY, 40, 0);
+    SE::SetUnitStat(pl, STATS_TOHIT, 7, 0);
     const int32_t nRating = D2Common::Units::GetAttackRate(pl);
     CHECK(nRating != 7);
-    CHECK(SK::GetUnitStatValue(UNITSTAT_tohit, 0, 0, &pl) == nRating);
-    CHECK(SK::GetUnitStatValue(UNITSTAT_tohit, 1, 0, &pl) == nRating);
-    CHECK(SK::GetUnitStatValue(UNITSTAT_dexterity, 0, 0, &pl) == 40);
+    CHECK(SK::GetUnitStatValue(STATS_TOHIT, 0, 0, &pl) == nRating);
+    CHECK(SK::GetUnitStatValue(STATS_TOHIT, 1, 0, &pl) == nRating);
+    CHECK(SK::GetUnitStatValue(STATS_DEXTERITY, 0, 0, &pl) == 40);
     CHECK(SK::GetUnitStatValue((eD2UnitStat)-1, 0, 0, &pl) == 0);
-    CHECK(SK::GetUnitStatValue(UNITSTAT_dexterity, 0, 0, nullptr) == 0);
+    CHECK(SK::GetUnitStatValue(STATS_DEXTERITY, 0, 0, nullptr) == 0);
     UNIT * pNone = nullptr;
-    CHECK(SK::GetUnitStatValue(UNITSTAT_dexterity, 0, 0, &pNone) == 0);
+    CHECK(SK::GetUnitStatValue(STATS_DEXTERITY, 0, 0, &pNone) == 0);
     D2cFreeUnit(pl);
 }

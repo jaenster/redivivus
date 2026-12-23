@@ -293,7 +293,7 @@ void __fastcall CalcCounterAttackDamage(::SGAMEDATA * pGame, ::UNIT * pUnit, ::U
       exit(-1);
     }
 
-    int nVictimHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pEnemy, UNITSTAT_hitpoints, 0);
+    int nVictimHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pEnemy, STATS_HITPOINTS, 0);
     int nDmgMax = max(nVictimHp >> 5, 1); // steer-ok: windef.h min/max macros
 
     uint32_t nDmgMin = nVictimHp >> 3;
@@ -301,9 +301,9 @@ void __fastcall CalcCounterAttackDamage(::SGAMEDATA * pGame, ::UNIT * pUnit, ::U
       nDmgMin = nDmgMax + 1;
     }
 
-    nVictimHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pEnemy, UNITSTAT_level, 0);
+    nVictimHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pEnemy, STATS_LEVEL, 0);
     uint8_t nBase = (uint8_t)(D2Common::Seed::RandomRandomNumberSelector(pSeed, nVictimHp >> 2) + nVictimHp);
-    nVictimHp = (nBase - (D2Common::Stats::StatsEx::StatsGetCurrentStat(pEnemy, UNITSTAT_dexterity, 0) >> 1) * 5 - nVictimHp) * 2 - D2Common::Stats::StatsEx::StatsGetCurrentStat(pEnemy, UNITSTAT_armorclass, 0) + 0x7d;
+    nVictimHp = (nBase - (D2Common::Stats::StatsEx::StatsGetCurrentStat(pEnemy, STATS_DEXTERITY, 0) >> 1) * 5 - nVictimHp) * 2 - D2Common::Stats::StatsEx::StatsGetCurrentStat(pEnemy, STATS_ARMORCLASS, 0) + 0x7d;
     uint32_t nTrapDamageRoll;
     if (nVictimHp < 0x41) {
       nVictimHp = 0x41;

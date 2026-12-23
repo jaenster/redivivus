@@ -27,11 +27,11 @@ struct Move {
 };
 
 void Toughen(UNIT * pMonster) {
-    D2Common::Stats::StatsEx::SetUnitStat(pMonster, UNITSTAT_maxhp, 1000000 << 8, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pMonster, UNITSTAT_hitpoints, 1000000 << 8, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pMonster, STATS_MAXHP, 1000000 << 8, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pMonster, STATS_HITPOINTS, 1000000 << 8, 0);
     // The monster regenerates a share of its life each frame (hpregen, set from maxhp at spawn),
     // which would hide a hit within a frame or two.
-    D2Common::Stats::StatsEx::SetUnitStat(pMonster, UNITSTAT_hpregen, 0, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pMonster, STATS_HPREGEN, 0, 0);
 }
 
 // A player of the class able to use the skill (a weapon class that fits it), at full mana.
@@ -45,12 +45,12 @@ struct Mover {
             if (!p->Ok()) {
                 return;
             }
-            D2Common::Stats::StatsEx::SetUnitStat(p->Unit(), UNITSTAT_maxmana, 5000 << 8, 0);
+            D2Common::Stats::StatsEx::SetUnitStat(p->Unit(), STATS_MAXMANA, 5000 << 8, 0);
             p->Reset();
             // Sure hits (the to-hit chance caps at 95%) and a weapon-free damage floor.
-            D2Common::Stats::StatsEx::SetUnitStat(p->Unit(), UNITSTAT_tohit, 100000, 0);
-            D2Common::Stats::StatsEx::SetUnitStat(p->Unit(), UNITSTAT_mindamage, 20, 0);
-            D2Common::Stats::StatsEx::SetUnitStat(p->Unit(), UNITSTAT_maxdamage, 30, 0);
+            D2Common::Stats::StatsEx::SetUnitStat(p->Unit(), STATS_TOHIT, 100000, 0);
+            D2Common::Stats::StatsEx::SetUnitStat(p->Unit(), STATS_MINDAMAGE, 20, 0);
+            D2Common::Stats::StatsEx::SetUnitStat(p->Unit(), STATS_MAXDAMAGE, 30, 0);
             SkSrv::SetSkill(p->Unit(), (eD2Skills)nSkill, kSweepLevel, 1);
             const int nUse = D2Common::Skills::CanUseSkill(p->Unit(), D2Common::Skills::GetSkillByEnum(p->Unit(), (eD2Skills)nSkill));
             if (nUse == 0 || nUse == 1) {
@@ -145,7 +145,7 @@ TEST_CASE("skills: the charging skills cross the distance and end beside their t
             // Closer to where the skeleton stood than it started (a wall on the way may stop it short;
             // Charge's blow knocks the skeleton back, so its old spot is the measure).
             CHECK(Distance(t.nX, t.nY, nTX, nTY) < nStart);
-            nStruck += Stat(pTarget, UNITSTAT_hitpoints) < (1000000 << 8) ? 1 : 0;
+            nStruck += Stat(pTarget, STATS_HITPOINTS) < (1000000 << 8) ? 1 : 0;
             nAdjacent += Distance(t.nX, t.nY, nTX, nTY) <= 1 ? 1 : 0;
             Modes::PlrModesSetIdleMode(Game(), pUnit, kNeutral, 0, 0);
             tRun.FreeAdded();
@@ -201,7 +201,7 @@ TEST_CASE("skills: Whirlwind and Teleport take the player to the point") {
             // On the point, or nearer it when the point or the way is blocked.
             CHECK(Distance(t.nX, t.nY, nX, nY) < kAway);
             for (UNIT * p : aCrowd) {
-                nHit += Stat(p, UNITSTAT_hitpoints) < (1000000 << 8) ? 1 : 0;
+                nHit += Stat(p, STATS_HITPOINTS) < (1000000 << 8) ? 1 : 0;
             }
             Modes::PlrModesSetIdleMode(Game(), pUnit, kNeutral, 0, 0);
             tRun.FreeAdded();

@@ -25,8 +25,8 @@ bool Skips(int nClass) {
 // monmode.txt row (0..15).
 void CheckSound(UNIT * pUnit) {
     CHECK(D2Common::Units::UnitGetRoom(pUnit) != nullptr);
-    const int nHp = Stat(pUnit, UNITSTAT_hitpoints);
-    const int nMax = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_maxhp, 0);
+    const int nHp = Stat(pUnit, STATS_HITPOINTS);
+    const int nMax = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_MAXHP, 0);
     CHECK(nHp >= 0);
     CHECK(nHp <= nMax);
     CHECK(Mode(pUnit) < 16u);
@@ -106,9 +106,9 @@ void SweepRows(Field & f, int nFirst, int nLast, uint32_t nSeedBase, Tally & t, 
                         Own(pAi, f.Player(), f.Game());
                     }
                     if (nVariant == 1) {
-                        const int nMax = D2Common::Stats::StatsEx::StatsGetCurrentStat(pMon, UNITSTAT_maxhp, 0);
+                        const int nMax = D2Common::Stats::StatsEx::StatsGetCurrentStat(pMon, STATS_MAXHP, 0);
                         const int nLow = nMax / 100 * 15;
-                        D2Common::Stats::StatsEx::SetUnitStat(pMon, UNITSTAT_hitpoints, nLow < 0x100 ? nMax : nLow, 0);
+                        D2Common::Stats::StatsEx::SetUnitStat(pMon, STATS_HITPOINTS, nLow < 0x100 ? nMax : nLow, 0);
                     }
                     SetSeed(pMon, nSeedBase + (uint32_t)(nClass * 64 + nState * 8 + bEngaged * 4 + nDist));
                     const uint32_t eModeBefore = Mode(pMon);

@@ -2064,7 +2064,7 @@ static uint32_t sGetUnitColor(::UNIT * pUnit, uint8_t * pbColorOut) {
           case 0x3c:
             {
               eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(pUnit));
-              if (eLevel == LEVEL_Abaddon || eLevel == LEVEL_PitOfAcheron || eLevel == LEVEL_InfernalPit || eLevel == LEVEL_FrigidHighlands || eLevel == LEVEL_ArreatPlateau || eLevel == LEVEL_FrozenTundra) {
+              if (eLevel == LEVEL_Abaddon || eLevel == LEVEL_PitOfAcheron || eLevel == LEVEL_InfernalPit || eLevel == LEVEL_ID_ACT5_BARRICADE_1 || eLevel == LEVEL_ArreatPlateau || eLevel == LEVEL_FrozenTundra) {
                 return 0;
               }
 

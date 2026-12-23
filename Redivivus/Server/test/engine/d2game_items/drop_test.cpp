@@ -74,7 +74,7 @@ TEST_CASE("d2game items: gold piles hold exactly the amount spawned") {
         REQUIRE(nCount == 1);
         CHECK(apPiles[0]->nClassId == ClassIdOf("gld"));
         CHECK(ModeOf(apPiles[0]) == ITEM_MODE_GROUND);
-        CHECK((uint32_t)Stat(apPiles[0], UNITSTAT_gold) == nAmount);
+        CHECK((uint32_t)Stat(apPiles[0], STATS_GOLD) == nAmount);
         FreeGround(apPiles[0]);
     }
     // No gold, no pile.
@@ -87,29 +87,29 @@ TEST_CASE("d2game items: gold piles hold exactly the amount spawned") {
 TEST_CASE("d2game items: gold given past the pack limit drops the excess beside the player") {
     ITEMS_TEST_REQUIRE_TOWN();
     Hero tHero(0);
-    SetStat(tHero.pPlayer, UNITSTAT_level, 2);  // limit 2 x 10000
-    SetStat(tHero.pPlayer, UNITSTAT_gold, 15000);
+    SetStat(tHero.pPlayer, STATS_LEVEL, 2);  // limit 2 x 10000
+    SetStat(tHero.pPlayer, STATS_GOLD, 15000);
     std::vector<UNIT *> tBefore = GroundGold();
     // Within the limit: all of it goes into the pack, nothing drops.
     Drop::GiveGoldOrDrop(Town().pGame, tHero.pPlayer, 3000);
-    CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) == 18000);
+    CHECK(Stat(tHero.pPlayer, STATS_GOLD) == 18000);
     CHECK(NewGold(tBefore).empty());
     // Past it: the pack fills to 20000 and the 1500 over lies on the ground.
     Drop::GiveGoldOrDrop(Town().pGame, tHero.pPlayer, 3500);
-    CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) == 20000);
+    CHECK(Stat(tHero.pPlayer, STATS_GOLD) == 20000);
     std::vector<UNIT *> tNew = NewGold(tBefore);
     int nDropped = 0;
     for (UNIT * p : tNew) {
-        nDropped += Stat(p, UNITSTAT_gold);
+        nDropped += Stat(p, STATS_GOLD);
     }
     CHECK(nDropped == 1500);
     // At the limit: the whole amount drops.
     Drop::GiveGoldOrDrop(Town().pGame, tHero.pPlayer, 400);
-    CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) == 20000);
+    CHECK(Stat(tHero.pPlayer, STATS_GOLD) == 20000);
     tNew = NewGold(tBefore);
     nDropped = 0;
     for (UNIT * p : tNew) {
-        nDropped += Stat(p, UNITSTAT_gold);
+        nDropped += Stat(p, STATS_GOLD);
     }
     CHECK(nDropped == 1900);
     for (UNIT * p : tNew) {
@@ -173,9 +173,9 @@ TEST_CASE("d2game items: wear takes one durability point at the item kind's odds
         REQUIRE(nMax > 2);
         int nLost = 0;
         for (int i = 0; i < 2000; i++) {
-            SetStat(pItem, UNITSTAT_durability, nMax);
+            SetStat(pItem, STATS_DURABILITY, nMax);
             Drop::ReduceDurability(Town().pGame, tHero.pPlayer, pItem);
-            const int nNow = Stat(pItem, UNITSTAT_durability);
+            const int nNow = Stat(pItem, STATS_DURABILITY);
             CHECK((nNow == nMax || nNow == nMax - 1));
             nLost += nNow == nMax - 1;
         }
@@ -189,6 +189,6 @@ TEST_CASE("d2game items: wear takes one durability point at the item kind's odds
     for (int i = 0; i < 200; i++) {
         Drop::ReduceDurability(Town().pGame, tHero.pPlayer, pRing);
     }
-    CHECK(Stat(pRing, UNITSTAT_durability) == 0);
+    CHECK(Stat(pRing, STATS_DURABILITY) == 0);
     FreeItem(pRing);
 }

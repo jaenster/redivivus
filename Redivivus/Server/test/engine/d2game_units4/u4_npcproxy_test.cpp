@@ -56,7 +56,7 @@ TEST_CASE("units4: a gambler keeps one proxy inventory per player until it is re
     ::SGAMEDATA * pGame = Town().pGame;
     Hero tHero(0, "u4gamble");
     REQUIRE(tHero.pPlayer != nullptr);
-    SetStat(tHero.pPlayer, UNITSTAT_level, 30);
+    SetStat(tHero.pPlayer, STATS_LEVEL, 30);
     Npc tGheed(kGheed);
     Npc tAkara(kAkara, -2, 0);
     REQUIRE(tGheed.pNpc != nullptr);
@@ -131,7 +131,7 @@ TEST_CASE("units4: trade actions queue only on an open store and refill requests
     ::SGAMEDATA * pGame = Town().pGame;
     Hero tHero(0, "u4queue");
     REQUIRE(tHero.pPlayer != nullptr);
-    SetStat(tHero.pPlayer, UNITSTAT_level, 30);
+    SetStat(tHero.pPlayer, STATS_LEVEL, 30);
     Npc tNpc(kCharsi);
     REQUIRE(tNpc.pNpc != nullptr);
     D2GameNpcStrc * pData = tNpc.Data();
@@ -224,7 +224,7 @@ TEST_CASE("units4: the act refresh marks an idle store for restock or resets it 
     ::SGAMEDATA * pGame = Town().pGame;
     Hero tHero(0, "u4refresh");
     REQUIRE(tHero.pPlayer != nullptr);
-    SetStat(tHero.pPlayer, UNITSTAT_level, 30);
+    SetStat(tHero.pPlayer, STATS_LEVEL, 30);
     Npc tNpc(kCharsi);
     REQUIRE(tNpc.pNpc != nullptr);
     D2GameNpcStrc * pData = tNpc.Data();

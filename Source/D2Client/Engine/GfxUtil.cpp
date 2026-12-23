@@ -955,7 +955,7 @@ BOOL __fastcall GetEtherealTransparency(::UNIT * pUnit, int32_t nComponent, uint
     switch (eUnitType) {
       case UNIT_PLAYER:
         {
-          nPlayerFade = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_fade, 0);
+          nPlayerFade = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_FADE, 0);
           if (nPlayerFade) {
             *pOutTransTable = 1;
             return 1;
@@ -965,7 +965,7 @@ BOOL __fastcall GetEtherealTransparency(::UNIT * pUnit, int32_t nComponent, uint
         }
       case UNIT_MONSTER:
         {
-          nFade = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_fade, 0);
+          nFade = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_FADE, 0);
           if (nFade > 0) {
             if (nFade > 0xf) {
               if (!pUnit->pInventory) {

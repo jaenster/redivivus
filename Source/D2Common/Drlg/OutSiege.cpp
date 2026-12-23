@@ -211,7 +211,7 @@ void __stdcall PlaceAct5RoadPath(DRLG_LEVEL * pLevel) {
       pNext = pNext->pNext;
     } while (pVertex != pWildData->pVertices);
 
-    if (pLevel->eLevelId == LEVEL_FrigidHighlands) {
+    if (pLevel->eLevelId == LEVEL_ID_ACT5_BARRICADE_1) {
       MarkFrigidHighlandsExitInline(pLevel);
     }
 }

@@ -147,12 +147,12 @@ static void sCompleteAsyncLoad(D2SoundsTxt * pHeader) {
 eD2LevelId __stdcall GetCurrentLevelId() {
     ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     if (!pUnit) {
-      return LEVEL_None;
+      return LEVEL_ID_NONE;
     }
 
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
-      return LEVEL_None;
+      return LEVEL_ID_NONE;
     }
 
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
@@ -163,8 +163,8 @@ eD2LevelId __stdcall GetCurrentLevelId() {
 uint32_t __stdcall GetSoundEnv() {
     ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     ROOM* pRoom = pUnit ? D2Common::Units::UnitGetRoom(pUnit) : nullptr;
-    eD2LevelId eLevel = pRoom ? D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom) : LEVEL_None;
-    if (eLevel == LEVEL_None) {
+    eD2LevelId eLevel = pRoom ? D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom) : LEVEL_ID_NONE;
+    if (eLevel == LEVEL_ID_NONE) {
       return 0;
     }
 
@@ -494,7 +494,7 @@ void __fastcall AdjustReferenceCount(int32_t nSoundId, int32_t nDelta) {
 // 1.14d mac: 00095475
 void __fastcall ClearReferenceCounts(ESOUND eSound) {
     int nSoundsCount = nTxtSoundsSize;
-    D2SoundsTxt* pSound = eSound != SOUND_NONE && sgptSoundHeaderTable && (int)eSound >= 0 && (int)eSound < nTxtSoundsSize ? sgptSoundHeaderTable + eSound : nullptr;
+    D2SoundsTxt* pSound = eSound != ESOUND_NONE && sgptSoundHeaderTable && (int)eSound >= 0 && (int)eSound < nTxtSoundsSize ? sgptSoundHeaderTable + eSound : nullptr;
     if (!pSound) {
       return;
     }

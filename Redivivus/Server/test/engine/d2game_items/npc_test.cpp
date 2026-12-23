@@ -14,10 +14,10 @@ namespace {
 
 // A level 30 hero (gold cap 300000) carrying nGold.
 void Prepare(Hero & tHero, int32_t nGold) {
-    SetStat(tHero.pPlayer, UNITSTAT_level, 30);
-    SetStat(tHero.pPlayer, UNITSTAT_strength, 200);
-    SetStat(tHero.pPlayer, UNITSTAT_dexterity, 200);
-    SetStat(tHero.pPlayer, UNITSTAT_gold, nGold);
+    SetStat(tHero.pPlayer, STATS_LEVEL, 30);
+    SetStat(tHero.pPlayer, STATS_STRENGTH, 200);
+    SetStat(tHero.pPlayer, STATS_DEXTERITY, 200);
+    SetStat(tHero.pPlayer, STATS_GOLD, nGold);
 }
 
 // What the NPC asks for a plain item (CalcTransactionCost type 0: sellMult * cost / 1024, at least 1).
@@ -104,10 +104,10 @@ TEST_CASE("d2game items: Charsi's superior stock carries its QualityItems.txt mo
             }
             nSuperior++;
             // qualityitems.txt: att 1-3, dmg% 5-15, ac% 5-15, dur% 10-15.
-            const int32_t nToHit = Stat(pItem, UNITSTAT_tohit);
-            const int32_t nDamage = Stat(pItem, UNITSTAT_item_maxdamage_percent);
-            const int32_t nArmor = Stat(pItem, UNITSTAT_item_armor_percent);
-            const int32_t nDurability = Stat(pItem, UNITSTAT_item_maxdurability_percent);
+            const int32_t nToHit = Stat(pItem, STATS_TOHIT);
+            const int32_t nDamage = Stat(pItem, STATS_ITEM_MAXDAMAGE_PERCENT);
+            const int32_t nArmor = Stat(pItem, STATS_ITEM_ARMOR_PERCENT);
+            const int32_t nDurability = Stat(pItem, STATS_ITEM_MAXDURABILITY_PERCENT);
             INFO("item class " << pItem->nClassId);
             CHECK((nToHit == 0 || (nToHit >= 1 && nToHit <= 3)));
             CHECK((nDamage == 0 || (nDamage >= 5 && nDamage <= 15)));
@@ -151,7 +151,7 @@ TEST_CASE("d2game items: buying a scroll costs the npc.txt sell multiple of its 
         const int32_t nClassId = ClassIdOf(szCode);
         REQUIRE(CountItems(tHero.pPlayer, nClassId) == 0);
         NPC::HandleBuyConfirmation(Town().pGame, tHero.pPlayer, tNpc.Guid(), UnitGetId(pStock), 0, 0, 0, 0);
-        CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) == 5000 - nPrice);
+        CHECK(Stat(tHero.pPlayer, STATS_GOLD) == 5000 - nPrice);
         CHECK(CountItems(tHero.pPlayer, nClassId) == 1);
         // The fixed-list item stays in the store.
         CHECK(StoreItem(tNpc.pNpc, szCode) != nullptr);
@@ -170,13 +170,13 @@ TEST_CASE("d2game items: a purchase the player cannot afford changes nothing") {
     UNIT * pStock = StoreItem(tNpc.pNpc, "tsc");
     REQUIRE(pStock != nullptr);
     CHECK(NPC::HandleBuyConfirmation(Town().pGame, tHero.pPlayer, tNpc.Guid(), UnitGetId(pStock), 0, 0, 0, 0) == 0);
-    CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) == nPrice - 1);
+    CHECK(Stat(tHero.pPlayer, STATS_GOLD) == nPrice - 1);
     CHECK(CountItems(tHero.pPlayer) == 0);
     // Buying from an NPC the player is not talking to fails the same way.
     tNpc.Close(tHero.pPlayer);
-    SetStat(tHero.pPlayer, UNITSTAT_gold, 5000);
+    SetStat(tHero.pPlayer, STATS_GOLD, 5000);
     NPC::HandleBuyConfirmation(Town().pGame, tHero.pPlayer, tNpc.Guid(), UnitGetId(pStock), 0, 0, 0, 0);
-    CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) == 5000);
+    CHECK(Stat(tHero.pPlayer, STATS_GOLD) == 5000);
     CHECK(CountItems(tHero.pPlayer) == 0);
 }
 
@@ -186,7 +186,7 @@ TEST_CASE("d2game items: a scroll bought with a tome in the pack goes into the t
     Prepare(tHero, 5000);
     UNIT * pTome = GiveItem(tHero.pPlayer, "tbk", 0, 0);
     REQUIRE(pTome != nullptr);
-    SetStat(pTome, UNITSTAT_quantity, 2);
+    SetStat(pTome, STATS_QUANTITY, 2);
     Npc tNpc(kAkara);
     tNpc.Talk(tHero.pPlayer);
     tNpc.Menu(tHero.pPlayer, 1);
@@ -194,14 +194,14 @@ TEST_CASE("d2game items: a scroll bought with a tome in the pack goes into the t
     REQUIRE(pStock != nullptr);
     const int32_t nPrice = PlainSellPrice(tNpc.Txt(), ItemsTxt("tsc"));
     NPC::HandleBuyConfirmation(Town().pGame, tHero.pPlayer, tNpc.Guid(), UnitGetId(pStock), 0, 0, 0, 0);
-    CHECK(Stat(pTome, UNITSTAT_quantity) == 3);
+    CHECK(Stat(pTome, STATS_QUANTITY) == 3);
     CHECK(CountItems(tHero.pPlayer) == 1);
-    CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) == 5000 - nPrice);
+    CHECK(Stat(tHero.pPlayer, STATS_GOLD) == 5000 - nPrice);
     // The multi-buy flag fills the tome to its items.txt maxstack (20), each charge at the same price.
     NPC::HandleBuyConfirmation(Town().pGame, tHero.pPlayer, tNpc.Guid(), UnitGetId(pStock), 0, 0, 0, 1);
     const int32_t nMax = ItemsTxt("tbk")->dwMaxStack;
-    CHECK(Stat(pTome, UNITSTAT_quantity) == nMax);
-    CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) == 5000 - nPrice * (nMax - 2));
+    CHECK(Stat(pTome, STATS_QUANTITY) == nMax);
+    CHECK(Stat(tHero.pPlayer, STATS_GOLD) == 5000 - nPrice * (nMax - 2));
     tNpc.Close(tHero.pPlayer);
 }
 
@@ -218,7 +218,7 @@ TEST_CASE("d2game items: selling pays the npc.txt buy multiple and takes the ite
         tNpc.Menu(tHero.pPlayer, 1);
         const int32_t nPaid = PlainBuyPrice(tNpc.Txt(), ItemsTxt(szCode), Town().pGame->nDifficulty);
         NPC::SellItem(Town().pGame, tHero.pPlayer, tNpc.Guid(), UnitGetId(pItem), ITEM_MODE_INVGRID, 0);
-        CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) == 100 + nPaid);
+        CHECK(Stat(tHero.pPlayer, STATS_GOLD) == 100 + nPaid);
         CHECK(CountItems(tHero.pPlayer) == 0);
         tNpc.Close(tHero.pPlayer);
     }
@@ -242,7 +242,7 @@ TEST_CASE("d2game items: a starting item sells for 1 gold") {
     tNpc.Menu(tHero.pPlayer, 1);
     // CalcTransactionCost returns 1 for an ITEM_FLAG_BEGINNER item before any table lookup.
     NPC::SellItem(Town().pGame, tHero.pPlayer, tNpc.Guid(), UnitGetId(pTome), ITEM_MODE_INVGRID, 0);
-    CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) == 1);
+    CHECK(Stat(tHero.pPlayer, STATS_GOLD) == 1);
     tNpc.Close(tHero.pPlayer);
 }
 
@@ -259,7 +259,7 @@ TEST_CASE("d2game items: selling the wrong item mode or to another NPC is refuse
     // The packet's mode must be the item's mode.
     CHECK(NPC::SellItem(Town().pGame, tHero.pPlayer, tNpc.Guid(), UnitGetId(pItem), ITEM_MODE_INVBODY, 0) != SERVERSTATUS_OK);
     CHECK(NPC::SellItem(Town().pGame, tHero.pPlayer, tOther.Guid(), UnitGetId(pItem), ITEM_MODE_INVGRID, 0) != SERVERSTATUS_OK);
-    CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) == 100);
+    CHECK(Stat(tHero.pPlayer, STATS_GOLD) == 100);
     CHECK(CountItems(tHero.pPlayer) == 1);
     tNpc.Close(tHero.pPlayer);
 }
@@ -272,7 +272,7 @@ TEST_CASE("d2game items: Charsi's repair restores durability at the npc.txt repa
     REQUIRE(pAxe != nullptr);
     const int32_t nMax = D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pAxe);
     REQUIRE(nMax > 2);
-    SetStat(pAxe, UNITSTAT_durability, 1);
+    SetStat(pAxe, STATS_DURABILITY, 1);
     Npc tNpc(kCharsi);
     tNpc.Talk(tHero.pPlayer);
     tNpc.Menu(tHero.pPlayer, 1);
@@ -282,11 +282,11 @@ TEST_CASE("d2game items: Charsi's repair restores durability at the npc.txt repa
         nCost = 1;
     }
     NPC::ProcessRepair(Town().pGame, tHero.pPlayer, tNpc.Guid(), UnitGetId(pAxe), 0, 0);
-    CHECK(Stat(pAxe, UNITSTAT_durability) == nMax);
-    CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) == 10000 - nCost);
+    CHECK(Stat(pAxe, STATS_DURABILITY) == nMax);
+    CHECK(Stat(tHero.pPlayer, STATS_GOLD) == 10000 - nCost);
     // At full durability another repair is free and changes nothing.
     NPC::ProcessRepair(Town().pGame, tHero.pPlayer, tNpc.Guid(), UnitGetId(pAxe), 0, 0);
-    CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) == 10000 - nCost);
+    CHECK(Stat(tHero.pPlayer, STATS_GOLD) == 10000 - nCost);
     tNpc.Close(tHero.pPlayer);
 }
 
@@ -300,9 +300,9 @@ TEST_CASE("d2game items: repair all mends the worn items for the summed cost") {
     REQUIRE(pSword != nullptr);
     REQUIRE(pCap != nullptr);
     REQUIRE(pLoose != nullptr);
-    SetStat(pSword, UNITSTAT_durability, 3);
-    SetStat(pCap, UNITSTAT_durability, 2);
-    SetStat(pLoose, UNITSTAT_durability, 1);
+    SetStat(pSword, STATS_DURABILITY, 3);
+    SetStat(pCap, STATS_DURABILITY, 2);
+    SetStat(pLoose, STATS_DURABILITY, 1);
     Npc tNpc(kCharsi);
     tNpc.Talk(tHero.pPlayer);
     tNpc.Menu(tHero.pPlayer, 1);
@@ -311,24 +311,24 @@ TEST_CASE("d2game items: repair all mends the worn items for the summed cost") {
     int32_t nTotal = 0;
     for (UNIT * pItem : {pSword, pCap}) {
         const int32_t nMax = D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pItem);
-        const int32_t nDur = Stat(pItem, UNITSTAT_durability);
+        const int32_t nDur = Stat(pItem, STATS_DURABILITY);
         const D2ItemsTxt * pTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(pItem->nClassId);
         int32_t nBase = pTxt->dwCost;
         if (pItem == pCap) {
-            nBase = pTxt->dwCost * D2Common::Stats::StatsEx::GetUnitStat(pItem, UNITSTAT_armorclass, 0) / pTxt->dwMaxAc;
+            nBase = pTxt->dwCost * D2Common::Stats::StatsEx::GetUnitStat(pItem, STATS_ARMORCLASS, 0) / pTxt->dwMaxAc;
         }
         int32_t nCost = tNpc.Txt()->repMult * ((nMax - nDur) * nBase / nMax) / 1024;
         nTotal += nCost < 1 ? 1 : nCost;
     }
     // The high bit of the repair packet's last field asks for every item.
     NPC::ProcessRepair(Town().pGame, tHero.pPlayer, tNpc.Guid(), 0, 0, 0x80000000u);
-    CHECK(Stat(pSword, UNITSTAT_durability) == D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pSword));
-    CHECK(Stat(pCap, UNITSTAT_durability) == D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pCap));
-    CHECK(Stat(pLoose, UNITSTAT_durability) == 1);
-    CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) == 10000 - nTotal);
+    CHECK(Stat(pSword, STATS_DURABILITY) == D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pSword));
+    CHECK(Stat(pCap, STATS_DURABILITY) == D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pCap));
+    CHECK(Stat(pLoose, STATS_DURABILITY) == 1);
+    CHECK(Stat(tHero.pPlayer, STATS_GOLD) == 10000 - nTotal);
     // Nothing left to mend: free.
     NPC::ProcessRepair(Town().pGame, tHero.pPlayer, tNpc.Guid(), 0, 0, 0x80000000u);
-    CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) == 10000 - nTotal);
+    CHECK(Stat(tHero.pPlayer, STATS_GOLD) == 10000 - nTotal);
     tNpc.Close(tHero.pPlayer);
 }
 
@@ -336,22 +336,22 @@ TEST_CASE("d2game items: Akara heals the player to full life") {
     ITEMS_TEST_REQUIRE_TOWN();
     Hero tHero(0);
     Prepare(tHero, 0);
-    SetStat(tHero.pPlayer, UNITSTAT_maxhp, 100 << 8);
-    SetStat(tHero.pPlayer, UNITSTAT_hitpoints, 10 << 8);
+    SetStat(tHero.pPlayer, STATS_MAXHP, 100 << 8);
+    SetStat(tHero.pPlayer, STATS_HITPOINTS, 10 << 8);
     Npc tNpc(kAkara);
     // Only the NPC the player talks to heals (HealByPlayerByNPC checks the interaction).
     NPC::OnInteractHeal(Town().pGame, tHero.pPlayer, tNpc.pNpc);
-    CHECK(Stat(tHero.pPlayer, UNITSTAT_hitpoints) == 10 << 8);
+    CHECK(Stat(tHero.pPlayer, STATS_HITPOINTS) == 10 << 8);
     tNpc.Talk(tHero.pPlayer);
     NPC::OnInteractHeal(Town().pGame, tHero.pPlayer, tNpc.pNpc);
-    CHECK(Stat(tHero.pPlayer, UNITSTAT_hitpoints) == Stat(tHero.pPlayer, UNITSTAT_maxhp));
+    CHECK(Stat(tHero.pPlayer, STATS_HITPOINTS) == Stat(tHero.pPlayer, STATS_MAXHP));
     tNpc.Close(tHero.pPlayer);
     // Charsi does not heal (OnInteractHeal's class list: 0x94 Akara, 0xb0, 0xb2, 0xff, 0x195, 0x201).
-    SetStat(tHero.pPlayer, UNITSTAT_hitpoints, 10 << 8);
+    SetStat(tHero.pPlayer, STATS_HITPOINTS, 10 << 8);
     Npc tCharsi(kCharsi, 3, 1);
     tCharsi.Talk(tHero.pPlayer);
     NPC::OnInteractHeal(Town().pGame, tHero.pPlayer, tCharsi.pNpc);
-    CHECK(Stat(tHero.pPlayer, UNITSTAT_hitpoints) == 10 << 8);
+    CHECK(Stat(tHero.pPlayer, STATS_HITPOINTS) == 10 << 8);
     tCharsi.Close(tHero.pPlayer);
 }
 
@@ -371,9 +371,9 @@ TEST_CASE("d2game items: Gheed's gamble stock is bought at the gamble price and 
         nOffers++;
     }
     CHECK(nOffers > 5);
-    const int32_t nBefore = Stat(tHero.pPlayer, UNITSTAT_gold);
+    const int32_t nBefore = Stat(tHero.pPlayer, STATS_GOLD);
     NPC::HandleBuyConfirmation(Town().pGame, tHero.pPlayer, tNpc.Guid(), UnitGetId(pOffer), 0, 2, 0, 0);
-    const int32_t nSpent = nBefore - Stat(tHero.pPlayer, UNITSTAT_gold);
+    const int32_t nSpent = nBefore - Stat(tHero.pPlayer, STATS_GOLD);
     CHECK(nSpent > 0);
     REQUIRE(CountItems(tHero.pPlayer) == 1);
     UNIT * pGot = Inv::GetFirstItem(InvOf(tHero.pPlayer));

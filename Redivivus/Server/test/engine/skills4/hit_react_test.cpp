@@ -133,13 +133,13 @@ TEST_CASE("skills4: GetHitCalculation leaves an unblocking monster standing and 
     }
     // Flag 1 with damage: a full-life monster whose last sent percent is 0 is 128 128ths off, more than
     // four, so the life bar goes out again (UNITFLAG_UPGRLIFENHITCLASS).
-    StatsEx::SetUnitStat(pSkeleton, UNITSTAT_last_sent_hp_pct, 0, 0);
+    StatsEx::SetUnitStat(pSkeleton, STATS_LAST_SENT_HP_PCT, 0, 0);
     pSkeleton->eUnitFlags &= ~UNITFLAG_UPGRLIFENHITCLASS;
     D2DamageStrc tHit = Damage(1, 0x100);
     Dmg::GetHitCalculation(Game(), pUnit, pSkeleton, &tHit);
     CHECK((pSkeleton->eUnitFlags & UNITFLAG_UPGRLIFENHITCLASS) != 0);
     // The same with a last sent percent equal to the current one: no resend.
-    StatsEx::SetUnitStat(pSkeleton, UNITSTAT_last_sent_hp_pct, 128, 0);
+    StatsEx::SetUnitStat(pSkeleton, STATS_LAST_SENT_HP_PCT, 128, 0);
     pSkeleton->eUnitFlags &= ~UNITFLAG_UPGRLIFENHITCLASS;
     Dmg::GetHitCalculation(Game(), pUnit, pSkeleton, &tHit);
     CHECK((pSkeleton->eUnitFlags & UNITFLAG_UPGRLIFENHITCLASS) == 0);

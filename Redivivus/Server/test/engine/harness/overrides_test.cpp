@@ -186,7 +186,7 @@ TEST_CASE("harness: SpawnRoom falls back to the level's entry room when no room 
     ::SGAMEDATA * pGame = EngineTest::SharedGame();
     REQUIRE(pGame != nullptr);
     const std::set<std::pair<int32_t, uint32_t>> tBefore = EngineTest::GameUnits(pGame);
-    // A town has no populated level (GetLevelIdFromPopulatedRoom gives LEVEL_None), so PopulatedRoom
+    // A town has no populated level (GetLevelIdFromPopulatedRoom gives LEVEL_ID_NONE), so PopulatedRoom
     // gives nothing and SpawnRoom the entry room Dungeon::SpawnUnit picks.
     CHECK(EngineTest::PopulatedRoom(pGame, kRogueEncampment, nullptr, nullptr) == nullptr);
     int32_t nX = 0;

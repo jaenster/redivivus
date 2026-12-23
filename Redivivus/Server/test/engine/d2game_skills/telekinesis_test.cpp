@@ -36,15 +36,15 @@ TEST_CASE("skills: Telekinesis hurts a monster from afar") {
     const std::vector<bool> aBefore = States(pUnit);
     UNIT * pMonster = SpawnNear(pUnit, kSkeleton, 5, 0);
     REQUIRE(pMonster != nullptr);
-    D2Common::Stats::StatsEx::SetUnitStat(pMonster, UNITSTAT_maxhp, 100000 << 8, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pMonster, UNITSTAT_hitpoints, 100000 << 8, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pMonster, UNITSTAT_hpregen, 0, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pMonster, STATS_MAXHP, 100000 << 8, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pMonster, STATS_HITPOINTS, 100000 << 8, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pMonster, STATS_HPREGEN, 0, 0);
     // skills.txt Telekinesis has a lightning damage range (EMin/EMax) and no to-hit roll: the damage
     // goes straight to DamageApplyDamageToUnit.
     Aim(pUnit, pMonster);
     const CastReport r = Cast(pUnit, kTelekinesis, 5);
     CHECK(r.bStarted);
-    CHECK(Stat(pMonster, UNITSTAT_hitpoints) < (100000 << 8));
+    CHECK(Stat(pMonster, STATS_HITPOINTS) < (100000 << 8));
     Uncast(pUnit, aBefore);
     tPlayer.Reset();
 }

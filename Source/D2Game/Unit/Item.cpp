@@ -553,7 +553,7 @@ using ::D2Common::Units::GetGUIDInline;
 static void __stdcall sMonsterSendNpcHealthUpdate(SCLIENT * pClient, ::UNIT * pUnit) {
     uint8_t nHitClass = (uint8_t)pUnit->dwLastHitClass;
     uint8_t byHpPct = Monsters::GetHpPercent128(pUnit);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_last_sent_hp_pct, (uint32_t)byHpPct, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_LAST_SENT_HP_PCT, (uint32_t)byHpPct, 0);
     if (byHpPct > 1) {
       byHpPct--;
     }

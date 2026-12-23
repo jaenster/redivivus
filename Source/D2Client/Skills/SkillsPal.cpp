@@ -372,7 +372,7 @@ BOOL __fastcall CltStFuncInitHolyChargeMovement(::UNIT * pUnit, eD2Skills eSkill
       }
     }
 
-    int32_t nVelocityPct = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_velocitypercent, 0);
+    int32_t nVelocityPct = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_VELOCITYPERCENT, 0);
     if (nVelocityPct <= 50) {
       nVelocityPct = 50;
     }

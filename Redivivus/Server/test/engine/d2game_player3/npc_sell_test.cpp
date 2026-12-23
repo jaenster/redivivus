@@ -16,10 +16,10 @@ using namespace d2game_items;
 namespace player3_sell {
 
 void Prepare(Hero & tHero, int32_t nGold) {
-    SetStat(tHero.pPlayer, UNITSTAT_level, 30);
-    SetStat(tHero.pPlayer, UNITSTAT_strength, 200);
-    SetStat(tHero.pPlayer, UNITSTAT_dexterity, 200);
-    SetStat(tHero.pPlayer, UNITSTAT_gold, nGold);
+    SetStat(tHero.pPlayer, STATS_LEVEL, 30);
+    SetStat(tHero.pPlayer, STATS_STRENGTH, 200);
+    SetStat(tHero.pPlayer, STATS_DEXTERITY, 200);
+    SetStat(tHero.pPlayer, STATS_GOLD, nGold);
 }
 
 // The 15-byte 0x2A answers in the stream (opcode, trade type, result, ...): the last one's result, -1 when none.
@@ -75,7 +75,7 @@ TEST_CASE("player3: selling an item not held answers 0xb, a quest item answers 9
     CHECK(Sell(tHero, tNpc, pQuest, ITEM_MODE_INVGRID) == SERVERSTATUS_BAD_PARAMS);
     CHECK(TxnResult(tHero.TakePackets()) == 9);
     CHECK(Count(tHero.pPlayer, "bks") == 1);
-    CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) == 100);
+    CHECK(Stat(tHero.pPlayer, STATS_GOLD) == 100);
     tNpc.Close(tHero.pPlayer);
 }
 
@@ -100,7 +100,7 @@ TEST_CASE("player3: a worn ring sells off the body") {
     CHECK(Inv::INVENTORYGetHandItem(InvOf(tHero.pPlayer)) == nullptr);
     CHECK(CItems::CheckItemFlag(pRing, ITEM_FLAG_REMOVED, __LINE__, __FILE__) != 0);
     SUnit::FreeServerUnit(Town().pGame, pRing);
-    CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) > 0);
+    CHECK(Stat(tHero.pPlayer, STATS_GOLD) > 0);
     tNpc.Close(tHero.pPlayer);
 }
 
@@ -114,11 +114,11 @@ TEST_CASE("player3: a tome sells and its scrolls go with it") {
     Npc tNpc(kAkara);
     tNpc.Talk(tHero.pPlayer);
     tNpc.Menu(tHero.pPlayer, 1);
-    SetStat(pTome, UNITSTAT_quantity, 5);
+    SetStat(pTome, STATS_QUANTITY, 5);
     const int nBefore = Count(tHero.pPlayer, "tbk");
     CHECK(Sell(tHero, tNpc, pTome, ITEM_MODE_INVGRID) == SERVERSTATUS_OK);
     CHECK(Count(tHero.pPlayer, "tbk") == nBefore - 1);
-    CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) > 0);
+    CHECK(Stat(tHero.pPlayer, STATS_GOLD) > 0);
     tNpc.Close(tHero.pPlayer);
 }
 

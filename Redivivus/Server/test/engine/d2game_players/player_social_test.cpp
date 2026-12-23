@@ -276,8 +276,8 @@ TEST_CASE("d2game players: hostility needs level 9 in town and toggles relation 
     // Level 1 players: refused (the handler's error turns into bad params).
     CHECK(SendRaw(tA, aHostile) == 3);
     CHECK(D2Game::UNIT::PlayerList::GetFlagsMasked(tA.pUnit, tB.pUnit, 8) == 0);
-    D2Common::Stats::StatsEx::SetUnitStat(tA.pUnit, UNITSTAT_level, 9, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(tB.pUnit, UNITSTAT_level, 9, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(tA.pUnit, STATS_LEVEL, 9, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(tB.pUnit, STATS_LEVEL, 9, 0);
     tA.Drain();
     tB.Drain();
     CHECK(SendRaw(tA, aHostile) == 0);

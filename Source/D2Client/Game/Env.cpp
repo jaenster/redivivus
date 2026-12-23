@@ -113,7 +113,7 @@ void __stdcall LoadCustomSettingsPerAreaAct5() {
 
       case LEVEL_BloodyFoothills:
 
-      case LEVEL_FrigidHighlands:
+      case LEVEL_ID_ACT5_BARRICADE_1:
 
       case LEVEL_ArreatPlateau:
         gnWeatherRngRangeMinAct5 = 0x2a;
@@ -240,7 +240,7 @@ static int __stdcall UpdateStateAct5(int bForceDisable) {
     switch (eLevelId) {
       case LEVEL_Harrogath:
       case LEVEL_BloodyFoothills:
-      case LEVEL_FrigidHighlands:
+      case LEVEL_ID_ACT5_BARRICADE_1:
       case LEVEL_ArreatPlateau:
         gnWeatherAct5ParticleCount = 0;
         nSnowChanceThreshold = 0x19;
@@ -937,7 +937,7 @@ void __stdcall OverlayWeather() {
           gnWeatherTransitionState = 0;
           if (gnBlizzardSoundPlayed) {
             const int nDelay = D2Game::Seed::RollBetweenMinAndMax(pSeed, 0x19, 0x32);
-            int nSound = Sound::SoundPlaySound(SOUND_ITEM_BOOTSCHAIN, nullptr, nDelay, 0, 0);
+            int nSound = Sound::SoundPlaySound(ESOUND_ITEM_BOOTSCHAIN, nullptr, nDelay, 0, 0);
             if (nSound) {
               Sound::PlayEnvironmentSound(nSound, D2Game::Seed::RollBetweenMinAndMax(pSeed, -200, 400), D2Game::Seed::RollBetweenMinAndMax(pSeed, -200, 400), 0);
             }

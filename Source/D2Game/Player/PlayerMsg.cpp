@@ -882,14 +882,14 @@ void __fastcall SendAttributeUpdate(::UNIT * pUnit, int nStatId, uint32_t dwStat
 // codegen-chosen: forced-inline null-guarded accessor at the expanded site
 static D2_FORCEINLINE int GetHPRegenPerFrameInline(D2StatListExStrc * pStatList) {
     if (pStatList) {
-      return D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_hpregen, 0);
+      return D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, STATS_HPREGEN, 0);
     }
 
     return 0;
 }
 
 static uint8_t sGetHPRegen(::UNIT * pUnit) {
-    const int nHP = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
+    const int nHP = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_HITPOINTS, 0);
     const int nMaxHp = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit) >> 8;
     D2StatListExStrc* pHpPotStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, UNIT_STATE_HEALTHPOT);
     if (!pHpPotStatList || !nMaxHp) {
@@ -907,7 +907,7 @@ static uint8_t sGetHPRegen(::UNIT * pUnit) {
 using ::D2Common::DATATBLS::DataTbls::INV_GetCharStatsTxtLineInline;
 
 static uint8_t sGetMPRegen(::UNIT * pUnit) {
-    int nMana = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_mana, 0);
+    int nMana = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_MANA, 0);
     int nMaxMana = D2Common::Stats::StatsEx::GetMaxManaFromUnit(pUnit);
     D2StatListExStrc* pStatListMana = D2Common::Stats::StatsEx::GetStatsByState(pUnit, UNIT_STATE_MANAPOT);
     if (!pStatListMana || !nMaxMana) {
@@ -926,8 +926,8 @@ static uint8_t sGetMPRegen(::UNIT * pUnit) {
 
     int nQuotient = nMaxMana / nManaRegen;
     int nManaMultiplier = nQuotient < 1 ? 1 : nQuotient;
-    int nRecoveryBonus = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_manarecoverybonus, 0);
-    int nRecovery = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_manarecovery, 0);
+    int nRecoveryBonus = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_MANARECOVERYBONUS, 0);
+    int nRecovery = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_MANARECOVERY, 0);
     int nFrameMultiplier = nManaMultiplier * (nRecoveryBonus + 100) / 100 + nRecovery;
     ::SGAMEDATA* pGame = UNIT::SUnit::GetGamePointer(pUnit);
     uint8_t nPercent = (uint8_t)(100 * (nMana + nFrameMultiplier * (D2Common::Stats::StatsEx::GetFullListPtr(pStatListMana) - pGame->dwGameFrame)) / nMaxMana);
@@ -952,7 +952,7 @@ BOOL __fastcall SendLifeManaStaminaLocationUpdate(::UNIT * pUnit, ::UNIT * pUnit
       return 0;
     }
 
-    int32_t nCurHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0) >> 8;
+    int32_t nCurHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_HITPOINTS, 0) >> 8;
     int32_t nMaxHp = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit) >> 8;
     if (nMaxHp <= 0) {
       return 0;
@@ -981,10 +981,10 @@ BOOL __fastcall SendLifeManaStaminaLocationUpdate(::UNIT * pUnit, ::UNIT * pUnit
       byVelY = (uint8_t)nUnitPosY - (uint8_t)D2Common::PATH::DynamicPath::GetYSP1(pDynamicPath);
     }
 
-    int32_t nCurMana = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_mana, 0) >> 8;
-    int32_t nCurStamina = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_stamina, 0) >> 8;
-    uint32_t dwGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0);
-    uint32_t dwExperience = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_experience, 0);
+    int32_t nCurMana = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_MANA, 0) >> 8;
+    int32_t nCurStamina = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_STAMINA, 0) >> 8;
+    uint32_t dwGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0);
+    uint32_t dwExperience = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_EXPERIENCE, 0);
     uint8_t hpregen = sGetHPRegen(pUnit);
     uint8_t mpregen = sGetMPRegen(pUnit);
     BOOL bUpdated = 1;
@@ -1049,7 +1049,7 @@ BOOL __fastcall SendLifeManaStaminaLocationUpdate(::UNIT * pUnit, ::UNIT * pUnit
 // 1.14d mac: 001ff602
 void __fastcall SendInitUpdateAttributes(::UNIT * pUnit, SCLIENT * pClient) {
     // Static local variables (originally global data)
-    static eD2UnitStat geInitAttrStatFirst[6] = { UNITSTAT_velocitypercent, UNITSTAT_attackrate, UNITSTAT_level, UNITSTAT_strength, UNITSTAT_dexterity, (eD2UnitStat)-1 }; D2_STATIC_GUARD(geInitAttrStatFirst, "D2Game::PLAYER::PlayerMsg::SendInitUpdateAttributes::geInitAttrStatFirst");
+    static eD2UnitStat geInitAttrStatFirst[6] = { STATS_VELOCITYPERCENT, STATS_ATTACKRATE, STATS_LEVEL, STATS_STRENGTH, STATS_DEXTERITY, (eD2UnitStat)-1 }; D2_STATIC_GUARD(geInitAttrStatFirst, "D2Game::PLAYER::PlayerMsg::SendInitUpdateAttributes::geInitAttrStatFirst");
 
     ::UNIT* pClientUnit = GAME::Clients::ClientGetControlUnit(pClient, 0);
     if (pClientUnit == pUnit) {
@@ -1817,14 +1817,14 @@ eD2ServerIncomingStatus __fastcall ReceiveRunToEntity(::SGAMEDATA * pGame, ::UNI
     return (eD2ServerIncomingStatus)nStatus;
 }
 
-// For dual-wielding players using SKILL_Attack, checks both weapon slots are valid non-broken non-missile weapons. If so, swaps to SKILL_LeftHandSwing on odd strikes (Param4 cycles 0→5→0) to alternate hands. Returns pSkill unchanged for all other skills or single-weapon setups. Halts on missing LeftHandSwing skill data.
+// For dual-wielding players using SKILL_ATTACK, checks both weapon slots are valid non-broken non-missile weapons. If so, swaps to SKILL_LEFTHANDSWING on odd strikes (Param4 cycles 0→5→0) to alternate hands. Returns pSkill unchanged for all other skills or single-weapon setups. Halts on missing LeftHandSwing skill data.
 // @sourcefile .\PLAYER\PlrMsg.cpp
 // 1.14d mac: 00206141
 static D2SkillStrc * __stdcall sGetDualSwingSkill(D2SkillStrc * pSkill, ::UNIT * pPlayer) {
     D2SkillStrc* pSwapSkill = pSkill;
     BOOL bIsNotBroken;
     eD2ItemTypes eWeaponType;
-    if (D2Common::Skills::GetSkillId(pSkill, ".\\PLAYER\\PlrMsg.cpp", 0x70c) == SKILL_Attack) {
+    if (D2Common::Skills::GetSkillId(pSkill, ".\\PLAYER\\PlrMsg.cpp", 0x70c) == SKILL_ATTACK) {
 
     D2InventoryStrc* pInventory = pPlayer->pInventory;
     ::UNIT* pRightWeapon = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, 4);
@@ -1846,7 +1846,7 @@ static D2SkillStrc * __stdcall sGetDualSwingSkill(D2SkillStrc * pSkill, ::UNIT *
 
     int32_t nDualSwingState = D2Common::Skills::GetParam4(pSkill);
     if (!nDualSwingState) {
-      pSwapSkill = D2Common::Skills::GetSkillByIdAndOwner(pPlayer, SKILL_LeftHandSwing, -1);
+      pSwapSkill = D2Common::Skills::GetSkillByIdAndOwner(pPlayer, SKILL_LEFTHANDSWING, -1);
       if (!pSwapSkill) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x725);
         exit(-1);
@@ -1874,7 +1874,7 @@ void __fastcall SendInventoryFullMessage(::UNIT * pUnit) {
     GAME::SCmd::SendSystemMsg(pClient, &sEventPacket);
 }
 
-// Validates player is alive, resolves dual-swing skill alternation via GetDualSwingSkill, checks skill usability (falling back to SKILL_Attack if skill has flag4 bit4 set and CanUseSkill returns 1-2 or 4). On success calls PlrModesMoveToLocation with the resolved skill mode; on mana-full sends inventory-full message. Returns SERVERSTATUS_OK or SERVERSTATUS_BAD_DATA.
+// Validates player is alive, resolves dual-swing skill alternation via GetDualSwingSkill, checks skill usability (falling back to SKILL_ATTACK if skill has flag4 bit4 set and CanUseSkill returns 1-2 or 4). On success calls PlrModesMoveToLocation with the resolved skill mode; on mana-full sends inventory-full message. Returns SERVERSTATUS_OK or SERVERSTATUS_BAD_DATA.
 // 1.14d mac: 0020629c
 static eD2ServerIncomingStatus __stdcall sCastSkillOnLocation(::UNIT * pUnit, ::SGAMEDATA * pGame, D2SkillStrc * pSkill, int32_t nTargetX, int32_t nTargetY) {
     int32_t nCanUseSkill;
@@ -1893,7 +1893,7 @@ static eD2ServerIncomingStatus __stdcall sCastSkillOnLocation(::UNIT * pUnit, ::
         return SERVERSTATUS_BAD_DATA;
       }
       if (nCanUseSkill > 0 && (nCanUseSkill <= 2 || nCanUseSkill == 4) && pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4]) {
-        pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, SKILL_Attack, -1);
+        pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, SKILL_ATTACK, -1);
         nCanUseSkill = D2Common::Skills::CanUseSkill(pUnit, pSkill);
       }
 
@@ -1921,7 +1921,7 @@ eD2ServerIncomingStatus __stdcall CastSkillOnLocation_Extern(::UNIT * pUnit, ::S
     return ::D2Game::PLAYER::PlayerMsg::sCastSkillOnLocation(pUnit, pGame, pSkill, nTargetX, nTargetY);
 }
 
-// Server-side skill dispatch for player targeting an entity. Resolves dual-swing substitution, checks skill usability (CanUseSkill), and if a skill is blocked by a flags4 condition falls back to SKILL_Attack. On usability==0 with a valid mode, looks up the target unit, follows attached-unit ownership, validates melee/range weapon class against target proximity, then routes to StartModeID or StartModeID. Returns 0 on success, 2 on failure.
+// Server-side skill dispatch for player targeting an entity. Resolves dual-swing substitution, checks skill usability (CanUseSkill), and if a skill is blocked by a flags4 condition falls back to SKILL_ATTACK. On usability==0 with a valid mode, looks up the target unit, follows attached-unit ownership, validates melee/range weapon class against target proximity, then routes to StartModeID or StartModeID. Returns 0 on success, 2 on failure.
 // @sourcefile .\PLAYER\PlrMsg.cpp
 // 1.14d mac: 00205f1e
 static int __stdcall sProcessSkillOnEntity(::SGAMEDATA * pGame, ::UNIT * pUnit, D2SkillStrc * pSkill, UNIT_TYPE eUnitType, DWORD nTargetGUID, int32_t bMoveToTarget) {
@@ -1938,7 +1938,7 @@ static int __stdcall sProcessSkillOnEntity(::SGAMEDATA * pGame, ::UNIT * pUnit, 
       return 2;
     }
     if (nSkillUsability > 0 && (nSkillUsability <= 2 || nSkillUsability == 4) && pSkillTxtEntry->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4]) {
-      pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, SKILL_Attack, -1);
+      pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, SKILL_ATTACK, -1);
       nSkillUsability = D2Common::Skills::CanUseSkill(pUnit, pSkill);
     }
     if (nSkillUsability) {
@@ -2000,7 +2000,7 @@ eD2ServerIncomingStatus __fastcall ReceiveLeftSkillOnLocation(::SGAMEDATA * pGam
       return (eD2ServerIncomingStatus)nStatus;
     }
 
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_pierce_idx, D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_pierce_idx, 0) + 1, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_PIERCE_IDX, D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_PIERCE_IDX, 0) + 1, 0);
     sCastSkillOnLocation(pUnit, pGame, D2Common::Units::GetLeftSkill(pUnit), nX, nY);
     return SERVERSTATUS_OK;
 }
@@ -2020,7 +2020,7 @@ eD2ServerIncomingStatus __fastcall ReceiveLeftSkillOnEntity(::SGAMEDATA * pGame,
       return nStatus;
     }
 
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_pierce_idx, D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_pierce_idx, 0) + 1, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_PIERCE_IDX, D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_PIERCE_IDX, 0) + 1, 0);
     int32_t nPierceIdx = 1;
     uint32_t nTargetUnitType = (uint32_t)nPacket;
     uint32_t nTargetGUID = nSize;
@@ -2044,7 +2044,7 @@ eD2ServerIncomingStatus __fastcall ReceiveLeftSkillOnEntityEx(::SGAMEDATA * pGam
       return nStatus;
     }
 
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_pierce_idx, D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_pierce_idx, 0) + 1, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_PIERCE_IDX, D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_PIERCE_IDX, 0) + 1, 0);
     int32_t nPierceIdx = 0;
     uint32_t nTargetUnitType = (uint32_t)nPacket;
     uint32_t nTargetGUID = nSize;
@@ -2141,7 +2141,7 @@ eD2ServerIncomingStatus __fastcall ReceiveRightSkillOnLocation(::SGAMEDATA * pGa
       return (eD2ServerIncomingStatus)nStatus;
     }
 
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_pierce_idx, D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_pierce_idx, 0) + 1, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_PIERCE_IDX, D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_PIERCE_IDX, 0) + 1, 0);
     sCastSkillOnLocation(pUnit, pGame, D2Common::Units::GetRightSkill(pUnit), nX, nY);
     return SERVERSTATUS_OK;
 }
@@ -2161,7 +2161,7 @@ eD2ServerIncomingStatus __fastcall ReceiveRightSkillOnEntity(::SGAMEDATA * pGame
       return nStatus;
     }
 
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_pierce_idx, D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_pierce_idx, 0) + 1, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_PIERCE_IDX, D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_PIERCE_IDX, 0) + 1, 0);
     int32_t nPierceIdx = 1;
     uint32_t nTargetGUID = nSize;
     sProcessSkillOnEntity(pGame, pUnit, D2Common::Units::GetRightSkill(pUnit), eTargetType, nTargetGUID, nPierceIdx);
@@ -2184,7 +2184,7 @@ eD2ServerIncomingStatus __fastcall ReceiveRightSkillOnEntityEx(::SGAMEDATA * pGa
       return nStatus;
     }
 
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_pierce_idx, D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_pierce_idx, 0) + 1, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_PIERCE_IDX, D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_PIERCE_IDX, 0) + 1, 0);
     int32_t nPierceIdx = 0;
     uint32_t nTargetGUID = nSize;
     sProcessSkillOnEntity(pGame, pUnit, D2Common::Units::GetRightSkill(pUnit), eTargetType, nTargetGUID, nPierceIdx);
@@ -2453,7 +2453,7 @@ eD2ServerIncomingStatus __fastcall ReceiveChatMessage(::SGAMEDATA * pGame, ::UNI
 
     uint32_t nTargetLen = Storm::Source::SSTR::SStrLen(sChatMsg.szTarget);
     BOOL bIsWhisper = nTargetLen >= 1 && nTargetLen <= 0xf;
-    sPacket.nColor = (uint8_t)D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
+    sPacket.nColor = (uint8_t)D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LEVEL, 0);
     sChatMsg.szTarget[0xf] = '\0';
     if (sChatMsg.szMessage[0xff] == '\0') {
       if (Storm::Source::SSTR::SStrChr(sChatMsg.szMessage, -1)) {
@@ -3378,14 +3378,14 @@ eD2ServerIncomingStatus __fastcall ReceiveReturnBadParams2(::SGAMEDATA * pGame, 
     return SERVERSTATUS_BAD_PARAMS;
 }
 
-// If target level is in the same act as the player, spawns a red portal (object 0x3B) at player position-5 X. If target is LEVEL_None, loads current act's town. If target is a different act, calls InitLevel directly. Used by SCMD handlers that warp the player to a new area.
+// If target level is in the same act as the player, spawns a red portal (object 0x3B) at player position-5 X. If target is LEVEL_ID_NONE, loads current act's town. If target is a different act, calls InitLevel directly. Used by SCMD handlers that warp the player to a new area.
 // 1.14d mac: 002001e9
 void __fastcall LoadAreaOrSpawnPortal(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2LevelId eLevel, int32_t nMasks) {
     eAct eTargetAct = D2Common::Drlg::DrlgGetActNum(eLevel);
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     eD2LevelId eCurLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     eAct eCurrentAct = D2Common::Drlg::DrlgGetActNum(eCurLevelId);
-    if (eLevel == LEVEL_None) {
+    if (eLevel == LEVEL_ID_NONE) {
       eD2LevelId eTownLevelId;
       eTownLevelId = D2Common::DUNGEON::Dungeon::GetTownLevelIdFromActNo(eCurrentAct);
       GAME::Level::InitLevel(pGame, pUnit, eTownLevelId, nMasks);
@@ -3651,7 +3651,7 @@ eD2ServerIncomingStatus __fastcall ReceiveAllocSkillPoint(::SGAMEDATA * pGame, :
       if (nCheckResult == 2) {
         bySkillSide = 0;
         bySkillArg = 1;
-        eSkillId = SKILL_Attack;
+        eSkillId = SKILL_ATTACK;
         GAME::SCmd::SendSetSkillLevel(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0x114f), pUnit, eSkillId, bySkillArg, bySkillSide);
       }
 
@@ -3666,7 +3666,7 @@ eD2ServerIncomingStatus __fastcall ReceiveAllocSkillPoint(::SGAMEDATA * pGame, :
       if (nCurSkillLevel >= nSkillMaxLevel) {
         bySkillSide = 0;
         bySkillArg = 1;
-        eSkillId = SKILL_Attack;
+        eSkillId = SKILL_ATTACK;
         GAME::SCmd::SendSetSkillLevel(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0x1159), pUnit, eSkillId, bySkillArg, bySkillSide);
         return SERVERSTATUS_BAD_DATA;
       }
@@ -3850,16 +3850,16 @@ eD2ServerIncomingStatus __fastcall ReceiveResurrect(::SGAMEDATA * pGame, ::UNIT 
     nStatVal = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
     uint32_t nValue = D2Common::Stats::StatsEx::GetMaxManaFromUnit(pUnit);
     uint32_t nMaxStamina = D2Common::Stats::StatsEx::GetMaxStaminaFromUnit(pUnit);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, nStatVal, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_mana, nValue, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_stamina, nMaxStamina, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_HITPOINTS, nStatVal, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_MANA, nValue, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_STAMINA, nMaxStamina, 0);
     SendAttributeUpdate(pUnit, 6, nStatVal, pUnit);
     SendAttributeUpdate(pUnit, 8, nValue, pUnit);
     SendAttributeUpdate(pUnit, 10, nMaxStamina, pUnit);
     pUnit->eUnitFlags |= UNITFLAG_TARGETABLE;
     D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_UNINTERRUPTABLE, 1);
     D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_UNINTERRUPTABLE, 0);
-    D2Common::Drlg::DrlgGetActNum(LEVEL_None);
+    D2Common::Drlg::DrlgGetActNum(LEVEL_ID_NONE);
     pRoom = D2Common::Units::UnitGetRoom(pUnit);
     eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     nAct = D2Common::Drlg::DrlgGetActNum(eLevelId);
@@ -3977,7 +3977,7 @@ static eD2ServerIncomingStatus __stdcall sCanInteractWithMerc(::SGAMEDATA * pGam
       return SERVERSTATUS_BAD_TARGET;
     }
 
-    ::UNIT* pMerc = PlayerPets::GetUnitPetByTypeId(pGame, pUnit, PETTYPE_hireable, 0);
+    ::UNIT* pMerc = PlayerPets::GetUnitPetByTypeId(pGame, pUnit, EPETTYPE_HIREABLE, 0);
     if (pMerc != pMercUnit) {
       return SERVERSTATUS_BAD_TARGET;
     }
@@ -4013,7 +4013,7 @@ eD2ServerIncomingStatus __fastcall ReceiveNpcInteractMerc(::SGAMEDATA * pGame, :
     return (eD2ServerIncomingStatus)eStatus;
 }
 
-// C2S packet 0x47 handler (13 bytes): [opcode:1][mercGUID:u32][targetX:u16][pad:2][targetY:u16][pad:2]. Issues an AI command to the player's mercenary. Validates the unit is the player's hired merc (PETTYPE_hireable), player is within 50 units of target coords, then resets AI state and injects a new command with the target coordinates. Sent when player directs their merc to a location.
+// C2S packet 0x47 handler (13 bytes): [opcode:1][mercGUID:u32][targetX:u16][pad:2][targetY:u16][pad:2]. Issues an AI command to the player's mercenary. Validates the unit is the player's hired merc (EPETTYPE_HIREABLE), player is within 50 units of target coords, then resets AI state and injects a new command with the target coordinates. Sent when player directs their merc to a location.
 // 1.14d mac: 00203494
 eD2ServerIncomingStatus __fastcall ReceiveCommandMercenary(::SGAMEDATA * pGame, ::UNIT * pUnit, D2CCmdHireableMoveStrc * pPacket, uint32_t nSize) {
     if (nSize != 0xd) {
@@ -4189,8 +4189,8 @@ eD2ServerIncomingStatus __fastcall ReceiveSetHotkey(::SGAMEDATA * pGame, ::UNIT 
       D2SkillStrc* pSkill;
       eSkill = nRawSkillData & 0x7fff;
       if ((int)eSkill > D2Common::ITEMS::Items::sgptDataTable->nNumSkills) {
-        eSkill = ~SKILL_Attack;
-      } else if (eSkill != ~SKILL_Attack && ((int)eSkill < 0 || (int)eSkill >= D2Common::ITEMS::Items::sgptDataTable->nNumSkills || (pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkill, nHotkeyResult) , !pSkill))) {
+        eSkill = ~SKILL_ATTACK;
+      } else if (eSkill != ~SKILL_ATTACK && ((int)eSkill < 0 || (int)eSkill >= D2Common::ITEMS::Items::sgptDataTable->nNumSkills || (pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkill, nHotkeyResult) , !pSkill))) {
         return SERVERSTATUS_BAD_PARAMS;
       }
 
@@ -4214,7 +4214,7 @@ eD2ServerIncomingStatus __fastcall ReceiveStartRunning(::SGAMEDATA * pGame, ::UN
     }
     if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && UnitGetMode(pUnit) == PMODE_WALK) {
       int nStamina;
-      nStamina = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_stamina, 0);
+      nStamina = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_STAMINA, 0);
       if (nStamina) {
         D2Common::Units::ChangeAnimMode(pUnit, PMODE_RUN);
       }
@@ -4730,7 +4730,7 @@ eD2ServerIncomingStatus __fastcall ReceiveMercEquipItem(::SGAMEDATA * pGame, ::U
       return SERVERSTATUS_OK;
     }
 
-    ::UNIT* pMerc = PlayerPets::GetUnitPetByTypeId(pGame, pUnit, PETTYPE_hireable, 0);
+    ::UNIT* pMerc = PlayerPets::GetUnitPetByTypeId(pGame, pUnit, EPETTYPE_HIREABLE, 0);
     if (!pMerc) {
       return SERVERSTATUS_OK;
     }
@@ -4981,7 +4981,7 @@ void __fastcall SendPlayerStopAndAtributeUpdate(::SGAMEDATA * pGame, ::UNIT * pU
       return;
     }
 
-    uint32_t nGoldLost = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_goldlost, 0);
+    uint32_t nGoldLost = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLDLOST, 0);
     SendAttributeUpdate(pUnit, 0xaf, nGoldLost, pUnit);
 }
 

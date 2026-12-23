@@ -178,7 +178,7 @@ void __fastcall SendAdjacentRoomUpdates(::SGAMEDATA * pGame, ROOM * pRoom, SCLIE
     SCLIENT* pRoomEnd = pClient;
     ::SGAMEDATA* pGameSave;
     uint8_t bActNo = Clients::GetAct(pClient);
-    if (pGame->pAct[bActNo]->eLevelIdFirst == LEVEL_None) {
+    if (pGame->pAct[bActNo]->eLevelIdFirst == LEVEL_ID_NONE) {
       return;
     }
     if (!pRoom) {
@@ -498,7 +498,7 @@ void __fastcall InitLevel(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2LevelId eLevel
       exit(-1);
     }
 
-    eD2LevelId eCurLevelId = LEVEL_None;
+    eD2LevelId eCurLevelId = LEVEL_ID_NONE;
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (pRoom) {
       eCurLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
@@ -545,7 +545,7 @@ void __fastcall ProcessUnitUpdateFlags(::SGAMEDATA * pGame) {
     do {
       ACT* pDrlgAct;
       pDrlgAct = *act;
-      if (pDrlgAct && pDrlgAct->eLevelIdFirst != LEVEL_None) {
+      if (pDrlgAct && pDrlgAct->eLevelIdFirst != LEVEL_ID_NONE) {
         for (pRoom = D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomFromAct(pDrlgAct); pRoom; pRoom = pRoom->pDrlgRoomNext) {
           for (pUnit = pRoom->pUnitUpdate; pUnit; pUnit = pUnit->ptChangedNext) {
             UNIT::SUnit::ClearUpdateData(pGame, pUnit);
@@ -554,7 +554,7 @@ void __fastcall ProcessUnitUpdateFlags(::SGAMEDATA * pGame) {
           D2Common::Unit::RoomClearUnitUpdateList(pRoom);
         }
 
-        (*act)->eLevelIdFirst = LEVEL_None;
+        (*act)->eLevelIdFirst = LEVEL_ID_NONE;
       }
 
       act++;

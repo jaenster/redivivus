@@ -17,10 +17,10 @@ void SetStat(UNIT * pUnit, eD2UnitStat eStat, int32_t nValue) {
 }
 
 void Toughen(UNIT * pMonster) {
-    SetStat(pMonster, UNITSTAT_maxhp, 1000000 << 8);
-    SetStat(pMonster, UNITSTAT_hitpoints, 1000000 << 8);
+    SetStat(pMonster, STATS_MAXHP, 1000000 << 8);
+    SetStat(pMonster, STATS_HITPOINTS, 1000000 << 8);
     // The monster's own regeneration (hpregen, from maxhp at spawn) would hide a hit.
-    SetStat(pMonster, UNITSTAT_hpregen, 0);
+    SetStat(pMonster, STATS_HPREGEN, 0);
 }
 
 }  // namespace
@@ -39,9 +39,9 @@ TEST_CASE("skills: every Druid shape skill strikes from its shape") {
         d2game_units::UnitScope tScope;
         UNIT * pUnit = tPlayer.Unit();
         const std::vector<bool> aBefore = States(pUnit);
-        SetStat(pUnit, UNITSTAT_tohit, 100000);
-        SetStat(pUnit, UNITSTAT_maxmana, 5000 << 8);
-        SetStat(pUnit, UNITSTAT_mana, 5000 << 8);
+        SetStat(pUnit, STATS_TOHIT, 100000);
+        SetStat(pUnit, STATS_MAXMANA, 5000 << 8);
+        SetStat(pUnit, STATS_MANA, 5000 << 8);
         Aim(pUnit, nullptr, X(pUnit), Y(pUnit));
         Cast(pUnit, tRow[0], 10);
         REQUIRE(HasState(pUnit, SkillTxt(tRow[0])->aurastate));
@@ -55,7 +55,7 @@ TEST_CASE("skills: every Druid shape skill strikes from its shape") {
             Cast(pUnit, nSkill, 10);
             // Shock Wave hits through its missile, which flies on the game's timers.
             d2game_units::Tick(8);
-            bHit = Stat(pMonster, UNITSTAT_hitpoints) < (1000000 << 8);
+            bHit = Stat(pMonster, STATS_HITPOINTS) < (1000000 << 8);
         }
         CHECK(bHit);
         const D2SkillsTxt * pTxt = SkillTxt(nSkill);
@@ -69,7 +69,7 @@ TEST_CASE("skills: every Druid shape skill strikes from its shape") {
         }
         // What the hit left (the poison, the burning) plays out.
         d2game_units::Tick(50);
-        SetStat(pUnit, UNITSTAT_tohit, 0);
+        SetStat(pUnit, STATS_TOHIT, 0);
         Uncast(pUnit, aBefore);
         tPlayer.Reset();
     }

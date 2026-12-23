@@ -127,15 +127,15 @@ TEST_CASE("skills: a skill point buys one skill level and a reset refunds every 
     REQUIRE(BaseLevel(pUnit, kFireBolt) == 0);
     // A level costs one point (skills.txt skpoints is empty for every class skill: AllocSkillPoint's
     // default cost of 1).
-    SetStat(pUnit, UNITSTAT_newskills, 3);
+    SetStat(pUnit, STATS_NEWSKILLS, 3);
     CHECK(SkSrv::AllocSkillPoint(pUnit, (eD2Skills)kFireBolt));
     CHECK(BaseLevel(pUnit, kFireBolt) == 1);
-    CHECK(Stat(pUnit, UNITSTAT_newskills) == 2);
+    CHECK(Stat(pUnit, STATS_NEWSKILLS) == 2);
     CHECK(SkSrv::AllocSkillPoint(pUnit, (eD2Skills)kFireBolt));
     CHECK(SkSrv::AllocSkillPoint(pUnit, (eD2Skills)kWarmth));
     CHECK(BaseLevel(pUnit, kFireBolt) == 2);
     CHECK(BaseLevel(pUnit, kWarmth) == 1);
-    CHECK(Stat(pUnit, UNITSTAT_newskills) == 0);
+    CHECK(Stat(pUnit, STATS_NEWSKILLS) == 0);
     // No points left: refused, nothing changes.
     CHECK_FALSE(SkSrv::AllocSkillPoint(pUnit, (eD2Skills)kFireBolt));
     CHECK(BaseLevel(pUnit, kFireBolt) == 2);
@@ -146,10 +146,10 @@ TEST_CASE("skills: a skill point buys one skill level and a reset refunds every 
     }
     // ClearSkills refunds the three levels and zeroes both skills.
     SkSrv::ClearSkills(Game(), pUnit);
-    CHECK(Stat(pUnit, UNITSTAT_newskills) == 3);
+    CHECK(Stat(pUnit, STATS_NEWSKILLS) == 3);
     CHECK(BaseLevel(pUnit, kFireBolt) == 0);
     CHECK(BaseLevel(pUnit, kWarmth) == 0);
-    SetStat(pUnit, UNITSTAT_newskills, 0);
+    SetStat(pUnit, STATS_NEWSKILLS, 0);
 }
 
 TEST_CASE("skills: DeductManaCost takes the cost from a player who has it and spares monsters") {
@@ -158,14 +158,14 @@ TEST_CASE("skills: DeductManaCost takes the cost from a player who has it and sp
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
     UNIT * pUnit = tPlayer.Unit();
-    SetStat(pUnit, UNITSTAT_maxmana, 100 << 8);
-    SetStat(pUnit, UNITSTAT_mana, 10 << 8);
+    SetStat(pUnit, STATS_MAXMANA, 100 << 8);
+    SetStat(pUnit, STATS_MANA, 10 << 8);
     CHECK(SkSrv::DeductManaCost(pUnit, 4 << 8));
-    CHECK(Stat(pUnit, UNITSTAT_mana) == 6 << 8);
+    CHECK(Stat(pUnit, STATS_MANA) == 6 << 8);
     CHECK_FALSE(SkSrv::DeductManaCost(pUnit, 7 << 8));
-    CHECK(Stat(pUnit, UNITSTAT_mana) == 6 << 8);
+    CHECK(Stat(pUnit, STATS_MANA) == 6 << 8);
     CHECK(SkSrv::DeductManaCost(pUnit, 6 << 8));
-    CHECK(Stat(pUnit, UNITSTAT_mana) == 0);
+    CHECK(Stat(pUnit, STATS_MANA) == 0);
     // Anything but a player always pays.
     UNIT * pSkeleton = SpawnNear(pUnit, kSkeleton, 3, 0);
     REQUIRE(pSkeleton != nullptr);
@@ -224,19 +224,19 @@ TEST_CASE("skills: a skill cast from an item's charges spends one charge instead
     const uint16_t nLayer = (uint16_t)(kChargeLevel + (kFireBolt << 6));
     D2StatListExStrc * pMods = (D2StatListExStrc *)D2Common::Stats::StatsEx::AllocStatList(Game()->pMemoryPool, 0x40, 0, UNIT_ITEM, (int32_t)pWand->dwId);
     REQUIRE(pMods != nullptr);
-    D2Common::Stats::StatsEx::SetStatValue(pMods, UNITSTAT_item_charged_skill, 3 | (5 << 8), nLayer);
+    D2Common::Stats::StatsEx::SetStatValue(pMods, STATS_ITEM_CHARGED_SKILL, 3 | (5 << 8), nLayer);
     D2Common::Stats::StatsEx::AttachStatListToUnit(pWand, pMods, 1);
     D2Common::Skills::AddOrRemoveItemSkill(pUnit, (int32_t)pWand->dwId, (eD2Skills)kFireBolt, kChargeLevel, 3, 0);
     D2SkillStrc * pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, (eD2Skills)kFireBolt, (int32_t)pWand->dwId);
     REQUIRE(pSkill != nullptr);
     D2Common::Units::SetCurrentSkill(pUnit, pSkill);
-    SetStat(pUnit, UNITSTAT_mana, 0);
+    SetStat(pUnit, STATS_MANA, 0);
     // CalcManaUse: the current skill has an owner item, so sUseChargedSkillCharge takes one charge
     // (max kept in the high byte) and no mana is needed.
     for (int nLeft : {2, 1, 0}) {
         CAPTURE(nLeft);
         CHECK(SkSrv::CalcManaUse(Game(), pUnit, (eD2Skills)kFireBolt, kChargeLevel));
-        CHECK(D2Common::Stats::StatsEx::GetBaseStatValue(pMods, UNITSTAT_item_charged_skill, nLayer) == (nLeft | (5 << 8)));
+        CHECK(D2Common::Stats::StatsEx::GetBaseStatValue(pMods, STATS_ITEM_CHARGED_SKILL, nLayer) == (nLeft | (5 << 8)));
     }
     // No charge left: refused.
     CHECK_FALSE(SkSrv::CalcManaUse(Game(), pUnit, (eD2Skills)kFireBolt, kChargeLevel));
@@ -258,29 +258,29 @@ TEST_CASE("skills: under Blood Mana a player pays mana costs with life") {
     // skills.txt Blood Mana (310): a monster curse, auratargetstate blood_mana, Param5 = 40 (the
     // life under which the curse lifts).
     constexpr int kBloodMana = 310;
-    SetStat(pUnit, UNITSTAT_maxhp, 1000 << 8);
-    SetStat(pUnit, UNITSTAT_hitpoints, 100 << 8);
-    SetStat(pUnit, UNITSTAT_mana, 50 << 8);
+    SetStat(pUnit, STATS_MAXHP, 1000 << 8);
+    SetStat(pUnit, STATS_HITPOINTS, 100 << 8);
+    SetStat(pUnit, STATS_MANA, 50 << 8);
     Aim(pCaster, pUnit);
     Cast(pCaster, kBloodMana, 5);
     REQUIRE(HasState(pUnit, UNIT_STATE_BLOOD_MANA));
     // ProcessBloodMana: the cost comes off life, mana stays.
     CHECK(SkSrv::DeductManaCost(pUnit, 30 << 8));
-    CHECK(Stat(pUnit, UNITSTAT_hitpoints) == 70 << 8);
-    CHECK(Stat(pUnit, UNITSTAT_mana) == 50 << 8);
+    CHECK(Stat(pUnit, STATS_HITPOINTS) == 70 << 8);
+    CHECK(Stat(pUnit, STATS_MANA) == 50 << 8);
     CHECK(HasState(pUnit, UNIT_STATE_BLOOD_MANA));
     // Below Param5's 40 life the curse lifts.
     CHECK(SkSrv::DeductManaCost(pUnit, 35 << 8));
-    CHECK(Stat(pUnit, UNITSTAT_hitpoints) == 35 << 8);
+    CHECK(Stat(pUnit, STATS_HITPOINTS) == 35 << 8);
     CHECK_FALSE(HasState(pUnit, UNIT_STATE_BLOOD_MANA));
     // Again under the curse, a cost above the life left leaves one point of life and is refused.
     Aim(pCaster, pUnit);
     Cast(pCaster, kBloodMana, 5);
     REQUIRE(HasState(pUnit, UNIT_STATE_BLOOD_MANA));
     CHECK_FALSE(SkSrv::DeductManaCost(pUnit, 100 << 8));
-    CHECK(Stat(pUnit, UNITSTAT_hitpoints) == 0x100);
+    CHECK(Stat(pUnit, STATS_HITPOINTS) == 0x100);
     CHECK_FALSE(HasState(pUnit, UNIT_STATE_BLOOD_MANA));
     Uncast(pUnit, aBefore);
-    SetStat(pUnit, UNITSTAT_maxhp, 50000 << 8);
+    SetStat(pUnit, STATS_MAXHP, 50000 << 8);
     tPlayer.Reset();
 }

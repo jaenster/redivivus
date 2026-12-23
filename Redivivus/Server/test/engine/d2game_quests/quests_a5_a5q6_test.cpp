@@ -425,7 +425,7 @@ TEST_CASE("quests: A5Q6 Baal's death locks out the absent and credits the party"
     CHECK_FALSE(Has(pRecA, QUEST_EveOfDestruction, QUESTSTATE_CannotCompleteQuestInGame));
     bool bFx = false;
     for (UNIT * pMissile : NewUnits(pGame, UNIT_MISSILE, aMissiles)) {
-        bFx = bFx || UnitGetClass(pMissile) == MISSILE_BaalfxControl;
+        bFx = bFx || UnitGetClass(pMissile) == MISSILE_BAALFXCONTROL;
     }
     CHECK(bFx);
 

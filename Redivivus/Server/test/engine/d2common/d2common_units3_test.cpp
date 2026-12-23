@@ -106,10 +106,10 @@ TEST_CASE("d2common: a monster's walk speed is its monstats walk or run speed ti
     const int nRun = pTxt->wRunAnimSpeed;
     const int16_t nSavedSpeed = pUnit->nAnimSpeed;
     const int nSavedMode = Mode(pUnit);
-    const int32_t nSavedVelocity = SE::GetUnitStat(pUnit, UNITSTAT_velocitypercent, 0);
+    const int32_t nSavedVelocity = SE::GetUnitStat(pUnit, STATS_VELOCITYPERCENT, 0);
 
-    SE::SetUnitStat(pUnit, UNITSTAT_velocitypercent, 150, 0);
-    REQUIRE(D2cStat(pUnit, UNITSTAT_velocitypercent) == 150);
+    SE::SetUnitStat(pUnit, STATS_VELOCITYPERCENT, 150, 0);
+    REQUIRE(D2cStat(pUnit, STATS_VELOCITYPERCENT) == 150);
     SetMode(pUnit, kWalk);
     Units::SetAnimSpeedForMonster(pUnit);
     CHECK(pUnit->nAnimSpeed == nWalk * 150 / 100);
@@ -117,7 +117,7 @@ TEST_CASE("d2common: a monster's walk speed is its monstats walk or run speed ti
     Units::SetAnimSpeedForMonster(pUnit);
     CHECK(pUnit->nAnimSpeed == nRun * 150 / 100);
     // A negative percent would give a negative speed: it stops at 0.
-    SE::SetUnitStat(pUnit, UNITSTAT_velocitypercent, -40, 0);
+    SE::SetUnitStat(pUnit, STATS_VELOCITYPERCENT, -40, 0);
     Units::SetAnimSpeedForMonster(pUnit);
     CHECK(pUnit->nAnimSpeed == 0);
     // Only monsters are touched.
@@ -128,7 +128,7 @@ TEST_CASE("d2common: a monster's walk speed is its monstats walk or run speed ti
     CHECK(pArrow->nAnimSpeed == nArrowSpeed);
     Units::SetAnimSpeedForMonster(nullptr);
 
-    SE::SetUnitStat(pUnit, UNITSTAT_velocitypercent, nSavedVelocity, 0);
+    SE::SetUnitStat(pUnit, STATS_VELOCITYPERCENT, nSavedVelocity, 0);
     SetMode(pUnit, nSavedMode);
     pUnit->nAnimSpeed = nSavedSpeed;
 }
@@ -191,8 +191,8 @@ TEST_CASE("d2common: StoreOwner keeps the owner in the unit and its source-unit 
     CHECK(pUnit->eOwnerType == UNIT_MONSTER);
     CHECK(pUnit->nOwnerGUID == pOwner->dwId);
     CHECK((pUnit->eUnitFlagsEx & UNITFLAGEX_STOREOWNERINFO) != 0);
-    CHECK(D2cStat(pUnit, UNITSTAT_source_unit_type) == UNIT_MONSTER);
-    CHECK((uint32_t)D2cStat(pUnit, UNITSTAT_source_unit_id) == pOwner->dwId);
+    CHECK(D2cStat(pUnit, STATS_SOURCE_UNIT_TYPE) == UNIT_MONSTER);
+    CHECK((uint32_t)D2cStat(pUnit, STATS_SOURCE_UNIT_ID) == pOwner->dwId);
     CHECK(SE::GetStatsByState(pUnit, UNIT_STATE_SOURCEUNIT) != nullptr);
     // No owner: player type, guid 0, the flag, state and its stats gone.
     Units::StoreOwner(pUnit, nullptr);
@@ -200,7 +200,7 @@ TEST_CASE("d2common: StoreOwner keeps the owner in the unit and its source-unit 
     CHECK(pUnit->nOwnerGUID == 0);
     CHECK((pUnit->eUnitFlagsEx & UNITFLAGEX_STOREOWNERINFO) == 0);
     CHECK(SE::GetStatsByState(pUnit, UNIT_STATE_SOURCEUNIT) == nullptr);
-    CHECK(D2cStat(pUnit, UNITSTAT_source_unit_id) == 0);
+    CHECK(D2cStat(pUnit, STATS_SOURCE_UNIT_ID) == 0);
     Units::StoreOwner(nullptr, nullptr);
 }
 

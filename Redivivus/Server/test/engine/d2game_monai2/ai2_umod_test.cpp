@@ -127,11 +127,11 @@ TEST_CASE("ai2 umod: the poison death leaves one corpse poison cloud") {
     REQUIRE(f.Ok());
     UNIT * pMon = f.Spawn(kSkeleton, 4, 0, 0x2a03);
     REQUIRE(pMon != nullptr);
-    // DeathPoisonCloud (0x005a2c20): one MISSILE_Corpsepoisoncloud at the unit, its level the
+    // DeathPoisonCloud (0x005a2c20): one MISSILE_CORPSEPOISONCLOUD at the unit, its level the
     // unit's.
-    CHECK(MissilesOf(pMon, MISSILE_Corpsepoisoncloud) == 0);
+    CHECK(MissilesOf(pMon, MISSILE_CORPSEPOISONCLOUD) == 0);
     D2Game::Monsters::DeathPoisonCloud(f.Game(), pMon, 10, 1);
-    CHECK(MissilesOf(pMon, MISSILE_Corpsepoisoncloud) == 1);
+    CHECK(MissilesOf(pMon, MISSILE_CORPSEPOISONCLOUD) == 1);
 }
 
 TEST_CASE("ai2 umod: the kill-self handler kills a free monster, waits while it is uninterruptable") {
@@ -174,7 +174,7 @@ TEST_CASE("ai2 umod: a slain monster with the after-death modifier rises at most
     pMon = FindMonster(nGuid);
     REQUIRE(pMon != nullptr);
     REQUIRE(Mode(pMon) == MMODE_DEAD);
-    // A dead, consumable, neutral-aligned corpse on a free tile casts SKILL_SelfResurrect and counts
+    // A dead, consumable, neutral-aligned corpse on a free tile casts SKILL_SELFRESURRECT and counts
     // the rise in AI argument 1.
     D2Game::Monsters::SelfResurrect(f.Game(), pMon, 0, 0);
     CHECK(D2Game::Ai::AiGeneral::GetAiArgument(pMon, 1) == 1);

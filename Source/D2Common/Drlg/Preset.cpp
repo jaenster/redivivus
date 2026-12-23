@@ -2081,7 +2081,7 @@ void __fastcall InitRoomEx(DRLG_LEVEL * pLevel) {
       pVisLevels = (eD2LevelId*)DrlgRoom::GetVisArrayFromLevelId(pLevel->ptDrlg, eLevelId);
       nVisIndex = 0;
       do {
-        if (pVisLevels[nVisIndex] != LEVEL_None) {
+        if (pVisLevels[nVisIndex] != LEVEL_ID_NONE) {
           pAdjacentLevel = GetLevelAndAlloc(pLevel->ptDrlg, pVisLevels[nVisIndex]);
           if (!pAdjacentLevel->ptRoomFirst) {
             D2Common::Drlg::InitLevel(pAdjacentLevel);

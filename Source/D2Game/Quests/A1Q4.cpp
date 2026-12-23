@@ -859,7 +859,7 @@ void __fastcall AutoCompleteForActIPlayer(::SGAMEDATA * pGame, ::UNIT * pUnit, v
     }
 
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    if (eLevel == LEVEL_None) {
+    if (eLevel == LEVEL_ID_NONE) {
       return;
     }
 
@@ -1148,7 +1148,7 @@ void __fastcall HandleNpcInteraction(::SGAMEDATA * pGame, ::UNIT * pUnit, void *
     }
 
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    if (eLevelId == LEVEL_None) {
+    if (eLevelId == LEVEL_ID_NONE) {
       return;
     }
 
@@ -1299,7 +1299,7 @@ BOOL __fastcall OperateFuncActivateCairnStone(D2ObjectOperateFnArg * pOperation)
     if (ptStonePos.x) {
       int32_t nTargetX = ptStonePos.x + 6;
       int32_t nTargetY = ptStonePos.y - 3;
-      ::UNIT* pMissile = SKILLS::SkillsServer::CreateMissileAtTarget(pOperation->sArg.pGame, pOperation->hPlayer, SKILL_Attack, 1, MISSILE_Cairnstones, nTargetX, nTargetY);
+      ::UNIT* pMissile = SKILLS::SkillsServer::CreateMissileAtTarget(pOperation->sArg.pGame, pOperation->hPlayer, SKILL_ATTACK, 1, MISSILE_CAIRNSTONES, nTargetX, nTargetY);
       if (pMissile) {
         ROOM* pMissileRoom = D2Common::Units::UnitGetRoom(pMissile);
         D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(pMissileRoom, 0);

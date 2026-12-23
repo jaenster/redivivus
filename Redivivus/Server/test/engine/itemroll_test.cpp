@@ -220,7 +220,7 @@ std::vector<ItemProbe> * gpProbe = nullptr;
 void ProbeItem(const std::string & sLine, UNIT * pItem) {
     ItemProbe t;
     t.sLine = sLine;
-    t.bIndestructibleStat = D2Common::Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_item_indesctructible, 0) > 0;
+    t.bIndestructibleStat = D2Common::Stats::StatsEx::StatsGetCurrentStat(pItem, STATS_ITEM_INDESCTRUCTIBLE, 0) > 0;
     t.nMaxDurability = D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pItem);
     const D2ItemsTxt * pTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(pItem->nClassId);
     const bool bDurableBase = pTxt && !pTxt->bNoDurability && pTxt->bDurability;
@@ -720,8 +720,8 @@ void RunCase(const ItemCase & c, std::vector<std::string> & lines) {
         }
         case ItemCase::kTreasureClass: {
             ResetGameRolls(c.nGameSeed, c.nDifficulty);
-            D2Game::GAME::Server::SetStat(gEngine.pVictim, UNITSTAT_level, c.nLevel);
-            D2Game::GAME::Server::SetStat(gEngine.pAttacker, UNITSTAT_item_magicbonus, c.nMagicFind);
+            D2Game::GAME::Server::SetStat(gEngine.pVictim, STATS_LEVEL, c.nLevel);
+            D2Game::GAME::Server::SetStat(gEngine.pAttacker, STATS_ITEM_MAGICBONUS, c.nMagicFind);
             D2Common::Seed::InitSeedParam666(&gEngine.pVictim->sSeed, (int32_t)c.nVictimSeed);
             UNIT * aDrops[16] = {};
             int nDrops = 0;
@@ -1154,7 +1154,7 @@ Libd2Item FromTree(UNIT * pItem) {
         t.nSockets = (int)CItems::GetSocketsCount(pItem);
         t.nEthereal = (CItems::GetItemDataD2ItemFlag(pItem) & ITEM_FLAG_ETHEREAL) ? 1 : 0;
     }
-    t.nQuantity = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pItem, bGold ? UNITSTAT_gold : UNITSTAT_quantity, 0);
+    t.nQuantity = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pItem, bGold ? STATS_GOLD : STATS_QUANTITY, 0);
     return t;
 }
 
@@ -1223,8 +1223,8 @@ TEST_CASE("libd2: the clean-room item port rolls the drops this tree rolls" * do
                     tCase.sKey = szCaseKey;
                     treeCases.push_back(tCase);
                     ResetGameRolls(nSeed ^ 0x5eed, 0);
-                    D2Game::GAME::Server::SetStat(gEngine.pVictim, UNITSTAT_level, nLevel);
-                    D2Game::GAME::Server::SetStat(gEngine.pAttacker, UNITSTAT_item_magicbonus, nMagicFind);
+                    D2Game::GAME::Server::SetStat(gEngine.pVictim, STATS_LEVEL, nLevel);
+                    D2Game::GAME::Server::SetStat(gEngine.pAttacker, STATS_ITEM_MAGICBONUS, nMagicFind);
                     D2Common::Seed::InitSeedParam666(&gEngine.pVictim->sSeed, (int32_t)nSeed);
                     UNIT * aDrops[16] = {};
                     int nDrops = 0;

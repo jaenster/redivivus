@@ -277,8 +277,8 @@ TEST_CASE("monai: each fighting summon attacks a hostile monster beside its owne
         // against a level 7 zombie with 35 defense hits about one swing in twenty (the to-hit
         // formula 2*AR/(AR+DEF) * alvl/(alvl+dlvl), floored at 5%), so 400 frames could still miss:
         // a level 1 foe without defense is hit at the 95% cap.
-        D2Common::Stats::StatsEx::SetUnitStat(pFoe, UNITSTAT_level, 1, 0);
-        D2Common::Stats::StatsEx::SetUnitStat(pFoe, UNITSTAT_armorclass, 0, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(pFoe, STATS_LEVEL, 1, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(pFoe, STATS_ARMORCLASS, 0, 0);
         D2Common::Seed::InitSeedParam666(&tArena.Player()->sSeed, (int32_t)(0x8700 + t.nSkill));
         D2Common::Seed::InitSeedParam666(&pFoe->sSeed, (int32_t)(0x8800 + t.nSkill));
         for (UNIT * p : PetsOf(tArena.Player())) {
@@ -293,7 +293,7 @@ TEST_CASE("monai: each fighting summon attacks a hostile monster beside its owne
             }
             UNIT * p = FindMonsterOrNull(nFoe);
             REQUIRE(p != nullptr);
-            nLost += kSturdyHp - Stat(p, UNITSTAT_hitpoints);
+            nLost += kSturdyHp - Stat(p, STATS_HITPOINTS);
             MakeSturdy(p);
         }
         // Wolves, bear, golems, raven, valkyrie and shadows take the nearest hostile of their owner as
@@ -341,7 +341,7 @@ TEST_CASE("monai: each assassin trap set beside a hostile monster damages it") {
             tArena.Run(1);
             UNIT * p = FindMonsterOrNull(nFoe);
             REQUIRE(p != nullptr);
-            nLost += kSturdyHp - Stat(p, UNITSTAT_hitpoints);
+            nLost += kSturdyHp - Stat(p, STATS_HITPOINTS);
             MakeSturdy(p);
         }
         CHECK(nLost > 0);

@@ -116,7 +116,7 @@ TEST_CASE("msg4: the page-handler item list restores grid, body and socket items
         TestPlayer tSource(0, "Msg4ListSrc");
         REQUIRE(tSource.Ok());
         UNIT * pUnit = tSource.pUnit;
-        It::SetStat(pUnit, UNITSTAT_level, 30);
+        It::SetStat(pUnit, STATS_LEVEL, 30);
         UNIT * pRing = It::GiveItem(pUnit, "rin", 5, 2, false, QUALITY_MAGIC);
         REQUIRE(pRing != nullptr);
         UNIT * pCap = It::WearItem(pUnit, "cap", INVBODYLOC_HEAD);

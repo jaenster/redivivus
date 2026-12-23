@@ -24,10 +24,10 @@ void Own(Field & f, UNIT * p) {
 }
 
 void Wound(UNIT * p, int nPercent) {
-    const int nMax = Stat(p, UNITSTAT_maxhp);
+    const int nMax = Stat(p, STATS_MAXHP);
     if (nMax > 0) {
         const int32_t n = (int32_t)((int64_t)nMax * nPercent / 100);
-        D2Common::Stats::StatsEx::SetUnitStat(p, UNITSTAT_hitpoints, n < 0x100 ? 0x100 : n, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(p, STATS_HITPOINTS, n < 0x100 ? 0x100 : n, 0);
     }
 }
 
@@ -43,7 +43,7 @@ Outcome Fight(Field & f, UNIT * pPet, int nFrames, int nLife, uint32_t nSeed) {
     const uint32_t nPet = pPet->dwId;
     UNIT * pFoe = f.Spawn(0, 4, 3, nSeed);
     const uint32_t nFoe = pFoe ? pFoe->dwId : 0;
-    const int nFoeMax = pFoe ? Stat(pFoe, UNITSTAT_maxhp) : 0;
+    const int nFoeMax = pFoe ? Stat(pFoe, STATS_MAXHP) : 0;
     for (int i = 0; i < nFrames; i++) {
         UNIT * p = FindMonster(nPet);
         if (!p) {
@@ -62,9 +62,9 @@ Outcome Fight(Field & f, UNIT * pPet, int nFrames, int nLife, uint32_t nSeed) {
         t.bSound = t.bSound && D2Common::Units::UnitGetRoom(p) != nullptr;
         UNIT * q = nFoe ? FindMonster(nFoe) : nullptr;
         if (q) {
-            t.bFoeHurt = t.bFoeHurt || UnitIsDead(q) || Stat(q, UNITSTAT_hitpoints) < nFoeMax;
+            t.bFoeHurt = t.bFoeHurt || UnitIsDead(q) || Stat(q, STATS_HITPOINTS) < nFoeMax;
             // Kept alive so the pet always has a target.
-            D2Common::Stats::StatsEx::SetUnitStat(q, UNITSTAT_hitpoints, nFoeMax, 0);
+            D2Common::Stats::StatsEx::SetUnitStat(q, STATS_HITPOINTS, nFoeMax, 0);
         }
     }
     return t;

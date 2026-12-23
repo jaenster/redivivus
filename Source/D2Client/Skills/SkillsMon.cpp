@@ -1150,7 +1150,7 @@ BOOL __fastcall CltStFuncClearSkillFlags(::UNIT * pUnit, eD2Skills eSkill, int32
     return 1;
 }
 
-// Client-side per-frame do-function for monster charge skills. Checks frame progress against skill Param thresholds: if target is adjacent at Param[3] it snaps the charge to the contact animation; if at Param[2] it calculates and applies velocity (scaled by UNITSTAT_velocitypercent) and sets PATH_TYPE 1; at Param[3] end it transitions to the next sequence frame. Returns TRUE while the charge is still in progress.
+// Client-side per-frame do-function for monster charge skills. Checks frame progress against skill Param thresholds: if target is adjacent at Param[3] it snaps the charge to the contact animation; if at Param[2] it calculates and applies velocity (scaled by STATS_VELOCITYPERCENT) and sets PATH_TYPE 1; at Param[3] end it transitions to the next sequence frame. Returns TRUE while the charge is still in progress.
 // @sourcefile .\SKILLS\SkillsMon.cpp
 // 1.14d mac: 0008e65b
 BOOL __fastcall CltDoFuncMonChargeAnim(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
@@ -1206,7 +1206,7 @@ BOOL __fastcall CltDoFuncMonChargeAnim(::UNIT * pUnit, eD2Skills eSkill, int32_t
           nDist = 0x100;
         }
 
-        nPercent = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_velocitypercent, 0);
+        nPercent = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_VELOCITYPERCENT, 0);
         nLine = 0x466;
         szFile = ".\\SKILLS\\SkillsMon.cpp";
         D2Common::PATH::DynamicPath::SetVelocities(pDynamicPath, D2Common::DATATBLS::DataTbls::D2ApplyPercent(nDist, nPercent, 100), szFile, nLine);
@@ -1647,7 +1647,7 @@ BOOL __fastcall CltDoFuncMonQueenDeath(::UNIT * pUnit, eD2Skills eSkill, int32_t
     return 1;
 }
 
-// Client do-func that creates a MISSILE_Cursecenter missile at the target position, then configures it with cltmissileb as the stream missile ID and aurarangecalc as the stream range. Used for monster curse auras that project a centered streaming effect over a skill-level-scaled radius. Sets UNITFLAG_SKSRVDOFUNC on success.
+// Client do-func that creates a MISSILE_CURSECENTER missile at the target position, then configures it with cltmissileb as the stream missile ID and aurarangecalc as the stream range. Used for monster curse auras that project a centered streaming effect over a skill-level-scaled radius. Sets UNITFLAG_SKSRVDOFUNC on success.
 // 1.14d mac: 0008f2f2
 BOOL __fastcall CltDoFuncMonCurseCenterStreamRange(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillArgStrc sSkillArg;
@@ -1679,7 +1679,7 @@ BOOL __fastcall CltDoFuncMonCurseCenterStreamRange(::UNIT * pUnit, eD2Skills eSk
     sSkillArg.nY = nTargetY;
     sSkillArg.eSkillNo = eSkill;
     sSkillArg.nSkillLevel = nSkillLvl;
-    sSkillArg.nMissileTxtNo = MISSILE_Cursecenter;
+    sSkillArg.nMissileTxtNo = MISSILE_CURSECENTER;
     ::UNIT* pCurseMissile = UNIT::Missile::CreateMissile(&sSkillArg);
     if (pCurseMissile) {
       D2Common::Units::Missile::SetStreamMissile(pCurseMissile, nStreamMissile);
@@ -1695,8 +1695,8 @@ BOOL __fastcall CltDoFuncMonCurseCenterStreamRange(::UNIT * pUnit, eD2Skills eSk
 BOOL __fastcall CltStFuncCastHellMeteorMissiles(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     int nPosY;
     int32_t nPosX;
-    ::UNIT* pMissileDown = Skills::CastAttackWithDistanceCheck(pUnit, MISSILE_Hellmeteordown, eSkill, nSkillLvl);
-    ::UNIT* pMissileBall = Skills::CastAttackWithDistanceCheck(pUnit, MISSILE_Hellmeteorball, eSkill, nSkillLvl);
+    ::UNIT* pMissileDown = Skills::CastAttackWithDistanceCheck(pUnit, MISSILE_HELLMETEORDOWN, eSkill, nSkillLvl);
+    ::UNIT* pMissileBall = Skills::CastAttackWithDistanceCheck(pUnit, MISSILE_HELLMETEORBALL, eSkill, nSkillLvl);
     UNIT_TYPE eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nPosY = pUnit->pPath.pStaticPath->nPosY;
@@ -1715,7 +1715,7 @@ BOOL __fastcall CltStFuncCastHellMeteorMissiles(::UNIT * pUnit, eD2Skills eSkill
       nPosX = 0;
     }
 
-    ::UNIT* pMissileUp = UNIT::Missile::CastAttack(pUnit, MISSILE_Hellmeteorup, nPosX, nPosY, eSkill, nSkillLvl);
+    ::UNIT* pMissileUp = UNIT::Missile::CastAttack(pUnit, MISSILE_HELLMETEORUP, nPosX, nPosY, eSkill, nSkillLvl);
     eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nPosY = pUnit->pPath.pStaticPath->nPosY;
@@ -1734,7 +1734,7 @@ BOOL __fastcall CltStFuncCastHellMeteorMissiles(::UNIT * pUnit, eD2Skills eSkill
       nPosX = 0;
     }
 
-    ::UNIT* pMissileBall2 = UNIT::Missile::CastAttack(pUnit, MISSILE_Hellmeteorball, nPosX, nPosY, eSkill, nSkillLvl);
+    ::UNIT* pMissileBall2 = UNIT::Missile::CastAttack(pUnit, MISSILE_HELLMETEORBALL, nPosX, nPosY, eSkill, nSkillLvl);
     eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nPosY = pUnit->pPath.pStaticPath->nPosY;
@@ -1753,7 +1753,7 @@ BOOL __fastcall CltStFuncCastHellMeteorMissiles(::UNIT * pUnit, eD2Skills eSkill
       nPosX = 0;
     }
 
-    ::UNIT* pMissileLaunch2 = UNIT::Missile::CastAttack(pUnit, MISSILE_Hellmeteorlaunch2, nPosX, nPosY, eSkill, nSkillLvl);
+    ::UNIT* pMissileLaunch2 = UNIT::Missile::CastAttack(pUnit, MISSILE_HELLMETEORLAUNCH2, nPosX, nPosY, eSkill, nSkillLvl);
     eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nPosY = pUnit->pPath.pStaticPath->nPosY;
@@ -1772,7 +1772,7 @@ BOOL __fastcall CltStFuncCastHellMeteorMissiles(::UNIT * pUnit, eD2Skills eSkill
       nPosX = 0;
     }
 
-    ::UNIT* pMissileLaunch1 = UNIT::Missile::CastAttack(pUnit, MISSILE_Hellmeteorlaunch1, nPosX, nPosY, eSkill, nSkillLvl);
+    ::UNIT* pMissileLaunch1 = UNIT::Missile::CastAttack(pUnit, MISSILE_HELLMETEORLAUNCH1, nPosX, nPosY, eSkill, nSkillLvl);
     if (pMissileUp) {
       Engine::Particle::SetOffsetVector(pMissileUp, 0, 0, 0xf, 1);
     }
@@ -1889,7 +1889,7 @@ BOOL __fastcall CltDoFuncMonArrowModifierCreateMissile(::UNIT * pUnit, eD2Skills
     }
 
     eMissilesId eArrowMissile = D2Common::Skills::GetArrowModifierSkill(pUnit, &nSkillLvl);
-    if (eArrowMissile != MISSILE_Arrow && eArrowMissile != MISSILE_Bolt) {
+    if (eArrowMissile != MISSILE_ARROW && eArrowMissile != MISSILE_BOLT) {
       if (D2Common::DATATBLS::MissileTbls::GetMissleByIdInline(eArrowMissile)) {
         Skills::CreateMissileAtSkillTarget(pUnit, eArrowMissile, eSkill, nSkillLvl);
         return 1;
@@ -1912,13 +1912,13 @@ BOOL __fastcall CltDoFuncMonArrowModifierCreateMissile(::UNIT * pUnit, eD2Skills
     return 1;
 }
 
-// Client-side handler that spawns a Spider Lay (web) missile for a spider monster. Requires a valid dynamic path with non-zero 8-flags (direction). Reads the unit's SpiderLay skill level, determines the unit's facing direction via UpdateDirection+GetGfxOffsetTable2, looks up a fixed per-direction offset table to offset the spawn point, rejects town rooms, then fires MISSILE_Spidergoolay via MakeMissile with nFlags=0x25, playing SOUND_SORCERESS_ENERGYSHIELD_HIT_3 on success.
+// Client-side handler that spawns a Spider Lay (web) missile for a spider monster. Requires a valid dynamic path with non-zero 8-flags (direction). Reads the unit's SpiderLay skill level, determines the unit's facing direction via UpdateDirection+GetGfxOffsetTable2, looks up a fixed per-direction offset table to offset the spawn point, rejects town rooms, then fires MISSILE_SPIDERGOOLAY via MakeMissile with nFlags=0x25, playing ESOUND_SORCERESS_ENERGYSHIELD_HIT_3 on success.
 // 1.14d mac: 0008fb8d
 ::UNIT * __fastcall CltCreateSpiderLay(::UNIT * pUnit) {
     ::UNIT* pMissile = nullptr;
     D2DynamicPathStrc* pPath = pUnit->pPath.pDynamicPath;
     if (pPath && D2Common::PATH::Path::Get8FlagsFromDynamicPath(pPath)) {
-      int32_t nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, D2Common::Skills::GetSkillByEnum(pUnit, SKILL_SpiderLay), 1);
+      int32_t nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, D2Common::Skills::GetSkillByEnum(pUnit, SKILL_SPIDERLAY), 1);
       ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
       int32_t nUnitX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
       int32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
@@ -1948,9 +1948,9 @@ BOOL __fastcall CltDoFuncMonArrowModifierCreateMissile(::UNIT * pUnit, eD2Skills
         sSkillArg.nUnitY = nSpawnY + nOffsetY * 2;
         sSkillArg.nVelocityOverride = 3;
         sSkillArg.nSkillLevel = nSkillLevel;
-        sSkillArg.nMissileTxtNo = MISSILE_Spidergoolay;
+        sSkillArg.nMissileTxtNo = MISSILE_SPIDERGOOLAY;
         pMissile = UNIT::Missile::CreateMissile(&sSkillArg);
-        Sound::SoundPlaySound(SOUND_SORCERESS_ENERGYSHIELD_HIT_3, pUnit, 0, 0, 0);
+        Sound::SoundPlaySound(ESOUND_SORCERESS_ENERGYSHIELD_HIT_3, pUnit, 0, 0, 0);
       }
     }
 

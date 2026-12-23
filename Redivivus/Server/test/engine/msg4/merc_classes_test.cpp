@@ -87,9 +87,9 @@ struct MercPlayer {
         Save::Seal(aImage);
         pPlayer.reset(new TestPlayer(aImage.data(), (uint32_t)aImage.size(), 4, "Msg4Merc"));
         if (pPlayer->Ok()) {
-            pMerc = Pets::GetUnitPetByTypeId(pGame, pPlayer->pUnit, PETTYPE_hireable, 0);
-            StatsEx::SetUnitStat(pPlayer->pUnit, UNITSTAT_strength, 200, 0);
-            StatsEx::SetUnitStat(pPlayer->pUnit, UNITSTAT_dexterity, 200, 0);
+            pMerc = Pets::GetUnitPetByTypeId(pGame, pPlayer->pUnit, EPETTYPE_HIREABLE, 0);
+            StatsEx::SetUnitStat(pPlayer->pUnit, STATS_STRENGTH, 200, 0);
+            StatsEx::SetUnitStat(pPlayer->pUnit, STATS_DEXTERITY, 200, 0);
             pPlayer->Drain();
         }
     }

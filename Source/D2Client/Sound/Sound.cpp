@@ -173,10 +173,10 @@ float __stdcall GetRainIntensity() {
 }
 
 void __stdcall ClearSoundReferenceCounts() {
-    ESOUND eSound = SOUND_ALKOR_ACT3_Q5_EARLY_VA;
+    ESOUND eSound = ESOUND_ALKOR_ACT3_Q5_EARLY_VA;
     do {
       SoundHdr::ClearReferenceCounts(eSound);
-      eSound += SOUND_CURSOR_BUTTON_CLICK;
+      eSound += ESOUND_CURSOR_BUTTON_CLICK;
     } while ((int)eSound < 0xb3d);
 }
 
@@ -220,11 +220,11 @@ void __fastcall UpdateEnvironmentAmbience(int32_t nTick) {
     }
 
     eD2LevelId eLevelId = SoundHdr::GetCurrentLevelId();
-    if (eLevelId == LEVEL_None) {
+    if (eLevelId == LEVEL_ID_NONE) {
       return;
     }
 
-    ESOUND eAmbience = SOUND_NONE;
+    ESOUND eAmbience = ESOUND_NONE;
     int32_t nEventSoundId = 0;
     int nRainVolume = 0;
     BOOL bNight;
@@ -283,7 +283,7 @@ void __fastcall UpdateEnvironmentAmbience(int32_t nTick) {
           gnSoundChannelIndex = eAmbience;
         } else {
           gnActiveSoundChannelCount = 0;
-          gnSoundChannelIndex = SOUND_NONE;
+          gnSoundChannelIndex = ESOUND_NONE;
         }
       }
     }
@@ -344,7 +344,7 @@ void __fastcall UpdateEnvironmentAmbience(int32_t nTick) {
     if (eLevelId != gnAmbienceLevelId) {
       int nMaterial1 = pSoundEnvLine->Material_1;
       int nMaterial2 = pSoundEnvLine->Material_2;
-      for (int nSound = SOUND_ALKOR_ACT3_Q5_EARLY_VA; nSound < 0xb3d; nSound += 4) {
+      for (int nSound = ESOUND_ALKOR_ACT3_Q5_EARLY_VA; nSound < 0xb3d; nSound += 4) {
         SoundHdr::ClearReferenceCounts(nSound);
       }
 

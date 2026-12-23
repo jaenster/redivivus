@@ -271,577 +271,577 @@ static void __stdcall sBuildStatListDesc(::UNIT * pUnit, D2StatListExStrc * pSta
     static int gnSkillStatListDescCount = 0x8f; D2_STATIC_GUARD(gnSkillStatListDescCount, "D2Client::UI::SkillDesc::sBuildStatListDesc::gnSkillStatListDescCount");
     static eD2UnitStat gnSkillDescLayoutA[572] = {
     (eD2UnitStat)-1,
-    UNITSTAT_vitality,
-    UNITSTAT_strength,
-    UNITSTAT_strength,
-    UNITSTAT_item_req_percent,
-    UNITSTAT_statpts,
+    STATS_VITALITY,
+    STATS_STRENGTH,
+    STATS_STRENGTH,
+    STATS_ITEM_REQ_PERCENT,
+    STATS_STATPTS,
     231476684,
-    UNITSTAT_dexterity,
-    UNITSTAT_item_replenish_durability,
-    UNITSTAT_maxstamina,
+    STATS_DEXTERITY,
+    STATS_ITEM_REPLENISH_DURABILITY,
+    STATS_MAXSTAMINA,
     1392071417,
-    UNITSTAT_strength,
-    UNITSTAT_item_replenish_quantity,
-    UNITSTAT_vitality,
+    STATS_STRENGTH,
+    STATS_ITEM_REPLENISH_QUANTITY,
+    STATS_VITALITY,
     1392202491,
-    UNITSTAT_strength,
-    UNITSTAT_item_maxdurability_percent,
-    UNITSTAT_dexterity,
+    STATS_STRENGTH,
+    STATS_ITEM_MAXDURABILITY_PERCENT,
+    STATS_DEXTERITY,
     229838259,
-    UNITSTAT_dexterity,
-    UNITSTAT_item_extra_stack,
-    UNITSTAT_vitality,
+    STATS_DEXTERITY,
+    STATS_ITEM_EXTRA_STACK,
+    STATS_VITALITY,
     1391940343,
-    UNITSTAT_strength,
-    UNITSTAT_item_throwable,
-    UNITSTAT_vitality,
+    STATS_STRENGTH,
+    STATS_ITEM_THROWABLE,
+    STATS_VITALITY,
     234294775,
-    UNITSTAT_strength,
-    UNITSTAT_item_lightradius,
-    UNITSTAT_energy,
+    STATS_STRENGTH,
+    STATS_ITEM_LIGHTRADIUS,
+    STATS_ENERGY,
     231345610,
-    UNITSTAT_energy,
-    UNITSTAT_item_find_magic_perlevel,
-    UNITSTAT_maxhp,
+    STATS_ENERGY,
+    STATS_ITEM_FIND_MAGIC_PERLEVEL,
+    STATS_MAXHP,
     723069721,
-    UNITSTAT_energy,
-    UNITSTAT_item_magicbonus,
-    UNITSTAT_dexterity,
+    STATS_ENERGY,
+    STATS_ITEM_MAGICBONUS,
+    STATS_DEXTERITY,
     723069721,
-    UNITSTAT_energy,
-    UNITSTAT_item_find_gold_perlevel,
-    UNITSTAT_maxhp,
+    STATS_ENERGY,
+    STATS_ITEM_FIND_GOLD_PERLEVEL,
+    STATS_MAXHP,
     723004184,
-    UNITSTAT_energy,
-    UNITSTAT_item_goldbonus,
-    UNITSTAT_dexterity,
+    STATS_ENERGY,
+    STATS_ITEM_GOLDBONUS,
+    STATS_DEXTERITY,
     723004184,
-    UNITSTAT_energy,
-    UNITSTAT_item_damagetomana,
-    UNITSTAT_dexterity,
+    STATS_ENERGY,
+    STATS_ITEM_DAMAGETOMANA,
+    STATS_DEXTERITY,
     232328665,
-    UNITSTAT_energy,
-    UNITSTAT_item_thorns_perlevel,
-    UNITSTAT_maxmana,
+    STATS_ENERGY,
+    STATS_ITEM_THORNS_PERLEVEL,
+    STATS_MAXMANA,
     228986278,
-    UNITSTAT_dexterity,
-    UNITSTAT_item_attackertakeslightdamage,
-    UNITSTAT_vitality,
+    STATS_DEXTERITY,
+    STATS_ITEM_ATTACKERTAKESLIGHTDAMAGE,
+    STATS_VITALITY,
     231607758,
-    UNITSTAT_dexterity,
-    UNITSTAT_item_attackertakesdamage,
-    UNITSTAT_vitality,
+    STATS_DEXTERITY,
+    STATS_ITEM_ATTACKERTAKESDAMAGE,
+    STATS_VITALITY,
     228986278,
-    UNITSTAT_dexterity,
-    UNITSTAT_item_healafterdemonkill,
-    UNITSTAT_energy,
+    STATS_DEXTERITY,
+    STATS_ITEM_HEALAFTERDEMONKILL,
+    STATS_ENERGY,
     236129811,
-    UNITSTAT_energy,
-    UNITSTAT_item_manaafterkill,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_ITEM_MANAAFTERKILL,
+    STATS_ENERGY,
     234622460,
-    UNITSTAT_energy,
-    UNITSTAT_item_reanimate,
-    UNITSTAT_dexterity,
+    STATS_ENERGY,
+    STATS_ITEM_REANIMATE,
+    STATS_DEXTERITY,
     723331869,
-    UNITSTAT_energy,
-    UNITSTAT_item_poisonlengthresist,
-    UNITSTAT_dexterity,
+    STATS_ENERGY,
+    STATS_ITEM_POISONLENGTHRESIST,
+    STATS_DEXTERITY,
     232132054,
-    UNITSTAT_dexterity,
-    UNITSTAT_item_halffreezeduration,
-    UNITSTAT_vitality,
+    STATS_DEXTERITY,
+    STATS_ITEM_HALFFREEZEDURATION,
+    STATS_VITALITY,
     232656350,
-    UNITSTAT_strength,
-    UNITSTAT_item_cannotbefrozen,
-    UNITSTAT_vitality,
+    STATS_STRENGTH,
+    STATS_ITEM_CANNOTBEFROZEN,
+    STATS_VITALITY,
     235933200,
-    UNITSTAT_strength,
-    UNITSTAT_magic_damage_reduction,
-    UNITSTAT_vitality,
+    STATS_STRENGTH,
+    STATS_MAGIC_DAMAGE_REDUCTION,
+    STATS_VITALITY,
     230559166,
-    UNITSTAT_dexterity,
-    UNITSTAT_normal_damage_reduction,
-    UNITSTAT_vitality,
+    STATS_DEXTERITY,
+    STATS_NORMAL_DAMAGE_REDUCTION,
+    STATS_VITALITY,
     230624703,
-    UNITSTAT_dexterity,
-    UNITSTAT_item_absorbcold_percent,
-    UNITSTAT_dexterity,
+    STATS_DEXTERITY,
+    STATS_ITEM_ABSORBCOLD_PERCENT,
+    STATS_DEXTERITY,
     235081219,
-    UNITSTAT_dexterity,
-    UNITSTAT_item_absorblight_percent,
-    UNITSTAT_dexterity,
+    STATS_DEXTERITY,
+    STATS_ITEM_ABSORBLIGHT_PERCENT,
+    STATS_DEXTERITY,
     234819071,
-    UNITSTAT_dexterity,
-    UNITSTAT_item_absorbfire_percent,
-    UNITSTAT_dexterity,
+    STATS_DEXTERITY,
+    STATS_ITEM_ABSORBFIRE_PERCENT,
+    STATS_DEXTERITY,
     234687997,
-    UNITSTAT_dexterity,
-    UNITSTAT_item_absorbmagic_percent,
-    UNITSTAT_dexterity,
+    STATS_DEXTERITY,
+    STATS_ITEM_ABSORBMAGIC_PERCENT,
+    STATS_DEXTERITY,
     234950145,
-    UNITSTAT_dexterity,
-    UNITSTAT_item_absorb_ltng_perlevel,
-    UNITSTAT_hitpoints,
+    STATS_DEXTERITY,
+    STATS_ITEM_ABSORB_LTNG_PERLEVEL,
+    STATS_HITPOINTS,
     658384702,
-    UNITSTAT_energy,
-    UNITSTAT_item_absorblight,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_ITEM_ABSORBLIGHT,
+    STATS_ENERGY,
     234884608,
-    UNITSTAT_energy,
-    UNITSTAT_item_absorb_cold_perlevel,
-    UNITSTAT_hitpoints,
+    STATS_ENERGY,
+    STATS_ITEM_ABSORB_COLD_PERLEVEL,
+    STATS_HITPOINTS,
     235146756,
-    UNITSTAT_energy,
-    UNITSTAT_item_absorbcold,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_ITEM_ABSORBCOLD,
+    STATS_ENERGY,
     235146756,
-    UNITSTAT_energy,
-    UNITSTAT_item_absorb_fire_perlevel,
-    UNITSTAT_hitpoints,
+    STATS_ENERGY,
+    STATS_ITEM_ABSORB_FIRE_PERLEVEL,
+    STATS_HITPOINTS,
     234753534,
-    UNITSTAT_energy,
-    UNITSTAT_item_absorbfire,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_ITEM_ABSORBFIRE,
+    STATS_ENERGY,
     234753534,
-    UNITSTAT_energy,
-    UNITSTAT_item_absorbmagic,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_ITEM_ABSORBMAGIC,
+    STATS_ENERGY,
     235015682,
-    UNITSTAT_energy,
-    UNITSTAT_item_resist_pois_perlevel,
-    UNITSTAT_maxhp,
+    STATS_ENERGY,
+    STATS_ITEM_RESIST_POIS_PERLEVEL,
+    STATS_MAXHP,
     228461982,
-    UNITSTAT_dexterity,
-    UNITSTAT_poisonresist,
-    UNITSTAT_statpts,
+    STATS_DEXTERITY,
+    STATS_POISONRESIST,
+    STATS_STATPTS,
     228461982,
-    UNITSTAT_dexterity,
-    UNITSTAT_item_resist_ltng_perlevel,
-    UNITSTAT_maxhp,
+    STATS_DEXTERITY,
+    STATS_ITEM_RESIST_LTNG_PERLEVEL,
+    STATS_MAXHP,
     228330908,
-    UNITSTAT_dexterity,
-    UNITSTAT_lightresist,
-    UNITSTAT_statpts,
+    STATS_DEXTERITY,
+    STATS_LIGHTRESIST,
+    STATS_STATPTS,
     228330908,
-    UNITSTAT_dexterity,
-    UNITSTAT_item_resist_cold_perlevel,
-    UNITSTAT_maxhp,
+    STATS_DEXTERITY,
+    STATS_ITEM_RESIST_COLD_PERLEVEL,
+    STATS_MAXHP,
     228265371,
-    UNITSTAT_dexterity,
-    UNITSTAT_coldresist,
-    UNITSTAT_statpts,
+    STATS_DEXTERITY,
+    STATS_COLDRESIST,
+    STATS_STATPTS,
     228265371,
-    UNITSTAT_dexterity,
-    UNITSTAT_item_resist_fire_perlevel,
-    UNITSTAT_maxhp,
+    STATS_DEXTERITY,
+    STATS_ITEM_RESIST_FIRE_PERLEVEL,
+    STATS_MAXHP,
     228199834,
-    UNITSTAT_dexterity,
-    UNITSTAT_fireresist,
-    UNITSTAT_statpts,
+    STATS_DEXTERITY,
+    STATS_FIRERESIST,
+    STATS_STATPTS,
     228199834,
-    UNITSTAT_dexterity,
-    UNITSTAT_magicresist,
-    UNITSTAT_statpts,
+    STATS_DEXTERITY,
+    STATS_MAGICRESIST,
+    STATS_STATPTS,
     228396445,
-    UNITSTAT_dexterity,
-    UNITSTAT_damageresist,
-    UNITSTAT_dexterity,
+    STATS_DEXTERITY,
+    STATS_DAMAGERESIST,
+    STATS_DEXTERITY,
     230624703,
-    UNITSTAT_dexterity,
-    UNITSTAT_maxpoisonresist,
-    UNITSTAT_statpts,
+    STATS_DEXTERITY,
+    STATS_MAXPOISONRESIST,
+    STATS_STATPTS,
     235867663,
-    UNITSTAT_energy,
-    UNITSTAT_maxlightresist,
-    UNITSTAT_statpts,
+    STATS_ENERGY,
+    STATS_MAXLIGHTRESIST,
+    STATS_STATPTS,
     235736589,
-    UNITSTAT_energy,
-    UNITSTAT_maxcoldresist,
-    UNITSTAT_statpts,
+    STATS_ENERGY,
+    STATS_MAXCOLDRESIST,
+    STATS_STATPTS,
     235671052,
-    UNITSTAT_energy,
-    UNITSTAT_maxfireresist,
-    UNITSTAT_statpts,
+    STATS_ENERGY,
+    STATS_MAXFIRERESIST,
+    STATS_STATPTS,
     235605515,
-    UNITSTAT_energy,
-    UNITSTAT_maxmagicresist,
-    UNITSTAT_statpts,
+    STATS_ENERGY,
+    STATS_MAXMAGICRESIST,
+    STATS_STATPTS,
     235802126,
-    UNITSTAT_energy,
-    UNITSTAT_item_regenstamina_perlevel,
-    UNITSTAT_maxhp,
+    STATS_ENERGY,
+    STATS_ITEM_REGENSTAMINA_PERLEVEL,
+    STATS_MAXHP,
     232263128,
-    UNITSTAT_dexterity,
-    UNITSTAT_staminarecoverybonus,
-    UNITSTAT_dexterity,
+    STATS_DEXTERITY,
+    STATS_STAMINARECOVERYBONUS,
+    STATS_DEXTERITY,
     232263128,
-    UNITSTAT_dexterity,
-    UNITSTAT_item_staminadrainpct,
-    UNITSTAT_dexterity,
+    STATS_DEXTERITY,
+    STATS_ITEM_STAMINADRAINPCT,
+    STATS_DEXTERITY,
     656680740,
-    UNITSTAT_energy,
-    UNITSTAT_item_stamina_perlevel,
-    UNITSTAT_hitpoints,
+    STATS_ENERGY,
+    STATS_ITEM_STAMINA_PERLEVEL,
+    STATS_HITPOINTS,
     234497809,
-    UNITSTAT_energy,
-    UNITSTAT_maxstamina,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_MAXSTAMINA,
+    STATS_ENERGY,
     234497809,
-    UNITSTAT_energy,
-    UNITSTAT_manarecoverybonus,
-    UNITSTAT_dexterity,
+    STATS_ENERGY,
+    STATS_MANARECOVERYBONUS,
+    STATS_DEXTERITY,
     232984035,
-    UNITSTAT_dexterity,
-    UNITSTAT_item_mana_perlevel,
-    UNITSTAT_hitpoints,
+    STATS_DEXTERITY,
+    STATS_ITEM_MANA_PERLEVEL,
+    STATS_HITPOINTS,
     227872149,
-    UNITSTAT_energy,
-    UNITSTAT_item_maxmana_percent,
-    UNITSTAT_dexterity,
+    STATS_ENERGY,
+    STATS_ITEM_MAXMANA_PERCENT,
+    STATS_DEXTERITY,
     229772722,
-    UNITSTAT_dexterity,
-    UNITSTAT_maxmana,
-    UNITSTAT_energy,
+    STATS_DEXTERITY,
+    STATS_MAXMANA,
+    STATS_ENERGY,
     227872149,
-    UNITSTAT_energy,
-    UNITSTAT_hpregen,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_HPREGEN,
+    STATS_ENERGY,
     230755766,
-    UNITSTAT_dexterity,
-    UNITSTAT_item_hp_perlevel,
-    UNITSTAT_hitpoints,
+    STATS_DEXTERITY,
+    STATS_ITEM_HP_PERLEVEL,
+    STATS_HITPOINTS,
     228920741,
-    UNITSTAT_energy,
-    UNITSTAT_item_maxhp_percent,
-    UNITSTAT_dexterity,
+    STATS_ENERGY,
+    STATS_ITEM_MAXHP_PERCENT,
+    STATS_DEXTERITY,
     229707185,
-    UNITSTAT_dexterity,
-    UNITSTAT_maxhp,
-    UNITSTAT_energy,
+    STATS_DEXTERITY,
+    STATS_MAXHP,
+    STATS_ENERGY,
     228920741,
-    UNITSTAT_energy,
-    UNITSTAT_item_energy_perlevel,
-    UNITSTAT_hitpoints,
+    STATS_ENERGY,
+    STATS_ITEM_ENERGY_PERLEVEL,
+    STATS_HITPOINTS,
     227806612,
-    UNITSTAT_energy,
-    UNITSTAT_energy,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_ENERGY,
+    STATS_ENERGY,
     227806612,
-    UNITSTAT_energy,
-    UNITSTAT_item_vitality_perlevel,
-    UNITSTAT_hitpoints,
+    STATS_ENERGY,
+    STATS_ITEM_VITALITY_PERLEVEL,
+    STATS_HITPOINTS,
     227741075,
-    UNITSTAT_energy,
-    UNITSTAT_vitality,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_VITALITY,
+    STATS_ENERGY,
     227741075,
-    UNITSTAT_energy,
-    UNITSTAT_item_dexterity_perlevel,
-    UNITSTAT_hitpoints,
+    STATS_ENERGY,
+    STATS_ITEM_DEXTERITY_PERLEVEL,
+    STATS_HITPOINTS,
     227675538,
-    UNITSTAT_energy,
-    UNITSTAT_dexterity,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_DEXTERITY,
+    STATS_ENERGY,
     227675538,
-    UNITSTAT_energy,
-    UNITSTAT_item_strength_perlevel,
-    UNITSTAT_hitpoints,
+    STATS_ENERGY,
+    STATS_ITEM_STRENGTH_PERLEVEL,
+    STATS_HITPOINTS,
     227610001,
-    UNITSTAT_energy,
-    UNITSTAT_strength,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_STRENGTH,
+    STATS_ENERGY,
     227610001,
-    UNITSTAT_energy,
-    UNITSTAT_armorclass_vs_missile,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_ARMORCLASS_VS_MISSILE,
+    STATS_ENERGY,
     235998737,
-    UNITSTAT_energy,
-    UNITSTAT_armorclass_vs_hth,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_ARMORCLASS_VS_HTH,
+    STATS_ENERGY,
     236064274,
-    UNITSTAT_energy,
-    UNITSTAT_armorclass,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_ARMORCLASS,
+    STATS_ENERGY,
     228134297,
-    UNITSTAT_energy,
-    UNITSTAT_item_armor_perlevel,
-    UNITSTAT_hitpoints,
+    STATS_ENERGY,
+    STATS_ITEM_ARMOR_PERLEVEL,
+    STATS_HITPOINTS,
     228134297,
-    UNITSTAT_energy,
-    UNITSTAT_item_armorpercent_perlevel,
-    UNITSTAT_mana,
+    STATS_ENERGY,
+    STATS_ITEM_ARMORPERCENT_PERLEVEL,
+    STATS_MANA,
     230690240,
-    UNITSTAT_energy,
-    UNITSTAT_item_armor_percent,
-    UNITSTAT_statpts,
+    STATS_ENERGY,
+    STATS_ITEM_ARMOR_PERCENT,
+    STATS_STATPTS,
     230690240,
-    UNITSTAT_energy,
-    UNITSTAT_item_damagetargetac,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_ITEM_DAMAGETARGETAC,
+    STATS_ENERGY,
     232787424,
-    UNITSTAT_energy,
-    UNITSTAT_item_knockback,
-    UNITSTAT_vitality,
+    STATS_ENERGY,
+    STATS_ITEM_KNOCKBACK,
+    STATS_VITALITY,
     229182889,
-    UNITSTAT_strength,
-    UNITSTAT_item_slow,
-    UNITSTAT_dexterity,
+    STATS_STRENGTH,
+    STATS_ITEM_SLOW,
+    STATS_DEXTERITY,
     723266332,
-    UNITSTAT_dexterity,
-    UNITSTAT_item_freeze,
-    UNITSTAT_level,
+    STATS_DEXTERITY,
+    STATS_ITEM_FREEZE,
+    STATS_LEVEL,
     231738832,
-    UNITSTAT_dexterity,
-    UNITSTAT_item_howl,
-    UNITSTAT_newskills,
+    STATS_DEXTERITY,
+    STATS_ITEM_HOWL,
+    STATS_NEWSKILLS,
     723135258,
-    UNITSTAT_dexterity,
-    UNITSTAT_item_stupidity,
-    UNITSTAT_level,
+    STATS_DEXTERITY,
+    STATS_ITEM_STUPIDITY,
+    STATS_LEVEL,
     723397406,
-    UNITSTAT_dexterity,
-    UNITSTAT_item_preventheal,
-    UNITSTAT_vitality,
+    STATS_DEXTERITY,
+    STATS_ITEM_PREVENTHEAL,
+    STATS_VITALITY,
     232590813,
-    UNITSTAT_strength,
-    UNITSTAT_item_openwounds_perlevel,
-    UNITSTAT_hitpoints,
+    STATS_STRENGTH,
+    STATS_ITEM_OPENWOUNDS_PERLEVEL,
+    STATS_HITPOINTS,
     234425849,
-    UNITSTAT_energy,
-    UNITSTAT_item_openwounds,
-    UNITSTAT_dexterity,
+    STATS_ENERGY,
+    STATS_ITEM_OPENWOUNDS,
+    STATS_DEXTERITY,
     231804369,
-    UNITSTAT_energy,
-    UNITSTAT_item_deadlystrike_perlevel,
-    UNITSTAT_maxhp,
+    STATS_ENERGY,
+    STATS_ITEM_DEADLYSTRIKE_PERLEVEL,
+    STATS_MAXHP,
     235343367,
-    UNITSTAT_energy,
-    UNITSTAT_item_deadlystrike,
-    UNITSTAT_dexterity,
+    STATS_ENERGY,
+    STATS_ITEM_DEADLYSTRIKE,
+    STATS_DEXTERITY,
     235343367,
-    UNITSTAT_energy,
-    UNITSTAT_item_crushingblow_perlevel,
-    UNITSTAT_hitpoints,
+    STATS_ENERGY,
+    STATS_ITEM_CRUSHINGBLOW_PERLEVEL,
+    STATS_HITPOINTS,
     231804369,
-    UNITSTAT_energy,
-    UNITSTAT_item_crushingblow,
-    UNITSTAT_dexterity,
+    STATS_ENERGY,
+    STATS_ITEM_CRUSHINGBLOW,
+    STATS_DEXTERITY,
     234425849,
-    UNITSTAT_energy,
-    UNITSTAT_lifedrainmindam,
-    UNITSTAT_dexterity,
+    STATS_ENERGY,
+    STATS_LIFEDRAINMINDAM,
+    STATS_DEXTERITY,
     230952388,
-    UNITSTAT_energy,
-    UNITSTAT_manadrainmindam,
-    UNITSTAT_dexterity,
+    STATS_ENERGY,
+    STATS_MANADRAINMINDAM,
+    STATS_DEXTERITY,
     230886851,
-    UNITSTAT_energy,
-    UNITSTAT_item_pois_damagemax_perlevel,
-    UNITSTAT_hitpoints,
+    STATS_ENERGY,
+    STATS_ITEM_POIS_DAMAGEMAX_PERLEVEL,
+    STATS_HITPOINTS,
     233049572,
-    UNITSTAT_energy,
-    UNITSTAT_poisonmaxdam,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_POISONMAXDAM,
+    STATS_ENERGY,
     233049572,
-    UNITSTAT_energy,
-    UNITSTAT_poisonmindam,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_POISONMINDAM,
+    STATS_ENERGY,
     233115109,
-    UNITSTAT_energy,
-    UNITSTAT_poisonlength,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_POISONLENGTH,
+    STATS_ENERGY,
     233115109,
-    UNITSTAT_energy,
-    UNITSTAT_item_cold_damagemax_perlevel,
-    UNITSTAT_hitpoints,
+    STATS_ENERGY,
+    STATS_ITEM_COLD_DAMAGEMAX_PERLEVEL,
+    STATS_HITPOINTS,
     228789667,
-    UNITSTAT_energy,
-    UNITSTAT_coldmaxdam,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_COLDMAXDAM,
+    STATS_ENERGY,
     228789667,
-    UNITSTAT_energy,
-    UNITSTAT_coldmindam,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_COLDMINDAM,
+    STATS_ENERGY,
     228855204,
-    UNITSTAT_energy,
-    UNITSTAT_item_ltng_damagemax_perlevel,
-    UNITSTAT_hitpoints,
+    STATS_ENERGY,
+    STATS_ITEM_LTNG_DAMAGEMAX_PERLEVEL,
+    STATS_HITPOINTS,
     228658593,
-    UNITSTAT_energy,
-    UNITSTAT_lightmaxdam,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_LIGHTMAXDAM,
+    STATS_ENERGY,
     228658593,
-    UNITSTAT_energy,
-    UNITSTAT_lightmindam,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_LIGHTMINDAM,
+    STATS_ENERGY,
     228724130,
-    UNITSTAT_energy,
-    UNITSTAT_item_fire_damagemax_perlevel,
-    UNITSTAT_hitpoints,
+    STATS_ENERGY,
+    STATS_ITEM_FIRE_DAMAGEMAX_PERLEVEL,
+    STATS_HITPOINTS,
     228527519,
-    UNITSTAT_energy,
-    UNITSTAT_firemaxdam,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_FIREMAXDAM,
+    STATS_ENERGY,
     228527519,
-    UNITSTAT_energy,
-    UNITSTAT_firemindam,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_FIREMINDAM,
+    STATS_ENERGY,
     228593056,
-    UNITSTAT_energy,
-    UNITSTAT_magicmindam,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_MAGICMINDAM,
+    STATS_ENERGY,
     237112866,
-    UNITSTAT_energy,
-    UNITSTAT_magicmaxdam,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_MAGICMAXDAM,
+    STATS_ENERGY,
     237112866,
-    UNITSTAT_energy,
-    UNITSTAT_item_tohit_undead_perlevel,
-    UNITSTAT_hitpoints,
+    STATS_ENERGY,
+    STATS_ITEM_TOHIT_UNDEAD_PERLEVEL,
+    STATS_HITPOINTS,
     233246183,
-    UNITSTAT_energy,
-    UNITSTAT_item_undead_tohit,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_ITEM_UNDEAD_TOHIT,
+    STATS_ENERGY,
     233246183,
-    UNITSTAT_energy,
-    UNITSTAT_item_damage_undead_perlevel,
-    UNITSTAT_mana,
+    STATS_ENERGY,
+    STATS_ITEM_DAMAGE_UNDEAD_PERLEVEL,
+    STATS_MANA,
     232918498,
-    UNITSTAT_energy,
-    UNITSTAT_item_undeaddamage_percent,
-    UNITSTAT_statpts,
+    STATS_ENERGY,
+    STATS_ITEM_UNDEADDAMAGE_PERCENT,
+    STATS_STATPTS,
     232918498,
-    UNITSTAT_energy,
-    UNITSTAT_item_tohit_demon_perlevel,
-    UNITSTAT_hitpoints,
+    STATS_ENERGY,
+    STATS_ITEM_TOHIT_DEMON_PERLEVEL,
+    STATS_HITPOINTS,
     233180646,
-    UNITSTAT_energy,
-    UNITSTAT_item_demon_tohit,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_ITEM_DEMON_TOHIT,
+    STATS_ENERGY,
     233180646,
-    UNITSTAT_energy,
-    UNITSTAT_item_damage_demon_perlevel,
-    UNITSTAT_mana,
+    STATS_ENERGY,
+    STATS_ITEM_DAMAGE_DEMON_PERLEVEL,
+    STATS_MANA,
     232852961,
-    UNITSTAT_energy,
-    UNITSTAT_item_demondamage_percent,
-    UNITSTAT_statpts,
+    STATS_ENERGY,
+    STATS_ITEM_DEMONDAMAGE_PERCENT,
+    STATS_STATPTS,
     232852961,
-    UNITSTAT_energy,
-    UNITSTAT_item_tohit_perlevel,
-    UNITSTAT_hitpoints,
+    STATS_ENERGY,
+    STATS_ITEM_TOHIT_PERLEVEL,
+    STATS_HITPOINTS,
     228068760,
-    UNITSTAT_energy,
-    UNITSTAT_tohit,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_TOHIT,
+    STATS_ENERGY,
     228068760,
-    UNITSTAT_energy,
-    UNITSTAT_item_tohitpercent_perlevel,
-    UNITSTAT_maxhp,
+    STATS_ENERGY,
+    STATS_ITEM_TOHITPERCENT_PERLEVEL,
+    STATS_MAXHP,
     723200795,
-    UNITSTAT_energy,
-    UNITSTAT_item_tohit_percent,
-    UNITSTAT_dexterity,
+    STATS_ENERGY,
+    STATS_ITEM_TOHIT_PERCENT,
+    STATS_DEXTERITY,
     723200795,
-    UNITSTAT_energy,
-    UNITSTAT_item_fractionaltargetac,
-    UNITSTAT_dexterity,
+    STATS_ENERGY,
+    STATS_ITEM_FRACTIONALTARGETAC,
+    STATS_DEXTERITY,
     235212293,
-    UNITSTAT_energy,
-    UNITSTAT_item_ignoretargetac,
-    UNITSTAT_vitality,
+    STATS_ENERGY,
+    STATS_ITEM_IGNORETARGETAC,
+    STATS_VITALITY,
     232459739,
-    UNITSTAT_strength,
-    UNITSTAT_item_kick_damage_perlevel,
-    UNITSTAT_hitpoints,
+    STATS_STRENGTH,
+    STATS_ITEM_KICK_DAMAGE_PERLEVEL,
+    STATS_HITPOINTS,
     234556923,
-    UNITSTAT_energy,
-    UNITSTAT_item_kickdamage,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_ITEM_KICKDAMAGE,
+    STATS_ENERGY,
     234556923,
-    UNITSTAT_energy,
-    UNITSTAT_item_normaldamage,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_ITEM_NORMALDAMAGE,
+    STATS_ENERGY,
     234360312,
-    UNITSTAT_dexterity,
-    UNITSTAT_secondary_maxdamage,
-    UNITSTAT_energy,
+    STATS_DEXTERITY,
+    STATS_SECONDARY_MAXDAMAGE,
+    STATS_ENERGY,
     227937686,
-    UNITSTAT_energy,
-    UNITSTAT_secondary_mindamage,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_SECONDARY_MINDAMAGE,
+    STATS_ENERGY,
     228003223,
-    UNITSTAT_energy,
-    UNITSTAT_item_maxdamage_perlevel,
-    UNITSTAT_hitpoints,
+    STATS_ENERGY,
+    STATS_ITEM_MAXDAMAGE_PERLEVEL,
+    STATS_HITPOINTS,
     227937686,
-    UNITSTAT_energy,
-    UNITSTAT_maxdamage,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_MAXDAMAGE,
+    STATS_ENERGY,
     227937686,
-    UNITSTAT_energy,
-    UNITSTAT_mindamage,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_MINDAMAGE,
+    STATS_ENERGY,
     228003223,
-    UNITSTAT_energy,
-    UNITSTAT_item_maxdamage_percent_perlevel,
-    UNITSTAT_mana,
+    STATS_ENERGY,
+    STATS_ITEM_MAXDAMAGE_PERCENT_PERLEVEL,
+    STATS_MANA,
     229903796,
-    UNITSTAT_energy,
-    UNITSTAT_item_maxdamage_percent,
-    UNITSTAT_vitality,
+    STATS_ENERGY,
+    STATS_ITEM_MAXDAMAGE_PERCENT,
+    STATS_VITALITY,
     229903796,
-    UNITSTAT_strength,
-    UNITSTAT_item_mindamage_percent,
-    UNITSTAT_vitality,
+    STATS_STRENGTH,
+    STATS_ITEM_MINDAMAGE_PERCENT,
+    STATS_VITALITY,
     229969333,
-    UNITSTAT_strength,
-    UNITSTAT_item_magicarrow,
-    UNITSTAT_vitality,
+    STATS_STRENGTH,
+    STATS_ITEM_MAGICARROW,
+    STATS_VITALITY,
     236457496,
-    UNITSTAT_strength,
-    UNITSTAT_item_pierce,
-    UNITSTAT_vitality,
+    STATS_STRENGTH,
+    STATS_ITEM_PIERCE,
+    STATS_VITALITY,
     236391959,
-    UNITSTAT_strength,
-    UNITSTAT_item_explosivearrow,
-    UNITSTAT_vitality,
+    STATS_STRENGTH,
+    STATS_ITEM_EXPLOSIVEARROW,
+    STATS_VITALITY,
     236523033,
-    UNITSTAT_strength,
-    UNITSTAT_toblock,
-    UNITSTAT_dexterity,
+    STATS_STRENGTH,
+    STATS_TOBLOCK,
+    STATS_DEXTERITY,
     231411147,
-    UNITSTAT_energy,
-    UNITSTAT_item_fasterblockrate,
-    UNITSTAT_dexterity,
+    STATS_ENERGY,
+    STATS_ITEM_FASTERBLOCKRATE,
+    STATS_DEXTERITY,
     234163701,
-    UNITSTAT_energy,
-    UNITSTAT_item_fastergethitrate,
-    UNITSTAT_dexterity,
+    STATS_ENERGY,
+    STATS_ITEM_FASTERGETHITRATE,
+    STATS_DEXTERITY,
     233573868,
-    UNITSTAT_energy,
-    UNITSTAT_item_fastercastrate,
-    UNITSTAT_dexterity,
+    STATS_ENERGY,
+    STATS_ITEM_FASTERCASTRATE,
+    STATS_DEXTERITY,
     233967090,
-    UNITSTAT_energy,
-    UNITSTAT_item_fasterattackrate,
-    UNITSTAT_dexterity,
+    STATS_ENERGY,
+    STATS_ITEM_FASTERATTACKRATE,
+    STATS_DEXTERITY,
     233377257,
-    UNITSTAT_energy,
-    UNITSTAT_item_fastermovevelocity,
-    UNITSTAT_dexterity,
+    STATS_ENERGY,
+    STATS_ITEM_FASTERMOVEVELOCITY,
+    STATS_DEXTERITY,
     233770479,
-    UNITSTAT_energy,
-    UNITSTAT_item_elemskill,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_ITEM_ELEMSKILL,
+    STATS_ENERGY,
     231542221,
-    UNITSTAT_energy,
-    UNITSTAT_item_allskills,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_ITEM_ALLSKILLS,
+    STATS_ENERGY,
     231673295,
-    UNITSTAT_energy
+    STATS_ENERGY
 }; D2_STATIC_GUARD(gnSkillDescLayoutA, "D2Client::UI::SkillDesc::sBuildStatListDesc::gnSkillDescLayoutA");
 
     int nStatValue;
@@ -854,77 +854,77 @@ static void __stdcall sBuildStatListDesc(::UNIT * pUnit, D2StatListExStrc * pSta
       pLayoutEntry = gnSkillDescLayoutA;
       do {
         eUnitStat = *pLayoutEntry;
-        if (eUnitStat != ~UNITSTAT_strength && true) {
+        if (eUnitStat != ~STATS_STRENGTH && true) {
           switch (eUnitStat) {
-            case UNITSTAT_firemindam:
+            case STATS_FIREMINDAM:
               nStatValue = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, eUnitStat, 0);
             pnStatValues[0x18] = nStatValue;
             break;
-            case UNITSTAT_firemaxdam:
+            case STATS_FIREMAXDAM:
               nStatValue = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, eUnitStat, 0);
             pnStatValues[0x19] = nStatValue;
             break;
-            case UNITSTAT_lightmindam:
+            case STATS_LIGHTMINDAM:
               nStatValue = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, eUnitStat, 0);
             pnStatValues[0x12] = nStatValue;
             break;
-            case UNITSTAT_lightmaxdam:
+            case STATS_LIGHTMAXDAM:
               nStatValue = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, eUnitStat, 0);
             pnStatValues[0x13] = nStatValue;
             break;
-            case UNITSTAT_magicmindam:
+            case STATS_MAGICMINDAM:
               nStatValue = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, eUnitStat, 0);
             pnStatValues[0x24] = nStatValue;
             break;
-            case UNITSTAT_magicmaxdam:
+            case STATS_MAGICMAXDAM:
               nStatValue = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, eUnitStat, 0);
             pnStatValues[0x25] = nStatValue;
             break;
-            case UNITSTAT_coldmindam:
+            case STATS_COLDMINDAM:
               nStatValue = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, eUnitStat, 0);
             pnStatValues[0xc] = nStatValue;
             break;
-            case UNITSTAT_coldmaxdam:
+            case STATS_COLDMAXDAM:
               nStatValue = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, eUnitStat, 0);
             pnStatValues[0xd] = nStatValue;
             break;
-            case UNITSTAT_poisonmindam:
+            case STATS_POISONMINDAM:
               nStatValue = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, eUnitStat, 0);
             pnStatValues[0x1e] = nStatValue;
             break;
-            case UNITSTAT_poisonmaxdam:
+            case STATS_POISONMAXDAM:
               nStatValue = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, eUnitStat, 0);
             pnStatValues[0x1f] = nStatValue;
             break;
-            case UNITSTAT_poisonlength:
+            case STATS_POISONLENGTH:
               nStatValue = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, eUnitStat, 0);
             pnStatValues[0x20] = nStatValue;
-            nStatValue = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_poison_count, 0);
+            nStatValue = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_POISON_COUNT, 0);
             pnStatValues[0x21] = nStatValue;
             break;
-            case UNITSTAT_mindamage:
+            case STATS_MINDAMAGE:
               nStatValue = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, eUnitStat, 0);
             *pnStatValues = nStatValue;
             if (!nStatValue) {
-              nStatValue = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_secondary_mindamage, 0);
+              nStatValue = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, STATS_SECONDARY_MINDAMAGE, 0);
               *pnStatValues = nStatValue;
             }
 
             break;
-            case UNITSTAT_maxdamage:
+            case STATS_MAXDAMAGE:
               nStatValue = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, eUnitStat, 0);
             pnStatValues[1] = nStatValue;
             if (!nStatValue) {
-              nStatValue = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_secondary_maxdamage, 0);
+              nStatValue = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, STATS_SECONDARY_MAXDAMAGE, 0);
               pnStatValues[1] = nStatValue;
             }
 
             break;
-            case UNITSTAT_item_mindamage_percent:
+            case STATS_ITEM_MINDAMAGE_PERCENT:
               nStatValue = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, eUnitStat, 0);
             pnStatValues[6] = nStatValue;
             break;
-            case UNITSTAT_item_maxdamage_percent:
+            case STATS_ITEM_MAXDAMAGE_PERCENT:
               nStatValue = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, eUnitStat, 0);
             pnStatValues[7] = nStatValue;
             break;
@@ -973,7 +973,7 @@ static int32_t __stdcall sCalcStatGroupValue(int32_t nStatValue, D2ItemStatCostT
     }
 
     nStatValue >>= D2_SHIFT_COUNT(pItemStatCostTxt->valshift);
-    if (eStat == UNITSTAT_item_undeaddamage_percent && pUnit && UnitGetType(pUnit) == UNIT_ITEM && D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Blunt)) {
+    if (eStat == STATS_ITEM_UNDEADDAMAGE_PERCENT && pUnit && UnitGetType(pUnit) == UNIT_ITEM && D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Blunt)) {
       nStatValue += 0x32;
     }
 
@@ -1558,20 +1558,20 @@ static int __stdcall sBuildStatDescription(eD2UnitStat eUnitStat, uint16_t * wsz
     memset(wszLine, 0, sizeof(wszLine));
     int bAppend = 0;
     switch (eUnitStat) {
-      case UNITSTAT_firemaxdam:
+      case STATS_FIREMAXDAM:
         return apnStatValues[0x1c];
-      case UNITSTAT_coldmaxdam:
+      case STATS_COLDMAXDAM:
         return apnStatValues[0x10];
-      case UNITSTAT_lightmaxdam:
+      case STATS_LIGHTMAXDAM:
         return apnStatValues[0x16];
-      case UNITSTAT_magicmaxdam:
+      case STATS_MAGICMAXDAM:
         return apnStatValues[0x28];
-      case UNITSTAT_poisonmaxdam:
-      case UNITSTAT_poisonlength:
+      case STATS_POISONMAXDAM:
+      case STATS_POISONLENGTH:
         return apnStatValues[0x22];
-      case UNITSTAT_item_maxdamage_percent:
+      case STATS_ITEM_MAXDAMAGE_PERCENT:
         return apnStatValues[10];
-      case UNITSTAT_firemindam:
+      case STATS_FIREMINDAM:
         if (!apnStatValues[0x1c]) {
           return 0;
         }
@@ -1582,7 +1582,7 @@ static int __stdcall sBuildStatDescription(eD2UnitStat eUnitStat, uint16_t * wsz
         }
         bAppend = 1;
         break;
-      case UNITSTAT_coldmindam:
+      case STATS_COLDMINDAM:
         if (!apnStatValues[0x10]) {
           return 0;
         }
@@ -1593,7 +1593,7 @@ static int __stdcall sBuildStatDescription(eD2UnitStat eUnitStat, uint16_t * wsz
         }
         bAppend = 1;
         break;
-      case UNITSTAT_lightmindam:
+      case STATS_LIGHTMINDAM:
         if (!apnStatValues[0x16]) {
           return 0;
         }
@@ -1604,7 +1604,7 @@ static int __stdcall sBuildStatDescription(eD2UnitStat eUnitStat, uint16_t * wsz
         }
         bAppend = 1;
         break;
-      case UNITSTAT_magicmindam:
+      case STATS_MAGICMINDAM:
         if (!apnStatValues[0x28]) {
           return 0;
         }
@@ -1615,7 +1615,7 @@ static int __stdcall sBuildStatDescription(eD2UnitStat eUnitStat, uint16_t * wsz
         }
         bAppend = 1;
         break;
-      case UNITSTAT_poisonmindam:
+      case STATS_POISONMINDAM:
         if (!apnStatValues[0x22]) {
           return 0;
         }
@@ -1632,14 +1632,14 @@ static int __stdcall sBuildStatDescription(eD2UnitStat eUnitStat, uint16_t * wsz
         }
         bAppend = 1;
         break;
-      case UNITSTAT_secondary_maxdamage:
+      case STATS_SECONDARY_MAXDAMAGE:
         if (apnStatValues[5]) {
           return 1;
         }
         return apnStatValues[4];
-      case UNITSTAT_mindamage:
-      case UNITSTAT_maxdamage:
-      case UNITSTAT_secondary_mindamage:
+      case STATS_MINDAMAGE:
+      case STATS_MAXDAMAGE:
+      case STATS_SECONDARY_MINDAMAGE:
         if (!apnStatValues[5]) {
           if (!apnStatValues[4]) {
             return 0;
@@ -1654,7 +1654,7 @@ static int __stdcall sBuildStatDescription(eD2UnitStat eUnitStat, uint16_t * wsz
         }
         bAppend = 1;
         break;
-      case UNITSTAT_item_mindamage_percent: {
+      case STATS_ITEM_MINDAMAGE_PERCENT: {
         uint16_t* wszPercent = D2Lang::StrTable::strtable::StrGetStringByIndex(0xfa1);
         uint16_t* wszSpace = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b);
         uint16_t* wszPlus = D2Lang::StrTable::strtable::StrGetStringByIndex(0xfa2);
@@ -1719,7 +1719,7 @@ static void __stdcall sBuildChargeSkillDesc(::UNIT * pUnit, uint16_t * wszOutput
         if (pnStatData->nFileIndex == sLocals.nFileIndex) {
           sText.wszTooltipLine[0].wChar = 0;
           sText.wszValueFormatted[0].wChar = 0;
-          int nStatValue = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_value, 0);
+          int nStatValue = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_VALUE, 0);
           const int nFileIndex = pnStatData->nFileIndex;
           if (nFileIndex == 8 || nFileIndex == 9) {
             nStatValue >>= 8;
@@ -1822,7 +1822,7 @@ void __fastcall BuildStatBuffDesc(::UNIT * pUnit, uint16_t * wszOutputBuffer, in
     uint16_t* const wszNewline = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e);
     uint16_t* const wszText2 = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b);
     uint16_t* const wszSpace = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf0c);
-    if (bIncludeUndeadDamage && D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Blunt) && !D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_undeaddamage_percent, 0)) {
+    if (bIncludeUndeadDamage && D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Blunt) && !D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, STATS_ITEM_UNDEADDAMAGE_PERCENT, 0)) {
       DamageToUndeadText(pUnit, (short*)wszTempBuffer, 0x80);
       D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszTempBuffer);
     }
@@ -1853,12 +1853,12 @@ void __fastcall BuildStatBuffDesc(::UNIT * pUnit, uint16_t * wszOutputBuffer, in
 
         switch (nStatId) {
           case 0x17:
-            if (D2Common::Stats::StatsEx::GetBaseStatValue(pStatListNew, UNITSTAT_mindamage, 0)) {
+            if (D2Common::Stats::StatsEx::GetBaseStatValue(pStatListNew, STATS_MINDAMAGE, 0)) {
               continue;
             }
             break;
           case 0x18:
-            if (D2Common::Stats::StatsEx::GetBaseStatValue(pStatListNew, UNITSTAT_maxdamage, 0)) {
+            if (D2Common::Stats::StatsEx::GetBaseStatValue(pStatListNew, STATS_MAXDAMAGE, 0)) {
               continue;
             }
             break;
@@ -1881,7 +1881,7 @@ void __fastcall BuildStatBuffDesc(::UNIT * pUnit, uint16_t * wszOutputBuffer, in
       // codegen-chosen: the class id read into a local first
       const int nItemClassId = UnitGetClass(pUnit);
       D2ItemsTxt* pItemsTxtLine = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
-      if (!pItemsTxtLine->bNoDurability && pItemsTxtLine->bDurability && D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_item_indesctructible, 0) <= 0 && !D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pUnit)) {
+      if (!pItemsTxtLine->bNoDurability && pItemsTxtLine->bDurability && D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_ITEM_INDESCTRUCTIBLE, 0) <= 0 && !D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pUnit)) {
         uint16_t* const wszLocaleStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0x52f8);
         if (bHasLine && !bAppendNewline) {
           D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszSpace);
@@ -2030,7 +2030,7 @@ void __fastcall AppendSetBonusTextByStateValue(::UNIT * pUnit, ::UNIT * pUnit2, 
       D2StatListExStrc* pStatList;
       pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, gaeSetBonusStates[i]);
       if (pStatList) {
-        nSetValue = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_value, 0);
+        nSetValue = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, STATS_VALUE, 0);
         if (pSetItemsTxt->set == nSetValue) {
           break;
         }

@@ -985,7 +985,7 @@ eD2ServerIncomingStatus __fastcall ReceiveReturnBadParams(::SGAMEDATA * pGame, s
 // C->S 0x2D NPC Sell (stub)
 // Always returns SERVERSTATUS_BAD_PARAMS in 1.14d.
 eD2ServerIncomingStatus __fastcall ReceiveReturnBadParams2(::SGAMEDATA * pGame, struct UNIT * pUnit, struct D2GSPacketClt0x2D_DeadStub * pPacket, uint32_t nSize);
-// If target level is in the same act as the player, spawns a red portal (object 0x3B) at player position-5 X. If target is LEVEL_None, loads current act's town. If target is a different act, calls InitLevel directly. Used by SCMD handlers that warp the player to a new area.
+// If target level is in the same act as the player, spawns a red portal (object 0x3B) at player position-5 X. If target is LEVEL_ID_NONE, loads current act's town. If target is a different act, calls InitLevel directly. Used by SCMD handlers that warp the player to a new area.
 void __fastcall LoadAreaOrSpawnPortal(::SGAMEDATA * pGame, struct UNIT * pUnit, eD2LevelId eLevel, int32_t nMasks);
 // C->S 0x2E NPC Identify (stub)
 // Always returns SERVERSTATUS_OK in 1.14d.
@@ -1041,7 +1041,7 @@ eD2ServerIncomingStatus __fastcall ReceiveStaffInOrifice2(::SGAMEDATA * pGame, s
 eD2ServerIncomingStatus __fastcall ReceiveStaffInOrifice(::SGAMEDATA * pGame, struct UNIT * pUnit, struct D2CCmdInsertItemObjectStrc * pPacket, uint32_t nSize);
 eD2ServerIncomingStatus __fastcall ReceiveChangeTp(::SGAMEDATA * pGame, struct UNIT * pUnit, char * pBytes, uint32_t nSize);
 eD2ServerIncomingStatus __fastcall ReceiveNpcInteractMerc(::SGAMEDATA * pGame, struct UNIT * pUnit, struct D2CCmdHireableInteractStrc * pPacket, uint32_t nSize);
-// C2S packet 0x47 handler (13 bytes): [opcode:1][mercGUID:u32][targetX:u16][pad:2][targetY:u16][pad:2]. Issues an AI command to the player's mercenary. Validates the unit is the player's hired merc (PETTYPE_hireable), player is within 50 units of target coords, then resets AI state and injects a new command with the target coordinates. Sent when player directs their merc to a location.
+// C2S packet 0x47 handler (13 bytes): [opcode:1][mercGUID:u32][targetX:u16][pad:2][targetY:u16][pad:2]. Issues an AI command to the player's mercenary. Validates the unit is the player's hired merc (EPETTYPE_HIREABLE), player is within 50 units of target coords, then resets AI state and injects a new command with the target coordinates. Sent when player directs their merc to a location.
 eD2ServerIncomingStatus __fastcall ReceiveCommandMercenary(::SGAMEDATA * pGame, struct UNIT * pUnit, struct D2CCmdHireableMoveStrc * pPacket, uint32_t nSize);
 // C2S 0x48 (1 byte), sent by the client's ExitGamePlayCutScene 0x00482ef0 when an act cutscene ends; clears the cutscene-pending flag at player data +0x4c that the server set before S2C 0x61.
 eD2ServerIncomingStatus __fastcall ReceiveCutsceneOver(::SGAMEDATA * pGame, struct UNIT * pUnit, struct D2CCmdCutsceneDoneStrc * pPacket, uint32_t nSize);

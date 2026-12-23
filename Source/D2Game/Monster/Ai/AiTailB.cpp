@@ -317,7 +317,7 @@ BOOL __fastcall AcquireKillerAsTarget(::SGAMEDATA * pGame, ::UNIT * pUnit, uint3
 // Server-side helper that makes pUnit perform a skill's "ItemEffect" cast (eSkill/nSubSkill), used for item/charge-triggered monster skills. Looks up the SkillsTxt row; bails if Attack or the skill has no ItemEffect. Saves and temporarily overrides the unit's SP1 target coords/target unit (from pUnit2 or nTargetX/nTargetY), then per the skill's ItemTarget column selects a target: self(1), random walk point(2), corpse(3), or the unit's killer(4), writing the chosen unit type/GUID/coords through the optional out-params (peUnitType,pTargetGUID,pOutX,pOutY). Optionally starts the skill and spawns its missile, then restores the original target/coords and the SKSRVDOFUNC unit flag. Returns the spawned missile/unit pointer cast to int32.
 int32_t __fastcall MonsterCastItemEffectSkill(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSkill, int32_t nSubSkill, ::UNIT * pUnit2, int nTargetX, int nTargetY, UNIT_TYPE * peUnitType, int * pTargetGUID, uint32_t * pOutX, uint32_t * pOutY, int32_t bUseItemEffect) {
     D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
-    if (eSkill == SKILL_Attack) {
+    if (eSkill == SKILL_ATTACK) {
       return 0;
     }
 

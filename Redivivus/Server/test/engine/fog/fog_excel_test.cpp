@@ -113,7 +113,7 @@ TEST_CASE("fog: txt fields parse into the record by type") {
         Field("byte", FIELDTYPE_BYTE, 0, 19, nullptr),
         Field("uint", FIELDTYPE_UINT, 0, 20, nullptr),
         Field("raw", FIELDTYPE_RAW4, 0, 24, nullptr),
-        Field("bool", FIELDTYPE_BOOL, 1, 28, nullptr),
+        Field("bool", EXCEL_TYPE_BYTE_OR, 1, 28, nullptr),
         Field("bit", FIELDTYPE_BIT, 10, 30, nullptr),
         Field("key", FIELDTYPE_KEY_WORD, 0, 32, (void *)KeyToWord),
         Field("linker", FIELDTYPE_LINKER_INT, 0, 36, (void *)Linker),
@@ -368,15 +368,15 @@ TEST_CASE("fog: txt fields without a column get their type's default") {
     D2BinFieldInputStrc aFields[] = {
         Field("raw", FIELDTYPE_RAW4, 0, 0, nullptr),
         // A group of two bools: the first names the count.
-        Field("b1", FIELDTYPE_BOOL, 2, 4, nullptr),
-        Field("b2", FIELDTYPE_BOOL, 1, 5, nullptr),
+        Field("b1", EXCEL_TYPE_BYTE_OR, 2, 4, nullptr),
+        Field("b2", EXCEL_TYPE_BYTE_OR, 1, 5, nullptr),
         // No linker: the cell is read and nothing is written.
         Field("key", FIELDTYPE_KEY_WORD, 0, 6, nullptr),
         Field("lbit", FIELDTYPE_LINKER_BIT, 0, 8, nullptr),
         Field("d_ascii", FIELDTYPE_ASCII, 4, 10, nullptr),
         Field("d_short", FIELDTYPE_SHORT, 0, 12, nullptr),
         Field("d_char", FIELDTYPE_CHAR, 0, 14, nullptr),
-        Field("d_bool", FIELDTYPE_BOOL, 1, 15, nullptr),
+        Field("d_bool", EXCEL_TYPE_BYTE_OR, 1, 15, nullptr),
         Field("d_byte", FIELDTYPE_BYTE, 0, 16, nullptr),
         Field("d_ascii2", FIELDTYPE_ASCII2, 1, 17, nullptr),
         Field("d_uint", FIELDTYPE_UINT, 0, 20, nullptr),

@@ -345,7 +345,7 @@ void __stdcall DrawSkillIcons() {
         nLine = 0x289;
         pszContext = ".\\UI\\panel.cpp";
         D2Common::Skills::RemoveSkillCallback(pUnit, D2Common::Skills::GetSkillId(pSkill, ".\\UI\\panel.cpp", 0x289), pszContext, nLine);
-        D2Common::Skills::SelectSkillLeft(pUnit, SKILL_Attack, -1);
+        D2Common::Skills::SelectSkillLeft(pUnit, SKILL_ATTACK, -1);
         pSkill = D2Common::Units::GetLeftSkill(pUnit);
       }
     }
@@ -377,20 +377,20 @@ static int32_t sGetSmoothedStatValue(eD2UnitStat eUnitStat) {
     ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     int nCurValue = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, eUnitStat, 0);
     switch (eUnitStat) {
-      case UNITSTAT_hitpoints:
+      case STATS_HITPOINTS:
         {
           nMaxValue = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
           nSlotOffset = 0;
           bSkipLowClamp = false;
           break;
         }
-      case UNITSTAT_mana:
+      case STATS_MANA:
         {
           nMaxValue = D2Common::Stats::StatsEx::GetMaxManaFromUnit(pUnit);
           nSlotOffset = 1;
           break;
         }
-      case UNITSTAT_stamina:
+      case STATS_STAMINA:
         {
           nMaxValue = D2Common::Stats::StatsEx::GetMaxStaminaFromUnit(pUnit);
           nSlotOffset = 2;
@@ -465,7 +465,7 @@ static int32_t sGetSmoothedStatValue(eD2UnitStat eUnitStat) {
 void __stdcall DrawHealthOrb() {
     D2GfxDataStrc sGfxData;
     ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
-    int32_t nLife = sGetSmoothedStatValue(UNITSTAT_hitpoints);
+    int32_t nLife = sGetSmoothedStatValue(STATS_HITPOINTS);
     int32_t nMaxLife = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
     if (!nMaxLife) {
       return;
@@ -484,7 +484,7 @@ void __stdcall DrawHealthOrb() {
     sGfxData.pDC6 = Hlthmana;
     sGfxData.nFrameNumber = 0;
     if (D2Common::DATATBLS::ItemStats::StatsGetState(UNIT::Player::GetPlayerUnitUI(), UNIT_STATE_HEALTHPOT)) {
-      int nRegenWidth = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), UNITSTAT_hpregen, 0) * 0x50 / 100;
+      int nRegenWidth = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), STATS_HPREGEN, 0) * 0x50 / 100;
       if (nRegenWidth > 0x50) {
         nRegenWidth = 0x50;
       }
@@ -518,7 +518,7 @@ void __stdcall DrawHealthOrb() {
 void __stdcall DrawManaOrb() {
     D2GfxDataStrc sGfxData;
     ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
-    int32_t nMana = sGetSmoothedStatValue(UNITSTAT_mana);
+    int32_t nMana = sGetSmoothedStatValue(STATS_MANA);
     int32_t nMaxMana = D2Common::Stats::StatsEx::GetMaxManaFromUnit(pUnit);
     if (!nMaxMana) {
       return;
@@ -533,7 +533,7 @@ void __stdcall DrawManaOrb() {
     sGfxData.pDC6 = Hlthmana;
     sGfxData.nFrameNumber = 1;
     if (D2Common::DATATBLS::ItemStats::StatsGetState(UNIT::Player::GetPlayerUnitUI(), UNIT_STATE_MANAPOT)) {
-      int nRegenWidth = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), UNITSTAT_manarecovery, 0) * 0x50 / 100;
+      int nRegenWidth = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), STATS_MANARECOVERY, 0) * 0x50 / 100;
       if (nRegenWidth > 0x50) {
         nRegenWidth = 0x50;
       }
@@ -660,7 +660,7 @@ void __stdcall DrawStaminaBar() {
     ::UNIT* pUnit;
     pUnit = UNIT::Player::GetPlayerUnitUI();
     int32_t nCurStamina;
-    nCurStamina = sGetSmoothedStatValue(UNITSTAT_stamina);
+    nCurStamina = sGetSmoothedStatValue(STATS_STAMINA);
     int32_t nMaxStamina;
     nMaxStamina = D2Common::Stats::StatsEx::GetMaxStaminaFromUnit(pUnit);
     if (!gbyPanelStaminaColorLow) {
@@ -689,7 +689,7 @@ void __stdcall DrawStaminaBar() {
     nMouseX = Cursor::GetMouseX();
     int nMouseY;
     nMouseY = Cursor::GetMouseY();
-    nMaxStamina = sGetSmoothedStatValue(UNITSTAT_stamina);
+    nMaxStamina = sGetSmoothedStatValue(STATS_STAMINA);
     int32_t nCurStaminaUnits;
     nCurStaminaUnits = nMaxStamina / 256;
     nMaxStamina = D2Common::Stats::StatsEx::GetMaxStaminaFromUnit(pUnit);
@@ -1072,7 +1072,7 @@ void __stdcall DrawEquipmentNeedArrows() {
               if (bQntWarning == gaInventoryWarningItems_nWarningKind_col[nWarningItemIndex][0]) {
                 nItemClassId = D2Common::Units::GetClassId(pItem);
                 pItemsTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
-                nTotalQuantity = D2Common::Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_quantity, 0);
+                nTotalQuantity = D2Common::Stats::StatsEx::StatsGetCurrentStat(pItem, STATS_QUANTITY, 0);
                 bShoots = D2Common::ITEMS::Items::CheckItemDataItemQualityIsMagicOrBetter(pItem);
                 if (!bShoots) {
                   for (pOtherItem = D2Common::INVENTORY::Inventory::GetFirstItem(pInventory); pOtherItem; pOtherItem = D2Common::INVENTORY::Inventory::GetNextItem(pOtherItem)) {
@@ -1088,7 +1088,7 @@ void __stdcall DrawEquipmentNeedArrows() {
 
                         pOtherItemsTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
                         if (pOtherItemsTxt->dwCode == pItemsTxt->dwCode) {
-                          nStackQuantity = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_quantity, 0);
+                          nStackQuantity = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_QUANTITY, 0);
                           nTotalQuantity += nStackQuantity;
                         }
                       }
@@ -1129,7 +1129,7 @@ void __stdcall DrawEquipmentNeedToRepairBody() {
       if (!nMaxDurability) {
         continue;
       }
-      if (D2Common::Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_durability, 0) * 100 / nMaxDurability <= 20) {
+      if (D2Common::Stats::StatsEx::StatsGetCurrentStat(pItem, STATS_DURABILITY, 0) * 100 / nMaxDurability <= 20) {
         for (int nSlotIdx = 0; nSlotIdx < (int)_countof(gaBodySlotLocTable); nSlotIdx++) {
           eD2BodyLocDWORD eEquipSlot = gaBodySlotLocTable[nSlotIdx];
           ::UNIT* pItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, eEquipSlot);
@@ -1142,7 +1142,7 @@ void __stdcall DrawEquipmentNeedToRepairBody() {
               bIsShield = D2Common::ITEMS::Items::ITEMSIsA(pItem, ITEMTYPE_AnyShield);
               bIsQuiver = D2Common::ITEMS::Items::GetTxtItemTypesQuiver(pItem);
               if (nMaxDurability) {
-                int nPercent = D2Common::Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_durability, 0) * 100 / nMaxDurability;
+                int nPercent = D2Common::Stats::StatsEx::StatsGetCurrentStat(pItem, STATS_DURABILITY, 0) * 100 / nMaxDurability;
                 if (nPercent <= 0) {
                   nRepairState = 2;
                 } else if (nPercent <= 20) {
@@ -1184,7 +1184,7 @@ void __stdcall DrawPanelLayout() {
     }
 
     if (bShowHpText || nMouseX >= 0x1e && nMouseX <= 0x1e + 0x50 && nMouseY >= Inv::ScreenSizeY - 0x4b && nMouseY <= Inv::ScreenSizeY - 0xf) {
-      int nLife = sGetSmoothedStatValue(UNITSTAT_hitpoints) >> 8;
+      int nLife = sGetSmoothedStatValue(STATS_HITPOINTS) >> 8;
       int nMaxLife = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pPlayer) >> 8;
       ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
       if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && UnitGetMode(pUnit) != PMODE_DEAD && nLife >= 0 && nLife <= 1) {
@@ -1198,7 +1198,7 @@ void __stdcall DrawPanelLayout() {
     }
 
     if (bShowmpText || nMouseX >= ui::ScreenSizeX - 0x6f && nMouseX <= ui::ScreenSizeX - 0x1f && nMouseY >= Inv::ScreenSizeY - 0x4b && nMouseY <= Inv::ScreenSizeY - 0xf) {
-      int nMana = sGetSmoothedStatValue(UNITSTAT_mana) >> 8;
+      int nMana = sGetSmoothedStatValue(STATS_MANA) >> 8;
       D2Lang::Unicode::UNISYS::sprintf(100, wszMpFormatted, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1046), nMana, D2Common::Stats::StatsEx::GetMaxManaFromUnit(pPlayer) >> 8);
       D2Lang::Unicode::UNISYS::toUnicode(wszMpText, wszMpFormatted);
       const int nHalfWidth = D2Win::Src::D2WinFont::DrawText0(wszMpText) / 2;
@@ -1639,9 +1639,9 @@ void __stdcall DrawGoldAmount() {
     ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     nClassId = !pUnit ? -1 : UnitGetClass(pUnit);
     int32_t ePlayerClass = nClassId;
-    int32_t nCurrentLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
-    int32_t nCurrentExp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_experience, 0);
-    int32_t nServerLevel = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_level, 0);
+    int32_t nCurrentLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LEVEL, 0);
+    int32_t nCurrentExp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_EXPERIENCE, 0);
+    int32_t nServerLevel = D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_LEVEL, 0);
     DWORD nNextLevelExp = D2Common::DATATBLS::DataTbls::ExperienceGetLineLevel(ePlayerClass, nServerLevel);
     int32_t nCurLevelExp = D2Common::DATATBLS::DataTbls::ExperienceGetLineLevel(ePlayerClass, nCurrentLevel - 1);
     uint32_t nBarWidth = nNextLevelExp - nCurLevelExp;
@@ -1934,11 +1934,11 @@ void __stdcall InputPanelLeftClickDown(PARAMS * pMsg) {
       } else if (sIsMouseInMenuButton(nMouseX, nMouseY)) {
         gpPanelMenuButton = 1;
         gpPanelClickedButton = 1;
-        Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+        Sound::SoundPlaySound(ESOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       } else if (sIsMouseInRunButton(nMouseX, nMouseY)) {
         gbPanelRunButtonPressed = 1;
         gpPanelClickedButton = 1;
-        Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+        Sound::SoundPlaySound(ESOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       }
 
       gbPanelClickProcessed = 1;

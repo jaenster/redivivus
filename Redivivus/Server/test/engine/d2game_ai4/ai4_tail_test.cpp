@@ -237,11 +237,11 @@ TEST_CASE("ai4 tail: a trap's retaliation hits for a share of the victim's life 
         for (uint32_t nSeed = 1; nSeed <= 10; nSeed++) {
             CAPTURE(nType);
             CAPTURE(nSeed);
-            D2Common::Stats::StatsEx::SetUnitStat(pVictim, UNITSTAT_maxhp, nLife, 0);
-            D2Common::Stats::StatsEx::SetUnitStat(pVictim, UNITSTAT_hitpoints, nLife, 0);
+            D2Common::Stats::StatsEx::SetUnitStat(pVictim, STATS_MAXHP, nLife, 0);
+            D2Common::Stats::StatsEx::SetUnitStat(pVictim, STATS_HITPOINTS, nLife, 0);
             D2Common::Seed::InitSeedParam666(&pTrap->sSeed, (int32_t)nSeed);
             AI::CalcCounterAttackDamage(pGame, pTrap, pVictim, nType);
-            const int32_t nLoss = nLife - Stat(pVictim, UNITSTAT_hitpoints);
+            const int32_t nLoss = nLife - Stat(pVictim, STATS_HITPOINTS);
             CHECK(nLoss >= 0);
             CHECK(nLoss <= nMax);
             if (nLoss > 0) {

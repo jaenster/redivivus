@@ -44,15 +44,15 @@ TEST_CASE("monai: a lightning-enchanted burst fires eight bolts at most once in 
     ::SGAMEDATA * pGame = GetWorld()->pGame;
     // CastLightningUniqueBolts (1.14d mac 0x001e777a): nothing without the trigger.
     D2Game::Monsters::CastLightningUniqueBolts(pGame, pMon, 0, 0);
-    CHECK(MissilesOf(pMon, MISSILE_Lightunique) == 0);
+    CHECK(MissilesOf(pMon, MISSILE_LIGHTUNIQUE) == 0);
     // With it, ten or more frames after the last burst: two charged bolts for each of four directions,
     // and the burst flag 0x100 of the monster type set.
     D2Game::Monsters::CastLightningUniqueBolts(pGame, pMon, 0, 1);
-    CHECK(MissilesOf(pMon, MISSILE_Lightunique) == 8);
+    CHECK(MissilesOf(pMon, MISSILE_LIGHTUNIQUE) == 8);
     CHECK((pMon->uTypeData.pUnitDataMonster->eMonsterType & 0x100) != 0);
     // Again in the same frame: no bolts, the flag cleared.
     D2Game::Monsters::CastLightningUniqueBolts(pGame, pMon, 0, 1);
-    CHECK(MissilesOf(pMon, MISSILE_Lightunique) == 8);
+    CHECK(MissilesOf(pMon, MISSILE_LIGHTUNIQUE) == 8);
     CHECK((pMon->uTypeData.pUnitDataMonster->eMonsterType & 0x100) == 0);
 }
 
@@ -64,9 +64,9 @@ TEST_CASE("monai: the bug lightning death burst fires two bolts in each of four 
     ResetSeed(0xc002);
     UNIT * pMon = Skeleton(tArena);
     REQUIRE(pMon != nullptr);
-    // BugLightningDeathBolts (1.14d mac 0x001e7c96): MISSILE_Buglightning, 4 x 2.
+    // BugLightningDeathBolts (1.14d mac 0x001e7c96): MISSILE_BUGLIGHTNING, 4 x 2.
     D2Game::Monsters::BugLightningDeathBolts(GetWorld()->pGame, pMon, 0, 0);
-    CHECK(MissilesOf(pMon, MISSILE_Buglightning) == 8);
+    CHECK(MissilesOf(pMon, MISSILE_BUGLIGHTNING) == 8);
 }
 
 TEST_CASE("monai: the cold death ring is a ring of cold unique missiles only when triggered") {
@@ -78,10 +78,10 @@ TEST_CASE("monai: the cold death ring is a ring of cold unique missiles only whe
     UNIT * pMon = Skeleton(tArena);
     REQUIRE(pMon != nullptr);
     D2Game::Monsters::DeathMissileRing(GetWorld()->pGame, pMon, 0, 0);
-    CHECK(MissilesOf(pMon, MISSILE_Coldunique) == 0);
+    CHECK(MissilesOf(pMon, MISSILE_COLDUNIQUE) == 0);
     D2Game::Monsters::DeathMissileRing(GetWorld()->pGame, pMon, 0, 1);
     // CreateMissileRing: one missile per direction of the ring.
-    CHECK(MissilesOf(pMon, MISSILE_Coldunique) > 1);
+    CHECK(MissilesOf(pMon, MISSILE_COLDUNIQUE) > 1);
 }
 
 TEST_CASE("monai: the amplify damage curse puts the skills.txt target state on the player") {
@@ -92,7 +92,7 @@ TEST_CASE("monai: the amplify damage curse puts the skills.txt target state on t
     ResetSeed(0xc004);
     UNIT * pMon = Skeleton(tArena);
     REQUIRE(pMon != nullptr);
-    D2SkillsTxt * pSkill = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + SKILL_AmplifyDamage;
+    D2SkillsTxt * pSkill = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + SKILL_AMPLIFYDAMAGE;
     // skills.txt Amplify Damage: auratargetstate amplifydamage.
     REQUIRE(pSkill->auratargetstate == UNIT_STATE_AMPLIFYDAMAGE);
     CHECK(!D2Common::DATATBLS::ItemStats::StatsGetState(tArena.Player(), UNIT_STATE_AMPLIFYDAMAGE));
@@ -111,11 +111,11 @@ TEST_CASE("monai: a corpse explosion beside a player burns it with physical and 
     ResetSeed(0xc005);
     UNIT * pMon = Skeleton(tArena);
     REQUIRE(pMon != nullptr);
-    const int nBefore = Stat(tArena.Player(), UNITSTAT_hitpoints);
+    const int nBefore = Stat(tArena.Player(), STATS_HITPOINTS);
     // CorpseExplode (1.14d mac 0x001e6e99): a Monstercorpseexplode missile at the corpse, then area
     // damage of radius difficulty + 4 rolled from 60..100% of the scaled max hp (less a quarter on
     // normal), as both physical and fire. The player stands three tiles away.
     D2Game::Monsters::CorpseExplode(GetWorld()->pGame, pMon, 0, 0);
-    CHECK(MissilesOf(pMon, MISSILE_Monstercorpseexplode) == 1);
-    CHECK(Stat(tArena.Player(), UNITSTAT_hitpoints) < nBefore);
+    CHECK(MissilesOf(pMon, MISSILE_MONSTERCORPSEEXPLODE) == 1);
+    CHECK(Stat(tArena.Player(), STATS_HITPOINTS) < nBefore);
 }

@@ -37,7 +37,7 @@ BOOL __fastcall CltStFuncSpawnCltMissileC(::UNIT * pUnit, eD2Skills eSkill, int3
     return 1;
 }
 
-// Client-side do-function for Necromancer curse skills that emit a streaming AoE center missile (e.g. Amplify Damage, Decrepify). Creates a MISSILE_Cursecenter at the target coordinates, frees its existing light map and allocates a new one, then sets the stream missile type and range (from aurarangecalc, clamped to min 2) so the missile fans out stream missiles over its radius. Returns TRUE on success.
+// Client-side do-function for Necromancer curse skills that emit a streaming AoE center missile (e.g. Amplify Damage, Decrepify). Creates a MISSILE_CURSECENTER at the target coordinates, frees its existing light map and allocates a new one, then sets the stream missile type and range (from aurarangecalc, clamped to min 2) so the missile fans out stream missiles over its radius. Returns TRUE on success.
 // 1.14d mac: 0008fe4f
 BOOL __fastcall CltDoFuncNecCurseCenterStreamMissile(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     ::UNIT* pMissileUnit;
@@ -76,7 +76,7 @@ BOOL __fastcall CltDoFuncNecCurseCenterStreamMissile(::UNIT * pUnit, eD2Skills e
     sSkillArg.nY = nTargetY;
     sSkillArg.nSkillLevel = nSkillLvl;
     sSkillArg.eSkillNo = eSkill;
-    sSkillArg.nMissileTxtNo = MISSILE_Cursecenter;
+    sSkillArg.nMissileTxtNo = MISSILE_CURSECENTER;
     pMissileUnit = UNIT::Missile::CreateMissile(&sSkillArg);
     if (pMissileUnit) {
       D2LightMapStrc* pLightMap;

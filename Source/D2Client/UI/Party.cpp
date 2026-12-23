@@ -1282,7 +1282,7 @@ void __stdcall DrawPartyMembers() {
 
       sDrawPartyMemberClass(nY + 0xc, pUiParty->nCharType, dwColor);
       sDrawPartyMemberLevel(pUiParty->nCharLevel, dwColor, nY + 0xc);
-      if (bSameParty && pUiParty->eLevelId != LEVEL_None) {
+      if (bSameParty && pUiParty->eLevelId != LEVEL_ID_NONE) {
         sDrawPartyMemberLevelName(pUiParty, dwColor, nY);
       }
 

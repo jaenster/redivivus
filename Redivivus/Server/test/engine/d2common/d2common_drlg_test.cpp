@@ -291,7 +291,7 @@ TEST_CASE("d2common: the Blood Moor's cave warp leads to the Den of Evil and bac
     CHECK(bBackColumn);
     CHECK(Dun::GetWarpDestinationLevel(pRoom, (eD2LevelId)nWarpId) == LEVEL_DenOfEvil);
     CHECK(Dun::GetWarpDestinationLevel(pDest, (eD2LevelId)nBackId) == LEVEL_BloodMoor);
-    CHECK(Dun::GetWarpDestinationLevel(nullptr, (eD2LevelId)nWarpId) == LEVEL_None);
+    CHECK(Dun::GetWarpDestinationLevel(nullptr, (eD2LevelId)nWarpId) == LEVEL_ID_NONE);
     // A warp id the room has no node for leads nowhere.
     int nNone = -1;
     D2LvlWarpTxt * pNoneTxt = nullptr;

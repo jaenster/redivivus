@@ -248,7 +248,7 @@ TEST_CASE("d2common: an automapped preset level hands every room to the automap 
     // Its vis levels (levels.txt Vis0..7), if any, are laid out too.
     D2LevelDefsTxt * pDefs = D2Common::DATATBLS::LvlTbls::LevelDefsGetLine(LEVEL_RogueEncampment);
     for (int i = 0; i < (int)_countof(pDefs->Vis); ++i) {
-        if (pDefs->Vis[i] != LEVEL_None) {
+        if (pDefs->Vis[i] != LEVEL_ID_NONE) {
             CHECK(Drlg::GetLevelAndAlloc(tAct.Drlg(), pDefs->Vis[i])->ptRoomFirst != nullptr);
         }
     }

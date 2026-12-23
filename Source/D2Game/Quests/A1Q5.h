@@ -73,7 +73,7 @@ uint8_t __fastcall TimerNotifyCompletion(::SGAMEDATA * pGame, struct D2QuestData
 // Walks the list of tracked chest object GUIDs (+0x68): for the first valid chest, spawns the death
 // "actor" monster (type 0x146, Dead anim mode) in a good nearby room at the recorded kill position
 // (falls back to the chest's own coords). Marks the effect as fired (+0x119=1), then for each chest
-// launches a SKILL_Attack missile aimed at the chest and toggles its room portal flag — this drives
+// launches a SKILL_ATTACK missile aimed at the chest and toggles its room portal flag — this drives
 // the gold/treasure-burst visual from the Countess's chests. No quest-state changes here (pure FX).
 void __stdcall SpawnCountessDeathEffect(struct D2QuestDataStrc * pQuestData, struct D2QuestDataA1Q5Strc * pA1Q5Data);
 // A1Q5 at 0x5956c0 | "The Forgotten Tower" — death-effect trigger (timer-driven thunk).

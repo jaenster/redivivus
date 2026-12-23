@@ -40,7 +40,7 @@ void ClearRecord(D2BitBufferStrc * pRecord) {
 }
 
 void SetLevel(TestPlayer & tPlayer, int32_t nLevel) {
-    D2Common::Stats::StatsEx::SetUnitStat(tPlayer.pUnit, UNITSTAT_level, nLevel, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(tPlayer.pUnit, STATS_LEVEL, nLevel, 0);
 }
 
 }  // namespace

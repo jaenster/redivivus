@@ -366,7 +366,7 @@ BOOL __fastcall SrvDoFuncTaunt(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eS
     for (int nStatIdx = 0; nStatIdx < (int)(sizeof(pSkillsTxt->aurastat) / sizeof(pSkillsTxt->aurastat[0])); nStatIdx++) {
       short int eStatId = pSkillsTxt->aurastat[nStatIdx];
       if (eStatId < 0 || (int)eStatId >= D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
-        sCurseArgs.eStat[nStatIdx] = ~UNITSTAT_strength;
+        sCurseArgs.eStat[nStatIdx] = ~STATS_STRENGTH;
         break;
       }
 
@@ -452,7 +452,7 @@ BOOL __fastcall SrvDoFuncFindItem(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills
     return 1;
 }
 
-// Server do-func for Barbarian Double Throw (skill 74). Gets the active throwing weapon, reads its missile type, and spawns a missile via CreatingAMissile (or CreateMissileFromUnit for potion-type weapons). Applies to-hit (UNITSTAT_tohit) and damage-percent bonus (calc[0], UNITSTAT_damagepercent) stats to the created missile unit.
+// Server do-func for Barbarian Double Throw (skill 74). Gets the active throwing weapon, reads its missile type, and spawns a missile via CreatingAMissile (or CreateMissileFromUnit for potion-type weapons). Applies to-hit (STATS_TOHIT) and damage-percent bonus (calc[0], STATS_DAMAGEPERCENT) stats to the created missile unit.
 // 1.14d mac: 0024fb08
 BOOL __fastcall SrvDoFuncDoubleThrow(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     int32_t nValue;
@@ -476,9 +476,9 @@ BOOL __fastcall SrvDoFuncDoubleThrow(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Ski
         pWeaponOrMissile = SkillsServer::CreatingAMissile(pGame, eMissileType, pUnit, eSkill, nSkillLvl, 0, 0, 0, 0, 1);
       }
       if (pWeaponOrMissile) {
-        D2Common::Stats::StatsEx::AddUnitStat(pWeaponOrMissile, UNITSTAT_tohit, D2Common::Skills::CalcToHit(pUnit, eSkill, nSkillLvl), 0);
+        D2Common::Stats::StatsEx::AddUnitStat(pWeaponOrMissile, STATS_TOHIT, D2Common::Skills::CalcToHit(pUnit, eSkill, nSkillLvl), 0);
         nValue = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[0], eSkill, nSkillLvl);
-        D2Common::Stats::StatsEx::AddUnitStat(pWeaponOrMissile, UNITSTAT_damagepercent, nValue, 0);
+        D2Common::Stats::StatsEx::AddUnitStat(pWeaponOrMissile, STATS_DAMAGEPERCENT, nValue, 0);
       }
 
       return 1;
@@ -613,7 +613,7 @@ BOOL __fastcall SkillMeleeAttack(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * p
     return 1;
 }
 
-// Server-side Frenzy skill stack accumulator. Each hit: allocates or retrieves the aura state stat list, resets its expiry timer (auralencalc frames from now), fires a game event, increments UNITSTAT_skill_frenzy capped at nSkillLvl, then recalculates aura stats via D2SetAurastatsFromSkills. No-ops if skill has no nPar1 or aurastate is invalid.
+// Server-side Frenzy skill stack accumulator. Each hit: allocates or retrieves the aura state stat list, resets its expiry timer (auralencalc frames from now), fires a game event, increments STATS_SKILL_FRENZY capped at nSkillLvl, then recalculates aura stats via D2SetAurastatsFromSkills. No-ops if skill has no nPar1 or aurastate is invalid.
 // 1.14d mac: 002501e4
 int32_t __fastcall ApplyFrenzyStack(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
@@ -639,7 +639,7 @@ int32_t __fastcall ApplyFrenzyStack(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skil
 
         D2Common::Stats::StatsEx::SetState(pStatsEx, (int)pSkillsTxt->aurastate);
         D2Common::Stats::StatsEx::SetExpireFunc(pStatsEx, SkillsServer::DefaultExpireFunc);
-        D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_skill_frenzy, 0, 0);
+        D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_SKILL_FRENZY, 0, 0);
         D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit, pStatsEx, 1);
         D2Common::DATATBLS::ItemStats::SetState(pUnit, (int)pSkillsTxt->aurastate, 1);
       }
@@ -647,12 +647,12 @@ int32_t __fastcall ApplyFrenzyStack(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skil
       D2Common::Stats::StatsEx::SetStatListTimeout(pStatsEx, nExpireFrame);
       GAME::Event::SetEvent(pGame, pUnit, 0xc, nExpireFrame, 0, 0);
       D2Common::DATATBLS::ItemStats::D2StatesTogglegfx(pUnit, (int)pSkillsTxt->aurastate, 1);
-      int nStacks = D2Common::Stats::StatsEx::GetBaseStatValue(pStatsEx, UNITSTAT_skill_frenzy, 0) + 1;
+      int nStacks = D2Common::Stats::StatsEx::GetBaseStatValue(pStatsEx, STATS_SKILL_FRENZY, 0) + 1;
       if (nStacks > nSkillLvl) {
         nStacks = nSkillLvl;
       }
 
-      D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_skill_frenzy, nStacks, 0);
+      D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_SKILL_FRENZY, nStacks, 0);
       SkillDruid::D2SetAurastatsFromSkills(pUnit, pStatsEx, pSkillsTxt, eSkill, nStacks);
     }
 
@@ -799,7 +799,7 @@ BOOL __fastcall SrvStFuncWhirlwind(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skill
     sStateArgs.eSkill = eSkill;
     sStateArgs.nSkillLvl = nSkillLvl;
     sStateArgs.nDurationInFrames = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->auralencalc, eSkill, nSkillLvl);
-    sStateArgs.eStat = ~UNITSTAT_strength;
+    sStateArgs.eStat = ~STATS_STRENGTH;
     sStateArgs.eAuraState = (eD2States)pSkillsTxt->aurastate;
     sStateArgs.pFunction = StateCallbackWhirlwind;
     D2StatListExStrc* pStatsEx = SkillsServer::SetStateWithExpiryTime(&sStateArgs);
@@ -809,8 +809,8 @@ BOOL __fastcall SrvStFuncWhirlwind(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skill
 
     SkillDruid::D2SetAurastatsFromSkills(pUnit, pStatsEx, pSkillsTxt, eSkill, nSkillLvl);
     SkillDruid::D2SetPassiveStatsFromSkills(pUnit, pStatsEx, pSkillsTxt, eSkill, nSkillLvl);
-    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_modifierlist_skill, eSkill, 0);
-    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_modifierlist_level, nSkillLvl, 0);
+    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_MODIFIERLIST_SKILL, eSkill, 0);
+    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_MODIFIERLIST_LEVEL, nSkillLvl, 0);
     if (pSkillsTxt->auraevent[0] >= 0) {
       short int* pAuraEventCursor = pSkillsTxt->auraevent;
       UNIT::SUnitEvent::RemoveEventsByQueueAndOwner(pGame2, pUnit, 1, (int)pSkillsTxt->aurastate);
@@ -1628,8 +1628,8 @@ static BOOL __stdcall sWhirlwindHitCycle(::SGAMEDATA * pGame, eD2Skills eSkill, 
 
       SkillsServer::SetDamageOnEvent(pUnit, &sDamage, eSkill, nSkillLvl);
       uint8_t nSrcDam = pSkillsTxt->SrcDam;
-      if (nSrcDam == SKILL_Attack) {
-        nSrcDam = SKILL_AxeMastery;
+      if (nSrcDam == SKILL_ATTACK) {
+        nSrcDam = SKILL_AXEMASTERY;
       }
 
       UNIT::SUnitDmg::DamageCalcAndApplyDamage(pGame, pUnit, pTarget, &sDamage, nSrcDam);

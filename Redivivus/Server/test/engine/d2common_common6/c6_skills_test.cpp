@@ -36,8 +36,8 @@ TEST_CASE("d2common: c6 skills an item skill's mode follows the skills.txt anim 
     UNIT * pUnit = D2cNewUnit(UNIT_PLAYER, 0, 1, kD2cSkills);
     REQUIRE(pUnit->pSkillsList->pFirstSkill == nullptr);
 
-    SK::AddOrRemoveItemSkill(pUnit, 700, SKILL_Throw, 3, 0, 0);
-    D2SkillStrc * pThrow = SK::GetSkillByIdAndOwner(pUnit, SKILL_Throw, 700);
+    SK::AddOrRemoveItemSkill(pUnit, 700, SKILL_THROW, 3, 0, 0);
+    D2SkillStrc * pThrow = SK::GetSkillByIdAndOwner(pUnit, SKILL_THROW, 700);
     REQUIRE(pThrow != nullptr);
     CHECK(pUnit->pSkillsList->pFirstSkill == pThrow);
     int nMode = pThrow->nMode;
@@ -46,26 +46,26 @@ TEST_CASE("d2common: c6 skills an item skill's mode follows the skills.txt anim 
     CHECK(nLevel == 3);
     CHECK(pThrow->nOwnerGUID == 700);
 
-    SK::AddOrRemoveItemSkill(pUnit, 700, SKILL_Jab, 1, 4, 0);
-    D2SkillStrc * pJab = SK::GetSkillByIdAndOwner(pUnit, SKILL_Jab, 700);
+    SK::AddOrRemoveItemSkill(pUnit, 700, SKILL_JAB, 1, 4, 0);
+    D2SkillStrc * pJab = SK::GetSkillByIdAndOwner(pUnit, SKILL_JAB, 700);
     REQUIRE(pJab != nullptr);
     nMode = pJab->nMode;
     CHECK(nMode == kModeSQ);
     CHECK(pThrow->pNext == pJab);
 
-    SK::AddOrRemoveItemSkill(pUnit, 701, SKILL_SiegeBeastStomp, 2, 0, 0);
-    D2SkillStrc * pStomp = SK::GetSkillByIdAndOwner(pUnit, SKILL_SiegeBeastStomp, 701);
+    SK::AddOrRemoveItemSkill(pUnit, 701, SKILL_SIEGEBEASTSTOMP, 2, 0, 0);
+    D2SkillStrc * pStomp = SK::GetSkillByIdAndOwner(pUnit, SKILL_SIEGEBEASTSTOMP, 701);
     REQUIRE(pStomp != nullptr);
     nMode = pStomp->nMode;
     CHECK(nMode == kModeA2);
 
     // Removing needs a left and right skill to compare against: Attack on both hands.
-    SK::AddSkill(pUnit, SKILL_Attack, 1, 0, nullptr, 0);
-    SK::SelectSkillLeft(pUnit, SKILL_Attack, -1);
-    SK::SelectSkillRight(pUnit, SKILL_Attack, -1);
+    SK::AddSkill(pUnit, SKILL_ATTACK, 1, 0, nullptr, 0);
+    SK::SelectSkillLeft(pUnit, SKILL_ATTACK, -1);
+    SK::SelectSkillRight(pUnit, SKILL_ATTACK, -1);
     REQUIRE(pUnit->pSkillsList->pFirstSkill == pThrow);
-    SK::AddOrRemoveItemSkill(pUnit, 700, SKILL_Throw, 3, 0, 1);
-    CHECK(SK::GetSkillByIdAndOwner(pUnit, SKILL_Throw, 700) == nullptr);
+    SK::AddOrRemoveItemSkill(pUnit, 700, SKILL_THROW, 3, 0, 1);
+    CHECK(SK::GetSkillByIdAndOwner(pUnit, SKILL_THROW, 700) == nullptr);
     CHECK(pUnit->pSkillsList->pFirstSkill == pJab);
     D2cFreeUnit(pUnit);
 }
@@ -78,8 +78,8 @@ TEST_CASE("d2common: c6 skills mana cost stops growing at the maximum level") {
     ENGINE_TEST_REQUIRE_DATA();
     using namespace c6skills;
     UNIT * pUnit = D2cNewUnit(UNIT_PLAYER, kSorceress, 1, kD2cSkills);
-    SK::AddSkill(pUnit, SKILL_FireBall, 120, 0, nullptr, 0);
-    D2SkillStrc * pBall = SK::GetSkillByIdAndOwner(pUnit, SKILL_FireBall, -1);
+    SK::AddSkill(pUnit, SKILL_FIREBALL, 120, 0, nullptr, 0);
+    D2SkillStrc * pBall = SK::GetSkillByIdAndOwner(pUnit, SKILL_FIREBALL, -1);
     REQUIRE(pBall != nullptr);
     const D2SkillsTxt * pTxt = pBall->pRecord;
     const int nLvlMana = pTxt->lvlmana;
@@ -87,9 +87,9 @@ TEST_CASE("d2common: c6 skills mana cost stops growing at the maximum level") {
     const int nShift = pTxt->manashift;
     REQUIRE(nLvlMana > 0);
     const int32_t nCost99 = (nLvlMana * 98 + nMana) << nShift;
-    SE::SetUnitStat(pUnit, UNITSTAT_mana, nCost99 - 1, 0);
+    SE::SetUnitStat(pUnit, STATS_MANA, nCost99 - 1, 0);
     CHECK(SK::CanUseSkill(pUnit, pBall) == 1);
-    SE::SetUnitStat(pUnit, UNITSTAT_mana, nCost99, 0);
+    SE::SetUnitStat(pUnit, STATS_MANA, nCost99, 0);
     CHECK(SK::CanUseSkill(pUnit, pBall) == 0);
     D2cFreeUnit(pUnit);
 }

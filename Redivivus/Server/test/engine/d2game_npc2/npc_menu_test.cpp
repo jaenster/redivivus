@@ -174,7 +174,7 @@ TEST_CASE("npc2: Charsi imbues a normal item into a rare of the same class at cl
     QT::ScopedNpc tCharsi(tPlayer, kCharsi);
     REQUIRE(tCharsi.Get() != nullptr);
     const uint32_t nNpc = UnitGetId(tCharsi.Get());
-    It::SetStat(tPlayer.pUnit, UNITSTAT_level, 30);
+    It::SetStat(tPlayer.pUnit, STATS_LEVEL, 30);
 
     D2BitBufferStrc * pRecord = QT::Record(tPlayer);
     QT::Set(pRecord, QUEST_ToolsOfTheTrade, QUESTSTATE_RewardAwaits);
@@ -218,28 +218,28 @@ TEST_CASE("npc2: Akara's respec refunds the spent stat and skill points") {
     // charstats.txt Amazon: str 20, dex 25, int 15, vit 20. 15 points in strength, 5 in dexterity,
     // 3 levels of Magic Arrow (skill 6).
     namespace SX = D2Common::Stats::StatsEx;
-    SX::SetUnitStat(pUnit, UNITSTAT_strength, 35, 0);
-    SX::SetUnitStat(pUnit, UNITSTAT_dexterity, 30, 0);
-    SX::SetUnitStat(pUnit, UNITSTAT_statpts, 0, 0);
-    SX::SetUnitStat(pUnit, UNITSTAT_newskills, 0, 0);
+    SX::SetUnitStat(pUnit, STATS_STRENGTH, 35, 0);
+    SX::SetUnitStat(pUnit, STATS_DEXTERITY, 30, 0);
+    SX::SetUnitStat(pUnit, STATS_STATPTS, 0, 0);
+    SX::SetUnitStat(pUnit, STATS_NEWSKILLS, 0, 0);
     D2Game::SKILLS::SkillsServer::SetSkill(pUnit, (eD2Skills)6, 3, 1);
     REQUIRE(D2Common::Skills::GetSkillByIdAndOwner(pUnit, (eD2Skills)6, -1) != nullptr);
 
     // Without QUEST_Respec's reward pending the menu does nothing (normal difficulty never grants it).
     CHECK(Menu(tPlayer, 0, nNpc, 0) == kOk);
-    CHECK(SX::GetUnitStat(pUnit, UNITSTAT_strength, 0) == 35);
-    CHECK(SX::GetUnitStat(pUnit, UNITSTAT_newskills, 0) == 0);
+    CHECK(SX::GetUnitStat(pUnit, STATS_STRENGTH, 0) == 35);
+    CHECK(SX::GetUnitStat(pUnit, STATS_NEWSKILLS, 0) == 0);
 
     D2BitBufferStrc * pRecord = QT::Record(tPlayer);
     QT::Set(pRecord, QUEST_Respec, QUESTSTATE_RewardAwaits);
     QT::Set(pRecord, QUEST_Respec, QUESTSTATE_FinishedInPreviousGame);
     CHECK(Menu(tPlayer, 0, nNpc, 0) == kOk);
     // ClearStats (00570c80): each stat back to its charstats value, the difference into statpts.
-    CHECK(SX::GetUnitStat(pUnit, UNITSTAT_strength, 0) == 20);
-    CHECK(SX::GetUnitStat(pUnit, UNITSTAT_dexterity, 0) == 25);
-    CHECK(SX::GetUnitStat(pUnit, UNITSTAT_statpts, 0) == 20);
+    CHECK(SX::GetUnitStat(pUnit, STATS_STRENGTH, 0) == 20);
+    CHECK(SX::GetUnitStat(pUnit, STATS_DEXTERITY, 0) == 25);
+    CHECK(SX::GetUnitStat(pUnit, STATS_STATPTS, 0) == 20);
     // ClearSkills (00570360): the class skill's levels into newskills.
-    CHECK(SX::GetUnitStat(pUnit, UNITSTAT_newskills, 0) == 3);
+    CHECK(SX::GetUnitStat(pUnit, STATS_NEWSKILLS, 0) == 3);
     D2SkillStrc * pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, (eD2Skills)6, -1);
     CHECK((pSkill == nullptr || D2Common::Skills::GetSkillLevel(pUnit, pSkill, 0) == 0));
     // DeactivateRespecQuest (0058fd50).
@@ -293,7 +293,7 @@ TEST_CASE("npc2: Larzuk sockets a normal item to its maximum and a rare with one
         REQUIRE(pNew != nullptr);
         CHECK(It::CItems::GetItemQuality(pNew) == r.eQuality);
         CHECK(It::CItems::CheckItemFlag(pNew, ITEM_FLAG_SOCKETED, __LINE__, (char *)__FILE__) != 0);
-        CHECK(It::Stat(pNew, UNITSTAT_item_numsockets) == r.nSockets);
+        CHECK(It::Stat(pNew, STATS_ITEM_NUMSOCKETS) == r.nSockets);
         // A5Q1 ClaimReward: completed, reward cleared.
         CHECK(QT::Has(pRecord, QUEST_SiegeOnHaggorath, QUESTSTATE_Completed));
         CHECK_FALSE(QT::Has(pRecord, QUEST_SiegeOnHaggorath, QUESTSTATE_RewardAwaits));

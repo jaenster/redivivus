@@ -417,31 +417,31 @@ void __fastcall DisplayGameDetails(D2McpGameInfoStrc * pGameInfo) {
       if (pGameInfo->aszPlayerName[i][0]) {
         D2Win::Src::D2WinTextBox::SetTextFromAnsiSimple(gpOogGameListDetailsPanelControl, pGameInfo->aszPlayerName[i]);
         switch (pGameInfo->awPlayerClass[i]) {
-          case CLASS_AMAZON:
+          case PLAYERCLASS_AMAZON:
             sprintf(szLine, "Level %d Amazon", pGameInfo->awPlayerLevel[i]);
             D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpOogGameListDetailsPanelControl, szLine, 5);
             break;
-          case CLASS_SORCERESS:
+          case PLAYERCLASS_SORCERESS:
             sprintf(szLine, "Level %d Sorceress", pGameInfo->awPlayerLevel[i]);
             D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpOogGameListDetailsPanelControl, szLine, 5);
             break;
-          case CLASS_NECROMANCER:
+          case PLAYERCLASS_NECROMANCER:
             sprintf(szLine, "Level %d Necromancer", pGameInfo->awPlayerLevel[i]);
             D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpOogGameListDetailsPanelControl, szLine, 5);
             break;
-          case CLASS_PALADIN:
+          case PLAYERCLASS_PALADIN:
             sprintf(szLine, "Level %d Paladin", pGameInfo->awPlayerLevel[i]);
             D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpOogGameListDetailsPanelControl, szLine, 5);
             break;
-          case CLASS_BARBARIAN:
+          case PLAYERCLASS_BARBARIAN:
             sprintf(szLine, "Level %d Barbarian", pGameInfo->awPlayerLevel[i]);
             D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpOogGameListDetailsPanelControl, szLine, 5);
             break;
-          case CLASS_DRUID:
+          case PLAYERCLASS_DRUID:
             sprintf(szLine, "Level %d Druid", pGameInfo->awPlayerLevel[i]);
             D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpOogGameListDetailsPanelControl, szLine, 5);
             break;
-          case CLASS_ASSASSIN:
+          case PLAYERCLASS_ASSASSIN:
             sprintf(szLine, "Level %d Assassin", pGameInfo->awPlayerLevel[i]);
             D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpOogGameListDetailsPanelControl, szLine, 5);
             break;

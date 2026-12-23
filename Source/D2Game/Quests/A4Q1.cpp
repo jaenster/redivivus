@@ -183,7 +183,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
           /* UnsetQuestState(rec=0x19 FallenAngel, RewardAwaits=1) — turn-in: clear the
                          "reward pending" flag now that reward (+2 skills) is granted */ D2Common::QuestRecord::UnsetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_RewardAwaits);
           D2Common::QuestRecord::UnsetQuestStepStates(pBitBuffer, pQuestData->eFilter);
-          D2Common::Stats::StatsEx::AddUnitStat(pQuestArgs->pPlayer, UNITSTAT_newskills, 2, 0);
+          D2Common::Stats::StatsEx::AddUnitStat(pQuestArgs->pPlayer, STATS_NEWSKILLS, 2, 0);
           SendQuestState(pQuestArgs->pPlayer, 0x16);
           if (!pQuestArgs->pPlayer) {
             nErrorLine = -1;
@@ -317,7 +317,7 @@ void __fastcall PartyMemberSetCompleted(::SGAMEDATA * pGame, ::UNIT * pUnit, voi
     }
 
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    if (eLevel == LEVEL_None) {
+    if (eLevel == LEVEL_ID_NONE) {
       return;
     }
 

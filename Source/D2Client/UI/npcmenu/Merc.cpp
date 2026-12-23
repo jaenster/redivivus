@@ -145,7 +145,7 @@ void __fastcall HandleMercListPacket(D2SCmdNpcHailStartStrc * pPacket) {
       return;
     }
 
-    Sound::SoundPlaySound(SOUND_MUSIC_QUEST_MEPHISTO | SOUND_EXPLOSION_LARGE_3, pUnit, 0, 0, 0);
+    Sound::SoundPlaySound(ESOUND_MUSIC_QUEST_MEPHISTO | ESOUND_EXPLOSION_LARGE_3, pUnit, 0, 0, 0);
 }
 
 void __stdcall ResurrectMerc() {
@@ -165,7 +165,7 @@ void __stdcall ResurrectMerc() {
 
 // 1.14d mac: 000ca934
 int __stdcall ShowMercResurrectDialog() {
-    Sound::SoundPlaySound(SOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
+    Sound::SoundPlaySound(ESOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
     gnNpcMenuMercHireCost1 = sgUIState.pMercListBox->pVtable->GetValue(sgUIState.pMercListBox);
     gnNpcMenuMercHireCost2 = sgUIState.nCurrentInteractedNpcGUID;
     if ((int)gnNpcMenuMercHireCost1 >= 10) {

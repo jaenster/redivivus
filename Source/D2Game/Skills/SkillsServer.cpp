@@ -735,21 +735,21 @@ uint32_t __fastcall CheckTargetFlags(::UNIT * pUnit, ::UNIT * pUnit2, uint32_t n
 // 1.14d mac: 00268164
 void __fastcall ClampHpManaStamina(::UNIT * pUnit) {
     int32_t nMax = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
-    int32_t nCurrent = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
+    int32_t nCurrent = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_HITPOINTS, 0);
     if (nCurrent > nMax) {
-      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, nMax, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_HITPOINTS, nMax, 0);
     }
 
     nMax = D2Common::Stats::StatsEx::GetMaxManaFromUnit(pUnit);
-    int nCurrentValue = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_mana, 0);
+    int nCurrentValue = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_MANA, 0);
     if (nCurrentValue > nMax) {
-      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_mana, nMax, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_MANA, nMax, 0);
     }
 
     nMax = D2Common::Stats::StatsEx::GetMaxStaminaFromUnit(pUnit);
-    nCurrentValue = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_stamina, 0);
+    nCurrentValue = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_STAMINA, 0);
     if (nCurrentValue > nMax) {
-      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_stamina, nMax, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_STAMINA, nMax, 0);
     }
 
     D2Common::Units::UpdateAnimSpeed(pUnit, ".\\SKILLS\\Skills.cpp", 0x10b);
@@ -1123,7 +1123,7 @@ static BOOL __stdcall sUseChargedSkillCharge(::SGAMEDATA * pGame, D2SkillStrc * 
     }
 
     int nLayer = (nChargeSkillId << D2_SHIFT_COUNT(D2Common::ITEMS::Items::sgptDataTable->nChargedSkillLevelBits)) + (nChargeSkillLevel & D2Common::ITEMS::Items::sgptDataTable->dwChargedSkillLevelMask);
-    int nStatValue = D2Common::Stats::StatsEx::GetBaseStatValue(pChargedStatList, UNITSTAT_item_charged_skill, nLayer);
+    int nStatValue = D2Common::Stats::StatsEx::GetBaseStatValue(pChargedStatList, STATS_ITEM_CHARGED_SKILL, nLayer);
     if (!nStatValue) {
       return 0;
     }
@@ -1136,7 +1136,7 @@ static BOOL __stdcall sUseChargedSkillCharge(::SGAMEDATA * pGame, D2SkillStrc * 
 
     nCharges = min(max((int)nCharges, 0), nMaxCharges); // steer-ok: windef.h min/max macros
     int nNewStatValue = (nCharges & 0xff) + (nMaxCharges << 8);
-    D2Common::Stats::StatsEx::SetStatValueInBaseArraySafe(pChargedStatList, UNITSTAT_item_charged_skill, nNewStatValue, nLayer, pWeaponUnit);
+    D2Common::Stats::StatsEx::SetStatValueInBaseArraySafe(pChargedStatList, STATS_ITEM_CHARGED_SKILL, nNewStatValue, nLayer, pWeaponUnit);
     GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClient(pUnit, ".\\SKILLS\\Skills.cpp", 0x3a5), pWeaponUnit, 1, 0xcc, nNewStatValue, (uint16_t)nLayer);
     return 1;
 }
@@ -1183,11 +1183,11 @@ BOOL __fastcall CalcManaUse(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSkil
       return SkillEMonst::ProcessBloodMana(pUnit, nManaCost);
     }
 
-    if (D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_mana, 0) < nManaCost) {
+    if (D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_MANA, 0) < nManaCost) {
       return 0;
     }
 
-    D2Common::Stats::StatsEx::AddUnitStat(pUnit, UNITSTAT_mana, -nManaCost, 0);
+    D2Common::Stats::StatsEx::AddUnitStat(pUnit, STATS_MANA, -nManaCost, 0);
     return 1;
 }
 
@@ -1201,15 +1201,15 @@ BOOL __fastcall DeductManaCost(::UNIT * pUnit, int32_t nManaCost) {
       return SkillEMonst::ProcessBloodMana(pUnit, nManaCost);
     }
 
-    if (D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_mana, 0) < nManaCost) {
+    if (D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_MANA, 0) < nManaCost) {
       return 0;
     }
 
-    D2Common::Stats::StatsEx::AddUnitStat(pUnit, UNITSTAT_mana, -nManaCost, 0);
+    D2Common::Stats::StatsEx::AddUnitStat(pUnit, STATS_MANA, -nManaCost, 0);
     return 1;
 }
 
-// Returns nonzero if the player has enough mana (or charges) to cast their current skill without consuming any. For charged skills checks pSkill->nCharges > 0. For srvdofunc 0x74 (leap/charge type) checks a special item stat flag. Otherwise computes the mana cost from SkillsTxt and compares against current UNITSTAT_mana. Non-player units always return 1.
+// Returns nonzero if the player has enough mana (or charges) to cast their current skill without consuming any. For charged skills checks pSkill->nCharges > 0. For srvdofunc 0x74 (leap/charge type) checks a special item stat flag. Otherwise computes the mana cost from SkillsTxt and compares against current STATS_MANA. Non-player units always return 1.
 // 1.14d mac: 00269445
 uint32_t __fastcall CheckManaForCast(::UNIT * pUnit) {
     if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_PLAYER) {
@@ -1240,7 +1240,7 @@ uint32_t __fastcall CheckManaForCast(::UNIT * pUnit) {
       return 1;
     }
 
-    return D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_mana, 0) >= nManaCost;
+    return D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_MANA, 0) >= nManaCost;
 }
 
 // @sourcefile .\SKILLS\Skills.cpp
@@ -1272,26 +1272,26 @@ BOOL __fastcall SetSrvDoFuncAndAttackTarget(::SGAMEDATA * pGame, ::UNIT * pUnit,
     return SKILLS_SetSrvDoFuncAndAttackTargetInline(pGame, pUnit);
 }
 
-// Decrements the quantity of a bow/throwable ammo item by 1 (floor 0), updates UNITSTAT_quantity, calls RefreshQuantity to update world state, and sends a 0x3E UpdateItemStats packet for stat 0x46 (quantity) to the owning player's client. Also resets UNITSTAT_durability to max if it differs, sending a second 0x3E for stat 0x48. Calls PlrModesCheckWeaponQuantityAndDurability to handle empty-quiver logic. Returns previous quantity (>=1) or 0 if already empty.
+// Decrements the quantity of a bow/throwable ammo item by 1 (floor 0), updates STATS_QUANTITY, calls RefreshQuantity to update world state, and sends a 0x3E UpdateItemStats packet for stat 0x46 (quantity) to the owning player's client. Also resets STATS_DURABILITY to max if it differs, sending a second 0x3E for stat 0x48. Calls PlrModesCheckWeaponQuantityAndDurability to handle empty-quiver logic. Returns previous quantity (>=1) or 0 if already empty.
 // @sourcefile .\SKILLS\Skills.cpp
 // 1.14d mac: 00269be2
 int32_t __fastcall BowDecreaseQuantity(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pItem) {
     if (pItem) {
       BOOL bWasZero = FALSE;
-      int nOldQuantity = D2Common::Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_quantity, 0);
+      int nOldQuantity = D2Common::Stats::StatsEx::StatsGetCurrentStat(pItem, STATS_QUANTITY, 0);
       uint32_t nValue = nOldQuantity - 1;
       if ((int)nValue < 0) {
         bWasZero = TRUE;
         nValue = 0;
       }
 
-      D2Common::Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_quantity, nValue, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pItem, STATS_QUANTITY, nValue, 0);
       ITEMS::Items::Drop::RefreshQuantity(pGame, pItem);
       GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClient(pUnit, ".\\SKILLS\\Skills.cpp", 0x546), pItem, '\x01', 0x46, nValue, 0);
       uint32_t nMaxDurability = D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pItem);
-      uint32_t nCurrentDurability = D2Common::Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_durability, 0);
+      uint32_t nCurrentDurability = D2Common::Stats::StatsEx::StatsGetCurrentStat(pItem, STATS_DURABILITY, 0);
       if (nCurrentDurability != nMaxDurability) {
-        D2Common::Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_durability, nMaxDurability, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(pItem, STATS_DURABILITY, nMaxDurability, 0);
         GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClient(pUnit, ".\\SKILLS\\Skills.cpp", 0x54c), pItem, '\x01', 0x48, nMaxDurability, 0);
       }
 
@@ -1316,12 +1316,12 @@ int32_t __fastcall RemoveQuanityOnUse(::SGAMEDATA * pGame, ::UNIT * pUnit) {
 
       D2InventoryStrc* pInventory = pUnit->pInventory;
       ::UNIT* pItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, 4);
-      if (pItem && (!bAmmoMustBeWeapon || pItem == pActiveWeapon) && (D2Common::ITEMS::Items::IsStackable(pItem) || D2Common::ITEMS::Items::GetTxtItemTypesThrowable(pItem) || D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pItem, UNITSTAT_item_throwable, 0))) {
+      if (pItem && (!bAmmoMustBeWeapon || pItem == pActiveWeapon) && (D2Common::ITEMS::Items::IsStackable(pItem) || D2Common::ITEMS::Items::GetTxtItemTypesThrowable(pItem) || D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pItem, STATS_ITEM_THROWABLE, 0))) {
         return BowDecreaseQuantity(pGame, pUnit, pItem);
       }
 
       pItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, 5);
-      if (pItem && (!bAmmoMustBeWeapon || pItem == pActiveWeapon) && (D2Common::ITEMS::Items::IsStackable(pItem) || D2Common::ITEMS::Items::GetTxtItemTypesThrowable(pItem) || D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pItem, UNITSTAT_item_throwable, 0))) {
+      if (pItem && (!bAmmoMustBeWeapon || pItem == pActiveWeapon) && (D2Common::ITEMS::Items::IsStackable(pItem) || D2Common::ITEMS::Items::GetTxtItemTypesThrowable(pItem) || D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pItem, STATS_ITEM_THROWABLE, 0))) {
         return BowDecreaseQuantity(pGame, pUnit, pItem);
       }
     }
@@ -1356,8 +1356,8 @@ BOOL __fastcall CheckThrowableAmmo(::UNIT * pUnit) {
       eD2Skills eCurrentSkillId;
       bAmmoMustBeWeapon = 0;
       eCurrentSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\SKILLS\\Skills.cpp", 0x640);
-      if (eCurrentSkillId == SKILL_Attack) {
-        nShootsType = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pActiveWeapon, UNITSTAT_item_magicarrow, 0);
+      if (eCurrentSkillId == SKILL_ATTACK) {
+        nShootsType = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pActiveWeapon, STATS_ITEM_MAGICARROW, 0);
         if (nShootsType) {
           return 1;
         }
@@ -1370,12 +1370,12 @@ BOOL __fastcall CheckThrowableAmmo(::UNIT * pUnit) {
     }
 
     ::UNIT* pAmmoItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, 4);
-    if (pAmmoItem && (!bAmmoMustBeWeapon || pAmmoItem == pActiveWeapon) && (D2Common::ITEMS::Items::IsStackable(pAmmoItem) || D2Common::ITEMS::Items::GetTxtItemTypesThrowable(pAmmoItem) || D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pAmmoItem, UNITSTAT_item_throwable, 0))) {
+    if (pAmmoItem && (!bAmmoMustBeWeapon || pAmmoItem == pActiveWeapon) && (D2Common::ITEMS::Items::IsStackable(pAmmoItem) || D2Common::ITEMS::Items::GetTxtItemTypesThrowable(pAmmoItem) || D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pAmmoItem, STATS_ITEM_THROWABLE, 0))) {
       return D2Common::ITEMS::Items::CheckItemQuantity(pAmmoItem);
     }
 
     pAmmoItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, 5);
-    if (pAmmoItem && (!bAmmoMustBeWeapon || pAmmoItem == pActiveWeapon) && (D2Common::ITEMS::Items::IsStackable(pAmmoItem) || D2Common::ITEMS::Items::GetTxtItemTypesThrowable(pAmmoItem) || D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pAmmoItem, UNITSTAT_item_throwable, 0))) {
+    if (pAmmoItem && (!bAmmoMustBeWeapon || pAmmoItem == pActiveWeapon) && (D2Common::ITEMS::Items::IsStackable(pAmmoItem) || D2Common::ITEMS::Items::GetTxtItemTypesThrowable(pAmmoItem) || D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pAmmoItem, STATS_ITEM_THROWABLE, 0))) {
       return D2Common::ITEMS::Items::CheckItemQuantity(pAmmoItem);
     }
 
@@ -1388,11 +1388,11 @@ void __fastcall ApplySkillToHitAndDamage(::UNIT * pUnit, ::UNIT * pUnit2, ::UNIT
       return;
     }
 
-    int nToHit = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit2, UNITSTAT_tohit, 0);
+    int nToHit = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit2, STATS_TOHIT, 0);
     int32_t nWeaponBonus = D2Common::Skills::GetThrownWeaponBonus(pUnit, pWeapon, nullptr, 0, nullptr);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit2, UNITSTAT_tohit, nWeaponBonus + nToHit, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit2, STATS_TOHIT, nWeaponBonus + nToHit, 0);
     nWeaponBonus = D2Common::Skills::GetThrownWeaponBonus(pUnit, pWeapon, nullptr, 1, nullptr);
-    D2Common::Stats::StatsEx::AddUnitStat(pUnit2, UNITSTAT_damagepercent, nWeaponBonus, 0);
+    D2Common::Stats::StatsEx::AddUnitStat(pUnit2, STATS_DAMAGEPERCENT, nWeaponBonus, 0);
 }
 
 static void __stdcall sGetWeaponBySkillType(int32_t nSkillType, D2InventoryStrc * pInventory) {
@@ -1776,7 +1776,7 @@ int32_t __fastcall SetPeriodicStatOrSkillTimer(::SGAMEDATA * pGame, ::UNIT * pUn
     int nEventFrame = (pGame->dwGameFrame + nPerDelay - 1) / nPerDelay * nPerDelay + 1;
     if (bPeriodicSkill) {
       GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_PERIODICSKILLS, -1);
-      GAME::Event::SetEvent(pGame, pUnit, 8, nEventFrame, -1, SKILL_Attack);
+      GAME::Event::SetEvent(pGame, pUnit, 8, nEventFrame, -1, SKILL_ATTACK);
     } else {
       GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_PERIODICSTATS, nStatId);
       GAME::Event::SetEvent(pGame, pUnit, 9, nEventFrame, nStatId, eSkill);
@@ -2274,7 +2274,7 @@ int32_t __fastcall SpawnWeaponForHand(::SGAMEDATA * pGame, ::UNIT * pUnit, uint3
         sItemGenCtx.pDrlgRoom = 0;
         sItemGenCtx.usually_one = 1;
         sItemGenCtx.eQuality = QUALITY_NORMAL;
-        sItemGenCtx.nItemLevel = ITEMS::Items::Drop::GetLevel(pUnit, LEVEL_None);
+        sItemGenCtx.nItemLevel = ITEMS::Items::Drop::GetLevel(pUnit, LEVEL_ID_NONE);
         ::UNIT* pCreatedItem = ITEMS::Items::Drop::CreateItemInstance(pGame, &sItemGenCtx, 0);
         if (!pCreatedItem) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf55);
@@ -2479,7 +2479,7 @@ static void __stdcall sInitSummonedPet(::UNIT * pUnit, ::SGAMEDATA * pGame, D2Mo
         sItemGenCtx.eQuality = eQuality;
         sItemGenCtx.pDrlgRoom = pRoom;
         sItemGenCtx.usually_one = 1;
-        sItemGenCtx.nItemLevel = ITEMS::Items::Drop::GetLevel(pUnit, LEVEL_None);
+        sItemGenCtx.nItemLevel = ITEMS::Items::Drop::GetLevel(pUnit, LEVEL_ID_NONE);
         pDroppedItem = ITEMS::Items::Drop::CreateItemInstance(pGame, &sItemGenCtx, 0);
         return pDroppedItem;
       }
@@ -2789,7 +2789,7 @@ BOOL __fastcall ForceAttackTarget(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * 
 
       UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, 1);
       D2Common::Units::SetCurrentSkill(pUnit, nullptr);
-      pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, SKILL_Attack, -1);
+      pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, SKILL_ATTACK, -1);
       switch (UnitGetType(pUnit)) {
         case UNIT_PLAYER:
           {
@@ -2824,7 +2824,7 @@ static inline int GetMonBaseIdInline(int nMonsterId) {
 BOOL __fastcall CanSwitchAi(::UNIT * pUnit, int32_t nAiSpecialState) {
     if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
       int nBaseId = GetMonBaseIdInline(UnitGetClass(pUnit));
-      if (nBaseId >= 0 && nBaseId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats && nBaseId == eD2MonsterClassId_ns::MonsterUnitImp1 && D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_ATTACHED)) {
+      if (nBaseId >= 0 && nBaseId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats && nBaseId == eD2MonsterClassId_ns::MONSTERCLASS_IMP1 && D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_ATTACHED)) {
         return 0;
       }
     }
@@ -2926,7 +2926,7 @@ void __fastcall ApplyAttackRateBuff(::UNIT * pUnit, int32_t nAttackRate) {
     }
 
     D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit, pStatsEx, 1);
-    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_attackrate, nAttackRate, 0);
+    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_ATTACKRATE, nAttackRate, 0);
     D2Common::Units::UpdateAnimSpeed(pUnit, ".\\SKILLS\\Skills.cpp", 0x12ab);
 }
 
@@ -3215,7 +3215,7 @@ D2StatListExStrc * __fastcall SetStateWithExpiryTime(D2StateExArgStrc * pStateEx
 
     uint32_t bIsCurse = D2Common::DATATBLS::ItemStats::CheckStateFlagArray11(eAuraState);
     if (bIsCurse) {
-      nClassId = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_curse_resistance, 0);
+      nClassId = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, STATS_CURSE_RESISTANCE, 0);
       if (nClassId >= 100) {
         return nullptr;
       }
@@ -3298,7 +3298,7 @@ D2StatListExStrc * __fastcall SetStateWithExpiryTime(D2StateExArgStrc * pStateEx
     D2Common::Stats::StatsEx::SetState(pNewStatList, eAuraState);
     D2Common::Stats::StatsEx::SetSkillId(pNewStatList, pStateExArg->eSkill);
     D2Common::Stats::StatsEx::SetSkillLevel(pNewStatList, pStateExArg->nSkillLvl);
-    if (pStateExArg->eStat != ~UNITSTAT_strength) {
+    if (pStateExArg->eStat != ~STATS_STRENGTH) {
       D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pNewStatList, pStateExArg->eStat, pStateExArg->nSkillCalc, 0);
     }
 
@@ -3391,7 +3391,7 @@ void __fastcall SetStateWithCurse(::UNIT * pUnitStrc, ::UNIT * pTarget, eD2Skill
       return nullptr;
     }
     if (UnitGetType(pUnit) == UNIT_MONSTER) {
-      nOwnerCoord = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_tohit, 0);
+      nOwnerCoord = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_TOHIT, 0);
       if (nOwnerCoord) {
         sSkillArg.nFlags |= 0x1000;
         sSkillArg.nAttBonus = nOwnerCoord;
@@ -3561,10 +3561,10 @@ BOOL __fastcall SrvDoFuncShootArrow(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skil
     _bWeaponDrawn = D2Common::COMPOSIT::Composit::HasWeaponDrawn(pUnit);
     if (_bWeaponDrawn) {
       nArrowMissileId = D2Common::Skills::GetArrowModifierSkill(pUnit, &nSkillLvl);
-      if (nArrowMissileId != MISSILE_Magicarrow) {
+      if (nArrowMissileId != MISSILE_MAGICARROW) {
         CreatingAMissile(pGame, nArrowMissileId, pUnit, eSkill, nSkillLvl, 0, 0, 0, 0, 1);
       } else {
-        CreatingAMissile(pGame, MISSILE_Magicarrow, pUnit, eSkill, nSkillLvl, 0, 0, 0, 0, 0);
+        CreatingAMissile(pGame, MISSILE_MAGICARROW, pUnit, eSkill, nSkillLvl, 0, 0, 0, 0, 0);
       }
 
       return 1;
@@ -3576,7 +3576,7 @@ BOOL __fastcall SrvDoFuncShootArrow(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skil
     }
 
     memset(&sDamage, 0, sizeof(sDamage));
-    sDamage.wResultFlags = UNIT::SUnitDmg::DamageCalcHitCheck(pGame, pUnit, pWeapon, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_progressive_tohit, 0), 0);
+    sDamage.wResultFlags = UNIT::SUnitDmg::DamageCalcHitCheck(pGame, pUnit, pWeapon, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_PROGRESSIVE_TOHIT, 0), 0);
     sDamage.dwHitFlags |= 2;
     SkillAss::ApplyProgressiveDamageToTarget(pUnit, &sDamage);
     UNIT::SUnitDmg::DamageCalcOffensiveDamage(pGame, pUnit, pWeapon, &sDamage, 0, 0x80);
@@ -3673,7 +3673,7 @@ BOOL __fastcall SrvDoFuncGenericMeleeHit(::SGAMEDATA * pGame, ::UNIT * pAttacker
     return SKILLS_SetSrvDoFuncAndAttackTargetInline(pGame, pAttacker);
 }
 
-// Server skill-do-func for throwing a weapon from the left hand (skill 3). Queries the equipped weapon info to determine which arm slot is active, verifies the item is throwable (via GetTxtItemTypesThrowable or UNITSTAT_item_throwable stat). Sets UNITFLAG_SKSRVDOFUNC, reads the item's missile type, and spawns the throw missile via CreatingAMissile (normal throwable) or CreateMissileFromUnit (missile potion). Applies skill to-hit/damage modifiers via ApplySkillToHitAndDamage.
+// Server skill-do-func for throwing a weapon from the left hand (skill 3). Queries the equipped weapon info to determine which arm slot is active, verifies the item is throwable (via GetTxtItemTypesThrowable or STATS_ITEM_THROWABLE stat). Sets UNITFLAG_SKSRVDOFUNC, reads the item's missile type, and spawns the throw missile via CreatingAMissile (normal throwable) or CreateMissileFromUnit (missile potion). Applies skill to-hit/damage modifiers via ApplySkillToHitAndDamage.
 // 1.14d mac: 0026b12f
 BOOL __fastcall SrvDoFuncThrow(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     uint32_t _bIsMissilePotion;
@@ -3703,7 +3703,7 @@ BOOL __fastcall SrvDoFuncThrow(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eS
 
       nThrowableStatVal = D2Common::ITEMS::Items::GetTxtItemTypesThrowable(pWeaponItem);
       if (!nThrowableStatVal) {
-        nThrowableStatVal = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pWeaponItem, UNITSTAT_item_throwable, 0);
+        nThrowableStatVal = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pWeaponItem, STATS_ITEM_THROWABLE, 0);
         if (!nThrowableStatVal) {
           return 0;
         }
@@ -3726,7 +3726,7 @@ BOOL __fastcall SrvDoFuncThrow(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eS
     return 1;
 }
 
-// Server do-func for throw skill (eSkill 5). Reads the equipped right-hand weapon from pUnit's inventory; verifies it is throwable (type flag or UNITSTAT_item_throwable). Sets UNITFLAG_SKSRVDOFUNC, spawns either a normal missile (CreatingAMissile) or a potion-type missile (CreateMissileFromUnit) using the weapon's wMissileType, then applies hit/damage stats. Returns FALSE if no valid throwable weapon found.
+// Server do-func for throw skill (eSkill 5). Reads the equipped right-hand weapon from pUnit's inventory; verifies it is throwable (type flag or STATS_ITEM_THROWABLE). Sets UNITFLAG_SKSRVDOFUNC, spawns either a normal missile (CreatingAMissile) or a potion-type missile (CreateMissileFromUnit) using the weapon's wMissileType, then applies hit/damage stats. Returns FALSE if no valid throwable weapon found.
 // 1.14d mac: 0026b2eb
 BOOL __fastcall SrvDoFuncLeftHandThrow(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     uint32_t _bIsMissilePotion;
@@ -3756,7 +3756,7 @@ BOOL __fastcall SrvDoFuncLeftHandThrow(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2S
 
       nThrowableStat = D2Common::ITEMS::Items::GetTxtItemTypesThrowable(pWeaponItem);
       if (!nThrowableStat) {
-        nThrowableStat = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pWeaponItem, UNITSTAT_item_throwable, 0);
+        nThrowableStat = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pWeaponItem, STATS_ITEM_THROWABLE, 0);
         if (!nThrowableStat) {
           return 0;
         }
@@ -4082,8 +4082,8 @@ void __fastcall PeriodicSkillsCallback(::SGAMEDATA * pGame, ::UNIT * pUnit, int3
         return;
       }
 
-      int32_t nSkillLevel = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_level, 0);
-      if (D2Common::Skills::GetSkillByEnum(pUnit, nSkillId) && nSkillId == D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0)) {
+      int32_t nSkillLevel = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, STATS_MODIFIERLIST_LEVEL, 0);
+      if (D2Common::Skills::GetSkillByEnum(pUnit, nSkillId) && nSkillId == D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, STATS_MODIFIERLIST_SKILL, 0)) {
         SpawnMissileFunc(pGame, pUnit, nSkillId, nSkillLevel, 1, 0, 0);
         SetPeriodicSkillTimer(pGame, pUnit, nSkillId, nSkillLevel, 0);
       } else {
@@ -4105,7 +4105,7 @@ void __fastcall PeriodicStatsCallback(::SGAMEDATA * pGame, ::UNIT * pUnit, int32
       return;
     }
 
-    int nAuraLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_item_aura, (uint16_t)nSkillId);
+    int nAuraLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_ITEM_AURA, (uint16_t)nSkillId);
     if (nAuraLevel <= 0) {
       GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_PERIODICSTATS, nOwnerGUID);
       return;
@@ -4144,15 +4144,15 @@ static void __stdcall sInitAuraSkill(::SGAMEDATA * pGame, eD2Skills eSkill, ::UN
         D2Common::Stats::StatsEx::SetSkillId(pStatList, eSkill);
         D2Common::Stats::StatsEx::SetSkillLevel(pStatList, nSkillLevel);
         D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit, pStatList, 1);
-        D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_modifierlist_skill, eSkill, 0);
-        D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_modifierlist_level, nSkillLevel, 0);
+        D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, STATS_MODIFIERLIST_SKILL, eSkill, 0);
+        D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, STATS_MODIFIERLIST_LEVEL, nSkillLevel, 0);
       }
     }
 
     SetPeriodicSkillTimer(pGame, pUnit, eSkill, nSkillLevel, 1);
 }
 
-// Server-side handler that spends a skill point to level up eSkill on pUnit. Reads the skill-point cost from TXT (skpoints calc), deducts UNITSTAT_newskills, allocates the skill, updates passive skills, recalculates pet limits for players, broadcasts NET 0x21 (UpdateItemOskill) to the client, and applies any passive state. Returns 1 on success, 0 if insufficient points or invalid skill.
+// Server-side handler that spends a skill point to level up eSkill on pUnit. Reads the skill-point cost from TXT (skpoints calc), deducts STATS_NEWSKILLS, allocates the skill, updates passive skills, recalculates pet limits for players, broadcasts NET 0x21 (UpdateItemOskill) to the client, and applies any passive state. Returns 1 on success, 0 if insufficient points or invalid skill.
 // @sourcefile .\SKILLS\Skills.cpp
 // 1.14d mac: 0026c5e9
 BOOL __fastcall AllocSkillPoint(::UNIT * pUnit, eD2Skills eSkill) {
@@ -4171,18 +4171,18 @@ BOOL __fastcall AllocSkillPoint(::UNIT * pUnit, eD2Skills eSkill) {
 
       nSkillCost = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->skpoints, eSkill, nCurLevel);
     }
-    if (D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_newskills, 0) < nSkillCost) {
+    if (D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_NEWSKILLS, 0) < nSkillCost) {
       return 0;
     }
 
-    D2Common::Stats::StatsEx::AddUnitStat(pUnit, UNITSTAT_newskills, -nSkillCost, 0);
+    D2Common::Stats::StatsEx::AddUnitStat(pUnit, STATS_NEWSKILLS, -nSkillCost, 0);
     D2SkillStrc* pSkill = D2Common::Skills::AllocSkill(pUnit, eSkill);
     D2Common::Skills::UpdateAllPassiveSkills(pUnit);
     if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER) {
       PLAYER::PlayerPets::PetsRecalculateAllPetLimits(UNIT::SUnit::GetGamePointer(pUnit), pUnit);
     }
     if (!pSkill) {
-      D2Common::Stats::StatsEx::AddUnitStat(pUnit, UNITSTAT_newskills, nSkillCost, 0);
+      D2Common::Stats::StatsEx::AddUnitStat(pUnit, STATS_NEWSKILLS, nSkillCost, 0);
       return 0;
     }
 
@@ -4209,7 +4209,7 @@ void __fastcall SelectSkill(::UNIT * pUnit, int32_t leftOrRight, eD2Skills eSkil
     short int ePrevAuraState;
     eD2TimerTypeDWORD eTimerType;
     int32_t nHandedness;
-    if (eSkill == SKILL_LeftHandSwing) {
+    if (eSkill == SKILL_LEFTHANDSWING) {
       return;
     }
     if (!leftOrRight) {
@@ -4277,7 +4277,7 @@ void __fastcall SelectSkill(::UNIT * pUnit, int32_t leftOrRight, eD2Skills eSkil
     sInitAuraSkill(UNIT::SUnit::GetGamePointer(pUnit), eSkill, pUnit);
 }
 
-// Strips all class skills from a player unit and refunds the spent skill points back as UNITSTAT_newskills. For each class skill that has a non-zero level: calls SetSkill to 0, sends NET_D2GS_SERVER_Send_0x21 to remove the oskill on the client, then recalculates all equipped item stats and player item state. Only operates on UNIT_PLAYER.
+// Strips all class skills from a player unit and refunds the spent skill points back as STATS_NEWSKILLS. For each class skill that has a non-zero level: calls SetSkill to 0, sends NET_D2GS_SERVER_Send_0x21 to remove the oskill on the client, then recalculates all equipped item stats and player item state. Only operates on UNIT_PLAYER.
 // @sourcefile .\SKILLS\Skills.cpp
 // 1.14d mac: 0026dc77
 void __fastcall ClearSkills(::SGAMEDATA * pGame, ::UNIT * pUnit) {
@@ -4301,7 +4301,7 @@ void __fastcall ClearSkills(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       }
     }
 
-    D2Common::Stats::StatsEx::AddUnitStat(pUnit, UNITSTAT_newskills, nRefundedPoints, 0);
+    D2Common::Stats::StatsEx::AddUnitStat(pUnit, STATS_NEWSKILLS, nRefundedPoints, 0);
     ITEMS::ItemMode::RecalcAllEquippedStats(pGame, pUnit);
     ITEMS::ItemMode::UpdatePlayerItemState(pGame, pUnit, 1);
 }

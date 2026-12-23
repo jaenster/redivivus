@@ -57,7 +57,7 @@ TEST_CASE("skills3: an imp rides a siege beast and gets off it alive or dies und
     // Under 10 percent of its life the imp dies getting off.
     EMon::AttachToHost(pGame, pImp, pBeast, (eD2Skills)kImpTeleport, 1);
     REQUIRE(HasState(pImp, UNIT_STATE_ATTACHED));
-    D2Common::Stats::StatsEx::SetUnitStat(pImp, UNITSTAT_hitpoints, Stat(pImp, UNITSTAT_maxhp) / 20, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pImp, STATS_HITPOINTS, Stat(pImp, STATS_MAXHP) / 20, 0);
     EMon::DetachFromHost(pGame, pImp, pBeast, kImpTeleport, 1);
     CHECK_FALSE(HasState(pImp, UNIT_STATE_ATTACHED));
     CHECK(UnitIsDead(pImp));

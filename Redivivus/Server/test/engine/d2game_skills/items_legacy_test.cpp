@@ -41,23 +41,23 @@ TEST_CASE("skills: the legacy crude quality cuts damage or defence to 75% and du
         CAPTURE(nSeed);
         UNIT * pAxe = Make("hax", nSeed);
         REQUIRE(pAxe != nullptr);
-        const int32_t nMax = Base(pAxe, UNITSTAT_maxdamage);
-        const int32_t nMin = Base(pAxe, UNITSTAT_mindamage);
+        const int32_t nMax = Base(pAxe, STATS_MAXDAMAGE);
+        const int32_t nMin = Base(pAxe, STATS_MINDAMAGE);
         CHECK(GItems::ApplyCrudeQuality(pAxe, &tCtx));
         CHECK(D2Common::DATATBLS::ItemTbls::LowQualityItemsGetLine(D2Common::ITEMS::Items::GetItemDataFileIndex(pAxe)) != nullptr);
-        CHECK(Base(pAxe, UNITSTAT_maxdamage) == (nMax * 75 / 100 < 2 ? 2 : nMax * 75 / 100));
-        CHECK(Base(pAxe, UNITSTAT_mindamage) == (nMin * 75 / 100 < 1 ? 1 : nMin * 75 / 100));
+        CHECK(Base(pAxe, STATS_MAXDAMAGE) == (nMax * 75 / 100 < 2 ? 2 : nMax * 75 / 100));
+        CHECK(Base(pAxe, STATS_MINDAMAGE) == (nMin * 75 / 100 < 1 ? 1 : nMin * 75 / 100));
         const int nThird = D2Common::DATATBLS::ItemTbls::ItemsGetLine(pAxe->nClassId)->bDurability / 3;
-        CHECK(Base(pAxe, UNITSTAT_maxdurability) == nThird);
-        CHECK(Base(pAxe, UNITSTAT_durability) >= nThird / 2);
-        CHECK(Base(pAxe, UNITSTAT_durability) <= nThird);
+        CHECK(Base(pAxe, STATS_MAXDURABILITY) == nThird);
+        CHECK(Base(pAxe, STATS_DURABILITY) >= nThird / 2);
+        CHECK(Base(pAxe, STATS_DURABILITY) <= nThird);
         d2game_items::FreeItem(pAxe);
 
         UNIT * pCap = Make("cap", nSeed);
         REQUIRE(pCap != nullptr);
-        const int32_t nAc = Base(pCap, UNITSTAT_armorclass);
+        const int32_t nAc = Base(pCap, STATS_ARMORCLASS);
         CHECK(GItems::ApplyCrudeQuality(pCap, &tCtx));
-        CHECK(Base(pCap, UNITSTAT_armorclass) == (nAc * 75 / 100 <= 0 ? 1 : nAc * 75 / 100));
+        CHECK(Base(pCap, STATS_ARMORCLASS) == (nAc * 75 / 100 <= 0 ? 1 : nAc * 75 / 100));
         d2game_items::FreeItem(pCap);
     }
     // A ring is neither weapon nor armour: FALSE.
@@ -75,11 +75,11 @@ TEST_CASE("skills: the legacy set pick names a set item of the base and doubles 
     // Plate is Sigon's Shelter (setitems.txt, classic Sigon's Complete Steel).
     UNIT * pPlate = Make("gth", 0);
     REQUIRE(pPlate != nullptr);
-    const int32_t nDur = Base(pPlate, UNITSTAT_durability);
-    const int32_t nMaxDur = Base(pPlate, UNITSTAT_maxdurability);
+    const int32_t nDur = Base(pPlate, STATS_DURABILITY);
+    const int32_t nMaxDur = Base(pPlate, STATS_MAXDURABILITY);
     REQUIRE(GItems::GenerateLegacySetItem(pPlate));
-    CHECK(Base(pPlate, UNITSTAT_durability) == (2 * nDur >= 255 ? 255 : 2 * nDur));
-    CHECK(Base(pPlate, UNITSTAT_maxdurability) == (2 * nMaxDur >= 255 ? 255 : 2 * nMaxDur));
+    CHECK(Base(pPlate, STATS_DURABILITY) == (2 * nDur >= 255 ? 255 : 2 * nDur));
+    CHECK(Base(pPlate, STATS_MAXDURABILITY) == (2 * nMaxDur >= 255 ? 255 : 2 * nMaxDur));
     const int nIndex = D2Common::ITEMS::Items::GetItemDataFileIndex(pPlate);
     REQUIRE(nIndex >= 0);
     REQUIRE(nIndex < (int)pTables->nNumSetItems);
@@ -106,13 +106,13 @@ TEST_CASE("skills: the classic staff mods give up to three class skills of level
         D2StatListExStrc * pBefore = D2Common::Stats::StatsEx::GetStatList(pStaff, UNIT_STATE_NONE, 0x40);
         std::vector<int> aOld;
         for (int s = nFirst; s < nFirst + 25; s++) {
-            aOld.push_back(pBefore ? D2Common::Stats::StatsEx::GetBaseStatValue(pBefore, UNITSTAT_item_singleskill, s) : 0);
+            aOld.push_back(pBefore ? D2Common::Stats::StatsEx::GetBaseStatValue(pBefore, STATS_ITEM_SINGLESKILL, s) : 0);
         }
         GItems::RollStaffModSkills(pStaff, 30, nFirst);
         D2StatListExStrc * pMods = D2Common::Stats::StatsEx::GetStatList(pStaff, UNIT_STATE_NONE, 0x40);
         int nAdded = 0;
         for (int s = nFirst; s < nFirst + 25 && pMods; s++) {
-            const int nGain = D2Common::Stats::StatsEx::GetBaseStatValue(pMods, UNITSTAT_item_singleskill, s) - aOld[s - nFirst];
+            const int nGain = D2Common::Stats::StatsEx::GetBaseStatValue(pMods, STATS_ITEM_SINGLESKILL, s) - aOld[s - nFirst];
             if (nGain != 0) {
                 CHECK(nGain >= 1);
                 CHECK(nGain <= 3);

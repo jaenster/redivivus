@@ -46,12 +46,12 @@ inline uint32_t SkMode(UNIT * pMon, int n) {
 }
 
 inline void SetLife(UNIT * p, int nPct) {
-    const int nMax = D2Common::Stats::StatsEx::StatsGetCurrentStat(p, UNITSTAT_maxhp, 0);
+    const int nMax = D2Common::Stats::StatsEx::StatsGetCurrentStat(p, STATS_MAXHP, 0);
     int32_t n = (int32_t)((int64_t)nMax * nPct / 100);
     if (n < 0x100) {
         n = 0x100;
     }
-    D2Common::Stats::StatsEx::SetUnitStat(p, UNITSTAT_hitpoints, n, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(p, STATS_HITPOINTS, n, 0);
 }
 
 }  // namespace d2game_ai4

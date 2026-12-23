@@ -94,13 +94,13 @@ static void sItemToggleHandState(::UNIT * pUnit) {
         Cursor::ItemSetItemOnHand(pUnit);
       }
 
-      Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(ESOUND_CURSOR_PASS, nullptr, 0, 0, 0);
     }
 }
 
 BOOL __stdcall TextHandleMouseMove() {
     if (ui::gnPlayerCashDisplay == 2) {
-    Sound::SoundPlaySound(SOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
+    Sound::SoundPlaySound(ESOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
     Dialog::gpHoradricCubeDialog = Dialog::AllocDialogStrc(0x96, 0x82, TextEmptyCallback, nullptr, 1, 0, 1, 0, 0, 0, 1);
     Dialog::SetHighlightStyle(Dialog::gpHoradricCubeDialog, 0);
     Dialog::AddStringData(Dialog::gpHoradricCubeDialog, D2Lang::StrTable::strtable::StrGetStringByIndex(0xd19), 0xf, 0, 0, 1, 0, 0);
@@ -128,7 +128,7 @@ void __fastcall TextHandleItemUse(int32_t nMouseX, int32_t nMouseY) {
 
     for (i = 0; i < nCashDisplayItemCount; i++) {
       if (nMouseX >= gaNpcCashTabs[i].nHitBoxX1 && nMouseX <= gaNpcCashTabs[i].nHitBoxX2 && nMouseY >= gaNpcCashTabs[i].nHitBoxY1 && nMouseY <= gaNpcCashTabs[i].nHitBoxY2) {
-        Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
+        Sound::SoundPlaySound(ESOUND_CURSOR_PASS, nullptr, 0, 0, 0);
         gaNpcCashTabs[i].bVisible = 1;
         gaNpcCashTabs[i].nHitTestState = 1;
       }
@@ -189,7 +189,7 @@ void __stdcall InputUseItemClick(PARAMS * pMsg) {
               || (npcmenu::GetInteractedUnitClassId() == 0x1ff && D2Common::ITEMS::Items::CheckIfItemCanHaveSockets(pItem))
               || (npcmenu::GetInteractedUnitClassId() == 0x200 && D2Common::ITEMS::Items::CheckIfItemCanBeNamed(pItem))
             : !nHoradricCubeUIState && pItemTxtRow->dwCode == 0x20747368))) {
-      Sound::SoundPlaySound(SOUND_CURSOR_ERROR, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(ESOUND_CURSOR_ERROR, nullptr, 0, 0, 0);
       return;
     }
 
@@ -443,7 +443,7 @@ BOOL __stdcall NPCShopIsRepairTabActive() {
       Cursor::ItemSetItemOnHand(pUnit);
     }
 
-    Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
+    Sound::SoundPlaySound(ESOUND_CURSOR_PASS, nullptr, 0, 0, 0);
     if (!UseItem::nHoradricCubeUIState) {
       int nUnitType;
       pUnit = UNIT::Player::GetPlayerUnitUI();
@@ -513,7 +513,7 @@ static BOOL sNPCShopGetActiveTabIndex(int32_t nMouseX, int32_t nMouseY) {
     // codegen-chosen: the count is re-read through a volatile lvalue each pass
     for (int nTabIdx = 0; nTabIdx < (nCount = *(volatile int*)&UseItem::nCashDisplayItemCount); nTabIdx++) {
       if (gaNpcCashTabs[nTabIdx].bVisible && nMouseX >= gaNpcCashTabs[nTabIdx].nHitBoxX1 && nMouseX <= gaNpcCashTabs[nTabIdx].nHitBoxX2 && nMouseY >= gaNpcCashTabs[nTabIdx].nHitBoxY1 && nMouseY <= gaNpcCashTabs[nTabIdx].nHitBoxY2) {
-        Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
+        Sound::SoundPlaySound(ESOUND_CURSOR_PASS, nullptr, 0, 0, 0);
         if (!nTabIdx) {
           UseItem::TextHandleMouseMove();
         } else {
@@ -580,9 +580,9 @@ void __fastcall HandleHoradricCubePacket(uint8_t * pPacket) {
         D2InventoryStrc* pInventory = UNIT::Player::GetPlayerUnitUI()->pInventory;
         D2Common::INVENTORY::Inventory::SetCursorItem(pInventory, nullptr);
         if (pPacket[6]) {
-          Sound::SoundPlaySound(SOUND_CURSOR_POINT_DROP, nullptr, 0, 0, 0);
+          Sound::SoundPlaySound(ESOUND_CURSOR_POINT_DROP, nullptr, 0, 0, 0);
         } else {
-          Sound::SoundPlaySound(SOUND_CURSOR_ERROR, nullptr, 0, 0, 0);
+          Sound::SoundPlaySound(ESOUND_CURSOR_ERROR, nullptr, 0, 0, 0);
         }
         UseItem::CloseHoradricCubeWindow();
         return;

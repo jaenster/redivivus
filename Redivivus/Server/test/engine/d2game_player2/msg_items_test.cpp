@@ -189,14 +189,14 @@ TEST_CASE("d2game player: 0x29 puts a scroll into its tome and 0x21 merges two s
     const uint32_t nTsc = UnitGetId(pTsc);
     UNIT * pTome = d2game_items::GiveItem(pUnit, "tbk", 0, 0);
     REQUIRE(pTome != nullptr);
-    const int32_t nQuantity = Stat(pTome, UNITSTAT_quantity);
+    const int32_t nQuantity = Stat(pTome, STATS_QUANTITY);
     // The town portal scroll goes into the town portal tome (Misc.txt tbk: book of tsc). The scroll
     // must be on the cursor or the ground (InsertScrollIntoBook): from the grid it is bad params.
     CHECK(Send(tPlayer, Pkt(0x29).U32(0x7fffff00).U32(UnitGetId(pTome))) == kBadTarget);
     CHECK(Send(tPlayer, Pkt(0x29).U32(nTsc).U32(UnitGetId(pTome))) == kBadParams);
     CHECK(Send(tPlayer, Pkt(0x19).U32(nTsc)) == kOk);
     CHECK(Send(tPlayer, Pkt(0x29).U32(nTsc).U32(UnitGetId(pTome))) == kOk);
-    CHECK(Stat(pTome, UNITSTAT_quantity) == nQuantity + 1);
+    CHECK(Stat(pTome, STATS_QUANTITY) == nQuantity + 1);
     CHECK(D2Game::UNIT::SUnit::FindUnitFromTable(tPlayer.pGame, UNIT_ITEM, nTsc) == nullptr);
     // A full tome (quantity at its max stack, Misc.txt tbk maxstack 20) takes no more: InsertScrollIntoBook
     // returns 0 without the bad-params flag, so the handler answers ok and the scroll stays on the cursor.
@@ -204,29 +204,29 @@ TEST_CASE("d2game player: 0x29 puts a scroll into its tome and 0x21 merges two s
     UNIT * pTsc2 = d2game_items::GiveItem(pUnit, "tsc", 2, 0);
     REQUIRE(pTsc2 != nullptr);
     CHECK(CItems::GetMaxStack(pTome) == 20);
-    StatsEx::SetUnitStat(pTome, UNITSTAT_quantity, 20, 0);
+    StatsEx::SetUnitStat(pTome, STATS_QUANTITY, 20, 0);
     CHECK(Send(tPlayer, Pkt(0x19).U32(UnitGetId(pTsc2))) == kOk);
     CHECK(Send(tPlayer, Pkt(0x29).U32(UnitGetId(pTsc2)).U32(UnitGetId(pTome))) == kOk);
     CHECK(HandItem(pUnit) == pTsc2);
-    CHECK(Stat(pTome, UNITSTAT_quantity) == 20);
+    CHECK(Stat(pTome, STATS_QUANTITY) == 20);
     CHECK(Send(tPlayer, Pkt(0x18).U32(UnitGetId(pTsc2)).U32(2).U32(0).U32(0)) == kOk);
     // Two arrow quivers (aqv, Misc.txt stackable) of 20 and 30 merge into one of 50.
     UNIT * pA = d2game_items::GiveItem(pUnit, "aqv", 4, 0);
     UNIT * pB = d2game_items::GiveItem(pUnit, "aqv", 6, 0);
     REQUIRE(pA != nullptr);
     REQUIRE(pB != nullptr);
-    StatsEx::SetUnitStat(pA, UNITSTAT_quantity, 20, 0);
-    StatsEx::SetUnitStat(pB, UNITSTAT_quantity, 30, 0);
+    StatsEx::SetUnitStat(pA, STATS_QUANTITY, 20, 0);
+    StatsEx::SetUnitStat(pB, STATS_QUANTITY, 30, 0);
     const int32_t nA = 20;
     const int32_t nB = 30;
     CHECK(Send(tPlayer, Pkt(0x21).U32(UnitGetId(pA)).U32(UnitGetId(pA))) == kBadParams);
     const uint32_t nGuidA = UnitGetId(pA);
     CHECK(Send(tPlayer, Pkt(0x21).U32(nGuidA).U32(UnitGetId(pB))) == kOk);
-    CHECK(Stat(pB, UNITSTAT_quantity) == nA + nB);
+    CHECK(Stat(pB, STATS_QUANTITY) == nA + nB);
     CHECK(D2Game::UNIT::SUnit::FindUnitFromTable(tPlayer.pGame, UNIT_ITEM, nGuidA) == nullptr);
     // 0x22 (unstack) is dead in 1.14d: RemoveStackItem refuses, which the handler lets through.
     CHECK(Send(tPlayer, Pkt(0x22).U32(UnitGetId(pB))) != kBadTarget);
-    CHECK(Stat(pB, UNITSTAT_quantity) == nA + nB);
+    CHECK(Stat(pB, STATS_QUANTITY) == nA + nB);
 }
 
 TEST_CASE("d2game player: 0x2A puts the cursor item into the Horadric Cube") {

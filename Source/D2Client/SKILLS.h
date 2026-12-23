@@ -25,7 +25,7 @@ namespace D2Client::SKILLS {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-// Client-side skill handler for Baal's Corpse Explosion (skill 0x11D). Finds all units within the explosion radius centred on pUnit using UnitFinds, then casts MISSILE_Baalcorpseexplodedelay at each corpse position. Randomises the missile start frame using the unit seed to stagger the visual burst. Returns TRUE always.
+// Client-side skill handler for Baal's Corpse Explosion (skill 0x11D). Finds all units within the explosion radius centred on pUnit using UnitFinds, then casts MISSILE_BAALCORPSEEXPLODEDELAY at each corpse position. Randomises the missile start frame using the unit seed to stagger the visual burst. Returns TRUE always.
 BOOL __fastcall CltDoFuncBaalCorpseExplosion(struct UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
 // Client-side do-function for multi-missile directed skills (e.g. Strafe, multi-shot variants). Validates skill id and txt row, checks room/town status, manages the progressive missile sound (plays if out of town, stops if in town). If not in town, evaluates cltcalc[0] for the repeat count and calls sCreateMultiMissileDirected three times per iteration for nSkillLvl calc rounds. Returns 0 if in town or skill invalid, 1 on success.
 BOOL __fastcall CltDoFuncMultiMissileDirected(struct UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl);

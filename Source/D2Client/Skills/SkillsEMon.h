@@ -50,7 +50,7 @@ BOOL __fastcall CltDoFuncEMonMissileAtParam(struct UNIT * pUnit, eD2Skills eSkil
 BOOL __fastcall CltStFuncCheckReviveCorpseSetParams(struct UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
 BOOL __fastcall CltDoFuncEMonMissileAtParamSP1(struct UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
 BOOL __fastcall CltDoFuncEMonHomingToOwner(struct UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
-// Client-side do-function for the Evil Monster vine-attack skill. Ensures the monster has a SKILL_VineAttack skill entry (creating it if absent), then increments the hit-count param. In Neutral anim mode fires a collision-based hit (ClientHitExplode) when range or hit-count threshold is reached, then selects missile type cltmissiled; in Walk mode picks randomly between cltmissilec variants. Spawns the chosen missile via sCltCreateMissileAtUnit when the fire condition is met, resetting params.
+// Client-side do-function for the Evil Monster vine-attack skill. Ensures the monster has a SKILL_VINEATTACK skill entry (creating it if absent), then increments the hit-count param. In Neutral anim mode fires a collision-based hit (ClientHitExplode) when range or hit-count threshold is reached, then selects missile type cltmissiled; in Walk mode picks randomly between cltmissilec variants. Spawns the chosen missile via sCltCreateMissileAtUnit when the fire condition is met, resetting params.
 // @sourcefile .\SKILLS\SkillsEMon.cpp
 BOOL __fastcall CltDoFuncEMonVineAttack(struct UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
 BOOL __fastcall CltDoFuncEMonBloodAndMissileB(struct UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl);

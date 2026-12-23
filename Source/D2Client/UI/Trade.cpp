@@ -169,7 +169,7 @@ namespace D2Client::UI::Trade {
 
 // 1.14d mac: 000f49b9
 int __stdcall ConfirmExchange() {
-    Sound::SoundPlaySound(SOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
+    Sound::SoundPlaySound(ESOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
     Dialog::FreeDialogStrc(Dialog::gpTradeAgreeDialog);
     Dialog::gpTradeAgreeDialog = 0;
     g_nTradeWindowState = 3;
@@ -179,7 +179,7 @@ int __stdcall ConfirmExchange() {
 
 // 1.14d mac: 000f4924
 int __stdcall GetPlayerGoldAmount() {
-    Sound::SoundPlaySound(SOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
+    Sound::SoundPlaySound(ESOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
     Dialog::FreeDialogStrc(Dialog::gpTradeAgreeDialog);
     Dialog::gpTradeAgreeDialog = 0;
     g_nTradeWindowState = 7;
@@ -208,7 +208,7 @@ int __stdcall DrawAgreeToTrade() {
 
 // 1.14d mac: 000f4a43
 int __stdcall GetPartnerGoldAmount() {
-    Sound::SoundPlaySound(SOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
+    Sound::SoundPlaySound(ESOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
     Dialog::FreeDialogStrc(Dialog::sghDialogWaitingForOther);
     Dialog::sghDialogWaitingForOther = 0;
     g_nTradeWindowState = 7;

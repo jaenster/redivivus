@@ -155,21 +155,21 @@ TEST_CASE("unitgame: a monster's passive dodge, avoid and evade answer with thei
     CHECK(Dmg::DamageCheckBlockAndEvasion(pGame, t.pAttacker, t.pVictim, 0, 0) == 0u);
     // sDamageCheckDefenseEvasion: a standing monster dodges melee (4) and avoids missiles (2) on a
     // 100% roll; moving (walk/run) it evades (8) instead.
-    SetStat(t.pVictim, UNITSTAT_passive_dodge, 100);
-    SetStat(t.pVictim, UNITSTAT_passive_avoid, 100);
-    SetStat(t.pVictim, UNITSTAT_passive_evade, 100);
+    SetStat(t.pVictim, STATS_PASSIVE_DODGE, 100);
+    SetStat(t.pVictim, STATS_PASSIVE_AVOID, 100);
+    SetStat(t.pVictim, STATS_PASSIVE_EVADE, 100);
     CHECK(Dmg::DamageCheckBlockAndEvasion(pGame, t.pAttacker, t.pVictim, 0, 0) == 4u);
     CHECK(Dmg::DamageCheckBlockAndEvasion(pGame, t.pAttacker, t.pVictim, 1, 0) == 2u);
     D2Common::Units::ChangeAnimMode(t.pVictim, MMODE_WALK);
     CHECK(Dmg::DamageCheckBlockAndEvasion(pGame, t.pAttacker, t.pVictim, 0, 0) == 8u);
     CHECK(Dmg::DamageCheckBlockAndEvasion(pGame, t.pAttacker, t.pVictim, 1, 0) == 8u);
-    SetStat(t.pVictim, UNITSTAT_passive_evade, 0);
+    SetStat(t.pVictim, STATS_PASSIVE_EVADE, 0);
     CHECK(Dmg::DamageCheckBlockAndEvasion(pGame, t.pAttacker, t.pVictim, 0, 0) == 0u);
 
     // With the block roll: blocks (1) at about the unit's block rate.
     D2Common::Units::ChangeAnimMode(t.pVictim, MMODE_NEUTRAL);
-    SetStat(t.pVictim, UNITSTAT_passive_dodge, 0);
-    SetStat(t.pVictim, UNITSTAT_passive_avoid, 0);
+    SetStat(t.pVictim, STATS_PASSIVE_DODGE, 0);
+    SetStat(t.pVictim, STATS_PASSIVE_AVOID, 0);
     const int nRate = D2Common::Units::GetBlockRate(t.pVictim, pGame->bExpansion);
     int nBlocks = 0;
     for (int i = 0; i < 1000; i++) {
@@ -192,8 +192,8 @@ TEST_CASE("unitgame: a monster's life leech heals it by the leech, scaled by the
     const int nDrain = pTxt->aDrain[0];
     const int32_t nMax = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(t.pAttacker);
     REQUIRE(nMax > 0x400);
-    SetStat(t.pAttacker, UNITSTAT_hitpoints, 0x100);
-    SetStat(t.pVictim, UNITSTAT_hitpoints, 50 << 8);
+    SetStat(t.pAttacker, STATS_HITPOINTS, 0x100);
+    SetStat(t.pVictim, STATS_HITPOINTS, 50 << 8);
     D2DamageStrc d;
     memset(&d, 0, sizeof(d));
     d.wResultFlags = 1;
@@ -210,8 +210,8 @@ TEST_CASE("unitgame: a monster's life leech heals it by the leech, scaled by the
             nExpected = nMax - 0x100;
         }
     }
-    CHECK(Stat(t.pAttacker, UNITSTAT_hitpoints) == 0x100 + nExpected);
-    CHECK(Stat(t.pVictim, UNITSTAT_hitpoints) == (50 << 8) - 0x300);
+    CHECK(Stat(t.pAttacker, STATS_HITPOINTS) == 0x100 + nExpected);
+    CHECK(Stat(t.pVictim, STATS_HITPOINTS) == (50 << 8) - 0x300);
 }
 
 TEST_CASE("unitgame: ignore-target-defense makes a player's hit near certain against a monster") {
@@ -221,8 +221,8 @@ TEST_CASE("unitgame: ignore-target-defense makes a player's hit near certain aga
     Pair t(0xd009);
     REQUIRE(t.Ok());
     UNIT * p = tP.pUnit;
-    SetStat(t.pVictim, UNITSTAT_level, 1);
-    SetStat(t.pVictim, UNITSTAT_armorclass, 50000);
+    SetStat(t.pVictim, STATS_LEVEL, 1);
+    SetStat(t.pVictim, STATS_ARMORCLASS, 50000);
     auto Rate = [&]() {
         int n = 0;
         for (int i = 0; i < 1000; i++) {
@@ -234,19 +234,19 @@ TEST_CASE("unitgame: ignore-target-defense makes a player's hit near certain aga
     CHECK(Rate() < 100);
     // item_ignoretargetac zeroes the defense of a normal (not boss, unique or merc) monster:
     // 100 * AR / (AR + 0) = 100%, then x2 * 1 / (1 + 1) = 100, capped at 95%.
-    SetStat(p, UNITSTAT_item_ignoretargetac, 1);
+    SetStat(p, STATS_ITEM_IGNORETARGETAC, 1);
     CHECK(Rate() > 900);
-    SetStat(p, UNITSTAT_item_ignoretargetac, 0);
+    SetStat(p, STATS_ITEM_IGNORETARGETAC, 0);
     // fractionaltargetac 100 removes the whole defense of a normal monster too.
-    SetStat(p, UNITSTAT_item_fractionaltargetac, 100);
+    SetStat(p, STATS_ITEM_FRACTIONALTARGETAC, 100);
     CHECK(Rate() > 900);
-    SetStat(p, UNITSTAT_item_fractionaltargetac, 0);
+    SetStat(p, STATS_ITEM_FRACTIONALTARGETAC, 0);
     // +to-hit against undead (the skeleton is undead) adds to the rating: a huge bonus wins.
-    SetStat(p, UNITSTAT_item_undead_tohit, 10000000);
+    SetStat(p, STATS_ITEM_UNDEAD_TOHIT, 10000000);
     CHECK(Rate() > 900);
-    SetStat(p, UNITSTAT_item_undead_tohit, 0);
+    SetStat(p, STATS_ITEM_UNDEAD_TOHIT, 0);
     // +to-hit against demons does nothing for an undead target.
-    SetStat(p, UNITSTAT_item_demon_tohit, 10000000);
+    SetStat(p, STATS_ITEM_DEMON_TOHIT, 10000000);
     CHECK(Rate() < 100);
-    SetStat(p, UNITSTAT_item_demon_tohit, 0);
+    SetStat(p, STATS_ITEM_DEMON_TOHIT, 0);
 }

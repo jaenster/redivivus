@@ -635,8 +635,8 @@ BOOL __fastcall CltCheckThrowableAmmo(::UNIT * pUnit) {
       szName = ".\\SKILLS\\Skills.cpp";
       bWeaponIsAmmo = 0;
       eSkillId = D2Common::Skills::GetSkillId(D2Common::Units::GetCurrentSkill(pUnit), szName, nShoots);
-      if (eSkillId == SKILL_Attack) {
-        nShoots = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pWeapon, UNITSTAT_item_magicarrow, 0);
+      if (eSkillId == SKILL_ATTACK) {
+        nShoots = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pWeapon, STATS_ITEM_MAGICARROW, 0);
         if (nShoots) {
           return 1;
         }
@@ -651,7 +651,7 @@ BOOL __fastcall CltCheckThrowableAmmo(::UNIT * pUnit) {
     ::UNIT* pAmmoItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, 4);
     if (pAmmoItem && (!bWeaponIsAmmo || pAmmoItem == pWeapon)) {
       nMagicArrowStat = D2Common::ITEMS::Items::IsStackable(pAmmoItem);
-      if (nMagicArrowStat || (nShoots = D2Common::ITEMS::Items::GetTxtItemTypesThrowable(pAmmoItem) , nShoots || (nShoots = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pAmmoItem, UNITSTAT_item_throwable, 0) , nShoots != 0))) {
+      if (nMagicArrowStat || (nShoots = D2Common::ITEMS::Items::GetTxtItemTypesThrowable(pAmmoItem) , nShoots || (nShoots = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pAmmoItem, STATS_ITEM_THROWABLE, 0) , nShoots != 0))) {
         nQuantity = D2Common::ITEMS::Items::CheckItemQuantity(pAmmoItem);
         return nQuantity;
       }
@@ -666,7 +666,7 @@ BOOL __fastcall CltCheckThrowableAmmo(::UNIT * pUnit) {
     if (!nMagicArrowStat) {
       nShoots = D2Common::ITEMS::Items::GetTxtItemTypesThrowable(pAmmoItem);
       if (!nShoots) {
-        nShoots = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pAmmoItem, UNITSTAT_item_throwable, 0);
+        nShoots = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pAmmoItem, STATS_ITEM_THROWABLE, 0);
         if (!nShoots) {
           return 0;
         }
@@ -1218,7 +1218,7 @@ BOOL __fastcall CltDoFuncBowShootArrow(::UNIT * pUnit, eD2Skills eSkill, int32_t
     if (bHasWeaponDrawn) {
       eMissilesId eMissileId;
       eMissileId = D2Common::Skills::GetArrowModifierSkill(pUnit, &nSkillLvl);
-      if (eMissileId != ~MISSILE_Arrow) {
+      if (eMissileId != ~MISSILE_ARROW) {
         CreateMissileAtSkillTarget(pUnit, eMissileId, eSkill, nSkillLvl);
         return 1;
       }
@@ -1256,7 +1256,7 @@ BOOL __fastcall CltDoFuncBowThrowItem(::UNIT * pUnit, eD2Skills eSkill, int32_t 
     return 1;
 }
 
-// Client-side skill cast initiator for a unit. Validates the skill row, performs the line-of-sight check (mapping SkillsTxt.lineofsight 1-5 to the appropriate collision mask), and sCanTargetDeadMonster gating. Ensures the skill object exists on the unit (allocates/adds it, clamping to max level and applying a skill-level bonus for overflow) and sets it as the unit's current skill. Cancels casting in town for non-town-allowed skills (HandleMessage 7 + plays the no-cast sound). Sets the unit's anim mode (or attack animation for melee Attack), runs the per-skill client-start function (cltstfunc), plays start/cast/class sounds, adds the cast overlay, and assigns missile light. Returns the skill result code (SKILL_Attack signals abort/no-op). __fastcall (EAX=eSkill, ECX=pUnit).
+// Client-side skill cast initiator for a unit. Validates the skill row, performs the line-of-sight check (mapping SkillsTxt.lineofsight 1-5 to the appropriate collision mask), and sCanTargetDeadMonster gating. Ensures the skill object exists on the unit (allocates/adds it, clamping to max level and applying a skill-level bonus for overflow) and sets it as the unit's current skill. Cancels casting in town for non-town-allowed skills (HandleMessage 7 + plays the no-cast sound). Sets the unit's anim mode (or attack animation for melee Attack), runs the per-skill client-start function (cltstfunc), plays start/cast/class sounds, adds the cast overlay, and assigns missile light. Returns the skill result code (SKILL_ATTACK signals abort/no-op). __fastcall (EAX=eSkill, ECX=pUnit).
 // @sourcefile .\SKILLS\Skills.cpp
 // 1.14d mac: 00081f3c
 static int32_t __stdcall sCastSkillClient(::UNIT * pUnit, eD2Skills eSkill, int32_t nOwnerGUID, uint32_t nSkillLevel) {
@@ -1439,7 +1439,7 @@ static int32_t __stdcall sCastSkillClient(::UNIT * pUnit, eD2Skills eSkill, int3
     }
 
     eD2PlayerAnimMode eAnimMode;
-    if (pUnit && (char)UnitGetType(pUnit) == UNIT_PLAYER && eSkill == SKILL_Attack) {
+    if (pUnit && (char)UnitGetType(pUnit) == UNIT_PLAYER && eSkill == SKILL_ATTACK) {
       eAnimMode = sPlayerChooseAttackAnimation(pUnit);
     } else {
       eAnimMode = D2Common::Skills::GetSkillMode(pUnit, pSkill);
@@ -1453,11 +1453,11 @@ static int32_t __stdcall sCastSkillClient(::UNIT * pUnit, eD2Skills eSkill, int3
       }
     }
 
-    eD2Skills eSkillResult = SKILL_Kick;
+    eD2Skills eSkillResult = SKILL_KICK;
     const short nCltFuncIdx = pSkillTxt->cltstfunc;
     if (nCltFuncIdx >= 0 && nCltFuncIdx < SKILLCLTSTFUNCS_SIZE && SKILLCLTSTFUNCS[nCltFuncIdx]) {
       eSkillResult = (*SKILLCLTSTFUNCS[nCltFuncIdx])(pUnit, eSkill, nSkillLevel);
-      if (eSkillResult == SKILL_Attack) {
+      if (eSkillResult == SKILL_ATTACK) {
         D2Common::Units::SetCurrentSkill(pUnit, nullptr);
         if (pUnit && (UnitGetType(pUnit) == UNIT_PLAYER || UnitGetType(pUnit) == UNIT_MONSTER)) {
           UNIT::UnitMode::SetAnimMode(pUnit, PMODE_NEUTRAL);
@@ -1465,7 +1465,7 @@ static int32_t __stdcall sCastSkillClient(::UNIT * pUnit, eD2Skills eSkill, int3
       }
     }
 
-    if (eSkillResult != SKILL_Attack || !(pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4])) {
+    if (eSkillResult != SKILL_ATTACK || !(pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4])) {
       short nStartSound = pSkillTxt->stsound;
       if (nOwnerGUID != -1 && pSkillTxt->ItemCastSound > 0) {
         nStartSound = pSkillTxt->ItemCastSound;
@@ -1483,7 +1483,7 @@ static int32_t __stdcall sCastSkillClient(::UNIT * pUnit, eD2Skills eSkill, int3
 
       if (pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[6]) {
         const ESOUND eCastSound = UNIT::UnitSnd::GetSkillCastSound(pUnit, D2Common::Units::GetHitClassForPlayerOrMonster(pUnit));
-        if (eCastSound != SOUND_NONE) {
+        if (eCastSound != ESOUND_NONE) {
           const uint32_t nHitClass = D2Common::Units::GetHitClassForPlayerOrMonster(pUnit);
           UNIT::UnitSnd::GetSkillStartSound(pUnit, nHitClass);
           const int32_t nDelay = UNIT::UnitSnd::GetSkillStartSound(pUnit, nHitClass);
@@ -1512,7 +1512,7 @@ static int32_t __stdcall sCastSkillClient(::UNIT * pUnit, eD2Skills eSkill, int3
       }
     }
 
-    if (eSkillResult != SKILL_Attack && pSkillTxt->cltmissile[0] > 0) {
+    if (eSkillResult != SKILL_ATTACK && pSkillTxt->cltmissile[0] > 0) {
       AssignProperLight(pUnit, pSkillTxt->cltmissile[0]);
     }
 
@@ -1834,7 +1834,7 @@ void __fastcall ExecuteClientProgressWithAura(::UNIT * pUnit, ::UNIT * pUnit2, e
     pUnit->nInitSeed = nSavedInitSeed;
 }
 
-// Toggles dual-wield alternating attack for players carrying a usable weapon in both arm slots. If *pSwapState==0 and both arms hold a non-broken, non-potion weapon, reads SKILL_Attack param4 as the swap counter: if 0 sets it to 5 and switches active skill to SKILL_LeftHandSwing; otherwise resets param4 to 0 and restores SKILL_Attack. No-ops if pSwapState is already non-zero (mid-sequence).
+// Toggles dual-wield alternating attack for players carrying a usable weapon in both arm slots. If *pSwapState==0 and both arms hold a non-broken, non-potion weapon, reads SKILL_ATTACK param4 as the swap counter: if 0 sets it to 5 and switches active skill to SKILL_LEFTHANDSWING; otherwise resets param4 to 0 and restores SKILL_ATTACK. No-ops if pSwapState is already non-zero (mid-sequence).
 // 1.14d mac: 0008356d
 static void __stdcall sHandleDualWieldWeaponSwap(int * pSwapState, ::UNIT * pUnit) {
     BOOL bIsUsable;
@@ -1870,12 +1870,12 @@ static void __stdcall sHandleDualWieldWeaponSwap(int * pSwapState, ::UNIT * pUni
       return;
     }
 
-    D2SkillStrc* pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, SKILL_Attack, -1);
+    D2SkillStrc* pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, SKILL_ATTACK, -1);
     int32_t nSwapParam = D2Common::Skills::GetParam4(pSkill);
     if (!nSwapParam) {
       *pSwapState = 5;
       D2Common::Skills::SetParam4(pSkill, 5);
-      pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, SKILL_LeftHandSwing, -1);
+      pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, SKILL_LEFTHANDSWING, -1);
     } else {
       D2Common::Skills::SetParam4(pSkill, 0);
     }
@@ -1932,7 +1932,7 @@ int32_t __fastcall ProcessCastFromPacket(::UNIT * pUnit, int * pnCastArgs) {
     return sCastSkillClient(pUnit, *pnCastArgs, pnCastArgs[1], pnCastArgs[4]);
 }
 
-// Spawns a full 360-degree ring of 64 missiles (one per 4-byte entry in ganMissileRingCosOffsets/ganMissileRingSinOffsets). When pSkillArg1 is NULL fires all from pSkillArg2 (toggling a flag for MISSILE_Diabfire). When pSkillArg1 is non-NULL, randomly assigns each missile to pSkillArg1 or pSkillArg2 using the owner's RNG seed (1-in-6 chance selects pSkillArg1). Used by Nova-style skills.
+// Spawns a full 360-degree ring of 64 missiles (one per 4-byte entry in ganMissileRingCosOffsets/ganMissileRingSinOffsets). When pSkillArg1 is NULL fires all from pSkillArg2 (toggling a flag for MISSILE_DIABFIRE). When pSkillArg1 is non-NULL, randomly assigns each missile to pSkillArg1 or pSkillArg2 using the owner's RNG seed (1-in-6 chance selects pSkillArg1). Used by Nova-style skills.
 // 1.14d mac: 00083876 D2Client::SKILLS::Skills::CreateMissileRing
 static void __stdcall CreateMissileRing(D2SkillArgStrc * pAltMissileArg, D2SkillArgStrc * pMissileArg) {
     ::UNIT* pMissileUnit;
@@ -1964,7 +1964,7 @@ static void __stdcall CreateMissileRing(D2SkillArgStrc * pAltMissileArg, D2Skill
     do {
       pMissileArg->nUnitX = ganMissileRingCosOffsets[nTableOffset];
       pMissileArg->nUnitY = ganMissileRingSinOffsets[nTableOffset];
-      if (pMissileArg->nMissileTxtNo == MISSILE_Diabfire) {
+      if (pMissileArg->nMissileTxtNo == MISSILE_DIABFIRE) {
         pMissileArg->nFlags ^= 0x4000;
       }
 
@@ -2012,13 +2012,13 @@ void __fastcall SpawnMissilesAtTarget(::UNIT * pUnit, ::UNIT * pUnit2, eMissiles
       sSkillArg.nFlags |= 4;
       sSkillArg.nVelocityOverride = nVelocity;
     }
-    if (eMissilesId2 == ~MISSILE_Arrow) {
+    if (eMissilesId2 == ~MISSILE_ARROW) {
       int nRingIdx;
       nRingIdx = 0;
       do {
         sSkillArg.nUnitX = ganMissileRingCosOffsets[nRingIdx];
         sSkillArg.nUnitY = ganMissileRingSinOffsets[nRingIdx];
-        if (sSkillArg.nMissileTxtNo == MISSILE_Diabfire) {
+        if (sSkillArg.nMissileTxtNo == MISSILE_DIABFIRE) {
           sSkillArg.nFlags ^= 0x4000;
         }
 
@@ -2102,12 +2102,12 @@ void __fastcall ProcessActiveStateEffects(::UNIT * pUnit) {
 
       short nActiveFuncIdx = pStatesTxt->cltactivefunc;
       if (nActiveFuncIdx >= 0 && nActiveFuncIdx < SKILLCLTDOFUNCS_SIZE && SKILLCLTDOFUNCS[nActiveFuncIdx]) {
-        eD2Skills eSkill = SKILL_Attack;
+        eD2Skills eSkill = SKILL_ATTACK;
         int nSkillLevel = 1;
         D2StatListExStrc* pStateStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (eD2States)nState);
         if (pStateStatList) {
-          eSkill = (eD2Skills)D2Common::Stats::StatsEx::GetBaseStatValue(pStateStatList, UNITSTAT_modifierlist_skill, 0);
-          nSkillLevel = D2Common::Stats::StatsEx::GetBaseStatValue(pStateStatList, UNITSTAT_modifierlist_level, 0);
+          eSkill = (eD2Skills)D2Common::Stats::StatsEx::GetBaseStatValue(pStateStatList, STATS_MODIFIERLIST_SKILL, 0);
+          nSkillLevel = D2Common::Stats::StatsEx::GetBaseStatValue(pStateStatList, STATS_MODIFIERLIST_LEVEL, 0);
         }
 
         SKILLCLTDOFUNCS[pStatesTxt->cltactivefunc](pUnit, eSkill, nSkillLevel);
@@ -2395,7 +2395,7 @@ void __fastcall CltAllocStatListForSkill(::UNIT * pUnit, int32_t nAttackRate) {
     }
 
     D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit, pStatsEx, 1);
-    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_attackrate, nAttackRate, 0);
+    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_ATTACKRATE, nAttackRate, 0);
     D2Common::Units::UpdateAnimSpeed(pUnit, ".\\SKILLS\\Skills.cpp", 0x9e5);
 }
 

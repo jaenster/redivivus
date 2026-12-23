@@ -85,7 +85,7 @@ TEST_CASE("skills: the monster resurrection raises a dead monster where it fell"
         Aim(pCaster, pCorpse);
         Cast(pCaster, kResurrect, 5);
         if (!UnitIsDead(pCorpse)) {
-            CHECK(Stat(pCorpse, UNITSTAT_hitpoints) > 0);
+            CHECK(Stat(pCorpse, STATS_HITPOINTS) > 0);
             CHECK(X(pCorpse) == nX);
             CHECK(Y(pCorpse) == nY);
             bRaised = true;

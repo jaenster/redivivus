@@ -25,7 +25,7 @@ namespace D2Client::SKILLS::SkillsNec {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 BOOL __fastcall CltStFuncSpawnCltMissileC(struct UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
-// Client-side do-function for Necromancer curse skills that emit a streaming AoE center missile (e.g. Amplify Damage, Decrepify). Creates a MISSILE_Cursecenter at the target coordinates, frees its existing light map and allocates a new one, then sets the stream missile type and range (from aurarangecalc, clamped to min 2) so the missile fans out stream missiles over its radius. Returns TRUE on success.
+// Client-side do-function for Necromancer curse skills that emit a streaming AoE center missile (e.g. Amplify Damage, Decrepify). Creates a MISSILE_CURSECENTER at the target coordinates, frees its existing light map and allocates a new one, then sets the stream missile type and range (from aurarangecalc, clamped to min 2) so the missile fans out stream missiles over its radius. Returns TRUE on success.
 BOOL __fastcall CltDoFuncNecCurseCenterStreamMissile(struct UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
 BOOL __fastcall CltStFuncSpawnCltMissileCTowardTarget(struct UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
 BOOL __fastcall CltStFuncCheckCorpseSetPositionParams(struct UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl);

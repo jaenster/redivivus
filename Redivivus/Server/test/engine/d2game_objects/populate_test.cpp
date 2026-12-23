@@ -50,7 +50,7 @@ struct PopulateGuard {
 };
 
 // Up to two active rooms of each Act I wilderness level that take population: rooms beside a town
-// carry RoomEx flag 0x800000, for which GetLevelIdFromPopulatedRoom answers LEVEL_None.
+// carry RoomEx flag 0x800000, for which GetLevelIdFromPopulatedRoom answers LEVEL_ID_NONE.
 std::vector<ROOM *> WildRooms(int nPerLevel = 2) {
     std::vector<ROOM *> tRooms;
     ::SGAMEDATA * pGame = Town().pGame;

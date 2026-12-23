@@ -544,8 +544,8 @@ TEST_CASE("quests: A5Q5 the altar wakes the statues and the third Ancient's deat
     SetLevel(p->pUnit, 20);
     const uint32_t nExp20 = D2Common::DATATBLS::DataTbls::ExperienceGetLineLevel(4, 20);
     const uint32_t nExp21 = D2Common::DATATBLS::DataTbls::ExperienceGetLineLevel(4, 21);
-    D2Common::Stats::StatsEx::SetUnitStat(p->pUnit, UNITSTAT_experience, (int32_t)nExp20, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(p->pUnit, UNITSTAT_nextexp, (int32_t)nExp21, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(p->pUnit, STATS_EXPERIENCE, (int32_t)nExp20, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(p->pUnit, STATS_NEXTEXP, (int32_t)nExp21, 0);
     const uint32_t nGain = nExp21 - nExp20 < 1400000 ? nExp21 - nExp20 : 1400000;
     p->Drain();
     for (int i = 0; i < 3; i++) {
@@ -560,7 +560,7 @@ TEST_CASE("quests: A5Q5 the altar wakes the statues and the third Ancient's deat
     CHECK(pBlock->bAncientsDefeated == 1);
     CHECK(Has(pRecord, QUEST_RiteOfPassage, QUESTSTATE_Completed));
     CHECK(Has(pRecord, QUEST_RiteOfPassage, QUESTSTATE_JustCompleted));
-    CHECK((uint32_t)Stat(p->pUnit, UNITSTAT_experience) == nExp20 + nGain);
+    CHECK((uint32_t)Stat(p->pUnit, STATS_EXPERIENCE) == nExp20 + nGain);
     CHECK(Has(Record(tFar), QUEST_RiteOfPassage, QUESTSTATE_CannotCompleteQuestInGame));
     CHECK(pQuest->nStateFlag == 5);
     CHECK(pQuest->nStateFlagPrev == 0xd);

@@ -230,7 +230,7 @@ D2DrlgEnvironmentStrc * __fastcall DrlgEnvAllocEnvironment(D2PoolManagerStrc * p
 
     pEnv->nEnvironmentData = pDataTable->nEnvData;
     pEnv->nTicks = pEnv->nTimeRate * pDataTable->nLenght;
-    sDrlgEnvUpdateLightIntensity(pEnv, LEVEL_None, 0);
+    sDrlgEnvUpdateLightIntensity(pEnv, LEVEL_ID_NONE, 0);
     sDrlgEnvUpdateLightColor(0, pEnv);
     pEnv->nUnused = 0;
     DWORD dwInitTick = GetTickCount();
@@ -568,12 +568,12 @@ void __stdcall DrlgEnvTaintedSunBegin(ACT * pDrlgAct) {
     pEnv->nTimeIndex = 0;
     pEnv->nTicks = 0;
     pEnv->nEnvironmentData = aENVIRONMENTDATA2[0].nEnvData;
-    eAct eActNo = Drlg::DrlgGetActNum(LEVEL_None);
+    eAct eActNo = Drlg::DrlgGetActNum(LEVEL_ID_NONE);
     uint32_t nActNo = (uint32_t)eActNo;
-    sDrlgEnvUpdateLightIntensity(pEnv, LEVEL_None, nActNo);
+    sDrlgEnvUpdateLightIntensity(pEnv, LEVEL_ID_NONE, nActNo);
     pEnv->bEclipse = 1;
     sDrlgEnvInitEnvironmentCycle(pEnv);
-    sDrlgEnvUpdateLightIntensity(pEnv, LEVEL_None, nActNo);
+    sDrlgEnvUpdateLightIntensity(pEnv, LEVEL_ID_NONE, nActNo);
     sDrlgEnvUpdateLightColor(nActNo, pEnv);
 }
 
@@ -586,8 +586,8 @@ void __stdcall DrlgEnvTaintedSunEnd(ACT * pDrlgAct) {
     pEnv->nTimeIndex = 2;
     pEnv->nTicks = 0;
     pEnv->nEnvironmentData = aENVIRONMENTDATA1[7];
-    eAct eActNo = Drlg::DrlgGetActNum(LEVEL_None);
-    sDrlgEnvUpdateLightIntensity(pEnv, LEVEL_None, (uint32_t)eActNo);
+    eAct eActNo = Drlg::DrlgGetActNum(LEVEL_ID_NONE);
+    sDrlgEnvUpdateLightIntensity(pEnv, LEVEL_ID_NONE, (uint32_t)eActNo);
     pEnv->bEclipse = 0;
 }
 

@@ -103,7 +103,7 @@ void __fastcall SetLevelId(::UNIT * pUnit, eD2LevelId eLevel) {
 // 1.14d mac: 001d6edf
 eD2LevelId __fastcall GetMonsterArea(::UNIT * pUnit) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER ? pUnit->uTypeData.pUnitDataMonster : 0)) {
-      return LEVEL_None;
+      return LEVEL_ID_NONE;
     }
 
     return pUnit->uTypeData.pUnitDataMonster->eLevelId;
@@ -438,10 +438,10 @@ void __fastcall CreateAndEquipItem(::SGAMEDATA * pGame, ::UNIT * pUnit, D2MonEqu
       return;
     }
 
-    D2Common::Stats::StatsEx::SetUnitStat(pItemUnit, UNITSTAT_durability, D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pItemUnit), 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pItemUnit, STATS_DURABILITY, D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pItemUnit), 0);
 }
 
-// Force-kills all living, non-boss, neutral-alignment monsters of class nAltMonClassId or nAltMonClassId2 in the specified level (or all rooms of the act if eLevel==LEVEL_None). For each match, sets the Death skill and executes the lifecycle transition via ExecuteLifecycleTransition.
+// Force-kills all living, non-boss, neutral-alignment monsters of class nAltMonClassId or nAltMonClassId2 in the specified level (or all rooms of the act if eLevel==LEVEL_ID_NONE). For each match, sets the Death skill and executes the lifecycle transition via ExecuteLifecycleTransition.
 void __fastcall KillAllInLevel(::SGAMEDATA * pGame, int32_t nAltMonClassId, int32_t nAltMonClassId2, eD2LevelId eLevel) {
     bool bIsDead;
     ROOM* pRoom;
@@ -459,7 +459,7 @@ void __fastcall KillAllInLevel(::SGAMEDATA * pGame, int32_t nAltMonClassId, int3
 
     for (pRoom = D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomFromAct(pGame->pAct[neAct]); pRoom; pRoom = pRoom->pDrlgRoomNext) {
       eD2LevelId eRoomLevelId;
-      if (eLevel == LEVEL_None || (eRoomLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom) , eRoomLevelId == eLevel)) {
+      if (eLevel == LEVEL_ID_NONE || (eRoomLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom) , eRoomLevelId == eLevel)) {
         pNextUnit = pRoom->pUnitList;
         while (pUnit = pNextUnit) {
           pNextUnit = pUnit->ptRoomNext;
@@ -564,19 +564,19 @@ static void __stdcall sInitStats(::SGAMEDATA * pGame, ROOM * pRoom, D2MonsterReg
     }
 
     D2Common::Stats::StatsEx::AllocStatListEx(pUnit, 0, (fpStatListExChangeCb)ITEMS::ItemMode::StatsListExFuncCallback, pGame);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_level, nMonLevel, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_monster_playercount, nPlayerCount, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_damageresist, pMonStatsTxt->aResDm[nDifficulty], 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_magicresist, pMonStatsTxt->aResMa[nDifficulty], 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_fireresist, pMonStatsTxt->aResFi[nDifficulty], 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_lightresist, pMonStatsTxt->aResLi[nDifficulty], 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_coldresist, pMonStatsTxt->aResCo[nDifficulty], 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_poisonresist, pMonStatsTxt->aResPo[nDifficulty], 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_toblock, pMonStatsTxt->aToBlock[nDifficulty], 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_attackrate, 100, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_velocitypercent, 75, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_other_animrate, 100, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_last_sent_hp_pct, 0x80, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_LEVEL, nMonLevel, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_MONSTER_PLAYERCOUNT, nPlayerCount, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_DAMAGERESIST, pMonStatsTxt->aResDm[nDifficulty], 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_MAGICRESIST, pMonStatsTxt->aResMa[nDifficulty], 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_FIRERESIST, pMonStatsTxt->aResFi[nDifficulty], 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_LIGHTRESIST, pMonStatsTxt->aResLi[nDifficulty], 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_COLDRESIST, pMonStatsTxt->aResCo[nDifficulty], 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_POISONRESIST, pMonStatsTxt->aResPo[nDifficulty], 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_TOBLOCK, pMonStatsTxt->aToBlock[nDifficulty], 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_ATTACKRATE, 100, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_VELOCITYPERCENT, 75, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_OTHER_ANIMRATE, 100, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_LAST_SENT_HP_PCT, 0x80, 0);
     BOOL bMultiplayer = !GAME_IsSinglePlayer(pGame);
     D2MonStatsInitStrc sMonStats;
     memset(&sMonStats, 0, sizeof(sMonStats));
@@ -588,10 +588,10 @@ static void __stdcall sInitStats(::SGAMEDATA * pGame, ROOM * pRoom, D2MonsterReg
     }
 
     int nMaxHp = nHitpoints << 8;
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_maxhp, nMaxHp, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, nMaxHp, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_armorclass, sMonStats.nAC, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_experience, sMonStats.nExp + D2Common::DATATBLS::DataTbls::D2ApplyPercent(sMonStats.nExp, monLevelData.nPlayerMultiplyer2, 100), 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_MAXHP, nMaxHp, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_HITPOINTS, nMaxHp, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_ARMORCLASS, sMonStats.nAC, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_EXPERIENCE, sMonStats.nExp + D2Common::DATATBLS::DataTbls::D2ApplyPercent(sMonStats.nExp, monLevelData.nPlayerMultiplyer2, 100), 0);
     int nRegen = pMonStatsTxt->DamageRegen;
     if (nRegen < 0) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xde);
@@ -611,7 +611,7 @@ static void __stdcall sInitStats(::SGAMEDATA * pGame, ROOM * pRoom, D2MonsterReg
       }
     }
 
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hpregen, nHpRegen, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_HPREGEN, nHpRegen, 0);
     D2Common::Monsters::MONSTERS::ApplyDifficultyScaling(pUnit, pGame->bExpansion, pGame->nDifficulty);
     D2StatListExStrc* pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 1, 0, UNIT_MONSTER, !pUnit ? -1 : UnitGetId(pUnit));
     D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit, pStatList, 1);

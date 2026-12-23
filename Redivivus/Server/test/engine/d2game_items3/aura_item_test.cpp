@@ -54,7 +54,7 @@ TEST_CASE("d2game items3: a worn item_aura stat runs the aura timer until the it
     UNIT * pUnit = tPlayer.pUnit;
     REQUIRE(GetTimerFrameOrZero(pGame, pUnit) == 0u);
     // skills.txt Might (98): an aura with aurastate might (33).
-    UNIT * pCap = WearCap(pUnit, UNITSTAT_item_aura, 3, SKILL_Might);
+    UNIT * pCap = WearCap(pUnit, STATS_ITEM_AURA, 3, SKILL_MIGHT);
     REQUIRE(pCap != nullptr);
     CHECK(UnitGetMode(pCap) == ITEM_MODE_INVBODY);
     // ProcessPeriodicAuraTick: event 9 (periodic stats) armed for the owner.
@@ -74,8 +74,8 @@ TEST_CASE("d2game items3: a worn state stat gives the owner the state and taking
     REQUIRE(tPlayer.Ok());
     UNIT * pUnit = tPlayer.pUnit;
     REQUIRE_FALSE(HasState(pUnit, UNIT_STATE_CONVICTION));
-    // UNITSTAT_state, layer = the state: on with a non-zero value.
-    UNIT * pCap = WearCap(pUnit, UNITSTAT_state, 1, UNIT_STATE_CONVICTION);
+    // STATS_STATE, layer = the state: on with a non-zero value.
+    UNIT * pCap = WearCap(pUnit, STATS_STATE, 1, UNIT_STATE_CONVICTION);
     REQUIRE(pCap != nullptr);
     CHECK(HasState(pUnit, UNIT_STATE_CONVICTION));
     CHECK(Send(tPlayer, Pkt(0x1c).U16(INVBODYLOC_HEAD)) == kOk);

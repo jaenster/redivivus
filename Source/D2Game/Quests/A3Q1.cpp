@@ -346,14 +346,14 @@ BOOL __fastcall CompleteQuestStates(::SGAMEDATA * pGame, ::UNIT * pUnit, void * 
     return 0;
 }
 
-// RewardStatPoints — Lam Esen's Tome reward grant (run via IteratePlayerOrMonsterUnits, after CompleteQuestStates). If the player's record has RewardAwaits set, grant +5 stat points (UNITSTAT_statpts) — Lam Esen's reward — send quest update 0xf, then clear RewardAwaits so the reward is one-time. (NOTE: real-game Lam Esen reward is +5 stat points, matching code; the task's "Golden Bird +20 life" does not apply to this TU.)
+// RewardStatPoints — Lam Esen's Tome reward grant (run via IteratePlayerOrMonsterUnits, after CompleteQuestStates). If the player's record has RewardAwaits set, grant +5 stat points (STATS_STATPTS) — Lam Esen's reward — send quest update 0xf, then clear RewardAwaits so the reward is one-time. (NOTE: real-game Lam Esen reward is +5 stat points, matching code; the task's "Golden Bird +20 life" does not apply to this TU.)
 // 1.14d mac: 0023516a
 BOOL __fastcall RewardStatPoints(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bRewardAwaits = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_LamEsensTome, QUESTSTATE_RewardAwaits);
     if (bRewardAwaits == 1) {
-      D2Common::Stats::StatsEx::AddUnitStat(pUnit, UNITSTAT_statpts, 5, 0);
+      D2Common::Stats::StatsEx::AddUnitStat(pUnit, STATS_STATPTS, 5, 0);
       SendQuestState(pUnit, 0xf);
       /* UnsetQuestState(LamEsensTome, state 1=RewardAwaits) — consume the reward so
                          +5 stats granted once */ D2Common::QuestRecord::UnsetQuestState(pBitBuffer, QUEST_LamEsensTome, QUESTSTATE_RewardAwaits);

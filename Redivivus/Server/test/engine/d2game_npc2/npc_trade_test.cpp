@@ -113,11 +113,11 @@ int CountClass(UNIT * pUnit, int32_t nClassId) {
 }
 
 void Prepare(Hero & tHero, int32_t nGold) {
-    SetStat(tHero.pPlayer, UNITSTAT_level, 30);
-    SetStat(tHero.pPlayer, UNITSTAT_strength, 200);
-    SetStat(tHero.pPlayer, UNITSTAT_dexterity, 200);
-    SetStat(tHero.pPlayer, UNITSTAT_gold, nGold);
-    SetStat(tHero.pPlayer, UNITSTAT_goldbank, 0);
+    SetStat(tHero.pPlayer, STATS_LEVEL, 30);
+    SetStat(tHero.pPlayer, STATS_STRENGTH, 200);
+    SetStat(tHero.pPlayer, STATS_DEXTERITY, 200);
+    SetStat(tHero.pPlayer, STATS_GOLD, nGold);
+    SetStat(tHero.pPlayer, STATS_GOLDBANK, 0);
 }
 
 // What the NPC pays for a plain item (CalcTransactionCost type 1, 1.14d 0062f81a: buyMult * cost / 1024,
@@ -164,13 +164,13 @@ TEST_CASE("npc2: 0x32 refuses an unknown item, a foreign item, a busy cursor and
     // A vendor item while the cursor holds something, result 7 (0x851), and nothing is paid.
     Send(tHero, Buy(nNpc, UnitGetId(pStock), 0, false));
     CHECK(LastTxn(tHero).nResult == 7);
-    CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) == 50000);
+    CHECK(Stat(tHero.pPlayer, STATS_GOLD) == 50000);
     CHECK(Inv::INVENTORYGetHandItem(InvOf(tHero.pPlayer)) == pLoose);
     REQUIRE(ToGrid(tHero.pPlayer, pLoose, 0, 0));
     // Gamble mode (2) with no gamble screen open for the player, result 7 (0x80b).
     Send(tHero, Buy(nNpc, UnitGetId(pStock), 2, false));
     CHECK(LastTxn(tHero).nResult == 7);
-    CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) == 50000);
+    CHECK(Stat(tHero.pPlayer, STATS_GOLD) == 50000);
     // Not the interacted NPC (HandleBuyConfirmation 00577f30), result 9.
     tNpc.Close(tHero.pPlayer);
     tHero.TakePackets();
@@ -187,7 +187,7 @@ TEST_CASE("npc2: a stack buy of arrows fills the partial quiver in the pack") {
     REQUIRE(pQuiver != nullptr);
     const int32_t nMax = ItemsTxt("aqv")->dwMaxStack;
     REQUIRE(nMax > 100);
-    SetStat(pQuiver, UNITSTAT_quantity, 100);
+    SetStat(pQuiver, STATS_QUANTITY, 100);
     Npc tNpc(kCharsi);
     REQUIRE(tNpc.pNpc != nullptr);
     tNpc.Talk(tHero.pPlayer);
@@ -202,12 +202,12 @@ TEST_CASE("npc2: a stack buy of arrows fills the partial quiver in the pack") {
     CHECK(t.nResult == 0);
     // BuyItem's autostack branch: the space left in the quiver (max - 100) is bought one arrow at a
     // time at the price of a quantity-1 quiver, and added to it; no new quiver.
-    CHECK(Stat(pQuiver, UNITSTAT_quantity) == nMax);
+    CHECK(Stat(pQuiver, STATS_QUANTITY) == nMax);
     CHECK(CountClass(tHero.pPlayer, nClass) == 1);
-    const int32_t nPaid = 50000 - Stat(tHero.pPlayer, UNITSTAT_gold);
+    const int32_t nPaid = 50000 - Stat(tHero.pPlayer, STATS_GOLD);
     CHECK(nPaid > 0);
     CHECK(nPaid % (nMax - 100) == 0);
-    CHECK(t.nGold == Stat(tHero.pPlayer, UNITSTAT_gold));
+    CHECK(t.nGold == Stat(tHero.pPlayer, STATS_GOLD));
 
     // A full quiver leaves no partial stack: the stack buy makes a new full quiver at the same
     // price per arrow (FindExistingStackInInventory returns the max stack as the space).
@@ -216,8 +216,8 @@ TEST_CASE("npc2: a stack buy of arrows fills the partial quiver in the pack") {
     // 00577830: InventoryCheckIfItemCanBeAutoBelted false -> bStackBuy = 0, so the quantity set in the
     // loop is skipped).
     const int32_t nPerArrow = nPaid / (nMax - 100);
-    const int32_t nBefore = Stat(tHero.pPlayer, UNITSTAT_gold);
-    const int32_t nStockQty = Stat(pStock, UNITSTAT_quantity);
+    const int32_t nBefore = Stat(tHero.pPlayer, STATS_GOLD);
+    const int32_t nStockQty = Stat(pStock, STATS_QUANTITY);
     std::vector<uint32_t> aMine;
     for (UNIT * p = Inv::GetFirstItem(InvOf(tHero.pPlayer)); p; p = Inv::GetNextItem(p)) {
         aMine.push_back(UnitGetId(p));
@@ -225,10 +225,10 @@ TEST_CASE("npc2: a stack buy of arrows fills the partial quiver in the pack") {
     Send(tHero, Buy(tNpc.Guid(), UnitGetId(pStock), 0, true));
     CHECK(LastTxn(tHero).nResult == 0);
     CHECK(CountClass(tHero.pPlayer, nClass) == 2);
-    CHECK(nBefore - Stat(tHero.pPlayer, UNITSTAT_gold) == nPerArrow * nMax);
+    CHECK(nBefore - Stat(tHero.pPlayer, STATS_GOLD) == nPerArrow * nMax);
     for (UNIT * p = Inv::GetFirstItem(InvOf(tHero.pPlayer)); p; p = Inv::GetNextItem(p)) {
         if (std::find(aMine.begin(), aMine.end(), UnitGetId(p)) == aMine.end()) {
-            CHECK(Stat(p, UNITSTAT_quantity) == nStockQty);
+            CHECK(Stat(p, STATS_QUANTITY) == nStockQty);
         }
     }
     tNpc.Close(tHero.pPlayer);
@@ -240,7 +240,7 @@ TEST_CASE("npc2: a sold magic weapon goes on the vendor's shelf at full durabili
     Prepare(tHero, 1000);
     UNIT * pItem = GiveItem(tHero.pPlayer, "ssd", 0, 0, false, QUALITY_MAGIC);
     REQUIRE(pItem != nullptr);
-    SetStat(pItem, UNITSTAT_durability, 1);
+    SetStat(pItem, STATS_DURABILITY, 1);
     const uint32_t nItem = UnitGetId(pItem);
     Npc tNpc(kCharsi);
     REQUIRE(tNpc.pNpc != nullptr);
@@ -260,8 +260,8 @@ TEST_CASE("npc2: a sold magic weapon goes on the vendor's shelf at full durabili
     CHECK(t.nResult == 1);
     CHECK(t.nType == 3);
     CHECK(t.nGuid == nItem);
-    CHECK(t.nGold == Stat(tHero.pPlayer, UNITSTAT_gold));
-    CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) > 1000);
+    CHECK(t.nGold == Stat(tHero.pPlayer, STATS_GOLD));
+    CHECK(Stat(tHero.pPlayer, STATS_GOLD) > 1000);
     CHECK(CountClass(tHero.pPlayer, nClass) == 0);
     // The resale copy: one more of the class in the vendor's inventory, repaired to its maximum.
     CHECK(CountClass(tNpc.pNpc, nClass) == nShelf + 1);
@@ -272,7 +272,7 @@ TEST_CASE("npc2: a sold magic weapon goes on the vendor's shelf at full durabili
         }
     }
     REQUIRE(pResale != nullptr);
-    CHECK(Stat(pResale, UNITSTAT_durability) == D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pResale));
+    CHECK(Stat(pResale, STATS_DURABILITY) == D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pResale));
     CHECK(CItems::GetItemQuality(pResale) == QUALITY_MAGIC);
     tNpc.Close(tHero.pPlayer);
 }
@@ -295,7 +295,7 @@ TEST_CASE("npc2: ethereal and personalized items sell without a resale copy") {
         tHero.TakePackets();
         CHECK(Send(tHero, Sell(tNpc.Guid(), UnitGetId(pItem), ITEM_MODE_INVGRID)) == 0);
         CHECK(LastTxn(tHero).nResult == 1);
-        CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) > 1000);
+        CHECK(Stat(tHero.pPlayer, STATS_GOLD) > 1000);
         CHECK(CountClass(tNpc.pNpc, nClass) == nShelf);
         tNpc.Close(tHero.pPlayer);
     }
@@ -319,7 +319,7 @@ TEST_CASE("npc2: selling from the cursor and from the body") {
     tHero.TakePackets();
     CHECK(Send(tHero, Sell(tNpc.Guid(), UnitGetId(pPotion), ITEM_MODE_HAND)) == 0);
     CHECK(LastTxn(tHero).nResult == 1);
-    CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) == 100 + nPaid);
+    CHECK(Stat(tHero.pPlayer, STATS_GOLD) == 100 + nPaid);
     CHECK(Inv::INVENTORYGetHandItem(InvOf(tHero.pPlayer)) == nullptr);
 
     // Mode 1, worn: the cap leaves its body location and is paid for.
@@ -328,12 +328,12 @@ TEST_CASE("npc2: selling from the cursor and from the body") {
     REQUIRE(pCap != nullptr);
     tNpc.Talk(tHero.pPlayer);
     tNpc.Menu(tHero.pPlayer, 1);
-    const int32_t nGold = Stat(tHero.pPlayer, UNITSTAT_gold);
+    const int32_t nGold = Stat(tHero.pPlayer, STATS_GOLD);
     tHero.TakePackets();
     CHECK(Send(tHero, Sell(tNpc.Guid(), UnitGetId(pCap), ITEM_MODE_INVBODY)) == 0);
     const Txn t = LastTxn(tHero);
     CHECK(t.nResult == 1);
-    CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) > nGold);
+    CHECK(Stat(tHero.pPlayer, STATS_GOLD) > nGold);
     CHECK(CountClass(tHero.pPlayer, ClassIdOf("cap")) == 0);
     tNpc.Close(tHero.pPlayer);
 }

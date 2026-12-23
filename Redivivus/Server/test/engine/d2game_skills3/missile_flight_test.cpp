@@ -84,12 +84,12 @@ TEST_CASE("skills3: every skill missile fired by a player flies with its skill a
         }
         // The caster lives through its own missile with 0 <= hit points <= max.
         CHECK_FALSE(UnitIsDead(pUnit));
-        CHECK(Stat(pUnit, UNITSTAT_hitpoints) > 0);
-        CHECK(Stat(pUnit, UNITSTAT_hitpoints) <= Stat(pUnit, UNITSTAT_maxhp));
+        CHECK(Stat(pUnit, STATS_HITPOINTS) > 0);
+        CHECK(Stat(pUnit, STATS_HITPOINTS) <= Stat(pUnit, STATS_MAXHP));
         UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pTarget->dwId);
         if (p) {
-            CHECK(Stat(p, UNITSTAT_hitpoints) >= 0);
-            CHECK(Stat(p, UNITSTAT_hitpoints) <= Stat(p, UNITSTAT_maxhp));
+            CHECK(Stat(p, STATS_HITPOINTS) >= 0);
+            CHECK(Stat(p, STATS_HITPOINTS) <= Stat(p, STATS_MAXHP));
         }
         Uncast(pUnit, aBefore);
         tScope.FreeAdded();

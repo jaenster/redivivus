@@ -307,7 +307,7 @@ BOOL __fastcall UpdateQuestStep(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg
       return 0;
     }
 
-    int32_t nPlayerLevel = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_level, 0);
+    int32_t nPlayerLevel = D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_LEVEL, 0);
     if (nPlayerLevel < (int)((pGame->nDifficulty + 1) * 0x14)) {
       return 0;
     }
@@ -529,7 +529,7 @@ static void __stdcall RewardExperienceFromAncients(::SGAMEDATA * pQuestData, ::U
     }
 
     int32_t pExpTxt = D2Common::DATATBLS::DataTbls::ExperienceGetMaxLevel(ePlayerClassId);
-    int nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
+    int nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LEVEL, 0);
     if (nLevel >= pExpTxt) {
       return;
     }
@@ -546,18 +546,18 @@ static void __stdcall RewardExperienceFromAncients(::SGAMEDATA * pQuestData, ::U
         return;
       }
 
-      nCurrentExp = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_nextexp, 0);
-      nExpNeeded = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_experience, 0);
+      nCurrentExp = D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_NEXTEXP, 0);
+      nExpNeeded = D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_EXPERIENCE, 0);
       nValue = nCurrentExp - nExpNeeded;
       if (!(nExpRemaining < nValue)) {
-        D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_experience, nCurrentExp, 0);
-        D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_lastexp, nValue, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_EXPERIENCE, nCurrentExp, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_LASTEXP, nValue, 0);
         UNIT::SUnitMsg::PlayerStatsLevelUp(pQuestData, pUnit);
         nExpRemaining -= nValue;
-        nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
+        nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LEVEL, 0);
       } else {
-        nExpRemaining += D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_experience, 0);
-        D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_experience, nExpRemaining, 0);
+        nExpRemaining += D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_EXPERIENCE, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_EXPERIENCE, nExpRemaining, 0);
         nExpRemaining = 0;
       }
     } while (nLevel < pExpTxt);
@@ -573,7 +573,7 @@ void __fastcall SetCompleteForPartyMember(::SGAMEDATA * pGame, ::UNIT * pUnit, v
       return;
     }
 
-    int32_t nLevel = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_level, 0);
+    int32_t nLevel = D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_LEVEL, 0);
     if (nLevel < (int)((pGame->nDifficulty + 1) * 0x14)) {
       return;
     }
@@ -584,7 +584,7 @@ void __fastcall SetCompleteForPartyMember(::SGAMEDATA * pGame, ::UNIT * pUnit, v
     }
 
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    if (eLevelId == LEVEL_None) {
+    if (eLevelId == LEVEL_ID_NONE) {
       return;
     }
 
@@ -643,7 +643,7 @@ BOOL __fastcall OnAncientsDefeated(::SGAMEDATA * pGame, ::UNIT * pUnit, void * p
         exit(-1);
       }
 
-      nAssertLine = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_level, 0);
+      nAssertLine = D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_LEVEL, 0);
       if (nAssertLine >= (int)((pGame->nDifficulty + 1) * 0x14)) {
         eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
         if (eLevelId == LEVEL_ArreatSummit) {
@@ -670,7 +670,7 @@ BOOL __fastcall OnAncientsDefeated(::SGAMEDATA * pGame, ::UNIT * pUnit, void * p
     return 0;
 }
 
-// [A5Q5 = Rite of Passage] sFireAncientDeathMissile: cosmetic — fires the MISSILE_AncientDeathCenter effect at a slain Ancient's position. No quest-state writes.
+// [A5Q5 = Rite of Passage] sFireAncientDeathMissile: cosmetic — fires the MISSILE_ANCIENTDEATHCENTER effect at a slain Ancient's position. No quest-state writes.
 static void __stdcall sFireAncientDeathMissile(D2QuestArgStrc * pQuestArg, D2QuestDataStrc * pQuestData, DWORD dwStatueGUID) {
     D2SkillArgStrc sSkillArg;
     ::UNIT* pAncientUnit = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_OBJECT, dwStatueGUID);
@@ -680,7 +680,7 @@ static void __stdcall sFireAncientDeathMissile(D2QuestArgStrc * pQuestArg, D2Que
 
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nFlags = 0x420;
-    sSkillArg.nMissileTxtNo = MISSILE_AncientDeathCenter;
+    sSkillArg.nMissileTxtNo = MISSILE_ANCIENTDEATHCENTER;
     sSkillArg.pOwner = pQuestArg->pTarget;
     sSkillArg.pMissile = sSkillArg.pOwner;
     UNIT_TYPE eUnitType = UnitGetType(pAncientUnit);
@@ -778,7 +778,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
       pBitBuffer = GetQuestBitBuffer(pQuestData->pGame, pQuestArgs->pPlayer);
       bIsCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_RiteOfPassage, QUESTSTATE_Completed);
       if (!bIsCompleted) {
-        nPosYSpawn2 = D2Common::Stats::StatsEx::GetUnitStat(pQuestArgs->pPlayer, UNITSTAT_level, 0);
+        nPosYSpawn2 = D2Common::Stats::StatsEx::GetUnitStat(pQuestArgs->pPlayer, STATS_LEVEL, 0);
         if (nPosYSpawn2 >= (int)((pQuestData->pGame->nDifficulty + 1) * 0x14)) {
           D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_RiteOfPassage, QUESTSTATE_Completed);
           D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_RiteOfPassage, QUESTSTATE_JustCompleted);

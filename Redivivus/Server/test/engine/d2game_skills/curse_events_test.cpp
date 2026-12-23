@@ -29,8 +29,8 @@ D2DamageStrc PhysHit(int32_t nDamage) {
 }
 
 void SetLife(UNIT * pUnit, int32_t nMax, int32_t nNow) {
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_maxhp, nMax, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, nNow, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_MAXHP, nMax, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_HITPOINTS, nNow, 0);
 }
 
 struct Cursed {
@@ -69,10 +69,10 @@ TEST_CASE("skills: Iron Maiden returns a cursed monster's melee damage to it at 
     REQUIRE(HasState(t.pMonster, SkillTxt(kIronMaiden)->auratargetstate));
     // skills.txt Iron Maiden calc1 = ln56 = par5 + (level - 1) * par6 = 200 + 4 * 25 = 300 (%), the
     // rate for a monster dealing the damage (ItemEventAuraThornsWithLifeSteal, mac 00266886).
-    const int32_t nHp = Stat(t.pMonster, UNITSTAT_hitpoints);
+    const int32_t nHp = Stat(t.pMonster, STATS_HITPOINTS);
     D2DamageStrc tHit = PhysHit(10 << 8);
     CHECK(SkNec::ItemEventAuraThornsWithLifeSteal(Game(), 0, t.pMonster, t.Unit(), &tHit, (eD2Skills)kIronMaiden, kLevel));
-    CHECK(Stat(t.pMonster, UNITSTAT_hitpoints) == nHp - (30 << 8));
+    CHECK(Stat(t.pMonster, STATS_HITPOINTS) == nHp - (30 << 8));
     // No damage dealt, nothing returned; an uncursed monster returns nothing either.
     D2DamageStrc tNone = PhysHit(0);
     CHECK_FALSE(SkNec::ItemEventAuraThornsWithLifeSteal(Game(), 0, t.pMonster, t.Unit(), &tNone, (eD2Skills)kIronMaiden, kLevel));
@@ -92,10 +92,10 @@ TEST_CASE("skills: Life Tap heals the attacker of a cursed monster by half the d
     SetLife(pUnit, 1000 << 8, 100 << 8);
     D2DamageStrc tHit = PhysHit(40 << 8);
     CHECK(SkNec::ItemEventAuraHealTarget(Game(), 0, t.pMonster, pUnit, &tHit, (eD2Skills)kLifeTap, kLevel));
-    CHECK(Stat(pUnit, UNITSTAT_hitpoints) == 120 << 8);
+    CHECK(Stat(pUnit, STATS_HITPOINTS) == 120 << 8);
     tHit = PhysHit(5000 << 8);
     CHECK(SkNec::ItemEventAuraHealTarget(Game(), 0, t.pMonster, pUnit, &tHit, (eD2Skills)kLifeTap, kLevel));
-    CHECK(Stat(pUnit, UNITSTAT_hitpoints) == Stat(pUnit, UNITSTAT_maxhp));
+    CHECK(Stat(pUnit, STATS_HITPOINTS) == Stat(pUnit, STATS_MAXHP));
     D2DamageStrc tNone = PhysHit(0);
     CHECK_FALSE(SkNec::ItemEventAuraHealTarget(Game(), 0, t.pMonster, pUnit, &tNone, (eD2Skills)kLifeTap, kLevel));
     SetLife(pUnit, 50000 << 8, 50000 << 8);
@@ -113,18 +113,18 @@ TEST_CASE("skills: the Clay Golem slow caps at 50 for players and 90 for plain m
     REQUIRE(tVictim.Ok());
     // ItemEventItemSlowTarget (Clay Golem's auraeventfunc 27): the striker's item_slow, at most 50 on
     // a player or a champion/unique and 90 on a plain monster, on UNIT_STATE_SLOWED's three speed stats.
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_item_slow, 100, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_ITEM_SLOW, 100, 0);
     for (UNIT * pTarget : {pMonster, tVictim.Unit()}) {
         const int nCap = pTarget == pMonster ? 90 : 50;
         CAPTURE(nCap);
         CHECK(SkNec::ItemEventItemSlowTarget(Game(), 0, pUnit, pTarget, nullptr, (eD2Skills)75, kLevel));
         D2StatListExStrc * pList = D2Common::Stats::StatsEx::GetStatsByState(pTarget, UNIT_STATE_SLOWED);
         REQUIRE(pList != nullptr);
-        CHECK(D2Common::Stats::StatsEx::GetStatByState(pList, UNITSTAT_velocitypercent) == -nCap);
-        CHECK(D2Common::Stats::StatsEx::GetStatByState(pList, UNITSTAT_attackrate) == -nCap);
-        CHECK(D2Common::Stats::StatsEx::GetStatByState(pList, UNITSTAT_other_animrate) == -nCap);
+        CHECK(D2Common::Stats::StatsEx::GetStatByState(pList, STATS_VELOCITYPERCENT) == -nCap);
+        CHECK(D2Common::Stats::StatsEx::GetStatByState(pList, STATS_ATTACKRATE) == -nCap);
+        CHECK(D2Common::Stats::StatsEx::GetStatByState(pList, STATS_OTHER_ANIMRATE) == -nCap);
     }
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_item_slow, 0, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_ITEM_SLOW, 0, 0);
     CHECK_FALSE(SkNec::ItemEventItemSlowTarget(Game(), 0, pUnit, pMonster, nullptr, (eD2Skills)75, kLevel));
 }
 
@@ -147,14 +147,14 @@ TEST_CASE("skills: the Blood Golem leech heals the striker from what the hit dre
     REQUIRE(nDrain > 0);
     D2DamageStrc tHit = PhysHit(100 << 8);
     CHECK(SkNec::ItemEventBloodGolemLifeSteal(Game(), 0, pUnit, pMonster, &tHit, (eD2Skills)85, kLevel));
-    const int32_t nGain = Stat(pUnit, UNITSTAT_hitpoints) - (100 << 8);
+    const int32_t nGain = Stat(pUnit, STATS_HITPOINTS) - (100 << 8);
     const int32_t nDrawn = (100 << 8) * nDrain / 100;
     CHECK(nGain >= nDrawn * SkillTxt(85)->Param[0] / 100);
     CHECK(nGain <= nDrawn * SkillTxt(85)->Param[1] / 100);
     // The striker at full life gains nothing past its maximum.
     SetLife(pUnit, 1000 << 8, 1000 << 8);
     CHECK(SkNec::ItemEventBloodGolemLifeSteal(Game(), 0, pUnit, pMonster, &tHit, (eD2Skills)85, kLevel));
-    CHECK(Stat(pUnit, UNITSTAT_hitpoints) == 1000 << 8);
+    CHECK(Stat(pUnit, STATS_HITPOINTS) == 1000 << 8);
     CHECK_FALSE(SkNec::ItemEventBloodGolemLifeSteal(Game(), 0, pUnit, pMonster, nullptr, (eD2Skills)85, kLevel));
     SetLife(pUnit, 50000 << 8, 50000 << 8);
 }

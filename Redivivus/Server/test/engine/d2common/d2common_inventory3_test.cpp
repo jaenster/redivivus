@@ -53,7 +53,7 @@ void SetQuantity(UNIT * pItem, int32_t nQuantity) {
     if (!pItem->pStatsEx) {
         SE::AllocStatListEx(pItem, 0, nullptr, nullptr);
     }
-    SE::SetUnitStat(pItem, UNITSTAT_quantity, nQuantity, 0);
+    SE::SetUnitStat(pItem, STATS_QUANTITY, nQuantity, 0);
 }
 
 UNIT * NewPlayer(int32_t nClass, int32_t nGuid) {

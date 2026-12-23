@@ -112,7 +112,7 @@ const D2MagicAffixTxt * FirstWithMultiply(const D2MagicAffixTxt * pFrom, const D
 // 0xffff, so every multiply divides first.
 UNIT * NewCoat(eD2ItemQuality eQuality) {
     UNIT * p = D2cNewItemOfCode("xlt", eQuality);
-    Stat(p, UNITSTAT_armorclass, D2cItemTxt("xlt")->dwMaxAc);
+    Stat(p, STATS_ARMORCLASS, D2cItemTxt("xlt")->dwMaxAc);
     D2cItemFlag(p, ITEM_FLAG_IDENTIFIED);
     return p;
 }
@@ -191,7 +191,7 @@ TEST_CASE("d2common: c6 items automagic, magic and rare prices past 0xffff divid
     const D2NpcTxt * pNpc = Charsi();
     Quests q;
     UNIT * pPlayer = D2cNewUnit(UNIT_PLAYER, 0);
-    Stat(pPlayer, UNITSTAT_level, 10);
+    Stat(pPlayer, STATS_LEVEL, 10);
 
     // Superior with an automagic row: only that row (no stat bonuses, so no stat costs).
     UNIT * pSuperior = NewCoat(QUALITY_SUPERIOR);
@@ -222,7 +222,7 @@ TEST_CASE("d2common: c6 items unique and set prices past 0xffff use the row's co
     const D2NpcTxt * pNpc = Charsi();
     Quests q;
     UNIT * pPlayer = D2cNewUnit(UNIT_PLAYER, 0);
-    Stat(pPlayer, UNITSTAT_level, 10);
+    Stat(pPlayer, STATS_LEVEL, 10);
 
     int nUnique = -1;
     for (int i = 0; i < D2cTables()->nNumUniqueItems; ++i) {
@@ -270,11 +270,11 @@ TEST_CASE("d2common: c6 items a large repair takes the quest repair multiply aft
     Quests q;
     D2Common::QuestRecord::SetQuestState(&q.tBuf, (eD2Quests)pNpc->questflag[0], QUESTSTATE_Completed);
     UNIT * pPlayer = D2cNewUnit(UNIT_PLAYER, 0);
-    Stat(pPlayer, UNITSTAT_level, 10);
+    Stat(pPlayer, STATS_LEVEL, 10);
     UNIT * pCoat = NewCoat(QUALITY_NORMAL);
-    Stat(pCoat, UNITSTAT_armorclass, D2cItemTxt("xlt")->dwMaxAc * 6);
-    Stat(pCoat, UNITSTAT_maxdurability, 100);
-    Stat(pCoat, UNITSTAT_durability, 0);
+    Stat(pCoat, STATS_ARMORCLASS, D2cItemTxt("xlt")->dwMaxAc * 6);
+    Stat(pCoat, STATS_MAXDURABILITY, 100);
+    Stat(pCoat, STATS_DURABILITY, 0);
     REQUIRE(CItems::CanBeRepaired(pCoat) == 1u);
     CHECK(CItems::CalcTransactionCost(pPlayer, pCoat, 0, &q.tBuf, kCharsi, kTypeRepair) ==
           Scale(pNpc->questrepmult[0], nRepair));
@@ -307,11 +307,11 @@ TEST_CASE("d2common: c6 items stat costs shift a value and take a skill event's 
     CHECK(nRepair == 1000 + 1000 * pShift->multiply * 10 / 1024 + pShift->add);
     D2cFreeItem(pAxe);
 
-    REQUIRE(StatCost(UNITSTAT_item_skillonattack)->encode == 2);
+    REQUIRE(StatCost(STATS_ITEM_SKILLONATTACK)->encode == 2);
     const int nBits = D2cTables()->nChargedSkillLevelBits;
     const D2SkillsTxt * pNova = D2cTables()->pTxtSkills + 44;   // Frost Nova
     UNIT * pSword = D2cNewItemOfCode("hax");
-    Mod(pSword, UNITSTAT_item_skillonattack, 10, (uint16_t)((44 << nBits) | 5));
+    Mod(pSword, STATS_ITEM_SKILLONATTACK, 10, (uint16_t)((44 << nBits) | 5));
     nSell = 1000;
     nBuy = 1000;
     nRepair = 1000;
@@ -373,9 +373,9 @@ TEST_CASE("d2common: c6 items 0x48..0x56 streams move the prefix id by each vers
         w.Put(0, 1);          // no automagic
         w.Put(0x300, 11);     // prefix
         w.Put(6, 11);         // suffix
-        w.Put((uint32_t)StatCost(UNITSTAT_maxdurability)->saveAdd[1], StatCost(UNITSTAT_maxdurability)->saveBits[1]);
+        w.Put((uint32_t)StatCost(STATS_MAXDURABILITY)->saveAdd[1], StatCost(STATS_MAXDURABILITY)->saveBits[1]);
         if (aCases[i].nVersion <= 0x49) {
-            w.Put(UNITSTAT_item_charged_skill, 9);
+            w.Put(STATS_ITEM_CHARGED_SKILL, 9);
             w.Put(42 | (5u << 9) | (7u << 14) | (15u << 22), 29);   // Static Field 5, 7 of 15
         }
         w.Put(0x1ff, 9);
@@ -388,7 +388,7 @@ TEST_CASE("d2common: c6 items 0x48..0x56 streams move the prefix id by each vers
         CHECK(CItems::GetMagicSuffix(pItem, 0) == 6);
         if (aCases[i].nVersion <= 0x49) {
             const int nLevelBits = D2cTables()->nChargedSkillLevelBits;
-            CHECK(ModOf(pItem, UNITSTAT_item_charged_skill, (uint16_t)((42 << nLevelBits) | 5)) == ((15 << 8) | 7));
+            CHECK(ModOf(pItem, STATS_ITEM_CHARGED_SKILL, (uint16_t)((42 << nLevelBits) | 5)) == ((15 << 8) | 7));
         }
         D2cFreeItem(pItem);
     }
@@ -402,10 +402,10 @@ TEST_CASE("d2common: c6 items a 0x5c stream puts the monster-type stats on class
     Header(w, ITEM_FLAG_IDENTIFIED, "hax", 9, QUALITY_NORMAL);
     w.Put(0, 1);          // no automagic
     w.Put(0, 1);          // no realm data
-    w.Put((uint32_t)StatCost(UNITSTAT_maxdurability)->saveAdd[1], StatCost(UNITSTAT_maxdurability)->saveBits[1]);
-    w.Put(UNITSTAT_attack_vs_montype, 9);
+    w.Put((uint32_t)StatCost(STATS_MAXDURABILITY)->saveAdd[1], StatCost(STATS_MAXDURABILITY)->saveBits[1]);
+    w.Put(STATS_ATTACK_VS_MONTYPE, 9);
     w.Put(3, 3);
-    w.Put(UNITSTAT_damage_vs_montype, 9);
+    w.Put(STATS_DAMAGE_VS_MONTYPE, 9);
     w.Put(1, 3);
     w.Put(0x1ff, 9);
     int32_t nRead = 0;
@@ -413,19 +413,19 @@ TEST_CASE("d2common: c6 items a 0x5c stream puts the monster-type stats on class
     UNIT * pItem = Load(w, 0x5c, &nRead, &nError);
     CHECK(nError == 0);
     CHECK(nRead == w.Size());
-    CHECK(ModOf(pItem, UNITSTAT_item_addclassskills, 5) == 3);
-    CHECK(ModOf(pItem, UNITSTAT_item_addclassskills, 6) == 1);
-    CHECK(ModOf(pItem, UNITSTAT_attack_vs_montype) == 0);
-    CHECK(ModOf(pItem, UNITSTAT_item_allskills) == 0);
+    CHECK(ModOf(pItem, STATS_ITEM_ADDCLASSSKILLS, 5) == 3);
+    CHECK(ModOf(pItem, STATS_ITEM_ADDCLASSSKILLS, 6) == 1);
+    CHECK(ModOf(pItem, STATS_ATTACK_VS_MONTYPE) == 0);
+    CHECK(ModOf(pItem, STATS_ITEM_ALLSKILLS) == 0);
     D2cFreeItem(pItem);
 }
 
 TEST_CASE("d2common: c6 items armor durability is 8 bits before 0x60") {
     ENGINE_TEST_REQUIRE_DATA();
     // From 0x5d the new save columns (index 0) are used, but durability stays 8 bits up to 0x5f.
-    const D2ItemStatCostTxt * pAc = StatCost(UNITSTAT_armorclass);
-    const D2ItemStatCostTxt * pMax = StatCost(UNITSTAT_maxdurability);
-    const D2ItemStatCostTxt * pDur = StatCost(UNITSTAT_durability);
+    const D2ItemStatCostTxt * pAc = StatCost(STATS_ARMORCLASS);
+    const D2ItemStatCostTxt * pMax = StatCost(STATS_MAXDURABILITY);
+    const D2ItemStatCostTxt * pDur = StatCost(STATS_DURABILITY);
     REQUIRE(pDur->saveBits[0] != 8);
     Writer w;
     Header(w, ITEM_FLAG_IDENTIFIED, "cap", 3, QUALITY_NORMAL);
@@ -440,25 +440,25 @@ TEST_CASE("d2common: c6 items armor durability is 8 bits before 0x60") {
     UNIT * pCap = Load(w, 0x5d, &nRead, &nError);
     CHECK(nError == 0);
     CHECK(nRead == w.Size());
-    CHECK(SE::GetUnitStat(pCap, UNITSTAT_armorclass, 0) == 4);
-    CHECK(SE::GetUnitStat(pCap, UNITSTAT_maxdurability, 0) == 12);
-    CHECK(SE::GetUnitStat(pCap, UNITSTAT_durability, 0) == 7);
+    CHECK(SE::GetUnitStat(pCap, STATS_ARMORCLASS, 0) == 4);
+    CHECK(SE::GetUnitStat(pCap, STATS_MAXDURABILITY, 0) == 12);
+    CHECK(SE::GetUnitStat(pCap, STATS_DURABILITY, 0) == 7);
     D2cFreeItem(pCap);
 }
 
 TEST_CASE("d2common: c6 items a stream with strength twice in a row is refused") {
     ENGINE_TEST_REQUIRE_DATA();
     // The stat loop stops with an error when strength follows strength (a corrupt stream).
-    const D2ItemStatCostTxt * pMax = StatCost(UNITSTAT_maxdurability);
-    const D2ItemStatCostTxt * pStr = StatCost(UNITSTAT_strength);
+    const D2ItemStatCostTxt * pMax = StatCost(STATS_MAXDURABILITY);
+    const D2ItemStatCostTxt * pStr = StatCost(STATS_STRENGTH);
     Writer w;
     Header(w, ITEM_FLAG_IDENTIFIED, "hax", 9, QUALITY_NORMAL);
     w.Put(0, 1);          // no automagic
     w.Put(0, 1);          // no realm data
     w.Put((uint32_t)pMax->saveAdd[0], pMax->saveBits[0]);
-    w.Put(UNITSTAT_strength, 9);
+    w.Put(STATS_STRENGTH, 9);
     w.Put((uint32_t)(5 + pStr->saveAdd[0]), pStr->saveBits[0]);
-    w.Put(UNITSTAT_strength, 9);
+    w.Put(STATS_STRENGTH, 9);
     w.Put((uint32_t)(5 + pStr->saveAdd[0]), pStr->saveBits[0]);
     w.Put(0x1ff, 9);
     int32_t nRead = 0;
@@ -483,7 +483,7 @@ TEST_CASE("d2common: c6 items a unique id past the table loads as no unique, a m
     // DeserializeFromBitBuffer: a unique's 12-bit id at or past uniqueitems.txt's size becomes -1;
     // a set id with no setitems.txt row (from 0x5d) or no sets.txt row (before) is an error.
     REQUIRE(D2cTables()->nNumUniqueItems < 0xfff);
-    const D2ItemStatCostTxt * pMax = StatCost(UNITSTAT_maxdurability);
+    const D2ItemStatCostTxt * pMax = StatCost(STATS_MAXDURABILITY);
     {
         Writer w;
         Header(w, ITEM_FLAG_IDENTIFIED, "hax", 9, QUALITY_UNIQUE);
@@ -561,19 +561,19 @@ TEST_CASE("d2common: c6 items a worn throwing stack short of full is restocked b
     REQUIRE(szCode != nullptr);
     CAPTURE(szCode);
     UNIT * pPlayer = D2cNewUnit(UNIT_PLAYER, 0, 1, kD2cInventory);
-    Stat(pPlayer, UNITSTAT_level, 10);
-    Stat(pPlayer, UNITSTAT_strength, 200);
-    Stat(pPlayer, UNITSTAT_dexterity, 200);
+    Stat(pPlayer, STATS_LEVEL, 10);
+    Stat(pPlayer, STATS_STRENGTH, 200);
+    Stat(pPlayer, STATS_DEXTERITY, 200);
     UNIT * pKnives = D2cNewItemOfCode(szCode);
     D2cItemFlag(pKnives, ITEM_FLAG_IDENTIFIED);
     REQUIRE(CItems::CanBeRepaired(pKnives) == 1u);
     const int nMax = CItems::GetMaxStack(pKnives);
     const int nCost = D2cItemTxt(szCode)->dwCost;
-    Stat(pKnives, UNITSTAT_quantity, nMax - 4);
+    Stat(pKnives, STATS_QUANTITY, nMax - 4);
     D2cWear(pPlayer, pKnives, INVBODYLOC_RARM);
     CHECK(CItems::CalcRepairAllCost(nullptr, pPlayer, kCharsi, 0, &q.tBuf, nullptr) == pNpc->repMult * nCost / 1024 * 4);
 
-    Stat(pKnives, UNITSTAT_quantity, nMax + 10);
+    Stat(pKnives, STATS_QUANTITY, nMax + 10);
     CHECK(Sell(pPlayer, pKnives, q) == pNpc->sellMult * nCost / 1024 * (nMax + 10));
     int nBuy = nMax * (pNpc->buyMult * nCost / 1024);
     if (nBuy > pNpc->maxBuy[0]) {

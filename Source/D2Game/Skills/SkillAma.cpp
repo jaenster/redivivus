@@ -106,7 +106,7 @@ static void __stdcall sUseQuanityAndDurability(::SGAMEDATA * pGame, int32_t nCha
 
     BOOL fIsStackableCheck = D2Common::ITEMS::Items::IsStackable(pUnit2);
     if (fIsStackableCheck) {
-      nCurrentDurability = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit2, UNITSTAT_quantity, 0);
+      nCurrentDurability = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit2, STATS_QUANTITY, 0);
       if (nCurrentDurability > 0) {
         sNewSeed = D2_SeedRoll(&pUnit->sSeed);
         if ((int)(sNewSeed % 100) < nChancePct) {
@@ -119,10 +119,10 @@ static void __stdcall sUseQuanityAndDurability(::SGAMEDATA * pGame, int32_t nCha
       if (bIsWeapon) {
         sNewSeed = D2_SeedRoll(&pUnit->sSeed);
         if ((int)(sNewSeed % 100) < nChancePct) {
-          nCurrentDurability = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit2, UNITSTAT_durability, 0);
+          nCurrentDurability = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit2, STATS_DURABILITY, 0);
           bIsWeapon = nCurrentDurability - nDurabilityLoss;
           if ((int)bIsWeapon >= 0 && bIsWeapon) {
-            D2Common::Stats::StatsEx::SetUnitStat(pUnit2, UNITSTAT_durability, bIsWeapon, 0);
+            D2Common::Stats::StatsEx::SetUnitStat(pUnit2, STATS_DURABILITY, bIsWeapon, 0);
             GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClient(pUnit, ".\\SKILLS\\SkillAma.cpp", 0x9b), pUnit2, true, 0x48, bIsWeapon, 0);
             return;
           }
@@ -503,7 +503,7 @@ BOOL __fastcall SrvDoFuncMultipleShot(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Sk
       }
 
       nCenterCount = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[2], eSkill, nSkillLvl);
-      if (nCenterCount == SKILL_Attack) {
+      if (nCenterCount == SKILL_ATTACK) {
         nCenterCount = nArrowSpread;
       }
 
@@ -525,8 +525,8 @@ BOOL __fastcall SrvDoFuncMultipleShot(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Sk
           MISSILES::Missiles::CreatingMissile(pGame, &sSkillArg);
           nTargetX += nDirX;
           nTargetY += nDirY;
-          eSkill -= SKILL_Kick;
-        } while (eSkill != SKILL_Attack);
+          eSkill -= SKILL_KICK;
+        } while (eSkill != SKILL_ATTACK);
       }
 
       sSkillArg.nFlags &= -65537;
@@ -538,8 +538,8 @@ BOOL __fastcall SrvDoFuncMultipleShot(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Sk
           MISSILES::Missiles::CreatingMissile(pGame, &sSkillArg);
           nTargetX += nDirX;
           nTargetY += nDirY;
-          eSkill -= SKILL_Kick;
-        } while (eSkill != SKILL_Attack);
+          eSkill -= SKILL_KICK;
+        } while (eSkill != SKILL_ATTACK);
       }
 
       sSkillArg.nFlags |= 0x10000;
@@ -568,8 +568,8 @@ void __fastcall AmazonDamagePercentCallback(::UNIT * pUnit, intptr_t nDamagePerc
       return;
     }
 
-    int nCurDamagePercent = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_damagepercent, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_damagepercent, nCurDamagePercent + (int32_t)nDamagePercent, 0);
+    int nCurDamagePercent = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_DAMAGEPERCENT, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_DAMAGEPERCENT, nCurDamagePercent + (int32_t)nDamagePercent, 0);
 }
 
 // Server SrvDoFunc for Guided Arrow (skill 010). Sets UNITFLAG_SKSRVDOFUNC on the caster, selects srvmissilea or srvmissileb depending on weapon class, then spawns the Guided Arrow missile. If a damage-percent calc value is present, attaches the AmazonDamagePercentCallback. Encodes the direction delta (cursor minus caster position) into the missile's TargetY field for homing.
@@ -925,10 +925,10 @@ BOOL __fastcall SrvDoFuncSummonDecoy(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Ski
     D2Common::Units::StoreOwner(pSummon, pUnit);
     int32_t nDecoyHp = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
     nDecoyHp = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nDecoyHp, D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[2], eSkill, nSkillLvl), 100);
-    D2Common::Stats::StatsEx::SetUnitStat(pSummon, UNITSTAT_hitpoints, nDecoyHp, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pSummon, UNITSTAT_maxhp, nDecoyHp, 0);
-    const int nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pSummon, UNITSTAT_level, nLevel, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pSummon, STATS_HITPOINTS, nDecoyHp, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pSummon, STATS_MAXHP, nDecoyHp, 0);
+    const int nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LEVEL, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pSummon, STATS_LEVEL, nLevel, 0);
     SkillNec::SetSummonBaseStats(pGame, pUnit, pSummon, 0, nSkillLvl);
     SkillNec::ApplySummonBuffs(pGame, pUnit, pSummon, eSkill, nSkillLvl, 0);
     const int32_t nDuration = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[1], eSkill, nSkillLvl);

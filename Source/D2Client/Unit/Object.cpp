@@ -729,7 +729,7 @@ void __fastcall ShrineGloamingReversePlayerName(::UNIT * pUnit, ::UNIT * pPlayer
     strncpy(pPlayerData->szCharName, _strrev(pPlayerData->szCharName), nMaxLen);
 }
 
-// Spawns a 5×5 grid of Fireball missiles (MISSILE_Fireball) centred on pUnit's position, toggling X/Y offsets from ±5 to ±20 in steps of 5. Missile level is clamped to 1–8 based on pPlayer's level/5. Called server-side for trap objects (e.g. fire towers).
+// Spawns a 5×5 grid of Fireball missiles (MISSILE_FIREBALL) centred on pUnit's position, toggling X/Y offsets from ±5 to ±20 in steps of 5. Missile level is clamped to 1–8 based on pPlayer's level/5. Called server-side for trap objects (e.g. fire towers).
 // 1.14d mac: 0012096b
 void __fastcall SpawnFireballGrid(::UNIT * pUnit, ::UNIT * pPlayer, D2ShrinesTxt * pShrinesTxt) {
     for (int32_t i = 1; i < 5; ++i) {
@@ -742,8 +742,8 @@ void __fastcall SpawnFireballGrid(::UNIT * pUnit, ::UNIT * pPlayer, D2ShrinesTxt
         sSkillArg.nUnitX = (i & 1) ? 5 * i : -5 * i;
         sSkillArg.nUnitY = (j & 1) ? 5 * j : -5 * j;
         sSkillArg.pOwner = pPlayer;
-        sSkillArg.nMissileTxtNo = MISSILE_Fireball;
-        int32_t nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, UNITSTAT_level, 0) / 5;
+        sSkillArg.nMissileTxtNo = MISSILE_FIREBALL;
+        int32_t nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_LEVEL, 0) / 5;
         if (nLevel < 1) {
           nLevel = 1;
         } else if (nLevel > 8) {
@@ -756,7 +756,7 @@ void __fastcall SpawnFireballGrid(::UNIT * pUnit, ::UNIT * pPlayer, D2ShrinesTxt
     }
 }
 
-// Spawns a 6-missile ring of MISSILE_Explosivepotion around pUnit's position in a fixed ±6-tile grid pattern. pPlayer is the owner; skill level (nToHit) is clamped to [1,8] from pPlayer's level/5. Called when an explosive potion object triggers.
+// Spawns a 6-missile ring of MISSILE_EXPLOSIVEPOTION around pUnit's position in a fixed ±6-tile grid pattern. pPlayer is the owner; skill level (nToHit) is clamped to [1,8] from pPlayer's level/5. Called when an explosive potion object triggers.
 // 1.14d mac: 00120aa9
 void __fastcall SpawnExplosivePotionGrid(::UNIT * pUnit, ::UNIT * pPlayer, D2ShrinesTxt * pShrinesTxt) {
     D2SkillArgStrc sSkillArg;
@@ -794,8 +794,8 @@ void __fastcall SpawnExplosivePotionGrid(::UNIT * pUnit, ::UNIT * pPlayer, D2Shr
       sSkillArg.pOwner = pPlayer;
       sSkillArg.pMissile = pUnit;
       sSkillArg.nParticleParam = 1;
-      sSkillArg.nMissileTxtNo = MISSILE_Explosivepotion;
-      nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, UNITSTAT_level, 0) / 5;
+      sSkillArg.nMissileTxtNo = MISSILE_EXPLOSIVEPOTION;
+      nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_LEVEL, 0) / 5;
       if (nLevel < 1) {
         nLevel = 1;
       } else if (nLevel > 8) {
@@ -807,7 +807,7 @@ void __fastcall SpawnExplosivePotionGrid(::UNIT * pUnit, ::UNIT * pPlayer, D2Shr
     }
 }
 
-// Identical structure to SpawnExplosivePotionGrid but fires MISSILE_Chokinggaspoition. Spawns 6 choking-gas missiles in a ±6-tile ring around pUnit; pPlayer owns them with level-scaled nToHit [1,8]. Called when a choking-gas potion object triggers.
+// Identical structure to SpawnExplosivePotionGrid but fires MISSILE_CHOKINGGASPOITION. Spawns 6 choking-gas missiles in a ±6-tile ring around pUnit; pPlayer owns them with level-scaled nToHit [1,8]. Called when a choking-gas potion object triggers.
 // 1.14d mac: 00120be7
 void __fastcall SpawnChokingGasGrid(::UNIT * pUnit, ::UNIT * pPlayer, D2ShrinesTxt * pShrinesTxt) {
     D2SkillArgStrc sSkillArg;
@@ -846,8 +846,8 @@ void __fastcall SpawnChokingGasGrid(::UNIT * pUnit, ::UNIT * pPlayer, D2ShrinesT
       sSkillArg.pOwner = pPlayer;
       sSkillArg.pMissile = pUnit;
       sSkillArg.nParticleParam = 1;
-      sSkillArg.nMissileTxtNo = MISSILE_Chokinggaspoition;
-      nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, UNITSTAT_level, 0) / 5;
+      sSkillArg.nMissileTxtNo = MISSILE_CHOKINGGASPOITION;
+      nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_LEVEL, 0) / 5;
       if (nLevel < 1) {
         nLevel = 1;
       } else if (nLevel > 8) {
@@ -899,7 +899,7 @@ static void __stdcall sPlayShrineSound(::UNIT * pUnit, ::UNIT * pSourceUnit) {
       }
 
       D2ShrineDispatchEntryStrc* t2_r0 = &aShrineDispatchTable[pShrineData->bCode];
-      if (t2_r0->nSoundId == SOUND_NONE) {
+      if (t2_r0->nSoundId == ESOUND_NONE) {
         return;
       }
 
@@ -1309,7 +1309,7 @@ bool __fastcall ClientFuncZooKeeper(::UNIT * pUnit) {
       uint32_t dwRoll;
       dwRoll = D2_SeedRoll(&pUnit->sSeed);
       if (dwRoll % 100 < 10) {
-        Sound::SoundPlaySound(SOUND_PALADIN_CANTCARRY_2, pUnit, 0, 0, 0);
+        Sound::SoundPlaySound(ESOUND_PALADIN_CANTCARRY_2, pUnit, 0, 0, 0);
       }
 
       dwRoll = D2_SeedRoll(&pUnit->sSeed);

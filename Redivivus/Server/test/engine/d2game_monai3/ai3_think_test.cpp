@@ -28,8 +28,8 @@ constexpr int kSuckerNest = 334;     // suckernest1, AI MosquitoNest (Skill1 Nes
 constexpr int kShadowMaster = 418;   // shadowmaster, AI ShadowMaster (aip8 279, Shadow Master)
 
 void SetLifePct(UNIT * p, int nPct) {
-    const int nMax = D2Common::Stats::StatsEx::StatsGetCurrentStat(p, UNITSTAT_maxhp, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(p, UNITSTAT_hitpoints, nMax / 100 * nPct, 0);
+    const int nMax = D2Common::Stats::StatsEx::StatsGetCurrentStat(p, STATS_MAXHP, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(p, STATS_HITPOINTS, nMax / 100 * nPct, 0);
 }
 
 }  // namespace
@@ -43,7 +43,7 @@ TEST_CASE("ai3 baboon: the retreat counter runs down and gives back the regenera
     REQUIRE(pMon != nullptr);
     D2AiGeneralStrc * pAi = AiOf(pMon);
     ::SGAMEDATA * pGame = f.Game();
-    D2Common::Stats::StatsEx::SetUnitStat(pMon, UNITSTAT_hpregen, 40, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pMon, STATS_HPREGEN, 40, 0);
     // nArgs[0] 3 at full life (> 0x4b percent): nArgs[0] - 1, nArgs[1] = 0, hpregen - nArgs[2]; out
     // of combat and above 0x4b percent the retreat ends, nArgs[0] = 0, and it walks back.
     pAi->nArgs[0] = 3;
@@ -52,19 +52,19 @@ TEST_CASE("ai3 baboon: the retreat counter runs down and gives back the regenera
     Think(&AI::ThinkBaboon, pGame, pMon, f.Player(), 10, 0);
     CHECK(V(pAi->nArgs[0]) == 0);
     CHECK(V(pAi->nArgs[1]) == 0);
-    CHECK(Stat(pMon, UNITSTAT_hpregen) == 25);
+    CHECK(Stat(pMon, STATS_HPREGEN) == 25);
     // Below 0x4b percent with turns left the regeneration stays and the retreat goes on.
     SetLifePct(pMon, 30);
     pAi->nArgs[0] = 3;
     pAi->nArgs[2] = 5;
     Think(&AI::ThinkBaboon, pGame, pMon, f.Player(), 10, 0);
     CHECK(V(pAi->nArgs[0]) == 2);
-    CHECK(Stat(pMon, UNITSTAT_hpregen) == 25);
+    CHECK(Stat(pMon, STATS_HPREGEN) == 25);
     // The last turn (nArgs[0] 1 -> 0) gives it back whatever the life.
     pAi->nArgs[0] = 1;
     Think(&AI::ThinkBaboon, pGame, pMon, f.Player(), 10, 0);
     CHECK(V(pAi->nArgs[0]) == 0);
-    CHECK(Stat(pMon, UNITSTAT_hpregen) == 20);
+    CHECK(Stat(pMon, STATS_HPREGEN) == 20);
     f.Free(pMon);
 }
 
@@ -121,7 +121,7 @@ TEST_CASE("ai3 baboon: hurt while attacking it may start a retreat with boosted 
         CAPTURE(nSeed);
         ToNeutral(pGame, pMon);
         SetLifePct(pMon, 5);
-        D2Common::Stats::StatsEx::SetUnitStat(pMon, UNITSTAT_hpregen, 64, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(pMon, STATS_HPREGEN, 64, 0);
         // AI state 3 is "attacking" (IsMonsterAttacking 0x005dd0e0).
         D2Game::Monster::SetAiState(pMon, 3);
         REQUIRE(AI::IsMonsterAttacking(pMon));
@@ -137,17 +137,17 @@ TEST_CASE("ai3 baboon: hurt while attacking it may start a retreat with boosted 
             const int nBonus = Aip(pMon, pGame, 5) * 64 / 8;
             CHECK(V(pAi->nArgs[0]) == (int)r1 + 2);
             CHECK(V(pAi->nArgs[2]) == nBonus);
-            CHECK(Stat(pMon, UNITSTAT_hpregen) == 64 + nBonus);
+            CHECK(Stat(pMon, STATS_HPREGEN) == 64 + nBonus);
             nRetreats++;
         } else {
             CHECK(V(pAi->nArgs[0]) == 0);
-            CHECK(Stat(pMon, UNITSTAT_hpregen) == 64);
+            CHECK(Stat(pMon, STATS_HPREGEN) == 64);
         }
     }
     CHECK(nRetreats > 0);
     // Without regeneration the retreat stores no bonus.
     SetLifePct(pMon, 5);
-    D2Common::Stats::StatsEx::SetUnitStat(pMon, UNITSTAT_hpregen, 0, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pMon, STATS_HPREGEN, 0, 0);
     for (uint32_t nSeed = 1; nSeed <= 30; nSeed++) {
         D2Game::Monster::SetAiState(pMon, 3);
         pAi->nArgs[0] = 0;
@@ -376,7 +376,7 @@ TEST_CASE("ai3 shadow: the shadow master init takes the owner's skill level and 
     pAi->nArgs[2] = 9;
     ThinkAs(&AI::InitShadowMasterNoInit, pGame, pMon, kShadowMaster, f.Player(), 0, 0);
     CHECK(V(pAi->nArgs[2]) == 1);
-    D2SkillStrc * pAttack = D2Common::Skills::GetSkillByIdAndOwner(pMon, SKILL_Attack, -1);
+    D2SkillStrc * pAttack = D2Common::Skills::GetSkillByIdAndOwner(pMon, SKILL_ATTACK, -1);
     REQUIRE(pAttack != nullptr);
     CHECK(D2Common::Units::GetLeftSkill(pMon) == pAttack);
     pAi->nOwnerGUIDEx = nSavedGuid;

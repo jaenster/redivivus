@@ -860,7 +860,7 @@ struct D2MonsterPathParamStrc {
     /* 0x04 */ struct UNIT * pLastTarget; // DynamicPath target unit cached by GetPathCount
     /* 0x08 */ int32_t nLastTargetX;
     /* 0x0C */ int32_t nLastTargetY;
-    /* 0x10 */ int32_t nVelocity; // applied as UNITSTAT_velocitypercent by sSetVelocityPercent
+    /* 0x10 */ int32_t nVelocity; // applied as STATS_VELOCITYPERCENT by sSetVelocityPercent
     /* 0x14 */ int32_t nDistanceToTarget;
     /* 0x18 */ int32_t nPathTypeOverride; // one-shot override consumed and cleared by AddGamePathCount
     /* 0x1C */ int32_t nVelocityOverride; // one-shot; ApplyCombatAndMonStats halts unless -126..126

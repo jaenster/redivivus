@@ -73,7 +73,7 @@ TEST_CASE("player3: a save writes the bow hand before the quiver hand, the curso
         TestPlayer tPlayer(aBase.data(), (uint32_t)aBase.size(), 0, "P3SaveBow");
         REQUIRE(tPlayer.Ok());
         EmptyHands(tPlayer);
-        It::SetStat(tPlayer.pUnit, UNITSTAT_level, 30);
+        It::SetStat(tPlayer.pUnit, STATS_LEVEL, 30);
         UNIT * pBow = It::WearItem(tPlayer.pUnit, "sbw", INVBODYLOC_LARM);
         REQUIRE(pBow != nullptr);
         UNIT * pQuiver = It::WearItem(tPlayer.pUnit, "aqv", INVBODYLOC_RARM);

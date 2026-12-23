@@ -251,16 +251,16 @@ TEST_CASE("skills4: a Holy Bolt hit heals the caster's own monster by the skill'
     REQUIRE(D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles[kHolyBoltMissile].sHitPar1 != 0);
     const int nMax = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pPet);
     REQUIRE(nMax > 4 * 256);
-    D2Common::Stats::StatsEx::SetUnitStat(pPet, UNITSTAT_hitpoints, 256, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pPet, STATS_HITPOINTS, 256, 0);
     // 0x005a9fb0: the pet is the owner's (CheckSkillTargetAlignment), so it heals by a roll in
     // [calc1, calc2) << 8: Holy Bolt level 1 without Prayer is ln12 = par1 1 to ln34 = par3 6 (skills.txt).
     CHECK(MMode::SrvHitFuncHealTarget(Game(), pMissile, pPet) == 1);
-    const int nHp = Stat(pPet, UNITSTAT_hitpoints);
+    const int nHp = Stat(pPet, STATS_HITPOINTS);
     CHECK(nHp >= 256 + 256);
     CHECK(nHp < 256 + 6 * 256);
     // Full life stays at the maximum.
-    D2Common::Stats::StatsEx::SetUnitStat(pPet, UNITSTAT_hitpoints, nMax, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pPet, STATS_HITPOINTS, nMax, 0);
     CHECK(MMode::SrvHitFuncHealTarget(Game(), pMissile, pPet) == 1);
-    CHECK(Stat(pPet, UNITSTAT_hitpoints) == nMax);
+    CHECK(Stat(pPet, STATS_HITPOINTS) == nMax);
     tPlayer.Reset();
 }

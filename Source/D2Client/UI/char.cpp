@@ -551,7 +551,7 @@ int32_t __stdcall GetStatValueForDisplay(int32_t nUnit) {
       nHitChance = nToHit / nDefense;
     }
 
-    int nPlayerLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, UNITSTAT_level, 0);
+    int nPlayerLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_LEVEL, 0);
     int nChance = 2 * nPlayerLevel * nHitChance / (pStats->aLevel[nDifficultyLevel] + nPlayerLevel);
     if (nChance < 5) {
       return 5;
@@ -567,7 +567,7 @@ int32_t __stdcall BuildStatWindowDescriptions() {
     ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     int nChance = 100;
     int nDefense = D2Common::Units::GetDefense(pUnit);
-    nDefense += D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_armorclass_vs_hth, 0);
+    nDefense += D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_ARMORCLASS_VS_HTH, 0);
     int nDifficulty = GAME::Game::GetDificulity();
     if (nDifficulty >= NUM_DIFFICULTY_LEVELS) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1d6);
@@ -610,7 +610,7 @@ int32_t __stdcall BuildStatWindowDescriptions() {
     }
 
     int nMonLevel = pMonStatsTxt->aLevel[nDifficulty];
-    return nMonLevel * nChance * 2 / (D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0) + nMonLevel);
+    return nMonLevel * nChance * 2 / (D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LEVEL, 0) + nMonLevel);
 }
 
 // 1.14d mac: 0009c9e9
@@ -668,20 +668,20 @@ void __stdcall InputStatScreenMouseDown(PARAMS * pMsg) {
       gbUIStatScreenMouseDown = 1;
       pMsg->useresult = 1;
       pMsg->result = 0;
-      Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(ESOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
     if (nMouseX >= Inv::gnPanelOffsetX && nMouseX <= ScreenSizeX / 2 - 1 && nMouseY >= Inv::gnPanelOffsetY && nMouseY <= Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x31) {
       ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
-      if (D2Common::Stats::StatsEx::GetUnitStat(pPlayer, UNITSTAT_statpts, 0)) {
+      if (D2Common::Stats::StatsEx::GetUnitStat(pPlayer, STATS_STATPTS, 0)) {
         for (int nBtnIdx = 0; nBtnIdx < (int)_countof(gaStatScreenButtons); nBtnIdx++) {
           if (nMouseY > gaStatScreenButtons[nBtnIdx].nY + Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x1f6 && nMouseY < gaStatScreenButtons[nBtnIdx].nY + Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x1e0 && nMouseX > gaStatScreenButtons[nBtnIdx].nX + Inv::gnPanelOffsetX && nMouseX < gaStatScreenButtons[nBtnIdx].nX + Inv::gnPanelOffsetX + 0x28) {
             gaStatScreenButtons[nBtnIdx].bHitTest = 1;
             Cursor::UIHandleCursorMouseMove(pMsg);
             pMsg->useresult = 1;
             pMsg->result = 0;
-            Sound::SoundPlaySound(SOUND_CURSOR_POINT_DROP, nullptr, 0, 0, 0);
+            Sound::SoundPlaySound(ESOUND_CURSOR_POINT_DROP, nullptr, 0, 0, 0);
             Storm::SMsgBreakHandlerChain(pMsg);
             return;
           }
@@ -710,12 +710,12 @@ void __stdcall InputStatScreenMouseUp(PARAMS * pMsg) {
     }
     if (nMouseX >= Inv::gnPanelOffsetX && nMouseX <= ScreenSizeX / 2 - 1 && nMouseY >= Inv::gnPanelOffsetY && nMouseY <= Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x31) {
       ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
-      if (D2Common::Stats::StatsEx::GetUnitStat(pPlayer, UNITSTAT_statpts, 0)) {
+      if (D2Common::Stats::StatsEx::GetUnitStat(pPlayer, STATS_STATPTS, 0)) {
         int nScreenSizeY = Inv::ScreenSizeY;
         for (int nBtnIdx = 0; nBtnIdx < (int)_countof(gaStatScreenButtons); nBtnIdx++) {
           gaStatScreenButtons[nBtnIdx].bHitTest = 0;
           if (nMouseY > gaStatScreenButtons[nBtnIdx].nY + Inv::gnPanelOffsetY + nScreenSizeY - 0x1f6 && nMouseY < gaStatScreenButtons[nBtnIdx].nY + Inv::gnPanelOffsetY + nScreenSizeY - 0x1e0 && nMouseX > gaStatScreenButtons[nBtnIdx].nX + Inv::gnPanelOffsetX && nMouseX < gaStatScreenButtons[nBtnIdx].nX + Inv::gnPanelOffsetX + 0x28) {
-            int nPoints = D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, UNITSTAT_statpts, 0);
+            int nPoints = D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_STATPTS, 0);
             if (GetKeyState(0x10) >= 0) {  // VK_SHIFT
               nPoints = 1;
             } else if (!nPoints) {
@@ -1001,7 +1001,7 @@ void __stdcall DrawStatWindowI() {
       D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1030), Inv::gnPanelOffsetX + 0x8f, Inv::gnPanelOffsetY - 0x5f + Inv::ScreenSizeY, 0, 1);
     }
 
-    if (D2Common::Stats::StatsEx::GetUnitStat(pPlayer, UNITSTAT_statpts, 0)) {
+    if (D2Common::Stats::StatsEx::GetUnitStat(pPlayer, STATS_STATPTS, 0)) {
       sGfxData.pDC6 = Panel::skillpoints;
       sGfxData.nFrameNumber = 0;
       D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX + 3, Inv::gnPanelOffsetY - 0x74 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
@@ -1022,13 +1022,13 @@ void __stdcall DrawStatWindowI() {
       DrawTextCentered(Inv::gnPanelOffsetX + 0xb, Inv::gnPanelOffsetY - 0x75 + Inv::ScreenSizeY, Inv::gnPanelOffsetX + 0x58, D2Lang::StrTable::strtable::StrGetStringByIndex(0xfec), 1);
 
       char szStatPoints[12];
-      wsprintfA(szStatPoints, "%i", D2Common::Stats::StatsEx::GetUnitStat(pPlayer, UNITSTAT_statpts, 0));
+      wsprintfA(szStatPoints, "%i", D2Common::Stats::StatsEx::GetUnitStat(pPlayer, STATS_STATPTS, 0));
       D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
       D2Lang::Unicode::UNISYS::win2Unicode(wszStatPoints, szStatPoints, _countof(wszStatPoints) - 1);
       DrawTextCentered(Inv::gnPanelOffsetX + 0x5c, Inv::gnPanelOffsetY - 0x78 + Inv::ScreenSizeY, Inv::gnPanelOffsetX + 0x7f, wszStatPoints, 0);
     }
 
-    if (D2Common::Stats::StatsEx::GetUnitStat(pPlayer, UNITSTAT_statpts, 0)) {
+    if (D2Common::Stats::StatsEx::GetUnitStat(pPlayer, STATS_STATPTS, 0)) {
       for (int i = 0; i < (int)_countof(gaStatScreenButtons); i++) {
         sGfxData.pDC6 = gpUIStatLevelUpButtonImages;
         int nX = gaStatScreenButtons[i].nX + Inv::gnPanelOffsetX;
@@ -1128,7 +1128,7 @@ void __stdcall DrawStatWindowI() {
       int nValue = D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, gaStatPanelRows[nRow].nStatId, 0);
       int nBase = D2Common::Stats::StatsEx::GetUnitStat(pPlayer, gaStatPanelRows[nRow].nStatId, 0);
       switch (gaStatPanelRows[nRow].nStatId) {
-        case UNITSTAT_maxhp:
+        case STATS_MAXHP:
           if (nValue > nBase) {
             nColor = 3;
           } else if (nValue < nBase) {
@@ -1139,7 +1139,7 @@ void __stdcall DrawStatWindowI() {
           wsprintfA(szValue, "%ld", nValue);
           bCheckWidth = 1;
           break;
-        case UNITSTAT_hitpoints: {
+        case STATS_HITPOINTS: {
           nValue >>= 8;
           ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
           if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && UnitGetMode(pUnit) != PMODE_DEAD && (uint32_t)nValue <= 1) {
@@ -1150,7 +1150,7 @@ void __stdcall DrawStatWindowI() {
           bCheckWidth = 1;
           break;
         }
-        case UNITSTAT_maxmana:
+        case STATS_MAXMANA:
           if (nValue > nBase) {
             nColor = 3;
           } else if (nValue < nBase) {
@@ -1161,12 +1161,12 @@ void __stdcall DrawStatWindowI() {
           wsprintfA(szValue, "%ld", nValue);
           bCheckWidth = 1;
           break;
-        case UNITSTAT_mana:
+        case STATS_MANA:
           nValue >>= 8;
           wsprintfA(szValue, "%ld", nValue);
           bCheckWidth = 1;
           break;
-        case UNITSTAT_maxstamina:
+        case STATS_MAXSTAMINA:
           if (nValue > nBase) {
             nColor = 3;
           } else if (nValue < nBase) {
@@ -1177,23 +1177,23 @@ void __stdcall DrawStatWindowI() {
           wsprintfA(szValue, "%ld", nValue);
           bCheckWidth = 1;
           break;
-        case UNITSTAT_stamina:
+        case STATS_STAMINA:
           nValue >>= 8;
           wsprintfA(szValue, "%ld", nValue);
           bCheckWidth = 1;
           break;
-        case UNITSTAT_magicresist:
-        case UNITSTAT_fireresist:
-        case UNITSTAT_lightresist:
-        case UNITSTAT_coldresist:
-        case UNITSTAT_poisonresist: {
+        case STATS_MAGICRESIST:
+        case STATS_FIRERESIST:
+        case STATS_LIGHTRESIST:
+        case STATS_COLDRESIST:
+        case STATS_POISONRESIST: {
           D2DifficultyLevelsTxt* pDifficultyLevelsTxt = D2Common::DATATBLS::DataTbls::GetDifficultyLevels(GAME::Game::GetDificulity());
           int nMaxResist = 0;
           switch (gaStatPanelRows[nRow].nStatId) {
-            case UNITSTAT_magicresist:
-              nMaxResist = D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, UNITSTAT_maxmagicresist, 0);
+            case STATS_MAGICRESIST:
+              nMaxResist = D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_MAXMAGICRESIST, 0);
               break;
-              case UNITSTAT_fireresist:
+              case STATS_FIRERESIST:
                 if (D2Common::DATATBLS::ItemStats::StatesHasRfBlueFlagState(pPlayer)) {
                   nColor = 3;
                 }
@@ -1201,9 +1201,9 @@ void __stdcall DrawStatWindowI() {
                   nColor = 1;
                 }
 
-                nMaxResist = D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, UNITSTAT_maxfireresist, 0);
+                nMaxResist = D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_MAXFIRERESIST, 0);
                 break;
-              case UNITSTAT_lightresist:
+              case STATS_LIGHTRESIST:
                 if (D2Common::DATATBLS::ItemStats::StatesHasRlBlueFlagState(pPlayer)) {
                   nColor = 3;
                 }
@@ -1211,9 +1211,9 @@ void __stdcall DrawStatWindowI() {
                   nColor = 1;
                 }
 
-                nMaxResist = D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, UNITSTAT_maxlightresist, 0);
+                nMaxResist = D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_MAXLIGHTRESIST, 0);
                 break;
-              case UNITSTAT_coldresist:
+              case STATS_COLDRESIST:
                 if (D2Common::DATATBLS::ItemStats::StatesHasRcBlueFlagState(pPlayer)) {
                   nColor = 3;
                 }
@@ -1221,9 +1221,9 @@ void __stdcall DrawStatWindowI() {
                   nColor = 1;
                 }
 
-                nMaxResist = D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, UNITSTAT_maxcoldresist, 0);
+                nMaxResist = D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_MAXCOLDRESIST, 0);
                 break;
-              case UNITSTAT_poisonresist:
+              case STATS_POISONRESIST:
                 if (D2Common::DATATBLS::ItemStats::StatesHasRpBlueFlagState(pPlayer)) {
                   nColor = 3;
                 }
@@ -1231,7 +1231,7 @@ void __stdcall DrawStatWindowI() {
                   nColor = 1;
                 }
 
-                nMaxResist = D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, UNITSTAT_maxpoisonresist, 0);
+                nMaxResist = D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_MAXPOISONRESIST, 0);
                 break;
           }
 
@@ -1260,7 +1260,7 @@ void __stdcall DrawStatWindowI() {
           wsprintfA(szValue, "%ld", nValue);
           break;
         }
-        case UNITSTAT_armorclass:
+        case STATS_ARMORCLASS:
           nValue = D2Common::Units::GetDefense(pPlayer);
           if (D2Common::DATATBLS::ItemStats::StatesHasArmBlueFlagState(pPlayer)) {
             nColor = 3;
@@ -1277,8 +1277,8 @@ void __stdcall DrawStatWindowI() {
             bCheckWidth = 1;
           }
           break;
-        case UNITSTAT_nextexp: {
-          int nLevel = D2Common::Stats::StatsEx::GetUnitStat(pPlayer, UNITSTAT_level, 0);
+        case STATS_NEXTEXP: {
+          int nLevel = D2Common::Stats::StatsEx::GetUnitStat(pPlayer, STATS_LEVEL, 0);
           int nClassId = D2Common::Units::GetClassId(pPlayer);
           if (nLevel != D2Common::DATATBLS::DataTbls::ExperienceGetMaxLevel(nClassId)) {
             nValue = D2Common::DATATBLS::DataTbls::ExperienceGetLineLevel(nClassId, nLevel);
@@ -1289,7 +1289,7 @@ void __stdcall DrawStatWindowI() {
           nColor = 0;
           continue;
         }
-        case UNITSTAT_experience:
+        case STATS_EXPERIENCE:
           D2Lang::StrTable::strtable::FormatNumber(wszText, nValue, 0x80);
           DrawTextCentered(gaStatPanelRows[nRow].nX1 + Inv::gnPanelOffsetX, gaStatPanelRows[nRow].nY + Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x1e0, gaStatPanelRows[nRow].nX2 + Inv::gnPanelOffsetX, wszText, 0);
           nColor = 0;

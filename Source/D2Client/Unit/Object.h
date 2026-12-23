@@ -84,11 +84,11 @@ void __fastcall AddVisualOverlay(struct UNIT * pUnit);
 void __fastcall FreeObjectData(struct UNIT * pUnit);
 // Gloaming shrine (nCode=16) server callback: reverses the activating player's character name string as an Easter egg effect
 void __fastcall ShrineGloamingReversePlayerName(struct UNIT * pUnit, struct UNIT * pPlayer, struct D2ShrinesTxt * pShrinesTxt);
-// Spawns a 5×5 grid of Fireball missiles (MISSILE_Fireball) centred on pUnit's position, toggling X/Y offsets from ±5 to ±20 in steps of 5. Missile level is clamped to 1–8 based on pPlayer's level/5. Called server-side for trap objects (e.g. fire towers).
+// Spawns a 5×5 grid of Fireball missiles (MISSILE_FIREBALL) centred on pUnit's position, toggling X/Y offsets from ±5 to ±20 in steps of 5. Missile level is clamped to 1–8 based on pPlayer's level/5. Called server-side for trap objects (e.g. fire towers).
 void __fastcall SpawnFireballGrid(struct UNIT * pUnit, struct UNIT * pPlayer, struct D2ShrinesTxt * pShrinesTxt);
-// Spawns a 6-missile ring of MISSILE_Explosivepotion around pUnit's position in a fixed ±6-tile grid pattern. pPlayer is the owner; skill level (nToHit) is clamped to [1,8] from pPlayer's level/5. Called when an explosive potion object triggers.
+// Spawns a 6-missile ring of MISSILE_EXPLOSIVEPOTION around pUnit's position in a fixed ±6-tile grid pattern. pPlayer is the owner; skill level (nToHit) is clamped to [1,8] from pPlayer's level/5. Called when an explosive potion object triggers.
 void __fastcall SpawnExplosivePotionGrid(struct UNIT * pUnit, struct UNIT * pPlayer, struct D2ShrinesTxt * pShrinesTxt);
-// Identical structure to SpawnExplosivePotionGrid but fires MISSILE_Chokinggaspoition. Spawns 6 choking-gas missiles in a ±6-tile ring around pUnit; pPlayer owns them with level-scaled nToHit [1,8]. Called when a choking-gas potion object triggers.
+// Identical structure to SpawnExplosivePotionGrid but fires MISSILE_CHOKINGGASPOITION. Spawns 6 choking-gas missiles in a ±6-tile ring around pUnit; pPlayer owns them with level-scaled nToHit [1,8]. Called when a choking-gas potion object triggers.
 void __fastcall SpawnChokingGasGrid(struct UNIT * pUnit, struct UNIT * pPlayer, struct D2ShrinesTxt * pShrinesTxt);
 void __fastcall UpdateShrineOverlay(struct UNIT * pUnit, struct D2ShrinesTxt * pShrinesTxt);
 void __fastcall SetShrineTextInfo(struct UNIT * pUnit);

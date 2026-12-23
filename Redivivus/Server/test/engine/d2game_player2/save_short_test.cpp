@@ -120,15 +120,15 @@ TEST_CASE("d2game player: a version 0x5c save reads the short stats section by b
     INFO("join result " << tLoaded.nJoinResult);
     REQUIRE(tLoaded.Ok());
     UNIT * pUnit = tLoaded.pUnit;
-    CHECK(D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_strength, 0) == 77);
-    CHECK(D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_dexterity, 0) == 33);
-    CHECK(D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_vitality, 0) == 44);
-    CHECK(D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_level, 0) == 12);
-    CHECK(D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_experience, 0) == 60000);
-    CHECK(D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_gold, 0) == 1234);
+    CHECK(D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_STRENGTH, 0) == 77);
+    CHECK(D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_DEXTERITY, 0) == 33);
+    CHECK(D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_VITALITY, 0) == 44);
+    CHECK(D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_LEVEL, 0) == 12);
+    CHECK(D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_EXPERIENCE, 0) == 60000);
+    CHECK(D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_GOLD, 0) == 1234);
     // Bit 1 (energy) and bit 15 (the stash gold) are clear: 0.
-    CHECK(D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_energy, 0) == 0);
-    CHECK(D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_goldbank, 0) == 0);
+    CHECK(D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_ENERGY, 0) == 0);
+    CHECK(D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_GOLDBANK, 0) == 0);
 }
 
 // SetStatsAndHotkeys clears gold over the pack limit (level x 10000) and stash gold over the stash
@@ -147,8 +147,8 @@ TEST_CASE("d2game player: loaded gold over its limits is cleared") {
         const std::vector<uint8_t> aImage = ShortStatsImage(aBase, 0x5c, nMask, {1, nGold, nGold == 10000 ? 2500 : 5000000});
         TestPlayer tLoaded(aImage.data(), (uint32_t)aImage.size(), 4, "TestGoldLimit");
         REQUIRE(tLoaded.Ok());
-        CHECK(D2Common::Stats::StatsEx::GetUnitStat(tLoaded.pUnit, UNITSTAT_gold, 0) == (nGold == 10000 ? 10000 : 0));
-        CHECK(D2Common::Stats::StatsEx::GetUnitStat(tLoaded.pUnit, UNITSTAT_goldbank, 0) == (nGold == 10000 ? 2500 : 0));
+        CHECK(D2Common::Stats::StatsEx::GetUnitStat(tLoaded.pUnit, STATS_GOLD, 0) == (nGold == 10000 ? 10000 : 0));
+        CHECK(D2Common::Stats::StatsEx::GetUnitStat(tLoaded.pUnit, STATS_GOLDBANK, 0) == (nGold == 10000 ? 2500 : 0));
     }
 }
 

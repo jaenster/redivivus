@@ -101,7 +101,7 @@ BOOL __fastcall OperateFuncOpenStash(D2ObjectOperateFnArg * pOperation) {
     return 0;
 }
 
-// Server-side handler for player stash gold transactions. Validates the target unit (nUnitGUID) is a stash object (classId 0x10b) and both player and stash are in town. Dispatches on nStashAction: 0x12 = close stash interaction (clears interact info, calls ITEMMODE_CheckItemLevel); 0x13 = withdraw nGoldAmount from stash (UNITSTAT_goldbank) to inventory (UNITSTAT_gold), capped by inventory gold limit; 0x14 = deposit nGoldAmount from inventory to stash, capped by stash gold limit (partial deposit fills remaining space). Sends sound event 0x13 on inventory-full condition.
+// Server-side handler for player stash gold transactions. Validates the target unit (nUnitGUID) is a stash object (classId 0x10b) and both player and stash are in town. Dispatches on nStashAction: 0x12 = close stash interaction (clears interact info, calls ITEMMODE_CheckItemLevel); 0x13 = withdraw nGoldAmount from stash (STATS_GOLDBANK) to inventory (STATS_GOLD), capped by inventory gold limit; 0x14 = deposit nGoldAmount from inventory to stash, capped by stash gold limit (partial deposit fills remaining space). Sends sound event 0x13 on inventory-full condition.
 static void __stdcall sGoldHandleStashGoldTransaction(int32_t nGoldAmount, ::SGAMEDATA * pGame, uint16_t nStashAction, ::UNIT * pUnit, uint32_t nUnitGUID) {
     int nCurrentGold;
     uint32_t nGoldLimit;
@@ -144,11 +144,11 @@ static void __stdcall sGoldHandleStashGoldTransaction(int32_t nGoldAmount, ::SGA
     }
     case 0x13:
       if (nGoldAmount > 0) {
-        nCurrentGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_goldbank, 0);
+        nCurrentGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLDBANK, 0);
         if (nGoldAmount <= nCurrentGold) {
-          if (D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0) + nGoldAmount <= D2Common::Units::GetInventoryGoldLimit(pUnit)) {
+          if (D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0) + nGoldAmount <= D2Common::Units::GetInventoryGoldLimit(pUnit)) {
             ITEMS::Items::Drop::GiveGoldOrDrop(pGame, pUnit, nGoldAmount);
-            UNIT::Party::ChangeGoldForPlayer(pUnit, UNITSTAT_goldbank, -nGoldAmount);
+            UNIT::Party::ChangeGoldForPlayer(pUnit, STATS_GOLDBANK, -nGoldAmount);
             return;
           }
 
@@ -159,18 +159,18 @@ static void __stdcall sGoldHandleStashGoldTransaction(int32_t nGoldAmount, ::SGA
       return;
     case 0x14:
       if (nGoldAmount > 0) {
-        nCurrentGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0);
+        nCurrentGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0);
         if (nGoldAmount <= nCurrentGold) {
           nGoldLimit = D2Common::Units::GetStashGoldLimit(pUnit);
-          nBankGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_goldbank, 0);
+          nBankGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLDBANK, 0);
           if (nBankGold + nGoldAmount > nGoldLimit) {
             if (nBankGold < nGoldLimit) {
-              UNIT::Party::ChangeGoldForPlayer(pUnit, UNITSTAT_goldbank, nGoldLimit - nBankGold);
-              UNIT::Party::ChangeGoldForPlayer(pUnit, UNITSTAT_gold, nBankGold - nGoldLimit);
+              UNIT::Party::ChangeGoldForPlayer(pUnit, STATS_GOLDBANK, nGoldLimit - nBankGold);
+              UNIT::Party::ChangeGoldForPlayer(pUnit, STATS_GOLD, nBankGold - nGoldLimit);
             }
           } else {
-            UNIT::Party::ChangeGoldForPlayer(pUnit, UNITSTAT_gold, -nGoldAmount);
-            UNIT::Party::ChangeGoldForPlayer(pUnit, UNITSTAT_goldbank, nGoldAmount);
+            UNIT::Party::ChangeGoldForPlayer(pUnit, STATS_GOLD, -nGoldAmount);
+            UNIT::Party::ChangeGoldForPlayer(pUnit, STATS_GOLDBANK, nGoldAmount);
           }
         }
       }
@@ -357,7 +357,7 @@ uint32_t __fastcall CubeMatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2I
         continue;
       }
 
-      if (pRecord->nOp == 0x1c && pCubeItemTxt->bQuest && pCubeItemTxt->bQuestDiffCheck && D2Common::Stats::StatsEx::StatsGetCurrentStat(pCubeItem, UNITSTAT_questitemdifficulty, 0) < pGame->nDifficulty) {
+      if (pRecord->nOp == 0x1c && pCubeItemTxt->bQuest && pCubeItemTxt->bQuestDiffCheck && D2Common::Stats::StatsEx::StatsGetCurrentStat(pCubeItem, STATS_QUESTITEMDIFFICULTY, 0) < pGame->nDifficulty) {
         continue;
       }
 
@@ -787,7 +787,7 @@ static D2_FORCEINLINE int32_t CUBE_ApplyPercent(int32_t nValue, int32_t nPercent
         nItemLevel = pOutput->nLvl;
       } else {
         if (pOutput->nPLvl) {
-          nItemLevel = CUBE_ApplyPercent(D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0), pOutput->nPLvl, 100);
+          nItemLevel = CUBE_ApplyPercent(D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LEVEL, 0), pOutput->nPLvl, 100);
         }
         if (pOutput->nILvl) {
           nItemLevel += CUBE_ApplyPercent(pMatchedItems->entry[nOutput].nItemLevel, pOutput->nILvl, 100);
@@ -962,15 +962,15 @@ static D2_FORCEINLINE int32_t CUBE_ApplyPercent(int32_t nValue, int32_t nPercent
             if (nQuantity >= pOutput->nQuantity) {
               nQuantity = pOutput->nQuantity;
             }
-            D2Common::Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_quantity, nQuantity, 0);
+            D2Common::Stats::StatsEx::SetUnitStat(pItem, STATS_QUANTITY, nQuantity, 0);
           }
 
           if (D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEM_FLAG_BROKEN, 0x504, ".\\PLAYER\\PlrTrade.cpp")) {
             ITEMS::ItemMode::ProcessItemFlags(pGame, pUnit, pItem);
           } else {
-            int nMaxDurability = D2Common::Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_maxdurability, 0);
-            if (D2Common::Stats::StatsEx::GetUnitStat(pItem, UNITSTAT_durability, 0) < nMaxDurability) {
-              D2Common::Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_durability, nMaxDurability, 0);
+            int nMaxDurability = D2Common::Stats::StatsEx::StatsGetCurrentStat(pItem, STATS_MAXDURABILITY, 0);
+            if (D2Common::Stats::StatsEx::GetUnitStat(pItem, STATS_DURABILITY, 0) < nMaxDurability) {
+              D2Common::Stats::StatsEx::SetUnitStat(pItem, STATS_DURABILITY, nMaxDurability, 0);
             }
           }
         }
@@ -980,7 +980,7 @@ static D2_FORCEINLINE int32_t CUBE_ApplyPercent(int32_t nValue, int32_t nPercent
         }
 
         if (pOutput->wFlagsAndUpgrade & 2) {
-          if (pOutput->nQuantity && !D2Common::Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_item_numsockets, 0) && !(D2Common::ITEMS::Items::GetItemDataD2ItemFlag(pItem) & ITEM_FLAG_SOCKETED)) {
+          if (pOutput->nQuantity && !D2Common::Stats::StatsEx::StatsGetCurrentStat(pItem, STATS_ITEM_NUMSOCKETS, 0) && !(D2Common::ITEMS::Items::GetItemDataD2ItemFlag(pItem) & ITEM_FLAG_SOCKETED)) {
             int nSockets = D2Common::ITEMS::Items::GetMaxSockCount(pItem);
             if (nSockets >= pOutput->nQuantity) {
               nSockets = pOutput->nQuantity;
@@ -1011,7 +1011,7 @@ static D2_FORCEINLINE int32_t CUBE_ApplyPercent(int32_t nValue, int32_t nPercent
           if (nQuantity >= pOutput->nQuantity) {
             nQuantity = pOutput->nQuantity;
           }
-          D2Common::Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_quantity, nQuantity, 0);
+          D2Common::Stats::StatsEx::SetUnitStat(pItem, STATS_QUANTITY, nQuantity, 0);
         }
       }
     }
@@ -1317,7 +1317,7 @@ static bool sInitCopyInventoryForTrade(::SGAMEDATA * pGame, ::UNIT * pUnitStrc) 
       pCopy->pUidPairList = 0;
       pCopy->nGoldOffered = 0;
       pCopy->dwAcceptLockEndTick = 0;
-      uint32_t nCurrentGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnitStrc, UNITSTAT_gold, 0);
+      uint32_t nCurrentGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnitStrc, STATS_GOLD, 0);
       pCopy->nGold = nCurrentGold;
       pPlayerData->hTrade = pCopy;
       return true;
@@ -1392,14 +1392,14 @@ void __fastcall TradeRestoreInventoryFromBackup(::SGAMEDATA * pGame, ::UNIT * pU
 
       GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_PERIODICSTATS, 0);
       PlayerSave::PlrSaveDispatchItemLoadByFormat(pGame, pUnit, pTradeRecord->pSaveBuffer, 0x60, 0x2000, 0, (uint32_t*)&pSavePtr);
-      iInvPage = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0);
+      iInvPage = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0);
       uD2UnitMode t1_c1 = pUnit->eAnimMode;
       if (!(iInvPage > 0 && t1_c1.ePlayerMode != PMODE_DEATH && t1_c1.ePlayerMode != PMODE_DEAD)) {
         return;
       }
 
-      UNIT::Party::ChangeGoldForPlayer(pUnit, UNITSTAT_gold, -iInvPage);
-      UNIT::Party::ChangeGoldForPlayer(pUnit, UNITSTAT_gold, pTradeRecord->nGold);
+      UNIT::Party::ChangeGoldForPlayer(pUnit, STATS_GOLD, -iInvPage);
+      UNIT::Party::ChangeGoldForPlayer(pUnit, STATS_GOLD, pTradeRecord->nGold);
       return;
     }
 }
@@ -1964,12 +1964,12 @@ static void __stdcall sPlrTradeExecuteTrade(::SGAMEDATA * pGame, ::UNIT * pUnit,
     {
       D2TradeRecordStrc* pTradeRecord = pPlayerData1->hTrade;
       if (pTradeRecord->nGoldOffered) {
-        if (D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit2, UNITSTAT_gold, 0) < (int)pTradeRecord->nGoldOffered) {
+        if (D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit2, STATS_GOLD, 0) < (int)pTradeRecord->nGoldOffered) {
           sPlrTradeResetTradeState(pPlayerData1, pPlayerData2, pUnit2, pGame, pUnit);
           return;
         }
 
-        if ((uint32_t)(D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0) + pTradeRecord->nGoldOffered) > (uint32_t)D2Common::Units::GetInventoryGoldLimit(pUnit)) {
+        if ((uint32_t)(D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0) + pTradeRecord->nGoldOffered) > (uint32_t)D2Common::Units::GetInventoryGoldLimit(pUnit)) {
           sPlrTradeResetTradeState(pPlayerData1, pPlayerData2, pUnit2, pGame, pUnit);
           GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClient(pUnit2, ".\\PLAYER\\PlrTrade.cpp", 0xa2d), 10);
           GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xa2e), 9);
@@ -1981,12 +1981,12 @@ static void __stdcall sPlrTradeExecuteTrade(::SGAMEDATA * pGame, ::UNIT * pUnit,
     {
       D2TradeRecordStrc* pTradeRecord = pPlayerData2->hTrade;
       if (pTradeRecord->nGoldOffered) {
-        if (D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0) < (int)pTradeRecord->nGoldOffered) {
+        if (D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0) < (int)pTradeRecord->nGoldOffered) {
           sPlrTradeResetTradeState(pPlayerData1, pPlayerData2, pUnit2, pGame, pUnit);
           return;
         }
 
-        if ((uint32_t)(D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit2, UNITSTAT_gold, 0) + pTradeRecord->nGoldOffered) > (uint32_t)D2Common::Units::GetInventoryGoldLimit(pUnit2)) {
+        if ((uint32_t)(D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit2, STATS_GOLD, 0) + pTradeRecord->nGoldOffered) > (uint32_t)D2Common::Units::GetInventoryGoldLimit(pUnit2)) {
           sPlrTradeResetTradeState(pPlayerData1, pPlayerData2, pUnit2, pGame, pUnit);
           GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClient(pUnit2, ".\\PLAYER\\PlrTrade.cpp", 0xa41), 9);
           GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xa42), 10);
@@ -2035,8 +2035,8 @@ static void __stdcall sPlrTradeExecuteTrade(::SGAMEDATA * pGame, ::UNIT * pUnit,
 
       D2TradeRecordStrc* pTradeRecord = pPlayerData1->hTrade;
       if (pTradeRecord->nGoldOffered) {
-        if (D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit2, UNITSTAT_gold, 0) >= (int)pTradeRecord->nGoldOffered) {
-          UNIT::Party::ChangeGoldForPlayer(pUnit2, UNITSTAT_gold, -(int)pTradeRecord->nGoldOffered);
+        if (D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit2, STATS_GOLD, 0) >= (int)pTradeRecord->nGoldOffered) {
+          UNIT::Party::ChangeGoldForPlayer(pUnit2, STATS_GOLD, -(int)pTradeRecord->nGoldOffered);
         }
 
         ITEMS::Items::Drop::GiveGoldOrDrop(pGame, pUnit, pTradeRecord->nGoldOffered);
@@ -2044,8 +2044,8 @@ static void __stdcall sPlrTradeExecuteTrade(::SGAMEDATA * pGame, ::UNIT * pUnit,
 
       pTradeRecord = pPlayerData2->hTrade;
       if (pTradeRecord->nGoldOffered) {
-        if (D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0) >= (int)pTradeRecord->nGoldOffered) {
-          UNIT::Party::ChangeGoldForPlayer(pUnit, UNITSTAT_gold, -(int)pTradeRecord->nGoldOffered);
+        if (D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0) >= (int)pTradeRecord->nGoldOffered) {
+          UNIT::Party::ChangeGoldForPlayer(pUnit, STATS_GOLD, -(int)pTradeRecord->nGoldOffered);
         }
 
         ITEMS::Items::Drop::GiveGoldOrDrop(pGame, pUnit2, pTradeRecord->nGoldOffered);
@@ -2172,13 +2172,13 @@ eD2ServerIncomingStatus __fastcall ClickButton(::SGAMEDATA * pGame, ::UNIT * pUn
             break;
           }
           case 8: {
-            if (nGoldAmount > D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0)) {
+            if (nGoldAmount > D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0)) {
               if (!UNIT::HasPendingInventoryUpdates(pGame, pUnit) && !UNIT::HasPendingInventoryUpdates(pGame, pTradePartner)) {
                 PlrTradeCancelTradeAndCleanup(pGame, pUnit, pTradePartner, pPlayerData, pPartnerData, 9);
               }
             } else {
               const uint32_t nGoldLimit = D2Common::Units::GetInventoryGoldLimit(pTradePartner);
-              const uint32_t nPartnerGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTradePartner, UNITSTAT_gold, 0);
+              const uint32_t nPartnerGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTradePartner, STATS_GOLD, 0);
               if (nPartnerGold + nGoldAmount > nGoldLimit) {
                 nGoldAmount = nGoldLimit - nPartnerGold;
               }

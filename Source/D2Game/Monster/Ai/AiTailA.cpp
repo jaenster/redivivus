@@ -332,7 +332,7 @@ uint32_t __fastcall CheckSkillAtPosition(::SGAMEDATA * pGame, ::UNIT * pUnit, in
     if (!pSkillTxt) {
       return 0;
     }
-    if (nSkillId == SKILL_Nest) {
+    if (nSkillId == SKILL_NEST) {
       return 0;
     }
 
@@ -345,16 +345,16 @@ uint32_t __fastcall CheckSkillAtPosition(::SGAMEDATA * pGame, ::UNIT * pUnit, in
       return !D2Common::Collision::CheckCollisionBlockPlayerType(D2Common::Units::UnitGetRoom(pTargetUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pTargetUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit), eCollisionPattern, 0x3c01);
     }
 
-    if (nSkillId == SKILL_AndrialSpray) {
+    if (nSkillId == SKILL_ANDRIALSPRAY) {
       return pTargetUnit != nullptr;
     }
 
     if (pSkillTxt->srvdofunc != 0x4d && pSkillTxt->srvdofunc != 0x4e) {
-      if (nSkillId == SKILL_DiabPrison) {
+      if (nSkillId == SKILL_DIABPRISON) {
         return Create::SpawnPredefinedAtUnit(pGame, D2Common::Units::UnitGetRoom(pTargetUnit), 0, 0, pTargetUnit, 0x154, 1);
       }
 
-      if (nSkillId == SKILL_MonTeleport) {
+      if (nSkillId == SKILL_MONTELEPORT) {
         if (!pUnit) {
           return 0;
         }
@@ -384,7 +384,7 @@ uint32_t __fastcall CheckSkillAtPosition(::SGAMEDATA * pGame, ::UNIT * pUnit, in
         return D2Common::Skills::HasLineOfSight(nUnitX, nUnitY, nCastX, nCastY, pRoom, 0xc01) != 0;
       }
 
-      if (nSkillId == SKILL_DesertTurret) {
+      if (nSkillId == SKILL_DESERTTURRET) {
         if (!pUnit) {
           return 0;
         }
