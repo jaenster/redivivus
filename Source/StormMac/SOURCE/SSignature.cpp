@@ -53,7 +53,7 @@ void SSignatureVerifyStreamBegin(SsigContext** ppContext, uint32_t nModulusLen, 
     (*ppContext)->pubExponentSize = nExponentLen;
     (*ppContext)->magicBufferUsed = 0;
     (*ppContext)->magicBufferSize = nModulusLen + 4;
-    (*ppContext)->magicBuffer = (uint8_t*)SMemAlloc((*ppContext)->magicBufferSize, __FILE__, 0x5b, 8);
+    (*ppContext)->magicBuffer = (uint8_t*)SMemAlloc((*ppContext)->magicBufferSize, __FILE__, 0x5b, SMEM_FLAG_ZEROMEMORY);
     Sha1Init((Sha1*)(*ppContext)->aSha1State);
 }
 

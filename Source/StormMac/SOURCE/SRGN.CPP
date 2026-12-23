@@ -87,7 +87,7 @@ struct RgnArr {
     RgnArr() : m_alloc(0), m_count(0), m_data(NULL), m_chunk(0) {}
     ~RgnArr() {
         if (m_data) {
-            SMemFree(m_data, "nothing", -2, 0);
+            SMemFree(m_data, "nothing", SERR_LINECODE_OBJECT, 0);
         }
     }
 };
@@ -321,7 +321,7 @@ RGN_NOINLINE void RgnBlockList_UnlinkAll(RgnBlockList* pList) {
 RGN_NOINLINE void RgnArr8_ReallocData(RgnArr<8>* pArray, int nNewSize) {
     pArray->m_alloc = nNewSize;
     if (pArray->m_data != NULL || nNewSize != 0) {
-        pArray->m_data = SMemReAlloc(pArray->m_data, nNewSize * pArray->kElemSize, "nothing", -2, 0);
+        pArray->m_data = SMemReAlloc(pArray->m_data, nNewSize * pArray->kElemSize, "nothing", SERR_LINECODE_OBJECT, 0);
     }
 }
 
@@ -338,7 +338,7 @@ RGN_NOINLINE void RgnArr8_Set(RgnArr<8>* pArray, int nCount, void* pSource) {
 RGN_NOINLINE void RgnArr16_ReallocData(RgnArr<0x10>* pArray, int nNewSize) {
     pArray->m_alloc = nNewSize;
     if (pArray->m_data != NULL || nNewSize != 0) {
-        pArray->m_data = SMemReAlloc(pArray->m_data, nNewSize * pArray->kElemSize, "nothing", -2, 0);
+        pArray->m_data = SMemReAlloc(pArray->m_data, nNewSize * pArray->kElemSize, "nothing", SERR_LINECODE_OBJECT, 0);
     }
 }
 
@@ -355,7 +355,7 @@ RGN_NOINLINE void RgnArr16_Set(RgnArr<0x10>* pArray, int nCount, void* pSource) 
 RGN_NOINLINE void RgnArr1C_ReallocData(RgnArr<0x1C>* pArray, int nNewSize) {
     pArray->m_alloc = nNewSize;
     if (pArray->m_data != NULL || nNewSize != 0) {
-        pArray->m_data = SMemReAlloc(pArray->m_data, nNewSize * pArray->kElemSize, "nothing", -2, 0);
+        pArray->m_data = SMemReAlloc(pArray->m_data, nNewSize * pArray->kElemSize, "nothing", SERR_LINECODE_OBJECT, 0);
     }
 }
 
@@ -408,9 +408,9 @@ RGN_NOINLINE void RgnArrRGN_ReallocData(RgnBlock* pArray, uint32_t nNewSize) {
         }
     }
     pArray->m_alloc = nNewSize;
-    pArray->m_data = (RGN*)SMemReAlloc(pOld, nNewSize * sizeof(RGN), "nothing", -2, SMEM_FLAG_NOMOVE);
+    pArray->m_data = (RGN*)SMemReAlloc(pOld, nNewSize * sizeof(RGN), "nothing", SERR_LINECODE_OBJECT, SMEM_FLAG_NOMOVE);
     if (pArray->m_data == NULL) {
-        pArray->m_data = (RGN*)SMemAlloc(nNewSize * sizeof(RGN), "nothing", -2, 0);
+        pArray->m_data = (RGN*)SMemAlloc(nNewSize * sizeof(RGN), "nothing", SERR_LINECODE_OBJECT, 0);
         if (pOld != NULL) {
             uint32_t nCopy = pArray->m_count < nNewSize ? pArray->m_count : nNewSize;
             for (uint32_t i = 0; i < nCopy; i++) {
@@ -419,7 +419,7 @@ RGN_NOINLINE void RgnArrRGN_ReallocData(RgnBlock* pArray, uint32_t nNewSize) {
                 }
                 pOld[i].~RGN();
             }
-            SMemFree(pOld, "nothing", -2, 0);
+            SMemFree(pOld, "nothing", SERR_LINECODE_OBJECT, 0);
         }
     }
 }
@@ -468,7 +468,7 @@ RGN_NOINLINE void RgnArrRGN_Destroy(RgnBlock* pArray) {
         pData = pArray->m_data;
     }
     if (pData != NULL) {
-        SMemFree(pData, "nothing", -2, 0);
+        SMemFree(pData, "nothing", SERR_LINECODE_OBJECT, 0);
     }
 }
 
@@ -481,7 +481,7 @@ RGN_NOINLINE void RgnBucketArr_Destroy(void* pArrayRaw) {
         pData = pArray->m_data;
     }
     if (pData != NULL) {
-        SMemFree(pData, "nothing", -2, 0);
+        SMemFree(pData, "nothing", SERR_LINECODE_OBJECT, 0);
     }
 }
 
@@ -489,7 +489,7 @@ RGN_NOINLINE void RgnBucketArr_Destroy(void* pArrayRaw) {
 
 // 1.14d mac: 0001c4ec
 RGN_NOINLINE RGN* RgnList_NewNode(RgnList* pList, int nLinkType, int nExtraBytes, uint32_t dwFlags) {
-    void* pMem = SMemAlloc(nExtraBytes + sizeof(RGN), "", -2, dwFlags | SMEM_FLAG_ZEROMEMORY);
+    void* pMem = SMemAlloc(nExtraBytes + sizeof(RGN), "", SERR_LINECODE_OBJECT, dwFlags | SMEM_FLAG_ZEROMEMORY);
     RGN* pNode = NULL;
     if (pMem != NULL) {
         pNode = new (pMem) RGN;
@@ -502,7 +502,7 @@ RGN_NOINLINE RGN* RgnList_NewNode(RgnList* pList, int nLinkType, int nExtraBytes
 
 // 1.14d mac: 0001b980
 RGN_NOINLINE RgnBlock* RgnBlockList_NewNode(RgnBlockList* pList, int nLinkType, int nExtraBytes, uint32_t dwFlags) {
-    void* pMem = SMemAlloc(nExtraBytes + sizeof(RgnBlock), "", -2, dwFlags | SMEM_FLAG_ZEROMEMORY);
+    void* pMem = SMemAlloc(nExtraBytes + sizeof(RgnBlock), "", SERR_LINECODE_OBJECT, dwFlags | SMEM_FLAG_ZEROMEMORY);
     RgnBlock* pNode = NULL;
     if (pMem != NULL) {
         pNode = new (pMem) RgnBlock;
@@ -526,7 +526,7 @@ RGN_NOINLINE void RgnFreeList_Clear(RgnList* pList) {
             break;
         }
         pObject->~RGN();
-        SMemFree(pObject, "", -2, 0);
+        SMemFree(pObject, "", SERR_LINECODE_OBJECT, 0);
     }
 }
 
@@ -544,7 +544,7 @@ RGN_NOINLINE void RgnBlockList_Clear(RgnBlockList* pList) {
         }
         pObject->m_link.~RgnBlockLink();
         RgnArrRGN_Destroy(pObject);
-        SMemFree(pObject, "", -2, 0);
+        SMemFree(pObject, "", SERR_LINECODE_OBJECT, 0);
     }
 }
 
@@ -619,12 +619,12 @@ RGN_NOINLINE RGN* RgnHashTable_Ptr(RgnHashTable* pTable, uint32_t dwKey, const R
 // 1.14d mac: 0001c2f4
 void RgnHashTable::InternalDelete(RGN* ptr) {
     ptr->~RGN();
-    SMemFree(ptr, "", -2, 0);
+    SMemFree(ptr, "", SERR_LINECODE_OBJECT, 0);
 }
 
 // 1.14d mac: 0001c3ce
 RGN* RgnHashTable::InternalNew(RgnList* pList, uint32_t nExtraBytes, uint32_t dwFlags) {
-    return RgnList_NewNode(pList, 1, nExtraBytes, dwFlags);
+    return RgnList_NewNode(pList, LIST_LINK_AFTER, nExtraBytes, dwFlags);
 }
 
 // 1.14d mac: 0001c258 RgnHashTable::~RgnHashTable[D2]
@@ -664,7 +664,7 @@ RgnHashTableReuse::RgnHashTableReuse() {
 void RgnHashTableReuse::InternalDelete(RGN* ptr) {
     RgnLink* pLink = ptr ? (RgnLink*)((char*)ptr + m_full.m_linkoffset) : &m_full.m_term;
     RgnLink_Unlink(pLink);
-    RgnList_LinkNode(&m_free, ptr, 1, NULL);
+    RgnList_LinkNode(&m_free, ptr, LIST_LINK_AFTER, NULL);
 }
 
 // 1.14d mac: 0001b452 RgnHashTableReuse::InternalNew
@@ -683,7 +683,7 @@ RGN* RgnHashTableReuse::InternalNew(RgnList* pList, uint32_t nExtraBytes, uint32
             if (pHead != NULL && pHead->m_alloc != pHead->m_count) {
                 break;
             }
-            RgnBlock* pBlock = RgnBlockList_NewNode(&m_blocks, 1, 0, 0);
+            RgnBlock* pBlock = RgnBlockList_NewNode(&m_blocks, LIST_LINK_AFTER, 0, 0);
             uint32_t nNewSize = m_blocksize + pBlock->m_count;
             if (nNewSize > pBlock->m_alloc) {
                 RgnArrRGN_ReallocData(pBlock, nNewSize);
@@ -692,7 +692,7 @@ RGN* RgnHashTableReuse::InternalNew(RgnList* pList, uint32_t nExtraBytes, uint32
         }
         pNode = RgnArrRGN_New(pHead);
     }
-    RgnList_LinkNode(pList, pNode, 1, NULL);
+    RgnList_LinkNode(pList, pNode, LIST_LINK_AFTER, NULL);
     return pNode;
 }
 

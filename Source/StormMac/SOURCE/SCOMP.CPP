@@ -24,6 +24,17 @@ void CRITSECT_Destroy(pthread_mutex_t* pMutex) __asm__("__ZN13SFileCritSectD2Ev"
 // PKWARE's blast (3rd party, 3rdparty/blast).
 extern "C" {
 #include "3rdparty/blast/blast.h"
+
+enum : int {
+    SCOMP_TYPE_HUFFMAN = 0x1,
+    SCOMP_TYPE_PKWARE = 0x8,
+};
+
+// The two Huffman symbols beyond the byte values.
+enum : int {
+    EOS = 0x100, // ends the data
+    ESCAPE = 0x101, // a byte not in the tree yet follows
+};
 }
 
 // zlib's uncompress.
@@ -273,8 +284,8 @@ static void HuffRebalance(HuffTree* pTree, HuffNode* pStart, bool bExplicitFirst
         } while (pSwap->nWeight < nWeight);
         // pCursor is the last node that weighs less than the new weight
         if (pCursor != pNode) {
-            pActive->LinkNode(pCursor, 2, pNode);
-            pActive->LinkNode(pNode, 2, pExisting);
+            pActive->LinkNode(pCursor, LIST_LINK_BEFORE, pNode);
+            pActive->LinkNode(pNode, LIST_LINK_BEFORE, pExisting);
             HuffNode* pCursorParentChild = pCursor->pParent->pChild;
             if (pNode->pParent->pChild == pNode) {
                 pNode->pParent->pChild = pCursor;
@@ -299,14 +310,14 @@ void HUFFMAN_InsertNewSymbol(HuffTree* pTree, int nSymbol) {
     if (pNode == NULL) {
         pNode = &pTree->aNodes[pTree->nUsed++];
     }
-    pActive->LinkNode(pNode, 1, NULL);
+    pActive->LinkNode(pNode, LIST_LINK_AFTER, NULL);
     pNode->pChild = NULL;
     pNode->nSymbol = pOld->nSymbol;
     pNode->nWeight = pOld->nWeight;
     pNode->pParent = pOld;
     pTree->apBySymbol[pNode->nSymbol] = pNode;
     HuffNode* pNew = pTree->TakeNode();
-    pActive->LinkNode(pNew, 1, NULL);
+    pActive->LinkNode(pNew, LIST_LINK_AFTER, NULL);
     pNew->pChild = NULL;
     pNew->nSymbol = nSymbol;
     pNew->nWeight = 0;
@@ -331,8 +342,8 @@ void HUFFMAN_InsertNewSymbol(HuffTree* pTree, int nSymbol) {
                 pExisting = pSwap;
             } while (pSwap->nWeight < nWeight);
             if (pCursor != pCursorNode) {
-                pActive->LinkNode(pCursor, 2, pCursorNode);
-                pActive->LinkNode(pCursorNode, 2, pExisting);
+                pActive->LinkNode(pCursor, LIST_LINK_BEFORE, pCursorNode);
+                pActive->LinkNode(pCursorNode, LIST_LINK_BEFORE, pExisting);
                 HuffNode* pCursorParentChild = pCursor->pParent->pChild;
                 if (pCursorNode->pParent->pChild == pCursorNode) {
                     pCursorNode->pParent->pChild = pCursor;
@@ -361,7 +372,7 @@ void HUFFMAN_BuildTree(HuffTree* pTree, uint8_t nWeightTable) {
     TSExplicitList<HuffNode, 0>* pActive = &pTree->tActive;
     HuffNode* pNode = pTree->tActive.Head();
     while (pNode != NULL) {
-        pTree->tFree.LinkNode(pNode, 1, NULL);
+        pTree->tFree.LinkNode(pNode, LIST_LINK_AFTER, NULL);
         pNode = pTree->tActive.Head();
     }
     memset(pTree->apBySymbol, 0, sizeof(pTree->apBySymbol[0]) * 0x102);
@@ -371,7 +382,7 @@ void HUFFMAN_BuildTree(HuffTree* pTree, uint8_t nWeightTable) {
         uint32_t nWeight = pWeights[nSymbol];
         if (nWeight != 0) {
             HuffNode* pLeaf = pTree->TakeNode();
-            pActive->LinkNode(pLeaf, 2, NULL);
+            pActive->LinkNode(pLeaf, LIST_LINK_BEFORE, NULL);
             pLeaf->pParent = NULL;
             pLeaf->pChild = NULL;
             pTree->apBySymbol[nSymbol] = pLeaf;
@@ -391,7 +402,7 @@ void HUFFMAN_BuildTree(HuffTree* pTree, uint8_t nWeightTable) {
                     }
                     pCursor = pCursor->m_link.Next();
                 }
-                pActive->LinkNode(pLeaf, 2, pBefore);
+                pActive->LinkNode(pLeaf, LIST_LINK_BEFORE, pBefore);
             } else {
                 nMaxWeight = nWeight;
             }
@@ -399,7 +410,7 @@ void HUFFMAN_BuildTree(HuffTree* pTree, uint8_t nWeightTable) {
     }
     for (int i = 0; i != 2; i++) {
         HuffNode* pSpecial = pTree->TakeNode();
-        pActive->LinkNode(pSpecial, 1, NULL);
+        pActive->LinkNode(pSpecial, LIST_LINK_AFTER, NULL);
         pSpecial->pParent = NULL;
         pSpecial->pChild = NULL;
         pTree->apBySymbol[0x100 + i] = pSpecial;
@@ -413,7 +424,7 @@ void HUFFMAN_BuildTree(HuffTree* pTree, uint8_t nWeightTable) {
             break;
         }
         HuffNode* pParent = pTree->TakeNode();
-        pActive->LinkNode(pParent, 2, NULL);
+        pActive->LinkNode(pParent, LIST_LINK_BEFORE, NULL);
         pParent->pParent = NULL;
         uint32_t nSum = pSecond->nWeight + pLight->nWeight;
         pParent->nWeight = nSum;
@@ -427,7 +438,7 @@ void HUFFMAN_BuildTree(HuffTree* pTree, uint8_t nWeightTable) {
                 pCursor = pCursor->m_link.Next();
                 pBefore = NULL;
             } while (pCursor != NULL && (pBefore = pCursor, pCursor->nWeight < nSum));
-            pActive->LinkNode(pParent, 2, pBefore);
+            pActive->LinkNode(pParent, LIST_LINK_BEFORE, pBefore);
         } else {
             nMaxWeight = nSum;
         }
@@ -539,10 +550,10 @@ void HUFFMAN_Decompress(uint8_t* pOutBuffer, int* pnOutSize, const uint32_t* pIn
                 }
                 nSymbol = pStep->nSymbol;
             }
-            if (nSymbol == 0x100) {
+            if (nSymbol == EOS) {
                 break;
             }
-            if (nSymbol == 0x101) {
+            if (nSymbol == ESCAPE) {
                 if (nBitCount < 9) {
                     dwBitBuffer = (uint32_t)*(const uint16_t*)pInput << (nBitCount & 0x1f) | dwBitBuffer;
                     pInput += 2;
@@ -933,7 +944,7 @@ template void TSExplicitList<HuffNode, 0>::LinkNode(HuffNode*, uint32_t, HuffNod
 const SCompMethod g_atSCompMethods[5] = {
     {0x40, (SCompCodec)SCOMP_DecompressADPCMMono},
     {0x80, (SCompCodec)SCOMP_DecompressADPCMStereo},
-    {0x01, (SCompCodec)HUFFMAN_Decompress},
+    {SCOMP_TYPE_HUFFMAN, (SCompCodec)HUFFMAN_Decompress},
     {0x02, (SCompCodec)thunk_uncompress},
-    {0x08, (SCompCodec)SCOMP_DecompressImplode},
+    {SCOMP_TYPE_PKWARE, (SCompCodec)SCOMP_DecompressImplode},
 };

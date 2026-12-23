@@ -3,6 +3,7 @@
 #include "Source/Storm/Source/SEVT.h"
 #include "Source/Storm/H/stpl.h"
 #include "Source/Storm/Source/SMem.h"
+#include "Source/Storm/Source/SErr.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/Storm/Source/SEVT.data.h"
 #include "Source/Storm/Source/SMem.inline.h"
@@ -202,7 +203,7 @@ static void DeleteIdHashTable(IDHASHTABLE * idhashtable) {
         pObject = pBuckets[nBucket];
         while (pObject) {
           pBuckets[nBucket] = pObject->next;
-          SMem::SMemFree(pObject, "delete", -1, 0);
+          SMem::SMemFree(pObject, "delete", SERR_LINECODE_FUNCTION, 0);
           pBuckets = idhashtable->data;
           pObject = pBuckets[nBucket];
         }
@@ -212,7 +213,7 @@ static void DeleteIdHashTable(IDHASHTABLE * idhashtable) {
     }
 
     SMem::SMemFree(idhashtable->data, ".\\SOURCE\\SEVT.CPP", 0x58, 0);
-    SMem::SMemFree(idhashtable, "delete", -1, 0);
+    SMem::SMemFree(idhashtable, "delete", SERR_LINECODE_FUNCTION, 0);
 }
 
 // @blizzard FindTypeHashEntry (SEVT.CPP)
@@ -243,12 +244,12 @@ BOOL SEvtDestroy() {
         }
 
         s_typehashtable[i] = pEntry->next;
-        SMem::SMemFree(pEntry, "delete", -1, 0);
+        SMem::SMemFree(pEntry, "delete", SERR_LINECODE_FUNCTION, 0);
       }
     }
 
     if (s_typehashtable) {
-      SMem::SMemFree(s_typehashtable, "delete", -1, 0);
+      SMem::SMemFree(s_typehashtable, "delete", SERR_LINECODE_FUNCTION, 0);
     }
 
     s_typehashtable = 0;
@@ -320,7 +321,7 @@ int __stdcall SEvtRegisterHandler(uint32_t type, uintptr_t subtype, uint32_t id,
       // Grow the type hash table when it is half full.
       if (s_typehashtableused >= s_typehashtablesize >> 1) {
         uint32_t nNewSize = SEVT_ComputeNewTableSize(s_typehashtableused);
-        TYPEHASHENTRY** pNewBuckets = (TYPEHASHENTRY**)SMem::SMemAlloc(nNewSize * sizeof(TYPEHASHENTRY*), ".\\SOURCE\\SEVT.CPP", 0x143, 8);
+        TYPEHASHENTRY** pNewBuckets = (TYPEHASHENTRY**)SMem::SMemAlloc(nNewSize * sizeof(TYPEHASHENTRY*), ".\\SOURCE\\SEVT.CPP", 0x143, SMEM_FLAG_ZEROMEMORY);
         if (s_typehashtable && s_typehashtablesize) {
           for (uint32_t nBucket = 0; nBucket < s_typehashtablesize; ++nBucket) {
             TYPEHASHENTRY* pNext;
@@ -341,10 +342,10 @@ int __stdcall SEvtRegisterHandler(uint32_t type, uintptr_t subtype, uint32_t id,
       }
 
       uint32_t nSlot = (type ^ subtype) & (s_typehashtablesize - 1);
-      pEvent = (TYPEHASHENTRY*)SMem::SMemAlloc(sizeof(TYPEHASHENTRY), ".\\SOURCE\\SEVT.CPP", 0x15d, 8);
+      pEvent = (TYPEHASHENTRY*)SMem::SMemAlloc(sizeof(TYPEHASHENTRY), ".\\SOURCE\\SEVT.CPP", 0x15d, SMEM_FLAG_ZEROMEMORY);
       pEvent->type = type;
       pEvent->subtype = subtype;
-      pEvent->idhashtable = (IDHASHTABLE*)SMem::SMemAlloc(sizeof(IDHASHTABLE), ".\\SOURCE\\SEVT.CPP", 0x160, 8);
+      pEvent->idhashtable = (IDHASHTABLE*)SMem::SMemAlloc(sizeof(IDHASHTABLE), ".\\SOURCE\\SEVT.CPP", 0x160, SMEM_FLAG_ZEROMEMORY);
       ++s_typehashtableused;
       pEvent->next = s_typehashtable[nSlot];
       s_typehashtable[nSlot] = pEvent;
@@ -356,8 +357,8 @@ int __stdcall SEvtRegisterHandler(uint32_t type, uintptr_t subtype, uint32_t id,
       uint32_t nNewSize;
       for (nNewSize = 1; nNewSize <= pEvent->idhashtable->size * 2 + 2; nNewSize *= 2) {
       }
-      IDHASHENTRY** pNewBuckets = (IDHASHENTRY**)SMem::SMemAlloc(nNewSize * sizeof(IDHASHENTRY*), ".\\SOURCE\\SEVT.CPP", 0x16e, 8);
-      IDHASHENTRY*** pNewTails = (IDHASHENTRY***)SMem::SMemAlloc(nNewSize * sizeof(IDHASHENTRY**), ".\\SOURCE\\SEVT.CPP", 0x16f, 8);
+      IDHASHENTRY** pNewBuckets = (IDHASHENTRY**)SMem::SMemAlloc(nNewSize * sizeof(IDHASHENTRY*), ".\\SOURCE\\SEVT.CPP", 0x16e, SMEM_FLAG_ZEROMEMORY);
+      IDHASHENTRY*** pNewTails = (IDHASHENTRY***)SMem::SMemAlloc(nNewSize * sizeof(IDHASHENTRY**), ".\\SOURCE\\SEVT.CPP", 0x16f, SMEM_FLAG_ZEROMEMORY);
       for (uint32_t nBucket = 0; nBucket < nNewSize; ++nBucket) {
         pNewTails[nBucket] = &pNewBuckets[nBucket];
       }
@@ -384,7 +385,7 @@ int __stdcall SEvtRegisterHandler(uint32_t type, uintptr_t subtype, uint32_t id,
     }
 
     uint32_t nSlot = (pEvent->idhashtable->size - 1) & id;
-    IDHASHENTRY* pNode = (IDHASHENTRY*)SMem::SMemAlloc(sizeof(IDHASHENTRY), ".\\SOURCE\\SEVT.CPP", 0x18d, 8);
+    IDHASHENTRY* pNode = (IDHASHENTRY*)SMem::SMemAlloc(sizeof(IDHASHENTRY), ".\\SOURCE\\SEVT.CPP", 0x18d, SMEM_FLAG_ZEROMEMORY);
     pNode->id = id;
     pNode->sequence = ++pEvent->sequence;
     pNode->handler = handler;
@@ -799,7 +800,7 @@ void __fastcall LinkedListUnlinkSelf9(StormLinkStrc * pNode) {
 
 // Allocates a new linked list node via SMemAlloc with 12 bytes overhead plus data size. Initializes next/prev pointers to NULL. Optionally links the node into an existing list via LINKEDLIST_IsEmpty call.
 int * * __thiscall LinkedListAllocNode(int * * pListHead, int32_t pList, int32_t nDataSize, uint32_t dwAllocFlags) {
-    int** pNewNodeNew = (int**)SMem::SMemAlloc(nDataSize + (uint32_t)sizeof(StormBreakCmdStrc), gszTypeNameBREAKCMD, -2, dwAllocFlags | 8);
+    int** pNewNodeNew = (int**)SMem::SMemAlloc(nDataSize + (uint32_t)sizeof(StormBreakCmdStrc), gszTypeNameBREAKCMD, SERR_LINECODE_OBJECT, dwAllocFlags | SMEM_FLAG_ZEROMEMORY);
     int** pNewNode;
     if (pNewNodeNew) {
       *pNewNodeNew = 0;
@@ -827,7 +828,7 @@ int * __thiscall LinkedListUnlinkAndFree(StormLinkStrc * pNode, uint8_t bFreeMem
       pNode->pNext = 0;
     }
     if (bFreeMemory & 1) {
-      SMem::SMemFree(pNode, "delete", -1, 0);
+      SMem::SMemFree(pNode, "delete", SERR_LINECODE_FUNCTION, 0);
     }
 
     return (int*)pNode;
@@ -843,7 +844,7 @@ int * __thiscall LinkedListUnlinkAndFree(StormLinkStrc * pNode, uint8_t bFreeMem
 int __stdcall SEvtBreakHandlerChain(void * data) {
     StormBreakCmdStrc* pNewNode;
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&s_critsect);
-    StormBreakCmdStrc* pNode = (StormBreakCmdStrc*)SMem::SMemAlloc(sizeof(StormBreakCmdStrc), gszTypeNameBREAKCMD, -2, 8);
+    StormBreakCmdStrc* pNode = (StormBreakCmdStrc*)SMem::SMemAlloc(sizeof(StormBreakCmdStrc), gszTypeNameBREAKCMD, SERR_LINECODE_OBJECT, SMEM_FLAG_ZEROMEMORY);
     if (pNode) {
       pNode->link.pPrevLink = 0;
       pNode->link.pNext = 0;
@@ -888,7 +889,7 @@ BREAKCMD * __thiscall LinkedListUnlinkFreeAndGetCount(StormLinkedListStrc * pLis
       pNode->pNext = 0;
     }
 
-    SMem::SMemFree(pNode, gszTypeNameBREAKCMD, -2, 0);
+    SMem::SMemFree(pNode, gszTypeNameBREAKCMD, SERR_LINECODE_OBJECT, 0);
     return pNextCmd;
 }
 
@@ -920,7 +921,7 @@ static D2_FORCEINLINE BREAKCMD* SEVT_DeleteBreakCmdInline(BREAKCMD* pBreakCmd) {
       pBreakCmd->m_link.pPrevLink = nullptr;
       pBreakCmd->m_link.pNext = 0;
     }
-    SMem::SMemFree(pBreakCmd, gszTypeNameBREAKCMD, -2, 0);
+    SMem::SMemFree(pBreakCmd, gszTypeNameBREAKCMD, SERR_LINECODE_OBJECT, 0);
     return pNext;
 }
 

@@ -125,6 +125,12 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2FogLargeBlockHdrStrc {
 }; D2_PACKED_END
 
 #endif // D2_MODULE_Storm
+// The flags argument of the allocation functions.
+enum : int {
+    SMEM_FLAG_ZEROMEMORY = 0x8,
+    SMEM_FLAG_PRESERVEONDESTROY = 0x8000000,
+};
+
 namespace Storm::Source::SMem {
 
 // Function declarations

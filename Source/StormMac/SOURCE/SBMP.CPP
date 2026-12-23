@@ -13,6 +13,16 @@
 
 #include <string.h>
 
+enum : int {
+    BMPSIGNATURE = 0x4d42,
+    PCXSIGNATURE = 0x50a,
+};
+
+enum : int {
+    SBMP_IMAGETYPE_BMP = 1,
+    SBMP_IMAGETYPE_PCX = 2,
+};
+
 
 struct FILEREC;
 
@@ -248,11 +258,11 @@ int Storm::Source::SBMP::SBmpDecodeImage(int nFormat, const void* pData, uint32_
     if (nFormat == 0 && nDataSize >= sizeof(uint16_t)) {
         // by the signature; anything else is taken for a TGA, which has none
         switch (*(const uint16_t*)pData) {
-        case 0x4d42:
-            nFormat = 1;
+        case BMPSIGNATURE:
+            nFormat = SBMP_IMAGETYPE_BMP;
             break;
-        case 0x050a:
-            nFormat = 2;
+        case PCXSIGNATURE:
+            nFormat = SBMP_IMAGETYPE_PCX;
             break;
         default:
             nFormat = 3;
@@ -260,9 +270,9 @@ int Storm::Source::SBMP::SBmpDecodeImage(int nFormat, const void* pData, uint32_
         }
     }
     switch (nFormat) {
-    case 1:
+    case SBMP_IMAGETYPE_BMP:
         return DecodeBmpMem((const uint8_t*)pData, pPalette, pbPixels, nPixelBufSize, pnWidth, pnHeight, pnBpp);
-    case 2:
+    case SBMP_IMAGETYPE_PCX:
         return DecodePcxMem((const uint8_t*)pData, nDataSize, pPalette, pbPixels, nPixelBufSize, pnWidth, pnHeight,
                             pnBpp);
     case 3:
@@ -302,11 +312,11 @@ int SBmpLoadImage(const char* szFile, uint8_t* pPalette, uint8_t* pbPixels, uint
         SFileSetFilePointer(pFile, -2, NULL, FILE_CURRENT);
         // anything but the two signatures is taken for a TGA, which has none
         switch (wSignature) {
-        case 0x4d42:
-            nFormat = 1;
+        case BMPSIGNATURE:
+            nFormat = SBMP_IMAGETYPE_BMP;
             break;
-        case 0x050a:
-            nFormat = 2;
+        case PCXSIGNATURE:
+            nFormat = SBMP_IMAGETYPE_PCX;
             break;
         default:
             nFormat = 3;
@@ -315,7 +325,7 @@ int SBmpLoadImage(const char* szFile, uint8_t* pPalette, uint8_t* pbPixels, uint
     }
     int bResult = 0;
     switch (nFormat) {
-    case 1: {
+    case SBMP_IMAGETYPE_BMP: {
         BmpFileHeader tFileHeader;
         if (!SFileReadFile(pFile, &tFileHeader, sizeof(BmpFileHeader), NULL, NULL)) {
             break;
@@ -370,7 +380,7 @@ int SBmpLoadImage(const char* szFile, uint8_t* pPalette, uint8_t* pbPixels, uint
         bResult = 1;
         break;
     }
-    case 2: {
+    case SBMP_IMAGETYPE_PCX: {
         PcxHeader tHeader;
         if (!SFileReadFile(pFile, &tHeader, sizeof(PcxHeader), NULL, NULL)) {
             break;

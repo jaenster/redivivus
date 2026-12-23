@@ -6,12 +6,22 @@
 #include "Source/Storm/H/stpl.h"
 #include "Source/Storm/Source/SBig.h"
 #include "Source/Storm/Source/SEVT.h"
+#include "Source/Storm/Source/SErr.h"
+#include "Source/Storm/Source/SMem.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/Storm/Source/SErr.data.h"
 #include "Source/Storm/Source/SMsg.data.h"
 static_assert(sizeof(void*) != 4 || sizeof(StormWndRecStrc) == 0xc, "SMemAlloc(sizeof(StormWndRecStrc)): the 32-bit layout must be the 0xc bytes 1.14d allocates");
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
+
+// The event types a window's handlers are registered under.
+enum : int {
+    REGISTERTYPE_MESSAGE = 0x534d5347,
+    REGISTERTYPE_COMMAND = 0x534d5348,
+    REGISTERTYPE_KEYDOWN = 0x534d5349,
+    REGISTERTYPE_KEYUP = 0x534d534a,
+};
 
 
 #ifndef RECON_FPTD_pfnStormMsgIdleCallback
@@ -95,19 +105,19 @@ HWND __stdcall SMsgGetDefaultWindow() {
 
 // @blizzard SMsgPopRegisterState (SMSG.CPP)
 int __stdcall SMsgPopRegisterState(HWND window) {
-    Source::SEVT::SEvtPopState(0x534d5348, (uintptr_t)window);
-    Source::SEVT::SEvtPopState(0x534d5349, (uintptr_t)window);
-    Source::SEVT::SEvtPopState(0x534d534a, (uintptr_t)window);
-    Source::SEVT::SEvtPopState(0x534d5347, (uintptr_t)window);
+    Source::SEVT::SEvtPopState(REGISTERTYPE_COMMAND, (uintptr_t)window);
+    Source::SEVT::SEvtPopState(REGISTERTYPE_KEYDOWN, (uintptr_t)window);
+    Source::SEVT::SEvtPopState(REGISTERTYPE_KEYUP, (uintptr_t)window);
+    Source::SEVT::SEvtPopState(REGISTERTYPE_MESSAGE, (uintptr_t)window);
     return 1;
 }
 
 // @blizzard SMsgPushRegisterState (SMSG.CPP)
 uint32_t __stdcall SMsgPushRegisterState(HWND window) {
-    Source::SEVT::SEvtPushState(0x534d5348, (uintptr_t)window);
-    Source::SEVT::SEvtPushState(0x534d5349, (uintptr_t)window);
-    Source::SEVT::SEvtPushState(0x534d534a, (uintptr_t)window);
-    Source::SEVT::SEvtPushState(0x534d5347, (uintptr_t)window);
+    Source::SEVT::SEvtPushState(REGISTERTYPE_COMMAND, (uintptr_t)window);
+    Source::SEVT::SEvtPushState(REGISTERTYPE_KEYDOWN, (uintptr_t)window);
+    Source::SEVT::SEvtPushState(REGISTERTYPE_KEYUP, (uintptr_t)window);
+    Source::SEVT::SEvtPushState(REGISTERTYPE_MESSAGE, (uintptr_t)window);
     return 1;
 }
 
@@ -344,7 +354,7 @@ void __fastcall LinkedListUnlinkSelf3(StormLinkStrc * pNode) {
 }
 
 int * * __thiscall WndAllocRecord(int * * ppList, int32_t nMode, int32_t nSize, uint32_t dwFlags) {
-    int** ppRecordNew = (int**)Source::SMem::SMemAlloc(nSize + (uint32_t)sizeof(StormWndRecStrc), gszTypeNameWNDREC, -2, dwFlags | 8);
+    int** ppRecordNew = (int**)Source::SMem::SMemAlloc(nSize + (uint32_t)sizeof(StormWndRecStrc), gszTypeNameWNDREC, SERR_LINECODE_OBJECT, dwFlags | SMEM_FLAG_ZEROMEMORY);
     int** ppRecord;
     if (ppRecordNew) {
       *ppRecordNew = 0;
@@ -371,7 +381,7 @@ StormWndRecStrc * __thiscall WndUnlinkAndFreeRecord(StormWndRecStrc * pRecord, u
       pRecord->link.pNext = 0;
     }
     if (byFreeFlags & 1) {
-      Source::SMem::SMemFree(pRecord, "delete", -1, 0);
+      Source::SMem::SMemFree(pRecord, "delete", SERR_LINECODE_FUNCTION, 0);
     }
 
     return pRecord;
@@ -380,7 +390,7 @@ StormWndRecStrc * __thiscall WndUnlinkAndFreeRecord(StormWndRecStrc * pRecord, u
 // @blizzard AddWindow (SMSG.CPP)
 void __stdcall AddWindow(HWND window) {
     StormWndRecStrc* pEntry;
-    StormWndRecStrc* pRecord = (StormWndRecStrc*)Source::SMem::SMemAlloc(sizeof(StormWndRecStrc), gszTypeNameWNDREC, -2, 8);
+    StormWndRecStrc* pRecord = (StormWndRecStrc*)Source::SMem::SMemAlloc(sizeof(StormWndRecStrc), gszTypeNameWNDREC, SERR_LINECODE_OBJECT, SMEM_FLAG_ZEROMEMORY);
     if (pRecord) {
       pRecord->link.pPrevLink = 0;
       pRecord->link.pNext = 0;
@@ -421,7 +431,7 @@ uintptr_t __thiscall WndRemoveAndFreeRecord(StormLinkedListStrc * pListHead, Sto
       pRecord->link.pNext = 0;
     }
 
-    Source::SMem::SMemFree(pRecord, gszTypeNameWNDREC, -2, 0);
+    Source::SMem::SMemFree(pRecord, gszTypeNameWNDREC, SERR_LINECODE_OBJECT, 0);
     return nNextRec;
 }
 
@@ -455,10 +465,10 @@ static void DeleteWindow(HWND window) {
       return;
     }
 
-    Source::SEVT::SEvtUnregisterType(0x534d5347, (uintptr_t)window);
-    Source::SEVT::SEvtUnregisterType(0x534d5348, (uintptr_t)window);
-    Source::SEVT::SEvtUnregisterType(0x534d534a, (uintptr_t)window);
-    Source::SEVT::SEvtUnregisterType(0x534d5349, (uintptr_t)window);
+    Source::SEVT::SEvtUnregisterType(REGISTERTYPE_MESSAGE, (uintptr_t)window);
+    Source::SEVT::SEvtUnregisterType(REGISTERTYPE_COMMAND, (uintptr_t)window);
+    Source::SEVT::SEvtUnregisterType(REGISTERTYPE_KEYUP, (uintptr_t)window);
+    Source::SEVT::SEvtUnregisterType(REGISTERTYPE_KEYDOWN, (uintptr_t)window);
     WndRemoveAndFreeRecord(&s_wndlist, pRecord);
 }
 
@@ -520,19 +530,19 @@ BOOL __stdcall SMsgDispatchMessage(HWND window, UINT message, WPARAM wparam, LPA
     HWND hCur = window;
     do {
       uint32_t nMsgParam;
-      Source::SEVT::SEvtDispatch(0x534d5347, (uintptr_t)hCur, message, &hMsgWnd);
+      Source::SEVT::SEvtDispatch(REGISTERTYPE_MESSAGE, (uintptr_t)hCur, message, &hMsgWnd);
       if (message == 0x111) {
-        dwEventTag = 0x534d5348;
+        dwEventTag = REGISTERTYPE_COMMAND;
         nMsgParam = (uint16_t)wparam;
         Source::SEVT::SEvtDispatch(dwEventTag, (uintptr_t)hCur, nMsgParam, &hMsgWnd);
       } else {
         nMsgParam = (uint32_t)wparam;
         if (message == 0x100) {
-          dwEventTag = 0x534d5349;
+          dwEventTag = REGISTERTYPE_KEYDOWN;
           Source::SEVT::SEvtDispatch(dwEventTag, (uintptr_t)hCur, nMsgParam, &hMsgWnd);
         } else {
           if (message == 0x101) {
-            dwEventTag = 0x534d534a;
+            dwEventTag = REGISTERTYPE_KEYUP;
             Source::SEVT::SEvtDispatch(dwEventTag, (uintptr_t)hCur, nMsgParam, &hMsgWnd);
           }
         }
@@ -557,42 +567,42 @@ BOOL __stdcall SMsgDispatchMessage(HWND window, UINT message, WPARAM wparam, LPA
 
 // @blizzard SMsgRegisterCommand (SMSG.CPP)
 void __stdcall SMsgRegisterCommand(HWND window, uint32_t id, SEVTHANDLER handler) {
-    InternalRegister(window, handler, 0x534d5348, id);
+    InternalRegister(window, handler, REGISTERTYPE_COMMAND, id);
 }
 
 // @blizzard SMsgRegisterKeyDown (SMSG.CPP)
 void __stdcall SMsgRegisterKeyDown(HWND window, uint32_t id, SEVTHANDLER handler) {
-    InternalRegister(window, handler, 0x534d5349, id);
+    InternalRegister(window, handler, REGISTERTYPE_KEYDOWN, id);
 }
 
 // @blizzard SMsgRegisterKeyUp (SMSG.CPP)
 void __stdcall SMsgRegisterKeyUp(HWND window, uint32_t id, SEVTHANDLER handler) {
-    InternalRegister(window, handler, 0x534d534a, id);
+    InternalRegister(window, handler, REGISTERTYPE_KEYUP, id);
 }
 
 // @blizzard SMsgRegisterMessage (SMSG.CPP)
 void __stdcall SMsgRegisterMessage(HWND window, uint32_t id, SEVTHANDLER handler) {
-    InternalRegister(window, handler, 0x534d5347, id);
+    InternalRegister(window, handler, REGISTERTYPE_MESSAGE, id);
 }
 
 // @blizzard SMsgUnregisterCommand (SMSG.CPP)
 void __stdcall SMsgUnregisterCommand(HWND window, uint32_t id, SEVTHANDLER handler) {
-    InternalUnregister(0x534d5348, id, handler, window);
+    InternalUnregister(REGISTERTYPE_COMMAND, id, handler, window);
 }
 
 // @blizzard SMsgUnregisterKeyDown (SMSG.CPP)
 void __stdcall SMsgUnregisterKeyDown(HWND window, uint32_t id, SEVTHANDLER handler) {
-    InternalUnregister(0x534d5349, id, handler, window);
+    InternalUnregister(REGISTERTYPE_KEYDOWN, id, handler, window);
 }
 
 // @blizzard SMsgUnregisterKeyUp (SMSG.CPP)
 void __stdcall SMsgUnregisterKeyUp(HWND window, uint32_t id, SEVTHANDLER handler) {
-    InternalUnregister(0x534d534a, id, handler, window);
+    InternalUnregister(REGISTERTYPE_KEYUP, id, handler, window);
 }
 
 // @blizzard SMsgUnregisterMessage (SMSG.CPP)
 void __stdcall SMsgUnregisterMessage(HWND window, uint32_t id, SEVTHANDLER handler) {
-    InternalUnregister(0x534d5347, id, handler, window);
+    InternalUnregister(REGISTERTYPE_MESSAGE, id, handler, window);
 }
 
 // Storm's registered window procedure; dispatches through SMsgDispatchMessage.

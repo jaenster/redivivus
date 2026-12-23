@@ -218,7 +218,7 @@ static int InternalRegister(uint32_t dwEventType, void* pWindow, uint32_t dwKey,
         return 0;
     }
     if (!FindWindow(pWindow)) {
-        SMsgWindowRecord* pRecord = s_tWindowList.NewNode(STORM_LIST_LINK_BEFORE, 0, 0);
+        SMsgWindowRecord* pRecord = s_tWindowList.NewNode(LIST_LINK_BEFORE, 0, 0);
         pRecord->hWnd = pWindow;
     }
     return SEvtRegisterHandler(dwEventType, (uint32_t)pWindow, dwKey, 0, (void (*)(void*))pfnHandler);
@@ -247,7 +247,7 @@ void Storm::Source::SMsg::SMsgUnregisterCommand(Win32MacWindow* window, uint32_t
 // 1.14d mac: 0001915d
 static int InternalUnregister(uint32_t dwEventType, void* pWindow, uint32_t id, void* handler) {
     if (!FindWindow(pWindow)) {
-        SMsgWindowRecord* pRecord = s_tWindowList.NewNode(STORM_LIST_LINK_BEFORE, 0, 0);
+        SMsgWindowRecord* pRecord = s_tWindowList.NewNode(LIST_LINK_BEFORE, 0, 0);
         pRecord->hWnd = pWindow;
     }
     return SEvtUnregisterHandler(dwEventType, (uint32_t)pWindow, id, (void (*)(void*))handler);

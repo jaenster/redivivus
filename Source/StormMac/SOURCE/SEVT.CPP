@@ -105,7 +105,7 @@ static inline __attribute__((always_inline)) SEvtType* SEVT_FindType(uint32_t dw
 // 1.14d mac: 000110bc
 BOOL SEvtBreakHandlerChain(void* data) {
     pthread_mutex_lock(&s_tEventMutex);
-    SEvtBreakCommand* pCommand = s_tBreakCommands.NewNode(STORM_LIST_LINK_BEFORE, 0, 0);
+    SEvtBreakCommand* pCommand = s_tBreakCommands.NewNode(LIST_LINK_BEFORE, 0, 0);
     pCommand->pData = data;
     pthread_mutex_unlock(&s_tEventMutex);
     return 1;
@@ -364,7 +364,7 @@ BOOL SEvtRegisterHandler(uint32_t type, uint32_t subtype, uint32_t id, int flags
                 nBuckets = nNext;
                 nNext = nBuckets * 2;
             } while (nBuckets <= s_nTypes * 2 + 2);
-            ppBuckets = (SEvtType**)SMemAlloc(nBuckets * 4, SEVT_FILE, 0x145, 8);
+            ppBuckets = (SEvtType**)SMemAlloc(nBuckets * 4, SEVT_FILE, 0x145, SMEM_FLAG_ZEROMEMORY);
             SEvtType** ppOld = s_ppTypes;
             uint32_t nOldBuckets = s_nTypeBuckets;
             if (ppOld != NULL && nOldBuckets != 0) {
@@ -385,11 +385,11 @@ BOOL SEvtRegisterHandler(uint32_t type, uint32_t subtype, uint32_t id, int flags
         }
         s_ppTypes = ppBuckets;
         s_nTypeBuckets = nBuckets;
-        SEvtType* pNew = (SEvtType*)SMemAlloc(0x14, SEVT_FILE, 0x15f, 8);
+        SEvtType* pNew = (SEvtType*)SMemAlloc(0x14, SEVT_FILE, 0x15f, SMEM_FLAG_ZEROMEMORY);
         uint32_t nHome = (s_nTypeBuckets - 1) & (type ^ subtype);
         pNew->dwEventId = type;
         pNew->dwSubId = subtype;
-        pNew->pHandlers = (SEvtHandlerTable*)SMemAlloc(0x10, SEVT_FILE, 0x162, 8);
+        pNew->pHandlers = (SEvtHandlerTable*)SMemAlloc(0x10, SEVT_FILE, 0x162, SMEM_FLAG_ZEROMEMORY);
         pNew->pNext = s_ppTypes[nHome];
         s_ppTypes[nHome] = pNew;
         s_nTypes++;
@@ -403,8 +403,8 @@ BOOL SEvtRegisterHandler(uint32_t type, uint32_t subtype, uint32_t id, int flags
             nTableBuckets = nNext;
             nNext = nTableBuckets * 2;
         } while (nTableBuckets <= pTable->nBuckets * 2 + 2);
-        SEvtHandler** ppNewBuckets = (SEvtHandler**)SMemAlloc(nTableBuckets * 4, SEVT_FILE, 0x170, 8);
-        SEvtHandler*** pppTails = (SEvtHandler***)SMemAlloc(nTableBuckets * 4, SEVT_FILE, 0x171, 8);
+        SEvtHandler** ppNewBuckets = (SEvtHandler**)SMemAlloc(nTableBuckets * 4, SEVT_FILE, 0x170, SMEM_FLAG_ZEROMEMORY);
+        SEvtHandler*** pppTails = (SEvtHandler***)SMemAlloc(nTableBuckets * 4, SEVT_FILE, 0x171, SMEM_FLAG_ZEROMEMORY);
         for (uint32_t i = 0; i < nTableBuckets; i++) {
             pppTails[i] = &ppNewBuckets[i];
         }
@@ -430,7 +430,7 @@ BOOL SEvtRegisterHandler(uint32_t type, uint32_t subtype, uint32_t id, int flags
         pType->pHandlers->nBuckets = nTableBuckets;
     }
     uint32_t nHome = (nTableBuckets - 1) & id;
-    SEvtHandler* pNewHandler = (SEvtHandler*)SMemAlloc(0x10, SEVT_FILE, 399, 8);
+    SEvtHandler* pNewHandler = (SEvtHandler*)SMemAlloc(0x10, SEVT_FILE, 399, SMEM_FLAG_ZEROMEMORY);
     pNewHandler->dwKey = id;
     pNewHandler->nPriority = ++pType->nLastPriority;
     pNewHandler->pfnHandler = handler;

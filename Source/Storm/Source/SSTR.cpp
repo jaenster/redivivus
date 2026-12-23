@@ -1327,7 +1327,7 @@ uint32_t __stdcall SStrPack(LPSTR dest, char * source, uint32_t destsize) {
     uint32_t dwCarry = 0xffffffff;
     const char* pScan = dest;
     uintptr_t uDstLast = (uintptr_t)dest + destsize - 1;
-    if (destsize != 0x7fffffff) {
+    if (destsize != SSTR_UNBOUNDED) {
       *(char*)uDstLast = '\0';
     }
 
@@ -1450,7 +1450,7 @@ copy_done:
 
 static uint32_t ISStrVPrintf(char * format, size_t maxchars, char * dest, va_list arglist) {
     if (maxchars) {
-      if (maxchars != 0x7fffffff) {
+      if (maxchars != SSTR_UNBOUNDED) {
         uint32_t nWritten = vsnprintf(dest, maxchars, format, arglist);
         if (nWritten >= maxchars) {
           const size_t nLast = maxchars - 1;
@@ -1655,7 +1655,7 @@ uint32_t __stdcall SStrHash(char * string, uint8_t flags, uint32_t seed) {
     }
 
     int nAccum = -0x11111112;
-    if (flags & 1) {
+    if (flags & SSTR_HASH_CASESENSITIVE) {
       for (uint32_t nChar = (uint8_t)*string; nChar; nChar = (uint8_t)*string) {
         string++;
         seed = seed + nAccum ^ s_hashtable[nChar >> 4] - s_hashtable[nChar & 0xf];
@@ -1712,7 +1712,7 @@ ULONGLONG __stdcall SStrHash64(uint8_t * string, uint8_t flags, ULONGLONG seed) 
     uint64_t qwResult = seed ? seed : 0x7fed7fed7fed7fed;
     uint64_t qwAdjust = 0xeeeeeeeeeeeeeeee;
     uint32_t nChar;
-    if (flags & 1) {
+    if (flags & SSTR_HASH_CASESENSITIVE) {
       while ((nChar = *string) != 0) {
         string++;
         qwResult = (gaHashSeedTable[nChar >> 4] - gaHashSeedTable[nChar & 0xf]) ^ (qwAdjust + qwResult);
@@ -2119,7 +2119,7 @@ int __stdcall Utf16CalcUTF8Length(uint16_t * pszUTF16, int nMaxChars, int * pnCh
       nUTF8Len = -1;
     } else {
       uint16_t* pStart = pszUTF16;
-      uint16_t* pLimit = nMaxChars == 0x7fffffff ? (uint16_t*)-1 : pszUTF16 + nMaxChars;
+      uint16_t* pLimit = nMaxChars == SSTR_UNBOUNDED ? (uint16_t*)-1 : pszUTF16 + nMaxChars;
       nUTF8Len = 0;
       while (true) {
         if (pszUTF16 >= pLimit) {
@@ -2171,7 +2171,7 @@ int __stdcall Utf16CalcUTF8Length(uint16_t * pszUTF16, int nMaxChars, int * pnCh
 int __stdcall SUniConvertUTF16to8(uint8_t * dst, int dstMaxChars, uint16_t * src, int srcMaxChars, int * dstChars, int * srcChars) {
     uint16_t* pSrcStart = src;
     uint8_t* pDestStart = dst;
-    uint16_t* pSrcEnd = srcMaxChars == 0x7fffffff ? (uint16_t*)-1 : src + srcMaxChars;
+    uint16_t* pSrcEnd = srcMaxChars == SSTR_UNBOUNDED ? (uint16_t*)-1 : src + srcMaxChars;
     int iResult = 0;
     uint8_t* pDestEnd = dst + dstMaxChars;
 
@@ -2274,7 +2274,7 @@ int __stdcall Utf8CalcUTF16Length(char * szText, int nMaxBytes, int * pnBytesRea
     }
 
     char* pStart = szText;
-    char* pEnd = nMaxBytes == 0x7fffffff ? (char*)-1 : szText + nMaxBytes;
+    char* pEnd = nMaxBytes == SSTR_UNBOUNDED ? (char*)-1 : szText + nMaxBytes;
     int nUTF16Len = 0;
     while (true) {
       if (szText >= pEnd) {
@@ -2333,7 +2333,7 @@ int __stdcall Utf8CalcUTF16Length(char * szText, int nMaxBytes, int * pnBytesRea
 int __stdcall Utf8ToUTF16(WCHAR * pszUTF16Out, int nOutMaxCodeUnits, uint8_t * pbUTF8In, int nInBytes, int * pnCodeUnitsWritten, int * pnBytesRead) {
     uint8_t* pInStart = pbUTF8In;
     WCHAR* pOutStart = pszUTF16Out;
-    uint8_t* pInEnd = (nInBytes == 0x7fffffff) ? (uint8_t*)-1 : (pbUTF8In + nInBytes);
+    uint8_t* pInEnd = (nInBytes == SSTR_UNBOUNDED) ? (uint8_t*)-1 : (pbUTF8In + nInBytes);
     WCHAR* pOutEnd = pszUTF16Out + nOutMaxCodeUnits;
     int nResult = 0;
 

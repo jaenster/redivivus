@@ -14,6 +14,14 @@
 #include <cstdarg>
 #include "Source/D2Headers/d2_platform.h"
 
+// The flags argument of the registry functions.
+enum : int {
+    SREG_FLAG_USERSPECIFIC = 0x1,
+    SREG_FLAG_BATTLENET = 0x2,
+    SREG_FLAG_FLUSHTODISK = 0x8,
+    SREG_FLAG_MULTISZ = 0x80,
+};
+
 namespace Storm::Source::SReg {
 
 // Function declarations

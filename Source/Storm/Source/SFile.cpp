@@ -37,6 +37,54 @@ static_assert(sizeof(void*) != 4 || offsetof(FILEREC, actualName) == 0x10c, "FIL
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
+enum : int {
+    HASH_INDEX = 0,
+    HASH_CHECK0 = 1,
+    HASH_CHECK1 = 2,
+    HASH_ENCRYPTKEY = 3,
+};
+
+// BLOCKENTRY flags.
+enum : uint32_t {
+    MPQ_COMPRESSED_PKWARE = 0x100,
+    MPQ_COMPRESSED_SCOMP = 0x200,
+    MPQ_COMPRESSEDMASK = 0xff00,
+    MPQ_ENCRYPTED = 0x10000,
+    MPQ_ENCRYPTED_FIXLOC = 0x20000,
+    MPQ_ALLOCATED = 0x80000000,
+};
+
+// HASHENTRY block values that name no block.
+enum : uint32_t {
+    DEALLOCATED = 0xfffffffe,
+    NOBLOCK = 0xffffffff,
+};
+
+// AUDIOSTREAM fillstatus.
+enum : int {
+    FILL_UNREQUESTED = 0,
+    FILL_REQUESTED = 1,
+    FILL_PLAYING = 2,
+};
+
+enum : int {
+    READAHEAD = 0x1000,
+};
+
+// The results of SFileAuthenticateArchive.
+enum : int {
+    SFILE_AUTH_BADSIGNATURE = 2,
+    SFILE_AUTH_UNKNOWNSIGNATURE = 3,
+    SFILE_AUTH_AUTHENTICBLIZZARD = 5,
+};
+
+// The modes of SFileSetIoErrorMode.
+enum : int {
+    SFILE_ERRORMODE_RETURNCODE = 0,
+    SFILE_ERRORMODE_CUSTOM = 1,
+    SFILE_ERRORMODE_FATAL = 2,
+};
+
 
 #ifndef RECON_FPTD_pfnPkwareRead
 #define RECON_FPTD_pfnPkwareRead
@@ -307,9 +355,9 @@ static int __stdcall ReadFileChecked(int32_t position, int32_t * currentposition
 
       DWORD dwLastError = GetLastError();
       switch (s_ioerrormode) {
-        case 0:
+        case SFILE_ERRORMODE_RETURNCODE:
           return 0;
-        case 1:
+        case SFILE_ERRORMODE_CUSTOM:
           if (!s_ioerrorproc) {
             return 0;
           }
@@ -317,8 +365,8 @@ static int __stdcall ReadFileChecked(int32_t position, int32_t * currentposition
             return 0;
           }
           break;
-        case 2:
-          SErr::SErrDisplayError(dwLastError, filename, -4, nullptr, 0, 1);
+        case SFILE_ERRORMODE_FATAL:
+          SErr::SErrDisplayError(dwLastError, filename, SERR_LINECODE_FILE, nullptr, 0, 1);
           break;
       }
     }
@@ -342,16 +390,16 @@ static BLOCKENTRY * GetBlockTableEntry(ARCHIVEREC * pArchive, int32_t nHashIndex
 
 // @blizzard SearchHashTable (SFILE.CPP)
 static uint32_t __stdcall SearchHashTable(ARCHIVEREC * archive, int16_t languageId, char platformId, char * filename) {
-    const uint32_t nHashIndex = Hash(0, filename);
-    const uint32_t nHashA = Hash(1, filename);
-    const uint32_t nHashB = Hash(2, filename);
+    const uint32_t nHashIndex = Hash(HASH_INDEX, filename);
+    const uint32_t nHashA = Hash(HASH_CHECK0, filename);
+    const uint32_t nHashB = Hash(HASH_CHECK1, filename);
     const uint32_t nTableSize = archive->header->hashcount;
     uint32_t nSlot = (nTableSize - 1) & nHashIndex;
     const uint32_t nStartSlot = nSlot;
     uint32_t nBestSlot = -1;
-    while (archive->hashtable[nSlot].block != -1) {
+    while (archive->hashtable[nSlot].block != NOBLOCK) {
       HASHENTRY* pHashSlot = &archive->hashtable[nSlot];
-      if (pHashSlot->dwHashA == nHashA && pHashSlot->dwHashB == nHashB && pHashSlot->block != -2) {
+      if (pHashSlot->dwHashA == nHashA && pHashSlot->dwHashB == nHashB && pHashSlot->block != DEALLOCATED) {
         if (pHashSlot->languageId == (uint16_t)languageId && (char)pHashSlot->platformId == platformId) {
           return nSlot;
         }
@@ -485,7 +533,7 @@ static void HandleAsyncReadError(REQUEST * pAsyncOp) {
     }
 
     AUDIOSTREAM* pParentStream = pAsyncOp->stream;
-    if (pParentStream->fillstatus == 1) {
+    if (pParentStream->fillstatus == FILL_REQUESTED) {
       const uint32_t nQueued = pAsyncOp->bytestoread - pAsyncOp->stream->waveheadersize + pAsyncOp->location;
       uint32_t nNeeded = pAsyncOp->stream->wavedatasize > 0x10000 ? 0x10000 : pParentStream->wavedatasize;
       if (nNeeded >= pParentStream->soundbuffersize) {
@@ -493,7 +541,7 @@ static void HandleAsyncReadError(REQUEST * pAsyncOp) {
       }
       if (nQueued >= nNeeded) {
         pAsyncOp->stream->soundbuffer->Play(0, 0, 1);
-        pAsyncOp->stream->fillstatus = 2;
+        pAsyncOp->stream->fillstatus = FILL_PLAYING;
       }
     }
 
@@ -1650,12 +1698,12 @@ uint32_t __stdcall InternalReadAligned(FILEREC * file, uint32_t location, uint32
     if (!bytes) {
       return 0;
     }
-    if ((file->block->flags & 0xff00) && !file->sectoroffsettablevalid) {
+    if ((file->block->flags & MPQ_COMPRESSEDMASK) && !file->sectoroffsettablevalid) {
       DWORD nTableRead = 0;
       if (!ReadFileChecked(file->block->offset, (int32_t*)&file->archive->lastlocation, file->archive->handle, file->sectoroffsettable, file->sectors * 4 + 4, &nTableRead, file->archive->archivename)) {
         return 0;
       }
-      if (file->block->flags & 0x10000) {
+      if (file->block->flags & MPQ_ENCRYPTED) {
         Decrypt(file->sectoroffsettable, nTableRead, file->key - 1);
       }
       for (uint32_t nSector = 0; nSector < file->sectors; ++nSector) {
@@ -1668,12 +1716,12 @@ uint32_t __stdcall InternalReadAligned(FILEREC * file, uint32_t location, uint32
 
     uint32_t nPackedOffset = location;
     uint32_t nPackedSize = bytes;
-    if (file->block->flags & 0xff00) {
+    if (file->block->flags & MPQ_COMPRESSEDMASK) {
       nPackedOffset = file->sectoroffsettable[location / file->archive->sectorsize];
       nPackedSize = file->sectoroffsettable[(location + bytes) / file->archive->sectorsize] - nPackedOffset;
     }
     uint8_t* pPacked = (uint8_t*)buffer;
-    if (file->block->flags & 0xff00) {
+    if (file->block->flags & MPQ_COMPRESSEDMASK) {
       pPacked = (uint8_t*)SMem::SMemAlloc(nPackedSize + 4, ".\\SOURCE\\SFILE.CPP", 0x382, 0);
     }
     DWORD nBytesRead = 0;
@@ -1681,7 +1729,7 @@ uint32_t __stdcall InternalReadAligned(FILEREC * file, uint32_t location, uint32
 
     uint32_t nResult = bytes;
     if (nBytesRead < nPackedSize) {
-      if (file->block->flags & 0xff00) {
+      if (file->block->flags & MPQ_COMPRESSEDMASK) {
         uint32_t nSectorSize = file->archive->sectorsize;
         nResult = 0;
         for (uint32_t nSector = location / nSectorSize + 1; nSector <= file->sectors; ++nSector) {
@@ -1695,14 +1743,14 @@ uint32_t __stdcall InternalReadAligned(FILEREC * file, uint32_t location, uint32
       }
     }
 
-    if (file->block->flags & 0x10000) {
+    if (file->block->flags & MPQ_ENCRYPTED) {
       uint32_t nSectorSize = file->archive->sectorsize;
       uint32_t nSector = location / nSectorSize;
       uint32_t nSectorsLeft = (nSectorSize + nResult - 1) / nSectorSize;
       uint32_t nPosition = 0;
       while (nSector < file->sectors && nSectorsLeft--) {
         uint32_t nSectorBytes;
-        if (file->block->flags & 0xff00) {
+        if (file->block->flags & MPQ_COMPRESSEDMASK) {
           nSectorBytes = file->sectoroffsettable[nSector + 1] - file->sectoroffsettable[nSector];
         } else {
           nSectorBytes = D2_MIN(file->archive->sectorsize, nResult - nPosition);
@@ -1716,7 +1764,7 @@ uint32_t __stdcall InternalReadAligned(FILEREC * file, uint32_t location, uint32
       }
     }
 
-    if (file->block->flags & 0xff00) {
+    if (file->block->flags & MPQ_COMPRESSEDMASK) {
       uint32_t nSectorSize = file->archive->sectorsize;
       uint32_t nDstOffset = 0;
       uint32_t nSrcOffset = 0;
@@ -1735,17 +1783,17 @@ uint32_t __stdcall InternalReadAligned(FILEREC * file, uint32_t location, uint32
           nDstSize = file->archive->sectorsize;
         }
         if (nDstSize > nSrcSize) {
-          switch (file->block->flags & 0xff00) {
-            case 0x100:
+          switch (file->block->flags & MPQ_COMPRESSEDMASK) {
+            case MPQ_COMPRESSED_PKWARE:
               DecompressLzw((uint8_t*)buffer + nDstOffset, pPacked + nSrcOffset, nSrcSize);
               break;
-            case 0x200: {
+            case MPQ_COMPRESSED_SCOMP: {
               uint32_t nOutSize = nDstSize;
               if (file->crcavail && file->crcstate != 1 && (pPacked[nSrcOffset] & 0xc0)) {
                 file->crcstate = 1;
               }
               if (!SComp::SCompDecompress((uint32_t*)((uint8_t*)buffer + nDstOffset), &nOutSize, (uint32_t*)(pPacked + nSrcOffset), nSrcSize, file->archive->archivename)) {
-                SErr::SErrDisplayError(0x85100083, file->archive->archivename, -4, nullptr, 0, 1);
+                SErr::SErrDisplayError(0x85100083, file->archive->archivename, SERR_LINECODE_FILE, nullptr, 0, 1);
               }
               break;
             }
@@ -1777,7 +1825,7 @@ static uint32_t InternalReadAlignedSector(uint32_t location, FILEREC * file) {
 
     uint32_t nBytesToRead = pArchive->sectorsize;
     uint32_t nFileSize = file->block->sizefile;
-    if (nBytesToRead + location > nFileSize && !(file->block->flags & 0xff00)) {
+    if (nBytesToRead + location > nFileSize && !(file->block->flags & MPQ_COMPRESSEDMASK)) {
       nBytesToRead = nFileSize - location;
     }
 
@@ -1878,7 +1926,7 @@ struct AUTHCOMPANYINFO {
 int __stdcall SFileAuthenticateArchive(ARCHIVEREC * handle, uint32_t * extendedresult) {
     // The resource names of the public keys an archive's "(signature)" file may name, and the result each reports.
     static const AUTHCOMPANYINFO s_authcompany[] = {
-      { "BLIZZARDKEY", 5 },
+      { "BLIZZARDKEY", SFILE_AUTH_AUTHENTICBLIZZARD },
     };
     if (AuthenticateArchiveEx(handle, extendedresult, nullptr, 0, nullptr, 0)) {
       return 1;
@@ -1929,15 +1977,15 @@ int __stdcall SFileAuthenticateArchive(ARCHIVEREC * handle, uint32_t * extendedr
             int32_t nHashIndex = SearchHashTable(pArchiveRec, 0, '\0', "(signature)");
             if (nHashIndex != -1) {
               BLOCKENTRY* pBlockEntry = GetBlockTableEntry(pArchiveRec, nHashIndex);
-              if ((pBlockEntry->flags & 0x1ff00) || pBlockEntry->sizefile <= 8 || !pBlockEntry->offset) {
+              if ((pBlockEntry->flags & (MPQ_COMPRESSEDMASK | MPQ_ENCRYPTED)) || pBlockEntry->sizefile <= 8 || !pBlockEntry->offset) {
                 if (extendedresult) {
-                  *extendedresult = 2;
+                  *extendedresult = SFILE_AUTH_BADSIGNATURE;
                 }
               } else {
                 uint32_t nKeyIndex = *(uint32_t*)(pMappedView + pBlockEntry->offset);
                 if (nKeyIndex >= _countof(s_authcompany)) {
                   if (extendedresult) {
-                    *extendedresult = 3;
+                    *extendedresult = SFILE_AUTH_UNKNOWNSIGNATURE;
                   }
                 } else {
                   HRSRC hResInfo = FindResourceA(SSystem::GetInstance(), s_authcompany[nKeyIndex].keyname, "#256");
@@ -1952,7 +2000,7 @@ int __stdcall SFileAuthenticateArchive(ARCHIVEREC * handle, uint32_t * extendedr
                       && cryptoapi->CryptCreateHash(hProv, CALG_MD5, 0, 0, &hHash)
                       && cryptoapi->CryptHashData(hHash, pMappedView + pArchiveRec->startinglocation, pBlockEntry->offset - pArchiveRec->startinglocation, 0)) {
                     // The signature itself is hashed as zeroes.
-                    void* pZeroes = SMem::SMemAlloc(pBlockEntry->sizefile, ".\\SOURCE\\SFILE.CPP", 0xaca, 8);
+                    void* pZeroes = SMem::SMemAlloc(pBlockEntry->sizefile, ".\\SOURCE\\SFILE.CPP", 0xaca, SMEM_FLAG_ZEROMEMORY);
                     BOOL bHashed = cryptoapi->CryptHashData(hHash, pZeroes, pBlockEntry->sizefile, 0);
                     SMem::SMemFree(pZeroes, ".\\SOURCE\\SFILE.CPP", 0xacf, 0);
                     if (bHashed
@@ -1964,7 +2012,7 @@ int __stdcall SFileAuthenticateArchive(ARCHIVEREC * handle, uint32_t * extendedr
                           *extendedresult = s_authcompany[nKeyIndex].authresult;
                         }
                       } else if (extendedresult) {
-                        *extendedresult = 2;
+                        *extendedresult = SFILE_AUTH_BADSIGNATURE;
                       }
                     }
                   }
@@ -2459,7 +2507,7 @@ static int __stdcall GetFileBlockEntry(ARCHIVEREC * archivehandle, char * filena
             if (nHashIndex != -1) {
               nResult = 1;
               BLOCKENTRY* pBlockEntry = GetBlockTableEntry(pSearchArchive, nHashIndex);
-              BOOL bValid = (pBlockEntry->flags & 0x80000000) && (!(flags & 4) || !(pBlockEntry->flags & 0x1ff00));
+              BOOL bValid = (pBlockEntry->flags & MPQ_ALLOCATED) && (!(flags & 4) || !(pBlockEntry->flags & (MPQ_COMPRESSEDMASK | MPQ_ENCRYPTED)));
               if (!bValid) {
                 nResult = 0;
                 SErr::SErrSetLastError(0x3ee);
@@ -2504,15 +2552,15 @@ BOOL __stdcall SFileDdaGetPos(FILEREC * handle, uint32_t * position, uint32_t * 
       }
 
       if (!pStream) {
-        SErr::SErrSetLastError(0x85100072);
+        SErr::SErrSetLastError(STORM_ERROR_NOT_PLAYING);
       } else {
         nSize = pStream->wavedatasize;
         int nStreamType = pStream->fillstatus;
         if (nStreamType == 4) {
-          SErr::SErrSetLastError(0x85100072);
+          SErr::SErrSetLastError(STORM_ERROR_NOT_PLAYING);
         } else {
           nResult = 1;
-          if (nStreamType && nStreamType != 1) {
+          if (nStreamType != FILL_UNREQUESTED && nStreamType != FILL_REQUESTED) {
             GetStreamPosition(pStream);
             nPosition = pStream->playcursor;
           }
@@ -2572,7 +2620,7 @@ BOOL __stdcall SFileDdaGetVolume(FILEREC * handle, int32_t * volume, int32_t * p
       } while ((intptr_t)pStream > 0 && pStream);
     }
 
-    SErr::SErrSetLastError(0x85100072);
+    SErr::SErrSetLastError(STORM_ERROR_NOT_PLAYING);
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSFileCritSect);
     return 0;
 }
@@ -2607,7 +2655,7 @@ BOOL __stdcall SFileDdaSetVolume(FILEREC * handle, int32_t volume, int32_t pan) 
     }
 
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSFileCritSect);
-    SErr::SErrSetLastError(0x85100072);
+    SErr::SErrSetLastError(STORM_ERROR_NOT_PLAYING);
     return 0;
 }
 
@@ -3076,7 +3124,7 @@ void __fastcall FreeArchiveRecord(ARCHIVEREC * pArchive) {
 ARCHIVEREC * __thiscall FreeArchiveRecord1(ARCHIVEREC * pArchive, uint8_t byFlags) {
     FreeArchiveRecord(pArchive);
     if (byFlags & 1 && pArchive) {
-      SMem::SMemFree(pArchive, "delete", -1, 0);
+      SMem::SMemFree(pArchive, "delete", SERR_LINECODE_FUNCTION, 0);
     }
 
     return pArchive;
@@ -3129,7 +3177,7 @@ void __fastcall CloseAllOpenFiles1J(ARCHIVEREC * pArchive) {
 
 template<class T>
 void TSLinkedNode<T>::operator delete(void* p) {
-    Storm::Source::SMem::SMemFree(p, "delete", -1, 0);
+    Storm::Source::SMem::SMemFree(p, "delete", SERR_LINECODE_FUNCTION, 0);
 }
 
 template<class T>
@@ -3304,11 +3352,11 @@ void __fastcall DestroyFileRecord(FILEREC * pMPQFile) {
     }
 
     FreeArchiveRecord(pArchive);
-    SMem::SMemFree(pArchive, "delete", -1, 0);
+    SMem::SMemFree(pArchive, "delete", SERR_LINECODE_FUNCTION, 0);
 }
 
 FILEREC * * __thiscall AllocFileRecord1B(int * * ppArchive, int32_t nInsertMode, int32_t nExtraSize, uint32_t nFlags) {
-    FILEREC** ppFileRecordNew = (FILEREC**)SMem::SMemAlloc(nExtraSize + (uint32_t)sizeof(ARCHIVEREC), sRTTI_ARCHIVEREC_AllocTag, -2, nFlags | 8);
+    FILEREC** ppFileRecordNew = (FILEREC**)SMem::SMemAlloc(nExtraSize + (uint32_t)sizeof(ARCHIVEREC), sRTTI_ARCHIVEREC_AllocTag, SERR_LINECODE_OBJECT, nFlags | SMEM_FLAG_ZEROMEMORY);
     FILEREC** ppFileRecord;
     if (ppFileRecordNew) {
       *ppFileRecordNew = 0;
@@ -3345,7 +3393,7 @@ FILEREC * __thiscall AllocFileRecord(int * * ppArchive, int32_t nInsertMode, int
     '\x00'
 }; D2_STATIC_GUARD(sRTTI_FILEREC_AllocTag, "Storm::Source::SFile::AllocFileRecord::sRTTI_FILEREC_AllocTag");
 
-    FILEREC* ppFileRecordNew = (FILEREC*)SMem::SMemAlloc(nExtraSize + (uint32_t)sizeof(FILEREC), sRTTI_FILEREC_AllocTag, -2, nFlags | 8);
+    FILEREC* ppFileRecordNew = (FILEREC*)SMem::SMemAlloc(nExtraSize + (uint32_t)sizeof(FILEREC), sRTTI_FILEREC_AllocTag, SERR_LINECODE_OBJECT, nFlags | SMEM_FLAG_ZEROMEMORY);
     FILEREC* ppFileRecord;
     if (ppFileRecordNew) {
       ppFileRecordNew->pPrevLink = 0;
@@ -3367,7 +3415,7 @@ FILEREC * __thiscall AllocFileRecord(int * * ppArchive, int32_t nInsertMode, int
 }
 
 FILEREC * * __thiscall AllocFileRecord2(int * * ppArchive, int32_t nInsertMode, int32_t nExtraSize, uint32_t nFlags) {
-    FILEREC** ppFileRecordNew = (FILEREC**)SMem::SMemAlloc(nExtraSize + (uint32_t)sizeof(StormEventRecStrc), sRTTI_EVENTREC_AllocTag, -2, nFlags | 8);
+    FILEREC** ppFileRecordNew = (FILEREC**)SMem::SMemAlloc(nExtraSize + (uint32_t)sizeof(StormEventRecStrc), sRTTI_EVENTREC_AllocTag, SERR_LINECODE_OBJECT, nFlags | SMEM_FLAG_ZEROMEMORY);
     FILEREC** ppFileRecord;
     if (ppFileRecordNew) {
       *ppFileRecordNew = 0;
@@ -3400,7 +3448,7 @@ ARCHIVEREC * __thiscall FreeArchiveRecord2(ARCHIVEREC * pArchive, uint8_t byFlag
       pArchive->pNext = 0;
     }
     if (byFlags & 1) {
-      SMem::SMemFree(pArchive, "delete", -1, 0);
+      SMem::SMemFree(pArchive, "delete", SERR_LINECODE_FUNCTION, 0);
     }
 
     return pArchive;
@@ -3436,7 +3484,7 @@ void __fastcall FreeFileRecord(FILEREC * pMPQFile) {
       (*pnRefCount)--;
       if (!*pnRefCount) {
         FreeArchiveRecord(pArchive);
-        SMem::SMemFree(pArchive, "delete", -1, 0);
+        SMem::SMemFree(pArchive, "delete", SERR_LINECODE_FUNCTION, 0);
       }
     }
     if (pMPQFile->actualName) {
@@ -3458,7 +3506,7 @@ void __fastcall FreeFileRecord(FILEREC * pMPQFile) {
 ARCHIVEREC * __thiscall FreeArchiveRecord3(ARCHIVEREC * pArchive, uint8_t byFlags) {
     FreeFileRecord((FILEREC*)pArchive);
     if (byFlags & 1 && pArchive) {
-      SMem::SMemFree(pArchive, "delete", -1, 0);
+      SMem::SMemFree(pArchive, "delete", SERR_LINECODE_FUNCTION, 0);
     }
 
     return pArchive;
@@ -3521,7 +3569,7 @@ int __stdcall EnumFilesInternal(ARCHIVEREC * pArchive, char * szText, int nPrior
       return 0;
     }
 
-    ARCHIVEREC* pNewArchive = (ARCHIVEREC*)SMem::SMemAlloc(sizeof(ARCHIVEREC), sRTTI_ARCHIVEREC_AllocTag, -2, 8);
+    ARCHIVEREC* pNewArchive = (ARCHIVEREC*)SMem::SMemAlloc(sizeof(ARCHIVEREC), sRTTI_ARCHIVEREC_AllocTag, SERR_LINECODE_OBJECT, SMEM_FLAG_ZEROMEMORY);
     ARCHIVEREC* pArchiveRecord = pNewArchive ? SFILE_ConstructArchiveRec(pNewArchive) : 0;
 
     SSTR::SStrCopy(pArchiveRecord->archivename, pArchive->archivename, sizeof(pArchiveRecord->archivename));
@@ -3529,7 +3577,7 @@ int __stdcall EnumFilesInternal(ARCHIVEREC * pArchive, char * szText, int nPrior
     pArchiveRecord->parentArchive = pArchive;
     pArchiveRecord->priority = nPriority;
     pArchiveRecord->disableCount = 0;
-    SSTR::SStrCopy(pArchiveRecord->pathPrefix, szText, 0x7fffffff);
+    SSTR::SStrCopy(pArchiveRecord->pathPrefix, szText, SSTR_UNBOUNDED);
     pArchiveRecord->refcount = 1;
     pArchive->refcount++;
     ARCHIVEREC* pExisting;
@@ -3617,17 +3665,17 @@ int __stdcall SFileOpenFileEx(ARCHIVEREC * archivehandle, char * filename, uint3
           szBaseName = pSeparator + 1;
         }
 
-        uint32_t nDecryptKey = Hash(3, szBaseName);
+        uint32_t nDecryptKey = Hash(HASH_ENCRYPTKEY, szBaseName);
         BLOCKENTRY* pFileBlock = pBlockEntry;
         uint32_t dwBlockFlags = pFileBlock->flags;
         ARCHIVEREC* pFileArchive = pArchiveFound;
-        if (dwBlockFlags & 0x20000) {
+        if (dwBlockFlags & MPQ_ENCRYPTED_FIXLOC) {
           nDecryptKey = (pFileBlock->offset - pFileArchive->startinglocation + nDecryptKey) ^ pFileBlock->sizefile;
         }
 
         uint32_t nSectorCount = (pFileBlock->sizefile + pFileArchive->sectorsize - 1) / pFileArchive->sectorsize;
         uint32_t* pSectorTable = nullptr;
-        if (dwBlockFlags & 0xff00) {
+        if (dwBlockFlags & MPQ_COMPRESSEDMASK) {
           pSectorTable = (uint32_t*)SMem::SMemAlloc((nSectorCount + 1) * sizeof(uint32_t), ".\\SOURCE\\SFILE.CPP", 0x1231, 0);
         }
 
@@ -3639,7 +3687,7 @@ int __stdcall SFileOpenFileEx(ARCHIVEREC * archivehandle, char * filename, uint3
         pFile->key = nDecryptKey;
         pFile->sectors = nSectorCount;
         pFile->sectoroffsettable = pSectorTable;
-        pFile->readaheadbuffer = SMem::SMemAlloc(0x1000, ".\\SOURCE\\SFILE.CPP", 0x123c, 0);
+        pFile->readaheadbuffer = SMem::SMemAlloc(READAHEAD, ".\\SOURCE\\SFILE.CPP", 0x123c, 0);
         pFile->refcount = 1;
         pFile->crcavail = pFileBlock->crc ? gbSFileStreamCallbackPending : 0;
         pFile->crcstate = 1;
@@ -3658,7 +3706,7 @@ int __stdcall SFileOpenFileEx(ARCHIVEREC * archivehandle, char * filename, uint3
 }
 
 FILEREC * * __thiscall AllocFileRecord3(int * * ppArchive, int32_t nInsertMode, int32_t nExtraSize, uint32_t nFlags) {
-    FILEREC** pFileRecordNew = (FILEREC**)SMem::SMemAlloc(nExtraSize + (uint32_t)sizeof(REQUEST), sRTTI_REQUEST_AllocTag, -2, nFlags | 8);
+    FILEREC** pFileRecordNew = (FILEREC**)SMem::SMemAlloc(nExtraSize + (uint32_t)sizeof(REQUEST), sRTTI_REQUEST_AllocTag, SERR_LINECODE_OBJECT, nFlags | SMEM_FLAG_ZEROMEMORY);
     FILEREC** pFileRecord;
     if (pFileRecordNew) {
       *pFileRecordNew = 0;
@@ -3689,12 +3737,12 @@ StormEventRecStrc * __thiscall RemoveAsyncRequestFromQueue(void * pListContext, 
       pNode->link.pNext = 0;
     }
 
-    SMem::SMemFree(pNode, sRTTI_EVENTREC_AllocTag, -2, 0);
+    SMem::SMemFree(pNode, sRTTI_EVENTREC_AllocTag, SERR_LINECODE_OBJECT, 0);
     return pNextRec;
 }
 
 FILEREC * * __thiscall AllocFileRecord4(int * * ppArchive, int32_t nInsertMode, int32_t nExtraSize, uint32_t nFlags) {
-    FILEREC** pFileRecordNew = (FILEREC**)SMem::SMemAlloc(nExtraSize + (uint32_t)sizeof(AUDIOSTREAM), sRTTI_AUDIOSTREAM_AllocTag, -2, nFlags | 8);
+    FILEREC** pFileRecordNew = (FILEREC**)SMem::SMemAlloc(nExtraSize + (uint32_t)sizeof(AUDIOSTREAM), sRTTI_AUDIOSTREAM_AllocTag, SERR_LINECODE_OBJECT, nFlags | SMEM_FLAG_ZEROMEMORY);
     FILEREC** pFileRecord;
     if (pFileRecordNew) {
       *pFileRecordNew = 0;
@@ -3714,7 +3762,7 @@ FILEREC * * __thiscall AllocFileRecord4(int * * ppArchive, int32_t nInsertMode, 
 static void ReleaseFileRecord(FILEREC * pFile) {
     if (pFile && !--pFile->refcount) {
       FreeFileRecord(pFile);
-      SMem::SMemFree(pFile, "delete", -1, 0);
+      SMem::SMemFree(pFile, "delete", SERR_LINECODE_FUNCTION, 0);
     }
 }
 
@@ -3726,7 +3774,7 @@ static REQUEST * __stdcall IssueRequest(FILEREC * file, uint32_t offset, void * 
     REQUEST* pRequest;
 
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSFileCritSect);
-    REQUEST* pNewNode = (REQUEST*)SMem::SMemAlloc(sizeof(REQUEST), sRTTI_REQUEST_AllocTag, -2, 8);
+    REQUEST* pNewNode = (REQUEST*)SMem::SMemAlloc(sizeof(REQUEST), sRTTI_REQUEST_AllocTag, SERR_LINECODE_OBJECT, SMEM_FLAG_ZEROMEMORY);
     if (pNewNode) {
       pNewNode->m_prevlink = 0;
       pNewNode->m_next = 0;
@@ -3814,7 +3862,7 @@ int __stdcall SFileCloseFile(FILEREC * handle) {
       (*pRefCount)--;
       if (!*pRefCount) {
         FreeFileRecord(handle);
-        SMem::SMemFree(pObject, "delete", -1, 0);
+        SMem::SMemFree(pObject, "delete", SERR_LINECODE_FUNCTION, 0);
       }
     }
 
@@ -3838,7 +3886,7 @@ AUDIOSTREAM::~AUDIOSTREAM() {
     FILEREC* pFile = file;
     if (pFile && !--pFile->refcount) {
       Storm::Source::SFile::FreeFileRecord(pFile);
-      Storm::Source::SMem::SMemFree(pFile, "delete", -1, 0);
+      Storm::Source::SMem::SMemFree(pFile, "delete", SERR_LINECODE_FUNCTION, 0);
     }
     if (soundbuffer && soundbufferlocal) {
       soundbuffer->Release();
@@ -3852,7 +3900,7 @@ namespace Storm::Source::SFile {
 AUDIOSTREAM * __thiscall DeleteAudioStream(AUDIOSTREAM * pAudioStream, uint8_t bDelete) {
     pAudioStream->~AUDIOSTREAM();
     if (bDelete & 1 && pAudioStream) {
-      SMem::SMemFree(pAudioStream, "delete", -1, 0);
+      SMem::SMemFree(pAudioStream, "delete", SERR_LINECODE_FUNCTION, 0);
     }
 
     return pAudioStream;
@@ -3876,7 +3924,7 @@ int __stdcall SFileCloseArchive(ARCHIVEREC * handle) {
         ARCHIVEREC* pBaseArchive = pObject->parentArchive;
         if (pBaseArchive && !--pBaseArchive->refcount) {
           FreeArchiveRecord(pBaseArchive);
-          SMem::SMemFree(pBaseArchive, "delete", -1, 0);
+          SMem::SMemFree(pBaseArchive, "delete", SERR_LINECODE_FUNCTION, 0);
         }
       }
     }
@@ -3897,7 +3945,7 @@ int __stdcall SFileCloseArchive(ARCHIVEREC * handle) {
     }
     if (pObject && !--pObject->refcount) {
       FreeArchiveRecord(pObject);
-      SMem::SMemFree(pObject, "delete", -1, 0);
+      SMem::SMemFree(pObject, "delete", SERR_LINECODE_FUNCTION, 0);
     }
 
     LeaveCriticalSection(&gSFileCritSect);
@@ -3914,7 +3962,7 @@ AUDIOSTREAM * __thiscall AudioStreamListDeleteNode(StormLinkedListStrc * pList, 
 
     AUDIOSTREAM* pNext = (intptr_t)pLink->m_next <= 0 ? nullptr : pLink->m_next;
     pNode->~AUDIOSTREAM();
-    SMem::SMemFree(pNode, sRTTI_AUDIOSTREAM_AllocTag, -2, 0);
+    SMem::SMemFree(pNode, sRTTI_AUDIOSTREAM_AllocTag, SERR_LINECODE_OBJECT, 0);
     return pNext;
 }
 
@@ -3932,7 +3980,7 @@ static void __stdcall ReleaseAudioStream(AUDIOSTREAM * pAudioStream) {
     }
 
     pAudioStream->~AUDIOSTREAM();
-    SMem::SMemFree(pAudioStream, "delete", -1, 0);
+    SMem::SMemFree(pAudioStream, "delete", SERR_LINECODE_FUNCTION, 0);
 }
 
 // CD-thread pass that issues refill requests for playing audio streams from their buffer position.
@@ -3946,7 +3994,7 @@ void __stdcall CheckAudioStreams() {
     AUDIOSTREAM* iterate_delete;
     // ITERATELIST: the macro's second loop variable iterate_delete is never set here.
     for (pRequest = (AUDIOSTREAM*)STORMLIST_Head(&s_streamlist), iterate_delete = nullptr; (intptr_t)pRequest > 0; iterate_delete ? (pRequest = nullptr, iterate_delete = nullptr, pRequest) : pRequest = pRequest->m_next) {
-      if (pRequest->fillstatus == 3 || (pRequest->fillstatus == 2 && pRequest->file->location >= pRequest->wavedatasize + pRequest->waveheadersize)) {
+      if (pRequest->fillstatus == 3 || (pRequest->fillstatus == FILL_PLAYING && pRequest->file->location >= pRequest->wavedatasize + pRequest->waveheadersize)) {
         if (pRequest->loop) {
           pRequest->file->location = pRequest->waveheadersize;
           pRequest->writecursor = 0;
@@ -3982,7 +4030,7 @@ void __stdcall CheckAudioStreams() {
         }
       }
 
-      if (pRequest->fillstatus == 2) {
+      if (pRequest->fillstatus == FILL_PLAYING) {
         int32_t nStreamPos = GetStreamPosition(pRequest);
         if (nStreamPos != -1 && (uint32_t)(nStreamPos - pRequest->nextwrite) % pRequest->soundbuffersize >= WAVECHUNKSIZE) {
           uint32_t nChunkSize = pRequest->soundbuffersize - pRequest->nextwrite;
@@ -4010,7 +4058,7 @@ void __stdcall CheckAudioStreams() {
             pRequest->nextwrite -= pRequest->soundbuffersize;
           }
         }
-      } else if (!pRequest->fillstatus) {
+      } else if (pRequest->fillstatus == FILL_UNREQUESTED) {
         uint32_t nWritten = 0;
         uint32_t nBytesToRead = (pRequest->soundbuffersize < pRequest->wavedatasize - pRequest->startingoffset) ? pRequest->soundbuffersize : (pRequest->wavedatasize - pRequest->startingoffset);
 
@@ -4037,7 +4085,7 @@ void __stdcall CheckAudioStreams() {
           nWritten += WAVECHUNKSIZE;
         }
 
-        pRequest->fillstatus = 1;
+        pRequest->fillstatus = FILL_REQUESTED;
         pRequest->nextwrite = nWritten % pRequest->soundbuffersize;
       }
     }
@@ -4081,13 +4129,13 @@ REQUEST::~REQUEST() {
     FILEREC* pRequestFile = file;
     if (pRequestFile && !--pRequestFile->refcount) {
       Storm::Source::SFile::FreeFileRecord(pRequestFile);
-      Storm::Source::SMem::SMemFree(pRequestFile, "delete", -1, 0);
+      Storm::Source::SMem::SMemFree(pRequestFile, "delete", SERR_LINECODE_FUNCTION, 0);
     }
 
     AUDIOSTREAM* pStream = stream;
     if (pStream && !--pStream->refcount) {
       pStream->~AUDIOSTREAM();
-      Storm::Source::SMem::SMemFree(pStream, "delete", -1, 0);
+      Storm::Source::SMem::SMemFree(pStream, "delete", SERR_LINECODE_FUNCTION, 0);
     }
 }
 
@@ -4097,7 +4145,7 @@ namespace Storm::Source::SFile {
 REQUEST * __thiscall DeleteAsyncRequest(REQUEST * pAsyncOp, uint8_t byFlags) {
     pAsyncOp->~REQUEST();
     if (byFlags & 1 && pAsyncOp) {
-      SMem::SMemFree(pAsyncOp, "delete", -1, 0);
+      SMem::SMemFree(pAsyncOp, "delete", SERR_LINECODE_FUNCTION, 0);
     }
 
     return pAsyncOp;
@@ -4136,12 +4184,12 @@ int __stdcall SFileDestroy() {
     while (FILEREC* pFile = (FILEREC*)STORMLIST_GetHead(&s_filelist)) {
       SErr::SErrReportNamedResourceLeak("HSFILE", pFile->name);
       FreeFileRecord(pFile);
-      SMem::SMemFree(pFile, "delete", -1, 0);
+      SMem::SMemFree(pFile, "delete", SERR_LINECODE_FUNCTION, 0);
     }
     while (ARCHIVEREC* pArchive = (ARCHIVEREC*)STORMLIST_GetHead(&s_archivelist)) {
       SErr::SErrReportNamedResourceLeak("HSARCHIVE", pArchive->archivename);
       FreeArchiveRecord(pArchive);
-      SMem::SMemFree(pArchive, "delete", -1, 0);
+      SMem::SMemFree(pArchive, "delete", SERR_LINECODE_FUNCTION, 0);
     }
     if (s_hashsource) {
       SMem::SMemFree(s_hashsource, ".\\SOURCE\\SFILE.CPP", 0xe24, 0);
@@ -4167,14 +4215,14 @@ REQUEST * __thiscall DeleteAsyncRequestGetNext(StormLinkedListStrc * pListContex
 
     REQUEST* pNext = (intptr_t)pLink->m_next <= 0 ? nullptr : pLink->m_next;
     pAsyncOp->~REQUEST();
-    SMem::SMemFree(pAsyncOp, sRTTI_REQUEST_AllocTag, -2, 0);
+    SMem::SMemFree(pAsyncOp, sRTTI_REQUEST_AllocTag, SERR_LINECODE_OBJECT, 0);
     return pNext;
 }
 
 // TSList<EVENTREC>::NewNode on the completion-event list, as CancelRequest expands it:
 // allocates a zeroed record and links it by nLinkType (the out-of-line copy is AllocFileRecord2).
 static inline StormEventRecStrc * SFILE_NewEventRecInline(uint32_t nLinkType, uint32_t nExtraBytes, uint32_t dwFlags) {
-    StormEventRecStrc* pMemory = (StormEventRecStrc*)SMem::SMemAlloc(sizeof(StormEventRecStrc) + nExtraBytes, sRTTI_EVENTREC_AllocTag, -2, dwFlags | 8);
+    StormEventRecStrc* pMemory = (StormEventRecStrc*)SMem::SMemAlloc(sizeof(StormEventRecStrc) + nExtraBytes, sRTTI_EVENTREC_AllocTag, SERR_LINECODE_OBJECT, dwFlags | SMEM_FLAG_ZEROMEMORY);
     StormEventRecStrc* pEvent;
     if (pMemory) {
       pMemory->link.pPrevLink = nullptr;
@@ -4204,12 +4252,12 @@ int __stdcall CancelRequest(void * buffer, FILEREC * soundbuffer) {
       if ((buffer && pRequest->bufferbegin == buffer) || (soundbuffer && (FILEREC*)pRequest->soundbuffer == soundbuffer)) {
         nCancelled = 1;
         if (pRequest->event) {
-          StormEventRecStrc* pEvent = SFILE_NewEventRecInline(STORMLIST_LINK_BEFORE, 0, 0);
+          StormEventRecStrc* pEvent = SFILE_NewEventRecInline(LIST_LINK_BEFORE, 0, 0);
           pEvent->hEvent = pRequest->event;
         }
         REQUEST* pNext = (intptr_t)pRequest->m_next <= 0 ? nullptr : pRequest->m_next;
         pRequest->~REQUEST();
-        SMem::SMemFree(pRequest, sRTTI_REQUEST_AllocTag, -2, 0);
+        SMem::SMemFree(pRequest, sRTTI_REQUEST_AllocTag, SERR_LINECODE_OBJECT, 0);
         pRequest = pNext;
       } else {
         pRequest = (REQUEST*)STORMLIST_GetLink(&s_cdreqlist, pRequest)->pNext;
@@ -4350,7 +4398,7 @@ DWORD __stdcall CdThreadProc(void * lpThreadParam) {
       }
       if (s_cdrequest->asyncparam && s_cdrequest->asyncparam->pvCallback) {
         if (s_cdrequest->file->crcavail && s_cdrequest->file->crcstate == 4 && s_cdrequest->file->crc != s_cdrequest->file->block->crc) {
-          SErr::SErrDisplayError(0x85100083, s_cdrequest->file->name, -4, nullptr, 0, 1);
+          SErr::SErrDisplayError(0x85100083, s_cdrequest->file->name, SERR_LINECODE_FILE, nullptr, 0, 1);
         }
         s_cdrequest->asyncparam->pvCallback(s_cdrequest->bufferbegin, (uint32_t)((intptr_t)s_cdrequest->buffer + s_cdrequest->bytesread - (intptr_t)s_cdrequest->bufferbegin), s_cdrequest->asyncparam);
       }
@@ -4467,7 +4515,7 @@ BOOL __stdcall SFileDdaEnd(FILEREC * handle) {
           (*pRefCount)--;
           if (!*pRefCount) {
             pCurrentRequest->~AUDIOSTREAM();
-            SMem::SMemFree(pCurrentRequest, "delete", -1, 0);
+            SMem::SMemFree(pCurrentRequest, "delete", SERR_LINECODE_FUNCTION, 0);
           }
         }
 
@@ -4538,7 +4586,7 @@ int __stdcall SFileReadFileEx2(FILEREC * handle, void * buffer, uint32_t bytesto
       }
       if (!bytestoread) {
         if (pFile->crcavail && pFile->crcstate == 4 && pFile->crc != pFile->block->crc) {
-          SErr::SErrDisplayError(0x85100083, pFile->name, -4, nullptr, 0, 1);
+          SErr::SErrDisplayError(0x85100083, pFile->name, SERR_LINECODE_FILE, nullptr, 0, 1);
         }
 
         LeaveCriticalSection(&gSFileCritSect);
@@ -4550,7 +4598,7 @@ int __stdcall SFileReadFileEx2(FILEREC * handle, void * buffer, uint32_t bytesto
     uint8_t* pTarget = (uint8_t*)buffer;
     uint32_t nReadSize = bytestoread;
     if (!overlapped) {
-      uint32_t nSectorLeft = D2_MIN(0x1000, pFile->archive->sectorsize - (pFile->location & (pFile->archive->sectorsize - 1)));
+      uint32_t nSectorLeft = D2_MIN(READAHEAD, pFile->archive->sectorsize - (pFile->location & (pFile->archive->sectorsize - 1)));
       if (bytestoread < nSectorLeft) {
         pTarget = (uint8_t*)pFile->readaheadbuffer;
         nReadSize = nSectorLeft;
@@ -4602,7 +4650,7 @@ int __stdcall SFileReadFileEx2(FILEREC * handle, void * buffer, uint32_t bytesto
       CloseHandle(hEvent);
       nBytesAvail += pRequest->bytesread;
       pRequest->~REQUEST();
-      SMem::SMemFree(pRequest, "delete", -1, 0);
+      SMem::SMemFree(pRequest, "delete", SERR_LINECODE_FUNCTION, 0);
     }
 
     uint32_t nCopied = D2_MIN(bytestoread, nBytesAvail);
@@ -4619,7 +4667,7 @@ int __stdcall SFileReadFileEx2(FILEREC * handle, void * buffer, uint32_t bytesto
     }
     if (nCopied == bytestoread) {
       if (pFile->crcavail && pFile->crcstate == 4 && pFile->crc != pFile->block->crc) {
-        SErr::SErrDisplayError(0x85100083, pFile->name, -4, nullptr, 0, 1);
+        SErr::SErrDisplayError(0x85100083, pFile->name, SERR_LINECODE_FILE, nullptr, 0, 1);
       }
 
       LeaveCriticalSection(&gSFileCritSect);
@@ -4793,7 +4841,7 @@ BOOL __stdcall SFileDdaBeginEx(FILEREC * handle, uint32_t buffersize, uint32_t f
     D2_CHECKS_ASSUME_(buffersize);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
     if (!s_directsound) {
-      SErr::SErrSetLastError(0x85100071);
+      SErr::SErrSetLastError(STORM_ERROR_NOT_INITIALIZED);
       return 0;
     }
 
@@ -4807,7 +4855,7 @@ BOOL __stdcall SFileDdaBeginEx(FILEREC * handle, uint32_t buffersize, uint32_t f
       SFileDdaEnd(handle);
     }
     if (!((s_directaccess | flags) & 1) && (pValidatedFile->handle != INVALID_HANDLE_VALUE || !pValidatedFile->archive)) {
-      SErr::SErrSetLastError(0x8510006f);
+      SErr::SErrSetLastError(STORM_ERROR_NOT_IN_ARCHIVE);
       LeaveCriticalSection(&gSFileCritSect);
       return 0;
     }
@@ -4900,7 +4948,7 @@ BOOL __stdcall SFileDdaBeginEx(FILEREC * handle, uint32_t buffersize, uint32_t f
           pAudioStreamRec->wavedatasize = anChunkInfo[0];
           pAudioStreamRec->volume = volume;
           pAudioStreamRec->pan = pan;
-          pAudioStreamRec->fillstatus = 0;
+          pAudioStreamRec->fillstatus = FILL_UNREQUESTED;
           pAudioStreamRec->startingoffset = nStartPos;
           pAudioStreamRec->playcursor = nStartPos;
           pAudioStreamRec->writecursor = nStartPos;
@@ -4957,8 +5005,8 @@ int __fastcall OpenArchive(ARCHIVEREC * ppArchive, uint32_t nFlags, int32_t bAll
         ReadFile(ppArchive->handle, pScanBuffer, 0x1000, &nBytesRead, nullptr);
         if (nBytesRead < sizeof(ARCHIVEHEADER) || ppArchive->startinglocation + sizeof(ARCHIVEHEADER) >= ppArchive->endinglocation) {
           FreeArchiveRecord(ppArchive);
-          SMem::SMemFree(ppArchive, "delete", -1, 0);
-          SErr::SErrSetLastError(0x8510006c);
+          SMem::SMemFree(ppArchive, "delete", SERR_LINECODE_FUNCTION, 0);
+          SErr::SErrSetLastError(STORM_ERROR_NOT_ARCHIVE);
           SMem::SMemFree(pScanBuffer, ".\\SOURCE\\SFILE.CPP", 0x10df, 0);
           return 0;
         }
@@ -4977,10 +5025,10 @@ int __fastcall OpenArchive(ARCHIVEREC * ppArchive, uint32_t nFlags, int32_t bAll
     ppArchive->hashtable = (HASHENTRY*)SMem::SMemAlloc(ppArchive->header->hashcount * sizeof(HASHENTRY), ".\\SOURCE\\SFILE.CPP", 0x1114, 0);
     DWORD nBytesRead;
     ReadFileChecked(ppArchive->header->hashoffset + ppArchive->startinglocation, (int32_t*)&ppArchive->lastlocation, ppArchive->handle, ppArchive->hashtable, ppArchive->header->hashcount * sizeof(HASHENTRY), &nBytesRead, ppArchive->archivename);
-    Decrypt(&ppArchive->hashtable->dwHashA, ppArchive->header->hashcount * sizeof(HASHENTRY), Hash(3, "(hash table)"));
+    Decrypt(&ppArchive->hashtable->dwHashA, ppArchive->header->hashcount * sizeof(HASHENTRY), Hash(HASH_ENCRYPTKEY, "(hash table)"));
     ppArchive->blocktable = (BLOCKENTRY*)SMem::SMemAlloc(ppArchive->header->blockcount * sizeof(BLOCKENTRY), ".\\SOURCE\\SFILE.CPP", 0x1133, 0);
     ReadFileChecked(ppArchive->header->blockoffset + ppArchive->startinglocation, (int32_t*)&ppArchive->lastlocation, ppArchive->handle, ppArchive->blocktable, ppArchive->header->blockcount << 4, &nBytesRead, ppArchive->archivename);
-    Decrypt(&ppArchive->blocktable->offset, ppArchive->header->blockcount << 4, Hash(3, "(block table)"));
+    Decrypt(&ppArchive->blocktable->offset, ppArchive->header->blockcount << 4, Hash(HASH_ENCRYPTKEY, "(block table)"));
     ShiftSectorTable(ppArchive->blocktable, ppArchive->header->blockcount);
     if (ppArchive->startinglocation) {
       for (uint32_t nBlock = 0; nBlock < ppArchive->header->blockcount; ++nBlock) {
@@ -4997,7 +5045,7 @@ int __fastcall OpenArchive(ARCHIVEREC * ppArchive, uint32_t nFlags, int32_t bAll
         break;
       }
     }
-    STORMLIST_LinkNode(&s_archivelist, ppArchive, STORMLIST_LINK_BEFORE, pInsertBefore);
+    STORMLIST_LinkNode(&s_archivelist, ppArchive, LIST_LINK_BEFORE, pInsertBefore);
     if (ppArchive->nArchiveType) {
       CreateCdThread();
     } else if ((nFlags & 1) && !bAllowEmpty) {
@@ -5064,7 +5112,7 @@ int __stdcall SFileOpenArchive(char * archivename, uint32_t priority, uint32_t f
     if (!(flags & 1) || bIsCdrom) {
       /* HANDLE hTemplateFile for CreateFileA */ /* DWORD dwFlagsAndAttributes for CreateFileA */ /* DWORD dwCreationDisposition for CreateFileA */ /* LPSECURITY_ATTRIBUTES lpSecurityAttributes for CreateFileA */ /* DWORD dwShareMode for CreateFileA */ /* DWORD dwDesiredAccess for CreateFileA */ /* LPCSTR lpFileName for CreateFileA */ hFile = CreateFileA(szFullPath, 0x80000000, 1, (LPSECURITY_ATTRIBUTES)0x0, 3, 0, (HANDLE)0x0);
       if (hFile != (HANDLE)-1) {
-        pNewArchive = (ARCHIVEREC*)SMem::SMemAlloc(sizeof(ARCHIVEREC), sRTTI_ARCHIVEREC_AllocTag, -2, 8);
+        pNewArchive = (ARCHIVEREC*)SMem::SMemAlloc(sizeof(ARCHIVEREC), sRTTI_ARCHIVEREC_AllocTag, SERR_LINECODE_OBJECT, SMEM_FLAG_ZEROMEMORY);
         if (pNewArchive) {
           pNewArchive->pPrevLink = 0;
           pNewArchive->pNext = 0;
@@ -5123,8 +5171,8 @@ int __stdcall SFileOpenFileAsArchive(ARCHIVEREC * ownerarchive, char * filename,
       return SFileOpenArchive(filename, priority, flags, handle);
     }
 
-    if (!(pFile->block->flags & 0x1ff00)) {
-      ARCHIVEREC* pNewArchive = (ARCHIVEREC*)SMem::SMemAlloc(sizeof(ARCHIVEREC), sRTTI_ARCHIVEREC_AllocTag, -2, 8);
+    if (!(pFile->block->flags & (MPQ_COMPRESSEDMASK | MPQ_ENCRYPTED))) {
+      ARCHIVEREC* pNewArchive = (ARCHIVEREC*)SMem::SMemAlloc(sizeof(ARCHIVEREC), sRTTI_ARCHIVEREC_AllocTag, SERR_LINECODE_OBJECT, SMEM_FLAG_ZEROMEMORY);
       ARCHIVEREC* pArchive = nullptr;
       if (pNewArchive) {
         pNewArchive->pPrevLink = nullptr;

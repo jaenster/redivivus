@@ -23,7 +23,7 @@ BOOL __stdcall SRegGetBaseKey(uint8_t flags, char * buffer, int32_t bufferChars)
     D2_CHECK(bufferChars);
     D2_CHECKS_ASSUME_(bufferChars);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
-    if (flags & 2) {
+    if (flags & SREG_FLAG_BATTLENET) {
       SSTR::SStrCopy(buffer, "Software\\Battle.net\\", bufferChars);
     } else {
       SSTR::SStrCopy(buffer, "Software\\Blizzard Entertainment\\", bufferChars);
@@ -51,7 +51,7 @@ BOOL __fastcall InternalDeleteEntry(DWORD flags, char * keyname, LPCSTR valuenam
 
     SSTR::SStrPack(szKeyPath, keyname, sizeof(szKeyPath));
     LSTATUS nUserError = 0;
-    if ((flags & 5) != 4) {
+    if ((flags & (SREG_FLAG_USERSPECIFIC | 4)) != 4) {
       LSTATUS nError = RegOpenKeyExA(HKEY_CURRENT_USER, szKeyPath, 0, 0x20019, &hKey);
       if (!nError) {
         nError = RegDeleteValueA(hKey, szValue);
@@ -72,7 +72,7 @@ BOOL __fastcall InternalDeleteEntry(DWORD flags, char * keyname, LPCSTR valuenam
     }
 
     LSTATUS nMachineError = 0;
-    if ((flags & 5) != 1) {
+    if ((flags & (SREG_FLAG_USERSPECIFIC | 4)) != SREG_FLAG_USERSPECIFIC) {
       LSTATUS nError = RegOpenKeyExA(HKEY_LOCAL_MACHINE, szKeyPath, 0, 0x20019, &hKey);
       if (!nError) {
         nError = RegDeleteValueA(hKey, szValue);
@@ -130,7 +130,7 @@ static BOOL __stdcall InternalLoadEntry(char * keyname, LPCSTR valuename, uint8_
         RegCloseKey(hKey);
       }
     }
-    if (dwErrCode && !(flags & 1)) {
+    if (dwErrCode && !(flags & SREG_FLAG_USERSPECIFIC)) {
       dwErrCode = RegOpenKeyExA(HKEY_LOCAL_MACHINE, szKeyPath, 0, 0x20019, &hKey);
       if (!dwErrCode) {
         *bytesread = bytes;
@@ -169,7 +169,7 @@ static int __stdcall InternalSaveEntry(char * keyname, LPCSTR valuename, uint32_
     if (!dwErrCode) {
       /* DWORD cbData for RegSetValueExA */ /* BYTE * lpData for RegSetValueExA */ /* DWORD datatype for RegSetValueExA */ /* DWORD Reserved for RegSetValueExA */ /* LPCSTR lpValueName for RegSetValueExA */ /* HKEY hKey for RegSetValueExA */ dwErrCode = RegSetValueExA(hKey, valuename, 0, datatype, pbDataLocal, bytes);
       if (!dwErrCode) {
-        if (flags & 8) {
+        if (flags & SREG_FLAG_FLUSHTODISK) {
           /* HKEY hKey for RegFlushKey */ dwErrCode = RegFlushKey(hKey);
           if (dwErrCode) {
             goto close_key_and_fail;
@@ -341,7 +341,7 @@ BOOL __stdcall SRegSaveData(char * keyname, LPCSTR valuename, uint32_t flags, BY
       data = (uint8_t*)"";
     }
 
-    int nResult = InternalSaveEntry(keyname, valuename, (flags & 0x80 | 0x60) >> 5, data, databytes, flags);
+    int nResult = InternalSaveEntry(keyname, valuename, (flags & SREG_FLAG_MULTISZ | 0x60) >> 5, data, databytes, flags);
     return nResult;
 }
 

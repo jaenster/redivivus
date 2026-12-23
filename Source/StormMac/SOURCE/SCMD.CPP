@@ -18,6 +18,36 @@
 #include <string.h>
 #include <unistd.h>
 
+// CMDDEF flags.
+enum : int {
+    SCMD_BOOL_CLEAR = 0x1,
+    SCMD_NUM_SIGNED = 0x1,
+    SCMD_CASESENSITIVE = 0x100,
+    SCMD_TYPE_NUMERIC = 0x10000,
+    SCMD_TYPE_STRING = 0x20000,
+    SCMD_TYPE_MASK = 0x30000,
+    SCMD_ARG_OPTIONAL = 0x1000000,
+    SCMD_ARG_REQUIRED = 0x2000000,
+    SCMD_ARG_MASK = 0x3000000,
+};
+
+enum : uint32_t {
+    SCMD_ERROR_BAD_ARGUMENT = 0x85100065,
+    SCMD_ERROR_NOT_ENOUGH_ARGUMENTS = 0x8510006d,
+    SCMD_ERROR_OPEN_FAILED = 0x6e,
+};
+
+// Indices of the messages in s_errorstr.
+enum : int {
+    STR_BADARGUMENT = 0,
+    STR_NOTENOUGHARGUMENTS = 1,
+    STR_OPENFAILED = 2,
+};
+
+enum : int {
+    MAXNAMELENGTH = 0x10, // of an argument's name, with its terminator
+};
+
 int _strnicmp(const char* szA, const char* szB, int nCount);
 HANDLE CreateFile(const char* szName, DWORD dwAccess, DWORD dwShare, void* pSecurity, DWORD dwDisposition, DWORD dwFlags,
                   HANDLE hTemplate);
@@ -143,7 +173,7 @@ BOOL SCmdDestroy(void) {
     for (int nList = 0; nList != 2; nList++) {
         CMDLIST* pList = nList != 0 ? &s_tFlagList : &s_tArgList;
         for (CMDDEF* pFlag = ListElement(pList->pFirst); !ListIsTerminator(pFlag); pFlag = ListRawNext(pList, pFlag)) {
-            if ((pFlag->dwFlags & 0x30000) == 0x20000 && pFlag->currvalue != 0) {
+            if ((pFlag->dwFlags & SCMD_TYPE_MASK) == SCMD_TYPE_STRING && pFlag->currvalue != 0) {
                 SMemFree((void*)pFlag->currvalue, SCMD_FILE, 0x21a, 0);
                 pFlag->currvalue = 0;
             }
@@ -176,10 +206,10 @@ int Storm::Source::SCmdProcess(char* cmdline, int skipprogname, int (*pfnExtraAr
     if (ProcessToken(&pszCursor, &tProcessing, &pPositional, pfnExtra, pfnError)) {
         bResult = 1;
         while (pPositional != NULL) {
-            if ((pPositional->dwFlags & 0x3000000) == 0x2000000) {
+            if ((pPositional->dwFlags & SCMD_ARG_MASK) == SCMD_ARG_REQUIRED) {
                 bResult = 0;
                 if (pfnError != NULL) {
-                    GenerateError(pfnError, 0x8510006d, "");
+                    GenerateError(pfnError, SCMD_ERROR_NOT_ENOUGH_ARGUMENTS, "");
                 }
                 return bResult;
             }
@@ -210,7 +240,7 @@ static BOOL ProcessToken(char** ppszCursor, SCMD_PROCESSING* pProcessing, CMDDEF
                     HANDLE hFile = CreateFile(szToken + 1, (DWORD)-0x80000000, 1, 0, 3, 0x8000000, 0);
                     if (hFile == 0) {
                         if (pfnError != NULL) {
-                            GenerateError(pfnError, 0x6e, szToken + 1);
+                            GenerateError(pfnError, SCMD_ERROR_OPEN_FAILED, szToken + 1);
                         }
                         break;
                     }
@@ -252,7 +282,7 @@ static BOOL ProcessToken(char** ppszCursor, SCMD_PROCESSING* pProcessing, CMDDEF
                         }
                         if (pFound == NULL) {
                             if (pfnError != NULL) {
-                                GenerateError(pfnError, 0x85100065, pszText);
+                                GenerateError(pfnError, SCMD_ERROR_BAD_ARGUMENT, pszText);
                             }
                             bContinue = false;
                             break;
@@ -266,9 +296,9 @@ static BOOL ProcessToken(char** ppszCursor, SCMD_PROCESSING* pProcessing, CMDDEF
                         pszValue = pszValue - 1;
                         pProcessing->pCurrent = pFound;
                         pProcessing->nNameLen = nNameLen;
-                        SStrCopy(pProcessing->szName, szName, 0x7fffffff);
+                        SStrCopy(pProcessing->szName, szName, SSTR_UNBOUNDED);
                         const char* pszArg = pszValue + nNameLen;
-                        if (*pszArg == '\0' && (pFound->dwFlags & 0x30000) != 0) {
+                        if (*pszArg == '\0' && (pFound->dwFlags & SCMD_TYPE_MASK) != 0) {
                             pFound->found = 1;
                             break;
                         }
@@ -296,7 +326,7 @@ static BOOL ProcessToken(char** ppszCursor, SCMD_PROCESSING* pProcessing, CMDDEF
                     }
                     if (pfnExtra == NULL) {
                         if (pfnError != NULL) {
-                            GenerateError(pfnError, 0x85100065, szToken);
+                            GenerateError(pfnError, SCMD_ERROR_BAD_ARGUMENT, szToken);
                         }
                         break;
                     }
@@ -320,14 +350,14 @@ static BOOL ProcessToken(char** ppszCursor, SCMD_PROCESSING* pProcessing, CMDDEF
 static void GenerateError(CMDERRORCALLBACK errorcallback, DWORD errorcode, const char* itemstring) {
     int nMessage;
     switch (errorcode) {
-    case 0x85100065:
-        nMessage = 0;
+    case SCMD_ERROR_BAD_ARGUMENT:
+        nMessage = STR_BADARGUMENT;
         break;
-    case 0x8510006d:
-        nMessage = 1;
+    case SCMD_ERROR_NOT_ENOUGH_ARGUMENTS:
+        nMessage = STR_NOTENOUGHARGUMENTS;
         break;
-    case 0x6e:
-        nMessage = 2;
+    case SCMD_ERROR_OPEN_FAILED:
+        nMessage = STR_OPENFAILED;
         break;
     default:
         return;
@@ -365,18 +395,18 @@ BOOL Storm::Source::SCmdRegisterArgument(uint32_t flags, uint32_t id, char* name
     int nNameLen = SStrLen(szName);
     SCMD_VALIDATE_BEGIN;
     SCMD_VALIDATE(variablebytes == 0 || variableptr != NULL);
-    SCMD_VALIDATE((flags & 0x3000000) != 0x2000000 || !s_bAddedOptional);
-    SCMD_VALIDATE(nNameLen < 0x10);
-    SCMD_VALIDATE((flags & 0x3000000) != 0 || nNameLen > 0);
-    SCMD_VALIDATE((flags & 0x30000) != 0 || variableptr == NULL || variablebytes == 4);
+    SCMD_VALIDATE((flags & SCMD_ARG_MASK) != SCMD_ARG_REQUIRED || !s_bAddedOptional);
+    SCMD_VALIDATE(nNameLen < MAXNAMELENGTH);
+    SCMD_VALIDATE((flags & SCMD_ARG_MASK) != 0 || nNameLen > 0);
+    SCMD_VALIDATE((flags & SCMD_TYPE_MASK) != 0 || variableptr == NULL || variablebytes == 4);
     SCMD_VALIDATE_END;
     CMDDEF* pDef;
-    if ((flags & 0x3000000) == 0) {
+    if ((flags & SCMD_ARG_MASK) == 0) {
         pDef = TSList_NewNode(&s_tFlagList, 2, 0, 0);
     } else {
         pDef = TSList_NewNode(&s_tArgList, 2, 0, 0);
     }
-    SStrCopy(pDef->name, szName, 0x10);
+    SStrCopy(pDef->name, szName, MAXNAMELENGTH);
     pDef->nGroupId = id;
     pDef->nNameLen = nNameLen;
     pDef->dwFlags = flags;
@@ -386,11 +416,11 @@ BOOL Storm::Source::SCmdRegisterArgument(uint32_t flags, uint32_t id, char* name
     pDef->setmask = setmask;
     pDef->callback = pfnCallback;
     int nInitial = 0;
-    if ((flags & 0x30001) == 1) {
+    if ((flags & (SCMD_TYPE_MASK | SCMD_BOOL_CLEAR)) == SCMD_BOOL_CLEAR) {
         nInitial = setvalue;
     }
     pDef->currvalue = nInitial;
-    if ((flags & 0x3000000) == 0x1000000) {
+    if ((flags & SCMD_ARG_MASK) == SCMD_ARG_OPTIONAL) {
         s_bAddedOptional = 1;
     }
     return 1;
@@ -447,7 +477,7 @@ static void ConvertBool(CMDDEF* ptr, const char* string, uint32_t* datachars) {
     } else if (*string == '+') {
         bSet = true;
         *datachars = 1;
-    } else if ((ptr->dwFlags & 1) != 0) {
+    } else if ((ptr->dwFlags & SCMD_BOOL_CLEAR) != 0) {
         bSet = false;
     } else {
         bSet = true;
@@ -467,7 +497,7 @@ static void ConvertBool(CMDDEF* ptr, const char* string, uint32_t* datachars) {
 // A number, signed when bit 0 is set; the variable takes up to four bytes of it.
 static void ConvertNumber(CMDDEF* ptr, const char* string, uint32_t* datachars) {
     char* pszEnd = NULL;
-    if ((ptr->dwFlags & 1) != 0) {
+    if ((ptr->dwFlags & SCMD_NUM_SIGNED) != 0) {
         ptr->currvalue = strtol(string, &pszEnd, 0);
     } else {
         ptr->currvalue = strtoul(string, &pszEnd, 0);
@@ -488,7 +518,7 @@ static void ConvertString(CMDDEF* ptr, const char* string, uint32_t* datachars) 
         SMemFree((void*)ptr->currvalue, SCMD_FILE, 0x8f, 0);
     }
     ptr->currvalue = (uintptr_t)SMemAlloc(SStrLen(string) + 1, SCMD_FILE, 0x90, 0);
-    SStrCopy((char*)ptr->currvalue, string, 0x7fffffff);
+    SStrCopy((char*)ptr->currvalue, string, SSTR_UNBOUNDED);
     if (ptr->variableptr != NULL) {
         SStrCopy((char*)ptr->variableptr, string, ptr->nVariableSize);
     }
@@ -500,14 +530,14 @@ static void ConvertString(CMDDEF* ptr, const char* string, uint32_t* datachars) 
 // definition of the same group and type takes the value too.
 static int PerformConversion(CMDDEF* ptr, const char* string, uint32_t* datachars) {
     *datachars = 0;
-    switch (ptr->dwFlags & 0x30000) {
+    switch (ptr->dwFlags & SCMD_TYPE_MASK) {
     case 0:
         ConvertBool(ptr, string, datachars);
         break;
-    case 0x10000:
+    case SCMD_TYPE_NUMERIC:
         ConvertNumber(ptr, string, datachars);
         break;
-    case 0x20000:
+    case SCMD_TYPE_STRING:
         ConvertString(ptr, string, datachars);
         break;
     default:
@@ -531,16 +561,16 @@ static int PerformConversion(CMDDEF* ptr, const char* string, uint32_t* datachar
         CMDLIST* pList = nList != 0 ? &s_tFlagList : &s_tArgList;
         for (CMDDEF* pOther = ListElement(pList->pFirst); !ListIsTerminator(pOther);
              pOther = ListRawNext(pList, pOther)) {
-            if (pOther->nGroupId == ptr->nGroupId && ((ptr->dwFlags ^ pOther->dwFlags) & 0x30000) == 0 &&
+            if (pOther->nGroupId == ptr->nGroupId && ((ptr->dwFlags ^ pOther->dwFlags) & SCMD_TYPE_MASK) == 0 &&
                 pOther != ptr) {
                 pOther->found = 1;
-                if ((pOther->dwFlags & 0x30000) == 0x20000) {
+                if ((pOther->dwFlags & SCMD_TYPE_MASK) == SCMD_TYPE_STRING) {
                     if (pOther->currvalue != 0) {
                         SMemFree((void*)pOther->currvalue, SCMD_FILE, 0x126, 0);
                     }
                     char* szCopy = (char*)SMemAlloc(SStrLen((const char*)ptr->currvalue) + 1, SCMD_FILE, 0x127, 0);
                     pOther->currvalue = (uintptr_t)szCopy;
-                    SStrCopy(szCopy, (const char*)ptr->currvalue, 0x7fffffff);
+                    SStrCopy(szCopy, (const char*)ptr->currvalue, SSTR_UNBOUNDED);
                 } else {
                     pOther->currvalue = ptr->currvalue;
                 }
@@ -561,7 +591,7 @@ static CMDDEF* FindFlagDef(const char* string, CMDDEF* firstdef, int32_t minleng
             int nCmdLen = firstdef->nNameLen;
             if (nCmdLen > nBest && nCmdLen <= nTokenLen) {
                 int nCmp;
-                if ((firstdef->dwFlags & 0x100) == 0) {
+                if ((firstdef->dwFlags & SCMD_CASESENSITIVE) == 0) {
                     nCmp = _strnicmp(firstdef->name, string, nCmdLen);
                 } else {
                     nCmp = strncmp(firstdef->name, string, nCmdLen);
@@ -594,7 +624,7 @@ void TSLIST_DeleteAll(CMDLIST* pList) {
     while (pLink != NULL) {
         TSLINK_Unlink(pLink);
         TSLINK_Unlink(pLink);
-        SMemFree(pLink, "", -2, 0);
+        SMemFree(pLink, "", SERR_LINECODE_OBJECT, 0);
         pLink = (LINKWORD*)ListElement(pList->pFirst);
     }
 }
@@ -602,7 +632,7 @@ void TSLIST_DeleteAll(CMDLIST* pList) {
 // 1.14d mac: 0000e394
 // TSList::NewNode: a zeroed node of 0x40 bytes and more, linked when a link type is given.
 SCMD_TPL CMDDEF* TSList_NewNode(CMDLIST* pList, int nLinkType, int nExtraBytes, uint32_t dwAllocFlags) {
-    CMDDEF* pMem = (CMDDEF*)SMemAlloc(nExtraBytes + 0x40, "", -2, dwAllocFlags | 8);
+    CMDDEF* pMem = (CMDDEF*)SMemAlloc(nExtraBytes + 0x40, "", SERR_LINECODE_OBJECT, dwAllocFlags | SMEM_FLAG_ZEROMEMORY);
     CMDDEF* pNode = NULL;
     if (pMem != NULL) {
         pMem->pPrevLink = NULL;

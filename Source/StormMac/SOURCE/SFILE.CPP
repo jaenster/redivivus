@@ -16,6 +16,39 @@
 #include <stdio.h>
 #include <string.h>
 
+// BLOCKENTRY flags.
+enum : uint32_t {
+    MPQ_COMPRESSED_PKWARE = 0x100,
+    MPQ_COMPRESSED_SCOMP = 0x200,
+    MPQ_COMPRESSEDMASK = 0xff00,
+    MPQ_ENCRYPTED = 0x10000,
+    MPQ_ENCRYPTED_FIXLOC = 0x20000,
+};
+
+// HASHENTRY block values that name no block.
+enum : uint32_t {
+    DEALLOCATED = 0xfffffffe,
+    NOBLOCK = 0xffffffff,
+};
+
+// AUDIOSTREAM fillstatus.
+enum : int {
+    FILL_UNREQUESTED = 0,
+    FILL_REQUESTED = 1,
+    FILL_PLAYING = 2,
+};
+
+enum : int {
+    READAHEAD = 0x1000,
+};
+
+// The modes of SFileSetIoErrorMode.
+enum : int {
+    SFILE_ERRORMODE_RETURNCODE = 0,
+    SFILE_ERRORMODE_CUSTOM = 1,
+    SFILE_ERRORMODE_FATAL = 2,
+};
+
 #define SFILE_FILE "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../../../StormMac/Storm Mac/SOURCE/SFILE.CPP"
 
 // A critical section: a recursive pthread mutex.
@@ -197,7 +230,7 @@ static int SFILE_CancelAsyncRequest(HANDLE hBuffer, IDirectSoundBuffer* pStream)
             } else {
                 HANDLE hEvent = pRequest->event;
                 if (hEvent != 0) {
-                    SFileEventNode* pSignal = s_tCompletionList.NewNode(STORM_LIST_LINK_BEFORE, 0, 0);
+                    SFileEventNode* pSignal = s_tCompletionList.NewNode(LIST_LINK_BEFORE, 0, 0);
                     pSignal->hEvent = hEvent;
                 }
                 pRequest = s_tRequestQueue.DeleteNode(pRequest);
@@ -376,7 +409,7 @@ BOOL Storm::Source::SFile::SFileDdaGetPos(FILEREC* handle, uint32_t* position, u
     AUDIOSTREAM* pStream = s_tStreamList.Head();
     while (true) {
         if (pStream == NULL) {
-            SErrSetLastError(0x85100072);
+            SErrSetLastError(STORM_ERROR_NOT_PLAYING);
             nSize = 0;
             nPosition = 0;
             break;
@@ -385,9 +418,9 @@ BOOL Storm::Source::SFile::SFileDdaGetPos(FILEREC* handle, uint32_t* position, u
             nSize = pStream->wavedatasize;
             nResult = 1;
             nPosition = 0;
-            if ((uint32_t)pStream->fillstatus > 1) {
+            if ((uint32_t)pStream->fillstatus > FILL_REQUESTED) {
                 if (pStream->fillstatus == 4) {
-                    SErrSetLastError(0x85100072);
+                    SErrSetLastError(STORM_ERROR_NOT_PLAYING);
                     nResult = 0;
                     nPosition = nSize;
                 } else {
@@ -603,7 +636,7 @@ static BLOCKENTRY* GetFileBlockEntry(ARCHIVEREC* pArchive, const char* szFileNam
         found:
             int nBlockIndex = pArchive->hashtable[nHashIndex].block;
             uint32_t dwBlockFlags = pArchive->blocktable[nBlockIndex].flags;
-            if ((int)dwBlockFlags < 0 && ((dwFlags & 4) == 0 || (dwBlockFlags & 0x1ff00) == 0)) {
+            if ((int)dwBlockFlags < 0 && ((dwFlags & 4) == 0 || (dwBlockFlags & (MPQ_COMPRESSEDMASK | MPQ_ENCRYPTED)) == 0)) {
                 BLOCKENTRY* pBlock = pArchive->blocktable + nBlockIndex;
                 if (pBlock == NULL) {
                     return NULL;
@@ -753,7 +786,7 @@ typedef int (*PFNSFILEREADERROR)(const char* szFileName, DWORD dwLastError, int 
 // 1.14d mac: 003970cc
 static uint32_t s_nDataChunkSize = 0x20000;
 // 1.14d mac: 003970d0
-static int32_t s_nReadErrorMode = 2;
+static int32_t s_nReadErrorMode = SFILE_ERRORMODE_FATAL;
 // 1.14d mac: 003f06cc
 static PFNSFILEREADERROR s_pfnReadError;
 
@@ -777,11 +810,11 @@ static BOOL ReadFileChecked(int32_t position, uint32_t* currentposition, HANDLE 
                     return 0;
                 }
                 DWORD dwLastError = GetLastError();
-                if (s_nReadErrorMode != 2) {
-                    if (s_nReadErrorMode == 0) {
+                if (s_nReadErrorMode != SFILE_ERRORMODE_FATAL) {
+                    if (s_nReadErrorMode == SFILE_ERRORMODE_RETURNCODE) {
                         return 0;
                     }
-                    if (s_nReadErrorMode == 1) {
+                    if (s_nReadErrorMode == SFILE_ERRORMODE_CUSTOM) {
                         if (s_pfnReadError == NULL) {
                             return 0;
                         }
@@ -793,7 +826,7 @@ static BOOL ReadFileChecked(int32_t position, uint32_t* currentposition, HANDLE 
                     }
                     break;
                 }
-                SErrDisplayError(dwLastError, filename, -4, NULL, 0, 1);
+                SErrDisplayError(dwLastError, filename, SERR_LINECODE_FILE, NULL, 0, 1);
             }
         } while (true);
     } while (true);
@@ -895,7 +928,7 @@ static uint32_t InternalReadAlignedSector(FILEREC* file, uint32_t location) {
     }
     uint32_t nBytes = pArchive->sectorsize;
     uint32_t nFileSize = file->block->sizefile;
-    if (nFileSize < nBytes + location && (file->block->flags & 0xff00) == 0) {
+    if (nFileSize < nBytes + location && (file->block->flags & MPQ_COMPRESSEDMASK) == 0) {
         nBytes = nFileSize - location;
     }
     pArchive->sectorfile = file;
@@ -967,10 +1000,10 @@ static int SFILE_GetHashTableIndex(uint32_t nUnused, const char* szFileName, ARC
     uint32_t nIndex = nStartIndex;
     while (true) {
         HASHENTRY* pEntry = &pTable[nIndex];
-        if (pEntry->block == 0xFFFFFFFF) {
+        if (pEntry->block == NOBLOCK) {
             return nFallbackIndex;
         }
-        if (pEntry->dwHashA == dwHashA && pEntry->dwHashB == dwHashB && pEntry->block != 0xFFFFFFFE) {
+        if (pEntry->dwHashA == dwHashA && pEntry->dwHashB == dwHashB && pEntry->block != DEALLOCATED) {
             int16_t nEntryLocale = pEntry->languageId;
             bool bTryFallback = true;
             if (nEntryLocale == (int16_t)nLocale) {
@@ -1096,7 +1129,7 @@ int Storm::Source::SFile::SFileOpenFileEx(ARCHIVEREC* archivehandle, const char*
                         bFromArchive = false;
                         void* pHandle = (void*)hDisk;
                         if ((flags & 4) == 0) {
-                            FILEREC* pFile = s_tFileList.NewNode(STORM_LIST_LINK_AFTER, 0, 0);
+                            FILEREC* pFile = s_tFileList.NewNode(LIST_LINK_AFTER, 0, 0);
                             SStrCopy(pFile->name, filename, 0x104);
                             pFile->actualName = SStrDup(szDiskPath);
                             pFile->handle = hDisk;
@@ -1125,7 +1158,7 @@ int Storm::Source::SFile::SFileOpenFileEx(ARCHIVEREC* archivehandle, const char*
                         }
                         uint32_t dwFileKey = SFILE_HashFileKey(szName);
                         uint32_t nFileSize = pBlockEntry->sizefile;
-                        if (pBlockEntry->flags & 0x20000) {
+                        if (pBlockEntry->flags & MPQ_ENCRYPTED_FIXLOC) {
                             dwFileKey = ((dwFileKey + pBlockEntry->offset) - pArchive->startinglocation) ^ nFileSize;
                         }
                         uint32_t* pSectorOffsets = NULL;
@@ -1133,7 +1166,7 @@ int Storm::Source::SFile::SFileOpenFileEx(ARCHIVEREC* archivehandle, const char*
                         if ((uint8_t)(pBlockEntry->flags >> 8) != 0) {
                             pSectorOffsets = (uint32_t*)SMemAlloc(nSectors * 4 + 4, SFILE_FILE, 0x1118, 0);
                         }
-                        FILEREC* pFile = s_tFileList.NewNode(STORM_LIST_LINK_AFTER, 0, 0);
+                        FILEREC* pFile = s_tFileList.NewNode(LIST_LINK_AFTER, 0, 0);
                         SStrCopy(pFile->name, filename, 0x104);
                         pFile->handle = 0;
                         pFile->archive = pArchive;
@@ -1141,7 +1174,7 @@ int Storm::Source::SFile::SFileOpenFileEx(ARCHIVEREC* archivehandle, const char*
                         pFile->key = dwFileKey;
                         pFile->sectors = nSectors;
                         pFile->sectoroffsettable = pSectorOffsets;
-                        pFile->readaheadbuffer = SMemAlloc(0x1000, SFILE_FILE, 0x1123, 0);
+                        pFile->readaheadbuffer = SMemAlloc(READAHEAD, SFILE_FILE, 0x1123, 0);
                         pFile->refcount = 1;
                         pFile->crcavail = pBlockEntry->crc != 0;
                         pFile->crcstate = 1;
@@ -1197,7 +1230,7 @@ int Storm::Source::SFile::SFileOpenArchive(const char* szArchiveName, int* pnPri
             if ((dwFlags & 1) == 0 || bOnCd != 0) {
                 HANDLE hFile = CreateFile(szPath, 0x80000000, 1, 0, 3, 0, 0);
                 if (hFile != 0) {
-                    ARCHIVEREC* pArchive = (ARCHIVEREC*)SMemAlloc(sizeof(ARCHIVEREC), "", -2, 8);
+                    ARCHIVEREC* pArchive = (ARCHIVEREC*)SMemAlloc(sizeof(ARCHIVEREC), "", SERR_LINECODE_OBJECT, SMEM_FLAG_ZEROMEMORY);
                     if (pArchive != NULL) {
                         new (pArchive) ARCHIVEREC;
                     }
@@ -1249,7 +1282,7 @@ int OpenArchive(ARCHIVEREC* pArchive, uint32_t nFlags, int32_t bAllowEmpty,
                 if (pArchive != NULL) {
                     delete pArchive;
                 }
-                SErrSetLastError(0x8510006c);
+                SErrSetLastError(STORM_ERROR_NOT_ARCHIVE);
                 SMemFree(pScanBuffer, SFILE_FILE, 0xfc7, 0);
                 return 0;
             }
@@ -1322,7 +1355,7 @@ int OpenArchive(ARCHIVEREC* pArchive, uint32_t nFlags, int32_t bAllowEmpty,
             break;
         }
     }
-    s_tArchiveList.LinkNode(pArchive, STORM_LIST_LINK_BEFORE, pRef);
+    s_tArchiveList.LinkNode(pArchive, LIST_LINK_BEFORE, pRef);
     if (pArchive->nArchiveType == 0) {
         if ((nFlags & 1) != 0 && bAllowEmpty == 0) {
             SFileCloseArchive(pArchive);
@@ -1456,7 +1489,7 @@ int Storm::Source::SFile::SFileReadFileEx2(FILEREC* handle, void* buffer, uint32
             if (nCached == bytestoread) {
                 if (handle->crcavail != 0 && handle->crcstate == 4 &&
                     handle->crc != handle->block->crc) {
-                    SErrDisplayError(0x85100083, handle->name, -4, NULL, 0, 1);
+                    SErrDisplayError(0x85100083, handle->name, SERR_LINECODE_FILE, NULL, 0, 1);
                 }
                 SFILE_UNLOCK();
                 return 1;
@@ -1470,8 +1503,8 @@ int Storm::Source::SFile::SFileReadFileEx2(FILEREC* handle, void* buffer, uint32
     if (pOverlapped == NULL) {
         uint32_t nSector = handle->archive->sectorsize;
         uint32_t nToBoundary = nSector - ((nSector - 1) & handle->location);
-        uint32_t nLimit = 0x1000;
-        if (nToBoundary < 0x1001) {
+        uint32_t nLimit = READAHEAD;
+        if (nToBoundary < READAHEAD + 1) {
             nLimit = nToBoundary;
         }
         if (bytestoread < nLimit) {
@@ -1561,7 +1594,7 @@ int Storm::Source::SFile::SFileReadFileEx2(FILEREC* handle, void* buffer, uint32
     }
     if (handle->crcavail != 0 && handle->crcstate == 4 &&
         handle->crc != handle->block->crc) {
-        SErrDisplayError(0x85100083, handle->name, -4, NULL, 0, 1);
+        SErrDisplayError(0x85100083, handle->name, SERR_LINECODE_FILE, NULL, 0, 1);
     }
     SFILE_UNLOCK();
     return 1;
@@ -1624,7 +1657,7 @@ static REQUEST* IssueRequest(FILEREC* file, uint32_t offset, void* buffer,
         pRequest = NULL;
     } else {
         SFILE_LOCK();
-        pRequest = s_tRequestQueue.NewNode(STORM_LIST_LINK_BEFORE, 0, 0);
+        pRequest = s_tRequestQueue.NewNode(LIST_LINK_BEFORE, 0, 0);
         uint32_t nTick = GetTickCount();
         pRequest->event = event;
         pRequest->file = file;
@@ -1817,14 +1850,14 @@ BOOL Storm::Source::SFile::SFileDdaBeginEx(FILEREC* handle, uint32_t buffersize,
     if (buffersize == 0) {
         dwErrCode = 0x57;
     } else if (s_pDirectSound == NULL) {
-        dwErrCode = 0x85100071;
+        dwErrCode = STORM_ERROR_NOT_INITIALIZED;
     } else {
         SFILE_LOCK();
         if (handle->dda != 0) {
             SFileDdaEnd(handle);
         }
         if (((s_dwDirectAccessFlags | flags) & 1) == 0 && (handle->handle != 0 || handle->archive == NULL)) {
-            SErrSetLastError(0x8510006f);
+            SErrSetLastError(STORM_ERROR_NOT_IN_ARCHIVE);
             SFILE_UNLOCK();
             return 0;
         }
@@ -1889,12 +1922,12 @@ BOOL Storm::Source::SFile::SFileDdaBeginEx(FILEREC* handle, uint32_t buffersize,
                         pBuffer->SetPan(pan);
                     }
                     SFILE_LOCK();
-                    AUDIOSTREAM* pStream = s_tStreamList.NewNode(STORM_LIST_LINK_BEFORE, 0, 0);
+                    AUDIOSTREAM* pStream = s_tStreamList.NewNode(LIST_LINK_BEFORE, 0, 0);
                     pStream->file = handle;
                     pStream->soundbuffersize = nBufferSize;
                     pStream->bytespersecond = tFormat.nAvgBytesPerSec;
                     pStream->loop = (flags >> 0x12) & 1;
-                    pStream->fillstatus = 0;
+                    pStream->fillstatus = FILL_UNREQUESTED;
                     pStream->waveheadersize = nDataOffset;
                     pStream->wavedatasize = nDataSize;
                     pStream->startingoffset = nStartPos;
@@ -1963,7 +1996,7 @@ static uint32_t InternalReadAligned(FILEREC* file, uint32_t location, void* buff
                                    file->sectors * 4 + 4, &nTableRead, pArchive->archivename)) {
             return 0;
         }
-        if ((file->block->flags & 0x10000) != 0) {
+        if ((file->block->flags & MPQ_ENCRYPTED) != 0) {
             Decrypt(file->sectoroffsettable, nTableRead, file->key - 1);
         }
         uint32_t nIndex = 0;
@@ -2013,7 +2046,7 @@ static uint32_t InternalReadAligned(FILEREC* file, uint32_t location, void* buff
             }
         }
     }
-    if ((dwFlags & 0x10000) != 0) {
+    if ((dwFlags & MPQ_ENCRYPTED) != 0) {
         uint32_t nSectors = file->sectors;
         uint32_t nSector = file->archive->sectorsize;
         uint32_t nIndex = location / nSector;
@@ -2082,8 +2115,8 @@ static uint32_t InternalReadAligned(FILEREC* file, uint32_t location, void* buff
                     nExpected = pMpq->sectorsize;
                 }
                 if (nCompressedLen < nExpected) {
-                    uint32_t nMethod = file->block->flags & 0xff00;
-                    if (nMethod == 0x200) {
+                    uint32_t nMethod = file->block->flags & MPQ_COMPRESSEDMASK;
+                    if (nMethod == MPQ_COMPRESSED_SCOMP) {
                         if (file->crcavail != 0 && file->crcstate != 1 &&
                             0x3f < pReadBuffer[nSrcPos]) {
                             file->crcstate = 1;
@@ -2091,9 +2124,9 @@ static uint32_t InternalReadAligned(FILEREC* file, uint32_t location, void* buff
                         uint32_t nDestSize = nExpected;
                         if (SCompDecompress(pDstBuf + nDstPos, &nDestSize, pReadBuffer + nSrcPos, nCompressedLen,
                                             (uint32_t)pMpq->archivename) == 0) {
-                            SErrDisplayError(0x85100083, file->archive->archivename, -4, NULL, 0, 1);
+                            SErrDisplayError(0x85100083, file->archive->archivename, SERR_LINECODE_FILE, NULL, 0, 1);
                         }
-                    } else if (nMethod == 0x100) {
+                    } else if (nMethod == MPQ_COMPRESSED_PKWARE) {
                         pthread_mutex_lock(&s_tQueueLock.m_tMutex);
                         SFileBlastContext tContext;
                         tContext.pInput = pReadBuffer + nSrcPos;
@@ -2159,7 +2192,7 @@ static DWORD CdThreadProc(LPVOID pParam) {
                 if (nType == 3) {
                     goto stream_end;
                 }
-                if (nType == 2) {
+                if (nType == FILL_PLAYING) {
                     if (pStream->wavedatasize + pStream->waveheadersize <= pStream->file->location) {
                         goto stream_end;
                     }
@@ -2208,7 +2241,7 @@ static DWORD CdThreadProc(LPVOID pParam) {
             stream_start:
                 nType = pStream->fillstatus;
             stream_dispatch:
-                if (nType == 0) {
+                if (nType == FILL_UNREQUESTED) {
                     uint32_t nInitialPos = pStream->startingoffset;
                     uint32_t nFileOffset = pStream->waveheadersize + nInitialPos;
                     FILEREC* pFile = pStream->file;
@@ -2250,9 +2283,9 @@ static DWORD CdThreadProc(LPVOID pParam) {
                             nDone += s_nWaveChunkSize;
                         } while (nDone < nTotal);
                     }
-                    pStream->fillstatus = 1;
+                    pStream->fillstatus = FILL_REQUESTED;
                     pStream->nextwrite = nDone % pStream->soundbuffersize;
-                } else if (nType == 2) {
+                } else if (nType == FILL_PLAYING) {
                     goto stream_refill;
                 }
                 goto stream_next;
@@ -2442,7 +2475,7 @@ static DWORD CdThreadProc(LPVOID pParam) {
                             if (nDataSize <= nBytePos && nBytePos - nDataSize != 0) {
                                 pParent->bytespastend = nBytePos - nDataSize;
                             }
-                            if (pParent->fillstatus == 1) {
+                            if (pParent->fillstatus == FILL_REQUESTED) {
                                 if (0x10000 < nDataSize) {
                                     nDataSize = 0x10000;
                                 }
@@ -2451,7 +2484,7 @@ static DWORD CdThreadProc(LPVOID pParam) {
                                 }
                                 if (nDataSize <= (pCurrent->location - pParent->waveheadersize) + pCurrent->bytestoread) {
                                     pParent->soundbuffer->Play(0, 0, 1);
-                                    pCurrent->stream->fillstatus = 2;
+                                    pCurrent->stream->fillstatus = FILL_PLAYING;
                                 }
                             }
                         }
@@ -2463,7 +2496,7 @@ static DWORD CdThreadProc(LPVOID pParam) {
                     FILEREC* pFile = s_pCurrentRequest->file;
                     if (pFile->crcavail != 0 && pFile->crcstate == 4 &&
                         pFile->crc != pFile->block->crc) {
-                        SErrDisplayError(0x85100083, pFile->name, -4, NULL, 0, 1);
+                        SErrDisplayError(0x85100083, pFile->name, SERR_LINECODE_FILE, NULL, 0, 1);
                         pCompletion = (SFileCompletion*)s_pCurrentRequest->asyncparam;
                     }
                     pCompletion->pfnComplete(s_pCurrentRequest->bufferbegin,

@@ -92,12 +92,12 @@ void TSList<T>::LinkNode(T* pNode, uint32_t nLinkType, T* pExisting) {
         pLink->Unlink();
     }
     TSLink<T>* pExistingLink = Link(pExisting);
-    if (nLinkType == STORM_LIST_LINK_AFTER) {
+    if (nLinkType == LIST_LINK_AFTER) {
         pLink->m_prevlink = pExistingLink;
         pLink->m_next = pExistingLink->m_next;
         pExistingLink->NextLink(m_linkoffset)->m_prevlink = pLink;
         pExistingLink->m_next = pNode;
-    } else if (nLinkType == STORM_LIST_LINK_BEFORE) {
+    } else if (nLinkType == LIST_LINK_BEFORE) {
         TSLink<T>* pPrev = pExistingLink->m_prevlink;
         pLink->m_prevlink = pPrev;
         pLink->m_next = (T*)pPrev->m_next;
@@ -108,7 +108,7 @@ void TSList<T>::LinkNode(T* pNode, uint32_t nLinkType, T* pExisting) {
 
 template<class T>
 T* TSList<T>::NewNode(uint32_t location, uint32_t extrabytes, uint32_t flags) {
-    void* pMem = SMemAlloc(sizeof(T) + extrabytes, "", -2, flags | SMEM_FLAG_ZEROMEMORY);
+    void* pMem = SMemAlloc(sizeof(T) + extrabytes, "", SERR_LINECODE_OBJECT, flags | SMEM_FLAG_ZEROMEMORY);
     T* pNode = pMem ? new (pMem) T : NULL;
     if (location) {
         LinkNode(pNode, location, NULL);
@@ -122,7 +122,7 @@ T* TSList<T>::DeleteNode(T* pNode) {
     T* pNextRaw = Link(pNode)->m_next;
     pNode->~T();
     T* pNext = TSLink<T>::IsTerminator(pNextRaw) ? NULL : pNextRaw;
-    SMemFree(pNode, "", -2, 0);
+    SMemFree(pNode, "", SERR_LINECODE_OBJECT, 0);
     return pNext;
 }
 
@@ -131,7 +131,7 @@ void TSList<T>::Clear() {
     T* pNode = Head();
     while (pNode != NULL) {
         pNode->~T();
-        SMemFree(pNode, "", -2, 0);
+        SMemFree(pNode, "", SERR_LINECODE_OBJECT, 0);
         pNode = Head();
     }
 }
@@ -577,7 +577,7 @@ SNET_NOINLINE static SNetPacket* SNET_ConnSendMessage(SNetConn* pConn, uint32_t 
     bool bQueued;
     if (pLocalConn == pConn || nType != SNET_TYPE_DATAGRAM) {
         SNetQueue* pQueue = pLocalConn == pConn ? &pConn->aLocal[nType] : &pConn->aOutgoing[nType];
-        pNode = pQueue->NewNode(STORM_LIST_LINK_BEFORE, 0, 0);
+        pNode = pQueue->NewNode(LIST_LINK_BEFORE, 0, 0);
         if (pNode == NULL) {
             pNode = NULL;
         } else {
@@ -627,7 +627,7 @@ static void SNET_ConnResendMessage(SNetConn* pConn, SNetPacketHdr* pData, uint32
 // A new connection record on the list, at this address, with no player id yet.
 // 1.14d mac: 0001a43f
 static SNetConn* SNET_CreateConnection(TSList<SNetConn>* pConnList, SNetAddress* pAddress) {
-    SNetConn* pConn = pConnList->NewNode(STORM_LIST_LINK_BEFORE, 0, 0);
+    SNetConn* pConn = pConnList->NewNode(LIST_LINK_BEFORE, 0, 0);
     SMemCopy(&pConn->tAddress, pAddress, sizeof(SNetAddress));
     *(uint16_t*)&pConn->byPlayerId = 0xFFFF;
     pConn->dwLastReceiveTime = GetTickCount();

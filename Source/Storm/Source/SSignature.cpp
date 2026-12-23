@@ -72,13 +72,13 @@ static void __stdcall HashData(uint32_t nDataLen, uint8_t * pData, uint8_t * pDi
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
 // Was SSIG_AllocContext. Storm export, exact string "VerifyStreamBegin" (PPC export vector 100cdfc4 -> code 100a3c90). Basis: callee set {operator new / SMemAlloc, Sha1::Initialize} == 1.14d {SMemAlloc, Sha1Init}, and PPC reads exactly r3,r4,r5 = 3 args, matching this function's 3 params. Allocates the 0x78-byte verify-stream context and a nModulusLen+4 data buffer, and inits the embedded Sha1 at ctx+0x18.
 void __fastcall VerifyStreamBegin(SSignatureData * * ppContext, uint32_t nModulusLen, uint32_t nExponentLen) {
-    SSignatureData* pContext = (SSignatureData*)SMem::SMemAlloc(sizeof(SSignatureData), "new", -1, 0);
+    SSignatureData* pContext = (SSignatureData*)SMem::SMemAlloc(sizeof(SSignatureData), "new", SERR_LINECODE_FUNCTION, 0);
     *ppContext = pContext;
     pContext->modulusSize = nModulusLen;
     (*ppContext)->pubExponentSize = nExponentLen;
     (*ppContext)->magicBufferUsed = 0;
     (*ppContext)->magicBufferSize = nModulusLen + 4;
-    uint8_t* pDataBuffer = (uint8_t*)SMem::SMemAlloc((*ppContext)->magicBufferSize, ".\\SOURCE\\SSignature.cpp", 0x57, 8);
+    uint8_t* pDataBuffer = (uint8_t*)SMem::SMemAlloc((*ppContext)->magicBufferSize, ".\\SOURCE\\SSignature.cpp", 0x57, SMEM_FLAG_ZEROMEMORY);
     (*ppContext)->magicBuffer = pDataBuffer;
     Sha1Init(&(*ppContext)->sha);
 }
@@ -253,7 +253,7 @@ int __fastcall VerifyStreamFinish(SSignatureData * pContext, void * pModulusByte
     }
 
     SMem::SMemFree(pContext->magicBuffer, ".\\SOURCE\\SSignature.cpp", 0xd0, 0); // 0041d78b-0041d79b
-    SMem::SMemFree(pContext, "delete", -1, 0);                   // 0041d7a0-0041d7aa
+    SMem::SMemFree(pContext, "delete", SERR_LINECODE_FUNCTION, 0);                   // 0041d7a0-0041d7aa
     return (int)bVerified;                                       // 0041d7af  MOV EAX,EDI
 }
 

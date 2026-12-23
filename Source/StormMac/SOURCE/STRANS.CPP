@@ -52,7 +52,7 @@ void* g_pTransScratch;
 STrans* TSList_DeleteNode_STrans(STransList* pList, STrans* pNode) {
     STrans* pNext = pList->Next(pNode);
     pNode->~STrans();
-    SMemFree(pNode, "", -2, 0);
+    SMemFree(pNode, "", SERR_LINECODE_OBJECT, 0);
     return pNext;
 }
 
@@ -220,7 +220,7 @@ int UTF8_IsValidString(char* szString) {
 // becomes U+FFFD in two bytes.
 int Storm::Source::SSTR::SUniConvertUTF16to8(uint8_t* dst, int dstMaxChars, uint16_t* src, int srcMaxChars, int* dstChars, int* srcChars) {
     int16_t* pInEnd;
-    if (srcMaxChars == 0x7fffffff) {
+    if (srcMaxChars == SSTR_UNBOUNDED) {
         pInEnd = (int16_t*)-1;
     } else {
         pInEnd = (int16_t*)src + srcMaxChars;
@@ -307,7 +307,7 @@ int Storm::Source::SSTR::Utf8ToUTF16(uint16_t* pszUTF16Out, int nOutMaxCodeUnits
         return -1;
     }
     uint8_t* pInEnd;
-    if (nInBytes == 0x7fffffff) {
+    if (nInBytes == SSTR_UNBOUNDED) {
         pInEnd = (uint8_t*)-1;
     } else {
         pInEnd = pbUTF8In + nInBytes;

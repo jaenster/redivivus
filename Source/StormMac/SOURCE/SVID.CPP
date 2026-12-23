@@ -95,7 +95,7 @@ static int SVID_IsVideoInList(SVid* pVideo) {
 SVid* SVID_DeleteVideoNode(SVidList* pList, SVid* pNode) {
     SVid* pNext = pList->Next(pNode);
     pNode->~SVid();
-    SMemFree(pNode, "", -2, 0);
+    SMemFree(pNode, "", SERR_LINECODE_OBJECT, 0);
     return pNext;
 }
 

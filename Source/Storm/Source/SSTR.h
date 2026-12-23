@@ -14,6 +14,11 @@
 #include <cstdarg>
 #include "Source/D2Headers/d2_platform.h"
 
+enum : int {
+    SSTR_HASH_CASESENSITIVE = 1, // SStrHash flag
+    SSTR_UNBOUNDED = 0x7fffffff, // a size argument that sets no limit
+};
+
 namespace Storm::Source::SSTR {
 
 // Function declarations

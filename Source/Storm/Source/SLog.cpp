@@ -9,9 +9,14 @@
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
+enum : int {
+    FLUSHMARK = 0xc000, // a log is written to its file once it holds this many bytes
+    SLOTS = 4, // must be a power of two
+};
 
-static CRITICAL_SECTION s_critsect[4] = {}; D2_STATIC_GUARD(s_critsect, "s_critsect");
-static LOG * s_loghead[4] = {}; D2_STATIC_GUARD(s_loghead, "s_loghead");
+
+static CRITICAL_SECTION s_critsect[SLOTS] = {}; D2_STATIC_GUARD(s_critsect, "s_critsect");
+static LOG * s_loghead[SLOTS] = {}; D2_STATIC_GUARD(s_loghead, "s_loghead");
 
 namespace Storm::Source::SLog {
 
@@ -35,7 +40,7 @@ static LOG * __stdcall LockLog(uint32_t * lockedhandle, int32_t createifnecessar
       return nullptr;
     }
 
-    uint32_t nSlot = log & 3;
+    uint32_t nSlot = log & (SLOTS - 1);
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(s_critsect + nSlot);
     *lockedhandle = nSlot;
     LOG** ppNext = s_loghead + nSlot;
@@ -213,10 +218,10 @@ void __stdcall SLogDump(uint32_t log, uint8_t * data, uint32_t bytes) {
           wsprintfA(pContext->buffer + pContext->bufferused, "%02x ", data[nCol]);
           pContext->bufferused += SSTR::SStrLen(pContext->buffer + pContext->bufferused);
         } else {
-          pContext->bufferused += SSTR::SStrCopy(pContext->buffer + pContext->bufferused, "   ", 0x7fffffff);
+          pContext->bufferused += SSTR::SStrCopy(pContext->buffer + pContext->bufferused, "   ", SSTR_UNBOUNDED);
         }
         if ((nCol & 3) == 3) {
-          pContext->bufferused += SSTR::SStrCopy(pContext->buffer + pContext->bufferused, "  ", 0x7fffffff);
+          pContext->bufferused += SSTR::SStrCopy(pContext->buffer + pContext->bufferused, "  ", SSTR_UNBOUNDED);
         }
       }
 
@@ -226,10 +231,10 @@ void __stdcall SLogDump(uint32_t log, uint8_t * data, uint32_t bytes) {
           wsprintfA(pContext->buffer + pContext->bufferused, "%c", cByte);
           pContext->bufferused += SSTR::SStrLen(pContext->buffer + pContext->bufferused);
         } else {
-          pContext->bufferused += SSTR::SStrCopy(pContext->buffer + pContext->bufferused, (char*)(cByte ? "." : " "), 0x7fffffff);
+          pContext->bufferused += SSTR::SStrCopy(pContext->buffer + pContext->bufferused, (char*)(cByte ? "." : " "), SSTR_UNBOUNDED);
         }
         if ((nCol & 7) == 3) {
-          pContext->bufferused += SSTR::SStrCopy(pContext->buffer + pContext->bufferused, " ", 0x7fffffff);
+          pContext->bufferused += SSTR::SStrCopy(pContext->buffer + pContext->bufferused, " ", SSTR_UNBOUNDED);
         }
       }
 
@@ -240,7 +245,7 @@ void __stdcall SLogDump(uint32_t log, uint8_t * data, uint32_t bytes) {
       OutputDebugStringA(pContext->buffer + pContext->pendpoint);
     }
     pContext->pendpoint = pContext->bufferused;
-    if (pContext->bufferused >= 0xc000) {
+    if (pContext->bufferused >= FLUSHMARK) {
       FlushLog(pContext);
     }
     UnlockLog(nSlot);
@@ -271,14 +276,14 @@ void __stdcall SLogFlushAll() {
       /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(lpCriticalSection);
       nByteOffset++;
       lpCriticalSection++;
-    } while (nByteOffset < 4);
+    } while (nByteOffset < SLOTS);
 }
 
 // @blizzard Init (SLOG.CPP)
 void __stdcall Init() {
-    uint32_t nRemaining = 4;
+    uint32_t nRemaining = SLOTS;
     do {
-      /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&s_critsect[-nRemaining + 4]);
+      /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&s_critsect[-nRemaining + SLOTS]);
       nRemaining--;
     } while (nRemaining);
 }
@@ -362,7 +367,7 @@ void SLogWrite(uint32_t log, char * format, ...) {
     }
 
     pContext->pendpoint = pContext->bufferused;
-    if (pContext->bufferused >= 0xc000) {
+    if (pContext->bufferused >= FLUSHMARK) {
       FlushLog(pContext);
     }
 
@@ -374,7 +379,7 @@ void __stdcall SLogDestroy() {
     SLogFlushAll();
     CRITICAL_SECTION* pCs = s_critsect;
     LOG** ppListHead = s_loghead;
-    const int nSlotCount = 4;
+    const int nSlotCount = SLOTS;
     int nRemaining = nSlotCount;
     do {
       EnterCriticalSection(pCs);

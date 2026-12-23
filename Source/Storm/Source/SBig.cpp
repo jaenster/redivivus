@@ -2,6 +2,8 @@
 
 #include "Source/Storm/Source/SBig.h"
 #include "Source/Storm/D2Srp.h"
+#include "Source/Storm/Source/SErr.h"
+#include "Source/Storm/Source/SMem.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/Storm/Source/SSystem.h"
 #include <new>
@@ -37,7 +39,7 @@ inline BigBuffer::BigBuffer() {
 
 inline BigBuffer::~BigBuffer() {
     if (pData) {
-      Storm::Source::SMem::SMemFree(pData, gszTypeNameUInt, -2, 0);
+      Storm::Source::SMem::SMemFree(pData, gszTypeNameUInt, SERR_LINECODE_OBJECT, 0);
     }
 }
 
@@ -50,7 +52,7 @@ inline TSGrowableArray_Uc::TSGrowableArray_Uc() {
 
 inline TSGrowableArray_Uc::~TSGrowableArray_Uc() {
     if (pData) {
-      Storm::Source::SMem::SMemFree(pData, gszTypeNameUChar, -2, 0);
+      Storm::Source::SMem::SMemFree(pData, gszTypeNameUChar, SERR_LINECODE_OBJECT, 0);
     }
 }
 
@@ -324,7 +326,7 @@ void __thiscall DynArrayResize(TSGrowableArray_Ui * pArray, int32_t nNewCount) {
       return;
     }
 
-    uint32_t* pNewBuffer = (uint32_t*)SMem::SMemReAlloc(pArray->pData, nNewCount * sizeof(*pArray->pData), gszTypeNameUInt, -2, 0);
+    uint32_t* pNewBuffer = (uint32_t*)SMem::SMemReAlloc(pArray->pData, nNewCount * sizeof(*pArray->pData), gszTypeNameUInt, SERR_LINECODE_OBJECT, 0);
     pArray->pData = pNewBuffer;
 }
 
@@ -371,13 +373,13 @@ void __thiscall TSFixedArrayUcReallocData(TSGrowableArray_Uc * pBuffer, uint32_t
     uint32_t uCopyIdx;
     uint8_t* pOldBuffer = pBuffer->pData;
     pBuffer->nCapacity = nNewSize;
-    uint8_t* pReallocated = (uint8_t*)SMem::SMemReAlloc((uint32_t*)pOldBuffer, nNewSize, gszTypeNameUChar, -2, 0x10);
+    uint8_t* pReallocated = (uint8_t*)SMem::SMemReAlloc((uint32_t*)pOldBuffer, nNewSize, gszTypeNameUChar, SERR_LINECODE_OBJECT, 0x10);
     pBuffer->pData = pReallocated;
     if (pReallocated) {
       return;
     }
 
-    uint8_t* pAllocated = (uint8_t*)SMem::SMemAlloc(nNewSize, gszTypeNameUChar, -2, 0);
+    uint8_t* pAllocated = (uint8_t*)SMem::SMemAlloc(nNewSize, gszTypeNameUChar, SERR_LINECODE_OBJECT, 0);
     pBuffer->pData = pAllocated;
     if (!pOldBuffer) {
       return;
@@ -392,7 +394,7 @@ void __thiscall TSFixedArrayUcReallocData(TSGrowableArray_Uc * pBuffer, uint32_t
       }
     }
 
-    SMem::SMemFree(pOldBuffer, gszTypeNameUChar, -2, 0);
+    SMem::SMemFree(pOldBuffer, gszTypeNameUChar, SERR_LINECODE_OBJECT, 0);
 }
 
 // @was SBIG_BitSet_RoundUpPow2_Max256B (pass 6, 2026.08.28)
@@ -562,7 +564,7 @@ void __fastcall TSFixedArrayUiDestructor(TSGrowableArray_Ui * pArray) {
       return;
     }
 
-    SMem::SMemFree(pArray->pData, gszTypeNameUInt, -2, 0);
+    SMem::SMemFree(pArray->pData, gszTypeNameUInt, SERR_LINECODE_OBJECT, 0);
 }
 
 void __fastcall TSFixedArrayUiDestructor2(TSGrowableArray_Ui * pArray) {
@@ -570,7 +572,7 @@ void __fastcall TSFixedArrayUiDestructor2(TSGrowableArray_Ui * pArray) {
       return;
     }
 
-    SMem::SMemFree(pArray->pData, gszTypeNameUChar, -2, 0);
+    SMem::SMemFree(pArray->pData, gszTypeNameUChar, SERR_LINECODE_OBJECT, 0);
 }
 
 uint32_t * __fastcall BigBufferGetDataPtr3(BigBuffer * pBitSet) {
@@ -585,7 +587,7 @@ void __thiscall TSBaseArrayUiCopy(TSGrowableArray_Ui * pArray, uint32_t nCount, 
     pArray->nCapacity = nCount;
     if (pArray->pData || nCount) {
       uint32_t* pNewBuffer;
-      pNewBuffer = (uint32_t*)SMem::SMemReAlloc(pArray->pData, nCount * sizeof(*pArray->pData), gszTypeNameUInt, -2, 0);
+      pNewBuffer = (uint32_t*)SMem::SMemReAlloc(pArray->pData, nCount * sizeof(*pArray->pData), gszTypeNameUInt, SERR_LINECODE_OBJECT, 0);
       pArray->pData = pNewBuffer;
     }
 
@@ -657,7 +659,7 @@ void __thiscall ArrayByteSetCapacity(TSGrowableArray_Uc * pArray, int32_t nCapac
       return;
     }
 
-    uint32_t* pNewBuffer = (uint32_t*)SMem::SMemReAlloc((uint32_t*)pArray->pData, nCapacity, gszTypeNameUChar, -2, 0);
+    uint32_t* pNewBuffer = (uint32_t*)SMem::SMemReAlloc((uint32_t*)pArray->pData, nCapacity, gszTypeNameUChar, SERR_LINECODE_OBJECT, 0);
     pArray->pData = (uint8_t*)pNewBuffer;
 }
 
@@ -670,7 +672,7 @@ void __thiscall ArrayByteAltSetCapacity(TSGrowableArray_Uc * pArray, int32_t nCa
       return;
     }
 
-    uint32_t* pRealloced = (uint32_t*)SMem::SMemReAlloc((uint32_t*)pArray->pData, nCapacity, gszTypeNameChar, -2, 0);
+    uint32_t* pRealloced = (uint32_t*)SMem::SMemReAlloc((uint32_t*)pArray->pData, nCapacity, gszTypeNameChar, SERR_LINECODE_OBJECT, 0);
     pArray->pData = (uint8_t*)pRealloced;
 }
 
@@ -682,13 +684,13 @@ void __thiscall ArrayByteAltSetCapacity(TSGrowableArray_Uc * pArray, int32_t nCa
 void __thiscall TSFixedArrayUiReallocData(BigBuffer * pArray, uint32_t nCapacity) {
     uint32_t* pOldBuffer = pArray->pData;
     pArray->nCapacity = nCapacity;
-    uint32_t* pNewBuffer = (uint32_t*)SMem::SMemReAlloc(pOldBuffer, nCapacity * sizeof(*pOldBuffer), gszTypeNameUInt, -2, 0x10);
+    uint32_t* pNewBuffer = (uint32_t*)SMem::SMemReAlloc(pOldBuffer, nCapacity * sizeof(*pOldBuffer), gszTypeNameUInt, SERR_LINECODE_OBJECT, 0x10);
     pArray->pData = pNewBuffer;
     if (pNewBuffer) {
       return;
     }
 
-    uint32_t* pFallbackBuffer = (uint32_t*)SMem::SMemAlloc(nCapacity * sizeof(uint32_t), gszTypeNameUInt, -2, 0);
+    uint32_t* pFallbackBuffer = (uint32_t*)SMem::SMemAlloc(nCapacity * sizeof(uint32_t), gszTypeNameUInt, SERR_LINECODE_OBJECT, 0);
     pArray->pData = pFallbackBuffer;
     if (!pOldBuffer) {
       return;
@@ -704,7 +706,7 @@ void __thiscall TSFixedArrayUiReallocData(BigBuffer * pArray, uint32_t nCapacity
       }
     }
 
-    SMem::SMemFree(pOldBuffer, gszTypeNameUInt, -2, 0);
+    SMem::SMemFree(pOldBuffer, gszTypeNameUInt, SERR_LINECODE_OBJECT, 0);
 }
 
 // @was SBIG_ArrayByteAltRealloc (pass 6, 2026.08.28)
@@ -715,13 +717,13 @@ void __thiscall TSFixedArrayUcAltReallocData(TSGrowableArray_Uc * pArray, uint32
     uint32_t nIndex;
     uint8_t* pOldBuffer = pArray->pData;
     pArray->nCapacity = nCapacity;
-    uint32_t* pNewBuffer = (uint32_t*)SMem::SMemReAlloc((uint32_t*)pOldBuffer, nCapacity, gszTypeNameChar, -2, 0x10);
+    uint32_t* pNewBuffer = (uint32_t*)SMem::SMemReAlloc((uint32_t*)pOldBuffer, nCapacity, gszTypeNameChar, SERR_LINECODE_OBJECT, 0x10);
     pArray->pData = (uint8_t*)pNewBuffer;
     if (pNewBuffer) {
       return;
     }
 
-    uint8_t* pFallbackBuffer = (uint8_t*)SMem::SMemAlloc(nCapacity, gszTypeNameChar, -2, 0);
+    uint8_t* pFallbackBuffer = (uint8_t*)SMem::SMemAlloc(nCapacity, gszTypeNameChar, SERR_LINECODE_OBJECT, 0);
     pArray->pData = pFallbackBuffer;
     if (!pOldBuffer) {
       return;
@@ -736,7 +738,7 @@ void __thiscall TSFixedArrayUcAltReallocData(TSGrowableArray_Uc * pArray, uint32
       }
     }
 
-    SMem::SMemFree(pOldBuffer, gszTypeNameChar, -2, 0);
+    SMem::SMemFree(pOldBuffer, gszTypeNameChar, SERR_LINECODE_OBJECT, 0);
 }
 
 void __fastcall TSFixedArrayUiDestructor3(TSGrowableArray_Ui * pArray) {
@@ -744,7 +746,7 @@ void __fastcall TSFixedArrayUiDestructor3(TSGrowableArray_Ui * pArray) {
       return;
     }
 
-    SMem::SMemFree(pArray->pData, gszTypeNameUInt, -2, 0);
+    SMem::SMemFree(pArray->pData, gszTypeNameUInt, SERR_LINECODE_OBJECT, 0);
 }
 
 
@@ -757,7 +759,7 @@ void __fastcall TSGrowableArrayUiDestructor(TSGrowableArray_Ui * pArray) {
       return;
     }
 
-    SMem::SMemFree(pArray->pData, gszTypeNameUChar, -2, 0);
+    SMem::SMemFree(pArray->pData, gszTypeNameUChar, SERR_LINECODE_OBJECT, 0);
 }
 
 TSGrowableArray_Ui * __fastcall TSGrowableArrayUiConstructor(TSGrowableArray_Ui * pArray) {
@@ -882,7 +884,7 @@ void __thiscall TSBaseArrayUcCopy(TSGrowableArray_Uc * pArray, uint32_t nCount, 
     pArray->nCapacity = nCount;
     if (pArray->pData || nCount) {
       uint32_t* pNewBuffer;
-      pNewBuffer = (uint32_t*)SMem::SMemReAlloc((uint32_t*)pArray->pData, nCount, gszTypeNameUChar, -2, 0);
+      pNewBuffer = (uint32_t*)SMem::SMemReAlloc((uint32_t*)pArray->pData, nCount, gszTypeNameUChar, SERR_LINECODE_OBJECT, 0);
       pArray->pData = (uint8_t*)pNewBuffer;
     }
 
@@ -903,7 +905,7 @@ void __thiscall TSBaseArrayUcAltCopy(TSGrowableArray_Uc * pArray, uint32_t nCoun
     pArray->nCapacity = nCount;
     if (pArray->pData || nCount) {
       uint32_t* pNewBuffer;
-      pNewBuffer = (uint32_t*)SMem::SMemReAlloc((uint32_t*)pArray->pData, nCount, gszTypeNameChar, -2, 0);
+      pNewBuffer = (uint32_t*)SMem::SMemReAlloc((uint32_t*)pArray->pData, nCount, gszTypeNameChar, SERR_LINECODE_OBJECT, 0);
       pArray->pData = (uint8_t*)pNewBuffer;
     }
 
@@ -2227,7 +2229,7 @@ void __stdcall SBigDec(BigData * a, BigData * b) {
 void * __thiscall Destructor(BigData * pBigData, uint8_t byDeleteFlags) {
     pBigData->~BigData();
     if (byDeleteFlags & 1 && pBigData) {
-      SMem::SMemFree(pBigData, "delete", -1, 0);
+      SMem::SMemFree(pBigData, "delete", SERR_LINECODE_FUNCTION, 0);
     }
 
     return pBigData;
@@ -2842,7 +2844,7 @@ void __stdcall SBigDel(BigData * num) {
     }
 
     num->~BigData();
-    SMem::SMemFree(num, "delete", -1, 0);
+    SMem::SMemFree(num, "delete", SERR_LINECODE_FUNCTION, 0);
 }
 
 // @renamed-from SBIG_DivModWrapper (2026-08-28, Storm PowerPC oracle pass 4)

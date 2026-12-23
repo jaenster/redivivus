@@ -133,7 +133,7 @@ uint32_t Storm::Source::SSTR::SStrPack(char* dest, const char* source, uint32_t 
         return 0;
     }
     char* pDstLast = dest + destsize - 1;
-    if (destsize != 0x7fffffff) {
+    if (destsize != SSTR_UNBOUNDED) {
         *pDstLast = '\0';
     }
     char* pEnd = dest;
@@ -262,7 +262,7 @@ uint32_t Storm::Source::SSTR::SStrHash(char* string, uint8_t flags, uint32_t see
     if (seed == 0) {
         seed = 0x7fed7fed;
     }
-    if ((flags & 1) == 0) {
+    if ((flags & SSTR_HASH_CASESENSITIVE) == 0) {
         int nAccum = -0x11111112;
         for (uint32_t nChar = (uint8_t)*string; nChar != 0; nChar = (uint8_t)*string) {
             string++;

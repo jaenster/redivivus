@@ -9,6 +9,21 @@ static_assert(sizeof(void*) != 4 || sizeof(GIFCOMPRESSREC) == 0x134, "SMemZero(s
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
+enum : int {
+    BMPSIGNATURE = 0x4d42,
+    PCXSIGNATURE = 0x50a,
+};
+
+enum : int {
+    SBMP_IMAGETYPE_BMP = 1,
+    SBMP_IMAGETYPE_PCX = 2,
+};
+
+enum : int {
+    MAX_LZW_BITS = 12,
+    LZW_TABLE_SIZE = 0x1000,
+};
+
 
 #ifndef RECON_FPTD_pfnSBmpAllocCallback
 #define RECON_FPTD_pfnSBmpAllocCallback
@@ -479,8 +494,8 @@ static void __fastcall Output(GIFCOMPRESSREC * compress, uint8_t * * dest, int c
     }
 
     compress->bits++;
-    if (compress->bits == 0xc) {
-      compress->max_code = 0x1000;
+    if (compress->bits == MAX_LZW_BITS) {
+      compress->max_code = LZW_TABLE_SIZE;
       return;
     }
 
@@ -678,10 +693,10 @@ static char * __stdcall FindExtension(char * filename) {
 // @blizzard DetermineImageType (SBMP.CPP)
 static int __stdcall DetermineImageType(uint16_t signature) {
     switch (signature) {
-      case 0x50a:
-        return 2;
-      case 0x4d42:
-        return 1;
+      case PCXSIGNATURE:
+        return SBMP_IMAGETYPE_PCX;
+      case BMPSIGNATURE:
+        return SBMP_IMAGETYPE_BMP;
       default:
         return 3;
     }
@@ -800,7 +815,7 @@ static int __stdcall EncodeBmp256File(uint8_t * paletteentries, uint32_t nSrcStr
       DWORD dwBytesWritten;
       SMem::SMemZero(&sBmpFileHdr, sizeof(sBmpFileHdr));
       /* LPOVERLAPPED lpOverlapped for WriteFile */ /* LPDWORD lpNumberOfBytesWritten for WriteFile */ sBmpFileHdr.bfSize = nSrcStride * height + 0x436;
-      /* DWORD nNumberOfBytesToWrite for WriteFile */ /* LPCVOID lpBuffer for WriteFile */ /* HANDLE file for WriteFile */ sBmpFileHdr.bfType = 0x4d42;
+      /* DWORD nNumberOfBytesToWrite for WriteFile */ /* LPCVOID lpBuffer for WriteFile */ /* HANDLE file for WriteFile */ sBmpFileHdr.bfType = BMPSIGNATURE;
       sBmpFileHdr.bfOffBits = 0x436;
       WriteFile(file, (LPCVOID)&sBmpFileHdr, 0xe, &dwBytesWritten, (LPOVERLAPPED)0x0);
       SMem::SMemZero(&sBmpInfoHdr, sizeof(sBmpInfoHdr));
@@ -887,7 +902,7 @@ static void __stdcall CompressGifByte(GIFCOMPRESSREC * compress, uint8_t * * des
     }
 
     Output(compress, dest, compress->waiting_code);
-    if (compress->freecode < 0x1000) {
+    if (compress->freecode < LZW_TABLE_SIZE) {
       compress->hash_code[nHashIndex] = compress->freecode++;
       compress->hash_value[nHashIndex] = nDictKey;
     } else {
@@ -909,8 +924,8 @@ int __fastcall CompressGifImage(int sourcebytes, uint8_t * source, uint8_t * des
     sEncoder.EOFcode = 0x101;
     sEncoder.freecode = 0x102;
     sEncoder.first_byte = TRUE;
-    sEncoder.hash_code = (int32_t*)SMem::SMemAlloc(HSIZE * sizeof(*sEncoder.hash_code), ".\\SOURCE\\SBMP.CPP", 0x388, 8);
-    sEncoder.hash_value = (uint32_t*)SMem::SMemAlloc(HSIZE * sizeof(*sEncoder.hash_value), ".\\SOURCE\\SBMP.CPP", 0x389, 8);
+    sEncoder.hash_code = (int32_t*)SMem::SMemAlloc(HSIZE * sizeof(*sEncoder.hash_code), ".\\SOURCE\\SBMP.CPP", 0x388, SMEM_FLAG_ZEROMEMORY);
+    sEncoder.hash_value = (uint32_t*)SMem::SMemAlloc(HSIZE * sizeof(*sEncoder.hash_value), ".\\SOURCE\\SBMP.CPP", 0x389, SMEM_FLAG_ZEROMEMORY);
     Output(&sEncoder, &dest, sEncoder.clearcode);
 
     while (sourcebytes--) {
@@ -1109,9 +1124,9 @@ BOOL __stdcall SBmpDecodeImage(int imagetype, void * imagedata, uint32_t imageby
     }
 
     switch (imagetype) {
-      case 1:
+      case SBMP_IMAGETYPE_BMP:
         return DecodeBmpMem((uint8_t*)imagedata, (uint8_t*)paletteentries, bitmapbits, buffersize, (int*)width, (int*)height, bitdepth);
-      case 2:
+      case SBMP_IMAGETYPE_PCX:
         return DecodePcxMem((D2PcxHeaderStrc*)imagedata, imagebytes, (uint8_t*)paletteentries, bitmapbits, buffersize, width, (int*)height, (int*)bitdepth);
       case 3:
         return LoadFromMemory((D2TgaHeaderStrc*)imagedata, imagebytes, (uint32_t*)paletteentries, bitmapbits, buffersize, width, height, bitdepth);
@@ -1159,10 +1174,10 @@ BOOL __stdcall SBmpLoadImage(char * filename, void * paletteentries, void * bitm
 
     BOOL bResult = 0;
     switch (nImageType) {
-      case 1:
+      case SBMP_IMAGETYPE_BMP:
         bResult = DecodeBmpFile(pFile, paletteentries, bitmapbits, buffersize, (int*)width, (int*)height, bitdepth);
         break;
-      case 2:
+      case SBMP_IMAGETYPE_PCX:
         bResult = DecodePcxFile(pFile, (uint8_t*)paletteentries, (uint8_t*)bitmapbits, buffersize, width, (int*)height, (int*)bitdepth);
         break;
       case 3:
@@ -1296,7 +1311,7 @@ BOOL __stdcall SBmpAllocLoadImage(char * filename, void * paletteentries, void *
           pvAllocResult = (*allocproc)(nImageSize);
           *returnedbuffer = pvAllocResult;
         } else {
-          pvAllocResult = SMem::SMemAlloc(nImageSize, filename, -4, 0);
+          pvAllocResult = SMem::SMemAlloc(nImageSize, filename, SERR_LINECODE_FILE, 0);
           *returnedbuffer = pvAllocResult;
         }
         if (*returnedbuffer) {

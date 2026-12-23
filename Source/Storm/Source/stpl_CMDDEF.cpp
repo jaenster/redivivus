@@ -4,6 +4,7 @@
 #include "Source/Storm/Source/SCMD.h"
 #include "Source/Storm/Source/SMem.h"
 #include "Source/Storm/Storm.globals.h"
+#include "Source/Storm/Source/SErr.h"
 #include "Source/D2Headers/d2_platform.h"
 static_assert(sizeof(void*) != 4 || sizeof(CMDDEF) == 0x40, "SMemAlloc(sizeof(CMDDEF)): the 32-bit layout must be the 0x40 bytes 1.14d allocates");
 
@@ -129,7 +130,7 @@ template<> __attribute__((noinline)) inline void TSList<CMDDEF, TSGetLink<CMDDEF
 template void TSList<CMDDEF, TSGetLink<CMDDEF>>::Destructor();
 
 template<> CMDDEF * TSList<CMDDEF, TSGetLink<CMDDEF>>::NewNode(uint32_t location, uint32_t extrabytes, uint32_t flags) {
-    CMDDEF* pNewNodeNew = (CMDDEF*)Storm::Source::SMem::SMemAlloc(extrabytes + (uint32_t)sizeof(CMDDEF), gszTypeNameCMDDEF, -2, flags | 8);
+    CMDDEF* pNewNodeNew = (CMDDEF*)Storm::Source::SMem::SMemAlloc(extrabytes + (uint32_t)sizeof(CMDDEF), gszTypeNameCMDDEF, SERR_LINECODE_OBJECT, flags | SMEM_FLAG_ZEROMEMORY);
     CMDDEF* pNewNode;
     if (pNewNodeNew) {
       pNewNodeNew->pPrev = 0;
@@ -164,7 +165,7 @@ template<> void TSList<CMDDEF, TSGetLink<CMDDEF>>::Clear() {
         pObject->pNext = nullptr;
       }
 
-      Storm::Source::SMem::SMemFree(pObject, gszTypeNameCMDDEF, -2, 0);
+      Storm::Source::SMem::SMemFree(pObject, gszTypeNameCMDDEF, SERR_LINECODE_OBJECT, 0);
     }
 }
 
@@ -182,6 +183,6 @@ template<> CMDDEF * TSList<CMDDEF, TSGetLink<CMDDEF>>::DeleteNode(CMDDEF * ptr) 
       ptr->pNext = 0;
     }
 
-    Storm::Source::SMem::SMemFree(ptr, gszTypeNameCMDDEF, -2, 0);
+    Storm::Source::SMem::SMemFree(ptr, gszTypeNameCMDDEF, SERR_LINECODE_OBJECT, 0);
     return pNextDef;
 }

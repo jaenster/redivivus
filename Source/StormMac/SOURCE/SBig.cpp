@@ -38,7 +38,7 @@ struct BigBuffer {
     BigBuffer() : nCapacity(0), nCount(0), pData(NULL), nGrowStep(0), m_offset(0) {}
     ~BigBuffer() {
         if (pData != NULL) {
-            SMemFree(pData, "nothing", -2, 0);
+            SMemFree(pData, "nothing", SERR_LINECODE_OBJECT, 0);
         }
     }
 };
@@ -52,7 +52,7 @@ struct ByteArray {
     ByteArray() : nCapacity(0), nCount(0), pData(NULL), nGrowStep(0) {}
     ~ByteArray() {
         if (pData != NULL) {
-            SMemFree(pData, "nothing", -2, 0);
+            SMemFree(pData, "nothing", SERR_LINECODE_OBJECT, 0);
         }
     }
 };
@@ -583,9 +583,9 @@ void TSGrowableArrayUcReserve(ByteArray* pArray, int nCount, int bRound) {
 void TSBaseArray_Uc_ReallocData(ByteArray* pArray, uint32_t nNewMax) {
     uint8_t* pBlock = pArray->pData;
     pArray->nCapacity = nNewMax;
-    pArray->pData = (uint8_t*)SMemReAlloc(pBlock, nNewMax, "nothing", -2, 0x10);
+    pArray->pData = (uint8_t*)SMemReAlloc(pBlock, nNewMax, "nothing", SERR_LINECODE_OBJECT, 0x10);
     if (pArray->pData == NULL) {
-        pArray->pData = (uint8_t*)SMemAlloc(nNewMax, "nothing", -2, 0);
+        pArray->pData = (uint8_t*)SMemAlloc(nNewMax, "nothing", SERR_LINECODE_OBJECT, 0);
         if (pBlock != NULL) {
             uint32_t nKeep = pArray->nCount;
             if (nNewMax < nKeep) {
@@ -594,7 +594,7 @@ void TSBaseArray_Uc_ReallocData(ByteArray* pArray, uint32_t nNewMax) {
             for (uint32_t i = 0; i < nKeep; i++) {
                 new (&pArray->pData[i]) uint8_t(pBlock[i]);
             }
-            SMemFree(pBlock, "nothing", -2, 0);
+            SMemFree(pBlock, "nothing", SERR_LINECODE_OBJECT, 0);
         }
     }
 }
@@ -648,9 +648,9 @@ void TSGrowableArrayUiReserve(BigBuffer* pArray, int nCount, int bRound) {
 void TSBaseArray_Ui_ReallocData(BigBuffer* pArray, uint32_t nNewMax) {
     uint32_t* pBlock = pArray->pData;
     pArray->nCapacity = nNewMax;
-    pArray->pData = (uint32_t*)SMemReAlloc(pBlock, nNewMax * sizeof(uint32_t), "nothing", -2, 0x10);
+    pArray->pData = (uint32_t*)SMemReAlloc(pBlock, nNewMax * sizeof(uint32_t), "nothing", SERR_LINECODE_OBJECT, 0x10);
     if (pArray->pData == NULL) {
-        pArray->pData = (uint32_t*)SMemAlloc(nNewMax * sizeof(uint32_t), "nothing", -2, 0);
+        pArray->pData = (uint32_t*)SMemAlloc(nNewMax * sizeof(uint32_t), "nothing", SERR_LINECODE_OBJECT, 0);
         if (pBlock != NULL) {
             uint32_t nKeep = pArray->nCount;
             if (nNewMax < nKeep) {
@@ -659,7 +659,7 @@ void TSBaseArray_Ui_ReallocData(BigBuffer* pArray, uint32_t nNewMax) {
             for (uint32_t i = 0; i < nKeep; i++) {
                 new (&pArray->pData[i]) uint32_t(pBlock[i]);
             }
-            SMemFree(pBlock, "nothing", -2, 0);
+            SMemFree(pBlock, "nothing", SERR_LINECODE_OBJECT, 0);
         }
     }
 }
@@ -737,7 +737,7 @@ void TSFixedArray_Ui_Set(BigBuffer* pArray, uint32_t nCount, const uint32_t* pSr
 void TSFixedArrayUiReallocData(BigBuffer* pArray, int nCount) {
     pArray->nCapacity = nCount;
     if (pArray->pData != NULL || nCount != 0) {
-        pArray->pData = (uint32_t*)SMemReAlloc(pArray->pData, nCount * sizeof(uint32_t), "nothing", -2, 0);
+        pArray->pData = (uint32_t*)SMemReAlloc(pArray->pData, nCount * sizeof(uint32_t), "nothing", SERR_LINECODE_OBJECT, 0);
     }
 }
 

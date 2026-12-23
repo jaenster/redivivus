@@ -6,12 +6,52 @@
 #include "Source/Storm/Source/SList.inline.h"
 #include "Source/Storm/Source/SSystem.h"
 #include "Source/Storm/Storm.globals.h"
+#include "Source/Storm/Source/SErr.h"
+#include "Source/Storm/Source/SMem.h"
+#include "Source/Storm/Source/SSTR.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Headers/D2MinMax.h"
 #include "Source/Storm/Source/SCMD.data.h"
 static_assert(sizeof(void*) != 4 || sizeof(CMDDEF) == 0x40, "SMemAlloc(sizeof(CMDDEF)): the 32-bit layout must be the 0x40 bytes 1.14d allocates");
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
+
+// CMDDEF flags.
+enum : int {
+    SCMD_BOOL_CLEAR = 0x1,
+    SCMD_NUM_SIGNED = 0x1,
+    SCMD_CASESENSITIVE = 0x100,
+    SCMD_TYPE_NUMERIC = 0x10000,
+    SCMD_TYPE_STRING = 0x20000,
+    SCMD_TYPE_MASK = 0x30000,
+    SCMD_ARG_OPTIONAL = 0x1000000,
+    SCMD_ARG_REQUIRED = 0x2000000,
+    SCMD_ARG_MASK = 0x3000000,
+};
+
+enum : uint32_t {
+    SCMD_ERROR_BAD_ARGUMENT = 0x85100065,
+    SCMD_ERROR_NOT_ENOUGH_ARGUMENTS = 0x8510006d,
+    SCMD_ERROR_OPEN_FAILED = 0x6e,
+};
+
+// Indices of the messages in s_errorstr.
+enum : int {
+    STR_BADARGUMENT = 0,
+    STR_NOTENOUGHARGUMENTS = 1,
+    STR_OPENFAILED = 2,
+};
+
+// String resources that replace those messages.
+enum : int {
+    IDS_BADARGUMENT = 0x5201,
+    IDS_NOTENOUGHARGUMENTS = 0x5202,
+    IDS_OPENFAILED = 0x5203,
+};
+
+enum : int {
+    MAXNAMELENGTH = 0x10, // of an argument's name, with its terminator
+};
 
 
 #ifndef RECON_FPTD_pfnSCmdErrorCallback
@@ -68,7 +108,7 @@ static void __fastcall ConvertBool(CMDDEF * ptr, char * string, uint32_t * datac
       bSetFlags = TRUE;
       *datachars = 1;
     } else {
-      bSetFlags = ((uint8_t)ptr->flags & 1) != 1;
+      bSetFlags = ((uint8_t)ptr->flags & SCMD_BOOL_CLEAR) != SCMD_BOOL_CLEAR;
     }
 
     ptr->currvalue.unsignedvalue &= ~ptr->setmask;
@@ -94,7 +134,7 @@ static void __fastcall ConvertBool(CMDDEF * ptr, char * string, uint32_t * datac
 static void __stdcall ConvertNumber(CMDDEF * ptr, char * string, int * datachars) {
     uint32_t uParsedValue;
     char* pcParseEnd = 0;
-    if (ptr->flags & 1) {
+    if (ptr->flags & SCMD_NUM_SIGNED) {
       uParsedValue = strtol(string, &pcParseEnd, 0);
       ptr->currvalue.boolvalue = uParsedValue;
     } else {
@@ -134,7 +174,7 @@ static void __stdcall ConvertString(CMDDEF * ptr, char * string, uint32_t * data
     char* szValueCopy = ".\\SOURCE\\SCMD.CPP";
     szValueCopy = (char*)SMem::SMemAlloc(SSTR::SStrLen(string) + 1, szValueCopy, nLine, nFlags);
     ptr->currvalue.stringvalue = szValueCopy;
-    SSTR::SStrCopy(szValueCopy, string, 0x7fffffff);
+    SSTR::SStrCopy(szValueCopy, string, SSTR_UNBOUNDED);
     if (!ptr->variableptr) {
       return;
     }
@@ -150,17 +190,17 @@ static void __stdcall GenerateError(uint32_t errorcode, SCMDERRORCALLBACK errorc
       int nMsgIdx;
       UINT uID;
       switch (errorcode) {
-        case 0x85100065:
-          nMsgIdx = 0;
-          uID = 0x5201;
+        case SCMD_ERROR_BAD_ARGUMENT:
+          nMsgIdx = STR_BADARGUMENT;
+          uID = IDS_BADARGUMENT;
           break;
-        case 0x8510006d:
-          nMsgIdx = 1;
-          uID = 0x5202;
+        case SCMD_ERROR_NOT_ENOUGH_ARGUMENTS:
+          nMsgIdx = STR_NOTENOUGHARGUMENTS;
+          uID = IDS_NOTENOUGHARGUMENTS;
           break;
-        case 0x6e:
-          nMsgIdx = 2;
-          uID = 0x5203;
+        case SCMD_ERROR_OPEN_FAILED:
+          nMsgIdx = STR_OPENFAILED;
+          uID = IDS_OPENFAILED;
           break;
         default:
           return;
@@ -195,7 +235,7 @@ static BOOL __stdcall ProcessFile(char * filename, PROCESSING * processing, CMDD
     HANDLE hFile = CreateFileA(filename, 0x80000000, 1, (LPSECURITY_ATTRIBUTES)0x0, 3, 0x8000000, (HANDLE)0x0);
     if (hFile == (HANDLE)-1) {
       if (errorcallback) {
-        GenerateError(0x6e, errorcallback, filename);
+        GenerateError(SCMD_ERROR_OPEN_FAILED, errorcallback, filename);
       }
 
       return 0;
@@ -278,7 +318,7 @@ static CMDDEF * __stdcall FindFlagDef(CMDDEF * firstdef, char * string, int minl
       int nCmdLen = pCmd->namelength;
       if (nCmdLen > nBestLen && nCmdLen <= nStrLen) {
         BOOL bMatch;
-        if (pCmd->flags & 0x100) {
+        if (pCmd->flags & SCMD_CASESENSITIVE) {
           bMatch = !strncmp(pCmd->name, string, nCmdLen);
         } else {
           bMatch = !_strnicmp(pCmd->name, string, nCmdLen);
@@ -353,7 +393,7 @@ CMDDEF * __thiscall SCmdFreeNode(CMDDEF * pThis, uint8_t bFreeMemory) {
       pThis->pNext = nullptr;
     }
     if (bFreeMemory & 1) {
-      SMem::SMemFree(pThis, "delete", -1, 0);
+      SMem::SMemFree(pThis, "delete", SERR_LINECODE_FUNCTION, 0);
     }
 
     return pThis;
@@ -376,16 +416,16 @@ BOOL __stdcall SCmdRegisterArgument(uint32_t flags, uint32_t id, char * name, vo
 
     int32_t nTextLen = SSTR::SStrLen(name);
     D2_CHECKS_BEGIN;
-    D2_CHECK(nTextLen < 0x10);
+    D2_CHECK(nTextLen < MAXNAMELENGTH);
     D2_CHECK(!variablebytes || variableptr);
-    D2_CHECK((flags & 0x3000000) != 0x2000000 || !s_addedoptional);
-    D2_CHECK((flags & 0x3000000) || nTextLen > 0);
-    D2_CHECK((flags & 0x30000) || !variableptr || variablebytes == 4);
+    D2_CHECK((flags & SCMD_ARG_MASK) != SCMD_ARG_REQUIRED || !s_addedoptional);
+    D2_CHECK((flags & SCMD_ARG_MASK) || nTextLen > 0);
+    D2_CHECK((flags & SCMD_TYPE_MASK) || !variableptr || variablebytes == 4);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
 
-    if (!(flags & 0x3000000)) {
+    if (!(flags & SCMD_ARG_MASK)) {
       CMDDEF* pNewNode;
-      pNewNode = (CMDDEF*)SMem::SMemAlloc(sizeof(CMDDEF), gszTypeNameCMDDEF, -2, 8);
+      pNewNode = (CMDDEF*)SMem::SMemAlloc(sizeof(CMDDEF), gszTypeNameCMDDEF, SERR_LINECODE_OBJECT, SMEM_FLAG_ZEROMEMORY);
       if (pNewNode) {
         pNewNode->pPrev = 0;
         pNewNode->pNext = 0;
@@ -410,7 +450,7 @@ BOOL __stdcall SCmdRegisterArgument(uint32_t flags, uint32_t id, char * name, vo
       pTail->pNext = (intptr_t)pPrevLink;
       s_flaglist.head.pPrevLink = (StormLinkStrc*)pNewNode;
     } else {
-      ppBackslashCmdNode = (CMDDEF*)SMem::SMemAlloc(sizeof(CMDDEF), gszTypeNameCMDDEF, -2, 8);
+      ppBackslashCmdNode = (CMDDEF*)SMem::SMemAlloc(sizeof(CMDDEF), gszTypeNameCMDDEF, SERR_LINECODE_OBJECT, SMEM_FLAG_ZEROMEMORY);
       if (ppBackslashCmdNode) {
         ppBackslashCmdNode->pPrev = 0;
         ppBackslashCmdNode->pNext = 0;
@@ -445,12 +485,12 @@ BOOL __stdcall SCmdRegisterArgument(uint32_t flags, uint32_t id, char * name, vo
     pPrevLink->setmask = setmask;
     pPrevLink->setvalue = setvalue;
     pPrevLink->callback = callback;
-    if (!(flags & 0x30000) && flags & 1) {
+    if (!(flags & SCMD_TYPE_MASK) && flags & SCMD_BOOL_CLEAR) {
       pPrevLink->currvalue.unsignedvalue = setvalue;
     } else {
       pPrevLink->currvalue.boolvalue = 0;
     }
-    if ((flags & 0x3000000) == 0x1000000) {
+    if ((flags & SCMD_ARG_MASK) == SCMD_ARG_OPTIONAL) {
       s_addedoptional = 1;
     }
 
@@ -467,10 +507,10 @@ static BOOL __fastcall PerformConversion(char * string, CMDDEF * ptr, int * data
     CMDDEF* pOtherCmd;
     char* szSrcFile;
     *datachars = 0;
-    uint32_t nArgTypeFlags = ptr->flags & 0x30000;
+    uint32_t nArgTypeFlags = ptr->flags & SCMD_TYPE_MASK;
     if (nArgTypeFlags) {
-      if (nArgTypeFlags != 0x10000) {
-        if (nArgTypeFlags != 0x20000) {
+      if (nArgTypeFlags != SCMD_TYPE_NUMERIC) {
+        if (nArgTypeFlags != SCMD_TYPE_STRING) {
           return 0;
         }
 
@@ -507,10 +547,10 @@ static BOOL __fastcall PerformConversion(char * string, CMDDEF * ptr, int * data
 
       for (pOtherCmd = (CMDDEF*)pListHead->head.pNext; (intptr_t)pOtherCmd > 0; pOtherCmd = pOtherCmd->pNext) {
         if (pOtherCmd->id == ptr->id) {
-          nArgTypeFlags = pOtherCmd->flags & 0x30000;
-          if (nArgTypeFlags == (ptr->flags & 0x30000) && pOtherCmd != ptr) {
+          nArgTypeFlags = pOtherCmd->flags & SCMD_TYPE_MASK;
+          if (nArgTypeFlags == (ptr->flags & SCMD_TYPE_MASK) && pOtherCmd != ptr) {
             pOtherCmd->found = 1;
-            if (nArgTypeFlags == 0x20000) {
+            if (nArgTypeFlags == SCMD_TYPE_STRING) {
               if (pOtherCmd->currvalue.stringvalue) {
                 SMem::SMemFree(pOtherCmd->currvalue.stringvalue, ".\\SOURCE\\SCMD.CPP", 0x120, 0);
               }
@@ -520,7 +560,7 @@ static BOOL __fastcall PerformConversion(char * string, CMDDEF * ptr, int * data
               szSrcFile = ".\\SOURCE\\SCMD.CPP";
               szSrcFile = (char*)SMem::SMemAlloc(SSTR::SStrLen(ptr->currvalue.stringvalue) + 1, szSrcFile, nLine, nFlags);
               pOtherCmd->currvalue.stringvalue = szSrcFile;
-              SSTR::SStrCopy(szSrcFile, ptr->currvalue.stringvalue, 0x7fffffff);
+              SSTR::SStrCopy(szSrcFile, ptr->currvalue.stringvalue, SSTR_UNBOUNDED);
             } else {
               pOtherCmd->currvalue = ptr->currvalue;
             }
@@ -572,7 +612,7 @@ static BOOL __stdcall ProcessFlags(char * string, PROCESSING * processing, SCMDE
       }
       if (!pCmdDef) {
         if (errorcallback) {
-          GenerateError(0x85100065, errorcallback, string);
+          GenerateError(SCMD_ERROR_BAD_ARGUMENT, errorcallback, string);
         }
 
         return 0;
@@ -585,9 +625,9 @@ static BOOL __stdcall ProcessFlags(char * string, PROCESSING * processing, SCMDE
 
       processing->ptr = pCmdDef;
       processing->namelength = nFlagLen;
-      SSTR::SStrCopy(processing->name, szLastFlag, 0x7fffffff);
+      SSTR::SStrCopy(processing->name, szLastFlag, SSTR_UNBOUNDED);
       // A flag that takes data and has none here waits for the next token.
-      if (!*string && (pCmdDef->flags & 0x30000)) {
+      if (!*string && (pCmdDef->flags & SCMD_TYPE_MASK)) {
         return 1;
       }
 
@@ -632,7 +672,7 @@ static BOOL __fastcall ProcessToken(char * string, int quoted, PROCESSING * proc
     }
 
     if (errorcallback) {
-      GenerateError(0x85100065, errorcallback, string);
+      GenerateError(SCMD_ERROR_BAD_ARGUMENT, errorcallback, string);
     }
     return 0;
 }
@@ -677,7 +717,7 @@ uint32_t __stdcall SCmdDestroy() {
       }
 
       for (pNode = pListHead->head.pNext; pNode > 0; pNode = (intptr_t)((CMDDEF*)pNode)->pNext) {
-        if ((((CMDDEF*)pNode)->flags & 0x30000) == 0x20000 && ((CMDDEF*)pNode)->currvalue.stringvalue) {
+        if ((((CMDDEF*)pNode)->flags & SCMD_TYPE_MASK) == SCMD_TYPE_STRING && ((CMDDEF*)pNode)->currvalue.stringvalue) {
           SMem::SMemFree(((CMDDEF*)pNode)->currvalue.stringvalue, ".\\SOURCE\\SCMD.CPP", 0x212, 0);
           ((CMDDEF*)pNode)->currvalue.stringvalue = 0;
         }
@@ -836,14 +876,14 @@ int __stdcall SCmdProcess(char * cmdline, int skipprogname, SCMDEXTRACALLBACK ex
 
     BOOL bAllFilled = TRUE;
     while (pNextArg && bAllFilled) {
-      if ((pNextArg->flags & 0x3000000) == 0x2000000) {
+      if ((pNextArg->flags & SCMD_ARG_MASK) == SCMD_ARG_REQUIRED) {
         bAllFilled = FALSE;
       } else {
         pNextArg = (intptr_t)pNextArg->pNext <= 0 ? nullptr : pNextArg->pNext;
       }
     }
     if (errorcallback && !bAllFilled) {
-      GenerateError(0x8510006d, errorcallback, "");
+      GenerateError(SCMD_ERROR_NOT_ENOUGH_ARGUMENTS, errorcallback, "");
     }
     return bAllFilled;
 }

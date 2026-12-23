@@ -17,7 +17,6 @@ int SErrDisplayError(uint32_t errorcode, const char* filename, int32_t linenumbe
 // 1.14d mac: 0002a41f
 void ExitProcess(UINT uExitCode);
 
-#define SMEM_FLAG_ZEROMEMORY 0x08
 #define SMEM_FLAG_NOMOVE 0x10
 #define ERROR_NOT_ENOUGH_MEMORY 8
 
@@ -43,7 +42,7 @@ void* Storm::Source::SMem::SMemAlloc(uint32_t bytes, const char* filename, uint3
         if (*filename != '\0') {
             SMEM_DisplayOutOfMemoryError(filename, linenumber, bytes);
         } else {
-            SMEM_DisplayOutOfMemoryError("SMemAlloc()", -1, bytes);
+            SMEM_DisplayOutOfMemoryError("SMemAlloc()", SERR_LINECODE_FUNCTION, bytes);
         }
     }
     return pMemory;

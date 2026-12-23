@@ -63,6 +63,30 @@ struct StormSErrHandlerNode {
 };
 
 #endif // D2_MODULE_Storm
+// Storm's error codes: facility 0x510.
+enum : uint32_t {
+    STORM_ERROR_ASSERTION = 0x85100000,
+    STORM_ERROR_NOT_ARCHIVE = 0x8510006c,
+    STORM_ERROR_NOT_IN_ARCHIVE = 0x8510006f,
+    STORM_ERROR_NOT_INITIALIZED = 0x85100071,
+    STORM_ERROR_NOT_PLAYING = 0x85100072,
+    STORM_ERROR_MEMORY_ALREADY_FREED = 0x8510007a,
+    STORM_ERROR_MEMORY_CORRUPT = 0x8510007b,
+    STORM_ERROR_MEMORY_INVALID_BLOCK = 0x8510007c,
+    STORM_ERROR_MEMORY_MANAGER_INACTIVE = 0x8510007d,
+    STORM_ERROR_MEMORY_NEVER_RELEASED = 0x8510007e,
+    STORM_ERROR_HANDLE_NEVER_RELEASED = 0x8510007f,
+    STORM_ERROR_MEMORY_NULL_POINTER = 0x85100081,
+};
+
+// A negative line number says what the file name argument holds instead of a source file.
+enum : int {
+    SERR_LINECODE_FUNCTION = -1,
+    SERR_LINECODE_OBJECT = -2,
+    SERR_LINECODE_HANDLE = -3,
+    SERR_LINECODE_FILE = -4,
+};
+
 namespace Storm::Source::SErr {
 
 // Function declarations

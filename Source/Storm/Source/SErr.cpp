@@ -17,6 +17,26 @@ static_assert(sizeof(void*) != 4 || sizeof(APPFATINFO) == 0xc, "SMemZero(sizeof(
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
+enum : int {
+    STORMFAC = 0x510, // the facility of Storm's error codes
+};
+
+// Indices of the messages GetErrorString returns.
+enum : int {
+    STR_ERROR = 0,
+    STR_HEADER = 1,
+    STR_PROGRAM = 2,
+    STR_FILELINE = 3,
+    STR_FUNCTION = 4,
+    STR_OBJECT = 5,
+    STR_HANDLE = 6,
+    STR_EXPRESSION = 7,
+    STR_DESCRIPTION = 8,
+    STR_TERMINATE = 9,
+    STR_RECOVERABLE = 10,
+    STR_FILE = 11,
+};
+
 
 #ifndef RECON_FPTD_pfnBlizzardError
 #define RECON_FPTD_pfnBlizzardError
@@ -88,7 +108,7 @@ void __stdcall AddStormFacility(uint16_t facility) {
 // @module Internal to SErr.cpp. Not on the Storm 1.10b export table.
 // @blizzard AddStormMessages (SERR.CPP)
 void __stdcall AddStormMessages() {
-    AddStormFacility(0x510);
+    AddStormFacility(STORMFAC);
     AddStormFacility(0x876);
     AddStormFacility(0x878);
 }
@@ -475,7 +495,7 @@ void __fastcall LinkedListUnlinkSelf3(StormLinkStrc * pNode) {
 }
 
 int * * __thiscall SSystemListAllocNode(int * * pList, int32_t nInsertMode, int32_t nDataSize, uint32_t nAllocFlags) {
-    int** pNodeNew = (int**)SMem::SMemAlloc(nDataSize + (uint32_t)sizeof(::HANDLER), gszSSystemListAllocTag, -2, nAllocFlags | 8);
+    int** pNodeNew = (int**)SMem::SMemAlloc(nDataSize + (uint32_t)sizeof(::HANDLER), gszSSystemListAllocTag, SERR_LINECODE_OBJECT, nAllocFlags | SMEM_FLAG_ZEROMEMORY);
     int** pNode;
     if (pNodeNew) {
       *pNodeNew = 0;
@@ -502,7 +522,7 @@ int * __thiscall SSystemListFreeNode(StormLinkStrc * pNode, uint8_t bFreeMemory)
       pNode->pNext = 0;
     }
     if (bFreeMemory & 1) {
-      SMem::SMemFree(pNode, "delete", -1, 0);
+      SMem::SMemFree(pNode, "delete", SERR_LINECODE_FUNCTION, 0);
     }
 
     return (int*)pNode;
@@ -518,7 +538,7 @@ void __stdcall SErrRegisterHandler(pfnSErrDisplayCallback handler) {
     StormLinkStrc** pPrevSlot;
     StormLinkStrc* pNewCallback;
     InternalEnterCriticalSection();
-    StormLinkStrc* pNode = (StormLinkStrc*)SMem::SMemAlloc(sizeof(::HANDLER), gszSSystemListAllocTag, -2, 0x8000008);
+    StormLinkStrc* pNode = (StormLinkStrc*)SMem::SMemAlloc(sizeof(::HANDLER), gszSSystemListAllocTag, SERR_LINECODE_OBJECT, SMEM_FLAG_PRESERVEONDESTROY | SMEM_FLAG_ZEROMEMORY);
     if (pNode) {
       pNode->pPrevLink = 0;
       pNode->pNext = 0;
@@ -579,7 +599,7 @@ void __fastcall TSListHandlerClear(StormLinkedListStrc * pList) {
         pNode->m_link.pNext = 0;
       }
 
-      SMem::SMemFree(pNode, gszSSystemListAllocTag, -2, 0);
+      SMem::SMemFree(pNode, gszSSystemListAllocTag, SERR_LINECODE_OBJECT, 0);
     }
 }
 
@@ -597,7 +617,7 @@ void __fastcall TSListHandlerClear(StormLinkedListStrc * pList) {
       pNode->pNext = 0;
     }
 
-    SMem::SMemFree(pNode, gszSSystemListAllocTag, -2, 0);
+    SMem::SMemFree(pNode, gszSSystemListAllocTag, SERR_LINECODE_OBJECT, 0);
     return pNextHandler;
 }
 
@@ -660,19 +680,19 @@ int __stdcall SErrDisplayError(uint32_t errorcode, char * filename, int32_t line
     szErrorText[0] = '\0';
     SErrGetErrorStr(errorcode, szErrorText, sizeof(szErrorText));
     if (!szErrorText[0]) {
-      wsprintfA(szErrorText, (LPCSTR)GetErrorString(0), (uint16_t)errorcode, errorcode);
+      wsprintfA(szErrorText, (LPCSTR)GetErrorString(STR_ERROR), (uint16_t)errorcode, errorcode);
     }
 
     char* szObjectName = filename;
     char szDemangled[256];
-    if (szObjectName && *szObjectName && (linenumber == -2 || linenumber == -3) && UndecorateObjectName(szObjectName, szDemangled, sizeof(szDemangled))) {
+    if (szObjectName && *szObjectName && (linenumber == SERR_LINECODE_OBJECT || linenumber == SERR_LINECODE_HANDLE) && UndecorateObjectName(szObjectName, szDemangled, sizeof(szDemangled))) {
       szObjectName = szDemangled;
     }
 
     char szFullMessage[1024];
     char* pWrite = szFullMessage;
     if (szObjectName) {
-      pWrite += SSTR::SStrCopy(pWrite, szObjectName, 0x7fffffff);
+      pWrite += SSTR::SStrCopy(pWrite, szObjectName, SSTR_UNBOUNDED);
     }
 
     if (linenumber > 0) {
@@ -682,45 +702,45 @@ int __stdcall SErrDisplayError(uint32_t errorcode, char * filename, int32_t line
 
     wsprintfA(pWrite, " : error %u: ", (uint16_t)errorcode);
     pWrite += SSTR::SStrLen(pWrite);
-    SSTR::SStrCopy(pWrite, szErrorText, 0x7fffffff);
+    SSTR::SStrCopy(pWrite, szErrorText, SSTR_UNBOUNDED);
     OutputDebugStringA(szFullMessage);
-    wsprintfA(szFullMessage, (LPCSTR)GetErrorString(1), szErrorText);
+    wsprintfA(szFullMessage, (LPCSTR)GetErrorString(STR_HEADER), szErrorText);
     pWrite = szFullMessage + SSTR::SStrLen(szFullMessage);
-    wsprintfA(pWrite, (LPCSTR)GetErrorString(2), szModuleFile);
+    wsprintfA(pWrite, (LPCSTR)GetErrorString(STR_PROGRAM), szModuleFile);
     pWrite += SSTR::SStrLen(pWrite);
     if (szObjectName && *szObjectName) {
       switch (linenumber) {
-        case -1:
-          wsprintfA(pWrite, (LPCSTR)GetErrorString(4), szObjectName);
+        case SERR_LINECODE_FUNCTION:
+          wsprintfA(pWrite, (LPCSTR)GetErrorString(STR_FUNCTION), szObjectName);
           break;
-        case -2:
-          wsprintfA(pWrite, (LPCSTR)GetErrorString(5), szObjectName);
+        case SERR_LINECODE_OBJECT:
+          wsprintfA(pWrite, (LPCSTR)GetErrorString(STR_OBJECT), szObjectName);
           break;
-        case -3:
-          wsprintfA(pWrite, (LPCSTR)GetErrorString(6), szObjectName);
+        case SERR_LINECODE_HANDLE:
+          wsprintfA(pWrite, (LPCSTR)GetErrorString(STR_HANDLE), szObjectName);
           break;
-        case -4:
-          wsprintfA(pWrite, (LPCSTR)GetErrorString(11), szObjectName);
+        case SERR_LINECODE_FILE:
+          wsprintfA(pWrite, (LPCSTR)GetErrorString(STR_FILE), szObjectName);
           break;
         default:
-          wsprintfA(pWrite, (LPCSTR)GetErrorString(3), szObjectName, linenumber);
+          wsprintfA(pWrite, (LPCSTR)GetErrorString(STR_FILELINE), szObjectName, linenumber);
           break;
       }
 
       pWrite += SSTR::SStrLen(pWrite);
     }
 
-    if (errorcode == 0x85100000) {
-      wsprintfA(pWrite, (LPCSTR)GetErrorString(7), description ? description : "");
+    if (errorcode == STORM_ERROR_ASSERTION) {
+      wsprintfA(pWrite, (LPCSTR)GetErrorString(STR_EXPRESSION), description ? description : "");
     } else {
-      wsprintfA(pWrite, (LPCSTR)GetErrorString(8), description ? description : "");
+      wsprintfA(pWrite, (LPCSTR)GetErrorString(STR_DESCRIPTION), description ? description : "");
     }
 
     pWrite += SSTR::SStrLen(pWrite);
     if (recoverable) {
-      SSTR::SStrCopy(pWrite, (char*)GetErrorString(10), 0x7fffffff);
+      SSTR::SStrCopy(pWrite, (char*)GetErrorString(STR_RECOVERABLE), SSTR_UNBOUNDED);
     } else {
-      SSTR::SStrCopy(pWrite, (char*)GetErrorString(9), 0x7fffffff);
+      SSTR::SStrCopy(pWrite, (char*)GetErrorString(STR_TERMINATE), SSTR_UNBOUNDED);
     }
 
     if (pfnBlizzardErrorCallback) {
@@ -809,7 +829,7 @@ void __stdcall SErrReportNamedResourceLeak(char * handlename, char * resourcenam
         SSTR::SStrPrintf(szFormatted, sizeof(szFormatted), "%s (%s)", handlename, resourcename);
       }
       if (!gnSSystemOption1) {
-        SErrDisplayError(0x8510007f, szFormatted, -3, nullptr, 1, 1);
+        SErrDisplayError(STORM_ERROR_HANDLE_NEVER_RELEASED, szFormatted, SERR_LINECODE_HANDLE, nullptr, 1, 1);
         return;
       }
 

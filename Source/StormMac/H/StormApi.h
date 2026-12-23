@@ -173,6 +173,30 @@ int SFileFileExistsEx(ARCHIVEREC*, const char*, uint32_t);
 using namespace Storm;
 using namespace Storm::Source::SMsg;
 using namespace Storm::Source;
+// Storm's error codes: facility 0x510.
+enum : uint32_t {
+    STORM_ERROR_ASSERTION = 0x85100000,
+    STORM_ERROR_NOT_ARCHIVE = 0x8510006c,
+    STORM_ERROR_NOT_IN_ARCHIVE = 0x8510006f,
+    STORM_ERROR_NOT_INITIALIZED = 0x85100071,
+    STORM_ERROR_NOT_PLAYING = 0x85100072,
+    STORM_ERROR_HANDLE_NEVER_RELEASED = 0x8510007f,
+};
+
+// A negative line number says what the file name argument holds instead of a source file.
+enum : int {
+    SERR_LINECODE_FUNCTION = -1,
+    SERR_LINECODE_OBJECT = -2,
+    SERR_LINECODE_HANDLE = -3,
+    SERR_LINECODE_FILE = -4,
+};
+
+enum : int {
+    SMEM_FLAG_ZEROMEMORY = 0x8, // clears the allocated memory
+    SSTR_HASH_CASESENSITIVE = 1, // SStrHash flag
+    SSTR_UNBOUNDED = 0x7fffffff, // a size argument that sets no limit
+};
+
 using namespace Storm::Source::SBig;
 using namespace Storm::Source::SBMP;
 using namespace Storm::Source::SErr;

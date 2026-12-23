@@ -18,6 +18,26 @@
 #include <stdio.h>
 #include <string.h>
 
+enum : int {
+    STORMFAC = 0x510, // the facility of Storm's error codes
+};
+
+// Indices of the messages GetString returns.
+enum : int {
+    STR_ERROR = 0,
+    STR_HEADER = 1,
+    STR_PROGRAM = 2,
+    STR_FILELINE = 3,
+    STR_FUNCTION = 4,
+    STR_OBJECT = 5,
+    STR_HANDLE = 6,
+    STR_EXPRESSION = 7,
+    STR_DESCRIPTION = 8,
+    STR_TERMINATE = 9,
+    STR_RECOVERABLE = 10,
+    STR_FILE = 11,
+};
+
 // ---- what this file calls ----
 
 void* SMsgGetDefaultWindow(void);
@@ -238,7 +258,7 @@ int SErrDisplayError(uint32_t errorcode, const char* filename, int32_t linenumbe
     szErrorText[0] = '\0';
     SErrGetErrorStr(errorcode, szErrorText, 0x100);
     if (szErrorText[0] == '\0') {
-        SStrPrintf(szErrorText, 0x100, GetString(0), errorcode & 0xffff, errorcode);
+        SStrPrintf(szErrorText, 0x100, GetString(STR_ERROR), errorcode & 0xffff, errorcode);
     }
     char* pCursor;
     bool bHasTrace;
@@ -257,9 +277,9 @@ int SErrDisplayError(uint32_t errorcode, const char* filename, int32_t linenumbe
     uint32_t nLength = SStrLen(pCursor);
     SStrCopy(pCursor + nLength, szErrorText, (int32_t)(szErrorText - (pCursor + nLength)));
     OutputDebugString(szFullMessage);
-    SStrPrintf(szFullMessage, 0x800, GetString(1), szErrorText);
+    SStrPrintf(szFullMessage, 0x800, GetString(STR_HEADER), szErrorText);
     uint32_t nUsed = SStrLen(szFullMessage);
-    SStrPrintf(szFullMessage + nUsed, 0x800 - nUsed, GetString(2), szModuleFile);
+    SStrPrintf(szFullMessage + nUsed, 0x800 - nUsed, GetString(STR_PROGRAM), szModuleFile);
     int nOffset = SStrLen(szFullMessage + nUsed) + nUsed;
     pCursor = szFullMessage + nOffset;
     if (bHasTrace && *filename != '\0') {
@@ -270,24 +290,24 @@ int SErrDisplayError(uint32_t errorcode, const char* filename, int32_t linenumbe
             nStringIndex = 0xe;
             szFormat = GetString(nStringIndex);
             break;
-        case -4:
-            nStringIndex = 0xb;
+        case SERR_LINECODE_FILE:
+            nStringIndex = STR_FILE;
             szFormat = GetString(nStringIndex);
             break;
-        case -3:
-            nStringIndex = 6;
+        case SERR_LINECODE_HANDLE:
+            nStringIndex = STR_HANDLE;
             szFormat = GetString(nStringIndex);
             break;
-        case -2:
-            nStringIndex = 5;
+        case SERR_LINECODE_OBJECT:
+            nStringIndex = STR_OBJECT;
             szFormat = GetString(nStringIndex);
             break;
-        case -1:
-            nStringIndex = 4;
+        case SERR_LINECODE_FUNCTION:
+            nStringIndex = STR_FUNCTION;
             szFormat = GetString(nStringIndex);
             break;
         default:
-            szFormat = GetString(3);
+            szFormat = GetString(STR_FILELINE);
             break;
         }
         SStrPrintf(pCursor, 0x800 - nOffset, szFormat, filename);
@@ -295,7 +315,7 @@ int SErrDisplayError(uint32_t errorcode, const char* filename, int32_t linenumbe
     }
     const char* szCustom = "";
     int32_t nTailIndex;
-    if (errorcode == 0x85100000) {
+    if (errorcode == STORM_ERROR_ASSERTION) {
         if (description != NULL) {
             szCustom = description;
         }
@@ -325,14 +345,14 @@ int SErrDisplayError(uint32_t errorcode, const char* filename, int32_t linenumbe
     uint32_t nStyle;
     if (!IsDebuggerPresent()) {
         if (recoverable == 0) {
-            SStrCopy(pCursor, GetString(9), (int32_t)(szErrorText - pCursor));
+            SStrCopy(pCursor, GetString(STR_TERMINATE), (int32_t)(szErrorText - pCursor));
             nButton = 0;
             nMsgResult = 1;
             nIcon = 0x10;
             nStyle = 0x52000;
             nBreakResult = 0;
         } else {
-            SStrCopy(pCursor, GetString(10), (int32_t)(szErrorText - pCursor));
+            SStrCopy(pCursor, GetString(STR_RECOVERABLE), (int32_t)(szErrorText - pCursor));
             nBreakResult = 0;
             nButton = 1;
             nMsgResult = 2;
@@ -422,7 +442,7 @@ uint32_t SErrGetErrorStr(uint32_t errorcode, char* buffer, size_t bufferchars) {
     InternalEnterCriticalSection();
     if (s_bFacilitiesRegistered == 0) {
         s_bFacilitiesRegistered = 1;
-        AddStormFacility(0x510);
+        AddStormFacility(STORMFAC);
         AddStormFacility(0x876);
         AddStormFacility(0x878);
     }
@@ -579,7 +599,7 @@ void SErrReportNamedResourceLeak(const char* handlename, const char* resourcenam
             SStrPrintf(szDescription, 0x100, "%s (%s)", handlename, resourcename);
         }
         if (gnSSystemOption1 == 0) {
-            SErrDisplayError(0x8510007f, szDescription, -3, NULL, 1, 1);
+            SErrDisplayError(STORM_ERROR_HANDLE_NEVER_RELEASED, szDescription, SERR_LINECODE_HANDLE, NULL, 1, 1);
         } else {
             SStrPrintf(szLine, 200, "Storm Error : handle never released -- %s\n", szDescription);
             OutputDebugString(szLine);

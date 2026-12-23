@@ -64,12 +64,15 @@ void GetLocalTime(SYSTEMTIME* lpSystemTime);
 #define ERROR_INVALID_PARAMETER 0x57
 #define MAX_PATH 260
 
-#define SLOG_SLOTS 4
 #define SLOG_BUFFER_SIZE 0x10000
-#define SLOG_FLUSH_THRESHOLD 0xC000
 #define SLOG_FLAG_OPEN_NOW 0x1
 #define SLOG_FLAG_NO_NAME 0x2
 #define SLOG_FLAG_APPEND 0x4
+
+enum : int {
+    FLUSHMARK = 0xc000, // a log is written to its file once it holds this many bytes
+    SLOTS = 4, // must be a power of two
+};
 
 // One log, 0x10124 bytes (VirtualAlloc'd by LockLog).
 struct SLogRecord {
@@ -91,9 +94,9 @@ static char s_bInitialized;
 // 1.14d mac: 003f0700
 static uint32_t s_nLastHandle;
 // 1.14d mac: 003f0704
-static CRITICAL_SECTION s_aCritSect[SLOG_SLOTS];
+static CRITICAL_SECTION s_aCritSect[SLOTS];
 // 1.14d mac: 003f07b4
-static SLogRecord* s_apHead[SLOG_SLOTS];
+static SLogRecord* s_apHead[SLOTS];
 // 1.14d mac: 003f07c4
 static CRITICAL_SECTION s_tDirCritSect;
 // 1.14d mac: 003f07f0
@@ -153,7 +156,7 @@ static SLogRecord* LockLog(uint32_t log, uint32_t* lockedhandle, int32_t createi
         *lockedhandle = 0xFFFFFFFF;
         return NULL;
     }
-    uint32_t nSlot = log & 3;
+    uint32_t nSlot = log & (SLOTS - 1);
     EnterCriticalSection(&s_aCritSect[nSlot]);
     *lockedhandle = nSlot;
     SLogRecord** ppNext = &s_apHead[nSlot];
@@ -302,7 +305,7 @@ static BOOL OpenLogFile(const char* filename, HANDLE* file, uint32_t flags) {
 // 1.14d mac: 0001829f
 void SLogDestroy(void) {
     SLogFlushAll();
-    for (int nSlot = 0; nSlot < SLOG_SLOTS; nSlot++) {
+    for (int nSlot = 0; nSlot < SLOTS; nSlot++) {
         EnterCriticalSection(&s_aCritSect[nSlot]);
         while (s_apHead[nSlot]) {
             SLogClose(s_apHead[nSlot]->nHandle);
@@ -311,7 +314,7 @@ void SLogDestroy(void) {
         LeaveCriticalSection(&s_aCritSect[nSlot]);
     }
     s_bInitialized = 0;
-    for (int nSlot = 0; nSlot < SLOG_SLOTS; nSlot++) {
+    for (int nSlot = 0; nSlot < SLOTS; nSlot++) {
         DeleteCriticalSection(&s_aCritSect[nSlot]);
     }
     DeleteCriticalSection(&s_tDirCritSect);
@@ -319,7 +322,7 @@ void SLogDestroy(void) {
 
 // 1.14d mac: 00018339
 void Storm::Source::SLog::SLogFlushAll(void) {
-    for (int nSlot = 0; nSlot < SLOG_SLOTS; nSlot++) {
+    for (int nSlot = 0; nSlot < SLOTS; nSlot++) {
         EnterCriticalSection(&s_aCritSect[nSlot]);
         for (SLogRecord* pLog = s_apHead[nSlot]; pLog; pLog = pLog->pNext) {
             if (pLog->hFile) {
@@ -348,10 +351,10 @@ void SLogDump(uint32_t log, const uint8_t* data, uint32_t bytes) {
                     sprintf(pLog->acBuffer + pLog->nUsed, "%02x ", (unsigned)data[nCol]);
                     pLog->nUsed += SStrLen(pLog->acBuffer + pLog->nUsed);
                 } else {
-                    pLog->nUsed += SStrCopy(pLog->acBuffer + pLog->nUsed, "   ", 0x7FFFFFFF);
+                    pLog->nUsed += SStrCopy(pLog->acBuffer + pLog->nUsed, "   ", SSTR_UNBOUNDED);
                 }
                 if ((nCol & 3) == 3) {
-                    pLog->nUsed += SStrCopy(pLog->acBuffer + pLog->nUsed, "  ", 0x7FFFFFFF);
+                    pLog->nUsed += SStrCopy(pLog->acBuffer + pLog->nUsed, "  ", SSTR_UNBOUNDED);
                 }
             }
             for (uint32_t nCol = nRow; nCol < nRow + 8; nCol++) {
@@ -365,10 +368,10 @@ void SLogDump(uint32_t log, const uint8_t* data, uint32_t bytes) {
                         goto printed;
                     }
                 }
-                pLog->nUsed += SStrCopy(pLog->acBuffer + pLog->nUsed, cByte != 0 ? "." : " ", 0x7FFFFFFF);
+                pLog->nUsed += SStrCopy(pLog->acBuffer + pLog->nUsed, cByte != 0 ? "." : " ", SSTR_UNBOUNDED);
             printed:
                 if ((nCol & 7) == 3) {
-                    pLog->nUsed += SStrCopy(pLog->acBuffer + pLog->nUsed, " ", 0x7FFFFFFF);
+                    pLog->nUsed += SStrCopy(pLog->acBuffer + pLog->nUsed, " ", SSTR_UNBOUNDED);
                 }
             }
             pLog->acBuffer[pLog->nUsed + 2] = '\0';
@@ -380,7 +383,7 @@ void SLogDump(uint32_t log, const uint8_t* data, uint32_t bytes) {
             OutputDebugString(pLog->acBuffer + pLog->nLineStart);
         }
         pLog->nLineStart = pLog->nUsed;
-        if (pLog->nUsed > SLOG_FLUSH_THRESHOLD - 1) {
+        if (pLog->nUsed > FLUSHMARK - 1) {
             FlushLog(pLog);
         }
     }
@@ -438,7 +441,7 @@ static void SLOG_WriteIndentSpaces(SLogRecord* pLog) {
 // 1.14d mac: 00018810
 void Storm::Source::SLog::Init(void) {
     if (!s_bInitialized) {
-        for (int nSlot = 0; nSlot < SLOG_SLOTS; nSlot++) {
+        for (int nSlot = 0; nSlot < SLOTS; nSlot++) {
             InitializeCriticalSection(&s_aCritSect[nSlot]);
         }
         InitializeCriticalSection(&s_tDirCritSect);
@@ -509,7 +512,7 @@ void SLogPend(uint32_t nHandle, const char* szFormat, va_list pArgList) {
             OutputDebugString(pLog->acBuffer + pLog->nLineStart);
         }
         pLog->nLineStart = pLog->nUsed;
-        if (pLog->nUsed > SLOG_FLUSH_THRESHOLD - 1) {
+        if (pLog->nUsed > FLUSHMARK - 1) {
             FlushLog(pLog);
         }
     }

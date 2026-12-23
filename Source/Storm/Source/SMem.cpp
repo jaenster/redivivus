@@ -16,6 +16,26 @@ static_assert(sizeof(void*) != 4 || offsetof(SMEMHEAPDETAILS, handle) == 4, "SMe
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
+// BLOCK flags.
+enum : int {
+    BF_BOUNDINGSIG = 0x1,
+    BF_FREEBLOCK = 0x2,
+    BF_LARGEALLOC = 0x4,
+    BF_OUTSIDEHEAP = 0x8,
+};
+
+enum : int {
+    SIGNATURE1 = 0x6f6d, // the high word of a block header's signature
+    MINBLOCKSIZE = 0x10, // a smaller remainder is not split off
+    PAGESIZE = 0x1000,
+    RESERVESIZE = 0x10000,
+    MAXHEAPSIZE = 0x7fffffff,
+};
+
+enum : uint32_t {
+    FIRSTUSERHEAP = 0x80000000, // handles from here on are SMemHeapCreate's, lower ones hash a caller
+};
+
 
 #ifndef RECON_FPTD_pfnSMemDumpCallback
 #define RECON_FPTD_pfnSMemDumpCallback
@@ -50,7 +70,7 @@ static inline BLOCK * BlockFromObject(void * pObject) {
     }
 
     BLOCK* pBlock = (BLOCK*)((char*)pObject - sizeof(BLOCK));
-    if (pBlock->flags & 8) {
+    if (pBlock->flags & BF_OUTSIDEHEAP) {
       pBlock = ((BLOCK**)pBlock)[-1];
     }
 
@@ -94,10 +114,10 @@ static uint32_t GetHandleByCaller(char * filename, uint32_t linenumber) {
       }
     }
     if (filename) {
-      uHash = SSTR::SStrHash(filename, 1, linenumber);
+      uHash = SSTR::SStrHash(filename, SSTR_HASH_CASESENSITIVE, linenumber);
     }
 
-    uHash &= 0x7fffffff;
+    uHash &= FIRSTUSERHEAP - 1;
     if (!uHash) {
       uHash = 1;
     }
@@ -115,7 +135,7 @@ inline void * __fastcall GetPtrByBlockPtr(BLOCK * blockptr) {
     }
 
     BLOCK* pData = blockptr + 1;
-    if (blockptr->flags & 4) {
+    if (blockptr->flags & BF_LARGEALLOC) {
       pData = *(BLOCK**)pData;
     }
 
@@ -278,12 +298,12 @@ static HEAP * __stdcall AllocateHeap(char * filename, int32_t linenumber, uint32
       FatalError(8, filename, linenumber);
     }
 
-    pHeap->addrsig = (uint32_t)0x6f6d << 16 | nSlot;
+    pHeap->addrsig = (uint32_t)SIGNATURE1 << 16 | nSlot;
 #else
     {
       BLOCK tBlock;
       tBlock.uLink.tSignatureWords.wHeapAddr = (uint16_t)((uintptr_t)pHeap >> 16);
-      tBlock.uLink.tSignatureWords.wSignature = 0x6f6d;
+      tBlock.uLink.tSignatureWords.wSignature = SIGNATURE1;
       pHeap->addrsig = tBlock.uLink.dwHeapSignature;
     }
 #endif
@@ -295,28 +315,28 @@ static HEAP * __stdcall AllocateHeap(char * filename, int32_t linenumber, uint32
 static BOOL CheckValidBlock(void * ptr, int32_t displayerror, char * filename, int32_t linenumber) {
     if (!ptr) {
       if (displayerror) {
-        Warning(filename, linenumber, 0x85100081);
+        Warning(filename, linenumber, STORM_ERROR_MEMORY_NULL_POINTER);
       }
 
       return 0;
     }
     BLOCK* pHdr = (BLOCK*)ptr - 1;
-    if (*(short int*)((intptr_t)&pHdr->uLink + 2) != 0x6f6d) {
+    if (*(short int*)((intptr_t)&pHdr->uLink + 2) != SIGNATURE1) {
       if (displayerror) {
-        Warning(filename, linenumber, 0x8510007c);
+        Warning(filename, linenumber, STORM_ERROR_MEMORY_INVALID_BLOCK);
       }
 
       return 0;
     }
-    if (pHdr->flags & 2) {
+    if (pHdr->flags & BF_FREEBLOCK) {
       if (displayerror) {
-        Warning(filename, linenumber, 0x8510007a);
+        Warning(filename, linenumber, STORM_ERROR_MEMORY_ALREADY_FREED);
       }
 
       return 0;
     }
-    if (pHdr->flags & 1 && *(short int*)((char*)pHdr + pHdr->bytes - pHdr->padding - 2) != 0x12b1 && displayerror) {
-      Warning(filename, linenumber, 0x8510007b);
+    if (pHdr->flags & BF_BOUNDINGSIG && *(short int*)((char*)pHdr + pHdr->bytes - pHdr->padding - 2) != 0x12b1 && displayerror) {
+      Warning(filename, linenumber, STORM_ERROR_MEMORY_CORRUPT);
     }
 
     return 1;
@@ -356,7 +376,7 @@ static void __stdcall FillBlockHeaderAndSignatures(HEAP * heapptr, BLOCK * block
     blockptr->padding = (uint8_t)padding;
     blockptr->flags = flags;
     blockptr->uLink.dwHeapSignature = heapptr->addrsig;
-    if (!(flags & 1)) {
+    if (!(flags & BF_BOUNDINGSIG)) {
       return;
     }
 
@@ -378,7 +398,7 @@ static void FreeHeapBlock(BLOCK * block, HEAP * heapptr) {
     BLOCK* pBlockEnd;
     int nDataSize;
     intptr_t nAllocDataPtr;
-    if (block->flags & 4) {
+    if (block->flags & BF_LARGEALLOC) {
       nAllocDataPtr = *(intptr_t*)(block + 1);
       if (nAllocDataPtr) {
         nDataSize = *(int*)(nAllocDataPtr - (intptr_t)sizeof(D2FogLargeBlockHdrStrc));
@@ -389,14 +409,14 @@ static void FreeHeapBlock(BLOCK * block, HEAP * heapptr) {
       }
     } else {
       nDataSize = block->bytes - block->padding - 8;
-      if (block->flags & 1) {
+      if (block->flags & BF_BOUNDINGSIG) {
         nDataSize -= 2;
       }
     }
 
     heapptr->allocatedbytes -= nDataSize;
     heapptr->allocatedblocks--;
-    block->flags = block->flags & 0x10 | 2;
+    block->flags = block->flags & 0x10 | BF_FREEBLOCK;
     pBlockEnd = (BLOCK*)((intptr_t)&block->bytes + (uint32_t)block->bytes);
     block->padding = 0;
     if (heapptr->termblock == (void*)pBlockEnd) {
@@ -416,7 +436,7 @@ static void FreeHeapBlock(BLOCK * block, HEAP * heapptr) {
 #else
       heapptr->firstfreeblock[uBinIndex] = (D2SMemLink)(uintptr_t)block;
 #endif
-      if (block->flags & 0x10 || pBlockEnd->flags & 2) {
+      if (block->flags & 0x10 || pBlockEnd->flags & BF_FREEBLOCK) {
         heapptr->uncombinedfree++;
       }
     }
@@ -440,7 +460,7 @@ static void FreeHeapBlock(BLOCK * block, HEAP * heapptr) {
     ppFreeBins[7] = 0;
     ppFreeBins[8] = 0;
     heapptr->uncombinedfree = 0;
-    if (heapptr->handle >= 0x80000000) {
+    if (heapptr->handle >= FIRSTUSERHEAP) {
       return;
     }
 
@@ -449,14 +469,14 @@ static void FreeHeapBlock(BLOCK * block, HEAP * heapptr) {
 }
 
 static void GetBlockDataAndSize(BLOCK * pwBlockHdr, uint8_t * nBlockAddr, int * pnOutDataSize, int * pnOutHeaderSize) {
-    if (pwBlockHdr->flags & 4) {
+    if (pwBlockHdr->flags & BF_LARGEALLOC) {
       *pnOutDataSize = *reinterpret_cast<const int*>(nBlockAddr - (intptr_t)sizeof(D2FogLargeBlockHdrStrc));
       *pnOutHeaderSize = pwBlockHdr->padding + (int)(sizeof(BLOCK) + sizeof(D2FogLargeBlockHdrStrc) + sizeof(void*));
       return;
     }
 
     *pnOutHeaderSize = pwBlockHdr->padding + sizeof(*pwBlockHdr);
-    if (pwBlockHdr->flags & 1) {
+    if (pwBlockHdr->flags & BF_BOUNDINGSIG) {
       *pnOutHeaderSize += sizeof(uint16_t);
     }
 
@@ -483,8 +503,8 @@ static BOOL GrowCommitSize(HEAP * heapptr, int32_t newheapsize) {
 
 // @blizzard SatisfyFreeRequest (SMEM.CPP)
 static void __stdcall SatisfyFreeRequest(void * ptr, HEAP * heapptr, BLOCK * blockptr) {
-    if (s_fillmode && !(blockptr->flags & 4)) {
-      SMemFill(ptr, (uint32_t)blockptr->bytes + (blockptr->flags & 1) * -2 - (uint32_t)blockptr->padding - sizeof(BLOCK), 0xdd);
+    if (s_fillmode && !(blockptr->flags & BF_LARGEALLOC)) {
+      SMemFill(ptr, (uint32_t)blockptr->bytes + (blockptr->flags & BF_BOUNDINGSIG) * -2 - (uint32_t)blockptr->padding - sizeof(BLOCK), 0xdd);
     }
 
     FreeHeapBlock(blockptr, heapptr);
@@ -498,13 +518,13 @@ static void __stdcall CoalesceFreeBlocks(int * pnFreeTotal, HEAP * pHeap, BLOCK 
       pHeap->termblock = (void*)((intptr_t)&pBlock->bytes + nUsedSizeSnap);
       return;
     }
-    if (nFreeSize >= 0x10) {
+    if (nFreeSize >= MINBLOCKSIZE) {
       uint16_t* pFreeBlock;
       pFreeBlock = (uint16_t*)((intptr_t)&pBlock->bytes + nUsedSizeSnap);
       *pFreeBlock = (short int)nFreeSize;
       nFreeSize = (uint32_t)(uint16_t)nFreeSize >> 5;
       *(uint8_t*)(pFreeBlock + 1) = 0;
-      ((BLOCK*)pFreeBlock)->flags = 2;
+      ((BLOCK*)pFreeBlock)->flags = BF_FREEBLOCK;
       if (nFreeSize >= 8) {
         nFreeSize = 8;
       }
@@ -574,7 +594,7 @@ static void CombineFreeBlocks(HEAP * heapptr) {
 
     uint16_t* pPrevFree = nullptr;
     for (uint16_t* pBlock = (uint16_t*)heapptr->firstblock; pBlock != (uint16_t*)heapptr->termblock; pBlock = (uint16_t*)((char*)pBlock + *pBlock)) {
-      if (((BLOCK*)pBlock)->flags & 2) {
+      if (((BLOCK*)pBlock)->flags & BF_FREEBLOCK) {
         *(D2SMemLink*)(pBlock + 2) = 0;
         if (pPrevFree) {
           uint32_t nPrevSize = *pPrevFree;
@@ -629,7 +649,7 @@ HEAP * * __fastcall DestroyHeap(HEAP * * nextptr) {
     while ((void*)pBlock < pHeap->termblock) {
       uint8_t byFlags = pBlock->flags;
       BLOCK* pNextBlock = (BLOCK*)((char*)pBlock + pBlock->bytes);
-      if (byFlags & 0x82) {
+      if (byFlags & (0x80 | BF_FREEBLOCK)) {
         nLeakFlags |= byFlags & 0x80;
         pBlock = pNextBlock;
         continue;
@@ -637,7 +657,7 @@ HEAP * * __fastcall DestroyHeap(HEAP * * nextptr) {
 
       if (!(byFlags & 0x40)) {
         if (!gnSSystemOption3) {
-          Warning(pHeap->filename, pHeap->linenumber, 0x8510007e);
+          Warning(pHeap->filename, pHeap->linenumber, STORM_ERROR_MEMORY_NEVER_RELEASED);
         } else {
           wsprintfA(szErrorMsg, "Storm Error : memory never released -- %s, %i\n", pHeap->filename, pHeap->linenumber);
           OutputDebugStringA(szErrorMsg);
@@ -668,7 +688,7 @@ void __stdcall FreeEmptyHeaps() {
         HEAP** ppLink = &s_heaphead[nBucket];
         while (*ppLink) {
           HEAP* pHeap = *ppLink;
-          if (!pHeap->allocatedblocks && pHeap->handle < 0x80000000) {
+          if (!pHeap->allocatedblocks && pHeap->handle < FIRSTUSERHEAP) {
             FreeHeap(ppLink);
           } else {
             ppLink = &pHeap->next;
@@ -706,7 +726,7 @@ static int32_t __stdcall ReallocInPlace(BLOCK * pBlock, int32_t nOldSize, uint32
         if ((void*)pNextBlock == pHeap->termblock) {
           break;
         }
-        if (!(pNextBlock->flags & 2)) {
+        if (!(pNextBlock->flags & BF_FREEBLOCK)) {
           return 0;
         }
         nFound += pNextBlock->bytes;
@@ -733,7 +753,7 @@ static int32_t __stdcall ReallocInPlace(BLOCK * pBlock, int32_t nOldSize, uint32
       pBlock->bytes = (uint16_t)nTotalSize;
       if ((void*)pGrowEnd != pHeap->termblock) {
         pGrowEnd->flags &= 0xef;
-        if (pGrowEnd->flags & 2 && pHeap->uncombinedfree) {
+        if (pGrowEnd->flags & BF_FREEBLOCK && pHeap->uncombinedfree) {
           pHeap->uncombinedfree--;
         }
       }
@@ -774,7 +794,7 @@ BOOL __stdcall SMemDestroy() {
         if (pHeap->allocatedblocks) {
           ppLink = DestroyHeap(ppLink);
         } else {
-          if (pHeap->active && pHeap->handle >= 0x80000000) {
+          if (pHeap->active && pHeap->handle >= FIRSTUSERHEAP) {
             SErr::SErrReportResourceLeak("HSHEAP");
           }
 
@@ -795,7 +815,7 @@ int32_t __stdcall SMemFindNextBlock(HSHEAP heap, uint8_t * prevblock, uint8_t * 
     if (!s_initialized) {
       SMemInitialize();
       if (!s_initialized) {
-        Warning((char*)"SMemFindNextBlock()", -1, 0x8510007d);
+        Warning((char*)"SMemFindNextBlock()", SERR_LINECODE_FUNCTION, STORM_ERROR_MEMORY_MANAGER_INACTIVE);
         return 0;
       }
     }
@@ -887,7 +907,7 @@ int32_t __stdcall SMemFindNextHeap(HSHEAP prevheap, HSHEAP * nextheap, SMEMHEAPD
     if (!s_initialized) {
       SMemInitialize();
       if (!s_initialized) {
-        Warning((char*)"SMemFindNextHeap()", -1, 0x8510007d);
+        Warning((char*)"SMemFindNextHeap()", SERR_LINECODE_FUNCTION, STORM_ERROR_MEMORY_MANAGER_INACTIVE);
         return 0;
       }
     }
@@ -936,7 +956,7 @@ int32_t __stdcall SMemFindNextHeap(HSHEAP prevheap, HSHEAP * nextheap, SMEMHEAPD
     *nextheap = pHeap->handle;
     details->handle = pHeap->handle;
     details->linenumber = pHeap->linenumber;
-    details->maximumsize = 0x7fffffff;
+    details->maximumsize = MAXHEAPSIZE;
     SSTR::SStrCopy(details->filename, pHeap->filename, sizeof(details->filename));
     do {
       if (pHeap->handle == *nextheap) {
@@ -958,7 +978,7 @@ BOOL __stdcall SMemFree(void * ptr, char * filename, int32_t linenumber, DWORD f
     if (!s_initialized) {
       SMemInitialize();
       if (!s_initialized) {
-        Warning((char*)"SMemFree()", -1, 0x8510007d);
+        Warning((char*)"SMemFree()", SERR_LINECODE_FUNCTION, STORM_ERROR_MEMORY_MANAGER_INACTIVE);
         return 0;
       }
     }
@@ -988,7 +1008,7 @@ HSHEAP __stdcall SMemGetHeapByCaller(char * filename, uint32_t linenumber) {
     if (!s_initialized) {
       SMemInitialize();
       if (!s_initialized) {
-        Warning((char*)"SMemGetHeapByCaller()", -1, 0x8510007d);
+        Warning((char*)"SMemGetHeapByCaller()", SERR_LINECODE_FUNCTION, STORM_ERROR_MEMORY_MANAGER_INACTIVE);
         return 0;
       }
     }
@@ -1001,7 +1021,7 @@ HSHEAP __stdcall SMemGetHeapByPtr(uint8_t * ptr) {
     if (!s_initialized) {
       SMemInitialize();
       if (!s_initialized) {
-        Warning((char*)"SMemGetHeapByPtr()", -1, 0x8510007d);
+        Warning((char*)"SMemGetHeapByPtr()", SERR_LINECODE_FUNCTION, STORM_ERROR_MEMORY_MANAGER_INACTIVE);
         return 0;
       }
     }
@@ -1025,7 +1045,7 @@ int32_t __stdcall SMemGetSize(void * ptr, char * filename, int32_t linenumber) {
     if (!s_initialized) {
       SMemInitialize();
       if (!s_initialized) {
-        Warning((char*)"SMemGetSize()", -1, 0x8510007d);
+        Warning((char*)"SMemGetSize()", SERR_LINECODE_FUNCTION, STORM_ERROR_MEMORY_MANAGER_INACTIVE);
         return -1;
       }
     }
@@ -1042,26 +1062,26 @@ int32_t __stdcall SMemGetSize(void * ptr, char * filename, int32_t linenumber) {
 
 HSHEAP __stdcall SMemHeapCreate(int32_t nReserved, uint32_t nMaxSize, uint32_t dwUnused) {
     // Static local variables (originally global data)
-    static uint32_t handle = -0x80000000; D2_STATIC_GUARD(handle, "Storm::Source::SMem::SMemHeapCreate::handle");
+    static uint32_t handle = FIRSTUSERHEAP; D2_STATIC_GUARD(handle, "Storm::Source::SMem::SMemHeapCreate::handle");
 
     uint32_t nHeapId;
     HEAP* pHeap;
     if (!s_initialized) {
       SMemInitialize();
       if (!s_initialized) {
-        Warning((char*)"SMemHeapCreate()", -1, 0x8510007d);
+        Warning((char*)"SMemHeapCreate()", SERR_LINECODE_FUNCTION, STORM_ERROR_MEMORY_MANAGER_INACTIVE);
         return 0;
       }
     }
     if (nReserved) {
-      Warning((char*)"SMemHeapCreate()", -1, 0x57);
+      Warning((char*)"SMemHeapCreate()", SERR_LINECODE_FUNCTION, 0x57);
       return 0;
     }
-    if (nMaxSize & 0xfff) {
-      nMaxSize += 0x1000 - (nMaxSize & 0xfff);
+    if (nMaxSize & (PAGESIZE - 1)) {
+      nMaxSize += PAGESIZE - (nMaxSize & (PAGESIZE - 1));
     }
-    if (nMaxSize <= 0x1000) {
-      nMaxSize = 0x1000;
+    if (nMaxSize <= PAGESIZE) {
+      nMaxSize = PAGESIZE;
     }
 
 #if !defined(_WIN32) && D2_BACKEND_POSIX
@@ -1072,7 +1092,7 @@ HSHEAP __stdcall SMemHeapCreate(int32_t nReserved, uint32_t nMaxSize, uint32_t d
       // two threads creating heaps at once can be handed one id.
       uint32_t nNextId = __atomic_load_n(&handle, __ATOMIC_RELAXED);
       do {
-        nHeapId = nNextId + 1 ? nNextId + 1 : 0x80000000;
+        nHeapId = nNextId + 1 ? nNextId + 1 : FIRSTUSERHEAP;
       } while (!__atomic_compare_exchange_n(&handle, &nNextId, nHeapId, false, __ATOMIC_SEQ_CST, __ATOMIC_RELAXED));
       uint32_t nBucketIndex = (uint8_t)nHeapId;
       EnterCriticalSection(s_critsect + nBucketIndex);
@@ -1082,7 +1102,7 @@ HSHEAP __stdcall SMemHeapCreate(int32_t nReserved, uint32_t nMaxSize, uint32_t d
         }
       }
       if (!pHeap) {
-        AllocateHeap(nullptr, 0, nHeapId, nBucketIndex, 0x1000, nMaxSize, 0x10000);
+        AllocateHeap(nullptr, 0, nHeapId, nBucketIndex, PAGESIZE, nMaxSize, RESERVESIZE);
         LeaveCriticalSection(s_critsect + nBucketIndex);
         return nHeapId;
       }
@@ -1094,7 +1114,7 @@ HSHEAP __stdcall SMemHeapCreate(int32_t nReserved, uint32_t nMaxSize, uint32_t d
     for (;;) {
       handle++;
       if (!handle) {
-        handle = 0x80000000;
+        handle = FIRSTUSERHEAP;
       }
 
       int nLockedBucket;
@@ -1108,10 +1128,10 @@ HSHEAP __stdcall SMemHeapCreate(int32_t nReserved, uint32_t nMaxSize, uint32_t d
 
     nHeapId = (uint8_t)handle;
     EnterCriticalSection(s_critsect + nHeapId);
-    AllocateHeap(nullptr, 0, handle, nHeapId, 0x1000, nMaxSize, 0x10000);
+    AllocateHeap(nullptr, 0, handle, nHeapId, PAGESIZE, nMaxSize, RESERVESIZE);
     LeaveCriticalSection(s_critsect + nHeapId);
     if (!handle) {
-      Warning((char*)"SMemHeapCreate()", -1, 8);
+      Warning((char*)"SMemHeapCreate()", SERR_LINECODE_FUNCTION, 8);
     }
 
     return handle;
@@ -1122,7 +1142,7 @@ int32_t __stdcall SMemHeapDestroy(HSHEAP handle) {
     if (!s_initialized) {
       SMemInitialize();
       if (!s_initialized) {
-        Warning((char*)"SMemHeapDestroy()", -1, 0x8510007d);
+        Warning((char*)"SMemHeapDestroy()", SERR_LINECODE_FUNCTION, STORM_ERROR_MEMORY_MANAGER_INACTIVE);
         return 0;
       }
     }
@@ -1154,7 +1174,7 @@ BOOL __stdcall SMemHeapFree(HSHEAP handle, uint32_t flags, void * ptr) {
     if (!s_initialized) {
       SMemInitialize();
       if (!s_initialized) {
-        Warning((char*)"SMemHeapFree()", -1, 0x8510007d);
+        Warning((char*)"SMemHeapFree()", SERR_LINECODE_FUNCTION, STORM_ERROR_MEMORY_MANAGER_INACTIVE);
         return 0;
       }
     }
@@ -1192,7 +1212,7 @@ int32_t __stdcall SMemHeapSize(HSHEAP nHeapId, uint32_t flags, void * ptr) {
     if (!s_initialized) {
       SMemInitialize();
       if (!s_initialized) {
-        Warning((char*)"SMemHeapSize()", -1, 0x8510007d);
+        Warning((char*)"SMemHeapSize()", SERR_LINECODE_FUNCTION, STORM_ERROR_MEMORY_MANAGER_INACTIVE);
         return -1;
       }
     }
@@ -1259,7 +1279,7 @@ static uint32_t * __stdcall AllocateHeapBlock(HEAP * heapptr, uint32_t bytes, ui
     }
 
     if (pFreeBlock) {
-      uint32_t nThreshold = 0x10;
+      uint32_t nThreshold = MINBLOCKSIZE;
       do {
         uint32_t nRemainder = pFreeBlock->bytes - nTotalSize;
         if (nRemainder < nBestFit) {
@@ -1291,7 +1311,7 @@ static uint32_t * __stdcall AllocateHeapBlock(HEAP * heapptr, uint32_t bytes, ui
       bPrevFree = (pAllocBlock->flags & 0x10) != 0;
       *ppBestSlot = pAllocBlock->uLink.pNextFree;
       BLOCK* pNextBlock = (BLOCK*)((char*)pAllocBlock + pAllocBlock->bytes);
-      if (heapptr->uncombinedfree && (bPrevFree || ((void*)pNextBlock != heapptr->termblock && pNextBlock->flags & 2))) {
+      if (heapptr->uncombinedfree && (bPrevFree || ((void*)pNextBlock != heapptr->termblock && pNextBlock->flags & BF_FREEBLOCK))) {
         heapptr->uncombinedfree--;
       }
 
@@ -1322,7 +1342,7 @@ static uint32_t * __stdcall AllocateHeapBlock(HEAP * heapptr, uint32_t bytes, ui
 
     heapptr->allocatedbytes += bytes;
     heapptr->allocatedblocks++;
-    FillBlockHeaderAndSignatures(heapptr, pAllocBlock, nTotalSize, nUsedSize, (bPrevFree ? 0x10U : 0) | (nIsLargeAlloc ? 4U : 0) | (nLayoutHigh != 0) | baseflags);
+    FillBlockHeaderAndSignatures(heapptr, pAllocBlock, nTotalSize, nUsedSize, (bPrevFree ? 0x10U : 0) | (nIsLargeAlloc ? BF_LARGEALLOC : 0) | (nLayoutHigh != 0) | baseflags);
     if (nIsLargeAlloc) {
       uint32_t nPageSize = s_pagesize;
       *(D2FogLargeBlockHdrStrc**)(pAllocBlock + 1) = nullptr;
@@ -1366,7 +1386,7 @@ static uint32_t * __stdcall AllocateHeapBlock(HEAP * heapptr, uint32_t bytes, ui
       BLOCK* pLargeBlockHdr = &pLargeHeader->tHdr;
       pLargeBlockHdr->bytes = (uint16_t)((bytes + 0xffff) >> 0x10);
       pLargeBlockHdr->padding = 0;
-      pLargeBlockHdr->flags = 0xc;
+      pLargeBlockHdr->flags = BF_LARGEALLOC | BF_OUTSIDEHEAP;
       pLargeBlockHdr->uLink.dwHeapSignature = heapptr->addrsig;
       ++pLargeHeader;
       *(D2FogLargeBlockHdrStrc**)(pAllocBlock + 1) = pLargeHeader;
@@ -1394,7 +1414,7 @@ static uint32_t * __stdcall SatisfyAllocRequest(HEAP * heapptr, uint32_t flags, 
       if (flags & 0x4000000) {
         byFlags = 0x40;
       }
-      if (flags & 0x8000000) {
+      if (flags & SMEM_FLAG_PRESERVEONDESTROY) {
         byFlags |= 0x80;
       }
 
@@ -1410,10 +1430,10 @@ static uint32_t * __stdcall SatisfyAllocRequest(HEAP * heapptr, uint32_t flags, 
         FatalError(8, heapptr->filename, heapptr->linenumber);
       }
 
-      FatalError(8, (char*)"SMemHeapAlloc()", -1);
+      FatalError(8, (char*)"SMemHeapAlloc()", SERR_LINECODE_FUNCTION);
     }
 
-    if (flags & 8) {
+    if (flags & SMEM_FLAG_ZEROMEMORY) {
       SMemZero(pMemory, bytes);
       return pMemory;
     }
@@ -1429,7 +1449,7 @@ static uint32_t * __stdcall SatisfyReAllocRequest(int * lockedhandle, HEAP * hea
     uint32_t nOldSize;
     GetBlockDataAndSize(blockptr, (uint8_t*)ptr, (int*)&nOldSize, &nHeaderOffset);
     void* pNewObject = nullptr;
-    if (!(blockptr->flags & 4)) {
+    if (!(blockptr->flags & BF_LARGEALLOC)) {
       if (bytes < nOldSize) {
         ShrinkBlock(blockptr, nOldSize, bytes, heapptr);
         pNewObject = ptr;
@@ -1455,7 +1475,7 @@ static uint32_t * __stdcall SatisfyReAllocRequest(int * lockedhandle, HEAP * hea
     }
 
     if (bytes > nOldSize) {
-      if (flags & 8) {
+      if (flags & SMEM_FLAG_ZEROMEMORY) {
         SMemZero((char*)pNewObject + nOldSize, bytes - nOldSize);
         return (uint32_t*)pNewObject;
       }
@@ -1474,7 +1494,7 @@ void * __stdcall SMemAlloc(uint32_t bytes, char * filename, uint32_t linenumber,
                          Call as stdcall, not cdecl. */ if (!s_initialized) {
       SMemInitialize();
       if (!s_initialized) {
-        FatalError(0x8510007d, (char*)"SMemAlloc()", -1);
+        FatalError(STORM_ERROR_MEMORY_MANAGER_INACTIVE, (char*)"SMemAlloc()", SERR_LINECODE_FUNCTION);
       }
     }
 
@@ -1482,7 +1502,7 @@ void * __stdcall SMemAlloc(uint32_t bytes, char * filename, uint32_t linenumber,
     int nLockedBucket;
     pHeap = FindHeapByHash(&nLockedBucket, 0, nHeapId);
     if (!pHeap) {
-      pHeap = AllocateHeap(filename, linenumber, nHeapId, nHeapId & 0xff, 0x1000, 0x1000, 0x10000);
+      pHeap = AllocateHeap(filename, linenumber, nHeapId, nHeapId & 0xff, PAGESIZE, PAGESIZE, RESERVESIZE);
     }
 
     pMemory = SatisfyAllocRequest(pHeap, flags, bytes, &nLockedBucket);
@@ -1502,7 +1522,7 @@ BOOL __stdcall DumpState(pfnSMemDumpCallback pfnCallback, void * pCallbackArg) {
     if (!s_initialized) {
       SMemInitialize();
       if (!s_initialized) {
-        Warning((char*)"SMemDumpState()", -1, 0x8510007d);
+        Warning((char*)"SMemDumpState()", SERR_LINECODE_FUNCTION, STORM_ERROR_MEMORY_MANAGER_INACTIVE);
         return 0;
       }
     }
@@ -1527,7 +1547,7 @@ uint32_t * __stdcall SMemHeapAlloc(HSHEAP handle, uint32_t flags, uint32_t bytes
     if (!s_initialized) {
       SMemInitialize();
       if (!s_initialized) {
-        FatalError(0x8510007d, (char*)"SMemHeapAlloc()", -1);
+        FatalError(STORM_ERROR_MEMORY_MANAGER_INACTIVE, (char*)"SMemHeapAlloc()", SERR_LINECODE_FUNCTION);
       }
     }
 
@@ -1543,7 +1563,7 @@ uint32_t * __stdcall SMemHeapAlloc(HSHEAP handle, uint32_t flags, uint32_t bytes
       }
       if (!pHeap) {
         LeaveCriticalSection(&s_critsect[nSlot]);
-        FatalError(6, (char*)"SMemHeapAlloc()", -1);
+        FatalError(6, (char*)"SMemHeapAlloc()", SERR_LINECODE_FUNCTION);
       }
     }
 
@@ -1565,7 +1585,7 @@ uint32_t * __stdcall SMemHeapReAlloc(uint32_t nHeapId, uint32_t flags, uint32_t 
     if (!s_initialized) {
       SMemInitialize();
       if (!s_initialized) {
-        FatalError(0x8510007d, (char*)"SMemHeapReAlloc()", -1);
+        FatalError(STORM_ERROR_MEMORY_MANAGER_INACTIVE, (char*)"SMemHeapReAlloc()", SERR_LINECODE_FUNCTION);
       }
     }
 
@@ -1605,7 +1625,7 @@ void * __stdcall SMemReAlloc(void * ptr, uint32_t bytes, char * filename, int32_
     if (!s_initialized) {
       SMemInitialize();
       if (!s_initialized) {
-        FatalError(0x8510007d, (char*)"SMemReAlloc()", -1);
+        FatalError(STORM_ERROR_MEMORY_MANAGER_INACTIVE, (char*)"SMemReAlloc()", SERR_LINECODE_FUNCTION);
       }
     }
 
