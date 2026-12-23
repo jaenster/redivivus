@@ -122,7 +122,7 @@ Choice Select(::SGAMEDATA * pGame, UNIT * pBaal, const Anchor & a) {
         for (; pNode; pNode = pNode->pPrev) {
             UNIT * p = pNode->hUnit;
             int n;
-            if (bHead && (UnitGetMode(p) == eD2PlayerAnimMode_ns::Dead || UnitGetMode(p) == 0)) {
+            if (bHead && (UnitGetMode(p) == PMODE_DEAD || UnitGetMode(p) == 0)) {
                 n = 0;
             } else {
                 n = Risk(pBaal, p, a);

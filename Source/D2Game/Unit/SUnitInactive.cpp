@@ -678,7 +678,7 @@ static void __stdcall sDeactivateMonster(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       }
     }
 
-    if (UnitGetMode(pUnit) == eD2MonsterAnimMode_ns::Dead || UnitGetMode(pUnit) == eD2MonsterAnimMode_ns::Death) {
+    if (UnitGetMode(pUnit) == MMODE_DEAD || UnitGetMode(pUnit) == MMODE_DEATH) {
       pInactiveRec->nTypeFlags |= 4;
     }
 
@@ -728,10 +728,10 @@ static void __stdcall sRoomInitMonsters(::SGAMEDATA * pGame, ROOM * pRoom) {
       const int32_t nClassId = pRecord->nClassId;
       const int32_t nX = pRecord->nPosX;
       const int32_t nY = pRecord->nPosY;
-      eD2MonsterAnimMode eMode = eD2MonsterAnimMode_ns::Neutral;
+      eD2MonsterAnimMode eMode = MMODE_NEUTRAL;
       const uint32_t nTypeFlags = pRecord->nTypeFlags;
       if (nTypeFlags & 4) {
-        eMode = eD2MonsterAnimMode_ns::Dead;
+        eMode = MMODE_DEAD;
       } else if (bSealsActivated && nClassId != MonsterUnitDiablo) {
         goto free_record;
       }
@@ -852,7 +852,7 @@ static void __stdcall sRoomInitMonsters(::SGAMEDATA * pGame, ROOM * pRoom) {
 
         const eD2LevelId eRecordLevel = (eD2LevelId)pRecord->eLevelId;
         const eD2LevelId eRoomLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-        D2Game::Monster::MonsterRegion::UpdateMonsterRegion(pGame->pMonsterRegion, eRecordLevel, eRoomLevel, eOldAlign, eMode == eD2MonsterAnimMode_ns::Dead, pRecord->nTypeFlags & 0x40, pMonster);
+        D2Game::Monster::MonsterRegion::UpdateMonsterRegion(pGame->pMonsterRegion, eRecordLevel, eRoomLevel, eOldAlign, eMode == MMODE_DEAD, pRecord->nTypeFlags & 0x40, pMonster);
       }
 
 free_record:
@@ -952,11 +952,11 @@ void __fastcall RoomInit(::SGAMEDATA * pGame, ROOM * pRoom) {
                 pUnit->eUnitFlags |= UNITFLAG_INITSEEDSET;
                 switch (nUnitType) {
                     case UNIT_PLAYER:
-                        if (pRecord->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Dead) {
+                        if (pRecord->eAnimMode.ePlayerMode != PMODE_DEAD) {
                             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x156);
                             exit(-1);
                         }
-                        D2Common::Units::ChangeAnimMode(pUnit, eD2PlayerAnimMode_ns::Dead);
+                        D2Common::Units::ChangeAnimMode(pUnit, PMODE_DEAD);
                         break;
                     case UNIT_OBJECT:
                         pUnit->uTypeData.pUnitDataObject->nShrineId = pRecord->nShrineId;
@@ -1004,8 +1004,8 @@ void __fastcall RoomInit(::SGAMEDATA * pGame, ROOM * pRoom) {
                                     nStage = nMaxStage;
                                 }
                                 pUnit->eAnimMode.eObjectMode = Objects::ObjectRegenerateModes() - nStage / pObjectsTxt->Param[2];
-                                if (UnitGetMode(pUnit) > eD2ObjectAnimMode_ns::Opened) {
-                                    pUnit->eAnimMode.eObjectMode = eD2ObjectAnimMode_ns::Neutral;
+                                if (UnitGetMode(pUnit) > OBJECT_MODE_OPENED) {
+                                    pUnit->eAnimMode.eObjectMode = OBJECT_MODE_NEUTRAL;
                                     pUnit->uTypeData.pUnitDataObject->nShrineId = nMaxStage;
                                     break;
                                 }
@@ -1104,8 +1104,8 @@ static void __stdcall sSaveInactiveUnit(::SGAMEDATA * pGame, ::UNIT * pUnit) {
 
       case UNIT_OBJECT: {
         D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(UnitGetClass(pUnit));
-        if (UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Neutral && !pObjectsTxt->CycleAnim[1] && pObjectsTxt->Mode[2]) {
-          pUnit->eAnimMode.ePlayerMode = Walk;
+        if (UnitGetMode(pUnit) == PMODE_NEUTRAL && !pObjectsTxt->CycleAnim[1] && pObjectsTxt->Mode[2]) {
+          pUnit->eAnimMode.ePlayerMode = MMODE_WALK;
         }
 
         pRecord->eAnimMode = pUnit->eAnimMode;
@@ -1249,7 +1249,7 @@ static void __stdcall sProcessDeadOrInactiveMonster(::SGAMEDATA * pGame, ::UNIT 
     if (pUnit->eUnitFlags & UNITFLAG_ISRESURRECT) {
       bShouldSave = TRUE;
     }
-    if (eAnimMode == Kick) {
+    if (eAnimMode == PMODE_KICK) {
       if (pUnitRoom) {
         pRoomSeed = &pUnitRoom->sSeed;
       } else {
@@ -1359,7 +1359,7 @@ void __fastcall SaveOrFreeUnit(::SGAMEDATA * pGame, ::UNIT * pUnit) {
         if (!pObjectTxt->Restore || (byFlags = SUnit::GetSparklyChestFlag(pUnit) , (byFlags & 2) != 0)) {
           bShouldSave = 0;
         }
-        if (pObjectTxt->RestoreVirgins && UnitGetMode(pUnit) != Death) {
+        if (pObjectTxt->RestoreVirgins && UnitGetMode(pUnit) != MMODE_DEATH) {
           bShouldSave = 0;
         }
 

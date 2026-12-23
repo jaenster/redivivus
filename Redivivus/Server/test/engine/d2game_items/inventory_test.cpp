@@ -44,14 +44,14 @@ TEST_CASE("d2game items: starter items follow the charstats.txt item columns") {
                 // A beltable item (potions) goes to the belt while it has room, then to the grid; an
                 // item with a body location is worn there.
                 if (CItems::GetTxtItemTypesBeltable(pItem)) {
-                    CHECK((ModeOf(pItem) == eD2ItemAnimMode_ns::Belt || ModeOf(pItem) == eD2ItemAnimMode_ns::Container));
-                    nBelt += ModeOf(pItem) == eD2ItemAnimMode_ns::Belt;
-                    nBeltableInGrid += ModeOf(pItem) == eD2ItemAnimMode_ns::Container;
+                    CHECK((ModeOf(pItem) == ITEM_MODE_INVBELT || ModeOf(pItem) == ITEM_MODE_INVGRID));
+                    nBelt += ModeOf(pItem) == ITEM_MODE_INVBELT;
+                    nBeltableInGrid += ModeOf(pItem) == ITEM_MODE_INVGRID;
                 } else if (tItem.nBodyLoc) {
-                    CHECK(ModeOf(pItem) == eD2ItemAnimMode_ns::Equipment);
+                    CHECK(ModeOf(pItem) == ITEM_MODE_INVBODY);
                     CHECK((int)CItems::GetBodyLocation(pItem) == tItem.nBodyLoc);
                 } else {
-                    CHECK(ModeOf(pItem) == eD2ItemAnimMode_ns::Container);
+                    CHECK(ModeOf(pItem) == ITEM_MODE_INVGRID);
                 }
                 CHECK(CItems::CheckItemFlag(pItem, ITEM_FLAG_BEGINNER, __LINE__, (char *)__FILE__));
             }
@@ -72,17 +72,17 @@ TEST_CASE("d2game items: a ground item goes to the cursor, then to the grid cell
     REQUIRE(tHero.pPlayer != nullptr);
     UNIT * pItem = GroundItem("hax");  // hand axe, 1x3
     REQUIRE(pItem != nullptr);
-    CHECK(ModeOf(pItem) == eD2ItemAnimMode_ns::Ground);
+    CHECK(ModeOf(pItem) == ITEM_MODE_GROUND);
     REQUIRE(PickUp(tHero.pPlayer, pItem));
-    CHECK(ModeOf(pItem) == eD2ItemAnimMode_ns::Cursor);
+    CHECK(ModeOf(pItem) == ITEM_MODE_HAND);
     // A second pick-up with the cursor full does nothing.
     UNIT * pOther = GroundItem("cap");
     REQUIRE(pOther != nullptr);
     CHECK_FALSE(PickUp(tHero.pPlayer, pOther));
-    CHECK(ModeOf(pOther) == eD2ItemAnimMode_ns::Ground);
+    CHECK(ModeOf(pOther) == ITEM_MODE_GROUND);
 
     REQUIRE(ToGrid(tHero.pPlayer, pItem, 3, 1));
-    CHECK(ModeOf(pItem) == eD2ItemAnimMode_ns::Container);
+    CHECK(ModeOf(pItem) == ITEM_MODE_INVGRID);
     CHECK(GridX(pItem) == 3);
     CHECK(GridY(pItem) == 1);
     CHECK(Inv::INVENTORYGetHandItem(InvOf(tHero.pPlayer)) == nullptr);

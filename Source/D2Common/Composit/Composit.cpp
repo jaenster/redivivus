@@ -446,7 +446,7 @@ void __stdcall BuildCofPath(UNIT * pUnit, uint32_t nPlrClass, uint32_t nItemCode
         tType.dwToken = *(uint32_t*)DATATBLS::TokTbls::TxtGetPlrTypeModeLine(nPlrClass, 0)->szToken;
         tMode.dwToken = *(uint32_t*)DATATBLS::TokTbls::TxtGetPlrTypeModeLine(nItemCode, 1)->szToken;
         if (bSpecialHandling) {
-          if (nItemCode != eD2PlayerAnimMode_ns::Death && nItemCode != eD2PlayerAnimMode_ns::Dead) {
+          if (nItemCode != PMODE_DEATH && nItemCode != PMODE_DEAD) {
             int32_t nWeaponClassIndex;
             *pOutWeaponClass = ResolveWeaponClass(pUnit, UNIT_PLAYER, nPlrClass, nItemCode, pInventory, &nWeaponClassIndex);
           } else {
@@ -460,7 +460,7 @@ void __stdcall BuildCofPath(UNIT * pUnit, uint32_t nPlrClass, uint32_t nItemCode
           }
         }
 
-        if (nItemCode == eD2PlayerAnimMode_ns::Throw && *pOutWeaponClass != 0x20736831 && *pOutWeaponClass != 0x20746831 && *pOutWeaponClass != 0x20736a31 && *pOutWeaponClass != 0x20746a31 && *pOutWeaponClass != 0x20737331 && *pOutWeaponClass != 0x20747331) {
+        if (nItemCode == PMODE_THROW && *pOutWeaponClass != 0x20736831 && *pOutWeaponClass != 0x20746831 && *pOutWeaponClass != 0x20736a31 && *pOutWeaponClass != 0x20746a31 && *pOutWeaponClass != 0x20737331 && *pOutWeaponClass != 0x20747331) {
           *pOutWeaponClass = 0x20687468;
         }
 
@@ -478,7 +478,7 @@ void __stdcall BuildCofPath(UNIT * pUnit, uint32_t nPlrClass, uint32_t nItemCode
 
         tType.dwToken = *(uint32_t*)pMonStatsTxt->Code;
         tMode.dwToken = *(uint32_t*)DATATBLS::TokTbls::TxtGetMonModeLine(nItemCode, 1)->token;
-        if (nItemCode != eD2MonsterAnimMode_ns::Death && nItemCode != eD2MonsterAnimMode_ns::Dead) {
+        if (nItemCode != MMODE_DEATH && nItemCode != MMODE_DEAD) {
           int32_t nWeaponClassIndex;
           *pOutWeaponClass = ResolveWeaponClass(pUnit, UNIT_MONSTER, nPlrClass, nItemCode, pInventory, &nWeaponClassIndex);
         } else if (DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(nPlrClass, compositeDeath)) {

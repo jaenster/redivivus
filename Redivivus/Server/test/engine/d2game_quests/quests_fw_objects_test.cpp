@@ -214,7 +214,7 @@ TEST_CASE("quests: framework DispatchObjectEvent routes each object class to its
         pA4Q3->bSetupUpdateFlag = 1;
         pA4Q3->bDropActive = 0;
         Q::DispatchObjectEvent(pGame, pForge);
-        CHECK(Mode(pForge) == eD2ObjectAnimMode_ns::Special2);
+        CHECK(Mode(pForge) == OBJECT_MODE_SPECIAL1);
     }
 
     // 0x1da, an Ancients' statue (A5Q5 SpawnAncientTimer): with three spawned nothing more; else
@@ -455,7 +455,7 @@ TEST_CASE("quests: framework the object inits set their objects from the quest, 
         Units::ChangeAnimMode(pChest, 0);
         pChest->eUnitFlags |= UNITFLAG_TARGETABLE;
         CHECK(Q::OpenQuestChest(&tOperate) == 1);
-        CHECK(Mode(pChest) == (pTxt->Mode[1] ? (uint32_t)Operating : (uint32_t)Opened));
+        CHECK(Mode(pChest) == (pTxt->Mode[1] ? (uint32_t)OBJECT_MODE_OPERATING : (uint32_t)OBJECT_MODE_OPENED));
         CHECK((pChest->eUnitFlags & UNITFLAG_TARGETABLE) == 0);
         if (pTxt->Mode[1]) {
             // SetEvent moves a frame not after the current one to the next frame.
@@ -615,7 +615,7 @@ TEST_CASE("quests: framework RemoveQuestItemFromPlayer takes an equipped item of
     UNIT * pWorn = nullptr;
     for (UNIT * p = D2Common::INVENTORY::Inventory::GetFirstItem(tPlayer.pUnit->pInventory); p;
          p = D2Common::INVENTORY::Inventory::GetNextItem(p)) {
-        if (UnitGetMode(p) == eD2ItemAnimMode_ns::Equipment) {
+        if (UnitGetMode(p) == ITEM_MODE_INVBODY) {
             pWorn = p;
             break;
         }
@@ -625,5 +625,5 @@ TEST_CASE("quests: framework RemoveQuestItemFromPlayer takes an equipped item of
     REQUIRE(D2Game::ITEMS::Items::Drop::HasQuestItem(pGame, tPlayer.pUnit, nCode) == pWorn);
     Q::RemoveQuestItemFromPlayer(pGame, tPlayer.pUnit, nCode);
     UNIT * pAfter = D2Game::ITEMS::Items::Drop::HasQuestItem(pGame, tPlayer.pUnit, nCode);
-    CHECK((pAfter == nullptr || UnitGetMode(pAfter) != eD2ItemAnimMode_ns::Equipment));
+    CHECK((pAfter == nullptr || UnitGetMode(pAfter) != ITEM_MODE_INVBODY));
 }

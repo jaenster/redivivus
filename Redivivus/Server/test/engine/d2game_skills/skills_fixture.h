@@ -189,10 +189,10 @@ inline UNIT * SpawnCorpse(UNIT * pNear, UNIT * pKiller, int nClass, int nDx, int
         return nullptr;
     }
     D2Game::UNIT::SUnitDmg::KillMonster(Game(), pMonster, pKiller, 1);
-    for (int i = 0; i < 60 && pMonster->eAnimMode.eMonsterMode != eD2MonsterAnimMode_ns::Dead; i++) {
+    for (int i = 0; i < 60 && pMonster->eAnimMode.eMonsterMode != MMODE_DEAD; i++) {
         d2game_units::Tick(1);
     }
-    return pMonster->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Dead ? pMonster : nullptr;
+    return pMonster->eAnimMode.eMonsterMode == MMODE_DEAD ? pMonster : nullptr;
 }
 
 // A new item of szCode dropped on the ground beside pNear.

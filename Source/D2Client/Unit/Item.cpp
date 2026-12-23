@@ -742,14 +742,14 @@ void __fastcall SetAnimModeAndPlace(::UNIT * pUnit, ROOM * pRoom, int32_t nX, in
     if (nAnimMode >= 7) {
       return;
     }
-    if ((UnitGetMode(pUnit) == TownNeutral || UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Run) && nAnimMode != 5 && nAnimMode != 3) {
+    if ((UnitGetMode(pUnit) == PMODE_TOWNNEUTRAL || UnitGetMode(pUnit) == PMODE_RUN) && nAnimMode != 5 && nAnimMode != 3) {
       D2Common::Units::RemoveCollisionVector(pUnit);
     }
 
     pUnit->eAnimMode.ePlayerMode = nAnimMode;
     D2Common::Unit::DrlgRoomClearUnitRoomLink(pUnit);
     switch (UnitGetMode(pUnit)) {
-      case TownNeutral:
+      case PMODE_TOWNNEUTRAL:
         D2Common::Units::InitStaticPath(pUnit, pRoom, nX, nY);
       D2Common::Units::BlockCollisionPath(pUnit, pRoom, nX, nY);
       D2Common::Unit::DrlgRoomAddUnitToRoom(pUnit, pRoom);
@@ -759,22 +759,22 @@ void __fastcall SetAnimModeAndPlace(::UNIT * pUnit, ROOM * pRoom, int32_t nX, in
       break;
       default:
         return;
-      case eD2PlayerAnimMode_ns::Run:
+      case PMODE_RUN:
         D2Common::Units::InitStaticPath(pUnit, pRoom, nX, nY);
       D2Common::Units::BlockCollisionPath(pUnit, pRoom, nX, nY);
       D2Common::Unit::DrlgRoomAddUnitToRoom(pUnit, pRoom);
       pUnit->eUnitFlags |= UNITFLAG_TARGETABLE;
       D2Common::Units::InitAnimMode(pUnit);
       break;
-      case eD2PlayerAnimMode_ns::GetHit:
+      case PMODE_GETHIT:
         Sound::SoundPlaySound(SOUND_ITEM_WAND, nullptr, 0, 0, 0);
-      case Death:
+      case MMODE_DEATH:
 
-      case eD2PlayerAnimMode_ns::Neutral:
+      case PMODE_NEUTRAL:
 
-      case Walk:
+      case MMODE_WALK:
 
-      case TownWalk:
+      case PMODE_TOWNWALK:
         pUnit->eUnitFlags &= ~UNITFLAG_TARGETABLE;
       break;
     }
@@ -832,16 +832,16 @@ void __fastcall UpdateItemAnimation(::UNIT * pUnit) {
     {
       uint32_t bAtEndOfCycle;
       switch (UnitGetMode(pUnit)) {
-        case TownNeutral:
+        case PMODE_TOWNNEUTRAL:
           bAtEndOfCycle = D2Common::Units::IsAtEndOfFrameCycle(pUnit);
         if (bAtEndOfCycle) {
-          pUnit->eAnimMode.ePlayerMode = eD2PlayerAnimMode_ns::Run;
+          pUnit->eAnimMode.ePlayerMode = PMODE_RUN;
           break;
         }
 
         D2Common::Units::UpdateFrame(pUnit);
         return;
-        case eD2PlayerAnimMode_ns::Run:
+        case PMODE_RUN:
           pUnit->eUnitFlags |= UNITFLAG_TARGETABLE;
         bHasOverlay = Engine::Gfx::HasOverlayOfType(pUnit, 0x46);
         if (bHasOverlay) {
@@ -849,15 +849,15 @@ void __fastcall UpdateItemAnimation(::UNIT * pUnit) {
         }
 
         break;
-        case Death:
+        case MMODE_DEATH:
 
-        case eD2PlayerAnimMode_ns::Neutral:
+        case PMODE_NEUTRAL:
 
-        case Walk:
+        case MMODE_WALK:
 
-        case eD2PlayerAnimMode_ns::GetHit:
+        case PMODE_GETHIT:
 
-        case TownWalk:
+        case PMODE_TOWNWALK:
           pUnit->eUnitFlags &= ~UNITFLAG_TARGETABLE;
         return;
         default:
@@ -1425,7 +1425,7 @@ void __fastcall HandleItemAddToGround(uint8_t * pBytes) {
     }
 
     RemoveUninterruptableState(pItem);
-    if (UnitGetMode(pItem) != Ground) {
+    if (UnitGetMode(pItem) != ITEM_MODE_GROUND) {
       return;
     }
 
@@ -1491,7 +1491,7 @@ void __fastcall HandleItemDroppedToGround(uint8_t * pBytes) {
     }
 
     RemoveUninterruptableState(pItem);
-    sDropItemToGroundWithMode(pItem, stItemDetails.x, stItemDetails.y, eD2ItemAnimMode_ns::Dropped, 1, stItemDetails.nInvPage);
+    sDropItemToGroundWithMode(pItem, stItemDetails.x, stItemDetails.y, ITEM_MODE_FLIPPY, 1, stItemDetails.nInvPage);
 }
 
 // Client-side handler that drops an item to the ground from a packet. Extracts item details from the packet body via ExtractItemDetails, then locates the existing item unit. If the item was equipped on the local player it is unequipped: swaps the primary weapon, clears GFX mode flags for its body location, and runs the full equip-requirement recalc loop over the 11 body slots (disable items failing requirements, re-equip qualifying ones up to 100 passes, re-apply set-item bonuses), reloading the unit mode COF. Removes the old item from the server object table, then creates the ground item from the packet (sCreateItemFromGroundPacket) and clears its uninterruptable state. Halts via Fog ErrorManager on inconsistent state.
@@ -1511,12 +1511,12 @@ void __fastcall HandleItemOnGround(uint8_t * pBuffer) {
     /* Remove item from player if found */ if (pItem) {
       EINVBODYLOC eBodyLoc;
       switch (UnitGetMode(pItem)) {
-        case Container:
+        case ITEM_MODE_INVGRID:
           {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x3fd);
             exit(-1);
           }
-        case Equipment:
+        case ITEM_MODE_INVBODY:
           {
             pUnit = Player::GetPlayerUnitUI();
             if (!pUnit) {
@@ -1889,7 +1889,7 @@ void __fastcall HandleItemIndirectSwapBodyItem(uint8_t * pBytes) {
           gnWeaponHandClassId_Left = 0;
         }
 
-        sDropItemToGroundWithMode(pOpposite, 0, 0, eD2ItemAnimMode_ns::Cursor, 0, stItemDetails.nInvPage);
+        sDropItemToGroundWithMode(pOpposite, 0, 0, ITEM_MODE_HAND, 0, stItemDetails.nInvPage);
         D2Common::ITEMS::Items::SetBodyLoc(pOpposite, INVBODYLOC_NONE);
         D2Common::INVENTORY::Inventory::SetCursorItem(pInventory, pOpposite);
         Cursor::ItemSetItemOnHand(D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory));
@@ -2486,11 +2486,11 @@ void __fastcall HandleItemSwapInContainer(uint8_t * pPacket) {
     if (!pFoundItem) {
       return;
     }
-    if (UnitGetMode(pFoundItem) == Death) {
+    if (UnitGetMode(pFoundItem) == MMODE_DEATH) {
       sHandleSwapContainerOldItem(pPacket, &stItemDetails);
       return;
     }
-    if (UnitGetMode(pFoundItem) != eD2PlayerAnimMode_ns::GetHit) {
+    if (UnitGetMode(pFoundItem) != PMODE_GETHIT) {
       return;
     }
 
@@ -2704,11 +2704,11 @@ void __fastcall HandleItemSwapInBelt(uint8_t * pBytes) {
     if (!pFoundItem) {
       return;
     }
-    if (UnitGetMode(pFoundItem) == Walk) {
+    if (UnitGetMode(pFoundItem) == MMODE_WALK) {
       HandleSwapBeltOldItem(pBytes, &stItemDetails);
       return;
     }
-    if (UnitGetMode(pFoundItem) != eD2PlayerAnimMode_ns::GetHit) {
+    if (UnitGetMode(pFoundItem) != PMODE_GETHIT) {
       return;
     }
 

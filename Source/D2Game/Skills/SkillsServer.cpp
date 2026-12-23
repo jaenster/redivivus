@@ -552,17 +552,17 @@ uint32_t __fastcall CheckTargetFlags(::UNIT * pUnit, ::UNIT * pUnit2, uint32_t n
         }
       eAnimMode = UnitGetMode(pUnit2);
       if (nTargetFlags & 0x1000) {
-        bFlagCheck = eAnimMode == eD2PlayerAnimMode_ns::Dead;
+        bFlagCheck = eAnimMode == PMODE_DEAD;
         if (!bFlagCheck) {
           return 0;
         }
 
         break;
       }
-      if (eAnimMode == eD2PlayerAnimMode_ns::Dead) {
+      if (eAnimMode == PMODE_DEAD) {
         return 0;
       }
-      if (eAnimMode == Death) {
+      if (eAnimMode == MMODE_DEATH) {
         return 0;
       }
 
@@ -575,14 +575,14 @@ uint32_t __fastcall CheckTargetFlags(::UNIT * pUnit, ::UNIT * pUnit2, uint32_t n
         }
       eAnimMode = UnitGetMode(pUnit2);
       if (nTargetFlags & 0x1000) {
-        if (eAnimMode != Kick) {
+        if (eAnimMode != PMODE_KICK) {
           return 0;
         }
       } else {
-        if (eAnimMode == Kick) {
+        if (eAnimMode == PMODE_KICK) {
           return 0;
         }
-        if (eAnimMode == Death) {
+        if (eAnimMode == MMODE_DEATH) {
           return 0;
         }
       }
@@ -1712,7 +1712,7 @@ static BOOL __stdcall sCheckSkillTarget(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2
 
     if (!FlagBit_D2UnitStrc_eUnitFlags_1(pTarget)) {
       D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, nullptr);
-    } else if (UnitGetType(pTarget) == UNIT_MONSTER && UnitGetMode(pTarget) == eD2MonsterAnimMode_ns::Dead) {
+    } else if (UnitGetType(pTarget) == UNIT_MONSTER && UnitGetMode(pTarget) == MMODE_DEAD) {
       if (!(pSkillTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
         D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, nullptr);
       }
@@ -2798,7 +2798,7 @@ BOOL __fastcall ForceAttackTarget(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * 
           }
         case UNIT_MONSTER:
           {
-            Monster::MonsterMode::MonmodeInitModeChange(pUnit, eD2MonsterAnimMode_ns::Attack1, &sKillData);
+            Monster::MonsterMode::MonmodeInitModeChange(pUnit, MMODE_ATTACK1, &sKillData);
             sKillData.pTargetUnit = pTarget;
             Monster::MonsterMode::ExecuteLifecycleTransition(pGame, &sKillData, 1);
             return 1;
@@ -3885,7 +3885,7 @@ int32_t __fastcall SpawnMissileFunc(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skil
         if (!pRoom || D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom)) {
           D2Common::Units::SetCurrentSkill(pUnit, nullptr);
           if (UnitGetType(pUnit) == UNIT_PLAYER) {
-            PLAYER::PlayerModes::PlrModesMoveToLocation(pGame, pUnit, nullptr, eD2PlayerAnimMode_ns::TownNeutral, 0, 0, 1);
+            PLAYER::PlayerModes::PlrModesMoveToLocation(pGame, pUnit, nullptr, PMODE_TOWNNEUTRAL, 0, 0, 1);
           }
 
           return 0;
@@ -3960,7 +3960,7 @@ int32_t __fastcall SpawnMissileFunc(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skil
 
       const int32_t nDelay = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->delay, eSkill, nSkillLvl);
       if (nDelay > 0 && UnitGetType(pUnit) == UNIT_PLAYER) {
-        if (pSkillsTxt->anim == eD2PlayerAnimMode_ns::Sequence) {
+        if (pSkillsTxt->anim == PMODE_SEQUENCE) {
           if (!(pUnit->nSeqFrame & 0xffffff00U)) {
             sSetTimeoutEffect(pGame, nDelay, pUnit);
           }
@@ -4347,7 +4347,7 @@ void __fastcall ApplyStunState(::SGAMEDATA * pGame, ::UNIT * pAttacker, ::UNIT *
       GAME::Event::SetEvent(pGame, pUnit, 0xc, pExtendedExpiryFrame, 0, 0);
     }
 
-    Monster::MonsterMode::MonmodeInitModeChange(pUnit, eD2MonsterAnimMode_ns::Neutral, &sMonsterKill);
+    Monster::MonsterMode::MonmodeInitModeChange(pUnit, MMODE_NEUTRAL, &sMonsterKill);
     Monster::MonsterMode::ExecuteLifecycleTransition(pGame, &sMonsterKill, 1);
     pUnit->eUnitFlags &= ~UNITFLAG_DOUPDATE;
 }

@@ -92,7 +92,7 @@ TEST_CASE("unitgame: a live monster saved with its room returns with its GUID, p
     CHECK(Stat(pBack, UNITSTAT_maxhp) == nMaxHp);
     CHECK(Stat(pBack, UNITSTAT_hitpoints) == nHp);
     CHECK((pBack->eUnitFlags & UNITFLAG_ISRESURRECT) != 0);
-    CHECK(pBack->eAnimMode.eMonsterMode != eD2MonsterAnimMode_ns::Dead);
+    CHECK(pBack->eAnimMode.eMonsterMode != MMODE_DEAD);
 
     // The room's record is consumed: a second RoomInit brings no second copy.
     tScope.FreeAdded();
@@ -138,13 +138,13 @@ TEST_CASE("unitgame: a killed monster is remembered as a corpse and comes back d
     D2Game::UNIT::SUnitDmg::KillMonster(pWorld->pGame, pMon, nullptr, 1);
     pMon = Monster(nGuid);
     REQUIRE(pMon != nullptr);
-    CHECK(pMon->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Death);
+    CHECK(pMon->eAnimMode.eMonsterMode == MMODE_DEATH);
     // CheckDeadMonsterAtCoords finds the live corpse first ...
     CHECK(Inactive::CheckDeadMonsterAtCoords(pWorld->pGame, pRoom, nX, nY, kSkeleton));
     CHECK_FALSE(Inactive::CheckDeadMonsterAtCoords(pWorld->pGame, pRoom, nX, nY, kSkeleton + 1));
     // ... killing a dead monster again does nothing (KillMonster returns on Death).
     D2Game::UNIT::SUnitDmg::KillMonster(pWorld->pGame, pMon, nullptr, 1);
-    CHECK(pMon->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Death);
+    CHECK(pMon->eAnimMode.eMonsterMode == MMODE_DEATH);
 
     Inactive::SaveOrFreeUnit(pWorld->pGame, pMon);
     CHECK(Monster(nGuid) == nullptr);
@@ -162,7 +162,7 @@ TEST_CASE("unitgame: a killed monster is remembered as a corpse and comes back d
     Inactive::RoomInit(pWorld->pGame, pRoom);
     UNIT * pBack = Monster(nGuid);
     REQUIRE(pBack != nullptr);
-    CHECK(pBack->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Dead);
+    CHECK(pBack->eAnimMode.eMonsterMode == MMODE_DEAD);
     tScope.FreeAdded();
     CHECK_FALSE(Inactive::CheckDeadMonsterAtCoords(pWorld->pGame, pRoom, tCoords.nBackCornerGameX, tCoords.nBackCornerGameY, kSkeleton));
 }

@@ -206,7 +206,7 @@ TEST_CASE("quests: A1Q4 the fifth stone finds StoneLambda in the rooms when no t
     ScopedUnit tLambda(tPlayer, 21, 2, 3);  // objects.txt 21 StoneLambda (0x15)
     ScopedUnit tAlpha(tPlayer, 17, 5, 3);   // objects.txt 17 StoneAlpha
     REQUIRE((tLambda.Get() && tAlpha.Get()));
-    REQUIRE(UnitGetMode(tAlpha.Get()) == eD2ObjectAnimMode_ns::Neutral);
+    REQUIRE(UnitGetMode(tAlpha.Get()) == OBJECT_MODE_NEUTRAL);
     D2QuestDataStrc * pQuest = Quest(tPlayer.pGame, QUESTINT_TheSearchForCain);
     D2QuestDataA1Q4Strc * pBlock = pQuest->pQuestSpecificData.pA1Q4;
     // the stone order overlays the block start: int16 aStones[5] at +0, u16 index at +0xc, GUIDs at +0x10
@@ -235,7 +235,7 @@ TEST_CASE("quests: A1Q4 the fifth stone finds StoneLambda in the rooms when no t
     CHECK((uint32_t)aGuids[4] == tAlpha.Guid());
     CHECK(pBlock->sSub.bStoneSequenceComplete == 1);
     CHECK(pBlock->sSub.nRewardRetryCount == 2);
-    CHECK(UnitGetMode(tAlpha.Get()) == eD2ObjectAnimMode_ns::Operating);
+    CHECK(UnitGetMode(tAlpha.Get()) == OBJECT_MODE_OPERATING);
     CHECK_FALSE(HasItem(tPlayer, d2game_quests_a1::kDecipheredScroll));
     // Lambda found by the room walk: the Cairnstones missile goes up beside it
     CHECK(tSpawn.AddedOfClass(UNIT_MISSILE, MISSILE_Cairnstones) == 1);

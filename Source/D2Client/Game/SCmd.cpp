@@ -2008,8 +2008,8 @@ static void __stdcall sHandleStatChangeEffect(::UNIT * pUnit, eD2UnitStat eUnitS
 
     switch (eUnitStat) {
       case UNITSTAT_hitpoints:
-        if (nValue && UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Dead) {
-          UNIT::UnitMode::SetAnimMode(pUnit, TownNeutral);
+        if (nValue && UnitGetMode(pUnit) == PMODE_DEAD) {
+          UNIT::UnitMode::SetAnimMode(pUnit, PMODE_TOWNNEUTRAL);
           UNIT::CUnit::ClearDeadSetAttackable(pUnit);
           return;
         }
@@ -2266,11 +2266,11 @@ void __fastcall SCmdPlayerCommonStatChangeBig(char * pBytes) {
     }
 
     UNIT::Path::MoveUnitToPoint(pUnit, sDecoded.nX, sDecoded.nY, 0, (uint16_t)(sDecoded.nX + nDeltaX), (uint16_t)(sDecoded.nY + nDeltaY));
-    if (!(nHitpoints && UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Dead)) {
+    if (!(nHitpoints && UnitGetMode(pUnit) == PMODE_DEAD)) {
       return;
     }
 
-    UNIT::UnitMode::SetAnimMode(pUnit, TownNeutral);
+    UNIT::UnitMode::SetAnimMode(pUnit, PMODE_TOWNNEUTRAL);
     UNIT::CUnit::ClearDeadSetAttackable(pUnit);
 }
 
@@ -2319,8 +2319,8 @@ void __fastcall SCmdPlayerCommonStatChangeMedium(char * pBytes) {
     }
 
     UNIT::Path::MoveUnitToPoint(pUnit, sDecoded.nX, sDecoded.nY, 0, (uint16_t)(sDecoded.nX + nDeltaX), (uint16_t)(sDecoded.nY + nDeltaY));
-    if (nHitpoints && UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Dead) {
-      UNIT::UnitMode::SetAnimMode(pUnit, TownNeutral);
+    if (nHitpoints && UnitGetMode(pUnit) == PMODE_DEAD) {
+      UNIT::UnitMode::SetAnimMode(pUnit, PMODE_TOWNNEUTRAL);
       UNIT::CUnit::ClearDeadSetAttackable(pUnit);
     }
 }

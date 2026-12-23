@@ -1169,7 +1169,7 @@ static BOOL __stdcall sInitChargeTarget(::SGAMEDATA * pGame, ::UNIT * pTarget, D
       return 0;
     }
 
-    Monsters::RecalculateCombatStats(pUnit, eD2MonsterAnimMode_ns::Attack1);
+    Monsters::RecalculateCombatStats(pUnit, MMODE_ATTACK1);
     Monsters::AttackTarget(pUnit, pGame);
     UNIT::SUnitDmg::DamageProcessCombatQueueEntry(pGame, pUnit, pTarget, 0);
     D2Common::Skills::SetParam3(pSkill, !pTarget ? NUM_UNITTYPE : UnitGetType(pTarget));

@@ -5117,7 +5117,7 @@ void __fastcall CloseNpcInteraction(int32_t nNpcGUID) {
       pPlayer->uTypeData.pUnitDataMonster->pAiGeneralOrClientFlags.wClientFlags &= 0xfffe;
     }
 
-    UNIT::UnitMode::SetAnimMode(pPlayer, eD2PlayerAnimMode_ns::Neutral);
+    UNIT::UnitMode::SetAnimMode(pPlayer, PMODE_NEUTRAL);
 }
 
 // 1.14d mac: 000c8f70
@@ -5436,7 +5436,7 @@ void DrawInteraction() {
     ::UNIT* pNpcUnit;
     eD2GSGameType eD2GameType;
     uint32_t bDead = UNIT::Player::IsPlayerDead();
-    if (bDead || !sgUIState.bInteractingWithNpc || (pNpcUnit = UNIT::CUnit::UnitGetFromId(sgUIState.nCurrentInteractedNpcGUID, UNIT_MONSTER) , pNpcUnit && (!sgUIState.bInteractingWithNpc || (pNpcUnit = UNIT::CUnit::UnitGetFromId(sgUIState.nCurrentInteractedNpcGUID, UNIT_MONSTER) , pNpcUnit && UnitGetMode(pNpcUnit) == Kick))) || !sgUIState.bInteractingWithNpc || (pNpcUnit = UNIT::CUnit::UnitGetFromId(sgUIState.nCurrentInteractedNpcGUID, UNIT_MONSTER) , !pNpcUnit)) {
+    if (bDead || !sgUIState.bInteractingWithNpc || (pNpcUnit = UNIT::CUnit::UnitGetFromId(sgUIState.nCurrentInteractedNpcGUID, UNIT_MONSTER) , pNpcUnit && (!sgUIState.bInteractingWithNpc || (pNpcUnit = UNIT::CUnit::UnitGetFromId(sgUIState.nCurrentInteractedNpcGUID, UNIT_MONSTER) , pNpcUnit && UnitGetMode(pNpcUnit) == PMODE_KICK))) || !sgUIState.bInteractingWithNpc || (pNpcUnit = UNIT::CUnit::UnitGetFromId(sgUIState.nCurrentInteractedNpcGUID, UNIT_MONSTER) , !pNpcUnit)) {
       CloseAllDialogs();
       CloseAndResetAll();
     }

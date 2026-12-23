@@ -1142,7 +1142,7 @@ void __stdcall DrawStatWindowI() {
         case UNITSTAT_hitpoints: {
           nValue >>= 8;
           ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
-          if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && UnitGetMode(pUnit) != eD2PlayerAnimMode_ns::Dead && (uint32_t)nValue <= 1) {
+          if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && UnitGetMode(pUnit) != PMODE_DEAD && (uint32_t)nValue <= 1) {
             nValue = 1;
           }
 

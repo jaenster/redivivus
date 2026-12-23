@@ -195,7 +195,7 @@ static void sKillHandlerPet(DWORD nUid, ::SGAMEDATA * pGame) {
     if (nKillable) {
       UNIT::SUnitDmg::KillMonster(pGame, pUnit, nullptr, 0);
     } else {
-      Monster::MonsterMode::MonmodeInitModeChange(pUnit, Death, &killData);
+      Monster::MonsterMode::MonmodeInitModeChange(pUnit, MMODE_DEATH, &killData);
       killData.pTargetUnit = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
       Monster::MonsterMode::ExecuteLifecycleTransition(pGame, &killData, 1);
     }
@@ -240,7 +240,7 @@ static void __stdcall sPetsFreeOrKillPetList(::UNIT * pUnit, D2PetListStrc * pPe
             pPetList->pPets = pPetStrc;
             pPetRoom = D2Common::Units::UnitGetRoom(pPetUnit);
             if (pPetRoom) {
-              Monster::MonsterMode::MonmodeInitModeChange(pPetUnit, Death, &killData);
+              Monster::MonsterMode::MonmodeInitModeChange(pPetUnit, MMODE_DEATH, &killData);
               killData.pTargetUnit = UNIT::SUnit::GetOwnerUnit(pGame, pPetUnit);
               Monster::MonsterMode::ExecuteLifecycleTransition(pGame, &killData, 1);
             }

@@ -113,7 +113,7 @@ TEST_CASE("d2common: evil holes, flesh spawners and statues spawn their own mons
     CHECK(s.nMon == kFallen1);
     CHECK(s.nX == 40u);
     CHECK(s.nY == 50u);
-    CHECK(s.eMode == eD2MonsterAnimMode_ns::Neutral);
+    CHECK(s.eMode == MMODE_NEUTRAL);
     hole->u.nClassId = kDemonHole;
     s = SpawnOf(&hole->u);
     CHECK(s.nMon == kMegaDemon6);
@@ -126,7 +126,7 @@ TEST_CASE("d2common: evil holes, flesh spawners and statues spawn their own mons
     CHECK(s.nMon == kVileChild1);
     CHECK(s.nX == 61u);
     CHECK(s.nY == 62u);
-    CHECK(s.eMode == eD2MonsterAnimMode_ns::Neutral);
+    CHECK(s.eMode == MMODE_NEUTRAL);
     mother->u.nClassId = kVileMother1 + 2;   // vilemother3
     s = SpawnOf(&mother->u);
     CHECK(s.nMon == kVileChild1 + 2);         // vilechild3
@@ -148,7 +148,7 @@ TEST_CASE("d2common: an ancient statue wakes an ancient barbarian below itself a
         CHECK(s.nMon == kAncientBarb1 + nChain);
         CHECK(s.nX == 70u);
         CHECK(s.nY == 82u);
-        CHECK(s.eMode == eD2MonsterAnimMode_ns::Neutral);
+        CHECK(s.eMode == MMODE_NEUTRAL);
         CHECK(D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_INVIS));
         D2cFreeUnit(pUnit);
     }
@@ -178,7 +178,7 @@ TEST_CASE("d2common: a spawned monster takes the level's own member of its class
     CHECK(s.nMon == kMummy1);
     CHECK(s.nX == 15u);
     CHECK(s.nY == 27u);
-    CHECK(s.eMode == eD2MonsterAnimMode_ns::Neutral);
+    CHECK(s.eMode == MMODE_NEUTRAL);
     free(sarc);
 }
 

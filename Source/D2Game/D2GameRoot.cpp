@@ -256,7 +256,7 @@ void __fastcall SetTaintedSunRewardOnPartyMember(::SGAMEDATA * pGame, ::UNIT * p
 
 // 1.14d mac: 001e7c44
 void __fastcall MonsterScheduleEventOnGetHitOrDeath(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t nUModId, int32_t bUnique) {
-    if (!(!pUnit || UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Run || UnitGetMode(pUnit) == Death)) {
+    if (!(!pUnit || UnitGetMode(pUnit) == PMODE_RUN || UnitGetMode(pUnit) == MMODE_DEATH)) {
       return;
     }
 

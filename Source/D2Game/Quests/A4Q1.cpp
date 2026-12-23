@@ -366,11 +366,11 @@ uint8_t __fastcall QuestUpdateSpawnIzual(::SGAMEDATA * pGame, D2QuestDataStrc * 
       pQuestSpecificData->bIzualLocationSet = 0;
       pRoom = D2Common::DUNGEON::Dungeon::FindRoomBySubtileCoordinates(pGame->pAct[3], pQuestSpecificData->ptIzualDeath.x, pQuestSpecificData->ptIzualDeath.y);
       if (pRoom) {
-        pIzualUnit = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, pQuestSpecificData->ptIzualDeath.x, pQuestSpecificData->ptIzualDeath.y, 0x196, eD2MonsterAnimMode_ns::Skill1, -1, 0);
+        pIzualUnit = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, pQuestSpecificData->ptIzualDeath.x, pQuestSpecificData->ptIzualDeath.y, 0x196, MMODE_SKILL1, -1, 0);
         if (!pIzualUnit) {
-          pIzualUnit = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, pQuestSpecificData->ptIzualDeath.x, pQuestSpecificData->ptIzualDeath.y, 0x196, eD2MonsterAnimMode_ns::Skill1, 3, 0);
+          pIzualUnit = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, pQuestSpecificData->ptIzualDeath.x, pQuestSpecificData->ptIzualDeath.y, 0x196, MMODE_SKILL1, 3, 0);
           if (!pIzualUnit) {
-            Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, pQuestSpecificData->ptIzualDeath.x, pQuestSpecificData->ptIzualDeath.y, 0x196, eD2MonsterAnimMode_ns::Skill1, 5, 0);
+            Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, pQuestSpecificData->ptIzualDeath.x, pQuestSpecificData->ptIzualDeath.y, 0x196, MMODE_SKILL1, 5, 0);
           }
         }
       }

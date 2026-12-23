@@ -42,7 +42,7 @@ int32_t Stat(UNIT * pUnit, eD2UnitStat eStat) {
 }
 
 bool IsDead(UNIT * pUnit) {
-    return UnitGetMode(pUnit) == eD2MonsterAnimMode_ns::Dead || UnitGetMode(pUnit) == eD2MonsterAnimMode_ns::Death;
+    return UnitGetMode(pUnit) == MMODE_DEAD || UnitGetMode(pUnit) == MMODE_DEATH;
 }
 
 }  // namespace
@@ -523,21 +523,21 @@ TEST_CASE("quests: A5Q3 the frozen Anya objects, the escort and the rescue porta
     // GetHit -> Attack1. Every call re-arms it.
     UNIT * pAnyaUnit = SpawnBeside(*p, kAnya, 6);
     REQUIRE(pAnyaUnit != nullptr);
-    D2Common::Units::ChangeAnimMode(pAnyaUnit, eD2MonsterAnimMode_ns::Neutral);
+    D2Common::Units::ChangeAnimMode(pAnyaUnit, MMODE_NEUTRAL);
     A5Q3::AnyaTimerCallback(pQuest, pAnyaUnit);
-    CHECK(UnitGetMode(pAnyaUnit) == eD2MonsterAnimMode_ns::Walk);
+    CHECK(UnitGetMode(pAnyaUnit) == MMODE_WALK);
     pBlock->nWalkTickCount = 0;
     pBlock->bAnyaCanRun = 0;
     for (int i = 0; i < 5; i++) {
         A5Q3::AnyaTimerCallback(pQuest, pAnyaUnit);
     }
     CHECK(pBlock->nWalkTickCount == 5);
-    CHECK(UnitGetMode(pAnyaUnit) == eD2MonsterAnimMode_ns::Walk);
+    CHECK(UnitGetMode(pAnyaUnit) == MMODE_WALK);
     A5Q3::AnyaTimerCallback(pQuest, pAnyaUnit);
     CHECK(pBlock->bAnyaCanRun == 1);
-    CHECK(UnitGetMode(pAnyaUnit) == eD2MonsterAnimMode_ns::GetHit);
+    CHECK(UnitGetMode(pAnyaUnit) == MMODE_GETHIT);
     A5Q3::AnyaTimerCallback(pQuest, pAnyaUnit);
-    CHECK(UnitGetMode(pAnyaUnit) == eD2MonsterAnimMode_ns::Attack1);
+    CHECK(UnitGetMode(pAnyaUnit) == MMODE_ATTACK1);
 
     // Coordinates: the portal spot only while the portal stands and Anya does not run.
     int32_t aXY[2] = {0, 0};

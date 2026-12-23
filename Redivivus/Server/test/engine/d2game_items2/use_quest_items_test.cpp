@@ -294,7 +294,7 @@ TEST_CASE("d2game items2: EquipStoredItem moves a pack item onto the body when t
     UNIT * pGround = GroundItem("cap");
     REQUIRE(pGround != nullptr);
     CHECK(IMode::EquipStoredItem(Town().pGame, pPlayer, (int32_t)UnitGetId(pGround), INVBODYLOC_HEAD) == 0);
-    CHECK(ModeOf(pGround) == eD2ItemAnimMode_ns::Ground);
+    CHECK(ModeOf(pGround) == ITEM_MODE_GROUND);
     FreeGround(pGround);
 
     // Plate mail (plt): items.txt reqstr 65, above the amazon's charstats.txt strength of 20.
@@ -302,10 +302,10 @@ TEST_CASE("d2game items2: EquipStoredItem moves a pack item onto the body when t
     REQUIRE(pPlate != nullptr);
     REQUIRE(ItemsTxt("plt")->nReqStr > Stat(pPlayer, UNITSTAT_strength));
     CHECK(IMode::EquipStoredItem(Town().pGame, pPlayer, (int32_t)UnitGetId(pPlate), INVBODYLOC_TORSO) == 0);
-    CHECK(ModeOf(pPlate) == eD2ItemAnimMode_ns::Container);
+    CHECK(ModeOf(pPlate) == ITEM_MODE_INVGRID);
 
     REQUIRE(IMode::EquipStoredItem(Town().pGame, pPlayer, (int32_t)UnitGetId(pCap), INVBODYLOC_HEAD) == 1);
-    CHECK(ModeOf(pCap) == eD2ItemAnimMode_ns::Equipment);
+    CHECK(ModeOf(pCap) == ITEM_MODE_INVBODY);
     CHECK(CItems::GetBodyLocation(pCap) == INVBODYLOC_HEAD);
     CHECK(Inv::GetItemByGridOffset(InvOf(pPlayer), INVBODYLOC_HEAD) == pCap);
     // The cap's armor class counts on the player now.
@@ -347,7 +347,7 @@ TEST_CASE("d2game items2: a transmogrified pack item becomes its misc.txt TMogTy
             }
         }
         REQUIRE(pNew != nullptr);
-        CHECK(ModeOf(pNew) == eD2ItemAnimMode_ns::Container);
+        CHECK(ModeOf(pNew) == ITEM_MODE_INVGRID);
         const int32_t nQuantity = Stat(pNew, UNITSTAT_quantity);
         if (nMin > 0 && nMax > 0) {
             // RandomRandomNumberSelector(max - min) + min.

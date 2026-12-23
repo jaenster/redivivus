@@ -234,7 +234,7 @@ TEST_CASE("units4: CommandWalkAwayFromUnit walks the monster away from the unit 
     // (StartMonsterMove with mode 2). The path stores where it can get to on that line, so the
     // target lies on the away side of the monster on both axes, at most the distance off.
     AI::CommandWalkAwayFromUnit(f.Game(), p, f.Player(), 6);
-    CHECK(Mode(p) == (uint32_t)Walk);
+    CHECK(Mode(p) == (uint32_t)MMODE_WALK);
     const POINT t = Target(p);
     const int nSx = tMon.x > tPl.x ? 1 : -1;
     const int nSy = tMon.y > tPl.y ? 1 : -1;
@@ -254,16 +254,16 @@ TEST_CASE("units4: CommandMoveToCoordsRetry runs, or walks while decrepified") {
     const POINT tMon = Coords(p);
     // A free target a few subtiles off: the move starts in Run (15) and aims at the target.
     CHECK(AI::CommandMoveToCoordsRetry(f.Game(), p, tMon.x, tMon.y + 3) != 0);
-    CHECK(Mode(p) == (uint32_t)eD2MonsterAnimMode_ns::Run);
+    CHECK(Mode(p) == (uint32_t)MMODE_RUN);
     // The path may stop short of the exact cell when another unit stands near it.
     CHECK(Target(p).y > tMon.y);
     CHECK(Target(p).y <= tMon.y + 3);
     // Decrepify makes it a Walk (ResetEngagedCombatAndStats, mode 2).
     D2Common::DATATBLS::ItemStats::SetState(p, UNIT_STATE_DECREPIFY, 1);
     CHECK(AI::CommandMoveToCoordsRetry(f.Game(), p, tMon.x, tMon.y - 3) != 0);
-    CHECK(Mode(p) == (uint32_t)Walk);
+    CHECK(Mode(p) == (uint32_t)MMODE_WALK);
     CHECK(AI::CommandMoveToCoords(f.Game(), p, tMon.x + 2, tMon.y) != 0);
-    CHECK(Mode(p) == (uint32_t)Walk);
+    CHECK(Mode(p) == (uint32_t)MMODE_WALK);
     D2Common::DATATBLS::ItemStats::SetState(p, UNIT_STATE_DECREPIFY, 0);
 }
 
@@ -285,7 +285,7 @@ TEST_CASE("units4: Blood Raven's random move ends one radius off the target on o
         if (!AI::BloodRaven::MoveRandomNearTarget(f.Game(), p, f.Player(), 4)) {
             continue;
         }
-        CHECK(Mode(p) == (uint32_t)eD2MonsterAnimMode_ns::Run);
+        CHECK(Mode(p) == (uint32_t)MMODE_RUN);
         const POINT t = Target(p);
         const int dx = t.x > tPl.x ? t.x - tPl.x : tPl.x - t.x;
         const int dy = t.y > tPl.y ? t.y - tPl.y : tPl.y - t.y;

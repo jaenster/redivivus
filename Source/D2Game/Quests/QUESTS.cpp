@@ -683,26 +683,26 @@ static void __stdcall sRemoveItemFromInventory(D2InventoryStrc * pInventory, ::U
     eD2ItemFlag eItemFlags = ~(ITEM_FLAG_TAGGED | ITEM_FLAG_DROW | ITEM_FLAG_CURSED | ITEM_FLAG_STAFFMODS | ITEM_FLAG_MAGICAL | ITEM_FLAG_RUNEWORD | ITEM_FLAG_CRUDE | ITEM_FLAG_PLAYERNAME | ITEM_FLAG_SAVED | ITEM_FLAG_ETHEREAL | ITEM_FLAG_COMPACT | ITEM_FLAG_100000 | ITEM_FLAG_SERVER | ITEM_FLAG_RESTRICT | ITEM_FLAG_BEGINNER | ITEM_FLAG_BODYPART | ITEM_FLAG_HARDCORE | ITEM_FLAG_DISABLED | ITEM_FLAG_NEW | ITEM_FLAG_MONSTER | ITEM_FLAG_SOCKETED | ITEM_FLAG_SORTED | ITEM_FLAG_RESTORED | ITEM_FLAG_BROKEN | ITEM_FLAG_TAKEN | ITEM_FLAG_ADDED | ITEM_FLAG_REMOVED | ITEM_FLAG_IDENTIFIED | ITEM_FLAG_IGNORE | ITEM_FLAG_CURSOR | ITEM_FLAG_BOUGHT | ITEM_FLAG_RECREATE);
     D2Common::ITEMS::Items::SetServerSideFlag((uint32_t*)&eItemFlags, 0x20, 1);
     if (!pItem) {
-      eItemMode = Container;
+      eItemMode = ITEM_MODE_INVGRID;
     } else {
       eItemMode = UnitGetMode(pItem);
     }
 
     switch (eItemMode) {
-      case Container:
+      case ITEM_MODE_INVGRID:
         {
           D2Common::ITEMS::Items::SetItemDataPreviousPage(pItem, D2Common::ITEMS::Items::GetContainingInventoryPage(pItem));
           GAME::SCmd::SendRemoveItemFromContainer(pClient, pUnit, pItem, eItemFlags);
           ITEMS::ItemMode::DeleteItemFromInventory(pGame, pUnit, pItem, 0);
           break;
         }
-      case Equipment:
+      case ITEM_MODE_INVBODY:
         {
           dwXPos = D2Common::INVENTORY::Inventory::GetItemXPosition(pInventory, pItem);
           ITEMS::ItemMode::TakeItemFromBodyLoc(pGame, pUnit, (EINVBODYLOC)dwXPos, 1, (uint32_t*)&pInventory);
           return;
         }
-      case Cursor:
+      case ITEM_MODE_HAND:
         {
           ITEMS::ItemMode::RemoveItemIfOnCursor(pGame, pUnit, pItem);
           D2Common::INVENTORY::Inventory::SetCursorItem(pInventory, nullptr);
@@ -1096,7 +1096,7 @@ void __fastcall InitFuncTaintedSunAltar(D2ObjectInitFnArg * pInitArg) {
     }
 
     ::UNIT* pUnit = pInitArg->pObject;
-    if (!(!pUnit || UnitGetMode(pUnit) != Walk)) {
+    if (!(!pUnit || UnitGetMode(pUnit) != MMODE_WALK)) {
       return;
     }
 
@@ -1117,7 +1117,7 @@ void __fastcall InitFuncMalus(D2ObjectInitFnArg * pInitArg) {
     }
 
     ::UNIT* pUnit = pInitArg->pObject;
-    if (!(!pUnit || UnitGetMode(pUnit) != Walk)) {
+    if (!(!pUnit || UnitGetMode(pUnit) != MMODE_WALK)) {
       return;
     }
 
@@ -1138,7 +1138,7 @@ void __fastcall InitFuncCainGibbet(D2ObjectInitFnArg * pInitArg) {
     }
 
     ::UNIT* pUnit = pInitArg->pObject;
-    if (!(!pUnit || UnitGetMode(pUnit) != Walk)) {
+    if (!(!pUnit || UnitGetMode(pUnit) != MMODE_WALK)) {
       return;
     }
 
@@ -1170,13 +1170,13 @@ void __fastcall DispatchObjectEvent(::SGAMEDATA * pGame, ::UNIT * pObject) {
         return;
       case 0x83:
         if (pRoom) {
-          if (pObject && UnitGetMode(pObject) == eD2PlayerAnimMode_ns::Neutral) {
+          if (pObject && UnitGetMode(pObject) == PMODE_NEUTRAL) {
             D2Common::Units::ChangeAnimMode(pObject, 2);
           }
           eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
           switch (eLevelId) {
             case LEVEL_SpiderForest:
-              Monster::Create::SpawnMonsterAtUnit(pGame, pObject, 0x12d, eD2MonsterAnimMode_ns::Neutral, -1, 0);
+              Monster::Create::SpawnMonsterAtUnit(pGame, pObject, 0x12d, MMODE_NEUTRAL, -1, 0);
               return;
             case LEVEL_ChaosSanctuary:
               A4Q3::SpawnSealBoss(pGame, pObject);
@@ -1782,15 +1782,15 @@ BOOL __fastcall IsPortalFromDuriel(::SGAMEDATA * pGame, POINT * pPoint, eD2Level
 
 // 1.14d mac: 00216ad5
 BOOL __fastcall OpenQuestChest(D2ObjectOperateFnArg * pOperation) {
-    if (D2Common::Units::GetAnimModeInline(pOperation->sArg.hObject) == eD2ObjectAnimMode_ns::Neutral) {
+    if (D2Common::Units::GetAnimModeInline(pOperation->sArg.hObject) == OBJECT_MODE_NEUTRAL) {
       POINT sCoords;
       D2Common::Units::GetCoords(pOperation->sArg.hObject, &sCoords);
       D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(pOperation->nObjectClassId);
       if (pObjectsTxt->Mode[1]) {
-        D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, Operating);
+        D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, OBJECT_MODE_OPERATING);
         GAME::Event::SetEvent(pOperation->sArg.pGame, pOperation->sArg.hObject, 1, (pObjectsTxt->FrameCnt[1] >> 8) + pOperation->sArg.pGame->dwGameFrame, 0, 0);
       } else {
-        D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, Opened);
+        D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, OBJECT_MODE_OPENED);
       }
 
       ::UNIT* pObject = pOperation->sArg.hObject;
@@ -1883,9 +1883,9 @@ void __fastcall Unknown4(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestAr
       nX = sSpawnPoint.x;
     }
 
-    ::UNIT* pSpawnedMonster = Monster::Create::SpawnMonsterAtRoomPos(pGame, pSpawnRoom, nX, nY, nMonstatClassId, eD2MonsterAnimMode_ns::Neutral, -1, 0);
+    ::UNIT* pSpawnedMonster = Monster::Create::SpawnMonsterAtRoomPos(pGame, pSpawnRoom, nX, nY, nMonstatClassId, MMODE_NEUTRAL, -1, 0);
     if (!pSpawnedMonster) {
-      pSpawnedMonster = Monster::Create::SpawnMonsterAtRoomPos(pGame, pSpawnRoom, nX, nY, nMonstatClassId, eD2MonsterAnimMode_ns::Neutral, 5, 0);
+      pSpawnedMonster = Monster::Create::SpawnMonsterAtRoomPos(pGame, pSpawnRoom, nX, nY, nMonstatClassId, MMODE_NEUTRAL, 5, 0);
     }
 
     if (!pSpawnedMonster) {
@@ -1916,11 +1916,11 @@ void __fastcall Unknown4(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestAr
         }
 
         ++nRetryCount;
-        pSpawnedMonster = Monster::Create::SpawnMonsterAtRoomPos(pGame, pSpawnRoom, nTryX, nTryY, nMonstatClassId, eD2MonsterAnimMode_ns::Neutral, 10, 0);
+        pSpawnedMonster = Monster::Create::SpawnMonsterAtRoomPos(pGame, pSpawnRoom, nTryX, nTryY, nMonstatClassId, MMODE_NEUTRAL, 10, 0);
       } while (!pSpawnedMonster && nRetryCount < 0x14);
 
       if (!pSpawnedMonster) {
-        pSpawnedMonster = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, nSpawnX, nSpawnY, nMonstatClassId, eD2MonsterAnimMode_ns::Neutral, 0xf, 0);
+        pSpawnedMonster = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, nSpawnX, nSpawnY, nMonstatClassId, MMODE_NEUTRAL, 0xf, 0);
       }
     }
 
@@ -2458,7 +2458,7 @@ void __fastcall ProcessActTransition(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT
     pPlayerDataSaved = D2Common::Units::GetPlayerData(pUnit);
     eD2MonsterClassId nMonsterClassId = UnitGetClass(pMonster);
     switch (nMonsterClassId) {
-      case MonsterUnitWarrivAct1:
+      case MONSTERCLASS_WARRIV:
         {
           bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_AbleGoToAct2, QUESTSTATE_Completed);
           if (!bQuestState) {
@@ -2514,7 +2514,7 @@ void __fastcall ProcessActTransition(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT
           A1Q4::ForceStartQuest(pGame, pUnit);
           break;
         }
-      case MonsterUnitMeshif:
+      case MONSTERCLASS_MESHIF:
         {
           bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_AbleGoToAct3, QUESTSTATE_Completed);
           if (!bQuestState) {
@@ -2540,7 +2540,7 @@ void __fastcall ProcessActTransition(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT
 
           break;
         }
-      case MonsterUnitTyrael:
+      case MONSTERCLASS_TYRAELACT4:
         {
           bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_AbleGoToAct5, QUESTSTATE_Completed);
           if (!bQuestState && pGame->bExpansion) {
@@ -2648,7 +2648,7 @@ BOOL __fastcall CheckNearbyPrisoners(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT
       D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nRoomCount);
       for (uint32_t nRoomIndex = 0; nRoomIndex < nRoomCount; ++nRoomIndex) {
         for (::UNIT* pIterUnit = ppAdjacentRooms[nRoomIndex]->pUnitList; pIterUnit; pIterUnit = pIterUnit->ptRoomNext) {
-          if (GetTypeInline(pIterUnit) == UNIT_MONSTER && GetClassIdInline(pIterUnit) == 0x1b2 && GetAnimModeInline(pIterUnit) == eD2MonsterAnimMode_ns::Dead) {
+          if (GetTypeInline(pIterUnit) == UNIT_MONSTER && GetClassIdInline(pIterUnit) == 0x1b2 && GetAnimModeInline(pIterUnit) == MMODE_DEAD) {
             return 1;
           }
         }

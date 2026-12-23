@@ -248,10 +248,10 @@ void __fastcall MoveUnitToPoint(::UNIT * pUnit, uint16_t nX, uint16_t nY, uint32
       default:
         if (pUnit == Player::GetPlayerUnitUI()) {
           switch (PATH_GetAnimModeForced(pUnit)) {
-            case eD2PlayerAnimMode_ns::Neutral:
+            case PMODE_NEUTRAL:
               nArriveThreshold = 3;
               break;
-            case eD2PlayerAnimMode_ns::Run:
+            case PMODE_RUN:
               nArriveThreshold = 7;
               break;
             default:
@@ -263,17 +263,17 @@ void __fastcall MoveUnitToPoint(::UNIT * pUnit, uint16_t nX, uint16_t nY, uint32
           nArriveThreshold = 0xf;
           if (UnitGetType(pUnit) == UNIT_MONSTER) {
             switch (PATH_GetAnimModeForced(pUnit)) {
-              case eD2PlayerAnimMode_ns::Run:
-              case eD2PlayerAnimMode_ns::GetHit:
-              case TownNeutral:
+              case PMODE_RUN:
+              case PMODE_GETHIT:
+              case PMODE_TOWNNEUTRAL:
                 nArriveThreshold = 5;
                 break;
-              case TownWalk:
-              case eD2PlayerAnimMode_ns::Attack1:
-              case eD2PlayerAnimMode_ns::Attack2:
-              case eD2PlayerAnimMode_ns::Block:
-              case eD2PlayerAnimMode_ns::Cast:
-              case Throw:
+              case PMODE_TOWNWALK:
+              case PMODE_ATTACK1:
+              case PMODE_ATTACK2:
+              case PMODE_BLOCK:
+              case PMODE_CAST:
+              case PMODE_THROW:
                 nArriveThreshold = 7;
                 break;
             }

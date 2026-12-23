@@ -992,9 +992,9 @@ void __fastcall ProcessMercHire(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pN
       return;
     }
 
-    ::UNIT* pMerc = D2Game::Monster::Create::SpawnMonsterAtUnit(pGame, pNPC, nClassId, eD2MonsterAnimMode_ns::Neutral, 4, 0);
+    ::UNIT* pMerc = D2Game::Monster::Create::SpawnMonsterAtUnit(pGame, pNPC, nClassId, MMODE_NEUTRAL, 4, 0);
     if (!pMerc) {
-      pMerc = D2Game::Monster::Create::SpawnMonsterAtUnit(pGame, pUnit, nClassId, eD2MonsterAnimMode_ns::Neutral, 4, 0);
+      pMerc = D2Game::Monster::Create::SpawnMonsterAtUnit(pGame, pUnit, nClassId, MMODE_NEUTRAL, 4, 0);
       if (!pMerc) {
         GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x6ba), 0x2a, 0xf, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0), -1, 0);
         return;
@@ -2140,11 +2140,11 @@ void __fastcall HireMercFromNpc(::SGAMEDATA * pGame, ::UNIT * pPlayer, int32_t n
         pHirelingSlots[nSlot].bActive = 1;
         GAME::SCmd::SendQuestSpecial(SUnit::UnitGetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0xfc7), &sPacket);
 
-        ::UNIT* pMerc = D2Game::Monster::Create::SpawnMonsterAtUnit(pGame, pPlayer, nMercClassId, eD2MonsterAnimMode_ns::Neutral, 4, 0);
+        ::UNIT* pMerc = D2Game::Monster::Create::SpawnMonsterAtUnit(pGame, pPlayer, nMercClassId, MMODE_NEUTRAL, 4, 0);
         if (!pMerc) {
-          pMerc = D2Game::Monster::Create::SpawnMonsterAtUnit(pGame, pPlayer, nMercClassId, eD2MonsterAnimMode_ns::Neutral, 6, 0);
+          pMerc = D2Game::Monster::Create::SpawnMonsterAtUnit(pGame, pPlayer, nMercClassId, MMODE_NEUTRAL, 6, 0);
           if (!pMerc) {
-            pMerc = D2Game::Monster::Create::SpawnMonsterAtUnit(pGame, pPlayer, nMercClassId, eD2MonsterAnimMode_ns::Neutral, 0xc, 0);
+            pMerc = D2Game::Monster::Create::SpawnMonsterAtUnit(pGame, pPlayer, nMercClassId, MMODE_NEUTRAL, 0xc, 0);
             if (!pMerc) {
               return;
             }

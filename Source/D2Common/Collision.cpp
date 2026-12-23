@@ -282,9 +282,9 @@ static BOOL sCoordIsInRoom(ROOM * pRoom, int32_t nX, int32_t nY, int32_t nSize) 
 static inline BOOL IsUnitTargetable(UNIT * pUnit) {
     switch (Units::GetTypeInline(pUnit)) {
       case UNIT_PLAYER:
-        return UnitGetMode(pUnit) != eD2PlayerAnimMode_ns::Death && UnitGetMode(pUnit) != eD2PlayerAnimMode_ns::Dead;
+        return UnitGetMode(pUnit) != PMODE_DEATH && UnitGetMode(pUnit) != PMODE_DEAD;
       case UNIT_MONSTER:
-        return UnitGetMode(pUnit) != eD2MonsterAnimMode_ns::Death && UnitGetMode(pUnit) != eD2MonsterAnimMode_ns::Dead;
+        return UnitGetMode(pUnit) != MMODE_DEATH && UnitGetMode(pUnit) != MMODE_DEAD;
       case UNIT_OBJECT:
         return FALSE;
       case UNIT_MISSILE:

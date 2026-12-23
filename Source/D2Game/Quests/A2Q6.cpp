@@ -803,7 +803,7 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
 // A2Q6 "The Seven Tombs" — pActiveFilter: decides whether a given NPC currently has active quest dialogue. Jerhyn(0xc9): active only while not Completed and (flag set & not Step0x03 & not Step0x04) OR record Step0x03. Drognan(0xd2): active iff record Step0x04. Cain(0xfb): active iff bIsNotIntroduction & specific-data bTombEntered & !bJerhynInitial. Other NPCs (Tyrael 0xb1, Meshif 0xb0, Geglash 0xaf, Warriv 0xca, Lysander 0xf4, Fara 0xb2): active only post-JustCompleted and only if their per-NPC "talked" record bit (Step0x06..0x11) is NOT yet set. Read-only on quest state.
 // 1.14d mac: 00228424
 bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, eD2MonsterClassId nTargetClassId, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, ::UNIT * pUnitEx) {
-    if (nTargetClassId == MonsterUnitJerhyn) {
+    if (nTargetClassId == MONSTERCLASS_JERHYN) {
       if (D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Completed) != 1) {
         if (pQuestData->nStateFlag == 1 && !D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Step0x03) && !D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Step0x04)) {
           return true;
@@ -813,29 +813,29 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, eD2MonsterClassId nTa
           return true;
         }
       }
-    } else if (nTargetClassId == MonsterUnitMeshif) {
+    } else if (nTargetClassId == MONSTERCLASS_MESHIF) {
       if (D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Step0x04) == 1) {
         return true;
       }
-    } else if (nTargetClassId == MonsterUnitTyrael2) {
+    } else if (nTargetClassId == MONSTERCLASS_TYRAEL) {
       D2QuestDataA2Q6Strc* pA2Q6Data = pQuestData->pQuestSpecificData.pA2Q6;
       if (pQuestData->bIsNotIntroduction == '\x01' && pA2Q6Data->bTombEntered == 1 && !pA2Q6Data->bTyraelPortalSpawnLock) {
         return true;
       }
     } else if (D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_JustCompleted)) {
-      if (nTargetClassId == MonsterUnitAtma) {
+      if (nTargetClassId == MONSTERCLASS_ATMA) {
         if (!D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Step0x06)) {
           return true;
         }
-      } else if (nTargetClassId == MonsterUnitWarrivAct2) {
+      } else if (nTargetClassId == MONSTERCLASS_WARRIVACT2) {
         if (!D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Step0x07)) {
           return true;
         }
-      } else if (nTargetClassId == MonsterUnitDrognan) {
+      } else if (nTargetClassId == MONSTERCLASS_DROGNAN) {
         if (!D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Step0x08)) {
           return true;
         }
-      } else if (nTargetClassId == MonsterUnitLysander) {
+      } else if (nTargetClassId == MONSTERCLASS_LYSANDER) {
         if (!D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Step0x09)) {
           return true;
         }
@@ -843,7 +843,7 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, eD2MonsterClassId nTa
         if (!D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Step0x10)) {
           return true;
         }
-      } else if (nTargetClassId == MonsterUnitFara) {
+      } else if (nTargetClassId == MONSTERCLASS_FARA) {
         if (!D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Step0x11)) {
           return true;
         }
@@ -1056,7 +1056,7 @@ uint8_t __fastcall TimerCreatePortal(::SGAMEDATA * pGame, D2QuestDataStrc * pQue
         pChamberObject = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, pQuestSpecific->nChamberObjectGUID);
         if (pChamberObject) {
           nObjectsReady = 1;
-          if (UnitGetMode(pChamberObject) == Death) {
+          if (UnitGetMode(pChamberObject) == MMODE_DEATH) {
             if (pQuestSpecific->nStateResumeFlag) {
               D2Common::Units::ChangeAnimMode(pChamberObject, 2);
             } else {
@@ -1120,7 +1120,7 @@ uint32_t __fastcall OperateStairsToTombs(D2ObjectOperateFnArg * pOperateArg) {
     }
 
     ::UNIT* pVictim = pOperateArg->sArg.hObject;
-    if (!(pVictim && UnitGetMode(pVictim) == Walk)) {
+    if (!(pVictim && UnitGetMode(pVictim) == MMODE_WALK)) {
       return 0;
     }
 
@@ -1271,14 +1271,14 @@ BOOL __fastcall OperateFuncUseHoradricOrifice(D2ObjectOperateFnArg * pOperation)
     SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pOperation->hPlayer, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x635);
     ::UNIT* pInteractedNpc = pOperation->sArg.hObject;
     if (!pInteractedNpc) {
-      eOrificeAnimMode = eD2ObjectAnimMode_ns::Neutral;
+      eOrificeAnimMode = OBJECT_MODE_NEUTRAL;
     } else {
       eOrificeAnimMode = UnitGetMode(pInteractedNpc);
     }
     switch (eOrificeAnimMode) {
-    case eD2ObjectAnimMode_ns::Neutral:
+    case OBJECT_MODE_NEUTRAL:
       break;
-    case Operating:
+    case OBJECT_MODE_OPERATING:
       if (pVictim == pInteractedNpc) {
         UNIT::SUnit::ClearInteractInfo(pOperation->hPlayer);
         D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, 2);

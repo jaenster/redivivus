@@ -843,7 +843,7 @@ void __fastcall DispatchPlayerModeNetMsg(::SGAMEDATA * pGameStrc, ::UNIT * pUnit
     eD2PlayerAnimMode ePlayerMode;
     uint32_t dwSecurityCookie;
     if (!pUnit) {
-      ePlayerMode = Death;
+      ePlayerMode = MMODE_DEATH;
     } else {
       ePlayerMode = UnitGetMode(pUnit);
     }
@@ -1156,11 +1156,11 @@ eD2ServerIncomingStatus __fastcall InteractOrPick(::UNIT * pUnit, UNIT_TYPE eUni
 
       case UNIT_ITEM: {
         ::UNIT* pItem = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, uuid);
-        const eD2ItemAnimMode eItemMode = pItem ? UnitGetMode(pItem) : eD2ItemAnimMode_ns::Container;
+        const eD2ItemAnimMode eItemMode = pItem ? UnitGetMode(pItem) : ITEM_MODE_INVGRID;
         if (!pItem) {
           return SERVERSTATUS_BAD_TARGET;
         }
-        if (eItemMode != eD2ItemAnimMode_ns::Ground) {
+        if (eItemMode != ITEM_MODE_GROUND) {
           return SERVERSTATUS_BAD_TARGET;
         }
 
@@ -1239,7 +1239,7 @@ eD2ServerIncomingStatus __fastcall InteractOrPick(::UNIT * pUnit, UNIT_TYPE eUni
           return SERVERSTATUS_OK;
         }
 
-        if (UnitGetMode(pPlayer) == eD2PlayerAnimMode_ns::Dead && !PlayerTrade::IsInteractingWithPlayer(pGame, pUnit, 1) && !PlayerTrade::IsInteractingWithPlayer(pGame, pPlayer, 1)) {
+        if (UnitGetMode(pPlayer) == PMODE_DEAD && !PlayerTrade::IsInteractingWithPlayer(pGame, pUnit, 1) && !PlayerTrade::IsInteractingWithPlayer(pGame, pPlayer, 1)) {
           PlayerModes::PlrModesPickupCorpse(pGame, pUnit, pPlayer);
         } else {
           PlayerTrade::CheckIfCanStartTradeWithPlayer(pGame, pUnit, pPlayer);
@@ -1383,7 +1383,7 @@ eD2ServerIncomingStatus __thiscall IsItemOnCursor(::SGAMEDATA * pGame, ::UNIT * 
     }
 
     ::UNIT* pItem = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, dwItemGUID);
-    if ((pItem && UnitGetMode(pItem) == eD2PlayerAnimMode_ns::GetHit) != 0) {
+    if ((pItem && UnitGetMode(pItem) == PMODE_GETHIT) != 0) {
       ::UNIT* pCursorItem_lcl = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pUnit->pInventory);
       if (pCursorItem_lcl == pItem) {
         return SERVERSTATUS_OK;
@@ -1401,7 +1401,7 @@ eD2ServerIncomingStatus __thiscall IsPlayerTheOwner(::SGAMEDATA * pGame, ::UNIT 
     }
 
     ::UNIT* pUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nItemGid);
-    if (pUnit && UnitGetMode(pUnit) == Death) {
+    if (pUnit && UnitGetMode(pUnit) == MMODE_DEATH) {
       BOOL bBelongs = D2Common::INVENTORY::Inventory::CheckDoItemBelongToInventory(pOwner->pInventory, pUnit);
       if (bBelongs) {
         return SERVERSTATUS_OK;
@@ -1421,7 +1421,7 @@ eD2ServerIncomingStatus __thiscall ItemBelongsToUnit(::SGAMEDATA * pGame, ::UNIT
     if (!pItem) {
       return SERVERSTATUS_BAD_TARGET;
     }
-    if (!(UnitGetMode(pItem) == Death || UnitGetMode(pItem) == eD2PlayerAnimMode_ns::Neutral)) {
+    if (!(UnitGetMode(pItem) == MMODE_DEATH || UnitGetMode(pItem) == PMODE_NEUTRAL)) {
       return SERVERSTATUS_BAD_TARGET;
     }
 
@@ -1484,7 +1484,7 @@ eD2ServerIncomingStatus __thiscall ItemBelongsToInventoryOf(::SGAMEDATA * pGame,
     if (!pUnit) {
       return SERVERSTATUS_BAD_TARGET;
     }
-    if (UnitGetMode(pUnit) != Walk) {
+    if (UnitGetMode(pUnit) != MMODE_WALK) {
       return SERVERSTATUS_BAD_TARGET;
     }
 
@@ -1505,7 +1505,7 @@ static uint32_t __stdcall sIsAccessableCheck(DWORD nItemGid, ::SGAMEDATA * pGame
       return SERVERSTATUS_BAD_TARGET;
     }
     switch (UnitGetMode(pItem)) {
-      case eD2PlayerAnimMode_ns::Run: {
+      case PMODE_RUN: {
         const eD2ServerIncomingStatus eActStatus = sIsOtherAct(pItem, pUnit);
         if (eActStatus != SERVERSTATUS_OK) {
           return eActStatus;
@@ -1518,10 +1518,10 @@ static uint32_t __stdcall sIsAccessableCheck(DWORD nItemGid, ::SGAMEDATA * pGame
         }
         break;
       }
-      case Death:
-      case eD2PlayerAnimMode_ns::Neutral:
-      case Walk:
-      case eD2PlayerAnimMode_ns::GetHit: {
+      case MMODE_DEATH:
+      case PMODE_NEUTRAL:
+      case MMODE_WALK:
+      case PMODE_GETHIT: {
         const eD2ServerIncomingStatus ownerStatus = sItemIsOfPlayerAndNotOnCursor(nItemGid, pUnit, pGame);
         if (ownerStatus != SERVERSTATUS_OK) {
           return ownerStatus;
@@ -1880,7 +1880,7 @@ static eD2ServerIncomingStatus __stdcall sCastSkillOnLocation(::UNIT * pUnit, ::
     int32_t nCanUseSkill;
     D2SkillsTxt* pSkillsTxt;
     int nSkillMode;
-    if (pUnit && UnitGetMode(pUnit) != Death && UnitGetMode(pUnit) != eD2PlayerAnimMode_ns::Dead) {
+    if (pUnit && UnitGetMode(pUnit) != MMODE_DEATH && UnitGetMode(pUnit) != PMODE_DEAD) {
       BOOL bCanDualWield;
       bCanDualWield = D2Common::Units::CanDualWield(pUnit);
       if (bCanDualWield) {
@@ -3834,7 +3834,7 @@ eD2ServerIncomingStatus __fastcall ReceiveResurrect(::SGAMEDATA * pGame, ::UNIT 
     if (nSize != 1) {
       return SERVERSTATUS_BAD_PARAMS;
     }
-    if (!(pUnit && UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Dead)) {
+    if (!(pUnit && UnitGetMode(pUnit) == PMODE_DEAD)) {
       return SERVERSTATUS_OK;
     }
 
@@ -4212,7 +4212,7 @@ eD2ServerIncomingStatus __fastcall ReceiveStartRunning(::SGAMEDATA * pGame, ::UN
     if (nSize != 1) {
       return SERVERSTATUS_BAD_PARAMS;
     }
-    if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && UnitGetMode(pUnit) == Walk) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && UnitGetMode(pUnit) == MMODE_WALK) {
       int nStamina;
       nStamina = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_stamina, 0);
       if (nStamina) {
@@ -4229,7 +4229,7 @@ eD2ServerIncomingStatus __fastcall ReceiveStopRunning(::SGAMEDATA * pGame, ::UNI
     if (nSize != 1) {
       return SERVERSTATUS_BAD_PARAMS;
     }
-    if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Run) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && UnitGetMode(pUnit) == PMODE_RUN) {
       D2Common::Units::ChangeAnimMode(pUnit, 2);
     }
 
@@ -4458,12 +4458,12 @@ eD2ServerIncomingStatus __fastcall ReceiveSyncPosition(::SGAMEDATA * pGame, ::UN
 
     pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
     if (!pTarget) {
-      eAnimMode = Death;
+      eAnimMode = MMODE_DEATH;
       if (pUnit) {
         eAnimMode = UnitGetMode(pUnit);
       }
 
-      PlayerModes::PlrModesMoveToLocation(pGame, pUnit, nullptr, eAnimMode == eD2PlayerAnimMode_ns::Run ? 3 : 2, nX, nY, 0);
+      PlayerModes::PlrModesMoveToLocation(pGame, pUnit, nullptr, eAnimMode == PMODE_RUN ? 3 : 2, nX, nY, 0);
     }
 
     return SERVERSTATUS_OK;
@@ -4593,7 +4593,7 @@ static eD2ServerIncomingStatus __stdcall sEquipOrUnequipMercItem(::UNIT * pUnit,
     }
 
     ::UNIT* pEquippedItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pUnit2->pInventory, eBodyLoc);
-    if ((pEquippedItem ? UnitGetMode(pEquippedItem) : Death) != eD2PlayerAnimMode_ns::Neutral) {
+    if ((pEquippedItem ? UnitGetMode(pEquippedItem) : MMODE_DEATH) != PMODE_NEUTRAL) {
       return SERVERSTATUS_BAD_DATA;
     }
 
@@ -4807,7 +4807,7 @@ eD2ServerIncomingStatus __fastcall ReceiveItemToBeltAuto(::SGAMEDATA * pGame, ::
         exit(-1);
       }
 
-      if (D2Common::ITEMS::Items::GetContainingInventoryPage(pItem) != INVPAGE_INVENTORY || UnitGetMode(pItem) != eD2ItemAnimMode_ns::Container) {
+      if (D2Common::ITEMS::Items::GetContainingInventoryPage(pItem) != INVPAGE_INVENTORY || UnitGetMode(pItem) != ITEM_MODE_INVGRID) {
         return SERVERSTATUS_BAD_DATA;
       }
 
@@ -4828,7 +4828,7 @@ eD2ServerIncomingStatus __fastcall ReceiveItemToBeltAuto(::SGAMEDATA * pGame, ::
       D2Common::ITEMS::Items::SetItemDataPreviousPage(pItem, nPage);
       D2Common::ITEMS::Items::SetItemDataPage(pItem, INVPAGE_None);
       GAME::SCmd::SendRemoveItemFromContainer(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0x1834), pUnit, pItem, 0);
-      D2Common::Units::ChangeAnimMode(pItem, eD2ItemAnimMode_ns::Cursor);
+      D2Common::Units::ChangeAnimMode(pItem, ITEM_MODE_HAND);
       pItem->eUnitFlags &= ~UNITFLAG_TARGETABLE;
       char nWidth;
       char nHeight;
@@ -4836,7 +4836,7 @@ eD2ServerIncomingStatus __fastcall ReceiveItemToBeltAuto(::SGAMEDATA * pGame, ::
       if (D2Common::INVENTORY::Inventory::CanPlaceItemInBelt(pInventory, pItem, nBeltSlot)) {
         D2Common::ITEMS::Items::SetItemDataPage(pItem, INVPAGE_None);
         if (D2Common::INVENTORY::Inventory::PutItemInInventory(pInventory, pItem, 2)) {
-          D2Common::Units::ChangeAnimMode(pItem, eD2ItemAnimMode_ns::Belt);
+          D2Common::Units::ChangeAnimMode(pItem, ITEM_MODE_INVBELT);
           GAME::SCmd::SendItemPutInBelt(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0x1842), pUnit, pItem, 0);
         }
       }
@@ -4883,7 +4883,7 @@ eD2ServerIncomingStatus __fastcall HandleIncomingPacketAfterClientCheck(::SGAMED
         break;
       case 0x41:
         bIgnore = TRUE;
-        if (pUnit && UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Dead) {
+        if (pUnit && UnitGetMode(pUnit) == PMODE_DEAD) {
           bIgnore = FALSE;
         }
         break;

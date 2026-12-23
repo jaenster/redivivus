@@ -138,7 +138,7 @@ TEST_CASE("harness: PickUpDuringTrade puts a ground item on the cursor with a tr
     REQUIRE(pItem != nullptr);
     // PickToCursor returns at once while GetPlayerTradeTickOrBusy is nonzero.
     CHECK_FALSE(d2game_items::PickUp(tA.pUnit, pItem));
-    CHECK(UnitGetMode(pItem) == eD2ItemAnimMode_ns::Ground);
+    CHECK(UnitGetMode(pItem) == ITEM_MODE_GROUND);
     CHECK(EngineTest::PickUpDuringTrade(tA.pGame, tA.pUnit, pItem));
     CHECK(D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(tA.pUnit->pInventory) == pItem);
     // PickToCursor sets the cursor mode (4) on the item.
@@ -168,5 +168,5 @@ TEST_CASE("harness: SettleItemCommands clears the commands a GiveItem leaves que
     // FreeUpdatesFromInventory empties the list. The item stays in the grid.
     CHECK((uint32_t)D2Common::ITEMS::Items::GetItemDataD2ItemCmd(pItem) == 0);
     CHECK(D2Common::INVENTORY::Inventory::GetUpdates(tPlayer.pUnit->pInventory) == nullptr);
-    CHECK(UnitGetMode(pItem) == eD2ItemAnimMode_ns::Container);
+    CHECK(UnitGetMode(pItem) == ITEM_MODE_INVGRID);
 }

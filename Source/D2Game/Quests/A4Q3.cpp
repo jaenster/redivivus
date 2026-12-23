@@ -196,10 +196,10 @@ BOOL __fastcall OperateFuncHellforgeSmash(D2ObjectOperateFnArg * pOperation) {
 
         pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(nForgeObjClassId);
         pQuestItem = pOperation->sArg.hObject;
-        eForgeMode = !pQuestItem ? eD2ObjectAnimMode_ns::Neutral : UnitGetMode(pQuestItem);
+        eForgeMode = !pQuestItem ? OBJECT_MODE_NEUTRAL : UnitGetMode(pQuestItem);
 
         switch (eForgeMode) {
-          case eD2ObjectAnimMode_ns::Neutral:
+          case OBJECT_MODE_NEUTRAL:
             {
               /* HasQuestItem('mss '=0x2073736d, Mephisto's Soulstone): forge idle + player
                          carries soulstone -> place stone on anvil (internal state 2) */ pQuestItem = ITEMS::Items::Drop::HasQuestItem(pOperation->sArg.pGame, pOperation->hPlayer, 0x2073736d);
@@ -229,7 +229,7 @@ BOOL __fastcall OperateFuncHellforgeSmash(D2ObjectOperateFnArg * pOperation) {
             {
               return 0;
             }
-          case Opened:
+          case OBJECT_MODE_OPENED:
             {
               pQuestItem = ITEMS::Items::Drop::HasQuestItem(pOperation->sArg.pGame, pOperation->hPlayer, 0x20686668);
               if (pQuestItem) {
@@ -763,7 +763,7 @@ void __fastcall TimerCallbackDropForgeRunes(D2QuestDataStrc * pQuestData, ::UNIT
 
     D2QuestDataA4Q3Strc* pQuestSpecificData = pQuestData->pQuestSpecificData.pA4Q3;
     if (pQuestSpecificData->bSetupUpdateFlag) {
-      D2Common::Units::ChangeAnimMode(pUnit, eD2ObjectAnimMode_ns::Special2);
+      D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_SPECIAL1);
     }
     if (pQuestSpecificData->bDropActive) {
       int32_t nItemLevel = 50;

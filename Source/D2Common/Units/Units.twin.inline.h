@@ -90,7 +90,7 @@ static inline int32_t GetClassIdInline(UNIT * pUnit) {
 // unit type they hold (eD2ItemAnimMode_ns for an item, eD2ObjectAnimMode_ns for an object).
 static inline uint32_t GetAnimModeInline(UNIT * pUnit) {
     if (!pUnit) {
-      return Death;
+      return MMODE_DEATH;
     }
 
     return pUnit->eAnimMode.ePlayerMode;

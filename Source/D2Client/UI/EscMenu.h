@@ -55,7 +55,7 @@ struct D2EscMenuItemStrc {
     /* 0x120 */ uint32_t dwCount; // Number of sub-images (max 4)
     /* 0x124 */ uint32_t nImageIndex; // Current image index or state
     /* 0x128 */ int bSelected; // Boolean: is this item selected
-    /* 0x12C */ char pcChoiceFile[4][260]; // Paths of the sub-images (nSubImageCount of them, max 4)
+    /* 0x12C */ char pcChoiceFile[4][260]; // Paths of the sub-images (dwCount of them, max 4)
     /* 0x53C */ struct DC6 * pDC6Main; // Loaded main DC6 image
     /* 0x540 */ struct DC6 * pDC6SubImages[4]; // Array of loaded sub-image DC6 pointers
 };

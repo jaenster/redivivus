@@ -419,7 +419,7 @@ TEST_CASE("unitgame: a lethal queued hit kills the victim and FreeCombat drops t
     Dmg::DamageProcessCombatQueueEntry(pGame, t.pAttacker, t.pVictim, 0);
     CHECK(Stat(t.pVictim, UNITSTAT_hitpoints) == 0);
     // GetHitCalculation kills a monster on the lethal flag.
-    CHECK(t.pVictim->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Death);
+    CHECK(t.pVictim->eAnimMode.eMonsterMode == MMODE_DEATH);
 
     // Two entries against two victims; FreeCombat removes every entry of the attacker.
     Pair u(0xc00c, 1);
@@ -583,7 +583,7 @@ TEST_CASE("unitgame: a player's kill awards experience and starts the monster's 
     SetStat(pMon, UNITSTAT_level, 1);
     SetStat(pMon, UNITSTAT_experience, 77);
     Dmg::KillMonster(tP.pGame, pMon, tP.pUnit, 1);
-    CHECK(pMon->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Death);
+    CHECK(pMon->eAnimMode.eMonsterMode == MMODE_DEATH);
     CHECK(Stat(tP.pUnit, UNITSTAT_experience) == 77);
     tScope.FreeAdded();
 }

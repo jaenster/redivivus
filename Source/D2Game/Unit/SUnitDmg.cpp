@@ -1769,10 +1769,10 @@ void __fastcall KillMonster(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pAttac
           if (!pUnit) {
             return;
           }
-          if (UnitGetMode(pUnit) == Death) {
+          if (UnitGetMode(pUnit) == MMODE_DEATH) {
             return;
           }
-          if (UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Dead) {
+          if (UnitGetMode(pUnit) == PMODE_DEAD) {
             return;
           }
 
@@ -1787,10 +1787,10 @@ void __fastcall KillMonster(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pAttac
           if (!pUnit) {
             return;
           }
-          if (UnitGetMode(pUnit) == Death) {
+          if (UnitGetMode(pUnit) == MMODE_DEATH) {
             return;
           }
-          if (UnitGetMode(pUnit) == Kick) {
+          if (UnitGetMode(pUnit) == PMODE_KICK) {
             return;
           }
 
@@ -1819,7 +1819,7 @@ void __fastcall KillMonster(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pAttac
       return;
     }
 
-    D2Game::Monster::MonsterMode::MonmodeInitModeChange(pUnit, Death, &pMonsterKill);
+    D2Game::Monster::MonsterMode::MonmodeInitModeChange(pUnit, MMODE_DEATH, &pMonsterKill);
     if (pAttacker) {
       int32_t nAttackerYPos;
       nAttackerYPos = D2Common::Units::GetYPosFromDynamicPathUnit(pAttacker);
@@ -2042,7 +2042,7 @@ void __fastcall GetHitCalculation(::SGAMEDATA * pGameIn, ::UNIT * pUnit, ::UNIT 
         }
 
         if (wFlags & 2) {
-          if (!pVictim || UnitGetMode(pVictim) == Death || UnitGetMode(pVictim) == eD2PlayerAnimMode_ns::Dead) {
+          if (!pVictim || UnitGetMode(pVictim) == MMODE_DEATH || UnitGetMode(pVictim) == PMODE_DEAD) {
             return;
           }
 
@@ -2072,7 +2072,7 @@ void __fastcall GetHitCalculation(::SGAMEDATA * pGameIn, ::UNIT * pUnit, ::UNIT 
       }
       case UNIT_MONSTER:
       {
-        if (!pVictim || UnitGetMode(pVictim) == eD2MonsterAnimMode_ns::Death || UnitGetMode(pVictim) == eD2MonsterAnimMode_ns::Dead) {
+        if (!pVictim || UnitGetMode(pVictim) == MMODE_DEATH || UnitGetMode(pVictim) == MMODE_DEAD) {
           return;
         }
 
@@ -2091,7 +2091,7 @@ void __fastcall GetHitCalculation(::SGAMEDATA * pGameIn, ::UNIT * pUnit, ::UNIT 
 
         D2ModeChangeStrc sModeChange;
         if (wFlags & 8) {
-          D2Game::Monster::MonsterMode::MonmodeInitModeChange(pVictim, eD2MonsterAnimMode_ns::Knockback, &sModeChange);
+          D2Game::Monster::MonsterMode::MonmodeInitModeChange(pVictim, MMODE_KNOCKBACK, &sModeChange);
           sModeChange.pTargetUnit = pUnit;
           D2Game::Monster::MonsterMode::ExecuteLifecycleTransition(pGameIn, &sModeChange, 1);
           return;
@@ -2111,14 +2111,14 @@ void __fastcall GetHitCalculation(::SGAMEDATA * pGameIn, ::UNIT * pUnit, ::UNIT 
             return;
           }
 
-          D2Game::Monster::MonsterMode::MonmodeInitModeChange(pVictim, eD2MonsterAnimMode_ns::Block, &sModeChange);
+          D2Game::Monster::MonsterMode::MonmodeInitModeChange(pVictim, MMODE_BLOCK, &sModeChange);
           D2Game::Monster::MonsterMode::ExecuteLifecycleTransition(pGameIn, &sModeChange, 1);
           return;
         }
 
         if (wFlags & 4) {
           if (D2Common::Stats::StatsEx::GetStatsByState(pVictim, UNIT_STATE_STUNNED) || !DamageShouldSkipHitRecovery(pVictim, pDamage, pDamage->dwHitClass)) {
-            D2Game::Monster::MonsterMode::MonmodeInitModeChange(pVictim, eD2MonsterAnimMode_ns::GetHit, &sModeChange);
+            D2Game::Monster::MonsterMode::MonmodeInitModeChange(pVictim, MMODE_GETHIT, &sModeChange);
             D2Game::Monster::MonsterMode::ExecuteLifecycleTransition(pGameIn, &sModeChange, 1);
             Monsters::DispatchUModDamaged(pGameIn, pVictim);
             return;
@@ -2277,12 +2277,12 @@ void __fastcall DamageProcessCombatQueueEntry(::SGAMEDATA * pGame, ::UNIT * pUni
         if (eEntryAttackerType != UNIT_OBJECT) {
           switch (eEntryAttackerType) {
           case UNIT_PLAYER:
-            if (UnitGetMode(pUnit) == Death) {
+            if (UnitGetMode(pUnit) == MMODE_DEATH) {
               return;
             }
             break;
           case UNIT_MONSTER:
-            if (UnitGetMode(pUnit) == eD2MonsterAnimMode_ns::Death) {
+            if (UnitGetMode(pUnit) == MMODE_DEATH) {
               return;
             }
             break;
@@ -2306,12 +2306,12 @@ void __fastcall DamageProcessCombatQueueEntry(::SGAMEDATA * pGame, ::UNIT * pUni
         if (eEntryAttackerType != UNIT_OBJECT) {
           switch (eEntryAttackerType) {
           case UNIT_PLAYER:
-            if (UnitGetMode(pUnit) == Death) {
+            if (UnitGetMode(pUnit) == MMODE_DEATH) {
               return;
             }
             break;
           case UNIT_MONSTER:
-            if (UnitGetMode(pUnit) == eD2MonsterAnimMode_ns::Death) {
+            if (UnitGetMode(pUnit) == MMODE_DEATH) {
               return;
             }
             break;
@@ -2662,7 +2662,7 @@ static int32_t sDamageGetPassiveWeaponBlock(::UNIT * pUnit) {
 static uint32_t __stdcall sDamageCheckDefenseEvasion(int32_t bIsMissile, ::UNIT * pUnit, ::UNIT * pUnit2) {
     uint32_t nResult = 0;
     if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER) {
-      if (UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Run || UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Walk) {
+      if (UnitGetMode(pUnit) == PMODE_RUN || UnitGetMode(pUnit) == PMODE_WALK) {
         int nEvade = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_passive_evade, 0);
         if (nEvade > 0) {
           int nRoll = D2_SeedRoll(&pUnit->sSeed) % 100;
@@ -2706,7 +2706,7 @@ static uint32_t __stdcall sDamageCheckDefenseEvasion(int32_t bIsMissile, ::UNIT 
         }
       }
     } else {
-      BOOL bMoving = pUnit && (UnitGetMode(pUnit) == eD2MonsterAnimMode_ns::Run || UnitGetMode(pUnit) == eD2MonsterAnimMode_ns::Walk);
+      BOOL bMoving = pUnit && (UnitGetMode(pUnit) == MMODE_RUN || UnitGetMode(pUnit) == MMODE_WALK);
       if (!bMoving) {
         int nBlock = sDamageGetPassiveWeaponBlock(pUnit);
         if (nBlock > 0) {
@@ -2771,7 +2771,7 @@ uint32_t __fastcall DamageCheckBlockAndEvasion(::SGAMEDATA * pGame, ::UNIT * pUn
     if (pDefUnit && UnitGetType(pDefUnit) == UNIT_PLAYER) {
       BOOL bIsMoving;
       bIsMoving = D2Common::Units::IsInMovingMode(pDefUnit);
-      if (bIsMoving && UnitGetMode(pDefUnit) != Walk) {
+      if (bIsMoving && UnitGetMode(pDefUnit) != MMODE_WALK) {
         nBlockRate /= 3;
       }
     }
@@ -3324,7 +3324,7 @@ uint16_t __fastcall DamageCalcHitCheck(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UN
     switch (UnitGetType(pUnit2)) {
       case UNIT_PLAYER:
         {
-          if (UnitGetMode(pUnit2) == eD2PlayerAnimMode_ns::Run) {
+          if (UnitGetMode(pUnit2) == PMODE_RUN) {
             wHitFlags = 1;
           }
 

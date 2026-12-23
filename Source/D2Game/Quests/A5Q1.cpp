@@ -620,7 +620,7 @@ void __fastcall InitFuncLarzukStandard(D2ObjectInitFnArg * pInitArg) {
       return;
     }
 
-    ::UNIT* pSpawnedUnit = Monster::Create::SpawnMonsterAtRoomPos(pInitArg->pGame, pSpawnRoom, sSpawnPos.x, sSpawnPos.y, 0x1ff, eD2MonsterAnimMode_ns::Neutral, 5, 0);
+    ::UNIT* pSpawnedUnit = Monster::Create::SpawnMonsterAtRoomPos(pInitArg->pGame, pSpawnRoom, sSpawnPos.x, sSpawnPos.y, 0x1ff, MMODE_NEUTRAL, 5, 0);
     if (!pSpawnedUnit) {
       return;
     }

@@ -99,11 +99,11 @@ TEST_CASE("d2game items: picking up to the pack fills free cells until none fits
         REQUIRE(pItem != nullptr);
         uint32_t nResult = 0;
         IMode::PickToInventory(Town().pGame, tHero.pPlayer, UnitGetId(pItem), &nResult);
-        if (ModeOf(pItem) == eD2ItemAnimMode_ns::Container) {
+        if (ModeOf(pItem) == ITEM_MODE_INVGRID) {
             nPicked++;
             CHECK(CItems::GetContainingInventoryPage(pItem) == INVPAGE_INVENTORY);
         } else {
-            CHECK(ModeOf(pItem) == eD2ItemAnimMode_ns::Ground);
+            CHECK(ModeOf(pItem) == ITEM_MODE_GROUND);
             FreeGround(pItem);
         }
     }

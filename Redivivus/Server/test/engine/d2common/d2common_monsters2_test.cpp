@@ -160,7 +160,7 @@ TEST_CASE("d2common: spawners spawn their own monster beside themselves") {
     CHECK(nMon == kFoulCrow1);
     CHECK(nX == 100u);
     CHECK(nY == 203u);
-    CHECK(eMode == eD2MonsterAnimMode_ns::Neutral);
+    CHECK(eMode == MMODE_NEUTRAL);
     nest->u.nClassId = kFoulCrowNest1 + 1;
     Mon::GetSpawnParameters(&nest->u, &nMon, &nX, &nY, &eMode, 0, nullptr);
     CHECK(nMon == kFoulCrow1 + 1);
@@ -183,13 +183,13 @@ TEST_CASE("d2common: spawners spawn their own monster beside themselves") {
     CHECK(nMon == 6);   // hungrydead1
     CHECK(nX == 33u);
     CHECK(nY == 44u);
-    CHECK(eMode == eD2MonsterAnimMode_ns::Skill1);
+    CHECK(eMode == MMODE_SKILL1);
     TestMonster * queen = MakeMonster(kSandMaggotQueen1, 20, 30);
     Mon::GetSpawnParameters(&queen->u, &nMon, &nX, &nY, &eMode, 0, nullptr);
     CHECK(nMon == kSandMaggot1);
     CHECK(nX == 28u);
     CHECK(nY == 30u);
-    CHECK(eMode == eD2MonsterAnimMode_ns::Skill1);
+    CHECK(eMode == MMODE_SKILL1);
 
     // Huts and Nihlathak ask the callback, two tiles down-right.
     TestMonster * hut = MakeMonster(kHut, 5, 6);
@@ -216,12 +216,12 @@ TEST_CASE("d2common: spawners spawn their own monster beside themselves") {
         CHECK(nX < 512u);
         CHECK(nY >= 488u);
         CHECK(nY < 512u);
-        CHECK(eMode == eD2MonsterAnimMode_ns::Attack1);
+        CHECK(eMode == MMODE_ATTACK1);
     }
     nMon = kBaalClone;
     Mon::GetSpawnParameters(&baal->u, &nMon, &nX, &nY, &eMode, 0, nullptr);
     CHECK(nMon == kBaalClone);
-    CHECK(eMode == eD2MonsterAnimMode_ns::Neutral);
+    CHECK(eMode == MMODE_NEUTRAL);
 
     // Anything else: a skeleton at (0,0).
     TestMonster * zombie = MakeMonster(kZombie1, 9, 9);
@@ -231,7 +231,7 @@ TEST_CASE("d2common: spawners spawn their own monster beside themselves") {
     CHECK(nMon == kSkeleton1);
     CHECK(nX == 0u);
     CHECK(nY == 0u);
-    CHECK(eMode == eD2MonsterAnimMode_ns::Neutral);
+    CHECK(eMode == MMODE_NEUTRAL);
     nMon = -2;
     Mon::GetSpawnParameters(nullptr, &nMon, &nX, &nY, &eMode, 0, nullptr);
     CHECK(nMon == kSkeleton1);

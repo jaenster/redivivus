@@ -61,7 +61,7 @@ TEST_CASE("skills4: GetHitCalculation starts the avoid skill in mode 0xd and fla
     CHECK((D2Common::Skills::GetFlags(pSkill) & 4) != 0);
     Uncast(pUnit, aBefore);
     tPlayer.Reset();
-    D2Common::Units::ChangeAnimMode(pUnit, eD2PlayerAnimMode_ns::Neutral);
+    D2Common::Units::ChangeAnimMode(pUnit, PMODE_NEUTRAL);
 }
 
 TEST_CASE("skills4: GetHitCalculation gives an evading player the remove-state event sound") {
@@ -114,7 +114,7 @@ TEST_CASE("skills4: GetHitCalculation turns knockback on a monster without a kno
     Dmg::GetHitCalculation(Game(), pUnit, pVictim, &tDmg);
     CHECK((tDmg.wResultFlags & 8) == 0);
     CHECK((tDmg.wResultFlags & 4) != 0);
-    CHECK(pVictim->eAnimMode.eMonsterMode != eD2MonsterAnimMode_ns::Knockback);
+    CHECK(pVictim->eAnimMode.eMonsterMode != MMODE_KNOCKBACK);
 }
 
 TEST_CASE("skills4: GetHitCalculation leaves an unblocking monster standing and resends a moved life bar") {
@@ -129,7 +129,7 @@ TEST_CASE("skills4: GetHitCalculation leaves an unblocking monster standing and 
     if (!D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(0, 6)) {
         D2DamageStrc tBlock = Damage(0x10);
         Dmg::GetHitCalculation(Game(), pUnit, pSkeleton, &tBlock);
-        CHECK(pSkeleton->eAnimMode.eMonsterMode != eD2MonsterAnimMode_ns::Block);
+        CHECK(pSkeleton->eAnimMode.eMonsterMode != MMODE_BLOCK);
     }
     // Flag 1 with damage: a full-life monster whose last sent percent is 0 is 128 128ths off, more than
     // four, so the life bar goes out again (UNITFLAG_UPGRLIFENHITCLASS).
@@ -162,9 +162,9 @@ TEST_CASE("skills4: KillMonster on a player victim only awards and leaves the pl
     Dmg::KillMonster(Game(), pUnit, nullptr, 1);
     CHECK_FALSE(UnitIsDead(pUnit));
     // A dead player is left alone.
-    D2Common::Units::ChangeAnimMode(pUnit, eD2PlayerAnimMode_ns::Dead);
+    D2Common::Units::ChangeAnimMode(pUnit, PMODE_DEAD);
     Dmg::KillMonster(Game(), pUnit, pSkeleton, 1);
-    CHECK(Mode(pUnit) == eD2PlayerAnimMode_ns::Dead);
-    D2Common::Units::ChangeAnimMode(pUnit, eD2PlayerAnimMode_ns::Neutral);
+    CHECK(Mode(pUnit) == PMODE_DEAD);
+    D2Common::Units::ChangeAnimMode(pUnit, PMODE_NEUTRAL);
     tPlayer.Reset();
 }

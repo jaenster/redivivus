@@ -56,7 +56,7 @@ TEST_CASE("d2game items3: a worn item_aura stat runs the aura timer until the it
     // skills.txt Might (98): an aura with aurastate might (33).
     UNIT * pCap = WearCap(pUnit, UNITSTAT_item_aura, 3, SKILL_Might);
     REQUIRE(pCap != nullptr);
-    CHECK(UnitGetMode(pCap) == eD2ItemAnimMode_ns::Equipment);
+    CHECK(UnitGetMode(pCap) == ITEM_MODE_INVBODY);
     // ProcessPeriodicAuraTick: event 9 (periodic stats) armed for the owner.
     CHECK(GetTimerFrameOrZero(pGame, pUnit) > pGame->dwGameFrame);
     // Off to the cursor (0x1C, head = 1): DeactivateAura clears the state and the timer.

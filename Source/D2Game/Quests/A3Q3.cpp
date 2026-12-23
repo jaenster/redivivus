@@ -929,7 +929,7 @@ BOOL __fastcall OperateFuncActivateGidbinn(D2ObjectOperateFnArg * pOperation) {
     D2ObjectsTxt* pObjTxt;
     D2QuestDataA2Q3Strc* pA2Q3Data;
     ::UNIT* pVictim = pOperation->sArg.hObject;
-    if (!(!pVictim || UnitGetMode(pVictim) == Death)) {
+    if (!(!pVictim || UnitGetMode(pVictim) == MMODE_DEATH)) {
       return 0;
     }
 

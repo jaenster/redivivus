@@ -622,7 +622,7 @@ DWORD __fastcall SplitGoldToPartyMembers(::SGAMEDATA * pGame, ::UNIT * pUnit, in
       ::UNIT* pPartyMember = SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, pMember->nUnitGUID);
       if (pPartyMember && pPartyMember != pUnit) {
         ROOM* pRoom = D2Common::Units::UnitGetRoom(pPartyMember);
-        if (pRoom && D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom) == eLevelId && D2Common::Units::GetAnimMode(pUnit) != Death && D2Common::Units::GetAnimMode(pUnit) != eD2PlayerAnimMode_ns::Dead) {
+        if (pRoom && D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom) == eLevelId && D2Common::Units::GetAnimMode(pUnit) != MMODE_DEATH && D2Common::Units::GetAnimMode(pUnit) != PMODE_DEAD) {
           nGoldAccepted = 0;
           nGoldOverflow = 0;
           sGoldCalculations(pPartyMember, &nGoldAccepted, &nGoldOverflow, nShare);

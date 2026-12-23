@@ -41,9 +41,9 @@ void __fastcall InitFuncNatalyaStart(D2ObjectInitFnArg * pInitArg) {
       return;
     }
 
-    pGuardianQuest = Monster::Create::SpawnMonsterAtRoomPos(pInitArg->pGame, pInitArg->pRoom, pInitArg->nX, pInitArg->nY, 0x129, eD2MonsterAnimMode_ns::Neutral, -1, 0);
+    pGuardianQuest = Monster::Create::SpawnMonsterAtRoomPos(pInitArg->pGame, pInitArg->pRoom, pInitArg->nX, pInitArg->nY, 0x129, MMODE_NEUTRAL, -1, 0);
     if (!pGuardianQuest) {
-      pGuardianQuest = Monster::Create::SpawnMonsterAtRoomPos(pInitArg->pGame, pInitArg->pRoom, pInitArg->nX, pInitArg->nY, 0x129, eD2MonsterAnimMode_ns::Neutral, 3, 0);
+      pGuardianQuest = Monster::Create::SpawnMonsterAtRoomPos(pInitArg->pGame, pInitArg->pRoom, pInitArg->nX, pInitArg->nY, 0x129, MMODE_NEUTRAL, 3, 0);
       if (!pGuardianQuest) {
         pQuestSpecific->nDarkWandererMapAiState = '\0';
         return;
@@ -235,7 +235,7 @@ void __fastcall InitFuncDarkWanderer(D2ObjectInitFnArg * pInitArg) {
       nSpawnY = pInitArg->nY;
       pA3Q7Data->tDarkWandererCoords.nY = nSpawnY;
       pRoom = D2Common::Collision::DungeonFindRoomGame(pInitArg->pRoom, pA3Q7Data->tDarkWandererCoords.nX, nSpawnY);
-      pSpawnedMonster = Monster::Create::SpawnMonsterAtRoomPos(pInitArg->pGame, pRoom, pA3Q7Data->tDarkWandererCoords.nX, pA3Q7Data->tDarkWandererCoords.nY, 0x170, eD2MonsterAnimMode_ns::Neutral, -1, 0);
+      pSpawnedMonster = Monster::Create::SpawnMonsterAtRoomPos(pInitArg->pGame, pRoom, pA3Q7Data->tDarkWandererCoords.nX, pA3Q7Data->tDarkWandererCoords.nY, 0x170, MMODE_NEUTRAL, -1, 0);
       if (pSpawnedMonster) {
         pA3Q7Data->bQuestCompleted = false;
       }

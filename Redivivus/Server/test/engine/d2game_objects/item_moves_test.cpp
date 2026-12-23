@@ -56,7 +56,7 @@ TEST_CASE("d2game objects: a tome picked up onto a tome merges its charges up to
     SetStat(pThird, UNITSTAT_quantity, 15);
     PickToPack(tHero.pPlayer, pThird);
     CHECK(Stat(pTome, UNITSTAT_quantity) == nMax);
-    if (StillExists(pThird, UnitGetId(pThird)) && ModeOf(pThird) == eD2ItemAnimMode_ns::Ground) {
+    if (StillExists(pThird, UnitGetId(pThird)) && ModeOf(pThird) == ITEM_MODE_GROUND) {
         CHECK(Stat(pThird, UNITSTAT_quantity) == 12 + 15 - nMax);
         FreeGround(pThird);
     }
@@ -112,10 +112,10 @@ TEST_CASE("d2game objects: a two-handed weapon from the cursor takes the arm and
     // bSkipRequirementsCheck 1 keeps the bow's requirements out of this case.
     CHECK(IMode::EquipItemToSwapBodyLoc(Town().pGame, tHero.pPlayer, UnitGetId(pBow), INVBODYLOC_RARM, 1, &bBad));
     CHECK(Inv::GetItemByGridOffset(InvOf(tHero.pPlayer), INVBODYLOC_RARM) == pBow);
-    CHECK(ModeOf(pBow) == eD2ItemAnimMode_ns::Equipment);
+    CHECK(ModeOf(pBow) == ITEM_MODE_INVBODY);
     CHECK(Inv::GetItemByGridOffset(InvOf(tHero.pPlayer), INVBODYLOC_LARM) == nullptr);
     CHECK(CursorOf(tHero.pPlayer) == pShield);
-    CHECK(ModeOf(pShield) == eD2ItemAnimMode_ns::Cursor);
+    CHECK(ModeOf(pShield) == ITEM_MODE_HAND);
     // Any other body location is bad parameters.
     bBad = 0;
     CHECK_FALSE(IMode::EquipItemToSwapBodyLoc(Town().pGame, tHero.pPlayer, UnitGetId(pShield), INVBODYLOC_FEET, 1, &bBad));
@@ -134,7 +134,7 @@ TEST_CASE("d2game objects: a cursor potion swaps places with a potion in the bel
     REQUIRE(PickUp(tHero.pPlayer, pRed));
     BOOL bBad = 0;
     REQUIRE(IMode::TryPlaceInBelt(Town().pGame, tHero.pPlayer, UnitGetId(pRed), 0, 1, &bBad));
-    REQUIRE(ModeOf(pRed) == eD2ItemAnimMode_ns::Belt);
+    REQUIRE(ModeOf(pRed) == ITEM_MODE_INVBELT);
     const int nSlot = GridX(pRed);
     UNIT * pBlue = GroundItem("mp1");
     REQUIRE(pBlue != nullptr);
@@ -142,10 +142,10 @@ TEST_CASE("d2game objects: a cursor potion swaps places with a potion in the bel
     BOOL bBadSwap = 0;
     CHECK(IMode::BeltSwapItem(Town().pGame, tHero.pPlayer, UnitGetId(pBlue), UnitGetId(pRed), &bBadSwap));
     // BeltSwapItem: the cursor potion takes the belt box, the belt potion goes to the cursor.
-    CHECK(ModeOf(pBlue) == eD2ItemAnimMode_ns::Belt);
+    CHECK(ModeOf(pBlue) == ITEM_MODE_INVBELT);
     CHECK(GridX(pBlue) == nSlot);
     CHECK(CursorOf(tHero.pPlayer) == pRed);
-    CHECK(ModeOf(pRed) == eD2ItemAnimMode_ns::Cursor);
+    CHECK(ModeOf(pRed) == ITEM_MODE_HAND);
     Inv::SetCursorItem(InvOf(tHero.pPlayer), nullptr);
     FreeItem(pRed);
 }
@@ -162,7 +162,7 @@ TEST_CASE("d2game objects: a cursor item dropped onto the cube goes into the cub
     int nResult = 0;
     CHECK(IMode::PlaceItemInCube(Town().pGame, tHero.pPlayer, (int32_t)UnitGetId(pGem), (int32_t)UnitGetId(pCube), &nResult));
     CHECK(CursorOf(tHero.pPlayer) == nullptr);
-    CHECK(ModeOf(pGem) == eD2ItemAnimMode_ns::Container);
+    CHECK(ModeOf(pGem) == ITEM_MODE_INVGRID);
     CHECK(CItems::GetContainingInventoryPage(pGem) == INVPAGE_CUBE);
 }
 
@@ -201,7 +201,7 @@ TEST_CASE("d2game objects: a bow put on the shield arm sends the weapon to the p
     // target arm, the item that was there ends on the cursor.
     CHECK(Inv::GetItemByGridOffset(pInv, INVBODYLOC_LARM) == pBow);
     CHECK(Inv::GetItemByGridOffset(pInv, INVBODYLOC_RARM) == nullptr);
-    CHECK(ModeOf(pSword) == eD2ItemAnimMode_ns::Container);
+    CHECK(ModeOf(pSword) == ITEM_MODE_INVGRID);
     CHECK(CItems::GetContainingInventoryPage(pSword) == INVPAGE_INVENTORY);
     CHECK(CursorOf(tHero.pPlayer) == pShield);
     Inv::SetCursorItem(pInv, nullptr);

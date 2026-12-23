@@ -135,7 +135,7 @@ static bool sKillAndRemoveAncient(::SGAMEDATA * pGame, DWORD nUnitGUID) {
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pAncientUnit);
     if (pRoom) {
       D2ModeChangeStrc sMonsterKill;
-      Monster::MonsterMode::MonmodeInitModeChange(pAncientUnit, eD2MonsterAnimMode_ns::Dead, &sMonsterKill);
+      Monster::MonsterMode::MonmodeInitModeChange(pAncientUnit, MMODE_DEAD, &sMonsterKill);
       Monster::MonsterMode::ExecuteLifecycleTransition(pGame, &sMonsterKill, 1);
       eUnitType = UNIT_MONSTER;
       D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UnitGetRoom(pAncientUnit), eUnitType, nUnitGUID);
@@ -239,7 +239,7 @@ void __fastcall SpawnAncientTimer(D2QuestDataStrc * pQuestData, ::UNIT * pUnit) 
     POINT sSpawnPos;
     int nAncientSlot;
     D2QuestDataA5Q5Strc* pQuestSpecificData = pQuestData->pQuestSpecificData.pA5Q5;
-    if (!((!pUnit || UnitGetMode(pUnit) != eD2PlayerAnimMode_ns::GetHit) && pQuestSpecificData->nSpawnedAncientCount < 3)) {
+    if (!((!pUnit || UnitGetMode(pUnit) != PMODE_GETHIT) && pQuestSpecificData->nSpawnedAncientCount < 3)) {
       return;
     }
     if (!pUnit) {
@@ -285,7 +285,7 @@ void __fastcall SpawnAncientTimer(D2QuestDataStrc * pQuestData, ::UNIT * pUnit) 
       GAME::Event::SetEvent(pQuestDataLocal->pGame, pUnit, 7, pQuestDataLocal->pGame->dwGameFrame + 10, 0, 0);
       return;
     }
-    if (!pUnit || UnitGetMode(pUnit) != eD2PlayerAnimMode_ns::GetHit) {
+    if (!pUnit || UnitGetMode(pUnit) != PMODE_GETHIT) {
       D2Common::Units::ChangeAnimMode(pUnit, 4);
       pQuestSpecificData->anStatueMode[nAncientSlot] = 4;
     }
@@ -445,7 +445,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
     if (bCompleted) {
       const BOOL bJustCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->nQuestIdReal, QUESTSTATE_JustCompleted);
       switch (nNpcId) {
-        case MonsterUnitLarzuk:
+        case MONSTERCLASS_LARZUK:
           if (!D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->nQuestIdReal, QUESTSTATE_Step0x05)) {
             AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcId, 5);
           } else if (bJustCompleted) {
@@ -459,21 +459,21 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
             AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcId, 3);
           }
           break;
-        case MonsterUnitDrehya1:
+        case MONSTERCLASS_DREHYA:
           if (!D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->nQuestIdReal, QUESTSTATE_Step0x07)) {
             AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcId, 5);
           } else if (bJustCompleted) {
             AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcId, 3);
           }
           break;
-        case MonsterUnitMalah:
+        case MONSTERCLASS_MALAH:
           if (!D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->nQuestIdReal, QUESTSTATE_Step0x08)) {
             AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcId, 5);
           } else if (bJustCompleted) {
             AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcId, 3);
           }
           break;
-        case MonsterUnitQualkehk:
+        case MONSTERCLASS_QUALKEHK:
           if (!D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->nQuestIdReal, QUESTSTATE_Step0x09)) {
             AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcId, 5);
           } else if (bJustCompleted) {
@@ -1222,7 +1222,7 @@ BOOL __fastcall OperateFuncAncientsAltarActivate(D2ObjectOperateFnArg * pOperati
       D2QuestDataA5Q5Strc* pQuestSpecificData;
       pUnit = pOperation->sArg.hObject;
       pQuestSpecificData = pQuestData->pQuestSpecificData.pA5Q5;
-      if (pUnit && UnitGetMode(pUnit) != Death) {
+      if (pUnit && UnitGetMode(pUnit) != MMODE_DEATH) {
         return 0;
       }
 
@@ -1247,7 +1247,7 @@ BOOL __fastcall OperateFuncAncientsAltarActivate(D2ObjectOperateFnArg * pOperati
       }
 
       pUnit = pOperation->sArg.hObject;
-      if (!pUnit || UnitGetMode(pUnit) == Death) {
+      if (!pUnit || UnitGetMode(pUnit) == MMODE_DEATH) {
         D2Common::Units::ChangeAnimMode(pUnit, 1);
         pQuestSpecificData->nAltarObjectMode = 2;
       }
@@ -1283,13 +1283,13 @@ BOOL __fastcall OperateFuncWorldstonePortalActivate(D2ObjectOperateFnArg * pOper
       D2ObjectsTxt* pObjectTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(pOperation->nObjectClassId);
       ::UNIT* pUnit = pOperation->sArg.hObject;
       if (!pUnit) {
-        eAnimMode = eD2ObjectAnimMode_ns::Neutral;
+        eAnimMode = OBJECT_MODE_NEUTRAL;
       } else {
         eAnimMode = UnitGetMode(pUnit);
       }
 
       switch (eAnimMode) {
-        case eD2ObjectAnimMode_ns::Neutral:
+        case OBJECT_MODE_NEUTRAL:
           {
             D2Common::Units::ChangeAnimMode(pUnit, 1);
             D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(D2Common::Units::UnitGetRoom(pOperation->sArg.hObject), 0);
@@ -1297,7 +1297,7 @@ BOOL __fastcall OperateFuncWorldstonePortalActivate(D2ObjectOperateFnArg * pOper
             GAME::Event::SetEvent(pGame, pOperation->sArg.hObject, 1, (pObjectTxt->FrameCnt[1] >> 8) + pGame->dwGameFrame, 0, 0);
             break;
           }
-        case Opened:
+        case OBJECT_MODE_OPENED:
           {
             A2Q6::TakeStairs(pOperation);
             D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(D2Common::Units::UnitGetRoom(pOperation->sArg.hObject), 1);
@@ -1317,7 +1317,7 @@ BOOL __fastcall CountLivingPlayersOnSummit(::SGAMEDATA * pGame, ::UNIT * pUnit, 
     if (pRoom) {
       eD2LevelId eLevel;
       eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-      if (eLevel == LEVEL_ArreatSummit && pUnit && UnitGetMode(pUnit) != Death && UnitGetMode(pUnit) != eD2PlayerAnimMode_ns::Dead) {
+      if (eLevel == LEVEL_ArreatSummit && pUnit && UnitGetMode(pUnit) != MMODE_DEATH && UnitGetMode(pUnit) != PMODE_DEAD) {
         pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_RiteOfPassage);
         pQuestData->pQuestSpecificData.pA5Q5->nPlayersOnSummit++;
       }
@@ -1417,7 +1417,7 @@ BOOL __fastcall OperateFuncWorldstoneStairPortal(D2ObjectOperateFnArg * pOperati
     ::UNIT* pUnit = pOperation->sArg.hObject;
     D2QuestDataA5Q5Strc* pQuestSpecificData = pQuestData->pQuestSpecificData.pA5Q5;
     if (!pUnit) {
-      eAnimMode = eD2ObjectAnimMode_ns::Neutral;
+      eAnimMode = OBJECT_MODE_NEUTRAL;
     } else {
       eAnimMode = UnitGetMode(pUnit);
     }
@@ -1427,7 +1427,7 @@ BOOL __fastcall OperateFuncWorldstoneStairPortal(D2ObjectOperateFnArg * pOperati
         {
           return 0;
         }
-      case Opened:
+      case OBJECT_MODE_OPENED:
         {
           if (!pQuestSpecificData->bAncientsDefeated) {
             PlayLockedSound(pOperation);
@@ -1436,7 +1436,7 @@ BOOL __fastcall OperateFuncWorldstoneStairPortal(D2ObjectOperateFnArg * pOperati
             pQuestSpecificData->nSummitDoorObjectMode = 0;
           }
         }
-      case Operating:
+      case OBJECT_MODE_OPERATING:
         {
           if (!pQuestSpecificData->bAncientsDefeated) {
             PlayLockedSound(pOperation);
@@ -1448,7 +1448,7 @@ BOOL __fastcall OperateFuncWorldstoneStairPortal(D2ObjectOperateFnArg * pOperati
           D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, 0);
           return 0;
         }
-      case eD2ObjectAnimMode_ns::Neutral:
+      case OBJECT_MODE_NEUTRAL:
         {
           if (!pQuestSpecificData->bAncientsDefeated) {
             D2Common::Units::ChangeAnimMode(pUnit, 1);

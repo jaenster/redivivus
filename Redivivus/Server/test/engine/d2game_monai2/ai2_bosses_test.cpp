@@ -180,7 +180,7 @@ TEST_CASE("ai2 bosses: a stored Diablo decision runs its skill on the next think
         int nDecision;
         uint32_t eMode;
     };
-    const Case kCases[] = {{13, 10}, {9, 10}, {1, eD2MonsterAnimMode_ns::Walk}, {15, eD2MonsterAnimMode_ns::Neutral}};
+    const Case kCases[] = {{13, 10}, {9, 10}, {1, MMODE_WALK}, {15, MMODE_NEUTRAL}};
     for (const Case & c : kCases) {
         CAPTURE(c.nDecision);
         UnitScope tScope;
@@ -192,7 +192,7 @@ TEST_CASE("ai2 bosses: a stored Diablo decision runs its skill on the next think
         D2AiGeneralStrc * pAi = AiOf(pDiablo);
         REQUIRE(V(pAi->pfnAi) == &AI::ThinkDiablo);
         pAi->nArgs[0] = c.nDecision;
-        uint32_t eSeen = eD2MonsterAnimMode_ns::Neutral;
+        uint32_t eSeen = MMODE_NEUTRAL;
         for (int i = 0; i < 40 && pAi->nArgs[0] == c.nDecision; i++) {
             d2game_units::Tick();
             f.UpdateClient();

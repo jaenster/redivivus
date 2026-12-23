@@ -93,7 +93,7 @@ BOOL __fastcall OperateFuncA4Q2DiabloSealCreateGlow1(D2ObjectOperateFnArg * pOpe
     D2QuestDataA4Q2Strc* pA4Q2Data;
     POINT* pGlowCoord;
     ::UNIT* pVictim = pOperation->sArg.hObject;
-    if (!pVictim || UnitGetMode(pVictim) == Death) {
+    if (!pVictim || UnitGetMode(pVictim) == MMODE_DEATH) {
       D2QuestDataStrc* pQuestData;
       pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_TerrorsEnd);
       if (pQuestData) {
@@ -114,7 +114,7 @@ BOOL __fastcall OperateFuncA4Q2DiabloSealCreateGlow2(D2ObjectOperateFnArg * pOpe
     D2QuestDataA4Q2Strc* pA4Q2Data;
     POINT* pCoord;
     ::UNIT* pVictim = pOperation->sArg.hObject;
-    if (!pVictim || UnitGetMode(pVictim) == Death) {
+    if (!pVictim || UnitGetMode(pVictim) == MMODE_DEATH) {
       D2QuestDataStrc* pQuestData;
       pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_TerrorsEnd);
       if (pQuestData) {
@@ -135,7 +135,7 @@ BOOL __fastcall OperateFuncA4Q2DiabloSealCreateGlow3(D2ObjectOperateFnArg * pOpe
     D2QuestDataA4Q2Strc* pA4Q2Data;
     POINT* pCoord;
     ::UNIT* pVictim = pOperation->sArg.hObject;
-    if (!pVictim || UnitGetMode(pVictim) == Death) {
+    if (!pVictim || UnitGetMode(pVictim) == MMODE_DEATH) {
       D2QuestDataStrc* pQuestData;
       pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_TerrorsEnd);
       if (pQuestData) {

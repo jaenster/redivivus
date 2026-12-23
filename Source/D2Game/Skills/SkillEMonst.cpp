@@ -707,7 +707,7 @@ void __fastcall OnDeathSpawnExpire(::UNIT * pUnit, eD2States eState, D2StatListE
     short int sSummonId;
     D2Common::DATATBLS::ItemStats::SetState(pUnit, eState, 0);
     int nSummonMonStatsId = 0x227;
-    eD2MonsterAnimMode eSpawnAnimMode = eD2MonsterAnimMode_ns::Neutral;
+    eD2MonsterAnimMode eSpawnAnimMode = MMODE_NEUTRAL;
     if (nStatListParam) {
       eD2Skills nSkillId;
       nSkillId = D2Common::Stats::StatsEx::GetSkillId(nStatListParam);

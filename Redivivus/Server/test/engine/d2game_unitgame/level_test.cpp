@@ -76,7 +76,7 @@ TEST_CASE("unitgame: outside town a player gets hit or blocks by the result flag
     // DamageShouldSkipHitRecovery) starts GetHit (mode 4) through PlrModesMoveToLocation.
     D2DamageStrc d = Hit(1 | 4, nMax);
     Dmg::GetHitCalculation(pGame, pMon, p, &d);
-    CHECK(PlayerMode(p) == eD2PlayerAnimMode_ns::GetHit);
+    CHECK(PlayerMode(p) == PMODE_GETHIT);
     // The elemental hit class was added (sDamageGetElementalDamageTypeFlags) and stored on the victim.
     CHECK(p->dwLastHitClass == d.dwHitClass);
 
@@ -84,20 +84,20 @@ TEST_CASE("unitgame: outside town a player gets hit or blocks by the result flag
     // the faster-block-rate recovery (rate / 8 + 15 frames).
     D2Common::Stats::StatsEx::SetUnitStat(p, UNITSTAT_lastblockframe, (int32_t)pGame->dwGameFrame - 100, 0);
     D2Common::Stats::StatsEx::SetUnitStat(p, UNITSTAT_item_fasterblockrate, 0, 0);
-    D2Common::Units::ChangeAnimMode(p, eD2PlayerAnimMode_ns::Neutral);
+    D2Common::Units::ChangeAnimMode(p, PMODE_NEUTRAL);
     D2DamageStrc b = Hit(0x10, 0);
     Dmg::GetHitCalculation(pGame, pMon, p, &b);
-    CHECK(PlayerMode(p) == eD2PlayerAnimMode_ns::Block);
+    CHECK(PlayerMode(p) == PMODE_BLOCK);
     CHECK(Stat(p, UNITSTAT_lastblockframe) == (int32_t)pGame->dwGameFrame);
-    D2Common::Units::ChangeAnimMode(p, eD2PlayerAnimMode_ns::Neutral);
+    D2Common::Units::ChangeAnimMode(p, PMODE_NEUTRAL);
     Dmg::GetHitCalculation(pGame, pMon, p, &b);
-    CHECK(PlayerMode(p) == eD2PlayerAnimMode_ns::Neutral);
+    CHECK(PlayerMode(p) == PMODE_NEUTRAL);
 
     // A light hit marks the life bar for an update instead.
     p->eUnitFlags &= ~UNITFLAG_UPGRLIFENHITCLASS;
     D2DamageStrc l = Hit(1 | 4, 0x80);
     Dmg::GetHitCalculation(pGame, pMon, p, &l);
-    CHECK(PlayerMode(p) == eD2PlayerAnimMode_ns::Neutral);
+    CHECK(PlayerMode(p) == PMODE_NEUTRAL);
     CHECK((p->eUnitFlags & UNITFLAG_UPGRLIFENHITCLASS) != 0);
     Level::InitLevel(pGame, p, LEVEL_RogueEncampment, 0);
 }

@@ -169,7 +169,7 @@ TEST_CASE("items4: DuplicateFromSerializedData clones a socketed item with its f
     for (UNIT * p = Inv::GetFirstItem(pClone->pInventory); p; p = Inv::GetNextItem(p)) {
         nCv += D2GamePlayer2Msg::ItemCode(p) == D2GamePlayer2Msg::ItemCode("gcv") ? 1 : 0;
         nCr += D2GamePlayer2Msg::ItemCode(p) == D2GamePlayer2Msg::ItemCode("gcr") ? 1 : 0;
-        CHECK(UnitGetMode(p) == eD2ItemAnimMode_ns::InItem);
+        CHECK(UnitGetMode(p) == ITEM_MODE_ITEMINV);
     }
     CHECK(nCv == 1);
     CHECK(nCr == 1);

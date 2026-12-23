@@ -77,7 +77,7 @@ TEST_CASE("d2game items: a vendor's stock stays within the store level and quali
             if (nQuality != QUALITY_NORMAL || pTxt->nLevel > 1) {
                 CHECK(pTxt->nLevel <= 30 + 5);
             }
-            CHECK(ModeOf(pItem) == eD2ItemAnimMode_ns::Container);
+            CHECK(ModeOf(pItem) == ITEM_MODE_INVGRID);
         }
         tNpc.Close(tHero.pPlayer);
         CHECK(SUnit::GetInteractedNpc(Town().pGame, tHero.pPlayer) == nullptr);
@@ -217,7 +217,7 @@ TEST_CASE("d2game items: selling pays the npc.txt buy multiple and takes the ite
         tNpc.Talk(tHero.pPlayer);
         tNpc.Menu(tHero.pPlayer, 1);
         const int32_t nPaid = PlainBuyPrice(tNpc.Txt(), ItemsTxt(szCode), Town().pGame->nDifficulty);
-        NPC::SellItem(Town().pGame, tHero.pPlayer, tNpc.Guid(), UnitGetId(pItem), eD2ItemAnimMode_ns::Container, 0);
+        NPC::SellItem(Town().pGame, tHero.pPlayer, tNpc.Guid(), UnitGetId(pItem), ITEM_MODE_INVGRID, 0);
         CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) == 100 + nPaid);
         CHECK(CountItems(tHero.pPlayer) == 0);
         tNpc.Close(tHero.pPlayer);
@@ -231,7 +231,7 @@ TEST_CASE("d2game items: a starting item sells for 1 gold") {
     D2Game::PLAYER::Player::CreateAllStarterItems(tHero.pPlayer, Town().pGame, 0);
     UNIT * pTome = nullptr;
     for (UNIT * pItem = Inv::GetFirstItem(InvOf(tHero.pPlayer)); pItem; pItem = Inv::GetNextItem(pItem)) {
-        if (ModeOf(pItem) == eD2ItemAnimMode_ns::Container) {
+        if (ModeOf(pItem) == ITEM_MODE_INVGRID) {
             pTome = pItem;
             break;
         }
@@ -241,7 +241,7 @@ TEST_CASE("d2game items: a starting item sells for 1 gold") {
     tNpc.Talk(tHero.pPlayer);
     tNpc.Menu(tHero.pPlayer, 1);
     // CalcTransactionCost returns 1 for an ITEM_FLAG_BEGINNER item before any table lookup.
-    NPC::SellItem(Town().pGame, tHero.pPlayer, tNpc.Guid(), UnitGetId(pTome), eD2ItemAnimMode_ns::Container, 0);
+    NPC::SellItem(Town().pGame, tHero.pPlayer, tNpc.Guid(), UnitGetId(pTome), ITEM_MODE_INVGRID, 0);
     CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) == 1);
     tNpc.Close(tHero.pPlayer);
 }
@@ -257,8 +257,8 @@ TEST_CASE("d2game items: selling the wrong item mode or to another NPC is refuse
     tNpc.Talk(tHero.pPlayer);
     tNpc.Menu(tHero.pPlayer, 1);
     // The packet's mode must be the item's mode.
-    CHECK(NPC::SellItem(Town().pGame, tHero.pPlayer, tNpc.Guid(), UnitGetId(pItem), eD2ItemAnimMode_ns::Equipment, 0) != SERVERSTATUS_OK);
-    CHECK(NPC::SellItem(Town().pGame, tHero.pPlayer, tOther.Guid(), UnitGetId(pItem), eD2ItemAnimMode_ns::Container, 0) != SERVERSTATUS_OK);
+    CHECK(NPC::SellItem(Town().pGame, tHero.pPlayer, tNpc.Guid(), UnitGetId(pItem), ITEM_MODE_INVBODY, 0) != SERVERSTATUS_OK);
+    CHECK(NPC::SellItem(Town().pGame, tHero.pPlayer, tOther.Guid(), UnitGetId(pItem), ITEM_MODE_INVGRID, 0) != SERVERSTATUS_OK);
     CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) == 100);
     CHECK(CountItems(tHero.pPlayer) == 1);
     tNpc.Close(tHero.pPlayer);

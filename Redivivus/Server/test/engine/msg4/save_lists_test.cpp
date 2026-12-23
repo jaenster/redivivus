@@ -130,7 +130,7 @@ TEST_CASE("msg4: the page-handler item list restores grid, body and socket items
         int32_t nResult = 0;
         REQUIRE(It::IMode::PutItemInItem(pGame, pUnit, UnitGetId(pGem), UnitGetId(pSword), &nResult, 0, 1, 1, 1) != 0);
         UNIT * pPotion = It::Inv::GetFirstItem(pUnit->pInventory);
-        while (pPotion && UnitGetMode(pPotion) != eD2ItemAnimMode_ns::Belt) {
+        while (pPotion && UnitGetMode(pPotion) != ITEM_MODE_INVBELT) {
             pPotion = It::Inv::GetNextItem(pPotion);
         }
         REQUIRE(pPotion != nullptr);

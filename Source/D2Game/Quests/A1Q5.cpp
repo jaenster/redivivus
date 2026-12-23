@@ -428,7 +428,7 @@ BOOL __fastcall SetRewardForPlayersInTower(::SGAMEDATA * pGame, ::UNIT * pUnit, 
 BOOL __fastcall OperateFuncReadTowerTome(D2ObjectOperateFnArg * pOperation) {
     ::SGAMEDATA* pGame;
     ::UNIT* pUnit = pOperation->sArg.hObject;
-    if (!pUnit || UnitGetMode(pUnit) == Death) {
+    if (!pUnit || UnitGetMode(pUnit) == MMODE_DEATH) {
       D2ObjectsTxt* pObjectsTxt;
       D2Common::Units::ChangeAnimMode(pUnit, 1);
       pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(pOperation->nObjectClassId);
@@ -780,13 +780,13 @@ void __stdcall SpawnCountessDeathEffect(D2QuestDataStrc * pQuestData, D2QuestDat
         sCountessKillPos.y = nY;
         if (!pCountessDeathActor) {
           pNearbyRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pChestUnit), sCountessKillPos.x, nY);
-          if (!pNearbyRoom || (pCountessDeathActor = Monster::Create::SpawnMonsterAtRoomPos(pQuestData->pGame, pNearbyRoom, sCountessKillPos.x, sCountessKillPos.y, 0x146, eD2MonsterAnimMode_ns::Dead, -1, 8) , !pCountessDeathActor)) {
+          if (!pNearbyRoom || (pCountessDeathActor = Monster::Create::SpawnMonsterAtRoomPos(pQuestData->pGame, pNearbyRoom, sCountessKillPos.x, sCountessKillPos.y, 0x146, MMODE_DEAD, -1, 8) , !pCountessDeathActor)) {
             D2Common::Units::GetCoords(pChestUnit, &sCountessKillPos);
             sCountessKillPos.x += 5;
             nFallbackPosY = sCountessKillPos.y + 5;
             sCountessKillPos.y = nFallbackPosY;
             pNearbyRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pChestUnit), sCountessKillPos.x, nFallbackPosY);
-            pCountessDeathActor = Monster::Create::SpawnMonsterAtRoomPos(pQuestData->pGame, pNearbyRoom, sCountessKillPos.x, sCountessKillPos.y, 0x146, eD2MonsterAnimMode_ns::Dead, -1, 8);
+            pCountessDeathActor = Monster::Create::SpawnMonsterAtRoomPos(pQuestData->pGame, pNearbyRoom, sCountessKillPos.x, sCountessKillPos.y, 0x146, MMODE_DEAD, -1, 8);
             if (!pCountessDeathActor) {
               goto next_chest;
             }

@@ -80,7 +80,7 @@ TEST_CASE("quests: A5Q6 filters, the rejoin restore and the descent flag") {
     pRite->bAncientsSpawned = 0;
     CHECK_FALSE(A5Q6::ActiveFilter(pQuest, MonsterUnitAncientStatue2, p->pUnit, pRecord, nullptr));
     // Not Completed: no townsfolk.
-    CHECK_FALSE(A5Q6::ActiveFilter(pQuest, MonsterUnitLarzuk, p->pUnit, pRecord, nullptr));
+    CHECK_FALSE(A5Q6::ActiveFilter(pQuest, MONSTERCLASS_LARZUK, p->pUnit, pRecord, nullptr));
     // Completed: each npc until its own step (Larzuk 4, Cain 5 unless Step0x10, Malah 6, Tyrael 7,
     // Qual-Kehk 8, Anya 9).
     Set(pRecord, QUEST_EveOfDestruction, QUESTSTATE_Completed);
@@ -89,8 +89,8 @@ TEST_CASE("quests: A5Q6 filters, the rejoin restore and the descent flag") {
         eD2QuestState eStep;
     };
     const Npc aNpcs[6] = {
-        {MonsterUnitLarzuk, QUESTSTATE_Step0x04},  {MonsterUnitDeckardCain6, QUESTSTATE_Step0x05}, {MonsterUnitMalah, QUESTSTATE_Step0x06},
-        {MonsterUnitTyrael3, QUESTSTATE_Step0x07}, {MonsterUnitQualkehk, QUESTSTATE_Step0x08},     {MonsterUnitDrehya1, QUESTSTATE_Step0x09},
+        {MONSTERCLASS_LARZUK, QUESTSTATE_Step0x04},  {MonsterUnitDeckardCain6, QUESTSTATE_Step0x05}, {MONSTERCLASS_MALAH, QUESTSTATE_Step0x06},
+        {MonsterUnitTyrael3, QUESTSTATE_Step0x07}, {MONSTERCLASS_QUALKEHK, QUESTSTATE_Step0x08},     {MONSTERCLASS_DREHYA, QUESTSTATE_Step0x09},
     };
     for (const Npc & n : aNpcs) {
         CHECK(A5Q6::ActiveFilter(pQuest, n.nClass, p->pUnit, pRecord, nullptr));
@@ -100,7 +100,7 @@ TEST_CASE("quests: A5Q6 filters, the rejoin restore and the descent flag") {
     D2Common::QuestRecord::UnsetQuestState(pRecord, QUEST_EveOfDestruction, QUESTSTATE_Step0x05);
     Set(pRecord, QUEST_EveOfDestruction, QUESTSTATE_Step0x10);
     CHECK_FALSE(A5Q6::ActiveFilter(pQuest, MonsterUnitDeckardCain6, p->pUnit, pRecord, nullptr));
-    CHECK_FALSE(A5Q6::ActiveFilter(pQuest, MonsterUnitTown, p->pUnit, pRecord, nullptr));
+    CHECK_FALSE(A5Q6::ActiveFilter(pQuest, MONSTERCLASS_NIHLATHAK_TOWN, p->pUnit, pRecord, nullptr));
     ClearQuest(pRecord, QUEST_EveOfDestruction);
 
     // SequenceFilter: open at state 0 -> Anya changed, state 2, journal 1, Step0x02; always true.

@@ -20,42 +20,42 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     eD2MonsterClassId nMonStatsId = pQuestArgs->sQuestArgs.sLevelChange.nOldLevel;
     uint16_t wMessageIndex = pQuestArgs->sQuestArgs.sNpcMessage.nMessageIndex;
     switch (nMonStatsId) {
-      case MonsterUnitElzix:
+      case MONSTERCLASS_ELZIX:
         if (wMessageIndex == 0xcc || wMessageIndex == 0xcb) {
           PLAYER::PlayerIntro::SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
         }
         break;
-      case MonsterUnitGeglash:
+      case MONSTERCLASS_GEGLASH:
         if (wMessageIndex == 0xe7 || wMessageIndex == 0xe6) {
           PLAYER::PlayerIntro::SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
         }
         break;
-      case MonsterUnitMeshif:
+      case MONSTERCLASS_MESHIF:
         if (wMessageIndex == 0xf2 || wMessageIndex == 0xf1) {
           PLAYER::PlayerIntro::SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
         }
         break;
-      case MonsterUnitFara:
+      case MONSTERCLASS_FARA:
         if (wMessageIndex == 0x108 || wMessageIndex == 0x107) {
           PLAYER::PlayerIntro::SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
         }
         break;
-      case MonsterUnitDrognan:
+      case MONSTERCLASS_DROGNAN:
         if (wMessageIndex == 0x11e || wMessageIndex == 0x11d) {
           PLAYER::PlayerIntro::SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
         }
         break;
-      case MonsterUnitGreiz:
+      case MONSTERCLASS_GREIZ:
         if (wMessageIndex == 0xbe) {
           PLAYER::PlayerIntro::SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
         }
         break;
-      case MonsterUnitWarrivAct2:
+      case MONSTERCLASS_WARRIVACT2:
         if (wMessageIndex == 0xd7) {
           PLAYER::PlayerIntro::SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
         }
         break;
-      case MonsterUnitLysander:
+      case MONSTERCLASS_LYSANDER:
         if (wMessageIndex == 0x112) {
           PLAYER::PlayerIntro::SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
         }
@@ -83,27 +83,27 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
 
     int nExpectedPlayerClass = 7;
     switch (nMonStatsId) {
-      case MonsterUnitWarrivAct2:
+      case MONSTERCLASS_WARRIVACT2:
 
-      case MonsterUnitGreiz:
+      case MONSTERCLASS_GREIZ:
 
-      case MonsterUnitLysander:
+      case MONSTERCLASS_LYSANDER:
         break;
       default:
         return;
-      case MonsterUnitElzix:
+      case MONSTERCLASS_ELZIX:
         nExpectedPlayerClass = 2;
       break;
-      case MonsterUnitGeglash:
+      case MONSTERCLASS_GEGLASH:
         nExpectedPlayerClass = 4;
       break;
-      case MonsterUnitMeshif:
+      case MONSTERCLASS_MESHIF:
         nExpectedPlayerClass = 0;
       break;
-      case MonsterUnitFara:
+      case MONSTERCLASS_FARA:
         nExpectedPlayerClass = 3;
       break;
-      case MonsterUnitDrognan:
+      case MONSTERCLASS_DROGNAN:
         nExpectedPlayerClass = 1;
       break;
     }

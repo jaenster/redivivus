@@ -418,7 +418,7 @@ BOOL __fastcall SrvDoFuncJab(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSki
     int nUnitType = !pUnit ? 6 : UnitGetType(pUnit);
     uint32_t nToHitBonusExtra = D2Common::Skills::CalcToHit(pUnit, eSkill, nSkillLvl);
     if (nUnitType == 1) {
-      Monsters::RecalculateCombatStats(pUnit, eD2MonsterAnimMode_ns::Skill1);
+      Monsters::RecalculateCombatStats(pUnit, MMODE_SKILL1);
     }
 
     sDamage.wResultFlags = UNIT::SUnitDmg::DamageCalcHitCheck(pGame, pUnit, pTarget, nToHitBonusExtra, 0);

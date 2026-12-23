@@ -278,7 +278,7 @@ static void sSetSelectedUnitI(::UNIT * pUnit) {
         }
         break;
       case UNIT_OBJECT:
-        if (D2Common::Units::IsDoor(pUnit) && UnitGetMode(pUnit) != Special2) {
+        if (D2Common::Units::IsDoor(pUnit) && UnitGetMode(pUnit) != OBJECT_MODE_SPECIAL1) {
           const DWORD dwTickCount = GetTickCount();
           if (dwTickCount - pUnit->dwTickCount > 500) {
             sprintf(szDebugString, "msg at %d\n", dwTickCount);
@@ -433,7 +433,7 @@ static uint32_t __stdcall sIsDoorBlockingUnit(::UNIT * pUnit, ::UNIT * pUnit2) {
     D2CoordUnsignedStrc ptDoorCoord;
     D2CoordUnsignedStrc ptTargetCoord;
     D2CoordUnsignedStrc ptPlayerCoord;
-    if (!(!pUnit2 || UnitGetMode(pUnit2) == Death)) {
+    if (!(!pUnit2 || UnitGetMode(pUnit2) == MMODE_DEATH)) {
       return 0;
     }
 
@@ -469,7 +469,7 @@ static uint32_t __stdcall sIsUnitBehindDoor(::UNIT * pUnit, ::UNIT * pUnit2) {
     POINT ptDoorCoord;
     POINT ptTargetCoord;
     POINT ptPlayerCoord;
-    if (pUnit2 && UnitGetMode(pUnit2) != Death) {
+    if (pUnit2 && UnitGetMode(pUnit2) != MMODE_DEATH) {
       return 0;
     }
 

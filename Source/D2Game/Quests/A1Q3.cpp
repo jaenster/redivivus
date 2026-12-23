@@ -423,7 +423,7 @@ BOOL __fastcall OperateFuncUseMalus(D2ObjectOperateFnArg * pOperation) {
 
     ::UNIT* pTemp = pOperation->sArg.hObject;
     if (!pTemp) {
-      ePlayerAnimMode = eD2ObjectAnimMode_ns::Neutral;
+      ePlayerAnimMode = OBJECT_MODE_NEUTRAL;
     } else {
       ePlayerAnimMode = UnitGetMode(pTemp);
     }
@@ -432,7 +432,7 @@ BOOL __fastcall OperateFuncUseMalus(D2ObjectOperateFnArg * pOperation) {
       UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->hPlayer, 0x13, pOperation->hPlayer);
       return 0;
     }
-    if (ePlayerAnimMode == eD2ObjectAnimMode_ns::Neutral) {
+    if (ePlayerAnimMode == OBJECT_MODE_NEUTRAL) {
       ::SGAMEDATA* pGame = pOperation->sArg.pGame;
       D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pOperation->hPlayer);
       D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];

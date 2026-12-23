@@ -946,7 +946,7 @@ void __fastcall SendInitUnitPacket(::SGAMEDATA * pGame, ::UNIT * pUnit, SCLIENT 
         break;
       case UNIT_ITEM:
         if (FlagBit_D2UnitStrc_eUnitFlags_4(pUnit)) {
-          if (UnitGetMode(pUnit) == eD2ItemAnimMode_ns::Ground && D2Common::Units::CheckFlags(pUnit, UNITFLAG_SENDREFRESHMSG)) {
+          if (UnitGetMode(pUnit) == ITEM_MODE_GROUND && D2Common::Units::CheckFlags(pUnit, UNITFLAG_SENDREFRESHMSG)) {
             GAME::SCmd::SendItemDroppedToGround(pClient, pPlayer, pUnit, 0);
           } else {
             GAME::SCmd::SendItemAddToGround(pClient, pUnit, 0);

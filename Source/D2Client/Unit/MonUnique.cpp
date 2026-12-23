@@ -572,7 +572,7 @@ void __fastcall MakeFireExposionAttack(::UNIT * pUnit, int32_t nUMod, int32_t bA
     }
 
     D2Common::Units::GetShiftedFrameMetrics(pUnit, &bApply, &nFrameCount);
-    if (!((!pUnit || UnitGetMode(pUnit) == Death) && bApply == 4)) {
+    if (!((!pUnit || UnitGetMode(pUnit) == MMODE_DEATH) && bApply == 4)) {
       return;
     }
 
@@ -596,7 +596,7 @@ void __fastcall MakeMonsterCorpseExplodeAttack(::UNIT * pUnit, int32_t nUMod, in
     }
 
     D2Common::Units::GetShiftedFrameMetrics(pUnit, &nCurFrame, &nFrameCount);
-    if (!((!pUnit || UnitGetMode(pUnit) == Death) && nCurFrame == 4)) {
+    if (!((!pUnit || UnitGetMode(pUnit) == MMODE_DEATH) && nCurFrame == 4)) {
       return;
     }
 
@@ -639,69 +639,69 @@ void __fastcall MonUniqueDispatchDeathEffect(::UNIT * pUnit, int32_t nUMod, int3
     uint32_t nClassId = UnitGetClass(pUnit);
     switch (nClassId) {
       case 0x9c:
-        if (UnitGetMode(pUnit) == Death) {
+        if (UnitGetMode(pUnit) == MMODE_DEATH) {
           Source::ClientEngine::BossDeathAndariel(pUnit);
         }
         break;
       case 0x2d:
-        if (UnitGetMode(pUnit) == Death) {
+        if (UnitGetMode(pUnit) == MMODE_DEATH) {
           Source::ClientEngine::SpawnTowerMistEffect(pUnit);
         }
         break;
       case 0xe5:
-        if (UnitGetMode(pUnit) == Death) {
+        if (UnitGetMode(pUnit) == MMODE_DEATH) {
           Source::ClientEngine::BossDeathRadament(pUnit);
         }
         break;
       case 0xd3:
-        if (UnitGetMode(pUnit) == Death) {
+        if (UnitGetMode(pUnit) == MMODE_DEATH) {
           Source::ClientEngine::BossDeathDuriel(pUnit);
         }
         break;
       case 0xf2:
-        if (UnitGetMode(pUnit) == Death) {
+        if (UnitGetMode(pUnit) == MMODE_DEATH) {
           Source::ClientEngine::BossDeathMephisto(pUnit);
         }
         break;
       case 0xf3:
-        if (UnitGetMode(pUnit) == Death) {
+        if (UnitGetMode(pUnit) == MMODE_DEATH) {
           Source::ClientEngine::StoreUnitGuidForQuestTracking(pUnit);
         }
         break;
       case 0x100:
-        if (UnitGetMode(pUnit) == Death) {
+        if (UnitGetMode(pUnit) == MMODE_DEATH) {
           Source::ClientEngine::BossDeathIzual(pUnit);
         }
         break;
       case 0x16e:
-        if (UnitGetMode(pUnit) == Death) {
+        if (UnitGetMode(pUnit) == MMODE_DEATH) {
           Source::ClientEngine::SpawnOrbMistEffect(pUnit);
         }
         break;
       case 0x11c:
-        if (UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Skill2) {
+        if (UnitGetMode(pUnit) == PMODE_SKILL2) {
           Source::ClientEngine::BossDeathSandMaggotQueen(pUnit);
         }
         break;
       case 0x10b:
-        if (UnitGetMode(pUnit) == Death) {
+        if (UnitGetMode(pUnit) == MMODE_DEATH) {
           Source::ClientEngine::BossDeathBloodRaven(pUnit);
         }
         break;
       case 0x1df:
-        if (UnitGetMode(pUnit) == Death) {
+        if (UnitGetMode(pUnit) == MMODE_DEATH) {
           Source::ClientEngine::SpawnOverseerControlMissile(pUnit);
         }
         break;
       case 0x220:
-        if (UnitGetMode(pUnit) == Death) {
+        if (UnitGetMode(pUnit) == MMODE_DEATH) {
           Source::ClientEngine::BossDeathBaal();
         }
         break;
       case 0x21c:
       case 0x21d:
       case 0x21e:
-        if (UnitGetMode(pUnit) == Death) {
+        if (UnitGetMode(pUnit) == MMODE_DEATH) {
           Source::ClientEngine::SpawnAncientDeathMissile(pUnit);
         }
         break;
@@ -720,13 +720,13 @@ void __fastcall SpawnDeathMissile(::UNIT * pUnit, int32_t eModifier, int32_t bAp
     if (!(bApply || eModifier != 0x12)) {
       return;
     }
-    if (eModifier == 0x2a && (!pUnit || UnitGetMode(pUnit) == Death)) {
+    if (eModifier == 0x2a && (!pUnit || UnitGetMode(pUnit) == MMODE_DEATH)) {
       nVelocity = D2Common::DATATBLS::MissileTbls::CalcVelocity(0x5a, 0);
       SKILLS::Skills::SpawnMissilesAtTarget(pUnit, pUnit, MISSILE_Nova, ~MISSILE_Arrow, SKILL_Attack, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0), nVelocity);
     }
 
     D2Common::Units::GetShiftedFrameMetrics(pUnit, &bApply, &nTotalFrames);
-    if (!((!pUnit || UnitGetMode(pUnit) == Death) && bApply == 4)) {
+    if (!((!pUnit || UnitGetMode(pUnit) == MMODE_DEATH) && bApply == 4)) {
       return;
     }
     if (eModifier == 10) {
@@ -756,7 +756,7 @@ void __fastcall DurielDeathAndSpawn(::UNIT * pUnit, int32_t nUMod, int32_t nUnus
     if (!pMonData) {
       return;
     }
-    if (UnitGetMode(pUnit) == Death) {
+    if (UnitGetMode(pUnit) == MMODE_DEATH) {
       int nTotalFrames;
       D2Common::Units::GetShiftedFrameMetrics(pUnit, &nCurrentFrame, &nTotalFrames);
       if (nCurrentFrame == 0xd) {
@@ -766,7 +766,7 @@ void __fastcall DurielDeathAndSpawn(::UNIT * pUnit, int32_t nUMod, int32_t nUnus
         pUnit->nActionFrame = 0;
         return;
       }
-    } else if (UnitGetMode(pUnit) == Kick) {
+    } else if (UnitGetMode(pUnit) == PMODE_KICK) {
       sNewSeed = D2_SeedRoll(&pUnit->sSeed);
       if (sNewSeed % 100 == 0 && pMonData->nDurielUnk < 100) {
         D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
@@ -835,7 +835,7 @@ void __fastcall ApplyModifierGriswold(::UNIT * pUnit, int32_t nUMod, int32_t bIs
     }
 
     D2Common::Units::GetShiftedFrameMetrics(pUnit, &bIsChampion, (int*)&nFrameCount);
-    if (!(pUnit && UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Run && bIsChampion == 2)) {
+    if (!(pUnit && UnitGetMode(pUnit) == PMODE_RUN && bIsChampion == 2)) {
       return;
     }
 
@@ -845,7 +845,7 @@ void __fastcall ApplyModifierGriswold(::UNIT * pUnit, int32_t nUMod, int32_t bIs
 
 // 1.14d mac: 0011de76
 void __fastcall ApplyModifierTheSmith(::UNIT * pUnit, int32_t nUMod, int32_t bIsChampion) {
-    if (!(bIsChampion && (!pUnit || UnitGetMode(pUnit) != eD2PlayerAnimMode_ns::Run))) {
+    if (!(bIsChampion && (!pUnit || UnitGetMode(pUnit) != PMODE_RUN))) {
       return;
     }
 
@@ -858,7 +858,7 @@ void __fastcall SpawnBugLightning(::UNIT * pUnit, int32_t nUMod, int32_t nUnused
     int nFrameCount;
     int nCurFrame;
     D2Common::Units::GetShiftedFrameMetrics(pUnit, &nCurFrame, &nFrameCount);
-    if (!((!pUnit || UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Run || UnitGetMode(pUnit) == Death) && nCurFrame == 2)) {
+    if (!((!pUnit || UnitGetMode(pUnit) == PMODE_RUN || UnitGetMode(pUnit) == MMODE_DEATH) && nCurFrame == 2)) {
       return;
     }
 
@@ -946,7 +946,7 @@ void __fastcall SpawnExplodingArrowDeath(::UNIT * pUnit, int32_t nUMod, uint32_t
     int nTotalFrames;
     int nCurrentFrame;
     D2Common::Units::GetShiftedFrameMetrics(pUnit, &nCurrentFrame, &nTotalFrames);
-    if (!((!pUnit || UnitGetMode(pUnit) == Death) && nCurrentFrame == 4)) {
+    if (!((!pUnit || UnitGetMode(pUnit) == MMODE_DEATH) && nCurrentFrame == 4)) {
       return;
     }
 
@@ -992,7 +992,7 @@ void __fastcall SpawnSuicideExplosion(::UNIT * pUnit, int32_t nUMod, uint32_t nU
     nDifficulty = GAME::Game::GetDificulity();
     nClassId = (int)pMonStatsTxt->aip[0][nDifficulty];
     D2Common::Units::GetShiftedFrameMetrics(pUnit, &nCurrentFrame, &nTotalFrames);
-    if (pUnit && UnitGetMode(pUnit) != Death) {
+    if (pUnit && UnitGetMode(pUnit) != MMODE_DEATH) {
       return;
     }
     if (nCurrentFrame != 4) {

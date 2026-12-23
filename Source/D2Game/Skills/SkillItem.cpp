@@ -2267,7 +2267,7 @@ BOOL __fastcall ReanimateMonsterCallback(::SGAMEDATA * pGame, uint32_t nUnitEven
     }
 
     D2Common::Collision::RemoveCollisionType(D2Common::Units::UnitGetRoom(pAttacker), D2Common::Units::GetXPosFromDynamicPathUnit(pAttacker), D2Common::Units::GetYPosFromDynamicPathUnit(pAttacker), D2Common::PATH::DynamicPath::GetUnitCollisionPattern(pAttacker), 0x8000);
-    ::UNIT* pRevived = Monster::Create::SpawnMonsterAtRoomPos(pGame, pTargetRoom, nCorpseSpawnX, nCorpseY, nMonsterClassId, eD2MonsterAnimMode_ns::Neutral, -1, 0x4a);
+    ::UNIT* pRevived = Monster::Create::SpawnMonsterAtRoomPos(pGame, pTargetRoom, nCorpseSpawnX, nCorpseY, nMonsterClassId, MMODE_NEUTRAL, -1, 0x4a);
     if (!pRevived) {
       return 0;
     }
@@ -2288,7 +2288,7 @@ BOOL __fastcall ReanimateMonsterCallback(::SGAMEDATA * pGame, uint32_t nUnitEven
     D2Common::PATH::DynamicPath::UpdateCollisionWidth(pRevived);
     if (pMonStats2->byResurrectMode == '\x0e') {
       D2SkillStrc* pSkill;
-      Monster::MonsterMode::MonmodeInitModeChange(pRevived, eD2MonsterAnimMode_ns::Sequence, &sKillStrc);
+      Monster::MonsterMode::MonmodeInitModeChange(pRevived, MMODE_SEQUENCE, &sKillStrc);
       pSkill = D2Common::Skills::GetSkillByIdAndOwner(pRevived, SKILL_SkeletonRaise, -1);
       D2Common::Units::SetCurrentSkill(pRevived, pSkill);
       D2Common::PATH::DynamicPath::SetStepNum(pRevived->pPath.pDynamicPath, 1);

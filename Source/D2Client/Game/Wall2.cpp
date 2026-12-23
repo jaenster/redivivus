@@ -264,7 +264,7 @@ static uint32_t __stdcall DrawWorldIsUnitInLineOfSight(::UNIT * pOtherUnit) {
       switch (UnitGetType(pOtherUnit)) {
         case UNIT_PLAYER:
           pUnit = UNIT::Player::UnitGetControlUnit();
-        if (pUnit == pOtherUnit || UnitGetMode(pOtherUnit) == Death || UnitGetMode(pOtherUnit) == eD2PlayerAnimMode_ns::Dead) {
+        if (pUnit == pOtherUnit || UnitGetMode(pOtherUnit) == MMODE_DEATH || UnitGetMode(pOtherUnit) == PMODE_DEAD) {
           pOtherUnit->eUnitFlagsEx |= UNITFLAGEX_ISINLOS;
           return 1;
         }
@@ -276,7 +276,7 @@ static uint32_t __stdcall DrawWorldIsUnitInLineOfSight(::UNIT * pOtherUnit) {
             return 1;
           }
         case UNIT_MONSTER:
-          if (UnitGetMode(pOtherUnit) == Death || UnitGetMode(pOtherUnit) == Kick) {
+          if (UnitGetMode(pOtherUnit) == MMODE_DEATH || UnitGetMode(pOtherUnit) == PMODE_KICK) {
             pOtherUnit->eUnitFlagsEx |= UNITFLAGEX_ISINLOS;
             return 1;
           }
@@ -330,7 +330,7 @@ void __fastcall DrawWorldUnit(::UNIT * pUnit, uint32_t nGamma, uint32_t bForce) 
       return;
     }
 
-    if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Dead && !D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_PLAYERBODY)) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && UnitGetMode(pUnit) == PMODE_DEAD && !D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_PLAYERBODY)) {
       return;
     }
 

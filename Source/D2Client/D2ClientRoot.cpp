@@ -774,11 +774,11 @@ void __stdcall CmdStopRun() {
     }
 
     _bAlwaysRun = GAME::Game::GetGlobalAlwaysRun();
-    if (!(!_bAlwaysRun && UnitGetType(pUnit) == UNIT_PLAYER && UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Run)) {
+    if (!(!_bAlwaysRun && UnitGetType(pUnit) == UNIT_PLAYER && UnitGetMode(pUnit) == PMODE_RUN)) {
       return;
     }
 
-    UNIT::UnitMode::SetAnimMode(pUnit, Walk);
+    UNIT::UnitMode::SetAnimMode(pUnit, MMODE_WALK);
     GAME::Msg::D2GSSendCmd(0x54);
 }
 

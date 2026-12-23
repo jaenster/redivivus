@@ -311,14 +311,14 @@ int32_t __stdcall TestUnit(UNIT * pUnit, D2UnitFindArgStrc * pUnitFindArg) {
         }
       ePlayerMode = UnitGetMode(pTestUnit);
       if (pArgs->nFlags & 0x1000U) {
-        if (ePlayerMode != eD2PlayerAnimMode_ns::Dead) {
+        if (ePlayerMode != PMODE_DEAD) {
           return 0;
         }
       } else {
-        if (ePlayerMode == eD2PlayerAnimMode_ns::Dead) {
+        if (ePlayerMode == PMODE_DEAD) {
           return 0;
         }
-        if (ePlayerMode == Death) {
+        if (ePlayerMode == MMODE_DEATH) {
           return 0;
         }
       }

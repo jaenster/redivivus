@@ -60,7 +60,7 @@ TEST_CASE("d2game objects: auto-equip puts every items.txt row on its itemtypes.
         CHECK(nLoc == pType->bodyloc1);
         REQUIRE(IMode::EquipItemAtBestBodyLoc(Town().pGame, tHero.pPlayer, pItem, 1));
         CHECK(Inv::GetItemByGridOffset(pInv, (EINVBODYLOC)nLoc) == pItem);
-        CHECK(ModeOf(pItem) == eD2ItemAnimMode_ns::Equipment);
+        CHECK(ModeOf(pItem) == ITEM_MODE_INVBODY);
         CHECK((pItem->eUnitFlags & UNITFLAG_TARGETABLE) == 0);
         nWorn++;
         uint32_t bBad = 0;

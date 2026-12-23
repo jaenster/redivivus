@@ -143,7 +143,7 @@ void __fastcall SetVelocityAndTransition(::SGAMEDATA * pGame, ::UNIT * pUnit, in
     eD2MonsterAnimMode nUnitMode;
     D2ModeChangeStrc killData;
     if (!pUnit) {
-      nUnitMode = Death;
+      nUnitMode = MMODE_DEATH;
     } else {
       int32_t nClassId;
       nClassId = UnitGetClass(pUnit);
@@ -236,14 +236,14 @@ void __fastcall RescheduleThink(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     }
 
     eD2MonsterAnimMode eMonAnimMode = UnitGetMode(pUnit);
-    if (eMonAnimMode == eD2MonsterAnimMode_ns::Neutral) {
+    if (eMonAnimMode == MMODE_NEUTRAL) {
       GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
       GAME::Event::SetEvent(pGame, pUnit, 2, pGame->dwGameFrame + 2, 0, 0);
     } else {
-      if (eMonAnimMode == eD2MonsterAnimMode_ns::Dead) {
+      if (eMonAnimMode == MMODE_DEAD) {
         return;
       }
-      if (eMonAnimMode == Death) {
+      if (eMonAnimMode == MMODE_DEATH) {
         return;
       }
     }
@@ -468,7 +468,7 @@ void __fastcall KillAllInLevel(::SGAMEDATA * pGame, int32_t nAltMonClassId, int3
             if (!bUnitDead) {
               nMonAlignment = D2Common::Stats::StatsEx::StatsGetAlignment(pUnit);
               if (!nMonAlignment) {
-                MonsterMode::MonmodeInitModeChange(pUnit, Death, &killData);
+                MonsterMode::MonmodeInitModeChange(pUnit, MMODE_DEATH, &killData);
                 MonsterMode::ExecuteLifecycleTransition(pGameSaved, &killData, 1);
               }
             }
@@ -710,13 +710,13 @@ void __fastcall FillDataMonster(::SGAMEDATA * pGame, ROOM * pRoom, ::UNIT * pUni
       }
 
       eAnimMode = UnitGetMode(pUnit);
-      if (eAnimMode != Death && eAnimMode != eD2MonsterAnimMode_ns::Dead) {
+      if (eAnimMode != MMODE_DEATH && eAnimMode != MMODE_DEAD) {
         Quests::QUESTS::AttachToUnit(pGame, pUnit, pRoom, 1);
         UNIT::SUnit::InitAnimFrame(pUnit);
         return;
       }
     } else {
-      eAnimMode = Death;
+      eAnimMode = MMODE_DEATH;
     }
 
     UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, eAnimMode);

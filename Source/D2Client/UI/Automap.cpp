@@ -1345,7 +1345,7 @@ void __stdcall RevealUnitsInRoom(ROOM * pRoom, D2AutomapCellStrc * * pAutomapCel
                 }
                 break;
               case 0x16e:
-                if (D2Common::Units::GetAnimModeInline(pUnit) == eD2ObjectAnimMode_ns::Opened) {
+                if (D2Common::Units::GetAnimModeInline(pUnit) == OBJECT_MODE_OPENED) {
                   sAddCellForUnit(nAutomapCel, pAutomapCell, pUnit);
                 }
                 break;
@@ -1972,7 +1972,7 @@ static uint32_t sGetUnitColor(::UNIT * pUnit, uint8_t * pbColorOut) {
     switch (D2Common::Units::GetTypeInline(pUnit)) {
       case UNIT_PLAYER:
         {
-          if (pUnit && UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Dead) {
+          if (pUnit && UnitGetMode(pUnit) == PMODE_DEAD) {
             D2InventoryStrc* pInventory = pUnit->pInventory;
             if (!pInventory || D2Common::INVENTORY::Inventory::GetOwnerGUID(pInventory) != UnitGetId(pUnit)) {
               return 0;
@@ -1998,7 +1998,7 @@ static uint32_t sGetUnitColor(::UNIT * pUnit, uint8_t * pbColorOut) {
       case UNIT_MONSTER:
         {
           if (pUnit) {
-            if (UnitGetMode(pUnit) == eD2MonsterAnimMode_ns::Dead) {
+            if (UnitGetMode(pUnit) == MMODE_DEAD) {
               return 0;
             }
             if (FlagBit_D2UnitStrc_eUnitFlags_21(pUnit)) {

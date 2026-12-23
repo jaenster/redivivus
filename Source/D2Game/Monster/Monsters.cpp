@@ -1132,19 +1132,19 @@ static ::UNIT * __stdcall sSpawnMonsterInternal(int32_t nClassId, ::SGAMEDATA * 
 
     ::UNIT* pMonster = nullptr;
     if (pCoordList) {
-      pMonster = Monster::Create::SpawnMonsterInRoomCoordList(pGame, pRoom, pCoordList, nX, nY, nClassId, eD2MonsterAnimMode_ns::Neutral, -1, 0x40);
+      pMonster = Monster::Create::SpawnMonsterInRoomCoordList(pGame, pRoom, pCoordList, nX, nY, nClassId, MMODE_NEUTRAL, -1, 0x40);
     } else if (nGUID == -1) {
-      pMonster = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, nX, nY, nClassId, eD2MonsterAnimMode_ns::Neutral, -1, 0x40);
+      pMonster = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, nX, nY, nClassId, MMODE_NEUTRAL, -1, 0x40);
       if (!pMonster) {
-        pMonster = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, nX, nY, nClassId, eD2MonsterAnimMode_ns::Neutral, 5, 0x40);
+        pMonster = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, nX, nY, nClassId, MMODE_NEUTRAL, 5, 0x40);
       }
     } else {
-      pMonster = Monster::Create::SpawnMonsterAtRoomPosGuid(pGame, pRoom, nX, nY, nClassId, eD2MonsterAnimMode_ns::Neutral, nGUID, -1, 0x62);
+      pMonster = Monster::Create::SpawnMonsterAtRoomPosGuid(pGame, pRoom, nX, nY, nClassId, MMODE_NEUTRAL, nGUID, -1, 0x62);
       if (!pMonster) {
-        pMonster = Monster::Create::SpawnMonsterAtRoomPosGuid(pGame, pRoom, nX, nY, nClassId, eD2MonsterAnimMode_ns::Neutral, nGUID, 5, 0x62);
+        pMonster = Monster::Create::SpawnMonsterAtRoomPosGuid(pGame, pRoom, nX, nY, nClassId, MMODE_NEUTRAL, nGUID, 5, 0x62);
         if (!pMonster) {
           if (Spawn::FindRandomPositionForMonster(pGame, pRoom, nullptr, nClassId, &nX, &nY, 0)) {
-            pMonster = Monster::Create::SpawnMonsterAtRoomPosGuid(pGame, pRoom, nX, nY, nClassId, eD2MonsterAnimMode_ns::Neutral, nGUID, -1, 0x62);
+            pMonster = Monster::Create::SpawnMonsterAtRoomPosGuid(pGame, pRoom, nX, nY, nClassId, MMODE_NEUTRAL, nGUID, -1, 0x62);
           }
 
           if (!pMonster) {
@@ -1157,7 +1157,7 @@ static ::UNIT * __stdcall sSpawnMonsterInternal(int32_t nClassId, ::SGAMEDATA * 
               return nullptr;
             }
 
-            pMonster = Monster::Create::SpawnMonsterAtRoomPosGuid(pGame, pFreeRoom, ptFreeCoord.x, ptFreeCoord.y, nClassId, eD2MonsterAnimMode_ns::Neutral, nGUID, -1, 0x62);
+            pMonster = Monster::Create::SpawnMonsterAtRoomPosGuid(pGame, pFreeRoom, ptFreeCoord.x, ptFreeCoord.y, nClassId, MMODE_NEUTRAL, nGUID, -1, 0x62);
           }
         }
       }
@@ -1207,7 +1207,7 @@ static void __stdcall sSpawnMinionsForBoss(D2RoomCoordListStrc * pCoordList, int
 
     int32_t nMinionCount = D2Common::Seed::RandomRandomNumberSelector(&pUnit->sSeed, nMinionCountMax - nMinionCountMin + 1) + nMinionCountMin;
     for (int32_t i = 0; i < nMinionCount; i++) {
-      ::UNIT* pMinion = pCoordList ? Monster::Create::SpawnMonsterAtCoordList(pGame, pCoordList, pUnit, nMinion1ClassId, eD2MonsterAnimMode_ns::Neutral, 3, 0x40) : Monster::Create::SpawnMonsterAtUnit(pGame, pUnit, nMinion1ClassId, eD2MonsterAnimMode_ns::Neutral, 3, 0x40);
+      ::UNIT* pMinion = pCoordList ? Monster::Create::SpawnMonsterAtCoordList(pGame, pCoordList, pUnit, nMinion1ClassId, MMODE_NEUTRAL, 3, 0x40) : Monster::Create::SpawnMonsterAtUnit(pGame, pUnit, nMinion1ClassId, MMODE_NEUTRAL, 3, 0x40);
       if (pMinion) {
         sTransferEnchantments(pUnit, 0, pMinion);
         bSetOwner = 0;
@@ -2174,7 +2174,7 @@ void __fastcall CastAmplifyDamageOnHit(::SGAMEDATA * pGame, ::UNIT * pUnit, uint
 
 // 1.14d mac: 001e6e47
 void __fastcall OnDeathScheduleDelayed(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t dwUnused1, int32_t bShouldTrigger) {
-    if (!(bShouldTrigger && (!pUnit || UnitGetMode(pUnit) == Death))) {
+    if (!(bShouldTrigger && (!pUnit || UnitGetMode(pUnit) == MMODE_DEATH))) {
       return;
     }
 
@@ -2430,7 +2430,7 @@ void __fastcall CastLightningUniqueBolts(::SGAMEDATA * pGame, ::UNIT * pUnit, ui
 
 // 1.14d mac: 001e7987
 void __fastcall CastLightningUniqueBoltsIfNotGetHit(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t dwUnused1, int32_t bShouldTrigger) {
-    if (!(bShouldTrigger && (!pUnit || UnitGetMode(pUnit) != eD2PlayerAnimMode_ns::Run))) {
+    if (!(bShouldTrigger && (!pUnit || UnitGetMode(pUnit) != PMODE_RUN))) {
       return;
     }
 
@@ -2488,11 +2488,11 @@ void __fastcall KillWithMinions(::UNIT * pUnit, ::SGAMEDATA * pGame, void * pUnu
     D2ModeChangeStrc sKillStrc;
     Ai::AiGeneral::FreeAiOfMinions(pUnit);
     Ai::AiGeneral::AssignMinionOwner(pGame, pUnit, -1, UNIT_MONSTER, 0, 0);
-    if (!(pUnit && UnitGetMode(pUnit) != Death)) {
+    if (!(pUnit && UnitGetMode(pUnit) != MMODE_DEATH)) {
       return;
     }
 
-    Monster::MonsterMode::MonmodeInitModeChange(pUnit, Death, &sKillStrc);
+    Monster::MonsterMode::MonmodeInitModeChange(pUnit, MMODE_DEATH, &sKillStrc);
     Monster::MonsterMode::ExecuteLifecycleTransition(pGame, &sKillStrc, 1);
 }
 
@@ -2500,7 +2500,7 @@ void __fastcall KillWithMinions(::UNIT * pUnit, ::SGAMEDATA * pGame, void * pUnu
 // 1.14d mac: 001e7664
 void __fastcall OnDeathKillOwnerAndMinions(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t dwUnused1, int32_t dwUnused2) {
     D2ModeChangeStrc sOwnerKillStrc;
-    if (!(!pUnit || UnitGetMode(pUnit) == Death)) {
+    if (!(!pUnit || UnitGetMode(pUnit) == MMODE_DEATH)) {
       return;
     }
 
@@ -2515,7 +2515,7 @@ void __fastcall OnDeathKillOwnerAndMinions(::SGAMEDATA * pGame, ::UNIT * pUnit, 
       return;
     }
 
-    Monster::MonsterMode::MonmodeInitModeChange(pOwner, Death, &sOwnerKillStrc);
+    Monster::MonsterMode::MonmodeInitModeChange(pOwner, MMODE_DEATH, &sOwnerKillStrc);
     Monster::MonsterMode::ExecuteLifecycleTransition(pGame, &sOwnerKillStrc, 1);
 }
 
@@ -2710,7 +2710,7 @@ void __fastcall StealPotionFromBelt(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_
     for (int i = 0; i < 0x10; i++) {
       ::UNIT* pBeltItem = D2Common::INVENTORY::Inventory::GetItemInBeltSlot(pInventory, i);
       if (pBeltItem) {
-        if (UnitGetType(pBeltItem) != UNIT_ITEM || UnitGetMode(pBeltItem) != Walk) {
+        if (UnitGetType(pBeltItem) != UNIT_ITEM || UnitGetMode(pBeltItem) != MMODE_WALK) {
           return;
         }
 
@@ -2744,46 +2744,46 @@ void __fastcall DispatchSpecialDeath(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32
     // codegen-chosen: the class id switched on unsigned and every arm tests the mode through a null guard, as the original does.
     switch (!pUnit ? (uint32_t)-1 : (uint32_t)UnitGetClass(pUnit)) {
       case MonsterUnitAndariel:
-        if ((!pUnit ? Death : UnitGetMode(pUnit)) == Death) {
+        if ((!pUnit ? MMODE_DEATH : UnitGetMode(pUnit)) == MMODE_DEATH) {
           Monster::AI::QuestFxAndarielDeath(pGame, pUnit);
         }
         break;
       case MonsterUnitRadament:
-        if ((!pUnit ? Death : UnitGetMode(pUnit)) == Death) {
+        if ((!pUnit ? MMODE_DEATH : UnitGetMode(pUnit)) == MMODE_DEATH) {
           Monster::AI::QuestFxRadamentDeath(pGame, pUnit);
         }
         break;
       case MonsterUnitMephisto:
-        if ((!pUnit ? Death : UnitGetMode(pUnit)) == Death) {
+        if ((!pUnit ? MMODE_DEATH : UnitGetMode(pUnit)) == MMODE_DEATH) {
           Monster::AI::MephistoSpawnDeathMissile(pGame, pUnit);
         }
         break;
       case MonsterUnitIzual:
-        if ((!pUnit ? Death : UnitGetMode(pUnit)) == Death) {
+        if ((!pUnit ? MMODE_DEATH : UnitGetMode(pUnit)) == MMODE_DEATH) {
           Monster::AI::QuestFxIzualDeath(pGame, pUnit);
         }
         break;
       case MonsterUnitBloodraven:
-        if ((!pUnit ? Death : UnitGetMode(pUnit)) == Death) {
+        if ((!pUnit ? MMODE_DEATH : UnitGetMode(pUnit)) == MMODE_DEATH) {
           Monster::AI::QuestFxBloodRavenDeath(pGame, pUnit);
         }
         break;
       case MonsterUnitTownguard2 | MonsterUnitHorror:
       case MonsterUnitTownguard2 | MonsterUnitZombie:
       case MonsterUnitTownguard2 | MonsterUnitHungryDead:
-        if ((!pUnit ? Death : UnitGetMode(pUnit)) == Death) {
+        if ((!pUnit ? MMODE_DEATH : UnitGetMode(pUnit)) == MMODE_DEATH) {
           Monster::AI::QuestFxAncientsDeath();
         }
         break;
       case MonsterUnitOverSeer:
-        if ((!pUnit ? Death : UnitGetMode(pUnit)) == Death) {
+        if ((!pUnit ? MMODE_DEATH : UnitGetMode(pUnit)) == MMODE_DEATH) {
           Monster::AI::QuestFxShenkDeath(pGame, pUnit);
         }
         break;
       case MonsterUnitUberMephisto:
       case MonsterUnitUberDiablo:
       case MonsterUnitUberBaal:
-        if ((!pUnit ? Death : UnitGetMode(pUnit)) == Death) {
+        if ((!pUnit ? MMODE_DEATH : UnitGetMode(pUnit)) == MMODE_DEATH) {
           Monster::AI::UberTristramCheckDeathAndDropLoot(pGame, pUnit);
         }
         break;
@@ -2895,7 +2895,7 @@ void __fastcall MissileSplitOnHit(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t 
 
 // 1.14d mac: 001e7728
 void __fastcall LightningEnchantedModeChange(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t dwUnused1, int32_t bShouldTrigger) {
-    if (!(bShouldTrigger && pUnit && UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Run)) {
+    if (!(bShouldTrigger && pUnit && UnitGetMode(pUnit) == PMODE_RUN)) {
       return;
     }
 
@@ -2904,7 +2904,7 @@ void __fastcall LightningEnchantedModeChange(::SGAMEDATA * pGame, ::UNIT * pUnit
 
 // 1.14d mac: 001e7227
 void __fastcall ScheduleDeathEvent(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nEventId, int32_t bShouldTrigger) {
-    if (!((bShouldTrigger || nEventId != 0x12) && (!pUnit || UnitGetMode(pUnit) == Death))) {
+    if (!((bShouldTrigger || nEventId != 0x12) && (!pUnit || UnitGetMode(pUnit) == MMODE_DEATH))) {
       return;
     }
 
@@ -2915,7 +2915,7 @@ void __fastcall ScheduleDeathEvent(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t 
 void __fastcall OnDeathTryScheduleRevive(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t dwUnused1, int32_t dwUnused2) {
     D2MonStatsTxt* pMonStatsTxt;
     int32_t nClassIdTmp;
-    if (!(!pUnit || UnitGetMode(pUnit) == Death)) {
+    if (!(!pUnit || UnitGetMode(pUnit) == MMODE_DEATH)) {
       return;
     }
 
@@ -2997,7 +2997,7 @@ void __fastcall SelfResurrect(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t dwUn
 // MonUMod handler, only reached through g_MonsterUModHandlerTable row 35. On death (or no unit) sets UNIT_STATE_SHATTER.
 // 1.14d mac: 001e93d5
 void __fastcall ShatterOnDeath(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t nUModId, int32_t nUnused) {
-    if (!(!pUnit || UnitGetMode(pUnit) == Death)) {
+    if (!(!pUnit || UnitGetMode(pUnit) == MMODE_DEATH)) {
       return;
     }
 
@@ -3026,7 +3026,7 @@ void __fastcall HandleMinionDeath(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t 
       return;
     }
 
-    Monster::MonsterMode::MonmodeInitModeChange(pUnit, Death, &sKillStrc);
+    Monster::MonsterMode::MonmodeInitModeChange(pUnit, MMODE_DEATH, &sKillStrc);
     Monster::MonsterMode::ExecuteLifecycleTransition(pGame, &sKillStrc, 1);
 }
 
@@ -3135,13 +3135,13 @@ void __fastcall HandleModeTransition(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32
     if (pUnit) {
       D2ModeChangeStrc sKillStrc;
       eAnimMode = UnitGetMode(pUnit);
-      if (eAnimMode == eD2MonsterAnimMode_ns::GetHit) {
-        Monster::MonsterMode::MonmodeInitModeChange(pUnit, Death, &sKillStrc);
+      if (eAnimMode == MMODE_GETHIT) {
+        Monster::MonsterMode::MonmodeInitModeChange(pUnit, MMODE_DEATH, &sKillStrc);
         Monster::MonsterMode::ExecuteLifecycleTransition(pGame, &sKillStrc, 1);
         GAME::Event::SetEvent(pGame, pUnit, 7, pGame->dwGameFrame + 4, 0, 0);
         return;
       }
-      if (eAnimMode != Death && eAnimMode != eD2MonsterAnimMode_ns::Dead) {
+      if (eAnimMode != MMODE_DEATH && eAnimMode != MMODE_DEAD) {
         return;
       }
     }
@@ -3204,11 +3204,11 @@ void __fastcall SuicideExplosion(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t n
 // MonUMod handler, only reached through g_MonsterUModHandlerTable row 40. On death (or no unit) spawns monster 0x227 and sets UNIT_STATE_CORPSE_NODRAW.
 // 1.14d mac: 001e9405
 void __fastcall SpawnWormOnDeath(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t nUModId, int32_t bUnique) {
-    if (!(!pUnit || UnitGetMode(pUnit) == Death)) {
+    if (!(!pUnit || UnitGetMode(pUnit) == MMODE_DEATH)) {
       return;
     }
 
-    Monster::Create::SpawnMonsterBase(pGame, pUnit, 0x227, eD2MonsterAnimMode_ns::Neutral, 1, 0);
+    Monster::Create::SpawnMonsterBase(pGame, pUnit, 0x227, MMODE_NEUTRAL, 1, 0);
     D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_CORPSE_NODRAW, 1);
 }
 
@@ -3383,15 +3383,15 @@ void __fastcall DispatchUModMissile(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT 
     int32_t anBaseUModIds[4];
     int32_t nClassIdSaved;
     uint16_t* pMonType;
-    ::UNIT* pSpawnedUnit = Monster::Create::SpawnMonsterAtRoomPosGuid(pGame, pRoom, nPosX, nPosY, nClassId, eD2MonsterAnimMode_ns::Neutral, nUnitGUID, -1, 0x62);
+    ::UNIT* pSpawnedUnit = Monster::Create::SpawnMonsterAtRoomPosGuid(pGame, pRoom, nPosX, nPosY, nClassId, MMODE_NEUTRAL, nUnitGUID, -1, 0x62);
     if (!pSpawnedUnit) {
       BOOL bFoundPos;
-      pSpawnedUnit = Monster::Create::SpawnMonsterAtRoomPosGuid(pGame, pRoom, nPosX, nPosY, nClassId, eD2MonsterAnimMode_ns::Neutral, nUnitGUID, 4, 0x62);
+      pSpawnedUnit = Monster::Create::SpawnMonsterAtRoomPosGuid(pGame, pRoom, nPosX, nPosY, nClassId, MMODE_NEUTRAL, nUnitGUID, 4, 0x62);
       nClassIdSaved = nClassId;
       if (!pSpawnedUnit) {
         bFoundPos = Spawn::FindRandomPositionForMonster(pGame, pRoom, nullptr, nClassId, &nPosX, &nPosY, 1);
         if (bFoundPos) {
-          pSpawnedUnit = Monster::Create::SpawnMonsterAtRoomPosGuid(pGame, pRoom, nPosX, nPosY, nClassIdSaved, eD2MonsterAnimMode_ns::Neutral, nUnitGUID, -1, 0x62);
+          pSpawnedUnit = Monster::Create::SpawnMonsterAtRoomPosGuid(pGame, pRoom, nPosX, nPosY, nClassIdSaved, MMODE_NEUTRAL, nUnitGUID, -1, 0x62);
           if (!pSpawnedUnit) {
             return nullptr;
           }
@@ -3675,16 +3675,16 @@ void __fastcall PromoteToUnique(::SGAMEDATA * pGame, ::UNIT * pUnit) {
         break;
       case 10:
         for (nBoneCount = D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, 5) + 2; nBoneCount; nBoneCount--) {
-          Monster::Create::SpawnMonsterAtUnit(pGame, pUnit, 4, eD2MonsterAnimMode_ns::Neutral, 4, 0x40);
+          Monster::Create::SpawnMonsterAtUnit(pGame, pUnit, 4, MMODE_NEUTRAL, 4, 0x40);
         }
 
-        Monster::Create::SpawnMonsterAtUnit(pGame, pUnit, 0x114, eD2MonsterAnimMode_ns::Neutral, 4, 0x40);
-        Monster::Create::SpawnMonsterAtUnit(pGame, pUnit, 0x17e, eD2MonsterAnimMode_ns::Neutral, 4, 0x40);
-        Monster::Create::SpawnMonsterAtUnit(pGame, pUnit, 0x181, eD2MonsterAnimMode_ns::Neutral, 4, 0x40);
-        Monster::Create::SpawnMonsterAtUnit(pGame, pUnit, 0x185, eD2MonsterAnimMode_ns::Neutral, 4, 0x40);
+        Monster::Create::SpawnMonsterAtUnit(pGame, pUnit, 0x114, MMODE_NEUTRAL, 4, 0x40);
+        Monster::Create::SpawnMonsterAtUnit(pGame, pUnit, 0x17e, MMODE_NEUTRAL, 4, 0x40);
+        Monster::Create::SpawnMonsterAtUnit(pGame, pUnit, 0x181, MMODE_NEUTRAL, 4, 0x40);
+        Monster::Create::SpawnMonsterAtUnit(pGame, pUnit, 0x185, MMODE_NEUTRAL, 4, 0x40);
         break;
       case 0x2a:
-        Monster::Create::SpawnMinionsBySlot(pGame, pUnit, 0x1c5, eD2MonsterAnimMode_ns::Neutral, 0x14, 0x14, 0);
+        Monster::Create::SpawnMinionsBySlot(pGame, pUnit, 0x1c5, MMODE_NEUTRAL, 0x14, 0x14, 0);
         Quests::QUESTS::AttachToUnitByQuestId(pGame, pUnit, QUESTINT_SiegeOnHaggorath);
         Quests::QUESTS::OnUniqueMonsterSpawned(pGame, pUnit);
         D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_CORPSE_NOSELECT, 1);
@@ -3698,11 +3698,11 @@ void __fastcall PromoteToUnique(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       case 0x3c:
         Ai::AiGeneral::AssignMinionOwner(pGame, pUnit, D2Common::Units::GetGUIDInline(pUnit), UNIT_MONSTER, 1, 0);
         nUModCount = D2Common::Monsters::MONSTERS::GetMonsterBaseId(D2Common::Units::UnitGetRoom(pUnit), 0x1c5);
-        Monster::Create::SpawnMinionsBySlot(pGame, pUnit, nUModCount, eD2MonsterAnimMode_ns::Neutral, 10, 0x14, 0x40);
+        Monster::Create::SpawnMinionsBySlot(pGame, pUnit, nUModCount, MMODE_NEUTRAL, 10, 0x14, 0x40);
         Quests::QUESTS::AttachToUnitByQuestId(pGame, pUnit, QUESTINT_BetrayalOfHaggorath);
         break;
       case 0x3e:
-        Monster::Create::SpawnMinionsBySlot(pGame, pUnit, 0x17d, eD2MonsterAnimMode_ns::Neutral, 0x14, 10, 0x40);
+        Monster::Create::SpawnMinionsBySlot(pGame, pUnit, 0x17d, MMODE_NEUTRAL, 0x14, 10, 0x40);
         break;
     }
 
@@ -3817,8 +3817,8 @@ void __fastcall RecalculateCombatStats(::UNIT * pUnit, int32_t eMode) {
           nToHit = sMonStatsInit.nTH + anPetDamage[2];
           break;
         }
-      case eD2MonsterAnimMode_ns::Cast:
-      case eD2MonsterAnimMode_ns::Skill1:
+      case MMODE_CAST:
+      case MMODE_SKILL1:
         {
           D2MonStatsInitStrc sMonStatsInit;
           memset(&sMonStatsInit, 0, sizeof(sMonStatsInit));
@@ -3829,7 +3829,7 @@ void __fastcall RecalculateCombatStats(::UNIT * pUnit, int32_t eMode) {
           nToHit = anPetDamage[2] + sMonStatsInit.nTH;
           break;
         }
-      case eD2MonsterAnimMode_ns::Attack2:
+      case MMODE_ATTACK2:
         {
           D2MonStatsInitStrc sMonStatsInit;
           memset(&sMonStatsInit, 0, sizeof(sMonStatsInit));

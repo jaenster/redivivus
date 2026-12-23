@@ -568,7 +568,7 @@ static BOOL __stdcall sPlaceItemInGrid(D2InventoryStrc * pInventory, UNIT * pUni
       return 0;
     }
 
-    if (Units::GetAnimModeInline(pUnit) == eD2ItemAnimMode_ns::Ground && Units::UnitGetRoom(pUnit)) {
+    if (Units::GetAnimModeInline(pUnit) == ITEM_MODE_GROUND && Units::UnitGetRoom(pUnit)) {
       if (Units::CheckFlagWithMask(pUnit, UNITFLAGEX_SERVERUNIT)) {
         DUNGEON::Dungeon::AllocDrlgDelete(Units::UnitGetRoom(pUnit), Units::GetTypeInline(pUnit), Units::GetGUIDInline(pUnit));
       }
@@ -4574,7 +4574,7 @@ void __stdcall SaveCharAppearance(UNIT * pUnit, char * pArray1, char * pArray2) 
     }
 
     do {
-      if (UnitGetType(pItem) == UNIT_ITEM && UnitGetMode(pItem) == eD2ItemAnimMode_ns::Equipment) {
+      if (UnitGetType(pItem) == UNIT_ITEM && UnitGetMode(pItem) == ITEM_MODE_INVBODY) {
         D2ItemsTxt* pItemStats = DATATBLS::ItemTbls::ItemsGetLine(Units::GetClassIdInline(pItem));
         if (!pItemStats) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1446);

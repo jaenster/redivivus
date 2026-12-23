@@ -1638,7 +1638,7 @@ BOOL __fastcall CltDoFuncMonQueenDeath(::UNIT * pUnit, eD2Skills eSkill, int32_t
         }
       case 0x1e:
         {
-          UNIT::UnitMode::SetAnimMode(pUnit, Kick);
+          UNIT::UnitMode::SetAnimMode(pUnit, PMODE_KICK);
           UNIT::CUnit::SetDeadFlag(pUnit);
           return 1;
         }

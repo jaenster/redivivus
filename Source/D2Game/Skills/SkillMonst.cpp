@@ -154,7 +154,7 @@ BOOL __fastcall SrvStFuncFireHit(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills 
           sDamage.dwHitClass = pSkillTxt->HitClass;
         }
 
-        Monsters::RecalculateCombatStats(pUnit, eD2MonsterAnimMode_ns::Skill1);
+        Monsters::RecalculateCombatStats(pUnit, MMODE_SKILL1);
       }
 
       UNIT::SUnitDmg::DamageCalcAndApplyDamage(pGame, pUnit, pTarget, &sDamage, 0x80);
@@ -220,7 +220,7 @@ BOOL __fastcall SrvDoFuncSpawnMinionsAndSuicide(::SGAMEDATA * pGame, ::UNIT * pU
           break;
         }
 
-        pSpawned = Monster::Create::SpawnMonsterAtUnit(pGame, pUnit, nClassId, eD2MonsterAnimMode_ns::Skill1, nRadius, 0);
+        pSpawned = Monster::Create::SpawnMonsterAtUnit(pGame, pUnit, nClassId, MMODE_SKILL1, nRadius, 0);
         if (pSpawned) {
           pSpawned->eUnitFlags |= UNITFLAG_NOXP;
           nSpawnedCount += 1;
@@ -1333,7 +1333,7 @@ BOOL __fastcall SrvDoFuncResurrectDeadMonster(::SGAMEDATA * pGame, ::UNIT * pUni
         eReviveMode = Monster::AI::GetResurrectMode(pTarget, static_cast<int32_t>(eResurrectedType));
         Monster::MonsterMode::MonmodeInitModeChange(pTarget, eReviveMode, &sMonKillData);
         Monster::AI::GetResurrectMode(pTarget, 1);
-        Monster::MonsterMode::ExecuteLifecycleTransition(pGameForResurrect, &sMonKillData, (uint32_t)(eReviveMode != eD2MonsterAnimMode_ns::Sequence));
+        Monster::MonsterMode::ExecuteLifecycleTransition(pGameForResurrect, &sMonKillData, (uint32_t)(eReviveMode != MMODE_SEQUENCE));
       }
 
       nSrvOverlay = pSkillsTxt->srvoverlay;
@@ -2018,7 +2018,7 @@ BOOL __fastcall SrvDoFuncDevourMinionForHP(::SGAMEDATA * pGame, ::UNIT * pUnit, 
     }
 
     uint32_t nMercOrPct = D2Common::Monsters::MONSTERS::GetMercType(pTarget);
-    if (!(!nMercOrPct && UnitGetMode(pTarget) == Kick)) {
+    if (!(!nMercOrPct && UnitGetMode(pTarget) == PMODE_KICK)) {
       return 0;
     }
 

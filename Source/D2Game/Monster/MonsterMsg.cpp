@@ -157,7 +157,7 @@ void __fastcall SendUpdateToClient(::SGAMEDATA * pGame, ::UNIT * pMonster, SCLIE
     if ((pTargetUnit && !GAME::Clients::IsUnitNearClient(pTargetUnit, pClient)) || !pModeFields[0]) {
       pTargetUnit = nullptr;
     }
-    if (eAnimMode == eD2MonsterAnimMode_ns::Sequence || D2Common::Units::GetCurrentSkill(pMonster)) {
+    if (eAnimMode == MMODE_SEQUENCE || D2Common::Units::GetCurrentSkill(pMonster)) {
       sSendCastSkillMsg(pClient, pTargetUnit, pMonster);
       return;
     }
@@ -178,8 +178,8 @@ void __fastcall SendUpdateToClient(::SGAMEDATA * pGame, ::UNIT * pMonster, SCLIE
       nTargetY = UnitGetId(pTargetUnit);
       nPacketId = 0x68;
       switch (eAnimMode) {
-        case Walk:
-        case eD2MonsterAnimMode_ns::Run:
+        case MMODE_WALK:
+        case MMODE_RUN:
           {
             int nPathType = D2Common::PATH::DynamicPath::GetPathType(pPath);
             if (nPathType >= 5 && nPathType <= 6) {
@@ -204,25 +204,25 @@ void __fastcall SendUpdateToClient(::SGAMEDATA * pGame, ::UNIT * pMonster, SCLIE
     }
 
     switch (eAnimMode) {
-      case eD2MonsterAnimMode_ns::Block:
+      case MMODE_BLOCK:
         if (!pTargetUnit) {
           wTargetX = 0;
           nTargetY = -1;
         }
         break;
-      case Death:
+      case MMODE_DEATH:
         nModeData = D2Common::PATH::DynamicPath::GetDirection(pPath);
         byExtraParam = (uint8_t)pMonster->dwLastHitClass;
         break;
-      case eD2MonsterAnimMode_ns::Dead:
+      case MMODE_DEAD:
         nModeData = D2Common::PATH::DynamicPath::GetDirection(pPath);
         break;
-      case Knockback:
+      case MMODE_KNOCKBACK:
         nModeData = D2Common::PATH::DynamicPath::GetDistance(pPath);
         byExtraParam = Monsters::GetHpPercent128(pMonster);
         nHitClass = (uint8_t)pMonster->dwLastHitClass;
         break;
-      case eD2MonsterAnimMode_ns::GetHit:
+      case MMODE_GETHIT:
         nModeData = Monsters::GetHpPercent128(pMonster);
         if (nModeData > 1) {
           nModeData--;
@@ -237,14 +237,14 @@ void __fastcall SendUpdateToClient(::SGAMEDATA * pGame, ::UNIT * pMonster, SCLIE
         break;
     }
 
-    if (eAnimMode == eD2MonsterAnimMode_ns::Neutral) {
+    if (eAnimMode == MMODE_NEUTRAL) {
       nModeData = Monsters::GetHpPercent128(pMonster);
       uint32_t dwGUID = UnitGetId(pMonster);
       GAME::SCmd::SendUnitChangeMonsterNeutral(pClient, dwGUID, (uint16_t)D2Common::Units::GetXPosFromDynamicPathUnit(pMonster), (uint16_t)D2Common::Units::GetYPosFromDynamicPathUnit(pMonster), nModeData);
       D2Common::Stats::StatsEx::SetUnitStat(pMonster, UNITSTAT_pierce_idx, D2Common::Stats::StatsEx::GetUnitStat(pMonster, UNITSTAT_pierce_idx, 0) + 1, 0);
       return;
     }
-    if (eAnimMode == Knockback) {
+    if (eAnimMode == MMODE_KNOCKBACK) {
       uint32_t dwGUID = UnitGetId(pMonster);
       if (nPacketId == 0x68) {
         GAME::SCmd::SendUnitChangeMonsterIDPathEx(pClient, 0x68, dwGUID, (uint8_t)nMoveType, (uint8_t)(uint16_t)wTargetX, nTargetY, nModeData, byExtraParam, nHitClass);

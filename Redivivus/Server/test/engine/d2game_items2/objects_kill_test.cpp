@@ -93,12 +93,12 @@ TEST_CASE("d2game items2: KillUnit times an operating object, counts an opened o
     const uint32_t nFrame = t.pGame->dwGameFrame;
 
     // Neutral: no case of the switch, nothing changes.
-    D2Common::Units::ChangeAnimMode(pObject, eD2ObjectAnimMode_ns::Neutral);
+    D2Common::Units::ChangeAnimMode(pObject, OBJECT_MODE_NEUTRAL);
     OMode::KillUnit(t.pGame, pObject);
-    CHECK(ModeOf(pObject) == eD2ObjectAnimMode_ns::Neutral);
+    CHECK(ModeOf(pObject) == OBJECT_MODE_NEUTRAL);
 
     // Operating: timer 9 again 10 frames on.
-    D2Common::Units::ChangeAnimMode(pObject, eD2ObjectAnimMode_ns::Operating);
+    D2Common::Units::ChangeAnimMode(pObject, OBJECT_MODE_OPERATING);
     OMode::KillUnit(t.pGame, pObject);
     CHECK(D2Game::GAME::Event::GetTimerFrame(t.pGame, pObject, 9) == nFrame + 10);
 
@@ -106,17 +106,17 @@ TEST_CASE("d2game items2: KillUnit times an operating object, counts an opened o
     // data byte goes 0 -> 1, timer 9 at + 0x19.
     UNIT * pOpened = SpawnAt(t, nRow);
     REQUIRE(pOpened != nullptr);
-    D2Common::Units::ChangeAnimMode(pOpened, eD2ObjectAnimMode_ns::Opened);
+    D2Common::Units::ChangeAnimMode(pOpened, OBJECT_MODE_OPENED);
     pOpened->uTypeData.pUnitDataObject->nShrineId = 0;
     OMode::KillUnit(t.pGame, pOpened);
     CHECK(pOpened->uTypeData.pUnitDataObject->nShrineId == 1);
     CHECK(D2Game::GAME::Event::GetTimerFrame(t.pGame, pOpened, 9) == nFrame + 0x19);
-    CHECK(ModeOf(pOpened) == eD2ObjectAnimMode_ns::Opened);
+    CHECK(ModeOf(pOpened) == OBJECT_MODE_OPENED);
 
     // Special1: ChangeAnimMode(4).
-    D2Common::Units::ChangeAnimMode(pObject, eD2ObjectAnimMode_ns::Special1);
+    D2Common::Units::ChangeAnimMode(pObject, OBJECT_MODE_SPECIAL0);
     OMode::KillUnit(t.pGame, pObject);
-    CHECK(ModeOf(pObject) == eD2ObjectAnimMode_ns::Special2);
+    CHECK(ModeOf(pObject) == OBJECT_MODE_SPECIAL1);
 }
 
 TEST_CASE("d2game items2: a missile-broken object drops two hp1 and two mp1 and stops being targetable") {
@@ -141,12 +141,12 @@ TEST_CASE("d2game items2: a missile-broken object drops two hp1 and two mp1 and 
         sKill.nObjectClassId = nRow;
 
         // Not in mode 0 (the player Death value the check compares with): nothing is done.
-        D2Common::Units::ChangeAnimMode(pObject, eD2ObjectAnimMode_ns::Special1);
+        D2Common::Units::ChangeAnimMode(pObject, OBJECT_MODE_SPECIAL0);
         OMode::MissleKilled(&sKill);
         CHECK(AddedOfType(tScope, UNIT_ITEM).empty());
-        CHECK(ModeOf(pObject) == eD2ObjectAnimMode_ns::Special1);
+        CHECK(ModeOf(pObject) == OBJECT_MODE_SPECIAL0);
 
-        D2Common::Units::ChangeAnimMode(pObject, eD2ObjectAnimMode_ns::Neutral);
+        D2Common::Units::ChangeAnimMode(pObject, OBJECT_MODE_NEUTRAL);
         OMode::MissleKilled(&sKill);
         // Two RewardItemToDrop calls with dwDropItemCode 'hp1 ', two with 'mp1 ' (Act I normal),
         // besides whatever the three magic RollChestDrops give.
@@ -155,7 +155,7 @@ TEST_CASE("d2game items2: a missile-broken object drops two hp1 and two mp1 and 
         CHECK(CountOfClass(tItems, nMp1) >= 2);
         CHECK(pObject->dwDropItemCode == 0x2031706du);
         // objects.txt Mode[1] set: mode 1 (with a timer), else mode 2; targetable cleared either way.
-        CHECK(ModeOf(pObject) == (uint32_t)(nWithOpen ? eD2ObjectAnimMode_ns::Operating : eD2ObjectAnimMode_ns::Opened));
+        CHECK(ModeOf(pObject) == (uint32_t)(nWithOpen ? OBJECT_MODE_OPERATING : OBJECT_MODE_OPENED));
         CHECK((pObject->eUnitFlags & UNITFLAG_TARGETABLE) == 0);
         if (nWithOpen) {
             const uint32_t nWant = (ObjTxt(nRow)->FrameCnt[1] >> 8) + 1 + t.pGame->dwGameFrame;
@@ -182,7 +182,7 @@ TEST_CASE("d2game items2: ObjmodeDropItemAtPosition drops the asked class and qu
     CHECK((int32_t)pItem->nClassId == nCap);
     // The fourth argument is the generation context's eQuality.
     CHECK(D2Common::ITEMS::Items::GetItemQuality(pItem) == QUALITY_MAGIC);
-    CHECK(d2game_items::ModeOf(pItem) == eD2ItemAnimMode_ns::Ground);
+    CHECK(d2game_items::ModeOf(pItem) == ITEM_MODE_GROUND);
     // FindBestSpotToSpawnItem with radius 1 around the object.
     const int nDx = D2Common::Units::GetXPosFromDynamicPathUnit(pItem) - D2Common::Units::GetXPosFromDynamicPathUnit(pObject);
     const int nDy = D2Common::Units::GetYPosFromDynamicPathUnit(pItem) - D2Common::Units::GetYPosFromDynamicPathUnit(pObject);

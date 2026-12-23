@@ -1394,7 +1394,7 @@ void __fastcall TradeRestoreInventoryFromBackup(::SGAMEDATA * pGame, ::UNIT * pU
       PlayerSave::PlrSaveDispatchItemLoadByFormat(pGame, pUnit, pTradeRecord->pSaveBuffer, 0x60, 0x2000, 0, (uint32_t*)&pSavePtr);
       iInvPage = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0);
       uD2UnitMode t1_c1 = pUnit->eAnimMode;
-      if (!(iInvPage > 0 && t1_c1.ePlayerMode != Death && t1_c1.ePlayerMode != eD2PlayerAnimMode_ns::Dead)) {
+      if (!(iInvPage > 0 && t1_c1.ePlayerMode != MMODE_DEATH && t1_c1.ePlayerMode != PMODE_DEAD)) {
         return;
       }
 
@@ -1872,7 +1872,7 @@ void __fastcall RemoveTradeItemMabye(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32
       ::UNIT* pItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pNode);
       pNext = D2Common::INVENTORY::Inventory::GetNextItem(pNode);
       if (pItem && UnitGetType(pItem) == UNIT_ITEM) {
-        if (UnitGetMode(pItem) == eD2ItemAnimMode_ns::Container) {
+        if (UnitGetMode(pItem) == ITEM_MODE_INVGRID) {
           ITEMS::ItemMode::ResetBookScrollSkillQuantity(pUnit, pItem);
         }
 

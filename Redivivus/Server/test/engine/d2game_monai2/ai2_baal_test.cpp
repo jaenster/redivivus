@@ -58,7 +58,7 @@ TEST_CASE("ai2 baal: each skill action casts its monstats skill in the mode Exec
         REQUIRE(f.Ok());
         UNIT * pBaal = f.Spawn(kBaalCrab, 5, 0, 0x2f00 + (uint32_t)c.nAction);
         REQUIRE(pBaal != nullptr);
-        REQUIRE(Mode(pBaal) == eD2MonsterAnimMode_ns::Neutral);
+        REQUIRE(Mode(pBaal) == MMODE_NEUTRAL);
         Baal::ExecuteAction(f.Game(), pBaal, AiOf(pBaal), f.Player(), c.nAction, nullptr);
         CHECK(Mode(pBaal) == c.eMode);
         if (c.nAction == 11) {
@@ -80,7 +80,7 @@ TEST_CASE("ai2 baal: the movement and idle actions never cast") {
         Baal::ExecuteAction(f.Game(), pBaal, AiOf(pBaal), f.Player(), nAction, nullptr);
         // Walks (2..6) or a planned think (0, 1, 7, 16): no skill or attack mode.
         const uint32_t e = Mode(pBaal);
-        CHECK((e == eD2MonsterAnimMode_ns::Neutral || e == eD2MonsterAnimMode_ns::Walk || e == eD2MonsterAnimMode_ns::Run));
+        CHECK((e == MMODE_NEUTRAL || e == MMODE_WALK || e == MMODE_RUN));
     }
 }
 
@@ -93,12 +93,12 @@ TEST_CASE("ai2 baal: the teleport action casts Baal Teleport, without a target i
     REQUIRE(pBaal != nullptr);
     // 14 without a target falls back to action 0 (a planned think).
     Baal::ExecuteAction(f.Game(), pBaal, AiOf(pBaal), nullptr, 14, nullptr);
-    CHECK(Mode(pBaal) == eD2MonsterAnimMode_ns::Neutral);
+    CHECK(Mode(pBaal) == MMODE_NEUTRAL);
     // 14 at a target: Skill5 (Baal Teleport, Sk5mode A1 = 4) to a spot 25 tiles away from it, or
     // action 0 when no spot is free.
     Baal::ExecuteAction(f.Game(), pBaal, AiOf(pBaal), f.Player(), 14, nullptr);
     const uint32_t e = Mode(pBaal);
-    CHECK((e == 4 || e == eD2MonsterAnimMode_ns::Neutral));
+    CHECK((e == 4 || e == MMODE_NEUTRAL));
     f.Run(30);
 }
 

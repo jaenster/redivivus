@@ -201,7 +201,7 @@ TEST_CASE("units4: an item held for an NPC goes onto its shelf when the queue is
     REQUIRE(pItem != nullptr);
     CItems::SetItemDataPage(pItem, INVPAGE_TRADEGRID1);
     // ItemToInventory takes an item from the cursor mode only, as the vendor's restock hands it over.
-    D2Common::Units::ChangeAnimMode(pItem, eD2ItemAnimMode_ns::Cursor);
+    D2Common::Units::ChangeAnimMode(pItem, ITEM_MODE_HAND);
     // AddItemToNpcProxy (0x85) pushes a type-1 entry.
     Proxy::AddItemToNpcProxy(tNpc.pNpc, pGame, pItem, 0);
     REQUIRE(pData->pProxyQueue != pHead);

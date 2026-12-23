@@ -92,9 +92,9 @@ TEST_CASE("skills: Blaze leaves fire along the path the caster walks") {
     REQUIRE(nFire >= 0);
     std::set<std::pair<int, uint32_t>> tSeen = d2game_units::AllUnits();
     D2SkillStrc * pSkill = D2Common::Skills::GetSkillByEnum(pUnit, (eD2Skills)0);
-    D2Game::PLAYER::PlayerModes::PlrModesMoveToLocation(Game(), pUnit, pSkill, eD2PlayerAnimMode_ns::Walk, X(pUnit) + 8, Y(pUnit), 0);
+    D2Game::PLAYER::PlayerModes::PlrModesMoveToLocation(Game(), pUnit, pSkill, PMODE_WALK, X(pUnit) + 8, Y(pUnit), 0);
     int nFires = 0;
-    for (int i = 0; i < 60 && UnitGetMode(pUnit) != eD2PlayerAnimMode_ns::Neutral; i++) {
+    for (int i = 0; i < 60 && UnitGetMode(pUnit) != PMODE_NEUTRAL; i++) {
         d2game_units::Tick(1);
         D2Game::PLAYER::PlayerModes::PlrModesProcessPlayerMode(Game(), pUnit, 0, 0);
         for (UNIT * p : d2game_units::UnitsOfType(UNIT_MISSILE)) {
@@ -105,6 +105,6 @@ TEST_CASE("skills: Blaze leaves fire along the path the caster walks") {
     }
     CHECK(nFires > 0);
     Uncast(pUnit, aBefore);
-    D2Game::PLAYER::PlayerModes::PlrModesSetIdleMode(Game(), pUnit, eD2PlayerAnimMode_ns::Neutral, 0, 0);
+    D2Game::PLAYER::PlayerModes::PlrModesSetIdleMode(Game(), pUnit, PMODE_NEUTRAL, 0, 0);
     tPlayer.Reset();
 }

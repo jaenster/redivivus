@@ -331,7 +331,7 @@ int32_t __fastcall CommandSkillSequence(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2
     D2ModeChangeStrc sKillInfo;
     if ((int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills) {
       D2SkillStrc* pSkill;
-      MonsterMode::MonmodeInitModeChange(pUnit, eD2MonsterAnimMode_ns::Sequence, &sKillInfo);
+      MonsterMode::MonmodeInitModeChange(pUnit, MMODE_SEQUENCE, &sKillInfo);
       pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkill, -1);
       D2Common::Units::SetCurrentSkill(pUnit, pSkill);
       D2Common::PATH::DynamicPath::SetStepNum(pUnit->pPath.pDynamicPath, 1);
@@ -349,9 +349,9 @@ void __fastcall PlanNextAiMove(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nFra
     if (!nFrames) {
       nFrames = 1;
     }
-    if (!pUnit || UnitGetMode(pUnit) != eD2PlayerAnimMode_ns::Neutral) {
+    if (!pUnit || UnitGetMode(pUnit) != PMODE_NEUTRAL) {
       D2ModeChangeStrc killInfo;
-      MonsterMode::MonmodeInitModeChange(pUnit, eD2MonsterAnimMode_ns::Neutral, &killInfo);
+      MonsterMode::MonmodeInitModeChange(pUnit, MMODE_NEUTRAL, &killInfo);
       killInfo.pTargetUnit = pUnit;
       MonsterMode::ExecuteLifecycleTransition(pGame, &killInfo, 1);
     }
@@ -443,7 +443,7 @@ int32_t __fastcall WalkRandomOffset(::SGAMEDATA * pGame, ::UNIT * pUnit, uint8_t
       nOffsetY = -nOffsetY;
     }
 
-    return StartMonsterMove(pGame, pUnit, nullptr, Walk, nOffsetX + nX, nOffsetY + nY, '\x01', '\0');
+    return StartMonsterMove(pGame, pUnit, nullptr, MMODE_WALK, nOffsetX + nX, nOffsetY + nY, '\x01', '\0');
 }
 
 // Sends an NPC dialogue message to a player, either as a 0x27 NPC-info network packet (bSendPacket != 0) or as a hover-text overlay on the NPC unit (bSendPacket == 0). In packet mode, builds a minimal D2SCmdPresetTalkStrc with one message entry and sends it to the player's client. In hover mode, formats the message index into a string, allocates a D2HoverTextStrc on the NPC, links it to the room update list, sets UNITFLAG_HASTXTMSG, and schedules an expiry event (event type 6). No-ops if nMessageId is 0.
@@ -599,7 +599,7 @@ int32_t __fastcall WalkPartialTowardTarget(::SGAMEDATA * pGame, ::UNIT * pUnit, 
       const int32_t nXOffset = nDistanceFromTarget * (D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit) - sTargetCoord.nX) / nDistance;
       const int32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
       D2ModeChangeStrc sModeChange;
-      MonsterMode::MonmodeInitModeChange(pUnit, Walk, &sModeChange);
+      MonsterMode::MonmodeInitModeChange(pUnit, MMODE_WALK, &sModeChange);
       sModeChange.nTargetX = sTargetCoord.nX + nXOffset;
       const int32_t nYOffset = nDistanceFromTarget * (nUnitY - sTargetCoord.nY) / nDistance;
       sModeChange.nTargetY = sTargetCoord.nY + nYOffset;
@@ -620,7 +620,7 @@ int32_t __fastcall WalkPartialTowardTarget(::SGAMEDATA * pGame, ::UNIT * pUnit, 
     switch (UnitGetType(pKillerUnit)) {
       case UNIT_PLAYER:
         {
-          if (UnitGetMode(pKillerUnit) != Death && UnitGetMode(pKillerUnit) != eD2PlayerAnimMode_ns::Dead) {
+          if (UnitGetMode(pKillerUnit) != MMODE_DEATH && UnitGetMode(pKillerUnit) != PMODE_DEAD) {
             return pKillerUnit;
           }
 
@@ -628,7 +628,7 @@ int32_t __fastcall WalkPartialTowardTarget(::SGAMEDATA * pGame, ::UNIT * pUnit, 
         }
       case UNIT_MONSTER:
         {
-          if (UnitGetMode(pKillerUnit) != Death && UnitGetMode(pKillerUnit) != Kick) {
+          if (UnitGetMode(pKillerUnit) != MMODE_DEATH && UnitGetMode(pKillerUnit) != PMODE_KICK) {
             bCanAttack = UNIT::SUnit::CheckIfCanAttackTarget(pGame, pUnit, pKillerUnit);
             return bCanAttack ? (::UNIT*)pKillerUnit : nullptr;
           }
@@ -771,9 +771,9 @@ BOOL __fastcall UnitCastSkill(::SGAMEDATA * pGame, ::UNIT * pUnit, uint8_t nSkil
 // Initiates a monster walk/run move toward a target unit or explicit (nX,nY) coordinate. Downgrades Run to Walk if the monster is Decrepit. Sets step count, dispatches lifecycle transition. nFlags bit 0: sets AI flag 0x40; bit 1: RNG-based wander-or-plan; bit 2: re-fires AI think timer on fail.
 // 1.14d mac: 001a2d8a
 int32_t __fastcall StartMonsterMove(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pTarget, eD2MonsterAnimMode nAnimMode, int32_t nX, int32_t nY, uint8_t nSteps, uint16_t nFlags) {
-    if (nAnimMode == eD2MonsterAnimMode_ns::Run && D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_DECREPIFY)) {
+    if (nAnimMode == MMODE_RUN && D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_DECREPIFY)) {
       MonsterMode::ResetEngagedCombatAndStats(pUnit);
-      nAnimMode = Walk;
+      nAnimMode = MMODE_WALK;
     }
 
     D2Common::PATH::DynamicPath::SetStepNum(pUnit->pPath.pDynamicPath, nSteps);
@@ -813,7 +813,7 @@ int32_t __fastcall StartMonsterMove(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT 
 // Thin wrapper tail-calling StartMonsterMove (already fixed to return int32_t), dropping the result.
 // 1.14d mac: 001a2d46
 int32_t __fastcall CommandWalkToUnit(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pTarget, uint16_t nFlags) {
-    int32_t nResult = StartMonsterMove(pGame, pUnit, pTarget, Walk, 0, 0, '\x01', nFlags);
+    int32_t nResult = StartMonsterMove(pGame, pUnit, pTarget, MMODE_WALK, 0, 0, '\x01', nFlags);
     return nResult;
 }
 
@@ -821,7 +821,7 @@ int32_t __fastcall CommandWalkToUnit(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT
 void __fastcall WalkToUnit(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pTarget) {
     D2ModeChangeStrc killInfo;
     D2Common::PATH::DynamicPath::SetStepNum(pUnit->pPath.pDynamicPath, 1);
-    MonsterMode::MonmodeInitModeChange(pUnit, Walk, &killInfo);
+    MonsterMode::MonmodeInitModeChange(pUnit, MMODE_WALK, &killInfo);
     if (pTarget) {
       killInfo.pTargetUnit = pTarget;
     } else {
@@ -834,19 +834,19 @@ void __fastcall WalkToUnit(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pTarget
 
 // 1.14d mac: 001a2f35
 int __fastcall CommandRunToUnit(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pTarget, uint16_t nFlags) {
-    int32_t nResult = StartMonsterMove(pGame, pUnit, pTarget, eD2MonsterAnimMode_ns::Run, 0, 0, '\x01', nFlags);
+    int32_t nResult = StartMonsterMove(pGame, pUnit, pTarget, MMODE_RUN, 0, 0, '\x01', nFlags);
     return nResult;
 }
 
 void __fastcall CommandRunToUnitDirect(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pTarget) {
-    StartMonsterMove(pGame, pUnit, pTarget, eD2MonsterAnimMode_ns::Run, 0, 0, '\x01', '\0');
+    StartMonsterMove(pGame, pUnit, pTarget, MMODE_RUN, 0, 0, '\x01', '\0');
 }
 
 // Sets combat state then tail-calls StartMonsterMove (already fixed to return int32_t), dropping the result.
 // 1.14d mac: 001a2fbd
 int32_t __fastcall CommandWalkToUnitPathType13(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pTarget, uint16_t nFlags) {
     SetPathOverrides(pUnit, 0xd, 0, 0);
-    int32_t nResult = StartMonsterMove(pGame, pUnit, pTarget, Walk, 0, 0, '\x01', nFlags);
+    int32_t nResult = StartMonsterMove(pGame, pUnit, pTarget, MMODE_WALK, 0, 0, '\x01', nFlags);
     return nResult;
 }
 
@@ -855,7 +855,7 @@ int32_t __fastcall CommandWalkToUnitPathType13(::SGAMEDATA * pGame, ::UNIT * pUn
 int32_t __fastcall WalkToCoords(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nX, int32_t nY) {
     D2ModeChangeStrc sMonsterKill;
     D2Common::PATH::DynamicPath::SetStepNum(pUnit->pPath.pDynamicPath, 1);
-    MonsterMode::MonmodeInitModeChange(pUnit, Walk, &sMonsterKill);
+    MonsterMode::MonmodeInitModeChange(pUnit, MMODE_WALK, &sMonsterKill);
     sMonsterKill.nTargetX = nX;
     sMonsterKill.nTargetY = nY;
     int32_t nTransitionResult = MonsterMode::ExecuteLifecycleTransition(pGame, &sMonsterKill, 1);
@@ -866,11 +866,11 @@ int32_t __fastcall WalkToCoords(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nX,
 // 1.14d mac: 001a3068
 int32_t __fastcall CommandMoveToCoords(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nX, int32_t nY) {
     D2ModeChangeStrc sMonsterKill;
-    eD2MonsterAnimMode nUnitMode = eD2MonsterAnimMode_ns::Run;
+    eD2MonsterAnimMode nUnitMode = MMODE_RUN;
     eD2States eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_DECREPIFY);
     if (eState != UNIT_STATE_NONE) {
       MonsterMode::ResetEngagedCombatAndStats(pUnit);
-      nUnitMode = Walk;
+      nUnitMode = MMODE_WALK;
     }
 
     D2Common::PATH::DynamicPath::SetStepNum(pUnit->pPath.pDynamicPath, 1);
@@ -885,7 +885,7 @@ int32_t __fastcall CommandMoveToCoords(::SGAMEDATA * pGame, ::UNIT * pUnit, int3
 int32_t __fastcall CommandWalkToCoords(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t nX, uint32_t nY) {
     D2ModeChangeStrc sKillInfo;
     D2Common::PATH::DynamicPath::SetStepNum(pUnit->pPath.pDynamicPath, 1);
-    MonsterMode::MonmodeInitModeChange(pUnit, Walk, &sKillInfo);
+    MonsterMode::MonmodeInitModeChange(pUnit, MMODE_WALK, &sKillInfo);
     sKillInfo.nTargetX = nX;
     sKillInfo.nTargetY = nY;
     int32_t nResult = MonsterMode::ExecuteLifecycleTransition(pGame, &sKillInfo, 1);
@@ -899,11 +899,11 @@ int32_t __fastcall CommandWalkToCoords(::SGAMEDATA * pGame, ::UNIT * pUnit, uint
 // 1.14d mac: 001a30ee
 int32_t __fastcall CommandMoveToCoordsRetry(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nX, int32_t nY) {
     D2ModeChangeStrc sKillInfo;
-    eD2MonsterAnimMode nUnitMode = eD2MonsterAnimMode_ns::Run;
+    eD2MonsterAnimMode nUnitMode = MMODE_RUN;
     eD2States eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_DECREPIFY);
     if (eState != UNIT_STATE_NONE) {
       MonsterMode::ResetEngagedCombatAndStats(pUnit);
-      nUnitMode = Walk;
+      nUnitMode = MMODE_WALK;
     }
 
     D2Common::PATH::DynamicPath::SetStepNum(pUnit->pPath.pDynamicPath, 1);
@@ -923,7 +923,7 @@ int32_t __fastcall CommandMoveToCoordsRetry(::SGAMEDATA * pGame, ::UNIT * pUnit,
 int32_t __fastcall CommandWalkToCoordsImmediate(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nX, int32_t nY) {
     D2ModeChangeStrc sMonsterKill;
     D2Common::PATH::DynamicPath::SetStepNum(pUnit->pPath.pDynamicPath, 0);
-    MonsterMode::MonmodeInitModeChange(pUnit, Walk, &sMonsterKill);
+    MonsterMode::MonmodeInitModeChange(pUnit, MMODE_WALK, &sMonsterKill);
     sMonsterKill.nTargetX = nX;
     sMonsterKill.nTargetY = nY;
     int32_t nTransitionResult = MonsterMode::ExecuteLifecycleTransition(pGame, &sMonsterKill, 1);
@@ -937,7 +937,7 @@ int32_t __fastcall CommandWalkToUnitMinStep(::SGAMEDATA * pGame, ::UNIT * pUnit,
       nMinStep = 1;
     }
 
-    int32_t nResult = StartMonsterMove(pGame, pUnit, pTarget, Walk, 0, 0, nMinStep, '\0');
+    int32_t nResult = StartMonsterMove(pGame, pUnit, pTarget, MMODE_WALK, 0, 0, nMinStep, '\0');
     return nResult;
 }
 
@@ -947,7 +947,7 @@ void __fastcall CommandRunToUnitMinStep(::SGAMEDATA * pGame, ::UNIT * pUnit, ::U
       nMinStep = 1;
     }
 
-    StartMonsterMove(pGame, pUnit, pTarget, eD2MonsterAnimMode_ns::Run, 0, 0, nMinStep, '\0');
+    StartMonsterMove(pGame, pUnit, pTarget, MMODE_RUN, 0, 0, nMinStep, '\0');
 }
 
 // Commands a monster to walk toward a target unit, offset by nOffset tiles in the direction of approach. Resolves world positions for both pUnit and pTarget (handling static vs dynamic paths), computes the unit-step direction vector (nDeltaX, nDeltaY each -1/0/1), then calls StartMonsterMove in Walk mode to a destination of (targetX + nOffset*dX, targetY + nOffset*dY). If nOffset > 5, first applies combat/mon-stats via ApplyCombatAndMonStats. Returns the result of StartMonsterMove (non-zero on success).
@@ -986,7 +986,7 @@ int32_t __fastcall WalkTowardsUnitOffset(::SGAMEDATA * pGame, ::UNIT * pUnit, ::
     } else {
       nMoveFlags = 0;
     }
-    return StartMonsterMove(pGame, pUnit, nullptr, Walk, nDestX, nDestY, 1, nMoveFlags);
+    return StartMonsterMove(pGame, pUnit, nullptr, MMODE_WALK, nDestX, nDestY, 1, nMoveFlags);
 }
 
 // codegen-chosen: position reads as the original expands them here, the dynamic-path fallback as one conditional
@@ -1060,7 +1060,7 @@ int32_t __fastcall CommandRunAwayFromUnit(::SGAMEDATA * pGame, ::UNIT * pUnit, :
     } else {
       nMoveFlags = 0;
     }
-    return StartMonsterMove(pGame, pUnit, nullptr, eD2MonsterAnimMode_ns::Run, nPosX, nPosY, '\x01', nMoveFlags);
+    return StartMonsterMove(pGame, pUnit, nullptr, MMODE_RUN, nPosX, nPosY, '\x01', nMoveFlags);
 }
 
 // Commands a monster to walk one step directly away from pFleeTarget. Reads both units' X/Y positions via path accessors, computes the flee direction sign in each axis, adds nFleeDistance in each axis to get a flee destination tile, sets the path step count to 1, then calls ExecuteLifecycleTransition with the Walk skill and the computed target coords to trigger the move animation and pathfinding.
@@ -1087,7 +1087,7 @@ void __fastcall CommandWalkAwayFromUnit(::SGAMEDATA * pGame, ::UNIT * pUnit, ::U
 
     nPosX += nFleeDistance * nDeltaX;
     nPosY += nFleeDistance * nDeltaY;
-    StartMonsterMove(pGame, pUnit, nullptr, Walk, nPosX, nPosY, 1, 0);
+    StartMonsterMove(pGame, pUnit, nullptr, MMODE_WALK, nPosX, nPosY, 1, 0);
 }
 
 // Tail-calls ExecuteLifecycleTransition (already fixed to return int32_t) as its final statement, dropping the result.
@@ -1116,7 +1116,7 @@ int32_t __fastcall CommandWalkRandomOffset(::SGAMEDATA * pGame, ::UNIT * pUnit, 
 
     nTargetX += nOffsetX;
     nTargetY += nOffsetY;
-    return StartMonsterMove(pGame, pUnit, nullptr, Walk, nTargetX, nTargetY, 1, 0);
+    return StartMonsterMove(pGame, pUnit, nullptr, MMODE_WALK, nTargetX, nTargetY, 1, 0);
 }
 
 // Both branches tail-call an already-fixed int32_t-returning function (ExecuteLifecycleTransition, or WalkRandomOffset when pOther is null), dropping the result.
@@ -1149,7 +1149,7 @@ int32_t __fastcall WalkRandomOffsetAroundUnit(::SGAMEDATA * pGame, ::UNIT * pUni
 
     nTargetX += nOffsetX;
     nTargetY += nOffsetY;
-    return StartMonsterMove(pGame, pUnit, nullptr, Walk, nTargetX, nTargetY, 1, 0);
+    return StartMonsterMove(pGame, pUnit, nullptr, MMODE_WALK, nTargetX, nTargetY, 1, 0);
 }
 
 } // namespace D2Game::Monster::AI
@@ -1183,10 +1183,10 @@ int32_t __fastcall MoveRandomNearTarget(::SGAMEDATA * pGame, ::UNIT * pUnit, ::U
     nTargetX += nOffsetX;
     nTargetY += nOffsetY;
 
-    eD2MonsterAnimMode eMoveMode = eD2MonsterAnimMode_ns::Run;
+    eD2MonsterAnimMode eMoveMode = MMODE_RUN;
     if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_DECREPIFY)) {
       MonsterMode::ResetEngagedCombatAndStats(pUnit);
-      eMoveMode = Walk;
+      eMoveMode = MMODE_WALK;
     }
 
     D2ModeChangeStrc sModeChange;
@@ -1215,7 +1215,7 @@ int __fastcall SetCombatStateAndApproachTarget(::SGAMEDATA * pGame, ::UNIT * pUn
     } else {
       nMoveFlags = 0;
     }
-    return StartMonsterMove(pGame, pUnit, pTarget, Walk, 0, 0, '\x01', nMoveFlags);
+    return StartMonsterMove(pGame, pUnit, pTarget, MMODE_WALK, 0, 0, '\x01', nMoveFlags);
 }
 
 // Makes a monster cast eSkill at a randomly-offset world position within nRange tiles of its current position. Uses the unit's own seed (LCG step) to pick independent X and Y offsets in [-nRange, +nRange], then calls UnitCastSkill with targetGUID=0 (ground-targeted). Handles static-path objects and dynamic-path units for position resolution.

@@ -261,7 +261,7 @@ static BOOL sPre0x9DAnd0x9CPacket(SCLIENT * pClient, ::UNIT * pUnit, ::UNIT * pI
 
     bItemFlag = D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEM_FLAG_BROKEN, 0xb7, ".\\INVENTORY\\InvMode.cpp");
     if (bItemFlag) {
-      if (pUnit != pPlayer && !(pItem && UnitGetMode(pItem) == eD2PlayerAnimMode_ns::Neutral)) {
+      if (pUnit != pPlayer && !(pItem && UnitGetMode(pItem) == PMODE_NEUTRAL)) {
         return 0;
       }
 
@@ -271,7 +271,7 @@ static BOOL sPre0x9DAnd0x9CPacket(SCLIENT * pClient, ::UNIT * pUnit, ::UNIT * pI
     } else {
       bItemFlag = D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEM_FLAG_RESTORED, 0xc5, ".\\INVENTORY\\InvMode.cpp");
       if (bItemFlag) {
-        if (pUnit != pPlayer && !(pItem && UnitGetMode(pItem) == eD2PlayerAnimMode_ns::Neutral)) {
+        if (pUnit != pPlayer && !(pItem && UnitGetMode(pItem) == PMODE_NEUTRAL)) {
           return 0;
         }
 
@@ -282,11 +282,11 @@ static BOOL sPre0x9DAnd0x9CPacket(SCLIENT * pClient, ::UNIT * pUnit, ::UNIT * pI
         bItemFlag = D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEM_FLAG_RECREATE, 0xd3, ".\\INVENTORY\\InvMode.cpp");
         if (bItemFlag) {
           if (!pItem) {
-            eItemAnimMode = Container;
+            eItemAnimMode = ITEM_MODE_INVGRID;
           } else {
             eItemAnimMode = UnitGetMode(pItem);
           }
-          if ((pUnit == pPlayer || eItemAnimMode != Container && eItemAnimMode != Belt) && (eItemAnimMode == Container || eItemAnimMode == Equipment || eItemAnimMode == Belt)) {
+          if ((pUnit == pPlayer || eItemAnimMode != ITEM_MODE_INVGRID && eItemAnimMode != ITEM_MODE_INVBELT) && (eItemAnimMode == ITEM_MODE_INVGRID || eItemAnimMode == ITEM_MODE_INVBODY || eItemAnimMode == ITEM_MODE_INVBELT)) {
             if (pUnit == pPlayer) {
               bItemFlag = D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEM_FLAG_RESTRICT, 0xe3, ".\\INVENTORY\\InvMode.cpp");
               if (bItemFlag) {

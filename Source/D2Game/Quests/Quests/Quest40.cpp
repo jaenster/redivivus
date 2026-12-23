@@ -50,19 +50,19 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
     int nGossipMsgAlt = 7;
     int nGossipMsgIdx = 7;
     switch (nMonStatsId) {
-      case MonsterUnitDrehya1:
+      case MONSTERCLASS_DREHYA:
 
       case MonsterUnitDeckardCain6:
         break;
-      case MonsterUnitMalah:
+      case MONSTERCLASS_MALAH:
         nGossipMsgAlt = 4;
       nGossipMsgIdx = 1;
       break;
-      case MonsterUnitTown:
+      case MONSTERCLASS_NIHLATHAK_TOWN:
         nGossipMsgAlt = 6;
       nGossipMsgIdx = 2;
       break;
-      case MonsterUnitQualkehk:
+      case MONSTERCLASS_QUALKEHK:
         nGossipMsgAlt = 5;
       nGossipMsgIdx = 3;
       break;
@@ -116,12 +116,12 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
           PLAYER::PlayerIntro::SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
         }
         break;
-      case MonsterUnitDrehya1:
+      case MONSTERCLASS_DREHYA:
         if (nMsgIndex == 0x4e2e) {
           PLAYER::PlayerIntro::SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
         }
         break;
-      case MonsterUnitMalah:
+      case MONSTERCLASS_MALAH:
         if (nMsgIndex == 0x4e47 || nMsgIndex == 0x4e46 || nMsgIndex == 0x4e45) {
           PLAYER::PlayerIntro::SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
           D2QuestDataStrc* pSiegeQuestData = GetQuestDataByQuestNoInternal(pQuestArgs->pGame, QUESTINT_SiegeOnHaggorath);
@@ -130,12 +130,12 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
           }
         }
         break;
-      case MonsterUnitTown:
+      case MONSTERCLASS_NIHLATHAK_TOWN:
         if (nMsgIndex == 0x4e56 || nMsgIndex == 0x4e55 || nMsgIndex == 0x4e57) {
           PLAYER::PlayerIntro::SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
         }
         break;
-      case MonsterUnitQualkehk:
+      case MONSTERCLASS_QUALKEHK:
         if (nMsgIndex == 0x4e63 || nMsgIndex == 0x4e62 || nMsgIndex == 0x4e61) {
           PLAYER::PlayerIntro::SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
         }

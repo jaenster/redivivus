@@ -699,7 +699,7 @@ BOOL __fastcall OperateFuncReadHorazonsJournal(D2ObjectOperateFnArg * pOperation
     ROOM* pAltarRoom;
     D2QuestDataA2Q4Strc* pA2Q4Specific;
     ::UNIT* pUnit = pOperation->sArg.hObject;
-    if (!pUnit || UnitGetMode(pUnit) == Death) {
+    if (!pUnit || UnitGetMode(pUnit) == MMODE_DEATH) {
       D2ObjectsTxt* pTxtObjects;
       D2Common::Units::ChangeAnimMode(pUnit, 1);
       pTxtObjects = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(pOperation->nObjectClassId);
@@ -830,8 +830,8 @@ static void __stdcall sReplaceJerhyn(D2QuestDataStrc * pQuestData, ROOM * pRoom,
     pPoint->y += -3;
     pNearbyRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, pPoint->x, pPoint->y);
     FindSpawnableLocation(pRoom, pPoint, 3, 0x100, &pNearbyRoom, 9, 100);
-    pSevenTombsData = Monster::Create::SpawnMonsterAtRoomPos(pQuestData->pGame, pNearbyRoom, pPoint->x, pPoint->y, 0xc9, eD2MonsterAnimMode_ns::Neutral, -1, 0);
-    if (!(pSevenTombsData || (pSevenTombsData = Monster::Create::SpawnMonsterAtRoomPos(pQuestData->pGame, pNearbyRoom, pPoint->x, pPoint->y, 0xc9, eD2MonsterAnimMode_ns::Neutral, 2, 0) , pSevenTombsData != 0))) {
+    pSevenTombsData = Monster::Create::SpawnMonsterAtRoomPos(pQuestData->pGame, pNearbyRoom, pPoint->x, pPoint->y, 0xc9, MMODE_NEUTRAL, -1, 0);
+    if (!(pSevenTombsData || (pSevenTombsData = Monster::Create::SpawnMonsterAtRoomPos(pQuestData->pGame, pNearbyRoom, pPoint->x, pPoint->y, 0xc9, MMODE_NEUTRAL, 2, 0) , pSevenTombsData != 0))) {
       return;
     }
 
@@ -982,7 +982,7 @@ void __fastcall PlaceJerhyn(D2QuestDataStrc * pQuestData, D2ObjectInitFnArg * pO
     ROOM* pSpawnRoom = pObjectInitArg->pRoom;
     nSpawnX.y = pObjectInitArg->nY;
     FindSpawnableLocation(pSpawnRoom, &nSpawnX, 2, 0x100, &pSpawnRoom, 10, 100);
-    ::UNIT* pSevenTombsData = Monster::Create::SpawnMonsterAtRoomPos(pQuestData->pGame, pSpawnRoom, nSpawnX.x, nSpawnX.y, 0xc9, eD2MonsterAnimMode_ns::Neutral, -1, 0);
+    ::UNIT* pSevenTombsData = Monster::Create::SpawnMonsterAtRoomPos(pQuestData->pGame, pSpawnRoom, nSpawnX.x, nSpawnX.y, 0xc9, MMODE_NEUTRAL, -1, 0);
     if (!pSevenTombsData) {
       return;
     }
@@ -1003,7 +1003,7 @@ void __fastcall PlaceGuardInFrontOfJerhyn(D2QuestDataStrc * pQuestData, D2Object
       pA2Q4Data->sSummonerCoords.nX = pObjectInitArg->nX + 1;
       nY = pObjectInitArg->nY;
       pA2Q4Data->sSummonerCoords.nY = nY;
-      Monster::Create::SpawnMonsterAtRoomPosSimple(pQuestData->pGame, pRoom, pA2Q4Data->sSummonerCoords.nX, nY, 0x14b, eD2MonsterAnimMode_ns::Neutral, 0);
+      Monster::Create::SpawnMonsterAtRoomPosSimple(pQuestData->pGame, pRoom, pA2Q4Data->sSummonerCoords.nX, nY, 0x14b, MMODE_NEUTRAL, 0);
     }
 
     GAME::Event::SetEvent(pObjectInitArg->pGame, pObjectInitArg->pObject, 7, pObjectInitArg->pGame->dwGameFrame + 1, 0, 0);

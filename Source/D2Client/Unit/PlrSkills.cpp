@@ -41,9 +41,9 @@ static BOOL sStatesIsUnitTransformable(::UNIT * pUnit) {
 
     switch (eUnitType) {
       case UNIT_PLAYER:
-        return (!pUnit ? Death : UnitGetMode(pUnit)) == eD2PlayerAnimMode_ns::Sequence;
+        return (!pUnit ? MMODE_DEATH : UnitGetMode(pUnit)) == PMODE_SEQUENCE;
       case UNIT_MONSTER:
-        return (!pUnit ? Death : UnitGetMode(pUnit)) == eD2PlayerAnimMode_ns::Skill2;
+        return (!pUnit ? MMODE_DEATH : UnitGetMode(pUnit)) == PMODE_SKILL2;
       default:
         return 0;
     }
@@ -276,10 +276,10 @@ void __fastcall SetFuncChangeClass(::UNIT * pUnit, eD2States eState) {
     int nMonClassId = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_shortparam1, 0);
     eD2PlayerAnimMode ePrevAnimMode = UnitGetMode(pUnit);
     Monster::TransformToClassId(pUnit, nMonClassId);
-    if (ePrevAnimMode == eD2PlayerAnimMode_ns::Attack2) {
-      UnitMode::SetAnimMode(pUnit, eD2PlayerAnimMode_ns::Attack2);
+    if (ePrevAnimMode == PMODE_ATTACK2) {
+      UnitMode::SetAnimMode(pUnit, PMODE_ATTACK2);
     } else {
-      UnitMode::SetAnimMode(pUnit, eD2PlayerAnimMode_ns::Neutral);
+      UnitMode::SetAnimMode(pUnit, PMODE_NEUTRAL);
     }
     if (nMonClassId == 0x21f) {
       D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
@@ -710,7 +710,7 @@ void __fastcall SetFuncShapeshift(::UNIT * pUnit, eD2States eState) {
 
 // 1.14d mac: 00125a52
 void __fastcall SetFuncRevive(::UNIT * pUnit, eD2States eState) {
-    UnitMode::SetAnimMode(pUnit, eD2PlayerAnimMode_ns::Neutral);
+    UnitMode::SetAnimMode(pUnit, PMODE_NEUTRAL);
     if (pUnit) {
       pUnit->eUnitFlags |= UNITFLAG_ISREVIVE;
     }
@@ -965,14 +965,14 @@ static void sStatesResetUnitGfxAndMode(::UNIT * pUnit) {
     Engine::Gfx::FreeAllModesGfxInfo(pUnit);
     if (pUnit) {
       if (UnitGetType(pUnit) == UNIT_PLAYER) {
-        if (UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Sequence) {
+        if (UnitGetMode(pUnit) == PMODE_SEQUENCE) {
           return;
         }
       } else if (UnitGetType(pUnit) != UNIT_MONSTER) {
         goto reload_anim_state;
       }
 
-      UnitMode::SetAnimMode(pUnit, eD2PlayerAnimMode_ns::Neutral);
+      UnitMode::SetAnimMode(pUnit, PMODE_NEUTRAL);
     }
 
     reload_anim_state:
@@ -989,7 +989,7 @@ void __fastcall StatesSetStateOnUnit(::UNIT * pUnit, eD2States eState) {
     if (!pStatesTxt) {
       return;
     }
-    if (pStatesTxt->aFlagBytes[4] & (uint8_t)Fog::BitBuffer::gadwBitMasks[7] && (UnitGetType(pUnit) == UNIT_MONSTER && UnitGetMode(pUnit) == Kick || UnitGetType(pUnit) == UNIT_PLAYER && UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Dead)) {
+    if (pStatesTxt->aFlagBytes[4] & (uint8_t)Fog::BitBuffer::gadwBitMasks[7] && (UnitGetType(pUnit) == UNIT_MONSTER && UnitGetMode(pUnit) == PMODE_KICK || UnitGetType(pUnit) == UNIT_PLAYER && UnitGetMode(pUnit) == PMODE_DEAD)) {
       D2Common::DATATBLS::ItemStats::SetState(pUnit, eState, 1);
       return;
     }
@@ -1162,7 +1162,7 @@ void __fastcall StatesDispatchSetFunc(::UNIT * pUnit, eD2States eState) {
 }; D2_STATIC_GUARD(STATESSETFUNC, "D2Client::UNIT::PlrSkills::StatesDispatchSetFunc::STATESSETFUNC");
 
     D2StatesTxt* pStatesTxt = pUnit && (int)eState >= 0 && (int)eState < D2Common::ITEMS::Items::sgptDataTable->nStates ? D2Common::ITEMS::Items::sgptDataTable->pTxtStates + eState : nullptr;
-    if (!(pStatesTxt && (!(pStatesTxt->aFlagBytes[4] & (uint8_t)Fog::BitBuffer::gadwBitMasks[7]) || (UnitGetType(pUnit) != UNIT_MONSTER || UnitGetMode(pUnit) != Kick) && (UnitGetType(pUnit) != UNIT_PLAYER || UnitGetMode(pUnit) != eD2PlayerAnimMode_ns::Dead)))) {
+    if (!(pStatesTxt && (!(pStatesTxt->aFlagBytes[4] & (uint8_t)Fog::BitBuffer::gadwBitMasks[7]) || (UnitGetType(pUnit) != UNIT_MONSTER || UnitGetMode(pUnit) != PMODE_KICK) && (UnitGetType(pUnit) != UNIT_PLAYER || UnitGetMode(pUnit) != PMODE_DEAD)))) {
       return;
     }
     if (pStatesTxt->setfunc >= 0 && pStatesTxt->setfunc < 0x1f && STATESSETFUNC[pStatesTxt->setfunc]) {

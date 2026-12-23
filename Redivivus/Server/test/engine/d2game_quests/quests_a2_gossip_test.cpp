@@ -332,7 +332,7 @@ TEST_CASE("quests: Quest38 Act II intros pick the class line and mark the npc me
     uint8_t nStatus = 0x77;
     CHECK_FALSE(Quest38::StatusFilter(pQuest, tPlayer.pUnit, nullptr, pRecord, &nStatus));
     CHECK(nStatus == 0);
-    CHECK_FALSE(Quest38::ActiveFilter(pQuest, MonsterUnitFara, tPlayer.pUnit, pRecord, nullptr));
+    CHECK_FALSE(Quest38::ActiveFilter(pQuest, MONSTERCLASS_FARA, tPlayer.pUnit, pRecord, nullptr));
 
     // npc, expected class, the two messages that mark it met (the second 0 when only one does).
     struct Row {
@@ -342,9 +342,9 @@ TEST_CASE("quests: Quest38 Act II intros pick the class line and mark the npc me
         uint16_t nMsgB;
     };
     const Row aRows[] = {
-        {MonsterUnitElzix, 2, 0xcc, 0xcb},   {MonsterUnitGeglash, 4, 0xe7, 0xe6}, {MonsterUnitMeshif, 0, 0xf2, 0xf1},
-        {MonsterUnitFara, 3, 0x108, 0x107},  {MonsterUnitDrognan, 1, 0x11e, 0x11d}, {MonsterUnitGreiz, 7, 0xbe, 0},
-        {MonsterUnitWarrivAct2, 7, 0xd7, 0}, {MonsterUnitLysander, 7, 0x112, 0},
+        {MONSTERCLASS_ELZIX, 2, 0xcc, 0xcb},   {MONSTERCLASS_GEGLASH, 4, 0xe7, 0xe6}, {MONSTERCLASS_MESHIF, 0, 0xf2, 0xf1},
+        {MONSTERCLASS_FARA, 3, 0x108, 0x107},  {MONSTERCLASS_DROGNAN, 1, 0x11e, 0x11d}, {MONSTERCLASS_GREIZ, 7, 0xbe, 0},
+        {MONSTERCLASS_WARRIVACT2, 7, 0xd7, 0}, {MONSTERCLASS_LYSANDER, 7, 0x112, 0},
     };
     for (const Row & r : aRows) {
         CAPTURE(r.nNpc);
@@ -372,9 +372,9 @@ TEST_CASE("quests: Quest38 Act II intros pick the class line and mark the npc me
         }
     }
     // An npc outside the list adds nothing.
-    ScopedNpc tAtma(tOther, MonsterUnitAtma);
+    ScopedNpc tAtma(tOther, MONSTERCLASS_ATMA);
     REQUIRE(tAtma.Get() != nullptr);
     CHECK(Gossip(Quest38::NpcActivateCallback, pQuest, tOther, tAtma.Get()).empty());
-    Message(Quest38::ScrollMessageCallback, pQuest, tOther, MonsterUnitAtma, 0xcc);
-    CHECK_FALSE(Intro::CheckIfSpokenWithNPC(tOther.pUnit, pGame, MonsterUnitAtma));
+    Message(Quest38::ScrollMessageCallback, pQuest, tOther, MONSTERCLASS_ATMA, 0xcc);
+    CHECK_FALSE(Intro::CheckIfSpokenWithNPC(tOther.pUnit, pGame, MONSTERCLASS_ATMA));
 }

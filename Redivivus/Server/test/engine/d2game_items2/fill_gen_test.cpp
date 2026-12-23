@@ -51,7 +51,7 @@ TEST_CASE("d2game items2: FillItemGenerationData copies a ground item's level, c
     CHECK(pCtxSeed == &pCap->sSeed);
     CHECK(nLevel == 17);
     CHECK(nClass == ClassIdOf("cap"));
-    CHECK(nMode == eD2ItemAnimMode_ns::Ground);
+    CHECK(nMode == ITEM_MODE_GROUND);
     CHECK(nQuality == QUALITY_MAGIC);
     // An item has a static path: the position is its nPosX / nPosY.
     const int nWantX = pCap->pPath.pStaticPath->nPosX;

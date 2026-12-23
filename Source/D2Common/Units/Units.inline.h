@@ -53,7 +53,7 @@ __attribute__((noinline)) inline int32_t __fastcall GetClassId(UNIT * pUnit) {
 
 inline eD2PlayerAnimMode __fastcall GetAnimMode(UNIT * pUnit) {
     if (!pUnit) {
-      return Death;
+      return MMODE_DEATH;
     }
 
     return pUnit->eAnimMode.ePlayerMode;

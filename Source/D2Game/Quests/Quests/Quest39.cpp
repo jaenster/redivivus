@@ -20,27 +20,27 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     eD2MonsterClassId nMonStatsId = pQuestArgs->sQuestArgs.sLevelChange.nOldLevel;
     uint16_t nMessageIndex = pQuestArgs->sQuestArgs.sNpcMessage.nMessageIndex;
     switch (nMonStatsId) {
-      case MonsterUnitAlkor:
+      case MONSTERCLASS_ALKOR:
         if (nMessageIndex == 0x1f6 || nMessageIndex == 0x1f5) {
           PLAYER::PlayerIntro::SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
         }
         break;
-      case MonsterUnitMeshif2:
+      case MONSTERCLASS_MESHIFACT3:
         if (nMessageIndex == 0x1df || nMessageIndex == 0x1de) {
           PLAYER::PlayerIntro::SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
         }
         break;
-      case MonsterUnitAsheara:
+      case MONSTERCLASS_ASHEARA:
         if (nMessageIndex == 0x1eb || nMessageIndex == 0x1ea) {
           PLAYER::PlayerIntro::SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
         }
         break;
-      case MonsterUnitOrmus:
+      case MONSTERCLASS_ORMUS:
         if (nMessageIndex == 0x203 || nMessageIndex == 0x202) {
           PLAYER::PlayerIntro::SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
         }
         break;
-      case MonsterUnitNatalya:
+      case MONSTERCLASS_NATALYA:
         if (nMessageIndex == 0x1c5) {
           PLAYER::PlayerIntro::SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
         }
@@ -75,20 +75,20 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
     switch (nMonStatsId) {
       case MonsterUnitDeckardCain3:
 
-      case MonsterUnitNatalya:
+      case MONSTERCLASS_NATALYA:
         break;
       default:
         return;
-      case MonsterUnitAlkor:
+      case MONSTERCLASS_ALKOR:
         nAmazonClassId = 2;
       break;
-      case MonsterUnitMeshif2:
+      case MONSTERCLASS_MESHIFACT3:
         nAmazonClassId = 4;
       break;
-      case MonsterUnitAsheara:
+      case MONSTERCLASS_ASHEARA:
         nAmazonClassId = 0;
       break;
-      case MonsterUnitOrmus:
+      case MONSTERCLASS_ORMUS:
         nAmazonClassId = 3;
       break;
     }

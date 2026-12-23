@@ -207,7 +207,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
 
     if (D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_EveOfDestruction, QUESTSTATE_Completed)) {
       switch (nNpcId) {
-        case MonsterUnitLarzuk:
+        case MONSTERCLASS_LARZUK:
           if (!D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_EveOfDestruction, QUESTSTATE_Step0x04)) {
             AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcId, 2);
           } else if (D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_EveOfDestruction, QUESTSTATE_JustCompleted)) {
@@ -223,7 +223,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
             }
           }
           break;
-        case MonsterUnitMalah:
+        case MONSTERCLASS_MALAH:
           if (!D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_EveOfDestruction, QUESTSTATE_Step0x06)) {
             AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcId, 2);
           } else if (D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_EveOfDestruction, QUESTSTATE_JustCompleted)) {
@@ -235,14 +235,14 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
             AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcId, 2);
           }
           break;
-        case MonsterUnitQualkehk:
+        case MONSTERCLASS_QUALKEHK:
           if (!D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_EveOfDestruction, QUESTSTATE_Step0x08)) {
             AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcId, 2);
           } else if (D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_EveOfDestruction, QUESTSTATE_JustCompleted)) {
             AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcId, 3);
           }
           break;
-        case MonsterUnitDrehya1:
+        case MONSTERCLASS_DREHYA:
           if (!D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_EveOfDestruction, QUESTSTATE_Step0x09)) {
             AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcId, 2);
           } else if (D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_EveOfDestruction, QUESTSTATE_JustCompleted)) {
@@ -596,7 +596,7 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, eD2MonsterClassId nTa
 
     if (D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_EveOfDestruction, QUESTSTATE_Completed)) {
       switch (nTargetClassId) {
-        case MonsterUnitLarzuk:
+        case MONSTERCLASS_LARZUK:
           if (!D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_EveOfDestruction, QUESTSTATE_Step0x04)) {
             return true;
           }
@@ -610,7 +610,7 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, eD2MonsterClassId nTa
             return true;
           }
           break;
-        case MonsterUnitMalah:
+        case MONSTERCLASS_MALAH:
           if (!D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_EveOfDestruction, QUESTSTATE_Step0x06)) {
             return true;
           }
@@ -620,12 +620,12 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, eD2MonsterClassId nTa
             return true;
           }
           break;
-        case MonsterUnitQualkehk:
+        case MONSTERCLASS_QUALKEHK:
           if (!D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_EveOfDestruction, QUESTSTATE_Step0x08)) {
             return true;
           }
           break;
-        case MonsterUnitDrehya1:
+        case MONSTERCLASS_DREHYA:
           if (!D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_EveOfDestruction, QUESTSTATE_Step0x09)) {
             return true;
           }
@@ -908,7 +908,7 @@ void __fastcall SpawnTyrael(::SGAMEDATA * pGame, ROOM * pRoom, ::UNIT * pUnit) {
       return;
     }
 
-    Monster::Create::SpawnMonsterAtRoomPos(pGame, pSpawnRoom, ptCoords.x, ptCoords.y, 0x209, eD2MonsterAnimMode_ns::Neutral, 4, 0x42);
+    Monster::Create::SpawnMonsterAtRoomPos(pGame, pSpawnRoom, ptCoords.x, ptCoords.y, 0x209, MMODE_NEUTRAL, 4, 0x42);
 }
 
 } // namespace D2Game::Quests::QUESTS::A5Q6

@@ -186,7 +186,7 @@ TEST_CASE("skills: ApplyStunState stuns a plain monster and leaves a player alon
     // Neutral (mode 1).
     SkSrv::ApplyStunState(Game(), pUnit, pSkeleton, UNIT_STATE_STUNNED);
     CHECK(HasState(pSkeleton, UNIT_STATE_STUNNED));
-    CHECK(pSkeleton->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Neutral);
+    CHECK(pSkeleton->eAnimMode.eMonsterMode == MMODE_NEUTRAL);
     d2game_units::Tick(102);
     CHECK_FALSE(HasState(pSkeleton, UNIT_STATE_STUNNED));
     SkSrv::ApplyStunState(Game(), pSkeleton, pUnit, UNIT_STATE_STUNNED);

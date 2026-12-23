@@ -1782,7 +1782,7 @@ static uint32_t __stdcall sCheckMonsterCorpseSelectable(int32_t bCheckDead, UNIT
     if (UnitGetType(pUnit) != UNIT_MONSTER) {
       return 0;
     }
-    if (!(UnitGetMode(pUnit) == Kick || bCheckDead && UnitGetMode(pUnit) == Death)) {
+    if (!(UnitGetMode(pUnit) == PMODE_KICK || bCheckDead && UnitGetMode(pUnit) == MMODE_DEATH)) {
       return 0;
     }
 
@@ -1798,7 +1798,7 @@ static uint32_t __stdcall sCheckMonsterCorpseSelectable(int32_t bCheckDead, UNIT
 uint32_t __stdcall D2CheckIfCorpseIsConsumable(UNIT * pUnit, int32_t bCheckDead) {
     int32_t nMonStatsId;
     BOOL bCorpseSelFlag = 0;
-    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && (UnitGetMode(pUnit) == eD2MonsterAnimMode_ns::Dead || (bCheckDead && UnitGetMode(pUnit) == eD2MonsterAnimMode_ns::Death)) && !DATATBLS::ItemStats::StatesHasUdeadFlagState(pUnit)) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && (UnitGetMode(pUnit) == MMODE_DEAD || (bCheckDead && UnitGetMode(pUnit) == MMODE_DEATH)) && !DATATBLS::ItemStats::StatesHasUdeadFlagState(pUnit)) {
       nMonStatsId = UnitGetClass(pUnit);
       bCorpseSelFlag = DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(nMonStatsId, corpseSel);
     }
@@ -1813,7 +1813,7 @@ uint32_t __stdcall D2CheckIfCorpseIsConsumable(UNIT * pUnit, int32_t bCheckDead)
 // 1.14d mac: 00189072
 uint32_t __stdcall IsCorpseValidForRevive(UNIT * pUnit) {
     BOOL bCorpseSelFlag = 0;
-    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && UnitGetMode(pUnit) == Kick && !DATATBLS::ItemStats::StatesHasUdeadFlagState(pUnit)) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && UnitGetMode(pUnit) == PMODE_KICK && !DATATBLS::ItemStats::StatesHasUdeadFlagState(pUnit)) {
       bCorpseSelFlag = DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(UnitGetClass(pUnit), corpseSel);
     }
 
@@ -1825,7 +1825,7 @@ uint32_t __stdcall IsCorpseValidForRevive(UNIT * pUnit) {
 }
 
 int __stdcall IsSelectableCorpse(UNIT * pUnit) {
-    BOOL bCorpseSel = (pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_MONSTER && UnitGetMode(pUnit) == eD2MonsterAnimMode_ns::Dead && !DATATBLS::ItemStats::StatesHasUdeadFlagState(pUnit) ? DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(UnitGetClass(pUnit), corpseSel) : 0;
+    BOOL bCorpseSel = (pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_MONSTER && UnitGetMode(pUnit) == MMODE_DEAD && !DATATBLS::ItemStats::StatesHasUdeadFlagState(pUnit) ? DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(UnitGetClass(pUnit), corpseSel) : 0;
     if (!bCorpseSel) {
       return 0;
     }
@@ -1835,7 +1835,7 @@ int __stdcall IsSelectableCorpse(UNIT * pUnit) {
 
 uint32_t __stdcall CanReviveMonster(UNIT * pUnit) {
     BOOL bCorpseSelFlag = 0;
-    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && UnitGetMode(pUnit) == Kick && !DATATBLS::ItemStats::StatesHasUdeadFlagState(pUnit)) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && UnitGetMode(pUnit) == PMODE_KICK && !DATATBLS::ItemStats::StatesHasUdeadFlagState(pUnit)) {
       bCorpseSelFlag = DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(UnitGetClass(pUnit), corpseSel);
     }
 
@@ -1848,7 +1848,7 @@ uint32_t __stdcall CanReviveMonster(UNIT * pUnit) {
 
 // 1.14d mac: 001890f5
 int __stdcall IsSelectableCorpse2(UNIT * pUnit) {
-    BOOL bCorpseSel = (pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_MONSTER && UnitGetMode(pUnit) == eD2MonsterAnimMode_ns::Dead && !DATATBLS::ItemStats::StatesHasUdeadFlagState(pUnit) ? DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(UnitGetClass(pUnit), corpseSel) : 0;
+    BOOL bCorpseSel = (pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_MONSTER && UnitGetMode(pUnit) == MMODE_DEAD && !DATATBLS::ItemStats::StatesHasUdeadFlagState(pUnit) ? DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(UnitGetClass(pUnit), corpseSel) : 0;
     if (!bCorpseSel) {
       return 0;
     }
@@ -1857,7 +1857,7 @@ int __stdcall IsSelectableCorpse2(UNIT * pUnit) {
 }
 
 int __stdcall IsSelectableCorpse3(UNIT * pUnit) {
-    BOOL bCorpseSel = (pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_MONSTER && UnitGetMode(pUnit) == eD2MonsterAnimMode_ns::Dead && !DATATBLS::ItemStats::StatesHasUdeadFlagState(pUnit) ? DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(UnitGetClass(pUnit), corpseSel) : 0;
+    BOOL bCorpseSel = (pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_MONSTER && UnitGetMode(pUnit) == MMODE_DEAD && !DATATBLS::ItemStats::StatesHasUdeadFlagState(pUnit) ? DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(UnitGetClass(pUnit), corpseSel) : 0;
     if (!bCorpseSel) {
       return 0;
     }

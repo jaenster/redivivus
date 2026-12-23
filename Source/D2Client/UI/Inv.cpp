@@ -3549,28 +3549,28 @@ void __stdcall InitNpcButtonsByClass() {
         nShopMode = UnitGetClass(pNpcUnit);
       }
       switch (nShopMode) {
-        case MonsterUnitGheed:
-        case MonsterUnitAkara:
-        case MonsterUnitDrognan:
-        case MonsterUnitElzix:
-        case MonsterUnitLysander:
-        case MonsterUnitAsheara:
-        case MonsterUnitAlkor:
-        case MonsterUnitOrmus:
-        case MonsterUnitJamella:
-        case MonsterUnitDrehya1:
-        case MonsterUnitMalah:
+        case MONSTERCLASS_GHEED:
+        case MONSTERCLASS_AKARA:
+        case MONSTERCLASS_DROGNAN:
+        case MONSTERCLASS_ELZIX:
+        case MONSTERCLASS_LYSANDER:
+        case MONSTERCLASS_ASHEARA:
+        case MONSTERCLASS_ALKOR:
+        case MONSTERCLASS_ORMUS:
+        case MONSTERCLASS_JAMELLA:
+        case MONSTERCLASS_DREHYA:
+        case MONSTERCLASS_MALAH:
           TypeOfShopMaybe = 3;
           sSetNpcButtonBuy(0);
           sSetNpcButtonSell(1);
           sClearNpcButton(2);
           break;
 
-        case MonsterUnitCharsi:
-        case MonsterUnitFara:
-        case MonsterUnitHratli:
-        case MonsterUnitHalbu:
-        case MonsterUnitLarzuk:
+        case MONSTERCLASS_CHARSI:
+        case MONSTERCLASS_FARA:
+        case MONSTERCLASS_HRATLI:
+        case MONSTERCLASS_HALBU:
+        case MONSTERCLASS_LARZUK:
           TypeOfShopMaybe = 3;
           sSetNpcButtonBuy(0);
           sSetNpcButtonSell(1);
@@ -6804,7 +6804,7 @@ void __fastcall ItemBuildSetItemTooltip(::UNIT * pUnit) {
     wszItemBuffs[0] = L'\0';
     SkillDesc::AppendItemBuffText(pOwner, pItemToDescribe, wszItemBuffs, 0x200);
     wszSetStateBuffs[0] = L'\0';
-    if (pItemToDescribe && UnitGetMode(pItemToDescribe) == eD2PlayerAnimMode_ns::Neutral) {
+    if (pItemToDescribe && UnitGetMode(pItemToDescribe) == PMODE_NEUTRAL) {
       SkillDesc::AppendSetBonusTextByStateValue(pOwner, pItemToDescribe, wszSetStateBuffs, 0x200);
     }
 
@@ -7390,7 +7390,7 @@ void __stdcall LoadItemDesc(::UNIT * pUnit, int32_t bUsePlayer) {
         }
 
         if (pItemStats->bQuest && pItemStats->dwCode != 0x2067656c) {
-          if (!sgInventoryMode && (!pItemToDescribe || UnitGetMode(pItemToDescribe) == Death)) {
+          if (!sgInventoryMode && (!pItemToDescribe || UnitGetMode(pItemToDescribe) == MMODE_DEATH)) {
             if (pItemStats->dwCode == 0x20646b62) {
               D2Lang::Unicode::UNISYS::strcpy(wszWorkBuf, szItemDescription);
               D2Lang::Unicode::UNISYS::strcpy(szItemDescription, D2Lang::StrTable::strtable::GetLocaleString(0x89d));

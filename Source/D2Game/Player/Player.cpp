@@ -727,7 +727,7 @@ int32_t __fastcall SetHotkey(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nHotke
 void __fastcall CountLivingPlayerInLevelCallback(::SGAMEDATA * pGame, ::UNIT * pUnit, D2LevelPlayerCountArgStrc * pArgs) {
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     eD2LevelId eRoomLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    if (!(eRoomLevelId == pArgs->eLevelId && pUnit && UnitGetMode(pUnit) != Death && UnitGetMode(pUnit) != eD2PlayerAnimMode_ns::Dead)) {
+    if (!(eRoomLevelId == pArgs->eLevelId && pUnit && UnitGetMode(pUnit) != MMODE_DEATH && UnitGetMode(pUnit) != PMODE_DEAD)) {
       return;
     }
 

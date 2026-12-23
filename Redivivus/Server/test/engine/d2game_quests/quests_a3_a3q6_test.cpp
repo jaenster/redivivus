@@ -460,27 +460,27 @@ TEST_CASE("quests: A3Q6 Mephisto's approach timer walks him toward a near player
     ROOM * pRoom = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
     UNIT * pMeph = D2Game::Monster::Create::SpawnMonsterAtRoomPosSimple(
         tPlayer.pGame, pRoom, D2Common::Units::GetXPosFromDynamicPathUnit(tPlayer.pUnit),
-        D2Common::Units::GetYPosFromDynamicPathUnit(tPlayer.pUnit), kAlkor, eD2MonsterAnimMode_ns::Neutral, 0);
+        D2Common::Units::GetYPosFromDynamicPathUnit(tPlayer.pUnit), kAlkor, MMODE_NEUTRAL, 0);
     REQUIRE(pMeph != nullptr);
     REQUIRE(D2Common::Units::UnitGetRoom(pMeph) == pRoom);
     // Approach mode not 2: only re-armed.
     A3Q6::TimerCallbackMephistoApproach(pQuest, pMeph);
-    CHECK(UnitGetMode(pMeph) == eD2MonsterAnimMode_ns::Neutral);
+    CHECK(UnitGetMode(pMeph) == MMODE_NEUTRAL);
     CHECK(pBlock->nMephistoAnimMode == 0);
     // Approach mode 2, standing, a player within 0x12: anim mode 2, walking.
     pBlock->nMephistoApproachMode = 2;
     A3Q6::TimerCallbackMephistoApproach(pQuest, pMeph);
     CHECK(pBlock->nMephistoAnimMode == 2);
-    CHECK(UnitGetMode(pMeph) == Walk);
+    CHECK(UnitGetMode(pMeph) == MMODE_WALK);
     // Walking: returns at once.
     pBlock->nMephistoAnimMode = 0;
     A3Q6::TimerCallbackMephistoApproach(pQuest, pMeph);
     CHECK(pBlock->nMephistoAnimMode == 0);
     // In mode Death near a player: back to Neutral, anim mode 2.
-    D2Common::Units::ChangeAnimMode(pMeph, Death);
+    D2Common::Units::ChangeAnimMode(pMeph, MMODE_DEATH);
     A3Q6::TimerCallbackMephistoApproach(pQuest, pMeph);
     CHECK(pBlock->nMephistoAnimMode == 2);
-    CHECK(UnitGetMode(pMeph) == eD2MonsterAnimMode_ns::Neutral);
+    CHECK(UnitGetMode(pMeph) == MMODE_NEUTRAL);
     FreeSpawned(tPlayer.pGame, pMeph);
 }
 

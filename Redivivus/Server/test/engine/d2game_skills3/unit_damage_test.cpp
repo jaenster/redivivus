@@ -52,13 +52,13 @@ TEST_CASE("skills3: a player's passive dodge, avoid and evade win their rolls at
     SetStat(pUnit, UNITSTAT_passive_avoid, 100);
     CHECK(Dmg::DamageCheckBlockAndEvasion(pGame, pSkeleton, pUnit, 0, 0) == 4);
     CHECK(Dmg::DamageCheckBlockAndEvasion(pGame, pSkeleton, pUnit, 1, 0) == 2);
-    D2Common::Units::ChangeAnimMode(pUnit, eD2PlayerAnimMode_ns::Run);
-    REQUIRE(Mode(pUnit) == eD2PlayerAnimMode_ns::Run);
+    D2Common::Units::ChangeAnimMode(pUnit, PMODE_RUN);
+    REQUIRE(Mode(pUnit) == PMODE_RUN);
     CHECK(Dmg::DamageCheckBlockAndEvasion(pGame, pSkeleton, pUnit, 0, 0) == 0);
     SetStat(pUnit, UNITSTAT_passive_evade, 100);
     CHECK(Dmg::DamageCheckBlockAndEvasion(pGame, pSkeleton, pUnit, 0, 0) == 8);
     CHECK(Dmg::DamageCheckBlockAndEvasion(pGame, pSkeleton, pUnit, 1, 0) == 8);
-    D2Common::Units::ChangeAnimMode(pUnit, eD2PlayerAnimMode_ns::Neutral);
+    D2Common::Units::ChangeAnimMode(pUnit, PMODE_NEUTRAL);
     SetStat(pUnit, UNITSTAT_passive_dodge, 0);
     SetStat(pUnit, UNITSTAT_passive_avoid, 0);
     SetStat(pUnit, UNITSTAT_passive_evade, 0);
@@ -95,13 +95,13 @@ TEST_CASE("skills3: a monster's passive rolls follow its mode as a player's do")
     UNIT * pSkeleton = SpawnNear(pUnit, 0, 3, 0);
     REQUIRE(pSkeleton != nullptr);
     ::SGAMEDATA * pGame = Game();
-    D2Common::Units::ChangeAnimMode(pSkeleton, eD2MonsterAnimMode_ns::Neutral);
+    D2Common::Units::ChangeAnimMode(pSkeleton, MMODE_NEUTRAL);
     SetStat(pSkeleton, UNITSTAT_passive_dodge, 100);
     SetStat(pSkeleton, UNITSTAT_passive_avoid, 100);
     SetStat(pSkeleton, UNITSTAT_passive_evade, 100);
     CHECK(Dmg::DamageCheckBlockAndEvasion(pGame, pUnit, pSkeleton, 0, 0) == 4);
     CHECK(Dmg::DamageCheckBlockAndEvasion(pGame, pUnit, pSkeleton, 1, 0) == 2);
-    D2Common::Units::ChangeAnimMode(pSkeleton, eD2MonsterAnimMode_ns::Walk);
+    D2Common::Units::ChangeAnimMode(pSkeleton, MMODE_WALK);
     CHECK(Dmg::DamageCheckBlockAndEvasion(pGame, pUnit, pSkeleton, 0, 0) == 8);
 }
 
@@ -274,7 +274,7 @@ TEST_CASE("skills3: GetHitCalculation blocks a player once per block recovery") 
     memset(&tDmg, 0, sizeof(tDmg));
     tDmg.wResultFlags = 0x10;
     Dmg::GetHitCalculation(pGame, pSkeleton, pUnit, &tDmg);
-    CHECK(Mode(pUnit) == eD2PlayerAnimMode_ns::Block);
+    CHECK(Mode(pUnit) == PMODE_BLOCK);
     CHECK(Stat(pUnit, UNITSTAT_lastblockframe) == (int32_t)pGame->dwGameFrame);
     const int32_t nBlockFrame = (int32_t)pGame->dwGameFrame;
     d2game_units::Tick(5);
@@ -306,12 +306,12 @@ TEST_CASE("skills3: GetHitCalculation puts a player hit hard enough in GetHit") 
     tDmg.wResultFlags = 4;
     tDmg.dwDmgTotal = 0xff;
     Dmg::GetHitCalculation(pGame, pSkeleton, pUnit, &tDmg);
-    CHECK(Mode(pUnit) != eD2PlayerAnimMode_ns::GetHit);
+    CHECK(Mode(pUnit) != PMODE_GETHIT);
     tDmg.dwDmgTotal = Stat(pUnit, UNITSTAT_maxhp);
     Dmg::GetHitCalculation(pGame, pSkeleton, pUnit, &tDmg);
-    CHECK(Mode(pUnit) == eD2PlayerAnimMode_ns::GetHit);
+    CHECK(Mode(pUnit) == PMODE_GETHIT);
     tPlayer.Reset();
-    D2Common::Units::ChangeAnimMode(pUnit, eD2PlayerAnimMode_ns::Neutral);
+    D2Common::Units::ChangeAnimMode(pUnit, PMODE_NEUTRAL);
 }
 
 TEST_CASE("skills3: GetHitCalculation puts a dodging player in the dodge skill's mode") {
@@ -344,7 +344,7 @@ TEST_CASE("skills3: GetHitCalculation puts a dodging player in the dodge skill's
     CHECK((D2Common::Skills::GetFlags(pSkill) & 4) != 0);
     Uncast(pUnit, aBefore);
     tPlayer.Reset();
-    D2Common::Units::ChangeAnimMode(pUnit, eD2PlayerAnimMode_ns::Neutral);
+    D2Common::Units::ChangeAnimMode(pUnit, PMODE_NEUTRAL);
 }
 
 namespace d2game_skills3_dmg {

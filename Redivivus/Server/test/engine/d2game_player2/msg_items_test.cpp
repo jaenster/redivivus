@@ -24,7 +24,7 @@ TEST_CASE("d2game player: 0x19 lifts a grid item to the cursor and 0x18 sets it 
     CHECK(Send(tPlayer, Pkt(0x18).U32(nIsc).U32(0).U32(0).U32(0)) == kBadTarget);
     CHECK(Send(tPlayer, Pkt(0x19).U32(nIsc)) == kOk);
     CHECK(HandItem(pUnit) == pIsc);
-    CHECK(UnitGetMode(pIsc) == eD2ItemAnimMode_ns::Cursor);
+    CHECK(UnitGetMode(pIsc) == ITEM_MODE_HAND);
     // A second lift while the cursor holds an item: bad data (ReceivePickUpToCursor).
     CHECK(Send(tPlayer, Pkt(0x19).U32(UnitGetId(pTsc))) == kBadData);
     // Buffer ids: 1 and 5 are bad data, 2 (trade) without a trade partner is bad params.
@@ -35,7 +35,7 @@ TEST_CASE("d2game player: 0x19 lifts a grid item to the cursor and 0x18 sets it 
     // Buffer 0 at cell (0,0): the inventory page.
     CHECK(Send(tPlayer, Pkt(0x18).U32(nIsc).U32(0).U32(0).U32(0)) == kOk);
     CHECK(HandItem(pUnit) == nullptr);
-    CHECK(UnitGetMode(pIsc) == eD2ItemAnimMode_ns::Container);
+    CHECK(UnitGetMode(pIsc) == ITEM_MODE_INVGRID);
     CHECK(CItems::GetContainingInventoryPage(pIsc) == INVPAGE_INVENTORY);
     CHECK(GridX(pIsc) == 0);
     CHECK(GridY(pIsc) == 0);
@@ -68,7 +68,7 @@ TEST_CASE("d2game player: 0x17 drops the cursor item and 0x16 or 0x13 picks it u
     CHECK(Send(tPlayer, Pkt(0x17).U32(nIsc)) == kOk);
     // DropItemFromPlayer: the item lies in a room beside the player, mode ground, out of the inventory.
     CHECK(HandItem(pUnit) == nullptr);
-    CHECK(UnitGetMode(pIsc) == eD2ItemAnimMode_ns::Ground);
+    CHECK(UnitGetMode(pIsc) == ITEM_MODE_GROUND);
     CHECK(D2Common::Units::UnitGetRoom(pIsc) != nullptr);
     CHECK(Inv::CheckDoItemBelongToInventory(pUnit->pInventory, pIsc) == 0);
     // 0x16 [op][unit type][guid][to cursor]: type 6 and up is bad data, the player itself bad params,
@@ -82,12 +82,12 @@ TEST_CASE("d2game player: 0x17 drops the cursor item and 0x16 or 0x13 picks it u
     // An item that is not on the ground cannot be picked: bad target.
     CHECK(Send(tPlayer, Pkt(0x13).U32(UNIT_ITEM).U32(nIsc)) == kBadTarget);
     CHECK(Send(tPlayer, Pkt(0x17).U32(nIsc)) == kOk);
-    CHECK(UnitGetMode(pIsc) == eD2ItemAnimMode_ns::Ground);
+    CHECK(UnitGetMode(pIsc) == ITEM_MODE_GROUND);
     // 0x13 [op][unit type][guid] picks without the flag: straight into the inventory grid.
     CHECK(Send(tPlayer, Pkt(0x13).U32(7).U32(nIsc)) == kBadData);
     CHECK(Send(tPlayer, Pkt(0x13).U32(UNIT_ITEM).U32(nIsc)) == kOk);
     CHECK(HandItem(pUnit) == nullptr);
-    CHECK(UnitGetMode(pIsc) == eD2ItemAnimMode_ns::Container);
+    CHECK(UnitGetMode(pIsc) == ITEM_MODE_INVGRID);
     CHECK(CItems::GetContainingInventoryPage(pIsc) == INVPAGE_INVENTORY);
     CHECK(RemoveGroundItemsExcept(tPlayer.pGame, aItems) == 0);
 }
@@ -99,7 +99,7 @@ TEST_CASE("d2game player: 0x24, 0x23 and 0x25 move potions between belt and curs
     UNIT * pUnit = tPlayer.pUnit;
     UNIT * apBelt[4] = {};
     for (UNIT * pItem = Inv::GetFirstItem(pUnit->pInventory); pItem; pItem = Inv::GetNextItem(pItem)) {
-        if (UnitGetMode(pItem) == eD2ItemAnimMode_ns::Belt && GridX(pItem) >= 0 && GridX(pItem) < 4) {
+        if (UnitGetMode(pItem) == ITEM_MODE_INVBELT && GridX(pItem) >= 0 && GridX(pItem) < 4) {
             apBelt[GridX(pItem)] = pItem;
         }
     }
@@ -111,18 +111,18 @@ TEST_CASE("d2game player: 0x24, 0x23 and 0x25 move potions between belt and curs
     CHECK(Send(tPlayer, Pkt(0x24).U32(UnitGetId(FindCarried(pUnit, "isc")))) == kBadTarget);
     CHECK(Send(tPlayer, Pkt(0x24).U32(UnitGetId(apBelt[1]))) == kOk);
     CHECK(HandItem(pUnit) == apBelt[1]);
-    CHECK(UnitGetMode(apBelt[1]) == eD2ItemAnimMode_ns::Cursor);
+    CHECK(UnitGetMode(apBelt[1]) == ITEM_MODE_HAND);
     // With the cursor full, a second take is bad data.
     CHECK(Send(tPlayer, Pkt(0x24).U32(UnitGetId(apBelt[2]))) == kBadData);
     // 0x25 swaps the cursor potion with the one in slot 3: slot 3 now holds the first.
     CHECK(Send(tPlayer, Pkt(0x25).U32(UnitGetId(apBelt[1])).U32(UnitGetId(apBelt[3]))) == kOk);
     CHECK(HandItem(pUnit) == apBelt[3]);
-    CHECK(UnitGetMode(apBelt[1]) == eD2ItemAnimMode_ns::Belt);
+    CHECK(UnitGetMode(apBelt[1]) == ITEM_MODE_INVBELT);
     CHECK(GridX(apBelt[1]) == 3);
     // 0x23 puts the cursor potion into the free slot 1.
     CHECK(Send(tPlayer, Pkt(0x23).U32(UnitGetId(apBelt[3])).U32(1)) == kOk);
     CHECK(HandItem(pUnit) == nullptr);
-    CHECK(UnitGetMode(apBelt[3]) == eD2ItemAnimMode_ns::Belt);
+    CHECK(UnitGetMode(apBelt[3]) == ITEM_MODE_INVBELT);
     CHECK(GridX(apBelt[3]) == 1);
     // 0x23 for an item that is not on the cursor.
     CHECK(Send(tPlayer, Pkt(0x23).U32(UnitGetId(apBelt[0])).U32(1)) == kBadTarget);
@@ -135,7 +135,7 @@ TEST_CASE("d2game player: 0x63 moves a grid potion to the first free belt slot")
     UNIT * pUnit = tPlayer.pUnit;
     UNIT * pPotion = nullptr;
     for (UNIT * pItem = Inv::GetFirstItem(pUnit->pInventory); pItem; pItem = Inv::GetNextItem(pItem)) {
-        if (UnitGetMode(pItem) == eD2ItemAnimMode_ns::Belt && GridX(pItem) == 2) {
+        if (UnitGetMode(pItem) == ITEM_MODE_INVBELT && GridX(pItem) == 2) {
             pPotion = pItem;
         }
     }
@@ -145,13 +145,13 @@ TEST_CASE("d2game player: 0x63 moves a grid potion to the first free belt slot")
     CHECK(Send(tPlayer, Pkt(0x63).U32(nPotion)) == kBadTarget);
     CHECK(Send(tPlayer, Pkt(0x24).U32(nPotion)) == kOk);
     CHECK(Send(tPlayer, Pkt(0x18).U32(nPotion).U32(0).U32(0).U32(0)) == kOk);
-    CHECK(UnitGetMode(pPotion) == eD2ItemAnimMode_ns::Container);
+    CHECK(UnitGetMode(pPotion) == ITEM_MODE_INVGRID);
     // A short sword is not beltable (ItemTypes.txt Beltable): bad data.
     UNIT * pSword = d2game_items::GiveItem(pUnit, "ssd", 4, 0);
     REQUIRE(pSword != nullptr);
     CHECK(Send(tPlayer, Pkt(0x63).U32(UnitGetId(pSword))) == kBadData);
     CHECK(Send(tPlayer, Pkt(0x63).U32(nPotion)) == kOk);
-    CHECK(UnitGetMode(pPotion) == eD2ItemAnimMode_ns::Belt);
+    CHECK(UnitGetMode(pPotion) == ITEM_MODE_INVBELT);
     CHECK(GridX(pPotion) == 2);
     CHECK(CItems::GetContainingInventoryPage(pPotion) == INVPAGE_None);
 }
@@ -163,7 +163,7 @@ TEST_CASE("d2game player: 0x26 drinks a belt potion and the potion is used up") 
     UNIT * pUnit = tPlayer.pUnit;
     UNIT * pPotion = nullptr;
     for (UNIT * pItem = Inv::GetFirstItem(pUnit->pInventory); pItem; pItem = Inv::GetNextItem(pItem)) {
-        if (UnitGetMode(pItem) == eD2ItemAnimMode_ns::Belt && GridX(pItem) == 0) {
+        if (UnitGetMode(pItem) == ITEM_MODE_INVBELT && GridX(pItem) == 0) {
             pPotion = pItem;
         }
     }
@@ -245,7 +245,7 @@ TEST_CASE("d2game player: 0x2A puts the cursor item into the Horadric Cube") {
     CHECK(Send(tPlayer, Pkt(0x2a).U32(nIsc).U32(UnitGetId(pCube))) == kOk);
     CHECK(HandItem(pUnit) == nullptr);
     CHECK(CItems::GetContainingInventoryPage(pIsc) == INVPAGE_CUBE);
-    CHECK(UnitGetMode(pIsc) == eD2ItemAnimMode_ns::Container);
+    CHECK(UnitGetMode(pIsc) == ITEM_MODE_INVGRID);
 }
 
 TEST_CASE("d2game player: 0x1D swaps the cursor item with a worn one and 0x1E needs a filled hand") {
@@ -299,12 +299,12 @@ TEST_CASE("d2game player: 0x1E puts a two-handed weapon in and the shield goes t
     // the cursor and the spear takes the right arm.
     CHECK(Send(tPlayer, Pkt(0x1e).U32(UnitGetId(pSpear)).U32(INVBODYLOC_RARM)) == kOk);
     CHECK(Inv::GetItemByGridOffset(pUnit->pInventory, INVBODYLOC_RARM) == pSpear);
-    CHECK(UnitGetMode(pSpear) == eD2ItemAnimMode_ns::Equipment);
+    CHECK(UnitGetMode(pSpear) == ITEM_MODE_INVBODY);
     CHECK(Inv::GetItemByGridOffset(pUnit->pInventory, INVBODYLOC_LARM) == nullptr);
-    CHECK(UnitGetMode(pShield) == eD2ItemAnimMode_ns::Container);
+    CHECK(UnitGetMode(pShield) == ITEM_MODE_INVGRID);
     CHECK(CItems::GetContainingInventoryPage(pShield) == INVPAGE_INVENTORY);
     CHECK(HandItem(pUnit) == pAxe);
-    CHECK(UnitGetMode(pAxe) == eD2ItemAnimMode_ns::Cursor);
+    CHECK(UnitGetMode(pAxe) == ITEM_MODE_HAND);
     // With the left arm empty, 0x1E on it is a bad target.
     CHECK(Send(tPlayer, Pkt(0x1e).U32(UnitGetId(pAxe)).U32(INVBODYLOC_LARM)) == kBadTarget);
 }
@@ -323,7 +323,7 @@ TEST_CASE("d2game player: 0x1F exchanges the cursor item with a grid item") {
     CHECK(Send(tPlayer, Pkt(0x1f).U32(UnitGetId(pIsc)).U32(0x7fffff00).U32(9).U32(3)) == kBadTarget);
     CHECK(Send(tPlayer, Pkt(0x1f).U32(UnitGetId(pIsc)).U32(UnitGetId(pTsc)).U32(9).U32(3)) == kOk);
     CHECK(HandItem(pUnit) == pTsc);
-    CHECK(UnitGetMode(pIsc) == eD2ItemAnimMode_ns::Container);
+    CHECK(UnitGetMode(pIsc) == ITEM_MODE_INVGRID);
     CHECK(GridX(pIsc) == 9);
     CHECK(GridY(pIsc) == 3);
     CHECK(Send(tPlayer, Pkt(0x18).U32(UnitGetId(pTsc)).U32(9).U32(2).U32(0)) == kOk);

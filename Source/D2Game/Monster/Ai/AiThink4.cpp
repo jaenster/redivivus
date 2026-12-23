@@ -284,7 +284,7 @@ void __fastcall ThinkInvisoSpawner(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPara
         int32_t nSpawnX;
         int32_t nSpawnY;
         if (Monsters::Spawn::FindRandomPositionForMonster(pGame, pRoom, nullptr, nMonsterBaseId, &nSpawnX, &nSpawnY, 0)) {
-          if (Create::SpawnMonsterAtRoomPos(pGame, pRoom, nSpawnX, nSpawnY, nMonsterBaseId, eD2MonsterAnimMode_ns::Neutral, 2, 0x42)) {
+          if (Create::SpawnMonsterAtRoomPos(pGame, pRoom, nSpawnX, nSpawnY, nMonsterBaseId, MMODE_NEUTRAL, 2, 0x42)) {
             pAiGeneral->nArgs[1]--;
             pAiGeneral->nArgs[0] = pGame->dwGameFrame + (int)pMonStats->aip[2][pGame->nDifficulty];
           }
@@ -786,7 +786,7 @@ void __fastcall ThinkFetishBlowgun(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPara
         if (pCmdTarget) {
           pAiGeneral->nArgs[0] = 0;
           pAiGeneral->nArgs[1] = 0;
-          ChangeModeAndTargetUnit(pGame, pUnit, eD2MonsterAnimMode_ns::Attack1, pCmdTarget);
+          ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pCmdTarget);
           Ai::AiGeneral::FreeAi(pGame, pUnit);
           return;
         }
@@ -825,7 +825,7 @@ void __fastcall ThinkFetishBlowgun(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPara
           pAiGeneral->nArgs[1] = 0;
         }
         if (pSelected) {
-          ChangeModeAndTargetUnit(pGame, pUnit, eD2MonsterAnimMode_ns::Attack1, pSelected);
+          ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pSelected);
         } else {
           SetCombatStateAndApproachTarget(pGame, pUnit, pTarget, 4, 0);
         }
@@ -850,7 +850,7 @@ void __fastcall ThinkFetishBlowgun(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPara
         } else {
           SetPathOverrides(pUnit, 2, 50, 0);
           if (!WalkTowardsUnitOffset(pGame, pUnit, pTarget, 14, 1)) {
-            ChangeModeAndTargetUnit(pGame, pUnit, eD2MonsterAnimMode_ns::Attack1, pSelected);
+            ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pSelected);
             pAiGeneral->nArgs[0] = 0;
             pAiGeneral->nArgs[1] = 0;
           }
@@ -1208,7 +1208,7 @@ void __fastcall ThinkSuccubus(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc
 
     if (bEngagedInCombat) {
       if ((int32_t)(D2_SeedRoll(pSeed) % 100) < pMonStats->aip[0][pGame->nDifficulty]) {
-        ChangeModeAndTargetUnit(pGame, pUnit, eD2MonsterAnimMode_ns::Attack1, pTarget);
+        ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pTarget);
         return;
       }
 
@@ -1385,9 +1385,9 @@ void __fastcall ThinkOverseer(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc
 
     if (bEngagedInCombat && (int32_t)(D2_SeedRoll(pSeed) % 100) < pMonStats->aip[5][pGame->nDifficulty]) {
       if ((int32_t)(D2_SeedRoll(pSeed) % 100) < pMonStats->aip[6][pGame->nDifficulty]) {
-        ChangeModeAndTargetUnit(pGame, pUnit, eD2MonsterAnimMode_ns::Attack2, pTarget);
+        ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK2, pTarget);
       } else {
-        ChangeModeAndTargetUnit(pGame, pUnit, eD2MonsterAnimMode_ns::Attack1, pTarget);
+        ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pTarget);
       }
       return;
     }
@@ -1859,7 +1859,7 @@ int32_t __fastcall HirelingFollowOwnerAction(::SGAMEDATA * pGame, ::UNIT * pOwne
         return 1;
       }
       case 1: {
-        if (eOwnerMode == Walk) {
+        if (eOwnerMode == MMODE_WALK) {
           SetPathOverrides(pMerc, 0, 0, 100);
           WalkToCoords(pGame, pMerc, nOwnerTargetX, nOwnerTargetY);
           return 1;
@@ -2075,7 +2075,7 @@ int32_t __fastcall PetExecuteMovementBehavior(::SGAMEDATA * pGame, ::UNIT * pOwn
         return WalkToCoords(pGame, pUnit, nOwnerX, nOwnerY);
       }
       case 1: {
-        if (eOwnerMode == Walk) {
+        if (eOwnerMode == MMODE_WALK) {
           SetPathOverrides(pUnit, 0, 0, 100);
           if (CommandWalkToCoords(pGame, pUnit, nOwnerTargetX, nOwnerTargetY)) {
             return 1;
@@ -2261,7 +2261,7 @@ int __fastcall PetEvaluateMovementPriority(::SGAMEDATA * pGame, ::UNIT * pUnit, 
     if (pUnitDataPlayerInteractedNPC > 0x24) {
       pUnitDataPlayerInteractedNPC = 0x24;
     }
-    if (nBehaviorMode <= 1 && eOwnerAnimMode == eD2PlayerAnimMode_ns::Neutral && !bEngaged) {
+    if (nBehaviorMode <= 1 && eOwnerAnimMode == PMODE_NEUTRAL && !bEngaged) {
       nBehaviorMode = PetExecuteMovementBehavior(pGame, pOwner, pUnit, 5, 0, 0, pUnitDataPlayerInteractedNPC);
       return nBehaviorMode;
     }
@@ -2313,7 +2313,7 @@ int __fastcall PetEvaluateMovementPriority(::SGAMEDATA * pGame, ::UNIT * pUnit, 
       nOwnerPathX3 = D2Common::PATH::DynamicPath::GetXSP3(pDynamicPath);
       nOwnerPathY3 = D2Common::PATH::DynamicPath::GetYSP3(pDynamicPath);
       nMovementMode = 2;
-      if (eOwnerAnimMode == Walk || eOwnerAnimMode == TownWalk || eOwnerAnimMode == eD2PlayerAnimMode_ns::Run) {
+      if (eOwnerAnimMode == MMODE_WALK || eOwnerAnimMode == PMODE_TOWNWALK || eOwnerAnimMode == PMODE_RUN) {
         nMovementMode = 0;
       }
       if (nOwnerPathX1 != nOwnerPathX3 && nOwnerPathY1 != nOwnerPathY3) {
@@ -2437,7 +2437,7 @@ void __fastcall PetThinkCombatAndFollow(::SGAMEDATA * pGame, ::UNIT * pUnit, D2A
     if (!D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Units::UnitGetRoom(pUnit))) {
       if (bEngaged) {
         if ((int32_t)D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, 100) < 80) {
-          ChangeModeAndTargetUnit(pGame, pUnit, eD2MonsterAnimMode_ns::Attack1, pTarget);
+          ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pTarget);
           return;
         }
 
@@ -2629,7 +2629,7 @@ void __fastcall HirelingSelectAndCastSkill(::SGAMEDATA * pGame, ::UNIT * pUnit, 
       case MonsterUnitHs1:
       case MonsterUnitH2:
         if (D2Common::Units::IsInMeleeRange(pUnit, pUnit2, 0)) {
-          ChangeModeAndTargetUnit(pGame, pUnit, eD2MonsterAnimMode_ns::Attack1, pUnit2);
+          ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pUnit2);
           return;
         }
         break;
@@ -2748,7 +2748,7 @@ void __fastcall ThinkHireable(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc
     }
 
     uint32_t nMode = D2Common::Units::GetAnimModeInline(pUnit);
-    if (nMode == eD2MonsterAnimMode_ns::Walk || nMode == eD2MonsterAnimMode_ns::Run) {
+    if (nMode == MMODE_WALK || nMode == MMODE_RUN) {
       return;
     }
 
@@ -2781,18 +2781,18 @@ void __fastcall ThinkHireable(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc
     }
 
     if (nDistance > nNearDistance) {
-      if (nOwnerMode == eD2PlayerAnimMode_ns::Walk || nOwnerMode == eD2PlayerAnimMode_ns::TownWalk) {
+      if (nOwnerMode == PMODE_WALK || nOwnerMode == PMODE_TOWNWALK) {
         HirelingFollowOwnerAction(pGame, pOwner, pUnit, 0, 0, 0, 0);
         return;
       }
 
-      if (nOwnerMode == eD2PlayerAnimMode_ns::Run) {
+      if (nOwnerMode == PMODE_RUN) {
         HirelingFollowOwnerAction(pGame, pOwner, pUnit, 0, 1, 60, 0);
         return;
       }
     }
 
-    if (nMode != eD2MonsterAnimMode_ns::Neutral) {
+    if (nMode != MMODE_NEUTRAL) {
       GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
       PlanNextAiMove(pGame, pUnit, 5);
       return;
@@ -3778,8 +3778,8 @@ bool __fastcall ExecuteAiCommands(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParam
     }
 
     eD2MonsterAnimMode eAnimModeCmd = pCmd->nCmdArg[1];
-    if (eAnimModeCmd != Death) {
-      eD2MonsterAnimMode eUnitAnimMode = !pUnit ? Death : UnitGetMode(pUnit);
+    if (eAnimModeCmd != MMODE_DEATH) {
+      eD2MonsterAnimMode eUnitAnimMode = !pUnit ? MMODE_DEATH : UnitGetMode(pUnit);
       if (eUnitAnimMode == eAnimModeCmd) {
         PlanNextAiMove(pGame, pUnit, 0x32);
         return true;
@@ -3937,18 +3937,18 @@ void __fastcall ThinkNpc(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * pA
 
     D2CoordStrc sQuestCoord;
     switch (D2Common::Units::GetClassIdInline(pUnit)) {
-      case MonsterUnitOrmus:
+      case MONSTERCLASS_ORMUS:
         if (Quests::QUESTS::A3Q3::GetSerpentLocation(pGame, (uint32_t*)&sQuestCoord.nX)) {
           if (GetDistanceToCoords(pUnit, sQuestCoord.nX, sQuestCoord.nY) > 3) {
             WalkToCoords(pGame, pUnit, sQuestCoord.nX, sQuestCoord.nY);
           } else {
-            CommandSkillAtPosition(pGame, pUnit, eD2MonsterAnimMode_ns::Skill1, 0, 0);
+            CommandSkillAtPosition(pGame, pUnit, MMODE_SKILL1, 0, 0);
             Quests::QUESTS::A3Q3::ActivateSerpentObject(pGame);
           }
           return;
         }
         break;
-      case MonsterUnitJerhyn:
+      case MONSTERCLASS_JERHYN:
         {
           if (!Quests::QUESTS::ShouldBlockJerhyn(pGame)) {
             PlanNextAiMove(pGame, pUnit, 40);
@@ -3977,9 +3977,9 @@ void __fastcall ThinkNpc(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * pA
           }
           break;
         }
-      case MonsterUnitAlkor:
+      case MONSTERCLASS_ALKOR:
         if (Quests::QUESTS::A3Q5::IsGoldenBirdQuestActive(pGame)) {
-          CommandSkillAtPosition(pGame, pUnit, eD2MonsterAnimMode_ns::Skill1, 0, 0);
+          CommandSkillAtPosition(pGame, pUnit, MMODE_SKILL1, 0, 0);
           Quests::QUESTS::A3Q5::ClearGoldenBirdQuestFlag(pGame);
           return;
         }
@@ -3994,7 +3994,7 @@ void __fastcall ThinkNpc(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * pA
           Quests::QUESTS::A1Q4::SetTristramActiveFlag(pGame, pUnit);
         }
         break;
-      case MonsterUnitDrehya1:
+      case MONSTERCLASS_DREHYA:
         Quests::QUESTS::A5Q4::NpcSpawnPortalInAct5(pGame, pUnit);
         break;
     }
@@ -4051,13 +4051,13 @@ void __fastcall ThinkNpcStationary(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPara
         --pAiGeneral->nArgs[1];
       }
     } else if (pUnit) {
-      if (UnitGetClass(pUnit) == MonsterUnitTyrael2) {
+      if (UnitGetClass(pUnit) == MONSTERCLASS_TYRAEL) {
         if (Quests::QUESTS::A2Q7::IsNpcStationary(pGame, pUnit) && TryDefaultIdleIfNoSub(pGame, pUnit)) {
           CommandSkillAtPosition(pGame, pUnit, 0, 0, 0);
           Quests::QUESTS::A2Q6::PlayCompletionSoundAll(pGame);
           return;
         }
-      } else if (UnitGetClass(pUnit) == MonsterUnitIzual2) {
+      } else if (UnitGetClass(pUnit) == MONSTERCLASS_IZUALSPIRIT) {
         if (Quests::QUESTS::A4Q2::CheckIzualNearPlayer(pGame, pUnit) && TryDefaultIdleIfNoSub(pGame, pUnit)) {
           CommandSkillAtPosition(pGame, pUnit, 0, 0, 0);
           Quests::QUESTS::A4Q2::PlayIzualCompleteSoundToAll(pGame);
@@ -4233,7 +4233,7 @@ void __fastcall ThinkNpcOutOfTown(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParam
     }
 
     D2MonsterAiCmdStrc* pPhaseCmd = Ai::AiGeneral::FindMonsterAiCmd(pUnit, 3, 0);
-    if (!(!pUnit || UnitGetMode(pUnit) != Kick)) {
+    if (!(!pUnit || UnitGetMode(pUnit) != PMODE_KICK)) {
       return;
     }
 
@@ -4315,7 +4315,7 @@ void __fastcall ThinkGoodNpcRanged(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPara
       goto idle_short;
     }
 
-    if (UnitGetMode(pUnit) != eD2PlayerAnimMode_ns::Neutral) {
+    if (UnitGetMode(pUnit) != PMODE_NEUTRAL) {
       idle_short:
       PlanNextAiMove(pGame, pUnit, 5);
       return;
@@ -4358,7 +4358,7 @@ void __fastcall ThinkGoodNpcRanged(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPara
 // AI Function1 for aggressive-neutral monsters (e.g. Barricade animals). Only acts in Neutral anim and outside town. If a target exists: 80% chance attack via CalledOnEndAiFunction1(4) when in combat range, else 30% walk toward target. Without a target: 20% random wander, else idle for 10 frames.
 // 1.14d mac: 002a62b4
 void __fastcall ThinkSpecialHireNoOwner(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * pAiParam) {
-    if (D2Common::Units::GetAnimModeInline(pUnit) != eD2MonsterAnimMode_ns::Neutral) {
+    if (D2Common::Units::GetAnimModeInline(pUnit) != MMODE_NEUTRAL) {
       PlanNextAiMove(pGame, pUnit, 5);
       return;
     }
@@ -4372,7 +4372,7 @@ void __fastcall ThinkSpecialHireNoOwner(::SGAMEDATA * pGame, ::UNIT * pUnit, D2A
         const int32_t nRoll = D2Common::Seed::UnitGetModuloFromSeed(pSeed, 100);
         if (bTargetInRange) {
           if (nRoll < 80) {
-            ChangeModeAndTargetUnit(pGame, pUnit, eD2MonsterAnimMode_ns::Attack1, pBestTarget);
+            ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pBestTarget);
             return;
           }
 
@@ -5136,7 +5136,7 @@ BOOL __fastcall IsTargetWithinBossRange(::UNIT * pUnit, ::UNIT * pTarget) {
         ::UNIT* pCandidate = pTargetNode->hUnit;
         if (pfnCull(pUnit, pCandidate)) {
           int nRisk;
-          if (pCandidate && UnitGetMode(pCandidate) != eD2PlayerAnimMode_ns::Dead && UnitGetMode(pCandidate) != Death) {
+          if (pCandidate && UnitGetMode(pCandidate) != PMODE_DEAD && UnitGetMode(pCandidate) != MMODE_DEATH) {
             nRisk = CalcRiskAncientsAndDiablo(pGame, pUnit, pCandidate, pAi);
           } else {
             nRisk = 0;
@@ -5698,7 +5698,7 @@ void __thiscall SpawnSpecificMinions(::SGAMEDATA * pThis, ::UNIT * pUnit) {
       return;
     }
 
-    Create::SpawnMonsterAtUnit(pThis, pUnit, 0x2c7, eD2MonsterAnimMode_ns::Neutral, 4, 0x40);
+    Create::SpawnMonsterAtUnit(pThis, pUnit, 0x2c7, MMODE_NEUTRAL, 4, 0x40);
 }
 
 // 1.14d mac: 002a8777
@@ -5917,13 +5917,13 @@ void __fastcall InitSentryTimerInit(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPar
 BOOL __fastcall SummonCheckSkillCooldownTimer(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * pSkillCooldownTable, int32_t bDecrement) {
     ::UNIT* pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
     if (!pOwner) {
-      CommandSkillAtPosition(pGame, pUnit, eD2MonsterAnimMode_ns::Death, 0, 0);
+      CommandSkillAtPosition(pGame, pUnit, MMODE_DEATH, 0, 0);
       return 1;
     }
 
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pOwner);
     if (!pRoom || D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom)) {
-      CommandSkillAtPosition(pGame, pUnit, eD2MonsterAnimMode_ns::Death, 0, 0);
+      CommandSkillAtPosition(pGame, pUnit, MMODE_DEATH, 0, 0);
       return 1;
     }
 
@@ -5932,13 +5932,13 @@ BOOL __fastcall SummonCheckSkillCooldownTimer(::SGAMEDATA * pGame, ::UNIT * pUni
       const eD2Skills eSkill = (eD2Skills)pSkillCooldownTable->pMonStats->aSkill[0];
       D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
       if (!pSkillsTxt) {
-        CommandSkillAtPosition(pGame, pUnit, eD2MonsterAnimMode_ns::Death, 0, 0);
+        CommandSkillAtPosition(pGame, pUnit, MMODE_DEATH, 0, 0);
         return 1;
       }
 
       D2SkillStrc* pSkill = D2Common::Skills::GetSkillByEnum(pUnit, eSkill);
       if (!pSkill) {
-        CommandSkillAtPosition(pGame, pUnit, eD2MonsterAnimMode_ns::Death, 0, 0);
+        CommandSkillAtPosition(pGame, pUnit, MMODE_DEATH, 0, 0);
         return 1;
       }
 
@@ -5955,7 +5955,7 @@ BOOL __fastcall SummonCheckSkillCooldownTimer(::SGAMEDATA * pGame, ::UNIT * pUni
       return 0;
     }
 
-    CommandSkillAtPosition(pGame, pUnit, eD2MonsterAnimMode_ns::Death, 0, 0);
+    CommandSkillAtPosition(pGame, pUnit, MMODE_DEATH, 0, 0);
     return 1;
 }
 
@@ -6101,7 +6101,7 @@ void __fastcall ThinkInvisoPet(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStr
     D2AiGeneralStrc* pAiGeneral = pAiParam->ptAi;
     ::UNIT* pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
     int nAiParam = (int)pMonStats->aip[0][pGame->nDifficulty];
-    BOOL bOwnerRunning = (!pOwner ? Death : UnitGetMode(pOwner)) == eD2PlayerAnimMode_ns::Run;
+    BOOL bOwnerRunning = (!pOwner ? MMODE_DEATH : UnitGetMode(pOwner)) == PMODE_RUN;
     if (bOwnerRunning) {
       nAiParam = (int)(nAiParam / 2);
     }
@@ -6176,7 +6176,7 @@ void __fastcall ThinkDeathSentry(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamS
       }
 
       pAiParam->ptAi->nArgs[0] = D2Common::Units::GetGUIDInline(pCorpse);
-      UnitCastSkill(pGame, pUnit, eD2MonsterAnimMode_ns::Skill2, eSkill, pCorpse, 0, 0);
+      UnitCastSkill(pGame, pUnit, MMODE_SKILL2, eSkill, pCorpse, 0, 0);
       return;
     }
 
@@ -6185,7 +6185,7 @@ void __fastcall ThinkDeathSentry(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamS
         return;
       }
 
-      UnitCastSkill(pGame, pUnit, eD2MonsterAnimMode_ns::Sequence, pMonStats->aSkill[1], pNearTarget, 0, 0);
+      UnitCastSkill(pGame, pUnit, MMODE_SEQUENCE, pMonStats->aSkill[1], pNearTarget, 0, 0);
       return;
     }
 
@@ -7407,7 +7407,7 @@ void __fastcall InitRaven(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * p
 int32_t __fastcall CommandWalkToUnitWithCombat(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pWalkTarget, uint8_t nSteps, int32_t nPathType) {
     D2ModeChangeStrc killCtx;
     SetPathOverrides(pUnit, nPathType, 0, nSteps);
-    MonsterMode::MonmodeInitModeChange(pUnit, Walk, &killCtx);
+    MonsterMode::MonmodeInitModeChange(pUnit, MMODE_WALK, &killCtx);
     D2Common::PATH::DynamicPath::SetStepNum(pUnit->pPath.pDynamicPath, 1);
     killCtx.pTargetUnit = pWalkTarget;
     int32_t nResult = MonsterMode::ExecuteLifecycleTransition(pGame, &killCtx, 1);
@@ -7576,13 +7576,13 @@ void __fastcall ThinkDruidWolfSpiritWolf(::SGAMEDATA * pGame, ::UNIT * pUnit, D2
 
     const eD2PlayerAnimMode eOwnerMode = UnitGetMode(pOwner);
     if (nOwnerDistance > pMonStats->aip[2][pGame->nDifficulty]) {
-      if (eOwnerMode == Walk || eOwnerMode == TownWalk) {
+      if (eOwnerMode == MMODE_WALK || eOwnerMode == PMODE_TOWNWALK) {
         if (PetExecuteMovementBehavior(pGame, pOwner, pUnit, 0, 0, 0, 0)) {
           return;
         }
       }
 
-      if (eOwnerMode == eD2PlayerAnimMode_ns::Run) {
+      if (eOwnerMode == PMODE_RUN) {
         if (PetExecuteMovementBehavior(pGame, pOwner, pUnit, 0, 1, 100, 0)) {
           return;
         }
@@ -7595,7 +7595,7 @@ void __fastcall ThinkDruidWolfSpiritWolf(::SGAMEDATA * pGame, ::UNIT * pUnit, D2
 
     if (pTarget) {
       if (bEngaged) {
-        ChangeModeAndTargetUnit(pGame, pUnit, eD2MonsterAnimMode_ns::Attack1, pTarget);
+        ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pTarget);
         RestartAiThink(pGame, pUnit, pMonStats->aip[0][pGame->nDifficulty]);
         return;
       }
@@ -7692,12 +7692,12 @@ void __fastcall ThinkDruidWolfFenris(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPa
 
     eD2PlayerAnimMode eOwnerMode = UnitGetMode(pOwner);
     if (nOwnerDistance > nMaxDistance) {
-      if (eOwnerMode == eD2PlayerAnimMode_ns::Run) {
+      if (eOwnerMode == PMODE_RUN) {
         PetExecuteMovementBehavior(pGame, pOwner, pUnit, 0, 1, 100, 0);
         return;
       }
 
-      if (eOwnerMode == eD2PlayerAnimMode_ns::Walk || eOwnerMode == eD2PlayerAnimMode_ns::TownWalk) {
+      if (eOwnerMode == PMODE_WALK || eOwnerMode == PMODE_TOWNWALK) {
         PetExecuteMovementBehavior(pGame, pOwner, pUnit, 0, 0, 0, 0);
         return;
       }
@@ -7730,7 +7730,7 @@ void __fastcall ThinkDruidWolfFenris(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPa
     }
 
     if (bInMeleeRange) {
-      ChangeModeAndTargetUnit(pGame, pUnit, eD2MonsterAnimMode_ns::Attack1, pTarget);
+      ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pTarget);
       RestartAiThink(pGame, pUnit, pMonStats->aip[0][pGame->nDifficulty]);
       return;
     }
@@ -7796,10 +7796,10 @@ void __fastcall ThinkDruidBear(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStr
       return;
     }
     if (nDistance > 18) {
-      if ((eOwnerMode == Walk || eOwnerMode == TownWalk) && PetExecuteMovementBehavior(pGame, pOwner, pUnit, 0, 0, 0, 0)) {
+      if ((eOwnerMode == MMODE_WALK || eOwnerMode == PMODE_TOWNWALK) && PetExecuteMovementBehavior(pGame, pOwner, pUnit, 0, 0, 0, 0)) {
         return;
       }
-      if (eOwnerMode == eD2PlayerAnimMode_ns::Run && PetExecuteMovementBehavior(pGame, pOwner, pUnit, 0, 0, 100, 0)) {
+      if (eOwnerMode == PMODE_RUN && PetExecuteMovementBehavior(pGame, pOwner, pUnit, 0, 0, 100, 0)) {
         return;
       }
     }
@@ -7825,7 +7825,7 @@ void __fastcall ThinkDruidBear(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStr
         if ((int)D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, 100) < pMonStats->aip[2][pGame->nDifficulty]) {
           CommandSkillSequence(pGame, pUnit, pMonStats->aSkill[0], pTarget, 0, 0);
         } else {
-          ChangeModeAndTargetUnit(pGame, pUnit, eD2MonsterAnimMode_ns::Attack1, pTarget);
+          ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pTarget);
           RestartAiThink(pGame, pUnit, pMonStats->aip[0][pGame->nDifficulty]);
         }
         return;
@@ -7877,8 +7877,8 @@ void __fastcall ThinkTotem(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * 
 
     const eD2PlayerAnimMode eOwnerMode = UnitGetMode(pOwner);
     if (nDistToOwner > pMonStats->aip[3][pGame->nDifficulty]) {
-      if ((eOwnerMode == Walk || eOwnerMode == TownWalk) && PetExecuteMovementBehavior(pGame, pOwner, pUnit, 0, 0, 0, 0)
-        || eOwnerMode == eD2PlayerAnimMode_ns::Run && PetExecuteMovementBehavior(pGame, pOwner, pUnit, 0, 0, 60, 0)) {
+      if ((eOwnerMode == MMODE_WALK || eOwnerMode == PMODE_TOWNWALK) && PetExecuteMovementBehavior(pGame, pOwner, pUnit, 0, 0, 0, 0)
+        || eOwnerMode == PMODE_RUN && PetExecuteMovementBehavior(pGame, pOwner, pUnit, 0, 0, 60, 0)) {
         return;
       }
     }
@@ -8019,7 +8019,7 @@ void __fastcall ThinkCatapultSpotter(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPa
     D2SeedStrc* pSeed = &pUnit->sSeed;
     D2AiGeneralStrc* pAiGeneral = pAiParam->ptAi;
     if ((!pAiGeneral->nArgs[2] || (int32_t)(D2_SeedRoll(pSeed) % 100) < 3) && FindDeadMonsterNearby(pGame, pUnit)) {
-      ChangeModeAndTargetUnit(pGame, pUnit, eD2MonsterAnimMode_ns::Death, pTarget);
+      ChangeModeAndTargetUnit(pGame, pUnit, MMODE_DEATH, pTarget);
       return;
     }
 
@@ -8043,7 +8043,7 @@ void __fastcall ThinkCatapultSpotter(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPa
         ptSpawn.x = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget) + D2Common::Seed::UnitGetModuloFromSeed(pSeed, 2 * pMonStats->aip[3][pGame->nDifficulty]) - pMonStats->aip[3][pGame->nDifficulty];
         ptSpawn.y = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget) + D2Common::Seed::UnitGetModuloFromSeed(pSeed, 2 * pMonStats->aip[3][pGame->nDifficulty]) - pMonStats->aip[3][pGame->nDifficulty];
         if (D2Common::Collision::GetFreeCoordinatesWithIncrementValue(D2Common::Units::UnitGetRoom(pUnit), &ptSpawn, 2, 0x805, 3)) {
-          UnitCastSkill(pGame, pUnit, eD2MonsterAnimMode_ns::Attack1, geSkillEnumMonsterDefault[nSkillIndex], nullptr, ptSpawn.x, ptSpawn.y);
+          UnitCastSkill(pGame, pUnit, MMODE_ATTACK1, geSkillEnumMonsterDefault[nSkillIndex], nullptr, ptSpawn.x, ptSpawn.y);
           pAiGeneral->nArgs[2] = pGame->dwGameFrame;
           return;
         }
@@ -8334,9 +8334,9 @@ void __fastcall ThinkAncientKoric(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParam
       if (bInMeleeRange) {
         if ((int32_t)D2Common::Seed::UnitGetModuloFromSeed(pSeed, 100) < pMonStats->aip[2][pGame->nDifficulty]) {
           if (D2Common::Seed::UnitGetModuloFromSeed(pSeed, 2)) {
-            ChangeModeAndTargetUnit(pGame, pUnit, eD2MonsterAnimMode_ns::Attack1, pTarget);
+            ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pTarget);
           } else {
-            ChangeModeAndTargetUnit(pGame, pUnit, eD2MonsterAnimMode_ns::Attack2, pTarget);
+            ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK2, pTarget);
           }
         } else {
           PlanNextAiMove(pGame, pUnit, 25);
@@ -8461,9 +8461,9 @@ void __fastcall ThinkAncientMadawc(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPara
       if (bInMeleeRange) {
         if ((int32_t)(D2_SeedRoll(&pUnit->sSeed) % 100) < pMonStats->aip[2][pGame->nDifficulty]) {
           if (D2Common::Seed::UnitGetModuloFromSeed(pSeed, 2)) {
-            ChangeModeAndTargetUnit(pGame, pUnit, eD2MonsterAnimMode_ns::Attack1, pTarget);
+            ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pTarget);
           } else {
-            ChangeModeAndTargetUnit(pGame, pUnit, eD2MonsterAnimMode_ns::Attack2, pTarget);
+            ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK2, pTarget);
           }
           return;
         }
@@ -8717,10 +8717,10 @@ void __fastcall ThinkBaalTaunt(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStr
       BOOL bTargetNeutral = FALSE;
       switch (UnitGetType(pTarget)) {
         case UNIT_PLAYER:
-          bTargetNeutral = UnitGetMode(pTarget) == eD2PlayerAnimMode_ns::Neutral;
+          bTargetNeutral = UnitGetMode(pTarget) == PMODE_NEUTRAL;
           break;
         case UNIT_MONSTER:
-          bTargetNeutral = UnitGetMode(pTarget) == eD2MonsterAnimMode_ns::Neutral;
+          bTargetNeutral = UnitGetMode(pTarget) == MMODE_NEUTRAL;
           break;
       }
 

@@ -6667,7 +6667,7 @@ void __fastcall DrawMessageLogAndOverhead(TVIEWDATA * pGameView) {
       }
 
       bPlayerDead = UNIT::Player::IsPlayerDead();
-      if (bPlayerDead || sgTextState.nTextNpcInteractGuid && pNpcUnit && UnitGetMode(pNpcUnit) == Kick) {
+      if (bPlayerDead || sgTextState.nTextNpcInteractGuid && pNpcUnit && UnitGetMode(pNpcUnit) == PMODE_KICK) {
         if (sgTextState.nTextNpcInteractGuid) {
           GAME::Msg::D2GSSendIntInt(0x30, 1, sgTextState.nTextNpcGuid);
           npcmenu::ClearHireListAndStopNpcSound(sgTextState.nTextNpcGuid);

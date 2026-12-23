@@ -120,7 +120,7 @@ uint32_t __fastcall CalcDirectionIndex(D2GfxDataStrc * pGfxData, uint32_t * pnDi
     switch (pGfxData->eUnitType) {
     case UNIT_PLAYER:
       *pnDirectionDivisor = 8;
-      if (pGfxData->nMode == eD2PlayerAnimMode_ns::Death || pGfxData->nMode == eD2PlayerAnimMode_ns::Dead || (pGfxData->dwRenderFlags & 2)) {
+      if (pGfxData->nMode == PMODE_DEATH || pGfxData->nMode == PMODE_DEAD || (pGfxData->dwRenderFlags & 2)) {
         *pnDirectionDivisor = 1;
       }
 

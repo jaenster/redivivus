@@ -408,7 +408,7 @@ TEST_CASE("quests: framework Warriv opens Act II once, introduces Act I and repl
     QuestScope tScope(pGame);
     D2BitBufferStrc * pRecord = Record(tPlayer);
     D2UnitDataPlayerStrc * pData = D2Common::Units::GetPlayerData(tPlayer.pUnit);
-    UNIT * pWarriv = MonsterNear(tPlayer, MonsterUnitWarrivAct1);
+    UNIT * pWarriv = MonsterNear(tPlayer, MONSTERCLASS_WARRIV);
     REQUIRE(pWarriv != nullptr);
     // The Search for Cain done keeps A1Q4::ForceStartQuest out of the way.
     Set(pRecord, QUEST_TheSearchForCain, QUESTSTATE_Completed);
@@ -490,7 +490,7 @@ TEST_CASE("quests: framework Meshif completes the Horadric Staff and opens Act I
     QuestScope tScope(pGame);
     D2BitBufferStrc * pRecord = Record(tPlayer);
     D2UnitDataPlayerStrc * pData = D2Common::Units::GetPlayerData(tPlayer.pUnit);
-    UNIT * pMeshif = MonsterNear(tPlayer, MonsterUnitMeshif);
+    UNIT * pMeshif = MonsterNear(tPlayer, MONSTERCLASS_MESHIF);
     REQUIRE(pMeshif != nullptr);
     UNIT * pAmulet = d2game_items::GiveItem(tPlayer.pUnit, "vip", 0, 0, true);
     REQUIRE(pAmulet != nullptr);
@@ -535,7 +535,7 @@ TEST_CASE("quests: framework Meshif completes the Horadric Staff and opens Act I
     // Tyrael in an expansion game: Able to go to Act V, then 0x28, 0x5D {0x17, flags 2} and
     // CanGoToAct(5). It introduces Act II's npcs (ACT_II, @0054686c, docs/quests.md O52).
     REQUIRE(pGame->bExpansion);
-    UNIT * pTyrael = MonsterNear(tPlayer, MonsterUnitTyrael, -3, 3);
+    UNIT * pTyrael = MonsterNear(tPlayer, MONSTERCLASS_TYRAELACT4, -3, 3);
     REQUIRE(pTyrael != nullptr);
     pData->bBusy = 0;
     tPlayer.Drain();
@@ -637,7 +637,7 @@ TEST_CASE("quests: framework ItemRewardItemInInventory gives identified full-dur
     CHECK(D2Common::ITEMS::Items::CheckItemFlag(pRing, ITEM_FLAG_IDENTIFIED, 0, (char *)"") != 0);
     CHECK(D2Common::ITEMS::Items::GetItemDataItemLevel(pRing) == 12);
     CHECK(D2Common::INVENTORY::Inventory::GetFirstItem(tPlayer.pUnit->pInventory) != nullptr);
-    CHECK(UnitGetMode(pRing) == eD2ItemAnimMode_ns::Container);
+    CHECK(UnitGetMode(pRing) == ITEM_MODE_INVGRID);
     // A hand axe at full durability.
     UNIT * pAxe = Q::ItemRewardItemInInventory(pGame, tPlayer.pUnit, 0x20786168, 0, QUALITY_NORMAL, 0);  // "hax "
     REQUIRE(pAxe != nullptr);
@@ -815,7 +815,7 @@ TEST_CASE("quests: framework CheckNearbyPrisoners finds a dead prisoner in the r
     REQUIRE(pPrisoner != nullptr);
     CHECK(Q::CheckNearbyPrisoners(pGame, tPlayer.pUnit, nullptr) == 0);  // alive
     const uD2UnitMode tWas = pPrisoner->eAnimMode;
-    pPrisoner->eAnimMode.eMonsterMode = eD2MonsterAnimMode_ns::Dead;
+    pPrisoner->eAnimMode.eMonsterMode = MMODE_DEAD;
     CHECK(Q::CheckNearbyPrisoners(pGame, tPlayer.pUnit, nullptr) == 1);
     // No unit: the single-player first client, else the fallback unit.
     UNIT * pExpected = tPlayer.pUnit;

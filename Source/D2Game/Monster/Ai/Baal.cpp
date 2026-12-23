@@ -153,7 +153,7 @@ static ::UNIT * __stdcall sSelectTargetBaal(::SGAMEDATA * pGame, int * pBestScor
         ::UNIT* pCandidate = pTargetNode->hUnit;
         if (pfnCull(pUnit2, pCandidate)) {
           int nRisk;
-          if (pCandidate && UnitGetMode(pCandidate) != eD2PlayerAnimMode_ns::Dead && UnitGetMode(pCandidate) != Death) {
+          if (pCandidate && UnitGetMode(pCandidate) != PMODE_DEAD && UnitGetMode(pCandidate) != MMODE_DEATH) {
             nRisk = sRiskAssignmentBaal(pUnit2, pCandidate, pAnchorData);
           } else {
             nRisk = 0;
@@ -619,7 +619,7 @@ static int32_t __stdcall sEvaluateCombatAction(::UNIT * pUnit, ::SGAMEDATA * pGa
 
 // 1.14d mac: 0019f900
 void __fastcall CountLivingMinions(::UNIT * pMinion, ::UNIT * * ppSelf, int * pnCount) {
-    if (!(pMinion != *ppSelf && pMinion && UnitGetMode(pMinion) != Death && UnitGetMode(pMinion) != Kick)) {
+    if (!(pMinion != *ppSelf && pMinion && UnitGetMode(pMinion) != MMODE_DEATH && UnitGetMode(pMinion) != PMODE_KICK)) {
       return;
     }
 
@@ -643,7 +643,7 @@ static bool __stdcall sSpawnClone(::SGAMEDATA * pGame, D2AiGeneralStrc * pAiGene
     int nCloneClassId = D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline(MonsterUnitClone);
     uint32_t nSpawnX;
     uint32_t nSpawnY;
-    eD2MonsterAnimMode eSpawnMode = eD2MonsterAnimMode_ns::Neutral;
+    eD2MonsterAnimMode eSpawnMode = MMODE_NEUTRAL;
     D2Common::Monsters::MONSTERS::GetSpawnParameters(pUnit, &nCloneClassId, &nSpawnX, &nSpawnY, &eSpawnMode, pGame->nDifficulty, nullptr);
     ::UNIT* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
     int32_t nX = pTarget ? D2Common::Units::GetXPosFromDynamicPathUnitInline(pTarget) : D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
@@ -723,7 +723,7 @@ void __fastcall ExecuteAction(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiGeneralSt
         UnitCastSkill(pGame, pUnit, 4, SKILL_BaalColdMissiles, pTarget, 0, 0);
         return;
       case 10:
-        ChangeModeAndTargetUnit(pGame, pUnit, eD2MonsterAnimMode_ns::Attack2, pTarget);
+        ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK2, pTarget);
         return;
       case 12:
         UnitCastSkill(pGame, pUnit, 8, SKILL_BaalInferno, pTarget, 0, 0);
@@ -908,7 +908,7 @@ void __fastcall SpawnTentacle(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     aTentacleClassIds[0] = 0x2dc;
     aTentacleClassIds[1] = 0x2db;
     aTentacleClassIds[2] = 0x2dd;
-    aeAnimModes[0] = eD2MonsterAnimMode_ns::Neutral;
+    aeAnimModes[0] = MMODE_NEUTRAL;
     aeAnimModes[1] = 7;
     aeAnimModes[2] = 8;
     uint32_t nRandBit = sNewSeed.nSeedLow & 1;

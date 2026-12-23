@@ -195,7 +195,7 @@ TEST_CASE("d2game player: a trading player with belt items fails the trade item 
     REQUIRE(IMode::TakeItemToCursor(Town().pGame, t.A(), UnitGetId(pPotion), &nResult, 1, 0, nullptr, 0));
     BOOL bBad = 0;
     REQUIRE(D2Game::ITEMS::ItemMode::TryPlaceInBelt(Town().pGame, t.A(), UnitGetId(pPotion), 0, 1, &bBad));
-    REQUIRE(UnitGetMode(pPotion) == eD2ItemAnimMode_ns::Belt);
+    REQUIRE(UnitGetMode(pPotion) == ITEM_MODE_INVBELT);
     CHECK(Trade::CheckNoEquippedTradeItems(Town().pGame, t.A()) == 0);
     // A partner GUID that names no player.
     D2Game::UNIT::SUnit::ClearInteractInfo(t.A());

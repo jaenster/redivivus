@@ -143,7 +143,7 @@ TEST_CASE("d2game items2: a random sparkly chest outside the Maggot Lair is mark
         CHECK(Contains(kDefault, 13, (int)pChest->nClassId));
         CHECK(D2Game::UNIT::SUnit::GetSparklyChestFlag(pChest) == 1);
         CHECK((pChest->eUnitFlags & UNITFLAG_OBJPREOPERATE) != 0);
-        CHECK(ModeOf(pChest) == eD2ObjectAnimMode_ns::Neutral);
+        CHECK(ModeOf(pChest) == OBJECT_MODE_NEUTRAL);
     }
 }
 
@@ -211,7 +211,7 @@ TEST_CASE("d2game items2: PopulateGridItems drops level-capped spawnable items o
     CHECK(tAdded.size() <= 32u);
     for (UNIT * p : tAdded) {
         CAPTURE(p->nClassId);
-        CHECK(d2game_items::ModeOf(p) == eD2ItemAnimMode_ns::Ground);
+        CHECK(d2game_items::ModeOf(p) == ITEM_MODE_GROUND);
         if ((int32_t)p->nClassId == nGold) {
             continue;
         }
@@ -251,7 +251,7 @@ TEST_CASE("d2game items2: SpawnRandomItemInRoom reports the generation context i
         CHECK(sCtx.nItemLevel == (nMonLvl > 1 ? nMonLvl - 1 : nMonLvl));
         CHECK(sCtx.nItemClassid == (int32_t)pItem->nClassId);
         CHECK(sCtx.pGame == pGame);
-        CHECK(d2game_items::ModeOf(pItem) == eD2ItemAnimMode_ns::Ground);
+        CHECK(d2game_items::ModeOf(pItem) == ITEM_MODE_GROUND);
         // FindBestSpotToSpawnItem puts it at the spot written back.
         CHECK(D2Common::Units::GetXPosFromDynamicPathUnit(pItem) == (int)sCtx.nPosX);
         CHECK(D2Common::Units::GetYPosFromDynamicPathUnit(pItem) == (int)sCtx.nPosY);

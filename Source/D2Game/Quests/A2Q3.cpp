@@ -557,13 +557,13 @@ BOOL __fastcall OperateFuncActivateTaintedSunAltar(D2ObjectOperateFnArg * pOpera
     }
 
     ::UNIT* pObject = pOperation->sArg.hObject;
-    if (D2Common::Units::GetAnimModeInline(pObject) != eD2ObjectAnimMode_ns::Neutral) {
+    if (D2Common::Units::GetAnimModeInline(pObject) != OBJECT_MODE_NEUTRAL) {
       return 0;
     }
 
     D2QuestDataA2Q3Strc* pQuestSpecific = pQuestData->pQuestSpecificData.pA2Q3;
     if (!pQuestData->bIsNotIntroduction) {
-      D2Common::Units::ChangeAnimMode(pObject, eD2ObjectAnimMode_ns::Operating);
+      D2Common::Units::ChangeAnimMode(pObject, OBJECT_MODE_OPERATING);
       pQuestSpecific->nViperAmuletUpdateFlag = 2;
       pQuestSpecific->nViperAmuletDropCount = 0;
       pQuestSpecific->bTaintedSunStartedFailed = true;
@@ -597,7 +597,7 @@ BOOL __fastcall OperateFuncActivateTaintedSunAltar(D2ObjectOperateFnArg * pOpera
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pObject);
     pQuestSpecific->pAltarRoom = pRoom;
     pQuestSpecific->nAltarLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, eD2ObjectAnimMode_ns::Operating);
+    D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, OBJECT_MODE_OPERATING);
     pQuestSpecific->nViperAmuletUpdateFlag = 2;
     pQuestSpecific->bViperAmuletInitialized = true;
     pQuestSpecific->nViperAmuletUnitGUID = D2Common::Units::GetGUIDInline(pOperation->sArg.hObject);

@@ -2873,7 +2873,7 @@ BOOL __fastcall SrvHitFuncActivateObjectOnWallHit(::SGAMEDATA * pGame, ::UNIT * 
     if (pRoom) {
       D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(pRoom, 1);
     }
-    if (UnitGetMode(pObject) == Death) {
+    if (UnitGetMode(pObject) == MMODE_DEATH) {
       D2ObjectsTxt* pObjTxt;
       D2Common::Units::ChangeAnimMode(pObject, 1);
       pObjTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(GetClassIdInline(pObject));

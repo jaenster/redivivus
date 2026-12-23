@@ -1289,7 +1289,7 @@ BOOL __fastcall CreateItemIronGolemItem(::SGAMEDATA * pGame, ::UNIT * pUnit, ::U
 
       pReadPos += nSize;
       GAME::Task::Unknown3(pItem);
-      D2Common::Units::ChangeAnimMode(pItem, eD2ItemAnimMode_ns::Cursor);
+      D2Common::Units::ChangeAnimMode(pItem, ITEM_MODE_HAND);
       DWORD dwSocketedGUID = UnitGetId(pItem);
       int32_t nPutResult;
       if (!ITEMS::ItemMode::PutItemInItem(pGame, pUnit, dwSocketedGUID, D2Common::Units::GetGUID(pGolemItem), &nPutResult, 0, 1, 0, 0)) {

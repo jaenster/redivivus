@@ -60,7 +60,7 @@ TEST_CASE("d2game items: gems fill an item's sockets and no more") {
         UNIT * pGem = OnCursor(tHero.pPlayer, "gcv");
         REQUIRE(pGem != nullptr);
         REQUIRE(Socket(tHero.pPlayer, pGem, pSword));
-        CHECK(ModeOf(pGem) == eD2ItemAnimMode_ns::InItem);
+        CHECK(ModeOf(pGem) == ITEM_MODE_ITEMINV);
         CHECK(Inv::INVENTORYGetHandItem(InvOf(tHero.pPlayer)) == nullptr);
         CHECK(Filled(pSword) == i + 1);
     }
@@ -68,7 +68,7 @@ TEST_CASE("d2game items: gems fill an item's sockets and no more") {
     UNIT * pThird = OnCursor(tHero.pPlayer, "gcv");
     REQUIRE(pThird != nullptr);
     CHECK_FALSE(Socket(tHero.pPlayer, pThird, pSword));
-    CHECK(ModeOf(pThird) == eD2ItemAnimMode_ns::Cursor);
+    CHECK(ModeOf(pThird) == ITEM_MODE_HAND);
     CHECK(Filled(pSword) == 2);
     DropCursor(tHero.pPlayer);
 }
@@ -81,7 +81,7 @@ TEST_CASE("d2game items: an item without sockets or a non-socketable is refused"
     UNIT * pGem = OnCursor(tHero.pPlayer, "gcv");
     REQUIRE(pGem != nullptr);
     CHECK_FALSE(Socket(tHero.pPlayer, pGem, pPlain));
-    CHECK(ModeOf(pGem) == eD2ItemAnimMode_ns::Cursor);
+    CHECK(ModeOf(pGem) == ITEM_MODE_HAND);
     DropCursor(tHero.pPlayer);
     // A potion is not socketable (items.txt gemapplytype / socketable type check).
     UNIT * pSocketed = SocketedItem(tHero.pPlayer, "lsd", 2);

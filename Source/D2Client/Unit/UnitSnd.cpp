@@ -3728,13 +3728,13 @@ static void sPlayMonsterSkillSound(::UNIT * pUnit, eD2MonsterAnimMode nAnimMode)
     }
 
     int32_t nRecordingIdx = GAME::Game::GnRecordingIndex();
-    if (nAnimMode == eD2MonsterAnimMode_ns::Skill1) {
+    if (nAnimMode == MMODE_SKILL1) {
       nSoundId = pMonSoundsLine->Skill[0];
-    } else if (nAnimMode == eD2MonsterAnimMode_ns::Skill2) {
+    } else if (nAnimMode == MMODE_SKILL2) {
       nSoundId = pMonSoundsLine->Skill[1];
-    } else if (nAnimMode == eD2MonsterAnimMode_ns::Skill3) {
+    } else if (nAnimMode == MMODE_SKILL3) {
       nSoundId = pMonSoundsLine->Skill[2];
-    } else if (nAnimMode == eD2MonsterAnimMode_ns::Skill4) {
+    } else if (nAnimMode == MMODE_SKILL4) {
       nSoundId = pMonSoundsLine->Skill[3];
     } else {
       return;
@@ -4263,7 +4263,7 @@ void __fastcall PlayUnitInitSound(::UNIT * pUnit) {
       return;
     }
 
-    sPlayMonsterSkillSound(pUnit, eD2MonsterAnimMode_ns::Skill1);
+    sPlayMonsterSkillSound(pUnit, MMODE_SKILL1);
 }
 
 // Plays the sound effect(s) triggered when a unit (player or monster) changes animation mode (nMode). Skips for invisible monsters. Resolves and plays the base mode-change sound(s) via ResolveSoundFromFlags + SoundPlaySound, boosting channel priority to 0xFF for the local player. On mode 0 for monsters it stops/mutes combat sounds. Skips further sounds while frozen or when the unit's last-hit class nibble == 0xA0. For monsters, looks up the MonSounds.txt row and plays the Hit (modes 3/0xD) or Death sound with its delay (special-cases goatman hit chaining); for players it plays from the class base-sound table (modes 4/0x13 use entry[0] else entry[1]). Finally records the current client tick into the unit's dwSfxTicks and the global gdwSoundChannelIndex. Client-side audio; custom register args (pUnit@EAX, nMode on stack).

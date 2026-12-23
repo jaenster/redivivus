@@ -197,7 +197,7 @@ BOOL __fastcall OnFrozenAnyaKilled(::SGAMEDATA * pGame, ::UNIT * pUnit, void * p
     if (bHasAiSub) {
       Monster::MonsterAI::ClearAISub(pGame, pUnit, SendQuestStatePacket, false);
     } else {
-      Monster::MonsterMode::MonmodeInitModeChange(pUnit, eD2MonsterAnimMode_ns::Dead, &sKillInfo);
+      Monster::MonsterMode::MonmodeInitModeChange(pUnit, MMODE_DEAD, &sKillInfo);
       Monster::MonsterMode::ExecuteLifecycleTransition(pGame, &sKillInfo, 1);
       D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_PrisonOfIce);
       if (pQuestData) {
@@ -306,7 +306,7 @@ static void __fastcall KillMonsterInstantly(::UNIT * pUnitStrc, D2QuestDataStrc 
     D2Common::PATH::DynamicPath::ZeroPathPointsSize(pUnitStrc->pPath.pDynamicPath);
     GAME::Event::RemoveUnitTimersByType(pQuestData->pGame, pUnitStrc, UNITEVENTCALLBACK_AITHINK, 0);
     D2Common::Stats::StatsEx::SetUnitStat(pUnitStrc, UNITSTAT_hitpoints, 0, 0);
-    Monster::MonsterMode::MonmodeInitModeChange(pUnitStrc, eD2MonsterAnimMode_ns::Dead, &sKillInfo);
+    Monster::MonsterMode::MonmodeInitModeChange(pUnitStrc, MMODE_DEAD, &sKillInfo);
     sKillInfo.nTargetX = 0;
     sKillInfo.nTargetY = 0;
     Monster::MonsterMode::ExecuteLifecycleTransition(pQuestData->pGame, &sKillInfo, 1);
@@ -339,7 +339,7 @@ static void sCleanupQuestMonsters(D2QuestDataStrc * pQuestData) {
           Monster::MonsterAI::ClearAISub(pQuestData->pGame, pAnyaUnit, nullptr, false);
         }
 
-        Monster::MonsterMode::MonmodeInitModeChange(pAnyaUnit, eD2MonsterAnimMode_ns::Dead, &sMonsterKill);
+        Monster::MonsterMode::MonmodeInitModeChange(pAnyaUnit, MMODE_DEAD, &sMonsterKill);
         Monster::MonsterMode::ExecuteLifecycleTransition(pQuestData->pGame, &sMonsterKill, 1);
         eUnitType = UnitGetType(pAnyaUnit);
         D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UnitGetRoom(pAnyaUnit), eUnitType, pSpecificData->nFrozenAnyaGUID);
@@ -522,7 +522,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     uint16_t nNpcId = (uint16_t)pQuestArgs->sQuestArgs.sNpcMessage.nNPCNo;
     uint16_t nMessageIndex = pQuestArgs->sQuestArgs.sNpcMessage.nMessageIndex;
     D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pGame, pQuestArgs->pPlayer);
-    if (nNpcId == MonsterUnitMalah) {
+    if (nNpcId == MONSTERCLASS_MALAH) {
       if (nMessageIndex == 0x4e94) {
         pQuestDataEx->bMalachaiTalked = 1;
         SetStateFlag(pQuestData, 2, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q3.cpp", 0x208);
@@ -602,7 +602,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
         }
         return;
       }
-    } else if (nNpcId == MonsterUnitDrehya1 && nMessageIndex == 0x4ea8) {
+    } else if (nNpcId == MONSTERCLASS_DREHYA && nMessageIndex == 0x4ea8) {
       if (!D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_PrisonOfIce, QUESTSTATE_RewardAwaits) || D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_PrisonOfIce, QUESTSTATE_Completed)) {
         return;
       }
@@ -748,7 +748,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
         return;
       }
 
-      Monster::MonsterMode::MonmodeInitModeChange(pTargetUnit, eD2MonsterAnimMode_ns::Dead, &sKillInfo);
+      Monster::MonsterMode::MonmodeInitModeChange(pTargetUnit, MMODE_DEAD, &sKillInfo);
       Monster::MonsterMode::ExecuteLifecycleTransition(pQuestArgs->pGame, &sKillInfo, 1);
       return;
     }
@@ -1337,18 +1337,18 @@ void __fastcall AnyaTimerCallback(D2QuestDataStrc * pQuestData, ::UNIT * pUnit) 
     eD2LevelId eLevelId;
     D2QuestDataA5Q3Strc* pA5Q3Data;
     if (!pUnit) {
-      eCurrentMode = Death;
+      eCurrentMode = MMODE_DEATH;
     } else {
       eCurrentMode = UnitGetMode(pUnit);
     }
 
     switch (eCurrentMode) {
-      case eD2MonsterAnimMode_ns::Neutral:
+      case MMODE_NEUTRAL:
         {
-          D2Common::Units::ChangeAnimMode(pUnit, Walk);
+          D2Common::Units::ChangeAnimMode(pUnit, MMODE_WALK);
           break;
         }
-      case Walk:
+      case MMODE_WALK:
         {
           pA5Q3Data = pQuestData->pQuestSpecificData.pA5Q3;
           pUnitRoom = D2Common::Units::UnitGetRoom(pUnit);
@@ -1359,10 +1359,10 @@ void __fastcall AnyaTimerCallback(D2QuestDataStrc * pQuestData, ::UNIT * pUnit) 
               pA5Q3Data->bAnyaCanRun = 1;
             }
             if (pA5Q3Data->bAnyaCanRun) {
-              D2Common::Units::ChangeAnimMode(pUnit, eD2MonsterAnimMode_ns::GetHit);
+              D2Common::Units::ChangeAnimMode(pUnit, MMODE_GETHIT);
             }
           } else if (pA5Q3Data->bAnyaReachable) {
-            D2Common::Units::ChangeAnimMode(pUnit, eD2MonsterAnimMode_ns::GetHit);
+            D2Common::Units::ChangeAnimMode(pUnit, MMODE_GETHIT);
           }
 
           break;
@@ -1371,9 +1371,9 @@ void __fastcall AnyaTimerCallback(D2QuestDataStrc * pQuestData, ::UNIT * pUnit) 
         {
           break;
         }
-      case eD2MonsterAnimMode_ns::GetHit:
+      case MMODE_GETHIT:
         {
-          D2Common::Units::ChangeAnimMode(pUnit, eD2MonsterAnimMode_ns::Attack1);
+          D2Common::Units::ChangeAnimMode(pUnit, MMODE_ATTACK1);
           break;
         }
     }

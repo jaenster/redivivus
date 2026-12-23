@@ -1126,53 +1126,53 @@ void __stdcall InitAllNpcItemTables() {
     for (int32_t nMonIdx = 0; nMonIdx < nMonStatsCount; ++nMonIdx) {
       if (D2Common::DATATBLS::MonsterTbls::MONSTATS_TestFlagInline(D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nMonIdx), interact)) {
         switch (nMonIdx) {
-          case MonsterUnitHalbu:
+          case MONSTERCLASS_HALBU:
             BuildNpcItemTables(12);
             break;
-          case MonsterUnitAlkor:
+          case MONSTERCLASS_ALKOR:
             BuildNpcItemTables(7);
             break;
-          case MonsterUnitCharsi:
+          case MONSTERCLASS_CHARSI:
             BuildNpcItemTables(2);
             break;
-          case MonsterUnitFara:
+          case MONSTERCLASS_FARA:
             BuildNpcItemTables(3);
             break;
-          case MonsterUnitAsheara:
+          case MONSTERCLASS_ASHEARA:
             BuildNpcItemTables(10);
             break;
-          case MonsterUnitHratli:
+          case MONSTERCLASS_HRATLI:
             BuildNpcItemTables(6);
             break;
-          case MonsterUnitAkara:
+          case MONSTERCLASS_AKARA:
             BuildNpcItemTables(0);
             break;
-          case MonsterUnitDrognan:
+          case MONSTERCLASS_DROGNAN:
             BuildNpcItemTables(5);
             break;
-          case MonsterUnitLysander:
+          case MONSTERCLASS_LYSANDER:
             BuildNpcItemTables(4);
             break;
-          case MonsterUnitOrmus:
+          case MONSTERCLASS_ORMUS:
             BuildNpcItemTables(8);
             break;
-          case MonsterUnitGheed:
+          case MONSTERCLASS_GHEED:
             BuildNpcItemTables(1);
             break;
-          case MonsterUnitElzix:
+          case MONSTERCLASS_ELZIX:
             BuildNpcItemTables(9);
             break;
-          case MonsterUnitJamella:
+          case MONSTERCLASS_JAMELLA:
             BuildNpcItemTables(13);
             break;
-          case MonsterUnitDrehya1:
-          case MonsterUnitTown:
+          case MONSTERCLASS_DREHYA:
+          case MONSTERCLASS_NIHLATHAK_TOWN:
             BuildNpcItemTables(16);
             break;
-          case MonsterUnitMalah:
+          case MONSTERCLASS_MALAH:
             BuildNpcItemTables(14);
             break;
-          case MonsterUnitLarzuk:
+          case MONSTERCLASS_LARZUK:
             BuildNpcItemTables(15);
             break;
         }

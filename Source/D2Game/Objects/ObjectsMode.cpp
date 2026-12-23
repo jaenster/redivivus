@@ -338,12 +338,12 @@ void __fastcall ObjmodeUpdateDayNightState(::SGAMEDATA * pGame, ::UNIT * pUnit) 
     const uint16_t nAnimMode = (uint16_t)GetAnimModeInline(pUnit);
     if (pUnit && UnitGetClass(pUnit) == 399) {
       switch (nAnimMode) {
-        case eD2ObjectAnimMode_ns::Neutral:
-        case Opened:
+        case OBJECT_MODE_NEUTRAL:
+        case OBJECT_MODE_OPENED:
           {
             D2SeedStrc* pSeed = ObjectsRgn::GetObjectControlSeed(pGame, D2Common::Units::UnitGetRoom(pUnit));
             GAME::Event::SetEvent(pGame, pUnit, 8, pGame->dwGameFrame + (uint32_t)D2_SeedRoll(pSeed) % 250 + 25, 0, 0);
-            D2Common::Units::ChangeAnimMode(pUnit, Operating);
+            D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_OPERATING);
             D2ObjectsTxt* pObjTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(GetClassIdInline(pUnit));
             GAME::Event::SetEvent(pGame, pUnit, 1, (pObjTxt->FrameCnt[1] >> 8) + pGame->dwGameFrame + 1, 0, 0);
             break;
@@ -354,8 +354,8 @@ void __fastcall ObjmodeUpdateDayNightState(::SGAMEDATA * pGame, ::UNIT * pUnit) 
 
     switch (D2Common::Environment::DrlgEnvGetPeriodOfDayFromAct(pGame->pAct[0], nullptr)) {
       case 0:
-        if (nAnimMode == Opened || nAnimMode == Operating) {
-          D2Common::Units::ChangeAnimMode(pUnit, eD2ObjectAnimMode_ns::Neutral);
+        if (nAnimMode == OBJECT_MODE_OPENED || nAnimMode == OBJECT_MODE_OPERATING) {
+          D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_NEUTRAL);
         }
         GAME::Event::SetEvent(pGame, pUnit, 8, pGame->dwGameFrame + 1000, 0, 0);
         return;
@@ -363,8 +363,8 @@ void __fastcall ObjmodeUpdateDayNightState(::SGAMEDATA * pGame, ::UNIT * pUnit) 
       case 1:
       case 2:
       case 3:
-        if (nAnimMode == eD2ObjectAnimMode_ns::Neutral) {
-          D2Common::Units::ChangeAnimMode(pUnit, Operating);
+        if (nAnimMode == OBJECT_MODE_NEUTRAL) {
+          D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_OPERATING);
           D2ObjectsTxt* pObjTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(GetClassIdInline(pUnit));
           GAME::Event::SetEvent(pGame, pUnit, 1, (pObjTxt->FrameCnt[1] >> 8) + pGame->dwGameFrame + 1, 0, 0);
         }
@@ -417,7 +417,7 @@ void __fastcall ObjmodeOpenObject(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       return;
     }
 
-    pUnit->eAnimMode.ePlayerMode = Walk;
+    pUnit->eAnimMode.ePlayerMode = MMODE_WALK;
     if (pObjTxt->HasCollision[2]) {
       return;
     }
@@ -516,7 +516,7 @@ static void __stdcall sObjmodeTriggerProximityEffect(::SGAMEDATA * pGame, ::UNIT
     for (pTarget = pRoom->pUnitList; pTarget; pTarget = pTarget->ptRoomNext) {
       const UNIT_TYPE eType = pTarget ? UnitGetType(pTarget) : NUM_UNITTYPE;
       const int nMode = pTarget ? (int)UnitGetMode(pTarget) : 0;
-      if (eType == UNIT_PLAYER && nMode != eD2PlayerAnimMode_ns::Dead && D2Common::Collision::GetCollisionDistance(pUnit, pTarget) <= pObjTxt->Param[0] + 1) {
+      if (eType == UNIT_PLAYER && nMode != PMODE_DEAD && D2Common::Collision::GetCollisionDistance(pUnit, pTarget) <= pObjTxt->Param[0] + 1) {
         Monster::AI::CalcCounterAttackDamage(pGame, pUnit, pTarget, 1);
       }
     }
@@ -524,8 +524,8 @@ static void __stdcall sObjmodeTriggerProximityEffect(::SGAMEDATA * pGame, ::UNIT
 
 // 1.14d mac: 001ee7c5
 void __fastcall ObjmodeUpdateTrapObject(::SGAMEDATA * pGame, ::UNIT * pUnit) {
-    if (pUnit && UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Neutral) {
-      pUnit->eAnimMode.ePlayerMode = Walk;
+    if (pUnit && UnitGetMode(pUnit) == PMODE_NEUTRAL) {
+      pUnit->eAnimMode.ePlayerMode = MMODE_WALK;
     }
 
     D2SeedStrc* pControlSeed = ObjectsRgn::GetObjectControlSeed(pGame, D2Common::Units::UnitGetRoom(pUnit));
@@ -612,7 +612,7 @@ void __fastcall ObjmodeUpdateProximityStateMachine(::SGAMEDATA * pGame, ::UNIT *
             do {
               const UNIT_TYPE eTargetType = GetTypeInline(pTarget);
               const eD2PlayerAnimMode eTargetMode = GetAnimModeInline(pTarget);
-              if (eTargetType == UNIT_PLAYER && eTargetMode != eD2PlayerAnimMode_ns::Dead && D2Common::Collision::GetCollisionDistance(pUnit, pTarget) <= 0) {
+              if (eTargetType == UNIT_PLAYER && eTargetMode != PMODE_DEAD && D2Common::Collision::GetCollisionDistance(pUnit, pTarget) <= 0) {
                 if (bArmed) {
                   Monster::AI::CalcCounterAttackDamage(pGame, pUnit, pTarget, 0);
                   bDamageTriggered = 1;
@@ -635,7 +635,7 @@ void __fastcall ObjmodeUpdateProximityStateMachine(::SGAMEDATA * pGame, ::UNIT *
           if (bArmed) {
             if (bDamageTriggered == 1) {
               pUnit->uTypeData.pUnitDataObject->nShrineId = 2;
-              D2Common::Units::ChangeAnimMode(pUnit, eD2ObjectAnimMode_ns::Operating);
+              D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_OPERATING);
             } else {
               pUnit->uTypeData.pUnitDataObject->nShrineId = 0;
             }
@@ -647,8 +647,8 @@ void __fastcall ObjmodeUpdateProximityStateMachine(::SGAMEDATA * pGame, ::UNIT *
         }
 
       case 2:
-        if (eAnimMode != eD2ObjectAnimMode_ns::Neutral) {
-          D2Common::Units::ChangeAnimMode(pUnit, eD2ObjectAnimMode_ns::Neutral);
+        if (eAnimMode != OBJECT_MODE_NEUTRAL) {
+          D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_NEUTRAL);
           pUnit->uTypeData.pUnitDataObject->nShrineId = 0;
         }
         GAME::Event::SetEvent(pGame, pUnit, 3, pGame->dwGameFrame + 0xf, 0, 0);
@@ -672,7 +672,7 @@ void __fastcall SendStateToClient(::UNIT * pUnit, SCLIENT * pClient) {
     if (bySubClass) {
       if (bySubClass & 4) {
         GAME::SCmd::SendSetWarpDest(pClient, pUnit);
-      } else if (UnitGetMode(pUnit) == Operating && bySubClass & 1) {
+      } else if (UnitGetMode(pUnit) == OBJECT_MODE_OPERATING && bySubClass & 1) {
         D2ShrinesTxt* pShrinesTxt = D2Common::Units::GetShrineTxtRecordFromObject(pUnit);
         uint8_t nCode = 0;
         if (pShrinesTxt) {
@@ -817,7 +817,7 @@ BOOL __fastcall OperateFuncUseTeleportPad(D2ObjectOperateFnArg * pOperation) {
 BOOL __fastcall OperateFuncExplodingTrap(D2ObjectOperateFnArg * pOperation) {
     D2ObjectsTxt* pObjectTxt;
     ::UNIT* pUnit = pOperation->sArg.hObject;
-    if (!pUnit || UnitGetMode(pUnit) == Death) {
+    if (!pUnit || UnitGetMode(pUnit) == MMODE_DEATH) {
       ::SGAMEDATA* pGame;
       Monster::AI::CalcCounterAttackDamage(pOperation->sArg.pGame, pUnit, pOperation->hPlayer, 0);
       Monster::AI::CalcCounterAttackDamage(pOperation->sArg.pGame, pOperation->sArg.hObject, pOperation->hPlayer, 1);
@@ -845,35 +845,35 @@ BOOL __fastcall OperateFuncToggleDoor(D2ObjectOperateFnArg * pOperation) {
     }
 
     switch (eAnimMode) {
-      case Special4:
+      case OBJECT_MODE_SPECIAL3:
         if (!ITEMS::ItemMode::ConsumeKey(pOperation->sArg.pGame, pOperation->hPlayer)) {
           UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->hPlayer, 0x16, pOperation->hPlayer);
           return 1;
         }
         // fall through
-      case eD2ObjectAnimMode_ns::Neutral:
+      case OBJECT_MODE_NEUTRAL:
         D2Common::Units::RemoveCollisionVector(pOperation->sArg.hObject);
-        D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, Opened);
+        D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, OBJECT_MODE_OPENED);
         pOperation->sArg.hObject->dwTickCount = dwTickNow;
         return 1;
 
-      case Opened:
-      case Special3:
+      case OBJECT_MODE_OPENED:
+      case OBJECT_MODE_SPECIAL2:
         if (!D2Common::Collision::CheckCollisionVector(pRoom, ptCoords.x, ptCoords.y, nSizeX, nSizeY, 0x8180)) {
           D2Common::Units::BlockCollisionPath(pOperation->sArg.hObject, pRoom, ptCoords.x, ptCoords.y);
-          D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, eD2ObjectAnimMode_ns::Neutral);
+          D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, OBJECT_MODE_NEUTRAL);
           pOperation->sArg.hObject->dwTickCount = dwTickNow;
           return 1;
         }
 
         if (!D2Common::Collision::CheckCollisionVector(pRoom, ptCoords.x, ptCoords.y, nSizeX, nSizeY, 0x8000)) {
-          if (eAnimMode != Special3) {
-            D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, Special3);
+          if (eAnimMode != OBJECT_MODE_SPECIAL2) {
+            D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, OBJECT_MODE_SPECIAL2);
             pOperation->sArg.hObject->dwTickCount = dwTickNow;
             break;
           }
         } else {
-          D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, Special2);
+          D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, OBJECT_MODE_SPECIAL1);
           pOperation->sArg.hObject->dwTickCount = dwTickNow;
           return 1;
         }
@@ -893,18 +893,18 @@ BOOL __fastcall OperateFuncUseStairway(D2ObjectOperateFnArg * pOperation) {
     D2Common::Units::GetUnitSizeY(pOperation->sArg.hObject);
     ::UNIT* pUnit = pOperation->sArg.hObject;
     if (!pUnit) {
-      eAnimMode = eD2ObjectAnimMode_ns::Neutral;
+      eAnimMode = OBJECT_MODE_NEUTRAL;
     } else {
       eAnimMode = UnitGetMode(pUnit);
     }
 
     switch (eAnimMode) {
-      case eD2ObjectAnimMode_ns::Neutral:
+      case OBJECT_MODE_NEUTRAL:
         {
           D2Common::Units::ChangeAnimMode(pUnit, 2);
           break;
         }
-      case Opened:
+      case OBJECT_MODE_OPENED:
         {
           pRoom = D2Common::Units::UnitGetRoom(pUnit);
           pUnit = pRoom->pUnitList;
@@ -948,13 +948,13 @@ BOOL __fastcall OperateFuncUseWaygate(D2ObjectOperateFnArg * pOperation) {
     ::UNIT* pWarpUnit;
     pWarpUnit = pOperation->sArg.hObject;
     if (!pWarpUnit) {
-      eAnimMode = eD2ObjectAnimMode_ns::Neutral;
+      eAnimMode = OBJECT_MODE_NEUTRAL;
     } else {
       eAnimMode = UnitGetMode(pWarpUnit);
     }
 
     switch (eAnimMode) {
-      case eD2ObjectAnimMode_ns::Neutral:
+      case OBJECT_MODE_NEUTRAL:
         {
           D2Common::Units::ChangeAnimMode(pWarpUnit, 1);
           pObjectTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(pOperation->nObjectClassId);
@@ -962,7 +962,7 @@ BOOL __fastcall OperateFuncUseWaygate(D2ObjectOperateFnArg * pOperation) {
           GAME::Event::SetEvent(pGame, pOperation->sArg.hObject, 1, (pObjectTxt->FrameCnt[1] >> 8) + 1 + pGame->dwGameFrame, 0, 0);
           break;
         }
-      case Opened:
+      case OBJECT_MODE_OPENED:
         {
           for (pWarpUnit = pRoom->pUnitList; pWarpUnit; pWarpUnit = pWarpUnit->ptRoomNext) {
             if (GetTypeInline(pWarpUnit) == UNIT_ROOMTILE) {
@@ -1011,7 +1011,7 @@ BOOL __fastcall OperateFuncOpenTimedDoor(D2ObjectOperateFnArg * pOperation) {
     DWORD dwTickNow = GetTickCount();
     ::UNIT* pVictimUnit2 = pOperation->sArg.hObject;
     if (!pVictimUnit2) {
-      eAnimMode = eD2ObjectAnimMode_ns::Neutral;
+      eAnimMode = OBJECT_MODE_NEUTRAL;
     } else {
       eAnimMode = UnitGetMode(pVictimUnit2);
     }
@@ -1021,7 +1021,7 @@ BOOL __fastcall OperateFuncOpenTimedDoor(D2ObjectOperateFnArg * pOperation) {
 
     D2ObjectsTxt* pObjectTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(pOperation->nObjectClassId);
     switch (eAnimMode) {
-      case eD2ObjectAnimMode_ns::Neutral:
+      case OBJECT_MODE_NEUTRAL:
         {
           D2Common::Units::RemoveCollisionVector(pOperation->sArg.hObject);
           D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, 1);
@@ -1030,7 +1030,7 @@ BOOL __fastcall OperateFuncOpenTimedDoor(D2ObjectOperateFnArg * pOperation) {
           GAME::Event::SetEvent(pGame, pOperation->sArg.hObject, 1, (pObjectTxt->FrameCnt[1] >> 8) + 1 + pGame->dwGameFrame, 0, 0);
           break;
         }
-      case Opened:
+      case OBJECT_MODE_OPENED:
         {
           D2Common::Units::BlockCollisionPath(pOperation->sArg.hObject, pRoom, ptCoords.x, ptCoords.y);
           D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, 0);
@@ -1062,10 +1062,10 @@ BOOL __fastcall OperateFuncUseStairAlias(D2ObjectOperateFnArg * pOperation) {
 // Object operate-fn for breakable containers (barrels, chests that shatter). Returns 1 early if the object is alive (not in Death mode). Otherwise marks the object updated, removes its collision, clears or sets UNITFLAG_TARGETABLE based on the txt Selectable flag for the current anim mode, and if Mode[2] is set schedules the opening animation frame event. Always returns 1.
 // 1.14d mac: 001f285e
 BOOL __fastcall OperateFuncOpenSlimeDoor(D2ObjectOperateFnArg * pOperation) {
-    if (!pOperation->sArg.hObject || UnitGetMode(pOperation->sArg.hObject) == Death) {
+    if (!pOperation->sArg.hObject || UnitGetMode(pOperation->sArg.hObject) == MMODE_DEATH) {
       D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, 1);
       D2Common::Units::RemoveCollisionVector(pOperation->sArg.hObject);
-      const eD2ObjectAnimMode eAnimMode = !pOperation->sArg.hObject ? eD2ObjectAnimMode_ns::Neutral : (eD2ObjectAnimMode)UnitGetMode(pOperation->sArg.hObject);
+      const eD2ObjectAnimMode eAnimMode = !pOperation->sArg.hObject ? OBJECT_MODE_NEUTRAL : (eD2ObjectAnimMode)UnitGetMode(pOperation->sArg.hObject);
       const int bSelectable = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(pOperation->nObjectClassId)->Selectable[eAnimMode];
       ::UNIT* pVictimUnit = pOperation->sArg.hObject;
       if (pVictimUnit) {
@@ -1144,7 +1144,7 @@ void __fastcall ObjmodeSpawnRandomMonsters(::SGAMEDATA * pGame, ::UNIT * pUnit) 
     }
 
     for (int i = 0; i < nSpawnCount; i++) {
-      sObjmodeSpawnMonsterFromObject(&sOperation.sArg, nMonClassId, eD2MonsterAnimMode_ns::Skill1);
+      sObjmodeSpawnMonsterFromObject(&sOperation.sArg, nMonClassId, MMODE_SKILL1);
     }
 }
 
@@ -1174,7 +1174,7 @@ static void sObjmodeSpawnMonsterAtObject(::SGAMEDATA * pGame, ::UNIT * pUnit, ui
     ROOM* pFreeRoom;
     D2Common::Units::GetCoords(pUnit, &ptCoords);
     int16_t wSpawnMode = 0x88;
-    eD2MonsterAnimMode eSpawnAnimMode = eD2MonsterAnimMode_ns::Neutral;
+    eD2MonsterAnimMode eSpawnAnimMode = MMODE_NEUTRAL;
     LONG nX = ptCoords.x;
     LONG nY = ptCoords.y;
     uint32_t nMonClassId = nClassId;
@@ -1189,7 +1189,7 @@ static void sObjmodeSpawnMonsterAtObject(::SGAMEDATA * pGame, ::UNIT * pUnit, ui
       return;
     }
 
-    Monster::Create::SpawnMonsterAtRoomPos(pGame, pFreeRoom, ptCoords.x, ptCoords.y, nClassId, eD2MonsterAnimMode_ns::Neutral, 3, 8);
+    Monster::Create::SpawnMonsterAtRoomPos(pGame, pFreeRoom, ptCoords.x, ptCoords.y, nClassId, MMODE_NEUTRAL, 3, 8);
 }
 
 // 1.14d mac: 001f3716
@@ -1268,7 +1268,7 @@ BOOL __fastcall OperateFuncUseObelisk(D2ObjectOperateFnArg * pOperation) {
     ::UNIT* pNpc = UNIT::SUnit::GetInteractedNpc(pOperation->sArg.pGame, pOperation->hPlayer);
     SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pOperation->hPlayer, ".\\OBJECTS\\ObjMode.cpp", 0x6ec);
     ::UNIT* pVictimUnit = pOperation->sArg.hObject;
-    if (!pVictimUnit || UnitGetMode(pVictimUnit) == Death) {
+    if (!pVictimUnit || UnitGetMode(pVictimUnit) == MMODE_DEATH) {
       int32_t nTradeTick;
       nTradeTick = PLAYER::Player::GetPlayerTradeTickOrBusy(pOperation->hPlayer);
       if (nTradeTick != 1) {
@@ -1300,7 +1300,7 @@ BOOL __fastcall OperateFuncUseObelisk(D2ObjectOperateFnArg * pOperation) {
         sPacket.nUIType = '\0';
         GAME::SCmd::SendItemAccept(pClient, &sPacket);
       }
-    } else if (UnitGetMode(pVictimUnit) == eD2PlayerAnimMode_ns::Run && pNpc == pVictimUnit) {
+    } else if (UnitGetMode(pVictimUnit) == PMODE_RUN && pNpc == pVictimUnit) {
       UNIT::SUnit::ClearInteractInfo(pOperation->hPlayer);
       D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, 1);
       return 1;
@@ -1318,7 +1318,7 @@ uint32_t __fastcall UnitIsAlive(::UNIT * pUnit, D2UnitFindArgStrc * pUnitFindArg
       if (D2Common::Monsters::MONSTERS::CheckIfMonsterIsDead(pUnit)) {
         bAlive = 0;
       }
-    } else if (UnitGetType(pUnit) != UNIT_PLAYER || UnitGetMode(pUnit) == Death || UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Dead) {
+    } else if (UnitGetType(pUnit) != UNIT_PLAYER || UnitGetMode(pUnit) == MMODE_DEATH || UnitGetMode(pUnit) == PMODE_DEAD) {
       bAlive = 0;
     }
     return bAlive;
@@ -1351,7 +1351,7 @@ uint32_t __fastcall CanTargetMonster(::UNIT * pUnit, ::UNIT * pUnit2) {
     if (_bIsAlly) {
       return 0;
     }
-    if (!(UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Neutral || UnitGetMode(pUnit) == Walk)) {
+    if (!(UnitGetMode(pUnit) == PMODE_NEUTRAL || UnitGetMode(pUnit) == MMODE_WALK)) {
       return 0;
     }
 
@@ -2182,7 +2182,7 @@ BOOL __fastcall OperateFuncActivateShrine(D2ObjectOperateFnArg * pOperation) {
     if (pShrineObject->uTypeData.pUnitDataObject->nActivatingPlayerGUID) {
       return 0;
     }
-    if (UnitGetMode(pShrineObject) != Death) {
+    if (UnitGetMode(pShrineObject) != MMODE_DEATH) {
       return 0;
     }
     if (!pPlayer) {
@@ -2244,7 +2244,7 @@ BOOL __fastcall OperateFuncActivateShrine(D2ObjectOperateFnArg * pOperation) {
       pGame = pOperation->sArg.pGame;
       GAME::Event::SetEvent(pGame, pShrineObject, 5, (uint32_t)pTxtShrines_lcl->nResetTimeInMins * 0x4b0 + 1 + pGame->dwGameFrame, 0, 0);
     }
-    if (UnitGetMode(pShrineObject) == eD2PlayerAnimMode_ns::Neutral) {
+    if (UnitGetMode(pShrineObject) == PMODE_NEUTRAL) {
       pTxtObjects = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(pOperation->nObjectClassId);
       if (!pTxtObjects->CycleAnim[1] && pTxtObjects->Mode[2]) {
         pGame = pOperation->sArg.pGame;
@@ -2258,7 +2258,7 @@ BOOL __fastcall OperateFuncActivateShrine(D2ObjectOperateFnArg * pOperation) {
 // 1.14d mac: 001f2a10
 BOOL __fastcall OperateFuncSpawnRewardItem(D2ObjectOperateFnArg * pOperation) {
     ::UNIT* pUnit = pOperation->sArg.hObject;
-    if (!pUnit || UnitGetMode(pUnit) == Death) {
+    if (!pUnit || UnitGetMode(pUnit) == MMODE_DEATH) {
       int32_t nItemLevel;
       pOperation->sArg.hObject->dwDropItemCode = 0x2067656c;
       if (ITEMS::Items::Drop::RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.hObject, QUALITY_NORMAL, &nItemLevel, nullptr, -1, 0)) {
@@ -2277,7 +2277,7 @@ BOOL __fastcall OperateFuncSpawnRewardItem(D2ObjectOperateFnArg * pOperation) {
 // 1.14d mac: 001f3020
 BOOL __fastcall OperateFuncTimedDestructible(D2ObjectOperateFnArg * pOperation) {
     ::UNIT* pUnit = pOperation->sArg.hObject;
-    if (!(!pUnit || UnitGetMode(pUnit) == Death)) {
+    if (!(!pUnit || UnitGetMode(pUnit) == MMODE_DEATH)) {
       return 1;
     }
 
@@ -2310,7 +2310,7 @@ BOOL __fastcall OperateFuncTimedDestructible(D2ObjectOperateFnArg * pOperation) 
 BOOL __fastcall OperateFuncOpenSecretDoor(D2ObjectOperateFnArg * pOperation) {
     D2ObjectsTxt* pTxtObjects;
     ::UNIT* pUnit = pOperation->sArg.hObject;
-    if (!pUnit || UnitGetMode(pUnit) == Death) {
+    if (!pUnit || UnitGetMode(pUnit) == MMODE_DEATH) {
       ::SGAMEDATA* pGame;
       D2Common::Units::ChangeAnimMode(pUnit, 1);
       pUnit = pOperation->sArg.hObject;
@@ -2334,7 +2334,7 @@ BOOL __fastcall OperateFuncSearchBookshelf(D2ObjectOperateFnArg * pOperation) {
     int32_t nDropArg;
     uint32_t seedNext;
     ::UNIT* pUnit = pOperation->sArg.hObject;
-    if (!pUnit || UnitGetMode(pUnit) == Death) {
+    if (!pUnit || UnitGetMode(pUnit) == MMODE_DEATH) {
       D2Common::Units::ChangeAnimMode(pUnit, 2);
       pUnit = pOperation->sArg.hObject;
       if (pUnit) {
@@ -2371,7 +2371,7 @@ BOOL __fastcall OperateFuncSpawnArmorDrop(D2ObjectOperateFnArg * pOperation) {
     int32_t nPlayerGUID;
     POINT* pPtPos;
     ::UNIT* pUnit = pOperation->sArg.hObject;
-    if (!pUnit || UnitGetMode(pUnit) == Death) {
+    if (!pUnit || UnitGetMode(pUnit) == MMODE_DEATH) {
       POINT ptPos;
       D2Common::Units::GetCoords(pUnit, &ptPos);
       pUnit = 0;
@@ -2396,7 +2396,7 @@ BOOL __fastcall OperateFuncSpawnWeaponDrop(D2ObjectOperateFnArg * pOperation) {
     int32_t nPlayerGUID;
     POINT* pPtPos;
     ::UNIT* pUnit = pOperation->sArg.hObject;
-    if (!pUnit || UnitGetMode(pUnit) == Death) {
+    if (!pUnit || UnitGetMode(pUnit) == MMODE_DEATH) {
       D2Common::Units::GetCoords(pUnit, &ptPos);
       pUnit = 0;
       nDropLevel = 0;
@@ -2423,15 +2423,15 @@ static int sObjmodeApplyCounterAttackToNearbyUnits(D2ObjectOperateFnArg * ppGame
       const uint32_t nAnimMode = GetAnimModeInline(pTarget);
       if (pTarget != ppGame->sArg.hObject && eUnitType != UNIT_ROOMTILE) {
         if (eUnitType == UNIT_PLAYER) {
-          if (nAnimMode != eD2PlayerAnimMode_ns::Dead && D2Common::Collision::IsUnitInRange(pTarget, (int*)&ptPos.x, 3)) {
+          if (nAnimMode != PMODE_DEAD && D2Common::Collision::IsUnitInRange(pTarget, (int*)&ptPos.x, 3)) {
             Monster::AI::CalcCounterAttackDamage(ppGame->sArg.pGame, ppGame->sArg.hObject, pTarget, 0);
           }
         } else if (eUnitType == UNIT_MONSTER) {
-          if (nAnimMode != eD2MonsterAnimMode_ns::Dead && D2Common::Collision::IsUnitInRange(pTarget, (int*)&ptPos.x, 3)) {
+          if (nAnimMode != MMODE_DEAD && D2Common::Collision::IsUnitInRange(pTarget, (int*)&ptPos.x, 3)) {
             Monster::AI::CalcCounterAttackDamage(ppGame->sArg.pGame, ppGame->sArg.hObject, pTarget, 0);
           }
         } else if (eUnitType == UNIT_OBJECT) {
-          if (GetClassIdInline(pTarget) == 0xb && GetAnimModeInline(pTarget) == eD2ObjectAnimMode_ns::Neutral && D2Common::Collision::GetCollisionDistance(ppGame->sArg.hObject, pTarget) <= 2) {
+          if (GetClassIdInline(pTarget) == 0xb && GetAnimModeInline(pTarget) == OBJECT_MODE_NEUTRAL && D2Common::Collision::GetCollisionDistance(ppGame->sArg.hObject, pTarget) <= 2) {
             sOperation.sArg.hObject = pTarget;
             OperateFuncDetonateExplosiveBarrel(&sOperation);
           }
@@ -2447,7 +2447,7 @@ BOOL __fastcall OperateFuncDetonateExplosiveBarrel(D2ObjectOperateFnArg * pOpera
     ::SGAMEDATA* pGame;
     D2ObjectsTxt* pTxtObjects;
     ::UNIT* pUnit = pOperation->sArg.hObject;
-    if (!pUnit || UnitGetMode(pUnit) == Death) {
+    if (!pUnit || UnitGetMode(pUnit) == MMODE_DEATH) {
       D2Common::Units::ChangeAnimMode(pUnit, 1);
       pUnit = pOperation->sArg.hObject;
       if (pUnit) {
@@ -2469,18 +2469,18 @@ BOOL __fastcall OperateFuncActivateSimple(D2ObjectOperateFnArg * pOperation) {
     eD2ObjectAnimMode eAnimMode;
     ::UNIT* pUnit = pOperation->sArg.hObject;
     if (!pUnit) {
-      eAnimMode = eD2ObjectAnimMode_ns::Neutral;
+      eAnimMode = OBJECT_MODE_NEUTRAL;
     } else {
       eAnimMode = UnitGetMode(pUnit);
     }
 
     switch (eAnimMode) {
-      case eD2ObjectAnimMode_ns::Neutral:
+      case OBJECT_MODE_NEUTRAL:
         {
           D2Common::Units::ChangeAnimMode(pUnit, 1);
           break;
         }
-      case Operating:
+      case OBJECT_MODE_OPERATING:
         {
           D2Common::Units::ChangeAnimMode(pUnit, 0);
           return 0;
@@ -2493,13 +2493,13 @@ BOOL __fastcall OperateFuncActivateSimple(D2ObjectOperateFnArg * pOperation) {
 // 1.14d mac: 001f1728
 BOOL __fastcall OperateFuncUnknown1(D2ObjectOperateFnArg * pOperation) {
     ::UNIT* pUnit = pOperation->sArg.hObject;
-    if (!pUnit || UnitGetMode(pUnit) == Death) {
+    if (!pUnit || UnitGetMode(pUnit) == MMODE_DEATH) {
       D2Common::Units::ChangeAnimMode(pUnit, 1);
       pUnit = pOperation->sArg.hObject;
       if (pUnit) {
         pUnit->eUnitFlags &= ~UNITFLAG_TARGETABLE;
       }
-    } else if ((uint32_t)(UnitGetMode(pUnit) - eD2PlayerAnimMode_ns::Neutral) <= 1) {
+    } else if ((uint32_t)(UnitGetMode(pUnit) - PMODE_NEUTRAL) <= 1) {
       D2Common::Units::ChangeAnimMode(pUnit, 0);
       return 1;
     }
@@ -2588,21 +2588,21 @@ void __fastcall UpdateCollisionOnModeChange(::SGAMEDATA * pGame, ::UNIT * pPlaye
     uint32_t nVectorY = D2Common::Units::GetUnitSizeY(pObject);
     eD2ObjectAnimMode eAnimMode = UnitGetMode(pObject);
     switch (eAnimMode) {
-      case eD2ObjectAnimMode_ns::Neutral:
+      case OBJECT_MODE_NEUTRAL:
         {
           D2Common::Collision::CheckCollisionVector(pRoom, ptPos.x, ptPos.y, nVectorX, nVectorY, 0x8180);
           break;
         }
-      case Opened:
-        case Special3:
+      case OBJECT_MODE_OPENED:
+        case OBJECT_MODE_SPECIAL2:
           {
             wCollisionResult = D2Common::Collision::CheckCollisionVector(pRoom, ptPos.x, ptPos.y, nVectorX, nVectorY, 0x8180);
             if (wCollisionResult == COLBIT_NONE) {
-              if (eAnimMode != Opened) {
+              if (eAnimMode != OBJECT_MODE_OPENED) {
                 D2Common::Units::ChangeAnimMode(pObject, 2);
                 return;
               }
-            } else if (eAnimMode != Special3) {
+            } else if (eAnimMode != OBJECT_MODE_SPECIAL2) {
               D2Common::Units::ChangeAnimMode(pObject, 5);
               return;
             }
@@ -2618,7 +2618,7 @@ BOOL __fastcall OperateFuncA2Q4ArcaneSanctuaryPortal(D2ObjectOperateFnArg * pOpe
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pOperation->sArg.hObject);
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     ::UNIT* pUnit = pOperation->sArg.hObject;
-    if (GetAnimModeInline(pUnit) == Death) {
+    if (GetAnimModeInline(pUnit) == MMODE_DEATH) {
       D2Common::Units::ChangeAnimMode(pUnit, 1);
       D2ObjectsTxt* pTxtObjects = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(pOperation->nObjectClassId);
       ::SGAMEDATA* pGame = pOperation->sArg.pGame;
@@ -2644,7 +2644,7 @@ BOOL __fastcall OperateFuncPortalToAct4(D2ObjectOperateFnArg * pOperation) {
     int32_t nWaypointId;
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pOperation->sArg.hObject);
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    if (GetAnimModeInline(pOperation->sArg.hObject) == Death) {
+    if (GetAnimModeInline(pOperation->sArg.hObject) == MMODE_DEATH) {
       return 0;
     }
 
@@ -2805,7 +2805,7 @@ BOOL __fastcall OperateFuncPortal(D2ObjectOperateFnArg * pObjectParam) {
         UNIT::SUnit::FreeServerUnit(pObjectParam->sArg.pGame, pPairedPortal);
         D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(pRoom, 1);
       }
-    } else if (pObjectParam->sArg.hObject && UnitGetMode(pObjectParam->sArg.hObject) == Operating) {
+    } else if (pObjectParam->sArg.hObject && UnitGetMode(pObjectParam->sArg.hObject) == OBJECT_MODE_OPERATING) {
       D2ObjectsTxt* pTxtObjects = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine((uint16_t)nPortalClassId);
       GAME::Event::SetEvent(pObjectParam->sArg.pGame, pObjectParam->sArg.hObject, 1, (pTxtObjects->FrameCnt[1] >> 8) + pObjectParam->sArg.pGame->dwGameFrame + 1, 0, 0);
     }
@@ -2888,11 +2888,11 @@ BOOL __fastcall OperateFuncActivateWaypoint(D2ObjectOperateFnArg * pOperation) {
       D2Common::Waypoints::EnableWaypoint(pWaypoint, nWaypointId[0]);
     }
 
-    if (GetAnimModeInline(pOperation->sArg.hObject) == eD2ObjectAnimMode_ns::Neutral) {
-      D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, eD2ObjectAnimMode_ns::Operating);
+    if (GetAnimModeInline(pOperation->sArg.hObject) == OBJECT_MODE_NEUTRAL) {
+      D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, OBJECT_MODE_OPERATING);
       D2ObjectsTxt* pTxtObjects = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(pOperation->nObjectClassId);
       GAME::Event::SetEvent(pOperation->sArg.pGame, pOperation->sArg.hObject, UNITEVENTCALLBACK_ENDANIM, (pTxtObjects->FrameCnt[1] >> 8) + pOperation->sArg.pGame->dwGameFrame + 1, 0, 0);
-    } else if (GetAnimModeInline(pOperation->sArg.hObject) == eD2ObjectAnimMode_ns::Opened || GetAnimModeInline(pOperation->sArg.hObject) == eD2ObjectAnimMode_ns::Operating) {
+    } else if (GetAnimModeInline(pOperation->sArg.hObject) == OBJECT_MODE_OPENED || GetAnimModeInline(pOperation->sArg.hObject) == OBJECT_MODE_OPERATING) {
       if (!PLAYER::Player::GetPlayerTradeTickOrBusy(pOperation->hPlayer)) {
         D2SCmdWaypointListStrc sPacket;
         sPacket.nPacketId = 0x63;
@@ -3178,7 +3178,7 @@ int __fastcall ReceiveItemToObject(::SGAMEDATA * pGame, DWORD dwPlayerGUID, DWOR
       const int nObjectMode = UnitGetMode(pObject);
       switch (nAction) {
         case 2:
-          if (nObjectMode == eD2ObjectAnimMode_ns::Special1) {
+          if (nObjectMode == OBJECT_MODE_SPECIAL0) {
             sPacket.nUIType = 1;
             GAME::SCmd::SendItemAccept(pClient, &sPacket);
             D2Common::Units::ChangeAnimMode(pObject, 0);
@@ -3597,7 +3597,7 @@ void __fastcall KillUnit(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     eD2ObjectAnimMode eObjMode;
     D2ObjectOperateFnArg sOperation;
     if (!pUnit) {
-      eObjMode = eD2ObjectAnimMode_ns::Neutral;
+      eObjMode = OBJECT_MODE_NEUTRAL;
       nClassId = -1;
     } else {
       eObjMode = UnitGetMode(pUnit);
@@ -3606,12 +3606,12 @@ void __fastcall KillUnit(::SGAMEDATA * pGame, ::UNIT * pUnit) {
 
     D2ObjectsTxt* pTxtObjects = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(nClassId);
     switch (eObjMode) {
-      case Operating:
+      case OBJECT_MODE_OPERATING:
         {
           GAME::Event::SetEvent(pGame, pUnit, 9, pGame->dwGameFrame + 10, 0, 0);
           break;
         }
-      case Opened:
+      case OBJECT_MODE_OPENED:
         {
           byHitCount = pUnit->uTypeData.pUnitDataObject->nShrineId + 1;
           pUnit->uTypeData.pUnitDataObject->nShrineId = byHitCount;
@@ -3638,7 +3638,7 @@ void __fastcall KillUnit(::SGAMEDATA * pGame, ::UNIT * pUnit) {
           GAME::Event::SetEvent(pGame, pUnit, 9, pGame->dwGameFrame + 0x19, 0, 0);
           return;
         }
-      case Special1:
+      case OBJECT_MODE_SPECIAL0:
         {
           D2Common::Units::ChangeAnimMode(pUnit, 4);
           return;
@@ -3652,7 +3652,7 @@ void __fastcall MissleKilled(D2ObjectOperateFnArg * pKill) {
     POINT ptPos;
     int32_t nDropArg;
     ::UNIT* pVictim = pKill->sArg.hObject;
-    if (pVictim && UnitGetMode(pVictim) != Death) {
+    if (pVictim && UnitGetMode(pVictim) != MMODE_DEATH) {
       return;
     }
 
@@ -3701,7 +3701,7 @@ void __fastcall MissleKilled(D2ObjectOperateFnArg * pKill) {
 // @sourcefile .\OBJECTS\ObjMode.cpp
 // 1.14d mac: 001f0c8c
 BOOL __fastcall OperateFuncOpenSparklyChest(D2ObjectOperateFnArg * pOperation) {
-    if (GetAnimModeInline(pOperation->sArg.hObject) != eD2ObjectAnimMode_ns::Neutral) {
+    if (GetAnimModeInline(pOperation->sArg.hObject) != OBJECT_MODE_NEUTRAL) {
       return 1;
     }
 
@@ -3864,10 +3864,10 @@ default_drops:
 
 finish:
     if (pTxtObjects->Mode[1]) {
-      D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, Operating);
+      D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, OBJECT_MODE_OPERATING);
       GAME::Event::SetEvent(pOperation->sArg.pGame, pOperation->sArg.hObject, 1, (pTxtObjects->FrameCnt[1] >> 8) + pOperation->sArg.pGame->dwGameFrame + 1, 0, 0);
     } else {
-      D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, Opened);
+      D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, OBJECT_MODE_OPENED);
     }
 
     ::UNIT* pChest = pOperation->sArg.hObject;
@@ -3894,7 +3894,7 @@ BOOL __fastcall OperateFuncOpenChestSpawnMonster(D2ObjectOperateFnArg * pOperati
     D2SeedStrc* pSeed;
     uint32_t sNewSeed;
     ::UNIT* pVictimUnit = pOperation->sArg.hObject;
-    if (!pVictimUnit || UnitGetMode(pVictimUnit) == Death) {
+    if (!pVictimUnit || UnitGetMode(pVictimUnit) == MMODE_DEATH) {
       ::SGAMEDATA* pGame;
       ppDropResult = RollChestDrops(pOperation, QUALITY_INVALID);
       if (ppDropResult) {
@@ -3913,7 +3913,7 @@ BOOL __fastcall OperateFuncOpenChestSpawnMonster(D2ObjectOperateFnArg * pOperati
         sNewSeed = D2_SeedRoll(pSeed);
         if (sNewSeed % 10000 & -8192) {
           nObjectHandleResult = ObjectsRgn::GetTrapMonsterClassId(&pOperation->sArg);
-          sObjmodeSpawnMonsterFromObject(&pOperation->sArg, nObjectHandleResult, eD2MonsterAnimMode_ns::Skill1);
+          sObjmodeSpawnMonsterFromObject(&pOperation->sArg, nObjectHandleResult, MMODE_SKILL1);
         }
         if (!pTxtObjects->HasCollision[1]) {
           D2Common::Units::RemoveCollisionVector(pOperation->sArg.hObject);
@@ -3930,7 +3930,7 @@ BOOL __fastcall OperateFuncOpenChestSpawnMonster(D2ObjectOperateFnArg * pOperati
 // 1.14d mac: 001f3269
 BOOL __fastcall OperateFuncOpenBossChestSpawnUniques(D2ObjectOperateFnArg * pOperation) {
     ::UNIT* pVictim = pOperation->sArg.hObject;
-    if (!(!pVictim || UnitGetMode(pVictim) == Death)) {
+    if (!(!pVictim || UnitGetMode(pVictim) == MMODE_DEATH)) {
       return 1;
     }
 
@@ -3992,7 +3992,7 @@ BOOL __fastcall OperateFuncOpenChestNoMonster(D2ObjectOperateFnArg * pOperation)
     D2SeedStrc* pSeedPtr;
     uint32_t seedNext;
     ::UNIT* pUnit = pOperation->sArg.hObject;
-    if (!pUnit || UnitGetMode(pUnit) == Death) {
+    if (!pUnit || UnitGetMode(pUnit) == MMODE_DEATH) {
       ::SGAMEDATA* pGame;
       pRoom = D2Common::Units::UnitGetRoom(pUnit);
       D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
@@ -4025,7 +4025,7 @@ BOOL __fastcall OperateFuncOpenContainer(D2ObjectOperateFnArg * pOperation) {
     ROOM* pRoom;
     D2ObjectsTxt* pTxtObjects;
     ::UNIT* pVictim = pOperation->sArg.hObject;
-    if (!pVictim || UnitGetMode(pVictim) == Death) {
+    if (!pVictim || UnitGetMode(pVictim) == MMODE_DEATH) {
       ::SGAMEDATA* pGame;
       RollChestDrops(pOperation, QUALITY_INVALID);
       pRoom = D2Common::Units::UnitGetRoom(pOperation->sArg.hObject);
@@ -4073,7 +4073,7 @@ BOOL __fastcall OperateFuncOpenTrapChestSkillTrigger(D2ObjectOperateFnArg * pOpe
     uint32_t newSeed;
     D2SeedStrc* pSeedPtr;
     ::UNIT* pUnit = pOperation->sArg.hObject;
-    if (!pUnit || UnitGetMode(pUnit) == Death) {
+    if (!pUnit || UnitGetMode(pUnit) == MMODE_DEATH) {
       ::SGAMEDATA* pGame;
       pRoom = D2Common::Units::UnitGetRoom(pUnit);
       D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
@@ -4106,7 +4106,7 @@ BOOL __fastcall OperateFuncOpenTrapChestSkillTrigger(D2ObjectOperateFnArg * pOpe
       newSeed = D2_SeedRoll(pSeedPtr);
       if (newSeed % 10000 & -8192) {
         nObjectMode = ObjectsRgn::GetTrapMonsterClassId(&pOperation->sArg);
-        sObjmodeSpawnMonsterFromObject(&pOperation->sArg, nObjectMode, eD2MonsterAnimMode_ns::Skill1);
+        sObjmodeSpawnMonsterFromObject(&pOperation->sArg, nObjectMode, MMODE_SKILL1);
       }
 
       pSeedPtr = pOperation->pSeed;
@@ -4131,7 +4131,7 @@ BOOL __fastcall OperateFuncOpenUnlockedChest(D2ObjectOperateFnArg * pOperation) 
     ::SGAMEDATA* pGame;
     ::UNIT* pVictim;
     pVictim = pOperation->sArg.hObject;
-    if (pVictim && UnitGetMode(pVictim) != Death) {
+    if (pVictim && UnitGetMode(pVictim) != MMODE_DEATH) {
       return 0;
     }
 

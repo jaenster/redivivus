@@ -1012,7 +1012,7 @@ void __stdcall SetAnimSpeedForMonster(UNIT * pUnit) {
 
           int nVelocityPct = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_velocitypercent, 0);
           short int nBaseAnimSpeed;
-          if (UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Skill3) {
+          if (UnitGetMode(pUnit) == PMODE_SKILL3) {
             nBaseAnimSpeed = pMonStatsTxt->wRunAnimSpeed;
           } else {
             nBaseAnimSpeed = pMonStatsTxt->wWalkAnimSpeed;
@@ -1347,8 +1347,8 @@ static inline uint8_t * __stdcall sGetAnimTableEntry(int32_t nClassId, int32_t n
 // The monster modes an npc may speed up: walking and running.
 static inline BOOL IsWalkOrRunMode(int32_t nAnimMode) {
     switch (nAnimMode) {
-      case eD2MonsterAnimMode_ns::Walk:
-      case eD2MonsterAnimMode_ns::Run:
+      case MMODE_WALK:
+      case MMODE_RUN:
         return 1;
     }
 
@@ -1624,11 +1624,11 @@ int32_t __stdcall GetEventFrameInfo(UNIT * pUnit, int32_t nFrame) {
     BOOL bIsSequence = FALSE;
     switch (UnitGetType(pUnit)) {
       case UNIT_PLAYER:
-        if (UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Sequence) {
+        if (UnitGetMode(pUnit) == PMODE_SEQUENCE) {
           bIsSequence = TRUE;
         }
       case UNIT_MONSTER:
-        if (UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Skill2) {
+        if (UnitGetMode(pUnit) == PMODE_SKILL2) {
           break;
         }
         if (bIsSequence) {
@@ -2630,13 +2630,13 @@ BOOL __stdcall IsInMovingMode(UNIT * pUnit) {
       case UNIT_MONSTER:
         {
           switch (GetAnimModeInline(pUnit)) {
-            case Walk:
+            case MMODE_WALK:
 
-            case eD2PlayerAnimMode_ns::Skill3:
+            case PMODE_SKILL3:
               return 1;
-            case eD2PlayerAnimMode_ns::Attack2:
+            case PMODE_ATTACK2:
 
-            case eD2PlayerAnimMode_ns::Block:
+            case PMODE_BLOCK:
               nLine = DATATBLS::MonsterTbls::MonStatsGetBaseId(pUnit);
             nLine = DATATBLS::MonsterTbls::CheckClassId(nLine);
             return (uint32_t)(nLine == 0x6e);
@@ -3076,7 +3076,7 @@ BOOL __stdcall IsCorpseUseable(UNIT * pUnit) {
     if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return 0;
     }
-    if (UnitGetMode(pUnit) != Kick) {
+    if (UnitGetMode(pUnit) != PMODE_KICK) {
       return 0;
     }
 
@@ -3402,8 +3402,8 @@ uint32_t __stdcall GetFrameBonus(UNIT * pUnit) {
     }
 
     switch (nAnimMode) {
-      case eD2PlayerAnimMode_ns::Attack1:
-      case eD2PlayerAnimMode_ns::Attack2: {
+      case PMODE_ATTACK1:
+      case PMODE_ATTACK2: {
         UNIT* pWeapon = GetWeaponBySkill(pUnit, 1);
         uint16_t wAnimClass = 0;
         if (pWeapon) {
@@ -3411,8 +3411,8 @@ uint32_t __stdcall GetFrameBonus(UNIT * pUnit) {
         }
         return gaClassWeaponFrameBonus[wAnimClass * CLASS_COUNT + nClassId];
       }
-      case eD2PlayerAnimMode_ns::Skill3:
-      case eD2PlayerAnimMode_ns::Skill4:
+      case PMODE_SKILL3:
+      case PMODE_SKILL4:
         if (CanDualWield(pUnit)) {
           UNIT* pWeapon = GetWeaponBySkill(pUnit, 1);
           uint16_t wAnimClass = 0;
@@ -3634,12 +3634,12 @@ void __stdcall AdvanceAnimFrame(UNIT * pUnit) {
 static inline BOOL IsBlockMode(UNIT_TYPE eUnitType, int32_t nAnimMode) {
     switch (eUnitType) {
       case UNIT_PLAYER:
-        if (nAnimMode == eD2PlayerAnimMode_ns::Block) {
+        if (nAnimMode == PMODE_BLOCK) {
           return TRUE;
         }
         break;
       case UNIT_MONSTER:
-        if (nAnimMode == eD2MonsterAnimMode_ns::Block) {
+        if (nAnimMode == MMODE_BLOCK) {
           return TRUE;
         }
         break;
@@ -3650,12 +3650,12 @@ static inline BOOL IsBlockMode(UNIT_TYPE eUnitType, int32_t nAnimMode) {
 static inline BOOL IsGetHitMode(UNIT_TYPE eUnitType, int32_t nAnimMode) {
     switch (eUnitType) {
       case UNIT_PLAYER:
-        if (nAnimMode == eD2PlayerAnimMode_ns::GetHit) {
+        if (nAnimMode == PMODE_GETHIT) {
           return TRUE;
         }
         break;
       case UNIT_MONSTER:
-        if (nAnimMode == eD2MonsterAnimMode_ns::GetHit) {
+        if (nAnimMode == MMODE_GETHIT) {
           return TRUE;
         }
         break;
@@ -3666,12 +3666,12 @@ static inline BOOL IsGetHitMode(UNIT_TYPE eUnitType, int32_t nAnimMode) {
 static inline BOOL IsKnockbackMode(UNIT_TYPE eUnitType, int32_t nAnimMode) {
     switch (eUnitType) {
       case UNIT_PLAYER:
-        if (nAnimMode == eD2PlayerAnimMode_ns::KnockBack) {
+        if (nAnimMode == PMODE_KNOCKBACK) {
           return TRUE;
         }
         break;
       case UNIT_MONSTER:
-        if (nAnimMode == eD2MonsterAnimMode_ns::Knockback) {
+        if (nAnimMode == MMODE_KNOCKBACK) {
           return TRUE;
         }
         break;
@@ -3772,7 +3772,7 @@ void __stdcall UpdateAnimSpeed(UNIT * pUnit, char * szFile, int32_t nLine) {
         }
       }
 
-      if (UnitGetType(pUnit) == UNIT_PLAYER && UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Sequence) {
+      if (UnitGetType(pUnit) == UNIT_PLAYER && UnitGetMode(pUnit) == PMODE_SEQUENCE) {
         nRate -= 30;
       }
 
@@ -3925,7 +3925,7 @@ int32_t __stdcall ChangeAnimMode(UNIT * pUnit, int32_t nMode) {
         InitAnimMode(pUnit);
         return 1;
       }
-      if (UnitGetType(pUnit) != UNIT_MONSTER || UnitGetMode(pUnit) != eD2PlayerAnimMode_ns::Neutral) {
+      if (UnitGetType(pUnit) != UNIT_MONSTER || UnitGetMode(pUnit) != PMODE_NEUTRAL) {
         Unit::RoomLinkUnitToUpdateList(pUnit);
         pUnit->eUnitFlags |= UNITFLAG_DOUPDATE;
       }

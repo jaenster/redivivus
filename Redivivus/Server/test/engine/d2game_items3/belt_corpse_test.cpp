@@ -43,7 +43,7 @@ TEST_CASE("d2game items3: 0x1C takes a sash off and its upper four potions go to
     REQUIRE(tPlayer.Ok());
     UNIT * pUnit = tPlayer.pUnit;
     // The starter's four hp1 sit in the default belt's four boxes (belts.txt default: 4).
-    REQUIRE(CountMode(pUnit, "hp1", eD2ItemAnimMode_ns::Belt) == 4);
+    REQUIRE(CountMode(pUnit, "hp1", ITEM_MODE_INVBELT) == 4);
     // armor.txt lbl (Sash): belt type 1, belts.txt sash 8 boxes.
     UNIT * pSash = d2game_items::WearItem(pUnit, "lbl", INVBODYLOC_BELT);
     REQUIRE(pSash != nullptr);
@@ -52,8 +52,8 @@ TEST_CASE("d2game items3: 0x1C takes a sash off and its upper four potions go to
         REQUIRE(pPotion != nullptr);
         REQUIRE(Send(tPlayer, Pkt(0x63).U32(UnitGetId(pPotion))) == kOk);
     }
-    REQUIRE(CountMode(pUnit, "hp1", eD2ItemAnimMode_ns::Belt) == 8);
-    REQUIRE(CountMode(pUnit, "hp1", eD2ItemAnimMode_ns::Container) == 0);
+    REQUIRE(CountMode(pUnit, "hp1", ITEM_MODE_INVBELT) == 8);
+    REQUIRE(CountMode(pUnit, "hp1", ITEM_MODE_INVGRID) == 0);
 
     // [op][body location u16]: a wrong size is bad params, then the belt (8) comes off to the cursor.
     {
@@ -64,10 +64,10 @@ TEST_CASE("d2game items3: 0x1C takes a sash off and its upper four potions go to
     CHECK(Send(tPlayer, Pkt(0x1c).U16(INVBODYLOC_BELT)) == kOk);
     CHECK(HandItem(pUnit) == pSash);
     // RemoveItemFromBelt with the default belt: slots 4..15 empty into the pack.
-    CHECK(CountMode(pUnit, "hp1", eD2ItemAnimMode_ns::Belt) == 4);
-    CHECK(CountMode(pUnit, "hp1", eD2ItemAnimMode_ns::Container) == 4);
+    CHECK(CountMode(pUnit, "hp1", ITEM_MODE_INVBELT) == 4);
+    CHECK(CountMode(pUnit, "hp1", ITEM_MODE_INVGRID) == 4);
     for (UNIT * p = Inv::GetFirstItem(pUnit->pInventory); p; p = Inv::GetNextItem(p)) {
-        if (UnitGetMode(p) == eD2ItemAnimMode_ns::Belt) {
+        if (UnitGetMode(p) == ITEM_MODE_INVBELT) {
             CHECK(d2game_items::GridX(p) < 4);
         }
     }
@@ -112,12 +112,12 @@ TEST_CASE("d2game items3: corpse gear the player is too weak to wear goes into t
     CHECK(Inv::GetItemByGridOffset(pUnit->pInventory, INVBODYLOC_HEAD) == nullptr);
     UNIT * pBack = FindCarried(pUnit, "hlm");
     REQUIRE(pBack != nullptr);
-    CHECK(UnitGetMode(pBack) == eD2ItemAnimMode_ns::Container);
+    CHECK(UnitGetMode(pBack) == ITEM_MODE_INVGRID);
     CHECK(CItems::GetContainingInventoryPage(pBack) == INVPAGE_INVENTORY);
     // The axe the barbarian can still wield went back to the right hand.
     UNIT * pAxe = Inv::GetItemByGridOffset(pUnit->pInventory, INVBODYLOC_RARM);
     REQUIRE(pAxe != nullptr);
-    CHECK(UnitGetMode(pAxe) == eD2ItemAnimMode_ns::Equipment);
+    CHECK(UnitGetMode(pAxe) == ITEM_MODE_INVBODY);
 
     D2GamePlayersTest::RemoveGroundItemsExcept(pGame, aItems);
     D2Game::GAME::Clients::SetFlagIf(tPlayer.pClient, 8, 0);

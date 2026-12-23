@@ -91,7 +91,7 @@ TEST_CASE("ai2 umod: a monster spawned with unique modifiers keeps the list and 
     }
     CHECK((V(pData->eMonsterType) & 0x10) != 0);
     CHECK(V(pMon->nClassId) == kSkeleton);
-    CHECK(Mode(pMon) == eD2MonsterAnimMode_ns::Neutral);
+    CHECK(Mode(pMon) == MMODE_NEUTRAL);
 }
 
 TEST_CASE("ai2 umod: the champion modifier is the first champion row of the list, only for a champion") {
@@ -149,11 +149,11 @@ TEST_CASE("ai2 umod: the kill-self handler kills a free monster, waits while it 
     D2Common::DATATBLS::ItemStats::SetState(pMon, UNIT_STATE_UNINTERRUPTABLE, 0);
     // Without the state and without a player owner: a Death mode change.
     D2Game::Monsters::HandleMinionDeath(f.Game(), pMon, 0, 0);
-    CHECK(Mode(pMon) == eD2MonsterAnimMode_ns::Death);
+    CHECK(Mode(pMon) == MMODE_DEATH);
     CHECK(UnitIsDead(pMon));
     // A dead one is left alone.
     D2Game::Monsters::HandleMinionDeath(f.Game(), pMon, 0, 0);
-    CHECK(Mode(pMon) == eD2MonsterAnimMode_ns::Death);
+    CHECK(Mode(pMon) == MMODE_DEATH);
 }
 
 TEST_CASE("ai2 umod: a slain monster with the after-death modifier rises at most twice") {
@@ -168,12 +168,12 @@ TEST_CASE("ai2 umod: a slain monster with the after-death modifier rises at most
     D2Game::Monsters::SelfResurrect(f.Game(), pMon, 0, 0);
     CHECK(D2Game::Ai::AiGeneral::GetAiArgument(pMon, 1) == 0);
     D2Game::UNIT::SUnitDmg::KillMonster(f.Game(), pMon, nullptr, 1);
-    for (int i = 0; i < 40 && FindMonster(nGuid) && Mode(FindMonster(nGuid)) != eD2MonsterAnimMode_ns::Dead; i++) {
+    for (int i = 0; i < 40 && FindMonster(nGuid) && Mode(FindMonster(nGuid)) != MMODE_DEAD; i++) {
         f.Run(1);
     }
     pMon = FindMonster(nGuid);
     REQUIRE(pMon != nullptr);
-    REQUIRE(Mode(pMon) == eD2MonsterAnimMode_ns::Dead);
+    REQUIRE(Mode(pMon) == MMODE_DEAD);
     // A dead, consumable, neutral-aligned corpse on a free tile casts SKILL_SelfResurrect and counts
     // the rise in AI argument 1.
     D2Game::Monsters::SelfResurrect(f.Game(), pMon, 0, 0);
@@ -200,7 +200,7 @@ TEST_CASE("ai2 umod: the thief steals a belt potion of its target and drops a co
     // Nothing without a player target.
     D2Game::Monsters::StealPotionFromBelt(f.Game(), pMon, 0, 1);
     CHECK(BeltCount(f.Player()) == 4);
-    D2Game::Monster::AI::ChangeModeAndTargetUnit(f.Game(), pMon, eD2MonsterAnimMode_ns::Attack1, f.Player());
+    D2Game::Monster::AI::ChangeModeAndTargetUnit(f.Game(), pMon, MMODE_ATTACK1, f.Player());
     REQUIRE(D2Game::UNIT::SUnit::GetTargetEx(f.Game(), pMon) == f.Player());
     // Each trigger first rolls the monster's seed: below 30 of 100 it steals nothing; otherwise the
     // first filled slot leaves the belt and a copy lands beside the player.

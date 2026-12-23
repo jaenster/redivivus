@@ -675,7 +675,7 @@ void __stdcall ToggleRunMode() {
     }
 
     uint32_t bIsDead = UNIT::Player::IsPlayerDead();
-    if (!(!bIsDead && UnitGetType(pUnit) == UNIT_PLAYER && UnitGetMode(pUnit) == Walk)) {
+    if (!(!bIsDead && UnitGetType(pUnit) == UNIT_PLAYER && UnitGetMode(pUnit) == MMODE_WALK)) {
       return;
     }
 
@@ -684,7 +684,7 @@ void __stdcall ToggleRunMode() {
       return;
     }
 
-    UNIT::UnitMode::SetAnimMode(pUnit, eD2PlayerAnimMode_ns::Run);
+    UNIT::UnitMode::SetAnimMode(pUnit, PMODE_RUN);
     GAME::Msg::D2GSSendCmd(0x53);
 }
 

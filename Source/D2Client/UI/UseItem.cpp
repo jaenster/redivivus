@@ -241,9 +241,9 @@ void __stdcall TextDrawCashDisplay() {
                 nStringId = 0xd49;
               }
 
-              if (npcmenu::GetInteractedUnitClassId() == MonsterUnitLarzuk) {
+              if (npcmenu::GetInteractedUnitClassId() == MONSTERCLASS_LARZUK) {
                 nStringId = 0x58dc;
-              } else if (npcmenu::GetInteractedUnitClassId() == MonsterUnitDrehya1) {
+              } else if (npcmenu::GetInteractedUnitClassId() == MONSTERCLASS_DREHYA) {
                 nStringId = 0x58dd;
               }
             }
@@ -258,9 +258,9 @@ void __stdcall TextDrawCashDisplay() {
 
       if (nHoradricCubeUIState == 1) {
         uint16_t nStringId = 0x275c;
-        if (npcmenu::GetInteractedUnitClassId() == MonsterUnitLarzuk) {
+        if (npcmenu::GetInteractedUnitClassId() == MONSTERCLASS_LARZUK) {
           nStringId = 0x58de;
-        } else if (npcmenu::GetInteractedUnitClassId() == MonsterUnitDrehya1) {
+        } else if (npcmenu::GetInteractedUnitClassId() == MONSTERCLASS_DREHYA) {
           nStringId = 0x58db;
         }
 

@@ -1607,7 +1607,7 @@ void __fastcall FillItemGenerationData(::SGAMEDATA * pGame, D2ItemGenContextStrc
 
     pItemGenCtx->nItemClassid = nClassId;
     if (!pUnit) {
-      uAnimMode.ePlayerMode = Death;
+      uAnimMode.ePlayerMode = MMODE_DEATH;
     } else {
       uAnimMode = pUnit->eAnimMode;
     }

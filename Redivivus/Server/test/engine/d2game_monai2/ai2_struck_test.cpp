@@ -89,8 +89,8 @@ TEST_CASE("ai2 struck: a struck monster goes into GetHit and its think keeps it 
                     Strike(f, p, bHeavy);
                     nStruck++;
                     if (bHeavy) {
-                        nGetHit += Mode(p) == eD2MonsterAnimMode_ns::GetHit ? 1 : 0;
-                    } else if (Mode(p) != eD2MonsterAnimMode_ns::GetHit) {
+                        nGetHit += Mode(p) == MMODE_GETHIT ? 1 : 0;
+                    } else if (Mode(p) != MMODE_GETHIT) {
                         // SUnitDmg GetHitCalculation, hit-recovery skipped: SetAiState(0x13).
                         CHECK(D2Game::Monster::GetAiState(p) == 0x13);
                     }

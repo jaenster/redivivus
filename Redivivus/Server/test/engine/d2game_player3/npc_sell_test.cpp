@@ -69,10 +69,10 @@ TEST_CASE("player3: selling an item not held answers 0xb, a quest item answers 9
     UNIT * pLoose = GroundItem("rin");
     REQUIRE(pLoose != nullptr);
     tHero.TakePackets();
-    CHECK(NPC::SellItem(Town().pGame, tHero.pPlayer, tNpc.Guid(), UnitGetId(pLoose), Ground, 0) == SERVERSTATUS_BAD_PARAMS);
+    CHECK(NPC::SellItem(Town().pGame, tHero.pPlayer, tNpc.Guid(), UnitGetId(pLoose), ITEM_MODE_GROUND, 0) == SERVERSTATUS_BAD_PARAMS);
     CHECK(TxnResult(tHero.TakePackets()) == 0xb);
     FreeGround(pLoose);
-    CHECK(Sell(tHero, tNpc, pQuest, Container) == SERVERSTATUS_BAD_PARAMS);
+    CHECK(Sell(tHero, tNpc, pQuest, ITEM_MODE_INVGRID) == SERVERSTATUS_BAD_PARAMS);
     CHECK(TxnResult(tHero.TakePackets()) == 9);
     CHECK(Count(tHero.pPlayer, "bks") == 1);
     CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) == 100);
@@ -90,7 +90,7 @@ TEST_CASE("player3: a worn ring sells off the body") {
     tNpc.Talk(tHero.pPlayer);
     tNpc.Menu(tHero.pPlayer, 1);
     tHero.TakePackets();
-    CHECK(Sell(tHero, tNpc, pRing, Equipment) == SERVERSTATUS_OK);
+    CHECK(Sell(tHero, tNpc, pRing, ITEM_MODE_INVBODY) == SERVERSTATUS_OK);
     int nType = -1;
     CHECK(TxnResult(tHero.TakePackets(), &nType) == 1);
     CHECK(nType == 3);
@@ -116,7 +116,7 @@ TEST_CASE("player3: a tome sells and its scrolls go with it") {
     tNpc.Menu(tHero.pPlayer, 1);
     SetStat(pTome, UNITSTAT_quantity, 5);
     const int nBefore = Count(tHero.pPlayer, "tbk");
-    CHECK(Sell(tHero, tNpc, pTome, Container) == SERVERSTATUS_OK);
+    CHECK(Sell(tHero, tNpc, pTome, ITEM_MODE_INVGRID) == SERVERSTATUS_OK);
     CHECK(Count(tHero.pPlayer, "tbk") == nBefore - 1);
     CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) > 0);
     tNpc.Close(tHero.pPlayer);
@@ -153,7 +153,7 @@ TEST_CASE("player3: cracked, broken, ethereal and named items are not resold") {
         tNpc.Menu(tHero.pPlayer, 1);
         const int nShelf = Count(tNpc.pNpc, "lax");
         tHero.TakePackets();
-        CHECK(Sell(tHero, tNpc, pAxe, Container) == SERVERSTATUS_OK);
+        CHECK(Sell(tHero, tNpc, pAxe, ITEM_MODE_INVGRID) == SERVERSTATUS_OK);
         CHECK(TxnResult(tHero.TakePackets()) == 1);
         CHECK(Count(tHero.pPlayer, "lax") == 0);
         CHECK(Count(tNpc.pNpc, "lax") == nShelf);

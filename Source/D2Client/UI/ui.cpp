@@ -3372,7 +3372,7 @@ static void __stdcall sFormatPlayerNameAndStatus(::UNIT * pUnit, uint16_t * wszT
     int nRoster1GUID;
     char* pRosterName = GAME::Roster::GetPlayerRosterName(pUnit);
     char* pszRosterNameCopy = pRosterName;
-    if (pUnit && UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Dead) {
+    if (pUnit && UnitGetMode(pUnit) == PMODE_DEAD) {
       uint16_t wszDeadName[128];
       *pnHpBarValue = 0;
       for (nUnitGUID = 0; nUnitGUID < (int)_countof(wszDeadName); nUnitGUID++) {
@@ -3446,7 +3446,7 @@ static uint32_t __stdcall sGetRosterPlayerInfoForDisplay(uint16_t * wszText, int
     if (nRosterGUID == -1) {
       return 0;
     }
-    if (!(pPetEntry && UnitGetMode(pPetEntry) != Death && UnitGetMode(pPetEntry) != Kick)) {
+    if (!(pPetEntry && UnitGetMode(pPetEntry) != MMODE_DEATH && UnitGetMode(pPetEntry) != PMODE_KICK)) {
       return 1;
     }
 
@@ -3978,7 +3978,7 @@ static uint32_t sHandleKeyInputAndDismiss(int32_t nKeyAction, int32_t nUIFlagToC
         if (!pPlayerUnit_lcl) {
           return 0;
         }
-        if (UnitGetType(pPlayerUnit_lcl) == UNIT_PLAYER && UnitGetMode(pPlayerUnit_lcl) == eD2PlayerAnimMode_ns::Dead) {
+        if (UnitGetType(pPlayerUnit_lcl) == UNIT_PLAYER && UnitGetMode(pPlayerUnit_lcl) == PMODE_DEAD) {
           UNIT::CUnit::ClearDeadSetAttackable(pPlayerUnit_lcl);
           GAME::Msg::D2GSSendCmd(0x41);
           bTextScrolling = ClientModeInGame::IsHardcoreCharacter();
@@ -4733,7 +4733,7 @@ void __fastcall DrawMonsterHealthBar(::UNIT * pUnit) {
       D2Lang::Unicode::UNISYS::toUnicode(wszNameBuf, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
       D2Lang::Unicode::UNISYS::toUnicode(wszNameBuf, UNIT::CUnit::GetName(pUnit));
       D2Lang::Unicode::UNISYS::toUnicode(wszNameBuf, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
-      if (pUnit && UnitGetMode(pUnit) == Kick) {
+      if (pUnit && UnitGetMode(pUnit) == PMODE_KICK) {
         if (D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Units::UnitGetRoom(pUnit))) {
           return;
         }

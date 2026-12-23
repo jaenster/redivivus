@@ -205,7 +205,7 @@ BOOL __fastcall SrvStFuncIsGroundItemForIronGolem(::SGAMEDATA * pGame, ::UNIT * 
     if (UnitGetType(pTarget) != UNIT_ITEM) {
       return 0;
     }
-    if (UnitGetMode(pTarget) != eD2PlayerAnimMode_ns::Run) {
+    if (UnitGetMode(pTarget) != PMODE_RUN) {
       return 0;
     }
 
@@ -1456,7 +1456,7 @@ static BOOL __stdcall sReviveCorpse(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     Monster::RescheduleThink(pGame, pUnit);
     D2ModeChangeStrc sModeChange;
     memset(&sModeChange, 0, sizeof(sModeChange));
-    Monster::MonsterMode::MonmodeInitModeChange(pUnit, eD2MonsterAnimMode_ns::Neutral, &sModeChange);
+    Monster::MonsterMode::MonmodeInitModeChange(pUnit, MMODE_NEUTRAL, &sModeChange);
     Monster::MonsterMode::ExecuteLifecycleTransition(pGame, &sModeChange, 1);
     SkillsServer::FreeMonsterMinions(pUnit);
     GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_PERIODICSKILLS, 0);

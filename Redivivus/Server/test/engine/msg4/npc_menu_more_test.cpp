@@ -89,7 +89,7 @@ UNIT * NewGroundItem(::SGAMEDATA * pGame, int32_t nClassId, const std::vector<ui
             continue;
         }
         UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nGuid);
-        if (p && p->nClassId == nClassId && UnitGetMode(p) == eD2ItemAnimMode_ns::Ground) {
+        if (p && p->nClassId == nClassId && UnitGetMode(p) == ITEM_MODE_GROUND) {
             return p;
         }
     }
@@ -127,7 +127,7 @@ struct GroundGuard {
 
 bool IsOnGround(::SGAMEDATA * pGame, uint32_t nGuid) {
     UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nGuid);
-    return p && UnitGetMode(p) == eD2ItemAnimMode_ns::Ground;
+    return p && UnitGetMode(p) == ITEM_MODE_GROUND;
 }
 
 }  // namespace msg4_menu

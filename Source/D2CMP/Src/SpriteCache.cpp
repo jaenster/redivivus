@@ -358,8 +358,8 @@ static BOOL sFindOrLoad(D2GfxDataStrc * pGfxData, char * szText) {
                     break;
                   }
                 case MonsterUnitMephisto:
-                case MonsterUnitTyrael2:
-                case MonsterUnitTyrael:
+                case MONSTERCLASS_TYRAEL:
+                case MONSTERCLASS_TYRAELACT4:
                 case MonsterUnitTyrael3:
                 case MonsterUnitUberMephisto:
                   bUseCompressed = 0;

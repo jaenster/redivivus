@@ -425,7 +425,7 @@ void __fastcall BossLaunchOrbAtObject(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(pRoom, 0);
       return;
     }
-    if (UnitGetMode(pPentagram) != Death) {
+    if (UnitGetMode(pPentagram) != MMODE_DEATH) {
       return;
     }
 

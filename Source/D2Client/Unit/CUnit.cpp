@@ -391,8 +391,8 @@ static void sSendIdlePlayerMessage(::UNIT * pUnit) {
     }
 
     switch (eAnimMode) {
-      case eD2PlayerAnimMode_ns::Neutral:
-      case TownNeutral:
+      case PMODE_NEUTRAL:
+      case PMODE_TOWNNEUTRAL:
         Player::PlayerMessage(7, pUnit, nullptr, 1);
         break;
     }
@@ -713,7 +713,7 @@ void __fastcall TurnPlayerToFaceUnit(::UNIT * pUnit) {
     int nTargetY;
     int32_t nTargetX;
     ::UNIT* pPlayer = pPlayerUnit;
-    if (!(pPlayer && (UnitGetMode(pPlayer) == eD2PlayerAnimMode_ns::Neutral || UnitGetMode(pPlayer) == TownNeutral))) {
+    if (!(pPlayer && (UnitGetMode(pPlayer) == PMODE_NEUTRAL || UnitGetMode(pPlayer) == PMODE_TOWNNEUTRAL))) {
       return;
     }
 
@@ -772,41 +772,41 @@ BOOL __fastcall PlayerCanBeInterrupted(::UNIT * pUnit, D2SkillStrc * pSkill) {
     }
 
     switch (UnitGetMode(pUnit)) {
-      case Death:
+      case MMODE_DEATH:
 
-      case eD2PlayerAnimMode_ns::GetHit:
+      case PMODE_GETHIT:
 
-      case eD2PlayerAnimMode_ns::Attack1:
+      case PMODE_ATTACK1:
 
-      case eD2PlayerAnimMode_ns::Attack2:
+      case PMODE_ATTACK2:
 
-      case eD2PlayerAnimMode_ns::Block:
+      case PMODE_BLOCK:
 
-      case eD2PlayerAnimMode_ns::Cast:
+      case PMODE_CAST:
 
-      case Throw:
+      case PMODE_THROW:
 
-      case Kick:
+      case PMODE_KICK:
 
-      case eD2PlayerAnimMode_ns::Dead:
+      case PMODE_DEAD:
 
-      case KnockBack:
+      case PMODE_KNOCKBACK:
         return 0;
-      case eD2PlayerAnimMode_ns::Sequence:
+      case PMODE_SEQUENCE:
         return sSkillIsSequenceInputReady(pUnit, pSkill);
-      case eD2PlayerAnimMode_ns::Skill1:
+      case PMODE_SKILL1:
         if (UnitGetClass(pUnit) == CLASS_PALADIN) {
           return 0;
         }
       break;
-      case eD2PlayerAnimMode_ns::Skill2:
+      case PMODE_SKILL2:
         if (UnitGetClass(pUnit) == CLASS_ASSASSIN) {
           return 0;
         }
       break;
-      case eD2PlayerAnimMode_ns::Skill3:
+      case PMODE_SKILL3:
 
-      case eD2PlayerAnimMode_ns::Skill4:
+      case PMODE_SKILL4:
         if (UnitGetClass(pUnit) == CLASS_BARBARIAN || UnitGetClass(pUnit) == CLASS_ASSASSIN || UnitGetClass(pUnit) == CLASS_DRUID) {
           return 0;
         }
@@ -927,12 +927,12 @@ int __fastcall IsActive(::UNIT * pUnit) {
     eD2PlayerAnimMode nAnimMode = UnitGetMode(pUnit);
     switch (UnitGetType(pUnit)) {
       case UNIT_PLAYER:
-        if (nAnimMode == Death || nAnimMode == eD2PlayerAnimMode_ns::Dead) {
+        if (nAnimMode == MMODE_DEATH || nAnimMode == PMODE_DEAD) {
           return 1;
         }
         break;
       case UNIT_MONSTER:
-        if (nAnimMode == Death || nAnimMode == Kick) {
+        if (nAnimMode == MMODE_DEATH || nAnimMode == PMODE_KICK) {
           return 1;
         }
         break;
@@ -954,13 +954,13 @@ int32_t __fastcall IsAlive(::UNIT * pUnit) {
     switch (UnitGetType(pUnit)) {
       case UNIT_OBJECT:
         pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(GetClassIdInline(pUnit));
-      if (pObjectsTxt->DrawUnder & 2U || nAnimMode == Opened && pObjectsTxt->DrawUnder & 1U) {
+      if (pObjectsTxt->DrawUnder & 2U || nAnimMode == OBJECT_MODE_OPENED && pObjectsTxt->DrawUnder & 1U) {
         return 1;
       }
 
       break;
       case UNIT_ITEM:
-        return (uint32_t)(nAnimMode == Special1);
+        return (uint32_t)(nAnimMode == OBJECT_MODE_SPECIAL0);
       case UNIT_MONSTER:
         _bIsUnflatDead = D2Common::DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(UnitGetClass(pUnit), unflatDead);
       if (!_bIsUnflatDead && nAnimMode == 0xc) {
@@ -1079,7 +1079,7 @@ uint16_t * __fastcall GetName(::UNIT * pUnit) {
 
     switch (UnitGetType(pUnit)) {
       case UNIT_OBJECT: {
-        if (pUnit->uTypeData.pUnitDataObject->pTxtObjectsLine->OpenWarp && UnitGetMode(pUnit) == eD2ObjectAnimMode_ns::Opened) {
+        if (pUnit->uTypeData.pUnitDataObject->pTxtObjectsLine->OpenWarp && UnitGetMode(pUnit) == OBJECT_MODE_OPENED) {
           pRoom = D2Common::Units::UnitGetRoom(pUnit);
           pWarpUnit = sIterateUntilWarp((int*)pRoom->pUnitList);
           if (pWarpUnit) {
@@ -1100,11 +1100,11 @@ uint16_t * __fastcall GetName(::UNIT * pUnit) {
         if (pUnit->uTypeData.pUnitDataObject->pTxtObjectsLine->IsDoor) {
           eD2ObjectAnimMode eMode = UnitGetMode(pUnit);
           uint16_t nStrId = 0xc9b;
-          if (eMode == eD2ObjectAnimMode_ns::Special3 || eMode == eD2ObjectAnimMode_ns::Special2) {
+          if (eMode == OBJECT_MODE_SPECIAL2 || eMode == OBJECT_MODE_SPECIAL1) {
             nStrId = 0xc9c;
-          } else if (eMode == eD2ObjectAnimMode_ns::Neutral) {
+          } else if (eMode == OBJECT_MODE_NEUTRAL) {
             nStrId = 0xc99;
-          } else if (eMode == eD2ObjectAnimMode_ns::Special4) {
+          } else if (eMode == OBJECT_MODE_SPECIAL3) {
             nStrId = 0xc9d;
           }
 
@@ -1427,46 +1427,46 @@ void __fastcall SyncPathFromServer(::UNIT * pUnit) {
       switch (UnitGetType(pUnit)) {
         case UNIT_PLAYER:
           switch (D2Common::Units::GetAnimMode(pServerUnit)) {
-            case Walk:
-            case TownWalk:
+            case MMODE_WALK:
+            case PMODE_TOWNWALK:
               switch (eMode) {
-                case eD2PlayerAnimMode_ns::Neutral:
-                case TownNeutral:
+                case PMODE_NEUTRAL:
+                case PMODE_TOWNNEUTRAL:
                   if (D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Units::UnitGetRoom(pUnit))) {
-                    D2Common::Units::ChangeAnimMode(pUnit, TownWalk);
+                    D2Common::Units::ChangeAnimMode(pUnit, PMODE_TOWNWALK);
                   } else {
-                    D2Common::Units::ChangeAnimMode(pUnit, Walk);
+                    D2Common::Units::ChangeAnimMode(pUnit, MMODE_WALK);
                   }
                   break;
               }
               break;
-            case eD2PlayerAnimMode_ns::Run:
+            case PMODE_RUN:
               switch (eMode) {
-                case eD2PlayerAnimMode_ns::Neutral:
-                case eD2PlayerAnimMode_ns::Run:
-                case TownNeutral:
-                  D2Common::Units::ChangeAnimMode(pUnit, eD2PlayerAnimMode_ns::Run);
+                case PMODE_NEUTRAL:
+                case PMODE_RUN:
+                case PMODE_TOWNNEUTRAL:
+                  D2Common::Units::ChangeAnimMode(pUnit, PMODE_RUN);
                   break;
               }
               break;
-            case eD2PlayerAnimMode_ns::Neutral:
-            case TownNeutral:
+            case PMODE_NEUTRAL:
+            case PMODE_TOWNNEUTRAL:
               switch (eMode) {
-                case Walk:
-                case eD2PlayerAnimMode_ns::Run:
-                case TownWalk:
+                case MMODE_WALK:
+                case PMODE_RUN:
+                case PMODE_TOWNWALK:
                   if (D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Units::UnitGetRoom(pUnit))) {
-                    D2Common::Units::ChangeAnimMode(pUnit, TownNeutral);
+                    D2Common::Units::ChangeAnimMode(pUnit, PMODE_TOWNNEUTRAL);
                   } else {
-                    D2Common::Units::ChangeAnimMode(pUnit, eD2PlayerAnimMode_ns::Neutral);
+                    D2Common::Units::ChangeAnimMode(pUnit, PMODE_NEUTRAL);
                   }
                   break;
               }
               break;
-            case eD2PlayerAnimMode_ns::Sequence:
+            case PMODE_SEQUENCE:
               break;
             default:
-              if (eMode != KnockBack) {
+              if (eMode != PMODE_KNOCKBACK) {
                 D2SkillStrc* pSkill = D2Common::Units::GetCurrentSkill(pUnit);
                 D2SkillStrc* pServerSkill = D2Common::Units::GetCurrentSkill(pServerUnit);
                 if (!pSkill) {
@@ -1600,10 +1600,10 @@ void __fastcall TeleportUnitToPosition(::UNIT * pUnit, int32_t nX, int32_t nY, i
       switch (UnitGetType(pUnit)) {
         case UNIT_PLAYER:
           {
-            if (eUnitAnimMode == Death) {
+            if (eUnitAnimMode == MMODE_DEATH) {
               return;
             }
-            if (eUnitAnimMode == eD2PlayerAnimMode_ns::Dead) {
+            if (eUnitAnimMode == PMODE_DEAD) {
               return;
             }
 
@@ -1611,10 +1611,10 @@ void __fastcall TeleportUnitToPosition(::UNIT * pUnit, int32_t nX, int32_t nY, i
           }
         case UNIT_MONSTER:
           {
-            if (eUnitAnimMode == Death) {
+            if (eUnitAnimMode == MMODE_DEATH) {
               return;
             }
-            if (eUnitAnimMode != Kick) {
+            if (eUnitAnimMode != PMODE_KICK) {
               break;
             }
 
@@ -1958,12 +1958,12 @@ static D2_FORCEINLINE int CUNIT_IsActiveInline(::UNIT * pUnit) {
     eD2PlayerAnimMode nAnimMode = UnitGetMode(pUnit);
     switch (UnitGetType(pUnit)) {
       case UNIT_PLAYER:
-        if (nAnimMode == Death || nAnimMode == eD2PlayerAnimMode_ns::Dead) {
+        if (nAnimMode == MMODE_DEATH || nAnimMode == PMODE_DEAD) {
           return 1;
         }
         break;
       case UNIT_MONSTER:
-        if (nAnimMode == Death || nAnimMode == Kick) {
+        if (nAnimMode == MMODE_DEATH || nAnimMode == PMODE_KICK) {
           return 1;
         }
         break;
@@ -2584,7 +2584,7 @@ uint32_t __fastcall HitTestScreen(::UNIT * pUnit, int32_t nClickX, int32_t nClic
         }
         break;
       case UNIT_ITEM:
-        if (UnitGetMode(pUnit) != eD2PlayerAnimMode_ns::Run || UI::ui::GetUIFlag(UI_HOLDALT)) {
+        if (UnitGetMode(pUnit) != PMODE_RUN || UI::ui::GetUIFlag(UI_HOLDALT)) {
           return 0;
         }
         break;
@@ -2600,7 +2600,7 @@ uint32_t __fastcall HitTestScreen(::UNIT * pUnit, int32_t nClickX, int32_t nClic
           exit(-1);
         }
         if (pObjectData->IsDoor) {
-          if (UnitGetMode(pUnit) == Walk || UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::GetHit || UnitGetMode(pUnit) == TownNeutral) {
+          if (UnitGetMode(pUnit) == MMODE_WALK || UnitGetMode(pUnit) == PMODE_GETHIT || UnitGetMode(pUnit) == PMODE_TOWNNEUTRAL) {
             return sIsClickInSpriteBounds(nClickY, pUnit, pObjectData, nClickX);
           }
         } else if (pObjectData->CollisionSubst) {
@@ -2630,7 +2630,7 @@ uint32_t __fastcall HitTestScreen(::UNIT * pUnit, int32_t nClickX, int32_t nClic
     rcBounds.top = 0;
     rcBounds.right = 0;
     rcBounds.bottom = 0;
-    if (UnitGetType(pUnit) == UNIT_PLAYER && UnitGetClass(pUnit) == 4 && UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Sequence) {
+    if (UnitGetType(pUnit) == UNIT_PLAYER && UnitGetClass(pUnit) == 4 && UnitGetMode(pUnit) == PMODE_SEQUENCE) {
       return 1;
     }
 
@@ -2844,7 +2844,7 @@ uint32_t __stdcall IsPlayerDead() {
       return 1;
     }
 
-    return (uint32_t)(UnitGetMode(CUnit::pPlayerUnit) == eD2PlayerAnimMode_ns::Dead);
+    return (uint32_t)(UnitGetMode(CUnit::pPlayerUnit) == PMODE_DEAD);
 }
 
 static void * keep_00463bc0 = (0 ? (sPlaceUnitInRoom(*(int32_t *)0, *(ROOM * *)0, *(::UNIT * *)0, *(int32_t *)0), (void *)0) : (void *)0);

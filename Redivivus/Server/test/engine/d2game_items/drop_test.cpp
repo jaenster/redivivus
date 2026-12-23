@@ -73,7 +73,7 @@ TEST_CASE("d2game items: gold piles hold exactly the amount spawned") {
         // One pile per 2000000000 gold (SpawnGoldPiles' pile cap).
         REQUIRE(nCount == 1);
         CHECK(apPiles[0]->nClassId == ClassIdOf("gld"));
-        CHECK(ModeOf(apPiles[0]) == eD2ItemAnimMode_ns::Ground);
+        CHECK(ModeOf(apPiles[0]) == ITEM_MODE_GROUND);
         CHECK((uint32_t)Stat(apPiles[0], UNITSTAT_gold) == nAmount);
         FreeGround(apPiles[0]);
     }
@@ -134,8 +134,8 @@ TEST_CASE("d2game items: the room spawners make ground items of the asked catego
         REQUIRE(pWeapon != nullptr);
         CHECK(CItems::ITEMSIsA(pArmor, ITEMTYPE_AnyArmor));
         CHECK(CItems::ITEMSIsA(pWeapon, ITEMTYPE_WEAPON_TYPE));
-        CHECK(ModeOf(pArmor) == eD2ItemAnimMode_ns::Ground);
-        CHECK(ModeOf(pWeapon) == eD2ItemAnimMode_ns::Ground);
+        CHECK(ModeOf(pArmor) == ITEM_MODE_GROUND);
+        CHECK(ModeOf(pWeapon) == ITEM_MODE_GROUND);
         // The base item's items.txt level is within the room's item level.
         CHECK(ItemsTxtOf(pArmor)->nLevel <= nItemLevel);
         CHECK(ItemsTxtOf(pWeapon)->nLevel <= nItemLevel);

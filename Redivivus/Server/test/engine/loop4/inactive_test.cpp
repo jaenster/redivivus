@@ -113,7 +113,7 @@ TEST_CASE("loop4 inactive: a lying corpse is kept only when the room seed's roll
         int nCY = 0;
         Corner(pRoom, &nCX, &nCY);
         REQUIRE_FALSE(Inactive::CheckDeadMonsterAtCoords(pWorld->pGame, pRoom, nCX, nCY, kSkeleton));
-        D2Common::Units::ChangeAnimMode(pMon, eD2MonsterAnimMode_ns::Dead);
+        D2Common::Units::ChangeAnimMode(pMon, MMODE_DEAD);
         const D2SeedStrc tSeed = pRoom->sSeed;
         pRoom->sSeed.nSeedLow = 1;
         pRoom->sSeed.nSeedHigh = aHigh[i];

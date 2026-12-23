@@ -93,7 +93,7 @@ eMissilesId __stdcall GetMissileForAnimEvent(UNIT * pUnit, int32_t pCurrentFrame
 
     eD2MonsterAnimMode eAnimMode;
     if (!pUnit) {
-      eAnimMode = Death;
+      eAnimMode = MMODE_DEATH;
     } else {
       eAnimMode = UnitGetMode(pUnit);
     }
@@ -458,7 +458,7 @@ BOOL __stdcall CheckIfMonsterIsDead(UNIT * pUnit) {
     if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return 0;
     }
-    if (!(UnitGetMode(pUnit) == Death || UnitGetMode(pUnit) == Kick)) {
+    if (!(UnitGetMode(pUnit) == MMODE_DEATH || UnitGetMode(pUnit) == PMODE_KICK)) {
       return 0;
     }
 
@@ -746,14 +746,14 @@ void __stdcall GetSpawnParameters(UNIT * pUnit, int * pnMonId, uint32_t * pnPosX
         *pnMonId = GetMonsterClassByDifficulty(ValidateClassIdInline(MonsterUnitFoulCrow), nChainId);
         *pnPosX = Units::GetXPosFromDynamicPathUnit(pUnit);
         *pnPosY = Units::GetYPosFromDynamicPathUnit(pUnit) + 3;
-        *pdwSpawnMode = eD2MonsterAnimMode_ns::Neutral;
+        *pdwSpawnMode = MMODE_NEUTRAL;
         return;
 
       case MonsterUnitMummyGenerator:
         *pnMonId = GetMonsterBaseId(Units::UnitGetRoom(pUnit), ValidateClassIdInline(MonsterUnitDriedCorpse));
         *pnPosX = Units::GetXPosFromDynamicPathUnit(pUnit);
         *pnPosY = Units::GetYPosFromDynamicPathUnit(pUnit) + 2;
-        *pdwSpawnMode = eD2MonsterAnimMode_ns::Neutral;
+        *pdwSpawnMode = MMODE_NEUTRAL;
         return;
 
       case MonsterUnitBloodraven:
@@ -761,7 +761,7 @@ void __stdcall GetSpawnParameters(UNIT * pUnit, int * pnMonId, uint32_t * pnPosX
         pDynamicPath = pUnit->pPath.pDynamicPath;
         *pnPosX = PATH::DynamicPath::GetXSP1(pDynamicPath);
         *pnPosY = PATH::DynamicPath::GetYSP1(pDynamicPath);
-        *pdwSpawnMode = eD2MonsterAnimMode_ns::Skill1;
+        *pdwSpawnMode = MMODE_SKILL1;
         return;
 
       case MonsterUnitSandMaggotQueen:
@@ -769,7 +769,7 @@ void __stdcall GetSpawnParameters(UNIT * pUnit, int * pnMonId, uint32_t * pnPosX
         *pnMonId = GetMonsterClassByDifficulty(ValidateClassIdInline(MonsterUnitSandMaggot), nChainId);
         *pnPosX = Units::GetXPosFromDynamicPathUnit(pUnit) + 8;
         *pnPosY = Units::GetYPosFromDynamicPathUnit(pUnit);
-        *pdwSpawnMode = eD2MonsterAnimMode_ns::Skill1;
+        *pdwSpawnMode = MMODE_SKILL1;
         return;
 
       case 321: // evil hole
@@ -780,7 +780,7 @@ void __stdcall GetSpawnParameters(UNIT * pUnit, int * pnMonId, uint32_t * pnPosX
         }
         *pnPosX = Units::GetXPosFromDynamicPathUnit(pUnit);
         *pnPosY = Units::GetYPosFromDynamicPathUnit(pUnit);
-        *pdwSpawnMode = eD2MonsterAnimMode_ns::Neutral;
+        *pdwSpawnMode = MMODE_NEUTRAL;
         return;
 
       case MonsterUnitFleshSpawner1:
@@ -789,7 +789,7 @@ void __stdcall GetSpawnParameters(UNIT * pUnit, int * pnMonId, uint32_t * pnPosX
         pDynamicPath = pUnit->pPath.pDynamicPath;
         *pnPosX = PATH::DynamicPath::GetXSP1(pDynamicPath);
         *pnPosY = PATH::DynamicPath::GetYSP1(pDynamicPath);
-        *pdwSpawnMode = eD2MonsterAnimMode_ns::Neutral;
+        *pdwSpawnMode = MMODE_NEUTRAL;
         return;
 
       case MonsterUnitSuckerNest:
@@ -797,7 +797,7 @@ void __stdcall GetSpawnParameters(UNIT * pUnit, int * pnMonId, uint32_t * pnPosX
         *pnMonId = GetMonsterClassByDifficulty(ValidateClassIdInline(MonsterUnitSucker), nChainId);
         *pnPosX = Units::GetXPosFromDynamicPathUnitInline(pUnit) - 2;
         *pnPosY = Units::GetYPosFromDynamicPathUnitInline(pUnit) - 2;
-        *pdwSpawnMode = eD2MonsterAnimMode_ns::Neutral;
+        *pdwSpawnMode = MMODE_NEUTRAL;
         return;
 
       case MonsterUnitMinionSpawner:
@@ -805,7 +805,7 @@ void __stdcall GetSpawnParameters(UNIT * pUnit, int * pnMonId, uint32_t * pnPosX
         *pnMonId = GetMonsterClassByDifficulty(ValidateClassIdInline(MonsterUnitMinionexp), nChainId);
         *pnPosX = Units::GetXPosFromDynamicPathUnit(pUnit);
         *pnPosY = Units::GetYPosFromDynamicPathUnit(pUnit) + 3;
-        *pdwSpawnMode = eD2MonsterAnimMode_ns::Neutral;
+        *pdwSpawnMode = MMODE_NEUTRAL;
         return;
 
       case MonsterUnitNihlathakNPC:
@@ -821,7 +821,7 @@ void __stdcall GetSpawnParameters(UNIT * pUnit, int * pnMonId, uint32_t * pnPosX
         }
         *pnPosX = Units::GetXPosFromDynamicPathUnit(pUnit) + 2;
         *pnPosY = Units::GetYPosFromDynamicPathUnit(pUnit) + 2;
-        *pdwSpawnMode = eD2MonsterAnimMode_ns::Neutral;
+        *pdwSpawnMode = MMODE_NEUTRAL;
         return;
 
       case MonsterUnitAncientStatue1:
@@ -829,7 +829,7 @@ void __stdcall GetSpawnParameters(UNIT * pUnit, int * pnMonId, uint32_t * pnPosX
         *pnMonId = GetMonsterClassByDifficulty(ValidateClassIdInline(540), nChainId); // ancient barbarian
         *pnPosX = Units::GetXPosFromDynamicPathUnit(pUnit);
         *pnPosY = Units::GetYPosFromDynamicPathUnit(pUnit) + 2;
-        *pdwSpawnMode = eD2MonsterAnimMode_ns::Neutral;
+        *pdwSpawnMode = MMODE_NEUTRAL;
         DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_INVIS, 1);
         return;
 
@@ -839,20 +839,20 @@ void __stdcall GetSpawnParameters(UNIT * pUnit, int * pnMonId, uint32_t * pnPosX
           *pnMonId = GetMonsterClassByDifficulty(ValidateClassIdInline(MonsterUnitTentacle1), Seed::UnitGetModuloFromSeed(pSeed, 2) + nRandSeed);
           *pnPosX = Units::GetXPosFromDynamicPathUnit(pUnit) + Seed::UnitGetModuloFromSeed(pSeed, 24) - 12;
           *pnPosY = Units::GetYPosFromDynamicPathUnit(pUnit) + Seed::UnitGetModuloFromSeed(pSeed, 24) - 12;
-          *pdwSpawnMode = eD2MonsterAnimMode_ns::Attack1;
+          *pdwSpawnMode = MMODE_ATTACK1;
           return;
         }
 
         *pnPosX = Units::GetXPosFromDynamicPathUnit(pUnit) + Seed::UnitGetModuloFromSeed(pSeed, 24) - 12;
         *pnPosY = Units::GetYPosFromDynamicPathUnit(pUnit) + Seed::UnitGetModuloFromSeed(pSeed, 24) - 12;
-        *pdwSpawnMode = eD2MonsterAnimMode_ns::Neutral;
+        *pdwSpawnMode = MMODE_NEUTRAL;
         return;
 
       default:
         *pnMonId = ValidateClassIdInline(MonsterUnitSkeleton1);
         *pnPosX = 0;
         *pnPosY = 0;
-        *pdwSpawnMode = eD2MonsterAnimMode_ns::Neutral;
+        *pdwSpawnMode = MMODE_NEUTRAL;
         return;
     }
 }

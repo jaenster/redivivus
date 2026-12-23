@@ -69,16 +69,16 @@ TEST_CASE("unitgame: a heavy hit puts a monster with a get-hit mode into GetHit"
     UNITS_TEST_REQUIRE_WORLD();
     Pair t(0xd001);
     REQUIRE(t.Ok());
-    REQUIRE(Mode(t.pVictim) != eD2MonsterAnimMode_ns::GetHit);
+    REQUIRE(Mode(t.pVictim) != MMODE_GETHIT);
     const int32_t nMax = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(t.pVictim);
     // Hit class 1 (physical) divides max life by 16; a hit of a whole max life is past every roll in
     // DamageShouldSkipHitRecovery, so only the monstats2 get-hit flag decides.
     D2DamageStrc d = Hit(1 | 4, nMax);
     Dmg::GetHitCalculation(GetWorld()->pGame, t.pAttacker, t.pVictim, &d);
     if (HasFlag(kSkeleton, 3)) {
-        CHECK(Mode(t.pVictim) == eD2MonsterAnimMode_ns::GetHit);
+        CHECK(Mode(t.pVictim) == MMODE_GETHIT);
     } else {
-        CHECK(Mode(t.pVictim) != eD2MonsterAnimMode_ns::GetHit);
+        CHECK(Mode(t.pVictim) != MMODE_GETHIT);
     }
 }
 
@@ -104,7 +104,7 @@ TEST_CASE("unitgame: knockback and block results follow the monster's monstats2 
         D2DamageStrc d = Hit(1 | 8, nMax);
         Dmg::GetHitCalculation(GetWorld()->pGame, t.pAttacker, t.pVictim, &d);
         if (HasFlag(kSkeleton, 13)) {
-            CHECK(Mode(t.pVictim) == eD2MonsterAnimMode_ns::Knockback);
+            CHECK(Mode(t.pVictim) == MMODE_KNOCKBACK);
         } else {
             // Without a knockback mode the result becomes a plain hit (flag 8 cleared, 4 set).
             CHECK((d.wResultFlags & 8) == 0);
@@ -117,9 +117,9 @@ TEST_CASE("unitgame: knockback and block results follow the monster's monstats2 
         D2DamageStrc d = Hit(0x10, 0);
         Dmg::GetHitCalculation(GetWorld()->pGame, t.pAttacker, t.pVictim, &d);
         if (HasFlag(kSkeleton, 6)) {
-            CHECK(Mode(t.pVictim) == eD2MonsterAnimMode_ns::Block);
+            CHECK(Mode(t.pVictim) == MMODE_BLOCK);
         } else {
-            CHECK(Mode(t.pVictim) != eD2MonsterAnimMode_ns::Block);
+            CHECK(Mode(t.pVictim) != MMODE_BLOCK);
         }
     }
 }
@@ -131,7 +131,7 @@ TEST_CASE("unitgame: a lethal result kills the monster and an uninterruptable on
         REQUIRE(t.Ok());
         D2DamageStrc d = Hit(1 | 2, 0x100);
         Dmg::GetHitCalculation(GetWorld()->pGame, t.pAttacker, t.pVictim, &d);
-        CHECK(Mode(t.pVictim) == eD2MonsterAnimMode_ns::Death);
+        CHECK(Mode(t.pVictim) == MMODE_DEATH);
     }
     {
         Pair t(0xd006);
@@ -139,7 +139,7 @@ TEST_CASE("unitgame: a lethal result kills the monster and an uninterruptable on
         D2Common::DATATBLS::ItemStats::SetState(t.pVictim, UNIT_STATE_UNINTERRUPTABLE, 1);
         D2DamageStrc d = Hit(1 | 2, 0x100);
         Dmg::GetHitCalculation(GetWorld()->pGame, t.pAttacker, t.pVictim, &d);
-        CHECK(Mode(t.pVictim) != eD2MonsterAnimMode_ns::Death);
+        CHECK(Mode(t.pVictim) != MMODE_DEATH);
         CHECK(D2Common::DATATBLS::ItemStats::StatsGetState(t.pVictim, UNIT_STATE_DEATH_DELAY) != 0);
         D2Common::DATATBLS::ItemStats::SetState(t.pVictim, UNIT_STATE_UNINTERRUPTABLE, 0);
         D2Common::DATATBLS::ItemStats::SetState(t.pVictim, UNIT_STATE_DEATH_DELAY, 0);
@@ -160,14 +160,14 @@ TEST_CASE("unitgame: a monster's passive dodge, avoid and evade answer with thei
     SetStat(t.pVictim, UNITSTAT_passive_evade, 100);
     CHECK(Dmg::DamageCheckBlockAndEvasion(pGame, t.pAttacker, t.pVictim, 0, 0) == 4u);
     CHECK(Dmg::DamageCheckBlockAndEvasion(pGame, t.pAttacker, t.pVictim, 1, 0) == 2u);
-    D2Common::Units::ChangeAnimMode(t.pVictim, eD2MonsterAnimMode_ns::Walk);
+    D2Common::Units::ChangeAnimMode(t.pVictim, MMODE_WALK);
     CHECK(Dmg::DamageCheckBlockAndEvasion(pGame, t.pAttacker, t.pVictim, 0, 0) == 8u);
     CHECK(Dmg::DamageCheckBlockAndEvasion(pGame, t.pAttacker, t.pVictim, 1, 0) == 8u);
     SetStat(t.pVictim, UNITSTAT_passive_evade, 0);
     CHECK(Dmg::DamageCheckBlockAndEvasion(pGame, t.pAttacker, t.pVictim, 0, 0) == 0u);
 
     // With the block roll: blocks (1) at about the unit's block rate.
-    D2Common::Units::ChangeAnimMode(t.pVictim, eD2MonsterAnimMode_ns::Neutral);
+    D2Common::Units::ChangeAnimMode(t.pVictim, MMODE_NEUTRAL);
     SetStat(t.pVictim, UNITSTAT_passive_dodge, 0);
     SetStat(t.pVictim, UNITSTAT_passive_avoid, 0);
     const int nRate = D2Common::Units::GetBlockRate(t.pVictim, pGame->bExpansion);

@@ -397,7 +397,7 @@ namespace D2Game::Objects {
       if (eLevelId >= LEVEL_MaggotLairLevel1 && eLevelId <= LEVEL_MaggotLairLevel3
           && (int)((uint32_t)D2_SeedRoll(ObjectsRgn::GetObjectControlSeed(pGame, pRoom)) % 100) > 50) {
         pUnit->eUnitFlags |= UNITFLAG_OBJPREOPERATE;
-        D2Common::Units::ChangeAnimMode(pUnit, eD2ObjectAnimMode_ns::Neutral);
+        D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_NEUTRAL);
         return pUnit;
       }
 
@@ -407,7 +407,7 @@ namespace D2Game::Objects {
       }
 
       pUnit->eUnitFlags |= UNITFLAG_OBJPREOPERATE;
-      D2Common::Units::ChangeAnimMode(pUnit, eD2ObjectAnimMode_ns::Neutral);
+      D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_NEUTRAL);
     }
 
     return pUnit;
@@ -710,7 +710,7 @@ void __fastcall InitFuncGoldPlaceholder(D2ObjectInitFnArg * pInitArg) {
     ROOM* pRoom;
     POINT ptSpawnPos;
     ::UNIT* pUnit = pInitArg->pObject;
-    if (!(!pUnit || UnitGetMode(pUnit) == Death)) {
+    if (!(!pUnit || UnitGetMode(pUnit) == MMODE_DEATH)) {
       return;
     }
 
@@ -794,7 +794,7 @@ void __fastcall InitFuncFire(D2ObjectInitFnArg * pInitArg) {
     if (pInitArg->pObjectTxt->Mode[2]) {
       ::UNIT* pUnit;
       pUnit = pInitArg->pObject;
-      if ((!pUnit || UnitGetMode(pUnit) == Death) && !pInitArg->pObjectTxt->Mode[0]) {
+      if ((!pUnit || UnitGetMode(pUnit) == MMODE_DEATH) && !pInitArg->pObjectTxt->Mode[0]) {
         D2Common::Units::ChangeAnimMode(pUnit, 2);
       }
     }
@@ -874,7 +874,7 @@ void __fastcall InitFuncFissure(D2ObjectInitFnArg * pInitArg) {
 // 1.14d mac: 001ee087
 void __fastcall InitFuncVileDogAfterglow(D2ObjectInitFnArg * pInitArg) {
     ::UNIT* pUnit = pInitArg->pObject;
-    if (!(!pUnit || UnitGetMode(pUnit) == Death)) {
+    if (!(!pUnit || UnitGetMode(pUnit) == MMODE_DEATH)) {
       return;
     }
 
@@ -887,7 +887,7 @@ void __fastcall InitFuncVileDogAfterglow(D2ObjectInitFnArg * pInitArg) {
 // 1.14d mac: 001ed4d5
 void __fastcall InitFuncPermanentPortal(D2ObjectInitFnArg * pInitArg) {
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pInitArg->pRoom);
-    if (!pInitArg->pObject || UnitGetMode(pInitArg->pObject) == Death) {
+    if (!pInitArg->pObject || UnitGetMode(pInitArg->pObject) == MMODE_DEATH) {
       D2Common::Units::ChangeAnimMode(pInitArg->pObject, 1);
       D2Common::Units::BlockCollisionPath(pInitArg->pObject, pInitArg->pRoom, pInitArg->nX, pInitArg->nY);
       GAME::Event::SetEvent(pInitArg->pGame, pInitArg->pObject, 1, (pInitArg->pObjectTxt->FrameCnt[1] >> 8) + 1 + pInitArg->pGame->dwGameFrame, 0, 0);
@@ -1014,7 +1014,7 @@ void __fastcall InitFuncTownPortal(D2ObjectInitFnArg * pInitArg) {
     }
 
     pInitArg->pObject->uTypeData.pUnitDataObject->nShrineId = (uint8_t)eLevelId;
-    if (GetAnimModeInline(pInitArg->pObject) != eD2PlayerAnimMode_ns::Neutral) {
+    if (GetAnimModeInline(pInitArg->pObject) != PMODE_NEUTRAL) {
       return;
     }
 
@@ -1024,7 +1024,7 @@ void __fastcall InitFuncTownPortal(D2ObjectInitFnArg * pInitArg) {
 
 // 1.14d mac: 001edf81
 void __fastcall InitFuncTrappedSoul(D2ObjectInitFnArg * pInitArg) {
-    if (GetAnimModeInline(pInitArg->pObject) != Walk && GetAnimModeInline(pInitArg->pObject) != eD2PlayerAnimMode_ns::Neutral) {
+    if (GetAnimModeInline(pInitArg->pObject) != MMODE_WALK && GetAnimModeInline(pInitArg->pObject) != PMODE_NEUTRAL) {
       return;
     }
 
@@ -1149,7 +1149,7 @@ static BOOL __stdcall sRoomCheckSpawnCollisionSimple(ROOM * pRoom, int32_t nSize
 // Object init/spawn handler (OBJINIT slot 46): seeds a room with a population of monsters (classes 0x193/0x194, chosen 50/50 per object seed) scaled to room area ((Xsize*Ysize>>7)*0x1e>>8). Using the object-control seed it picks random in-room spawn points (modulo room width/height, power-of-2 fast path), validates each via sRoomCheckSpawnCollision, and spawns a monster there with SpawnMonster (Neutral); on success it flags the spawner object (SetupUpdateFlag 2) and decrements the remaining count. Then it walks outward in seeded random directions (via gnDirectionXOffsets/gnDirectionYOffsets) to chain additional spawns around the first, retrying up to a bounded iteration count. Only runs while the object unit is null or dead. No return value.
 // 1.14d mac: 001edac5
 void __fastcall InitFuncTrappedSoulPlaceholder(D2ObjectInitFnArg * pInitArg) {
-    if (pInitArg->pObject && UnitGetMode(pInitArg->pObject) != eD2ObjectAnimMode_ns::Neutral) {
+    if (pInitArg->pObject && UnitGetMode(pInitArg->pObject) != OBJECT_MODE_NEUTRAL) {
       return;
     }
 
@@ -1176,8 +1176,8 @@ void __fastcall InitFuncTrappedSoulPlaceholder(D2ObjectInitFnArg * pInitArg) {
         if (nRoll & 1) {
           nMonClassId = MonsterUnitTrappedSoul2;
         }
-        if (Monster::Create::SpawnMonsterAtRoomPos(pInitArg->pGame, pInitArg->pRoom, pInitArg->nX, pInitArg->nY, nMonClassId, eD2MonsterAnimMode_ns::Neutral, -1, 0)) {
-          D2Common::Units::ChangeAnimMode(pInitArg->pObject, eD2ObjectAnimMode_ns::Opened);
+        if (Monster::Create::SpawnMonsterAtRoomPos(pInitArg->pGame, pInitArg->pRoom, pInitArg->nX, pInitArg->nY, nMonClassId, MMODE_NEUTRAL, -1, 0)) {
+          D2Common::Units::ChangeAnimMode(pInitArg->pObject, OBJECT_MODE_OPENED);
           --nRemainingToSpawn;
         }
 
@@ -1207,8 +1207,8 @@ void __fastcall InitFuncTrappedSoulPlaceholder(D2ObjectInitFnArg * pInitArg) {
               nChainMonClassId = MonsterUnitTrappedSoul2;
             }
             ++nChainLength;
-            if (Monster::Create::SpawnMonsterAtRoomPos(pInitArg->pGame, pInitArg->pRoom, sBase.nX, sBase.nY, nChainMonClassId, eD2MonsterAnimMode_ns::Neutral, -1, 0)) {
-              D2Common::Units::ChangeAnimMode(pInitArg->pObject, eD2ObjectAnimMode_ns::Opened);
+            if (Monster::Create::SpawnMonsterAtRoomPos(pInitArg->pGame, pInitArg->pRoom, sBase.nX, sBase.nY, nChainMonClassId, MMODE_NEUTRAL, -1, 0)) {
+              D2Common::Units::ChangeAnimMode(pInitArg->pObject, OBJECT_MODE_OPENED);
               --nRemainingToSpawn;
             }
           }

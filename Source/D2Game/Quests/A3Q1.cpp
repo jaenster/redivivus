@@ -57,7 +57,7 @@ void __fastcall InitFuncHratliStart(D2ObjectInitFnArg * pInitArg) {
       }
     }
 
-    pSpawnedMonster = Monster::Create::SpawnMonsterAtRoomPos(pInitArg->pGame, pInitArg->pRoom, pInitArg->nX, pInitArg->nY, 0xfd, eD2MonsterAnimMode_ns::Neutral, -1, 0);
+    pSpawnedMonster = Monster::Create::SpawnMonsterAtRoomPos(pInitArg->pGame, pInitArg->pRoom, pInitArg->nX, pInitArg->nY, 0xfd, MMODE_NEUTRAL, -1, 0);
     if (!pSpawnedMonster) {
       return;
     }
@@ -110,7 +110,7 @@ void __fastcall InitFuncHratliEnd(D2ObjectInitFnArg * pInitArg) {
       }
     }
 
-    pMonster = Monster::Create::SpawnMonsterAtRoomPos(pInitArg->pGame, pInitArg->pRoom, pInitArg->nX, pInitArg->nY, 0xfd, eD2MonsterAnimMode_ns::Neutral, -1, 0);
+    pMonster = Monster::Create::SpawnMonsterAtRoomPos(pInitArg->pGame, pInitArg->pRoom, pInitArg->nX, pInitArg->nY, 0xfd, MMODE_NEUTRAL, -1, 0);
     if (!pMonster) {
       return;
     }
@@ -571,7 +571,7 @@ BOOL __fastcall OperateFuncActivateLamEsensTome(D2ObjectOperateFnArg * pOperatio
     }
 
     ::UNIT* pVictim = pOperation->sArg.hObject;
-    if (!pVictim || UnitGetMode(pVictim) == Death) {
+    if (!pVictim || UnitGetMode(pVictim) == MMODE_DEATH) {
       ::SGAMEDATA* pGame = pOperation->sArg.pGame;
       D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pOperation->hPlayer)->pQuestRecord[pGame->nDifficulty];
       BOOL bQuestCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_LamEsensTome, QUESTSTATE_Completed);

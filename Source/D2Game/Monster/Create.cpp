@@ -130,8 +130,8 @@ static void __fastcall OnCreateAttachQuests(D2UnknownCreateMonsterStrc * pQuestE
         Monsters::InitUmods(pGame, pMonster, 6, 1);
         Monsters::InitUmods(pGame, pMonster, 0x12, 1);
         return;
-      case MonsterUnitWarrivAct2:
-        Quests::QUESTS::DispatchMonsterCreateToA2Q4(pGame, pRoom, D2Common::Units::GetXPosFromDynamicPathUnit(pMonster), D2Common::Units::GetYPosFromDynamicPathUnit(pMonster), D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline(MonsterUnitWarrivAct2));
+      case MONSTERCLASS_WARRIVACT2:
+        Quests::QUESTS::DispatchMonsterCreateToA2Q4(pGame, pRoom, D2Common::Units::GetXPosFromDynamicPathUnit(pMonster), D2Common::Units::GetYPosFromDynamicPathUnit(pMonster), D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline(MONSTERCLASS_WARRIVACT2));
         return;
       case MonsterUnitSummoner:
         Quests::QUESTS::AttachToUnitByQuestId(pGame, pMonster, QUESTINT_TheSummoner);
@@ -565,7 +565,7 @@ static void sSpawnMinionGroup(D2UnknownCreateMonsterStrc * pGame, ::UNIT * pUnit
 
       Ai::AiGeneral::AssignMinionOwner(pGameInst, pUnit, nMinionClassId, UNIT_MONSTER, 1, pMonStats->aFlagBytes[0] & Fog::BitBuffer::gadwBitMasks[5]);
       nMinionClassId = Seed::RollRangeInclusive(&pUnit->sSeed, (uint32_t)pMonStats->PartyMin, (uint32_t)pMonStats->PartyMax);
-      SpawnMinionsByPattern(pGameInst, pUnit, (int)pMonStats->minion1, eD2MonsterAnimMode_ns::Neutral, nMinionClassId, ~(uint32_t)(wMinionType >> 2) & 1, 0x40);
+      SpawnMinionsByPattern(pGameInst, pUnit, (int)pMonStats->minion1, MMODE_NEUTRAL, nMinionClassId, ~(uint32_t)(wMinionType >> 2) & 1, 0x40);
       return;
     }
     if (Fog::BitBuffer::gadwBitMasks[4] & pMonStats->aFlagBytes[0]) {
@@ -587,7 +587,7 @@ static void sSpawnMinionGroup(D2UnknownCreateMonsterStrc * pGame, ::UNIT * pUnit
     nPartySize = Seed::RollRangeInclusive(&pUnit->sSeed, (uint32_t)pMonStats->PartyMin, (uint32_t)pMonStats->PartyMax);
     for (int32_t i = 0; i < nPartySize; i++) {
       ::UNIT* pSpawnedMinion;
-      pSpawnedMinion = SpawnMonsterAtUnit(pGameInst, pUnit, (int)*(short int*)(pMonStats->Code + (nMinionTypeSlot * 2 + 0x16)), eD2MonsterAnimMode_ns::Neutral, 4, 0x40);
+      pSpawnedMinion = SpawnMonsterAtUnit(pGameInst, pUnit, (int)*(short int*)(pMonStats->Code + (nMinionTypeSlot * 2 + 0x16)), MMODE_NEUTRAL, 4, 0x40);
       if (pSpawnedMinion && pMonStats->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4]) {
         bMinionIsLeader = 0;
         bIsLeader = 0;
@@ -1151,7 +1151,7 @@ BOOL __fastcall SpawnPredefinedAtUnit(::SGAMEDATA * pGame, ROOM * pRoom, int32_t
         nPosY = 0;
       }
 
-      nResult = SpawnMonsterAtUnitOffset(pGame, pRoom, nPosX, nPosY, nullptr, 0x154, eD2MonsterAnimMode_ns::Skill1, sPredefinedDataUnknown, wFlags);
+      nResult = SpawnMonsterAtUnitOffset(pGame, pRoom, nPosX, nPosY, nullptr, 0x154, MMODE_SKILL1, sPredefinedDataUnknown, wFlags);
     }
 
     return nResult;
@@ -1197,7 +1197,7 @@ BOOL __fastcall SpawnRandomMonster(::SGAMEDATA * pGame, ROOM * pRoom, int32_t nX
     sCreateParams.nClassId = nClassId;
     sCreateParams.pCoordList = nullptr;
     sCreateParams.nFlags = 0;
-    sCreateParams.eMode = eD2MonsterAnimMode_ns::Neutral;
+    sCreateParams.eMode = MMODE_NEUTRAL;
     sCreateParams.nSpawnRadius = 5;
     sCreateParams.pGame = pGame;
     sCreateParams.nX = nX;

@@ -98,7 +98,7 @@ TEST_CASE("d2game items3: a belt town portal scroll opens a portal pair that car
     UNIT * pPotion = nullptr;
     for (UNIT * p = D2Common::INVENTORY::Inventory::GetFirstItem(pUnit->pInventory); p;
          p = D2Common::INVENTORY::Inventory::GetNextItem(p)) {
-        if (UnitGetMode(p) == eD2ItemAnimMode_ns::Belt) {
+        if (UnitGetMode(p) == ITEM_MODE_INVBELT) {
             pPotion = p;
             break;
         }
@@ -106,7 +106,7 @@ TEST_CASE("d2game items3: a belt town portal scroll opens a portal pair that car
     REQUIRE(pPotion != nullptr);
     REQUIRE(Send(tPlayer, Pkt(0x19).U32(nTsc)) == kOk);
     REQUIRE(Send(tPlayer, Pkt(0x25).U32(nTsc).U32(UnitGetId(pPotion))) == kOk);
-    REQUIRE(UnitGetMode(pTsc) == eD2ItemAnimMode_ns::Belt);
+    REQUIRE(UnitGetMode(pTsc) == ITEM_MODE_INVBELT);
     REQUIRE(HandItem(pUnit) == pPotion);
     REQUIRE(Send(tPlayer, Pkt(0x18).U32(UnitGetId(pPotion)).U32(0).U32(0).U32(0)) == kOk);
 

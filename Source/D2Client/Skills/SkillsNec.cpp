@@ -498,7 +498,7 @@ BOOL __fastcall CltStFuncCheckTargetIsUnclaimedGroundItem(::UNIT * pUnit, eD2Ski
     if (!nItemBitField) {
       return 0;
     }
-    if (UnitGetMode(pTargetItem) != eD2PlayerAnimMode_ns::Run) {
+    if (UnitGetMode(pTargetItem) != PMODE_RUN) {
       return 0;
     }
 

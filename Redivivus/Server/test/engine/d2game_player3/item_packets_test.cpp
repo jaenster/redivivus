@@ -75,7 +75,7 @@ TEST_CASE("player3: 0x28 sockets the cursor gem into a held item and refuses the
     CHECK(Inv::INVENTORYGetHandItem(InvOf(tHero.pPlayer)) == nullptr);
     REQUIRE(pSword->pInventory != nullptr);
     CHECK(Inv::GetFirstItem(pSword->pInventory) == pGem);
-    CHECK(ModeOf(pGem) == eD2ItemAnimMode_ns::InItem);
+    CHECK(ModeOf(pGem) == ITEM_MODE_ITEMINV);
 }
 
 TEST_CASE("player3: 0x27 refuses items that are not the player's") {

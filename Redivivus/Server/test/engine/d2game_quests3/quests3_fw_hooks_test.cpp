@@ -84,7 +84,7 @@ TEST_CASE("quests: QUESTS CheckNearbyPrisoners finds a dead 0x1b2 in the unit's 
     // alive: the class matches but the mode is not Dead (12)
     CHECK(Q::CheckNearbyPrisoners(pGame, tPlayer.pUnit, nullptr) == 0);
     const uint32_t nWas = pPrisoner->eAnimMode.ePlayerMode;
-    pPrisoner->eAnimMode.ePlayerMode = (eD2PlayerAnimMode)eD2MonsterAnimMode_ns::Dead;
+    pPrisoner->eAnimMode.ePlayerMode = (eD2PlayerAnimMode)MMODE_DEAD;
     CHECK(Q::CheckNearbyPrisoners(pGame, tPlayer.pUnit, nullptr) == 1);
     // no unit in a multiplayer game: the fallback's room is searched
     const eD2HostGameType eType = pGame->nGameType;

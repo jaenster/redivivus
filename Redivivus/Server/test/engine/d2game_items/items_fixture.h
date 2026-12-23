@@ -256,7 +256,7 @@ inline UNIT * WearItem(UNIT * pPlayer, const char * szCode, EINVBODYLOC eLoc,
     }
     BOOL bBad = 0;
     if (!IMode::EquipItemToBodyLoc(Town().pGame, pPlayer, UnitGetId(pItem), eLoc, 1, &bBad) ||
-        ModeOf(pItem) != eD2ItemAnimMode_ns::Equipment) {
+        ModeOf(pItem) != ITEM_MODE_INVBODY) {
         Inv::SetCursorItem(InvOf(pPlayer), nullptr);
         FreeItem(pItem);
         return nullptr;

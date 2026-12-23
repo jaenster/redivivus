@@ -103,7 +103,7 @@ static inline void SetMagixPrefixInline(UNIT * pUnit, int32_t wMagicPrefix, int3
 
 // Whether an item lies on the floor (on the ground or still dropping).
 static inline BOOL ITEMS_IsOnGroundInline(UNIT * pItem) {
-    if (pItem && (pItem->eAnimMode.eItemMode == Ground || pItem->eAnimMode.eItemMode == Dropped)) {
+    if (pItem && (pItem->eAnimMode.eItemMode == ITEM_MODE_GROUND || pItem->eAnimMode.eItemMode == ITEM_MODE_FLIPPY)) {
       return TRUE;
     }
 

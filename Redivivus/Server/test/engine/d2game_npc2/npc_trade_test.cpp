@@ -254,7 +254,7 @@ TEST_CASE("npc2: a sold magic weapon goes on the vendor's shelf at full durabili
     }
     tHero.TakePackets();
 
-    CHECK(Send(tHero, Sell(tNpc.Guid(), nItem, eD2ItemAnimMode_ns::Container)) == 0);
+    CHECK(Send(tHero, Sell(tNpc.Guid(), nItem, ITEM_MODE_INVGRID)) == 0);
     const Txn t = LastTxn(tHero);
     // 0x2A result 1, trade type 3, naming the sold item, with the new gold.
     CHECK(t.nResult == 1);
@@ -293,7 +293,7 @@ TEST_CASE("npc2: ethereal and personalized items sell without a resale copy") {
         const int32_t nClass = pItem->nClassId;
         const int nShelf = CountClass(tNpc.pNpc, nClass);
         tHero.TakePackets();
-        CHECK(Send(tHero, Sell(tNpc.Guid(), UnitGetId(pItem), eD2ItemAnimMode_ns::Container)) == 0);
+        CHECK(Send(tHero, Sell(tNpc.Guid(), UnitGetId(pItem), ITEM_MODE_INVGRID)) == 0);
         CHECK(LastTxn(tHero).nResult == 1);
         CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) > 1000);
         CHECK(CountClass(tNpc.pNpc, nClass) == nShelf);
@@ -317,7 +317,7 @@ TEST_CASE("npc2: selling from the cursor and from the body") {
     REQUIRE(ToCursor(tHero, pPotion));
     const int32_t nPaid = PlainBuyPrice(tNpc.Txt(), ItemsTxt("hp1"), Town().pGame->nDifficulty);
     tHero.TakePackets();
-    CHECK(Send(tHero, Sell(tNpc.Guid(), UnitGetId(pPotion), eD2ItemAnimMode_ns::Cursor)) == 0);
+    CHECK(Send(tHero, Sell(tNpc.Guid(), UnitGetId(pPotion), ITEM_MODE_HAND)) == 0);
     CHECK(LastTxn(tHero).nResult == 1);
     CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) == 100 + nPaid);
     CHECK(Inv::INVENTORYGetHandItem(InvOf(tHero.pPlayer)) == nullptr);
@@ -330,7 +330,7 @@ TEST_CASE("npc2: selling from the cursor and from the body") {
     tNpc.Menu(tHero.pPlayer, 1);
     const int32_t nGold = Stat(tHero.pPlayer, UNITSTAT_gold);
     tHero.TakePackets();
-    CHECK(Send(tHero, Sell(tNpc.Guid(), UnitGetId(pCap), eD2ItemAnimMode_ns::Equipment)) == 0);
+    CHECK(Send(tHero, Sell(tNpc.Guid(), UnitGetId(pCap), ITEM_MODE_INVBODY)) == 0);
     const Txn t = LastTxn(tHero);
     CHECK(t.nResult == 1);
     CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) > nGold);

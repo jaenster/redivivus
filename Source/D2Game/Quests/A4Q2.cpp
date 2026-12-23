@@ -413,11 +413,11 @@ BOOL __fastcall PlayerEnterGame(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg
 
 // [A4Q3 Terror's End] Spawn Diablo (monster class 0xf3) at the given room/pos; retries with monster-level params -1/5/10. Marks the unit resurrect+init and sets the "Diablo spawned" flag in quest data.
 ::UNIT * __fastcall SpawnDiablo(::SGAMEDATA * pGame, ROOM * pRoom, int nX, int nY, D2QuestDataA4Q2Strc * pQuestData) {
-    ::UNIT* pMonster = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, nX, nY, 0xf3, eD2MonsterAnimMode_ns::Neutral, -1, 0);
+    ::UNIT* pMonster = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, nX, nY, 0xf3, MMODE_NEUTRAL, -1, 0);
     if (!pMonster) {
-      pMonster = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, nX, nY, 0xf3, eD2MonsterAnimMode_ns::Neutral, 5, 0);
+      pMonster = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, nX, nY, 0xf3, MMODE_NEUTRAL, 5, 0);
       if (!pMonster) {
-        pMonster = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, nX, nY, 0xf3, eD2MonsterAnimMode_ns::Neutral, 10, 0);
+        pMonster = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, nX, nY, 0xf3, MMODE_NEUTRAL, 10, 0);
         if (!pMonster) {
           return nullptr;
         }
@@ -815,7 +815,7 @@ static void __stdcall ActivateAllSealsKillChaos(D2QuestDataA4Q2Strc * pQuestSpec
             if (!bMonDead) {
               nMonAlignment = D2Common::Stats::StatsEx::StatsGetAlignment(pUnit);
               if (!nMonAlignment) {
-                Monster::MonsterMode::MonmodeInitModeChange(pUnit, Death, &sMonsterKill);
+                Monster::MonsterMode::MonmodeInitModeChange(pUnit, MMODE_DEATH, &sMonsterKill);
                 Monster::MonsterMode::ExecuteLifecycleTransition(pGame, &sMonsterKill, 1);
               }
             }
@@ -992,7 +992,7 @@ void __fastcall InitFuncSeal(D2ObjectInitFnArg * pInitArg) {
 // 1.14d mac: 002377b9
 BOOL __fastcall OperateFuncDiabloSealActivateKillChaos(D2ObjectOperateFnArg * pOperation) {
     ::UNIT* pVictim = pOperation->sArg.hObject;
-    if (!pVictim || UnitGetMode(pVictim) == Death) {
+    if (!pVictim || UnitGetMode(pVictim) == MMODE_DEATH) {
       D2Common::Units::ChangeAnimMode(pVictim, 1);
       D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(pOperation->nObjectClassId);
       ::SGAMEDATA* pGame = pOperation->sArg.pGame;

@@ -139,16 +139,16 @@ TEST_CASE("quests: A5Q3 the rescued Anya's walk timer outside town runs once she
 
     // Walk outside Harrogath, not reachable: no change.
     pBlock->bAnyaReachable = 0;
-    D2Common::Units::ChangeAnimMode(pAnya, eD2MonsterAnimMode_ns::Walk);
+    D2Common::Units::ChangeAnimMode(pAnya, MMODE_WALK);
     A5Q3::AnyaTimerCallback(pQuest, pAnya);
-    CHECK(Mode(pAnya) == eD2MonsterAnimMode_ns::Walk);
+    CHECK(Mode(pAnya) == MMODE_WALK);
     // Reachable: Walk -> GetHit (the run mode of the escort), GetHit -> Attack1, Neutral -> Walk.
     pBlock->bAnyaReachable = 1;
     A5Q3::AnyaTimerCallback(pQuest, pAnya);
-    CHECK(Mode(pAnya) == eD2MonsterAnimMode_ns::GetHit);
+    CHECK(Mode(pAnya) == MMODE_GETHIT);
     A5Q3::AnyaTimerCallback(pQuest, pAnya);
-    CHECK(Mode(pAnya) == eD2MonsterAnimMode_ns::Attack1);
-    D2Common::Units::ChangeAnimMode(pAnya, eD2MonsterAnimMode_ns::Neutral);
+    CHECK(Mode(pAnya) == MMODE_ATTACK1);
+    D2Common::Units::ChangeAnimMode(pAnya, MMODE_NEUTRAL);
     A5Q3::AnyaTimerCallback(pQuest, pAnya);
-    CHECK(Mode(pAnya) == eD2MonsterAnimMode_ns::Walk);
+    CHECK(Mode(pAnya) == MMODE_WALK);
 }

@@ -289,7 +289,7 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
 // 1.14d mac: 0022df5f
 BOOL __fastcall OperateFuncUseStairDirect(D2ObjectOperateFnArg * pOperation) {
     ::UNIT* pVictim = pOperation->sArg.hObject;
-    if (pVictim && UnitGetMode(pVictim) == Walk) {
+    if (pVictim && UnitGetMode(pVictim) == MMODE_WALK) {
       A2Q6::TakeStairs(pOperation);
     }
 
@@ -310,7 +310,7 @@ BOOL __fastcall IsKhalimsWillNotComplete(::SGAMEDATA * pGame) {
 // Slot from objects.txt bOperateFunction 45.
 // 1.14d mac: 0022df85
 BOOL __fastcall OperateFuncPullSewerLever(D2ObjectOperateFnArg * pOperation) {
-    if (D2Common::Units::GetAnimModeInline(pOperation->sArg.hObject) == eD2ObjectAnimMode_ns::Neutral) {
+    if (D2Common::Units::GetAnimModeInline(pOperation->sArg.hObject) == OBJECT_MODE_NEUTRAL) {
       D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_KhalimsWill);
       if (pQuestData) {
         D2QuestDataA3Q2Strc* pQuestSpecific = pQuestData->pQuestSpecificData.pA3Q2;
@@ -319,7 +319,7 @@ BOOL __fastcall OperateFuncPullSewerLever(D2ObjectOperateFnArg * pOperation) {
         }
 
         if (UNIT::SUnit::FindUnitFromTable(pOperation->sArg.pGame, UNIT_OBJECT, pQuestSpecific->nSewerStairsGUID)) {
-          D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, Operating);
+          D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, OBJECT_MODE_OPERATING);
           D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(pOperation->nObjectClassId);
           GAME::Event::SetEvent(pOperation->sArg.pGame, pOperation->sArg.hObject, 1, (pObjectsTxt->FrameCnt[1] >> 8) + pOperation->sArg.pGame->dwGameFrame, 0, 0);
           pQuestSpecific->nSewerStairsUpdateMode = 2;

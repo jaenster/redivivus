@@ -440,7 +440,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
         D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppAdjacentRooms, &nAdjacentRooms);
         for (uint32_t i = 0; i < (uint32_t)nAdjacentRooms; ++i) {
           for (::UNIT* pUnit = ppAdjacentRooms[i]->pUnitList; pUnit; pUnit = pUnit->ptRoomNext) {
-            if (D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER && UnitGetClass(pUnit) == MonsterUnitPOW && UnitGetMode(pUnit) != eD2MonsterAnimMode_ns::Dead && UnitGetMode(pUnit) != eD2MonsterAnimMode_ns::Death && D2Common::Collision::GetCollisionDistance(pUnit, pQuestArgs->pTarget) < 15) {
+            if (D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER && UnitGetClass(pUnit) == MonsterUnitPOW && UnitGetMode(pUnit) != MMODE_DEAD && UnitGetMode(pUnit) != MMODE_DEATH && D2Common::Collision::GetCollisionDistance(pUnit, pQuestArgs->pTarget) < 15) {
               pA5Q2Data->anWussieMonsterGUIDs[pA5Q2Data->nWussieMonsterCount] = D2Common::Units::GetGUIDInline(pUnit);
               pA5Q2Data->nWussieMonsterCount++;
               pA5Q2Data->nPrisonersFreed++;
@@ -691,7 +691,7 @@ int32_t __fastcall SpawnBarricadePrisoners(D2QuestDataStrc * pQuestData, D2Objec
     int32_t nSpawned = 0;
     if (pQuestData && pQuestData->bIsNotIntroduction) {
       for (int nAttempt = 0; nAttempt < 0x19; ++nAttempt) {
-        ::UNIT* pUnit = Monster::Create::SpawnMonsterAtRoomPos(pQuestData->pGame, nBarricadeObjPtr->pRoom, nBarricadeObjPtr->nX, nBarricadeObjPtr->nY, 0x216, eD2MonsterAnimMode_ns::Neutral, 5, 0);
+        ::UNIT* pUnit = Monster::Create::SpawnMonsterAtRoomPos(pQuestData->pGame, nBarricadeObjPtr->pRoom, nBarricadeObjPtr->nX, nBarricadeObjPtr->nY, 0x216, MMODE_NEUTRAL, 5, 0);
         if (pUnit) {
           pUnit->eUnitFlags |= UNITFLAG_ISRESURRECT | UNITFLAG_ISINIT;
           D2QuestDataA5Q2Strc* pA5Q2Data = pQuestData->pQuestSpecificData.pA5Q2;
@@ -861,7 +861,7 @@ void __fastcall OnBarricadeDestroyed(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT
       for (uint32_t nRoom = 0; nRoom < nRoomCount; ++nRoom) {
         ::UNIT* pPrisoner = ppAdjacentRooms[nRoom]->pUnitList;
         while (pPrisoner) {
-          if (D2Common::Units::GetTypeInline(pPrisoner) == UNIT_MONSTER && UnitGetClass(pPrisoner) == 0x1b2 && UnitGetMode(pPrisoner) == eD2MonsterAnimMode_ns::Dead && D2Common::Collision::GetCollisionDistance(pPrisoner, pBarricadeUnit) < 15) {
+          if (D2Common::Units::GetTypeInline(pPrisoner) == UNIT_MONSTER && UnitGetClass(pPrisoner) == 0x1b2 && UnitGetMode(pPrisoner) == MMODE_DEAD && D2Common::Collision::GetCollisionDistance(pPrisoner, pBarricadeUnit) < 15) {
             break;
           }
 
@@ -977,10 +977,10 @@ void __fastcall PrisonerTimerCallback(D2QuestDataStrc * pQuestData, ::UNIT * pUn
     for (; nPrisonerGroupIdx < (int)_countof(pA5Q2Data->anBarricadePortalGUID); ++nPrisonerGroupIdx) {
       if (nUnitGUID == pA5Q2Data->anBarricadePortalGUID[nPrisonerGroupIdx]) {
         switch (GetAnimModeInline(pUnit)) {
-          case eD2MonsterAnimMode_ns::Neutral:
-            D2Common::Units::ChangeAnimMode(pUnit, Walk);
+          case MMODE_NEUTRAL:
+            D2Common::Units::ChangeAnimMode(pUnit, MMODE_WALK);
             break;
-          case Walk:
+          case MMODE_WALK:
             if (pA5Q2Data->abGroupWussiesKilled[nPrisonerGroupIdx] == 1) {
               pA5Q2Data->anPrisonerTimerCount[nPrisonerGroupIdx]++;
             }
@@ -990,11 +990,11 @@ void __fastcall PrisonerTimerCallback(D2QuestDataStrc * pQuestData, ::UNIT * pUn
             }
 
             if (pA5Q2Data->abPrisonerArrivedAtPortal[nPrisonerGroupIdx]) {
-              D2Common::Units::ChangeAnimMode(pUnit, eD2MonsterAnimMode_ns::GetHit);
+              D2Common::Units::ChangeAnimMode(pUnit, MMODE_GETHIT);
             }
             break;
-          case eD2MonsterAnimMode_ns::GetHit:
-            D2Common::Units::ChangeAnimMode(pUnit, eD2MonsterAnimMode_ns::Attack1);
+          case MMODE_GETHIT:
+            D2Common::Units::ChangeAnimMode(pUnit, MMODE_ATTACK1);
             break;
         }
 

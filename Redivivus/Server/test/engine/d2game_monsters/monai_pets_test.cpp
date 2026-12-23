@@ -151,7 +151,7 @@ std::vector<uint32_t> SummonAll(Arena & tArena, bool bFightersOnly) {
 
 bool Alive(UNIT * p) {
     const uint32_t eMode = p->eAnimMode.eMonsterMode;
-    return eMode != eD2MonsterAnimMode_ns::Death && eMode != eD2MonsterAnimMode_ns::Dead;
+    return eMode != MMODE_DEATH && eMode != MMODE_DEAD;
 }
 
 TEST_CASE("monai: a second summon of a one-pet type replaces the first") {

@@ -13,7 +13,7 @@ namespace {
 
 UNIT * Worn(UNIT * pPlayer, int nBodyLoc) {
     for (UNIT * pItem = Inv::GetFirstItem(InvOf(pPlayer)); pItem; pItem = Inv::GetNextItem(pItem)) {
-        if (ModeOf(pItem) == eD2ItemAnimMode_ns::Equipment && (int)CItems::GetBodyLocation(pItem) == nBodyLoc) {
+        if (ModeOf(pItem) == ITEM_MODE_INVBODY && (int)CItems::GetBodyLocation(pItem) == nBodyLoc) {
             return pItem;
         }
     }
@@ -27,7 +27,7 @@ bool Wear(UNIT * pPlayer, UNIT * pItem, EINVBODYLOC eLoc, BOOL * pbBad = nullptr
     if (pbBad) {
         *pbBad = bBad;
     }
-    return bOk && ModeOf(pItem) == eD2ItemAnimMode_ns::Equipment;
+    return bOk && ModeOf(pItem) == ITEM_MODE_INVBODY;
 }
 
 UNIT * CursorItem(UNIT * pPlayer) {
@@ -67,7 +67,7 @@ TEST_CASE("d2game items: an item is worn only where its item type may go") {
     uint32_t nBad = 0;
     REQUIRE(IMode::TakeItemFromBodyLoc(Town().pGame, tHero.pPlayer, INVBODYLOC_HEAD, 0, &nBad));
     CHECK(CursorItem(tHero.pPlayer) == pCap);
-    CHECK(ModeOf(pCap) == eD2ItemAnimMode_ns::Cursor);
+    CHECK(ModeOf(pCap) == ITEM_MODE_HAND);
     CHECK(Worn(tHero.pPlayer, INVBODYLOC_HEAD) == nullptr);
     // Nothing worn there now: a second take fails.
     UNIT * pHeld = pCap;
@@ -155,7 +155,7 @@ TEST_CASE("d2game items: swapping an equipped item puts the old one on the curso
     REQUIRE(IMode::Swap2HandItem(Town().pGame, tHero.pPlayer, UnitGetId(pSecond), INVBODYLOC_HEAD, 0, &nBad));
     CHECK(Worn(tHero.pPlayer, INVBODYLOC_HEAD) == pSecond);
     CHECK(CursorItem(tHero.pPlayer) == pFirst);
-    CHECK(ModeOf(pFirst) == eD2ItemAnimMode_ns::Cursor);
+    CHECK(ModeOf(pFirst) == ITEM_MODE_HAND);
     REQUIRE(ToGrid(tHero.pPlayer, pFirst, 0, 0));
 }
 
@@ -201,7 +201,7 @@ TEST_CASE("d2game items: potions fill the belt boxes belts.txt gives the worn be
                 FreeItem(pPotion);
                 break;
             }
-            CHECK(ModeOf(pPotion) == eD2ItemAnimMode_ns::Belt);
+            CHECK(ModeOf(pPotion) == ITEM_MODE_INVBELT);
             n++;
         }
         return n;
@@ -216,7 +216,7 @@ TEST_CASE("d2game items: potions fill the belt boxes belts.txt gives the worn be
     // Taking one potion out of the belt puts it on the cursor.
     UNIT * pFirst = nullptr;
     for (UNIT * pItem = Inv::GetFirstItem(InvOf(tHero.pPlayer)); pItem; pItem = Inv::GetNextItem(pItem)) {
-        if (ModeOf(pItem) == eD2ItemAnimMode_ns::Belt) {
+        if (ModeOf(pItem) == ITEM_MODE_INVBELT) {
             pFirst = pItem;
             break;
         }
@@ -225,7 +225,7 @@ TEST_CASE("d2game items: potions fill the belt boxes belts.txt gives the worn be
     uint32_t nResult = 0;
     REQUIRE(IMode::BeltTakeItem(Town().pGame, tHero.pPlayer, UnitGetId(pFirst), &nResult));
     CHECK(CursorItem(tHero.pPlayer) == pFirst);
-    CHECK(ModeOf(pFirst) == eD2ItemAnimMode_ns::Cursor);
+    CHECK(ModeOf(pFirst) == ITEM_MODE_HAND);
     REQUIRE(ToGrid(tHero.pPlayer, pFirst, 0, 0));
     // A non-beltable item never goes to the belt.
     UNIT * pCap = GroundItem("cap");
@@ -307,7 +307,7 @@ TEST_CASE("d2game items: dropping the cursor item puts it on the ground by the p
     IMode::DropItemFromPlayer(Town().pGame, tHero.pPlayer, UnitGetId(pItem));
     CHECK(CursorItem(tHero.pPlayer) == nullptr);
     // DropItemFromPlayer lands it through Drop::DropItem, which sets mode 3 (on the ground).
-    CHECK(ModeOf(pItem) == eD2ItemAnimMode_ns::Ground);
+    CHECK(ModeOf(pItem) == ITEM_MODE_GROUND);
     CHECK(D2Common::Units::UnitGetRoom(pItem) != nullptr);
     CHECK(abs(GridX(pItem) - GridX(tHero.pPlayer)) <= 4);
     CHECK(abs(GridY(pItem) - GridY(tHero.pPlayer)) <= 4);
@@ -327,7 +327,7 @@ TEST_CASE("d2game items: a cursor item exchanges places with the grid item under
     CItems::SetItemDataPage(pNew, INVPAGE_INVENTORY);
     REQUIRE(IMode::ExchangeInventoryItem(Town().pGame, tHero.pPlayer, UnitGetId(pNew), UnitGetId(pInGrid), 2, 1, &nBad));
     CHECK(CursorItem(tHero.pPlayer) == pInGrid);
-    CHECK(ModeOf(pNew) == eD2ItemAnimMode_ns::Container);
+    CHECK(ModeOf(pNew) == ITEM_MODE_INVGRID);
     CHECK(GridX(pNew) == 2);
     CHECK(GridY(pNew) == 1);
     REQUIRE(ToGrid(tHero.pPlayer, pInGrid, 6, 0));

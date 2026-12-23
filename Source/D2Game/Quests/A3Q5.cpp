@@ -780,7 +780,7 @@ static D2_FORCEINLINE D2BitBufferStrc * A3Q5_GetQuestRecord(::SGAMEDATA * pGame,
 // Slot from objects.txt bOperateFunction 53.
 // 1.14d mac: 00231721
 BOOL __fastcall OperateFuncSmashCompellingOrb(D2ObjectOperateFnArg * pOperation) {
-    if (!pOperation->sArg.hObject || UnitGetMode(pOperation->sArg.hObject) == Death) {
+    if (!pOperation->sArg.hObject || UnitGetMode(pOperation->sArg.hObject) == MMODE_DEATH) {
       ::UNIT* pWeapon = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pOperation->hPlayer->pInventory);
       if (pWeapon && D2Common::ITEMS::Items::GetItemsTxtCode(pWeapon) == 0x20326671) {
         D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_TheBlackenedTemple);
@@ -849,7 +849,7 @@ void __fastcall InitFuncCompellingOrb(D2ObjectInitFnArg * pInitArg) {
       return;
     }
 
-    ::UNIT* nSpawnedMonsterPtr = Monster::Create::SpawnMonsterAtRoomPosSimple(pInitArg->pGame, pInitArg->pRoom, pInitArg->nX, pInitArg->nY, 0x16e, eD2MonsterAnimMode_ns::Neutral, 0);
+    ::UNIT* nSpawnedMonsterPtr = Monster::Create::SpawnMonsterAtRoomPosSimple(pInitArg->pGame, pInitArg->pRoom, pInitArg->nX, pInitArg->nY, 0x16e, MMODE_NEUTRAL, 0);
     if (!nSpawnedMonsterPtr) {
       return;
     }

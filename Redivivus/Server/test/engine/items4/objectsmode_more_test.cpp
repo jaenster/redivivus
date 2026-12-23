@@ -178,7 +178,7 @@ TEST_CASE("items4: an identify scroll used from the belt identifies a pack item 
     const std::vector<uint32_t> aKeep = D2GamePlayersTest::UnitGuids(tPlayer.pGame, UNIT_ITEM);
     UNIT * pOut = nullptr;
     for (UNIT * p = Inv::GetFirstItem(pUnit->pInventory); p; p = Inv::GetNextItem(p)) {
-        if (UnitGetMode(p) == eD2ItemAnimMode_ns::Belt) {
+        if (UnitGetMode(p) == ITEM_MODE_INVBELT) {
             pOut = p;
         }
     }
@@ -198,7 +198,7 @@ TEST_CASE("items4: an identify scroll used from the belt identifies a pack item 
     }
     UNIT * pScroll = ScrollToBelt(pUnit, nSlot);
     REQUIRE(pScroll != nullptr);
-    REQUIRE(UnitGetMode(pScroll) == eD2ItemAnimMode_ns::Belt);
+    REQUIRE(UnitGetMode(pScroll) == ITEM_MODE_INVBELT);
     const uint32_t nScrollGuid = UnitGetId(pScroll);
     UNIT * pCap = d2game_items::GiveItem(pUnit, "cap", 0, 0, true, QUALITY_MAGIC);
     REQUIRE(pCap != nullptr);

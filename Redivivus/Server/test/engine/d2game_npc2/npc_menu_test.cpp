@@ -116,7 +116,7 @@ struct GroundGuard {
 
 bool IsOnGround(::SGAMEDATA * pGame, uint32_t nGuid) {
     UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nGuid);
-    return p && UnitGetMode(p) == eD2ItemAnimMode_ns::Ground;
+    return p && UnitGetMode(p) == ITEM_MODE_GROUND;
 }
 
 }  // namespace npc2_menu

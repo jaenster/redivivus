@@ -177,9 +177,9 @@ TEST_CASE("d2game items3: dropping the Horadric Cube empties its page into the p
     CHECK(Send(tPlayer, Pkt(0x17).U32(nCube)) == kOk);
     // The cube lies on the ground; the gem left the cube page for the pack (ItemToInventory with
     // auto placement), still carried by the player.
-    CHECK(UnitGetMode(pCube) == eD2ItemAnimMode_ns::Ground);
+    CHECK(UnitGetMode(pCube) == ITEM_MODE_GROUND);
     CHECK(Inv::CheckDoItemBelongToInventory(pUnit->pInventory, pGem) != 0);
     CHECK(CItems::GetContainingInventoryPage(pGem) == INVPAGE_INVENTORY);
-    CHECK(UnitGetMode(pGem) == eD2ItemAnimMode_ns::Container);
+    CHECK(UnitGetMode(pGem) == ITEM_MODE_INVGRID);
     D2GamePlayersTest::RemoveGroundItemsExcept(pGame, aBefore);
 }

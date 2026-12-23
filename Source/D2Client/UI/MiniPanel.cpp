@@ -480,7 +480,7 @@ void __stdcall InputMiniPanelMouseUp(PARAMS * pMsg) {
             nButtonId = gnMiniPanelButtonFrame[nCenterX];
             if (nButtonId == 7) {
               sHandleButtonClick(nButtonId);
-            } else if (D2Common::Units::GetType(pPlayer) == UNIT_PLAYER && D2Common::Units::GetAnimMode(pPlayer) != eD2PlayerAnimMode_ns::Dead) {
+            } else if (D2Common::Units::GetType(pPlayer) == UNIT_PLAYER && D2Common::Units::GetAnimMode(pPlayer) != PMODE_DEAD) {
               sHandleButtonClick(nButtonId);
             }
           }
@@ -581,7 +581,7 @@ void __stdcall InputMiniPanelMouseDown(PARAMS * pMsg) {
     }
 
     if (gnMiniPanelButtonFrame[nButtonIndex] != 7) {
-      if (UnitGetType(pPlayer) != UNIT_PLAYER || UnitGetMode(pPlayer) == eD2PlayerAnimMode_ns::Dead) {
+      if (UnitGetType(pPlayer) != UNIT_PLAYER || UnitGetMode(pPlayer) == PMODE_DEAD) {
         goto consume_click;
       }
 

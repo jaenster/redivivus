@@ -148,7 +148,7 @@ TEST_CASE("quests: QUESTS Warriv force-starts the Search for Cain when Sisters t
     QuestScope tScope(pGame);
     SpawnScope tSpawn(pGame);
     D2BitBufferStrc * pRecord = Record(tPlayer);
-    UNIT * pWarriv = MonsterBeside(tPlayer, MonsterUnitWarrivAct1, 3, 3);
+    UNIT * pWarriv = MonsterBeside(tPlayer, MONSTERCLASS_WARRIV, 3, 3);
     REQUIRE(pWarriv);
     Set(pRecord, QUEST_AbleGoToAct2, QUESTSTATE_Completed);  // the act-2 part is done already
     Set(pRecord, QUEST_SistersToTheSlaughter, QUESTSTATE_JustCompleted);

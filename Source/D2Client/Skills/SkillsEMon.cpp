@@ -785,7 +785,7 @@ BOOL __fastcall CltDoFuncEMonVineAttack(::UNIT * pUnit, eD2Skills eSkill, int32_
 
     int32_t nMissileId;
     switch (UnitGetMode(pUnit)) {
-      case eD2MonsterAnimMode_ns::Neutral:
+      case MMODE_NEUTRAL:
         if (bFire) {
           ::UNIT* pHitUnit = D2Common::Collision::CallCollisionFunc(D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), (fpMissileSrvDoFuncData)SkillsCltCheckSkillIsValid, nullptr, 1);
           if (pHitUnit) {
@@ -796,7 +796,7 @@ BOOL __fastcall CltDoFuncEMonVineAttack(::UNIT * pUnit, eD2Skills eSkill, int32_
         nMissileId = pSkillTxt->cltmissiled;
         break;
 
-      case eD2MonsterAnimMode_ns::Walk: {
+      case MMODE_WALK: {
         // codegen-chosen: the roll held in a local ahead of the add
         const int nRoll = D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, 2);
         nMissileId = pSkillTxt->cltmissile[3] + nRoll;

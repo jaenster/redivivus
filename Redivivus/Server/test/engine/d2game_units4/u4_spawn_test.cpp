@@ -58,7 +58,7 @@ TEST_CASE("units4: SpawnMonsterAtUnitOffset spawns leaders, their minions and a 
     int aData[3 + 4 * 3] = {4, 0, 0, 0, 0, 1, 2, 0, 3, 0, 2, 5, 2, 2, 0};
     d2game_units::ResetSeed(0x4701);
     const std::set<std::pair<int, uint32_t>> tBefore = d2game_units::AllUnits();
-    const BOOL bOk = Create::SpawnMonsterAtUnitOffset(f.Game(), f.Room(), x0, y0, f.Player(), kFallen, eD2MonsterAnimMode_ns::Neutral, aData, 0x40);
+    const BOOL bOk = Create::SpawnMonsterAtUnitOffset(f.Game(), f.Room(), x0, y0, f.Player(), kFallen, MMODE_NEUTRAL, aData, 0x40);
     CHECK(bOk);
     std::vector<UNIT *> a = NewMonsters(tBefore);
     UNIT * pLeader = At(a, x0, y0);
@@ -99,12 +99,12 @@ TEST_CASE("units4: SpawnMonsterAtUnitOffset steps the class per member and dry-r
     // spawned. Run first, on the spot the plain spawn below then takes.
     int aLead[3 + 3] = {1, 0, 0, 0, 0, 1};
     std::set<std::pair<int, uint32_t>> tBefore = d2game_units::AllUnits();
-    CHECK(Create::SpawnMonsterAtUnitOffset(f.Game(), f.Room(), x0, y0, nullptr, kFallen, eD2MonsterAnimMode_ns::Neutral, aLead, 1));
+    CHECK(Create::SpawnMonsterAtUnitOffset(f.Game(), f.Room(), x0, y0, nullptr, kFallen, MMODE_NEUTRAL, aLead, 1));
     CHECK(NewMonsters(tBefore).empty());
 
     // Spawn flag 0x40 (Create.cpp 845) keeps each member's own minion group from crowding the cells.
     tBefore = d2game_units::AllUnits();
-    CHECK(Create::SpawnMonsterAtUnitOffset(f.Game(), f.Room(), x0, y0, nullptr, kFallen, eD2MonsterAnimMode_ns::Neutral, aData, 0x40));
+    CHECK(Create::SpawnMonsterAtUnitOffset(f.Game(), f.Room(), x0, y0, nullptr, kFallen, MMODE_NEUTRAL, aData, 0x40));
     std::vector<UNIT *> a = NewMonsters(tBefore);
     UNIT * p0 = At(a, x0, y0);
     UNIT * p1 = At(a, x0, y0 + 3);
@@ -116,7 +116,7 @@ TEST_CASE("units4: SpawnMonsterAtUnitOffset steps the class per member and dry-r
     // A kind-5 member without pUnit spawns nothing; with nothing spawned the call returns 0.
     int aNone[3 + 3] = {1, 0, 0, 0, 0, 5};
     tBefore = d2game_units::AllUnits();
-    CHECK_FALSE(Create::SpawnMonsterAtUnitOffset(f.Game(), f.Room(), x0, y0 + 6, nullptr, kFallen, eD2MonsterAnimMode_ns::Neutral, aNone, 0));
+    CHECK_FALSE(Create::SpawnMonsterAtUnitOffset(f.Game(), f.Room(), x0, y0 + 6, nullptr, kFallen, MMODE_NEUTRAL, aNone, 0));
     CHECK(NewMonsters(tBefore).empty());
 }
 
@@ -185,7 +185,7 @@ TEST_CASE("units4: SpawnMonsterGroupAtRandom places the whole layout or reports 
         // As sSpawnMonsterFormation does: the layout spawned at the base (kind 0 members).
         const std::set<std::pair<int, uint32_t>> tMid = d2game_units::AllUnits();
         // Spawn flag 0x40 skips each member's own minion group (Create.cpp 845), so exactly three.
-        CHECK(Create::SpawnMonsterAtUnitOffset(f.Game(), pRoom, nX, nY, nullptr, kFallen, eD2MonsterAnimMode_ns::Neutral, aLayout, 0x40));
+        CHECK(Create::SpawnMonsterAtUnitOffset(f.Game(), pRoom, nX, nY, nullptr, kFallen, MMODE_NEUTRAL, aLayout, 0x40));
         CHECK(NewMonsters(tMid).size() == 3);
     } else {
         CHECK(nX == -1);

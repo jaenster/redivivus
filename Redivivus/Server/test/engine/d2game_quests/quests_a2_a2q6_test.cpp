@@ -469,35 +469,35 @@ TEST_CASE("quests: A2Q6 active filter marks Jerhyn, Meshif, Tyrael and the post-
 
     // Jerhyn: state 1 without steps, or Step0x03; never once Completed.
     pQuest->nStateFlag = 1;
-    CHECK(Active(MonsterUnitJerhyn));
+    CHECK(Active(MONSTERCLASS_JERHYN));
     pQuest->nStateFlag = 2;
-    CHECK_FALSE(Active(MonsterUnitJerhyn));
+    CHECK_FALSE(Active(MONSTERCLASS_JERHYN));
     Set(pRecord, QUEST_TheSevenTombs, QUESTSTATE_Step0x03);
-    CHECK(Active(MonsterUnitJerhyn));
+    CHECK(Active(MONSTERCLASS_JERHYN));
     Set(pRecord, QUEST_TheSevenTombs, QUESTSTATE_Completed);
-    CHECK_FALSE(Active(MonsterUnitJerhyn));
+    CHECK_FALSE(Active(MONSTERCLASS_JERHYN));
     Unset(pRecord, QUEST_TheSevenTombs, QUESTSTATE_Completed);
     Unset(pRecord, QUEST_TheSevenTombs, QUESTSTATE_Step0x03);
     // Meshif: Step0x04.
-    CHECK_FALSE(Active(MonsterUnitMeshif));
+    CHECK_FALSE(Active(MONSTERCLASS_MESHIF));
     Set(pRecord, QUEST_TheSevenTombs, QUESTSTATE_Step0x04);
-    CHECK(Active(MonsterUnitMeshif));
+    CHECK(Active(MONSTERCLASS_MESHIF));
     Unset(pRecord, QUEST_TheSevenTombs, QUESTSTATE_Step0x04);
     // Tyrael (251): live, tomb entered, portal not yet spawned.
     pQuest->bIsNotIntroduction = 1;
     pBlock->bTombEntered = 1;
     pBlock->bTyraelPortalSpawnLock = 0;
-    CHECK(Active(MonsterUnitTyrael2));
+    CHECK(Active(MONSTERCLASS_TYRAEL));
     pBlock->bTyraelPortalSpawnLock = 1;
-    CHECK_FALSE(Active(MonsterUnitTyrael2));
+    CHECK_FALSE(Active(MONSTERCLASS_TYRAEL));
     // Post-win npcs: JustCompleted and their own step clear.
     const struct {
         int nNpc;
         eD2QuestState eStep;
     } aNpcs[] = {
-        {MonsterUnitAtma, QUESTSTATE_Step0x06},     {MonsterUnitWarrivAct2, QUESTSTATE_Step0x07},
-        {MonsterUnitDrognan, QUESTSTATE_Step0x08},  {MonsterUnitLysander, QUESTSTATE_Step0x09},
-        {MonsterUnitDeckardCain2, QUESTSTATE_Step0x10}, {MonsterUnitFara, QUESTSTATE_Step0x11},
+        {MONSTERCLASS_ATMA, QUESTSTATE_Step0x06},     {MONSTERCLASS_WARRIVACT2, QUESTSTATE_Step0x07},
+        {MONSTERCLASS_DROGNAN, QUESTSTATE_Step0x08},  {MONSTERCLASS_LYSANDER, QUESTSTATE_Step0x09},
+        {MonsterUnitDeckardCain2, QUESTSTATE_Step0x10}, {MONSTERCLASS_FARA, QUESTSTATE_Step0x11},
     };
     for (const auto & n : aNpcs) {
         CAPTURE(n.nNpc);
@@ -509,7 +509,7 @@ TEST_CASE("quests: A2Q6 active filter marks Jerhyn, Meshif, Tyrael and the post-
         Unset(pRecord, QUEST_TheSevenTombs, QUESTSTATE_JustCompleted);
     }
     Set(pRecord, QUEST_TheSevenTombs, QUESTSTATE_JustCompleted);
-    CHECK_FALSE(Active(MonsterUnitGreiz));
+    CHECK_FALSE(Active(MONSTERCLASS_GREIZ));
 }
 
 TEST_CASE("quests: A2Q6 level changes advance the state at the true tomb, Duriel's Lair and Canyon") {

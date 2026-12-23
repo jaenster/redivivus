@@ -2723,7 +2723,7 @@ static void __stdcall sSumSocketedItemStats(eD2UnitStat eUnitStat, int * pOutTot
       D2InventoryStrc* pInventory = pItem->pInventory;
       for (UNIT* pNode = INVENTORY::Inventory::GetFirstItem(pInventory); pNode; pNode = INVENTORY::Inventory::GetNextItem(pNode)) {
         UNIT* pSocketed = INVENTORY::Inventory::GetCarriedItem(pNode);
-        if (Units::GetAnimMode(pItem) == eD2ItemAnimMode_ns::Equipment) {
+        if (Units::GetAnimMode(pItem) == ITEM_MODE_INVBODY) {
           *pOutTotal += Stats::StatsEx::StatsGetCurrentStat(pSocketed, eUnitStat, 0);
         }
       }
@@ -3745,7 +3745,7 @@ static int32_t __stdcall DeserializeFromBitBuffer(UNIT * pUnit, D2BitBufferStrc 
     SetItemDataItemVersion(pUnit, BitManipReadInline(pBitBuffer, 10));
 
     uint32_t nAnimMode = BitManipReadInline(pBitBuffer, 3);
-    if (nAnimMode != eD2ItemAnimMode_ns::Ground && nAnimMode != eD2ItemAnimMode_ns::Dropped) {
+    if (nAnimMode != ITEM_MODE_GROUND && nAnimMode != ITEM_MODE_FLIPPY) {
       SetBodyLoc(pUnit, BitManipReadInline(pBitBuffer, 4));
       Units::SetXForStaticUnit(pUnit, BitManipReadInline(pBitBuffer, 4));
       Units::SetYForStaticUnit(pUnit, BitManipReadInline(pBitBuffer, 4));

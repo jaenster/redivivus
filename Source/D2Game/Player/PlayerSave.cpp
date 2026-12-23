@@ -217,8 +217,8 @@ int __fastcall PlrSaveRestoreItemFromSaveData(::SGAMEDATA * pGame, ::UNIT * pUni
     }
 
     switch (UnitGetMode(pItem)) {
-      case Container: {
-        D2Common::Units::ChangeAnimMode(pItem, Cursor);
+      case ITEM_MODE_INVGRID: {
+        D2Common::Units::ChangeAnimMode(pItem, ITEM_MODE_HAND);
         uint32_t nX = pItemUnknownStructure->nPosX;
         uint32_t nY = pItemUnknownStructure->nPosY;
         char nWidth;
@@ -232,16 +232,16 @@ int __fastcall PlrSaveRestoreItemFromSaveData(::SGAMEDATA * pGame, ::UNIT * pUni
         }
         break;
       }
-      case Equipment: {
-        D2Common::Units::ChangeAnimMode(pItem, Cursor);
+      case ITEM_MODE_INVBODY: {
+        D2Common::Units::ChangeAnimMode(pItem, ITEM_MODE_HAND);
         BOOL bUnused;
         if (!ITEMS::ItemMode::EquipItemToBodyLoc(pGame, pUnit, D2Common::Units::GetGUIDInline(pItem), (EINVBODYLOC)(uint8_t)pItemUnknownStructure->nEquipLoc, 1, &bUnused)) {
           return 0xc;
         }
         break;
       }
-      case Belt: {
-        D2Common::Units::ChangeAnimMode(pItem, Cursor);
+      case ITEM_MODE_INVBELT: {
+        D2Common::Units::ChangeAnimMode(pItem, ITEM_MODE_HAND);
         D2Common::Units::SetXForStaticUnit(pItem, pItemUnknownStructure->nPosX);
         D2Common::Units::SetYForStaticUnit(pItem, pItemUnknownStructure->nPosY);
         BOOL bUnused;
@@ -250,16 +250,16 @@ int __fastcall PlrSaveRestoreItemFromSaveData(::SGAMEDATA * pGame, ::UNIT * pUni
         }
         break;
       }
-      case Cursor: {
-        D2Common::Units::ChangeAnimMode(pItem, Cursor);
+      case ITEM_MODE_HAND: {
+        D2Common::Units::ChangeAnimMode(pItem, ITEM_MODE_HAND);
         D2Common::INVENTORY::Inventory::SetCursorItem(pUnit->pInventory, pItem);
         if (!ITEMS::ItemMode::PutItemOnCursor(pGame, pUnit, pItem)) {
           return 0xc;
         }
         break;
       }
-      case InItem: {
-        D2Common::Units::ChangeAnimMode(pItem, Cursor);
+      case ITEM_MODE_ITEMINV: {
+        D2Common::Units::ChangeAnimMode(pItem, ITEM_MODE_HAND);
         int32_t nUnused;
         if (!*ppItemOut || !ITEMS::ItemMode::PutItemInItem(pGame, pUnit, D2Common::Units::GetGUIDInline(pItem), D2Common::Units::GetGUIDInline(*ppItemOut), &nUnused, 0, 1, 0, 0)) {
           return 0xc;
@@ -287,13 +287,13 @@ int __fastcall PlrSaveRestoreItemToUnit(::SGAMEDATA * pGame, ::UNIT * pUnit, ::U
     eD2ItemAnimMode eAnimMode;
     int nPlaceResult;
     if (!pSourceItem) {
-      eAnimMode = Container;
+      eAnimMode = ITEM_MODE_INVGRID;
     } else {
       eAnimMode = UnitGetMode(pSourceItem);
     }
 
     switch (eAnimMode) {
-      case Container: {
+      case ITEM_MODE_INVGRID: {
         D2Common::Units::ChangeAnimMode(pSourceItem, 4);
         int32_t nItemGUID = !pSourceItem ? -1 : UnitGetId(pSourceItem);
         nPlaceResult = ITEMS::ItemMode::ItemToInventory(".\\PLAYER\\PlrSave.cpp", 0x13f, pGame, pUnit, nItemGUID, D2Common::Units::GetXPosFromDynamicPathUnit(pSourceItem), D2Common::Units::GetYPosFromDynamicPathUnit(pSourceItem), 0, 1, 0);
@@ -302,7 +302,7 @@ int __fastcall PlrSaveRestoreItemToUnit(::SGAMEDATA * pGame, ::UNIT * pUnit, ::U
         }
         break;
       }
-      case Equipment: {
+      case ITEM_MODE_INVBODY: {
         D2Common::Units::ChangeAnimMode(pSourceItem, 4);
         DWORD nItemGUID = !pSourceItem ? -1 : UnitGetId(pSourceItem);
         nPlaceResult = ITEMS::ItemMode::EquipItemToBodyLoc(pGame, pUnit, nItemGUID, D2Common::ITEMS::Items::GetBodyLocation(pSourceItem), 1, (BOOL*)&eBodyLocation);
@@ -311,7 +311,7 @@ int __fastcall PlrSaveRestoreItemToUnit(::SGAMEDATA * pGame, ::UNIT * pUnit, ::U
         }
         break;
       }
-      case Belt: {
+      case ITEM_MODE_INVBELT: {
         D2Common::Units::ChangeAnimMode(pSourceItem, 4);
         DWORD nItemGUID = !pSourceItem ? -1 : UnitGetId(pSourceItem);
         nPlaceResult = ITEMS::ItemMode::TryPlaceInBelt(pGame, pUnit, nItemGUID, D2Common::Units::GetXPosFromDynamicPathUnit(pSourceItem), 0, (BOOL*)&eBodyLocation);
@@ -320,7 +320,7 @@ int __fastcall PlrSaveRestoreItemToUnit(::SGAMEDATA * pGame, ::UNIT * pUnit, ::U
         }
         break;
       }
-      case Cursor:
+      case ITEM_MODE_HAND:
         D2Common::Units::ChangeAnimMode(pSourceItem, 4);
         D2Common::INVENTORY::Inventory::SetCursorItem(pUnit->pInventory, pSourceItem);
         nPlaceResult = ITEMS::ItemMode::PutItemOnCursor(pGame, pUnit, pSourceItem);
@@ -328,7 +328,7 @@ int __fastcall PlrSaveRestoreItemToUnit(::SGAMEDATA * pGame, ::UNIT * pUnit, ::U
           return 0xc;
         }
         break;
-      case InItem: {
+      case ITEM_MODE_ITEMINV: {
         D2Common::Units::ChangeAnimMode(pSourceItem, 4);
         if (!eBodyLocation) {
           return 0xc;
@@ -359,8 +359,8 @@ static int __stdcall sPlrSaveRestoreEquippedItem(::SGAMEDATA * pGame, D2UnknownI
     }
 
     switch (UnitGetMode(pItem)) {
-      case Container: {
-        D2Common::Units::ChangeAnimMode(pItem, Cursor);
+      case ITEM_MODE_INVGRID: {
+        D2Common::Units::ChangeAnimMode(pItem, ITEM_MODE_HAND);
         uint32_t nX = pItemUnknownStructure->nPosX;
         uint32_t nY = pItemUnknownStructure->nPosY;
         D2Common::Units::SetXForStaticUnit(pItem, nX);
@@ -371,7 +371,7 @@ static int __stdcall sPlrSaveRestoreEquippedItem(::SGAMEDATA * pGame, D2UnknownI
         }
         break;
       }
-      case Equipment: {
+      case ITEM_MODE_INVBODY: {
         D2InventoryStrc* pInventory = pUnit->pInventory;
         int nBodyLoc = D2Common::ITEMS::Items::GetBodyLocation(pItem);
         if (!nBodyLoc || !D2Common::INVENTORY::Inventory::GetItemAtBodyLoc(pInventory, pItem, nBodyLoc)) {
@@ -388,7 +388,7 @@ static int __stdcall sPlrSaveRestoreEquippedItem(::SGAMEDATA * pGame, D2UnknownI
 
         D2Common::ITEMS::Items::SetBodyLoc(pItem, (EINVBODYLOC)nBodyLoc);
         pItem->eUnitFlags &= ~UNITFLAG_TARGETABLE;
-        D2Common::Units::ChangeAnimMode(pItem, Equipment);
+        D2Common::Units::ChangeAnimMode(pItem, ITEM_MODE_INVBODY);
         D2Common::ITEMS::Items::SetItemDataPage(pItem, INVPAGE_None);
         D2Common::ITEMS::Items::EditItemDataD2ItemCmd(pItem, ITEMCMD_BODYLOC_PUT_ITEM, 1);
         pItem->eUnitFlags &= ~UNITFLAG_ISRESURRECT;
@@ -397,12 +397,12 @@ static int __stdcall sPlrSaveRestoreEquippedItem(::SGAMEDATA * pGame, D2UnknownI
         Quests::QUESTS::OnItemPickedUp(pGame, pUnit, pItem);
         break;
       }
-      case InItem: {
+      case ITEM_MODE_ITEMINV: {
         if (!*pGame2) {
           return 0xd;
         }
 
-        D2Common::Units::ChangeAnimMode(pItem, Cursor);
+        D2Common::Units::ChangeAnimMode(pItem, ITEM_MODE_HAND);
         int32_t nUnused;
         if (!ITEMS::ItemMode::PutItemInItem(pGame, pUnit, D2Common::Units::GetGUIDInline(pItem), D2Common::Units::GetGUIDInline(*pGame2), &nUnused, 0, 1, 0, 0)) {
           return 0xd;
@@ -426,9 +426,9 @@ static int __stdcall sPlrSaveRestoreEquippedItem(::SGAMEDATA * pGame, D2UnknownI
 // 1.14d mac: 0020961b
 static int __stdcall sPlrSaveRestoreItemToBodyLoc(::UNIT * pUnit, ::SGAMEDATA * pGame, ::UNIT * pUnit2, ::UNIT * pParentItem) {
     switch (D2Common::Units::GetAnimModeInline(pUnit)) {
-      case InItem:
+      case ITEM_MODE_ITEMINV:
         if (pParentItem) {
-          D2Common::Units::ChangeAnimMode(pUnit, Cursor);
+          D2Common::Units::ChangeAnimMode(pUnit, ITEM_MODE_HAND);
           int32_t nParentGUID = UnitGetId(pParentItem);
           int32_t nUnused;
           if (ITEMS::ItemMode::PutItemInItem(pGame, pUnit2, D2Common::Units::GetGUIDInline(pUnit), nParentGUID, &nUnused, 0, 1, 0, 0)) {
@@ -437,7 +437,7 @@ static int __stdcall sPlrSaveRestoreItemToBodyLoc(::UNIT * pUnit, ::SGAMEDATA * 
         }
       default:
         return 0xd;
-      case Equipment: {
+      case ITEM_MODE_INVBODY: {
         D2InventoryStrc* pInventory = pUnit2->pInventory;
         int nBodyLoc = D2Common::ITEMS::Items::GetBodyLocation(pUnit);
         if (!nBodyLoc || !D2Common::INVENTORY::Inventory::GetItemAtBodyLoc(pInventory, pUnit, nBodyLoc)) {
@@ -457,7 +457,7 @@ static int __stdcall sPlrSaveRestoreItemToBodyLoc(::UNIT * pUnit, ::SGAMEDATA * 
           pUnit->eUnitFlags &= ~UNITFLAG_TARGETABLE;
         }
 
-        D2Common::Units::ChangeAnimMode(pUnit, Equipment);
+        D2Common::Units::ChangeAnimMode(pUnit, ITEM_MODE_INVBODY);
         D2Common::ITEMS::Items::SetItemDataPage(pUnit, INVPAGE_None);
         D2Common::ITEMS::Items::EditItemDataD2ItemCmd(pUnit, ITEMCMD_BODYLOC_PUT_ITEM, 1);
         if (pUnit) {
@@ -469,8 +469,8 @@ static int __stdcall sPlrSaveRestoreItemToBodyLoc(::UNIT * pUnit, ::SGAMEDATA * 
         Quests::QUESTS::OnItemPickedUp(pGame, pUnit2, pUnit);
         break;
       }
-      case Container: {
-        D2Common::Units::ChangeAnimMode(pUnit, Cursor);
+      case ITEM_MODE_INVGRID: {
+        D2Common::Units::ChangeAnimMode(pUnit, ITEM_MODE_HAND);
         int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
         int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
         int32_t nItemGUID = UnitGetId(pUnit);
@@ -2071,7 +2071,7 @@ static int32_t __stdcall sOldSaveGameLoadingPart8(::UNIT * pUnit, uint8_t * pdwR
           if (bDead) {
             PlayerPets::ServerUnitRemovePetFromUnit(pGame, pUnit, pMerc);
             pMerc->eUnitFlags |= UNITFLAG_ISDEAD;
-            UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pMerc, eD2MonsterAnimMode_ns::Dead);
+            UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pMerc, MMODE_DEAD);
             Monster::RemoveAiAndRegenTimers(pGame, pMerc);
           }
 

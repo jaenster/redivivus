@@ -642,7 +642,7 @@ void __fastcall TimerCallbackMephistoApproach(D2QuestDataStrc * pQuestData, ::UN
     D2QuestDataA3Q6Strc* pA3Q6Data = pQuestData->pQuestSpecificData.pA3Q6;
     if (pA3Q6Data->nMephistoApproachMode == 2) {
       const uint32_t eAnimMode = D2Common::Units::GetAnimModeInline(pUnit);
-      if (eAnimMode == Walk) {
+      if (eAnimMode == MMODE_WALK) {
         return;
       }
 
@@ -653,12 +653,12 @@ void __fastcall TimerCallbackMephistoApproach(D2QuestDataStrc * pQuestData, ::UN
 
         const uint32_t nDist = D2Common::Collision::GetDistanceBetweenUnits(pRoomUnit, pUnit);
         if (nDist < 0x12) {
-          if (eAnimMode == Death) {
+          if (eAnimMode == MMODE_DEATH) {
             pA3Q6Data->nMephistoAnimMode = 2;
-            D2Common::Units::ChangeAnimMode(pUnit, eD2MonsterAnimMode_ns::Neutral);
-          } else if (eAnimMode == eD2MonsterAnimMode_ns::Neutral) {
+            D2Common::Units::ChangeAnimMode(pUnit, MMODE_NEUTRAL);
+          } else if (eAnimMode == MMODE_NEUTRAL) {
             pA3Q6Data->nMephistoAnimMode = 2;
-            D2Common::Units::ChangeAnimMode(pUnit, Walk);
+            D2Common::Units::ChangeAnimMode(pUnit, MMODE_WALK);
             D2Common::Units::RemoveCollisionVector(pUnit);
           }
 

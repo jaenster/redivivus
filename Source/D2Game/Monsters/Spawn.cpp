@@ -127,9 +127,9 @@ BOOL __fastcall FindRandomPositionForMonster(::SGAMEDATA * pGame, ROOM * pRoom, 
             continue;
           }
 
-          pSpawnedUnit = Monster::Create::SpawnMonsterInRoomCoordList(pGameLocal, pRoomWork, pCoordList, nX, nY, nClassId, eD2MonsterAnimMode_ns::Neutral, -1, 1);
+          pSpawnedUnit = Monster::Create::SpawnMonsterInRoomCoordList(pGameLocal, pRoomWork, pCoordList, nX, nY, nClassId, MMODE_NEUTRAL, -1, 1);
         } else {
-          pSpawnedUnit = Monster::Create::SpawnMonsterAtRoomPos(pGameLocal, pRoomWork, nX, nY, nClassId, eD2MonsterAnimMode_ns::Neutral, -1, 1);
+          pSpawnedUnit = Monster::Create::SpawnMonsterAtRoomPos(pGameLocal, pRoomWork, nX, nY, nClassId, MMODE_NEUTRAL, -1, 1);
         }
         if (pSpawnedUnit) {
           *pX = nX;
@@ -174,9 +174,9 @@ BOOL __stdcall SpawnMonsterGroupAtRandom(::SGAMEDATA * pGame, ROOM * pRoom, D2Ro
             break;
           }
 
-          pMonster = Monster::Create::SpawnMonsterInRoomCoordList(pGame, pRoom, pCoordList, pOffset[0] + nBaseX, pOffset[1] + nBaseY, nClassId, eD2MonsterAnimMode_ns::Neutral, -1, 1);
+          pMonster = Monster::Create::SpawnMonsterInRoomCoordList(pGame, pRoom, pCoordList, pOffset[0] + nBaseX, pOffset[1] + nBaseY, nClassId, MMODE_NEUTRAL, -1, 1);
         } else {
-          pMonster = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, pOffset[0] + nBaseX, pOffset[1] + nBaseY, nClassId, eD2MonsterAnimMode_ns::Neutral, -1, 1);
+          pMonster = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, pOffset[0] + nBaseX, pOffset[1] + nBaseY, nClassId, MMODE_NEUTRAL, -1, 1);
         }
 
         if (!pMonster) {
@@ -214,7 +214,7 @@ static ::UNIT * __stdcall sSpawnMonsterWithMinions(::SGAMEDATA * pGame, ROOM * p
         return nullptr;
       }
 
-      pUnit = Monster::Create::SpawnMonsterInRoomCoordList(pGame, pRoom, pCoordList, nFoundX, nFoundY, nClassId, eD2MonsterAnimMode_ns::Neutral, -1, 0);
+      pUnit = Monster::Create::SpawnMonsterInRoomCoordList(pGame, pRoom, pCoordList, nFoundX, nFoundY, nClassId, MMODE_NEUTRAL, -1, 0);
       if (!pUnit) {
         return nullptr;
       }
@@ -234,7 +234,7 @@ static ::UNIT * __stdcall sSpawnMonsterWithMinions(::SGAMEDATA * pGame, ROOM * p
 
       nMinionCount = D2Common::Seed::RandomRandomNumberSelector(&pUnit->sSeed, byGroupSizeMax - byGroupSizeMin + 1);
       for (nMinionIdx = nMinionCount + byGroupSizeMin; nMinionIdx > 0; nMinionIdx--) {
-        Monster::Create::SpawnMonsterAtCoordList(pGame, pCoordList, pUnit, nClassId, eD2MonsterAnimMode_ns::Neutral, 3, 0);
+        Monster::Create::SpawnMonsterAtCoordList(pGame, pCoordList, pUnit, nClassId, MMODE_NEUTRAL, 3, 0);
       }
 
       return pUnit;
@@ -263,7 +263,7 @@ static ::UNIT * __stdcall sSpawnMonsterGroup(::SGAMEDATA * pGame, ROOM * pRoom, 
         return nullptr;
       }
 
-      pUnit = Monster::Create::SpawnMonsterInRoomCoordList(pGame, pRoom, pCoordList, nX, nY, nClassId, eD2MonsterAnimMode_ns::Neutral, -1, 0);
+      pUnit = Monster::Create::SpawnMonsterInRoomCoordList(pGame, pRoom, pCoordList, nX, nY, nClassId, MMODE_NEUTRAL, -1, 0);
       if (!pUnit) {
         return nullptr;
       }
@@ -271,7 +271,7 @@ static ::UNIT * __stdcall sSpawnMonsterGroup(::SGAMEDATA * pGame, ROOM * pRoom, 
       byMinGrp -= 1;
       nMinionCount = D2Common::Seed::RandomRandomNumberSelector(&pUnit->sSeed, (uint32_t)(uint8_t)(byMaxGrp - 1) - (uint32_t)(uint8_t)byMinGrp + 1);
       for (nMinionIdx = nMinionCount + (uint8_t)byMinGrp; nMinionIdx > 0; nMinionIdx--) {
-        Monster::Create::SpawnMonsterAtCoordList(pGame, pCoordList, pUnit, nClassId, eD2MonsterAnimMode_ns::Neutral, 3, 0);
+        Monster::Create::SpawnMonsterAtCoordList(pGame, pCoordList, pUnit, nClassId, MMODE_NEUTRAL, 3, 0);
       }
 
       return pUnit;
@@ -290,7 +290,7 @@ static BOOL __stdcall sSpawnMonsterFormation(::SGAMEDATA * pGame, ROOM * pRoom, 
       return 0;
     }
 
-    _bSuccess = Monster::Create::SpawnMonsterAtUnitOffset(pGame, pRoom, nOffsetX, nOffsetY, nullptr, nClassId, eD2MonsterAnimMode_ns::Neutral, pGroupOffsetTable, 0);
+    _bSuccess = Monster::Create::SpawnMonsterAtUnitOffset(pGame, pRoom, nOffsetX, nOffsetY, nullptr, nClassId, MMODE_NEUTRAL, pGroupOffsetTable, 0);
     return _bSuccess;
 }
 
@@ -312,7 +312,7 @@ static void __stdcall sSetMinionsForBoss(D2RoomCoordListStrc * pRoomCoordList, i
     int32_t nLeft = nMinionCount;
     do {
       ::UNIT* pMinion;
-      pMinion = Monster::Create::SpawnMonsterAtCoordList(pGame, pRoomCoordList, pUnit, nMinionClassId, eD2MonsterAnimMode_ns::Neutral, 4, 0);
+      pMinion = Monster::Create::SpawnMonsterAtCoordList(pGame, pRoomCoordList, pUnit, nMinionClassId, MMODE_NEUTRAL, 4, 0);
       if (pMinion) {
         AddUniqueModifier(pGame, pMinion, '\x10');
       }
@@ -417,7 +417,7 @@ static ::UNIT * __stdcall sSpawnMonsterWithCollisionObj(::SGAMEDATA * pGame, ROO
       nX--;
       _bRescueQuestDone = Quests::QUESTS::CheckIntroductionFlagByInternalQuestId(pGame, QUESTINT_RescueOnMountArreat);
       if (!_bRescueQuestDone) {
-        eAnimMode = eD2MonsterAnimMode_ns::Dead;
+        eAnimMode = MMODE_DEAD;
       }
     }
 
@@ -856,7 +856,7 @@ static void __stdcall sInitWanderingMonsterRegion(D2MonsterRegionStrc * pMonster
       return;
     }
 
-    ::UNIT* pUnit = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, nX, nY, nWanderingClassId, eD2MonsterAnimMode_ns::Neutral, -1, 0);
+    ::UNIT* pUnit = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, nX, nY, nWanderingClassId, MMODE_NEUTRAL, -1, 0);
     if (!pUnit) {
       return;
     }

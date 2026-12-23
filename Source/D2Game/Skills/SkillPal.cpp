@@ -164,7 +164,7 @@ BOOL __fastcall SrvDoFuncSmite(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eS
     memset(&sDamage, 0, sizeof(sDamage));
     if (!pUnit || UnitGetType(pUnit) != UNIT_PLAYER) {
       ::SGAMEDATA* pQueueGame;
-      Monsters::RecalculateCombatStats(pUnit, eD2MonsterAnimMode_ns::Attack2);
+      Monsters::RecalculateCombatStats(pUnit, MMODE_ATTACK2);
       sDamage.dwStunLen = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[1], eSkill, nSkillLvl);
       sDamage.wResultFlags = UNIT::SUnitDmg::DamageCalcHitCheck(nSkillLvlSaved, pUnit, pTarget, 0, 0);
       apply_damage:
@@ -640,9 +640,9 @@ BOOL __fastcall SrvStFuncCharge(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills e
         int32_t nClassId = D2Common::DATATBLS::MonsterTbls::CheckClassId(D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pUnit));
         eD2MonsterAnimMode eAttackMode;
         if (nClassId != 0x49) {
-          eAttackMode = (nClassId == 0xd3) + eD2MonsterAnimMode_ns::Attack1;
+          eAttackMode = (nClassId == 0xd3) + MMODE_ATTACK1;
         } else {
-          eAttackMode = eD2MonsterAnimMode_ns::Attack2;
+          eAttackMode = MMODE_ATTACK2;
         }
 
         D2ModeChangeStrc sModeChange;
@@ -825,14 +825,14 @@ BOOL __fastcall SrvDoFuncCharge(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills e
         eD2MonsterAnimMode eMode;
         switch (D2Common::DATATBLS::MonsterTbls::CheckClassId(UnitGetClass(pUnit))) {
           case 0x49:
-            eMode = eD2MonsterAnimMode_ns::Skill1;
+            eMode = MMODE_SKILL1;
             break;
           case 0xd3:
           case 0x1b4:
-            eMode = eD2MonsterAnimMode_ns::Attack2;
+            eMode = MMODE_ATTACK2;
             break;
           default:
-            eMode = eD2MonsterAnimMode_ns::Attack1;
+            eMode = MMODE_ATTACK1;
             break;
         }
 

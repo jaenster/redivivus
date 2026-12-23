@@ -356,7 +356,7 @@ TEST_CASE("d2game items2: the tower chest spawner breaks its chest and then drop
         }
     }
     REQUIRE(tPiles.size() == 1);
-    CHECK((int)UnitGetMode(tPiles[0]) == (int)eD2ItemAnimMode_ns::Ground);
+    CHECK((int)UnitGetMode(tPiles[0]) == (int)ITEM_MODE_GROUND);
     const int nDx = D2Common::Units::GetXPosFromDynamicPathUnit(tPiles[0]) - nMx;
     const int nDy = D2Common::Units::GetYPosFromDynamicPathUnit(tPiles[0]) - nMy;
     CHECK(nDx * nDx + nDy * nDy <= 8 * 8);

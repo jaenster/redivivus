@@ -51,9 +51,9 @@ TEST_CASE("loop4 modes: an emptied javelin stack is replaced by the next stack o
     UNIT * pNow = InHand(tHero.pPlayer);
     REQUIRE(pNow != nullptr);
     CHECK(UnitGetId(pNow) == nSpare);
-    CHECK(ModeOf(pNow) == eD2ItemAnimMode_ns::Equipment);
+    CHECK(ModeOf(pNow) == ITEM_MODE_INVBODY);
     // The player is put in mode 1 (neutral) for the swap.
-    CHECK(UnitGetMode(tHero.pPlayer) == eD2PlayerAnimMode_ns::Neutral);
+    CHECK(UnitGetMode(tHero.pPlayer) == PMODE_NEUTRAL);
 }
 
 TEST_CASE("loop4 modes: an emptied magic javelin stack breaks instead of leaving the hand") {

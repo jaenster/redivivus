@@ -34,7 +34,7 @@ void CheckMonsterSound(UNIT * pUnit) {
     CHECK(nHp <= nMax);
     if (nHp == 0 && nMax > 0) {
         const uint32_t eMode = pUnit->eAnimMode.eMonsterMode;
-        CHECK((eMode == eD2MonsterAnimMode_ns::Death || eMode == eD2MonsterAnimMode_ns::Dead));
+        CHECK((eMode == MMODE_DEATH || eMode == MMODE_DEAD));
     }
 }
 
@@ -97,7 +97,7 @@ SweepResult Sweep(Arena & tArena, int nDistance, int nLifePercent, int nFrames, 
             if (!p) {
                 break;
             }
-            bActed = bActed || p->eAnimMode.eMonsterMode != eD2MonsterAnimMode_ns::Neutral;
+            bActed = bActed || p->eAnimMode.eMonsterMode != MMODE_NEUTRAL;
             bHurt = bHurt || Stat(tArena.Player(), UNITSTAT_hitpoints) < kSturdyHp;
             if (i % 16 == 15) {
                 CheckMonsterSound(p);

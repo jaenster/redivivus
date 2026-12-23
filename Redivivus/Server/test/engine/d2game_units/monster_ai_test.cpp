@@ -63,7 +63,7 @@ bool Think(Duel & t) {
     if (!t.pMonster || !t.pTarget) {
         return false;
     }
-    if (t.pMonster->eAnimMode.eMonsterMode != eD2MonsterAnimMode_ns::Neutral ||
+    if (t.pMonster->eAnimMode.eMonsterMode != MMODE_NEUTRAL ||
         D2Common::DATATBLS::ItemStats::StatsGetState(t.pMonster, UNIT_STATE_UNINTERRUPTABLE)) {
         return true;
     }
@@ -96,7 +96,7 @@ void CheckSound(UNIT * pUnit) {
     CHECK(nHp <= Stat(pUnit, UNITSTAT_maxhp));
     if (nHp == 0 && Stat(pUnit, UNITSTAT_maxhp) > 0) {
         const uint32_t eMode = pUnit->eAnimMode.eMonsterMode;
-        CHECK((eMode == eD2MonsterAnimMode_ns::Death || eMode == eD2MonsterAnimMode_ns::Dead));
+        CHECK((eMode == MMODE_DEATH || eMode == MMODE_DEAD));
     }
 }
 

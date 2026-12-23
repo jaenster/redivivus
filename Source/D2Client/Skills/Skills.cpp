@@ -718,13 +718,13 @@ static int sPlayerChooseAttackAnimation(::UNIT * pUnit) {
     ::UNIT* pWeaponItem;
     int32_t nWeaponClass2;
     BOOL bDualWield;
-    int eAnimMode = eD2PlayerAnimMode_ns::Attack1;
+    int eAnimMode = PMODE_ATTACK1;
     ::UNIT* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
     BOOL bTargetIsSmall = TRUE;
     if (pTarget && UnitGetType(pTarget) == UNIT_MONSTER) {
       D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(UnitGetClass(pTarget));
       if (pMonStats2->Height == 2) {
-        eAnimMode = eD2PlayerAnimMode_ns::Attack2;
+        eAnimMode = PMODE_ATTACK2;
         bTargetIsSmall = FALSE;
       }
       if (pMonStats2->Height == 1) {
@@ -733,7 +733,7 @@ static int sPlayerChooseAttackAnimation(::UNIT * pUnit) {
     }
 
     if (D2Common::COMPOSIT::Composit::HasWeaponDrawn(pUnit)) {
-      eAnimMode = eD2PlayerAnimMode_ns::Attack1;
+      eAnimMode = PMODE_ATTACK1;
       bTargetIsSmall = FALSE;
     }
 
@@ -815,7 +815,7 @@ static int32_t sCanTargetDeadMonster(::UNIT * pUnit, eD2Skills eSkills) {
 
     if (pSkillTxt->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gadwBitMasks[5]) {
       const UNIT_TYPE eUnitType = UnitGetType(pTarget);
-      if (eUnitType == UNIT_MONSTER && UnitGetMode(pTarget) == eD2MonsterAnimMode_ns::Dead) {
+      if (eUnitType == UNIT_MONSTER && UnitGetMode(pTarget) == MMODE_DEAD) {
         return (uint32_t)((pSkillTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) != 0);
       }
 
@@ -888,17 +888,17 @@ uint32_t __fastcall CheckTarget(::UNIT * pUnit, ::UNIT * pUnit2, uint32_t nTarge
         }
       ePlayerMode = UnitGetMode(pUnit2);
       if (nTargetFlags & 0x1000) {
-        bShouldReturn = ePlayerMode == eD2PlayerAnimMode_ns::Dead;
+        bShouldReturn = ePlayerMode == PMODE_DEAD;
         if (!bShouldReturn) {
           return 0;
         }
 
         break;
       }
-      if (ePlayerMode == eD2PlayerAnimMode_ns::Dead) {
+      if (ePlayerMode == PMODE_DEAD) {
         return 0;
       }
-      if (ePlayerMode == Death) {
+      if (ePlayerMode == MMODE_DEATH) {
         return 0;
       }
 
@@ -911,14 +911,14 @@ uint32_t __fastcall CheckTarget(::UNIT * pUnit, ::UNIT * pUnit2, uint32_t nTarge
         }
       eAnimMode = UnitGetMode(pUnit2);
       if (nTargetFlags & 0x1000) {
-        if (eAnimMode != Kick) {
+        if (eAnimMode != PMODE_KICK) {
           return 0;
         }
       } else {
-        if (eAnimMode == Kick) {
+        if (eAnimMode == PMODE_KICK) {
           return 0;
         }
-        if (eAnimMode == Death) {
+        if (eAnimMode == MMODE_DEATH) {
           return 0;
         }
       }
@@ -1445,11 +1445,11 @@ static int32_t __stdcall sCastSkillClient(::UNIT * pUnit, eD2Skills eSkill, int3
       eAnimMode = D2Common::Skills::GetSkillMode(pUnit, pSkill);
     }
 
-    if (eAnimMode != Death) {
+    if (eAnimMode != MMODE_DEATH) {
       UNIT::UnitMode::SetAnimMode(pUnit, eAnimMode);
     } else if (!D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_INFERNO) || !(pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[3])) {
       if (pUnit && (UnitGetType(pUnit) == UNIT_PLAYER || UnitGetType(pUnit) == UNIT_MONSTER)) {
-        UNIT::UnitMode::SetAnimMode(pUnit, eD2PlayerAnimMode_ns::Neutral);
+        UNIT::UnitMode::SetAnimMode(pUnit, PMODE_NEUTRAL);
       }
     }
 
@@ -1460,7 +1460,7 @@ static int32_t __stdcall sCastSkillClient(::UNIT * pUnit, eD2Skills eSkill, int3
       if (eSkillResult == SKILL_Attack) {
         D2Common::Units::SetCurrentSkill(pUnit, nullptr);
         if (pUnit && (UnitGetType(pUnit) == UNIT_PLAYER || UnitGetType(pUnit) == UNIT_MONSTER)) {
-          UNIT::UnitMode::SetAnimMode(pUnit, eD2PlayerAnimMode_ns::Neutral);
+          UNIT::UnitMode::SetAnimMode(pUnit, PMODE_NEUTRAL);
         }
       }
     }
@@ -1625,7 +1625,7 @@ uint32_t __fastcall ExecuteClientDoFunc(::UNIT * pUnit, eD2Skills eSkill, int32_
         nDelay = 12;
       }
 
-      if (pSkillTxt->anim != eD2PlayerAnimMode_ns::Sequence || !(pUnit->nSeqFrame & 0xffffff00U)) {
+      if (pSkillTxt->anim != PMODE_SEQUENCE || !(pUnit->nSeqFrame & 0xffffff00U)) {
         GAME::Game::SetSkillDelayEndFrame(GAME::Game::GetEntryIndex() + nDelay);
       }
     }
