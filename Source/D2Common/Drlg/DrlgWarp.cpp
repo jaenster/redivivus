@@ -53,10 +53,10 @@ int * __fastcall GetWarpsIdIfExists(D2DrlgStrc * pDrlg, eD2LevelId eLevel) {
         pLevelDefs = DATATBLS::LvlTbls::LevelDefsGetLine(eLevel);
         return pLevelDefs->Warp;
       }
-      if (pWarpsInfo->nLevelId == LEVEL_None) {
+      if (pWarpsInfo->eLevelId == LEVEL_None) {
         break;
       }
-      if (eLevel == pWarpsInfo->nLevelId) {
+      if (eLevel == pWarpsInfo->eLevelId) {
         return pWarpsInfo->nWarpId;
       }
 
@@ -69,7 +69,7 @@ int * __fastcall GetWarpsIdIfExists(D2DrlgStrc * pDrlg, eD2LevelId eLevel) {
 
 // The warp-id array of the level.
 inline int * __fastcall GetWarpsIdInline(D2DrlgLevelStrc * pLevel) {
-    return GetWarpsIdIfExists(pLevel->pDrlg, pLevel->eD2LevelId);
+    return GetWarpsIdIfExists(pLevel->pDrlg, pLevel->eLevelId);
 }
 
 } // namespace D2Common::Drlg::DrlgRoom
@@ -149,7 +149,7 @@ static inline D2RoomExStrc * FindRoomExWithWarpSlotInline(D2DrlgLevelStrc * pLev
 
 static inline D2PresetUnitStrc * DRLGROOMEX_FindWarpPresetUnitInline(D2RoomExStrc * pRoomEx) {
     D2PresetUnitStrc* pPresetUnit = GetPresetUnits(pRoomEx);
-    while (pPresetUnit && pPresetUnit->eType != UNIT_WARP) {
+    while (pPresetUnit && pPresetUnit->eType != UNIT_ROOMTILE) {
       pPresetUnit = pPresetUnit->pPresetUnitNext;
     }
 
@@ -160,7 +160,7 @@ void __fastcall FindWarpPresetUnit(D2RoomExStrc * pRoomEx) {
     DRLGROOMEX_FindWarpPresetUnitInline(pRoomEx);
 }
 
-// Ensure both levels are allocated+initialized. For each matching visibility-slot pair between eLevel and eLevelTarget, find a room in each level with the corresponding warp flag bit (slot+4), init both rooms, and locate UNIT_WARP preset units. Repeats up to 8 pairs; returns if no matching vis slots.
+// Ensure both levels are allocated+initialized. For each matching visibility-slot pair between eLevel and eLevelTarget, find a room in each level with the corresponding warp flag bit (slot+4), init both rooms, and locate UNIT_ROOMTILE preset units. Repeats up to 8 pairs; returns if no matching vis slots.
 void __fastcall InitWarpConnectionsBetweenLevels(D2DrlgStrc * pDrlg, uint8_t nActNo, eD2LevelId eLevel, eD2LevelId eLevelTarget) {
     OutPlace::AllocDrlgLevelForAct(pDrlg, nActNo);
     D2DrlgLevelStrc* pSrcLevel = GetLevelAndAlloc(pDrlg, eLevel);

@@ -21,7 +21,7 @@ namespace MAI = D2Game::Monster::MonsterAI;
 
 bool HasInteraction(D2GameNpcStrc * pData, D2UnitStrc * pPlayer) {
     for (D2NpcPlayerInteractionStrc * p = pData->pPlayerInteractions; p; p = p->pNext) {
-        if (p->nPlayerGUID == (int)pPlayer->nUnitGUID) {
+        if (p->nPlayerGUID == (int)pPlayer->dwId) {
             return true;
         }
     }
@@ -74,7 +74,7 @@ TEST_CASE("units4: a gambler keeps one proxy inventory per player until it is re
     // monster's GUID is counted apart from the players' and can be this player's.
     Hero tOther(1, "u4gambleB");
     REQUIRE(tOther.pPlayer != nullptr);
-    REQUIRE(tOther.pPlayer->nUnitGUID != tHero.pPlayer->nUnitGUID);
+    REQUIRE(tOther.pPlayer->dwId != tHero.pPlayer->dwId);
     Proxy::RemovePlayerProxyInventory(pGame, tGheed.pNpc, tOther.pPlayer);
     CHECK(Proxy::GetPlayerProxyInventory(pGame, tHero.pPlayer, tGheed.pNpc) != nullptr);
 
@@ -112,7 +112,7 @@ TEST_CASE("units4: AddPlayerInteraction finds the player's node or pushes a new 
     REQUIRE(pData != nullptr);
     D2NpcPlayerInteractionStrc * pA = Proxy::AddPlayerInteraction(pGame, pData, tA.pPlayer);
     REQUIRE(pA != nullptr);
-    CHECK(pA->nPlayerGUID == (int)tA.pPlayer->nUnitGUID);
+    CHECK(pA->nPlayerGUID == (int)tA.pPlayer->dwId);
     D2NpcPlayerInteractionStrc * pB = Proxy::AddPlayerInteraction(pGame, pData, tB.pPlayer);
     CHECK(pData->pPlayerInteractions == pB);
     CHECK(pB->pNext == pA);

@@ -2002,7 +2002,7 @@ BOOL __fastcall SrvHitFuncApplyTerrorToMonster(::SGAMEDATA * pGame, D2UnitStrc *
     if (!pOwnerUnit) {
       return 1;
     }
-    if ((pTarget ? UnitGetType(pTarget) : UNIT_COUNT) != UNIT_MONSTER) {
+    if ((pTarget ? UnitGetType(pTarget) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return 0;
     }
 
@@ -4031,7 +4031,7 @@ void __fastcall ExpireAndFree(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t b
 }
 
 static BOOL sCheckCollisionMode(int nCollisionMode, D2UnitStrc * pUnit) {
-    eD2UnitType nCurMode = !pUnit ? UNIT_COUNT : UnitGetType(pUnit);
+    eD2UnitType nCurMode = !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit);
     switch (nCollisionMode) {
       case 0:
         return 0;

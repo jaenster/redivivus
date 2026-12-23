@@ -19,8 +19,8 @@ namespace units_inactive_item {
 
 std::vector<D2UnitStrc *> ItemsInRoom(ROOM * pRoom, int nClass) {
     std::vector<D2UnitStrc *> t;
-    for (D2UnitStrc * p = pRoom->pUnitList; p; p = p->pRoomNext) {
-        if ((int)p->eUnitType == UNIT_ITEM && p->nClassId == nClass) {
+    for (D2UnitStrc * p = pRoom->pUnitList; p; p = p->ptRoomNext) {
+        if ((int)p->eType == UNIT_ITEM && p->nClassId == nClass) {
             t.push_back(p);
         }
     }

@@ -25,7 +25,7 @@ static inline void ChangeGoldForPlayerInline(D2UnitStrc * pUnit, eD2UnitStat eUn
       D2Common::Stats::StatsEx::SetUnitStat(pUnit, eUnitStat, 0, 0);
       return;
     }
-    if (pUnit->eUnitType == UNIT_PLAYER) {
+    if (pUnit->eType == UNIT_PLAYER) {
       uint32_t nGoldLimit;
       switch (eUnitStat) {
         case UNITSTAT_gold:

@@ -73,7 +73,7 @@ inline uint32_t MONSTATS_TestFlagInline(const D2MonStatsTxt * pMonStatsTxt, TxtM
 }
 
 __attribute__((noinline)) inline int32_t __fastcall MonStatsGetBaseId(D2UnitStrc * pUnit) {
-    if (!pUnit || pUnit->eUnitType != UNIT_MONSTER) {
+    if (!pUnit || pUnit->eType != UNIT_MONSTER) {
       return -1;
     }
 

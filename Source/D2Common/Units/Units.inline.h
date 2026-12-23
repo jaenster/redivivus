@@ -19,9 +19,9 @@
 namespace D2Common::Units {
 
 inline eD2UnitType __fastcall GetType(D2UnitStrc * pUnit) {
-    eD2UnitType eUnitType = UNIT_COUNT;
+    eD2UnitType eUnitType = NUM_UNITTYPE;
     if (pUnit) {
-      eUnitType = pUnit->eUnitType;
+      eUnitType = pUnit->eType;
     }
 
     return eUnitType;
@@ -40,7 +40,7 @@ __attribute__((noinline)) inline int32_t __fastcall GetGUID(D2UnitStrc * pUnit) 
       return -1;
     }
 
-    return pUnit->nUnitGUID;
+    return pUnit->dwId;
 }
 
 __attribute__((noinline)) inline int32_t __fastcall GetClassId(D2UnitStrc * pUnit) {
@@ -60,7 +60,7 @@ inline eD2PlayerAnimMode __fastcall GetAnimMode(D2UnitStrc * pUnit) {
 }
 
 __attribute__((noinline)) inline int32_t __fastcall GetXPosFromDynamicPathUnit(D2UnitStrc * pUnit) {
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = pUnit->eType;
     if (eUnitType != UNIT_OBJECT && ((int)eUnitType <= 3 || (int)eUnitType > 5)) {
       int32_t nXPos;
       if (pUnit->pPath.pDynamicPath) {
@@ -75,7 +75,7 @@ __attribute__((noinline)) inline int32_t __fastcall GetXPosFromDynamicPathUnit(D
 }
 
 __attribute__((noinline)) inline int32_t __fastcall GetYPosFromDynamicPathUnit(D2UnitStrc * pUnit) {
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = pUnit->eType;
     if (eUnitType != UNIT_OBJECT && ((int)eUnitType <= 3 || (int)eUnitType > 5)) {
       int32_t nYPos;
       if (pUnit->pPath.pDynamicPath) {

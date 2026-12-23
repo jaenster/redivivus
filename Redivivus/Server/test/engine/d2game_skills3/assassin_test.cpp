@@ -99,7 +99,7 @@ TEST_CASE("skills3: ApplyChargeUpDamage adds the charge skill's damage and a Bla
     REQUIRE(pTxt->aurastat[0] >= 0);
     SkSrv::SetSkill(pUnit, (eD2Skills)kBladesOfIce, 5, 1);
     auto MakeList = [&](int nCharges) {
-        D2StatListExStrc * p = (D2StatListExStrc *)StatsEx::AllocStatList(pGame->pMemoryPool, 0, 0, UNIT_PLAYER, (int32_t)pUnit->nUnitGUID);
+        D2StatListExStrc * p = (D2StatListExStrc *)StatsEx::AllocStatList(pGame->pMemoryPool, 0, 0, UNIT_PLAYER, (int32_t)pUnit->dwId);
         StatsEx::D2AddStatToStatsListEx(p, UNITSTAT_modifierlist_skill, kBladesOfIce, 0);
         StatsEx::D2AddStatToStatsListEx(p, UNITSTAT_modifierlist_level, 5, 0);
         StatsEx::D2AddStatToStatsListEx(p, (eD2UnitStat)pTxt->aurastat[0], nCharges, 0);

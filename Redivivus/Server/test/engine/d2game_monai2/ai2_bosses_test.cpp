@@ -68,7 +68,7 @@ TEST_CASE("ai2 bosses: the Ancients stand idle until the fight starts, then atta
         REQUIRE(f.Ok());
         D2UnitStrc * pMon = f.Spawn(nClass, 3, 0, 0x2d00 + (uint32_t)nClass);
         REQUIRE(pMon != nullptr);
-        const uint32_t nGuid = pMon->nUnitGUID;
+        const uint32_t nGuid = pMon->dwId;
         REQUIRE(V(AiOf(pMon)->fpFunction) == &AI::ThinkAncient);
         // GetQuestDataAncients is !bAncientsFightStarted: each Ancient only plans its next think.
         CHECK(FramesToHurt(f, nGuid, 120) == 120);
@@ -125,7 +125,7 @@ TEST_CASE("ai2 bosses: Baal's throne after the fifth wave becomes the stairs Baa
     REQUIRE(f.Ok());
     D2UnitStrc * pMon = f.Spawn(543, 6, 0, 0x2d11);
     REQUIRE(pMon != nullptr);
-    const uint32_t nGuid = pMon->nUnitGUID;
+    const uint32_t nGuid = pMon->dwId;
     D2AiGeneralStrc * pAi = AiOf(pMon);
     pAi->nArgs[0] = 5;
     pAi->nArgs[1] = 1;
@@ -188,7 +188,7 @@ TEST_CASE("ai2 bosses: a stored Diablo decision runs its skill on the next think
         REQUIRE(f.Ok());
         D2UnitStrc * pDiablo = f.Spawn(243, 7, 0, 0x2d40 + (uint32_t)c.nDecision);
         REQUIRE(pDiablo != nullptr);
-        const uint32_t nGuid = pDiablo->nUnitGUID;
+        const uint32_t nGuid = pDiablo->dwId;
         D2AiGeneralStrc * pAi = AiOf(pDiablo);
         REQUIRE(V(pAi->fpFunction) == &AI::ThinkDiablo);
         pAi->nArgs[0] = c.nDecision;

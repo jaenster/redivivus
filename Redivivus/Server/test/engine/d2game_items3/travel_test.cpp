@@ -50,24 +50,24 @@ TEST_CASE("d2game items3: 0x49 takes an enabled waypoint to its level and back t
     // sPlayerCanInteractWithWaypoint: an unknown GUID is bad target, a level past levels.txt bad
     // params, a waypoint the player has not found bad data (CheckWaypoint answers 0).
     CHECK(Send(tPlayer, TakeWaypoint(0x7fffff00, LEVEL_ColdPlains)) == kBadTarget);
-    CHECK(Send(tPlayer, TakeWaypoint(pWp->nUnitGUID, 0x7fff)) == kBadParams);
+    CHECK(Send(tPlayer, TakeWaypoint(pWp->dwId, 0x7fff)) == kBadParams);
     if (!D2Common::Waypoints::CheckWaypoint(pWaypoints, (uint16_t)nColdPlains)) {
-        CHECK(Send(tPlayer, TakeWaypoint(pWp->nUnitGUID, LEVEL_ColdPlains)) == kBadData);
+        CHECK(Send(tPlayer, TakeWaypoint(pWp->dwId, LEVEL_ColdPlains)) == kBadData);
         CHECK(LevelOf(pUnit) == LEVEL_RogueEncampment);
     }
     // A wrong packet size is bad params before anything else.
     {
         Pkt tShort(0x49);
-        tShort.U32(pWp->nUnitGUID).U16(LEVEL_ColdPlains);
+        tShort.U32(pWp->dwId).U16(LEVEL_ColdPlains);
         CHECK(Send(tPlayer, tShort) == kBadParams);
     }
     D2Common::Waypoints::EnableWaypoint(pWaypoints, (uint16_t)WaypointId(LEVEL_RogueEncampment));
     // The waypoint's own level: TakeWaypoint returns without moving (eCurLevel == eLevel).
-    CHECK(Send(tPlayer, TakeWaypoint(pWp->nUnitGUID, LEVEL_RogueEncampment)) == kOk);
+    CHECK(Send(tPlayer, TakeWaypoint(pWp->dwId, LEVEL_RogueEncampment)) == kOk);
     CHECK(LevelOf(pUnit) == LEVEL_RogueEncampment);
 
     D2Common::Waypoints::EnableWaypoint(pWaypoints, (uint16_t)nColdPlains);
-    CHECK(Send(tPlayer, TakeWaypoint(pWp->nUnitGUID, LEVEL_ColdPlains)) == kOk);
+    CHECK(Send(tPlayer, TakeWaypoint(pWp->dwId, LEVEL_ColdPlains)) == kOk);
     // InitLevel moved the player into the Cold Plains.
     CHECK(LevelOf(pUnit) == LEVEL_ColdPlains);
 
@@ -75,7 +75,7 @@ TEST_CASE("d2game items3: 0x49 takes an enabled waypoint to its level and back t
     D2UnitStrc * pWp2 = d2game_objects::SpawnObject(pUnit, nClass, 2, 2);
     REQUIRE(pWp2 != nullptr);
     CHECK(LevelOf(pWp2) == LEVEL_ColdPlains);
-    CHECK(Send(tPlayer, TakeWaypoint(pWp2->nUnitGUID, LEVEL_RogueEncampment)) == kOk);
+    CHECK(Send(tPlayer, TakeWaypoint(pWp2->dwId, LEVEL_RogueEncampment)) == kOk);
     CHECK(LevelOf(pUnit) == LEVEL_RogueEncampment);
     D2Game::UNIT::SUnit::ClearInteractInfo(pUnit);
 }
@@ -117,8 +117,8 @@ TEST_CASE("d2game items3: a belt town portal scroll opens a portal pair that car
     const std::vector<D2UnitStrc *> aTown = ObjectsOf(kTownPortal, LEVEL_RogueEncampment);
     REQUIRE(aField.size() == 1);
     REQUIRE(aTown.size() == 1);
-    const uint32_t nFieldGuid = aField[0]->nUnitGUID;
-    const uint32_t nTownGuid = aTown[0]->nUnitGUID;
+    const uint32_t nFieldGuid = aField[0]->dwId;
+    const uint32_t nTownGuid = aTown[0]->dwId;
     // The player remembers its field portal (GetPlayerUniqueId), which OperateFuncPortal compares.
     CHECK(D2Game::PLAYER::Player::GetPlayerUniqueId(pUnit) == nFieldGuid);
     // Each portal's objects.txt nShrineId slot holds the level it leads to.

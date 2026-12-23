@@ -63,7 +63,7 @@ uint32_t TimerFrame(D2UnitStrc * pUnit, int nType) {
 std::vector<D2UnitStrc *> NewUnits(const std::set<std::pair<int, uint32_t>> & aBefore, int nType, int nClass) {
     std::vector<D2UnitStrc *> a;
     for (D2UnitStrc * p : d2game_units::UnitsOfType(nType)) {
-        if (p->nClassId == nClass && !aBefore.count(std::make_pair(nType, p->nUnitGUID))) {
+        if (p->nClassId == nClass && !aBefore.count(std::make_pair(nType, p->dwId))) {
             a.push_back(p);
         }
     }
@@ -123,7 +123,7 @@ TEST_CASE("quests: framework DispatchObjectEvent routes each object class to its
         const std::vector<D2UnitStrc *> aBlockers = NewUnits(aBeforeHarem, UNIT_OBJECT, 0x13e);
         if (pA2Q4->bPortalJerhynSpawned) {
             REQUIRE(aBlockers.size() == 1);
-            CHECK(pA2Q4->nJerhynObjectGUID == (int)aBlockers[0]->nUnitGUID);
+            CHECK(pA2Q4->nJerhynObjectGUID == (int)aBlockers[0]->dwId);
             CHECK(pA2Q4->nHaremBlockerX == Units::GetXPosFromDynamicPathUnit(pHarem) - 2);
         } else {
             CHECK(aBlockers.empty());
@@ -195,7 +195,7 @@ TEST_CASE("quests: framework DispatchObjectEvent routes each object class to its
     D2UnitStrc * pStairs = WorldObject(0x16f, 4, 12);
     if (pStairs) {
         pA3Q2->bSewerStairsInitialized = 1;
-        pA3Q2->nSewerStairsGUID = (int)pStairs->nUnitGUID;
+        pA3Q2->nSewerStairsGUID = (int)pStairs->dwId;
         pA3Q2->nSewerStairsUpdateMode = 1;
         Q::DispatchObjectEvent(pGame, pStairs);
         CHECK(Mode(pStairs) == 1);
@@ -274,7 +274,7 @@ TEST_CASE("quests: framework DispatchObjectEvent routes each object class to its
         const std::vector<D2UnitStrc *> aAnya = NewUnits(aBeforeAnya, UNIT_OBJECT, 0x22e);
         if (pA5Q3->bFrozenAnyaSpawning) {
             REQUIRE(aAnya.size() == 1);
-            CHECK(pA5Q3->nFrozenAnyaObjectGUID == (int)aAnya[0]->nUnitGUID);
+            CHECK(pA5Q3->nFrozenAnyaObjectGUID == (int)aAnya[0]->dwId);
         } else {
             CHECK(TimerFrame(pAnyaMark, 7) == nFrame + 0x19);
         }
@@ -336,7 +336,7 @@ TEST_CASE("quests: framework the object inits set their objects from the quest, 
     Q::InitFuncCainGibbet(&tArg);
     CHECK(Mode(pObject) == 3);
     CHECK(pA1Q4->sSub.bCairnStonesObjectSaved == 1);
-    CHECK(pA1Q4->sSub.nCairnStonesObjectGUID == (int)pObject->nUnitGUID);
+    CHECK(pA1Q4->sSub.nCairnStonesObjectGUID == (int)pObject->dwId);
     // InitFuncMalus @00544950 -> A1Q4 UpdateCainNpcAnimState on Tools of the Trade: Malus taken, its
     // GUID, the Malus mode (2 before the introduction).
     D2QuestDataStrc * pTools = Quest(pGame, QUESTINT_ToolsOfTheTrade);
@@ -346,7 +346,7 @@ TEST_CASE("quests: framework the object inits set their objects from the quest, 
     pA1Q3->bMalusTaken = 0;
     Q::InitFuncMalus(&tArg);
     CHECK(pA1Q3->bMalusTaken == 1);
-    CHECK(pA1Q3->nMalusGUID == (int)pObject->nUnitGUID);
+    CHECK(pA1Q3->nMalusGUID == (int)pObject->dwId);
     CHECK(Mode(pObject) == 1);
     pTools->bIsNotIntroduction = 0;
     Q::InitFuncMalus(&tArg);
@@ -361,7 +361,7 @@ TEST_CASE("quests: framework the object inits set their objects from the quest, 
     pA2Q3->bViperAmuletInitialized = 0;
     Q::InitFuncTaintedSunAltar(&tArg);
     CHECK(pA2Q3->bViperAmuletInitialized);
-    CHECK(pA2Q3->nViperAmuletUnitGUID == (int)pObject->nUnitGUID);
+    CHECK(pA2Q3->nViperAmuletUnitGUID == (int)pObject->dwId);
     CHECK(Mode(pObject) == 3);
     // InitFuncLamEsenTome @00544e30 -> A3Q1 InitObjectMode: mode 2 before the introduction, else the
     // tome mode.
@@ -422,7 +422,7 @@ TEST_CASE("quests: framework the object inits set their objects from the quest, 
     const std::vector<D2UnitStrc *> aJerhyn = NewUnits(aBeforeJerhyn, UNIT_MONSTER, 0xc9);
     if (pA2Q4->bJerhynAiActive) {
         REQUIRE(aJerhyn.size() == 1);
-        CHECK(pA2Q4->nJerhynMonsterGUID == (int)aJerhyn[0]->nUnitGUID);
+        CHECK(pA2Q4->nJerhynMonsterGUID == (int)aJerhyn[0]->dwId);
     }
     // The Seven Tombs not started (state 2+): PlaceJerhyn returns before spawning.
     pTombs->nStateFlag = 2;
@@ -505,7 +505,7 @@ TEST_CASE("quests: framework preset loads, monster creation hooks, council hooks
         D2UnitStrc * pShenk = MonsterNearWorld(pWorld, 0, -3);
         REQUIRE(pShenk != nullptr);
         pA5Q1->bShenkSpawned = 1;
-        pA5Q1->nShenkMonsterGUID = (int)pShenk->nUnitGUID;
+        pA5Q1->nShenkMonsterGUID = (int)pShenk->dwId;
         pA5Q1->bDrlgMapTaken = 0;
         Q::DispatchPresetObjectLoad(pGame, pShenkMark, &tMap);
         CHECK(pA5Q1->pPresetDrlgFile == nullptr);
@@ -555,7 +555,7 @@ TEST_CASE("quests: framework preset loads, monster creation hooks, council hooks
     Q::OnUniqueMonsterSpawned(pGame, pMonster);
     CHECK(pA3Q5->bCouncilTrackingActive);
     CHECK(pA3Q5->nCouncilKillCount == 1);
-    CHECK(pA3Q5->anCouncilKillerGUIDs[0] == (int)pMonster->nUnitGUID);
+    CHECK(pA3Q5->anCouncilKillerGUIDs[0] == (int)pMonster->dwId);
     Q::OnUniqueMonsterSpawned(pGame, pMonster);
     CHECK(pA3Q5->nCouncilKillCount == 1);
 
@@ -599,7 +599,7 @@ TEST_CASE("quests: framework preset loads, monster creation hooks, council hooks
     D2UnitStrc * pItem = d2game_items::NewItem("hp1");
     REQUIRE(pItem != nullptr);
     D2Game::ITEMS::Items::Drop::DropItem(pGame, nullptr, pItem, pWorld->pRoom, pWorld->nX + 2, pWorld->nY + 2);
-    const uint32_t nGuid = pItem->nUnitGUID;
+    const uint32_t nGuid = pItem->dwId;
     REQUIRE(D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nGuid) == pItem);
     Q::RemoveItemFromRoomAndDelete(pGame, pItem);
     CHECK(D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nGuid) == nullptr);

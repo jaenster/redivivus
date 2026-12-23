@@ -62,7 +62,7 @@ struct Act {
 // The level if the act has allocated it, without allocating it.
 D2DrlgLevelStrc * Find(D2DrlgStrc * pDrlg, int nLevel) {
     for (D2DrlgLevelStrc * p = pDrlg->pLevel; p; p = p->pLevelNext) {
-        if ((int)p->eD2LevelId == nLevel) {
+        if ((int)p->eLevelId == nLevel) {
             return p;
         }
     }
@@ -170,7 +170,7 @@ TEST_CASE("d2common: c6 drlg a room by coordinates lays out a placed level that 
     D2RoomExStrc * pRoomEx = Drlg::GetRoomOfCoords(nX, nY, tAct.Drlg(), nullptr, nullptr);
     CHECK(pPlains->pRoomExFirst != nullptr);
     REQUIRE(pRoomEx != nullptr);
-    CHECK(pRoomEx->pLevel == pPlains);
+    CHECK(pRoomEx->ptDrlgLevel == pPlains);
     CHECK(Inside(pRoomEx->sCoords, nX, nY));
 }
 
@@ -274,7 +274,7 @@ TEST_CASE("d2common: c6 drlg a level's warp record is made once from levels.txt 
     Act tAct(0, TRUE, 0x8181);
     D2DrlgActWarpsInfoStrc * pWarps = Drlg::AllocWarpsInfo(tAct.Drlg(), LEVEL_BloodMoor);
     REQUIRE(pWarps != nullptr);
-    CHECK(pWarps->nLevelId == LEVEL_BloodMoor);
+    CHECK(pWarps->eLevelId == LEVEL_BloodMoor);
     CHECK(Drlg::AllocWarpsInfo(tAct.Drlg(), LEVEL_BloodMoor) == pWarps);
     // The Blood Moor's levels.txt Vis columns hold the Den of Evil; AllocWarpsInfo copies Vis and Warp.
     int nSlot = -1;

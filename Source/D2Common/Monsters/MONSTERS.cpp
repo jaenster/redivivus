@@ -404,7 +404,7 @@ BOOL __stdcall IsSandLeaper(D2UnitStrc * pUnit, int32_t bSkip) {
 
 // 1.14d mac: 0017c3d9
 uint32_t __stdcall IsDemon(D2UnitStrc * pUnit) {
-    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_MONSTER) {
+    if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return 0;
     }
 
@@ -419,7 +419,7 @@ uint32_t __stdcall IsDemon(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 0017c433
 BOOL __stdcall IsMonsterUndead(D2UnitStrc * pUnit) {
-    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_MONSTER) {
+    if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return 0;
     }
 
@@ -455,7 +455,7 @@ uint32_t __stdcall UnitIsMarkedBoss(D2MonStatsTxt * pMonStatsTxt, D2UnitStrc * p
 // 2022.01.09 - dzik
 // 1.14d mac: 0017c4ed
 BOOL __stdcall CheckIfMonsterIsDead(D2UnitStrc * pUnit) {
-    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_MONSTER) {
+    if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return 0;
     }
     if (!(UnitGetMode(pUnit) == Death || UnitGetMode(pUnit) == Kick)) {
@@ -604,7 +604,7 @@ int32_t __stdcall GetMonsterBaseId(ROOM * pRoom, int32_t nMonsterId) {
 
 // 1.14d mac: 0017d49c
 uint32_t __stdcall CheckMonStatFlag0xcBit7(D2UnitStrc * pUnit) {
-    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_MONSTER) {
+    if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return 0;
     }
 
@@ -662,7 +662,7 @@ void __stdcall GetUpgradeSkillsAndCount(D2UnitStrc * pUnit, uint32_t * pdwAnimFl
 
 // 1.14d mac: 0017d5da
 uint32_t __stdcall GetMercType(D2UnitStrc * pUnit) {
-    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_MONSTER) {
+    if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return 0;
     }
 
@@ -694,7 +694,7 @@ void __stdcall ApplyDifficultyScaling(D2UnitStrc * pUnit, int32_t bExpansion, ui
     int nDivisor;
     int32_t nValue;
     int nPercent;
-    if (!(!bExpansion && byDifficulty && (pUnit ? UnitGetType(pUnit) : UNIT_COUNT) == UNIT_MONSTER)) {
+    if (!(!bExpansion && byDifficulty && (pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_MONSTER)) {
       return;
     }
 

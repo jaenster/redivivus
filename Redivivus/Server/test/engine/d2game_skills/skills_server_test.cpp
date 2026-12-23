@@ -205,7 +205,7 @@ TEST_CASE("skills: DropItemByCode drops an item of the code beside the unit") {
     REQUIRE(D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(nCode, &nClass) != nullptr);
     D2UnitStrc * pItem = SkSrv::DropItemByCode(Game(), pUnit, nCode, QUALITY_NORMAL);
     REQUIRE(pItem != nullptr);
-    CHECK(pItem->eUnitType == UNIT_ITEM);
+    CHECK(pItem->eType == UNIT_ITEM);
     CHECK((int)pItem->nClassId == nClass);
     CHECK(abs(X(pItem) - X(pUnit)) <= 3);
     CHECK(abs(Y(pItem) - Y(pUnit)) <= 3);
@@ -222,12 +222,12 @@ TEST_CASE("skills: a skill cast from an item's charges spends one charge instead
     // layer level | skill << nChargedSkillLevelBits (6), value charges | max << 8: 3 of 5 at level 4.
     constexpr int kChargeLevel = 4;
     const uint16_t nLayer = (uint16_t)(kChargeLevel + (kFireBolt << 6));
-    D2StatListExStrc * pMods = (D2StatListExStrc *)D2Common::Stats::StatsEx::AllocStatList(Game()->pMemoryPool, 0x40, 0, UNIT_ITEM, (int32_t)pWand->nUnitGUID);
+    D2StatListExStrc * pMods = (D2StatListExStrc *)D2Common::Stats::StatsEx::AllocStatList(Game()->pMemoryPool, 0x40, 0, UNIT_ITEM, (int32_t)pWand->dwId);
     REQUIRE(pMods != nullptr);
     D2Common::Stats::StatsEx::SetStatValue(pMods, UNITSTAT_item_charged_skill, 3 | (5 << 8), nLayer);
     D2Common::Stats::StatsEx::AttachStatListToUnit(pWand, pMods, 1);
-    D2Common::Skills::AddOrRemoveItemSkill(pUnit, (int32_t)pWand->nUnitGUID, (eD2Skills)kFireBolt, kChargeLevel, 3, 0);
-    D2SkillStrc * pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, (eD2Skills)kFireBolt, (int32_t)pWand->nUnitGUID);
+    D2Common::Skills::AddOrRemoveItemSkill(pUnit, (int32_t)pWand->dwId, (eD2Skills)kFireBolt, kChargeLevel, 3, 0);
+    D2SkillStrc * pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, (eD2Skills)kFireBolt, (int32_t)pWand->dwId);
     REQUIRE(pSkill != nullptr);
     D2Common::Units::SetCurrentSkill(pUnit, pSkill);
     SetStat(pUnit, UNITSTAT_mana, 0);
@@ -240,7 +240,7 @@ TEST_CASE("skills: a skill cast from an item's charges spends one charge instead
     }
     // No charge left: refused.
     CHECK_FALSE(SkSrv::CalcManaUse(Game(), pUnit, (eD2Skills)kFireBolt, kChargeLevel));
-    D2Common::Skills::AddOrRemoveItemSkill(pUnit, (int32_t)pWand->nUnitGUID, (eD2Skills)kFireBolt, kChargeLevel, 0, 1);
+    D2Common::Skills::AddOrRemoveItemSkill(pUnit, (int32_t)pWand->dwId, (eD2Skills)kFireBolt, kChargeLevel, 0, 1);
     D2Common::Units::SetCurrentSkill(pUnit, nullptr);
     d2game_items::FreeItem(pWand);
     tPlayer.Reset();

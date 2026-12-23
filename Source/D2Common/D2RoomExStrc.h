@@ -56,7 +56,7 @@ union D2DrlgRoomExDataUnion {
 struct D2RoomExStrc {
     /* 0x00 */ struct D2DrlgOrthStrc * pOrth; // struct D2DrlgOrthStrc* - linked list of orthogonal room connections
     /* 0x04 */ int nSeed; // Initial seed value
-    /* 0x08 */ struct D2RoomExStrc * * ppDrlgRoomsExNear; // struct D2RoomExStrc** - array of near room pointers
+    /* 0x08 */ struct D2RoomExStrc * * pptVisibleRooms; // struct D2RoomExStrc** - array of near room pointers
     /* 0x0C */ uint16_t awRoomsInList[4]; // Max near rooms array capacity
     /* 0x14 */ D2SeedStrc sSeed; // Room seed (nSeedLow + nSeedHigh)
     /* 0x1C */ struct D2RoomExStrc * pStatusNext; // Forward link in activation priority doubly-linked list
@@ -74,7 +74,7 @@ struct D2RoomExStrc {
     /* 0x4C */ struct D2DrlgRoomExRoomTileNodeStrc * pRoomTileNodes; // warp tile nodes (D2DrlgRoomExRoomTileNodeStrc, 0x18 each), linked via pRoomTileNext; sAllocRoomTile pushes, FreeDrlgRoomTile frees
     /* 0x50 */ int nDT1Mask; // Bitmask of DT1 tile files to load
     /* 0x54 */ struct D2DrlgTileGridStrc * pRoomTiles; // Room tile data - holds walls/floors/shadows tile arrays
-    /* 0x58 */ struct D2DrlgLevelStrc * pLevel; // Parent level
+    /* 0x58 */ struct D2DrlgLevelStrc * ptDrlgLevel; // Parent level
     /* 0x5C */ struct D2PresetUnitStrc * pPresetUnit; // Linked list head of preset units (monsters/objects/items)
     /* 0x60 */ int dwOtherFlags; // Secondary flags field
     /* 0x64 */ struct D2DrlgCoordListStrc * pDrlgCoordList; // Logical room info / coord regions

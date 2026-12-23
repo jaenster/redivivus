@@ -34,7 +34,7 @@
 namespace D2Client::UNIT::PlrSkills {
 
 static BOOL sStatesIsUnitTransformable(D2UnitStrc * pUnit) {
-    eD2UnitType eUnitType = UNIT_COUNT;
+    eD2UnitType eUnitType = NUM_UNITTYPE;
     if (pUnit) {
       eUnitType = UnitGetType(pUnit);
     }
@@ -249,7 +249,7 @@ void __fastcall SetFuncSourceUnit(D2UnitStrc * pUnit, eD2States eState) {
     }
 
     eD2UnitType eUnitType = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_source_unit_type, 0);
-    if (!(eUnitType < UNIT_COUNT)) {
+    if (!(eUnitType < NUM_UNITTYPE)) {
       return;
     }
 
@@ -264,7 +264,7 @@ void __fastcall RemFuncSourceUnit(D2UnitStrc * pUnit, eD2States eState) {
 
 // 1.14d mac: 00124bd1
 void __fastcall SetFuncChangeClass(D2UnitStrc * pUnit, eD2States eState) {
-    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_MONSTER) {
+    if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return;
     }
 
@@ -620,7 +620,7 @@ void __fastcall SetFuncRedeemed(D2UnitStrc * pUnit, eD2States eState) {
 // @sourcefile .\UNIT\PlrSkills.cpp
 // 1.14d mac: 001256f6
 void __fastcall RemFuncUninterruptable(D2UnitStrc * pUnit, eD2States eState) {
-    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_MONSTER) {
+    if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return;
     }
 

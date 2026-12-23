@@ -576,7 +576,7 @@ BOOL __fastcall SrvStFuncJump(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills
       }
 
       UNIT::SUnitDmg::DamageCalcAndApplyDamage(pGame, pUnit, pTarget, &sDamage, 0x80);
-      D2Common::Skills::SetParam3(pSkill, !pTarget ? UNIT_COUNT : UnitGetType(pTarget));
+      D2Common::Skills::SetParam3(pSkill, !pTarget ? NUM_UNITTYPE : UnitGetType(pTarget));
       D2Common::Skills::SetParam4(pSkill, !pTarget ? -1 : UnitGetId(pTarget));
     } else {
       D2Common::Skills::SetParam4(pSkill, -1);
@@ -1022,7 +1022,7 @@ static int sTriggerModeChange(D2UnitStrc * pUnit, ::SGAMEDATA * pGame) {
 // 1.14d mac: 0025ede7
 void __fastcall SetInfernoFrame(D2SkillsTxt * pSkillsTxt, D2UnitStrc * pUnit) {
     D2MonStats2Txt* pMonStatsEx;
-    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) == UNIT_MONSTER) {
+    if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_MONSTER) {
       int nMonStats2Idx;
       nMonStats2Idx = UnitGetClass(pUnit);
       if (!(nMonStats2Idx >= 0 && nMonStats2Idx < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize)) {
@@ -1928,7 +1928,7 @@ BOOL __fastcall SrvStFuncMosquito(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Sk
 
     D2Common::Skills::SetParam1(pSkill, nValue);
     D2Common::Skills::SetParam2(pSkill, UnitGetId(pTarget));
-    const int nType = pTarget ? UnitGetType(pTarget) : UNIT_COUNT;
+    const int nType = pTarget ? UnitGetType(pTarget) : NUM_UNITTYPE;
     D2Common::Skills::SetParam3(pSkill, nType);
     return 1;
 }
@@ -2013,7 +2013,7 @@ BOOL __fastcall SrvDoFuncDevourMinionForHP(::SGAMEDATA * pGame, D2UnitStrc * pUn
     }
 
     D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
-    if ((pTarget ? UnitGetType(pTarget) : UNIT_COUNT) != UNIT_MONSTER) {
+    if ((pTarget ? UnitGetType(pTarget) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return 0;
     }
 

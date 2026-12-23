@@ -519,7 +519,7 @@ void __fastcall DrawVerticalCroppedText(uint16_t * wszText, int32_t nX, uint32_t
           }
         } else if (tChar.wChar != L'\n') {
           D2FontGlyphStrc* pGlyph = (*gpfnFontGetCharWidth)(*(const int*)&tChar);
-          if (eRendererMode != RENDERER_Direct3D) {
+          if (eRendererMode != DISPLAYTYPE_DIRECT3D) {
             sGfxData.pDC6 = *gppDC6FontCache;
             sGfxData.nFrameNumber = *(uint16_t*)(pGlyph->abUnverified + 6);
             int32_t nHeight = D2CMP::SRC::CelCmp::GetDC6Height(D2CMP::SRC::CelCmp::GetDC6BlockFromGfxData(&sGfxData));

@@ -2507,7 +2507,7 @@ static DWORD sGetSndUnitClassId(D2UnitStrc * pUnit) {
     eD2UnitType eUnitType;
     int nClassId;
     int32_t nAnimMode;
-    eD2UnitType eTypeValue = UNIT_COUNT;
+    eD2UnitType eTypeValue = NUM_UNITTYPE;
     if (pUnit) {
       eTypeValue = UnitGetType(pUnit);
     }
@@ -2526,7 +2526,7 @@ static eD2UnitType sGetSndUnitType(D2UnitStrc * pUnit) {
     eD2UnitType eUnitType;
     int nClassId;
     int32_t nAnimMode;
-    eD2UnitType eTypeValue = UNIT_COUNT;
+    eD2UnitType eTypeValue = NUM_UNITTYPE;
     if (pUnit) {
       eTypeValue = UnitGetType(pUnit);
     }

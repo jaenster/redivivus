@@ -232,7 +232,7 @@ BOOL __fastcall AttachToUnitByQuestId(::SGAMEDATA * pGame, D2UnitStrc * pUnit, e
 
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, nQuestNoInternal);
     if (pQuestData) {
-      eUnitType = UNIT_COUNT;
+      eUnitType = NUM_UNITTYPE;
       if (pUnit) {
         eUnitType = UnitGetType(pUnit);
       }
@@ -1639,7 +1639,7 @@ void __fastcall FindSpawnableLocation(ROOM * pRoom, POINT * pPoint, uint32_t nSc
 }
 
 void __fastcall RemoveItemFromRoomAndDelete(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UnitGetRoom(pUnit), !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
+    D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UnitGetRoom(pUnit), !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
     D2Common::Units::RemoveCollisionVector(pUnit);
     D2Common::Unit::RemoveUnitFromRoom(pUnit);
     if (pUnit) {
@@ -1984,7 +1984,7 @@ D2UnitStrc * __fastcall SpawnSuperUniqueAtPoint(::SGAMEDATA * pGame, D2UnitStrc 
 
 // 1.14d mac: 00217143
 void __fastcall DispatchPresetObjectLoad(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2MapAIStrc * pMapAI) {
-    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_OBJECT) {
+    if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_OBJECT) {
       return;
     }
 
@@ -2451,7 +2451,7 @@ void __fastcall ProcessActTransition(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
     D2QuestDataStrc* pQuestDataIter;
     D2QuestArgStrc pQuestCallback;
     D2BitBufferStrc* pBitBuffer = GetQuestBitBuffer(pGame, pUnit);
-    if ((pMonster ? UnitGetType(pMonster) : UNIT_COUNT) != UNIT_MONSTER) {
+    if ((pMonster ? UnitGetType(pMonster) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return;
     }
 
@@ -2647,7 +2647,7 @@ BOOL __fastcall CheckNearbyPrisoners(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
     if (pRoom) {
       D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nRoomCount);
       for (uint32_t nRoomIndex = 0; nRoomIndex < nRoomCount; ++nRoomIndex) {
-        for (D2UnitStrc* pIterUnit = ppAdjacentRooms[nRoomIndex]->pUnitList; pIterUnit; pIterUnit = pIterUnit->pRoomNext) {
+        for (D2UnitStrc* pIterUnit = ppAdjacentRooms[nRoomIndex]->pUnitList; pIterUnit; pIterUnit = pIterUnit->ptRoomNext) {
           if (GetTypeInline(pIterUnit) == UNIT_MONSTER && GetClassIdInline(pIterUnit) == 0x1b2 && GetAnimModeInline(pIterUnit) == eD2MonsterAnimMode_ns::Dead) {
             return 1;
           }

@@ -36,7 +36,7 @@ int Percent(int nBase, int nPercent) {
 Expected ExpectedStats(int nClass) {
     D2MonStatsTxt * pTxt = MonStats(nClass);
     ::SGAMEDATA * pGame = GetWorld()->pGame;
-    const bool bMultiplayer = !(pGame->nGameType == SGAMETYPE_BNET_HOST && pGame->eGameType == GAMETYPE_SINGLEPLAYER);
+    const bool bMultiplayer = !(pGame->nGameType == SGAMETYPE_BNET_HOST && pGame->eGameType == GT_SINGLE_PLAYER);
     Expected t;
     t.nLevel = pTxt->aLevel[0];
     D2DataTableTxtStrc * pTables = D2Common::ITEMS::Items::sgptDataTable;
@@ -117,8 +117,8 @@ TEST_CASE("units: every monstats row spawns findable, in the Blood Moor, with it
         }
         nSpawned++;
         CAPTURE(nClass);
-        const uint32_t nGuid = pUnit->nUnitGUID;
-        CHECK(pUnit->eUnitType == UNIT_MONSTER);
+        const uint32_t nGuid = pUnit->dwId;
+        CHECK(pUnit->eType == UNIT_MONSTER);
         CHECK(pUnit->nClassId == nClass);
         CHECK(D2Game::UNIT::SUnit::FindUnitFromTable(pWorld->pGame, UNIT_MONSTER, nGuid) == pUnit);
         ROOM * pRoom = D2Common::Units::UnitGetRoom(pUnit);
@@ -157,6 +157,6 @@ TEST_CASE("units: a monster's GUIDs count up and its seed differs from the next 
     REQUIRE(pA != nullptr);
     REQUIRE(pB != nullptr);
     // IncrementUnitGUIDCounter hands out the next GUID of the type's counter.
-    CHECK(pB->nUnitGUID > pA->nUnitGUID);
+    CHECK(pB->dwId > pA->dwId);
     CHECK(pA->sSeed.nSeedLow != pB->sSeed.nSeedLow);
 }

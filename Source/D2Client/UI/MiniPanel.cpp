@@ -372,7 +372,7 @@ static void sHandleButtonClick(int32_t nButtonId) {
       return;
       case 3:
         eGameType = GAME::Game::GetD2GSGameType();
-      if (eGameType != GAMETYPE_SINGLEPLAYER) {
+      if (eGameType != GT_SINGLE_PLAYER) {
         _bFlagActive = ui::GetUIFlag(UI_PARTYSCREEN);
         eUI = UI_PARTYSCREEN;
         if (_bFlagActive) {
@@ -588,7 +588,7 @@ void __stdcall InputMiniPanelMouseDown(D2UIMouseMsgStrc * pMsg) {
       bEscMenuOpen = ui::GetUIFlag(UI_ESCMENU);
       if (bEscMenuOpen) {
         eGameType = GAME::Game::GetD2GSGameType();
-        if (eGameType == GAMETYPE_SINGLEPLAYER) {
+        if (eGameType == GT_SINGLE_PLAYER) {
           if (nButtonIndex < 4) {
             goto consume_click;
           }
@@ -610,7 +610,7 @@ void __stdcall InputMiniPanelMouseDown(D2UIMouseMsgStrc * pMsg) {
 // 1.14d mac: 000dba87
 void __stdcall Init() {
     int nButtonCount;
-    if (GAME::Game::GetD2GSGameType() != GAMETYPE_SINGLEPLAYER) {
+    if (GAME::Game::GetD2GSGameType() != GT_SINGLE_PLAYER) {
       gpMiniPanelBackgroundDC6 = ui::ArchiveLoadOverlayImageUsedInGame("Panel\\minipanel");
       gbMiniPanelSinglePlayer = 0;
     } else {

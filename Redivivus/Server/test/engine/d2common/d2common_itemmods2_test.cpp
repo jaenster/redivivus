@@ -122,8 +122,8 @@ D2SetsTxtFStrc Prop(int nCode, int nParam, int nMin, int nMax) {
     D2SetsTxtFStrc p;
     p.fcode = nCode;
     p.fparam = nParam;
-    p.fmin = nMin;
-    p.fmax = nMax;
+    p.nModMin = nMin;
+    p.nModMax = nMax;
     return p;
 }
 

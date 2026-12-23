@@ -75,7 +75,7 @@ BOOL __fastcall FormsFreeD2WinEditBox(::D2WinEditBox * pWinEditBox) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6e);
       exit(-1);
     } else {
-      if (pWinEditBox->sControl.neD2FormType != FORM_EditBox) {
+      if (pWinEditBox->sControl.eType != D2WIN_EDITBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x70);
         exit(-1);
       }
@@ -92,7 +92,7 @@ void __fastcall SetFilterCallback(::D2WinEditBox * pEditBox, fpD2WinEditBoxFilte
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x79);
       exit(-1);
     } else {
-      if (pEditBox->sControl.neD2FormType != FORM_EditBox) {
+      if (pEditBox->sControl.eType != D2WIN_EDITBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7b);
         exit(-1);
       }
@@ -110,7 +110,7 @@ void __fastcall SetChangeCallback(::D2WinEditBox * pEditBox, fpD2WinEditBoxChang
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x86);
       exit(-1);
     } else {
-      if (pEditBox->sControl.neD2FormType != FORM_EditBox) {
+      if (pEditBox->sControl.eType != D2WIN_EDITBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x88);
         exit(-1);
       }
@@ -272,7 +272,7 @@ static BOOL sHasSelection(::D2WinEditBox * pEditBox) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x198);
       exit(-1);
     } else {
-      if (pEditBox->sControl.neD2FormType != FORM_EditBox) {
+      if (pEditBox->sControl.eType != D2WIN_EDITBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x19a);
         exit(-1);
       }
@@ -285,14 +285,14 @@ static BOOL sHasSelection(::D2WinEditBox * pEditBox) {
 }
 
 // Clears the selection: nSelAnchor = -1, nSelCursor = 0. Halts (lines 0x1A4/0x1A6) unless
-// pEditBox is a non-null FORM_EditBox. It does not touch focus.
+// pEditBox is a non-null D2WIN_EDITBOX. It does not touch focus.
 // 1.14d mac: 00044ffa
 void __fastcall ClearSelection(::D2WinEditBox * pEditBox) {
     if (!pEditBox) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a4);
       exit(-1);
     } else {
-      if (pEditBox->sControl.neD2FormType != FORM_EditBox) {
+      if (pEditBox->sControl.eType != D2WIN_EDITBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a6);
         exit(-1);
       }
@@ -304,7 +304,7 @@ void __fastcall ClearSelection(::D2WinEditBox * pEditBox) {
 }
 
 // Selects the whole text: nSelAnchor = 0, nSelCursor = strlen(wszText).
-// Halts (lines 0x1B3/0x1B5) unless pEditBox is a non-null FORM_EditBox. It clears no text.
+// Halts (lines 0x1B3/0x1B5) unless pEditBox is a non-null D2WIN_EDITBOX. It clears no text.
 // 1.14d mac: 00045067
 void __fastcall SelectAll(::D2WinEditBox * pEditBox) {
     int32_t nLine;
@@ -312,7 +312,7 @@ void __fastcall SelectAll(::D2WinEditBox * pEditBox) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1b3);
       exit(-1);
     } else {
-      if (pEditBox->sControl.neD2FormType != FORM_EditBox) {
+      if (pEditBox->sControl.eType != D2WIN_EDITBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1b5);
         exit(-1);
       }
@@ -331,7 +331,7 @@ void __fastcall SetMaxLength(::D2WinEditBox * pEditBox, int32_t nMaxLength) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x445);
       exit(-1);
     } else {
-      if (pEditBox->sControl.neD2FormType != FORM_EditBox) {
+      if (pEditBox->sControl.eType != D2WIN_EDITBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x448);
         exit(-1);
       }
@@ -347,7 +347,7 @@ uint16_t * __fastcall FormsTextInputGetValue(D2ControlStrc * pControl) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x47e);
       exit(-1);
     } else {
-      if (pControl->neD2FormType != FORM_EditBox) {
+      if (pControl->eType != D2WIN_EDITBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x480);
         exit(-1);
       }
@@ -370,7 +370,7 @@ void __fastcall LinkTabOrder(::D2WinEditBox * pEditBox, ::D2WinEditBox * pNextEd
     if (!pEditBox) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x48a);
       exit(-1);
-    } else if (pEditBox->sControl.neD2FormType != FORM_EditBox) {
+    } else if (pEditBox->sControl.eType != D2WIN_EDITBOX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x48c);
       exit(-1);
     } else {
@@ -378,7 +378,7 @@ void __fastcall LinkTabOrder(::D2WinEditBox * pEditBox, ::D2WinEditBox * pNextEd
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x48e);
         exit(-1);
       } else {
-        if (pNextEditBox->sControl.neD2FormType != FORM_EditBox) {
+        if (pNextEditBox->sControl.eType != D2WIN_EDITBOX) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x490);
           exit(-1);
         }
@@ -400,7 +400,7 @@ static int32_t __stdcall sGetTextHeight(::D2WinEditBox * pEditBox, short * wszTe
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5ea);
       exit(-1);
     }
-    if (pEditBox->sControl.neD2FormType != 1) {
+    if (pEditBox->sControl.eType != 1) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5ec);
       exit(-1);
     }
@@ -475,7 +475,7 @@ static void __stdcall sGetCaretPosition(::D2WinEditBox * pEditBox, int * pX, int
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x648);
       exit(-1);
     }
-    if (pEditBox->sControl.neD2FormType != 1) {
+    if (pEditBox->sControl.eType != 1) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x64a);
       exit(-1);
     }
@@ -580,15 +580,15 @@ BOOL __stdcall Mouse(D2ControlMsg * pEditBox) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x739);
       exit(-1);
     } else {
-      if (pControl->neD2FormType != FORM_EditBox) {
+      if (pControl->eType != D2WIN_EDITBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x73a);
         exit(-1);
       }
       // pControl[10] is bPendingPush at +0x280 in 32 bits; ten 64-bit control headers reach past the
       // edit box into the next heap block, so the field is named instead.
 #if D2_ARCH_X86
-      if (pControl[10].neD2FormType) {
-        pControl[10].neD2FormType = 0;
+      if (pControl[10].eType) {
+        pControl[10].eType = 0;
         return 1;
       }
 #else
@@ -609,7 +609,7 @@ BOOL __stdcall PlaceCaretAtPoint(D2ControlMsg * pMsg, int nX, int nY) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x74e);
       exit(-1);
     }
-    if (pEditBox->sControl.neD2FormType != FORM_EditBox) {
+    if (pEditBox->sControl.eType != D2WIN_EDITBOX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x74f);
       exit(-1);
     }
@@ -721,7 +721,7 @@ BOOL __stdcall Push(D2ControlMsg * pControlMsg)
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7e5);
       exit(-1);
     }
-    if (pEditBox->sControl.neD2FormType != FORM_EditBox) {
+    if (pEditBox->sControl.eType != D2WIN_EDITBOX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7e6);
       exit(-1);
     }
@@ -847,7 +847,7 @@ static void sHandleDelete(::D2WinEditBox * pEditBox) {
       exit(-1);
     } else {
       int nTypeCheck;
-      if (pEditBox->sControl.neD2FormType != FORM_EditBox) {
+      if (pEditBox->sControl.eType != D2WIN_EDITBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c4);
         exit(-1);
       }
@@ -890,7 +890,7 @@ BOOL __fastcall HandleKeyPress(::D2WinEditBox * pEditBox, signed char byKeyChar)
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1f6);
       exit(-1);
     }
-    if (pEditBox->sControl.neD2FormType != FORM_EditBox) {
+    if (pEditBox->sControl.eType != D2WIN_EDITBOX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1f8);
       exit(-1);
     }
@@ -1057,7 +1057,7 @@ BOOL __fastcall HandleKeyDown(::D2WinEditBox * pEditBox, char nVirtualKey) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x300);
       exit(-1);
     }
-    if (pEditBox->sControl.neD2FormType != FORM_EditBox) {
+    if (pEditBox->sControl.eType != D2WIN_EDITBOX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x302);
       exit(-1);
     }
@@ -1268,7 +1268,7 @@ int __fastcall SetTextWide(::D2WinEditBox * pEditBox, uint16_t * wszText) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x45e);
       exit(-1);
     } else {
-      if (pEditBox->sControl.neD2FormType != FORM_EditBox) {
+      if (pEditBox->sControl.eType != D2WIN_EDITBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x460);
         exit(-1);
       }
@@ -1296,7 +1296,7 @@ BOOL __fastcall Draw(::D2WinEditBox * pEditBox) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x510);
       exit(-1);
     }
-    if (pEditBox->sControl.neD2FormType != FORM_EditBox) {
+    if (pEditBox->sControl.eType != D2WIN_EDITBOX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x512);
       exit(-1);
     }
@@ -1369,7 +1369,7 @@ BOOL __fastcall Draw(::D2WinEditBox * pEditBox) {
           pCur++;
         }
 
-        if (pEditBox->sControl.neD2FormType != FORM_EditBox) {
+        if (pEditBox->sControl.eType != D2WIN_EDITBOX) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x19a);
           exit(-1);
         }
@@ -1466,7 +1466,7 @@ BOOL __stdcall PushFlag0x8(D2ControlMsg * pControlMsg) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6d0);
       exit(-1);
     }
-    if (pEditBox->sControl.neD2FormType != FORM_EditBox) {
+    if (pEditBox->sControl.eType != D2WIN_EDITBOX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6d1);
       exit(-1);
     }
@@ -1554,7 +1554,7 @@ BOOL __fastcall DrawFlag0x8(::D2WinEditBox * pEditBox) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x49c);
       exit(-1);
     }
-    if (pEditBox->sControl.neD2FormType != FORM_EditBox) {
+    if (pEditBox->sControl.eType != D2WIN_EDITBOX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x49e);
       exit(-1);
     }
@@ -1647,7 +1647,7 @@ BOOL __fastcall DrawFlag0x8(::D2WinEditBox * pEditBox) {
 ::D2WinEditBox * __fastcall D2WinEditBox(int32_t nPosX, int32_t nPosY, int32_t nSizeX, int32_t nSizeY, int32_t nInsetX, int32_t nInsetY, DC6 * pDC6, fpD2WinEditBoxSubmit pfnSubmit, OnPress pfnOnPress, uint32_t nFlags, uint32_t * pFontIds) {
     ::D2WinEditBox* pNewEditBox = D2_NEW_AT(::D2WinEditBox, ".\\Src\\D2WinEditBox.cpp", 0x39);
     memset(pNewEditBox, 0, sizeof(*pNewEditBox));
-    pNewEditBox->sControl.neD2FormType = FORM_EditBox;
+    pNewEditBox->sControl.eType = D2WIN_EDITBOX;
     pNewEditBox->sControl.dwState |= Fog::BitBuffer::gadwBitMasks[0];
     pNewEditBox->sControl.dwState |= Fog::BitBuffer::gadwBitMasks[2];
     pNewEditBox->sControl.pDC6 = pDC6;

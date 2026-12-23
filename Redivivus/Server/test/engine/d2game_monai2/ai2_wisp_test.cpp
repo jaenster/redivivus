@@ -22,7 +22,7 @@ std::vector<uint32_t> SpawnGroup(Field & f, int n, uint32_t nSeed) {
     for (int i = 0; i < n; i++) {
         D2UnitStrc * p = f.Spawn(kWisp, kAt[i][0], kAt[i][1], nSeed + (uint32_t)i);
         if (p) {
-            a.push_back(p->nUnitGUID);
+            a.push_back(p->dwId);
         }
     }
     return a;

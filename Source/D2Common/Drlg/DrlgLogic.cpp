@@ -240,7 +240,7 @@ static void sAllocEmptyRoomCoordList(D2PoolManagerStrc * pMemory, D2DrlgCoordLis
 // @sourcefile .\DRLG\DrlgLogic.cpp
 void __fastcall FreeDrlgCoordList(D2RoomExStrc * pRoomEx) {
     D2DrlgCoordListStrc* pDrlgCoordList = pRoomEx->pDrlgCoordList;
-    D2PoolManagerStrc* pMemory = pRoomEx->pLevel->pDrlg->pMemoryPool;
+    D2PoolManagerStrc* pMemory = pRoomEx->ptDrlgLevel->pDrlg->pMemoryPool;
     if (!pDrlgCoordList) {
       return;
     }
@@ -294,8 +294,8 @@ void __fastcall InitDrlgCoordList(D2RoomExStrc * pRoomEx, int nMatchIndex, int n
 
     do {
       D2RoomExStrc* pNearRoomEx;
-      pNearRoomEx = pRoomEx->ppDrlgRoomsExNear[iNearIdx];
-      if (pNearRoomEx != pRoomEx && pNearRoomEx->pLevel->eD2LevelId == pRoomEx->pLevel->eD2LevelId) {
+      pNearRoomEx = pRoomEx->pptVisibleRooms[iNearIdx];
+      if (pNearRoomEx != pRoomEx && pNearRoomEx->ptDrlgLevel->eLevelId == pRoomEx->ptDrlgLevel->eLevelId) {
         InitDrlgCoordList(pNearRoomEx, nMatchIndex, nNewIndex, bNode);
       }
 
@@ -340,7 +340,7 @@ void __stdcall SetGridWallFlags(D2RoomExStrc * pRoomEx, D2DrlgGridStrc * pGrid) 
     }
 
     for (uint32_t nNearIndex = 0; nNearIndex < (uint32_t)pRoomEx->nDrlgRoomsExNearCount; nNearIndex++) {
-      D2RoomExStrc* pNearRoomEx = pRoomEx->ppDrlgRoomsExNear[nNearIndex];
+      D2RoomExStrc* pNearRoomEx = pRoomEx->pptVisibleRooms[nNearIndex];
       if (pNearRoomEx != pRoomEx && pNearRoomEx->pRoomTiles) {
         for (D2DrlgTileLinkStrc* pMapLink = pNearRoomEx->pRoomTiles->pMapLinks; pMapLink; pMapLink = pMapLink->pNext) {
           if (!*(int*)pMapLink) {
@@ -371,7 +371,7 @@ void __stdcall FillTileGridFlags(D2RoomExStrc * pRoomEx) {
 // DRLG level-generation pass that partitions a RoomEx's orientation grid into maximal rectangular regions of equal orientation flags. Inits a parallel coord-index grid, then scans cell-by-cell: for each unclaimed cell it grows a rectangle right then down over cells sharing the low 28 orientation bits, allocates a D2RoomCoordListStrc (index = orientation value, bNode set from flag 0x20000000), marks the covered cells claimed, translates the box into world coordinates, clamps the resulting rect to the room bounds (zeroing it if it falls outside), and prepends it to pCoordList->pCoord. Side effects only; no return.
 // @sourcefile .\DRLG\DrlgLogic.cpp
 void __stdcall BuildCoordRegions(D2RoomExStrc * pRoomEx, D2DrlgCoordListStrc * pCoordList) {
-    D2PoolManagerStrc* pMemory = pRoomEx->pLevel->pDrlg->pMemoryPool;
+    D2PoolManagerStrc* pMemory = pRoomEx->ptDrlgLevel->pDrlg->pMemoryPool;
     DRLGLOGIC_InitCoordIndexGrid(pMemory, &pCoordList->sCoordIndexGrid, pRoomEx->sCoords.WorldSize.x + 1, pRoomEx->sCoords.WorldSize.y + 1);
     const int nWidth = pRoomEx->sCoords.WorldSize.x + 1;
     const int nHeight = pRoomEx->sCoords.WorldSize.y + 1;
@@ -446,7 +446,7 @@ void __stdcall BuildCoordRegions(D2RoomExStrc * pRoomEx, D2DrlgCoordListStrc * p
 // @sourcefile .\DRLG\DrlgLogic.cpp
 void __fastcall AllocDrlgCoordList(D2RoomExStrc * pRoomEx) {
     D2RoomCoordListStrc* pCoord;
-    D2DrlgLevelStrc* pLevel = pRoomEx->pLevel;
+    D2DrlgLevelStrc* pLevel = pRoomEx->ptDrlgLevel;
     D2PoolManagerStrc* pMemory = pLevel->pDrlg->pMemoryPool;
     D2DrlgCoordListStrc* pCoordList = D2_NEW_POOL_AT(pMemory, D2DrlgCoordListStrc, ".\\DRLG\\DrlgLogic.cpp", 0xdf);
     memset(pCoordList, 0, sizeof(D2DrlgCoordListStrc));
@@ -548,7 +548,7 @@ static void __stdcall sLinkCoordListEntry(D2RoomExStrc * pNeighborRoom, D2RoomEx
       D2RoomCoordListStrc* pSrcCoordEntry = GetRoomCoordListAt(pSrcRoom, nX, nY);
       D2RoomCoordListStrc* pNeighborCoordEntry = GetRoomCoordListAt(pNeighborRoom, nX, nY);
       if (pSrcCoordEntry->nIndex && pNeighborCoordEntry->nIndex) {
-        if (pSrcRoom->pLevel->eD2LevelId == pNeighborRoom->pLevel->eD2LevelId && pSrcCoordEntry->nIndex != pNeighborCoordEntry->nIndex && pSrcCoordEntry->bNode == pNeighborCoordEntry->bNode) {
+        if (pSrcRoom->ptDrlgLevel->eLevelId == pNeighborRoom->ptDrlgLevel->eLevelId && pSrcCoordEntry->nIndex != pNeighborCoordEntry->nIndex && pSrcCoordEntry->bNode == pNeighborCoordEntry->bNode) {
           InitDrlgCoordList(pNeighborRoom, pNeighborCoordEntry->nIndex, pSrcCoordEntry->nIndex, pSrcCoordEntry->bNode);
         }
       }
@@ -561,7 +561,7 @@ static void sLinkBorderCoordLists(D2RoomExStrc * pRoomEx) {
     int nNearIndex;
     for (nNearIndex = 0; nNearIndex < pRoomEx->nDrlgRoomsExNearCount; nNearIndex++) {
       D2RoomExStrc* pSrcRoom;
-      pSrcRoom = pRoomEx->ppDrlgRoomsExNear[nNearIndex];
+      pSrcRoom = pRoomEx->pptVisibleRooms[nNearIndex];
       if (pSrcRoom != pRoomEx && pSrcRoom->pDrlgCoordList) {
         nCoordValue = DrlgRoom::CoordsWithinDistance(&pRoomEx->sCoords, &pSrcRoom->sCoords, 1);
         if (!nCoordValue) {
@@ -596,7 +596,7 @@ void __fastcall BuildRoomCoordList(D2RoomExStrc * pRoomEx, D2DrlgGridStrc * nOri
     int aCellsRowOffsets[256];
     D2DrlgGridStrc sLocalGrid;
     int nCoordIndexStart;
-    D2DrlgLevelStrc* pLevel = pRoomEx->pLevel;
+    D2DrlgLevelStrc* pLevel = pRoomEx->ptDrlgLevel;
     D2PoolManagerStrc* pPoolManagerStrc = pLevel->pDrlg->pMemoryPool;
     D2DrlgCoordListStrc* pCoordListStrc = D2_NEW_POOL_AT(pPoolManagerStrc, D2DrlgCoordListStrc, ".\\DRLG\\DrlgLogic.cpp", 0xdf);
     memset(pCoordListStrc, 0, sizeof(D2DrlgCoordListStrc));

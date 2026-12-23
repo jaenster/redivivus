@@ -193,13 +193,13 @@ BOOL __stdcall Release() {
         case RENDERED_DirectDraw:
           sprintf(szErrorMsg, "Error 22: A critical error has occurred while initializing DirectDraw.");
           break;
-        case RENDERER_Glide:
+        case DISPLAYTYPE_GLIDE:
           sprintf(szErrorMsg, "Error 23: A critical error has occurred while initializing Glide.");
           break;
-        case RENDERED_Unused5:
+        case DISPLAYTYPE_OPENGL:
           sprintf(szErrorMsg, "Error 24: A critical error has occurred while initializing OpenGL.");
           break;
-        case RENDERER_Direct3D:
+        case DISPLAYTYPE_DIRECT3D:
           sprintf(szErrorMsg, "Error 25: A critical error has occurred while initializing Direct3D.");
           break;
       }
@@ -388,7 +388,7 @@ BOOL __stdcall Init(HINSTANCE hInstance, WNDPROC pfWndProc, eD2RendererMode eRen
     WNDCLASS wndClass;
     ghD2GFXInstance = hInstance;
     gpfnWndProc = pfWndProc;
-    wndClass.style = eRenderedMode == RENDERED_Unused5 ? 0x20 : 0;
+    wndClass.style = eRenderedMode == DISPLAYTYPE_OPENGL ? 0x20 : 0;
     wndClass.lpfnWndProc = pfWndProc;
     wndClass.cbClsExtra = 0;
     wndClass.cbWndExtra = 0;
@@ -409,7 +409,7 @@ BOOL __stdcall Init(HINSTANCE hInstance, WNDPROC pfWndProc, eD2RendererMode eRen
     ghD2GFXInstance = hInstance;
     gpfnWndProc = pfWndProc;
     WNDCLASSA wndClass;
-    wndClass.style = eRenderedMode == RENDERED_Unused5 ? CS_OWNDC : 0;
+    wndClass.style = eRenderedMode == DISPLAYTYPE_OPENGL ? CS_OWNDC : 0;
     wndClass.lpfnWndProc = pfWndProc;
     wndClass.cbClsExtra = 0;
     wndClass.cbWndExtra = 0;
@@ -575,7 +575,7 @@ BOOL __stdcall D2GfxCreateWindow(BOOL bWindowed, int32_t nResolution) {
     dwStyle = 0xcb0000;
     if (bD2GFX_Windowed != 1) {
       dwStyle = 0x80080000;
-      if (eRendererMode == RENDERED_Unused5) {
+      if (eRendererMode == DISPLAYTYPE_OPENGL) {
         dwStyle = 0x86080000;
       }
     }
@@ -584,7 +584,7 @@ BOOL __stdcall D2GfxCreateWindow(BOOL bWindowed, int32_t nResolution) {
     nWindowWidth = WindowRectangle.right - WindowRectangle.left;
     nWindowHeight = WindowRectangle.bottom - WindowRectangle.top;
     nWindowSizeY = nWindowHeight - nWindowSizeY;
-    if (eRendererMode == RENDERER_Glide) {
+    if (eRendererMode == DISPLAYTYPE_GLIDE) {
       nSystemWidth = GetSystemMetrics(0);
       nWindowWidth = 800;
       if (800 < nSystemWidth) {
@@ -655,7 +655,7 @@ BOOL __stdcall D2GfxCreateWindow(BOOL bWindowed, int32_t nResolution) {
       dwStyle = 0xcb0000; // WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX | WS_MAXIMIZEBOX
     } else {
       dwStyle = 0x80080000; // WS_POPUP | WS_SYSMENU
-      if (eRendererMode == RENDERED_Unused5) {
+      if (eRendererMode == DISPLAYTYPE_OPENGL) {
         dwStyle = 0x86080000; // WS_POPUP | WS_CLIPSIBLINGS | WS_CLIPCHILDREN | WS_SYSMENU
       }
     }
@@ -677,7 +677,7 @@ BOOL __stdcall D2GfxCreateWindow(BOOL bWindowed, int32_t nResolution) {
       if (nWindowY < 0) {
         nWindowY = 0;
       }
-    } else if (eRendererMode == RENDERER_Glide) {
+    } else if (eRendererMode == DISPLAYTYPE_GLIDE) {
       nWindowX = 0;
       nWindowY = 0;
       nWindowWidth = GetSystemMetrics(0 /* SM_CXSCREEN */) > 800 ? GetSystemMetrics(0 /* SM_CXSCREEN */) : 800;
@@ -786,7 +786,7 @@ void __stdcall UpdateOSCursorVisibilty(int32_t shouldHide) {
 }
 #else
 void __stdcall UpdateOSCursorVisibilty(int32_t shouldHide) {
-    if (!(bD2GFX_Windowed && eRendererMode != RENDERER_Glide && eRendererMode != RENDERED_Unused5 && eRendererMode != RENDERER_Direct3D)) {
+    if (!(bD2GFX_Windowed && eRendererMode != DISPLAYTYPE_GLIDE && eRendererMode != DISPLAYTYPE_OPENGL && eRendererMode != DISPLAYTYPE_DIRECT3D)) {
       return;
     }
     if (shouldHide) {
@@ -1389,7 +1389,7 @@ int DecreaseScaleFactor() {
 
 // 1.14d mac: 002b52cd
 void __stdcall SetPerspectiveScale(int32_t nXScale, int32_t nYScale) {
-    if (!(eRendererMode == RENDERER_Glide || eRendererMode == RENDERED_Unused5 || eRendererMode == RENDERER_COUNT || eRendererMode == RENDERER_Direct3D)) {
+    if (!(eRendererMode == DISPLAYTYPE_GLIDE || eRendererMode == DISPLAYTYPE_OPENGL || eRendererMode == DISPLAYTYPE_RAVE || eRendererMode == DISPLAYTYPE_DIRECT3D)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x61);
       exit(-1);
     }
@@ -1406,7 +1406,7 @@ void __stdcall SetPerspectiveScale(int32_t nXScale, int32_t nYScale) {
 
 // 1.14d mac: 002b5366
 uint32_t __stdcall IsInPerspectiveBounds(int32_t nXpos, int32_t nYpos) {
-    if (!(eRendererMode == RENDERER_Glide || eRendererMode == RENDERED_Unused5 || eRendererMode == RENDERER_COUNT || eRendererMode == RENDERER_Direct3D)) {
+    if (!(eRendererMode == DISPLAYTYPE_GLIDE || eRendererMode == DISPLAYTYPE_OPENGL || eRendererMode == DISPLAYTYPE_RAVE || eRendererMode == DISPLAYTYPE_DIRECT3D)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x74);
       exit(-1);
     }
@@ -1453,7 +1453,7 @@ void __stdcall AdjustPerspectivePosition(int32_t nXpos, int32_t nYpos, int32_t n
 
 // 1.14d mac: 002b548b
 void __stdcall PerspecitveScalePosition(int32_t nXpos, int32_t nYpos, int32_t nAngle, int * pXpos, int * pYpos, BOOL bOrder) {
-    if (!(eRendererMode == RENDERER_Glide || eRendererMode == RENDERED_Unused5 || eRendererMode == RENDERER_COUNT || eRendererMode == RENDERER_Direct3D)) {
+    if (!(eRendererMode == DISPLAYTYPE_GLIDE || eRendererMode == DISPLAYTYPE_OPENGL || eRendererMode == DISPLAYTYPE_RAVE || eRendererMode == DISPLAYTYPE_DIRECT3D)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x98);
       exit(-1);
     }
@@ -1467,7 +1467,7 @@ void __stdcall PerspecitveScalePosition(int32_t nXpos, int32_t nYpos, int32_t nA
 }
 
 void __stdcall SetDefaultPerspectiveFactor() {
-    if (!(eRendererMode == RENDERER_Glide || eRendererMode == RENDERED_Unused5 || eRendererMode == RENDERER_COUNT || eRendererMode == RENDERER_Direct3D)) {
+    if (!(eRendererMode == DISPLAYTYPE_GLIDE || eRendererMode == DISPLAYTYPE_OPENGL || eRendererMode == DISPLAYTYPE_RAVE || eRendererMode == DISPLAYTYPE_DIRECT3D)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa8);
       exit(-1);
     }
@@ -2690,7 +2690,7 @@ void __stdcall InitWindowSize() {
     };
     static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 8, "frame group __frame0_t must reproduce the Ghidra frame layout");
     __frame0_t __frame0;
-    __frame0.nContrast = eRendererMode != RENDERER_Glide ? 100 : 0;
+    __frame0.nContrast = eRendererMode != DISPLAYTYPE_GLIDE ? 100 : 0;
     Storm::Source::SReg::SRegLoadValue("Diablo II", "Contrast", 0, (int32_t*)&__frame0.nContrast);
     SetOption(0xb, __frame0.nContrast);
     __frame0.dwGamma = 0x9b;

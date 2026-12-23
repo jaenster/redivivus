@@ -198,7 +198,7 @@ struct D2CCmdStopChannelSkillStrc {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdInteractStrc {
     /* 0x00 */ uint8_t nCmd; // 0x13 opcode
-    /* 0x01 */ uint32_t nUnitType; // eD2UnitType (<=UNIT_WARP)
+    /* 0x01 */ uint32_t nUnitType; // eD2UnitType (<=UNIT_ROOMTILE)
     /* 0x05 */ uint32_t nGUID; // target unit GUID
 }; D2_PACKED_END
 
@@ -910,7 +910,7 @@ void __fastcall ChatBroadcastMessageToAllClients(::SGAMEDATA * pGame, uint32_t *
 void __fastcall BroadcastEventMessage(::SGAMEDATA * pGame, struct D2SCmdSystemMsgStrc * pEventData);
 // C->S 0x13 Entity Interact (9 bytes)
 // [op:1][unitType:u32][GUID:u32]
-// Validates unitType<=UNIT_WARP, calls InteractOrPick(bSetting=0).
+// Validates unitType<=UNIT_ROOMTILE, calls InteractOrPick(bSetting=0).
 eD2ServerIncomingStatus __fastcall ReceiveInteractWithEntity(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdInteractStrc * pPacket, uint32_t nSize);
 // C->S 0x16 Entity Interact Extended (13 bytes)
 // [op:1][unitType:u32][GUID:u32][bSetting:BOOL]

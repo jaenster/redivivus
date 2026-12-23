@@ -23,7 +23,7 @@ constexpr int kFallen = 19;  // monstats.txt fallen1; 20 is fallen2
 std::vector<D2UnitStrc *> NewMonsters(const std::set<std::pair<int, uint32_t>> & tBefore) {
     std::vector<D2UnitStrc *> a;
     for (D2UnitStrc * p : d2game_units::UnitsOfType(UNIT_MONSTER)) {
-        if (!tBefore.count(std::make_pair((int)UNIT_MONSTER, p->nUnitGUID))) {
+        if (!tBefore.count(std::make_pair((int)UNIT_MONSTER, p->dwId))) {
             a.push_back(p);
         }
     }

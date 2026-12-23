@@ -288,7 +288,7 @@ TEST_CASE("unitgame: poison, burning, stun and cold hits put their states on the
     CHECK(Current(t.pVictim, UNITSTAT_hpregen) == nRegen - 70);
     // Once the lengths run out the states expire through the timers.
     Tick(120);
-    D2UnitStrc * pVictim = FindMonster(t.pVictim->nUnitGUID);
+    D2UnitStrc * pVictim = FindMonster(t.pVictim->dwId);
     REQUIRE(pVictim != nullptr);
     CHECK_FALSE(HasState(pVictim, STATE_poison));
     CHECK_FALSE(HasState(pVictim, STATE_cold));
@@ -308,7 +308,7 @@ TEST_CASE("unitgame: a freeze hit freezes a monster that cold slows") {
     Dmg::DamageApplyDamageToUnit(pGame, t.pAttacker, t.pVictim, 0, &d);
     CHECK(HasState(t.pVictim, STATE_freeze));
     Tick(80);
-    D2UnitStrc * pVictim = FindMonster(t.pVictim->nUnitGUID);
+    D2UnitStrc * pVictim = FindMonster(t.pVictim->dwId);
     REQUIRE(pVictim != nullptr);
     CHECK_FALSE(HasState(pVictim, STATE_freeze));
 }

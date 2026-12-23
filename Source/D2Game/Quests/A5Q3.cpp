@@ -955,7 +955,7 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassI
 // (fire/light/cold/poison) on the player, then sends the four attribute updates. This is the Scroll of Resistance reward.
 // 1.14d mac: 0023cfdb
 void __fastcall AddBonusResistances(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t nBonusValue) {
-    D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 0, 0, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
+    D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 0, 0, !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
     if (!pStatsEx) {
       return;
     }

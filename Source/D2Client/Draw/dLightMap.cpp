@@ -213,7 +213,7 @@ static uint32_t LIGHTMAP_ApproximateDistance(uint32_t nDeltaX, uint32_t nDeltaY)
 // The unit the light follows, or none for a light without one.
 static inline D2UnitStrc* GetLightUnit(D2LightMapStrc * pLightMap) {
     eD2UnitType eUnitType = pLightMap->eUnitType;
-    if (eUnitType == UNIT_COUNT) {
+    if (eUnitType == NUM_UNITTYPE) {
       return nullptr;
     }
 
@@ -254,7 +254,7 @@ D2LightMapStrc * __fastcall AllocLightMap(D2UnitStrc * pUnit, int32_t nLightType
 
       nLightMapSize++;
       D2LightMapStrc* pLightMap = D2_NEW_AT(D2LightMapStrc, ".\\DRAW\\dLightMap.cpp", 0xff);
-      pLightMap->eUnitType = !pUnit ? UNIT_COUNT : UnitGetType(pUnit);
+      pLightMap->eUnitType = !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit);
       pLightMap->nUnitGUID = !pUnit ? -1 : UnitGetId(pUnit);
       if (LIGHTMAP_IsServerSideUnit(pUnit)) {
         pLightMap->bServerSideUnit = 1;
@@ -281,9 +281,9 @@ D2LightMapStrc * __fastcall AllocLightMap(D2UnitStrc * pUnit, int32_t nLightType
       pLightMap->bPixelMapReady = 0;
       if (nLightTypeArg == 2) {
         const int nPixelMapDim = nDiameter * 2 + 1;
-        pLightMap->pPixelMap = (int*)D2_ALLOC_AT(nPixelMapDim * nPixelMapDim * sizeof(int), ".\\DRAW\\dLightMap.cpp", 0x116);
+        pLightMap->pnStaticMap = (int*)D2_ALLOC_AT(nPixelMapDim * nPixelMapDim * sizeof(int), ".\\DRAW\\dLightMap.cpp", 0x116);
       } else {
-        pLightMap->pPixelMap = 0;
+        pLightMap->pnStaticMap = 0;
       }
 
       gpLightMap = pLightMap;
@@ -332,11 +332,11 @@ void __fastcall SetRadius(D2LightMapStrc * pLightMap, int32_t nDiameter) {
     }
 
     pLightMap->bPixelMapReady = 0;
-    if (pLightMap->pPixelMap) {
-      D2_FREE_AT(pLightMap->pPixelMap, ".\\DRAW\\dLightMap.cpp", 0x14a);
+    if (pLightMap->pnStaticMap) {
+      D2_FREE_AT(pLightMap->pnStaticMap, ".\\DRAW\\dLightMap.cpp", 0x14a);
     }
 
-    pLightMap->pPixelMap = 0;
+    pLightMap->pnStaticMap = 0;
 }
 
 // 1.14d mac: 00060a84
@@ -388,8 +388,8 @@ void __fastcall FreeLightMap(D2LightMapStrc * pLightMap) {
           } else {
             gpLightMap = pCurLightMap->pPrev;
           }
-          if (pLightMap->pPixelMap) {
-            D2_FREE_AT(pLightMap->pPixelMap, ".\\DRAW\\dLightMap.cpp", 0x181);
+          if (pLightMap->pnStaticMap) {
+            D2_FREE_AT(pLightMap->pnStaticMap, ".\\DRAW\\dLightMap.cpp", 0x181);
           }
 
           D2_FREE_AT(pLightMap, ".\\DRAW\\dLightMap.cpp", 0x183);
@@ -839,7 +839,7 @@ static void sApplyCollisionOccludedLight(D2LightMapStrc * pLightMap) {
     int nRadiusCells = pLightMap->nRadiusX >> 3;
     int nGridCellX = pLightMap->nGridX >> 3;
     int nGridCellY = pLightMap->nGridY >> 3;
-    if (pLightMap->eUnitType == UNIT_COUNT) {
+    if (pLightMap->eUnitType == NUM_UNITTYPE) {
       return;
     }
 
@@ -902,13 +902,13 @@ static void sApplyCollisionOccludedLight(D2LightMapStrc * pLightMap) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x454);
       exit(-1);
     }
-    if (!pLightMap->pPixelMap) {
+    if (!pLightMap->pnStaticMap) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x455);
       exit(-1);
     }
 
     int nOffset = 0x20 - (pLightMap->nRadiusX >> 3);
-    int* pDstPixel = pLightMap->pPixelMap;
+    int* pDstPixel = pLightMap->pnStaticMap;
     for (int nY = 0; nY <= nCellSpan; nY++) {
       for (int nX = 0; nX <= nCellSpan; nX++) {
         *pDstPixel++ = gLightMapBuffer[(nOffset + nY) * 0x40 + nOffset + nX];
@@ -936,7 +936,7 @@ static void sApplyLightWithPixelMap(D2LightMapStrc * pLightMap) {
       return;
     }
 
-    if (!pLightMap->pPixelMap) {
+    if (!pLightMap->pnStaticMap) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x47e);
       exit(-1);
     }
@@ -947,7 +947,7 @@ static void sApplyLightWithPixelMap(D2LightMapStrc * pLightMap) {
     }
 
     int nScale = (pLightMap->nGamma << 0x10) / pLightMap->nRadiusX;
-    int* pPixelData = pLightMap->pPixelMap;
+    int* pPixelData = pLightMap->pnStaticMap;
     for (int j = 0; j <= nCellSpan; j++) {
       int nY = nStartY + 8 * j;
       int nDeltaY = pLightMap->nGridY - nY;
@@ -979,7 +979,7 @@ static void __stdcall sUpdateSingleLight(int nQuality, D2LightMapStrc * pLightMa
     if (!pLightMap->bFading) {
       D2UnitStrc* pUnit;
       eUnitType = pLightMap->eUnitType;
-      if (eUnitType != UNIT_COUNT) {
+      if (eUnitType != NUM_UNITTYPE) {
         if (pLightMap->bServerSideUnit != '\0') {
           pUnit = UNIT::CUnit::FindServerSideUnit(pLightMap->nUnitGUID, eUnitType);
         } else {
@@ -996,11 +996,11 @@ static void __stdcall sUpdateSingleLight(int nQuality, D2LightMapStrc * pLightMa
     if (pLightMap->nRadiusY != pLightMap->nRadiusX) {
       if (pLightMap->nLightType == 2) {
         pLightMap->bPixelMapReady = 0;
-        if (pLightMap->pPixelMap) {
-          D2_FREE_AT(pLightMap->pPixelMap, ".\\DRAW\\dLightMap.cpp", 0x4cc);
+        if (pLightMap->pnStaticMap) {
+          D2_FREE_AT(pLightMap->pnStaticMap, ".\\DRAW\\dLightMap.cpp", 0x4cc);
         }
 
-        pLightMap->pPixelMap = 0;
+        pLightMap->pnStaticMap = 0;
       }
 
       if (pLightMap->nRadiusY > pLightMap->nRadiusX) {
@@ -1022,10 +1022,10 @@ static void __stdcall sUpdateSingleLight(int nQuality, D2LightMapStrc * pLightMa
     }
     if (pLightMap->nLightType == 2) {
       if (!pLightMap->bPixelMapReady) {
-        if (!pLightMap->pPixelMap) {
+        if (!pLightMap->pnStaticMap) {
           nRadius = (pLightMap->nRadiusX >> 3) * 2 + 1;
           pPixelMap = (int*)D2_ALLOC_AT(nRadius * nRadius * sizeof(*pPixelMap), ".\\DRAW\\dLightMap.cpp", 0x4f1);
-          pLightMap->pPixelMap = pPixelMap;
+          pLightMap->pnStaticMap = pPixelMap;
         }
 
         sApplyCollisionOccludedLight(pLightMap);
@@ -1165,8 +1165,8 @@ void __stdcall FreeAll() {
     while (pMemoryToFree) {
       D2LightMapStrc* pNextNode;
       pNextNode = pMemoryToFree->pPrev;
-      if (pMemoryToFree->pPixelMap) {
-        D2_FREE_AT(pMemoryToFree->pPixelMap, ".\\DRAW\\dLightMap.cpp", 0x57d);
+      if (pMemoryToFree->pnStaticMap) {
+        D2_FREE_AT(pMemoryToFree->pnStaticMap, ".\\DRAW\\dLightMap.cpp", 0x57d);
       }
 
       D2_FREE_AT(pMemoryToFree, ".\\DRAW\\dLightMap.cpp", 0x57f);
@@ -1182,7 +1182,7 @@ void __fastcall ActCallbackFunc(ROOM * pRoom) {
     for (D2LightMapStrc* pLightMap = gpLightMap; pLightMap; pLightMap = pLightMap->pPrev) {
       if (pLightMap->nLightType == 2) {
         D2UnitStrc* pUnit = nullptr;
-        if (pLightMap->eUnitType != UNIT_COUNT) {
+        if (pLightMap->eUnitType != NUM_UNITTYPE) {
           int32_t nUnitGUID = pLightMap->nUnitGUID;
           pUnit = pLightMap->bServerSideUnit ? UNIT::CUnit::FindServerSideUnit(nUnitGUID, pLightMap->eUnitType) : UNIT::CUnit::UnitGetFromId(nUnitGUID, pLightMap->eUnitType);
         }

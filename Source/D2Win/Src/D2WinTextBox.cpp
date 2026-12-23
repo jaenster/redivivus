@@ -118,7 +118,7 @@ BOOL __fastcall ClearAllLines(::D2WinTextBox * pTextBox) {
     if (!pTextBox) {
       return 0;
     }
-    if (pTextBox->sControl.neD2FormType != FORM_TextBox) {
+    if (pTextBox->sControl.eType != D2WIN_TEXTBOX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xde);
       exit(-1);
     }
@@ -152,7 +152,7 @@ int __fastcall SetLinePadding(::D2WinTextBox * pnTextBox, int32_t nPadLeft, int3
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfa);
       exit(-1);
     } else {
-      if (pnTextBox->sControl.neD2FormType != FORM_TextBox) {
+      if (pnTextBox->sControl.eType != D2WIN_TEXTBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfb);
         exit(-1);
       }
@@ -173,7 +173,7 @@ int __fastcall SetLineCellTextW(::D2WinTextBox * pnTextBox, uint16_t * wszText, 
     if (!pnTextBox) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1f9);
       exit(-1);
-    } else if (pnTextBox->sControl.neD2FormType != FORM_TextBox) {
+    } else if (pnTextBox->sControl.eType != D2WIN_TEXTBOX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1fa);
       exit(-1);
     } else {
@@ -217,7 +217,7 @@ void __fastcall ClearLineRow(::D2WinTextBox * pTextBox, int32_t nRow) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x21d);
       exit(-1);
     }
-    if (pTextBox->sControl.neD2FormType != FORM_TextBox) {
+    if (pTextBox->sControl.eType != D2WIN_TEXTBOX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x21e);
       exit(-1);
     }
@@ -269,7 +269,7 @@ int32_t __fastcall GetLineCount(::D2WinTextBox * pTextBox) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x23e);
       exit(-1);
     } else {
-      if (pTextBox->sControl.neD2FormType != FORM_TextBox) {
+      if (pTextBox->sControl.eType != D2WIN_TEXTBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x23f);
         exit(-1);
       }
@@ -284,7 +284,7 @@ int32_t __fastcall GetScrollPosition(::D2WinTextBox * pTextBox) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x24a);
       exit(-1);
     } else {
-      if (pTextBox->sControl.neD2FormType != FORM_TextBox) {
+      if (pTextBox->sControl.eType != D2WIN_TEXTBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x24b);
         exit(-1);
       }
@@ -299,7 +299,7 @@ int32_t __fastcall GetSelectedLine(::D2WinTextBox * pTextBox) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x256);
       exit(-1);
     } else {
-      if (pTextBox->sControl.neD2FormType != FORM_TextBox) {
+      if (pTextBox->sControl.eType != D2WIN_TEXTBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 599);
         exit(-1);
       }
@@ -313,7 +313,7 @@ void __fastcall SetSelectedLine(::D2WinTextBox * pTextBox, int32_t nLineIndex) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x262);
       exit(-1);
     } else {
-      if (pTextBox->sControl.neD2FormType != FORM_TextBox) {
+      if (pTextBox->sControl.eType != D2WIN_TEXTBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x263);
         exit(-1);
       }
@@ -332,7 +332,7 @@ BOOL __fastcall ScrollToLine(::D2WinTextBox * pTextBox, int32_t nTargetLine) {
       exit(-1);
     } else {
       D2WinTextBoxLineStrc* pCurLineNode;
-      if (pTextBox->sControl.neD2FormType != FORM_TextBox) {
+      if (pTextBox->sControl.eType != D2WIN_TEXTBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x272);
         exit(-1);
       }
@@ -375,7 +375,7 @@ int32_t __fastcall GetVisibleLineCount(::D2WinTextBox * pTextBox) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x290);
       exit(-1);
     } else {
-      if (pTextBox->sControl.neD2FormType != FORM_TextBox) {
+      if (pTextBox->sControl.eType != D2WIN_TEXTBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x291);
         exit(-1);
       }
@@ -397,7 +397,7 @@ uint16_t * __fastcall GetSelectedLineText(::D2WinTextBox * pnTextBox) {
       exit(-1);
     } else {
       int nSelectedIndex;
-      if (pnTextBox->sControl.neD2FormType != FORM_TextBox) {
+      if (pnTextBox->sControl.eType != D2WIN_TEXTBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2a7);
         exit(-1);
       }
@@ -425,7 +425,7 @@ uint16_t * __fastcall GetLineCellValue(::D2WinTextBox * pTextBox, int32_t nRow, 
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2c2);
       exit(-1);
     }
-    if (pTextBox->sControl.neD2FormType != FORM_TextBox) {
+    if (pTextBox->sControl.eType != D2WIN_TEXTBOX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2c3);
       exit(-1);
     }
@@ -471,7 +471,7 @@ void __fastcall SetColumnCount(::D2WinTextBox * pTextBox, int32_t nColumnCount) 
     if (!pTextBox) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2dd);
       exit(-1);
-    } else if (pTextBox->sControl.neD2FormType != FORM_TextBox) {
+    } else if (pTextBox->sControl.eType != D2WIN_TEXTBOX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2de);
       exit(-1);
     } else {
@@ -500,7 +500,7 @@ void __fastcall SetColumnWidth(::D2WinTextBox * pTextBox, int32_t nColumnIndex, 
     if (!pTextBox) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ef);
       exit(-1);
-    } else if (pTextBox->sControl.neD2FormType != FORM_TextBox) {
+    } else if (pTextBox->sControl.eType != D2WIN_TEXTBOX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2f0);
       exit(-1);
     } else {
@@ -518,7 +518,7 @@ void __fastcall SetColumnAlignment(::D2WinTextBox * pTextBox, int32_t nColumnInd
     if (!pTextBox) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2fc);
       exit(-1);
-    } else if (pTextBox->sControl.neD2FormType != FORM_TextBox) {
+    } else if (pTextBox->sControl.eType != D2WIN_TEXTBOX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2fd);
       exit(-1);
     } else {
@@ -540,7 +540,7 @@ int32_t __fastcall GetLastLineIndex(::D2WinTextBox * pTextBox) {
       exit(-1);
     } else {
       int nCount;
-      if (pTextBox->sControl.neD2FormType != FORM_TextBox) {
+      if (pTextBox->sControl.eType != D2WIN_TEXTBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x30a);
         exit(-1);
       }
@@ -555,7 +555,7 @@ int32_t __fastcall GetLastLineIndex(::D2WinTextBox * pTextBox) {
     }
 }
 
-// Sets the active state of a text box and of its scrollbar (+0x90) via SetControlActive; halts (D2WinTextBox.cpp lines 800/801, hChild) on NULL or a non-FORM_TextBox control.
+// Sets the active state of a text box and of its scrollbar (+0x90) via SetControlActive; halts (D2WinTextBox.cpp lines 800/801, hChild) on NULL or a non-D2WIN_TEXTBOX control.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 void __fastcall SetActive(::D2WinTextBox * pTextBox, BOOL bActive) {
     D2WinMain::SetControlActive(&pTextBox->sControl, bActive);
@@ -563,7 +563,7 @@ void __fastcall SetActive(::D2WinTextBox * pTextBox, BOOL bActive) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 800);
       exit(-1);
     } else {
-      if (pTextBox->sControl.neD2FormType != FORM_TextBox) {
+      if (pTextBox->sControl.eType != D2WIN_TEXTBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x321);
         exit(-1);
       }
@@ -591,7 +591,7 @@ BOOL __fastcall SetLineColor(::D2WinTextBox * pTextBox, int32_t nRow, int32_t dw
     if (!pTextBox) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x368);
       exit(-1);
-    } else if (pTextBox->sControl.neD2FormType != FORM_TextBox) {
+    } else if (pTextBox->sControl.eType != D2WIN_TEXTBOX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x369);
       exit(-1);
     } else {
@@ -646,7 +646,7 @@ static int32_t sGetVisibleLinesFromScroll(::D2WinTextBox * pTextBox) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x393);
       exit(-1);
     }
-    if (pTextBox->sControl.neD2FormType != FORM_TextBox) {
+    if (pTextBox->sControl.eType != D2WIN_TEXTBOX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x394);
       exit(-1);
     }
@@ -679,7 +679,7 @@ BOOL __fastcall Draw(::D2WinTextBox * pTextBox) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3bc);
       exit(-1);
     }
-    if (pTextBox->sControl.neD2FormType != FORM_TextBox) {
+    if (pTextBox->sControl.eType != D2WIN_TEXTBOX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3bd);
       exit(-1);
     }
@@ -830,7 +830,7 @@ BOOL __stdcall Push(D2ControlMsg * pControlMsg) {
       exit(-1);
     } else {
       OnPress pfnOnPress;
-      if (pTextBox->sControl.neD2FormType != FORM_TextBox) {
+      if (pTextBox->sControl.eType != D2WIN_TEXTBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4d1);
         exit(-1);
       }
@@ -870,7 +870,7 @@ BOOL __stdcall Key(D2ControlMsg * pControlMsg) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x501);
       exit(-1);
     }
-    if (pTextBox->sControl.neD2FormType != FORM_TextBox) {
+    if (pTextBox->sControl.eType != D2WIN_TEXTBOX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x502);
       exit(-1);
     }
@@ -957,7 +957,7 @@ BOOL __stdcall Key(D2ControlMsg * pControlMsg) {
     return 0;
 }
 
-// Returns GetMaxValue of the text box's scrollbar; halts (lines 1400/1401) on NULL or a non-FORM_TextBox control.
+// Returns GetMaxValue of the text box's scrollbar; halts (lines 1400/1401) on NULL or a non-D2WIN_TEXTBOX control.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 int __fastcall GetScrollbarMaxValue(::D2WinTextBox * pTextBox) {
     int32_t nMaxValue;
@@ -965,7 +965,7 @@ int __fastcall GetScrollbarMaxValue(::D2WinTextBox * pTextBox) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x578);
       exit(-1);
     } else {
-      if (pTextBox->sControl.neD2FormType != FORM_TextBox) {
+      if (pTextBox->sControl.eType != D2WIN_TEXTBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x579);
         exit(-1);
       }
@@ -981,7 +981,7 @@ void __fastcall SetScrollbarMaxRange(::D2WinTextBox * pTextBox, uint32_t nMaxVal
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x582);
       exit(-1);
     } else {
-      if (pTextBox->sControl.neD2FormType != FORM_TextBox) {
+      if (pTextBox->sControl.eType != D2WIN_TEXTBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x583);
         exit(-1);
       }
@@ -997,7 +997,7 @@ int __fastcall RefreshScrollbar(::D2WinTextBox * pTextBox) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x58c);
       exit(-1);
     } else {
-      if (pTextBox->sControl.neD2FormType != FORM_TextBox) {
+      if (pTextBox->sControl.eType != D2WIN_TEXTBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x58d);
         exit(-1);
       }
@@ -1013,7 +1013,7 @@ void __fastcall SetScrollbarPosition(::D2WinTextBox * pTextBox, int32_t nPositio
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x596);
       exit(-1);
     } else {
-      if (pTextBox->sControl.neD2FormType != FORM_TextBox) {
+      if (pTextBox->sControl.eType != D2WIN_TEXTBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x597);
         exit(-1);
       }
@@ -1030,7 +1030,7 @@ void __fastcall SetScrollbarLinkedTextBox(::D2WinTextBox * pTextBox, ::D2WinText
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a0);
       exit(-1);
     } else {
-      if (pTextBox->sControl.neD2FormType != FORM_TextBox) {
+      if (pTextBox->sControl.eType != D2WIN_TEXTBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a1);
         exit(-1);
       }
@@ -1046,7 +1046,7 @@ void __fastcall SetScrollbarCallbackB(::D2WinTextBox * pTextBox, fpD2WinScrollba
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5aa);
       exit(-1);
     } else {
-      if (pTextBox->sControl.neD2FormType != FORM_TextBox) {
+      if (pTextBox->sControl.eType != D2WIN_TEXTBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5ab);
         exit(-1);
       }
@@ -1061,7 +1061,7 @@ void __fastcall SetScrollbarStyle(::D2WinTextBox * pTextBox, int32_t nStyle) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5b4);
       exit(-1);
     } else {
-      if (pTextBox->sControl.neD2FormType != FORM_TextBox) {
+      if (pTextBox->sControl.eType != D2WIN_TEXTBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5b5);
         exit(-1);
       }
@@ -1071,7 +1071,7 @@ void __fastcall SetScrollbarStyle(::D2WinTextBox * pTextBox, int32_t nStyle) {
     }
 }
 
-// Returns GetStyle of the text box's scrollbar; halts (D2WinTextBox.cpp lines 1470/1471, hChild) on NULL or a non-FORM_TextBox control.
+// Returns GetStyle of the text box's scrollbar; halts (D2WinTextBox.cpp lines 1470/1471, hChild) on NULL or a non-D2WIN_TEXTBOX control.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 int __fastcall GetScrollbarStyle(::D2WinTextBox * pTextBox) {
     int32_t nStyle;
@@ -1079,7 +1079,7 @@ int __fastcall GetScrollbarStyle(::D2WinTextBox * pTextBox) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5be);
       exit(-1);
     } else {
-      if (pTextBox->sControl.neD2FormType != FORM_TextBox) {
+      if (pTextBox->sControl.eType != D2WIN_TEXTBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5bf);
         exit(-1);
       }
@@ -1101,7 +1101,7 @@ int __fastcall GetScrollbarStyle(::D2WinTextBox * pTextBox) {
       dwStyleFlags |= 0x20;
     }
 
-    pNew->sControl.neD2FormType = FORM_TextBox;
+    pNew->sControl.eType = D2WIN_TEXTBOX;
     pNew->sControl.dwState |= Fog::BitBuffer::gadwBitMasks[0];
     pNew->sControl.dwState |= Fog::BitBuffer::gadwBitMasks[2];
     pNew->sControl.pDC6 = pDC6;
@@ -1175,7 +1175,7 @@ BOOL __fastcall FormsFreeD2WinTextBox(::D2WinTextBox * pWinTextBox) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcb);
       exit(-1);
     } else {
-      if (pWinTextBox->sControl.neD2FormType != FORM_TextBox) {
+      if (pWinTextBox->sControl.eType != D2WIN_TEXTBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcc);
         exit(-1);
       }
@@ -1195,7 +1195,7 @@ BOOL __fastcall SetText(::D2WinTextBox * pTextBox, uint16_t * szText, int32_t nL
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x132);
       exit(-1);
     }
-    if (pTextBox->sControl.neD2FormType != FORM_TextBox) {
+    if (pTextBox->sControl.eType != D2WIN_TEXTBOX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x133);
       exit(-1);
     }
@@ -1293,7 +1293,7 @@ int __fastcall AddLines(::D2WinTextBox * pTextBox, uint16_t * wszText, int nRepe
       exit(-1);
     } else {
       D2WinTextBoxLineStrc* pNewEntry;
-      if (pTextBox->sControl.neD2FormType != FORM_TextBox) {
+      if (pTextBox->sControl.eType != D2WIN_TEXTBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a8);
         exit(-1);
       }
@@ -1350,7 +1350,7 @@ BOOL __fastcall WordWrapAndSetText(::D2WinTextBox * pTextBox, uint16_t * wszText
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x482);
       exit(-1);
     }
-    if (pTextBox->sControl.neD2FormType != FORM_TextBox) {
+    if (pTextBox->sControl.eType != D2WIN_TEXTBOX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x483);
       exit(-1);
     }

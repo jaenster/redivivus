@@ -110,7 +110,7 @@ struct LoadedNeighbours {
     // Every neighbour cell's room after loading, whether this or an earlier case loaded it.
     std::vector<ROOM *> tNeighbours;
     explicit LoadedNeighbours(ROOM * pRoom) : pAct(pRoom->pDrlgAct), tBefore(ActRooms(pRoom->pDrlgAct)) {
-        D2DrlgLevelStrc * pLevel = pRoom->pRoomEx->pLevel;
+        D2DrlgLevelStrc * pLevel = pRoom->pRoomEx->ptDrlgLevel;
         const int nLX = pLevel->sCoordinatesAndSize.WorldPosition.x;
         const int nLY = pLevel->sCoordinatesAndSize.WorldPosition.y;
         const int nLW = pLevel->sCoordinatesAndSize.WorldSize.x;
@@ -451,13 +451,13 @@ TEST_CASE("d2common: a room's client list stays sorted and grows four at a time"
     CHECK(p->nClientsCount == 5);
     CHECK(p->nClientsMax == 8);
     for (int i = 0; i < 5; ++i) {
-        CHECK(p->pClients[i] == (D2ClientStrc *)(uintptr_t)(0x100 * (i + 1)));
+        CHECK(p->phClients[i] == (D2ClientStrc *)(uintptr_t)(0x100 * (i + 1)));
     }
     CHECK(Dun::DrlgRoomGetIdleTicks(p) == 0);
 
     // A second room with a subset has no client the first lacks, and the other way round it does.
     D2ClientStrc * aOther[2] = {c[0], c[2]};
-    u.r.pClients = aOther;
+    u.r.phClients = aOther;
     u.r.nClientsCount = 2;
     CHECK_FALSE(Dun::DrlgRoomHasUniqueClient(p, &u.r));
     CHECK(Dun::DrlgRoomHasUniqueClient(&u.r, p));
@@ -466,17 +466,17 @@ TEST_CASE("d2common: a room's client list stays sorted and grows four at a time"
 
     Dun::DrlgRoomRemoveClientFromRoom(p, c[2]);  // 0x300
     CHECK(p->nClientsCount == 4);
-    CHECK(p->pClients[0] == (D2ClientStrc *)(uintptr_t)0x100);
-    CHECK(p->pClients[1] == (D2ClientStrc *)(uintptr_t)0x200);
-    CHECK(p->pClients[2] == (D2ClientStrc *)(uintptr_t)0x400);
-    CHECK(p->pClients[3] == (D2ClientStrc *)(uintptr_t)0x500);
+    CHECK(p->phClients[0] == (D2ClientStrc *)(uintptr_t)0x100);
+    CHECK(p->phClients[1] == (D2ClientStrc *)(uintptr_t)0x200);
+    CHECK(p->phClients[2] == (D2ClientStrc *)(uintptr_t)0x400);
+    CHECK(p->phClients[3] == (D2ClientStrc *)(uintptr_t)0x500);
     for (int i = 0; i < 5; ++i) {
         if (i != 2) {
             Dun::DrlgRoomRemoveClientFromRoom(p, c[i]);
         }
     }
     CHECK(p->nClientsCount == 0);
-    Fog::Memory::FreeServerMemory(nullptr, p->pClients, (char *)__FILE__, __LINE__, 0);
+    Fog::Memory::FreeServerMemory(nullptr, p->phClients, (char *)__FILE__, __LINE__, 0);
 }
 
 TEST_CASE("d2common: an allocated room starts zeroed") {
@@ -528,7 +528,7 @@ TEST_CASE("d2common: the shared game's Act I and its Blood Moor rooms") {
     for (size_t i = 0; i < tRooms.size(); ++i) {
         ROOM * p = tRooms[i];
         CAPTURE(i);
-        if (!p->pRoomEx || !p->pRoomEx->pLevel || p->pRoomEx->pLevel->eD2LevelId != LEVEL_BloodMoor) {
+        if (!p->pRoomEx || !p->pRoomEx->ptDrlgLevel || p->pRoomEx->ptDrlgLevel->eLevelId != LEVEL_BloodMoor) {
             continue;
         }
         ++nBloodMoorRooms;
@@ -556,8 +556,8 @@ TEST_CASE("d2common: the shared game's Act I and its Blood Moor rooms") {
         CHECK_FALSE(Dun::DrlgRoomIsRoomInTown(p));
         // The Blood Moor has no waypoint (Act I's first is in the Cold Plains).
         CHECK_FALSE(Dun::HasWaypoint(p));
-        CHECK(Dun::GetWarpCoordinatesFromRoom(p) == &p->pRoomEx->pLevel->sWarpCoordinates);
-        CHECK(Dun::DrlgRoomGetLevelIdFromRoom(p) == p->pRoomEx->pLevel->eD2LevelId);
+        CHECK(Dun::GetWarpCoordinatesFromRoom(p) == &p->pRoomEx->ptDrlgLevel->sWarpCoordinates);
+        CHECK(Dun::DrlgRoomGetLevelIdFromRoom(p) == p->pRoomEx->ptDrlgLevel->eLevelId);
         // A room is in its own near list, and every near room touches it, except the room behind a
         // warp (the Den of Evil's, once a case has loaded it): sLinkNearRoomByDirection (mac 00150620)
         // adds that one to the near list together with a warp tile node naming it.
@@ -572,7 +572,7 @@ TEST_CASE("d2common: the shared game's Act I and its Blood Moor rooms") {
                 bWarpLinked = bWarpLinked || t->pRoomEx == q->pRoomEx;
             }
             if (bWarpLinked) {
-                CHECK(q->pRoomEx->pLevel->eD2LevelId != LEVEL_BloodMoor);
+                CHECK(q->pRoomEx->ptDrlgLevel->eLevelId != LEVEL_BloodMoor);
                 CHECK(Dun::DoRoomsTouchOrOverlap(p, q) == 0);
                 continue;
             }

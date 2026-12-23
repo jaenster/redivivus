@@ -138,7 +138,7 @@ TEST_CASE("quests: A1Q5 leaving town after the Countess drops the player from th
     QuestScope tScope(tPlayer.pGame);
     D2QuestDataStrc * pQuest = Quest(tPlayer.pGame, QUESTINT_ForgottenTower);
     D2QuestDataA1Q5Strc * pData = pQuest->pQuestSpecificData.pA1Q5;
-    const int32_t nMe = (int32_t)tPlayer.pUnit->nUnitGUID;
+    const int32_t nMe = (int32_t)tPlayer.pUnit->dwId;
     pQuest->bIsNotIntroduction = 1;
     pQuest->bIsActive = 1;
     pQuest->nStateFlag = 5;

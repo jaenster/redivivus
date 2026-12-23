@@ -74,7 +74,7 @@ void __fastcall UpdateCainNpcAnimState(D2QuestDataStrc * pCainUnit, D2UnitStrc *
     if (!pTargetUnit[1]) {
       dwAnimFrame = -1;
     } else {
-      dwAnimFrame = pTargetUnit[1]->nUnitGUID;
+      dwAnimFrame = pTargetUnit[1]->dwId;
     }
 
     pAnimState->nMalusGUID = dwAnimFrame;
@@ -1284,8 +1284,8 @@ BOOL __fastcall OperateFuncActivateCairnStone(D2ObjectOperateFnArg * pOperation)
       for (uint32_t nRoom = 0; nRoom < (uint32_t)nNumRooms; nRoom++) {
         D2UnitStrc* pRoomUnit = ppRoomList[nRoom]->pUnitList;
         while (pRoomUnit) {
-          D2UnitStrc* pNext = pRoomUnit->pRoomNext;
-          if (pRoomUnit->eUnitType == UNIT_OBJECT && pRoomUnit->nClassId == 0x15) {
+          D2UnitStrc* pNext = pRoomUnit->ptRoomNext;
+          if (pRoomUnit->eType == UNIT_OBJECT && pRoomUnit->nClassId == 0x15) {
             D2Common::Units::GetCoords(pRoomUnit, &ptStonePos);
             nRoom = nNumRooms;
             break;

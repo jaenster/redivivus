@@ -564,34 +564,34 @@ void __stdcall RebalanceTreeRight(D2AutomapCellStrc * * ppRootNode) {
     D2AutomapCellStrc* pGrandChild;
     D2AutomapCellStrc* pNode = *ppRootNode;
     D2AutomapCellStrc* pChild = pNode->pLess;
-    if (pChild->wWeight != -1 && pChild->wWeight != 1) {
+    if (pChild->sBalence != -1 && pChild->sBalence != 1) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x259);
       exit(-1);
     }
 
-    if (pChild->wWeight == -1) {
-      pNode->wWeight = 0;
-      pChild->wWeight = 0;
+    if (pChild->sBalence == -1) {
+      pNode->sBalence = 0;
+      pChild->sBalence = 0;
       RotateCellLeft(0, &pNode);
     } else {
       pGrandChild = pChild->pMore;
-      nBalanceFactor = (int)pGrandChild->wWeight;
+      nBalanceFactor = (int)pGrandChild->sBalence;
       if (nBalanceFactor != -1) {
         if (nBalanceFactor) {
           if (nBalanceFactor == 1) {
-            pNode->wWeight = 0;
-            pChild->wWeight = -1;
+            pNode->sBalence = 0;
+            pChild->sBalence = -1;
           }
         } else {
-          pNode->wWeight = 0;
-          pChild->wWeight = 0;
+          pNode->sBalence = 0;
+          pChild->sBalence = 0;
         }
       } else {
-        pNode->wWeight = 1;
-        pChild->wWeight = 0;
+        pNode->sBalence = 1;
+        pChild->sBalence = 0;
       }
 
-      pGrandChild->wWeight = 0;
+      pGrandChild->sBalence = 0;
       RotateCellRight(nBalanceFactor, &pNode->pLess);
       RotateCellLeft(0, &pNode);
     }
@@ -605,34 +605,34 @@ void __stdcall RebalanceTreeLeft(D2AutomapCellStrc * * ppCell) {
     D2AutomapCellStrc* pRightLeft;
     D2AutomapCellStrc* pCell = *ppCell;
     D2AutomapCellStrc* pRight = pCell->pMore;
-    if (pRight->wWeight != -1 && pRight->wWeight != 1) {
+    if (pRight->sBalence != -1 && pRight->sBalence != 1) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x294);
       exit(-1);
     }
 
-    if (pRight->wWeight == 1) {
-      pCell->wWeight = 0;
-      pRight->wWeight = 0;
+    if (pRight->sBalence == 1) {
+      pCell->sBalence = 0;
+      pRight->sBalence = 0;
       RotateCellRight(0, &pCell);
     } else {
       pRightLeft = pRight->pLess;
-      nGrandChildWeight = (int)pRightLeft->wWeight;
+      nGrandChildWeight = (int)pRightLeft->sBalence;
       switch (nGrandChildWeight) {
         case -1:
-          pCell->wWeight = 0;
-          pRight->wWeight = 1;
+          pCell->sBalence = 0;
+          pRight->sBalence = 1;
           break;
         case 0:
-          pCell->wWeight = 0;
-          pRight->wWeight = 0;
+          pCell->sBalence = 0;
+          pRight->sBalence = 0;
           break;
         case 1:
-          pCell->wWeight = -1;
-          pRight->wWeight = 0;
+          pCell->sBalence = -1;
+          pRight->sBalence = 0;
           break;
       }
 
-      pRightLeft->wWeight = 0;
+      pRightLeft->sBalence = 0;
       RotateCellLeft(nGrandChildWeight, &pCell->pMore);
       RotateCellRight(0, &pCell);
     }
@@ -654,7 +654,7 @@ int __fastcall CompareCells(D2AutomapCellStrc * pCellA, D2AutomapCellStrc * pCel
 
 // InsertCellIntoTree - Inserts an automap cell into an AVL tree.
 // Cells are sorted by (yPixel, xPixel, cellNo) with AVL self-balancing
-// using wWeight as the balance factor (-1, 0, +1).
+// using sBalence as the balance factor (-1, 0, +1).
 // Duplicate cells at the same position with equivalent priority are rejected.
 // Source: .\\UI\\automap.cpp
 // 1.14d mac: 0009bc97
@@ -673,16 +673,16 @@ int32_t __fastcall InsertCellIntoTree(D2AutomapCellStrc * pAutomapCell1, D2Autom
       if (nCompare < 0) {
         nInserted = InsertCellIntoTree(pAutomapCell1, &pNode->pLess);
         if (nInserted) {
-          switch (pNode->wWeight) {
+          switch (pNode->sBalence) {
             case -1:
               RebalanceTreeRight(&pNode);
               nInserted = 0;
               break;
             case 0:
-              pNode->wWeight = -1;
+              pNode->sBalence = -1;
               break;
             case 1:
-              pNode->wWeight = 0;
+              pNode->sBalence = 0;
               nInserted = 0;
               break;
           }
@@ -690,13 +690,13 @@ int32_t __fastcall InsertCellIntoTree(D2AutomapCellStrc * pAutomapCell1, D2Autom
       } else if (nCompare > 0) {
         nInserted = InsertCellIntoTree(pAutomapCell1, &pNode->pMore);
         if (nInserted) {
-          switch (pNode->wWeight) {
+          switch (pNode->sBalence) {
             case -1:
-              pNode->wWeight = 0;
+              pNode->sBalence = 0;
               nInserted = 0;
               break;
             case 0:
-              pNode->wWeight = 1;
+              pNode->sBalence = 1;
               break;
             case 1:
               RebalanceTreeLeft(&pNode);
@@ -711,7 +711,7 @@ int32_t __fastcall InsertCellIntoTree(D2AutomapCellStrc * pAutomapCell1, D2Autom
       pNode = pAutomapCell1;
       pNode->pLess = 0;
       pNode->pMore = 0;
-      pNode->wWeight = 0;
+      pNode->sBalence = 0;
       nInserted = 1;
     }
 
@@ -772,7 +772,7 @@ static void __stdcall sRevealTile(D2DrlgTileDataStrc * pTileData, D2RoomExStrc *
     }
 
     pTileData->nFlags |= 0x40000;
-    nLevelType = D2Common::Drlg::LevelDefsGetLevelType(pRoomEx->pLevel->eD2LevelId);
+    nLevelType = D2Common::Drlg::LevelDefsGetLevelType(pRoomEx->ptDrlgLevel->eLevelId);
     nOrientation = D2CMP::DUNGEON::Dungeon::GetOrientation(pTileData->pTileLibraryEntry);
     nIndex = D2CMP::DUNGEON::Dungeon::GetIndex(pTileData->pTileLibraryEntry);
     nSubIndex = D2CMP::DUNGEON::Dungeon::GetSubIndex(pTileData->pTileLibraryEntry);
@@ -974,11 +974,11 @@ static void sSaveLayerToFile(D2AutomapFileEntryStrc * pEntry) {
     Fog::Source::SFile::WriteFileThunk(hFile, (LPCVOID)pEntry, 4, &__frame0.dwBytesTransferred, (LPOVERLAPPED)0x0);
     Fog::Source::SFile::WriteFileThunk(hFile, (LPCVOID)&pEntry->nTileCount, 4, &__frame0.dwBytesTransferred, (LPOVERLAPPED)0x0);
     Fog::Source::SFile::WriteFileThunk(hFile, (LPCVOID)&pEntry->nMapType, 4, &__frame0.dwBytesTransferred, (LPOVERLAPPED)0x0);
-    Fog::Source::SFile::WriteFileThunk(hFile, (LPCVOID)&pEntry->dwFloorDataSize, 4, &__frame0.dwBytesTransferred, (LPOVERLAPPED)0x0);
+    Fog::Source::SFile::WriteFileThunk(hFile, (LPCVOID)&pEntry->dwFloorSize, 4, &__frame0.dwBytesTransferred, (LPOVERLAPPED)0x0);
     Fog::Source::SFile::WriteFileThunk(hFile, (LPCVOID)&pEntry->dwWallDataSize, 4, &__frame0.dwBytesTransferred, (LPOVERLAPPED)0x0);
     Fog::Source::SFile::WriteFileThunk(hFile, (LPCVOID)&pEntry->dwObjectDataSize, 4, &__frame0.dwBytesTransferred, (LPOVERLAPPED)0x0);
     Fog::Source::SFile::WriteFileThunk(hFile, (LPCVOID)&pEntry->dwExtraDataSize, 4, &__frame0.dwBytesTransferred, (LPOVERLAPPED)0x0);
-    DWORD nNumberOfBytesToWrite = pEntry->dwFloorDataSize;
+    DWORD nNumberOfBytesToWrite = pEntry->dwFloorSize;
     if (nNumberOfBytesToWrite) {
       Fog::Source::SFile::WriteFileThunk(hFile, pEntry->pFloorData, nNumberOfBytesToWrite, &__frame0.dwBytesTransferred, (LPOVERLAPPED)0x0);
     }
@@ -1032,16 +1032,16 @@ void __stdcall SaveCurrentLayer() {
     sEntry.nLayer = pLayer->nLayer;
     sEntry.nTileCount = pLayer->fSaved;
     sEntry.nMapType = GAME::Game::D2GameGame0x546->nAutomap;
-    CalcCellTreeSize(pLayer->pFloors, &sEntry.dwFloorDataSize);
+    CalcCellTreeSize(pLayer->pFloors, &sEntry.dwFloorSize);
     CalcCellTreeSize(pLayer->pWalls, &sEntry.dwWallDataSize);
     CalcCellTreeSize(pLayer->pObjects, &sEntry.dwObjectDataSize);
     CalcCellTreeSize(pLayer->pExtras, &sEntry.dwExtraDataSize);
-    if (!sEntry.dwFloorDataSize && !sEntry.dwWallDataSize && !sEntry.dwObjectDataSize && !sEntry.dwExtraDataSize) {
+    if (!sEntry.dwFloorSize && !sEntry.dwWallDataSize && !sEntry.dwObjectDataSize && !sEntry.dwExtraDataSize) {
       return;
     }
 
-    if (sEntry.dwFloorDataSize) {
-      sEntry.pFloorData = D2_ALLOC_AT(sEntry.dwFloorDataSize, ".\\UI\\automap.cpp", 0x4ea);
+    if (sEntry.dwFloorSize) {
+      sEntry.pFloorData = D2_ALLOC_AT(sEntry.dwFloorSize, ".\\UI\\automap.cpp", 0x4ea);
       pClientAutomapCellActual = (uint16_t*)sEntry.pFloorData;
       SerializeCellTree(sgpAutomapLayerEx->pFloors);
     }
@@ -1147,7 +1147,7 @@ void __stdcall LoadLayerFromFile() {
         Fog::Source::SFile::ReadFileThunk(hFile, &sFileEntry.nLayer, 4, &dwBytesRead, (LPOVERLAPPED)0x0);
         Fog::Source::SFile::ReadFileThunk(hFile, &sFileEntry.nTileCount, 4, &dwBytesRead, (LPOVERLAPPED)0x0);
         Fog::Source::SFile::ReadFileThunk(hFile, &sFileEntry.nMapType, 4, &dwBytesRead, (LPOVERLAPPED)0x0);
-        Fog::Source::SFile::ReadFileThunk(hFile, &sFileEntry.dwFloorDataSize, 4, &dwBytesRead, (LPOVERLAPPED)0x0);
+        Fog::Source::SFile::ReadFileThunk(hFile, &sFileEntry.dwFloorSize, 4, &dwBytesRead, (LPOVERLAPPED)0x0);
         Fog::Source::SFile::ReadFileThunk(hFile, &sFileEntry.dwWallDataSize, 4, &dwBytesRead, (LPOVERLAPPED)0x0);
         Fog::Source::SFile::ReadFileThunk(hFile, &sFileEntry.dwObjectDataSize, 4, &dwBytesRead, (LPOVERLAPPED)0x0);
         Fog::Source::SFile::ReadFileThunk(hFile, &sFileEntry.dwExtraDataSize, 4, &dwBytesRead, (LPOVERLAPPED)0x0);
@@ -1156,11 +1156,11 @@ void __stdcall LoadLayerFromFile() {
           break;
         }
 
-        if (sFileEntry.dwFloorDataSize) {
-          pCellData = (uint16_t*)D2_ALLOC_AT(sFileEntry.dwFloorDataSize, ".\\UI\\automap.cpp", 0x575);
-          nWordCount = sFileEntry.dwFloorDataSize / 2;
-          Fog::Source::SFile::ReadFileThunk(hFile, pCellData, sFileEntry.dwFloorDataSize, &dwBytesRead, (LPOVERLAPPED)0x0);
-          if (dwBytesRead != sFileEntry.dwFloorDataSize) {
+        if (sFileEntry.dwFloorSize) {
+          pCellData = (uint16_t*)D2_ALLOC_AT(sFileEntry.dwFloorSize, ".\\UI\\automap.cpp", 0x575);
+          nWordCount = sFileEntry.dwFloorSize / 2;
+          Fog::Source::SFile::ReadFileThunk(hFile, pCellData, sFileEntry.dwFloorSize, &dwBytesRead, (LPOVERLAPPED)0x0);
+          if (dwBytesRead != sFileEntry.dwFloorSize) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (uint16_t*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x57a);
             exit(-1);
           }
@@ -1298,7 +1298,7 @@ static D2AutomapLayerStrc * sAddLayer(int32_t nLayer) {
 }
 
 void __stdcall RevealUnitsInRoom(ROOM * pRoom, D2AutomapCellStrc * * pAutomapCell) {
-    for (D2UnitStrc* pUnit = pRoom->pUnitList; pUnit; pUnit = pUnit->pRoomNext) {
+    for (D2UnitStrc* pUnit = pRoom->pUnitList; pUnit; pUnit = pUnit->ptRoomNext) {
       uint32_t bOnAutomap = D2Common::Units::CheckFlagsInline(pUnit, UNITFLAG_AUTOMAP);
       eD2UnitType eUnitType = D2Common::Units::GetTypeInline(pUnit);
       if (!bAutoMapRevealAll) {
@@ -2577,7 +2577,7 @@ static void __stdcall sDrawXMarker(int32_t nX, uint8_t nColor, int32_t nY) {
 static void sDrawUnitMarker(D2UnitStrc * pUnit) {
     eD2UnitType eUnitType;
     if (!pUnit) {
-      eUnitType = UNIT_COUNT;
+      eUnitType = NUM_UNITTYPE;
     } else {
       eUnitType = UnitGetType(pUnit);
     }
@@ -2713,7 +2713,7 @@ void __stdcall DrawPlayersAndParty() {
     int nNumRooms = nRoomCount;
     if (nRoomCount > 0) {
       do {
-        for (pUnit = pRoomList[i]->pUnitList; pUnit; pUnit = pUnit->pRoomNext) {
+        for (pUnit = pRoomList[i]->pUnitList; pUnit; pUnit = pUnit->ptRoomNext) {
           sDrawUnitMarker(pUnit);
         }
 

@@ -89,7 +89,7 @@ D2UnitStrc * Portal(const UnitScope & tUnits, int nLevel, int nTo) {
 
 void Enter(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc * pPortal) {
     int nFlags = 0;
-    D2Game::Objects::ObjectsMode::InteractWithObject(pGame, pPlayer, UNIT_OBJECT, pPortal->nUnitGUID, &nFlags);
+    D2Game::Objects::ObjectsMode::InteractWithObject(pGame, pPlayer, UNIT_OBJECT, pPortal->dwId, &nFlags);
 }
 
 bool SameSeed(const D2SeedStrc & a, const D2SeedStrc & b) {
@@ -106,7 +106,7 @@ struct Preset {
 // and populated as the frame loop does it (SetSomeRoomFlags): once a game.
 std::vector<Preset> MakeLevel(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     std::vector<Preset> aPresets;
-    D2DrlgLevelStrc * pLevel = D2Common::Units::UnitGetRoom(pUnit)->pRoomEx->pLevel;
+    D2DrlgLevelStrc * pLevel = D2Common::Units::UnitGetRoom(pUnit)->pRoomEx->ptDrlgLevel;
     for (D2RoomExStrc * rx = pLevel->pRoomExFirst; rx; rx = rx->pRoomExNext) {
         ROOM * pRoom = D2Common::DUNGEON::Dungeon::InitRoomEx(rx);
         if (pRoom && !(pRoom->eFlags & 1)) {

@@ -1206,7 +1206,7 @@ int32_t __fastcall ForEachUnitInAdjacentRooms(D2UnitStrc * pUnit, D2UnitStrc * *
 
     D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nRoomCount);
     for (nRoomIndex = 0; nRoomIndex < nRoomCount; nRoomIndex++) {
-      for (pCurUnit = ppAdjacentRooms[nRoomIndex]->pUnitList; pCurUnit; pCurUnit = pCurUnit->pRoomNext) {
+      for (pCurUnit = ppAdjacentRooms[nRoomIndex]->pUnitList; pCurUnit; pCurUnit = pCurUnit->ptRoomNext) {
         nCallbackResult = (*pfnCallback)(pUnit, pCurUnit, ppBestUnit, pnBestValue);
         if (nCallbackResult) {
           return nCallbackResult;
@@ -1331,7 +1331,7 @@ static D2UnitStrc * __stdcall sFindClosestTrackedUnit(D2UnitStrc * pUnit, int * 
 static void __stdcall sSendMonsterMoveToUnitMessage(int32_t nSenderId, int32_t nSkillLvl, D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
     D2ServerMessageHandleStrc sMsgTargetPos;
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
-    eD2UnitType eTargetType = UNIT_COUNT;
+    eD2UnitType eTargetType = NUM_UNITTYPE;
     if (pTarget) {
       eTargetType = UnitGetType(pTarget);
     }
@@ -2187,7 +2187,7 @@ eD2UnitType __fastcall GetEffectiveUnitType(D2UnitStrc * pUnit) {
     }
 
     if (!pUnit) {
-      return UNIT_COUNT;
+      return NUM_UNITTYPE;
     }
 
     eD2UnitType eEffectiveType = UnitGetType(pUnit);

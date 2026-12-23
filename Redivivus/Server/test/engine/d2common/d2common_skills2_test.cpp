@@ -388,7 +388,7 @@ TEST_CASE("d2common: InitSkillSequence seeds from the unit and steps by 7") {
     // InitSkillSequence: a player's seed is (type << 16) + guid; a repeat call with
     // the same seed adds 7. The unit seed becomes (low = par2, high = 666).
     D2UnitStrc * pUnit = D2cNewUnit(UNIT_PLAYER, kSorceress, 1, kD2cSkills);
-    pUnit->nUnitGUID = 5;
+    pUnit->dwId = 5;
     D2SkillStrc * pSkill = Learn(pUnit, SKILL_Whirlwind, 1);
     SK::InitSkillSequence(pUnit, 1, SKILL_Whirlwind);
     CHECK(pSkill->nPar1 == 5);

@@ -402,7 +402,7 @@ void __fastcall UpdateUnitFrame(D2UnitStrc * pDynamicPath) {
       Engine::Particle::UpdatePosition(pDynamicPath);
       if (!pDynamicPath) {
         nUnitGUID = -1;
-        eUnitType = UNIT_COUNT;
+        eUnitType = NUM_UNITTYPE;
         bIsServerSide = 0;
       } else {
         eUnitType = UnitGetType(pDynamicPath);
@@ -438,7 +438,7 @@ void __fastcall UpdateUnitFrame(D2UnitStrc * pDynamicPath) {
       }
     } else {
       if (FlagBit_D2UnitStrc_eUnitFlagsEx_5(pDynamicPath)) {
-        GAME::Msg::D2GSSendIntInt(0x4b, !pDynamicPath ? UNIT_COUNT : UnitGetType(pDynamicPath), !pDynamicPath ? -1 : UnitGetId(pDynamicPath));
+        GAME::Msg::D2GSSendIntInt(0x4b, !pDynamicPath ? NUM_UNITTYPE : UnitGetType(pDynamicPath), !pDynamicPath ? -1 : UnitGetId(pDynamicPath));
         pDynamicPath->eUnitFlags &= -8388609;
         pDynamicPath->eUnitFlagsEx &= -33;
       }

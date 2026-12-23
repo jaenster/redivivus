@@ -2501,7 +2501,7 @@ void __fastcall TSIntrusiveListClear9(StormLinkedListStrc * pListHead) {
 
 // Client network timeout checks; triggers ConnectionRefused on long waits or failed connects.
 void __stdcall CheckConnectionTimeouts() {
-    if (!(geGameType != GAMETYPE_SINGLEPLAYER && geGameType != GAMETYPE_SINGLEPLAYER_UNCAPPED)) {
+    if (!(geGameType != GT_SINGLE_PLAYER && geGameType != GAMETYPE_SINGLEPLAYER_UNCAPPED)) {
       return;
     }
 
@@ -2536,7 +2536,7 @@ uint32_t __stdcall GameLoopFrame(uint32_t dwUnused) {
     int32_t didTick = 0;
     int32_t didClientLoop = 0;
     D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
-    if (geGameType == GAMETYPE_SINGLEPLAYER || geGameType == GAMETYPE_SINGLEPLAYER_UNCAPPED) {
+    if (geGameType == GT_SINGLE_PLAYER || geGameType == GAMETYPE_SINGLEPLAYER_UNCAPPED) {
       if (D2gfx::D2GFX::EndCutSceneReturnSceneState()) {
         gClientGameData.uGlobalElapsed = GetTickCount();
         return 0;
@@ -2615,7 +2615,7 @@ uint32_t __stdcall GameLoopFrame(uint32_t dwUnused) {
     // In single player (not TCP/IP) the game server runs as part of the drawing process, which is why
     // single player is capped hard at 25 frames: the server side has to run at 25 ticks per second.
     int32_t serverTickResult = 0;
-    if (geGameType == GAMETYPE_SINGLEPLAYER) {
+    if (geGameType == GT_SINGLE_PLAYER) {
       D2Game::GAME::Server::HandleAnyIncomingPacket();
       serverTickResult = D2Game::GAME::Server::SrvProcessAllGames(1);
       if (serverTickResult) {
@@ -2633,7 +2633,7 @@ uint32_t __stdcall GameLoopFrame(uint32_t dwUnused) {
     D2MCPClient::McpConnect::ReadAndParsePacket();
     CheckConnectionTimeouts();
     if (ServerLoadingComplete) {
-      if (geGameType != GAMETYPE_SINGLEPLAYER && geGameType != GAMETYPE_SINGLEPLAYER_UNCAPPED) {
+      if (geGameType != GT_SINGLE_PLAYER && geGameType != GAMETYPE_SINGLEPLAYER_UNCAPPED) {
         if (didTick) {
           ClientSideGameLoop();
           gClientGameData.uGlobalElapsed += uGlobalTickCountB - frameElapsed;
@@ -2700,7 +2700,7 @@ uint32_t __stdcall GameLoopFrame(uint32_t dwUnused) {
     Warden::Shutdown();
     D2Win::Src::D2WinPalette::LoadActPalette(0);
     UI::ui::CloseActivePanels(1, 0);
-    if (geGameType == GAMETYPE_SINGLEPLAYER || geGameType == GAMETYPE_SINGLEPLAYER_UNCAPPED) {
+    if (geGameType == GT_SINGLE_PLAYER || geGameType == GAMETYPE_SINGLEPLAYER_UNCAPPED) {
       D2Game::GAME::Server::QServerShutdownAllGames();
     }
 

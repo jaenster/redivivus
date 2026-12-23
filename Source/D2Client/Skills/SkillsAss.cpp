@@ -59,7 +59,7 @@ BOOL __fastcall CltDoFuncAssMeleeTargetValidate(D2UnitStrc * pUnit, eD2Skills eS
     BOOL bValid = 0;
     D2UnitStrc* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
     if (pTarget && !D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Units::UnitGetRoom(pUnit)) && !D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Units::UnitGetRoom(pTarget))) {
-      switch ((int32_t)pTarget->eUnitType) {
+      switch ((int32_t)pTarget->eType) {
         case UNIT_PLAYER:
         case UNIT_MONSTER:
           bValid = UNIT::CUnit::CanInteractWith(pUnit, pTarget);
@@ -235,7 +235,7 @@ BOOL __fastcall CltSetChargeUpState(D2UnitStrc * pUnit, eD2Skills eSkill, int32_
 
     D2StatListExStrc* pStatListEx = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_inferno);
     if (!pStatListEx) {
-      pStatListEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(nullptr, 2, 0x14, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
+      pStatListEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(nullptr, 2, 0x14, !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
       if (!pStatListEx) {
         return 0;
       }

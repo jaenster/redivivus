@@ -64,7 +64,7 @@ struct D2SoundStringKeyStrc {
 #ifndef D2_DEFINED_D2SoundsTxt
 #define D2_DEFINED_D2SoundsTxt
 D2_PACKED_BEGIN struct __attribute__((packed)) D2SoundsTxt {
-    /* 0x00 */ char Filename[60];
+    /* 0x00 */ char szFilename[60];
     /* 0x3C */ uint8_t Volume;
     /* 0x3D */ uint8_t Group_Size;
     /* 0x3E */ uint8_t Loop;
@@ -87,16 +87,16 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SoundsTxt {
     /* 0x54 */ int Block[3];
     /* 0x60 */ int32_t nGroupStartIndex; // Index of first sound in group
     /* 0x64 */ int32_t aRecentSoundHistory[2]; // Recent sound indices for group randomization dedup
-    /* 0x6C */ void * pSoundDataBuffer; // Loaded WAV data pointer (FreeClientMemory)
-    /* 0x70 */ int32_t nSoundDataBytes; // Loaded buffer size in bytes
+    /* 0x6C */ void * pbWaveData; // Loaded WAV data pointer (FreeClientMemory)
+    /* 0x70 */ int32_t dwWaveSize; // Loaded buffer size in bytes
     /* 0x74 */ int * pWavData; // Unknown
     /* 0x78 */ int32_t nWavDataSize;
     /* 0x7C */ uint32_t nLRUTimestamp; // LRU eviction tick (gnCurrentGameAudioVolume)
     /* 0x80 */ uint8_t nBlockCount; // Unknown
     /* 0x81 */ uint8_t bFileNotFound; // Set to 1 when file open fails
     /* 0x82 */ void * pAsyncData; // struct D2AsyncData_Line0x128* while async load in flight
-    /* 0x86 */ int32_t nLoadState; // 0=unloaded 1=async-loading 2=loaded
-    /* 0x8A */ int32_t nRefCount; // Active channel reference count
+    /* 0x86 */ int32_t eDataState; // 0=unloaded 1=async-loading 2=loaded
+    /* 0x8A */ int32_t dwRefCount; // Active channel reference count
 }; D2_PACKED_END
 
 #endif // D2_DEFINED_D2SoundsTxt

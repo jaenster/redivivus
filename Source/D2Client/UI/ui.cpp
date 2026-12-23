@@ -3770,7 +3770,7 @@ void __stdcall DrawPlayerStateOverlays() {
 
 void __stdcall DrawPlayerNames() {
     eD2GSGameType eGameType = GAME::Game::GetD2GSGameType();
-    if (eGameType == GAMETYPE_SINGLEPLAYER) {
+    if (eGameType == GT_SINGLE_PLAYER) {
       return;
     }
 
@@ -4823,8 +4823,8 @@ void __fastcall DrawUnitUnderMouse(D2UnitStrc * pUnit) {
       return;
     }
 
-    int nUnitType = pUnit ? UnitGetType(pUnit) : UNIT_COUNT;
-    if (nUnitType == UNIT_WARP && D2Common::Collision::GetCollisionDistance(pUnit, UNIT::Player::GetPlayerUnitUI()) > 100) {
+    int nUnitType = pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE;
+    if (nUnitType == UNIT_ROOMTILE && D2Common::Collision::GetCollisionDistance(pUnit, UNIT::Player::GetPlayerUnitUI()) > 100) {
       return;
     }
     if (D2gfx::D2GFX::IsPerspectiveActive()) {
@@ -4931,7 +4931,7 @@ void __fastcall DrawUnitUnderMouse(D2UnitStrc * pUnit) {
           uint16_t wszPortalOwner[0x80];
           Fog::File::CONTAINER_InitializeBuffer(wszPortalOwner, 2, 0x80, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
           D2Lang::Unicode::UNISYS::strcpy(wszText, GetLevelNameByLevelId((eD2LevelId)pUnit->pUnitData.pUnitDataObject->nShrineId));
-          if (geGameType != GAMETYPE_SINGLEPLAYER && geGameType != GAMETYPE_SINGLEPLAYER_UNCAPPED) {
+          if (geGameType != GT_SINGLE_PLAYER && geGameType != GAMETYPE_SINGLEPLAYER_UNCAPPED) {
             char szOwner[0x80];
             char* pszOwnerName = GAME::Roster::GetPortalOwnerName(UnitGetId(pUnit));
             if (pszOwnerName) {
@@ -4970,7 +4970,7 @@ void __fastcall DrawUnitUnderMouse(D2UnitStrc * pUnit) {
         D2Win::Src::D2WinFont::TextTooltipSetAttributes(pwszName, nHealthBarScreenX, gnMercenaryHealthBarScreenY + nNameOffset, 0, 1);
         return;
       }
-      case UNIT_WARP: {
+      case UNIT_ROOMTILE: {
         ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
         int nWarpClassId = UnitGetClass(pUnit);
         eD2LevelId eDestLevel = D2Common::DUNGEON::Dungeon::GetWarpDestinationLevel(pRoom, nWarpClassId);
@@ -6372,7 +6372,7 @@ void __fastcall DrawUI(D2GameViewStrc * pGameView) {
       if (eBorderType != 3) {
         ShowItems::DrawAltItems();
         eGameType = GAME::Game::GetD2GSGameType();
-        if (eGameType != GAMETYPE_SINGLEPLAYER) {
+        if (eGameType != GT_SINGLE_PLAYER) {
           UNIT::CUnit::IterateServerUnitsWithCallback((fnUnitIterCallback)ui::DrawPlayerNameOverhead);
         }
       }

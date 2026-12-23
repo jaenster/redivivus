@@ -470,7 +470,7 @@ BOOL __fastcall SrvDoFuncAttachOrDetachFromHost(::SGAMEDATA * pGame, D2UnitStrc 
 
 // 1.14d mac: 00256e19
 BOOL __fastcall SrvStFuncSelfResurrect(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_MONSTER) {
+    if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return 0;
     }
 
@@ -591,7 +591,7 @@ static void __stdcall sTransformMonsterClass(D2UnitStrc * pUnit, DWORD dwSkillLv
     Monster::MonsterMode::MonmodeInitModeChange(pUnit2, dwSkillLvlOrMode, &sMonsterKill);
     Monster::MonsterMode::ExecuteLifecycleTransition(pGame, &sMonsterKill, 1);
     D2Common::DATATBLS::ItemStats::SetState(pUnit2, STATE_changeclass, 1);
-    D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 0, 0, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
+    D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 0, 0, !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
     if (pStatsEx) {
       D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit2, pStatsEx, 1);
       D2Common::Stats::StatsEx::SetState(pStatsEx, STATE_changeclass);
@@ -621,7 +621,7 @@ BOOL __fastcall SrvDoFuncConditionalTransformOrBuff(::SGAMEDATA * pGame, D2UnitS
 
     D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
     if (pTarget && !UnitIsDead(pTarget)) {
-      const int nType = pTarget ? UnitGetType(pTarget) : UNIT_COUNT;
+      const int nType = pTarget ? UnitGetType(pTarget) : NUM_UNITTYPE;
       int bSkip = 1;
       if (nType == UNIT_MONSTER && D2Common::DATATBLS::MonsterTbls::CheckClassId(D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pTarget)) == 0x1c5) {
         const int nChance = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillRecord->calc[0], eSkill, nSkillLvl);
@@ -1018,7 +1018,7 @@ BOOL __fastcall SrvDoFuncFireOrthogonalMissile(::SGAMEDATA * pGame, D2UnitStrc *
 // SrvStFunc 63: monster-only skill that fires a missile at the target corpse. Checks the target lacks STATE_corpse_noselect, marks it with that state, creates a missile from srvmissilea using the owner as attacker and the corpse as the missile target, then sends a unit message packet to the caster.
 // 1.14d mac: 00258213
 BOOL __fastcall SrvStFuncCorpseCycler(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_MONSTER) {
+    if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return 0;
     }
 

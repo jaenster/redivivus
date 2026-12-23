@@ -1640,7 +1640,7 @@ static D2_FORCEINLINE BOOL PLRMODES_HasPendingInteract(D2UnitStrc * pUnit) {
         case UNIT_OBJECT:
         case UNIT_MISSILE:
         case UNIT_ITEM:
-        case UNIT_WARP:
+        case UNIT_ROOMTILE:
           return 0;
       }
     }

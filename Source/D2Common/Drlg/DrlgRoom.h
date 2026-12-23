@@ -110,7 +110,7 @@ struct D2LvlWarpTxt * __fastcall GetWarpsIdIfExistsAndInit(struct D2DrlgLevelStr
 // Returns the D2LvlWarpTxt record of the warp node whose Id matches the warp unit's class id, or NULL if the node is disabled.
 struct D2LvlWarpTxt * __fastcall GetLvlWarpTxtForWarpUnit(struct D2RoomExStrc * pRoomEx, struct D2UnitStrc * pUnit);
 void __fastcall FindWarpPresetUnit(struct D2RoomExStrc * pRoomEx);
-// Ensure both levels are allocated+initialized. For each matching visibility-slot pair between eLevel and eLevelTarget, find a room in each level with the corresponding warp flag bit (slot+4), init both rooms, and locate UNIT_WARP preset units. Repeats up to 8 pairs; returns if no matching vis slots.
+// Ensure both levels are allocated+initialized. For each matching visibility-slot pair between eLevel and eLevelTarget, find a room in each level with the corresponding warp flag bit (slot+4), init both rooms, and locate UNIT_ROOMTILE preset units. Repeats up to 8 pairs; returns if no matching vis slots.
 void __fastcall InitWarpConnectionsBetweenLevels(struct D2DrlgStrc * pDrlg, uint8_t nActNo, eD2LevelId eLevel, eD2LevelId eLevelTarget);
 // Main entry point for finding a spawn location in a level.
 // Strategy depends on LevelDefs Position field:

@@ -497,7 +497,7 @@ D2UnitStrc * __fastcall FindNearestAllyCallback(::SGAMEDATA * pGame, D2UnitStrc 
     uint32_t _bCanAttack;
     bool bIsDead;
     bool bCanAttack;
-    if (!(pUnit != pOther && (pOther ? UnitGetType(pOther) : UNIT_COUNT) == UNIT_MONSTER)) {
+    if (!(pUnit != pOther && (pOther ? UnitGetType(pOther) : NUM_UNITTYPE) == UNIT_MONSTER)) {
       return 0;
     }
 
@@ -527,7 +527,7 @@ D2UnitStrc * __fastcall FindNearestAllyCallback(::SGAMEDATA * pGame, D2UnitStrc 
 
 // 1.14d mac: 001a5955
 D2UnitStrc * __fastcall FindDyingMonsterCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pOther, uint32_t * test) {
-    if ((pOther ? UnitGetType(pOther) : UNIT_COUNT) != UNIT_MONSTER) {
+    if ((pOther ? UnitGetType(pOther) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return nullptr;
     }
     if (UnitGetMode(pOther) != Death) {
@@ -823,7 +823,7 @@ D2UnitStrc * __fastcall FindOwnMinionCorpseCallback(::SGAMEDATA * pGame, D2UnitS
     int _bHasPassiveState;
     bool bHasPassiveState;
     int32_t pDistAsUnit = AI::GetDistance(pUnit, pOther);
-    if (pDistAsUnit <= pScan->nMaxScanRadius && (pOther ? UnitGetType(pOther) : UNIT_COUNT) == UNIT_MONSTER && UnitGetMode(pOther) == Kick && FlagBit_D2UnitStrc_eUnitFlags_1(pOther)) {
+    if (pDistAsUnit <= pScan->nMaxScanRadius && (pOther ? UnitGetType(pOther) : NUM_UNITTYPE) == UNIT_MONSTER && UnitGetMode(pOther) == Kick && FlagBit_D2UnitStrc_eUnitFlags_1(pOther)) {
       D2UnitStrc* pOwner;
       _bHasPassiveState = D2Common::DATATBLS::ItemStats::StatesHasUdeadFlagState(pOther);
       if (!_bHasPassiveState) {
@@ -843,7 +843,7 @@ D2UnitStrc * __fastcall FindOwnMinionCorpseCallback(::SGAMEDATA * pGame, D2UnitS
 D2UnitStrc * __fastcall CountClassInRangeCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pOther, D2AiClassCountScanStrc * pScan) {
     BOOL _bIsDead;
     bool bIsDead;
-    if ((pOther ? UnitGetType(pOther) : UNIT_COUNT) != UNIT_MONSTER) {
+    if ((pOther ? UnitGetType(pOther) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return 0;
     }
     if (UnitGetClass(pOther) != pScan->nClassId) {
@@ -877,7 +877,7 @@ static D2UnitStrc * __stdcall sForEachCallOther(::SGAMEDATA * pGame, D2MonsterAi
 
     D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppRoomList, (int*)&nRoomCount);
     for (nRoomIndex = 0; nRoomIndex < nRoomCount; nRoomIndex++) {
-      for (pUnitIter = ppRoomList[nRoomIndex]->pUnitList; pUnitIter; pUnitIter = pUnitIter->pRoomNext) {
+      for (pUnitIter = ppRoomList[nRoomIndex]->pUnitList; pUnitIter; pUnitIter = pUnitIter->ptRoomNext) {
         nCallbackResult = (*pFunc)(pGame, pUnit, pUnitIter, pParams);
         if (nCallbackResult) {
           return nCallbackResult;
@@ -907,7 +907,7 @@ D2UnitStrc * __stdcall ForEachCallType1(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     for (nRoomIdx = 0; nRoomIdx < nAdjacentRooms; nRoomIdx++) {
       D2ClientStrc** ppClients;
       nClientsCount = ppAdjacentRooms[nRoomIdx]->nClientsCount;
-      ppClients = ppAdjacentRooms[nRoomIdx]->pClients;
+      ppClients = ppAdjacentRooms[nRoomIdx]->phClients;
       for (nClientIdx = 0; nClientIdx < nClientsCount; nClientIdx++) {
         pOther = GAME::Clients::ClientGetControlUnit(ppClients[nClientIdx], 0);
         if (pOther) {
@@ -947,7 +947,7 @@ static D2UnitStrc * __stdcall sForEachCallType2(::SGAMEDATA * pGame, D2MonsterAi
     for (nRoomIndex = 0; nRoomIndex < nRoomCount; nRoomIndex++) {
       // codegen-chosen: the room re-read from the list and its client count tested against itself
       if (!D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(ppRoomList[nRoomIndex]) && (ppRoomList[nRoomIndex]->nClientsCount & ppRoomList[nRoomIndex]->nClientsCount)) {
-        for (pOther = ppRoomList[nRoomIndex]->pUnitList; pOther; pOther = pOther->pRoomNext) {
+        for (pOther = ppRoomList[nRoomIndex]->pUnitList; pOther; pOther = pOther->ptRoomNext) {
           nCallbackResult = (*pFunc)(pGame, pUnit, pOther, pParams);
           if (nCallbackResult) {
             return nCallbackResult;
@@ -1198,7 +1198,7 @@ BOOL __fastcall IsMonsterAttacking(D2UnitStrc * pUnit) {
 // 1.14d mac: 001a69b8
 BOOL __fastcall HasSkillInSlots(D2UnitStrc * pUnit, int32_t nSkillId) {
     D2MonStatsTxt* pMonStatsTxt = nullptr;
-    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) == UNIT_MONSTER) {
+    if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_MONSTER) {
       int nClassId = UnitGetClass(pUnit);
       pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
     }
@@ -1223,7 +1223,7 @@ BOOL __fastcall HasSkillInSlots(D2UnitStrc * pUnit, int32_t nSkillId) {
 // 1.14d mac: 001a6a21
 void __fastcall SetOwnerGUIDAndType(D2UnitStrc * pUnit, D2UnitStrc * pOwner) {
     D2AiGeneralStrc* pAiData;
-    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_MONSTER) {
+    if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return;
     }
     if (pUnit->pUnitData.pUnitDataMonster) {
@@ -1255,7 +1255,7 @@ D2UnitStrc * __fastcall FindUnitAtPositionByBaseId(uint32_t nUnused, ROOM * pRoo
       exit(-1);
     }
 
-    for (D2UnitStrc* pUnitIter = pRoom->pUnitList; pUnitIter; pUnitIter = pUnitIter->pRoomNext) {
+    for (D2UnitStrc* pUnitIter = pRoom->pUnitList; pUnitIter; pUnitIter = pUnitIter->ptRoomNext) {
       if (D2Common::Units::GetTypeInline(pUnitIter) != UNIT_MONSTER) {
         continue;
       }
@@ -1715,7 +1715,7 @@ D2UnitStrc * __fastcall FindTargetAndDistance(::SGAMEDATA * pGame, D2UnitStrc * 
 void __fastcall ApplyTerrorToMonster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTargetMonster, uint32_t nUnused, uint32_t nUnused2, int32_t nTerrorDurationFrames) {
     D2AiGeneralStrc* pMonsterAiGeneral;
     BOOL bIsDead = UnitIsDead(pTargetMonster);
-    if (!(!bIsDead && (pTargetMonster ? UnitGetType(pTargetMonster) : UNIT_COUNT) == UNIT_MONSTER)) {
+    if (!(!bIsDead && (pTargetMonster ? UnitGetType(pTargetMonster) : NUM_UNITTYPE) == UNIT_MONSTER)) {
       return;
     }
 

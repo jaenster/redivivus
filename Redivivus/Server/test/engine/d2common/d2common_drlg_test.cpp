@@ -248,7 +248,7 @@ TEST_CASE("d2common: the Blood Moor's cave warp leads to the Den of Evil and bac
     D2DrlgRoomExRoomTileNodeStrc * pNode = nullptr;
     for (size_t r = 0; r < tRooms.size() && !pNode; ++r) {
         for (D2DrlgRoomExRoomTileNodeStrc * n = tRooms[r]->pRoomEx->pRoomTileNodes; n; n = n->pRoomTileNext) {
-            if (n->pRoomEx && n->pRoomEx->pLevel->eD2LevelId == LEVEL_DenOfEvil) {
+            if (n->pRoomEx && n->pRoomEx->ptDrlgLevel->eLevelId == LEVEL_DenOfEvil) {
                 pRoom = tRooms[r];
                 pNode = n;
                 break;
@@ -303,12 +303,12 @@ TEST_CASE("d2common: the Blood Moor's cave warp leads to the Den of Evil and bac
     D2UnitStrc * pWarp = Dun::TakeStairsInternal(pRoom, (eD2LevelId)nWarpId, &pStairsTxt);
     CHECK(pStairsTxt == pBack);
     if (pWarp) {
-        CHECK(pWarp->eUnitType == UNIT_WARP);
+        CHECK(pWarp->eType == UNIT_ROOMTILE);
         CHECK((int)pWarp->nClassId == nBackId);
     }
 
     // A warp unit of the node's class finds the record while the node is enabled.
-    D2cTestUnit * pUnit = D2cMakeUnit(UNIT_WARP, nWarpId, 1);
+    D2cTestUnit * pUnit = D2cMakeUnit(UNIT_ROOMTILE, nWarpId, 1);
     CHECK(Dun::GetLvlWarpTxtForWarpUnit(pRoom, &pUnit->u) == pNode->pLvlWarpTxt);
     Dun::DrlgRoomSetWarpTileSelect(pRoom, FALSE);
     CHECK(pNode->bEnabled == 0);
@@ -396,7 +396,7 @@ TEST_CASE("d2common: every warp node of a crypt room matches the levels.txt vis 
             for (D2DrlgRoomExRoomTileNodeStrc * n = p->pRoomTileNodes; n; n = n->pRoomTileNext) {
                 ++nNodes;
                 REQUIRE(n->pRoomEx != nullptr);
-                const int nDest = n->pRoomEx->pLevel->eD2LevelId;
+                const int nDest = n->pRoomEx->ptDrlgLevel->eLevelId;
                 CAPTURE(nDest);
                 bool bColumn = false;
                 for (int i = 0; i < (int)_countof(pDefs->Vis); ++i) {

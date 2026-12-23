@@ -130,16 +130,16 @@ namespace D2Client::Sound::SoundHdr {
 // 1.14d mac: 0009597c
 static void sCompleteAsyncLoad(D2SoundsTxt * pSoundHdr) {
     void* nAddress;
-    if (pSoundHdr->nLoadState != 1) {
+    if (pSoundHdr->eDataState != 1) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x40);
       exit(-1);
     }
 
     nAddress = Fog::Src::AsyncData::GetResult((D2AsyncData_Line0x128*)pSoundHdr->pAsyncData);
-    pSoundHdr->pSoundDataBuffer = nAddress;
+    pSoundHdr->pbWaveData = nAddress;
     size_t nReadSize = Fog::Src::AsyncData::GetReadSize((D2AsyncData_Line0x128*)pSoundHdr->pAsyncData);
-    pSoundHdr->nSoundDataBytes = nReadSize;
-    pSoundHdr->nLoadState = 2;
+    pSoundHdr->dwWaveSize = nReadSize;
+    pSoundHdr->eDataState = 2;
     GAME::Sound::ParseStreamWavHeader(pSoundHdr);
     gnSoundAsyncLoadCount--;
 }
@@ -368,7 +368,7 @@ void __stdcall AllocTxtSoundsSoundenviron() {
       pSounds = (D2SoundsTxt*)D2_ALLOC_AT(nTxtSoundsSize * sizeof(D2SoundsTxt), ".\\Sound\\SoundHdr.cpp", 0x106);
       pTxtSounds = pSounds;
       memset(pSounds, 0, nTxtSoundsSize * sizeof(D2SoundsTxt));
-      Fog::Src::Excel::ParseDataAndPutIntoStructure(pBinExcel, sounds, pSounds->Filename, nTxtSoundsSize, sizeof(D2SoundsTxt));
+      Fog::Src::Excel::ParseDataAndPutIntoStructure(pBinExcel, sounds, pSounds->szFilename, nTxtSoundsSize, sizeof(D2SoundsTxt));
       Fog::Src::Excel::FreeBinFieldExcel(pBinExcel);
       wsprintfA(szPath, "%s\\soundenviron.txt", "DATA\\GLOBAL\\EXCEL");
       nLine = 0x10d;
@@ -476,18 +476,18 @@ void __fastcall AdjustReferenceCount(int32_t nSoundId, int32_t nDelta) {
     if (!pSound) {
       return;
     }
-    if (!pSound->nRefCount && nDelta == -1) {
+    if (!pSound->dwRefCount && nDelta == -1) {
       return;
     }
 
     for (int i = pSound->nGroupStartIndex; i < pSound->nGroupStartIndex + pSound->Group_Size; i++) {
       D2SoundsTxt* pCurSound = i >= 0 && i < nTxtSoundsSize ? &pSoundsTxt[i] : nullptr;
-      if ((uint32_t)pCurSound->nRefCount <= 0 && nDelta == -1) {
+      if ((uint32_t)pCurSound->dwRefCount <= 0 && nDelta == -1) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1dc);
         exit(-1);
       }
 
-      pCurSound->nRefCount += nDelta;
+      pCurSound->dwRefCount += nDelta;
     }
 }
 
@@ -506,7 +506,7 @@ void __fastcall ClearReferenceCounts(eD2Sounds eSound) {
 
     D2SoundsTxt* pGroupSound = pTxtSounds + nGroupIdx;
     do {
-      (nGroupIdx >= 0 && nGroupIdx < nSoundsCount ? pGroupSound : nullptr)->nRefCount = 0;
+      (nGroupIdx >= 0 && nGroupIdx < nSoundsCount ? pGroupSound : nullptr)->dwRefCount = 0;
       nGroupIdx++;
       pGroupSound++;
     } while (nGroupIdx < (int)((uint32_t)pSound->Group_Size + pSound->nGroupStartIndex));
@@ -521,7 +521,7 @@ void __fastcall FreeSoundBuffer(int32_t nSoundId) {
     } else {
       pSound = pTxtSounds + nSoundId;
     }
-    if (!pSound->nLoadState) {
+    if (!pSound->eDataState) {
       return;
     }
 
@@ -531,18 +531,18 @@ void __fastcall FreeSoundBuffer(int32_t nSoundId) {
       exit(-1);
     }
 
-    gnSoundBufferBytesLoaded -= pSound->nSoundDataBytes;
+    gnSoundBufferBytesLoaded -= pSound->dwWaveSize;
     D2Sound::D2SoundUntil::D2SoundSmpFree(&gpSoundLRUListHead, nSoundId);
     pSound->nLRUTimestamp = 0;
     if (pSound->pAsyncData) {
       Fog::Src::AsyncData::Free((D2AsyncData_Line0x128*)pSound->pAsyncData);
       pSound->pAsyncData = 0;
     } else {
-      D2_FREE_AT(pSound->pSoundDataBuffer, ".\\Sound\\SoundHdr.cpp", 0x272);
+      D2_FREE_AT(pSound->pbWaveData, ".\\Sound\\SoundHdr.cpp", 0x272);
     }
 
-    pSound->pSoundDataBuffer = 0;
-    pSound->nLoadState = 0;
+    pSound->pbWaveData = 0;
+    pSound->eDataState = 0;
 }
 
 BOOL __stdcall EvictLeastRecentlyUsed(int32_t nBytesNeeded, int32_t bMultiPass, int32_t bRespectRecency) {
@@ -559,7 +559,7 @@ BOOL __stdcall EvictLeastRecentlyUsed(int32_t nBytesNeeded, int32_t bMultiPass, 
           } else {
             pSound = pTxtSounds + nId;
           }
-          if (!nPass && (pSound->nRefCount || pSound->Cache)) {
+          if (!nPass && (pSound->dwRefCount || pSound->Cache)) {
             continue;
           }
           if (bRespectRecency && nNowVolume - pSound->nLRUTimestamp < 0x2ee) {
@@ -686,12 +686,12 @@ void __fastcall BuildSoundPath(int32_t nSoundId, char * pszOutPath) {
     } else {
       strcat(pszOutPath, "\\SFX\\");
     }
-    if (!(strlen(pszOutPath) + strlen(pSound->Filename) < 0x50)) {
+    if (!(strlen(pszOutPath) + strlen(pSound->szFilename) < 0x50)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3ab);
       exit(-1);
     }
 
-    strcat(pszOutPath, pSound->Filename);
+    strcat(pszOutPath, pSound->szFilename);
 }
 
 // 1.14d mac: 00095c4c
@@ -753,20 +753,20 @@ void __fastcall LoadSoundFile(int32_t nSoundId, int32_t bForceSync, int32_t bRes
       return;
     }
 
-    if (pSound->nLoadState == 2) {
+    if (pSound->eDataState == 2) {
       return;
     }
 
-    if (pSound->nLoadState == 1 && !bForceSync) {
+    if (pSound->eDataState == 1 && !bForceSync) {
       return;
     }
 
-    if (pSound->nLoadState == 1 && bForceSync) {
+    if (pSound->eDataState == 1 && bForceSync) {
       sCompleteAsyncLoad(pSound);
       return;
     }
 
-    if (pSound->nLoadState) {
+    if (pSound->eDataState) {
       return;
     }
 
@@ -789,15 +789,15 @@ void __fastcall LoadSoundFile(int32_t nSoundId, int32_t bForceSync, int32_t bRes
     }
 
     if (bForceSync) {
-      pSound->pSoundDataBuffer = D2Hell::D2FileAllocAndLoadD2File(D2Win::Src::D2WinArchive::GetMemoryPool(), szPath, (uint32_t*)&pSound->nSoundDataBytes, ".\\Sound\\SoundHdr.cpp", 0x301);
-      if (!pSound->pSoundDataBuffer || !pSound->nSoundDataBytes) {
+      pSound->pbWaveData = D2Hell::D2FileAllocAndLoadD2File(D2Win::Src::D2WinArchive::GetMemoryPool(), szPath, (uint32_t*)&pSound->dwWaveSize, ".\\Sound\\SoundHdr.cpp", 0x301);
+      if (!pSound->pbWaveData || !pSound->dwWaveSize) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x302);
         exit(-1);
       }
 
-      gnSoundBufferBytesLoaded += pSound->nSoundDataBytes;
+      gnSoundBufferBytesLoaded += pSound->dwWaveSize;
       UpdateLRUTimestamp(nSoundId);
-      pSound->nLoadState = 2;
+      pSound->eDataState = 2;
       GAME::Sound::ParseStreamWavHeader(pSound);
       return;
     }
@@ -806,10 +806,10 @@ void __fastcall LoadSoundFile(int32_t nSoundId, int32_t bForceSync, int32_t bRes
     if (pSound->pAsyncData) {
       size_t nReadSize = Fog::Src::AsyncData::GetReadSize((D2AsyncData_Line0x128*)pSound->pAsyncData);
       gnSoundBufferBytesLoaded += nReadSize;
-      pSound->nSoundDataBytes = nReadSize;
+      pSound->dwWaveSize = nReadSize;
       UpdateLRUTimestamp(nSoundId);
       gnSoundAsyncLoadCount += 1;
-      pSound->nLoadState = 1;
+      pSound->eDataState = 1;
     }
 }
 
@@ -820,14 +820,14 @@ void __fastcall ProcessAsyncLoads(int32_t dwTick) {
       if (!dwTick || (uint32_t)(dwTick - gdwLastSoundAsyncLoadTick) >= 0x19) {
         for (int nRowIndex = 1; nRowIndex <= 2933; nRowIndex++) {
           D2SoundsTxt* pSoundRow = &pTxtSounds[nRowIndex];
-          if (!pSoundRow->nLoadState && (pSoundRow->nRefCount || pSoundRow->Cache)) {
+          if (!pSoundRow->eDataState && (pSoundRow->dwRefCount || pSoundRow->Cache)) {
             if (bForce || gnSoundAsyncLoadCount < 0xf && (uint32_t)(dwTick - gnSoundEvictedAudioVolume) >= 0xfa) {
               LoadSoundFile(nRowIndex, bForce, 1);
             } else {
               continue;
             }
           }
-          if (pSoundRow->nLoadState == 1 && Fog::Src::AsyncData::IsComplete((D2AsyncData_Line0x128*)pSoundRow->pAsyncData)) {
+          if (pSoundRow->eDataState == 1 && Fog::Src::AsyncData::IsComplete((D2AsyncData_Line0x128*)pSoundRow->pAsyncData)) {
             sCompleteAsyncLoad(pSoundRow);
           }
         }

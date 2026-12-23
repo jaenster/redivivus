@@ -44,7 +44,7 @@ int Dist2(int nX0, int nY0, int nX1, int nY1) {
 // missile whose path carries flag 0x40 keeps its facing.
 TEST_CASE("d2common: SetDirection leaves a missile with path flag 0x40 facing where it was") {
     D2cTestUnit * m = D2cMakeUnitAt(UNIT_MISSILE, 10, 10);
-    m->u.eUnitType = UNIT_MISSILE;
+    m->u.eType = UNIT_MISSILE;
     m->dyn.nDirection = 5;
     Dyn::SetDirection(&m->dyn, 20);
     int nDir = m->dyn.nDirection;
@@ -59,7 +59,7 @@ TEST_CASE("d2common: SetDirection leaves a missile with path flag 0x40 facing wh
 
     // An item owning a dynamic path takes the direction, masked to six bits, at once.
     D2cTestUnit * it = D2cMakeUnit(UNIT_ITEM);
-    it->dyn.pOwner = &it->u;
+    it->dyn.hUnit = &it->u;
     Dyn::SetDirection(&it->dyn, 0x40 + 9);
     nDir = it->dyn.nDirection;
     CHECK(nDir == 9);
@@ -88,7 +88,7 @@ TEST_CASE("d2common: changing the collision type of a roomless path only stores 
     t->dyn.nCollisionFlag = 0x100;
     Dyn::ChangeCollisionType(&t->dyn, 0x8000);
     CHECK(Dyn::GetCollisionType(&t->dyn) == 0x8000);
-    t->u.eUnitType = UNIT_MISSILE;
+    t->u.eType = UNIT_MISSILE;
     Dyn::ChangeCollisionType(&t->dyn, 0x4);
     CHECK(Dyn::GetCollisionType(&t->dyn) == 0x4);
     free(t);

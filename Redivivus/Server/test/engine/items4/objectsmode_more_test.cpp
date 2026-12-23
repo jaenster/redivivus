@@ -23,8 +23,8 @@ bool InteractsWith(D2UnitStrc * pPlayer, eD2UnitType eType, uint32_t nGuid) {
 }
 
 bool HasWarp(ROOM * pRoom) {
-    for (D2UnitStrc * p = pRoom ? pRoom->pUnitList : nullptr; p; p = p->pRoomNext) {
-        if (UnitGetType(p) == UNIT_WARP) {
+    for (D2UnitStrc * p = pRoom ? pRoom->pUnitList : nullptr; p; p = p->ptRoomNext) {
+        if (UnitGetType(p) == UNIT_ROOMTILE) {
             return true;
         }
     }
@@ -69,12 +69,12 @@ TEST_CASE("items4: an obelisk opens for a player with a gem and closes on the se
     // interacts with the obelisk, it goes to mode 3 and SCMD 0x58 opens the gem dialog.
     CHECK(OMode::OperateFuncUseObelisk(&tArg) == 1);
     CHECK(d2game_objects::ModeOf(pObelisk) == 3u);
-    CHECK(InteractsWith(tPlayer.pUnit, UNIT_OBJECT, pObelisk->nUnitGUID));
+    CHECK(InteractsWith(tPlayer.pUnit, UNIT_OBJECT, pObelisk->dwId));
     // The second use, with the obelisk in mode 3 and the player's interacted unit being it, ends the
     // interaction and sets mode 1.
     CHECK(OMode::OperateFuncUseObelisk(&tArg) == 1);
     CHECK(d2game_objects::ModeOf(pObelisk) == 1u);
-    CHECK_FALSE(InteractsWith(tPlayer.pUnit, UNIT_OBJECT, pObelisk->nUnitGUID));
+    CHECK_FALSE(InteractsWith(tPlayer.pUnit, UNIT_OBJECT, pObelisk->dwId));
     SUnit::ClearInteractInfo(tPlayer.pUnit);
 }
 
@@ -118,7 +118,7 @@ TEST_CASE("items4: an opened waygate takes the warp in its room or a neighbour, 
         bWarp = bWarp || (ppNear[i] != pRoom && HasWarp(ppNear[i]));
     }
     D2ObjectOperateFnArg tArg = OperateArg(tPlayer.pUnit, pGate);
-    // OperateFuncUseWaygate (0x00581f60), mode 2: the first UNIT_WARP of the room, then of each other
+    // OperateFuncUseWaygate (0x00581f60), mode 2: the first UNIT_ROOMTILE of the room, then of each other
     // adjacent room, is taken with TakeStairs; with none the call only answers 1.
     CHECK(OMode::OperateFuncUseWaygate(&tArg) == 1);
     CHECK(d2game_objects::ModeOf(pGate) == 2u);
@@ -150,9 +150,9 @@ TEST_CASE("items4: the cube opened while busy ends an interaction with object 0x
     REQUIRE(nOther != 0x10b);
     D2UnitStrc * pOther = d2game_objects::SpawnObject(tPlayer.pUnit, nOther, 3, 3);
     REQUIRE(pOther != nullptr);
-    SUnit::SetInteractInfo(tPlayer.pUnit, UNIT_OBJECT, pOther->nUnitGUID);
+    SUnit::SetInteractInfo(tPlayer.pUnit, UNIT_OBJECT, pOther->dwId);
     CHECK(D2Game::SKILLS::SkillItem::PSpell07OpenCube(tPlayer.pGame, tPlayer.pUnit, pCube, nullptr, 0, 0, (eD2Skills)0) == 0);
-    CHECK(InteractsWith(tPlayer.pUnit, UNIT_OBJECT, pOther->nUnitGUID));
+    CHECK(InteractsWith(tPlayer.pUnit, UNIT_OBJECT, pOther->dwId));
     // Busy with a GUID no unit has: the interacted NPC is null -> 0, nothing changes.
     // SetInteractInfo (0x00554120) refuses while an interaction is on, so each step clears first.
     SUnit::ClearInteractInfo(tPlayer.pUnit);
@@ -164,9 +164,9 @@ TEST_CASE("items4: the cube opened while busy ends an interaction with object 0x
     D2UnitStrc * pInscriber = d2game_objects::SpawnObject(tPlayer.pUnit, 0x10b, -3, 3);
     REQUIRE(pInscriber != nullptr);
     SUnit::ClearInteractInfo(tPlayer.pUnit);
-    SUnit::SetInteractInfo(tPlayer.pUnit, UNIT_OBJECT, pInscriber->nUnitGUID);
+    SUnit::SetInteractInfo(tPlayer.pUnit, UNIT_OBJECT, pInscriber->dwId);
     CHECK(D2Game::SKILLS::SkillItem::PSpell07OpenCube(tPlayer.pGame, tPlayer.pUnit, pCube, nullptr, 0, 0, (eD2Skills)0) == 0);
-    CHECK(InteractsWith(tPlayer.pUnit, UNIT_ITEM, pCube->nUnitGUID));
+    CHECK(InteractsWith(tPlayer.pUnit, UNIT_ITEM, pCube->dwId));
     SUnit::ClearInteractInfo(tPlayer.pUnit);
 }
 

@@ -293,7 +293,7 @@ TEST_CASE("quests: A4Q2 Tyrael's deactivate keeps the block when no expansion po
     {
         ROOM * pRoom = D2Common::Units::UnitGetRoom(pFar);
         if (pRoom) {
-            D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, UNIT_MONSTER, pFar->nUnitGUID);
+            D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, UNIT_MONSTER, pFar->dwId);
         }
         D2Game::UNIT::SUnit::FreeServerUnit(pGame, pFar);
     }

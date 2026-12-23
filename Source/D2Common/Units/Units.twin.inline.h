@@ -14,11 +14,11 @@ namespace D2Common::Units {
 
 // GetXPosFromDynamicPathUnit as its callers expanded it: forced inline where the original computed the value in place.
 static D2_FORCEINLINE int32_t GetXPosFromDynamicPathUnitInline(D2UnitStrc * pUnit) {
-  int32_t nUnitType = pUnit->eUnitType;
+  int32_t nUnitType = pUnit->eType;
   switch (nUnitType) {
     case UNIT_OBJECT:
     case UNIT_ITEM:
-    case UNIT_WARP:
+    case UNIT_ROOMTILE:
       return pUnit->pPath.pStaticPath->nPosX;
   }
 
@@ -31,11 +31,11 @@ static D2_FORCEINLINE int32_t GetXPosFromDynamicPathUnitInline(D2UnitStrc * pUni
 
 // GetYPosFromDynamicPathUnit as its callers expanded it: forced inline where the original computed the value in place.
 static D2_FORCEINLINE int32_t GetYPosFromDynamicPathUnitInline(D2UnitStrc * pUnit) {
-  int32_t nUnitType = pUnit->eUnitType;
+  int32_t nUnitType = pUnit->eType;
   switch (nUnitType) {
     case UNIT_OBJECT:
     case UNIT_ITEM:
-    case UNIT_WARP:
+    case UNIT_ROOMTILE:
       return pUnit->pPath.pStaticPath->nPosY;
   }
 
@@ -52,10 +52,10 @@ static D2_FORCEINLINE int32_t GetYPosFromDynamicPathUnitInline(D2UnitStrc * pUni
 // register and frame choices in unrelated functions of every TU that includes it.
 static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit) {
     if (!pUnit) {
-      return UNIT_COUNT;
+      return NUM_UNITTYPE;
     }
 
-    return pUnit->eUnitType;
+    return pUnit->eType;
 }
 
 // CheckFlags as the game inlines it at its call sites.
@@ -73,7 +73,7 @@ static inline uint32_t GetGUIDInline(D2UnitStrc * pUnit) {
       return -1;
     }
 
-    return pUnit->nUnitGUID;
+    return pUnit->dwId;
 }
 
 // GetClassId as the game inlines it at its call sites.

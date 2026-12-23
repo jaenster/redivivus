@@ -62,7 +62,7 @@ TEST_CASE("units: an arrow flies at missiles.txt speed and is gone by the end of
     // (Vel + level * VelLev / 8) << 8, times 75 / 100; total frames Range + level * LevRange.
     CHECK(D2Common::PATH::DynamicPath::GetVelocity(pArrow->pPath.pDynamicPath) == 75 * (24 << 8) / 100);
     CHECK(D2Common::Units::Missile::GetTotalFrames(pArrow) == 40);
-    const uint32_t nGuid = pArrow->nUnitGUID;
+    const uint32_t nGuid = pArrow->dwId;
     Tick(41);
     CHECK(D2Game::UNIT::SUnit::FindUnitFromTable(GetWorld()->pGame, UNIT_MISSILE, nGuid) == nullptr);
 }
@@ -87,11 +87,11 @@ TEST_CASE("units: every missiles.txt row is created with its owner, range and sp
         if (pMissile) {
             nCreated++;
             D2MissilesTxt * pTxt = MissileTxt(nMissile);
-            CHECK(pMissile->eUnitType == UNIT_MISSILE);
+            CHECK(pMissile->eType == UNIT_MISSILE);
             CHECK(pMissile->nClassId == nMissile);
             CHECK(pMissile->eOwnerType == UNIT_MONSTER);
-            CHECK(pMissile->nOwnerGUID == t.pShooter->nUnitGUID);
-            CHECK(D2Game::UNIT::SUnit::FindUnitFromTable(pWorld->pGame, UNIT_MISSILE, pMissile->nUnitGUID) == pMissile);
+            CHECK(pMissile->nOwnerGUID == t.pShooter->dwId);
+            CHECK(D2Game::UNIT::SUnit::FindUnitFromTable(pWorld->pGame, UNIT_MISSILE, pMissile->dwId) == pMissile);
             CHECK(D2Common::Units::UnitGetRoom(pMissile) != nullptr);
             CHECK(D2Common::Units::Missile::GetTotalFrames(pMissile) == pTxt->Range + nLevel * pTxt->LevRange);
             const int nVelocity = 75 * ((pTxt->Vel + nLevel * pTxt->VelLev / 8) << 8) / 100;
@@ -100,7 +100,7 @@ TEST_CASE("units: every missiles.txt row is created with its owner, range and sp
         Tick(60);
         // Whatever hit the shooter or the target left them sound.
         for (D2UnitStrc * pUnit : {t.pShooter, t.pTarget}) {
-            D2UnitStrc * p = D2Game::UNIT::SUnit::FindUnitFromTable(pWorld->pGame, UNIT_MONSTER, pUnit->nUnitGUID);
+            D2UnitStrc * p = D2Game::UNIT::SUnit::FindUnitFromTable(pWorld->pGame, UNIT_MONSTER, pUnit->dwId);
             if (p) {
                 CHECK(Stat(p, UNITSTAT_hitpoints) >= 0);
                 CHECK(Stat(p, UNITSTAT_hitpoints) <= Stat(p, UNITSTAT_maxhp));

@@ -56,13 +56,13 @@ BOOL __stdcall IsInitializedForNpcSpeechItem() {
 // 1.14d mac: 000939b3
 BOOL __fastcall ParseStreamWavHeader(D2SoundsTxt * pSoundStream) {
     WAVEFORMATEX sWaveFormat;
-    if (pSoundStream->nLoadState != 2) {
+    if (pSoundStream->eDataState != 2) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5d);
       exit(-1);
     }
 
-    uint32_t nBufSize = pSoundStream->nSoundDataBytes;
-    int* pWavData = D2Sound::Src::D2SoundSmp::ParseWavHeader((int*)pSoundStream->pSoundDataBuffer, &nBufSize, &sWaveFormat);
+    uint32_t nBufSize = pSoundStream->dwWaveSize;
+    int* pWavData = D2Sound::Src::D2SoundSmp::ParseWavHeader((int*)pSoundStream->pbWaveData, &nBufSize, &sWaveFormat);
     if (pWavData && sWaveFormat.wBitsPerSample == 0x10 && sWaveFormat.nSamplesPerSec == 0x5622) {
       pSoundStream->pWavData = pWavData;
       pSoundStream->nWavDataSize = nBufSize;
@@ -117,7 +117,7 @@ void __fastcall DetachUnit(D2ClientSoundChannelStrc * pSoundEntry) {
     }
 
     pSoundEntry->pActiveSound->nPlayMode = 2;
-    pSoundEntry->pActiveSound->pClientChannel = 0;
+    pSoundEntry->pActiveSound->hChannel = 0;
     pSoundEntry->pActiveSound = 0;
 }
 
@@ -137,7 +137,7 @@ void __fastcall StopAndDetach(D2ClientSoundChannelStrc * pChannel) {
     }
 
     pChannel->pActiveSound->nPlayMode = 2;
-    pChannel->pActiveSound->pClientChannel = 0;
+    pChannel->pActiveSound->hChannel = 0;
     pChannel->pActiveSound = 0;
 }
 
@@ -162,7 +162,7 @@ void __stdcall CleanUpGame() {
       }
       if (gaSoundChannels[nChannel].pActiveSound) {
         (gaSoundChannels[nChannel].pActiveSound)->nPlayMode = 2;
-        (gaSoundChannels[nChannel].pActiveSound)->pClientChannel = 0;
+        (gaSoundChannels[nChannel].pActiveSound)->hChannel = 0;
         gaSoundChannels[nChannel].pActiveSound = 0;
       }
 
@@ -199,7 +199,7 @@ void __stdcall UpdateNonLoopingStreams() {
             }
             if (gaSoundChannels[nChannel].pActiveSound) {
               (gaSoundChannels[nChannel].pActiveSound)->nPlayMode = 2;
-              (gaSoundChannels[nChannel].pActiveSound)->pClientChannel = 0;
+              (gaSoundChannels[nChannel].pActiveSound)->hChannel = 0;
               gaSoundChannels[nChannel].pActiveSound = 0;
             }
           }
@@ -368,7 +368,7 @@ static D2ClientSoundChannelStrc * __stdcall sFindAvailableChannel(D2SoundChannel
 
     if (pBestChannel->pActiveSound) {
       pBestChannel->pActiveSound->nPlayMode = 2;
-      pBestChannel->pActiveSound->pClientChannel = 0;
+      pBestChannel->pActiveSound->hChannel = 0;
       pBestChannel->pActiveSound = 0;
     }
 
@@ -519,7 +519,7 @@ D2ClientSoundChannelStrc * __fastcall PlaySoundWithPanning(D2SoundChannelStrc * 
     D2SoundsTxt* pSoundTxt = D2Client::Sound::SoundHdr::SoundsGetLineBySoundId(pMemory->nSoundId);
     pSoundsTxtLine->aRecentSoundHistory[1] = pSoundsTxtLine->aRecentSoundHistory[0];
     pSoundsTxtLine->aRecentSoundHistory[0] = pMemory->nSoundId;
-    if (!((pSoundTxt->Stream || pSoundTxt->nLoadState == 2 || (D2Client::Sound::SoundHdr::LoadSoundFile(pMemory->nSoundId, (uint32_t)!pSoundTxt->Async_Only, 0) , pSoundTxt->nLoadState == 2)) && !pSoundTxt->bFileNotFound)) {
+    if (!((pSoundTxt->Stream || pSoundTxt->eDataState == 2 || (D2Client::Sound::SoundHdr::LoadSoundFile(pMemory->nSoundId, (uint32_t)!pSoundTxt->Async_Only, 0) , pSoundTxt->eDataState == 2)) && !pSoundTxt->bFileNotFound)) {
       return nullptr;
     }
 
@@ -548,7 +548,7 @@ D2ClientSoundChannelStrc * __fastcall PlaySoundWithPanning(D2SoundChannelStrc * 
         D2Sound::Src::D2SoundSmp::SetMinDistance(pPlayingChannel->pSoundSmp, pSoundTxt->Block[0] * 2);
       }
 
-      bLoaded = D2Sound::Src::D2SoundSmp::LoadWavDataIntoBuffer(pPlayingChannel->pSoundSmp, (int*)pSoundTxt->pSoundDataBuffer, pSoundTxt->nSoundDataBytes);
+      bLoaded = D2Sound::Src::D2SoundSmp::LoadWavDataIntoBuffer(pPlayingChannel->pSoundSmp, (int*)pSoundTxt->pbWaveData, pSoundTxt->dwWaveSize);
       if (!bLoaded) {
         return nullptr;
       }

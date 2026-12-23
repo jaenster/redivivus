@@ -1169,7 +1169,7 @@ D2QServerStrc * __stdcall QSInit(eD2GSConnectionType neD2GSConnectionType, int n
     pQServer->pModePacketFreeList = 0;
     pQServer->pHacklistEntryFreeList = 0;
     InitializeCriticalSection(&pQServer->csClientLifecycle);
-    if (LogManager::IsWindowsNT() && eD2GameType == GAMETYPE_SINGLEPLAYER) {
+    if (LogManager::IsWindowsNT() && eD2GameType == GT_SINGLE_PLAYER) {
       pQServer->bUseNtLocalMode = 1;
     } else {
       pQServer->bUseNtLocalMode = 0;

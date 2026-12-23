@@ -73,7 +73,7 @@ TEST_CASE("quests: A1Q1 the last Den kill completes the quest for the killer and
     D2QuestArgStrc tArg = MakeArg(tPlayer.pGame, 8, tPlayer.pUnit, nullptr);
     A1Q1::MonsterKilledCallback(pQuest, &tArg);
     CHECK(pData->nDenMonstersLeftToKillCount == 0);
-    CHECK(Listed(pData->sQuestGUID, tPlayer.pUnit->nUnitGUID));
+    CHECK(Listed(pData->sQuestGUID, tPlayer.pUnit->dwId));
     CHECK(pData->bQuestCompleted == 1);
     CHECK(pQuest->nStateFlag == 4);
     CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == nullptr);

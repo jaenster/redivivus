@@ -72,10 +72,10 @@ TEST_CASE("unitgame: the move-to-point packet carries the destination, path type
 
     // A walk (path type 0) goes out as given: [0x67][guid][move][x][y][step][hitclass=0][type][velocity][maxdist].
     pPath->ePathType = 0;
-    SCmd::SendUnitChangeMonsterXYPath(s.tP.pClient, 0x67, s.pMon->nUnitGUID, 2, 100, 200, 9);
+    SCmd::SendUnitChangeMonsterXYPath(s.tP.pClient, 0x67, s.pMon->dwId, 2, 100, 200, 9);
     std::vector<uint8_t> p = FindPacket(s.tP.Drain(), 0x67, 0x10);
     REQUIRE(p.size() == 0x10);
-    CHECK(ReadU32(&p[1]) == s.pMon->nUnitGUID);
+    CHECK(ReadU32(&p[1]) == s.pMon->dwId);
     CHECK(p[5] == 2);
     CHECK(ReadU16(&p[6]) == 100);
     CHECK(ReadU16(&p[8]) == 200);
@@ -87,7 +87,7 @@ TEST_CASE("unitgame: the move-to-point packet carries the destination, path type
 
     // Path types 5 and 6 are sent as type 1 heading for the path's last point; 8 is sent as 0x0b.
     pPath->ePathType = 5;
-    SCmd::SendUnitChangeMonsterXYPath(s.tP.pClient, 0x67, s.pMon->nUnitGUID, 2, 100, 200, 9);
+    SCmd::SendUnitChangeMonsterXYPath(s.tP.pClient, 0x67, s.pMon->dwId, 2, 100, 200, 9);
     p = FindPacket(s.tP.Drain(), 0x67, 0x10);
     REQUIRE(p.size() == 0x10);
     CHECK(p[0x0c] == 1);
@@ -95,7 +95,7 @@ TEST_CASE("unitgame: the move-to-point packet carries the destination, path type
     CHECK(ReadU16(&p[8]) == 0x2345);
     pPath->ePathType = 8;
     D2Common::Stats::StatsEx::SetUnitStat(s.pMon, UNITSTAT_velocitypercent, -40000, 0);
-    SCmd::SendUnitChangeMonsterXYPath(s.tP.pClient, 0x67, s.pMon->nUnitGUID, 2, 100, 200, 9);
+    SCmd::SendUnitChangeMonsterXYPath(s.tP.pClient, 0x67, s.pMon->dwId, 2, 100, 200, 9);
     p = FindPacket(s.tP.Drain(), 0x67, 0x10);
     REQUIRE(p.size() == 0x10);
     CHECK(p[0x0c] == 0x0b);
@@ -105,7 +105,7 @@ TEST_CASE("unitgame: the move-to-point packet carries the destination, path type
     // The extended form carries the caller's distance, hit class and hp byte instead of the max distance.
     pPath->ePathType = 6;
     D2Common::Stats::StatsEx::SetUnitStat(s.pMon, UNITSTAT_velocitypercent, 25, 0);
-    SCmd::SendUnitChangeMonsterXYPathEx(s.tP.pClient, 0x67, s.pMon->nUnitGUID, 3, 100, 200, 4, 0x60, 0x21);
+    SCmd::SendUnitChangeMonsterXYPathEx(s.tP.pClient, 0x67, s.pMon->dwId, 3, 100, 200, 4, 0x60, 0x21);
     p = FindPacket(s.tP.Drain(), 0x67, 0x10);
     REQUIRE(p.size() == 0x10);
     CHECK(p[5] == 3);
@@ -139,25 +139,25 @@ TEST_CASE("unitgame: the move-to-unit packet carries the target and the monster'
     // [0x68][guid][mode][x][y][target type][target guid][step][0][type][velocity][maxdist]; type 5
     // and 6 become 2 here, 8 becomes 0x0b.
     pPath->ePathType = 6;
-    SCmd::SendUnitChangeMonsterIDPath(s.tP.pClient, 0x68, s.pMon->nUnitGUID, 1, UNIT_PLAYER, s.tP.pUnit->nUnitGUID, 7);
+    SCmd::SendUnitChangeMonsterIDPath(s.tP.pClient, 0x68, s.pMon->dwId, 1, UNIT_PLAYER, s.tP.pUnit->dwId, 7);
     std::vector<uint8_t> p = FindPacket(s.tP.Drain(), 0x68, 0x15);
     REQUIRE(p.size() == 0x15);
-    CHECK(ReadU32(&p[1]) == s.pMon->nUnitGUID);
+    CHECK(ReadU32(&p[1]) == s.pMon->dwId);
     CHECK(p[5] == 1);
     CHECK(ReadU16(&p[6]) == nX);
     CHECK(ReadU16(&p[8]) == nY);
     CHECK(p[0x0a] == UNIT_PLAYER);
-    CHECK(ReadU32(&p[0x0b]) == s.tP.pUnit->nUnitGUID);
+    CHECK(ReadU32(&p[0x0b]) == s.tP.pUnit->dwId);
     CHECK(p[0x0f] == 7);
     CHECK(p[0x11] == 2);
     CHECK(p[0x14] == 12);
     pPath->ePathType = 8;
-    SCmd::SendUnitChangeMonsterIDPath(s.tP.pClient, 0x68, s.pMon->nUnitGUID, 1, UNIT_PLAYER, s.tP.pUnit->nUnitGUID, 7);
+    SCmd::SendUnitChangeMonsterIDPath(s.tP.pClient, 0x68, s.pMon->dwId, 1, UNIT_PLAYER, s.tP.pUnit->dwId, 7);
     p = FindPacket(s.tP.Drain(), 0x68, 0x15);
     REQUIRE(p.size() == 0x15);
     CHECK(p[0x11] == 0x0b);
     pPath->ePathType = 3;
-    SCmd::SendUnitChangeMonsterIDPath(s.tP.pClient, 0x68, s.pMon->nUnitGUID, 1, UNIT_PLAYER, s.tP.pUnit->nUnitGUID, 7);
+    SCmd::SendUnitChangeMonsterIDPath(s.tP.pClient, 0x68, s.pMon->dwId, 1, UNIT_PLAYER, s.tP.pUnit->dwId, 7);
     p = FindPacket(s.tP.Drain(), 0x68, 0x15);
     REQUIRE(p.size() == 0x15);
     CHECK(p[0x11] == 3);
@@ -165,7 +165,7 @@ TEST_CASE("unitgame: the move-to-unit packet carries the target and the monster'
     // The extended form: the caller's distance, hit class (byte 0x10) and hp byte; only the
     // server knockback type (8) is renamed, to the client's 0x0b.
     pPath->ePathType = 6;
-    SCmd::SendUnitChangeMonsterIDPathEx(s.tP.pClient, 0x68, s.pMon->nUnitGUID, 1, UNIT_PLAYER, s.tP.pUnit->nUnitGUID, 5, 0x70, 0x22);
+    SCmd::SendUnitChangeMonsterIDPathEx(s.tP.pClient, 0x68, s.pMon->dwId, 1, UNIT_PLAYER, s.tP.pUnit->dwId, 5, 0x70, 0x22);
     p = FindPacket(s.tP.Drain(), 0x68, 0x15);
     REQUIRE(p.size() == 0x15);
     CHECK(ReadU16(&p[6]) == nX);
@@ -174,7 +174,7 @@ TEST_CASE("unitgame: the move-to-unit packet carries the target and the monster'
     CHECK(p[0x11] == 6);
     CHECK(p[0x14] == 0x70);
     pPath->ePathType = 8;
-    SCmd::SendUnitChangeMonsterIDPathEx(s.tP.pClient, 0x68, s.pMon->nUnitGUID, 1, UNIT_PLAYER, s.tP.pUnit->nUnitGUID, 5, 0x70, 0x22);
+    SCmd::SendUnitChangeMonsterIDPathEx(s.tP.pClient, 0x68, s.pMon->dwId, 1, UNIT_PLAYER, s.tP.pUnit->dwId, 5, 0x70, 0x22);
     p = FindPacket(s.tP.Drain(), 0x68, 0x15);
     REQUIRE(p.size() == 0x15);
     CHECK(p[0x11] == 0x0b);
@@ -194,7 +194,7 @@ TEST_CASE("unitgame: the add-monster packet heads with the monster's class, plac
     REQUIRE(!a.empty());
     CHECK(a[0] == 0xac);
     REQUIRE(a.size() >= 13);
-    CHECK(ReadU32(&a[1]) == s.pMon->nUnitGUID);
+    CHECK(ReadU32(&a[1]) == s.pMon->dwId);
     CHECK(ReadU16(&a[5]) == kSkeleton);
     CHECK(ReadU16(&a[7]) == (uint16_t)D2Common::Units::GetXPosFromDynamicPathUnit(s.pMon));
     CHECK(ReadU16(&a[9]) == (uint16_t)D2Common::Units::GetYPosFromDynamicPathUnit(s.pMon));
@@ -230,7 +230,7 @@ TEST_CASE("unitgame: a unit's pending flags flush as warp and life packets to a 
     std::vector<uint8_t> p = FindPacket(s.tP.Drain(), 0x15, 0x0b);
     REQUIRE(p.size() == 0x0b);
     CHECK(p[1] == UNIT_MONSTER);
-    CHECK(ReadU32(&p[2]) == pMon->nUnitGUID);
+    CHECK(ReadU32(&p[2]) == pMon->dwId);
     CHECK(ReadU16(&p[6]) == (uint16_t)D2Common::Units::GetXPosFromDynamicPathUnit(pMon));
     CHECK(ReadU16(&p[8]) == (uint16_t)D2Common::Units::GetYPosFromDynamicPathUnit(pMon));
     CHECK(p[0x0a] == 1);
@@ -244,7 +244,7 @@ TEST_CASE("unitgame: a unit's pending flags flush as warp and life packets to a 
     p = FindPacket(s.tP.Drain(), 0x0c, 9);
     REQUIRE(p.size() == 9);
     CHECK(p[1] == UNIT_MONSTER);
-    CHECK(ReadU32(&p[2]) == pMon->nUnitGUID);
+    CHECK(ReadU32(&p[2]) == pMon->dwId);
     CHECK(p[6] == 0x13);
     CHECK(p[7] == 0x0a);
     CHECK(p[8] == 127);

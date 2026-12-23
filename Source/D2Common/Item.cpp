@@ -96,7 +96,7 @@ static inline int ItemCountSetPieces(uint32_t nEquippedMask) {
 // Enables/disables the partial-set-bonus states on a set item according to how many set pieces are currently equipped. Only acts on quality==5 (set) items whose setitems.txt addFunc is nonzero. For addFunc==1 it iterates the set's other members and toggles each gaSetItemBonusStates entry disabled/enabled via ToggleStateDisabled based on the corresponding bit in nEquippedMask (the equipped-pieces bitmask). For addFunc==2 it derives a piece count and enables the first N bonus states while disabling the rest. Returns 1 if a set-bonus update was applied, 0 otherwise.
 // 1.14d mac: 0017b3db
 BOOL __fastcall UpdateSetItemStates(D2UnitStrc * pUnit, uint32_t nEquippedMask) {
-    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_ITEM) {
+    if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_ITEM) {
       return FALSE;
     }
     if (ITEMS::Items::GetItemQuality(pUnit) != 5) {
@@ -153,10 +153,10 @@ BOOL __fastcall ManageSetBonusStatList(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, 
       return 0;
     }
     // codegen-chosen: the null guards written out in the type tests, as the original evaluates them
-    if (!pUnit || !pUnit2 || (!pUnit2 ? UNIT_COUNT : UnitGetType(pUnit2)) != UNIT_ITEM || ITEMS::Items::GetItemQuality(pUnit2) != 5) {
+    if (!pUnit || !pUnit2 || (!pUnit2 ? NUM_UNITTYPE : UnitGetType(pUnit2)) != UNIT_ITEM || ITEMS::Items::GetItemQuality(pUnit2) != 5) {
       return 0;
     }
-    if ((!pUnit ? UNIT_COUNT : UnitGetType(pUnit)) == UNIT_ITEM && ITEMS::Items::CheckItemDataItemQualityIsMagicOrBetter(pUnit)) {
+    if ((!pUnit ? NUM_UNITTYPE : UnitGetType(pUnit)) == UNIT_ITEM && ITEMS::Items::CheckItemDataItemQualityIsMagicOrBetter(pUnit)) {
       return 0;
     }
 
@@ -206,7 +206,7 @@ BOOL __fastcall ManageSetBonusStatList(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, 
     {
       const int nItemId = UnitGetId(pUnit2);
       D2PoolManagerStrc* const pPool = pUnit->pMemory;
-      pStatList = (D2StatListExStrc*)Stats::StatsEx::AllocStatList(pPool, 0, 0, !pUnit2 ? UNIT_COUNT : UnitGetType(pUnit2), nItemId);
+      pStatList = (D2StatListExStrc*)Stats::StatsEx::AllocStatList(pPool, 0, 0, !pUnit2 ? NUM_UNITTYPE : UnitGetType(pUnit2), nItemId);
     }
     Stats::StatsEx::AttachStatListToUnit(pUnit, pStatList, 1);
     Stats::StatsEx::SetState(pStatList, eState);

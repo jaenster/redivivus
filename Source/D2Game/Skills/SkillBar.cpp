@@ -98,7 +98,7 @@ BOOL __fastcall SrvStFuncStrikeWithAuraState(::SGAMEDATA * pGame, D2UnitStrc * p
     D2StatListExStrc* pStatsEx = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)eAuraState);
     if (!pStatsEx) {
 
-      pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 4, 0, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
+      pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 4, 0, !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
       if (!pStatsEx) {
         return 1;
       }
@@ -236,7 +236,7 @@ int __fastcall ApplyWarCryBuff(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitSt
     D2StatListExStrc* pStatsEx = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (eD2States)pSkillsTxt->aurastate);
     if (!pStatsEx) {
       int32_t nOwnerGUID = !pCaster ? -1 : UnitGetId(pCaster);
-      eD2UnitType eOwnerType = !pCaster ? UNIT_COUNT : UnitGetType(pCaster);
+      eD2UnitType eOwnerType = !pCaster ? NUM_UNITTYPE : UnitGetType(pCaster);
       pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nExpireFrame, eOwnerType, nOwnerGUID);
       if (!pStatsEx) {
         return 0;
@@ -311,7 +311,7 @@ BOOL __fastcall SrvDoFuncDoubleSwing(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD
 BOOL __fastcall CallbackFindTargetForTaunt(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     int eMonsterUnitType;
     uint32_t eMonsterQuestId;
-    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_MONSTER) {
+    if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return 0;
     }
 
@@ -632,7 +632,7 @@ int32_t __fastcall ApplyFrenzyStack(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2
       const int nExpireFrame = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->auralencalc, eSkill, nSkillLvl) + pGame->dwGameFrame;
       D2StatListExStrc* pStatsEx = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)pSkillsTxt->aurastate);
       if (!pStatsEx) {
-        pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nExpireFrame, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
+        pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nExpireFrame, !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
         if (!pStatsEx) {
           return 0;
         }
@@ -742,7 +742,7 @@ BOOL __fastcall SrvStFuncWhirlwind(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2S
       }
     }
 
-    eD2UnitType eUnitType = UNIT_COUNT;
+    eD2UnitType eUnitType = NUM_UNITTYPE;
     if (pUnit) {
       eUnitType = UnitGetType(pUnit);
     }
@@ -1084,7 +1084,7 @@ BOOL __fastcall SrvStFuncBerserk(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Ski
 
     D2StatListExStrc* pStatsEx = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)pSkillsTxt->aurastate);
     if (!pStatsEx) {
-      pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nExpireGameFrame, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
+      pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nExpireGameFrame, !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
       if (!pStatsEx) {
         return 1;
       }
@@ -1172,7 +1172,7 @@ static BOOL __stdcall sInitChargeTarget(::SGAMEDATA * pGame, D2UnitStrc * pTarge
     Monsters::RecalculateCombatStats(pUnit, eD2MonsterAnimMode_ns::Attack1);
     Monsters::AttackTarget(pUnit, pGame);
     UNIT::SUnitDmg::DamageProcessCombatQueueEntry(pGame, pUnit, pTarget, 0);
-    D2Common::Skills::SetParam3(pSkill, !pTarget ? UNIT_COUNT : UnitGetType(pTarget));
+    D2Common::Skills::SetParam3(pSkill, !pTarget ? NUM_UNITTYPE : UnitGetType(pTarget));
     D2Common::Skills::SetParam4(pSkill, !pTarget ? -1 : UnitGetId(pTarget));
     return 1;
 }
@@ -1224,7 +1224,7 @@ BOOL __fastcall SrvStFuncLeap(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills
     }
 
     eD2UnitType eUnitType;
-    eUnitType = UNIT_COUNT;
+    eUnitType = NUM_UNITTYPE;
     if (pUnit) {
       eUnitType = UnitGetType(pUnit);
     }
@@ -1324,7 +1324,7 @@ static BOOL __stdcall sInitTransportPath(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, nDestX, nDestY);
     D2Common::PATH::DynamicPath::SetPathType(pDynamicPath, 9);
     int nVelocity;
-    if ((!pUnit ? UNIT_COUNT : UnitGetType(pUnit)) == UNIT_MONSTER) {
+    if ((!pUnit ? NUM_UNITTYPE : UnitGetType(pUnit)) == UNIT_MONSTER) {
       D2MonStatsTxt* pMonStats = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(!pUnit ? -1 : UnitGetClass(pUnit));
       if (!pMonStats) {
         return 0;
@@ -1486,7 +1486,7 @@ BOOL __fastcall SrvDoFuncLeap(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills
     }
 
     GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ENDANIM, 0);
-    eD2UnitType eUnitType = UNIT_COUNT;
+    eD2UnitType eUnitType = NUM_UNITTYPE;
     if (pUnit) {
       eUnitType = UnitGetType(pUnit);
     }
@@ -1528,7 +1528,7 @@ static D2UnitStrc * __stdcall sAcquireNextTarget(::SGAMEDATA * pGame, D2UnitStrc
     if (!pTarget) {
       const eD2UnitType eTargetUnitType = D2Common::Skills::GetParam3(pSkill);
       const uint32_t nParam4GUID = D2Common::Skills::GetParam4(pSkill);
-      if (eTargetUnitType != UNIT_COUNT) {
+      if (eTargetUnitType != NUM_UNITTYPE) {
         pTarget = UNIT::SUnit::FindUnitFromTable(pGame, eTargetUnitType, nParam4GUID);
       }
       if (!pTarget) {
@@ -1537,7 +1537,7 @@ static D2UnitStrc * __stdcall sAcquireNextTarget(::SGAMEDATA * pGame, D2UnitStrc
       }
     }
     if (pTarget) {
-      D2Common::Skills::SetParam3(pSkill, !pTarget ? UNIT_COUNT : UnitGetType(pTarget));
+      D2Common::Skills::SetParam3(pSkill, !pTarget ? NUM_UNITTYPE : UnitGetType(pTarget));
       D2Common::Skills::SetParam4(pSkill, !pTarget ? -1 : UnitGetId(pTarget));
     } else {
       D2Common::Skills::SetParam3(pSkill, 6);

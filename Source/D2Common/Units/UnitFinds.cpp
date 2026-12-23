@@ -98,8 +98,8 @@ D2UnitStrc * __stdcall FindUnitInNeighboredRooms(ROOM * pRoom, eD2UnitType eUnit
 
     DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nRoom);
     for (int nAdjacentRoomIdx = 0; nAdjacentRoomIdx < nRoom; nAdjacentRoomIdx++) {
-      for (D2UnitStrc* pUnitIter = ppAdjacentRooms[nAdjacentRoomIdx]->pUnitList; pUnitIter; pUnitIter = pUnitIter->pRoomNext) {
-        if ((!pUnitIter ? UNIT_COUNT : UnitGetType(pUnitIter)) == eUnitType && (!pUnitIter ? -1 : UnitGetClass(pUnitIter)) == nClassId) {
+      for (D2UnitStrc* pUnitIter = ppAdjacentRooms[nAdjacentRoomIdx]->pUnitList; pUnitIter; pUnitIter = pUnitIter->ptRoomNext) {
+        if ((!pUnitIter ? NUM_UNITTYPE : UnitGetType(pUnitIter)) == eUnitType && (!pUnitIter ? -1 : UnitGetClass(pUnitIter)) == nClassId) {
           return pUnitIter;
         }
       }
@@ -160,7 +160,7 @@ int32_t __stdcall GetTestedUnitsFromRoom(ROOM * pRoom, D2UnitStrc * * ppUnitList
         }
       }
 
-      pUnit = pUnit->pRoomNext;
+      pUnit = pUnit->ptRoomNext;
     } while (true);
 }
 
@@ -196,7 +196,7 @@ D2UnitStrc * __stdcall GetNearestTestedUnit(D2UnitStrc * pUnit, int32_t nX, int3
       for (int i = 0; i < nRoomCount; i++) {
         bBadPtr = sCheckRoomIfInRange(ppRoomList[i], nX, nY, nRoomIdx);
         if (bBadPtr) {
-          for (pCandUnit = ppRoomList[i]->pUnitList; pCandUnit; pCandUnit = pCandUnit->pRoomNext) {
+          for (pCandUnit = ppRoomList[i]->pUnitList; pCandUnit; pCandUnit = pCandUnit->ptRoomNext) {
             nDistToUnit = Collision::GetDistanceToXY(pCandUnit, nX, nY);
             if (nDistToUnit < nRoomIdx && nDistToUnit < nBestDist) {
               nDist = (*nfpUnitTest)(pCandUnit, pUnit);
@@ -458,7 +458,7 @@ int32_t __stdcall UnitFindCullRange(D2UnitFindDataStrc * pUnitFindData) {
 
       D2UnitStrc* pUnit = ppRoomList[i]->pUnitList;
       while (pUnit) {
-        D2UnitStrc* pNext = pUnit->pRoomNext;
+        D2UnitStrc* pNext = pUnit->ptRoomNext;
         int32_t bMatch;
         if (pUnitFindData->fpUnitTest) {
           if (IsBadCodePtr((FARPROC)pUnitFindData->fpUnitTest)) {

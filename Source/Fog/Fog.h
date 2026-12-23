@@ -195,7 +195,7 @@ struct D2DataArrayStrc {
     /* 0x108 */ int bInitialized; // 0=uninitialized, 1=initialized; InitDataArray checks this
     /* 0x10C */ int nNextFreeIndex; // Zeroed on init
     /* 0x110 */ int nHighestUsedIndex; // Set to -1 on init (free list head?)
-    /* 0x114 */ int nUsedCount; // Zeroed on init
+    /* 0x114 */ int nTotalCount; // Zeroed on init
     /* 0x118 */ short nMagic; // Set to 0x8000 on init
     /* 0x11A */ short pad_0x11A; // Padding
     /* 0x11C */ uint8_t * pData; // Points to inline data buffer (allocated at this+1 in CreateDataArray)

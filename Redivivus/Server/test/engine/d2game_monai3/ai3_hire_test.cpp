@@ -25,8 +25,8 @@ const int kHirelings[4] = {271, 338, 560, 561};
 void Own(D2UnitStrc * pMon, D2UnitStrc * pOwner, ::SGAMEDATA * pGame) {
     D2AiGeneralStrc * pAi = AiOf(pMon);
     pAi->pGame = pGame;
-    pAi->nOwnerGUIDEx = pOwner ? (int)pOwner->nUnitGUID : -1;
-    pAi->eOwnerTypeEx = pOwner ? pOwner->eUnitType : UNIT_MONSTER;
+    pAi->nOwnerGUIDEx = pOwner ? (int)pOwner->dwId : -1;
+    pAi->eOwnerTypeEx = pOwner ? pOwner->eType : UNIT_MONSTER;
 }
 
 void FreeHireling(Field & f, D2UnitStrc * p) {

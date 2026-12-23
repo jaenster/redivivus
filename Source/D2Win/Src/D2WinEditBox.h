@@ -46,7 +46,7 @@ void __fastcall SetFilterCallback(::D2WinEditBox * pEditBox, fpD2WinEditBoxFilte
 // It sets a callback.
 void __fastcall SetChangeCallback(::D2WinEditBox * pEditBox, fpD2WinEditBoxChange fpChangeCallback);
 // Selects the whole text: nSelAnchor = 0, nSelCursor = strlen(wszText).
-// Halts (lines 0x1B3/0x1B5) unless pEditBox is a non-null FORM_EditBox. It clears no text.
+// Halts (lines 0x1B3/0x1B5) unless pEditBox is a non-null D2WIN_EDITBOX. It clears no text.
 void __fastcall SelectAll(::D2WinEditBox * pEditBox);
 // MISNAMED: writes D2WinEditBox+0x48 (nMaxLength), not a password flag. Callers pass character counts (0xd, 0x10, 0x20).
 void __fastcall SetMaxLength(::D2WinEditBox * pEditBox, int32_t nMaxLength);
@@ -74,7 +74,7 @@ BOOL __fastcall SetClipboardText(char * szText);
 BOOL __fastcall D2WINEDITBOX_HandleMenuCommand(::D2WinEditBox * pEditBox, uint32_t nCommand);
 #endif
 // Clears the selection: nSelAnchor = -1, nSelCursor = 0. Halts (lines 0x1A4/0x1A6) unless
-// pEditBox is a non-null FORM_EditBox. It does not touch focus.
+// pEditBox is a non-null D2WIN_EDITBOX. It does not touch focus.
 void __fastcall ClearSelection(::D2WinEditBox * pEditBox);
 BOOL __stdcall PlaceCaretAtPoint(struct D2ControlMsg * pMsg, int nX, int nY);
 int __stdcall FilterLetterChar(struct D2WinEditBox * pEditBox, int nTextLen, char * szText);

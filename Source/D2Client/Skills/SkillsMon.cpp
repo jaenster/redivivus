@@ -933,7 +933,7 @@ BOOL __fastcall CltStFuncSetParam1FromCltCalc(D2UnitStrc * pUnit, eD2Skills eSki
 // 1.14d mac: 0008deba
 void __fastcall SetMonsterDeathFrame(D2SkillsTxt * pSkillsTxt, D2UnitStrc * pUnit) {
     D2MonStats2Txt* pMonStats2Txt;
-    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) == UNIT_MONSTER) {
+    if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_MONSTER) {
       int nMonStatsEx;
       nMonStatsEx = UnitGetClass(pUnit);
       if (!(nMonStatsEx >= 0 && nMonStatsEx < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize)) {

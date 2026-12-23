@@ -136,7 +136,7 @@ TEST_CASE("quests: A1Q2 party credit and Blood Raven proximity credit gates") {
     D2UnitStrc * pRaven = MonsterBeside(tPlayer, MonsterUnitBloodraven, 3, 3);
     REQUIRE(pRaven);
     REQUIRE(D2Common::Units::UnitGetRoom(pRaven) == D2Common::Units::UnitGetRoom(tPlayer.pUnit));
-    pData->nBloodRavenGUID = (int32_t)pRaven->nUnitGUID;
+    pData->nBloodRavenGUID = (int32_t)pRaven->dwId;
     pData->bRewardGiven = 0;  // not given yet: nothing happens
     CHECK(A1Q2::SetRewardForNearbyPlayers(tPlayer.pGame, tPlayer.pUnit, nullptr) == 0);
     CHECK_FALSE(Has(pRec, QUEST_SistersBurialGrounds, QUESTSTATE_RewardAwaits));

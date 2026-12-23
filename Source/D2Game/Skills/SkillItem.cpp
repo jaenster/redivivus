@@ -653,7 +653,7 @@ BOOL __fastcall TownPortalScrollSpell(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
     int nItemGUID;
     int32_t nPortalObjId;
     D2UnitStrc** ppNewPortal;
-    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_PLAYER) {
+    if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_PLAYER) {
       return 0;
     }
 
@@ -1120,7 +1120,7 @@ BOOL __fastcall ItemApplyTimedBuffStats(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
 
     int nStatValue = pGame->dwGameFrame + nPrevBuffFrames + nItemDuration;
     if (!pStatList) {
-      pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, 0, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
+      pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, 0, !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
       if (!pStatList) {
         return 0;
       }
@@ -1670,7 +1670,7 @@ BOOL __fastcall ItemEventKnockback(::SGAMEDATA * pGame, uint32_t nUnitEvent, D2U
 BOOL __fastcall ItemEventChanceToFear(::SGAMEDATA * pGame, uint32_t nUnitEvent, D2UnitStrc * pUnit, D2UnitStrc * pTarget, D2DamageStrc * pDamage, uint32_t eSkill, int32_t nSkillLvl) {
     uint32_t _bIsUndead;
     bool bIsUndead;
-    if ((pUnit && (pTarget ? UnitGetType(pTarget) : UNIT_COUNT) == UNIT_MONSTER) == 0) {
+    if ((pUnit && (pTarget ? UnitGetType(pTarget) : NUM_UNITTYPE) == UNIT_MONSTER) == 0) {
       return 0;
     }
 
@@ -1696,7 +1696,7 @@ BOOL __fastcall ItemEventChanceToFear(::SGAMEDATA * pGame, uint32_t nUnitEvent, 
 // Item hit-event handler for "Chance to cast Dim Vision on striking". Only applies to monster targets. Reads the item's proc chance stat, computes an effective % from attacker/target levels, rolls the unit seed; on success calls ApplyDimVision with a duration scaled by how much the roll was beaten. Halves effective % when nUnitEvent==6 (ranged hit). Returns 1 if Dim Vision was applied.
 // 1.14d mac: 002596af
 BOOL __fastcall ItemEventChanceToDimVision(::SGAMEDATA * pGame, uint32_t nUnitEvent, D2UnitStrc * pUnit, D2UnitStrc * pTarget, D2DamageStrc * pDamage, uint32_t eSkill, int32_t nSkillLvl) {
-    if ((pUnit && (pTarget ? UnitGetType(pTarget) : UNIT_COUNT) == UNIT_MONSTER) == 0) {
+    if ((pUnit && (pTarget ? UnitGetType(pTarget) : NUM_UNITTYPE) == UNIT_MONSTER) == 0) {
       return 0;
     }
 
@@ -2234,7 +2234,7 @@ using ::D2Common::Units::GetGUIDInline;
 BOOL __fastcall ReanimateMonsterCallback(::SGAMEDATA * pGame, uint32_t nUnitEvent, D2UnitStrc * pAttacker, D2UnitStrc * pTarget, D2DamageStrc * pDamage, int32_t nMonsterClassId, int32_t nOwnerGUID) {
     D2ModeChangeStrc sKillStrc;
     D2UnitStrc* pOwnerUnit = nullptr;
-    if ((pAttacker ? UnitGetType(pAttacker) : UNIT_COUNT) == UNIT_MONSTER) {
+    if ((pAttacker ? UnitGetType(pAttacker) : NUM_UNITTYPE) == UNIT_MONSTER) {
       pOwnerUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, nOwnerGUID);
     }
     if (!pOwnerUnit) {

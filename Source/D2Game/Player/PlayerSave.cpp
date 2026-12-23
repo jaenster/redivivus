@@ -1029,7 +1029,7 @@ BOOL __fastcall SaveGameAllGameTypes(::SGAMEDATA * pGame, D2UnitStrc * pUnit, ch
 
     pUnit->eUnitFlagsEx &= ~UNITFLAGEX_UPDATEINV;
     bIsInteracting = 0;
-    eInteractUnitType = UNIT_COUNT;
+    eInteractUnitType = NUM_UNITTYPE;
     _bHasInteractInfo = UNIT::SUnit::GetInteractInfo(pUnit, &eInteractUnitType, &nInteractUnitGUID);
     if (_bHasInteractInfo && eInteractUnitType == UNIT_PLAYER) {
       bIsInteracting = 1;

@@ -1100,13 +1100,13 @@ uint8_t __fastcall TimerCreatePortal(::SGAMEDATA * pGame, D2QuestDataStrc * pQue
     return '\x01';
 }
 
-// Q14 helper: scans the victim object's room for any UNIT_WARP and walks the operating player through it (SUnit::TakeStairs). Used by the tomb-stairs operate fn.
+// Q14 helper: scans the victim object's room for any UNIT_ROOMTILE and walks the operating player through it (SUnit::TakeStairs). Used by the tomb-stairs operate fn.
 // 1.14d mac: 00229a13 D2Game::Quests::QUESTS::A2Q6::TakeStairs
 void __fastcall TakeStairs(D2ObjectOperateFnArg * pOperateArg) {
     D2UnitStrc* pObject;
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pOperateArg->sArg.pVictim);
-    for (pObject = pRoom->pUnitList; pObject; pObject = pObject->pRoomNext) {
-      if (UnitGetType(pObject) == UNIT_WARP) {
+    for (pObject = pRoom->pUnitList; pObject; pObject = pObject->ptRoomNext) {
+      if (UnitGetType(pObject) == UNIT_ROOMTILE) {
         UNIT::SUnit::TakeStairs(pOperateArg->sArg.pGame, pOperateArg->pAttacker, pObject);
       }
     }

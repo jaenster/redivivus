@@ -115,7 +115,7 @@ TEST_CASE("fog: CloseAllConnections returns once the accept thread has ended, a 
 // and the game thread closing a client of the same bucket (QSrvCloseRemoteConnection) each held
 // the lock the other waited for, and the server stopped for good.
 TEST_CASE("fog: removing a client takes csClientLifecycle before the client's bucket lock") {
-    D2QServerStrc * p = Q::QSInit(CONNECTIONTYPE_SINGLEPLAYER, 3, 0, GAMETYPE_SINGLEPLAYER, Classify, nullptr, OnFreed, nullptr);
+    D2QServerStrc * p = Q::QSInit(CONNECTIONTYPE_SINGLEPLAYER, 3, 0, GT_SINGLE_PLAYER, Classify, nullptr, OnFreed, nullptr);
     REQUIRE(p != nullptr);
     D2QServerClientContainerStrc * c = Q::QSrvAddClient(p, kNoSocket, 0x0100007F);
     REQUIRE(c != nullptr);

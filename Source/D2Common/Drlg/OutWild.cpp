@@ -292,7 +292,7 @@ static BOOL __stdcall sSpawnCornerFillPreset(D2DrlgLevelStrc * pLevel, int nX, i
 }
 
 int __fastcall Unknown1(D2DrlgLevelStrc * pLevel) {
-    return pLevel->eD2LevelId == 2 ? 0x34 : 0x33;
+    return pLevel->eLevelId == 2 ? 0x34 : 0x33;
 }
 
 // Outdoor DRLG finalization for a wilderness level (skips eD2LevelId 0x27). Driven by the level data's dwFlags: optionally spawns vertical border presets along the second-to-last grid column (if that column is empty); seed-randomly iterates the grid in row- or column-major order placing corner-fill presets (SpawnCornerFillPreset), halting via Fog ErrorManager if the grid loop completes without success; and finally (flags &0x1c, not &0x40) picks a seed-random edge position and spawns one outdoor level preset (SpawnOutdoorLevelPresetEx), then sets the 0x40 done-flag. Consumes pLevel->sSeed for randomness.
@@ -301,11 +301,11 @@ static D2_FORCEINLINE int IsBloodMoorLevel(D2DrlgLevelStrc * pLevel) {
     if (!pLevel) {
       return 0;
     }
-    return pLevel->eD2LevelId == 2;
+    return pLevel->eLevelId == 2;
 }
 
 void __stdcall FillBorderCornersAndPresets(D2DrlgLevelStrc * pLevel) {
-    if (pLevel->eD2LevelId == 0x27) {
+    if (pLevel->eLevelId == 0x27) {
       return;
     }
 
@@ -371,7 +371,7 @@ void __stdcall FillBorderCornersAndPresets(D2DrlgLevelStrc * pLevel) {
 // Spawns outdoor level border presets (town transitions, caves, vertical dividers) for pLevel based on wilderness flags. Handles the central column divider (dwFlags bit 4), the four cardinal border exits (bits 7-10), and the mandatory town wayback preset (0x33/preset 15). Aborts with an unrecoverable error if the wayback preset fails to place. Skips level 0x27 (Harrogath interior).
 static void sSpawnTownTransitionsAndCaves(D2DrlgLevelStrc * pLevel) {
     int nMidColumn;
-    if (pLevel->eD2LevelId == 0x27) {
+    if (pLevel->eLevelId == 0x27) {
       return;
     }
 
@@ -399,7 +399,7 @@ static void sSpawnTownTransitionsAndCaves(D2DrlgLevelStrc * pLevel) {
     if (pWildData2->dwFlags & 0x40) {
       return;
     }
-    if (pLevel->eD2LevelId == 2) {
+    if (pLevel->eLevelId == 2) {
       D2DrlgCoordStrc* pCoords = (D2DrlgCoordStrc*)&GetLevelAndAlloc(pLevel->pDrlg, 1)->sCoordinatesAndSize;
       nMidColumn = Outdoors::SpawnPresetFarAway(pLevel, pCoords, 0x34, -1, 1, 0xf);
     } else {
@@ -434,7 +434,7 @@ static void __stdcall sSpawnRandomOutdoorDecorations(int32_t nPresetType, D2Drlg
 // Switch on level ID spawning Act1 level-specific presets (BloodMoor through MooMooFarm).
 static void sSpawnAct1LevelPresets(D2DrlgLevelStrc * pLevel) {
     int32_t nLevelPresetId;
-    switch (pLevel->eD2LevelId) {
+    switch (pLevel->eLevelId) {
       case 2:
         Outdoors::SpawnRandomOutdoorDS1(pLevel, 0x2e, -1);
       sSpawnRandomOutdoorDecorations(0x2f, pLevel, 0);
@@ -491,14 +491,14 @@ static void sSpawnAct1LevelPresets(D2DrlgLevelStrc * pLevel) {
 
 // 1.14d mac: 0015d2a2
 void __fastcall InitAct1OutdoorLevel(D2DrlgLevelStrc * pLevel) {
-    int eLevelId = pLevel->eD2LevelId;
+    int eLevelId = pLevel->eLevelId;
     if (eLevelId != 2 && eLevelId != 3 && eLevelId != 0x11) {
       sMarkBorderJunctions(pLevel);
     }
 
     OutPlace::SetOutGridLinkFlags(pLevel);
     OutPlace::PlaceAct1245OutdoorBorders(pLevel);
-    if (pLevel->eD2LevelId >= 2 && pLevel->eD2LevelId <= 7) {
+    if (pLevel->eLevelId >= 2 && pLevel->eLevelId <= 7) {
       Outdoors::AddAct124SecondaryBorder(pLevel, 0, 4);
       FillBorderCornersAndPresets(pLevel);
       Outdoors::AddAct124SecondaryBorder(pLevel, 1, 4);
@@ -507,16 +507,16 @@ void __fastcall InitAct1OutdoorLevel(D2DrlgLevelStrc * pLevel) {
       Outdoors::AddAct124SecondaryBorder(pLevel, 3, 4);
       LinkOutdoorRoomExits(pLevel);
     }
-    if (pLevel->eD2LevelId == 0x27) {
+    if (pLevel->eLevelId == 0x27) {
       Outdoors::AddAct124SecondaryBorder(pLevel, 0, 4);
       Outdoors::AddAct124SecondaryBorder(pLevel, 1, 4);
       Outdoors::AddAct124SecondaryBorder(pLevel, 2, 4);
       Outdoors::AddAct124SecondaryBorder(pLevel, 3, 4);
     }
-    if (pLevel->eD2LevelId >= 3 && pLevel->eD2LevelId <= 6) {
+    if (pLevel->eLevelId >= 3 && pLevel->eLevelId <= 6) {
       Outdoors::SpawnAct12Waypoint(pLevel);
     }
-    if (pLevel->eD2LevelId >= 2 && pLevel->eD2LevelId <= 7) {
+    if (pLevel->eLevelId >= 2 && pLevel->eLevelId <= 7) {
       Outdoors::SpawnAct12Shrines(pLevel, 5);
     }
 

@@ -135,18 +135,18 @@ TEST_CASE("loop4 inactive: a dead monster of alignment 2 is not remembered") {
     ResetSeed(0x4c11);
     D2UnitStrc * pMon = Skeleton(4, 3);
     REQUIRE(pMon != nullptr);
-    const uint32_t nGuid = pMon->nUnitGUID;
+    const uint32_t nGuid = pMon->dwId;
     ROOM * pRoom = D2Common::Units::UnitGetRoom(pMon);
-    const int32_t nAllies = pRoom->nAllies;
+    const int32_t nAllies = pRoom->nPlayerUnits;
     // SetAlignment 2: the alignment stat list, and the room's ally count up by one (sOnAlignmentChanged).
     SUnit::SetAlignment(pMon, 2, 0);
     CHECK(D2Common::Stats::StatsEx::StatsGetAlignment(pMon) == 2);
-    CHECK(pRoom->nAllies == nAllies + 1);
+    CHECK(pRoom->nPlayerUnits == nAllies + 1);
     D2Game::UNIT::SUnitDmg::KillMonster(pWorld->pGame, pMon, nullptr, 1);
     pMon = Find(UNIT_MONSTER, nGuid);
     REQUIRE(pMon != nullptr);
     Inactive::SaveOrFreeUnit(pWorld->pGame, pMon);
-    pRoom->nAllies = nAllies;
+    pRoom->nPlayerUnits = nAllies;
     int nCX = 0;
     int nCY = 0;
     Corner(pRoom, &nCX, &nCY);
@@ -162,7 +162,7 @@ TEST_CASE("loop4 inactive: a merc-flagged monster is freed, not saved") {
     ResetSeed(0x4c21);
     D2UnitStrc * pMon = Skeleton(5, 3);
     REQUIRE(pMon != nullptr);
-    const uint32_t nGuid = pMon->nUnitGUID;
+    const uint32_t nGuid = pMon->dwId;
     ROOM * pRoom = D2Common::Units::UnitGetRoom(pMon);
     // eUnitFlags bit 9 (UNITFLAG_ISMERC) clears bShouldSave even in a level that saves its monsters.
     pMon->eUnitFlags |= UNITFLAG_ISMERC;
@@ -184,7 +184,7 @@ TEST_CASE("loop4 inactive: a resurrected monster is saved even in a level that s
     ResetSeed(0x4c31);
     D2UnitStrc * pMon = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pTown, kSkeleton, nX + 3, nY + 4, 1);
     REQUIRE(pMon != nullptr);
-    const uint32_t nGuid = pMon->nUnitGUID;
+    const uint32_t nGuid = pMon->dwId;
     ROOM * pRoom = D2Common::Units::UnitGetRoom(pMon);
     // levels.txt Rogue Encampment SaveMonsters 0, but UNITFLAG_ISRESURRECT sets bShouldSave.
     pMon->eUnitFlags |= UNITFLAG_ISRESURRECT;
@@ -209,7 +209,7 @@ TEST_CASE("loop4 inactive: NOXP and NOTC survive the room going away") {
         ResetSeed(0x4c41 + i);
         D2UnitStrc * pMon = Skeleton(3 + i, 5);
         REQUIRE(pMon != nullptr);
-        const uint32_t nGuid = pMon->nUnitGUID;
+        const uint32_t nGuid = pMon->dwId;
         ROOM * pRoom = D2Common::Units::UnitGetRoom(pMon);
         pMon->eUnitFlags |= aFlags[i];
         Inactive::SaveOrFreeUnit(pWorld->pGame, pMon);
@@ -280,7 +280,7 @@ TEST_CASE("loop4 inactive: a town portal stays in the unit table while its room 
     ResetSeed(0x4c71);
     D2UnitStrc * pObj = SUnit::SpawnUnitByType(pWorld->pGame, pWorld->pRoom, UNIT_OBJECT, kPortal, pWorld->nX + 6, pWorld->nY + 6, 0, 0);
     REQUIRE(pObj != nullptr);
-    const uint32_t nGuid = pObj->nUnitGUID;
+    const uint32_t nGuid = pObj->dwId;
     const int nX = X(pObj);
     const int nY = Y(pObj);
     ROOM * pRoom = D2Common::Units::UnitGetRoom(pObj);
@@ -335,8 +335,8 @@ TEST_CASE("loop4 inactive: a well refills by the frames its room was away") {
         pWorld->pGame->dwGameFrame = nFrame + 750 * nAway;
         Inactive::RoomInit(pWorld->pGame, pRoom);
         D2UnitStrc * pBack = nullptr;
-        for (D2UnitStrc * p = pRoom->pUnitList; p; p = p->pRoomNext) {
-            if (p->eUnitType == UNIT_OBJECT && p->nClassId == kWell && X(p) == nX && Y(p) == nY) {
+        for (D2UnitStrc * p = pRoom->pUnitList; p; p = p->ptRoomNext) {
+            if (p->eType == UNIT_OBJECT && p->nClassId == kWell && X(p) == nX && Y(p) == nY) {
                 pBack = p;
             }
         }

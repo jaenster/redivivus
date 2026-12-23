@@ -75,7 +75,7 @@ TEST_CASE("ai2 struck: a struck monster goes into GetHit and its think keeps it 
             if (!pMon) {
                 continue;
             }
-            const uint32_t nGuid = pMon->nUnitGUID;
+            const uint32_t nGuid = pMon->dwId;
             int nGetHit = 0;
             int nStruck = 0;
             for (int i = 0; i < 240; i++) {
@@ -130,8 +130,8 @@ TEST_CASE("ai2 struck: a regurgitator goes for a corpse within its reach") {
     REQUIRE(pReg != nullptr);
     D2UnitStrc * pVictim = f.Spawn(5, 9, 2, 0x2e41);
     REQUIRE(pVictim != nullptr);
-    const uint32_t nVictim = pVictim->nUnitGUID;
-    const uint32_t nReg = pReg->nUnitGUID;
+    const uint32_t nVictim = pVictim->dwId;
+    const uint32_t nReg = pReg->dwId;
     D2Game::UNIT::SUnitDmg::KillMonster(f.Game(), pVictim, nullptr, 1);
     D2AiGeneralStrc * pAi = AiOf(pReg);
     REQUIRE(pAi != nullptr);

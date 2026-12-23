@@ -178,7 +178,7 @@ TEST_CASE("units4: a boss's minion list releases its minions' owner links") {
     AiKeep k2(pAi2);
     // The boss owns itself (what FreeAiOfMinionsLessSafe requires) and both minions point at it.
     for (D2AiGeneralStrc * pAi : {pBossAi, pAi1, pAi2}) {
-        pAi->nOwnerGUIDEx = (int)pBoss->nUnitGUID;
+        pAi->nOwnerGUIDEx = (int)pBoss->dwId;
         pAi->eOwnerTypeEx = UNIT_MONSTER;
         pAi->pGame = pGame;
     }
@@ -186,7 +186,7 @@ TEST_CASE("units4: a boss's minion list releases its minions' owner links") {
     uint32_t nOwner = 0;
     int eType = -1;
     AiG::GetOwnerData(pM1, &nOwner, &eType);
-    CHECK(nOwner == pBoss->nUnitGUID);
+    CHECK(nOwner == pBoss->dwId);
     CHECK(eType == UNIT_MONSTER);
     // A player has no owner: -1.
     AiG::GetOwnerData(f.Player(), &nOwner, &eType);
@@ -196,15 +196,15 @@ TEST_CASE("units4: a boss's minion list releases its minions' owner links") {
     AiG::AddMinionToList(pGame, pBoss, pM1);
     AiG::AddMinionToList(pGame, pBoss, pM2);
     REQUIRE(pBossAi->pMinionList != nullptr);
-    CHECK(V(pBossAi->pMinionList->nMinionGUID) == (int)pM2->nUnitGUID);
+    CHECK(V(pBossAi->pMinionList->nMinionGUID) == (int)pM2->dwId);
     REQUIRE(pBossAi->pMinionList->pNext != nullptr);
-    CHECK(V(pBossAi->pMinionList->pNext->nMinionGUID) == (int)pM1->nUnitGUID);
+    CHECK(V(pBossAi->pMinionList->pNext->nMinionGUID) == (int)pM1->dwId);
 
     // FreeAiOfMinions (on a minion) unlinks that minion's node and clears its owner (-1, monster).
     AiG::FreeAiOfMinions(pM2);
     CHECK(V(pAi2->nOwnerGUIDEx) == -1);
     REQUIRE(pBossAi->pMinionList != nullptr);
-    CHECK(V(pBossAi->pMinionList->nMinionGUID) == (int)pM1->nUnitGUID);
+    CHECK(V(pBossAi->pMinionList->nMinionGUID) == (int)pM1->dwId);
     CHECK(pBossAi->pMinionList->pNext == nullptr);
 
     // FreeAiOfMinionsLessSafe on a minion (its owner is not itself) does nothing.
@@ -311,11 +311,11 @@ TEST_CASE("units4: GetAliveKillerUnit returns a living player killer and drops a
     CHECK(AI::GetAliveKillerUnit(f.Game(), p) == nullptr);
     p->eUnitFlagsEx |= UNITFLAGEX_STORELASTATTACKER;
     p->eKillerType = UNIT_PLAYER;
-    p->nKillerGUID = f.Player()->nUnitGUID;
+    p->nKillerGUID = f.Player()->dwId;
     CHECK(AI::GetAliveKillerUnit(f.Game(), p) == f.Player());
     // Another monster of the same side cannot be attacked (CheckIfCanAttackTarget): null.
     p->eKillerType = UNIT_MONSTER;
-    p->nKillerGUID = q->nUnitGUID;
+    p->nKillerGUID = q->dwId;
     CHECK(AI::GetAliveKillerUnit(f.Game(), p) == nullptr);
     p->eUnitFlagsEx = nFlags;
 }

@@ -480,7 +480,7 @@ static void __stdcall sRestoreMonsterStateFromInactive(::SGAMEDATA * pGame, D2In
       }
     }
 
-    eD2UnitType eUnitType = UNIT_COUNT;
+    eD2UnitType eUnitType = NUM_UNITTYPE;
     if (pUnit) {
       eUnitType = UnitGetType(pUnit);
     }
@@ -885,7 +885,7 @@ BOOL __fastcall CheckDeadMonsterAtCoords(::SGAMEDATA * pGame, ROOM * pRoom, int3
     }
 
     if (pTargetRoom) {
-      for (D2UnitStrc* pUnit = pTargetRoom->pUnitList; pUnit; pUnit = pUnit->pRoomNext) {
+      for (D2UnitStrc* pUnit = pTargetRoom->pUnitList; pUnit; pUnit = pUnit->ptRoomNext) {
         if (GetTypeInline(pUnit) == UNIT_MONSTER && UnitGetClass(pUnit) == nClassId && UnitIsDead(pUnit)) {
           return TRUE;
         }
@@ -1367,7 +1367,7 @@ void __fastcall SaveOrFreeUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
         break;
         case UNIT_ITEM:
 
-        case UNIT_WARP:
+        case UNIT_ROOMTILE:
           goto save_inactive;
         case UNIT_PLAYER:
           eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_playerbody);

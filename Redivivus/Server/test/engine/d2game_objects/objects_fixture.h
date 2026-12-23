@@ -49,7 +49,7 @@ inline D2UnitStrc * SpawnObject(D2UnitStrc * pPlayer, int nClass, int nDx = 3, i
 // The player operates the object as the interact handler does; the handler's result.
 inline BOOL Operate(D2UnitStrc * pPlayer, D2UnitStrc * pObject) {
     int nFlags = 0;
-    return D2Game::Objects::ObjectsMode::InteractWithObject(Town().pGame, pPlayer, UNIT_OBJECT, pObject->nUnitGUID, &nFlags);
+    return D2Game::Objects::ObjectsMode::InteractWithObject(Town().pGame, pPlayer, UNIT_OBJECT, pObject->dwId, &nFlags);
 }
 
 inline uint32_t ModeOf(D2UnitStrc * pObject) {
@@ -68,7 +68,7 @@ inline void SetStat(D2UnitStrc * pUnit, eD2UnitStat eStat, int32_t nValue) {
 inline std::vector<D2UnitStrc *> AddedOfType(const UnitScope & tScope, int eType) {
     std::vector<D2UnitStrc *> tOut;
     for (D2UnitStrc * p : d2game_units::UnitsOfType(eType)) {
-        if (!tScope.tBefore.count(std::make_pair(eType, p->nUnitGUID))) {
+        if (!tScope.tBefore.count(std::make_pair(eType, p->dwId))) {
             tOut.push_back(p);
         }
     }

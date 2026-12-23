@@ -60,7 +60,7 @@ D2UnitStrc * NearUnit(ROOM * pRoom, int eType, D2UnitStrc * pNot = nullptr, int 
     int nRooms = 0;
     Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppRooms, &nRooms);
     for (int i = 0; i < nRooms; i++) {
-        for (D2UnitStrc * p = ppRooms[i]->pUnitList; p; p = p->pRoomNext) {
+        for (D2UnitStrc * p = ppRooms[i]->pUnitList; p; p = p->ptRoomNext) {
             if ((int)UnitGetType(p) == eType && p != pNot &&
                 (eLevel < 0 || (int)Dungeon::DrlgRoomGetLevelIdFromRoom(ppRooms[i]) == eLevel)) {
                 return p;
@@ -223,7 +223,7 @@ TEST_CASE("loop4 units: the stairs up from the Cave take a player to the Cold Pl
     // The staircase is a preset unit of the room: populated for the case (freed before the player
     // goes home).
     EngineTest::PopulateScope tPopulate(tPlayer.Game(), tPlayer.Room());
-    D2UnitStrc * pWarp = NearUnit(tPlayer.Room(), UNIT_WARP, nullptr, kCave1);
+    D2UnitStrc * pWarp = NearUnit(tPlayer.Room(), UNIT_ROOMTILE, nullptr, kCave1);
     REQUIRE(pWarp != nullptr);
     // The staircase on the Cave side; the populated rooms include the Cold Plains room the warp tile
     // joins it to, so the staircase there is already spawned.

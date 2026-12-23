@@ -225,7 +225,7 @@ BOOL __fastcall SrvStFuncIsGroundItemForIronGolem(::SGAMEDATA * pGame, D2UnitStr
 
 // 1.14d mac: 00262a51
 static BOOL sCorpseConsumedCheck(D2UnitStrc * pUnit) {
-    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_MONSTER) {
+    if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return 0;
     }
 
@@ -428,7 +428,7 @@ static inline int SKILLNEC_AiSpecialStateFromAuraState(int nAuraState) {
 // 1.14d mac: 00262d71
 int32_t __fastcall ApplyCurseToUnit(D2UnitStrc * pUnit, D2NecroSkillArgStrc * pNecroSkillArg) {
     if (pNecroSkillArg->bRegisterExpireCallback) {
-      const int nType = pUnit ? UnitGetType(pUnit) : UNIT_COUNT;
+      const int nType = pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE;
       if (nType != UNIT_MONSTER) {
         return 0;
       }
@@ -691,7 +691,7 @@ BOOL __fastcall SrvDoFuncCastCorpseSkill(::SGAMEDATA * pGame, D2UnitStrc * pUnit
 
 // 1.14d mac: 0026373b
 uint32_t __fastcall CheckReviveTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pCorpse) {
-    if ((pCorpse ? UnitGetType(pCorpse) : UNIT_COUNT) != UNIT_MONSTER) {
+    if ((pCorpse ? UnitGetType(pCorpse) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return 0;
     }
 
@@ -848,7 +848,7 @@ void __fastcall ApplySummonResistPassive(D2UnitStrc * pUnit, D2UnitStrc * pSummo
       return;
     }
 
-    D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(!pSummon ? 0 : pSummon->pMemory, 0, 0, !pSummon ? UNIT_COUNT : UnitGetType(pSummon), !pSummon ? -1 : UnitGetId(pSummon));
+    D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(!pSummon ? 0 : pSummon->pMemory, 0, 0, !pSummon ? NUM_UNITTYPE : UnitGetType(pSummon), !pSummon ? -1 : UnitGetId(pSummon));
     if (!pStatsEx) {
       return;
     }
@@ -1156,7 +1156,7 @@ BOOL __fastcall SrvDoFuncRaiseSkeletonFromCorpse(::SGAMEDATA * pGame, D2UnitStrc
           if (nPetType >= 0 && nPetType < D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize) {
             const int nSpawnX = D2Common::Units::GetXPosFromDynamicPathUnit(pCorpse);
             const int nSpawnY = D2Common::Units::GetYPosFromDynamicPathUnit(pCorpse);
-            D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UnitGetRoom(pCorpse), !pCorpse ? UNIT_COUNT : UnitGetType(pCorpse), !pCorpse ? -1 : UnitGetId(pCorpse));
+            D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UnitGetRoom(pCorpse), !pCorpse ? NUM_UNITTYPE : UnitGetType(pCorpse), !pCorpse ? -1 : UnitGetId(pCorpse));
             UNIT::SUnit::FreeServerUnit(pGame, pCorpse);
             memset(&sPet, 0, sizeof(sPet));
             sPet.classId = nMonsterClassId;
@@ -1260,7 +1260,7 @@ BOOL __fastcall SrvDoFuncCorpseExplosion(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     }
 
     int nLife = D2Common::Stats::StatsEx::GetUnitStat(pCorpseTarget, UNITSTAT_maxhp, 0);
-    if ((!pCorpseTarget ? UNIT_COUNT : UnitGetType(pCorpseTarget)) == UNIT_MONSTER) {
+    if ((!pCorpseTarget ? NUM_UNITTYPE : UnitGetType(pCorpseTarget)) == UNIT_MONSTER) {
       int nGameType;
       if (!GAME_IsSinglePlayer(pGame)) {
         nGameType = 1;
@@ -1421,7 +1421,7 @@ BOOL __fastcall SrvDoFuncIronGolem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2S
       return 0;
     }
     if (pTargetItem) {
-      D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UnitGetRoom(pTargetItem), !pTargetItem ? UNIT_COUNT : UnitGetType(pTargetItem), !pTargetItem ? -1 : UnitGetId(pTargetItem));
+      D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UnitGetRoom(pTargetItem), !pTargetItem ? NUM_UNITTYPE : UnitGetType(pTargetItem), !pTargetItem ? -1 : UnitGetId(pTargetItem));
       D2Common::Units::RemoveCollisionVector(pTargetItem);
       D2Common::Unit::RemoveUnitFromRoom(pTargetItem);
       eD2BodyLoc nBodyLoc1;
@@ -1474,7 +1474,7 @@ static void __stdcall sApplyReviveToCorpse(D2UnitStrc * pUnit, eD2Skills eSkill,
       return;
     }
 
-    Ai::AiGeneral::AssignMinionOwner(pGame, pUnit2, !pUnit ? -1 : UnitGetId(pUnit), !pUnit ? UNIT_COUNT : UnitGetType(pUnit), 0, 0);
+    Ai::AiGeneral::AssignMinionOwner(pGame, pUnit2, !pUnit ? -1 : UnitGetId(pUnit), !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit), 0, 0);
     Monster::AI::SetOwnerGUIDAndType(pUnit2, pUnit);
     GAME::Event::RemoveUnitTimersByType(pGame, pUnit2, UNITEVENTCALLBACK_AITHINK, 0);
     GAME::Event::SetEvent(pGame, pUnit2, 2, pGame->dwGameFrame + 0xf, 0, 0);
@@ -1600,7 +1600,7 @@ BOOL __fastcall SrvDoFuncSummonBoneWall(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
       return 0;
     }
 
-    Ai::AiGeneral::AssignMinionOwner(pGame, pWall, !pUnit ? -1 : UnitGetId(pUnit), !pUnit ? UNIT_COUNT : UnitGetType(pUnit), 0, 1);
+    Ai::AiGeneral::AssignMinionOwner(pGame, pWall, !pUnit ? -1 : UnitGetId(pUnit), !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit), 0, 1);
     Monsters::InitUmods(pGame, pWall, 0xf, 0);
     ApplySummonBuffs(pGame, pUnit, pWall, eSkill, nSkillLvl, 0);
     GAME::Targets::AddNodeToTable(pGame, pWall, nullptr, D2_UNIT_NODES_NEUTRAL);

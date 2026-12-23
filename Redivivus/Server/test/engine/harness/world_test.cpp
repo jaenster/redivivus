@@ -48,7 +48,7 @@ POINT Coords(D2UnitStrc * pUnit) {
 // Whether pUnit is on pRoom's unit list. DrlgRoomIsUnitInRoom reads the first entry before testing
 // it, so it cannot be asked about an empty room.
 bool InRoomList(ROOM * pRoom, D2UnitStrc * pUnit) {
-    for (D2UnitStrc * p = pRoom->pUnitList; p; p = p->pRoomNext) {
+    for (D2UnitStrc * p = pRoom->pUnitList; p; p = p->ptRoomNext) {
         if (p == pUnit) {
             return true;
         }

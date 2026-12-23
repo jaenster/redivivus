@@ -213,7 +213,7 @@ BOOL __stdcall PlaceRandomBorderSubTiles(D2UnkOutdoorStrc * pOutdoorCtx, D2LvlSu
     D2DrlgLevelStrc* pLevel = pOutdoorCtx->pLevel;
     int bBaseLvlSub = pOutdoorCtx->nLvlSubId == 1;
     int nBorderFlags = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData->dwFlags & 0xc;
-    if (pLevel->eD2LevelId >= 2 && pLevel->eD2LevelId <= 7) {
+    if (pLevel->eLevelId >= 2 && pLevel->eLevelId <= 7) {
       bWilderness = 1;
     } else {
       bWilderness = 0;
@@ -295,10 +295,10 @@ BOOL __stdcall CheckSubTileOverlap(int32_t nRoomX, int32_t nRoomY, D2DrlgWallLay
 // Finds adjacent level in vis array, returns bitmask (1 shifted by index+4).
 // 1.14d mac: 0015440c
 int32_t __fastcall GetAdjacentLevelVisMask(D2DrlgLevelStrc * pLevel, D2DrlgLevelStrc * pAdjacentLevel) {
-    int* pVisArray = DrlgRoom::GetVisArrayFromLevelId(pLevel->pDrlg, pLevel->eD2LevelId);
+    int* pVisArray = DrlgRoom::GetVisArrayFromLevelId(pLevel->pDrlg, pLevel->eLevelId);
     int nIndex = 0;
     do {
-      if (pVisArray[nIndex] == pAdjacentLevel->eD2LevelId) {
+      if (pVisArray[nIndex] == pAdjacentLevel->eLevelId) {
         break;
       }
 
@@ -631,7 +631,7 @@ BOOL __fastcall SpawnRandomOutdoorDS1(D2DrlgLevelStrc * pLevel, int32_t nLvlPres
 // 1.14d mac: 001550f8
 void __fastcall SpawnAct12Waypoint(D2DrlgLevelStrc * pLevel) {
     D2CoordStrc aCells[256];
-    int nLevelId = pLevel->eD2LevelId;
+    int nLevelId = pLevel->eLevelId;
     D2DrlgLevelDataWildernessLevel* pOutdoors = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
     if (nLevelId == LEVEL_ColdPlains) {
       int* pVisArray = DrlgRoom::GetVisArrayFromLevelId(pLevel->pDrlg, nLevelId);
@@ -874,10 +874,10 @@ void __fastcall GenerateLevel(D2DrlgLevelStrc * pLevel) {
     DrlgGrid::InitGridCells(pMemory, &pDrlgLevelData->sGridLink, nWidth, nHeight);
     DrlgGrid::InitGridCells(pMemory, &pDrlgLevelData->sGridOutdoor, nWidth, nHeight);
     DrlgGrid::InitGridCells(pMemory, &pDrlgLevelData->sGridMisc, nWidth, nHeight);
-    eAct eActNo = GetActNoFromLevelNumber(pLevel->eD2LevelId);
+    eAct eActNo = GetActNoFromLevelNumber(pLevel->eLevelId);
     DrlgVer::CreateRoomVertices(pMemory, &pDrlgLevelData->pVertices, (D2DrlgCoordStrc*)&pLevel->sCoordinatesAndSize, '\0', pDrlgLevelData->pOrthData);
     sSimplifyOutdoorPoints(pMemory, &pDrlgLevelData->pVertices);
-    if (pLevel->eD2LevelId == 134) {
+    if (pLevel->eLevelId == 134) {
       eActNo = ACT_II;
     }
 
@@ -956,12 +956,12 @@ static void sPlaceAct4SpecialPresets(D2DrlgLevelStrc * pLevel) {
 
 // Spawns outdoor presets for Act4 City of Damned / Plains of Despair.
 static void sSpawnAct4OutdoorPresets(D2DrlgLevelStrc * pLevel) {
-    if (pLevel->eD2LevelId == 0x6a) {
+    if (pLevel->eLevelId == 0x6a) {
       SpawnOutdoorLevelPreset(pLevel, 0x32b, -1, 0, 0xf);
     }
 
-    int nPresetBaseA = aAct4OutdoorPresetBaseByLevel[pLevel->eD2LevelId - 104];
-    int nPresetBaseB = aAct4OutdoorSceneryBaseByLevel[pLevel->eD2LevelId - 104];
+    int nPresetBaseA = aAct4OutdoorPresetBaseByLevel[pLevel->eLevelId - 104];
+    int nPresetBaseB = aAct4OutdoorSceneryBaseByLevel[pLevel->eLevelId - 104];
     SpawnOutdoorLevelPreset(pLevel, nPresetBaseA, -1, 0, 0xf);
     SpawnOutdoorLevelPreset(pLevel, nPresetBaseA + 1, -1, 0, 0xf);
     SpawnOutdoorLevelPreset(pLevel, nPresetBaseA + 1, -1, 0, 0xf);
@@ -969,7 +969,7 @@ static void sSpawnAct4OutdoorPresets(D2DrlgLevelStrc * pLevel) {
     SpawnOutdoorLevelPreset(pLevel, nPresetBaseA + 2, -1, 0, 0xf);
     SpawnOutdoorLevelPreset(pLevel, nPresetBaseA + 3, -1, 0, 0xf);
     SpawnOutdoorLevelPreset(pLevel, nPresetBaseA + 3, -1, 0, 0xf);
-    if (pLevel->eD2LevelId == 0x69) {
+    if (pLevel->eLevelId == 0x69) {
       SpawnOutdoorLevelPreset(pLevel, 0x336, -1, 0, 0xf);
     }
 
@@ -1029,14 +1029,14 @@ static void sBuildChaosSanctuary(D2DrlgLevelStrc * pLevel) {
 
 // 1.14d mac: 0015689c
 void __fastcall InitAct4OutdoorLevel(D2DrlgLevelStrc * pLevel) {
-    if (pLevel->eD2LevelId == 0x6c) {
+    if (pLevel->eLevelId == 0x6c) {
       OutPlace::SetOutGridLinkFlags(pLevel);
     } else {
       OutPlace::SetOutGridLinkFlags(pLevel);
       OutPlace::PlaceAct1245OutdoorBorders(pLevel);
     }
 
-    int eLevelId = pLevel->eD2LevelId;
+    int eLevelId = pLevel->eLevelId;
     if (eLevelId < 0x68) {
       return;
     }

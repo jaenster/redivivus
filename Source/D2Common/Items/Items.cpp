@@ -1902,7 +1902,7 @@ int32_t __stdcall CheckItemsTxtTransmogrify(D2UnitStrc * pUnit) {
 // Returns a FULL 32-bit value: the only two paths are MOV EAX,0x1 at 0062a113 and XOR EAX,EAX at 0062a11c.
 // 1.14d mac: 001739eb
 int32_t __stdcall CheckItemDataItemQualityIsMagicOrBetter(D2UnitStrc * pUnit) {
-    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
+    if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
       if ((int)pUnit->pUnitData.pUnitDataItem->eQuality >= 4 && (int)pUnit->pUnitData.pUnitDataItem->eQuality <= 9) {
         return 1;
       }
@@ -4841,7 +4841,7 @@ BOOL __stdcall CheckEquipRequirements(D2UnitStrc * pUnit, D2UnitStrc * pCharUnit
       *pnLevel = 0;
     }
 
-    const int nItemType = pUnit ? UnitGetType(pUnit) : UNIT_COUNT;
+    const int nItemType = pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE;
     D2ItemsTxt* pItemsTxt = nItemType == UNIT_ITEM ? DATATBLS::ItemTbls::ItemsGetLine(!pUnit ? -1 : UnitGetClass(pUnit)) : nullptr;
     if (!pItemsTxt) {
       return 0;
@@ -4959,7 +4959,7 @@ BOOL __stdcall CheckEquipRequirements(D2UnitStrc * pUnit, D2UnitStrc * pCharUnit
 
 // 1.14d mac: 00171560
 int32_t __stdcall CheckBodyLocationFit(D2UnitStrc * pItem, uint32_t eBodyLoc) {
-    if ((pItem ? UnitGetType(pItem) : UNIT_COUNT) == UNIT_ITEM) {
+    if ((pItem ? UnitGetType(pItem) : NUM_UNITTYPE) == UNIT_ITEM) {
       uint8_t nBodyLoc1 = 0;
       uint8_t nBodyLoc2 = 0;
       GetTxtItemTypesBodyLoc1andBodyLoc2(pItem, (eD2BodyLoc*)&nBodyLoc1, (eD2BodyLoc*)&nBodyLoc2);
@@ -5015,7 +5015,7 @@ int32_t __fastcall CalcTransactionCost(D2UnitStrc * pUnit, D2UnitStrc * pItem, i
     int nRepairPrice;
     int nDivisor;
 
-    if (!pUnit || (pItem ? UnitGetType(pItem) : UNIT_COUNT) != UNIT_ITEM) {
+    if (!pUnit || (pItem ? UnitGetType(pItem) : NUM_UNITTYPE) != UNIT_ITEM) {
       return 0x7fffffff;
     }
 

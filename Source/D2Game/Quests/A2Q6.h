@@ -87,7 +87,7 @@ uint32_t __fastcall GetNextFalseTombPortalClassId(struct D2QuestDataStrc * pQues
 uint32_t __fastcall GetNextFalseTombPortalClassIdForGame(::SGAMEDATA * pGame);
 // A2Q7 (The Tainted Sun) timer callback that creates the two warp portals after the Horadric Staff is placed. If the pending-create flag (offset +0xd) is set: waits for the orifice object to reach Death/open anim and fires its open event; spawns the red town-portal object (class 100) in a nearby room and toggles HasPortal flags on both rooms. On success sets portal-created flag (+0xb=1) and clears the pending flag. No quest-record state change.
 uint8_t __fastcall TimerCreatePortal(::SGAMEDATA * pGame, struct D2QuestDataStrc * pQuestData);
-// Q14 helper: scans the victim object's room for any UNIT_WARP and walks the operating player through it (SUnit::TakeStairs). Used by the tomb-stairs operate fn.
+// Q14 helper: scans the victim object's room for any UNIT_ROOMTILE and walks the operating player through it (SUnit::TakeStairs). Used by the tomb-stairs operate fn.
 void __fastcall TakeStairs(struct D2ObjectOperateFnArg * pOperateArg);
 // Q14 object OperateFn: stairs/warp into the Tal Rasha tombs. Allows traversal only if The Seven Tombs isn't introduced yet OR the Duriel-area portal has already been created (bPortalCreated), and the warp object is in Walk (open) anim. Calls TakeStairs. No quest-state transition.
 uint32_t __fastcall OperateStairsToTombs(struct D2ObjectOperateFnArg * pOperateArg);

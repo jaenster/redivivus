@@ -809,7 +809,7 @@ static void __stdcall ActivateAllSealsKillChaos(D2QuestDataA4Q2Strc * pQuestSpec
       if (eRoomLevel == LEVEL_ChaosSanctuary) {
         pNextUnit = pRoom->pUnitList;
         while (pUnit = pNextUnit) {
-          pNextUnit = pUnit->pRoomNext;
+          pNextUnit = pUnit->ptRoomNext;
           if (UnitGetType(pUnit) == UNIT_MONSTER && UnitGetClass(pUnit) != 0xf3) {
             bMonDead = UnitIsDead(pUnit);
             if (!bMonDead) {

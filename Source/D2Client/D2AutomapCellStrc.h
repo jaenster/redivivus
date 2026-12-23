@@ -22,7 +22,7 @@ struct D2AutomapCellStrc {
     /* 0x04 */ short nCellNo;
     /* 0x06 */ short xPixel;
     /* 0x08 */ short yPixel;
-    /* 0x0A */ short wWeight;
+    /* 0x0A */ short sBalence;
     /* 0x0C */ struct D2AutomapCellStrc * pLess;
     /* 0x10 */ struct D2AutomapCellStrc * pMore;
 };

@@ -439,7 +439,7 @@ void __fastcall LoadActAndSetState2(::SGAMEDATA * pGame, D2ClientStrc * pClient)
       exit(-1);
     }
 
-    Level::EnsureDrlgActLoaded(pGame, pClient->nAct);
+    Level::EnsureDrlgActLoaded(pGame, pClient->bAct);
     Level::TellClientToLoadAct(pGame, pClient);
     Clients::SetConnectionState(pClient, 2);
 }
@@ -902,7 +902,7 @@ void __fastcall SavePlayerOnCleanUp(D2ClientStrc * pClient, ::SGAMEDATA * pGame)
         if (pClientLoop != pClient) {
           PLAYER::PlayerSave::SaveGameAllGameTypes(pGame, pPlayer, Clients::GetCharName(pClientLoop), 0);
         }
-        if (BattleNetServerService && BattleNetServerService->fpUpdateCharacterLadder && pGame->eGameType != GAMETYPE_SINGLEPLAYER) {
+        if (BattleNetServerService && BattleNetServerService->fpUpdateCharacterLadder && pGame->eGameType != GT_SINGLE_PLAYER) {
           Clients::GetGuildInfo(pClientLoop, &nGuildRank, &nGuildEmblem, &nGuildUnknown);
           nClassId = UnitGetClass(pPlayer);
           ppfpUpdateLadder = &BattleNetServerService->fpUpdateCharacterLadder;
@@ -928,7 +928,7 @@ void __fastcall SaveAllPlayers(::SGAMEDATA * pGame) {
       pPlayerUnit_lcl = Clients::ClientGetControlUnit(pClient, 0);
       if (pPlayerUnit_lcl) {
         PLAYER::PlayerSave::SaveGameAllGameTypes(pGame, pPlayerUnit_lcl, Clients::GetCharName(pClient), 0);
-        if (BattleNetServerService && BattleNetServerService->fpUpdateCharacterLadder && pGame->eGameType != GAMETYPE_SINGLEPLAYER) {
+        if (BattleNetServerService && BattleNetServerService->fpUpdateCharacterLadder && pGame->eGameType != GT_SINGLE_PLAYER) {
           Clients::GetGuildInfo(pClient, &nGuildRank, &nGuildEmblem, &nGuildUnknown);
           nClassId = UnitGetClass(pPlayerUnit_lcl); // steer-ok: the original reads the class id before the argument calls GetCharName and GetUnitStat; the order of call arguments is unspecified
           pfpUpdateLadder = &BattleNetServerService->fpUpdateCharacterLadder;
@@ -1116,7 +1116,7 @@ static void __stdcall QServerCleanupUnitChain(D2UnitStrc * * pUnitHead, ::SGAMED
     D2UnitStrc* pUnit = pUnitHead[0x1d];
     while (pUnit) {
       D2UnitStrc* pNextUnit;
-      pNextUnit = pUnit->pRoomNext;
+      pNextUnit = pUnit->ptRoomNext;
       UNIT::SUnitInactive::SaveOrFreeUnit(pGame, pUnit);
       pUnit = pNextUnit;
     }
@@ -1217,7 +1217,7 @@ void __stdcall FreeIdleRooms(::SGAMEDATA * pGame) {
             if (bCanUntile) {
               pUnit = pRoom->pUnitList;
               while (pUnit) {
-                pUnitNext = pUnit->pRoomNext;
+                pUnitNext = pUnit->ptRoomNext;
                 UNIT::SUnitInactive::SaveOrFreeUnit(pGame, pUnit);
                 pUnit = pUnitNext;
               }
@@ -1439,7 +1439,7 @@ void __fastcall UpdateActEnvironments(::SGAMEDATA * pGame) {
             pPlayerUnit_lcl = Clients::ClientGetControlUnit(pClient, 0);
             if (pPlayerUnit_lcl) {
               ITEMS::ItemMode::UpdatePlayerItemState(pGame, pPlayerUnit_lcl, 1);
-              if (pClient->ConnectionState == 4 && pClient->nAct == nActIndex) {
+              if (pClient->ConnectionState == 4 && pClient->bAct == nActIndex) {
                 SCmd::SendActTimeOfDay(pClient, &packet0x53);
               }
             }
@@ -2824,7 +2824,7 @@ void __fastcall SrvJoinGame(int32_t nClientId, uint16_t nGameToken, uint8_t byCh
     }
 
     sSendGameFlagsAndSetState1(pGame, pClient);
-    pClient->nAct = (uint8_t)StartingAct;
+    pClient->bAct = (uint8_t)StartingAct;
     Server::Unlock(pGame);
     if (BattleNetServerService && BattleNetServerService->fpGetDatabaseCharacter) {
       SrvLog(6, "[JOIN 2] %d clientid, %d game, Requesting char from db", nClientId, nGameTokenLocal);

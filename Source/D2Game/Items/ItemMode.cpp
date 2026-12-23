@@ -577,7 +577,7 @@ static BOOL __stdcall sUpdateItemSkill(int32_t bAddCharges, D2UnitStrc * pUnit, 
         eD2UnitType eUnitType;
         if (!pUnit2) {
           nUnitGUID = -1;
-          eUnitType = UNIT_COUNT;
+          eUnitType = NUM_UNITTYPE;
         } else {
           nUnitGUID = UnitGetId(pUnit2);
           eUnitType = UnitGetType(pUnit2);
@@ -987,7 +987,7 @@ static void __stdcall sPickingGold(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Un
 
 // 1.14d mac: 001b75f8
 static void __stdcall sGetItemPageForUnit(int32_t nUpdateType, D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
-    D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UnitGetRoom(pUnit2), !pUnit2 ? UNIT_COUNT : UnitGetType(pUnit2), !pUnit2 ? -1 : UnitGetId(pUnit2));
+    D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UnitGetRoom(pUnit2), !pUnit2 ? NUM_UNITTYPE : UnitGetType(pUnit2), !pUnit2 ? -1 : UnitGetId(pUnit2));
     D2Common::ITEMS::Items::SetItemDataPage(pUnit2, INVPAGE_None);
     if (pUnit2) {
       pUnit2->eUnitFlags |= UNITFLAG_SENDREFRESHMSG;
@@ -1440,7 +1440,7 @@ BOOL __stdcall CheckAutoStack(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStr
           sUpdateBookSkillQuantity(nSrcQty, pUnit, pDstBook);
           pRoom = D2Common::Units::UnitGetRoom(pUnit2);
           if (pRoom) {
-            D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, !pUnit2 ? UNIT_COUNT : UnitGetType(pUnit2), !pUnit2 ? -1 : UnitGetId(pUnit2));
+            D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, !pUnit2 ? NUM_UNITTYPE : UnitGetType(pUnit2), !pUnit2 ? -1 : UnitGetId(pUnit2));
             D2Common::Units::RemoveCollisionVector(pUnit2);
             D2Common::Unit::RemoveUnitFromRoom(pUnit2);
           }
@@ -3463,7 +3463,7 @@ static BOOL __stdcall sPlaceItemInInventoryPage(::SGAMEDATA * pGame, int32_t bRe
           if (bRemoveFromRoom) {
             pRoom = D2Common::Units::UnitGetRoom(pUnit2);
             if (pRoom) {
-              D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, !pUnit2 ? UNIT_COUNT : UnitGetType(pUnit2), !pUnit2 ? -1 : UnitGetId(pUnit2));
+              D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, !pUnit2 ? NUM_UNITTYPE : UnitGetType(pUnit2), !pUnit2 ? -1 : UnitGetId(pUnit2));
               D2Common::Units::RemoveCollisionVector(pUnit2);
               D2Common::Unit::RemoveUnitFromRoom(pUnit2);
             }
@@ -5061,7 +5061,7 @@ BOOL __fastcall PutItemInItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nIt
       D2Common::Stats::StatsEx::ItemUpdateStatsAfterSocketing(pSocketable, pContainer);
       D2Common::Units::ChangeAnimMode(pSocketable, 6);
       D2RuneTableStrc* pRuneTable = D2Common::ITEMS::Items::CalcRunewordByItem(pContainer);
-      if (pRuneTable && (pRuneTable->server && pGame->eGameType != GAMETYPE_SINGLEPLAYER || !pRuneTable->server)) {
+      if (pRuneTable && (pRuneTable->server && pGame->eGameType != GT_SINGLE_PLAYER || !pRuneTable->server)) {
         D2Common::ITEMS::ItemMods::RollRunewordMostlikely(pContainer, pSocketable, 0);
         Items::Drop::RefreshDurability(pGame, pContainer);
         Items::Drop::RefreshQuantity(pGame, pContainer);

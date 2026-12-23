@@ -468,14 +468,14 @@ int32_t __fastcall GetPalShiftIndex(D2UnitStrc * pUnit) {
     return nLine;
 }
 
-// Tests whether screen point (nClickX, nClickY) falls within the clickable bounding box of a warp unit. Fetches the room's shadow/bounds data, transforms the warp's map position to screen coords, and returns 1 if the point is inside the bounds rectangle defined by pShadowBounds[1..4]. Halts fatally if called on a non-UNIT_WARP unit.
+// Tests whether screen point (nClickX, nClickY) falls within the clickable bounding box of a warp unit. Fetches the room's shadow/bounds data, transforms the warp's map position to screen coords, and returns 1 if the point is inside the bounds rectangle defined by pShadowBounds[1..4]. Halts fatally if called on a non-UNIT_ROOMTILE unit.
 // 1.14d mac: 000fe78a
 BOOL __fastcall WarpIsPointInClickArea(D2UnitStrc * pUnit, int32_t nClickX, int32_t nClickY) {
     int nAreaLeft;
     int nAreaTop;
     int nPosY;
     int32_t nPosX;
-    if (UnitGetType(pUnit) != UNIT_WARP) {
+    if (UnitGetType(pUnit) != UNIT_ROOMTILE) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x58b);
       exit(-1);
     }
@@ -631,7 +631,7 @@ static uint32_t __stdcall sSkillExecuteSelectProc(D2UnitStrc * pUnit, eD2Skills 
 // pTargetUnit is the hovered unit (HitTestScreen sets ESI from it at 00466913) and must be a monster (dwUnitType == 1 at 00464316); pUnit is the player whose left then right skill's SelectProc is tried.
 // @sourcefile .\UNIT\CUnit.cpp
 static uint32_t sSkillCheckActiveSkillSelectProc(D2UnitStrc * pUnit, D2UnitStrc * pTargetUnit) {
-    if ((pTargetUnit ? UnitGetType(pTargetUnit) : UNIT_COUNT) != UNIT_MONSTER) {
+    if ((pTargetUnit ? UnitGetType(pTargetUnit) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return 0;
     }
 
@@ -1042,11 +1042,11 @@ static D2UnitStrc * sIterateUntilWarp(int * pUnit) {
       if (!(D2UnitStrc*)pUnit) {
         return nullptr;
       }
-      if (((D2UnitStrc*)pUnit)->eUnitType == UNIT_WARP) {
+      if (((D2UnitStrc*)pUnit)->eType == UNIT_ROOMTILE) {
         break;
       }
 
-      pUnit = (int*)((D2UnitStrc*)pUnit)->pRoomNext;
+      pUnit = (int*)((D2UnitStrc*)pUnit)->ptRoomNext;
     }
 
     return (D2UnitStrc*)pUnit;
@@ -1132,7 +1132,7 @@ uint16_t * __fastcall GetName(D2UnitStrc * pUnit) {
       }
       case UNIT_PLAYER:
       case UNIT_MISSILE:
-      case UNIT_WARP:
+      case UNIT_ROOMTILE:
         return nullptr;
       case UNIT_ITEM: {
         const uint32_t nClassId = UnitGetClass(pUnit); // steer-ok: the asm keeps the class id in esi (a named local), not a scratch register
@@ -1273,7 +1273,7 @@ using ::D2Common::Units::GetGUIDInline;
 // 1.14d mac: 000ff2f2
 uint32_t __fastcall SkillIsTargetOwnedPet(D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
     BOOL bHasPetSkill = FALSE;
-    if (!pUnit || !pTarget || GetTypeInline(pUnit) != UNIT_PLAYER && pTarget->eUnitType != UNIT_MONSTER) {
+    if (!pUnit || !pTarget || GetTypeInline(pUnit) != UNIT_PLAYER && pTarget->eType != UNIT_MONSTER) {
       return 0;
     }
 
@@ -1296,7 +1296,7 @@ uint32_t __fastcall SkillIsTargetOwnedPet(D2UnitStrc * pUnit, D2UnitStrc * pTarg
       return 0;
     }
 
-    DWORD nOwnerGUID = GAME::RosterPets::GetRosterOwnerGUID(pTarget->nUnitGUID); // steer-ok: the original calls GetRosterOwnerGUID before it reads the unit GUID
+    DWORD nOwnerGUID = GAME::RosterPets::GetRosterOwnerGUID(pTarget->dwId); // steer-ok: the original calls GetRosterOwnerGUID before it reads the unit GUID
     return nOwnerGUID == GetGUIDInline(pUnit);
 }
 // Returns 1 if pUnit has an allied-targeting skill (flags4 bit 2 set in skills.txt) equipped in either hand AND the skill target (pnSkillParams[3]) is in the same party/owned-by the caster. Returns 0 for non-player units unless pnSkillParams[1] matches. Used by skill targeting logic to allow friendly-fire bypass.
@@ -1308,7 +1308,7 @@ uint32_t __fastcall SkillIsTargetAlliedUnit(D2UnitStrc * pUnit, D2UnitStrc * pTa
     if (!pUnit || !pTarget) {
       return 0;
     }
-    if (GetTypeInline(pUnit) != UNIT_PLAYER && pTarget->eUnitType != UNIT_PLAYER && pTarget->eUnitType != UNIT_MONSTER) {
+    if (GetTypeInline(pUnit) != UNIT_PLAYER && pTarget->eType != UNIT_PLAYER && pTarget->eType != UNIT_MONSTER) {
       return 0;
     }
 
@@ -1333,8 +1333,8 @@ uint32_t __fastcall SkillIsTargetAlliedUnit(D2UnitStrc * pUnit, D2UnitStrc * pTa
       return 0;
     }
 
-    DWORD nRosterGUID = pTarget->nUnitGUID;
-    if (pTarget->eUnitType == UNIT_MONSTER) {
+    DWORD nRosterGUID = pTarget->dwId;
+    if (pTarget->eType == UNIT_MONSTER) {
       nRosterGUID = GAME::RosterPets::GetRosterOwnerGUID(nRosterGUID);
       if (nRosterGUID == -1) {
         return 0;
@@ -1348,12 +1348,12 @@ uint32_t __fastcall SkillIsTargetAlliedUnit(D2UnitStrc * pUnit, D2UnitStrc * pTa
 // Single-player only (halts otherwise): copies an incoming server-authoritative dynamic path snapshot onto the corresponding local client unit's path. Resolves the local unit by type/GUID via QServerFindUnitInFirstActiveGame, then bulk-copies coords, screen pos, path points, target/prev/saved targets, velocity/acceleration, distance, direction vectors and the 0x20 path flags from the local path into the server-path buffer (pServerPath), fixing up the room via DungeonFindRoomGame + GetCollisionTypeAt if the tile changed. Then reconciles animation mode (Neutral/Walk/Run/Town* transitions, town-awareness) and skill-cast flags between the two paths and triggers a unit update. Clears the path's 0x2000 flag on exit. Effectively the SP-loopback bridge keeping client and 'server' unit paths in sync.
 // 1.14d mac: 000fe176
 void __fastcall SyncPathFromServer(D2UnitStrc * pUnit) {
-    if (geGameType != GAMETYPE_SINGLEPLAYER) {
+    if (geGameType != GT_SINGLE_PLAYER) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xbaa);
       exit(-1);
     }
 
-    eD2UnitType eUnitType = !pUnit ? UNIT_COUNT : UnitGetType(pUnit);
+    eD2UnitType eUnitType = !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit);
     DWORD nUnitGUID = !pUnit ? -1 : UnitGetId(pUnit);
     D2UnitStrc* pServerUnit = D2Game::QServerFindUnitInFirstActiveGame(eUnitType, nUnitGUID);
     if (!pServerUnit) {
@@ -1805,7 +1805,7 @@ static void sFreeAny(D2UnitStrc * pUnit) {
       case UNIT_MISSILE:
         Missile::FreeClientMissile(pUnit);
       break;
-      case UNIT_WARP:
+      case UNIT_ROOMTILE:
         RemoveWarpFromRoom(pUnit);
       D2Common::Units::FreeStaticPath(pUnit);
     }
@@ -1827,7 +1827,7 @@ static void sFreeAny(D2UnitStrc * pUnit) {
 // 1.14d mac: 000fdc2f
 void __stdcall FreeAllUnits() {
     // Static local variables (originally global data)
-    static eD2UnitType gFreeUnitsOrder[6] = { UNIT_MONSTER, UNIT_PLAYER, UNIT_OBJECT, UNIT_MISSILE, UNIT_ITEM, UNIT_WARP }; D2_STATIC_GUARD(gFreeUnitsOrder, "D2Client::UNIT::CUnit::FreeAllUnits::gFreeUnitsOrder");
+    static eD2UnitType gFreeUnitsOrder[6] = { UNIT_MONSTER, UNIT_PLAYER, UNIT_OBJECT, UNIT_MISSILE, UNIT_ITEM, UNIT_ROOMTILE }; D2_STATIC_GUARD(gFreeUnitsOrder, "D2Client::UNIT::CUnit::FreeAllUnits::gFreeUnitsOrder");
 
     int nTableOffset;
     int nBucket;
@@ -1917,7 +1917,7 @@ void __stdcall UpdateUnitGfxState() {
     sIterateHashTableWithCallback(ClientSideUnitHashTables[1], (fnUnitIterCallback)ClearChangedStatFlagsThunk);
     sIterateHashTableWithCallback(ServerSideUnitHashTables[4], (fnUnitIterCallback)ClearChangedStatFlagsThunk);
     sIterateHashTableWithCallback(ServerSideUnitHashTables[0], (fnUnitIterCallback)ClearChangedStatFlagsThunk);
-    if (geGameType != GAMETYPE_SINGLEPLAYER) {
+    if (geGameType != GT_SINGLE_PLAYER) {
       return;
     }
 
@@ -1976,18 +1976,18 @@ uint32_t __fastcall CanInteractWith(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
     eD2UnitType eUnitType1;
     DWORD nUnitGUID1;
     if (!pUnit) {
-      eUnitType1 = UNIT_COUNT;
+      eUnitType1 = NUM_UNITTYPE;
       nUnitGUID1 = -1;
     } else {
       eUnitType1 = UnitGetType(pUnit);
       nUnitGUID1 = UnitGetId(pUnit);
     }
 
-    eD2UnitType eUnitType2 = !pUnit2 ? UNIT_COUNT : UnitGetType(pUnit2);
+    eD2UnitType eUnitType2 = !pUnit2 ? NUM_UNITTYPE : UnitGetType(pUnit2);
     DWORD nUnitGUID2 = !pUnit2 ? -1 : UnitGetId(pUnit2);
     if (D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Units::UnitGetRoom(pUnit))) {
       // codegen-chosen: the dead test is IsActive's body expanded in place, as the original does here
-      if ((!pUnit2 ? UNIT_COUNT : UnitGetType(pUnit2)) == UNIT_PLAYER && CUNIT_IsActiveInline(pUnit2) && !GAME::Roster::CheckPlayerCanLoot(nUnitGUID1, UnitGetId(pUnit2))) {
+      if ((!pUnit2 ? NUM_UNITTYPE : UnitGetType(pUnit2)) == UNIT_PLAYER && CUNIT_IsActiveInline(pUnit2) && !GAME::Roster::CheckPlayerCanLoot(nUnitGUID1, UnitGetId(pUnit2))) {
         return 0;
       }
 
@@ -2145,9 +2145,9 @@ static D2UnitStrc * __stdcall sInitCommonData(D2UnitStrc * pUnit, int32_t nUnitG
       }
     }
 
-    pUnit->eUnitType = eUnitType;
+    pUnit->eType = eUnitType;
     pUnit->nClassId = nClassId;
-    pUnit->nUnitGUID = nUnitGUID;
+    pUnit->dwId = nUnitGUID;
     pUnit->dwTickCount = 0;
     pUnit->pMemory = 0;
     if (nX || nY) {
@@ -2186,7 +2186,7 @@ static D2UnitStrc * __stdcall sInitCommonData(D2UnitStrc * pUnit, int32_t nUnitG
       case UNIT_MISSILE:
         Missile::InitMissileUnit(pUnit, pRoom, nX, nY, nClassId);
         break;
-      case UNIT_WARP:
+      case UNIT_ROOMTILE:
         D2Common::Units::AllocStaticPath(pUnit);
         pUnit->eUnitFlags |= UNITFLAG_DRAWSHADOW | UNITFLAG_TARGETABLE;
         D2Common::Units::InitStaticPath(pUnit, pRoom, nX, nY);
@@ -2195,7 +2195,7 @@ static D2UnitStrc * __stdcall sInitCommonData(D2UnitStrc * pUnit, int32_t nUnitG
         break;
     }
 
-    if (eUnitType != UNIT_WARP) {
+    if (eUnitType != UNIT_ROOMTILE) {
       GAME::Wall2::InitUnitGfx(pUnit);
       if (eUnitType == UNIT_PLAYER || eUnitType == UNIT_MONSTER) {
         D2Common::Units::UpdateAnimSpeed(pUnit, ".\\UNIT\\CUnit.cpp", 0x21d);
@@ -2244,8 +2244,8 @@ D2UnitStrc * __fastcall CreatePlayer(int32_t nUnitGuid, int32_t nClassId, int32_
     }
 
     pUnit->nClassId = nClassId;
-    pUnit->eUnitType = UNIT_PLAYER;
-    pUnit->nUnitGUID = nUnitGuid;
+    pUnit->eType = UNIT_PLAYER;
+    pUnit->dwId = nUnitGuid;
     pUnit->dwTickCount = 0;
     pUnit->pMemory = 0;
     if (nX || nY) {
@@ -2333,9 +2333,9 @@ D2UnitStrc * __fastcall CreateMonster(D2CreateMonsterUnitStrc * pCreateData, uin
 
     const int32_t nX = pCreateData->nX;
     const int32_t nY = pCreateData->nY;
-    pUnit->eUnitType = UNIT_MONSTER;
+    pUnit->eType = UNIT_MONSTER;
     pUnit->nClassId = pCreateData->nMonstatId;
-    pUnit->nUnitGUID = pCreateData->nUnitGUID;
+    pUnit->dwId = pCreateData->nUnitGUID;
     pUnit->pMemory = 0;
     pUnit->dwTickCount = 0;
     ROOM* pRoom = FindRoom(nX, nY);
@@ -2588,7 +2588,7 @@ uint32_t __fastcall HitTestScreen(D2UnitStrc * pUnit, int32_t nClickX, int32_t n
           return 0;
         }
         break;
-      case UNIT_WARP:
+      case UNIT_ROOMTILE:
         return WarpIsPointInClickArea(pUnit, nClickX, nClickY);
     }
 

@@ -243,7 +243,7 @@ TEST_CASE("skills3: SetStateWithCurse lasts Param2 per level and adds Param1 plu
     D2StatListExStrc * pList = StatsEx::GetStatsByState(pSkeleton, STATE_fetishaura);
     REQUIRE(pList != nullptr);
     CHECK(StatsEx::GetExpireFrame(pList) == (int)pGame->dwGameFrame + nDuration);
-    CHECK(StatsEx::GetOwnerGUID(pList) == (int32_t)pUnit->nUnitGUID);
+    CHECK(StatsEx::GetOwnerGUID(pList) == (int32_t)pUnit->dwId);
     CHECK(StatsEx::GetOwnerType(pList) == UNIT_PLAYER);
     CHECK(Stat(pSkeleton, UNITSTAT_attackrate) == nRateBefore + nValue);
     // The same skill and level again only moves the expiry; a lower level is refused.
@@ -306,7 +306,7 @@ TEST_CASE("skills3: CreateTimedAuraStatList puts the state on the target for the
     D2StatListExStrc * pEx = StatsEx::GetStatsByState(pSkeleton, STATE_might);
     REQUIRE(pEx != nullptr);
     CHECK(StatsEx::GetExpireFrame(pEx) == (int)pGame->dwGameFrame + nLength);
-    CHECK(StatsEx::GetOwnerGUID(pEx) == (int32_t)pUnit->nUnitGUID);
+    CHECK(StatsEx::GetOwnerGUID(pEx) == (int32_t)pUnit->dwId);
     CHECK(SkSrv::CreateTimedAuraStatList(pGame, pUnit, pSkeleton, STATE_might, (eD2Skills)SkillCount(), 1) == nullptr);
     d2game_units::Tick(nLength + 2);
     CHECK_FALSE(HasState(pSkeleton, STATE_might));
@@ -314,7 +314,7 @@ TEST_CASE("skills3: CreateTimedAuraStatList puts the state on the target for the
 
 namespace d2game_skills3_state {
 BOOL __fastcall OnlyMonsters(::SGAMEDATA *, D2UnitStrc * pUnit) {
-    return pUnit && pUnit->eUnitType == UNIT_MONSTER;
+    return pUnit && pUnit->eType == UNIT_MONSTER;
 }
 }  // namespace d2game_skills3_state
 

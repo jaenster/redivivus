@@ -45,7 +45,7 @@ void __fastcall SetGfxSequenceData(struct D2UnitStrc * pUnit, DWORD dwCofDataFla
 int32_t __fastcall GetGfxSequenceData(struct D2UnitStrc * pUnit);
 void __fastcall SetPalShiftIndex(struct D2UnitStrc * pUnit, int32_t nPalShiftIndex);
 int32_t __fastcall GetPalShiftIndex(struct D2UnitStrc * pUnit);
-// Tests whether screen point (nClickX, nClickY) falls within the clickable bounding box of a warp unit. Fetches the room's shadow/bounds data, transforms the warp's map position to screen coords, and returns 1 if the point is inside the bounds rectangle defined by pShadowBounds[1..4]. Halts fatally if called on a non-UNIT_WARP unit.
+// Tests whether screen point (nClickX, nClickY) falls within the clickable bounding box of a warp unit. Fetches the room's shadow/bounds data, transforms the warp's map position to screen coords, and returns 1 if the point is inside the bounds rectangle defined by pShadowBounds[1..4]. Halts fatally if called on a non-UNIT_ROOMTILE unit.
 BOOL __fastcall WarpIsPointInClickArea(struct D2UnitStrc * pUnit, int32_t nClickX, int32_t nClickY);
 uint32_t __fastcall IsSelected(struct D2UnitStrc * pUnit);
 // TRUE when pUnit->eUnitType is UNIT_PLAYER or UNIT_MONSTER; halts (CUnit.cpp line 1939) on NULL.

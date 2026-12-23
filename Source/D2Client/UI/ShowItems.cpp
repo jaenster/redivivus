@@ -236,7 +236,7 @@ void __stdcall DrawAltItems() {
     gItemDrawFlags = 0;
     BOOL bFoundMatch = FALSE;
     for (uint32_t nRoomIndex = 0; nRoomIndex < nRoomCount; nRoomIndex++) {
-      for (D2UnitStrc* pItem = pRoomList[nRoomIndex]->pUnitList; pItem; pItem = pItem->pRoomNext) {
+      for (D2UnitStrc* pItem = pRoomList[nRoomIndex]->pUnitList; pItem; pItem = pItem->ptRoomNext) {
         if (!FlagBit_D2UnitStrc_eUnitFlagsEx_7(pItem) || UnitGetType(pItem) != UNIT_ITEM || gItemDrawFlags >= 0x20) {
           continue;
         }

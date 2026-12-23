@@ -88,16 +88,16 @@ void __fastcall SetTextFromAnsi(::D2WinTextBox * pTextBox, char * szText, int32_
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Win)
 // @sourcefile .\Src\D2WinTextBox.cpp
 int __fastcall SetLineCellTextW(::D2WinTextBox * pnTextBox, uint16_t * wszText, int32_t nRow, int32_t nCol);
-// Sets the active state of a text box and of its scrollbar (+0x90) via SetControlActive; halts (D2WinTextBox.cpp lines 800/801, hChild) on NULL or a non-FORM_TextBox control.
+// Sets the active state of a text box and of its scrollbar (+0x90) via SetControlActive; halts (D2WinTextBox.cpp lines 800/801, hChild) on NULL or a non-D2WIN_TEXTBOX control.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 void __fastcall SetActive(::D2WinTextBox * pTextBox, BOOL bActive);
 // Body is only the halt at D2WinTextBox.cpp line 814.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 void __stdcall Unknown1();
-// Returns GetMaxValue of the text box's scrollbar; halts (lines 1400/1401) on NULL or a non-FORM_TextBox control.
+// Returns GetMaxValue of the text box's scrollbar; halts (lines 1400/1401) on NULL or a non-D2WIN_TEXTBOX control.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 int __fastcall GetScrollbarMaxValue(::D2WinTextBox * pTextBox);
-// Returns GetStyle of the text box's scrollbar; halts (D2WinTextBox.cpp lines 1470/1471, hChild) on NULL or a non-FORM_TextBox control.
+// Returns GetStyle of the text box's scrollbar; halts (D2WinTextBox.cpp lines 1470/1471, hChild) on NULL or a non-D2WIN_TEXTBOX control.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 int __fastcall GetScrollbarStyle(::D2WinTextBox * pTextBox);
 BOOL __fastcall FormsFreeD2WinTextBox(::D2WinTextBox * pWinTextBox);

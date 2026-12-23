@@ -175,7 +175,7 @@ private:
         std::vector<uint32_t> a;
         for (int i = 0; i < 128; i++) {
             for (D2UnitStrc * p = mpGame->pUnitList[UNIT_MONSTER][i]; p; p = p->pListNext) {
-                a.push_back(p->nUnitGUID);
+                a.push_back(p->dwId);
             }
         }
         return a;

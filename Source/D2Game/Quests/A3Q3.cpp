@@ -877,7 +877,7 @@ uint8_t __fastcall QuestUpdate(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData
           uint32_t nAdjacentCount;
           D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pSpawnRoom, &ppAdjacentRooms, (int*)&nAdjacentCount);
           for (uint32_t nRoomIdx = 0; nRoomIdx < nAdjacentCount; ++nRoomIdx) {
-            for (D2UnitStrc* pIterUnit = ppAdjacentRooms[nRoomIdx]->pUnitList; pIterUnit; pIterUnit = pIterUnit->pRoomNext) {
+            for (D2UnitStrc* pIterUnit = ppAdjacentRooms[nRoomIdx]->pUnitList; pIterUnit; pIterUnit = pIterUnit->ptRoomNext) {
               if (GetTypeInline(pIterUnit) == UNIT_PLAYER) {
                 sSpawnUniqueSerpent(pGame, pSpawnRoom, pQuestSpecific);
                 pQuestData->sStateFunctions.fpQuestStateHandler[8] = MonsterKilledCallback;

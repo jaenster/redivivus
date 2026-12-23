@@ -46,7 +46,7 @@ extern void (*gpfnStaleReadHook)(const char * szField, const char * szReader, co
     do {                                                                                                               \
         const D2DynamicPathStrc * pStalePath_ = (pPath);                                                               \
         if (::D2Common::gpfnStaleReadHook && pStalePath_ && pStalePath_->pTargetUnit) {                                \
-            ::D2Common::gpfnStaleReadHook("D2DynamicPathStrc.pTargetUnit", (szReader), (const void *)pStalePath_->pOwner, \
+            ::D2Common::gpfnStaleReadHook("D2DynamicPathStrc.pTargetUnit", (szReader), (const void *)pStalePath_->hUnit, \
                 (const void * const *)&pStalePath_->pTargetUnit, (uint32_t)pStalePath_->eTargetType,                   \
                 (uint32_t)pStalePath_->nTargetGUID);                                                                   \
         }                                                                                                              \

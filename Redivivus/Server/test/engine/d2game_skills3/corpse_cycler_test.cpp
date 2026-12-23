@@ -84,12 +84,12 @@ void RunCycler(const CyclerCase & c, const char * szName) {
     CHECK(HasState(pCorpse, STATE_corpse_noselect));
     D2UnitStrc * pMissile = nullptr;
     for (D2UnitStrc * p : d2game_units::UnitsOfType(UNIT_MISSILE)) {
-        if (!tBefore.count(std::make_pair((int)UNIT_MISSILE, (uint32_t)p->nUnitGUID)) && (int)p->nClassId == nMissile) {
+        if (!tBefore.count(std::make_pair((int)UNIT_MISSILE, (uint32_t)p->dwId)) && (int)p->nClassId == nMissile) {
             pMissile = p;
         }
     }
     REQUIRE(pMissile != nullptr);
-    CHECK(pMissile->nOwnerGUID == pDruid->nUnitGUID);
+    CHECK(pMissile->nOwnerGUID == pDruid->dwId);
     CHECK((int)D2Common::Units::Missile::GetSkillId(pMissile) == c.nCyclerSkill);
     CHECK(D2Common::Units::Missile::GetLevel(pMissile) == nLevel);
     // A marked corpse is not eaten twice.
@@ -109,7 +109,7 @@ void RunCycler(const CyclerCase & c, const char * szName) {
     REQUIRE(pMis->Param1 > 0);
     // No mana regeneration meanwhile (STATE_nomanaregen), so the gift is all that changes.
     D2Common::DATATBLS::ItemStats::SetState(pDruid, STATE_nomanaregen, 1);
-    const uint32_t nGuid = pMissile->nUnitGUID;
+    const uint32_t nGuid = pMissile->dwId;
     for (int i = 0; i < 80; i++) {
         D2UnitStrc * p = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MISSILE, nGuid);
         if (!p || D2Common::Units::Missile::GetRemainingFrames(p) > pMis->Param1) {

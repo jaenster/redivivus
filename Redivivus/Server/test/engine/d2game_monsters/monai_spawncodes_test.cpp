@@ -75,7 +75,7 @@ struct Code {
     int NewMonsters() {
         int n = 0;
         for (D2UnitStrc * p : UnitsOfType(UNIT_MONSTER)) {
-            n += tScope.tBefore.count(std::make_pair((int)UNIT_MONSTER, p->nUnitGUID)) ? 0 : 1;
+            n += tScope.tBefore.count(std::make_pair((int)UNIT_MONSTER, p->dwId)) ? 0 : 1;
         }
         return n;
     }

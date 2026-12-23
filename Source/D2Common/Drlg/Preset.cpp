@@ -1094,7 +1094,7 @@ static void sFreePresetRoomGrids(D2RoomExStrc * pRoomExData, D2PoolManagerStrc *
 // 1.14d mac: 0015f2c3
 void __fastcall FreeRoomExDataPresetArea(D2RoomExStrc * pRoomEx) {
     D2DrlgPresetRoomStrc* pMemoryToFree = pRoomEx->pRoomExData.pRoomExDataPreset;
-    D2PoolManagerStrc* pMemory = pRoomEx->pLevel->pDrlg->pMemoryPool;
+    D2PoolManagerStrc* pMemory = pRoomEx->ptDrlgLevel->pDrlg->pMemoryPool;
     if (!pMemoryToFree) {
       return;
     }
@@ -1113,13 +1113,13 @@ void __fastcall FreePresetRoomGridsFromRoomEx(D2RoomExStrc * pRoomEx) {
       return;
     }
 
-    sFreePresetRoomGrids(pRoomEx, pRoomEx->pLevel->pDrlg->pMemoryPool);
+    sFreePresetRoomGrids(pRoomEx, pRoomEx->ptDrlgLevel->pDrlg->pMemoryPool);
 }
 
 // @sourcefile .\DRLG\Preset.cpp
 // 1.14d mac: 0015f415
 void __fastcall AllocRoomExDataPresetArea(D2RoomExStrc * pRoomEx) {
-    D2DrlgPresetRoomStrc* pPresetData = D2_NEW_POOL_AT(pRoomEx->pLevel->pDrlg->pMemoryPool, D2DrlgPresetRoomStrc, ".\\DRLG\\Preset.cpp", 0x70f);
+    D2DrlgPresetRoomStrc* pPresetData = D2_NEW_POOL_AT(pRoomEx->ptDrlgLevel->pDrlg->pMemoryPool, D2DrlgPresetRoomStrc, ".\\DRLG\\Preset.cpp", 0x70f);
     memset(pPresetData, 0, sizeof(D2DrlgPresetRoomStrc));
     pRoomEx->pRoomExData.pRoomExDataPreset = pPresetData;
 }
@@ -1200,7 +1200,7 @@ void __fastcall InitGridsFromDS1File(D2RoomExStrc * pRoom) {
     D2DrlgPresetRoomStrc* pPreset = pRoom->pRoomExData.pRoomExDataPreset;
     D2DrlgMapStrc* pMap = pPreset->pMap;
     D2DrlgFileStrc* pFile = pMap->pDrlgFile;
-    D2PoolManagerStrc* pMemory = pRoom->pLevel->pDrlg->pMemoryPool;
+    D2PoolManagerStrc* pMemory = pRoom->ptDrlgLevel->pDrlg->pMemoryPool;
     tCoord.nPosX = pRoom->sCoords.WorldPosition.x - pMap->nRealOffsetX;
     tCoord.nPosY = pRoom->sCoords.WorldPosition.y - pMap->nRealOffsetY;
     tCoord.nWidth = pRoom->sCoords.WorldSize.x + 1;
@@ -1283,7 +1283,7 @@ void __fastcall GetTombStoneTileCoords(D2RoomExStrc * pRoomEx, D2CoordStrc * * p
 void __fastcall InitPresetRoom(D2RoomExStrc * pRoomEx) {
     RoomTile::AllocRoomTileGrid(pRoomEx);
 
-    D2PoolManagerStrc* pMemory = pRoomEx->pLevel->pDrlg->pMemoryPool;
+    D2PoolManagerStrc* pMemory = pRoomEx->ptDrlgLevel->pDrlg->pMemoryPool;
     D2DrlgPresetRoomStrc* pPresetRoom = pRoomEx->pRoomExData.pRoomExDataPreset;
     D2DrlgMapStrc* pMap = pPresetRoom->pMap;
     const int bAnimate = pMap->pTxtLevelPrest->Animate;
@@ -1375,7 +1375,7 @@ void __fastcall InitPresetRoom(D2RoomExStrc * pRoomEx) {
       DrlgGrid::ResetGrid(&tTileInfoGrid);
     }
 
-    if (pRoomEx->pLevel->eD2LevelId == LEVEL_BurialGrounds) {
+    if (pRoomEx->ptDrlgLevel->eLevelId == LEVEL_BurialGrounds) {
       sAllocRoomExDataWorldPointsBurialGrounds(pMemory, pRoomEx);
     }
 }
@@ -1601,7 +1601,7 @@ void __fastcall UpdatePops(D2RoomExStrc * pRoomEx, int32_t nX, int32_t nY, BOOL 
     }
 
     for (i = 0; i < pRoomEx->nDrlgRoomsExNearCount; ++i) {
-      pNearRoomEx = pRoomEx->ppDrlgRoomsExNear[i];
+      pNearRoomEx = pRoomEx->pptVisibleRooms[i];
       if (pNearRoomEx->nPresetType == 2 && pNearRoomEx->pRoom) {
         pNearMap = pNearRoomEx->pRoomExData.pRoomExDataPreset->pMap;
         for (j = 0; j < pNearMap->nPops; ++j) {
@@ -1625,7 +1625,7 @@ void __fastcall UpdatePops(D2RoomExStrc * pRoomEx, int32_t nX, int32_t nY, BOOL 
 
     if (bUpdate) {
       for (i = 0; i < pRoomEx->nDrlgRoomsExNearCount; ++i) {
-        pNearRoomEx = pRoomEx->ppDrlgRoomsExNear[i];
+        pNearRoomEx = pRoomEx->pptVisibleRooms[i];
         if (pNearRoomEx->nPresetType == 2) {
           pNearMap = pNearRoomEx->pRoomExData.pRoomExDataPreset->pMap;
           for (j = 0; j < pNearMap->nPops; ++j) {
@@ -1651,7 +1651,7 @@ void __fastcall InitWithPresetArea(D2DrlgLevelStrc * pLevel) {
     uint32_t nRandomFile;
     D2PoolManagerStrc* t2_c0 = pLevel->pDrlg->pMemoryPool;
     D2DrlgLevelDataPresetArea* pDrlgLevelPresetData = D2_NEW_POOL_AT(t2_c0, D2DrlgLevelDataPresetArea, ".\\DRLG\\Preset.cpp", 0xaf9);
-    D2LvlPrestTxt* pLvlPrest = DATATBLS::LvlTbls::LvlPrestFindLineByLevelId(pLevel->eD2LevelId);
+    D2LvlPrestTxt* pLvlPrest = DATATBLS::LvlTbls::LvlPrestFindLineByLevelId(pLevel->eLevelId);
     if (!pLvlPrest) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xafb);
       exit(-1);
@@ -1789,7 +1789,7 @@ void __fastcall AddPresetUnitToDrlgMap(D2PoolManagerStrc * pMemory, D2DrlgMapStr
 // 1.14d mac: 0015f012
 void __fastcall CreateMonsterPresets(D2RoomExStrc * pRoomEx) {
     D2DrlgMapStrc* pDrlgMap = pRoomEx->pRoomExData.pRoomExDataPreset->pMap;
-    D2DrlgStrc* pDrlgStrc = pRoomEx->pLevel->pDrlg;
+    D2DrlgStrc* pDrlgStrc = pRoomEx->ptDrlgLevel->pDrlg;
     D2PoolManagerStrc* pMemory = pDrlgStrc->pMemoryPool;
     if (!pDrlgMap->pDrlgFile) {
       AllocDrlgFile(&pDrlgMap->pDrlgFile, pDrlgStrc->pDS1MemPool, pDrlgMap->pTxtLevelPrest->File[pDrlgMap->nRandomMapFileSelector]);
@@ -1812,7 +1812,7 @@ void __fastcall CreateMonsterPresets(D2RoomExStrc * pRoomEx) {
         case 5:
         case 6:
         case 7:
-          if (pRoomEx->pLevel->eD2LevelId == 2 && pDrlgMap->nRandomMapFileSelector == 3) {
+          if (pRoomEx->ptDrlgLevel->eLevelId == 2 && pDrlgMap->nRandomMapFileSelector == 3) {
             sCreateMonsterPreset(pMemory, pDrlgMap);
           }
           break;
@@ -1827,7 +1827,7 @@ void __fastcall CreateMonsterPresets(D2RoomExStrc * pRoomEx) {
 static void __stdcall sBuildPresetArea(D2DrlgMapStrc * pDrlgMap, D2DrlgLevelStrc * pLevel, D2DrlgGridStrc * pDrlgGrid, int32_t nFlags, BOOL bSingleRoom) {
     D2DrlgStrc* pDrlg = pLevel->pDrlg;
     D2PoolManagerStrc* pMemoryPool = pDrlg->pMemoryPool;
-    int* pVisArray = DrlgRoom::GetVisArrayFromLevelId(pDrlg, pLevel->eD2LevelId);
+    int* pVisArray = DrlgRoom::GetVisArrayFromLevelId(pDrlg, pLevel->eLevelId);
     int nWarpFlag = 0x10;
     for (int i = 0; i < 8; ++i) {
       if (pVisArray[i] && DrlgWarp::GetWarpDestinationFromArray(pLevel, (uint8_t)i) == -1) {
@@ -2060,7 +2060,7 @@ void __fastcall InitRoomEx(D2DrlgLevelStrc * pLevel) {
     int nVisIndex;
     D2RoomExStrc* pRoomEx;
     D2DrlgLevelDataPresetArea* pPresetData = pLevel->pDrlgLevelData.pDrlgLevelPresetData;
-    D2LvlPrestTxt* pLvlPrest = DATATBLS::LvlTbls::LvlPrestFindLineByLevelId(pLevel->eD2LevelId);
+    D2LvlPrestTxt* pLvlPrest = DATATBLS::LvlTbls::LvlPrestFindLineByLevelId(pLevel->eLevelId);
     D2DrlgMapStrc* pDrlgMap = AllocDrlgMap(pLevel, pLvlPrest->Def, (D2DrlgCoordStrc*)&pLevel->sCoordinatesAndSize, &pLevel->sSeed);
     pPresetData->pDrlgMap = pDrlgMap;
     if (pPresetData->nPickedFile == -1) {
@@ -2070,7 +2070,7 @@ void __fastcall InitRoomEx(D2DrlgLevelStrc * pLevel) {
     }
 
     BuildArea(pLevel, pPresetData->pDrlgMap, 0, 0);
-    eD2LevelId eLevelId = pLevel->eD2LevelId;
+    eD2LevelId eLevelId = pLevel->eLevelId;
     if (eLevelId == LEVEL_LutGholein || eLevelId == LEVEL_ThePandemoniumFortress || eLevelId == LEVEL_Harrogath) {
       fTownAutoMap pfTownAutoMapCallback;
       pfTownAutoMapCallback = pLevel->pDrlg->pfTownAutoMap;

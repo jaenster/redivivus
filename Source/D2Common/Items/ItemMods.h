@@ -98,8 +98,8 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2RepairTypeEntryStrc {
 struct D2SetsTxtFStrc {
     /* 0x00 */ int fcode;
     /* 0x04 */ int fparam;
-    /* 0x08 */ int fmin;
-    /* 0x0C */ int fmax;
+    /* 0x08 */ int nModMin;
+    /* 0x0C */ int nModMax;
 };
 
 #endif // D2_DEFINED_D2SetsTxtFStrc
@@ -286,8 +286,8 @@ int32_t __fastcall PropertyFuncAllSkills(int32_t nType, struct D2UnitStrc * pUni
 // - Formula: Complex skill level calculation + charge packing
 // Property data (pProperty):
 // - fparam: Skill ID (eD2Skills)
-// - fmin: Max charges (negative = formula-based)
-// - fmax: Skill level (0 = ilvl-based, negative = scaling formula)
+// - nModMin: Max charges (negative = formula-based)
+// - nModMax: Skill level (0 = ilvl-based, negative = scaling formula)
 // Skill level calculation:
 // - If level==0: (ilvl - reqLevel) / 4 + 1, clamped to [1, skill_max_level]
 // - If level<0: (ilvl - reqLevel) / abs(level), clamped to [1, skill_max_level]
@@ -317,8 +317,8 @@ int32_t __fastcall PropertyFuncPackedStat(int32_t nType, struct D2UnitStrc * pUn
 // - Target stats: Pairs like (mindamage, maxdamage) or (poisonmindam, poisonmaxdam)
 // - Formula: Two separate values from property.min and property.max
 // Property data (pProperty):
-// - fmin: Minimum value (for min stat)
-// - fmax: Maximum value (for max stat)
+// - nModMin: Minimum value (for min stat)
+// - nModMax: Maximum value (for max stat)
 // Two modes based on eStatCode:
 // MODE 1: Physical damage (eStatCode == UNITSTAT_mindamage)
 // - Applies to weapon damage stats (mindamage/maxdamage pairs)

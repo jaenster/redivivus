@@ -219,7 +219,7 @@ TEST_CASE("units4: the first-active-game lookups read the game QServer hands out
     }
     TestPlayer tP(0, "U4First");
     REQUIRE(tP.Ok());
-    CHECK(D2Game::QServerFindUnitInFirstActiveGame(UNIT_PLAYER, tP.pUnit->nUnitGUID) == tP.pUnit);
+    CHECK(D2Game::QServerFindUnitInFirstActiveGame(UNIT_PLAYER, tP.pUnit->dwId) == tP.pUnit);
     POINT t;
     D2Common::Units::GetCoords(tP.pUnit, &t);
     CHECK(D2Game::QServerFindRoomInFirstActiveGame(0, t.x, t.y) == D2Common::Units::UnitGetRoom(tP.pUnit));

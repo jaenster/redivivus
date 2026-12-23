@@ -76,7 +76,7 @@ D2UnitStrc * FireRow(const Shooter & t, int nRow) {
 std::vector<D2UnitStrc *> NewMissiles(const std::set<std::pair<int, uint32_t>> & tBefore, int nClass) {
     std::vector<D2UnitStrc *> tOut;
     for (D2UnitStrc * p : UnitsOfType(UNIT_MISSILE)) {
-        if (!tBefore.count(std::make_pair((int)UNIT_MISSILE, (uint32_t)p->nUnitGUID)) && (nClass < 0 || (int)p->nClassId == nClass)) {
+        if (!tBefore.count(std::make_pair((int)UNIT_MISSILE, (uint32_t)p->dwId)) && (nClass < 0 || (int)p->nClassId == nClass)) {
             tOut.push_back(p);
         }
     }
@@ -339,7 +339,7 @@ TEST_CASE("d2game items2: the tower chest spawner breaks its chest and then drop
     // 30 % 8 != 0: no gold yet; the basic do-function took the frame to 29.
     int nGoldMade = 0;
     for (D2UnitStrc * p : UnitsOfType(UNIT_ITEM)) {
-        nGoldMade += !tBefore.count(std::make_pair((int)UNIT_ITEM, (uint32_t)p->nUnitGUID)) && (int32_t)p->nClassId == nGold ? 1 : 0;
+        nGoldMade += !tBefore.count(std::make_pair((int)UNIT_ITEM, (uint32_t)p->dwId)) && (int32_t)p->nClassId == nGold ? 1 : 0;
     }
     CHECK(nGoldMade == 0);
     CHECK(D2Common::Units::Missile::GetCurrentFrame(pMissile) == 29);
@@ -351,7 +351,7 @@ TEST_CASE("d2game items2: the tower chest spawner breaks its chest and then drop
     MMode::SrvDoFuncTowerChestSpawner(t.pGame, pMissile);
     std::vector<D2UnitStrc *> tPiles;
     for (D2UnitStrc * p : UnitsOfType(UNIT_ITEM)) {
-        if (!tBefore.count(std::make_pair((int)UNIT_ITEM, (uint32_t)p->nUnitGUID)) && (int32_t)p->nClassId == nGold) {
+        if (!tBefore.count(std::make_pair((int)UNIT_ITEM, (uint32_t)p->dwId)) && (int32_t)p->nClassId == nGold) {
             tPiles.push_back(p);
         }
     }
@@ -367,7 +367,7 @@ TEST_CASE("d2game items2: the tower chest spawner breaks its chest and then drop
     MMode::SrvDoFuncTowerChestSpawner(t.pGame, pMissile);
     int nAfter = 0;
     for (D2UnitStrc * p : UnitsOfType(UNIT_ITEM)) {
-        nAfter += !tBefore.count(std::make_pair((int)UNIT_ITEM, (uint32_t)p->nUnitGUID)) && (int32_t)p->nClassId == nGold ? 1 : 0;
+        nAfter += !tBefore.count(std::make_pair((int)UNIT_ITEM, (uint32_t)p->dwId)) && (int32_t)p->nClassId == nGold ? 1 : 0;
     }
     CHECK(nAfter == 1);
     CHECK(MMode::SrvDoFuncTowerChestSpawner(t.pGame, nullptr) == 2);

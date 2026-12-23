@@ -795,7 +795,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DrlgActStrc {
 #ifndef D2_DEFINED_D2DrlgActWarpsInfoStrc
 #define D2_DEFINED_D2DrlgActWarpsInfoStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2DrlgActWarpsInfoStrc {
-    /* 0x00 */ eD2LevelId nLevelId;
+    /* 0x00 */ eD2LevelId eLevelId;
     /* 0x04 */ eD2LevelId nTargetArea[8];
     /* 0x24 */ int nWarpId[8];
     /* 0x44 */ struct D2DrlgActWarpsInfoStrc * pNext;
@@ -1046,11 +1046,11 @@ struct D2DrlgLevelStrc {
     /* 0x1B0 */ struct D2DrlgMapStrc * pDrlgMapFirst; // Head of linked list of DrlgMap entries for this level
     /* 0x1B4 */ struct D2DrlgStrc * pDrlg;
     /* 0x1B8 */ uint32_t nSpecialPresetCellCount;
-    /* 0x1BC */ void * pAutomapEx;
+    /* 0x1BC */ void * pnJungleDefs;
     /* 0x1C0 */ int nLevelType;
     /* 0x1C4 */ D2SeedStrc sSeed;
     /* 0x1CC */ struct D2DrlgLevelLinkNodeStrc * pLevelLinkNodeFirst; // Head of linked list of level link nodes. Freed in sFreeLevelSubStructs (Drlg.cpp line 0xC5). Node has pNext at +0xC.
-    /* 0x1D0 */ int eD2LevelId;
+    /* 0x1D0 */ int eLevelId;
     /* 0x1D4 */ int dwInactiveFrames;
     /* 0x1D8 */ int nSpawnPointCount;
     /* 0x1DC */ int nLastRoomExCoordsIndex;
@@ -1225,7 +1225,7 @@ struct D2DrlgRoomTilesStrc {
 struct D2RoomExStrc {
     /* 0x00 */ struct D2DrlgOrthStrc * pOrth; // struct D2DrlgOrthStrc* - linked list of orthogonal room connections
     /* 0x04 */ int nSeed; // Initial seed value
-    /* 0x08 */ struct D2RoomExStrc * * ppDrlgRoomsExNear; // struct D2RoomExStrc** - array of near room pointers
+    /* 0x08 */ struct D2RoomExStrc * * pptVisibleRooms; // struct D2RoomExStrc** - array of near room pointers
     /* 0x0C */ uint16_t awRoomsInList[4]; // Max near rooms array capacity
     /* 0x14 */ D2SeedStrc sSeed; // Room seed (nSeedLow + nSeedHigh)
     /* 0x1C */ struct D2RoomExStrc * pStatusNext; // Forward link in activation priority doubly-linked list
@@ -1243,7 +1243,7 @@ struct D2RoomExStrc {
     /* 0x4C */ struct D2DrlgRoomExRoomTileNodeStrc * pRoomTileNodes; // warp tile nodes (D2DrlgRoomExRoomTileNodeStrc, 0x18 each), linked via pRoomTileNext; sAllocRoomTile pushes, FreeDrlgRoomTile frees
     /* 0x50 */ int nDT1Mask; // Bitmask of DT1 tile files to load
     /* 0x54 */ struct D2DrlgTileGridStrc * pRoomTiles; // Room tile data - holds walls/floors/shadows tile arrays
-    /* 0x58 */ struct D2DrlgLevelStrc * pLevel; // Parent level
+    /* 0x58 */ struct D2DrlgLevelStrc * ptDrlgLevel; // Parent level
     /* 0x5C */ struct D2PresetUnitStrc * pPresetUnit; // Linked list head of preset units (monsters/objects/items)
     /* 0x60 */ int dwOtherFlags; // Secondary flags field
     /* 0x64 */ struct D2DrlgCoordListStrc * pDrlgCoordList; // Logical room info / coord regions
@@ -1385,7 +1385,7 @@ struct D2DynamicPathStrc {
     /* 0x024 */ int nPathPointIndex; // Current index in PathPoints array
     /* 0x028 */ int dwPathPoints; // Number of path points (max 77)
     /* 0x02C */ struct D2DynamicPathStrc * pServerPath; // Server-authoritative path copy synced by SyncPathFromServer
-    /* 0x030 */ struct D2UnitStrc * pOwner; // Unit that owns this path
+    /* 0x030 */ struct D2UnitStrc * hUnit; // Unit that owns this path
     /* 0x034 */ int nFlags; // eD2DynamicPathFlags bitmask
     /* 0x038 */ int nSavedPathPoints; // Saved path point count, cleared during recalc
     /* 0x03C */ int ePathType; // eD2PathTypes - current path type
@@ -3115,7 +3115,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2PresetUnitStrc {
     /* 0x08 */ int nPosX; // X position in world coordinates (sub-tile units)
     /* 0x0C */ struct D2PresetUnitStrc * pPresetUnitNext; // Next preset unit in linked list
     /* 0x10 */ struct D2MapAIStrc * pMapAI; // path points: {nSize, D2PathPosStrc[nSize]}; ParsePresetsOfDrlgFile fills it, CopyMapAI deep-copies it
-    /* 0x14 */ eD2UnitType eType; // Unit type (UNIT_MONSTER=1, UNIT_OBJECT=2, UNIT_ITEM=4, UNIT_WARP=5)
+    /* 0x14 */ eD2UnitType eType; // Unit type (UNIT_MONSTER=1, UNIT_OBJECT=2, UNIT_ITEM=4, UNIT_ROOMTILE=5)
     /* 0x18 */ int nPosY; // Y position in world coordinates (sub-tile units)
     /* 0x1C */ int nFlags; // Flags bitmask (bit 0 = auto-generated object)
 }; D2_PACKED_END
@@ -3196,7 +3196,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2RoomCoordListStrc {
 #pragma pack(push, 1)
 struct ROOM {
     /* 0x00 */ struct ROOM * * ppRoomList; // Array of adjacent/near active rooms
-    /* 0x04 */ uint32_t nClientsMax; // Capacity of pClients array
+    /* 0x04 */ uint32_t nClientsMax; // Capacity of phClients array
     /* 0x08 */ struct D2DrlgRoomTilesStrc * pRoomTiles; // Wall/floor/roof tile data arrays
     /* 0x0C */ int nIdleTicks; // Ticks since last client present (0 when clients in room)
     /* 0x10 */ struct D2RoomExStrc * pRoomEx; // Back-pointer to DRLG room
@@ -3205,16 +3205,16 @@ struct ROOM {
     /* 0x1C */ struct D2UnitStrc * pUnitUpdate; // Head of unit update linked list (via pUnitNext_0)
     /* 0x20 */ struct D2RoomCollisionGridStrc * pCollisionGrid; // Subtile collision map
     /* 0x24 */ uint32_t nRoomListCount; // Number of entries in ppRoomList
-    /* 0x28 */ int nAllies; // Count of allied units (players + friendly monsters)
+    /* 0x28 */ int nPlayerUnits; // Count of allied units (players + friendly monsters)
     /* 0x2C */ struct D2DrlgActStrc * pDrlgAct; // Parent act
     /* 0x30 */ int dwUnk0x30; // Unknown field
     /* 0x34 */ int eFlags; // Room flags: bit0=initialized, bit1=unitInactiveProcessed, bit2=updateLocked
     /* 0x38 */ uint32_t nLastDeadGUIDs[4]; // Ring of the last four dead unit GUIDs. DUNGEON 1875 does (&base)[idx] = nUnitGUID with idx advanced as (idx + 1) & 3, so this is one array, not four scalars.
-    /* 0x48 */ struct D2ClientStrc * * pClients; // Array of client pointers (struct D2ClientStrc*[nClientsMax])
+    /* 0x48 */ struct D2ClientStrc * * phClients; // Array of client pointers (struct D2ClientStrc*[nClientsMax])
     /* 0x4C */ D2DrlgRoomCoordsStrc tCoords; // Room coordinates in subtile and tile space
     /* 0x6C */ D2SeedStrc sSeed; // Room RNG seed
     /* 0x74 */ struct D2UnitStrc * pUnitList; // Head of unit linked list (via pRoomFirstUnit)
-    /* 0x78 */ int nClientsCount; // Current number of clients in pClients array
+    /* 0x78 */ int nClientsCount; // Current number of clients in phClients array
     /* 0x7C */ struct ROOM * pDrlgRoomNext; // Next room in act room linked list (D2DrlgActStrc.pRoom)
 };
 #pragma pack(pop)
@@ -3286,8 +3286,8 @@ struct D2RunesTxtTableStrc {
 struct D2SetsTxtFStrc {
     /* 0x00 */ int fcode;
     /* 0x04 */ int fparam;
-    /* 0x08 */ int fmin;
-    /* 0x0C */ int fmax;
+    /* 0x08 */ int nModMin;
+    /* 0x0C */ int nModMax;
 };
 #endif // D2_DEFINED_D2SetsTxtFStrc
 #ifndef D2_DEFINED_D2RuneTableStrc
@@ -4610,10 +4610,10 @@ BOOL __stdcall DrlgRoomTestRoomCanUntile(struct D2DrlgActStrc * pDrlgAct, struct
 BOOL __stdcall DrlgRoomAreAllNearRoomsActive(struct ROOM * pRoom);
 int32_t __stdcall DrlgRoomIsUnitInactiveProcessed(struct ROOM * pRoom);
 void __stdcall DrlgRoomSetUnitInactiveProcessed(struct ROOM * pRoom, BOOL bSet);
-// Adds nClientId to the room's pClients array. Grows the array by 4 slots via ReAllocServerMemory when at capacity (nClientsMax). Appends the client ID, increments nClientsCount, then re-sorts the client list. Validates the room and client ID are non-null/non-zero before proceeding; halts on assertion failure. Called when a client enters a room's visibility range.
+// Adds nClientId to the room's phClients array. Grows the array by 4 slots via ReAllocServerMemory when at capacity (nClientsMax). Appends the client ID, increments nClientsCount, then re-sorts the client list. Validates the room and client ID are non-null/non-zero before proceeding; halts on assertion failure. Called when a client enters a room's visibility range.
 // @sourcefile .\DUNGEON\Dungeon.cpp
 void __stdcall DrlgRoomAddClientToRoom(struct ROOM * pRoom, struct D2ClientStrc * nClientId);
-// Removes nClientId from the room's pClients array by linear search. Fills the vacated slot with the last element, decrements nClientsCount, then re-sorts the client list. Halts if the room pointer is null, the client ID is zero, the client is not found (assertion 0x490), or validation fails. Each halt pushes its __LINE__ and enters the shared tail DrlgRoomRemoveClientFromRoomHaltTail.
+// Removes nClientId from the room's phClients array by linear search. Fills the vacated slot with the last element, decrements nClientsCount, then re-sorts the client list. Halts if the room pointer is null, the client ID is zero, the client is not found (assertion 0x490), or validation fails. Each halt pushes its __LINE__ and enters the shared tail DrlgRoomRemoveClientFromRoomHaltTail.
 void __stdcall DrlgRoomRemoveClientFromRoom(struct ROOM * pRoom, struct D2ClientStrc * nClientId);
 int32_t __stdcall DrlgRoomGetIdleTicks(struct ROOM * pRoom);
 // Unlinks pRoom from pDrlgAct's room linked list and removes it from the adjacency lists of all neighboring rooms. After unlinking, frees the room's DrlgRoomEx data and the room itself via FreeRoom. Halts with an internal error if pRoom is null or not found in the act's list.

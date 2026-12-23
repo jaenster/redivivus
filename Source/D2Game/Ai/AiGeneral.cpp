@@ -61,7 +61,7 @@ D2AiGeneralStrc * __fastcall AllocAiGeneral(::SGAMEDATA * pGame) {
 
 // 1.14d mac: 001a164d
 void __fastcall SetAiArgument(D2UnitStrc * pMonster, int32_t nArgNumber, int32_t nValue) {
-    if (!((pMonster ? UnitGetType(pMonster) : UNIT_COUNT) == UNIT_MONSTER && pMonster->pUnitData.pUnitDataMonster)) {
+    if (!((pMonster ? UnitGetType(pMonster) : NUM_UNITTYPE) == UNIT_MONSTER && pMonster->pUnitData.pUnitDataMonster)) {
       return;
     }
 
@@ -91,7 +91,7 @@ void __fastcall SetAiArgument(D2UnitStrc * pMonster, int32_t nArgNumber, int32_t
 
 // 1.14d mac: 001a168e
 int __fastcall GetAiArgument(D2UnitStrc * pMonster, int32_t nArgNumber) {
-    if (!((pMonster ? UnitGetType(pMonster) : UNIT_COUNT) == UNIT_MONSTER && pMonster->pUnitData.pUnitDataMonster)) {
+    if (!((pMonster ? UnitGetType(pMonster) : NUM_UNITTYPE) == UNIT_MONSTER && pMonster->pUnitData.pUnitDataMonster)) {
       return 0;
     }
 
@@ -210,7 +210,7 @@ static void sFreeAiCmds(D2AiGeneralStrc * pAiGeneral, ::SGAMEDATA * pGame) {
 // 1.14d mac: 001a1813
 void __fastcall ResetAiGeneralStrc(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2AiGeneralStrc* pMonAi2;
-    if (!((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
+    if (!((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
       return;
     }
 
@@ -263,7 +263,7 @@ D2MonsterAiCmdStrc * __fastcall GetAiCmd(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 001a187d
 void __fastcall SetCurrentAiCommand(D2UnitStrc * pUnit, int32_t nStepDelta, D2MonsterAiCmdStrc * pAiCmd) {
-    if (!((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
+    if (!((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
       return;
     }
 
@@ -471,7 +471,7 @@ void __fastcall AddMinionToList(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitS
 // monster data's null test.
 // codegen-chosen: forced-inline accessor copy at the expanded sites
 static D2_FORCEINLINE D2AiGeneralStrc * GetAiGeneralFromMonsterInline(D2UnitStrc * pUnit) {
-    if (!pUnit || pUnit->eUnitType != UNIT_MONSTER) {
+    if (!pUnit || pUnit->eType != UNIT_MONSTER) {
       return nullptr;
     }
 
@@ -496,7 +496,7 @@ void __fastcall FreeAiOfMinions(D2UnitStrc * pUnit) {
     D2AiGeneralStrc* pOwnerAi = GetAiGeneralFromMonsterInline(pOwner);
     D2MonsterDataMinionList* pMinionNode = pOwnerAi->pMinionList;
     D2MonsterDataMinionList* pPrevNode = nullptr;
-    const int32_t nUnitGUID = pUnit->nUnitGUID;
+    const int32_t nUnitGUID = pUnit->dwId;
     ::SGAMEDATA* pGame = pOwnerAi->pGame;
     for (; pMinionNode; pMinionNode = pMinionNode->pNext) {
       if (pMinionNode->nMinionGUID == nUnitGUID) {
@@ -624,7 +624,7 @@ void __fastcall GetAndRemoveMinionList(D2UnitStrc * pUnit, int * pOwnerId, eD2Un
 // 1.14d mac: 001a208c
 void __fastcall ReplaceMinionList(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nUnitGUID, eD2UnitType eUnitType, int32_t bIsLeader, BOOL bTransferBoss, D2MonsterDataMinionList * pMinionList) {
     // codegen-chosen: the type test through a null-guarded temporary
-    const int nUnitType = !pUnit ? UNIT_COUNT : pUnit->eUnitType;
+    const int nUnitType = !pUnit ? NUM_UNITTYPE : pUnit->eType;
     if (nUnitType != UNIT_MONSTER) {
       return;
     }

@@ -48,7 +48,6 @@ typedef void (__fastcall *PTOBJECTINIT)(struct D2ObjectInitFnArg *pInitArg); // 
 // ---- Client, graphics, sound -----------------------------------------------------------------
 typedef struct D2GameViewStrc TVIEWDATA;         // proven: ViewDraw2(TVIEWDATA *) paired at 00476bc0
 typedef struct TCOFHEADER *PTCOFHEADER;     // proven: `(PTCOFHEADER)lpbCofData` in every build
-typedef struct D2SoundChannelStrc TSOUNDCHANNEL; // strong: D2R SoundChan.cpp signatures
 typedef eD2Sounds ESOUND;                        // strong: D2R SoundSelectRandom(ESOUND, ..)
 typedef struct HCELLIST__ *HCELLIST;             // proven: TSExportTableSync<CELLIST,HCELLIST__*,..>
 typedef struct HLOCKEDCELLIST__ *HLOCKEDCELLIST; // proven: same template

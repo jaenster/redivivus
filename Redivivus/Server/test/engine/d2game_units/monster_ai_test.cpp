@@ -48,8 +48,8 @@ Duel MakeDuel(int nClass, int nDistance, int nTargetClass = 0) {
         return t;
     }
     D2Game::UNIT::SUnit::SetAlignment(t.pTarget, kAlignGood, 0);
-    t.nMonsterGuid = t.pMonster->nUnitGUID;
-    t.nTargetGuid = t.pTarget->nUnitGUID;
+    t.nMonsterGuid = t.pMonster->dwId;
+    t.nTargetGuid = t.pTarget->dwId;
     return t;
 }
 
@@ -191,7 +191,7 @@ TEST_CASE("units: every monster's AI against a hostile target keeps both units s
         // Every missile the duel made has an owner: the monster, the target or one of their spawns.
         const std::set<std::pair<int, uint32_t>> tNow = AllUnits();
         for (D2UnitStrc * p : UnitsOfType(UNIT_MISSILE)) {
-            if (tScope.tBefore.count(std::make_pair((int)UNIT_MISSILE, p->nUnitGUID))) {
+            if (tScope.tBefore.count(std::make_pair((int)UNIT_MISSILE, p->dwId))) {
                 continue;
             }
             const bool bOwned = tNow.count(std::make_pair((int)p->eOwnerType, p->nOwnerGUID)) &&

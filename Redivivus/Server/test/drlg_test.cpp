@@ -69,7 +69,7 @@ int CountRoomsLinkedTo(D2DrlgStrc * pDrlg, D2DrlgLevelStrc * pLevel, int nOther)
             D2Common::Drlg::DrlgRoom::InitNearRoomsAndVisTiles(pDrlg->pMemoryPool, pRoomEx);
         }
         for (int i = 0; i < pRoomEx->nDrlgRoomsExNearCount; i++) {
-            if ((int)pRoomEx->ppDrlgRoomsExNear[i]->pLevel->eD2LevelId == nOther) {
+            if ((int)pRoomEx->pptVisibleRooms[i]->ptDrlgLevel->eLevelId == nOther) {
                 nLinked++;
                 break;
             }

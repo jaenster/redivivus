@@ -26,8 +26,8 @@ void Clear(D2BitBufferStrc * pRecord, eD2Quests nQuest) {
 // Puts the player's client in act nAct (the byte GetAct reads) for the scope.
 class ClientAct {
 public:
-    ClientAct(TestPlayer & tPlayer, uint8_t nAct) : mpClient(tPlayer.pClient), mnOld(tPlayer.pClient->nAct) { mpClient->nAct = nAct; }
-    ~ClientAct() { mpClient->nAct = mnOld; }
+    ClientAct(TestPlayer & tPlayer, uint8_t nAct) : mpClient(tPlayer.pClient), mnOld(tPlayer.pClient->bAct) { mpClient->bAct = nAct; }
+    ~ClientAct() { mpClient->bAct = mnOld; }
     ClientAct(const ClientAct &) = delete;
     ClientAct & operator=(const ClientAct &) = delete;
 

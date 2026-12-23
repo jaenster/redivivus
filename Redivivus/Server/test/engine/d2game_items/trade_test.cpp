@@ -76,7 +76,7 @@ TEST_CASE("d2game items: a trade request links both players and the accept opens
     // The asker waits in state 1, the asked in state 2, each interacting with the other.
     CHECK(Data(tPair.A())->dwTradeState == 1);
     CHECK(Data(tPair.B())->dwTradeState == 2);
-    eD2UnitType eType = UNIT_COUNT;
+    eD2UnitType eType = NUM_UNITTYPE;
     uint32_t nGuid = 0;
     REQUIRE(SUnit::GetInteractInfo(tPair.A(), &eType, &nGuid));
     CHECK(eType == UNIT_PLAYER);
@@ -169,7 +169,7 @@ TEST_CASE("d2game items: cancelling a trade returns the offered item to its owne
     for (D2UnitStrc * p = Inv::GetFirstItem(InvOf(tPair.A())); p; p = Inv::GetNextItem(p)) {
         CHECK(CItems::GetContainingInventoryPage(p) == INVPAGE_INVENTORY);
     }
-    eD2UnitType eType = UNIT_COUNT;
+    eD2UnitType eType = NUM_UNITTYPE;
     uint32_t nGuid = 0;
     CHECK_FALSE(SUnit::GetInteractInfo(tPair.A(), &eType, &nGuid));
     CHECK_FALSE(SUnit::GetInteractInfo(tPair.B(), &eType, &nGuid));
@@ -184,7 +184,7 @@ TEST_CASE("d2game items: declining a trade request clears both interactions") {
     Trade::ClickButton(Town().pGame, tPair.B(), kCancel, 0);
     CHECK(Data(tPair.A())->dwTradeState != 1);
     CHECK(Data(tPair.B())->dwTradeState != 2);
-    eD2UnitType eType = UNIT_COUNT;
+    eD2UnitType eType = NUM_UNITTYPE;
     uint32_t nGuid = 0;
     CHECK_FALSE(SUnit::GetInteractInfo(tPair.A(), &eType, &nGuid));
     CHECK_FALSE(SUnit::GetInteractInfo(tPair.B(), &eType, &nGuid));

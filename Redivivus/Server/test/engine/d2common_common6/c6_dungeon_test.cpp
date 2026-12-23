@@ -133,7 +133,7 @@ TEST_CASE("d2common: c6 dungeon stairs find the destination's warp unit and free
         }
         ROOM * pLoaded = tAct.Load(r);
         for (D2DrlgRoomExRoomTileNodeStrc * n = pLoaded ? pLoaded->pRoomEx->pRoomTileNodes : nullptr; n; n = n->pRoomTileNext) {
-            if (n->pRoomEx && n->pRoomEx->pLevel->eD2LevelId == LEVEL_DenOfEvil) {
+            if (n->pRoomEx && n->pRoomEx->ptDrlgLevel->eLevelId == LEVEL_DenOfEvil) {
                 pRoom = pLoaded;
                 pNode = n;
                 break;
@@ -153,9 +153,9 @@ TEST_CASE("d2common: c6 dungeon stairs find the destination's warp unit and free
     // an object of that class in front of it is passed over.
     const int nX = pDest->tCoords.nBackCornerGameX + 1;
     const int nY = pDest->tCoords.nBackCornerGameY + 1;
-    D2cTestUnit * pWarp = PlaceUnit(UNIT_WARP, nOrth, pDest, nX, nY);
+    D2cTestUnit * pWarp = PlaceUnit(UNIT_ROOMTILE, nOrth, pDest, nX, nY);
     D2cTestUnit * pObject = PlaceUnit(UNIT_OBJECT, nOrth, pDest, nX + 1, nY);
-    D2cTestUnit * pOtherWarp = PlaceUnit(UNIT_WARP, (nOrth + 1) & 0xff, pDest, nX, nY + 1);
+    D2cTestUnit * pOtherWarp = PlaceUnit(UNIT_ROOMTILE, (nOrth + 1) & 0xff, pDest, nX, nY + 1);
     REQUIRE(pDest->pUnitList == &pOtherWarp->u);
     pObject->u.eUnitFlags = (eD2UnitFlags)((uint32_t)pObject->u.eUnitFlags | 0x400000);
     D2LvlWarpTxt * pTxt = nullptr;
@@ -173,7 +173,7 @@ TEST_CASE("d2common: c6 dungeon stairs find the destination's warp unit and free
         CHECK(((uint32_t)u->eUnitFlagsEx & 0x20) == (aUnits[i] == pObject ? 0u : 0x20u));
         CHECK(((uint32_t)u->eUnitFlags & UNITFLAG_ISLINKREFRESHMSG) == 0);
         CHECK(aUnits[i]->stat.pRoom == nullptr);
-        CHECK(u->pRoomNext == nullptr);
+        CHECK(u->ptRoomNext == nullptr);
         free(aUnits[i]);
     }
 }

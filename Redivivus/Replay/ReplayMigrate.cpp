@@ -1134,8 +1134,8 @@ private:
             const DescRecord & U = C.aRecords[S.nUnitRecord];
             int nType = -1, nGuid = -1;
             for (size_t i = 0; i < U.aFields.size(); i++) {
-                if (U.aFields[i].sName == "eUnitType") nType = (int)i;
-                if (U.aFields[i].sName == "nUnitGUID") nGuid = (int)i;
+                if (U.aFields[i].sName == "eType") nType = (int)i;
+                if (U.aFields[i].sName == "dwId") nGuid = (int)i;
             }
             for (uint32_t i = 0; i < n && nType >= 0 && nGuid >= 0; i++) {
                 if (CurRecordOf(i) != (uint16_t)S.nUnitRecord || !m_aTable[i].nCount) {

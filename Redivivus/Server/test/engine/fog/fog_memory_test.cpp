@@ -324,14 +324,14 @@ TEST_CASE("fog: a data array hands out handles of slot index and a wrapping id")
     DataArrays::CloseDataArray(pArray);
     CHECK(pArray->bInitialized == 1);
     CHECK(pArray->nHighestUsedIndex == -1);
-    CHECK(pArray->nUsedCount == 0);
+    CHECK(pArray->nTotalCount == 0);
 
     // Ids start at 0x8000; the handle is the slot index in the high word.
     const uint32_t nFirst = DataArrays::GetMissileField(pArray);
     const uint32_t nSecond = DataArrays::GetMissileField(pArray);
     CHECK(nFirst == 0x00008000u);
     CHECK(nSecond == 0x00018001u);
-    CHECK(pArray->nUsedCount == 2);
+    CHECK(pArray->nTotalCount == 2);
     CHECK(pArray->nHighestUsedIndex == 1);
 
     short * pEntry = DataArrays::GetDataArrayEntry(pArray, (int)nSecond);
@@ -346,7 +346,7 @@ TEST_CASE("fog: a data array hands out handles of slot index and a wrapping id")
 
     // Freeing the last slot lowers the highest index; a freed slot is reused first.
     DataArrays::ArrayFreeAtIndex(pArray, (int)nSecond);
-    CHECK(pArray->nUsedCount == 1);
+    CHECK(pArray->nTotalCount == 1);
     CHECK(pArray->nHighestUsedIndex == 0);
     CHECK(DataArrays::GetDataArrayEntry(pArray, (int)nSecond) == nullptr);
     DataArrays::ArrayFreeAtIndex(pArray, (int)nFirst);
@@ -372,7 +372,7 @@ TEST_CASE("fog: a data array hands out handles of slot index and a wrapping id")
 
     // InitDataArray empties it.
     DataArrays::InitDataArray(pArray);
-    CHECK(pArray->nUsedCount == 0);
+    CHECK(pArray->nTotalCount == 0);
     CHECK(DataArrays::GetDataArrayEntry(pArray, 0x00010000) == nullptr);
     DataArrays::FreeWeatherPointer(pArray);
 }

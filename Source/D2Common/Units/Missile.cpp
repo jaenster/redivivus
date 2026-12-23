@@ -199,7 +199,7 @@ int32_t __stdcall GetClassId(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 0018b250
 void __stdcall SetOwner(D2UnitStrc * pUnit, D2UnitStrc * pOwner) {
-    if ((!pUnit ? UNIT_COUNT : UnitGetType(pUnit)) != UNIT_MISSILE) {
+    if ((!pUnit ? NUM_UNITTYPE : UnitGetType(pUnit)) != UNIT_MISSILE) {
       return;
     }
 

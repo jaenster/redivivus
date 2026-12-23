@@ -83,7 +83,7 @@ SweepResult Sweep(Arena & tArena, int nDistance, int nLifePercent, int nFrames, 
             continue;
         }
         tResult.nSpawned++;
-        const uint32_t nGuid = pMon->nUnitGUID;
+        const uint32_t nGuid = pMon->dwId;
         if (nLifePercent < 100 && Stat(pMon, UNITSTAT_maxhp) > 0) {
             const int nMax = Stat(pMon, UNITSTAT_maxhp);
             int32_t nHp = (int32_t)((int64_t)nMax * nLifePercent / 100);

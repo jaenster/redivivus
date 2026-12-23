@@ -291,7 +291,7 @@ uint32_t __stdcall StatesDoesStateStayOnDeath(D2UnitStrc * pUnit, int nStateId) 
     if (nStateId < 0 || nStateId >= ITEMS::Items::sgptDataTable->nTxtStatesSize) {
       return 0;
     }
-    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) == UNIT_MONSTER) {
+    if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_MONSTER) {
       return ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0xe]->nStateBitmask[nStateId >> 5] & Fog::BitBuffer::gadwBitMasks[nStateId & 0x1f];
     }
 

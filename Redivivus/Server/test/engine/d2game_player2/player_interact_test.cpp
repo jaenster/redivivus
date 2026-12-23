@@ -27,7 +27,7 @@ namespace Player = D2Game::PLAYER::Player;
 namespace SUnit = D2Game::UNIT::SUnit;
 
 bool Interacting(D2UnitStrc * pUnit, eD2UnitType * peType = nullptr, uint32_t * pnGuid = nullptr) {
-    eD2UnitType eType = UNIT_COUNT;
+    eD2UnitType eType = NUM_UNITTYPE;
     uint32_t nGuid = 0;
     const BOOL bHas = SUnit::GetInteractInfo(pUnit, &eType, &nGuid);
     if (peType) {
@@ -66,7 +66,7 @@ TEST_CASE("d2game player: cancelling a Horadric Cube interaction closes it and t
     // CancelInteraction with the cube (ItemsTxt code "box ", 0x20786f62): CubeOnCubeInteractionEnd
     // clears the interaction and 0x62 names the cube (type 4).
     SUnit::SetInteractInfo(pUnit, UNIT_ITEM, nCube);
-    eD2UnitType eType = UNIT_COUNT;
+    eD2UnitType eType = NUM_UNITTYPE;
     uint32_t nGuid = 0;
     REQUIRE(Interacting(pUnit, &eType, &nGuid));
     CHECK(eType == UNIT_ITEM);

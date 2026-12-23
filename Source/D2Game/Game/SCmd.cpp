@@ -234,7 +234,7 @@ void __fastcall SendNewGame(D2ClientStrc * pClient, uint8_t nPacketId, ::SGAMEDA
     aPacketBuf.dwArenaFlags = Arena::GetFlags(pGame);
     aPacketBuf.nDifficulty = pGame->nDifficulty;
     aPacketBuf.nExpansion = pGame->bExpansion != 0;
-    aPacketBuf.nLadder = pGame->eGameType != GAMETYPE_SINGLEPLAYER;
+    aPacketBuf.nLadder = pGame->eGameType != GT_SINGLE_PLAYER;
     sQueuePacketForClient(pClient, &aPacketBuf.nPacketId, 8);
 }
 
@@ -305,7 +305,7 @@ void __fastcall SendUnitChangeXY(D2ClientStrc * pClient, uint8_t nPacketId, uint
     aPacket.wY = wY;
     aPacket.nHitClass = nHitClass;
     aPacket.nHpPercent = nHpPercent;
-    if (nUnitType >= UNIT_COUNT) {
+    if (nUnitType >= NUM_UNITTYPE) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x136);
       exit(-1);
     }
@@ -340,7 +340,7 @@ void __fastcall SendUnitChangeXYPos(D2ClientStrc * pClient, uint8_t nPacketId, u
     aPacket.nHitClass = nHitClass;
     aPacket.wX2 = wX2;
     aPacket.wY2 = wY2;
-    if (nUnitType >= UNIT_COUNT) {
+    if (nUnitType >= NUM_UNITTYPE) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x166);
       exit(-1);
     }
@@ -1391,7 +1391,7 @@ void __fastcall SendItemUnitEx(D2ClientStrc * pClient, D2UnitStrc * pUnit, D2Uni
     }
 
     sPacket.nItemGUID = nItemGUIDValue;
-    eD2UnitType eOwnerType = UNIT_COUNT;
+    eD2UnitType eOwnerType = NUM_UNITTYPE;
     if (pUnit) {
       eOwnerType = UnitGetType(pUnit);
     }
@@ -1551,7 +1551,7 @@ void __fastcall SendDestroyHandItem(D2ClientStrc * pClient, D2UnitStrc * pUnit) 
     D2SCmdDestroyHandItemStrc aPacket;
     memset(&aPacket, 0, sizeof(aPacket));
     aPacket.nPacketId = 'B';
-    eD2UnitType eType = UNIT_COUNT;
+    eD2UnitType eType = NUM_UNITTYPE;
     if (pUnit) {
       eType = UnitGetType(pUnit);
     }
@@ -1581,7 +1581,7 @@ void __fastcall SendItemUpdateModifiers(D2ClientStrc * pClient, D2UnitStrc * pUn
     D2SCmdItemUpdateModifiersStrc sPacket;
     memset(&sPacket, 0, sizeof(sPacket));
     sPacket.nPacketId = 0x47;
-    eD2UnitType eType = UNIT_COUNT;
+    eD2UnitType eType = NUM_UNITTYPE;
     if (pUnit) {
       eType = UnitGetType(pUnit);
     }
@@ -1604,7 +1604,7 @@ void __fastcall SendItemUpdateRequirementsMet(D2ClientStrc * pClient, D2UnitStrc
     memset(&sPacket, 0, sizeof(sPacket));
     sPacket.byActionByte = byActionByte;
     sPacket.nPacketId = 0x48;
-    eD2UnitType eType = UNIT_COUNT;
+    eD2UnitType eType = NUM_UNITTYPE;
     if (pUnit) {
       eType = UnitGetType(pUnit);
     }
@@ -1628,7 +1628,7 @@ void __fastcall SendSetItemBroken(D2ClientStrc * pClient, D2UnitStrc * pUnit, D2
     D2SCmdSetItemBrokenStrc aPacket;
     memset(&aPacket, 0, sizeof(aPacket));
     aPacket.nPacketId = 0x7d;
-    int32_t nOwnerType = UNIT_COUNT;
+    int32_t nOwnerType = NUM_UNITTYPE;
     if (pUnit) {
       nOwnerType = UnitGetType(pUnit);
     }
@@ -2282,7 +2282,7 @@ static_assert(sizeof(D2SCmdNewMonsterExStrc) == 0x101, "D2SCmdNewMonsterExStrc i
 
 // Server-to-client packet builder/sender for D2GS message 0xAC (spawn/add a monster on the client). For a UNIT_MONSTER, bit-packs into a temp BitBuffer: animation mode (clamped to Attack2/Block/Kick/Death/Neutral), component/equipment indices, boss/champion/unique/superunique/minion/ghostly type flags, superunique boss number, the UMod list, the monster name seed, pet ownership (owner GUID when the owner is a player whose pet type==7), an optional owner GUID for player-owned units, and the network-visible stat list (only stats flagged ITEMSTATCOSTFLAG_SEND_OTHER, written using each stat's sendBits/sendParamBits). Prepends the 0xAC header (id, GUID, classId, X/Y, hp%, total size) and dispatches via NET_D2GS_SERVER_SendPacket_Helper to the given client. No-op for null/non-monster units. Stack-guarded.
 void __fastcall SendAddMonster(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
-    eD2UnitType eUnitType = UNIT_COUNT;
+    eD2UnitType eUnitType = NUM_UNITTYPE;
     if (pUnit) {
       eUnitType = UnitGetType(pUnit);
     }
@@ -2298,7 +2298,7 @@ void __fastcall SendAddMonster(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
     switch ((int)UnitGetType(pUnit)) {
       case UNIT_OBJECT:
       case UNIT_ITEM:
-      case UNIT_WARP:
+      case UNIT_ROOMTILE:
         nPosX = pUnit->pPath.pStaticPath->nPosX;
         break;
       default:
@@ -2311,7 +2311,7 @@ void __fastcall SendAddMonster(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
     switch ((int)UnitGetType(pUnit)) {
       case UNIT_OBJECT:
       case UNIT_ITEM:
-      case UNIT_WARP:
+      case UNIT_ROOMTILE:
         nPosY = pUnit->pPath.pStaticPath->nPosY;
         break;
       default:

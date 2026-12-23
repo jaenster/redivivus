@@ -969,7 +969,7 @@ static void __stdcall sRemoveEquippedItemForSwap(D2UnitStrc * pItem, D2UnitStrc 
 
       D2Common::INVENTORY::Inventory::Unknown5(pInventory, nBodyLocIdx);
     }
-    CUnit::RemoveObjectFromServerObjectTable(!pItem ? -1 : UnitGetId(pItem), !pItem ? UNIT_COUNT : UnitGetType(pItem));
+    CUnit::RemoveObjectFromServerObjectTable(!pItem ? -1 : UnitGetId(pItem), !pItem ? NUM_UNITTYPE : UnitGetType(pItem));
 }
 
 // Returns the drop-sound ID for an item unit. First reads wDropSound from the item's ItemsTxt row. If the item is unique (quality 7), overrides with the UniqueItemsTxt dropsound field; if set (quality 5), overrides with SetItemsTxt dropsound. Returns 0 for null input or when no positive sound is found.
@@ -1238,7 +1238,7 @@ void __fastcall RemoveClientSide(D2UnitStrc * pUnit) {
       uint32_t nUnitGUID;
       if (!pUnit) {
         nUnitGUID = -1;
-        eUnitType = UNIT_COUNT;
+        eUnitType = NUM_UNITTYPE;
       } else {
         nUnitGUID = UnitGetId(pUnit);
         eUnitType = UnitGetType(pUnit);
@@ -3070,7 +3070,7 @@ D2UnitStrc * __fastcall HandleItemUpdateStats(uint8_t * pbPacket) {
       D2Common::ProcessSetItemEquip(pUnit, pRemovedItem, 1, 1);
       D2Common::INVENTORY::Inventory::Unknown5(pInventory, stItemDetails.nBodyLoc);
       Engine::Gfx::LoadUnitModeCof(pUnit, 0);
-      CUnit::RemoveObjectFromServerObjectTable(!pBodyItem ? -1 : UnitGetId(pBodyItem), !pBodyItem ? UNIT_COUNT : UnitGetType(pBodyItem));
+      CUnit::RemoveObjectFromServerObjectTable(!pBodyItem ? -1 : UnitGetId(pBodyItem), !pBodyItem ? NUM_UNITTYPE : UnitGetType(pBodyItem));
       pBodyItem = nullptr;
       if (pUnit == pLocalPlayer) {
         UI::Inv::ResetHoverAndContextState();
@@ -3166,7 +3166,7 @@ D2UnitStrc * __fastcall HandleItemUpdateStats(uint8_t * pbPacket) {
         UI::Panel::ClearBeltSlotHover();
         D2UnitStrc* pOldItem = CUnit::UnitGetFromId(*(int32_t*)(pbPacket + 4), UNIT_ITEM);
         if (pOldItem) {
-          CUnit::RemoveObjectFromServerObjectTable(!pOldItem ? -1 : UnitGetId(pOldItem), !pOldItem ? UNIT_COUNT : UnitGetType(pOldItem));
+          CUnit::RemoveObjectFromServerObjectTable(!pOldItem ? -1 : UnitGetId(pOldItem), !pOldItem ? NUM_UNITTYPE : UnitGetType(pOldItem));
         }
 
         pItem = sCreateItemFromBodyPacket(0, 0, 0, pbPacket, &stItemDetails);

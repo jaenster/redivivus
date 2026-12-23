@@ -88,7 +88,7 @@ static D2ItemInventoryNodeStrc * sGetItemInventoryNode(D2UnitStrc * pUnit) {
 
 // Unlinks an item unit from a doubly-linked inventory list. Updates prev/next pointers in D2UnitDataItemStrc at offsets 0x60/0x64.
 static void sUnlinkItemFromList(D2UnitStrc * * pItemListHead, D2UnitStrc * pItem) {
-    if ((pItem ? UnitGetType(pItem) : UNIT_COUNT) != UNIT_ITEM) {
+    if ((pItem ? UnitGetType(pItem) : NUM_UNITTYPE) != UNIT_ITEM) {
       return;
     }
 
@@ -162,7 +162,7 @@ static void __stdcall sFillGridRect(D2InventoryGridInfoStrc * pGridInfo, int32_t
 // Unlinks pItem from the doubly-linked page list (prev/next pointers in D2UnitDataItemStrc) and clears the corresponding grid-cell slots in pPageList->pGridCells. When bUseWidthHeight is non-zero, clears all width×height cells occupied by the item; otherwise clears only the single origin cell. Resets eInventoryGrid to INVENTORY_GRID_BODYLOC and nulls the prev/next links.
 // @sourcefile .\INVENTORY\Inventory.cpp
 static void __stdcall sRemoveItemFromGrid(D2UnitStrc * pItem, D2InventoryGridInfoStrc * pPageList, int bUseWidthHeight) {
-    if ((pItem ? UnitGetType(pItem) : UNIT_COUNT) != UNIT_ITEM) {
+    if ((pItem ? UnitGetType(pItem) : NUM_UNITTYPE) != UNIT_ITEM) {
       return;
     }
 
@@ -449,7 +449,7 @@ static D2InventoryGridInfoStrc * __stdcall sReinitializeInventoryGrid(int32_t nN
 // Links pItem onto the tail of pInventoryStrc's item linked list (pFirstItem/pLastItem chain). Validates that pItem is a unit of type UNIT_ITEM (eUnitType==4) with valid pUnitData and pStatsEx. Sets pUnitDataItem->pInventory to the previous last item and pStatsEx to the inventory pointer.
 // 1.14d mac: 001676b1
 static void sAppendItemToList(D2InventoryStrc * pInventoryStrc, D2UnitStrc * pItem) {
-    if ((pItem ? UnitGetType(pItem) : UNIT_COUNT) != UNIT_ITEM) {
+    if ((pItem ? UnitGetType(pItem) : NUM_UNITTYPE) != UNIT_ITEM) {
       return;
     }
 
@@ -484,7 +484,7 @@ static void sAppendItemToList(D2InventoryStrc * pInventoryStrc, D2UnitStrc * pIt
 }
 
 static void __stdcall sInsertItemInPageList(D2InventoryStrc * pInventory, D2UnitStrc * pItem, D2InventoryGridInfoStrc * pGridInfo) {
-    if ((pItem ? UnitGetType(pItem) : UNIT_COUNT) != UNIT_ITEM) {
+    if ((pItem ? UnitGetType(pItem) : NUM_UNITTYPE) != UNIT_ITEM) {
       return;
     }
 
@@ -881,7 +881,7 @@ int __stdcall FindItemGridPosition(D2InventoryStrc * pInventory, D2UnitStrc * pU
       return 0;
     }
 
-    const int nUnitType = pUnit ? UnitGetType(pUnit) : UNIT_COUNT;
+    const int nUnitType = pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE;
     if (nUnitType != UNIT_ITEM || !GetItemInvNodeInline(pUnit)) {
       return 0;
     }
@@ -1615,7 +1615,7 @@ BOOL __stdcall CanAutoBeltItem(D2InventoryStrc * pInventory, D2UnitStrc * pItem)
     if (pInventory->nSignatureMagic != 0x1020304) {
       return 0;
     }
-    if ((pItem ? UnitGetType(pItem) : UNIT_COUNT) != UNIT_ITEM) {
+    if ((pItem ? UnitGetType(pItem) : NUM_UNITTYPE) != UNIT_ITEM) {
       return 0;
     }
 
@@ -1662,7 +1662,7 @@ BOOL __stdcall FindBeltSlotForPotion(D2InventoryStrc * pInventory, D2UnitStrc * 
     if (!pInventory) {
       return 0;
     }
-    if (pInventory->nSignatureMagic != 0x1020304 || (pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_ITEM) {
+    if (pInventory->nSignatureMagic != 0x1020304 || (pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_ITEM) {
       return 0;
     }
     if (!ITEMS::Items::GetTxtItemTypesBeltable(pUnit)) {
@@ -2525,7 +2525,7 @@ void __stdcall UpdatePrimaryWeapon(D2InventoryStrc * pInventory, D2UnitStrc * pU
 void __stdcall SwapPrimaryWeaponOnRemoval(D2InventoryStrc * pInventory, D2UnitStrc * pUnit) {
     D2UnitStrc* pOtherArmWeapon;
     // codegen-chosen: a volatile read loads the unit type into a register before the compare
-    if (!pInventory || !pUnit || *(volatile int*)&pUnit->eUnitType != UNIT_ITEM || !ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Weapon)) {
+    if (!pInventory || !pUnit || *(volatile int*)&pUnit->eType != UNIT_ITEM || !ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Weapon)) {
       return;
     }
 

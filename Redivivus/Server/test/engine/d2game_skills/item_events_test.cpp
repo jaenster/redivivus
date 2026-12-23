@@ -403,10 +403,10 @@ TEST_CASE("skills: reanimate raises a monster of the stat's class from the corps
     // ReanimateMonsterCallback: the raised monster stands on the corpse, good-aligned, revived, and
     // the corpse is spent.
     const std::set<std::pair<int, uint32_t>> tBefore = d2game_units::AllUnits();
-    CHECK(SkItem::ReanimateMonsterCallback(Game(), 0, pCorpse, nullptr, nullptr, kFallen, (int32_t)pUnit->nUnitGUID));
+    CHECK(SkItem::ReanimateMonsterCallback(Game(), 0, pCorpse, nullptr, nullptr, kFallen, (int32_t)pUnit->dwId));
     D2UnitStrc * pRaised = nullptr;
     for (D2UnitStrc * p : d2game_units::UnitsOfType(UNIT_MONSTER)) {
-        if (!tBefore.count(std::make_pair((int)UNIT_MONSTER, p->nUnitGUID))) {
+        if (!tBefore.count(std::make_pair((int)UNIT_MONSTER, p->dwId))) {
             pRaised = p;
         }
     }
@@ -417,7 +417,7 @@ TEST_CASE("skills: reanimate raises a monster of the stat's class from the corps
     CHECK(abs(X(pRaised) - X(pCorpse)) <= 2);
     CHECK(abs(Y(pRaised) - Y(pCorpse)) <= 2);
     // A spent corpse raises nothing more; nor does an unknown class.
-    CHECK_FALSE(SkItem::ReanimateMonsterCallback(Game(), 0, pCorpse, nullptr, nullptr, kFallen, (int32_t)pUnit->nUnitGUID));
+    CHECK_FALSE(SkItem::ReanimateMonsterCallback(Game(), 0, pCorpse, nullptr, nullptr, kFallen, (int32_t)pUnit->dwId));
     SetStat(pUnit, UNITSTAT_item_reanimate, 0, kFallen);
 }
 
@@ -461,7 +461,7 @@ TEST_CASE("skills: Chilling Armor answers a retaliable missile with a bolt at th
     CHECK(SkItem::ItemEventLaunchMissileOnOwner(Game(), 0, t.Attacker(), pIncoming, nullptr, (eD2Skills)kChillingArmor, 5));
     int nBolts = 0;
     for (D2UnitStrc * p : d2game_units::UnitsOfType(UNIT_MISSILE)) {
-        if (!tBefore.count(std::make_pair((int)UNIT_MISSILE, p->nUnitGUID)) && (int)p->nClassId == nBolt) {
+        if (!tBefore.count(std::make_pair((int)UNIT_MISSILE, p->dwId)) && (int)p->nClassId == nBolt) {
             nBolts++;
         }
     }

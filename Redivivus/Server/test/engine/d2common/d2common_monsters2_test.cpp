@@ -61,7 +61,7 @@ struct TestMonster {
 
 TestMonster * MakeMonster(int nClassId, int nX, int nY) {
     TestMonster * t = (TestMonster *)calloc(1, sizeof(TestMonster));
-    t->u.eUnitType = UNIT_MONSTER;
+    t->u.eType = UNIT_MONSTER;
     t->u.nClassId = nClassId;
     t->u.pPath.pDynamicPath = &t->path;
     t->u.pUnitData.pUnitDataMonster = &t->data;
@@ -299,7 +299,7 @@ TEST_CASE("d2common: the prime evils carry the prime-evil flag") {
     CHECK(Mon::CheckMonStatFlag0xcBit7(&t->u) == 0u);
     t->u.nClassId = -1;
     CHECK(Mon::CheckMonStatFlag0xcBit7(&t->u) == 0u);
-    t->u.eUnitType = UNIT_PLAYER;
+    t->u.eType = UNIT_PLAYER;
     t->u.nClassId = kAndariel;
     CHECK(Mon::CheckMonStatFlag0xcBit7(&t->u) == 0u);
     CHECK(Mon::CheckMonStatFlag0xcBit7(nullptr) == 0u);
@@ -341,10 +341,10 @@ TEST_CASE("d2common: a super-unique name is copied into the monster") {
     // Without a name, monster data or a monster, nothing is written.
     Mon::SetSuperUniqueName(&t->u, nullptr);
     CHECK(t->data.pPathParamOrName.wszMonsterName == nullptr);
-    t->u.eUnitType = UNIT_PLAYER;
+    t->u.eType = UNIT_PLAYER;
     Mon::SetSuperUniqueName(&t->u, wszCopy);
     CHECK(t->data.pPathParamOrName.wszMonsterName == nullptr);
-    t->u.eUnitType = UNIT_MONSTER;
+    t->u.eType = UNIT_MONSTER;
     t->u.pUnitData.pUnitDataMonster = nullptr;
     Mon::SetSuperUniqueName(&t->u, wszCopy);
     Mon::SetSuperUniqueName(nullptr, wszCopy);
@@ -378,7 +378,7 @@ TEST_CASE("d2common: a monster's light radius is its brightest drawn item") {
     }
     t->u.pUnitData.pUnitDataMonster = nullptr;
     CHECK(Mon::GetMaxLightRadiusFromEquipment(&t->u) == 0);
-    t->u.eUnitType = UNIT_PLAYER;
+    t->u.eType = UNIT_PLAYER;
     CHECK(Mon::GetMaxLightRadiusFromEquipment(&t->u) == 0);
     CHECK(Mon::GetMaxLightRadiusFromEquipment(nullptr) == 0);
     free(t);

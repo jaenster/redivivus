@@ -782,8 +782,8 @@ static void __stdcall sExecuteModeBasedAction(int32_t nActionContext, D2UnderMou
     }
 
     if (nActionContext == 1) {
-      eD2UnitType eTargetType = D2Common::Units::GetTypeInline(pUnderMouse->pTarget);
-      int32_t nTargetGUID = D2Common::Units::GetGUIDInline(pUnderMouse->pTarget);
+      eD2UnitType eTargetType = D2Common::Units::GetTypeInline(pUnderMouse->hSelected);
+      int32_t nTargetGUID = D2Common::Units::GetGUIDInline(pUnderMouse->hSelected);
       if (pUnderMouse->flags & 1) {
         if (pUnderMouse->flags & 0x20) {
           if (pUnderMouse->flags & 8) {
@@ -872,15 +872,15 @@ static void __stdcall sInteractWithObject(int32_t nObjectGUID, D2UnderMouseStrc 
       bCanInteract = FALSE;
     }
 
-    if (D2Common::Units::IsObjectInInteractRange(pUnderMouse->pPlayer, pUnderMouse->pTarget) && !D2Common::Units::TestCollisionBetweenInteractingUnits(pUnderMouse->pPlayer, pUnderMouse->pTarget, 0x804)) {
+    if (D2Common::Units::IsObjectInInteractRange(pUnderMouse->pPlayer, pUnderMouse->hSelected) && !D2Common::Units::TestCollisionBetweenInteractingUnits(pUnderMouse->pPlayer, pUnderMouse->hSelected, 0x804)) {
       if (bCanInteract) {
         UnitMode::ExecuteSkillAction(UNITMODEACTION_ITEM_INTERACT, pUnderMouse->pPlayer, 2, nObjectGUID, 0);
       }
       return;
     }
 
-    int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnderMouse->pTarget);
-    int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnderMouse->pTarget);
+    int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnderMouse->hSelected);
+    int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnderMouse->hSelected);
     sMovePlayerToPosition(pUnderMouse->nMoveActionType, pUnderMouse->pPlayer, nX, nY);
     if (bCanInteract) {
       D2Common::Skills::StoreLastSkillHit(0x13, pUnderMouse->pPlayer, UNIT_OBJECT, nObjectGUID);
@@ -889,10 +889,10 @@ static void __stdcall sInteractWithObject(int32_t nObjectGUID, D2UnderMouseStrc 
 
 // 1.14d mac: 001222c3
 static void sInteractWithUnit(D2UnderMouseStrc * pUnderMouse, int32_t nTargetGUID) {
-    uint32_t nDistance = D2Common::Collision::GetDistanceBetweenUnits(pUnderMouse->pTarget, pUnderMouse->pPlayer);
+    uint32_t nDistance = D2Common::Collision::GetDistanceBetweenUnits(pUnderMouse->hSelected, pUnderMouse->pPlayer);
     if (nDistance <= 2) {
       BOOL bBlocked;
-      bBlocked = D2Common::Units::TestCollisionBetweenInteractingUnits(pUnderMouse->pTarget, pUnderMouse->pPlayer, 0x804);
+      bBlocked = D2Common::Units::TestCollisionBetweenInteractingUnits(pUnderMouse->hSelected, pUnderMouse->pPlayer, 0x804);
       if (!bBlocked) {
         UnitMode::ExecuteSkillAction(UNITMODEACTION_ITEM_INTERACT, pUnderMouse->pPlayer, 0, nTargetGUID, 0);
         return;
@@ -913,7 +913,7 @@ static void sInteractWithUnit(D2UnderMouseStrc * pUnderMouse, int32_t nTargetGUI
 
 void __fastcall InteractAtTarget(D2UnitStrc * pTargetUnit) {
     D2UnderMouseStrc sInteractInfo;
-    sInteractInfo.pTarget = pTargetUnit;
+    sInteractInfo.hSelected = pTargetUnit;
     sInteractInfo.pPlayer = GetPlayerUnitUI();
     sInteractInfo.nAttackActionType = 2;
     sInteractWithUnit(&sInteractInfo, !pTargetUnit ? -1 : UnitGetId(pTargetUnit));
@@ -947,7 +947,7 @@ static int sExecuteSkillWithAura(D2UnderMouseStrc * pUnderMouse, eD2UnitType eTa
     int nStepsRemaining;
     int nCurDist = 0;
     int nTotalDist = 0;
-    if (!pUnderMouse->pTarget) {
+    if (!pUnderMouse->hSelected) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x52f);
       exit(-1);
     } else {
@@ -961,7 +961,7 @@ static int sExecuteSkillWithAura(D2UnderMouseStrc * pUnderMouse, eD2UnitType eTa
         return 1;
       }
 
-      bOutOfRange = SkillCheckAuraRange(pUnderMouse->pSkill, pUnderMouse->pTarget, &nCurDist, &nTotalDist);
+      bOutOfRange = SkillCheckAuraRange(pUnderMouse->pSkill, pUnderMouse->hSelected, &nCurDist, &nTotalDist);
       if (bOutOfRange) {
         sExecuteModeBasedAction(1, pUnderMouse);
         return 1;
@@ -985,8 +985,8 @@ static int sExecuteSkillWithAura(D2UnderMouseStrc * pUnderMouse, eD2UnitType eTa
 
         nSrcXPos = D2Common::Units::GetXPosFromDynamicPathUnit(pUnderMouse->pPlayer);
         int32_t nSrcYPos = D2Common::Units::GetYPosFromDynamicPathUnit(pUnderMouse->pPlayer);
-        nDstX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnderMouse->pTarget) - nSrcXPos;
-        nDstY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnderMouse->pTarget) - nSrcYPos;
+        nDstX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnderMouse->hSelected) - nSrcXPos;
+        nDstY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnderMouse->hSelected) - nSrcYPos;
         nDstY = nDstY * nStepsRemaining / nTotalDist;
         nDstX = nDstX * nStepsRemaining / nTotalDist;
         nSrcYPos += nDstY;
@@ -1012,7 +1012,7 @@ static void __stdcall sExecuteSkillAtUnit(eD2UnitType eTargetUnitType, int32_t n
     }
 
     BOOL bInMeleeRange = D2Common::Units::IsInMovingModeEx(pUnit);
-    bInMeleeRange = D2Common::Units::IsInMeleeRange(pUnderMouse->pPlayer, pUnderMouse->pTarget, bInMeleeRange);
+    bInMeleeRange = D2Common::Units::IsInMeleeRange(pUnderMouse->pPlayer, pUnderMouse->hSelected, bInMeleeRange);
     if (bInMeleeRange) {
       sExecuteModeBasedAction(1, pUnderMouse);
       return;
@@ -1082,8 +1082,8 @@ static D2_FORCEINLINE D2MonStatsTxt * PLAYER_GetMonStatsLineInline(int nClassId)
 static void __stdcall sInteractWithUnitByType(eD2UnitType eTargetUnitType, int32_t nTargetGUID, D2UnderMouseStrc * pUnderMouse) {
     D2UnitStrc* pPlayerUnit = GetPlayerUnitUI();
     int nInteractRange;
-    D2UnitStrc* pTarget = pUnderMouse->pTarget;
-    D2UnitStrc* pTargetUnit = pUnderMouse->pTarget;
+    D2UnitStrc* pTarget = pUnderMouse->hSelected;
+    D2UnitStrc* pTargetUnit = pUnderMouse->hSelected;
     if (pTarget) {
       switch (UnitGetType(pTarget)) {
         case UNIT_OBJECT: {
@@ -1092,15 +1092,15 @@ static void __stdcall sInteractWithUnitByType(eD2UnitType eTargetUnitType, int32
           }
           D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(!pTargetUnit ? -1 : UnitGetClass(pTargetUnit));
           BOOL bCanInteract = TRUE;
-          if (pUnderMouse->pTarget && UnitGetClass(pUnderMouse->pTarget) == 0x3b && D2Common::DATATBLS::ItemStats::StatsGetState(pPlayerUnit, STATE_just_portaled) != STATE_none) {
+          if (pUnderMouse->hSelected && UnitGetClass(pUnderMouse->hSelected) == 0x3b && D2Common::DATATBLS::ItemStats::StatsGetState(pPlayerUnit, STATE_just_portaled) != STATE_none) {
             bCanInteract = FALSE;
           }
-          if (!D2Common::Units::IsObjectInInteractRange(pUnderMouse->pPlayer, pUnderMouse->pTarget) || D2Common::Units::TestCollisionBetweenInteractingUnits(pUnderMouse->pPlayer, pUnderMouse->pTarget, 0x804)) {
+          if (!D2Common::Units::IsObjectInInteractRange(pUnderMouse->pPlayer, pUnderMouse->hSelected) || D2Common::Units::TestCollisionBetweenInteractingUnits(pUnderMouse->pPlayer, pUnderMouse->hSelected, 0x804)) {
             if (CheckPendingInteraction(eTargetUnitType, nTargetGUID)) {
               return;
             }
-            const int32_t nTargetY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnderMouse->pTarget);
-            sMovePlayerToPosition(pUnderMouse->nMoveActionType, pUnderMouse->pPlayer, D2Common::Units::GetXPosFromDynamicPathUnit(pUnderMouse->pTarget), nTargetY);
+            const int32_t nTargetY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnderMouse->hSelected);
+            sMovePlayerToPosition(pUnderMouse->nMoveActionType, pUnderMouse->pPlayer, D2Common::Units::GetXPosFromDynamicPathUnit(pUnderMouse->hSelected), nTargetY);
             if (bCanInteract) {
               D2Common::Skills::StoreLastSkillHit(0x13, pUnderMouse->pPlayer, eTargetUnitType, nTargetGUID);
               GAME::Game::SetMouseButtonEventPending();
@@ -1117,7 +1117,7 @@ static void __stdcall sInteractWithUnitByType(eD2UnitType eTargetUnitType, int32
           if (*(uint8_t*)&pUnderMouse->flags & 8) {
             return;
           }
-          if (D2Common::Collision::GetDistanceBetweenUnits(pTarget, pUnderMouse->pPlayer) > 4 || D2Common::Units::TestCollisionBetweenInteractingUnits(pUnderMouse->pPlayer, pUnderMouse->pTarget, 0x804)) {
+          if (D2Common::Collision::GetDistanceBetweenUnits(pTarget, pUnderMouse->pPlayer) > 4 || D2Common::Units::TestCollisionBetweenInteractingUnits(pUnderMouse->pPlayer, pUnderMouse->hSelected, 0x804)) {
             if (CheckPendingInteraction(eTargetUnitType, nTargetGUID)) {
               return;
             }
@@ -1131,7 +1131,7 @@ static void __stdcall sInteractWithUnitByType(eD2UnitType eTargetUnitType, int32
           return;
         }
         case UNIT_PLAYER: {
-          if (D2Common::Collision::GetDistanceBetweenUnits(pTarget, pUnderMouse->pPlayer) <= 4 && !D2Common::Units::TestCollisionBetweenInteractingUnits(pUnderMouse->pPlayer, pUnderMouse->pTarget, 0x804)) {
+          if (D2Common::Collision::GetDistanceBetweenUnits(pTarget, pUnderMouse->pPlayer) <= 4 && !D2Common::Units::TestCollisionBetweenInteractingUnits(pUnderMouse->pPlayer, pUnderMouse->hSelected, 0x804)) {
             UnitMode::ExecuteSkillAction(UNITMODEACTION_ITEM_INTERACT, pUnderMouse->pPlayer, eTargetUnitType, nTargetGUID, 0);
             return;
           }
@@ -1139,11 +1139,11 @@ static void __stdcall sInteractWithUnitByType(eD2UnitType eTargetUnitType, int32
           D2Common::Skills::StoreLastSkillHit(0x13, pUnderMouse->pPlayer, eTargetUnitType, nTargetGUID);
           return;
         }
-        case UNIT_WARP: {
+        case UNIT_ROOMTILE: {
           if (GAME::Game::GetGlobalTickCount() < GAME::Game::GetSyncTickCount()) {
             return;
           }
-          if (D2Common::Collision::GetDistanceBetweenUnits(pUnderMouse->pTarget, pUnderMouse->pPlayer) > 4) {
+          if (D2Common::Collision::GetDistanceBetweenUnits(pUnderMouse->hSelected, pUnderMouse->pPlayer) > 4) {
             UnitMode::ExecuteSkillAction(pUnderMouse->nAttackActionType, pUnderMouse->pPlayer, eTargetUnitType, nTargetGUID, 0);
             D2Common::Skills::StoreLastSkillHit(0x13, pUnderMouse->pPlayer, eTargetUnitType, nTargetGUID);
           } else {
@@ -1173,20 +1173,20 @@ check_range:
         if (pTarget->pPath.pDynamicPath) {
           D2Common::PATH::DynamicPath::ZeroPathPointsSize(pTarget->pPath.pDynamicPath);
         }
-        pTargetUnit = pUnderMouse->pTarget;
+        pTargetUnit = pUnderMouse->hSelected;
         const int nUnitId = !pTargetUnit ? -1 : UnitGetId(pTargetUnit);
-        const eD2UnitType eUnitType = !pUnderMouse->pTarget ? UNIT_COUNT : UnitGetType(pUnderMouse->pTarget);
+        const eD2UnitType eUnitType = !pUnderMouse->hSelected ? NUM_UNITTYPE : UnitGetType(pUnderMouse->hSelected);
         const int32_t nTargetY = D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit);
-        GAME::Msg::D2GSSendIntIntIntInt(0x59, eUnitType, nUnitId, D2Common::Units::GetXPosFromDynamicPathUnit(pUnderMouse->pTarget), nTargetY);
-        pTargetUnit = pUnderMouse->pTarget;
+        GAME::Msg::D2GSSendIntIntIntInt(0x59, eUnitType, nUnitId, D2Common::Units::GetXPosFromDynamicPathUnit(pUnderMouse->hSelected), nTargetY);
+        pTargetUnit = pUnderMouse->hSelected;
         if (pTargetUnit && UnitGetType(pTargetUnit) == UNIT_MONSTER && pTargetUnit->pUnitData.pUnitDataMonster) {
           pTargetUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.wClientFlags |= 1;
         }
-        UnitMode::SetAnimMode(pUnderMouse->pTarget, eD2PlayerAnimMode_ns::Neutral);
+        UnitMode::SetAnimMode(pUnderMouse->hSelected, eD2PlayerAnimMode_ns::Neutral);
       }
     }
 
-    if (D2Common::Collision::GetDistanceBetweenUnits(pUnderMouse->pTarget, pUnderMouse->pPlayer) > nInteractRange) {
+    if (D2Common::Collision::GetDistanceBetweenUnits(pUnderMouse->hSelected, pUnderMouse->pPlayer) > nInteractRange) {
       UnitMode::ExecuteSkillAction(pUnderMouse->nAttackActionType, pUnderMouse->pPlayer, eTargetUnitType, nTargetGUID, 0);
       D2UnitStrc* pPlayer = pUnderMouse->pPlayer;
       if (pPlayer && UnitGetType(pPlayer) == UNIT_PLAYER && pPlayer->pUnitData.pUnitDataPlayer) {
@@ -1280,11 +1280,11 @@ static uint32_t sInputCheckSkillAction(D2UnderMouseStrc * pUnderMouse) {
 
     uint32_t dwMouseFlags = pUnderMouse->flags;
     _bNeedsTarget = dwMouseFlags >> 5 & 1;
-    if (dwMouseFlags & 2 && !pUnderMouse->pTarget) {
+    if (dwMouseFlags & 2 && !pUnderMouse->hSelected) {
       _bNeedsTarget = 1;
     }
 
-    pUnderMouse->pTarget = GAME::Select::CheckTarget(pUnderMouse->pSkill, pUnderMouse->pTarget, (int32_t*)&pUnderMouse->nX, (int32_t*)&pUnderMouse->nY, (uint8_t)dwMouseFlags, _bNeedsTarget);
+    pUnderMouse->hSelected = GAME::Select::CheckTarget(pUnderMouse->pSkill, pUnderMouse->hSelected, (int32_t*)&pUnderMouse->nX, (int32_t*)&pUnderMouse->nY, (uint8_t)dwMouseFlags, _bNeedsTarget);
     nQueuedSkill = Cursor::GetItemType();
     if (nQueuedSkill == 6) {
       UI::ui::DropCursorItemOnGround();
@@ -1420,7 +1420,7 @@ static void sInputExecuteSkillCommand(D2UnderMouseStrc * pUnderMouse) {
 
     D2UnitStrc* pPlayerUnit_lcl = pUnderMouse->pPlayer;
     uint32_t dwFlags = pUnderMouse->flags;
-    D2UnitStrc* pUnit = pUnderMouse->pTarget;
+    D2UnitStrc* pUnit = pUnderMouse->hSelected;
     D2SkillStrc** ppSkill = &pUnderMouse->pSkill;
     BOOL bForceInteract = FALSE;
     const int nWeaponClass = D2Common::Skills::GetSkillWeaponClass(pPlayerUnit_lcl, *ppSkill);
@@ -1450,7 +1450,7 @@ static void sInputExecuteSkillCommand(D2UnderMouseStrc * pUnderMouse) {
           }
           bForceInteract = TRUE;
           break;
-        case UNIT_WARP:
+        case UNIT_ROOMTILE:
           dwFlags |= 0x100;
           goto cast_or_move_to_point;
       }
@@ -1498,7 +1498,7 @@ use_on_target_unit:
         switch (nTargetType) {
           case UNIT_OBJECT:
           case UNIT_ITEM:
-          case UNIT_WARP:
+          case UNIT_ROOMTILE:
             if ((dwFlags & 2) && nWeaponClass != 1) {
               return;
             }
@@ -1602,7 +1602,7 @@ BOOL __fastcall IsUnitNotMoving(D2UnderMouseStrc * pUnderMouse) {
       return 0;
     }
     if (dwFlags & 4) {
-      gnUnitClickState = pUnderMouse->pTarget != nullptr ? 2 : 1;
+      gnUnitClickState = pUnderMouse->hSelected != nullptr ? 2 : 1;
       return 1;
     }
 
@@ -1610,12 +1610,12 @@ BOOL __fastcall IsUnitNotMoving(D2UnderMouseStrc * pUnderMouse) {
       if (!gnUnitClickState) {
         return 0;
       }
-      const D2UnitStrc* pTarget = pUnderMouse->pTarget;
+      const D2UnitStrc* pTarget = pUnderMouse->hSelected;
       if (!pTarget) {
         return 1;
       }
       const int nTargetType = static_cast<int>(UnitGetType(pTarget));
-      if (nTargetType < 0 || (nTargetType > static_cast<int>(UNIT_MONSTER) && nTargetType != static_cast<int>(UNIT_WARP))) {
+      if (nTargetType < 0 || (nTargetType > static_cast<int>(UNIT_MONSTER) && nTargetType != static_cast<int>(UNIT_ROOMTILE))) {
         return 0;
       }
       const D2UnitStrc* pPlayer = pUnderMouse->pPlayer;
@@ -1711,10 +1711,10 @@ static uint32_t sWalkToCoordOrUnit(D2UnderMouseStrc * pMouse) {
       bRunWalkMismatch = 1;
     }
 
-    if (pMouse->pTarget) {
+    if (pMouse->hSelected) {
       pPlayerUnit_lcl = CUnit::GetConfirmedTargetUnit(pMouse->pPlayer);
-      if (pMouse->pTarget != pPlayerUnit_lcl || bRunWalkMismatch) {
-        D2Common::PATH::DynamicPath::SetTarget(pDynamicPath, pMouse->pTarget);
+      if (pMouse->hSelected != pPlayerUnit_lcl || bRunWalkMismatch) {
+        D2Common::PATH::DynamicPath::SetTarget(pDynamicPath, pMouse->hSelected);
         pMouse->flags |= 0x80;
         sInputExecuteSkillCommand(pMouse);
         return 1;
@@ -1854,15 +1854,15 @@ int __fastcall ClickMap(int32_t clickType, int32_t nX, int32_t nY, uint16_t mous
     memset(&mouse, 0, sizeof(mouse));
     mouse.flags = 0;
     mouse.pPlayer = GetPlayerUnitUI();
-    mouse.pTarget = GAME::Select::GetSelectedUnit();
+    mouse.hSelected = GAME::Select::GetSelectedUnit();
     mouse.nX = nXConverted;
     mouse.nY = nY;
-    if (mouse.pTarget) {
-      switch (UnitGetType(mouse.pTarget)) {
+    if (mouse.hSelected) {
+      switch (UnitGetType(mouse.hSelected)) {
         case UNIT_OBJECT:
         case UNIT_ITEM:
-          mouse.nX = D2Common::Units::GetXPosFromDynamicPathUnit(mouse.pTarget);
-          mouse.nY = D2Common::Units::GetYPosFromDynamicPathUnit(mouse.pTarget);
+          mouse.nX = D2Common::Units::GetXPosFromDynamicPathUnit(mouse.hSelected);
+          mouse.nY = D2Common::Units::GetYPosFromDynamicPathUnit(mouse.hSelected);
           break;
       }
     }
@@ -1881,8 +1881,8 @@ int __fastcall ClickMap(int32_t clickType, int32_t nX, int32_t nY, uint16_t mous
 
     switch (clickType) {
       case 0:
-        if (mouse.pTarget) {
-          GAME::Select::UpdateUnitSelection(mouse.pTarget);
+        if (mouse.hSelected) {
+          GAME::Select::UpdateUnitSelection(mouse.hSelected);
         } else {
           GAME::Select::ClearSelectedUnit();
         }
@@ -1897,8 +1897,8 @@ int __fastcall ClickMap(int32_t clickType, int32_t nX, int32_t nY, uint16_t mous
         mouse.flags |= 0x11;
         return sInputHandleLeftClickWithPet(&mouse);
       case 3:
-        if (mouse.pTarget) {
-          GAME::Select::UpdateUnitSelection(mouse.pTarget);
+        if (mouse.hSelected) {
+          GAME::Select::UpdateUnitSelection(mouse.hSelected);
         } else {
           GAME::Select::ClearSelectedUnit();
         }
@@ -2019,7 +2019,7 @@ void __fastcall HandlePlayerDeath(D2SCmdSynchDeadBodyStrc * pDeathMsg) {
         D2Common::INVENTORY::Inventory::Unknown5(pInventory, (uint32_t)eBodyLoc);
         Engine::Gfx::LoadUnitModeCof(pUnit, 0);
         if (!pItem) {
-          eUnitType = UNIT_COUNT;
+          eUnitType = NUM_UNITTYPE;
           nUnitGUID = -1;
         } else {
           eUnitType = UnitGetType(pItem);

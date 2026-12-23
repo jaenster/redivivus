@@ -519,7 +519,7 @@ void __stdcall ToggleHirelingIconsVisibility() {
       case 0:
         {
           eGameType = GAME::Game::GetD2GSGameType();
-          if (eGameType == GAMETYPE_SINGLEPLAYER) {
+          if (eGameType == GT_SINGLE_PLAYER) {
             gnHireDisplayMode = 2;
             gnHireIconHoverIndex = 0;
             ui::SetUIFlag(UI_HIREICONS, UI_RESET, 0);
@@ -533,7 +533,7 @@ void __stdcall ToggleHirelingIconsVisibility() {
       case 1:
         {
           eGameType = GAME::Game::GetD2GSGameType();
-          if (eGameType == GAMETYPE_SINGLEPLAYER) {
+          if (eGameType == GT_SINGLE_PLAYER) {
             gnHireDisplayMode = 0;
             ui::SetUIFlag(UI_HIREICONS, UI_SET, 0);
             return;

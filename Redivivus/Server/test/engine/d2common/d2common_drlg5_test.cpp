@@ -112,7 +112,7 @@ struct LocalAct {
 int CountNear(D2RoomExStrc * pRoomEx, D2RoomExStrc * pWho) {
     int n = 0;
     for (int i = 0; i < pRoomEx->nDrlgRoomsExNearCount; ++i) {
-        n += pRoomEx->ppDrlgRoomsExNear[i] == pWho;
+        n += pRoomEx->pptVisibleRooms[i] == pWho;
     }
     return n;
 }
@@ -280,7 +280,7 @@ TEST_CASE("d2common: a client act activates a room and its neighbours and lets t
     CHECK(pDrlg->nRoomDataGeneration > nGenBefore);
     // InitNearRooms counts a priority-2 reference on each near room per near room naming it.
     for (int i = 0; i < pFirst->nDrlgRoomsExNearCount; ++i) {
-        D2RoomExStrc * pNear = pFirst->ppDrlgRoomsExNear[i];
+        D2RoomExStrc * pNear = pFirst->pptVisibleRooms[i];
         CHECK(pNear->awRoomsInList[2] >= 1);
         CHECK(pNear->fRoomStatus <= 2);
     }
@@ -396,7 +396,7 @@ TEST_CASE("d2common: lava tiles of the River of Flame cycle one visible frame at
     // The grids of the room and how often AnimateTiles visits each (once per near entry).
     std::map<D2DrlgAnimTileGridStrc *, int> tVisits;
     for (int i = 0; i < pRoomEx->nDrlgRoomsExNearCount; ++i) {
-        D2RoomExStrc * pNear = pRoomEx->ppDrlgRoomsExNear[i];
+        D2RoomExStrc * pNear = pRoomEx->pptVisibleRooms[i];
         if ((pNear->eRoomExFlags & 0x8000000) && pNear->pRoomTiles) {
             for (D2DrlgAnimTileGridStrc * g = pNear->pRoomTiles->pAnimTiles; g; g = g->pNext) {
                 ++tVisits[g];
@@ -446,7 +446,7 @@ TEST_CASE("d2common: lava tiles of the River of Flame cycle one visible frame at
     // every grid near the destination; an unknown source room gives frame 0.
     ROOM * pOther = nullptr;
     for (int i = 0; i < pRoomEx->nDrlgRoomsExNearCount && !pOther; ++i) {
-        D2RoomExStrc * pNear = pRoomEx->ppDrlgRoomsExNear[i];
+        D2RoomExStrc * pNear = pRoomEx->pptVisibleRooms[i];
         if (pNear != pRoomEx) {
             pOther = tAct.Room(pNear);
         }
@@ -454,7 +454,7 @@ TEST_CASE("d2common: lava tiles of the River of Flame cycle one visible frame at
     REQUIRE(pOther != nullptr);
     int nSourceFrame = 0;
     for (int i = 0; i < pRoomEx->nDrlgRoomsExNearCount; ++i) {
-        D2DrlgTileGridStrc * t = pRoomEx->ppDrlgRoomsExNear[i]->pRoomTiles;
+        D2DrlgTileGridStrc * t = pRoomEx->pptVisibleRooms[i]->pRoomTiles;
         if (t && t->pAnimTiles) {
             nSourceFrame = t->pAnimTiles->nCurrentFrame;
             break;
@@ -463,7 +463,7 @@ TEST_CASE("d2common: lava tiles of the River of Flame cycle one visible frame at
     Dun::InitRoomTileAnimation(tAct.p, pRoom, pOther);
     D2RoomExStrc * pOtherEx = pOther->pRoomEx;
     for (int i = 0; i < pOtherEx->nDrlgRoomsExNearCount; ++i) {
-        D2DrlgTileGridStrc * t = pOtherEx->ppDrlgRoomsExNear[i]->pRoomTiles;
+        D2DrlgTileGridStrc * t = pOtherEx->pptVisibleRooms[i]->pRoomTiles;
         for (D2DrlgAnimTileGridStrc * g = t ? t->pAnimTiles : nullptr; g; g = g->pNext) {
             CHECK(g->nCurrentFrame == nSourceFrame);
         }
@@ -472,7 +472,7 @@ TEST_CASE("d2common: lava tiles of the River of Flame cycle one visible frame at
     memset(&tStranger, 0, sizeof(tStranger));
     Dun::InitRoomTileAnimation(tAct.p, &tStranger, pOther);
     for (int i = 0; i < pOtherEx->nDrlgRoomsExNearCount; ++i) {
-        D2DrlgTileGridStrc * t = pOtherEx->ppDrlgRoomsExNear[i]->pRoomTiles;
+        D2DrlgTileGridStrc * t = pOtherEx->pptVisibleRooms[i]->pRoomTiles;
         for (D2DrlgAnimTileGridStrc * g = t ? t->pAnimTiles : nullptr; g; g = g->pNext) {
             CHECK(g->nCurrentFrame == 0);
         }
@@ -513,7 +513,7 @@ TEST_CASE("d2common: standing under a Kurast Docks roof pop fades it out and lea
     // The near rooms that share the map: UpdatePops works on theirs.
     std::vector<D2RoomExStrc *> tShare;
     for (int i = 0; i < pRoomEx->nDrlgRoomsExNearCount; ++i) {
-        D2RoomExStrc * pNear = pRoomEx->ppDrlgRoomsExNear[i];
+        D2RoomExStrc * pNear = pRoomEx->pptVisibleRooms[i];
         if (MapOf(pNear) == pMap && pNear->pRoom) {
             tShare.push_back(pNear);
         }
@@ -595,7 +595,7 @@ TEST_CASE("d2common: a room ex lookup tries its hint, then the hint's near rooms
     CHECK(Drlg::GetRoomOfCoords(nX, nY, pDrlg, nullptr, nullptr) == pFirst);
     CHECK(Drlg::GetRoomOfCoords(nX, nY, pDrlg, nullptr, pMoor) == pFirst);
     for (int i = 0; i < pFirst->nDrlgRoomsExNearCount; ++i) {
-        D2RoomExStrc * pNear = pFirst->ppDrlgRoomsExNear[i];
+        D2RoomExStrc * pNear = pFirst->pptVisibleRooms[i];
         if (pNear == pFirst) {
             continue;
         }

@@ -50,7 +50,7 @@ std::vector<D2UnitStrc *> NewMissiles(const UnitSet & tBefore, int nClass) {
 
 // A stat list carrying eState attached to pUnit, as SetStateWithExpiryTime leaves one.
 D2StatListExStrc * AddStateList(D2UnitStrc * pUnit, eD2States eState) {
-    D2StatListExStrc * p = (D2StatListExStrc *)StatsEx::AllocStatList(Game()->pMemoryPool, 2, 0, UnitGetType(pUnit), (int32_t)pUnit->nUnitGUID);
+    D2StatListExStrc * p = (D2StatListExStrc *)StatsEx::AllocStatList(Game()->pMemoryPool, 2, 0, UnitGetType(pUnit), (int32_t)pUnit->dwId);
     if (!p) {
         return nullptr;
     }
@@ -111,7 +111,7 @@ TEST_CASE("skills4: the perpendicular missile line fires calc1 missiles across t
     std::vector<D2UnitStrc *> aLine = NewMissiles(tBefore, kJavelin);
     CHECK(aLine.size() == 4);
     for (D2UnitStrc * p : aLine) {
-        CHECK(p->nOwnerGUID == pUnit->nUnitGUID);
+        CHECK(p->nOwnerGUID == pUnit->dwId);
         CHECK(D2Common::Units::Missile::GetTotalFrames(p) == EngineTest::MissilesRow(kJavelin)->Range + EngineTest::MissilesRow(kJavelin)->LevRange);
         CHECK(D2Common::Units::Missile::GetLevel(p) == 1);
     }
@@ -181,7 +181,7 @@ TEST_CASE("skills4: Jump's charge leap waits for the landing, then clears its fl
     // combat queue (DamageProcessCombatQueueEntry); a missing target falls through to return 1.
     pMonster->nActionFrame = 2;
     Sk::SetParam3(pSkill, UNIT_PLAYER);
-    Sk::SetParam4(pSkill, (int32_t)pUnit->nUnitGUID);
+    Sk::SetParam4(pSkill, (int32_t)pUnit->dwId);
     CHECK(Mon::SrvDoFuncChargeLeapAttack(Game(), pMonster, (eD2Skills)kJump, 1) == 1);
     CHECK(pMonster->nActionFrame == 0);
     pMonster->nActionFrame = 2;
@@ -220,7 +220,7 @@ TEST_CASE("skills4: a sand leaper landing on its leap point turns toward its tar
     Sk::SetFlags(pSkill, 0x100);
     Sk::SetParam1(pSkill, X(pLeaper));
     Sk::SetParam2(pSkill, Y(pLeaper));
-    Sk::SetParam4(pSkill, (int32_t)pUnit->nUnitGUID);
+    Sk::SetParam4(pSkill, (int32_t)pUnit->dwId);
     CHECK(Mon::SrvDoFuncChargeLeapAttack(Game(), pLeaper, (eD2Skills)kJump, 1) == 1);
     CHECK(Sk::GetFlags(pSkill) == 1);
     tPlayer.Reset();
@@ -263,12 +263,12 @@ TEST_CASE("skills4: Unsummon picks an owned pet whose pet type allows it") {
     EngineTest::SetMonsterOwner(pGame, pOther, pUnit);
     Pets::SkillResummonPet(pGame, pUnit, pPet, nYes, 4);
     Pets::SkillResummonPet(pGame, pUnit, pOther, nNo, 4);
-    REQUIRE(Pets::GetOwnersPetType(pUnit, (int32_t)pPet->nUnitGUID) == nYes);
+    REQUIRE(Pets::GetOwnersPetType(pUnit, (int32_t)pPet->dwId) == nYes);
     Sk::SetParam1(pSkill, 0);
     // 0x0056cba0: the aimed monster is the caster's pet of an unsummonable type: param1 = its GUID.
     Aim(pUnit, pPet);
     CHECK(SkSrv::SrvStFuncUnsummon(pGame, pUnit, (eD2Skills)kUnsummon, 1) == 1);
-    CHECK(Sk::GetParam1(pSkill) == (int32_t)pPet->nUnitGUID);
+    CHECK(Sk::GetParam1(pSkill) == (int32_t)pPet->dwId);
     // A pet type without the bit: 0, param1 untouched.
     Sk::SetParam1(pSkill, 0);
     Aim(pUnit, pOther);
@@ -277,8 +277,8 @@ TEST_CASE("skills4: Unsummon picks an owned pet whose pet type allows it") {
     // A player target or no target: 0.
     Aim(pUnit, nullptr, X(pUnit) + 2, Y(pUnit));
     CHECK(SkSrv::SrvStFuncUnsummon(pGame, pUnit, (eD2Skills)kUnsummon, 1) == 0);
-    Pets::RemovePetByGuidAndNotify(pGame, pUnit, pPet->nUnitGUID, 0);
-    Pets::RemovePetByGuidAndNotify(pGame, pUnit, pOther->nUnitGUID, 0);
+    Pets::RemovePetByGuidAndNotify(pGame, pUnit, pPet->dwId, 0);
+    Pets::RemovePetByGuidAndNotify(pGame, pUnit, pOther->dwId, 0);
     D2Common::Units::SetCurrentSkill(pUnit, nullptr);
     tPlayer.Reset();
 }

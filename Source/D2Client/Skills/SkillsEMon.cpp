@@ -728,7 +728,7 @@ using ::D2Common::Units::GetClassIdInline;
 
 // 1.14d mac: 0008c2b8
 int __fastcall SkillsCltCheckSkillIsValid(D2UnitStrc * pUnit, ::SGAMEDATA * pGame) {
-    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_MISSILE) {
+    if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_MISSILE) {
       return 0;
     }
 
@@ -743,7 +743,7 @@ namespace D2Client::SKILLS::SkillsEMon {
 // @sourcefile .\SKILLS\SkillsEMon.cpp
 // 1.14d mac: 0008bf38
 BOOL __fastcall CltDoFuncEMonVineAttack(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_MONSTER) {
+    if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return 0;
     }
 

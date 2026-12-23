@@ -131,7 +131,7 @@ TEST_CASE("unitgame: arena kills score from the game's arena.txt row") {
     Arena::UpdatePlayerKillState(pGame, tA.pClient);
     std::vector<uint8_t> p = FindPacket(tA.Drain(), 0x65, 7);
     REQUIRE(p.size() == 7);
-    CHECK(ReadU32(&p[1]) == tA.pUnit->nUnitGUID);
+    CHECK(ReadU32(&p[1]) == tA.pUnit->dwId);
     CHECK(ReadU16(&p[5]) == 321);
     Arena::ClearScoreDirty(pGame, tA.pUnit);
     CHECK(pA->bScoreDirty == 0);
@@ -142,7 +142,7 @@ TEST_CASE("unitgame: arena kills score from the game's arena.txt row") {
     std::vector<uint8_t> a = tA.Drain();
     bool bSawB = false;
     for (size_t i = 0; i + 7 <= a.size(); i++) {
-        if (a[i] == 0x65 && ReadU32(&a[i + 1]) == tB.pUnit->nUnitGUID) {
+        if (a[i] == 0x65 && ReadU32(&a[i + 1]) == tB.pUnit->dwId) {
             bSawB = ReadU16(&a[i + 5]) == 77;
         }
     }
@@ -198,7 +198,7 @@ TEST_CASE("unitgame: picked-up gold is shared evenly with party members on the s
     std::vector<uint8_t> a = tA.Drain();
     bool bSawB = false;
     for (size_t i = 0; i + 6 <= a.size(); i++) {
-        if (a[i] == 0x7f && a[i + 1] == 1 && ReadU32(&a[i + 4]) == tB.pUnit->nUnitGUID) {
+        if (a[i] == 0x7f && a[i + 1] == 1 && ReadU32(&a[i + 4]) == tB.pUnit->dwId) {
             bSawB = true;
         }
     }

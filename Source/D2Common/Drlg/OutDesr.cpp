@@ -154,7 +154,7 @@ void __fastcall PlaceAct2CanyonExitPresets(D2DrlgLevelStrc * pLevel) {
     D2DrlgLevelDataWildernessLevel* pLevelData = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
     D2DrlgOrthStrc* pOutdoorRoom = pLevelData->pOrthData;
     while (pOutdoorRoom) {
-      if (pOutdoorRoom->pLink.pLevel->eD2LevelId == 0x28) {
+      if (pOutdoorRoom->pLink.pLevel->eLevelId == 0x28) {
         break;
       }
 
@@ -357,7 +357,7 @@ static void sAddAct124SecondaryBorderSubId213(D2DrlgLevelStrc * pLevel) {
 // 1.14d mac: 001540e3
 void __fastcall AddExits(D2DrlgLevelStrc * pLevel) {
     int32_t nLine;
-    switch (pLevel->eD2LevelId) {
+    switch (pLevel->eLevelId) {
       case 0x29:
 
       case 0x2a:
@@ -486,7 +486,7 @@ void __fastcall InitAct2OutdoorLevel(D2DrlgLevelStrc * pLevel) {
     D2LvlPrestId nPresetId0[2];
     OutPlace::SetOutGridLinkFlags(pLevel);
     OutPlace::PlaceAct1245OutdoorBorders(pLevel);
-    switch (pLevel->eD2LevelId) {
+    switch (pLevel->eLevelId) {
       case 0x29:
         PlaceAct2CanyonExitPresets(pLevel);
       sAddAct124SecondaryBorderSubId213(pLevel);

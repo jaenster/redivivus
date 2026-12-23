@@ -126,7 +126,7 @@ struct LoadedNeighbours {
     D2DrlgActStrc * pAct;
     std::vector<ROOM *> tAdded;
     explicit LoadedNeighbours(ROOM * pRoom) : pAct(pRoom->pDrlgAct) {
-        D2DrlgLevelStrc * pLevel = pRoom->pRoomEx->pLevel;
+        D2DrlgLevelStrc * pLevel = pRoom->pRoomEx->ptDrlgLevel;
         const int nLX = pLevel->sCoordinatesAndSize.WorldPosition.x;
         const int nLY = pLevel->sCoordinatesAndSize.WorldPosition.y;
         const int nLW = pLevel->sCoordinatesAndSize.WorldSize.x;
@@ -338,7 +338,7 @@ int WalkPath(Monster & m, int * pBadSteps, int * pBlocked, int * pOutside) {
 }
 
 bool InUnitList(ROOM * pRoom, D2UnitStrc * pUnit) {
-    for (D2UnitStrc * p = pRoom->pUnitList; p; p = p->pRoomNext) {
+    for (D2UnitStrc * p = pRoom->pUnitList; p; p = p->ptRoomNext) {
         if (p == pUnit) {
             return true;
         }
@@ -605,7 +605,7 @@ TEST_CASE("d2common: a path towards another monster stops short of it and recalc
         int nGuid = 0;
         Dyn::GetTargetTypeAndGUID(p, &eType, &nGuid);
         CHECK(eType == UNIT_MONSTER);
-        CHECK((uint32_t)nGuid == tTarget.pUnit->nUnitGUID);
+        CHECK((uint32_t)nGuid == tTarget.pUnit->dwId);
         Dyn::SetVelocities(p, kSpeed, (char *)__FILE__, __LINE__);
         REQUIRE(Dyn::CalcPath(p, m.pUnit, 1) > 0);
         // With a target unit the target coordinate is the unit's own position.

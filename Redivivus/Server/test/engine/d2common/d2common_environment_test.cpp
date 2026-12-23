@@ -43,8 +43,8 @@ struct LevelRoom {
         r = (ROOM *)calloc(1, sizeof(ROOM));
         ex = (D2RoomExStrc *)calloc(1, sizeof(D2RoomExStrc));
         lvl = (D2DrlgLevelStrc *)calloc(1, sizeof(D2DrlgLevelStrc));
-        lvl->eD2LevelId = eLevel;
-        ex->pLevel = lvl;
+        lvl->eLevelId = eLevel;
+        ex->ptDrlgLevel = lvl;
         r->pRoomEx = ex;
     }
     ~LevelRoom() {

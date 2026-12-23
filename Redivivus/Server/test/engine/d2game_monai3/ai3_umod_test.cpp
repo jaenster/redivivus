@@ -83,7 +83,7 @@ TEST_CASE("ai3 umod: a promoted monster is a champion exactly when its first rol
         nChampions += bChampion ? 1 : 0;
         nUniques += bChampion ? 0 : 1;
         // The promoted monster dies like any other, to the player on odd seeds.
-        const uint32_t nGuid = pMon->nUnitGUID;
+        const uint32_t nGuid = pMon->dwId;
         D2Game::UNIT::SUnitDmg::KillMonster(f.Game(), pMon, (nSeed & 1) ? f.Player() : nullptr, 1);
         if (D2UnitStrc * p = FindMonster(nGuid)) {
             CHECK((Mode(p) == kModeDeath || Mode(p) == kModeDead));

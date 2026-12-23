@@ -1061,7 +1061,7 @@ void __fastcall ForEachUnitInRadius(D2UnitStrc * pUnit, int32_t nCenterX, int32_
 
       D2UnitStrc* pTarget = ppRoomList[nRoom]->pUnitList;
       while (pTarget) {
-        D2UnitStrc* pNext = pTarget->pRoomNext;
+        D2UnitStrc* pNext = pTarget->ptRoomNext;
         if (pTarget != pUnit
             && nRadiusSq >= D2Common::PATH::DynamicPath::GetDistanceSquaredXY(nCenterX, nCenterY, D2Common::Units::GetXPosFromDynamicPathUnitInline(pTarget), D2Common::Units::GetYPosFromDynamicPathUnitInline(pTarget))
             && Skills::CheckTarget(pUnit, pTarget, nTargetFlags)
@@ -2196,7 +2196,7 @@ BOOL __fastcall StartNormalAttackOnTarget(D2UnitStrc * pUnit, D2UnitStrc * pTarg
     memset(&nMsgHandle, 0, sizeof(nMsgHandle));
     nMsgHandle.nSkillId = 0;
     nMsgHandle.nItemId = -1;
-    eD2UnitType eTargetType = UNIT_COUNT;
+    eD2UnitType eTargetType = NUM_UNITTYPE;
     if (pTargetUnit) {
       eTargetType = UnitGetType(pTargetUnit);
     }
@@ -2293,7 +2293,7 @@ void __fastcall CltProcessActiveSkill(D2UnitStrc * pUnit, eD2Skills eExpiredSkil
 
 // 1.14d mac: 00083fa5
 void __fastcall CreateActiveSkillStatList(D2UnitStrc * pUnit) {
-    D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(nullptr, 6, 0x32, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
+    D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(nullptr, 6, 0x32, !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
     if (!pStatsEx) {
       return;
     }
@@ -2389,7 +2389,7 @@ int32_t __fastcall GetMeleeRangePlusFour(D2UnitStrc * pUnit) {
 // @sourcefile .\SKILLS\Skills.cpp
 // 1.14d mac: 00084411
 void __fastcall CltAllocStatListForSkill(D2UnitStrc * pUnit, int32_t nAttackRate) {
-    D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(nullptr, 4, 0, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
+    D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(nullptr, 4, 0, !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
     if (!pStatsEx) {
       return;
     }

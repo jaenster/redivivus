@@ -65,13 +65,13 @@ TEST_CASE("ai4 tail: an item-effect cast needs an ItemEffect skill and puts the 
     CHECK(Cast(pGame, pMon, kAttack, f.Player(), t) == 0);
     CHECK(Cast(pGame, pMon, kJab, f.Player(), t) == 0);
     CHECK(t.nGuid == 0x55);
-    // Fire Bolt has no ItemTarget: the out values are UNIT_COUNT / -1 / 0, 0 and the missile spawns.
+    // Fire Bolt has no ItemTarget: the out values are NUM_UNITTYPE / -1 / 0, 0 and the missile spawns.
     // With no old target the SP1 the cast set is put back to what it was, and the SKSRVDOFUNC bit too.
     const uint32_t nX = Sp1X(pMon);
     const uint32_t nY = Sp1Y(pMon);
     pMon->eUnitFlags &= ~UNITFLAG_SKSRVDOFUNC;
     CHECK(Cast(pGame, pMon, kFireBolt, f.Player(), t) != 0);
-    CHECK(t.eType == UNIT_COUNT);
+    CHECK(t.eType == NUM_UNITTYPE);
     CHECK(t.nGuid == -1);
     CHECK(t.nX == 0);
     CHECK(t.nY == 0);
@@ -140,11 +140,11 @@ TEST_CASE("ai4 tail: the corpse cast targets a corpse in range and gives up with
     Out t;
     // No corpse about: FindAndTargetCorpse fails and the cast returns 0 (the out values reset).
     CHECK(Cast(pGame, pMon, kCorpseExplosion, nullptr, t) == 0);
-    CHECK(t.eType == UNIT_COUNT);
+    CHECK(t.eType == NUM_UNITTYPE);
     CHECK(t.nGuid == -1);
     D2UnitStrc * pCorpse = Corpse(f, kFallen, -3, 2, 0x4704);
     REQUIRE(pCorpse != nullptr);
-    eD2UnitType eType = UNIT_COUNT;
+    eD2UnitType eType = NUM_UNITTYPE;
     int nGuid = -1;
     if (AI::FindAndTargetCorpse(pGame, pMon, kCorpseExplosion, 1, &eType, &nGuid)) {
         CHECK(eType == UNIT_MONSTER);
@@ -172,10 +172,10 @@ TEST_CASE("ai4 tail: the killer cast keeps a target the caster has") {
     CHECK(AI::AcquireKillerAsTarget(pGame, pMon, 0, 0, &eType, &nGuid) == 1);
     CHECK(eType == (eD2UnitType)0x55);
     CHECK(nGuid == 0x55);
-    // Through Bone Spirit (ItemTarget 4) with the player as pUnit2 the out values stay UNIT_COUNT.
+    // Through Bone Spirit (ItemTarget 4) with the player as pUnit2 the out values stay NUM_UNITTYPE.
     Out t;
     CHECK(Cast(pGame, pMon, kBoneSpirit, f.Player(), t) != 0);
-    CHECK(t.eType == UNIT_COUNT);
+    CHECK(t.eType == NUM_UNITTYPE);
     CHECK(t.nGuid == -1);
     f.Free(pMon);
 }

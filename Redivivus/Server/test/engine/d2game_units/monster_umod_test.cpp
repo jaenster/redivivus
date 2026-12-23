@@ -45,7 +45,7 @@ struct BossFlagsRestore {
 int CountNewMonsters(const UnitScope & tScope) {
     int n = 0;
     for (D2UnitStrc * p : UnitsOfType(UNIT_MONSTER)) {
-        n += tScope.tBefore.count(std::make_pair((int)UNIT_MONSTER, p->nUnitGUID)) ? 0 : 1;
+        n += tScope.tBefore.count(std::make_pair((int)UNIT_MONSTER, p->dwId)) ? 0 : 1;
     }
     return n;
 }
@@ -133,7 +133,7 @@ TEST_CASE("units: every monumod.txt modifier added to a skeleton lands in its mo
         CHECK(Mon::CountActiveUMods(pList) >= nBefore + 1);
         CHECK(pList[nBefore] == nMod);
         Tick(10);
-        pUnit = D2Game::UNIT::SUnit::FindUnitFromTable(pWorld->pGame, UNIT_MONSTER, pUnit->nUnitGUID);
+        pUnit = D2Game::UNIT::SUnit::FindUnitFromTable(pWorld->pGame, UNIT_MONSTER, pUnit->dwId);
         if (pUnit) {
             CHECK(Stat(pUnit, UNITSTAT_hitpoints) <= Stat(pUnit, UNITSTAT_maxhp));
         }

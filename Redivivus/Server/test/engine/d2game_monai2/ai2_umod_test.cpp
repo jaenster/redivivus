@@ -28,7 +28,7 @@ constexpr int kSkeleton = 0;
 int MissilesOf(D2UnitStrc * pOwner, int nMissile) {
     int n = 0;
     for (D2UnitStrc * p : UnitsOfType(UNIT_MISSILE)) {
-        if (p->eOwnerType == UNIT_MONSTER && p->nOwnerGUID == pOwner->nUnitGUID && p->nClassId == nMissile) {
+        if (p->eOwnerType == UNIT_MONSTER && p->nOwnerGUID == pOwner->dwId && p->nClassId == nMissile) {
             n++;
         }
     }
@@ -163,7 +163,7 @@ TEST_CASE("ai2 umod: a slain monster with the after-death modifier rises at most
     REQUIRE(f.Ok());
     D2UnitStrc * pMon = f.Spawn(kSkeleton, 5, 0, 0x2a05);
     REQUIRE(pMon != nullptr);
-    const uint32_t nGuid = pMon->nUnitGUID;
+    const uint32_t nGuid = pMon->dwId;
     // SelfResurrect (0x005a3910): nothing for a living monster.
     D2Game::Monsters::SelfResurrect(f.Game(), pMon, 0, 0);
     CHECK(D2Game::Ai::AiGeneral::GetAiArgument(pMon, 1) == 0);

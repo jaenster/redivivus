@@ -53,7 +53,7 @@ namespace D2Win::Src::D2WinList {
 // 1.14d mac: 00049f3e
 BOOL __fastcall FormsFreeD2WinList(::D2WinList * pList) {
     D2WinListEntry* pNextEntry;
-    if (pList->sControl.neD2FormType != FORM_List) {
+    if (pList->sControl.eType != D2WIN_LIST) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x80);
       exit(-1);
     }
@@ -74,7 +74,7 @@ void __fastcall AddListItem(::D2WinList * pList, uint16_t * wszText, fpListEntry
     int pTextWidth;
     int32_t nLine;
     D2WinListEntry* pTailEntry;
-    if (pList->sControl.neD2FormType != FORM_List) {
+    if (pList->sControl.eType != D2WIN_LIST) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa1);
       exit(-1);
     }
@@ -137,7 +137,7 @@ void __fastcall AddListItem(::D2WinList * pList, uint16_t * wszText, fpListEntry
 // Returns the position of pSelectedEntry in the entry chain (pNext), or -1 when nothing is selected; halts (D2WinList.cpp line 210, ptListData->eType == D2WIN_LIST) on a non-list control.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 int __fastcall GetSelectedIndex(::D2WinList * pList) {
-    if (pList->sControl.neD2FormType != FORM_List) {
+    if (pList->sControl.eType != D2WIN_LIST) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd2);
       exit(-1);
     }
@@ -163,7 +163,7 @@ int __fastcall GetSelectedIndex(::D2WinList * pList) {
 // Returns entry nIndex of the list (walks pNext from pFirstEntry), or NULL; halts (D2WinList.cpp line 229, eType == D2WIN_LIST) on a non-list control.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 D2WinListEntry * __fastcall GetEntryByIndex(::D2WinList * pList, int nIndex) {
-    if (pList->sControl.neD2FormType != FORM_List) {
+    if (pList->sControl.eType != D2WIN_LIST) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe5);
       exit(-1);
     }
@@ -189,7 +189,7 @@ D2WinListEntry * __fastcall GetEntryByIndex(::D2WinList * pList, int nIndex) {
 // Returns the list's item count (+0x50 sEntriesControl.nItemCount, incremented by AddListItem); halts (D2WinList.cpp line 248, eType == D2WIN_LIST) on a non-list control.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 int __fastcall GetItemCount(::D2WinList * pList) {
-    if (pList->sControl.neD2FormType != FORM_List) {
+    if (pList->sControl.eType != D2WIN_LIST) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf8);
       exit(-1);
     }
@@ -217,7 +217,7 @@ void __stdcall FreePentSpinCursor() {
 
 // 1.14d mac: 00049a45 D2Win::Src::D2WinList::Draw
 BOOL __fastcall Draw(::D2WinList * pList) {
-    if (pList->sControl.neD2FormType != FORM_List) {
+    if (pList->sControl.eType != D2WIN_LIST) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x119);
       exit(-1);
     }
@@ -276,7 +276,7 @@ BOOL __stdcall Push(D2ControlMsg * pControlMsg) {
     BOOL bCallbackResult;
     D2WinListEntry* pEntry;
     ::D2WinList* pList = (::D2WinList*)pControlMsg->pControl;
-    if (pList->sControl.neD2FormType != FORM_List) {
+    if (pList->sControl.eType != D2WIN_LIST) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x154);
       exit(-1);
     }
@@ -311,7 +311,7 @@ BOOL __stdcall Push(D2ControlMsg * pControlMsg) {
 BOOL __stdcall ListCheck(D2ControlMsg * pList) {
     BOOL bCallbackResult;
     ::D2WinList* pControl = (::D2WinList*)pList->pControl;
-    if (pControl->sControl.neD2FormType != FORM_List) {
+    if (pControl->sControl.eType != D2WIN_LIST) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x179);
       exit(-1);
     }
@@ -332,7 +332,7 @@ BOOL __stdcall ListCheck(D2ControlMsg * pList) {
 // 1.14d mac: 00049d87 D2Win::Src::D2WinList::Key
 BOOL __stdcall Key(D2ControlMsg * pControlMsg) {
     ::D2WinList* pList = (::D2WinList*)pControlMsg->pControl;
-    if (pList->sControl.neD2FormType != FORM_List) {
+    if (pList->sControl.eType != D2WIN_LIST) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 399);
       exit(-1);
     }
@@ -449,7 +449,7 @@ static_assert(sizeof(void*) != 4 || sizeof(D2WinListItemDefStrc) == 0x10, "list 
 
     ::D2WinList* pList = D2_NEW_AT(::D2WinList, ".\\Src\\D2WinList.cpp", 0x2e);
     memset(pList, 0, sizeof(*pList));
-    pList->sControl.neD2FormType = FORM_List;
+    pList->sControl.eType = D2WIN_LIST;
     pList->sControl.dwState |= Fog::BitBuffer::gadwBitMasks[0];
     pList->sControl.dwState |= Fog::BitBuffer::gadwBitMasks[2];
     pList->sControl.dwPosX = nPosX;

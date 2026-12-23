@@ -103,7 +103,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SoundChannelStrc {
     /* 0x20 */ float fUnitDistance; // unit distance (pChannel[8])
     /* 0x24 */ int nStreamStartPos; // stream start offset (pChannel[9])
     /* 0x28 */ struct D2SoundListNodeStrc * pUnitList; // ptr to global3 timing struct (checked non-null + [4]!=0)
-    /* 0x2C */ struct D2ClientSoundChannelStrc * pClientChannel; // unknown
+    /* 0x2C */ struct D2ClientSoundChannelStrc * hChannel; // unknown
     /* 0x30 */ int nPlayMode; // 1=streaming
     /* 0x34 */ uint32_t nScheduledTime; // global3+delay scheduled start time (pChannel[0xd])
     /* 0x38 */ int nVolume; // volume (pChannel[0xe])
@@ -157,14 +157,14 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SoundListNodeStrc {
 #ifndef D2_DEFINED_D2SoundSmpStrc
 #define D2_DEFINED_D2SoundSmpStrc
 struct D2SoundSmpStrc {
-    /* 0x00 */ struct IDirectSoundBuffer * pDSBuffer; // IDirectSoundBuffer
+    /* 0x00 */ struct IDirectSoundBuffer * ptSoundBuffer; // IDirectSoundBuffer
     /* 0x04 */ uint32_t nBufSize; // total DirectSound buffer size in bytes
     /* 0x08 */ uint32_t nHalfBufSize; // half buffer size
 #if !(!defined(_WIN32) && D2_MAC_CARBON)  // the 1.14d Mac sample has no 3D buffer and no EAX set: 0x58 bytes, pPcmData at +0x0C
     /* 0x0C */ struct IDirectSound3DBuffer * pDS3DBuffer; // IDirectSound3DBuffer (stereo only)
     /* 0x10 */ struct IKsPropertySet * pEaxInterface; // IKsPropertySet (EAX), QI'd from pDS3DBuffer
 #endif
-    /* 0x14 */ uint8_t * pPcmData; // pointer to PCM source data
+    /* 0x14 */ uint8_t * pbRawData; // pointer to PCM source data
     /* 0x18 */ uint32_t nPcmSize; // PCM data size in bytes
     /* 0x1C */ int32_t bIsPlaying; // non-zero if buffer is currently playing
     /* 0x20 */ uint32_t field_08; // unknown

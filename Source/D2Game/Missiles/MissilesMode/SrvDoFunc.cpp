@@ -159,7 +159,7 @@ int32_t __fastcall MissileSrvDoFuncDataPlayerOrAllyMonster(D2UnitStrc * pUnit, D
       return 0;
     }
 
-    eD2UnitType eUnitType = UNIT_COUNT;
+    eD2UnitType eUnitType = NUM_UNITTYPE;
     if (pUnit) {
       eUnitType = UnitGetType(pUnit);
     }

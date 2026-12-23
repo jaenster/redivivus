@@ -949,8 +949,8 @@ D2UnitStrc * __fastcall CubeGenerateOutput(::SGAMEDATA * pGame, D2UnitStrc * pUn
               D2SetsTxtFStrc sProperty;
               sProperty.fcode = pMod->nMod;
               sProperty.fparam = pMod->nModParam;
-              sProperty.fmin = pMod->nModMin;
-              sProperty.fmax = pMod->nModMax;
+              sProperty.nModMin = pMod->nModMin;
+              sProperty.nModMax = pMod->nModMax;
               D2Common::ITEMS::ItemMods::ApplyRunewordProperties(pItem, &sProperty, pGame->bExpansion);
             }
           }

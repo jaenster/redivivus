@@ -377,7 +377,7 @@ TEST_CASE("skills3: DamageSetUnitToLevel gives a mercenary twice the experience 
     tPet.nSeed = 0x1234;
     tPet.nNameId = pRow->nNameFirst;
     tPet.nType = pRow->id;
-    D2Game::PLAYER::PlayerPets::PetsUpdatePetData(pOwner, PETTYPE_hireable, (int32_t)pMerc->nUnitGUID, &tPet);
+    D2Game::PLAYER::PlayerPets::PetsUpdatePetData(pOwner, PETTYPE_hireable, (int32_t)pMerc->dwId, &tPet);
     const int nLevel = pRow->level + 2;
     D2Game::Monster::MonsterAI::MercApplyLevelStats(pGame, pOwner, pMerc, nLevel);
     REQUIRE(Stat(pMerc, UNITSTAT_level) == nLevel);
@@ -405,5 +405,5 @@ TEST_CASE("skills3: DamageSetUnitToLevel gives a mercenary twice the experience 
     Dmg::DamageSetUnitToLevel(pGame, pMerc, nLevel);
     CHECK((uint32_t)StatsEx::GetUnitStat(pMerc, UNITSTAT_experience, 0) == nNew);
     SetStat(pOwner, UNITSTAT_level, nOwnerLevel);
-    D2Game::PLAYER::PlayerPets::RemovePetByGuidAndNotify(pGame, pOwner, pMerc->nUnitGUID, 0);
+    D2Game::PLAYER::PlayerPets::RemovePetByGuidAndNotify(pGame, pOwner, pMerc->dwId, 0);
 }

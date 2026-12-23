@@ -240,7 +240,7 @@ void WithBadClass(D2UnitStrc * pPlayer, D2UnitStrc * pTarget, int nMissile, bool
 void CheckWorld(D2UnitStrc * pPlayer, D2UnitStrc * pTarget) {
     CHECK_FALSE(UnitIsDead(pPlayer));
     CHECK(Stat(pPlayer, UNITSTAT_hitpoints) <= Stat(pPlayer, UNITSTAT_maxhp));
-    D2UnitStrc * p = D2Game::UNIT::SUnit::FindUnitFromTable(Game(), UNIT_MONSTER, pTarget->nUnitGUID);
+    D2UnitStrc * p = D2Game::UNIT::SUnit::FindUnitFromTable(Game(), UNIT_MONSTER, pTarget->dwId);
     if (p) {
         CHECK(Stat(p, UNITSTAT_hitpoints) >= 0);
         CHECK(Stat(p, UNITSTAT_hitpoints) <= Stat(p, UNITSTAT_maxhp));

@@ -433,7 +433,7 @@ D2StatListStrc * __stdcall AllocStatList(D2PoolManagerStrc * pMemory, int32_t nF
 
 eD2UnitType __stdcall GetOwnerType(D2StatListExStrc * pStatList) {
     if (!pStatList) {
-      return UNIT_COUNT;
+      return NUM_UNITTYPE;
     }
 
     return pStatList->sStatList.eOwnerType;
@@ -1810,7 +1810,7 @@ D2StatListExStrc * __stdcall AllocStatListEx(D2UnitStrc * pUnit, uint32_t dwFlag
     D2StatListExStrc* pStatsEx = D2_NEW_POOL_AT(pUnit->pMemory, D2StatListExStrc, ".\\Stats\\StatsEx.cpp", 0x586);
     memset(pStatsEx, 0, sizeof(D2StatListExStrc));
     pStatsEx->sStatList.pMemory = pUnit->pMemory;
-    pStatsEx->sStatList.eOwnerType = !pUnit ? UNIT_COUNT : UnitGetType(pUnit);
+    pStatsEx->sStatList.eOwnerType = !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit);
     pStatsEx->sStatList.nOwnerGUID = !pUnit ? -1 : UnitGetId(pUnit);
     pStatsEx->sStatList.nFlags = dwFlags & 1 | 0x80000000;
     pStatsEx->fpCallback = pfnStatChangeCb;

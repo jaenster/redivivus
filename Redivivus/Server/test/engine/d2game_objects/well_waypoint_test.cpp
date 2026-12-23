@@ -87,11 +87,11 @@ TEST_CASE("d2game objects: a waypoint opens on first use and sends the waypoint 
     // Operating: SCMD 0x63 with the waypoint's GUID, and the player interacts with it.
     REQUIRE(D2Game::UNIT::SUnit::GetInteractInfo(tPlayer.pUnit, &eType, &nGuid));
     CHECK(eType == UNIT_OBJECT);
-    CHECK(nGuid == pWp->nUnitGUID);
+    CHECK(nGuid == pWp->dwId);
     const std::vector<uint8_t> aStream = tPlayer.Drain();
     bool bFound = false;
     for (size_t i = 0; i + 5 <= aStream.size(); i++) {
-        if (aStream[i] == 0x63 && D2GamePlayersTest::ReadU32(&aStream[i + 1]) == pWp->nUnitGUID) {
+        if (aStream[i] == 0x63 && D2GamePlayersTest::ReadU32(&aStream[i + 1]) == pWp->dwId) {
             bFound = true;
         }
     }
@@ -148,18 +148,18 @@ TEST_CASE("d2game objects: an item given to an obelisk is used up and its bonus 
 
     // nParam 2 (close): SCMD 0x58 with UI type 1, the object back to mode 0, the interaction ended.
     tPlayer.Drain();
-    CHECK(D2Game::Objects::ObjectsMode::ReceiveItemToObject(pGame, p->nUnitGUID, pObelisk->nUnitGUID, 0, 2) == 1);
+    CHECK(D2Game::Objects::ObjectsMode::ReceiveItemToObject(pGame, p->dwId, pObelisk->dwId, 0, 2) == 1);
     uint8_t nType = 0;
     uint8_t nState = 0;
-    REQUIRE(FindItemAccept(tPlayer.Drain(), pObelisk->nUnitGUID, &nType, &nState));
+    REQUIRE(FindItemAccept(tPlayer.Drain(), pObelisk->dwId, &nType, &nState));
     CHECK(nType == 1);
     CHECK(ModeOf(pObelisk) == 0u);
 
     // nParam 3 with an item not on the cursor: RemoveItemIfOnCursor fails, UI type 4.
     D2UnitStrc * pLoose = d2game_items::GroundItem("gcv");
     REQUIRE(pLoose != nullptr);
-    CHECK(D2Game::Objects::ObjectsMode::ReceiveItemToObject(pGame, p->nUnitGUID, pObelisk->nUnitGUID, pLoose->nUnitGUID, 3) == 1);
-    REQUIRE(FindItemAccept(tPlayer.Drain(), pObelisk->nUnitGUID, &nType, &nState));
+    CHECK(D2Game::Objects::ObjectsMode::ReceiveItemToObject(pGame, p->dwId, pObelisk->dwId, pLoose->dwId, 3) == 1);
+    REQUIRE(FindItemAccept(tPlayer.Drain(), pObelisk->dwId, &nType, &nState));
     CHECK(nType == 4);
     d2game_items::FreeGround(pLoose);
 
@@ -171,13 +171,13 @@ TEST_CASE("d2game objects: an item given to an obelisk is used up and its bonus 
     D2Common::Stats::StatsEx::SetUnitStat(pGem, UNITSTAT_quantity, 1, 0);
     d2game_items::OnGround(pGem);
     REQUIRE(d2game_items::PickUp(p, pGem));
-    const uint32_t nGemGuid = pGem->nUnitGUID;
+    const uint32_t nGemGuid = pGem->dwId;
     const int nSubType = d2game_items::ItemsTxt("gcv")->bSubType;
     const int32_t nMaxMana = StatsEx::GetMaxManaFromUnit(p);
     const int32_t nMaxLife = StatsEx::GetMaxLifeFromUnit(p);
     tPlayer.Drain();
-    CHECK(D2Game::Objects::ObjectsMode::ReceiveItemToObject(pGame, p->nUnitGUID, pObelisk->nUnitGUID, nGemGuid, 3) == 1);
-    REQUIRE(FindItemAccept(tPlayer.Drain(), pObelisk->nUnitGUID, &nType, &nState));
+    CHECK(D2Game::Objects::ObjectsMode::ReceiveItemToObject(pGame, p->dwId, pObelisk->dwId, nGemGuid, 3) == 1);
+    REQUIRE(FindItemAccept(tPlayer.Drain(), pObelisk->dwId, &nType, &nState));
     CHECK(nType == 5);
     CHECK(d2game_items::Inv::INVENTORYGetHandItem(d2game_items::InvOf(p)) == nullptr);
     CHECK(D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nGemGuid) == nullptr);

@@ -321,7 +321,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2PresetUnitStrc {
     /* 0x08 */ int nPosX; // X position in world coordinates (sub-tile units)
     /* 0x0C */ struct D2PresetUnitStrc * pPresetUnitNext; // Next preset unit in linked list
     /* 0x10 */ struct D2MapAIStrc * pMapAI; // path points: {nSize, D2PathPosStrc[nSize]}; ParsePresetsOfDrlgFile fills it, CopyMapAI deep-copies it
-    /* 0x14 */ eD2UnitType eType; // Unit type (UNIT_MONSTER=1, UNIT_OBJECT=2, UNIT_ITEM=4, UNIT_WARP=5)
+    /* 0x14 */ eD2UnitType eType; // Unit type (UNIT_MONSTER=1, UNIT_OBJECT=2, UNIT_ITEM=4, UNIT_ROOMTILE=5)
     /* 0x18 */ int nPosY; // Y position in world coordinates (sub-tile units)
     /* 0x1C */ int nFlags; // Flags bitmask (bit 0 = auto-generated object)
 }; D2_PACKED_END

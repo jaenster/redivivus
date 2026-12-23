@@ -650,7 +650,7 @@ static uint32_t __stdcall sCanHitTarget(D2UnitStrc * pUnit, D2UnitStrc * pUnit1,
 
 // 1.14d mac: 00116163
 int32_t __fastcall SrvDoFuncData02(D2UnitStrc * pUnit, D2MissileCltCollideCtxStrc * pCtx) {
-    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_MONSTER) {
+    if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return 0;
     }
 
@@ -4891,7 +4891,7 @@ void __fastcall CltDoFuncBasicMissile(D2UnitStrc * pUnit) {
 
     BOOL bIsLocalPlayer = 0;
     switch (geGameType) {
-      case GAMETYPE_SINGLEPLAYER:
+      case GT_SINGLE_PLAYER:
       case GAMETYPE_SINGLEPLAYER_UNCAPPED:
       case GAMETYPE_OBNET_HOST:
       case GAMETYPE_LAN_HOST:
@@ -6145,7 +6145,7 @@ void __fastcall CltDoFuncCairnStones(D2UnitStrc * pUnit) {
             }
           }
         }
-        pStone = pStone->pRoomNext;
+        pStone = pStone->ptRoomNext;
       } while (pStone);
     }
 
@@ -6470,7 +6470,7 @@ void __fastcall CltDoFuncDistraction(D2UnitStrc * pUnit) {
       }
     }
 
-    CUnit::RemoveFromClientHashTable(!pUnit ? -1 : UnitGetId(pUnit), !pUnit ? UNIT_COUNT : UnitGetType(pUnit));
+    CUnit::RemoveFromClientHashTable(!pUnit ? -1 : UnitGetId(pUnit), !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit));
 }
 
 // 1.14d mac: 0010c876
@@ -6540,7 +6540,7 @@ void __fastcall CltDoFuncLightningTrailingJavelin(D2UnitStrc * pUnit) {
       }
     }
 
-    CUnit::RemoveFromClientHashTable(!pUnit ? -1 : UnitGetId(pUnit), !pUnit ? UNIT_COUNT : UnitGetType(pUnit));
+    CUnit::RemoveFromClientHashTable(!pUnit ? -1 : UnitGetId(pUnit), !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit));
 }
 
 // 1.14d mac: 0010cae5

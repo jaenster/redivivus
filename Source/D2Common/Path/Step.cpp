@@ -65,7 +65,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_21(D2UnitStrc * p) 
 // pRoomNext), flags the room change and links it into pRoom. Unreferenced out-of-line copy at
 // 0064faa0; sDrlgPathUpdateUnitRoom expands it.
 static void DrlgPathMoveUnitToRoom(D2DynamicPathStrc * pDynamicPath, ROOM * pRoom) {
-    D2UnitStrc* pUnit = pDynamicPath->pOwner;
+    D2UnitStrc* pUnit = pDynamicPath->hUnit;
     pDynamicPath->pRoomNext = pDynamicPath->pRoom;
     if (pDynamicPath->pRoom) {
       Unit::RemoveUnitFromRoom(pUnit);
@@ -120,7 +120,7 @@ static void __stdcall sDrlgPathSetPathPosition(POINT tFixed, ROOM * pRoom, D2Dyn
     Drlg::Transform::MapWorldToScreenCoords(&nScreenX, &nScreenY);
     pDynamicPath->ScreenPos.x = nScreenX;
     pDynamicPath->ScreenPos.y = nScreenY;
-    if (pDynamicPath->pOwner && pDynamicPath->nFlags & 1) {
+    if (pDynamicPath->hUnit && pDynamicPath->nFlags & 1) {
       sDrlgPathUpdateUnitRoom(pRoom, pDynamicPath);
     }
 }
@@ -137,7 +137,7 @@ void __stdcall DrlgPathClearPathPosition(D2DynamicPathStrc * pDynamicPath) {
     }
 
     pDynamicPath->pRoomNext = pDynamicPath->pRoom;
-    Unit::RemoveUnitFromRoom(pDynamicPath->pOwner);
+    Unit::RemoveUnitFromRoom(pDynamicPath->hUnit);
     pDynamicPath->nFlags |= 2;
 }
 
@@ -441,7 +441,7 @@ int32_t __fastcall DrlgPathAdvanceAlongPathPoints(D2DynamicPathStrc * pDynamicPa
 // Tests whether a single path step from tOldPos to tNewPos is passable for pDynamicPath's owner. If the path has flag 0x4 (teleport/move-collision update), directly calls UpdateCollisionType and returns 1. Otherwise calls RemoveGetCollisionType or RemoveGetCollisionWidth (based on bbox flag 0x40000), accumulates the result into eCollisionFlag, and returns 1 (passable) or 0 (blocked) depending on collision bits 0x1/0x4.
 static BOOL __stdcall sCheckCollisionOnStep(D2PathPointStrc tNewPos, D2PathPointStrc tOldPos, D2DynamicPathStrc * pDynamicPath) {
     if (pDynamicPath->nFlags & 4) {
-      if (!(Units::GetTypeInline(pDynamicPath->pOwner) == UNIT_PLAYER || Units::GetTypeInline(pDynamicPath->pOwner) == UNIT_MONSTER)) {
+      if (!(Units::GetTypeInline(pDynamicPath->hUnit) == UNIT_PLAYER || Units::GetTypeInline(pDynamicPath->hUnit) == UNIT_MONSTER)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x209);
         exit(-1);
       }
@@ -643,7 +643,7 @@ static uint32_t sCheckIfTargetReached(D2DynamicPathStrc * pDynamicPath) {
     }
 
     D2UnitStrc* pTargetUnit = pDynamicPath->pTargetUnit;
-    D2UnitStrc* pUnit = pDynamicPath->pOwner;
+    D2UnitStrc* pUnit = pDynamicPath->hUnit;
     D2_STALE_TARGET_READ("sCheckIfTargetReached", pDynamicPath);
     if (!pTargetUnit) {
       // codegen-chosen: the end test held in an int
@@ -687,7 +687,7 @@ static uint32_t sCheckIfTargetReached(D2DynamicPathStrc * pDynamicPath) {
 }
 
 BOOL __fastcall CheckPathCollision(D2UnitStrc * pUnit, D2DynamicPathStrc * pDynamicPath) {
-    eD2UnitType eOwnerType = UNIT_COUNT;
+    eD2UnitType eOwnerType = NUM_UNITTYPE;
     if (pUnit) {
       eOwnerType = UnitGetType(pUnit);
     }
@@ -784,7 +784,7 @@ void __stdcall MoveUnitToUnitPosition(D2UnitStrc * pUnit, D2UnitStrc * pTargetUn
 
 // Advances a dynamic path one sub-tile step. Calls sCalcDirectMovementVector to get the delta, adds it to the current sub-tile position, then calls sTraceCollisionPath if the integer tile cell changed. On collision: if a mover monster owns the path, calls RecalculatePath; otherwise snaps direction registers. Writes the new fixed-point position into *pNewPos. Returns true if the path is still in motion, false if stopped or collided without rerouting.
 static BOOL __stdcall sCalcMovementStep(POINT * pNewPos, uint32_t * pnSteps, D2DynamicPathStrc * pSkillsTxt) {
-    D2UnitStrc* pUnit = pSkillsTxt->pOwner;
+    D2UnitStrc* pUnit = pSkillsTxt->hUnit;
     pSkillsTxt->eCollisionFlag = 0;
     *pnSteps = 0;
 
@@ -903,7 +903,7 @@ BOOL __stdcall AdvanceUnitAlongPath(D2UnitStrc * pUnit, int pExternalPath) {
 static BOOL __stdcall sMoveUnitToPosition(ROOM * pRoom, D2PathPointStrc tTargetPos, D2DynamicPathStrc * pPath) {
     eCollisionFlags eNewCollision;
     D2PathPointStrc tOldPos;
-    if (!pPath->pOwner || UnitGetType(pPath->pOwner) != UNIT_MISSILE) {
+    if (!pPath->hUnit || UnitGetType(pPath->hUnit) != UNIT_MISSILE) {
       tOldPos.nX = pPath->Coords.tSubtile.nPosX;
       tOldPos.nY = pPath->Coords.tSubtile.nPosY;
       if (tTargetPos.nX || tTargetPos.nY) {
@@ -952,7 +952,7 @@ static int __stdcall sMoveObjectToPosition(ROOM * pRoom, D2PathPointStrc tTarget
     D2PathPointStrc tCurPos;
     tCurPos.nX = pPath->Coords.tSubtile.nPosX;
     tCurPos.nY = pPath->Coords.tSubtile.nPosY;
-    if (!pPath->pOwner || UnitGetType(pPath->pOwner) != UNIT_MISSILE) {
+    if (!pPath->hUnit || UnitGetType(pPath->hUnit) != UNIT_MISSILE) {
       if (tTargetPos.nX || tTargetPos.nY) {
         Collision::UpdateCollisionType(pPath->pRoom, tCurPos.nX, tCurPos.nY, pRoom, tTargetPos.nX, tTargetPos.nY, pPath->nCollisionPattern, pPath->nCollisionFlag);
       } else {
@@ -1018,7 +1018,7 @@ BOOL __stdcall MoveUnitToRoomPosition(D2DynamicPathStrc * pDynamicPath, D2UnitSt
 
 BOOL __stdcall TestLineOfSight(D2DynamicPathStrc * pDynamicPath, D2UnitStrc * pUnit, ROOM * pRoom, int32_t nTargetX, int32_t nTargetY) {
     ROOM* pBetterRoom;
-    const eD2UnitType eUnitType = pUnit ? UnitGetType(pUnit) : UNIT_COUNT;
+    const eD2UnitType eUnitType = pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE;
     if (!(eUnitType == UNIT_PLAYER || eUnitType == UNIT_MONSTER)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x50d);
       exit(-1);

@@ -489,7 +489,7 @@ void __stdcall DrawHealthOrb() {
         nRegenWidth = 0x50;
       }
       if (nRegenWidth > nPercentHideFromBottom) {
-        if (D2gfx::D2GFX::GetRendererMode() == RENDERER_Direct3D) {
+        if (D2gfx::D2GFX::GetRendererMode() == DISPLAYTYPE_DIRECT3D) {
           D2gfx::D2GFX::DrawVerticalCropImage(&sGfxData, 0x1c, Inv::ScreenSizeY - 0xd, nPercentHideFromBottom, nRegenWidth - nPercentHideFromBottom, DRAW_VERYTRANSPARENT);
         } else {
           D2gfx::D2GFX::DrawVerticalCropImage(&sGfxData, 0x1d, Inv::ScreenSizeY - 0xd, nPercentHideFromBottom, nRegenWidth - nPercentHideFromBottom, DRAW_VERYTRANSPARENT);
@@ -538,7 +538,7 @@ void __stdcall DrawManaOrb() {
         nRegenWidth = 0x50;
       }
       if (nRegenWidth > nPercentHideFromBottom) {
-        if (D2gfx::D2GFX::GetRendererMode() == RENDERER_Direct3D) {
+        if (D2gfx::D2GFX::GetRendererMode() == DISPLAYTYPE_DIRECT3D) {
           D2gfx::D2GFX::DrawVerticalCropImage(&sGfxData, ui::ScreenSizeX - 0x70, Inv::ScreenSizeY - 0xd, nPercentHideFromBottom, nRegenWidth - nPercentHideFromBottom, DRAW_VERYTRANSPARENT);
         } else {
           D2gfx::D2GFX::DrawVerticalCropImage(&sGfxData, ui::ScreenSizeX - 0x6f, Inv::ScreenSizeY - 0xd, nPercentHideFromBottom, nRegenWidth - nPercentHideFromBottom, DRAW_VERYTRANSPARENT);

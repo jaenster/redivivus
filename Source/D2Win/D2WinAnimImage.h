@@ -42,13 +42,13 @@ struct FORMS_AnimFrameStrc {
 namespace D2Win {
 
 // Function declarations
-// Returns the current animation state (field 0x14) from D2WinAnimImage. Validates form type is FORM_Image (2).
+// Returns the current animation state (field 0x14) from D2WinAnimImage. Validates form type is D2WIN_IMAGE (2).
 int32_t __fastcall GetCurrentState(::D2WinAnimImage * pAnimImage);
 // Attempts to transition animation from state 3 (loaded) to state 4 (playing). Resets frame counter and updates tick timestamp. Returns 1 if transitioned, 0 if already playing or stopped.
 BOOL __fastcall TryAdvanceToPlaying(::D2WinAnimImage * pAnimImage);
 BOOL __fastcall Draw(::D2WinAnimImage * pAnimImage);
 BOOL __stdcall Push(struct D2ControlMsg * pControlMsg);
-// Sets bAnimate (+0x5c): while it is 0, Draw keeps nCurrentFrame where it is. Returns 1; halts if the control is not FORM_Image.
+// Sets bAnimate (+0x5c): while it is 0, Draw keeps nCurrentFrame where it is. Returns 1; halts if the control is not D2WIN_IMAGE.
 // Provenance: asm 00500810 (RET 8); callers pass 0 for create-account forms 6 and 7 (004303a2, 004325c5).
 BOOL __stdcall SetAnimate(::D2WinAnimImage * pAnimImage, BOOL bAnimate);
 // @sourcefile .\D2WinAnimImage.cpp

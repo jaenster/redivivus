@@ -45,12 +45,12 @@ inline bool D2cHasDynamicPath(eD2UnitType eType) {
 // or D2cFreeUnit.
 inline D2cTestUnit * D2cMakeUnit(eD2UnitType eType, int nClass = 0, uint32_t nGUID = 0) {
     D2cTestUnit * t = (D2cTestUnit *)calloc(1, sizeof(D2cTestUnit));
-    t->u.eUnitType = eType;
+    t->u.eType = eType;
     t->u.nClassId = nClass;
-    t->u.nUnitGUID = nGUID;
+    t->u.dwId = nGUID;
     if (D2cHasDynamicPath(eType)) {
         t->u.pPath.pDynamicPath = &t->dyn;
-        t->dyn.pOwner = &t->u;
+        t->dyn.hUnit = &t->u;
     } else {
         t->u.pPath.pStaticPath = &t->stat;
     }
@@ -129,9 +129,9 @@ const int32_t kD2cItemOwnerGUID = 12345;
 
 inline D2cTestItem * D2cMakeItem(int32_t nClass, uint32_t nGUID) {
     D2cTestItem * t = (D2cTestItem *)calloc(1, sizeof(D2cTestItem));
-    t->u.eUnitType = UNIT_ITEM;
+    t->u.eType = UNIT_ITEM;
     t->u.nClassId = nClass;
-    t->u.nUnitGUID = nGUID;
+    t->u.dwId = nGUID;
     t->u.pUnitData.pUnitDataItem = &t->data;
     t->u.pPath.pStaticPath = &t->path;
     t->data.nPlayerGUID = kD2cItemOwnerGUID;

@@ -342,7 +342,7 @@ TEST_CASE("d2game scmd: 0x8F pong is the opcode and 32 zero bytes") {
 
 TEST_CASE("d2game scmd: item packets with no unit carry type 6 and guid -1") {
     Capture c;
-    // 0x42 DESTROYHANDITEM, 6: type @1, guid @2; no unit is UNIT_COUNT (6) and -1.
+    // 0x42 DESTROYHANDITEM, 6: type @1, guid @2; no unit is NUM_UNITTYPE (6) and -1.
     SCmd::SendDestroyHandItem(&c.sClient, nullptr);
     CHECK(c.Take() == Bytes().u8(0x42).u8(6).u32(0xffffffff).a);
     // 0x47 ITEMUPDATEMODIFIERS, 11: type @1, byte @2, guid @3, then zeros.

@@ -150,22 +150,22 @@ TEST_CASE("d2game items2: an opened object closes over a standing unit and opens
 
     // Special3 with nothing in the way: mode 2 (Opened).
     D2Common::Units::ChangeAnimMode(pObject, eD2ObjectAnimMode_ns::Special3);
-    OMode::UpdateCollisionOnModeChange(t.pGame, nullptr, pObject->nUnitGUID);
+    OMode::UpdateCollisionOnModeChange(t.pGame, nullptr, pObject->dwId);
     CHECK(ModeOf(pObject) == (uint32_t)eD2ObjectAnimMode_ns::Opened);
     // Opened and clear: stays.
-    OMode::UpdateCollisionOnModeChange(t.pGame, nullptr, pObject->nUnitGUID);
+    OMode::UpdateCollisionOnModeChange(t.pGame, nullptr, pObject->dwId);
     CHECK(ModeOf(pObject) == (uint32_t)eD2ObjectAnimMode_ns::Opened);
 
     // A monster's collision bit on the footprint: Opened goes to mode 5 (Special3).
     D2Common::Collision::AddCollision(pRoom, tAt.x, tAt.y, COLBIT_MONSTER);
-    OMode::UpdateCollisionOnModeChange(t.pGame, nullptr, pObject->nUnitGUID);
+    OMode::UpdateCollisionOnModeChange(t.pGame, nullptr, pObject->dwId);
     CHECK(ModeOf(pObject) == (uint32_t)eD2ObjectAnimMode_ns::Special3);
     // Special3 still blocked: stays.
-    OMode::UpdateCollisionOnModeChange(t.pGame, nullptr, pObject->nUnitGUID);
+    OMode::UpdateCollisionOnModeChange(t.pGame, nullptr, pObject->dwId);
     CHECK(ModeOf(pObject) == (uint32_t)eD2ObjectAnimMode_ns::Special3);
     // Neutral: only the check, no mode change.
     D2Common::Units::ChangeAnimMode(pObject, eD2ObjectAnimMode_ns::Neutral);
-    OMode::UpdateCollisionOnModeChange(t.pGame, nullptr, pObject->nUnitGUID);
+    OMode::UpdateCollisionOnModeChange(t.pGame, nullptr, pObject->dwId);
     CHECK(ModeOf(pObject) == (uint32_t)eD2ObjectAnimMode_ns::Neutral);
     D2Common::Collision::RemoveCollision(pRoom, tAt.x, tAt.y, COLBIT_MONSTER);
 }

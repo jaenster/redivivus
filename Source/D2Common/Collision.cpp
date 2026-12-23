@@ -341,7 +341,7 @@ D2UnitStrc * __stdcall FindNearbyUnitByCallback(D2UnitStrc * pUnit, pfnUnitProxi
         continue;
       }
 
-      for (D2UnitStrc* pCandidate = ppAdjacentRooms[nRoom]->pUnitList; pCandidate; pCandidate = pCandidate->pRoomNext) {
+      for (D2UnitStrc* pCandidate = ppAdjacentRooms[nRoom]->pUnitList; pCandidate; pCandidate = pCandidate->ptRoomNext) {
         if (!IsUnitTargetable(pCandidate)) {
           continue;
         }
@@ -444,7 +444,7 @@ D2UnitStrc * __stdcall CallCollisionFunc(ROOM * pRoom, int32_t nX, int32_t nY, f
         continue;
       }
 
-      for (D2UnitStrc* pUnit = ppAdjRooms[nRoom]->pUnitList; pUnit; pUnit = pUnit->pRoomNext) {
+      for (D2UnitStrc* pUnit = ppAdjRooms[nRoom]->pUnitList; pUnit; pUnit = pUnit->ptRoomNext) {
         if (IsUnitTargetable(pUnit)) {
           int32_t nUnitSize = Units::GetUnitSizeX(pUnit);
           if (nUnitSize >= 3) {

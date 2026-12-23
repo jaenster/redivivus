@@ -42,7 +42,7 @@ struct D2LRUCacheNodeStrc {
 #define D2_DEFINED_D2LRUCacheStrc
 struct D2LRUCacheStrc {
     /* 0x00 */ void * pAllocator; // Fog memory allocator (pMemory)
-    /* 0x04 */ uint32_t dwBufSize; // max total bytes allowed across all live entries
+    /* 0x04 */ uint32_t dwMaxAllocated; // max total bytes allowed across all live entries
     /* 0x08 */ int nBytesUsed; // total bytes currently allocated across all live entries
     /* 0x0C */ int nCount; // current number of live entries
     /* 0x10 */ struct D2LRUCacheNodeStrc * pNodeBuffer; // pre-allocated flat array of nMaxCount nodes

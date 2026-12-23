@@ -61,7 +61,7 @@ TEST_CASE("unitgame: a unit outside the client's rooms is announced and removed 
     std::vector<uint8_t> a = tP.Drain();
     std::vector<uint8_t> p = FindPacket(a, 0xac, 11);
     REQUIRE(p.size() == 11);
-    CHECK(ReadU32(&p[1]) == pMon->nUnitGUID);
+    CHECK(ReadU32(&p[1]) == pMon->dwId);
     CHECK(ReadU16(&p[5]) == kSkeleton);
     CHECK(ReadU16(&p[7]) == (uint16_t)X(pMon));
     CHECK(ReadU16(&p[9]) == (uint16_t)Y(pMon));
@@ -74,7 +74,7 @@ TEST_CASE("unitgame: a unit outside the client's rooms is announced and removed 
     p = FindPacket(a, 0x0a, 6);
     REQUIRE(p.size() == 6);
     CHECK(p[1] == UNIT_MONSTER);
-    CHECK(ReadU32(&p[2]) == pMon->nUnitGUID);
+    CHECK(ReadU32(&p[2]) == pMon->dwId);
     // A unit in the client's own room is still visible: nothing removed.
     Clients::RemoveUnitForClient(tP.pClient, tP.pUnit);
     CHECK(FindPacket(tP.Drain(), 0x0a, 6).empty());
@@ -121,7 +121,7 @@ TEST_CASE("unitgame: the nearest-players list starts with the client's own playe
     CHECK(pClient->nPacketBuffer.nCount <= 8u);
     const D2ClientVisibilityEntryStrc & e = pClient->nPacketBuffer.aEntries[0];
     CHECK(e.nUnitType == UNIT_PLAYER);
-    CHECK(e.nUnitGUID == tA.pUnit->nUnitGUID);
+    CHECK(e.nUnitGUID == tA.pUnit->dwId);
     CHECK(e.nX == (uint16_t)X(tA.pUnit));
     CHECK(e.nY == (uint16_t)Y(tA.pUnit));
     for (uint32_t i = 0; i < pClient->nPacketBuffer.nCount; i++) {
@@ -141,7 +141,7 @@ TEST_CASE("unitgame: the attached unit is returned only while flagged and near t
     CHECK(Clients::GetAttachedUnit(tP.pGame, pClient) == nullptr);
     pClient->fClientFlags |= 2;
     pClient->nAttachedUnitType = UNIT_PLAYER;
-    pClient->dwAttachedUnitGUID = (int)tP.pUnit->nUnitGUID;
+    pClient->dwAttachedUnitGUID = (int)tP.pUnit->dwId;
     CHECK(Clients::IsUnitNearClient(tP.pUnit, pClient) != 0);
     CHECK(Clients::GetAttachedUnit(tP.pGame, pClient) == tP.pUnit);
     CHECK((pClient->fClientFlags & 2) != 0);

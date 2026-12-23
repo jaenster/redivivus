@@ -33,7 +33,7 @@ int gnUnitCallbacks = 0;
 void * gpUnitCallbackArg = nullptr;
 
 BOOL __fastcall CountUnit(::SGAMEDATA *, D2UnitStrc * pUnit, void * pArg) {
-    if (pUnit && pUnit->eUnitType == UNIT_PLAYER) {
+    if (pUnit && pUnit->eType == UNIT_PLAYER) {
         gnUnitCallbacks++;
     }
     gpUnitCallbackArg = pArg;
@@ -336,7 +336,7 @@ TEST_CASE("quests: framework OnMonsterKilled sends event 8 to the dead unit's qu
     const int nAncient = D2Common::ITEMS::Items::sgptDataTable->aTxtSuperUniquesHardcoded[0x2b];
     D2UnitStrc * pBoss = Q::SpawnSuperUniqueAtPoint(pGame, tPlayer.pUnit, &tAt, 2, nAncient);
     if (pBoss) {
-        CHECK(pBoss->eUnitType == UNIT_MONSTER);
+        CHECK(pBoss->eType == UNIT_MONSTER);
         Q::AttachToUnitByQuestId(pGame, pBoss, QUESTINT_DenOfEvil);
         SpyCalls().clear();
         Q::OnMonsterKilled(pGame, pBoss, tPlayer.pUnit);

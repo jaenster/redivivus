@@ -826,7 +826,7 @@ void __fastcall ApplyAreaEffect(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t
         if (bInTown) {
           pNextUnit = ppRoomList[nCallbackArg]->pUnitList;
           while (pTarget = pNextUnit) {
-            pNextUnit = pTarget->pRoomNext;
+            pNextUnit = pTarget->ptRoomNext;
             if (pTarget != pOwnerUnit) {
               eUnitType = UnitGetType(pTarget);
               if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
@@ -1193,7 +1193,7 @@ BOOL __fastcall CalcManaUse(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills e
 
 // 1.14d mac: 002693c2
 BOOL __fastcall DeductManaCost(D2UnitStrc * pUnit, int32_t nManaCost) {
-    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_PLAYER) {
+    if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_PLAYER) {
       return 1;
     }
 
@@ -1212,7 +1212,7 @@ BOOL __fastcall DeductManaCost(D2UnitStrc * pUnit, int32_t nManaCost) {
 // Returns nonzero if the player has enough mana (or charges) to cast their current skill without consuming any. For charged skills checks pSkill->nCharges > 0. For srvdofunc 0x74 (leap/charge type) checks a special item stat flag. Otherwise computes the mana cost from SkillsTxt and compares against current UNITSTAT_mana. Non-player units always return 1.
 // 1.14d mac: 00269445
 uint32_t __fastcall CheckManaForCast(D2UnitStrc * pUnit) {
-    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_PLAYER) {
+    if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_PLAYER) {
       return 1;
     }
 
@@ -1645,7 +1645,7 @@ BOOL __fastcall SrvStFuncUnsummon(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Sk
     if (GetTypeInline(pTarget) != UNIT_MONSTER) {
       return 0;
     }
-    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_PLAYER) {
+    if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_PLAYER) {
       return 0;
     }
 
@@ -2412,7 +2412,7 @@ D2UnitStrc * __fastcall CreateSummon(::SGAMEDATA * pGame, D2MonsterCastPetStrc *
       }
 
       pOwner = pPetCreation->pPlayer;
-      eUnitType = UNIT_COUNT;
+      eUnitType = NUM_UNITTYPE;
       if (pOwner) {
         eUnitType = UnitGetType(pOwner);
       }
@@ -2920,7 +2920,7 @@ int32_t __fastcall GetMeleeRangePlusFour(D2UnitStrc * pUnit) {
 // @sourcefile .\SKILLS\Skills.cpp
 // 1.14d mac: 0026ea4f
 void __fastcall ApplyAttackRateBuff(D2UnitStrc * pUnit, int32_t nAttackRate) {
-    D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(nullptr, 4, 0, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
+    D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(nullptr, 4, 0, !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
     if (!pStatsEx) {
       return;
     }
@@ -3103,7 +3103,7 @@ uint32_t __fastcall ApplyEffectToUnitsInRange(::SGAMEDATA * pGame, uint32_t nTar
       if (!(nTargetFlags & 0x2000) || (bIsInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(ppRoomList[nRoomIndex]) , !bIsInTown)) {
         bIsInTown = sIsRoomInRange(ppRoomList[nRoomIndex], nTargetX, nTargetY, nRadius);
         if (bIsInTown) {
-          for (pCurUnit = ppRoomList[nRoomIndex]->pUnitList; pCurUnit; pCurUnit = pCurUnit->pRoomNext) {
+          for (pCurUnit = ppRoomList[nRoomIndex]->pUnitList; pCurUnit; pCurUnit = pCurUnit->ptRoomNext) {
             eType = UnitGetType(pCurUnit);
             if (eType == UNIT_OBJECT || (int)eType > 3 && (int)eType <= 5) {
               y2 = pCurUnit->pPath.pStaticPath->nPosY;
@@ -3287,7 +3287,7 @@ D2StatListExStrc * __fastcall SetStateWithExpiryTime(D2StateExArgStrc * pStateEx
       nSourceUnitGUID = UnitGetId(pSourceUnit);
     }
 
-    eD2UnitType eSourceUnitType = UNIT_COUNT;
+    eD2UnitType eSourceUnitType = NUM_UNITTYPE;
     if (pSourceUnit) {
       eSourceUnitType = UnitGetType(pSourceUnit);
     }
@@ -4137,7 +4137,7 @@ static void __stdcall sInitAuraSkill(::SGAMEDATA * pGame, eD2Skills eSkill, D2Un
       D2Common::DATATBLS::ItemStats::SetState(pUnit, (int)pSkillsTxt->aurastate, 1);
       D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)pSkillsTxt->aurastate);
       if (!pStatList) {
-        pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(!pUnit ? nullptr : pUnit->pMemory, 0, 0, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
+        pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(!pUnit ? nullptr : pUnit->pMemory, 0, 0, !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
       }
       if (pStatList) {
         D2Common::Stats::StatsEx::SetState(pStatList, (int)pSkillsTxt->aurastate);
@@ -4313,7 +4313,7 @@ void __fastcall ApplyStunState(::SGAMEDATA * pGame, D2UnitStrc * pAttacker, D2Un
     D2ModeChangeStrc sMonsterKill;
     ::SGAMEDATA* pGameSaved = pGame;
     BOOL eExistingStunState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_uninterruptable);
-    if (!(!eExistingStunState && (pUnit ? UnitGetType(pUnit) : UNIT_COUNT) == UNIT_MONSTER)) {
+    if (!(!eExistingStunState && (pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_MONSTER)) {
       return;
     }
 
@@ -4385,7 +4385,7 @@ D2StatListStrc * __fastcall CreateTimedAuraStatList(::SGAMEDATA * pGame, D2UnitS
     int32_t nAuraDuration = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->auralencalc, eSkill, nSkillLvl);
     if (!pUnit) {
       dwCasterGUID = -1;
-      eCasterUnitType = UNIT_COUNT;
+      eCasterUnitType = NUM_UNITTYPE;
     } else {
       dwCasterGUID = UnitGetId(pUnit);
       eCasterUnitType = UnitGetType(pUnit);

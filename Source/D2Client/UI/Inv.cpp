@@ -1016,7 +1016,7 @@ void __stdcall DrawInventoryContent(D2UnitStrc * pUnit) {
     InitializeiInventoryPages();
     D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
     D2GridScreenCoordinates* pCoords;
-    switch (!pUnit ? UNIT_COUNT : UnitGetType(pUnit)) {
+    switch (!pUnit ? NUM_UNITTYPE : UnitGetType(pUnit)) {
       case UNIT_MONSTER:
         pCoords = &pNpcInventoryGridScreenCoordinates;
         break;
@@ -1063,7 +1063,7 @@ void __stdcall DrawInventoryContent(D2UnitStrc * pUnit) {
       switch ((int)UnitGetType(pItem)) {
         case UNIT_OBJECT:
         case UNIT_ITEM:
-        case UNIT_WARP:
+        case UNIT_ROOMTILE:
           nX = pItem->pPath.pStaticPath->nPosX;
           break;
         default:
@@ -1076,7 +1076,7 @@ void __stdcall DrawInventoryContent(D2UnitStrc * pUnit) {
       switch ((int)UnitGetType(pItem)) {
         case UNIT_OBJECT:
         case UNIT_ITEM:
-        case UNIT_WARP:
+        case UNIT_ROOMTILE:
           nY = pItem->pPath.pStaticPath->nPosY;
           break;
         default:
@@ -2785,7 +2785,7 @@ static void __stdcall sCalcGridCellFromMouse(D2UnitStrc * pUnit, int32_t nMouseX
 int __stdcall CheckActionThrottle() {
     DWORD dwNow;
     eD2GSGameType eGameType = GAME::Game::GetD2GSGameType();
-    if (eGameType != GAMETYPE_SINGLEPLAYER) {
+    if (eGameType != GT_SINGLE_PLAYER) {
       eGameType = GAME::Game::GetD2GSGameType();
       if (eGameType != GAMETYPE_SINGLEPLAYER_UNCAPPED) {
         int bTradeThrottled;

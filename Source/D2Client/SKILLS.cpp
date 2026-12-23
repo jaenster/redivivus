@@ -610,7 +610,7 @@ static __forceinline int SKILLSCLT_GetUnitXInline(D2UnitStrc* pUnit) {
     switch ((int)UnitGetType(pUnit)) {
       case UNIT_OBJECT:
       case UNIT_ITEM:
-      case UNIT_WARP:
+      case UNIT_ROOMTILE:
         nX = pUnit->pPath.pStaticPath->nPosX;
         break;
       default:
@@ -625,7 +625,7 @@ static __forceinline int SKILLSCLT_GetUnitYInline(D2UnitStrc* pUnit) {
     switch ((int)UnitGetType(pUnit)) {
       case UNIT_OBJECT:
       case UNIT_ITEM:
-      case UNIT_WARP:
+      case UNIT_ROOMTILE:
         nY = pUnit->pPath.pStaticPath->nPosY;
         break;
       default:

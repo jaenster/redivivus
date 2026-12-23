@@ -69,7 +69,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ChatCommandStrc {
     /* 0x00 */ char * pszCommand; // command text, e.g. "/players"
     /* 0x04 */ short nCommandType; // 3 = whole-line match, otherwise prefix match; low byte is the value returned through pbCommandType
     /* 0x06 */ int bTakesParameter; // non-zero: tokenize a parameter after the command
-    /* 0x0A */ int bAllowedInSinglePlayer; // zero: skipped unless the game type is not GAMETYPE_SINGLEPLAYER
+    /* 0x0A */ int bAllowedInSinglePlayer; // zero: skipped unless the game type is not GT_SINGLE_PLAYER
 }; D2_PACKED_END
 
 #endif // D2_DEFINED_D2ChatCommandStrc

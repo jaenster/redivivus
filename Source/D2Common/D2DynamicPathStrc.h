@@ -44,7 +44,7 @@ struct D2DynamicPathStrc {
     /* 0x024 */ int nPathPointIndex; // Current index in PathPoints array
     /* 0x028 */ int dwPathPoints; // Number of path points (max 77)
     /* 0x02C */ struct D2DynamicPathStrc * pServerPath; // Server-authoritative path copy synced by SyncPathFromServer
-    /* 0x030 */ struct D2UnitStrc * pOwner; // Unit that owns this path
+    /* 0x030 */ struct D2UnitStrc * hUnit; // Unit that owns this path
     /* 0x034 */ int nFlags; // eD2DynamicPathFlags bitmask
     /* 0x038 */ int nSavedPathPoints; // Saved path point count, cleared during recalc
     /* 0x03C */ int ePathType; // eD2PathTypes - current path type

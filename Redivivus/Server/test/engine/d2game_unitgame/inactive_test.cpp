@@ -40,8 +40,8 @@ int Y(D2UnitStrc * p) {
 // The units of a type standing in a room, of one class.
 std::vector<D2UnitStrc *> InRoom(ROOM * pRoom, int eType, int nClass) {
     std::vector<D2UnitStrc *> t;
-    for (D2UnitStrc * p = pRoom->pUnitList; p; p = p->pRoomNext) {
-        if ((int)p->eUnitType == eType && p->nClassId == nClass) {
+    for (D2UnitStrc * p = pRoom->pUnitList; p; p = p->ptRoomNext) {
+        if ((int)p->eType == eType && p->nClassId == nClass) {
             t.push_back(p);
         }
     }
@@ -67,7 +67,7 @@ TEST_CASE("unitgame: a live monster saved with its room returns with its GUID, p
     ResetSeed(0x51a1);
     D2UnitStrc * pMon = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pWorld->pRoom, kSkeleton, pWorld->nX + 3, pWorld->nY + 2, 1);
     REQUIRE(pMon != nullptr);
-    const uint32_t nGuid = pMon->nUnitGUID;
+    const uint32_t nGuid = pMon->dwId;
     const int nX = X(pMon);
     const int nY = Y(pMon);
     ROOM * pRoom = D2Common::Units::UnitGetRoom(pMon);
@@ -107,7 +107,7 @@ TEST_CASE("unitgame: a monster away for 7500 frames comes back at full life") {
     ResetSeed(0x51a2);
     D2UnitStrc * pMon = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pWorld->pRoom, kSkeleton, pWorld->nX + 3, pWorld->nY + 3, 1);
     REQUIRE(pMon != nullptr);
-    const uint32_t nGuid = pMon->nUnitGUID;
+    const uint32_t nGuid = pMon->dwId;
     ROOM * pRoom = D2Common::Units::UnitGetRoom(pMon);
     const int32_t nMaxHp = Stat(pMon, UNITSTAT_maxhp);
     D2Common::Stats::StatsEx::SetUnitStat(pMon, UNITSTAT_hitpoints, 0x100, 0);
@@ -129,7 +129,7 @@ TEST_CASE("unitgame: a killed monster is remembered as a corpse and comes back d
     ResetSeed(0x51a3);
     D2UnitStrc * pMon = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pWorld->pRoom, kSkeleton, pWorld->nX + 4, pWorld->nY + 2, 1);
     REQUIRE(pMon != nullptr);
-    const uint32_t nGuid = pMon->nUnitGUID;
+    const uint32_t nGuid = pMon->dwId;
     const int nX = X(pMon);
     const int nY = Y(pMon);
     ROOM * pRoom = D2Common::Units::UnitGetRoom(pMon);
@@ -178,7 +178,7 @@ TEST_CASE("unitgame: a monster of a level that saves none is not remembered") {
     ResetSeed(0x51a4);
     D2UnitStrc * pMon = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pTown, kSkeleton, nX + 3, nY + 3, 1);
     REQUIRE(pMon != nullptr);
-    const uint32_t nGuid = pMon->nUnitGUID;
+    const uint32_t nGuid = pMon->dwId;
     ROOM * pRoom = D2Common::Units::UnitGetRoom(pMon);
     Inactive::SaveOrFreeUnit(pWorld->pGame, pMon);
     CHECK(Monster(nGuid) == nullptr);
@@ -194,7 +194,7 @@ TEST_CASE("unitgame: RemoveInactiveUnitByTypeAndId drops a saved monster before 
     ResetSeed(0x51a5);
     D2UnitStrc * pMon = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pWorld->pRoom, kSkeleton, pWorld->nX + 2, pWorld->nY + 4, 1);
     REQUIRE(pMon != nullptr);
-    const uint32_t nGuid = pMon->nUnitGUID;
+    const uint32_t nGuid = pMon->dwId;
     ROOM * pRoom = D2Common::Units::UnitGetRoom(pMon);
     Inactive::SaveOrFreeUnit(pWorld->pGame, pMon);
     // Another class id leaves it; its own class id (act 0) removes it.
@@ -215,7 +215,7 @@ TEST_CASE("unitgame: a casket saved with its room is spawned again at its place"
     ResetSeed(0x51b1);
     D2UnitStrc * pObj = SUnit::SpawnUnitByType(pWorld->pGame, pWorld->pRoom, UNIT_OBJECT, kCasket, pWorld->nX + 5, pWorld->nY + 5, 0, 0);
     REQUIRE(pObj != nullptr);
-    const uint32_t nGuid = pObj->nUnitGUID;
+    const uint32_t nGuid = pObj->dwId;
     const int nX = X(pObj);
     const int nY = Y(pObj);
     ROOM * pRoom = D2Common::Units::UnitGetRoom(pObj);
@@ -274,7 +274,7 @@ TEST_CASE("unitgame: a ground item saved with its room comes back with its class
     D2Game::ITEMS::Items::Drop::DropItem(pWorld->pGame, nullptr, pItem, pWorld->pRoom, pWorld->nX + 2, pWorld->nY + 2);
     ROOM * pRoom = D2Common::Units::UnitGetRoom(pItem);
     REQUIRE(pRoom != nullptr);
-    const uint32_t nGuid = pItem->nUnitGUID;
+    const uint32_t nGuid = pItem->dwId;
     const uint32_t nSeed = pItem->nInitSeed;
     const int32_t nLevel = pItem->pUnitData.pUnitDataItem->nItemLevel;
     const size_t nBefore = InRoom(pRoom, UNIT_ITEM, nClass).size();
@@ -303,7 +303,7 @@ TEST_CASE("unitgame: FreeAllInactiveLists forgets every saved unit") {
     D2UnitStrc * pObj = SUnit::SpawnUnitByType(pWorld->pGame, pWorld->pRoom, UNIT_OBJECT, kCasket, pWorld->nX + 6, pWorld->nY + 6, 0, 0);
     REQUIRE(pMon != nullptr);
     REQUIRE(pObj != nullptr);
-    const uint32_t nGuid = pMon->nUnitGUID;
+    const uint32_t nGuid = pMon->dwId;
     ROOM * pRoom = D2Common::Units::UnitGetRoom(pMon);
     ROOM * pObjRoom = D2Common::Units::UnitGetRoom(pObj);
     const size_t nCaskets = InRoom(pObjRoom, UNIT_OBJECT, kCasket).size();
@@ -329,7 +329,7 @@ TEST_CASE("unitgame: a champion comes back a champion with its name seed") {
     // monstats.txt 19, fallen1; monstats2 restore 1.
     D2UnitStrc * pMon = D2Game::Monsters::SpawnMonster(pWorld->pGame, pWorld->pRoom, pWorld->nX + 3, pWorld->nY + 1, 19, -1, 0x4321, 1, 0, -1, (char *)aMods);
     REQUIRE(pMon != nullptr);
-    const uint32_t nGuid = pMon->nUnitGUID;
+    const uint32_t nGuid = pMon->dwId;
     ROOM * pRoom = D2Common::Units::UnitGetRoom(pMon);
     const uint16_t eType = pMon->pUnitData.pUnitDataMonster->eMonsterType;
     REQUIRE((eType & 0x04) != 0);
@@ -354,7 +354,7 @@ TEST_CASE("unitgame: Bishibosh comes back with his superuniques.txt modifiers") 
         // superuniques.txt row 0: fallenshaman1 (58), Mod1 8, Mod2 9.
         D2UnitStrc * pBoss = D2Game::Monsters::SpawnUniqueMonster(pWorld->pGame, pWorld->pRoom, pWorld->nX, pWorld->nY, 0);
         REQUIRE(pBoss != nullptr);
-        const uint32_t nGuid = pBoss->nUnitGUID;
+        const uint32_t nGuid = pBoss->dwId;
         ROOM * pRoom = D2Common::Units::UnitGetRoom(pBoss);
         Inactive::SaveOrFreeUnit(pWorld->pGame, pBoss);
         CHECK(Monster(nGuid) == nullptr);

@@ -150,7 +150,7 @@ static BOOL __stdcall sAddChargeUpStack(::SGAMEDATA * pGame, eD2Skills eSkill, i
     int32_t nExpireFrame = pGame->dwGameFrame + nGuidOrDuration;
     D2StatListExStrc* pStatsEx = D2Common::Stats::StatsEx::GetStatsByState(pUnit, eState);
     if (!pStatsEx) {
-      pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nExpireFrame, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
+      pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nExpireFrame, !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
       if (!pStatsEx) {
         return 0;
       }
@@ -738,7 +738,7 @@ static void __fastcall SpawnMissileRing(uint32_t dwUnused, int32_t pUnit, ::SGAM
 // result that is stored once, where the D2Common twin GetXPosFromDynamicPathUnitInline stores each arm.
 static inline int32_t GetXPosFromDynamicPathUnitOneExit(D2UnitStrc * pUnit) {
     int32_t nXPos;
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = pUnit->eType;
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nXPos = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -753,7 +753,7 @@ static inline int32_t GetXPosFromDynamicPathUnitOneExit(D2UnitStrc * pUnit) {
 // GetYPosFromDynamicPathUnit in the same one-result form.
 static inline int32_t GetYPosFromDynamicPathUnitOneExit(D2UnitStrc * pUnit) {
     int32_t nYPos;
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = pUnit->eType;
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nYPos = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -1870,7 +1870,7 @@ BOOL __fastcall SrvStFuncBladeFury(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2S
 // Equips items onto a summoned monster unit (pUnit must be UNIT_MONSTER) from a monster-equipment table keyed by the monster class id (GetVelocityAndSpreadForMissile returns the table base). Walks the matching equip rows, and for each one with a valid body-loc range uses the summoner's RNG seed to pick a random equip slot. If that grid slot is empty it resolves an item code (a literal 4-char code, or for the "    " placeholder copies the corresponding item code from the owner unit's inventory at +0x60) and calls CreateAndEquipItem to spawn and equip it. __fastcall, no return. NOTE: many accesses go through raw offsets on the equip-table row (pUnit->unk0x19, +0x60 owner inventory) — the equip-table row type is unmodeled.
 void __fastcall EquipSummonItems(::SGAMEDATA * pGame, D2UnitStrc * pOwner, D2UnitStrc * pUnit, uint32_t eSkill, int32_t nLevel, int32_t nItemLevel, int32_t bOnInit) {
     D2MonEquipEntryStrc sEquipEntry;
-    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_MONSTER) {
+    if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return;
     }
 
@@ -1945,7 +1945,7 @@ static void __stdcall sApplyLevelScaledBuffs(::SGAMEDATA * pGame, D2SkillsTxt * 
     int32_t nHpBonus = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nValue, (nSkillLvl - 1) * nHpBonusPerLevelPct, 100);
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_maxhp, nValue + nHpBonus, 0);
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, nValue + nHpBonus, 0);
-    D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 0, 0, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
+    D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 0, 0, !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
     if (!pStatsEx) {
       return;
     }
@@ -2120,7 +2120,7 @@ BOOL __fastcall SrvDoFuncDragonTailFireExplosion(::SGAMEDATA * pGame, D2UnitStrc
 }
 
 static uint32_t __stdcall sRollMindBlastConversion(D2UnitStrc * pCaster, int32_t nChancePct, D2UnitStrc * pUnit) {
-    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_MONSTER) {
+    if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return 0;
     }
 
@@ -2184,7 +2184,7 @@ static BOOL __stdcall sApplyConversionToUnit(D2UnitStrc * pUnit, ::SGAMEDATA * p
     int nExpireFrame = D2Common::Seed::UnitGetModuloFromSeed(&pUnit2->sSeed, pMindBlastArg->nConvertLengthRange) + pGame->dwGameFrame + pMindBlastArg->nConvertLength;
     D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_conversion);
     if (!pStatList) {
-      pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 0x802, nExpireFrame, !pUnit2 ? UNIT_COUNT : UnitGetType(pUnit2), !pUnit2 ? -1 : UnitGetId(pUnit2));
+      pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 0x802, nExpireFrame, !pUnit2 ? NUM_UNITTYPE : UnitGetType(pUnit2), !pUnit2 ? -1 : UnitGetId(pUnit2));
       if (!pStatList) {
         return 0;
       }
@@ -2218,7 +2218,7 @@ static BOOL __stdcall sApplyConversionToUnit(D2UnitStrc * pUnit, ::SGAMEDATA * p
     if (pStatList) {
       return 1;
     }
-    pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 0, 0, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
+    pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 0, 0, !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
     if (pStatList) {
       int32_t nHpShifted;
       D2Common::Stats::StatsEx::SetState(pStatList, STATE_conversion_save);

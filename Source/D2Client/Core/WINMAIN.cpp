@@ -438,7 +438,7 @@ int32_t __stdcall AppModeClientReturnAppMode(HMODULE hModule, D2IniConfigStrc * 
       nReturnMode = 0;
     } else {
       switch (pIniData->nGAMETYPE) {
-        case GAMETYPE_SINGLEPLAYER:
+        case GT_SINGLE_PLAYER:
         case GAMETYPE_LAN_HOST:
         case GAMETYPE_LAN_JOIN:
           nReturnMode = 4;

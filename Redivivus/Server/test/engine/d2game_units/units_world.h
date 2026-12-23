@@ -104,7 +104,7 @@ inline std::set<std::pair<int, uint32_t>> AllUnits() {
     for (int t = 0; t < 5; t++) {
         for (int i = 0; i < 128; i++) {
             for (D2UnitStrc * p = pGame->pUnitList[t][i]; p; p = p->pListNext) {
-                tUnits.insert(std::make_pair((int)p->eUnitType, p->nUnitGUID));
+                tUnits.insert(std::make_pair((int)p->eType, p->dwId));
             }
         }
     }
@@ -119,7 +119,7 @@ inline std::vector<D2UnitStrc *> UnitsOfType(int eType) {
     for (int t = 0; t < 5; t++) {
         for (int i = 0; i < 128; i++) {
             for (D2UnitStrc * p = pGame->pUnitList[t][i]; p; p = p->pListNext) {
-                if ((int)p->eUnitType == eType) {
+                if ((int)p->eType == eType) {
                     tUnits.push_back(p);
                 }
             }
@@ -162,8 +162,8 @@ struct CollisionKeep {
                 for (D2UnitStrc * p = pGame->pUnitList[t][i]; p; p = p->pListNext) {
                     if (ROOM * pRoom = D2Common::Units::UnitGetRoom(p)) {
                         Placed u;
-                        u.nType = (int)p->eUnitType;
-                        u.nGuid = p->nUnitGUID;
+                        u.nType = (int)p->eType;
+                        u.nGuid = p->dwId;
                         u.pRoom = pRoom;
                         D2Common::Units::GetCoords(p, &u.tAt);
                         u.eCollision = D2Common::Units::GetCollisionType(p);

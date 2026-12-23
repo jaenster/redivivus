@@ -86,7 +86,7 @@ BOOL __fastcall OperateFuncExplodingTrap(struct D2ObjectOperateFnArg * pOperatio
 // Object-operate handler that opens or closes a door unit, enforcing a 500ms tick debounce. Reads the victim's current anim mode: Walk/TownNeutral → check open-collision; if clear, block the path and set mode 0 (open); if blocked in both states and not TownNeutral, set mode 5 (close). TownWalk → check equipment restrictions; if locked, play sound and return. Death → remove collision and set mode 2. Updates dwTickCount on any mode change.
 BOOL __fastcall OperateFuncToggleDoor(struct D2ObjectOperateFnArg * pOperation);
 BOOL __fastcall OperateFuncUseStairway(struct D2ObjectOperateFnArg * pOperation);
-// Object operate-fn for waygate interaction. If the waygate is in Death mode (inactive/just activated), marks it updated and schedules its opening animation. If in Walk mode (active), searches the waygate's room and adjacent rooms for the first UNIT_WARP and calls TakeStairs on the attacking player to warp them. Returns 1 on success.
+// Object operate-fn for waygate interaction. If the waygate is in Death mode (inactive/just activated), marks it updated and schedules its opening animation. If in Walk mode (active), searches the waygate's room and adjacent rooms for the first UNIT_ROOMTILE and calls TakeStairs on the attacking player to warp them. Returns 1 on success.
 BOOL __fastcall OperateFuncUseWaygate(struct D2ObjectOperateFnArg * pOperation);
 BOOL __fastcall OperateFuncOpenTimedDoor(struct D2ObjectOperateFnArg * pOperation);
 BOOL __fastcall OperateFuncUseStairAlias(struct D2ObjectOperateFnArg * pOperation);

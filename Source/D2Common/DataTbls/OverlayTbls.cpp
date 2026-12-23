@@ -241,7 +241,7 @@ uint32_t __stdcall MonsterGetComponentOverlay(D2UnitStrc * pUnit, uint32_t nComp
     nullptr
 }; D2_STATIC_GUARD(gnOverlayTblsMaxId, "D2Common::DATATBLS::OverlayTbls::MonsterGetComponentOverlay::gnOverlayTblsMaxId");
 
-    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) == UNIT_MONSTER) {
+    if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_MONSTER) {
       D2MonStats2Txt* pMonStats2 = nComponentIdx < 0x10 ? MonsterTbls::MonStatsGetMonStats2(UnitGetClass(pUnit)) : 0;
       if (!pMonStats2) {
         return 0;

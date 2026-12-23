@@ -52,7 +52,7 @@ D2UnitStrc * FireAtTarget(Pair & t, int nMissile, int nLevel) {
 }
 
 bool Alive(D2UnitStrc * pUnit, int eType) {
-    return D2Game::UNIT::SUnit::FindUnitFromTable(GetWorld()->pGame, (eD2UnitType)eType, pUnit->nUnitGUID) == pUnit;
+    return D2Game::UNIT::SUnit::FindUnitFromTable(GetWorld()->pGame, (eD2UnitType)eType, pUnit->dwId) == pUnit;
 }
 
 }  // namespace d2game_objects_missiles
@@ -168,7 +168,7 @@ TEST_CASE("d2game objects: every missile a player owns, forced onto a monster, r
         }
         nCreated++;
         CHECK(pMissile->eOwnerType == UNIT_PLAYER);
-        CHECK(pMissile->nOwnerGUID == pPlayer->nUnitGUID);
+        CHECK(pMissile->nOwnerGUID == pPlayer->dwId);
         const int nResult = D2Game::MISSILES::MissilesMode::Hits(pWorld->pGame, pMissile, pTarget, 1);
         CHECK((nResult == 1 || nResult == 2));
         Tick(30);

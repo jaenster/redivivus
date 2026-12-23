@@ -1141,7 +1141,7 @@ void __fastcall PlaceAct1245OutdoorBorders(D2DrlgLevelStrc * pLevel) {
     int nDy;
     int nNextDx;
     int nNextDy;
-    eAct eActNo = GetActNoFromLevelNumber(pLevel->eD2LevelId);
+    eAct eActNo = GetActNoFromLevelNumber(pLevel->eLevelId);
     D2DrlgLevelDataWildernessLevel* pOutdoors = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
     D2DrlgVertexStrc* pVertex = pOutdoors->pVertices;
     D2DrlgVertexStrc* pNext = pVertex->pNext;
@@ -1207,7 +1207,7 @@ void __fastcall PlaceAct1245OutdoorBorders(D2DrlgLevelStrc * pLevel) {
           case ACT_V:
             nX = (pVertex->nPosX < pNext->nPosX ? pVertex->nPosX : pNext->nPosX) + nDxAbs * nLength / 2;
             nY = (pVertex->nPosY < pNext->nPosY ? pVertex->nPosY : pNext->nPosY) + nDyAbs * nLength / 2;
-            if (pLevel->eD2LevelId == 0x11) {
+            if (pLevel->eLevelId == 0x11) {
               DrlgGrid::AlterGridFlag(&pOutdoors->sGridOutdoor, nX, nY, 0xf0000, 5);
               DrlgGrid::AlterGridFlag(&pOutdoors->sGridOutdoor, nX, nY, 0x40400, 0);
             } else {
@@ -2117,7 +2117,7 @@ void __fastcall SetWildernessLevelFlags(D2DrlgLevelStrc * pLevel, int nNodeOffse
 
     D2DrlgLevelDataWildernessLevel* pOutdoorsData = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
     for (int i = 0; i < 15; i++) {
-      if ((pLevel->eD2LevelId == gaWildernessLevelSeedOffsets[i * 6] || gaWildernessLevelSeedOffsets[i * 6] == LEVEL_None) && pLevel->eD2LevelId != gaWildernessLevelSeedOffsets[i * 6 + 1] && pLevel->eD2LevelId != gaWildernessLevelSeedOffsets[i * 6 + 2] && nDirTableBase[nNodeOffset] == gaWildernessLevelSeedOffsets[i * 6 + 3] && nDirTableBase[nNodeOffset + 1] == gaWildernessLevelSeedOffsets[i * 6 + 4]) {
+      if ((pLevel->eLevelId == gaWildernessLevelSeedOffsets[i * 6] || gaWildernessLevelSeedOffsets[i * 6] == LEVEL_None) && pLevel->eLevelId != gaWildernessLevelSeedOffsets[i * 6 + 1] && pLevel->eLevelId != gaWildernessLevelSeedOffsets[i * 6 + 2] && nDirTableBase[nNodeOffset] == gaWildernessLevelSeedOffsets[i * 6 + 3] && nDirTableBase[nNodeOffset + 1] == gaWildernessLevelSeedOffsets[i * 6 + 4]) {
         pOutdoorsData->dwFlags |= gaWildernessLevelSeedOffsets[i * 6 + 5];
       }
     }
@@ -2198,7 +2198,7 @@ static void __stdcall sParseLevelData(D2DrlgLevelDataList * pLevelData, fpLevelD
       pDrlgLevel->sCoordinatesAndSize = tPlacement.aCoordsAndSize[nNode];
       if (pDrlgLevel->eDrlgType == DRLGTYPE_PresetArea) {
         pPreset = pDrlgLevel->pDrlgLevelData.pDrlgLevelPresetData;
-        switch (pDrlgLevel->eD2LevelId) {
+        switch (pDrlgLevel->eLevelId) {
           case 1:
             pPreset->nPickedFile = tPlacement.aCurrentDir[nNode];
             break;
@@ -2208,7 +2208,7 @@ static void __stdcall sParseLevelData(D2DrlgLevelDataList * pLevelData, fpLevelD
         }
       }
 
-      if (pDrlgLevel->eD2LevelId == 6) {
+      if (pDrlgLevel->eLevelId == 6) {
         D2DrlgLevelStrc* pOuterCloister = GetLevelAndAlloc(pDrlg, 0x1b);
         pPreset = pOuterCloister->pDrlgLevelData.pDrlgLevelPresetData;
         switch (tPlacement.aCurrentDir[nNode]) {
@@ -2806,7 +2806,7 @@ retry:
 
     for (int nSub = 0; nSub < (int)_countof(aSubLevels); nSub++) {
         pSubLevel = GetLevelAndAlloc(pDrlg, nSub + 0x4c);
-        pSubLevel->pAutomapEx = aSubLevels[nSub].pCellMap;
+        pSubLevel->pnJungleDefs = aSubLevels[nSub].pCellMap;
         pSubLevel->nSpecialPresetCellCount = aSubLevels[nSub].nSpecialPresetCellCount;
         pSubLevel->sCoordinatesAndSize.WorldPosition.x = aSubLevels[nSub].sCoords.WorldPosition.x;
         pSubLevel->sCoordinatesAndSize.WorldPosition.y = aSubLevels[nSub].sCoords.WorldPosition.y;
@@ -2910,7 +2910,7 @@ D2RoomExStrc * __fastcall CreateOutdoorRoomEx(D2DrlgLevelStrc * pLevel, int32_t 
     D2DrlgOutdoorRoomStrc* pRoomExDataOutRoom = pRoomEx->pRoomExData.pRoomExDataOutdoorRoom;
     pRoomExDataOutRoom->dwFlags = dwOutdoorFlags;
     pRoomExDataOutRoom->dwFlagsEx = dwOutdoorFlagsEx;
-    D2LevelDefsTxt* pTxtLevelDefsLine = DATATBLS::LvlTbls::LevelDefsGetLine(pLevel->eD2LevelId);
+    D2LevelDefsTxt* pTxtLevelDefsLine = DATATBLS::LvlTbls::LevelDefsGetLine(pLevel->eLevelId);
     pRoomExDataOutRoom->nSubType = pTxtLevelDefsLine->SubType;
     pRoomExDataOutRoom->nSubTheme = pTxtLevelDefsLine->SubTheme;
     uint32_t nSubThemePicked = RollLevelSubstitutionMask(pRoomEx, pTxtLevelDefsLine->SubType, pTxtLevelDefsLine->SubTheme);
@@ -2921,7 +2921,7 @@ D2RoomExStrc * __fastcall CreateOutdoorRoomEx(D2DrlgLevelStrc * pLevel, int32_t 
 // Selects and spawns border tiles and random preset rooms for the three Kurast outdoor levels (Docktown 0x4F, Upper Kurast 0x50, Causeway 0x51) and the spider-cavern placeholder (0x52). Dispatches to level-specific border builders then places fixed and randomly-seeded DS1 preset files.
 // 1.14d mac: 00157958
 void __fastcall BuildKurast(D2DrlgLevelStrc * pLevel) {
-    int nLevelWidthCells = pLevel->eD2LevelId;
+    int nLevelWidthCells = pLevel->eLevelId;
     switch (nLevelWidthCells) {
       case 0x4f:
         {
@@ -2944,7 +2944,7 @@ void __fastcall BuildKurast(D2DrlgLevelStrc * pLevel) {
     int nLevelHeightCells = pLevel->sCoordinatesAndSize.WorldSize.y;
     nLevelWidthCells = nLevelWidthCells / 8 - 4;
     nLevelHeightCells = nLevelHeightCells / 8 - 4;
-    switch (pLevel->eD2LevelId) {
+    switch (pLevel->eLevelId) {
       case 0x4f:
         Outdoors::SpawnOutdoorLevelPreset(pLevel, 0x277, 0, 0, 0xf);
       OutJung::SpawnRandomPreset(pLevel, 0x26a, 0x26a, 4);
@@ -2978,7 +2978,7 @@ void __fastcall BuildKurast(D2DrlgLevelStrc * pLevel) {
 
 // 1.14d mac: 00157d10
 void __fastcall BuildTravincal(D2DrlgLevelStrc * pLevel) {
-    if (pLevel->eD2LevelId != 0x53) {
+    if (pLevel->eLevelId != 0x53) {
       return;
     }
 

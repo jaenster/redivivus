@@ -116,15 +116,15 @@ void __fastcall DrawDrawRoomUnits(ROOM * pRoom) {
     uint32_t nRoomCount;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nRoomCount);
     for (uint32_t i = 0; i < nRoomCount; i++) {
-      for (D2UnitStrc* pUnit = pRoom->pUnitList; pUnit; pUnit = pUnit->pRoomNext) {
+      for (D2UnitStrc* pUnit = pRoom->pUnitList; pUnit; pUnit = pUnit->ptRoomNext) {
         const int nX = D2Common::Units::GetScreenX(pUnit) - MouseXOffset;
         const int nY = D2Common::Units::GetScreenY(pUnit) - MouseYOffset;
         D2gfx::D2GFX::DrawSolidRectEx(nX, nY, nX + 4, nY + 4, 0xff, DRAW_SOLID);
-        if (pUnit && UnitGetType(pUnit) == UNIT_WARP) {
+        if (pUnit && UnitGetType(pUnit) == UNIT_ROOMTILE) {
           // The asm walks unit+0x54 as a list of {x at 0x0, y at 0x4, next at 0x20} nodes, a
           // layout that is not D2GfxInfoStrc (0x00..0x27 are its component flags). The body never
           // runs in 1.14d: warps never get a pGfxInfo (InitCommonData skips InitUnitGfx for
-          // UNIT_WARP and AllocUnit zeroes the unit), and nothing calls this function. The next
+          // UNIT_ROOMTILE and AllocUnit zeroes the unit), and nothing calls this function. The next
           // link is read as 4 bytes, as the 32-bit pointer was.
           for (D2GfxInfoStrc* pGfxInfo = pUnit->pGfxInfo; pGfxInfo; pGfxInfo = (D2GfxInfoStrc*)(uintptr_t)*(uint32_t*)(pGfxInfo->nComponentFlags + 0x20)) {
             D2gfx::D2GFX::DrawLine(D2Common::Units::GetScreenX(pUnit) - MouseXOffset, D2Common::Units::GetScreenY(pUnit) - MouseYOffset, *(int*)pGfxInfo->nComponentFlags - MouseXOffset, *(int*)(pGfxInfo->nComponentFlags + 4) - MouseYOffset, 0xff, 0xff);
@@ -193,8 +193,8 @@ void __stdcall DebugDrawWarpUnitBounds() {
 
     D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nRoomCount);
     for (i = 0; i < nRoomCount; i++) {
-      for (pUnit = pRoom->pUnitList; pUnit; pUnit = pUnit->pRoomNext) {
-        if (UnitGetType(pUnit) == UNIT_WARP) {
+      for (pUnit = pRoom->pUnitList; pUnit; pUnit = pUnit->ptRoomNext) {
+        if (UnitGetType(pUnit) == UNIT_ROOMTILE) {
           DebugDrawUnitShadowBounds(pUnit);
         }
       }

@@ -1243,7 +1243,7 @@ uint32_t __fastcall DrawItemGfx(D2UnitStrc * pUnit, int32_t nX, int32_t nY) {
     D2GfxDataStrc sGfxData;
     int nPalShiftIndex;
     char byColorOut;
-    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_ITEM) {
+    if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_ITEM) {
       return 0;
     }
 
@@ -1718,7 +1718,7 @@ static void sLoadMonsterModeCofByState(D2UnitStrc * pUnit, uint32_t nAnimMode) {
     int nClassId;
     int32_t nSeqMode;
 
-    eD2UnitType eTypeValue = UNIT_COUNT;
+    eD2UnitType eTypeValue = NUM_UNITTYPE;
     if (pUnit) {
       eTypeValue = UnitGetType(pUnit);
     }
@@ -1968,7 +1968,7 @@ static void sUpdateNearbyUnitGfx(int32_t bShowLoadingUi) {
         return;
       }
 
-      for (D2UnitStrc* pUnit = ppAdjacentRooms[nRoomIdx]->pUnitList; pUnit; pUnit = pUnit->pRoomNext) {
+      for (D2UnitStrc* pUnit = ppAdjacentRooms[nRoomIdx]->pUnitList; pUnit; pUnit = pUnit->ptRoomNext) {
         eD2UnitType eUnitType = GetTypeInline(pUnit);
         int nClassId = GetClassIdInline(pUnit);
         int nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
@@ -2554,7 +2554,7 @@ static inline uint8_t* GFX_FindCofDataByMode(D2UnitStrc* pUnit, int32_t nAnimMod
 
 // @sourcefile .\ENGINE\Gfx.cpp
 static BOOL __stdcall sDrawUnitComponents(int32_t nWorldX, uint32_t nLightColor, int32_t bTransparent, int32_t bDrawStates, int32_t nWorldY, D2UnitStrc * pUnit) {
-    eD2UnitType eType = UNIT_COUNT;
+    eD2UnitType eType = NUM_UNITTYPE;
     if (pUnit) {
       eType = UnitGetType(pUnit);
     }
@@ -3114,7 +3114,7 @@ BOOL __fastcall DrawUnitSelectionShape(D2UnitStrc * pUnit) {
 // 1.14d mac: 00066a50
 BOOL __fastcall DrawWorldUnit1(D2UnitStrc * pUnit, uint32_t nGamma, int32_t nX, int32_t nY, int32_t pPalShift, int32_t bDrawStates) {
     const uint32_t bPerspective = D2gfx::D2GFX::IsPerspectiveActive();
-    if (pUnit && UnitGetType(pUnit) == UNIT_WARP) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_ROOMTILE) {
       return 0;
     }
 

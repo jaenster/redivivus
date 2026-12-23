@@ -387,9 +387,9 @@ static void __stdcall sFreeLevelSubStructs(D2PoolManagerStrc * pMemory, BOOL bFr
     memset(pLevel->aSpawnPoints, 0, sizeof(pLevel->aSpawnPoints));
     pLevel->nSpawnPointCount = 0;
     memset(&pLevel->sWarpCoordinates, 0, sizeof(D2DrlgLevelWarpCoordinatesStrc));
-    if (!bFreeSubStructs && pLevel->pAutomapEx) {
-      D2_FREE_POOL_AT(pMemory, pLevel->pAutomapEx, ".\\DRLG\\Drlg.cpp", 0xb7);
-      pLevel->pAutomapEx = 0;
+    if (!bFreeSubStructs && pLevel->pnJungleDefs) {
+      D2_FREE_POOL_AT(pMemory, pLevel->pnJungleDefs, ".\\DRLG\\Drlg.cpp", 0xb7);
+      pLevel->pnJungleDefs = 0;
     }
 
     pNextLinkNode = pLevel->pLevelLinkNodeFirst;
@@ -503,7 +503,7 @@ void __fastcall RollSeed(D2DrlgStrc * pDrlg, D2RoomExStrc * pRoomEx) {
 }
 
 D2DrlgLevelWarpCoordinatesStrc * __fastcall GetWarpCoordinatesFromRoomEx(D2RoomExStrc * pRoomEx) {
-    return &pRoomEx->pLevel->sWarpCoordinates;
+    return &pRoomEx->ptDrlgLevel->sWarpCoordinates;
 }
 
 // If room-ex state flags exist, propagate them into each RoomEx->dwOtherFlags bit 0 based on the per-room flag array.
@@ -570,7 +570,7 @@ static void sInitLevelWarpCoordinates(D2DrlgLevelStrc * pDrlgLevelStrc) {
 // Initializes a level's seed and dispatches generation based on eDrlgType (maze / preset / outdoor). Always runs InitRelated and initializes warp coordinates after generation.
 // 1.14d mac: 0014c664 D2Common::Drlg::Drlg::InitLevel
 void __stdcall InitLevel(D2DrlgLevelStrc * pLevel) {
-    Seed::InitSeedParam666(&pLevel->sSeed, pLevel->pDrlg->dwStartSeed + pLevel->eD2LevelId);
+    Seed::InitSeedParam666(&pLevel->sSeed, pLevel->pDrlg->dwStartSeed + pLevel->eLevelId);
     int drlgType = pLevel->eDrlgType;
     switch (drlgType) {
       case 1:
@@ -744,7 +744,7 @@ int __fastcall GetRoomByCoordsByLevel(D2DrlgStrc * pDrlg, int32_t nX, int32_t nY
       pLevel = pLevel->pLevelNext;
     }
 
-    return pLevel->eD2LevelId;
+    return pLevel->eLevelId;
 }
 
 // 1.14d mac: 0014d4c7
@@ -786,7 +786,7 @@ D2DrlgActWarpsInfoStrc * __fastcall AllocWarpsInfo(D2DrlgStrc * pDrlg, eD2LevelI
       if (!pExistingWarpsInfo) {
         pLevelDefs = DATATBLS::LvlTbls::LevelDefsGetLine(eLevel);
         pWarpsInfo = D2_NEW_POOL_AT(pDrlg->pMemoryPool, D2DrlgActWarpsInfoStrc, ".\\DRLG\\Drlg.cpp", 0x3e0);
-        pWarpsInfo->nLevelId = eLevel;
+        pWarpsInfo->eLevelId = eLevel;
         pWarpsInfo->nTargetArea[0] = pLevelDefs->Vis[0];
         pWarpsInfo->nWarpId[0] = pLevelDefs->Warp[0];
         pWarpsInfo->nTargetArea[1] = pLevelDefs->Vis[1];
@@ -807,7 +807,7 @@ D2DrlgActWarpsInfoStrc * __fastcall AllocWarpsInfo(D2DrlgStrc * pDrlg, eD2LevelI
         pDrlg->pWarpsInfo = pWarpsInfo;
         return pWarpsInfo;
       }
-      if (pExistingWarpsInfo->nLevelId == eLevel) {
+      if (pExistingWarpsInfo->eLevelId == eLevel) {
         break;
       }
 
@@ -917,7 +917,7 @@ D2DrlgLevelStrc * __fastcall AllocDrlgLevel(D2DrlgStrc * pDrlg, eD2LevelId eLeve
     D2DrlgLevelStrc* pLevel = D2_NEW_POOL_AT(pDrlg->pMemoryPool, D2DrlgLevelStrc, ".\\DRLG\\Drlg.cpp", 0x1a8);
     memset(pLevel, 0, sizeof(D2DrlgLevelStrc));
     pLevel->pDrlg = pDrlg;
-    pLevel->eD2LevelId = eLevel;
+    pLevel->eLevelId = eLevel;
     D2LevelDefsTxt* pLevelDefs = DATATBLS::LvlTbls::LevelDefsGetLine(eLevel);
     pLevel->nLevelType = pLevelDefs->LevelType;
     D2LevelDefsTxt* pLevelDefs2 = DATATBLS::LvlTbls::LevelDefsGetLine(eLevel);
@@ -926,7 +926,7 @@ D2DrlgLevelStrc * __fastcall AllocDrlgLevel(D2DrlgStrc * pDrlg, eD2LevelId eLeve
       pLevel->dwFlags |= 0x10;
     }
 
-    Seed::InitSeedParam666(&pLevel->sSeed, pLevel->pDrlg->dwStartSeed + pLevel->eD2LevelId);
+    Seed::InitSeedParam666(&pLevel->sSeed, pLevel->pDrlg->dwStartSeed + pLevel->eLevelId);
     eD2DrlgType nDrlgType = pLevel->eDrlgType;
     switch (nDrlgType) {
       case DRLGTYPE_RandomMaze:
@@ -955,7 +955,7 @@ D2DrlgLevelStrc * __fastcall AllocDrlgLevel(D2DrlgStrc * pDrlg, eD2LevelId eLeve
 // 1.14d mac: 0014c639
 D2DrlgLevelStrc * __stdcall GetLevelAndAlloc(D2DrlgStrc * pDrlg, int eLevelId) {
     for (D2DrlgLevelStrc* pLevel = pDrlg->pLevel; pLevel; pLevel = pLevel->pLevelNext) {
-      if (pLevel->eD2LevelId == eLevelId) {
+      if (pLevel->eLevelId == eLevelId) {
         return pLevel;
       }
     }
@@ -969,7 +969,7 @@ int32_t __fastcall ActMiscCountLevelRooms(D2DrlgStrc * pDrlg, eD2LevelId eLevel)
     int nRoomCount;
     nRoomCount = 0;
     for (pLevel = pDrlg->pLevel; pLevel; pLevel = pLevel->pLevelNext) {
-      if (pLevel->eD2LevelId == eLevel) {
+      if (pLevel->eLevelId == eLevel) {
         goto count_rooms;
       }
     }
@@ -997,7 +997,7 @@ D2RoomExStrc * __fastcall GetRoomOfCoords(int32_t nX, int32_t nY, D2DrlgStrc * p
       }
 
       for (nNearIdx = 0; nNearIdx < pRoom->nDrlgRoomsExNearCount; nNearIdx++) {
-        pNearRoom = pRoom->ppDrlgRoomsExNear[nNearIdx];
+        pNearRoom = pRoom->pptVisibleRooms[nNearIdx];
         if (pRoom != pNearRoom) {
           bIsInside = DrlgRoom::AreXYInsideCoordinates(&pNearRoom->sCoords, nX, nY);
           if (bIsInside) {
@@ -1009,7 +1009,7 @@ D2RoomExStrc * __fastcall GetRoomOfCoords(int32_t nX, int32_t nY, D2DrlgStrc * p
     if (!pLevel) {
       eLevel = GetRoomByCoordsByLevel(pDrlg, nX, nY);
       for (D2DrlgLevelStrc* pCandidate = pDrlg->pLevel; pCandidate; pCandidate = pCandidate->pLevelNext) {
-        if (pCandidate->eD2LevelId == eLevel) {
+        if (pCandidate->eLevelId == eLevel) {
           pLevel = pCandidate;
           break;
         }
@@ -1028,7 +1028,7 @@ D2RoomExStrc * __fastcall GetRoomOfCoords(int32_t nX, int32_t nY, D2DrlgStrc * p
 
 // 1.14d mac: 0014d43c
 void __fastcall SetLevelSizeAndAlignVsDependentLevel(D2DrlgStrc * pDrlg, D2DrlgLevelStrc * pLevel) {
-    D2LevelDefsTxt* pLevelDef = DATATBLS::LvlTbls::LevelDefsGetLine(pLevel->eD2LevelId);
+    D2LevelDefsTxt* pLevelDef = DATATBLS::LvlTbls::LevelDefsGetLine(pLevel->eLevelId);
     int nDependX = 0;
     int nDependY = 0;
     int nDependLevelId = pLevelDef->Depend;
@@ -1102,13 +1102,13 @@ void __fastcall AddActiveCountToDrlgLevel(D2DrlgLevelStrc * pLevel, int32_t nCou
     pLevel->nActiveCount += nCount;
     pLevel->dwInactiveFrames = 10;
     pLevel->nActiveCount = (int)pLevel->nActiveCount <= 0 ? 0 : pLevel->nActiveCount;
-    pVisLevelIds = DrlgRoom::GetVisArrayFromLevelId(pLevel->pDrlg, pLevel->eD2LevelId);
+    pVisLevelIds = DrlgRoom::GetVisArrayFromLevelId(pLevel->pDrlg, pLevel->eLevelId);
     i = 0;
     do {
       nVisLevelId = pVisLevelIds[i];
       if (nVisLevelId != LEVEL_None) {
         for (pVisLevel = pLevel->pDrlg->pLevel; pVisLevel; pVisLevel = pVisLevel->pLevelNext) {
-          if (pVisLevel->eD2LevelId == nVisLevelId) {
+          if (pVisLevel->eLevelId == nVisLevelId) {
             goto add_vis_active_count;
           }
         }
@@ -1132,12 +1132,12 @@ void __fastcall ChangeActiveRoomBetweenLevels(D2RoomExStrc * pRoomEx, D2RoomExSt
     D2DrlgLevelStrc* pLevel;
     D2DrlgLevelStrc* pLevel2;
     if (pRoomEx) {
-      pLevel = pRoomEx->pLevel;
+      pLevel = pRoomEx->ptDrlgLevel;
     } else {
       pLevel = 0;
     }
     if (pRoomEx2) {
-      pLevel2 = pRoomEx2->pLevel;
+      pLevel2 = pRoomEx2->ptDrlgLevel;
     } else {
       pLevel2 = 0;
     }
@@ -1163,7 +1163,7 @@ BOOL __stdcall FreeAdjacentLevelRoomData(D2DrlgLevelStrc * pLevel) {
       }
     }
 
-    int* pVisLevelIds = DrlgRoom::GetVisArrayFromLevelId(pLevel->pDrlg, pLevel->eD2LevelId);
+    int* pVisLevelIds = DrlgRoom::GetVisArrayFromLevelId(pLevel->pDrlg, pLevel->eLevelId);
     for (int i = 0; i < 8; i++) {
       eD2LevelId eVisLevelId = pVisLevelIds[i];
       if (eVisLevelId == LEVEL_None) {
@@ -1172,7 +1172,7 @@ BOOL __stdcall FreeAdjacentLevelRoomData(D2DrlgLevelStrc * pLevel) {
 
       D2DrlgLevelStrc* pVisLevel = nullptr;
       for (D2DrlgLevelStrc* pCandidate = pLevel->pDrlg->pLevel; pCandidate; pCandidate = pCandidate->pLevelNext) {
-        if (pCandidate->eD2LevelId == eVisLevelId) {
+        if (pCandidate->eLevelId == eVisLevelId) {
           pVisLevel = pCandidate;
           break;
         }
@@ -1186,10 +1186,10 @@ BOOL __stdcall FreeAdjacentLevelRoomData(D2DrlgLevelStrc * pLevel) {
         continue;
       }
 
-      eD2LevelId* pVisLevelIds2 = (eD2LevelId*)DrlgRoom::GetVisArrayFromLevelId(pVisLevel->pDrlg, pVisLevel->eD2LevelId);
+      eD2LevelId* pVisLevelIds2 = (eD2LevelId*)DrlgRoom::GetVisArrayFromLevelId(pVisLevel->pDrlg, pVisLevel->eLevelId);
       uint32_t dwNeighborFlags = 0;
       for (int j = 0; j < 8; j++) {
-        if (pVisLevelIds2[j] == pLevel->eD2LevelId) {
+        if (pVisLevelIds2[j] == pLevel->eLevelId) {
           dwNeighborFlags |= 0x10 << j;
         }
       }
@@ -1203,9 +1203,9 @@ BOOL __stdcall FreeAdjacentLevelRoomData(D2DrlgLevelStrc * pLevel) {
       for (pRoomEx = pVisLevel->pRoomExFirst; pRoomEx; pRoomEx = pRoomEx->pRoomExNext) {
         if (pRoomEx->eRoomExFlags & dwNeighborFlags) {
           DrlgRoom::FreeDrlgRoomTile(pMemory, pRoomEx);
-          if (pRoomEx->ppDrlgRoomsExNear) {
-            D2_FREE_POOL_AT(pMemory, pRoomEx->ppDrlgRoomsExNear, ".\\DRLG\\Drlg.cpp", 0x16f);
-            pRoomEx->ppDrlgRoomsExNear = 0;
+          if (pRoomEx->pptVisibleRooms) {
+            D2_FREE_POOL_AT(pMemory, pRoomEx->pptVisibleRooms, ".\\DRLG\\Drlg.cpp", 0x16f);
+            pRoomEx->pptVisibleRooms = 0;
             pRoomEx->nDrlgRoomsExNearCount = 0;
           }
         }
@@ -1617,7 +1617,7 @@ void __stdcall BuildExitPointArray(D2DrlgLevelStrc * pLevel) {
     pWildernessData->nExitCount = 0;
     for (D2DrlgOrthStrc* pOrth = pWildernessData->pOrthData; pOrth; pOrth = pOrth->pNext) {
       D2DrlgLevelStrc* pLinkedLevel = pOrth->pLink.pLevel;
-      switch (pLinkedLevel->eD2LevelId) {
+      switch (pLinkedLevel->eLevelId) {
         case 1: {
           D2DrlgExitPointStrc* pExitPoint = &pWildernessData->aExitPoints1[pWildernessData->nExitCount];
           pExitPoint->eType = (char)pOrth->neDrlgDirection;

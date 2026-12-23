@@ -72,9 +72,9 @@ SavedTarget AroundWall(D2UnitStrc * pMon, int nTx, int nTy, int nWx, int nWy) {
     p->tTargetCoord.nY = (uint16_t)nTy;
     p->tSavedTargetCoord.nX = 0;
     p->tSavedTargetCoord.nY = 0;
-    pMon->eUnitType = UNIT_PLAYER;
+    pMon->eType = UNIT_PLAYER;
     Dyn::CalcPath(p, pMon, 1);
-    pMon->eUnitType = UNIT_MONSTER;
+    pMon->eType = UNIT_MONSTER;
     SavedTarget t = {p->tSavedTargetCoord.nX, p->tSavedTargetCoord.nY};
     D2Common::Collision::RemoveCollision(pRoom, nWx, nWy, 1);
     D2Common::Collision::RemoveCollision(pRoom, nTx, nTy, 1);

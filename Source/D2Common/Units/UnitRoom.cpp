@@ -56,7 +56,7 @@ static BOOL __stdcall sDrlgRoomCheckUnitPosition(int32_t bHaltIfPresent, ROOM * 
           break;
         }
 
-        pUnitIter = pUnitIter->pRoomNext;
+        pUnitIter = pUnitIter->ptRoomNext;
       }
 
       if (!bHaltIfPresent) {
@@ -109,7 +109,7 @@ void __stdcall SortUnitListByTargetY(ROOM * pRoom) {
       return;
     }
 
-    D2UnitStrc* pUnit = pUnitCur->pRoomNext;
+    D2UnitStrc* pUnit = pUnitCur->ptRoomNext;
     do {
       bSwapped = FALSE;
       if (!pUnit) {
@@ -120,20 +120,20 @@ void __stdcall SortUnitListByTargetY(ROOM * pRoom) {
         nTargetYCur = Units::GetScreenY(pUnitCur);
         if (nTargetYCur > Units::GetScreenY(pUnit)) {
           if (pPrev) {
-            pPrev->pRoomNext = pUnit;
+            pPrev->ptRoomNext = pUnit;
           } else {
             *ppUnitList = pUnit;
           }
 
-          pUnitCur->pRoomNext = pUnit->pRoomNext;
-          pUnit->pRoomNext = pUnitCur;
+          pUnitCur->ptRoomNext = pUnit->ptRoomNext;
+          pUnit->ptRoomNext = pUnitCur;
           pPrev = pUnit;
-          pUnit = pUnitCur->pRoomNext;
+          pUnit = pUnitCur->ptRoomNext;
           bSwapped = TRUE;
         } else {
           pPrev = pUnitCur;
           pUnitCur = pUnit;
-          pUnit = pUnit->pRoomNext;
+          pUnit = pUnit->ptRoomNext;
         }
       } while (pUnit);
     } while (bSwapped);
@@ -209,7 +209,7 @@ BOOL __stdcall DrlgRoomIsUnitInRoom(ROOM * pRoom, D2UnitStrc * pUnit) {
 
     D2UnitStrc* pUnitIter = *DUNGEON::Dungeon::DrlgRoomGetUnitListFromRoom(pRoom);
     while (pUnitIter != pUnit) {
-      pUnitIter = pUnitIter->pRoomNext;
+      pUnitIter = pUnitIter->ptRoomNext;
       if (!pUnitIter) {
         return 0;
       }
@@ -242,7 +242,7 @@ BOOL __stdcall DrlgRoomAddUnitToRoomList(D2UnitStrc * pUnit, ROOM * pRoom, eD2Un
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x57);
           exit(-1);
         } else {
-          pUnit->pRoomNext = *ppUnitList;
+          pUnit->ptRoomNext = *ppUnitList;
           *ppUnitList = pUnit;
           RoomLinkUnitToUpdateList(pUnit);
           switch (UnitGetType(pUnit)) {
@@ -288,7 +288,7 @@ void __stdcall RemoveUnitFromRoom(D2UnitStrc * pUnit) {
 
     ROOM* pRoom = Units::UnitGetRoom(pUnit);
     if (!pRoom) {
-      if (pUnit->pRoomNext) {
+      if (pUnit->ptRoomNext) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfd);
         exit(-1);
       }
@@ -302,12 +302,12 @@ void __stdcall RemoveUnitFromRoom(D2UnitStrc * pUnit) {
           if (pNext) {
             bFound = TRUE;
             if (!pPrevious) {
-              *pCurrent = pNext->pRoomNext;
+              *pCurrent = pNext->ptRoomNext;
             } else {
-              pPrevious->pRoomNext = pNext->pRoomNext;
+              pPrevious->ptRoomNext = pNext->ptRoomNext;
             }
 
-            pNext->pRoomNext = 0;
+            pNext->ptRoomNext = 0;
             switch (UnitGetType(pUnit)) {
             case UNIT_PLAYER:
               DUNGEON::Dungeon::DrlgRoomDecreaseAlliedCount(pRoom);
@@ -324,7 +324,7 @@ void __stdcall RemoveUnitFromRoom(D2UnitStrc * pUnit) {
         }
 
         pPrevious = pNext;
-        pFirst = pNext->pRoomNext;
+        pFirst = pNext->ptRoomNext;
       }
 
       DrlgRoomRemoveUnitFromUpdateList(pUnit);

@@ -55,7 +55,7 @@ struct D2AutomapFileEntryStrc {
     /* 0x00 */ int nLayer;
     /* 0x04 */ int nTileCount;
     /* 0x08 */ int nMapType;
-    /* 0x0C */ uint32_t dwFloorDataSize; // read from the .map file with a 4-byte ReadFile (LoadLayerFromFile)
+    /* 0x0C */ uint32_t dwFloorSize; // read from the .map file with a 4-byte ReadFile (LoadLayerFromFile)
     /* 0x10 */ uint32_t dwWallDataSize; // read from the .map file with a 4-byte ReadFile (LoadLayerFromFile)
     /* 0x14 */ uint32_t dwObjectDataSize; // read from the .map file with a 4-byte ReadFile (LoadLayerFromFile)
     /* 0x18 */ uint32_t dwExtraDataSize; // read from the .map file with a 4-byte ReadFile (LoadLayerFromFile)
@@ -150,7 +150,7 @@ void __stdcall RebalanceTreeLeft(struct D2AutomapCellStrc * * ppCell);
 int __fastcall CompareCells(struct D2AutomapCellStrc * pCellA, struct D2AutomapCellStrc * pCellB);
 // InsertCellIntoTree - Inserts an automap cell into an AVL tree.
 // Cells are sorted by (yPixel, xPixel, cellNo) with AVL self-balancing
-// using wWeight as the balance factor (-1, 0, +1).
+// using sBalence as the balance factor (-1, 0, +1).
 // Duplicate cells at the same position with equivalent priority are rejected.
 // Source: .\\UI\\automap.cpp
 int32_t __fastcall InsertCellIntoTree(struct D2AutomapCellStrc * pAutomapCell1, struct D2AutomapCellStrc * * pAutomapCell2);

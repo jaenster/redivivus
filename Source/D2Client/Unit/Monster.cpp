@@ -353,7 +353,7 @@ static void sResetToNeutralFacingTarget(D2UnitStrc * pUnit) {
 void __fastcall InitLightMap(D2UnitStrc * pUnit) {
     uint32_t bResult;
     uint8_t cAlign;
-    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_MONSTER) {
+    if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return;
     }
 
@@ -919,7 +919,7 @@ void __stdcall SpawnFetishMissileSpread(D2UnitStrc * pUnit, eMissilesId nMissile
 // Fires a missile from a monster toward its confirmed target (or waypoint if no target). Resolves the missile ID via GetMissileForAnimEvent. Dispatches to CreateFromUnitWithOffset for panther pots, ExplodeOwnerMissile+SpawnRandomAttachedMissile for catapult charged balls, or MakeMissile for all others. Always calls SpawnFetishMissileSpread after.
 static void sCastMissileAtTarget(D2UnitStrc * pUnit) {
     D2SkillArgStrc sSkillArg;
-    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_MONSTER) {
+    if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return;
     }
 
@@ -1466,7 +1466,7 @@ static uint32_t sIsModeMoveFlagSet(D2UnitStrc * pUnit, D2MonMsgAnimModeStrc * pM
 // Spawns death-effect missiles for a monster. Uber minions that are not frozen emit MISSILE_Suicidefireexplode + MISSILE_Suicidecorpseexplode. All other monsters emit a glacial spike missile (offset by MonStats2 Height into the missile table) plus MISSILE_Icebreaksmoke.
 static void sSpawnDeathEffectMissiles(D2UnitStrc * pUnit) {
     D2SkillArgStrc sSkillArg;
-    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_MONSTER) {
+    if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return;
     }
 

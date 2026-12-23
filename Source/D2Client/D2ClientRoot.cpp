@@ -175,7 +175,7 @@ void __stdcall CmdToggleInventory() {
 // 1.14d mac: 000a0871
 void __stdcall CmdTogglePartyScreen() {
     eD2GSGameType eGameType = GAME::Game::GetD2GSGameType();
-    if (eGameType == GAMETYPE_SINGLEPLAYER) {
+    if (eGameType == GT_SINGLE_PLAYER) {
       return;
     }
 

@@ -60,7 +60,7 @@ TEST_CASE("monai: each special AI state installs its table think and runs") {
             const POINT tAt = Coords(tArena.Player());
             D2UnitStrc * pMon = D2Game::Monsters::Spawn::SpawnMonster(GetWorld()->pGame, D2Common::Units::UnitGetRoom(tArena.Player()), nClass, tAt.x + 3, tAt.y, 1);
             REQUIRE(pMon != nullptr);
-            const uint32_t nGuid = pMon->nUnitGUID;
+            const uint32_t nGuid = pMon->dwId;
             D2AiGeneralStrc * pAi = D2Game::Ai::AiGeneral::GetAiGeneralFromUnitInline(pMon);
             REQUIRE(pAi != nullptr);
             const AI_Main pGeneral = pAi->fpFunction;
@@ -71,7 +71,7 @@ TEST_CASE("monai: each special AI state installs its table think and runs") {
             } else if (nState == 2 || nState == 4 || nState == 7 || nState == 14) {
                 // The hireling and pet states serve a player's pet: PetEvaluateMovementPriority reads
                 // the owner's player data (halts on another owner, Units.cpp 0xfb6).
-                D2Game::Ai::AiGeneral::AssignMinionOwner(GetWorld()->pGame, pMon, (int32_t)tArena.Player()->nUnitGUID, UNIT_PLAYER, 0, 0);
+                D2Game::Ai::AiGeneral::AssignMinionOwner(GetWorld()->pGame, pMon, (int32_t)tArena.Player()->dwId, UNIT_PLAYER, 0, 0);
             }
             AI::AttachCorrectAiFuncToMonster(GetWorld()->pGame, pMon, pAi, nState);
             const bool bSwitchable = nState < 10 || nState > 12 || D2Common::Units::CanSwitchAI(nClass);

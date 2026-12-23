@@ -81,7 +81,7 @@ TEST_CASE("d2game objects: every quest-free operate handler sets the mode object
             continue;
         }
         nOperated++;
-        const uint32_t nGuid = pObject->nUnitGUID;
+        const uint32_t nGuid = pObject->dwId;
         pObject->eUnitFlags |= UNITFLAG_TARGETABLE;
         const bool bLocked = (pObject->pUnitData.pUnitDataObject->nShrineId & 0x80) != 0;
         Operate(tPlayer.pUnit, pObject);
@@ -198,7 +198,7 @@ TEST_CASE("d2game objects: every object's state goes to a client as a 12-byte SC
         nSent++;
         CHECK(a[0] == 0x0e);
         CHECK(a[1] == UNIT_OBJECT);
-        CHECK(D2GamePlayersTest::ReadU32(&a[2]) == pObject->nUnitGUID);
+        CHECK(D2GamePlayersTest::ReadU32(&a[2]) == pObject->dwId);
         CHECK(a[6] == 3);
         CHECK(a[7] == ((pObject->eUnitFlags & UNITFLAG_TARGETABLE) ? 1 : 0));
         CHECK(D2GamePlayersTest::ReadU32(&a[8]) == ModeOf(pObject));

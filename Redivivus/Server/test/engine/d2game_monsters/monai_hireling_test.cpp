@@ -49,7 +49,7 @@ D2UnitStrc * Hire(Arena & tArena, D2HirelingTxt * pRow, int nLevel) {
     tPet.nSeed = 0x1234;
     tPet.nNameId = pRow->nNameFirst;
     tPet.nType = pRow->id;
-    D2Game::PLAYER::PlayerPets::PetsUpdatePetData(tArena.Player(), PETTYPE_hireable, (int32_t)pMerc->nUnitGUID, &tPet);
+    D2Game::PLAYER::PlayerPets::PetsUpdatePetData(tArena.Player(), PETTYPE_hireable, (int32_t)pMerc->dwId, &tPet);
     D2Game::Monster::MonsterAI::MercApplyLevelStats(GetWorld()->pGame, tArena.Player(), pMerc, nLevel);
     // The join places the merc beside its player (PlacePlayerInRoom).
     D2Game::UNIT::SUNITNPC::UpdateHirelingPosition(GetWorld()->pGame, tArena.Player());
@@ -113,14 +113,14 @@ TEST_CASE("monai: each hireling fights a hostile monster beside its owner") {
         ResetSeed(0x9100 + pRow->id);
         D2UnitStrc * pMerc = Hire(tArena, pRow, pRow->level + 10);
         REQUIRE(pMerc != nullptr);
-        const uint32_t nMerc = pMerc->nUnitGUID;
+        const uint32_t nMerc = pMerc->dwId;
         MakeSturdy(pMerc);
         // monstats.txt row 2, zombie1, beside the owner.
         const POINT tNow = Coords(tArena.Player());
         D2UnitStrc * pFoe = D2Game::Monsters::Spawn::SpawnMonster(GetWorld()->pGame, D2Common::Units::UnitGetRoom(tArena.Player()), 2, tNow.x - 3, tNow.y, 1);
         REQUIRE(pFoe != nullptr);
         MakeSturdy(pFoe);
-        const uint32_t nFoe = pFoe->nUnitGUID;
+        const uint32_t nFoe = pFoe->dwId;
         int nLost = 0;
         for (int i = 0; i < 250; i++) {
             tArena.Run(1);

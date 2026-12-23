@@ -281,7 +281,7 @@ void __stdcall UpdatePosition(D2UnitStrc * pUnit) {
         int32_t nSpriteOffsetX = 0;
         int32_t nSpriteOffsetY = 0;
         int nSpriteLayer = 8;
-        switch (!pUnit ? UNIT_COUNT : UnitGetType(pUnit)) {
+        switch (!pUnit ? NUM_UNITTYPE : UnitGetType(pUnit)) {
           case UNIT_MISSILE:
             if (UnitGetType(pOwner) != UNIT_MONSTER) {
               Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a9);

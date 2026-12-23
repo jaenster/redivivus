@@ -32,7 +32,7 @@ uint32_t NextLow(D2SeedStrc tSeed) {
 std::vector<D2UnitStrc *> NewMonsters(const UnitScope & tScope, int nClass) {
     std::vector<D2UnitStrc *> a;
     for (D2UnitStrc * p : UnitsOfType(UNIT_MONSTER)) {
-        if (p->nClassId == nClass && !tScope.tBefore.count(std::make_pair((int)UNIT_MONSTER, p->nUnitGUID))) {
+        if (p->nClassId == nClass && !tScope.tBefore.count(std::make_pair((int)UNIT_MONSTER, p->dwId))) {
             a.push_back(p);
         }
     }
@@ -109,7 +109,7 @@ TEST_CASE("ai2 baal: the clone action splits off one clone with a third of Baal'
     REQUIRE(f.Ok());
     D2UnitStrc * pBaal = f.Spawn(kBaalCrab, 5, 0, 0x2f40);
     REQUIRE(pBaal != nullptr);
-    const uint32_t nBaal = pBaal->nUnitGUID;
+    const uint32_t nBaal = pBaal->dwId;
     D2AiGeneralStrc * pAi = AiOf(pBaal);
     const int32_t nClonesBefore = pAi->nArgs[1];
     Baal::ExecuteAction(f.Game(), pBaal, pAi, f.Player(), 15, nullptr);
@@ -118,7 +118,7 @@ TEST_CASE("ai2 baal: the clone action splits off one clone with a third of Baal'
     std::vector<D2UnitStrc *> aClones = NewMonsters(tScope, kBaalClone);
     REQUIRE(aClones.size() == 1);
     D2UnitStrc * pClone = aClones[0];
-    const uint32_t nClone = pClone->nUnitGUID;
+    const uint32_t nClone = pClone->dwId;
     CHECK(V(pAi->nArgs[1]) == nClonesBefore + 1);
     CHECK((V(pClone->eUnitFlags) & UNITFLAG_NOXP) != 0);
     CHECK((V(pClone->eUnitFlags) & UNITFLAG_NOTC) != 0);
@@ -180,7 +180,7 @@ TEST_CASE("ai2 baal: the crab Baal fights a player beside it") {
     REQUIRE(f.Ok());
     D2UnitStrc * pBaal = f.Spawn(kBaalCrab, 6, 0, 0x2f60);
     REQUIRE(pBaal != nullptr);
-    const uint32_t nBaal = pBaal->nUnitGUID;
+    const uint32_t nBaal = pBaal->dwId;
     REQUIRE(V(AiOf(pBaal)->fpFunction) == &D2Game::Monster::AI::Baal::ThinkBaalCrab);
     // ThinkBaalCrab: a target, the anchor command (10, Baal's spawn spot) made on the first think, an
     // action, the next think in 25 frames.
@@ -302,7 +302,7 @@ TEST_CASE("ai2 baal: the crab Baal with its anchor far from the target still fig
         REQUIRE(f.Ok());
         D2UnitStrc * pBaal = f.Spawn(kBaalCrab, 9, 0, 0x2fa0 + (uint32_t)nOff);
         REQUIRE(pBaal != nullptr);
-        const uint32_t nBaal = pBaal->nUnitGUID;
+        const uint32_t nBaal = pBaal->dwId;
         const POINT tPl = Coords(f.Player());
         D2MonsterAiCmdStrc tAnchor;
         memset(&tAnchor, 0, sizeof(tAnchor));

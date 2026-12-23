@@ -29,7 +29,7 @@ static void __stdcall sSendCastSkillMsg(D2ClientStrc * pClient, D2UnitStrc * pTa
     uint8_t nSkillLevel = (uint8_t)D2Common::Skills::GetSkillLevel(pMonster, pSkill, 1);
     uint32_t nMonsterGUID = !pMonster ? -1 : UnitGetId(pMonster);
     if (pTarget && GAME::Clients::IsUnitNearClient(pTarget, pClient)) {
-      GAME::SCmd::SendUnitCastSkillTarget0x4DUnitCastSkillXY(pClient, 1, nMonsterGUID, !pTarget ? UNIT_COUNT : UnitGetType(pTarget), !pTarget ? -1 : UnitGetId(pTarget), eSkillId, 0, nSkillLevel, 0);
+      GAME::SCmd::SendUnitCastSkillTarget0x4DUnitCastSkillXY(pClient, 1, nMonsterGUID, !pTarget ? NUM_UNITTYPE : UnitGetType(pTarget), !pTarget ? -1 : UnitGetId(pTarget), eSkillId, 0, nSkillLevel, 0);
     } else {
       GAME::SCmd::SendSkillXY(pClient, 1, nMonsterGUID, D2Common::PATH::DynamicPath::GetXSP1(pMonster->pPath.pDynamicPath), D2Common::PATH::DynamicPath::GetYSP1(pMonster->pPath.pDynamicPath), (uint16_t)eSkillId, 0, nSkillLevel, 0);
     }

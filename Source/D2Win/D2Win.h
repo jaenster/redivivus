@@ -319,13 +319,13 @@ struct FORMS_AnimFrameStrc {
 
 // Functions
 namespace D2Win {
-// Returns the current animation state (field 0x14) from D2WinAnimImage. Validates form type is FORM_Image (2).
+// Returns the current animation state (field 0x14) from D2WinAnimImage. Validates form type is D2WIN_IMAGE (2).
 int32_t __fastcall GetCurrentState(::D2WinAnimImage * pAnimImage);
 // Attempts to transition animation from state 3 (loaded) to state 4 (playing). Resets frame counter and updates tick timestamp. Returns 1 if transitioned, 0 if already playing or stopped.
 BOOL __fastcall TryAdvanceToPlaying(::D2WinAnimImage * pAnimImage);
 BOOL __fastcall Draw(::D2WinAnimImage * pAnimImage);
 BOOL __stdcall Push(struct D2ControlMsg * pControlMsg);
-// Sets bAnimate (+0x5c): while it is 0, Draw keeps nCurrentFrame where it is. Returns 1; halts if the control is not FORM_Image.
+// Sets bAnimate (+0x5c): while it is 0, Draw keeps nCurrentFrame where it is. Returns 1; halts if the control is not D2WIN_IMAGE.
 // Provenance: asm 00500810 (RET 8); callers pass 0 for create-account forms 6 and 7 (004303a2, 004325c5).
 BOOL __stdcall SetAnimate(::D2WinAnimImage * pAnimImage, BOOL bAnimate);
 // @sourcefile .\D2WinAnimImage.cpp
@@ -388,10 +388,10 @@ void __stdcall MPQUnloadAllDataMpqFiles();
 BOOL __fastcall MPQLoadAllMediaMpqFiles(::fpRequiredUserAction fpInsertPlayCd, ::fpRequiredUserAction fpInsertExpansionCd, int32_t nZero, struct D2IniConfigStrc * D2IniData);
 } // namespace D2Win::Src::D2WinArchive
 namespace D2Win::Src::D2WinButton {
-// Returns TRUE when both bPressed and bPressedInside (+0x44/+0x48) are set: the toggle state of a toggle button (read only for the create-game level-restriction checkbox). Halts at line 0x65 if pButton is not FORM_Button.
+// Returns TRUE when both bPressed and bPressedInside (+0x44/+0x48) are set: the toggle state of a toggle button (read only for the create-game level-restriction checkbox). Halts at line 0x65 if pButton is not D2WIN_BUTTON.
 // Provenance: asm 00500960; 5 readers, all on gUIGameListLevelRestrictionCheckbox (00798c40): RefreshGameList 0044373c, OOGUTIL_RefreshGameListWithDelay 004451c6, MCPPrepareGameCreatePacket 00445771/0044599f, OnPressLevelRestrictionCheckbox 00445556.
 BOOL __fastcall IsPressed(::D2WinButton * pButton);
-// Sets the button's bPressed and bPressedInside (+0x44/+0x48) to bPressed; the ladder tabs and dialog buttons use it to show one button held down. Halts at line 0x72 if pButton is not FORM_Button.
+// Sets the button's bPressed and bPressedInside (+0x44/+0x48) to bPressed; the ladder tabs and dialog buttons use it to show one button held down. Halts at line 0x72 if pButton is not D2WIN_BUTTON.
 // Provenance: asm 005009a0..005009c7; callers pass 0/1 in EDX.
 void __fastcall SetPressed(::D2WinButton * pButton, BOOL bPressed);
 // Sets button text (wide string), font ID (field 0x18), and text color (field 0x99).
@@ -416,7 +416,7 @@ void __fastcall SetFilterCallback(::D2WinEditBox * pEditBox, fpD2WinEditBoxFilte
 // It sets a callback.
 void __fastcall SetChangeCallback(::D2WinEditBox * pEditBox, fpD2WinEditBoxChange fpChangeCallback);
 // Selects the whole text: nSelAnchor = 0, nSelCursor = strlen(wszText).
-// Halts (lines 0x1B3/0x1B5) unless pEditBox is a non-null FORM_EditBox. It clears no text.
+// Halts (lines 0x1B3/0x1B5) unless pEditBox is a non-null D2WIN_EDITBOX. It clears no text.
 void __fastcall SelectAll(::D2WinEditBox * pEditBox);
 // MISNAMED: writes D2WinEditBox+0x48 (nMaxLength), not a password flag. Callers pass character counts (0xd, 0x10, 0x20).
 void __fastcall SetMaxLength(::D2WinEditBox * pEditBox, int32_t nMaxLength);
@@ -555,7 +555,7 @@ namespace D2Win::Src::D2WinSmack {
 char * __stdcall D2CompGetTitleFromProgress(int nCharClass, int32_t nActsCompleted, int32_t bHardcore, int32_t bIsExpansion);
 // Loads and decodes Smacker video file into D2WinSmack control. Copies file path to field 0x40, closes previous smacker context, decodes new smacker to field 0x140. Stores path in global gpSmackerVideoBuffer and flags in gbSmackerVideoFlags.
 BOOL __stdcall LoadAndDecodeSmacker(::D2WinSmack * pSmack, char * szFilePath, int32_t nFlags);
-// Closes smacker context and optionally deletes temporary file. Checks form type is FORM_Smack (9), closes smacker context at pContext field, deletes file at field 0x40 if gbSmackerKeepTempFile is zero.
+// Closes smacker context and optionally deletes temporary file. Checks form type is D2WIN_SMACK (9), closes smacker context at pContext field, deletes file at field 0x40 if gbSmackerKeepTempFile is zero.
 BOOL __stdcall CloseAndDeleteFile(::D2WinSmack * pSmack);
 BOOL __fastcall Draw(::D2WinSmack * pSmack);
 BOOL __stdcall Push(struct D2ControlMsg * pControlMsg);

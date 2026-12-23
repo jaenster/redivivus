@@ -53,7 +53,7 @@ void __fastcall SendCreateGame(char * szGameName, uint32_t nArenaFlags) {
     packet.nId = 0x67;
     Storm::Source::SSTR::SStrCopy(packet.szGameName, szGameName, 0x7fffffff);
     switch (geGameType) {
-      case GAMETYPE_SINGLEPLAYER:
+      case GT_SINGLE_PLAYER:
         {
           packet.nGameType = 3;
           break;
@@ -172,7 +172,7 @@ void __stdcall SendLeaveGame() {
     D2Net::SRC::Client::SendPacketAfterChecks(sizeof(nOpcode), 0, &nOpcode);
     gnD2GSBytesSentTotal++;
     gnD2GSPacketsSentTotal++;
-    if (geGameType != GAMETYPE_SINGLEPLAYER && geGameType != GAMETYPE_SINGLEPLAYER_UNCAPPED) {
+    if (geGameType != GT_SINGLE_PLAYER && geGameType != GAMETYPE_SINGLEPLAYER_UNCAPPED) {
       if (geGameType == GAMETYPE_OBNET_HOST) {
         goto send_keepalive;
       }

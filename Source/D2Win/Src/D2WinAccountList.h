@@ -35,9 +35,9 @@ BOOL __fastcall Draw(::D2WinAccountList * pAccountList);
 ::D2WinAccountList * __fastcall D2WinAccountList(int32_t nPosX, int32_t nPosY, int32_t nSizeX, int32_t nSizeY, int32_t nUserData, uint32_t * pdwFontData);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Win)
-// Frees all account list entries. Validates form type FORM_AccountList (8), iterates linked list at field 0x40, frees each 0x34-offset node.
+// Frees all account list entries. Validates form type D2WIN_ACCOUNTLIST (8), iterates linked list at field 0x40, frees each 0x34-offset node.
 void __fastcall FreeAllEntries(::D2WinAccountList * pAccountList);
-// Adds account name to account list. Allocates 0x38 byte entry, copies account name (max 50 chars), prepends to linked list at field 0x10. Validates form type FORM_AccountList (12).
+// Adds account name to account list. Allocates 0x38 byte entry, copies account name (max 50 chars), prepends to linked list at field 0x10. Validates form type D2WIN_ACCOUNTLIST (12).
 void __fastcall AddAccount(::D2WinAccountList * pAccountList, char * szAccountName);
 // Removes account from list by name. Linear search through linked list, strcmp comparison, unlinks and frees matching entry. Clears selected account field 0x11 if it was removed. Returns 1 if found, 0 otherwise.
 BOOL __fastcall RemoveAccount(::D2WinAccountList * pAccountList, char * szAccountName);

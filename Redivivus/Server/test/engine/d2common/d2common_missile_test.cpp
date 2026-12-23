@@ -349,7 +349,7 @@ TEST_CASE("d2common: a missile's owner and homing target are stored by type and 
     Mi::SetHomeType(pMissile, t.pTarget);
     Mi::GetHomeType(pMissile, &nType, &nGuid);
     CHECK(nType == UNIT_MONSTER);
-    CHECK((uint32_t)nGuid == t.pTarget->nUnitGUID);
+    CHECK((uint32_t)nGuid == t.pTarget->dwId);
     Mi::SetHomeType(pMissile, nullptr);
     Mi::GetHomeType(pMissile, &nType, &nGuid);
     CHECK(nType == UNIT_PLAYER);

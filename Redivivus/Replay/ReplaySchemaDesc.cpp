@@ -37,6 +37,18 @@ const struct {
     {"D2DrlgRoomCoordsStrc", "dwYSize", "nSizeGameY"},
     {"D2RoomCollisionGridStrc", "sCoords", "tCoords"},
     {"ROOM", "sCoords", "tCoords"},
+    {"D2UnitStrc", "eUnitType", "eType"},
+    {"D2UnitStrc", "nUnitGUID", "dwId"},
+    {"D2UnitStrc", "pRoomNext", "ptRoomNext"},
+    {"D2ClientStrc", "nAct", "bAct"},
+    {"D2DynamicPathStrc", "pOwner", "hUnit"},
+    {"ROOM", "nAllies", "nPlayerUnits"},
+    {"ROOM", "pClients", "phClients"},
+    {"D2RoomExStrc", "pLevel", "ptDrlgLevel"},
+    {"D2RoomExStrc", "ppDrlgRoomsExNear", "pptVisibleRooms"},
+    {"D2DrlgActWarpsInfoStrc", "nLevelId", "eLevelId"},
+    {"D2DrlgLevelStrc", "eD2LevelId", "eLevelId"},
+    {"D2DrlgLevelStrc", "pAutomapEx", "pnJungleDefs"},
 };
 
 std::string CurrentRecordName(const std::string & sName) {

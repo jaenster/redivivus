@@ -189,10 +189,10 @@ TEST_CASE("d2common: StoreOwner keeps the owner in the unit and its source-unit 
     REQUIRE(pUnit->pStatsEx != nullptr);
     Units::StoreOwner(pUnit, pOwner);
     CHECK(pUnit->eOwnerType == UNIT_MONSTER);
-    CHECK(pUnit->nOwnerGUID == pOwner->nUnitGUID);
+    CHECK(pUnit->nOwnerGUID == pOwner->dwId);
     CHECK((pUnit->eUnitFlagsEx & UNITFLAGEX_STOREOWNERINFO) != 0);
     CHECK(D2cStat(pUnit, UNITSTAT_source_unit_type) == UNIT_MONSTER);
-    CHECK((uint32_t)D2cStat(pUnit, UNITSTAT_source_unit_id) == pOwner->nUnitGUID);
+    CHECK((uint32_t)D2cStat(pUnit, UNITSTAT_source_unit_id) == pOwner->dwId);
     CHECK(SE::GetStatsByState(pUnit, STATE_sourceunit) != nullptr);
     // No owner: player type, guid 0, the flag, state and its stats gone.
     Units::StoreOwner(pUnit, nullptr);
@@ -458,9 +458,9 @@ TEST_CASE("d2common: TestUnit wants flag 0x10 for objects and 0x20 for items") {
     memset(&tPath, 0, sizeof(tPath));
     tPath.nPosX = 50;
     tPath.nPosY = 60;
-    tObject.eUnitType = UNIT_OBJECT;
+    tObject.eType = UNIT_OBJECT;
     tObject.pPath.pStaticPath = &tPath;
-    tItem.eUnitType = UNIT_ITEM;
+    tItem.eType = UNIT_ITEM;
     tItem.pPath.pStaticPath = &tPath;
     D2UnitFindArgStrc arg;
     memset(&arg, 0, sizeof(arg));

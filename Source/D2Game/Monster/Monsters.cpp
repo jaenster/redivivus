@@ -775,7 +775,7 @@ int32_t __fastcall GetChampionUMod(D2UnitStrc * pUnit) {
 }
 
 static void __stdcall sAddEnchantmentToList(uint8_t byEnchantId, D2UnitStrc * pUnit) {
-    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_MONSTER) {
+    if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return;
     }
 
@@ -803,7 +803,7 @@ static void __stdcall sAddEnchantmentToList(uint8_t byEnchantId, D2UnitStrc * pU
 
 // 1.14d mac: 001e5004
 static void __stdcall sSetUniqueMonsterType(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_MONSTER) {
+    if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return;
     }
 
@@ -1273,7 +1273,7 @@ static void sIncreaseMonsterHp(D2UnitStrc * pUnit, uint32_t nUmodConstant) {
 void __fastcall MonumodApplyHpBonus(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnique) {
     uint32_t nUmodConst;
     int32_t nUmodConstIdx;
-    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_MONSTER) {
+    if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return;
     }
 
@@ -1321,7 +1321,7 @@ void __fastcall MonumodApplyChampionLevelBonus(D2UnitStrc * pUnit, int32_t nInde
 // 1.14d mac: 001e5b45
 void __fastcall MonumodApplyChampionStats(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnique) {
     int32_t nBaseMonId;
-    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_MONSTER) {
+    if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return;
     }
 
@@ -1616,7 +1616,7 @@ int __fastcall MagicResist(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnknown) {
 
 // 1.14d mac: 001e6570
 void __fastcall TeleHeal(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnique) {
-    if (!((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) == UNIT_MONSTER && bUnique)) {
+    if (!((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_MONSTER && bUnique)) {
       return;
     }
 
@@ -1691,7 +1691,7 @@ void __fastcall AuraEnchanted(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnknown)
     uint16_t wNameSeed;
     D2SeedStrc sNameSeed;
     int32_t nAuraEntryOffset;
-    if (!((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) == UNIT_MONSTER && bUnknown)) {
+    if (!((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_MONSTER && bUnknown)) {
       return;
     }
 
@@ -3453,7 +3453,7 @@ D2UnitStrc * __fastcall SpawnWithUniqueModifiers(::SGAMEDATA * pGame, ROOM * pRo
 
 // 1.14d mac: 001e4b18
 void __fastcall InitUmods(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nIndex, BOOL bInitType) {
-    if (!((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
+    if (!((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
       return;
     }
 
@@ -3711,7 +3711,7 @@ D2UnitStrc * __fastcall SpawnUniqueMonster(::SGAMEDATA * pGame, ROOM * pRoom, in
 }
 
 int32_t __fastcall IsMonsterUnit(D2UnitStrc * pUnit) {
-    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) == UNIT_MONSTER) {
+    if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_MONSTER) {
       return 1;
     } else {
       return 0;

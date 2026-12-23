@@ -26,7 +26,7 @@ constexpr int kBloodGolem = 0x122;
 
 // The curse's stat list on pUnit, owned by pCaster (the state owner D2GetSkillCalc runs on).
 D2StatListExStrc * Curse(D2UnitStrc * pUnit, D2UnitStrc * pCaster) {
-    D2StatListExStrc * p = (D2StatListExStrc *)StatsEx::AllocStatList(Game()->pMemoryPool, 2, 0, UnitGetType(pCaster), (int32_t)pCaster->nUnitGUID);
+    D2StatListExStrc * p = (D2StatListExStrc *)StatsEx::AllocStatList(Game()->pMemoryPool, 2, 0, UnitGetType(pCaster), (int32_t)pCaster->dwId);
     if (!p) {
         return nullptr;
     }
@@ -41,7 +41,7 @@ D2StatListExStrc * Curse(D2UnitStrc * pUnit, D2UnitStrc * pCaster) {
 void SetAlignment(D2UnitStrc * pUnit, int32_t nAlign) {
     D2StatListExStrc * p = StatsEx::GetStatsByState(pUnit, STATE_alignment);
     if (!p) {
-        p = (D2StatListExStrc *)StatsEx::AllocStatList(Game()->pMemoryPool, 2, 0, UnitGetType(pUnit), (int32_t)pUnit->nUnitGUID);
+        p = (D2StatListExStrc *)StatsEx::AllocStatList(Game()->pMemoryPool, 2, 0, UnitGetType(pUnit), (int32_t)pUnit->dwId);
         StatsEx::SetState(p, STATE_alignment);
         StatsEx::AttachStatListToUnit(pUnit, p, 1);
     }

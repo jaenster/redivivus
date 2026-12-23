@@ -299,7 +299,7 @@ BOOL __fastcall SrvStFuncMultiStrike(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD
 
     nMeleeRangePlusFour = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[0], eSkill, nSkillLvl);
     D2Common::Skills::SetParam1(pSkill, nMeleeRangePlusFour);
-    eD2UnitType eTargetType = UNIT_COUNT;
+    eD2UnitType eTargetType = NUM_UNITTYPE;
     if (pTarget) {
       eTargetType = UnitGetType(pTarget);
     }

@@ -37,7 +37,7 @@ const EventFn kAll[] = {
 };
 
 // Those that also refuse a null target (`!pUnit || !pTarget`, or the target-type test that reads
-// UNIT_COUNT for none).
+// NUM_UNITTYPE for none).
 const EventFn kNeedTarget[] = {
     CLASSSK4_E(ItemEventPhysDamageOnAttacked), CLASSSK4_E(ItemEventLightningDamageOnAttacked),
     CLASSSK4_E(ItemEventFireDamageOnAttacked), CLASSSK4_E(ItemEventColdDamageWithFreezeLength),

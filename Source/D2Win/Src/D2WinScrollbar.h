@@ -39,23 +39,23 @@ BOOL __fastcall Draw(::D2WinScrollbar * pScrollbar);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Win)
 BOOL __fastcall FormsFreeD2WinScrollbar(::D2WinScrollbar * pScrollbar);
-// Returns scrollbar maximum value (field 0x12). Validates form type FORM_Scrollbar (5).
+// Returns scrollbar maximum value (field 0x12). Validates form type D2WIN_SCROLLBAR (5).
 int32_t __fastcall GetMaxValue(::D2WinScrollbar * pScrollbar);
-// Sets scrollbar maximum value (field 0x12). Clamps to non-negative. Validates form type FORM_Scrollbar (5).
+// Sets scrollbar maximum value (field 0x12). Clamps to non-negative. Validates form type D2WIN_SCROLLBAR (5).
 BOOL __fastcall SetMaxValue(::D2WinScrollbar * pScrollbar, uint32_t nMaxValue);
-// Sets scrollbar position (field 0x13). Clamps to [0, maxValue]. Validates form type FORM_Scrollbar (5).
+// Sets scrollbar position (field 0x13). Clamps to [0, maxValue]. Validates form type D2WIN_SCROLLBAR (5).
 BOOL __fastcall SetPosition(::D2WinScrollbar * pScrollbar, int32_t nPosition);
-// Returns scrollbar current position (field 0x13). Validates form type FORM_Scrollbar (5).
+// Returns scrollbar current position (field 0x13). Validates form type D2WIN_SCROLLBAR (5).
 int32_t __fastcall GetPosition(::D2WinScrollbar * pScrollbar);
-// Links scrollbar to text box control (field 0x15). Scrollbar changes auto-update linked text box. Validates form type FORM_Scrollbar (5).
+// Links scrollbar to text box control (field 0x15). Scrollbar changes auto-update linked text box. Validates form type D2WIN_SCROLLBAR (5).
 BOOL __fastcall SetLinkedTextBox(::D2WinScrollbar * pScrollbar, ::D2WinTextBox * pTextBox);
-// Sets scrollbar change callback (field 0x17). Invoked when scrollbar value changes. Validates form type FORM_Scrollbar (5).
+// Sets scrollbar change callback (field 0x17). Invoked when scrollbar value changes. Validates form type D2WIN_SCROLLBAR (5).
 BOOL __fastcall SetChangeCallback(::D2WinScrollbar * pScrollbar, fpD2WinScrollbarOnChange pCallback);
 // Handles mouse wheel scroll for scrollbar. Increments/decrements position (field 0x13), sets up/down arrow flags (fields 0x10/0x11), clamps to [0, maxValue], updates linked text box and invokes change callback. Returns 0.
 BOOL __fastcall HandleMouseWheel(struct D2UIMouseMsgStrc * pMsg, ::D2WinScrollbar * pScrollbar, int nWheelDelta);
-// Sets scrollbar style flags (field 0x14). Validates form type FORM_Scrollbar (5).
+// Sets scrollbar style flags (field 0x14). Validates form type D2WIN_SCROLLBAR (5).
 void __fastcall SetStyle(::D2WinScrollbar * pScrollbar, int32_t nStyle);
-// Returns scrollbar style flags (field 0x14). Validates form type FORM_Scrollbar (5).
+// Returns scrollbar style flags (field 0x14). Validates form type D2WIN_SCROLLBAR (5).
 int32_t __fastcall GetStyle(::D2WinScrollbar * pScrollbar);
 #endif // D2_MODULE_D2Win
 

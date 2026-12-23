@@ -645,7 +645,7 @@ void __stdcall PreloadMonsterCofsInAdjacentRooms() {
 
     D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &pAdjacentRooms, (int*)&nRoomCount);
     for (nCount = 0; nCount < nRoomCount; nCount++) {
-      for (pUnit = pAdjacentRooms[nCount]->pUnitList; pUnit; pUnit = pUnit->pRoomNext) {
+      for (pUnit = pAdjacentRooms[nCount]->pUnitList; pUnit; pUnit = pUnit->ptRoomNext) {
         if (GetTypeInline(pUnit) == UNIT_MONSTER) {
           eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_dopplezon);
           if (eState) {

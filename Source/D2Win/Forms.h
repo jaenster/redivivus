@@ -58,7 +58,7 @@ void __fastcall RegisterWindowHandlerArray(HWND hHandle, struct D2WinWndHandlerS
 void __fastcall UnregisterWindowHandlerArray(HWND hHandle, struct D2WinWndHandlerStrc * pHandlerArray, int32_t nHandlerCount);
 // Adds list item from narrow character string. Converts szCharName to wide string (max 256 chars), forwards to AddListItem.
 void __fastcall AddListItemFromCharName(::D2WinList * pList, char * szCharName, fpListEntryCallback nItemData, uint8_t bItemFlags, int32_t nUserData, int32_t bPrepend, int32_t bSelect);
-// Sets custom user data field 0x10 on D2WinTextBox. Validates form type FORM_TextBox (10).
+// Sets custom user data field 0x10 on D2WinTextBox. Validates form type D2WIN_TEXTBOX (10).
 BOOL __stdcall ProgressBarSetProgress(::D2WinProgressBar * pProgressBar, float fProgress);
 #endif // D2_MODULE_D2Win
 

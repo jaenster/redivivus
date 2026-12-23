@@ -166,7 +166,7 @@ static inline void SetBlizzardState(int bBlizzard) {
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 void __stdcall ResetEnvironmentParticles() {
     Fog::Src::DataArrays::InitDataArray(pEnvironmentParticles);
-    if (!pEnvironmentParticles->nUsedCount) {
+    if (!pEnvironmentParticles->nTotalCount) {
       return;
     }
 
@@ -184,7 +184,7 @@ static void __stdcall sSetEnabledState(int bForceReset, int bNewState) {
     }
     if (bNewState != nWeatherParticleCountAct5 || bForceReset) {
       Fog::Src::DataArrays::InitDataArray(pEnvironmentParticles);
-      if (pEnvironmentParticles->nUsedCount) {
+      if (pEnvironmentParticles->nTotalCount) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15b);
         exit(-1);
       }
@@ -553,7 +553,7 @@ static void __stdcall sGetLightingTint(int nIntensity, uint8_t * pOutTint, uint8
 
     int bUseSoftwareRenderer;
     eD2RendererMode eRenderer = D2gfx::D2GFX::GetRendererMode();
-    if (eRenderer <= 0 || eRenderer > 3 && eRenderer != RENDERER_Direct3D) {
+    if (eRenderer <= 0 || eRenderer > 3 && eRenderer != DISPLAYTYPE_DIRECT3D) {
       bUseSoftwareRenderer = 1;
     } else {
       bUseSoftwareRenderer = 0;
@@ -679,7 +679,7 @@ void __stdcall UpdateParticles(D2SeedStrc * pSeed) {
         if (pParticleData->nDying) {
           if (!pParticleData->nFadeCountdown) {
             Fog::Src::DataArrays::ArrayFreeAtIndex(pEnvironmentParticles, nIndex << 0x10);
-            if (pEnvironmentParticles->nUsedCount < gnWeatherParticleState) {
+            if (pEnvironmentParticles->nTotalCount < gnWeatherParticleState) {
               sSpawnParticle(pSeed);
             }
           } else {
@@ -867,7 +867,7 @@ uint32_t __stdcall GetCurrentLevelWeatherFlags() {
 
 static void sUpdateParticleCount(D2SeedStrc * pSeed) {
     uint64_t seed64;
-    while (pEnvironmentParticles->nUsedCount < gnWeatherParticleState) {
+    while (pEnvironmentParticles->nTotalCount < gnWeatherParticleState) {
       sSpawnParticle(pSeed);
     }
 
@@ -952,7 +952,7 @@ void __stdcall OverlayWeather() {
         return;
       }
     }
-    if (!(bIsRainLevel && pEnvironmentParticles->nUsedCount)) {
+    if (!(bIsRainLevel && pEnvironmentParticles->nTotalCount)) {
       return;
     }
 
@@ -1016,10 +1016,10 @@ void __fastcall DrawBubbles(D2DataArrayStrc * pBubbleArray, DC6 * * pDC6Table) {
 
 // 1.14d mac: 0006e022
 void __stdcall RainEffectOnFloor() {
-    if (pEnvironmentSplashes->nUsedCount) {
+    if (pEnvironmentSplashes->nTotalCount) {
       DrawBubbles(pEnvironmentSplashes, DC6_UncompOverlays_Rain);
     }
-    if (!pEnvironmentBubbles->nUsedCount) {
+    if (!pEnvironmentBubbles->nTotalCount) {
       return;
     }
 
@@ -1131,7 +1131,7 @@ void __stdcall ToggleTransitionLock() {
       } else {
         gnWeatherParticleState = 0;
         Fog::Src::DataArrays::InitDataArray(pEnvironmentParticles);
-        if (pEnvironmentParticles->nUsedCount) {
+        if (pEnvironmentParticles->nTotalCount) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15b);
           exit(-1);
         }
@@ -1195,15 +1195,15 @@ void __stdcall WeatherEffects() {
     BOOL bCanMud;
     WEATHER_GetLevelWeatherFlags(&bCanRain, &bCanMud);
     if (!bCanRain && WEATHER_bCanRain) {
-      if (pEnvironmentParticles->nUsedCount) {
+      if (pEnvironmentParticles->nTotalCount) {
         Fog::Src::DataArrays::InitDataArray(pEnvironmentParticles);
       }
-      if (pEnvironmentSplashes->nUsedCount) {
+      if (pEnvironmentSplashes->nTotalCount) {
         Fog::Src::DataArrays::InitDataArray(pEnvironmentSplashes);
       }
     }
 
-    if (!bCanMud && WEATHER_bCanMud && pEnvironmentBubbles->nUsedCount) {
+    if (!bCanMud && WEATHER_bCanMud && pEnvironmentBubbles->nTotalCount) {
       Fog::Src::DataArrays::InitDataArray(pEnvironmentBubbles);
     }
     WEATHER_bCanRain = bCanRain;
@@ -1222,7 +1222,7 @@ void __stdcall WeatherEffects() {
 
     gnWeatherFrameIndex = nRecordingIndex;
     if (bCanRain) {
-      if (pEnvironmentParticles->nUsedCount) {
+      if (pEnvironmentParticles->nTotalCount) {
         UpdateParticles(pSeed);
       }
 

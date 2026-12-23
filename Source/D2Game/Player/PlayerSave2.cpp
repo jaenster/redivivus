@@ -168,7 +168,7 @@ int32_t __fastcall SaveHeader(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t *
       sSaveHeader.dwCharacterStatus |= 0x20;
     }
 
-    if (pGame->eGameType != GAMETYPE_SINGLEPLAYER) {
+    if (pGame->eGameType != GT_SINGLE_PLAYER) {
       sSaveHeader.dwCharacterStatus |= 0x40;
     }
 
@@ -609,14 +609,14 @@ int __fastcall CalcGetFlags(::SGAMEDATA * pGame, uint16_t dwCharacterStatus, D2C
       if (dwCharacterStatus & 0x40) {
         /* FILETIME * lpFileTime2 for CompareFileTime */ /* FILETIME * lpFileTime1 for CompareFileTime */ nFiletimeCmpResult = CompareFileTime(&pClient->ftFileTime, &ftDatabase);
         if (nFiletimeCmpResult > 0) {
-          if (pGame->eGameType == GAMETYPE_SINGLEPLAYER) {
+          if (pGame->eGameType == GT_SINGLE_PLAYER) {
             return 0x19;
           }
 
           goto check_hardcore_and_difficulty;
         }
       }
-      if (pGame->eGameType != GAMETYPE_SINGLEPLAYER) {
+      if (pGame->eGameType != GT_SINGLE_PLAYER) {
         return 0x1a;
       }
     }
@@ -1349,7 +1349,7 @@ int __fastcall LoadGolem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t * * pp
       if (!pGolem) {
         nGolemGUID = -1;
       } else {
-        nGolemGUID = ((D2UnitStrc*)pGolem)->nUnitGUID;
+        nGolemGUID = ((D2UnitStrc*)pGolem)->dwId;
       }
 
       pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrSave2.cpp", 0x889);

@@ -245,10 +245,10 @@ void __fastcall SendRemoveObjectsForAdjacentRooms(ROOM * pRoom, D2ClientStrc * p
 // Removes the AI and regeneration timers of every monster in a room. 0053a8b0 is the out-of-line
 // copy, with no callers; RoomClearForClientAndHideMap expands it.
 static inline void RemoveRoomMonsterTimers(::SGAMEDATA * pGame, ROOM * pRoom) {
-    for (D2UnitStrc* pRoomUnit = pRoom->pUnitList; pRoomUnit; pRoomUnit = pRoomUnit->pRoomNext) {
+    for (D2UnitStrc* pRoomUnit = pRoom->pUnitList; pRoomUnit; pRoomUnit = pRoomUnit->ptRoomNext) {
       eD2UnitType eUnitType;
       if (!pRoomUnit) {
-        eUnitType = UNIT_COUNT;
+        eUnitType = NUM_UNITTYPE;
       } else {
         eUnitType = UnitGetType(pRoomUnit);
       }
@@ -265,10 +265,10 @@ static inline void RemoveRoomMonsterTimers(::SGAMEDATA * pGame, ROOM * pRoom) {
 // Reschedules the AI think of every monster in a room. 0053a880 is the out-of-line copy, with
 // no callers; RevealRoomAndSendUnits expands it.
 static D2_FORCEINLINE void RescheduleRoomMonsterThink(::SGAMEDATA * pGame, ROOM * pRoom) {
-    for (D2UnitStrc* pRoomUnit = pRoom->pUnitList; pRoomUnit; pRoomUnit = pRoomUnit->pRoomNext) {
+    for (D2UnitStrc* pRoomUnit = pRoom->pUnitList; pRoomUnit; pRoomUnit = pRoomUnit->ptRoomNext) {
       eD2UnitType eUnitType;
       if (!pRoomUnit) {
-        eUnitType = UNIT_COUNT;
+        eUnitType = NUM_UNITTYPE;
       } else {
         eUnitType = UnitGetType(pRoomUnit);
       }
@@ -304,7 +304,7 @@ void __fastcall RevealRoomAndSendUnits(::SGAMEDATA * pGame, ROOM * pRoom, D2Clie
 
       pRoomUnit = pRoom->pUnitList;
       pPlayerUnit_lcl = Clients::ClientGetControlUnit(pClient, 0);
-      for (; pRoomUnit; pRoomUnit = pRoomUnit->pRoomNext) {
+      for (; pRoomUnit; pRoomUnit = pRoomUnit->ptRoomNext) {
         if (pPlayerUnit_lcl != pRoomUnit) {
           UNIT::SUnitMsg::SendInitUnitPacket(pGameSave, pRoomUnit, pClient);
         }
@@ -325,7 +325,7 @@ void __fastcall RoomClearForClientAndHideMap(::SGAMEDATA * pGame, ROOM * pRoom, 
     }
 
     {
-      for (pRoomUnit = pRoom->pUnitList; pRoomUnit; pRoomUnit = pRoomUnit->pRoomNext) {
+      for (pRoomUnit = pRoom->pUnitList; pRoomUnit; pRoomUnit = pRoomUnit->ptRoomNext) {
         UNIT::SUnitMsg::SendRemoveObject(pRoomUnit, pClient);
       }
 
@@ -411,7 +411,7 @@ void __fastcall WarpToAct(::SGAMEDATA * pGame, D2ClientStrc * pClient, eD2LevelI
     }
 
     eAct eDestAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
-    if (eDestAct == pClient->nAct) {
+    if (eDestAct == pClient->bAct) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x19f);
       exit(-1);
     }

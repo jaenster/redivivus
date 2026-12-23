@@ -704,7 +704,7 @@ void __fastcall ExecuteSkillAction(eD2UnitModeAction nActionType, D2UnitStrc * p
 }
 
 // Client-side move-action callback invoked by the unit-mode system. Checks mouse-button flags: right-click (bit 3) issues message 0x18 and sends packet 4; otherwise issues message 0 and sends packet 2. Both paths call sCanInterruptSkill first; when it allows the dispatch, the message is handled and the pending interaction cleared. The pending interaction (eQueuedSkillId, eTargetUnitType, nTargetUnitGUID) is then queued in every case.
-// The original tests the unit through the shared GetType inline (null gives UNIT_COUNT): its constant zero is what holds EDI, which leaves eTargetType on the stack. Parameter order is the callers' own (nActionType, eTargetType, nTargetGUID), as in the Mac's UNITMODE_ExecuteAttackAndQueueSkill.
+// The original tests the unit through the shared GetType inline (null gives NUM_UNITTYPE): its constant zero is what holds EDI, which leaves eTargetType on the stack. Parameter order is the callers' own (nActionType, eTargetType, nTargetGUID), as in the Mac's UNITMODE_ExecuteAttackAndQueueSkill.
 // The whole 28-byte local area (SUB ESP,0x1c) is ONE message object, the first seven fields of D2ServerMessageHandleStrc. Both click paths zero all seven dwords and then write TWO of them before the call: MOV [EBP-0x1c],EAX = the target unit TYPE (arg at EBP+0xc) and MOV [EBP-0x18],EBX = the target GUID. Typed uint32_t[7] (the seven dwords) rather than D2ServerMessageHandleStrc because that struct is declared 32 bytes and does not fit this frame - its 8th field (nOwnerGUID) belongs to a different caller's frame.
 static void __stdcall sHandleMoveAction(D2UnitStrc * pUnit, uint32_t nActionType, eD2UnitType eTargetType, int32_t nTargetGUID) {
     uint32_t sMsg[7];
@@ -916,7 +916,7 @@ void __fastcall ExecuteDeferredAction(D2UnitStrc * pUnit) {
       pClearData->nTargetUnitGUID = 0;
       pClearData->eTargetUnitType = UNIT_PLAYER;
     }
-    if (nActionType == UNITMODEACTION_ITEM_INTERACT && eTargetType == UNIT_WARP) {
+    if (nActionType == UNITMODEACTION_ITEM_INTERACT && eTargetType == UNIT_ROOMTILE) {
       uint32_t nTickCount = GAME::Game::GetGlobalTickCount();
       GAME::Game::SetSyncTickCount(nTickCount + 500);
     }
@@ -1001,7 +1001,7 @@ void __fastcall ExecuteDeferredAction(D2UnitStrc * pUnit) {
     int32_t nUnitGUID = D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER ? pUnit->pUnitData.pUnitDataPlayer->nTargetUnitGUID : 0;
     D2UnitStrc* pTargetUnit = CUnit::UnitGetFromId(nUnitGUID, eTargetType);
     GAME::SCmd::ClearPlayerTradeFields(pUnit);
-    if (nActionType == UNITMODEACTION_ITEM_INTERACT && eTargetType == UNIT_WARP) {
+    if (nActionType == UNITMODEACTION_ITEM_INTERACT && eTargetType == UNIT_ROOMTILE) {
       GAME::Game::SetSyncTickCount(GAME::Game::GetGlobalTickCount() + 500);
     }
 

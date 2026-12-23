@@ -815,7 +815,7 @@ void __fastcall ApplyScrollSkill(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t n
     D2Common::Skills::SetQuantity(pSkill, nQuantity);
     if (!pUnit) {
       nUnitGUID = -1;
-      eUnitType = UNIT_COUNT;
+      eUnitType = NUM_UNITTYPE;
     } else {
       nUnitGUID = UnitGetId(pUnit);
       eUnitType = UnitGetType(pUnit);

@@ -206,7 +206,7 @@ TEST_CASE("d2common: names of unit classes by type") {
     const int nRing = D2Common::DATATBLS::ItemTbls::ItemsConvertItemCodeToItemClassId(0x206e6972);
     CHECK(strcmp(Tbls::GetNameByClassIdAndType(UNIT_ITEM, (int16_t)nRing, sz, sizeof(sz)), "Ring") == 0);
     strcpy(sz, "junk");
-    CHECK(Tbls::GetNameByClassIdAndType(UNIT_WARP, 0, sz, sizeof(sz))[0] == '\0');
+    CHECK(Tbls::GetNameByClassIdAndType(UNIT_ROOMTILE, 0, sz, sizeof(sz))[0] == '\0');
 
     // The name is cut to the buffer.
     char szSmall[4];
@@ -216,22 +216,22 @@ TEST_CASE("d2common: names of unit classes by type") {
     // GetUnitClassIdToName reads the type and class from the unit.
     D2UnitStrc u;
     memset(&u, 0, sizeof(u));
-    u.eUnitType = UNIT_PLAYER;
+    u.eType = UNIT_PLAYER;
     u.nClassId = 1;
     CHECK(strcmp(Tbls::GetUnitClassIdToName(&u, sz, sizeof(sz)), "Sorceress") == 0);
-    u.eUnitType = UNIT_MISSILE;
+    u.eType = UNIT_MISSILE;
     u.nClassId = 5;
     CHECK(strcmp(Tbls::GetUnitClassIdToName(&u, sz, sizeof(sz)), "missile 5") == 0);
-    u.eUnitType = UNIT_MONSTER;
+    u.eType = UNIT_MONSTER;
     u.nClassId = kSkeleton1;
     CHECK(strcmp(Tbls::GetUnitClassIdToName(&u, sz, sizeof(sz)), "Skeleton") == 0);
-    u.eUnitType = UNIT_ITEM;
+    u.eType = UNIT_ITEM;
     u.nClassId = nRing;
     CHECK(strcmp(Tbls::GetUnitClassIdToName(&u, sz, sizeof(sz)), "Ring") == 0);
-    u.eUnitType = UNIT_OBJECT;
+    u.eType = UNIT_OBJECT;
     u.nClassId = 2;
     CHECK(strcmp(Tbls::GetUnitClassIdToName(&u, sz, sizeof(sz)), pObject->Name) == 0);
-    u.eUnitType = UNIT_WARP;
+    u.eType = UNIT_ROOMTILE;
     CHECK(Tbls::GetUnitClassIdToName(&u, sz, sizeof(sz))[0] == '\0');
     CHECK(Tbls::GetUnitClassIdToName(nullptr, sz, sizeof(sz))[0] == '\0');
 }
@@ -404,7 +404,7 @@ TEST_CASE("d2common: monster component variants resolve to component codes") {
     ENGINE_TEST_REQUIRE_DATA();
     D2UnitStrc u;
     memset(&u, 0, sizeof(u));
-    u.eUnitType = UNIT_MONSTER;
+    u.eType = UNIT_MONSTER;
     u.nClassId = kSkeleton1;
     int nTotal = 0;
     for (int nComp = 0; nComp < 16; ++nComp) {
@@ -433,7 +433,7 @@ TEST_CASE("d2common: monster component variants resolve to component codes") {
     CHECK(Ovl::MonsterGetComponentOverlay(&u, 16, 0) == 0u);
     CHECK(Ovl::GetComponentsData(nullptr, 0) == 0u);
     CHECK(Ovl::MonsterGetComponentOverlay(nullptr, 0, 0) == 0u);
-    u.eUnitType = UNIT_PLAYER;
+    u.eType = UNIT_PLAYER;
     CHECK(Ovl::GetComponentsData(&u, 0) == 0u);
     CHECK(Ovl::MonsterGetComponentOverlay(&u, 0, 0) == 0u);
 }

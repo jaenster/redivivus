@@ -185,7 +185,7 @@ static D2TimerStrc * sAllocTimerToUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit) 
 
     pTimer->pPrevTimerOnUnit = 0;
     UNIT::SUnit::SetTimerListIfUnitExists(pUnit, pTimer);
-    eD2UnitType eUnitType = UNIT_COUNT;
+    eD2UnitType eUnitType = NUM_UNITTYPE;
     if (pUnit) {
       eUnitType = UnitGetType(pUnit);
     }
@@ -590,7 +590,7 @@ static void __stdcall sTriggerTimerInternal(::SGAMEDATA * pGame, D2UnitStrc * pU
     pNewTimer->nEventData = nEventData;
     pNewTimer->nfpTimerFunction = nfpTimerFunction;
     if (!pUnit) {
-      eUnitType = UNIT_COUNT;
+      eUnitType = NUM_UNITTYPE;
     } else {
       eUnitType = UnitGetType(pUnit);
     }

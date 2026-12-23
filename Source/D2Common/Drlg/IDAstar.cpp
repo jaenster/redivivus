@@ -365,7 +365,7 @@ int32_t __thiscall FindPathAStar(D2DrlgRoomCoordsStrc * pRoomCoords, D2PathTypeA
     sAStarCtx.bRandomizeDirection = FALSE;
     if (pPathTypeArg->ePathType == 0x10) {
       sAStarCtx.bRandomizeDirection = TRUE;
-      sAStarCtx.pSeed = &pPathTypeArg->pDynamicPath->pOwner->sSeed;
+      sAStarCtx.pSeed = &pPathTypeArg->pDynamicPath->hUnit->sSeed;
     }
 
     // codegen-chosen: the two points copied as points first, then read packed; the copies give VC8 the original's schedule for the context setup

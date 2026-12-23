@@ -897,7 +897,7 @@ TEST_CASE("quests: Baal AI only one clone at a time, and a clone without a livin
     Baal::ExecuteAction(pGame, pBaal, pAi, f.Player(), 15, nullptr);
     std::vector<D2UnitStrc *> aClones;
     for (D2UnitStrc * p : UnitsOfType(UNIT_MONSTER)) {
-        if ((int)p->nClassId == kBaalClone && !tScope.tBefore.count(std::make_pair((int)UNIT_MONSTER, p->nUnitGUID))) {
+        if ((int)p->nClassId == kBaalClone && !tScope.tBefore.count(std::make_pair((int)UNIT_MONSTER, p->dwId))) {
             aClones.push_back(p);
         }
     }
@@ -907,7 +907,7 @@ TEST_CASE("quests: Baal AI only one clone at a time, and a clone without a livin
         Baal::ExecuteAction(pGame, pBaal, pAi, f.Player(), 15, nullptr);
         int nNow = 0;
         for (D2UnitStrc * p : UnitsOfType(UNIT_MONSTER)) {
-            nNow += (int)p->nClassId == kBaalClone && !tScope.tBefore.count(std::make_pair((int)UNIT_MONSTER, p->nUnitGUID)) ? 1 : 0;
+            nNow += (int)p->nClassId == kBaalClone && !tScope.tBefore.count(std::make_pair((int)UNIT_MONSTER, p->dwId)) ? 1 : 0;
         }
         CHECK(nNow == 1);
         CHECK(V(pAi->nArgs[1]) == nCount);

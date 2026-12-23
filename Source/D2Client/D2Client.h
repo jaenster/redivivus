@@ -311,7 +311,7 @@ struct D2AutomapCellStrc {
     /* 0x04 */ short nCellNo;
     /* 0x06 */ short xPixel;
     /* 0x08 */ short yPixel;
-    /* 0x0A */ short wWeight;
+    /* 0x0A */ short sBalence;
     /* 0x0C */ struct D2AutomapCellStrc * pLess;
     /* 0x10 */ struct D2AutomapCellStrc * pMore;
 };
@@ -490,7 +490,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ChatCommandStrc {
     /* 0x00 */ char * pszCommand; // command text, e.g. "/players"
     /* 0x04 */ short nCommandType; // 3 = whole-line match, otherwise prefix match; low byte is the value returned through pbCommandType
     /* 0x06 */ int bTakesParameter; // non-zero: tokenize a parameter after the command
-    /* 0x0A */ int bAllowedInSinglePlayer; // zero: skipped unless the game type is not GAMETYPE_SINGLEPLAYER
+    /* 0x0A */ int bAllowedInSinglePlayer; // zero: skipped unless the game type is not GT_SINGLE_PLAYER
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2ChatCommandStrc
 #ifndef D2_DEFINED_D2ChatPacketBuildStrc
@@ -673,7 +673,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ClientStrc {
     /* 0x1A0 */ int unk0x1A0;
     /* 0x1A4 */ int unk0x1A4;
     /* 0x1A8 */ struct SGAMEDATA * pGame;
-    /* 0x1AC */ uint8_t nAct; // every access is a byte (GetAct, SetAct, WarpToAct, SrvJoinGame)
+    /* 0x1AC */ uint8_t bAct; // every access is a byte (GetAct, SetAct, WarpToAct, SrvJoinGame)
     /* 0x1AD */ uint8_t unk0x1AD; // read/written only by GetUnk0x1AD/SetUnk0x1AD
     /* 0x1AE */ uint8_t nPad1AE[2];
     /* 0x1B0 */ int dwRoomTicker; // Incremented each game loop
@@ -750,7 +750,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ConfigControlDescStrc {
 #ifndef D2_DEFINED_D2ControlStrc
 #define D2_DEFINED_D2ControlStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2ControlStrc {
-    /* 0x00 */ eD2FormType neD2FormType;
+    /* 0x00 */ eD2FormType eType;
     /* 0x04 */ struct DC6 * pDC6;
     /* 0x08 */ int dwState;
     /* 0x0C */ int dwPosX;
@@ -1039,7 +1039,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GfxDataStrc {
     /* 0x08 */ eD2UnitType eUnitType; // Unit type (player/monster/object/missile/item)
     /* 0x0C */ int nClassId; // Unit class ID
     /* 0x10 */ int nMode; // Animation mode index
-    /* 0x14 */ int nOverlayId; // Overlay texture ID (used for UNIT_WARP/overlays)
+    /* 0x14 */ int nOverlayId; // Overlay texture ID (used for UNIT_ROOMTILE/overlays)
     /* 0x18 */ union {
         /* 0x18 */ uint32_t nUnitToken; // Four-character COF token for the unit, the first of the token group with nCompositToken / nArmorToken / nModeToken. GetUnitToken @004daa00 returns it in EAX as a dword (MOV EAX,[EAX+0x10] / [EAX+0x20]); it was typed void * and its one caller round-tripped the dword through a float conversion.
         /* 0x18 */ char szUnitToken[4]; // the same token read byte by byte: sLoadDC6 @005fe610 builds the path from the bytes at +0x18..+0x1a (MOVZX byte loads)
@@ -2206,7 +2206,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2LightMapStrc {
     /* 0x27 */ uint8_t nBlue;
     /* 0x28 */ struct D2LightMapStrc * pPrev;
     /* 0x2C */ int bPixelMapReady; // 0=pixel map needs rebuild (collision occlusion); 1=pixel map cached and ready
-    /* 0x30 */ int * pPixelMap;
+    /* 0x30 */ int * pnStaticMap;
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2LightMapStrc
 #ifndef D2_DEFINED_D2ListBoxItemStrc
@@ -2979,7 +2979,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SoundChannelStrc {
     /* 0x20 */ float fUnitDistance; // unit distance (pChannel[8])
     /* 0x24 */ int nStreamStartPos; // stream start offset (pChannel[9])
     /* 0x28 */ struct D2SoundListNodeStrc * pUnitList; // ptr to global3 timing struct (checked non-null + [4]!=0)
-    /* 0x2C */ struct D2ClientSoundChannelStrc * pClientChannel; // unknown
+    /* 0x2C */ struct D2ClientSoundChannelStrc * hChannel; // unknown
     /* 0x30 */ int nPlayMode; // 1=streaming
     /* 0x34 */ uint32_t nScheduledTime; // global3+delay scheduled start time (pChannel[0xd])
     /* 0x38 */ int nVolume; // volume (pChannel[0xe])
@@ -3048,14 +3048,14 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SoundListNodeStrc {
 #ifndef D2_DEFINED_D2SoundSmpStrc
 #define D2_DEFINED_D2SoundSmpStrc
 struct D2SoundSmpStrc {
-    /* 0x00 */ struct IDirectSoundBuffer * pDSBuffer; // IDirectSoundBuffer
+    /* 0x00 */ struct IDirectSoundBuffer * ptSoundBuffer; // IDirectSoundBuffer
     /* 0x04 */ uint32_t nBufSize; // total DirectSound buffer size in bytes
     /* 0x08 */ uint32_t nHalfBufSize; // half buffer size
 #if !(!defined(_WIN32) && D2_MAC_CARBON)  // the 1.14d Mac sample has no 3D buffer and no EAX set: 0x58 bytes, pPcmData at +0x0C
     /* 0x0C */ struct IDirectSound3DBuffer * pDS3DBuffer; // IDirectSound3DBuffer (stereo only)
     /* 0x10 */ struct IKsPropertySet * pEaxInterface; // IKsPropertySet (EAX), QI'd from pDS3DBuffer
 #endif
-    /* 0x14 */ uint8_t * pPcmData; // pointer to PCM source data
+    /* 0x14 */ uint8_t * pbRawData; // pointer to PCM source data
     /* 0x18 */ uint32_t nPcmSize; // PCM data size in bytes
     /* 0x1C */ int32_t bIsPlaying; // non-zero if buffer is currently playing
     /* 0x20 */ uint32_t field_08; // unknown
@@ -3088,7 +3088,7 @@ struct D2SoundStringKeyStrc {
 #ifndef D2_DEFINED_D2SoundsTxt
 #define D2_DEFINED_D2SoundsTxt
 D2_PACKED_BEGIN struct __attribute__((packed)) D2SoundsTxt {
-    /* 0x00 */ char Filename[60];
+    /* 0x00 */ char szFilename[60];
     /* 0x3C */ uint8_t Volume;
     /* 0x3D */ uint8_t Group_Size;
     /* 0x3E */ uint8_t Loop;
@@ -3111,16 +3111,16 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SoundsTxt {
     /* 0x54 */ int Block[3];
     /* 0x60 */ int32_t nGroupStartIndex; // Index of first sound in group
     /* 0x64 */ int32_t aRecentSoundHistory[2]; // Recent sound indices for group randomization dedup
-    /* 0x6C */ void * pSoundDataBuffer; // Loaded WAV data pointer (FreeClientMemory)
-    /* 0x70 */ int32_t nSoundDataBytes; // Loaded buffer size in bytes
+    /* 0x6C */ void * pbWaveData; // Loaded WAV data pointer (FreeClientMemory)
+    /* 0x70 */ int32_t dwWaveSize; // Loaded buffer size in bytes
     /* 0x74 */ int * pWavData; // Unknown
     /* 0x78 */ int32_t nWavDataSize;
     /* 0x7C */ uint32_t nLRUTimestamp; // LRU eviction tick (gnCurrentGameAudioVolume)
     /* 0x80 */ uint8_t nBlockCount; // Unknown
     /* 0x81 */ uint8_t bFileNotFound; // Set to 1 when file open fails
     /* 0x82 */ void * pAsyncData; // struct D2AsyncData_Line0x128* while async load in flight
-    /* 0x86 */ int32_t nLoadState; // 0=unloaded 1=async-loading 2=loaded
-    /* 0x8A */ int32_t nRefCount; // Active channel reference count
+    /* 0x86 */ int32_t eDataState; // 0=unloaded 1=async-loading 2=loaded
+    /* 0x8A */ int32_t dwRefCount; // Active channel reference count
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2SoundsTxt
 #ifndef D2_DEFINED_D2SoundWavCacheEntryStrc
@@ -3257,7 +3257,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2UiPartyStrc {
 struct D2UnderMouseStrc {
     /* 0x00 */ uint32_t flags;
     /* 0x04 */ struct D2UnitStrc * pPlayer;
-    /* 0x08 */ struct D2UnitStrc * pTarget;
+    /* 0x08 */ struct D2UnitStrc * hSelected;
     /* 0x0C */ uint32_t nX;
     /* 0x10 */ uint32_t nY;
     /* 0x14 */ int32_t nMoveActionType; // Action type for movement: 1=left skill, 3=right skill. Passed as nActionType to ExecuteSkillAction via sMovePlayerToPosition

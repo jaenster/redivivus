@@ -140,7 +140,7 @@ uint32_t __fastcall CalcDirectionIndex(D2GfxDataStrc * pGfxData, uint32_t * pnDi
       *pnDirectionDivisor = 1;
       if (pGfxData->eUnitType == UNIT_OBJECT) {
         nDirFrameIdx = 0;
-      } else if ((pGfxData->eUnitType == UNIT_COUNT && (pGfxData->dwFlags & 2)) || pGfxData->eUnitType == UNIT_ITEM || pGfxData->eUnitType == UNIT_MISSILE) {
+      } else if ((pGfxData->eUnitType == NUM_UNITTYPE && (pGfxData->dwFlags & 2)) || pGfxData->eUnitType == UNIT_ITEM || pGfxData->eUnitType == UNIT_MISSILE) {
         if (pGfxData->eUnitType == UNIT_ITEM) {
           nDirFrameIdx = pGfxData->nDirection;
         } else if (!(pCelEntry->byCacheFlags & 1)) {
@@ -161,7 +161,7 @@ static uint32_t sCalcHashKey(D2GfxDataStrc * pGfxData, uint32_t * pnDirectionDiv
     uint32_t nHashAccum;
     uint32_t nDirIdx = CalcDirectionIndex(pGfxData, pnDirectionDivisor, pCelEntry);
     *pnDirectionIndex = nDirIdx;
-    if (pGfxData->eUnitType == UNIT_COUNT && pGfxData->dwFlags & 2 || pGfxData->eUnitType == UNIT_MISSILE || pGfxData->eUnitType == UNIT_ITEM) {
+    if (pGfxData->eUnitType == NUM_UNITTYPE && pGfxData->dwFlags & 2 || pGfxData->eUnitType == UNIT_MISSILE || pGfxData->eUnitType == UNIT_ITEM) {
       if (!pGfxData->szFilename) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2c);
         exit(-1);
@@ -182,7 +182,7 @@ D2GfxHashEntryStrc * __fastcall FindEntryByGfxData(D2GfxHashTableStrc * pHashTab
     int nCompositToken = pGfxData->nCompositToken;
     int nArmorToken = pGfxData->nArmorToken;
     for (D2GfxHashEntryStrc* pEntry = pHashTable->apBuckets[nHashKey]; pEntry; pEntry = pEntry->pNext) {
-      if (pGfxData->eUnitType == UNIT_COUNT && (pGfxData->dwFlags & 2)) {
+      if (pGfxData->eUnitType == NUM_UNITTYPE && (pGfxData->dwFlags & 2)) {
         if (nUnitToken == pEntry->nUnitToken && nCompositToken == pEntry->nCompositToken && nArmorToken == pEntry->nArmorToken && pGfxData->nModeToken == pEntry->nModeToken && pGfxData->nWeaponClass == pEntry->nWeaponClass
             && pGfxData->nOverlayId == pEntry->nClassOrOverlayId && *pnDirIdx == pEntry->nDirIndex) {
           return pEntry;
@@ -217,7 +217,7 @@ D2GfxHashEntryStrc * __fastcall AllocCacheEntry(D2PoolManagerStrc * pMemory, D2G
     pNewEntry->nModeToken = nGfxDataSaved->nModeToken;
     pNewEntry->nWeaponClass = nGfxDataSaved->nWeaponClass;
     eD2UnitType nEntryType = nGfxDataSaved->eUnitType;
-    if (nEntryType == UNIT_COUNT && nGfxDataSaved->dwFlags & 2) {
+    if (nEntryType == NUM_UNITTYPE && nGfxDataSaved->dwFlags & 2) {
       pNewEntry->nClassOrOverlayId = nGfxDataSaved->nOverlayId;
     } else if (nEntryType == UNIT_ITEM || nEntryType == UNIT_MISSILE) {
       pNewEntry->nClassOrOverlayId = nGfxDataSaved->nClassId;

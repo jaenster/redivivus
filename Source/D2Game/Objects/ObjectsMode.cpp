@@ -513,8 +513,8 @@ static void __stdcall sObjmodeTriggerProximityEffect(::SGAMEDATA * pGame, D2Unit
 
     D2ObjectsTxt* pObjTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(nClassIdOrDist);
     D2Common::Units::GetCoords(pUnit, &ptUnitCoords);
-    for (pTarget = pRoom->pUnitList; pTarget; pTarget = pTarget->pRoomNext) {
-      const eD2UnitType eType = pTarget ? UnitGetType(pTarget) : UNIT_COUNT;
+    for (pTarget = pRoom->pUnitList; pTarget; pTarget = pTarget->ptRoomNext) {
+      const eD2UnitType eType = pTarget ? UnitGetType(pTarget) : NUM_UNITTYPE;
       const int nMode = pTarget ? (int)UnitGetMode(pTarget) : 0;
       if (eType == UNIT_PLAYER && nMode != eD2PlayerAnimMode_ns::Dead && D2Common::Collision::GetCollisionDistance(pUnit, pTarget) <= pObjTxt->Parm[0] + 1) {
         Monster::AI::CalcCounterAttackDamage(pGame, pUnit, pTarget, 1);
@@ -622,7 +622,7 @@ void __fastcall ObjmodeUpdateProximityStateMachine(::SGAMEDATA * pGame, D2UnitSt
                 }
               }
 
-              pTarget = pTarget->pRoomNext;
+              pTarget = pTarget->ptRoomNext;
             } while (pTarget);
 
             if (bWarningTriggered) {
@@ -784,7 +784,7 @@ BOOL __fastcall OperateFuncUseTeleportPad(D2ObjectOperateFnArg * pOperation) {
 
       D2UnitStrc* pUnit = pRoom->pUnitList;
       while (pUnit && (GetTypeInline(pUnit) != UNIT_OBJECT || pUnit == pOperation->sArg.pVictim || GetClassIdInline(pUnit) != nTargetClassId)) {
-        pUnit = pUnit->pRoomNext;
+        pUnit = pUnit->ptRoomNext;
       }
 
       if (pUnit) {
@@ -799,7 +799,7 @@ BOOL __fastcall OperateFuncUseTeleportPad(D2ObjectOperateFnArg * pOperation) {
         if (pAdjRooms[i] != pRoom) {
           pUnit = pAdjRooms[i]->pUnitList;
           while (pUnit && (GetTypeInline(pUnit) != UNIT_OBJECT || pUnit == pOperation->sArg.pVictim || GetClassIdInline(pUnit) != nTargetClassId)) {
-            pUnit = pUnit->pRoomNext;
+            pUnit = pUnit->ptRoomNext;
           }
 
           if (pUnit) {
@@ -913,11 +913,11 @@ BOOL __fastcall OperateFuncUseStairway(D2ObjectOperateFnArg * pOperation) {
               Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x40e);
               exit(-1);
             }
-            if (UnitGetType(pWarpUnit) == UNIT_WARP) {
+            if (UnitGetType(pWarpUnit) == UNIT_ROOMTILE) {
               break;
             }
 
-            pWarpUnit = pWarpUnit->pRoomNext;
+            pWarpUnit = pWarpUnit->ptRoomNext;
           }
 
           UNIT::SUnit::TakeStairs(pOperation->sArg.pGame, pOperation->pAttacker, pWarpUnit);
@@ -930,7 +930,7 @@ BOOL __fastcall OperateFuncUseStairway(D2ObjectOperateFnArg * pOperation) {
 
 using ::D2Common::Units::GetTypeInline;
 
-// Object operate-fn for waygate interaction. If the waygate is in Death mode (inactive/just activated), marks it updated and schedules its opening animation. If in Walk mode (active), searches the waygate's room and adjacent rooms for the first UNIT_WARP and calls TakeStairs on the attacking player to warp them. Returns 1 on success.
+// Object operate-fn for waygate interaction. If the waygate is in Death mode (inactive/just activated), marks it updated and schedules its opening animation. If in Walk mode (active), searches the waygate's room and adjacent rooms for the first UNIT_ROOMTILE and calls TakeStairs on the attacking player to warp them. Returns 1 on success.
 // 1.14d mac: 001ef401
 BOOL __fastcall OperateFuncUseWaygate(D2ObjectOperateFnArg * pOperation) {
     ::SGAMEDATA* pGame;
@@ -964,8 +964,8 @@ BOOL __fastcall OperateFuncUseWaygate(D2ObjectOperateFnArg * pOperation) {
         }
       case Opened:
         {
-          for (pWarpUnit = pRoom->pUnitList; pWarpUnit; pWarpUnit = pWarpUnit->pRoomNext) {
-            if (GetTypeInline(pWarpUnit) == UNIT_WARP) {
+          for (pWarpUnit = pRoom->pUnitList; pWarpUnit; pWarpUnit = pWarpUnit->ptRoomNext) {
+            if (GetTypeInline(pWarpUnit) == UNIT_ROOMTILE) {
               use_found_warp:
               UNIT::SUnit::TakeStairs(pOperation->sArg.pGame, pOperation->pAttacker, pWarpUnit);
               return 1;
@@ -977,8 +977,8 @@ BOOL __fastcall OperateFuncUseWaygate(D2ObjectOperateFnArg * pOperation) {
           if (nAdjRoomCount > 0) {
             do {
               if (pAdjRooms[uAdjRoomIdx] != pRoom) {
-                for (pWarpUnit = pAdjRooms[uAdjRoomIdx]->pUnitList; pWarpUnit; pWarpUnit = pWarpUnit->pRoomNext) {
-                  if (GetTypeInline(pWarpUnit) == UNIT_WARP) {
+                for (pWarpUnit = pAdjRooms[uAdjRoomIdx]->pUnitList; pWarpUnit; pWarpUnit = pWarpUnit->ptRoomNext) {
+                  if (GetTypeInline(pWarpUnit) == UNIT_ROOMTILE) {
                     goto use_found_warp;
                   }
                 }
@@ -1333,7 +1333,7 @@ uint32_t __fastcall CanTargetMonster(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
     if (pUnit == pUnit2) {
       return 0;
     }
-    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_MONSTER) {
+    if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return 0;
     }
 
@@ -2024,7 +2024,7 @@ static void __stdcall sSkillGetAttackRateForWeapon(D2UnitStrc * pUnit, D2SkillSt
     const int nToHit = *pnToHit;
     *pnToHit = nToHit + nToHit * (pSkillsTxt->ToHit + (nSkillLevel - 1) * pSkillsTxt->LevToHit + nBonus) / 100;
     // codegen-chosen: the unit type through its null-guarded read
-    const int nUnitType = !pUnit ? (int)UNIT_COUNT : (int)UnitGetType(pUnit);
+    const int nUnitType = !pUnit ? (int)NUM_UNITTYPE : (int)UnitGetType(pUnit);
     if (nUnitType != UNIT_PLAYER) {
       return;
     }
@@ -2418,10 +2418,10 @@ static int sObjmodeApplyCounterAttackToNearbyUnits(D2ObjectOperateFnArg * ppGame
     D2ObjectOperateFnArg sOperation = *ppGame;
     POINT ptPos;
     D2Common::Units::GetCoords(ppGame->sArg.pVictim, &ptPos);
-    for (D2UnitStrc* pTarget = D2Common::Units::UnitGetRoom(ppGame->sArg.pVictim)->pUnitList; pTarget; pTarget = pTarget->pRoomNext) {
+    for (D2UnitStrc* pTarget = D2Common::Units::UnitGetRoom(ppGame->sArg.pVictim)->pUnitList; pTarget; pTarget = pTarget->ptRoomNext) {
       const eD2UnitType eUnitType = GetTypeInline(pTarget);
       const uint32_t nAnimMode = GetAnimModeInline(pTarget);
-      if (pTarget != ppGame->sArg.pVictim && eUnitType != UNIT_WARP) {
+      if (pTarget != ppGame->sArg.pVictim && eUnitType != UNIT_ROOMTILE) {
         if (eUnitType == UNIT_PLAYER) {
           if (nAnimMode != eD2PlayerAnimMode_ns::Dead && D2Common::Collision::IsUnitInRange(pTarget, (int*)&ptPos.x, 3)) {
             Monster::AI::CalcCounterAttackDamage(ppGame->sArg.pGame, ppGame->sArg.pVictim, pTarget, 0);

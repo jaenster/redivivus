@@ -1676,7 +1676,7 @@ void __fastcall ThinkMummy(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStr
 // 1.14d mac: 00290a51
 D2UnitStrc * __fastcall FindMonsterToResurrect(::SGAMEDATA * dwUnused, D2UnitStrc * pUnit, D2UnitStrc * pCandidate, D2AiResurrectScanStrc * pScan) {
     uint32_t bIsUndeadType;
-    if (!((pCandidate ? UnitGetType(pCandidate) : UNIT_COUNT) == UNIT_MONSTER && pUnit != pCandidate)) {
+    if (!((pCandidate ? UnitGetType(pCandidate) : NUM_UNITTYPE) == UNIT_MONSTER && pUnit != pCandidate)) {
       return 0;
     }
 
@@ -3852,7 +3852,7 @@ void __fastcall ThinkZakarumZealot(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Ai
 // 1.14d mac: 002966be
 D2UnitStrc * __fastcall ZakarumPriestFindWoundedAllyCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pCandidate, D2AiWoundedAllyScanStrc * pScan) {
     int32_t nTmpVal;
-    if (pUnit != pCandidate && (pCandidate ? UnitGetType(pCandidate) : UNIT_COUNT) == UNIT_MONSTER) {
+    if (pUnit != pCandidate && (pCandidate ? UnitGetType(pCandidate) : NUM_UNITTYPE) == UNIT_MONSTER) {
       BOOL bIsAlly;
       bIsAlly = D2Common::PATH::Path::IsAllyOf(pUnit, pCandidate);
       if (bIsAlly) {
@@ -4962,7 +4962,7 @@ void __fastcall FetishShamanAiClearInfernoState(::SGAMEDATA * pGame, D2UnitStrc 
 D2UnitStrc * __fastcall FetishShamanFindFetishCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pCandidateUnit, D2AiSummonScanStrc * pScan) {
     D2UnitStrc* pOwnerOrDist;
     uint32_t bIsMonsterType;
-    if (!(pUnit != pCandidateUnit && (pCandidateUnit ? UnitGetType(pCandidateUnit) : UNIT_COUNT) == UNIT_MONSTER && FlagBit_D2UnitStrc_eUnitFlags_1(pCandidateUnit))) {
+    if (!(pUnit != pCandidateUnit && (pCandidateUnit ? UnitGetType(pCandidateUnit) : NUM_UNITTYPE) == UNIT_MONSTER && FlagBit_D2UnitStrc_eUnitFlags_1(pCandidateUnit))) {
       return 0;
     }
 
@@ -5342,7 +5342,7 @@ D2UnitStrc * __fastcall FindCorpseForRaising(int pGame, D2UnitStrc * pUnit, D2Un
     int32_t nAlignmentResult;
     BOOL bIsDead;
     uint32_t pDistToUnit;
-    if (pUnit != pCandidate && (pCandidate ? UnitGetType(pCandidate) : UNIT_COUNT) == UNIT_MONSTER && !FlagBit_D2UnitStrc_eUnitFlags_9(pCandidate) && FlagBit_D2UnitStrc_eUnitFlags_1(pCandidate)) {
+    if (pUnit != pCandidate && (pCandidate ? UnitGetType(pCandidate) : NUM_UNITTYPE) == UNIT_MONSTER && !FlagBit_D2UnitStrc_eUnitFlags_9(pCandidate) && FlagBit_D2UnitStrc_eUnitFlags_1(pCandidate)) {
       int bHasPassiveState;
       bIsDead = D2Common::Monsters::MONSTERS::CheckIfMonsterIsDead(pCandidate);
       if (bIsDead) {
@@ -5616,7 +5616,7 @@ void __fastcall ThinkAbyssKnight(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPa
 // Unit-search callback for Blood Lord (classId 0x136) target selection. Accepts a candidate unit only if it is an alive allied monster with UNITFLAG_NOXP set, neutral alignment, within the search radius, and itself a Blood Lord. Tracks the nearest candidate in ppSearchParams[0/3] and the lowest-HP candidate (below 40% life) in ppSearchParams[1/4] for priority healing/resurrection targeting.
 // 1.14d mac: 0029b0fb
 D2UnitStrc * __fastcall OblivionKnightScanCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pCandidate, D2AiBloodLordScanStrc * pScan) {
-    if (!(pCandidate != pUnit && (pCandidate ? UnitGetType(pCandidate) : UNIT_COUNT) == UNIT_MONSTER)) {
+    if (!(pCandidate != pUnit && (pCandidate ? UnitGetType(pCandidate) : NUM_UNITTYPE) == UNIT_MONSTER)) {
       return 0;
     }
 
@@ -5759,7 +5759,7 @@ void __fastcall ThinkQuillMother(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPa
     if (IsMonsterAttacking(pUnit)) {
       D2MonsterAiCmdStrc aiCmdArgs;
       aiCmdArgs.nCmdArg[0] = 1;
-      eD2UnitType eTargetType = UNIT_COUNT;
+      eD2UnitType eTargetType = NUM_UNITTYPE;
       if (pTarget) {
         eTargetType = UnitGetType(pTarget);
       }

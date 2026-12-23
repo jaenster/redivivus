@@ -122,7 +122,7 @@ BOOL __stdcall GetInteractInfo(struct D2UnitStrc * pUnit, eD2UnitType * peUnitTy
 // Marks a server-side unit as interacting: when pServerSide.bInteracting is clear, stores dwInteractGUID (+0x64), eInteractUnitType (+0x68) and sets bInteracting (+0x6c) = 1; a player already interacting only formats a "Player %s attempted to operate while busy" message.
 // Provenance: asm 0055416a..00554176 ([EBP+0x10] -> +0x64, [EBP+0xc] -> +0x68).
 void __stdcall SetInteractInfo(struct D2UnitStrc * pUnit, eD2UnitType eInteractUnitType, uint32_t dwInteractGUID);
-// Clears pUnit's server-side interaction state: dwInteractGUID (+0x64) = -1, dwInteractType (+0x68) = UNIT_COUNT (6), bInteracting (+0x6c) = 0.
+// Clears pUnit's server-side interaction state: dwInteractGUID (+0x64) = -1, dwInteractType (+0x68) = NUM_UNITTYPE (6), bInteracting (+0x6c) = 0.
 // Provenance: asm 00554190..005541a9 (RET 4).
 void __stdcall ClearInteractInfo(struct D2UnitStrc * pUnit);
 BOOL __fastcall CheckForModeZeroDeath(struct D2UnitStrc * pUnit);

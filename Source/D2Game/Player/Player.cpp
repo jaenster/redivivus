@@ -124,7 +124,7 @@ void __fastcall FillPlayerUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t 
     }
 
     pUnit->eUnitFlags |= UNITFLAG_ISVALIDTARGET | UNITFLAG_CANBEATTACKED | UNITFLAG_TARGETABLE;
-    pUnit->nUnitGUID = dwUnitGUID;
+    pUnit->dwId = dwUnitGUID;
     D2Common::INVENTORY::Inventory::CreatePlayerInventory(nullptr, pUnit);
     pSkillsList = D2Common::Skills::CreateSkillsList(pGame->pMemoryPool);
     pUnit->pSkillsList = pSkillsList;
@@ -521,7 +521,7 @@ void __fastcall CancelInteraction(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
       }
     }
 
-    GAME::SCmd::SendInteractionStop(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\Player.cpp", 0x217), 'b', UNIT_COUNT, 0, 0);
+    GAME::SCmd::SendInteractionStop(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\Player.cpp", 0x217), 'b', NUM_UNITTYPE, 0, 0);
 }
 
 // 1.14d mac: 001f7c58

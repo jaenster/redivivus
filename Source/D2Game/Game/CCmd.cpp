@@ -183,7 +183,7 @@ void __fastcall ProcessClientMessage(char * pBytes, uint32_t nSize) {
     DWORD dwTick = GetTickCount();
     pClient->dwTimeOut = dwTick;
     D2UnitStrc* pUnit = Clients::ClientGetControlUnit(pClient, 0);
-    if (pUnit && (pUnit ? UnitGetType(pUnit) : UNIT_COUNT) == UNIT_PLAYER) {
+    if (pUnit && (pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_PLAYER) {
       PLAYER::PlayerMsg::HandleIncomingPacketAfterClientCheck(pGame, pUnit, pPacket, nSize);
     }
 

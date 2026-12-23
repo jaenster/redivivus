@@ -222,7 +222,7 @@ D2UnitStrc * __fastcall GetNextUnit(D2UnitStrc * pUnit) {
 static inline void FillWarpData(D2UnitStrc * pUnit, uint32_t nUnitGUID) {
     if (pUnit) {
       pUnit->eUnitFlags |= UNITFLAG_TARGETABLE;
-      pUnit->nUnitGUID = nUnitGUID;
+      pUnit->dwId = nUnitGUID;
     }
 }
 
@@ -301,7 +301,7 @@ D2UnitStrc * __fastcall FindUnitFromTable(::SGAMEDATA * pGame, eD2UnitType eUnit
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2d2);
       exit(-1);
     }
-    if (eUnitType == UNIT_WARP) {
+    if (eUnitType == UNIT_ROOMTILE) {
       ppHashSlot = &pGame->pWarpTileList;
     } else if (eUnitType <= UNIT_ITEM) {
 #if D2_ARCH_X86
@@ -370,7 +370,7 @@ D2UnitStrc * __fastcall GetKillerUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 // Inserts pUnit into the game's per-type unit hash table, keyed on (nUnitGUID & 0x7F). Warp tiles use a dedicated list; other types use ganUnitHashTableBaseOffsets. Maintains sorted order by GUID descending; halts with an unrecoverable error if a duplicate GUID is detected.
 void __fastcall InsertUnitIntoHashTable(D2UnitStrc * pUnit, ::SGAMEDATA * pGame) {
     D2UnitStrc** ppUnitList;
-    if (UnitGetType(pUnit) == UNIT_WARP) {
+    if (UnitGetType(pUnit) == UNIT_ROOMTILE) {
       ppUnitList = &pGame->pWarpTileList;
     } else {
       ppUnitList = sGetHashTableSlot(UnitGetType(pUnit), pGame, UnitGetId(pUnit));
@@ -407,7 +407,7 @@ void __fastcall InsertUnitIntoHashTable(D2UnitStrc * pUnit, ::SGAMEDATA * pGame)
 static void sRemoveUnitFromHashTable(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2UnitStrc** ppHashSlot;
     eD2UnitType eUnitTypeSwitch = UnitGetType(pUnit);
-    if (eUnitTypeSwitch == UNIT_WARP) {
+    if (eUnitTypeSwitch == UNIT_ROOMTILE) {
       ppHashSlot = &pGame->pWarpTileList;
     } else if (eUnitTypeSwitch <= UNIT_ITEM) {
 #if D2_ARCH_X86
@@ -1262,12 +1262,12 @@ void __stdcall SetInteractInfo(D2UnitStrc * pUnit, eD2UnitType eInteractUnitType
     }
 }
 
-// Clears pUnit's server-side interaction state: dwInteractGUID (+0x64) = -1, dwInteractType (+0x68) = UNIT_COUNT (6), bInteracting (+0x6c) = 0.
+// Clears pUnit's server-side interaction state: dwInteractGUID (+0x64) = -1, dwInteractType (+0x68) = NUM_UNITTYPE (6), bInteracting (+0x6c) = 0.
 // Provenance: asm 00554190..005541a9 (RET 4).
 // 1.14d mac: 0027ae63
 void __stdcall ClearInteractInfo(D2UnitStrc * pUnit) {
     pUnit->uSideData.pServerSide.dwInteractGUID = -1;
-    pUnit->uSideData.pServerSide.dwInteractType = UNIT_COUNT;
+    pUnit->uSideData.pServerSide.dwInteractType = NUM_UNITTYPE;
     pUnit->uSideData.pServerSide.bInteracting = 0;
 }
 
@@ -1551,14 +1551,14 @@ void __fastcall UpdateRoomClientVisibility(::SGAMEDATA * pGame, D2UnitStrc * pUn
     D2ClientStrc** ppNewClients = 0;
     uint32_t nNewClients = 0;
     if (pCurrentRoom) {
-      ppNewClients = pCurrentRoom->pClients;
+      ppNewClients = pCurrentRoom->phClients;
       nNewClients = pCurrentRoom->nClientsCount;
     }
 
     D2ClientStrc** ppOldClients = 0;
     uint32_t nOldClients = 0;
     if (pRoom) {
-      ppOldClients = pRoom->pClients;
+      ppOldClients = pRoom->phClients;
       nOldClients = pRoom->nClientsCount;
     }
 
@@ -1676,7 +1676,7 @@ void __fastcall PlaceUnitInRoom(D2UnitStrc * pUnit, int32_t nX, int32_t nY, ::SG
       case UNIT_MISSILE:
         D2Common::PATH::DynamicPath::AllocDynamicPath(pGame->pMemoryPool, pRoom, nX, nY, pUnit, 0);
       break;
-      case UNIT_WARP:
+      case UNIT_ROOMTILE:
         D2Common::Units::InitStaticPath(pUnit, pRoom, nX, nY);
       D2Common::Units::BlockCollisionPath(pUnit, pRoom, nX, nY);
       if (!pRoom) {
@@ -1771,7 +1771,7 @@ void __fastcall RelocateUnitToRoom(::SGAMEDATA * pGame, D2UnitStrc * pUnit, ROOM
         pUnit->pPath.pStaticPath = nullptr;
         D2Common::PATH::DynamicPath::AllocDynamicPath(pGame->pMemoryPool, pRoom, nX, nY, pUnit, 0);
         break;
-      case UNIT_WARP:
+      case UNIT_ROOMTILE:
         D2Common::Units::InitStaticPath(pUnit, pRoom, nX, nY);
         D2Common::Units::BlockCollisionPath(pUnit, pRoom, nX, nY);
         D2Common::Unit::DrlgRoomAddUnitToRoom(pUnit, pRoom);
@@ -2100,7 +2100,7 @@ D2UnitStrc * __fastcall CreateUnit(eD2UnitType eUnitType, int32_t nClassId, int3
       return nullptr;
     }
 
-    pAllocUnit->eUnitType = eUnitType;
+    pAllocUnit->eType = eUnitType;
     pAllocUnit->nClassId = nClassId;
     pAllocUnit->pMemory = pGame->pMemoryPool;
     pAllocUnit->uSideData.pServerSide.pGame = pGame;
@@ -2183,8 +2183,8 @@ D2UnitStrc * __fastcall CreateUnit(eD2UnitType eUnitType, int32_t nClassId, int3
                          UNIT_FillFunctions[eUnitType]). */ pAllocUnit->eAnimMode.ePlayerMode = nInitialMode;
         MISSILES::Missiles::FillDataMissile(pGame, pAllocUnit, nUnitGUID);
         break;
-        case UNIT_WARP:
-          /* Jump-table branch of CreateUnit for UNIT_WARP (dispatched via
+        case UNIT_ROOMTILE:
+          /* Jump-table branch of CreateUnit for UNIT_ROOMTILE (dispatched via
                          UNIT_FillFunctions[eUnitType]). Falls through into the shared tail at
                          UNITS_RestoreUnitInRoom. */ D2Common::Units::AllocStaticPath(pAllocUnit);
         FillWarpData(pAllocUnit, nUnitGUID);
@@ -2246,7 +2246,7 @@ static void sClearInteractOnFreePlayer(D2UnitStrc * pUnit, ::SGAMEDATA * pGame) 
         }
 
         pUnit->uSideData.pServerSide.dwInteractGUID = -1;
-        pUnit->uSideData.pServerSide.dwInteractType = UNIT_COUNT;
+        pUnit->uSideData.pServerSide.dwInteractType = NUM_UNITTYPE;
         pUnit->uSideData.pServerSide.bInteracting = 0;
       }
     }
@@ -2345,7 +2345,7 @@ void __fastcall FreeServerUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
         case UNIT_ITEM:
           ITEMS::Items::Drop::FreeItemInventoryAndTimers(pGame, pUnit);
         D2Common::ITEMS::Items::Free(pGame->pMemoryPool, pUnit);
-        case UNIT_WARP:
+        case UNIT_ROOMTILE:
           D2Common::Units::FreeStaticPath(pUnit);
       }
 

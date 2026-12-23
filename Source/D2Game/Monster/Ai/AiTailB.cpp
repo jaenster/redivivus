@@ -336,7 +336,7 @@ int32_t __fastcall MonsterCastItemEffectSkill(::SGAMEDATA * pGame, D2UnitStrc * 
     }
 
     if (peUnitType) {
-      *peUnitType = UNIT_COUNT;
+      *peUnitType = NUM_UNITTYPE;
       *pTargetGUID = -1;
     }
 
@@ -433,7 +433,7 @@ BOOL __fastcall SkillCastOnTargetUnit(D2UnitStrc * pUnit, eD2Skills eSkill, int3
         return 0;
       }
 
-      if (nTarget == UNIT_COUNT) {
+      if (nTarget == NUM_UNITTYPE) {
         nPacketUnitType = UnitGetType(pTargetUnit);
         nTargetGUID = UnitGetId(pTargetUnit);
       } else {

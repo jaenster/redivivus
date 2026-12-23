@@ -44,8 +44,8 @@ TEST_CASE("units: every objects.txt row spawns with its row, in a mode the row h
             continue;
         }
         nSpawned++;
-        const uint32_t nGuid = pUnit->nUnitGUID;
-        CHECK(pUnit->eUnitType == UNIT_OBJECT);
+        const uint32_t nGuid = pUnit->dwId;
+        CHECK(pUnit->eType == UNIT_OBJECT);
         CHECK(pUnit->nClassId == nClass);
         D2ObjectsTxt * pTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(nClass);
         CHECK(pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine == pTxt);

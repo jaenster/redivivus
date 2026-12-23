@@ -1134,8 +1134,8 @@ eD2ServerIncomingStatus __fastcall InteractOrPick(D2UnitStrc * pUnit, eD2UnitTyp
         return SERVERSTATUS_OK;
       }
 
-      case UNIT_WARP: {
-        D2UnitStrc* pWarp = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_WARP, uuid);
+      case UNIT_ROOMTILE: {
+        D2UnitStrc* pWarp = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ROOMTILE, uuid);
         if (!pWarp) {
           return SERVERSTATUS_BAD_TARGET;
         }
@@ -1146,7 +1146,7 @@ eD2ServerIncomingStatus __fastcall InteractOrPick(D2UnitStrc * pUnit, eD2UnitTyp
         }
 
         if (nDistance > 4) {
-          sStartModeID(bSetting ? (eD2Skills)-2 : (eD2Skills)-1, pGame, pUnit, UNIT_WARP, uuid);
+          sStartModeID(bSetting ? (eD2Skills)-2 : (eD2Skills)-1, pGame, pUnit, UNIT_ROOMTILE, uuid);
         } else {
           UNIT::SUnit::TakeStairs(pGame, pUnit, pWarp);
         }
@@ -1653,7 +1653,7 @@ static int32_t __stdcall sPlayerCanInteractWithWaypoint(::SGAMEDATA * pGame, uin
     switch ((int)UnitGetType(pWaypointObj)) {
       case UNIT_OBJECT:
       case UNIT_ITEM:
-      case UNIT_WARP:
+      case UNIT_ROOMTILE:
         frame.nX = pWaypointObj->pPath.pStaticPath->nPosX;
         break;
       default:
@@ -1759,7 +1759,7 @@ static eD2ServerIncomingStatus __stdcall sAnyPacketClickOnMap(::SGAMEDATA * pGam
 
     uint32_t nClickUnitType = *(uint32_t*)(pPacket + 5);
     eD2UnitType eUnitType = *(eD2UnitType*)(pPacket + 1);
-    if (eUnitType >= UNIT_COUNT) {
+    if (eUnitType >= NUM_UNITTYPE) {
       return SERVERSTATUS_BAD_DATA;
     }
 
@@ -2579,7 +2579,7 @@ void __fastcall BroadcastEventMessage(::SGAMEDATA * pGame, D2SCmdSystemMsgStrc *
 
 // C->S 0x13 Entity Interact (9 bytes)
 // [op:1][unitType:u32][GUID:u32]
-// Validates unitType<=UNIT_WARP, calls InteractOrPick(bSetting=0).
+// Validates unitType<=UNIT_ROOMTILE, calls InteractOrPick(bSetting=0).
 // 1.14d mac: 00200be8
 eD2ServerIncomingStatus __fastcall ReceiveInteractWithEntity(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2CCmdInteractStrc * pPacket, uint32_t nSize) {
     if (nSize != 9) {
@@ -2587,7 +2587,7 @@ eD2ServerIncomingStatus __fastcall ReceiveInteractWithEntity(::SGAMEDATA * pGame
     }
     uint32_t nUnitType = pPacket->nUnitType;
     uint32_t nGUID = pPacket->nGUID; // steer-ok: packet fields are read together on entry, before the type check
-    if (nUnitType >= UNIT_COUNT) {
+    if (nUnitType >= NUM_UNITTYPE) {
       return SERVERSTATUS_BAD_DATA;
     }
 
@@ -2607,7 +2607,7 @@ eD2ServerIncomingStatus __fastcall ReceiveInteractWithEntityEx(::SGAMEDATA * pGa
     eD2UnitType eUnitType = pPacket->eUnitType;
     uint32_t dwTargetGUID = pPacket->dwTargetGUID;
     uint32_t bSetting = pPacket->bSetting; // steer-ok: the original loads bSetting with the other packet fields before the range check and the dwSelfGUID store
-    if (eUnitType >= UNIT_COUNT) {
+    if (eUnitType >= NUM_UNITTYPE) {
       return SERVERSTATUS_BAD_DATA;
     }
     uint32_t dwSelfGUID;
@@ -4001,7 +4001,7 @@ eD2ServerIncomingStatus __fastcall ReceiveNpcInteractMerc(::SGAMEDATA * pGame, D
     uint32_t dwNpcGUID = pPacket->nNpcGUID;
     eD2UnitType eUnitType = pPacket->eUnitType;
     uint32_t dwMercGUID = pPacket->nMercGUID;
-    if (eUnitType >= UNIT_COUNT) {
+    if (eUnitType >= NUM_UNITTYPE) {
       return SERVERSTATUS_BAD_DATA;
     }
 
@@ -4100,7 +4100,7 @@ eD2ServerIncomingStatus __fastcall ReceiveForceUnitUpdate(::SGAMEDATA * pGame, D
 
     eD2UnitType eUnitType = pPacket->eUnitType;
     uint32_t nUnitGUID = pPacket->nUnitGUID; // steer-ok: packet fields are read together on entry, before the type check
-    if (eUnitType >= UNIT_COUNT) {
+    if (eUnitType >= NUM_UNITTYPE) {
       return SERVERSTATUS_BAD_DATA;
     }
 
@@ -4265,7 +4265,7 @@ eD2ServerIncomingStatus __fastcall ReceiveCommandNPC(::SGAMEDATA * pGame, D2Unit
     uint32_t nUnitGUID = pPacket->nUnitGUID; // steer-ok: packet fields are read together on entry, before the type check
     uint32_t nTargetY = pPacket->nY;
     uint32_t nTargetX = pPacket->nX;
-    if (nUnitType >= UNIT_COUNT) {
+    if (nUnitType >= NUM_UNITTYPE) {
       return SERVERSTATUS_BAD_DATA;
     }
 
@@ -4397,7 +4397,7 @@ static BOOL __stdcall sRelocateAndApplySyncWarp(::SGAMEDATA * pGame, D2UnitStrc 
 
     int32_t nExpireFrame = pGame->dwGameFrame + nDelayFrames;
     D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_sync_warped, 1);
-    D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nExpireFrame, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
+    D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nExpireFrame, !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
     D2Common::Stats::StatsEx::SetState(pStatsEx, STATE_sync_warped);
     D2Common::Stats::StatsEx::SetExpireFunc(pStatsEx, PlrModesStatExpireCallbackClearState);
     D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit, pStatsEx, 1);
@@ -4913,7 +4913,7 @@ eD2ServerIncomingStatus __fastcall HandleIncomingPacketAfterClientCheck(::SGAMED
 void __fastcall BroadcastPlayerSlain(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pVictim) {
     D2SCmdSystemMsgStrc packet0x5a;
     char szKillerName[16];
-    if ((pVictim ? UnitGetType(pVictim) : UNIT_COUNT) != UNIT_PLAYER) {
+    if ((pVictim ? UnitGetType(pVictim) : NUM_UNITTYPE) != UNIT_PLAYER) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x19b4);
       exit(-1);
     }
@@ -4937,7 +4937,7 @@ void __fastcall BroadcastPlayerSlain(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
     }
 
     packet0x5a.nMessageValue = nArgValue;
-    eD2UnitType eUnitType = UNIT_COUNT;
+    eD2UnitType eUnitType = NUM_UNITTYPE;
     if (pUnit) {
       eUnitType = UnitGetType(pUnit);
     }
@@ -4951,7 +4951,7 @@ void __fastcall BroadcastPlayerSlain(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
       packet0x5a.szName1[0] = '\0';
     }
 
-    eUnitType = UNIT_COUNT;
+    eUnitType = NUM_UNITTYPE;
     if (pUnit) {
       eUnitType = UnitGetType(pUnit);
     }

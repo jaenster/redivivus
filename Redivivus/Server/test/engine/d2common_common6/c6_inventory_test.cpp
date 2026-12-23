@@ -163,8 +163,8 @@ TEST_CASE("d2common: c6 inv a throwing potion gives up the primary weapon to the
     D2InventoryStrc * inv = pl->pInventory;
     D2UnitStrc * potion = D2cNewItemOfCode("gps");
     D2UnitStrc * axe = D2cNewItemOfCode("hax");
-    potion->nUnitGUID = 71;
-    axe->nUnitGUID = 72;
+    potion->dwId = 71;
+    axe->dwId = 72;
     D2cWear(pl, potion, kRightArm);
     D2cWear(pl, axe, kLeftArm);
 

@@ -51,7 +51,7 @@ void __fastcall InitDataArray(D2DataArrayStrc * pDataArray) {
     }
 
     pDataArray->nHighestUsedIndex = -1;
-    pDataArray->nUsedCount = 0;
+    pDataArray->nTotalCount = 0;
     pDataArray->nNextFreeIndex = 0;
     pDataArray->nMagic = -0x8000;
     for (int nObjectIndex = 0; nObjectIndex < pDataArray->numObjects; nObjectIndex++) {
@@ -77,7 +77,7 @@ uint32_t __fastcall GetMissileField(D2DataArrayStrc * pMissilesTxt) {
           pMissilesTxt->nMagic = -0x8000;
         }
 
-        pMissilesTxt->nUsedCount++;
+        pMissilesTxt->nTotalCount++;
         pMissilesTxt->nNextFreeIndex = nSlotIndex + 1;
         // codegen-chosen: the id load duplicated in both arms, as the original's two copies of it
         if (pMissilesTxt->nHighestUsedIndex < nSlotIndex) {
@@ -161,7 +161,7 @@ void __fastcall ArrayFreeAtIndex(D2DataArrayStrc * pDataArray, int nHandle) {
       } while (pDataArray->nHighestUsedIndex >= 0 && !*pScan);
     }
 
-    pDataArray->nUsedCount--;
+    pDataArray->nTotalCount--;
 }
 
 void __fastcall FillArrayWithRandomInts(int nArrayOffset, uint32_t * pArrayData, double fLinearPercent, int nElementSize, int nCount, int nMaxValue) {

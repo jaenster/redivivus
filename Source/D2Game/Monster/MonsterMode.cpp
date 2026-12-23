@@ -867,7 +867,7 @@ static void sApplyDeathAreaDamage(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2DamageStrc sDamage;
     D2UnitStrc* pTarget;
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
-    for (pTarget = pRoom->pUnitList; pTarget; pTarget = pTarget->pRoomNext) {
+    for (pTarget = pRoom->pUnitList; pTarget; pTarget = pTarget->ptRoomNext) {
       if (GetTypeInline(pTarget) == UNIT_PLAYER && UnitGetMode(pTarget) != eD2PlayerAnimMode_ns::Dead) {
         nDamage = D2Common::Collision::GetCollisionDistance(pUnit, pTarget);
         if (nDamage <= 2) {

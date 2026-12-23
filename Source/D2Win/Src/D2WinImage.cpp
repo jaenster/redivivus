@@ -50,7 +50,7 @@ void __fastcall SetTextW(::D2WinTextBox * pTextBox, uint16_t * wszText) {
 }
 
 BOOL __stdcall SetCellFileAndHitAreas(::D2WinImage * pImage, DC6 * pDC6, D2WinImageHitArea * pHitAreas) {
-    if (pImage->sControl.neD2FormType != FORM_Image) {
+    if (pImage->sControl.eType != D2WIN_IMAGE) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5f);
       exit(-1);
     }
@@ -63,7 +63,7 @@ BOOL __stdcall SetCellFileAndHitAreas(::D2WinImage * pImage, DC6 * pDC6, D2WinIm
 // Sets the image control's position: writes nPosX/nPosY to sControl +0xc/+0x10; halts unless the control type is 2 (image); returns TRUE.
 // The asm stores both arguments to [EAX+0xc]/[EAX+0x10] (004fd0dd/004fd0e0).
 BOOL __stdcall SetPosition(::D2WinImage * pImage, int32_t nPosX, int32_t nPosY) {
-    if (pImage->sControl.neD2FormType != FORM_Image) {
+    if (pImage->sControl.eType != D2WIN_IMAGE) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6c);
       exit(-1);
     }
@@ -87,7 +87,7 @@ BOOL __fastcall FormsFreeD2WinImageEx(D2WinImageEx * pWinImageEx) {
 // The asm clamps the argument and stores it to [ESI+0x40] (004fd156).
 BOOL __stdcall SetFrame(::D2WinImage * pImage, int32_t nFrame) {
     int32_t nLine;
-    if (pImage->sControl.neD2FormType != FORM_Image) {
+    if (pImage->sControl.eType != D2WIN_IMAGE) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8b);
       exit(-1);
     }
@@ -108,7 +108,7 @@ BOOL __stdcall SetFrame(::D2WinImage * pImage, int32_t nFrame) {
 // The asm stores the constant 5 to [EAX+0x44] (004fd19a).
 // 1.14d mac: 00049754
 BOOL __stdcall SetDrawModeSolid(::D2WinImage * pImage, DRAWMODE eDrawModeIgnored) {
-    if (pImage->sControl.neD2FormType != FORM_Image) {
+    if (pImage->sControl.eType != D2WIN_IMAGE) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9d);
       exit(-1);
     }
@@ -119,7 +119,7 @@ BOOL __stdcall SetDrawModeSolid(::D2WinImage * pImage, DRAWMODE eDrawModeIgnored
 
 int __stdcall GetFrameCount(::D2WinImage * pImage) {
     int32_t nLine;
-    if (pImage->sControl.neD2FormType != FORM_Image) {
+    if (pImage->sControl.eType != D2WIN_IMAGE) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa9);
       exit(-1);
     }
@@ -129,7 +129,7 @@ int __stdcall GetFrameCount(::D2WinImage * pImage) {
 }
 
 BOOL __fastcall Draw(::D2WinImage * pImage) {
-    if (pImage->sControl.neD2FormType != FORM_Image) {
+    if (pImage->sControl.eType != D2WIN_IMAGE) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0xb6);
       exit(-1);
     }
@@ -196,7 +196,7 @@ static void __stdcall sD2WinImageDraw(D2GfxTileRectStrc * pScreenRect, D2GfxTile
 }
 
 BOOL __fastcall Draw(D2WinImageEx * pImageEx) {
-    if (pImageEx->sImage.sControl.neD2FormType != FORM_Image) {
+    if (pImageEx->sImage.sControl.eType != D2WIN_IMAGE) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10f);
       exit(-1);
     }
@@ -260,7 +260,7 @@ static inline BOOL IsPointInHitArea(const D2WinImageHitArea * pHitArea, int nX, 
 // 1.14d mac: 0004915e D2Win::Src::D2WinImage::Push
 BOOL __stdcall Push(D2ControlMsg * pControlMsg) {
     ::D2WinImage* pImage = (::D2WinImage*)pControlMsg->pControl;
-    if (pImage->sControl.neD2FormType != FORM_Image) {
+    if (pImage->sControl.eType != D2WIN_IMAGE) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x159);
       exit(-1);
     }
@@ -291,7 +291,7 @@ BOOL __stdcall Push(D2ControlMsg * pControlMsg) {
     uint32_t dwState;
     ::D2WinImage* pNewImage = D2_NEW_AT(::D2WinImage, ".\\Src\\D2WinImage.cpp", 0x1d);
     memset(pNewImage, 0, sizeof(*pNewImage));
-    pNewImage->sControl.neD2FormType = FORM_Image;
+    pNewImage->sControl.eType = D2WIN_IMAGE;
     pNewImage->sControl.dwState |= Fog::BitBuffer::gadwBitMasks[0];
     dwState = pNewImage->sControl.dwState | Fog::BitBuffer::gadwBitMasks[2];
     pNewImage->sControl.pDC6 = pDC6;
@@ -319,7 +319,7 @@ BOOL __stdcall Push(D2ControlMsg * pControlMsg) {
 D2WinImageEx * __fastcall CreateImageEx(int32_t nPosX, int32_t nPosY, int32_t nSizeX, int32_t nSizeY, DC6 * pDC6, int32_t nBorderX, int32_t nBorderY) {
     D2WinImageEx* pNewImageEx = D2_NEW_AT(D2WinImageEx, ".\\Src\\D2WinImage.cpp", 0x3b);
     memset(pNewImageEx, 0, sizeof(*pNewImageEx));
-    pNewImageEx->sImage.sControl.neD2FormType = FORM_Image;
+    pNewImageEx->sImage.sControl.eType = D2WIN_IMAGE;
     pNewImageEx->sImage.sControl.dwState |= Fog::BitBuffer::gadwBitMasks[0];
     pNewImageEx->sImage.sControl.dwState |= Fog::BitBuffer::gadwBitMasks[2];
     pNewImageEx->sImage.sControl.pDC6 = pDC6;

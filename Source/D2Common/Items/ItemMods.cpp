@@ -151,7 +151,7 @@ int __stdcall FindChargedSkill(D2UnitStrc * pUnit, int32_t nSkillId, int32_t nSk
     if (ppStatList) {
       *ppStatList = nullptr;
     }
-    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_ITEM) {
+    if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_ITEM) {
       return 0;
     }
     if (nSkillId < 0 || nSkillId >= Items::sgptDataTable->nTxtSkillsCount || nSkillLevel <= 0 || nSkillLevel > 63) {
@@ -192,7 +192,7 @@ BOOL __stdcall SetChargedSkillCharges(D2UnitStrc * pUnit, int32_t nSkillId, uint
     D2UnitStrc* pCarriedItem;
     BOOL bSubFound;
     uint32_t nMaxCharges;
-    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_ITEM) {
+    if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_ITEM) {
       return 0;
     }
 
@@ -432,16 +432,16 @@ static void __stdcall ScaleValueForStatType(eD2UnitStat eStatType, int * pnValue
     }
 }
 
-// Rolls random value from [fmin, fmax] and applies to stat. Classic: exclusive upper bound. Expansion: inclusive upper bound (can hit max!). Uses item seed for deterministic RNG. Scales damage/poison values (shift left 8 bits).
+// Rolls random value from [nModMin, nModMax] and applies to stat. Classic: exclusive upper bound. Expansion: inclusive upper bound (can hit max!). Uses item seed for deterministic RNG. Scales damage/poison values (shift left 8 bits).
 // 1.14d mac: 0016f4b2
 static int32_t __stdcall sApplyRandomStatValue(int32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pItem, D2SetsTxtFStrc * pProperty, eD2UnitStat eUnitStat, int32_t bClearStat, int32_t bMaximize, int32_t nState, uint32_t dwStatListFlags) {
     // The roll has a site in each branch: the Mac build expands one and calls
     // ITEMMOD_RollRangeWithItemSeed from the other, and Windows expands both.
     int32_t nValue;
     if (bMaximize) {
-      nValue = RollPropertyValueInline(pItem, pProperty->fmin, pProperty->fmax);
+      nValue = RollPropertyValueInline(pItem, pProperty->nModMin, pProperty->nModMax);
     } else {
-      nValue = RollPropertyValueInline(pItem, pProperty->fmin, pProperty->fmax);
+      nValue = RollPropertyValueInline(pItem, pProperty->nModMin, pProperty->nModMax);
     }
     if (bMaximize || nType == 1) {
       sMaximizeStatForEnhanced(eUnitStat, pItem);
@@ -660,7 +660,7 @@ int32_t __fastcall PropertyFuncAllResistances(int32_t nType, D2UnitStrc * pUnit,
         exit(-1);
       }
 
-      int32_t nValue = RollPropertyValueInline(pItemUnit, pProperty->fmin, pProperty->fmax);
+      int32_t nValue = RollPropertyValueInline(pItemUnit, pProperty->nModMin, pProperty->nModMax);
       sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, UNITSTAT_fireresist, dwStatListFlags);
       sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, UNITSTAT_lightresist, dwStatListFlags);
       sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, UNITSTAT_coldresist, dwStatListFlags);
@@ -684,7 +684,7 @@ int32_t __fastcall PropertyFuncAllMaxResistances(int32_t nType, D2UnitStrc * pUn
         exit(-1);
       }
 
-      int32_t nValue = RollPropertyValueInline(pItemUnit, pProperty->fmin, pProperty->fmax);
+      int32_t nValue = RollPropertyValueInline(pItemUnit, pProperty->nModMin, pProperty->nModMax);
       sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, UNITSTAT_maxfireresist, dwStatListFlags);
       sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, UNITSTAT_maxlightresist, dwStatListFlags);
       sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, UNITSTAT_maxcoldresist, dwStatListFlags);
@@ -718,8 +718,8 @@ int32_t __fastcall PropertyFuncMinDamage(int32_t nType, D2UnitStrc * pUnit, D2Un
     }
 
     int32_t nValue;
-    int32_t nMin = pProperty->fmin;
-    int32_t nMax = pProperty->fmax;
+    int32_t nMin = pProperty->nModMin;
+    int32_t nMax = pProperty->nModMax;
     if (nMin == nMax) {
       nValue = nMin;
     } else {
@@ -779,8 +779,8 @@ int32_t __fastcall PropertyFuncMaxDamage(int32_t nType, D2UnitStrc * pUnit, D2Un
     }
 
     int32_t nValue;
-    int32_t nMin = pProperty->fmin;
-    int32_t nMax = pProperty->fmax;
+    int32_t nMin = pProperty->nModMin;
+    int32_t nMax = pProperty->nModMax;
     if (nMin == nMax) {
       nValue = nMin;
     } else {
@@ -844,7 +844,7 @@ int32_t __fastcall PropertyFuncEnhancedDamage(int32_t nType, D2UnitStrc * pUnit,
         exit(-1);
       }
 
-      int32_t nValue = RollPropertyValueInline(pItemUnit, pProperty->fmin, pProperty->fmax);
+      int32_t nValue = RollPropertyValueInline(pItemUnit, pProperty->nModMin, pProperty->nModMax);
       D2ItemsTxt* pItemsTxt = GetItemsTxtLineWithFallback(pUnit, pItemUnit);
       if (!pItemsTxt) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 960);
@@ -901,8 +901,8 @@ int32_t __fastcall PropertyFuncAllSkills(int32_t nType, D2UnitStrc * pUnit, D2Un
 // - Formula: Complex skill level calculation + charge packing
 // Property data (pProperty):
 // - fparam: Skill ID (eD2Skills)
-// - fmin: Max charges (negative = formula-based)
-// - fmax: Skill level (0 = ilvl-based, negative = scaling formula)
+// - nModMin: Max charges (negative = formula-based)
+// - nModMax: Skill level (0 = ilvl-based, negative = scaling formula)
 // Skill level calculation:
 // - If level==0: (ilvl - reqLevel) / 4 + 1, clamped to [1, skill_max_level]
 // - If level<0: (ilvl - reqLevel) / abs(level), clamped to [1, skill_max_level]
@@ -932,7 +932,7 @@ int32_t __fastcall PropertyFuncCharges(int32_t nType, D2UnitStrc * pUnit, D2Unit
     const eD2Skills eSkill = pProperty->fparam;
     // codegen-chosen: the skills-record lookup written out in place, its record-pointer test kept
     if ((int)eSkill >= 0 && (int)eSkill < Items::sgptDataTable->nTxtSkillsCount && &Items::sgptDataTable->pTxtSkills[eSkill]) {
-      int nSkillLevel = pProperty->fmax;
+      int nSkillLevel = pProperty->nModMax;
       if (!nSkillLevel) {
         nSkillLevel = (Items::GetItemDataItemLevel(pItemUnit) - Skills::GetReqLevel(eSkill)) / 4 + 1;
         nSkillLevel = (nSkillLevel > 1 ? nSkillLevel : 1) < Skills::GetMaxLevelForSkill(eSkill) ? (nSkillLevel > 1 ? nSkillLevel : 1) : Skills::GetMaxLevelForSkill(eSkill);
@@ -954,7 +954,7 @@ int32_t __fastcall PropertyFuncCharges(int32_t nType, D2UnitStrc * pUnit, D2Unit
         }
       }
 
-      int nMaxCharges = pProperty->fmin;
+      int nMaxCharges = pProperty->nModMin;
       if (!nMaxCharges) {
         nMaxCharges = 5;
       } else if (nMaxCharges < 0) {
@@ -979,14 +979,14 @@ int32_t __fastcall PropertyFuncPackedStat(int32_t nType, D2UnitStrc * pUnit, D2U
     uint32_t nPackedVal1;
     uint32_t nPackedVal2;
     uint32_t nPackedVal3;
-    if (pProperty->fmin > pProperty->fmax) {
+    if (pProperty->nModMin > pProperty->nModMax) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x444);
       exit(-1);
     } else {
       D2StatListExStrc* pStatsEx;
       nPackedVal1 = pProperty->fparam;
-      nPackedVal2 = pProperty->fmin + 0x100;
-      nPackedVal3 = pProperty->fmax + 0x100;
+      nPackedVal2 = pProperty->nModMin + 0x100;
+      nPackedVal3 = pProperty->nModMax + 0x100;
       pStatsEx = sGetOrCreateStatList(pUnit, pItemUnit, nState, dwStatListFlags);
       if (!pStatsEx) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x44a);
@@ -1017,8 +1017,8 @@ int32_t __fastcall PropertyFuncPackedStat(int32_t nType, D2UnitStrc * pUnit, D2U
 // - Target stats: Pairs like (mindamage, maxdamage) or (poisonmindam, poisonmaxdam)
 // - Formula: Two separate values from property.min and property.max
 // Property data (pProperty):
-// - fmin: Minimum value (for min stat)
-// - fmax: Maximum value (for max stat)
+// - nModMin: Minimum value (for min stat)
+// - nModMax: Maximum value (for max stat)
 // Two modes based on eStatCode:
 // MODE 1: Physical damage (eStatCode == UNITSTAT_mindamage)
 // - Applies to weapon damage stats (mindamage/maxdamage pairs)
@@ -1040,8 +1040,8 @@ int32_t __fastcall PropertyFuncPackedStat(int32_t nType, D2UnitStrc * pUnit, D2U
 // values - they're applied as a pair to consecutive stats.
 // 1.14d mac: 0016e88f
 int32_t __fastcall PropertyFuncMinMaxDamagePair(int32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, D2UnitStrc * pContextUnit) {
-    int32_t nMin = pProperty->fmin;
-    int32_t nMax = pProperty->fmax;
+    int32_t nMin = pProperty->nModMin;
+    int32_t nMax = pProperty->nModMax;
     eD2UnitStat eMaxStat = eStatCode + 1;
     ScaleValueForStatType(eStatCode, &nMin);
     ScaleValueForStatType(eMaxStat, &nMax);
@@ -1087,8 +1087,8 @@ int32_t __fastcall ApplyTripleStat(int32_t nType, D2UnitStrc * pUnit, D2UnitStrc
     const eD2UnitStat eMinStat = eStatCode;
     const eD2UnitStat eMaxStat = eStatCode + 1;
     const eD2UnitStat eLenStat = eStatCode + 2;
-    int32_t nMinValue = pProperty->fmin;
-    int32_t nMaxValue = pProperty->fmax;
+    int32_t nMinValue = pProperty->nModMin;
+    int32_t nMaxValue = pProperty->nModMax;
     int32_t nLenValue = pProperty->fparam;
     ScaleValueForStatType(eMinStat, &nMinValue);
     ScaleValueForStatType(eMaxStat, &nMaxValue);
@@ -1122,7 +1122,7 @@ int32_t __fastcall PropertyFuncSingleSkillBonus(int32_t nType, D2UnitStrc * pUni
       return 0;
     }
 
-    int32_t nValue = RollPropertyValueInline(pItemUnit, pProperty->fmin, pProperty->fmax);
+    int32_t nValue = RollPropertyValueInline(pItemUnit, pProperty->nModMin, pProperty->nModMax);
 
     int32_t nSkillId = pProperty->fparam;
     if (nSkillId < 0 || nSkillId >= Items::sgptDataTable->nTxtSkillsCount) {
@@ -1146,8 +1146,8 @@ int32_t __fastcall PropertyFuncSingleSkillBonus(int32_t nType, D2UnitStrc * pUni
 // 1.14d mac: 0016e684
 int32_t __fastcall PropertyFuncElemSkillBonus(int32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, D2UnitStrc * pContextUnit) {
     int32_t nValue;
-    int32_t nMin = pProperty->fmin;
-    int32_t nMax = pProperty->fmax;
+    int32_t nMin = pProperty->nModMin;
+    int32_t nMax = pProperty->nModMax;
     if (nMin == nMax) {
       nValue = nMin;
     } else {
@@ -1188,8 +1188,8 @@ int32_t __fastcall PropertyFuncElemSkillBonus(int32_t nType, D2UnitStrc * pUnit,
 // 1.14d mac: 0016e582
 int32_t __fastcall PropertyFuncClassSkillsBonus(int32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, D2UnitStrc * pContextUnit) {
     int32_t nValue;
-    int32_t nMin = pProperty->fmin;
-    int32_t nMax = pProperty->fmax;
+    int32_t nMin = pProperty->nModMin;
+    int32_t nMax = pProperty->nModMax;
     if (nMin == nMax) {
       nValue = nMin;
     } else {
@@ -1261,8 +1261,8 @@ int32_t __fastcall PropertyFuncNoStat(int32_t nType, D2UnitStrc * pUnit, D2UnitS
 // 1.14d mac: 0016e529
 int32_t __fastcall PropertyFuncSimpleStatWithRoll(int32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, D2UnitStrc * pContextUnit) {
     int32_t nValue;
-    int32_t nMin = pProperty->fmin;
-    int32_t nMax = pProperty->fmax;
+    int32_t nMin = pProperty->nModMin;
+    int32_t nMax = pProperty->nModMax;
     if (nMin == nMax) {
       nValue = nMin;
     } else {
@@ -1658,7 +1658,7 @@ uint32_t __fastcall AddStatEnhancedIfItem(int32_t nType, D2UnitStrc * pUnit, D2U
       sMaximizeStatForEnhanced((int)(short int)nStatId, pUnit2);
     }
 
-    int32_t nValue = RollRandomValue(pUnit2, pProperty->fmin, pProperty->fmax);
+    int32_t nValue = RollRandomValue(pUnit2, pProperty->nModMin, pProperty->nModMax);
     uint32_t nResult = AddStatToItem(pUnit2, dwFlags, pUnit, pProperty, nSet, (short int)nStatId, 0, nValue, nState);
     return nResult;
 }
@@ -1672,7 +1672,7 @@ uint32_t __fastcall AddStatEnhancedAlways(uint32_t nType, D2UnitStrc * pUnit, D2
       sMaximizeStatForEnhanced((int)(short int)nStatId, pUnit2);
     }
 
-    int32_t nValue = RollRandomValue(pUnit2, pProperty->fmin, pProperty->fmax);
+    int32_t nValue = RollRandomValue(pUnit2, pProperty->nModMin, pProperty->nModMax);
     uint32_t nResult = AddStatToItem(pUnit2, dwFlags, pUnit, pProperty, nSet, (short int)nStatId, 0, nValue, nState);
     return nResult;
 }
@@ -1686,7 +1686,7 @@ uint32_t __fastcall AddStatPreserveRolledValueEnhancedIfItem(int32_t nType, D2Un
       sMaximizeStatForEnhanced((int)(short int)nStatId, pUnit2);
     }
     if (!nRolledValue) {
-      nRolledValue = RollRandomValue(pUnit2, pProperty->fmin, pProperty->fmax);
+      nRolledValue = RollRandomValue(pUnit2, pProperty->nModMin, pProperty->nModMax);
     }
 
     uint32_t uRetVal = AddStatToItem(pUnit2, dwFlags, pUnit, pProperty, nSet, (short int)nStatId, 0, nRolledValue, nState);
@@ -1702,7 +1702,7 @@ uint32_t __fastcall AddStatPreserveRolledValue(uint32_t nType, D2UnitStrc * pUni
       sMaximizeStatForEnhanced((int)(short int)nStatId, pUnit2);
     }
     if (!nRolledValue) {
-      nRolledValue = RollRandomValue(pUnit2, pProperty->fmin, pProperty->fmax);
+      nRolledValue = RollRandomValue(pUnit2, pProperty->nModMin, pProperty->nModMax);
     }
 
     uint32_t uRetVal = AddStatToItem(pUnit2, dwFlags, pUnit, pProperty, nSet, (short int)nStatId, 0, nRolledValue, nState);
@@ -1715,7 +1715,7 @@ uint32_t __fastcall AddMinDamage(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc 
     if (!pProperty) {
       return 0;
     }
-    if ((pUnit2 ? UnitGetType(pUnit2) : UNIT_COUNT) != UNIT_ITEM) {
+    if ((pUnit2 ? UnitGetType(pUnit2) : NUM_UNITTYPE) != UNIT_ITEM) {
       return 0;
     }
 
@@ -1724,7 +1724,7 @@ uint32_t __fastcall AddMinDamage(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc 
       return 0;
     }
     if (!nRolledValue) {
-      nRolledValue = RollRandomValue(pUnit2, pProperty->fmin, pProperty->fmax);
+      nRolledValue = RollRandomValue(pUnit2, pProperty->nModMin, pProperty->nModMax);
     }
 
     int32_t nValue;
@@ -1769,7 +1769,7 @@ uint32_t __fastcall AddMaxDamage(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc 
     if (!pProperty) {
       return 0;
     }
-    if ((pUnit2 ? UnitGetType(pUnit2) : UNIT_COUNT) != UNIT_ITEM) {
+    if ((pUnit2 ? UnitGetType(pUnit2) : NUM_UNITTYPE) != UNIT_ITEM) {
       return 0;
     }
 
@@ -1778,7 +1778,7 @@ uint32_t __fastcall AddMaxDamage(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc 
       return 0;
     }
     if (!nRolledValue) {
-      nRolledValue = RollRandomValue(pUnit2, pProperty->fmin, pProperty->fmax);
+      nRolledValue = RollRandomValue(pUnit2, pProperty->nModMin, pProperty->nModMax);
     }
 
     int32_t nValue;
@@ -1826,10 +1826,10 @@ uint32_t __fastcall AddEnhancedDamage(uint32_t nType, D2UnitStrc * pUnit, D2Unit
     }
 
     if (!nPercent) {
-      nPercent = RollRandomValue(pItem, pProperty->fmin, pProperty->fmax);
+      nPercent = RollRandomValue(pItem, pProperty->nModMin, pProperty->nModMax);
     }
 
-    if ((pItem ? UnitGetType(pItem) : UNIT_COUNT) != UNIT_ITEM) {
+    if ((pItem ? UnitGetType(pItem) : NUM_UNITTYPE) != UNIT_ITEM) {
       AddStatToItem(pItem, dwFlags, pUnit, pProperty, nSet, 0x12, 0, nPercent, nState);
       AddStatToItem(pItem, dwFlags, pUnit, pProperty, nSet, 0x11, 0, nPercent, nState);
       return 1;
@@ -1887,7 +1887,7 @@ uint32_t __fastcall AddStatSimple(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc
       return 0;
     }
     if (!nRolledValue) {
-      nRolledValue = RollRandomValue(pUnit2, pProperty->fmin, pProperty->fmax);
+      nRolledValue = RollRandomValue(pUnit2, pProperty->nModMin, pProperty->nModMax);
     }
 
     uint32_t nResult = AddStatToItem(pUnit2, dwFlags, pUnit, pProperty, nSet, (int16_t)nStatId, 0, nRolledValue, nState);
@@ -1900,7 +1900,7 @@ uint32_t __fastcall AddSkillBonus(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc
       return 0;
     }
     if (!nRolledValue) {
-      nRolledValue = RollRandomValue(pUnit2, pProperty->fmin, pProperty->fmax);
+      nRolledValue = RollRandomValue(pUnit2, pProperty->nModMin, pProperty->nModMax);
       if (!nRolledValue) {
         return 0;
       }
@@ -1921,7 +1921,7 @@ uint32_t __fastcall AddStatWithLayerFromParam4(uint32_t nType, D2UnitStrc * pUni
       return 0;
     }
     if (!nRolledValue) {
-      nRolledValue = RollRandomValue(pUnit2, pProperty->fmin, pProperty->fmax);
+      nRolledValue = RollRandomValue(pUnit2, pProperty->nModMin, pProperty->nModMax);
     }
 
     int t2_c0 = pProperty->fparam;
@@ -1935,7 +1935,7 @@ uint32_t __fastcall AddSkillTabBonus(uint32_t nType, D2UnitStrc * pUnit, D2UnitS
       return 0;
     }
     if (!nRolledValue) {
-      nRolledValue = RollRandomValue(pUnit2, pProperty->fmin, pProperty->fmax);
+      nRolledValue = RollRandomValue(pUnit2, pProperty->nModMin, pProperty->nModMax);
       if (!nRolledValue) {
         return 0;
       }
@@ -1960,12 +1960,12 @@ uint32_t __fastcall AddSkillOnEvent(uint32_t nType, D2UnitStrc * pUnit, D2UnitSt
       return 0;
     }
 
-    int32_t nMaxCharges = pProperty->fmin;
+    int32_t nMaxCharges = pProperty->nModMin;
     if (nMaxCharges <= 0) {
       nMaxCharges = 5;
     }
 
-    int32_t nSkillLevel = pProperty->fmax;
+    int32_t nSkillLevel = pProperty->nModMax;
     if (!nSkillLevel) {
       nReqLevel = Skills::GetReqLevel(eSkill);
       nItemLevel = Items::GetItemDataItemLevel(pUnit2);
@@ -2017,7 +2017,7 @@ uint32_t __fastcall SetSockets(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc * 
     nLimit = D2_MIN(nLimit, Items::GetMaxSockCount(pUnit2));
     int32_t nCount = nRolledValue;
     if (nCount <= 0) {
-      nCount = RollRandomValue(pUnit2, pProperty->fmin, pProperty->fmax);
+      nCount = RollRandomValue(pUnit2, pProperty->nModMin, pProperty->nModMax);
       if (nCount <= 0) {
         nCount = pProperty->fparam;
       }
@@ -2051,7 +2051,7 @@ uint32_t __fastcall AddSkillCharges(uint32_t nType, D2UnitStrc * pUnit, D2UnitSt
       return 0;
     }
 
-    int nSkillLevel = pProperty->fmax;
+    int nSkillLevel = pProperty->nModMax;
     if (!nSkillLevel) {
       nSkillLevel = (Items::GetItemDataItemLevel(pUnit2) - Skills::GetReqLevel(eSkill)) / 4 + 1;
       nSkillLevel = (nSkillLevel > 1 ? nSkillLevel : 1) < Skills::GetMaxLevelForSkill(eSkill) ? (nSkillLevel > 1 ? nSkillLevel : 1) : Skills::GetMaxLevelForSkill(eSkill);
@@ -2073,7 +2073,7 @@ uint32_t __fastcall AddSkillCharges(uint32_t nType, D2UnitStrc * pUnit, D2UnitSt
       }
     }
 
-    int nMaxCharges = pProperty->fmin;
+    int nMaxCharges = pProperty->nModMin;
     if (!nMaxCharges) {
       nMaxCharges = 5;
     } else if (nMaxCharges < 0) {
@@ -2100,8 +2100,8 @@ uint32_t __fastcall AddTimedStat(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc 
     }
 
     int nTimePeriod = pProperty->fparam;
-    int nMin = pProperty->fmin + 0x100;
-    int nMax = pProperty->fmax + 0x100;
+    int nMin = pProperty->nModMin + 0x100;
+    int nMax = pProperty->nModMax + 0x100;
     nTimePeriod = D2_MIN(D2_MAX(nTimePeriod, 0), 3);
     nMin = D2_MIN(D2_MAX(nMin, 0), 0x3ff);
     nMax = D2_MIN(D2_MAX(nMax, 0), 0x3ff);
@@ -2121,7 +2121,7 @@ uint32_t __fastcall SetFixedMinDamage(uint32_t nType, D2UnitStrc * pUnit, D2Unit
       return 0;
     }
 
-    uint32_t nStatValue = pProperty->fmin;
+    uint32_t nStatValue = pProperty->nModMin;
     if ((short int)nStatId == 0x15) {
       AddMinDamage(nType, pUnit, pUnit2, pProperty, nSet, 0x15, 0, nStatValue, nState, dwFlags, pContextUnit);
       return nStatValue;
@@ -2137,7 +2137,7 @@ uint32_t __fastcall SetFixedMaxDamage(uint32_t nType, D2UnitStrc * pUnit, D2Unit
       return 0;
     }
 
-    uint32_t nStatValue = pProperty->fmax;
+    uint32_t nStatValue = pProperty->nModMax;
     if ((short int)nStatId == 0x16) {
       AddMaxDamage(nType, pUnit, pUnit2, pProperty, nSet, 0x16, 0, nStatValue, nState, dwFlags, pContextUnit);
       return nStatValue;
@@ -2155,7 +2155,7 @@ uint32_t __fastcall AddStatFixedOrRolledMaxDamageAware(uint32_t nType, D2UnitStr
 
     uint32_t nStatValue = pProperty->fparam;
     if (!nStatValue) {
-      nStatValue = RollRandomValue(pUnit2, pProperty->fmin, pProperty->fmax);
+      nStatValue = RollRandomValue(pUnit2, pProperty->nModMin, pProperty->nModMax);
       if (!nStatValue) {
         return 0;
       }
@@ -2171,7 +2171,7 @@ uint32_t __fastcall AddStatFixedOrRolledMaxDamageAware(uint32_t nType, D2UnitStr
 
 // 1.14d mac: 0016d624
 uint32_t __fastcall SetIndestructible(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, D2UnitStrc * pContextUnit) {
-    if ((pUnit2 ? UnitGetType(pUnit2) : UNIT_COUNT) != UNIT_ITEM) {
+    if ((pUnit2 ? UnitGetType(pUnit2) : NUM_UNITTYPE) != UNIT_ITEM) {
       return 0;
     }
     if (!pProperty) {
@@ -2196,7 +2196,7 @@ uint32_t __fastcall AddStatWithLayerFromParam7(uint32_t nType, D2UnitStrc * pUni
       return 0;
     }
 
-    int32_t nValue = RollRandomValue(pUnit2, pProperty->fmin, pProperty->fmax);
+    int32_t nValue = RollRandomValue(pUnit2, pProperty->nModMin, pProperty->nModMax);
     uint32_t uRetVal = AddStatToItem(pUnit2, dwFlags, pUnit, pProperty, nSet, (int16_t)nStatId, nVal, nValue, nState);
     return uRetVal;
 }
@@ -2207,7 +2207,7 @@ uint32_t __fastcall AddStatLayerFromRollValueFromParam7(uint32_t nType, D2UnitSt
       return 0;
     }
 
-    uint32_t uRetVal = RollRandomValue(pUnit2, pProperty->fmin, pProperty->fmax);
+    uint32_t uRetVal = RollRandomValue(pUnit2, pProperty->nModMin, pProperty->nModMax);
     uRetVal = AddStatToItem(pUnit2, dwFlags, pUnit, pProperty, nSet, (int16_t)nStatId, uRetVal, (int)(short int)nVal, nState);
     return uRetVal;
 }
@@ -2218,7 +2218,7 @@ uint32_t __fastcall AddStatLayerFromParam4Lo(uint32_t nType, D2UnitStrc * pUnit,
       return 0;
     }
 
-    int32_t nValue = RollRandomValue(pUnit2, pProperty->fmin, pProperty->fmax);
+    int32_t nValue = RollRandomValue(pUnit2, pProperty->nModMin, pProperty->nModMax);
     uint32_t uRetVal = AddStatToItem(pUnit2, dwFlags, pUnit, pProperty, nSet, (int16_t)nStatId, (uint32_t)(uint16_t)pProperty->fparam, nValue, nState);
     return uRetVal;
 }
@@ -2229,7 +2229,7 @@ uint32_t __fastcall AddStatRandLevelAsLayer(uint32_t nType, D2UnitStrc * pUnit, 
       return 0;
     }
 
-    uint32_t uRetVal = RollRandomValue(pUnit2, pProperty->fmin, pProperty->fmax);
+    uint32_t uRetVal = RollRandomValue(pUnit2, pProperty->nModMin, pProperty->nModMax);
     uRetVal = AddStatToItem(pUnit2, dwFlags, pUnit, pProperty, nSet, (int16_t)nStatId, uRetVal, pProperty->fparam, nState);
     return uRetVal;
 }
@@ -2243,7 +2243,7 @@ uint32_t __fastcall AddStatWithMaxDurabilityReset(int32_t nType, D2UnitStrc * pU
       sMaximizeStatForEnhanced((int)(short int)nStatId, pUnit2);
     }
 
-    int32_t nMaxDurability = RollRandomValue(pUnit2, nPropPtr->fmin, nPropPtr->fmax);
+    int32_t nMaxDurability = RollRandomValue(pUnit2, nPropPtr->nModMin, nPropPtr->nModMax);
     uint32_t uRetVal = AddStatToItem(pUnit2, nStatLayer, pUnit, nPropPtr, nSet, (short int)nStatId, 0, nMaxDurability, nState);
     if (uRetVal) {
       nMaxDurability = Stats::StatsEx::GetMaxDurabilityFromUnit(pUnit2);
@@ -3464,7 +3464,7 @@ int __stdcall RollRunewordMostlikely(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, ui
 // Applies set-item partial and full set bonus properties to pUnit when equipping set item pUnit2 (nApplyFlags nonzero). Only acts on UNIT_ITEM of quality 5 (set). Resolves the item's SetItems/Sets txt lines, computes how many set pieces are equipped (GetEquippedSetItemsMask -> count via CountEquippedSetPieces), then iterates the set's partial-bonus property list up to that piece count and, if the full set is worn, its full-set property block, applying each valid property via sApplyPropertyToUnitStats(type 4). No return.
 // 1.14d mac: 0016b81f
 void __fastcall ApplySetBonuses(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t nApplyFlags) {
-    if (!(nApplyFlags && (pUnit2 ? UnitGetType(pUnit2) : UNIT_COUNT) == UNIT_ITEM)) {
+    if (!(nApplyFlags && (pUnit2 ? UnitGetType(pUnit2) : NUM_UNITTYPE) == UNIT_ITEM)) {
       return;
     }
 

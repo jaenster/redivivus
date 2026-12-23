@@ -543,7 +543,7 @@ TEST_CASE("d2cmp: missile and overlay DCCs load by file name") {
     const Case aCases[] = {
         {"data\\global\\missiles\\Bigheadlightningexplosion.dcc", "Bigheadlightningexplosion", UNIT_MISSILE},
         {"data\\global\\missiles\\Blizzard.dcc", "Blizzard", UNIT_MISSILE},
-        {"data\\global\\overlays\\AmazonHealSpell.dcc", "AmazonHealSpell", UNIT_COUNT},
+        {"data\\global\\overlays\\AmazonHealSpell.dcc", "AmazonHealSpell", NUM_UNITTYPE},
     };
     int32_t nChecked = 0;
     for (const Case & c : aCases) {

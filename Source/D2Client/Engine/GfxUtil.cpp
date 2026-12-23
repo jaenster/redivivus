@@ -757,7 +757,7 @@ static int32_t __stdcall sGetNumDirectionsForUnit(D2UnitStrc * pUnit, eD2UnitTyp
           nNumDirections = (uint32_t)pMissilesTxt->NumDirections;
         }
         break;
-      case UNIT_COUNT:
+      case NUM_UNITTYPE:
         nNumDirections = sGetOverlayNumDirections(nClassId);
         break;
     }
@@ -1202,7 +1202,7 @@ static D2_FORCEINLINE D2InventoryStrc* GFXUTIL_GetCompositeInventory(D2UnitStrc*
 // @sourcefile .\ENGINE\GfxUtil.cpp
 static BOOL __stdcall sBuildCofParams(D2UnitStrc * pUnit, D2GfxDataStrc * pGfxData, int32_t pEquipContext, int * pOutItemClassId)
 {
-    eD2UnitType eUnitType = UNIT_COUNT;
+    eD2UnitType eUnitType = NUM_UNITTYPE;
     if (pUnit) {
       eUnitType = UnitGetType(pUnit);
       int nClassId = UnitGetClass(pUnit);
@@ -1340,7 +1340,7 @@ found_layer:
         sSetMissileCelFile(pGfxData, pUnit);
         return 1;
 
-      case UNIT_COUNT: {
+      case NUM_UNITTYPE: {
         // codegen-chosen: the overlay row looked up in place, as the original expands it
         const int32_t nOverlayId = pGfxData->nOverlayId;
         pGfxData->dwFlags |= 2;

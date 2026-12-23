@@ -1327,7 +1327,7 @@ D2UnitStrc * __fastcall OverseerFindMinionCallback(::SGAMEDATA * pGame, D2UnitSt
     uint32_t _bCanAttackTarget;
     bool bCanAttackTarget;
     BOOL bIsDead;
-    if (pUnit != pCandidate && (pCandidate ? UnitGetType(pCandidate) : UNIT_COUNT) == UNIT_MONSTER) {
+    if (pUnit != pCandidate && (pCandidate ? UnitGetType(pCandidate) : NUM_UNITTYPE) == UNIT_MONSTER) {
       int32_t nBaseId;
       nBaseId = D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pCandidate);
       if (nBaseId >= 0 && nBaseId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize && nBaseId == 0x1c5) {
@@ -1447,7 +1447,7 @@ void __fastcall ThinkOverseer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParam
 D2UnitStrc * __fastcall MinionSpawnerCountMinionsCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pMonsterCandidate, int * pCounter) {
     int nBaseId;
     int32_t nAlignment;
-    if (pUnit != pMonsterCandidate && (pMonsterCandidate ? UnitGetType(pMonsterCandidate) : UNIT_COUNT) == UNIT_MONSTER) {
+    if (pUnit != pMonsterCandidate && (pMonsterCandidate ? UnitGetType(pMonsterCandidate) : NUM_UNITTYPE) == UNIT_MONSTER) {
       BOOL bIsDead;
       bIsDead = D2Common::Monsters::MONSTERS::CheckIfMonsterIsDead(pMonsterCandidate);
       if (!bIsDead) {
@@ -1812,7 +1812,7 @@ void __fastcall CheckAdjacentUnit(::SGAMEDATA * pGame, D2UnitStrc * pOwner, D2Un
       return;
     }
 
-    ppUnit[2] = (D2UnitStrc*)((intptr_t)&ppUnit[2]->eUnitType + 1);
+    ppUnit[2] = (D2UnitStrc*)((intptr_t)&ppUnit[2]->eType + 1);
     ppUnit[1] = pUnit;
 }
 

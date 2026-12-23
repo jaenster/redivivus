@@ -71,7 +71,7 @@ TEST_CASE("d2common: player name, portal flags and weapon guid live in the playe
     CHECK(nFlags == 0x15);
     // SetWeaponGUID takes the item's guid, or 0 for none.
     D2cTestUnit * it = D2cMakeUnit(UNIT_ITEM, 0, 1);
-    it->u.nUnitGUID = 0x4242;
+    it->u.dwId = 0x4242;
     Units::SetWeaponGUID(&pl->u, &it->u);
     CHECK(Units::GetWeaponGUID(&pl->u) == 0x4242);
     Units::SetWeaponGUID(&pl->u, nullptr);

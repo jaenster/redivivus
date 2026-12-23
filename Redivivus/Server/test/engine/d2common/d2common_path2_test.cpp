@@ -137,7 +137,7 @@ TEST_CASE("d2common: a shifted screen target lands on its world tile") {
 // ownerless path only sets its new direction.
 TEST_CASE("d2common: facing a target tile") {
     D2cTestUnit * t = D2cMakeUnitAt(UNIT_MONSTER, 100, 100);
-    t->dyn.pOwner = nullptr;
+    t->dyn.hUnit = nullptr;
     Dyn::SetDirectionToTarget(&t->dyn, 105, 100, 1);
     uint8_t nDir = t->dyn.nDirection;
     uint8_t nNew = t->dyn.nNewDirection;
@@ -209,7 +209,7 @@ TEST_CASE("d2common: removing collision outside a room reports whether it applie
     CHECK(Dyn::RemoveUnitCollision(&t->u, 0) == 0);
     CHECK(Dyn::RemoveUnitCollision(&t->u, 1) == 1);
 
-    t->u.eUnitType = UNIT_PLAYER;
+    t->u.eType = UNIT_PLAYER;
     t->u.eAnimMode.field_1c = 17;  // player Dead
     CHECK(Dyn::RemoveUnitCollision(&t->u, 0) == 0);
     CHECK(Dyn::RemoveUnitCollision(&t->u, 1) == 1);
@@ -226,11 +226,11 @@ TEST_CASE("d2common: removing collision outside a room reports whether it applie
 TEST_CASE("d2common: a freshly allocated path sits at the centre of its tile") {
     ENGINE_TEST_REQUIRE_DATA();
     D2UnitStrc * pPlayer = (D2UnitStrc *)calloc(1, sizeof(D2UnitStrc));
-    pPlayer->eUnitType = UNIT_PLAYER;
+    pPlayer->eType = UNIT_PLAYER;
     Dyn::AllocDynamicPath(nullptr, nullptr, 20, 10, pPlayer, 0);
     D2DynamicPathStrc * p = pPlayer->pPath.pDynamicPath;
     REQUIRE(p != nullptr);
-    CHECK(p->pOwner == pPlayer);
+    CHECK(p->hUnit == pPlayer);
     CHECK(p->pRoom == nullptr);
     const uint32_t nFixedX = p->Coords.tFixed.x;
     const uint32_t nFixedY = p->Coords.tFixed.y;
@@ -256,7 +256,7 @@ TEST_CASE("d2common: a freshly allocated path sits at the centre of its tile") {
     Dyn::FreePath(nullptr, p);
 
     D2UnitStrc * pMonster = (D2UnitStrc *)calloc(1, sizeof(D2UnitStrc));
-    pMonster->eUnitType = UNIT_MONSTER;
+    pMonster->eType = UNIT_MONSTER;
     pMonster->nClassId = kZombie1;
     Dyn::AllocDynamicPath(nullptr, nullptr, 5, 6, pMonster, 1);
     p = pMonster->pPath.pDynamicPath;

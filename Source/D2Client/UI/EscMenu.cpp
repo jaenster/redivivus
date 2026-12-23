@@ -58906,7 +58906,7 @@ void __fastcall SliderApplyContrast(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc 
 // 1.14d mac: 000dc619
 void __fastcall SliderInitContrast(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
     eD2RendererMode eRendererMode_lcl = D2gfx::D2GFX::GetRendererMode();
-    int32_t nContrastVal = eRendererMode_lcl != RENDERER_Glide ? 100 : 0;
+    int32_t nContrastVal = eRendererMode_lcl != DISPLAYTYPE_GLIDE ? 100 : 0;
     Storm::Source::SReg::SRegLoadValue("Diablo II", "Contrast", 0, &nContrastVal);
     int32_t nSliderValue = sSliderGetValueFromPosition(0, 100, pItem, nContrastVal);
     pItem->nImageIndex = nSliderValue;

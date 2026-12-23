@@ -252,8 +252,8 @@ static void sSetSelectedUnitI(D2UnitStrc * pUnit) {
       bSameUnitAsLast = 1;
     }
 
-    if (!bSameUnitAsLast && _Selection::bHasSelectedUnit && _Selection::eSelectedUnitType == UNIT_WARP) {
-      D2UnitStrc* pPrevWarp = UNIT::CUnit::UnitGetFromId(_Selection::nSelectedUnitGUID, UNIT_WARP);
+    if (!bSameUnitAsLast && _Selection::bHasSelectedUnit && _Selection::eSelectedUnitType == UNIT_ROOMTILE) {
+      D2UnitStrc* pPrevWarp = UNIT::CUnit::UnitGetFromId(_Selection::nSelectedUnitGUID, UNIT_ROOMTILE);
       if (pPrevWarp) {
         D2Common::DUNGEON::Dungeon::UpdateWarpRoomDeselect(D2Common::Units::UnitGetRoom(pPrevWarp), UnitGetClass(pPrevWarp));
         View::SetFlag0x1(Game::D2GameView);
@@ -271,7 +271,7 @@ static void sSetSelectedUnitI(D2UnitStrc * pUnit) {
     _Selection::nSelectedUnitGUID = nUnitGUID;
     _Selection::bHasSelectedUnit = 1;
     switch (_Selection::eSelectedUnitType) {
-      case UNIT_WARP:
+      case UNIT_ROOMTILE:
         if (!bSameUnitAsLast) {
           D2Common::DUNGEON::Dungeon::UpdateWarpRoomSelect(D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::GetClassIdInline(pUnit));
           View::SetFlag0x1(Game::D2GameView);
@@ -318,13 +318,13 @@ void __stdcall SetCanBeSelectedToFalse() {
     _Selection::bCanSelectUnit = 0;
 }
 
-// Returns 1 if the player has double-clicked a warp unit. Checks that pUnit2 is a UNIT_WARP, both click points land inside its click area, the player is in moving mode, a queued primary click exists, and the tick-count deadline has not expired. On a valid second click it resets the 500 ms deadline window and returns 1; otherwise records the first click in *pnDoubleClickState and returns 0.
+// Returns 1 if the player has double-clicked a warp unit. Checks that pUnit2 is a UNIT_ROOMTILE, both click points land inside its click area, the player is in moving mode, a queued primary click exists, and the tick-count deadline has not expired. On a valid second click it resets the 500 ms deadline window and returns 1; otherwise records the first click in *pnDoubleClickState and returns 0.
 // codegen-chosen: the double-click state last, so callers set it up before the warp unit
 static BOOL __stdcall sIsWarpDoubleClicked(int32_t nClick1X, D2UnitStrc * pUnit, int32_t nClick1Y, int32_t nClick2X, int32_t nClick2Y, D2UnitStrc * pUnit2, int * pnDoubleClickState) {
     if (!pUnit2) {
       return 0;
     }
-    if (UnitGetType(pUnit2) != UNIT_WARP) {
+    if (UnitGetType(pUnit2) != UNIT_ROOMTILE) {
       return 0;
     }
 
@@ -383,8 +383,8 @@ static BOOL sHandleMouseInput(int * pnMouseX, int * pnMouseY) {
         }
 
         UI::Text::ClearNpcMenuSelection();
-        if (_Selection::bHasSelectedUnit && _Selection::eSelectedUnitType == UNIT_WARP) {
-          D2UnitStrc* pWarp = UNIT::CUnit::UnitGetFromId(_Selection::nSelectedUnitGUID, UNIT_WARP);
+        if (_Selection::bHasSelectedUnit && _Selection::eSelectedUnitType == UNIT_ROOMTILE) {
+          D2UnitStrc* pWarp = UNIT::CUnit::UnitGetFromId(_Selection::nSelectedUnitGUID, UNIT_ROOMTILE);
           if (pWarp) {
             D2Common::DUNGEON::Dungeon::UpdateWarpRoomDeselect(D2Common::Units::UnitGetRoom(pWarp), D2Common::Units::GetClassIdInline(pWarp));
             View::SetFlag0x1(Game::D2GameView);
@@ -616,7 +616,7 @@ static D2UnitStrc * __stdcall sSkillFindTargetInRange(D2SkillStrc * pSkill, D2Un
 }
 
 int __fastcall UnitIsOfTypeMonster(D2UnitStrc * pUnit, ::SGAMEDATA * pGame) {
-    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_MONSTER) {
+    if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return 0;
     }
 
@@ -906,9 +906,9 @@ void __stdcall UpdateSelectedUnit() {
       D2UnitStrc* pUnit = ppRoomList[nRoomIndex]->pUnitList;
       D2UnitStrc* pPrevUnit = 0;
       int nIterCount = 0;
-      for (; pUnit; pUnit = pUnit->pRoomNext) {
+      for (; pUnit; pUnit = pUnit->ptRoomNext) {
         // codegen-chosen: the unit's type with the null guard written out, as the original tests it
-        const int nUnitType = !pUnit ? UNIT_COUNT : UnitGetType(pUnit);
+        const int nUnitType = !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit);
         if (nUnitType == UNIT_MISSILE) {
           continue;
         }

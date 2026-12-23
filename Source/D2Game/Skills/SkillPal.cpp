@@ -739,7 +739,7 @@ BOOL __fastcall SrvDoFuncCharge(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skil
     const eD2UnitType eTargetUnitType = D2Common::Skills::GetParam1(pSkill);
     const uint32_t nTargetGUID = D2Common::Skills::GetParam2(pSkill);
     D2UnitStrc* pHitTarget = 0;
-    if (eTargetUnitType != UNIT_COUNT) {
+    if (eTargetUnitType != NUM_UNITTYPE) {
       pHitTarget = UNIT::SUnit::FindUnitFromTable(pGame, eTargetUnitType, nTargetGUID);
     }
 

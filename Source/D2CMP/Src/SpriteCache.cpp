@@ -175,8 +175,8 @@ void __stdcall GetStats(size_t * pnSize, int * phHandle, ULONG_PTR * pnHitCount,
     *pnSize = gpSpriteCachePoolManager;
     *pnHitCount = gSpriteCacheLru.nHitCount;
     *phHandle = gSpriteCacheLru.nMissCount;
-    if (gSpriteCacheLru.dwBufSize) {
-      *pnUsedPercent = (uint32_t)(gSpriteCacheLru.nBytesUsed * 100) / gSpriteCacheLru.dwBufSize;
+    if (gSpriteCacheLru.dwMaxAllocated) {
+      *pnUsedPercent = (uint32_t)(gSpriteCacheLru.nBytesUsed * 100) / gSpriteCacheLru.dwMaxAllocated;
       return;
     }
 
@@ -274,7 +274,7 @@ static BOOL sFindOrLoad(D2GfxDataStrc * pGfxData, char * szText) {
         }
         *szText = '\0'; // codegen-chosen: each case clears the name and leaves on its own
         return 0;
-      case UNIT_COUNT:
+      case NUM_UNITTYPE:
         if (pGfxData->dwFlags & 2 && pGfxData->szFilename) {
           if (pGfxData->nOverlayId != 0x7a && gbUseCompressedData) {
             pGfxData->dwRenderFlags |= 1;
@@ -432,7 +432,7 @@ static BOOL __stdcall sLoadDC6(char * szText, D2GfxDataStrc * pGfxData, LPSTR sz
           break;
         }
 
-      case UNIT_COUNT:
+      case NUM_UNITTYPE:
         if (!(pGfxData->dwFlags & 2)) {
           break;
         }
@@ -616,7 +616,7 @@ static DC6Block * __stdcall sFindFrameBlock(D2GfxDataStrc * pGfxData, uint8_t * 
 
     int nDirIdx;
     DC6Block* pFrameBlock = (DC6Block*)pFrameData;
-    if (pGfxData->eUnitType == UNIT_COUNT && (pGfxData->dwFlags & 2)) {
+    if (pGfxData->eUnitType == NUM_UNITTYPE && (pGfxData->dwFlags & 2)) {
       nDirIdx = CelCmp::GetDirectionFrameTableIndex(pGfxData->nDirection, pDecodeState->nDirectionsPlus1 - 1);
     } else if (pGfxData->eUnitType == UNIT_OBJECT) {
       nDirIdx = 0;
@@ -744,7 +744,7 @@ int __stdcall CelDataCacheGetMemUsage() {
 }
 
 uint32_t __stdcall CelDataCacheGetMemLimit() {
-    return gCelDataCacheLru.dwBufSize;
+    return gCelDataCacheLru.dwMaxAllocated;
 }
 
 int __fastcall Unknown1(void * pEntry) {
@@ -1306,7 +1306,7 @@ static int __stdcall sLoadCelFileAndCache(D2GfxDataStrc * pGfxData, int32_t nDir
 
     uint32_t nStartFrame;
     uint32_t nEndFrame;
-    if (pGfxData->eUnitType == UNIT_COUNT && pGfxData->dwFlags & 2 || pGfxData->eUnitType == UNIT_MISSILE) {
+    if (pGfxData->eUnitType == NUM_UNITTYPE && pGfxData->dwFlags & 2 || pGfxData->eUnitType == UNIT_MISSILE) {
       if (nFrameCount != 1) {
         return 0;
       }
@@ -1756,7 +1756,7 @@ static BOOL __stdcall sLoadCelAndCache(D2CelFileCacheEntryStrc * pCelEntry, int3
 // codegen-chosen: a forced-inline helper with an unsigned flag, as the original tests it
 static D2_FORCEINLINE int SPRITECACHE_ShouldLoadConverted(D2GfxDataStrc * pGfxData, int32_t nFrameGroupIndex, uint32_t nFrameStep) {
     uint32_t bNeedsConversion = 1;
-    if (!(pGfxData->eUnitType == UNIT_COUNT && (pGfxData->dwFlags & 2))) {
+    if (!(pGfxData->eUnitType == NUM_UNITTYPE && (pGfxData->dwFlags & 2))) {
       if (pGfxData->eUnitType == UNIT_PLAYER && (!(pGfxData->dwFlags & 8) || !pGfxData->nMode || pGfxData->nMode == 0x11 || gbSpriteCacheConversionEnabled)) {
         bNeedsConversion = 0;
       }

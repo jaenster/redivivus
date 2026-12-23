@@ -506,7 +506,7 @@ int __fastcall PartyScreenClearHostileRelation(::SGAMEDATA * pGame, D2UnitStrc *
 
 // 1.14d mac: 002765e1
 void __fastcall PartyScreenSetHostileRelation(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
-    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_PLAYER) {
+    if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_PLAYER) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x24);
       exit(-1);
     }
@@ -518,7 +518,7 @@ void __fastcall PartyScreenSetHostileRelation(::SGAMEDATA * pGame, D2UnitStrc * 
 uint32_t __fastcall CheckUnitsCanSeeEachOther(uint32_t dwUnused, D2UnitStrc * pUnit, D2UnitStrc * pOtherUnit) {
     uint32_t bCanSeeEachOther;
     uint32_t nFlags;
-    eD2UnitType eUnitTypeA = UNIT_COUNT;
+    eD2UnitType eUnitTypeA = NUM_UNITTYPE;
     if (pUnit) {
       eUnitTypeA = UnitGetType(pUnit);
     }
@@ -533,7 +533,7 @@ uint32_t __fastcall CheckUnitsCanSeeEachOther(uint32_t dwUnused, D2UnitStrc * pU
         }
       case UNIT_MONSTER:
         {
-          eUnitTypeA = UNIT_COUNT;
+          eUnitTypeA = NUM_UNITTYPE;
           if (pOtherUnit) {
             eUnitTypeA = UnitGetType(pOtherUnit);
           }

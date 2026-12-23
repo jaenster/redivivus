@@ -58,7 +58,7 @@ D2InactiveUnitListStrc * InactiveNode(::SGAMEDATA * pGame, int nAct, int32_t nX,
 
 int32_t MonstersOfClassIn(ROOM * pRoom, int32_t nClass) {
     int32_t n = 0;
-    for (D2UnitStrc * p = pRoom->pUnitList; p; p = p->pRoomNext) {
+    for (D2UnitStrc * p = pRoom->pUnitList; p; p = p->ptRoomNext) {
         n += UnitGetType(p) == UNIT_MONSTER && (int32_t)p->nClassId == nClass;
     }
     return n;

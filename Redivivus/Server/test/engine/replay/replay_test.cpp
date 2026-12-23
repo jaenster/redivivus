@@ -1531,7 +1531,7 @@ TEST_CASE_FIXTURE(ReplayIsolation, "replay: a roof tile's coord-list pointer is 
     REQUIRE(pRoomEx);
     D2DrlgTileGridStrc * pTileGrid = pRoomEx->pRoomTiles;
     const Replay::Snapshot tBefore = Replay::Take(Replay::GeneratedSchema(), s.pGame);
-    D2Common::Drlg::RoomTile::GrowTileDataArray(pRoomEx->pLevel->pDrlg->pMemoryPool, pTileGrid, 1);
+    D2Common::Drlg::RoomTile::GrowTileDataArray(pRoomEx->ptDrlgLevel->pDrlg->pMemoryPool, pTileGrid, 1);
     D2DrlgTileDataStrc * pTail = &pTileGrid->sRoomTiles.pRoofTiles[pTileGrid->sRoomTiles.nRoofTilesCount - 1];
     memset(pTail, 0, sizeof(*pTail));
     // Inside the first 64 KiB (never mapped on Windows) and under __PAGEZERO on the Mac.
@@ -2945,14 +2945,14 @@ TEST_CASE_FIXTURE(ReplayIsolation, "replay: a read through a stale pointer is re
     tTargetPath.Coords.tSubtile.nPosX = 5000;
     tTargetPath.Coords.tSubtile.nPosY = 4000;
     D2UnitStrc tTarget{};
-    tTarget.eUnitType = UNIT_MONSTER;
-    tTarget.nUnitGUID = 68;
+    tTarget.eType = UNIT_MONSTER;
+    tTarget.dwId = 68;
     tTarget.pPath.pDynamicPath = &tTargetPath;
     D2UnitStrc tMissile{};
-    tMissile.eUnitType = UNIT_MISSILE;
-    tMissile.nUnitGUID = 900;
+    tMissile.eType = UNIT_MISSILE;
+    tMissile.dwId = 900;
     D2DynamicPathStrc tPath{};
-    tPath.pOwner = &tMissile;
+    tPath.hUnit = &tMissile;
     tPath.pTargetUnit = &tTarget;
     tPath.eTargetType = UNIT_MONSTER;
     tPath.nTargetGUID = 68;
@@ -3002,7 +3002,7 @@ TEST_CASE_FIXTURE(ReplayIsolation, "replay: a read through a stale pointer is re
     // Reallocated at the address as another unit: ours, and then as the recording's (as if this
     // frame's compare had pointed the slot there; Frame starts the once-a-frame count again).
     D2_UNIT_LIFETIME(&tTarget, 1);
-    tTarget.nUnitGUID = 76;
+    tTarget.dwId = 76;
     D2Common::Drlg::Path::GetMissileTargetPosition(&tAt, &tPath);
     p.Stale().Frame(nFrame2);
     p.Stale().Compared({{(uintptr_t)&tPath.pTargetUnit, (uintptr_t)&tTarget}});

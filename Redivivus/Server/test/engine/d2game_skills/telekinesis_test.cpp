@@ -98,7 +98,7 @@ TEST_CASE("skills: Blaze leaves fire along the path the caster walks") {
         d2game_units::Tick(1);
         D2Game::PLAYER::PlayerModes::PlrModesProcessPlayerMode(Game(), pUnit, 0, 0);
         for (D2UnitStrc * p : d2game_units::UnitsOfType(UNIT_MISSILE)) {
-            if (tSeen.insert(std::make_pair((int)UNIT_MISSILE, p->nUnitGUID)).second && (int)p->nClassId == nFire) {
+            if (tSeen.insert(std::make_pair((int)UNIT_MISSILE, p->dwId)).second && (int)p->nClassId == nFire) {
                 nFires++;
             }
         }

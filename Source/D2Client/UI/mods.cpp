@@ -1794,7 +1794,7 @@ void __fastcall BuildStatBuffDesc(D2UnitStrc * pUnit, uint16_t * wszOutputBuffer
       return;
     }
 
-    D2StatListExStrc* pStatListNew = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(!pUnit ? 0 : pUnit->pMemory, 0, 0, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
+    D2StatListExStrc* pStatListNew = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(!pUnit ? 0 : pUnit->pMemory, 0, 0, !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
     D2Common::Stats::StatsEx::MergeBaseStats(pStatListNew, pStatListEx);
     if (eState2 != STATE_none) {
       D2StatListExStrc* pExtraStats = D2Common::Stats::StatsEx::GetStatList(pUnit, eState2, eStatListFlags);

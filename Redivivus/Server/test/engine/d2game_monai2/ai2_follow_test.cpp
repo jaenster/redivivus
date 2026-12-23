@@ -30,7 +30,7 @@ const Mover kMovers[2] = {
 D2UnitStrc * OwnedMonster(Field & f, int dx, int dy, uint32_t nSeed) {
     D2UnitStrc * p = f.Spawn(0, dx, dy, nSeed);
     if (p) {
-        D2Game::Ai::AiGeneral::AssignMinionOwner(f.Game(), p, (int32_t)f.Player()->nUnitGUID, UNIT_PLAYER, 0, 0);
+        D2Game::Ai::AiGeneral::AssignMinionOwner(f.Game(), p, (int32_t)f.Player()->dwId, UNIT_PLAYER, 0, 0);
     }
     return p;
 }
@@ -92,7 +92,7 @@ TEST_CASE("ai2 follow: each walking behaviour starts a move and reports it, an u
                 CHECK((V(pMon->eUnitFlagsEx) & UNITFLAGEX_TELEPORTED) == 0);
                 f.Run(20);
                 // A started walk goes toward the owner, never further than the free spot it took.
-                D2UnitStrc * p = FindMonster(pMon->nUnitGUID);
+                D2UnitStrc * p = FindMonster(pMon->dwId);
                 REQUIRE(p != nullptr);
                 const POINT tAfter = Coords(p);
                 const POINT tOwner = Coords(f.Player());
@@ -118,7 +118,7 @@ TEST_CASE("ai2 follow: the hireable think follows a far owner and fights beside 
         if (!pMon) {
             continue;
         }
-        const uint32_t nGuid = pMon->nUnitGUID;
+        const uint32_t nGuid = pMon->dwId;
         D2AiGeneralStrc * pAi = AiOf(pMon);
         REQUIRE(pAi != nullptr);
         AI::AttachCorrectAiFuncToMonster(f.Game(), pMon, pAi, 4);
@@ -133,7 +133,7 @@ TEST_CASE("ai2 follow: the hireable think follows a far owner and fights beside 
             REQUIRE(p != nullptr);
             const int d = Distance(p, f.Player());
             nClosest = d < nClosest ? d : nClosest;
-            if (pFoe && FindMonster(pFoe->nUnitGUID)) {
+            if (pFoe && FindMonster(pFoe->dwId)) {
                 MakeSturdy(pFoe);
             }
         }

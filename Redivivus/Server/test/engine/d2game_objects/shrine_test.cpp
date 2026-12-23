@@ -68,7 +68,7 @@ TEST_CASE("d2game objects: a refill shrine fills life and mana and marks the shr
     CHECK(Stat(tHero.pUnit, UNITSTAT_hitpoints) == StatsEx::GetMaxLifeFromUnit(tHero.pUnit));
     CHECK(Stat(tHero.pUnit, UNITSTAT_mana) == StatsEx::GetMaxManaFromUnit(tHero.pUnit));
     // OperateFuncActivateShrine: activating GUID + 1, mode 1 (operating), the update flag.
-    CHECK(pShrine->pUnitData.pUnitDataObject->nActivatingPlayerGUID == (int32_t)tHero.pUnit->nUnitGUID + 1);
+    CHECK(pShrine->pUnitData.pUnitDataObject->nActivatingPlayerGUID == (int32_t)tHero.pUnit->dwId + 1);
     CHECK(ModeOf(pShrine) == 1);
     CHECK((pShrine->eUnitFlags & UNITFLAG_DOUPDATE) != 0);
     CHECK(pShrine->pHoverText != nullptr);
@@ -287,7 +287,7 @@ TEST_CASE("d2game objects: a portal shrine used in town opens no portal") {
         nPortals += p->nClassId == 0x3b ? 1 : 0;
     }
     CHECK(nPortals == 0);
-    CHECK(pShrine->pUnitData.pUnitDataObject->nActivatingPlayerGUID == (int32_t)tHero.pUnit->nUnitGUID + 1);
+    CHECK(pShrine->pUnitData.pUnitDataObject->nActivatingPlayerGUID == (int32_t)tHero.pUnit->dwId + 1);
 }
 
 TEST_CASE("d2game objects: a shrine reset event returns it to mode 0 after nResetTimeInMins") {

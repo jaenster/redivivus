@@ -52,7 +52,7 @@ struct Lookup {
 BOOL __fastcall FindByGuid(::SGAMEDATA *, D2UnitStrc * pUnit, void * pArg) {
     Lookup * p = (Lookup *)pArg;
     p->nVisited++;
-    return pUnit->nUnitGUID == p->nGuid ? 1 : 0;
+    return pUnit->dwId == p->nGuid ? 1 : 0;
 }
 
 }  // namespace unitgame_sunit
@@ -229,7 +229,7 @@ TEST_CASE("unitgame: the player and monster table iterator stops at the first un
     D2UnitStrc * pMon = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX, w->nY, 1);
     REQUIRE(pMon != nullptr);
     Lookup t;
-    t.nGuid = pMon->nUnitGUID;
+    t.nGuid = pMon->dwId;
     CHECK(SUnit::IteratePlayerOrMonsterUnits(w->pGame, UNIT_MONSTER, &t, FindByGuid) == pMon);
     CHECK(t.nVisited >= 1);
     // A GUID nobody has: every monster visited, nothing returned.

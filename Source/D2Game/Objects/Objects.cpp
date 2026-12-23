@@ -581,7 +581,7 @@ void __fastcall InitObject(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nUni
 
     D2ObjectsTxt* pObjectsTxt = D2Common::Units::GetObjectTxtRecordFromObject(pUnit);
     if (pUnit) {
-      pUnit->nUnitGUID = nUnitGUID;
+      pUnit->dwId = nUnitGUID;
     }
 
     UNIT::SUnit::SetSparklyChestFlag(pUnit, 0);

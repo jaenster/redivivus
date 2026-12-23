@@ -9,13 +9,13 @@
 // compile error instead of a quiet read of the wrong field.
 struct D2UnitStrc;
 #ifndef UnitGetType
-#define UnitGetType(hUnit) (static_cast<const D2UnitStrc *>(hUnit)->eUnitType)
+#define UnitGetType(hUnit) (static_cast<const D2UnitStrc *>(hUnit)->eType)
 #endif
 #ifndef UnitGetClass
 #define UnitGetClass(hUnit) (static_cast<const D2UnitStrc *>(hUnit)->nClassId)
 #endif
 #ifndef UnitGetId
-#define UnitGetId(hUnit) (static_cast<const D2UnitStrc *>(hUnit)->nUnitGUID)
+#define UnitGetId(hUnit) (static_cast<const D2UnitStrc *>(hUnit)->dwId)
 #endif
 // UnitGetMode: the unit's animation mode (`UnitGetMode(hItem) == ITEM_MODE_INVBODY`, PlrModes.cpp).
 // Every member of the mode union is the same uint32_t, so the player-mode member stands for all.

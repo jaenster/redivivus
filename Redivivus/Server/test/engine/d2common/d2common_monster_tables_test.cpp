@@ -41,7 +41,7 @@ const int kAct5Hire2 = 561;
 D2UnitStrc MakeMonster(int nClassId) {
     D2UnitStrc u;
     memset(&u, 0, sizeof(u));
-    u.eUnitType = UNIT_MONSTER;
+    u.eType = UNIT_MONSTER;
     u.nClassId = nClassId;
     return u;
 }
@@ -76,7 +76,7 @@ TEST_CASE("d2common: the four hireling classes are told apart without the tables
     CHECK(Mon::GetMercType(&u) == 4);
     u.nClassId = kAndariel;
     CHECK(Mon::GetMercType(&u) == 0);
-    u.eUnitType = UNIT_PLAYER;
+    u.eType = UNIT_PLAYER;
     u.nClassId = kRogueHire;
     CHECK(Mon::GetMercType(&u) == 0);
     CHECK(Mon::GetMercType(nullptr) == 0);
@@ -90,7 +90,7 @@ TEST_CASE("d2common: a monster is dead in its death and dead modes") {
         CAPTURE(nMode);
         CHECK(Mon::CheckIfMonsterIsDead(&u) == (nMode == 0 || nMode == 12));
     }
-    u.eUnitType = UNIT_PLAYER;
+    u.eType = UNIT_PLAYER;
     u.eAnimMode.field_1c = 0;
     CHECK(Mon::CheckIfMonsterIsDead(&u) == 0);
     CHECK(Mon::CheckIfMonsterIsDead(nullptr) == 0);
@@ -175,7 +175,7 @@ TEST_CASE("d2common: monster flags for demons, undead, bosses and townsfolk") {
     CHECK(Mon::IsDemon(&bad) == 0);
     CHECK(Mon::CanBeInTown(&bad) == 0);
     D2UnitStrc player = MakeMonster(kZombie);
-    player.eUnitType = UNIT_PLAYER;
+    player.eType = UNIT_PLAYER;
     CHECK(Mon::IsMonsterUndead(&player) == 0);
     CHECK(Mon::IsDemon(&player) == 0);
     CHECK(Mon::CanBeInTown(&player) == 0);

@@ -1188,7 +1188,7 @@ BOOL __stdcall CollectRoomTilesAndUnits(ROOM * pRoom, D2Wall2DrawContextStrc * p
       return 1;
     }
 
-    for (D2UnitStrc* pUnit = D2Common::DUNGEON::Dungeon::DrlgRoomGetFirstUnitInRoom(pRoom); pUnit; pUnit = pUnit->pRoomNext) {
+    for (D2UnitStrc* pUnit = D2Common::DUNGEON::Dungeon::DrlgRoomGetFirstUnitInRoom(pRoom); pUnit; pUnit = pUnit->ptRoomNext) {
       int nIsoX = D2Common::Units::GetScreenX(pUnit);
       int nIsoY = D2Common::Units::GetScreenY(pUnit);
       D2Common::Drlg::Transform::OrthToIsoCoordsDiv160(nIsoX, nIsoY, &nIsoX, &nIsoY);

@@ -43,7 +43,7 @@ constexpr int kArrow = 0;
 int CountNewOfClass(const UnitSet & tBefore, int nClass) {
     int n = 0;
     for (D2UnitStrc * p : d2game_units::UnitsOfType(UNIT_MONSTER)) {
-        if (!tBefore.count(std::make_pair((int)UNIT_MONSTER, (uint32_t)p->nUnitGUID)) && (int)p->nClassId == nClass) {
+        if (!tBefore.count(std::make_pair((int)UNIT_MONSTER, (uint32_t)p->dwId)) && (int)p->nClassId == nClass) {
             n++;
         }
     }
@@ -70,7 +70,7 @@ TEST_CASE("skills3: a missile with hit-function 6 leaves a monster of sHitPar1 w
     tGuard.Row()->sHitPar2 = 1;
     D2UnitStrc * pMissile = SkSrv::CreateMissileFromUnit(pGame, (eMissilesId)kArrow, pUnit, (eD2Skills)0, 1, 0, 0, X(pUnit) + 5, Y(pUnit), 0);
     REQUIRE(pMissile != nullptr);
-    const uint32_t nGuid = pMissile->nUnitGUID;
+    const uint32_t nGuid = pMissile->dwId;
     UnitSet tBefore = d2game_units::AllUnits();
     // 0x005ad9d0: on expiry the row's hit-function runs with no target, then the missile is freed.
     Miss::ExpireAndFree(pGame, pMissile, 1);

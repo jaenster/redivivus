@@ -422,13 +422,13 @@ D2ControlStrc * __stdcall FormsCreateAnyForm(FORMS_PredefinedFormStrc * pForm) {
     void* pAccountList;
     DC6* pBackgroundDC6 = pForm->pDC6 ? *pForm->pDC6 : 0;
     switch (pForm->neD2FormType) {
-      case FORM_TextBox:
+      case D2WIN_TEXTBOX:
         pTextBox = D2WinTextBox::D2WinTextBox(pForm->aParams[0], pForm->aParams[1], pForm->aParams[2], pForm->aParams[3], pForm->nExtraParam, pForm->nLabelAsLocaleStringId, pBackgroundDC6, pForm->fpOnPressCallback, pForm->nFlagsOrType, (int*)pForm->pFontOrCallback, (int*)pForm->pTypeData);
       return (D2ControlStrc*)pTextBox;
-      case FORM_EditBox:
+      case D2WIN_EDITBOX:
         pEditBox = D2WinEditBox::D2WinEditBox(pForm->aParams[0], pForm->aParams[1], pForm->aParams[2], pForm->aParams[3], pForm->nExtraParam, pForm->nLabelAsLocaleStringId, pBackgroundDC6, (fpD2WinEditBoxSubmit)pForm->pTypeData, pForm->fpOnPressCallback, pForm->nFlagsOrType, (uint32_t*)pForm->pFontOrCallback);
       return (D2ControlStrc*)pEditBox;
-      case FORM_Image:
+      case D2WIN_IMAGE:
         pImage = D2WinImage::D2WinImage(pForm->aParams[0], pForm->aParams[1], pForm->aParams[2], pForm->aParams[3], pBackgroundDC6, pForm->fpOnPressCallback, (D2WinImageHitArea*)pForm->pTypeData, (::Key)pForm->pFontOrCallback);
       return (D2ControlStrc*)pImage;
       case FORM_AnimImage:
@@ -437,25 +437,25 @@ D2ControlStrc * __stdcall FormsCreateAnyForm(FORMS_PredefinedFormStrc * pForm) {
       case FORM_ImageEx:
         pImageEx = D2WinImage::CreateImageEx(pForm->aParams[0], pForm->aParams[1], pForm->aParams[2], pForm->aParams[3], pBackgroundDC6, pForm->nExtraParam, pForm->nLabelAsLocaleStringId);
       return (D2ControlStrc*)pImageEx;
-      case FORM_Scrollbar:
+      case D2WIN_SCROLLBAR:
         pScrollbar = D2WinScrollbar::D2WinScrollbar(pForm->aParams[0], pForm->aParams[1], pForm->aParams[2], pForm->aParams[3], pBackgroundDC6, pForm->fpOnPressCallback);
       return (D2ControlStrc*)pScrollbar;
-      case FORM_Button:
+      case D2WIN_BUTTON:
         pButton = D2WinButton::D2WinButton(pForm->aParams[0], pForm->aParams[1], pForm->aParams[2], pForm->aParams[3], pBackgroundDC6, pForm->fpOnPressCallback, pForm->nExtraParam, (int32_t)(intptr_t)pForm->pTypeData, pForm->nFlagsOrType, pForm->nLabelAsLocaleStringId, (::Mouse)pForm->pFontOrCallback);
       return (D2ControlStrc*)pButton;
-      case FORM_List:
+      case D2WIN_LIST:
         pList = D2WinList::D2WinList(pForm->aParams[0], pForm->aParams[1], pForm->aParams[2], pForm->aParams[3], (int*)pForm->pTypeData, (int*)pForm->pFontOrCallback);
       return (D2ControlStrc*)pList;
-      case FORM_Timer:
+      case D2WIN_TIMER:
         pTimer = D2WinTimer::D2WinTimer(pForm->aParams[0], pForm->fpOnPressCallback);
       return (D2ControlStrc*)pTimer;
-      case FORM_Smack:
+      case D2WIN_SMACK:
         pSmack = D2WinSmack::D2WinSmack(pForm->aParams[0], pForm->aParams[1], pForm->aParams[2], pForm->aParams[3], pForm->fpOnPressCallback);
       return (D2ControlStrc*)pSmack;
-      case FORM_ProgressBar:
+      case D2WIN_PROGRESSBAR:
         pProgressBar = D2WinProgressBar::D2WinProgressBar(pForm->aParams[0], pForm->aParams[1], pForm->aParams[2], pForm->aParams[3]);
       return &pProgressBar->sControl;
-      case FORM_AccountList:
+      case D2WIN_ACCOUNTLIST:
         pAccountList = D2WinAccountList::D2WinAccountList(pForm->aParams[0], pForm->aParams[1], pForm->aParams[2], pForm->aParams[3], pForm->nFlagsOrType, (uint32_t*)pForm->pFontOrCallback);
       return (D2ControlStrc*)pAccountList;
     }
@@ -475,16 +475,16 @@ BOOL __stdcall FormsFreeAnyForm(D2ControlStrc * * pForm) {
     }
 
     BOOL bResult;
-    switch (pControl->neD2FormType) {
-      case FORM_TextBox:
+    switch (pControl->eType) {
+      case D2WIN_TEXTBOX:
         bResult = D2WinTextBox::FormsFreeD2WinTextBox((::D2WinTextBox*)pControl);
         *pForm = 0;
         break;
-      case FORM_EditBox:
+      case D2WIN_EDITBOX:
         bResult = D2WinEditBox::FormsFreeD2WinEditBox((::D2WinEditBox*)pControl);
         *pForm = 0;
         break;
-      case FORM_Image:
+      case D2WIN_IMAGE:
         bResult = D2WinImage::FormsFreeD2WinImage((::D2WinImage*)pControl);
         *pForm = 0;
         break;
@@ -496,31 +496,31 @@ BOOL __stdcall FormsFreeAnyForm(D2ControlStrc * * pForm) {
         bResult = FormsFreeD2WinAnimImage((::D2WinAnimImage*)pControl);
         *pForm = 0;
         break;
-      case FORM_Scrollbar:
+      case D2WIN_SCROLLBAR:
         bResult = D2WinScrollbar::FormsFreeD2WinScrollbar((::D2WinScrollbar*)pControl);
         *pForm = 0;
         break;
-      case FORM_Button:
+      case D2WIN_BUTTON:
         bResult = D2WinButton::FormsFreeD2WinButton((::D2WinButton*)pControl);
         *pForm = 0;
         break;
-      case FORM_List:
+      case D2WIN_LIST:
         bResult = D2WinList::FormsFreeD2WinList((::D2WinList*)pControl);
         *pForm = 0;
         break;
-      case FORM_Timer:
+      case D2WIN_TIMER:
         bResult = D2WinTimer::FormsFreeD2WinTimer((::D2WinTimer*)pControl);
         *pForm = 0;
         break;
-      case FORM_Smack:
+      case D2WIN_SMACK:
         bResult = D2WinSmack::FormsFreeD2WinSmack((::D2WinSmack*)pControl);
         *pForm = 0;
         break;
-      case FORM_ProgressBar:
+      case D2WIN_PROGRESSBAR:
         bResult = D2WinProgressBar::FormsFreeD2WinProgressBar((::D2WinProgressBar*)pControl);
         *pForm = 0;
         break;
-      case FORM_AccountList:
+      case D2WIN_ACCOUNTLIST:
         bResult = D2WinAccountList::FormsFreeD2WinAccountList((::D2WinAccountList*)pControl);
         *pForm = 0;
         break;
@@ -1195,7 +1195,7 @@ void __stdcall InputFormMouseWheel(D2UIMouseMsgStrc * pMsg) {
     if (pActiveForm) {
       D2ControlStrc* pControl = pActiveForm;
       do {
-        if (pControl->neD2FormType == FORM_Scrollbar && pControl->dwState & Fog::BitBuffer::gadwBitMasks[2] && pControl->dwState & Fog::BitBuffer::gadwBitMasks[0] && D2WinScrollbar::GetMaxValue((::D2WinScrollbar*)pControl) > 0) {
+        if (pControl->eType == D2WIN_SCROLLBAR && pControl->dwState & Fog::BitBuffer::gadwBitMasks[2] && pControl->dwState & Fog::BitBuffer::gadwBitMasks[0] && D2WinScrollbar::GetMaxValue((::D2WinScrollbar*)pControl) > 0) {
           pClosestScrollbar = (::D2WinScrollbar*)FindClosestControlToMouse(&pClosestScrollbar->sControl, pControl);
         }
         pControl = pControl->pNext;
@@ -1205,7 +1205,7 @@ void __stdcall InputFormMouseWheel(D2UIMouseMsgStrc * pMsg) {
 
     if (!pClosestScrollbar || !D2WinScrollbar::HandleMouseWheel(pMsg, pClosestScrollbar, nWheelDelta)) {
       for (D2ControlStrc* pControl = pActiveForm; pControl; pControl = pControl->pNext) {
-        if (pControl->neD2FormType == FORM_Button && D2WinButton::HandleMouseWheel((::D2WinButton*)pControl, nWheelDelta)) {
+        if (pControl->eType == D2WIN_BUTTON && D2WinButton::HandleMouseWheel((::D2WinButton*)pControl, nWheelDelta)) {
           break;
         }
       }
@@ -1255,7 +1255,7 @@ eD2FormType __stdcall ControlGetType(D2ControlStrc * pControl) {
       return 0;
     }
 
-    return pControl->neD2FormType;
+    return pControl->eType;
 }
 
 // Returns pFormImage global control pointer
@@ -1276,7 +1276,7 @@ void __stdcall HandleCursorHide(D2UIMouseMsgStrc * pMsg) {
 
 void __stdcall HandleMouseLeave(D2UIMouseMsgStrc * pMsg) {
     gbMouseInWindow = 0;
-    if (D2GFX_eRendererMode != RENDERER_Glide) {
+    if (D2GFX_eRendererMode != DISPLAYTYPE_GLIDE) {
       gbCursorVisible = 0;
     }
 

@@ -115,7 +115,7 @@ TEST_CASE("d2common: AllocStatList records owner, flags and timeout") {
 }
 
 TEST_CASE("d2common: null stat lists answer the documented defaults") {
-    CHECK(SE::GetOwnerType(nullptr) == UNIT_COUNT);
+    CHECK(SE::GetOwnerType(nullptr) == NUM_UNITTYPE);
     CHECK(SE::GetOwnerGUID(nullptr) == 0);
     CHECK(SE::GetState(nullptr) == 0);
     CHECK(SE::GetExpireFrame(nullptr) == 0);
@@ -800,10 +800,10 @@ TEST_CASE("d2common: states.txt flag columns for known states") {
     // alignment stays on death for players and monsters; might does not.
     D2UnitStrc tPlayer;
     memset(&tPlayer, 0, sizeof(tPlayer));
-    tPlayer.eUnitType = UNIT_PLAYER;
+    tPlayer.eType = UNIT_PLAYER;
     D2UnitStrc tMonster;
     memset(&tMonster, 0, sizeof(tMonster));
-    tMonster.eUnitType = UNIT_MONSTER;
+    tMonster.eType = UNIT_MONSTER;
     CHECK(IS::StatesDoesStateStayOnDeath(&tPlayer, STATE_alignment) != 0);
     CHECK(IS::StatesDoesStateStayOnDeath(&tMonster, STATE_alignment) != 0);
     CHECK(IS::StatesDoesStateStayOnDeath(&tPlayer, STATE_might) == 0);

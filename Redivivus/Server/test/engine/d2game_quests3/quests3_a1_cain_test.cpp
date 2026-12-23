@@ -75,7 +75,7 @@ TEST_CASE("quests: A1Q4 ForceStartQuest jumps to state 7 and locks the unfinishe
     CHECK(GameFlag(tPlayer.pGame, QUEST_TheSearchForCain, QUESTSTATE_JustCompleted));
     // MarkCannotComplete: not Completed/RewardAwaits -> CannotComplete and listed in sQuestGUID1
     CHECK(Has(pRec, QUEST_TheSearchForCain, QUESTSTATE_CannotCompleteQuestInGame));
-    CHECK(Listed(pData->sQuestGUID1, tPlayer.pUnit->nUnitGUID));
+    CHECK(Listed(pData->sQuestGUID1, tPlayer.pUnit->dwId));
     // NotifyQuestStateToPlayer: a 0x5D for internal quest 4
     CHECK_FALSE(QuestStatePackets(tPlayer.Drain(), 4).empty());
 
@@ -161,7 +161,7 @@ TEST_CASE("quests: A1Q4 InitTristramObjects restores Cain at his start spot and 
                                                                 D2Common::Units::GetXPosFromDynamicPathUnit(tPlayer.pUnit) + 3,
                                                                 D2Common::Units::GetYPosFromDynamicPathUnit(tPlayer.pUnit) + 3, 0, 0);
     REQUIRE(pMarker);
-    pData->sSub.nCainSpawnObjectGUID = (int)pMarker->nUnitGUID;
+    pData->sSub.nCainSpawnObjectGUID = (int)pMarker->dwId;
     pData->nCainTownPortalGUID = 0;
     A1Q4::InitTristramObjects(tPlayer.pGame, tPlayer.pUnit);
     CHECK(pData->sSub.nCainStartX == D2Common::Units::GetXPosFromDynamicPathUnit(pMarker));
@@ -169,10 +169,10 @@ TEST_CASE("quests: A1Q4 InitTristramObjects restores Cain at his start spot and 
     REQUIRE(pCain);
     CHECK(pData->sSub.bCairnMonsterSaved == 1);
     CHECK(pData->sSub.bPendingCairnActivation == 0);
-    CHECK((uint32_t)pData->sSub.nCainMonsterGUID == pCain->nUnitGUID);
+    CHECK((uint32_t)pData->sSub.nCainMonsterGUID == pCain->dwId);
     D2UnitStrc * pPortal = AddedOfClass(tPlayer.pGame, tSpawn, UNIT_OBJECT, 0xbd);
     REQUIRE(pPortal);
-    CHECK((uint32_t)pData->nCainTownPortalGUID == pPortal->nUnitGUID);
+    CHECK((uint32_t)pData->nCainTownPortalGUID == pPortal->dwId);
 }
 
 TEST_CASE("quests: A1Q4 the classic cow portal recipe needs Terror's End") {

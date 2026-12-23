@@ -41,7 +41,7 @@ bool Busy(D2UnitStrc * p) {
 // GetOwnerUnit finds the owner through the AI record's game, null on a plain spawn.
 void Own(D2AiGeneralStrc * pAi, D2UnitStrc * pOwner, ::SGAMEDATA * pGame) {
     pAi->pGame = pGame;
-    pAi->nOwnerGUIDEx = pOwner ? (int)pOwner->nUnitGUID : -1;
+    pAi->nOwnerGUIDEx = pOwner ? (int)pOwner->dwId : -1;
     // AllocAiGeneral's defaults: no owner GUID, UNIT_MONSTER.
     pAi->eOwnerTypeEx = pOwner ? UNIT_PLAYER : UNIT_MONSTER;
 }
@@ -73,7 +73,7 @@ void SweepRows(Field & f, int nFirst, int nLast, uint32_t nSeedBase, Tally & t, 
             continue;
         }
         t.nRows++;
-        uint32_t nGuid = pMon->nUnitGUID;
+        uint32_t nGuid = pMon->dwId;
         for (int nState = 0; nState < nStates; nState++) {
             for (int bEngaged = 0; bEngaged <= 1; bEngaged++) {
                 for (int nDist : kDistances) {
@@ -89,7 +89,7 @@ void SweepRows(Field & f, int nFirst, int nLast, uint32_t nSeedBase, Tally & t, 
                         if (!pMon) {
                             break;
                         }
-                        nGuid = pMon->nUnitGUID;
+                        nGuid = pMon->dwId;
                     }
                     D2AiGeneralStrc * pAi = AiOf(pMon);
                     if (!pAi || !pAi->fpFunction) {

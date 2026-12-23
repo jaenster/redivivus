@@ -71,11 +71,11 @@ void MonsterModeSweep(int nDistance) {
             d2game_units::Tick(1);
             t.nFrames++;
             for (D2UnitStrc * p : d2game_units::UnitsOfType(UNIT_MISSILE)) {
-                if (tSeen.insert(std::make_pair((int)UNIT_MISSILE, p->nUnitGUID)).second) {
+                if (tSeen.insert(std::make_pair((int)UNIT_MISSILE, p->dwId)).second) {
                     t.aMissiles.push_back(p->nClassId);
                 }
             }
-            if (!D2Game::UNIT::SUnit::FindUnitFromTable(Game(), UNIT_MONSTER, pMonster->nUnitGUID) ||
+            if (!D2Game::UNIT::SUnit::FindUnitFromTable(Game(), UNIT_MONSTER, pMonster->dwId) ||
                 pMonster->eAnimMode.eMonsterMode != (eD2MonsterAnimMode)nMode) {
                 t.bLeft = true;
                 break;

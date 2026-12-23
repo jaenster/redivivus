@@ -425,7 +425,7 @@ int32_t __fastcall InitLeapPath(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {
     D2Common::PATH::DynamicPath::ChangeCollisionType(pDynamicPath, 0);
     D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, nDestX, nDestY);
     D2Common::PATH::DynamicPath::SetPathType(pDynamicPath, 9);
-    const int nUnitType = pUnit ? UnitGetType(pUnit) : UNIT_COUNT;
+    const int nUnitType = pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE;
     const int nClassId = UnitGetClass(pUnit);
     int nVelocity;
     if (nUnitType == UNIT_MONSTER) {
@@ -538,7 +538,7 @@ static void __stdcall sUpdateSkillMissilePosition(D2SkillStrc * pSkill, int32_t 
 // Teleport/leap landing fixup: removes stale collision at the target tile and resets the unit's dynamic-path collision type, pattern and path type.
 // 1.14d mac: 00088993
 static void __stdcall sPathResetCollisionOnLanding(D2UnitStrc * pUnit, int32_t nX, int32_t nY) {
-    eD2UnitType eUnitTypeLocal = !pUnit ? UNIT_COUNT : UnitGetType(pUnit);
+    eD2UnitType eUnitTypeLocal = !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit);
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
     ROOM* pRoom2 = D2Common::Units::UnitGetRoom(pUnit);
     if (!(pDynamicPath && pRoom2)) {
@@ -630,7 +630,7 @@ void __fastcall HandleTeleportLanding(D2UnitStrc * pUnit) {
     // codegen-chosen: the path and the unit type read into locals first, as the original orders them
     D2DynamicPathStrc* const pDynamicPath = pUnit->pPath.pDynamicPath;
     const int32_t nCollisionType = D2Common::PATH::DynamicPath::GetCollisionType(pDynamicPath);
-    const int32_t nUnitType = pUnit ? (int32_t)pUnit->eUnitType : UNIT_COUNT;
+    const int32_t nUnitType = pUnit ? (int32_t)pUnit->eType : NUM_UNITTYPE;
     const int32_t nLandingCollision = nUnitType == UNIT_MONSTER ? 0x100 : 0x80;
     if (nCollisionType == nLandingCollision) {
       return;
@@ -780,7 +780,7 @@ BOOL __fastcall CltDoFuncBarLeapAttackArcParticle(D2UnitStrc * pUnit, eD2Skills 
 
       eUnitType = D2Common::Skills::GetParam3(pSkill);
       nDestX = D2Common::Skills::GetParam4(pSkill);
-      if (eUnitType != UNIT_COUNT) {
+      if (eUnitType != NUM_UNITTYPE) {
         pTargetUnit = UNIT::CUnit::UnitGetFromId(nDestX, eUnitType);
       } else {
         pTargetUnit = nullptr;

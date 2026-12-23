@@ -108,15 +108,15 @@ void __fastcall PropagateAnimationData(D2RoomExStrc * pRoomExSrc, D2RoomExStrc *
     int nCurrentFrame = 0;
     if (pRoomExSrc) {
       for (i = 0; i < pRoomExSrc->nDrlgRoomsExNearCount; i++) {
-        if (pRoomExSrc->ppDrlgRoomsExNear[i]->pRoomTiles && pRoomExSrc->ppDrlgRoomsExNear[i]->pRoomTiles->pAnimTiles) {
-          nCurrentFrame = pRoomExSrc->ppDrlgRoomsExNear[i]->pRoomTiles->pAnimTiles->nCurrentFrame;
+        if (pRoomExSrc->pptVisibleRooms[i]->pRoomTiles && pRoomExSrc->pptVisibleRooms[i]->pRoomTiles->pAnimTiles) {
+          nCurrentFrame = pRoomExSrc->pptVisibleRooms[i]->pRoomTiles->pAnimTiles->nCurrentFrame;
           break;
         }
       }
     }
 
     for (i = 0; i < pRoomExDst->nDrlgRoomsExNearCount; i++) {
-      pRoomTiles = pRoomExDst->ppDrlgRoomsExNear[i]->pRoomTiles;
+      pRoomTiles = pRoomExDst->pptVisibleRooms[i]->pRoomTiles;
       if (pRoomTiles) {
         for (pAnimTile = pRoomTiles->pAnimTiles; pAnimTile; pAnimTile = pAnimTile->pNext) {
           pAnimTile->nCurrentFrame = nCurrentFrame;
@@ -185,7 +185,7 @@ static void __stdcall sCreatesPresets(D2DrlgTileDataStrc * pTileData, int nWorld
       bRightWall = nTileType == 9;
     }
 
-    int32_t nPresetTypeIndex = Preset::FindPresetTypeIndex(pRoomEx->pLevel->eD2LevelId, nRawTileFlags, bRightWall);
+    int32_t nPresetTypeIndex = Preset::FindPresetTypeIndex(pRoomEx->ptDrlgLevel->eLevelId, nRawTileFlags, bRightWall);
     if (nPresetTypeIndex != -1) {
       int nPosX = nWorldX - pRoomEx->sCoords.WorldPosition.x;
       int nPosY = nWorldY - pRoomEx->sCoords.WorldPosition.y;
@@ -217,7 +217,7 @@ static void __stdcall sCreatesPresets(D2DrlgTileDataStrc * pTileData, int nWorld
         }
 
         if (bAdd) {
-          DrlgRoom::AllocPresetUnit(pRoomEx, pRoomEx->pLevel->pDrlg->pMemoryPool, eUnitType, nClassId, bUseMonStats, nPosX, nPosY);
+          DrlgRoom::AllocPresetUnit(pRoomEx, pRoomEx->ptDrlgLevel->pDrlg->pMemoryPool, eUnitType, nClassId, bUseMonStats, nPosX, nPosY);
         }
         if (pTileData) {
           pTileData->nFlags |= 0x20;
@@ -402,7 +402,7 @@ void __fastcall CreateShadowTileFromGrid(D2RoomExStrc * pRoomEx, int nPosX, int 
 // @sourcefile .\DRLG\RoomTile.cpp
 void __fastcall CompactTileDataArray(D2RoomExStrc * pRoomEx) {
     D2DrlgTileDataStrc* pReallocated;
-    D2PoolManagerStrc* pMemory = pRoomEx->pLevel->pDrlg->pMemoryPool;
+    D2PoolManagerStrc* pMemory = pRoomEx->ptDrlgLevel->pDrlg->pMemoryPool;
     D2DrlgTileGridStrc* pTileGrid = pRoomEx->pRoomTiles;
     int nRoofCount = pTileGrid->nShadows;
     if (!nRoofCount) {
@@ -473,7 +473,7 @@ static void __stdcall sSetWarpTileDirection(D2DrlgRoomExRoomTileNodeStrc * pTile
 
 // 1.14d mac: 00162893
 static BOOL __stdcall sCreateExitWarp(D2RoomExStrc * pRoomEx, int32_t nWorldX, int32_t nTileType, uint32_t nTileFlags, int32_t nWorldY) {
-    D2LvlWarpTxt* pWarpInfo = DrlgRoom::GetWarpsIdIfExistsAndInit(pRoomEx->pLevel, (uint8_t)(nTileFlags >> 0x14) & 0x3f, nTileType == 0xb ? 0x72 : 0x6c);
+    D2LvlWarpTxt* pWarpInfo = DrlgRoom::GetWarpsIdIfExistsAndInit(pRoomEx->ptDrlgLevel, (uint8_t)(nTileFlags >> 0x14) & 0x3f, nTileType == 0xb ? 0x72 : 0x6c);
     if (!pWarpInfo) {
       return 0;
     }
@@ -484,7 +484,7 @@ static BOOL __stdcall sCreateExitWarp(D2RoomExStrc * pRoomEx, int32_t nWorldX, i
       Transform::CoordsRoomToWorld(&nTileType, &nY);
       nTileType += pWarpInfo->OffsetX;
       nY += pWarpInfo->OffsetY;
-      DrlgRoom::AllocPresetUnit(pRoomEx, pRoomEx->pLevel->pDrlg->pMemoryPool, UNIT_WARP, pWarpInfo->Id, 0, nTileType, nY);
+      DrlgRoom::AllocPresetUnit(pRoomEx, pRoomEx->ptDrlgLevel->pDrlg->pMemoryPool, UNIT_ROOMTILE, pWarpInfo->Id, 0, nTileType, nY);
       return 1;
     }
 
@@ -496,7 +496,7 @@ static void __stdcall sInitWarpTile(D2RoomExStrc * pRoomExStrc, D2DrlgTileDataSt
     const uint8_t nOrientation = (uint8_t)(nGridInfo >> 8);
     D2DrlgCoordsStrc* const pCoords = &pRoomExStrc->sCoords;
     D2DrlgRoomExRoomTileNodeStrc* pWarpCacheHead = pRoomExStrc->pRoomTileNodes;
-    const int nWarpDest = DrlgWarp::GetWarpDestinationFromArray(pRoomExStrc->pLevel, (nGridInfo >> 0x14) & 0x3f);
+    const int nWarpDest = DrlgWarp::GetWarpDestinationFromArray(pRoomExStrc->ptDrlgLevel, (nGridInfo >> 0x14) & 0x3f);
     while (pWarpCacheHead && pWarpCacheHead->pLvlWarpTxt->Id != nWarpDest) {
       pWarpCacheHead = pWarpCacheHead->pRoomTileNext;
     }
@@ -543,7 +543,7 @@ static void __stdcall sInitWarpCacheTiles(uint32_t nPackedTileFlags, D2RoomExStr
     pRoomEx->eRoomExFlags |= 0x800000;
 
     D2DrlgRoomExRoomTileNodeStrc* pWarpNode = pRoomEx->pRoomTileNodes;
-    int nDestLevelId = DrlgWarp::GetWarpDestinationFromArray(pRoomEx->pLevel, (nPackedTileFlags >> 20) & 0x3f);
+    int nDestLevelId = DrlgWarp::GetWarpDestinationFromArray(pRoomEx->ptDrlgLevel, (nPackedTileFlags >> 20) & 0x3f);
     while (pWarpNode && pWarpNode->pLvlWarpTxt->Id != nDestLevelId) {
       pWarpNode = pWarpNode->pRoomTileNext;
     }
@@ -610,10 +610,10 @@ static D2DrlgTileDataStrc * __stdcall sFindTileInNearRooms(int nFlags, D2RoomExS
     D2DrlgTileDataStrc* pFoundTile;
     int nIndex;
     for (nIndex = 0; nIndex < pRoomEx->nDrlgRoomsExNearCount; nIndex++) {
-      if (pRoomEx->ppDrlgRoomsExNear[nIndex] != pRoomEx) {
-        pFoundTile = sFindTileAtPosition(pRoomEx->ppDrlgRoomsExNear[nIndex], bFloor, nX, nY, nFlags);
+      if (pRoomEx->pptVisibleRooms[nIndex] != pRoomEx) {
+        pFoundTile = sFindTileAtPosition(pRoomEx->pptVisibleRooms[nIndex], bFloor, nX, nY, nFlags);
         if (pFoundTile) {
-          *ppFoundRoomEx = pRoomEx->ppDrlgRoomsExNear[nIndex];
+          *ppFoundRoomEx = pRoomEx->pptVisibleRooms[nIndex];
           return pFoundTile;
         }
       }
@@ -874,7 +874,7 @@ static void __stdcall sProcessTile(D2RoomExStrc * pRoom, eD2GridCellFlags nFlags
 
         case 8:
         case 9:
-          switch (pRoom->pLevel->eD2LevelId) {
+          switch (pRoom->ptDrlgLevel->eLevelId) {
             case LEVEL_FrozenTundra:
             case LEVEL_FrigidHighlands:
             case LEVEL_ArreatPlateau:
@@ -915,7 +915,7 @@ static void __stdcall sProcessTile(D2RoomExStrc * pRoom, eD2GridCellFlags nFlags
       uint32_t nBlankFlags = nFlags & ~CELLFLAGS_0x80 | CELLFLAGS_0x80000000;
 
       D2TileLibraryEntryStrc* pTileLibEntry;
-      if (pRoom->pLevel->eD2LevelId != LEVEL_ArcaneSanctuary) {
+      if (pRoom->ptDrlgLevel->eLevelId != LEVEL_ArcaneSanctuary) {
         pTileLibEntry = FindHTile(pRoom, 0, 0x1e00000);
       } else {
         pTileLibEntry = FindHTile(pRoom, 0, 0x1e00100);
@@ -927,7 +927,7 @@ static void __stdcall sProcessTile(D2RoomExStrc * pRoom, eD2GridCellFlags nFlags
     if (nFlags & CELLFLAGS_0x01) {
       D2TileLibraryEntryStrc* pWallTileLibEntry = FindHTile(pRoom, nTileType, nFlags);
       D2DrlgTileDataStrc* pWallTileData = CreateWallTileData(pRoom, nullptr, nX, nY, nFlags, pWallTileLibEntry, nTileType);
-      if ((nTileType == 11 || nTileType == 10) && pRoom->pLevel->eD2LevelId != LEVEL_MatronsDen) {
+      if ((nTileType == 11 || nTileType == 10) && pRoom->ptDrlgLevel->eLevelId != LEVEL_MatronsDen) {
         sInitWarpTile(pRoom, pWallTileData, nFlags, nTileType);
       }
     }
@@ -939,7 +939,7 @@ static void __stdcall sProcessTile(D2RoomExStrc * pRoom, eD2GridCellFlags nFlags
 
 // 1.14d mac: 00161b58
 void __fastcall InitRoomTiles(D2RoomExStrc * pRoomEx, D2DrlgGridStrc * pGrid, D2DrlgGridStrc * pOtherGrid, int32_t nTileParam, int32_t bKillEdgeX, int32_t bKillEdgeY) {
-    D2PoolManagerStrc* pMemory = pRoomEx->pLevel->pDrlg->pMemoryPool;
+    D2PoolManagerStrc* pMemory = pRoomEx->ptDrlgLevel->pDrlg->pMemoryPool;
 
     int nTileCountX = pRoomEx->sCoords.WorldSize.x + (bKillEdgeX == 0);
     int nTileCountY = pRoomEx->sCoords.WorldSize.y + (bKillEdgeY == 0);
@@ -1047,7 +1047,7 @@ void __fastcall AllocRoomTileGrid(D2RoomExStrc * pRoomEx) {
       return;
     }
 
-    D2DrlgTileGridStrc* pTileGrid = D2_NEW_POOL_AT(pRoomEx->pLevel->pDrlg->pMemoryPool, D2DrlgTileGridStrc, ".\\DRLG\\RoomTile.cpp", 0x533);
+    D2DrlgTileGridStrc* pTileGrid = D2_NEW_POOL_AT(pRoomEx->ptDrlgLevel->pDrlg->pMemoryPool, D2DrlgTileGridStrc, ".\\DRLG\\RoomTile.cpp", 0x533);
     pRoomEx->pRoomTiles = pTileGrid;
     memset(pTileGrid, 0, sizeof(D2DrlgTileGridStrc));
 }
@@ -1056,7 +1056,7 @@ void __fastcall AllocRoomTileGrid(D2RoomExStrc * pRoomEx) {
 // @sourcefile .\DRLG\RoomTile.cpp
 // 1.14d mac: 00162351
 void __fastcall AllocTileDataArrays(D2RoomExStrc * pRoomEx) {
-    D2PoolManagerStrc* pMemory = pRoomEx->pLevel->pDrlg->pMemoryPool;
+    D2PoolManagerStrc* pMemory = pRoomEx->ptDrlgLevel->pDrlg->pMemoryPool;
     D2DrlgRoomTilesStrc* pRoomTiles = &pRoomEx->pRoomTiles->sRoomTiles;
     if (pRoomTiles->nFloorTilesCount) {
       pRoomTiles->pFloorTiles = (D2DrlgTileDataStrc*)D2_ALLOC_POOL_AT(pMemory, pRoomTiles->nFloorTilesCount * sizeof(D2DrlgTileDataStrc), ".\\DRLG\\RoomTile.cpp", 0x545);
@@ -1131,7 +1131,7 @@ static void sFreeTileArrays(D2RoomExStrc * pLevelCtx, D2PoolManagerStrc * pPoolM
 
 // @sourcefile .\DRLG\RoomTile.cpp
 void __fastcall FreeRoomTilesAll(D2RoomExStrc * pRoomEx) {
-    D2PoolManagerStrc* pMemory = pRoomEx->pLevel->pDrlg->pMemoryPool;
+    D2PoolManagerStrc* pMemory = pRoomEx->ptDrlgLevel->pDrlg->pMemoryPool;
     sFreeTileArrays(pRoomEx, pMemory);
     D2DrlgTileGridStrc* pTileGrid = pRoomEx->pRoomTiles;
     if (!pTileGrid) {
@@ -1171,7 +1171,7 @@ static inline void ClearSelectTileListsInline(D2RoomExStrc * pRoomEx) {
 }
 
 void __fastcall FreeRoomEx(D2RoomExStrc * pRoomEx, BOOL bServerSide) {
-    D2DrlgStrc* pDrlg = pRoomEx->pLevel->pDrlg;
+    D2DrlgStrc* pDrlg = pRoomEx->ptDrlgLevel->pDrlg;
     if (!bServerSide && pRoomEx->pRoom) {
       DUNGEON::Dungeon::DrlgRoomRemoveRoomFromAct(pDrlg->pAct, pRoomEx->pRoom);
     }
@@ -1211,7 +1211,7 @@ void __fastcall FreeRoomEx(D2RoomExStrc * pRoomEx, BOOL bServerSide) {
 // 1.14d mac: 00162753
 void __fastcall InitTileData(D2RoomExStrc * pRoomEx) {
     uint32_t nMaskBitIndex;
-    D2LvlTypesTxt* pLvlTypesLine = DATATBLS::LvlTbls::LvlTypesGetLine(pRoomEx->pLevel->nLevelType);
+    D2LvlTypesTxt* pLvlTypesLine = DATATBLS::LvlTbls::LvlTypesGetLine(pRoomEx->ptDrlgLevel->nLevelType);
     uint32_t nDT1Mask = pRoomEx->nDT1Mask;
     for (nMaskBitIndex = 0; nDT1Mask && nMaskBitIndex < 0x20; nMaskBitIndex++) {
       if (nDT1Mask & 1) {
@@ -1356,7 +1356,7 @@ void __stdcall CheckAll(D2DrlgWallLayerGridsStrc * pWallLayerGrids, D2LvlSubTxt 
     int32_t nColIter;
     int nRowIter;
     D2RoomExStrc* pRoomExWall = pWallLayerGrids->pRoomEx;
-    D2PoolManagerStrc* pMemory = pRoomExWall->pLevel->pDrlg->pMemoryPool;
+    D2PoolManagerStrc* pMemory = pRoomExWall->ptDrlgLevel->pDrlg->pMemoryPool;
     D2DrlgFileStrc* pFile = pSubTxt->pDrlgFile;
     int local_28_groupOffset = 0;
     if (pFile->nSubstGroups <= 0) {
@@ -1407,7 +1407,7 @@ void __stdcall CheckAll(D2DrlgWallLayerGridsStrc * pWallLayerGrids, D2LvlSubTxt 
 // codegen-chosen: file-local and never inlined, beside its only caller; as an external function VC8 schedules its entry loads differently
 static __attribute__((noinline)) void __stdcall DoNotCheckAll(D2DrlgWallLayerGridsStrc * pRoomCtx, D2LvlSubTxt * pSubTxt) {
     D2RoomExStrc* pRoomEx = pRoomCtx->pRoomEx;
-    D2PoolManagerStrc* pMemory = pRoomEx->pLevel->pDrlg->pMemoryPool;
+    D2PoolManagerStrc* pMemory = pRoomEx->ptDrlgLevel->pDrlg->pMemoryPool;
     D2DrlgFileStrc* pDsOneFile = pSubTxt->pDrlgFile;
     const int nMax = pSubTxt->Max[pRoomCtx->nSubTypeIndex];
     if (!pDsOneFile->nSubstGroups) {
@@ -1471,7 +1471,7 @@ void __fastcall SubTypeWpShrine(D2DrlgWallLayerGridsStrc * pWallLayerGrids) {
     }
 
     D2LvlSubTxt* pLvlSubTxtRecord = DATATBLS::LvlTbls::LvlSubGetLineFromSubType(pWallLayerGrids->nSubTypeLookupId);
-    D2PoolManagerStrc* pMemory = pWallLayerGrids->pRoomEx->pLevel->pDrlg->pDS1MemPool;
+    D2PoolManagerStrc* pMemory = pWallLayerGrids->pRoomEx->ptDrlgLevel->pDrlg->pDS1MemPool;
     dwSubTypeBitMask = pWallLayerGrids->nSubTypeCount;
     while (dwSubTypeBitMask) {
       if (dwSubTypeBitMask & 1) {

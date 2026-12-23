@@ -175,7 +175,7 @@ TEST_CASE("ai2 cmds: the Countess's guard think keeps a home command and goes ba
         REQUIRE(f.Ok());
         D2UnitStrc * p = f.Spawn(0, 4, 0, 0x3600 + (uint32_t)nAway);
         REQUIRE(p != nullptr);
-        const uint32_t nGuid = p->nUnitGUID;
+        const uint32_t nGuid = p->dwId;
         D2AiGeneralStrc * pAi = AiOf(p);
         AI::AttachCorrectAiFuncToMonster(f.Game(), p, pAi, 13);
         REQUIRE(V(pAi->fpFunction) == &AI::ThinkSpecialCountess);

@@ -4463,7 +4463,7 @@ void __stdcall HandleTransactionComplete() {
     gbNpcMenuTransactionConfirmed = 0;
     gnNpcMenuTransactionItemGUID = 0;
     eD2GSGameType eGameType = GAME::Game::GetD2GSGameType();
-    if (eGameType != GAMETYPE_SINGLEPLAYER) {
+    if (eGameType != GT_SINGLE_PLAYER) {
       return;
     }
     if (gNpcMenuState.pTransactionWaitDialog) {
@@ -5479,7 +5479,7 @@ void DrawInteraction() {
       }
 
       eD2GameType = GAME::Game::GetD2GSGameType();
-      if (eD2GameType != GAMETYPE_SINGLEPLAYER && gNpcMenuState.nCurrentNpcGUID) {
+      if (eD2GameType != GT_SINGLE_PLAYER && gNpcMenuState.nCurrentNpcGUID) {
         dwNow = GetTickCount();
         if (gNpcMenuState.nCurrentNpcGUID < dwNow) {
           CancelShopTransaction();

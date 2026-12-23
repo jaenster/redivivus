@@ -17,7 +17,7 @@ namespace {
 int MissilesOf(D2UnitStrc * pOwner, int nMissile) {
     int n = 0;
     for (D2UnitStrc * p : UnitsOfType(UNIT_MISSILE)) {
-        if (p->eOwnerType == UNIT_MONSTER && p->nOwnerGUID == pOwner->nUnitGUID && p->nClassId == nMissile) {
+        if (p->eOwnerType == UNIT_MONSTER && p->nOwnerGUID == pOwner->dwId && p->nClassId == nMissile) {
             n++;
         }
     }

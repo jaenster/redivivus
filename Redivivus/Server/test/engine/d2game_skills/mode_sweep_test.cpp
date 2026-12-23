@@ -59,13 +59,13 @@ ModeRow Drive(D2UnitStrc * pUnit, int nSkill, D2UnitStrc * pTarget, bool bAtPoin
     if (bAtPoint || !pTarget) {
         Modes::PlrModesMoveToLocation(pGame, pUnit, pSkill, nMode, pTarget ? X(pTarget) : nX0 + 4, pTarget ? Y(pTarget) + 1 : nY0, 0);
     } else {
-        Modes::StartModeID(pGame, pUnit, pSkill, nMode, (eD2UnitType)pTarget->eUnitType, pTarget->nUnitGUID, 0);
+        Modes::StartModeID(pGame, pUnit, pSkill, nMode, (eD2UnitType)pTarget->eType, pTarget->dwId, 0);
     }
     t.bStarted = UnitGetMode(pUnit) != (uint32_t)kNeutral;
     // A start function that rolls to hit refuses the start on a miss (SrvStFuncDragonTail returns 0
     // without result flag 1); the hit roll is at most 95%, so a few tries.
     for (int i = 0; i < 8 && !t.bStarted && !bAtPoint && pTarget; i++) {
-        Modes::StartModeID(pGame, pUnit, pSkill, nMode, (eD2UnitType)pTarget->eUnitType, pTarget->nUnitGUID, 0);
+        Modes::StartModeID(pGame, pUnit, pSkill, nMode, (eD2UnitType)pTarget->eType, pTarget->dwId, 0);
         t.bStarted = UnitGetMode(pUnit) != (uint32_t)kNeutral;
     }
     // Self and summon skills refuse a unit target (a client sends them at a point).
@@ -76,17 +76,17 @@ ModeRow Drive(D2UnitStrc * pUnit, int nSkill, D2UnitStrc * pTarget, bool bAtPoin
     std::set<std::pair<int, uint32_t>> tSeen = d2game_units::AllUnits();
     // The target can go during a frame (a corpse skill such as Raise Skeleton frees its corpse):
     // looked up again by its type and GUID each frame.
-    const eD2UnitType eTargetType = pTarget ? (eD2UnitType)pTarget->eUnitType : UNIT_MONSTER;
-    const uint32_t nTargetGuid = pTarget ? pTarget->nUnitGUID : 0;
+    const eD2UnitType eTargetType = pTarget ? (eD2UnitType)pTarget->eType : UNIT_MONSTER;
+    const uint32_t nTargetGuid = pTarget ? pTarget->dwId : 0;
     while (t.bStarted && UnitGetMode(pUnit) != (uint32_t)kNeutral && t.nFrames < kMaxFrames && !UnitIsDead(pUnit)) {
         pTarget = pTarget ? D2Game::UNIT::SUnit::FindUnitFromTable(pGame, eTargetType, nTargetGuid) : nullptr;
-        if (pTarget && pTarget->eUnitType == UNIT_MONSTER && !UnitIsDead(pTarget)) {
+        if (pTarget && pTarget->eType == UNIT_MONSTER && !UnitIsDead(pTarget)) {
             Toughen(pTarget);
         }
         d2game_units::Tick(1);
         Modes::PlrModesProcessPlayerMode(pGame, pUnit, 0, 0);
         for (D2UnitStrc * p : d2game_units::UnitsOfType(UNIT_MISSILE)) {
-            if (tSeen.insert(std::make_pair((int)UNIT_MISSILE, p->nUnitGUID)).second) {
+            if (tSeen.insert(std::make_pair((int)UNIT_MISSILE, p->dwId)).second) {
                 t.aMissiles.push_back(p->nClassId);
             }
         }
@@ -151,7 +151,7 @@ std::vector<ModeRow> ModeSweep(int nClass) {
         // the skeleton's tile; the client sends it at a point too.
         // Two more skeletons beside the target for the area and multi-target skills.
         std::vector<D2UnitStrc *> aCrowd;
-        if (pTarget && pTarget->eUnitType == UNIT_MONSTER && !UnitIsDead(pTarget)) {
+        if (pTarget && pTarget->eType == UNIT_MONSTER && !UnitIsDead(pTarget)) {
             aCrowd.push_back(pTarget);
             for (int d : {1, -1}) {
                 D2UnitStrc * p = SpawnNear(pTarget, 0, 1, d);
@@ -175,7 +175,7 @@ std::vector<ModeRow> ModeSweep(int nClass) {
         // What the cast left behind (missiles, auras, summons) runs on for a second.
         for (int i = 0; i < 25; i++) {
             for (D2UnitStrc * p : aCrowd) {
-                if (D2Game::UNIT::SUnit::FindUnitFromTable(Game(), UNIT_MONSTER, p->nUnitGUID) == p && !UnitIsDead(p)) {
+                if (D2Game::UNIT::SUnit::FindUnitFromTable(Game(), UNIT_MONSTER, p->dwId) == p && !UnitIsDead(p)) {
                     Toughen(p);
                 }
             }

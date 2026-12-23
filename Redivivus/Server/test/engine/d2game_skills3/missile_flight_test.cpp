@@ -71,7 +71,7 @@ TEST_CASE("skills3: every skill missile fired by a player flies with its skill a
             const D2MissilesTxt * pTxt = MissileTxt(nMissile);
             // CreatingMissile: the owner, the skill and level, total frames Range + level * LevRange.
             CHECK(pMissile->eOwnerType == UNIT_PLAYER);
-            CHECK(pMissile->nOwnerGUID == pUnit->nUnitGUID);
+            CHECK(pMissile->nOwnerGUID == pUnit->dwId);
             CHECK((int)D2Common::Units::Missile::GetSkillId(pMissile) == nSkill);
             CHECK(D2Common::Units::Missile::GetLevel(pMissile) == nLevel);
             const int nTotal = pTxt->Range + nLevel * pTxt->LevRange;
@@ -86,7 +86,7 @@ TEST_CASE("skills3: every skill missile fired by a player flies with its skill a
         CHECK_FALSE(UnitIsDead(pUnit));
         CHECK(Stat(pUnit, UNITSTAT_hitpoints) > 0);
         CHECK(Stat(pUnit, UNITSTAT_hitpoints) <= Stat(pUnit, UNITSTAT_maxhp));
-        D2UnitStrc * p = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pTarget->nUnitGUID);
+        D2UnitStrc * p = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pTarget->dwId);
         if (p) {
             CHECK(Stat(p, UNITSTAT_hitpoints) >= 0);
             CHECK(Stat(p, UNITSTAT_hitpoints) <= Stat(p, UNITSTAT_maxhp));
@@ -120,7 +120,7 @@ TEST_CASE("skills3: every skill missile whose owner is gone flies out and makes 
         // flies on with an owner GUID no unit has (GetOwnerUnit null in every do- and hit-function).
         D2UnitStrc * pOwner = SpawnNear(pUnit, 0, 3, 3);
         REQUIRE(pOwner != nullptr);
-        const uint32_t nOwnerGuid = pOwner->nUnitGUID;
+        const uint32_t nOwnerGuid = pOwner->dwId;
         D2UnitStrc * pMissile = SkSrv::CreateMissileFromUnit(pGame, (eMissilesId)nMissile, pOwner, (eD2Skills)nSkill, nLevel, 0, 0, X(pUnit) + 6, Y(pUnit), 0);
         D2GamePlayersTest::ClearUnitCollision(pOwner);
         d2game_units::FreeUnit(pOwner);

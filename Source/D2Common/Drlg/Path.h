@@ -137,7 +137,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DrlgAStarContextStrc {
 #pragma pack(push, 1)
 struct D2DrlgPathScannerStrc {
     /* 0x00 */ int32_t nDir; // index into the direction tables
-    /* 0x04 */ int32_t nWaypointCount;
+    /* 0x04 */ int32_t nLoopLen;
     /* 0x08 */ D2PathPointStrc sPos; // position the next step is taken from
     /* 0x0C */ D2PathPointStrc sCurPos; // candidate position of the step being tried
     /* 0x10 */ int32_t nLoopPos;
@@ -145,7 +145,7 @@ struct D2DrlgPathScannerStrc {
     /* 0x18 */ int * pDirTableY;
     /* 0x1C */ int32_t nFlags;
     /* 0x20 */ uint32_t nDone;
-    /* 0x24 */ D2PathPointStrc anWaypoints[201]; // steps taken so far, nWaypointCount used
+    /* 0x24 */ D2PathPointStrc anWaypoints[201]; // steps taken so far, nLoopLen used
 };
 #pragma pack(pop)
 

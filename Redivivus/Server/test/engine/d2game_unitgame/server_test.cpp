@@ -170,7 +170,7 @@ TEST_CASE("unitgame: a joined player shows in the client, unit count and unit ex
         for (int32_t i = 0; i < nExported; i++) {
             const D2QServerUnitRecordStrc & r = aRecords[(size_t)i];
             CHECK(r.eUnitType == UNIT_PLAYER);
-            if (r.nUnitGUID == tP.pUnit->nUnitGUID) {
+            if (r.nUnitGUID == tP.pUnit->dwId) {
                 bFound = true;
                 CHECK(r.nClassId == 3);
                 CHECK(std::string(r.szCharName) == "ExportPal");
@@ -184,11 +184,11 @@ TEST_CASE("unitgame: a joined player shows in the client, unit count and unit ex
 
         // Targeted export: the player by GUID, a missing GUID skipped.
         uint32_t aTypes[2] = {UNIT_PLAYER, UNIT_PLAYER};
-        uint32_t aGuids[2] = {tP.pUnit->nUnitGUID, 0x7ffffff0u};
+        uint32_t aGuids[2] = {tP.pUnit->dwId, 0x7ffffff0u};
         D2QServerUnitRecordStrc aOut[2];
         memset(aOut, 0, sizeof(aOut));
         CHECK(Srv::QServerFindUnitsAndExportByServerId(nToken, 2, aOut, aTypes, aGuids) == 1);
-        CHECK(aOut[0].nUnitGUID == tP.pUnit->nUnitGUID);
+        CHECK(aOut[0].nUnitGUID == tP.pUnit->dwId);
         CHECK(std::string(aOut[0].szCharName) == "ExportPal");
 
         // ForEachClient visits the clients in the in-game state (4), the new one among them.
@@ -208,13 +208,13 @@ TEST_CASE("unitgame: the targeted export names a monster through its monstats.tx
     D2UnitStrc * pMon = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX, w->nY, 1);
     REQUIRE(pMon != nullptr);
     uint32_t aTypes[1] = {UNIT_MONSTER};
-    uint32_t aGuids[1] = {pMon->nUnitGUID};
+    uint32_t aGuids[1] = {pMon->dwId};
     D2QServerUnitRecordStrc aOut[4];
     memset(aOut, 0, sizeof(aOut));
     CHECK(Srv::QServerFindUnitsAndExportByServerId(SharedToken(), 1, aOut, aTypes, aGuids) == 1);
     CHECK(aOut[0].eUnitType == UNIT_MONSTER);
     CHECK(aOut[0].nClassId == kSkeleton);
-    CHECK(aOut[0].nUnitGUID == pMon->nUnitGUID);
+    CHECK(aOut[0].nUnitGUID == pMon->dwId);
     // monstats.txt skeleton1 NameStr "Skeleton".
     CHECK(std::string(aOut[0].szCharName) == "Skeleton");
 }

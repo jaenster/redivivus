@@ -77,7 +77,7 @@ struct Rooms {
 
 // Puts a unit at the head of a room's unit list and in that room.
 void Link(ROOM * pRoom, D2cTestUnit * t) {
-    t->u.pRoomNext = pRoom->pUnitList;
+    t->u.ptRoomNext = pRoom->pUnitList;
     pRoom->pUnitList = &t->u;
     if (t->u.pPath.pDynamicPath == &t->dyn) {
         t->dyn.pRoom = pRoom;
@@ -91,20 +91,20 @@ int __fastcall AcceptAll(D2UnitStrc *, D2UnitFindArgStrc *) {
 }
 
 int __fastcall AcceptMonsters(D2UnitStrc * pUnit, D2UnitFindArgStrc *) {
-    return pUnit->eUnitType == UNIT_MONSTER;
+    return pUnit->eType == UNIT_MONSTER;
 }
 
 int __fastcall AcceptOtherMonsters(D2UnitStrc * pUnit, D2UnitStrc * pSelf) {
-    return pUnit != pSelf && pUnit->eUnitType == UNIT_MONSTER;
+    return pUnit != pSelf && pUnit->eType == UNIT_MONSTER;
 }
 
 int __fastcall RejectOdd(D2UnitStrc * pUnit, D2UnitFindArgStrc *) {
-    return !(pUnit->nUnitGUID & 1);
+    return !(pUnit->dwId & 1);
 }
 
 int __fastcall AcceptGuid7(D2UnitStrc * pUnit, void * pContext) {
     *(int *)pContext += 1;
-    return pUnit->nUnitGUID == 7;
+    return pUnit->dwId == 7;
 }
 
 int __fastcall AcceptAny(D2UnitStrc *, void * pContext) {
@@ -199,7 +199,7 @@ TEST_CASE("d2common: a static path starts at its tile with isometric screen coor
 }
 
 TEST_CASE("d2common: warps keep their position and target on the static path") {
-    D2cTestUnit * w = D2cMakeUnitAt(UNIT_WARP, 0, 0);
+    D2cTestUnit * w = D2cMakeUnitAt(UNIT_ROOMTILE, 0, 0);
     Units::SetWarpStaticPathCoords(&w->u, 5, 6, 7, 8);
     CHECK(w->stat.nPosX == 5);
     CHECK(w->stat.nPosY == 6);
@@ -418,7 +418,7 @@ TEST_CASE("d2common: moving modes are walk, run and town walk for players, walk 
 TEST_CASE("d2common: owner and last attacker are stored with their flags") {
     D2cTestUnit * mi = D2cMakeUnitAt(UNIT_MISSILE, 0, 0);
     D2cTestUnit * pl = D2cMakeUnitAt(UNIT_PLAYER, 0, 0);
-    pl->u.nUnitGUID = 77;
+    pl->u.dwId = 77;
     Units::StoreOwner(&mi->u, &pl->u);
     CHECK(mi->u.eOwnerType == UNIT_PLAYER);
     CHECK(mi->u.nOwnerGUID == 77);
@@ -434,7 +434,7 @@ TEST_CASE("d2common: owner and last attacker are stored with their flags") {
     Units::StoreOwnerInfo(nullptr, UNIT_MONSTER, 1);
 
     D2cTestUnit * mo = D2cMakeUnitAt(UNIT_MONSTER, 0, 0);
-    mo->u.nUnitGUID = 5;
+    mo->u.dwId = 5;
     Units::StoreLastAttacker(&pl->u, &mo->u);
     CHECK(pl->u.eKillerType == UNIT_MONSTER);
     CHECK(pl->u.nKillerGUID == 5);
@@ -451,7 +451,7 @@ TEST_CASE("d2common: owner and last attacker are stored with their flags") {
 TEST_CASE("d2common: dynamic units keep their path target") {
     D2cTestUnit * pl = D2cMakeUnitAt(UNIT_PLAYER, 0, 0);
     D2cTestUnit * mo = D2cMakeUnitAt(UNIT_MONSTER, 0, 0);
-    mo->u.nUnitGUID = 0x55;
+    mo->u.dwId = 0x55;
     Units::SetTargetUnitForDynamicUnit(&pl->u, &mo->u);
     CHECK(DynPath::GetTargetUnit(&pl->dyn) == &mo->u);
     CHECK(Units::GetTargetTypeFromDynamicUnit(&pl->u) == UNIT_MONSTER);
@@ -507,7 +507,7 @@ TEST_CASE("d2common: small unit getters and setters") {
     // AllocUnit zeroes the unit and gives monsters their monster data.
     D2UnitStrc * pMonster = Units::AllocUnit(nullptr, UNIT_MONSTER);
     REQUIRE(pMonster != nullptr);
-    CHECK(pMonster->eUnitType == UNIT_MONSTER);
+    CHECK(pMonster->eType == UNIT_MONSTER);
     CHECK(pMonster->pUnitData.pUnitDataMonster != nullptr);
     CHECK(pMonster->pPath.pDynamicPath == nullptr);
     Units::Free(pMonster);
@@ -529,7 +529,7 @@ TEST_CASE("d2common: an item blocks and frees its cell in its room") {
     Units::RemoveCollisionVector(&it->u);
     CHECK(r.Cell(&r.a, 105, 205) == 0);
     // A warp has no size: nothing is blocked.
-    D2cTestUnit * w = D2cMakeUnitAt(UNIT_WARP, 110, 210);
+    D2cTestUnit * w = D2cMakeUnitAt(UNIT_ROOMTILE, 110, 210);
     Units::BlockCollisionPath(&w->u, &r.a, 110, 210);
     CHECK(r.Cell(&r.a, 110, 210) == 0);
     // A 2x2 object blocks a 2x2 box with its collision type (0x400).
@@ -659,7 +659,7 @@ TEST_CASE("d2common: a room's units are tested one by one") {
     D2cTestUnit * aUnits[4];
     for (int i = 0; i < 4; ++i) {
         aUnits[i] = D2cMakeUnitAt(i < 2 ? UNIT_MONSTER : UNIT_ITEM, 105 + i, 205);
-        aUnits[i]->u.nUnitGUID = i;
+        aUnits[i]->u.dwId = i;
         Link(&r.a, aUnits[i]);
     }
     D2UnitStrc * aFound[16];
@@ -701,7 +701,7 @@ TEST_CASE("d2common: D2cTestUnit filters by distance, type, mode and flags") {
     D2cTestUnit * mo = D2cMakeUnitAt(UNIT_MONSTER, 103, 104);
     D2cTestUnit * ob = D2cMakeUnitAt(UNIT_OBJECT, 100, 101);
     D2cTestUnit * it = D2cMakeUnitAt(UNIT_ITEM, 101, 100);
-    D2cTestUnit * wa = D2cMakeUnitAt(UNIT_WARP, 100, 100);
+    D2cTestUnit * wa = D2cMakeUnitAt(UNIT_ROOMTILE, 100, 100);
     pl->u.eAnimMode.field_1c = 1;   // neutral
     mo->u.eAnimMode.field_1c = 1;
     D2UnitFindArgStrc arg;
@@ -786,7 +786,7 @@ TEST_CASE("d2common: a range cull collects matching units and grows its array") 
     for (int i = 0; i < 22; ++i) {
         const int nX = i < 20 ? 112 + (i % 8) : 121 + (i - 20);
         aUnits[i] = D2cMakeUnitAt(UNIT_ITEM, nX, 208 + (i / 8));
-        aUnits[i]->u.nUnitGUID = i;
+        aUnits[i]->u.dwId = i;
         Link(i < 20 ? &r.a : &r.b, aUnits[i]);
     }
     D2UnitFindArgStrc arg;
@@ -844,9 +844,9 @@ TEST_CASE("d2common: the collision scans call back for living units under a foot
     D2cTestUnit * pl = D2cMakeUnitAt(UNIT_PLAYER, 110, 210);
     // A monster's size needs monstats2: the unit in room B is a player too.
     D2cTestUnit * mo = D2cMakeUnitAt(UNIT_PLAYER, 125, 210);
-    pl->u.nUnitGUID = 7;
+    pl->u.dwId = 7;
     pl->u.eAnimMode.field_1c = 1;
-    mo->u.nUnitGUID = 8;
+    mo->u.dwId = 8;
     mo->u.eAnimMode.field_1c = 1;
     Link(&r.a, pl);
     Link(&r.b, mo);

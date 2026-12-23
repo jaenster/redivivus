@@ -609,7 +609,7 @@ void __fastcall PlayerSendHoverTextToClient(D2UnitStrc * pUnit, D2ClientStrc * p
       D2Common::Chat::TextCopyHoverMessageString(pHoverText, sPacket.szMessage);
       GAME::SCmd::SendChatStart(pClient, &sPacket);
     } else {
-      GAME::SCmd::SendCmdByteInt(pClient, 0x76, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
+      GAME::SCmd::SendCmdByteInt(pClient, 0x76, !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
     }
 }
 
@@ -1038,7 +1038,7 @@ void __fastcall SendInitUnitPacket(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Cl
         break;
       case UNIT_OBJECT:
       case UNIT_MISSILE:
-      case UNIT_WARP:
+      case UNIT_ROOMTILE:
         return;
     }
 }

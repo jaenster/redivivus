@@ -55,13 +55,13 @@ TEST_CASE("monai: every super unique spawns as superuniques.txt says and fights 
             continue;
         }
         nSpawned++;
-        const uint32_t nBoss = pBoss->nUnitGUID;
+        const uint32_t nBoss = pBoss->dwId;
         // The Class column names the monster.
         CHECK(pBoss->nClassId == pTxt->Class);
         CHECK(IsType(pBoss, eD2MonsterType_ns::MONTYPE_SUPERUNIQUE));
         int nMinions = 0;
         for (D2UnitStrc * p : UnitsOfType(UNIT_MONSTER)) {
-            if (p != pBoss && IsType(p, eD2MonsterType_ns::MONTYPE_MINION) && !tScope.tBefore.count(std::make_pair((int)UNIT_MONSTER, p->nUnitGUID))) {
+            if (p != pBoss && IsType(p, eD2MonsterType_ns::MONTYPE_MINION) && !tScope.tBefore.count(std::make_pair((int)UNIT_MONSTER, p->dwId))) {
                 nMinions++;
             }
         }
@@ -96,7 +96,7 @@ TEST_CASE("monai: the act bosses fight a player at close and middle range") {
             const POINT tAt = Coords(tArena.Player());
             D2UnitStrc * pBoss = D2Game::Monsters::Spawn::SpawnMonster(GetWorld()->pGame, D2Common::Units::UnitGetRoom(tArena.Player()), nClass, tAt.x + nRange, tAt.y, 1);
             REQUIRE(pBoss != nullptr);
-            const uint32_t nBoss = pBoss->nUnitGUID;
+            const uint32_t nBoss = pBoss->dwId;
             int nHurt = 0;
             for (int i = 0; i < 500; i++) {
                 D2UnitStrc * p = FindMonsterOrNull(nBoss);

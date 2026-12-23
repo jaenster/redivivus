@@ -548,7 +548,7 @@ BOOL __fastcall CltStFuncSelectReviveMissileByMonsterSize(D2UnitStrc * pUnit, eD
     }
 
     D2UnitStrc* pCorpse = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
-    if ((pCorpse ? UnitGetType(pCorpse) : UNIT_COUNT) != UNIT_MONSTER) {
+    if ((pCorpse ? UnitGetType(pCorpse) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return 0;
     }
 

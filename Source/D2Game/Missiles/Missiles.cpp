@@ -52,7 +52,7 @@ void __fastcall FillDataMissile(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t
 
     D2Common::Units::Missile::AllocMissileData(pUnit);
     pUnit->eUnitFlags &= ~(UNITFLAG_ISVALIDTARGET | UNITFLAG_TARGETABLE);
-    pUnit->nUnitGUID = dwUnitGUID;
+    pUnit->dwId = dwUnitGUID;
     GAME::Event::ClearTimerList(pGame, pUnit);
     GAME::Event::TriggerImmediate(pGame, pUnit, UNITEVENTCALLBACK_MODECHANGE, 0, 0);
 }

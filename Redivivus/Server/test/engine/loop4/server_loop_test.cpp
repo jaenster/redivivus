@@ -192,7 +192,7 @@ TEST_CASE("loop4 server: SaveAllPlayers stores every player's save and reports e
     CHECK(Clients::GetSaveGameSize(tA.pClient) == tA.Save().size());
     REQUIRE(Clients::GetSaveGame(tB.pClient) != nullptr);
     CHECK(Clients::GetSaveGameSize(tB.pClient) == tB.Save().size());
-    if (pGame->eGameType == GAMETYPE_SINGLEPLAYER) {
+    if (pGame->eGameType == GT_SINGLE_PLAYER) {
         // The ladder callback is skipped for a single-player game.
         CHECK(gtCalls.nLadder == 0);
         return;

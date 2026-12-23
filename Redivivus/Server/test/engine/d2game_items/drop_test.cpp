@@ -28,7 +28,7 @@ std::vector<D2UnitStrc *> GroundGold() {
         tRooms.insert(ppRooms[i]);
     }
     for (ROOM * pRoom : tRooms) {
-        for (D2UnitStrc * pUnit = pRoom ? pRoom->pUnitList : nullptr; pUnit; pUnit = pUnit->pRoomNext) {
+        for (D2UnitStrc * pUnit = pRoom ? pRoom->pUnitList : nullptr; pUnit; pUnit = pUnit->ptRoomNext) {
             if (UnitGetType(pUnit) == UNIT_ITEM && pUnit->nClassId == nGold) {
                 tOut.push_back(pUnit);
             }

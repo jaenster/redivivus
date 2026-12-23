@@ -344,11 +344,11 @@ BOOL __fastcall CltStFuncInitHolyChargeMovement(D2UnitStrc * pUnit, eD2Skills eS
         D2Common::Skills::SetParam1(pSkill, D2Common::Units::GetTypeInline(pTarget));
         D2Common::Skills::SetParam2(pSkill, D2Common::Units::GetGUIDInline(pTarget));
       } else {
-        D2Common::Skills::SetParam1(pSkill, UNIT_COUNT);
+        D2Common::Skills::SetParam1(pSkill, NUM_UNITTYPE);
         D2Common::Skills::SetParam2(pSkill, 0);
       }
     } else {
-      D2Common::Skills::SetParam1(pSkill, UNIT_COUNT);
+      D2Common::Skills::SetParam1(pSkill, NUM_UNITTYPE);
       D2Common::Skills::SetParam2(pSkill, 0);
     }
 
@@ -438,7 +438,7 @@ BOOL __fastcall CltDoFuncPalCharge(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t
       pCurrentTarget = 0;
       eUnitType = D2Common::Skills::GetParam1(pSkill);
       pSavedTarget = D2Common::Skills::GetParam2(pSkill);
-      if (eUnitType != UNIT_COUNT) {
+      if (eUnitType != NUM_UNITTYPE) {
         pCurrentTarget = UNIT::CUnit::UnitGetFromId(pSavedTarget, eUnitType);
       }
       if (nSkillFlags & 1) {

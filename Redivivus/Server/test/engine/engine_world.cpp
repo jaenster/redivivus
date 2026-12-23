@@ -163,11 +163,11 @@ ROOM * PopulatedRoom(::SGAMEDATA * pGame, int32_t eLevel, int32_t * pX, int32_t 
     int nX = 0;
     int nY = 0;
     ROOM * pEntry = Dungeon::SpawnUnit(pGame->pAct[nAct], (eD2LevelId)eLevel, 0, &nX, &nY, 1);
-    if (!pEntry || !pEntry->pRoomEx || !pEntry->pRoomEx->pLevel) {
+    if (!pEntry || !pEntry->pRoomEx || !pEntry->pRoomEx->ptDrlgLevel) {
         return nullptr;
     }
     ROOM * pRoom = nullptr;
-    for (D2RoomExStrc * pRoomEx = pEntry->pRoomEx->pLevel->pRoomExFirst; pRoomEx && !pRoom; pRoomEx = pRoomEx->pRoomExNext) {
+    for (D2RoomExStrc * pRoomEx = pEntry->pRoomEx->ptDrlgLevel->pRoomExFirst; pRoomEx && !pRoom; pRoomEx = pRoomEx->pRoomExNext) {
         if (!((uint32_t)pRoomEx->eRoomExFlags & 0x800000u)) {
             pRoom = Dungeon::InitRoomEx(pRoomEx);
         }
@@ -207,7 +207,7 @@ D2UnitStrc * FindObjectNear(ROOM * pRoom, int32_t nOperateFn) {
         if (!pScan) {
             continue;
         }
-        for (D2UnitStrc * pUnit = pScan->pUnitList; pUnit; pUnit = pUnit->pRoomNext) {
+        for (D2UnitStrc * pUnit = pScan->pUnitList; pUnit; pUnit = pUnit->ptRoomNext) {
             if (UnitGetType(pUnit) != UNIT_OBJECT) {
                 continue;
             }
@@ -228,7 +228,7 @@ std::set<std::pair<int32_t, uint32_t>> GameUnits(::SGAMEDATA * pGame) {
     for (int t = 0; t < 5; t++) {
         for (int i = 0; i < 128; i++) {
             for (D2UnitStrc * p = pGame->pUnitList[t][i]; p; p = p->pListNext) {
-                tUnits.insert(std::make_pair((int32_t)p->eUnitType, (uint32_t)p->nUnitGUID));
+                tUnits.insert(std::make_pair((int32_t)p->eType, (uint32_t)p->dwId));
             }
         }
     }
@@ -238,7 +238,7 @@ std::set<std::pair<int32_t, uint32_t>> GameUnits(::SGAMEDATA * pGame) {
 void FreeUnitsExcept(::SGAMEDATA * pGame, const std::set<std::pair<int32_t, uint32_t>> & tKeep) {
     // A monster frees its inventory with it and a freed unit can free others (its missiles,
     // minions), so each pass looks the units up again.
-    static const int32_t kOrder[5] = {UNIT_MISSILE, UNIT_MONSTER, UNIT_OBJECT, UNIT_WARP, UNIT_ITEM};
+    static const int32_t kOrder[5] = {UNIT_MISSILE, UNIT_MONSTER, UNIT_OBJECT, UNIT_ROOMTILE, UNIT_ITEM};
     for (int nPass = 0; nPass < 4; nPass++) {
         std::vector<std::pair<int32_t, uint32_t>> aNew;
         const std::set<std::pair<int32_t, uint32_t>> tNow = GameUnits(pGame);
@@ -621,7 +621,7 @@ bool PickUpDuringTrade(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc * p
     if (!pGame || !pPlayer || !pItem || UnitGetType(pPlayer) != UNIT_PLAYER) {
         return false;
     }
-    eD2UnitType eType = UNIT_COUNT;
+    eD2UnitType eType = NUM_UNITTYPE;
     uint32_t nGuid = 0;
     const BOOL bInteracting = D2Game::UNIT::SUnit::GetInteractInfo(pPlayer, &eType, &nGuid);
     D2UnitDataPlayerStrc * pData = D2Common::Units::GetPlayerData(pPlayer);

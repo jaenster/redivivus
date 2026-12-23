@@ -214,7 +214,7 @@ TEST_CASE("ai3 regurgitator: a dead monster is walked to, then eaten") {
     ::SGAMEDATA * pGame = f.Game();
     // State 2, corpse farther than 4: a step toward it, nArgs[2] + 1, state 3, think in 8.
     pAi->nArgs[0] = 2;
-    pAi->nArgs[1] = (int)pCorpse->nUnitGUID;
+    pAi->nArgs[1] = (int)pCorpse->dwId;
     pAi->nArgs[2] = 0;
     Think(&AI::ThinkRegurgitator, pGame, pMon, f.Player(), 5, 0);
     CHECK(V(pAi->nArgs[0]) == 3);
@@ -228,7 +228,7 @@ TEST_CASE("ai3 regurgitator: a dead monster is walked to, then eaten") {
     CHECK(V(pAi->nArgs[1]) == 0);
     // State 3 with the corpse: Skill1 cast on it, state 4.
     pAi->nArgs[0] = 3;
-    pAi->nArgs[1] = (int)pCorpse->nUnitGUID;
+    pAi->nArgs[1] = (int)pCorpse->dwId;
     Think(&AI::ThinkRegurgitator, pGame, pMon, f.Player(), 5, 0);
     CHECK(V(pAi->nArgs[0]) == 4);
     f.Free(pMon);
@@ -370,7 +370,7 @@ TEST_CASE("ai3 shadow: the shadow master init takes the owner's skill level and 
     // added if missing and selected left, no right skill.
     const int nSavedGuid = pAi->nOwnerGUIDEx;
     const eD2UnitType eSavedType = pAi->eOwnerTypeEx;
-    pAi->nOwnerGUIDEx = (int)f.Player()->nUnitGUID;
+    pAi->nOwnerGUIDEx = (int)f.Player()->dwId;
     pAi->eOwnerTypeEx = UNIT_PLAYER;
     REQUIRE(D2Game::Ai::AiGeneral::GetOwnerUnit(pMon) == f.Player());
     pAi->nArgs[2] = 9;

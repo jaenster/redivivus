@@ -32,7 +32,7 @@ namespace D2CMP::SRC::LRUCache {
 // 1.14d mac: 00131b2c
 void __fastcall Init(D2LRUCacheStrc * pCache, D2PoolManagerStrc * pMemory, uint32_t dwBufSize, pfnLruFreeEntry pfnFreeEntry, uint32_t nMaxCount) {
     pCache->pAllocator = pMemory;
-    pCache->dwBufSize = dwBufSize;
+    pCache->dwMaxAllocated = dwBufSize;
     pCache->nBytesUsed = 0;
     pCache->pfnFreeEntry = pfnFreeEntry;
     pCache->nMaxCount = nMaxCount;
@@ -174,7 +174,7 @@ static D2LRUCacheNodeStrc * sAllocEntry(D2LRUCacheStrc * pCache, int32_t nEntryS
     if (pCache->nCount == pCache->nMaxCount) {
       return nullptr;
     }
-    if ((uint32_t)(pCache->nBytesUsed + nEntrySize) > pCache->dwBufSize) {
+    if ((uint32_t)(pCache->nBytesUsed + nEntrySize) > pCache->dwMaxAllocated) {
       return nullptr;
     }
 
@@ -291,7 +291,7 @@ void __fastcall FreeAll(D2LRUCacheStrc * pCache) {
 // 1.14d mac: 00131d65
 D2LRUCacheNodeStrc * __fastcall GetOrAlloc(D2LRUCacheStrc * pCache, uint32_t nEntrySize, void * pUserData) {
     void* nAddress;
-    if (!(nEntrySize < pCache->dwBufSize)) {
+    if (!(nEntrySize < pCache->dwMaxAllocated)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x76);
       exit(-1);
     }

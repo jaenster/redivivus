@@ -87,7 +87,7 @@ static int32_t __stdcall sGetDropListEntry(int32_t pDropListBase, int32_t nEntry
 void __fastcall InitDroppedItem(D2UnitStrc * pUnit, ::SGAMEDATA * pGame, int32_t dwUnitGUID, ROOM * dwUnused) {
     uint32_t nItemClassId;
     if (pUnit) {
-      pUnit->nUnitGUID = dwUnitGUID;
+      pUnit->dwId = dwUnitGUID;
       pUnit->eUnitFlags = pUnit->eUnitFlags & ~UNITFLAG_ISVALIDTARGET | UNITFLAG_TARGETABLE;
     }
 
@@ -510,7 +510,7 @@ BOOL __stdcall RollUniqueItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2ItemGen
         // codegen-chosen: one nested test per condition, as the original compiles the scan
         if ((uint16_t)pRecord->version < 100) {
           if (pRecord->aFlagBytes[0] & Fog::BitBuffer::gadwBitMasks[0]) {
-            if (*pnGameType != SGAMETYPE_BNET_HOST || pGame->eGameType != GAMETYPE_SINGLEPLAYER || !(pRecord->aFlagBytes[0] & Fog::BitBuffer::gadwBitMasks[3])) {
+            if (*pnGameType != SGAMETYPE_BNET_HOST || pGame->eGameType != GT_SINGLE_PLAYER || !(pRecord->aFlagBytes[0] & Fog::BitBuffer::gadwBitMasks[3])) {
               if (pItemsTxt->dwCode == pRecord->dwItemCode) {
                 if (!sCheckUniqueBitmask(pGame, nUniqueIdx) || pItemsTxt->bQuest) {
                   D2Common::ITEMS::Items::SetItemDataFileIndex(pUnit, nUniqueIdx);
@@ -1353,7 +1353,7 @@ int __fastcall InitItemBaseStats(::SGAMEDATA * pGame, D2UnitStrc * * ppItem, D2I
       if (pItemsTxt && pItemsTxt->bQuest && pItemsTxt->bQuestDiffCheck) {
         D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatListByStateOrFlagsIfNotExists(*ppItem, STATE_none, 0x40);
         if (!pStatList) {
-          pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(!*ppItem ? nullptr : (*ppItem)->pMemory, 0x40, 0, UNIT_ITEM, !*ppItem ? -1 : (*ppItem)->nUnitGUID);
+          pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(!*ppItem ? nullptr : (*ppItem)->pMemory, 0x40, 0, UNIT_ITEM, !*ppItem ? -1 : (*ppItem)->dwId);
           D2Common::Stats::StatsEx::AttachStatListToUnit(*ppItem, pStatList, 1);
         }
 
@@ -2075,7 +2075,7 @@ void __fastcall FreeUnusedItems(::SGAMEDATA * pGame, int32_t nAct) {
       D2UnitStrc* pUnitNext = pRoomIter->pUnitList;
       while (pUnitNext) {
         pUnit = pUnitNext;
-        pUnitNext = pUnit->pRoomNext;
+        pUnitNext = pUnit->ptRoomNext;
         if (UnitGetType(pUnit) == UNIT_ITEM) {
           nExpireFrame = pUnit->pUnitData.pUnitDataItem->nActionStamp;
           if (nExpireFrame && nExpireFrame <= nGameFrame) {

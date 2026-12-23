@@ -111,7 +111,7 @@ bool CastRow(D2UnitStrc * pPlayer, D2UnitStrc * pCaster, D2UnitStrc * pTarget, i
         }
         D2UnitStrc * p = D2Game::UNIT::SUnit::FindUnitFromTable(Game(), UNIT_MISSILE, k.second);
         if (p) {
-            CHECK(p->nOwnerGUID == pCaster->nUnitGUID);
+            CHECK(p->nOwnerGUID == pCaster->dwId);
         }
     }
     d2game_units::Tick(3);

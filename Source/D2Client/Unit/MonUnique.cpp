@@ -455,9 +455,9 @@ void __fastcall SetResistances(D2UnitStrc * pUnit, int32_t eModifier, int32_t bA
 }
 
 // codegen-chosen: the monster-data and type-flag reads are forced inline and take the unit type through a
-// local that starts at UNIT_COUNT, as the original expands them
+// local that starts at NUM_UNITTYPE, as the original expands them
 static D2_FORCEINLINE int MONUNIQUE_GetUnitTypeOrCount(D2UnitStrc * pUnit) {
-    int nType = UNIT_COUNT;
+    int nType = NUM_UNITTYPE;
     if (pUnit) {
       nType = UnitGetType(pUnit);
     }
@@ -1395,7 +1395,7 @@ void __fastcall BuildUniqueName(D2UnitStrc * pUnit, uint16_t * wszText, int32_t 
 }; D2_STATIC_GUARD(gwMonsterSoundTableSize, "D2Client::UNIT::Monster::BuildUniqueName::gwMonsterSoundTableSize");
 
     *wszText = L'\0';
-    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_MONSTER) {
+    if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return;
     }
 

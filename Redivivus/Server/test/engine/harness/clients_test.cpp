@@ -130,7 +130,7 @@ TEST_CASE("harness: PickUpDuringTrade puts a ground item on the cursor with a tr
     CHECK(SendBytes(tA, {0x13, 0, 0, 0, 0, (uint8_t)nB, (uint8_t)(nB >> 8), (uint8_t)(nB >> 16), (uint8_t)(nB >> 24)}) == 0);
     CHECK(SendBytes(tB, {0x4f, 3, 0, 0, 0, 0, 0}) == 0);
     REQUIRE(TradeState(tA) == 3);
-    eD2UnitType eType = UNIT_COUNT;
+    eD2UnitType eType = NUM_UNITTYPE;
     uint32_t nGuid = 0;
     const BOOL bBusy = D2Game::UNIT::SUnit::GetInteractInfo(tA.pUnit, &eType, &nGuid);
     REQUIRE(bBusy);
@@ -144,7 +144,7 @@ TEST_CASE("harness: PickUpDuringTrade puts a ground item on the cursor with a tr
     // PickToCursor sets the cursor mode (4) on the item.
     CHECK(UnitGetMode(pItem) == 4);
     CHECK(TradeState(tA) == 3);
-    eD2UnitType eAfter = UNIT_COUNT;
+    eD2UnitType eAfter = NUM_UNITTYPE;
     uint32_t nAfter = 0;
     CHECK(D2Game::UNIT::SUnit::GetInteractInfo(tA.pUnit, &eAfter, &nAfter) == bBusy);
     CHECK(eAfter == eType);

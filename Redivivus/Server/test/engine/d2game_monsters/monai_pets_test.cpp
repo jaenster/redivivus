@@ -117,7 +117,7 @@ TEST_CASE("monai: each summon skill makes its skills.txt monster as the caster's
         REQUIRE(tNew.size() >= 1);
         // skills.txt summon names the monster; the owner's pet list files it under the skill's pettype.
         CHECK(tNew[0]->nClassId == (int)SkillTxt(t.nSkill)->summon);
-        CHECK(D2Game::PLAYER::PlayerPets::GetOwnersPetType(tArena.Player(), (int32_t)tNew[0]->nUnitGUID) == SkillTxt(t.nSkill)->pettype);
+        CHECK(D2Game::PLAYER::PlayerPets::GetOwnersPetType(tArena.Player(), (int32_t)tNew[0]->dwId) == SkillTxt(t.nSkill)->pettype);
     }
 }
 
@@ -140,7 +140,7 @@ std::vector<uint32_t> SummonAll(Arena & tArena, bool bFightersOnly) {
                 bOld = bOld || p == q;
             }
             if (!bOld) {
-                tGuids.push_back(p->nUnitGUID);
+                tGuids.push_back(p->dwId);
             }
         }
     }
@@ -168,7 +168,7 @@ TEST_CASE("monai: a second summon of a one-pet type replaces the first") {
     REQUIRE(D2Game::SKILLS::SkillNec::SrvDoFuncSummonGolem(GetWorld()->pGame, tArena.Player(), (eD2Skills)75, 3));
     std::vector<D2UnitStrc *> tPets = PetsOf(tArena.Player());
     REQUIRE(tPets.size() == 1);
-    const uint32_t nClay = tPets[0]->nUnitGUID;
+    const uint32_t nClay = tPets[0]->dwId;
     CHECK(Alive(tPets[0]));
     AimAt(tArena.Player(), -2);
     REQUIRE(D2Game::SKILLS::SkillNec::SrvDoFuncSummonGolem(GetWorld()->pGame, tArena.Player(), (eD2Skills)94, 3));
@@ -284,7 +284,7 @@ TEST_CASE("monai: each fighting summon attacks a hostile monster beside its owne
         for (D2UnitStrc * p : PetsOf(tArena.Player())) {
             D2Common::Seed::InitSeedParam666(&p->sSeed, (int32_t)(0x8900 + t.nSkill));
         }
-        const uint32_t nFoe = pFoe->nUnitGUID;
+        const uint32_t nFoe = pFoe->dwId;
         int nLost = 0;
         for (int i = 0; i < 400; i++) {
             tArena.Run(1);
@@ -323,7 +323,7 @@ TEST_CASE("monai: each assassin trap set beside a hostile monster damages it") {
         D2UnitStrc * pFoe = D2Game::Monsters::Spawn::SpawnMonster(GetWorld()->pGame, D2Common::Units::UnitGetRoom(tArena.Player()), 2, tAt.x + 4, tAt.y, 1);
         REQUIRE(pFoe != nullptr);
         MakeSturdy(pFoe);
-        const uint32_t nFoe = pFoe->nUnitGUID;
+        const uint32_t nFoe = pFoe->dwId;
         // The blade sentinel bounces between its caster and the cursor, so the cursor lies past the foe.
         AimAt(tArena.Player(), 6);
         Learn(tArena.Player(), t.nSkill, 10);

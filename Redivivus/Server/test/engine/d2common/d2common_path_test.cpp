@@ -29,7 +29,7 @@ struct PathFixture {
 // A zeroed unit of a type, for a path's owner.
 struct UnitFixture {
     D2UnitStrc * p;
-    explicit UnitFixture(eD2UnitType eType) : p((D2UnitStrc *)calloc(1, sizeof(D2UnitStrc))) { p->eUnitType = eType; }
+    explicit UnitFixture(eD2UnitType eType) : p((D2UnitStrc *)calloc(1, sizeof(D2UnitStrc))) { p->eType = eType; }
     ~UnitFixture() { free(p); }
 };
 
@@ -305,10 +305,10 @@ TEST_CASE("d2common: dynamic path flags, coordinates and targets read back") {
 
     // The target unit keeps its type and GUID; SetSP1 drops it.
     UnitFixture target(UNIT_MONSTER);
-    target.p->nUnitGUID = 0x1234;
+    target.p->dwId = 0x1234;
     DynPath::SetTarget(p, target.p);
     CHECK(DynPath::GetTargetUnit(p) == target.p);
-    eD2UnitType eType = UNIT_COUNT;
+    eD2UnitType eType = NUM_UNITTYPE;
     int nGUID = 0;
     DynPath::GetTargetTypeAndGUID(p, &eType, &nGUID);
     CHECK(eType == UNIT_MONSTER);
@@ -435,12 +435,12 @@ TEST_CASE("d2common: every turn between two directions ends on the goal") {
 TEST_CASE("d2common: items and objects face a new direction at once, frozen missiles not at all") {
     PathFixture f;
     UnitFixture item(UNIT_ITEM);
-    f.p->pOwner = item.p;
+    f.p->hUnit = item.p;
     DynPath::SetNewDirection(f.p, 40);
     CHECK(DynPath::GetDirection(f.p) == 40);
 
     UnitFixture missile(UNIT_MISSILE);
-    f.p->pOwner = missile.p;
+    f.p->hUnit = missile.p;
     DynPath::SetNewDirection(f.p, 12);
     CHECK(DynPath::GetDirection(f.p) == 12);
     f.p->nFlags |= 0x40;
@@ -453,7 +453,7 @@ TEST_CASE("d2common: SetPathType merges the type's flags and saves the previous 
     PathFixture f;
     UnitFixture monster(UNIT_MONSTER);
     D2DynamicPathStrc * p = f.p;
-    p->pOwner = monster.p;
+    p->hUnit = monster.p;
     p->nFlags = 0xff | 0x80000;   // bits outside 0x0007ff00 survive
 
     DynPath::SetPathType(p, 7);
@@ -489,7 +489,7 @@ TEST_CASE("d2common: SetPathType merges the type's flags and saves the previous 
 TEST_CASE("d2common: a player's path restores to type 7") {
     PathFixture f;
     UnitFixture player(UNIT_PLAYER);
-    f.p->pOwner = player.p;
+    f.p->hUnit = player.p;
     DynPath::SetPathType(f.p, 13);
     CHECK(DynPath::GetPathType(f.p) == 13);
     DynPath::RestoreVelocityAndPathType(f.p);

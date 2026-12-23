@@ -46,7 +46,7 @@ typedef int (__stdcall *fpD2WinEditBoxFilter)(::D2WinEditBox * pEditBox, int nTe
 #endif
 
 static FORMS_PredefinedFormStrc gtFormProfileCloseButton = { // 1.14d: 0070e920
-    /* .neD2FormType = */ FORM_Button,
+    /* .neD2FormType = */ D2WIN_BUTTON,
     /* .aParams = */ { 0x1b1, 0x1b1, 0x60, 0x20 },
     /* .nExtraParam = */ 0x0,
     /* .nLabelAsLocaleStringId = */ 0x13ef,
@@ -57,7 +57,7 @@ static FORMS_PredefinedFormStrc gtFormProfileCloseButton = { // 1.14d: 0070e920
     /* .nFlagsOrType = */ 0x0
 }; D2_STATIC_GUARD(gtFormProfileCloseButton, "gtFormProfileCloseButton");
 static FORMS_PredefinedFormStrc gtFormProfileOkButton = { // 1.14d: 0070e950
-    /* .neD2FormType = */ FORM_Button,
+    /* .neD2FormType = */ D2WIN_BUTTON,
     /* .aParams = */ { 0x29f, 0x1b1, 0x60, 0x20 },
     /* .nExtraParam = */ 0x0,
     /* .nLabelAsLocaleStringId = */ 0x13ee,
@@ -68,7 +68,7 @@ static FORMS_PredefinedFormStrc gtFormProfileOkButton = { // 1.14d: 0070e950
     /* .nFlagsOrType = */ 0x0
 }; D2_STATIC_GUARD(gtFormProfileOkButton, "gtFormProfileOkButton");
 static FORMS_PredefinedFormStrc gtFormProfileLadderButton = { // 1.14d: 0070e980
-    /* .neD2FormType = */ FORM_Button,
+    /* .neD2FormType = */ D2WIN_BUTTON,
     /* .aParams = */ { 0x228, 0x1b1, 0x60, 0x20 },
     /* .nExtraParam = */ 0x0,
     /* .nLabelAsLocaleStringId = */ 0x14c3,
@@ -760,7 +760,7 @@ int __stdcall PollMCPJoinD2GSPump(int nFrameIndex) {
     return 1;
 }
 
-// OnPress handler of the wait-in-line dialog button (form record 0070eb30, FORM_Button, string 0x13ef, created by UIMenuWaitInLine): restores the lobby buttons (UpdateButtonVisibility), sends MCP 0x13 CancelGameCreate (CancelGameCreate) and destroys the create-game/wait forms (UpdateGameListFilter); returns 1.
+// OnPress handler of the wait-in-line dialog button (form record 0070eb30, D2WIN_BUTTON, string 0x13ef, created by UIMenuWaitInLine): restores the lobby buttons (UpdateButtonVisibility), sends MCP 0x13 CancelGameCreate (CancelGameCreate) and destroys the create-game/wait forms (UpdateGameListFilter); returns 1.
 // Provenance: 1.14d asm 004438c0..004438d4, RET 4.
 // 1.14d mac: 002da41e
 BOOL __stdcall OnPressWaitInLineCancel(D2ControlMsg * pControlMsg) {
@@ -897,13 +897,13 @@ int __stdcall ProcessGameListEntry(D2ControlStrc * pControl) {
 }
 
 // OnPress handler that does nothing and returns 1.
-// Provenance: asm 00443c10 (MOV EAX,1; RET 4); fpOnPressCallback of the four 15x16 FORM_Button records 0070d7e0, 0070d810, 0070d840, 0070d870 (gaPredefinedForms_b).
+// Provenance: asm 00443c10 (MOV EAX,1; RET 4); fpOnPressCallback of the four 15x16 D2WIN_BUTTON records 0070d7e0, 0070d810, 0070d840, 0070d870 (gaPredefinedForms_b).
 // 1.14d mac: 002dab20
 BOOL __stdcall OnPressNoAction(D2ControlMsg * pControlMsg) {
     return 1;
 }
 
-// OnPress handler of the create-game Normal difficulty button gUIGameListDifficultyNormalButton (FORM_Button, toggle flag 0x2): presses it and releases the Nightmare and Hell buttons with SetPressed, then sets CreateGameDifflevel and D2IniData_multiplayer->nDifficulty (+0x210) to 0; returns 1.
+// OnPress handler of the create-game Normal difficulty button gUIGameListDifficultyNormalButton (D2WIN_BUTTON, toggle flag 0x2): presses it and releases the Nightmare and Hell buttons with SetPressed, then sets CreateGameDifflevel and D2IniData_multiplayer->nDifficulty (+0x210) to 0; returns 1.
 // Provenance: asm 00443c20..00443c62 (RET 4); fpOnPressCallback of form record 0070dd50, which had no function.
 // 1.14d mac: 002dab2a
 BOOL __stdcall OnPressDifficultyNormal(D2ControlMsg * pControlMsg) {
@@ -915,7 +915,7 @@ BOOL __stdcall OnPressDifficultyNormal(D2ControlMsg * pControlMsg) {
     return 1;
 }
 
-// OnPress handler of the create-game Nightmare difficulty button gUIGameListDifficultyNightmareButton (FORM_Button, toggle flag 0x2): presses it and releases the Normal and Hell buttons with SetPressed, then sets CreateGameDifflevel and D2IniData_multiplayer->nDifficulty (+0x210) to 1; returns 1.
+// OnPress handler of the create-game Nightmare difficulty button gUIGameListDifficultyNightmareButton (D2WIN_BUTTON, toggle flag 0x2): presses it and releases the Normal and Hell buttons with SetPressed, then sets CreateGameDifflevel and D2IniData_multiplayer->nDifficulty (+0x210) to 1; returns 1.
 // Provenance: asm 00443c70..00443cb5 (RET 4); fpOnPressCallback of form record 0070dd80, which had no function.
 // 1.14d mac: 002dab9d
 BOOL __stdcall OnPressDifficultyNightmare(D2ControlMsg * pControlMsg) {
@@ -927,7 +927,7 @@ BOOL __stdcall OnPressDifficultyNightmare(D2ControlMsg * pControlMsg) {
     return 1;
 }
 
-// OnPress handler of the create-game Hell difficulty button gUIGameListDifficultyHellButton (FORM_Button, toggle flag 0x2): presses it and releases the Normal and Nightmare buttons with SetPressed, then sets CreateGameDifflevel and D2IniData_multiplayer->nDifficulty (+0x210) to 2; returns 1.
+// OnPress handler of the create-game Hell difficulty button gUIGameListDifficultyHellButton (D2WIN_BUTTON, toggle flag 0x2): presses it and releases the Normal and Nightmare buttons with SetPressed, then sets CreateGameDifflevel and D2IniData_multiplayer->nDifficulty (+0x210) to 2; returns 1.
 // Provenance: asm 00443cc0..00443d05 (RET 4); fpOnPressCallback of form record 0070ddb0, which had no function.
 // 1.14d mac: 002dac10
 BOOL __stdcall OnPressDifficultyHell(D2ControlMsg * pControlMsg) {
@@ -953,7 +953,7 @@ static void __stdcall sSetProfileUser(int nHardcoreFlag, int nExpansionFlag, cha
 void __stdcall UIMenuPlayerProfileLabels() {
     // Static local variables (originally global data)
     static FORMS_PredefinedFormStrc gtFormProfileCharacterName = { // 1.14d: 0070e860
-    /* .neD2FormType = */ FORM_TextBox,
+    /* .neD2FormType = */ D2WIN_TEXTBOX,
     /* .aParams = */ { 0x1a9, 0x81, 0xd9, 0xc },
     /* .nExtraParam = */ 0x0,
     /* .nLabelAsLocaleStringId = */ 0x0,
@@ -964,7 +964,7 @@ void __stdcall UIMenuPlayerProfileLabels() {
     /* .nFlagsOrType = */ 0x0
 }; D2_STATIC_GUARD(gtFormProfileCharacterName, "D2Multi::OOGUtilities::UIMenuPlayerProfileLabels::gtFormProfileCharacterName");
     static FORMS_PredefinedFormStrc gtFormProfileCharacterLevel = { // 1.14d: 0070e890
-    /* .neD2FormType = */ FORM_TextBox,
+    /* .neD2FormType = */ D2WIN_TEXTBOX,
     /* .aParams = */ { 0x2bc, 0x81, 0xd9, 0xc },
     /* .nExtraParam = */ 0x0,
     /* .nLabelAsLocaleStringId = */ 0x0,
@@ -975,7 +975,7 @@ void __stdcall UIMenuPlayerProfileLabels() {
     /* .nFlagsOrType = */ 0x0
 }; D2_STATIC_GUARD(gtFormProfileCharacterLevel, "D2Multi::OOGUtilities::UIMenuPlayerProfileLabels::gtFormProfileCharacterLevel");
     static FORMS_PredefinedFormStrc gtFormProfileCharacterClass = { // 1.14d: 0070e8c0
-    /* .neD2FormType = */ FORM_TextBox,
+    /* .neD2FormType = */ D2WIN_TEXTBOX,
     /* .aParams = */ { 0x1a9, 0xb4, 0xd9, 0xc },
     /* .nExtraParam = */ 0x0,
     /* .nLabelAsLocaleStringId = */ 0x0,
@@ -986,7 +986,7 @@ void __stdcall UIMenuPlayerProfileLabels() {
     /* .nFlagsOrType = */ 0x0
 }; D2_STATIC_GUARD(gtFormProfileCharacterClass, "D2Multi::OOGUtilities::UIMenuPlayerProfileLabels::gtFormProfileCharacterClass");
     static FORMS_PredefinedFormStrc gtFormProfileExperience = { // 1.14d: 0070e8f0
-    /* .neD2FormType = */ FORM_TextBox,
+    /* .neD2FormType = */ D2WIN_TEXTBOX,
     /* .aParams = */ { 0x1a9, 0xe6, 0xd9, 0xc },
     /* .nExtraParam = */ 0x0,
     /* .nLabelAsLocaleStringId = */ 0x0,
@@ -997,7 +997,7 @@ void __stdcall UIMenuPlayerProfileLabels() {
     /* .nFlagsOrType = */ 0x0
 }; D2_STATIC_GUARD(gtFormProfileExperience, "D2Multi::OOGUtilities::UIMenuPlayerProfileLabels::gtFormProfileExperience");
     static FORMS_PredefinedFormStrc gtFormProfilePlaytime = { // 1.14d: 0070e9b0
-    /* .neD2FormType = */ FORM_TextBox,
+    /* .neD2FormType = */ D2WIN_TEXTBOX,
     /* .aParams = */ { 0x190, 0x70, 0x190, 0x16 },
     /* .nExtraParam = */ 0x0,
     /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1126,7 +1126,7 @@ BOOL __stdcall OnPressProfileOK(D2ControlMsg * pControlMsg) {
 int __stdcall UIMenuDialogWindowChatCommands() {
     // Static local variables (originally global data)
     static FORMS_PredefinedFormStrc gtFormChatCommandsBackground = { // 1.14d: 0070e9e0
-    /* .neD2FormType = */ FORM_Image,
+    /* .neD2FormType = */ D2WIN_IMAGE,
     /* .aParams = */ { 0x19f, 0x1bf, 0x175, 0x175 },
     /* .nExtraParam = */ 0x0,
     /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1137,7 +1137,7 @@ int __stdcall UIMenuDialogWindowChatCommands() {
     /* .nFlagsOrType = */ 0x0
 }; D2_STATIC_GUARD(gtFormChatCommandsBackground, "D2Multi::OOGUtilities::UIMenuDialogWindowChatCommands::gtFormChatCommandsBackground");
     static FORMS_PredefinedFormStrc gtFormChatCommandsTitle = { // 1.14d: 0070ea10
-    /* .neD2FormType = */ FORM_TextBox,
+    /* .neD2FormType = */ D2WIN_TEXTBOX,
     /* .aParams = */ { 0x190, 0x70, 0x190, 0x16 },
     /* .nExtraParam = */ 0x0,
     /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1148,7 +1148,7 @@ int __stdcall UIMenuDialogWindowChatCommands() {
     /* .nFlagsOrType = */ 0x2
 }; D2_STATIC_GUARD(gtFormChatCommandsTitle, "D2Multi::OOGUtilities::UIMenuDialogWindowChatCommands::gtFormChatCommandsTitle");
     static FORMS_PredefinedFormStrc gtFormChatCommandsText = { // 1.14d: 0070ea40
-    /* .neD2FormType = */ FORM_TextBox,
+    /* .neD2FormType = */ D2WIN_TEXTBOX,
     /* .aParams = */ { 0x1bf, 0x18e, 0x122, 0x10d },
     /* .nExtraParam = */ 0x0,
     /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1159,7 +1159,7 @@ int __stdcall UIMenuDialogWindowChatCommands() {
     /* .nFlagsOrType = */ 0x4
 }; D2_STATIC_GUARD(gtFormChatCommandsText, "D2Multi::OOGUtilities::UIMenuDialogWindowChatCommands::gtFormChatCommandsText");
     static FORMS_PredefinedFormStrc gtFormChatCommandsOkButton = { // 1.14d: 0070ea70
-    /* .neD2FormType = */ FORM_Button,
+    /* .neD2FormType = */ D2WIN_BUTTON,
     /* .aParams = */ { 0x29f, 0x1b1, 0x60, 0x20 },
     /* .nExtraParam = */ 0xd,
     /* .nLabelAsLocaleStringId = */ 0x13ee,
@@ -1663,7 +1663,7 @@ void __stdcall LoadLevelRestrictionSetting() {
 void __stdcall UIMenuWaitInLine() {
     // Static local variables (originally global data)
     static FORMS_PredefinedFormStrc gtFormCreateGameDlgTitle = { // 1.14d: 0070eaa0
-    /* .neD2FormType = */ FORM_TextBox,
+    /* .neD2FormType = */ D2WIN_TEXTBOX,
     /* .aParams = */ { 0x1f0, 0x79, 0xc8, 0x16 },
     /* .nExtraParam = */ 0x0,
     /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1674,7 +1674,7 @@ void __stdcall UIMenuWaitInLine() {
     /* .nFlagsOrType = */ 0x2
 }; D2_STATIC_GUARD(gtFormCreateGameDlgTitle, "D2Multi::OOGUtilities::UIMenuWaitInLine::gtFormCreateGameDlgTitle");
     static FORMS_PredefinedFormStrc gtFormCreateGameWaitMessage = { // 1.14d: 0070ead0
-    /* .neD2FormType = */ FORM_TextBox,
+    /* .neD2FormType = */ D2WIN_TEXTBOX,
     /* .aParams = */ { 0x1ab, 0xea, 0x12c, 0x64 },
     /* .nExtraParam = */ 0x0,
     /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1685,7 +1685,7 @@ void __stdcall UIMenuWaitInLine() {
     /* .nFlagsOrType = */ 0x0
 }; D2_STATIC_GUARD(gtFormCreateGameWaitMessage, "D2Multi::OOGUtilities::UIMenuWaitInLine::gtFormCreateGameWaitMessage");
     static FORMS_PredefinedFormStrc gtFormWaitInLineCancelButton = { // 1.14d: 0070eb30
-    /* .neD2FormType = */ FORM_Button,
+    /* .neD2FormType = */ D2WIN_BUTTON,
     /* .aParams = */ { 0x1b1, 0x1b1, 0x60, 0x20 },
     /* .nExtraParam = */ 0xd,
     /* .nLabelAsLocaleStringId = */ 0x13ef,
@@ -1696,7 +1696,7 @@ void __stdcall UIMenuWaitInLine() {
     /* .nFlagsOrType = */ 0x0
 }; D2_STATIC_GUARD(gtFormWaitInLineCancelButton, "D2Multi::OOGUtilities::UIMenuWaitInLine::gtFormWaitInLineCancelButton");
     static FORMS_PredefinedFormStrc gtFormWaitInLineRefreshTimer = { // 1.14d: 0070eb60
-    /* .neD2FormType = */ FORM_Timer,
+    /* .neD2FormType = */ D2WIN_TIMER,
     /* .aParams = */ { 0x2, 0x0, 0x0, 0x0 },
     /* .nExtraParam = */ 0x0,
     /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1752,7 +1752,7 @@ void __stdcall UIMenuWaitInLine() {
     ChatDlg::LauncherSetGameListCacheActive(0);
 }
 
-// Callback of the FORM_Timer record 0070eb60 (created by UIMenuWaitInLine): destroys all chat forms (FreeAllForms) and rebuilds the wait-in-line dialog (UIMenuWaitInLine), refreshing the queue position; returns 1.
+// Callback of the D2WIN_TIMER record 0070eb60 (created by UIMenuWaitInLine): destroys all chat forms (FreeAllForms) and rebuilds the wait-in-line dialog (UIMenuWaitInLine), refreshing the queue position; returns 1.
 // Provenance: 1.14d asm 00445530..0044553f, RET 4.
 BOOL __stdcall OnTimerRefreshWaitInLine(D2ControlMsg * pControlMsg) {
     ChatDlg::FreeAllForms();
@@ -1760,7 +1760,7 @@ BOOL __stdcall OnTimerRefreshWaitInLine(D2ControlMsg * pControlMsg) {
     return 1;
 }
 
-// OnPress handler of the create-game level-restriction checkbox gUIGameListLevelRestrictionCheckbox (FORM_Button, toggle flag 0x2). Same body as UpdateLevelRestrictionControls: checked makes gUILevelRestrictionEditBox and gUIGameListLevelRestrictionUp/DownButton visible and active and gUIGameListLevelRestrictionInactiveImage/InactiveArrowButton inactive, unchecked the reverse; re-sets string 0x148b on gUIGameListLevelRestrictionLabel and 0x148c ("Levels") on gUIGameListLevelRestrictionLevelsLabel (alignment 4 checked, 5 unchecked), then calls RefreshGameList; returns 1.
+// OnPress handler of the create-game level-restriction checkbox gUIGameListLevelRestrictionCheckbox (D2WIN_BUTTON, toggle flag 0x2). Same body as UpdateLevelRestrictionControls: checked makes gUILevelRestrictionEditBox and gUIGameListLevelRestrictionUp/DownButton visible and active and gUIGameListLevelRestrictionInactiveImage/InactiveArrowButton inactive, unchecked the reverse; re-sets string 0x148b on gUIGameListLevelRestrictionLabel and 0x148c ("Levels") on gUIGameListLevelRestrictionLevelsLabel (alignment 4 checked, 5 unchecked), then calls RefreshGameList; returns 1.
 // Provenance: asm 00445550..00445691 (RET 4); fpOnPressCallback of form record 0070dcf0, created at 00446240 and stored in 00798c40.
 // 1.14d mac: 002d9dc8
 BOOL __stdcall OnPressLevelRestrictionCheckbox(D2ControlMsg * pControlMsg) {
@@ -1937,7 +1937,7 @@ BOOL __stdcall MCPPrepareGameCreatePacket(D2ControlStrc * pControl) {
 void __fastcall CreateEditProfileDialog(char * szCharacterName, int nHardcoreFlag, int nExpansionFlag) {
     // Static local variables (originally global data)
     static FORMS_PredefinedFormStrc gtFormProfileEditBackground = { // 1.14d: 0070e680
-    /* .neD2FormType = */ FORM_Image,
+    /* .neD2FormType = */ D2WIN_IMAGE,
     /* .aParams = */ { 0x19f, 0x1bf, 0x175, 0x175 },
     /* .nExtraParam = */ 0x0,
     /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1948,7 +1948,7 @@ void __fastcall CreateEditProfileDialog(char * szCharacterName, int nHardcoreFla
     /* .nFlagsOrType = */ 0x0
 }; D2_STATIC_GUARD(gtFormProfileEditBackground, "D2Multi::OOGUtilities::CreateEditProfileDialog::gtFormProfileEditBackground");
     static FORMS_PredefinedFormStrc gtFormProfileEditAccountName = { // 1.14d: 0070e6b0
-    /* .neD2FormType = */ FORM_TextBox,
+    /* .neD2FormType = */ D2WIN_TEXTBOX,
     /* .aParams = */ { 0x1b0, 0x93, 0x9b, 0xc },
     /* .nExtraParam = */ 0x0,
     /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1959,7 +1959,7 @@ void __fastcall CreateEditProfileDialog(char * szCharacterName, int nHardcoreFla
     /* .nFlagsOrType = */ 0x0
 }; D2_STATIC_GUARD(gtFormProfileEditAccountName, "D2Multi::OOGUtilities::CreateEditProfileDialog::gtFormProfileEditAccountName");
     static FORMS_PredefinedFormStrc gtFormProfileEditSex = { // 1.14d: 0070e6e0
-    /* .neD2FormType = */ FORM_EditBox,
+    /* .neD2FormType = */ D2WIN_EDITBOX,
     /* .aParams = */ { 0x2c3, 0x9b, 0x37, 0x14 },
     /* .nExtraParam = */ 0x0,
     /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1970,7 +1970,7 @@ void __fastcall CreateEditProfileDialog(char * szCharacterName, int nHardcoreFla
     /* .nFlagsOrType = */ 0x0
 }; D2_STATIC_GUARD(gtFormProfileEditSex, "D2Multi::OOGUtilities::CreateEditProfileDialog::gtFormProfileEditSex");
     static FORMS_PredefinedFormStrc gtFormProfileEditLocation = { // 1.14d: 0070e710
-    /* .neD2FormType = */ FORM_EditBox,
+    /* .neD2FormType = */ D2WIN_EDITBOX,
     /* .aParams = */ { 0x1b0, 0xcf, 0x103, 0x14 },
     /* .nExtraParam = */ 0x0,
     /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1981,7 +1981,7 @@ void __fastcall CreateEditProfileDialog(char * szCharacterName, int nHardcoreFla
     /* .nFlagsOrType = */ 0x0
 }; D2_STATIC_GUARD(gtFormProfileEditLocation, "D2Multi::OOGUtilities::CreateEditProfileDialog::gtFormProfileEditLocation");
     static FORMS_PredefinedFormStrc gtFormProfileEditDescription = { // 1.14d: 0070e740
-    /* .neD2FormType = */ FORM_EditBox,
+    /* .neD2FormType = */ D2WIN_EDITBOX,
     /* .aParams = */ { 0x1b0, 0x183, 0x147, 0x96 },
     /* .nExtraParam = */ 0x0,
     /* .nLabelAsLocaleStringId = */ 0x0,
@@ -2046,7 +2046,7 @@ void __fastcall CreateEditProfileDialog(char * szCharacterName, int nHardcoreFla
 void __fastcall CreateViewProfileDialog(char * szUserName, char * szCharacterName, int nHardcoreFlag, int nExpansionFlag) {
     // Static local variables (originally global data)
     static FORMS_PredefinedFormStrc gtFormProfileViewBackground = { // 1.14d: 0070e770
-    /* .neD2FormType = */ FORM_Image,
+    /* .neD2FormType = */ D2WIN_IMAGE,
     /* .aParams = */ { 0x19f, 0x1bf, 0x175, 0x175 },
     /* .nExtraParam = */ 0x0,
     /* .nLabelAsLocaleStringId = */ 0x0,
@@ -2057,7 +2057,7 @@ void __fastcall CreateViewProfileDialog(char * szUserName, char * szCharacterNam
     /* .nFlagsOrType = */ 0x0
 }; D2_STATIC_GUARD(gtFormProfileViewBackground, "D2Multi::OOGUtilities::CreateViewProfileDialog::gtFormProfileViewBackground");
     static FORMS_PredefinedFormStrc gtFormProfileViewAccountName = { // 1.14d: 0070e7a0
-    /* .neD2FormType = */ FORM_TextBox,
+    /* .neD2FormType = */ D2WIN_TEXTBOX,
     /* .aParams = */ { 0x1b0, 0x93, 0x9b, 0xc },
     /* .nExtraParam = */ 0x0,
     /* .nLabelAsLocaleStringId = */ 0x0,
@@ -2068,7 +2068,7 @@ void __fastcall CreateViewProfileDialog(char * szUserName, char * szCharacterNam
     /* .nFlagsOrType = */ 0x0
 }; D2_STATIC_GUARD(gtFormProfileViewAccountName, "D2Multi::OOGUtilities::CreateViewProfileDialog::gtFormProfileViewAccountName");
     static FORMS_PredefinedFormStrc gtFormProfileViewSex = { // 1.14d: 0070e7d0
-    /* .neD2FormType = */ FORM_TextBox,
+    /* .neD2FormType = */ D2WIN_TEXTBOX,
     /* .aParams = */ { 0x2c3, 0x93, 0x37, 0xc },
     /* .nExtraParam = */ 0x0,
     /* .nLabelAsLocaleStringId = */ 0x0,
@@ -2079,7 +2079,7 @@ void __fastcall CreateViewProfileDialog(char * szUserName, char * szCharacterNam
     /* .nFlagsOrType = */ 0x22
 }; D2_STATIC_GUARD(gtFormProfileViewSex, "D2Multi::OOGUtilities::CreateViewProfileDialog::gtFormProfileViewSex");
     static FORMS_PredefinedFormStrc gtFormProfileViewLocation = { // 1.14d: 0070e800
-    /* .neD2FormType = */ FORM_TextBox,
+    /* .neD2FormType = */ D2WIN_TEXTBOX,
     /* .aParams = */ { 0x1b0, 0xc7, 0x103, 0xc },
     /* .nExtraParam = */ 0x0,
     /* .nLabelAsLocaleStringId = */ 0x0,
@@ -2090,7 +2090,7 @@ void __fastcall CreateViewProfileDialog(char * szUserName, char * szCharacterNam
     /* .nFlagsOrType = */ 0x20
 }; D2_STATIC_GUARD(gtFormProfileViewLocation, "D2Multi::OOGUtilities::CreateViewProfileDialog::gtFormProfileViewLocation");
     static FORMS_PredefinedFormStrc gtFormProfileViewDescription = { // 1.14d: 0070e830
-    /* .neD2FormType = */ FORM_TextBox,
+    /* .neD2FormType = */ D2WIN_TEXTBOX,
     /* .aParams = */ { 0x1b0, 0x183, 0x147, 0x96 },
     /* .nExtraParam = */ 0x0,
     /* .nLabelAsLocaleStringId = */ 0x0,

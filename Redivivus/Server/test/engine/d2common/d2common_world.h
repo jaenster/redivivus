@@ -167,7 +167,7 @@ inline std::set<std::pair<int, uint32_t>> D2cAllUnits() {
     for (int t = 0; t < 5; t++) {
         for (int i = 0; i < 128; i++) {
             for (D2UnitStrc * p = pGame->pUnitList[t][i]; p; p = p->pListNext) {
-                tUnits.insert(std::make_pair((int)p->eUnitType, p->nUnitGUID));
+                tUnits.insert(std::make_pair((int)p->eType, p->dwId));
             }
         }
     }

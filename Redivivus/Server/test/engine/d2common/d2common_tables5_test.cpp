@@ -423,7 +423,7 @@ TEST_CASE("d2common: class names into an empty buffer") {
     memset(sz, 'x', sizeof(sz));
     D2UnitStrc u;
     memset(&u, 0, sizeof(u));
-    u.eUnitType = UNIT_MISSILE;
+    u.eType = UNIT_MISSILE;
     u.nClassId = 7;
     CHECK(DT::GetUnitClassIdToName(&u, sz, 0) == sz);
     CHECK(sz[0] == '\0');

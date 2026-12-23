@@ -646,7 +646,7 @@ void __fastcall TimerCallbackMephistoApproach(D2QuestDataStrc * pQuestData, D2Un
         return;
       }
 
-      for (D2UnitStrc* pRoomUnit = D2Common::Units::UnitGetRoom(pUnit)->pUnitList; pRoomUnit; pRoomUnit = pRoomUnit->pRoomNext) {
+      for (D2UnitStrc* pRoomUnit = D2Common::Units::UnitGetRoom(pUnit)->pUnitList; pRoomUnit; pRoomUnit = pRoomUnit->ptRoomNext) {
         if (D2Common::Units::GetTypeInline(pRoomUnit) != UNIT_PLAYER) {
           continue;
         }

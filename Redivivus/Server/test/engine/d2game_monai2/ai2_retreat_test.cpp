@@ -56,7 +56,7 @@ TEST_CASE("ai2 retreat: a baboon in retreat counts its ticks down, clearing its 
             if (!p) {
                 continue;
             }
-            const uint32_t nGuid = p->nUnitGUID;
+            const uint32_t nGuid = p->dwId;
             D2AiGeneralStrc * pAi = AiOf(p);
             REQUIRE(V(pAi->fpFunction) == &AI::ThinkBaboon);
             const int nRegen = Stat(p, UNITSTAT_hpregen);
@@ -93,7 +93,7 @@ TEST_CASE("ai2 retreat: a wounded baboon under attack may start a retreat with a
     REQUIRE(f.Ok());
     D2UnitStrc * p = f.SpawnInReach(48, 0x3520);
     REQUIRE(p != nullptr);
-    const uint32_t nGuid = p->nUnitGUID;
+    const uint32_t nGuid = p->dwId;
     bool bRetreat = false;
     for (int i = 0; i < 600 && !bRetreat; i++) {
         p = FindMonster(nGuid);
@@ -126,7 +126,7 @@ TEST_CASE("ai2 retreat: Mephisto far from his target closes in, near and wounded
             if (!p) {
                 continue;
             }
-            const uint32_t nGuid = p->nUnitGUID;
+            const uint32_t nGuid = p->dwId;
             REQUIRE(V(AiOf(p)->fpFunction) == &AI::ThinkMephisto);
             const int nStart = Distance(p, f.Player());
             int nClosest = nStart;

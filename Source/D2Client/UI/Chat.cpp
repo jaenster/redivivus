@@ -879,7 +879,7 @@ BOOL __stdcall ParseCommand(char * * ppszText, uint8_t * pbCommandType, char * s
     int nInputLen = Storm::Source::SSTR::SStrLen(pszCursor);
     for (int i = 0; i < (int)_countof(gaChatCommandTable); i++) {
       int nCmdLen = Storm::Source::SSTR::SStrLen(gaChatCommandTable[i].pszCommand);
-      if (!gaChatCommandTable[i].bAllowedInSinglePlayer && GAME::Game::GetD2GSGameType() == GAMETYPE_SINGLEPLAYER) {
+      if (!gaChatCommandTable[i].bAllowedInSinglePlayer && GAME::Game::GetD2GSGameType() == GT_SINGLE_PLAYER) {
         continue;
       }
 
@@ -1273,7 +1273,7 @@ static void __thiscall ChatCommandProcessor(uint16_t * pwInputMessage, char * ps
       return;
     }
     if (!_strnicmp(pszInput, "/players", 8)) {
-      if (GAME::Game::GetD2GSGameType() == GAMETYPE_SINGLEPLAYER || GAME::Game::GetD2GSGameType() == GAMETYPE_SINGLEPLAYER_UNCAPPED
+      if (GAME::Game::GetD2GSGameType() == GT_SINGLE_PLAYER || GAME::Game::GetD2GSGameType() == GAMETYPE_SINGLEPLAYER_UNCAPPED
           || GAME::Game::GetD2GSGameType() == GAMETYPE_OBNET_HOST || GAME::Game::GetD2GSGameType() == GAMETYPE_LAN_HOST) {
         int nPlayers = atoi(pszInput + 8);
         nPlayers = min(max(nPlayers, 1), 8);

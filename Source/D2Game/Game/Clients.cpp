@@ -627,7 +627,7 @@ void __fastcall CollectNearbyUnitPositions(D2ClientStrc * pClient, uint32_t nUni
       aProximityNodes[0].nNext = 0;
       aProximityNodes[0].nDistance = 0;
       for (nRoomIdx = 0; nRoomIdx < nAdjacentRoomCount; nRoomIdx++) {
-        for (pPlayerUnit_lcl = ppAdjacentRooms[nRoomIdx]->pUnitList; pPlayerUnit_lcl; pPlayerUnit_lcl = pPlayerUnit_lcl->pRoomNext) {
+        for (pPlayerUnit_lcl = ppAdjacentRooms[nRoomIdx]->pUnitList; pPlayerUnit_lcl; pPlayerUnit_lcl = pPlayerUnit_lcl->ptRoomNext) {
           sAddUnitToProximitySortedList(nX, pPlayerUnit_lcl, nY, &pnMaxDist, pClient, nMaxUnits, aProximityNodes);
         }
       }
@@ -754,7 +754,7 @@ uint8_t __fastcall GetAct(D2ClientStrc * pClient) {
       exit(-1);
     }
 
-    return pClient->nAct;
+    return pClient->bAct;
 }
 
 // Sets the current act (0-4) for a client connection. Called during game join flow and act transitions. Validates act range (must be 0-4) before updating client structure, halts on invalid act.
@@ -769,7 +769,7 @@ void __fastcall SetAct(D2ClientStrc * pClient, uint8_t nAct) {
         exit(-1);
       }
 
-      pClient->nAct = nAct;
+      pClient->bAct = nAct;
       return;
     }
 }
@@ -1039,7 +1039,7 @@ BOOL __fastcall IsUnitNearClient(D2UnitStrc * pUnit, D2ClientStrc * pClient) {
     }
 
     uint32_t nClientsCount = pRoom->nClientsCount;
-    D2ClientStrc** ppClients = pRoom->pClients;
+    D2ClientStrc** ppClients = pRoom->phClients;
     for (uint32_t nClientIdx = 0; nClientIdx < nClientsCount; nClientIdx++) {
       if (ppClients[nClientIdx] == pClient) {
         return 1;
@@ -1665,7 +1665,7 @@ void __fastcall PlacePlayerInRoom(D2ClientStrc * pClient, D2UnitStrc * pUnit, ::
     UNIT::SUnit::PlaceUnitInRoom(pUnit, nSpawnX, nSpawnY, pGame, pRoom, 0);
     pClient->fClientFlags &= -2;
     const uint32_t nUnitGUID = UnitGetId(pUnit);
-    const eD2UnitType eUnitType = pUnit ? UnitGetType(pUnit) : UNIT_COUNT;
+    const eD2UnitType eUnitType = pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE;
     SCmd::SendWarpXY(pClient, '\x15', eUnitType, nUnitGUID, (uint16_t)nSpawnX, (uint16_t)nSpawnY, '\x01');
     SCmd::SendLoadMonsterCof(pClient, pGame->dwMonSeed);
 
@@ -2092,7 +2092,7 @@ void __fastcall CleanUpClient(::SGAMEDATA * pGame, uint32_t nClientId, int32_t b
       ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
       if (pRoom) {
         // codegen-chosen: the unit's type and id through their null-guarded reads
-        D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? (uint32_t)-1 : UnitGetId(pUnit));
+        D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit), !pUnit ? (uint32_t)-1 : UnitGetId(pUnit));
       }
 
       UNIT::SUnit::FreeServerUnit(pClient->pGame, pUnit);
@@ -2239,7 +2239,7 @@ static void __stdcall SendRoomUnitUpdates(ROOM * pRoom, D2ClientStrc * pClient) 
       exit(-1);
     }
 
-    for (pUnit = pRoom->pUnitList; pUnit; pUnit = pUnit->pRoomNext) {
+    for (pUnit = pRoom->pUnitList; pUnit; pUnit = pUnit->ptRoomNext) {
       UNIT::SUnit::SendUnitUpdateToClient(pUnit, pClient);
     }
 }
@@ -2260,7 +2260,7 @@ void __fastcall UpdateFuncForUnits(ROOM * pRoom, D2ClientStrc * pClient) {
         exit(-1);
       }
 
-      for (D2UnitStrc* pUnit = pAdjacentRoom->pUnitList; pUnit; pUnit = pUnit->pRoomNext) {
+      for (D2UnitStrc* pUnit = pAdjacentRoom->pUnitList; pUnit; pUnit = pUnit->ptRoomNext) {
         UNIT::SUnit::SendUnitUpdateToClient(pUnit, pClient);
       }
     }
@@ -2311,7 +2311,7 @@ void __fastcall MovementUpdateForClient(::SGAMEDATA * pGame, ROOM * * ppRoom, D2
       exit(-1);
     }
 
-    for (pRoomUnit = ((ROOM*)ppRoom)->pUnitList; pRoomUnit; pRoomUnit = pRoomUnit->pRoomNext) {
+    for (pRoomUnit = ((ROOM*)ppRoom)->pUnitList; pRoomUnit; pRoomUnit = pRoomUnit->ptRoomNext) {
       ClearTargetIfMatch(pGame, pRoomUnit, pUnit);
     }
 }

@@ -72,7 +72,7 @@ Move Run(D2UnitStrc * pUnit, int nSkill, D2UnitStrc * pTarget, int nX, int nY) {
     Modes::PlrModesSetIdleMode(pGame, pUnit, kNeutral, 0, 0);
     for (int i = 0; i < 8 && !t.bStarted; i++) {
         if (pTarget) {
-            Modes::StartModeID(pGame, pUnit, pSkill, nMode, (eD2UnitType)pTarget->eUnitType, pTarget->nUnitGUID, 0);
+            Modes::StartModeID(pGame, pUnit, pSkill, nMode, (eD2UnitType)pTarget->eType, pTarget->dwId, 0);
         } else {
             Modes::PlrModesMoveToLocation(pGame, pUnit, pSkill, nMode, nX, nY, 0);
         }

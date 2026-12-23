@@ -489,7 +489,7 @@ void __fastcall NPCBeginInteractionFromUnit(::SGAMEDATA * pGame, D2UnitStrc * pU
 }
 
 static BOOL __stdcall sUnitHasSwitchAiSet(D2UnitStrc * pMonster) {
-    if ((pMonster ? UnitGetType(pMonster) : UNIT_COUNT) == UNIT_MONSTER) {
+    if ((pMonster ? UnitGetType(pMonster) : NUM_UNITTYPE) == UNIT_MONSTER) {
       int32_t nClassId = UnitGetClass(pMonster);
       D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
       if (D2Common::DATATBLS::MonsterTbls::MONSTATS_TestFlagInline(pMonStatsTxt, switchai)) {
@@ -603,7 +603,7 @@ void __fastcall ClearAISub(::SGAMEDATA * pGame, D2UnitStrc * pUnit, fpAiClear fp
     uint32_t nUnitGUID;
     eD2UnitType eUnitType;
     D2MonsterAiSubStrc* pNext;
-    if (!((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
+    if (!((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
       return;
     }
 

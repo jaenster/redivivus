@@ -360,15 +360,15 @@ TEST_CASE("d2game player: interaction helpers and the unique id") {
     D2Game::UNIT::SUnit::SetInteractInfo(pUnit, UNIT_MONSTER, 0x7fff0001);
     CHECK(Player::GetPlayerTradeTickOrBusy(pUnit) == 1);
     CHECK(Player::CheckItemMovePermission(pGame, pUnit, nullptr) == 0);
-    eD2UnitType eType = UNIT_COUNT;
+    eD2UnitType eType = NUM_UNITTYPE;
     uint32_t nGuid = 0;
     CHECK(D2Game::UNIT::SUnit::GetInteractInfo(pUnit, &eType, &nGuid) == 0);
-    // CancelInteraction with nothing to cancel still sends 0x62 with unit type 6 (UNIT_COUNT).
+    // CancelInteraction with nothing to cancel still sends 0x62 with unit type 6 (NUM_UNITTYPE).
     tPlayer.Drain();
     Player::CancelInteraction(pGame, pUnit);
     const std::vector<uint8_t> aStop = FindFramedPacket(tPlayer.Drain(), 0x62, 7);
     REQUIRE(aStop.size() == 7);
-    CHECK(aStop[1] == UNIT_COUNT);
+    CHECK(aStop[1] == NUM_UNITTYPE);
     CHECK(ReadU32(&aStop[2]) == 0);
     Player::EndInteraction(pGame, pUnit);
     // The unique id round trips; it names no portal, so DestroyPortalPair does nothing.

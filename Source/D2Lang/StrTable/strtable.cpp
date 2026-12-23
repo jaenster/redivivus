@@ -1067,7 +1067,7 @@ static uint16_t * __fastcall LoadStringTableFile(char * szFileName) {
     uint32_t wComputedCRC;
     D2StringTableTblFileStrc* pArchive = (D2StringTableTblFileStrc*)D2Hell::D2FileAllocAndLoadD2File((D2PoolManagerStrc*)MPQ_d2data, szFileName, nullptr, ".\\StrTable\\strtable.cpp", 0xc0);
     CalcCRC((uint16_t*)&wComputedCRC, (uint8_t*)pArchive, pArchive->dwDataStartOffset, pArchive->dwFileSize);
-    if ((uint16_t)wComputedCRC != pArchive->wCRC) {
+    if ((uint16_t)wComputedCRC != pArchive->usCRC) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xce);
       exit(-1);
     }
@@ -1089,7 +1089,7 @@ static uint16_t * __fastcall LoadStringTableFile(char * szFileName) {
       } while (i < pArchive->nNodeCount);
     }
 
-    return &pArchive->wCRC;
+    return &pArchive->usCRC;
 }
 
 // @sourcefile .\StrTable\strtable.cpp

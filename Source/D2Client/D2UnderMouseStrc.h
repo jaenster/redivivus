@@ -24,7 +24,7 @@ struct D2UnitStrc;
 struct D2UnderMouseStrc {
     /* 0x00 */ uint32_t flags;
     /* 0x04 */ struct D2UnitStrc * pPlayer;
-    /* 0x08 */ struct D2UnitStrc * pTarget;
+    /* 0x08 */ struct D2UnitStrc * hSelected;
     /* 0x0C */ uint32_t nX;
     /* 0x10 */ uint32_t nY;
     /* 0x14 */ int32_t nMoveActionType; // Action type for movement: 1=left skill, 3=right skill. Passed as nActionType to ExecuteSkillAction via sMovePlayerToPosition

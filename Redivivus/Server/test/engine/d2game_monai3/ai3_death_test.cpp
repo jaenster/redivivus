@@ -53,7 +53,7 @@ void KillRows(Field & f, int nFirst, int nLast, uint32_t nSeedBase, Tally & t) {
         if (pMon->uSideData.pServerSide.pQuestEventList) {
             continue;
         }
-        const uint32_t nGuid = pMon->nUnitGUID;
+        const uint32_t nGuid = pMon->dwId;
         // monstats.txt killable 0 (the town NPCs, the hirelings): KillMonster returns at once.
         if (!D2Common::DATATBLS::MonsterTbls::MonStatsGetFlagsByBitOffset(nClass, killable)) {
             const uint32_t eMode = Mode(pMon);

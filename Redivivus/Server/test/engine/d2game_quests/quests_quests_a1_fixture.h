@@ -40,7 +40,7 @@ public:
         if (pRoom) {
             mpUnit = D2Game::UNIT::SUnit::SpawnUnitByType(pGame, pRoom, (eD2UnitType)eType, nClass, nX, nY, 0, 0);
         }
-        mnGuid = mpUnit ? mpUnit->nUnitGUID : 0;
+        mnGuid = mpUnit ? mpUnit->dwId : 0;
     }
     // An object beside the player (three tiles off).
     ScopedUnit(TestPlayer & tPlayer, int nClass, int nDx = 3, int nDy = 3) : mpGame(tPlayer.pGame), meType(UNIT_OBJECT) {
@@ -50,7 +50,7 @@ public:
         if (pRoom) {
             mpUnit = D2Game::UNIT::SUnit::SpawnUnitByType(mpGame, pRoom, UNIT_OBJECT, nClass, tAt.x + nDx, tAt.y + nDy, 0, 0);
         }
-        mnGuid = mpUnit ? mpUnit->nUnitGUID : 0;
+        mnGuid = mpUnit ? mpUnit->dwId : 0;
     }
     ~ScopedUnit() {
         D2UnitStrc * p = mpUnit ? D2Game::UNIT::SUnit::FindUnitFromTable(mpGame, (eD2UnitType)meType, mnGuid) : nullptr;

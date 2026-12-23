@@ -142,7 +142,7 @@ FORMS_AnimFrameStrc gaMultiLogoAnimFrames[5] = {
 namespace D2Multi::OOGUtilities {
 FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x1b, 0x1d6, 0x50, 0x14 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x14b9,
@@ -153,7 +153,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x6b, 0x1d6, 0x50, 0x14 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x14ba,
@@ -164,7 +164,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0xbb, 0x1d6, 0x50, 0x14 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x14bc,
@@ -175,7 +175,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x1b, 0x1ea, 0x48, 0x14 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x14bb,
@@ -186,7 +186,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x63, 0x1ea, 0x60, 0x14 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x14be,
@@ -197,7 +197,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0xc3, 0x1ea, 0x48, 0x14 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x14bd,
@@ -208,7 +208,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x215, 0x1d5, 0x78, 0x14 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x14c0,
@@ -219,7 +219,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x1
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x217, 0x1ea, 0x50, 0x14 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x14c2,
@@ -230,7 +230,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x1
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x28c, 0x1d5, 0x78, 0x14 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x14c1,
@@ -241,7 +241,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x1
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x266, 0x1ea, 0x50, 0x14 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x14c3,
@@ -252,7 +252,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x1
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x2b5, 0x1ea, 0x50, 0x14 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x14c4,
@@ -263,7 +263,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x2d5, 0x247, 0x19, 0x1e },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -274,7 +274,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x2ef, 0x247, 0x19, 0x1e },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -285,7 +285,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x2d5, 0x210, 0x19, 0x1e },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -296,7 +296,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x2ef, 0x210, 0x19, 0x1e },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -307,7 +307,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Image,
+        /* .neD2FormType = */ D2WIN_IMAGE,
         /* .aParams = */ { 0x91, 0x45, 0x1fe, 0x3c },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -318,7 +318,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Smack,
+        /* .neD2FormType = */ D2WIN_SMACK,
         /* .aParams = */ { 0x91, 0x45, 0x1fe, 0x3c },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -329,7 +329,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x1b, 0x1e0, 0x78, 0x14 },
         /* .nExtraParam = */ 0xd,
         /* .nLabelAsLocaleStringId = */ 0x2b76,
@@ -340,7 +340,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x92, 0x1e0, 0x78, 0x14 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x14bc,
@@ -351,7 +351,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x8f, 0x24c, 0xe6, 0x57 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -362,7 +362,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_AccountList,
+        /* .neD2FormType = */ D2WIN_ACCOUNTLIST,
         /* .aParams = */ { 0x28, 0x24f, 0x2d0, 0x4b },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -373,7 +373,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x1c, 0x19a, 0x162, 0x12a },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -384,7 +384,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x4
     },
     {
-        /* .neD2FormType = */ FORM_EditBox,
+        /* .neD2FormType = */ D2WIN_EDITBOX,
         /* .aParams = */ { 0x1c, 0x1c2, 0x14f, 0x20 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -395,7 +395,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x16
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x1c, 0x8a, 0x162, 0x3c },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -417,7 +417,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Image,
+        /* .neD2FormType = */ D2WIN_IMAGE,
         /* .aParams = */ { 0x19f, 0x1bf, 0x175, 0x175 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -428,7 +428,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x1bf, 0x18e, 0x122, 0x10d },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -450,7 +450,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x18e, 0x1da, 0xc, 0xd },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -461,7 +461,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x4
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x1b6, 0x12c, 0x146, 0x96 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -472,7 +472,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_List,
+        /* .neD2FormType = */ D2WIN_LIST,
         /* .aParams = */ { 0x1b6, 0xf0, 0x146, 0x32 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -483,7 +483,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x1b6, 0xc8, 0x146, 0x32 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -494,7 +494,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_List,
+        /* .neD2FormType = */ D2WIN_LIST,
         /* .aParams = */ { 0x1b6, 0xf0, 0x146, 0x32 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -505,7 +505,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_Image,
+        /* .neD2FormType = */ D2WIN_IMAGE,
         /* .aParams = */ { 0x10c, 0x15e, 0x108, 0xb0 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -516,7 +516,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x15f, 0x151, 0x60, 0x20 },
         /* .nExtraParam = */ 0xd,
         /* .nLabelAsLocaleStringId = */ 0x13ee,
@@ -527,7 +527,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x15f, 0x151, 0x60, 0x20 },
         /* .nExtraParam = */ 0xd,
         /* .nLabelAsLocaleStringId = */ 0x13ef,
@@ -538,7 +538,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x10c, 0x140, 0x108, 0x78 },
         /* .nExtraParam = */ 0xa,
         /* .nLabelAsLocaleStringId = */ 0x8,
@@ -549,7 +549,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_Image,
+        /* .neD2FormType = */ D2WIN_IMAGE,
         /* .aParams = */ { 0x9e, 0x1cc, 0x1e5, 0x122 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -560,7 +560,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0xcd, 0x1b8, 0x80, 0x23 },
         /* .nExtraParam = */ 0xd,
         /* .nLabelAsLocaleStringId = */ 0x13ef,
@@ -571,7 +571,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x150, 0x1c6, 0x80, 0x23 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x13ee,
@@ -582,7 +582,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x9e, 0xf0, 0x1e5, 0x28 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -593,7 +593,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0xac, 0x1a4, 0x1c9, 0xb4 },
         /* .nExtraParam = */ 0xa,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -604,7 +604,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Image,
+        /* .neD2FormType = */ D2WIN_IMAGE,
         /* .aParams = */ { 0x19f, 0x1bf, 0x175, 0x175 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -615,7 +615,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x1f0, 0x6a, 0xc8, 0x16 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -626,7 +626,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x1ac, 0x79, 0x96, 0xc },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -637,7 +637,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x25a, 0x79, 0x96, 0xc },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -648,7 +648,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x1af, 0xd4, 0xc8, 0xc },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -659,7 +659,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_EditBox,
+        /* .neD2FormType = */ D2WIN_EDITBOX,
         /* .aParams = */ { 0x1b0, 0x94, 0x9b, 0x14 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -670,7 +670,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_EditBox,
+        /* .neD2FormType = */ D2WIN_EDITBOX,
         /* .aParams = */ { 0x25e, 0x94, 0x9b, 0x14 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -681,7 +681,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x1
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x1b0, 0x189, 0xa0, 0xad },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -692,7 +692,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x5
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x252, 0x1b1, 0xac, 0x20 },
         /* .nExtraParam = */ 0xd,
         /* .nLabelAsLocaleStringId = */ 0x141f,
@@ -703,7 +703,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x1d7, 0xb9, 0xf, 0x10 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -714,7 +714,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x22a, 0xb9, 0xf, 0x10 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -725,7 +725,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x26e, 0xb9, 0xf, 0x10 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -736,7 +736,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x2c9, 0xb9, 0xf, 0x10 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -747,7 +747,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x261, 0x189, 0x8f, 0xc2 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -758,7 +758,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x6
     },
     {
-        /* .neD2FormType = */ FORM_Image,
+        /* .neD2FormType = */ D2WIN_IMAGE,
         /* .aParams = */ { 0x19f, 0x1bf, 0x175, 0x175 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -769,7 +769,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x1f0, 0x72, 0xc8, 0x16 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -780,7 +780,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x1ab, 0x87, 0x96, 0xc },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -791,7 +791,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x1ab, 0xbb, 0x96, 0xc },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -802,7 +802,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_EditBox,
+        /* .neD2FormType = */ D2WIN_EDITBOX,
         /* .aParams = */ { 0x1b0, 0xa2, 0x9b, 0x14 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -813,7 +813,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_EditBox,
+        /* .neD2FormType = */ D2WIN_EDITBOX,
         /* .aParams = */ { 0x25e, 0xa2, 0x9e, 0x14 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -824,7 +824,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x1b0, 0x18d, 0x141, 0xc8 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -835,7 +835,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x5
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x29f, 0x1b1, 0x60, 0x20 },
         /* .nExtraParam = */ 0xd,
         /* .nLabelAsLocaleStringId = */ 0x13ee,
@@ -846,7 +846,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Image,
+        /* .neD2FormType = */ D2WIN_IMAGE,
         /* .aParams = */ { 0x19f, 0x1bf, 0x175, 0x175 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -857,7 +857,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x1f0, 0x6f, 0xc8, 0x16 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -868,7 +868,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x1ab, 0x86, 0x96, 0xc },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -879,7 +879,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x1ab, 0xbc, 0x12c, 0xc },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -890,7 +890,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x1ab, 0xf3, 0x12c, 0xc },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -901,7 +901,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x278, 0x132, 0x12c, 0xc },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -912,7 +912,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x10
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x278, 0x156, 0x12c, 0xc },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -923,7 +923,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x10
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x2c1, 0x156, 0x96, 0xc },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -934,7 +934,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_EditBox,
+        /* .neD2FormType = */ D2WIN_EDITBOX,
         /* .aParams = */ { 0x1b0, 0xa2, 0x9e, 0x14 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -945,7 +945,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_EditBox,
+        /* .neD2FormType = */ D2WIN_EDITBOX,
         /* .aParams = */ { 0x1b0, 0xd9, 0x9e, 0x14 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -956,7 +956,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x1
     },
     {
-        /* .neD2FormType = */ FORM_EditBox,
+        /* .neD2FormType = */ D2WIN_EDITBOX,
         /* .aParams = */ { 0x1b0, 0x10c, 0x14d, 0x14 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -967,7 +967,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_EditBox,
+        /* .neD2FormType = */ D2WIN_EDITBOX,
         /* .aParams = */ { 0x291, 0x134, 0x1b, 0x14 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -978,7 +978,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_EditBox,
+        /* .neD2FormType = */ D2WIN_EDITBOX,
         /* .aParams = */ { 0x291, 0x156, 0x1b, 0x14 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -989,7 +989,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x252, 0x1b1, 0xac, 0x20 },
         /* .nExtraParam = */ 0xd,
         /* .nLabelAsLocaleStringId = */ 0x141e,
@@ -1000,7 +1000,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x1af, 0x155, 0xf, 0x10 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1011,7 +1011,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_Image,
+        /* .neD2FormType = */ D2WIN_IMAGE,
         /* .aParams = */ { 0x287, 0x15a, 0x21, 0x1a },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1022,7 +1022,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x1ae, 0x17d, 0x10, 0x10 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1033,7 +1033,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x22b, 0x17d, 0x10, 0x10 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1044,7 +1044,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x2ba, 0x17d, 0x10, 0x10 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1055,7 +1055,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x1cb, 0x17c, 0x96, 0xc },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1066,7 +1066,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x243, 0x17c, 0x96, 0xc },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1077,7 +1077,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x2d3, 0x17c, 0x96, 0xc },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1088,7 +1088,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x2a9, 0x128, 0xf, 0xc },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1099,7 +1099,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x2a9, 0x136, 0xf, 0xc },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1110,7 +1110,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x2a9, 0x14c, 0xf, 0xc },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1121,7 +1121,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x2a9, 0x15a, 0xf, 0xc },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1132,7 +1132,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x2a9, 0x15a, 0xf, 0x1a },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1143,7 +1143,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Image,
+        /* .neD2FormType = */ D2WIN_IMAGE,
         /* .aParams = */ { 0x287, 0x137, 0x21, 0x1a },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1154,7 +1154,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x2a9, 0x137, 0xf, 0x1a },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1165,7 +1165,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Image,
+        /* .neD2FormType = */ D2WIN_IMAGE,
         /* .aParams = */ { 0x19f, 0x1bf, 0x175, 0x175 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1176,7 +1176,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x1f0, 0x70, 0xc8, 0x16 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1187,7 +1187,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x1cf, 0xee, 0x110, 0x20 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x14c6,
@@ -1198,7 +1198,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x1cf, 0xee, 0x110, 0x23 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x678,
@@ -1209,7 +1209,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x1cf, 0xbc, 0x110, 0x20 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x14c5,
@@ -1220,7 +1220,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x1cf, 0x152, 0x110, 0x20 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x276b,
@@ -1231,7 +1231,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x1cf, 0x120, 0x110, 0x20 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x276a,
@@ -1242,7 +1242,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x1b1, 0x1b1, 0x60, 0x20 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x13ef,
@@ -1253,7 +1253,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Image,
+        /* .neD2FormType = */ D2WIN_IMAGE,
         /* .aParams = */ { 0x19f, 0x1bf, 0x175, 0x175 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1264,7 +1264,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x1a5, 0x88, 0x15e, 0x32 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1275,7 +1275,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x1b2, 0xa2, 0xd9, 0xc },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1286,7 +1286,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x1d4, 0xa2, 0xd9, 0xc },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1297,7 +1297,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x254, 0xa2, 0xd9, 0xc },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1308,7 +1308,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x280, 0xa2, 0xd9, 0xc },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1319,7 +1319,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x2bf, 0xa2, 0xd9, 0xc },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1330,7 +1330,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x1b2, 0x187, 0x139, 0xda },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1341,7 +1341,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x4
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x1b1, 0x1b1, 0x60, 0x20 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x13ef,
@@ -1352,7 +1352,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x1ab, 0x95, 0x55, 0x1d },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1363,7 +1363,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x201, 0x95, 0x24, 0x1d },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1374,7 +1374,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x226, 0x95, 0x24, 0x1d },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1385,7 +1385,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x24b, 0x95, 0x24, 0x1d },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1396,7 +1396,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x270, 0x95, 0x24, 0x1d },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1407,7 +1407,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x295, 0x95, 0x24, 0x1d },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1418,7 +1418,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x2ba, 0x95, 0x24, 0x1d },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1429,7 +1429,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x2df, 0x95, 0x24, 0x1d },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1440,7 +1440,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x1ab, 0x9d, 0x55, 0x1d },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1451,7 +1451,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x201, 0x9d, 0x24, 0x1d },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1462,7 +1462,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x226, 0x9d, 0x24, 0x1d },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1473,7 +1473,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x24b, 0x9d, 0x24, 0x1d },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1484,7 +1484,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x270, 0x9d, 0x24, 0x1d },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1495,7 +1495,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x295, 0x9d, 0x24, 0x1d },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1506,7 +1506,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x2ba, 0x9d, 0x24, 0x1d },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1517,7 +1517,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x2df, 0x9d, 0x24, 0x1d },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1528,7 +1528,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x277, 0x1b1, 0x46, 0x20 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1539,7 +1539,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x2bd, 0x1b1, 0x46, 0x20 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1550,7 +1550,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Timer,
+        /* .neD2FormType = */ D2WIN_TIMER,
         /* .aParams = */ { 0x64, 0x0, 0x0, 0x0 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -2095,7 +2095,7 @@ BOOL __stdcall LauncherGenerateJoinGameRequestId(D2ControlMsg * pControlMsg) {
 }
 
 // OnPress of the chat-lobby user-list page-back button gpCtlLobbyUserListPrevPageButton: ScrollChannelUserList(-10); returns 1.
-// Provenance: asm 0043d9e0 (RET 4); fpOnPressCallback of form record 0070d060 (FORM_Button), created in CreateAllForms at 0043fce8.
+// Provenance: asm 0043d9e0 (RET 4); fpOnPressCallback of form record 0070d060 (D2WIN_BUTTON), created in CreateAllForms at 0043fce8.
 // 1.14d mac: 002cdcf3
 BOOL __stdcall OnPressUserListPrevPage(D2ControlMsg * pControlMsg) {
     ComCallback::ScrollChannelUserList(-10);
@@ -2103,7 +2103,7 @@ BOOL __stdcall OnPressUserListPrevPage(D2ControlMsg * pControlMsg) {
 }
 
 // OnPress of the chat-lobby user-list page-forward button gpCtlLobbyUserListNextPageButton: ScrollChannelUserList(10); returns 1.
-// Provenance: asm 0043da00 (RET 4); fpOnPressCallback of form record 0070d090 (FORM_Button), created in CreateAllForms at 0043fcf7.
+// Provenance: asm 0043da00 (RET 4); fpOnPressCallback of form record 0070d090 (D2WIN_BUTTON), created in CreateAllForms at 0043fcf7.
 // 1.14d mac: 002cdd0f
 BOOL __stdcall OnPressUserListNextPage(D2ControlMsg * pControlMsg) {
     ComCallback::ScrollChannelUserList(10);
@@ -2111,7 +2111,7 @@ BOOL __stdcall OnPressUserListNextPage(D2ControlMsg * pControlMsg) {
 }
 
 // OnPress of the chat-lobby user-list line-back button gpCtlLobbyUserListPrevLineButton: ScrollChannelUserList(-1); returns 1.
-// Provenance: asm 0043da20 (RET 4); fpOnPressCallback of form record 0070d0c0 (FORM_Button), created in CreateAllForms at 0043fd06.
+// Provenance: asm 0043da20 (RET 4); fpOnPressCallback of form record 0070d0c0 (D2WIN_BUTTON), created in CreateAllForms at 0043fd06.
 // 1.14d mac: 002cdd2b
 BOOL __stdcall OnPressUserListPrevLine(D2ControlMsg * pControlMsg) {
     ComCallback::ScrollChannelUserList(-1);
@@ -2119,7 +2119,7 @@ BOOL __stdcall OnPressUserListPrevLine(D2ControlMsg * pControlMsg) {
 }
 
 // OnPress of the chat-lobby user-list line-forward button gpCtlLobbyUserListNextLineButton: ScrollChannelUserList(1); returns 1.
-// Provenance: asm 0043da30 (RET 4); fpOnPressCallback of form record 0070d0f0 (FORM_Button), created in CreateAllForms at 0043fd15.
+// Provenance: asm 0043da30 (RET 4); fpOnPressCallback of form record 0070d0f0 (D2WIN_BUTTON), created in CreateAllForms at 0043fd15.
 // 1.14d mac: 002cdd47
 BOOL __stdcall OnPressUserListNextLine(D2ControlMsg * pControlMsg) {
     ComCallback::ScrollChannelUserList(1);
@@ -3370,7 +3370,7 @@ BOOL __stdcall ToggleLadderNews(D2ControlMsg * pControlMsg) {
     return 1;
 }
 
-// OnPress handler of the chat-commands dialog button (form record 0070ea70, FORM_Button, string 0x13ee, created by UIMenuDialogWindowChatCommands): calls FreeChatCommandsDialog; returns 1.
+// OnPress handler of the chat-commands dialog button (form record 0070ea70, D2WIN_BUTTON, string 0x13ee, created by UIMenuDialogWindowChatCommands): calls FreeChatCommandsDialog; returns 1.
 // Provenance: 1.14d asm 0043f720 CALL 00444e20; MOV EAX,1; RET 4.
 // 1.14d mac: 002ce985
 BOOL __stdcall OnPressChatCommandsOK(D2ControlMsg * pControlMsg) {
@@ -3760,7 +3760,7 @@ void __fastcall UIMenuPrintSmallTitleOnCenterScreen(uint16_t * wszText, ChatDlgC
 }
 
 // OnPress handler: UpdateButtonVisibility, then FreeAllForms; returns 1.
-// Provenance: asm 00440240 (RET 4); fpOnPressCallback of form record 0070e110 (FORM_Button, string 0x13ef), gaPredefinedForms_b[100], the CANCEL shared by OpenCreateGameDialog, OpenChannelDialog, UIMenuJoinGame and OpenLadderTypeMenu (form 0x64).
+// Provenance: asm 00440240 (RET 4); fpOnPressCallback of form record 0070e110 (D2WIN_BUTTON, string 0x13ef), gaPredefinedForms_b[100], the CANCEL shared by OpenCreateGameDialog, OpenChannelDialog, UIMenuJoinGame and OpenLadderTypeMenu (form 0x64).
 // 1.14d mac: 002ce458
 BOOL __stdcall OnPressCloseDialog(D2ControlMsg * pControlMsg) {
     UpdateButtonVisibility();
@@ -3768,7 +3768,7 @@ BOOL __stdcall OnPressCloseDialog(D2ControlMsg * pControlMsg) {
     return 1;
 }
 
-// OnPress handler of the ladder-board button gaPredefinedForms_b[0x6d] (0070e2c0, FORM_Button, string 0x13ef), created by UIMenuLadderBoardPrintClassesAndTableHeaders: releases gpCtlLobbyChannelButton, gpCtlLobbyCreateButton and gpCtlLobbyJoinButton, destroys the chat forms (FreeAllForms) and reopens the ladder type menu (OpenLadderTypeMenu); returns 1.
+// OnPress handler of the ladder-board button gaPredefinedForms_b[0x6d] (0070e2c0, D2WIN_BUTTON, string 0x13ef), created by UIMenuLadderBoardPrintClassesAndTableHeaders: releases gpCtlLobbyChannelButton, gpCtlLobbyCreateButton and gpCtlLobbyJoinButton, destroys the chat forms (FreeAllForms) and reopens the ladder type menu (OpenLadderTypeMenu); returns 1.
 // Provenance: asm 00440260 (RET 4); sFormsCreateAnyFormFromListEx(0x6d) at 004406fb.
 // 1.14d mac: 002ce472
 BOOL __stdcall OnPressCloseLadderBoard(D2ControlMsg * pControlMsg) {
@@ -3803,7 +3803,7 @@ BOOL __stdcall UpdateChatRoomList() {
     return 0;
 }
 
-// Callback of the FORM_Timer record gaPredefinedForms_b[0x80] (0070e650), created by UIMenuLadderBoardPrintClassesAndTableHeaders: once gdwLadderRankRequestTimeout has passed and the ladder board text box exists, if the chat-room list changed (UpdateChatRoomList) or a filter change is pending and the selection moved, sends MCP 0x11 RequestLadderData for the selected rank and throttles the next request by 1000 ms; returns 1.
+// Callback of the D2WIN_TIMER record gaPredefinedForms_b[0x80] (0070e650), created by UIMenuLadderBoardPrintClassesAndTableHeaders: once gdwLadderRankRequestTimeout has passed and the ladder board text box exists, if the chat-room list changed (UpdateChatRoomList) or a filter change is pending and the selection moved, sends MCP 0x11 RequestLadderData for the selected rank and throttles the next request by 1000 ms; returns 1.
 // Provenance: 1.14d asm 00440350, called as fpOnPress by D2WinTimer DrawEx 004fd8d2.
 // 1.14d mac: 002ce8eb
 BOOL __stdcall OnTimerRequestLadderData(D2ControlMsg * pControlMsg) {

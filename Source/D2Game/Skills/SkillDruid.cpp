@@ -146,7 +146,7 @@ int32_t __fastcall GetTransformGfx(D2UnitStrc * pUnit, int32_t nDefaultGfx) {
         return nDefaultGfx;
       }
     } else {
-      nTypeValue = UNIT_COUNT;
+      nTypeValue = NUM_UNITTYPE;
     }
 
     nUnitType = nTypeValue;
@@ -263,7 +263,7 @@ BOOL __fastcall SrvDoFuncWerewolf(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Sk
       nAuraLen = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->auralencalc, eSkill, nSkillLvl);
       pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)pSkillTxt->aurastate);
       if (!pStatList) {
-        pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, pGame->dwGameFrame + nAuraLen, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
+        pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, pGame->dwGameFrame + nAuraLen, !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
         if (pStatList) {
           D2Common::Stats::StatsEx::SetState(pStatList, (int)pSkillTxt->aurastate);
           D2Common::Stats::StatsEx::SetExpireFunc(pStatList, OnShapeshiftExpire);
@@ -634,7 +634,7 @@ BOOL __fastcall SrvDoFuncFeralRage(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2S
     int nExpireFrame = pGame->dwGameFrame + nDuration;
     D2StatListExStrc* pStatsEx = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)pSkillTxt->aurastate);
     if (!pStatsEx) {
-      pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nExpireFrame, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
+      pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nExpireFrame, !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
       if (!pStatsEx) {
         return 1;
       }
@@ -712,7 +712,7 @@ BOOL __stdcall ApplyTimedAuraBuff(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Uni
     }
 
     const uint32_t nUnitGUID = !pUnit2 ? -1 : UnitGetId(pUnit2);
-    const int nUnitType = !pUnit2 ? UNIT_COUNT : UnitGetType(pUnit2);
+    const int nUnitType = !pUnit2 ? NUM_UNITTYPE : UnitGetType(pUnit2);
     D2StatListExStrc* pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nExpireFrame, nUnitType, nUnitGUID);
     if (!pStatList) {
       return 0;
@@ -776,7 +776,7 @@ static void __stdcall sCreateAuraMissile(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       return;
     }
 
-    eD2UnitType eOwnerType = UNIT_COUNT;
+    eD2UnitType eOwnerType = NUM_UNITTYPE;
     if (pUnit) {
       eOwnerType = UnitGetType(pUnit);
     }
@@ -954,7 +954,7 @@ BOOL __fastcall SrvDoFuncArmageddon(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2
     int nEndFrame = pGame->dwGameFrame + nDuration;
     D2StatListExStrc* pStatsEx = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)pSkillTxt->aurastate);
     if (!pStatsEx) {
-      pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nEndFrame, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
+      pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nEndFrame, !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
       if (!pStatsEx) {
         return 0;
       }

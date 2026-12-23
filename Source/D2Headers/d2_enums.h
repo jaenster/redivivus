@@ -2959,32 +2959,32 @@ constexpr eD2ElementalDamageTypeDWORD ELEMENTAL_FREEZE = 12;
 
 typedef uint32_t eD2FormType;
 namespace eD2FormType_ns {
-constexpr eD2FormType FORM_EditBox = 1;
-constexpr eD2FormType FORM_Image = 2;
+constexpr eD2FormType D2WIN_EDITBOX = 1;
+constexpr eD2FormType D2WIN_IMAGE = 2;
 constexpr eD2FormType FORM_AnimImage = 3;
-constexpr eD2FormType FORM_TextBox = 4;
-constexpr eD2FormType FORM_Scrollbar = 5;
-constexpr eD2FormType FORM_Button = 6;
-constexpr eD2FormType FORM_List = 7;
-constexpr eD2FormType FORM_Timer = 8;
-constexpr eD2FormType FORM_Smack = 9;
-constexpr eD2FormType FORM_ProgressBar = 10;
-constexpr eD2FormType FORM_Popup = 11;
-constexpr eD2FormType FORM_AccountList = 12;
+constexpr eD2FormType D2WIN_TEXTBOX = 4;
+constexpr eD2FormType D2WIN_SCROLLBAR = 5;
+constexpr eD2FormType D2WIN_BUTTON = 6;
+constexpr eD2FormType D2WIN_LIST = 7;
+constexpr eD2FormType D2WIN_TIMER = 8;
+constexpr eD2FormType D2WIN_SMACK = 9;
+constexpr eD2FormType D2WIN_PROGRESSBAR = 10;
+constexpr eD2FormType D2WIN_POPUP = 11;
+constexpr eD2FormType D2WIN_ACCOUNTLIST = 12;
 constexpr eD2FormType FORM_ImageEx = 13;
 }
-using eD2FormType_ns::FORM_EditBox;
-using eD2FormType_ns::FORM_Image;
+using eD2FormType_ns::D2WIN_EDITBOX;
+using eD2FormType_ns::D2WIN_IMAGE;
 using eD2FormType_ns::FORM_AnimImage;
-using eD2FormType_ns::FORM_TextBox;
-using eD2FormType_ns::FORM_Scrollbar;
-using eD2FormType_ns::FORM_Button;
-using eD2FormType_ns::FORM_List;
-using eD2FormType_ns::FORM_Timer;
-using eD2FormType_ns::FORM_Smack;
-using eD2FormType_ns::FORM_ProgressBar;
-using eD2FormType_ns::FORM_Popup;
-using eD2FormType_ns::FORM_AccountList;
+using eD2FormType_ns::D2WIN_TEXTBOX;
+using eD2FormType_ns::D2WIN_SCROLLBAR;
+using eD2FormType_ns::D2WIN_BUTTON;
+using eD2FormType_ns::D2WIN_LIST;
+using eD2FormType_ns::D2WIN_TIMER;
+using eD2FormType_ns::D2WIN_SMACK;
+using eD2FormType_ns::D2WIN_PROGRESSBAR;
+using eD2FormType_ns::D2WIN_POPUP;
+using eD2FormType_ns::D2WIN_ACCOUNTLIST;
 using eD2FormType_ns::FORM_ImageEx;
 
 typedef uint32_t eD2GridCellFlags;
@@ -3031,7 +3031,7 @@ using eD2GSConnectionType_ns::CONNECTIONTYPE_SINGLEPLAYERUNCAPPED;
 
 typedef uint32_t eD2GSGameType;
 namespace eD2GSGameType_ns {
-constexpr eD2GSGameType GAMETYPE_SINGLEPLAYER = 0;
+constexpr eD2GSGameType GT_SINGLE_PLAYER = 0;
 constexpr eD2GSGameType GAMETYPE_SINGLEPLAYER_UNCAPPED = 1;
 constexpr eD2GSGameType GAMETYPE_BNET_BETA = 2;
 constexpr eD2GSGameType GAMETYPE_BNET = 3;
@@ -3043,7 +3043,7 @@ constexpr eD2GSGameType GAMETYPE_LAN_HOST = 8;
 constexpr eD2GSGameType GAMETYPE_LAN_JOIN = 9;
 constexpr eD2GSGameType GAMETYPE_COUNT = 10;
 }
-using eD2GSGameType_ns::GAMETYPE_SINGLEPLAYER;
+using eD2GSGameType_ns::GT_SINGLE_PLAYER;
 using eD2GSGameType_ns::GAMETYPE_SINGLEPLAYER_UNCAPPED;
 using eD2GSGameType_ns::GAMETYPE_BNET_BETA;
 using eD2GSGameType_ns::GAMETYPE_BNET;
@@ -5634,19 +5634,19 @@ constexpr eD2RendererMode RENDERER_Unused0 = 0;
 constexpr eD2RendererMode RENDERER_Windowed = 1;
 constexpr eD2RendererMode RENDERER_Unused2 = 2;
 constexpr eD2RendererMode RENDERED_DirectDraw = 3;
-constexpr eD2RendererMode RENDERER_Glide = 4;
-constexpr eD2RendererMode RENDERED_Unused5 = 5;
-constexpr eD2RendererMode RENDERER_Direct3D = 6;
-constexpr eD2RendererMode RENDERER_COUNT = 7;
+constexpr eD2RendererMode DISPLAYTYPE_GLIDE = 4;
+constexpr eD2RendererMode DISPLAYTYPE_OPENGL = 5;
+constexpr eD2RendererMode DISPLAYTYPE_DIRECT3D = 6;
+constexpr eD2RendererMode DISPLAYTYPE_RAVE = 7;
 }
 using eD2RendererMode_ns::RENDERER_Unused0;
 using eD2RendererMode_ns::RENDERER_Windowed;
 using eD2RendererMode_ns::RENDERER_Unused2;
 using eD2RendererMode_ns::RENDERED_DirectDraw;
-using eD2RendererMode_ns::RENDERER_Glide;
-using eD2RendererMode_ns::RENDERED_Unused5;
-using eD2RendererMode_ns::RENDERER_Direct3D;
-using eD2RendererMode_ns::RENDERER_COUNT;
+using eD2RendererMode_ns::DISPLAYTYPE_GLIDE;
+using eD2RendererMode_ns::DISPLAYTYPE_OPENGL;
+using eD2RendererMode_ns::DISPLAYTYPE_DIRECT3D;
+using eD2RendererMode_ns::DISPLAYTYPE_RAVE;
 
 typedef uint32_t eD2ServerIncomingStatus;
 namespace eD2ServerIncomingStatus_ns {
@@ -15311,16 +15311,16 @@ constexpr eD2UnitType UNIT_MONSTER = 1;
 constexpr eD2UnitType UNIT_OBJECT = 2;
 constexpr eD2UnitType UNIT_MISSILE = 3;
 constexpr eD2UnitType UNIT_ITEM = 4;
-constexpr eD2UnitType UNIT_WARP = 5;
-constexpr eD2UnitType UNIT_COUNT = 6;
+constexpr eD2UnitType UNIT_ROOMTILE = 5;
+constexpr eD2UnitType NUM_UNITTYPE = 6;
 }
 using eD2UnitType_ns::UNIT_PLAYER;
 using eD2UnitType_ns::UNIT_MONSTER;
 using eD2UnitType_ns::UNIT_OBJECT;
 using eD2UnitType_ns::UNIT_MISSILE;
 using eD2UnitType_ns::UNIT_ITEM;
-using eD2UnitType_ns::UNIT_WARP;
-using eD2UnitType_ns::UNIT_COUNT;
+using eD2UnitType_ns::UNIT_ROOMTILE;
+using eD2UnitType_ns::NUM_UNITTYPE;
 
 typedef uint32_t eD2UnknownFlags;
 namespace eD2UnknownFlags_ns {

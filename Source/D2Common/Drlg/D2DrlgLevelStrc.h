@@ -72,11 +72,11 @@ struct D2DrlgLevelStrc {
     /* 0x1B0 */ struct D2DrlgMapStrc * pDrlgMapFirst; // Head of linked list of DrlgMap entries for this level
     /* 0x1B4 */ struct D2DrlgStrc * pDrlg;
     /* 0x1B8 */ uint32_t nSpecialPresetCellCount;
-    /* 0x1BC */ void * pAutomapEx;
+    /* 0x1BC */ void * pnJungleDefs;
     /* 0x1C0 */ int nLevelType;
     /* 0x1C4 */ D2SeedStrc sSeed;
     /* 0x1CC */ struct D2DrlgLevelLinkNodeStrc * pLevelLinkNodeFirst; // Head of linked list of level link nodes. Freed in sFreeLevelSubStructs (Drlg.cpp line 0xC5). Node has pNext at +0xC.
-    /* 0x1D0 */ int eD2LevelId;
+    /* 0x1D0 */ int eLevelId;
     /* 0x1D4 */ int dwInactiveFrames;
     /* 0x1D8 */ int nSpawnPointCount;
     /* 0x1DC */ int nLastRoomExCoordsIndex;
