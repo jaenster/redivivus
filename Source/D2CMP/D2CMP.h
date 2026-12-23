@@ -378,7 +378,7 @@ void __stdcall GfxInitCelDataCache(struct D2PoolManagerStrc * nFlags, uint32_t d
 void __stdcall Shutdown(int32_t bReleaseMemory);
 int __stdcall GetOrLoadSprite(struct D2GfxDataStrc * pGfxData, int32_t bCheckOnly, int32_t bLoadAsCel);
 // Server sprite precache sync. GuardStack tail confirms BOOL return: GuardStack(1) on two early-out success paths, GuardStack(nLoadResult) on the cache-and-load path, GuardStack(0) on failure.
-BOOL __stdcall PrecacheSpriteSync(struct D2GfxDataStrc * pGfxData);
+BOOL __stdcall PrecacheSpriteSync(struct D2GfxDataStrc * pCelContext);
 } // namespace D2CMP::SRC::SpriteCache
 namespace D2CMP::SRC::TileProjects {
 // @sourcefile .\SRC\TileProjects.cpp

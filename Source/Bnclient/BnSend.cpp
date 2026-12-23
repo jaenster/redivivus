@@ -810,16 +810,16 @@ BOOL __fastcall SendSetEmail(char * szText) {
 }
 
 // 1.14d mac: 00057800
-BOOL __fastcall SendResetPassword(char * szText1, char * szText2) {
+BOOL __fastcall SendResetPassword(char * szEmail, char * szText2) {
     int32_t nSendResult;
     uint32_t nSize1;
     uint32_t nSize2;
     char szPacketBuf[512];
-    if (!szText1) {
+    if (!szEmail) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x578);
       exit(-1);
     }
-    if (*szText1 == '\0') {
+    if (*szEmail == '\0') {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x579);
       exit(-1);
     }
@@ -827,14 +827,14 @@ BOOL __fastcall SendResetPassword(char * szText1, char * szText2) {
       return 0;
     }
 
-    nSize1 = Storm::Source::SSTR::SStrLen(szText1);
+    nSize1 = Storm::Source::SSTR::SStrLen(szEmail);
     nSize1 += 1;
     if (!(nSize1 <= 0x100)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x581);
       exit(-1);
     }
 
-    memcpy(szPacketBuf, szText1, nSize1);
+    memcpy(szPacketBuf, szEmail, nSize1);
     nSize2 = Storm::Source::SSTR::SStrLen(szText2);
     nSize2 += 1;
     if (!(nSize2 <= 0x100)) {

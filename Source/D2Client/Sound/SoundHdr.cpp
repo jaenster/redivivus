@@ -128,19 +128,19 @@ static uint8_t geCutsceneCurrentSoundId = 0; D2_STATIC_GUARD(geCutsceneCurrentSo
 namespace D2Client::Sound::SoundHdr {
 
 // 1.14d mac: 0009597c
-static void sCompleteAsyncLoad(D2SoundsTxt * pSoundHdr) {
+static void sCompleteAsyncLoad(D2SoundsTxt * pHeader) {
     void* nAddress;
-    if (pSoundHdr->eDataState != ESOUNDDATASTATE_ASYNCLOADING) {
+    if (pHeader->eDataState != ESOUNDDATASTATE_ASYNCLOADING) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x40);
       exit(-1);
     }
 
-    nAddress = Fog::Src::AsyncData::GetResult((D2AsyncData_Line0x128*)pSoundHdr->pAsyncData);
-    pSoundHdr->pbWaveData = nAddress;
-    size_t nReadSize = Fog::Src::AsyncData::GetReadSize((D2AsyncData_Line0x128*)pSoundHdr->pAsyncData);
-    pSoundHdr->dwWaveSize = nReadSize;
-    pSoundHdr->eDataState = 2;
-    GAME::Sound::ParseStreamWavHeader(pSoundHdr);
+    nAddress = Fog::Src::AsyncData::GetResult((D2AsyncData_Line0x128*)pHeader->pAsyncData);
+    pHeader->pbWaveData = nAddress;
+    size_t nReadSize = Fog::Src::AsyncData::GetReadSize((D2AsyncData_Line0x128*)pHeader->pAsyncData);
+    pHeader->dwWaveSize = nReadSize;
+    pHeader->eDataState = 2;
+    GAME::Sound::ParseStreamWavHeader(pHeader);
     gnSoundAsyncLoadCount--;
 }
 

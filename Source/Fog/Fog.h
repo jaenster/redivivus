@@ -906,7 +906,7 @@ BOOL __stdcall GetLoggerState();
 // so the parameter is void* - the specific type cannot be carried through the generic helper.
 void * __fastcall InitCriticalSection(void * pElement);
 extern "C" void LogFileWriteStringToFile(char * Format, ...);
-extern "C" void TraceToModuleLog(char * szModule, char * szFormatString, ...);
+extern "C" void TraceToModuleLog(char * szModule, char * format, ...);
 // Returns the current wall-clock second count in EAX (base seconds + elapsed ticks/1000). Takes no arguments: the former EBX parameter was a phantom propagated from AtomicExchange64's don't-care comparand.
 uint32_t GetHighResolutionTime();
 } // namespace Fog::Src::LogManager

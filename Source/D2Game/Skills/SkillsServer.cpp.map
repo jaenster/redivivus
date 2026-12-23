@@ -2460,7 +2460,7 @@
           "Stack[0xc]:4"
         ],
         [
-          "ppfnProc",
+          "pfnCurse",
           "Stack[0x10]:4"
         ]
       ]

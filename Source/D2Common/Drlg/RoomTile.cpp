@@ -441,15 +441,15 @@ char __stdcall GetWarpDirectionByte(int nTileType) {
 
 // Sets the warp tile direction by looking up the correct LvlWarp entry based on the destination direction, updating the tile link's warp data pointer.
 // 1.14d mac: 00162f99
-static void __stdcall sSetWarpTileDirection(D2DrlgRoomExRoomTileNodeStrc * pTileLink, int nTileType) {
+static void __stdcall sSetWarpTileDirection(D2DrlgRoomExRoomTileNodeStrc * pWarp, int nTileType) {
     uint8_t nDirection;
     uint8_t nCurrentDir;
-    if (!pTileLink) {
+    if (!pWarp) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x273);
       exit(-1);
     } else {
       D2LvlWarpTxt* pNewWarpEntry;
-      pNewWarpEntry = pTileLink->pLvlWarpTxt;
+      pNewWarpEntry = pWarp->pLvlWarpTxt;
       if (!pNewWarpEntry) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x274);
         exit(-1);
@@ -466,7 +466,7 @@ static void __stdcall sSetWarpTileDirection(D2DrlgRoomExRoomTileNodeStrc * pTile
       }
 
       pNewWarpEntry = DATATBLS::LvlTbls::LvlWarpInit(pNewWarpEntry->Id, nDirection);
-      pTileLink->pLvlWarpTxt = pNewWarpEntry;
+      pWarp->pLvlWarpTxt = pNewWarpEntry;
       return;
     }
 }
@@ -495,13 +495,13 @@ static BOOL __stdcall sCreateExitWarp(DRLG_ROOM * pRoomEx, int32_t nWorldX, int3
 static void __stdcall sInitWarpTile(DRLG_ROOM * pRoomExStrc, D2DrlgTileDataStrc * pTileData, uint32_t nGridInfo, int nTileType) {
     const uint8_t nOrientation = (uint8_t)(nGridInfo >> 8);
     D2DrlgCoordsStrc* const pCoords = &pRoomExStrc->sCoords;
-    D2DrlgRoomExRoomTileNodeStrc* pWarpCacheHead = pRoomExStrc->pRoomTileNodes;
+    D2DrlgRoomExRoomTileNodeStrc* pWarp = pRoomExStrc->pRoomTileNodes;
     const int nWarpDest = DrlgWarp::GetWarpDestinationFromArray(pRoomExStrc->ptDrlgLevel, (nGridInfo >> 0x14) & 0x3f);
-    while (pWarpCacheHead && pWarpCacheHead->pLvlWarpTxt->Id != nWarpDest) {
-      pWarpCacheHead = pWarpCacheHead->pRoomTileNext;
+    while (pWarp && pWarp->pLvlWarpTxt->Id != nWarpDest) {
+      pWarp = pWarp->pRoomTileNext;
     }
 
-    if (!pWarpCacheHead) {
+    if (!pWarp) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2b1);
       exit(-1);
     }
@@ -512,11 +512,11 @@ static void __stdcall sInitWarpTile(DRLG_ROOM * pRoomExStrc, D2DrlgTileDataStrc 
       }
     }
 
-    sSetWarpTileDirection(pWarpCacheHead, nTileType);
-    pTileData->pNext = pWarpCacheHead->pTileListSetOnSelect;
-    pWarpCacheHead->pTileListSetOnSelect = pTileData;
+    sSetWarpTileDirection(pWarp, nTileType);
+    pTileData->pNext = pWarp->pTileListSetOnSelect;
+    pWarp->pTileListSetOnSelect = pTileData;
 
-    D2LvlWarpTxt* pLvlWarpTxt = pWarpCacheHead->pLvlWarpTxt;
+    D2LvlWarpTxt* pLvlWarpTxt = pWarp->pLvlWarpTxt;
     if (!pLvlWarpTxt) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2cb);
       exit(-1);
@@ -525,7 +525,7 @@ static void __stdcall sInitWarpTile(DRLG_ROOM * pRoomExStrc, D2DrlgTileDataStrc 
     if (pLvlWarpTxt->LitVersion) {
       const uint32_t nGridFlags = pLvlWarpTxt->Tiles << 8 | nGridInfo;
       D2TileLibraryEntryStrc* pTileLibEntry = FindHTile(pRoomExStrc, nTileType, nGridFlags);
-      D2DrlgTileDataStrc* pWallTile = CreateWallTileData(pRoomExStrc, &pWarpCacheHead->pTileListClearedOnSelect, pTileData->nPosX + pCoords->WorldPosition.x, pCoords->WorldPosition.y + pTileData->nPosY, nGridFlags, pTileLibEntry, nTileType);
+      D2DrlgTileDataStrc* pWallTile = CreateWallTileData(pRoomExStrc, &pWarp->pTileListClearedOnSelect, pTileData->nPosX + pCoords->WorldPosition.x, pCoords->WorldPosition.y + pTileData->nPosY, nGridFlags, pTileLibEntry, nTileType);
       if (pWallTile) {
         pWallTile->nFlags |= 8;
       }

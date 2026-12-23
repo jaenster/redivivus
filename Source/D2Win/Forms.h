@@ -49,13 +49,13 @@ namespace D2Win::Forms {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Win)
 // Registers window message/command/key handler based on type. Type 0 = message handler (rejects 0x111/0x101/0x100), type 1 = command, type 2 = key up, type 3 = key down. Forwards to appropriate WND_Register* function.
-void __fastcall RegisterWindowHandler(HWND hHandle, int32_t nHandlerType, int32_t nMessage, pfnSEvtHandler pCallback);
+void __fastcall RegisterWindowHandler(HWND hWnd, int32_t nHandlerType, int32_t nMessage, pfnSEvtHandler pCallback);
 // Unregisters window message/command/key handler. Type 0 = message (rejects 0x111/0x101/0x100), type 1 = command, type 2 = key up, type 3 = key down. Forwards to appropriate WND_Unregister* function.
-void __fastcall UnregisterWindowHandler(HWND hHandle, int32_t nHandlerType, uint32_t nMessage, pfnSEvtHandler pCallback);
+void __fastcall UnregisterWindowHandler(HWND hWnd, int32_t nHandlerType, uint32_t nMessage, pfnSEvtHandler pCallback);
 // Registers multiple window handlers from array. Each array entry contains {type, message, callback} triplet. Iterates array and calls RegisterWindowHandler for each entry.
-void __fastcall RegisterWindowHandlerArray(HWND hHandle, struct D2WinWndHandlerStrc * pHandlerArray, int32_t nHandlerCount);
+void __fastcall RegisterWindowHandlerArray(HWND hWnd, struct D2WinWndHandlerStrc * pHandlerArray, int32_t nHandlerCount);
 // Unregisters multiple window handlers from array. Iterates array and calls UnregisterWindowHandler for each {type, message, callback} triplet.
-void __fastcall UnregisterWindowHandlerArray(HWND hHandle, struct D2WinWndHandlerStrc * pHandlerArray, int32_t nHandlerCount);
+void __fastcall UnregisterWindowHandlerArray(HWND hWnd, struct D2WinWndHandlerStrc * pHandlerArray, int32_t nHandlerCount);
 // Adds list item from narrow character string. Converts szCharName to wide string (max 256 chars), forwards to AddListItem.
 void __fastcall AddListItemFromCharName(::D2WinList * pList, char * szCharName, fpListEntryCallback nItemData, uint8_t bItemFlags, int32_t nUserData, int32_t bPrepend, int32_t bSelect);
 // Sets custom user data field 0x10 on D2WinTextBox. Validates form type D2WIN_TEXTBOX (10).

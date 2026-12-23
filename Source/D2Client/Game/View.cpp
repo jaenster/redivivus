@@ -368,21 +368,21 @@ void __fastcall ConvertViewCoordsToIsometric(TVIEWDATA * pGameView, int32_t nOff
 }
 
 // 1.14d mac: 0007ca52
-void __fastcall PrepareScene(TVIEWDATA * pGameView, uint32_t nFlags) {
-    if (!pGameView) {
+void __fastcall PrepareScene(TVIEWDATA * pView, uint32_t nFlags) {
+    if (!pView) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1dd);
       exit(-1);
     }
-    if (!(pGameView->pView.right || pGameView->pView.bottom)) {
+    if (!(pView->pView.right || pView->pView.bottom)) {
       return;
     }
 
     uint32_t nBorderType = UI::Path::DrawGetTypeOfBorder();
     if (nBorderType != 3) {
-      Wall2::BuildSceneDrawList(pGameView, nFlags);
+      Wall2::BuildSceneDrawList(pView, nFlags);
     }
 
-    pGameView->nFlags &= -2;
+    pView->nFlags &= -2;
 }
 
 // One seed step from the given words, stored back high word first.

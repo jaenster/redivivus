@@ -111,7 +111,7 @@ int __stdcall FindChargedSkill(struct UNIT * pUnit, int32_t nSkillId, int32_t nS
 // Sets the current charge count of a charged skill on an item. Searches stat lists (flag 0x40) for UNITSTAT_item_charged_skill keyed by nSkillId+nChargeSlot. Clamps nNewChargeCount to [0, maxCharges], packs as (maxCharges*0x100 | newCharges), and writes back via SetStatValueInBaseArraySafe. Recurses into socketed/carried items if not found on the item directly.
 BOOL __stdcall SetChargedSkillCharges(struct UNIT * pUnit, int32_t nSkillId, uint32_t nChargeSlot, uint32_t nNewChargeCount);
 int32_t __stdcall GetByTimeAdjustment(int nPackedByTime, uint32_t nPeriodOfDay, int32_t nTimeOfDay, uint32_t * pnTimePeriod, int * pnMinValue, int * pnMaxValue);
-void __stdcall ApplyEtherealBonus(struct UNIT * pUnit);
+void __stdcall ApplyEtherealBonus(struct UNIT * pItem);
 // Returns 1 if the given automod entry (pMagicAffixTxt points to an AutomagicTxt record) can be applied to pUnit. Rejects stackable items, throwables, items without inventory slots, and items whose type matches the automod's exclusion list; passes only if the item type matches at least one inclusion entry.
 BOOL __stdcall CanApplyAutomod(struct UNIT * pUnit, struct D2MagicAffixTxt * pMagicAffixTxt);
 // Returns 1 if the given affix (pRareAffixTxt points to affix txt record) may be applied to pUnit, 0 if blocked. Checks: classic-only affixes rejected on stackable/throwable items, expansion-only affixes rejected in classic mode, up to 4 exclusion item types (any match = fail), up to 7 inclusion types (must match at least one). Does not check group exclusion despite the name suggesting it.

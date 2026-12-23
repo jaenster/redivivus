@@ -139,7 +139,7 @@
       "dh": "8471f929",
       "paramStorage": [
         [
-          "pLightMap",
+          "pLight",
           "ECX:4"
         ],
         [
@@ -172,7 +172,7 @@
       "dh": "0b16e6e3",
       "paramStorage": [
         [
-          "pLightMap",
+          "pLight",
           "ECX:4"
         ],
         [
@@ -204,7 +204,7 @@
       "dh": "378cfe72",
       "paramStorage": [
         [
-          "pLightMap",
+          "pLight",
           "ECX:4"
         ]
       ]
@@ -248,7 +248,7 @@
       "dh": "80041e0a",
       "paramStorage": [
         [
-          "pLightMap",
+          "pLight",
           "ECX:4"
         ],
         [
@@ -317,7 +317,7 @@
       "dh": "a43b1246",
       "paramStorage": [
         [
-          "pLightMap",
+          "pLight",
           "ECX:4"
         ]
       ]
@@ -751,7 +751,7 @@
       "dh": "83536f40",
       "paramStorage": [
         [
-          "pLightMap",
+          "pLight",
           "EDI:4"
         ]
       ]

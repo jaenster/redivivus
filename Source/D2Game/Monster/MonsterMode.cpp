@@ -526,37 +526,37 @@ void __fastcall TryDropTreasure(::SGAMEDATA * pGame, D2ModeChangeStrc * pUnitKil
     ROOM* pFreeCoordRoom;
     D2MonStatsTxt* pVictimMonStats;
     eCollisionFlags eCollisionFlag;
-    ::UNIT* pVictim = pUnitKill->pUnit;
-    if (!pVictim) {
+    ::UNIT* pUnit = pUnitKill->pUnit;
+    if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ed);
       exit(-1);
     } else {
       eCollisionFlags eCollision;
-      if (FlagBit_D2UnitStrc_eUnitFlags_17(pVictim)) {
+      if (FlagBit_D2UnitStrc_eUnitFlags_17(pUnit)) {
         return;
       }
-      /* bonewall */ if (UnitGetClass(pVictim) == 0x158) {
+      /* bonewall */ if (UnitGetClass(pUnit) == 0x158) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x1f8);
         exit(-1);
       } else {
         eCollisionFlag = COLLISION_ITEMS;
-        eCollision = D2Common::Collision::CheckCollisionBlockPlayerMissile(D2Common::Units::UnitGetRoom(pVictim), D2Common::Units::GetXPosFromDynamicPathUnit(pVictim), D2Common::Units::GetYPosFromDynamicPathUnit(pVictim), eCollisionFlag);
+        eCollision = D2Common::Collision::CheckCollisionBlockPlayerMissile(D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), eCollisionFlag);
         if (eCollision != COLBIT_NONE) {
           return;
         }
 
-        pFreeCoordRoom = D2Common::Units::UnitGetRoom(pVictim);
+        pFreeCoordRoom = D2Common::Units::UnitGetRoom(pUnit);
         if (!pFreeCoordRoom) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ff);
           exit(-1);
         } else {
-          pVictimMonStats = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(UnitGetClass(pVictim));
+          pVictimMonStats = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(UnitGetClass(pUnit));
           if (!pVictimMonStats) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x204);
             exit(-1);
           }
 
-          ItemDecideDrops(pGame, pVictim, 0, pUnitKill);
+          ItemDecideDrops(pGame, pUnit, 0, pUnitKill);
           return;
         }
       }

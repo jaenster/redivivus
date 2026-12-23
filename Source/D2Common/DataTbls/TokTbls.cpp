@@ -52,20 +52,20 @@ void __fastcall AllocTxtPlrmodePlrtype(D2PoolManagerStrc * pMemory) {
     D2PlrTypeModeTxt* pTxtPlrType = (D2PlrTypeModeTxt*)DataTbls::CompileTxt(pMemory, "plrtype", plr, &nTxtPlrTypeSize, 0x34);
     D2PlrTypeModeTxt* pTxtPlrMode = (D2PlrTypeModeTxt*)DataTbls::CompileTxt(pMemory, "plrmode", plr, &nTxtPlrModeSize, 0x34);
     uint32_t nTotalSize = nTxtPlrModeSize + nTxtPlrTypeSize;
-    D2PlrTypeModeTxt* pTxtPlrTypeMode = (D2PlrTypeModeTxt*)D2_ALLOC_POOL_AT(nullptr, nTotalSize * sizeof(*pTxtPlrType), ".\\DATATBLS\\TokTbls.cpp", 0x37);
-    if (!pTxtPlrTypeMode) {
+    D2PlrTypeModeTxt* pTokenStats = (D2PlrTypeModeTxt*)D2_ALLOC_POOL_AT(nullptr, nTotalSize * sizeof(*pTxtPlrType), ".\\DATATBLS\\TokTbls.cpp", 0x37);
+    if (!pTokenStats) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x38);
       exit(-1);
     }
 
-    memcpy(pTxtPlrTypeMode, pTxtPlrType, nTxtPlrTypeSize * sizeof(*pTxtPlrType));
-    D2PlrTypeModeTxt* pMode = pTxtPlrTypeMode + nTxtPlrTypeSize;
+    memcpy(pTokenStats, pTxtPlrType, nTxtPlrTypeSize * sizeof(*pTxtPlrType));
+    D2PlrTypeModeTxt* pMode = pTokenStats + nTxtPlrTypeSize;
     memcpy(pMode, pTxtPlrMode, nTxtPlrModeSize * sizeof(*pTxtPlrMode));
     DataTbls::UnloadBin(pTxtPlrType);
     DataTbls::UnloadBin(pTxtPlrMode);
     pTxtPlrTypeMode3 = pMode;
-    pTxtPlrTypeMode1 = pTxtPlrTypeMode;
-    pTxtPlrTypeMode2 = pTxtPlrTypeMode;
+    pTxtPlrTypeMode1 = pTokenStats;
+    pTxtPlrTypeMode2 = pTokenStats;
     nTxtPlrTypeModeSize = nTotalSize;
 }
 
@@ -114,20 +114,20 @@ void __fastcall AllocTxtObjtypeObjmode(D2PoolManagerStrc * pMemory) {
     D2ObjTypeTxt* pTxtObjType_lcl = (D2ObjTypeTxt*)DataTbls::CompileTxt(pMemory, "objtype", obj, &nObjTypeSize, 0x34);
     D2ObjModeTxt* pTxtObjMode_lcl = (D2ObjModeTxt*)DataTbls::CompileTxt(pMemory, "objmode", obj, &nObjModeSize, 0x34);
     uint32_t nTotalSize = nObjModeSize + nObjTypeSize;
-    D2ObjTypeTxt* pTxtObjType2 = (D2ObjTypeTxt*)D2_ALLOC_POOL_AT(nullptr, nTotalSize * sizeof(D2ObjTypeTxt), ".\\DATATBLS\\TokTbls.cpp", 0x94);
-    if (!pTxtObjType2) {
+    D2ObjTypeTxt* pTokenStats = (D2ObjTypeTxt*)D2_ALLOC_POOL_AT(nullptr, nTotalSize * sizeof(D2ObjTypeTxt), ".\\DATATBLS\\TokTbls.cpp", 0x94);
+    if (!pTokenStats) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x95);
       exit(-1);
     }
 
-    memcpy(pTxtObjType2, pTxtObjType_lcl, nObjTypeSize * sizeof(D2ObjTypeTxt));
-    D2ObjModeTxt* pModes = (D2ObjModeTxt*)(pTxtObjType2 + nObjTypeSize);
+    memcpy(pTokenStats, pTxtObjType_lcl, nObjTypeSize * sizeof(D2ObjTypeTxt));
+    D2ObjModeTxt* pModes = (D2ObjModeTxt*)(pTokenStats + nObjTypeSize);
     memcpy(pModes, pTxtObjMode_lcl, nObjModeSize * sizeof(D2ObjModeTxt));
     DataTbls::UnloadBin(pTxtObjType_lcl);
     DataTbls::UnloadBin(pTxtObjMode_lcl);
     pTxtObjMode = pModes;
-    pTxtObjTypeMode = pTxtObjType2;
-    pTxtObjType = pTxtObjType2;
+    pTxtObjTypeMode = pTokenStats;
+    pTxtObjType = pTokenStats;
     nTxtObjTypeModeSize = nTotalSize;
 }
 

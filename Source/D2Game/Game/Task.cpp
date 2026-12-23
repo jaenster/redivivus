@@ -192,15 +192,15 @@ static void __stdcall LeaveQueueCriticalSection(D2TaskQueueSlotStrc * pSlot) {
 // Provenance: asm 00564400..00564459.
 static void sInsertTaskAtTimestamp(D2TaskQueueSlotStrc * pSlot, D2TaskNodeStrc * pTaskNode, int32_t nDelay) {
     D2LinkNodeStrc* pLink;
-    D2LinkNodeStrc* pInsertPos;
+    D2LinkNodeStrc* pPrev;
     pTaskNode->dwTimestamp += nDelay;
-    pInsertPos = pSlot->sTaskList.pNext;
-    while (pInsertPos != &pSlot->sTaskList && (int32_t)(((D2TaskNodeStrc*)((char*)pInsertPos - offsetof(D2TaskNodeStrc, sLink)))->dwTimestamp - pTaskNode->dwTimestamp) > 0) {
-      pInsertPos = pInsertPos->pNext;
+    pPrev = pSlot->sTaskList.pNext;
+    while (pPrev != &pSlot->sTaskList && (int32_t)(((D2TaskNodeStrc*)((char*)pPrev - offsetof(D2TaskNodeStrc, sLink)))->dwTimestamp - pTaskNode->dwTimestamp) > 0) {
+      pPrev = pPrev->pNext;
     }
 
     pLink = &pTaskNode->sLink;
-    if (!pInsertPos) {
+    if (!pPrev) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6c);
       exit(-1);
     } else {
@@ -210,11 +210,11 @@ static void sInsertTaskAtTimestamp(D2TaskQueueSlotStrc * pSlot, D2TaskNodeStrc *
         exit(-1);
       }
 
-      pLink->pNext = pInsertPos;
-      pPrevNode = pInsertPos->pPrev;
+      pLink->pNext = pPrev;
+      pPrevNode = pPrev->pPrev;
       pLink->pPrev = pPrevNode;
       pPrevNode->pNext = pLink;
-      pInsertPos->pPrev = pLink;
+      pPrev->pPrev = pLink;
       return;
     }
 }
@@ -283,16 +283,16 @@ void __stdcall MoveTasksToSlotAndLinkSlot(D2TaskQueueSlotStrc * pSlot) {
       }
     }
 
-    D2LinkNodeStrc* pSlotLink = &pSlot->sSlotLink;
-    if (!pSlotLink) {
+    D2LinkNodeStrc* pLink = &pSlot->sSlotLink;
+    if (!pLink) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x78);
       exit(-1);
     }
 
-    pSlotLink->pNext = &gsTaskQueueListHead;
-    pSlotLink->pPrev = gsTaskQueueListHead.pPrev;
-    gsTaskQueueListHead.pPrev->pNext = pSlotLink;
-    gsTaskQueueListHead.pPrev = pSlotLink;
+    pLink->pNext = &gsTaskQueueListHead;
+    pLink->pPrev = gsTaskQueueListHead.pPrev;
+    gsTaskQueueListHead.pPrev->pNext = pLink;
+    gsTaskQueueListHead.pPrev = pLink;
 }
 
 // codegen-chosen: the empty-game expiry test, forced inline as the original expands it into the tick

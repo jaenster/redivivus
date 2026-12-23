@@ -54,16 +54,16 @@ POINT * __stdcall AllocPoint();
 // It is NOT a destructor: a destructor does not free its own storage, and this takes the
 // pointer as an ordinary __stdcall stack parameter.
 // @sourcefile .\DATATBLS\FieldTbls.cpp
-void __stdcall FreePoint(POINT * pPoint);
-void __stdcall SetXY(POINT * pPoint, LONG nX, LONG nY);
+void __stdcall FreePoint(POINT * tField);
+void __stdcall SetXY(POINT * tField, LONG nX, LONG nY);
 // Reads a byte value from the field data at the given world coordinates.
 // Used for automap or collision field lookups. Halts on null input.
-uint32_t __stdcall GetFieldValueAtCoords(int * pnFieldOrigin, int32_t nX, int32_t nY);
+uint32_t __stdcall GetFieldValueAtCoords(int * tField, int32_t nX, int32_t nY);
 // Steps one cell through the field towards a target point, adjusting pX/pY
 // using a directional offset table. Returns nonzero if the destination has
 // not been reached (field value != 8). Used by collision path tracing.
 // Called by: TracePathCheckCollision, TestUnit
-uint32_t __stdcall StepFieldTowardsPoint(POINT * pPoint, int * pX, int * pY);
+uint32_t __stdcall StepFieldTowardsPoint(POINT * tField, int * pX, int * pY);
 // Traces a path from (nX,nY) toward pPoint, checking collision flags
 // at each step. Returns 1 if any step hits a collision, 0 if the
 // path is clear. Called by GetFreeCoordinates (3 times).

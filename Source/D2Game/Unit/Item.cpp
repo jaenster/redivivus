@@ -500,20 +500,20 @@ void __fastcall ProcessInventoryUpdates(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       ClearFlagsAndCommands(pGame, pItem);
       if (FlagBit_D2UnitStrc_eUnitFlagsEx_0(pItem)) {
         D2Common::Units::RefreshInventory(pItem, 0);
-        D2InventoryStrc* pSubInventory = pItem->pInventory;
-        if (!pSubInventory) {
+        D2InventoryStrc* pItemInventory = pItem->pInventory;
+        if (!pItemInventory) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a4);
           exit(-1);
         }
 
-        for (D2InventoryToBeUpdatedStrc* pSubEntry = D2Common::INVENTORY::Inventory::GetUpdates(pSubInventory); pSubEntry; pSubEntry = D2Common::INVENTORY::Inventory::GetNextUpdate(pSubEntry)) {
+        for (D2InventoryToBeUpdatedStrc* pSubEntry = D2Common::INVENTORY::Inventory::GetUpdates(pItemInventory); pSubEntry; pSubEntry = D2Common::INVENTORY::Inventory::GetNextUpdate(pSubEntry)) {
           ::UNIT* pSocketedItem = SUnit::FindUnitFromTable(pGame, UNIT_ITEM, D2Common::INVENTORY::Inventory::GetUpdatesUUid(pSubEntry));
           if (pSocketedItem) {
             ClearFlagsAndCommands(pGame, pSocketedItem);
           }
         }
 
-        D2Common::INVENTORY::Inventory::FreeUpdatesFromInventory(pSubInventory);
+        D2Common::INVENTORY::Inventory::FreeUpdatesFromInventory(pItemInventory);
       }
       if (D2Common::ITEMS::Items::CheckItemDataD2ItemCmd(pItem, ITEMCMD_DELETE)) {
         ITEMS::Items::Drop::DeleteItemAndFreeUnit(pGame, pItem);

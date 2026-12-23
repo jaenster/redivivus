@@ -425,13 +425,13 @@ void __fastcall AddBothWays(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pOther
 }
 
 // 1.14d mac: 002777bf
-void __fastcall PartyBroadcastPlayerToAllUnits(::SGAMEDATA * pGame, ::UNIT * pUnit) {
-    if (!pUnit) {
+void __fastcall PartyBroadcastPlayerToAllUnits(::SGAMEDATA * pGame, ::UNIT * pPlayer) {
+    if (!pPlayer) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x14f);
       exit(-1);
     }
 
-    SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)AddBothWays, pUnit);
+    SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)AddBothWays, pPlayer);
 }
 
 // 1.14d mac: 0027790a

@@ -167,22 +167,22 @@ BOOL __fastcall WriteToBuffer(D2SoundSmpStrc * pSoundSmp, uint32_t nSrcPos, uint
 }
 
 // 1.14d mac: 002e8b38
-BOOL __fastcall ClearBuffer(IDirectSoundBuffer * pSoundSmp, DWORD dwWriteOffset, uint32_t nBytesToClear) {
+BOOL __fastcall ClearBuffer(IDirectSoundBuffer * pSoundBuffer, DWORD dwWriteOffset, uint32_t nBytesToClear) {
     void* pLockedBuf = 0;
-    if (!pSoundSmp) {
+    if (!pSoundBuffer) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x14b);
       exit(-1);
     }
 
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSoundSmpCs);
-    HRESULT nHResult = pSoundSmp->Lock(dwWriteOffset, nBytesToClear, &pLockedBuf, (DWORD*)&nBytesToClear, nullptr, nullptr, 0);
+    HRESULT nHResult = pSoundBuffer->Lock(dwWriteOffset, nBytesToClear, &pLockedBuf, (DWORD*)&nBytesToClear, nullptr, nullptr, 0);
     if (nHResult < 0) {
       /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSoundSmpCs);
       return 0;
     }
 
     memset(pLockedBuf, 0, nBytesToClear);
-    pSoundSmp->Unlock(pLockedBuf, nBytesToClear, nullptr, 0);
+    pSoundBuffer->Unlock(pLockedBuf, nBytesToClear, nullptr, 0);
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSoundSmpCs);
     return 1;
 }
@@ -716,30 +716,30 @@ void __fastcall FreeSoundBuffer(uint32_t nFadeTimeMs) {
     }
 }
 
-BOOL __fastcall CheckBufferLost(D2SoundSmpStrc * pSoundSmp) {
+BOOL __fastcall CheckBufferLost(D2SoundSmpStrc * pSample) {
     const DWORD dwBufferLostFlag = 0x2;
     const HRESULT nBufferLost = -0x7787ff6a;
-    if (!pSoundSmp->ptSoundBuffer) {
+    if (!pSample->ptSoundBuffer) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x122);
       exit(-1);
     }
 
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSoundSmpCs);
     DWORD dwBufferStatus;
-    HRESULT nHResult = pSoundSmp->ptSoundBuffer->GetStatus(&dwBufferStatus);
+    HRESULT nHResult = pSample->ptSoundBuffer->GetStatus(&dwBufferStatus);
     if (nHResult < 0) {
       /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSoundSmpCs);
       return FALSE;
     }
     if (dwBufferStatus & dwBufferLostFlag) {
       do {
-        nHResult = pSoundSmp->ptSoundBuffer->Restore();
+        nHResult = pSample->ptSoundBuffer->Restore();
         if (nHResult == nBufferLost) {
           Sleep(10);
         }
       } while (nHResult < 0);
 
-      Stop(pSoundSmp);
+      Stop(pSample);
     }
 
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSoundSmpCs);

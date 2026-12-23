@@ -178,12 +178,12 @@ static D2LRUCacheNodeStrc * sAllocEntry(D2LRUCacheStrc * pCache, int32_t nEntryS
       return nullptr;
     }
 
-    D2LRUCacheNodeStrc* pEntry = pCache->pFreeHead;
-    if (!pEntry) {
-      pEntry = 0;
+    D2LRUCacheNodeStrc* pBlock = pCache->pFreeHead;
+    if (!pBlock) {
+      pBlock = 0;
     } else {
       D2LRUCacheNodeStrc* pNextEntry;
-      pNextEntry = pEntry->pNext;
+      pNextEntry = pBlock->pNext;
       pCache->pFreeHead = pNextEntry;
       if (pNextEntry) {
         pNextEntry->pPrev = 0;
@@ -191,25 +191,25 @@ static D2LRUCacheNodeStrc * sAllocEntry(D2LRUCacheStrc * pCache, int32_t nEntryS
         pCache->pFreeTail = 0;
       }
 
-      pEntry->pNext = 0;
-      pEntry->pPrev = 0;
+      pBlock->pNext = 0;
+      pBlock->pPrev = 0;
     }
     if (!pCache->pLRUTail) {
-      pCache->pLRUHead = pEntry;
+      pCache->pLRUHead = pBlock;
     } else {
-      pCache->pLRUTail->pNext = pEntry;
-      pEntry->pPrev = pCache->pLRUTail;
+      pCache->pLRUTail->pNext = pBlock;
+      pBlock->pPrev = pCache->pLRUTail;
     }
 
-    pCache->pLRUTail = pEntry;
-    if (!pEntry) {
+    pCache->pLRUTail = pBlock;
+    if (!pBlock) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9f);
       exit(-1);
     }
 
     pCache->nCount++;
     pCache->nBytesUsed += nEntrySize;
-    return pEntry;
+    return pBlock;
 }
 
 // @sourcefile .\SRC\LRUCache.cpp
@@ -248,26 +248,26 @@ void __fastcall FreeEntry(D2LRUCacheStrc * pCache, D2LRUCacheNodeStrc * pNode) {
 }
 
 // 1.14d mac: 00131f8d
-void __fastcall MoveToFront(D2LRUCacheStrc * pCache, D2LRUCacheNodeStrc * pNode) {
+void __fastcall MoveToFront(D2LRUCacheStrc * pCache, D2LRUCacheNodeStrc * pBlock) {
     if (!pCache->nCount) {
       return;
     }
 
     pCache->nHitCount++;
-    if (!pNode) {
+    if (!pBlock) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe9);
       exit(-1);
     }
 
-    sUnlink(pCache, pNode);
+    sUnlink(pCache, pBlock);
     if (!pCache->pLRUTail) {
-      pCache->pLRUHead = pNode;
+      pCache->pLRUHead = pBlock;
     } else {
-      pCache->pLRUTail->pNext = pNode;
-      pNode->pPrev = pCache->pLRUTail;
+      pCache->pLRUTail->pNext = pBlock;
+      pBlock->pPrev = pCache->pLRUTail;
     }
 
-    pCache->pLRUTail = pNode;
+    pCache->pLRUTail = pBlock;
 }
 
 // @sourcefile .\SRC\LRUCache.cpp

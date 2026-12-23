@@ -253,25 +253,25 @@ BOOL __stdcall Push(D2ControlMsg * pScrollbar) {
 
 // 1.14d mac: 0004cc06 D2Win::Src::D2WinScrollbar::Mouse
 BOOL __stdcall Mouse(D2ControlMsg * pScrollbar) {
-    D2ControlStrc* pControl = pScrollbar->pControl;
-    if (pControl->eType != D2WIN_SCROLLBAR) {
+    D2ControlStrc* pScrollbarData = pScrollbar->pControl;
+    if (pScrollbarData->eType != D2WIN_SCROLLBAR) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1b0);
       exit(-1);
     }
-    // pControl[1] is the 0x40 bytes past the control header: bUpArrowPressed, bDownArrowPressed and
+    // pScrollbarData[1] is the 0x40 bytes past the control header: bUpArrowPressed, bDownArrowPressed and
     // nWheelLockFlag in 32 bits. On 64-bit the header is wider and pDC6 is 8 bytes, which also
     // cleared nMaxValue, so the fields are named instead.
 #if D2_ARCH_X86
-    if (!pControl[1].eType && !pControl[1].pDC6 && !pControl[1].dwSizeY) {
+    if (!pScrollbarData[1].eType && !pScrollbarData[1].pDC6 && !pScrollbarData[1].dwSizeY) {
       return 0;
     }
 
-    pControl[1].eType = 0;
-    pControl[1].pDC6 = 0;
-    pControl[1].dwSizeY = 0;
+    pScrollbarData[1].eType = 0;
+    pScrollbarData[1].pDC6 = 0;
+    pScrollbarData[1].dwSizeY = 0;
     return 1;
 #else
-    ::D2WinScrollbar* pBar = (::D2WinScrollbar*)pControl;
+    ::D2WinScrollbar* pBar = (::D2WinScrollbar*)pScrollbarData;
     if (!pBar->bUpArrowPressed && !pBar->bDownArrowPressed && !pBar->nWheelLockFlag) {
       return 0;
     }
@@ -284,7 +284,7 @@ BOOL __stdcall Mouse(D2ControlMsg * pScrollbar) {
 }
 
 // 1.14d mac: 0004c7e2 D2Win::Src::D2WinScrollbar::Draw
-BOOL __fastcall Draw(::D2WinScrollbar * pScrollbar) {
+BOOL __fastcall Draw(::D2WinScrollbar * pChild) {
     int nDrawY;
     D2GfxDataStrc sGfxData;
     D2ControlMsg pScrollbarArg;
@@ -292,31 +292,31 @@ BOOL __fastcall Draw(::D2WinScrollbar * pScrollbar) {
     uint32_t dwState;
     int32_t nLine;
     int nDC6;
-    if (!pScrollbar) {
+    if (!pChild) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe7);
       exit(-1);
     } else {
       uint32_t nGlobalTickCount;
-      if (pScrollbar->sControl.eType != D2WIN_SCROLLBAR) {
+      if (pChild->sControl.eType != D2WIN_SCROLLBAR) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe8);
         exit(-1);
       }
 
-      dwState = pScrollbar->sControl.dwState;
+      dwState = pChild->sControl.dwState;
       if (Fog::BitBuffer::gadwBitMasks[2] & dwState && Fog::BitBuffer::gadwBitMasks[0] & dwState) {
-        pDC6 = pScrollbar->sControl.pDC6; // steer-ok: generated form, kept as emitted
-        nLine = pScrollbar->sControl.dwPosX;
-        nDrawY = pScrollbar->sControl.dwPosY - 1;
-        if (!pScrollbar->nMaxValue) {
+        pDC6 = pChild->sControl.pDC6; // steer-ok: generated form, kept as emitted
+        nLine = pChild->sControl.dwPosX;
+        nDrawY = pChild->sControl.dwPosY - 1;
+        if (!pChild->nMaxValue) {
           return 1;
         }
 
         nGlobalTickCount = D2WinMain::IsMouseButtonDown();
         if (!nGlobalTickCount) {
-          pScrollbar->nWheelLockFlag = 0;
+          pChild->nWheelLockFlag = 0;
         }
-        if (pScrollbar->nWheelLockFlag) {
-          pScrollbarArg.pControl = &pScrollbar->sControl;
+        if (pChild->nWheelLockFlag) {
+          pScrollbarArg.pControl = &pChild->sControl;
           pScrollbarArg.uMsg = 0x201;
           D2WinScrollbar::Push(&pScrollbarArg);
         }
@@ -324,23 +324,23 @@ BOOL __fastcall Draw(::D2WinScrollbar * pScrollbar) {
         memset(&sGfxData, 0, sizeof(sGfxData));
         sGfxData.pDC6 = pDC6;
         sGfxData.nDirection = 0;
-        sGfxData.nFrameNumber = pScrollbar->bDownArrowPressed != 0 ? 0x3U : 0x1U;
+        sGfxData.nFrameNumber = pChild->bDownArrowPressed != 0 ? 0x3U : 0x1U;
         D2gfx::D2GFX::DrawImage(&sGfxData, nLine, nDrawY, -1, DRAW_SOLID, nullptr);
         sGfxData.nFrameNumber = 5;
-        if (pScrollbar->sControl.dwSizeY - 10 > 10) {
+        if (pChild->sControl.dwSizeY - 10 > 10) {
           nDC6 = 0xa;
           do {
             nDC6 = nDC6 + 8 + 2;
             nDrawY += -10;
             D2gfx::D2GFX::DrawImage(&sGfxData, nLine, nDrawY, -1, DRAW_SOLID, nullptr);
-          } while (nDC6 < pScrollbar->sControl.dwSizeY - 10);
+          } while (nDC6 < pChild->sControl.dwSizeY - 10);
         }
 
-        sGfxData.nFrameNumber = pScrollbar->bUpArrowPressed ? 2 : 0;
-        D2gfx::D2GFX::DrawImage(&sGfxData, nLine, pScrollbar->sControl.dwPosY - pScrollbar->sControl.dwSizeY + 9, -1, DRAW_SOLID, nullptr);
-        nDrawY = pScrollbar->sControl.dwSizeY;
+        sGfxData.nFrameNumber = pChild->bUpArrowPressed ? 2 : 0;
+        D2gfx::D2GFX::DrawImage(&sGfxData, nLine, pChild->sControl.dwPosY - pChild->sControl.dwSizeY + 9, -1, DRAW_SOLID, nullptr);
+        nDrawY = pChild->sControl.dwSizeY;
         sGfxData.nFrameNumber = 4;
-        D2gfx::D2GFX::DrawImage(&sGfxData, nLine, (nDrawY - 0x1e) * pScrollbar->nPosition / pScrollbar->nMaxValue - nDrawY + 0x13 + pScrollbar->sControl.dwPosY, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, nLine, (nDrawY - 0x1e) * pChild->nPosition / pChild->nMaxValue - nDrawY + 0x13 + pChild->sControl.dwPosY, -1, DRAW_SOLID, nullptr);
         return 1;
       }
 

@@ -2488,14 +2488,14 @@ static void __stdcall sInitSummonedPet(::UNIT * pUnit, ::SGAMEDATA * pGame, D2Mo
     return nullptr;
 }
 
-// Enumerates all units within nDistance of the caster's current target/cursor position and invokes ppfnProc(unit, nSkillLevel) on each. Uses GetTargetOrCursorPos for the origin, finds the best nearby room, runs FindAllMatchingUnitsInNeighboredRooms with nUnitFindFlags, then iterates the result array. Validates ppfnProc with IsBadCodePtr and halts with an unrecoverable error if invalid. Frees the unit-find data after iteration.
+// Enumerates all units within nDistance of the caster's current target/cursor position and invokes pfnCurse(unit, nSkillLevel) on each. Uses GetTargetOrCursorPos for the origin, finds the best nearby room, runs FindAllMatchingUnitsInNeighboredRooms with nUnitFindFlags, then iterates the result array. Validates pfnCurse with IsBadCodePtr and halts with an unrecoverable error if invalid. Frees the unit-find data after iteration.
 // 1.14d mac: 0026da72
-void __fastcall ForEachUnitInRangeCallback(::SGAMEDATA * pGame, int32_t nUnitFindFlags, ::UNIT * pUnit, int32_t nSkillLevel, int32_t nDistance, fnSkillUnitProc ppfnProc) {
+void __fastcall ForEachUnitInRangeCallback(::SGAMEDATA * pGame, int32_t nUnitFindFlags, ::UNIT * pUnit, int32_t nSkillLevel, int32_t nDistance, fnSkillUnitProc pfnCurse) {
     uint32_t nTargetX;
     uint32_t nTargetY;
     D2UnitFindArgStrc sUnitFindArg;
     D2UnitFindDataStrc sUnitFindData;
-    if (!ppfnProc) {
+    if (!pfnCurse) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1047);
       exit(-1);
     }
@@ -2516,13 +2516,13 @@ void __fastcall ForEachUnitInRangeCallback(::SGAMEDATA * pGame, int32_t nUnitFin
 
     D2Common::Units::UnitFinds::InitUnitFindData(pGame->pMemoryPool, &sUnitFindData, pRoom, nTargetX, nTargetY, nDistance, nullptr, &sUnitFindArg);
     D2Common::Units::UnitFinds::UnitFindCullRange(&sUnitFindData);
-    if (IsBadCodePtr((FARPROC)ppfnProc)) {
+    if (IsBadCodePtr((FARPROC)pfnCurse)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x1061);
       exit(-1);
     }
 
     for (int i = 0; i < sUnitFindData.nCountedUnits; i++) {
-      (*ppfnProc)(pGame, pUnit, sUnitFindData.phUnitsArray->aFoundUnitsList[i], nSkillLevel);
+      (*pfnCurse)(pGame, pUnit, sUnitFindData.phUnitsArray->aFoundUnitsList[i], nSkillLevel);
     }
 
     D2Common::Units::UnitFinds::FreeUnitFindData(&sUnitFindData);

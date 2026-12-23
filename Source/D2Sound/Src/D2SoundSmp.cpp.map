@@ -87,7 +87,7 @@
       "dh": "39d67941",
       "paramStorage": [
         [
-          "pSoundSmp",
+          "pSoundBuffer",
           "ECX:4"
         ],
         [
@@ -874,7 +874,7 @@
       "dh": "a25fced6",
       "paramStorage": [
         [
-          "pSoundSmp",
+          "pSample",
           "ECX:4"
         ]
       ]

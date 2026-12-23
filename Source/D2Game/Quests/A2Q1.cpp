@@ -315,7 +315,7 @@ BOOL __fastcall SetCannotComplete(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pA
 // 1.14d mac: 0022b7b4
 BOOL __fastcall CheckRadamentKillAndReward(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     uint16_t nPartyId;
-    D2QuestDataStrc* pRadamentRoom;
+    D2QuestDataStrc* pQuestInfo;
     uint32_t nAdjacentRoomIdx;
     D2UnitDataPlayerStrc* pQuestData;
     BOOL bQuestState;
@@ -328,13 +328,13 @@ BOOL __fastcall CheckRadamentKillAndReward(::SGAMEDATA * pGame, ::UNIT * pUnit, 
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (pRoom) {
       D2BitBufferStrc* pBitBuffer;
-      pRadamentRoom = GetQuestDataByQuestNoInternal(pGame, QUESTINT_RadamentsLair);
-      if (!pRadamentRoom) {
+      pQuestInfo = GetQuestDataByQuestNoInternal(pGame, QUESTINT_RadamentsLair);
+      if (!pQuestInfo) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x186);
         exit(-1);
       }
 
-      pA1Q1Data = pRadamentRoom->pQuestSpecificData.pA2Q1;
+      pA1Q1Data = pQuestInfo->pQuestSpecificData.pA2Q1;
       bPlayerNearKill = 0;
       if (pRoom == pA1Q1Data->pRadamentRoom) {
         bPlayerNearKill = 1;
@@ -356,16 +356,16 @@ BOOL __fastcall CheckRadamentKillAndReward(::SGAMEDATA * pGame, ::UNIT * pUnit, 
 
       pQuestData = D2Common::Units::GetPlayerData(pPlayerUnit_lcl);
       pBitBuffer = pQuestData->pQuestRecord[pGame->nDifficulty];
-      /* GetQuestState Completed: skip if book already obtained self game */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pRadamentRoom->nQuestIdReal, QUESTSTATE_Completed);
+      /* GetQuestState Completed: skip if book already obtained self game */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestInfo->nQuestIdReal, QUESTSTATE_Completed);
       /* GetQuestState RewardAwaits: skip if book already owed/awaiting collection */ if (!bQuestState) {
-        bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pRadamentRoom->nQuestIdReal, QUESTSTATE_RewardAwaits);
+        bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestInfo->nQuestIdReal, QUESTSTATE_RewardAwaits);
         if (!bQuestState && bPlayerNearKill) {
-          /* SetQuestState JustCompleted (0xd): Radament just slain, eligible player */ D2Common::QuestRecord::SetQuestState(pBitBuffer, pRadamentRoom->nQuestIdReal, QUESTSTATE_JustCompleted);
-          /* SetQuestState RewardAwaits (1): book is now owed to self player */ D2Common::QuestRecord::SetQuestState(pBitBuffer, pRadamentRoom->nQuestIdReal, QUESTSTATE_RewardAwaits);
+          /* SetQuestState JustCompleted (0xd): Radament just slain, eligible player */ D2Common::QuestRecord::SetQuestState(pBitBuffer, pQuestInfo->nQuestIdReal, QUESTSTATE_JustCompleted);
+          /* SetQuestState RewardAwaits (1): book is now owed to self player */ D2Common::QuestRecord::SetQuestState(pBitBuffer, pQuestInfo->nQuestIdReal, QUESTSTATE_RewardAwaits);
           /* SetQuestState Step0x05 (9): "reward earned, Book of Skill not yet read"
                          marker */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_RadamentsLair, QUESTSTATE_Step0x05);
           pPartyUnit = pPlayerUnit_lcl;
-          SendQuestInfoToUnit(pRadamentRoom->pGame, pPlayerUnit_lcl);
+          SendQuestInfoToUnit(pQuestInfo->pGame, pPlayerUnit_lcl);
           nPartyId = UNIT::SUnit::GetPartyId(pPartyUnit);
           if (nPartyId != 0xffff) {
             UNIT::Party::ExecuteFuncForEveryPartyMember(pGame, nPartyId, (::fpPartyMemberFunction)SetRadamentRewardOnPartyMember, nullptr);

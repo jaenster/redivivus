@@ -45,7 +45,7 @@ void __fastcall GetViewRect(struct TVIEWDATA * pGameView, int * pLeft, int * pTo
 void __fastcall SetCenterXY(struct TVIEWDATA * pGameView, uint32_t x, uint32_t y);
 void __fastcall GetCenterXY(struct TVIEWDATA * pGameView, int * nCenterX, int * nCenterY);
 void __fastcall ConvertViewCoordsToIsometric(struct TVIEWDATA * pGameView, int32_t nOffsetX, int32_t nOffsetY, int * pOutX, int * pOutY);
-void __fastcall PrepareScene(struct TVIEWDATA * pGameView, uint32_t nFlags);
+void __fastcall PrepareScene(struct TVIEWDATA * pView, uint32_t nFlags);
 void __stdcall GenerateRandomViewParams(int32_t nStarIndex, int32_t bRespawn);
 // Renders the animated star-field overlay used in the Arcane Sanctuary. On first call, seeds a PRNG from SHAKE_StartTickcount, generates 8 brightness-graduated palette entries into gaArcaneStarColorTable, then calls GenerateRandomViewParams for each of the 256 stars. Each frame, draws all 256 stars as single-pixel lines using DrawLine. Every 40 ms (tick delta > 0x28), advances each star's X position by its velocity; stars that fall off-screen are re-randomised via GenerateRandomViewParams.
 void __stdcall DrawOverlayArcaneStars();

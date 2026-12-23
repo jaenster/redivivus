@@ -1398,8 +1398,8 @@ void __fastcall HandleUnsocketItems(::UNIT * pUnit) {
 }
 
 // 1.14d mac: 0010136e
-static inline void __stdcall sDropItemToGroundWithMode(::UNIT * pUnit, uint16_t nX, uint16_t nY, int32_t nAnimMode, int32_t bFindRoom, eInventoryPage eInvPage) {
-    if (!pUnit) {
+static inline void __stdcall sDropItemToGroundWithMode(::UNIT * pItem, uint16_t nX, uint16_t nY, int32_t nAnimMode, int32_t bFindRoom, eInventoryPage eInvPage) {
+    if (!pItem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xac);
       exit(-1);
     }
@@ -1409,8 +1409,8 @@ static inline void __stdcall sDropItemToGroundWithMode(::UNIT * pUnit, uint16_t 
       pRoom = CUnit::FindRoom((uint32_t)nX, (uint32_t)nY);
     }
 
-    SetAnimModeAndPlace(pUnit, pRoom, (uint32_t)nX, (uint32_t)nY, nAnimMode, 0);
-    D2Common::ITEMS::Items::SetItemDataPage(pUnit, eInvPage);
+    SetAnimModeAndPlace(pItem, pRoom, (uint32_t)nX, (uint32_t)nY, nAnimMode, 0);
+    D2Common::ITEMS::Items::SetItemDataPage(pItem, eInvPage);
 }
 
 // @sourcefile .\UNIT\Item.cpp

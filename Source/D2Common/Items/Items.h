@@ -514,7 +514,7 @@ BOOL __stdcall CheckIfItemIsNotBrokenAndNotDisabled(struct UNIT * pUnit);
 int32_t __stdcall PlayerGetUnidentifiedItemsCount(struct UNIT * pUnit);
 int32_t __stdcall GetBonusLifeBasedOnClass(struct UNIT * pPlayer, int32_t nValue);
 int32_t __stdcall GetBonusManaBasedOnClass(struct UNIT * pPlayer, int32_t nValue);
-uint16_t __stdcall GetItemDataItemVersion(struct UNIT * pUnit);
+uint16_t __stdcall GetItemDataItemVersion(struct UNIT * pControlUnit);
 void __stdcall SetItemDataItemVersion(struct UNIT * pUnit, int16_t wItemVersion);
 // Calculates frames-per-attack for a weapon held by pUnit. Builds the COF path from unit/inventory state, looks up frame count and animation speed via ANIMDATA, then computes (frames&lt;&lt;8) / (((IAS+baseAttackRate+100)*animSpeed)/100). Halts with internal error if item is not a weapon or COF data is missing.
 int __stdcall CalcWeaponAttackSpeed(struct UNIT * pUnit, struct UNIT * pItem);
@@ -524,7 +524,7 @@ uint32_t __stdcall GetItemDataD2ItemFlagIsEthereal(struct UNIT * pUnit);
 // Deserializes the header fields of a D2 item from a packed bit-stream into a D2UnitDataItemDetailsStrc. Reads flags (32 bits), skips 10 bits (version + destination prefix), decodes the 3-bit destination: if stored/socketed (3 or 5) reads 16-bit x/y grid coords; otherwise reads body-loc, x, y, and inventory page. Handles the BODYPART (ear) special case for the item code tag, applies a legacy "nec " -> "neg " fixup for saves pre-version 0x5D, converts the 4-char code to a classId, and reads the socket count for non-compact non-crude items.
 BOOL __stdcall ITEMSReadInfoFromStreamVersioned(uint8_t * pBytesAfterId, size_t size, BOOL isSave, struct D2UnitDataItemDetailsStrc * itemData, int32_t nFileVersion);
 int32_t __stdcall GetTxtSetItemsSetIndex(struct UNIT * pUnit);
-eD2ItemTypes __stdcall GetItemDataType(struct UNIT * pUnit);
+eD2ItemTypes __stdcall GetItemDataType(struct UNIT * pItem);
 uint32_t __stdcall GetRequiredLevel(struct UNIT * pUnit, struct UNIT * pUnit2);
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
 int32_t __stdcall GetTxtItemTypesThrowable(struct UNIT * pUnit);

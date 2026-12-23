@@ -345,7 +345,7 @@ BOOL __fastcall LoadPaletteFromPCX(LPCSTR szFilePath) {
     return 0;
 }
 
-BOOL __stdcall InitPalette(LPCSTR szPaletteFile, int nStartIndex, int nEndIndex) {
+BOOL __stdcall InitPalette(LPCSTR pszPalette, int nStartIndex, int nEndIndex) {
     // Static local variables (originally global data)
     static uint8_t aPaletteFileRgb[768] = {}; D2_STATIC_GUARD(aPaletteFileRgb, "D2CMP::Draw::InitPalette::aPaletteFileRgb");
 
@@ -355,8 +355,8 @@ BOOL __stdcall InitPalette(LPCSTR szPaletteFile, int nStartIndex, int nEndIndex)
     HANDLE hFile;
     DWORD dwFileSize;
     uint32_t nPaletteIndex;
-    LPCSTR lpFileName = szPaletteFile;
-    if (!szPaletteFile) {
+    LPCSTR lpFileName = pszPalette;
+    if (!pszPalette) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3b6);
       exit(-1);
     } else if (nStartIndex > nEndIndex) {
@@ -380,7 +380,7 @@ BOOL __stdcall InitPalette(LPCSTR szPaletteFile, int nStartIndex, int nEndIndex)
       } while (nDelta < 0x100);
 
       gnDrawTransparentColorRGB = 0;
-      szStringEnd = Storm::Source::SSTR::SStrLen((char*)szPaletteFile);
+      szStringEnd = Storm::Source::SSTR::SStrLen((char*)pszPalette);
       if (szStringEnd) {
         /* HANDLE hTemplateFile for CreateFileA */ /* DWORD dwFlagsAndAttributes for CreateFileA */ /* DWORD dwCreationDisposition for CreateFileA */ /* LPSECURITY_ATTRIBUTES lpSecurityAttributes for CreateFileA */ /* DWORD dwShareMode for CreateFileA */ /* DWORD dwDesiredAccess for CreateFileA */ /* LPCSTR lpFileName for CreateFileA */ hFile = CreateFileA(lpFileName, 0x80000000, 1, (LPSECURITY_ATTRIBUTES)0x0, 3, 0, (HANDLE)0x0);
         if (hFile == (HANDLE)-1) {
@@ -392,9 +392,9 @@ BOOL __stdcall InitPalette(LPCSTR szPaletteFile, int nStartIndex, int nEndIndex)
 
         /* LPDWORD lpFileSizeHigh for GetFileSize */ /* HANDLE hFile for GetFileSize */ dwFileSize = GetFileSize(hFile, (LPDWORD)&nStartIndex);
         if (dwFileSize == 0x300) {
-          /* LPOVERLAPPED lpOverlapped for ReadFile */ /* LPDWORD lpNumberOfBytesRead for ReadFile */ /* DWORD nNumberOfBytesToRead for ReadFile */ /* LPVOID lpBuffer for ReadFile */ /* HANDLE hFile for ReadFile */ szPaletteFile = (LPCSTR)0x0;
-          ReadFile(hFile, aPaletteFileRgb, sizeof(aPaletteFileRgb), (LPDWORD)&szPaletteFile, (LPOVERLAPPED)0x0);
-          if (szPaletteFile == (LPCSTR)0x300) {
+          /* LPOVERLAPPED lpOverlapped for ReadFile */ /* LPDWORD lpNumberOfBytesRead for ReadFile */ /* DWORD nNumberOfBytesToRead for ReadFile */ /* LPVOID lpBuffer for ReadFile */ /* HANDLE hFile for ReadFile */ pszPalette = (LPCSTR)0x0;
+          ReadFile(hFile, aPaletteFileRgb, sizeof(aPaletteFileRgb), (LPDWORD)&pszPalette, (LPOVERLAPPED)0x0);
+          if (pszPalette == (LPCSTR)0x300) {
             nPaletteIndex = 0;
             do {
               gaGlobalPaletteRed[nPaletteIndex].b = aPaletteFileRgb[nPaletteIndex * 3];
@@ -775,7 +775,7 @@ static void sBuildBrightenLightnessTable(LPPALETTEENTRY pPalette, D2HSLColorStrc
     } while (nOutputIndex < 0x100);
 }
 
-LPPALETTEENTRY __stdcall BuildAllPaletteTables(tagPALETTEENTRY * pPaletteEntry) {
+LPPALETTEENTRY __stdcall BuildAllPaletteTables(tagPALETTEENTRY * pPal) {
     // Static local variables (originally global data)
     static uint8_t gpPaletteArray[39] = {
     0xff, 0xff, 0xff,
@@ -794,13 +794,13 @@ LPPALETTEENTRY __stdcall BuildAllPaletteTables(tagPALETTEENTRY * pPaletteEntry) 
 }; D2_STATIC_GUARD(gpPaletteArray, "D2CMP::Draw::BuildAllPaletteTables::gpPaletteArray");
 
     D2HSLColorStrc ahslColors[256];
-    if (!pPaletteEntry) {
+    if (!pPal) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ab);
       exit(-1);
     }
 
     LPPALETTEENTRY pPaletteData = (LPPALETTEENTRY)D2Hell::D2MemVirtualAlloc(0x6c327);
-    memcpy(pPaletteData, pPaletteEntry, 256 * sizeof(tagPALETTEENTRY));
+    memcpy(pPaletteData, pPal, 256 * sizeof(tagPALETTEENTRY));
     DRAW_ConvertPaletteRGBtoHSLLocal(&pPaletteData->peRed, ahslColors);
     BuildAlphaBlendTables(pPaletteData);
     BuildDarkenTable(pPaletteData);

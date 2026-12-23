@@ -144,7 +144,7 @@ namespace D2Game::UNIT::sunitproxy {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 struct D2MonsterAiStrc * __fastcall GetMonsterAI(struct UNIT * pUnit);
-struct D2GameNpcStrc * __fastcall GetGameNpcbyClassId(::SGAMEDATA * pGame, int32_t nNpcClassId, int * pNpcIndex);
+struct D2GameNpcStrc * __fastcall GetGameNpcbyClassId(::SGAMEDATA * pGame, int32_t mc, int * pNpcIndex);
 struct D2GameNpcStrc * __fastcall GetGameNpcByUnit(::SGAMEDATA * pGame, struct UNIT * pUnit, int * pNpcIndex);
 // @sourcefile .\UNIT\sunitproxy.cpp
 void __fastcall AddItemToNpcProxy(struct UNIT * pNpcUnit, ::SGAMEDATA * pGame, struct UNIT * pUnit, uint32_t dwTradeParam);

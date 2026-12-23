@@ -271,14 +271,14 @@ BOOL __fastcall SetRewardForNearbyPlayers(::SGAMEDATA * pGame, ::UNIT * pUnit, v
     D2BitBufferStrc* pBitBuffer;
     ::UNIT* pUnitLocal = pUnit;
     ROOM* pUnitRoom = D2Common::Units::UnitGetRoom(pUnit);
-    D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_SistersBurialGrounds);
-    if (!pQuestData) {
+    D2QuestDataStrc* pQuestInfo = GetQuestDataByQuestNoInternal(pGame, QUESTINT_SistersBurialGrounds);
+    if (!pQuestInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x133);
       exit(-1);
     }
-    if (pQuestData->pQuestSpecificData.pA1Q2->bRewardGiven) {
+    if (pQuestInfo->pQuestSpecificData.pA1Q2->bRewardGiven) {
       ::UNIT* pBloodRaven;
-      pBloodRaven = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pQuestData->pQuestSpecificData.pA1Q2->nBloodRavenGUID);
+      pBloodRaven = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pQuestInfo->pQuestSpecificData.pA1Q2->nBloodRavenGUID);
       pBloodRavenRoom = D2Common::Units::UnitGetRoom(pBloodRaven);
       if (pUnitRoom) {
         bIsNearBloodRaven = 0;

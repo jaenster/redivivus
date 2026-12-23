@@ -1081,14 +1081,14 @@ void __stdcall EnvFreeClientSide() {
 void __fastcall TransitionState(uint32_t nState) {
     if (3 >= nState) {
       {
-        ::UNIT* pPlayer;
+        ::UNIT* pCtrlUnit;
         if (!((!gnWeatherTransitionLock || !nState) && (!gnWeatherStateAct5 || nState == 2))) {
           return;
         }
 
         gnWeatherCurrentTransitionState = nState;
-        pPlayer = UNIT::Player::GetPlayerUnitUI();
-        if (!pPlayer) {
+        pCtrlUnit = UNIT::Player::GetPlayerUnitUI();
+        if (!pCtrlUnit) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x137);
           exit(-1);
         }
@@ -1099,7 +1099,7 @@ void __fastcall TransitionState(uint32_t nState) {
           break;
           case 1:
             UpdateStateAct5(0);
-          gnWeatherOffsetXModulo = D2Game::Seed::RollBetweenMinAndMax(&pPlayer->sSeed, 0x20, 0xe0);
+          gnWeatherOffsetXModulo = D2Game::Seed::RollBetweenMinAndMax(&pCtrlUnit->sSeed, 0x20, 0xe0);
           return;
           case 2:
             LoadCustomSettingsPerAreaAct5();
@@ -1149,7 +1149,7 @@ void __stdcall UpdateTransition(D2SeedStrc * pSeed) {
     static uint32_t gnWeatherTransitionDurationRolled; D2_STATIC_GUARD_BSS(gnWeatherTransitionDurationRolled, "D2Client::Draw::Weather::UpdateTransition::gnWeatherTransitionDurationRolled");
     static uint32_t gnWeatherTransitionTicksRemaining; D2_STATIC_GUARD_BSS(gnWeatherTransitionTicksRemaining, "D2Client::Draw::Weather::UpdateTransition::gnWeatherTransitionTicksRemaining");
 
-    ::UNIT* pPlayer;
+    ::UNIT* pCtrlUnit;
     if (!gnWeatherStateAct5 || gnWeatherCurrentTransitionState == 2) {
       uint32_t nCurrentState;
       nCurrentState = gnWeatherCurrentTransitionState;
@@ -1174,8 +1174,8 @@ void __stdcall UpdateTransition(D2SeedStrc * pSeed) {
       gnWeatherTransitionInitialized = (float)gnWeatherParticleState * 0.00390625;
     } else if (!gnWeatherTransitionLock) {
       gnWeatherCurrentTransitionState = 2;
-      pPlayer = UNIT::Player::GetPlayerUnitUI();
-      if (!pPlayer) {
+      pCtrlUnit = UNIT::Player::GetPlayerUnitUI();
+      if (!pCtrlUnit) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x137);
         exit(-1);
       }

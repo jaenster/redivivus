@@ -39,7 +39,7 @@
       "dh": "91d9332a",
       "paramStorage": [
         [
-          "pMagicAffixLine",
+          "pMods",
           "ECX:4"
         ],
         [
@@ -2310,7 +2310,7 @@
       "dh": "51290204",
       "paramStorage": [
         [
-          "pUnit",
+          "pItem",
           "Stack[0x4]:4"
         ]
       ]

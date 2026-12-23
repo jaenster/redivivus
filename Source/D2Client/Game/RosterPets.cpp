@@ -124,34 +124,34 @@ void __fastcall AddRosterPet(int32_t nRosterGUID, int32_t nOwnerGUID, int32_t nS
 // 1.14d mac: 000764ba
 void __fastcall AddRosterPetMerc(DWORD nRosterGUID, int32_t nOwnerGUID, int32_t nSkillID, int32_t nRosterType, D2RosterMercArg * pMercArg) {
     D2MercInitArgStrc sMercInit;
-    D2RosterPetStrc* pRosterPet;
+    D2RosterPetStrc* pPet;
     if (nSkillID == 7) {
       RemoveRosterPetsBySkillID(nRosterGUID);
     }
 
-    pRosterPet = RosterPets::pRosterPet;
-    for (; pRosterPet && pRosterPet->nRosterGUID != nRosterGUID; pRosterPet = pRosterPet->pNext) {}
+    pPet = RosterPets::pRosterPet;
+    for (; pPet && pPet->nRosterGUID != nRosterGUID; pPet = pPet->pNext) {}
 
     AddRosterPet(nRosterGUID, nOwnerGUID, nSkillID, nRosterType);
-    pRosterPet = RosterPets::pRosterPet;
+    pPet = RosterPets::pRosterPet;
     while (true) {
-      if (!pRosterPet) {
+      if (!pPet) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x95);
         exit(-1);
       }
-      if (pRosterPet->nRosterGUID == nRosterGUID) {
+      if (pPet->nRosterGUID == nRosterGUID) {
         break;
       }
 
-      pRosterPet = pRosterPet->pNext;
+      pPet = pPet->pNext;
     }
 
-    pRosterPet->nRosterGUID = nRosterGUID;
-    pRosterPet->nOwnerGUID = nOwnerGUID;
-    pRosterPet->nSkillID = nSkillID;
-    pRosterPet->sSeed.sSeed.nSeedLow = pMercArg->nSeed;
-    pRosterPet->sSeed.sSeed.nSeedHigh = pMercArg->nInitSeed;
-    pRosterPet->sSeed.nState = pMercArg->nZero;
+    pPet->nRosterGUID = nRosterGUID;
+    pPet->nOwnerGUID = nOwnerGUID;
+    pPet->nSkillID = nSkillID;
+    pPet->sSeed.sSeed.nSeedLow = pMercArg->nSeed;
+    pPet->sSeed.sSeed.nSeedHigh = pMercArg->nInitSeed;
+    pPet->sSeed.nState = pMercArg->nZero;
     if (nSkillID != 7) {
       return;
     }

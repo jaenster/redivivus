@@ -84,13 +84,13 @@ void __fastcall ActCallbackFunc(struct ROOM * pRoom);
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 void __stdcall ToggleColorEnabled();
 struct D2LightMapStrc * __fastcall AllocLightMap(struct UNIT * pUnit, int32_t nLightType, int32_t nDiameter, uint8_t nGamma, uint8_t nRed, uint8_t nGreen, uint8_t nBlue);
-void __fastcall SetRadiusY(struct D2LightMapStrc * pLightMap, int32_t nValue);
-void __fastcall SetRadius(struct D2LightMapStrc * pLightMap, int32_t nDiameter);
-int32_t __fastcall GetRadiusX(struct D2LightMapStrc * pLightMap);
+void __fastcall SetRadiusY(struct D2LightMapStrc * pLight, int32_t nValue);
+void __fastcall SetRadius(struct D2LightMapStrc * pLight, int32_t nDiameter);
+int32_t __fastcall GetRadiusX(struct D2LightMapStrc * pLight);
 int Unknown1();
-void __fastcall SetRGB(struct D2LightMapStrc * pLightMap, uint8_t nRed, uint8_t nGreen, uint8_t nBlue);
+void __fastcall SetRGB(struct D2LightMapStrc * pLight, uint8_t nRed, uint8_t nGreen, uint8_t nBlue);
 void __fastcall FreeLightMap(struct D2LightMapStrc * pLightMap);
-void __fastcall CheckAndReset(struct D2LightMapStrc * pLightMap);
+void __fastcall CheckAndReset(struct D2LightMapStrc * pLight);
 void __fastcall RoomGetAmbientLightColor(struct ROOM * pRoom, uint32_t * pIntensity, char * pRed, char * pGreen, char * pBlue, uint32_t bUseLevel);
 void __stdcall InitFromPlayerAndRooms(uint32_t bForceBlack);
 void __stdcall ClearToBlack();

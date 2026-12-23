@@ -628,7 +628,7 @@ BOOL __fastcall SetCannotComplete(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pA
 // A5Q5 (Rite of Passage) per-player completion callback, called after all three Ancients are killed. For each eligible player (level ≥ (difficulty+1)*20, standing in LEVEL_ArreatSummit, not already Completed): sets JustCompleted and Completed in the QuestRecord, awards XP via RewardExperienceFromAncients, then propagates completion to all party members via SetCompleteForPartyMember.
 // 1.14d mac: 002447d0
 BOOL __fastcall OnAncientsDefeated(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
-    D2QuestDataStrc* pQuestData;
+    D2QuestDataStrc* pQuestInfo;
     eD2LevelId eLevelId;
     D2UnitDataPlayerStrc* pPlayerData;
     BOOL bQuestCompleted;
@@ -637,8 +637,8 @@ BOOL __fastcall OnAncientsDefeated(::SGAMEDATA * pGame, ::UNIT * pUnit, void * p
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (pRoom) {
       uint16_t nPlayerPartyId;
-      pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_RiteOfPassage);
-      if (!pQuestData) {
+      pQuestInfo = GetQuestDataByQuestNoInternal(pGame, QUESTINT_RiteOfPassage);
+      if (!pQuestInfo) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2d5);
         exit(-1);
       }
@@ -650,13 +650,13 @@ BOOL __fastcall OnAncientsDefeated(::SGAMEDATA * pGame, ::UNIT * pUnit, void * p
           pPlayerData = D2Common::Units::GetPlayerData(pUnit);
           pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
           /* GetQuestState(nQuestIdReal, 0=Completed): only award credit if not already
-                         complete for self player */ bQuestCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
+                         complete for self player */ bQuestCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestInfo->nQuestIdReal, QUESTSTATE_Completed);
           if (!bQuestCompleted) {
             /* SetQuestState(nQuestIdReal, 0xd=JustCompleted): flags "Ancients beaten self
-                         game" (drives the completion fanfare/sound) */ D2Common::QuestRecord::SetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_JustCompleted);
+                         game" (drives the completion fanfare/sound) */ D2Common::QuestRecord::SetQuestState(pBitBuffer, pQuestInfo->nQuestIdReal, QUESTSTATE_JustCompleted);
             /* SetQuestState(nQuestIdReal, 0=Completed): permanently marks Rite of Passage
                          done for self player, then awards XP (Q35_RewardExperienceFromAncients) and
-                         propagates to the party */ D2Common::QuestRecord::SetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
+                         propagates to the party */ D2Common::QuestRecord::SetQuestState(pBitBuffer, pQuestInfo->nQuestIdReal, QUESTSTATE_Completed);
             RewardExperienceFromAncients(pGame, pUnit);
             nPlayerPartyId = UNIT::SUnit::GetPartyId(pUnit);
             if (nPlayerPartyId != 0xffff) {

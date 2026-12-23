@@ -121,22 +121,22 @@ D2CelDataHashEntryStrc * __fastcall AllocEntry(D2PoolManagerStrc * pPoolManager,
 
 // @sourcefile .\SRC\CelDataHash.cpp
 // 1.14d mac: 0012cb1f
-void __fastcall GfxRemoveCacheEntry(D2PoolManagerStrc * pMemory, D2CelDataHashTableStrc * pHashTable, D2CelDataHashEntryStrc * pEntry) {
-    if (!pEntry) {
+void __fastcall GfxRemoveCacheEntry(D2PoolManagerStrc * pMemory, D2CelDataHashTableStrc * pHashTable, D2CelDataHashEntryStrc * pElement) {
+    if (!pElement) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb2);
       exit(-1);
     }
-    if (pEntry->pPrev) {
-      pEntry->pPrev->pNext = pEntry->pNext;
+    if (pElement->pPrev) {
+      pElement->pPrev->pNext = pElement->pNext;
     }
-    if (pEntry->pNext) {
-      pEntry->pNext->pPrev = pEntry->pPrev;
+    if (pElement->pNext) {
+      pElement->pNext->pPrev = pElement->pPrev;
     }
-    if (pHashTable->apBuckets[pEntry->nBucket] == pEntry) {
-      pHashTable->apBuckets[pEntry->nBucket] = pEntry->pNext;
+    if (pHashTable->apBuckets[pElement->nBucket] == pElement) {
+      pHashTable->apBuckets[pElement->nBucket] = pElement->pNext;
     }
 
-    D2_FREE_POOL_AT(pMemory, pEntry, ".\\SRC\\CelDataHash.cpp", 0x3a);
+    D2_FREE_POOL_AT(pMemory, pElement, ".\\SRC\\CelDataHash.cpp", 0x3a);
 }
 
 void __fastcall IgnorelistInit(D2CelDataHashTableStrc * pHashTable) {

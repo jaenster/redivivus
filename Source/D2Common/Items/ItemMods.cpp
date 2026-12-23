@@ -41,13 +41,13 @@ struct D2PropertyFuncEntryStrc {
 
 namespace D2Common::ITEMS::ItemMods {
 
-static D2MagixAffixModStrc * sMagixaffixesGetModEntry(D2MagicAffixTxt * pMagicAffixLine, uint32_t nIndex) {
-    if (!pMagicAffixLine) {
+static D2MagixAffixModStrc * sMagixaffixesGetModEntry(D2MagicAffixTxt * pMods, uint32_t nIndex) {
+    if (!pMods) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x79);
       exit(-1);
     } else {
       if (nIndex < 3) {
-        return pMagicAffixLine->mod + nIndex;
+        return pMods->mod + nIndex;
       }
 
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7a);
@@ -300,29 +300,29 @@ int32_t __stdcall GetQualityField3(int32_t nPlayerClass, int32_t nSkillTab, int3
 // Returns an existing stat list on pUnit (or pUnitUnknown if non-null) matching nState+nFlags, creating and attaching one if absent. Allocates via AllocStatList using the unit's memory pool and GUID, sets the state, then halts unrecoverably if allocation fails.
 // 1.14d mac: 0016d212
 static D2StatListExStrc * __stdcall sGetOrCreateStatList(UNIT * pUnit, UNIT * pItem, int32_t nState, uint32_t nFlags) {
-    D2StatListExStrc* pStatList;
+    D2StatListExStrc* pStatsList;
     if (pUnit) {
-      pStatList = Stats::StatsEx::GetStatListByStateOrFlagsIfNotExists(pUnit, nState, nFlags);
-      if (!pStatList) {
-        pStatList = (D2StatListExStrc*)Stats::StatsEx::AllocStatList(Units::GetMemPool(pUnit), nFlags, 0, UNIT_ITEM, Units::GetGUIDInline(pUnit));
-        Stats::StatsEx::AttachStatListToUnit(pUnit, pStatList, 1);
-        Stats::StatsEx::SetState(pStatList, nState);
+      pStatsList = Stats::StatsEx::GetStatListByStateOrFlagsIfNotExists(pUnit, nState, nFlags);
+      if (!pStatsList) {
+        pStatsList = (D2StatListExStrc*)Stats::StatsEx::AllocStatList(Units::GetMemPool(pUnit), nFlags, 0, UNIT_ITEM, Units::GetGUIDInline(pUnit));
+        Stats::StatsEx::AttachStatListToUnit(pUnit, pStatsList, 1);
+        Stats::StatsEx::SetState(pStatsList, nState);
       }
     } else {
-      pStatList = Stats::StatsEx::GetStatListByStateOrFlagsIfNotExists(pItem, nState, nFlags);
-      if (!pStatList) {
-        pStatList = (D2StatListExStrc*)Stats::StatsEx::AllocStatList(Units::GetMemPool(pItem), nFlags, 0, UNIT_ITEM, Units::GetGUIDInline(pItem));
-        Stats::StatsEx::AttachStatListToUnit(pItem, pStatList, 1);
-        Stats::StatsEx::SetState(pStatList, nState);
+      pStatsList = Stats::StatsEx::GetStatListByStateOrFlagsIfNotExists(pItem, nState, nFlags);
+      if (!pStatsList) {
+        pStatsList = (D2StatListExStrc*)Stats::StatsEx::AllocStatList(Units::GetMemPool(pItem), nFlags, 0, UNIT_ITEM, Units::GetGUIDInline(pItem));
+        Stats::StatsEx::AttachStatListToUnit(pItem, pStatsList, 1);
+        Stats::StatsEx::SetState(pStatsList, nState);
       }
     }
 
-    if (!pStatList) {
+    if (!pStatsList) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 513);
       exit(-1);
     }
 
-    return pStatList;
+    return pStatsList;
 }
 
 static BOOL __stdcall IsEnhancedPercentStat(int32_t nValue) {
@@ -452,19 +452,19 @@ static int32_t __stdcall sApplyRandomStatValue(int32_t nType, UNIT * pUnit, UNIT
     }
 
     ScaleValueForStatType(eUnitStat, &nValue);
-    D2StatListExStrc* pStatList = sGetOrCreateStatList(pUnit, pItem, nState, dwStatListFlags);
-    if (!pStatList) {
+    D2StatListExStrc* pStatsList = sGetOrCreateStatList(pUnit, pItem, nState, dwStatListFlags);
+    if (!pStatsList) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 669);
       exit(-1);
     }
 
     if (bClearStat) {
-      nValue = -Stats::StatsEx::GetBaseStatValue(pStatList, eUnitStat, 0);
+      nValue = -Stats::StatsEx::GetBaseStatValue(pStatsList, eUnitStat, 0);
     }
 
-    Stats::StatsEx::AddStatValue(pStatList, eUnitStat, nValue, 0);
+    Stats::StatsEx::AddStatValue(pStatsList, eUnitStat, nValue, 0);
     if (eUnitStat == UNITSTAT_poisonmaxdam) {
-      Stats::StatsEx::AddStatValue(pStatList, UNITSTAT_poison_count, 1, 0);
+      Stats::StatsEx::AddStatValue(pStatsList, UNITSTAT_poison_count, 1, 0);
     }
 
     return 1;
@@ -481,17 +481,17 @@ static int32_t __stdcall sPropertyFuncSimpleStat(int32_t nType, UNIT * pUnit, in
     }
 
     ScaleValueForStatType(eUnitStat, &nStatValue);
-    D2StatListExStrc* pStatsEx = sGetOrCreateStatList(pUnit, pUnit2, nState, dwStatListFlags);
-    if (!pStatsEx) {
+    D2StatListExStrc* pStatsList = sGetOrCreateStatList(pUnit, pUnit2, nState, dwStatListFlags);
+    if (!pStatsList) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 709);
       exit(-1);
     }
 
     if (bClearStat) {
-      nStatValue = -Stats::StatsEx::GetBaseStatValue(pStatsEx, eUnitStat, 0);
+      nStatValue = -Stats::StatsEx::GetBaseStatValue(pStatsList, eUnitStat, 0);
     }
 
-    Stats::StatsEx::AddStatValue(pStatsEx, eUnitStat, nStatValue, 0);
+    Stats::StatsEx::AddStatValue(pStatsList, eUnitStat, nStatValue, 0);
     return 1;
 }
 
@@ -1060,21 +1060,21 @@ int32_t __fastcall PropertyFuncMinMaxDamagePair(int32_t nType, UNIT * pUnit, UNI
         sPropertyFuncSimpleStat(nType, pUnit, nMax, bClearStat, 0, nState, pItemUnit, UNITSTAT_item_throw_maxdamage, dwStatListFlags);
       }
     } else {
-      D2StatListExStrc* pStatList = sGetOrCreateStatList(pUnit, pItemUnit, nState, dwStatListFlags);
-      if (!pStatList) {
+      D2StatListExStrc* pStatsList = sGetOrCreateStatList(pUnit, pItemUnit, nState, dwStatListFlags);
+      if (!pStatsList) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 1157);
         exit(-1);
       }
 
       if (bClearStat) {
-        nMin = -Stats::StatsEx::GetBaseStatValue(pStatList, eStatCode, 0);
-        nMax = -Stats::StatsEx::GetBaseStatValue(pStatList, eMaxStat, 0);
+        nMin = -Stats::StatsEx::GetBaseStatValue(pStatsList, eStatCode, 0);
+        nMax = -Stats::StatsEx::GetBaseStatValue(pStatsList, eMaxStat, 0);
       }
 
-      Stats::StatsEx::AddStatValue(pStatList, eStatCode, nMin, 0);
-      Stats::StatsEx::AddStatValue(pStatList, eMaxStat, nMax, 0);
+      Stats::StatsEx::AddStatValue(pStatsList, eStatCode, nMin, 0);
+      Stats::StatsEx::AddStatValue(pStatsList, eMaxStat, nMax, 0);
       if (eStatCode == UNITSTAT_poisonmindam) {
-        Stats::StatsEx::AddStatValue(pStatList, UNITSTAT_poison_count, 1, 0);
+        Stats::StatsEx::AddStatValue(pStatsList, UNITSTAT_poison_count, 1, 0);
       }
     }
 
@@ -1093,23 +1093,23 @@ int32_t __fastcall ApplyTripleStat(int32_t nType, UNIT * pUnit, UNIT * pItemUnit
     ScaleValueForStatType(eMinStat, &nMinValue);
     ScaleValueForStatType(eMaxStat, &nMaxValue);
     ScaleValueForStatType(eLenStat, &nLenValue);
-    D2StatListExStrc* pStatList = sGetOrCreateStatList(pUnit, pItemUnit, nState, dwStatListFlags);
-    if (!pStatList) {
+    D2StatListExStrc* pStatsList = sGetOrCreateStatList(pUnit, pItemUnit, nState, dwStatListFlags);
+    if (!pStatsList) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4ad);
       exit(-1);
     }
 
     if (bClearStat) {
-      nMinValue = -Stats::StatsEx::GetBaseStatValue(pStatList, eMinStat, 0);
-      nMaxValue = -Stats::StatsEx::GetBaseStatValue(pStatList, eMaxStat, 0);
-      nLenValue = -Stats::StatsEx::GetBaseStatValue(pStatList, eLenStat, 0);
+      nMinValue = -Stats::StatsEx::GetBaseStatValue(pStatsList, eMinStat, 0);
+      nMaxValue = -Stats::StatsEx::GetBaseStatValue(pStatsList, eMaxStat, 0);
+      nLenValue = -Stats::StatsEx::GetBaseStatValue(pStatsList, eLenStat, 0);
     }
 
-    Stats::StatsEx::AddStatValue(pStatList, eMinStat, nMinValue, 0);
-    Stats::StatsEx::AddStatValue(pStatList, eMaxStat, nMaxValue, 0);
-    Stats::StatsEx::AddStatValue(pStatList, eLenStat, nLenValue, 0);
+    Stats::StatsEx::AddStatValue(pStatsList, eMinStat, nMinValue, 0);
+    Stats::StatsEx::AddStatValue(pStatsList, eMaxStat, nMaxValue, 0);
+    Stats::StatsEx::AddStatValue(pStatsList, eLenStat, nLenValue, 0);
     if (eMinStat == UNITSTAT_poisonmindam) {
-      Stats::StatsEx::AddStatValue(pStatList, UNITSTAT_poison_count, 1, 0);
+      Stats::StatsEx::AddStatValue(pStatsList, UNITSTAT_poison_count, 1, 0);
     }
 
     return 1;
@@ -1286,26 +1286,26 @@ int32_t __fastcall PropertyFuncSimpleStatWithRoll(int32_t nType, UNIT * pUnit, U
 }
 
 // 1.14d mac: 0016b46a
-void __stdcall ApplyEtherealBonus(UNIT * pUnit) {
-    if (!pUnit) {
+void __stdcall ApplyEtherealBonus(UNIT * pItem) {
+    if (!pItem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x706);
       exit(-1);
     }
 
-    Items::EditItemDataItemFlag(pUnit, ITEMFLAG_ETHEREAL, 1);
-    uint32_t bIsWeapon = Items::ITEMSIsA(pUnit, ITEMTYPE_Weapon);
+    Items::EditItemDataItemFlag(pItem, ITEMFLAG_ETHEREAL, 1);
+    uint32_t bIsWeapon = Items::ITEMSIsA(pItem, ITEMTYPE_Weapon);
     uint16_t nLayer = 0;
     if (bIsWeapon) {
-      Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_mindamage, Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_mindamage, 0) * 3 / 2, nLayer);
-      Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_maxdamage, Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_maxdamage, 0) * 3 / 2, 0);
-      Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_secondary_mindamage, Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_secondary_mindamage, 0) * 3 / 2, 0);
-      Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_secondary_maxdamage, Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_secondary_maxdamage, 0) * 3 / 2, 0);
-      Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_item_throw_mindamage, Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_item_throw_mindamage, 0) * 3 / 2, 0);
-      Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_item_throw_maxdamage, Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_item_throw_maxdamage, 0) * 3 / 2, 0);
+      Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_mindamage, Stats::StatsEx::GetUnitStat(pItem, UNITSTAT_mindamage, 0) * 3 / 2, nLayer);
+      Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_maxdamage, Stats::StatsEx::GetUnitStat(pItem, UNITSTAT_maxdamage, 0) * 3 / 2, 0);
+      Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_secondary_mindamage, Stats::StatsEx::GetUnitStat(pItem, UNITSTAT_secondary_mindamage, 0) * 3 / 2, 0);
+      Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_secondary_maxdamage, Stats::StatsEx::GetUnitStat(pItem, UNITSTAT_secondary_maxdamage, 0) * 3 / 2, 0);
+      Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_item_throw_mindamage, Stats::StatsEx::GetUnitStat(pItem, UNITSTAT_item_throw_mindamage, 0) * 3 / 2, 0);
+      Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_item_throw_maxdamage, Stats::StatsEx::GetUnitStat(pItem, UNITSTAT_item_throw_maxdamage, 0) * 3 / 2, 0);
       return;
     }
 
-    Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_armorclass, Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_armorclass, 0) * 3 / 2, nLayer);
+    Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_armorclass, Stats::StatsEx::GetUnitStat(pItem, UNITSTAT_armorclass, 0) * 3 / 2, nLayer);
 }
 
 // The number of a set's pieces worn, from the mask of equipped set pieces (one bit per piece, at most six).

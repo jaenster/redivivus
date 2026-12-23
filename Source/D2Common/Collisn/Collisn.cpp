@@ -1047,15 +1047,15 @@ void __stdcall AddCollisionVector(ROOM * pRoom, int32_t nX, int32_t nY, uint32_t
     AddCollisionBoundingBox(pRoom, &sBoundingBox, eCollisionFlag);
 }
 
-// Finds the nearest passable tile to a desired position for a unit of given size, minimizing distance from the origin. Takes pPoint (in/out: desired position, overwritten with the chosen free tile), an optional pFieldCoords path-source for line-of-fire/path validation, the unit footprint size, and collision masks. First tests the exact spot (room resolved via DungeonFindRoomGame + CheckCollisionBlockAllWidth, optionally TracePathCheckCollision for a clear path); if free, returns its room. Otherwise spirals outward in expanding square rings (step nPosIncrementValue, up to nMaxDistance) testing each candidate tile, keeping the one with the smallest manhattan distance to the origin that is collision-free (and path-clear when pFieldCoords given), writing it back into pPoint. Returns the containing room of the chosen tile, or NULL if none found (unless bAllowNeighboorRooms, which returns a fallback nearby room). Halts via Fog error if pPoint is NULL or the field-path alloc fails. Used to place spawned units/items on valid ground.
+// Finds the nearest passable tile to a desired position for a unit of given size, minimizing distance from the origin. Takes pSpawnPoint (in/out: desired position, overwritten with the chosen free tile), an optional pFieldCoords path-source for line-of-fire/path validation, the unit footprint size, and collision masks. First tests the exact spot (room resolved via DungeonFindRoomGame + CheckCollisionBlockAllWidth, optionally TracePathCheckCollision for a clear path); if free, returns its room. Otherwise spirals outward in expanding square rings (step nPosIncrementValue, up to nMaxDistance) testing each candidate tile, keeping the one with the smallest manhattan distance to the origin that is collision-free (and path-clear when pFieldCoords given), writing it back into pSpawnPoint. Returns the containing room of the chosen tile, or NULL if none found (unless bAllowNeighboorRooms, which returns a fallback nearby room). Halts via Fog error if pSpawnPoint is NULL or the field-path alloc fails. Used to place spawned units/items on valid ground.
 // 1.14d mac: 001383a6
-ROOM * __stdcall GetFreeCoordinates(ROOM * pRoom, POINT * pPoint, POINT * pFieldCoords, int32_t nUnitSize, int32_t eCollisionFlag, int32_t eCollisionFlagField, BOOL bAllowNeighboorRooms, int32_t nMaxDistance, int32_t nPosIncrementValue) {
-    if (!pPoint) {
+ROOM * __stdcall GetFreeCoordinates(ROOM * pRoom, POINT * pSpawnPoint, POINT * pFieldCoords, int32_t nUnitSize, int32_t eCollisionFlag, int32_t eCollisionFlagField, BOOL bAllowNeighboorRooms, int32_t nMaxDistance, int32_t nPosIncrementValue) {
+    if (!pSpawnPoint) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x726);
       exit(-1);
     }
 
-    const POINT tStart = *pPoint;
+    const POINT tStart = *pSpawnPoint;
     POINT* pFieldPath = nullptr;
     if (pFieldCoords) {
       pFieldPath = DATATBLS::FieldTbls::AllocPoint();
@@ -1067,9 +1067,9 @@ ROOM * __stdcall GetFreeCoordinates(ROOM * pRoom, POINT * pPoint, POINT * pField
       DATATBLS::FieldTbls::SetXY(pFieldPath, pFieldCoords->x, pFieldCoords->y);
     }
 
-    pRoom = DungeonFindRoomGame(pRoom, pPoint->x, pPoint->y);
-    if (pRoom && !CheckCollisionBlockAllWidth(pRoom, pPoint->x, pPoint->y, nUnitSize, eCollisionFlag)) {
-      if (!pFieldCoords || !DATATBLS::FieldTbls::TracePathCheckCollision(pFieldPath, pRoom, pPoint->x, pPoint->y, eCollisionFlagField)) {
+    pRoom = DungeonFindRoomGame(pRoom, pSpawnPoint->x, pSpawnPoint->y);
+    if (pRoom && !CheckCollisionBlockAllWidth(pRoom, pSpawnPoint->x, pSpawnPoint->y, nUnitSize, eCollisionFlag)) {
+      if (!pFieldCoords || !DATATBLS::FieldTbls::TracePathCheckCollision(pFieldPath, pRoom, pSpawnPoint->x, pSpawnPoint->y, eCollisionFlagField)) {
         if (pFieldPath) {
           DATATBLS::FieldTbls::FreePoint(pFieldPath);
         }
@@ -1095,8 +1095,8 @@ ROOM * __stdcall GetFreeCoordinates(ROOM * pRoom, POINT * pPoint, POINT * pField
               }
               int nDist = nDistX + nDistY;
               if (nBestDist == -1 || nDist < nBestDist) {
-                pPoint->x = nX;
-                pPoint->y = nY;
+                pSpawnPoint->x = nX;
+                pSpawnPoint->y = nY;
                 nBestDist = nDist;
               }
             }
@@ -1117,8 +1117,8 @@ ROOM * __stdcall GetFreeCoordinates(ROOM * pRoom, POINT * pPoint, POINT * pField
               }
               int nDist = nDistX + (nY - tStart.y < 0 ? -(nY - tStart.y) : nY - tStart.y);
               if (nBestDist == -1 || nDist < nBestDist) {
-                pPoint->x = nX;
-                pPoint->y = nY;
+                pSpawnPoint->x = nX;
+                pSpawnPoint->y = nY;
                 nBestDist = nDist;
               }
             }
@@ -1136,10 +1136,10 @@ ROOM * __stdcall GetFreeCoordinates(ROOM * pRoom, POINT * pPoint, POINT * pField
     }
 
     if (nBestDist != -1) {
-      return DungeonFindRoomGame(pRoom, pPoint->x, pPoint->y);
+      return DungeonFindRoomGame(pRoom, pSpawnPoint->x, pSpawnPoint->y);
     }
     if (bAllowNeighboorRooms) {
-      return DungeonFindRoomGame(pRoom, pPoint->x, pPoint->y);
+      return DungeonFindRoomGame(pRoom, pSpawnPoint->x, pSpawnPoint->y);
     }
 
     return nullptr;

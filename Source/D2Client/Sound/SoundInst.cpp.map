@@ -117,7 +117,7 @@
       "dh": "90b5dfe6",
       "paramStorage": [
         [
-          "pChannel",
+          "pInst",
           "EDI:4"
         ]
       ]
@@ -969,7 +969,7 @@
           "EDX:4"
         ],
         [
-          "nFadeDelay",
+          "dwFadeBeginDelay",
           "Stack[0x4]:4"
         ],
         [

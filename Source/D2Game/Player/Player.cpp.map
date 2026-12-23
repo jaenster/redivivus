@@ -376,7 +376,7 @@
           "EBX:4"
         ],
         [
-          "pUnit2",
+          "pItem",
           "ESI:4"
         ]
       ]
@@ -417,7 +417,7 @@
           "EDI:4"
         ],
         [
-          "pUnit2",
+          "pItem",
           "EAX:4"
         ]
       ]
@@ -461,7 +461,7 @@
           "EDI:4"
         ],
         [
-          "pUnit2",
+          "pItem",
           "ECX:4"
         ]
       ]
@@ -884,7 +884,7 @@
       "dh": "2dc6bdc7",
       "paramStorage": [
         [
-          "pUnit",
+          "pPlayer",
           "ECX:4"
         ],
         [
@@ -919,7 +919,7 @@
       "dh": "2a78d497",
       "paramStorage": [
         [
-          "pUnit",
+          "pPlayer",
           "ECX:4"
         ]
       ]
@@ -962,7 +962,7 @@
           "ECX:4"
         ],
         [
-          "pUnit",
+          "pPlayer",
           "EDX:4"
         ]
       ]

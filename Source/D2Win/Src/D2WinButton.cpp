@@ -118,30 +118,30 @@ void __fastcall SetBounds(::D2WinButton * pButton, int32_t nX, int32_t nY, int32
 // Invokes button click callback (field 9) and optional secondary callback (field 10). Sets active flag (field 0x13) before callback dispatch. Uses global recursion counter gnFormControlCount.
 // 1.14d mac: 00043992
 void __fastcall InvokeClickCallback(D2ControlMsg * ppButton) {
-    D2ControlStrc* pControl = ppButton->pControl;
-    if (pControl->eType != D2WIN_BUTTON) {
+    D2ControlStrc* pBtnData = ppButton->pControl;
+    if (pBtnData->eType != D2WIN_BUTTON) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xbc);
       exit(-1);
     }
 
-    ::Push pfnPush = pControl->fpPush;
+    ::Push pfnPush = pBtnData->fpPush;
     if (!pfnPush) {
       return;
     }
 
-    // pControl[1].dwPosX is nClickAnimState at +0x4C in 32 bits; with the wider 64-bit control
+    // pBtnData[1].dwPosX is nClickAnimState at +0x4C in 32 bits; with the wider 64-bit control
     // header it landed on nHotkeyVK, so the field is named instead.
 #if D2_ARCH_X86
-    pControl[1].dwPosX = 1;
+    pBtnData[1].dwPosX = 1;
 #else
-    ((::D2WinButton*)pControl)->nClickAnimState = 1;
+    ((::D2WinButton*)pBtnData)->nClickAnimState = 1;
 #endif
     (*pfnPush)(ppButton);
-    if (pControl->fpMouse) {
+    if (pBtnData->fpMouse) {
       D2ControlMsg sMsgBuf;
       sMsgBuf.pControl = ppButton->pControl;
       gnFormControlCount++;
-      pControl->fpMouse(&sMsgBuf);
+      pBtnData->fpMouse(&sMsgBuf);
       gnFormControlCount--;
     }
 }

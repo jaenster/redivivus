@@ -38,11 +38,11 @@ struct D2BnEncodedTrailerStrc {
 
 // 1.14d mac: 0005b050
 // codegen-chosen: the seed parameter volatile, so each key setup reads it from the frame as the original does
-void __thiscall InitializeKeys(char * pThis, volatile int32_t nSeed) {
+void __thiscall InitializeKeys(char * pszPassword, volatile int32_t nSeed) {
     uint8_t aRandom[0x70];
     uint8_t aBlock[0x40];
     uint8_t aDigest[20];
-    if (!pThis) {
+    if (!pszPassword) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4e);
       exit(-1);
     }
@@ -57,11 +57,11 @@ void __thiscall InitializeKeys(char * pThis, volatile int32_t nSeed) {
     srand(_time32(nullptr));
     int nKeyIdx = 0;
     for (int i = 0; i < (int)sizeof(aBlock); ++i) {
-      if (!pThis[nKeyIdx]) {
+      if (!pszPassword[nKeyIdx]) {
         nKeyIdx = 0;
       }
 
-      aBlock[i] = pThis[nKeyIdx];
+      aBlock[i] = pszPassword[nKeyIdx];
       ++nKeyIdx;
     }
 
@@ -80,10 +80,10 @@ void __thiscall InitializeKeys(char * pThis, volatile int32_t nSeed) {
 }
 
 // 1.14d mac: 0005adf2
-int32_t __fastcall DecodeFile(int * pnData, uint32_t nDataSize, char * szCDKey) {
+int32_t __fastcall DecodeFile(int * pbSrcDst, uint32_t nDataSize, char * szCDKey) {
     uint8_t abBlocks[2][64];
     uint8_t abDigest[20];
-    if (!pnData) {
+    if (!pbSrcDst) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x91);
       exit(-1);
     }
@@ -105,7 +105,7 @@ int32_t __fastcall DecodeFile(int * pnData, uint32_t nDataSize, char * szCDKey) 
     uint32_t nRemaining = nDataSize;
     uint32_t nBlock = 0;
     while (nRemaining) {
-      memcpy(abBlocks[0], pnData, sizeof(abBlocks[0]));
+      memcpy(abBlocks[0], pbSrcDst, sizeof(abBlocks[0]));
       ShaGetLastHash(0, (uint32_t*)abDigest);
       if (!(nBlock & 7)) {
         for (int i = 0; i < (int)_countof(abBlocks[0]); i += 8) {
@@ -124,12 +124,12 @@ int32_t __fastcall DecodeFile(int * pnData, uint32_t nDataSize, char * szCDKey) 
       }
 
       nBlock++;
-      memcpy(pnData, abBlocks[0], sizeof(abBlocks[0]));
+      memcpy(pbSrcDst, abBlocks[0], sizeof(abBlocks[0]));
       nRemaining -= 0x40;
-      pnData += 0x10;
+      pbSrcDst += 0x10;
     }
 
-    D2BnEncodedTrailerStrc* pTrailer = (D2BnEncodedTrailerStrc*)pnData;
+    D2BnEncodedTrailerStrc* pTrailer = (D2BnEncodedTrailerStrc*)pbSrcDst;
     if (pTrailer->nReserved > 0) {
       IdeaDestroy();
       ShaDestroy();

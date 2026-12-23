@@ -171,8 +171,8 @@ static uint16_t sUpdateNextPartyId(::SGAMEDATA * pGame) {
 // 1.14d mac: 00276834
 int16_t __fastcall CreateParty(::SGAMEDATA * pGame) {
     D2UnitPartyControlSub* pNewSub;
-    D2UnitPartyControl* pPartyCtrl = pGame->hParty;
-    if (!pPartyCtrl) {
+    D2UnitPartyControl* pSystem = pGame->hParty;
+    if (!pSystem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7f);
       exit(-1);
     } else {
@@ -186,8 +186,8 @@ int16_t __fastcall CreateParty(::SGAMEDATA * pGame) {
       memset(pNewSub, 0, sizeof(*pNewSub));
       nNewPartyId = sUpdateNextPartyId(pGame);
       pNewSub->nPartyId = nNewPartyId;
-      pNewSub->pPrev = pPartyCtrl->pSub;
-      pPartyCtrl->pSub = pNewSub;
+      pNewSub->pPrev = pSystem->pSub;
+      pSystem->pSub = pNewSub;
       return pNewSub->nPartyId;
     }
 }
@@ -227,17 +227,17 @@ static void __stdcall sFreePartyMembers(D2UnitPartyControlSub * pPartyControlSub
     }
 }
 
-// Removes a party sub-record matching nPartyId from the game's party control linked list and frees its members. Walks the pSub chain, unlinks the matching entry by patching the predecessor's pPrev pointer (or updating pPartyControl->pSub for the head), then calls sFreePartyMembers. Halts with an internal error if pPartyControl is null.
+// Removes a party sub-record matching nPartyId from the game's party control linked list and frees its members. Walks the pSub chain, unlinks the matching entry by patching the predecessor's pPrev pointer (or updating pSystem->pSub for the head), then calls sFreePartyMembers. Halts with an internal error if pSystem is null.
 // 1.14d mac: 00276929
 void __fastcall DisbandParty(::SGAMEDATA * pGame, int16_t nPartyId) {
-    D2UnitPartyControl* pPartyControl = pGame->hParty;
+    D2UnitPartyControl* pSystem = pGame->hParty;
     D2UnitPartyControlSub* pPrevSub = nullptr;
-    if (!pPartyControl) {
+    if (!pSystem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb4);
       exit(-1);
     }
 
-    D2UnitPartyControlSub* pFoundSub = pPartyControl->pSub;
+    D2UnitPartyControlSub* pFoundSub = pSystem->pSub;
     while (pFoundSub && pFoundSub->nPartyId != (uint16_t)nPartyId) {
       pPrevSub = pFoundSub;
       pFoundSub = pFoundSub->pPrev;
@@ -249,7 +249,7 @@ void __fastcall DisbandParty(::SGAMEDATA * pGame, int16_t nPartyId) {
     if (pPrevSub) {
       pPrevSub->pPrev = pFoundSub->pPrev;
     } else {
-      pPartyControl->pSub = pFoundSub->pPrev;
+      pSystem->pSub = pFoundSub->pPrev;
     }
 
     sFreePartyMembers(pFoundSub, pGame);
@@ -484,20 +484,20 @@ void __fastcall BroadcastAutomapAllyPartyInfo(::SGAMEDATA * pGame, ::UNIT * pUni
     }
 }
 
-// Returns the party ID for a player unit by searching the game's party control table. Resolves the search GUID from the unit (or its cursor item if pInventory is set), then walks all party sub-records and their member lists looking for a GUID match. Returns the matching nPartyId, or -1 if the unit is a player with no party. Halts if pUnit is null or not a player type.
+// Returns the party ID for a player unit by searching the game's party control table. Resolves the search GUID from the unit (or its cursor item if pInventory is set), then walks all party sub-records and their member lists looking for a GUID match. Returns the matching nPartyId, or -1 if the unit is a player with no party. Halts if pPlayer is null or not a player type.
 // 1.14d mac: 00276da8
-int16_t __fastcall GetPartyIdFromUnit(::SGAMEDATA * pGame, ::UNIT * pUnit) {
+int16_t __fastcall GetPartyIdFromUnit(::SGAMEDATA * pGame, ::UNIT * pPlayer) {
     int nSearchGUID;
     D2UnitPartyControlSubSub* pSubSub;
-    if (!pUnit) {
+    if (!pPlayer) {
       nSearchGUID = -1;
     } else {
-      nSearchGUID = UnitGetId(pUnit);
+      nSearchGUID = UnitGetId(pPlayer);
     }
-    if (pUnit->pInventory) {
-      nSearchGUID = D2Common::INVENTORY::Inventory::GetOwnerGUID(pUnit->pInventory);
+    if (pPlayer->pInventory) {
+      nSearchGUID = D2Common::INVENTORY::Inventory::GetOwnerGUID(pPlayer->pInventory);
     }
-    if (UnitGetType(pUnit) != UNIT_PLAYER) {
+    if (UnitGetType(pPlayer) != UNIT_PLAYER) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x27b);
       exit(-1);
     }

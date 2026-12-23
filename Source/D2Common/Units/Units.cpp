@@ -2701,15 +2701,15 @@ void __stdcall InitRightSkill(UNIT * pUnit) {
       return;
     }
 
-    D2UnitDataPlayerStrc* pPlayerData = GetTypeInline(pUnit) == UNIT_PLAYER ? pUnit->pUnitData.pUnitDataPlayer : nullptr;
-    if (!pPlayerData) {
+    D2UnitDataPlayerStrc* pInfo = GetTypeInline(pUnit) == UNIT_PLAYER ? pUnit->pUnitData.pUnitDataPlayer : nullptr;
+    if (!pInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13f6);
       exit(-1);
     }
 
     D2SkillStrc* pSkill = D2Common::Units::GetRightSkill(pUnit);
-    pPlayerData->eRightSkillId = Skills::GetSkillId(pSkill, ".\\UNITS\\Units.cpp", 0x13fa);
-    pPlayerData->nRightSkillOwnerGUID = Skills::GetOwnerGUID(pSkill);
+    pInfo->eRightSkillId = Skills::GetSkillId(pSkill, ".\\UNITS\\Units.cpp", 0x13fa);
+    pInfo->nRightSkillOwnerGUID = Skills::GetOwnerGUID(pSkill);
 }
 
 
@@ -2728,17 +2728,17 @@ void __stdcall InitLeftSkill(UNIT * pUnit) {
       return;
     }
 
-    D2UnitDataPlayerStrc* pPlayerData = GetPlayerDataInline(pUnit);
-    if (!pPlayerData) {
+    D2UnitDataPlayerStrc* pInfo = GetPlayerDataInline(pUnit);
+    if (!pInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1405);
       exit(-1);
     }
 
     D2SkillStrc* pSkill = D2Common::Units::GetLeftSkill(pUnit);
     eD2Skills eSkill = Skills::GetSkillId(pSkill, ".\\UNITS\\Units.cpp", 0x1409);
-    pPlayerData->eLeftSkillId = eSkill;
+    pInfo->eLeftSkillId = eSkill;
     nOwnerGUID = Skills::GetOwnerGUID(pSkill);
-    pPlayerData->nLeftSkillOwnerGUID = nOwnerGUID;
+    pInfo->nLeftSkillOwnerGUID = nOwnerGUID;
 }
 
 // @sourcefile .\UNITS\Units.cpp
@@ -2748,15 +2748,15 @@ void __stdcall InitSwitchRightSkill(UNIT * pUnit) {
       return;
     }
 
-    D2UnitDataPlayerStrc* pPlayerData = GetTypeInline(pUnit) == UNIT_PLAYER ? pUnit->pUnitData.pUnitDataPlayer : nullptr;
-    if (!pPlayerData) {
+    D2UnitDataPlayerStrc* pInfo = GetTypeInline(pUnit) == UNIT_PLAYER ? pUnit->pUnitData.pUnitDataPlayer : nullptr;
+    if (!pInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1414);
       exit(-1);
     }
 
     D2SkillStrc* pSkill = D2Common::Units::GetRightSkill(pUnit);
-    pPlayerData->eSwitchRightSkillId = Skills::GetSkillId(pSkill, ".\\UNITS\\Units.cpp", 0x1419);
-    pPlayerData->nSwitchRightSkillOwnerGUID = Skills::GetOwnerGUID(pSkill);
+    pInfo->eSwitchRightSkillId = Skills::GetSkillId(pSkill, ".\\UNITS\\Units.cpp", 0x1419);
+    pInfo->nSwitchRightSkillOwnerGUID = Skills::GetOwnerGUID(pSkill);
 }
 
 // @sourcefile .\UNITS\Units.cpp
@@ -2785,14 +2785,14 @@ void __stdcall GetRightSkillData(UNIT * pUnit, eD2Skills * pRightSkillId, int * 
       return;
     }
 
-    D2UnitDataPlayerStrc* pPlayerData = GetTypeInline(pUnit) == UNIT_PLAYER ? pUnit->pUnitData.pUnitDataPlayer : nullptr;
-    if (!pPlayerData) {
+    D2UnitDataPlayerStrc* pInfo = GetTypeInline(pUnit) == UNIT_PLAYER ? pUnit->pUnitData.pUnitDataPlayer : nullptr;
+    if (!pInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1438);
       exit(-1);
     }
 
-    *pRightSkillId = pPlayerData->eRightSkillId;
-    *pRightSkillOwnerGUID = pPlayerData->nRightSkillOwnerGUID;
+    *pRightSkillId = pInfo->eRightSkillId;
+    *pRightSkillOwnerGUID = pInfo->nRightSkillOwnerGUID;
 }
 
 // 1.14d mac: 00192b3b
@@ -2803,14 +2803,14 @@ void __stdcall GetLeftSkillData(UNIT * pUnit, eD2Skills * pLeftSkillId, int * pL
       return;
     }
 
-    D2UnitDataPlayerStrc* pPlayerData = GetTypeInline(pUnit) == UNIT_PLAYER ? pUnit->pUnitData.pUnitDataPlayer : nullptr;
-    if (!pPlayerData) {
+    D2UnitDataPlayerStrc* pInfo = GetTypeInline(pUnit) == UNIT_PLAYER ? pUnit->pUnitData.pUnitDataPlayer : nullptr;
+    if (!pInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1449);
       exit(-1);
     }
 
-    *pLeftSkillId = pPlayerData->eLeftSkillId;
-    *pLeftSkillOwnerGUID = pPlayerData->nLeftSkillOwnerGUID;
+    *pLeftSkillId = pInfo->eLeftSkillId;
+    *pLeftSkillOwnerGUID = pInfo->nLeftSkillOwnerGUID;
 }
 
 // 1.14d mac: 00192ba8
@@ -2865,14 +2865,14 @@ void __stdcall GetShiftLeftSkillData(UNIT * pUnit, eD2Skills * pShiftLeftSkillId
       return;
     }
 
-    D2UnitDataPlayerStrc* pPlayerData = GetTypeInline(pUnit) == UNIT_PLAYER ? pUnit->pUnitData.pUnitDataPlayer : nullptr;
-    if (!pPlayerData) {
+    D2UnitDataPlayerStrc* pInfo = GetTypeInline(pUnit) == UNIT_PLAYER ? pUnit->pUnitData.pUnitDataPlayer : nullptr;
+    if (!pInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1487);
       exit(-1);
     }
 
-    *pShiftLeftSkillId = pPlayerData->eSwitchLeftSkillId;
-    *pShiftLeftSkillOwnerGUID = pPlayerData->nSwitchLeftSkillOwnerGUID;
+    *pShiftLeftSkillId = pInfo->eSwitchLeftSkillId;
+    *pShiftLeftSkillOwnerGUID = pInfo->nSwitchLeftSkillOwnerGUID;
 }
 
 // 1.14d mac: 00192d53
@@ -2883,14 +2883,14 @@ void __stdcall GetShiftRightSkillData(UNIT * pUnit, eD2Skills * pShiftRightSkill
       return;
     }
 
-    D2UnitDataPlayerStrc* pPlayerData = GetTypeInline(pUnit) == UNIT_PLAYER ? pUnit->pUnitData.pUnitDataPlayer : nullptr;
-    if (!pPlayerData) {
+    D2UnitDataPlayerStrc* pInfo = GetTypeInline(pUnit) == UNIT_PLAYER ? pUnit->pUnitData.pUnitDataPlayer : nullptr;
+    if (!pInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1499);
       exit(-1);
     }
 
-    *pShiftRightSkillId = pPlayerData->eSwitchRightSkillId;
-    *pShiftRightSkillOwnerGUID = pPlayerData->nSwitchRightSkillOwnerGUID;
+    *pShiftRightSkillId = pInfo->eSwitchRightSkillId;
+    *pShiftRightSkillOwnerGUID = pInfo->nSwitchRightSkillOwnerGUID;
 }
 
 // 1.14d mac: 00192dc6
@@ -2899,14 +2899,14 @@ void __stdcall SetShiftLeftSkillData(UNIT * pUnit, eD2Skills eSkill, int32_t nSh
       return;
     }
 
-    D2UnitDataPlayerStrc* pPlayerData = GetTypeInline(pUnit) == UNIT_PLAYER ? pUnit->pUnitData.pUnitDataPlayer : nullptr;
-    if (!pPlayerData) {
+    D2UnitDataPlayerStrc* pInfo = GetTypeInline(pUnit) == UNIT_PLAYER ? pUnit->pUnitData.pUnitDataPlayer : nullptr;
+    if (!pInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x14a8);
       exit(-1);
     }
 
-    pPlayerData->eSwitchLeftSkillId = eSkill;
-    pPlayerData->nSwitchLeftSkillOwnerGUID = nShiftLeftSkillOwnerGUID;
+    pInfo->eSwitchLeftSkillId = eSkill;
+    pInfo->nSwitchLeftSkillOwnerGUID = nShiftLeftSkillOwnerGUID;
 }
 
 // 1.14d mac: 00192e28
@@ -2915,14 +2915,14 @@ void __stdcall SetShiftRightSkillData(UNIT * pUnit, eD2Skills eSkill, int32_t nS
       return;
     }
 
-    D2UnitDataPlayerStrc* pPlayerData = GetTypeInline(pUnit) == UNIT_PLAYER ? pUnit->pUnitData.pUnitDataPlayer : nullptr;
-    if (!pPlayerData) {
+    D2UnitDataPlayerStrc* pInfo = GetTypeInline(pUnit) == UNIT_PLAYER ? pUnit->pUnitData.pUnitDataPlayer : nullptr;
+    if (!pInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x14b7);
       exit(-1);
     }
 
-    pPlayerData->eSwitchRightSkillId = eSkill;
-    pPlayerData->nSwitchRightSkillOwnerGUID = nShiftRightSkillOwnerGUID;
+    pInfo->eSwitchRightSkillId = eSkill;
+    pInfo->nSwitchRightSkillOwnerGUID = nShiftRightSkillOwnerGUID;
 }
 
 // 1.14d mac: 00192e8a
@@ -2931,8 +2931,8 @@ void __stdcall SetWeaponGUID(UNIT * pUnit, UNIT * pWeapon) {
       return;
     }
 
-    D2UnitDataPlayerStrc* pPlayerData = GetTypeInline(pUnit) == UNIT_PLAYER ? pUnit->pUnitData.pUnitDataPlayer : nullptr;
-    if (!pPlayerData) {
+    D2UnitDataPlayerStrc* pInfo = GetTypeInline(pUnit) == UNIT_PLAYER ? pUnit->pUnitData.pUnitDataPlayer : nullptr;
+    if (!pInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x14c5);
       exit(-1);
     }
@@ -2943,11 +2943,11 @@ void __stdcall SetWeaponGUID(UNIT * pUnit, UNIT * pWeapon) {
         exit(-1);
       }
 
-      pPlayerData->nWeaponGUID = UnitGetId(pWeapon);
+      pInfo->nWeaponGUID = UnitGetId(pWeapon);
       return;
     }
 
-    pPlayerData->nWeaponGUID = 0;
+    pInfo->nWeaponGUID = 0;
 }
 
 // 1.14d mac: 00192f1a

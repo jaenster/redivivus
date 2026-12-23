@@ -1728,7 +1728,7 @@
       "dh": "6b4136e1",
       "paramStorage": [
         [
-          "pGfxData",
+          "pCelContext",
           "Stack[0x4]:4"
         ]
       ]

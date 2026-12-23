@@ -34,7 +34,7 @@ namespace D2Win::Src::D2WinScrollbar {
 // Function declarations
 BOOL __stdcall Push(struct D2ControlMsg * pScrollbar);
 BOOL __stdcall Mouse(struct D2ControlMsg * pScrollbar);
-BOOL __fastcall Draw(::D2WinScrollbar * pScrollbar);
+BOOL __fastcall Draw(::D2WinScrollbar * pChild);
 ::D2WinScrollbar * __fastcall D2WinScrollbar(int32_t nPosX, int32_t nPosY, int32_t nSizeX, int32_t nSizeY, struct DC6 * pDC6, OnPress pfnOnPress);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Win)

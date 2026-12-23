@@ -184,7 +184,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 // A2Q5 "The Summoner" - per-player kill-credit check (iterated over players when the Summoner dies). Determines if this player is in the Summoner's room or an adjacent room (pA2Q5->sQuestGUID.aPlayerGUID[1] holds the Summoner room ptr); checks the room and its DRLG adjacent-room list. If the player is in/near the Summoner room AND the quest is not already Completed/RewardAwaits, it sets JustCompleted (0xd) and RewardAwaits (1) in the player's record - granting kill credit and arming the reward. (Halts with internal error 0x10d/0x11c if quest data or room is missing.)
 // 1.14d mac: 0022b104
 BOOL __fastcall CheckSummonerKillAndReward(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
-    D2QuestDataStrc* pQuestData;
+    D2QuestDataStrc* pQuestInfo;
     uint32_t iAdjacentRoom;
     BOOL bResult;
     ROOM** ppAdjacentRooms;
@@ -194,13 +194,13 @@ BOOL __fastcall CheckSummonerKillAndReward(::SGAMEDATA * pGame, ::UNIT * pUnit, 
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (pRoom) {
       D2QuestDataA2Q5Strc* pA2Q5Data;
-      pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSummoner);
-      if (!pQuestData) {
+      pQuestInfo = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSummoner);
+      if (!pQuestInfo) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10d);
         exit(-1);
       }
 
-      pA2Q5Data = pQuestData->pQuestSpecificData.pA2Q5;
+      pA2Q5Data = pQuestInfo->pQuestSpecificData.pA2Q5;
       bPlayerNearSummoner = 0;
       if (pRoom == pA2Q5Data->pSummonerRoom) {
         bPlayerNearSummoner = 1;

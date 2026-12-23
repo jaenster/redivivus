@@ -24,8 +24,8 @@ namespace D2Common::Waypoints {
 // Function declarations
 BOOL __stdcall FindLevelIdByWaypointId(uint16_t nWaypointId, eD2LevelId * pLevelId);
 BOOL __stdcall FindWaypointIdByLevelId(eD2LevelId eLevel, int16_t * pWaypointId);
-uint32_t __stdcall CheckWaypoint(struct D2WaypointStrc * pWaypoint, uint16_t nWaypointId);
-void __stdcall EnableWaypoint(struct D2WaypointStrc * pWaypoint, uint16_t nWaypointId);
+uint32_t __stdcall CheckWaypoint(struct D2WaypointStrc * pHistory, uint16_t nWaypointId);
+void __stdcall EnableWaypoint(struct D2WaypointStrc * pHistory, uint16_t nWaypointId);
 // @sourcefile .\WayPoint\Waypoint.cpp
 struct D2WaypointStrc * __stdcall Alloc(struct D2PoolManagerStrc * pMemory);
 // @sourcefile .\WayPoint\Waypoint.cpp

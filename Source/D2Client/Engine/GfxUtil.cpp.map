@@ -1314,7 +1314,7 @@
           "Stack[0x10]:4"
         ],
         [
-          "nWeaponClass",
+          "dwWClass",
           "EAX:4"
         ],
         [

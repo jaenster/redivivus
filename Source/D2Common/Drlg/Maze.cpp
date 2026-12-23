@@ -90,17 +90,17 @@ typedef uint8_t (__fastcall *fpLevelDataFn2)(DRLG_LEVEL * pDrlgLevel, int nNodeI
 namespace D2Common::Drlg {
 
 // Returns whether the room's selected preset is a single-file type.
-BOOL __fastcall IsPresetSingleFile(DRLG_LEVEL * pDrlgMap) {
-    if (!pDrlgMap) {
+BOOL __fastcall IsPresetSingleFile(DRLG_LEVEL * pDrlgLevel) {
+    if (!pDrlgLevel) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c);
       exit(-1);
     } else {
-      if (!pDrlgMap->pDrlgLevelData.pTxtLvlMaze) {
+      if (!pDrlgLevel->pDrlgLevelData.pTxtLvlMaze) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1e);
         exit(-1);
       }
 
-      return (uint32_t)(pDrlgMap->pDrlgLevelData.pTxtLvlMaze->Rooms[pDrlgMap->ptDrlg->nDifficulty] == 1);
+      return (uint32_t)(pDrlgLevel->pDrlgLevelData.pTxtLvlMaze->Rooms[pDrlgLevel->ptDrlg->nDifficulty] == 1);
     }
 }
 

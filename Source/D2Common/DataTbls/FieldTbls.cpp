@@ -76,14 +76,14 @@ int __stdcall InitFieldData(uint8_t * pExpField, uint32_t nFileSize) {
     int nWidth = *(int*)pExpField;
     pExpField += sizeof(int);
     int nSize = nWidth * nHeight;
-    uint8_t* pFieldData = (uint8_t*)D2_ALLOC_POOL_AT(nullptr, nSize, ".\\DATATBLS\\FieldTbls.cpp", 0x3e);
-    if (!pFieldData) {
+    uint8_t* pbField = (uint8_t*)D2_ALLOC_POOL_AT(nullptr, nSize, ".\\DATATBLS\\FieldTbls.cpp", 0x3e);
+    if (!pbField) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x40);
       exit(-1);
     }
 
-    memcpy(pFieldData, pExpField, nSize);
-    gpFieldDataTable = pFieldData;
+    memcpy(pbField, pExpField, nSize);
+    gpFieldDataTable = pbField;
     gnFieldDataTableWidth = nWidth;
     gnFieldDataTableHeight = nHeight;
     gnFieldDataTableSize = nSize;
@@ -128,14 +128,14 @@ void __stdcall GetFieldCenterOffsets(uint32_t * pdwHalfWidth, uint32_t * pdwHalf
 // @sourcefile .\DATATBLS\FieldTbls.cpp
 // 1.14d mac: 00140f7f
 POINT * __stdcall AllocPoint() {
-    POINT* pPoint = D2_NEW_POOL_AT(nullptr, POINT, ".\\DATATBLS\\FieldTbls.cpp", 0x87);
-    if (!pPoint) {
+    POINT* tField = D2_NEW_POOL_AT(nullptr, POINT, ".\\DATATBLS\\FieldTbls.cpp", 0x87);
+    if (!tField) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x88);
       exit(-1);
     }
 
-    memset(pPoint, 0, sizeof(*pPoint));
-    return pPoint;
+    memset(tField, 0, sizeof(*tField));
+    return tField;
 }
 
 // Frees a POINT allocated by AllocPoint @ 0066a4b0 back to the server pool.
@@ -143,51 +143,51 @@ POINT * __stdcall AllocPoint() {
 // pointer as an ordinary __stdcall stack parameter.
 // @sourcefile .\DATATBLS\FieldTbls.cpp
 // 1.14d mac: 00140ff9
-void __stdcall FreePoint(POINT * pPoint) {
-    if (!pPoint) {
+void __stdcall FreePoint(POINT * tField) {
+    if (!tField) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x93);
       exit(-1);
     }
 
-    D2_FREE_POOL_AT(nullptr, pPoint, ".\\DATATBLS\\FieldTbls.cpp", 0x94);
+    D2_FREE_POOL_AT(nullptr, tField, ".\\DATATBLS\\FieldTbls.cpp", 0x94);
 }
 
 // 1.14d mac: 0014105e
-void __stdcall SetXY(POINT * pPoint, LONG nX, LONG nY) {
-    if (!pPoint) {
+void __stdcall SetXY(POINT * tField, LONG nX, LONG nY) {
+    if (!tField) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa1);
       exit(-1);
     }
 
-    pPoint->x = nX;
-    pPoint->y = nY;
+    tField->x = nX;
+    tField->y = nY;
 }
 
 // Reads a byte value from the field data at the given world coordinates.
 // Used for automap or collision field lookups. Halts on null input.
-uint32_t __stdcall GetFieldValueAtCoords(int * pnFieldOrigin, int32_t nX, int32_t nY) {
-    if (!pnFieldOrigin) {
+uint32_t __stdcall GetFieldValueAtCoords(int * tField, int32_t nX, int32_t nY) {
+    if (!tField) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb0);
       exit(-1);
     }
 
-    return (uint32_t)gpFieldDataTable[nX + ((nY - pnFieldOrigin[1]) * 0x100 - *pnFieldOrigin)];
+    return (uint32_t)gpFieldDataTable[nX + ((nY - tField[1]) * 0x100 - *tField)];
 }
 
 // Steps one cell through the field towards a target point, adjusting pX/pY
 // using a directional offset table. Returns nonzero if the destination has
 // not been reached (field value != 8). Used by collision path tracing.
 // Called by: TracePathCheckCollision, TestUnit
-uint32_t __stdcall StepFieldTowardsPoint(POINT * pPoint, int * pX, int * pY) {
-    if (!pPoint) {
+uint32_t __stdcall StepFieldTowardsPoint(POINT * tField, int * pX, int * pY) {
+    if (!tField) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xbf);
       exit(-1);
     }
 
-    int bFieldValue = gpFieldDataTable[gnFieldTableHalfWidth + ((*pY - pPoint->y + gnFieldTableHalfHeight) * 0x100 - pPoint->x) + *pX];
+    int bFieldValue = gpFieldDataTable[gnFieldTableHalfWidth + ((*pY - tField->y + gnFieldTableHalfHeight) * 0x100 - tField->x) + *pX];
     *pX = gaFieldStepDeltaX[bFieldValue] + *pX;
     *pY += gaFieldStepDeltaY[bFieldValue];
-    return (uint32_t)(gpFieldDataTable[gnFieldTableHalfWidth + ((*pY - pPoint->y + gnFieldTableHalfHeight) * 0x100 - pPoint->x) + *pX] != '\b');
+    return (uint32_t)(gpFieldDataTable[gnFieldTableHalfWidth + ((*pY - tField->y + gnFieldTableHalfHeight) * 0x100 - tField->x) + *pX] != '\b');
 }
 
 // Traces a path from (nX,nY) toward pPoint, checking collision flags

@@ -105,14 +105,14 @@ void __fastcall CalcVolumeAndPan(uint32_t * pnVolume, uint32_t * pnPan, float fD
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Sound)
 BOOL __fastcall WriteToBuffer(struct D2SoundSmpStrc * pSoundSmp, uint32_t nSrcPos, uint32_t nLockOffset, uint32_t nBytesToWrite);
-BOOL __fastcall ClearBuffer(struct IDirectSoundBuffer * pSoundSmp, DWORD dwWriteOffset, uint32_t nBytesToClear);
+BOOL __fastcall ClearBuffer(struct IDirectSoundBuffer * pSoundBuffer, DWORD dwWriteOffset, uint32_t nBytesToClear);
 // Returns pSoundSmp->nVolume, the value SetVolume stores; halts (line 740) on NULL.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 int __fastcall GetVolume(struct D2SoundSmpStrc * pSoundSmp);
 void __fastcall StartFade(struct D2SoundSmpStrc * pSoundSmp, uint32_t dwTargetVolume, int32_t nFadeDuration);
 uint32_t __stdcall GetEffectiveVolume();
 void __fastcall CancelStream(struct D2SoundSmpStrc * pSoundSmp);
-BOOL __fastcall CheckBufferLost(struct D2SoundSmpStrc * pSoundSmp);
+BOOL __fastcall CheckBufferLost(struct D2SoundSmpStrc * pSample);
 // lpStartAddress parameter of CreateThread
 DWORD __stdcall SoundUpdateThreadProc(void * lpThreadParam);
 void __stdcall CreateSoundThread();

@@ -32,17 +32,17 @@ namespace D2Client::Engine::Particle {
 // @sourcefile .\ENGINE\Particle.cpp
 // 1.14d mac: 0006babe
 void __stdcall AllocParticle(::UNIT * pUnit) {
-    D2ParticleStrc* pParticle = Gfx::GetParticleFromUnit(pUnit);
-    if (!pParticle) {
-      pParticle = D2_NEW_AT(D2ParticleStrc, ".\\ENGINE\\Particle.cpp", 0x48);
-      if (!pParticle) {
+    D2ParticleStrc* pToken = Gfx::GetParticleFromUnit(pUnit);
+    if (!pToken) {
+      pToken = D2_NEW_AT(D2ParticleStrc, ".\\ENGINE\\Particle.cpp", 0x48);
+      if (!pToken) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x4a);
         exit(-1);
       }
     }
 
-    memset(pParticle, 0, sizeof(*pParticle));
-    Gfx::SetParticle(pUnit, pParticle);
+    memset(pToken, 0, sizeof(*pToken));
+    Gfx::SetParticle(pUnit, pToken);
 }
 
 // @sourcefile .\ENGINE\Particle.cpp

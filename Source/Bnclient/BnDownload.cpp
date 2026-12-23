@@ -401,8 +401,8 @@ static int32_t __stdcall sReceiveFileFromSocket(SOCKET hSocket, LPCSTR pThis, FI
 
 // Processes BNet prepatch.lst from downloaded MPQ archive - executes patches, extracts files, launches updates
 #if defined(_WIN32) || !D2_MAC_CARBON
-int __fastcall ProcessPrepatchList(int * pResultOut) {
-    if (!pResultOut) {
+int __fastcall ProcessPrepatchList(int * upgradestatus) {
+    if (!upgradestatus) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4b5);
       exit(-1);
     }
@@ -418,7 +418,7 @@ int __fastcall ProcessPrepatchList(int * pResultOut) {
 
     char szPatches[1024] = "";
     if (!Storm::Source::SReg::SRegLoadData("Patch", "Patches", 2, (LPBYTE)szPatches, 0x3fe, nullptr) || !szPatches[0]) {
-      *pResultOut = 0;
+      *upgradestatus = 0;
       return 0;
     }
 
@@ -429,7 +429,7 @@ int __fastcall ProcessPrepatchList(int * pResultOut) {
       ARCHIVEREC* pArchive;
       if (!Storm::Source::SFile::SFileOpenArchive(szPatch, 0, 0, &pArchive)) {
         DeleteFileA(szPatch);
-        *pResultOut = -1;
+        *upgradestatus = -1;
         return 0;
       }
 
@@ -438,7 +438,7 @@ int __fastcall ProcessPrepatchList(int * pResultOut) {
       if (dwAuthResult && dwAuthResult < 5) {
         Storm::Source::SFile::SFileCloseArchive(pArchive);
         DeleteFileA(szPatch);
-        *pResultOut = -1;
+        *upgradestatus = -1;
         return 0;
       }
 
@@ -509,11 +509,11 @@ int __fastcall ProcessPrepatchList(int * pResultOut) {
     *pRun = '\0';
     BNGatewayAccess::SaveAndUnload(&BnSend::ActualRealmInfo);
     if (!sLaunchVerifiedExecutables(szRunList, szModulePath)) {
-      *pResultOut = -1;
+      *upgradestatus = -1;
       return 0;
     }
 
-    *pResultOut = 2;
+    *upgradestatus = 2;
     return 1;
 }
 #endif

@@ -39,8 +39,8 @@ static IDirect3DTexture2 * gpD3DSubtileMemoryTexture = 0; D2_STATIC_GUARD(gpD3DS
 namespace D2Direct3D::d3dFloorCache {
 
 void __stdcall CreateSystemMemoryTexturesForTiles() {
-    int32_t bCreated = Renderer::CreateSystemMemoryTexture(&gpD3DFloorTileSystemSurface, &gpD3DFloorTileMemoryTexture, gnD3DTextureCacheBlockSize, gnD3DTextureCacheCount);
-    if (!bCreated) {
+    int32_t success = Renderer::CreateSystemMemoryTexture(&gpD3DFloorTileSystemSurface, &gpD3DFloorTileMemoryTexture, gnD3DTextureCacheBlockSize, gnD3DTextureCacheCount);
+    if (!success) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x27);
       exit(-1);
     } else {

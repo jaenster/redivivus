@@ -83,9 +83,9 @@ typedef uint8_t (__fastcall *fpLevelDataFn2)(DRLG_LEVEL * pDrlgLevel, int nNodeI
 
 namespace D2Common::Drlg::OutJung {
 
-// Populates jungle-area outdoor levels (Spider Forest 0x4C, Flayer Jungle 0x4D, Great Marsh 0x4E) by iterating preset-grid cells from pLevel->pnJungleDefs. Applies per-difficulty SizeX/SizeY from LevelDefs.txt, spawns special presets at row/column boundaries using a seed-derived random offset, and calls SpawnOutdoorLevelPresetEx for each non-zero preset id. Halts on invalid preset count (>2 specials) or null automap pointer.
+// Populates jungle-area outdoor levels (Spider Forest 0x4C, Flayer Jungle 0x4D, Great Marsh 0x4E) by iterating preset-grid cells from pDrlgLevel->pnJungleDefs. Applies per-difficulty SizeX/SizeY from LevelDefs.txt, spawns special presets at row/column boundaries using a seed-derived random offset, and calls SpawnOutdoorLevelPresetEx for each non-zero preset id. Halts on invalid preset count (>2 specials) or null automap pointer.
 // 1.14d mac: 00156d6c
-void __fastcall BuildJungle(DRLG_LEVEL * pLevel) {
+void __fastcall BuildJungle(DRLG_LEVEL * pDrlgLevel) {
     // Static local variables (originally global data)
     static int gaOutJungSpecialPresetRandOffsets[6][3] = {
     { 0x0, 0x1, 0x2 },
@@ -100,7 +100,7 @@ void __fastcall BuildJungle(DRLG_LEVEL * pLevel) {
     int nRand;
     int nXCell;
     int nYCell;
-    switch (pLevel->eLevelId) {
+    switch (pDrlgLevel->eLevelId) {
       case 0x4c:
       case 0x4d:
       case 0x4e:
@@ -110,27 +110,27 @@ void __fastcall BuildJungle(DRLG_LEVEL * pLevel) {
     }
 
     D2LevelDefsTxt* pSpiderForestDefs = DATATBLS::LvlTbls::LevelDefsGetLine(LEVEL_SpiderForest);
-    int nDifficulty = (int)pLevel->ptDrlg->nDifficulty;
+    int nDifficulty = (int)pDrlgLevel->ptDrlg->nDifficulty;
     int nLevelWidthCells = pSpiderForestDefs->SizeX[nDifficulty] / 32;
     int nLevelHeightCells = pSpiderForestDefs->SizeY[nDifficulty] / 32;
     int nPresetArrayIdx = 0;
-    uint32_t nSeedModulo = Seed::UnitGetModuloFromSeed(&pLevel->sSeed, pLevel->nSpecialPresetCellCount == 3 ? 0x6U : 0x2U);
+    uint32_t nSeedModulo = Seed::UnitGetModuloFromSeed(&pDrlgLevel->sSeed, pDrlgLevel->nSpecialPresetCellCount == 3 ? 0x6U : 0x2U);
     int nSpecialPresetCount = 0;
-    if (!pLevel->pnJungleDefs) {
+    if (!pDrlgLevel->pnJungleDefs) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x27);
       exit(-1);
     }
 
     for (nYCell = 0; nYCell < nLevelHeightCells; nYCell++) {
-      if (pLevel->eLevelId == 0x4c && nYCell == nLevelHeightCells - 1) {
-        Outdoors::SpawnOutdoorLevelPresetEx(pLevel, 0, nYCell * 4, 0x23d, (uint32_t)!*(int*)((char*)pLevel->pnJungleDefs + nLevelHeightCells * nLevelWidthCells * 4 - 4), 0);
+      if (pDrlgLevel->eLevelId == 0x4c && nYCell == nLevelHeightCells - 1) {
+        Outdoors::SpawnOutdoorLevelPresetEx(pDrlgLevel, 0, nYCell * 4, 0x23d, (uint32_t)!*(int*)((char*)pDrlgLevel->pnJungleDefs + nLevelHeightCells * nLevelWidthCells * 4 - 4), 0);
         nPresetArrayIdx += 2;
-      } else if (pLevel->eLevelId == 0x4e && !nYCell) {
-        Outdoors::SpawnOutdoorLevelPresetEx(pLevel, 0, 0, 0x23e, (uint32_t)!((int*)pLevel->pnJungleDefs)[1], 0);
+      } else if (pDrlgLevel->eLevelId == 0x4e && !nYCell) {
+        Outdoors::SpawnOutdoorLevelPresetEx(pDrlgLevel, 0, 0, 0x23e, (uint32_t)!((int*)pDrlgLevel->pnJungleDefs)[1], 0);
         nPresetArrayIdx += 2;
       } else {
         for (nXCell = 0; nXCell < nLevelWidthCells; nXCell++) {
-          nLevelPrestId = ((int*)pLevel->pnJungleDefs)[nPresetArrayIdx];
+          nLevelPrestId = ((int*)pDrlgLevel->pnJungleDefs)[nPresetArrayIdx];
           nPresetArrayIdx++;
           nRand = -1;
           if (nLevelPrestId > 0x23e) {
@@ -139,12 +139,12 @@ void __fastcall BuildJungle(DRLG_LEVEL * pLevel) {
               exit(-1);
             }
 
-            nLevelPrestId += gaOutJungPresetOffsetByLevel[pLevel->eLevelId - 76];
+            nLevelPrestId += gaOutJungPresetOffsetByLevel[pDrlgLevel->eLevelId - 76];
             nRand = gaOutJungSpecialPresetRandOffsets[nSeedModulo][nSpecialPresetCount];
             nSpecialPresetCount++;
           }
           if (nLevelPrestId) {
-            Outdoors::SpawnOutdoorLevelPresetEx(pLevel, nXCell * 4, nYCell * 4, nLevelPrestId, nRand, 0);
+            Outdoors::SpawnOutdoorLevelPresetEx(pDrlgLevel, nXCell * 4, nYCell * 4, nLevelPrestId, nRand, 0);
           }
         }
       }

@@ -242,14 +242,14 @@ void __stdcall InitModeTokens() {
     memset(gTxtCompositTokens, 0, sizeof(gTxtCompositTokens));
     uint32_t nIndex = 0;
     do {
-      D2CompositTxt* pCompositTxt;
-      pCompositTxt = D2Common::DATATBLS::TokTbls::TxtCompositGetLine(nIndex);
-      if (!pCompositTxt) {
+      D2CompositTxt* pToken;
+      pToken = D2Common::DATATBLS::TokTbls::TxtCompositGetLine(nIndex);
+      if (!pToken) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x36);
         exit(-1);
       }
 
-      gTxtCompositTokens[nIndex] = *(int*)pCompositTxt->token;
+      gTxtCompositTokens[nIndex] = *(int*)pToken->token;
       nIndex++;
     } while (nIndex < sizeof(gTxtCompositTokens) / sizeof(gTxtCompositTokens[0]));
 
@@ -1364,8 +1364,8 @@ int32_t __fastcall DC6AssignParams(D2GfxDataStrc * pGfxData, ::UNIT * pUnit, DC6
     return sBuildCofParams(pUnit, pGfxData, nMode, pnOutItemClassId);
 }
 
-static BOOL __stdcall sBuildMonsterCofParams(D2CofTextureCacheEntryStrc * pCofFile, int32_t nWeaponClass, D2GfxDataStrc * pGfxData, int32_t nAnimMode, short * pComponentTable, D2MonStatsTxt * pMonStatsTxt, int32_t nComponentRow) {
-    if (!nWeaponClass) {
+static BOOL __stdcall sBuildMonsterCofParams(D2CofTextureCacheEntryStrc * pCofFile, int32_t dwWClass, D2GfxDataStrc * pGfxData, int32_t nAnimMode, short * pComponentTable, D2MonStatsTxt * pMonStatsTxt, int32_t nComponentRow) {
+    if (!dwWClass) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3e2);
       exit(-1);
     }
@@ -1379,7 +1379,7 @@ static BOOL __stdcall sBuildMonsterCofParams(D2CofTextureCacheEntryStrc * pCofFi
     const uint8_t nComponent = pGfxData->nComponentType;
     pGfxData->eUnitType = UNIT_MONSTER;
     pGfxData->nCompositToken = gTxtCompositTokens[nComponent];
-    pGfxData->nWeaponClass = nWeaponClass;
+    pGfxData->nWeaponClass = dwWClass;
     pGfxData->nArmorToken = 0x2074696c;
     pGfxData->nUnitToken = *(int*)pMonStatsTxt->Code;
 

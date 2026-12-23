@@ -391,13 +391,13 @@ BOOL __fastcall PlayerCheckNearIzual(::SGAMEDATA * pGame, ::UNIT * pUnit, void *
     uint32_t nAdjacentRoomCount;
     int bIsNearIzual;
     ROOM* pPlayerRoom = D2Common::Units::UnitGetRoom(pUnit);
-    D2QuestDataStrc* pPlayerData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheFallenAngel);
-    if (!pPlayerData) {
+    D2QuestDataStrc* pQuestInfo = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheFallenAngel);
+    if (!pQuestInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c4);
       exit(-1);
     }
 
-    ::UNIT* t2_c0 = pPlayerData->pQuestSpecificData.pA4Q1->pIzualUnit;
+    ::UNIT* t2_c0 = pQuestInfo->pQuestSpecificData.pA4Q1->pIzualUnit;
     ROOM* pQuestData = D2Common::Units::UnitGetRoom(t2_c0);
     if (pPlayerRoom) {
       D2BitBufferStrc* pBitBuffer;

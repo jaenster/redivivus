@@ -43,14 +43,14 @@ int __fastcall CalcHash(int cSubIndex, int cIndex, int cTileSubType) {
 
 // 1.14d mac: 001311d2
 D2TileLibraryHashStrc * __stdcall AllocHashTable() {
-    D2TileLibraryHashStrc* pHashTable = D2_NEW_AT(D2TileLibraryHashStrc, ".\\SRC\\FindTiles.cpp", 0x2a);
-    if (!pHashTable) {
+    D2TileLibraryHashStrc* pHash = D2_NEW_AT(D2TileLibraryHashStrc, ".\\SRC\\FindTiles.cpp", 0x2a);
+    if (!pHash) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2b);
       exit(-1);
     }
 
-    memset(pHashTable, 0, sizeof(*pHashTable));
-    return pHashTable;
+    memset(pHash, 0, sizeof(*pHash));
+    return pHash;
 }
 
 // 1.14d mac: 00131244
@@ -97,34 +97,34 @@ static void sAddTileToChain(D2TileLibraryHashNodeStrc * pHashNode, D2TileLibrary
       }
     }
 
-    D2TileLibraryHashRefStrc* pNewEntry = D2_NEW_AT(D2TileLibraryHashRefStrc, ".\\SRC\\FindTiles.cpp", 0x6e);
-    if (!pNewEntry) {
+    D2TileLibraryHashRefStrc* pRef = D2_NEW_AT(D2TileLibraryHashRefStrc, ".\\SRC\\FindTiles.cpp", 0x6e);
+    if (!pRef) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6f);
       exit(-1);
     }
 
-    memset(pNewEntry, 0, sizeof(*pNewEntry));
-    pNewEntry->pTile = pTileData;
-    pNewEntry->pNext = pHashNode->pRef;
-    pHashNode->pRef = pNewEntry;
+    memset(pRef, 0, sizeof(*pRef));
+    pRef->pTile = pTileData;
+    pRef->pNext = pHashNode->pRef;
+    pHashNode->pRef = pRef;
     return;
 }
 
 // Allocates a 0x14-byte D2TileLibraryHashNodeStrc for pTileData's (nIndex, nSubIndex, nOrientation) key, links it in front of the bucket head *ppHashSlot, and gives it a one-entry tile-ref chain holding pTileData. Halts on line 0x83 or 0x8f if an allocation fails.
 // Provenance: 1.14d asm 0060cf00..0060cf90 (FindTiles.cpp lines 0x82..0x8f).
 static void sAllocHashEntry(D2TileLibraryEntryStrc * pTileData, D2TileLibraryHashNodeStrc * * ppHashSlot) {
-    D2TileLibraryHashNodeStrc* pHashEntry = D2_NEW_AT(D2TileLibraryHashNodeStrc, ".\\SRC\\FindTiles.cpp", 0x82);
-    if (!pHashEntry) {
+    D2TileLibraryHashNodeStrc* pKeyNode = D2_NEW_AT(D2TileLibraryHashNodeStrc, ".\\SRC\\FindTiles.cpp", 0x82);
+    if (!pKeyNode) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x83);
       exit(-1);
     } else {
       D2TileLibraryHashRefStrc* pChainEntry;
-      memset(pHashEntry, 0, sizeof(*pHashEntry));
-      pHashEntry->nSubIndex = pTileData->nSubIndex;
-      pHashEntry->nIndex = pTileData->nIndex;
-      pHashEntry->nOrientation = pTileData->nOrientation;
-      pHashEntry->pNext = *ppHashSlot;
-      *ppHashSlot = pHashEntry;
+      memset(pKeyNode, 0, sizeof(*pKeyNode));
+      pKeyNode->nSubIndex = pTileData->nSubIndex;
+      pKeyNode->nIndex = pTileData->nIndex;
+      pKeyNode->nOrientation = pTileData->nOrientation;
+      pKeyNode->pNext = *ppHashSlot;
+      *ppHashSlot = pKeyNode;
       pChainEntry = D2_NEW_AT(D2TileLibraryHashRefStrc, ".\\SRC\\FindTiles.cpp", 0x8e);
       if (!pChainEntry) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8f);
@@ -133,18 +133,18 @@ static void sAllocHashEntry(D2TileLibraryEntryStrc * pTileData, D2TileLibraryHas
 
       memset(pChainEntry, 0, sizeof(*pChainEntry));
       pChainEntry->pTile = pTileData;
-      pHashEntry->pRef = pChainEntry;
+      pKeyNode->pRef = pChainEntry;
       return;
     }
 }
 
 // 1.14d mac: 00131308
-void __fastcall Register(D2TileLibraryHashStrc * pHashTable, D2TileLibraryEntryStrc * pTileData) {
+void __fastcall Register(D2TileLibraryHashStrc * pHash, D2TileLibraryEntryStrc * pTileData) {
     D2TileLibraryHashNodeStrc* pHashEntry;
     D2TileLibraryHashNodeStrc** pHashSlot;
     BOOL bFound;
     bFound = TRUE;
-    if (!pHashTable) {
+    if (!pHash) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa5);
       exit(-1);
     } else {
@@ -155,7 +155,7 @@ void __fastcall Register(D2TileLibraryHashStrc * pHashTable, D2TileLibraryEntryS
       }
 
       nHashIdx = CalcHash(pTileData->nSubIndex, pTileData->nIndex, pTileData->nOrientation);
-      pHashSlot = pHashTable->pNodes + (uint32_t)(uint8_t)nHashIdx;
+      pHashSlot = pHash->pNodes + (uint32_t)(uint8_t)nHashIdx;
       pHashEntry = *pHashSlot;
       while (pHashEntry && bFound) {
         if (pHashEntry->nSubIndex == pTileData->nSubIndex && pHashEntry->nIndex == pTileData->nIndex && pHashEntry->nOrientation == pTileData->nOrientation) {
@@ -174,10 +174,10 @@ void __fastcall Register(D2TileLibraryHashStrc * pHashTable, D2TileLibraryEntryS
     }
 }
 
-int32_t __fastcall Find(D2TileLibraryHashStrc * pHashTable, D2TileLibraryEntryStrc * * pResultArray, uint32_t nMaxResults, int32_t nTileType, int32_t nTileSubType, int32_t nSubIndex) {
+int32_t __fastcall Find(D2TileLibraryHashStrc * pHash, D2TileLibraryEntryStrc * * pResultArray, uint32_t nMaxResults, int32_t nTileType, int32_t nTileSubType, int32_t nSubIndex) {
     BOOL bFound = FALSE;
     int32_t nResultCount = 0;
-    if (!pHashTable) {
+    if (!pHash) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcf);
       exit(-1);
     }
@@ -191,7 +191,7 @@ int32_t __fastcall Find(D2TileLibraryHashStrc * pHashTable, D2TileLibraryEntrySt
       return 0;
     }
 
-    D2TileLibraryHashNodeStrc* pEntry = pHashTable->pNodes[(uint8_t)CalcHash(nSubIndex, nTileSubType, nTileType)];
+    D2TileLibraryHashNodeStrc* pEntry = pHash->pNodes[(uint8_t)CalcHash(nSubIndex, nTileSubType, nTileType)];
     while (pEntry && !bFound) {
       if (pEntry->nSubIndex == nSubIndex && pEntry->nIndex == nTileSubType && pEntry->nOrientation == nTileType) {
         bFound = TRUE;

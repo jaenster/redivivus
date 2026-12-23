@@ -353,29 +353,29 @@ static void sSetBaseDamageStats(::UNIT * pUnit) {
       nItemClassId = UnitGetClass(pUnit);
     }
 
-    D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
-    if (!pItemsTxt) {
+    D2ItemsTxt* pItemStats = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
+    if (!pItemStats) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1db);
       exit(-1);
     }
-    if (pItemsTxt->nMaxDam) {
-      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_maxdamage, (uint32_t)pItemsTxt->nMaxDam, 0);
+    if (pItemStats->nMaxDam) {
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_maxdamage, (uint32_t)pItemStats->nMaxDam, 0);
     }
-    if (pItemsTxt->nMinDam) {
-      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_mindamage, (uint32_t)pItemsTxt->nMinDam, 0);
+    if (pItemStats->nMinDam) {
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_mindamage, (uint32_t)pItemStats->nMinDam, 0);
     }
-    if (pItemsTxt->n2HandMinDam) {
-      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_secondary_mindamage, (uint32_t)pItemsTxt->n2HandMinDam, 0);
+    if (pItemStats->n2HandMinDam) {
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_secondary_mindamage, (uint32_t)pItemStats->n2HandMinDam, 0);
     }
-    if (pItemsTxt->n2HandMaxDam) {
-      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_secondary_maxdamage, (uint32_t)pItemsTxt->n2HandMaxDam, 0);
+    if (pItemStats->n2HandMaxDam) {
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_secondary_maxdamage, (uint32_t)pItemStats->n2HandMaxDam, 0);
     }
-    if (pItemsTxt->nMaxMisDam == '\0') {
+    if (pItemStats->nMaxMisDam == '\0') {
       return;
     }
 
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_item_throw_mindamage, (uint32_t)pItemsTxt->nMinMisDam, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_item_throw_maxdamage, (uint32_t)pItemsTxt->nMaxMisDam, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_item_throw_mindamage, (uint32_t)pItemStats->nMinMisDam, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_item_throw_maxdamage, (uint32_t)pItemStats->nMaxMisDam, 0);
 }
 
 // codegen-chosen: the game comes first, which decides this static's register order

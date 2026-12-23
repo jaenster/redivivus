@@ -1548,10 +1548,10 @@ void __fastcall UpdateRoomClientVisibility(::SGAMEDATA * pGame, ::UNIT * pUnit, 
       }
     }
 
-    SCLIENT** ppNewClients = 0;
+    SCLIENT** phClientsPrev = 0;
     uint32_t nNewClients = 0;
     if (pCurrentRoom) {
-      ppNewClients = pCurrentRoom->phClients;
+      phClientsPrev = pCurrentRoom->phClients;
       nNewClients = pCurrentRoom->nNumClients;
     }
 
@@ -1565,7 +1565,7 @@ void __fastcall UpdateRoomClientVisibility(::SGAMEDATA * pGame, ::UNIT * pUnit, 
     uint32_t nNew = 0;
     uint32_t nOld = 0;
     while (nNew < nNewClients && nOld < nOldClients) {
-      if (!ppNewClients) {
+      if (!phClientsPrev) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x106);
         exit(-1);
       }
@@ -1574,11 +1574,11 @@ void __fastcall UpdateRoomClientVisibility(::SGAMEDATA * pGame, ::UNIT * pUnit, 
         exit(-1);
       }
 
-      SCLIENT* pNewClient = ppNewClients[nNew];
+      SCLIENT* pNewClient = phClientsPrev[nNew];
       SCLIENT* pOldClient = ppOldClients[nOld];
       if (pNewClient < pOldClient) {
         if (pUnit != GAME::Clients::ClientGetControlUnit(pNewClient, 0)) {
-          SUnitMsg::SendInitUnitPacket(pGame, pUnit, ppNewClients[nNew]);
+          SUnitMsg::SendInitUnitPacket(pGame, pUnit, phClientsPrev[nNew]);
         }
         ++nNew;
       } else if (pNewClient > pOldClient) {
@@ -1593,12 +1593,12 @@ void __fastcall UpdateRoomClientVisibility(::SGAMEDATA * pGame, ::UNIT * pUnit, 
     }
 
     while (nNew < nNewClients) {
-      if (!ppNewClients) {
+      if (!phClientsPrev) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x11b);
         exit(-1);
       }
-      if (pUnit != GAME::Clients::ClientGetControlUnit(ppNewClients[nNew], 0)) {
-        SUnitMsg::SendInitUnitPacket(pGame, pUnit, ppNewClients[nNew]);
+      if (pUnit != GAME::Clients::ClientGetControlUnit(phClientsPrev[nNew], 0)) {
+        SUnitMsg::SendInitUnitPacket(pGame, pUnit, phClientsPrev[nNew]);
       }
       ++nNew;
     }

@@ -518,7 +518,7 @@
       "dh": "314e52c9",
       "paramStorage": [
         [
-          "pDrlgAct",
+          "pAct",
           "ECX:4"
         ],
         [
@@ -567,7 +567,7 @@
       "dh": "7a6521e2",
       "paramStorage": [
         [
-          "pRoom",
+          "pSecond",
           "Stack[0x4]:4"
         ],
         [
@@ -635,7 +635,7 @@
       "dh": "5ad6dd7c",
       "paramStorage": [
         [
-          "pRoom",
+          "pPrimary",
           "Stack[0x4]:4"
         ],
         [
@@ -918,7 +918,7 @@
       "dh": "2f905d0c",
       "paramStorage": [
         [
-          "pDrlgCoords",
+          "pCoords",
           "ECX:4"
         ],
         [
@@ -957,7 +957,7 @@
       "dh": "e1f11828",
       "paramStorage": [
         [
-          "pDrlgAct",
+          "pAct",
           "Stack[0x4]:4"
         ],
         [
@@ -1266,7 +1266,7 @@
       "dh": "b5d6eba8",
       "paramStorage": [
         [
-          "pDrlgAct",
+          "pAct",
           "Stack[0x4]:4"
         ],
         [
@@ -1314,7 +1314,7 @@
       "dh": "fd194aa1",
       "paramStorage": [
         [
-          "pDrlgAct",
+          "pAct",
           "Stack[0x4]:4"
         ],
         [
@@ -1390,7 +1390,7 @@
       "dh": "a1923fde",
       "paramStorage": [
         [
-          "pDrlgAct",
+          "pAct",
           "Stack[0x4]:4"
         ],
         [
@@ -1427,7 +1427,7 @@
       "dh": "9b891b12",
       "paramStorage": [
         [
-          "pDrlgAct",
+          "pAct",
           "Stack[0x4]:4"
         ]
       ]
@@ -1688,7 +1688,7 @@
       "dh": "85426dd9",
       "paramStorage": [
         [
-          "pDrlgAct",
+          "pAct",
           "Stack[0x4]:4"
         ]
       ]
@@ -2300,7 +2300,7 @@
       "dh": "6edcb10a",
       "paramStorage": [
         [
-          "pDrlgAct",
+          "pAct",
           "ECX:4"
         ]
       ]
@@ -2329,7 +2329,7 @@
       "dh": "798da48b",
       "paramStorage": [
         [
-          "pDrlgAct",
+          "pAct",
           "Stack[0x4]:4"
         ]
       ]
@@ -2904,7 +2904,7 @@
       "dh": "f45c2c9d",
       "paramStorage": [
         [
-          "pDrlgAct",
+          "pAct",
           "Stack[0x4]:4"
         ]
       ]
@@ -3046,7 +3046,7 @@
       "dh": "ee905bad",
       "paramStorage": [
         [
-          "pDrlgAct",
+          "pAct",
           "Stack[0x4]:4"
         ],
         [
@@ -3112,7 +3112,7 @@
       "dh": "449b6cce",
       "paramStorage": [
         [
-          "pDrlgAct",
+          "pAct",
           "Stack[0x4]:4"
         ]
       ]
@@ -3148,7 +3148,7 @@
       "dh": "4d365911",
       "paramStorage": [
         [
-          "pDrlgAct",
+          "pAct",
           "Stack[0x4]:4"
         ],
         [

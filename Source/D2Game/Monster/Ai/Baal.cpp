@@ -127,10 +127,10 @@ static int32_t __stdcall sRiskAssignmentBaal(::UNIT * pUnit, ::UNIT * pTarget, D
     return nRisk;
 }
 
-// Baal-AI target selector: scans the game's per-act player unit-node lists (pGame->pUnitNodes[0..]) to pick the highest-scoring player target for the Baal monster pUnit2. For the first list it calls an indirect predicate (pUnit, called as code ptr) to gate candidates, skipping dead/dying players, then scores survivors via RiskAssignmentBaal; later lists are filtered by matching act. Tracks a separate best-of-secondary-list candidate and, if it's very close (collision dist <5) and not already in melee range, repaths Baal toward it (SetTarget/CalcPath); if no path, that candidate becomes the result. Writes candidate count to *pCandidateCount and best score to *pBestScore; returns the chosen target unit. Halts via Fog error if pUnit is null or a node holds a non-player. Custom calling convention (pUnit2 in EBX).
+// Baal-AI target selector: scans the game's per-act player unit-node lists (pGame->pUnitNodes[0..]) to pick the highest-scoring player target for the Baal monster pUnit2. For the first list it calls an indirect predicate (pfnCull, called as code ptr) to gate candidates, skipping dead/dying players, then scores survivors via RiskAssignmentBaal; later lists are filtered by matching act. Tracks a separate best-of-secondary-list candidate and, if it's very close (collision dist <5) and not already in melee range, repaths Baal toward it (SetTarget/CalcPath); if no path, that candidate becomes the result. Writes candidate count to *pCandidateCount and best score to *pBestScore; returns the chosen target unit. Halts via Fog error if pfnCull is null or a node holds a non-player. Custom calling convention (pUnit2 in EBX).
 // 1.14d mac: 0019fb67
-static ::UNIT * __stdcall sSelectTargetBaal(::SGAMEDATA * pGame, int * pBestScore, int * pCandidateCount, D2MonsterAiCmdStrc * pAnchorData, fpAiTargetPredicate pUnit, ::UNIT * pUnit2) {
-    if (!pUnit) {
+static ::UNIT * __stdcall sSelectTargetBaal(::SGAMEDATA * pGame, int * pBestScore, int * pCandidateCount, D2MonsterAiCmdStrc * pAnchorData, fpAiTargetPredicate pfnCull, ::UNIT * pUnit2) {
+    if (!pfnCull) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9e);
       exit(-1);
     }
@@ -151,7 +151,7 @@ static ::UNIT * __stdcall sSelectTargetBaal(::SGAMEDATA * pGame, int * pBestScor
         }
 
         ::UNIT* pCandidate = pNode->pUnit;
-        if (pUnit(pUnit2, pCandidate)) {
+        if (pfnCull(pUnit2, pCandidate)) {
           int nRisk;
           if (pCandidate && UnitGetMode(pCandidate) != eD2PlayerAnimMode_ns::Dead && UnitGetMode(pCandidate) != Death) {
             nRisk = sRiskAssignmentBaal(pUnit2, pCandidate, pAnchorData);
@@ -228,9 +228,9 @@ static ::UNIT * __stdcall sSelectTargetBaal(::SGAMEDATA * pGame, int * pBestScor
     return pBestTarget;
 }
 
-uint32_t __fastcall IsUnitInRange(::UNIT * pUnit, int * pCandidate) {
+uint32_t __fastcall IsUnitInRange(::UNIT * pBaal, int * pCandidate) {
     int32_t nLine;
-    if (!pUnit) {
+    if (!pBaal) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x11d);
       exit(-1);
     } else {
@@ -239,12 +239,12 @@ uint32_t __fastcall IsUnitInRange(::UNIT * pUnit, int * pCandidate) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x11e);
         exit(-1);
       }
-      if (pUnit->nAct != ((::UNIT*)pCandidate)->nAct) {
+      if (pBaal->nAct != ((::UNIT*)pCandidate)->nAct) {
         return 0;
       }
 
-      nLine = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-      nDist = GetCollisionDistanceFromXY((::UNIT*)pCandidate, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), nLine);
+      nLine = D2Common::Units::GetYPosFromDynamicPathUnit(pBaal);
+      nDist = GetCollisionDistanceFromXY((::UNIT*)pCandidate, D2Common::Units::GetXPosFromDynamicPathUnit(pBaal), nLine);
       return (uint32_t)(nDist < 0x3fc);
     }
 }

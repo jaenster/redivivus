@@ -49,7 +49,7 @@ struct D2CelDataHashEntryStrc * __fastcall FindByFilename(struct D2CelDataHashTa
 // @sourcefile .\SRC\CelDataHash.cpp
 struct D2CelDataHashEntryStrc * __fastcall AllocEntry(struct D2PoolManagerStrc * pPoolManager, struct D2CelDataHashTableStrc * pHashTable, void * nRefCount, char * szFileName);
 // @sourcefile .\SRC\CelDataHash.cpp
-void __fastcall GfxRemoveCacheEntry(struct D2PoolManagerStrc * pMemory, struct D2CelDataHashTableStrc * pHashTable, struct D2CelDataHashEntryStrc * pEntry);
+void __fastcall GfxRemoveCacheEntry(struct D2PoolManagerStrc * pMemory, struct D2CelDataHashTableStrc * pHashTable, struct D2CelDataHashEntryStrc * pElement);
 void __fastcall IgnorelistInit(struct D2CelDataHashTableStrc * pHashTable);
 #endif // D2_MODULE_D2CMP
 

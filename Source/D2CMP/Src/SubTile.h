@@ -47,7 +47,7 @@ namespace D2CMP::SRC::SubTile {
 int __fastcall CountRunLength(char byRunValue, char * pCur, char * pEnd, int32_t nMaxRunLen, BOOL * pbAtEnd, uint32_t * pbExactMatch);
 char * __fastcall CompressToRLE(char * pDataStart, uint32_t * ppCompressedEnd);
 void __fastcall AllocAndCompress(uint32_t * pRawData, int bIsRaw);
-void __fastcall ConvertToIndexed(struct D2GroundSubTileStrc * pDstFrame, struct D2GroundSubTileStrc * pSrcFrame, uint32_t dwColorKey, pfnRGBToPaletteIndex pfnGetPaletteIndex);
+void __fastcall ConvertToIndexed(struct D2GroundSubTileStrc * pComp8, struct D2GroundSubTileStrc * pSrcFrame, uint32_t dwColorKey, pfnRGBToPaletteIndex pfnGetPaletteIndex);
 int __fastcall IsBlockEmpty(uint8_t * pData);
 void __stdcall ExtractIsometricPixels(struct D2GroundSubTileStrc * pSubTileEntry, uint8_t * pSrcPixelData);
 void __fastcall RecompressExisting(struct D2GroundSubTileStrc * pSubTileEntry);

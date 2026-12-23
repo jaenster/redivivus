@@ -494,7 +494,7 @@ static void sHandlePlayerDeath(::UNIT * pUnit) {
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, 0, 0);
 }
 
-static void __stdcall sPlayIndexedUnitSound(::UNIT * pUnit, int32_t nSoundIndex) {
+static void __stdcall sPlayIndexedUnitSound(::UNIT * pUnit, int32_t eStatus) {
     // Static local variables (originally global data)
     static int gwPlayerAnimationState[9] = {
     0x0,
@@ -509,15 +509,15 @@ static void __stdcall sPlayIndexedUnitSound(::UNIT * pUnit, int32_t nSoundIndex)
 }; D2_STATIC_GUARD(gwPlayerAnimationState, "D2Client::UNIT::Player::sPlayIndexedUnitSound::gwPlayerAnimationState");
     static int sgNumSnds = 0x9; D2_STATIC_GUARD(sgNumSnds, "D2Client::UNIT::Player::sPlayIndexedUnitSound::sgNumSnds");
 
-    if (sgNumSnds <= nSoundIndex) {
+    if (sgNumSnds <= eStatus) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2cb);
       exit(-1);
     }
-    if (!*(uint16_t*)(gwPlayerAnimationState + nSoundIndex)) {
+    if (!*(uint16_t*)(gwPlayerAnimationState + eStatus)) {
       return;
     }
 
-    UnitSnd::PlayPlayerSound(pUnit, *(uint16_t*)(gwPlayerAnimationState + nSoundIndex));
+    UnitSnd::PlayPlayerSound(pUnit, *(uint16_t*)(gwPlayerAnimationState + eStatus));
 }
 
 // 1.14d mac: 001244e2
@@ -940,37 +940,37 @@ uint32_t __fastcall SkillCheckAuraRange(D2SkillStrc * pSkill, ::UNIT * pUnit, in
 }
 
 // Client-side aura movement handler: checks SkillCheckAuraRange for the active aura skill; if the caster is in range, records last skill hits for LifeDrain and StaminaDrain|Poison aura types, then interpolates the caster's position along the remaining steps toward the target and calls sMovePlayerToPosition. Falls back to sExecuteModeBasedAction if the caster has left range.
-static int sExecuteSkillWithAura(D2UnderMouseStrc * pUnderMouse, UNIT_TYPE eTargetUnitType, int32_t nTargetGUID) {
+static int sExecuteSkillWithAura(D2UnderMouseStrc * pMouse, UNIT_TYPE eTargetUnitType, int32_t nTargetGUID) {
     int32_t nSrcXPos;
     int32_t nDstX;
     int32_t nDstY;
     int nStepsRemaining;
     int nCurDist = 0;
     int nTotalDist = 0;
-    if (!pUnderMouse->hSelected) {
+    if (!pMouse->hSelected) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x52f);
       exit(-1);
     } else {
       uint32_t bOutOfRange;
-      if (!pUnderMouse->pPlayer) {
+      if (!pMouse->pPlayer) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x530);
         exit(-1);
       }
-      if (*(uint8_t*)&pUnderMouse->flags & 0x20) {
-        sExecuteModeBasedAction(1, pUnderMouse);
+      if (*(uint8_t*)&pMouse->flags & 0x20) {
+        sExecuteModeBasedAction(1, pMouse);
         return 1;
       }
 
-      bOutOfRange = SkillCheckAuraRange(pUnderMouse->pSkill, pUnderMouse->hSelected, &nCurDist, &nTotalDist);
+      bOutOfRange = SkillCheckAuraRange(pMouse->pSkill, pMouse->hSelected, &nCurDist, &nTotalDist);
       if (bOutOfRange) {
-        sExecuteModeBasedAction(1, pUnderMouse);
+        sExecuteModeBasedAction(1, pMouse);
         return 1;
       }
-      if (*(uint8_t*)&pUnderMouse->flags & 1) {
-        D2Common::Skills::StoreLastSkillHit(LifeDrain, pUnderMouse->pPlayer, eTargetUnitType, nTargetGUID);
+      if (*(uint8_t*)&pMouse->flags & 1) {
+        D2Common::Skills::StoreLastSkillHit(LifeDrain, pMouse->pPlayer, eTargetUnitType, nTargetGUID);
       }
-      if (*(uint8_t*)&pUnderMouse->flags & 2) {
-        D2Common::Skills::StoreLastSkillHit(StaminaDrain | Poison, pUnderMouse->pPlayer, eTargetUnitType, nTargetGUID);
+      if (*(uint8_t*)&pMouse->flags & 2) {
+        D2Common::Skills::StoreLastSkillHit(StaminaDrain | Poison, pMouse->pPlayer, eTargetUnitType, nTargetGUID);
       }
 
       nStepsRemaining = nTotalDist - nCurDist;
@@ -983,14 +983,14 @@ static int sExecuteSkillWithAura(D2UnderMouseStrc * pUnderMouse, UNIT_TYPE eTarg
           exit(-1);
         }
 
-        nSrcXPos = D2Common::Units::GetXPosFromDynamicPathUnit(pUnderMouse->pPlayer);
-        int32_t nSrcYPos = D2Common::Units::GetYPosFromDynamicPathUnit(pUnderMouse->pPlayer);
-        nDstX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnderMouse->hSelected) - nSrcXPos;
-        nDstY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnderMouse->hSelected) - nSrcYPos;
+        nSrcXPos = D2Common::Units::GetXPosFromDynamicPathUnit(pMouse->pPlayer);
+        int32_t nSrcYPos = D2Common::Units::GetYPosFromDynamicPathUnit(pMouse->pPlayer);
+        nDstX = D2Common::Units::GetXPosFromDynamicPathUnit(pMouse->hSelected) - nSrcXPos;
+        nDstY = D2Common::Units::GetYPosFromDynamicPathUnit(pMouse->hSelected) - nSrcYPos;
         nDstY = nDstY * nStepsRemaining / nTotalDist;
         nDstX = nDstX * nStepsRemaining / nTotalDist;
         nSrcYPos += nDstY;
-        sMovePlayerToPosition(pUnderMouse->nMoveActionType, pUnderMouse->pPlayer, nDstX + nSrcXPos, nSrcYPos);
+        sMovePlayerToPosition(pMouse->nMoveActionType, pMouse->pPlayer, nDstX + nSrcXPos, nSrcYPos);
         return 1;
       }
     }
@@ -1953,7 +1953,7 @@ void __fastcall HandlePlayerDeath(D2SCmdSynchDeadBodyStrc * pDeathMsg) {
     uint8_t nDirection;
     int32_t nTmpPos;
     ROOM* pRoom;
-    BOOL bCollisionOk;
+    BOOL fRet;
     ::UNIT* pItem;
     ::UNIT* pItemOwner;
     uint32_t nUnitGUID;
@@ -1985,8 +1985,8 @@ void __fastcall HandlePlayerDeath(D2SCmdSynchDeadBodyStrc * pDeathMsg) {
       pDynamicPath = pKillerOrCorpse->pPath.pDynamicPath;
       D2Common::PATH::DynamicPath::SetMoveTestCollisionMask(pDynamicPath, 0);
       D2Common::PATH::DynamicPath::SetUnitCollisionPattern(pKillerOrCorpse, 5);
-      bCollisionOk = D2Common::PATH::Path::GetCollisionMaskAt(pDynamicPath, pKillerOrCorpse, D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
-      if (!bCollisionOk) {
+      fRet = D2Common::PATH::Path::GetCollisionMaskAt(pDynamicPath, pKillerOrCorpse, D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
+      if (!fRet) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xaba);
         exit(-1);
       }

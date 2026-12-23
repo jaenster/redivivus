@@ -498,17 +498,17 @@ static int __stdcall GetRoomCoordIndexAt(DRLG_ROOM * pRoomEx, int nX, int nY) {
 
 int32_t __fastcall GetGridIndex(DRLG_ROOM * pRoomEx, int32_t nX, int32_t nY) {
     D2RoomCoordListStrc* pCoordEntry;
-    D2DrlgCoordListStrc* pCoordList = pRoomEx->pDrlgCoordList;
-    if (!pCoordList) {
+    D2DrlgCoordListStrc* pLogicalRoomInfo = pRoomEx->pDrlgCoordList;
+    if (!pLogicalRoomInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x29c);
       exit(-1);
     }
-    if (pCoordList->eFlags & 1) {
-      pCoordEntry = pCoordList->pCoord;
+    if (pLogicalRoomInfo->eFlags & 1) {
+      pCoordEntry = pLogicalRoomInfo->pCoord;
     } else {
       nX = nX / 5 - pRoomEx->sCoords.WorldPosition.x;
       nY = nY / 5 - pRoomEx->sCoords.WorldPosition.y;
-      pCoordEntry = DRLGLOGIC_GetCoordIndexCell(&pCoordList->sCoordIndexGrid, nX, nY);
+      pCoordEntry = DRLGLOGIC_GetCoordIndexCell(&pLogicalRoomInfo->sCoordIndexGrid, nX, nY);
     }
     if (pCoordEntry) {
       return pCoordEntry->nIndex;
@@ -519,18 +519,18 @@ int32_t __fastcall GetGridIndex(DRLG_ROOM * pRoomEx, int32_t nX, int32_t nY) {
 
 // Converts subtile coords to world coords and looks up coord list entry.
 D2RoomCoordListStrc * __fastcall GetCoordListFromSubtilePos(DRLG_ROOM * pRoomEx, int32_t nX, int32_t nY) {
-    D2DrlgCoordListStrc* pCoordList = pRoomEx->pDrlgCoordList;
-    if (!pCoordList) {
+    D2DrlgCoordListStrc* pLogicalRoomInfo = pRoomEx->pDrlgCoordList;
+    if (!pLogicalRoomInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x29c);
       exit(-1);
     }
-    if (pCoordList->eFlags & 1) {
-      return pCoordList->pCoord;
+    if (pLogicalRoomInfo->eFlags & 1) {
+      return pLogicalRoomInfo->pCoord;
     }
 
     int nGridX = nX / 5 - pRoomEx->sCoords.WorldPosition.x; // steer-ok: the original computes nX/5 - x before nY/5 - y, against right-to-left argument order
     int nGridY = nY / 5 - pRoomEx->sCoords.WorldPosition.y;
-    return DRLGLOGIC_GetCoordIndexCell(&pCoordList->sCoordIndexGrid, nGridX, nGridY);
+    return DRLGLOGIC_GetCoordIndexCell(&pLogicalRoomInfo->sCoordIndexGrid, nGridX, nGridY);
 }
 
 D2RoomCoordListStrc * __fastcall GetCoordList(DRLG_ROOM * pRoomEx) {

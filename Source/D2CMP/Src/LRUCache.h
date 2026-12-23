@@ -67,7 +67,7 @@ void __fastcall Init(struct D2LRUCacheStrc * pCache, struct D2PoolManagerStrc * 
 void __fastcall ForEach(struct D2LRUCacheStrc * pCache, fpLRUCacheForEachFn pfnCallback, uint32_t dwCallbackData);
 // @sourcefile .\SRC\LRUCache.cpp
 void __fastcall FreeEntry(struct D2LRUCacheStrc * pCache, struct D2LRUCacheNodeStrc * pNode);
-void __fastcall MoveToFront(struct D2LRUCacheStrc * pCache, struct D2LRUCacheNodeStrc * pNode);
+void __fastcall MoveToFront(struct D2LRUCacheStrc * pCache, struct D2LRUCacheNodeStrc * pBlock);
 // @sourcefile .\SRC\LRUCache.cpp
 void __fastcall FreeAll(struct D2LRUCacheStrc * pCache);
 // @sourcefile .\SRC\LRUCache.cpp

@@ -187,25 +187,25 @@ static int __stdcall AllocNodeFromFreeList(D3DTextureCacheStrc * pCache) {
       return 0;
     }
 
-    D3DTextureCacheNodeStrc* pNode = PopFreeHeadInline(pCache);
-    if (!pNode) {
+    D3DTextureCacheNodeStrc* tTempItem = PopFreeHeadInline(pCache);
+    if (!tTempItem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd7);
       exit(-1);
     }
-    if (!(pNode->nIndex < pCache->nMaxNodes)) {
+    if (!(tTempItem->nIndex < pCache->nMaxNodes)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd8);
       exit(-1);
     }
     if (!pCache->pUsedHead) {
-      pCache->pUsedHead = pNode;
+      pCache->pUsedHead = tTempItem;
     } else {
-      pCache->pUsedTail->pNext = pNode;
-      pNode->pPrev = pCache->pUsedTail;
+      pCache->pUsedTail->pNext = tTempItem;
+      tTempItem->pPrev = pCache->pUsedTail;
     }
 
     pCache->nUsedCount++;
-    pCache->pUsedTail = pNode;
-    return pNode->nIndex + 1;
+    pCache->pUsedTail = tTempItem;
+    return tTempItem->nIndex + 1;
 }
 
 void __fastcall InvalidateByIndex(D3DTextureCacheStrc * pCache, int nIndex) {

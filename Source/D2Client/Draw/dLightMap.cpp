@@ -294,30 +294,30 @@ D2LightMapStrc * __fastcall AllocLightMap(::UNIT * pUnit, int32_t nLightType, in
 }
 
 // 1.14d mac: 00060992
-void __fastcall SetRadiusY(D2LightMapStrc * pLightMap, int32_t nValue) {
+void __fastcall SetRadiusY(D2LightMapStrc * pLight, int32_t nValue) {
     if (nValue <= 0) {
       return;
     }
     if (nValue >= 0x12) {
       nValue = 0x12;
     }
-    if (!pLightMap) {
+    if (!pLight) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x131);
       exit(-1);
     }
 
-    pLightMap->nRadiusY = nValue * 8;
+    pLight->nRadiusY = nValue * 8;
 }
 
 // 1.14d mac: 000609eb
-void __fastcall SetRadius(D2LightMapStrc * pLightMap, int32_t nDiameter) {
+void __fastcall SetRadius(D2LightMapStrc * pLight, int32_t nDiameter) {
     if (nDiameter <= 0) {
       return;
     }
     if (nDiameter >= 0x12) {
       nDiameter = 0x12;
     }
-    if (!pLightMap) {
+    if (!pLight) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x141);
       exit(-1);
     }
@@ -325,28 +325,28 @@ void __fastcall SetRadius(D2LightMapStrc * pLightMap, int32_t nDiameter) {
       nDiameter = 0x12;
     }
 
-    pLightMap->nRadiusX = nDiameter * 8;
-    pLightMap->nRadiusY = nDiameter * 8;
-    if (pLightMap->nLightType != 2) {
+    pLight->nRadiusX = nDiameter * 8;
+    pLight->nRadiusY = nDiameter * 8;
+    if (pLight->nLightType != 2) {
       return;
     }
 
-    pLightMap->fStaticValid = 0;
-    if (pLightMap->pnStaticMap) {
-      D2_FREE_AT(pLightMap->pnStaticMap, ".\\DRAW\\dLightMap.cpp", 0x14a);
+    pLight->fStaticValid = 0;
+    if (pLight->pnStaticMap) {
+      D2_FREE_AT(pLight->pnStaticMap, ".\\DRAW\\dLightMap.cpp", 0x14a);
     }
 
-    pLightMap->pnStaticMap = 0;
+    pLight->pnStaticMap = 0;
 }
 
 // 1.14d mac: 00060a84
-int32_t __fastcall GetRadiusX(D2LightMapStrc * pLightMap) {
-    if (!pLightMap) {
+int32_t __fastcall GetRadiusX(D2LightMapStrc * pLight) {
+    if (!pLight) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x155);
       exit(-1);
     }
 
-    return pLightMap->nRadiusX >> 3;
+    return pLight->nRadiusX >> 3;
 }
 
 int Unknown1() {
@@ -354,15 +354,15 @@ int Unknown1() {
 }
 
 // 1.14d mac: 00060ac7
-void __fastcall SetRGB(D2LightMapStrc * pLightMap, uint8_t nRed, uint8_t nGreen, uint8_t nBlue) {
-    if (!pLightMap) {
+void __fastcall SetRGB(D2LightMapStrc * pLight, uint8_t nRed, uint8_t nGreen, uint8_t nBlue) {
+    if (!pLight) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x167);
       exit(-1);
     }
 
-    pLightMap->nRed = nRed;
-    pLightMap->nGreen = nGreen;
-    pLightMap->nBlue = nBlue;
+    pLight->nRed = nRed;
+    pLight->nGreen = nGreen;
+    pLight->nBlue = nBlue;
 }
 
 // 1.14d mac: 00060b16 D2Client::Draw::LightMap::FreeLightMap
@@ -375,18 +375,18 @@ void __fastcall FreeLightMap(D2LightMapStrc * pLightMap) {
     }
 
     D2LightMapStrc* pPrevLightMap = 0;
-    D2LightMapStrc* pCurLightMap = gpLightMap;
+    D2LightMapStrc* pCurr = gpLightMap;
     do {
-      if (pCurLightMap) {
-        if (pCurLightMap == pLightMap) {
-          if (!pCurLightMap) {
+      if (pCurr) {
+        if (pCurr == pLightMap) {
+          if (!pCurr) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x17a);
             exit(-1);
           }
           if (pPrevLightMap) {
-            pPrevLightMap->pPrev = pCurLightMap->pPrev;
+            pPrevLightMap->pPrev = pCurr->pPrev;
           } else {
-            gpLightMap = pCurLightMap->pPrev;
+            gpLightMap = pCurr->pPrev;
           }
           if (pLightMap->pnStaticMap) {
             D2_FREE_AT(pLightMap->pnStaticMap, ".\\DRAW\\dLightMap.cpp", 0x181);
@@ -397,8 +397,8 @@ void __fastcall FreeLightMap(D2LightMapStrc * pLightMap) {
           return;
         }
 
-        pPrevLightMap = pCurLightMap;
-        pCurLightMap = pCurLightMap->pPrev;
+        pPrevLightMap = pCurr;
+        pCurr = pCurr->pPrev;
       } else {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x17a);
         exit(-1);
@@ -407,14 +407,14 @@ void __fastcall FreeLightMap(D2LightMapStrc * pLightMap) {
 }
 
 // 1.14d mac: 00060be0
-void __fastcall CheckAndReset(D2LightMapStrc * pLightMap) {
-    if (!pLightMap) {
+void __fastcall CheckAndReset(D2LightMapStrc * pLight) {
+    if (!pLight) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x18d);
       exit(-1);
     } else {
-      pLightMap->bFading = 1;
-      pLightMap->nRadiusY = 0;
-      if (pLightMap->nLightType == 2) {
+      pLight->bFading = 1;
+      pLight->nRadiusY = 0;
+      if (pLight->nLightType == 2) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 400);
         exit(-1);
       }
@@ -918,14 +918,14 @@ static void sApplyCollisionOccludedLight(D2LightMapStrc * pLightMap) {
     pLightMap->fStaticValid = 1;
 }
 
-static void sApplyLightWithPixelMap(D2LightMapStrc * pLightMap) {
-    if (pLightMap->nRadiusX <= 0 || pLightMap->nRadiusX >= 0x100) {
+static void sApplyLightWithPixelMap(D2LightMapStrc * pLight) {
+    if (pLight->nRadiusX <= 0 || pLight->nRadiusX >= 0x100) {
       return;
     }
 
-    int nStartX = pLightMap->nGridX - (pLightMap->nGridX & 7) - pLightMap->nRadiusX;
-    int nStartY = pLightMap->nGridY - (pLightMap->nGridY & 7) - pLightMap->nRadiusX;
-    int nCellSpan = pLightMap->nRadiusX * 2 >> 3;
+    int nStartX = pLight->nGridX - (pLight->nGridX & 7) - pLight->nRadiusX;
+    int nStartY = pLight->nGridY - (pLight->nGridY & 7) - pLight->nRadiusX;
+    int nCellSpan = pLight->nRadiusX * 2 >> 3;
     int nCellX = nStartX >> 3;
     if (nCellX > gnLightmapWorldMaxX || nCellX + nCellSpan + 1 < gnLightmapWorldRefreshFlag) {
       return;
@@ -936,32 +936,32 @@ static void sApplyLightWithPixelMap(D2LightMapStrc * pLightMap) {
       return;
     }
 
-    if (!pLightMap->pnStaticMap) {
+    if (!pLight->pnStaticMap) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x47e);
       exit(-1);
     }
 
-    if (!pLightMap->fStaticValid) {
+    if (!pLight->fStaticValid) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x47f);
       exit(-1);
     }
 
-    int nScale = (pLightMap->nGamma << 0x10) / pLightMap->nRadiusX;
-    int* pPixelData = pLightMap->pnStaticMap;
+    int nScale = (pLight->nGamma << 0x10) / pLight->nRadiusX;
+    int* pPixelData = pLight->pnStaticMap;
     for (int j = 0; j <= nCellSpan; j++) {
       int nY = nStartY + 8 * j;
-      int nDeltaY = pLightMap->nGridY - nY;
+      int nDeltaY = pLight->nGridY - nY;
       int nDistY = nDeltaY >= 0 ? nDeltaY : -nDeltaY;
       for (int i = 0; i <= nCellSpan; i++) {
         int nX = nStartX + 8 * i;
         int nOcclusion = *pPixelData;
         if (nOcclusion < 0x10) {
-          int nDeltaX = pLightMap->nGridX - nX;
+          int nDeltaX = pLight->nGridX - nX;
           int nDistX = nDeltaX >= 0 ? nDeltaX : -nDeltaX;
-          int nIntensity = (int)(pLightMap->nRadiusX - Weather::ApproximateDistance(nDistX, nDistY)) * nScale >> 0x10;
+          int nIntensity = (int)(pLight->nRadiusX - Weather::ApproximateDistance(nDistX, nDistY)) * nScale >> 0x10;
           nIntensity = nIntensity * (8 - (nOcclusion >> 1)) >> 3;
           if (nIntensity > 0) {
-            sAddLightToCell(nIntensity, pLightMap->nRed, pLightMap->nGreen, pLightMap->nBlue, nY, nX);
+            sAddLightToCell(nIntensity, pLight->nRed, pLight->nGreen, pLight->nBlue, nY, nX);
           }
         }
 
@@ -1181,20 +1181,20 @@ void __stdcall FreeAll() {
 void __fastcall ActCallbackFunc(ROOM * pRoom) {
     for (D2LightMapStrc* pLightMap = gpLightMap; pLightMap; pLightMap = pLightMap->pPrev) {
       if (pLightMap->nLightType == 2) {
-        ::UNIT* pUnit = nullptr;
+        ::UNIT* pSrcUnit = nullptr;
         if (pLightMap->eUnitType != NUM_UNITTYPE) {
           int32_t nUnitGUID = pLightMap->nUnitGUID;
-          pUnit = pLightMap->bServerSideUnit ? UNIT::CUnit::FindServerSideUnit(nUnitGUID, pLightMap->eUnitType) : UNIT::CUnit::UnitGetFromId(nUnitGUID, pLightMap->eUnitType);
+          pSrcUnit = pLightMap->bServerSideUnit ? UNIT::CUnit::FindServerSideUnit(nUnitGUID, pLightMap->eUnitType) : UNIT::CUnit::UnitGetFromId(nUnitGUID, pLightMap->eUnitType);
         }
-        if (!pUnit) {
+        if (!pSrcUnit) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x591);
           exit(-1);
         }
 
-        ROOM* pUnitRoom = D2Common::Units::UnitGetRoom(pUnit);
+        ROOM* pUnitRoom = D2Common::Units::UnitGetRoom(pSrcUnit);
         if (pUnitRoom != pRoom) {
-          uint32_t nUnitX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-          uint32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+          uint32_t nUnitX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pSrcUnit);
+          uint32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pSrcUnit);
           int nRadiusCells = pLightMap->nRadiusX >> 3;
           if (D2Common::Collision::DungeonFindRoomGame(pUnitRoom, nUnitX + nRadiusCells, nUnitY) == pRoom) {
             pLightMap->fStaticValid = 0;

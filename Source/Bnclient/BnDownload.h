@@ -82,7 +82,7 @@ int __stdcall GetProgress();
 int __fastcall SetPatchFilename(char * szText);
 uint32_t __stdcall HasPatchFilename();
 // Processes BNet prepatch.lst from downloaded MPQ archive - executes patches, extracts files, launches updates
-int __fastcall ProcessPrepatchList(int * pResultOut);
+int __fastcall ProcessPrepatchList(int * upgradestatus);
 int __fastcall ApplyPrepatch(BOOL * pbPatcherLaunched);
 uint32_t __stdcall BnetDownloadFileII(void * lpThreadParam);
 void __fastcall InitiateFileDownload(int32_t pDownloadCtx, uint32_t dwDownloadFlags, uint32_t eFileType, uint32_t nOpcode, FILETIME * pFileTime, char * szText1, char * szText2);

@@ -357,13 +357,13 @@ BOOL __fastcall SetAnimationMode(struct D2CharSelCompStrc * pCompUnit, int32_t n
 void __stdcall SetSelectionAndAuraImages(struct DC6 * pDC6, struct DC6 * pDC62);
 void __stdcall CreateCompositeUnit(struct D2CharSelCompStrc * pCompUnit, uint32_t nPlayerClassId, uint32_t nAnimMode, uint8_t * pbyEquipSlots, char * szText);
 void __stdcall FreeAllCompositeUnits();
-void __stdcall SetAnimationSpeed(struct D2CharSelCompStrc * pCompUnit, uint8_t bySpeed);
-int __stdcall GetNumFrames(struct D2CharSelCompStrc * pCompUnit);
-void __stdcall SetCurrentFrame(struct D2CharSelCompStrc * pCompUnit, uint32_t nTargetFrame);
-void __stdcall SetScreenX(struct D2CharSelCompStrc * pCompUnit, int32_t nScreenX);
-void __stdcall SetScreenY(struct D2CharSelCompStrc * pCompUnit, int32_t nScreenY);
-uint32_t __stdcall GetFlags(struct D2CharSelCompStrc * pCompUnit);
-void __stdcall SetFlags(struct D2CharSelCompStrc * pCharSel, uint32_t dwFlags);
+void __stdcall SetAnimationSpeed(struct D2CharSelCompStrc * pUnit, uint8_t bySpeed);
+int __stdcall GetNumFrames(struct D2CharSelCompStrc * pUnit);
+void __stdcall SetCurrentFrame(struct D2CharSelCompStrc * pUnit, uint32_t nTargetFrame);
+void __stdcall SetScreenX(struct D2CharSelCompStrc * pUnit, int32_t nScreenX);
+void __stdcall SetScreenY(struct D2CharSelCompStrc * pCompositeUnit, int32_t nScreenY);
+uint32_t __stdcall GetFlags(struct D2CharSelCompStrc * pCompositeUnit);
+void __stdcall SetFlags(struct D2CharSelCompStrc * pCompositeUnit, uint32_t dwFlags);
 char * __stdcall GetTitlePrefix(uint32_t nCharClass, uint32_t nTitleRank, int32_t bExpansion);
 struct D2CharSelCompStrc * __stdcall AllocCharSelectComponent(uint32_t nPlayerClassId, int32_t nAnimMode, uint8_t * pbyEquipSlots, char * szText);
 } // namespace D2Win::Src::D2Comp
@@ -409,26 +409,26 @@ BOOL __stdcall Mouse(struct D2ControlMsg * pControlMsg);
 ::D2WinButton * __fastcall D2WinButton(int32_t nPosX, int32_t nPosY, int32_t nSizeX, int32_t nSizeY, struct DC6 * pDC6, OnPress pfnOnPress, int32_t nHotkeyVK, int32_t nInitialImageIndex, int32_t nButtonFlags, int32_t wLabelStringId, ::Mouse pMouse);
 } // namespace D2Win::Src::D2WinButton
 namespace D2Win::Src::D2WinEditBox {
-// Sets pEditBox->fpFilterCallback (+0x268), the per-key filter HandleKeyPress calls with (pEditBox, nCursorIndex, pointer to the key char) and whose 0 rejects the key. Every caller passes a code address in EDX (0042fde0, 0042fe60, 0042ff00, 00430590, 0042fef0, 0043dba0). Halts on NULL or a non-edit-box control.
+// Sets pChild->fpFilterCallback (+0x268), the per-key filter HandleKeyPress calls with (pChild, nCursorIndex, pointer to the key char) and whose 0 rejects the key. Every caller passes a code address in EDX (0042fde0, 0042fe60, 0042ff00, 00430590, 0042fef0, 0043dba0). Halts on NULL or a non-edit-box control.
 // It sets a callback.
-void __fastcall SetFilterCallback(::D2WinEditBox * pEditBox, fpD2WinEditBoxFilter fpFilterCallback);
-// Sets pEditBox->fpChangeCallback (+0x26c), called with 0 after the text changes by HandleKeyPress (004ff014) and HandleKeyRelease (004ff4b2, 004ff60c). Every caller passes a code address in EDX (00433bd0, 00433be0, 00436d40, 00436f20, 004372a0). Halts on NULL or a non-edit-box control.
+void __fastcall SetFilterCallback(::D2WinEditBox * pChild, fpD2WinEditBoxFilter fpFilterCallback);
+// Sets pChild->fpChangeCallback (+0x26c), called with 0 after the text changes by HandleKeyPress (004ff014) and HandleKeyRelease (004ff4b2, 004ff60c). Every caller passes a code address in EDX (00433bd0, 00433be0, 00436d40, 00436f20, 004372a0). Halts on NULL or a non-edit-box control.
 // It sets a callback.
-void __fastcall SetChangeCallback(::D2WinEditBox * pEditBox, fpD2WinEditBoxChange fpChangeCallback);
+void __fastcall SetChangeCallback(::D2WinEditBox * pChild, fpD2WinEditBoxChange fpChangeCallback);
 // Selects the whole text: nSelAnchor = 0, nSelCursor = strlen(wszText).
-// Halts (lines 0x1B3/0x1B5) unless pEditBox is a non-null D2WIN_EDITBOX. It clears no text.
-void __fastcall SelectAll(::D2WinEditBox * pEditBox);
+// Halts (lines 0x1B3/0x1B5) unless pChild is a non-null D2WIN_EDITBOX. It clears no text.
+void __fastcall SelectAll(::D2WinEditBox * pChild);
 // MISNAMED: writes D2WinEditBox+0x48 (nMaxLength), not a password flag. Callers pass character counts (0xd, 0x10, 0x20).
-void __fastcall SetMaxLength(::D2WinEditBox * pEditBox, int32_t nMaxLength);
-uint16_t * __fastcall FormsTextInputGetValue(struct D2ControlStrc * pControl);
-// Links two edit boxes in tab order: pEditBox->pNextTabEditBox = pNextEditBox, pNextEditBox->pPrevTabEditBox = pEditBox. Halts unless both are non-null edit-box controls (eType 1).
+void __fastcall SetMaxLength(::D2WinEditBox * pChild, int32_t nMaxLength);
+uint16_t * __fastcall FormsTextInputGetValue(struct D2ControlStrc * pChild);
+// Links two edit boxes in tab order: pChild->pNextTabEditBox = pNextEditBox, pNextEditBox->pPrevTabEditBox = pChild. Halts unless both are non-null edit-box controls (eType 1).
 // @provenance 1.14d asm 004fddd0..004fde22; was named D2WINEDITBOX_SetText, which it does not do.
-void __fastcall LinkTabOrder(::D2WinEditBox * pEditBox, ::D2WinEditBox * pNextEditBox);
+void __fastcall LinkTabOrder(::D2WinEditBox * pChild, ::D2WinEditBox * pNextEditBox);
 BOOL __stdcall Mouse(struct D2ControlMsg * pEditBox);
 BOOL __stdcall Push(struct D2ControlMsg * pControlMsg);
 int __stdcall FilterDigitChar(struct D2WinEditBox * pEditBox, int nTextLen, char * szText);
-int __fastcall SetTextWide(::D2WinEditBox * pEditBox, uint16_t * wszText);
-BOOL __fastcall Draw(::D2WinEditBox * pEditBox);
+int __fastcall SetTextWide(::D2WinEditBox * pChild, uint16_t * wszText);
+BOOL __fastcall Draw(::D2WinEditBox * pChild);
 // Sets the text of a D2Win edit box from a narrow string: widens szText into a zeroed 256-WCHAR buffer (win2Unicode) and passes it to SetTextWide.
 // Provenance: asm 004ffe10; callers pass edit boxes (e.g. gUILevelRestrictionEditBox at 00445387) and char buffers built by SStrPrintf/sprintf.
 void __fastcall SetTextFromAnsi(::D2WinEditBox * pEditBox, char * szText);
@@ -547,7 +547,7 @@ BOOL __fastcall Draw(::D2WinProgressBar * pProgressBar);
 namespace D2Win::Src::D2WinScrollbar {
 BOOL __stdcall Push(struct D2ControlMsg * pScrollbar);
 BOOL __stdcall Mouse(struct D2ControlMsg * pScrollbar);
-BOOL __fastcall Draw(::D2WinScrollbar * pScrollbar);
+BOOL __fastcall Draw(::D2WinScrollbar * pChild);
 ::D2WinScrollbar * __fastcall D2WinScrollbar(int32_t nPosX, int32_t nPosY, int32_t nSizeX, int32_t nSizeY, struct DC6 * pDC6, OnPress pfnOnPress);
 } // namespace D2Win::Src::D2WinScrollbar
 namespace D2Win::Src::D2WinSmack {
@@ -565,43 +565,43 @@ BOOL __stdcall Push(struct D2ControlMsg * pControlMsg);
 namespace D2Win::Src::D2WinTextBox {
 // @sourcefile .\Src\D2WinTextBox.cpp
 BOOL __fastcall ClearAllLines(::D2WinTextBox * pTextBox);
-int __fastcall SetLinePadding(::D2WinTextBox * pnTextBox, int32_t nPadLeft, int32_t nPadding);
+int __fastcall SetLinePadding(::D2WinTextBox * pChild, int32_t nPadLeft, int32_t nPadding);
 // @sourcefile .\Src\D2WinTextBox.cpp
-void __fastcall ClearLineRow(::D2WinTextBox * pTextBox, int32_t nRow);
-int32_t __fastcall GetLineCount(::D2WinTextBox * pTextBox);
-int32_t __fastcall GetScrollPosition(::D2WinTextBox * pTextBox);
-int32_t __fastcall GetSelectedLine(::D2WinTextBox * pTextBox);
-void __fastcall SetSelectedLine(::D2WinTextBox * pTextBox, int32_t nLineIndex);
-BOOL __fastcall ScrollToLine(::D2WinTextBox * pTextBox, int32_t nTargetLine);
-int32_t __fastcall GetVisibleLineCount(::D2WinTextBox * pTextBox);
-uint16_t * __fastcall GetSelectedLineText(::D2WinTextBox * pnTextBox);
-uint16_t * __fastcall GetLineCellValue(::D2WinTextBox * pTextBox, int32_t nRow, int32_t nColIndex);
-void __fastcall SetColumnCount(::D2WinTextBox * pTextBox, int32_t nColumnCount);
-void __fastcall SetColumnWidth(::D2WinTextBox * pTextBox, int32_t nColumnIndex, int32_t nColumnWidth);
-void __fastcall SetColumnAlignment(::D2WinTextBox * pTextBox, int32_t nColumnIndex, int32_t nAlignment);
-int32_t __fastcall GetLastLineIndex(::D2WinTextBox * pTextBox);
-BOOL __fastcall SetLineColor(::D2WinTextBox * pTextBox, int32_t nRow, int32_t dwColor);
-BOOL __fastcall Draw(::D2WinTextBox * pTextBox);
+void __fastcall ClearLineRow(::D2WinTextBox * pChild, int32_t nRow);
+int32_t __fastcall GetLineCount(::D2WinTextBox * pChild);
+int32_t __fastcall GetScrollPosition(::D2WinTextBox * pChild);
+int32_t __fastcall GetSelectedLine(::D2WinTextBox * pChild);
+void __fastcall SetSelectedLine(::D2WinTextBox * pChild, int32_t nLineIndex);
+BOOL __fastcall ScrollToLine(::D2WinTextBox * pChild, int32_t nTargetLine);
+int32_t __fastcall GetVisibleLineCount(::D2WinTextBox * pChild);
+uint16_t * __fastcall GetSelectedLineText(::D2WinTextBox * pChild);
+uint16_t * __fastcall GetLineCellValue(::D2WinTextBox * pChild, int32_t nRow, int32_t nColIndex);
+void __fastcall SetColumnCount(::D2WinTextBox * pChild, int32_t nColumnCount);
+void __fastcall SetColumnWidth(::D2WinTextBox * pChild, int32_t nColumnIndex, int32_t nColumnWidth);
+void __fastcall SetColumnAlignment(::D2WinTextBox * pChild, int32_t nColumnIndex, int32_t nAlignment);
+int32_t __fastcall GetLastLineIndex(::D2WinTextBox * pChild);
+BOOL __fastcall SetLineColor(::D2WinTextBox * pChild, int32_t nRow, int32_t dwColor);
+BOOL __fastcall Draw(::D2WinTextBox * pChild);
 BOOL __stdcall Push(struct D2ControlMsg * pControlMsg);
 BOOL __stdcall Key(struct D2ControlMsg * pControlMsg);
-void __fastcall SetScrollbarMaxRange(::D2WinTextBox * pTextBox, uint32_t nMaxValue);
-int __fastcall RefreshScrollbar(::D2WinTextBox * pTextBox);
-void __fastcall SetScrollbarPosition(::D2WinTextBox * pTextBox, int32_t nPosition);
+void __fastcall SetScrollbarMaxRange(::D2WinTextBox * pChild, uint32_t nMaxValue);
+int __fastcall RefreshScrollbar(::D2WinTextBox * pChild);
+void __fastcall SetScrollbarPosition(::D2WinTextBox * pChild, int32_t nPosition);
 // MISNAMED: not a callback setter. Forwards its second argument verbatim to SetLinkedTextBox(D2WinScrollbar*, D2WinTextBox*), so it is a D2WinTextBox pointer, not an int.
-void __fastcall SetScrollbarLinkedTextBox(::D2WinTextBox * pTextBox, ::D2WinTextBox * pLinkedTextBox);
+void __fastcall SetScrollbarLinkedTextBox(::D2WinTextBox * pChild, ::D2WinTextBox * pLinkedTextBox);
 // Forwards its second argument verbatim to SetChangeCallback(pScrollbar, fpD2WinScrollbarOnChange*), so it is a code pointer, not an int. Only caller InitCharSelScreen @0043af40 passes MainMenuCharSelScrollbarCallback (0x439df0).
-void __fastcall SetScrollbarCallbackB(::D2WinTextBox * pTextBox, fpD2WinScrollbarOnChange fpOnChange);
-void __fastcall SetScrollbarStyle(::D2WinTextBox * pTextBox, int32_t nStyle);
+void __fastcall SetScrollbarCallbackB(::D2WinTextBox * pChild, fpD2WinScrollbarOnChange fpOnChange);
+void __fastcall SetScrollbarStyle(::D2WinTextBox * pChild, int32_t nStyle);
 // @sourcefile .\Src\D2WinTextBox.cpp
 ::D2WinTextBox * __fastcall D2WinTextBox(int32_t nPosX, int32_t nPosY, int32_t nWidth, int32_t nHeight, int32_t nFormType, int32_t pStyleDC6, struct DC6 * pDC6, OnPress pOnPress, uint32_t dwStyleFlags, int * pnScrollSize, int * pnScrollbarRect);
 // @sourcefile .\Src\D2WinTextBox.cpp
-BOOL __fastcall SetText(::D2WinTextBox * pTextBox, uint16_t * szText, int32_t nLineStyle, bool bIndent, int nAlignment);
+BOOL __fastcall SetText(::D2WinTextBox * pChild, uint16_t * szText, int32_t nLineStyle, bool bIndent, int nAlignment);
 // @sourcefile .\Src\D2WinTextBox.cpp
-int __fastcall AddLines(::D2WinTextBox * pTextBox, uint16_t * wszText, int nRepeatCount, int32_t nLineStyle, bool bIndent);
+int __fastcall AddLines(::D2WinTextBox * pChild, uint16_t * wszText, int nRepeatCount, int32_t nLineStyle, bool bIndent);
 void __fastcall SetLineCellTextA(::D2WinTextBox * pTextBox, char * szText, int32_t nRowIndex, int32_t nColIndex);
 void __fastcall SetLineCellTextWDirect(::D2WinTextBox * pTextBox, uint16_t * wszText, int32_t nRow, int32_t nCol);
-void __fastcall SetTextFromAnsiSimple(::D2WinTextBox * pTextBox, char * szText);
-void __fastcall SetTextFromAnsi(::D2WinTextBox * pTextBox, char * szText, int32_t nLineStyle);
+void __fastcall SetTextFromAnsiSimple(::D2WinTextBox * pChild, char * szText);
+void __fastcall SetTextFromAnsi(::D2WinTextBox * pChild, char * szText, int32_t nLineStyle);
 } // namespace D2Win::Src::D2WinTextBox
 namespace D2Win::Src::D2WinTimer {
 void __fastcall DisableSpaceKey(::D2WinTimer * pTimer);

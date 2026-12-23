@@ -324,24 +324,24 @@ static int32_t __stdcall CalcLodLog2(int32_t nValue) {
     return nValue == 0x10 ? 4 : 3;
 }
 
-static int sGetSpriteMetadata(D2GfxDataStrc * pGfxData, GlideTexInfoStrc * ppMetadata) {
-    int bSpriteLoaded = D2CMP::SRC::SpriteCache::GetOrLoadSprite(pGfxData, 0, 1);
+static int sGetSpriteMetadata(D2GfxDataStrc * pCelContext, GlideTexInfoStrc * ppMetadata) {
+    int bSpriteLoaded = D2CMP::SRC::SpriteCache::GetOrLoadSprite(pCelContext, 0, 1);
     if (!bSpriteLoaded) {
       return 0;
     }
-    if (!pGfxData->hCel) {
+    if (!pCelContext->hCel) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xce);
       exit(-1);
     }
 
-    ppMetadata->pSprite = pGfxData;
-    int32_t nDimension = D2CMP::SRC::CelCmp::GetDC6Width(pGfxData->hCel);
+    ppMetadata->pSprite = pCelContext;
+    int32_t nDimension = D2CMP::SRC::CelCmp::GetDC6Width(pCelContext->hCel);
     ppMetadata->nWidth = nDimension;
-    int32_t nDC6OffsetX = D2CMP::SRC::CelCmp::GetDC6OffsetX(pGfxData->hCel);
+    int32_t nDC6OffsetX = D2CMP::SRC::CelCmp::GetDC6OffsetX(pCelContext->hCel);
     ppMetadata->nLeft = nDC6OffsetX;
-    int32_t nDC6Height = D2CMP::SRC::CelCmp::GetDC6Height(pGfxData->hCel);
+    int32_t nDC6Height = D2CMP::SRC::CelCmp::GetDC6Height(pCelContext->hCel);
     ppMetadata->nHeight = nDC6Height;
-    int32_t nDC6OffsetY = D2CMP::SRC::CelCmp::GetDC6OffsetY(pGfxData->hCel);
+    int32_t nDC6OffsetY = D2CMP::SRC::CelCmp::GetDC6OffsetY(pCelContext->hCel);
     ppMetadata->nTop = nDC6OffsetY;
     return 1;
 }

@@ -52,7 +52,7 @@
       "dh": "54b7f05e",
       "paramStorage": [
         [
-          "pWinEditBox",
+          "pChild",
           "ECX:4"
         ]
       ]
@@ -81,7 +81,7 @@
       "dh": "f19c5806",
       "paramStorage": [
         [
-          "pEditBox",
+          "pChild",
           "ECX:4"
         ],
         [
@@ -114,7 +114,7 @@
       "dh": "7aa62801",
       "paramStorage": [
         [
-          "pEditBox",
+          "pChild",
           "ECX:4"
         ],
         [
@@ -214,7 +214,7 @@
       "dh": "efcd0245",
       "paramStorage": [
         [
-          "pEditBox",
+          "pChild",
           "ECX:4"
         ]
       ]
@@ -243,7 +243,7 @@
       "dh": "21d12125",
       "paramStorage": [
         [
-          "pEditBox",
+          "pChild",
           "ECX:4"
         ]
       ]
@@ -272,7 +272,7 @@
       "dh": "6ba82e36",
       "paramStorage": [
         [
-          "pEditBox",
+          "pChild",
           "ECX:4"
         ],
         [
@@ -305,7 +305,7 @@
       "dh": "9de0527e",
       "paramStorage": [
         [
-          "pControl",
+          "pChild",
           "ECX:4"
         ]
       ]
@@ -333,7 +333,7 @@
       "dh": "e24bd229",
       "paramStorage": [
         [
-          "pEditBox",
+          "pChild",
           "ECX:4"
         ],
         [
@@ -412,7 +412,7 @@
       "dh": "5f5cfd4c",
       "paramStorage": [
         [
-          "pEditBox",
+          "pChild",
           "EBX:4"
         ],
         [
@@ -654,7 +654,7 @@
       "dh": "5c8db3d7",
       "paramStorage": [
         [
-          "pEditBox",
+          "pChild",
           "ESI:4"
         ]
       ]
@@ -702,7 +702,7 @@
       "dh": "b302012b",
       "paramStorage": [
         [
-          "pEditBox",
+          "pChild",
           "ECX:4"
         ],
         [
@@ -749,7 +749,7 @@
       "dh": "e81b2d97",
       "paramStorage": [
         [
-          "pEditBox",
+          "pChild",
           "ECX:4"
         ],
         [
@@ -785,7 +785,7 @@
       "dh": "79391fcf",
       "paramStorage": [
         [
-          "pEditBox",
+          "pChild",
           "ECX:4"
         ],
         [
@@ -838,7 +838,7 @@
       "dh": "2759cff2",
       "paramStorage": [
         [
-          "pEditBox",
+          "pChild",
           "ECX:4"
         ]
       ]
@@ -960,7 +960,7 @@
       "dh": "a06287f1",
       "paramStorage": [
         [
-          "pEditBox",
+          "pChild",
           "ECX:4"
         ]
       ]

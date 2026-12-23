@@ -58,21 +58,21 @@ void __fastcall SMemStringToUppercase(char * szText, int32_t nMaxLen) {
     }
 }
 
-uint8_t * __fastcall SMemEscapeString(uint8_t * pbDst, uint8_t * pbSrc, uint32_t nBufSize, uint8_t byQuoteChar) {
+uint8_t * __fastcall SMemEscapeString(uint8_t * destbuf, uint8_t * pbSrc, uint32_t nBufSize, uint8_t byQuoteChar) {
     uint8_t* pbRead = pbSrc;
-    if (!pbDst) {
+    if (!destbuf) {
       ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0xc0);
       exit(-1);
     }
 
     if (!pbSrc) {
-      Storm::Source::SSTR::SStrPrintf((char*)pbDst, nBufSize, "<NULL>");
-      return pbDst;
+      Storm::Source::SSTR::SStrPrintf((char*)destbuf, nBufSize, "<NULL>");
+      return destbuf;
     }
 
     int nRemaining = nBufSize - 1;
     if (nBufSize) {
-      uint8_t* pbWrite = pbDst;
+      uint8_t* pbWrite = destbuf;
       if (byQuoteChar && nRemaining > 0) {
         *pbWrite++ = byQuoteChar;
         --nRemaining;
@@ -125,13 +125,13 @@ uint8_t * __fastcall SMemEscapeString(uint8_t * pbDst, uint8_t * pbSrc, uint32_t
         ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x100);
         exit(-1);
       }
-      if (pbWrite - pbDst + 1 > (int)nBufSize) {
+      if (pbWrite - destbuf + 1 > (int)nBufSize) {
         ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x101);
         exit(-1);
       }
     }
 
-    return pbDst;
+    return destbuf;
 }
 
 char * __fastcall SMemFormat64BitWithSeparators(char * szText, uint32_t nWidth, int64_t nValue) {

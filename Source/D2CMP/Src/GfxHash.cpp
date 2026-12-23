@@ -41,7 +41,7 @@ namespace D2CMP::SRC::GfxHash {
 // 1.14d mac: 001318ac
 void __thiscall UnlinkCacheEntry(D2GfxHashTableStrc * pHashTable, D2PoolManagerStrc * pMemory, D2GfxHashEntryStrc * pEntry) {
     pfnCelPixelDataFree pFreeCallback;
-    uint8_t* pFrameData;
+    uint8_t* lpbData;
     void* nErrAddress;
     int nFrameByteOffset;
     uint32_t nFrameIdx;
@@ -54,18 +54,18 @@ void __thiscall UnlinkCacheEntry(D2GfxHashTableStrc * pHashTable, D2PoolManagerS
     if (pAsyncData) {
       if (pCacheBlock->tDecode.bFramesBuilt) {
         pFreeCallback = CelCmp::GetPixelDataFreeCallback(pHashTable);
-        pFrameData = (uint8_t*)Fog::Src::AsyncData::GetResult(pAsyncData);
-        if (!pFrameData) {
+        lpbData = (uint8_t*)Fog::Src::AsyncData::GetResult(pAsyncData);
+        if (!lpbData) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5f);
           exit(-1);
         }
 
-        nErrAddress = (void*)((DC6Block*)pFrameData)->nNextBlock;
+        nErrAddress = (void*)((DC6Block*)lpbData)->nNextBlock;
         nFrameByteOffset = 0;
         nFrameIdx = 0;
         if ((uint32_t)((uint32_t)pCacheBlock->tDecode.nFramesPerDir * (uint32_t)pCacheBlock->tDecode.nDirCount) > 0) {
           do {
-            DC6Block* pFrameBlock = (DC6Block*)(pFrameData + nFrameByteOffset);
+            DC6Block* pFrameBlock = (DC6Block*)(lpbData + nFrameByteOffset);
             if (pFrameBlock->nNextBlock) {
               if (pFreeCallback) {
                 (*pFreeCallback)((int*)pFrameBlock->nNextBlock);
@@ -95,19 +95,19 @@ void __fastcall InitHashTable(D2GfxHashTableStrc * pHashTable) {
     memset(pHashTable, 0, sizeof(*pHashTable));
 }
 
-void __fastcall UnlinkCacheEntry2(D2PoolManagerStrc * pMemory, D2GfxHashTableStrc * pHashTable, D2GfxHashEntryStrc * pEntry) {
-    if (!pEntry) {
+void __fastcall UnlinkCacheEntry2(D2PoolManagerStrc * pMemory, D2GfxHashTableStrc * pHashTable, D2GfxHashEntryStrc * pElement) {
+    if (!pElement) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x141);
       exit(-1);
     }
-    if (pEntry->pPrev) {
-      pEntry->pPrev->pNext = pEntry->pNext;
+    if (pElement->pPrev) {
+      pElement->pPrev->pNext = pElement->pNext;
     }
-    if (pEntry->pNext) {
-      pEntry->pNext->pPrev = pEntry->pPrev;
+    if (pElement->pNext) {
+      pElement->pNext->pPrev = pElement->pPrev;
     }
 
-    UnlinkCacheEntry(pHashTable, pMemory, pEntry);
+    UnlinkCacheEntry(pHashTable, pMemory, pElement);
 }
 
 void __fastcall IgnorelistInit(D2GfxHashTableStrc * pHashTable) {

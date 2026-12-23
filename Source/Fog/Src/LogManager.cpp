@@ -1580,10 +1580,10 @@ void LogFileWriteStringToFile(char * Format, ...) {
 }
 
 // 1.14d mac: 002f01c3
-void TraceToModuleLog(char * szModule, char * szFormatString, ...) {
+void TraceToModuleLog(char * szModule, char * format, ...) {
     va_list __va;
-    va_start(__va, szFormatString);
-    if (!szFormatString) {
+    va_start(__va, format);
+    if (!format) {
       ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x13c);
       exit(-1);
     }
@@ -1591,13 +1591,13 @@ void TraceToModuleLog(char * szModule, char * szFormatString, ...) {
       szModule = "";
     }
 
-    EnqueueFormattedLogMessage(szModule, 1, 1, szFormatString, __va);
+    EnqueueFormattedLogMessage(szModule, 1, 1, format, __va);
 }
 
-void LogWithCategory(char * szText1, char * szText2, ...) {
+void LogWithCategory(char * szText1, char * format, ...) {
     va_list __va;
-    va_start(__va, szText2);
-    if (!szText2) {
+    va_start(__va, format);
+    if (!format) {
       ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x14f);
       exit(-1);
     }
@@ -1605,7 +1605,7 @@ void LogWithCategory(char * szText1, char * szText2, ...) {
       szText1 = "";
     }
 
-    EnqueueFormattedLogMessage(szText1, 1, 0, szText2, __va);
+    EnqueueFormattedLogMessage(szText1, 1, 0, format, __va);
 }
 
 void LogSimple(char * szText, ...) {

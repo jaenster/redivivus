@@ -1450,7 +1450,7 @@
       "dh": "44590830",
       "paramStorage": [
         [
-          "pGfxInfo",
+          "pInfo",
           "ECX:4"
         ],
         [
@@ -1482,7 +1482,7 @@
       "dh": "711bef38",
       "paramStorage": [
         [
-          "pGfxInfo",
+          "pInfo",
           "ECX:4"
         ]
       ]
@@ -1510,7 +1510,7 @@
       "dh": "9dced6d3",
       "paramStorage": [
         [
-          "pGfxInfo",
+          "pInfo",
           "ECX:4"
         ],
         [

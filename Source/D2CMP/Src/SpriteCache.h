@@ -130,7 +130,7 @@ void __stdcall GfxInitCelDataCache(struct D2PoolManagerStrc * nFlags, uint32_t d
 void __stdcall Shutdown(int32_t bReleaseMemory);
 int __stdcall GetOrLoadSprite(struct D2GfxDataStrc * pGfxData, int32_t bCheckOnly, int32_t bLoadAsCel);
 // Server sprite precache sync. GuardStack tail confirms BOOL return: GuardStack(1) on two early-out success paths, GuardStack(nLoadResult) on the cache-and-load path, GuardStack(0) on failure.
-BOOL __stdcall PrecacheSpriteSync(struct D2GfxDataStrc * pGfxData);
+BOOL __stdcall PrecacheSpriteSync(struct D2GfxDataStrc * pCelContext);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2CMP)
 void __stdcall FreeEntry(struct D2TileLibraryEntryStrc * pTile);

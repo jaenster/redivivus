@@ -296,7 +296,7 @@
       "dh": "6a535aa4",
       "paramStorage": [
         [
-          "szPaletteFile",
+          "pszPalette",
           "Stack[0x4]:4"
         ],
         [
@@ -761,7 +761,7 @@
       "dh": "23d8d12d",
       "paramStorage": [
         [
-          "pPaletteEntry",
+          "pPal",
           "Stack[0x4]:4"
         ]
       ]

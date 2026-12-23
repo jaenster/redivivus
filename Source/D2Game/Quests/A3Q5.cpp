@@ -161,10 +161,10 @@ BOOL __fastcall PlayerCheckNearTravincal(::SGAMEDATA * pGame, ::UNIT * pUnit, vo
     ::UNIT* pPlayerUnit_lcl = pUnit;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pQuestBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
-    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pPlayerRoom = D2Common::Units::UnitGetRoom(pUnit);
     /* GetQuestState(Blackened Temple=0x15, Completed=0): bail if already finished
                           */ /* GetQuestState(Blackened Temple=0x15, Step0x04=4): bail if already advanced
-                         past council kill */ if (!pRoom) {
+                         past council kill */ if (!pPlayerRoom) {
       return 0;
     }
 
@@ -178,7 +178,7 @@ BOOL __fastcall PlayerCheckNearTravincal(::SGAMEDATA * pGame, ::UNIT * pUnit, vo
       return 0;
     }
 
-    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
+    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pPlayerRoom);
     eAct neAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
     if (neAct == ACT_III) {
       D2QuestDataA3Q5Strc* pA3Q5Data;
@@ -189,16 +189,16 @@ BOOL __fastcall PlayerCheckNearTravincal(::SGAMEDATA * pGame, ::UNIT * pUnit, vo
         pTargetRoom = D2Common::Units::UnitGetRoom(pCouncilUnit);
         if (pTargetRoom) {
           _bSameOrAdjacentRoom = 0;
-          if (pRoom == pTargetRoom) {
+          if (pPlayerRoom == pTargetRoom) {
             _bSameOrAdjacentRoom = 1;
           } else {
-            pRoom = D2Common::Units::UnitGetRoom(pPlayerUnit_lcl);
-            if (!pRoom) {
+            pPlayerRoom = D2Common::Units::UnitGetRoom(pPlayerUnit_lcl);
+            if (!pPlayerRoom) {
               Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdf);
               exit(-1);
             }
 
-            D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &pAdjRoomList, (int*)&nAdjRoomCount);
+            D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pPlayerRoom, &pAdjRoomList, (int*)&nAdjRoomCount);
             for (iAdjRoomIdx = 0; iAdjRoomIdx < nAdjRoomCount; iAdjRoomIdx++) {
               if (pAdjRoomList[iAdjRoomIdx] == pTargetRoom) {
                 _bSameOrAdjacentRoom = 1;

@@ -70,29 +70,29 @@ void __fastcall FreeArenaControl(::SGAMEDATA * pGame) {
 void __fastcall AllocPlayerArena(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2UnitDataPlayerArenaStrc* pArena = D2_NEW_POOL_AT(pGame->pMemoryPool, D2UnitDataPlayerArenaStrc, ".\\GAME\\Arena.cpp", 0x47);
     memset(pArena, 0, sizeof(*pArena));
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-    if (!pPlayerData) {
+    D2UnitDataPlayerStrc* pPlayerInfo = D2Common::Units::GetPlayerData(pUnit);
+    if (!pPlayerInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4a);
       exit(-1);
     }
 
-    pPlayerData->pArena = pArena;
+    pPlayerInfo->pArena = pArena;
 }
 
 // @sourcefile .\GAME\Arena.cpp
 // 1.14d mac: 001a70b7
 void __fastcall FreePlayerArena(::SGAMEDATA * pGame, ::UNIT * pUnit) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-    if (!pPlayerData) {
+    D2UnitDataPlayerStrc* pPlayerInfo = D2Common::Units::GetPlayerData(pUnit);
+    if (!pPlayerInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x52);
       exit(-1);
     }
-    if (!pPlayerData->pArena) {
+    if (!pPlayerInfo->pArena) {
       return;
     }
 
-    D2_FREE_POOL_AT(pGame->pMemoryPool, pPlayerData->pArena, ".\\GAME\\Arena.cpp", 0x57);
-    pPlayerData->pArena = 0;
+    D2_FREE_POOL_AT(pGame->pMemoryPool, pPlayerInfo->pArena, ".\\GAME\\Arena.cpp", 0x57);
+    pPlayerInfo->pArena = 0;
 }
 
 // 1.14d mac: 001a7136
@@ -247,13 +247,13 @@ static int sIsScoreDirty(::UNIT * pUnit) {
 
 static void __stdcall sUpdatePlayerKillCount(SCLIENT * pClient, ::UNIT * pUnit) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-    D2UnitDataPlayerArenaStrc* pArenaData = pPlayerData->pArena;
-    if (!pArenaData) {
+    D2UnitDataPlayerArenaStrc* pArenaUnit = pPlayerData->pArena;
+    if (!pArenaUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe5);
       exit(-1);
     }
 
-    SCmd::SendScoreUpdate(pClient, !pUnit ? -1 : UnitGetId(pUnit), (uint16_t)pArenaData->nScore);
+    SCmd::SendScoreUpdate(pClient, !pUnit ? -1 : UnitGetId(pUnit), (uint16_t)pArenaUnit->nScore);
 }
 
 // 1.14d mac: 001a75b8

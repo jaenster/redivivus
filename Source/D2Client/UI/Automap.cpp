@@ -520,40 +520,40 @@ static void ApplyScaleAndScroll(int * pX, int * pY) {
 }
 
 inline void __fastcall RotateCellRight(uint32_t dwUnused, D2AutomapCellStrc * * ppRootNode) {
-    D2AutomapCellStrc* pNode = *ppRootNode;
-    if (!pNode) {
+    D2AutomapCellStrc* pRoot = *ppRootNode;
+    if (!pRoot) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x233);
       exit(-1);
     } else {
       D2AutomapCellStrc* pRightChild;
-      pRightChild = pNode->ptMore;
+      pRightChild = pRoot->ptMore;
       if (!pRightChild) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x234);
         exit(-1);
       }
 
-      pNode->ptMore = pRightChild->ptLess;
-      pRightChild->ptLess = pNode;
+      pRoot->ptMore = pRightChild->ptLess;
+      pRightChild->ptLess = pRoot;
       *ppRootNode = pRightChild;
       return;
     }
 }
 
 inline void __fastcall RotateCellLeft(uint32_t dwUnused, D2AutomapCellStrc * * ppRootNode) {
-    D2AutomapCellStrc* pNode = *ppRootNode;
-    if (!pNode) {
+    D2AutomapCellStrc* pRoot = *ppRootNode;
+    if (!pRoot) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x244);
       exit(-1);
     } else {
       D2AutomapCellStrc* pLeftChild;
-      pLeftChild = pNode->ptLess;
+      pLeftChild = pRoot->ptLess;
       if (!pLeftChild) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x245);
         exit(-1);
       }
 
-      pNode->ptLess = pLeftChild->ptMore;
-      pLeftChild->ptMore = pNode;
+      pRoot->ptLess = pLeftChild->ptMore;
+      pLeftChild->ptMore = pRoot;
       *ppRootNode = pLeftChild;
       return;
     }

@@ -217,14 +217,14 @@ void __fastcall ReleaseHashEntry(D2GfxHashEntryStrc * pHashEntry) {
     static pfnSpriteCacheValidate gpfnSpriteCacheValidateCallback; D2_STATIC_GUARD_BSS(gpfnSpriteCacheValidateCallback, "D2CMP::SRC::SpriteCache::ReleaseHashEntry::gpfnSpriteCacheValidateCallback");
 
     if (gpfnSpriteCacheValidateCallback) {
-      D2CelCacheBlockStrc* pCelBlock;
-      pCelBlock = pHashEntry->pCacheBlock;
-      if (!pCelBlock) {
+      D2CelCacheBlockStrc* pGfxNode;
+      pGfxNode = pHashEntry->pCacheBlock;
+      if (!pGfxNode) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb5);
         exit(-1);
       }
 
-      (*gpfnSpriteCacheValidateCallback)(pCelBlock->eUnitType, pCelBlock->nClassId, pCelBlock->nMode);
+      (*gpfnSpriteCacheValidateCallback)(pGfxNode->eUnitType, pGfxNode->nClassId, pGfxNode->nMode);
     }
 
     GfxHash::UnlinkCacheEntry2(gSpriteCacheMemory.pMemory, &gaGfxHashTable, pHashEntry);
@@ -1569,14 +1569,14 @@ void __stdcall GfxInitCelDataCache(D2PoolManagerStrc * nFlags, uint32_t dwCacheB
 
     CelCmp::GfxInitGlobalCriticalSection();
     if (!dwAvailMemOverride) {
-      D2SystemInfoStrc* nSFileGlobalPtr;
-      nSFileGlobalPtr = Fog::Source::SFile::GetGlobalPointer();
-      if (!nSFileGlobalPtr) {
+      D2SystemInfoStrc* pSysInfo;
+      pSysInfo = Fog::Source::SFile::GetGlobalPointer();
+      if (!pSysInfo) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10b);
         exit(-1);
       }
 
-      dwAvailMemOverride = nSFileGlobalPtr->dwTotalPhysicalMemory - 0xb00000;
+      dwAvailMemOverride = pSysInfo->dwTotalPhysicalMemory - 0xb00000;
     }
 
     gbSpriteCacheConversionEnabled = (uint32_t)(dwAvailMemOverride < 0x4000000);
@@ -1684,14 +1684,14 @@ static uint32_t __stdcall sLoadDCCAndCache(D2CelFileCacheEntryStrc * pCelEntry, 
       sLoadCelFileAndCache(pGfxData, nFrameGroupIndex, nFrameStep, szText, pCelEntry, pCacheBlock);
     }
 
-    D2GfxHashEntryStrc* pHashEntry = GfxHash::AllocCacheEntry(gSpriteCacheMemory.pMemory, &gaGfxHashTable, (D2CelCacheBlockStrc*)ppLruEntry->pData, pGfxData, pCelEntry);
-    if (!pHashEntry) {
+    D2GfxHashEntryStrc* pHashTableElement = GfxHash::AllocCacheEntry(gSpriteCacheMemory.pMemory, &gaGfxHashTable, (D2CelCacheBlockStrc*)ppLruEntry->pData, pGfxData, pCelEntry);
+    if (!pHashTableElement) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5d1);
       exit(-1);
     }
 
-    ppLruEntry->pOwner = pHashEntry;
-    pHashEntry->pSpriteCacheEntry = ppLruEntry;
+    ppLruEntry->pOwner = pHashTableElement;
+    pHashTableElement->pSpriteCacheEntry = ppLruEntry;
     if (pCelEntry->byCacheFlags & 1) {
       pCacheBlock->tDecode.nFlags |= 1;
       return 0;
@@ -1727,14 +1727,14 @@ static BOOL __stdcall sLoadCelAndCache(D2CelFileCacheEntryStrc * pCelEntry, int3
       }
 
       if (nLoadSize != -1) {
-        D2GfxHashEntryStrc* pGfxHashEntry = GfxHash::AllocCacheEntry(gSpriteCacheMemory.pMemory, &gaGfxHashTable, (D2CelCacheBlockStrc*)pCacheEntry->pData, pGfxData, pCelEntry);
-        if (!pGfxHashEntry) {
+        D2GfxHashEntryStrc* pHashTableElement = GfxHash::AllocCacheEntry(gSpriteCacheMemory.pMemory, &gaGfxHashTable, (D2CelCacheBlockStrc*)pCacheEntry->pData, pGfxData, pCelEntry);
+        if (!pHashTableElement) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x630);
           exit(-1);
         }
 
-        pCacheEntry->pOwner = pGfxHashEntry;
-        pGfxHashEntry->pSpriteCacheEntry = pCacheEntry;
+        pCacheEntry->pOwner = pHashTableElement;
+        pHashTableElement->pSpriteCacheEntry = pCacheEntry;
         if (pCelEntry->byCacheFlags & 1) {
           pCacheBlock->tDecode.nFlags |= 1;
           return 0;
@@ -1907,7 +1907,7 @@ int __stdcall GetOrLoadSprite(D2GfxDataStrc * pGfxData, int32_t bCheckOnly, int3
 }
 
 // Server sprite precache sync. GuardStack tail confirms BOOL return: GuardStack(1) on two early-out success paths, GuardStack(nLoadResult) on the cache-and-load path, GuardStack(0) on failure.
-BOOL __stdcall PrecacheSpriteSync(D2GfxDataStrc * pGfxData) {
+BOOL __stdcall PrecacheSpriteSync(D2GfxDataStrc * pCelContext) {
     DC6Block* nDC6BlockResult;
     D2GfxHashEntryStrc* nHashEntry;
     uint32_t nPaletteShift;
@@ -1916,27 +1916,27 @@ BOOL __stdcall PrecacheSpriteSync(D2GfxDataStrc * pGfxData) {
     int nFrames;
     char sArchive[260];
     char szFileName[260];
-    if (!pGfxData) {
+    if (!pCelContext) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x770);
       exit(-1);
     }
-    if (pGfxData->pDC6) {
-      nDC6BlockResult = CelCmp::GetDC6BlockFromGfxData(pGfxData);
-      pGfxData->hCel = nDC6BlockResult;
+    if (pCelContext->pDC6) {
+      nDC6BlockResult = CelCmp::GetDC6BlockFromGfxData(pCelContext);
+      pCelContext->hCel = nDC6BlockResult;
       return 1;
     }
 
-    D2CelFileCacheEntryStrc* pCodecHeader = sLoadDCC(pGfxData, szFileName, sArchive);
+    D2CelFileCacheEntryStrc* pCodecHeader = sLoadDCC(pCelContext, szFileName, sArchive);
     if (!pCodecHeader) {
       return 0;
     }
 
     nFrames = 0;
     nDirections = 0;
-    nHashEntry = GfxHash::FindEntryByGfxData(&gaGfxHashTable, pGfxData, &nFrames, &nDirections, pCodecHeader);
+    nHashEntry = GfxHash::FindEntryByGfxData(&gaGfxHashTable, pCelContext, &nFrames, &nDirections, pCodecHeader);
     if (nHashEntry) {
       if (nHashEntry->pCacheBlock->tDecode.nFlags & 1) {
-        pGfxData->dwRenderFlags |= 4;
+        pCelContext->dwRenderFlags |= 4;
       }
 
       return 1;
@@ -1944,8 +1944,8 @@ BOOL __stdcall PrecacheSpriteSync(D2GfxDataStrc * pGfxData) {
     if (nDirections > 1 && (uint32_t)nFrames > 0 && !(pCodecHeader->byCacheFlags & 1)) {
       // codegen-chosen: the direction product, the flag and the shift as separate statements ahead of the call
       const uint32_t nFileDirections = pCodecHeader->nDirections;
-      uint32_t nFileDirection = (uint32_t)pGfxData->nDirection * nFileDirections;
-      const int nDirectionFlag = *(uint8_t*)&pGfxData->dwFlags & 4;
+      uint32_t nFileDirection = (uint32_t)pCelContext->nDirection * nFileDirections;
+      const int nDirectionFlag = *(uint8_t*)&pCelContext->dwFlags & 4;
       nFileDirection >>= 6;
       nPaletteShift = CelCmp::GetPaletteShiftValue(nFileDirection, nFileDirections, nDirections, nDirectionFlag);
       if (pCodecHeader->nDirections > 1) {
@@ -1954,8 +1954,8 @@ BOOL __stdcall PrecacheSpriteSync(D2GfxDataStrc * pGfxData) {
         nDirection = 1;
       }
 
-      pGfxData->nDirection = nDirection;
-      nHashEntry = GfxHash::FindEntryByGfxData(&gaGfxHashTable, pGfxData, &nFrames, &nDirections, pCodecHeader);
+      pCelContext->nDirection = nDirection;
+      nHashEntry = GfxHash::FindEntryByGfxData(&gaGfxHashTable, pCelContext, &nFrames, &nDirections, pCodecHeader);
       if (!nHashEntry) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7ab);
         exit(-1);
@@ -1965,11 +1965,11 @@ BOOL __stdcall PrecacheSpriteSync(D2GfxDataStrc * pGfxData) {
         exit(-1);
       }
     }
-    if (!szFileName[0] && !sLoadDC6(sArchive, pGfxData, szFileName)) {
+    if (!szFileName[0] && !sLoadDC6(sArchive, pCelContext, szFileName)) {
       return 0;
     }
 
-    return sLoadCelAndCache(pCodecHeader, nFrames, nDirections, szFileName, pGfxData);
+    return sLoadCelAndCache(pCodecHeader, nFrames, nDirections, szFileName, pCelContext);
 }
 
 static void * keep_005ff0d0 = (0 ? (AppendToFreeTail(*(D2GfxMemoryStrc * *)0, *(D2SpriteCacheEntryStrc * *)0), (void *)0) : (void *)0);

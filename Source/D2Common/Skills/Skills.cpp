@@ -1713,7 +1713,7 @@ extern "C" void _ReadWriteBarrier(void);
 
 void __stdcall InitSkillSequence(UNIT * pUnit, int32_t bIsPlayerUnit, int32_t nSeqId) {
     // codegen-chosen: compiler barriers pin the original's load and store order
-    D2SkillStrc* pSeqEntry = FindSkillByIdAndOwner(pUnit, (eD2Skills)nSeqId, -1);
+    D2SkillStrc* pSkill = FindSkillByIdAndOwner(pUnit, (eD2Skills)nSeqId, -1);
     int nPosSeed;
     if (bIsPlayerUnit) {
       const int nType = UnitGetType(pUnit);
@@ -1726,22 +1726,22 @@ void __stdcall InitSkillSequence(UNIT * pUnit, int32_t bIsPlayerUnit, int32_t nS
       nPosSeed = nX + 3 * nY;
     }
 
-    if (!pSeqEntry) {
+    if (!pSkill) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa52);
       exit(-1);
     }
-    if (pSeqEntry->nPar1 == nPosSeed) {
-      const int nInitSeed = pSeqEntry->nPar2 + 7;
-      pSeqEntry->nPar1 = nPosSeed;
+    if (pSkill->nPar1 == nPosSeed) {
+      const int nInitSeed = pSkill->nPar2 + 7;
+      pSkill->nPar1 = nPosSeed;
       SKILLS_COMPILER_BARRIER();
-      pSeqEntry->nPar2 = nInitSeed;
+      pSkill->nPar2 = nInitSeed;
     } else {
       SKILLS_COMPILER_BARRIER();
-      pSeqEntry->nPar2 = nPosSeed;
-      pSeqEntry->nPar1 = nPosSeed;
+      pSkill->nPar2 = nPosSeed;
+      pSkill->nPar1 = nPosSeed;
     }
 
-    Seed::InitSeedParam666(&pUnit->sSeed, pSeqEntry->nPar2);
+    Seed::InitSeedParam666(&pUnit->sSeed, pSkill->nPar2);
 }
 
 #undef SKILLS_COMPILER_BARRIER

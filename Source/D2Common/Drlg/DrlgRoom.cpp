@@ -824,13 +824,13 @@ eD2LevelId __fastcall GetLevelId(DRLG_ROOM * pRoomEx) {
 eD2LevelId __fastcall GetWarpDestinationLevel(DRLG_ROOM * pRoomEx, eD2LevelId eLevel) {
     int pOrth;
     D2LvlWarpTxt* pRoomExDest;
-    ROOM* pRoom = GetWarpDestinationRoom(pRoomEx, eLevel, &pOrth, &pRoomExDest);
-    if (!pRoom) {
+    ROOM* pDungeonRoomOther = GetWarpDestinationRoom(pRoomEx, eLevel, &pOrth, &pRoomExDest);
+    if (!pDungeonRoomOther) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x25c);
       exit(-1);
     } else {
       DRLG_ROOM* pDestRoomEx;
-      pDestRoomEx = DUNGEON::Dungeon::GetRoomExFromRoom(pRoom);
+      pDestRoomEx = DUNGEON::Dungeon::GetRoomExFromRoom(pDungeonRoomOther);
       if (!pDestRoomEx) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x25e);
         exit(-1);
@@ -846,26 +846,26 @@ eD2LevelId __fastcall GetWarpDestinationLevel(DRLG_ROOM * pRoomEx, eD2LevelId eL
 }
 
 // 1.14d mac: 0014ff89
-eD2LevelId __fastcall GetLevelIdFromPopulatedRoomEx(DRLG_ROOM * pRoomEx) {
-    if (!pRoomEx) {
+eD2LevelId __fastcall GetLevelIdFromPopulatedRoomEx(DRLG_ROOM * pRoom) {
+    if (!pRoom) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x26b);
       exit(-1);
     }
-    if (pRoomEx->eRoomExFlags & 0x800000U) {
+    if (pRoom->eRoomExFlags & 0x800000U) {
       return LEVEL_None;
     }
 
-    return pRoomEx->ptDrlgLevel->eLevelId;
+    return pRoom->ptDrlgLevel->eLevelId;
 }
 
 // 1.14d mac: 0014ffd5 D2Common::Drlg::DrlgRoom::HasWaypoint
-BOOL __fastcall HasWaypoint(DRLG_ROOM * pRoomEx) {
-    if (!pRoomEx) {
+BOOL __fastcall HasWaypoint(DRLG_ROOM * pRoom) {
+    if (!pRoom) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x276);
       exit(-1);
     }
 
-    return (uint32_t)((pRoomEx->eRoomExFlags & 0x30000U) != 0);
+    return (uint32_t)((pRoom->eRoomExFlags & 0x30000U) != 0);
 }
 
 char * __fastcall GetPickedLevelPrestFilePathFromRoomEx(DRLG_ROOM * pRoomEx) {

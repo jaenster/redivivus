@@ -69,9 +69,9 @@ int __fastcall IsActive(struct UNIT * pUnit);
 int32_t __fastcall IsAlive(struct UNIT * pUnit);
 struct UNIT * __fastcall GetConfirmedTargetUnit(struct UNIT * pUnit);
 void __fastcall FreeLightMap(struct UNIT * pUnit);
-void __fastcall IterateServerUnitsWithCallback(fnUnitIterCallback pfnCallback);
-void __fastcall IterateMissilesWithCallback(fnUnitIterCallback pfnCallback);
-void __fastcall IterateItemsWithCallback(fnUnitIterCallback pfnCallback);
+void __fastcall IterateServerUnitsWithCallback(fnUnitIterCallback pfnUnitFunction);
+void __fastcall IterateMissilesWithCallback(fnUnitIterCallback pfnUnitFunction);
+void __fastcall IterateItemsWithCallback(fnUnitIterCallback pfnUnitFunction);
 uint16_t * __fastcall RoomGetWarpDestinationName(struct ROOM * pRoom, struct UNIT * pWarpUnit);
 // Returns the localized display name (WCHAR*) of a unit by its type. Monsters: returns the player-owner override name if set, else the monstats NameStr locale string. Items: the items.txt wNameStr locale string. Objects: for open-warp objects walks the current and adjacent rooms to find the linked warp unit and returns its destination name; for shrines returns the shrine name string, for lockable/locked objects a generic locked string, doors map their anim mode to closed/open/destroyed strings, otherwise the objects.txt NameWideString. Halts (unrecoverable error) if pUnit is NULL; returns NULL for unknown unit types.
 uint16_t * __fastcall GetName(struct UNIT * pUnit);

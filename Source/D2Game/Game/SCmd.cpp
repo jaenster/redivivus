@@ -655,8 +655,8 @@ void __fastcall SendNewUnit(SCLIENT * pClient, uint8_t nPacketId, uint8_t nUnitT
 void __fastcall SendNewObject(SCLIENT * pClient, uint8_t nPacketId, uint8_t nObjectType, uint32_t dwObjectGUID, uint16_t wClassId, uint16_t wX, uint16_t wY, uint8_t nState, uint8_t nInteraction) {
     D2SCmdNewObjectStrc aPacket;
     uint32_t dwFindGUID = dwObjectGUID;
-    ::UNIT* pFoundUnit = UNIT::SUnit::FindUnitFromTable(Clients::GetGame(pClient), (UNIT_TYPE)nObjectType, dwFindGUID);
-    if (!pFoundUnit) {
+    ::UNIT* pUnit = UNIT::SUnit::FindUnitFromTable(Clients::GetGame(pClient), (UNIT_TYPE)nObjectType, dwFindGUID);
+    if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x341);
       exit(-1);
     }
@@ -1312,8 +1312,8 @@ static BOOL __stdcall sShouldSendPartyLifeUpdate(::UNIT * pTarget, int32_t nLife
     return sShouldSendLifeUpdate(pPartyData, nLifePercent);
 }
 
-static BOOL __stdcall sDispatchUnitPartyData(::UNIT * pUnit, ::UNIT * pUnit2, int32_t nUnitLife, eD2LevelId eLevel) {
-    if (!pUnit) {
+static BOOL __stdcall sDispatchUnitPartyData(::UNIT * pPlayer, ::UNIT * pUnit2, int32_t nUnitLife, eD2LevelId eLevel) {
+    if (!pPlayer) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x712);
       exit(-1);
     }
@@ -1324,9 +1324,9 @@ static BOOL __stdcall sDispatchUnitPartyData(::UNIT * pUnit, ::UNIT * pUnit2, in
 
     switch (UnitGetType(pUnit2)) {
       case UNIT_PLAYER:
-        return sShouldSendPartyLifeUpdate(pUnit2, nUnitLife, eLevel, pUnit);
+        return sShouldSendPartyLifeUpdate(pUnit2, nUnitLife, eLevel, pPlayer);
       case UNIT_MONSTER:
-        return sShouldSendPetLifeUpdate(pUnit, pUnit2, nUnitLife);
+        return sShouldSendPetLifeUpdate(pPlayer, pUnit2, nUnitLife);
       default:
         return 0;
     }

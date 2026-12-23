@@ -245,13 +245,13 @@ void __fastcall DeactivateToolsOfTrade(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       return;
     }
 
-    D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_ToolsOfTheTrade);
-    if (!pQuestData) {
+    D2QuestDataStrc* pQuestInfo = GetQuestDataByQuestNoInternal(pGame, QUESTINT_ToolsOfTheTrade);
+    if (!pQuestInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x160);
       exit(-1);
     }
 
-    pQuestData->bIsActive = '\0';
+    pQuestInfo->bIsActive = '\0';
     DebugPrint(pGame, "deactivated tools of trade", "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q3.cpp", 0x164);
 }
 

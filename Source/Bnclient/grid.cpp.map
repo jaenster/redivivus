@@ -35,7 +35,7 @@
       "dh": "4e8d0107",
       "paramStorage": [
         [
-          "pThis",
+          "pszPassword",
           "ECX:4"
         ],
         [
@@ -75,7 +75,7 @@
       "dh": "ec2bc5e5",
       "paramStorage": [
         [
-          "pnData",
+          "pbSrcDst",
           "ECX:4"
         ],
         [

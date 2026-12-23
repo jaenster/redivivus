@@ -566,8 +566,8 @@ SOCKET __fastcall QSNTInit(D2QServerStrc * pQServer, uint32_t nPort) {
     uint32_t* pIocp2;
     uint32_t nPortLocal = nPort;
 #if !D2_MAC_CARBON
-    HANDLE pIocp = CreateIoCompletionPort((HANDLE)-1, (HANDLE)0x0, 0, 0);
-    if (!pIocp) {
+    HANDLE hPort = CreateIoCompletionPort((HANDLE)-1, (HANDLE)0x0, 0, 0);
+    if (!hPort) {
       ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x4e);
       exit(-1);
     }
@@ -607,7 +607,7 @@ SOCKET __fastcall QSNTInit(D2QServerStrc * pQServer, uint32_t nPort) {
     nResult = pQServer->nListeningWorkers;
     pQServer->nListeningWorkers = nResult + 1;
 #if !D2_MAC_CARBON
-    pQServer->aIoCompletionPorts[nResult] = pIocp;
+    pQServer->aIoCompletionPorts[nResult] = hPort;
 #endif
     pQServer->aListenPorts[nResult] = (u_short)nPortLocal;
     pQServer->aListenSockets[nResult] = hListenSocket;

@@ -387,7 +387,7 @@ void __stdcall SubstitutionBoxShuffle(uint32_t * pToken);
 void __fastcall TransformCdKeyToken(char * nCdKeyValue, uint32_t * pOutPublic, uint32_t * pOutProduct, uint16_t * pOutHash);
 void __fastcall GenerateRandomString(char * szOutBuf, int32_t nLength);
 void __thiscall InitializeKeys(char * pThis, int32_t nSeed);
-int32_t __fastcall DecodeFile(int * pnData, uint32_t nDataSize, char * szCDKey);
+int32_t __fastcall DecodeFile(int * pbSrcDst, uint32_t nDataSize, char * szCDKey);
 int32_t __fastcall CalcEncodeDstBytes(uint32_t nDataSize);
 void __fastcall EncodeFile(uint32_t * pdwData, uint32_t nDataSize, int32_t nBufferAlignment, char * szCDKey);
 void __stdcall DecodeAndLoadKeys();

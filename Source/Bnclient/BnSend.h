@@ -257,7 +257,7 @@ uint32_t __fastcall SendReadUserData(char * szAccount, uint32_t nCount, uint32_t
 // Retrieves stored user data from previous SID_READUSERDATA (0x26) response. Copies string array data into output buffers.
 int __fastcall GetStoredReadUserData(int32_t nKeyCount, int32_t nRequestId, char * * ppszOutBufs, int * pnMaxLens);
 BOOL __fastcall SendSetEmail(char * szText);
-BOOL __fastcall SendResetPassword(char * szText1, char * szText2);
+BOOL __fastcall SendResetPassword(char * szEmail, char * szText2);
 BOOL __fastcall SendChangeEmail(char * szText1, char * szText2, char * szNewEmail);
 BOOL __stdcall SendReportCrash();
 // @sourcefile .\BnSend.cpp

@@ -281,7 +281,7 @@ uint32_t __fastcall GetCurrentMusic(int32_t nSoundId);
 BOOL __fastcall IsChannelAvailable(struct TSOUNDINST * pChanA, struct TSOUNDINST * pChanB, int32_t bComparePan, int32_t bCompareTime);
 uint32_t __fastcall FindChannelForSound(struct UNIT * pUnit);
 void PlayRandomSound();
-void __fastcall StopChannelGracefully(int32_t nSoundId, int32_t nFadeTarget, int32_t nFadeDelay, uint32_t nFadeDuration);
+void __fastcall StopChannelGracefully(int32_t nSoundId, int32_t nFadeTarget, int32_t dwFadeBeginDelay, uint32_t nFadeDuration);
 void __fastcall UpdateAllChannels(uint32_t nFrameTime);
 void __fastcall StopUnitSoundByIndex(int32_t nChannelHandle, struct UNIT * pUnit, int32_t bForceStop);
 void __fastcall StopById(int32_t nChannelHandle);

@@ -157,14 +157,14 @@ static void __stdcall sDispatchUnitUpdate(::SGAMEDATA * pGame, SCLIENT * pClient
     }
 }
 
-static void __stdcall sSendRoomUnitUpdates(::SGAMEDATA * pGame, ROOM * pRoomNode, SCLIENT * pClient) {
+static void __stdcall sSendRoomUnitUpdates(::SGAMEDATA * pGame, ROOM * pRoom, SCLIENT * pClient) {
     ::UNIT* pNextUnit;
-    if (!pRoomNode) {
+    if (!pRoom) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x44);
       exit(-1);
     }
 
-    ::UNIT* pUnit = pRoomNode->pUnitUpdate;
+    ::UNIT* pUnit = pRoom->pUnitUpdate;
     while (pUnit) {
       pNextUnit = pUnit->ptChangedNext;
       sDispatchUnitUpdate(pGame, pClient, pUnit);

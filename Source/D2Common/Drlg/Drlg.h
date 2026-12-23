@@ -334,8 +334,8 @@ void __stdcall InitLevel(struct DRLG_LEVEL * pLevel);
 // Gets the bounding rectangle (min/max X/Y) of all rooms in a level by iterating pRoomExFirst linked list and comparing each room's sCoords.
 void __fastcall GetMinAndMaxCoordinatesFromLevel(struct DRLG_LEVEL * pLevel, int * pOutMinX, int * pOutMinY, int * pOutMaxX, int * pOutMaxY);
 // Adjusts all RoomEx world positions in a level to match the level's own world position. Called by GenerateLevel after rooms are placed. Asserts level and rooms exist, and that room extents fit within level size.
-void __fastcall AdjustRoomCoordinates(struct DRLG_LEVEL * pLevel);
-struct DRLG_ROOM * __fastcall GetRoomOfCoord(struct DRLG_LEVEL * pLevel, int32_t nX, int32_t nY);
+void __fastcall AdjustRoomCoordinates(struct DRLG_LEVEL * pDrlgLevel);
+struct DRLG_ROOM * __fastcall GetRoomOfCoord(struct DRLG_LEVEL * pDrlgLevel, int32_t nX, int32_t nY);
 BOOL __fastcall LevelCheckIfLevelIsTown(eD2LevelId eLevel);
 BOOL __fastcall Unknown1(eD2LevelId eLevelId);
 int __fastcall GetDrlgTypeFromLevelId(eD2LevelId eLevel);
@@ -381,7 +381,7 @@ void __fastcall FreeDrlgFile(struct D2LvlSubTxt * pLvlSubTxtRecord);
 uint32_t __fastcall RollLevelSubstitutionMask(struct DRLG_ROOM * pRoomEx, int32_t nSubType, int32_t nSubTheme);
 void __fastcall SubTypeWpShrine(struct D2DrlgWallLayerGridsStrc * pWallLayerGrids);
 // Returns whether the room's selected preset is a single-file type.
-BOOL __fastcall IsPresetSingleFile(struct DRLG_LEVEL * pDrlgMap);
+BOOL __fastcall IsPresetSingleFile(struct DRLG_LEVEL * pDrlgLevel);
 BOOL __fastcall LDE1(struct D2DrlgLevelPlacementStrc * pLevelPlacement);
 // Level-placement direction-enumeration callback (all 4 cardinal directions). On first call for a node, picks a random initial direction from the seeded RNG; on subsequent calls advances to the next direction (mod 4). Computes the candidate world-position of the current node relative to its predecessor's coords for each direction. Returns FALSE when all 4 directions have been exhausted.
 BOOL __fastcall LDE2(struct D2DrlgLevelPlacementStrc * pLevelPlacement);

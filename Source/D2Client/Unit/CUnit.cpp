@@ -687,8 +687,8 @@ void __fastcall FacePlayer(::UNIT * pUnit) {
     int nTargetY;
     int32_t nTargetX;
     ::UNIT* pPlayer = pPlayerUnit;
-    D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
-    if (!pDynamicPath) {
+    D2DynamicPathStrc* pPath = pUnit->pPath.pDynamicPath;
+    if (!pPath) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7f3);
       exit(-1);
     }
@@ -705,7 +705,7 @@ void __fastcall FacePlayer(::UNIT * pUnit) {
 
     eUnitType = UnitGetType(pPlayer);
     nTargetX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pPlayer);
-    D2Common::PATH::DynamicPath::SetDirectionToTarget(pDynamicPath, nTargetX, nTargetY, 0);
+    D2Common::PATH::DynamicPath::SetDirectionToTarget(pPath, nTargetX, nTargetY, 0);
 }
 
 // Rotates the local player unit to face pUnit when the player is in Neutral or TownNeutral anim mode. Reads pUnit's position (static or dynamic path) and calls SetDirectionToTarget on the player's dynamic path. No-ops if the player is moving or has no dynamic path (halts fatally on null path).
@@ -717,8 +717,8 @@ void __fastcall TurnPlayerToFaceUnit(::UNIT * pUnit) {
       return;
     }
 
-    D2DynamicPathStrc* pDynamicPath = pPlayer->pPath.pDynamicPath;
-    if (!pDynamicPath) {
+    D2DynamicPathStrc* pPath = pPlayer->pPath.pDynamicPath;
+    if (!pPath) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x802);
       exit(-1);
     }
@@ -733,7 +733,7 @@ void __fastcall TurnPlayerToFaceUnit(::UNIT * pUnit) {
     }
 
     nTargetX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-    D2Common::PATH::DynamicPath::SetDirectionToTarget(pDynamicPath, nTargetX, nTargetY, 0);
+    D2Common::PATH::DynamicPath::SetDirectionToTarget(pPath, nTargetX, nTargetY, 0);
 }
 
 static uint32_t __stdcall sSkillIsSequenceInputReady(::UNIT * pUnit, D2SkillStrc * pSkillUnused) {
@@ -1008,33 +1008,33 @@ void __fastcall FreeLightMap(::UNIT * pUnit) {
 }
 
 // 1.14d mac: 000fff40
-void __fastcall IterateServerUnitsWithCallback(fnUnitIterCallback pfnCallback) {
-    if (!pfnCallback) {
+void __fastcall IterateServerUnitsWithCallback(fnUnitIterCallback pfnUnitFunction) {
+    if (!pfnUnitFunction) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x961);
       exit(-1);
     }
 
-    sIterateHashTableWithCallback(ServerSideUnitHashTables[0], pfnCallback);
+    sIterateHashTableWithCallback(ServerSideUnitHashTables[0], pfnUnitFunction);
 }
 
 // 1.14d mac: 000fffaa
-void __fastcall IterateMissilesWithCallback(fnUnitIterCallback pfnCallback) {
-    if (!pfnCallback) {
+void __fastcall IterateMissilesWithCallback(fnUnitIterCallback pfnUnitFunction) {
+    if (!pfnUnitFunction) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x96c);
       exit(-1);
     }
 
-    sIterateHashTableWithCallback(ServerSideUnitHashTables[1], pfnCallback);
+    sIterateHashTableWithCallback(ServerSideUnitHashTables[1], pfnUnitFunction);
 }
 
 // 1.14d mac: 00100014
-void __fastcall IterateItemsWithCallback(fnUnitIterCallback pfnCallback) {
-    if (!pfnCallback) {
+void __fastcall IterateItemsWithCallback(fnUnitIterCallback pfnUnitFunction) {
+    if (!pfnUnitFunction) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x977);
       exit(-1);
     }
 
-    sIterateHashTableWithCallback(ServerSideUnitHashTables[2], pfnCallback);
+    sIterateHashTableWithCallback(ServerSideUnitHashTables[2], pfnUnitFunction);
 }
 
 static ::UNIT * sIterateUntilWarp(int * pUnit) {
@@ -1190,19 +1190,19 @@ void __fastcall SetLightRadius(::UNIT * pUnit, int32_t nLightRadiusX) {
 }
 
 static uint32_t __stdcall sIsItemInUnitInventory(::UNIT * pExcludeUnit, ::UNIT * pUnit, ::UNIT * pContainerUnit) {
-    ::UNIT* pCarriedItem;
+    ::UNIT* pItem;
     if (pExcludeUnit == pContainerUnit) {
       return 0;
     }
     if (pContainerUnit->pInventory) {
       ::UNIT* pInvSlotItem;
       for (pInvSlotItem = D2Common::INVENTORY::Inventory::GetFirstItem(pContainerUnit->pInventory); pInvSlotItem; pInvSlotItem = D2Common::INVENTORY::Inventory::GetNextItem(pInvSlotItem)) {
-        pCarriedItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pInvSlotItem);
-        if (!pCarriedItem) {
+        pItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pInvSlotItem);
+        if (!pItem) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa5b);
           exit(-1);
         }
-        if (pCarriedItem == pUnit) {
+        if (pItem == pUnit) {
           return 1;
         }
       }
@@ -1535,12 +1535,12 @@ int16_t __fastcall GetPlayerUnitPartyId(::UNIT * pUnit) {
 
 // 1.14d mac: 000fc7c0
 ROOM * __fastcall FindRoom(int32_t nX, int32_t nY) {
-    ROOM* pRoom;
+    ROOM* pFindRoom;
     char szErrorMsg[512];
     ::UNIT* pControlUnit = pPlayerUnit;
     ROOM* pUnitRoom = 0;
     if (!nX && !nY) {
-      pRoom = 0;
+      pFindRoom = 0;
     } else {
       ROOM* pBetterRoom;
       if (pPlayerUnit) {
@@ -1551,15 +1551,15 @@ ROOM * __fastcall FindRoom(int32_t nX, int32_t nY) {
         }
       }
 
-      pRoom = D2Common::DUNGEON::Dungeon::FindRoomBySubtileCoordinates(GAME::Game::ghAct, nX, nY);
-      if (!pRoom) {
+      pFindRoom = D2Common::DUNGEON::Dungeon::FindRoomBySubtileCoordinates(GAME::Game::ghAct, nX, nY);
+      if (!pFindRoom) {
         Storm::Source::SSTR::SStrPrintf(szErrorMsg, sizeof(szErrorMsg), "Unable to find room for unit...  hControlUnit:%8x  hUnitRoom:%8x  ghAct:%8x  nX:%d  nY:%d", (uint32_t)(uintptr_t)pControlUnit, (uint32_t)(uintptr_t)pUnitRoom, (uint32_t)(uintptr_t)GAME::Game::ghAct, nX, nY);
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13c);
         exit(-1);
       }
     }
 
-    return pRoom;
+    return pFindRoom;
 }
 
 // Client-side teleport/warp of a unit to (nX,nY). Clears selection if moving the local player, finds the destination room, and validates the unit is alive and not in a death/kick anim. For the local player it also handles cross-room perspective (GetNoPer -> SetPerspectiveCapable), act-palette reload when crossing into a level with a different Pal, dungeon pop updates, and optional warp-fade timer (bWarpFade, skipped if current skill has flag 0x40). Snaps to a free collision-valid coordinate via GetFreeCoordinatesWithNeighboorRooms, refreshes the automap, clears weather particles for the player, and sends an idle-player message. Halts via Fog::ErrorManager on invalid path/room/collision states.
@@ -2550,7 +2550,7 @@ uint32_t __fastcall HitTestScreen(::UNIT * pUnit, int32_t nClickX, int32_t nClic
     int nClassId = UnitGetClass(pUnit);
     UNIT_TYPE eUnitType = UnitGetType(pUnit);
     D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\UNIT\\CUnit.cpp", 0x6ed);
-    D2ObjectsTxt* pObjectTxt = nullptr;
+    D2ObjectsTxt* pObjectData = nullptr;
     int32_t nScreenX = D2Common::Units::GetScreenX(pUnit);
     int32_t nScreenY = D2Common::Units::GetScreenY(pUnit);
     switch (eUnitType) {
@@ -2578,8 +2578,8 @@ uint32_t __fastcall HitTestScreen(::UNIT * pUnit, int32_t nClickX, int32_t nClic
         }
         break;
       case UNIT_OBJECT:
-        pObjectTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(nClassId);
-        if (!Engine::Gfx::IsUnitInsideBounds(pUnit, nScreenX, nScreenY, nClickX, nClickY) && !pObjectTxt->IsDoor && !pObjectTxt->CollisionSubst) {
+        pObjectData = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(nClassId);
+        if (!Engine::Gfx::IsUnitInsideBounds(pUnit, nScreenX, nScreenY, nClickX, nClickY) && !pObjectData->IsDoor && !pObjectData->CollisionSubst) {
           return 0;
         }
         break;
@@ -2595,18 +2595,18 @@ uint32_t __fastcall HitTestScreen(::UNIT * pUnit, int32_t nClickX, int32_t nClic
     int bAllPieces = 0;
     switch (eUnitType) {
       case UNIT_OBJECT:
-        if (!pObjectTxt) {
+        if (!pObjectData) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x741);
           exit(-1);
         }
-        if (pObjectTxt->IsDoor) {
+        if (pObjectData->IsDoor) {
           if (UnitGetMode(pUnit) == Walk || UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::GetHit || UnitGetMode(pUnit) == TownNeutral) {
-            return sIsClickInSpriteBounds(nClickY, pUnit, pObjectTxt, nClickX);
+            return sIsClickInSpriteBounds(nClickY, pUnit, pObjectData, nClickX);
           }
-        } else if (pObjectTxt->CollisionSubst) {
-          return sIsClickInSpriteBounds(nClickY, pUnit, pObjectTxt, nClickX);
+        } else if (pObjectData->CollisionSubst) {
+          return sIsClickInSpriteBounds(nClickY, pUnit, pObjectData, nClickX);
         }
-        if (pObjectTxt->TotalPieces > 1) {
+        if (pObjectData->TotalPieces > 1) {
           bAllPieces = 1;
         }
         break;

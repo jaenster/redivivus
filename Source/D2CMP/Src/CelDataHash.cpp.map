@@ -223,7 +223,7 @@
           "EDX:4"
         ],
         [
-          "pEntry",
+          "pElement",
           "Stack[0x4]:4"
         ]
       ]

@@ -385,7 +385,7 @@
           "Stack[0x4]:4"
         ],
         [
-          "nSoundIndex",
+          "eStatus",
           "EAX:4"
         ]
       ]
@@ -863,7 +863,7 @@
           "ECX:4"
         ],
         [
-          "pUnderMouse",
+          "pMouse",
           "EDX:4"
         ]
       ]

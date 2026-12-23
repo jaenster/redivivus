@@ -2039,19 +2039,19 @@ void __fastcall PopulateRoomObjects(::SGAMEDATA * pGame, ROOM * pRoom) {
     // Static local variables (originally global data)
     static uint8_t gbObjectPopulateInitialized = 0x2; D2_STATIC_GUARD(gbObjectPopulateInitialized, "D2Game::Objects::PopulateRoomObjects::gbObjectPopulateInitialized");
 
-    D2LevelsTxt* pLevelsTxt = D2Common::DATATBLS::LvlTbls::LevelsGetLine(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom));
-    if (!pLevelsTxt) {
+    D2LevelsTxt* pLevelData = D2Common::DATATBLS::LvlTbls::LevelsGetLine(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom));
+    if (!pLevelData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xbec);
       exit(-1);
     }
 
-    if (!sPopulateRoomSpecialObjects(pGame, pLevelsTxt, pRoom)) {
+    if (!sPopulateRoomSpecialObjects(pGame, pLevelData, pRoom)) {
       return;
     }
 
     D2SeedStrc* pRoomSeed = pRoom ? &pRoom->sSeed : nullptr;
-    for (int i = 0; i < (int)_countof(pLevelsTxt->ObjGrp); ++i) {
-      const int nObjGrpId = (uint8_t)pLevelsTxt->ObjGrp[i];
+    for (int i = 0; i < (int)_countof(pLevelData->ObjGrp); ++i) {
+      const int nObjGrpId = (uint8_t)pLevelData->ObjGrp[i];
       int nProbability = D2_SeedRoll(pRoomSeed) % 100;
 
       D2ObjectRngStrc* pObjRng = ObjectsRgn::GetObjectLevelRng(pGame, D2Common::DUNGEON::Dungeon::GetLevelIdFromPopulatedRoom(pRoom));
@@ -2060,7 +2060,7 @@ void __fastcall PopulateRoomObjects(::SGAMEDATA * pGame, ROOM * pRoom) {
         nProbability = 100;
       }
 
-      if (nObjGrpId && nProbability <= (uint8_t)pLevelsTxt->ObjPrb[i]) {
+      if (nObjGrpId && nProbability <= (uint8_t)pLevelData->ObjPrb[i]) {
         D2ObjGroupTxt* pObjGroupTxt = D2Common::DATATBLS::ObjectTbls::GetObjGroupTxtRecord(nObjGrpId);
         if (!pObjGroupTxt) {
           return;

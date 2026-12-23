@@ -78,15 +78,15 @@ D2MonsterAiStrc * __fastcall GetMonsterAI(::UNIT * pUnit) {
 }
 
 // 1.14d mac: 0028b940
-D2GameNpcStrc * __fastcall GetGameNpcbyClassId(::SGAMEDATA * pGame, int32_t nNpcClassId, int * pNpcIndex) {
+D2GameNpcStrc * __fastcall GetGameNpcbyClassId(::SGAMEDATA * pGame, int32_t mc, int * pNpcIndex) {
     D2GameNpcArrayStrc* pNpcArray = pGame->pNpcControl->pNpc;
     for (*pNpcIndex = 0; *pNpcIndex < 0x40; ++*pNpcIndex) {
-      if (pNpcArray->pNpc[*pNpcIndex].nMonStatsId == nNpcClassId) {
+      if (pNpcArray->pNpc[*pNpcIndex].nMonStatsId == mc) {
         return &pNpcArray->pNpc[*pNpcIndex];
       }
     }
 
-    if (!nNpcClassId) {
+    if (!mc) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x72);
       exit(-1);
     }

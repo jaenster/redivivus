@@ -27,46 +27,46 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2BitBufferStrc) == 0x14, "D2_NEW_A
 namespace D2Common::QuestRecord {
 
 // 1.14d mac: 00184ac7
-BOOL __stdcall GetQuestState(D2BitBufferStrc * pBitBuffer, eD2Quests nQuestId, eD2QuestState eQuestState) {
-    if (!pBitBuffer) {
+BOOL __stdcall GetQuestState(D2BitBufferStrc * pQuestRecord, eD2Quests nQuestId, eD2QuestState eQuestState) {
+    if (!pQuestRecord) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1f);
       exit(-1);
     }
 
-    BOOL bResult = Fog::BitBuffer::CheckBitAtOffset((char*)pBitBuffer->pBuffer, nQuestId * 0x10 + eQuestState);
+    BOOL bResult = Fog::BitBuffer::CheckBitAtOffset((char*)pQuestRecord->pBuffer, nQuestId * 0x10 + eQuestState);
     return (uint32_t)(bResult != 0);
 }
 
 // 1.14d mac: 00184b23
-void __stdcall SetQuestState(D2BitBufferStrc * pBitBuffer, eD2Quests nQuestId, eD2QuestState eQuestState) {
-    if (!pBitBuffer) {
+void __stdcall SetQuestState(D2BitBufferStrc * pQuestRecord, eD2Quests nQuestId, eD2QuestState eQuestState) {
+    if (!pQuestRecord) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x29);
       exit(-1);
     }
 
-    Fog::BitBuffer::SetBitAtOffset((char*)pBitBuffer->pBuffer, nQuestId * 0x10 + eQuestState);
+    Fog::BitBuffer::SetBitAtOffset((char*)pQuestRecord->pBuffer, nQuestId * 0x10 + eQuestState);
 }
 
 // 1.14d mac: 00184b77
-void __stdcall UnsetQuestState(D2BitBufferStrc * pBitBuffer, eD2Quests nQuestId, eD2QuestState eQuestState) {
-    if (!pBitBuffer) {
+void __stdcall UnsetQuestState(D2BitBufferStrc * pQuestRecord, eD2Quests nQuestId, eD2QuestState eQuestState) {
+    if (!pQuestRecord) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x34);
       exit(-1);
     }
 
-    Fog::BitBuffer::UnsetBitAtOffset((char*)pBitBuffer->pBuffer, nQuestId * 0x10 + eQuestState);
+    Fog::BitBuffer::UnsetBitAtOffset((char*)pQuestRecord->pBuffer, nQuestId * 0x10 + eQuestState);
 }
 
 // 1.14d mac: 00184bcb
-void __stdcall UnsetQuestStepStates(D2BitBufferStrc * pBitBuffer, eD2Quests nQuestId) {
-    if (!pBitBuffer) {
+void __stdcall UnsetQuestStepStates(D2BitBufferStrc * pQuestRecord, eD2Quests nQuestId) {
+    if (!pQuestRecord) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3e);
       exit(-1);
     }
 
     int iStep = 2;
     do {
-      Fog::BitBuffer::UnsetBitAtOffset((char*)pBitBuffer->pBuffer, nQuestId * 0x10 + iStep);
+      Fog::BitBuffer::UnsetBitAtOffset((char*)pQuestRecord->pBuffer, nQuestId * 0x10 + iStep);
       iStep++;
     } while (iStep <= 0xb);
 }

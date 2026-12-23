@@ -20,8 +20,8 @@ namespace D2Win::Forms {
 
 // Registers window message/command/key handler based on type. Type 0 = message handler (rejects 0x111/0x101/0x100), type 1 = command, type 2 = key up, type 3 = key down. Forwards to appropriate WND_Register* function.
 // 1.14d mac: 0004fa60
-void __fastcall RegisterWindowHandler(HWND hHandle, int32_t nHandlerType, int32_t nMessage, pfnSEvtHandler pCallback) {
-    if (!hHandle) {
+void __fastcall RegisterWindowHandler(HWND hWnd, int32_t nHandlerType, int32_t nMessage, pfnSEvtHandler pCallback) {
+    if (!hWnd) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13);
       exit(-1);
     }
@@ -40,24 +40,24 @@ void __fastcall RegisterWindowHandler(HWND hHandle, int32_t nHandlerType, int32_
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x19);
           exit(-1);
         }
-        Storm::WindowHandle::SMsgRegisterMessage(hHandle, nMessage, pCallback);
+        Storm::WindowHandle::SMsgRegisterMessage(hWnd, nMessage, pCallback);
         return;
       case 1:
-        Storm::WindowHandle::SMsgRegisterCommand(hHandle, nMessage, pCallback);
+        Storm::WindowHandle::SMsgRegisterCommand(hWnd, nMessage, pCallback);
         return;
       case 2:
-        Storm::WindowHandle::SMsgRegisterKeyUp(hHandle, nMessage, pCallback);
+        Storm::WindowHandle::SMsgRegisterKeyUp(hWnd, nMessage, pCallback);
         return;
       case 3:
-        Storm::WindowHandle::SMsgRegisterKeyDown(hHandle, nMessage, pCallback);
+        Storm::WindowHandle::SMsgRegisterKeyDown(hWnd, nMessage, pCallback);
         return;
     }
 }
 
 // Unregisters window message/command/key handler. Type 0 = message (rejects 0x111/0x101/0x100), type 1 = command, type 2 = key up, type 3 = key down. Forwards to appropriate WND_Unregister* function.
 // 1.14d mac: 0004fb84
-void __fastcall UnregisterWindowHandler(HWND hHandle, int32_t nHandlerType, uint32_t nMessage, pfnSEvtHandler pCallback) {
-    if (!hHandle) {
+void __fastcall UnregisterWindowHandler(HWND hWnd, int32_t nHandlerType, uint32_t nMessage, pfnSEvtHandler pCallback) {
+    if (!hWnd) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x30);
       exit(-1);
     }
@@ -76,43 +76,43 @@ void __fastcall UnregisterWindowHandler(HWND hHandle, int32_t nHandlerType, uint
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x36);
           exit(-1);
         }
-        Storm::WindowHandle::SMsgUnregisterMessage(hHandle, nMessage, pCallback);
+        Storm::WindowHandle::SMsgUnregisterMessage(hWnd, nMessage, pCallback);
         return;
       case 1:
-        Storm::WindowHandle::SMsgUnregisterCommand(hHandle, nMessage, pCallback);
+        Storm::WindowHandle::SMsgUnregisterCommand(hWnd, nMessage, pCallback);
         return;
       case 2:
-        Storm::WindowHandle::SMsgUnregisterKeyUp(hHandle, nMessage, pCallback);
+        Storm::WindowHandle::SMsgUnregisterKeyUp(hWnd, nMessage, pCallback);
         return;
       case 3:
-        Storm::WindowHandle::SMsgUnregisterKeyDown(hHandle, nMessage, pCallback);
+        Storm::WindowHandle::SMsgUnregisterKeyDown(hWnd, nMessage, pCallback);
         return;
     }
 }
 
 // Registers multiple window handlers from array. Each array entry contains {type, message, callback} triplet. Iterates array and calls RegisterWindowHandler for each entry.
 // 1.14d mac: 0004fca8
-void __fastcall RegisterWindowHandlerArray(HWND hHandle, D2WinWndHandlerStrc * pHandlerArray, int32_t nHandlerCount) {
-    if (!hHandle) {
+void __fastcall RegisterWindowHandlerArray(HWND hWnd, D2WinWndHandlerStrc * pHandlerArray, int32_t nHandlerCount) {
+    if (!hWnd) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4d);
       exit(-1);
     }
 
     for (uint32_t i = 0; i < (uint32_t)nHandlerCount; i++) {
-      RegisterWindowHandler(hHandle, pHandlerArray[i].nType, pHandlerArray[i].nMessage, (pfnSEvtHandler)pHandlerArray[i].pfnCallback);
+      RegisterWindowHandler(hWnd, pHandlerArray[i].nType, pHandlerArray[i].nMessage, (pfnSEvtHandler)pHandlerArray[i].pfnCallback);
     }
 }
 
 // Unregisters multiple window handlers from array. Iterates array and calls UnregisterWindowHandler for each {type, message, callback} triplet.
 // 1.14d mac: 0004fd14
-void __fastcall UnregisterWindowHandlerArray(HWND hHandle, D2WinWndHandlerStrc * pHandlerArray, int32_t nHandlerCount) {
-    if (!hHandle) {
+void __fastcall UnregisterWindowHandlerArray(HWND hWnd, D2WinWndHandlerStrc * pHandlerArray, int32_t nHandlerCount) {
+    if (!hWnd) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a);
       exit(-1);
     }
 
     for (uint32_t i = 0; i < (uint32_t)nHandlerCount; i++) {
-      UnregisterWindowHandler(hHandle, pHandlerArray[i].nType, pHandlerArray[i].nMessage, (pfnSEvtHandler)pHandlerArray[i].pfnCallback);
+      UnregisterWindowHandler(hWnd, pHandlerArray[i].nType, pHandlerArray[i].nMessage, (pfnSEvtHandler)pHandlerArray[i].pfnCallback);
     }
 }
 

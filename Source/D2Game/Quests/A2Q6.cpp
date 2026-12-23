@@ -1360,8 +1360,8 @@ void __fastcall OnStaffUsedInOrifice(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT
     }
 
     D2Common::Units::ChangeAnimMode(pUnit2, 1);
-    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit2);
-    if (!pRoom) {
+    ROOM* pRoomObject = D2Common::Units::UnitGetRoom(pUnit2);
+    if (!pRoomObject) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x686);
       exit(-1);
     }
@@ -1384,8 +1384,8 @@ void __fastcall OnStaffUsedInOrifice(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT
       nPosX = 0;
     }
 
-    ROOM* pPortalRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, nPosX - 0xd, nPosY + 3);
-    D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(pRoom, 0);
+    ROOM* pPortalRoom = D2Common::Collision::DungeonFindRoomGame(pRoomObject, nPosX - 0xd, nPosY + 3);
+    D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(pRoomObject, 0);
     if (!pPortalRoom) {
       return;
     }

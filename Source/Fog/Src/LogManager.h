@@ -58,7 +58,7 @@ BOOL __stdcall GetLoggerState();
 // so the parameter is void* - the specific type cannot be carried through the generic helper.
 void * __fastcall InitCriticalSection(void * pElement);
 extern "C" void LogFileWriteStringToFile(char * Format, ...);
-extern "C" void TraceToModuleLog(char * szModule, char * szFormatString, ...);
+extern "C" void TraceToModuleLog(char * szModule, char * format, ...);
 // Returns the current wall-clock second count in EAX (base seconds + elapsed ticks/1000). Takes no arguments: the former EBX parameter was a phantom propagated from AtomicExchange64's don't-care comparand.
 uint32_t GetHighResolutionTime();
 // Module-private: no other module references these
@@ -111,7 +111,7 @@ void EnqueueLogMessage(char * szText1, char * szText2, void * pData, uint32_t nD
 DWORD __stdcall LogWriterThreadProc(void * lpThreadParam);
 void __fastcall EnqueueFormattedLogMessage(char * szText, int32_t nPriority, int32_t bAppendNewline, char * szFormat, va_list vaArgs);
 void __stdcall StartLogWriterThread();
-void LogWithCategory(char * szText1, char * szText2, ...);
+void LogWithCategory(char * szText1, char * format, ...);
 void LogSimple(char * szText, ...);
 void LogWithCategoryVarArgs(char * szText1, char * szText2, ...);
 // Deletes the high-res timer critical section at 0x0075e880. Takes no arguments: the body pushes that address as a hard-coded constant and ends in a bare RET (a __stdcall with one dword arg would RET 4); the only caller, ExitAtExit at 0x00407f43, pushes nothing.

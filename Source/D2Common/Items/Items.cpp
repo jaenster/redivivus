@@ -854,13 +854,13 @@ uint8_t __stdcall GetItemsTxtRangeAdder(UNIT * pUnit) {
 }
 
 BOOL __stdcall ConfirmWClass(uint32_t nClassId, int32_t dwWClass) {
-    D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nClassId);
-    if (!pItemsTxt) {
+    D2ItemsTxt* pItemStats = DATATBLS::ItemTbls::ItemsGetLine(nClassId);
+    if (!pItemStats) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8eb);
       exit(-1);
     }
 
-    return (uint32_t)(pItemsTxt->dwWClass == dwWClass);
+    return (uint32_t)(pItemStats->dwWClass == dwWClass);
 }
 
 BOOL __stdcall HasWeaponClass(UNIT * pUnit, int32_t dwWClass) {
@@ -876,13 +876,13 @@ BOOL __stdcall HasWeaponClass(UNIT * pUnit, int32_t dwWClass) {
 
 // 1.14d mac: 001716c8
 BOOL __stdcall Getb2Handed(uint32_t nClassId) {
-    D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nClassId);
-    if (!pItemsTxt) {
+    D2ItemsTxt* pItemStats = DATATBLS::ItemTbls::ItemsGetLine(nClassId);
+    if (!pItemStats) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x906);
       exit(-1);
     }
 
-    return (uint32_t)pItemsTxt->b2Handed;
+    return (uint32_t)pItemStats->b2Handed;
 }
 
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
@@ -1017,15 +1017,15 @@ BOOL __stdcall InventoryCheckIfItemCanBeAutoBelted(D2InventoryStrc * pInventory,
 // 1.14d mac: 001719f6
 int32_t __stdcall IsUseable(UNIT * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
-      D2ItemsTxt* pItemsTxt;
+      D2ItemsTxt* pItemStats;
       int nClassId = UnitGetClass(pUnit);
-      pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nClassId);
-      if (!pItemsTxt) {
+      pItemStats = DATATBLS::ItemTbls::ItemsGetLine(nClassId);
+      if (!pItemStats) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9c4);
         exit(-1);
       }
 
-      return (uint32_t)pItemsTxt->bUseable;
+      return (uint32_t)pItemStats->bUseable;
     }
 
     return 0;
@@ -1287,13 +1287,13 @@ static int32_t __stdcall sCalcGamblePrice(int32_t nLevel, UNIT * pItem) {
 }
 
 int32_t __stdcall ItemsGetMaxStack(uint32_t nItemClassId) {
-    D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
-    if (!pItemsTxt) {
+    D2ItemsTxt* pItemStats = DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
+    if (!pItemStats) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd4f);
       exit(-1);
     }
 
-    return pItemsTxt->dwMaxStack;
+    return pItemStats->dwMaxStack;
 }
 
 // Returns max stack size (base from ItemsTxt + stat bonus), capped at 511. Halts if unit is null or not an item.
@@ -1319,13 +1319,13 @@ int __stdcall GetMaxStack(UNIT * pUnit) {
 
 // 1.14d mac: 00173d4b
 int32_t __stdcall GetSpawnStack(uint32_t nItemClassId) {
-    D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
-    if (!pItemsTxt) {
+    D2ItemsTxt* pItemStats = DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
+    if (!pItemStats) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd6c);
       exit(-1);
     }
 
-    return pItemsTxt->dwSpawnStack;
+    return pItemStats->dwSpawnStack;
 }
 
 // 1.14d mac: 00173d96
@@ -1350,13 +1350,13 @@ int32_t __stdcall GetItemsTxtSpawnStack(UNIT * pUnit) {
 
 // 1.14d mac: 00173e0b
 int32_t __stdcall GetMinStack(uint32_t nItemClassId) {
-    D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
-    if (!pItemsTxt) {
+    D2ItemsTxt* pItemStats = DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
+    if (!pItemStats) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd8a);
       exit(-1);
     }
 
-    return pItemsTxt->dwMinStack;
+    return pItemStats->dwMinStack;
 }
 
 // 1.14d mac: 00173e56
@@ -1637,13 +1637,13 @@ uint32_t __stdcall ITEMSIsA(UNIT * pUnit, eD2ItemTypes eItemType) {
 
 // 1.14d mac: 001747a7
 uint32_t __stdcall GetBitFieldAnd0x01(uint32_t nItemClassId) {
-    D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
-    if (!pItemsTxt) {
+    D2ItemsTxt* pItemStats = DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
+    if (!pItemStats) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1040);
       exit(-1);
     }
 
-    return pItemsTxt->dwBitfield1 & 1;
+    return pItemStats->dwBitfield1 & 1;
 }
 
 // 1.14d mac: 001747f5
@@ -2232,23 +2232,23 @@ int32_t __stdcall GetBonusManaBasedOnClass(UNIT * pPlayer, int32_t nValue) {
 }
 
 // 1.14d mac: 0017377c
-uint16_t __stdcall GetItemDataItemVersion(UNIT * pUnit) {
-    if (!pUnit) {
+uint16_t __stdcall GetItemDataItemVersion(UNIT * pControlUnit) {
+    if (!pControlUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1504);
       exit(-1);
     }
 
-    if (UnitGetType(pUnit) != UNIT_ITEM) {
+    if (UnitGetType(pControlUnit) != UNIT_ITEM) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1505);
       exit(-1);
     }
 
-    if (!pUnit->pUnitData.pUnitDataItem) {
+    if (!pControlUnit->pUnitData.pUnitDataItem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1507);
       exit(-1);
     }
 
-    return pUnit->pUnitData.pUnitDataItem->wItemVersion;
+    return pControlUnit->pUnitData.pUnitDataItem->wItemVersion;
 }
 
 // 1.14d mac: 00175e52
@@ -2702,16 +2702,16 @@ int32_t __stdcall GetTxtSetItemsSetIndex(UNIT * pUnit) {
 }
 
 // 1.14d mac: 0016ff60
-eD2ItemTypes __stdcall GetItemDataType(UNIT * pUnit) {
-    if (!pUnit) {
+eD2ItemTypes __stdcall GetItemDataType(UNIT * pItem) {
+    if (!pItem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x67d);
       exit(-1);
     }
-    if (GetTypeInline(pUnit) != UNIT_ITEM) {
+    if (GetTypeInline(pItem) != UNIT_ITEM) {
       return ITEMTYPE_None1;
     }
 
-    int nClassId = UnitGetClass(pUnit);
+    int nClassId = UnitGetClass(pItem);
     eD2ItemTypes eItemType = GetType(nClassId);
     return eItemType;
 }

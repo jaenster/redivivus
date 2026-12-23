@@ -882,32 +882,32 @@ void __stdcall SetDirectionAndNewDirection(D2DynamicPathStrc * pDynamicPath, uin
 }
 
 // 1.14d mac: 00180cce
-int32_t __stdcall GetXPos(D2DynamicPathStrc * pDynamicPath) {
-    if (!pDynamicPath) {
+int32_t __stdcall GetXPos(D2DynamicPathStrc * pPath) {
+    if (!pPath) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x692);
       exit(-1);
     }
 
-    return (uint32_t)(uint16_t)pDynamicPath->Coords.tSubtile.nPosX;
+    return (uint32_t)(uint16_t)pPath->Coords.tSubtile.nPosX;
 }
 
 // 1.14d mac: 00180d0d
-int32_t __stdcall GetYPos(D2DynamicPathStrc * pDynamicPath) {
-    if (!pDynamicPath) {
+int32_t __stdcall GetYPos(D2DynamicPathStrc * pPath) {
+    if (!pPath) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x69d);
       exit(-1);
     }
 
-    return (uint32_t)pDynamicPath->Coords.tSubtile.nPosY;
+    return (uint32_t)pPath->Coords.tSubtile.nPosY;
 }
 
-int32_t __stdcall GetPrecisionX(D2DynamicPathStrc * pDynamicPath) {
-    if (!pDynamicPath) {
+int32_t __stdcall GetPrecisionX(D2DynamicPathStrc * pPath) {
+    if (!pPath) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 1704);
       exit(-1);
     }
 
-    return pDynamicPath->Coords.tFixed.x;
+    return pPath->Coords.tFixed.x;
 }
 
 int32_t __stdcall GetPrecisionY(D2DynamicPathStrc * pDynamicPath) {

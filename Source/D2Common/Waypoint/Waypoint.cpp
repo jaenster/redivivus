@@ -189,8 +189,8 @@ BOOL __stdcall FindWaypointIdByLevelId(eD2LevelId eLevel, int16_t * pWaypointId)
 }
 
 // 1.14d mac: 00193ba4
-uint32_t __stdcall CheckWaypoint(D2WaypointStrc * pWaypoint, uint16_t nWaypointId) {
-    if (!pWaypoint) {
+uint32_t __stdcall CheckWaypoint(D2WaypointStrc * pHistory, uint16_t nWaypointId) {
+    if (!pHistory) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdd);
       exit(-1);
     } else if (nWaypointsBitMasksSize != 0x70) {
@@ -202,13 +202,13 @@ uint32_t __stdcall CheckWaypoint(D2WaypointStrc * pWaypoint, uint16_t nWaypointI
         exit(-1);
       }
 
-      return (uint32_t)(pWaypoint->aWaypointBits[aaWaypointsBitMasks[nWaypointId][0] - 1] & aaWaypointsBitMasks[nWaypointId][1]);
+      return (uint32_t)(pHistory->aWaypointBits[aaWaypointsBitMasks[nWaypointId][0] - 1] & aaWaypointsBitMasks[nWaypointId][1]);
     }
 }
 
 // 1.14d mac: 00193c28
-void __stdcall EnableWaypoint(D2WaypointStrc * pWaypoint, uint16_t nWaypointId) {
-    if (!pWaypoint) {
+void __stdcall EnableWaypoint(D2WaypointStrc * pHistory, uint16_t nWaypointId) {
+    if (!pHistory) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xed);
       exit(-1);
     } else if (nWaypointsBitMasksSize != 0x70) {
@@ -220,7 +220,7 @@ void __stdcall EnableWaypoint(D2WaypointStrc * pWaypoint, uint16_t nWaypointId) 
         exit(-1);
       }
 
-      pWaypoint->aWaypointBits[aaWaypointsBitMasks[nWaypointId][0] - 1] |= aaWaypointsBitMasks[nWaypointId][1];
+      pHistory->aWaypointBits[aaWaypointsBitMasks[nWaypointId][0] - 1] |= aaWaypointsBitMasks[nWaypointId][1];
       return;
     }
 }

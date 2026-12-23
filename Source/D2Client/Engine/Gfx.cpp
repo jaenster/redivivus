@@ -916,13 +916,13 @@ static uint8_t * __stdcall sLoadCompositCof(uint8_t * * pnOutCofData, uint32_t n
     }
 
     if (sFindOrEvictGfxInfoEntry(nWeaponParam, (D2GfxInfoUnkStrc**)&pnOutCofData, pnOutCofData, pUnit, nAnimMode)) {
-      D2GfxInfoUnkStrc* pNewEntry = D2_NEW_AT(D2GfxInfoUnkStrc, ".\\ENGINE\\Gfx.cpp", 0x434);
-      if (!pNewEntry) {
+      D2GfxInfoUnkStrc* pUnitCofNode = D2_NEW_AT(D2GfxInfoUnkStrc, ".\\ENGINE\\Gfx.cpp", 0x434);
+      if (!pUnitCofNode) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x435);
         exit(-1);
       }
 
-      memset(pNewEntry, 0, sizeof(*pNewEntry));
+      memset(pUnitCofNode, 0, sizeof(*pUnitCofNode));
 
       D2CofCacheStrc* pCofCache = Source::ClientEngine::GetEffectiveUnitType(pUnit) == UNIT_PLAYER ? &gPlayerCofCache : &gMonsterCofCache;
       D2CofTextureCacheEntryStrc* pCofEntry = (D2CofTextureCacheEntryStrc*)FindTextureInCache(pCofCache, szCofPath);
@@ -933,13 +933,13 @@ static uint8_t * __stdcall sLoadCompositCof(uint8_t * * pnOutCofData, uint32_t n
         }
       }
 
-      pNewEntry->nAnimMode = nAnimMode;
+      pUnitCofNode->nAnimMode = nAnimMode;
       // codegen-chosen: the store goes through a reference, which keeps it ahead of the next one
-      int& nEntryWeaponParam = pNewEntry->nWeaponParam;
+      int& nEntryWeaponParam = pUnitCofNode->nWeaponParam;
       nEntryWeaponParam = nWeaponParam;
-      pNewEntry->pCofDataArray = pCofEntry;
-      pNewEntry->pNext = pGfxInfo->pGfxInfoUnk;
-      pGfxInfo->pGfxInfoUnk = pNewEntry;
+      pUnitCofNode->pCofDataArray = pCofEntry;
+      pUnitCofNode->pNext = pGfxInfo->pGfxInfoUnk;
+      pGfxInfo->pGfxInfoUnk = pUnitCofNode;
     }
 
     return GetGfxInfoCofData(pUnit, nAnimMode);
@@ -1001,13 +1001,13 @@ static uint32_t sLoadObjectModeCof(::UNIT * pUnit, uint32_t nComponent) {
     nClassId = GetClassIdInline(pUnit);
     nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\ENGINE\\Gfx.cpp", 0x4be);
-    D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(nClassId);
-    if (!pObjectsTxt) {
+    D2ObjectsTxt* pStats = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(nClassId);
+    if (!pStats) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4c2);
       exit(-1);
     }
 
-    if (pObjectsTxt->Mode[nComponent] == 1) {
+    if (pStats->Mode[nComponent] == 1) {
       if (GfxUtil::GetGfxInfoComponent(pUnit, nComponent)) {
         return 0;
       }
@@ -1390,31 +1390,31 @@ void __fastcall RemoveAllOverlays(::UNIT * pUnit) {
     }
 }
 
-void __fastcall SetCofDataFlags(D2GfxInfoStrc * pGfxInfo, DWORD dwCofDataFlags) {
-    if (!pGfxInfo) {
+void __fastcall SetCofDataFlags(D2GfxInfoStrc * pInfo, DWORD dwCofDataFlags) {
+    if (!pInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xce4);
       exit(-1);
     }
 
-    pGfxInfo->dwCofDataFlags = dwCofDataFlags;
+    pInfo->dwCofDataFlags = dwCofDataFlags;
 }
 
-int32_t __fastcall GetCofDataFlags(D2GfxInfoStrc * pGfxInfo) {
-    if (!pGfxInfo) {
+int32_t __fastcall GetCofDataFlags(D2GfxInfoStrc * pInfo) {
+    if (!pInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcf1);
       exit(-1);
     }
 
-    return pGfxInfo->dwCofDataFlags;
+    return pInfo->dwCofDataFlags;
 }
 
-void __fastcall SetPalShiftIndex(D2GfxInfoStrc * pGfxInfo, int32_t nPalShiftIndex) {
-    if (!pGfxInfo) {
+void __fastcall SetPalShiftIndex(D2GfxInfoStrc * pInfo, int32_t nPalShiftIndex) {
+    if (!pInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcfd);
       exit(-1);
     }
 
-    pGfxInfo->nPalShiftIndex = nPalShiftIndex;
+    pInfo->nPalShiftIndex = nPalShiftIndex;
 }
 
 int32_t __fastcall GetPalShiftIndex(D2GfxInfoStrc * pGfxInfo) {
@@ -2634,8 +2634,8 @@ static BOOL __stdcall sDrawUnitComponents(int32_t nWorldX, uint32_t nLightColor,
     uint32_t nFrame;
     int nFrameCount;
     GfxUtil::CalcDirectionAndFrame(pUnit, eUnitType, nClassId, nSeqMode, &nDirection, &nFrame, &nFrameCount, (uint32_t)pCofIdentity[2], 1);
-    uint8_t* pCofLayerData = GfxUtil::GetCofLayerData(pCofData, nFrame, nFrameMetricX);
-    if (!pCofLayerData) {
+    uint8_t* lpbCompByte = GfxUtil::GetCofLayerData(pCofData, nFrame, nFrameMetricX);
+    if (!lpbCompByte) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x58e);
       exit(-1);
     }
@@ -2655,7 +2655,7 @@ static BOOL __stdcall sDrawUnitComponents(int32_t nWorldX, uint32_t nLightColor,
     }
 
     for (int nLayerIdx = 0; nLayerIdx < *pCofIdentity; nLayerIdx++) {
-      int nComponent = pCofLayerData[nLayerIdx];
+      int nComponent = lpbCompByte[nLayerIdx];
       D2GamePalShiftGreenBloodStrc* pPalette = pPalShift;
       if (nComponent == 0xf) {
         pPalette = nullptr;

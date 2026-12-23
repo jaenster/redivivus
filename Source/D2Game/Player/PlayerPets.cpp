@@ -269,15 +269,15 @@ void __fastcall FreePets(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     int nPetTypeIndex;
     int nTxtPetTypeSize;
     D2UnitDataPlayerPetsStrc* pMemoryToFree;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-    if (!pPlayerData) {
+    D2UnitDataPlayerStrc* pInfo = D2Common::Units::GetPlayerData(pUnit);
+    if (!pInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x14f);
       exit(-1);
     }
 
     {
       D2PetListStrc* pPetList;
-      pMemoryToFree = pPlayerData->pPets;
+      pMemoryToFree = pInfo->pPets;
       if (!pMemoryToFree) {
         return;
       }
@@ -300,18 +300,18 @@ void __fastcall FreePets(::SGAMEDATA * pGame, ::UNIT * pUnit) {
 
       D2_FREE_POOL_AT(pGame->pMemoryPool, pMemoryToFree->pPetList, ".\\PLAYER\\PlayerPets.cpp", 0x161);
       D2_FREE_POOL_AT(pGame->pMemoryPool, pMemoryToFree, ".\\PLAYER\\PlayerPets.cpp", 0x162);
-      pPlayerData->pPets = 0;
+      pInfo->pPets = 0;
       return;
     }
 }
 
 static int32_t sGetPetUidByIndex(int32_t nIndex, ::UNIT * pUnit) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-    if (!pPlayerData) {
+    D2UnitDataPlayerStrc* pInfo = D2Common::Units::GetPlayerData(pUnit);
+    if (!pInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x171);
       exit(-1);
     }
-    if (!pPlayerData->pPets) {
+    if (!pInfo->pPets) {
       return -1;
     }
     if (nIndex < 0) {
@@ -321,7 +321,7 @@ static int32_t sGetPetUidByIndex(int32_t nIndex, ::UNIT * pUnit) {
       return -1;
     }
 
-    D2PetListStrc* pPetListEntry = pPlayerData->pPets->pPetList + nIndex;
+    D2PetListStrc* pPetListEntry = pInfo->pPets->pPetList + nIndex;
     if (!pPetListEntry) {
       return -1;
     }
@@ -429,12 +429,12 @@ void __fastcall PetsUpdatePetData(::UNIT * pUnit, ePetType nPetType, int32_t nTa
 int32_t __fastcall GetOwnersPetType(::UNIT * pUnit, int32_t nUnitGUID) {
     D2PetStrc* pPetListHead;
     D2PetStrc* pPetEntry;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-    if (!pPlayerData) {
+    D2UnitDataPlayerStrc* pInfo = D2Common::Units::GetPlayerData(pUnit);
+    if (!pInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3dc);
       exit(-1);
     }
-    if (!pPlayerData->pPets) {
+    if (!pInfo->pPets) {
       return 0;
     }
 
@@ -446,7 +446,7 @@ int32_t __fastcall GetOwnersPetType(::UNIT * pUnit, int32_t nUnitGUID) {
 
     do {
       if (i >= 0 && i < nPetTypeSize) {
-        pPetListHead = (D2PetStrc*)&pPlayerData->pPets->pPetList[i].pPets;
+        pPetListHead = (D2PetStrc*)&pInfo->pPets->pPetList[i].pPets;
         if (pPetListHead) {
           for (pPetEntry = *(D2PetStrc**)pPetListHead; pPetEntry; pPetEntry = pPetEntry->pNext) {
             if (pPetEntry->nPetGUID == nUnitGUID) {
@@ -465,13 +465,13 @@ int32_t __fastcall GetOwnersPetType(::UNIT * pUnit, int32_t nUnitGUID) {
 // Searches the owner player's pet list for a pet whose GUID matches pPetUnit, clears its active flag, captures its class ID / seed / name ID / pet-type index, then calls SUnit::IterateAllUnits with SummonAndAssign to re-spawn it. Returns 1 if the pet was found and a resummon was triggered, 0 if pPetUnit is not in the pet list or the player has no pet data.
 // 1.14d mac: 001fa04a
 BOOL __fastcall PetsResummonPetByUnit(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pPetUnit) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-    if (!pPlayerData) {
+    D2UnitDataPlayerStrc* pInfo = D2Common::Units::GetPlayerData(pUnit);
+    if (!pInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x402);
       exit(-1);
     }
 
-    D2UnitDataPlayerPetsStrc* pPlayerPets = pPlayerData->pPets;
+    D2UnitDataPlayerPetsStrc* pPlayerPets = pInfo->pPets;
     if (!pPlayerPets) {
       return 0;
     }
@@ -508,12 +508,12 @@ BOOL __fastcall PetsResummonPetByUnit(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNI
 D2PetDataStrc * __fastcall GetPlayersPetData(::UNIT * pUnit, int32_t nPetGUID) {
     D2PetListStrc* pPetList;
     D2PetStrc* pPet;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-    if (!pPlayerData) {
+    D2UnitDataPlayerStrc* pInfo = D2Common::Units::GetPlayerData(pUnit);
+    if (!pInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x435);
       exit(-1);
     }
-    if (!pPlayerData->pPets) {
+    if (!pInfo->pPets) {
       return nullptr;
     }
 
@@ -525,7 +525,7 @@ D2PetDataStrc * __fastcall GetPlayersPetData(::UNIT * pUnit, int32_t nPetGUID) {
 
     do {
       if (nPetTypeIdx >= 0 && nPetTypeIdx < nPetTypeSize) {
-        pPetList = &pPlayerData->pPets->pPetList[nPetTypeIdx];
+        pPetList = &pInfo->pPets->pPetList[nPetTypeIdx];
         if (pPetList) {
           for (pPet = pPetList->pPets; pPet; pPet = pPet->pNext) {
             if (pPet->nPetGUID == nPetGUID) {
@@ -785,13 +785,13 @@ BOOL __fastcall PetsHasMercenary(::SGAMEDATA * pGame, ::UNIT * pUnit) {
 void __fastcall RemovePetByGuidAndNotify(::SGAMEDATA * pGame, ::UNIT * pPlayer, DWORD nPetGUID, BOOL bKillHandler) {
     DWORD nIterArgs[7];
     int32_t nErrLine;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pPlayer);
-    if (!pPlayerData) {
+    D2UnitDataPlayerStrc* pInfo = D2Common::Units::GetPlayerData(pPlayer);
+    if (!pInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x276);
       exit(-1);
     }
 
-    D2UnitDataPlayerPetsStrc* pPets = pPlayerData->pPets;
+    D2UnitDataPlayerPetsStrc* pPets = pInfo->pPets;
     if (!pPets) {
       return;
     }
@@ -824,8 +824,8 @@ void __fastcall ServerUnitRemovePetFromUnit(::SGAMEDATA * pGame, ::UNIT * pUnit,
     DWORD nPetGUID;
     DWORD nIterArgs[7];
     D2PetStrc* pPetNode;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-    if (!pPlayerData) {
+    D2UnitDataPlayerStrc* pInfo = D2Common::Units::GetPlayerData(pUnit);
+    if (!pInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2a0);
       exit(-1);
     }
@@ -835,7 +835,7 @@ void __fastcall ServerUnitRemovePetFromUnit(::SGAMEDATA * pGame, ::UNIT * pUnit,
       nPetGUID = UnitGetId(pPet);
     }
 
-    D2UnitDataPlayerPetsStrc* pPets = pPlayerData->pPets;
+    D2UnitDataPlayerPetsStrc* pPets = pInfo->pPets;
     if (!pPets) {
       return;
     }
@@ -869,8 +869,8 @@ BOOL __fastcall PetsHandleDeadPet(::SGAMEDATA * pGame, ::UNIT * pPlayer, ::UNIT 
     DWORD nPetGUID;
     int32_t nErrLine;
     D2PetStrc* pPetNode;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pPlayer);
-    if (!pPlayerData) {
+    D2UnitDataPlayerStrc* pInfo = D2Common::Units::GetPlayerData(pPlayer);
+    if (!pInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2d3);
       exit(-1);
     }
@@ -880,7 +880,7 @@ BOOL __fastcall PetsHandleDeadPet(::SGAMEDATA * pGame, ::UNIT * pPlayer, ::UNIT 
       nPetGUID = UnitGetId(pPet);
     }
 
-    D2UnitDataPlayerPetsStrc* pPets = pPlayerData->pPets;
+    D2UnitDataPlayerPetsStrc* pPets = pInfo->pPets;
     if (!pPets) {
       return 0;
     }
@@ -1124,13 +1124,13 @@ static void __stdcall sRemoveConflictingPetsByGroup(ePetType nPetType, ::SGAMEDA
 }
 
 void __fastcall PetsSetMaxAndTrimExcess(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nIndex, int32_t nBaseMax) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-    if (!pPlayerData) {
+    D2UnitDataPlayerStrc* pInfo = D2Common::Units::GetPlayerData(pUnit);
+    if (!pInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x200);
       exit(-1);
     }
 
-    D2PetListStrc* pPetListEntry = (nIndex != 1 || nBaseMax == 1) && pPlayerData->pPets && nIndex >= 0 && nIndex < D2Common::ITEMS::Items::sgptDataTable->nPetTypes ? pPlayerData->pPets->pPetList + nIndex : nullptr;
+    D2PetListStrc* pPetListEntry = (nIndex != 1 || nBaseMax == 1) && pInfo->pPets && nIndex >= 0 && nIndex < D2Common::ITEMS::Items::sgptDataTable->nPetTypes ? pInfo->pPets->pPetList + nIndex : nullptr;
     if (!pPetListEntry) {
       return;
     }
@@ -1235,18 +1235,18 @@ void __fastcall PetsResetAllPetLimitsToBase(::SGAMEDATA * pGame, ::UNIT * pUnit)
 // @sourcefile .\PLAYER\PlayerPets.cpp
 // 1.14d mac: 001f8d6f
 void __fastcall AllocPets(::SGAMEDATA * pGame, ::UNIT * pUnit) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-    if (!pPlayerData) {
+    D2UnitDataPlayerStrc* pInfo = D2Common::Units::GetPlayerData(pUnit);
+    if (!pInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9a);
       exit(-1);
     }
-    if (pPlayerData->pPets) {
+    if (pInfo->pPets) {
       FreePets(pGame, pUnit);
     }
 
     D2UnitDataPlayerPetsStrc* pNewPets = D2_NEW_POOL_AT(pGame->pMemoryPool, D2UnitDataPlayerPetsStrc, ".\\PLAYER\\PlayerPets.cpp", 0xa2);
     pNewPets->pPetList = 0;
-    pPlayerData->pPets = pNewPets;
+    pInfo->pPets = pNewPets;
     D2PetListStrc* pPet = (D2PetListStrc*)D2_ALLOC_POOL_AT(pGame->pMemoryPool, D2Common::ITEMS::Items::sgptDataTable->nPetTypes * sizeof(D2PetListStrc), ".\\PLAYER\\PlayerPets.cpp", 0xa6);
     pNewPets->pPetList = pPet;
     memset(pPet, 0, D2Common::ITEMS::Items::sgptDataTable->nPetTypes * sizeof(D2PetListStrc));
@@ -1259,15 +1259,15 @@ void __fastcall PetsFreeAllPetsByType(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2PetListStrc* pPetList;
     int nPetTypeIdx;
     D2UnitDataPlayerPetsStrc* pPets;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-    if (!pPlayerData) {
+    D2UnitDataPlayerStrc* pInfo = D2Common::Units::GetPlayerData(pUnit);
+    if (!pInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x12f);
       exit(-1);
     }
 
     {
       int nPetTypeSize;
-      pPets = pPlayerData->pPets;
+      pPets = pInfo->pPets;
       if (!pPets) {
         return;
       }
@@ -1386,23 +1386,23 @@ void __fastcall SkillResummonPet(::SGAMEDATA * pGame, ::UNIT * pOwner, ::UNIT * 
     }
 }
 
-// Re-summons a pet of nPetType for pPlayer, replacing the existing pPet. Validates player data and pet list bounds, calls KillPetOnRecast to despawn the old pet, then iterates all units via IterateAllUnits/SummonAndAssign to spawn and register the new minion with the saved seed/nameId/type arguments from pPetArgs. Aborts with a fatal error if pPlayerData is null.
+// Re-summons a pet of nPetType for pPlayer, replacing the existing pPet. Validates player data and pet list bounds, calls KillPetOnRecast to despawn the old pet, then iterates all units via IterateAllUnits/SummonAndAssign to spawn and register the new minion with the saved seed/nameId/type arguments from pPetArgs. Aborts with a fatal error if pInfo is null.
 // 1.14d mac: 001f9f23
 void __fastcall RecastPetAndAssign(::SGAMEDATA * pGame, ::UNIT * pPlayer, ::UNIT * pPet, int32_t nPetType, D2PetDataStrc * pPetArgs) {
     BOOL bRecastOk;
     D2PetDataStrc sPetData;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pPlayer);
-    if (!pPlayerData) {
+    D2UnitDataPlayerStrc* pInfo = D2Common::Units::GetPlayerData(pPlayer);
+    if (!pInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3b5);
       exit(-1);
     }
 
     D2PetListStrc* pPetList;
-    if (!(pPlayerData->pPets && nPetType >= 0 && nPetType < D2Common::ITEMS::Items::sgptDataTable->nPetTypes)) {
+    if (!(pInfo->pPets && nPetType >= 0 && nPetType < D2Common::ITEMS::Items::sgptDataTable->nPetTypes)) {
       return;
     }
 
-    pPetList = pPlayerData->pPets->pPetList + nPetType;
+    pPetList = pInfo->pPets->pPetList + nPetType;
     if (!pPetList) {
       return;
     }

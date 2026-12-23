@@ -290,12 +290,12 @@ void __thiscall DrawFloorTile(D2DrawFloorStrc * pFloor, D2DrlgTileDataStrc * pTi
       return;
     }
 
-    RECT* pExtendedView = &pFloor->pGameView->rcExtendedView;
-    if (!pExtendedView) {
+    RECT* pRect = &pFloor->pGameView->rcExtendedView;
+    if (!pRect) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x76);
       exit(-1);
     }
-    if (nScreenX < pExtendedView->left || nScreenX >= pExtendedView->right || nScreenY < pExtendedView->top || nScreenY >= pExtendedView->bottom) {
+    if (nScreenX < pRect->left || nScreenX >= pRect->right || nScreenY < pRect->top || nScreenY >= pRect->bottom) {
       return;
     }
 
@@ -551,13 +551,13 @@ void __fastcall DRoofDraw(TVIEWDATA * pGameView) {
           D2TileLibraryEntryStrc* pTile = pRoofEntry->pTileLibraryEntry;
           int nScreenX = pRoofEntry->nScreenX + nOffsetX;
           int nScreenY = pRoofEntry->nScreenY - pTile->nRoofHeight + nOffsetY;
-          tagRECT* pViewRect = &pGameView->rcExtendedView;
-          if (!pViewRect) {
+          tagRECT* pRect = &pGameView->rcExtendedView;
+          if (!pRect) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x76);
             exit(-1);
           }
 
-          if (nScreenX < pViewRect->left || nScreenX >= pViewRect->right || nScreenY < pViewRect->top || nScreenY >= pViewRect->bottom) {
+          if (nScreenX < pRect->left || nScreenX >= pRect->right || nScreenY < pRect->top || nScreenY >= pRect->bottom) {
             continue;
           }
 

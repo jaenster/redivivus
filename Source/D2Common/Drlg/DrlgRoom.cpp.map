@@ -1188,7 +1188,7 @@
       "dh": "1dc7ba6f",
       "paramStorage": [
         [
-          "pRoomEx",
+          "pRoom",
           "ECX:4"
         ]
       ]
@@ -1216,7 +1216,7 @@
       "dh": "d1c218f8",
       "paramStorage": [
         [
-          "pRoomEx",
+          "pRoom",
           "ECX:4"
         ]
       ]

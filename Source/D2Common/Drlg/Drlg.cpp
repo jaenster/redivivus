@@ -632,48 +632,48 @@ void __fastcall GetMinAndMaxCoordinatesFromLevel(DRLG_LEVEL * pLevel, int * pOut
 
 // Adjusts all RoomEx world positions in a level to match the level's own world position. Called by GenerateLevel after rooms are placed. Asserts level and rooms exist, and that room extents fit within level size.
 // 1.14d mac: 0014d159
-void __fastcall AdjustRoomCoordinates(DRLG_LEVEL * pLevel) {
+void __fastcall AdjustRoomCoordinates(DRLG_LEVEL * pDrlgLevel) {
     int nMinY;
     int nMaxY;
     int nMinX;
     int nMaxX;
-    if (!pLevel) {
+    if (!pDrlgLevel) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2e3);
       exit(-1);
     }
 
-    DRLG_ROOM* pRoomEx = pLevel->ptRoomFirst;
+    DRLG_ROOM* pRoomEx = pDrlgLevel->ptRoomFirst;
     if (!pRoomEx) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2e4);
       exit(-1);
     }
 
-    GetMinAndMaxCoordinatesFromLevel(pLevel, &nMinX, &nMinY, &nMaxX, &nMaxY);
+    GetMinAndMaxCoordinatesFromLevel(pDrlgLevel, &nMinX, &nMinY, &nMaxX, &nMaxY);
     DRLG_ROOM* pCurrent = pRoomEx;
-    if (pLevel->sCoordinatesAndSize.WorldSize.x < nMaxX - nMinX) {
+    if (pDrlgLevel->sCoordinatesAndSize.WorldSize.x < nMaxX - nMinX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2eb);
       exit(-1);
     }
-    if (pLevel->sCoordinatesAndSize.WorldSize.y < nMaxY - nMinY) {
+    if (pDrlgLevel->sCoordinatesAndSize.WorldSize.y < nMaxY - nMinY) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ec);
       exit(-1);
     }
 
     do {
-      pCurrent->sCoords.WorldPosition.x += pLevel->sCoordinatesAndSize.WorldPosition.x - nMinX;
-      pCurrent->sCoords.WorldPosition.y += pLevel->sCoordinatesAndSize.WorldPosition.y - nMinY;
+      pCurrent->sCoords.WorldPosition.x += pDrlgLevel->sCoordinatesAndSize.WorldPosition.x - nMinX;
+      pCurrent->sCoords.WorldPosition.y += pDrlgLevel->sCoordinatesAndSize.WorldPosition.y - nMinY;
       pCurrent = pCurrent->pRoomExNext;
     } while (pCurrent);
 }
 
 // 1.14d mac: 0014d264
-DRLG_ROOM * __fastcall GetRoomOfCoord(DRLG_LEVEL * pLevel, int32_t nX, int32_t nY) {
-    if (!pLevel) {
+DRLG_ROOM * __fastcall GetRoomOfCoord(DRLG_LEVEL * pDrlgLevel, int32_t nX, int32_t nY) {
+    if (!pDrlgLevel) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2fd);
       exit(-1);
     }
 
-    DRLG_ROOM* pFirstRoom = pLevel->ptRoomFirst;
+    DRLG_ROOM* pFirstRoom = pDrlgLevel->ptRoomFirst;
     if (!pFirstRoom) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2fe);
       exit(-1);

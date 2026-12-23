@@ -91,7 +91,7 @@
       "dh": "5d332ca9",
       "paramStorage": [
         [
-          "pWaypoint",
+          "pHistory",
           "Stack[0x4]:4"
         ],
         [
@@ -124,7 +124,7 @@
       "dh": "17475d3a",
       "paramStorage": [
         [
-          "pWaypoint",
+          "pHistory",
           "Stack[0x4]:4"
         ],
         [

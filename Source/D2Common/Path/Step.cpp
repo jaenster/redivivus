@@ -751,9 +751,9 @@ uint32_t __stdcall Get8FlagsFromDynamicPath(D2DynamicPathStrc * pDynamicPath) {
 }
 
 // 1.14d mac: 00184a0f
-void __stdcall MoveUnitToUnitPosition(UNIT * pUnit, UNIT * pTargetUnit) {
+void __stdcall MoveUnitToUnitPosition(UNIT * pRiderUnit, UNIT * pTargetUnit) {
     D2DynamicPathStrc* pTargetPath;
-    if (!pUnit) {
+    if (!pRiderUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x54e);
       exit(-1);
     } else {
@@ -763,7 +763,7 @@ void __stdcall MoveUnitToUnitPosition(UNIT * pUnit, UNIT * pTargetUnit) {
         exit(-1);
       }
 
-      pSrcPath = pUnit->pPath.pDynamicPath;
+      pSrcPath = pRiderUnit->pPath.pDynamicPath;
       pTargetPath = pTargetUnit->pPath.pDynamicPath;
       if (pSrcPath->Coords.tSubtile.nPosX == pTargetPath->Coords.tSubtile.nPosX && pSrcPath->Coords.tSubtile.nPosY == pTargetPath->Coords.tSubtile.nPosY) {
         pSrcPath->dwFlags &= -9;
