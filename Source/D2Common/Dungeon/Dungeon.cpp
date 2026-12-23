@@ -574,9 +574,9 @@ BOOL __fastcall AreSubtileCoordinatesInsideRoom(D2DrlgCoordsStrc * pCoords, int3
     }
 
     int nEdgePos = pCoords->WorldPosition.x;
-    if (nX >= nEdgePos && nX < pCoords->WorldSize.x + nEdgePos) {
+    if (nX >= nEdgePos && nX < pCoords->nSizeTileX + nEdgePos) {
       nEdgePos = pCoords->WorldPosition.y;
-      if (nY >= nEdgePos && nY < pCoords->WorldSize.y + nEdgePos) {
+      if (nY >= nEdgePos && nY < pCoords->nSizeTileY + nEdgePos) {
         return 1;
       }
     }

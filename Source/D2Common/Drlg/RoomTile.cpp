@@ -194,7 +194,7 @@ static void __stdcall sCreatesPresets(D2DrlgTileDataStrc * pTileData, int nWorld
       nPosX += gPresetTypeTables.aTypes[nPresetTypeIndex].nOffsetX;
       nPosY += gPresetTypeTables.aTypes[nPresetTypeIndex].nOffsetY;
 
-      if (nPosX >= 0 && nPosY >= 0 && nPosX < 5 * pRoomEx->sCoords.WorldSize.x && nPosY < 5 * pRoomEx->sCoords.WorldSize.y) {
+      if (nPosX >= 0 && nPosY >= 0 && nPosX < 5 * pRoomEx->sCoords.nSizeTileX && nPosY < 5 * pRoomEx->sCoords.nSizeTileY) {
         int32_t nClassId = gPresetTypeTables.aTypes[nPresetTypeIndex].nUnitId;
         UNIT_TYPE eUnitType = gPresetTypeTables.aTypes[nPresetTypeIndex].eUnitType;
         BOOL bUseMonStats = 0;
@@ -480,7 +480,7 @@ static BOOL __stdcall sCreateExitWarp(DRLG_ROOM * pRoomEx, int32_t nWorldX, int3
 
     nTileType = nWorldX - pRoomEx->sCoords.WorldPosition.x;
     int nY = nWorldY - pRoomEx->sCoords.WorldPosition.y;
-    if (nTileType != pRoomEx->sCoords.WorldSize.x && nY != pRoomEx->sCoords.WorldSize.y) {
+    if (nTileType != pRoomEx->sCoords.nSizeTileX && nY != pRoomEx->sCoords.nSizeTileY) {
       Transform::CoordsRoomToWorld(&nTileType, &nY);
       nTileType += pWarpInfo->OffsetX;
       nY += pWarpInfo->OffsetY;
@@ -941,8 +941,8 @@ static void __stdcall sProcessTile(DRLG_ROOM * pRoom, eD2GridCellFlags nFlags, D
 void __fastcall InitRoomTiles(DRLG_ROOM * pRoomEx, D2DrlgGridStrc * pGrid, D2DrlgGridStrc * pOtherGrid, int32_t nTileParam, int32_t bKillEdgeX, int32_t bKillEdgeY) {
     D2PoolManagerStrc* pMemory = pRoomEx->ptDrlgLevel->ptDrlg->pMemoryPool;
 
-    int nTileCountX = pRoomEx->sCoords.WorldSize.x + (bKillEdgeX == 0);
-    int nTileCountY = pRoomEx->sCoords.WorldSize.y + (bKillEdgeY == 0);
+    int nTileCountX = pRoomEx->sCoords.nSizeTileX + (bKillEdgeX == 0);
+    int nTileCountY = pRoomEx->sCoords.nSizeTileY + (bKillEdgeY == 0);
 
     int nRoomX = pRoomEx->sCoords.WorldPosition.x;
     int nRoomY = pRoomEx->sCoords.WorldPosition.y;
@@ -958,8 +958,8 @@ void __fastcall InitRoomTiles(DRLG_ROOM * pRoomEx, D2DrlgGridStrc * pGrid, D2Drl
 
 // Counts wall/floor/shadow tiles from grid flags.
 void __fastcall CountTilesFromGrid(DRLG_ROOM * pRoomEx, D2DrlgGridStrc * pGrid, int bCountFloors, int bKillEdgeX, int bKillEdgeY) {
-    int nWidth = pRoomEx->sCoords.WorldSize.x + (bKillEdgeX == 0);
-    int nHeight = pRoomEx->sCoords.WorldSize.y + (bKillEdgeY == 0);
+    int nWidth = pRoomEx->sCoords.nSizeTileX + (bKillEdgeX == 0);
+    int nHeight = pRoomEx->sCoords.nSizeTileY + (bKillEdgeY == 0);
     int nWorldPosX = pRoomEx->sCoords.WorldPosition.x;
     int nWorldPosY = pRoomEx->sCoords.WorldPosition.y;
 
@@ -985,8 +985,8 @@ void __fastcall CountTilesFromGrid(DRLG_ROOM * pRoomEx, D2DrlgGridStrc * pGrid, 
 // Secondary counting pass for specific wall/shadow flag combos.
 // 1.14d mac: 001621d7
 void __fastcall CountWallTilesFromGrid(DRLG_ROOM * pRoomEx, D2DrlgGridStrc * pFloorGrid, D2DrlgGridStrc * pOrientGrid, int bKillEdgeX, int bKillEdgeY) {
-    int nWidth = (uint32_t)!bKillEdgeX + pRoomEx->sCoords.WorldSize.x;
-    int nHeight = (uint32_t)!bKillEdgeY + pRoomEx->sCoords.WorldSize.y;
+    int nWidth = (uint32_t)!bKillEdgeX + pRoomEx->sCoords.nSizeTileX;
+    int nHeight = (uint32_t)!bKillEdgeY + pRoomEx->sCoords.nSizeTileY;
     D2DrlgRoomTilesStrc* pRoomTiles = &pRoomEx->ptDrlgTiles->sRoomTiles;
     for (int nY = 0; nY < nHeight; nY++) {
       for (int nX = 0; nX < nWidth; nX++) {
@@ -1366,8 +1366,8 @@ void __stdcall CheckAll(D2DrlgWallLayerGridsStrc * pWallLayerGrids, D2LvlSubTxt 
     do {
       int nMaxY;
       pGroupEntry = &pFile->pSubstGroups[local_28_groupOffset].tBox.nPosX;
-      nMaxX = pRoomExWall->sCoords.WorldSize.x - pGroupEntry[2] + 1;
-      nMaxY = pRoomExWall->sCoords.WorldSize.y - pGroupEntry[3] + 1;
+      nMaxX = pRoomExWall->sCoords.nSizeTileX - pGroupEntry[2] + 1;
+      nMaxY = pRoomExWall->sCoords.nSizeTileY - pGroupEntry[3] + 1;
       if (nMaxX > 0 && nMaxY > 0) {
         switch (pFile->nAct) {
           case 1:
@@ -1416,8 +1416,8 @@ static __attribute__((noinline)) void __stdcall DoNotCheckAll(D2DrlgWallLayerGri
 
     for (int nCount = 0; nCount < nMax; ++nCount) {
       D2DrlgSubstGroupStrc* pSubstGroup = &pDsOneFile->pSubstGroups[D2_SeedRollLimited(&pRoomEx->sSeed, pDsOneFile->nClusters)];
-      int nHeight = pRoomEx->sCoords.WorldSize.y - pSubstGroup->tBox.nHeight + 1;
-      int nWidth = pRoomEx->sCoords.WorldSize.x - pSubstGroup->tBox.nWidth + 1;
+      int nHeight = pRoomEx->sCoords.nSizeTileY - pSubstGroup->tBox.nHeight + 1;
+      int nWidth = pRoomEx->sCoords.nSizeTileX - pSubstGroup->tBox.nWidth + 1;
       if (nWidth > 1 && nHeight > 1) {
         const int nTrials = pSubTxt->Trials[pRoomCtx->nSubTypeIndex];
         if (nTrials == -1) {

@@ -113,8 +113,8 @@ struct LoadedNeighbours {
         DRLG_LEVEL * pLevel = pRoom->pRoomEx->ptDrlgLevel;
         const int nLX = pLevel->sCoordinatesAndSize.WorldPosition.x;
         const int nLY = pLevel->sCoordinatesAndSize.WorldPosition.y;
-        const int nLW = pLevel->sCoordinatesAndSize.WorldSize.x;
-        const int nLH = pLevel->sCoordinatesAndSize.WorldSize.y;
+        const int nLW = pLevel->sCoordinatesAndSize.nSizeTileX;
+        const int nLH = pLevel->sCoordinatesAndSize.nSizeTileY;
         const RECT r = pRoom->tCoords.sTileRect;
         for (int dy = -1; dy <= 1; ++dy) {
             for (int dx = -1; dx <= 1; ++dx) {
@@ -201,8 +201,8 @@ TEST_CASE("d2common: tile and subtile bounds of a room are half-open") {
     memset(&c, 0, sizeof(c));
     c.WorldPosition.x = 50;
     c.WorldPosition.y = 100;
-    c.WorldSize.x = 40;
-    c.WorldSize.y = 30;
+    c.nSizeTileX = 40;
+    c.nSizeTileY = 30;
     CHECK(Dun::AreSubtileCoordinatesInsideRoom(&c, 50, 100));
     CHECK(Dun::AreSubtileCoordinatesInsideRoom(&c, 89, 129));
     CHECK_FALSE(Dun::AreSubtileCoordinatesInsideRoom(&c, 90, 100));

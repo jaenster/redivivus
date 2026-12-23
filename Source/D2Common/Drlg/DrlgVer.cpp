@@ -176,8 +176,8 @@ void __fastcall CreateRoomVertices(D2PoolManagerStrc * pMemory, D2DrlgVertexStrc
     pDrlgCoord->nWidth--;
     pDrlgCoord->nHeight--;
     for (D2DrlgOrthStrc* pRoomData = pDrlgRoomData; pRoomData; pRoomData = pRoomData->pNext) {
-      pRoomData->psCoordinatesAndSize->WorldSize.x--;
-      pRoomData->psCoordinatesAndSize->WorldSize.y--;
+      pRoomData->psCoordinatesAndSize->nSizeTileX--;
+      pRoomData->psCoordinatesAndSize->nSizeTileY--;
     }
 
     D2DrlgVertexStrc* pVertex = D2_NEW_POOL_AT(pMemory, D2DrlgVertexStrc, ".\\DRLG\\DrlgVer.cpp", 0x13);
@@ -211,8 +211,8 @@ void __fastcall CreateRoomVertices(D2PoolManagerStrc * pMemory, D2DrlgVertexStrc
     pDrlgCoord->nWidth++;
     pDrlgCoord->nHeight++;
     for (D2DrlgOrthStrc* pRoomData = pDrlgRoomData; pRoomData; pRoomData = pRoomData->pNext) {
-      pRoomData->psCoordinatesAndSize->WorldSize.x++;
-      pRoomData->psCoordinatesAndSize->WorldSize.y++;
+      pRoomData->psCoordinatesAndSize->nSizeTileX++;
+      pRoomData->psCoordinatesAndSize->nSizeTileY++;
     }
 }
 

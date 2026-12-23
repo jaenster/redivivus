@@ -101,7 +101,7 @@ void __fastcall UpdateWarpRoomExDeselect(struct DRLG_ROOM * pRoomEx, eD2LevelId 
 // Called by FindSpawnLocationInLevel.
 struct DRLG_ROOM * __thiscall GetRandomPresetSpawnPoint(struct DRLG_LEVEL * pLevel, int32_t nSpawnType, int * pnOutX, int * pnOutY);
 // Gets the room at the level's center position offset by (nOffsetX, nOffsetY).
-// Computes center as (WorldPos + WorldSize/2 - 2) plus the offsets.
+// Computes center as (WorldPos + size/2 - 2) plus the offsets.
 struct DRLG_ROOM * __thiscall GetRoomAtLevelCenterOffset(struct DRLG_LEVEL * pLevel, int32_t nOffsetX, int32_t nOffsetY);
 // Returns warp-id array for a level. Prefer pDrlg->pWarpsInfo override list; otherwise use LevelDefs.txt Warp[]. Halts if warps list exists but lacks terminator.
 int * __fastcall GetWarpsIdIfExists(struct DRLG * pDrlg, eD2LevelId eLevel);

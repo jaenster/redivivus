@@ -78,8 +78,8 @@ namespace D2Common::Drlg::DrlgAnim {
 // 1.14d mac: 0014d783
 void __fastcall CountAnimTilesFromGrid(DRLG_ROOM * pRoomEx, D2DrlgGridStrc * pGrid, D2DrlgGridStrc * pOrientGrid, int32_t pUnused, int nKillEdgeX, int nKillEdgeY) {
     D2TileLibraryEntryStrc* aTileResults[40];
-    int nWidth = (uint32_t)!nKillEdgeX + pRoomEx->sCoords.WorldSize.x;
-    int nHeight = (uint32_t)!nKillEdgeY + pRoomEx->sCoords.WorldSize.y;
+    int nWidth = (uint32_t)!nKillEdgeX + pRoomEx->sCoords.nSizeTileX;
+    int nHeight = (uint32_t)!nKillEdgeY + pRoomEx->sCoords.nSizeTileY;
     D2DrlgRoomTilesStrc* pRoomTiles = &pRoomEx->ptDrlgTiles->sRoomTiles;
     for (int nY = 0; nY < nHeight; nY++) {
       for (int nX = 0; nX < nWidth; nX++) {

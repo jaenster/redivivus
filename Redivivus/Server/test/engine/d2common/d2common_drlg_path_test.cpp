@@ -328,8 +328,8 @@ TEST_CASE("d2common: world subtile bounds of a room are its tile rect times five
     memset(&t, 0, sizeof(t));
     t.WorldPosition.x = 10;
     t.WorldPosition.y = 20;
-    t.WorldSize.x = 8;
-    t.WorldSize.y = 4;
+    t.nSizeTileX = 8;
+    t.nSizeTileY = 4;
     CHECK(DrlgRoom::CheckWorldCoordsInRoomBounds(&t, 50, 100) == 1);
     CHECK(DrlgRoom::CheckWorldCoordsInRoomBounds(&t, 89, 119) == 1);
     CHECK(DrlgRoom::CheckWorldCoordsInRoomBounds(&t, 90, 100) == 0);

@@ -65,7 +65,7 @@ struct DRLG_ROOM {
     /* 0x28 */ int eRoomExFlags; // D2DrlgRoomFlags bitmask
     /* 0x2C */ int nDrlgRoomsExNearCount; // Number of near rooms
     /* 0x30 */ struct ROOM * pRoom; // Active room (struct ROOM*), NULL when not tiled
-    /* 0x34 */ D2DrlgCoordsStrc sCoords; // Room coordinates: WorldPosition.x/y, WorldSize.x/y
+    /* 0x34 */ D2DrlgCoordsStrc sCoords; // Room coordinates: WorldPosition.x/y, nSizeTileX/y
     /* 0x44 */ uint8_t fRoomStatus; // Room activation status/priority (0-4)
     /* 0x45 */ uint8_t field_0x45;
     /* 0x46 */ uint8_t field_0x46;

@@ -58,8 +58,8 @@ inline void Reset(D2DrlgLevelPlacementStrc * p, D2DrlgLevelDataList * pList, int
 inline void SetCoords(D2DrlgCoordsStrc * c, int nX, int nY, int nW, int nH) {
     c->WorldPosition.x = nX;
     c->WorldPosition.y = nY;
-    c->WorldSize.x = nW;
-    c->WorldSize.y = nH;
+    c->nSizeTileX = nW;
+    c->nSizeTileY = nH;
 }
 
 // A list of the case's own: node 0, then nodes that follow node 0.
@@ -206,8 +206,8 @@ TEST_CASE("d2common: c6 drlg the oriented table placement flips once with the 1.
                 const int nDir = nTry == 0 ? (int)nBit : 1 - (int)nBit;
                 CHECK(t.aInitialDir[2] == (int)nBit);
                 CHECK(t.aCurrentDir[2] == nDir);
-                CHECK(t.aCoordsAndSize[2].WorldSize.x == (nDir ? 0xa0 : 0x40));
-                CHECK(t.aCoordsAndSize[2].WorldSize.y == (nDir ? 0x40 : 0xa0));
+                CHECK(t.aCoordsAndSize[2].nSizeTileX == (nDir ? 0xa0 : 0x40));
+                CHECK(t.aCoordsAndSize[2].nSizeTileY == (nDir ? 0x40 : 0xa0));
                 const int nRow = nDir + nPrevDir * 2;
                 CHECK(t.aCoordsAndSize[2].WorldPosition.x == 500 + aOffsets[nRow][0]);
                 CHECK(t.aCoordsAndSize[2].WorldPosition.y == 700 + aOffsets[nRow][1]);

@@ -1133,8 +1133,8 @@ DRLG_ROOM * __fastcall AllocRoomExTypePreset(DRLG_LEVEL * pLevel, D2DrlgMapStrc 
     pRoomEx->eRoomExFlags |= dwRoomExFlags;
     pRoomEx->sCoords.WorldPosition.x = pCoord->nPosX;
     pRoomEx->sCoords.WorldPosition.y = pCoord->nPosY;
-    pRoomEx->sCoords.WorldSize.x = pCoord->nWidth;
-    pRoomEx->sCoords.WorldSize.y = pCoord->nHeight;
+    pRoomEx->sCoords.nSizeTileX = pCoord->nWidth;
+    pRoomEx->sCoords.nSizeTileY = pCoord->nHeight;
     /* Can define it as D2DrlgRoomExDataPreset* when it is a D2DrlgRoomExDataPreset*
                           */ pPresetRoom = pRoomEx->pRoomExData.pRoomExDataPreset;
     pPresetRoom->pMap = pDrlgMap;
@@ -1161,10 +1161,10 @@ static void sAddAndSetPresetUnits(DRLG_ROOM * pRoomEx) {
     D2DrlgMapStrc* pMap = pRoomEx->pRoomExData.pRoomExDataPreset->pMap;
     roomCoords.WorldPosition.x = pRoomEx->sCoords.WorldPosition.x;
     roomCoords.WorldPosition.y = pRoomEx->sCoords.WorldPosition.y;
-    roomCoords.WorldSize.x = pRoomEx->sCoords.WorldSize.x;
-    roomCoords.WorldSize.y = pRoomEx->sCoords.WorldSize.y;
+    roomCoords.nSizeTileX = pRoomEx->sCoords.nSizeTileX;
+    roomCoords.nSizeTileY = pRoomEx->sCoords.nSizeTileY;
     Transform::CoordsRoomToWorld((int32_t*)&roomCoords, (int32_t*)&roomCoords.WorldPosition.y);
-    Transform::CoordsRoomToWorld((int32_t*)&roomCoords.WorldSize.x, (int32_t*)&roomCoords.WorldSize.y);
+    Transform::CoordsRoomToWorld((int32_t*)&roomCoords.nSizeTileX, (int32_t*)&roomCoords.nSizeTileY);
     int nOffsetX = pRoomEx->sCoords.WorldPosition.x * 5;
     pCurrent = pMap->pPresetUnit;
     pPrevPresetUnit = 0;
@@ -1203,8 +1203,8 @@ void __fastcall InitGridsFromDS1File(DRLG_ROOM * pRoom) {
     D2PoolManagerStrc* pMemory = pRoom->ptDrlgLevel->ptDrlg->pMemoryPool;
     tCoord.nPosX = pRoom->sCoords.WorldPosition.x - pMap->nRealOffsetX;
     tCoord.nPosY = pRoom->sCoords.WorldPosition.y - pMap->nRealOffsetY;
-    tCoord.nWidth = pRoom->sCoords.WorldSize.x + 1;
-    tCoord.nHeight = pRoom->sCoords.WorldSize.y + 1;
+    tCoord.nWidth = pRoom->sCoords.nSizeTileX + 1;
+    tCoord.nHeight = pRoom->sCoords.nSizeTileY + 1;
     int nStride = pMap->nSizeX + 1;
     int i;
     for (i = 0; i < pFile->nWallLayers; i++) {
@@ -1243,8 +1243,8 @@ static void sAllocRoomExDataWorldPointsBurialGrounds(D2PoolManagerStrc * pMemory
     }
 
     pRoomExData->pNavigationPoints = (POINT*)D2_ALLOC_POOL_AT(pMemory, 6 * sizeof(POINT), ".\\DRLG\\Preset.cpp", 0x7ac);
-    for (int nOffsetY = 0; nOffsetY < pRoomEx->sCoords.WorldSize.y; nOffsetY++) {
-      for (int nOffsetX = 0; nOffsetX < pRoomEx->sCoords.WorldSize.x; nOffsetX++) {
+    for (int nOffsetY = 0; nOffsetY < pRoomEx->sCoords.nSizeTileY; nOffsetY++) {
+      for (int nOffsetX = 0; nOffsetX < pRoomEx->sCoords.nSizeTileX; nOffsetX++) {
         /* Is sub 0x10 is a POINT ? Maybe ? Seems like it is but i cant be sure so leave
            it for now. */
         uint32_t dwGridFlags = DrlgGrid::GetGridFlags(pRoomExData->pWallGrid, nOffsetX, nOffsetY);
@@ -1292,8 +1292,8 @@ void __fastcall InitPresetRoom(DRLG_ROOM * pRoomEx) {
     int bKillEdgeX = 0;
     int bKillEdgeY = 0;
     if (pMap->pTxtLevelPrest->KillEdge) {
-      bKillEdgeX = pRoomEx->sCoords.WorldPosition.x + pRoomEx->sCoords.WorldSize.x == pMap->nRealOffsetX + pMap->nSizeX;
-      bKillEdgeY = pRoomEx->sCoords.WorldPosition.y + pRoomEx->sCoords.WorldSize.y == pMap->nRealOffsetY + pMap->nSizeY;
+      bKillEdgeX = pRoomEx->sCoords.WorldPosition.x + pRoomEx->sCoords.nSizeTileX == pMap->nRealOffsetX + pMap->nSizeX;
+      bKillEdgeY = pRoomEx->sCoords.WorldPosition.y + pRoomEx->sCoords.nSizeTileY == pMap->nRealOffsetY + pMap->nSizeY;
     }
 
     D2DrlgGridStrc tTileTypeGrid;
@@ -1307,8 +1307,8 @@ void __fastcall InitPresetRoom(DRLG_ROOM * pRoomEx) {
       case LVLPREST_ACT_1_TOWN_1:
       case LVLPREST_ACT_1_GRAVEYARD:
         bTownOrGraveyard = 1;
-        DrlgGrid::FillGrid(&tTileTypeGrid, pRoomEx->sCoords.WorldSize.x + 1, pRoomEx->sCoords.WorldSize.y + 1, aTileTypeCells, aTileTypeRows);
-        DrlgGrid::FillGrid(&tTileInfoGrid, pRoomEx->sCoords.WorldSize.x + 1, pRoomEx->sCoords.WorldSize.y + 1, aTileInfoCells, aTileInfoRows);
+        DrlgGrid::FillGrid(&tTileTypeGrid, pRoomEx->sCoords.nSizeTileX + 1, pRoomEx->sCoords.nSizeTileY + 1, aTileTypeCells, aTileTypeRows);
+        DrlgGrid::FillGrid(&tTileInfoGrid, pRoomEx->sCoords.nSizeTileX + 1, pRoomEx->sCoords.nSizeTileY + 1, aTileInfoCells, aTileInfoRows);
         break;
     }
 
@@ -1536,8 +1536,8 @@ static void __stdcall sUpdatePopTiles(DRLG_ROOM * pRoom, uint32_t nMatchTileLibI
     D2DrlgCoordsStrc searchBox = { 0 };
     searchBox.WorldPosition.x = pPopLocation->WorldPosition.x - 1;
     searchBox.WorldPosition.y = pPopLocation->WorldPosition.y - 1;
-    searchBox.WorldSize.x = pPopLocation->WorldSize.x + 2;
-    searchBox.WorldSize.y = pPopLocation->WorldSize.y + 2;
+    searchBox.nSizeTileX = pPopLocation->nSizeTileX + 2;
+    searchBox.nSizeTileY = pPopLocation->nSizeTileY + 2;
     int nWallTiles = pRoom->ptDrlgTiles->sRoomTiles.nWallTilesCount;
     D2DrlgTileDataStrc* pWallTiles = pRoom->ptDrlgTiles->sRoomTiles.pWallTiles;
     for (int i = 0; i < nWallTiles; ++i) {
@@ -1591,8 +1591,8 @@ void __fastcall UpdatePops(DRLG_ROOM * pRoomEx, int32_t nX, int32_t nY, BOOL bOt
         D2DrlgCoordsStrc popBounds = { 0 };
         popBounds.WorldPosition.x = 5 * pDrlgMap->pPosLocation[i].nPosX;
         popBounds.WorldPosition.y = 5 * pDrlgMap->pPosLocation[i].nPosY;
-        popBounds.WorldSize.x = pDrlgMap->pTxtLevelPrest->PopPad + 5 * pDrlgMap->pPosLocation[i].nWidth;
-        popBounds.WorldSize.y = pDrlgMap->pTxtLevelPrest->PopPad + 5 * pDrlgMap->pPosLocation[i].nHeight;
+        popBounds.nSizeTileX = pDrlgMap->pTxtLevelPrest->PopPad + 5 * pDrlgMap->pPosLocation[i].nWidth;
+        popBounds.nSizeTileY = pDrlgMap->pTxtLevelPrest->PopPad + 5 * pDrlgMap->pPosLocation[i].nHeight;
         if (DrlgRoom::AreXYInsideCoordinates(&popBounds, nX, nY)) {
           nPopIndex = pDrlgMap->pPopsIndex[i];
           break;
@@ -2004,8 +2004,8 @@ DRLG_ROOM * __fastcall BuildArea(DRLG_LEVEL * pLevel, D2DrlgMapStrc * pDrlgMap, 
       pRoomEx->eRoomExFlags |= nGridFlags;
       pRoomEx->sCoords.WorldPosition.x = pDrlgMap->nRealOffsetX;
       pRoomEx->sCoords.WorldPosition.y = pDrlgMap->nRealOffsetY;
-      pRoomEx->sCoords.WorldSize.x = pDrlgMap->nSizeX;
-      pRoomEx->sCoords.WorldSize.y = pDrlgMap->nSizeY;
+      pRoomEx->sCoords.nSizeTileX = pDrlgMap->nSizeX;
+      pRoomEx->sCoords.nSizeTileY = pDrlgMap->nSizeY;
 
       D2DrlgPresetRoomStrc* pPresetRoom = pRoomEx->pRoomExData.pRoomExDataPreset;
       pPresetRoom->pMap = pDrlgMap;
@@ -2075,7 +2075,7 @@ void __fastcall InitRoomEx(DRLG_LEVEL * pLevel) {
       fTownAutoMap pfTownAutoMapCallback;
       pfTownAutoMapCallback = pLevel->ptDrlg->pfTownAutoMap;
       if (pfTownAutoMapCallback && pDrlgMap->pTxtLevelPrest->AutoMap) {
-        (*pfTownAutoMapCallback)(eLevelId, pDrlgMap->nRandomMapFileSelector, pLevel->sCoordinatesAndSize.WorldSize.x / 2 + pLevel->sCoordinatesAndSize.WorldPosition.x, pLevel->sCoordinatesAndSize.WorldSize.y / 2 + pLevel->sCoordinatesAndSize.WorldPosition.y);
+        (*pfTownAutoMapCallback)(eLevelId, pDrlgMap->nRandomMapFileSelector, pLevel->sCoordinatesAndSize.nSizeTileX / 2 + pLevel->sCoordinatesAndSize.WorldPosition.x, pLevel->sCoordinatesAndSize.nSizeTileY / 2 + pLevel->sCoordinatesAndSize.WorldPosition.y);
       }
     } else if (pLevel->ptDrlg->pfAutoMap && pDrlgMap->pTxtLevelPrest->AutoMap) {
       pVisLevels = (eD2LevelId*)DrlgRoom::GetVisArrayFromLevelId(pLevel->ptDrlg, eLevelId);

@@ -866,8 +866,8 @@ void __fastcall GenerateLevel(DRLG_LEVEL * pLevel) {
     D2DrlgLevelDataWildernessLevel* pDrlgLevelData = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
     pDrlgLevelData->pGridCoordsCellFlags = 0;
     pDrlgLevelData->pGridCoordsRowOffsets = 0;
-    pDrlgLevelData->nGridCoordsWidth = pLevel->sCoordinatesAndSize.WorldSize.x / 8;
-    pDrlgLevelData->nGridCoordsHeight = pLevel->sCoordinatesAndSize.WorldSize.y / 8;
+    pDrlgLevelData->nGridCoordsWidth = pLevel->sCoordinatesAndSize.nSizeTileX / 8;
+    pDrlgLevelData->nGridCoordsHeight = pLevel->sCoordinatesAndSize.nSizeTileY / 8;
     int32_t nWidth = pDrlgLevelData->nGridCoordsWidth;
     int32_t nHeight = pDrlgLevelData->nGridCoordsHeight;
     DrlgGrid::InitGridCells(pMemory, &pDrlgLevelData->sGridPreset, nWidth, nHeight);

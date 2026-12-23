@@ -281,6 +281,17 @@ TEST_CASE("replay: an old log's records are found under the names they have now"
             INFO(r.sName);
             CHECK(std::count_if(r.aFields.begin(), r.aFields.end(), [](const Replay::DescField & f) { return f.sName == "tCoords"; }) == 1);
         }
+        // The size was a POINT: its two numbers stand where they stood.
+        const int nCoords = d.FindRecord("D2DrlgCoordsStrc");
+        REQUIRE(nCoords >= 0);
+        const std::vector<Replay::DescField> & aCoords = d.aRecords[nCoords].aFields;
+        REQUIRE(aCoords.size() == 3);
+        CHECK(aCoords[1].sName == "nSizeTileX");
+        CHECK(aCoords[1].nOffset == 8);
+        CHECK(aCoords[1].nElemSize == 4);
+        CHECK(aCoords[2].sName == "nSizeTileY");
+        CHECK(aCoords[2].nOffset == 12);
+        CHECK(aCoords[2].nElemSize == 4);
         for (const char * szName : {"ROOM", "UNIT", "SGAMEDATA"}) {
             INFO(szName);
             CHECK(std::count_if(d.aRecords.begin(), d.aRecords.end(), [&](const Replay::DescRecord & r) { return r.sName == szName; }) == 1);

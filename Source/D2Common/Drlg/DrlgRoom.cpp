@@ -295,10 +295,10 @@ static DRLG_ROOM * __stdcall sFindWaypointRoomAndCoords(int * pX, int * pY, DRLG
 }
 
 // Gets the room at the level's center position offset by (nOffsetX, nOffsetY).
-// Computes center as (WorldPos + WorldSize/2 - 2) plus the offsets.
+// Computes center as (WorldPos + size/2 - 2) plus the offsets.
 DRLG_ROOM * __thiscall GetRoomAtLevelCenterOffset(DRLG_LEVEL * pLevel, int32_t nOffsetX, int32_t nOffsetY) {
-    int nX = pLevel->sCoordinatesAndSize.WorldSize.x / 2 + pLevel->sCoordinatesAndSize.WorldPosition.x - 2 + nOffsetX; // steer-ok: the original computes the x coordinate before the y coordinate
-    int nY = pLevel->sCoordinatesAndSize.WorldSize.y / 2 + pLevel->sCoordinatesAndSize.WorldPosition.y - 2 + nOffsetY;
+    int nX = pLevel->sCoordinatesAndSize.nSizeTileX / 2 + pLevel->sCoordinatesAndSize.WorldPosition.x - 2 + nOffsetX; // steer-ok: the original computes the x coordinate before the y coordinate
+    int nY = pLevel->sCoordinatesAndSize.nSizeTileY / 2 + pLevel->sCoordinatesAndSize.WorldPosition.y - 2 + nOffsetY;
     return GetRoomOfCoord(pLevel, nX, nY);
 }
 
@@ -395,8 +395,8 @@ ROOM * __fastcall FindSpawnLocationInLevel(DRLG * pDrlg, eD2LevelId eLevel, int3
       pFoundRoomEx = sCheckWarpFlagsAgainstVis(pLevel);
     }
     if (!pFoundRoomEx) {
-      int nCenterX = pLevel->sCoordinatesAndSize.WorldSize.x / 2 - 2 + pLevel->sCoordinatesAndSize.WorldPosition.x; // steer-ok: the original computes the centre x before the centre y
-      int nCenterY = pLevel->sCoordinatesAndSize.WorldSize.y / 2 - 2 + pLevel->sCoordinatesAndSize.WorldPosition.y;
+      int nCenterX = pLevel->sCoordinatesAndSize.nSizeTileX / 2 - 2 + pLevel->sCoordinatesAndSize.WorldPosition.x; // steer-ok: the original computes the centre x before the centre y
+      int nCenterY = pLevel->sCoordinatesAndSize.nSizeTileY / 2 - 2 + pLevel->sCoordinatesAndSize.WorldPosition.y;
       pFoundRoomEx = GetRoomOfCoord(pLevel, nCenterX, nCenterY);
     }
     if (!pFoundRoomEx) {
@@ -404,8 +404,8 @@ ROOM * __fastcall FindSpawnLocationInLevel(DRLG * pDrlg, eD2LevelId eLevel, int3
     }
     if (pFoundRoomEx) {
       if (*pX == -1 || *pY == -1) {
-        *pX = pFoundRoomEx->sCoords.WorldSize.x / 2 + pFoundRoomEx->sCoords.WorldPosition.x;
-        *pY = pFoundRoomEx->sCoords.WorldSize.y / 2 + pFoundRoomEx->sCoords.WorldPosition.y;
+        *pX = pFoundRoomEx->sCoords.nSizeTileX / 2 + pFoundRoomEx->sCoords.WorldPosition.x;
+        *pY = pFoundRoomEx->sCoords.nSizeTileY / 2 + pFoundRoomEx->sCoords.WorldPosition.y;
       }
 
       return InitAndGetRoomInline(pFoundRoomEx);
@@ -629,17 +629,17 @@ BOOL __fastcall IsWithinDistance(D2DrlgCoordsStrc * pCoords, D2DrlgCoordsStrc * 
     int nX1 = pCoords->WorldPosition.x;
     int nX2 = pCoords2->WorldPosition.x;
     if (nX1 < nX2) {
-      *nX = nX2 - pCoords->WorldSize.x - nX1;
+      *nX = nX2 - pCoords->nSizeTileX - nX1;
     } else {
-      *nX = nX1 - pCoords2->WorldSize.x - nX2;
+      *nX = nX1 - pCoords2->nSizeTileX - nX2;
     }
 
     nX1 = pCoords->WorldPosition.y;
     nX2 = pCoords2->WorldPosition.y;
     if (nX1 < nX2) {
-      *nY = nX2 - pCoords->WorldSize.y - nX1;
+      *nY = nX2 - pCoords->nSizeTileY - nX1;
     } else {
-      *nY = nX1 - pCoords2->WorldSize.y - nX2;
+      *nY = nX1 - pCoords2->nSizeTileY - nX2;
     }
     if (*nX < nSize && *nY < nSize) {
       return 0;
@@ -660,16 +660,16 @@ BOOL __fastcall IsAdjacentOrOverlapping(D2DrlgCoordsStrc * pDrlgCoords, D2DrlgCo
     int nDistX = 0;
     int nDistY = 0;
     if (pDrlgCoords->WorldPosition.x <= pCoordinatesAndSizeB->WorldPosition.x) {
-      nDistX = pCoordinatesAndSizeB->WorldPosition.x - pDrlgCoords->WorldSize.x - pDrlgCoords->WorldPosition.x;
+      nDistX = pCoordinatesAndSizeB->WorldPosition.x - pDrlgCoords->nSizeTileX - pDrlgCoords->WorldPosition.x;
     }
     if (pDrlgCoords->WorldPosition.x > pCoordinatesAndSizeB->WorldPosition.x) {
-      nDistX = pDrlgCoords->WorldPosition.x - pCoordinatesAndSizeB->WorldSize.x - pCoordinatesAndSizeB->WorldPosition.x;
+      nDistX = pDrlgCoords->WorldPosition.x - pCoordinatesAndSizeB->nSizeTileX - pCoordinatesAndSizeB->WorldPosition.x;
     }
     if (pDrlgCoords->WorldPosition.y <= pCoordinatesAndSizeB->WorldPosition.y) {
-      nDistY = pCoordinatesAndSizeB->WorldPosition.y - pDrlgCoords->WorldSize.y - pDrlgCoords->WorldPosition.y;
+      nDistY = pCoordinatesAndSizeB->WorldPosition.y - pDrlgCoords->nSizeTileY - pDrlgCoords->WorldPosition.y;
     }
     if (pDrlgCoords->WorldPosition.y > pCoordinatesAndSizeB->WorldPosition.y) {
-      nDistY = pDrlgCoords->WorldPosition.y - pCoordinatesAndSizeB->WorldSize.y - pCoordinatesAndSizeB->WorldPosition.y;
+      nDistY = pDrlgCoords->WorldPosition.y - pCoordinatesAndSizeB->nSizeTileY - pCoordinatesAndSizeB->WorldPosition.y;
     }
     if (!nMaxDist) {
       return nDistX <= 0 && nDistY <= 0;
@@ -690,17 +690,17 @@ BOOL __fastcall IsRoomClearOfOthers(DRLG_LEVEL * pLevel, DRLG_ROOM * pRoomEx, DR
         int nPosX1 = pRoomEx->sCoords.WorldPosition.x;
         int nPosX2 = pRoomExIter->sCoords.WorldPosition.x;
         if (nPosX1 < nPosX2) {
-          nDistX = nPosX2 - pRoomEx->sCoords.WorldSize.x - nPosX1;
+          nDistX = nPosX2 - pRoomEx->sCoords.nSizeTileX - nPosX1;
         } else {
-          nDistX = nPosX1 - pRoomExIter->sCoords.WorldSize.x - nPosX2;
+          nDistX = nPosX1 - pRoomExIter->sCoords.nSizeTileX - nPosX2;
         }
 
         int nPosY1 = pRoomEx->sCoords.WorldPosition.y;
         int nPosY2 = pRoomExIter->sCoords.WorldPosition.y;
         if (nPosY1 < nPosY2) {
-          nDistY = nPosY2 - pRoomEx->sCoords.WorldSize.y - nPosY1;
+          nDistY = nPosY2 - pRoomEx->sCoords.nSizeTileY - nPosY1;
         } else {
-          nDistY = nPosY1 - pRoomExIter->sCoords.WorldSize.y - nPosY2;
+          nDistY = nPosY1 - pRoomExIter->sCoords.nSizeTileY - nPosY2;
         }
 
         if (nDistX < nDistance && nDistY < nDistance) {
@@ -728,11 +728,11 @@ BOOL __fastcall AreXYInsideCoordinates(D2DrlgCoordsStrc * pDrlgCoords, int32_t n
     }
 
     int nPosY = pDrlgCoords->WorldPosition.y;
-    if ((nY >= nPosY && nX < pDrlgCoords->WorldSize.x + nPosX) == 0) {
+    if ((nY >= nPosY && nX < pDrlgCoords->nSizeTileX + nPosX) == 0) {
       return 0;
     }
 
-    return (uint32_t)(nY < pDrlgCoords->WorldSize.y + nPosY);
+    return (uint32_t)(nY < pDrlgCoords->nSizeTileY + nPosY);
 }
 
 // 1.14d mac: 0014fe3e
@@ -743,11 +743,11 @@ uint32_t __fastcall IsPointInside(D2DrlgCoordsStrc * pDrlgCoords, int32_t nX, in
     }
 
     int nPosY = pDrlgCoords->WorldPosition.y;
-    if ((nY >= nPosY && nX <= pDrlgCoords->WorldSize.x + nPosX) == 0) {
+    if ((nY >= nPosY && nX <= pDrlgCoords->nSizeTileX + nPosX) == 0) {
       return 0;
     }
 
-    return (uint32_t)(nY <= pDrlgCoords->WorldSize.y + nPosY);
+    return (uint32_t)(nY <= pDrlgCoords->nSizeTileY + nPosY);
 }
 
 // Checks if world coordinates (nWorldX, nWorldY) fall within a RoomEx's
@@ -759,7 +759,7 @@ uint32_t __fastcall CheckWorldCoordsInRoomBounds(D2DrlgCoordsStrc * pRoomCoords,
       return 0;
     }
 
-    int nExtent = pRoomCoords->WorldSize.x;
+    int nExtent = pRoomCoords->nSizeTileX;
     if (!(nWorldX < nRoomPosScaled + nExtent * 4 + nExtent)) {
       return 0;
     }
@@ -769,7 +769,7 @@ uint32_t __fastcall CheckWorldCoordsInRoomBounds(D2DrlgCoordsStrc * pRoomCoords,
       return 0;
     }
 
-    nExtent = pRoomCoords->WorldSize.y;
+    nExtent = pRoomCoords->nSizeTileY;
     return (uint32_t)(nWorldY < nRoomPosScaled + nExtent * 4 + nExtent);
 }
 
@@ -887,7 +887,7 @@ static void sReorderNearRoomList(DRLG_ROOM * * ppRoomList, int nRoomCount) {
       for (nIndex = 0; nIndex < nRoomCount - 1; nIndex++) {
         pRoomNext = ppRoomList[nIndex + 1];
         pRoomCurrent = ppRoomList[nIndex];
-        if (pRoomCurrent->sCoords.WorldPosition.x >= pRoomNext->sCoords.WorldSize.x + pRoomNext->sCoords.WorldPosition.x || pRoomCurrent->sCoords.WorldPosition.y >= pRoomNext->sCoords.WorldSize.y + pRoomNext->sCoords.WorldPosition.y) {
+        if (pRoomCurrent->sCoords.WorldPosition.x >= pRoomNext->sCoords.nSizeTileX + pRoomNext->sCoords.WorldPosition.x || pRoomCurrent->sCoords.WorldPosition.y >= pRoomNext->sCoords.nSizeTileY + pRoomNext->sCoords.WorldPosition.y) {
           ppRoomList[nIndex] = pRoomNext;
           ppRoomList[nIndex + 1] = pRoomCurrent;
         }
@@ -1022,14 +1022,14 @@ static BOOL __stdcall sLinkNearRoomByDirection(uint8_t dstVisSlot, DRLG_ROOM * p
         }
 
         if (pRoomEx->sCoords.WorldPosition.x < pDstRoomExIter->sCoords.WorldPosition.x) {
-          nGapX = pDstRoomExIter->sCoords.WorldPosition.x - pRoomEx->sCoords.WorldSize.x - pRoomEx->sCoords.WorldPosition.x;
+          nGapX = pDstRoomExIter->sCoords.WorldPosition.x - pRoomEx->sCoords.nSizeTileX - pRoomEx->sCoords.WorldPosition.x;
         } else {
-          nGapX = pRoomEx->sCoords.WorldPosition.x - pDstRoomExIter->sCoords.WorldSize.x - pDstRoomExIter->sCoords.WorldPosition.x;
+          nGapX = pRoomEx->sCoords.WorldPosition.x - pDstRoomExIter->sCoords.nSizeTileX - pDstRoomExIter->sCoords.WorldPosition.x;
         }
         if (pRoomEx->sCoords.WorldPosition.y < pDstRoomExIter->sCoords.WorldPosition.y) {
-          nGapY = pDstRoomExIter->sCoords.WorldPosition.y - pRoomEx->sCoords.WorldSize.y - pRoomEx->sCoords.WorldPosition.y;
+          nGapY = pDstRoomExIter->sCoords.WorldPosition.y - pRoomEx->sCoords.nSizeTileY - pRoomEx->sCoords.WorldPosition.y;
         } else {
-          nGapY = pRoomEx->sCoords.WorldPosition.y - pDstRoomExIter->sCoords.WorldSize.y - pDstRoomExIter->sCoords.WorldPosition.y;
+          nGapY = pRoomEx->sCoords.WorldPosition.y - pDstRoomExIter->sCoords.nSizeTileY - pDstRoomExIter->sCoords.WorldPosition.y;
         }
         if (nGapX < 6 && nGapY < 6) {
           sResizeArrayAndAddNewNearRoom(pRoomEx, pMemory, pDstRoomExIter);

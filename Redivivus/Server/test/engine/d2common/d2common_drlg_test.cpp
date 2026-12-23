@@ -122,8 +122,8 @@ TEST_CASE("d2common: a crypt room's logical regions tile its grid and answer the
         ++nLogical;
         const int nX0 = pRoomEx->sCoords.WorldPosition.x;
         const int nY0 = pRoomEx->sCoords.WorldPosition.y;
-        const int nW = pRoomEx->sCoords.WorldSize.x;
-        const int nH = pRoomEx->sCoords.WorldSize.y;
+        const int nW = pRoomEx->sCoords.nSizeTileX;
+        const int nH = pRoomEx->sCoords.nSizeTileY;
         // The regions cover the (W+1) x (H+1) grid once: the list ends in the zeroed array.
         std::vector<int> tCover((size_t)(nW + 1) * (nH + 1), 0);
         int nArea = 0;
@@ -228,8 +228,8 @@ TEST_CASE("d2common: a room without logicals is one region of index 1 covering t
         const int nRoomY = pRoomEx->sCoords.WorldPosition.y;
         CHECK(b.left == nRoomX);
         CHECK(b.top == nRoomY);
-        CHECK(b.right == pRoomEx->sCoords.WorldPosition.x + pRoomEx->sCoords.WorldSize.x);
-        CHECK(b.bottom == pRoomEx->sCoords.WorldPosition.y + pRoomEx->sCoords.WorldSize.y);
+        CHECK(b.right == pRoomEx->sCoords.WorldPosition.x + pRoomEx->sCoords.nSizeTileX);
+        CHECK(b.bottom == pRoomEx->sCoords.WorldPosition.y + pRoomEx->sCoords.nSizeTileY);
         // Every position gives that region, whatever it is.
         CHECK(Drlg::DrlgLogic::GetCoordListFromSubtilePos(pRoomEx, 0, 0) == c);
         CHECK(Drlg::DrlgLogic::GetGridIndex(pRoomEx, -50, 12345) == 1);
@@ -478,8 +478,8 @@ TEST_CASE("d2common: loaded rooms report their rects and minimap corners and the
             // The room lies in its level's box.
             CHECK(tTile.left >= tLevelBox.WorldPosition.x);
             CHECK(tTile.top >= tLevelBox.WorldPosition.y);
-            CHECK(tTile.left + tTile.right <= tLevelBox.WorldPosition.x + tLevelBox.WorldSize.x);
-            CHECK(tTile.top + tTile.bottom <= tLevelBox.WorldPosition.y + tLevelBox.WorldSize.y);
+            CHECK(tTile.left + tTile.right <= tLevelBox.WorldPosition.x + tLevelBox.nSizeTileX);
+            CHECK(tTile.top + tTile.bottom <= tLevelBox.WorldPosition.y + tLevelBox.nSizeTileY);
             RECT tSub;
             Dun::GetSubtileRect(pRoom, &tSub);
             CHECK(tSub.left == tTile.left * 5);
@@ -648,8 +648,8 @@ TEST_CASE("d2common: spawn locations land in their level and at the waypoint whe
         const D2DrlgCoordsStrc b = pLevel->sCoordinatesAndSize;
         CHECK(nX >= b.WorldPosition.x);
         CHECK(nY >= b.WorldPosition.y);
-        CHECK(nX < b.WorldPosition.x + b.WorldSize.x);
-        CHECK(nY < b.WorldPosition.y + b.WorldSize.y);
+        CHECK(nX < b.WorldPosition.x + b.nSizeTileX);
+        CHECK(nY < b.WorldPosition.y + b.nSizeTileY);
         // The Cold Plains has Act I's first waypoint (the Blood Moor has none).
         if (aLevels[l] == LEVEL_ColdPlains) {
             CHECK(Dun::HasWaypoint(pRoom));
@@ -658,12 +658,12 @@ TEST_CASE("d2common: spawn locations land in their level and at the waypoint whe
         // The room at the level's centre (size / 2 - 2 past its origin) plus an offset is the
         // first of the level's rooms holding that tile.
         for (int d = -4; d <= 4; d += 4) {
-            const int nCX = b.WorldPosition.x + b.WorldSize.x / 2 - 2 + d;
-            const int nCY = b.WorldPosition.y + b.WorldSize.y / 2 - 2 - d;
+            const int nCX = b.WorldPosition.x + b.nSizeTileX / 2 - 2 + d;
+            const int nCY = b.WorldPosition.y + b.nSizeTileY / 2 - 2 - d;
             DRLG_ROOM * pWant = nullptr;
             for (DRLG_ROOM * p = pLevel->ptRoomFirst; p && !pWant; p = p->pRoomExNext) {
                 const D2DrlgCoordsStrc c = p->sCoords;
-                if (nCX >= c.WorldPosition.x && nCX < c.WorldPosition.x + c.WorldSize.x && nCY >= c.WorldPosition.y && nCY < c.WorldPosition.y + c.WorldSize.y) {
+                if (nCX >= c.WorldPosition.x && nCX < c.WorldPosition.x + c.nSizeTileX && nCY >= c.WorldPosition.y && nCY < c.WorldPosition.y + c.nSizeTileY) {
                     pWant = p;
                 }
             }
@@ -690,8 +690,8 @@ TEST_CASE("d2common: spawn locations land in their level and at the waypoint whe
         }
         CHECK(nX >= tTown.WorldPosition.x);
         CHECK(nY >= tTown.WorldPosition.y);
-        CHECK(nX < tTown.WorldPosition.x + tTown.WorldSize.x);
-        CHECK(nY < tTown.WorldPosition.y + tTown.WorldSize.y);
+        CHECK(nX < tTown.WorldPosition.x + tTown.nSizeTileX);
+        CHECK(nY < tTown.WorldPosition.y + tTown.nSizeTileY);
     }
 }
 

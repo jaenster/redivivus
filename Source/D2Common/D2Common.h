@@ -848,7 +848,8 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DrlgCoordListStrc {
 #define D2_DEFINED_D2DrlgCoordsStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2DrlgCoordsStrc {
     /* 0x00 */ POINT WorldPosition;
-    /* 0x08 */ POINT WorldSize;
+    /* 0x08 */ int32_t nSizeTileX;
+    /* 0x0C */ int32_t nSizeTileY;
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2DrlgCoordsStrc
 #ifndef D2_DEFINED_D2DrlgCoordStrc
@@ -964,8 +965,8 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DrlgLevelDataWildernessLevel {
     /* 0x040 */ D2DrlgGridStrc sGridMisc; // Grid for miscellaneous outdoor flags
     /* 0x054 */ eD2GridCellFlags * pGridCoordsCellFlags; // Coords grid cell flags array (initialized to NULL, part of 5th implicit grid at 0x54)
     /* 0x058 */ int * pGridCoordsRowOffsets; // Coords grid row offsets array (initialized to NULL)
-    /* 0x05C */ int nGridCoordsWidth; // Coords grid width = WorldSize.x / 8
-    /* 0x060 */ int nGridCoordsHeight; // Coords grid height = WorldSize.y / 8
+    /* 0x05C */ int nGridCoordsWidth; // Coords grid width = nSizeTileX / 8
+    /* 0x060 */ int nGridCoordsHeight; // Coords grid height = nSizeTileY / 8
     /* 0x064 */ struct D2DrlgVertexStrc * pVertices; // Main vertex circular linked list defining level boundary
     /* 0x068 */ struct D2DrlgVertexStrc * pAdjacentVertices[6]; // Per-exit adjacent-level vertex lists / path heads, indexed by exit index (0..5)
     /* 0x080 */ D2DrlgExitPointStrc aExitPoints1[6]; // Per-exit point array (6 exits). Built by BuildExitPointArray; source side in FindPathBetweenExits
@@ -1234,7 +1235,7 @@ struct DRLG_ROOM {
     /* 0x28 */ int eRoomExFlags; // D2DrlgRoomFlags bitmask
     /* 0x2C */ int nDrlgRoomsExNearCount; // Number of near rooms
     /* 0x30 */ struct ROOM * pRoom; // Active room (struct ROOM*), NULL when not tiled
-    /* 0x34 */ D2DrlgCoordsStrc sCoords; // Room coordinates: WorldPosition.x/y, WorldSize.x/y
+    /* 0x34 */ D2DrlgCoordsStrc sCoords; // Room coordinates: WorldPosition.x/y, nSizeTileX/y
     /* 0x44 */ uint8_t fRoomStatus; // Room activation status/priority (0-4)
     /* 0x45 */ uint8_t field_0x45;
     /* 0x46 */ uint8_t field_0x46;

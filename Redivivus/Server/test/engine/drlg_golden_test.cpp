@@ -105,8 +105,8 @@ std::vector<DRLG_ROOM *> NearRooms(DRLG_ROOM * pRoomEx) {
         for (int i = 0; i < n - 1; i++) {
             DRLG_ROOM * pNext = aNear[i + 1];
             DRLG_ROOM * pCur = aNear[i];
-            if (pCur->sCoords.WorldPosition.x >= pNext->sCoords.WorldSize.x + pNext->sCoords.WorldPosition.x ||
-                pCur->sCoords.WorldPosition.y >= pNext->sCoords.WorldSize.y + pNext->sCoords.WorldPosition.y) {
+            if (pCur->sCoords.WorldPosition.x >= pNext->sCoords.nSizeTileX + pNext->sCoords.WorldPosition.x ||
+                pCur->sCoords.WorldPosition.y >= pNext->sCoords.nSizeTileY + pNext->sCoords.WorldPosition.y) {
                 aNear[i] = pNext;
                 aNear[i + 1] = pCur;
             }
@@ -138,8 +138,8 @@ std::string LevelLine(DRLG_LEVEL * pLevel) {
     l.s += '{';
     l.Int("x", pLevel->sCoordinatesAndSize.WorldPosition.x, true);
     l.Int("y", pLevel->sCoordinatesAndSize.WorldPosition.y);
-    l.Int("w", pLevel->sCoordinatesAndSize.WorldSize.x);
-    l.Int("h", pLevel->sCoordinatesAndSize.WorldSize.y);
+    l.Int("w", pLevel->sCoordinatesAndSize.nSizeTileX);
+    l.Int("h", pLevel->sCoordinatesAndSize.nSizeTileY);
     l.s += '}';
     l.Key("rooms");
     l.s += '[';
@@ -151,8 +151,8 @@ std::string LevelLine(DRLG_LEVEL * pLevel) {
         l.s += '{';
         l.Int("x", pRoomEx->sCoords.WorldPosition.x, true);
         l.Int("y", pRoomEx->sCoords.WorldPosition.y);
-        l.Int("w", pRoomEx->sCoords.WorldSize.x);
-        l.Int("h", pRoomEx->sCoords.WorldSize.y);
+        l.Int("w", pRoomEx->sCoords.nSizeTileX);
+        l.Int("h", pRoomEx->sCoords.nSizeTileY);
         l.UInt("seed", pRoomEx->sSeed.nSeedLow);
         // The dump's "nType" is the dword at 0x10: the activation counts awRoomsInList[2] and [3].
         l.Int("nType", (int32_t)((uint32_t)pRoomEx->awRoomsInList[2] | (uint32_t)pRoomEx->awRoomsInList[3] << 16));
@@ -645,10 +645,10 @@ std::string Libd2LevelDiff(const Libd2DrlgApi & api, D2DrlgAct * pLibAct, int nI
     api.level_size(pLibAct, nIndex, &nW, &nH);
     const D2DrlgCoordsStrc & c = pLevel->sCoordinatesAndSize;
     if (api.level_drlg_type(pLibAct, nIndex) != pLevel->eDrlgType || nX != c.WorldPosition.x || nY != c.WorldPosition.y ||
-        nW != c.WorldSize.x || nH != c.WorldSize.y) {
+        nW != c.nSizeTileX || nH != c.nSizeTileY) {
         snprintf(aBuf, sizeof(aBuf), "level: libd2 type %d at %d,%d size %dx%d, tree type %d at %d,%d size %dx%d",
             api.level_drlg_type(pLibAct, nIndex), nX, nY, nW, nH, pLevel->eDrlgType, (int)c.WorldPosition.x,
-            (int)c.WorldPosition.y, (int)c.WorldSize.x, (int)c.WorldSize.y);
+            (int)c.WorldPosition.y, (int)c.nSizeTileX, (int)c.nSizeTileY);
         return aBuf;
     }
     std::vector<D2DrlgRoom> aRooms(kRoomCap);
@@ -668,12 +668,12 @@ std::string Libd2LevelDiff(const Libd2DrlgApi & api, D2DrlgAct * pLibAct, int nI
         }
         const int32_t nType = (int32_t)((uint32_t)pRoomEx->awRoomsInList[2] | (uint32_t)pRoomEx->awRoomsInList[3] << 16);
         const D2DrlgCoordsStrc & rc = pRoomEx->sCoords;
-        if (r.x != rc.WorldPosition.x || r.y != rc.WorldPosition.y || r.w != rc.WorldSize.x || r.h != rc.WorldSize.y ||
+        if (r.x != rc.WorldPosition.x || r.y != rc.WorldPosition.y || r.w != rc.nSizeTileX || r.h != rc.nSizeTileY ||
             r.n_type != nType || r.n_preset_type != pRoomEx->nPresetType || r.picked_file != nPicked) {
             snprintf(aBuf, sizeof(aBuf),
                 "room %d: libd2 %d,%d %dx%d type %d/%d picked %d, tree %d,%d %dx%d type %d/%d picked %d", i, r.x, r.y,
                 r.w, r.h, r.n_type, r.n_preset_type, r.picked_file, (int)rc.WorldPosition.x, (int)rc.WorldPosition.y,
-                (int)rc.WorldSize.x, (int)rc.WorldSize.y, nType, pRoomEx->nPresetType, nPicked);
+                (int)rc.nSizeTileX, (int)rc.nSizeTileY, nType, pRoomEx->nPresetType, nPicked);
             return aBuf;
         }
     }

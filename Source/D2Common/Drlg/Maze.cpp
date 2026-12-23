@@ -113,36 +113,36 @@ static int __stdcall PlaceRoomAdjacent(DRLG_ROOM * pRoomExStrc, int nDirection, 
     D2DrlgCoordsStrc* pCoords = &pNewRoom->sCoords;
     switch (nDirection) {
       case 0:
-        pCoords->WorldPosition.x = pRoomExStrc->sCoords.WorldPosition.x - pRoomExStrc->sCoords.WorldSize.x;
+        pCoords->WorldPosition.x = pRoomExStrc->sCoords.WorldPosition.x - pRoomExStrc->sCoords.nSizeTileX;
         pCoords->WorldPosition.y = pRoomExStrc->sCoords.WorldPosition.y;
         break;
       case 1:
         pCoords->WorldPosition.x = pRoomExStrc->sCoords.WorldPosition.x;
-        pCoords->WorldPosition.y = pRoomExStrc->sCoords.WorldPosition.y - pRoomExStrc->sCoords.WorldSize.y;
+        pCoords->WorldPosition.y = pRoomExStrc->sCoords.WorldPosition.y - pRoomExStrc->sCoords.nSizeTileY;
         break;
       case 2:
-        pCoords->WorldPosition.x = pRoomExStrc->sCoords.WorldSize.x + pRoomExStrc->sCoords.WorldPosition.x;
+        pCoords->WorldPosition.x = pRoomExStrc->sCoords.nSizeTileX + pRoomExStrc->sCoords.WorldPosition.x;
         pCoords->WorldPosition.y = pRoomExStrc->sCoords.WorldPosition.y;
         break;
       case 3:
         pCoords->WorldPosition.x = pRoomExStrc->sCoords.WorldPosition.x;
-        pCoords->WorldPosition.y = pRoomExStrc->sCoords.WorldSize.y + pRoomExStrc->sCoords.WorldPosition.y;
+        pCoords->WorldPosition.y = pRoomExStrc->sCoords.nSizeTileY + pRoomExStrc->sCoords.WorldPosition.y;
         break;
       case 4:
-        pCoords->WorldPosition.x = pRoomExStrc->sCoords.WorldPosition.x - pRoomExStrc->sCoords.WorldSize.x;
-        pCoords->WorldPosition.y = pRoomExStrc->sCoords.WorldPosition.y - pRoomExStrc->sCoords.WorldSize.y;
+        pCoords->WorldPosition.x = pRoomExStrc->sCoords.WorldPosition.x - pRoomExStrc->sCoords.nSizeTileX;
+        pCoords->WorldPosition.y = pRoomExStrc->sCoords.WorldPosition.y - pRoomExStrc->sCoords.nSizeTileY;
         break;
       case 5:
-        pCoords->WorldPosition.x = pRoomExStrc->sCoords.WorldSize.x + pRoomExStrc->sCoords.WorldPosition.x;
-        pCoords->WorldPosition.y = pRoomExStrc->sCoords.WorldPosition.y - pRoomExStrc->sCoords.WorldSize.y;
+        pCoords->WorldPosition.x = pRoomExStrc->sCoords.nSizeTileX + pRoomExStrc->sCoords.WorldPosition.x;
+        pCoords->WorldPosition.y = pRoomExStrc->sCoords.WorldPosition.y - pRoomExStrc->sCoords.nSizeTileY;
         break;
       case 6:
-        pCoords->WorldPosition.x = pRoomExStrc->sCoords.WorldSize.x + pRoomExStrc->sCoords.WorldPosition.x;
-        pCoords->WorldPosition.y = pRoomExStrc->sCoords.WorldSize.y + pRoomExStrc->sCoords.WorldPosition.y;
+        pCoords->WorldPosition.x = pRoomExStrc->sCoords.nSizeTileX + pRoomExStrc->sCoords.WorldPosition.x;
+        pCoords->WorldPosition.y = pRoomExStrc->sCoords.nSizeTileY + pRoomExStrc->sCoords.WorldPosition.y;
         break;
       case 7:
-        pCoords->WorldPosition.x = pRoomExStrc->sCoords.WorldPosition.x - pRoomExStrc->sCoords.WorldSize.x;
-        pCoords->WorldPosition.y = pRoomExStrc->sCoords.WorldSize.y + pRoomExStrc->sCoords.WorldPosition.y;
+        pCoords->WorldPosition.x = pRoomExStrc->sCoords.WorldPosition.x - pRoomExStrc->sCoords.nSizeTileX;
+        pCoords->WorldPosition.y = pRoomExStrc->sCoords.nSizeTileY + pRoomExStrc->sCoords.WorldPosition.y;
         break;
     }
 
@@ -158,8 +158,8 @@ static int __stdcall PlaceRoomAdjacent(DRLG_ROOM * pRoomExStrc, int nDirection, 
 // Gives a maze room the room size of its level's LvlMaze.txt record.
 static inline void SetRoomSizeFromMazeTxtInline(DRLG_ROOM * pRoomEx) {
     D2LvlMazeTxt* pMaze = pRoomEx->ptDrlgLevel->pDrlgLevelData.pTxtLvlMaze;
-    pRoomEx->sCoords.WorldSize.x = pMaze->SizeX;
-    pRoomEx->sCoords.WorldSize.y = pMaze->SizeY;
+    pRoomEx->sCoords.nSizeTileX = pMaze->SizeX;
+    pRoomEx->sCoords.nSizeTileY = pMaze->SizeY;
 }
 
 // Whether the maze room has no preset picked yet.
@@ -464,8 +464,8 @@ static DRLG_ROOM * __stdcall sAllocRoomAndPickPreset(DRLG_ROOM * pSourceRoom, in
 static D2_FORCEINLINE DRLG_ROOM * DRLGMAZE_AllocSpecialPresetRoom(DRLG_ROOM * pRoomEx, int32_t nDirection, int32_t nPresetIndex, int32_t nVariant) {
     DRLG_ROOM* pNewRoom = DrlgRoom::AllocRoomEx(pRoomEx->ptDrlgLevel, 2);
     D2LvlMazeTxt* pMazeTxt = pNewRoom->ptDrlgLevel->pDrlgLevelData.pTxtLvlMaze;
-    pNewRoom->sCoords.WorldSize.x = pMazeTxt->SizeX;
-    pNewRoom->sCoords.WorldSize.y = pMazeTxt->SizeY;
+    pNewRoom->sCoords.nSizeTileX = pMazeTxt->SizeX;
+    pNewRoom->sCoords.nSizeTileY = pMazeTxt->SizeY;
     if (!PlaceRoomAdjacent(pRoomEx, nDirection, pNewRoom)) {
       DrlgRoom::FreeDrlgRoomEx2(pNewRoom);
       pNewRoom = 0;
@@ -574,8 +574,8 @@ void __stdcall ActualLevelGeneration(DRLG_LEVEL * pLevel) {
       if (IsPresetUnsetInline(pRoomEx)) {
         pRoomExNew = DrlgRoom::AllocRoomEx(pRoomEx->ptDrlgLevel, 2);
         pMazeTxt = pRoomExNew->ptDrlgLevel->pDrlgLevelData.pTxtLvlMaze;
-        pRoomExNew->sCoords.WorldSize.x = pMazeTxt->SizeX;
-        pRoomExNew->sCoords.WorldSize.y = pMazeTxt->SizeY;
+        pRoomExNew->sCoords.nSizeTileX = pMazeTxt->SizeX;
+        pRoomExNew->sCoords.nSizeTileY = pMazeTxt->SizeY;
         bReplaceResult = PlaceRoomAdjacent(pRoomEx, nRandDirection, pRoomExNew);
         if (!bReplaceResult) {
           DrlgRoom::FreeDrlgRoomEx2(pRoomExNew);
@@ -616,8 +616,8 @@ static void __stdcall sExpandRoomsWithPresets(DRLG_LEVEL * pLevel, uint32_t argD
           pRoomIter = pRoomPtrArray[i];
           pExpandedRoom = DrlgRoom::AllocRoomEx(pRoomIter->ptDrlgLevel, 2);
           pLvlMazeTxt = pExpandedRoom->ptDrlgLevel->pDrlgLevelData.pTxtLvlMaze;
-          pExpandedRoom->sCoords.WorldSize.x = pLvlMazeTxt->SizeX;
-          pExpandedRoom->sCoords.WorldSize.y = pLvlMazeTxt->SizeY;
+          pExpandedRoom->sCoords.nSizeTileX = pLvlMazeTxt->SizeX;
+          pExpandedRoom->sCoords.nSizeTileY = pLvlMazeTxt->SizeY;
           bReplaced = PlaceRoomAdjacent(pRoomIter, nDir, pExpandedRoom);
           if (!bReplaced) {
             DrlgRoom::FreeDrlgRoomEx2(pExpandedRoom);
@@ -2393,21 +2393,21 @@ static void __stdcall GenerateBarracksLayout(DRLG_LEVEL * pDrlgLevelStrc) {
         pConnectorRoom = sAllocRoomExAndPickPreset(pJailRoom, DIRECTION_SOUTHWEST, 0xa7, 0, 1);
         DrlgRoom::AllocDrlgOrth(&pConnectorRoom->pOrth, pJailLevel, DIRECTION_SOUTHWEST, 0);
         nOffsetX -= pConnectorRoom->sCoords.WorldPosition.x + pLvlMazeTxt->SizeX;
-        nOffsetY += pJailLevel->sCoordinatesAndSize.WorldSize.y / 2 - pConnectorRoom->sCoords.WorldPosition.y;
+        nOffsetY += pJailLevel->sCoordinatesAndSize.nSizeTileY / 2 - pConnectorRoom->sCoords.WorldPosition.y;
         break;
 
       case 1:
         pConnectorRoom = sAllocRoomExAndPickPreset(pJailRoom, DIRECTION_NORTHWEST, 0xa7, 1, 1);
         DrlgRoom::AllocDrlgOrth(&pConnectorRoom->pOrth, pJailLevel, DIRECTION_NORTHWEST, 0);
-        nOffsetX += pJailLevel->sCoordinatesAndSize.WorldSize.x / 2 - pConnectorRoom->sCoords.WorldPosition.x - 6;
+        nOffsetX += pJailLevel->sCoordinatesAndSize.nSizeTileX / 2 - pConnectorRoom->sCoords.WorldPosition.x - 6;
         nOffsetY -= pConnectorRoom->sCoords.WorldPosition.y + pLvlMazeTxt->SizeY;
         break;
 
       case 2:
         pConnectorRoom = sAllocRoomExAndPickPreset(pJailRoom, DIRECTION_SOUTHEAST, 0xa7, 2, 1);
         DrlgRoom::AllocDrlgOrth(&pConnectorRoom->pOrth, pJailLevel, DIRECTION_SOUTHEAST, 0);
-        nOffsetX += pJailLevel->sCoordinatesAndSize.WorldSize.x - pConnectorRoom->sCoords.WorldPosition.x;
-        nOffsetY += pJailLevel->sCoordinatesAndSize.WorldSize.y / 2 - pConnectorRoom->sCoords.WorldPosition.y + 1;
+        nOffsetX += pJailLevel->sCoordinatesAndSize.nSizeTileX - pConnectorRoom->sCoords.WorldPosition.x;
+        nOffsetY += pJailLevel->sCoordinatesAndSize.nSizeTileY / 2 - pConnectorRoom->sCoords.WorldPosition.y + 1;
         break;
     }
 
@@ -2431,8 +2431,8 @@ static void __stdcall GenerateBarracksLayout(DRLG_LEVEL * pDrlgLevelStrc) {
     GetMinAndMaxCoordinatesFromLevel(pDrlgLevelStrc, &nMinX, &nMinY, &nMaxX, &nMaxY);
     pDrlgLevelStrc->sCoordinatesAndSize.WorldPosition.x = nMinX;
     pDrlgLevelStrc->sCoordinatesAndSize.WorldPosition.y = nMinY;
-    pDrlgLevelStrc->sCoordinatesAndSize.WorldSize.x = nMaxX - nMinX;
-    pDrlgLevelStrc->sCoordinatesAndSize.WorldSize.y = nMaxY - nMinY;
+    pDrlgLevelStrc->sCoordinatesAndSize.nSizeTileX = nMaxX - nMinX;
+    pDrlgLevelStrc->sCoordinatesAndSize.nSizeTileY = nMaxY - nMinY;
 }
 
 // Generates the Act 4 River of Flames level layout. Skips if already in Act 4. Finds the bottom-most and top-most maze rooms, allocates two connector RoomEx entries linked to the adjacent Chaos Sanctuary (level 0x6C), picks one of two predefined replacement room sets (seeded RNG), expands preset rooms, then translates all room world coordinates so the RoF grid aligns with the Chaos Sanctuary. Finally recalculates and writes the level's bounding box from the updated room positions.
@@ -2479,8 +2479,8 @@ static void sGenerateRiverOfFlames(DRLG_LEVEL * pDrlgLevelStrc) {
     }
 
     DrlgRoom::AllocDrlgOrth(&pBridgeRoom3->pOrth, pChaosLevel, DIRECTION_NORTHEAST, 0);
-    int nOffsetX = pChaosLevel->sCoordinatesAndSize.WorldPosition.x + pBridgeRoom3->sCoords.WorldSize.x * 2 - pBridgeRoom3->sCoords.WorldPosition.x;
-    int nOffsetY = pChaosLevel->sCoordinatesAndSize.WorldPosition.y + pChaosLevel->sCoordinatesAndSize.WorldSize.y - pBridgeRoom3->sCoords.WorldPosition.y;
+    int nOffsetX = pChaosLevel->sCoordinatesAndSize.WorldPosition.x + pBridgeRoom3->sCoords.nSizeTileX * 2 - pBridgeRoom3->sCoords.WorldPosition.x;
+    int nOffsetY = pChaosLevel->sCoordinatesAndSize.WorldPosition.y + pChaosLevel->sCoordinatesAndSize.nSizeTileY - pBridgeRoom3->sCoords.WorldPosition.y;
     sReplaceRoom(pDrlgLevelStrc, gaDrlgRiverOfFlamesReplacements + (D2_SeedRoll(&pDrlgLevelStrc->sSeed) & 1), nullptr);
     sExpandRoomsWithPresets(pDrlgLevelStrc, 0x344, pBridgeRoom3);
     for (DRLG_ROOM* pRoomEx = pDrlgLevelStrc->ptRoomFirst; pRoomEx; pRoomEx = pRoomEx->pRoomExNext) {
@@ -2495,8 +2495,8 @@ static void sGenerateRiverOfFlames(DRLG_LEVEL * pDrlgLevelStrc) {
     GetMinAndMaxCoordinatesFromLevel(pDrlgLevelStrc, &nMinX, &nMinY, &nMaxX, &nMaxY);
     pDrlgLevelStrc->sCoordinatesAndSize.WorldPosition.x = nMinX;
     pDrlgLevelStrc->sCoordinatesAndSize.WorldPosition.y = nMinY;
-    pDrlgLevelStrc->sCoordinatesAndSize.WorldSize.x = nMaxX - nMinX;
-    pDrlgLevelStrc->sCoordinatesAndSize.WorldSize.y = nMaxY - nMinY;
+    pDrlgLevelStrc->sCoordinatesAndSize.nSizeTileX = nMaxX - nMinX;
+    pDrlgLevelStrc->sCoordinatesAndSize.nSizeTileY = nMaxY - nMinY;
 }
 
 // Act5 Ice Caves preset-room roller. Advances the level RNG seed (LCG: low*0x6AC690C5 + high), nRoll = seedLow &amp; 3, then unconditionally replaces three room sets (ICECAVES_REPLACE_ONE/TWO/THREE + nRoll via ReplaceRoom). Additionally, for level ids 0x71 and 0x76 replaces set FIVE, and for 0x73 replaces set FOUR then FIVE; other levels return after the first three. Side effect: mutates pLevel->sSeed and swaps preset rooms. Server-side D2Common DRLG maze generation.
@@ -2831,7 +2831,7 @@ static void __stdcall sInitAllRoomsEx(DRLG_ROOM * pRoomEx, DRLG_LEVEL * pLevel) 
     D2DrlgCoordsStrc* pCoords = &pRoomEx->sCoords;
     D2DrlgMapStrc* pDrlgMap = Preset::AllocDrlgMap(pLevel, pPreset->nLevelPrest, (D2DrlgCoordStrc*)pCoords, &pLevel->sSeed);
     sSelectRandomPresetFile(pPreset->nPickedFile, pLevel, pDrlgMap);
-    DRLG_ROOM* pBuiltRoomEx = Preset::BuildArea(pLevel, pDrlgMap, 0, pCoords->WorldSize.x <= 12 && pCoords->WorldSize.y <= 12);
+    DRLG_ROOM* pBuiltRoomEx = Preset::BuildArea(pLevel, pDrlgMap, 0, pCoords->nSizeTileX <= 12 && pCoords->nSizeTileY <= 12);
     for (D2DrlgOrthStrc* pOrth = pRoomEx->pOrth; pOrth; pOrth = pOrth->pNext) {
       if (pOrth->nType == 1) {
         DrlgRoom::AllocNodesForBothRoomEx(pBuiltRoomEx, pOrth->pLink.pRoomEx, pOrth->neDrlgDirection);
@@ -2881,8 +2881,8 @@ static D2_FORCEINLINE DRLG_ROOM * DRLGMAZE_ReplaceRoomPreset(DRLG_LEVEL * pLevel
 void __fastcall GenerateLevel(DRLG_LEVEL * pDrlgLevel) {
     DRLG_ROOM* pRoomEx = DrlgRoom::AllocRoomEx(pDrlgLevel, 2);
     SetRoomSizeFromMazeTxtInline(pRoomEx);
-    pRoomEx->sCoords.WorldPosition.x = pDrlgLevel->sCoordinatesAndSize.WorldPosition.x + (pDrlgLevel->sCoordinatesAndSize.WorldSize.x - pRoomEx->sCoords.WorldSize.x) / 2;
-    pRoomEx->sCoords.WorldPosition.y = pDrlgLevel->sCoordinatesAndSize.WorldPosition.y + (pDrlgLevel->sCoordinatesAndSize.WorldSize.y - pRoomEx->sCoords.WorldSize.y) / 2;
+    pRoomEx->sCoords.WorldPosition.x = pDrlgLevel->sCoordinatesAndSize.WorldPosition.x + (pDrlgLevel->sCoordinatesAndSize.nSizeTileX - pRoomEx->sCoords.nSizeTileX) / 2;
+    pRoomEx->sCoords.WorldPosition.y = pDrlgLevel->sCoordinatesAndSize.WorldPosition.y + (pDrlgLevel->sCoordinatesAndSize.nSizeTileY - pRoomEx->sCoords.nSizeTileY) / 2;
     DrlgRoom::AddRoomExToLevel(pDrlgLevel, pRoomEx);
     switch (pDrlgLevel->nLevelType) {
       case 3:

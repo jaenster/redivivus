@@ -42,8 +42,8 @@ void __fastcall AllocAndInitRoomGrids(DRLG_ROOM * pRoomEx) {
     eAct nAct = DrlgGetActNum(eLevel);
     D2DrlgOutdoorRoomStrc* pOutdoorRoom = pRoomEx->pRoomExData.pRoomExDataOutdoorRoom;
     D2LevelDefsTxt* pLevelDef = DATATBLS::LvlTbls::LevelDefsGetLine(eLevel);
-    int nWidth = pRoomEx->sCoords.WorldSize.x + 1;
-    int nHeight = pRoomEx->sCoords.WorldSize.y + 1;
+    int nWidth = pRoomEx->sCoords.nSizeTileX + 1;
+    int nHeight = pRoomEx->sCoords.nSizeTileY + 1;
     uint32_t nWaypointBits = (uint32_t)pRoomEx->eRoomExFlags >> 0x10 & 3;
     uint32_t nShrineBits = (uint32_t)pRoomEx->eRoomExFlags >> 0xc & 0xf;
     uint32_t nGridFlag = 0;

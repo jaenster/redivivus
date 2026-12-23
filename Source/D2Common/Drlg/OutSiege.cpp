@@ -56,7 +56,7 @@ static void sPlaceAct5SpecialPresets(DRLG_LEVEL * pLevel) {
     D2DrlgLevelDataWildernessLevel* pWildData = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
     for (int i = 0; i < (int)_countof(gaAct5SpecialPresetTable_0); i++) {
       if (pLevel->eLevelId == gaAct5SpecialPresetTable_0[i].eLevelId) {
-        if (pLevel->sCoordinatesAndSize.WorldSize.x > pLevel->sCoordinatesAndSize.WorldSize.y) {
+        if (pLevel->sCoordinatesAndSize.nSizeTileX > pLevel->sCoordinatesAndSize.nSizeTileY) {
           nLvlPrestId = gaAct5SpecialPresetTable_0[i].nLvlPrestHorz;
           DATATBLS::LvlTbls::LvlPrestGetLine(nLvlPrestId);
           if (gaAct5SpecialPresetTable_0[i].bFarSide) {
@@ -362,7 +362,7 @@ static void sPlaceAct5SecondaryBorder(DRLG_LEVEL * pLevel) {
 void __stdcall PlaceAct5SceneryPresets(DRLG_LEVEL * pLevel) {
     BOOL bSuccess;
     int32_t nPresetId;
-    BOOL bTaller = pLevel->sCoordinatesAndSize.WorldSize.x < pLevel->sCoordinatesAndSize.WorldSize.y;
+    BOOL bTaller = pLevel->sCoordinatesAndSize.nSizeTileX < pLevel->sCoordinatesAndSize.nSizeTileY;
     for (int i = 0; i < (int)_countof(gaAct5SceneryPresetTable_0); i++) {
       if (pLevel->eLevelId == gaAct5SceneryPresetTable_0[i][0]) {
         if (bTaller) {

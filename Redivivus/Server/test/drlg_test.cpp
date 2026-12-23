@@ -86,11 +86,11 @@ void CheckBarracks(const BarracksCase & tCase, BOOL bClientSide) {
     DRLG_LEVEL * pBarracks = InitLevel(pDrlg, kBarracks);
     printf("seed %d (%s): barracks at %d,%d size %dx%d\n", (int)tCase.nSeed, bClientSide ? "client" : "server",
         pBarracks->sCoordinatesAndSize.WorldPosition.x, pBarracks->sCoordinatesAndSize.WorldPosition.y,
-        pBarracks->sCoordinatesAndSize.WorldSize.x, pBarracks->sCoordinatesAndSize.WorldSize.y);
+        pBarracks->sCoordinatesAndSize.nSizeTileX, pBarracks->sCoordinatesAndSize.nSizeTileY);
     CHECK_EQ(pBarracks->sCoordinatesAndSize.WorldPosition.x, tCase.nX);
     CHECK_EQ(pBarracks->sCoordinatesAndSize.WorldPosition.y, tCase.nY);
-    CHECK_EQ(pBarracks->sCoordinatesAndSize.WorldSize.x, tCase.nWidth);
-    CHECK_EQ(pBarracks->sCoordinatesAndSize.WorldSize.y, tCase.nHeight);
+    CHECK_EQ(pBarracks->sCoordinatesAndSize.nSizeTileX, tCase.nWidth);
+    CHECK_EQ(pBarracks->sCoordinatesAndSize.nSizeTileY, tCase.nHeight);
     CHECK_EQ(pBarracks->nRoomExCount, tCase.nRooms);
     CHECK(CountRoomsLinkedTo(pDrlg, pCloister, kBarracks) > 0);
     CHECK(CountRoomsLinkedTo(pDrlg, pBarracks, kOuterCloister) > 0);

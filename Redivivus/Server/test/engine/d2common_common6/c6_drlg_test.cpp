@@ -80,8 +80,8 @@ int FirstUnallocated(DRLG * pDrlg) {
 }
 
 bool Inside(const D2DrlgCoordsStrc & c, int nX, int nY) {
-    return nX >= c.WorldPosition.x && nX < c.WorldPosition.x + c.WorldSize.x && nY >= c.WorldPosition.y
-        && nY < c.WorldPosition.y + c.WorldSize.y;
+    return nX >= c.WorldPosition.x && nX < c.WorldPosition.x + c.nSizeTileX && nY >= c.WorldPosition.y
+        && nY < c.WorldPosition.y + c.nSizeTileY;
 }
 
 }  // namespace c6drlg
@@ -164,8 +164,8 @@ TEST_CASE("d2common: c6 drlg a room by coordinates lays out a placed level that 
     REQUIRE(pPlains != nullptr);
     REQUIRE(pPlains->ptRoomFirst == nullptr);
     const D2DrlgCoordsStrc c = pPlains->sCoordinatesAndSize;
-    const int nX = c.WorldPosition.x + c.WorldSize.x / 2;
-    const int nY = c.WorldPosition.y + c.WorldSize.y / 2;
+    const int nX = c.WorldPosition.x + c.nSizeTileX / 2;
+    const int nY = c.WorldPosition.y + c.nSizeTileY / 2;
     // 00642c30: no hint room and no level: the level is found by its rect and laid out first.
     DRLG_ROOM * pRoomEx = Drlg::GetRoomOfCoords(nX, nY, tAct.Drlg(), nullptr, nullptr);
     CHECK(pPlains->ptRoomFirst != nullptr);

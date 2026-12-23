@@ -184,8 +184,8 @@ static void sPopulateGridCoordIndices(D2DrlgCoordIndexCtxStrc * pnFloodFillConte
     uint32_t nCellFlags;
     int nGridY;
     int nGridX;
-    int nWidth = pnFloodFillContext->pRoomEx->sCoords.WorldSize.x;
-    int nHeight = pnFloodFillContext->pRoomEx->sCoords.WorldSize.y;
+    int nWidth = pnFloodFillContext->pRoomEx->sCoords.nSizeTileX;
+    int nHeight = pnFloodFillContext->pRoomEx->sCoords.nSizeTileY;
     for (nGridY = 0; nGridY <= nHeight; nGridY++) {
       for (nGridX = 0; nGridX <= nWidth; nGridX++) {
         nCellFlags = DrlgGrid::GetGridFlags(pnFloodFillContext->pCoordGrid, nGridX, nGridY);
@@ -372,9 +372,9 @@ void __stdcall FillTileGridFlags(DRLG_ROOM * pRoomEx) {
 // @sourcefile .\DRLG\DrlgLogic.cpp
 void __stdcall BuildCoordRegions(DRLG_ROOM * pRoomEx, D2DrlgCoordListStrc * pCoordList) {
     D2PoolManagerStrc* pMemory = pRoomEx->ptDrlgLevel->ptDrlg->pMemoryPool;
-    DRLGLOGIC_InitCoordIndexGrid(pMemory, &pCoordList->sCoordIndexGrid, pRoomEx->sCoords.WorldSize.x + 1, pRoomEx->sCoords.WorldSize.y + 1);
-    const int nWidth = pRoomEx->sCoords.WorldSize.x + 1;
-    const int nHeight = pRoomEx->sCoords.WorldSize.y + 1;
+    DRLGLOGIC_InitCoordIndexGrid(pMemory, &pCoordList->sCoordIndexGrid, pRoomEx->sCoords.nSizeTileX + 1, pRoomEx->sCoords.nSizeTileY + 1);
+    const int nWidth = pRoomEx->sCoords.nSizeTileX + 1;
+    const int nHeight = pRoomEx->sCoords.nSizeTileY + 1;
     for (int nY = 0; nY < nHeight; ++nY) {
       for (int nX = 0; nX < nWidth; ++nX) {
         const int nFlags = DrlgGrid::GetGridFlags(&pCoordList->sOrientationGrid, nX, nY);
@@ -424,15 +424,15 @@ void __stdcall BuildCoordRegions(DRLG_ROOM * pRoomEx, D2DrlgCoordListStrc * pCoo
           pCoord->pBox.left += pRoomEx->sCoords.WorldPosition.x;
           pCoord->pBox.right += pRoomEx->sCoords.WorldPosition.x;
           pCoord->pRect = pCoord->pBox;
-          if (pCoord->pRect.right >= pRoomEx->sCoords.WorldSize.x + pRoomEx->sCoords.WorldPosition.x) {
-            pCoord->pRect.right = pRoomEx->sCoords.WorldSize.x + pRoomEx->sCoords.WorldPosition.x;
+          if (pCoord->pRect.right >= pRoomEx->sCoords.nSizeTileX + pRoomEx->sCoords.WorldPosition.x) {
+            pCoord->pRect.right = pRoomEx->sCoords.nSizeTileX + pRoomEx->sCoords.WorldPosition.x;
           }
 
-          if (pCoord->pRect.bottom >= pRoomEx->sCoords.WorldSize.y + pRoomEx->sCoords.WorldPosition.y) {
-            pCoord->pRect.bottom = pRoomEx->sCoords.WorldSize.y + pRoomEx->sCoords.WorldPosition.y;
+          if (pCoord->pRect.bottom >= pRoomEx->sCoords.nSizeTileY + pRoomEx->sCoords.WorldPosition.y) {
+            pCoord->pRect.bottom = pRoomEx->sCoords.nSizeTileY + pRoomEx->sCoords.WorldPosition.y;
           }
 
-          if (pCoord->pRect.left >= pRoomEx->sCoords.WorldSize.x + pRoomEx->sCoords.WorldPosition.x || pCoord->pRect.top >= pRoomEx->sCoords.WorldSize.y + pRoomEx->sCoords.WorldPosition.y) {
+          if (pCoord->pRect.left >= pRoomEx->sCoords.nSizeTileX + pRoomEx->sCoords.WorldPosition.x || pCoord->pRect.top >= pRoomEx->sCoords.nSizeTileY + pRoomEx->sCoords.WorldPosition.y) {
             pCoord->pRect.left = 0;
             pCoord->pRect.top = 0;
             pCoord->pRect.right = 0;
@@ -459,13 +459,13 @@ void __fastcall AllocDrlgCoordList(DRLG_ROOM * pRoomEx) {
     memset(pCoord, 0, pCoordList->nListSize * sizeof(D2RoomCoordListStrc));
     pCoordList->pCoord->nIndex = pLevel->nLastRoomExCoordsIndex;
     pCoordList->pCoord->pBox.top = pRoomEx->sCoords.WorldPosition.y;
-    pCoordList->pCoord->pBox.bottom = pRoomEx->sCoords.WorldSize.y + pRoomEx->sCoords.WorldPosition.y;
+    pCoordList->pCoord->pBox.bottom = pRoomEx->sCoords.nSizeTileY + pRoomEx->sCoords.WorldPosition.y;
     pCoordList->pCoord->pBox.left = pRoomEx->sCoords.WorldPosition.x;
-    pCoordList->pCoord->pBox.right = pRoomEx->sCoords.WorldSize.x + pRoomEx->sCoords.WorldPosition.x;
+    pCoordList->pCoord->pBox.right = pRoomEx->sCoords.nSizeTileX + pRoomEx->sCoords.WorldPosition.x;
     pCoordList->pCoord->pRect.top = pRoomEx->sCoords.WorldPosition.y;
-    pCoordList->pCoord->pRect.bottom = pRoomEx->sCoords.WorldSize.y + pRoomEx->sCoords.WorldPosition.y;
+    pCoordList->pCoord->pRect.bottom = pRoomEx->sCoords.nSizeTileY + pRoomEx->sCoords.WorldPosition.y;
     pCoordList->pCoord->pRect.left = pRoomEx->sCoords.WorldPosition.x;
-    pCoordList->pCoord->pRect.right = pRoomEx->sCoords.WorldSize.x + pRoomEx->sCoords.WorldPosition.x;
+    pCoordList->pCoord->pRect.right = pRoomEx->sCoords.nSizeTileX + pRoomEx->sCoords.WorldPosition.x;
 }
 
 // pRoomEx in ESI, nY in ECX, nX in EDX: returns pCoord for a single-entry coord list (eFlags bit 0), otherwise the sCoordIndexGrid cell at the room-relative position. Halts (DrlgLogic.cpp line 668, ptLogicalRoomInfo) when the list is missing.
@@ -566,21 +566,21 @@ static void sLinkBorderCoordLists(DRLG_ROOM * pRoomEx) {
         nCoordValue = DrlgRoom::CoordsWithinDistance(&pRoomEx->sCoords, &pSrcRoom->sCoords, 1);
         if (!nCoordValue) {
           nCoordValue = pRoomEx->sCoords.WorldPosition.x;
-          if (nCoordValue <= pRoomEx->sCoords.WorldSize.x + nCoordValue) {
+          if (nCoordValue <= pRoomEx->sCoords.nSizeTileX + nCoordValue) {
             do {
               sLinkCoordListEntry(pRoomEx, pSrcRoom, nCoordValue, pRoomEx->sCoords.WorldPosition.y);
-              sLinkCoordListEntry(pRoomEx, pSrcRoom, nCoordValue, pRoomEx->sCoords.WorldPosition.y + pRoomEx->sCoords.WorldSize.y);
+              sLinkCoordListEntry(pRoomEx, pSrcRoom, nCoordValue, pRoomEx->sCoords.WorldPosition.y + pRoomEx->sCoords.nSizeTileY);
               nCoordValue++;
-            } while (nCoordValue <= pRoomEx->sCoords.WorldSize.x + pRoomEx->sCoords.WorldPosition.x);
+            } while (nCoordValue <= pRoomEx->sCoords.nSizeTileX + pRoomEx->sCoords.WorldPosition.x);
           }
 
           nCoordValue = pRoomEx->sCoords.WorldPosition.y;
-          if (nCoordValue <= pRoomEx->sCoords.WorldSize.y + nCoordValue) {
+          if (nCoordValue <= pRoomEx->sCoords.nSizeTileY + nCoordValue) {
             do {
               sLinkCoordListEntry(pRoomEx, pSrcRoom, pRoomEx->sCoords.WorldPosition.x, nCoordValue);
-              sLinkCoordListEntry(pRoomEx, pSrcRoom, pRoomEx->sCoords.WorldSize.x + pRoomEx->sCoords.WorldPosition.x, nCoordValue);
+              sLinkCoordListEntry(pRoomEx, pSrcRoom, pRoomEx->sCoords.nSizeTileX + pRoomEx->sCoords.WorldPosition.x, nCoordValue);
               nCoordValue++;
-            } while (nCoordValue <= pRoomEx->sCoords.WorldPosition.y + pRoomEx->sCoords.WorldSize.y);
+            } while (nCoordValue <= pRoomEx->sCoords.WorldPosition.y + pRoomEx->sCoords.nSizeTileY);
           }
         }
       }
@@ -603,14 +603,14 @@ void __fastcall BuildRoomCoordList(DRLG_ROOM * pRoomEx, D2DrlgGridStrc * nOrient
     pRoomEx->pDrlgCoordList = pCoordListStrc;
     sSetGridDoorFlags(pGrid, pRoomEx);
     pCoordListStrc->eFlags |= 2;
-    DrlgGrid::InitGridCells(pPoolManagerStrc, &pCoordListStrc->sOrientationGrid, pRoomEx->sCoords.WorldSize.x + 1, pRoomEx->sCoords.WorldSize.y + 1);
+    DrlgGrid::InitGridCells(pPoolManagerStrc, &pCoordListStrc->sOrientationGrid, pRoomEx->sCoords.nSizeTileX + 1, pRoomEx->sCoords.nSizeTileY + 1);
     if (!pLevel->nLastRoomExCoordsIndex) {
       pLevel->nLastRoomExCoordsIndex = 1;
     }
 
     nCoordCount = pLevel->nLastRoomExCoordsIndex;
     nCoordIndexStart = nCoordCount; // steer-ok: the original captures the start index before the calls that fill the coord list
-    DrlgGrid::FillGrid(&sLocalGrid, pRoomEx->sCoords.WorldSize.x + 1, pRoomEx->sCoords.WorldSize.y + 1, aCellsFlags, aCellsRowOffsets);
+    DrlgGrid::FillGrid(&sLocalGrid, pRoomEx->sCoords.nSizeTileX + 1, pRoomEx->sCoords.nSizeTileY + 1, aCellsFlags, aCellsRowOffsets);
     SetGridWallFlags(pRoomEx, &sLocalGrid);
     D2DrlgCoordIndexCtxStrc sCoordCtx;
     memset(&sCoordCtx, 0, sizeof(sCoordCtx));

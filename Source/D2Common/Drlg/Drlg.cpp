@@ -448,20 +448,20 @@ eDrlgDirection __fastcall GetDirectionFromCoordinates(D2DrlgCoordsStrc * pDrlgCo
     int nPos1 = pDrlgCoords->WorldPosition.x;
     int nPos2 = pDrlgCoords2->WorldPosition.x;
     if (nPos1 > nPos2) {
-      if (nPos1 == pDrlgCoords2->WorldSize.x + nPos2) {
+      if (nPos1 == pDrlgCoords2->nSizeTileX + nPos2) {
         return DIRECTION_SOUTHEAST;
       }
-    } else if (nPos2 == pDrlgCoords->WorldSize.x + nPos1) {
+    } else if (nPos2 == pDrlgCoords->nSizeTileX + nPos1) {
       return DIRECTION_SOUTHWEST;
     }
 
     nPos1 = pDrlgCoords->WorldPosition.y;
     nPos2 = pDrlgCoords2->WorldPosition.y;
     if (nPos1 > nPos2) {
-      if (nPos1 == pDrlgCoords2->WorldSize.y + nPos2) {
+      if (nPos1 == pDrlgCoords2->nSizeTileY + nPos2) {
         return DIRECTION_NORTHEAST;
       }
-    } else if (nPos2 == pDrlgCoords->WorldSize.y + nPos1) {
+    } else if (nPos2 == pDrlgCoords->nSizeTileY + nPos1) {
       return DIRECTION_NORTHWEST;
     }
 
@@ -475,12 +475,12 @@ void __fastcall RollSeed(DRLG * pDrlg, DRLG_ROOM * pRoomEx) {
     D2DrlgRoomCoordsStrc sCoordinatesAndSize = {0};
     sCoordinatesAndSize.sTileRect.left = pRoomEx->sCoords.WorldPosition.x;
     sCoordinatesAndSize.sTileRect.top = pRoomEx->sCoords.WorldPosition.y;
-    sCoordinatesAndSize.sTileRect.right = pRoomEx->sCoords.WorldSize.x;
-    sCoordinatesAndSize.sTileRect.bottom = pRoomEx->sCoords.WorldSize.y;
+    sCoordinatesAndSize.sTileRect.right = pRoomEx->sCoords.nSizeTileX;
+    sCoordinatesAndSize.sTileRect.bottom = pRoomEx->sCoords.nSizeTileY;
     sCoordinatesAndSize.nBackCornerGameX = pRoomEx->sCoords.WorldPosition.x;
     sCoordinatesAndSize.nBackCornerGameY = pRoomEx->sCoords.WorldPosition.y;
-    sCoordinatesAndSize.nSizeGameX = pRoomEx->sCoords.WorldSize.x;
-    sCoordinatesAndSize.nSizeGameY = pRoomEx->sCoords.WorldSize.y;
+    sCoordinatesAndSize.nSizeGameX = pRoomEx->sCoords.nSizeTileX;
+    sCoordinatesAndSize.nSizeGameY = pRoomEx->sCoords.nSizeTileY;
     Transform::CoordsRoomToWorld(&sCoordinatesAndSize.nBackCornerGameX, &sCoordinatesAndSize.nBackCornerGameY);
     Transform::CoordsRoomToWorld(&sCoordinatesAndSize.nSizeGameX, &sCoordinatesAndSize.nSizeGameY);
     D2DrlgRoomTilesStrc* pRoomTiles = &pRoomEx->ptDrlgTiles->sRoomTiles;
@@ -556,9 +556,9 @@ static void sInitLevelWarpCoordinates(DRLG_LEVEL * pDrlgLevelStrc) {
         destLevelId = pDrlgLevelStrc->sWarpCoordinates.nEntriesCount;
         pWarpX = pDrlgLevelStrc->sWarpCoordinates.anX + destLevelId;
         pY = pDrlgLevelStrc->sWarpCoordinates.anY + destLevelId;
-        *pWarpX = pRoomEx->sCoords.WorldSize.x / 2 + pRoomEx->sCoords.WorldPosition.x;
+        *pWarpX = pRoomEx->sCoords.nSizeTileX / 2 + pRoomEx->sCoords.WorldPosition.x;
         foundWarpRoom = 0;
-        *pY = pRoomEx->sCoords.WorldSize.y / 2 + pRoomEx->sCoords.WorldPosition.y;
+        *pY = pRoomEx->sCoords.nSizeTileY / 2 + pRoomEx->sCoords.WorldPosition.y;
         Transform::CoordsRoomToWorld(pWarpX, pY);
         pWarpX = &pDrlgLevelStrc->sWarpCoordinates.nEntriesCount;
         (*pWarpX)++;
@@ -606,20 +606,20 @@ void __fastcall GetMinAndMaxCoordinatesFromLevel(DRLG_LEVEL * pLevel, int * pOut
 
     *pOutMinX = pFirstCoords->WorldPosition.x;
     *pOutMinY = pFirstCoords->WorldPosition.y;
-    *pOutMaxX = pFirstCoords->WorldPosition.x + pFirstCoords->WorldSize.x;
-    *pOutMaxY = pFirstCoords->WorldPosition.y + pFirstCoords->WorldSize.y;
+    *pOutMaxX = pFirstCoords->WorldPosition.x + pFirstCoords->nSizeTileX;
+    *pOutMaxY = pFirstCoords->WorldPosition.y + pFirstCoords->nSizeTileY;
 
     while (pRoomEx) {
-      if (pRoomEx->sCoords.WorldPosition.x + pRoomEx->sCoords.WorldSize.x > *pOutMaxX) {
-        *pOutMaxX = pRoomEx->sCoords.WorldPosition.x + pRoomEx->sCoords.WorldSize.x;
+      if (pRoomEx->sCoords.WorldPosition.x + pRoomEx->sCoords.nSizeTileX > *pOutMaxX) {
+        *pOutMaxX = pRoomEx->sCoords.WorldPosition.x + pRoomEx->sCoords.nSizeTileX;
       }
 
       if (pRoomEx->sCoords.WorldPosition.x < *pOutMinX) {
         *pOutMinX = pRoomEx->sCoords.WorldPosition.x;
       }
 
-      if (pRoomEx->sCoords.WorldPosition.y + pRoomEx->sCoords.WorldSize.y > *pOutMaxY) {
-        *pOutMaxY = pRoomEx->sCoords.WorldPosition.y + pRoomEx->sCoords.WorldSize.y;
+      if (pRoomEx->sCoords.WorldPosition.y + pRoomEx->sCoords.nSizeTileY > *pOutMaxY) {
+        *pOutMaxY = pRoomEx->sCoords.WorldPosition.y + pRoomEx->sCoords.nSizeTileY;
       }
 
       if (pRoomEx->sCoords.WorldPosition.y < *pOutMinY) {
@@ -650,11 +650,11 @@ void __fastcall AdjustRoomCoordinates(DRLG_LEVEL * pDrlgLevel) {
 
     GetMinAndMaxCoordinatesFromLevel(pDrlgLevel, &nTileMinX, &nTileMinY, &nTileMaxX, &nTileMaxY);
     DRLG_ROOM* pCurrent = pRoomEx;
-    if (pDrlgLevel->sCoordinatesAndSize.WorldSize.x < nTileMaxX - nTileMinX) {
+    if (pDrlgLevel->sCoordinatesAndSize.nSizeTileX < nTileMaxX - nTileMinX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2eb);
       exit(-1);
     }
-    if (pDrlgLevel->sCoordinatesAndSize.WorldSize.y < nTileMaxY - nTileMinY) {
+    if (pDrlgLevel->sCoordinatesAndSize.nSizeTileY < nTileMaxY - nTileMinY) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ec);
       exit(-1);
     }
@@ -1032,8 +1032,8 @@ void __fastcall SetLevelSizeAndAlignVsDependentLevel(DRLG * pDrlg, DRLG_LEVEL * 
     int nDependX = 0;
     int nDependY = 0;
     int nDependLevelId = pLevelDef->Depend;
-    pLevel->sCoordinatesAndSize.WorldSize.x = pLevelDef->SizeX[pDrlg->nDifficulty];
-    pLevel->sCoordinatesAndSize.WorldSize.y = pLevelDef->SizeY[pDrlg->nDifficulty];
+    pLevel->sCoordinatesAndSize.nSizeTileX = pLevelDef->SizeX[pDrlg->nDifficulty];
+    pLevel->sCoordinatesAndSize.nSizeTileY = pLevelDef->SizeY[pDrlg->nDifficulty];
     if (nDependLevelId) {
       DRLG_LEVEL* pDependLevel = GetLevelAndAlloc(pDrlg, nDependLevelId);
       nDependX = pDependLevel->sCoordinatesAndSize.WorldPosition.x;
@@ -1331,12 +1331,12 @@ uint32_t __fastcall HasOutdoorBorderFlag(DRLG_ROOM * pRoomEx) {
 static inline void SetOrientedSizeInline(D2DrlgCoordsStrc * pCoords, int nOrientation) {
     switch (nOrientation) {
       case 0:
-        pCoords->WorldSize.x = 0x40;
-        pCoords->WorldSize.y = 0xa0;
+        pCoords->nSizeTileX = 0x40;
+        pCoords->nSizeTileY = 0xa0;
         break;
       case 1:
-        pCoords->WorldSize.x = 0xa0;
-        pCoords->WorldSize.y = 0x40;
+        pCoords->nSizeTileX = 0xa0;
+        pCoords->nSizeTileY = 0x40;
         break;
     }
 }
@@ -1346,12 +1346,12 @@ static inline void SetOrientedSizeInline(D2DrlgCoordsStrc * pCoords, int nOrient
 static void __stdcall sInitRoomCoordsFromTable(D2DrlgCoordsStrc * pOutCoords, D2DrlgCoordsStrc * pSrcCoords, int32_t nDirection, int32_t nTableRow) {
     switch (nDirection) {
       case 0:
-        pOutCoords->WorldSize.x = 0x40;
-        pOutCoords->WorldSize.y = 0xa0;
+        pOutCoords->nSizeTileX = 0x40;
+        pOutCoords->nSizeTileY = 0xa0;
         break;
       case 1:
-        pOutCoords->WorldSize.x = 0xa0;
-        pOutCoords->WorldSize.y = 0x40;
+        pOutCoords->nSizeTileX = 0xa0;
+        pOutCoords->nSizeTileY = 0x40;
         break;
     }
 
@@ -1372,8 +1372,8 @@ BOOL __fastcall OrientedFixedOffset(D2DrlgLevelPlacementStrc * pLevelPlacement) 
     SetOrientedSizeInline(pCurNode, nOrientation);
 
     D2DrlgCoordsStrc* pPrevNode = &pLevelPlacement->aCoordsAndSize[pLevelData->aEntry[pLevelPlacement->nCurrentNode].nNodeLevelEntryIdPrev];
-    pCurNode->WorldPosition.x = pPrevNode->WorldPosition.x - pCurNode->WorldSize.x;
-    pCurNode->WorldPosition.y = pPrevNode->WorldSize.y - pCurNode->WorldSize.y - 0x10 + pPrevNode->WorldPosition.y;
+    pCurNode->WorldPosition.x = pPrevNode->WorldPosition.x - pCurNode->nSizeTileX;
+    pCurNode->WorldPosition.y = pPrevNode->nSizeTileY - pCurNode->nSizeTileY - 0x10 + pPrevNode->WorldPosition.y;
     return 1;
 }
 
@@ -1420,14 +1420,14 @@ BOOL __fastcall OrientedTableLookup(D2DrlgLevelPlacementStrc * pLevelPlacement) 
     switch (nCurDir) {
       case 0:
         {
-          pLevelPlacement->aCoordsAndSize[nNodeIdx].WorldSize.x = 0x40;
-          pLevelPlacement->aCoordsAndSize[nNodeIdx].WorldSize.y = 0xa0;
+          pLevelPlacement->aCoordsAndSize[nNodeIdx].nSizeTileX = 0x40;
+          pLevelPlacement->aCoordsAndSize[nNodeIdx].nSizeTileY = 0xa0;
           break;
         }
       case 1:
         {
-          pLevelPlacement->aCoordsAndSize[nNodeIdx].WorldSize.x = 0xa0;
-          pLevelPlacement->aCoordsAndSize[nNodeIdx].WorldSize.y = 0x40;
+          pLevelPlacement->aCoordsAndSize[nNodeIdx].nSizeTileX = 0xa0;
+          pLevelPlacement->aCoordsAndSize[nNodeIdx].nSizeTileY = 0x40;
           break;
         }
     }
@@ -1534,8 +1534,8 @@ static void sSetOutRoomEdgeFlags(DRLG_LEVEL * pDrlgLevelData, DRLG_ROOM * pRoomE
     D2DrlgCoordsStrc sCoords = pRoomEx->sCoords;
     sCoords.WorldPosition.x -= 1;
     sCoords.WorldPosition.y -= 1;
-    sCoords.WorldSize.x += 3;
-    sCoords.WorldSize.y += 3;
+    sCoords.nSizeTileX += 3;
+    sCoords.nSizeTileY += 3;
 
     for (int i = 0; i < pOutdoors->nExitCount; ++i) {
       for (D2DrlgVertexStrc* pVertex = pOutdoors->pAdjacentVertices[i]; pVertex; pVertex = pVertex->pNext) {
@@ -1550,9 +1550,9 @@ static void sSetOutRoomEdgeFlags(DRLG_LEVEL * pDrlgLevelData, DRLG_ROOM * pRoomE
 void __stdcall CalcWallOrientations(DRLG_ROOM * pLevel) {
     int aNeighborFlags[9];
     D2DrlgOutdoorRoomStrc* pOutdoorRoom = pLevel->pRoomExData.pRoomExDataOutdoorRoom;
-    for (int nX = 1; nX <= pLevel->sCoords.WorldSize.x + 1; nX++) {
+    for (int nX = 1; nX <= pLevel->sCoords.nSizeTileX + 1; nX++) {
       D2DrlgGridStrc* pDrlgGrid = &pOutdoorRoom->pCellGrid;
-      int nRow = pLevel->sCoords.WorldSize.y + 1;
+      int nRow = pLevel->sCoords.nSizeTileY + 1;
       sInitGridNeighborBuffer(nX, nRow, pDrlgGrid, (eD2GridCellFlags*)aNeighborFlags);
       for (; nRow >= 1; nRow--) {
         int nNeighborMask = GetNeighborMask(aNeighborFlags);
@@ -1577,7 +1577,7 @@ void __stdcall CalcWallOrientations(DRLG_ROOM * pLevel) {
 // Orchestrator: initializes grid, clips vertices, computes wall orientations for Act1 outdoor rooms.
 // 1.14d mac: 00155d90
 void __fastcall InitAct1RoomGridCells(DRLG_LEVEL * pLevel, DRLG_ROOM * pLevelRoom) {
-    DrlgGrid::InitGridCells(pLevel->ptDrlg->pMemoryPool, &pLevelRoom->pRoomExData.pRoomExDataOutdoorRoom->pCellGrid, pLevelRoom->sCoords.WorldSize.x + 3, pLevelRoom->sCoords.WorldSize.y + 3);
+    DrlgGrid::InitGridCells(pLevel->ptDrlg->pMemoryPool, &pLevelRoom->pRoomExData.pRoomExDataOutdoorRoom->pCellGrid, pLevelRoom->sCoords.nSizeTileX + 3, pLevelRoom->sCoords.nSizeTileY + 3);
     sSetOutRoomEdgeFlags(pLevel, pLevelRoom);
     CalcWallOrientations(pLevelRoom);
 }
@@ -1929,8 +1929,8 @@ static BOOL __stdcall sCheckPathStep(int * pTargetCoords, int nX, int nY, DRLG_L
     D2DrlgCoordsStrc sGridBounds;
     sGridBounds.WorldPosition.x = (int)(intptr_t)pOutdoors->pGridCoordsCellFlags;
     sGridBounds.WorldPosition.y = (int)(intptr_t)pOutdoors->pGridCoordsRowOffsets;
-    sGridBounds.WorldSize.x = pOutdoors->nGridCoordsWidth;
-    sGridBounds.WorldSize.y = pOutdoors->nGridCoordsHeight;
+    sGridBounds.nSizeTileX = pOutdoors->nGridCoordsWidth;
+    sGridBounds.nSizeTileY = pOutdoors->nGridCoordsHeight;
     D2DrlgCoordsStrc* pGridBounds = &sGridBounds;
 #else
     D2DrlgCoordsStrc* pGridBounds = (D2DrlgCoordsStrc*)&pOutdoors->pGridCoordsCellFlags;

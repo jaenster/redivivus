@@ -116,6 +116,43 @@ std::string CurrentFieldName(const std::string & sRecord, const std::string & sN
     return sName;
 }
 
+// An embedded record the tree has replaced by its own fields. A writing holds the same bytes either way, so an old
+// description is read with the fields in its place.
+const struct {
+    const char * szRecord;
+    const char * szOld;
+    std::vector<const char *> aNew;
+} kSplitFields[] = {
+    {"D2DrlgCoordsStrc", "WorldSize", {"nSizeTileX", "nSizeTileY"}},
+};
+
+void SplitFields(SchemaDesc * pDesc) {
+    for (const auto & s : kSplitFields) {
+        const int nRecord = pDesc->FindRecord(s.szRecord);
+        if (nRecord < 0) {
+            continue;
+        }
+        std::vector<DescField> & a = pDesc->aRecords[nRecord].aFields;
+        for (size_t i = 0; i < a.size(); i++) {
+            const DescField f = a[i];
+            if (f.sName != s.szOld || f.eKind != FieldKind::Struct || f.nCount != 1) {
+                continue;
+            }
+            std::vector<DescField> aParts = pDesc->aRecords[f.nTarget].aFields;
+            if (aParts.size() != s.aNew.size()) {
+                continue;
+            }
+            for (size_t k = 0; k < aParts.size(); k++) {
+                aParts[k].sName = s.aNew[k];
+                aParts[k].nOffset += f.nOffset;
+            }
+            a.erase(a.begin() + i);
+            a.insert(a.begin() + i, aParts.begin(), aParts.end());
+            break;
+        }
+    }
+}
+
 std::vector<std::string> Split(const std::string & s) {
     std::vector<std::string> a;
     size_t i = 0;
@@ -327,6 +364,7 @@ bool ParseDesc(const std::string & sText, SchemaDesc * pDesc, std::string * psEr
             }
         }
     }
+    SplitFields(&d);
     *pDesc = std::move(d);
     return true;
 }

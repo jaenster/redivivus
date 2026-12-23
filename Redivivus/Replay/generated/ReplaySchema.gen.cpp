@@ -1754,7 +1754,8 @@ using R87 = D2DrlgCoordsStrc;
 // 87: D2DrlgCoordsStrc (i686 16, x86_64 16)
 const F kFields87[] = {
     {"WorldPosition", RP_OFF(R87, WorldPosition), RP_SIZE(R87, WorldPosition) / 1, 1, {0, 0, 0}, kStruct, Label::None, 60, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"WorldSize", RP_OFF(R87, WorldSize), RP_SIZE(R87, WorldSize) / 1, 1, {0, 0, 0}, kStruct, Label::None, 60, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"nSizeTileX", RP_OFF(R87, nSizeTileX), RP_SIZE(R87, nSizeTileX) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"nSizeTileY", RP_OFF(R87, nSizeTileY), RP_SIZE(R87, nSizeTileY) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
 };
 #if defined(_WIN32) && defined(__i386__)
 static_assert(sizeof(R87) == 16, "D2DrlgCoordsStrc: the i686 layout moved; regenerate the replay schema");
@@ -4801,7 +4802,8 @@ const FieldLayout32 kLayout32_86[] = {
 };
 const FieldLayout32 kLayout32_87[] = {
     {0, 8, 0, 0},
-    {8, 8, 0, 0},
+    {8, 4, 0, 1},
+    {12, 4, 0, 1},
 };
 const FieldLayout32 kLayout32_88[] = {
     {0, 4, 0, 0},
@@ -6106,7 +6108,7 @@ const RecordDesc kRecords[] = {
     {"D2DrlgOrthStrc", (uint32_t)sizeof(D2DrlgOrthStrc), kFields84, 6, (uint8_t)(0), kLayout32_84, 24u},
     {"RpPtr2", (uint32_t)sizeof(RpPtr2), kFields85, 1, (uint8_t)(0), kLayout32_85, 4u},
     {"D2DrlgRoomExDataUnion", (uint32_t)sizeof(D2DrlgRoomExDataUnion), kFields86, 2, (uint8_t)(kRecordUnion), kLayout32_86, 4u},
-    {"D2DrlgCoordsStrc", (uint32_t)sizeof(D2DrlgCoordsStrc), kFields87, 2, (uint8_t)(0), kLayout32_87, 16u},
+    {"D2DrlgCoordsStrc", (uint32_t)sizeof(D2DrlgCoordsStrc), kFields87, 3, (uint8_t)(0), kLayout32_87, 16u},
     {"D2DrlgRoomExRoomTileNodeStrc", (uint32_t)sizeof(D2DrlgRoomExRoomTileNodeStrc), kFields88, 6, (uint8_t)(0), kLayout32_88, 24u},
     {"D2DrlgTileGridStrc", (uint32_t)sizeof(D2DrlgTileGridStrc), kFields89, 6, (uint8_t)(0), kLayout32_89, 44u},
     {"D2PresetUnitStrc", (uint32_t)sizeof(D2PresetUnitStrc), kFields90, 8, (uint8_t)(0), kLayout32_90, 32u},
@@ -6273,8 +6275,8 @@ void UnitKey(const void * pUnit, uint32_t * pnType, uint32_t * pnGuid) {
 const Schema & GeneratedSchema() {
     static const Schema s = {
         kRecords, 192, kRules, 11, kTxt, 8, 0, 10,
-        0x75f68d984f80a46cull, HostTxtRange, UnitKey, Expr, kAssetKinds, 4,
-        0xc650db981b0b8801ull};
+        0x8ec72c1ed581d7daull, HostTxtRange, UnitKey, Expr, kAssetKinds, 4,
+        0x6444f8898c868277ull};
     return s;
 }
 

@@ -160,8 +160,8 @@ namespace D2Common::Drlg {
 void __fastcall BuildKurastDocktownBorders(DRLG_LEVEL * pLevel) {
     int nXIter;
     int nYIter;
-    const int nX = pLevel->sCoordinatesAndSize.WorldSize.x / 8 - 1;
-    const int nY = pLevel->sCoordinatesAndSize.WorldSize.y / 8 - 1;
+    const int nX = pLevel->sCoordinatesAndSize.nSizeTileX / 8 - 1;
+    const int nY = pLevel->sCoordinatesAndSize.nSizeTileY / 8 - 1;
     const int nEastEntranceX = nX / 2;
     const int nPortalX = pLevel->ptDrlg->bJungleInterlink ? 1 : nX - 1;
 
@@ -188,8 +188,8 @@ void __fastcall BuildKurastDocktownBorders(DRLG_LEVEL * pLevel) {
 // 1.14d mac: 00157268
 void __fastcall BuildKurastUpperBorders(DRLG_LEVEL * pLevel) {
     int nIter;
-    int nX = pLevel->sCoordinatesAndSize.WorldSize.x / 8 - 1;
-    int nY = pLevel->sCoordinatesAndSize.WorldSize.y / 8 - 1;
+    int nX = pLevel->sCoordinatesAndSize.nSizeTileX / 8 - 1;
+    int nY = pLevel->sCoordinatesAndSize.nSizeTileY / 8 - 1;
     int nPortalX1 = pLevel->ptDrlg->bJungleInterlink ? 1 : nX - 1;
     int nPortalX2 = pLevel->ptDrlg->bJungleInterlink ? nX - 1 : 1;
     for (nIter = 1; nIter < nX; nIter++) {
@@ -212,8 +212,8 @@ void __fastcall BuildKurastUpperBorders(DRLG_LEVEL * pLevel) {
 // 1.14d mac: 00157487
 void __fastcall BuildKurastCausewayBorders(DRLG_LEVEL * pLevel) {
     int nIter;
-    const int nX = pLevel->sCoordinatesAndSize.WorldSize.x / 8 - 1;
-    const int nY = pLevel->sCoordinatesAndSize.WorldSize.y / 8 - 1;
+    const int nX = pLevel->sCoordinatesAndSize.nSizeTileX / 8 - 1;
+    const int nY = pLevel->sCoordinatesAndSize.nSizeTileY / 8 - 1;
     const int nPortalX = pLevel->ptDrlg->bJungleInterlink ? nX - 1 : 1;
     const int nEntranceX = nX / 2;
 

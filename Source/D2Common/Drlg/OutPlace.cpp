@@ -1301,13 +1301,13 @@ static void __stdcall sCalcEdgeBorderCoords(D2DrlgCoordsStrc * pOutCoords, D2Drl
     switch (nDirection) {
       case 0:
         pOutCoords->WorldPosition.x = pLevelCoords->WorldPosition.x;
-        pOutCoords->WorldPosition.y = pLevelCoords->WorldPosition.y + pLevelCoords->WorldSize.y;
+        pOutCoords->WorldPosition.y = pLevelCoords->WorldPosition.y + pLevelCoords->nSizeTileY;
         if (nVariant == 1) {
           pOutCoords->WorldPosition.x -= 16;
         }
         break;
       case 1:
-        pOutCoords->WorldPosition.x = pLevelCoords->WorldPosition.x - pOutCoords->WorldSize.x;
+        pOutCoords->WorldPosition.x = pLevelCoords->WorldPosition.x - pOutCoords->nSizeTileX;
         pOutCoords->WorldPosition.y = pLevelCoords->WorldPosition.y;
         if (nVariant == 1) {
           pOutCoords->WorldPosition.y -= 16;
@@ -1316,15 +1316,15 @@ static void __stdcall sCalcEdgeBorderCoords(D2DrlgCoordsStrc * pOutCoords, D2Drl
         }
         break;
       case 2:
-        pOutCoords->WorldPosition.x = pLevelCoords->WorldPosition.x + pLevelCoords->WorldSize.x - pOutCoords->WorldSize.x;
-        pOutCoords->WorldPosition.y = pLevelCoords->WorldPosition.y - pOutCoords->WorldSize.y;
+        pOutCoords->WorldPosition.x = pLevelCoords->WorldPosition.x + pLevelCoords->nSizeTileX - pOutCoords->nSizeTileX;
+        pOutCoords->WorldPosition.y = pLevelCoords->WorldPosition.y - pOutCoords->nSizeTileY;
         if (nVariant == 1) {
           pOutCoords->WorldPosition.x += 16;
         }
         break;
       case 3:
-        pOutCoords->WorldPosition.x = pLevelCoords->WorldPosition.x + pLevelCoords->WorldSize.x;
-        pOutCoords->WorldPosition.y = pLevelCoords->WorldPosition.y + pLevelCoords->WorldSize.y - pOutCoords->WorldSize.y;
+        pOutCoords->WorldPosition.x = pLevelCoords->WorldPosition.x + pLevelCoords->nSizeTileX;
+        pOutCoords->WorldPosition.y = pLevelCoords->WorldPosition.y + pLevelCoords->nSizeTileY - pOutCoords->nSizeTileY;
         if (nVariant == 1) {
           pOutCoords->WorldPosition.y += 16;
         } else if (nVariant == 2) {
@@ -1345,15 +1345,15 @@ static void __stdcall sCalcEdgeBorderCoords(D2DrlgCoordsStrc * pOutCoords, D2Drl
 static void __stdcall sCalcEdgeBorderCoordsFlipped(D2DrlgCoordsStrc * pOutCoords, D2DrlgCoordsStrc * pLevelCoords, int32_t nVariant, int32_t nDirection) {
     switch (nDirection) {
       case 0:
-        pOutCoords->WorldPosition.x = pLevelCoords->WorldPosition.x + pLevelCoords->WorldSize.x - pOutCoords->WorldSize.x;
-        pOutCoords->WorldPosition.y = pLevelCoords->WorldPosition.y + pLevelCoords->WorldSize.y;
+        pOutCoords->WorldPosition.x = pLevelCoords->WorldPosition.x + pLevelCoords->nSizeTileX - pOutCoords->nSizeTileX;
+        pOutCoords->WorldPosition.y = pLevelCoords->WorldPosition.y + pLevelCoords->nSizeTileY;
         if (nVariant == 1) {
           pOutCoords->WorldPosition.x += 16;
         }
         break;
       case 1:
-        pOutCoords->WorldPosition.x = pLevelCoords->WorldPosition.x - pOutCoords->WorldSize.x;
-        pOutCoords->WorldPosition.y = pLevelCoords->WorldPosition.y + pLevelCoords->WorldSize.y - pOutCoords->WorldSize.y;
+        pOutCoords->WorldPosition.x = pLevelCoords->WorldPosition.x - pOutCoords->nSizeTileX;
+        pOutCoords->WorldPosition.y = pLevelCoords->WorldPosition.y + pLevelCoords->nSizeTileY - pOutCoords->nSizeTileY;
         if (nVariant == 1) {
           pOutCoords->WorldPosition.y += 16;
         } else if (nVariant == 2) {
@@ -1362,13 +1362,13 @@ static void __stdcall sCalcEdgeBorderCoordsFlipped(D2DrlgCoordsStrc * pOutCoords
         break;
       case 2:
         pOutCoords->WorldPosition.x = pLevelCoords->WorldPosition.x;
-        pOutCoords->WorldPosition.y = pLevelCoords->WorldPosition.y - pOutCoords->WorldSize.y;
+        pOutCoords->WorldPosition.y = pLevelCoords->WorldPosition.y - pOutCoords->nSizeTileY;
         if (nVariant == 1) {
           pOutCoords->WorldPosition.x -= 16;
         }
         break;
       case 3:
-        pOutCoords->WorldPosition.x = pLevelCoords->WorldPosition.x + pLevelCoords->WorldSize.x;
+        pOutCoords->WorldPosition.x = pLevelCoords->WorldPosition.x + pLevelCoords->nSizeTileX;
         pOutCoords->WorldPosition.y = pLevelCoords->WorldPosition.y;
         if (nVariant == 1) {
           pOutCoords->WorldPosition.y -= 16;
@@ -1393,74 +1393,74 @@ static void __stdcall sCalcCornerBorderCoords(D2DrlgCoordsStrc * pLevelCoords, D
     switch (nCornerType) {
       case 0:
         pOutCoords->WorldPosition.x = pLevelCoords->WorldPosition.x;
-      pOutCoords->WorldPosition.y = pLevelCoords->WorldSize.y + pLevelCoords->WorldPosition.y;
+      pOutCoords->WorldPosition.y = pLevelCoords->nSizeTileY + pLevelCoords->WorldPosition.y;
       if (nVariant == 1) {
-        pOutCoords->WorldPosition.x -= pOutCoords->WorldSize.x / 2 + 8;
+        pOutCoords->WorldPosition.x -= pOutCoords->nSizeTileX / 2 + 8;
         return;
       }
       break;
       case 1:
         pOutCoords->WorldPosition.x = pLevelCoords->WorldPosition.x;
-      pOutCoords->WorldPosition.y = pLevelCoords->WorldSize.y + pLevelCoords->WorldPosition.y;
+      pOutCoords->WorldPosition.y = pLevelCoords->nSizeTileY + pLevelCoords->WorldPosition.y;
       if (nVariant == 1) {
-        pOutCoords->WorldPosition.x += pOutCoords->WorldSize.x / 2 + 8;
+        pOutCoords->WorldPosition.x += pOutCoords->nSizeTileX / 2 + 8;
         return;
       }
 
       break;
       case 2:
-        pOutCoords->WorldPosition.x = pLevelCoords->WorldPosition.x - pOutCoords->WorldSize.x;
+        pOutCoords->WorldPosition.x = pLevelCoords->WorldPosition.x - pOutCoords->nSizeTileX;
       nAdjustedPos = pLevelCoords->WorldPosition.y;
       pOutCoords->WorldPosition.y = nAdjustedPos;
       if (nVariant == 1) {
-        pOutCoords->WorldPosition.y = nAdjustedPos - pOutCoords->WorldSize.y / 2 - 8;
+        pOutCoords->WorldPosition.y = nAdjustedPos - pOutCoords->nSizeTileY / 2 - 8;
         return;
       }
 
       break;
       case 3:
-        pOutCoords->WorldPosition.x = pLevelCoords->WorldPosition.x - pOutCoords->WorldSize.x;
+        pOutCoords->WorldPosition.x = pLevelCoords->WorldPosition.x - pOutCoords->nSizeTileX;
       nAdjustedPos = pLevelCoords->WorldPosition.y;
       pOutCoords->WorldPosition.y = nAdjustedPos;
       if (nVariant == 1) {
-        pOutCoords->WorldPosition.y = pOutCoords->WorldSize.y / 2 + 8 + nAdjustedPos;
+        pOutCoords->WorldPosition.y = pOutCoords->nSizeTileY / 2 + 8 + nAdjustedPos;
         return;
       }
 
       break;
       case 4:
         pOutCoords->WorldPosition.x = pLevelCoords->WorldPosition.x;
-      pOutCoords->WorldPosition.y = pLevelCoords->WorldPosition.y - pOutCoords->WorldSize.y;
+      pOutCoords->WorldPosition.y = pLevelCoords->WorldPosition.y - pOutCoords->nSizeTileY;
       if (nVariant == 1) {
-        pOutCoords->WorldPosition.x -= pOutCoords->WorldSize.x / 2 + 8;
+        pOutCoords->WorldPosition.x -= pOutCoords->nSizeTileX / 2 + 8;
         return;
       }
       break;
       case 5:
         pOutCoords->WorldPosition.x = pLevelCoords->WorldPosition.x;
-      pOutCoords->WorldPosition.y = pLevelCoords->WorldPosition.y - pOutCoords->WorldSize.y;
+      pOutCoords->WorldPosition.y = pLevelCoords->WorldPosition.y - pOutCoords->nSizeTileY;
       if (nVariant == 1) {
-        pOutCoords->WorldPosition.x += pOutCoords->WorldSize.x / 2 + 8;
+        pOutCoords->WorldPosition.x += pOutCoords->nSizeTileX / 2 + 8;
         return;
       }
 
       break;
       case 6:
-        pOutCoords->WorldPosition.x = pLevelCoords->WorldSize.x + pLevelCoords->WorldPosition.x;
+        pOutCoords->WorldPosition.x = pLevelCoords->nSizeTileX + pLevelCoords->WorldPosition.x;
       nAdjustedPos = pLevelCoords->WorldPosition.y;
       pOutCoords->WorldPosition.y = nAdjustedPos;
       if (nVariant == 1) {
-        pOutCoords->WorldPosition.y = nAdjustedPos - pOutCoords->WorldSize.y / 2 - 8;
+        pOutCoords->WorldPosition.y = nAdjustedPos - pOutCoords->nSizeTileY / 2 - 8;
         return;
       }
 
       break;
       case 7:
-        pOutCoords->WorldPosition.x = pLevelCoords->WorldSize.x + pLevelCoords->WorldPosition.x;
+        pOutCoords->WorldPosition.x = pLevelCoords->nSizeTileX + pLevelCoords->WorldPosition.x;
       nAdjustedPos = pLevelCoords->WorldPosition.y;
       pOutCoords->WorldPosition.y = nAdjustedPos;
       if (nVariant == 1) {
-        pOutCoords->WorldPosition.y = pOutCoords->WorldSize.y / 2 + 8 + nAdjustedPos;
+        pOutCoords->WorldPosition.y = pOutCoords->nSizeTileY / 2 + 8 + nAdjustedPos;
       }
     }
 }
@@ -1483,58 +1483,58 @@ static inline void DRLGPLACE_SetAdjacentCoords8Dir(D2DrlgCoordsStrc * pPrevCoord
     switch (nDirection) {
       case 0:
         pCoords->WorldPosition.x = pPrevCoords->WorldPosition.x;
-        pCoords->WorldPosition.y = pPrevCoords->WorldPosition.y + pPrevCoords->WorldSize.y;
+        pCoords->WorldPosition.y = pPrevCoords->WorldPosition.y + pPrevCoords->nSizeTileY;
         if (nOffsetMode == 1) {
-          pCoords->WorldPosition.x -= pCoords->WorldSize.x / 2 + 8;
+          pCoords->WorldPosition.x -= pCoords->nSizeTileX / 2 + 8;
         }
         break;
       case 1:
         pCoords->WorldPosition.x = pPrevCoords->WorldPosition.x;
-        pCoords->WorldPosition.y = pPrevCoords->WorldPosition.y + pPrevCoords->WorldSize.y;
+        pCoords->WorldPosition.y = pPrevCoords->WorldPosition.y + pPrevCoords->nSizeTileY;
         if (nOffsetMode == 1) {
-          pCoords->WorldPosition.x += pCoords->WorldSize.x / 2 + 8;
+          pCoords->WorldPosition.x += pCoords->nSizeTileX / 2 + 8;
         }
         break;
       case 2:
-        pCoords->WorldPosition.x = pPrevCoords->WorldPosition.x - pCoords->WorldSize.x;
+        pCoords->WorldPosition.x = pPrevCoords->WorldPosition.x - pCoords->nSizeTileX;
         pCoords->WorldPosition.y = pPrevCoords->WorldPosition.y;
         if (nOffsetMode == 1) {
-          pCoords->WorldPosition.y -= pCoords->WorldSize.y / 2 + 8;
+          pCoords->WorldPosition.y -= pCoords->nSizeTileY / 2 + 8;
         }
         break;
       case 3:
-        pCoords->WorldPosition.x = pPrevCoords->WorldPosition.x - pCoords->WorldSize.x;
+        pCoords->WorldPosition.x = pPrevCoords->WorldPosition.x - pCoords->nSizeTileX;
         pCoords->WorldPosition.y = pPrevCoords->WorldPosition.y;
         if (nOffsetMode == 1) {
-          pCoords->WorldPosition.y += pCoords->WorldSize.y / 2 + 8;
+          pCoords->WorldPosition.y += pCoords->nSizeTileY / 2 + 8;
         }
         break;
       case 4:
         pCoords->WorldPosition.x = pPrevCoords->WorldPosition.x;
-        pCoords->WorldPosition.y = pPrevCoords->WorldPosition.y - pCoords->WorldSize.y;
+        pCoords->WorldPosition.y = pPrevCoords->WorldPosition.y - pCoords->nSizeTileY;
         if (nOffsetMode == 1) {
-          pCoords->WorldPosition.x -= pCoords->WorldSize.x / 2 + 8;
+          pCoords->WorldPosition.x -= pCoords->nSizeTileX / 2 + 8;
         }
         break;
       case 5:
         pCoords->WorldPosition.x = pPrevCoords->WorldPosition.x;
-        pCoords->WorldPosition.y = pPrevCoords->WorldPosition.y - pCoords->WorldSize.y;
+        pCoords->WorldPosition.y = pPrevCoords->WorldPosition.y - pCoords->nSizeTileY;
         if (nOffsetMode == 1) {
-          pCoords->WorldPosition.x += pCoords->WorldSize.x / 2 + 8;
+          pCoords->WorldPosition.x += pCoords->nSizeTileX / 2 + 8;
         }
         break;
       case 6:
-        pCoords->WorldPosition.x = pPrevCoords->WorldPosition.x + pPrevCoords->WorldSize.x;
+        pCoords->WorldPosition.x = pPrevCoords->WorldPosition.x + pPrevCoords->nSizeTileX;
         pCoords->WorldPosition.y = pPrevCoords->WorldPosition.y;
         if (nOffsetMode == 1) {
-          pCoords->WorldPosition.y -= pCoords->WorldSize.y / 2 + 8;
+          pCoords->WorldPosition.y -= pCoords->nSizeTileY / 2 + 8;
         }
         break;
       case 7:
-        pCoords->WorldPosition.x = pPrevCoords->WorldPosition.x + pPrevCoords->WorldSize.x;
+        pCoords->WorldPosition.x = pPrevCoords->WorldPosition.x + pPrevCoords->nSizeTileX;
         pCoords->WorldPosition.y = pPrevCoords->WorldPosition.y;
         if (nOffsetMode == 1) {
-          pCoords->WorldPosition.y += pCoords->WorldSize.y / 2 + 8;
+          pCoords->WorldPosition.y += pCoords->nSizeTileY / 2 + 8;
         }
         break;
     }
@@ -1613,19 +1613,19 @@ BOOL __fastcall LDE4(D2DrlgLevelPlacementStrc * pLevelPlacement) {
       switch (pLevelPlacement->aCurrentDir[nCurrentNode]) {
         case 0:
           pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.x = pPrevCoordsEntry->WorldPosition.x;
-        pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.y = pPrevCoordsEntry->WorldSize.y + pPrevCoordsEntry->WorldPosition.y;
+        pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.y = pPrevCoordsEntry->nSizeTileY + pPrevCoordsEntry->WorldPosition.y;
         return 1;
         case 1:
-          nOffsetX = pPrevCoordsEntry->WorldPosition.x - pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldSize.x;
+          nOffsetX = pPrevCoordsEntry->WorldPosition.x - pLevelPlacement->aCoordsAndSize[nCurrentNode].nSizeTileX;
         break;
         case 2:
-          pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.x = pPrevCoordsEntry->WorldSize.x - pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldSize.x + pPrevCoordsEntry->WorldPosition.x;
-        pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.y = pPrevCoordsEntry->WorldPosition.y - pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldSize.y;
+          pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.x = pPrevCoordsEntry->nSizeTileX - pLevelPlacement->aCoordsAndSize[nCurrentNode].nSizeTileX + pPrevCoordsEntry->WorldPosition.x;
+        pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.y = pPrevCoordsEntry->WorldPosition.y - pLevelPlacement->aCoordsAndSize[nCurrentNode].nSizeTileY;
         return 1;
         case 3:
-          nOffsetX = pPrevCoordsEntry->WorldSize.x + pPrevCoordsEntry->WorldPosition.x;
+          nOffsetX = pPrevCoordsEntry->nSizeTileX + pPrevCoordsEntry->WorldPosition.x;
         pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.x = nOffsetX;
-        pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.y = pPrevCoordsEntry->WorldSize.y - pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldSize.y - 8 + pPrevCoordsEntry->WorldPosition.y;
+        pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.y = pPrevCoordsEntry->nSizeTileY - pLevelPlacement->aCoordsAndSize[nCurrentNode].nSizeTileY - 8 + pPrevCoordsEntry->WorldPosition.y;
         return 1;
         default:
           return 1;
@@ -1633,20 +1633,20 @@ BOOL __fastcall LDE4(D2DrlgLevelPlacementStrc * pLevelPlacement) {
     } else {
       switch (pLevelPlacement->aCurrentDir[nCurrentNode]) {
         case 0:
-          pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.x = pPrevCoordsEntry->WorldSize.x - pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldSize.x + pPrevCoordsEntry->WorldPosition.x;
-        pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.y = pPrevCoordsEntry->WorldSize.y + pPrevCoordsEntry->WorldPosition.y;
+          pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.x = pPrevCoordsEntry->nSizeTileX - pLevelPlacement->aCoordsAndSize[nCurrentNode].nSizeTileX + pPrevCoordsEntry->WorldPosition.x;
+        pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.y = pPrevCoordsEntry->nSizeTileY + pPrevCoordsEntry->WorldPosition.y;
         return 1;
         case 1:
-          nOffsetX = pPrevCoordsEntry->WorldPosition.x - pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldSize.x;
+          nOffsetX = pPrevCoordsEntry->WorldPosition.x - pLevelPlacement->aCoordsAndSize[nCurrentNode].nSizeTileX;
         pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.x = nOffsetX;
-        pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.y = pPrevCoordsEntry->WorldSize.y - pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldSize.y - 8 + pPrevCoordsEntry->WorldPosition.y;
+        pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.y = pPrevCoordsEntry->nSizeTileY - pLevelPlacement->aCoordsAndSize[nCurrentNode].nSizeTileY - 8 + pPrevCoordsEntry->WorldPosition.y;
         return 1;
         case 2:
           pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.x = pPrevCoordsEntry->WorldPosition.x;
-        pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.y = pPrevCoordsEntry->WorldPosition.y - pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldSize.y;
+        pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.y = pPrevCoordsEntry->WorldPosition.y - pLevelPlacement->aCoordsAndSize[nCurrentNode].nSizeTileY;
         return 1;
         case 3:
-          nOffsetX = pPrevCoordsEntry->WorldSize.x + pPrevCoordsEntry->WorldPosition.x;
+          nOffsetX = pPrevCoordsEntry->nSizeTileX + pPrevCoordsEntry->WorldPosition.x;
         break;
         default:
           return 1;
@@ -1658,7 +1658,7 @@ BOOL __fastcall LDE4(D2DrlgLevelPlacementStrc * pLevelPlacement) {
     return 1;
 }
 
-// DRLG level-placement step callback (LDE variant 3): computes the world position and size of the current maze/level node relative to its predecessor. On first visit for a node it seed-randomizes an initial direction (0..3) and flip bit; on later visits it advances the direction/step counter and returns FALSE when it cycles back to the initial state (no more placements). Sets the node's WorldSize (0x38x0x60 or rotated 0x60x0x38 by orientation) then, switching on direction and step parity, positions it adjacent to the previous node's coords (with 0x10 gap adjustments). Returns TRUE while a valid placement was produced, FALSE when exhausted.
+// DRLG level-placement step callback (LDE variant 3): computes the world position and size of the current maze/level node relative to its predecessor. On first visit for a node it seed-randomizes an initial direction (0..3) and flip bit; on later visits it advances the direction/step counter and returns FALSE when it cycles back to the initial state (no more placements). Sets the node's size (0x38x0x60 or rotated 0x60x0x38 by orientation) then, switching on direction and step parity, positions it adjacent to the previous node's coords (with 0x10 gap adjustments). Returns TRUE while a valid placement was produced, FALSE when exhausted.
 // 1.14d mac: 0015ba7c
 BOOL __fastcall LDE3(D2DrlgLevelPlacementStrc * pLevelPlacement) {
     if (pLevelPlacement->aInitialDir[pLevelPlacement->nCurrentNode] == -1) {
@@ -1677,8 +1677,8 @@ BOOL __fastcall LDE3(D2DrlgLevelPlacementStrc * pLevelPlacement) {
       pLevelPlacement->aStepCounter[pLevelPlacement->nCurrentNode] = nNextFlip;
     }
 
-    pLevelPlacement->aCoordsAndSize[pLevelPlacement->nCurrentNode].WorldSize.x = pLevelPlacement->aCurrentDir[pLevelPlacement->nCurrentNode] % 2 ? 96 : 56;
-    pLevelPlacement->aCoordsAndSize[pLevelPlacement->nCurrentNode].WorldSize.y = pLevelPlacement->aCurrentDir[pLevelPlacement->nCurrentNode] % 2 ? 56 : 96;
+    pLevelPlacement->aCoordsAndSize[pLevelPlacement->nCurrentNode].nSizeTileX = pLevelPlacement->aCurrentDir[pLevelPlacement->nCurrentNode] % 2 ? 96 : 56;
+    pLevelPlacement->aCoordsAndSize[pLevelPlacement->nCurrentNode].nSizeTileY = pLevelPlacement->aCurrentDir[pLevelPlacement->nCurrentNode] % 2 ? 56 : 96;
 
     int nCurrentNode = pLevelPlacement->nCurrentNode;
     D2DrlgCoordsStrc* pPrevCoords = &pLevelPlacement->aCoordsAndSize[pLevelPlacement->pLevelData->aEntry[nCurrentNode].nNodeLevelEntryIdPrev];
@@ -1700,19 +1700,19 @@ BOOL __fastcall LDE5(D2DrlgLevelPlacementStrc * pLevelPlacement) {
     switch (pLevelPlacement->aCurrentDir[nCurrentNode]) {
       case 0:
         pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.x = pCoordsPrev->WorldPosition.x;
-      pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.y = pCoordsPrev->WorldSize.y + pCoordsPrev->WorldPosition.y;
+      pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.y = pCoordsPrev->nSizeTileY + pCoordsPrev->WorldPosition.y;
       return 1;
       case 1:
-        pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.x = pCoordsPrev->WorldPosition.x - pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldSize.x;
+        pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.x = pCoordsPrev->WorldPosition.x - pLevelPlacement->aCoordsAndSize[nCurrentNode].nSizeTileX;
       pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.y = pCoordsPrev->WorldPosition.y;
       return 1;
       case 2:
-        pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.x = pCoordsPrev->WorldSize.x - pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldSize.x + pCoordsPrev->WorldPosition.x;
-      pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.y = pCoordsPrev->WorldPosition.y - pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldSize.y;
+        pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.x = pCoordsPrev->nSizeTileX - pLevelPlacement->aCoordsAndSize[nCurrentNode].nSizeTileX + pCoordsPrev->WorldPosition.x;
+      pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.y = pCoordsPrev->WorldPosition.y - pLevelPlacement->aCoordsAndSize[nCurrentNode].nSizeTileY;
       return 1;
       case 3:
-        pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.x = pCoordsPrev->WorldSize.x + pCoordsPrev->WorldPosition.x;
-      pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.y = pCoordsPrev->WorldSize.y - pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldSize.y + pCoordsPrev->WorldPosition.y;
+        pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.x = pCoordsPrev->nSizeTileX + pCoordsPrev->WorldPosition.x;
+      pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.y = pCoordsPrev->nSizeTileY - pLevelPlacement->aCoordsAndSize[nCurrentNode].nSizeTileY + pCoordsPrev->WorldPosition.y;
     }
 
     return 1;
@@ -1740,26 +1740,26 @@ BOOL __fastcall Adjacent2DirRandom(D2DrlgLevelPlacementStrc * pLevelPlacement) {
     nNodeIdx = pLevelPlacement->nCurrentNode;
     D2DrlgCoordsStrc* pPrevCoordsEntry = pLevelPlacement->aCoordsAndSize + pLevelPlacement->pLevelData->aEntry[nNodeIdx].nNodeLevelEntryIdPrev;
     if (pLevelPlacement->aCurrentDir[nNodeIdx] == 1) {
-      pLevelPlacement->aCoordsAndSize[nNodeIdx].WorldPosition.x = pPrevCoordsEntry->WorldPosition.x - pLevelPlacement->aCoordsAndSize[nNodeIdx].WorldSize.x;
+      pLevelPlacement->aCoordsAndSize[nNodeIdx].WorldPosition.x = pPrevCoordsEntry->WorldPosition.x - pLevelPlacement->aCoordsAndSize[nNodeIdx].nSizeTileX;
       pLevelPlacement->aCoordsAndSize[nNodeIdx].WorldPosition.y = pPrevCoordsEntry->WorldPosition.y;
       return 1;
     }
 
     switch (pLevelPlacement->aCurrentDir[nNodeIdx]) {
       case 0:
-        pLevelPlacement->aCoordsAndSize[nNodeIdx].WorldPosition.x = pPrevCoordsEntry->WorldSize.x - pLevelPlacement->aCoordsAndSize[nNodeIdx].WorldSize.x + pPrevCoordsEntry->WorldPosition.x;
-      pLevelPlacement->aCoordsAndSize[nNodeIdx].WorldPosition.y = pPrevCoordsEntry->WorldSize.y + pPrevCoordsEntry->WorldPosition.y;
+        pLevelPlacement->aCoordsAndSize[nNodeIdx].WorldPosition.x = pPrevCoordsEntry->nSizeTileX - pLevelPlacement->aCoordsAndSize[nNodeIdx].nSizeTileX + pPrevCoordsEntry->WorldPosition.x;
+      pLevelPlacement->aCoordsAndSize[nNodeIdx].WorldPosition.y = pPrevCoordsEntry->nSizeTileY + pPrevCoordsEntry->WorldPosition.y;
       return 1;
       case 1:
-        pLevelPlacement->aCoordsAndSize[nNodeIdx].WorldPosition.x = pPrevCoordsEntry->WorldPosition.x - pLevelPlacement->aCoordsAndSize[nNodeIdx].WorldSize.x;
-      pLevelPlacement->aCoordsAndSize[nNodeIdx].WorldPosition.y = pPrevCoordsEntry->WorldSize.y - pLevelPlacement->aCoordsAndSize[nNodeIdx].WorldSize.y + pPrevCoordsEntry->WorldPosition.y;
+        pLevelPlacement->aCoordsAndSize[nNodeIdx].WorldPosition.x = pPrevCoordsEntry->WorldPosition.x - pLevelPlacement->aCoordsAndSize[nNodeIdx].nSizeTileX;
+      pLevelPlacement->aCoordsAndSize[nNodeIdx].WorldPosition.y = pPrevCoordsEntry->nSizeTileY - pLevelPlacement->aCoordsAndSize[nNodeIdx].nSizeTileY + pPrevCoordsEntry->WorldPosition.y;
       return 1;
       case 2:
         pLevelPlacement->aCoordsAndSize[nNodeIdx].WorldPosition.x = pPrevCoordsEntry->WorldPosition.x;
-      pLevelPlacement->aCoordsAndSize[nNodeIdx].WorldPosition.y = pPrevCoordsEntry->WorldPosition.y - pLevelPlacement->aCoordsAndSize[nNodeIdx].WorldSize.y;
+      pLevelPlacement->aCoordsAndSize[nNodeIdx].WorldPosition.y = pPrevCoordsEntry->WorldPosition.y - pLevelPlacement->aCoordsAndSize[nNodeIdx].nSizeTileY;
       return 1;
       case 3:
-        pLevelPlacement->aCoordsAndSize[nNodeIdx].WorldPosition.x = pPrevCoordsEntry->WorldSize.x + pPrevCoordsEntry->WorldPosition.x;
+        pLevelPlacement->aCoordsAndSize[nNodeIdx].WorldPosition.x = pPrevCoordsEntry->nSizeTileX + pPrevCoordsEntry->WorldPosition.x;
       pLevelPlacement->aCoordsAndSize[nNodeIdx].WorldPosition.y = pPrevCoordsEntry->WorldPosition.y;
     }
 
@@ -1785,7 +1785,7 @@ BOOL __fastcall Adjacent8DirAligned(D2DrlgLevelPlacementStrc * pLevelPlacement) 
     return 1;
 }
 
-// Places the current DRLG level node adjacent to its predecessor in one of 4 cardinal directions (dir 0-3), with random mirroring controlled by a single seed bit. Sets the node's WorldPosition relative to the previous node's WorldPosition+WorldSize; the mirrored path sets gdwDrlgLevelPlacementFlags=0x800000 (connector side flag) and the non-mirrored path sets 0x400000. Always returns TRUE.
+// Places the current DRLG level node adjacent to its predecessor in one of 4 cardinal directions (dir 0-3), with random mirroring controlled by a single seed bit. Sets the node's WorldPosition relative to the previous node's WorldPosition plus its size; the mirrored path sets gdwDrlgLevelPlacementFlags=0x800000 (connector side flag) and the non-mirrored path sets 0x400000. Always returns TRUE.
 // 1.14d mac: 0015b0cd
 BOOL __fastcall Adjacent4DirMirrored(D2DrlgLevelPlacementStrc * pLevelPlacement) {
     pLevelPlacement->aInitialDir[pLevelPlacement->nCurrentNode] = 3;
@@ -1797,19 +1797,19 @@ BOOL __fastcall Adjacent4DirMirrored(D2DrlgLevelPlacementStrc * pLevelPlacement)
       switch (pLevelPlacement->aCurrentDir[pLevelPlacement->nCurrentNode]) {
         case 0:
           pCurNode->WorldPosition.x = pPrevNode->WorldPosition.x;
-          pCurNode->WorldPosition.y = pPrevNode->WorldSize.y + pPrevNode->WorldPosition.y;
+          pCurNode->WorldPosition.y = pPrevNode->nSizeTileY + pPrevNode->WorldPosition.y;
           break;
         case 1:
-          pCurNode->WorldPosition.x = pPrevNode->WorldPosition.x - pCurNode->WorldSize.x;
+          pCurNode->WorldPosition.x = pPrevNode->WorldPosition.x - pCurNode->nSizeTileX;
           pCurNode->WorldPosition.y = pPrevNode->WorldPosition.y;
           break;
         case 2:
-          pCurNode->WorldPosition.x = pPrevNode->WorldSize.x - pCurNode->WorldSize.x + pPrevNode->WorldPosition.x;
-          pCurNode->WorldPosition.y = pPrevNode->WorldPosition.y - pCurNode->WorldSize.y;
+          pCurNode->WorldPosition.x = pPrevNode->nSizeTileX - pCurNode->nSizeTileX + pPrevNode->WorldPosition.x;
+          pCurNode->WorldPosition.y = pPrevNode->WorldPosition.y - pCurNode->nSizeTileY;
           break;
         case 3:
-          pCurNode->WorldPosition.x = pPrevNode->WorldSize.x + pPrevNode->WorldPosition.x;
-          pCurNode->WorldPosition.y = pPrevNode->WorldSize.y - pCurNode->WorldSize.y + pPrevNode->WorldPosition.y + 8;
+          pCurNode->WorldPosition.x = pPrevNode->nSizeTileX + pPrevNode->WorldPosition.x;
+          pCurNode->WorldPosition.y = pPrevNode->nSizeTileY - pCurNode->nSizeTileY + pPrevNode->WorldPosition.y + 8;
           break;
       }
 
@@ -1818,19 +1818,19 @@ BOOL __fastcall Adjacent4DirMirrored(D2DrlgLevelPlacementStrc * pLevelPlacement)
       D2DrlgCoordsStrc* pPrevNode = &pLevelPlacement->aCoordsAndSize[nPrevNode];
       switch (pLevelPlacement->aCurrentDir[pLevelPlacement->nCurrentNode]) {
         case 0:
-          pCurNode->WorldPosition.x = pPrevNode->WorldSize.x - pCurNode->WorldSize.x + pPrevNode->WorldPosition.x;
-          pCurNode->WorldPosition.y = pPrevNode->WorldSize.y + pPrevNode->WorldPosition.y;
+          pCurNode->WorldPosition.x = pPrevNode->nSizeTileX - pCurNode->nSizeTileX + pPrevNode->WorldPosition.x;
+          pCurNode->WorldPosition.y = pPrevNode->nSizeTileY + pPrevNode->WorldPosition.y;
           break;
         case 1:
-          pCurNode->WorldPosition.x = pPrevNode->WorldPosition.x - pCurNode->WorldSize.x;
-          pCurNode->WorldPosition.y = pPrevNode->WorldSize.y - pCurNode->WorldSize.y + pPrevNode->WorldPosition.y;
+          pCurNode->WorldPosition.x = pPrevNode->WorldPosition.x - pCurNode->nSizeTileX;
+          pCurNode->WorldPosition.y = pPrevNode->nSizeTileY - pCurNode->nSizeTileY + pPrevNode->WorldPosition.y;
           break;
         case 2:
           pCurNode->WorldPosition.x = pPrevNode->WorldPosition.x;
-          pCurNode->WorldPosition.y = pPrevNode->WorldPosition.y - pCurNode->WorldSize.y;
+          pCurNode->WorldPosition.y = pPrevNode->WorldPosition.y - pCurNode->nSizeTileY;
           break;
         case 3:
-          pCurNode->WorldPosition.x = pPrevNode->WorldSize.x + pPrevNode->WorldPosition.x;
+          pCurNode->WorldPosition.x = pPrevNode->nSizeTileX + pPrevNode->WorldPosition.x;
           pCurNode->WorldPosition.y = pPrevNode->WorldPosition.y - 8;
           break;
       }
@@ -1978,10 +1978,10 @@ int __fastcall CheckPlacementList2WithGap(D2DrlgLevelPlacementStrc * pLevelPlace
 
     nPrevId = 1;
     if (nIndexMax) {
-      pLevelPlacement->aCoordsAndSize[0].WorldSize.y += 200;
+      pLevelPlacement->aCoordsAndSize[0].nSizeTileY += 200;
       pLevelPlacement->aCoordsAndSize[0].WorldPosition.y += -200;
       nPrevId = DrlgRoom::CoordsWithinDistance(pLevelPlacement->aCoordsAndSize, pLevelPlacement->aCoordsAndSize + i, 0);
-      pLevelPlacement->aCoordsAndSize[0].WorldSize.y += -200;
+      pLevelPlacement->aCoordsAndSize[0].nSizeTileY += -200;
       pLevelPlacement->aCoordsAndSize[0].WorldPosition.y += 200;
     }
 
@@ -2153,8 +2153,8 @@ static void __stdcall sParseLevelData(D2DrlgLevelDataList * pLevelData, fpLevelD
 
     for (int i = 0; pEntries[i].neD2LevelId; ++i) {
       D2LevelDefsTxt* pLevelDefs = DATATBLS::LvlTbls::LevelDefsGetLine(pEntries[i].neD2LevelId);
-      tPlacement.aCoordsAndSize[i].WorldSize.x = pLevelDefs->SizeX[pDrlg->nDifficulty];
-      tPlacement.aCoordsAndSize[i].WorldSize.y = pLevelDefs->SizeY[pDrlg->nDifficulty];
+      tPlacement.aCoordsAndSize[i].nSizeTileX = pLevelDefs->SizeX[pDrlg->nDifficulty];
+      tPlacement.aCoordsAndSize[i].nSizeTileY = pLevelDefs->SizeY[pDrlg->nDifficulty];
     }
 
     // codegen-chosen: placement with backtracking, the cursor re-derived from the node index each step
@@ -2350,8 +2350,8 @@ static inline void __stdcall sCalcSubLevelPlacement(int nHeight, int nWidth, D2D
 
     pOutCoords->sCoords.WorldPosition.x = pBaseCoords->WorldPosition.x + nOffsetX;
     pOutCoords->sCoords.WorldPosition.y = pBaseCoords->WorldPosition.y + nOffsetY;
-    pOutCoords->sCoords.WorldSize.x = nWidth;
-    pOutCoords->sCoords.WorldSize.y = nHeight;
+    pOutCoords->sCoords.nSizeTileX = nWidth;
+    pOutCoords->sCoords.nSizeTileY = nHeight;
     pOutCoords->nDirection = nDirection;
 }
 
@@ -2414,8 +2414,8 @@ static DRLG_LEVEL * sFixDrlgLevelForSpiderForest(DRLG_LEVEL * pLevel) {
         if (nMinY > pNew->sCoords.WorldPosition.y) {
             nMinY = pNew->sCoords.WorldPosition.y;
         }
-        if (nMaxX < pNew->sCoords.WorldPosition.x + pNew->sCoords.WorldSize.x) {
-            nMaxX = pNew->sCoords.WorldPosition.x + pNew->sCoords.WorldSize.x;
+        if (nMaxX < pNew->sCoords.WorldPosition.x + pNew->sCoords.nSizeTileX) {
+            nMaxX = pNew->sCoords.WorldPosition.x + pNew->sCoords.nSizeTileX;
         }
 
         nPlaced++;
@@ -2810,8 +2810,8 @@ retry:
         pSubLevel->nSpecialPresetCellCount = aSubLevels[nSub].nSpecialPresetCellCount;
         pSubLevel->sCoordinatesAndSize.WorldPosition.x = aSubLevels[nSub].sCoords.WorldPosition.x;
         pSubLevel->sCoordinatesAndSize.WorldPosition.y = aSubLevels[nSub].sCoords.WorldPosition.y;
-        pSubLevel->sCoordinatesAndSize.WorldSize.x = aSubLevels[nSub].sCoords.WorldSize.x;
-        pSubLevel->sCoordinatesAndSize.WorldSize.y = aSubLevels[nSub].sCoords.WorldSize.y;
+        pSubLevel->sCoordinatesAndSize.nSizeTileX = aSubLevels[nSub].sCoords.nSizeTileX;
+        pSubLevel->sCoordinatesAndSize.nSizeTileY = aSubLevels[nSub].sCoords.nSizeTileY;
     }
 
     D2_FREE_POOL_AT(pMemPool, pRegionMap, ".\\DRLG\\OutPlace.cpp", 0x7d2);
@@ -2824,7 +2824,7 @@ retry:
 DRLG_LEVEL * __stdcall FixDrlgLevelForLowerKurast(DRLG_LEVEL * pLevel) {
     DRLG_LEVEL* pSubLevel;
     DRLG* pDrlgActMisc = pLevel->ptDrlg;
-    int nHalfParentSizeX = pLevel->sCoordinatesAndSize.WorldSize.x / 2;
+    int nHalfParentSizeX = pLevel->sCoordinatesAndSize.nSizeTileX / 2;
     int nYOffset = 0;
     eD2LevelId eLevel = LEVEL_LowerKurast;
     for (int nSubLevel = 0; nSubLevel < 5; nSubLevel++) {
@@ -2835,8 +2835,8 @@ DRLG_LEVEL * __stdcall FixDrlgLevelForLowerKurast(DRLG_LEVEL * pLevel) {
       pSubLevel = GetLevelAndAlloc(pDrlgActMisc, eLevel);
       pSubLevel->sCoordinatesAndSize.WorldPosition.x = nHalfParentSizeX - nSubSizeX / 2 + pLevel->sCoordinatesAndSize.WorldPosition.x;
       pSubLevel->sCoordinatesAndSize.WorldPosition.y = pLevel->sCoordinatesAndSize.WorldPosition.y + nYOffset;
-      pSubLevel->sCoordinatesAndSize.WorldSize.x = nSubSizeX;
-      pSubLevel->sCoordinatesAndSize.WorldSize.y = nSubSizeY;
+      pSubLevel->sCoordinatesAndSize.nSizeTileX = nSubSizeX;
+      pSubLevel->sCoordinatesAndSize.nSizeTileY = nSubSizeY;
       eLevel += LEVEL_RogueEncampment;
     }
 
@@ -2848,8 +2848,8 @@ static void sActMiscInitAct3(DRLG * pDrlg) {
     D2LevelDefsTxt* pLevelDefs = DATATBLS::LvlTbls::LevelDefsGetLine(LEVEL_KurastDocktown);
     pLevel->sCoordinatesAndSize.WorldPosition.x = pLevelDefs->OffsetX;
     pLevel->sCoordinatesAndSize.WorldPosition.y = pLevelDefs->OffsetY;
-    pLevel->sCoordinatesAndSize.WorldSize.x = pLevelDefs->SizeX[pDrlg->nDifficulty];
-    pLevel->sCoordinatesAndSize.WorldSize.y = pLevelDefs->SizeY[pDrlg->nDifficulty];
+    pLevel->sCoordinatesAndSize.nSizeTileX = pLevelDefs->SizeX[pDrlg->nDifficulty];
+    pLevel->sCoordinatesAndSize.nSizeTileY = pLevelDefs->SizeY[pDrlg->nDifficulty];
     pLevel = sFixDrlgLevelForSpiderForest(pLevel);
     FixDrlgLevelForLowerKurast(pLevel);
     sSetWarpConnectionsBetweenTwoAreas(pDrlg, LEVEL_KurastDocktown, 0x53);
@@ -2902,8 +2902,8 @@ DRLG_ROOM * __fastcall CreateOutdoorRoomEx(DRLG_LEVEL * pLevel, int32_t nX, int3
     DRLG_ROOM* pRoomEx = DrlgRoom::AllocRoomEx(pLevel, 1);
     pRoomEx->sCoords.WorldPosition.x = nX;
     pRoomEx->sCoords.WorldPosition.y = nY;
-    pRoomEx->sCoords.WorldSize.x = nWidth;
-    pRoomEx->sCoords.WorldSize.y = nHeight;
+    pRoomEx->sCoords.nSizeTileX = nWidth;
+    pRoomEx->sCoords.nSizeTileY = nHeight;
     DrlgRoom::AddRoomExToLevel(pLevel, pRoomEx);
     pRoomEx->eRoomExFlags = pRoomEx->eRoomExFlags | dwRoomFlags | 0x80000U;
     pRoomEx->nDT1Mask = dwDT1Mask;
@@ -2940,8 +2940,8 @@ void __fastcall BuildKurast(DRLG_LEVEL * pLevel) {
         }
     }
 
-    nLevelWidthCells = pLevel->sCoordinatesAndSize.WorldSize.x;
-    int nLevelHeightCells = pLevel->sCoordinatesAndSize.WorldSize.y;
+    nLevelWidthCells = pLevel->sCoordinatesAndSize.nSizeTileX;
+    int nLevelHeightCells = pLevel->sCoordinatesAndSize.nSizeTileY;
     nLevelWidthCells = nLevelWidthCells / 8 - 4;
     nLevelHeightCells = nLevelHeightCells / 8 - 4;
     switch (pLevel->eLevelId) {

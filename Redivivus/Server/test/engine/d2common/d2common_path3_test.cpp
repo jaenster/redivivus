@@ -129,8 +129,8 @@ struct LoadedNeighbours {
         DRLG_LEVEL * pLevel = pRoom->pRoomEx->ptDrlgLevel;
         const int nLX = pLevel->sCoordinatesAndSize.WorldPosition.x;
         const int nLY = pLevel->sCoordinatesAndSize.WorldPosition.y;
-        const int nLW = pLevel->sCoordinatesAndSize.WorldSize.x;
-        const int nLH = pLevel->sCoordinatesAndSize.WorldSize.y;
+        const int nLW = pLevel->sCoordinatesAndSize.nSizeTileX;
+        const int nLH = pLevel->sCoordinatesAndSize.nSizeTileY;
         const RECT r = pRoom->tCoords.sTileRect;  // left, top, width, height in tiles
         for (int dy = -1; dy <= 1; ++dy) {
             for (int dx = -1; dx <= 1; ++dx) {

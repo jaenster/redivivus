@@ -211,8 +211,8 @@ TEST_CASE("d2common: the town automap callback gets Lut Gholein's picked file an
         const int nPicked = pTown->pDrlgLevelData.pDrlgLevelPresetData->pDrlgMap->nRandomMapFileSelector;
         CHECK(t.nFile == nPicked);
         const D2DrlgCoordsStrc b = pTown->sCoordinatesAndSize;
-        CHECK(t.nX == b.WorldPosition.x + b.WorldSize.x / 2);
-        CHECK(t.nY == b.WorldPosition.y + b.WorldSize.y / 2);
+        CHECK(t.nX == b.WorldPosition.x + b.nSizeTileX / 2);
+        CHECK(t.nY == b.WorldPosition.y + b.nSizeTileY / 2);
         // The town branch does not walk the rooms for the plain automap callback.
         for (size_t i = 0; i < AutoCalls().size(); ++i) {
             CHECK(AutoCalls()[i].nLevel != LEVEL_LutGholein);
@@ -499,8 +499,8 @@ TEST_CASE("d2common: standing under a Kurast Docks roof pop fades it out and lea
         for (int i = 0; i < pMap->nPops && nPop < 0; ++i) {
             const D2DrlgCoordStrc c = pMap->pPosLocation[i];
             const D2DrlgCoordsStrc b = p->sCoords;
-            const bool bHere = c.nPosX >= b.WorldPosition.x && c.nPosX < b.WorldPosition.x + b.WorldSize.x && c.nPosY >= b.WorldPosition.y
-                && c.nPosY < b.WorldPosition.y + b.WorldSize.y;
+            const bool bHere = c.nPosX >= b.WorldPosition.x && c.nPosX < b.WorldPosition.x + b.nSizeTileX && c.nPosY >= b.WorldPosition.y
+                && c.nPosY < b.WorldPosition.y + b.nSizeTileY;
             if (bHere && pMap->pPopsIndex[i] != 0 && PopIndexAt(pMap, 5 * c.nPosX, 5 * c.nPosY) == pMap->pPopsIndex[i]) {
                 pRoomEx = p;
                 nPop = i;
@@ -600,8 +600,8 @@ TEST_CASE("d2common: a room ex lookup tries its hint, then the hint's near rooms
             continue;
         }
         CAPTURE(i);
-        const int nNX = pNear->sCoords.WorldPosition.x + pNear->sCoords.WorldSize.x - 1;
-        const int nNY = pNear->sCoords.WorldPosition.y + pNear->sCoords.WorldSize.y - 1;
+        const int nNX = pNear->sCoords.WorldPosition.x + pNear->sCoords.nSizeTileX - 1;
+        const int nNY = pNear->sCoords.WorldPosition.y + pNear->sCoords.nSizeTileY - 1;
         CHECK(Drlg::GetRoomOfCoords(nNX, nNY, pDrlg, pFirst, nullptr) == pNear);
         // Without a hint the level is found from the coordinates.
         CHECK(Drlg::GetRoomOfCoords(nNX, nNY, pDrlg, nullptr, nullptr) == pNear);
@@ -656,23 +656,23 @@ TEST_CASE("d2common: every room of Acts II to V builds inside its tile rect and 
                 const RECT r = pRoom->tCoords.sTileRect;
                 CHECK(r.left == c.WorldPosition.x);
                 CHECK(r.top == c.WorldPosition.y);
-                CHECK(r.right == c.WorldSize.x);
-                CHECK(r.bottom == c.WorldSize.y);
+                CHECK(r.right == c.nSizeTileX);
+                CHECK(r.bottom == c.nSizeTileY);
                 CHECK(c.WorldPosition.x >= tBox.WorldPosition.x);
                 CHECK(c.WorldPosition.y >= tBox.WorldPosition.y);
-                CHECK(c.WorldPosition.x + c.WorldSize.x <= tBox.WorldPosition.x + tBox.WorldSize.x);
-                CHECK(c.WorldPosition.y + c.WorldSize.y <= tBox.WorldPosition.y + tBox.WorldSize.y);
+                CHECK(c.WorldPosition.x + c.nSizeTileX <= tBox.WorldPosition.x + tBox.nSizeTileX);
+                CHECK(c.WorldPosition.y + c.nSizeTileY <= tBox.WorldPosition.y + tBox.nSizeTileY);
                 // Tiles sit on the room's (W + 1) x (H + 1) corner grid.
                 REQUIRE(p->ptDrlgTiles != nullptr);
                 const D2DrlgRoomTilesStrc * t = &p->ptDrlgTiles->sRoomTiles;
                 bool bInside = true;
                 for (int i = 0; i < t->nWallTilesCount; ++i) {
-                    bInside = bInside && t->pWallTiles[i].nPosX >= 0 && t->pWallTiles[i].nPosX <= c.WorldSize.x && t->pWallTiles[i].nPosY >= 0
-                        && t->pWallTiles[i].nPosY <= c.WorldSize.y;
+                    bInside = bInside && t->pWallTiles[i].nPosX >= 0 && t->pWallTiles[i].nPosX <= c.nSizeTileX && t->pWallTiles[i].nPosY >= 0
+                        && t->pWallTiles[i].nPosY <= c.nSizeTileY;
                 }
                 for (int i = 0; i < t->nFloorTilesCount; ++i) {
-                    bInside = bInside && t->pFloorTiles[i].nPosX >= 0 && t->pFloorTiles[i].nPosX <= c.WorldSize.x && t->pFloorTiles[i].nPosY >= 0
-                        && t->pFloorTiles[i].nPosY <= c.WorldSize.y;
+                    bInside = bInside && t->pFloorTiles[i].nPosX >= 0 && t->pFloorTiles[i].nPosX <= c.nSizeTileX && t->pFloorTiles[i].nPosY >= 0
+                        && t->pFloorTiles[i].nPosY <= c.nSizeTileY;
                 }
                 CHECK(bInside);
             }
