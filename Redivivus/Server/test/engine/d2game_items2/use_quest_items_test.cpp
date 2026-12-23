@@ -24,12 +24,12 @@ bool Exists(uint32_t nGuid) {
 }
 
 // SpecialItemsBonuses as the 0x20 use-item handler calls it; *pbBad its bad-request out value.
-BOOL UseFromPack(D2UnitStrc * pPlayer, D2UnitStrc * pItem, BOOL * pbBad) {
+BOOL UseFromPack(UNIT * pPlayer, UNIT * pItem, BOOL * pbBad) {
     *pbBad = 0;
     return IMode::SpecialItemsBonuses(Town().pGame, pPlayer, UnitGetId(pItem), GridX(pPlayer), GridY(pPlayer), pbBad);
 }
 
-D2BitBufferStrc * QuestRecord(D2UnitStrc * pPlayer) {
+D2BitBufferStrc * QuestRecord(UNIT * pPlayer) {
     return D2Game::Quests::QUESTS::GetQuestBitBuffer(Town().pGame, pPlayer);
 }
 
@@ -37,13 +37,13 @@ D2CharStatsTxt * CharStats(int nClass) {
     return D2Common::ITEMS::Items::sgptDataTable->pTxtCharStats + nClass;
 }
 
-D2UnitStrc * BeltSlot(D2UnitStrc * pPlayer, int nSlot) {
+UNIT * BeltSlot(UNIT * pPlayer, int nSlot) {
     return Inv::GetItemInBeltSlot(InvOf(pPlayer), nSlot);
 }
 
 // A new item of the class picked up and put into the belt slot.
-D2UnitStrc * ToBelt(D2UnitStrc * pPlayer, const char * szCode, int nSlot) {
-    D2UnitStrc * pItem = GroundItem(szCode);
+UNIT * ToBelt(UNIT * pPlayer, const char * szCode, int nSlot) {
+    UNIT * pItem = GroundItem(szCode);
     if (!pItem) {
         return nullptr;
     }
@@ -68,16 +68,16 @@ TEST_CASE("d2game items2: a Book of Skill is picked and read only while Radament
     ITEMS_TEST_REQUIRE_TOWN();
     TestPlayer tPlayer(0, "BookSkill");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pPlayer = tPlayer.pUnit;
+    UNIT * pPlayer = tPlayer.pUnit;
     D2BitBufferStrc * pRecord = QuestRecord(pPlayer);
     REQUIRE(pRecord != nullptr);
     // CheckIfPickable: 'ass ' (0x20737361) only with QUEST_RadamentsLair step 5 in the record.
-    D2UnitStrc * pLoose = GroundItem("ass");
+    UNIT * pLoose = GroundItem("ass");
     REQUIRE(pLoose != nullptr);
     CHECK(IMode::CheckIfPickable(Town().pGame, pPlayer, pLoose) == 0);
     FreeGround(pLoose);
     D2Common::QuestRecord::SetQuestState(pRecord, QUEST_RadamentsLair, QUESTSTATE_Step0x05);
-    D2UnitStrc * pBook = GiveItem(pPlayer, "ass", 0, 0);
+    UNIT * pBook = GiveItem(pPlayer, "ass", 0, 0);
     REQUIRE(pBook != nullptr);
     const uint32_t nGuid = UnitGetId(pBook);
     const int32_t nSkills = Stat(pPlayer, UNITSTAT_newskills);
@@ -102,16 +102,16 @@ TEST_CASE("d2game items2: a Potion of Life adds 20 maximum life once the Golden 
     ITEMS_TEST_REQUIRE_TOWN();
     TestPlayer tPlayer(1, "PotLife");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pPlayer = tPlayer.pUnit;
+    UNIT * pPlayer = tPlayer.pUnit;
     D2BitBufferStrc * pRecord = QuestRecord(pPlayer);
     REQUIRE(pRecord != nullptr);
     // CheckIfPickable: 'xyz ' only with QUEST_TheGoldenBird step 5.
-    D2UnitStrc * pLoose = GroundItem("xyz");
+    UNIT * pLoose = GroundItem("xyz");
     REQUIRE(pLoose != nullptr);
     CHECK(IMode::CheckIfPickable(Town().pGame, pPlayer, pLoose) == 0);
     FreeGround(pLoose);
     D2Common::QuestRecord::SetQuestState(pRecord, QUEST_TheGoldenBird, QUESTSTATE_Step0x05);
-    D2UnitStrc * pPotion = GiveItem(pPlayer, "xyz", 0, 0);
+    UNIT * pPotion = GiveItem(pPlayer, "xyz", 0, 0);
     REQUIRE(pPotion != nullptr);
     const uint32_t nGuid = UnitGetId(pPotion);
     const int32_t nMax = D2Common::Stats::StatsEx::GetUnitStat(pPlayer, UNITSTAT_maxhp, 0);
@@ -135,11 +135,11 @@ TEST_CASE("d2game items2: Malah's scroll is read once and adds 10 to every resis
     ITEMS_TEST_REQUIRE_TOWN();
     TestPlayer tPlayer(2, "Malah");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pPlayer = tPlayer.pUnit;
+    UNIT * pPlayer = tPlayer.pUnit;
     D2BitBufferStrc * pRecord = QuestRecord(pPlayer);
     REQUIRE(pRecord != nullptr);
     // CheckIfPickable: 'tr2 ' needs QUEST_PrisonOfIce step 8 and not step 7.
-    D2UnitStrc * pLoose = GroundItem("tr2");
+    UNIT * pLoose = GroundItem("tr2");
     REQUIRE(pLoose != nullptr);
     CHECK(IMode::CheckIfPickable(Town().pGame, pPlayer, pLoose) == 0);
     D2Common::QuestRecord::SetQuestState(pRecord, QUEST_PrisonOfIce, QUESTSTATE_Step0x08);
@@ -147,7 +147,7 @@ TEST_CASE("d2game items2: Malah's scroll is read once and adds 10 to every resis
     CHECK(IMode::CheckIfPickable(Town().pGame, pPlayer, pLoose) == 0);
     FreeGround(pLoose);
     D2Common::QuestRecord::UnsetQuestState(pRecord, QUEST_PrisonOfIce, QUESTSTATE_Step0x07);
-    D2UnitStrc * pScroll = GiveItem(pPlayer, "tr2", 0, 0);
+    UNIT * pScroll = GiveItem(pPlayer, "tr2", 0, 0);
     REQUIRE(pScroll != nullptr);
     const uint32_t nGuid = UnitGetId(pScroll);
     const int32_t nFire = Stat(pPlayer, UNITSTAT_fireresist);
@@ -173,7 +173,7 @@ TEST_CASE("d2game items2: a Token of Absolution refunds every stat and skill poi
     ITEMS_TEST_REQUIRE_TOWN();
     TestPlayer tPlayer(4, "Token");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pPlayer = tPlayer.pUnit;
+    UNIT * pPlayer = tPlayer.pUnit;
     D2CharStatsTxt * pBase = CharStats(4);
     // Five points into strength and three into vitality, two skill points into Bash (barbarian).
     SetStat(pPlayer, UNITSTAT_strength, pBase->str + 5);
@@ -183,7 +183,7 @@ TEST_CASE("d2game items2: a Token of Absolution refunds every stat and skill poi
     D2Game::SKILLS::SkillsServer::SetSkill(pPlayer, SKILL_Bash, 2, 1);
     REQUIRE(D2Common::Skills::GetSkillByIdAndOwner(pPlayer, SKILL_Bash, -1) != nullptr);
 
-    D2UnitStrc * pToken = GiveItem(pPlayer, "toa", 0, 0);
+    UNIT * pToken = GiveItem(pPlayer, "toa", 0, 0);
     REQUIRE(pToken != nullptr);
     const uint32_t nGuid = UnitGetId(pToken);
     BOOL bBad = 0;
@@ -214,21 +214,21 @@ TEST_CASE("d2game items2: SpecialItemsBonuses refuses an unknown GUID, a ground 
     CHECK(IMode::SpecialItemsBonuses(Town().pGame, tHero.pPlayer, 0x7ffffff0, 0, 0, &bBad) == 0);
     CHECK(bBad == 1);
     // On the ground (mode 3, not Container): *bResult = 1, returns 0.
-    D2UnitStrc * pGround = GroundItem("toa");
+    UNIT * pGround = GroundItem("toa");
     REQUIRE(pGround != nullptr);
     CHECK(UseFromPack(tHero.pPlayer, pGround, &bBad) == 0);
     CHECK(bBad == 1);
     CHECK(Exists(UnitGetId(pGround)));
     FreeGround(pGround);
     // A pack item that is not useable (a cap): bad request.
-    D2UnitStrc * pCap = GiveItem(tHero.pPlayer, "cap", 0, 0);
+    UNIT * pCap = GiveItem(tHero.pPlayer, "cap", 0, 0);
     REQUIRE(pCap != nullptr);
     CHECK(UseFromPack(tHero.pPlayer, pCap, &bBad) == 0);
     CHECK(bBad == 1);
     // Something on the cursor: refused without the bad flag.
-    D2UnitStrc * pToken = GiveItem(tHero.pPlayer, "toa", 4, 0);
+    UNIT * pToken = GiveItem(tHero.pPlayer, "toa", 4, 0);
     REQUIRE(pToken != nullptr);
-    D2UnitStrc * pHeld = GroundItem("hp1");
+    UNIT * pHeld = GroundItem("hp1");
     REQUIRE(PickUp(tHero.pPlayer, pHeld));
     CHECK(UseFromPack(tHero.pPlayer, pToken, &bBad) == 0);
     CHECK(bBad == 0);
@@ -241,13 +241,13 @@ TEST_CASE("d2game items2: a rejuvenation potion drunk from the belt restores 35 
     ITEMS_TEST_REQUIRE_TOWN();
     Hero tHero(3, "rejuv");
     REQUIRE(tHero.pPlayer != nullptr);
-    D2UnitStrc * pPlayer = tHero.pPlayer;
+    UNIT * pPlayer = tHero.pPlayer;
     SetStat(pPlayer, UNITSTAT_strength, 250);
     SetStat(pPlayer, UNITSTAT_level, 99);
     // A sash (lbl): belts.txt gives it two rows, slots 0..7; slot 4 sits above slot 0.
     REQUIRE(WearItem(pPlayer, "lbl", BODYLOC_BELT) != nullptr);
-    D2UnitStrc * pLow = ToBelt(pPlayer, "rvs", 0);
-    D2UnitStrc * pHigh = ToBelt(pPlayer, "rvs", 4);
+    UNIT * pLow = ToBelt(pPlayer, "rvs", 0);
+    UNIT * pHigh = ToBelt(pPlayer, "rvs", 4);
     REQUIRE(pLow != nullptr);
     REQUIRE(pHigh != nullptr);
     REQUIRE(BeltSlot(pPlayer, 0) == pLow);
@@ -260,7 +260,7 @@ TEST_CASE("d2game items2: a rejuvenation potion drunk from the belt restores 35 
     const uint32_t nLowGuid = UnitGetId(pLow);
     int32_t bBad = 0;
     // A belt item that is not in Belt mode is refused as bad: a pack item.
-    D2UnitStrc * pPack = GiveItem(pPlayer, "rvs", 0, 0);
+    UNIT * pPack = GiveItem(pPlayer, "rvs", 0, 0);
     REQUIRE(pPack != nullptr);
     CHECK(IMode::UseItemAtCoords(Town().pGame, pPlayer, UnitGetId(pPack), 0, 0, &bBad, 0) == 0);
     CHECK(bBad == 1);
@@ -282,23 +282,23 @@ TEST_CASE("d2game items2: EquipStoredItem moves a pack item onto the body when t
     ITEMS_TEST_REQUIRE_TOWN();
     Hero tHero(0, "eqstore");
     REQUIRE(tHero.pPlayer != nullptr);
-    D2UnitStrc * pPlayer = tHero.pPlayer;
+    UNIT * pPlayer = tHero.pPlayer;
     // The amazon's charstats.txt start: CreateUnit gives a client-less player no stats.
     SetStat(pPlayer, UNITSTAT_strength, CharStats(0)->str);
     SetStat(pPlayer, UNITSTAT_dexterity, CharStats(0)->dex);
     SetStat(pPlayer, UNITSTAT_level, 1);
-    D2UnitStrc * pCap = GiveItem(pPlayer, "cap", 0, 0);
+    UNIT * pCap = GiveItem(pPlayer, "cap", 0, 0);
     REQUIRE(pCap != nullptr);
     // An unknown GUID or an item not in Container mode is refused.
     CHECK(IMode::EquipStoredItem(Town().pGame, pPlayer, 0x7ffffff1, BODYLOC_HEAD) == 0);
-    D2UnitStrc * pGround = GroundItem("cap");
+    UNIT * pGround = GroundItem("cap");
     REQUIRE(pGround != nullptr);
     CHECK(IMode::EquipStoredItem(Town().pGame, pPlayer, (int32_t)UnitGetId(pGround), BODYLOC_HEAD) == 0);
     CHECK(ModeOf(pGround) == eD2ItemAnimMode_ns::Ground);
     FreeGround(pGround);
 
     // Plate mail (plt): items.txt reqstr 65, above the amazon's charstats.txt strength of 20.
-    D2UnitStrc * pPlate = GiveItem(pPlayer, "plt", 2, 0);
+    UNIT * pPlate = GiveItem(pPlayer, "plt", 2, 0);
     REQUIRE(pPlate != nullptr);
     REQUIRE(ItemsTxt("plt")->nReqStr > Stat(pPlayer, UNITSTAT_strength));
     CHECK(IMode::EquipStoredItem(Town().pGame, pPlayer, (int32_t)UnitGetId(pPlate), BODYLOC_TORSO) == 0);
@@ -316,7 +316,7 @@ TEST_CASE("d2game items2: a transmogrified pack item becomes its misc.txt TMogTy
     ITEMS_TEST_REQUIRE_TOWN();
     Hero tHero(5, "tmog");
     REQUIRE(tHero.pPlayer != nullptr);
-    D2UnitStrc * pPlayer = tHero.pPlayer;
+    UNIT * pPlayer = tHero.pPlayer;
     const int nRows = Drop::GetItemsTxtCount();
     int nDone = 0;
     for (int nClass = 0; nClass < nRows; nClass++) {
@@ -329,7 +329,7 @@ TEST_CASE("d2game items2: a transmogrified pack item becomes its misc.txt TMogTy
         int nTarget = -1;
         REQUIRE(D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine((uint32_t)pTxt->dwTMogType, &nTarget));
         CAPTURE(nClass);
-        D2UnitStrc * pItem = Drop::CreateFromTemplate(nullptr, nClass, Town().pGame, 0, QUALITY_NORMAL, FALSE, FALSE, 10, 1, 0x1234, 0x5678);
+        UNIT * pItem = Drop::CreateFromTemplate(nullptr, nClass, Town().pGame, 0, QUALITY_NORMAL, FALSE, FALSE, 10, 1, 0x1234, 0x5678);
         REQUIRE(pItem != nullptr);
         OnGround(pItem);
         REQUIRE(PickUp(pPlayer, pItem));
@@ -340,8 +340,8 @@ TEST_CASE("d2game items2: a transmogrified pack item becomes its misc.txt TMogTy
         D2Common::Seed::InitSeedParam666(&pPlayer->sSeed, 0x4d00 + nClass);
         CHECK(IMode::Transmorgify(Town().pGame, pPlayer, pItem) == 1);
         CHECK_FALSE(Exists(nGuid));
-        D2UnitStrc * pNew = nullptr;
-        for (D2UnitStrc * p = Inv::GetFirstItem(InvOf(pPlayer)); p; p = Inv::GetNextItem(p)) {
+        UNIT * pNew = nullptr;
+        for (UNIT * p = Inv::GetFirstItem(InvOf(pPlayer)); p; p = Inv::GetNextItem(p)) {
             if ((int)p->nClassId == nTarget) {
                 pNew = p;
             }
@@ -361,7 +361,7 @@ TEST_CASE("d2game items2: a transmogrified pack item becomes its misc.txt TMogTy
     }
     CHECK(nDone > 0);
     // A row without Transmogrify: 0.
-    D2UnitStrc * pCap = GiveItem(pPlayer, "cap", 0, 0);
+    UNIT * pCap = GiveItem(pPlayer, "cap", 0, 0);
     REQUIRE(pCap != nullptr);
     CHECK(IMode::Transmorgify(Town().pGame, pPlayer, pCap) == 0);
 }

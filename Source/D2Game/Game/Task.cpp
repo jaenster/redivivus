@@ -448,7 +448,7 @@ void __stdcall FreeAllSlots() {
     LeaveCriticalSection(&gTaskQueueListCritSect);
 }
 
-void __fastcall Unknown1(D2UnitStrc * pItem) {
+void __fastcall Unknown1(::UNIT * pItem) {
 
 }
 
@@ -599,13 +599,13 @@ void __fastcall Dispatch(uint32_t nQueueSlot, D2TaskNodeStrc * pTaskNode) {
 }
 
 // 1.14d mac: 00002e3e
-BOOL __fastcall CanSaveItem(D2UnitStrc * pItem) {
+BOOL __fastcall CanSaveItem(::UNIT * pItem) {
     return 1;
 }
 
 // Registers: pItem (ECX) is passed by the callers but not read.
 // 1.14d mac: 00002e48
-void __fastcall Unknown3(D2UnitStrc * pItem) {
+void __fastcall Unknown3(::UNIT * pItem) {
 
 }
 

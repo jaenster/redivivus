@@ -81,7 +81,7 @@ int OthersChanged(const D2DamageStrc & a, const D2DamageStrc & b, int D2DamageSt
 
 struct Shooter {
     ::SGAMEDATA * pGame = nullptr;
-    D2UnitStrc * pMonster = nullptr;
+    UNIT * pMonster = nullptr;
     int nX = 0;
     int nY = 0;
 };
@@ -97,14 +97,14 @@ Shooter MakeShooter() {
 }
 
 // The first missiles.txt row of the element type that a monster can fire.
-D2UnitStrc * MissileOfElement(const Shooter & t, int eElem, int * pRow) {
+UNIT * MissileOfElement(const Shooter & t, int eElem, int * pRow) {
     const int nRows = D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize;
     for (int nRow = 0; nRow < nRows; nRow++) {
         // baalfx control (625) reads the quest record in its do-function.
         if (nRow == 625 || D2Common::Units::Missile::GetElemTypeFromMissileId(nRow) != eElem) {
             continue;
         }
-        D2UnitStrc * pMissile = D2Game::SKILLS::SkillsServer::CreateMissileFromUnit(t.pGame, nRow, t.pMonster, 0, 1, 0, 0, t.nX + 3, t.nY, 0);
+        UNIT * pMissile = D2Game::SKILLS::SkillsServer::CreateMissileFromUnit(t.pGame, nRow, t.pMonster, 0, 1, 0, 0, t.nX + 3, t.nY, 0);
         if (pMissile) {
             *pRow = nRow;
             return pMissile;
@@ -127,7 +127,7 @@ TEST_CASE("d2game items2: the missile damage-field helpers follow the missile's 
     for (int eElem = 0; eElem <= 12; eElem++) {
         CAPTURE(eElem);
         int nRow = -1;
-        D2UnitStrc * pMissile = MissileOfElement(t, eElem, &nRow);
+        UNIT * pMissile = MissileOfElement(t, eElem, &nRow);
         if (!pMissile) {
             continue;
         }
@@ -237,7 +237,7 @@ TEST_CASE("d2game items2: CalcElementalDamage rolls the element's min..max stats
     for (const Rolled & r : kRolled) {
         CAPTURE(r.eElem);
         int nRow = -1;
-        D2UnitStrc * pMissile = MissileOfElement(t, r.eElem, &nRow);
+        UNIT * pMissile = MissileOfElement(t, r.eElem, &nRow);
         if (!pMissile) {
             continue;
         }
@@ -289,7 +289,7 @@ TEST_CASE("d2game items2: CalcElementalDamage rolls the element's min..max stats
     for (const Copied & c : kCopied) {
         CAPTURE(c.eElem);
         int nRow = -1;
-        D2UnitStrc * pMissile = MissileOfElement(t, c.eElem, &nRow);
+        UNIT * pMissile = MissileOfElement(t, c.eElem, &nRow);
         if (!pMissile) {
             continue;
         }

@@ -67,7 +67,7 @@ D2SoundChannelStrc * __fastcall FindChannelByHandle(int nChannelHandle) {
 // Drops the channel from the sound records of every unit on its list, then frees the list.
 static D2_FORCEINLINE void FreeChannelUnitList(D2SoundChannelStrc * pChannel) {
     for (D2SoundListNodeStrc* pSfxNode = pChannel->pUnitList; pSfxNode; pSfxNode = pSfxNode->pNext) {
-      UNIT::UnitSnd::FreeSfxData((D2UnitStrc*)pSfxNode->nItemKey, pChannel->nChannelHandle);
+      UNIT::UnitSnd::FreeSfxData((::UNIT*)pSfxNode->nItemKey, pChannel->nChannelHandle);
     }
 
     D2Sound::D2SoundUntil::FreeLinkedList(&pChannel->pUnitList);
@@ -240,12 +240,12 @@ D2SoundChannelStrc * __thiscall CalcDistance(int32_t pThis, D2SoundChannelStrc *
     return nullptr;
 }
 
-static void __stdcall sCalcUnitDirection(D2UnitStrc * pUnit, int32_t nSoundId, D2SoundPositionStrc * pDirection) {
+static void __stdcall sCalcUnitDirection(::UNIT * pUnit, int32_t nSoundId, D2SoundPositionStrc * pDirection) {
     POINT ptPlayer;
     POINT ptUnit;
     int nX;
     int nY;
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     D2Common::Units::GetScreenCoords(pPlayer, &ptPlayer);
     D2Common::Units::GetScreenCoords(pUnit, &ptUnit);
     if (nSoundId == 0xa27) {
@@ -267,7 +267,7 @@ static void __stdcall sCalcUnitDirection(D2UnitStrc * pUnit, int32_t nSoundId, D
 }
 
 // codegen-chosen: file-static; only this file calls it, and as a static VC8 expands it into UpdateAllChannels
-static inline float __thiscall sCalcUnitDistance(int32_t pThis, D2UnitStrc * pUnit) {
+static inline float __thiscall sCalcUnitDistance(int32_t pThis, ::UNIT * pUnit) {
     D2SoundsTxt* pSoundsTxt = SoundHdr::SoundsGetLineBySoundId(pThis);
     if (pSoundsTxt) {
       if (pSoundsTxt->Falloff == 4) {
@@ -282,7 +282,7 @@ static inline float __thiscall sCalcUnitDistance(int32_t pThis, D2UnitStrc * pUn
       }
     }
 
-    D2UnitStrc* pPlayerUnit_lcl = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayerUnit_lcl = UNIT::Player::GetPlayerUnitUI();
     if (D2Common::Units::TestCollisionWithUnit(pPlayerUnit_lcl, pUnit, 2)) {
       return 0.5f;
     }
@@ -321,7 +321,7 @@ void __fastcall PlayEnvironmentSound(int32_t nSoundId, int32_t nPosX, int32_t nP
     }
 }
 
-int __fastcall SoundPlaySound(eD2Sounds nSoundId, D2UnitStrc * pUnit, int32_t nDelay, int32_t nVolume, int32_t nStreamStartPos) {
+int __fastcall SoundPlaySound(eD2Sounds nSoundId, ::UNIT * pUnit, int32_t nDelay, int32_t nVolume, int32_t nStreamStartPos) {
     if (!gnSoundChannelCount) {
       return 0;
     }
@@ -583,11 +583,11 @@ BOOL __fastcall IsChannelAvailable(D2SoundChannelStrc * pChanA, D2SoundChannelSt
 namespace D2Client::Units {
 
 // 1.14d mac: 000972a1
-BOOL __fastcall IsUnitDistanceLowerThan700(D2UnitStrc * pUnit) {
+BOOL __fastcall IsUnitDistanceLowerThan700(::UNIT * pUnit) {
     float afDelta[3];
     POINT ptPlayer;
     POINT ptUnit;
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     D2Common::Units::GetScreenCoords(pPlayer, &ptPlayer);
     D2Common::Units::GetScreenCoords(pUnit, &ptUnit);
     afDelta[0] = ptUnit.x - ptPlayer.x;
@@ -604,7 +604,7 @@ BOOL __fastcall IsUnitDistanceLowerThan700(D2UnitStrc * pUnit) {
 namespace D2Client::Sound {
 
 // 1.14d mac: 000972f3
-uint32_t __fastcall FindChannelForSound(D2UnitStrc * pUnit) {
+uint32_t __fastcall FindChannelForSound(::UNIT * pUnit) {
     D2SoundChannelStrc* pChannel = sFindActiveStreamChannel(nullptr, (intptr_t)pUnit);
     return (uint32_t)(pChannel != 0);
 }
@@ -789,7 +789,7 @@ void __fastcall UpdateAllChannels(uint32_t nFrameTime) {
         sDirection.fX = 0.0f;
         sDirection.fY = 0.0f;
         sDirection.fZ = 0.0f;
-        D2UnitStrc* pClosestUnit = nullptr;
+        ::UNIT* pClosestUnit = nullptr;
         int nUnitCount = 0;
         sClosest.fX = 0.0f;
         sClosest.fY = 0.0f;
@@ -797,7 +797,7 @@ void __fastcall UpdateAllChannels(uint32_t nFrameTime) {
         float fClosestDist = -1.0f;
         float fOcclusionSum = 0.0f;
         for (D2SoundListNodeStrc* pUnitNode = pChannel->pUnitList; pUnitNode; pUnitNode = pUnitNode->pNext) {
-          D2UnitStrc* pUnit = (D2UnitStrc*)pUnitNode->nItemKey;
+          ::UNIT* pUnit = (::UNIT*)pUnitNode->nItemKey;
           if (!pUnit) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x36c);
             exit(-1);
@@ -982,7 +982,7 @@ static void sStopUnitSound(D2SoundChannelStrc * pChannel) {
 }
 
 // 1.14d mac: 00095e4f
-void __fastcall StopUnitSoundByIndex(int32_t nChannelHandle, D2UnitStrc * pUnit, int32_t bForceStop) {
+void __fastcall StopUnitSoundByIndex(int32_t nChannelHandle, ::UNIT * pUnit, int32_t bForceStop) {
     BOOL bForceStopNeeded;
     D2SoundChannelStrc* nChanDataPtr;
     if (!nChannelHandle || !pUnit) {

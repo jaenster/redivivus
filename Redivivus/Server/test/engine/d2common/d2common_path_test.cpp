@@ -28,8 +28,8 @@ struct PathFixture {
 
 // A zeroed unit of a type, for a path's owner.
 struct UnitFixture {
-    D2UnitStrc * p;
-    explicit UnitFixture(eD2UnitType eType) : p((D2UnitStrc *)calloc(1, sizeof(D2UnitStrc))) { p->eType = eType; }
+    UNIT * p;
+    explicit UnitFixture(eD2UnitType eType) : p((UNIT *)calloc(1, sizeof(UNIT))) { p->eType = eType; }
     ~UnitFixture() { free(p); }
 };
 

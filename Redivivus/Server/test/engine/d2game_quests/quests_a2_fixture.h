@@ -43,11 +43,11 @@ public:
     }
     ScopedObject(const ScopedObject &) = delete;
     ScopedObject & operator=(const ScopedObject &) = delete;
-    D2UnitStrc * Get() const { return mpUnit; }
+    UNIT * Get() const { return mpUnit; }
 
 private:
     ::SGAMEDATA * mpGame;
-    D2UnitStrc * mpUnit = nullptr;
+    UNIT * mpUnit = nullptr;
 };
 
 // A spawn point in a room of an Act II level: the act's drlg is loaded on first use (as a player
@@ -86,11 +86,11 @@ public:
     }
     ScopedMonster(const ScopedMonster &) = delete;
     ScopedMonster & operator=(const ScopedMonster &) = delete;
-    D2UnitStrc * Get() const { return mpUnit; }
+    UNIT * Get() const { return mpUnit; }
 
 private:
     ::SGAMEDATA * mpGame;
-    D2UnitStrc * mpUnit = nullptr;
+    UNIT * mpUnit = nullptr;
 };
 
 // The item units of the game whose GUID is not in aBefore (what a case dropped), by ItemsTxt code.
@@ -104,7 +104,7 @@ inline int CountNewItems(::SGAMEDATA * pGame, const std::vector<uint32_t> & aBef
         if (bOld) {
             continue;
         }
-        D2UnitStrc * pItem = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nGuid);
+        UNIT * pItem = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nGuid);
         if (pItem && D2Common::ITEMS::Items::GetItemsTxtCode(pItem) == dwCode) {
             n++;
         }
@@ -114,7 +114,7 @@ inline int CountNewItems(::SGAMEDATA * pGame, const std::vector<uint32_t> & aBef
 
 // Event 0xB for the player: npc nNpc finished message nMessage.
 inline void Message(QUESTCALLBACKFN fpCallback, D2QuestDataStrc * pQuest, TestPlayer & tPlayer, int16_t nNpc, uint16_t nMessage,
-                    D2UnitStrc * pTarget = nullptr) {
+                    UNIT * pTarget = nullptr) {
     D2QuestArgStrc tArg = MakeMessageArg(tPlayer.pGame, tPlayer.pUnit, nNpc, nMessage);
     if (pTarget) {
         tArg.pTarget = pTarget;
@@ -143,7 +143,7 @@ inline std::vector<uint8_t> QuestAlert(TestPlayer & tPlayer) {
 // A quest item handed to the player: dropped beside the town spawn and picked into the inventory by the
 // engine's pick-up path (items_fixture GiveItem); null when it did not fit. CleanUpClient frees it with
 // the player.
-inline D2UnitStrc * GiveQuestItem(TestPlayer & tPlayer, const char * szCode) {
+inline UNIT * GiveQuestItem(TestPlayer & tPlayer, const char * szCode) {
     return d2game_items::GiveItem(tPlayer.pUnit, szCode, 0, 0, true);
 }
 

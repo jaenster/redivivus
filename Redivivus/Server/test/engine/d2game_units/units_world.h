@@ -79,7 +79,7 @@ inline void ResetSeed(uint32_t nSeed) {
     D2Common::Seed::InitSeedParam666(&pWorld->pGame->pGameSeed, (int32_t)nSeed);
 }
 
-inline void FreeUnit(D2UnitStrc * pUnit) {
+inline void FreeUnit(UNIT * pUnit) {
     if (pUnit) {
         D2Game::UNIT::SUnit::FreeServerUnit(GetWorld()->pGame, pUnit);
     }
@@ -93,7 +93,7 @@ inline D2MonStatsTxt * MonStats(int nClass) {
     return pTables->pTxtMonStats + nClass;
 }
 
-inline int32_t Stat(D2UnitStrc * pUnit, eD2UnitStat eStat) {
+inline int32_t Stat(UNIT * pUnit, eD2UnitStat eStat) {
     return D2Common::Stats::StatsEx::GetUnitStat(pUnit, eStat, 0);
 }
 
@@ -103,7 +103,7 @@ inline std::set<std::pair<int, uint32_t>> AllUnits() {
     ::SGAMEDATA * pGame = GetWorld()->pGame;
     for (int t = 0; t < 5; t++) {
         for (int i = 0; i < 128; i++) {
-            for (D2UnitStrc * p = pGame->pUnitList[t][i]; p; p = p->pListNext) {
+            for (UNIT * p = pGame->pUnitList[t][i]; p; p = p->pListNext) {
                 tUnits.insert(std::make_pair((int)p->eType, p->dwId));
             }
         }
@@ -113,12 +113,12 @@ inline std::set<std::pair<int, uint32_t>> AllUnits() {
 
 // The game's units of one type. The hash lists are not indexed by unit type (missiles sit in the
 // fifth), so this filters every list.
-inline std::vector<D2UnitStrc *> UnitsOfType(int eType) {
-    std::vector<D2UnitStrc *> tUnits;
+inline std::vector<UNIT *> UnitsOfType(int eType) {
+    std::vector<UNIT *> tUnits;
     ::SGAMEDATA * pGame = GetWorld()->pGame;
     for (int t = 0; t < 5; t++) {
         for (int i = 0; i < 128; i++) {
-            for (D2UnitStrc * p = pGame->pUnitList[t][i]; p; p = p->pListNext) {
+            for (UNIT * p = pGame->pUnitList[t][i]; p; p = p->pListNext) {
                 if ((int)p->eType == eType) {
                     tUnits.push_back(p);
                 }
@@ -159,7 +159,7 @@ struct CollisionKeep {
         ::SGAMEDATA * pGame = GetWorld()->pGame;
         for (int t = 0; t < 5; t++) {
             for (int i = 0; i < 128; i++) {
-                for (D2UnitStrc * p = pGame->pUnitList[t][i]; p; p = p->pListNext) {
+                for (UNIT * p = pGame->pUnitList[t][i]; p; p = p->pListNext) {
                     if (ROOM * pRoom = D2Common::Units::UnitGetRoom(p)) {
                         Placed u;
                         u.nType = (int)p->eType;
@@ -205,7 +205,7 @@ struct CollisionKeep {
             }
         };
         for (const Placed & u : aPlaced) {
-            D2UnitStrc * p = D2Game::UNIT::SUnit::FindUnitFromTable(GetWorld()->pGame, (eD2UnitType)u.nType, u.nGuid);
+            UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(GetWorld()->pGame, (eD2UnitType)u.nType, u.nGuid);
             ROOM * pRoom = p ? D2Common::Units::UnitGetRoom(p) : nullptr;
             POINT tAt = u.tAt;
             if (pRoom) {
@@ -258,7 +258,7 @@ struct UnitScope {
                 return;
             }
             for (const auto & k : tNew) {
-                D2UnitStrc * p = D2Game::UNIT::SUnit::FindUnitFromTable(GetWorld()->pGame, (eD2UnitType)k.first, k.second);
+                UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(GetWorld()->pGame, (eD2UnitType)k.first, k.second);
                 // A ground item or a monster (alive or a corpse) leaves its collision in the room
                 // unless it goes the way the game removes it: collision out first, then the unit
                 // (FreeServerUnit does not clear it). A dying monster's grid holds its corpse

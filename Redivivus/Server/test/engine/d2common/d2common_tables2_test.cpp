@@ -214,7 +214,7 @@ TEST_CASE("d2common: names of unit classes by type") {
     CHECK(strcmp(Tbls::GetNameByClassIdAndType(UNIT_MISSILE, 123, szSmall, sizeof(szSmall)), "mis") == 0);
 
     // GetUnitClassIdToName reads the type and class from the unit.
-    D2UnitStrc u;
+    UNIT u;
     memset(&u, 0, sizeof(u));
     u.eType = UNIT_PLAYER;
     u.nClassId = 1;
@@ -402,7 +402,7 @@ TEST_CASE("d2common: overlay rows read back through their getters") {
 // monstats2.txt component variants: a variant below the count names a compcode, others give 0.
 TEST_CASE("d2common: monster component variants resolve to component codes") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc u;
+    UNIT u;
     memset(&u, 0, sizeof(u));
     u.eType = UNIT_MONSTER;
     u.nClassId = kSkeleton1;
@@ -720,14 +720,14 @@ TEST_CASE("d2common: small monster table getters check their range") {
 // seed: the same seed always gives the same name.
 TEST_CASE("d2common: random unique monster names follow the unit seed") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc a;
-    D2UnitStrc b;
+    UNIT a;
+    UNIT b;
     memset(&a, 0, sizeof(a));
     memset(&b, 0, sizeof(b));
     a.sSeed.nSeedLow = 0x1234;
     a.sSeed.nSeedHigh = 0x666;
     b.sSeed = a.sSeed;
-    typedef uint16_t * (__fastcall * NameFn)(D2UnitStrc *);
+    typedef uint16_t * (__fastcall * NameFn)(UNIT *);
     const NameFn aFns[] = {
         MonTbls::GetRandomUniquePrefix, MonTbls::GetRandomUniquePrefix2, MonTbls::GetRandomUniqueSuffix,
         MonTbls::GetRandomUniqueAppelation,

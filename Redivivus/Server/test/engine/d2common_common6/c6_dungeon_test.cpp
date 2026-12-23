@@ -168,7 +168,7 @@ TEST_CASE("d2common: c6 dungeon stairs find the destination's warp unit and free
     D2cTestUnit * aUnits[3] = {pWarp, pObject, pOtherWarp};
     for (int i = 0; i < 3; ++i) {
         CAPTURE(i);
-        D2UnitStrc * u = &aUnits[i]->u;
+        UNIT * u = &aUnits[i]->u;
         CHECK(((uint32_t)u->eUnitFlags & 0x800000) != 0);
         CHECK(((uint32_t)u->eUnitFlagsEx & 0x20) == (aUnits[i] == pObject ? 0u : 0x20u));
         CHECK(((uint32_t)u->eUnitFlags & UNITFLAG_ISLINKREFRESHMSG) == 0);

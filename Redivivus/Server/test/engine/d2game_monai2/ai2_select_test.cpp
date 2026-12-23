@@ -17,7 +17,7 @@ namespace {
 
 namespace AI = D2Game::Monster::AI;
 
-typedef int32_t(__fastcall * PickFn)(D2AiGeneralStrc *, D2UnitStrc *, D2UnitStrc *, uint32_t, int32_t, D2MonsterAiCmdStrc *);
+typedef int32_t(__fastcall * PickFn)(D2AiGeneralStrc *, UNIT *, UNIT *, uint32_t, int32_t, D2MonsterAiCmdStrc *);
 
 // The game's seed step (low * 0x6AC690C5 + high), on a copy.
 uint32_t NextRoll(D2SeedStrc tSeed) {
@@ -67,7 +67,7 @@ const Picker kPickers[2] = {
 
 // The player's fire and light resists are equal (a new character), it is at full life and not cold,
 // so the melee table is used unchanged.
-void SetSeed(D2UnitStrc * p, uint32_t n) {
+void SetSeed(UNIT * p, uint32_t n) {
     D2Common::Seed::InitSeedParam666(&p->sSeed, (int32_t)n);
 }
 
@@ -83,7 +83,7 @@ TEST_CASE("ai2 select: a stored decision is returned as it is") {
     UnitScope tScope;
     Field f(1, "ai2sel1");
     REQUIRE(f.Ok());
-    D2UnitStrc * pMon = f.Spawn(0, 2, 0, 0x2b01);
+    UNIT * pMon = f.Spawn(0, 2, 0, 0x2b01);
     REQUIRE(pMon != nullptr);
     D2AiGeneralStrc * pAi = AiOf(pMon);
     REQUIRE(pAi != nullptr);
@@ -103,7 +103,7 @@ TEST_CASE("ai2 select: without a target the picker idles or, one time in a thous
     UnitScope tScope;
     Field f(1, "ai2sel2");
     REQUIRE(f.Ok());
-    D2UnitStrc * pMon = f.Spawn(0, 3, 0, 0x2b02);
+    UNIT * pMon = f.Spawn(0, 3, 0, 0x2b02);
     REQUIRE(pMon != nullptr);
     D2AiGeneralStrc * pAi = AiOf(pMon);
     pAi->nArgs[0] = 0;
@@ -128,7 +128,7 @@ TEST_CASE("ai2 select: beside the target the pick follows the melee weight table
     UnitScope tScope;
     Field f(1, "ai2sel3");
     REQUIRE(f.Ok());
-    D2UnitStrc * pMon = f.SpawnInReach(0, 0x2b03);
+    UNIT * pMon = f.SpawnInReach(0, 0x2b03);
     REQUIRE(pMon != nullptr);
     REQUIRE(D2Common::Units::IsInMeleeRange(pMon, f.Player(), 0));
     REQUIRE(AI::CollisionWithWall(pMon, f.Player()));
@@ -161,7 +161,7 @@ TEST_CASE("ai2 select: a wounded or chilled target shifts the melee table") {
     UnitScope tScope;
     Field f(1, "ai2sel4");
     REQUIRE(f.Ok());
-    D2UnitStrc * pMon = f.SpawnInReach(0, 0x2b04);
+    UNIT * pMon = f.SpawnInReach(0, 0x2b04);
     REQUIRE(pMon != nullptr);
     REQUIRE(D2Common::Units::IsInMeleeRange(pMon, f.Player(), 0));
     REQUIRE(AI::CollisionWithWall(pMon, f.Player()));
@@ -198,7 +198,7 @@ TEST_CASE("ai2 select: at range the pick comes from the open-field table") {
     UnitScope tScope;
     Field f(1, "ai2sel5");
     REQUIRE(f.Ok());
-    D2UnitStrc * pMon = f.Spawn(0, 8, 0, 0x2b05);
+    UNIT * pMon = f.Spawn(0, 8, 0, 0x2b05);
     REQUIRE(pMon != nullptr);
     REQUIRE(!D2Common::Units::IsInMeleeRange(pMon, f.Player(), 0));
     REQUIRE(AI::CollisionWithWall(pMon, f.Player()));
@@ -232,7 +232,7 @@ TEST_CASE("ai2 select: a target holding Blizzard or a far one changes only weigh
     UnitScope tScope;
     Field f(1, "ai2sel6");
     REQUIRE(f.Ok());
-    D2UnitStrc * pMon = f.Spawn(0, 8, 0, 0x2b06);
+    UNIT * pMon = f.Spawn(0, 8, 0, 0x2b06);
     REQUIRE(pMon != nullptr);
     D2AiGeneralStrc * pAi = AiOf(pMon);
     pAi->nArgs[0] = 0;
@@ -279,19 +279,19 @@ TEST_CASE("ai2 select: the minion census counts each class into its own bucket w
     REQUIRE(f.Ok());
     // monstats.txt hcIdx: 0 skeleton1, 711 demonhole (0x2c7), 712 megademon6 (0x2c8), 731 vampire9
     // (0x2db).
-    D2UnitStrc * pSkel = f.Spawn(0, 2, 0, 0x2b10);
-    D2UnitStrc * pHole = f.Spawn(711, 0, 3, 0x2b11);
-    D2UnitStrc * pMega = f.Spawn(712, -3, 0, 0x2b12);
-    D2UnitStrc * pVamp = f.Spawn(731, 0, -3, 0x2b13);
-    D2UnitStrc * pFar = f.Spawn(0, 14, 0, 0x2b14);
+    UNIT * pSkel = f.Spawn(0, 2, 0, 0x2b10);
+    UNIT * pHole = f.Spawn(711, 0, 3, 0x2b11);
+    UNIT * pMega = f.Spawn(712, -3, 0, 0x2b12);
+    UNIT * pVamp = f.Spawn(731, 0, -3, 0x2b13);
+    UNIT * pFar = f.Spawn(0, 14, 0, 0x2b14);
     REQUIRE(pSkel != nullptr);
     REQUIRE(pMega != nullptr);
     REQUIRE(pVamp != nullptr);
     REQUIRE(pFar != nullptr);
     Buckets t;
     t.a[3] = 8;  // the range, pCountBuf[3]
-    D2UnitStrc * pCenter = f.Player();
-    for (D2UnitStrc * p : {pSkel, pHole, pMega, pVamp, pFar, f.Player()}) {
+    UNIT * pCenter = f.Player();
+    for (UNIT * p : {pSkel, pHole, pMega, pVamp, pFar, f.Player()}) {
         if (p) {
             CHECK(AI::CountNearbyMinionsByClass(0, pCenter, p, t.a) == 0);
         }
@@ -312,7 +312,7 @@ TEST_CASE("ai2 select: the unit at a position is found by its monstats base row"
     Field f(1, "ai2pos");
     REQUIRE(f.Ok());
     // monstats.txt: skeleton2 (1) has BaseId skeleton1 (0).
-    D2UnitStrc * pMon = f.Spawn(1, 3, 1, 0x2b20);
+    UNIT * pMon = f.Spawn(1, 3, 1, 0x2b20);
     REQUIRE(pMon != nullptr);
     const POINT t = Coords(pMon);
     // FindUnitAtPositionByBaseId 0x005dd370: the room holding the spot, a monster of that base at
@@ -328,7 +328,7 @@ TEST_CASE("ai2 select: Diablo's open table for a target far from the arena centr
     UnitScope tScope;
     Field f(1, "ai2sel7");
     REQUIRE(f.Ok());
-    D2UnitStrc * pMon = f.Spawn(0, 8, 0, 0x2b07);
+    UNIT * pMon = f.Spawn(0, 8, 0, 0x2b07);
     REQUIRE(pMon != nullptr);
     REQUIRE(!D2Common::Units::IsInMeleeRange(pMon, f.Player(), 0));
     REQUIRE(AI::CollisionWithWall(pMon, f.Player()));

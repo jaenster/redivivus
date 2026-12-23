@@ -426,7 +426,7 @@ void __stdcall InputMiniPanelMouseUp(D2UIMouseMsgStrc * pMsg) {
     int32_t nMouseX;
     int nButtonFrame;
     int32_t nMouseY;
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (!gnMiniPanelHoverState) {
       return;
     }
@@ -510,7 +510,7 @@ void __stdcall InputMiniPanelMouseDown(D2UIMouseMsgStrc * pMsg) {
       nButtonCount = 7;
     }
 
-    D2UnitStrc* pPlayer;
+    ::UNIT* pPlayer;
     pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (!pPlayer) {
       return;

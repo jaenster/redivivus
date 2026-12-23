@@ -61,19 +61,19 @@ inline std::unique_ptr<TestPlayer> MakeAct5Player(uint8_t nClass, const char * s
     return std::unique_ptr<TestPlayer>(new TestPlayer(aSave.data(), (uint32_t)aSave.size(), nClass, szName));
 }
 
-inline eD2LevelId LevelOf(D2UnitStrc * pUnit) {
+inline eD2LevelId LevelOf(UNIT * pUnit) {
     ROOM * pRoom = D2Common::Units::UnitGetRoom(pUnit);
     return pRoom ? D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom) : LEVEL_None;
 }
 
-inline void SetLevel(D2UnitStrc * pUnit, int32_t nLevel) {
+inline void SetLevel(UNIT * pUnit, int32_t nLevel) {
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_level, nLevel, 0);
 }
 
 // Two players in one party (CreateParty, AddUnitToParty); the party is left again when the scope ends.
 class ScopedParty {
 public:
-    ScopedParty(::SGAMEDATA * pGame, D2UnitStrc * pA, D2UnitStrc * pB) : mpGame(pGame), mpA(pA), mpB(pB) {
+    ScopedParty(::SGAMEDATA * pGame, UNIT * pA, UNIT * pB) : mpGame(pGame), mpA(pA), mpB(pB) {
         mnParty = D2Game::UNIT::Party::CreateParty(pGame);
         D2Game::UNIT::Party::AddUnitToParty(pGame, mnParty, pA);
         D2Game::UNIT::Party::AddUnitToParty(pGame, mnParty, pB);
@@ -91,8 +91,8 @@ public:
 
 private:
     ::SGAMEDATA * mpGame;
-    D2UnitStrc * mpA;
-    D2UnitStrc * mpB;
+    UNIT * mpA;
+    UNIT * mpB;
     int16_t mnParty;
 };
 
@@ -104,7 +104,7 @@ inline void ClearQuest(D2BitBufferStrc * pRecord, eD2Quests nQuest) {
 }
 
 // Event 0xb as OnNpcGossip builds it: the npc unit as target, its class and the message index.
-inline D2QuestArgStrc NpcMessage(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc * pNpc, int16_t nNpc, uint16_t nMessage) {
+inline D2QuestArgStrc NpcMessage(::SGAMEDATA * pGame, UNIT * pPlayer, UNIT * pNpc, int16_t nNpc, uint16_t nMessage) {
     D2QuestArgStrc tArg = MakeArg(pGame, 0xb, pPlayer, pNpc);
     tArg.sQuestArgs.sNpcMessage.nNPCNo = nNpc;
     tArg.sQuestArgs.sNpcMessage.nMessageIndex = nMessage;
@@ -132,15 +132,15 @@ inline bool HasByte(const std::vector<uint8_t> & aStream, uint8_t nOpcode) {
 }
 
 // The units of type nType created since aBefore was taken (UnitGuids).
-inline std::vector<D2UnitStrc *> NewUnits(::SGAMEDATA * pGame, int32_t nType, const std::vector<uint32_t> & aBefore) {
-    std::vector<D2UnitStrc *> a;
+inline std::vector<UNIT *> NewUnits(::SGAMEDATA * pGame, int32_t nType, const std::vector<uint32_t> & aBefore) {
+    std::vector<UNIT *> a;
     for (uint32_t nGuid : D2GamePlayersTest::UnitGuids(pGame, nType)) {
         bool bOld = false;
         for (uint32_t n : aBefore) {
             bOld = bOld || n == nGuid;
         }
         if (!bOld) {
-            D2UnitStrc * p = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, (eD2UnitType)nType, nGuid);
+            UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, (eD2UnitType)nType, nGuid);
             if (p) {
                 a.push_back(p);
             }

@@ -19,12 +19,12 @@ D2ShrinesTxt * ShrineRow(int nCode) {
 }
 
 // A shrine object (objects.txt OperateFn 2) set to the shrines.txt row, in mode 0 as the init leaves it.
-D2UnitStrc * SpawnShrine(D2UnitStrc * pPlayer, int nCode) {
+UNIT * SpawnShrine(UNIT * pPlayer, int nCode) {
     const int nClass = FirstWithOperateFn(2);
     if (nClass < 0) {
         return nullptr;
     }
-    D2UnitStrc * pShrine = SpawnObject(pPlayer, nClass);
+    UNIT * pShrine = SpawnObject(pPlayer, nClass);
     if (!pShrine) {
         return nullptr;
     }
@@ -36,7 +36,7 @@ D2UnitStrc * SpawnShrine(D2UnitStrc * pPlayer, int nCode) {
 }
 
 // Life and mana at half, so the refills and exchanges have room to move.
-void HalfLifeAndMana(D2UnitStrc * pPlayer) {
+void HalfLifeAndMana(UNIT * pPlayer) {
     SetStat(pPlayer, UNITSTAT_hitpoints, StatsEx::GetMaxLifeFromUnit(pPlayer) / 2);
     SetStat(pPlayer, UNITSTAT_mana, StatsEx::GetMaxManaFromUnit(pPlayer) / 2);
 }
@@ -61,7 +61,7 @@ TEST_CASE("d2game objects: a refill shrine fills life and mana and marks the shr
     TestPlayer tHero(1, "ObjShrine1");
     REQUIRE(tHero.Ok());
     UnitScope tScope;
-    D2UnitStrc * pShrine = SpawnShrine(tHero.pUnit, 1);
+    UNIT * pShrine = SpawnShrine(tHero.pUnit, 1);
     REQUIRE(pShrine != nullptr);
     HalfLifeAndMana(tHero.pUnit);
     CHECK(Operate(tHero.pUnit, pShrine));
@@ -83,8 +83,8 @@ TEST_CASE("d2game objects: health and mana boost shrines top up their own pool o
     TestPlayer tHero(1, "ObjShrine1");
     REQUIRE(tHero.Ok());
     UnitScope tScope;
-    D2UnitStrc * pHealth = SpawnShrine(tHero.pUnit, 2);
-    D2UnitStrc * pMana = SpawnShrine(tHero.pUnit, 3);
+    UNIT * pHealth = SpawnShrine(tHero.pUnit, 2);
+    UNIT * pMana = SpawnShrine(tHero.pUnit, 3);
     REQUIRE(pHealth != nullptr);
     REQUIRE(pMana != nullptr);
     const int32_t nMaxLife = StatsEx::GetMaxLifeFromUnit(tHero.pUnit);
@@ -105,8 +105,8 @@ TEST_CASE("d2game objects: the exchange shrines move Arg0 percent of one pool ti
     TestPlayer tHero(1, "ObjShrine1");
     REQUIRE(tHero.Ok());
     UnitScope tScope;
-    D2UnitStrc * pHealthEx = SpawnShrine(tHero.pUnit, 4);
-    D2UnitStrc * pManaEx = SpawnShrine(tHero.pUnit, 5);
+    UNIT * pHealthEx = SpawnShrine(tHero.pUnit, 4);
+    UNIT * pManaEx = SpawnShrine(tHero.pUnit, 5);
     REQUIRE(pHealthEx != nullptr);
     REQUIRE(pManaEx != nullptr);
 
@@ -154,7 +154,7 @@ TEST_CASE("d2game objects: booster shrines put their states.txt shrine state and
     for (const Case & c : aCases) {
         CAPTURE(c.nCode);
         const int32_t nBefore = Stat(tHero.pUnit, c.eStat);
-        D2UnitStrc * pShrine = SpawnShrine(tHero.pUnit, c.nCode);
+        UNIT * pShrine = SpawnShrine(tHero.pUnit, c.nCode);
         REQUIRE(pShrine != nullptr);
         CHECK(Operate(tHero.pUnit, pShrine));
         CHECK(StatsEx::GetStatsByState(tHero.pUnit, c.eState) != nullptr);
@@ -167,9 +167,9 @@ TEST_CASE("d2game objects: combat, skill and stamina shrines set their states") 
     TestPlayer tHero(0, "ObjShrine0");
     REQUIRE(tHero.Ok());
     UnitScope tScope;
-    D2UnitStrc * pCombat = SpawnShrine(tHero.pUnit, 7);
-    D2UnitStrc * pSkill = SpawnShrine(tHero.pUnit, 12);
-    D2UnitStrc * pStamina = SpawnShrine(tHero.pUnit, 14);
+    UNIT * pCombat = SpawnShrine(tHero.pUnit, 7);
+    UNIT * pSkill = SpawnShrine(tHero.pUnit, 12);
+    UNIT * pStamina = SpawnShrine(tHero.pUnit, 14);
     REQUIRE(pCombat != nullptr);
     REQUIRE(pSkill != nullptr);
     REQUIRE(pStamina != nullptr);
@@ -197,7 +197,7 @@ TEST_CASE("d2game objects: the shrine of Enirhs reverses the character's name") 
     REQUIRE(pData != nullptr);
     std::string sName = pData->szCharName;
     REQUIRE(sName.size() > 1);
-    D2UnitStrc * pShrine = SpawnShrine(tHero.pUnit, 16);
+    UNIT * pShrine = SpawnShrine(tHero.pUnit, 16);
     REQUIRE(pShrine != nullptr);
     CHECK(Operate(tHero.pUnit, pShrine));
     CHECK(std::string(pData->szCharName) == std::string(sName.rbegin(), sName.rend()));
@@ -216,12 +216,12 @@ TEST_CASE("d2game objects: exploding and poison shrines drop Arg0..Arg1 potions 
     for (const Case & c : aCases) {
         CAPTURE(c.nCode);
         UnitScope tScope;
-        D2UnitStrc * pShrine = SpawnShrine(tHero.pUnit, c.nCode);
+        UNIT * pShrine = SpawnShrine(tHero.pUnit, c.nCode);
         REQUIRE(pShrine != nullptr);
         CHECK(Operate(tHero.pUnit, pShrine));
         const int32_t nClass = d2game_items::ClassIdOf(c.szCode);
         int nPotions = 0;
-        for (D2UnitStrc * p : AddedOfType(tScope, UNIT_ITEM)) {
+        for (UNIT * p : AddedOfType(tScope, UNIT_ITEM)) {
             nPotions += p->nClassId == nClass ? 1 : 0;
         }
         CHECK(nPotions >= (int)ShrineRow(c.nCode)->dwArg0);
@@ -236,13 +236,13 @@ TEST_CASE("d2game objects: a gem shrine with no gem in the pack gives a chipped 
     TestPlayer tHero(4, "ObjShrine4");
     REQUIRE(tHero.Ok());
     UnitScope tScope;
-    D2UnitStrc * pShrine = SpawnShrine(tHero.pUnit, 18);
+    UNIT * pShrine = SpawnShrine(tHero.pUnit, 18);
     REQUIRE(pShrine != nullptr);
     CHECK(Operate(tHero.pUnit, pShrine));
     // ShrinesGemShrineFunc: one of gcw/gcr/gcg/gcb/gcy/gcv.
     const char * aChipped[] = {"gcw", "gcr", "gcg", "gcb", "gcy", "gcv"};
     int nGems = 0;
-    for (D2UnitStrc * p : AddedOfType(tScope, UNIT_ITEM)) {
+    for (UNIT * p : AddedOfType(tScope, UNIT_ITEM)) {
         for (const char * sz : aChipped) {
             nGems += p->nClassId == d2game_items::ClassIdOf(sz) ? 1 : 0;
         }
@@ -255,7 +255,7 @@ TEST_CASE("d2game objects: a storm shrine takes Arg0 percent of the player's lif
     TestPlayer tHero(5, "ObjShrine5");
     REQUIRE(tHero.Ok());
     UnitScope tScope;
-    D2UnitStrc * pShrine = SpawnShrine(tHero.pUnit, 19);
+    UNIT * pShrine = SpawnShrine(tHero.pUnit, 19);
     REQUIRE(pShrine != nullptr);
     const int32_t nMaxLife = StatsEx::GetMaxLifeFromUnit(tHero.pUnit);
     SetStat(tHero.pUnit, UNITSTAT_hitpoints, nMaxLife);
@@ -264,9 +264,9 @@ TEST_CASE("d2game objects: a storm shrine takes Arg0 percent of the player's lif
     const int32_t nLife = Stat(tHero.pUnit, UNITSTAT_hitpoints);
     CHECK(nLife < nMaxLife);
     CHECK(nLife >= nMaxLife / 2 - 256);
-    const std::vector<D2UnitStrc *> tMissiles = AddedOfType(tScope, UNIT_MISSILE);
+    const std::vector<UNIT *> tMissiles = AddedOfType(tScope, UNIT_MISSILE);
     CHECK_FALSE(tMissiles.empty());
-    for (D2UnitStrc * p : tMissiles) {
+    for (UNIT * p : tMissiles) {
         CHECK(p->nClassId == MISSILE_Fireball);
     }
 }
@@ -276,14 +276,14 @@ TEST_CASE("d2game objects: a portal shrine used in town opens no portal") {
     TestPlayer tHero(6, "ObjShrine6");
     REQUIRE(tHero.Ok());
     UnitScope tScope;
-    D2UnitStrc * pShrine = SpawnShrine(tHero.pUnit, 17);
+    UNIT * pShrine = SpawnShrine(tHero.pUnit, 17);
     REQUIRE(pShrine != nullptr);
     CHECK(Operate(tHero.pUnit, pShrine));
     // ShrinesPortalShrineFunc asks SpawnPortal for objects.txt 0x3b (59, Portal), which refuses a
     // caster standing in town (DrlgRoomIsRoomInTown) for any destination but the cow level and
     // Uber rooms with class 0x3c. The shrine itself is used all the same.
     int nPortals = 0;
-    for (D2UnitStrc * p : AddedOfType(tScope, UNIT_OBJECT)) {
+    for (UNIT * p : AddedOfType(tScope, UNIT_OBJECT)) {
         nPortals += p->nClassId == 0x3b ? 1 : 0;
     }
     CHECK(nPortals == 0);
@@ -295,7 +295,7 @@ TEST_CASE("d2game objects: a shrine reset event returns it to mode 0 after nRese
     TestPlayer tHero(1, "ObjShrine1");
     REQUIRE(tHero.Ok());
     UnitScope tScope;
-    D2UnitStrc * pShrine = SpawnShrine(tHero.pUnit, 1);
+    UNIT * pShrine = SpawnShrine(tHero.pUnit, 1);
     REQUIRE(pShrine != nullptr);
     CHECK(Operate(tHero.pUnit, pShrine));
     CHECK(pShrine->pUnitData.pUnitDataObject->nActivatingPlayerGUID != 0);
@@ -308,11 +308,11 @@ TEST_CASE("d2game objects: CanTargetMonster accepts only a hostile living monste
     OBJECTS_TEST_REQUIRE_TOWN();
     TestPlayer tPlayer(0, "ObjTarget");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * p = tPlayer.pUnit;
+    UNIT * p = tPlayer.pUnit;
     UnitScope tScope;
     const int nX = D2Common::Units::GetXPosFromDynamicPathUnit(p);
     const int nY = D2Common::Units::GetYPosFromDynamicPathUnit(p);
-    D2UnitStrc * pMon = D2Game::Monsters::Spawn::SpawnMonster(Town().pGame, D2Common::Units::UnitGetRoom(p), 0, nX + 2, nY, 1);
+    UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(Town().pGame, D2Common::Units::UnitGetRoom(p), 0, nX + 2, nY, 1);
     REQUIRE(pMon != nullptr);
     using D2Game::Objects::ObjectsMode::CanTargetMonster;
     // The checks in order: not itself, a monster, not an ally, alignment 0, alive, mode 0 or 2.
@@ -334,16 +334,16 @@ TEST_CASE("d2game objects: the monster shrine makes the nearest hostile monster 
     OBJECTS_TEST_REQUIRE_TOWN();
     TestPlayer tPlayer(0, "ObjMonShrine");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * p = tPlayer.pUnit;
+    UNIT * p = tPlayer.pUnit;
     UnitScope tScope;
     const int nX = D2Common::Units::GetXPosFromDynamicPathUnit(p);
     const int nY = D2Common::Units::GetYPosFromDynamicPathUnit(p);
-    D2UnitStrc * pMon = D2Game::Monsters::Spawn::SpawnMonster(Town().pGame, D2Common::Units::UnitGetRoom(p), 0, nX + 2, nY + 1, 1);
+    UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(Town().pGame, D2Common::Units::UnitGetRoom(p), 0, nX + 2, nY + 1, 1);
     REQUIRE(pMon != nullptr);
     REQUIRE(D2Game::Objects::ObjectsMode::CanTargetMonster(pMon, p) == 1u);
     REQUIRE((pMon->pUnitData.pUnitDataMonster->eMonsterType & 1) == 0);
     // OBJECTSHRINEFUNCTION[20] is ShrinesWarpingShrineFunc (shrines.txt Monster shrine).
-    D2UnitStrc * pShrine = SpawnShrine(p, 20);
+    UNIT * pShrine = SpawnShrine(p, 20);
     REQUIRE(pShrine != nullptr);
     Operate(p, pShrine);
     // GetNearestTestedUnit with CanTargetMonster finds it; PromoteToUnique sets the unique type bit

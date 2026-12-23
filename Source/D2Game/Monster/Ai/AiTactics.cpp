@@ -200,39 +200,39 @@
 
 #ifndef RECON_FPTD_AI_Main
 #define RECON_FPTD_AI_Main
-typedef void (__fastcall *AI_Main)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam);
+typedef void (__fastcall *AI_Main)(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * pAiParam);
 #endif
 #ifndef RECON_FPTD_fpMonsterAiForEach
 #define RECON_FPTD_fpMonsterAiForEach
-typedef D2UnitStrc * (__fastcall *fpMonsterAiForEach)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pOther, D2MonsterAiParameterStruct * test);
+typedef ::UNIT * (__fastcall *fpMonsterAiForEach)(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pOther, D2MonsterAiParameterStruct * test);
 #endif
 #ifndef RECON_FPTD_pfnMinionForEachCallback
 #define RECON_FPTD_pfnMinionForEachCallback
-typedef void (__fastcall *pfnMinionForEachCallback)(D2UnitStrc * pMinion, void * pContext, void * pArgument);
+typedef void (__fastcall *pfnMinionForEachCallback)(::UNIT * pMinion, void * pContext, void * pArgument);
 #endif
 #ifndef RECON_FPTD_pfnPetForEachCallback
 #define RECON_FPTD_pfnPetForEachCallback
-typedef void (__fastcall *pfnPetForEachCallback)(::SGAMEDATA * pGame, D2UnitStrc * pOwner, D2UnitStrc * pPetUnit, void * pContext);
+typedef void (__fastcall *pfnPetForEachCallback)(::SGAMEDATA * pGame, ::UNIT * pOwner, ::UNIT * pPetUnit, void * pContext);
 #endif
 #ifndef RECON_FPTD_fpQuestNpcPhaseFn
 #define RECON_FPTD_fpQuestNpcPhaseFn
-typedef BOOL (__fastcall *fpQuestNpcPhaseFn)(::SGAMEDATA * pGame, D2UnitStrc * pUnit);
+typedef BOOL (__fastcall *fpQuestNpcPhaseFn)(::SGAMEDATA * pGame, ::UNIT * pUnit);
 #endif
 #ifndef RECON_FPTD_fpGameMechanicQuest
 #define RECON_FPTD_fpGameMechanicQuest
-typedef void (__fastcall *fpGameMechanicQuest)(::SGAMEDATA * pGame, D2UnitStrc * pUnit);
+typedef void (__fastcall *fpGameMechanicQuest)(::SGAMEDATA * pGame, ::UNIT * pUnit);
 #endif
 #ifndef RECON_FPTD_fpQuestNpcGetPosFn
 #define RECON_FPTD_fpQuestNpcGetPosFn
-typedef BOOL (__fastcall *fpQuestNpcGetPosFn)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, POINT * pPoint);
+typedef BOOL (__fastcall *fpQuestNpcGetPosFn)(::SGAMEDATA * pGame, ::UNIT * pUnit, POINT * pPoint);
 #endif
 #ifndef RECON_FPTD_fpAiTargetPredicate
 #define RECON_FPTD_fpAiTargetPredicate
-typedef BOOL (__fastcall *fpAiTargetPredicate)(D2UnitStrc * pUnit, D2UnitStrc * pTarget);
+typedef BOOL (__fastcall *fpAiTargetPredicate)(::UNIT * pUnit, ::UNIT * pTarget);
 #endif
 #ifndef RECON_FPTD_UNITFINDTEST
 #define RECON_FPTD_UNITFINDTEST
-typedef int (__fastcall *UNITFINDTEST)(D2UnitStrc * pUnit, D2UnitFindArgStrc * pUnitFindArg);
+typedef int (__fastcall *UNITFINDTEST)(::UNIT * pUnit, D2UnitFindArgStrc * pUnitFindArg);
 #endif
 
 #include "Source/D2Game/Monster/Ai/AI.inline.h"
@@ -249,8 +249,8 @@ using ::D2Common::Units::GetYPosFromDynamicPathUnitInline;
 using ::D2Common::Units::GetAnimModeInline;
 
 // 1.14d mac: 001a28ad
-D2UnitStrc * __fastcall FindTargetInRange(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiGeneralStrc * pAiGeneral, int * pDistanceOut, BOOL * bResult, int32_t nMaxDistance) {
-    D2UnitStrc* pBestTarget = FindBestTarget(pGame, pUnit, pAiGeneral, pDistanceOut, bResult);
+::UNIT * __fastcall FindTargetInRange(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiGeneralStrc * pAiGeneral, int * pDistanceOut, BOOL * bResult, int32_t nMaxDistance) {
+    ::UNIT* pBestTarget = FindBestTarget(pGame, pUnit, pAiGeneral, pDistanceOut, bResult);
     if (!(!pBestTarget || *pDistanceOut > nMaxDistance)) {
       return pBestTarget;
     }
@@ -260,7 +260,7 @@ D2UnitStrc * __fastcall FindTargetInRange(::SGAMEDATA * pGame, D2UnitStrc * pUni
 }
 
 // 1.14d mac: 001a2971
-D2UnitStrc * __fastcall TargetCallbackFindNearbyPlayer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pPlayerCandidate, D2MonsterAiParameterStruct * pSearchData) {
+::UNIT * __fastcall TargetCallbackFindNearbyPlayer(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pPlayerCandidate, D2MonsterAiParameterStruct * pSearchData) {
     if (GetTypeInline(pPlayerCandidate) != UNIT_PLAYER) {
       return nullptr;
     }
@@ -286,7 +286,7 @@ D2UnitStrc * __fastcall TargetCallbackFindNearbyPlayer(::SGAMEDATA * pGame, D2Un
 }
 
 // 1.14d mac: 001a28f5
-D2UnitStrc * __fastcall FindNearestUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, BOOL * pbIsClose) {
+::UNIT * __fastcall FindNearestUnit(::SGAMEDATA * pGame, ::UNIT * pUnit, BOOL * pbIsClose) {
     D2MonsterAiParameterStruct sAiParams;
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
@@ -307,7 +307,7 @@ D2UnitStrc * __fastcall FindNearestUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
 }
 
 // 1.14d mac: 001a2a34
-int32_t __fastcall ChangeModeAndTargetUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nAnimMode, D2UnitStrc * pTarget) {
+int32_t __fastcall ChangeModeAndTargetUnit(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nAnimMode, ::UNIT * pTarget) {
     D2ModeChangeStrc killInfo;
     MonsterMode::MonmodeInitModeChange(pUnit, nAnimMode, &killInfo);
     killInfo.pTargetUnit = pTarget;
@@ -316,7 +316,7 @@ int32_t __fastcall ChangeModeAndTargetUnit(::SGAMEDATA * pGame, D2UnitStrc * pUn
 }
 
 // 1.14d mac: 001a2a77
-int __fastcall CommandSkillAtPosition(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nAnimMode, int32_t nX, int32_t nY) {
+int __fastcall CommandSkillAtPosition(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nAnimMode, int32_t nX, int32_t nY) {
     D2ModeChangeStrc sKillInfo;
     MonsterMode::MonmodeInitModeChange(pUnit, nAnimMode, &sKillInfo);
     sKillInfo.nTargetX = nX;
@@ -326,7 +326,7 @@ int __fastcall CommandSkillAtPosition(::SGAMEDATA * pGame, D2UnitStrc * pUnit, i
 }
 
 // 1.14d mac: 001a2ac0
-int32_t __fastcall CommandSkillSequence(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, D2UnitStrc * pTarget, int32_t nX, int32_t nY) {
+int32_t __fastcall CommandSkillSequence(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSkill, ::UNIT * pTarget, int32_t nX, int32_t nY) {
     int32_t nResult;
     D2ModeChangeStrc sKillInfo;
     if ((int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
@@ -345,7 +345,7 @@ int32_t __fastcall CommandSkillSequence(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     return 0;
 }
 
-void __fastcall PlanNextAiMove(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nFrames) {
+void __fastcall PlanNextAiMove(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nFrames) {
     if (!nFrames) {
       nFrames = 1;
     }
@@ -361,7 +361,7 @@ void __fastcall PlanNextAiMove(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t 
 }
 
 // 1.14d mac: 001a283f
-void __fastcall RestartAiThink(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nFrames) {
+void __fastcall RestartAiThink(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nFrames) {
     if (!nFrames) {
       nFrames = 1;
     }
@@ -371,7 +371,7 @@ void __fastcall RestartAiThink(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t 
 }
 
 // 1.14d mac: 001a2c2a
-void __fastcall ScheduleAiThink(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nDelayFrames) {
+void __fastcall ScheduleAiThink(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nDelayFrames) {
     if (!nDelayFrames) {
       nDelayFrames = 1;
     }
@@ -386,7 +386,7 @@ void __fastcall ScheduleAiThink(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t
 }
 
 // 1.14d mac: 001a2cc0
-void __fastcall SetPathOverrides(D2UnitStrc * pUnit, int32_t nPathType, int32_t nVelocity, uint8_t nSteps) {
+void __fastcall SetPathOverrides(::UNIT * pUnit, int32_t nPathType, int32_t nVelocity, uint8_t nSteps) {
     if (nVelocity + 0x7eU <= 0xfc) {
       if (nPathType == 1) {
         nPathType = 7;
@@ -403,7 +403,7 @@ void __fastcall SetPathOverrides(D2UnitStrc * pUnit, int32_t nPathType, int32_t 
 
 // Tail-calls StartMonsterMove (already fixed to return int32_t) as its final statement and drops the result.
 // 1.14d mac: 001a249c
-int32_t __fastcall WalkRandomOffset(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t nRadius) {
+int32_t __fastcall WalkRandomOffset(::SGAMEDATA * pGame, ::UNIT * pUnit, uint8_t nRadius) {
     int nX;
     int nY;
     eD2UnitType eUnitType = UnitGetType(pUnit);
@@ -449,7 +449,7 @@ int32_t __fastcall WalkRandomOffset(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uin
 // Sends an NPC dialogue message to a player, either as a 0x27 NPC-info network packet (bSendPacket != 0) or as a hover-text overlay on the NPC unit (bSendPacket == 0). In packet mode, builds a minimal D2SCmdPresetTalkStrc with one message entry and sends it to the player's client. In hover mode, formats the message index into a string, allocates a D2HoverTextStrc on the NPC, links it to the room update list, sets UNITFLAG_HASTXTMSG, and schedules an expiry event (event type 6). No-ops if nMessageId is 0.
 // @sourcefile .\Ai\AiTatics.cpp
 // 1.14d mac: 001a39ac
-void __fastcall SendNpcMessageOrHoverText(::SGAMEDATA * pGame, D2UnitStrc * pNpc, D2UnitStrc * pPlayer, uint32_t nMessageId, BOOL bSendPacket) {
+void __fastcall SendNpcMessageOrHoverText(::SGAMEDATA * pGame, ::UNIT * pNpc, ::UNIT * pPlayer, uint32_t nMessageId, BOOL bSendPacket) {
     D2ClientStrc* pClient;
     D2HoverTextStrc* pHover;
     D2SCmdPresetTalkStrc sNpcInfoPacket;
@@ -497,7 +497,7 @@ void __fastcall SendNpcMessageOrHoverText(::SGAMEDATA * pGame, D2UnitStrc * pNpc
 }
 
 // 1.14d mac: 001a3af9
-void __fastcall CommandMoveToPosition(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nTargetX, int32_t nTargetY, int32_t nUnitMode) {
+void __fastcall CommandMoveToPosition(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nTargetX, int32_t nTargetY, int32_t nUnitMode) {
     D2ModeChangeStrc sKillInfo;
     MonsterMode::MonmodeInitModeChange(pUnit, nUnitMode, &sKillInfo);
     D2Common::PATH::DynamicPath::SetStepNum(pUnit->pPath.pDynamicPath, 1);
@@ -507,7 +507,7 @@ void __fastcall CommandMoveToPosition(::SGAMEDATA * pGame, D2UnitStrc * pUnit, i
 }
 
 // 1.14d mac: 001a3b57
-void __fastcall CommandSkillInPlace(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nTargetX, int32_t nTargetY, int32_t nUnitMode) {
+void __fastcall CommandSkillInPlace(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nTargetX, int32_t nTargetY, int32_t nUnitMode) {
     D2ModeChangeStrc sKillInfo;
     MonsterMode::MonmodeInitModeChange(pUnit, nUnitMode, &sKillInfo);
     D2Common::PATH::DynamicPath::SetStepNum(pUnit->pPath.pDynamicPath, 0);
@@ -518,7 +518,7 @@ void __fastcall CommandSkillInPlace(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int
 
 // Monster AI helper: approaches pTarget to within nYOffset tiles (capped by nXOffset step) then casts nSkillId. Computes target/self tile coords (static or dynamic path), distributes the move distance across X/Y, derives approach direction, builds a D2MonsterKillStrc with the stepped target tile, sets nSkillId as the unit's current skill, and dispatches via ExecuteLifecycleTransition. Returns the transition result.
 // 1.14d mac: 001a3bb5
-int __fastcall MoveToDistance(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, int32_t nAnimMode, int32_t nMaxStep, int32_t nDistance) {
+int __fastcall MoveToDistance(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pTarget, int32_t nAnimMode, int32_t nMaxStep, int32_t nDistance) {
     int32_t nApproachDir = 1;
     const int32_t nDist = AI::GetDistance(pUnit, pTarget);
     if (nDist < nDistance) {
@@ -583,14 +583,14 @@ int __fastcall MoveToDistance(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStr
 
 // Thin wrapper: tail-calls MoveAndCastSkill (already fixed to return int) with a fixed distance mode and drops the result as a bare statement.
 // 1.14d mac: 001a3d98
-int __fastcall CommandWalkToDistance(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, int nMaxStep, int nDistance) {
+int __fastcall CommandWalkToDistance(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pTarget, int nMaxStep, int nDistance) {
     int nCastResult = MoveToDistance(pGame, pUnit, pTarget, 2, nMaxStep, nDistance);
     return nCastResult;
 }
 
 // Moves pUnit a fractional distance (nDistanceFromTarget/totalDist) toward pTarget. Computes collision distance, scales the delta by the fraction, sets Walk skill, and dispatches a lifecycle transition. Returns 0 if already at target.
 // 1.14d mac: 001a3dd2
-int32_t __fastcall WalkPartialTowardTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiGeneralStrc * pAiGeneral, D2UnitStrc * pTarget, int32_t nDistanceFromTarget) {
+int32_t __fastcall WalkPartialTowardTarget(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiGeneralStrc * pAiGeneral, ::UNIT * pTarget, int32_t nDistanceFromTarget) {
     const int32_t nDistance = D2Common::Collision::GetCollisionDistance(pUnit, pTarget);
     D2CoordStrc sTargetCoord;
     sTargetCoord.nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pTarget);
@@ -610,9 +610,9 @@ int32_t __fastcall WalkPartialTowardTarget(::SGAMEDATA * pGame, D2UnitStrc * pUn
 }
 
 // 1.14d mac: 001a3f10
-D2UnitStrc * __fastcall GetAliveKillerUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+::UNIT * __fastcall GetAliveKillerUnit(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     uint32_t bCanAttack;
-    D2UnitStrc* pKillerUnit = UNIT::SUnit::GetKillerUnit(pGame, pUnit);
+    ::UNIT* pKillerUnit = UNIT::SUnit::GetKillerUnit(pGame, pUnit);
     if (!pKillerUnit) {
       return nullptr;
     }
@@ -630,7 +630,7 @@ D2UnitStrc * __fastcall GetAliveKillerUnit(::SGAMEDATA * pGame, D2UnitStrc * pUn
         {
           if (UnitGetMode(pKillerUnit) != Death && UnitGetMode(pKillerUnit) != Kick) {
             bCanAttack = UNIT::SUnit::CheckIfCanAttackTarget(pGame, pUnit, pKillerUnit);
-            return bCanAttack ? (D2UnitStrc*)pKillerUnit : nullptr;
+            return bCanAttack ? (::UNIT*)pKillerUnit : nullptr;
           }
 
           break;
@@ -642,8 +642,8 @@ D2UnitStrc * __fastcall GetAliveKillerUnit(::SGAMEDATA * pGame, D2UnitStrc * pUn
 
 // Already documented.
 // 1.14d mac: 001a22b2
-D2UnitStrc * __fastcall GetTargetWithWander(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiGeneralStrc * pMonsterAiGeneral, int32_t * pnDistanceToTarget, BOOL * bEngagedInCombat) {
-    D2UnitStrc* pFoundTarget = FindBestTarget(pGame, pUnit, pMonsterAiGeneral, pnDistanceToTarget, bEngagedInCombat);
+::UNIT * __fastcall GetTargetWithWander(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiGeneralStrc * pMonsterAiGeneral, int32_t * pnDistanceToTarget, BOOL * bEngagedInCombat) {
+    ::UNIT* pFoundTarget = FindBestTarget(pGame, pUnit, pMonsterAiGeneral, pnDistanceToTarget, bEngagedInCombat);
     if (pFoundTarget) {
       return pFoundTarget;
     }
@@ -697,10 +697,10 @@ D2UnitStrc * __fastcall GetTargetWithWander(::SGAMEDATA * pGame, D2UnitStrc * pU
 // Used by lurker-type monsters that hide underground/invisible
 // MULTILAYER bails if no target, HIDDEN continues AI execution
 // 1.14d mac: 001a26a0
-D2UnitStrc * __fastcall GetTargetHidden(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiGeneralStrc * pMonsterAiGeneral, D2AiParamStrc * nDistanceToTarget, BOOL * bEngagedInCombat) {
+::UNIT * __fastcall GetTargetHidden(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiGeneralStrc * pMonsterAiGeneral, D2AiParamStrc * nDistanceToTarget, BOOL * bEngagedInCombat) {
     int32_t nY;
     int32_t nX;
-    D2UnitStrc* pFoundTarget = FindBestTarget(pGame, pUnit, pMonsterAiGeneral, (int32_t*)nDistanceToTarget, bEngagedInCombat);
+    ::UNIT* pFoundTarget = FindBestTarget(pGame, pUnit, pMonsterAiGeneral, (int32_t*)nDistanceToTarget, bEngagedInCombat);
     if (pFoundTarget) {
       return pFoundTarget;
     }
@@ -742,7 +742,7 @@ D2UnitStrc * __fastcall GetTargetHidden(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
 
 // Server-side skill cast at a target position. Validates mana/cooldown, deducts mana, starts cast animation, dispatches to skill handler. nTargetX/Y for positional targeting.
 // 1.14d mac: 001a2b6a
-BOOL __fastcall UnitCastSkill(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t nSkillMode, eD2Skills eSkill, D2UnitStrc * pTarget, int32_t nTargetX, int32_t nTargetY) {
+BOOL __fastcall UnitCastSkill(::SGAMEDATA * pGame, ::UNIT * pUnit, uint8_t nSkillMode, eD2Skills eSkill, ::UNIT * pTarget, int32_t nTargetX, int32_t nTargetY) {
     D2ModeChangeStrc sKillInfo;
     if (nSkillMode >= 0x10) {
       return 0;
@@ -770,7 +770,7 @@ BOOL __fastcall UnitCastSkill(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t n
 
 // Initiates a monster walk/run move toward a target unit or explicit (nX,nY) coordinate. Downgrades Run to Walk if the monster is Decrepit. Sets step count, dispatches lifecycle transition. nFlags bit 0: sets AI flag 0x40; bit 1: RNG-based wander-or-plan; bit 2: re-fires AI think timer on fail.
 // 1.14d mac: 001a2d8a
-int32_t __fastcall StartMonsterMove(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, eD2MonsterAnimMode nAnimMode, int32_t nX, int32_t nY, uint8_t nSteps, uint16_t nFlags) {
+int32_t __fastcall StartMonsterMove(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pTarget, eD2MonsterAnimMode nAnimMode, int32_t nX, int32_t nY, uint8_t nSteps, uint16_t nFlags) {
     if (nAnimMode == eD2MonsterAnimMode_ns::Run && D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_decrepify)) {
       MonsterMode::ResetEngagedCombatAndStats(pUnit);
       nAnimMode = Walk;
@@ -812,13 +812,13 @@ int32_t __fastcall StartMonsterMove(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2U
 
 // Thin wrapper tail-calling StartMonsterMove (already fixed to return int32_t), dropping the result.
 // 1.14d mac: 001a2d46
-int32_t __fastcall CommandWalkToUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, uint16_t nFlags) {
+int32_t __fastcall CommandWalkToUnit(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pTarget, uint16_t nFlags) {
     int32_t nResult = StartMonsterMove(pGame, pUnit, pTarget, Walk, 0, 0, '\x01', nFlags);
     return nResult;
 }
 
 // 1.14d mac: 001a2ef1
-void __fastcall WalkToUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
+void __fastcall WalkToUnit(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pTarget) {
     D2ModeChangeStrc killInfo;
     D2Common::PATH::DynamicPath::SetStepNum(pUnit->pPath.pDynamicPath, 1);
     MonsterMode::MonmodeInitModeChange(pUnit, Walk, &killInfo);
@@ -833,18 +833,18 @@ void __fastcall WalkToUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc *
 }
 
 // 1.14d mac: 001a2f35
-int __fastcall CommandRunToUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, uint16_t nFlags) {
+int __fastcall CommandRunToUnit(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pTarget, uint16_t nFlags) {
     int32_t nResult = StartMonsterMove(pGame, pUnit, pTarget, eD2MonsterAnimMode_ns::Run, 0, 0, '\x01', nFlags);
     return nResult;
 }
 
-void __fastcall CommandRunToUnitDirect(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
+void __fastcall CommandRunToUnitDirect(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pTarget) {
     StartMonsterMove(pGame, pUnit, pTarget, eD2MonsterAnimMode_ns::Run, 0, 0, '\x01', '\0');
 }
 
 // Sets combat state then tail-calls StartMonsterMove (already fixed to return int32_t), dropping the result.
 // 1.14d mac: 001a2fbd
-int32_t __fastcall CommandWalkToUnitPathType13(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, uint16_t nFlags) {
+int32_t __fastcall CommandWalkToUnitPathType13(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pTarget, uint16_t nFlags) {
     SetPathOverrides(pUnit, 0xd, 0, 0);
     int32_t nResult = StartMonsterMove(pGame, pUnit, pTarget, Walk, 0, 0, '\x01', nFlags);
     return nResult;
@@ -852,7 +852,7 @@ int32_t __fastcall CommandWalkToUnitPathType13(::SGAMEDATA * pGame, D2UnitStrc *
 
 // Builds a D2MonsterKillStrc then tail-calls ExecuteLifecycleTransition (already fixed to return int32_t), dropping the result.
 // 1.14d mac: 001a3025
-int32_t __fastcall WalkToCoords(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nX, int32_t nY) {
+int32_t __fastcall WalkToCoords(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nX, int32_t nY) {
     D2ModeChangeStrc sMonsterKill;
     D2Common::PATH::DynamicPath::SetStepNum(pUnit->pPath.pDynamicPath, 1);
     MonsterMode::MonmodeInitModeChange(pUnit, Walk, &sMonsterKill);
@@ -864,7 +864,7 @@ int32_t __fastcall WalkToCoords(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t
 
 // Builds a D2MonsterKillStrc then tail-calls ExecuteLifecycleTransition (already fixed to return int32_t), dropping the result.
 // 1.14d mac: 001a3068
-int32_t __fastcall CommandMoveToCoords(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nX, int32_t nY) {
+int32_t __fastcall CommandMoveToCoords(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nX, int32_t nY) {
     D2ModeChangeStrc sMonsterKill;
     eD2MonsterAnimMode nUnitMode = eD2MonsterAnimMode_ns::Run;
     eD2States eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_decrepify);
@@ -882,7 +882,7 @@ int32_t __fastcall CommandMoveToCoords(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
 }
 
 // 1.14d mac: 001a30ab
-int32_t __fastcall CommandWalkToCoords(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t nX, uint32_t nY) {
+int32_t __fastcall CommandWalkToCoords(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t nX, uint32_t nY) {
     D2ModeChangeStrc sKillInfo;
     D2Common::PATH::DynamicPath::SetStepNum(pUnit->pPath.pDynamicPath, 1);
     MonsterMode::MonmodeInitModeChange(pUnit, Walk, &sKillInfo);
@@ -897,7 +897,7 @@ int32_t __fastcall CommandWalkToCoords(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
 }
 
 // 1.14d mac: 001a30ee
-int32_t __fastcall CommandMoveToCoordsRetry(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nX, int32_t nY) {
+int32_t __fastcall CommandMoveToCoordsRetry(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nX, int32_t nY) {
     D2ModeChangeStrc sKillInfo;
     eD2MonsterAnimMode nUnitMode = eD2MonsterAnimMode_ns::Run;
     eD2States eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_decrepify);
@@ -920,7 +920,7 @@ int32_t __fastcall CommandMoveToCoordsRetry(::SGAMEDATA * pGame, D2UnitStrc * pU
 
 // Builds a D2MonsterKillStrc then tail-calls ExecuteLifecycleTransition (already fixed to return int32_t), dropping the result.
 // 1.14d mac: 001a3131
-int32_t __fastcall CommandWalkToCoordsImmediate(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nX, int32_t nY) {
+int32_t __fastcall CommandWalkToCoordsImmediate(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nX, int32_t nY) {
     D2ModeChangeStrc sMonsterKill;
     D2Common::PATH::DynamicPath::SetStepNum(pUnit->pPath.pDynamicPath, 0);
     MonsterMode::MonmodeInitModeChange(pUnit, Walk, &sMonsterKill);
@@ -932,7 +932,7 @@ int32_t __fastcall CommandWalkToCoordsImmediate(::SGAMEDATA * pGame, D2UnitStrc 
 
 // Thin wrapper tail-calling StartMonsterMove (already fixed to return int32_t), dropping the result.
 // 1.14d mac: 001a3174
-int32_t __fastcall CommandWalkToUnitMinStep(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, uint8_t nMinStep) {
+int32_t __fastcall CommandWalkToUnitMinStep(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pTarget, uint8_t nMinStep) {
     if (!nMinStep) {
       nMinStep = 1;
     }
@@ -942,7 +942,7 @@ int32_t __fastcall CommandWalkToUnitMinStep(::SGAMEDATA * pGame, D2UnitStrc * pU
 }
 
 // 1.14d mac: 001a31c2
-void __fastcall CommandRunToUnitMinStep(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, uint8_t nMinStep) {
+void __fastcall CommandRunToUnitMinStep(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pTarget, uint8_t nMinStep) {
     if (!nMinStep) {
       nMinStep = 1;
     }
@@ -952,7 +952,7 @@ void __fastcall CommandRunToUnitMinStep(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
 
 // Commands a monster to walk toward a target unit, offset by nOffset tiles in the direction of approach. Resolves world positions for both pUnit and pTarget (handling static vs dynamic paths), computes the unit-step direction vector (nDeltaX, nDeltaY each -1/0/1), then calls StartMonsterMove in Walk mode to a destination of (targetX + nOffset*dX, targetY + nOffset*dY). If nOffset > 5, first applies combat/mon-stats via ApplyCombatAndMonStats. Returns the result of StartMonsterMove (non-zero on success).
 // 1.14d mac: 001a3210
-int32_t __fastcall WalkTowardsUnitOffset(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, uint8_t nOffset, int32_t bForce) {
+int32_t __fastcall WalkTowardsUnitOffset(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pTarget, uint8_t nOffset, int32_t bForce) {
     if (!pUnit || !pTarget) {
       return 0;
     }
@@ -990,7 +990,7 @@ int32_t __fastcall WalkTowardsUnitOffset(::SGAMEDATA * pGame, D2UnitStrc * pUnit
 }
 
 // codegen-chosen: position reads as the original expands them here, the dynamic-path fallback as one conditional
-static D2_FORCEINLINE uint32_t RunAwayGetX(D2UnitStrc * pUnit) {
+static D2_FORCEINLINE uint32_t RunAwayGetX(::UNIT * pUnit) {
     switch ((int32_t)pUnit->eType) {
       case UNIT_OBJECT:
       case UNIT_ITEM:
@@ -1000,7 +1000,7 @@ static D2_FORCEINLINE uint32_t RunAwayGetX(D2UnitStrc * pUnit) {
     return pUnit->pPath.pDynamicPath ? D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath) : 0;
 }
 
-static D2_FORCEINLINE uint32_t RunAwayGetY(D2UnitStrc * pUnit) {
+static D2_FORCEINLINE uint32_t RunAwayGetY(::UNIT * pUnit) {
     switch ((int32_t)pUnit->eType) {
       case UNIT_OBJECT:
       case UNIT_ITEM:
@@ -1012,7 +1012,7 @@ static D2_FORCEINLINE uint32_t RunAwayGetY(D2UnitStrc * pUnit) {
 
 // Tail-calls StartMonsterMove (already fixed to return int32_t) as its final statement, dropping the result.
 // 1.14d mac: 001a3377
-int32_t __fastcall CommandRunAwayFromUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pFleeTarget, uint8_t nFleeDistance, int32_t bCancelThinkOnFail) {
+int32_t __fastcall CommandRunAwayFromUnit(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pFleeTarget, uint8_t nFleeDistance, int32_t bCancelThinkOnFail) {
     // codegen-chosen: the own position is declared ahead of its reads
     uint32_t nPosX;
     uint32_t nPosY;
@@ -1064,7 +1064,7 @@ int32_t __fastcall CommandRunAwayFromUnit(::SGAMEDATA * pGame, D2UnitStrc * pUni
 }
 
 // Commands a monster to walk one step directly away from pFleeTarget. Reads both units' X/Y positions via path accessors, computes the flee direction sign in each axis, adds nFleeDistance in each axis to get a flee destination tile, sets the path step count to 1, then calls ExecuteLifecycleTransition with the Walk skill and the computed target coords to trigger the move animation and pathfinding.
-void __fastcall CommandWalkAwayFromUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pFleeTarget, uint8_t nFleeDistance) {
+void __fastcall CommandWalkAwayFromUnit(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pFleeTarget, uint8_t nFleeDistance) {
     int32_t nPosX = GetXPosFromDynamicPathUnitInline(pUnit);
     int32_t nPosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
     uint32_t nFleeTargetPosX = GetXPosFromDynamicPathUnitInline(pFleeTarget);
@@ -1092,7 +1092,7 @@ void __fastcall CommandWalkAwayFromUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
 
 // Tail-calls ExecuteLifecycleTransition (already fixed to return int32_t) as its final statement, dropping the result.
 // 1.14d mac: 001a34dd
-int32_t __fastcall CommandWalkRandomOffset(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pCenterUnit, uint8_t nRadius) {
+int32_t __fastcall CommandWalkRandomOffset(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pCenterUnit, uint8_t nRadius) {
     int32_t nTargetX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
     int32_t nTargetY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
     int32_t nOffsetX;
@@ -1121,7 +1121,7 @@ int32_t __fastcall CommandWalkRandomOffset(::SGAMEDATA * pGame, D2UnitStrc * pUn
 
 // Both branches tail-call an already-fixed int32_t-returning function (ExecuteLifecycleTransition, or WalkRandomOffset when pOther is null), dropping the result.
 // 1.14d mac: 001a3638
-int32_t __fastcall WalkRandomOffsetAroundUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pOther, uint8_t nRadius) {
+int32_t __fastcall WalkRandomOffsetAroundUnit(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pOther, uint8_t nRadius) {
     if (!pOther) {
       return WalkRandomOffset(pGame, pUnit, 2);
     }
@@ -1158,7 +1158,7 @@ namespace D2Game::Monster::AI::BloodRaven {
 
 // Tail-calls ExecuteLifecycleTransition (already fixed to return int32_t) as its final statement, dropping the result.
 // 1.14d mac: 001a37bc
-int32_t __fastcall MoveRandomNearTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, uint32_t nRadius) {
+int32_t __fastcall MoveRandomNearTarget(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pTarget, uint32_t nRadius) {
     int32_t nTargetX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pTarget);
     int32_t nTargetY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pTarget);
     int32_t nOffsetX;
@@ -1202,7 +1202,7 @@ int32_t __fastcall MoveRandomNearTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
 namespace D2Game::Monster::AI {
 
 // 1.14d mac: 001a391a
-int __fastcall SetCombatStateAndApproachTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, uint8_t nState, int32_t directionFlags) {
+int __fastcall SetCombatStateAndApproachTarget(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pTarget, uint8_t nState, int32_t directionFlags) {
     int32_t nCombatDist = 6;
     if ((D2_SeedRoll(&pUnit->sSeed) & 0xff) < 0x80) {
       nCombatDist = 5;
@@ -1220,7 +1220,7 @@ int __fastcall SetCombatStateAndApproachTarget(::SGAMEDATA * pGame, D2UnitStrc *
 
 // Makes a monster cast eSkill at a randomly-offset world position within nRange tiles of its current position. Uses the unit's own seed (LCG step) to pick independent X and Y offsets in [-nRange, +nRange], then calls UnitCastSkill with targetGUID=0 (ground-targeted). Handles static-path objects and dynamic-path units for position resolution.
 // 1.14d mac: 001a3f77
-void __fastcall CastSkillAtRandomOffset(D2UnitStrc * pUnit, int32_t nRange, eD2Skills eSkill, int32_t nSkillMode) {
+void __fastcall CastSkillAtRandomOffset(::UNIT * pUnit, int32_t nRange, eD2Skills eSkill, int32_t nSkillMode) {
     uint32_t nRandom;
     int nPos;
     eD2UnitType eUnitType = UnitGetType(pUnit);

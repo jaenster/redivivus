@@ -50,15 +50,15 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2MonsterAiSubStrc) == 0xc, "D2_NEW
 
 #ifndef RECON_FPTD_fpAiClear
 #define RECON_FPTD_fpAiClear
-typedef void (__fastcall *fpAiClear)(D2UnitStrc * pUnit);
+typedef void (__fastcall *fpAiClear)(::UNIT * pUnit);
 #endif
 
 namespace D2Game::Monster::MonsterAI {
 
 // Queues 0x9E stat-update packets for a player's hireable mercenary covering: level, strength, dexterity, maxhp, hitpoints, armorclass, experience, nextexp, min/max damage (primary+secondary combined), and all four resistances. No-ops if the player has no hireable pet.
 // 1.14d mac: 001d8a87
-void __fastcall SendMercPackets(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, int32_t nUnused) {
-    D2UnitStrc* pMerc = PLAYER::PlayerPets::GetUnitPetByTypeId(pGame, pPlayer, PETTYPE_hireable, 0);
+void __fastcall SendMercPackets(::SGAMEDATA * pGame, ::UNIT * pPlayer, int32_t nUnused) {
+    ::UNIT* pMerc = PLAYER::PlayerPets::GetUnitPetByTypeId(pGame, pPlayer, PETTYPE_hireable, 0);
     if (!pMerc) {
       return;
     }
@@ -98,7 +98,7 @@ void __fastcall SendMercPackets(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, int32
 
 // Recomputes a hireling/mercenary's stats for a target level. Resolves the player's merc pet (PETTYPE_hireable) if pMerc is null; if nLevel==0 uses merc level+1. Sets UNITSTAT_level, looks up the hireling.txt row for the merc type/level, and derives nextexp/experience, str/dex (min 10), maxhp/hitpoints (min 0x2800), armorclass, secondary min/max damage, tohit, the four resistances, and hpregen by interpolating the txt base + per-level columns over (level - row.level). Finally grants up to 6 innate skills (clamped 1..0x20) gated by reqlevel/skill mode. Asserts pGame/pPlayer non-null and pPlayer is UNIT_PLAYER (halts otherwise).
 // 1.14d mac: 001d850e
-void __fastcall MercApplyLevelStats(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc * pMerc, int32_t nLevel) {
+void __fastcall MercApplyLevelStats(::SGAMEDATA * pGame, ::UNIT * pPlayer, ::UNIT * pMerc, int32_t nLevel) {
     if (!pGame) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe0);
       exit(-1);
@@ -223,12 +223,12 @@ void __fastcall FreeMonsterAi(::SGAMEDATA * pGame, D2MonsterAiStrc * pMonster) {
 // Initiates a player-NPC interaction on the server. Guards against double-interaction (checks existing pAiSub list and GetInteractedNpc), verifies the NPC is interactable (MonStats interact flag) and not in Death/Kick mode, and that the player is not already trading. Allocates a D2MonsterAiSubStrc to track the interaction participant, sends the mercenary hire list (SendMercForHireList, first-time flag), sets the interact info on the player unit, then sends 0x27 NPC-info and 0x28 player-quest-info packets. Also triggers OnNpcInteraction for quest dialogue and 0x29 quest-log prep.
 // @sourcefile .\MONSTER\MonsterAI.cpp
 // 1.14d mac: 001d90d2
-static uint32_t __stdcall sNPCBeginInteraction(::SGAMEDATA * pGame, D2MonsterAiStrc * pAi, uint8_t questActionType, D2UnitStrc * pPlayer, D2UnitStrc * pNpcUnit) {
+static uint32_t __stdcall sNPCBeginInteraction(::SGAMEDATA * pGame, D2MonsterAiStrc * pAi, uint8_t questActionType, ::UNIT * pPlayer, ::UNIT * pNpcUnit) {
     BOOL bIsTrading;
     uint32_t dwTmp;
     D2SCmdPresetTalkStrc npcInfoPkt;
     D2MonsterAiSubStrc* pAiSub = pAi->pAiSub;
-    D2UnitStrc* pNpc = UNIT::SUnit::GetInteractedNpc(pGame, pPlayer);
+    ::UNIT* pNpc = UNIT::SUnit::GetInteractedNpc(pGame, pPlayer);
     if (!(!pNpc && pNpcUnit && UnitGetMode(pNpcUnit) != Death && UnitGetMode(pNpcUnit) != Kick)) {
       return 0;
     }
@@ -315,7 +315,7 @@ BOOL __fastcall HasAiSub(D2MonsterAiStrc * pMonsterAi) {
 }
 
 // 1.14d mac: 001d8e7b
-BOOL __fastcall HasUnitInSubAi(D2MonsterAiStrc * pMonsterAiArg, D2UnitStrc * pUnit) {
+BOOL __fastcall HasUnitInSubAi(D2MonsterAiStrc * pMonsterAiArg, ::UNIT * pUnit) {
     D2MonsterAiSubStrc* pAiSub = pMonsterAiArg->pAiSub;
     while (true) {
       if (!pAiSub) {
@@ -333,7 +333,7 @@ BOOL __fastcall HasUnitInSubAi(D2MonsterAiStrc * pMonsterAiArg, D2UnitStrc * pUn
 
 // @sourcefile .\MONSTER\MonsterAI.cpp
 // 1.14d mac: 001d8e9a
-void __fastcall FreeSpecificAiForUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2MonsterAiStrc * pAi) {
+void __fastcall FreeSpecificAiForUnit(::SGAMEDATA * pGame, ::UNIT * pUnit, D2MonsterAiStrc * pAi) {
     if (!pAi) {
       return;
     }
@@ -357,7 +357,7 @@ void __fastcall FreeSpecificAiForUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
     }
 }
 
-void __fastcall NpcStateMoveState0To1(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTargetUnit, D2MonsterAiStrc * pMonsterAi) {
+void __fastcall NpcStateMoveState0To1(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pTargetUnit, D2MonsterAiStrc * pMonsterAi) {
     D2MonsterAiSubStrc* pSubAi = pMonsterAi->pAiSub;
     while (pSubAi) {
       if (pSubAi->pUnit == pUnit) {
@@ -379,7 +379,7 @@ void __fastcall NpcStateMoveState0To1(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
 }
 
 // 1.14d mac: 001d8f33
-void __fastcall NpcStateMoveState1To2(D2UnitStrc * pNpc, D2UnitStrc * pUnit) {
+void __fastcall NpcStateMoveState1To2(::UNIT * pNpc, ::UNIT * pUnit) {
     D2MonsterAiStrc* pMonsterAi = GetMonsterAiInline(pNpc);
     D2MonsterAiSubStrc* pAiSub = pMonsterAi->pAiSub;
     while (pAiSub) {
@@ -401,7 +401,7 @@ void __fastcall NpcStateMoveState1To2(D2UnitStrc * pNpc, D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 001d8f5e
-uint32_t __fastcall NpcStateIs2(D2UnitStrc * pNpc, D2UnitStrc * pPlayer) {
+uint32_t __fastcall NpcStateIs2(::UNIT * pNpc, ::UNIT * pPlayer) {
     D2MonsterAiStrc* pMonsterAi = GetMonsterAiInline(pNpc);
     D2MonsterAiSubStrc* pAiSub = pMonsterAi->pAiSub;
     while (true) {
@@ -421,7 +421,7 @@ uint32_t __fastcall NpcStateIs2(D2UnitStrc * pNpc, D2UnitStrc * pPlayer) {
 // Removes a specific unit (pUnit) from a monster's AI sub-list (pMonsterAi->pAiSub), frees the D2MonsterAiSubStrc from the game memory pool, and clears any interact-info on pUnit if it was targeting a monster. If the sub-list becomes empty after removal, also strips the player's proxy inventory via RemovePlayerProxyInventory. Fires OnNpcDeactivate on entry. Handles both active (nState > 0) and pending (nState == 0) sub-AI records.
 // @sourcefile .\MONSTER\MonsterAI.cpp
 // 1.14d mac: 001d8f88
-void __fastcall FreeAndResetAiSub(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pMonster, D2MonsterAiStrc * pMonsterAi) {
+void __fastcall FreeAndResetAiSub(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pMonster, D2MonsterAiStrc * pMonsterAi) {
     BOOL _bHasInteractInfo;
     bool bHasInteractInfo;
     uint32_t dwInteractUnitGUID;
@@ -484,11 +484,11 @@ void __fastcall FreeAndResetAiSub(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Uni
     } while (true);
 }
 
-void __fastcall NPCBeginInteractionFromUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pMonster, D2MonsterAiStrc * pMonsterAi, uint8_t nQuestActionType) {
+void __fastcall NPCBeginInteractionFromUnit(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pMonster, D2MonsterAiStrc * pMonsterAi, uint8_t nQuestActionType) {
     sNPCBeginInteraction(pGame, pMonsterAi, nQuestActionType, pUnit, pMonster);
 }
 
-static BOOL __stdcall sUnitHasSwitchAiSet(D2UnitStrc * pMonster) {
+static BOOL __stdcall sUnitHasSwitchAiSet(::UNIT * pMonster) {
     if ((pMonster ? UnitGetType(pMonster) : NUM_UNITTYPE) == UNIT_MONSTER) {
       int32_t nClassId = UnitGetClass(pMonster);
       D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
@@ -504,7 +504,7 @@ using ::D2Common::Units::GetTypeInline;
 
 // nSwitchAiMode arrives in EDX, survives the UnitHasSwitchAiSet call (that callee clobbers only EAX/ECX) and is stored to nAiRelated2.
 // 1.14d mac: 001d930b
-BOOL __fastcall AiSetSwitchAiTargetParams(D2UnitStrc * pUnit, int32_t nSwitchAiMode, uint32_t nTargetGUID) {
+BOOL __fastcall AiSetSwitchAiTargetParams(::UNIT * pUnit, int32_t nSwitchAiMode, uint32_t nTargetGUID) {
     if (GetTypeInline(pUnit) != UNIT_MONSTER || nSwitchAiMode >= 5) {
       return 0;
     }
@@ -521,7 +521,7 @@ BOOL __fastcall AiSetSwitchAiTargetParams(D2UnitStrc * pUnit, int32_t nSwitchAiM
     return 0;
 }
 
-static inline D2UnitDataMonsterStrc * GetMonsterDataInline(D2UnitStrc * pUnit) {
+static inline D2UnitDataMonsterStrc * GetMonsterDataInline(::UNIT * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
         return pUnit->pUnitData.pUnitDataMonster;
     }
@@ -529,7 +529,7 @@ static inline D2UnitDataMonsterStrc * GetMonsterDataInline(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 001d938f
-int32_t __fastcall AiGetSwitchAiParam1(D2UnitStrc * pUnit) {
+int32_t __fastcall AiGetSwitchAiParam1(::UNIT * pUnit) {
     if (GetTypeInline(pUnit) == UNIT_MONSTER) {
       D2UnitDataMonsterStrc* pMonsterData = GetMonsterDataInline(pUnit);
       if (pMonsterData) {
@@ -540,7 +540,7 @@ int32_t __fastcall AiGetSwitchAiParam1(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 001d93ac
-uint32_t __fastcall AiGetSwitchAiParam2(D2UnitStrc * pUnit) {
+uint32_t __fastcall AiGetSwitchAiParam2(::UNIT * pUnit) {
     if (GetTypeInline(pUnit) == UNIT_MONSTER) {
       D2UnitDataMonsterStrc* pMonsterData = GetMonsterDataInline(pUnit);
       if (pMonsterData) {
@@ -551,7 +551,7 @@ uint32_t __fastcall AiGetSwitchAiParam2(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 001d93c9
-void __fastcall AiClearSwitchAiTargetParams(D2UnitStrc * pUnit) {
+void __fastcall AiClearSwitchAiTargetParams(::UNIT * pUnit) {
     if (GetTypeInline(pUnit) != UNIT_MONSTER) {
       return;
     }
@@ -567,7 +567,7 @@ void __fastcall AiClearSwitchAiTargetParams(D2UnitStrc * pUnit) {
 
 using ::D2Common::Units::GetTypeInline;
 // 1.14d mac: 001d93ef
-uint32_t __fastcall NpcStateIsntZero(D2UnitStrc * pUnit, D2UnitStrc * pPlayer) {
+uint32_t __fastcall NpcStateIsntZero(::UNIT * pUnit, ::UNIT * pPlayer) {
     if (!pUnit) {
       return 0;
     }
@@ -598,7 +598,7 @@ uint32_t __fastcall NpcStateIsntZero(D2UnitStrc * pUnit, D2UnitStrc * pPlayer) {
 // Tears down a monster's D2MonsterAiSubStrc list. For each sub-AI node: sends 0x62 MakeUnitTargetable packet to the interacting client, optionally clears that client's interact-info (if bClientSide and the client was interacting with this monster), calls an optional fpFunction cleanup callback, then frees the node. Sets pMonsterAi->pAiSub to NULL when done.
 // @sourcefile .\MONSTER\MonsterAI.cpp
 // 1.14d mac: 001d9431
-void __fastcall ClearAISub(::SGAMEDATA * pGame, D2UnitStrc * pUnit, fpAiClear fpFunction, bool bClientSide) {
+void __fastcall ClearAISub(::SGAMEDATA * pGame, ::UNIT * pUnit, fpAiClear fpFunction, bool bClientSide) {
     uint32_t nMonsterGUID2;
     uint32_t nUnitGUID;
     eD2UnitType eUnitType;
@@ -632,7 +632,7 @@ void __fastcall ClearAISub(::SGAMEDATA * pGame, D2UnitStrc * pUnit, fpAiClear fp
 }
 
 // codegen-chosen: a forced-inline component setter testing the null-guarded type first, as the original's accessor writes it.
-static D2_FORCEINLINE void MERC_SetMonsterComponent(D2UnitStrc * pUnit, int nComponent, uint8_t nValue) {
+static D2_FORCEINLINE void MERC_SetMonsterComponent(::UNIT * pUnit, int nComponent, uint8_t nValue) {
     if ((!pUnit ? 6 : (int)UnitGetType(pUnit)) == UNIT_MONSTER) {
       D2UnitDataMonsterStrc* pMonsterData = pUnit->pUnitData.pUnitDataMonster;
       if (pMonsterData) {
@@ -644,7 +644,7 @@ static D2_FORCEINLINE void MERC_SetMonsterComponent(D2UnitStrc * pUnit, int nCom
 // Hires a new mercenary unit for a player, replacing any existing one. Removes the current hired merc (fires 0x9B revive-cost packet, unassigns ownership, frees the unit), then rolls new merc stats via RollMercStats, assigns ownership and pet slot, applies level stats, and zeros name-record fields in the new merc's monster data. bSkipUnitNodeCreate skips adding the unit to the room node list (used during game-join restore).
 // @sourcefile .\MONSTER\MonsterAI.cpp
 // 1.14d mac: 001d8214
-void __fastcall MercHireAndReplaceMerc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pMinion, uint16_t nMercLevelOverride, D2MercForHire * pHireInfo, BOOL bSkipUnitNodeCreate) {
+void __fastcall MercHireAndReplaceMerc(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pMinion, uint16_t nMercLevelOverride, D2MercForHire * pHireInfo, BOOL bSkipUnitNodeCreate) {
     if (!pUnit || !pMinion || !pHireInfo || UnitGetType(pUnit) != UNIT_PLAYER) {
       return;
     }
@@ -655,7 +655,7 @@ void __fastcall MercHireAndReplaceMerc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
       GAME::Targets::CreateUnitNode(pGame, pMinion, nullptr, pUnit->nListNo);
     }
 
-    D2UnitStrc* pExistingMerc = PLAYER::PlayerPets::GetUnitPetByTypeId(pGame, pUnit, PETTYPE_hireable, 1);
+    ::UNIT* pExistingMerc = PLAYER::PlayerPets::GetUnitPetByTypeId(pGame, pUnit, PETTYPE_hireable, 1);
     if (pExistingMerc) {
       GAME::SCmd::SendMercReviveCost(UNIT::SUnit::UnitGetClient(pUnit, ".\\MONSTER\\MonsterAI.cpp", 0x52), 0xffff, 0);
       Ai::AiGeneral::AssignMinionOwner(pGame, pExistingMerc, -1, UNIT_MONSTER, 0, 0);

@@ -31,7 +31,7 @@ struct D2TimerListStrc;
 struct D2TimerStrc;
 struct D2UnitNodeStrc;
 struct D2UnitPartyControlSub;
-struct D2UnitStrc;
+struct UNIT;
 typedef uint32_t eD2ArenaFlags;
 typedef uint32_t eD2GSGameType;
 typedef uint32_t eD2LevelId;
@@ -181,8 +181,8 @@ struct SGAMEDATA : public TSHashObject<SGAMEDATA, HASHKEY_NONE> {
     /* 0x10F0 */ struct D2ObjectControlStrc * pObjectControl;
     /* 0x10F4 */ struct D2QuestControlStrc * pQuestControl;
     /* 0x10F8 */ struct D2UnitNodeStrc * pUnitNodes[D2_UNIT_NODE_LISTS]; // the players' lists, then the good and the neutral units' (D2MaxPlayers.h); the offsets after it are those of D2_MAX_PLAYERS 8
-    /* 0x1120 */ struct D2UnitStrc * pUnitList[5][128]; // per unit type (player, monster, object, missile, item), 128 GUID hash buckets each; asm: memset/lea per type at +0x1120+type*0x200
-    /* 0x1B20 */ struct D2UnitStrc * pWarpTileList;
+    /* 0x1120 */ struct UNIT * pUnitList[5][128]; // per unit type (player, monster, object, missile, item), 128 GUID hash buckets each; asm: memset/lea per type at +0x1120+type*0x200
+    /* 0x1B20 */ struct UNIT * pWarpTileList;
     /* 0x1B24 */ uint32_t fUniqueSpawn[128];
     /* 0x1D24 */ struct D2GameNpcControlStrc * pNpcControl;
     /* 0x1D28 */ struct D2ArenaControlStrc * pArenaCtrl;

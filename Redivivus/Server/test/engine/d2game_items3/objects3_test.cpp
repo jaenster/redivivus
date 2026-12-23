@@ -16,12 +16,12 @@ using d2game_objects::AddedOfType;
 
 namespace {
 
-D2UnitStrc * SpawnShrine(D2UnitStrc * pPlayer, int nCode) {
+UNIT * SpawnShrine(UNIT * pPlayer, int nCode) {
     const int nClass = FirstWithOperateFn(2);
     if (nClass < 0) {
         return nullptr;
     }
-    D2UnitStrc * pShrine = SpawnObject(pPlayer, nClass);
+    UNIT * pShrine = SpawnObject(pPlayer, nClass);
     if (!pShrine) {
         return nullptr;
     }
@@ -32,7 +32,7 @@ D2UnitStrc * SpawnShrine(D2UnitStrc * pPlayer, int nCode) {
     return pShrine;
 }
 
-int Distance(D2UnitStrc * a, D2UnitStrc * b) {
+int Distance(UNIT * a, UNIT * b) {
     const int dx = D2Common::Units::GetXPosFromDynamicPathUnit(a) - D2Common::Units::GetXPosFromDynamicPathUnit(b);
     const int dy = D2Common::Units::GetYPosFromDynamicPathUnit(a) - D2Common::Units::GetYPosFromDynamicPathUnit(b);
     return (dx < 0 ? -dx : dx) > (dy < 0 ? -dy : dy) ? (dx < 0 ? -dx : dx) : (dy < 0 ? -dy : dy);
@@ -45,14 +45,14 @@ TEST_CASE("d2game items3: a gem shrine upgrades the first carried gem to its ite
     TestPlayer tPlayer(4, "I3GemShrine");
     REQUIRE(tPlayer.Ok());
     UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.pUnit;
-    D2UnitStrc * pGem = d2game_items::GiveItem(pUnit, "gcv", 0, 0);
+    UNIT * pUnit = tPlayer.pUnit;
+    UNIT * pGem = d2game_items::GiveItem(pUnit, "gcv", 0, 0);
     REQUIRE(pGem != nullptr);
     const uint32_t nGem = UnitGetId(pGem);
     // items.txt gcv (chipped amethyst): BetterGem gfv.
     REQUIRE(d2game_items::ItemsTxt("gcv")->dwBetterGem == D2GamePlayer2Msg::ItemCode("gfv"));
     // shrines.txt row 18: the gem shrine.
-    D2UnitStrc * pShrine = SpawnShrine(pUnit, 18);
+    UNIT * pShrine = SpawnShrine(pUnit, 18);
     REQUIRE(pShrine != nullptr);
     CHECK(Operate(pUnit, pShrine));
     // sShrinesGemShrineSpawnGem: the better gem on the ground beside the player, the old one deleted
@@ -61,7 +61,7 @@ TEST_CASE("d2game items3: a gem shrine upgrades the first carried gem to its ite
     CHECK(FindCarried(pUnit, "gcv") == nullptr);
     int nFlawed = 0;
     int nOther = 0;
-    for (D2UnitStrc * p : AddedOfType(tScope, UNIT_ITEM)) {
+    for (UNIT * p : AddedOfType(tScope, UNIT_ITEM)) {
         if (p->nClassId == d2game_items::ClassIdOf("gfv")) {
             nFlawed++;
             CHECK(D2Common::Units::UnitGetRoom(p) != nullptr);
@@ -78,11 +78,11 @@ TEST_CASE("d2game items3: a teleport pad moves the player to the other pad of it
     TestPlayer tPlayer(4, "I3TelePad");
     REQUIRE(tPlayer.Ok());
     UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     const int nClass = FirstWithOperateFn(27);
     REQUIRE(nClass >= 0);
-    D2UnitStrc * pFrom = SpawnObject(pUnit, nClass, 2, 2);
-    D2UnitStrc * pTo = SpawnObject(pUnit, nClass, -6, -6);
+    UNIT * pFrom = SpawnObject(pUnit, nClass, 2, 2);
+    UNIT * pTo = SpawnObject(pUnit, nClass, -6, -6);
     REQUIRE(pFrom != nullptr);
     REQUIRE(pTo != nullptr);
     REQUIRE(D2Common::Units::UnitGetRoom(pFrom) == D2Common::Units::UnitGetRoom(pTo));
@@ -106,18 +106,18 @@ TEST_CASE("d2game items3: stairs open to mode 2 and a waygate to mode 1 on first
     TestPlayer tPlayer(4, "I3Stairs");
     REQUIRE(tPlayer.Ok());
     UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     const int nStairs = FirstWithOperateFn(16);
     const int nGate = FirstWithOperateFn(47);
     REQUIRE(nStairs >= 0);
     REQUIRE(nGate >= 0);
-    D2UnitStrc * pStairs = SpawnObject(pUnit, nStairs, 3, 3);
+    UNIT * pStairs = SpawnObject(pUnit, nStairs, 3, 3);
     REQUIRE(pStairs != nullptr);
     D2Common::Units::ChangeAnimMode(pStairs, 0);
     // OperateFuncUseStairway: Neutral -> Opened, answering 1.
     CHECK(Operate(pUnit, pStairs));
     CHECK(ModeOf(pStairs) == 2u);
-    D2UnitStrc * pGate = SpawnObject(pUnit, nGate, -3, 3);
+    UNIT * pGate = SpawnObject(pUnit, nGate, -3, 3);
     REQUIRE(pGate != nullptr);
     D2Common::Units::ChangeAnimMode(pGate, 0);
     // OperateFuncUseWaygate: Neutral -> Operating with the open event after objects.txt FrameCnt1.
@@ -135,14 +135,14 @@ TEST_CASE("d2game items3: the super chest drops gold, potions or a magic item ev
     EngineTest::WildernessScope tField(tPlayer, LEVEL_ColdPlains);
     REQUIRE(tField.Ok());
     UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     d2game_units::ResetSeed(0x397);
     // objects.txt 397: OperateFn 4 (OperateFuncOpenSparklyChest) with its own roll out of 10000.
     REQUIRE((uint8_t)d2game_objects::ObjTxt(397)->OperateFn == 4);
     int nOpened = 0;
     for (int i = 0; i < 40; i++) {
         CAPTURE(i);
-        D2UnitStrc * pChest = SpawnObject(pUnit, 397, 3 + (i % 3), 3);
+        UNIT * pChest = SpawnObject(pUnit, 397, 3 + (i % 3), 3);
         if (!pChest) {
             continue;
         }
@@ -163,7 +163,7 @@ TEST_CASE("d2game items3: the super chest drops gold, potions or a magic item ev
         CHECK(Operate(pUnit, pChest));
         CHECK(AddedOfType(tScope, UNIT_ITEM).size() == nAfter);
         nOpened++;
-        for (D2UnitStrc * p : AddedOfType(tScope, UNIT_ITEM)) {
+        for (UNIT * p : AddedOfType(tScope, UNIT_ITEM)) {
             if (D2Common::Units::UnitGetRoom(p)) {
                 D2Common::Units::RemoveCollisionVector(p);
             }
@@ -182,11 +182,11 @@ TEST_CASE("d2game items3: a boss chest in the field opens only from mode 0 and d
     EngineTest::WildernessScope tField(tPlayer, LEVEL_ColdPlains);
     REQUIRE(tField.Ok());
     UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     d2game_units::ResetSeed(0x68);
     const int nClass = FirstWithOperateFn(68);
     REQUIRE(nClass >= 0);
-    D2UnitStrc * pChest = SpawnObject(pUnit, nClass, 3, 3);
+    UNIT * pChest = SpawnObject(pUnit, nClass, 3, 3);
     REQUIRE(pChest != nullptr);
     // Not in mode 0: the handler answers 1 and drops nothing.
     D2Common::Units::ChangeAnimMode(pChest, 2);

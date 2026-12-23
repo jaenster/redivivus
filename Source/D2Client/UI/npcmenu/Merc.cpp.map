@@ -106,7 +106,7 @@
         "MercItemFoundCallback"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "29ed48d1",
       "paramStorage": [
@@ -138,7 +138,7 @@
       ],
       "usedTypes": [
         "D2SCmdNpcHailStartStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "6091caa8",
@@ -187,7 +187,7 @@
         "ResurrectMerc"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -214,7 +214,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "7b447cfc",
       "paramStorage": [

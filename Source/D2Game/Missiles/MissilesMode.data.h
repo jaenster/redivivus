@@ -15,7 +15,7 @@
 
 // Forward declarations
 struct D2MissileSrvDoFuncData;
-struct D2UnitStrc;
-typedef int (__fastcall *fpMissileSrvDoFuncData)(D2UnitStrc * pUnit, void * pContext);
+struct UNIT;
+typedef int (__fastcall *fpMissileSrvDoFuncData)(::UNIT * pUnit, void * pContext);
 
 extern D2MissileSrvDoFuncData gaMissileSrvDoFuncTable[9];

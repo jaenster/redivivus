@@ -26,8 +26,8 @@ D2MissilesTxt * MissileTxt(int nMissile) {
 }
 
 struct Volley {
-    D2UnitStrc * pShooter = nullptr;
-    D2UnitStrc * pTarget = nullptr;
+    UNIT * pShooter = nullptr;
+    UNIT * pTarget = nullptr;
 };
 
 Volley MakeVolley() {
@@ -41,7 +41,7 @@ Volley MakeVolley() {
     return t;
 }
 
-D2UnitStrc * FireAt(Volley & t, int nMissile, int nSkillLevel) {
+UNIT * FireAt(Volley & t, int nMissile, int nSkillLevel) {
     World * pWorld = GetWorld();
     const int nX = D2Common::Units::GetXPosFromDynamicPathUnit(t.pTarget);
     const int nY = D2Common::Units::GetYPosFromDynamicPathUnit(t.pTarget);
@@ -56,7 +56,7 @@ TEST_CASE("units: an arrow flies at missiles.txt speed and is gone by the end of
     ResetSeed(11);
     Volley t = MakeVolley();
     REQUIRE(t.pTarget != nullptr);
-    D2UnitStrc * pArrow = FireAt(t, 0, 1);
+    UNIT * pArrow = FireAt(t, 0, 1);
     REQUIRE(pArrow != nullptr);
     // missiles.txt arrow (row 0): Vel 24, VelLev 0, Range 40, LevRange 0. CreatingMissile: velocity
     // (Vel + level * VelLev / 8) << 8, times 75 / 100; total frames Range + level * LevRange.
@@ -83,7 +83,7 @@ TEST_CASE("units: every missiles.txt row is created with its owner, range and sp
         Volley t = MakeVolley();
         REQUIRE(t.pTarget != nullptr);
         const int nLevel = 1 + nMissile % 5;
-        D2UnitStrc * pMissile = FireAt(t, nMissile, nLevel);
+        UNIT * pMissile = FireAt(t, nMissile, nLevel);
         if (pMissile) {
             nCreated++;
             D2MissilesTxt * pTxt = MissileTxt(nMissile);
@@ -99,8 +99,8 @@ TEST_CASE("units: every missiles.txt row is created with its owner, range and sp
         }
         Tick(60);
         // Whatever hit the shooter or the target left them sound.
-        for (D2UnitStrc * pUnit : {t.pShooter, t.pTarget}) {
-            D2UnitStrc * p = D2Game::UNIT::SUnit::FindUnitFromTable(pWorld->pGame, UNIT_MONSTER, pUnit->dwId);
+        for (UNIT * pUnit : {t.pShooter, t.pTarget}) {
+            UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(pWorld->pGame, UNIT_MONSTER, pUnit->dwId);
             if (p) {
                 CHECK(Stat(p, UNITSTAT_hitpoints) >= 0);
                 CHECK(Stat(p, UNITSTAT_hitpoints) <= Stat(p, UNITSTAT_maxhp));

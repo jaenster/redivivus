@@ -18,7 +18,7 @@ namespace classsk4 {
 namespace GItems = D2Game::SKILLS::Items;
 namespace CItems = D2Common::ITEMS::Items;
 
-D2UnitStrc * MakeSeeded(const char * szCode, int nSeed) {
+UNIT * MakeSeeded(const char * szCode, int nSeed) {
     const int32_t nClassId = d2game_items::ClassIdOf(szCode);
     if (nClassId < 0) {
         return nullptr;
@@ -33,7 +33,7 @@ struct Affixes {
     bool bDistinctGroups = true;
 };
 
-Affixes Read(D2UnitStrc * pItem) {
+Affixes Read(UNIT * pItem) {
     Affixes t;
     std::set<int> aGroups;
     for (int i = 0; i < 3; i++) {
@@ -69,7 +69,7 @@ TEST_CASE("classsk4: RollingItem rolls a rare name and up to three prefixes and 
                 CAPTURE(nVersion);
                 CAPTURE(szCode);
                 CAPTURE(nSeed);
-                D2UnitStrc * pItem = MakeSeeded(szCode, nSeed);
+                UNIT * pItem = MakeSeeded(szCode, nSeed);
                 REQUIRE(pItem != nullptr);
                 CItems::SetItemDataItemVersion(pItem, (uint16_t)nVersion);
                 // sRollPrefixes (version 0) and sGenerateRareAffixes (later): the rare name pair from
@@ -93,7 +93,7 @@ TEST_CASE("classsk4: RollingItem rolls a rare name and up to three prefixes and 
     CHECK(nRolled[0] > 0);
     CHECK(nRolled[1] > 0);
     // A potion's item type cannot be rare (itemtypes.txt Rare 0): FALSE without a roll.
-    D2UnitStrc * pPotion = MakeSeeded("hp1", 0);
+    UNIT * pPotion = MakeSeeded("hp1", 0);
     REQUIRE(pPotion != nullptr);
     CHECK_FALSE(GItems::RollingItem(pPotion, &tCtx));
     CHECK(CItems::GetRarePrefix(pPotion) == 0);
@@ -113,7 +113,7 @@ TEST_CASE("classsk4: the crude quality dispatch keeps 75 percent of a weapon's d
         for (int nSeed = 0; nSeed < 4; nSeed++) {
             CAPTURE(nVersion);
             CAPTURE(nSeed);
-            D2UnitStrc * pAxe = MakeSeeded("lsd", nSeed);
+            UNIT * pAxe = MakeSeeded("lsd", nSeed);
             REQUIRE(pAxe != nullptr);
             CItems::SetItemDataItemVersion(pAxe, (uint16_t)nVersion);
             const int32_t nMax = D2Common::Stats::StatsEx::GetUnitStat(pAxe, UNITSTAT_maxdamage, 0);

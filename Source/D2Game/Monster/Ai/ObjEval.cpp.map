@@ -23,7 +23,7 @@
       ],
       "usedTypes": [
         "D2ObjectsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "5e5dee3a",
@@ -82,7 +82,7 @@
         "D2DamageStrc",
         "ROOM",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"

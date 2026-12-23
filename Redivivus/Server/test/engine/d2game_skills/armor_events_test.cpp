@@ -27,7 +27,7 @@ D2DamageStrc NoDamage() {
     return t;
 }
 
-int32_t PoolStat(D2UnitStrc * pUnit, int nSkill, int nIndex) {
+int32_t PoolStat(UNIT * pUnit, int nSkill, int nIndex) {
     const D2SkillsTxt * pTxt = SkillTxt(nSkill);
     D2StatListExStrc * pList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (eD2States)pTxt->aurastate);
     return pList ? D2Common::Stats::StatsEx::GetBaseStatValue(pList, (eD2UnitStat)pTxt->aurastat[nIndex], 0) : -1;
@@ -50,7 +50,7 @@ struct Shielded {
             tPlayer.Reset();
         }
     }
-    D2UnitStrc * Unit() const { return tPlayer.Unit(); }
+    UNIT * Unit() const { return tPlayer.Unit(); }
 };
 
 }  // namespace
@@ -125,7 +125,7 @@ TEST_CASE("skills: Energy Shield pays for the damage it takes with mana at its s
     SKILLS_TEST_REQUIRE_WORLD();
     Shielded t(1, kEnergyShield);
     REQUIRE(t.tPlayer.Ok());
-    D2UnitStrc * pUnit = t.Unit();
+    UNIT * pUnit = t.Unit();
     REQUIRE(HasState(pUnit, SkillTxt(kEnergyShield)->aurastate));
     // skills.txt Energy Shield calc2 = par5 - Telekinesis level: the mana (in 1/16) a point of damage
     // costs; the Sorceress has no Telekinesis.

@@ -40,7 +40,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
       nMonStatsId = UnitGetClass(pQuestArgs->pTarget);
     }
 
-    D2UnitStrc* pUnit = pQuestArgs->pPlayer;
+    ::UNIT* pUnit = pQuestArgs->pPlayer;
     if (!pUnit) {
       nPlayerClassId = -1;
     } else {
@@ -87,13 +87,13 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
 }
 
 // 1.14d mac: 0023a178
-bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
+bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
     *pbyStatusCode = '\0';
     return false;
 }
 
 // 1.14d mac: 0023a185
-bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
+bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, ::UNIT * pUnitEx) {
     if (nTargetClassId == 0x201) {
       BOOL bSpokenWithNpc;
       bSpokenWithNpc = PLAYER::PlayerIntro::CheckIfSpokenWithNPC(pUnit, pQuestData->pGame, 0x201);
@@ -164,7 +164,7 @@ using ::D2Common::Units::GetGUIDInline;
 // Object init callback for Quest 40 (Prison of Ice, A5Q3). Records the initialized object's GUID and coords into the A5Q3 quest-specific data. If the trigger count reaches 2, fires SequenceFilter; if the Tristram portal has not yet been initialized, spawns a monster near the object's coords and transfers its DRLG map AI file. Also fires a timed event if the BetrayalOfHaggorath quest completion flag is set.
 // 1.14d mac: 0023e614
 void __fastcall InitFuncDrehyaStartInTown(D2ObjectInitFnArg * pInitArg) {
-    D2UnitStrc* pSpawnedUnit;
+    ::UNIT* pSpawnedUnit;
     int32_t nObjectGUID;
     D2DrlgFileStrc* pDrlgFile;
     D2QuestDataA5Q3Strc* pA5Q3SpecificData;

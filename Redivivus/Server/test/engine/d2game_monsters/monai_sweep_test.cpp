@@ -18,7 +18,7 @@ bool SweepSkips(int nClass) {
     return nClass == 434 || nClass == 498 || nClass == 517 || nClass == 413 || nClass == 414;
 }
 
-D2UnitStrc * FindMonster(uint32_t nGuid) {
+UNIT * FindMonster(uint32_t nGuid) {
     return D2Game::UNIT::SUnit::FindUnitFromTable(GetWorld()->pGame, UNIT_MONSTER, nGuid);
 }
 
@@ -26,7 +26,7 @@ D2UnitStrc * FindMonster(uint32_t nGuid) {
 // dead mode once its hit points are gone (rows spawned without hit points live on). The maximum is
 // the unit's own stat list value: a state's maxhp modifier lowers the effective one below the hit
 // points, which nothing clamps until the monster regenerates.
-void CheckMonsterSound(D2UnitStrc * pUnit) {
+void CheckMonsterSound(UNIT * pUnit) {
     CHECK(D2Common::Units::UnitGetRoom(pUnit) != nullptr);
     const int nHp = Stat(pUnit, UNITSTAT_hitpoints);
     const int nMax = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_maxhp, 0);
@@ -77,7 +77,7 @@ SweepResult Sweep(Arena & tArena, int nDistance, int nLifePercent, int nFrames, 
         PutBack(tArena, tAt);
         UnitScope tScope;
         ResetSeed(nSeedBase + (uint32_t)nClass);
-        D2UnitStrc * pMon = D2Game::Monsters::Spawn::SpawnMonster(GetWorld()->pGame, D2Common::Units::UnitGetRoom(tArena.Player()), nClass,
+        UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(GetWorld()->pGame, D2Common::Units::UnitGetRoom(tArena.Player()), nClass,
                                                                    tAt.x + nDistance, tAt.y, 1);
         if (!pMon) {
             continue;
@@ -93,7 +93,7 @@ SweepResult Sweep(Arena & tArena, int nDistance, int nLifePercent, int nFrames, 
         bool bHurt = false;
         for (int i = 0; i < nFrames; i++) {
             Tick();
-            D2UnitStrc * p = FindMonster(nGuid);
+            UNIT * p = FindMonster(nGuid);
             if (!p) {
                 break;
             }

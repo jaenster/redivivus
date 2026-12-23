@@ -12,17 +12,17 @@ using namespace d2game_items;
 
 namespace d2game_objects_moves {
 
-D2UnitStrc * CursorOf(D2UnitStrc * pPlayer) {
+UNIT * CursorOf(UNIT * pPlayer) {
     return Inv::INVENTORYGetHandItem(InvOf(pPlayer));
 }
 
 // Picks the ground item straight into the pack (the 0x16 pick-up handler with the to-pack flag).
-void PickToPack(D2UnitStrc * pPlayer, D2UnitStrc * pItem) {
+void PickToPack(UNIT * pPlayer, UNIT * pItem) {
     uint32_t nResult = 0;
     IMode::PickToInventory(Town().pGame, pPlayer, UnitGetId(pItem), &nResult);
 }
 
-bool StillExists(D2UnitStrc * pItem, uint32_t nGuid) {
+bool StillExists(UNIT * pItem, uint32_t nGuid) {
     return D2Game::UNIT::SUnit::FindUnitFromTable(Town().pGame, UNIT_ITEM, nGuid) == pItem;
 }
 
@@ -34,13 +34,13 @@ TEST_CASE("d2game objects: a tome picked up onto a tome merges its charges up to
     ITEMS_TEST_REQUIRE_TOWN();
     Hero tHero(0, "tomes");
     REQUIRE(tHero.pPlayer != nullptr);
-    D2UnitStrc * pTome = GiveItem(tHero.pPlayer, "tbk", 0, 0);
+    UNIT * pTome = GiveItem(tHero.pPlayer, "tbk", 0, 0);
     REQUIRE(pTome != nullptr);
     const int32_t nMax = ItemsTxt("tbk")->dwMaxStack;
     // items.txt Tome of Town Portal: maxstack 20.
     CHECK(nMax == 20);
     SetStat(pTome, UNITSTAT_quantity, 5);
-    D2UnitStrc * pOther = GroundItem("tbk");
+    UNIT * pOther = GroundItem("tbk");
     REQUIRE(pOther != nullptr);
     SetStat(pOther, UNITSTAT_quantity, 7);
     const uint32_t nOtherGuid = UnitGetId(pOther);
@@ -51,7 +51,7 @@ TEST_CASE("d2game objects: a tome picked up onto a tome merges its charges up to
     CHECK(CountItems(tHero.pPlayer, ClassIdOf("tbk")) == 1);
 
     // Past the maximum the pack tome is capped and the rest stays on the ground tome.
-    D2UnitStrc * pThird = GroundItem("tbk");
+    UNIT * pThird = GroundItem("tbk");
     REQUIRE(pThird != nullptr);
     SetStat(pThird, UNITSTAT_quantity, 15);
     PickToPack(tHero.pPlayer, pThird);
@@ -66,10 +66,10 @@ TEST_CASE("d2game objects: a scroll picked up with its tome in the pack goes int
     ITEMS_TEST_REQUIRE_TOWN();
     Hero tHero(1, "scrolls");
     REQUIRE(tHero.pPlayer != nullptr);
-    D2UnitStrc * pTome = GiveItem(tHero.pPlayer, "ibk", 0, 0);
+    UNIT * pTome = GiveItem(tHero.pPlayer, "ibk", 0, 0);
     REQUIRE(pTome != nullptr);
     SetStat(pTome, UNITSTAT_quantity, 3);
-    D2UnitStrc * pScroll = GroundItem("isc");
+    UNIT * pScroll = GroundItem("isc");
     REQUIRE(pScroll != nullptr);
     const uint32_t nGuid = UnitGetId(pScroll);
     PickToPack(tHero.pPlayer, pScroll);
@@ -83,12 +83,12 @@ TEST_CASE("d2game objects: arrows picked up stack onto the quiver in the pack") 
     ITEMS_TEST_REQUIRE_TOWN();
     Hero tHero(0, "arrows");
     REQUIRE(tHero.pPlayer != nullptr);
-    D2UnitStrc * pQuiver = GiveItem(tHero.pPlayer, "aqv", 0, 0);
+    UNIT * pQuiver = GiveItem(tHero.pPlayer, "aqv", 0, 0);
     REQUIRE(pQuiver != nullptr);
     const int32_t nMax = ItemsTxt("aqv")->dwMaxStack;
     REQUIRE(nMax > 40);
     SetStat(pQuiver, UNITSTAT_quantity, 10);
-    D2UnitStrc * pMore = GroundItem("aqv");
+    UNIT * pMore = GroundItem("aqv");
     REQUIRE(pMore != nullptr);
     SetStat(pMore, UNITSTAT_quantity, 20);
     const uint32_t nGuid = UnitGetId(pMore);
@@ -102,9 +102,9 @@ TEST_CASE("d2game objects: a two-handed weapon from the cursor takes the arm and
     ITEMS_TEST_REQUIRE_TOWN();
     Hero tHero(0, "swaparm");
     REQUIRE(tHero.pPlayer != nullptr);
-    D2UnitStrc * pShield = WearItem(tHero.pPlayer, "buc", BODYLOC_L_ARM);
+    UNIT * pShield = WearItem(tHero.pPlayer, "buc", BODYLOC_L_ARM);
     REQUIRE(pShield != nullptr);
-    D2UnitStrc * pBow = GroundItem("sbw");
+    UNIT * pBow = GroundItem("sbw");
     REQUIRE(pBow != nullptr);
     REQUIRE(PickUp(tHero.pPlayer, pBow));
     BOOL bBad = 0;
@@ -129,14 +129,14 @@ TEST_CASE("d2game objects: a cursor potion swaps places with a potion in the bel
     ITEMS_TEST_REQUIRE_TOWN();
     Hero tHero(2, "beltswap");
     REQUIRE(tHero.pPlayer != nullptr);
-    D2UnitStrc * pRed = GroundItem("hp1");
+    UNIT * pRed = GroundItem("hp1");
     REQUIRE(pRed != nullptr);
     REQUIRE(PickUp(tHero.pPlayer, pRed));
     BOOL bBad = 0;
     REQUIRE(IMode::TryPlaceInBelt(Town().pGame, tHero.pPlayer, UnitGetId(pRed), 0, 1, &bBad));
     REQUIRE(ModeOf(pRed) == eD2ItemAnimMode_ns::Belt);
     const int nSlot = GridX(pRed);
-    D2UnitStrc * pBlue = GroundItem("mp1");
+    UNIT * pBlue = GroundItem("mp1");
     REQUIRE(pBlue != nullptr);
     REQUIRE(PickUp(tHero.pPlayer, pBlue));
     BOOL bBadSwap = 0;
@@ -154,9 +154,9 @@ TEST_CASE("d2game objects: a cursor item dropped onto the cube goes into the cub
     ITEMS_TEST_REQUIRE_TOWN();
     Hero tHero(5, "cubeput");
     REQUIRE(tHero.pPlayer != nullptr);
-    D2UnitStrc * pCube = GiveItem(tHero.pPlayer, "box", 0, 0);
+    UNIT * pCube = GiveItem(tHero.pPlayer, "box", 0, 0);
     REQUIRE(pCube != nullptr);
-    D2UnitStrc * pGem = GroundItem("gcv");
+    UNIT * pGem = GroundItem("gcv");
     REQUIRE(pGem != nullptr);
     REQUIRE(PickUp(tHero.pPlayer, pGem));
     int nResult = 0;
@@ -172,22 +172,22 @@ TEST_CASE("d2game objects: a bow put on the shield arm sends the weapon to the p
     D2GamePlayersTest::TestPlayer tPlayer(0, "BowOnShield");
     REQUIRE(tPlayer.Ok());
     struct {
-        D2UnitStrc * pPlayer;
+        UNIT * pPlayer;
     } tHero = {tPlayer.pUnit};
     D2InventoryStrc * pInv = InvOf(tHero.pPlayer);
     // The amazon's starting kit (charstats.txt) holds javelins in the right arm and a buckler in the
     // left; a sword and buckler are worn when a slot is empty.
-    D2UnitStrc * pSword = Inv::GetItemByGridOffset(pInv, BODYLOC_R_ARM);
+    UNIT * pSword = Inv::GetItemByGridOffset(pInv, BODYLOC_R_ARM);
     if (!pSword) {
         pSword = WearItem(tHero.pPlayer, "ssd", BODYLOC_R_ARM);
     }
-    D2UnitStrc * pShield = Inv::GetItemByGridOffset(pInv, BODYLOC_L_ARM);
+    UNIT * pShield = Inv::GetItemByGridOffset(pInv, BODYLOC_L_ARM);
     if (!pShield) {
         pShield = WearItem(tHero.pPlayer, "buc", BODYLOC_L_ARM);
     }
     REQUIRE(pSword != nullptr);
     REQUIRE(pShield != nullptr);
-    D2UnitStrc * pBow = GroundItem("sbw");
+    UNIT * pBow = GroundItem("sbw");
     REQUIRE(pBow != nullptr);
     REQUIRE(PickUp(tHero.pPlayer, pBow));
     // sGetEquipSwapAction: the target arm is taken, the bow and the shield do not stack, an amazon

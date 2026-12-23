@@ -20,7 +20,7 @@
 
 namespace D2Game {
 // A2Q4's party-member credit, defined outside the A2Q4 namespace and not declared in a header.
-void __fastcall SetArcaneCompleteOnPartyMember(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg);
+void __fastcall SetArcaneCompleteOnPartyMember(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg);
 }  // namespace D2Game
 
 using namespace quests3;
@@ -58,14 +58,14 @@ public:
 
 private:
     d2game_quests_a1::ScopedMove * mpMove = nullptr;
-    D2UnitStrc * mpPlayer = nullptr;
+    UNIT * mpPlayer = nullptr;
     eD2LevelId meLevel = (eD2LevelId)0;
 };
 
 // Two players in one party.
 class Party {
 public:
-    Party(::SGAMEDATA * pGame, D2UnitStrc * pA, D2UnitStrc * pB) : mpGame(pGame), mpA(pA), mpB(pB) {
+    Party(::SGAMEDATA * pGame, UNIT * pA, UNIT * pB) : mpGame(pGame), mpA(pA), mpB(pB) {
         const int16_t nParty = D2Game::UNIT::Party::CreateParty(pGame);
         D2Game::UNIT::Party::AddUnitToParty(pGame, nParty, pA);
         D2Game::UNIT::Party::AddUnitToParty(pGame, nParty, pB);
@@ -81,8 +81,8 @@ public:
 
 private:
     ::SGAMEDATA * mpGame;
-    D2UnitStrc * mpA;
-    D2UnitStrc * mpB;
+    UNIT * mpA;
+    UNIT * mpB;
 };
 
 void Clear(D2BitBufferStrc * pRecord, eD2Quests nQuest) {
@@ -334,7 +334,7 @@ TEST_CASE("quests: A2Q6 the portal timer opens the chamber object and places the
     CHECK(pTombs->bPortalCreated == 1);
     CHECK(pTombs->bPortalCreatePending == 0);
     CHECK(pTombs->bPortalTimerArmed == 0);
-    D2UnitStrc * pPortal = AddedOfClass(pGame, tSpawn, UNIT_OBJECT, 100);
+    UNIT * pPortal = AddedOfClass(pGame, tSpawn, UNIT_OBJECT, 100);
     REQUIRE(pPortal);
     CHECK(UnitGetMode(pPortal) == 1);
     POINT tAt;

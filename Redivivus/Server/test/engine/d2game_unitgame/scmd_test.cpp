@@ -44,7 +44,7 @@ struct PathGuard {
 struct Setup {
     TestPlayer tP;
     UnitScope tScope;
-    D2UnitStrc * pMon = nullptr;
+    UNIT * pMon = nullptr;
     Setup(const char * szName, uint32_t nSeed) : tP(3, szName) {
         World * w = GetWorld();
         ResetSeed(nSeed);
@@ -213,7 +213,7 @@ TEST_CASE("unitgame: a unit's pending flags flush as warp and life packets to a 
     Setup s("FlushPal", 0xc104);
     REQUIRE(s.tP.Ok());
     REQUIRE(s.pMon != nullptr);
-    D2UnitStrc * pMon = s.pMon;
+    UNIT * pMon = s.pMon;
     const uint32_t nFlags = pMon->eUnitFlags;
     const uint32_t nFlagsEx = pMon->eUnitFlagsEx;
     const uint32_t nHitClass = pMon->dwLastHitClass;

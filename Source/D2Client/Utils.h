@@ -15,16 +15,16 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2UnitStrc;
+struct UNIT;
 
 namespace D2Client::_Utils {
 
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-void __fastcall OnUnitModeChange(struct D2UnitStrc * pUnit);
+void __fastcall OnUnitModeChange(struct UNIT * pUnit);
 void __stdcall OnUnitModeChange2();
-void __fastcall AnimOnSkillCast(struct D2UnitStrc * pUnit, struct D2UnitStrc * pTargetUnit);
+void __fastcall AnimOnSkillCast(struct UNIT * pUnit, struct UNIT * pTargetUnit);
 float __stdcall SqrtFloat(float fInput);
 float CIsqrtThunk(float fValue);
 int32_t __fastcall RollRandomNumerUpToArgument(int32_t nNumber);

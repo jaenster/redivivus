@@ -18,12 +18,12 @@
 
 #ifndef RECON_FPTD_fpProperties
 #define RECON_FPTD_fpProperties
-typedef uint32_t (__fastcall *fpProperties)(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, D2SetsTxtFStrc * pProperty, uint32_t nSet, int nStatId, uint32_t nVal, uint32_t nRolledValue, int nState, uint32_t dwFlags, D2UnitStrc * pContextUnit);
+typedef uint32_t (__fastcall *fpProperties)(uint32_t nType, UNIT * pUnit, UNIT * pUnit2, D2SetsTxtFStrc * pProperty, uint32_t nSet, int nStatId, uint32_t nVal, uint32_t nRolledValue, int nState, uint32_t dwFlags, UNIT * pContextUnit);
 #endif
 #ifndef D2_DEFINED_D2PropertyFuncEntryStrc
 #define D2_DEFINED_D2PropertyFuncEntryStrc
 struct D2PropertyFuncEntryStrc {
-    /* 0x00 */ int32_t (__fastcall *pfnHandler)(int32_t, D2UnitStrc *, D2UnitStrc *, D2SetsTxtFStrc *, eD2UnitStat, int32_t, int32_t, uint32_t, D2UnitStrc *); // Property function handler pointer
+    /* 0x00 */ int32_t (__fastcall *pfnHandler)(int32_t, UNIT *, UNIT *, D2SetsTxtFStrc *, eD2UnitStat, int32_t, int32_t, uint32_t, UNIT *); // Property function handler pointer
     /* 0x04 */ int32_t nStatCode; // Stat code parameter passed to handler
 };
 #endif // D2_DEFINED_D2PropertyFuncEntryStrc
@@ -144,7 +144,7 @@ void __stdcall UnpackChargedSkill(uint32_t nPackedValue, uint32_t * pnSkillId, u
 
 // Searches an item unit's stat lists (flag 0x40) for a charged-skill stat matching nSkillId (skill ID) and nSkillLevel (charge slot). Recurses into socketed/carried items via inventory. On match, writes current charge count (low byte) to *pnCharges and the stat list pointer to *ppStatList. Returns 1 if found, 0 otherwise.
 // 1.14d mac: 0016abb2
-int __stdcall FindChargedSkill(D2UnitStrc * pUnit, int32_t nSkillId, int32_t nSkillLevel, int32_t * pnCharges, D2StatListExStrc * * ppStatList) {
+int __stdcall FindChargedSkill(UNIT * pUnit, int32_t nSkillId, int32_t nSkillLevel, int32_t * pnCharges, D2StatListExStrc * * ppStatList) {
     if (pnCharges) {
       *pnCharges = 0;
     }
@@ -173,8 +173,8 @@ int __stdcall FindChargedSkill(D2UnitStrc * pUnit, int32_t nSkillId, int32_t nSk
     }
 
     if (pUnit->pInventory) {
-      for (D2UnitStrc* pItem = INVENTORY::Inventory::GetFirstItem(pUnit->pInventory); pItem; pItem = INVENTORY::Inventory::GetNextItem(pItem)) {
-        D2UnitStrc* pSocketed = INVENTORY::Inventory::GetCarriedItem(pItem);
+      for (UNIT* pItem = INVENTORY::Inventory::GetFirstItem(pUnit->pInventory); pItem; pItem = INVENTORY::Inventory::GetNextItem(pItem)) {
+        UNIT* pSocketed = INVENTORY::Inventory::GetCarriedItem(pItem);
         if (FindChargedSkill(pSocketed, nSkillId, nSkillLevel, pnCharges, ppStatList)) {
           return 1;
         }
@@ -186,10 +186,10 @@ int __stdcall FindChargedSkill(D2UnitStrc * pUnit, int32_t nSkillId, int32_t nSk
 
 // Sets the current charge count of a charged skill on an item. Searches stat lists (flag 0x40) for UNITSTAT_item_charged_skill keyed by nSkillId+nChargeSlot. Clamps nNewChargeCount to [0, maxCharges], packs as (maxCharges*0x100 | newCharges), and writes back via SetStatValueInBaseArraySafe. Recurses into socketed/carried items if not found on the item directly.
 // 1.14d mac: 0016acfd
-BOOL __stdcall SetChargedSkillCharges(D2UnitStrc * pUnit, int32_t nSkillId, uint32_t nChargeSlot, uint32_t nNewChargeCount) {
+BOOL __stdcall SetChargedSkillCharges(UNIT * pUnit, int32_t nSkillId, uint32_t nChargeSlot, uint32_t nNewChargeCount) {
     D2StatListExStrc* pStatList;
-    D2UnitStrc* pItem;
-    D2UnitStrc* pCarriedItem;
+    UNIT* pItem;
+    UNIT* pCarriedItem;
     BOOL bSubFound;
     uint32_t nMaxCharges;
     if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_ITEM) {
@@ -299,7 +299,7 @@ int32_t __stdcall GetQualityField3(int32_t nPlayerClass, int32_t nSkillTab, int3
 
 // Returns an existing stat list on pUnit (or pUnitUnknown if non-null) matching nState+nFlags, creating and attaching one if absent. Allocates via AllocStatList using the unit's memory pool and GUID, sets the state, then halts unrecoverably if allocation fails.
 // 1.14d mac: 0016d212
-static D2StatListExStrc * __stdcall sGetOrCreateStatList(D2UnitStrc * pUnit, D2UnitStrc * pItem, int32_t nState, uint32_t nFlags) {
+static D2StatListExStrc * __stdcall sGetOrCreateStatList(UNIT * pUnit, UNIT * pItem, int32_t nState, uint32_t nFlags) {
     D2StatListExStrc* pStatList;
     if (pUnit) {
       pStatList = Stats::StatsEx::GetStatListByStateOrFlagsIfNotExists(pUnit, nState, nFlags);
@@ -338,7 +338,7 @@ static BOOL __stdcall IsEnhancedPercentStat(int32_t nValue) {
 
 // For an enhanced-defense or enhanced-damage property, raises the item's armor class above its Items.txt maxac, or sets max/min (one-hand, two-hand, throw) damage to the Items.txt maximums, so an enhanced item rolls at least its base maximum.
 // 1.14d mac: 0016bfa1
-static void __stdcall sMaximizeStatForEnhanced(eD2UnitStat eEnhancedProp, D2UnitStrc * pUnit) {
+static void __stdcall sMaximizeStatForEnhanced(eD2UnitStat eEnhancedProp, UNIT * pUnit) {
     uint32_t bIsType;
     int32_t nCurrentAC;
     int nNewAC;
@@ -434,7 +434,7 @@ static void __stdcall ScaleValueForStatType(eD2UnitStat eStatType, int * pnValue
 
 // Rolls random value from [nModMin, nModMax] and applies to stat. Classic: exclusive upper bound. Expansion: inclusive upper bound (can hit max!). Uses item seed for deterministic RNG. Scales damage/poison values (shift left 8 bits).
 // 1.14d mac: 0016f4b2
-static int32_t __stdcall sApplyRandomStatValue(int32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pItem, D2SetsTxtFStrc * pProperty, eD2UnitStat eUnitStat, int32_t bClearStat, int32_t bMaximize, int32_t nState, uint32_t dwStatListFlags) {
+static int32_t __stdcall sApplyRandomStatValue(int32_t nType, UNIT * pUnit, UNIT * pItem, D2SetsTxtFStrc * pProperty, eD2UnitStat eUnitStat, int32_t bClearStat, int32_t bMaximize, int32_t nState, uint32_t dwStatListFlags) {
     // The roll has a site in each branch: the Mac build expands one and calls
     // ITEMMOD_RollRangeWithItemSeed from the other, and Windows expands both.
     int32_t nValue;
@@ -472,7 +472,7 @@ static int32_t __stdcall sApplyRandomStatValue(int32_t nType, D2UnitStrc * pUnit
 
 // Core property-to-stat conversion. Applies stat value to unit, optionally maximizing enhanced stats and handling value removal.
 // 1.14d mac: 0016f345
-static int32_t __stdcall sPropertyFuncSimpleStat(int32_t nType, D2UnitStrc * pUnit, int32_t nStatValue, int32_t bClearStat, int32_t bMaximize, int32_t nState, D2UnitStrc * pUnit2, eD2UnitStat eUnitStat, uint32_t dwStatListFlags) {
+static int32_t __stdcall sPropertyFuncSimpleStat(int32_t nType, UNIT * pUnit, int32_t nStatValue, int32_t bClearStat, int32_t bMaximize, int32_t nState, UNIT * pUnit2, eD2UnitStat eUnitStat, uint32_t dwStatListFlags) {
     if (bMaximize || nType == 1) {
       sMaximizeStatForEnhanced(eUnitStat, pUnit2);
     }
@@ -497,7 +497,7 @@ static int32_t __stdcall sPropertyFuncSimpleStat(int32_t nType, D2UnitStrc * pUn
 
 // Property-to-stat conversion with additional context parameter for situational stat application. Reads scaled value from pPropData+4, optionally maximizes enhanced-damage stats, gets or creates the stat list (using pUnit as context for sGetOrCreateStatList), then adds or negates the stat value. Halts on stat list failure.
 // 1.14d mac: 0016ee3c
-int32_t __fastcall PropertyFuncSimpleStatWithContext(int32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, D2UnitStrc * pContextUnit) {
+int32_t __fastcall PropertyFuncSimpleStatWithContext(int32_t nType, UNIT * pUnit, UNIT * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, UNIT * pContextUnit) {
     if (!pProperty) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2e2);
       exit(-1);
@@ -541,13 +541,13 @@ int32_t __fastcall PropertyFuncSimpleStatWithContext(int32_t nType, D2UnitStrc *
 // - Many other single-stat bonuses
 // The actual stat ID is determined by the dispatch table parameter.
 // 1.14d mac: 0016da27
-int32_t __fastcall PropFuncApplyRolledStat(int32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, D2UnitStrc * pContextUnit) {
+int32_t __fastcall PropFuncApplyRolledStat(int32_t nType, UNIT * pUnit, UNIT * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, UNIT * pContextUnit) {
     int32_t nResult = sApplyRandomStatValue(nType, pUnit, pItemUnit, pProperty, eStatCode, bClearStat, 0, nState, dwStatListFlags);
     return nResult;
 }
 
 // Wrapper for simple stat application via sPropertyFuncSimpleStat.
-static void __stdcall sPropertyFuncSimpleStatThunk1(int32_t bClearStat, int32_t nStatValue, int32_t nType, D2UnitStrc * pUnit, int32_t nState, eD2UnitStat eUnitStat, D2UnitStrc * pUnit2, uint32_t dwStatListFlags) {
+static void __stdcall sPropertyFuncSimpleStatThunk1(int32_t bClearStat, int32_t nStatValue, int32_t nType, UNIT * pUnit, int32_t nState, eD2UnitStat eUnitStat, UNIT * pUnit2, uint32_t dwStatListFlags) {
     sPropertyFuncSimpleStat(nType, pUnit, nStatValue, bClearStat, 0, nState, pUnit2, eUnitStat, dwStatListFlags);
 }
 
@@ -572,7 +572,7 @@ static void __stdcall sPropertyFuncSimpleStatThunk1(int32_t bClearStat, int32_t 
 // - Cube recipes that add sockets
 // Error: If pProperty==NULL, calls Fog::ErrorManager::ERROR (line 0x312)
 // 1.14d mac: 0016e823
-int32_t __fastcall ApplySocketCount(int32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, D2UnitStrc * pContextUnit) {
+int32_t __fastcall ApplySocketCount(int32_t nType, UNIT * pUnit, UNIT * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, UNIT * pContextUnit) {
     if (!pProperty) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x312);
       exit(-1);
@@ -602,7 +602,7 @@ int32_t __fastcall ApplySocketCount(int32_t nType, D2UnitStrc * pUnit, D2UnitStr
 // This overrides the item's normal durability values, making it immune to
 // durability loss from use or being hit.
 // 1.14d mac: 0016f0a5
-int32_t __fastcall ApplyIndestructible(int32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, D2UnitStrc * pContextUnit) {
+int32_t __fastcall ApplyIndestructible(int32_t nType, UNIT * pUnit, UNIT * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, UNIT * pContextUnit) {
     if (!pContextUnit || UnitGetType(pContextUnit) != UNIT_ITEM) {
       pContextUnit = pItemUnit;
     }
@@ -627,13 +627,13 @@ int32_t __fastcall ApplyIndestructible(int32_t nType, D2UnitStrc * pUnit, D2Unit
 // the base damage/defense to its maximum value before applying the percentage
 // modifier, ensuring % bonuses scale from the item's best possible base.
 // 1.14d mac: 0016da6e
-int32_t __fastcall PropFuncApplyRolledStatAndMaximize(int32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, D2UnitStrc * pContextUnit) {
+int32_t __fastcall PropFuncApplyRolledStatAndMaximize(int32_t nType, UNIT * pUnit, UNIT * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, UNIT * pContextUnit) {
     int32_t nResult = sApplyRandomStatValue(nType, pUnit, pItemUnit, pProperty, eStatCode, bClearStat, 1, nState, dwStatListFlags);
     return nResult;
 }
 
 // Alternative wrapper for simple stat application via sPropertyFuncSimpleStat.
-static void __stdcall sPropertyFuncSimpleStatThunk2(int32_t nFastCallECX, int32_t pPropData, int32_t nType, D2UnitStrc * pUnit, int32_t nState, eD2UnitStat eUnitStat, D2UnitStrc * pUnit2, uint32_t dwStatListFlags) {
+static void __stdcall sPropertyFuncSimpleStatThunk2(int32_t nFastCallECX, int32_t pPropData, int32_t nType, UNIT * pUnit, int32_t nState, eD2UnitStat eUnitStat, UNIT * pUnit2, uint32_t dwStatListFlags) {
     sPropertyFuncSimpleStat(nType, pUnit, pPropData, nFastCallECX, 1, nState, pUnit2, eUnitStat, dwStatListFlags);
 }
 
@@ -653,7 +653,7 @@ static void __stdcall sPropertyFuncSimpleStatThunk2(int32_t nFastCallECX, int32_
 // coherent bonus, whereas classic items might show 4 separate resistance
 // lines with different values.
 // 1.14d mac: 0016e0ad
-int32_t __fastcall PropertyFuncAllResistances(int32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, D2UnitStrc * pContextUnit) {
+int32_t __fastcall PropertyFuncAllResistances(int32_t nType, UNIT * pUnit, UNIT * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, UNIT * pContextUnit) {
     if (Items::GetItemDataItemVersion(pItemUnit) >= 1) {
       if (!pProperty) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 841);
@@ -677,7 +677,7 @@ int32_t __fastcall PropertyFuncAllResistances(int32_t nType, D2UnitStrc * pUnit,
 
 // Property function for All Maximum Resistances (+X% max fire/light/cold/poison resist). Classic items: 4 independent RNG rolls via sApplyRandomStatValue. Expansion items: single RNG roll from property min/max applied identically to all four max-resist stats via sPropertyFuncSimpleStat. Halts if property data pointer is null.
 // 1.14d mac: 0016e2eb
-int32_t __fastcall PropertyFuncAllMaxResistances(int32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, D2UnitStrc * pContextUnit) {
+int32_t __fastcall PropertyFuncAllMaxResistances(int32_t nType, UNIT * pUnit, UNIT * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, UNIT * pContextUnit) {
     if (Items::GetItemDataItemVersion(pItemUnit) >= 1) {
       if (!pProperty) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 868);
@@ -700,7 +700,7 @@ int32_t __fastcall PropertyFuncAllMaxResistances(int32_t nType, D2UnitStrc * pUn
 }
 
 // 1.14d mac: 0016be52
-D2ItemsTxt * __fastcall GetItemsTxtLineWithFallback(D2UnitStrc * pUnit, D2UnitStrc * pFallback) {
+D2ItemsTxt * __fastcall GetItemsTxtLineWithFallback(UNIT * pUnit, UNIT * pFallback) {
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
       int nClassId = UnitGetClass(pUnit);
       return DATATBLS::ItemTbls::ItemsGetLine(nClassId);
@@ -711,7 +711,7 @@ D2ItemsTxt * __fastcall GetItemsTxtLineWithFallback(D2UnitStrc * pUnit, D2UnitSt
 
 // Item-property callback that rolls and applies minimum-damage stats (UNITSTAT_mindamage, UNITSTAT_secondary_mindamage, UNITSTAT_item_throw_mindamage) to a unit. Reads min/max range from pPropData[8/12], rolls a random value in [min,max] via RandomRandomNumberSelector on the item seed (range is exclusive for older item versions). Looks up the item's Items.txt row to decide which damage stats apply: one-hand vs. two-hand min damage are written separately for weapons; throw-min is applied for throwable weapons or non-weapons. Calls sPropertyFuncSimpleStat for each applicable stat. Halts with an internal error if pPropData is null.
 // 1.14d mac: 0016dab5
-int32_t __fastcall PropertyFuncMinDamage(int32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, D2UnitStrc * pContextUnit) {
+int32_t __fastcall PropertyFuncMinDamage(int32_t nType, UNIT * pUnit, UNIT * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, UNIT * pContextUnit) {
     if (!pProperty) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 891);
       exit(-1);
@@ -772,7 +772,7 @@ int32_t __fastcall PropertyFuncMinDamage(int32_t nType, D2UnitStrc * pUnit, D2Un
 // Min/Max damage properties typically appear together on affixes like
 // "Sharp" (+min/max damage) or "Jagged" (+min/max damage).
 // 1.14d mac: 0016dc4b
-int32_t __fastcall PropertyFuncMaxDamage(int32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, D2UnitStrc * pContextUnit) {
+int32_t __fastcall PropertyFuncMaxDamage(int32_t nType, UNIT * pUnit, UNIT * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, UNIT * pContextUnit) {
     if (!pProperty) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 919);
       exit(-1);
@@ -837,7 +837,7 @@ int32_t __fastcall PropertyFuncMaxDamage(int32_t nType, D2UnitStrc * pUnit, D2Un
 // The param=0xFFFFFFFF in dispatch table signals "no stat ID" - the function
 // calculates which stats to modify internally based on weapon type.
 // 1.14d mac: 0016dde1
-int32_t __fastcall PropertyFuncEnhancedDamage(int32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, D2UnitStrc * pContextUnit) {
+int32_t __fastcall PropertyFuncEnhancedDamage(int32_t nType, UNIT * pUnit, UNIT * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, UNIT * pContextUnit) {
     if (Items::GetItemDataItemVersion(pItemUnit) >= 1) {
       if (!pProperty) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 949);
@@ -889,7 +889,7 @@ int32_t __fastcall PropertyFuncEnhancedDamage(int32_t nType, D2UnitStrc * pUnit,
 // This is a simple wrapper that applies a randomized value from the property's
 // min/max range to the all-skills stat.
 // 1.14d mac: 0016e716
-int32_t __fastcall PropertyFuncAllSkills(int32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, D2UnitStrc * pContextUnit) {
+int32_t __fastcall PropertyFuncAllSkills(int32_t nType, UNIT * pUnit, UNIT * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, UNIT * pContextUnit) {
     sApplyRandomStatValue(nType, pUnit, pItemUnit, pProperty, UNITSTAT_item_allskills, bClearStat, 0, nState, dwStatListFlags);
     return eStatCode;
 }
@@ -924,7 +924,7 @@ int32_t __fastcall PropertyFuncAllSkills(int32_t nType, D2UnitStrc * pUnit, D2Un
 // - Current charges: 20 (starts at max)
 // - Packed value encodes all 3 fields into one stat
 // 1.14d mac: 0016f106
-int32_t __fastcall PropertyFuncCharges(int32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, D2UnitStrc * pContextUnit) {
+int32_t __fastcall PropertyFuncCharges(int32_t nType, UNIT * pUnit, UNIT * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, UNIT * pContextUnit) {
     if (!pProperty) {
       return 0;
     }
@@ -975,7 +975,7 @@ int32_t __fastcall PropertyFuncCharges(int32_t nType, D2UnitStrc * pUnit, D2Unit
 
 // Property handler that packs three sub-values from a property entry into a single stat value and adds it to the unit's stat list. Reads three fields at pPropEntry+4/+8/+0xC, applies +0x100 offsets to the second and third, validates ranges (val1 &lt; 4, val2/val3 &lt; 0x400), then computes: stat = val1 + (val3*0x400 + val2)*4 and calls D2AddStatToStatsListEx. Halts on validation failure. Used for multi-field stats such as class/tab skill bonuses.
 // 1.14d mac: 0016ef62
-int32_t __fastcall PropertyFuncPackedStat(int32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, D2UnitStrc * pContextUnit) {
+int32_t __fastcall PropertyFuncPackedStat(int32_t nType, UNIT * pUnit, UNIT * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, UNIT * pContextUnit) {
     uint32_t nPackedVal1;
     uint32_t nPackedVal2;
     uint32_t nPackedVal3;
@@ -1039,7 +1039,7 @@ int32_t __fastcall PropertyFuncPackedStat(int32_t nType, D2UnitStrc * pUnit, D2U
 // This function is why elemental damage properties always have both min and max
 // values - they're applied as a pair to consecutive stats.
 // 1.14d mac: 0016e88f
-int32_t __fastcall PropertyFuncMinMaxDamagePair(int32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, D2UnitStrc * pContextUnit) {
+int32_t __fastcall PropertyFuncMinMaxDamagePair(int32_t nType, UNIT * pUnit, UNIT * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, UNIT * pContextUnit) {
     int32_t nMin = pProperty->nModMin;
     int32_t nMax = pProperty->nModMax;
     eD2UnitStat eMaxStat = eStatCode + 1;
@@ -1083,7 +1083,7 @@ int32_t __fastcall PropertyFuncMinMaxDamagePair(int32_t nType, D2UnitStrc * pUni
 
 // Applies three consecutive stat values (min, max, length/duration at eUnitStat+0, +1, +2) from a property entry to an item's stat list. Scales each value by stat type, gets or creates the stat list, and optionally negates existing values (remove mode when bClearStat!=0). Increments UNITSTAT_poison_count when base stat is poisonmindam.
 // 1.14d mac: 0016ec21
-int32_t __fastcall ApplyTripleStat(int32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, D2UnitStrc * pContextUnit) {
+int32_t __fastcall ApplyTripleStat(int32_t nType, UNIT * pUnit, UNIT * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, UNIT * pContextUnit) {
     const eD2UnitStat eMinStat = eStatCode;
     const eD2UnitStat eMaxStat = eStatCode + 1;
     const eD2UnitStat eLenStat = eStatCode + 2;
@@ -1117,7 +1117,7 @@ int32_t __fastcall ApplyTripleStat(int32_t nType, D2UnitStrc * pUnit, D2UnitStrc
 
 // Property function for +X to Skill Y bonus. Reads skill ID from pPropEntry+4 and rolls level value from pPropEntry+8/C range (inclusive upper bound for expansion items). Adds UNITSTAT_item_singleskill with skill ID as layer to the item's stat list. Returns 0 if skill ID out of range or stat list unavailable.
 // 1.14d mac: 0016e761
-int32_t __fastcall PropertyFuncSingleSkillBonus(int32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, D2UnitStrc * pContextUnit) {
+int32_t __fastcall PropertyFuncSingleSkillBonus(int32_t nType, UNIT * pUnit, UNIT * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, UNIT * pContextUnit) {
     if (!pProperty) {
       return 0;
     }
@@ -1144,7 +1144,7 @@ int32_t __fastcall PropertyFuncSingleSkillBonus(int32_t nType, D2UnitStrc * pUni
 
 // Property function for +X to Elemental Skills bonus (e.g. +2 to Fire Skills). Rolls value from property min/max range (inclusive for expansion items), then adds UNITSTAT_item_elemskill with hardcoded layer 1 to the item's stat list. Returns 0 if rolled value is zero or stat list unavailable.
 // 1.14d mac: 0016e684
-int32_t __fastcall PropertyFuncElemSkillBonus(int32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, D2UnitStrc * pContextUnit) {
+int32_t __fastcall PropertyFuncElemSkillBonus(int32_t nType, UNIT * pUnit, UNIT * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, UNIT * pContextUnit) {
     int32_t nValue;
     int32_t nMin = pProperty->nModMin;
     int32_t nMax = pProperty->nModMax;
@@ -1186,7 +1186,7 @@ int32_t __fastcall PropertyFuncElemSkillBonus(int32_t nType, D2UnitStrc * pUnit,
 
 // Property function for +X to [Class] Skills bonus (e.g. +2 to Sorceress Skills). Maps property code 0x53-0x57,0xb3-0xb4 to class skill layers 0-6 for UNITSTAT_item_addclassskills. Rolls value from property min/max range.
 // 1.14d mac: 0016e582
-int32_t __fastcall PropertyFuncClassSkillsBonus(int32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, D2UnitStrc * pContextUnit) {
+int32_t __fastcall PropertyFuncClassSkillsBonus(int32_t nType, UNIT * pUnit, UNIT * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, UNIT * pContextUnit) {
     int32_t nValue;
     int32_t nMin = pProperty->nModMin;
     int32_t nMax = pProperty->nModMax;
@@ -1253,13 +1253,13 @@ int32_t __fastcall PropertyFuncClassSkillsBonus(int32_t nType, D2UnitStrc * pUni
 
 // No-op property handler: ignores all args and returns 1 (success). Default/placeholder entry in the ItemMods property-function dispatch table for properties with no stat-apply behavior.
 // 1.14d mac: 0016e819
-int32_t __fastcall PropertyFuncNoStat(int32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, D2UnitStrc * pContextUnit) {
+int32_t __fastcall PropertyFuncNoStat(int32_t nType, UNIT * pUnit, UNIT * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, UNIT * pContextUnit) {
     return 1;
 }
 
 // Variant of SimpleStatWrapper: rolls a value from property min/max range (with expansion/classic RNG difference) then applies it via sPropertyFuncSimpleStat. Used for properties where the expansion path still needs RNG but not the sApplyRandomStatValue pipeline.
 // 1.14d mac: 0016e529
-int32_t __fastcall PropertyFuncSimpleStatWithRoll(int32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, D2UnitStrc * pContextUnit) {
+int32_t __fastcall PropertyFuncSimpleStatWithRoll(int32_t nType, UNIT * pUnit, UNIT * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, UNIT * pContextUnit) {
     int32_t nValue;
     int32_t nMin = pProperty->nModMin;
     int32_t nMax = pProperty->nModMax;
@@ -1286,7 +1286,7 @@ int32_t __fastcall PropertyFuncSimpleStatWithRoll(int32_t nType, D2UnitStrc * pU
 }
 
 // 1.14d mac: 0016b46a
-void __stdcall ApplyEtherealBonus(D2UnitStrc * pUnit) {
+void __stdcall ApplyEtherealBonus(UNIT * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x706);
       exit(-1);
@@ -1390,7 +1390,7 @@ void __stdcall Unknown1(int32_t nUnused1, int32_t nUnused2, int32_t nUnused3) {
 
 // Returns 1 if the given automod entry (pMagicAffixTxt points to an AutomagicTxt record) can be applied to pUnit. Rejects stackable items, throwables, items without inventory slots, and items whose type matches the automod's exclusion list; passes only if the item type matches at least one inclusion entry.
 // 1.14d mac: 0016ba1b
-BOOL __stdcall CanApplyAutomod(D2UnitStrc * pUnit, D2MagicAffixTxt * pMagicAffixTxt) {
+BOOL __stdcall CanApplyAutomod(UNIT * pUnit, D2MagicAffixTxt * pMagicAffixTxt) {
     uint8_t nMaxSock;
     int32_t bHasInv;
     uint32_t bTypeMatch;
@@ -1450,7 +1450,7 @@ BOOL __stdcall CanApplyAutomod(D2UnitStrc * pUnit, D2MagicAffixTxt * pMagicAffix
 
 // Returns 1 if the given affix (pRareAffixTxt points to affix txt record) may be applied to pUnit, 0 if blocked. Checks: classic-only affixes rejected on stackable/throwable items, expansion-only affixes rejected in classic mode, up to 4 exclusion item types (any match = fail), up to 7 inclusion types (must match at least one). Does not check group exclusion despite the name suggesting it.
 // 1.14d mac: 0016bb08
-BOOL __stdcall CanApplyAffix(D2UnitStrc * pUnit, D2RareAffixTxt * pRareAffixTxt) {
+BOOL __stdcall CanApplyAffix(UNIT * pUnit, D2RareAffixTxt * pRareAffixTxt) {
     int32_t bThrowable;
     uint32_t bTypeMatch;
     uint16_t wVersion = Items::GetItemDataItemVersion(pUnit);
@@ -1515,7 +1515,7 @@ BOOL __stdcall CanApplyAffix(D2UnitStrc * pUnit, D2RareAffixTxt * pRareAffixTxt)
 
 // Checks whether an item matches the repair eligibility described by szRepairModes byte flags. Tests melee weapons (excl. staves/bows/crossbows/scepters/wands) against flag [1], body armor (excl. shields/boots/gloves/belts) against flag [0], then falls through a table of 9 specific item types (Shield, Scepter, Wand, Staff, Bow, Crossbow, Boots, Gloves, Belt) each paired with an individual mode flag. Returns 1 on match, 0 otherwise.
 // 1.14d mac: 0016bbbb
-uint32_t __stdcall MatchesRepairType(D2UnitStrc * pUnit, char * szRepairModes) {
+uint32_t __stdcall MatchesRepairType(UNIT * pUnit, char * szRepairModes) {
     uint32_t bIsArmor;
     struct {
       char byMode;
@@ -1558,7 +1558,7 @@ uint32_t __stdcall MatchesRepairType(D2UnitStrc * pUnit, char * szRepairModes) {
 }
 
 // 1.14d mac: 0016bd0d
-void __stdcall RollGemRuneType(D2UnitStrc * pUnit) {
+void __stdcall RollGemRuneType(UNIT * pUnit) {
     // Static local variables (originally global data)
     static uint32_t gaGemRuneTypeIds[6] = { 0x0, 0x1, 0x2, 0x3, 0x9, 0x7 }; D2_STATIC_GUARD(gaGemRuneTypeIds, "D2Common::ITEMS::ItemMods::RollGemRuneType::gaGemRuneTypeIds");
     static uint32_t gaGemRuneTypeTable = 0x6; D2_STATIC_GUARD(gaGemRuneTypeTable, "D2Common::ITEMS::ItemMods::RollGemRuneType::gaGemRuneTypeTable");
@@ -1582,7 +1582,7 @@ void __stdcall RollGemRuneType(D2UnitStrc * pUnit) {
 
 // Rolls a random integer in [nMin, nMax] using the item's seed (via GetItemSeed for UNIT_ITEM, pUnit->sSeed otherwise). If min==max returns min with no RNG call. Returns the rolled value in EAX.
 // 1.14d mac: 0016be85
-int32_t __fastcall RollRandomValue(D2UnitStrc * pUnit, int32_t nMin, int32_t nMax) {
+int32_t __fastcall RollRandomValue(UNIT * pUnit, int32_t nMin, int32_t nMax) {
     if (nMax == nMin) {
       return nMin;
     }
@@ -1609,7 +1609,7 @@ int32_t __fastcall RollRandomValue(D2UnitStrc * pUnit, int32_t nMin, int32_t nMa
 
 // Adds a stat to an item's stat list. Validates stat ID against ItemStatCost table, then calls sGetOrCreateStatList to obtain or create the target stat list. Adds the shifted stat value via AddStatValue or D2AddStatToStatsListEx depending on bSet. Special-cases poison (stat 0x3A) to also add/check UNITSTAT_poison_count. Returns nValue (the stat value) on success, 0 on invalid stat or missing stat list.
 // 1.14d mac: 0016c1ac
-int32_t __fastcall AddStatToItem(D2UnitStrc * pUnit2, uint32_t dwFlags, D2UnitStrc * pUnit, D2SetsTxtFStrc * pProperty, int32_t bSet, int16_t nStatId, int16_t nSubIndex, int32_t nValue, int32_t nState) {
+int32_t __fastcall AddStatToItem(UNIT * pUnit2, uint32_t dwFlags, UNIT * pUnit, D2SetsTxtFStrc * pProperty, int32_t bSet, int16_t nStatId, int16_t nSubIndex, int32_t nValue, int32_t nState) {
     if (!pProperty) {
       return 0;
     }
@@ -1650,7 +1650,7 @@ int32_t __fastcall AddStatToItem(D2UnitStrc * pUnit2, uint32_t dwFlags, D2UnitSt
 }
 
 // 1.14d mac: 0016bf18
-uint32_t __fastcall AddStatEnhancedIfItem(int32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, D2UnitStrc * pContextUnit) {
+uint32_t __fastcall AddStatEnhancedIfItem(int32_t nType, UNIT * pUnit, UNIT * pUnit2, D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, UNIT * pContextUnit) {
     if (!pProperty) {
       return 0;
     }
@@ -1664,7 +1664,7 @@ uint32_t __fastcall AddStatEnhancedIfItem(int32_t nType, D2UnitStrc * pUnit, D2U
 }
 
 // 1.14d mac: 0016c2f9
-uint32_t __fastcall AddStatEnhancedAlways(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, D2UnitStrc * pContextUnit) {
+uint32_t __fastcall AddStatEnhancedAlways(uint32_t nType, UNIT * pUnit, UNIT * pUnit2, D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, UNIT * pContextUnit) {
     if (!pProperty) {
       return 0;
     }
@@ -1678,7 +1678,7 @@ uint32_t __fastcall AddStatEnhancedAlways(uint32_t nType, D2UnitStrc * pUnit, D2
 }
 
 // 1.14d mac: 0016c37a
-uint32_t __fastcall AddStatPreserveRolledValueEnhancedIfItem(int32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, D2UnitStrc * pContextUnit) {
+uint32_t __fastcall AddStatPreserveRolledValueEnhancedIfItem(int32_t nType, UNIT * pUnit, UNIT * pUnit2, D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, UNIT * pContextUnit) {
     if (!pProperty) {
       return 0;
     }
@@ -1694,7 +1694,7 @@ uint32_t __fastcall AddStatPreserveRolledValueEnhancedIfItem(int32_t nType, D2Un
 }
 
 // 1.14d mac: 0016c40a
-uint32_t __fastcall AddStatPreserveRolledValue(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, D2UnitStrc * pContextUnit) {
+uint32_t __fastcall AddStatPreserveRolledValue(uint32_t nType, UNIT * pUnit, UNIT * pUnit2, D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, UNIT * pContextUnit) {
     if (!pProperty) {
       return 0;
     }
@@ -1711,7 +1711,7 @@ uint32_t __fastcall AddStatPreserveRolledValue(uint32_t nType, D2UnitStrc * pUni
 
 // Item property handler that adds minimum damage stats to an item. Rolls nRolledValue if zero (via RollRandomValue). For weapons with both one-hand and two-hand entries, writes stat 0x15 (MinDamage) and 0x17 (2HandMinDamage) respectively, clamping so base+roll >= 1. For throwable weapons also writes stat 0x9F (MinMissileDamage). Returns the rolled value.
 // 1.14d mac: 0016c492
-uint32_t __fastcall AddMinDamage(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, uint32_t nRolledValue, int32_t nState, uint32_t dwFlags, D2UnitStrc * pContextUnit) {
+uint32_t __fastcall AddMinDamage(uint32_t nType, UNIT * pUnit, UNIT * pUnit2, D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, uint32_t nRolledValue, int32_t nState, uint32_t dwFlags, UNIT * pContextUnit) {
     if (!pProperty) {
       return 0;
     }
@@ -1765,7 +1765,7 @@ uint32_t __fastcall AddMinDamage(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc 
 
 // Item property handler that adds maximum damage stats to an item. Mirror of AddMinDamage: rolls nRolledValue if zero, writes stat 0x16 (MaxDamage) and 0x18 (2HandMaxDamage) for applicable weapon hands, clamping so base+roll >= 0. For throwable weapons also writes stat 0xA0 (MaxMissileDamage). Returns the rolled value.
 // 1.14d mac: 0016c672
-uint32_t __fastcall AddMaxDamage(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, uint32_t nRolledValue, int32_t nState, uint32_t dwFlags, D2UnitStrc * pContextUnit) {
+uint32_t __fastcall AddMaxDamage(uint32_t nType, UNIT * pUnit, UNIT * pUnit2, D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, uint32_t nRolledValue, int32_t nState, uint32_t dwFlags, UNIT * pContextUnit) {
     if (!pProperty) {
       return 0;
     }
@@ -1819,8 +1819,8 @@ uint32_t __fastcall AddMaxDamage(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc 
 
 // Item-property applier for the Enhanced-Damage (% damage) affix. If no pre-rolled value (nPercent) is supplied, rolls one from the property's min/max range. For weapon item units, seeds base min/max (and 2-handed/throwable variants) damage stats from the base ItemsTxt line via ConvertItemCodeToClassIdAndGetItemsTxtLine. Computes the effective max damage and, when D2ApplyPercent of the ED% would overflow to a non-increasing value, delegates to AddMaxDamage instead. Otherwise writes the ED% as stat 0x12 and 0x11 on the item via AddStatToItem. Returns the applied value (or 0 on bad inputs).
 // 1.14d mac: 0016c84c
-uint32_t __fastcall AddEnhancedDamage(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, uint32_t nPercent, int32_t nState, uint32_t dwFlags, D2UnitStrc * pContextUnit) {
-    D2UnitStrc* pItem = pUnit2;
+uint32_t __fastcall AddEnhancedDamage(uint32_t nType, UNIT * pUnit, UNIT * pUnit2, D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, uint32_t nPercent, int32_t nState, uint32_t dwFlags, UNIT * pContextUnit) {
+    UNIT* pItem = pUnit2;
     if (!pProperty) {
       return 0;
     }
@@ -1882,7 +1882,7 @@ uint32_t __fastcall AddEnhancedDamage(uint32_t nType, D2UnitStrc * pUnit, D2Unit
 }
 
 // 1.14d mac: 0016cae9
-uint32_t __fastcall AddStatSimple(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, D2UnitStrc * pContextUnit) {
+uint32_t __fastcall AddStatSimple(uint32_t nType, UNIT * pUnit, UNIT * pUnit2, D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, UNIT * pContextUnit) {
     if (!pProperty) {
       return 0;
     }
@@ -1895,7 +1895,7 @@ uint32_t __fastcall AddStatSimple(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc
 }
 
 // 1.14d mac: 0016cb5e
-uint32_t __fastcall AddSkillBonus(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, D2UnitStrc * pContextUnit) {
+uint32_t __fastcall AddSkillBonus(uint32_t nType, UNIT * pUnit, UNIT * pUnit2, D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, UNIT * pContextUnit) {
     if (!pProperty) {
       return 0;
     }
@@ -1916,7 +1916,7 @@ uint32_t __fastcall AddSkillBonus(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc
 }
 
 // 1.14d mac: 0016cbf3
-uint32_t __fastcall AddStatWithLayerFromParam4(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, D2UnitStrc * pContextUnit) {
+uint32_t __fastcall AddStatWithLayerFromParam4(uint32_t nType, UNIT * pUnit, UNIT * pUnit2, D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, UNIT * pContextUnit) {
     if (!pProperty) {
       return 0;
     }
@@ -1930,7 +1930,7 @@ uint32_t __fastcall AddStatWithLayerFromParam4(uint32_t nType, D2UnitStrc * pUni
 }
 
 // 1.14d mac: 0016cc68
-uint32_t __fastcall AddSkillTabBonus(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, D2UnitStrc * pContextUnit) {
+uint32_t __fastcall AddSkillTabBonus(uint32_t nType, UNIT * pUnit, UNIT * pUnit2, D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, UNIT * pContextUnit) {
     if (!pProperty) {
       return 0;
     }
@@ -1948,7 +1948,7 @@ uint32_t __fastcall AddSkillTabBonus(uint32_t nType, D2UnitStrc * pUnit, D2UnitS
 
 // Properties func 11 (att-skill/hit-skill/gethit-skill/kill-skill/death-skill/levelup-skill): resolves the skill level (derived from item level vs. skill req level when <= 0, clamped to max), takes the chance (default 5), and adds the stat with param skill<<6 | level via AddStatToItem. No RNG draw.
 // 1.14d mac: 0016ccfb
-uint32_t __fastcall AddSkillOnEvent(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, uint32_t nRolledValue, int32_t nState, uint32_t dwFlags, D2UnitStrc * pContextUnit) {
+uint32_t __fastcall AddSkillOnEvent(uint32_t nType, UNIT * pUnit, UNIT * pUnit2, D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, uint32_t nRolledValue, int32_t nState, uint32_t dwFlags, UNIT * pContextUnit) {
     int32_t nReqLevel;
     int32_t nItemLevel;
     if (!pProperty) {
@@ -1996,7 +1996,7 @@ uint32_t __fastcall AddSkillOnEvent(uint32_t nType, D2UnitStrc * pUnit, D2UnitSt
 
 // Sets the socket count on an item unit. Computes the socket cap from the item's grid dimensions (width*height, max 6) and the item's own max socket limit, rolls a random socket count if none supplied, clamps to [1, cap], then sets ITEMFLAG_SOCKETED and UNITSTAT_item_numsockets on the item. Returns the final socket count, or 0 if the item is invalid or has zero area.
 // 1.14d mac: 0016ce8c
-uint32_t __fastcall SetSockets(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, D2SetsTxtFStrc * pProperty, uint32_t nSet, int32_t nStatId, uint32_t nVal, int nRolledValue, int32_t nState, uint32_t dwFlags, D2UnitStrc * pContextUnit) {
+uint32_t __fastcall SetSockets(uint32_t nType, UNIT * pUnit, UNIT * pUnit2, D2SetsTxtFStrc * pProperty, uint32_t nSet, int32_t nStatId, uint32_t nVal, int nRolledValue, int32_t nState, uint32_t dwFlags, UNIT * pContextUnit) {
     if (!pProperty) {
       return 0;
     }
@@ -2035,7 +2035,7 @@ uint32_t __fastcall SetSockets(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc * 
 
 // Item-property applier for "skill charges" / charged-skill modifiers (the prop pointed to by pProperty holds skill id at +4, charge spec at +8, level spec at +0xc). Validates pUnit2 is an item and the skill id is valid. Resolves the granted skill level: explicit value, or derived from (item level - skill req level)/4 +1 (clamped to 1..skill max level), or a negative spec meaning a per-level scaling. Resolves the max charge count (explicit, default 5, or per-skill-level computed), clamped to 1..0xff. Rolls a random initial current-charge count from the item seed (RandomRandomNumberSelector). Then adds the charges stat onto the item's stat list (sGetOrCreateStatList + D2AddStatToStatsListEx), packing current/max charges and the skill id+level into the stat value/param using the itemstatcost shift fields. Returns the max charge count (0 on validation failure).
 // 1.14d mac: 0016cfae
-uint32_t __fastcall AddSkillCharges(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, D2SetsTxtFStrc * pProperty, uint32_t nSet, int32_t nStatId, uint32_t nVal, uint32_t nRolledValue, int32_t nState, uint32_t dwFlags, D2UnitStrc * pContextUnit) {
+uint32_t __fastcall AddSkillCharges(uint32_t nType, UNIT * pUnit, UNIT * pUnit2, D2SetsTxtFStrc * pProperty, uint32_t nSet, int32_t nStatId, uint32_t nVal, uint32_t nRolledValue, int32_t nState, uint32_t dwFlags, UNIT * pContextUnit) {
     if (!pProperty) {
       return 0;
     }
@@ -2091,7 +2091,7 @@ uint32_t __fastcall AddSkillCharges(uint32_t nType, D2UnitStrc * pUnit, D2UnitSt
 
 // Adds a timed (duration-encoded) stat to an item's stat list. Validates the stat ID, clamps min/max duration values to [0, 0x3FF], rolls the charge count from the prop entry (clamped to [0,3]), packs duration and count into a combined value, then writes it via D2AddStatToStatsListEx. Used for item properties that carry a duration component (e.g. timed skill charges). Returns the clamped max timer value on success, 0 on failure.
 // 1.14d mac: 0016d33b
-uint32_t __fastcall AddTimedStat(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, D2SetsTxtFStrc * pProperty, uint32_t nSet, int32_t nStatCode, uint32_t nVal, uint32_t nRolledValue, int32_t nState, uint32_t dwFlags, D2UnitStrc * pContextUnit) {
+uint32_t __fastcall AddTimedStat(uint32_t nType, UNIT * pUnit, UNIT * pUnit2, D2SetsTxtFStrc * pProperty, uint32_t nSet, int32_t nStatCode, uint32_t nVal, uint32_t nRolledValue, int32_t nState, uint32_t dwFlags, UNIT * pContextUnit) {
     if (!pProperty) {
       return 0;
     }
@@ -2116,7 +2116,7 @@ uint32_t __fastcall AddTimedStat(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc 
 }
 
 // 1.14d mac: 0016d42e
-uint32_t __fastcall SetFixedMinDamage(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, uint32_t nRolledValue, int32_t nState, uint32_t dwFlags, D2UnitStrc * pContextUnit) {
+uint32_t __fastcall SetFixedMinDamage(uint32_t nType, UNIT * pUnit, UNIT * pUnit2, D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, uint32_t nRolledValue, int32_t nState, uint32_t dwFlags, UNIT * pContextUnit) {
     if (!pProperty) {
       return 0;
     }
@@ -2132,7 +2132,7 @@ uint32_t __fastcall SetFixedMinDamage(uint32_t nType, D2UnitStrc * pUnit, D2Unit
 }
 
 // 1.14d mac: 0016d4c6
-uint32_t __fastcall SetFixedMaxDamage(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, uint32_t nRolledValue, int32_t nState, uint32_t dwFlags, D2UnitStrc * pContextUnit) {
+uint32_t __fastcall SetFixedMaxDamage(uint32_t nType, UNIT * pUnit, UNIT * pUnit2, D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, uint32_t nRolledValue, int32_t nState, uint32_t dwFlags, UNIT * pContextUnit) {
     if (!pProperty) {
       return 0;
     }
@@ -2148,7 +2148,7 @@ uint32_t __fastcall SetFixedMaxDamage(uint32_t nType, D2UnitStrc * pUnit, D2Unit
 }
 
 // 1.14d mac: 0016d55e
-uint32_t __fastcall AddStatFixedOrRolledMaxDamageAware(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, uint32_t nRolledValue, int32_t nState, uint32_t dwFlags, D2UnitStrc * pContextUnit) {
+uint32_t __fastcall AddStatFixedOrRolledMaxDamageAware(uint32_t nType, UNIT * pUnit, UNIT * pUnit2, D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, uint32_t nRolledValue, int32_t nState, uint32_t dwFlags, UNIT * pContextUnit) {
     if (!pProperty) {
       return 0;
     }
@@ -2170,7 +2170,7 @@ uint32_t __fastcall AddStatFixedOrRolledMaxDamageAware(uint32_t nType, D2UnitStr
 }
 
 // 1.14d mac: 0016d624
-uint32_t __fastcall SetIndestructible(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, D2UnitStrc * pContextUnit) {
+uint32_t __fastcall SetIndestructible(uint32_t nType, UNIT * pUnit, UNIT * pUnit2, D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, UNIT * pContextUnit) {
     if ((pUnit2 ? UnitGetType(pUnit2) : NUM_UNITTYPE) != UNIT_ITEM) {
       return 0;
     }
@@ -2191,7 +2191,7 @@ uint32_t __fastcall SetIndestructible(uint32_t nType, D2UnitStrc * pUnit, D2Unit
 }
 
 // 1.14d mac: 0016d6ae
-uint32_t __fastcall AddStatWithLayerFromParam7(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, D2UnitStrc * pContextUnit) {
+uint32_t __fastcall AddStatWithLayerFromParam7(uint32_t nType, UNIT * pUnit, UNIT * pUnit2, D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, UNIT * pContextUnit) {
     if (!pProperty) {
       return 0;
     }
@@ -2202,7 +2202,7 @@ uint32_t __fastcall AddStatWithLayerFromParam7(uint32_t nType, D2UnitStrc * pUni
 }
 
 // 1.14d mac: 0016d725
-uint32_t __fastcall AddStatLayerFromRollValueFromParam7(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, D2UnitStrc * pContextUnit) {
+uint32_t __fastcall AddStatLayerFromRollValueFromParam7(uint32_t nType, UNIT * pUnit, UNIT * pUnit2, D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, UNIT * pContextUnit) {
     if (!pProperty) {
       return 0;
     }
@@ -2213,7 +2213,7 @@ uint32_t __fastcall AddStatLayerFromRollValueFromParam7(uint32_t nType, D2UnitSt
 }
 
 // 1.14d mac: 0016d79f
-uint32_t __fastcall AddStatLayerFromParam4Lo(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, D2UnitStrc * pContextUnit) {
+uint32_t __fastcall AddStatLayerFromParam4Lo(uint32_t nType, UNIT * pUnit, UNIT * pUnit2, D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, UNIT * pContextUnit) {
     if (!pProperty) {
       return 0;
     }
@@ -2224,7 +2224,7 @@ uint32_t __fastcall AddStatLayerFromParam4Lo(uint32_t nType, D2UnitStrc * pUnit,
 }
 
 // 1.14d mac: 0016d80d
-uint32_t __fastcall AddStatRandLevelAsLayer(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, D2UnitStrc * pContextUnit) {
+uint32_t __fastcall AddStatRandLevelAsLayer(uint32_t nType, UNIT * pUnit, UNIT * pUnit2, D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, UNIT * pContextUnit) {
     if (!pProperty) {
       return 0;
     }
@@ -2235,7 +2235,7 @@ uint32_t __fastcall AddStatRandLevelAsLayer(uint32_t nType, D2UnitStrc * pUnit, 
 }
 
 // 1.14d mac: 0016d87d
-uint32_t __fastcall AddStatWithMaxDurabilityReset(int32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, D2SetsTxtFStrc * nPropPtr, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t nStatLayer, D2UnitStrc * pContextUnit) {
+uint32_t __fastcall AddStatWithMaxDurabilityReset(int32_t nType, UNIT * pUnit, UNIT * pUnit2, D2SetsTxtFStrc * nPropPtr, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t nStatLayer, UNIT * pContextUnit) {
     if (!(nPropPtr && pUnit2)) {
       return 0;
     }
@@ -2258,7 +2258,7 @@ uint32_t __fastcall AddStatWithMaxDurabilityReset(int32_t nType, D2UnitStrc * pU
 }
 
 // 1.14d mac: 0016d943
-uint32_t __fastcall ApplyEthereal(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, D2UnitStrc * pContextUnit) {
+uint32_t __fastcall ApplyEthereal(uint32_t nType, UNIT * pUnit, UNIT * pUnit2, D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, UNIT * pContextUnit) {
     if (!(pProperty && pUnit2 && UnitGetType(pUnit2) == UNIT_ITEM)) {
       return 0;
     }
@@ -2279,7 +2279,7 @@ uint32_t __fastcall ApplyEthereal(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc
 
 // Already-documented (existing description is accurate and detailed — expansion property pipeline iterating up to 7 func slots from D2PropertiesTxt).
 // 1.14d mac: 0016b744
-void __stdcall ApplyPropertyToUnitStatsExpansion(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, void * pUnused, uint32_t dwUnused, uint32_t dwUnused2, D2SetsTxtFStrc * pSetsTxtF, int32_t nState, uint32_t dwStatListFlags, D2UnitStrc * pContextUnit) {
+void __stdcall ApplyPropertyToUnitStatsExpansion(uint32_t nType, UNIT * pUnit, UNIT * pUnit2, void * pUnused, uint32_t dwUnused, uint32_t dwUnused2, D2SetsTxtFStrc * pSetsTxtF, int32_t nState, uint32_t dwStatListFlags, UNIT * pContextUnit) {
     // Static local variables (originally global data)
     static int PropertiesFuncCount = 0x25; D2_STATIC_GUARD(PropertiesFuncCount, "D2Common::ITEMS::ItemMods::ApplyPropertyToUnitStatsExpansion::PropertiesFuncCount");
     static fpProperties PROPERTIESFUNCTIONS[37] = {
@@ -2351,7 +2351,7 @@ void __stdcall ApplyPropertyToUnitStatsExpansion(uint32_t nType, D2UnitStrc * pU
 // Top-level item-property applicator: applies one item/set property (described by a D2SetsTxtFStrc / properties.txt function row) to a unit's stat list. If the source item is an Expansion item (GetItemDataItemVersion != 0) it forwards to ApplyPropertyToUnitStatsExpansion (the full classic+expansion pipeline). Otherwise (classic item) it looks up the property's function code (fcode) in gaPropertyFuncTable and, if in range with a non-null handler, invokes that handler with the unit, the property row, its stat code and the passed magnitude/parameter args. Halts via ErrorManager if pSetsTxtF is null in the classic path. Mutates pUnit's stats; no return.
 // 1.14d mac: 0016b388
 // codegen-chosen: the property entry after the apply arguments; the parameter order sets ApplyRuneAndGemStats' register choice
-static void __stdcall sApplyPropertyToUnitStats(uint32_t nType, D2UnitStrc * pUnit2, D2UnitStrc * pUnit, void * pMagicAffixLine, uint32_t nPropIndex, uint32_t nGemModType, uint32_t bClearStat, D2SetsTxtFStrc * pSetsTxtF, int32_t nState, uint32_t dwStatListFlags, D2UnitStrc * pContextUnit) {
+static void __stdcall sApplyPropertyToUnitStats(uint32_t nType, UNIT * pUnit2, UNIT * pUnit, void * pMagicAffixLine, uint32_t nPropIndex, uint32_t nGemModType, uint32_t bClearStat, D2SetsTxtFStrc * pSetsTxtF, int32_t nState, uint32_t dwStatListFlags, UNIT * pContextUnit) {
     // Static local variables (originally global data)
     static D2PropertyFuncEntryStrc gaPropertyFuncTable[244] = {
     {
@@ -3370,7 +3370,7 @@ static __forceinline int SetBonusState(const D2SetItemsTxt* pSetItemLine, const 
 
 // Applies socketed-item / affix property modifiers onto a unit's stat list, dispatched by nType (property source: 0/2/5=3 props, 1=2 props from a magic affix via sGetPropertyFromAffix; 3=unique item's 12 sEntry props; 4=set item's sEntry props plus the 10 partial-set bonus entries from sEntryEx keyed by item version). For affix cases it loops over the affix's property list, stopping at a negative fcode, calling sApplyPropertyToUnitStats for each. pUnit is the item being applied; pUnit2 the affected owner unit. No return value.
 // 1.14d mac: 0016af95
-void __stdcall ApplyRuneAndGemStats(uint32_t nType, D2UnitStrc * pUnit2, D2UnitStrc * pUnit, D2MagicAffixTxt * pMagicAffixLine, uint32_t nGemModType, uint32_t bClearStat) {
+void __stdcall ApplyRuneAndGemStats(uint32_t nType, UNIT * pUnit2, UNIT * pUnit, D2MagicAffixTxt * pMagicAffixLine, uint32_t nGemModType, uint32_t bClearStat) {
     // Static local variables (originally global data)
     static int gnPropertyFunctionIndexByCode[7] = { 0x0, 0x0, 0xa5, 0xa6, 0xa7, 0xa8, 0xa9 }; D2_STATIC_GUARD(gnPropertyFunctionIndexByCode, "D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats::gnPropertyFunctionIndexByCode");
     static uint32_t gdwPropertyFunctionCountByVersion[7] = { 0x40, 0x40, 0x2040, 0x2040, 0x2040, 0x2040, 0x2040 }; D2_STATIC_GUARD(gdwPropertyFunctionCountByVersion, "D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats::gdwPropertyFunctionCountByVersion");
@@ -3434,7 +3434,7 @@ void __stdcall ApplyRuneAndGemStats(uint32_t nType, D2UnitStrc * pUnit2, D2UnitS
 }
 
 // 1.14d mac: 0016b692
-int __stdcall RollRunewordMostlikely(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, uint32_t dwUnused) {
+int __stdcall RollRunewordMostlikely(UNIT * pUnit, UNIT * pUnit2, uint32_t dwUnused) {
     D2RuneTableStrc* pRuneTable = Items::CalcRunewordByItem(pUnit);
     if (!pRuneTable) {
       return 0;
@@ -3463,7 +3463,7 @@ int __stdcall RollRunewordMostlikely(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, ui
 
 // Applies set-item partial and full set bonus properties to pUnit when equipping set item pUnit2 (nApplyFlags nonzero). Only acts on UNIT_ITEM of quality 5 (set). Resolves the item's SetItems/Sets txt lines, computes how many set pieces are equipped (GetEquippedSetItemsMask -> count via CountEquippedSetPieces), then iterates the set's partial-bonus property list up to that piece count and, if the full set is worn, its full-set property block, applying each valid property via sApplyPropertyToUnitStats(type 4). No return.
 // 1.14d mac: 0016b81f
-void __fastcall ApplySetBonuses(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t nApplyFlags) {
+void __fastcall ApplySetBonuses(UNIT * pUnit, UNIT * pUnit2, int32_t nApplyFlags) {
     if (!(nApplyFlags && (pUnit2 ? UnitGetType(pUnit2) : NUM_UNITTYPE) == UNIT_ITEM)) {
       return;
     }
@@ -3521,7 +3521,7 @@ void __fastcall ApplySetBonuses(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t
 
 // @sourcefile .\ITEMS\ItemMods.cpp
 // 1.14d mac: 0016bdbb
-void __stdcall ApplyRunewordProperties(D2UnitStrc * pUnit, D2SetsTxtFStrc * pProperty, int32_t bExpansion) {
+void __stdcall ApplyRunewordProperties(UNIT * pUnit, D2SetsTxtFStrc * pProperty, int32_t bExpansion) {
     if (!pUnit) {
       return;
     }
@@ -3540,11 +3540,11 @@ int GetPropertiesTxtCount() {
     return Items::sgptDataTable->nTxtPropertiesSize;
 }
 
-static void * keep_0065c5e0 = (0 ? (RollPropertyValueInline(*(D2UnitStrc * *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_0065c5e0 = (0 ? (RollPropertyValueInline(*(UNIT * *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_0065c6a0 = (0 ? (UniqueItemsGetModEntry(*(void * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 static void * keep_0065cca0 = (0 ? (IsEnhancedPercentStat(*(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_0065d1f0 = (0 ? (sPropertyFuncSimpleStatThunk1(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(D2UnitStrc * *)0, *(int32_t *)0, *(eD2UnitStat *)0, *(D2UnitStrc * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
-static void * keep_0065d2e0 = (0 ? (sPropertyFuncSimpleStatThunk2(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(D2UnitStrc * *)0, *(int32_t *)0, *(eD2UnitStat *)0, *(D2UnitStrc * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
+static void * keep_0065d1f0 = (0 ? (sPropertyFuncSimpleStatThunk1(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(UNIT * *)0, *(int32_t *)0, *(eD2UnitStat *)0, *(UNIT * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
+static void * keep_0065d2e0 = (0 ? (sPropertyFuncSimpleStatThunk2(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(UNIT * *)0, *(int32_t *)0, *(eD2UnitStat *)0, *(UNIT * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 static void * keep_0065e600 = (0 ? (CountEquippedSetPieces(*(uint32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::ITEMS::ItemMods

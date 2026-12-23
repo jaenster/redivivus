@@ -86,7 +86,7 @@ TEST_CASE("quests: A3Q7 Natalya spawns once until the Guardian is done") {
     // No Natalya yet: one 0x129 spawned at the init point; state 1 and her GUID kept; no map AI.
     A3Q7::InitFuncNatalyaStart(&tInit);
     CHECK(pBlock->nDarkWandererMapAiState == 1);
-    D2UnitStrc * pNatalya = D2Game::UNIT::SUnit::FindUnitFromTable(tPlayer.pGame, UNIT_MONSTER, pBlock->nDarkWandererGUID);
+    UNIT * pNatalya = D2Game::UNIT::SUnit::FindUnitFromTable(tPlayer.pGame, UNIT_MONSTER, pBlock->nDarkWandererGUID);
     REQUIRE(pNatalya != nullptr);
     CHECK(UnitGetClass(pNatalya) == 0x129);
     CHECK_FALSE(pBlock->bDrlgMapTaken);
@@ -260,7 +260,7 @@ TEST_CASE("quests: A3Q7 the portal timer opens Act IV and spawns red portals") {
     int nPortals = 0;
     for (uint32_t nGuid : D2GamePlayersTest::UnitGuids(tPlayer.pGame, UNIT_OBJECT)) {
         if (std::find(aObjects.begin(), aObjects.end(), nGuid) == aObjects.end()) {
-            D2UnitStrc * pObj = D2Game::UNIT::SUnit::FindUnitFromTable(tPlayer.pGame, UNIT_OBJECT, nGuid);
+            UNIT * pObj = D2Game::UNIT::SUnit::FindUnitFromTable(tPlayer.pGame, UNIT_OBJECT, nGuid);
             CHECK(UnitGetClass(pObj) == 0x83);
             nPortals++;
         }

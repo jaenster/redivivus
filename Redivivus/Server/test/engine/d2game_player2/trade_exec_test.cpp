@@ -24,7 +24,7 @@ constexpr int32_t kAcceptTrade = 4;
 constexpr int32_t kUnaccept = 7;
 constexpr int32_t kOfferGold = 8;
 
-D2UnitDataPlayerStrc * Data(D2UnitStrc * pPlayer) {
+D2UnitDataPlayerStrc * Data(UNIT * pPlayer) {
     return D2Common::Units::GetPlayerData(pPlayer);
 }
 
@@ -39,8 +39,8 @@ bool Has(const std::string & s, std::initializer_list<uint8_t> a) {
 struct Deal {
     Hero tA{0, "payer"};
     Hero tB{1, "payee"};
-    D2UnitStrc * A() { return tA.pPlayer; }
-    D2UnitStrc * B() { return tB.pPlayer; }
+    UNIT * A() { return tA.pPlayer; }
+    UNIT * B() { return tB.pPlayer; }
     bool Ok() const { return tA.pPlayer && tB.pPlayer; }
     void Flush() {
         D2Game::UNIT::ProcessInventoryUpdates(Town().pGame, A());
@@ -51,7 +51,7 @@ struct Deal {
         Trade::CheckIfCanStartTradeWithPlayer(Town().pGame, A(), B());
         Trade::ClickButton(Town().pGame, B(), kAcceptRequest, 0);
     }
-    void Click(D2UnitStrc * pPlayer, int32_t nButton, int32_t nValue = 0) {
+    void Click(UNIT * pPlayer, int32_t nButton, int32_t nValue = 0) {
         Flush();
         Trade::ClickButton(Town().pGame, pPlayer, nButton, nValue);
     }
@@ -135,7 +135,7 @@ TEST_CASE("d2game player: a trade the receiver has no room for is reset on accep
     for (int i = 0; i < 40; i++) {
         REQUIRE(GiveItem(t.B(), "rin", 0, 0, true, QUALITY_MAGIC) != nullptr);
     }
-    D2UnitStrc * pArmor = GiveItem(t.A(), "qui", 0, 0);
+    UNIT * pArmor = GiveItem(t.A(), "qui", 0, 0);
     REQUIRE(pArmor != nullptr);
     t.Open();
     uint32_t nResult = 0;
@@ -160,7 +160,7 @@ TEST_CASE("d2game player: accepting with a cursor item is refused and button 7 u
     ITEMS_TEST_REQUIRE_TOWN();
     Deal t;
     REQUIRE(t.Ok());
-    D2UnitStrc * pRing = GiveItem(t.A(), "rin", 0, 0, true, QUALITY_MAGIC);
+    UNIT * pRing = GiveItem(t.A(), "rin", 0, 0, true, QUALITY_MAGIC);
     REQUIRE(pRing != nullptr);
     t.Open();
     REQUIRE(Data(t.A())->dwTradeState == 3);

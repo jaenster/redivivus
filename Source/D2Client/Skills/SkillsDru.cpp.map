@@ -20,7 +20,7 @@
       ],
       "usedTypes": [
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eD2States",
         "eOverlayId",
@@ -65,7 +65,7 @@
       ],
       "usedTypes": [
         "D2SkillArgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eD2UnitType",
         "eMissilesId",
@@ -125,7 +125,7 @@
       ],
       "usedTypes": [
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eMissilesId",
         "int32_t"
@@ -164,7 +164,7 @@
       ],
       "usedTypes": [
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eMissilesId",
         "int32_t"
@@ -203,7 +203,7 @@
       ],
       "usedTypes": [
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eMissilesId",
         "int32_t"

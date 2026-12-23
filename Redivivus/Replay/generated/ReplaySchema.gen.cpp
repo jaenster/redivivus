@@ -36,7 +36,7 @@ constexpr FieldKind kScalar = FieldKind::Scalar, kPointer = FieldKind::Pointer, 
 struct RpPtr0 { ROOM * p; };
 struct RpPtr1 { D2ClientStrc * p; };
 struct RpPtr2 { D2RoomExStrc * p; };
-struct RpPtr3 { D2UnitStrc * p; };
+struct RpPtr3 { UNIT * p; };
 struct RpPtr4 { D2DrlgTileDataStrc * p; };
 
 using R0 = SGAMEDATA;
@@ -79,8 +79,8 @@ const F kFields0[] = {
     {"pObjectControl", RP_OFF(R0, pObjectControl), RP_SIZE(R0, pObjectControl) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 7, (uint32_t)sizeof(D2ObjectControlStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pQuestControl", RP_OFF(R0, pQuestControl), RP_SIZE(R0, pQuestControl) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 8, (uint32_t)sizeof(D2QuestControlStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pUnitNodes", RP_OFF(R0, pUnitNodes), RP_SIZE(R0, pUnitNodes) / 10, 10, {10, 0, 0}, kPointer, Label::Own, 9, (uint32_t)sizeof(D2UnitNodeStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"pUnitList", RP_OFF(R0, pUnitList), RP_SIZE(R0, pUnitList) / 640, 640, {5, 128, 0}, kPointer, Label::Own, 10, (uint32_t)sizeof(D2UnitStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"pWarpTileList", RP_OFF(R0, pWarpTileList), RP_SIZE(R0, pWarpTileList) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 10, (uint32_t)sizeof(D2UnitStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"pUnitList", RP_OFF(R0, pUnitList), RP_SIZE(R0, pUnitList) / 640, 640, {5, 128, 0}, kPointer, Label::Own, 10, (uint32_t)sizeof(UNIT), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"pWarpTileList", RP_OFF(R0, pWarpTileList), RP_SIZE(R0, pWarpTileList) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 10, (uint32_t)sizeof(UNIT), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"fUniqueSpawn", RP_OFF(R0, fUniqueSpawn), RP_SIZE(R0, fUniqueSpawn) / 128, 128, {128, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pNpcControl", RP_OFF(R0, pNpcControl), RP_SIZE(R0, pNpcControl) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 11, (uint32_t)sizeof(D2GameNpcControlStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pArenaCtrl", RP_OFF(R0, pArenaCtrl), RP_SIZE(R0, pArenaCtrl) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 12, (uint32_t)sizeof(D2ArenaControlStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
@@ -316,8 +316,8 @@ const F kFields9[] = {
 static_assert(sizeof(R9) == 16, "D2UnitNodeStrc: the i686 layout moved; regenerate the replay schema");
 #endif
 
-using R10 = D2UnitStrc;
-// 10: D2UnitStrc (i686 244, x86_64 352)
+using R10 = UNIT;
+// 10: UNIT (i686 244, x86_64 352)
 const F kFields10[] = {
     {"eType", RP_OFF(R10, eType), RP_SIZE(R10, eType) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nClassId", RP_OFF(R10, nClassId), RP_SIZE(R10, nClassId) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
@@ -367,13 +367,13 @@ const F kFields10[] = {
     {"pServerCmd", RP_OFF(R10, pServerCmd), RP_SIZE(R10, pServerCmd) / 1, 1, {0, 0, 0}, kSkip, Label::Client, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pTimerList", RP_OFF(R10, pTimerList), RP_SIZE(R10, pTimerList) / 1, 1, {0, 0, 0}, kPointer, Label::Link, 20, (uint32_t)sizeof(D2TimerStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pChangeNextUnit", RP_OFF(R10, pChangeNextUnit), RP_SIZE(R10, pChangeNextUnit) / 1, 1, {0, 0, 0}, kPointer, Label::Unit, 10, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"pListNext", RP_OFF(R10, pListNext), RP_SIZE(R10, pListNext) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 10, (uint32_t)sizeof(D2UnitStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"pListNext", RP_OFF(R10, pListNext), RP_SIZE(R10, pListNext) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 10, (uint32_t)sizeof(UNIT), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"ptRoomNext", RP_OFF(R10, ptRoomNext), RP_SIZE(R10, ptRoomNext) / 1, 1, {0, 0, 0}, kPointer, Label::Unit, 10, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pMsgFirst", RP_OFF(R10, pMsgFirst), RP_SIZE(R10, pMsgFirst) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 44, (uint32_t)sizeof(D2SUnitMsgStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pMsgLast", RP_OFF(R10, pMsgLast), RP_SIZE(R10, pMsgLast) / 1, 1, {0, 0, 0}, kPointer, Label::Link, 44, (uint32_t)sizeof(D2SUnitMsgStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
 };
 #if defined(_WIN32) && defined(__i386__)
-static_assert(sizeof(R10) == 244, "D2UnitStrc: the i686 layout moved; regenerate the replay schema");
+static_assert(sizeof(R10) == 244, "UNIT: the i686 layout moved; regenerate the replay schema");
 #endif
 
 using R11 = D2GameNpcControlStrc;
@@ -3598,9 +3598,9 @@ const F kFields191[] = {
 static_assert(sizeof(R191) == 12, "D2PetDataStrc: the i686 layout moved; regenerate the replay schema");
 #endif
 
-const UnionCase kCases0[] = {{0, 0, 0}, {1, 1, 1}, {2, 2, 2}, {3, 3, 3}, {4, 4, 4}};  // D2UnitStrc.pUnitData
-const UnionCase kCases1[] = {{0, 1, 1}, {1, 1, 1}, {3, 1, 1}, {2, 0, 0}, {4, 0, 0}, {5, 0, 0}};  // D2UnitStrc.pPath
-const UnionCase kCases2[] = {{0, 1, 1}, {1, 1, 1}, {2, 1, 1}, {3, 1, 1}, {4, 1, 1}, {5, 1, 1}};  // D2UnitStrc.uSideData
+const UnionCase kCases0[] = {{0, 0, 0}, {1, 1, 1}, {2, 2, 2}, {3, 3, 3}, {4, 4, 4}};  // UNIT.pUnitData
+const UnionCase kCases1[] = {{0, 1, 1}, {1, 1, 1}, {3, 1, 1}, {2, 0, 0}, {4, 0, 0}, {5, 0, 0}};  // UNIT.pPath
+const UnionCase kCases2[] = {{0, 1, 1}, {1, 1, 1}, {2, 1, 1}, {3, 1, 1}, {4, 1, 1}, {5, 1, 1}};  // UNIT.uSideData
 const UnionCase kCases3[] = {{0, 0, 0}, {1, 1, 1}, {2, 2, 2}, {3, 4, 4}, {4, 3, 3}};  // D2InactiveUnitRecordStrc.eAnimMode
 const UnionCase kCases4[] = {{1, 0, 0}, {2, 1, 1}, {3, 2, 2}, {4, 3, 3}, {5, 4, 4}, {6, 5, 5}, {7, 6, 6}, {8, 7, 7}, {9, 8, 8}, {10, 9, 9}, {11, 10, 10}, {12, 11, 11}, {13, 12, 12}, {26, 13, 13}, {27, 14, 14}, {14, 15, 15}, {15, 16, 16}, {16, 17, 17}, {17, 18, 18}, {18, 19, 19}, {19, 20, 20}, {20, 21, 21}, {28, 22, 22}, {22, 23, 23}, {23, 24, 24}, {24, 25, 25}, {31, 26, 26}, {32, 27, 27}, {33, 28, 28}, {34, 29, 29}, {35, 30, 30}, {36, 31, 31}};  // D2QuestDataStrc.pQuestSpecificData
 const UnionCase kCases5[] = {{35, 0, 0}, {153, 1, 1}, {154, 2, 2}, {158, 3, 3}, {161, 4, 4}, {163, 5, 5}, {164, 6, 6}, {165, 7, 7}, {171, 8, 8}};  // D2SUnitMsgStrc.uArgs
@@ -6029,7 +6029,7 @@ const RecordDesc kRecords[] = {
     {"D2ObjectControlStrc", (uint32_t)sizeof(D2ObjectControlStrc), kFields7, 5, (uint8_t)(0), kLayout32_7, 4372u},
     {"D2QuestControlStrc", (uint32_t)sizeof(D2QuestControlStrc), kFields8, 8, (uint8_t)(0), kLayout32_8, 36u},
     {"D2UnitNodeStrc", (uint32_t)sizeof(D2UnitNodeStrc), kFields9, 4, (uint8_t)(0), kLayout32_9, 16u},
-    {"D2UnitStrc", (uint32_t)sizeof(D2UnitStrc), kFields10, 52, (uint8_t)(0), kLayout32_10, 244u},
+    {"UNIT", (uint32_t)sizeof(UNIT), kFields10, 52, (uint8_t)(0), kLayout32_10, 244u},
     {"D2GameNpcControlStrc", (uint32_t)sizeof(D2GameNpcControlStrc), kFields11, 4, (uint8_t)(0), kLayout32_11, 20u},
     {"D2ArenaControlStrc", (uint32_t)sizeof(D2ArenaControlStrc), kFields12, 4, (uint8_t)(0), kLayout32_12, 16u},
     {"D2UnitPartyControl", (uint32_t)sizeof(D2UnitPartyControl), kFields13, 2, (uint8_t)(0), kLayout32_13, 8u},
@@ -6263,7 +6263,7 @@ uint32_t Expr(uint32_t nExpr, uint32_t nIndex, const void * pOwner) {
 }
 
 void UnitKey(const void * pUnit, uint32_t * pnType, uint32_t * pnGuid) {
-    const D2UnitStrc * p = (const D2UnitStrc *)pUnit;
+    const UNIT * p = (const UNIT *)pUnit;
     *pnType = (uint32_t)p->eType;
     *pnGuid = (uint32_t)p->dwId;
 }
@@ -6273,8 +6273,8 @@ void UnitKey(const void * pUnit, uint32_t * pnType, uint32_t * pnGuid) {
 const Schema & GeneratedSchema() {
     static const Schema s = {
         kRecords, 192, kRules, 11, kTxt, 8, 0, 10,
-        0xde646f16175e7523ull, HostTxtRange, UnitKey, Expr, kAssetKinds, 4,
-        0x964ea5f4b106de4cull};
+        0x56ab33510b8a5ee5ull, HostTxtRange, UnitKey, Expr, kAssetKinds, 4,
+        0x459f4212e63ca0beull};
     return s;
 }
 

@@ -30,11 +30,11 @@
 
 #ifndef RECON_FPTD_pfnUnitProximityTest
 #define RECON_FPTD_pfnUnitProximityTest
-typedef int32_t (__fastcall *pfnUnitProximityTest)(D2UnitStrc * pUnit, void * pCallbackParam);
+typedef int32_t (__fastcall *pfnUnitProximityTest)(UNIT * pUnit, void * pCallbackParam);
 #endif
 #ifndef RECON_FPTD_fpMissileSrvDoFuncData
 #define RECON_FPTD_fpMissileSrvDoFuncData
-typedef int (__fastcall *fpMissileSrvDoFuncData)(D2UnitStrc * pUnit, void * pContext);
+typedef int (__fastcall *fpMissileSrvDoFuncData)(UNIT * pUnit, void * pContext);
 #endif
 
 namespace D2Common::Collision {
@@ -66,7 +66,7 @@ ROOM * __fastcall DungeonFindRoomGame(ROOM * pRoom, int32_t nX, int32_t nY) {
 }
 
 // The two units' half sizes added, as the distance tests use it.
-static inline int32_t GetUnitsHalfSizeSum(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
+static inline int32_t GetUnitsHalfSizeSum(UNIT * pUnit, UNIT * pUnit2) {
     uint32_t nUnitSize = Units::GetUnitSizeX(pUnit);
     uint32_t nUnitHalfSize = nUnitSize / 2;
     uint32_t nUnit2Size = Units::GetUnitSizeX(pUnit2);
@@ -77,7 +77,7 @@ static inline int32_t GetUnitsHalfSizeSum(D2UnitStrc * pUnit, D2UnitStrc * pUnit
 
 // Computes the tile distance between two units, accounting for unit collision sizes. Reads each unit's X/Y position from its static path (objects/tiles) or dynamic path (movers). For small, close units (dx,dy<8 and both sizes<4) it indexes a precomputed table gnCollisionGridMaxNodes for an exact short-range distance (with a -1 adjustment when a size==3). Otherwise it falls back to an edge-to-edge estimate: subtracts half-sizes from the axis deltas and combines them (diagonal-weighted: larger axis + 2*smaller). Returns the distance in tiles; 0 when the table entry is negative.
 // 1.14d mac: 00193388
-int32_t __stdcall GetDistanceBetweenUnits(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
+int32_t __stdcall GetDistanceBetweenUnits(UNIT * pUnit, UNIT * pUnit2) {
     // Static local variables (originally global data)
     static int gnCollisionGridMaxNodes[64] = {
     -0x1,
@@ -187,7 +187,7 @@ int32_t __stdcall GetDistanceBetweenUnits(D2UnitStrc * pUnit, D2UnitStrc * pUnit
 
 // Returns an isometric-style distance between two units suitable for collision/range checks. Fetches X and Y world positions for both units (handling static-path objects vs dynamic-path units), subtracts half the sum of their X-sizes to get edge-to-edge gaps, clamps negatives to zero, then applies the D2 diagonal approximation (shorter_axis + 2*longer_axis) / 2.
 // 1.14d mac: 00193551
-int32_t __stdcall GetCollisionDistance(D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
+int32_t __stdcall GetCollisionDistance(UNIT * pUnit, UNIT * pTarget) {
     int32_t nDistX = Units::GetXPosFromDynamicPathUnitInline(pTarget) - Units::GetXPosFromDynamicPathUnitInline(pUnit);
     int32_t nAbsX = nDistX >= 0 ? nDistX : -nDistX;
     int32_t nDistY = Units::GetYPosFromDynamicPathUnitInline(pTarget) - Units::GetYPosFromDynamicPathUnitInline(pUnit);
@@ -217,7 +217,7 @@ static inline int32_t GetApproxDistance(int32_t nAbsX, int32_t nAbsY) {
 
 // Returns the Chebyshev-approximated distance from pUnit's current position (static or dynamic path) to the world tile coordinate (nX, nY). Uses the formula max(|dx|,|dy|) blended as (shorter + longer*2)/2. Handles objects/items (static path) vs. moving units (dynamic path).
 // 1.14d mac: 00193679
-int32_t __stdcall GetDistanceToXY(D2UnitStrc * pUnit, int32_t nX, int32_t nY) {
+int32_t __stdcall GetDistanceToXY(UNIT * pUnit, int32_t nX, int32_t nY) {
     int32_t nDistX = nX - Units::GetXPosFromDynamicPathUnitInline(pUnit);
     int32_t nAbsX = nDistX < 0 ? -nDistX : nDistX;
     int32_t nDistY = nY - Units::GetYPosFromDynamicPathUnitInline(pUnit);
@@ -234,7 +234,7 @@ int32_t __stdcall GetDistanceToXY(D2UnitStrc * pUnit, int32_t nX, int32_t nY) {
 
 // Returns 1 if pUnit's position is within nRange subtiles of the point (pnPosition[0], pnPosition[1]), using true squared Euclidean distance (|dx|²+|dy|² <= nRange²). Handles static vs. dynamic path units. pnPosition is a 2-element int array [targetX, targetY].
 // 1.14d mac: 00193723
-uint32_t __stdcall IsUnitInRange(D2UnitStrc * pUnit, int * pnPosition, int32_t nRange) {
+uint32_t __stdcall IsUnitInRange(UNIT * pUnit, int * pnPosition, int32_t nRange) {
     int32_t nDx;
     int32_t nDy;
     eD2UnitType eUnitType = UnitGetType(pUnit);
@@ -279,7 +279,7 @@ static BOOL sCoordIsInRoom(ROOM * pRoom, int32_t nX, int32_t nY, int32_t nSize) 
 }
 
 // Whether a unit can be hit by a proximity scan: living players and monsters, and every missile.
-static inline BOOL IsUnitTargetable(D2UnitStrc * pUnit) {
+static inline BOOL IsUnitTargetable(UNIT * pUnit) {
     switch (Units::GetTypeInline(pUnit)) {
       case UNIT_PLAYER:
         return UnitGetMode(pUnit) != eD2PlayerAnimMode_ns::Death && UnitGetMode(pUnit) != eD2PlayerAnimMode_ns::Dead;
@@ -299,7 +299,7 @@ static inline BOOL IsUnitTargetable(D2UnitStrc * pUnit) {
 // Collision/proximity scan (apparently unreferenced): finds the first unit adjacent to pUnit that satisfies a caller-supplied predicate. Bails unless pUnit's X-size is 1..3. Gets pUnit's room and dynamic-path X/Y, enumerates the adjacent-room list (DrlgRoomGetAdjacentRoomsList), and for each living player/monster or missile in a room near the point computes a size-pair-indexed range test (switch on unitSizeX*3 - 3 + candidateSizeX) between the two units' positions. A candidate in range other than pUnit is passed to pfnCallback with pCallbackParam, and returned if the callback returns nonzero. Returns NULL if none match.
 // codegen-chosen: a range flag per size pair, the position reads as forced-inline helpers, and the
 // box tests reading the scan point back through a volatile access, as the original reloads it
-static D2_FORCEINLINE int COLLISION_GetScanUnitX(D2UnitStrc * pUnit) {
+static D2_FORCEINLINE int COLLISION_GetScanUnitX(UNIT * pUnit) {
     const eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       return pUnit->pPath.pStaticPath->nPosX;
@@ -307,7 +307,7 @@ static D2_FORCEINLINE int COLLISION_GetScanUnitX(D2UnitStrc * pUnit) {
     return pUnit->pPath.pDynamicPath ? PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath) : 0;
 }
 
-static D2_FORCEINLINE int COLLISION_GetScanUnitY(D2UnitStrc * pUnit) {
+static D2_FORCEINLINE int COLLISION_GetScanUnitY(UNIT * pUnit) {
     const eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       return pUnit->pPath.pStaticPath->nPosY;
@@ -319,7 +319,7 @@ static D2_FORCEINLINE int COLLISION_ScanAbs(int n) {
     return n < 0 ? -n : n;
 }
 
-D2UnitStrc * __stdcall FindNearbyUnitByCallback(D2UnitStrc * pUnit, pfnUnitProximityTest pfnCallback, void * pCallbackParam) {
+UNIT * __stdcall FindNearbyUnitByCallback(UNIT * pUnit, pfnUnitProximityTest pfnCallback, void * pCallbackParam) {
     const int nUnitSizeX = Units::GetUnitSizeX(pUnit);
     if (nUnitSizeX < 1 || nUnitSizeX > 3) {
       return nullptr;
@@ -341,7 +341,7 @@ D2UnitStrc * __stdcall FindNearbyUnitByCallback(D2UnitStrc * pUnit, pfnUnitProxi
         continue;
       }
 
-      for (D2UnitStrc* pCandidate = ppAdjacentRooms[nRoom]->pUnitList; pCandidate; pCandidate = pCandidate->ptRoomNext) {
+      for (UNIT* pCandidate = ppAdjacentRooms[nRoom]->pUnitList; pCandidate; pCandidate = pCandidate->ptRoomNext) {
         if (!IsUnitTargetable(pCandidate)) {
           continue;
         }
@@ -426,7 +426,7 @@ D2UnitStrc * __stdcall FindNearbyUnitByCallback(D2UnitStrc * pUnit, pfnUnitProxi
 }
 
 // Scans units near (nX,nY) within a footprint (nWidth 1..3) and invokes a per-unit callback, returning the first unit for which it returns nonzero. Gets the adjacent-room list for pRoom, and for each room whose bounds contain the point iterates its unit list (offset 0x1d). Skips dead/dying players and dead/kicking monsters; only players, monsters and missiles are considered. Computes each candidate's coords (dynamic or static path by unit type), clamps its size to 1..3, and uses a (size,width)-indexed distance test (exact tile, manhattan radius, or bounding box) to decide overlap. On overlap calls pSrvDoFuncData(pUnit, pGame); first nonzero result returns that unit. Returns NULL if none. Used server-side for missile/collision hit detection over an area.
-D2UnitStrc * __stdcall CallCollisionFunc(ROOM * pRoom, int32_t nX, int32_t nY, fpMissileSrvDoFuncData pfnFilter, void * pContext, int32_t nWidth) {
+UNIT * __stdcall CallCollisionFunc(ROOM * pRoom, int32_t nX, int32_t nY, fpMissileSrvDoFuncData pfnFilter, void * pContext, int32_t nWidth) {
     if (!pRoom) {
       return nullptr;
     }
@@ -444,7 +444,7 @@ D2UnitStrc * __stdcall CallCollisionFunc(ROOM * pRoom, int32_t nX, int32_t nY, f
         continue;
       }
 
-      for (D2UnitStrc* pUnit = ppAdjRooms[nRoom]->pUnitList; pUnit; pUnit = pUnit->ptRoomNext) {
+      for (UNIT* pUnit = ppAdjRooms[nRoom]->pUnitList; pUnit; pUnit = pUnit->ptRoomNext) {
         if (IsUnitTargetable(pUnit)) {
           int32_t nUnitSize = Units::GetUnitSizeX(pUnit);
           if (nUnitSize >= 3) {
@@ -523,6 +523,6 @@ uint32_t Unknown1() {
     return 0;
 }
 
-static void * keep_006419a0 = (0 ? (IsUnitTargetable(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
+static void * keep_006419a0 = (0 ? (IsUnitTargetable(*(UNIT * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::Collision

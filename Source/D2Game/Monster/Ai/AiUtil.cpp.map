@@ -40,7 +40,7 @@
         "GetUnitSizeX"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitType",
         "int32_t"
       ],
@@ -73,7 +73,7 @@
         "GetUnitSizeX"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitType",
         "int32_t",
         "uint32_t"
@@ -110,7 +110,7 @@
         "GetYPos"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitType",
         "int32_t"
       ],
@@ -150,7 +150,7 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -189,7 +189,7 @@
         "TestCollisionByCoordinates"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitType",
         "int32_t",
         "uint32_t",
@@ -222,7 +222,7 @@
         "CheckForModeZeroDeath"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "a0039c0a",
       "paramStorage": [
@@ -250,7 +250,7 @@
       ],
       "usedTypes": [
         "D2AiNearbyAllyScanStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -290,7 +290,7 @@
         "GetDistance"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -329,7 +329,7 @@
         "GetThreatLevel"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "73d217bc",
@@ -363,7 +363,7 @@
       ],
       "usedTypes": [
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -399,7 +399,7 @@
         "CheckIfCanAttackTarget"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -448,7 +448,7 @@
         "D2AiGeneralStrc",
         "D2AiThreatScanStrc",
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -492,7 +492,7 @@
       ],
       "usedTypes": [
         "D2MonsterAiParameterStruct",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -536,7 +536,7 @@
       ],
       "usedTypes": [
         "D2MonsterAiParameterStruct",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -580,7 +580,7 @@
       ],
       "usedTypes": [
         "D2MonsterAiParameterStruct",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -622,7 +622,7 @@
       ],
       "usedTypes": [
         "D2MonsterAiParameterStruct",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -664,7 +664,7 @@
       ],
       "usedTypes": [
         "D2AiCorpseScanStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -705,7 +705,7 @@
       ],
       "usedTypes": [
         "D2AiClassCountScanStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -749,7 +749,7 @@
         "D2MonsterAiParameterStruct",
         "ROOM",
         "ROOM *",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "fpMonsterAiForEach",
         "uint32_t",
@@ -793,7 +793,7 @@
       ],
       "usedTypes": [
         "D2MonsterAiParameterStruct",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "fpMonsterAiForEach",
         "uint32_t",
@@ -840,7 +840,7 @@
         "D2MonsterAiParameterStruct",
         "ROOM",
         "ROOM *",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "fpMonsterAiForEach",
         "uint32_t",
@@ -881,7 +881,7 @@
       ],
       "usedTypes": [
         "D2MinionForEachCtx",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "bcf613a4",
       "paramStorage": [
@@ -917,7 +917,7 @@
       "usedTypes": [
         "D2MinionForEachCtx",
         "D2MonsterAiParameterStruct",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "fpMonsterAiForEach",
         "uint32_t",
@@ -962,7 +962,7 @@
       ],
       "usedTypes": [
         "D2MonsterAiParameterStruct",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "fpMonsterAiForEach",
         "int32_t",
@@ -1009,7 +1009,7 @@
         "GetDistance"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -1111,7 +1111,7 @@
       ],
       "usedTypes": [
         "D2AiGeneralStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "13cf9981",
       "paramStorage": [
@@ -1140,7 +1140,7 @@
         "GetCurrentLifePercentageThunk"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "692004be",
@@ -1166,7 +1166,7 @@
         "TestCollisionWithUnit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "70af6c7f",
@@ -1196,7 +1196,7 @@
         "GetAiState"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "cdf387a0",
       "paramStorage": [
@@ -1220,7 +1220,7 @@
         "HasSkillInSlots"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "6fff4d4a",
@@ -1250,7 +1250,7 @@
       ],
       "usedTypes": [
         "D2AiGeneralStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "ab95816f",
       "paramStorage": [
@@ -1285,7 +1285,7 @@
       ],
       "usedTypes": [
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitType",
         "int32_t",
         "uint32_t"
@@ -1335,7 +1335,7 @@
         "CanSwitchAi"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -1378,8 +1378,8 @@
       "usedTypes": [
         "D2DynamicPathStrc",
         "D2MonsterAiParameterStruct",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -1439,8 +1439,8 @@
       "usedTypes": [
         "D2MonsterAiParameterStruct",
         "ROOM",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "SGAMEDATA",
         "eD2UnitType",
         "int32_t",
@@ -1510,7 +1510,7 @@
         "D2MonStatsTxt",
         "ROOM",
         "D2UnitNodeStrc",
-        "D2UnitStrc",
+        "UNIT",
         "MONSTERAI_FindBestTarget_Slotm",
         "SGAMEDATA",
         "eAct",
@@ -1562,7 +1562,7 @@
       ],
       "usedTypes": [
         "D2MonsterAiParameterStruct",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -1614,7 +1614,7 @@
       "usedTypes": [
         "D2AiGeneralStrc",
         "D2StateExArgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"

@@ -20,11 +20,11 @@ namespace msg4_net {
 
 namespace PlayerMsg = D2Game::PLAYER::PlayerMsg;
 
-uint16_t X(D2UnitStrc * p) {
+uint16_t X(UNIT * p) {
     return (uint16_t)D2Common::Units::GetXPosFromDynamicPathUnit(p);
 }
 
-uint16_t Y(D2UnitStrc * p) {
+uint16_t Y(UNIT * p) {
     return (uint16_t)D2Common::Units::GetYPosFromDynamicPathUnit(p);
 }
 
@@ -155,7 +155,7 @@ TEST_CASE("msg4: the vitals sync picks its packet by what changed against the cl
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tA(5, "Msg4Vitals");
     REQUIRE(tA.Ok());
-    D2UnitStrc * pUnit = tA.pUnit;
+    UNIT * pUnit = tA.pUnit;
     D2PlayerBasicsData * pBasics = D2Game::GAME::Clients::GetPlayerBasicsData(tA.pClient);
     REQUIRE(pBasics != nullptr);
     CHECK(PlayerMsg::SendLifeManaStaminaLocationUpdate(nullptr, pUnit, 1) == 0);

@@ -22,7 +22,7 @@ using namespace d2game_units;
 
 namespace {
 
-typedef BOOL(__fastcall * SummonFn)(::SGAMEDATA *, D2UnitStrc *, eD2Skills, int32_t);
+typedef BOOL(__fastcall * SummonFn)(::SGAMEDATA *, UNIT *, eD2Skills, int32_t);
 
 struct Summon {
     int nSkill;       // skills.txt row
@@ -55,9 +55,9 @@ D2SkillsTxt * SkillTxt(int nSkill) {
 }
 
 // The monsters owned by pOwner, as the AI's owner record names them.
-std::vector<D2UnitStrc *> PetsOf(D2UnitStrc * pOwner) {
-    std::vector<D2UnitStrc *> tPets;
-    for (D2UnitStrc * p : UnitsOfType(UNIT_MONSTER)) {
+std::vector<UNIT *> PetsOf(UNIT * pOwner) {
+    std::vector<UNIT *> tPets;
+    for (UNIT * p : UnitsOfType(UNIT_MONSTER)) {
         if (D2Game::Ai::AiGeneral::GetOwnerUnit(p) == pOwner) {
             tPets.push_back(p);
         }
@@ -65,11 +65,11 @@ std::vector<D2UnitStrc *> PetsOf(D2UnitStrc * pOwner) {
     return tPets;
 }
 
-D2UnitStrc * FindMonsterOrNull(uint32_t nGuid) {
+UNIT * FindMonsterOrNull(uint32_t nGuid) {
     return D2Game::UNIT::SUnit::FindUnitFromTable(GetWorld()->pGame, UNIT_MONSTER, nGuid);
 }
 
-int Distance(D2UnitStrc * a, D2UnitStrc * b) {
+int Distance(UNIT * a, UNIT * b) {
     const POINT ta = Coords(a);
     const POINT tb = Coords(b);
     const int dx = ta.x > tb.x ? ta.x - tb.x : tb.x - ta.x;
@@ -79,13 +79,13 @@ int Distance(D2UnitStrc * a, D2UnitStrc * b) {
 
 // The skill at nLevel in the caster's skill list, as a character who learnt it has it: the summons'
 // stats and lifetimes read the owner's level of their skill (skills.txt calc columns).
-void Learn(D2UnitStrc * pPlayer, int nSkill, int nLevel) {
+void Learn(UNIT * pPlayer, int nSkill, int nLevel) {
     D2Common::Skills::AddSkill(pPlayer, (eD2Skills)nSkill, nLevel, 0, (char *)__FILE__, __LINE__);
 }
 
 // Points the player's skill cursor (its path's SP1, which GetTargetOrCursorPos reads without a
 // target unit) nDx tiles east of it, where CreateSummon places the pet.
-void AimAt(D2UnitStrc * pPlayer, int nDx) {
+void AimAt(UNIT * pPlayer, int nDx) {
     const POINT t = Coords(pPlayer);
     D2Common::PATH::DynamicPath::SetSP1(pPlayer->pPath.pDynamicPath, t.x + nDx, t.y);
 }
@@ -99,15 +99,15 @@ TEST_CASE("monai: each summon skill makes its skills.txt monster as the caster's
     REQUIRE(tArena.Ok());
     for (const Summon & t : kSummons) {
         CAPTURE(t.nSkill);
-        const std::vector<D2UnitStrc *> tBefore = PetsOf(tArena.Player());
+        const std::vector<UNIT *> tBefore = PetsOf(tArena.Player());
         ResetSeed(0x8000 + t.nSkill);
         AimAt(tArena.Player(), 2);
         Learn(tArena.Player(), t.nSkill, 5);
         CHECK(t.pfnDo(GetWorld()->pGame, tArena.Player(), (eD2Skills)t.nSkill, 5) != 0);
-        std::vector<D2UnitStrc *> tNew;
-        for (D2UnitStrc * p : PetsOf(tArena.Player())) {
+        std::vector<UNIT *> tNew;
+        for (UNIT * p : PetsOf(tArena.Player())) {
             bool bOld = false;
-            for (D2UnitStrc * q : tBefore) {
+            for (UNIT * q : tBefore) {
                 bOld = bOld || p == q;
             }
             if (!bOld) {
@@ -130,13 +130,13 @@ std::vector<uint32_t> SummonAll(Arena & tArena, bool bFightersOnly) {
         if (bFightersOnly && !t.bFighter) {
             continue;
         }
-        const std::vector<D2UnitStrc *> tBefore = PetsOf(tArena.Player());
+        const std::vector<UNIT *> tBefore = PetsOf(tArena.Player());
         AimAt(tArena.Player(), 2);
         Learn(tArena.Player(), t.nSkill, 8);
         t.pfnDo(GetWorld()->pGame, tArena.Player(), (eD2Skills)t.nSkill, 8);
-        for (D2UnitStrc * p : PetsOf(tArena.Player())) {
+        for (UNIT * p : PetsOf(tArena.Player())) {
             bool bOld = false;
-            for (D2UnitStrc * q : tBefore) {
+            for (UNIT * q : tBefore) {
                 bOld = bOld || p == q;
             }
             if (!bOld) {
@@ -149,7 +149,7 @@ std::vector<uint32_t> SummonAll(Arena & tArena, bool bFightersOnly) {
 
 }  // namespace
 
-bool Alive(D2UnitStrc * p) {
+bool Alive(UNIT * p) {
     const uint32_t eMode = p->eAnimMode.eMonsterMode;
     return eMode != eD2MonsterAnimMode_ns::Death && eMode != eD2MonsterAnimMode_ns::Dead;
 }
@@ -166,16 +166,16 @@ TEST_CASE("monai: a second summon of a one-pet type replaces the first") {
     Learn(tArena.Player(), 75, 3);
     Learn(tArena.Player(), 94, 3);
     REQUIRE(D2Game::SKILLS::SkillNec::SrvDoFuncSummonGolem(GetWorld()->pGame, tArena.Player(), (eD2Skills)75, 3));
-    std::vector<D2UnitStrc *> tPets = PetsOf(tArena.Player());
+    std::vector<UNIT *> tPets = PetsOf(tArena.Player());
     REQUIRE(tPets.size() == 1);
     const uint32_t nClay = tPets[0]->dwId;
     CHECK(Alive(tPets[0]));
     AimAt(tArena.Player(), -2);
     REQUIRE(D2Game::SKILLS::SkillNec::SrvDoFuncSummonGolem(GetWorld()->pGame, tArena.Player(), (eD2Skills)94, 3));
-    D2UnitStrc * pClay = FindMonsterOrNull(nClay);
+    UNIT * pClay = FindMonsterOrNull(nClay);
     CHECK((!pClay || !Alive(pClay)));
     int nLive = 0;
-    for (D2UnitStrc * p : PetsOf(tArena.Player())) {
+    for (UNIT * p : PetsOf(tArena.Player())) {
         if (Alive(p)) {
             nLive++;
             CHECK(p->nClassId == (int)SkillTxt(94)->summon);
@@ -196,7 +196,7 @@ TEST_CASE("monai: summons left behind walk back to their owner") {
     std::vector<uint32_t> tMoved;
     std::vector<int> tStart;
     for (uint32_t n : tGuids) {
-        D2UnitStrc * p = FindMonsterOrNull(n);
+        UNIT * p = FindMonsterOrNull(n);
         if (!p || !Alive(p)) {
             continue;
         }
@@ -217,7 +217,7 @@ TEST_CASE("monai: summons left behind walk back to their owner") {
     for (int i = 0; i < 300; i++) {
         tArena.Run(1);
         for (size_t k = 0; k < tMoved.size(); k++) {
-            D2UnitStrc * p = FindMonsterOrNull(tMoved[k]);
+            UNIT * p = FindMonsterOrNull(tMoved[k]);
             const int d = p ? Distance(p, tArena.Player()) : tNearest[k];
             tNearest[k] = d < tNearest[k] ? d : tNearest[k];
         }
@@ -228,7 +228,7 @@ TEST_CASE("monai: summons left behind walk back to their owner") {
     int nChecked = 0;
     int nBack = 0;
     for (size_t i = 0; i < tMoved.size(); i++) {
-        D2UnitStrc * p = FindMonsterOrNull(tMoved[i]);
+        UNIT * p = FindMonsterOrNull(tMoved[i]);
         REQUIRE(p != nullptr);
         CAPTURE(p->nClassId);
         CHECK(tStart[i] > 16);
@@ -269,7 +269,7 @@ TEST_CASE("monai: each fighting summon attacks a hostile monster beside its owne
         REQUIRE(t.pfnDo(GetWorld()->pGame, tArena.Player(), (eD2Skills)t.nSkill, 10));
         const POINT tAt = Coords(tArena.Player());
         // monstats.txt row 2, zombie1: a slow melee monster of the Blood Moor.
-        D2UnitStrc * pFoe = D2Game::Monsters::Spawn::SpawnMonster(GetWorld()->pGame, pRoom, 2, tAt.x - 3, tAt.y, 1);
+        UNIT * pFoe = D2Game::Monsters::Spawn::SpawnMonster(GetWorld()->pGame, pRoom, 2, tAt.x - 3, tAt.y, 1);
         REQUIRE(pFoe != nullptr);
         MakeSturdy(pFoe);
         // Units without a parent seed draw theirs from gnSeedCounter (GetTickCount at start): seed
@@ -281,17 +281,17 @@ TEST_CASE("monai: each fighting summon attacks a hostile monster beside its owne
         D2Common::Stats::StatsEx::SetUnitStat(pFoe, UNITSTAT_armorclass, 0, 0);
         D2Common::Seed::InitSeedParam666(&tArena.Player()->sSeed, (int32_t)(0x8700 + t.nSkill));
         D2Common::Seed::InitSeedParam666(&pFoe->sSeed, (int32_t)(0x8800 + t.nSkill));
-        for (D2UnitStrc * p : PetsOf(tArena.Player())) {
+        for (UNIT * p : PetsOf(tArena.Player())) {
             D2Common::Seed::InitSeedParam666(&p->sSeed, (int32_t)(0x8900 + t.nSkill));
         }
         const uint32_t nFoe = pFoe->dwId;
         int nLost = 0;
         for (int i = 0; i < 400; i++) {
             tArena.Run(1);
-            for (D2UnitStrc * p : PetsOf(tArena.Player())) {
+            for (UNIT * p : PetsOf(tArena.Player())) {
                 MakeSturdy(p);
             }
-            D2UnitStrc * p = FindMonsterOrNull(nFoe);
+            UNIT * p = FindMonsterOrNull(nFoe);
             REQUIRE(p != nullptr);
             nLost += kSturdyHp - Stat(p, UNITSTAT_hitpoints);
             MakeSturdy(p);
@@ -320,7 +320,7 @@ TEST_CASE("monai: each assassin trap set beside a hostile monster damages it") {
         REQUIRE(tArena.Ok());
         ResetSeed(0x8300 + t.nSkill);
         const POINT tAt = Coords(tArena.Player());
-        D2UnitStrc * pFoe = D2Game::Monsters::Spawn::SpawnMonster(GetWorld()->pGame, D2Common::Units::UnitGetRoom(tArena.Player()), 2, tAt.x + 4, tAt.y, 1);
+        UNIT * pFoe = D2Game::Monsters::Spawn::SpawnMonster(GetWorld()->pGame, D2Common::Units::UnitGetRoom(tArena.Player()), 2, tAt.x + 4, tAt.y, 1);
         REQUIRE(pFoe != nullptr);
         MakeSturdy(pFoe);
         const uint32_t nFoe = pFoe->dwId;
@@ -333,13 +333,13 @@ TEST_CASE("monai: each assassin trap set beside a hostile monster damages it") {
         // (SUnit.cpp InitUnitSeed), so the trap's rolls would differ per run: seed the units fixed.
         D2Common::Seed::InitSeedParam666(&tArena.Player()->sSeed, (int32_t)(0x8400 + t.nSkill));
         D2Common::Seed::InitSeedParam666(&pFoe->sSeed, (int32_t)(0x8500 + t.nSkill));
-        for (D2UnitStrc * p : PetsOf(tArena.Player())) {
+        for (UNIT * p : PetsOf(tArena.Player())) {
             D2Common::Seed::InitSeedParam666(&p->sSeed, (int32_t)(0x8600 + t.nSkill));
         }
         int nLost = 0;
         for (int i = 0; i < 250; i++) {
             tArena.Run(1);
-            D2UnitStrc * p = FindMonsterOrNull(nFoe);
+            UNIT * p = FindMonsterOrNull(nFoe);
             REQUIRE(p != nullptr);
             nLost += kSturdyHp - Stat(p, UNITSTAT_hitpoints);
             MakeSturdy(p);

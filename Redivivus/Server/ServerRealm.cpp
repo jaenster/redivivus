@@ -591,7 +591,7 @@ static void AreaName(uint32_t nArea, char * szOut, size_t nCap) {
 }
 
 // The engine's chat hook (Server.h): a player's line, before anyone hears it.
-static int32_t __fastcall Chat(::SGAMEDATA * pGame, D2UnitStrc * pUnit, const char * szText, const char * szWhisperTo) {
+static int32_t __fastcall Chat(::SGAMEDATA * pGame, UNIT * pUnit, const char * szText, const char * szWhisperTo) {
     const rd_realm_callbacks & r = Realm();
     D2ClientStrc * pClient = r.on_player_chat ? D2Game::UNIT::SUnit::UnitGetClient(pUnit, (char *)__FILE__, __LINE__) : nullptr;
     if (!pClient) {

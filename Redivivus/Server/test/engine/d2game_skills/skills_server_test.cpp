@@ -20,11 +20,11 @@ constexpr int kQuillRat = 63;  // quillrat1: an animal
 constexpr int kFireBolt = 36;
 constexpr int kWarmth = 37;
 
-void SetStat(D2UnitStrc * pUnit, eD2UnitStat eStat, int32_t nValue) {
+void SetStat(UNIT * pUnit, eD2UnitStat eStat, int32_t nValue) {
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, eStat, nValue, 0);
 }
 
-int BaseLevel(D2UnitStrc * pUnit, int nSkill) {
+int BaseLevel(UNIT * pUnit, int nSkill) {
     D2SkillStrc * pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, (eD2Skills)nSkill, -1);
     return pSkill ? D2Common::Skills::GetSkillLevel(pUnit, pSkill, 0) : 0;
 }
@@ -36,11 +36,11 @@ TEST_CASE("skills: CheckTargetFlags filters by unit type, life, undead and town"
     FieldPlayer tPlayer(0, "SkillFlags");
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.Unit();
-    D2UnitStrc * pSkeleton = SpawnNear(pUnit, kSkeleton, 3, 0);
-    D2UnitStrc * pRat = SpawnNear(pUnit, kQuillRat, 0, 3);
-    D2UnitStrc * pCorpse = SpawnCorpse(pUnit, pUnit, kQuillRat, -3, 0);
-    D2UnitStrc * pItem = DropNear(pUnit, "hax", 0, -3);
+    UNIT * pUnit = tPlayer.Unit();
+    UNIT * pSkeleton = SpawnNear(pUnit, kSkeleton, 3, 0);
+    UNIT * pRat = SpawnNear(pUnit, kQuillRat, 0, 3);
+    UNIT * pCorpse = SpawnCorpse(pUnit, pUnit, kQuillRat, -3, 0);
+    UNIT * pItem = DropNear(pUnit, "hax", 0, -3);
     REQUIRE(pSkeleton != nullptr);
     REQUIRE(pRat != nullptr);
     REQUIRE(pCorpse != nullptr);
@@ -72,9 +72,9 @@ TEST_CASE("skills: CheckTargetFlags filters by reach, the hit state, allies and 
     FieldPlayer tPlayer(0, "SkillFlags2");
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.Unit();
-    D2UnitStrc * pNear = SpawnNear(pUnit, kSkeleton, 1, 0);
-    D2UnitStrc * pFar = SpawnNear(pUnit, kSkeleton, 12, 0);
+    UNIT * pUnit = tPlayer.Unit();
+    UNIT * pNear = SpawnNear(pUnit, kSkeleton, 1, 0);
+    UNIT * pFar = SpawnNear(pUnit, kSkeleton, 12, 0);
     REQUIRE(pNear != nullptr);
     REQUIRE(pFar != nullptr);
     D2Game::UNIT::SUnit::RelocateUnit(Game(), pUnit, D2Common::Units::UnitGetRoom(pNear), X(pNear) - 1, Y(pNear), 1, 0);
@@ -109,7 +109,7 @@ TEST_CASE("skills: CheckTargetFlags filters by reach, the hit state, allies and 
     tArg.nUnitY = Y(pFar);
     tArg.eSkillNo = (eD2Skills)kFireBolt;
     tArg.nSkillLevel = 1;
-    D2UnitStrc * pMissile = D2Game::MISSILES::Missiles::CreatingMissile(Game(), &tArg);
+    UNIT * pMissile = D2Game::MISSILES::Missiles::CreatingMissile(Game(), &tArg);
     REQUIRE(pMissile != nullptr);
     CHECK(SkSrv::CheckTargetFlags(pMissile, pNear, 2 | 0x8000) == 1);
     CHECK(SkSrv::CheckTargetFlags(pMissile, pUnit, 1 | 0x8000) == 0);
@@ -123,7 +123,7 @@ TEST_CASE("skills: a skill point buys one skill level and a reset refunds every 
     SKILLS_TEST_REQUIRE_WORLD();
     D2GamePlayersTest::TestPlayer tPlayer(1, "SkillPoints");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     REQUIRE(BaseLevel(pUnit, kFireBolt) == 0);
     // A level costs one point (skills.txt skpoints is empty for every class skill: AllocSkillPoint's
     // default cost of 1).
@@ -157,7 +157,7 @@ TEST_CASE("skills: DeductManaCost takes the cost from a player who has it and sp
     FieldPlayer tPlayer(1, "SkillMana");
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.Unit();
+    UNIT * pUnit = tPlayer.Unit();
     SetStat(pUnit, UNITSTAT_maxmana, 100 << 8);
     SetStat(pUnit, UNITSTAT_mana, 10 << 8);
     CHECK(SkSrv::DeductManaCost(pUnit, 4 << 8));
@@ -167,7 +167,7 @@ TEST_CASE("skills: DeductManaCost takes the cost from a player who has it and sp
     CHECK(SkSrv::DeductManaCost(pUnit, 6 << 8));
     CHECK(Stat(pUnit, UNITSTAT_mana) == 0);
     // Anything but a player always pays.
-    D2UnitStrc * pSkeleton = SpawnNear(pUnit, kSkeleton, 3, 0);
+    UNIT * pSkeleton = SpawnNear(pUnit, kSkeleton, 3, 0);
     REQUIRE(pSkeleton != nullptr);
     CHECK(SkSrv::DeductManaCost(pSkeleton, 1000 << 8));
     CHECK(SkSrv::DeductManaCost(nullptr, 1));
@@ -179,8 +179,8 @@ TEST_CASE("skills: ApplyStunState stuns a plain monster and leaves a player alon
     FieldPlayer tPlayer(4, "SkillStun");
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.Unit();
-    D2UnitStrc * pSkeleton = SpawnNear(pUnit, kSkeleton, 2, 0);
+    UNIT * pUnit = tPlayer.Unit();
+    UNIT * pSkeleton = SpawnNear(pUnit, kSkeleton, 2, 0);
     REQUIRE(pSkeleton != nullptr);
     // ApplyStunState: a monster that is no boss gets STATE_stunned for 100 frames and is put in
     // Neutral (mode 1).
@@ -198,12 +198,12 @@ TEST_CASE("skills: DropItemByCode drops an item of the code beside the unit") {
     FieldPlayer tPlayer(4, "SkillDrop");
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.Unit();
+    UNIT * pUnit = tPlayer.Unit();
     // The code as the game packs it: four characters, little-endian ("hp1 ").
     const uint32_t nCode = (uint32_t)'h' | ((uint32_t)'p' << 8) | ((uint32_t)'1' << 16) | ((uint32_t)' ' << 24);
     int nClass = -1;
     REQUIRE(D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(nCode, &nClass) != nullptr);
-    D2UnitStrc * pItem = SkSrv::DropItemByCode(Game(), pUnit, nCode, QUALITY_NORMAL);
+    UNIT * pItem = SkSrv::DropItemByCode(Game(), pUnit, nCode, QUALITY_NORMAL);
     REQUIRE(pItem != nullptr);
     CHECK(pItem->eType == UNIT_ITEM);
     CHECK((int)pItem->nClassId == nClass);
@@ -215,8 +215,8 @@ TEST_CASE("skills: a skill cast from an item's charges spends one charge instead
     SKILLS_TEST_REQUIRE_WORLD();
     FieldPlayer tPlayer(1, "SkillCharges");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.Unit();
-    D2UnitStrc * pWand = d2game_items::NewItem("wnd");
+    UNIT * pUnit = tPlayer.Unit();
+    UNIT * pWand = d2game_items::NewItem("wnd");
     REQUIRE(pWand != nullptr);
     // The charged-skill stat (204) sits on an item-mod list (flag 0x40, where FindChargedSkill looks),
     // layer level | skill << nChargedSkillLevelBits (6), value charges | max << 8: 3 of 5 at level 4.
@@ -251,9 +251,9 @@ TEST_CASE("skills: under Blood Mana a player pays mana costs with life") {
     FieldPlayer tPlayer(1, "SkillBloodMana");
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.Unit();
+    UNIT * pUnit = tPlayer.Unit();
     const std::vector<bool> aBefore = States(pUnit);
-    D2UnitStrc * pCaster = SpawnNear(pUnit, kSkeleton, 3, 0);
+    UNIT * pCaster = SpawnNear(pUnit, kSkeleton, 3, 0);
     REQUIRE(pCaster != nullptr);
     // skills.txt Blood Mana (310): a monster curse, auratargetstate blood_mana, Param5 = 40 (the
     // life under which the curse lifts).

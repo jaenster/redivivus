@@ -58,7 +58,7 @@ D2InactiveUnitListStrc * InactiveNode(::SGAMEDATA * pGame, int nAct, int32_t nX,
 
 int32_t MonstersOfClassIn(ROOM * pRoom, int32_t nClass) {
     int32_t n = 0;
-    for (D2UnitStrc * p = pRoom->pUnitList; p; p = p->ptRoomNext) {
+    for (UNIT * p = pRoom->pUnitList; p; p = p->ptRoomNext) {
         n += UnitGetType(p) == UNIT_MONSTER && (int32_t)p->nClassId == nClass;
     }
     return n;
@@ -158,7 +158,7 @@ TEST_CASE("harness: FrameScope reaches FreeIdleRooms and the inactive-unit respa
         CHECK((pRoom->eFlags & 1) == 1);
         // A Fallen (monstats 19, Act I) the room will hold when it goes idle.
         constexpr int32_t kFallen = 19;
-        D2UnitStrc * pMonster = D2Game::Monsters::Spawn::SpawnMonster(pGame, pRoom, kFallen, nX, nY, 1);
+        UNIT * pMonster = D2Game::Monsters::Spawn::SpawnMonster(pGame, pRoom, kFallen, nX, nY, 1);
         REQUIRE(pMonster != nullptr);
         const uint32_t nGuid = UnitGetId(pMonster);
         const int32_t nFallen = MonstersOfClassIn(pRoom, kFallen);
@@ -200,7 +200,7 @@ TEST_CASE("harness: FrameScope reaches the 1500-frame pass that frees expired gr
     ::SGAMEDATA * pGame = EngineTest::SharedGame();
     REQUIRE(pGame != nullptr);
     EngineTest::FrameScope tFrames(pGame);
-    D2UnitStrc * pItem = d2game_items::GroundItem("hp1");
+    UNIT * pItem = d2game_items::GroundItem("hp1");
     REQUIRE(pItem != nullptr);
     const uint32_t nGuid = UnitGetId(pItem);
     // Drop::FreeUnusedItems frees a ground item whose nActionStamp is set and not after

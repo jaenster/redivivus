@@ -24,7 +24,7 @@ constexpr int kFallen = 19;  // monstats.txt row 19, fallen1
 struct Setup {
     TestPlayer tP;
     UnitScope tScope;
-    D2UnitStrc * pMon = nullptr;
+    UNIT * pMon = nullptr;
     Setup(const char * szName, uint32_t nSeed) : tP(1, szName) {
         if (!tP.Ok()) {
             return;

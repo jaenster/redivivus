@@ -22,7 +22,7 @@
       "usedTypes": [
         "D2BitBufferStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "4597f83b",
@@ -58,7 +58,7 @@
       "usedTypes": [
         "D2BitBufferStrc",
         "D2QuestDataStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "c3d40318",
       "paramStorage": [
@@ -136,7 +136,7 @@
         "D2BitBufferStrc",
         "D2QuestDataStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "1b386b20",
@@ -295,7 +295,7 @@
         "ROOM",
         "ROOM *",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -338,7 +338,7 @@
         "D2BitBufferStrc",
         "ROOM",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eAct",
         "eD2LevelId"
@@ -378,7 +378,7 @@
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "ad02ca8e",
@@ -416,7 +416,7 @@
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "1fe0c4ed",
@@ -453,7 +453,7 @@
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "60806881",
@@ -564,7 +564,7 @@
       "usedTypes": [
         "D2BitBufferStrc",
         "D2QuestDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "8cf38f43",
@@ -732,7 +732,7 @@
         "D2BitBufferStrc",
         "D2QuestDataStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -795,7 +795,7 @@
         "D2ObjectInitFnArg",
         "D2QuestDataStrc",
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "POINT"
       ],
       "dh": "bebf2184",
@@ -824,7 +824,7 @@
       ],
       "usedTypes": [
         "D2QuestDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int16_t"
       ],
@@ -862,7 +862,7 @@
         "D2MapAIStrc",
         "D2MapAIStrc *",
         "D2QuestDataStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "e483f829",
       "paramStorage": [

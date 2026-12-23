@@ -72,7 +72,7 @@ std::vector<uint8_t> PlayerEvent(uint8_t nColor, uint32_t nGuid, uint8_t nCode) 
     return a;
 }
 
-uint16_t PartyOf(D2UnitStrc * pUnit) {
+uint16_t PartyOf(UNIT * pUnit) {
     return D2Game::UNIT::SUnit::GetPartyId(pUnit);
 }
 

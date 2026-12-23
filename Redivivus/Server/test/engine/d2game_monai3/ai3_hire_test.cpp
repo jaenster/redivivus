@@ -22,14 +22,14 @@ const int kHirelings[4] = {271, 338, 560, 561};
 
 // GetOwnerUnit looks the owner up through the AI record's game (set by the owner
 // assignment, null on a plain spawn), so the case sets it with the owner.
-void Own(D2UnitStrc * pMon, D2UnitStrc * pOwner, ::SGAMEDATA * pGame) {
+void Own(UNIT * pMon, UNIT * pOwner, ::SGAMEDATA * pGame) {
     D2AiGeneralStrc * pAi = AiOf(pMon);
     pAi->pGame = pGame;
     pAi->nOwnerGUIDEx = pOwner ? (int)pOwner->dwId : -1;
     pAi->eOwnerTypeEx = pOwner ? pOwner->eType : UNIT_MONSTER;
 }
 
-void FreeHireling(Field & f, D2UnitStrc * p) {
+void FreeHireling(Field & f, UNIT * p) {
     if (p) {
         Own(p, nullptr, nullptr);
         f.Free(p);
@@ -40,8 +40,8 @@ void FreeHireling(Field & f, D2UnitStrc * p) {
 // room holds the spot), owned by pOwner, in GetHit mode (not neutral, not walking), its AI states
 // cleared. Null when no spot takes it or the mode change to GetHit does not take (it does not for
 // 560 and 561 here).
-D2UnitStrc * Hireling(Field & f, int nClass, int dx, D2UnitStrc * pOwner, uint32_t nSeed) {
-    D2UnitStrc * p = f.Spawn(nClass, dx, 0, nSeed);
+UNIT * Hireling(Field & f, int nClass, int dx, UNIT * pOwner, uint32_t nSeed) {
+    UNIT * p = f.Spawn(nClass, dx, 0, nSeed);
     const int kTries[4][2] = {{dx, 0}, {-dx, 0}, {0, dx}, {0, -dx}};
     for (int i = 0; !p && i < 4; i++) {
         p = SpawnRaw(f, nClass, kTries[i][0], kTries[i][1], nSeed);
@@ -69,12 +69,12 @@ TEST_CASE("ai3 hireling: with a monster as owner it takes the town think and wai
     UnitScope tScope;
     Field f(1, "ai3hire1");
     REQUIRE(f.Ok());
-    D2UnitStrc * pBoss = f.Spawn(kFallen, -5, 0, 0x7201);
+    UNIT * pBoss = f.Spawn(kFallen, -5, 0, 0x7201);
     REQUIRE(pBoss != nullptr);
     int nDone = 0;
     for (int nClass : kHirelings) {
         CAPTURE(nClass);
-        D2UnitStrc * pMon = Hireling(f, nClass, 4, pBoss, 0x7210 + (uint32_t)nClass);
+        UNIT * pMon = Hireling(f, nClass, 4, pBoss, 0x7210 + (uint32_t)nClass);
         if (!pMon) {
             continue;
         }
@@ -97,7 +97,7 @@ TEST_CASE("ai3 hireling: a busy hireling near its player is rescheduled in 5 and
     int nDone = 0;
     for (int nClass : kHirelings) {
         CAPTURE(nClass);
-        D2UnitStrc * pMon = Hireling(f, nClass, 6, f.Player(), 0x7220 + (uint32_t)nClass);
+        UNIT * pMon = Hireling(f, nClass, 6, f.Player(), 0x7220 + (uint32_t)nClass);
         if (!pMon) {
             continue;
         }
@@ -124,7 +124,7 @@ TEST_CASE("ai3 hireling: nArgs[0] of 17 to 19 stretches the far follow distance 
     int nDone = 0;
     for (int nClass : kHirelings) {
         CAPTURE(nClass);
-        D2UnitStrc * pMon = Hireling(f, nClass, 30, f.Player(), 0x7230 + (uint32_t)nClass);
+        UNIT * pMon = Hireling(f, nClass, 30, f.Player(), 0x7230 + (uint32_t)nClass);
         if (!pMon) {
             continue;
         }

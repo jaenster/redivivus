@@ -134,7 +134,7 @@ TEST_CASE("harness: PickUpDuringTrade puts a ground item on the cursor with a tr
     uint32_t nGuid = 0;
     const BOOL bBusy = D2Game::UNIT::SUnit::GetInteractInfo(tA.pUnit, &eType, &nGuid);
     REQUIRE(bBusy);
-    D2UnitStrc * pItem = d2game_items::GroundItem("hp1");
+    UNIT * pItem = d2game_items::GroundItem("hp1");
     REQUIRE(pItem != nullptr);
     // PickToCursor returns at once while GetPlayerTradeTickOrBusy is nonzero.
     CHECK_FALSE(d2game_items::PickUp(tA.pUnit, pItem));
@@ -158,7 +158,7 @@ TEST_CASE("harness: SettleItemCommands clears the commands a GiveItem leaves que
     TestPlayer tPlayer(0, "hsettle1");
     REQUIRE(tPlayer.Ok());
     EngineTest::SettleItemCommands(tPlayer.pGame, tPlayer.pUnit);
-    D2UnitStrc * pItem = d2game_items::GiveItem(tPlayer.pUnit, "hp1", 0, 0, true);
+    UNIT * pItem = d2game_items::GiveItem(tPlayer.pUnit, "hp1", 0, 0, true);
     REQUIRE(pItem != nullptr);
     // PickToCursor set ITEMCMD_CURSOR_PICKUP_ITEM and queued the item on the update list.
     CHECK(D2Common::ITEMS::Items::CheckItemDataD2ItemCmd(pItem, ITEMCMD_CURSOR_PICKUP_ITEM) != 0);

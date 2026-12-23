@@ -27,7 +27,7 @@ constexpr int32_t kCloseCube = 0x17;
 
 struct Cube {
     Hero tHero{0, "cuber"};
-    D2UnitStrc * pCube = nullptr;
+    UNIT * pCube = nullptr;
     Cube() {
         if (tHero.pPlayer) {
             SetStat(tHero.pPlayer, UNITSTAT_level, 60);
@@ -36,7 +36,7 @@ struct Cube {
     }
     bool Ok() const { return pCube != nullptr; }
     // A new item auto-placed in the cube's grid.
-    D2UnitStrc * Put(const char * szCode, eD2ItemQuality eQuality = QUALITY_NORMAL) {
+    UNIT * Put(const char * szCode, eD2ItemQuality eQuality = QUALITY_NORMAL) {
         return GiveItem(tHero.pPlayer, szCode, 0, 0, true, eQuality, INVPAGE_CUBE);
     }
     // Opens the cube as the client's use-item does, presses transmute, closes it again.
@@ -46,9 +46,9 @@ struct Cube {
         Trade::ClickButton(Town().pGame, tHero.pPlayer, kTransmute, 0);
         Trade::ClickButton(Town().pGame, tHero.pPlayer, kCloseCube, 0);
     }
-    std::vector<D2UnitStrc *> Contents() {
-        std::vector<D2UnitStrc *> a;
-        for (D2UnitStrc * p = Inv::GetFirstItem(InvOf(tHero.pPlayer)); p; p = Inv::GetNextItem(p)) {
+    std::vector<UNIT *> Contents() {
+        std::vector<UNIT *> a;
+        for (UNIT * p = Inv::GetFirstItem(InvOf(tHero.pPlayer)); p; p = Inv::GetNextItem(p)) {
             if (CItems::GetContainingInventoryPage(p) == INVPAGE_CUBE) {
                 a.push_back(p);
             }
@@ -56,19 +56,19 @@ struct Cube {
         return a;
     }
     // The single item left in the cube, or null when there is not exactly one.
-    D2UnitStrc * Only() {
-        const std::vector<D2UnitStrc *> a = Contents();
+    UNIT * Only() {
+        const std::vector<UNIT *> a = Contents();
         return a.size() == 1 ? a[0] : nullptr;
     }
 };
 
-int Filled(D2UnitStrc * pItem) {
+int Filled(UNIT * pItem) {
     return pItem->pInventory ? Inv::ItemItemsInItem(pItem->pInventory) : 0;
 }
 
 // A new socketable picked up and put into pInto.
-bool SocketInto(Cube & c, const char * szCode, D2UnitStrc * pInto) {
-    D2UnitStrc * pGem = GroundItem(szCode);
+bool SocketInto(Cube & c, const char * szCode, UNIT * pInto) {
+    UNIT * pGem = GroundItem(szCode);
     if (!pGem || !PickUp(c.tHero.pPlayer, pGem)) {
         FreeGround(pGem);
         return false;
@@ -89,7 +89,7 @@ TEST_CASE("d2game player: cube three magic rings make a magic amulet and back") 
             REQUIRE(c.Put("rin", QUALITY_MAGIC) != nullptr);
         }
         c.Transmute();
-        D2UnitStrc * pOut = c.Only();
+        UNIT * pOut = c.Only();
         REQUIRE(pOut != nullptr);
         CHECK(pOut->nClassId == ClassIdOf("amu"));
         CHECK(CItems::GetItemQuality(pOut) == QUALITY_MAGIC);
@@ -101,7 +101,7 @@ TEST_CASE("d2game player: cube three magic rings make a magic amulet and back") 
             REQUIRE(c.Put("amu", QUALITY_MAGIC) != nullptr);
         }
         c.Transmute();
-        D2UnitStrc * pOut = c.Only();
+        UNIT * pOut = c.Only();
         REQUIRE(pOut != nullptr);
         CHECK(pOut->nClassId == ClassIdOf("rin"));
         CHECK(CItems::GetItemQuality(pOut) == QUALITY_MAGIC);
@@ -129,7 +129,7 @@ TEST_CASE("d2game player: cube item-type inputs make a new normal item") {
         REQUIRE(c.Put(r[0]) != nullptr);
         REQUIRE(c.Put(r[1]) != nullptr);
         c.Transmute();
-        D2UnitStrc * pOut = c.Only();
+        UNIT * pOut = c.Only();
         REQUIRE(pOut != nullptr);
         CHECK(pOut->nClassId == ClassIdOf(r[2]));
         CHECK(CItems::GetItemQuality(pOut) == QUALITY_NORMAL);
@@ -141,13 +141,13 @@ TEST_CASE("d2game player: cube the garnet ring recipe forces its prefix") {
     ITEMS_TEST_REQUIRE_TOWN();
     Cube c;
     REQUIRE(c.Ok());
-    D2UnitStrc * pRing = c.Put("rin", QUALITY_MAGIC);
+    UNIT * pRing = c.Put("rin", QUALITY_MAGIC);
     REQUIRE(pRing != nullptr);
     const uint32_t nOld = UnitGetId(pRing);
     REQUIRE(c.Put("gpr") != nullptr);
     REQUIRE(c.Put("opm") != nullptr);
     c.Transmute();
-    D2UnitStrc * pOut = c.Only();
+    UNIT * pOut = c.Only();
     REQUIRE(pOut != nullptr);
     CHECK(UnitGetId(pOut) != nOld);
     CHECK(pOut->nClassId == ClassIdOf("rin"));
@@ -165,14 +165,14 @@ TEST_CASE("d2game player: cube three perfect gems reroll a magic item of the sam
     ITEMS_TEST_REQUIRE_TOWN();
     Cube c;
     REQUIRE(c.Ok());
-    D2UnitStrc * pSword = c.Put("ssd", QUALITY_MAGIC);
+    UNIT * pSword = c.Put("ssd", QUALITY_MAGIC);
     REQUIRE(pSword != nullptr);
     const uint32_t nOld = UnitGetId(pSword);
     for (const char * sz : {"gpv", "gpr", "gpb"}) {
         REQUIRE(c.Put(sz) != nullptr);
     }
     c.Transmute();
-    D2UnitStrc * pOut = c.Only();
+    UNIT * pOut = c.Only();
     REQUIRE(pOut != nullptr);
     CHECK(UnitGetId(pOut) != nOld);
     CHECK(pOut->nClassId == ClassIdOf("ssd"));
@@ -193,7 +193,7 @@ TEST_CASE("d2game player: cube six perfect skulls reroll a rare item") {
     CHECK(c.Contents().size() == 6);
     REQUIRE(c.Put("skz") != nullptr);
     c.Transmute();
-    D2UnitStrc * pOut = c.Only();
+    UNIT * pOut = c.Only();
     REQUIRE(pOut != nullptr);
     CHECK(pOut->nClassId == ClassIdOf("rin"));
     CHECK(CItems::GetItemQuality(pOut) == QUALITY_RARE);
@@ -210,7 +210,7 @@ TEST_CASE("d2game player: cube a crafting recipe makes a crafted item with its r
     REQUIRE(c.Put("r11") != nullptr);
     REQUIRE(c.Put("gpb") != nullptr);
     c.Transmute();
-    D2UnitStrc * pOut = c.Only();
+    UNIT * pOut = c.Only();
     REQUIRE(pOut != nullptr);
     CHECK(pOut->nClassId == ClassIdOf("rin"));
     CHECK(CItems::GetItemQuality(pOut) == QUALITY_CRAFTED);
@@ -231,7 +231,7 @@ TEST_CASE("d2game player: cube a low quality weapon becomes a normal one") {
         REQUIRE(c.Put("gcv") != nullptr);
         c.Transmute();
         if (eQuality == QUALITY_LOW) {
-            D2UnitStrc * pOut = c.Only();
+            UNIT * pOut = c.Only();
             REQUIRE(pOut != nullptr);
             CHECK(pOut->nClassId == ClassIdOf("ssd"));
             CHECK(CItems::GetItemQuality(pOut) == QUALITY_NORMAL);
@@ -249,7 +249,7 @@ TEST_CASE("d2game player: cube Ort repairs a weapon that is not ethereal") {
         INFO("form " << nForm);
         Cube c;
         REQUIRE(c.Ok());
-        D2UnitStrc * pSword = c.Put("lsd");
+        UNIT * pSword = c.Put("lsd");
         REQUIRE(pSword != nullptr);
         const int32_t nMax = Stat(pSword, UNITSTAT_maxdurability);
         REQUIRE(nMax > 1);
@@ -267,7 +267,7 @@ TEST_CASE("d2game player: cube Ort repairs a weapon that is not ethereal") {
             CHECK(c.Contents().size() == 2);
         } else {
             // useitem hands back the same item as a new unit.
-            D2UnitStrc * pOut = c.Only();
+            UNIT * pOut = c.Only();
             REQUIRE(pOut != nullptr);
             CHECK(pOut->nClassId == ClassIdOf("lsd"));
             CHECK(Stat(pOut, UNITSTAT_durability) == nMax);
@@ -280,7 +280,7 @@ TEST_CASE("d2game player: cube Hel and a town portal scroll empty an item's sock
     ITEMS_TEST_REQUIRE_TOWN();
     Cube c;
     REQUIRE(c.Ok());
-    D2UnitStrc * pSword = c.Put("lsd");
+    UNIT * pSword = c.Put("lsd");
     REQUIRE(pSword != nullptr);
     CItems::SetSocketCount(pSword, 2);
     REQUIRE(SocketInto(c, "gcv", pSword));
@@ -289,7 +289,7 @@ TEST_CASE("d2game player: cube Hel and a town portal scroll empty an item's sock
     REQUIRE(c.Put("r15") != nullptr);
     REQUIRE(c.Put("tsc") != nullptr);
     c.Transmute();
-    D2UnitStrc * pOut = c.Only();
+    UNIT * pOut = c.Only();
     REQUIRE(pOut != nullptr);
     CHECK(pOut->nClassId == ClassIdOf("lsd"));
     CHECK(Filled(pOut) == 0);
@@ -304,7 +304,7 @@ TEST_CASE("d2game player: cube Tal Thul and a perfect topaz socket a normal armo
         INFO("sockets before " << nSockets);
         Cube c;
         REQUIRE(c.Ok());
-        D2UnitStrc * pArmor = c.Put("qui");
+        UNIT * pArmor = c.Put("qui");
         REQUIRE(pArmor != nullptr);
         if (nSockets) {
             CItems::SetSocketCount(pArmor, nSockets);
@@ -316,7 +316,7 @@ TEST_CASE("d2game player: cube Tal Thul and a perfect topaz socket a normal armo
         if (nSockets) {
             CHECK(c.Contents().size() == 4);
         } else {
-            D2UnitStrc * pOut = c.Only();
+            UNIT * pOut = c.Only();
             REQUIRE(pOut != nullptr);
             CHECK(pOut->nClassId == ClassIdOf("qui"));
             CHECK(CItems::GetSocketsCount(pOut) >= 1);
@@ -342,14 +342,14 @@ TEST_CASE("d2game player: cube a basic unique weapon is upgraded to its exceptio
     } tRestore{pGame, aSpawned};
     Cube c;
     REQUIRE(c.Ok());
-    D2UnitStrc * pAxe = c.Put("hax", QUALITY_UNIQUE);
+    UNIT * pAxe = c.Put("hax", QUALITY_UNIQUE);
     REQUIRE(pAxe != nullptr);
     REQUIRE(CItems::GetItemQuality(pAxe) == QUALITY_UNIQUE);
     for (const char * sz : {"r08", "r12", "gpg"}) {
         REQUIRE(c.Put(sz) != nullptr);
     }
     c.Transmute();
-    D2UnitStrc * pOut = c.Only();
+    UNIT * pOut = c.Only();
     REQUIRE(pOut != nullptr);
     CHECK(pOut->nClassId == ClassIdOf("9ha"));
     CHECK(CItems::GetItemQuality(pOut) == QUALITY_UNIQUE);
@@ -369,7 +369,7 @@ TEST_CASE("d2game player: cube three gems make a magic weapon with one or two so
         INFO("quality " << (int)r.eQuality);
         Cube c;
         REQUIRE(c.Ok());
-        D2UnitStrc * pSword = c.Put("lsd", r.eQuality);
+        UNIT * pSword = c.Put("lsd", r.eQuality);
         REQUIRE(pSword != nullptr);
         if (r.nSockets) {
             CItems::SetSocketCount(pSword, r.nSockets);
@@ -378,7 +378,7 @@ TEST_CASE("d2game player: cube three gems make a magic weapon with one or two so
             REQUIRE(c.Put(sz) != nullptr);
         }
         c.Transmute();
-        D2UnitStrc * pOut = c.Only();
+        UNIT * pOut = c.Only();
         REQUIRE(pOut != nullptr);
         CHECK(pOut->nClassId == ClassIdOf("lsd"));
         CHECK(CItems::GetItemQuality(pOut) == QUALITY_MAGIC);
@@ -398,10 +398,10 @@ TEST_CASE("d2game player: cube an item mix that is no recipe changes nothing") {
         REQUIRE(c.Put(sz, QUALITY_NORMAL) != nullptr);
     }
     c.Transmute();
-    const std::vector<D2UnitStrc *> a = c.Contents();
+    const std::vector<UNIT *> a = c.Contents();
     REQUIRE(a.size() == 4);
     int nFound = 0;
-    for (D2UnitStrc * p : a) {
+    for (UNIT * p : a) {
         for (const char * sz : kCodes) {
             nFound += p->nClassId == ClassIdOf(sz) ? 1 : 0;
         }
@@ -427,7 +427,7 @@ TEST_CASE("d2game player: cube the quest recipes make the Horadric Staff and Kha
             REQUIRE(c.Put(r.aIn[i]) != nullptr);
         }
         c.Transmute();
-        D2UnitStrc * pOut = c.Only();
+        UNIT * pOut = c.Only();
         REQUIRE(pOut != nullptr);
         CHECK(pOut->nClassId == ClassIdOf(r.szOut));
     }
@@ -443,7 +443,7 @@ TEST_CASE("d2game player: cube an item-type output picks a random polearm") {
         REQUIRE(c.Put(sz) != nullptr);
     }
     c.Transmute();
-    D2UnitStrc * pOut = c.Only();
+    UNIT * pOut = c.Only();
     REQUIRE(pOut != nullptr);
     CHECK(CItems::ITEMSIsA(pOut, ITEMTYPE_Polearm) != 0);
     CHECK(CItems::GetItemQuality(pOut) == QUALITY_MAGIC);

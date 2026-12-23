@@ -17,8 +17,8 @@ namespace {
 
 // A plain cap (armor.txt: no strength or level requirement, so its stats count) with one extra
 // stat, worn at the head through EquipItemToBodyLoc.
-D2UnitStrc * WearCap(D2UnitStrc * pUnit, eD2UnitStat eStat, int32_t nValue, int32_t nLayer) {
-    D2UnitStrc * pItem = d2game_items::GroundItem("cap", QUALITY_NORMAL, 1);
+UNIT * WearCap(UNIT * pUnit, eD2UnitStat eStat, int32_t nValue, int32_t nLayer) {
+    UNIT * pItem = d2game_items::GroundItem("cap", QUALITY_NORMAL, 1);
     if (!pItem) {
         return nullptr;
     }
@@ -36,11 +36,11 @@ D2UnitStrc * WearCap(D2UnitStrc * pUnit, eD2UnitStat eStat, int32_t nValue, int3
     return pItem;
 }
 
-uint32_t GetTimerFrameOrZero(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+uint32_t GetTimerFrameOrZero(::SGAMEDATA * pGame, UNIT * pUnit) {
     return D2Game::GAME::Event::GetTimerFrame(pGame, pUnit, UNITEVENTCALLBACK_PERIODICSTATS);
 }
 
-bool HasState(D2UnitStrc * pUnit, eD2States eState) {
+bool HasState(UNIT * pUnit, eD2States eState) {
     return D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, eState) != 0;
 }
 
@@ -51,10 +51,10 @@ TEST_CASE("d2game items3: a worn item_aura stat runs the aura timer until the it
     TestPlayer tPlayer(4, "I3Aura");
     REQUIRE(tPlayer.Ok());
     ::SGAMEDATA * pGame = tPlayer.pGame;
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     REQUIRE(GetTimerFrameOrZero(pGame, pUnit) == 0u);
     // skills.txt Might (98): an aura with aurastate might (33).
-    D2UnitStrc * pCap = WearCap(pUnit, UNITSTAT_item_aura, 3, SKILL_Might);
+    UNIT * pCap = WearCap(pUnit, UNITSTAT_item_aura, 3, SKILL_Might);
     REQUIRE(pCap != nullptr);
     CHECK(UnitGetMode(pCap) == eD2ItemAnimMode_ns::Equipment);
     // ProcessPeriodicAuraTick: event 9 (periodic stats) armed for the owner.
@@ -72,10 +72,10 @@ TEST_CASE("d2game items3: a worn state stat gives the owner the state and taking
     ITEMS_TEST_REQUIRE_TOWN();
     TestPlayer tPlayer(4, "I3StateStat");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     REQUIRE_FALSE(HasState(pUnit, STATE_conviction));
     // UNITSTAT_state, layer = the state: on with a non-zero value.
-    D2UnitStrc * pCap = WearCap(pUnit, UNITSTAT_state, 1, STATE_conviction);
+    UNIT * pCap = WearCap(pUnit, UNITSTAT_state, 1, STATE_conviction);
     REQUIRE(pCap != nullptr);
     CHECK(HasState(pUnit, STATE_conviction));
     CHECK(Send(tPlayer, Pkt(0x1c).U16(BODYLOC_HEAD)) == kOk);

@@ -779,7 +779,7 @@
         "BuildUniqueName"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint16_t",
         "uint32_t"
       ],
@@ -815,7 +815,7 @@
         "StatsGetCurrentStat"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -846,7 +846,7 @@
         "AppendAsWideChar"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "uint16_t"
       ],
@@ -892,7 +892,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "eD2ItemTypes",
         "int32_t",
@@ -937,7 +937,7 @@
         "CheckRostersArePartied"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "int32_t",
         "uint32_t"
@@ -985,7 +985,7 @@
         "strcpy"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "int32_t"
       ],
@@ -1021,7 +1021,7 @@
         "CheckRostersArePartied"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "int32_t",
         "uint32_t"
@@ -1076,7 +1076,7 @@
       ],
       "usedTypes": [
         "D2RosterPetSeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -1162,7 +1162,7 @@
         "GetDificulity"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "int32_t",
         "uint32_t",
@@ -1191,7 +1191,7 @@
         "sFormatPlayerNameAndStatus"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "POINT",
         "WCHAR",
         "tagRECT",
@@ -1230,7 +1230,7 @@
         "ROOM",
         "D2StatListExStrc",
         "D2StatesTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2States",
         "int32_t"
       ],
@@ -1402,7 +1402,7 @@
         "CloseNpcInteraction"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2UIvars",
         "int32_t",
         "uint32_t"
@@ -1568,7 +1568,7 @@
       ],
       "usedTypes": [
         "D2RosterStrc",
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "int32_t"
       ],
@@ -1707,7 +1707,7 @@
         "D2GSSendIntInt"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "c2342b4a"
     },
@@ -1801,7 +1801,7 @@
         "SoundPlaySound"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int16_t"
       ],
       "dh": "e5ae07ca"
@@ -1859,7 +1859,7 @@
       ],
       "usedTypes": [
         "D2TextLineStrc",
-        "D2UnitStrc",
+        "UNIT",
         "UI_ShowGoldTransactionDialog_Slotm",
         "WCHAR",
         "eD2UnitStat",
@@ -2295,7 +2295,7 @@
         "sDrawCenteredText"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -2344,7 +2344,7 @@
         "D2MonStats2Txt",
         "D2MonStatsTxt",
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "int32_t",
         "uint16_t",
@@ -2421,7 +2421,7 @@
         "D2MonStatsTxt",
         "D2ObjectsTxt",
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "eD2LevelId",
         "int32_t",
@@ -2457,7 +2457,7 @@
         "sDrawCenteredText"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -2623,7 +2623,7 @@
         "ConfigKeyBindModeCancelAndRevert"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2UIvars",
         "eD2UIvarsSetType",
         "int32_t",
@@ -2789,7 +2789,7 @@
         "UnregisterEventHandlerBatch"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2UIvars",
         "int32_t",
         "uint32_t"
@@ -2846,7 +2846,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2UIvars",
         "int32_t",
         "uint32_t"
@@ -2901,7 +2901,7 @@
         "ControlConfigShutdown"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "196ee8f1"
@@ -2995,7 +2995,7 @@
       ],
       "usedTypes": [
         "D2GameViewStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2GSGameType",
         "eD2UIvars",
         "int32_t",

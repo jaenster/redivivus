@@ -22,13 +22,13 @@
 struct D2BitBufferStrc;
 struct D2MapAIStrc;
 struct ROOM;
-struct D2UnitStrc;
+struct UNIT;
 struct SGAMEDATA;
 typedef uint32_t eD2Quests;
 struct D2QuestDataStrc;
 #ifndef RECON_FPTD_QUESTACTIVE
 #define RECON_FPTD_QUESTACTIVE
-typedef bool (__fastcall *QUESTACTIVE)(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct D2UnitStrc * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2UnitStrc * pUnitEx);
+typedef bool (__fastcall *QUESTACTIVE)(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct UNIT * pUnit, struct D2BitBufferStrc * pBitBuffer, struct UNIT * pUnitEx);
 #endif
 #ifndef RECON_FPTD_QUESTSEQ
 #define RECON_FPTD_QUESTSEQ
@@ -36,7 +36,7 @@ typedef bool (__fastcall *QUESTSEQ)(struct D2QuestDataStrc * pQuestData);
 #endif
 #ifndef RECON_FPTD_QUESTSTATUS
 #define RECON_FPTD_QUESTSTATUS
-typedef bool (__fastcall *QUESTSTATUS)(struct D2QuestDataStrc * pQuestData, struct D2UnitStrc * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2BitBufferStrc * pBitBufferEx, BYTE * nUnknown);
+typedef bool (__fastcall *QUESTSTATUS)(struct D2QuestDataStrc * pQuestData, struct UNIT * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2BitBufferStrc * pBitBufferEx, BYTE * nUnknown);
 #endif
 
 struct D2QuestDataStrc;
@@ -343,7 +343,7 @@ struct D2QuestDataA2Q6Strc {
     /* 0x3D */ uint8_t bCompletedPlayerJoined; // set in Callback_13 for rejoining players
     /* 0x3E */ uint8_t field_0x3E;
     /* 0x3F */ uint8_t field_0x3F;
-    /* 0x40 */ struct D2UnitStrc * pTyraelSpawnAnchor; // candidate Tyrael spawn anchor unit; set in IsNpcStationary, distance-tested in CheckUnitDistanceToTyrael (off +0x40)
+    /* 0x40 */ struct UNIT * pTyraelSpawnAnchor; // candidate Tyrael spawn anchor unit; set in IsNpcStationary, distance-tested in CheckUnitDistanceToTyrael (off +0x40)
     /* 0x44 */ bool bTyraelSpawnSpotOccupied; // Set to 1 by CheckUnitDistanceToTyrael when a player is within distance 0xC of pTyraelSpawnAnchor; cleared and tested by IsNpcStationary. Only ever accessed as a byte (0059df46/0059df85/0059df93).
     /* 0x45 */ uint8_t field_0x45;
     /* 0x46 */ uint8_t field_0x46;
@@ -581,7 +581,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2QuestDataA4Q1Strc {
     /* 0x11 */ uint8_t bTalkedToTyrael; // Set on Tyrael msg 0x29E
     /* 0x12 */ uint8_t bTalkedToIzualNpc; // Set on Izual NPC 0x196 msg 0x2A3
     /* 0x13 */ uint8_t field_0x13; // padding
-    /* 0x14 */ struct D2UnitStrc * pIzualUnit; // struct D2UnitStrc* killed Izual unit
+    /* 0x14 */ struct UNIT * pIzualUnit; // struct UNIT* killed Izual unit
     /* 0x18 */ int bCloseToIzual; // byte-accessed: a unit within distance 5 of pIzualUnit
 }; D2_PACKED_END
 
@@ -608,7 +608,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2QuestDataA4Q2Strc {
     /* 0x17 */ uint8_t field_0x17; // padding
     /* 0x18 */ int nDiabloKillTick; // GetTickCount at Diablo death / frame counter
     /* 0x1C */ int nPlayerCompletionCount; // Count of players who completed
-    /* 0x20 */ struct D2UnitStrc * pPlayerUnit; // Player unit for game end sequence
+    /* 0x20 */ struct UNIT * pPlayerUnit; // Player unit for game end sequence
     /* 0x24 */ POINT sInfectorCoords; // Infector seal boss spawn coords
     /* 0x2C */ POINT sSeisCoords; // Grand Vizier/Seis seal boss spawn coords
     /* 0x34 */ POINT sVisierCoords; // Lord de Seis/Visier seal boss spawn coords
@@ -914,8 +914,8 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2QuestDataStrc {
     /* 0xDC */ struct D2NPCMessageTableStrc * pNpcMessages;
     /* 0xE0 */ eD2Quests nQuestIdReal;
     /* 0xE4 */ eD2Quests nSubQuestId;
-    /* 0xE8 */ bool (__fastcall *fpStatusFilter)(struct D2QuestDataStrc *, struct D2UnitStrc *, struct D2BitBufferStrc *, struct D2BitBufferStrc *, BYTE *);
-    /* 0xEC */ bool (__fastcall *fpActiveFilter)(struct D2QuestDataStrc *, int32_t, struct D2UnitStrc *, struct D2BitBufferStrc *, struct D2UnitStrc *);
+    /* 0xE8 */ bool (__fastcall *fpStatusFilter)(struct D2QuestDataStrc *, struct UNIT *, struct D2BitBufferStrc *, struct D2BitBufferStrc *, BYTE *);
+    /* 0xEC */ bool (__fastcall *fpActiveFilter)(struct D2QuestDataStrc *, int32_t, struct UNIT *, struct D2BitBufferStrc *, struct UNIT *);
     /* 0xF0 */ bool (__fastcall *pSequence)(struct D2QuestDataStrc *);
     /* 0xF4 */ struct D2QuestDataStrc * pPrev;
 }; D2_PACKED_END

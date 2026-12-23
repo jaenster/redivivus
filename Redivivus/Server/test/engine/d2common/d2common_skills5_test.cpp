@@ -44,7 +44,7 @@ const eD2Skills kWhirlwind = 151;
 const int kModeDeath = 0;
 const int kModeDead = 12;
 
-D2SkillStrc * Learn(D2UnitStrc * pUnit, eD2Skills eSkill, int nLevel) {
+D2SkillStrc * Learn(UNIT * pUnit, eD2Skills eSkill, int nLevel) {
     SK::AddSkill(pUnit, eSkill, nLevel, 0, nullptr, 0);
     return SK::GetSkillByIdAndOwner(pUnit, eSkill, -1);
 }
@@ -59,7 +59,7 @@ int Pct(int nValue, int nPercent) {
 // 16% (EDmgSymPerCalc), and the caster's fire mastery then adds its percent of that.
 TEST_CASE("d2common: Fire Bolt damage grows with Fire Ball and with fire mastery") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * sorc = D2cNewUnit(UNIT_PLAYER, kSorceress, 1, kD2cSkills);
+    UNIT * sorc = D2cNewUnit(UNIT_PLAYER, kSorceress, 1, kD2cSkills);
     Learn(sorc, kFireBolt, 1);
     CHECK(SK::MinDamage(sorc, kFireBolt, 1, 1) == 768);
     CHECK(SK::MaxDamage(sorc, kFireBolt, 1, 1) == 1536);
@@ -93,7 +93,7 @@ TEST_CASE("d2common: each element's skill reads only its own mastery") {
         {kPoisonDagger, UNITSTAT_passive_pois_mastery},
     };
     for (int i = 0; i < (int)_countof(aCases); ++i) {
-        D2UnitStrc * pUnit = D2cNewUnit(UNIT_PLAYER, kSorceress, 1, kD2cSkills);
+        UNIT * pUnit = D2cNewUnit(UNIT_PLAYER, kSorceress, 1, kD2cSkills);
         const int nMin = SK::MinDamage(pUnit, aCases[i].eSkill, 1, 1);
         const int nMax = SK::MaxDamage(pUnit, aCases[i].eSkill, 1, 1);
         CAPTURE(i);
@@ -133,7 +133,7 @@ TEST_CASE("d2common: a skill with a third prerequisite needs it learned") {
     ReqSkill3Guard tGuard(pTxt);
     pTxt->reqskill[2] = (short)kBash;
 
-    D2UnitStrc * barb = D2cNewUnit(UNIT_PLAYER, kBarbarian, 1, kD2cSkills);
+    UNIT * barb = D2cNewUnit(UNIT_PLAYER, kBarbarian, 1, kD2cSkills);
     SE::SetUnitStat(barb, UNITSTAT_level, 30, 0);
     Learn(barb, kLeapAttack, 1);
     Learn(barb, kConcentrate, 1);
@@ -152,7 +152,7 @@ TEST_CASE("d2common: a skill with a third prerequisite needs it learned") {
 
 TEST_CASE("d2common: CheckRequiredAttributes refuses a skill id outside skills.txt") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * pUnit = D2cNewUnit(UNIT_PLAYER, kSorceress, 1, kD2cSkills);
+    UNIT * pUnit = D2cNewUnit(UNIT_PLAYER, kSorceress, 1, kD2cSkills);
     SE::SetUnitStat(pUnit, UNITSTAT_level, 99, 0);
     CHECK(SK::CheckRequiredAttributes(pUnit, (eD2Skills)-1) == 0);
     CHECK(SK::CheckRequiredAttributes(pUnit, (eD2Skills)D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) == 0);
@@ -170,7 +170,7 @@ TEST_CASE("d2common: dead monsters are corpses by their monstats2 flags") {
     int nRevivable = 0;
     int nConsumable = 0;
     for (int nClass = 0; nClass < nMonStats; ++nClass) {
-        D2UnitStrc * pMon = D2cNewUnit(UNIT_MONSTER, nClass);
+        UNIT * pMon = D2cNewUnit(UNIT_MONSTER, nClass);
         const bool bSel = MonTbls::MonStatsMonStats2GetFlagsByBitOffset(nClass, corpseSel) != 0;
         const bool bSoft = MonTbls::MonStatsMonStats2GetFlagsByBitOffset(nClass, TXTMonStats2Field0x04DWORD_ns::soft) != 0;
         const bool bMoves = MonTbls::MonStatsGetLine(nClass)->Velocity != 0;
@@ -200,7 +200,7 @@ TEST_CASE("d2common: dead monsters are corpses by their monstats2 flags") {
     CHECK(nConsumable > 0);
 
     // A dead player is no monster corpse.
-    D2UnitStrc * pPlayer = D2cNewUnit(UNIT_PLAYER, kSorceress);
+    UNIT * pPlayer = D2cNewUnit(UNIT_PLAYER, kSorceress);
     pPlayer->eAnimMode.field_1c = 17;   // DD
     CHECK(SK::IsSelectableCorpse(pPlayer) == 0);
     CHECK(SK::D2CheckIfCorpseIsConsumable(pPlayer, 1) == 0u);

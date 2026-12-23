@@ -204,11 +204,11 @@
 
 #ifndef RECON_FPTD_fnMonUniqueModCallback
 #define RECON_FPTD_fnMonUniqueModCallback
-typedef void (__fastcall *fnMonUniqueModCallback)(D2UnitStrc * pUnit, int32_t nUMod, int32_t bIsChampion);
+typedef void (__fastcall *fnMonUniqueModCallback)(::UNIT * pUnit, int32_t nUMod, int32_t bIsChampion);
 #endif
 #ifndef RECON_FPTD_fnRoomUnitScanCallback
 #define RECON_FPTD_fnRoomUnitScanCallback
-typedef int32_t (__fastcall *fnRoomUnitScanCallback)(D2UnitStrc * pSourceUnit, D2UnitStrc * pCandidate, D2UnitStrc * * ppBestUnit, int32_t * pnBestValue);
+typedef int32_t (__fastcall *fnRoomUnitScanCallback)(::UNIT * pSourceUnit, ::UNIT * pCandidate, ::UNIT * * ppBestUnit, int32_t * pnBestValue);
 #endif
 
 char * gaLanguageNamesMonster[15] = { // 1.14d: 007251e0
@@ -231,7 +231,7 @@ char * gaLanguageNamesMonster[15] = { // 1.14d: 007251e0
 
 namespace D2Client::UNIT::Monster {
 
-uint32_t __fastcall GetNameModifierStringId(D2UnitStrc * pUnit, uint16_t wMask) {
+uint32_t __fastcall GetNameModifierStringId(::UNIT * pUnit, uint16_t wMask) {
     if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
       return (uint32_t)(pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.wClientFlags & wMask);
     }
@@ -240,7 +240,7 @@ uint32_t __fastcall GetNameModifierStringId(D2UnitStrc * pUnit, uint16_t wMask) 
 }
 
 // 1.14d mac: 00117e70
-void __fastcall SetMonStatsTxtAndType(D2UnitStrc * pUnit, uint16_t wParam) {
+void __fastcall SetMonStatsTxtAndType(::UNIT * pUnit, uint16_t wParam) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER)) {
       return;
     }
@@ -260,7 +260,7 @@ void __fastcall SetMonStatsTxtAndType(D2UnitStrc * pUnit, uint16_t wParam) {
 namespace D2Client {
 
 // 1.14d mac: 00117ebf
-void __fastcall MonsterFreeMonsterPath(D2UnitStrc * pUnit) {
+void __fastcall MonsterFreeMonsterPath(::UNIT * pUnit) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER)) {
       return;
     }
@@ -281,7 +281,7 @@ namespace D2Client::UNIT::Monster {
 // Returns the address of the monster data's AI slot (+0x30). The client never allocates a server AI there; it uses the slot as an int think-delay in frames, decremented each update and reloaded with 5..0x20.
 // Provenance: 1.14d asm 004ae123 LEA EAX,[ECX+0x30]; all 13 callers store small integers through it.
 // 1.14d mac: 00117f15
-int32_t * __fastcall GetMonsterAi(D2UnitStrc * pUnit) {
+int32_t * __fastcall GetMonsterAi(::UNIT * pUnit) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : 0)) {
       return nullptr;
     }
@@ -289,7 +289,7 @@ int32_t * __fastcall GetMonsterAi(D2UnitStrc * pUnit) {
     return (int32_t*)&pUnit->pUnitData.pUnitDataMonster->pMonsterAi;
 }
 
-int32_t __fastcall GetOwnerGUID(D2UnitStrc * pUnit) {
+int32_t __fastcall GetOwnerGUID(::UNIT * pUnit) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : 0)) {
       return -1;
     }
@@ -298,7 +298,7 @@ int32_t __fastcall GetOwnerGUID(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 00117f54
-void __fastcall SetOwnerGUID(D2UnitStrc * pUnit, int32_t nOwnerGUID) {
+void __fastcall SetOwnerGUID(::UNIT * pUnit, int32_t nOwnerGUID) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
       return;
     }
@@ -307,7 +307,7 @@ void __fastcall SetOwnerGUID(D2UnitStrc * pUnit, int32_t nOwnerGUID) {
 }
 
 // 1.14d mac: 00117f72
-int * __fastcall GetAiDataPtr(D2UnitStrc * pUnit) {
+int * __fastcall GetAiDataPtr(::UNIT * pUnit) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : 0)) {
       return nullptr;
     }
@@ -315,7 +315,7 @@ int * __fastcall GetAiDataPtr(D2UnitStrc * pUnit) {
     return &pUnit->pUnitData.pUnitDataMonster->nAiRelated1;
 }
 
-void __fastcall SetNecroPetGUID(D2UnitStrc * pUnit, int nNecroPetGUID) {
+void __fastcall SetNecroPetGUID(::UNIT * pUnit, int nNecroPetGUID) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
       return;
     }
@@ -324,7 +324,7 @@ void __fastcall SetNecroPetGUID(D2UnitStrc * pUnit, int nNecroPetGUID) {
 }
 
 // The GUID of the necromancer who raised the monster, or -1 for a unit that is not a monster.
-int __fastcall GetNecroPetGUID(D2UnitStrc * pUnit) {
+int __fastcall GetNecroPetGUID(::UNIT * pUnit) {
     D2UnitDataMonsterStrc* pMonsterData = pUnit && UnitGetType(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : nullptr;
     if (!pMonsterData) {
       return -1;
@@ -333,7 +333,7 @@ int __fastcall GetNecroPetGUID(D2UnitStrc * pUnit) {
     return pMonsterData->nNecroPetGUID;
 }
 
-static void sResetToNeutralFacingTarget(D2UnitStrc * pUnit) {
+static void sResetToNeutralFacingTarget(::UNIT * pUnit) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER)) {
       return;
     }
@@ -350,7 +350,7 @@ static void sResetToNeutralFacingTarget(D2UnitStrc * pUnit) {
 
 // Allocates and attaches a D2LightMapStrc to a monster unit. Computes the final light radius as the max of the monster's equipment light and its MonStats2 byLight value; special-cases Den of Evil quest monsters (clamped to radius 3). Replaces any existing light map and updates the unit's stored light radius.
 // 1.14d mac: 00117f93
-void __fastcall InitLightMap(D2UnitStrc * pUnit) {
+void __fastcall InitLightMap(::UNIT * pUnit) {
     uint32_t bResult;
     uint8_t cAlign;
     if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_MONSTER) {
@@ -392,7 +392,7 @@ void __fastcall InitLightMap(D2UnitStrc * pUnit) {
 
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
 // 1.14d mac: 00118117
-BOOL __fastcall IsMonsterChampion(D2UnitStrc * pUnit) {
+BOOL __fastcall IsMonsterChampion(::UNIT * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
       BOOL bIsChampion;
       bIsChampion = MonUnique::CheckMonTypeForMonster(pUnit, 4);
@@ -403,7 +403,7 @@ BOOL __fastcall IsMonsterChampion(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 00118142
-int32_t __fastcall IsMonsterGhostly(D2UnitStrc * pUnit) {
+int32_t __fastcall IsMonsterGhostly(::UNIT * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
       BOOL bIsGhostly;
       bIsGhostly = MonUnique::CheckMonTypeForMonster(pUnit, 0x40);
@@ -415,7 +415,7 @@ int32_t __fastcall IsMonsterGhostly(D2UnitStrc * pUnit) {
 
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
 // 1.14d mac: 0011816d
-BOOL __fastcall IsMonsterUnique(D2UnitStrc * pUnit) {
+BOOL __fastcall IsMonsterUnique(::UNIT * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
       BOOL bIsUnique;
       bIsUnique = MonUnique::CheckMonTypeForMonster(pUnit, 8);
@@ -426,7 +426,7 @@ BOOL __fastcall IsMonsterUnique(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 00118198
-int32_t __fastcall IsMonsterMinion(D2UnitStrc * pUnit) {
+int32_t __fastcall IsMonsterMinion(::UNIT * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
       BOOL bIsMinion;
       bIsMinion = MonUnique::CheckMonTypeForMonster(pUnit, 0x10);
@@ -437,7 +437,7 @@ int32_t __fastcall IsMonsterMinion(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 001181c3
-BOOL __fastcall IsMonsterSuperUnique(D2UnitStrc * pUnit) {
+BOOL __fastcall IsMonsterSuperUnique(::UNIT * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
       BOOL bIsSuperUnique;
       bIsSuperUnique = MonUnique::CheckMonTypeForMonster(pUnit, 2);
@@ -448,8 +448,8 @@ BOOL __fastcall IsMonsterSuperUnique(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0011c72a
-void __fastcall ExplodeOwnerMissile(D2UnitStrc * pUnit) {
-    D2UnitStrc* pOwnerUnit = CUnit::MissileGetOwnerUnit(pUnit);
+void __fastcall ExplodeOwnerMissile(::UNIT * pUnit) {
+    ::UNIT* pOwnerUnit = CUnit::MissileGetOwnerUnit(pUnit);
     if (!pOwnerUnit) {
       return;
     }
@@ -463,7 +463,7 @@ void __fastcall ExplodeOwnerMissile(D2UnitStrc * pUnit) {
 
 // Advances the monster's RNG seed, picks one of 5 missile IDs from a hard-coded table at gTxtCompilationMemPool+0x157c, casts it at the monster's own position via CastAttack, stores mutual owner links between unit and missile, and marks the missile NODRAW so it renders only via its attached particle.
 // 1.14d mac: 0011c789
-static void sSpawnRandomAttachedMissile(D2UnitStrc * pUnit) {
+static void sSpawnRandomAttachedMissile(::UNIT * pUnit) {
     // Static local variables (originally global data)
     static int gaRandomAttachedMissileIds[5] = { 0x196, 0x19a, 0x19f, 0x1a2, 0x1a5 }; D2_STATIC_GUARD(gaRandomAttachedMissileIds, "D2Client::UNIT::Monster::sSpawnRandomAttachedMissile::gaRandomAttachedMissileIds"); // 1.14d: 006da5dc
 
@@ -495,7 +495,7 @@ static void sSpawnRandomAttachedMissile(D2UnitStrc * pUnit) {
       nErrLine = 0;
     }
 
-    D2UnitStrc* pMissileUnit = Missile::CastAttack(pUnit, nMissileId, nErrLine, nRandMissileIdx, SKILL_Attack, 1);
+    ::UNIT* pMissileUnit = Missile::CastAttack(pUnit, nMissileId, nErrLine, nRandMissileIdx, SKILL_Attack, 1);
     if (!pMissileUnit) {
       return;
     }
@@ -514,10 +514,10 @@ typedef void (__stdcall * pfnSetDirectionByArg)(D2DynamicPathStrc * pDynamicPath
 
 // Performs class-ID-specific post-spawn setup for special/unique monsters. Handles: gnMonsterSpecialType pointer (0x96), collision-pattern reset for large monsters (0x9d/0x9e/0x13f), player targeting/facing (0x14b), BladeCreeper missile cast with owner assignment (0x19d), random attached missile (0x1f1/0x1f2/499/500), Baal teleport missile (0x23a), and random direction seeded from player RNG (0x158).
 // 1.14d mac: 001188c5
-static void sInitSpecialMonster(D2UnitStrc * pUnit, int32_t nClassId) {
+static void sInitSpecialMonster(::UNIT * pUnit, int32_t nClassId) {
     switch (nClassId) {
       case MonsterUnitKaelan: {
-        D2UnitStrc* pPlayer = Player::GetPlayerUnitUI();
+        ::UNIT* pPlayer = Player::GetPlayerUnitUI();
         if (pPlayer) {
           D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, pPlayer);
           CUnit::FaceTarget(pUnit, 0);
@@ -534,7 +534,7 @@ static void sInitSpecialMonster(D2UnitStrc * pUnit, int32_t nClassId) {
         UI::npcmenu::gnMonsterSpecialType = pUnit;
         break;
       case 0x158: {
-        D2UnitStrc* pPlayer = Player::GetPlayerUnitUI();
+        ::UNIT* pPlayer = Player::GetPlayerUnitUI();
         // codegen-chosen: the direction travels as a one-byte struct by value, as the original passes it: a
         // byte slot in the frame, pushed as a whole dword (same argument slot as the uint8_t parameter)
         MonsterDirectionArgStrc tDirection;
@@ -552,7 +552,7 @@ static void sInitSpecialMonster(D2UnitStrc * pUnit, int32_t nClassId) {
         sSpawnRandomAttachedMissile(pUnit);
         break;
       case MonsterUnitCreeper: {
-        D2UnitStrc* pMissile = Missile::CastAttack(pUnit, MISSILE_BladeCreeper, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), SKILL_Attack, 1);
+        ::UNIT* pMissile = Missile::CastAttack(pUnit, MISSILE_BladeCreeper, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), SKILL_Attack, 1);
         if (pMissile) {
           D2Common::Units::StoreOwner(pMissile, pUnit);
         }
@@ -566,7 +566,7 @@ static void sInitSpecialMonster(D2UnitStrc * pUnit, int32_t nClassId) {
 
 // Returns the catapult's facing direction if pUnit2 is a Catapult (BaseId 0x12a), is within collision distance 2 of pUnit, and pUnit is positioned exactly 3*composite-sprite-dims ahead in the catapult's facing direction. Returns 0 if any condition fails, indicating pUnit is not at the valid firing position.
 // 1.14d mac: 00118b32
-uint32_t __fastcall CheckCatapultFiringPosition(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, uint32_t dwUnused, uint32_t dwUnused2) {
+uint32_t __fastcall CheckCatapultFiringPosition(::UNIT * pUnit, ::UNIT * pUnit2, uint32_t dwUnused, uint32_t dwUnused2) {
     if (D2Common::Units::GetTypeInline(pUnit2) != UNIT_MONSTER) {
       return 0;
     }
@@ -597,7 +597,7 @@ uint32_t __fastcall CheckCatapultFiringPosition(D2UnitStrc * pUnit, D2UnitStrc *
 
 // Core initialization of a freshly allocated monster unit from its MonStats/MonStats2 record. Validates nClassId against the MonStats table, allocates the unit stat list and sets base stats: level (per-difficulty from TreasureClass area), attackrate, velocity%, animrate, and the six per-difficulty resistances (dmg/magic/fire/light/cold/poison), then applies difficulty scaling and base maxhp/hitpoints. Allocates the dynamic path (room pRoom, mode/coords from params) and sets velocity. Creates a player inventory for NPCs/interactables (or special class ids). Sets the update flag. For dead/no-deadCol monsters removes collision, shrinks width and switches to corpse collision. Randomizes start gfx frame; sets targetable/shadow/valid-target/can-be-attacked unit flags from MonStats2 isSel/shadow/isAtt. Sets monstats type, special-monster init, light map, creates skill list, applies unique modifiers, then adds the monster's up to 8 skills (level += difficulty MonsterSkillBonus) with their modes. Finally computes an initial facing direction (random or special-case per base/class id, e.g. catapult firing position) and sets the path direction. pRoom=room ptr, pSkillIdPtr/nOverrideMode feed path alloc.
 // 1.14d mac: 001181ee
-void __fastcall InitMonsterUnit(D2UnitStrc * pUnit, ROOM * pRoom, int32_t nOverrideMode, int32_t nY, int32_t nClassId, uint32_t nAnimMode) {
+void __fastcall InitMonsterUnit(::UNIT * pUnit, ROOM * pRoom, int32_t nOverrideMode, int32_t nY, int32_t nClassId, uint32_t nAnimMode) {
     D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nClassId);
     if (!pMonStatsTxt) {
       return;
@@ -704,7 +704,7 @@ void __fastcall InitMonsterUnit(D2UnitStrc * pUnit, ROOM * pRoom, int32_t nOverr
 }
 
 // 1.14d mac: 00118ce3
-void __fastcall FreeMonster(D2UnitStrc * pUnit) {
+void __fastcall FreeMonster(::UNIT * pUnit) {
     if (!pUnit) {
       return;
     }
@@ -740,7 +740,7 @@ void __fastcall FreeMonster(D2UnitStrc * pUnit) {
 
 // Morphs an existing unit into a different monster type (nClassId), used by polymorph/transform effects. Validates nClassId against MonStats/MonStats2 tables, then tears down the old unit's gfx, inventory, lightmap and AI param block, assigns the new classId, and rebuilds it: sets velocities/collision, recreates inventory if the new monster is interactive, allocates a fresh stat list and applies base stats (attackrate/velocity/animrate=100, per-difficulty resistances from MonStats, maxhp/hitpoints=0x8000), reseeds the gfx start frame, updates targetable/shadow/attackable unit flags from MonStats2, recreates the skill list adding the 8 MonStats skills, randomizes facing for non-NPCs, reinits gfx (InitUnitGfx) and computes a palette-shift index from TransLvl with special-case overrides for certain classIds/difficulties. Returns early without effect if the unit has no dynamic path.
 // 1.14d mac: 00118d91
-void __fastcall TransformToClassId(D2UnitStrc * pUnit, int32_t nClassId) {
+void __fastcall TransformToClassId(::UNIT * pUnit, int32_t nClassId) {
     D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nClassId);
     if (!pMonStatsTxt) {
       return;
@@ -881,7 +881,7 @@ static D2_FORCEINLINE D2MonStatsTxt * MONSTER_GetMonStatsLineForced(int32_t nCla
 }
 
 // Spawns a spread of missiles for Fetish monsters (BaseId 0x3f). Reads the difficulty-scaled count from MonStatsTxt TreasureClass, seeds an RNG from the unit GUID, and fires nMissileId missiles at alternating X/Y offsets (±5 tiles) around (nTargetX, nTargetY) via MakeMissile.
-void __stdcall SpawnFetishMissileSpread(D2UnitStrc * pUnit, eMissilesId nMissileId, int32_t nTargetX, int32_t nTargetY) {
+void __stdcall SpawnFetishMissileSpread(::UNIT * pUnit, eMissilesId nMissileId, int32_t nTargetX, int32_t nTargetY) {
     if (D2Common::Units::GetTypeInline(pUnit) != UNIT_MONSTER) {
       return;
     }
@@ -917,7 +917,7 @@ void __stdcall SpawnFetishMissileSpread(D2UnitStrc * pUnit, eMissilesId nMissile
 }
 
 // Fires a missile from a monster toward its confirmed target (or waypoint if no target). Resolves the missile ID via GetMissileForAnimEvent. Dispatches to CreateFromUnitWithOffset for panther pots, ExplodeOwnerMissile+SpawnRandomAttachedMissile for catapult charged balls, or MakeMissile for all others. Always calls SpawnFetishMissileSpread after.
-static void sCastMissileAtTarget(D2UnitStrc * pUnit) {
+static void sCastMissileAtTarget(::UNIT * pUnit) {
     D2SkillArgStrc sSkillArg;
     if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return;
@@ -943,7 +943,7 @@ static void sCastMissileAtTarget(D2UnitStrc * pUnit) {
     sSkillArg.pMissile = pUnit;
     sSkillArg.nMissileTxtNo = eMissileId;
     sSkillArg.nSkillLevel = 1;
-    D2UnitStrc* pTargetUnit = CUnit::GetConfirmedTargetUnit(pUnit);
+    ::UNIT* pTargetUnit = CUnit::GetConfirmedTargetUnit(pUnit);
     if (!pTargetUnit) {
       D2DynamicPathStrc* pDynamicPath;
       pDynamicPath = pUnit->pPath.pDynamicPath;
@@ -972,7 +972,7 @@ static void sCastMissileAtTarget(D2UnitStrc * pUnit) {
 }
 
 // Returns a pointer into the monster anim-mode data table for the given unit's current anim mode. Special-cases class IDs 0xf3/0x14d (Throw→gMonsterAnimModeIndexB) and 0x21f/0x220/0x23a (Cast→gMonsterAnimModeIndexA). For other modes checks MonStats2 flag bits; uses the Andariel normal-death override for Death mode. Returns NULL if the unit is invalid or anim mode is out of range.
-static D2ClientMonAnimModeEntryStrc * sGetAnimModeDataEntry(D2UnitStrc * pUnit) {
+static D2ClientMonAnimModeEntryStrc * sGetAnimModeDataEntry(::UNIT * pUnit) {
     // Static local variables (originally global data)
     static D2ClientMonAnimModeEntryStrc gMonsterAnimModeDataGap[16] = {
     {
@@ -1169,7 +1169,7 @@ static D2ClientMonAnimModeEntryStrc * sGetAnimModeDataEntry(D2UnitStrc * pUnit) 
 }
 
 // Client-side per-frame animation driver for monster skill casting. Advances trail effects (StepAndCreateTrailEffects) when the skill has the movement flag set, and calls CltSetSkillFromCurrent at appropriate action frames (1-4) or on UNITFLAG_SKSRVDOFUNC clearance. Handles three special srvdofunc overrides (0x5F looping animation clamp, 0x7E frame wrap at 0xBFF, 0x98 inferno-state frame randomisation using MonStats2 frame bounds).
-static void sProcessSkillAnimation(D2UnitStrc * pUnit) {
+static void sProcessSkillAnimation(::UNIT * pUnit) {
     if (D2Common::Units::GetTypeInline(pUnit) != UNIT_MONSTER) {
       return;
     }
@@ -1244,7 +1244,7 @@ static void sProcessSkillAnimation(D2UnitStrc * pUnit) {
 }
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_21(D2UnitStrc * p) {
+static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_21(::UNIT * p) {
     if (!p) {
         return 0;
     }
@@ -1252,7 +1252,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_21(D2UnitStrc * p) 
 }
 
 // Called when a monster's skill/action animation completes (eAnimMode is one of the Skill1-3/attack/cast modes). Looks up the monster's base MonStats id and, with per-class special-case logic, decides the next animation mode. Skill1 (non-class-0x4e) snaps the unit's dynamic path to tile, restores velocity/path type and switches to Run. Otherwise it faces the confirmed target, and depending on the current anim mode and class id either: loops the current animation (returns without change for certain classes), transitions caster class 0x88 from Cast to Throw, fires special missiles for class 0x1f1 on GetHit (ExplodeOwnerMissile + SpawnRandomAttachedMissile), or transitions classes 0x193/0x194 into Attack2. Default fallthrough sets Neutral and re-inits the anim (InitAnimMode). No return; mutates unit anim state.
-static void sHandleSkillAnimEnd(D2UnitStrc * pUnit) {
+static void sHandleSkillAnimEnd(::UNIT * pUnit) {
     if (D2Common::Units::GetTypeInline(pUnit) != UNIT_MONSTER) {
       return;
     }
@@ -1352,7 +1352,7 @@ static void sHandleSkillAnimEnd(D2UnitStrc * pUnit) {
 
 // Spawns blood-trail particle missiles behind a bleeding running monster. Uses the unit seed to probabilistically skip frames (1/25, and 1/3 while running). Only proceeds for UNIT_MONSTER whose MonStats2 byBleed flag is set; spawn count comes from the item_extrablood stat or the passed default. For each drop it picks a direction-biased offset slot, scans the 8 collision-offset slots (gTxtCompilationMemPool tables) for a non-blocking tile near the unit's path X/Y, rolls a blood-missile variant (MISSILE_Blood1 + byBleed range), and creates it via MakeMissile. Advances the seed throughout; return value is a leftover register, not meaningful.
 // 1.14d mac: 0011bd68
-void __fastcall SpawnBloodParticles(D2UnitStrc * pUnit, int nDefaultCount, int nBloodDirSlot) {
+void __fastcall SpawnBloodParticles(::UNIT * pUnit, int nDefaultCount, int nBloodDirSlot) {
     // Static local variables (originally global data)
     static int gaBloodParticleOffsetsY[8] = { 0x2, 0x1, 0x0, -0x1, -0x2, -0x1, 0x0, 0x1 }; D2_STATIC_GUARD(gaBloodParticleOffsetsY, "D2Client::UNIT::Monster::SpawnBloodParticles::gaBloodParticleOffsetsY"); // 1.14d: 006da5f0
     static int gaBloodParticleOffsetsX[8] = { 0x0, -0x1, -0x2, -0x1, 0x0, 0x1, 0x2, 0x1 }; D2_STATIC_GUARD(gaBloodParticleOffsetsX, "D2Client::UNIT::Monster::SpawnBloodParticles::gaBloodParticleOffsetsX"); // 1.14d: 006da610
@@ -1418,7 +1418,7 @@ void __fastcall SpawnBloodParticles(D2UnitStrc * pUnit, int nDefaultCount, int n
 }
 
 // 1.14d mac: 0011c449
-static void sPreloadSequenceAnimations(D2UnitStrc * pUnit) {
+static void sPreloadSequenceAnimations(::UNIT * pUnit) {
     uint32_t nFrameSpeed;
     uint32_t nFrameEnd;
     uint32_t nFrameStart;
@@ -1441,7 +1441,7 @@ static void sPreloadSequenceAnimations(D2UnitStrc * pUnit) {
 // Returns nonzero when pModeEntry->bCheckMoveFlag is set, eMode < 0x10 and the monster's MonStats2 per-mode move bit (+0x104, bit eMode: A1mv/A2mv/SCmv/S1mv..S4mv) is set.
 // Called by MonsterMessage with a gaMonMsgAnimModeTable row; 1.14d asm 004afbc8..004afbf2.
 // 1.14d mac: 0011c3c6
-static uint32_t sIsModeMoveFlagSet(D2UnitStrc * pUnit, D2MonMsgAnimModeStrc * pModeEntry) {
+static uint32_t sIsModeMoveFlagSet(::UNIT * pUnit, D2MonMsgAnimModeStrc * pModeEntry) {
     int nMode;
     if (pUnit && pModeEntry) {
       D2MonStats2Txt* pMonStats2;
@@ -1464,7 +1464,7 @@ static uint32_t sIsModeMoveFlagSet(D2UnitStrc * pUnit, D2MonMsgAnimModeStrc * pM
 }
 
 // Spawns death-effect missiles for a monster. Uber minions that are not frozen emit MISSILE_Suicidefireexplode + MISSILE_Suicidecorpseexplode. All other monsters emit a glacial spike missile (offset by MonStats2 Height into the missile table) plus MISSILE_Icebreaksmoke.
-static void sSpawnDeathEffectMissiles(D2UnitStrc * pUnit) {
+static void sSpawnDeathEffectMissiles(::UNIT * pUnit) {
     D2SkillArgStrc sSkillArg;
     if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return;
@@ -1497,7 +1497,7 @@ static void sSpawnDeathEffectMissiles(D2UnitStrc * pUnit) {
 
 // Animation-mode callback driving a monster's burrow (submerge/emerge) transition. On mode 0xc (burrow down): clears the unit's targetable/attackable/valid-target flags, removes both its unit-related and monster collision footprints at its current cell, shrinks collision width to 5, clears the collision pattern, and starts a downward fading particle effect. On modes 0xe/0xa (emerge): re-sets those flags, re-adds collision, restores width 1 and pattern 0x3c01, and starts an upward fade. Reads position from static or dynamic path depending on unit type.
 // 1.14d mac: 0011c077
-static void sHandleBurrowTransition(D2UnitStrc * pUnit, int32_t nMsgType) {
+static void sHandleBurrowTransition(::UNIT * pUnit, int32_t nMsgType) {
     int32_t nPosY;
     int32_t nPosX;
     eCollisionFlags eAddCollisionFlag;
@@ -1635,7 +1635,7 @@ static inline D2MonStats2Txt * MONSTER_GetMonStats2Txt(int32_t nClassId) {
 }
 
 // Nonzero when the monster's client type-flag word (the same word GetNameModifierStringId tests) has bit 0 set.
-static inline uint32_t MONSTER_HasTypeFlag1(D2UnitStrc * pUnit) {
+static inline uint32_t MONSTER_HasTypeFlag1(::UNIT * pUnit) {
     if (UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
       return pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.wClientFlags & 1;
     }
@@ -1643,9 +1643,9 @@ static inline uint32_t MONSTER_HasTypeFlag1(D2UnitStrc * pUnit) {
     return 0;
 }
 
-// Central per-monster state/mode message dispatcher. Given a message type nMessageType (0..0x1d), a monster D2UnitStrc, and a server message handle, transitions the monster's path/anim mode: walk/run/move-to (0,1,4,5,etc.), got-hit (6,0x13), death (8) and dying/corpse (9), sequence/skill start (0x14,0x15,0x16), town-walk (0x12), etc. Restores collision and resets the 0x2000 path flag, sets target unit by type/GUID, calculates paths, applies per-classId special cases (unique death overlays/missiles/sounds, burrow transitions, special facing) keyed on the monster's base MonStats id, and updates UNITFLAG targetable/shadow/nodraw flags. Halts via Fog ErrorManager when a required pMessage is null. Tail applies velocity-percent stat changes and dispatches unique-mod walk callbacks. __fastcall (nMessageType in ECX, pUnit in EDX).
+// Central per-monster state/mode message dispatcher. Given a message type nMessageType (0..0x1d), a monster UNIT, and a server message handle, transitions the monster's path/anim mode: walk/run/move-to (0,1,4,5,etc.), got-hit (6,0x13), death (8) and dying/corpse (9), sequence/skill start (0x14,0x15,0x16), town-walk (0x12), etc. Restores collision and resets the 0x2000 path flag, sets target unit by type/GUID, calculates paths, applies per-classId special cases (unique death overlays/missiles/sounds, burrow transitions, special facing) keyed on the monster's base MonStats id, and updates UNITFLAG targetable/shadow/nodraw flags. Halts via Fog ErrorManager when a required pMessage is null. Tail applies velocity-percent stat changes and dispatches unique-mod walk callbacks. __fastcall (nMessageType in ECX, pUnit in EDX).
 // 1.14d mac: 0011948c
-void __fastcall MonsterMessage(int32_t nMessageType, D2UnitStrc * pUnit, D2ServerMessageHandleStrc * pMessage) {
+void __fastcall MonsterMessage(int32_t nMessageType, ::UNIT * pUnit, D2ServerMessageHandleStrc * pMessage) {
     int32_t nMonId;
     D2MonStats2Txt* pMonStats2;
     D2DynamicPathStrc* pDynPath = pUnit->pPath.pDynamicPath;
@@ -1759,7 +1759,7 @@ void __fastcall MonsterMessage(int32_t nMessageType, D2UnitStrc * pUnit, D2Serve
 
         CUnit::SetTargetByTypeAndGUID(pUnit, nValue, pMessage->nItemId);
         if (nMonId == 0x130 && nMessageType == 10) {
-          D2UnitStrc* pTarget = CUnit::GetConfirmedTargetUnit(pUnit);
+          ::UNIT* pTarget = CUnit::GetConfirmedTargetUnit(pUnit);
           CUnit::UnitDoOverlay(pTarget, OVERLAY_fingermageflames, 0);
         }
 
@@ -1948,7 +1948,7 @@ void __fastcall MonsterMessage(int32_t nMessageType, D2UnitStrc * pUnit, D2Serve
         switch (pMonStats->SplEndDeath) {
           case 1:
             if (pMonStats->minion1 >= 0 && pMonStats->minion1 < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-              D2UnitStrc* pSpawned = CUnit::CreateMissileOrMonster(nValue, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), UNIT_MONSTER, 0);
+              ::UNIT* pSpawned = CUnit::CreateMissileOrMonster(nValue, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), UNIT_MONSTER, 0);
               if (pSpawned) {
                 pSpawned->eUnitFlags &= ~UNITFLAG_TARGETABLE;
               }
@@ -2141,7 +2141,7 @@ void __fastcall MonsterMessage(int32_t nMessageType, D2UnitStrc * pUnit, D2Serve
 
       case 9: {
         D2Common::PATH::DynamicPath::SetOrClearFlag0x2000(pUnit, 0);
-        D2UnitStrc* pPlayer = Player::GetPlayerUnitUI();
+        ::UNIT* pPlayer = Player::GetPlayerUnitUI();
         if (!(pMonStats2->aFlagBytes[2] & Fog::BitBuffer::gadwBitMasks[3])) {
           D2Common::PATH::DynamicPath::SetCorpseCollision(pUnit, 0);
         }
@@ -2304,8 +2304,8 @@ void __fastcall MonsterMessage(int32_t nMessageType, D2UnitStrc * pUnit, D2Serve
     }
 }
 
-D2UnitStrc * __fastcall FindOwnerPlayer(D2UnitStrc * pUnit) {
-    D2UnitStrc* pOwnerPlayer;
+::UNIT * __fastcall FindOwnerPlayer(::UNIT * pUnit) {
+    ::UNIT* pOwnerPlayer;
     if (UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
       int nUnitGUID;
       nUnitGUID = pUnit->pUnitData.pUnitDataMonster->nOwnerGUID;
@@ -2318,7 +2318,7 @@ D2UnitStrc * __fastcall FindOwnerPlayer(D2UnitStrc * pUnit) {
     return nullptr;
 }
 
-uint32_t __fastcall NpcmenuParseSpeechData(D2UnitStrc * pUnit, uint8_t * pbNoSpeech, int * pnSpeechResult) {
+uint32_t __fastcall NpcmenuParseSpeechData(::UNIT * pUnit, uint8_t * pbNoSpeech, int * pnSpeechResult) {
     *pbNoSpeech = 1;
     *pnSpeechResult = -1;
     if (UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
@@ -2336,7 +2336,7 @@ uint32_t __fastcall NpcmenuParseSpeechData(D2UnitStrc * pUnit, uint8_t * pbNoSpe
 
 // Client-side initialization of a mercenary unit from a network packet. Sets ISMERC|TARGETABLE flags, reads the name/seed from the packet, rolls stats via RollMercStats using the current player's level and difficulty, then assigns skills (id, level, mode) from the HirelingTxt table, sets the localized name, and recalculates equipped item stats.
 // 1.14d mac: 0011c4c8
-void __fastcall MercInitFromPacket(D2UnitStrc * pUnit, D2MercInitArgStrc * pMercInit) {
+void __fastcall MercInitFromPacket(::UNIT * pUnit, D2MercInitArgStrc * pMercInit) {
     D2HirelingHireData sHireData;
     if (!(pUnit && pMercInit)) {
       return;
@@ -2387,7 +2387,7 @@ void __fastcall MercInitFromPacket(D2UnitStrc * pUnit, D2MercInitArgStrc * pMerc
 
 using ::D2Common::Units::GetTypeInline;
 // 1.14d mac: 0011c67c
-int __fastcall CanBeConverted(D2UnitStrc * pUnit) {
+int __fastcall CanBeConverted(::UNIT * pUnit) {
     if (!pUnit) {
       return 0;
     }
@@ -2417,7 +2417,7 @@ int __fastcall CanBeConverted(D2UnitStrc * pUnit) {
 
 void __fastcall CMonstersSetSpawnerMonsterClass(D2SCmdSetSpawnerMonsterStrc * pPacket) {
     uint32_t nNecroPetGUID;
-    D2UnitStrc* pMonsterUnit = CUnit::UnitGetFromId(pPacket->nUnitGUID, UNIT_MONSTER);
+    ::UNIT* pMonsterUnit = CUnit::UnitGetFromId(pPacket->nUnitGUID, UNIT_MONSTER);
     if (!pMonsterUnit) {
       return;
     }
@@ -2435,7 +2435,7 @@ void __fastcall CMonstersSetSpawnerMonsterClass(D2SCmdSetSpawnerMonsterStrc * pP
 
 // Client-side monster animation tick / end-of-cycle event dispatcher. Fires MonsterMessage(9) when SplEndDeath is set and both target coords are zero at the end of the frame cycle. Then switches on mode (pAnimModeEntry+4): advances the frame, clears collision/size, sets a path-point flag, or resets size to 0x100 depending on mode 0-3.
 // 1.14d mac: 00119363
-uint32_t __fastcall UpdateMonsterAnimByMode(D2UnitStrc * pUnit, D2ClientMonAnimModeEntryStrc * pAnimModeEntry) {
+uint32_t __fastcall UpdateMonsterAnimByMode(::UNIT * pUnit, D2ClientMonAnimModeEntryStrc * pAnimModeEntry) {
     if (!pUnit) {
       return 0;
     }
@@ -2490,10 +2490,10 @@ using ::D2Common::Units::GetTypeInline;
 
 // Client-side per-frame update tick for a monster/NPC unit (param is the unit; aliased as D2DynamicPathStrc). Skips if frozen-and-inactive; reads the unit's animation-mode entry, advances path/trail-effect stepping for walk modes, resolves the client-side target unit from the server path, periodically recalculates pathing, and faces the player when nearby. Computes name-color and the per-anim-mode completion flag, casts queued skill missiles, dispatches unique-mod get-hit handlers, interpolates path direction, fires the skill-anim-end handler, may spawn missile 0x1de on a DOUPDATE object, runs damage-state skill effects, and updates SFX/footstep sounds.
 // 1.14d mac: 0011b0cc
-void __fastcall UpdateUnitNameplate(D2UnitStrc * pDynamicPath) {
+void __fastcall UpdateUnitNameplate(::UNIT * pDynamicPath) {
     bool bHasDmgState;
     uint32_t nCheckResult;
-    D2UnitStrc* pTargetUnit;
+    ::UNIT* pTargetUnit;
     uint32_t nDistResult;
     int32_t nClassId;
     int32_t nTargetGUID;

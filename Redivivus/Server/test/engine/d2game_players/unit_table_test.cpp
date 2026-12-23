@@ -27,10 +27,10 @@ namespace {
 constexpr uint32_t kZombie = 2;
 
 struct Visits {
-    std::vector<D2UnitStrc *> aUnits;
+    std::vector<UNIT *> aUnits;
 };
 
-void __fastcall CollectUnit(::SGAMEDATA *, D2UnitStrc * pUnit, void * pArgs) {
+void __fastcall CollectUnit(::SGAMEDATA *, UNIT * pUnit, void * pArgs) {
     static_cast<Visits *>(pArgs)->aUnits.push_back(pUnit);
 }
 
@@ -59,7 +59,7 @@ TEST_CASE("unit tables: the player walk meets the players only, beside monsters"
     Visits tVisits;
     D2Game::UNIT::SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)CollectUnit, &tVisits);
     CHECK(tVisits.aUnits.size() == 2);
-    for (D2UnitStrc * pUnit : tVisits.aUnits) {
+    for (UNIT * pUnit : tVisits.aUnits) {
         CHECK(UnitGetType(pUnit) == UNIT_PLAYER);
     }
 

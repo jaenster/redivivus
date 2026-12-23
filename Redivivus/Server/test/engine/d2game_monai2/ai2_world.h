@@ -32,18 +32,18 @@ inline T V(T t) {
     return t;
 }
 
-inline void MakeSturdy(D2UnitStrc * pUnit) {
+inline void MakeSturdy(UNIT * pUnit) {
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_maxhp, kSturdyHp, 0);
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, kSturdyHp, 0);
 }
 
-inline POINT Coords(D2UnitStrc * pUnit) {
+inline POINT Coords(UNIT * pUnit) {
     POINT t;
     D2Common::Units::GetCoords(pUnit, &t);
     return t;
 }
 
-inline int Distance(D2UnitStrc * a, D2UnitStrc * b) {
+inline int Distance(UNIT * a, UNIT * b) {
     const POINT ta = Coords(a);
     const POINT tb = Coords(b);
     const int dx = ta.x > tb.x ? ta.x - tb.x : tb.x - ta.x;
@@ -51,15 +51,15 @@ inline int Distance(D2UnitStrc * a, D2UnitStrc * b) {
     return dx > dy ? dx : dy;
 }
 
-inline D2UnitStrc * FindMonster(uint32_t nGuid) {
+inline UNIT * FindMonster(uint32_t nGuid) {
     return D2Game::UNIT::SUnit::FindUnitFromTable(d2game_units::GetWorld()->pGame, UNIT_MONSTER, nGuid);
 }
 
-inline D2AiGeneralStrc * AiOf(D2UnitStrc * pMon) {
+inline D2AiGeneralStrc * AiOf(UNIT * pMon) {
     return D2Game::Ai::AiGeneral::GetAiGeneralFromUnitInline(pMon);
 }
 
-inline uint32_t Mode(D2UnitStrc * pUnit) {
+inline uint32_t Mode(UNIT * pUnit) {
     return pUnit->eAnimMode.eMonsterMode;
 }
 
@@ -77,7 +77,7 @@ struct Field {
     }
     bool Ok() const { return tPlayer.Ok() && tWild.Ok(); }
     ::SGAMEDATA * Game() const { return tPlayer.pGame; }
-    D2UnitStrc * Player() const { return tPlayer.pUnit; }
+    UNIT * Player() const { return tPlayer.pUnit; }
     ROOM * Room() const { return D2Common::Units::UnitGetRoom(tPlayer.pUnit); }
     void UpdateClient() {
         D2Game::GAME::Clients::UpdateSingleClient(tPlayer.pGame, tPlayer.pClient);
@@ -93,26 +93,26 @@ struct Field {
     }
     // A monster of monstats.txt row nClass at (dx, dy) from the player, its seed set to nSeed; null
     // when no free tile takes it.
-    D2UnitStrc * Spawn(int nClass, int dx, int dy, uint32_t nSeed, int nMode = 1) {
+    UNIT * Spawn(int nClass, int dx, int dy, uint32_t nSeed, int nMode = 1) {
         const POINT t = Coords(Player());
         d2game_units::ResetSeed(nSeed);
-        D2UnitStrc * p = D2Game::Monsters::Spawn::SpawnMonster(Game(), Room(), nClass, t.x + dx, t.y + dy, nMode);
+        UNIT * p = D2Game::Monsters::Spawn::SpawnMonster(Game(), Room(), nClass, t.x + dx, t.y + dy, nMode);
         if (p) {
             D2Common::Seed::InitSeedParam666(&p->sSeed, (int32_t)nSeed);
         }
         return p;
     }
     // Frees a monster this case spawned, its collision out first (as UnitScope frees one).
-    void Free(D2UnitStrc * p) {
+    void Free(UNIT * p) {
         D2GamePlayersTest::ClearUnitCollision(p);
         d2game_units::FreeUnit(p);
     }
     // A monster in the player's melee reach (IsInMeleeRange with no extra range): the spawn moves a
     // monster off an occupied tile, so the spots around the player are tried in turn.
-    D2UnitStrc * SpawnInReach(int nClass, uint32_t nSeed) {
+    UNIT * SpawnInReach(int nClass, uint32_t nSeed) {
         static const int kAround[8][2] = {{1, 0}, {0, 1}, {-1, 0}, {0, -1}, {1, 1}, {-1, 1}, {1, -1}, {-1, -1}};
         for (const auto & d : kAround) {
-            D2UnitStrc * p = Spawn(nClass, d[0], d[1], nSeed);
+            UNIT * p = Spawn(nClass, d[0], d[1], nSeed);
             if (p && D2Common::Units::IsInMeleeRange(p, Player(), 0)) {
                 return p;
             }

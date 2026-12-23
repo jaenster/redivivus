@@ -46,7 +46,7 @@
       "usedTypes": [
         "D2ClientStrc",
         "D2PetArgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint16_t",
         "uint32_t",
@@ -93,7 +93,7 @@
       "usedTypes": [
         "D2ModeChangeStrc",
         "D2PetArgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -172,7 +172,7 @@
         "D2PetListStrc",
         "D2PetStrc",
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2UnitType",
         "int32_t",
@@ -225,7 +225,7 @@
         "D2PetListStrc",
         "D2UnitDataPlayerPetsStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -261,7 +261,7 @@
       "usedTypes": [
         "D2PetStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "b4c0c437",
@@ -291,7 +291,7 @@
         "GetPlayerData"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "a7bc57e1",
       "paramStorage": [
@@ -328,7 +328,7 @@
       "usedTypes": [
         "D2PetListStrc",
         "D2PetStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -372,7 +372,7 @@
       "usedTypes": [
         "D2ClientStrc",
         "D2PetArgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint16_t",
         "uint32_t",
@@ -412,7 +412,7 @@
         "D2PetDataStrc",
         "D2PetStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "ePetType",
         "int32_t"
       ],
@@ -456,7 +456,7 @@
       "usedTypes": [
         "D2PetStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "8dfd23ad",
@@ -495,7 +495,7 @@
         "D2PetStrc",
         "D2UnitDataPlayerPetsStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -537,7 +537,7 @@
         "D2PetListStrc",
         "D2PetStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "4c425eee",
@@ -609,7 +609,7 @@
       ],
       "usedTypes": [
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eAct",
         "eD2LevelId",
@@ -656,7 +656,7 @@
       ],
       "usedTypes": [
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint16_t",
         "uint8_t",
@@ -709,7 +709,7 @@
         "D2PetStrc *",
         "D2UnitDataPlayerPetsStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "pfnPetForEachCallback"
@@ -752,7 +752,7 @@
       "usedTypes": [
         "D2PetStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "ePetType",
         "int32_t"
@@ -793,7 +793,7 @@
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "354dbf8f",
@@ -827,7 +827,7 @@
         "D2PetStrc",
         "D2UnitDataPlayerPetsStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -864,7 +864,7 @@
         "D2PetStrc",
         "D2UnitDataPlayerPetsStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "f30b724c",
@@ -903,7 +903,7 @@
       "usedTypes": [
         "D2UnitDataPlayerPetsStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -955,7 +955,7 @@
         "D2PetStrc",
         "D2UnitDataPlayerPetsStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -1000,7 +1000,7 @@
         "D2PetStrc",
         "D2UnitDataPlayerPetsStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -1039,7 +1039,7 @@
         "RemovePetByGuidAndNotify"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2UnitType",
         "int32_t",
@@ -1089,7 +1089,7 @@
         "ROOM",
         "D2UnitDataPlayerPetsStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint16_t"
       ],
@@ -1133,7 +1133,7 @@
         "D2PetListStrc",
         "D2PetStrc",
         "D2UnitDataPlayerPetsStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -1177,7 +1177,7 @@
         "D2PetStrc",
         "D2UnitDataPlayerPetsStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint8_t"
       ],
@@ -1215,7 +1215,7 @@
         "D2PetStrc",
         "D2PetStrc *",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "ePetType",
         "int32_t"
@@ -1257,7 +1257,7 @@
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -1309,7 +1309,7 @@
         "D2SkillStrc",
         "D2SkillsTxt",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2Skills",
         "int32_t"
@@ -1343,7 +1343,7 @@
       "usedTypes": [
         "D2DataTableTxtStrc",
         "D2PetTypeTxt",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "51c8c79f",
@@ -1383,7 +1383,7 @@
         "D2PetListStrc",
         "D2UnitDataPlayerPetsStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -1422,7 +1422,7 @@
         "D2PetListStrc",
         "D2UnitDataPlayerPetsStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -1462,7 +1462,7 @@
         "D2PetArguments",
         "D2PetListStrc",
         "D2PetStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -1514,7 +1514,7 @@
         "D2PetArguments",
         "D2PetListStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -1565,7 +1565,7 @@
         "D2PetArgStrc",
         "D2PetDataStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -1611,7 +1611,7 @@
       ],
       "usedTypes": [
         "D2UniqueItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "57e7db25",

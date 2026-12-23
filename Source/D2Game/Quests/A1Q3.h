@@ -19,7 +19,7 @@ struct D2BitBufferStrc;
 struct D2ObjectOperateFnArg;
 struct D2QuestArgStrc;
 struct D2QuestDataStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct SGAMEDATA;
 
 namespace D2Game::Quests::QUESTS::A1Q3 {
@@ -28,9 +28,9 @@ namespace D2Game::Quests::QUESTS::A1Q3 {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 // NpcGossipHandler (A1Q3 "Tools of the Trade") — gossip/announce callback bound via SetStateAndBroadcast. Decides whether to push a quest-update (msg=3) to the player. Suppresses the update unless the quest is finishing right now: only sends if (Completed OR FinishedInPreviousGame) AND NOT JustCompleted AND NOT CannotCompleteQuestInGame. State transitions: none (read-only; emits SendQuestUpdateToPlayer).
-BOOL __fastcall NpcGossipHandler(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall NpcGossipHandler(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // SyncQuestProgress (A1Q3) — per-unit iterator callback (IteratePlayerOrMonsterUnits) that mirrors the shared quest's nStateFlag into each player's quest record. If quest not yet Completed and reward not yet awaiting: read QuestData.nStateFlag and persist it as a record bit. Transitions: nStateFlag==2 -> SetQuestState Step0x02; nStateFlag==3 or 4 -> SetQuestState Step0x03.
-BOOL __fastcall SyncQuestProgress(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall SyncQuestProgress(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // Q03_Callback_02 (A1Q3) — state-2 handler; fires when interacting with Charsi (nClassId 0x9a). Drives the two completion paths: if bRewardGiven -> sync progress to all units, broadcast state 1 (RewardAwaits/intro) via NpcGossipHandler, clear bRewardGiven. Else if bAcceptedQuest -> broadcast state 0xd (JustCompleted), clear bAcceptedQuest. No direct quest-record bit writes here (state pushed via SetStateAndBroadcast).
 void __fastcall NpcDeactivateCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
 // Q03_Callback_11 (A1Q3) — Charsi (NPC 0x9a) dialog/menu handler. msgIndex 0xa3 = "give Malus / complete": if not yet Completed, registers the player, and if player carries the Horadric Malus (item 'hdm ') marks the quest done: SetQuestState JustCompleted + RewardAwaits, sends quest info, removes the Malus from inventory, decrements item count, auto-completes for high-level party members, advances nStateFlag 4->5, sets bQuestAccepted, SetQuestRecordState JustCompleted, runs sequence filter. msgIndex 0x92 = Charsi menu pick: sets nStateFlag 2 and bRewardGiven (arms the imbue reward).
@@ -40,7 +40,7 @@ void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestData, struc
 void __fastcall NpcActivateCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
 // DeactivateToolsOfTrade (A1Q3) — finalizes/closes out the quest for a player. Unconditionally SetQuestState Completed and UnsetQuestState RewardAwaits. If the quest was NOT already FinishedInPreviousGame, deactivate the shared quest object (bIsActive=false) and debug-log "deactivated tools of trade". State transitions: -> Completed, clears RewardAwaits.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q3.cpp
-void __fastcall DeactivateToolsOfTrade(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+void __fastcall DeactivateToolsOfTrade(::SGAMEDATA * pGame, struct UNIT * pUnit);
 // Q03_Callback_03 (A1Q3) — state-3 handler. When entering with pTextControl==1 and nStateFlag==2 and the record shows neither Completed nor RewardAwaits: if no prior state, broadcast state 1 (intro/RewardAwaits) via NpcGossipHandler; then advance nStateFlag to 3, sync progress to all units, and clear its own slot handler (one-shot). If not in-introduction, just clears its handler slot. Read-only on quest record (uses Step states via sync).
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q3.cpp
 void __fastcall ChangedLevelCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
@@ -58,11 +58,11 @@ void __fastcall CallbackUnknown1(struct D2QuestDataStrc * pQuestData, struct D2Q
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q3.cpp
 BOOL __fastcall OperateFuncUseMalus(struct D2ObjectOperateFnArg * pOperation);
 // ActiveFilter (A1Q3) — predicate: is the quest "active" (shows quest log / NPC has dialog) for this player+Charsi? Returns false if target isn't Charsi (0x9a) or quest is Completed. Returns true if quest started (nStateFlag!=0) and reward not yet awaiting. Otherwise true only if player is level >=8 AND carries the Horadric Malus ('hdm '). Read-only.
-bool __fastcall ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct D2UnitStrc * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2UnitStrc * pUnitEx);
+bool __fastcall ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct UNIT * pUnit, struct D2BitBufferStrc * pBitBuffer, struct UNIT * pUnitEx);
 // CheckPlayerHasMalus (A1Q3) — party-iteration callback. If this player carries the Horadric Malus ('hdm '), set the shared A1Q3 flag bPartyHasMalus=1 (used by sCheckPartyHasMalus to test whether anyone in the party holds the Malus). No quest-record writes.
-void __fastcall CheckPlayerHasMalus(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+void __fastcall CheckPlayerHasMalus(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // StatusFilter (A1Q3) — computes the quest-log/journal display status code (*nUnknown) for this player. If RewardAwaits bit set -> code 0x0a. Else if nobody in party holds the Malus: in-introduction branch maps record state to a code — JustCompleted -> 0x10a (if RewardAwaits) else 0xd; CannotCompleteQuestInGame -> 0x0c; nStateFlag<5 -> nStateFlagPrev; else (flag>=5) if record JustCompleted, code = 0x04 + (level>=8 ? 8 : 0). If someone holds the Malus and quest not Completed -> code 0x02. Read-only on record.
-bool __fastcall StatusFilter(struct D2QuestDataStrc * pQuestData, struct D2UnitStrc * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode);
+bool __fastcall StatusFilter(struct D2QuestDataStrc * pQuestData, struct UNIT * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode);
 // SequenceFilter (A1Q3) — quest-sequence advance hook. If nStateFlag==0 and in-introduction: set nStateFlag to 1 (kick the quest into started state). If nStateFlag==5 (done) or not in-introduction: chain to the next quest in the sequence (nSequenceQuestId = A1Q4 Sisters to the Slaughter) by calling its pSequence. No quest-record writes.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q3.cpp
 bool __fastcall SequenceFilter(struct D2QuestDataStrc * pQuestData);

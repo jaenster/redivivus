@@ -16,7 +16,7 @@
 
 // Forward declarations
 struct D2SeedStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct SGAMEDATA;
 
 // Data types
@@ -24,7 +24,7 @@ struct SGAMEDATA;
 #define D2_DEFINED_D2ObjectModeArg
 struct D2ObjectModeArg {
     /* 0x00 */ struct SGAMEDATA * pGame;
-    /* 0x04 */ struct D2UnitStrc * pVictim;
+    /* 0x04 */ struct UNIT * pVictim;
 };
 
 #endif // D2_DEFINED_D2ObjectModeArg
@@ -32,7 +32,7 @@ struct D2ObjectModeArg {
 #define D2_DEFINED_D2ObjectOperateFnArg
 D2_PACKED_BEGIN struct __attribute__((packed)) D2ObjectOperateFnArg {
     /* 0x00 */ D2ObjectModeArg sArg;
-    /* 0x08 */ struct D2UnitStrc * pAttacker;
+    /* 0x08 */ struct UNIT * pAttacker;
     /* 0x0C */ struct D2SeedStrc * pSeed;
     /* 0x10 */ int nObjectClassId;
 }; D2_PACKED_END

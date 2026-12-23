@@ -35,14 +35,14 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2QuestDataA2Q4Strc) == 0x48, "D2_N
 
 #ifndef RECON_FPTD_fpExecuteOnUnitFunction
 #define RECON_FPTD_fpExecuteOnUnitFunction
-typedef BOOL (__fastcall *fpExecuteOnUnitFunction)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg);
+typedef BOOL (__fastcall *fpExecuteOnUnitFunction)(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg);
 #endif
 
 namespace D2Game::Quests::QUESTS::A2Q4 {
 
 // A2Q4 "The Arcane Sanctuary" - ActiveFilter. Decides whether an NPC (target classId) currently has a quest-active gossip option for this player. Returns false if Sanctuary already Completed(0). For Drognan(0x14b): blocked if RewardAwaits(1); offers Step0x07 if portal not yet placed, or Step0x08 once portal exists (sSub.bHaremBlockerNeutral). For Atma/Cain (0xb1 stateFlag==1, 0xc9 stateFlag==2): offers Completed path unless RewardAwaits set. Filtered out if the chosen quest-record state bit is already set.
 // 1.14d mac: 00225889
-bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
+bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, ::UNIT * pUnitEx) {
     if (D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheArcaneSanctuary, QUESTSTATE_Completed) != 1) {
       if (nTargetClassId == 0x14b) {
         if (D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheArcaneSanctuary, QUESTSTATE_RewardAwaits) != 1) {
@@ -81,7 +81,7 @@ void __fastcall PlayerLeavesGameCallback(D2QuestDataStrc * pQuestData, D2QuestAr
 
 // A2Q4 - NotifyArcaneComplete. Per-player journal-update callback used as the broadcast fn for SetStateAndBroadcast. Sends a quest-update packet (subcmd 0xb) to the player ONLY when the Sanctuary record is in a "completed-ish" state: (Completed(0) OR FinishedInPreviousGame(0xf)) AND NOT JustCompleted(0xd) AND NOT CannotCompleteQuestInGame(0xe). Otherwise no-op.
 // 1.14d mac: 00225acb
-BOOL __fastcall NotifyArcaneComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall NotifyArcaneComplete(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheArcaneSanctuary, QUESTSTATE_Completed);
@@ -101,7 +101,7 @@ BOOL __fastcall NotifyArcaneComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, vo
 
 // A2Q4 - UpdateQuestRecord. Per-player iterator callback: mirrors the in-memory quest stateFlag into the persisted quest-record step bits. Skips if Completed(0) or RewardAwaits(1) already set. Maps nStateFlag: 2->Step0x02, 3->Step0x03; 4 with prev 2/3 -> Step0x04, prev 4 -> Step0x05. Drives the journal progression as the player talks to NPCs / opens the Cellar.
 // 1.14d mac: 0022b3ef
-BOOL __fastcall UpdateQuestRecord(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall UpdateQuestRecord(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheArcaneSanctuary, QUESTSTATE_Completed);
@@ -190,7 +190,7 @@ static void __stdcall OnJournalActivate(D2QuestDataA2Q4Strc * pQuestData, D2Ques
       return;
     }
 
-    D2UnitStrc* pUnit = UNIT::SUnit::FindUnitFromTable(pQuestContext->pGame, UNIT_OBJECT, pQuestData->nJerhynObjectGUID);
+    ::UNIT* pUnit = UNIT::SUnit::FindUnitFromTable(pQuestContext->pGame, UNIT_OBJECT, pQuestData->nJerhynObjectGUID);
     if (!pUnit) {
       return;
     }
@@ -345,7 +345,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
 
 // A2Q4 - SetCannotComplete. Per-player iterator callback (pGame carries the difficulty at byte[0x6d]). If the Sanctuary is neither Completed(0) nor RewardAwaits(1), sets CannotCompleteQuestInGame(0xe) on that player's record - marks the quest unreachable this game (e.g. portal placed but reward not earned by this player).
 // 1.14d mac: 002275cf
-BOOL __fastcall SetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall SetCannotComplete(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheArcaneSanctuary, QUESTSTATE_Completed);
@@ -364,7 +364,7 @@ BOOL __fastcall SetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void 
 namespace D2Game {
 
 // 1.14d mac: 002259ac
-void __fastcall SetArcaneCompleteOnPartyMember(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+void __fastcall SetArcaneCompleteOnPartyMember(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheArcaneSanctuary, QUESTSTATE_Completed);
@@ -406,7 +406,7 @@ namespace D2Game::Quests::QUESTS::A2Q4 {
 
 // A2Q4 - CheckArcaneAndReward. Per-player iterator callback: the actual quest-COMPLETE grant. If not already Completed(0)/RewardAwaits(1) and the player is standing in LEVEL_ArcaneSanctuary, sets the full completion bit set on the record: JustCompleted(0xd), RewardAwaits(1), Completed(0), clears all step bits, then re-sets Step0x08+Step0x07; finally propagates completion to every party member via SetArcaneCompleteOnPartyMember.
 // 1.14d mac: 00227483
-BOOL __fastcall CheckArcaneAndReward(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall CheckArcaneAndReward(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     ROOM* pRoom;
     eD2LevelId eLevel;
     D2BitBufferStrc* pBitBuffer = GetQuestBitBuffer(pGame, pUnit);
@@ -547,7 +547,7 @@ void __fastcall OnAct2Guard2Created(::SGAMEDATA * pGame, ROOM * pRoom, int32_t n
 }
 
 // A2Q4 - CheckJerhynGateOpen. One-shot edge detector: returns 1 the first time Jerhyn's initial-talk flag is set and the gate has not yet been opened (then latches bJerhynGateOpened). Used to open the Lut Gholein palace harem gate once Jerhyn has been spoken to.
-BOOL __fastcall CheckJerhynGateOpen(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+BOOL __fastcall CheckJerhynGateOpen(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2QuestDataStrc* pQuest = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheArcaneSanctuary);
     if (pQuest) {
       D2QuestDataA2Q4Strc* pA2Q4Data;
@@ -565,7 +565,7 @@ using ::D2Common::Units::GetGUIDInline;
 
 // A2Q4 - BlockHaremRoomForPlayerAccess. Spawns a blocking object (classId 0x13e) just in front of the player to wall off the harem/palace room until the quest opens it. Tries player-pos offset, then a fallback offset; on success marks the substruct occupied and records the object GUID.
 // 1.14d mac: 00226cdd
-void __fastcall BlockHaremRoomForPlayerAccess(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit) {
+void __fastcall BlockHaremRoomForPlayerAccess(D2QuestDataStrc * pQuestData, ::UNIT * pUnit) {
     POINT ptPlayerPos;
     D2QuestDataA2Q4Strc* pA2Q4Specific = pQuestData->pQuestSpecificData.pA2Q4;
     D2Common::Units::GetCoords(pUnit, &ptPlayerPos);
@@ -579,7 +579,7 @@ void __fastcall BlockHaremRoomForPlayerAccess(D2QuestDataStrc * pQuestData, D2Un
     pA2Q4Specific->nHaremBlockerX = ptPlayerPos.x - 2;
     uint8_t bForcedSpawn = 1;
     pA2Q4Specific->nHaremBlockerY = ptPlayerPos.y - 1;
-    D2UnitStrc* pBlockerUnit = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0x13e, pA2Q4Specific->nHaremBlockerX, pA2Q4Specific->nHaremBlockerY, pQuestData->pGame, D2Common::Units::UnitGetRoom(pUnit), bForcedSpawn, nInitialMode, pNullArg);
+    ::UNIT* pBlockerUnit = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0x13e, pA2Q4Specific->nHaremBlockerX, pA2Q4Specific->nHaremBlockerY, pQuestData->pGame, D2Common::Units::UnitGetRoom(pUnit), bForcedSpawn, nInitialMode, pNullArg);
     if (!pBlockerUnit) {
       pNullArg = 0;
       nInitialMode = 0;
@@ -623,7 +623,7 @@ void __fastcall InitFuncHaremBlocker(D2ObjectInitFnArg * pInitArg) {
 
 // A2Q4 (A2Q6/Duriel-related) - Q14_CheckDurielProximity. Per-player iterator: if The Seven Tombs (Duriel) is not Completed(0)/RewardAwaits(1) and the player is within ~31 units of the tracked Duriel-quest coords, sets the proximity flag and records the player GUID. Reads A2Q4 quest data block (shared union) for the coords. Returns 1 on trigger.
 // 1.14d mac: 00227263
-BOOL __fastcall CheckDistanceToHaremBlocker(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall CheckDistanceToHaremBlocker(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2BitBufferStrc* pBitBuffer = GetQuestBitBuffer(pGame, pUnit);
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Completed);
     if (bQuestState == 1) {
@@ -685,7 +685,7 @@ BOOL __fastcall GetSummonerCoords(::SGAMEDATA * pGame, D2CoordStrc * pCoord) {
 
 // A2Q4 - CheckJustCompleted. Per-player iterator: reads (queries, does not write) the JustCompleted(0xd) bit of the Sanctuary record for each player. Side-effect-free probe used during the staff-altar operate flow alongside CheckArcaneAndReward/SetCannotComplete.
 // 1.14d mac: 00227646
-BOOL __fastcall CheckJustCompleted(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall CheckJustCompleted(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[pGame->nDifficulty];
     D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheArcaneSanctuary, QUESTSTATE_JustCompleted);
     return 0;
@@ -698,7 +698,7 @@ BOOL __fastcall OperateFuncReadHorazonsJournal(D2ObjectOperateFnArg * pOperation
     ::SGAMEDATA* pGame;
     ROOM* pAltarRoom;
     D2QuestDataA2Q4Strc* pA2Q4Specific;
-    D2UnitStrc* pUnit = pOperation->sArg.pVictim;
+    ::UNIT* pUnit = pOperation->sArg.pVictim;
     if (!pUnit || UnitGetMode(pUnit) == Death) {
       D2ObjectsTxt* pTxtObjects;
       D2Common::Units::ChangeAnimMode(pUnit, 1);
@@ -792,7 +792,7 @@ namespace D2Game::Quests::QUESTS {
 // A2Q4 (The Seven Tombs) quest timer callback that manages Jerhyn's replacement cycle: if Jerhyn's monster AI is still active it clears it (or removes the object unit if AI is absent), then once bShouldSpawnJerhyn is false spawns the Jerhyn NPC (classId 0xc9) at a position offset relative to whether the Seven Tombs quest has progressed, recording the spawn GUID and coordinates in the quest-specific data.
 // 1.14d mac: 00226a56
 static void __stdcall sReplaceJerhyn(D2QuestDataStrc * pQuestData, ROOM * pRoom, POINT * pPoint) {
-    D2UnitStrc* pSevenTombsData;
+    ::UNIT* pSevenTombsData;
     BOOL nHasAi;
     ROOM* pNearbyRoom;
     D2QuestDataA2Q4Strc* pA2Q4Data;
@@ -881,7 +881,7 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
 
     D2QuestDataA2Q4Strc* pA2Q4 = pQuestData->pQuestSpecificData.pA2Q4;
     if (pA2Q4->bJerhynAiActive == '\x01') {
-      D2UnitStrc* pJerhyn = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_MONSTER, pA2Q4->nJerhynMonsterGUID);
+      ::UNIT* pJerhyn = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_MONSTER, pA2Q4->nJerhynMonsterGUID);
       if (!pJerhyn) {
         pA2Q4->bJerhynAiActive = '\0';
       } else {
@@ -902,7 +902,7 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
     }
 
     if (pA2Q4->bShouldSpawnJerhyn == '\0' && pA2Q4->bPortalJerhynSpawned != '\0') {
-      D2UnitStrc* pJerhynObject = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_OBJECT, pA2Q4->nJerhynObjectGUID);
+      ::UNIT* pJerhynObject = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_OBJECT, pA2Q4->nJerhynObjectGUID);
       if (pJerhynObject) {
         POINT ptPos;
         D2Common::Units::GetCoords(pJerhynObject, &ptPos);
@@ -982,7 +982,7 @@ void __fastcall PlaceJerhyn(D2QuestDataStrc * pQuestData, D2ObjectInitFnArg * pO
     ROOM* pSpawnRoom = pObjectInitArg->pRoom;
     nSpawnX.y = pObjectInitArg->nY;
     FindSpawnableLocation(pSpawnRoom, &nSpawnX, 2, 0x100, &pSpawnRoom, 10, 100);
-    D2UnitStrc* pSevenTombsData = Monster::Create::SpawnMonsterAtRoomPos(pQuestData->pGame, pSpawnRoom, nSpawnX.x, nSpawnX.y, 0xc9, eD2MonsterAnimMode_ns::Neutral, -1, 0);
+    ::UNIT* pSevenTombsData = Monster::Create::SpawnMonsterAtRoomPos(pQuestData->pGame, pSpawnRoom, nSpawnX.x, nSpawnX.y, 0xc9, eD2MonsterAnimMode_ns::Neutral, -1, 0);
     if (!pSevenTombsData) {
       return;
     }
@@ -1052,7 +1052,7 @@ BOOL __fastcall ShouldBlockJerhyn(::SGAMEDATA * pGame) {
 
 // A2Q7 server AI logic for the Jerhyn NPC, gating his movement to the palace and the Duriel reveal. Out-params *pbRunDefaultAi/*pbDelayNextMove tell the caller the desired idle/move outcome. Bails (idle: 1,0) unless the Arcane Sanctuary quest is in progress and Seven Tombs is appropriately staged. When conditions hold it walks Jerhyn toward the recorded target coords (WalkToCoords), and once close locates the Duriel-tomb portal object, finds free neighbouring-room coordinates and relocates Jerhyn there (RelocateUnit), updating the A2Q4 quest-specific data flag bytes that track his progress.
 // 1.14d mac: 00226f57
-void __fastcall JerhynNpcAILogic(::SGAMEDATA * pGame, D2UnitStrc * pUnit, BOOL * pbRunDefaultAi, BOOL * pbDelayNextMove) {
+void __fastcall JerhynNpcAILogic(::SGAMEDATA * pGame, ::UNIT * pUnit, BOOL * pbRunDefaultAi, BOOL * pbDelayNextMove) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheArcaneSanctuary);
     if (!pQuestData || !pQuestData->bIsNotIntroduction) {
       *pbRunDefaultAi = 1;
@@ -1109,7 +1109,7 @@ void __fastcall JerhynNpcAILogic(::SGAMEDATA * pGame, D2UnitStrc * pUnit, BOOL *
       }
 
       if (Monster::AI::GetDistanceToCoords(pUnit, pA2Q4Data->nHaremBlockerX, pA2Q4Data->nHaremBlockerY) <= 2) {
-        D2UnitStrc* pHaremBlocker = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, pA2Q4Data->nJerhynObjectGUID);
+        ::UNIT* pHaremBlocker = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, pA2Q4Data->nJerhynObjectGUID);
         if (!pHaremBlocker) {
           *pbRunDefaultAi = 0;
           *pbDelayNextMove = 1;

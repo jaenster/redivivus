@@ -42,7 +42,7 @@ constexpr int kArrow = 0;
 
 int CountNewOfClass(const UnitSet & tBefore, int nClass) {
     int n = 0;
-    for (D2UnitStrc * p : d2game_units::UnitsOfType(UNIT_MONSTER)) {
+    for (UNIT * p : d2game_units::UnitsOfType(UNIT_MONSTER)) {
         if (!tBefore.count(std::make_pair((int)UNIT_MONSTER, (uint32_t)p->dwId)) && (int)p->nClassId == nClass) {
             n++;
         }
@@ -59,7 +59,7 @@ TEST_CASE("skills3: a missile with hit-function 6 leaves a monster of sHitPar1 w
     FieldPlayer tPlayer(1, "SkSpawnHit");
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.Unit();
+    UNIT * pUnit = tPlayer.Unit();
     ::SGAMEDATA * pGame = Game();
     MissileRowGuard tGuard(kArrow);
     // 0x005aa1c0: SpawnMonster(room, sHitPar1, missile x, y, sHitPar2) when 0 <= sHitPar2 < 16, else 1.
@@ -68,7 +68,7 @@ TEST_CASE("skills3: a missile with hit-function 6 leaves a monster of sHitPar1 w
     tGuard.Row()->nSrvHitFunc = 6;
     tGuard.Row()->sHitPar1 = 0;
     tGuard.Row()->sHitPar2 = 1;
-    D2UnitStrc * pMissile = SkSrv::CreateMissileFromUnit(pGame, (eMissilesId)kArrow, pUnit, (eD2Skills)0, 1, 0, 0, X(pUnit) + 5, Y(pUnit), 0);
+    UNIT * pMissile = SkSrv::CreateMissileFromUnit(pGame, (eMissilesId)kArrow, pUnit, (eD2Skills)0, 1, 0, 0, X(pUnit) + 5, Y(pUnit), 0);
     REQUIRE(pMissile != nullptr);
     const uint32_t nGuid = pMissile->dwId;
     UnitSet tBefore = d2game_units::AllUnits();
@@ -99,7 +99,7 @@ TEST_CASE("skills3: a piercing missile whose countdown ran out takes the nearest
     FieldPlayer tPlayer(1, "SkPierceRt");
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.Unit();
+    UNIT * pUnit = tPlayer.Unit();
     ::SGAMEDATA * pGame = Game();
     MissileRowGuard tGuard(kArrow);
     tGuard.Row()->Param2 = 12;
@@ -107,9 +107,9 @@ TEST_CASE("skills3: a piercing missile whose countdown ran out takes the nearest
     tGuard.Row()->LevRange = 4;
     const int nLevel = 3;
     const int nFrames = 30 + (nLevel - 1) * 4;
-    D2UnitStrc * pTarget = SpawnNear(pUnit, 0, 4, 0);
+    UNIT * pTarget = SpawnNear(pUnit, 0, 4, 0);
     REQUIRE(pTarget != nullptr);
-    D2UnitStrc * pMissile = SkSrv::CreateMissileFromUnit(pGame, (eMissilesId)kArrow, pUnit, (eD2Skills)0, nLevel, 0, 0, X(pUnit) + 3, Y(pUnit), 0);
+    UNIT * pMissile = SkSrv::CreateMissileFromUnit(pGame, (eMissilesId)kArrow, pUnit, (eD2Skills)0, nLevel, 0, 0, X(pUnit) + 3, Y(pUnit), 0);
     REQUIRE(pMissile != nullptr);
     // 0x005aa650 with flag 2 in the target word and the countdown at 0: 0x005aa5b0 finds a monster within
     // Param2 of the missile and 0x005aa460 aims at it: total and current frames Range + (level - 1) *

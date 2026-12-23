@@ -38,13 +38,13 @@ void KillRows(Field & f, int nFirst, int nLast, uint32_t nSeedBase, Tally & t) {
         CAPTURE(nClass);
         UnitScope tScope;
         const size_t nItemsBefore = d2game_units::UnitsOfType(UNIT_ITEM).size();
-        D2UnitStrc * pKiller = nullptr;
+        UNIT * pKiller = nullptr;
         if (nClass % 3 == 0) {
             pKiller = f.Player();
         } else if (nClass % 3 == 1) {
             pKiller = f.Spawn(kFallen, -4, 0, nSeedBase + 0x800 + (uint32_t)nClass);
         }
-        D2UnitStrc * pMon = f.Spawn(nClass, 3, 0, nSeedBase + (uint32_t)nClass);
+        UNIT * pMon = f.Spawn(nClass, 3, 0, nSeedBase + (uint32_t)nClass);
         if (!pMon || D2Common::DATATBLS::ItemStats::StatsGetState(pMon, STATE_uninterruptable)) {
             continue;
         }
@@ -64,7 +64,7 @@ void KillRows(Field & f, int nFirst, int nLast, uint32_t nSeedBase, Tally & t) {
         d2game_units::ResetSeed(nSeedBase + 0x400 + (uint32_t)nClass);
         D2Game::UNIT::SUnitDmg::KillMonster(f.Game(), pMon, pKiller, 1);
         t.nKilled++;
-        D2UnitStrc * p = FindMonster(nGuid);
+        UNIT * p = FindMonster(nGuid);
         // KillMonster leaves the unit dying or dead, or (a death that frees it) gone; it never stays
         // in a living mode with its class unchanged.
         if (p && p->nClassId == nClass) {

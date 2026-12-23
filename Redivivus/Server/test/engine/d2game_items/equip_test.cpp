@@ -11,8 +11,8 @@ using namespace d2game_items;
 
 namespace {
 
-D2UnitStrc * Worn(D2UnitStrc * pPlayer, int nBodyLoc) {
-    for (D2UnitStrc * pItem = Inv::GetFirstItem(InvOf(pPlayer)); pItem; pItem = Inv::GetNextItem(pItem)) {
+UNIT * Worn(UNIT * pPlayer, int nBodyLoc) {
+    for (UNIT * pItem = Inv::GetFirstItem(InvOf(pPlayer)); pItem; pItem = Inv::GetNextItem(pItem)) {
         if (ModeOf(pItem) == eD2ItemAnimMode_ns::Equipment && (int)CItems::GetBodyLocation(pItem) == nBodyLoc) {
             return pItem;
         }
@@ -21,7 +21,7 @@ D2UnitStrc * Worn(D2UnitStrc * pPlayer, int nBodyLoc) {
 }
 
 // Picks the new item up and puts it on the body location; the item stays on the cursor on failure.
-bool Wear(D2UnitStrc * pPlayer, D2UnitStrc * pItem, eD2BodyLoc eLoc, BOOL * pbBad = nullptr) {
+bool Wear(UNIT * pPlayer, UNIT * pItem, eD2BodyLoc eLoc, BOOL * pbBad = nullptr) {
     BOOL bBad = 0;
     const BOOL bOk = IMode::EquipItemToBodyLoc(Town().pGame, pPlayer, UnitGetId(pItem), eLoc, 0, &bBad);
     if (pbBad) {
@@ -30,12 +30,12 @@ bool Wear(D2UnitStrc * pPlayer, D2UnitStrc * pItem, eD2BodyLoc eLoc, BOOL * pbBa
     return bOk && ModeOf(pItem) == eD2ItemAnimMode_ns::Equipment;
 }
 
-D2UnitStrc * CursorItem(D2UnitStrc * pPlayer) {
+UNIT * CursorItem(UNIT * pPlayer) {
     return Inv::INVENTORYGetHandItem(InvOf(pPlayer));
 }
 
 // Strong enough for any base item.
-void MakeStrong(D2UnitStrc * pPlayer) {
+void MakeStrong(UNIT * pPlayer) {
     SetStat(pPlayer, UNITSTAT_strength, 250);
     SetStat(pPlayer, UNITSTAT_dexterity, 250);
     SetStat(pPlayer, UNITSTAT_level, 99);
@@ -48,7 +48,7 @@ TEST_CASE("d2game items: an item is worn only where its item type may go") {
     Hero tHero(0);
     REQUIRE(tHero.pPlayer != nullptr);
     MakeStrong(tHero.pPlayer);
-    D2UnitStrc * pCap = GroundItem("cap");
+    UNIT * pCap = GroundItem("cap");
     REQUIRE(pCap != nullptr);
     REQUIRE(PickUp(tHero.pPlayer, pCap));
     // A helm: itemtypes.txt gives "helm" BodyLoc1 = BodyLoc2 = head.
@@ -70,7 +70,7 @@ TEST_CASE("d2game items: an item is worn only where its item type may go") {
     CHECK(ModeOf(pCap) == eD2ItemAnimMode_ns::Cursor);
     CHECK(Worn(tHero.pPlayer, BODYLOC_HEAD) == nullptr);
     // Nothing worn there now: a second take fails.
-    D2UnitStrc * pHeld = pCap;
+    UNIT * pHeld = pCap;
     REQUIRE(ToGrid(tHero.pPlayer, pHeld, 0, 0));
     CHECK_FALSE(IMode::TakeItemFromBodyLoc(Town().pGame, tHero.pPlayer, BODYLOC_HEAD, 0, &nBad));
 }
@@ -88,7 +88,7 @@ TEST_CASE("d2game items: wearing checks the items.txt strength and dexterity req
         // CheckEquipRequirements fails any stat <= 0 even against a requirement of 0, so 1 is the floor.
         SetStat(tHero.pPlayer, UNITSTAT_strength, pTxt->nReqStr > 1 ? pTxt->nReqStr - 1 : 1);
         SetStat(tHero.pPlayer, UNITSTAT_dexterity, pTxt->wReqDex > 1 ? pTxt->wReqDex : 1);
-        D2UnitStrc * pItem = GroundItem(szCode);
+        UNIT * pItem = GroundItem(szCode);
         REQUIRE(pItem != nullptr);
         REQUIRE(PickUp(tHero.pPlayer, pItem));
         eD2BodyLoc eLoc1 = 0;
@@ -113,8 +113,8 @@ TEST_CASE("d2game items: a shield goes to the other hand and a two-hander takes 
     Hero tHero(0);
     REQUIRE(tHero.pPlayer != nullptr);
     MakeStrong(tHero.pPlayer);
-    D2UnitStrc * pSword = GroundItem("ssd");
-    D2UnitStrc * pShield = GroundItem("buc");
+    UNIT * pSword = GroundItem("ssd");
+    UNIT * pShield = GroundItem("buc");
     REQUIRE(pSword != nullptr);
     REQUIRE(pShield != nullptr);
     REQUIRE(PickUp(tHero.pPlayer, pSword));
@@ -125,7 +125,7 @@ TEST_CASE("d2game items: a shield goes to the other hand and a two-hander takes 
     CHECK(Worn(tHero.pPlayer, BODYLOC_L_ARM) == pShield);
     // A two-handed sword (items.txt 2handed=1, 2handedwclass) cannot go into the free-handed slot
     // swap while the shield is worn: the swap puts the sword on the cursor in exchange.
-    D2UnitStrc * pTwoHander = GroundItem("2hs");
+    UNIT * pTwoHander = GroundItem("2hs");
     REQUIRE(pTwoHander != nullptr);
     REQUIRE(PickUp(tHero.pPlayer, pTwoHander));
     CHECK(CItems::IsTwoHanded(pTwoHander));
@@ -145,10 +145,10 @@ TEST_CASE("d2game items: swapping an equipped item puts the old one on the curso
     Hero tHero(1);
     REQUIRE(tHero.pPlayer != nullptr);
     MakeStrong(tHero.pPlayer);
-    D2UnitStrc * pFirst = GroundItem("cap");
+    UNIT * pFirst = GroundItem("cap");
     REQUIRE(PickUp(tHero.pPlayer, pFirst));
     REQUIRE(Wear(tHero.pPlayer, pFirst, BODYLOC_HEAD));
-    D2UnitStrc * pSecond = GroundItem("skp");
+    UNIT * pSecond = GroundItem("skp");
     REQUIRE(pSecond != nullptr);
     REQUIRE(PickUp(tHero.pPlayer, pSecond));
     uint32_t nBad = 0;
@@ -164,8 +164,8 @@ TEST_CASE("d2game items: the weapon switch trades the two weapon sets") {
     Hero tHero(0);
     REQUIRE(tHero.pPlayer != nullptr);
     MakeStrong(tHero.pPlayer);
-    D2UnitStrc * pMain = GroundItem("ssd");
-    D2UnitStrc * pAlt = GroundItem("hax");
+    UNIT * pMain = GroundItem("ssd");
+    UNIT * pAlt = GroundItem("hax");
     REQUIRE(PickUp(tHero.pPlayer, pMain));
     REQUIRE(Wear(tHero.pPlayer, pMain, BODYLOC_R_ARM));
     REQUIRE(PickUp(tHero.pPlayer, pAlt));
@@ -192,7 +192,7 @@ TEST_CASE("d2game items: potions fill the belt boxes belts.txt gives the worn be
     auto FillBelt = [&]() {
         int n = 0;
         for (int i = 0; i < 20; i++) {
-            D2UnitStrc * pPotion = GroundItem("hp1");
+            UNIT * pPotion = GroundItem("hp1");
             REQUIRE(pPotion != nullptr);
             REQUIRE(PickUp(tHero.pPlayer, pPotion));
             BOOL bBad = 0;
@@ -207,15 +207,15 @@ TEST_CASE("d2game items: potions fill the belt boxes belts.txt gives the worn be
         return n;
     };
     CHECK(FillBelt() == 4);
-    D2UnitStrc * pBelt = GroundItem("mbl");
+    UNIT * pBelt = GroundItem("mbl");
     REQUIRE(pBelt != nullptr);
     REQUIRE(PickUp(tHero.pPlayer, pBelt));
     REQUIRE(Wear(tHero.pPlayer, pBelt, BODYLOC_BELT));
     CHECK(FillBelt() == 12 - 4);
 
     // Taking one potion out of the belt puts it on the cursor.
-    D2UnitStrc * pFirst = nullptr;
-    for (D2UnitStrc * pItem = Inv::GetFirstItem(InvOf(tHero.pPlayer)); pItem; pItem = Inv::GetNextItem(pItem)) {
+    UNIT * pFirst = nullptr;
+    for (UNIT * pItem = Inv::GetFirstItem(InvOf(tHero.pPlayer)); pItem; pItem = Inv::GetNextItem(pItem)) {
         if (ModeOf(pItem) == eD2ItemAnimMode_ns::Belt) {
             pFirst = pItem;
             break;
@@ -228,7 +228,7 @@ TEST_CASE("d2game items: potions fill the belt boxes belts.txt gives the worn be
     CHECK(ModeOf(pFirst) == eD2ItemAnimMode_ns::Cursor);
     REQUIRE(ToGrid(tHero.pPlayer, pFirst, 0, 0));
     // A non-beltable item never goes to the belt.
-    D2UnitStrc * pCap = GroundItem("cap");
+    UNIT * pCap = GroundItem("cap");
     REQUIRE(PickUp(tHero.pPlayer, pCap));
     BOOL bBad = 0;
     CHECK_FALSE(IMode::TryPlaceInBelt(Town().pGame, tHero.pPlayer, UnitGetId(pCap), 0, 1, &bBad));
@@ -242,10 +242,10 @@ TEST_CASE("d2game items: stacking merges quantities up to the items.txt maxstack
     const D2ItemsTxt * pTxt = ItemsTxt("key");
     REQUIRE(pTxt != nullptr);
     REQUIRE(pTxt->bStackable);
-    D2UnitStrc * pStack = GiveItem(tHero.pPlayer, "key", 0, 0);
+    UNIT * pStack = GiveItem(tHero.pPlayer, "key", 0, 0);
     REQUIRE(pStack != nullptr);
     SetStat(pStack, UNITSTAT_quantity, 5);
-    D2UnitStrc * pMore = GroundItem("key");
+    UNIT * pMore = GroundItem("key");
     REQUIRE(pMore != nullptr);
     SetStat(pMore, UNITSTAT_quantity, 7);
     REQUIRE(PickUp(tHero.pPlayer, pMore));
@@ -254,7 +254,7 @@ TEST_CASE("d2game items: stacking merges quantities up to the items.txt maxstack
     CHECK(Stat(pStack, UNITSTAT_quantity) == 12);
     CHECK(CountItems(tHero.pPlayer, pStack->nClassId) == 1);
     // Over maxstack: the target fills to maxstack and the rest stays on the cursor.
-    D2UnitStrc * pBig = GroundItem("key");
+    UNIT * pBig = GroundItem("key");
     REQUIRE(pBig != nullptr);
     SetStat(pBig, UNITSTAT_quantity, pTxt->dwMaxStack - 2);
     REQUIRE(PickUp(tHero.pPlayer, pBig));
@@ -264,7 +264,7 @@ TEST_CASE("d2game items: stacking merges quantities up to the items.txt maxstack
     CHECK(CursorItem(tHero.pPlayer) == pBig);
     // Different classes never stack.
     REQUIRE(ToGrid(tHero.pPlayer, pBig, 2, 0));
-    D2UnitStrc * pArrows = GroundItem("aqv");
+    UNIT * pArrows = GroundItem("aqv");
     REQUIRE(PickUp(tHero.pPlayer, pArrows));
     IMode::StackItem(Town().pGame, tHero.pPlayer, UnitGetId(pArrows), UnitGetId(pStack), &bBad);
     CHECK(Stat(pStack, UNITSTAT_quantity) == pTxt->dwMaxStack);
@@ -276,10 +276,10 @@ TEST_CASE("d2game items: a scroll goes into the matching tome and adds one charg
     ITEMS_TEST_REQUIRE_TOWN();
     Hero tHero(0);
     REQUIRE(tHero.pPlayer != nullptr);
-    D2UnitStrc * pTome = GiveItem(tHero.pPlayer, "ibk", 0, 0);
+    UNIT * pTome = GiveItem(tHero.pPlayer, "ibk", 0, 0);
     REQUIRE(pTome != nullptr);
     SetStat(pTome, UNITSTAT_quantity, 3);
-    D2UnitStrc * pScroll = GroundItem("isc");
+    UNIT * pScroll = GroundItem("isc");
     REQUIRE(pScroll != nullptr);
     REQUIRE(PickUp(tHero.pPlayer, pScroll));
     BOOL bBad = 0;
@@ -292,7 +292,7 @@ TEST_CASE("d2game items: a scroll goes into the matching tome and adds one charg
     // (A scroll of the other kind halts the server, InsertScrollIntoBook line 0x149c: never sent here.)
     // A full tome (items.txt maxstack 20) takes no more.
     SetStat(pTome, UNITSTAT_quantity, ItemsTxt("ibk")->dwMaxStack);
-    D2UnitStrc * pMore = GroundItem("isc");
+    UNIT * pMore = GroundItem("isc");
     REQUIRE(PickUp(tHero.pPlayer, pMore));
     CHECK_FALSE(IMode::InsertScrollIntoBook(Town().pGame, tHero.pPlayer, UnitGetId(pMore), UnitGetId(pTome), &bBad));
     REQUIRE(ToGrid(tHero.pPlayer, pMore, 4, 0));
@@ -302,7 +302,7 @@ TEST_CASE("d2game items: dropping the cursor item puts it on the ground by the p
     ITEMS_TEST_REQUIRE_TOWN();
     Hero tHero(0);
     REQUIRE(tHero.pPlayer != nullptr);
-    D2UnitStrc * pItem = GroundItem("hax");
+    UNIT * pItem = GroundItem("hax");
     REQUIRE(PickUp(tHero.pPlayer, pItem));
     IMode::DropItemFromPlayer(Town().pGame, tHero.pPlayer, UnitGetId(pItem));
     CHECK(CursorItem(tHero.pPlayer) == nullptr);
@@ -319,9 +319,9 @@ TEST_CASE("d2game items: a cursor item exchanges places with the grid item under
     ITEMS_TEST_REQUIRE_TOWN();
     Hero tHero(0);
     REQUIRE(tHero.pPlayer != nullptr);
-    D2UnitStrc * pInGrid = GiveItem(tHero.pPlayer, "cap", 2, 1);
+    UNIT * pInGrid = GiveItem(tHero.pPlayer, "cap", 2, 1);
     REQUIRE(pInGrid != nullptr);
-    D2UnitStrc * pNew = GroundItem("skp");
+    UNIT * pNew = GroundItem("skp");
     REQUIRE(PickUp(tHero.pPlayer, pNew));
     uint32_t nBad = 0;
     CItems::SetItemDataPage(pNew, INVPAGE_INVENTORY);

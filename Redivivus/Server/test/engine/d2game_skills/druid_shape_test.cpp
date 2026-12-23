@@ -12,11 +12,11 @@ constexpr int kSkeleton = 0;
 constexpr int kWerewolf = 223;
 constexpr int kWerebear = 228;
 
-void SetStat(D2UnitStrc * pUnit, eD2UnitStat eStat, int32_t nValue) {
+void SetStat(UNIT * pUnit, eD2UnitStat eStat, int32_t nValue) {
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, eStat, nValue, 0);
 }
 
-void Toughen(D2UnitStrc * pMonster) {
+void Toughen(UNIT * pMonster) {
     SetStat(pMonster, UNITSTAT_maxhp, 1000000 << 8);
     SetStat(pMonster, UNITSTAT_hitpoints, 1000000 << 8);
     // The monster's own regeneration (hpregen, from maxhp at spawn) would hide a hit.
@@ -37,7 +37,7 @@ TEST_CASE("skills: every Druid shape skill strikes from its shape") {
         FieldPlayer tPlayer(5, "SkillShape", Loadout{"hax", nullptr});
         REQUIRE(tPlayer.Ok());
         d2game_units::UnitScope tScope;
-        D2UnitStrc * pUnit = tPlayer.Unit();
+        UNIT * pUnit = tPlayer.Unit();
         const std::vector<bool> aBefore = States(pUnit);
         SetStat(pUnit, UNITSTAT_tohit, 100000);
         SetStat(pUnit, UNITSTAT_maxmana, 5000 << 8);
@@ -45,7 +45,7 @@ TEST_CASE("skills: every Druid shape skill strikes from its shape") {
         Aim(pUnit, nullptr, X(pUnit), Y(pUnit));
         Cast(pUnit, tRow[0], 10);
         REQUIRE(HasState(pUnit, SkillTxt(tRow[0])->aurastate));
-        D2UnitStrc * pMonster = SpawnNear(pUnit, kSkeleton, 1, 0);
+        UNIT * pMonster = SpawnNear(pUnit, kSkeleton, 1, 0);
         REQUIRE(pMonster != nullptr);
         D2Game::UNIT::SUnit::RelocateUnit(Game(), pUnit, D2Common::Units::UnitGetRoom(pMonster), X(pMonster) - 1, Y(pMonster), 1, 0);
         bool bHit = false;

@@ -39,14 +39,14 @@ struct Out {
     uint32_t nY = 0x55;
 };
 
-int32_t Cast(::SGAMEDATA * pGame, D2UnitStrc * pMon, int nSkill, D2UnitStrc * pTarget, Out & t) {
+int32_t Cast(::SGAMEDATA * pGame, UNIT * pMon, int nSkill, UNIT * pTarget, Out & t) {
     return AI::MonsterCastItemEffectSkill(pGame, pMon, (eD2Skills)nSkill, 1, pTarget, 0, 0, &t.eType, &t.nGuid, &t.nX, &t.nY, 0);
 }
 
-uint32_t Sp1X(D2UnitStrc * p) {
+uint32_t Sp1X(UNIT * p) {
     return D2Common::PATH::DynamicPath::GetXSP1(p->pPath.pDynamicPath);
 }
-uint32_t Sp1Y(D2UnitStrc * p) {
+uint32_t Sp1Y(UNIT * p) {
     return D2Common::PATH::DynamicPath::GetYSP1(p->pPath.pDynamicPath);
 }
 
@@ -58,7 +58,7 @@ TEST_CASE("ai4 tail: an item-effect cast needs an ItemEffect skill and puts the 
     Field f(1, "ai4tal1");
     REQUIRE(f.Ok());
     ::SGAMEDATA * pGame = f.Game();
-    D2UnitStrc * pMon = f.Spawn(kZombie, 4, 0, 0x4701);
+    UNIT * pMon = f.Spawn(kZombie, 4, 0, 0x4701);
     REQUIRE(pMon != nullptr);
     Out t;
     // Attack and a skill without ItemEffect return 0 before touching anything.
@@ -94,7 +94,7 @@ TEST_CASE("ai4 tail: the walk-point cast picks a free spot within 20 from the se
     Field f(1, "ai4tal2");
     REQUIRE(f.Ok());
     ::SGAMEDATA * pGame = f.Game();
-    D2UnitStrc * pMon = f.Spawn(kZombie, 3, 2, 0x4702);
+    UNIT * pMon = f.Spawn(kZombie, 3, 2, 0x4702);
     REQUIRE(pMon != nullptr);
     for (uint32_t nSeed = 1; nSeed <= 8; nSeed++) {
         CAPTURE(nSeed);
@@ -135,14 +135,14 @@ TEST_CASE("ai4 tail: the corpse cast targets a corpse in range and gives up with
     Field f(1, "ai4tal3");
     REQUIRE(f.Ok());
     ::SGAMEDATA * pGame = f.Game();
-    D2UnitStrc * pMon = f.Spawn(kZombie, -4, 0, 0x4703);
+    UNIT * pMon = f.Spawn(kZombie, -4, 0, 0x4703);
     REQUIRE(pMon != nullptr);
     Out t;
     // No corpse about: FindAndTargetCorpse fails and the cast returns 0 (the out values reset).
     CHECK(Cast(pGame, pMon, kCorpseExplosion, nullptr, t) == 0);
     CHECK(t.eType == NUM_UNITTYPE);
     CHECK(t.nGuid == -1);
-    D2UnitStrc * pCorpse = Corpse(f, kFallen, -3, 2, 0x4704);
+    UNIT * pCorpse = Corpse(f, kFallen, -3, 2, 0x4704);
     REQUIRE(pCorpse != nullptr);
     eD2UnitType eType = NUM_UNITTYPE;
     int nGuid = -1;
@@ -162,7 +162,7 @@ TEST_CASE("ai4 tail: the killer cast keeps a target the caster has") {
     Field f(1, "ai4tal4");
     REQUIRE(f.Ok());
     ::SGAMEDATA * pGame = f.Game();
-    D2UnitStrc * pMon = f.Spawn(kZombie, 4, -2, 0x4705);
+    UNIT * pMon = f.Spawn(kZombie, 4, -2, 0x4705);
     REQUIRE(pMon != nullptr);
     // AcquireKillerAsTarget (mac 0025c7c7) only looks for the killer when there is no target: with
     // the player set as the target it returns 1 and writes nothing.
@@ -185,7 +185,7 @@ TEST_CASE("ai4 tail: casting on a unit or a point refuses an uninterruptable cas
     UnitScope tScope;
     Field f(1, "ai4tal5");
     REQUIRE(f.Ok());
-    D2UnitStrc * pMon = f.Spawn(kZombie, 5, 1, 0x4706);
+    UNIT * pMon = f.Spawn(kZombie, 5, 1, 0x4706);
     REQUIRE(pMon != nullptr);
     const POINT tPl = Coords(f.Player());
     // SkillCastOnTargetUnit (mac 0025caf0) and CastItemEffectSkill (mac 0025cc00): 1 when the cast
@@ -215,7 +215,7 @@ TEST_CASE("ai4 tail: a trap's retaliation hits for a share of the victim's life 
     // with 0x804 finds nothing between it and the victim): the "trap" whose seed and Damage column
     // CalcCounterAttackDamage reads.
     const POINT tPl = Coords(f.Player());
-    D2UnitStrc * pTrap = nullptr;
+    UNIT * pTrap = nullptr;
     for (int dx = 2; dx <= 4 && !pTrap; dx++) {
         ROOM * pRoom = D2Common::Collision::DungeonFindRoomGame(f.Room(), tPl.x + dx, tPl.y);
         if (pRoom) {
@@ -228,7 +228,7 @@ TEST_CASE("ai4 tail: a trap's retaliation hits for a share of the victim's life 
     // least 0x41 percent.
     // The victim is the player: DamageApplyDamageToUnit drops a hit the attacker could not make
     // (CheckIfCanAttackTarget), and a trap object attacks players.
-    D2UnitStrc * pVictim = f.Player();
+    UNIT * pVictim = f.Player();
     const int32_t nLife = 40000;
     const int32_t nMin = nLife >> 5;
     const int32_t nMax = (nLife >> 3) + 0xff;

@@ -159,9 +159,9 @@
 namespace D2Client::UNIT::Path {
 
 // 1.14d mac: 001272e8
-void __fastcall ConfirmTarget(D2UnitStrc * pUnit) {
-    D2UnitStrc* pDataTargetUnit;
-    D2UnitStrc* pSetTargetUnit;
+void __fastcall ConfirmTarget(::UNIT * pUnit) {
+    ::UNIT* pDataTargetUnit;
+    ::UNIT* pSetTargetUnit;
     int32_t nUnitGUID;
     eD2UnitType eUnitType;
     if (!pUnit) {
@@ -195,12 +195,12 @@ void __fastcall ConfirmTarget(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0012739b
-void __fastcall SnapPositionToTileThunk(D2UnitStrc * pUnit) {
+void __fastcall SnapPositionToTileThunk(::UNIT * pUnit) {
     D2Common::PATH::Path::SnapPositionToTile(pUnit->pPath.pDynamicPath);
 }
 
 // 1.14d mac: 001273b4
-uint32_t __fastcall SetTargetAndCalc(D2UnitStrc * pUnit, int nTargetX, int nTargetY) {
+uint32_t __fastcall SetTargetAndCalc(::UNIT * pUnit, int nTargetX, int nTargetY) {
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
     D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, nTargetX, nTargetY);
     eD2UnitFlags t2_c2 = pUnit->eUnitFlags;
@@ -215,7 +215,7 @@ int CalcPingDelay() {
 
 // Client-side: requests a unit to move toward a clicked subtile (nX,nY low words), with eMoveType selecting an arrival threshold (1=walk:10, 2=run:0, else ping-scaled for the local player, or per-monster-anim for others). Records the click coords on the unit. Suppresses the move if already within the threshold or (for eMoveType 0) the previous target is closer than the click and the endpoints are on-screen. Otherwise finds the destination room (nearby or by subtile) and either: for the local player sends move packet 0x5f with current X/Y; for other players warps and continues the move; else updates the dynamic path collision flags. No return.
 // codegen-chosen: the animation mode read through a forced-inline null-tested accessor, as the original expands it
-static D2_FORCEINLINE int32_t PATH_GetAnimModeForced(D2UnitStrc * pUnit) {
+static D2_FORCEINLINE int32_t PATH_GetAnimModeForced(::UNIT * pUnit) {
     if (pUnit) {
       return (int32_t)UnitGetMode(pUnit);
     }
@@ -223,7 +223,7 @@ static D2_FORCEINLINE int32_t PATH_GetAnimModeForced(D2UnitStrc * pUnit) {
 }
 
 // codegen-chosen: written top to bottom in the original's order; the threshold takes its base per mode and the ping once
-void __fastcall MoveUnitToPoint(D2UnitStrc * pUnit, uint16_t nX, uint16_t nY, uint32_t eMoveType, int32_t nPrevTargetX, int32_t nPrevTargetY) {
+void __fastcall MoveUnitToPoint(::UNIT * pUnit, uint16_t nX, uint16_t nY, uint32_t eMoveType, int32_t nPrevTargetX, int32_t nPrevTargetY) {
     if (!nX || !nY) {
       return;
     }
@@ -329,16 +329,16 @@ void __fastcall MoveUnitToPoint(D2UnitStrc * pUnit, uint16_t nX, uint16_t nY, ui
 
     if (UnitGetType(pUnit) == UNIT_PLAYER) {
       // codegen-chosen: the coordinates go out as full words through a cast of the callee; it reads only the low half
-      ((void (__fastcall *)(D2UnitStrc *, ROOM *, int32_t, int32_t))&Player::WarpPlayerAndContinueMove)(pUnit, pNewRoom, nX, nY);
+      ((void (__fastcall *)(::UNIT *, ROOM *, int32_t, int32_t))&Player::WarpPlayerAndContinueMove)(pUnit, pNewRoom, nX, nY);
     } else {
-      ((BOOL (__stdcall *)(D2DynamicPathStrc *, D2UnitStrc *, ROOM *, int32_t, int32_t))&D2Common::PATH::Path::MoveUnitToRoomPosition)(pUnit->pPath.pDynamicPath, pUnit, pNewRoom, nX, nY);
+      ((BOOL (__stdcall *)(D2DynamicPathStrc *, ::UNIT *, ROOM *, int32_t, int32_t))&D2Common::PATH::Path::MoveUnitToRoomPosition)(pUnit->pPath.pDynamicPath, pUnit, pNewRoom, nX, nY);
     }
 }
 
 // 1.14d mac: 00127a5c
-uint32_t __fastcall SetTargetUnitAndCalc(D2UnitStrc * pUnit, eD2UnitType eUnitType, int32_t nTargetUnitId) {
+uint32_t __fastcall SetTargetUnitAndCalc(::UNIT * pUnit, eD2UnitType eUnitType, int32_t nTargetUnitId) {
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
-    D2UnitStrc* pTargetUnit = CUnit::UnitGetFromId(nTargetUnitId, eUnitType);
+    ::UNIT* pTargetUnit = CUnit::UnitGetFromId(nTargetUnitId, eUnitType);
     D2Common::PATH::DynamicPath::SetTarget(pDynamicPath, pTargetUnit);
     if (!pTargetUnit) {
       return 0;
@@ -349,7 +349,7 @@ uint32_t __fastcall SetTargetUnitAndCalc(D2UnitStrc * pUnit, eD2UnitType eUnitTy
 }
 
 // 1.14d mac: 00127aaf
-uint32_t __fastcall StepAndCreateTrailEffects(D2UnitStrc * pUnit) {
+uint32_t __fastcall StepAndCreateTrailEffects(::UNIT * pUnit) {
     ConfirmTarget(pUnit);
     eD2States eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_blaze);
     if (eState != STATE_none) {
@@ -367,7 +367,7 @@ uint32_t __fastcall StepAndCreateTrailEffects(D2UnitStrc * pUnit) {
 }
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_23(D2UnitStrc * p) {
+static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_23(::UNIT * p) {
     if (!p) {
         return 0;
     }
@@ -375,7 +375,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_23(D2UnitStrc * p) 
 }
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_5(D2UnitStrc * p) {
+static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_5(::UNIT * p) {
     if (!p) {
         return 0;
     }
@@ -383,7 +383,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_5(D2UnitStrc * p)
 }
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_21(D2UnitStrc * p) {
+static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_21(::UNIT * p) {
     if (!p) {
         return 0;
     }
@@ -392,10 +392,10 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_21(D2UnitStrc * p) 
 
 // Per-frame client-side unit update dispatcher. Skips units with a pending-removal flag and sends packet 0x4B if flagged. For valid units: removes timed-out stat lists, updates particle position and overlay animations, then dispatches to the per-type frame handler (player mode, monster nameplate, object, missile, or item animation). After dispatch, resolves the unit via client/server hash table and flushes its incoming packet buffer.
 // 1.14d mac: 00127b18
-void __fastcall UpdateUnitFrame(D2UnitStrc * pDynamicPath) {
+void __fastcall UpdateUnitFrame(::UNIT * pDynamicPath) {
     eD2UnitType eUnitType;
     int32_t nUnitGUID;
-    D2UnitStrc* pPlayerUnit_lcl = Player::GetPlayerUnitUI();
+    ::UNIT* pPlayerUnit_lcl = Player::GetPlayerUnitUI();
     if (pPlayerUnit_lcl == pDynamicPath || !pDynamicPath || !FlagBit_D2UnitStrc_eUnitFlags_23(pDynamicPath)) {
       uint32_t bIsServerSide;
       D2Common::Stats::StatsEx::RemoveStatListAfterTimeout(pDynamicPath, 0);

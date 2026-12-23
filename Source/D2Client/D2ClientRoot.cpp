@@ -120,7 +120,7 @@ void LeaveGame() {
 
 // SelectProc=1 handler: target must be a selectable corpse (type 2). Thunk that pushes pTargetUnit and calls IsSelectableCorpse2. pUnit (ECX) is the caster and is not read; pTargetUnit (EDX) is the unit under the cursor, which sSkillCheckActiveSkillSelectProc puts in EDX (00464335) and sSkillExecuteSelectProc passes through to the CALL at 004642f1.
 // 1.14d mac: 000fe88e
-int __fastcall SkillSelectProcIsSelectableCorpse2(D2UnitStrc * pUnit, D2UnitStrc * pTargetUnit) {
+int __fastcall SkillSelectProcIsSelectableCorpse2(::UNIT * pUnit, ::UNIT * pTargetUnit) {
     int bIsSelectableCorpse = D2Common::Skills::IsSelectableCorpse2(pTargetUnit);
     return bIsSelectableCorpse;
 }
@@ -129,26 +129,26 @@ using ::D2Common::Units::GetTypeInline;
 
 // SelectProc=4 handler: target must be a corpse valid for revive (Necromancer Revive). Thunk forwarding to IsCorpseValidForRevive. pUnit (ECX) is the caster and is not read; pTargetUnit (EDX) is the unit under the cursor, which sSkillCheckActiveSkillSelectProc puts in EDX (00464335) and sSkillExecuteSelectProc passes through to the CALL at 004642f1.
 // 1.14d mac: 000fe952
-int __fastcall SkillSelectProcIsCorpseValidForRevive(D2UnitStrc * pUnit, D2UnitStrc * pTargetUnit) {
+int __fastcall SkillSelectProcIsCorpseValidForRevive(::UNIT * pUnit, ::UNIT * pTargetUnit) {
     uint32_t bValid = D2Common::Skills::IsCorpseValidForRevive(pTargetUnit);
     return bValid;
 }
 
 // SelectProc=6 handler: target must be a living monster that can be revived. Thunk forwarding to CanReviveMonster. pUnit (ECX) is the caster and is not read; pTargetUnit (EDX) is the unit under the cursor, which sSkillCheckActiveSkillSelectProc puts in EDX (00464335) and sSkillExecuteSelectProc passes through to the CALL at 004642f1.
 // 1.14d mac: 000fe97e
-int __fastcall SkillSelectProcCanReviveMonster(D2UnitStrc * pUnit, D2UnitStrc * pTargetUnit) {
+int __fastcall SkillSelectProcCanReviveMonster(::UNIT * pUnit, ::UNIT * pTargetUnit) {
     uint32_t bCanRevive = D2Common::Skills::CanReviveMonster(pTargetUnit);
     return bCanRevive;
 }
 
 // SelectProc=5 handler: target must be a selectable corpse (primary type). Thunk forwarding to IsSelectableCorpse. pUnit (ECX) is the caster and is not read; pTargetUnit (EDX) is the unit under the cursor, which sSkillCheckActiveSkillSelectProc puts in EDX (00464335) and sSkillExecuteSelectProc passes through to the CALL at 004642f1.
 // 1.14d mac: 000fe968
-int __fastcall SkillSelectProcIsSelectableCorpse(D2UnitStrc * pUnit, D2UnitStrc * pTargetUnit) {
+int __fastcall SkillSelectProcIsSelectableCorpse(::UNIT * pUnit, ::UNIT * pTargetUnit) {
     int bSelectable = D2Common::Skills::IsSelectableCorpse(pTargetUnit);
     return bSelectable;
 }
 
-BOOL __fastcall ItemIsQuestItem(D2UnitStrc * pItem, D2UnitFindArgStrc * pUnitFindArg) {
+BOOL __fastcall ItemIsQuestItem(::UNIT * pItem, D2UnitFindArgStrc * pUnitFindArg) {
     if (pItem && UnitGetType(pItem) == UNIT_ITEM) {
       uint32_t bIsQuest;
       int nClassId = UnitGetClass(pItem);
@@ -703,7 +703,7 @@ namespace UI::ui {
 
 // 1.14d mac: 000a07c8
 void __stdcall ToggleBeltRows() {
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     if (!pUnit) {
       return;
     }
@@ -768,7 +768,7 @@ void __stdcall CmdStopRun() {
     BOOL _bAlwaysRun;
     bool bAlwaysRun;
     GAME::Game::SetRunKeyDown(0);
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     if (!pUnit) {
       return;
     }
@@ -917,7 +917,7 @@ void __fastcall AutomapUpdatePartyNamesCallback(D2EscMenuItemStrc * pItem, D2UIM
 }
 
 // 1.14d mac: 0011e7c0
-void __fastcall MonUniqueCltSpawnPainWormDeathExplosion(D2UnitStrc * pUnit, int32_t nUMod, int32_t bIsChampion) {
+void __fastcall MonUniqueCltSpawnPainWormDeathExplosion(::UNIT * pUnit, int32_t nUMod, int32_t bIsChampion) {
     UNIT::MonUnique::PregnantCorpseBurst(pUnit);
 }
 
@@ -1054,8 +1054,8 @@ void __fastcall SCmdQuestEventTrigger(char * pBytes) {
 }
 
 // The item on the local player's cursor, or NULL without a player. Unreferenced in 1.14d.
-D2UnitStrc * __stdcall GetPlayerCursorItem() {
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+::UNIT * __stdcall GetPlayerCursorItem() {
+    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (pPlayer) {
       return D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pPlayer->pInventory);
     }
@@ -1161,7 +1161,7 @@ void __stdcall DrawWorldClearWarpFadeTimer() {
 }
 
 // 1.14d mac: 0012b5ca
-int __fastcall CUnitEventDispatchCallbacks(int nClientEvent, D2UnitStrc * pOwnerUnit, D2UnitStrc * pMissile, uint32_t dwEventArg) {
+int __fastcall CUnitEventDispatchCallbacks(int nClientEvent, ::UNIT * pOwnerUnit, ::UNIT * pMissile, uint32_t dwEventArg) {
     if (!pOwnerUnit) {
       return 0;
     }
@@ -3121,14 +3121,14 @@ void __thiscall WardenRC4Init(D2RC4StateStrc * pRc4State, uint8_t * pKey, uint32
 }
 
 // 1.14d mac: 000923e4
-void __fastcall SkillsSorStatExpireCallbackClearState(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * pStatListEx) {
+void __fastcall SkillsSorStatExpireCallbackClearState(::UNIT * pUnit, eD2States eState, D2StatListExStrc * pStatListEx) {
     D2Common::DATATBLS::ItemStats::SetState(pUnit, eState, 0);
 }
 
 using ::D2Common::Units::GetClassIdInline;
 
 // 1.14d mac: 000861ed
-void __fastcall SkillsAssStatExpireCallbackClearState(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * pStatList) {
+void __fastcall SkillsAssStatExpireCallbackClearState(::UNIT * pUnit, eD2States eState, D2StatListExStrc * pStatList) {
     D2Common::DATATBLS::ItemStats::SetState(pUnit, eState, 0);
 }
 

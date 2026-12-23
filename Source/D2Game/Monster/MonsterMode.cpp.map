@@ -18,7 +18,7 @@
       ],
       "usedTypes": [
         "D2MonsterPathParamStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "703a0f0a",
       "paramStorage": [
@@ -79,7 +79,7 @@
       ],
       "usedTypes": [
         "D2MonsterPathParamStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "df14f6cd",
       "paramStorage": [
@@ -210,7 +210,7 @@
       "usedTypes": [
         "D2DynamicPathStrc",
         "D2MonsterPathParamStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2PathTypes",
         "int32_t",
         "uint32_t",
@@ -257,7 +257,7 @@
       "usedTypes": [
         "D2MonsterPathParamStrc",
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "13304cb2",
@@ -290,7 +290,7 @@
       "usedTypes": [
         "D2DynamicPathStrc",
         "D2MonsterPathParamStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2PathTypes",
         "int32_t",
@@ -428,7 +428,7 @@
       "usedTypes": [
         "D2DynamicPathStrc",
         "D2MonStatsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t",
         "uint8_t"
@@ -488,7 +488,7 @@
         "ROOM",
         "D2StatListExStrc",
         "D2SuperUniquesTxt",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2LevelId",
         "eD2UnitType",
@@ -543,7 +543,7 @@
         "D2MonStatsTxt",
         "D2ObjectOperateFnArg",
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eCollisionFlags",
         "int32_t",
@@ -580,7 +580,7 @@
         "GetAiState"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "f51067c4",
@@ -630,7 +630,7 @@
       "usedTypes": [
         "ROOM",
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2States",
         "eD2UnitType",
@@ -674,7 +674,7 @@
       ],
       "usedTypes": [
         "D2MonStats2Txt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2MonsterAnimMode",
         "uint32_t"
       ],
@@ -717,7 +717,7 @@
         "D2DynamicPathStrc",
         "D2MonStatsTxt",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2UnitType",
         "eMissilesId",
@@ -760,7 +760,7 @@
       ],
       "usedTypes": [
         "D2DifficultyLevelsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eMissilesId",
         "int32_t"
@@ -796,7 +796,7 @@
         "RemoveUnitTimersByType"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "3d8e6005",
@@ -837,7 +837,7 @@
       "usedTypes": [
         "D2DamageStrc",
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -879,7 +879,7 @@
       "usedTypes": [
         "D2MonStatsTxt",
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "POINT",
         "SGAMEDATA",
         "eCollisionFlags",
@@ -938,7 +938,7 @@
         "D2MonStatsInitStrc",
         "D2MonStatsTxt",
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2UnitType",
         "int32_t",
@@ -978,7 +978,7 @@
       ],
       "usedTypes": [
         "D2MonStatsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "3f9654ba",
@@ -1012,7 +1012,7 @@
         "FreeCombatAndChangeAnimMode"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -1079,7 +1079,7 @@
       ],
       "usedTypes": [
         "D2ModeChangeStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2States",
         "uint32_t",
@@ -1145,7 +1145,7 @@
         "FreeCombatAndChangeAnimMode"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -1175,7 +1175,7 @@
         "Mode10OnEndFrame"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "abaa536e",
@@ -1384,7 +1384,7 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -1515,7 +1515,7 @@
       ],
       "usedTypes": [
         "D2MonModeTableRowStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2MonsterClassId",
         "uint32_t"
       ],
@@ -1549,7 +1549,7 @@
       ],
       "usedTypes": [
         "D2ModeChangeStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2MonsterAnimMode"
       ],
@@ -1586,7 +1586,7 @@
       ],
       "usedTypes": [
         "D2MonModeTableRowStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -1627,7 +1627,7 @@
       ],
       "usedTypes": [
         "D2MonModeTableRowStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2MonsterAnimMode",
         "int32_t"
@@ -1697,7 +1697,7 @@
         "D2ModeChangeStrc",
         "D2MonModeTableRowStrc",
         "D2MonsterPathParamStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2MonsterAnimMode",
         "int32_t",
@@ -1739,7 +1739,7 @@
       ],
       "usedTypes": [
         "D2ModeChangeStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2MonsterAnimMode",
         "int32_t",
         "uint32_t"

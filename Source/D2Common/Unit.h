@@ -39,7 +39,7 @@ struct D2UnitDataPlayerPetsStrc;
 struct D2UnitFindArgStrc;
 struct D2UnitPlayerListStrc;
 struct D2UnitQuestDataListStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct D2WaypointStrc;
 struct SGAMEDATA;
 typedef int eD2ItemFlag;
@@ -52,7 +52,7 @@ typedef uint32_t eSkillEType;
 typedef uint8_t eInventoryPage;
 #ifndef RECON_FPTD_UNITFINDTEST
 #define RECON_FPTD_UNITFINDTEST
-typedef int (__fastcall *UNITFINDTEST)(struct D2UnitStrc * pUnit, struct D2UnitFindArgStrc * pUnitFindArg);
+typedef int (__fastcall *UNITFINDTEST)(struct UNIT * pUnit, struct D2UnitFindArgStrc * pUnitFindArg);
 #endif
 
 struct D2UnitFindsStrc;
@@ -292,7 +292,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2UnitDataServerSide {
     /* 0x08 */ uint8_t bInteracting; // 1 if currently interacting with an NPC/object
     /* 0x09 */ uint8_t field_0x9;
     /* 0x0A */ int16_t nEventSound; // event sound (timer update type) set by InitUpdateEventAttachEventSound, sent by SendSoundPacketToClient
-    /* 0x0C */ struct D2UnitStrc * pUpdateUnit; // Pointer to the unit being updated
+    /* 0x0C */ struct UNIT * pUpdateUnit; // Pointer to the unit being updated
     /* 0x10 */ struct D2UnitQuestDataListStrc * pQuestEventList; // Linked list of quest event data attached to this unit
     /* 0x14 */ uint8_t bSparkChest; // True if this is a sparkly chest
     /* 0x15 */ uint8_t field_0x15;
@@ -336,7 +336,7 @@ struct D2UnitFindDataStrc {
     /* 0x00 */ struct D2PoolManagerStrc * pMemory;
     /* 0x04 */ struct D2UnitFindsStrc * pUnitsArray;
     /* 0x08 */ struct ROOM * pRoom;
-    /* 0x0C */ int (__fastcall *fpUnitTest)(struct D2UnitStrc *, struct D2UnitFindArgStrc *);
+    /* 0x0C */ int (__fastcall *fpUnitTest)(struct UNIT *, struct D2UnitFindArgStrc *);
     /* 0x10 */ struct D2UnitFindArgStrc * pUnitFindArg;
     /* 0x14 */ int nFlags;
     /* 0x18 */ int nCountedUnits;
@@ -350,7 +350,7 @@ struct D2UnitFindDataStrc {
 #ifndef D2_DEFINED_D2UnitFindsStrc
 #define D2_DEFINED_D2UnitFindsStrc
 struct D2UnitFindsStrc {
-    /* 0x00 */ struct D2UnitStrc * aFoundUnitsList[15];
+    /* 0x00 */ struct UNIT * aFoundUnitsList[15];
 };
 
 #endif // D2_DEFINED_D2UnitFindsStrc
@@ -366,24 +366,24 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2UnitStatDiminishedEntryStrc {
 namespace D2Common::Unit {
 
 // Function declarations
-void __stdcall RoomLinkUnitToUpdateList(struct D2UnitStrc * pUnit);
+void __stdcall RoomLinkUnitToUpdateList(struct UNIT * pUnit);
 void __stdcall RoomClearUnitUpdateList(struct ROOM * pRoom);
 // DrlgRoomIsUnitInRoom - Checks whether a unit exists in a given room's unit list by iterating the pRoomFirstUnit chain. Returns 1 if found, 0 otherwise.
-BOOL __stdcall DrlgRoomIsUnitInRoom(struct ROOM * pRoom, struct D2UnitStrc * pUnit);
+BOOL __stdcall DrlgRoomIsUnitInRoom(struct ROOM * pRoom, struct UNIT * pUnit);
 // DrlgRoomAddUnitToRoomList - Core function that prepends a unit to a room's unit linked list. Checks collision flags, links via pRoomFirstUnit, increments allied count for players/allied monsters.
-BOOL __stdcall DrlgRoomAddUnitToRoomList(struct D2UnitStrc * pUnit, struct ROOM * pRoom, eD2UnitType nUnitType);
+BOOL __stdcall DrlgRoomAddUnitToRoomList(struct UNIT * pUnit, struct ROOM * pRoom, eD2UnitType nUnitType);
 // DrlgRoomAddUnitToRoom - Adds a unit to a room's unit list. Wrapper for DrlgRoomAddUnitToRoomList with bUpdate=1. Called by DropItem, AllocDynamicPath, AllocObjectData.
-void __stdcall DrlgRoomAddUnitToRoom(struct D2UnitStrc * pUnit, struct ROOM * pRoom);
+void __stdcall DrlgRoomAddUnitToRoom(struct UNIT * pUnit, struct ROOM * pRoom);
 // Unlinks pUnit from its current room's unit linked-list and clears its room reference. Walks the room's unit list via pRoomNext, patches the predecessor's link when found, then calls DrlgRoomDecreaseAlliedCount if the unit is a player or an allied monster. Also removes the unit from the room update list and clears UNITFLAG_ISLINKREFRESHMSG. Halts with an internal error if pUnit is null or if it has a pRoomNext but no room pointer.
-void __stdcall RemoveUnitFromRoom(struct D2UnitStrc * pUnit);
+void __stdcall RemoveUnitFromRoom(struct UNIT * pUnit);
 // DrlgRoomClearUnitRoomLink - Clears a unit's association with its current room. For dynamic path units, clears path position. For static path units (objects/items), removes from room and nullifies room pointer.
-void __stdcall DrlgRoomClearUnitRoomLink(struct D2UnitStrc * pUnit);
+void __stdcall DrlgRoomClearUnitRoomLink(struct UNIT * pUnit);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
 // Sorts the room's unit linked list (pRoom->pUnitList via pRoomNext) in ascending order of target Y coordinate using an in-place bubble sort. Used to establish rendering/update draw order for units in a room tile.
 void __stdcall SortUnitListByTargetY(struct ROOM * pRoom);
 // DrlgRoomRemoveUnitFromUpdateList - Removes a unit from the room's update-tracking linked list (pUnitNext_0 chain). Unlinks the unit from the singly-linked list maintained via GetUnitUpdateListFromRoom.
-void __stdcall DrlgRoomRemoveUnitFromUpdateList(struct D2UnitStrc * pUnit);
+void __stdcall DrlgRoomRemoveUnitFromUpdateList(struct UNIT * pUnit);
 #endif // D2_MODULE_D2Common
 // 1 internal function (defined in .cpp)
 

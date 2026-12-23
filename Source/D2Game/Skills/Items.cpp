@@ -53,7 +53,7 @@ static int32_t __stdcall ApplyPercentWithMinimum(int32_t nValue, int32_t nMinimu
 }
 
 // Rolls 1-3 staff mod skills for classic (version 0) items: base tier from the item level, 5 skills per tier, never Poison Dagger or a repeat. Skill level: [1, 3]. Applies via AddStatValue(UNITSTAT_item_singleskill).
-void __stdcall RollStaffModSkills(D2UnitStrc * pUnit, int32_t nItemLevel, int32_t nClassFirstSkill) {
+void __stdcall RollStaffModSkills(::UNIT * pUnit, int32_t nItemLevel, int32_t nClassFirstSkill) {
     int anSkillIds[3] = { -1, -1, -1 };
     int nRoll = D2_SeedRoll(D2Common::ITEMS::Items::GetItemSeed(pUnit)) % 100;
     int nSkillCount;
@@ -122,7 +122,7 @@ void __stdcall RollStaffModSkills(D2UnitStrc * pUnit, int32_t nItemLevel, int32_
 }
 
 // Expansion staff mod skill roller. Filters skills by itypea1/itypeb1/itypec1 matching item type. Counts valid, rolls RNG % count, walks to nth skill. Returns skill ID + level [1, 3].
-void __stdcall StaffModRollStaffModSkills(D2UnitStrc * pUnit, int32_t nItemLevel, int32_t nClassFirstSkill, int32_t nLevelBonus) {
+void __stdcall StaffModRollStaffModSkills(::UNIT * pUnit, int32_t nItemLevel, int32_t nClassFirstSkill, int32_t nLevelBonus) {
     int anSkillIds[3] = { -1, -1, -1 };
     int nRoll = nLevelBonus + D2_SeedRoll(D2Common::ITEMS::Items::GetItemSeed(pUnit)) % 100;
     int nSkillCount = 0;
@@ -209,7 +209,7 @@ void __stdcall StaffModRollStaffModSkills(D2UnitStrc * pUnit, int32_t nItemLevel
 
 // Staff mod entry point. Checks item eligibility (Staves, Orbs, Wands, Scepters, Javelins, Claws, Druid helms). Delegates to RollStaffModSkills for skill selection. Stores in separate stat list (flag 0x40).
 // 1.14d mac: 001c7cb3
-void __fastcall StaffMod(D2UnitStrc * pUnit, D2ItemGenContextStrc * pItemData) {
+void __fastcall StaffMod(::UNIT * pUnit, D2ItemGenContextStrc * pItemData) {
     uint32_t nClassId = D2Common::ITEMS::Items::GetTxtItemTypesStaffmods(pUnit);
     if (nClassId > 6) {
       return;
@@ -233,7 +233,7 @@ void __fastcall StaffMod(D2UnitStrc * pUnit, D2ItemGenContextStrc * pItemData) {
 // Rolls one magic affix for items with wItemVersion 0 (pre-1.08 legacy items): counts eligible rows and picks one uniformly with RollBetweenMinAndMax on the item seed. Called by the version dispatchers 0x005c18e0/0x005c1940 and the rare/prefix rollers.
 // bSpawnableOnly (argument 2) skips rows whose byte at legacy row+0x32 is 0 (005c13e8), the same filter as RollMagicAffix's spawnable test.
 // 1.14d mac: 001c8874
-uint16_t __stdcall RollMagicAffixLegacy(D2UnitStrc * pUnit, int32_t bSpawnableOnly, int bForceRoll, int32_t bApplyStats, int bIsPrefix, int nForcedAffix) {
+uint16_t __stdcall RollMagicAffixLegacy(::UNIT * pUnit, int32_t bSpawnableOnly, int bForceRoll, int32_t bApplyStats, int bIsPrefix, int nForcedAffix) {
     D2MagicAffixCandidateStrc aCandidates[512];
     D2MagicAffixTableStrc* pTableInfo = D2Common::DATATBLS::ItemTbls::MagicAffixesGetTableInfo();
     if (!pTableInfo) {
@@ -305,7 +305,7 @@ ApplyStats:
 }
 
 // Returns 1 if pUnit (an item) has any magic prefix or suffix whose affix group ID matches nGroupId, else 0. Iterates up to 3 prefix slots then up to 3 suffix slots, looking up each affix ID via MagicaffixesGetLine and comparing the group field. Used to gate skill behavior on item modifier groups.
-static BOOL sHasSufixOrPrefix(D2UnitStrc * pUnit, int32_t nGroupId) {
+static BOOL sHasSufixOrPrefix(::UNIT * pUnit, int32_t nGroupId) {
     for (int iSlot = 0; iSlot < 3; ++iSlot) {
       D2MagicAffixTxt* pAffixTxt = D2Common::DATATBLS::ItemTbls::MagicaffixesGetLine(
         static_cast<uint16_t>(D2Common::ITEMS::Items::GetMagicPrefix(pUnit, iSlot)));
@@ -335,7 +335,7 @@ static BOOL sHasSufixOrPrefix(D2UnitStrc * pUnit, int32_t nGroupId) {
 // The last five arguments are INTEGERS. They were typed D2ItemsTxt *, which is not merely cosmetic: the decompiler then wrote the loop counter's increment as `pBaseItemTxt->szFlippyFile + 1`, so the emitted C++ advanced it by offsetof(szFlippyFile)+1 instead of by 1, and the group compare became `&pExclude2[-1].pad422 + 1`. Every caller passes small literals - sGenerateRareAffixes passes 1, 0, and a group id read out of the item's own affix table - which is what gave it away.
 // bSpawnableOnly (argument 2) skips rows whose spawnable byte is 0 (row+0x54, tested at 005c16d3); it is not a suffix selector.
 // 1.14d mac: 001c835c
-uint16_t __stdcall RollMagicAffix(D2UnitStrc * pItem, int32_t bSpawnableOnly, int32_t bForceRoll, int32_t bApplyAffixStats, int32_t bIsPrefix, int32_t nForcedAffix, int32_t nAutoMagicGroup) {
+uint16_t __stdcall RollMagicAffix(::UNIT * pItem, int32_t bSpawnableOnly, int32_t bForceRoll, int32_t bApplyAffixStats, int32_t bIsPrefix, int32_t nForcedAffix, int32_t nAutoMagicGroup) {
     D2MagicAffixTableStrc* pTableInfo = D2Common::DATATBLS::ItemTbls::MagicAffixesGetTableInfo();
     if (!pTableInfo) {
       return 0;
@@ -482,7 +482,7 @@ uint16_t __stdcall RollMagicAffix(D2UnitStrc * pItem, int32_t bSpawnableOnly, in
 
 // Version dispatcher: wItemVersion 0 -> RollMagicAffixLegacy (uniform pick), otherwise RollMagicAffix (weighted pick).
 // 1.14d mac: 001c82f0
-int16_t __fastcall RollMagicAffixVersioned(D2UnitStrc * pUnit, int32_t bSpawnableOnly, int bForceRoll, int32_t bApplyAffixStats, int bIsPrefix, int nForcedAffix) {
+int16_t __fastcall RollMagicAffixVersioned(::UNIT * pUnit, int32_t bSpawnableOnly, int bForceRoll, int32_t bApplyAffixStats, int bIsPrefix, int nForcedAffix) {
     if (D2Common::ITEMS::Items::GetItemDataItemVersion(pUnit) >= 1) {
       return RollMagicAffix(pUnit, bSpawnableOnly, bForceRoll, bApplyAffixStats, bIsPrefix, nForcedAffix, 0);
     }
@@ -492,7 +492,7 @@ int16_t __fastcall RollMagicAffixVersioned(D2UnitStrc * pUnit, int32_t bSpawnabl
 
 // Version dispatcher: tail-calls RollMagicAffix (char*, "affix index+1") or RollMagicAffixLegacy (uint32_t, "affix index") as a bare statement, dropping the result both branches compute.
 // 1.14d mac: 001c8aec
-uint16_t __fastcall RollMagicAffixVersionedEx(D2UnitStrc * pUnit, int32_t bSpawnableOnly, int bForceRoll, int32_t bApplyAffixStats, int bIsPrefix, int nForcedAffix, int nAutoMagicGroup) {
+uint16_t __fastcall RollMagicAffixVersionedEx(::UNIT * pUnit, int32_t bSpawnableOnly, int bForceRoll, int32_t bApplyAffixStats, int bIsPrefix, int nForcedAffix, int nAutoMagicGroup) {
     uint16_t uResult;
     uint16_t wItemVersion = D2Common::ITEMS::Items::GetItemDataItemVersion(pUnit);
     if (wItemVersion >= 1) {
@@ -505,7 +505,7 @@ uint16_t __fastcall RollMagicAffixVersionedEx(D2UnitStrc * pUnit, int32_t bSpawn
 }
 
 // Selects a random eligible rare affix group for classic item generation. Iterates the prefix (this==0) or suffix half of the rare affix table, filters each entry with CanApplyAffix, builds a candidate index array (max 511 entries), then rolls the item seed to pick one. Returns the chosen table index + 1, or 0 if no candidates pass.
-uint16_t __thiscall GetMaxAffixGroupClassic(int32_t pThis, D2UnitStrc * pUnit) {
+uint16_t __thiscall GetMaxAffixGroupClassic(int32_t pThis, ::UNIT * pUnit) {
     D2RareAffixCandidateStrc aCandidates[512];
     D2RareAffixTableStrc* pRareAffixTableInfo = D2Common::DATATBLS::ItemTbls::RareAffixesGetTableInfo();
     D2RareAffixTxt* pFirstAffix = nullptr;
@@ -550,7 +550,7 @@ uint16_t __thiscall GetMaxAffixGroupClassic(int32_t pThis, D2UnitStrc * pUnit) {
 }
 
 // Selects a random valid rare affix index for an item. Iterates the prefix (this==0) or suffix (this!=0) range of the rare-affix table, calls CanApplyAffix for each entry to build a candidate list (up to 511), then rolls a random index via the item's seed. Returns the 1-based affix table index of the chosen affix, or 0 if no valid affix found.
-uint16_t __thiscall GetMaxToRoll(int32_t pThis, D2UnitStrc * pUnit) {
+uint16_t __thiscall GetMaxToRoll(int32_t pThis, ::UNIT * pUnit) {
     D2RareAffixCandidateStrc aCandidates[512];
     D2RareAffixTableStrc* pRareAffixTableInfo = D2Common::DATATBLS::ItemTbls::RareAffixesGetTableInfo();
     D2RareAffixTxt* pFirstAffix = nullptr;
@@ -596,7 +596,7 @@ uint16_t __thiscall GetMaxToRoll(int32_t pThis, D2UnitStrc * pUnit) {
 
 // Version dispatcher: tail-calls GetMaxToRoll or GetMaxAffixGroupClassic, both uint32_t-returning ("chosen affix table index + 1, or 0"), as a bare statement.
 // 1.14d mac: 001c8b57
-uint16_t __fastcall SelectMagicAffixVersioned(D2UnitStrc * pUnit, int32_t bIsPrefix) {
+uint16_t __fastcall SelectMagicAffixVersioned(::UNIT * pUnit, int32_t bIsPrefix) {
     uint16_t uResult;
     uint16_t wItemVersion = D2Common::ITEMS::Items::GetItemDataItemVersion(pUnit);
     if (wItemVersion >= 1) {
@@ -609,7 +609,7 @@ uint16_t __fastcall SelectMagicAffixVersioned(D2UnitStrc * pUnit, int32_t bIsPre
 }
 
 // Generates and applies the rare-quality affixes for an item on pUnit. Rolls the rare prefix/suffix name groups (classic vs expansion via GetItemDataItemVersion), stores them, then rolls a count of magic affixes (jewels: 2-3; otherwise from gnSkillItemAffixPropertyBySkill keyed by the item seed) and alternately rolls up to 3 prefixes and 3 suffixes with ITEMMOD_RollMagicAffixClassic, passing the forced ids in pItemGenContext->nForcePrefix[]/nForceSuffix[]. On success clears the identified flag, applies each rolled magicaffixes line's stats via ApplyRuneAndGemStats, runs StaffMod, and returns 1; returns 0 if no name group rolled. Halts via Fog ErrorManager if a slot index exceeds 3. Register arguments: pUnit in ESI; pItemGenContext on the stack.
-static BOOL __stdcall sGenerateRareAffixes(D2ItemGenContextStrc * pItemGenContext, D2UnitStrc * pUnit) {
+static BOOL __stdcall sGenerateRareAffixes(D2ItemGenContextStrc * pItemGenContext, ::UNIT * pUnit) {
     static int gnSkillItemAffixPropertyBySkill[8] = { 0x3, 0x4, 0x4, 0x5, 0x5, 0x5, 0x6, 0x6 }; D2_STATIC_GUARD(gnSkillItemAffixPropertyBySkill, "D2Game::SKILLS::Items::sGenerateRareAffixes::gnSkillItemAffixPropertyBySkill");
 
     BOOL bSuffixesDone = FALSE;
@@ -693,7 +693,7 @@ static BOOL __stdcall sGenerateRareAffixes(D2ItemGenContextStrc * pItemGenContex
 }
 
 // Rolls rare-quality affixes (prefixes/suffixes) onto an item. Picks 3-6 affixes (2-3 for jewels) via the item seed, alternating prefix/suffix slots, rejecting duplicates and same-group collisions (up to 3 existing slots, 251 reroll attempts). Stores chosen affixes into the unit's magic-prefix/suffix arrays, marks the item identified, applies each affix's stat mods, then runs StaffMod. Returns 1 on success, 0 if max-affix counts are zero or nothing rolled. Classic vs expansion item versions use different roll/max helpers.
-static BOOL __stdcall sRollPrefixes(D2ItemGenContextStrc * pItemGenContext, D2UnitStrc * pUnit) {
+static BOOL __stdcall sRollPrefixes(D2ItemGenContextStrc * pItemGenContext, ::UNIT * pUnit) {
     const uint16_t nRarePrefix = ITEMMOD_GetMaxAffixGroupVersionedInline(1, pUnit);
     const uint16_t nRareSuffix = ITEMMOD_GetMaxAffixGroupVersionedInline(0, pUnit);
     if (!nRarePrefix || !nRareSuffix) {
@@ -772,7 +772,7 @@ static BOOL __stdcall sRollPrefixes(D2ItemGenContextStrc * pItemGenContext, D2Un
 
 // Early-out returns bCanBeRare (0) directly; the dispatched branches tail-call sGenerateRareAffixes or RollPrefixes, both documented "Returns 1 on success, 0 ..." and both dropped as bare statements.
 // 1.14d mac: 001c8d4b
-BOOL __fastcall RollingItem(D2UnitStrc * pUnit, D2ItemGenContextStrc * pItemGenContext) {
+BOOL __fastcall RollingItem(::UNIT * pUnit, D2ItemGenContextStrc * pItemGenContext) {
     BOOL bResult;
     uint32_t bCanBeRare = D2Common::ITEMS::Items::GetTxtItemTypesRare(pUnit);
     if (!bCanBeRare) {
@@ -791,7 +791,7 @@ BOOL __fastcall RollingItem(D2UnitStrc * pUnit, D2ItemGenContextStrc * pItemGenC
 
 // Rare affix selection. Count: 1-6 based on ilvl (>70=4-6, >50=3-6, >30=2-6, else 1-6). Alternates prefix/suffix by seed LSB. Enforces 3-slot cap per type. 252 retry limit for duplicates. Applies name filtering from RarePrefix/RareSuffix tables.
 // 1.14d mac: 001c9421
-BOOL __fastcall RollRareAffixes(D2UnitStrc * pUnit, D2ItemGenContextStrc * pItemGenContext) {
+BOOL __fastcall RollRareAffixes(::UNIT * pUnit, D2ItemGenContextStrc * pItemGenContext) {
     const uint16_t nRarePrefix = ITEMMOD_GetMaxAffixGroupVersionedInline(1, pUnit);
     const uint16_t nRareSuffix = ITEMMOD_GetMaxAffixGroupVersionedInline(0, pUnit);
     if (!nRarePrefix || !nRareSuffix) {
@@ -870,7 +870,7 @@ BOOL __fastcall RollRareAffixes(D2UnitStrc * pUnit, D2ItemGenContextStrc * pItem
 
 // Returns the book-table index for a scroll or tome item. Fetches the global book table via BooksGetTableInfo; looks up the item's class code in that table, matching either the book code (bMatchScrollCode==0) or the scroll code (bMatchScrollCode!=0). Returns the matched index, or the total book count if not found, or -1 if the table is null.
 // 1.14d mac: 001c97d4
-int32_t __fastcall GetScrollBookIndex(D2UnitStrc * pUnit, int32_t bMatchScrollCode) {
+int32_t __fastcall GetScrollBookIndex(::UNIT * pUnit, int32_t bMatchScrollCode) {
     D2BooksTableStrc* pBookTableInfo = D2Common::DATATBLS::ItemTbls::BooksGetTableInfo();
     D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(GetClassIdInline(pUnit));
     if (!pBookTableInfo) {
@@ -906,7 +906,7 @@ int32_t __fastcall GetScrollBookIndex(D2UnitStrc * pUnit, int32_t bMatchScrollCo
 }
 
 // Selects and applies a set-item affix to pUnit during item generation. Builds a weighted candidate list from pTxtSetItems entries whose item code, level, and version match the item; if pItemGenContext->dwFileIndex (1-based) names a matching set item it is used directly, otherwise one is chosen by weighted random from the item's seed. Calls ApplyRuneAndGemStats(4) to stamp the set stats. Returns 1 on success, 0 if no candidate found.
-static BOOL __stdcall sGenerateSetItem(D2ItemGenContextStrc * pItemGenContext, D2UnitStrc * pUnit) {
+static BOOL __stdcall sGenerateSetItem(D2ItemGenContextStrc * pItemGenContext, ::UNIT * pUnit) {
     int aCandidates[256][2];
     int nTotalWeight = 0;
     int nCandidateCount = 0;
@@ -979,7 +979,7 @@ static BOOL __stdcall sGenerateSetItem(D2ItemGenContextStrc * pItemGenContext, D
 // Body continues at 005c276a, the JNZ target of 005c2761 - a branch, not a call. Ghidra had a CALL_RETURN flow override there and a separate function named 'ITEMMOD_GenerateUniqueItemInternal'; that made EBP look like a parameter and turned this frame's locals into wild pointers.
 // Retired notes from 'ITEMMOD_GenerateUniqueItemInternal':
 // Server-side: attempts to convert an item into a random Set item. Doubles the item's durability/maxdurability (clamped to 255), counts eligible set entries from sgptDataTable->pTxtSets (version<100), then uses the item's RNG seed to pick a set index. Iterates the set's items to find one whose base-item code matches this unit, sets that file index, marks it IDENTIFIED, and applies rune/gem stats. Restores the original seed (low=saved, high=0x29a) on failure. Returns 1 if an item was assigned, 0 otherwise.
-BOOL __stdcall GenerateLegacySetItem(D2UnitStrc * pItem) {
+BOOL __stdcall GenerateLegacySetItem(::UNIT * pItem) {
     D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(D2Common::Units::GetClassIdInline(pItem));
     if (!pItemsTxt) {
       return 0;
@@ -1040,7 +1040,7 @@ BOOL __stdcall GenerateLegacySetItem(D2UnitStrc * pItem) {
 // (GetItemDataItemVersion) is non-zero returns sGenerateSetItem, otherwise
 // ITEMMOD_GenerateUniqueItem. It makes no magic item.
 // 1.14d mac: 001c984b
-BOOL __fastcall GenerateSetOrUniqueVersioned(D2UnitStrc * pUnit, D2ItemGenContextStrc * pItemGenContext) {
+BOOL __fastcall GenerateSetOrUniqueVersioned(::UNIT * pUnit, D2ItemGenContextStrc * pItemGenContext) {
     BOOL bResult;
     uint16_t wItemVersion = D2Common::ITEMS::Items::GetItemDataItemVersion(pUnit);
     if (wItemVersion >= 1) {
@@ -1054,7 +1054,7 @@ BOOL __fastcall GenerateSetOrUniqueVersioned(D2UnitStrc * pUnit, D2ItemGenContex
 
 // @returns BOOL in EAX (1/0 on both cookie-checked exits)
 // Randomly selects and applies a superior-quality mod row from QualityItems.txt to pUnit. Limits the table to 4 entries for throwable or no-durability items. Uses the item's own seed in a rejection-sampling loop (tracks visited slots in aVisitedSlots[12]) to find a row that passes MatchesRepairType, then writes the file index, applies rune/gem stats via ApplyRuneAndGemStats, and calls StaffMod(pUnit, pItemGenContext). Protected by a stack-guard cookie.
-static BOOL __thiscall GenerateQualityItem(D2UnitStrc * pUnit, D2ItemGenContextStrc * pItemGenContext) {
+static BOOL __thiscall GenerateQualityItem(::UNIT * pUnit, D2ItemGenContextStrc * pItemGenContext) {
     D2QualityItemsTableStrc* pQualityItemsTableInfo = D2Common::DATATBLS::ItemTbls::QualityItemsGetTableInfo();
     D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(GetClassIdInline(pUnit));
     if (!pQualityItemsTableInfo) {
@@ -1111,7 +1111,7 @@ static BOOL __thiscall GenerateQualityItem(D2UnitStrc * pUnit, D2ItemGenContextS
 // QualityItems.txt. Callers: ApplyQualityAndAffixes case QUALITY_SUPERIOR and
 // sFallbackToSuperiorQuality. It applies no set affixes.
 // 1.14d mac: 001c9cd1
-BOOL __fastcall RollSuperiorQualityMods(D2UnitStrc * pUnit, D2ItemGenContextStrc * pItemGenContext) {
+BOOL __fastcall RollSuperiorQualityMods(::UNIT * pUnit, D2ItemGenContextStrc * pItemGenContext) {
     D2Common::ITEMS::Items::GetItemDataItemVersion(pUnit);
     BOOL bResult = GenerateQualityItem(pUnit, pItemGenContext);
     return bResult;
@@ -1119,7 +1119,7 @@ BOOL __fastcall RollSuperiorQualityMods(D2UnitStrc * pUnit, D2ItemGenContextStrc
 
 // Applies the "crude/low-quality" item modifier to an item unit. Picks a random LowQualityItems.txt entry (via seed modulo) and stores it as the item file index. If the item has durability, sets durability/maxdurability to roughly one-third of base Items.txt durability (randomized). Then degrades combat stats to 75% (0x4b/100): armorclass for armor; min/max/secondary damage for weapons, plus throw min/max damage for throwables. Mutates the unit's stats in place; returns FALSE when the tables are missing or the item is neither weapon nor armor, else TRUE (asm: XOR EAX,EAX / MOV EAX,[EBP-4]).
 // 1.14d mac: 001c9e53
-BOOL __fastcall ApplyCrudeQuality(D2UnitStrc * pUnit, D2ItemGenContextStrc * pItemGenContext) {
+BOOL __fastcall ApplyCrudeQuality(::UNIT * pUnit, D2ItemGenContextStrc * pItemGenContext) {
     uint32_t nClassId;
     int32_t nStatValue;
     int nScaledStat;
@@ -1228,7 +1228,7 @@ BOOL __fastcall ApplyCrudeQuality(D2UnitStrc * pUnit, D2ItemGenContextStrc * pIt
 
 // Applies "Low Quality" (Crude/Cracked/etc.) item generation. Picks a random low-quality prefix index from LowQualityItems.txt (via the item's seed) and stores it as the item file index. If the item has durability, sets durability/maxdurability to roughly a third of base (with a random partial-durability roll). For weapons, scales min/max (and secondary, and throwable min/max) damage to 75% (0x4b/100) with floors; for armor, scales armorclass to 75%. Finally applies staff-skill mods via StaffMod. Mutates the item unit's stats in place; returns FALSE when the tables are missing or the item is neither weapon nor armor, else TRUE (asm: XOR EAX,EAX / MOV EAX,[EBP-4]).
 // 1.14d mac: 001ca1ec
-BOOL __fastcall ApplyCrudeQualityClassic(D2UnitStrc * pUnit, D2ItemGenContextStrc * pItemGenContext) {
+BOOL __fastcall ApplyCrudeQualityClassic(::UNIT * pUnit, D2ItemGenContextStrc * pItemGenContext) {
     uint32_t nClassId;
     int32_t nStatValue;
     int nScaledStat;
@@ -1345,7 +1345,7 @@ BOOL __fastcall ApplyCrudeQualityClassic(D2UnitStrc * pUnit, D2ItemGenContextStr
 }
 
 // 1.14d mac: 001ca59b
-BOOL __fastcall ApplyCrudeQualityVersioned(D2UnitStrc * pUnit, D2ItemGenContextStrc * pItemGenContext) {
+BOOL __fastcall ApplyCrudeQualityVersioned(::UNIT * pUnit, D2ItemGenContextStrc * pItemGenContext) {
     BOOL bResult;
     uint16_t nVersion = D2Common::ITEMS::Items::GetItemDataItemVersion(pUnit);
     if (nVersion >= 1) {

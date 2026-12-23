@@ -144,7 +144,7 @@ TEST_CASE("quests: A2Q5 the record helpers and the rejoin state") {
     D2QuestDataStrc * pQuest = Quest(pGame, QUESTINT_TheSummoner);
     D2QuestDataA2Q5Strc * pBlock = pQuest->pQuestSpecificData.pA2Q5;
     D2BitBufferStrc * pRecord = Record(tPlayer);
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
 
     // UpdateQuestRecord: Step0x02 at state 1 only, not once done.
     pQuest->nStateFlag = 2;

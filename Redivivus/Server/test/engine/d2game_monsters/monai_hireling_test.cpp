@@ -40,8 +40,8 @@ std::vector<D2HirelingTxt *> OneRowPerClass() {
 
 // A mercenary hired as the save loader hires one (PlayerSave2 after CreateMerc): the pet record
 // takes the hireling id, MercApplyLevelStats sets the stats of nLevel and the join places it.
-D2UnitStrc * Hire(Arena & tArena, D2HirelingTxt * pRow, int nLevel) {
-    D2UnitStrc * pMerc = D2Game::UNIT::SUNITNPC::CreateMerc(GetWorld()->pGame, tArena.Player(), (uint16_t)pRow->nNameFirst, 0x1234, (uint16_t)pRow->id, pRow->classId, 0);
+UNIT * Hire(Arena & tArena, D2HirelingTxt * pRow, int nLevel) {
+    UNIT * pMerc = D2Game::UNIT::SUNITNPC::CreateMerc(GetWorld()->pGame, tArena.Player(), (uint16_t)pRow->nNameFirst, 0x1234, (uint16_t)pRow->id, pRow->classId, 0);
     if (!pMerc) {
         return nullptr;
     }
@@ -60,7 +60,7 @@ int AtLeast(int n, int nMin) {
     return n < nMin ? nMin : n;
 }
 
-D2UnitStrc * FindMonsterOrNull(uint32_t nGuid) {
+UNIT * FindMonsterOrNull(uint32_t nGuid) {
     return D2Game::UNIT::SUnit::FindUnitFromTable(GetWorld()->pGame, UNIT_MONSTER, nGuid);
 }
 
@@ -81,7 +81,7 @@ TEST_CASE("monai: hireling.txt has the four mercenary classes and each hires as 
         REQUIRE(tArena.Ok());
         ResetSeed(0x9000 + pRow->id);
         const int nLevel = pRow->level + 5;
-        D2UnitStrc * pMerc = Hire(tArena, pRow, nLevel);
+        UNIT * pMerc = Hire(tArena, pRow, nLevel);
         REQUIRE(pMerc != nullptr);
         CHECK(pMerc->nClassId == (int)pRow->classId);
         CHECK(D2Game::Ai::AiGeneral::GetOwnerUnit(pMerc) == tArena.Player());
@@ -111,24 +111,24 @@ TEST_CASE("monai: each hireling fights a hostile monster beside its owner") {
         Arena tArena(4, "MercBoss");
         REQUIRE(tArena.Ok());
         ResetSeed(0x9100 + pRow->id);
-        D2UnitStrc * pMerc = Hire(tArena, pRow, pRow->level + 10);
+        UNIT * pMerc = Hire(tArena, pRow, pRow->level + 10);
         REQUIRE(pMerc != nullptr);
         const uint32_t nMerc = pMerc->dwId;
         MakeSturdy(pMerc);
         // monstats.txt row 2, zombie1, beside the owner.
         const POINT tNow = Coords(tArena.Player());
-        D2UnitStrc * pFoe = D2Game::Monsters::Spawn::SpawnMonster(GetWorld()->pGame, D2Common::Units::UnitGetRoom(tArena.Player()), 2, tNow.x - 3, tNow.y, 1);
+        UNIT * pFoe = D2Game::Monsters::Spawn::SpawnMonster(GetWorld()->pGame, D2Common::Units::UnitGetRoom(tArena.Player()), 2, tNow.x - 3, tNow.y, 1);
         REQUIRE(pFoe != nullptr);
         MakeSturdy(pFoe);
         const uint32_t nFoe = pFoe->dwId;
         int nLost = 0;
         for (int i = 0; i < 250; i++) {
             tArena.Run(1);
-            D2UnitStrc * pMercNow = FindMonsterOrNull(nMerc);
+            UNIT * pMercNow = FindMonsterOrNull(nMerc);
             if (pMercNow) {
                 MakeSturdy(pMercNow);
             }
-            D2UnitStrc * p = FindMonsterOrNull(nFoe);
+            UNIT * p = FindMonsterOrNull(nFoe);
             REQUIRE(p != nullptr);
             nLost += kSturdyHp - Stat(p, UNITSTAT_hitpoints);
             MakeSturdy(p);

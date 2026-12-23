@@ -23,7 +23,7 @@ struct D2GSMsg67GameLogonSPStrc;
 struct D2GSMsg6CUploadSaveStrc;
 struct D2PoolManagerStrc;
 struct ROOM;
-struct D2UnitStrc;
+struct UNIT;
 struct SGAMEDATA;
 typedef uint32_t eD2ArenaFlags;
 typedef uint32_t eD2UnitStat;
@@ -301,7 +301,7 @@ BOOL __fastcall ReleaseStaleSeat(const char * szCharName);
 // A player's chat line, as ReceiveChatMessage has checked it and before anyone hears it: the
 // game, the speaker's unit, the line and the whisper's target ("" for a line to the game).
 // Nonzero: the host took the line and nobody hears it. Null: every line goes on, as 1.14d.
-typedef int32_t (__fastcall * ServerChatHook)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, const char * szText,
+typedef int32_t (__fastcall * ServerChatHook)(::SGAMEDATA * pGame, ::UNIT * pUnit, const char * szText,
                                               const char * szWhisperTo);
 extern ServerChatHook gpfnServerChatHook;
 // A character from the realm loaded (LoadPlayerFromNetworkSave), before anyone in the game is told
@@ -455,8 +455,8 @@ void __fastcall MissileIdToname(char * szText, int32_t nId);
 void __fastcall ForEachClient(::SGAMEDATA * pGame, fpForEachClientFn fpFunction, void * pUnit);
 void __stdcall LeaveCriticalSectionLastGameServer();
 void __stdcall SetFrameRate(int32_t nFrameRate);
-void __fastcall RemoveObject(struct D2ClientStrc * pClient, struct D2UnitStrc * pUnit);
-void __fastcall RemoveObjects(struct D2UnitStrc * pUnit, ::SGAMEDATA * pGame);
+void __fastcall RemoveObject(struct D2ClientStrc * pClient, struct UNIT * pUnit);
+void __fastcall RemoveObjects(struct UNIT * pUnit, ::SGAMEDATA * pGame);
 uint32_t __stdcall Unknown16();
 uint32_t __stdcall Unknown17();
 void __thiscall ServerEnterCriticalSection(TSExportTableSync<::SGAMEDATA, struct HSGAMEDATA__*, struct HSGAMEDATALOCK__*, CCritSect, 0>* pThis, int * pCriticalSection, int32_t bSet);
@@ -529,7 +529,7 @@ uint32_t __stdcall CreateBattleNetGame(char * szGameName, char * szGamePassword,
 // Already-documented — existing description accurately covers SP/LAN game creation: allocates SGAMEDATA in hash map with generated token, initializes critical section and five unit-type lists, rolls seed, allocates Event/Arena/Party/MonsterRegion/ObjectControl/NpcControl/QuestControl subsystems, creates local D2ClientStrc, sends 0x01 GameFlags and state packets, and enqueues the game-loop task.
 // @sourcefile .\GAME\Game.cpp
 void __fastcall CreateSingleplayerGame(int32_t nClientId, char * szGameName, eD2HostGameType neD2HostGameType, eD2PlayerClassID ePlayerClass, char * szCharName, int32_t nArena, eD2ArenaFlags eArenaFlags, uint8_t nTemplate, uint8_t nArenaReserved1, uint8_t nArenaReserved2, uint8_t nDifficulty, uint8_t nLanguageCode, uint32_t dwUnused, uint32_t dwUnused2);
-void __fastcall SetStat(struct D2UnitStrc * pUnit, eD2UnitStat eUnitStat, int32_t nValue);
+void __fastcall SetStat(struct UNIT * pUnit, eD2UnitStat eUnitStat, int32_t nValue);
 void __stdcall Unknown18();
 void __stdcall Unknown19();
 void * __fastcall QServerGetTaskQueuePointer6(uint8_t * pObject);

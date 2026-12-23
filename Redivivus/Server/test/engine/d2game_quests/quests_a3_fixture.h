@@ -46,7 +46,7 @@ constexpr uint32_t kWill = 0x20326671;    // "qf2 "
 constexpr uint32_t kSoulstone = 0x2073736d;// "mss "
 
 // The level the player's room belongs to (0 without a room).
-inline int LevelOf(D2UnitStrc * pUnit) {
+inline int LevelOf(UNIT * pUnit) {
     ROOM * pRoom = D2Common::Units::UnitGetRoom(pUnit);
     return pRoom ? (int)D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom) : 0;
 }
@@ -69,7 +69,7 @@ inline bool ToKurast(TestPlayer & tPlayer) {
 }
 
 // A quest item put in the player's inventory the way the quests reward one (ItemRewardItemInInventory).
-inline D2UnitStrc * GiveQuestItem(TestPlayer & tPlayer, uint32_t dwCode) {
+inline UNIT * GiveQuestItem(TestPlayer & tPlayer, uint32_t dwCode) {
     return Q::ItemRewardItemInInventory(tPlayer.pGame, tPlayer.pUnit, (int32_t)dwCode, 1, QUALITY_NORMAL, 0);
 }
 
@@ -97,7 +97,7 @@ inline bool HasQuestState(const std::vector<uint8_t> & aStream, int nQuest) {
 
 // Removes a unit the case spawned, the way CleanUpClient removes one: AllocDrlgDelete, then
 // FreeServerUnit.
-inline void FreeSpawned(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+inline void FreeSpawned(::SGAMEDATA * pGame, UNIT * pUnit) {
     if (!pUnit) {
         return;
     }
@@ -134,15 +134,15 @@ public:
     ~ScopedObject() { FreeSpawned(mpGame, mpUnit); }
     ScopedObject(const ScopedObject &) = delete;
     ScopedObject & operator=(const ScopedObject &) = delete;
-    D2UnitStrc * Get() const { return mpUnit; }
+    UNIT * Get() const { return mpUnit; }
 
 private:
     ::SGAMEDATA * mpGame;
-    D2UnitStrc * mpUnit = nullptr;
+    UNIT * mpUnit = nullptr;
 };
 
 // An object operate argument as ObjectsMode builds one for an operate function.
-inline D2ObjectOperateFnArg MakeOperateArg(TestPlayer & tPlayer, D2UnitStrc * pObject) {
+inline D2ObjectOperateFnArg MakeOperateArg(TestPlayer & tPlayer, UNIT * pObject) {
     D2ObjectOperateFnArg tArg;
     memset(&tArg, 0, sizeof(tArg));
     tArg.sArg.pGame = tPlayer.pGame;
@@ -153,7 +153,7 @@ inline D2ObjectOperateFnArg MakeOperateArg(TestPlayer & tPlayer, D2UnitStrc * pO
 }
 
 // An object init argument at the player's position, as the room populator builds one.
-inline D2ObjectInitFnArg MakeInitArg(TestPlayer & tPlayer, D2UnitStrc * pObject) {
+inline D2ObjectInitFnArg MakeInitArg(TestPlayer & tPlayer, UNIT * pObject) {
     D2ObjectInitFnArg tArg;
     memset(&tArg, 0, sizeof(tArg));
     tArg.pGame = tPlayer.pGame;
@@ -171,7 +171,7 @@ inline D2ObjectInitFnArg MakeInitArg(TestPlayer & tPlayer, D2UnitStrc * pObject)
     return tArg;
 }
 
-inline int32_t StatOf(D2UnitStrc * pUnit, eD2UnitStat eStat) {
+inline int32_t StatOf(UNIT * pUnit, eD2UnitStat eStat) {
     return D2Common::Stats::StatsEx::GetUnitStat(pUnit, eStat, 0);
 }
 

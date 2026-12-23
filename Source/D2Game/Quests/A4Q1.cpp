@@ -24,14 +24,14 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2QuestDataA4Q1Strc) == 0x1c, "D2_N
 
 #ifndef RECON_FPTD_fpExecuteOnUnitFunction
 #define RECON_FPTD_fpExecuteOnUnitFunction
-typedef BOOL (__fastcall *fpExecuteOnUnitFunction)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg);
+typedef BOOL (__fastcall *fpExecuteOnUnitFunction)(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg);
 #endif
 
 namespace D2Game::Quests::QUESTS::A4Q1 {
 
 // ActiveFilter (Fallen Angel / kill-Izual quest) — decides if a target NPC should show the quest as "active" / offer quest gossip. Only while quest not yet Completed. Jerhyn (classId 0x16f): active when RewardAwaits OR introduction stateflag==1. Izual (classId 0x196): active until Step0x05 (talked-to-Izual-spirit) is set. Returns false otherwise / before introduction.
 // 1.14d mac: 0023540b
-bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
+bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, ::UNIT * pUnitEx) {
     if (pQuestData->bIsNotIntroduction != '\0') {
       BOOL bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheFallenAngel, QUESTSTATE_Completed);
       if (bResult) {
@@ -54,7 +54,7 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassI
 }
 
 // PlayerUpdateFallenAngelState — per-player record sync (run via IteratePlayerOrMonsterUnits). Mirrors the global quest stateflag into each player's QuestRecord bit-buffer while quest not Completed: stateflag 2 -> Step0x02; stateflag 3 -> Step0x04 if Jerhyn AI active else Step0x03. Keeps individual players' progress markers aligned with shared quest state.
-BOOL __fastcall PlayerUpdateFallenAngelState(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall PlayerUpdateFallenAngelState(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bIsCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheFallenAngel, QUESTSTATE_Completed);
@@ -111,7 +111,7 @@ bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
 
 // PlayerNotifyCompleted — completion-notify predicate+send (callback for SetStateAndBroadcast). Sends quest-update packet 0x16 to a player only if the Fallen Angel quest is Completed-or-FinishedInPreviousGame AND not (JustCompleted) AND not (CannotCompleteQuestInGame); otherwise no-op. Pushes the finished UI update to relevant players.
 // 1.14d mac: 00236017
-BOOL __fastcall PlayerNotifyCompleted(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall PlayerNotifyCompleted(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheFallenAngel, QUESTSTATE_Completed);
@@ -271,7 +271,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
 }
 
 // 1.14d mac: 00239cc1
-BOOL __fastcall PartyMemberSetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall PartyMemberSetCannotComplete(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheFallenAngel, QUESTSTATE_Completed);
@@ -287,7 +287,7 @@ BOOL __fastcall PartyMemberSetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * p
 }
 
 // 1.14d mac: 00236187
-BOOL __fastcall PartyMemberPlayCompleteSound(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall PartyMemberPlayCompleteSound(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[pGame->nDifficulty];
     BOOL bIsJustCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheFallenAngel, QUESTSTATE_JustCompleted);
     if (bIsJustCompleted) {
@@ -298,7 +298,7 @@ BOOL __fastcall PartyMemberPlayCompleteSound(::SGAMEDATA * pGame, D2UnitStrc * p
 }
 
 // 1.14d mac: 0023549d
-void __fastcall PartyMemberSetCompleted(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+void __fastcall PartyMemberSetCompleted(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheFallenAngel, QUESTSTATE_Completed);
@@ -332,7 +332,7 @@ void __fastcall PartyMemberSetCompleted(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
 }
 
 // 1.14d mac: 00239c44
-BOOL __fastcall PropagateCompletionToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall PropagateCompletionToParty(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pGame, pUnit);
     BOOL bIsJustCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheFallenAngel, QUESTSTATE_JustCompleted);
     if (bIsJustCompleted) {
@@ -356,7 +356,7 @@ void __fastcall PlayerLeavesGameCallback(D2QuestDataStrc * pQuestData, D2QuestAr
 // 1.14d mac: 00239d52
 uint8_t __fastcall QuestUpdateSpawnIzual(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData) {
     ROOM* pRoom;
-    D2UnitStrc* pIzualUnit;
+    ::UNIT* pIzualUnit;
     D2QuestDataA4Q1Strc* pQuestSpecificData = pQuestData->pQuestSpecificData.pA4Q1;
     if (pQuestData->nStateFlag == 4 && pQuestData->nStateFlagPrev != 4 && pQuestData->nStateFlagPrev != 0xd) {
       pQuestData->nQuestPacketFlags = '\0';
@@ -382,7 +382,7 @@ uint8_t __fastcall QuestUpdateSpawnIzual(::SGAMEDATA * pGame, D2QuestDataStrc * 
 
 // PlayerCheckNearIzual — per-player proximity completion check (run via IteratePlayerOrMonsterUnits on Izual death). If the player's room == Izual's room or an adjacent room, and quest not Completed/RewardAwaits, marks that player's record JustCompleted + RewardAwaits. Grants kill credit to players near Izual when he dies.
 // 1.14d mac: 00239ad1
-BOOL __fastcall PlayerCheckNearIzual(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall PlayerCheckNearIzual(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     BOOL _bQuestState;
     bool bQuestState;
     uint32_t nRoomIdx;
@@ -397,7 +397,7 @@ BOOL __fastcall PlayerCheckNearIzual(::SGAMEDATA * pGame, D2UnitStrc * pUnit, vo
       exit(-1);
     }
 
-    D2UnitStrc* t2_c0 = pPlayerData->pQuestSpecificData.pA4Q1->pIzualUnit;
+    ::UNIT* t2_c0 = pPlayerData->pQuestSpecificData.pA4Q1->pIzualUnit;
     ROOM* pQuestData = D2Common::Units::UnitGetRoom(t2_c0);
     if (pPlayerRoom) {
       D2BitBufferStrc* pBitBuffer;
@@ -498,7 +498,7 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
       return;
     }
 
-    D2UnitStrc* t2_c0 = pQuestArgs->pPlayer;
+    ::UNIT* t2_c0 = pQuestArgs->pPlayer;
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pGame, t2_c0);
     BOOL bIsCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->nQuestIdReal, QUESTSTATE_Completed);

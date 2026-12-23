@@ -19,7 +19,7 @@ struct D2BitBufferStrc;
 struct D2ObjectInitFnArg;
 struct D2QuestArgStrc;
 struct D2QuestDataStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct SGAMEDATA;
 
 // Data types
@@ -28,7 +28,7 @@ union Q23_Callback08_MonsterKilled_Slotm8 {
     operator uintptr_t() const { return *reinterpret_cast<const uintptr_t*>(this); }
 
     /* 0x00 */ struct SGAMEDATA * pGameDifficulty;
-    /* 0x00 */ struct D2UnitStrc * pBridgeObject;
+    /* 0x00 */ struct UNIT * pBridgeObject;
 };
 
 #endif // D2_MODULE_D2Game
@@ -45,23 +45,23 @@ uint8_t __fastcall IsBlackenedTempleNotDone(::SGAMEDATA * pGame);
 // [The Guardian (Q23)] Predicate: returns 0 if the unit is in Durance of Hate Level 2, OR if the prior
 // Blackened-Temple quest AI flag is already active; else returns !bOrbSmashed. Gates whether to keep
 // running the Mephisto approach/spawn logic on Durance L2.
-uint32_t __fastcall CheckDuranceOfHateLevel2(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+uint32_t __fastcall CheckDuranceOfHateLevel2(::SGAMEDATA * pGame, struct UNIT * pUnit);
 // [The Guardian (Q23)] NPC gossip active-filter. Decides if Mephisto-quest gossip lines are offered:
 // returns true when the quest is Completed, OR target is the generic NPC (0xff), OR no state flag set,
 // falling through to also check the Step0x11 ("quest finalized / Act4 unlocked") state.
-bool __fastcall ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct D2UnitStrc * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2UnitStrc * pUnitEx);
+bool __fastcall ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct UNIT * pUnit, struct D2BitBufferStrc * pBitBuffer, struct UNIT * pUnitEx);
 // Per-player iterator callback for A3Q6 The Guardian: syncs an individual player's QuestRecord journal sub-steps to the shared quest's nStateFlag/nStateFlagPrev. Skips players whose quest is already Completed or at Step0x11. Maps nStateFlag 2→Step0x02, 3→Step0x03; for state 4/5 further branches on nStateFlagPrev (2/3/4) to write Step0x04-Step0x09, reflecting which Cain/Ormus dialog steps Mephisto-quest progress has reached.
-BOOL __fastcall PlayerUpdateGuardianSteps(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall PlayerUpdateGuardianSteps(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // [The Guardian (Q23)] Per-player iterator run after Mephisto dies. If this player is standing in
 // Durance of Hate Level 3 (Mephisto's level) and hasn't yet completed/finalized the quest, calls
 // SetGuardianQuestComplete to mark JustCompleted/Completed/Step0x11 and bumps the participation
 // counter. This is how the killing-area players get individual quest credit.
-BOOL __fastcall PlayerCheckDuranceLevel3Complete(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall PlayerCheckDuranceLevel3Complete(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // [The Guardian (Q23)] Per-player: if the quest reached a terminal/transition state
 // (Completed OR FinishedInPreviousGame=0xf) AND a notify state is pending (JustCompleted=0xd OR
 // CannotCompleteQuestInGame=0xe), push quest-update packet 0x14 to the player's client so the journal
 // and "Act4 available" UI refresh. Otherwise no-op.
-BOOL __fastcall PlayerNotifyCompleted(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall PlayerNotifyCompleted(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // [The Guardian (Q23)] Quest-state handler slot[0]: NPC gossip dialog selector. Reads the player's
 // Guardian quest record (Completed, Step0x11) and the shared nStateFlag, then picks which Cain/Ormus
 // gossip line (index via gdwQ20QuestStateMessages) to push onto the target monster/NPC. Drives the
@@ -95,18 +95,18 @@ uint8_t __fastcall QuestUpdate(::SGAMEDATA * pGame, struct D2QuestDataStrc * pQu
 // [The Guardian (Q23)] Party-member iterator: for each party member NOT yet Completed who is physically
 // in Act III, mark the Guardian quest complete (SetGuardianQuestComplete) and bump participation
 // count. Gives nearby party members Mephisto-kill credit. (Called via ExecuteFunctionForEveryPartyMember.)
-void __fastcall PartyMemberSetCompleted(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+void __fastcall PartyMemberSetCompleted(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // [The Guardian (Q23)] Per-player iterator: if THIS player just completed (JustCompleted set), find
 // their party and propagate Mephisto-kill completion to every party member via PartyMemberSetCompleted.
-BOOL __fastcall PropagateCompletionToParty(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall PropagateCompletionToParty(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // [The Guardian (Q23)] Per-player iterator: for players who are neither Completed nor Step0x11
 // (finalized), set QUESTSTATE_CannotCompleteQuestInGame(0xe) and push update packet 0x14. This marks
 // players who were NOT present for the Mephisto kill so they get the "can't complete in this game" journal
 // entry rather than credit.
-BOOL __fastcall PartyMemberSetCannotComplete(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall PartyMemberSetCannotComplete(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // [The Guardian (Q23)] Per-player iterator: if THIS player just completed (JustCompleted), play the
 // quest-complete moo/sound event (0x42) on them. Cosmetic completion feedback.
-BOOL __fastcall PartyMemberPlayCompleteSound(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall PartyMemberPlayCompleteSound(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // [The Guardian (Q23)] Quest-state handler slot[8]: MEPHISTO-DEATH handler ("killed boss for quest").
 // Sets nStateFlag 6, arms slot[10] (Q23_Callback_10). For the killing player: marks Guardian Completed via
 // SetGuardianQuestComplete. Then iterates all players to: give Durance-L3 completion credit, propagate
@@ -121,7 +121,7 @@ void __fastcall MonsterKilledCallback(struct D2QuestDataStrc * pQuestData, struc
 // L3 (nMephistoApproachMode==2). Scans the room for a player within range 0x12; transitions Mephisto's
 // anim mode (Death->Neutral wake, Neutral->Walk + drop collision) and re-arms the event (id 7) ~0x18
 // frames later to keep him advancing. Pure scripted-cinematic movement, no quest-state writes.
-void __fastcall TimerCallbackMephistoApproach(struct D2QuestDataStrc * pQuestData, struct D2UnitStrc * pUnit);
+void __fastcall TimerCallbackMephistoApproach(struct D2QuestDataStrc * pQuestData, struct UNIT * pUnit);
 // [The Guardian (Q23)] Object init fn (InitFn45): initializes the Mephisto-quest scripted object (the
 // Durance bridge / portal object). Records its GUID into the A3Q6 quest-specific struct, sets its update
 // flag, and schedules an event (id 7) if not in final state. No quest-state record writes. (Field names

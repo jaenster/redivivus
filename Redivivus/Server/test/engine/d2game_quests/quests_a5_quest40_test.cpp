@@ -77,7 +77,7 @@ TEST_CASE("quests: Quest40 first lines follow the npc and the player class") {
     // for 3 (paladin); Anya and Cain have no class row (7); anyone else row 0.
     struct Case {
         uint8_t nClass;
-        D2UnitStrc * pNpc;
+        UNIT * pNpc;
         int16_t nNpc;
         int nRow;
     };
@@ -127,7 +127,7 @@ TEST_CASE("quests: Quest40 first lines follow the npc and the player class") {
         CHECK(Spoken(*a.pBy, a.nNpc));
         // Spoken with: the first line is not offered again.
         if (a.pBy == &tSorc) {
-            D2UnitStrc * pNpc = a.nNpc == kCain ? tCain.Get() : a.nNpc == kAnya ? tAnya.Get() : a.nNpc == kMalah ? tMalah.Get()
+            UNIT * pNpc = a.nNpc == kCain ? tCain.Get() : a.nNpc == kAnya ? tAnya.Get() : a.nNpc == kMalah ? tMalah.Get()
                               : a.nNpc == kNihlathakTown ? tTown.Get() : tQual.Get();
             CHECK(Gossip(Q40::NpcActivateCallback, pQuest, tSorc, pNpc).empty());
         }
@@ -163,7 +163,7 @@ TEST_CASE("quests: Quest40 the Harrogath Anya preset spawns her once rescued") {
     D2QuestDataStrc * pPrison = Quest(pGame, QUESTINT_PrisonOfIce);
     D2QuestDataA5Q3Strc * pBlock = pPrison->pQuestSpecificData.pA5Q3;
     D2QuestDataA5Q4Strc * pBetrayal = Quest(pGame, QUESTINT_BetrayalOfHaggorath)->pQuestSpecificData.pA5Q4;
-    D2UnitStrc * pObject = D2Game::UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0x1db, D2Common::Units::GetXPosFromDynamicPathUnit(p->pUnit) + 4,
+    UNIT * pObject = D2Game::UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0x1db, D2Common::Units::GetXPosFromDynamicPathUnit(p->pUnit) + 4,
                                                            D2Common::Units::GetYPosFromDynamicPathUnit(p->pUnit) + 4, pGame,
                                                            D2Common::Units::UnitGetRoom(p->pUnit), 1, 0, 0);
     REQUIRE(pObject != nullptr);
@@ -187,7 +187,7 @@ TEST_CASE("quests: Quest40 the Harrogath Anya preset spawns her once rescued") {
     CHECK(pBlock->bObjectPresetLoaded == 1);
     CHECK(pBlock->nPresetObjectGUID == (int)UnitGetId(pObject));
     REQUIRE(pBlock->bFrozenAnyaSpawned == 1);
-    D2UnitStrc * pAnya = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pBlock->nFrozenAnyaGUID);
+    UNIT * pAnya = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pBlock->nFrozenAnyaGUID);
     REQUIRE(pAnya != nullptr);
     CHECK(UnitGetClass(pAnya) == kAnya);
     CHECK(D2Game::GAME::Event::GetTimerFrame(pGame, pObject, (eD2TimerTypeDWORD)7) == 0);

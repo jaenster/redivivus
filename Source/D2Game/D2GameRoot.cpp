@@ -51,13 +51,13 @@ void __fastcall PlayerSaveEnableSaveFileWriting(BOOL bEnable) {
 }
 
 // 1.14d mac: 001a6f1d
-D2UnitStrc * __stdcall QServerFindUnitInFirstActiveGame(eD2UnitType eUnitType, DWORD dwUnitId) {
+::UNIT * __stdcall QServerFindUnitInFirstActiveGame(eD2UnitType eUnitType, DWORD dwUnitId) {
     ::SGAMEDATA* pFirstGame = GAME::Server::QServerGetFirstActiveGame();
     if (!pFirstGame) {
       return nullptr;
     }
 
-    D2UnitStrc* pFoundUnit = UNIT::SUnit::FindUnitFromTable(pFirstGame, eUnitType, dwUnitId);
+    ::UNIT* pFoundUnit = UNIT::SUnit::FindUnitFromTable(pFirstGame, eUnitType, dwUnitId);
     GAME::Server::LeaveCriticalSectionLastGameServer();
     return pFoundUnit;
 }
@@ -77,7 +77,7 @@ D2DrlgActStrc * __stdcall QServerGetActFromFirstActiveGame(int32_t nActIndex) {
 // Counts the units in pUnitList[UNIT_MONSTER] (128 hash chains, GetNextUnit) of the first active game, then LeaveCriticalSectionLastGameServer; halts (line 123) when there is no game.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 int __stdcall QServerCountMonstersInFirstActiveGame() {
-    D2UnitStrc* pUnit;
+    ::UNIT* pUnit;
     ::SGAMEDATA* pGame = GAME::Server::QServerGetFirstActiveGame();
     if (!pGame) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7b);
@@ -85,14 +85,14 @@ int __stdcall QServerCountMonstersInFirstActiveGame() {
     }
 
     int nMonsterCount = 0;
-    D2UnitStrc* (*papUnits)[128] = pGame->pUnitList + 1;
+    ::UNIT* (*papUnits)[128] = pGame->pUnitList + 1;
     int nBucketsLeft = 0x80;
     do {
       for (pUnit = (*papUnits)[0]; pUnit; pUnit = UNIT::SUnit::GetNextUnit(pUnit)) {
         nMonsterCount++;
       }
 
-      papUnits = (D2UnitStrc* (*)[128])(*papUnits + 1);
+      papUnits = (::UNIT* (*)[128])(*papUnits + 1);
       nBucketsLeft--;
     } while (nBucketsLeft);
 
@@ -123,7 +123,7 @@ char * __fastcall Unknown1(void * pUnused, char * szText) {
     return szText;
 }
 
-void __fastcall DebugTraceHitRoll(::SGAMEDATA * pGame, D2UnitStrc * pAttacker, D2UnitStrc * pDefender, int32_t nChance, int32_t nRoll) {
+void __fastcall DebugTraceHitRoll(::SGAMEDATA * pGame, ::UNIT * pAttacker, ::UNIT * pDefender, int32_t nChance, int32_t nRoll) {
 
 }
 
@@ -131,13 +131,13 @@ void __fastcall DebugTraceHitRoll(::SGAMEDATA * pGame, D2UnitStrc * pAttacker, D
 // @evidence RET 0x10 (c2 10 00) - four dword arguments.
 // Registers: pGame (ECX) and pUnit (EDX) are passed by the callers but not read.
 // 1.14d mac: 001a6f5b
-void __fastcall SunitDmgDebugTraceAvoidRoll(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pDefender, uint32_t nChance, uint32_t nRoll, char * szAction) {
+void __fastcall SunitDmgDebugTraceAvoidRoll(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pDefender, uint32_t nChance, uint32_t nRoll, char * szAction) {
 
 }
 
 // @wasnamed nullsub - one name on two different functions.
 // @evidence RET 0x1C (c2 1c 00) - seven dword arguments; its one caller also loads ECX (pGame) and EDX (pAttacker).
-void __fastcall DebugTraceElementalResist(::SGAMEDATA * pGame, D2UnitStrc * pAttacker, D2UnitStrc * pUnit, uint32_t nPrevDamage, uint32_t nResist, uint32_t nDamageReduction, uint32_t nDamage, char * szElementName, uint32_t dwUnused) {
+void __fastcall DebugTraceElementalResist(::SGAMEDATA * pGame, ::UNIT * pAttacker, ::UNIT * pUnit, uint32_t nPrevDamage, uint32_t nResist, uint32_t nDamageReduction, uint32_t nDamage, char * szElementName, uint32_t dwUnused) {
 
 }
 
@@ -147,7 +147,7 @@ void __fastcall DebugTraceElementalResist(::SGAMEDATA * pGame, D2UnitStrc * pAtt
 // D2Common::Unit::SUnitDmg::sDamageApplyElementalDamageWithResist, both __fastcall shaped
 // (ECX and EDX loaded, three dwords pushed). The _B suffix is a disambiguator, not a claim
 // about behaviour.
-void __fastcall DebugTraceElementalAbsorb(::SGAMEDATA * pGame, D2UnitStrc * pAttacker, D2UnitStrc * pUnit, uint32_t nAbsorbedDamage, char * szElementName) {
+void __fastcall DebugTraceElementalAbsorb(::SGAMEDATA * pGame, ::UNIT * pAttacker, ::UNIT * pUnit, uint32_t nAbsorbedDamage, char * szElementName) {
 
 }
 
@@ -194,7 +194,7 @@ void __stdcall TaskInitClock() {
 }
 
 // 1.14d mac: 00218f12
-void __fastcall AutoCompleteIfHighLevel(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+void __fastcall AutoCompleteIfHighLevel(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_ToolsOfTheTrade, QUESTSTATE_Completed);
@@ -220,7 +220,7 @@ void __fastcall AutoCompleteIfHighLevel(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
 // For each in-game party member not already Completed/RewardAwaits, mark their record JustCompleted + RewardAwaits
 // so partymates near the destroyed altar also get the Tainted-Sun reward credit.
 // 1.14d mac: 0022436f
-void __fastcall SetTaintedSunRewardOnPartyMember(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+void __fastcall SetTaintedSunRewardOnPartyMember(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheTaintedSun, QUESTSTATE_Completed);
@@ -255,7 +255,7 @@ void __fastcall SetTaintedSunRewardOnPartyMember(::SGAMEDATA * pGame, D2UnitStrc
 }
 
 // 1.14d mac: 001e7c44
-void __fastcall MonsterScheduleEventOnGetHitOrDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t nUModId, int32_t bUnique) {
+void __fastcall MonsterScheduleEventOnGetHitOrDeath(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t nUModId, int32_t bUnique) {
     if (!(!pUnit || UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Run || UnitGetMode(pUnit) == Death)) {
       return;
     }
@@ -264,7 +264,7 @@ void __fastcall MonsterScheduleEventOnGetHitOrDeath(::SGAMEDATA * pGame, D2UnitS
 }
 
 // 1.14d mac: 0026f2a6
-void __fastcall SkillsSorStatExpireCallbackClearStateSetFlag(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * pStatList) {
+void __fastcall SkillsSorStatExpireCallbackClearStateSetFlag(::UNIT * pUnit, eD2States eState, D2StatListExStrc * pStatList) {
     D2Common::DATATBLS::ItemStats::SetState(pUnit, eState, 0);
     if (!pUnit) {
       return;
@@ -273,7 +273,7 @@ void __fastcall SkillsSorStatExpireCallbackClearStateSetFlag(D2UnitStrc * pUnit,
     pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
 }
 
-void __fastcall SkillsAssStatExpireCallbackClearState2(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * pStatList) {
+void __fastcall SkillsAssStatExpireCallbackClearState2(::UNIT * pUnit, eD2States eState, D2StatListExStrc * pStatList) {
     D2Common::DATATBLS::ItemStats::SetState(pUnit, eState, 0);
 }
 

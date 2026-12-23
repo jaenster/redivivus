@@ -133,7 +133,7 @@ TEST_CASE("quests: A1Q2 party credit and Blood Raven proximity credit gates") {
     ClearBurial(pRec);
 
     // SetRewardForNearbyPlayers: Blood Raven in the player's room -> credit
-    D2UnitStrc * pRaven = MonsterBeside(tPlayer, MonsterUnitBloodraven, 3, 3);
+    UNIT * pRaven = MonsterBeside(tPlayer, MonsterUnitBloodraven, 3, 3);
     REQUIRE(pRaven);
     REQUIRE(D2Common::Units::UnitGetRoom(pRaven) == D2Common::Units::UnitGetRoom(tPlayer.pUnit));
     pData->nBloodRavenGUID = (int32_t)pRaven->dwId;

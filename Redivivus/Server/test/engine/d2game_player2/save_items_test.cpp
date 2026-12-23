@@ -37,9 +37,9 @@ bool operator<(const Placed & a, const Placed & b) {
 }
 
 // Every item the player carries, with where it is, sorted (the list order is not part of the format).
-std::vector<Placed> Inventory(D2UnitStrc * pPlayer) {
+std::vector<Placed> Inventory(UNIT * pPlayer) {
     std::vector<Placed> a;
-    for (D2UnitStrc * p = d2game_items::Inv::GetFirstItem(pPlayer->pInventory); p; p = d2game_items::Inv::GetNextItem(p)) {
+    for (UNIT * p = d2game_items::Inv::GetFirstItem(pPlayer->pInventory); p; p = d2game_items::Inv::GetNextItem(p)) {
         Placed t;
         memset(&t, 0, sizeof(t));
         t.nClassId = p->nClassId;
@@ -54,13 +54,13 @@ std::vector<Placed> Inventory(D2UnitStrc * pPlayer) {
     return a;
 }
 
-int Filled(D2UnitStrc * pItem) {
+int Filled(UNIT * pItem) {
     return pItem && pItem->pInventory ? d2game_items::Inv::ItemItemsInItem(pItem->pInventory) : 0;
 }
 
 // A new socketable picked to the cursor and put into pInto (the 0x1c socket handler's server half).
-bool SocketInto(D2UnitStrc * pPlayer, const char * szCode, D2UnitStrc * pInto) {
-    D2UnitStrc * pGem = d2game_items::GroundItem(szCode);
+bool SocketInto(UNIT * pPlayer, const char * szCode, UNIT * pInto) {
+    UNIT * pGem = d2game_items::GroundItem(szCode);
     if (!pGem || !d2game_items::PickUp(pPlayer, pGem)) {
         d2game_items::FreeGround(pGem);
         return false;
@@ -70,8 +70,8 @@ bool SocketInto(D2UnitStrc * pPlayer, const char * szCode, D2UnitStrc * pInto) {
 }
 
 // The first carried item of the class (not counting socketed ones).
-D2UnitStrc * FirstOf(D2UnitStrc * pPlayer, const char * szCode) {
-    for (D2UnitStrc * p = d2game_items::Inv::GetFirstItem(pPlayer->pInventory); p; p = d2game_items::Inv::GetNextItem(p)) {
+UNIT * FirstOf(UNIT * pPlayer, const char * szCode) {
+    for (UNIT * p = d2game_items::Inv::GetFirstItem(pPlayer->pInventory); p; p = d2game_items::Inv::GetNextItem(p)) {
         if (p->nClassId == ClassIdOf(szCode)) {
             return p;
         }
@@ -79,9 +79,9 @@ D2UnitStrc * FirstOf(D2UnitStrc * pPlayer, const char * szCode) {
     return nullptr;
 }
 
-int CountMode(D2UnitStrc * pUnit, int32_t nMode, bool bNot) {
+int CountMode(UNIT * pUnit, int32_t nMode, bool bNot) {
     int n = 0;
-    for (D2UnitStrc * p = d2game_items::Inv::GetFirstItem(pUnit->pInventory); p; p = d2game_items::Inv::GetNextItem(p)) {
+    for (UNIT * p = d2game_items::Inv::GetFirstItem(pUnit->pInventory); p; p = d2game_items::Inv::GetNextItem(p)) {
         n += ((int32_t)UnitGetMode(p) == nMode) != bNot ? 1 : 0;
     }
     return n;
@@ -129,7 +129,7 @@ TEST_CASE("d2game player: items on every page and in sockets survive a save and 
     {
         TestPlayer tPlayer(0, "TestSaveItems");
         REQUIRE(tPlayer.Ok());
-        D2UnitStrc * pUnit = tPlayer.pUnit;
+        UNIT * pUnit = tPlayer.pUnit;
         d2game_items::SetStat(pUnit, UNITSTAT_level, 30);
         // A magic ring in the pack, a rare cap in the stash, a jewel in the cube (with the cube in the pack),
         // a two-socket shield with a gem in one socket.
@@ -139,11 +139,11 @@ TEST_CASE("d2game player: items on every page and in sockets survive a save and 
         REQUIRE(d2game_items::GiveItem(pUnit, "gsv", 1, 1, false, QUALITY_NORMAL, INVPAGE_CUBE) != nullptr);
         // A long sword with 2 sockets and one gem; studded leather with Tal + Eth, the runeword Stealth
         // (runes.txt Runeword74: tors, 2 sockets, r07 r05).
-        D2UnitStrc * pSword = d2game_items::GiveItem(pUnit, "lsd", 0, 0, true);
+        UNIT * pSword = d2game_items::GiveItem(pUnit, "lsd", 0, 0, true);
         REQUIRE(pSword != nullptr);
         d2game_items::CItems::SetSocketCount(pSword, 2);
         REQUIRE(SocketInto(pUnit, "gcv", pSword));
-        D2UnitStrc * pArmor = d2game_items::GiveItem(pUnit, "stu", 0, 0, true);
+        UNIT * pArmor = d2game_items::GiveItem(pUnit, "stu", 0, 0, true);
         REQUIRE(pArmor != nullptr);
         d2game_items::CItems::SetSocketCount(pArmor, 2);
         REQUIRE(SocketInto(pUnit, "r07", pArmor));
@@ -167,8 +167,8 @@ TEST_CASE("d2game player: items on every page and in sockets survive a save and 
         CHECK(aAfter[i].nY == aBefore[i].nY);
         CHECK(aAfter[i].nQuality == aBefore[i].nQuality);
     }
-    D2UnitStrc * pSword = FirstOf(tLoaded.pUnit, "lsd");
-    D2UnitStrc * pArmor = FirstOf(tLoaded.pUnit, "stu");
+    UNIT * pSword = FirstOf(tLoaded.pUnit, "lsd");
+    UNIT * pArmor = FirstOf(tLoaded.pUnit, "stu");
     REQUIRE(pSword != nullptr);
     REQUIRE(pArmor != nullptr);
     CHECK(d2game_items::CItems::GetSocketsCount(pSword) == 2);
@@ -219,7 +219,7 @@ TEST_CASE("d2game player: a saved corpse loads with every item of its list") {
         D2CorpseStrc * pCorpseRec = d2game_items::Inv::GetCorpse(tLoaded.pUnit->pInventory);
         REQUIRE(pCorpseRec != nullptr);
         CHECK(d2game_items::Inv::GetNextCorpse(pCorpseRec) == nullptr);
-        D2UnitStrc * pCorpse = D2Game::UNIT::SUnit::FindUnitFromTable(tLoaded.pGame, UNIT_PLAYER, (uint32_t)d2game_items::Inv::RoomCorpseGetGUID(pCorpseRec));
+        UNIT * pCorpse = D2Game::UNIT::SUnit::FindUnitFromTable(tLoaded.pGame, UNIT_PLAYER, (uint32_t)d2game_items::Inv::RoomCorpseGetGUID(pCorpseRec));
         REQUIRE(pCorpse != nullptr);
         CHECK(pCorpse != tLoaded.pUnit);
         CHECK(UnitGetClass(pCorpse) == 0);
@@ -266,7 +266,7 @@ TEST_CASE("d2game player: the header's merc record makes the merc and jf gives i
     {
         TestPlayer tPlayer(0, "TestSaveMerc");
         REQUIRE(tPlayer.Ok());
-        D2UnitStrc * pCap = d2game_items::WearItem(tPlayer.pUnit, "cap", BODYLOC_HEAD);
+        UNIT * pCap = d2game_items::WearItem(tPlayer.pUnit, "cap", BODYLOC_HEAD);
         REQUIRE(pCap != nullptr);
         aCap = ItemRecord(pGame, tPlayer.pUnit, pCap);
         REQUIRE(!aCap.empty());
@@ -290,7 +290,7 @@ TEST_CASE("d2game player: the header's merc record makes the merc and jf gives i
         TestPlayer tLoaded(aImage.data(), (uint32_t)aImage.size(), 0, "TestSaveMerc");
         INFO("join result " << tLoaded.nJoinResult);
         REQUIRE(tLoaded.Ok());
-        D2UnitStrc * pMerc = D2Game::PLAYER::PlayerPets::GetUnitPetByTypeId(pGame, tLoaded.pUnit, PETTYPE_hireable, 1);
+        UNIT * pMerc = D2Game::PLAYER::PlayerPets::GetUnitPetByTypeId(pGame, tLoaded.pUnit, PETTYPE_hireable, 1);
         REQUIRE(pMerc != nullptr);
         CHECK(UnitGetType(pMerc) == UNIT_MONSTER);
         CHECK(UnitGetClass(pMerc) == 271);
@@ -302,7 +302,7 @@ TEST_CASE("d2game player: the header's merc record makes the merc and jf gives i
         CHECK(pPet->nType == 0);
         // The cap from the jf list is worn on the merc's head, and the merc is at full life.
         REQUIRE(pMerc->pInventory != nullptr);
-        D2UnitStrc * pWorn = d2game_items::Inv::GetItemByGridOffset(pMerc->pInventory, BODYLOC_HEAD);
+        UNIT * pWorn = d2game_items::Inv::GetItemByGridOffset(pMerc->pInventory, BODYLOC_HEAD);
         REQUIRE(pWorn != nullptr);
         CHECK(pWorn->nClassId == ClassIdOf("cap"));
         CHECK(d2game_items::Stat(pMerc, UNITSTAT_hitpoints) == D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pMerc));
@@ -338,7 +338,7 @@ TEST_CASE("d2game player: the kf golem item loads only for an iron golem caster"
         TestPlayer tPlayer(2, "TestSaveGolem");
         REQUIRE(tPlayer.Ok());
         D2Game::SKILLS::SkillsServer::SetSkill(tPlayer.pUnit, (eD2Skills)90, 1, 1);
-        D2UnitStrc * pRing = d2game_items::NewItem("rin", QUALITY_MAGIC);
+        UNIT * pRing = d2game_items::NewItem("rin", QUALITY_MAGIC);
         REQUIRE(pRing != nullptr);
         aRing = ItemRecord(pGame, tPlayer.pUnit, pRing);
         d2game_items::FreeItem(pRing);
@@ -357,9 +357,9 @@ TEST_CASE("d2game player: the kf golem item loads only for an iron golem caster"
         // The item is made by ITEMSCreateEx and set to mode 3 (LoadGolem); placing the player hands it to
         // the golem skill (Clients, the room-change update) and clears the client's golem GUID to -1.
         CHECK(D2Game::GAME::Clients::GetGolemGUID(tLoaded.pClient) == -1);
-        D2UnitStrc * pRing = nullptr;
+        UNIT * pRing = nullptr;
         for (uint32_t n : NewGuids(aItems, UnitGuids(pGame, UNIT_ITEM))) {
-            D2UnitStrc * p = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, n);
+            UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, n);
             if (p && p->nClassId == ClassIdOf("rin")) {
                 pRing = p;
             }

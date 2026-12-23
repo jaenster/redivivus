@@ -99,7 +99,7 @@ inline std::vector<SweepRow> Sweep(int nClass, const std::vector<int> & aSkip, i
                 break;
             }
         }
-        D2UnitStrc * pUnit = pPlayer->Unit();
+        UNIT * pUnit = pPlayer->Unit();
         d2game_units::UnitScope tScope;
         const std::vector<bool> aBefore = States(pUnit);
         // A Druid's shape skills need the shape (CanUseSkill 4: restrict): wolf first, then bear.
@@ -114,7 +114,7 @@ inline std::vector<SweepRow> Sweep(int nClass, const std::vector<int> & aSkip, i
         }
         SweepRow tRow;
         tRow.nSkill = nSkill;
-        D2UnitStrc * pCaster = pUnit;
+        UNIT * pCaster = pUnit;
         if (nClass < 0) {
             const int nMonster = NeedsMonsterCaster(nSkill) ? 0 : MonsterWithSkill(nSkill);
             if (nMonster >= 0) {
@@ -125,7 +125,7 @@ inline std::vector<SweepRow> Sweep(int nClass, const std::vector<int> & aSkip, i
                 tRow.nCasterClass = nMonster;
             }
         }
-        D2UnitStrc * pTarget = nullptr;
+        UNIT * pTarget = nullptr;
         if (SkillFlag(pTxt, kFlagTargetCorpse)) {
             pTarget = SpawnCorpse(pCaster, pUnit, 0, 3, 0);
         } else if (SkillFlag(pTxt, kFlagTargetItem)) {

@@ -206,7 +206,7 @@ TEST_CASE("units4: the first-active-game lookups read the game QServer hands out
     CHECK(D2Game::QServerGetActFromFirstActiveGame(0) == pFirst->pAct[0]);
     int nMonsters = 0;
     for (int i = 0; i < 128; i++) {
-        for (D2UnitStrc * p = pFirst->pUnitList[UNIT_MONSTER][i]; p; p = p->pListNext) {
+        for (UNIT * p = pFirst->pUnitList[UNIT_MONSTER][i]; p; p = p->pListNext) {
             nMonsters++;
         }
     }

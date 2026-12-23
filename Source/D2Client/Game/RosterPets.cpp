@@ -158,7 +158,7 @@ void __fastcall AddRosterPetMerc(DWORD nRosterGUID, int32_t nOwnerGUID, int32_t 
 
     sMercInit.nSeed = pMercArg->nSeed;
     sMercInit.wInitSeed = (uint16_t)pMercArg->nInitSeed;
-    D2UnitStrc* pUnit = UNIT::CUnit::UnitGetFromId(nRosterGUID, UNIT_MONSTER);
+    ::UNIT* pUnit = UNIT::CUnit::UnitGetFromId(nRosterGUID, UNIT_MONSTER);
     if (!pUnit) {
       return;
     }
@@ -188,7 +188,7 @@ void __fastcall RemoveRosterPet(int32_t nRosterGUID) {
     }
 
     if (pCur->nSkillID == 7) {
-      D2UnitStrc* pPlayer;
+      ::UNIT* pPlayer;
       pPlayer = UNIT::Player::GetPlayerUnitUI();
       if (!pPlayer) {
         nPlayerGUID = -1;
@@ -218,7 +218,7 @@ int __fastcall GetPetOwnerRelation(int32_t nRosterGUID) {
     }
 
     if (pPet) {
-      D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+      ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
       int nPlayerGUID;
       if (!pPlayer) {
         nPlayerGUID = -1;
@@ -257,7 +257,7 @@ int __fastcall GetPetOwnershipRelation(int32_t nRosterGUID) {
         return 3;
       }
 
-      D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+      ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
       int nPlayerGUID;
       if (!pPlayer) {
         nPlayerGUID = -1;
@@ -296,7 +296,7 @@ D2RosterPetSeedStrc * __fastcall GetSeed(int32_t nRosterGUID) {
 }
 
 // Returns 1 (hostile) or 0 (friendly) for two units. If pRosterUnit is a roster pet, hostility is determined by whether pUnit is the pet's owner (0) or not (delegates to CheckRostersArePartied). For non-pet units, returns 1 unless both are monsters that are allies via IsAllyOf. Null unit arguments always yield hostile.
-uint32_t __fastcall AreUnitsHostile(D2UnitStrc * pUnit, D2UnitStrc * pRosterUnit) {
+uint32_t __fastcall AreUnitsHostile(::UNIT * pUnit, ::UNIT * pRosterUnit) {
     D2RosterPetStrc* pPet = FindRosterPetInline(!pRosterUnit ? -1 : UnitGetId(pRosterUnit));
     if (!pRosterUnit || !pUnit) {
       return 1;
@@ -321,7 +321,7 @@ uint32_t __fastcall AreUnitsHostile(D2UnitStrc * pUnit, D2UnitStrc * pRosterUnit
 }
 
 // 1.14d mac: 000767ca
-int32_t __fastcall CountRostersForUnitFilterBySkill(D2UnitStrc * pUnit, int32_t nSkillId) {
+int32_t __fastcall CountRostersForUnitFilterBySkill(::UNIT * pUnit, int32_t nSkillId) {
     int nUnitGUID;
     D2RosterPetStrc* pRosterPet = RosterPets::pRosterPet;
     if (!pUnit) {
@@ -341,7 +341,7 @@ int32_t __fastcall CountRostersForUnitFilterBySkill(D2UnitStrc * pUnit, int32_t 
 }
 
 // 1.14d mac: 00076810
-int32_t __fastcall GetRosterPetGUID(D2UnitStrc * pUnit, int32_t nSkillId, int32_t bAllowActive) {
+int32_t __fastcall GetRosterPetGUID(::UNIT * pUnit, int32_t nSkillId, int32_t bAllowActive) {
     D2RosterPetStrc* pRosterPet;
     if (!pUnit) {
       return -1;
@@ -364,7 +364,7 @@ int32_t __fastcall GetRosterPetGUID(D2UnitStrc * pUnit, int32_t nSkillId, int32_
 }
 
 // 1.14d mac: 0007685e
-BOOL __fastcall CheckIfUnitHasRosterPet(D2UnitStrc * pUnit) {
+BOOL __fastcall CheckIfUnitHasRosterPet(::UNIT * pUnit) {
     int nUnitGUID;
     D2RosterPetStrc* pRosterIter = pRosterPet;
     if (!pUnit) {
@@ -389,10 +389,10 @@ BOOL __fastcall CheckIfUnitHasRosterPet(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 00076895
 void __stdcall UpdateHostileColors() {
-    D2UnitStrc* pRosterUnit;
+    ::UNIT* pRosterUnit;
     uint32_t bHostile;
     D2RosterPetStrc* pRosterIter = pRosterPet;
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     for (; pRosterIter; pRosterIter = pRosterIter->pNext) {
       if (pRosterIter->nSkillID == 4) {
         pRosterUnit = UNIT::CUnit::UnitGetFromId(pRosterIter->nRosterGUID, UNIT_MONSTER);
@@ -429,7 +429,7 @@ void __fastcall UpdateLifeAndArea(DWORD nRosterGUID, int32_t nHpPercent, uint16_
       return;
     }
 
-    D2UnitStrc* pRosterUnit = UNIT::CUnit::UnitGetFromId(nRosterGUID, UNIT_MONSTER);
+    ::UNIT* pRosterUnit = UNIT::CUnit::UnitGetFromId(nRosterGUID, UNIT_MONSTER);
     if (!pRosterUnit) {
       return;
     }
@@ -539,9 +539,9 @@ int32_t __fastcall GetSkillId(int32_t nRosterGUID) {
 }
 
 // Returns 1 if pUnit is hostile to the local player, 0 if friendly. If pUnit is a known roster pet, resolves to the pet's owner GUID first. Then queries the player-list hostility flag (bit 8) between the resolved GUID and the local player's GUID via GetFlag. Halts if the local player unit is missing.
-uint32_t __fastcall IsUnitHostileToPlayer(D2UnitStrc * pUnit) {
+uint32_t __fastcall IsUnitHostileToPlayer(::UNIT * pUnit) {
     const int nOwnerGUID = GetRosterOwnerGUID(!pUnit ? -1 : UnitGetId(pUnit));
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     const int nPlayerGUID = pPlayer ? UnitGetId(pPlayer) : -1;
     if (nPlayerGUID == INVALID_PLAYER_ID) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x225);
@@ -562,7 +562,7 @@ void __fastcall UpdateMercHostileColors(int32_t nOwnerGUID) {
           case 0x16b:
           case 0x16c:
             {
-              D2UnitStrc* pRosterUnit = UNIT::CUnit::UnitGetFromId(pRosterIter->nRosterGUID, UNIT_MONSTER);
+              ::UNIT* pRosterUnit = UNIT::CUnit::UnitGetFromId(pRosterIter->nRosterGUID, UNIT_MONSTER);
               if (pRosterUnit) {
                 int32_t nPalShift = UNIT::CUnit::GetPalShiftIndex(pRosterUnit);
                 BOOL bNotHostile = !IsUnitHostileToPlayer(pRosterUnit);

@@ -49,7 +49,7 @@ std::vector<uint8_t> Bytes(const T * p) {
 }
 
 // SpawnMonster with a plain class code goes through sSpawnMonsterWithCollisionObj and CreateMonster.
-D2UnitStrc * Spawn(int32_t nClass) {
+UNIT * Spawn(int32_t nClass) {
     d2game_units::World * w = d2game_units::GetWorld();
     return D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, nClass, w->nX, w->nY, 1);
 }
@@ -127,9 +127,9 @@ TEST_CASE("harness: MonsterSpawnOverride spawns the disabled and the water-only 
         EngineTest::MonsterSpawnOverride tFrog(kFrogDemon);
         REQUIRE(tFireBeast.Ok());
         CHECK((uint8_t)pFrog2->spawnCol == 0);
-        D2UnitStrc * pBeast = Spawn(kFireBeast);
-        D2UnitStrc * pNest = Spawn(kMosquitoNest);
-        D2UnitStrc * pFrog = Spawn(kFrogDemon);
+        UNIT * pBeast = Spawn(kFireBeast);
+        UNIT * pNest = Spawn(kMosquitoNest);
+        UNIT * pFrog = Spawn(kFrogDemon);
         REQUIRE(pBeast != nullptr);
         REQUIRE(pNest != nullptr);
         REQUIRE(pFrog != nullptr);
@@ -154,9 +154,9 @@ TEST_CASE("harness: SetMonsterOwner makes both owner lookups find a monster or p
     ::SGAMEDATA * pGame = d2game_units::GetWorld()->pGame;
     REQUIRE(pGame == tPlayer.pGame);
     const std::set<std::pair<int32_t, uint32_t>> tBefore = EngineTest::GameUnits(pGame);
-    D2UnitStrc * pBoss = Spawn(kZombie);
-    D2UnitStrc * pMinion = Spawn(kZombie);
-    D2UnitStrc * pPet = Spawn(kZombie);
+    UNIT * pBoss = Spawn(kZombie);
+    UNIT * pMinion = Spawn(kZombie);
+    UNIT * pPet = Spawn(kZombie);
     REQUIRE(pBoss != nullptr);
     REQUIRE(pMinion != nullptr);
     REQUIRE(pPet != nullptr);
@@ -197,7 +197,7 @@ TEST_CASE("harness: SpawnRoom falls back to the level's entry room when no room 
     CHECK_FALSE(bPopulated);
     CHECK((int32_t)D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pTown) == kRogueEncampment);
     CHECK(D2Common::Collision::DungeonFindRoomGame(pTown, nX, nY) == pTown);
-    D2UnitStrc * pMonster = D2Game::Monsters::Spawn::SpawnMonster(pGame, pTown, kFallen, nX, nY, 1);
+    UNIT * pMonster = D2Game::Monsters::Spawn::SpawnMonster(pGame, pTown, kFallen, nX, nY, 1);
     CHECK(pMonster != nullptr);
     EngineTest::FreeUnitsExcept(pGame, tBefore);
     // A level with a populated room takes PopulatedRoom's.

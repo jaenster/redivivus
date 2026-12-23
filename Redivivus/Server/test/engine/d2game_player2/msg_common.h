@@ -75,7 +75,7 @@ inline int32_t Send(TestPlayer & tPlayer, const Pkt & tPkt) {
                                                                                     (uint32_t)tPkt.a.size());
 }
 
-inline int32_t Stat(D2UnitStrc * pUnit, eD2UnitStat eStat) {
+inline int32_t Stat(UNIT * pUnit, eD2UnitStat eStat) {
     return StatsEx::GetUnitStat(pUnit, eStat, 0);
 }
 
@@ -85,13 +85,13 @@ inline uint32_t ItemCode(const char * szCode) {
     return nTag;
 }
 
-inline uint32_t ItemCode(D2UnitStrc * pItem) {
+inline uint32_t ItemCode(UNIT * pItem) {
     return CItems::GetItemsTxtCode(pItem);
 }
 
 // The first item of the code in the player's inventory (grid, belt or body).
-inline D2UnitStrc * FindCarried(D2UnitStrc * pUnit, const char * szCode) {
-    for (D2UnitStrc * pItem = Inv::GetFirstItem(pUnit->pInventory); pItem; pItem = Inv::GetNextItem(pItem)) {
+inline UNIT * FindCarried(UNIT * pUnit, const char * szCode) {
+    for (UNIT * pItem = Inv::GetFirstItem(pUnit->pInventory); pItem; pItem = Inv::GetNextItem(pItem)) {
         if (ItemCode(pItem) == ItemCode(szCode)) {
             return pItem;
         }
@@ -99,15 +99,15 @@ inline D2UnitStrc * FindCarried(D2UnitStrc * pUnit, const char * szCode) {
     return nullptr;
 }
 
-inline int CountCode(D2UnitStrc * pUnit, const char * szCode) {
+inline int CountCode(UNIT * pUnit, const char * szCode) {
     int n = 0;
-    for (D2UnitStrc * pItem = Inv::GetFirstItem(pUnit->pInventory); pItem; pItem = Inv::GetNextItem(pItem)) {
+    for (UNIT * pItem = Inv::GetFirstItem(pUnit->pInventory); pItem; pItem = Inv::GetNextItem(pItem)) {
         n += ItemCode(pItem) == ItemCode(szCode) ? 1 : 0;
     }
     return n;
 }
 
-inline D2UnitStrc * HandItem(D2UnitStrc * pUnit) {
+inline UNIT * HandItem(UNIT * pUnit) {
     return Inv::INVENTORYGetHandItem(pUnit->pInventory);
 }
 

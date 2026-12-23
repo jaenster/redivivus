@@ -23,7 +23,7 @@
       ],
       "usedTypes": [
         "D2GfxInfoStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "40867bce",
@@ -58,7 +58,7 @@
         "DrawSolidRectEx"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -90,7 +90,7 @@
       ],
       "usedTypes": [
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "eD2LevelId",
         "int32_t",
         "uint32_t"
@@ -140,7 +140,7 @@
       "usedTypes": [
         "D2MissilesTxt",
         "D2ObjectsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "DRAWMODE",
         "eD2UnitType",
         "int32_t",
@@ -217,7 +217,7 @@
       "usedTypes": [
         "D2SoundEnvironTxt",
         "D2SoundsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2LevelId",
         "uint32_t"
       ],
@@ -440,7 +440,7 @@
         "GetYPos"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "D2Wall2CellStrc",
         "D2Wall2DrawEntryStrc",
         "D2Wall2DrawListStrc",
@@ -685,7 +685,7 @@
         "GetYPos"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "D2Wall2CellStrc",
         "D2Wall2DrawEntryStrc",
         "D2Wall2DrawListStrc",
@@ -724,7 +724,7 @@
         "GetYPos"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "D2Wall2CellStrc",
         "D2Wall2DrawEntryStrc",
         "D2Wall2DrawListStrc",
@@ -785,7 +785,7 @@
         "D2GameViewStrc",
         "ROOM",
         "D2TileLibraryEntryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "D2Wall2CellStrc",
         "D2Wall2DrawContextStrc",
         "D2Wall2DrawListStrc",
@@ -835,7 +835,7 @@
       "usedTypes": [
         "D2GameViewStrc",
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "D2Wall2CellStrc",
         "D2Wall2DrawContextStrc",
         "eD2UnitType",

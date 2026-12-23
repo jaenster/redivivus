@@ -78,7 +78,7 @@ namespace D2Client::UI::UseItem {
 static uint32_t nHoradricCubeUIState = 0; D2_STATIC_GUARD(nHoradricCubeUIState, "nHoradricCubeUIState");
 
 // 1.14d mac: 000fa9e1
-static void sItemToggleHandState(D2UnitStrc * pUnit) {
+static void sItemToggleHandState(::UNIT * pUnit) {
     if (ui::gnPlayerCashDisplay == 1) {
       ui::gnPlayerCashDisplay = 2;
       Cursor::ItemSetItemOnHand(nullptr);
@@ -106,7 +106,7 @@ BOOL __stdcall TextHandleMouseMove() {
     Dialog::AddStringData(Dialog::gpHoradricCubeDialog, D2Lang::StrTable::strtable::GetLocaleString(0xd19), 0xf, 0, 0, 1, 0, 0);
     ui::gnPlayerCashDisplay = 3;
     if (!nHoradricCubeUIState) {
-      D2UnitStrc* pPlayerUnit = UNIT::Player::GetPlayerUnitUI();
+      ::UNIT* pPlayerUnit = UNIT::Player::GetPlayerUnitUI();
       int nPlayerGUID = !pPlayerUnit ? -1 : UnitGetId(pPlayerUnit);
       GAME::Msg::D2GSSendIntIntIntInt(0x44, nPlayerGUID, ui::gnNpcShopActiveTab, gnCursorItemUnitId, 3);
     } else {
@@ -167,13 +167,13 @@ void __stdcall InputUseItemClick(D2UIMouseMsgStrc * pMsg) {
       TextHandleItemUse(nMouseX, uMouseY);
     }
 
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (!pPlayer) {
       return;
     }
 
     D2InventoryStrc* pInventory = pPlayer->pInventory;
-    D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory);
+    ::UNIT* pItem = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory);
     if (!(pItem && nMouseX - 0x7b <= 0x58 && uMouseY - 0x6a <= 0x72)) {
       return;
     }
@@ -304,7 +304,7 @@ namespace D2Client::UI::UseItem {
 // 1.14d mac: 000fa2fe
 void __stdcall CloseHoradricCubeWindow() {
     ui::gnPlayerCashDisplay = 0;
-    D2UnitStrc* pCursorItem_lcl = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pCursorItem_lcl = UNIT::Player::GetPlayerUnitUI();
     if (pCursorItem_lcl) {
       pCursorItem_lcl = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pCursorItem_lcl->pInventory);
     } else {
@@ -354,13 +354,13 @@ void __stdcall PacketSendUnitInteraction0x44(D2UIMouseMsgStrc * pMsg) {
         return;
       }
 
-      D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+      ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
       D2InventoryStrc* pInventory = pPlayer ? pPlayer->pInventory : nullptr;
       Cursor::ItemSetItemOnHand(pPlayer ? D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory) : nullptr);
     }
 
     if (!UseItem::nHoradricCubeUIState) {
-      D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+      ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
       const int nUnitGUID = !pPlayer ? -1 : UnitGetId(pPlayer);
       const int nTab = gnNpcShopActiveTab;
       GAME::Msg::D2GSSendIntIntIntInt(0x44, nUnitGUID, nTab, 0, 2);
@@ -387,7 +387,7 @@ void __stdcall DrawCash() {
         return;
       }
 
-      D2UnitStrc* pUnit;
+      ::UNIT* pUnit;
       UseItem::TextDrawCashDisplay();
       if (gnPlayerCashDisplay != 2) {
         return;
@@ -427,7 +427,7 @@ void __stdcall DrawCash() {
 
 // 1.14d mac: 000fa3f3
 BOOL __stdcall NPCShopIsRepairTabActive() {
-    D2UnitStrc* pUnit;
+    ::UNIT* pUnit;
     if (gnPlayerCashDisplay == 3) {
       return 0;
     }
@@ -473,7 +473,7 @@ void __stdcall ShowHoradricCubeTransmuteDialog() {
     DWORD bUIAlreadyOpen = SetUIFlag(UI_ANVIL, UI_SET, 0);
     if (!bUIAlreadyOpen) {
       if (!UseItem::nHoradricCubeUIState) {
-        D2UnitStrc* pPlayerUnit_lcl;
+        ::UNIT* pPlayerUnit_lcl;
         pPlayerUnit_lcl = UNIT::Player::GetPlayerUnitUI();
         if (!pPlayerUnit_lcl) {
           nUnitType = -1;

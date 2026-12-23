@@ -13,7 +13,7 @@ namespace {
 
 constexpr int kRedPortal = 0x3c;
 
-D2UnitStrc * SpawnIn(::SGAMEDATA * pGame, int32_t eLevel) {
+UNIT * SpawnIn(::SGAMEDATA * pGame, int32_t eLevel) {
     int nX = 0;
     int nY = 0;
     ROOM * pRoom = EngineTest::PopulatedRoom(pGame, eLevel, &nX, &nY);
@@ -54,7 +54,7 @@ TEST_CASE("d2game items3: a red portal leads where its level's pair is") {
     };
     for (const Link & tLink : aLinks) {
         CAPTURE(tLink.eFrom);
-        D2UnitStrc * pPortal = SpawnIn(pGame, tLink.eFrom);
+        UNIT * pPortal = SpawnIn(pGame, tLink.eFrom);
         if (!pPortal) {
             MESSAGE("no room to spawn in");
             continue;
@@ -65,10 +65,10 @@ TEST_CASE("d2game items3: a red portal leads where its level's pair is") {
     // The true Horadric tomb's portal leads to Duriel's Lair, and his lair's back to that tomb.
     const int32_t eTomb = (int32_t)D2Common::DUNGEON::Dungeon::GetHoradricStaffTombLevelId(pGame->pAct[1]);
     if (eTomb > 0) {
-        D2UnitStrc * pTomb = SpawnIn(pGame, eTomb);
+        UNIT * pTomb = SpawnIn(pGame, eTomb);
         REQUIRE(pTomb != nullptr);
         CHECK(pTomb->pUnitData.pUnitDataObject->nShrineId == LEVEL_DurielsLair);
-        D2UnitStrc * pLair = SpawnIn(pGame, LEVEL_DurielsLair);
+        UNIT * pLair = SpawnIn(pGame, LEVEL_DurielsLair);
         if (pLair) {
             CHECK(pLair->pUnitData.pUnitDataObject->nShrineId == eTomb);
         }
@@ -87,17 +87,17 @@ TEST_CASE("d2game items3: an Act V red portal opens its far end one frame later"
     };
     for (const Link & tLink : aLinks) {
         CAPTURE(tLink.eFrom);
-        D2UnitStrc * pPortal = SpawnIn(pGame, tLink.eFrom);
+        UNIT * pPortal = SpawnIn(pGame, tLink.eFrom);
         REQUIRE(pPortal != nullptr);
         CHECK(pPortal->pUnitData.pUnitDataObject->nShrineId == tLink.eTo);
         const size_t nFar = ObjectsOf(kRedPortal, tLink.eTo).size();
         // Event 0xb at the next frame: ObjmodeCreateRedPortal links a portal in the far level,
         // flagged 3 (GetObjectPortalFlags | 3).
         d2game_objects::Tick(2);
-        const std::vector<D2UnitStrc *> aFar = ObjectsOf(kRedPortal, tLink.eTo);
+        const std::vector<UNIT *> aFar = ObjectsOf(kRedPortal, tLink.eTo);
         CHECK(aFar.size() == nFar + 1);
         bool bFlagged = false;
-        for (D2UnitStrc * p : aFar) {
+        for (UNIT * p : aFar) {
             bFlagged = bFlagged || (D2Common::Units::GetObjectPortalFlags(p) & 3) == 3;
         }
         CHECK(bFlagged);

@@ -18,7 +18,7 @@
 struct D2BitBufferStrc;
 struct D2QuestArgStrc;
 struct D2QuestDataStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct SGAMEDATA;
 
 namespace D2Game::Quests::QUESTS::A1Q1 {
@@ -28,16 +28,16 @@ namespace D2Game::Quests::QUESTS::A1Q1 {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 // A1Q1 (Den of Evil) -- "should I push the quest log/journal update to this player?" predicate, run via SetStateAndBroadcast.
 // Reads the player's QUEST_DenOfEvil record. Returns 0 (suppress the per-player journal/state broadcast) when the quest is already fully resolved for that player: i.e. when (Completed OR FinishedInPreviousGame) AND NOT JustCompleted AND NOT CannotCompleteQuestInGame. Otherwise it calls SendQuestUpdateToPlayer to refresh that client's quest log. This is the broadcast-filter handed to every SetStateAndBroadcast call in this file.
-BOOL __fastcall MarkCompleteQuest(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall MarkCompleteQuest(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // A1Q1 (Den of Evil) state-2 callback (Q01_Callback_02). Fires when the player talks to Akara (nClassId 0x94) after having accepted the quest (bAcceptedQuest). It re-broadcasts quest state 1 (quest active / "go clear the Den") to the player via SetStateAndBroadcast(MarkCompleteQuest), clears bAcceptedQuest, and unhooks itself (state-handler slot 2 = null) so the accept-acknowledgement only runs once.
 void __fastcall NpcDeactivateCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
 // A1Q1 (Den of Evil) -- per-player quest-step sync (SyncQuestStepToPlayer), an IteratePlayerOrMonsterUnits callback. For each player, mirrors the server-side quest progress flag (nStateFlag) into that player's QUEST_DenOfEvil record as the journal "step" sub-states, so every client's quest log shows the right progress text. Does nothing once the quest is Completed or RewardAwaits. Mapping: nStateFlag==2 -> Step0x02 ("talked to Akara, go to the Den"); nStateFlag==3 with nStateFlagPrev==1 -> Step0x03 ("entered the Den"); nStateFlag==3 otherwise -> Step0x04 ("den cleared, return to Akara").
-BOOL __fastcall SyncQuestStepToPlayer(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall SyncQuestStepToPlayer(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // Sub-quest helper: grants the Den-of-Evil free-respec reward record (QUEST_Respec). Sets QUESTSTATE_JustCompleted and QUESTSTATE_RewardAwaits on the player's Respec quest record so Akara will offer the "reset stats/skills" dialog. The Respec quest is the nSubQuestId of Den of Evil (set in InitData) and rides along with quest completion.
-void __fastcall RespecGrantRespecReward(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+void __fastcall RespecGrantRespecReward(::SGAMEDATA * pGame, struct UNIT * pUnit);
 // Sub-quest helper: closes out the Den-of-Evil free-respec (QUEST_Respec) after Akara grants it. Sets QUESTSTATE_Completed and clears QUESTSTATE_RewardAwaits on the player's Respec record. If the respec was not already finished in a previous game, it also marks the in-memory Respec quest record inactive (bIsActive=false) so it stops being offered, and logs "deactivated respec quest".
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q1.cpp
-void __fastcall DeactivateRespecQuest(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+void __fastcall DeactivateRespecQuest(::SGAMEDATA * pGame, struct UNIT * pUnit);
 // A1Q1 (Den of Evil) state-0x0b callback (Q01_Callback_11) -- the Akara dialog handler. Only acts on NPC 0x94 (Akara).
 // - Gossip msg 0x40 (player accepts the quest): sets bAcceptedQuest, advances server quest flag to 2, re-syncs steps to all players (SyncQuestStepToPlayer), and sends the gossip packet.
 // - Gossip msg 0x4c (player returns for the reward, only if RewardAwaits is set): if also JustCompleted and not yet at state 5, finalizes the quest (runs the sequence filter to unlock the next quest, broadcasts final state 0x0d). Then on the player's record it sets QUESTSTATE_Completed, clears QUESTSTATE_RewardAwaits, and on the Respec sub-quest sets JustCompleted+RewardAwaits, clears the Den step sub-states, and grants the actual reward: AddUnitStat(UNITSTAT_newskills, +1) -- the free skill point Akara gives for clearing the Den. Records the player GUID and sends the gossip packet.
@@ -47,13 +47,13 @@ void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestData, struc
 // If RewardAwaits is set -> message index 3 (the "return to Akara for your reward" line). Otherwise: if the player has not participated and the quest is not completed/too-far-along, it maps the server quest flag (nStateFlag) through gdwQuestCallbackAddressQ37[] to pick the intro/progress message index; -1 (or >7) means "say nothing". Participants get the generic message 4. Final line is rendered via AddGossipMessageOnMonster.
 void __fastcall NpcActivateCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
 // A1Q1 (Den of Evil) -- per-player "you missed the completion" marker (SetCannotCompleteInGame), an IteratePlayerOrMonsterUnits callback run when the Den is cleared. For each player whose QUEST_DenOfEvil record is neither Completed nor RewardAwaits (i.e. they were not present/credited for the kill), it sets QUESTSTATE_CannotCompleteQuestInGame so this player can no longer get the reward in this game, then pushes the updated quest state/info to that client.
-BOOL __fastcall SetCannotCompleteInGame(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall SetCannotCompleteInGame(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // A1Q1 (Den of Evil) -- completion-sound callback (PlayCompletionSound), an IteratePlayerOrMonsterUnits callback run when the Den is cleared. If this player's QUEST_DenOfEvil record has QUESTSTATE_JustCompleted, plays the quest-complete sound/event (event sound 0x23) on that player.
-BOOL __fastcall PlayCompletionSound(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall PlayCompletionSound(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // A1Q1 (Den of Evil) -- per-party-member reward grant (SetPartyMemberRewardStates), called via ExecuteFunctionForEveryPartyMember from PropagateRewardToParty. For each party member whose QUEST_DenOfEvil record is not yet Completed or RewardAwaits, and who is currently in an Act I level (so they share credit for the kill), sets QUESTSTATE_JustCompleted and QUESTSTATE_RewardAwaits -- this is how every nearby party member, not just the killer, gets credited for clearing the Den and earns the skill point from Akara. Note pIterGame is the game struct accessed as a byte blob ([0x6d] = nDifficulty).
-void __fastcall SetPartyMemberRewardStates(::SGAMEDATA * pIterGame, struct D2UnitStrc * pUnit, ::SGAMEDATA * pGame);
+void __fastcall SetPartyMemberRewardStates(::SGAMEDATA * pIterGame, struct UNIT * pUnit, ::SGAMEDATA * pGame);
 // A1Q1 (Den of Evil) -- reward propagation (PropagateRewardToParty), an IteratePlayerOrMonsterUnits callback run when the Den is cleared. For each player whose QUEST_DenOfEvil record has QUESTSTATE_JustCompleted, fans the reward out to that player's whole party via ExecuteFunctionForEveryPartyMember(SetPartyMemberRewardStates), so all party members in Act I get JustCompleted+RewardAwaits.
-BOOL __fastcall PropagateRewardToParty(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall PropagateRewardToParty(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // A1Q1 (Den of Evil) trivial accessor: returns the cached count of Den monsters still alive (pA1Q1->nDenMonstersLeftToKillCount). That counter is recomputed in Q01_Callback_08 as dwMonSpawnCount - dwMonKillCount and drives the "almost cleared" UI hint.
 uint32_t __fastcall GetDenMonstersLeftToKillCount(struct D2QuestDataStrc * pQuestData);
 // A1Q1 (Den of Evil) state-0x0a callback (Q01_Callback_10) -- player-left / cleanup. Removes the player's GUID from both the quest-data participant list (sQuestGUID) and the A1Q1-specific participant list, so a departing player no longer counts toward quest tracking. With no player (broadcast) it removes the -1 sentinel.
@@ -67,7 +67,7 @@ void __fastcall MonsterKilledCallback(struct D2QuestDataStrc * pQuestData, struc
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q1.cpp
 void __fastcall ChangedLevelCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
 // A1Q1 (Den of Evil) active-filter (ActiveFilter, fpActiveFilter) -- decides whether the quest icon/dialog is "active" for Akara (NPC 0x94). Reads the player's QUEST_DenOfEvil record. Returns false if QUESTSTATE_Completed. Returns true if the quest has been introduced (bIsNotIntroduction) and is in progress (nStateFlag != 0) and the reward is not yet awaiting; also returns true if QUESTSTATE_RewardAwaits (player should return to Akara). Otherwise / for any other NPC, returns false.
-bool __fastcall ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct D2UnitStrc * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2UnitStrc * pUnitEx);
+bool __fastcall ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct UNIT * pUnit, struct D2BitBufferStrc * pBitBuffer, struct UNIT * pUnitEx);
 // A1Q1 (Den of Evil) sequence-filter (SequenceFilter, pSequence) -- chains quest activation. Only proceeds once Den of Evil is finished (nStateFlag==5 or fully introduced); then looks up the next quest in the chain (nSequenceQuestId = QUEST_SistersBurialGrounds, set in InitData) and invokes its sequence filter, so completing the Den unlocks/advances A1Q2. No direct quest-record state ops; it drives quest progression via the chain.
 bool __fastcall SequenceFilter(struct D2QuestDataStrc * pQuestData);
 // A1Q1 (Den of Evil) state-0x0d callback (Q01_Callback_13) -- reconstructs the server-side progress flags (nStateFlag / nStateFlagPrev) from a player's saved quest record on (re)load, so a returning player resumes at the right step. If the player's QUEST_DenOfEvil record is not Completed and not FinishedInPreviousGame, it reads the journal step sub-states: Step0x04 -> flag 3, prev 2 (den cleared, return to Akara); Step0x03 -> flag 3, prev 1 (entered the Den); Step0x02 -> flag 2, prev 1 (talked to Akara). The inverse of SyncQuestStepToPlayer.

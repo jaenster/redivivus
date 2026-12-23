@@ -67,17 +67,17 @@ void SetOpened(::SGAMEDATA * pGame, uint32_t nPortal) {
     s_pOpened = new Opened{pGame, nPortal, s_pOpened};
 }
 
-int32_t Roll(D2UnitStrc * pUnit, int32_t nLimit) {
+int32_t Roll(UNIT * pUnit, int32_t nLimit) {
     return (int32_t)D2_SeedRollLimited(&pUnit->sSeed, nLimit);
 }
 
-eD2LevelId LevelOf(D2UnitStrc * pUnit) {
+eD2LevelId LevelOf(UNIT * pUnit) {
     ROOM * pRoom = Units::UnitGetRoom(pUnit);
     return pRoom ? D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom) : LEVEL_None;
 }
 
 // The monsters in the rooms around pCentre, by kind.
-Census TakeCensus(::SGAMEDATA * pGame, D2UnitStrc * pCentre, int32_t nMaxDistance) {
+Census TakeCensus(::SGAMEDATA * pGame, UNIT * pCentre, int32_t nMaxDistance) {
     Census tCensus;
     tCensus.nMaxDistance = nMaxDistance;
     AI::ForEach(pGame, pCentre, (D2MonsterAiParameterStruct *)&tCensus,
@@ -86,7 +86,7 @@ Census TakeCensus(::SGAMEDATA * pGame, D2UnitStrc * pCentre, int32_t nMaxDistanc
 }
 
 // Diablo's and Baal's census: around the target, or the boss without one, and whether he is alone.
-Census TakeBossCensus(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, Boss eBoss, bool * pbAlone) {
+Census TakeBossCensus(::SGAMEDATA * pGame, UNIT * pUnit, UNIT * pTarget, Boss eBoss, bool * pbAlone) {
     const Census tFirst = TakeCensus(pGame, pTarget ? pTarget : pUnit, 0x7fffffff);
     if (Rules::TakesSecondCensus(tFirst, pTarget != nullptr, eBoss)) {
         const Census tSecond = TakeCensus(pGame, pUnit, 0x7fffffff);
@@ -98,7 +98,7 @@ Census TakeBossCensus(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTar
 }
 
 // ThinkBaalCrab's (0x005fcfe0) anchor: the command that keeps where the boss was made.
-D2MonsterAiCmdStrc * Anchor(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+D2MonsterAiCmdStrc * Anchor(::SGAMEDATA * pGame, UNIT * pUnit) {
     D2MonsterAiCmdStrc * pAnchor = AiGeneral::FindMonsterAiCmd(pUnit, kAnchorCommand, 0);
     if (!pAnchor) {
         D2MonsterAiCmdStrc tCommand = {};
@@ -111,7 +111,7 @@ D2MonsterAiCmdStrc * Anchor(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     return pAnchor;
 }
 
-int32_t BaalDecideAction(::SGAMEDATA * pGame, D2AiGeneralStrc * pAiGeneral, D2UnitStrc * pUnit, D2UnitStrc * pTarget,
+int32_t BaalDecideAction(::SGAMEDATA * pGame, D2AiGeneralStrc * pAiGeneral, UNIT * pUnit, UNIT * pTarget,
                          int32_t nScore, int32_t nCandidates) {
     if (pAiGeneral->nArgs[0]) {
         return pAiGeneral->nArgs[0];
@@ -166,10 +166,10 @@ void SpawnBoss(::SGAMEDATA * pGame, ROOM * pRoom, int32_t nClassId, int32_t nX, 
 }
 
 // Whether a red portal of the player's level stands so close to the place that it would cover one there.
-bool CoversPortal(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, const POINT & ptPlace) {
+bool CoversPortal(::SGAMEDATA * pGame, UNIT * pPlayer, const POINT & ptPlace) {
     const eD2LevelId eLevel = LevelOf(pPlayer);
-    for (D2UnitStrc * pFirst : pGame->pUnitList[UNIT_OBJECT]) {
-        for (D2UnitStrc * p = pFirst; p; p = SUnit::GetNextUnit(p)) {
+    for (UNIT * pFirst : pGame->pUnitList[UNIT_OBJECT]) {
+        for (UNIT * p = pFirst; p; p = SUnit::GetNextUnit(p)) {
             if ((int32_t)p->nClassId == kRedPortal && LevelOf(p) == eLevel &&
                 Rules::Covers(ptPlace.x - Units::GetXPosFromDynamicPathUnit(p), ptPlace.y - Units::GetYPosFromDynamicPathUnit(p))) {
                 return true;
@@ -185,7 +185,7 @@ bool CoversPortal(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, const POINT & ptPla
 // for, so portals opened from one spot land on each other; only the top one can be clicked, and the
 // keys of the others would be lost. The next place around him is taken instead, one he can walk
 // to in a straight line. Null when there is none: the recipe is refused and the ingredients stay.
-ROOM * PortalPlace(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, POINT * pPlace) {
+ROOM * PortalPlace(::SGAMEDATA * pGame, UNIT * pPlayer, POINT * pPlace) {
     POINT ptPlayer;
     Units::GetCoords(pPlayer, &ptPlayer);
     ROOM * pPlayerRoom = Units::UnitGetRoom(pPlayer);
@@ -217,10 +217,10 @@ ROOM * PortalPlace(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, POINT * pPlace) {
 }
 
 // A red portal beside the player to eLevel, made as CubeSpecialOutputCowPortal makes its own.
-bool OpenPortal(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, eD2LevelId eLevel) {
+bool OpenPortal(::SGAMEDATA * pGame, UNIT * pPlayer, eD2LevelId eLevel) {
     POINT ptPortal;
     ROOM * pPortalRoom = PortalPlace(pGame, pPlayer, &ptPortal);
-    D2UnitStrc * pPortal = nullptr;
+    UNIT * pPortal = nullptr;
     if (!pPortalRoom || !D2Game::SKILLS::SkillsServer::SpawnPortal(pGame, pPlayer, pPortalRoom, ptPortal.x, ptPortal.y,
                                                                    eLevel, &pPortal, kRedPortal, 0)) {
         return false;
@@ -233,12 +233,12 @@ bool OpenPortal(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, eD2LevelId eLevel) {
     return true;
 }
 
-BOOL Refuse(D2UnitStrc * pPlayer) {
+BOOL Refuse(UNIT * pPlayer) {
     SUnit::InitUpdateEventAttachEventSound(pPlayer, kCannotDoThat, pPlayer);
     return 0;
 }
 
-bool InHellHarrogath(::SGAMEDATA * pGame, D2UnitStrc * pPlayer) {
+bool InHellHarrogath(::SGAMEDATA * pGame, UNIT * pPlayer) {
     return pGame->nDifficulty == 2 && LevelOf(pPlayer) == LEVEL_Harrogath;
 }
 
@@ -252,11 +252,11 @@ void SetEnabled(bool bEnabled) {
     s_bEnabled = bEnabled;
 }
 
-void ThinkMephisto(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
+void ThinkMephisto(::SGAMEDATA * pGame, UNIT * pUnit, D2AiParamStrc * pAiParam) {
     if (!Enabled()) {
         return;
     }
-    D2UnitStrc * pTarget = pAiParam->pTarget;
+    UNIT * pTarget = pAiParam->pTarget;
     const Census tFirst = TakeCensus(pGame, pTarget ? pTarget : pUnit, 0x7fffffff);
     bool bSpawn;
     if (Rules::TakesSecondCensus(tFirst, pTarget != nullptr, Boss::Mephisto)) {
@@ -271,13 +271,13 @@ void ThinkMephisto(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiP
     AI::ThinkMephisto(pGame, pUnit, pAiParam);
 }
 
-void ThinkDiablo(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
+void ThinkDiablo(::SGAMEDATA * pGame, UNIT * pUnit, D2AiParamStrc * pAiParam) {
     if (Enabled()) {
         AI::ThinkDiablo(pGame, pUnit, pAiParam);
     }
 }
 
-int32_t DiabloDecideAction(::SGAMEDATA * pGame, D2AiGeneralStrc * pAiGeneral, D2UnitStrc * pUnit, D2UnitStrc * pTarget,
+int32_t DiabloDecideAction(::SGAMEDATA * pGame, D2AiGeneralStrc * pAiGeneral, UNIT * pUnit, UNIT * pTarget,
                            int32_t nScore, int32_t nCandidates, D2MonsterAiCmdStrc * pAnchor) {
     bool bAlone;
     const Census tCensus = TakeBossCensus(pGame, pUnit, pTarget, Boss::Diablo, &bAlone);
@@ -289,7 +289,7 @@ int32_t DiabloDecideAction(::SGAMEDATA * pGame, D2AiGeneralStrc * pAiGeneral, D2
     return AI::BaalChooseCombatAction(pAiGeneral, pUnit, pTarget, (uint32_t)nScore, nCandidates, pAnchor);
 }
 
-void ThinkBaal(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
+void ThinkBaal(::SGAMEDATA * pGame, UNIT * pUnit, D2AiParamStrc * pAiParam) {
     if (!Enabled()) {
         return;
     }
@@ -297,7 +297,7 @@ void ThinkBaal(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam
     const D2MonStatsTxt * pMonStats = pAiParam->pMonStats;
     int nScore = 0;
     int nCandidates = 0;
-    D2UnitStrc * pTarget = AI::Baal::SelectTarget(pGame, pUnit, &nScore, &nCandidates);
+    UNIT * pTarget = AI::Baal::SelectTarget(pGame, pUnit, &nScore, &nCandidates);
 
     bool bAlone;
     const Census tCensus = TakeBossCensus(pGame, pUnit, pTarget, Boss::Baal, &bAlone);
@@ -372,7 +372,7 @@ void SpawnBosses(::SGAMEDATA * pGame, ROOM * pRoom, D2PresetUnitStrc * pHeld) {
     }
 }
 
-BOOL CubeKeys(::SGAMEDATA * pGame, D2UnitStrc * pPlayer) {
+BOOL CubeKeys(::SGAMEDATA * pGame, UNIT * pPlayer) {
     if (!Enabled()) {
         return 0;
     }
@@ -390,7 +390,7 @@ BOOL CubeKeys(::SGAMEDATA * pGame, D2UnitStrc * pPlayer) {
     return 1;
 }
 
-BOOL CubeOrgans(::SGAMEDATA * pGame, D2UnitStrc * pPlayer) {
+BOOL CubeOrgans(::SGAMEDATA * pGame, UNIT * pPlayer) {
     if (!Enabled()) {
         return 0;
     }

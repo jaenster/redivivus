@@ -35,7 +35,7 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitType",
         "int32_t",
         "uint16_t",
@@ -69,7 +69,7 @@
         "D2GSSendShortShort"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitModeAction",
         "int32_t",
         "uint32_t"
@@ -115,7 +115,7 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "uint32_t"
       ],
@@ -146,7 +146,7 @@
       ],
       "usedTypes": [
         "D2ServerMessageHandleStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "d88b95d4",
@@ -193,7 +193,7 @@
       "usedTypes": [
         "D2SkillStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -228,7 +228,7 @@
         "AddOverlayToUnit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -261,7 +261,7 @@
         "LoadUnitModeCof"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "2fe4ba5a",
@@ -295,7 +295,7 @@
         "DispatchModeChangeSound"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2PlayerAnimMode"
       ],
       "dh": "1e67e551",
@@ -327,7 +327,7 @@
         "LoadUnitModeCof"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "d83e0dab",
@@ -364,7 +364,7 @@
       ],
       "usedTypes": [
         "D2ServerMessageHandleStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitType",
         "int32_t",
         "uint32_t"
@@ -419,7 +419,7 @@
       "usedTypes": [
         "D2ServerMessageHandleStrc",
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitModeAction",
         "int32_t",
         "uint32_t"
@@ -466,7 +466,7 @@
         "D2GSSendIntInt"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitType",
         "int32_t",
         "uint32_t"
@@ -511,7 +511,7 @@
         "UpdateUnitSelection"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitType",
         "int32_t"
       ],
@@ -561,7 +561,7 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eD2UnitModeAction",
         "eD2UnitType",
@@ -608,7 +608,7 @@
         "UpdateUnitSelection"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitType",
         "int32_t"
       ],
@@ -661,7 +661,7 @@
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitType",
         "uint32_t"
       ],

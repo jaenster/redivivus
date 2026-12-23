@@ -671,7 +671,7 @@ void __stdcall UnloadUniqueMonsterNameTables() {
 #endif
 }
 
-uint16_t * __fastcall GetRandomUniqueName(D2UnitStrc * pUnit, int nTableIndex) {
+uint16_t * __fastcall GetRandomUniqueName(UNIT * pUnit, int nTableIndex) {
     if (!(pUnit && gsTxtUniqueNameTables.anSize[nTableIndex] > 0)) {
       return &gwMonsterTblsDefaultId;
     }
@@ -689,7 +689,7 @@ uint16_t * __fastcall GetRandomUniqueName(D2UnitStrc * pUnit, int nTableIndex) {
     return (uint16_t*)pwszUniqueName;
 }
 
-uint16_t * __fastcall GetRandomUniquePrefix(D2UnitStrc * pUnit) {
+uint16_t * __fastcall GetRandomUniquePrefix(UNIT * pUnit) {
     if (!(pUnit && gsTxtUniqueNameTables.anSize[0] > 0)) {
       return (uint16_t*)&gwMonsterTblsDefaultId;
     }
@@ -708,7 +708,7 @@ uint16_t * __fastcall GetRandomUniquePrefix(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 001481a3
-uint16_t * __fastcall GetRandomUniquePrefix2(D2UnitStrc * pUnit) {
+uint16_t * __fastcall GetRandomUniquePrefix2(UNIT * pUnit) {
     if (!(pUnit && gsTxtUniqueNameTables.anSize[1] > 0)) {
       return (uint16_t*)&gwMonsterTblsDefaultId;
     }
@@ -727,7 +727,7 @@ uint16_t * __fastcall GetRandomUniquePrefix2(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 001481c1
-uint16_t * __fastcall GetRandomUniqueSuffix(D2UnitStrc * pUnit) {
+uint16_t * __fastcall GetRandomUniqueSuffix(UNIT * pUnit) {
     if (!(pUnit && gsTxtUniqueNameTables.anSize[2] > 0)) {
       return (uint16_t*)&gwMonsterTblsDefaultId;
     }
@@ -746,7 +746,7 @@ uint16_t * __fastcall GetRandomUniqueSuffix(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 001481df
-uint16_t * __fastcall GetRandomUniqueAppelation(D2UnitStrc * pUnit) {
+uint16_t * __fastcall GetRandomUniqueAppelation(UNIT * pUnit) {
     if (!(pUnit && gsTxtUniqueNameTables.anSize[3] > 0)) {
       return (uint16_t*)&gwMonsterTblsDefaultId;
     }

@@ -24,6 +24,7 @@ const struct {
     const char * szNew;
 } kRenamedRecords[] = {
     {"D2RoomStrc", "ROOM"},
+    {"D2UnitStrc", "UNIT"},
 };
 
 const struct {
@@ -37,11 +38,11 @@ const struct {
     {"D2DrlgRoomCoordsStrc", "dwYSize", "nSizeGameY"},
     {"D2RoomCollisionGridStrc", "sCoords", "tCoords"},
     {"ROOM", "sCoords", "tCoords"},
-    {"D2UnitStrc", "eUnitType", "eType"},
+    {"UNIT", "eUnitType", "eType"},
     {"D2QuestDataStrc", "fpSequenceFilter", "pSequence"},
-    {"D2UnitStrc", "nUnitGUID", "dwId"},
-    {"D2UnitStrc", "nNodeTableIndex", "nListNo"},
-    {"D2UnitStrc", "pRoomNext", "ptRoomNext"},
+    {"UNIT", "nUnitGUID", "dwId"},
+    {"UNIT", "nNodeTableIndex", "nListNo"},
+    {"UNIT", "pRoomNext", "ptRoomNext"},
     {"D2ClientStrc", "nAct", "bAct"},
     {"D2DynamicPathStrc", "pOwner", "hUnit"},
     {"ROOM", "nAllies", "nPlayerUnits"},

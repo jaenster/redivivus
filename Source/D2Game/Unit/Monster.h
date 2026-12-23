@@ -16,15 +16,15 @@
 
 // Forward declarations
 struct D2AiGeneralStrc;
-struct D2UnitStrc;
+struct UNIT;
 
 namespace D2Game::UNIT::Monster {
 
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-void __fastcall SetComponent(struct D2UnitStrc * pUnit, uint8_t nComponent, uint8_t nValue);
-struct D2AiGeneralStrc * __fastcall GetAiGeneral(struct D2UnitStrc * pUnit);
+void __fastcall SetComponent(struct UNIT * pUnit, uint8_t nComponent, uint8_t nValue);
+struct D2AiGeneralStrc * __fastcall GetAiGeneral(struct UNIT * pUnit);
 #endif // D2_MODULE_D2Game
 
 } // namespace D2Game::UNIT::Monster

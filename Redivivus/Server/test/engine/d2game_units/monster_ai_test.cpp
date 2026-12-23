@@ -25,13 +25,13 @@ bool NeedsQuestsOrPlayer(int nClass) {
 constexpr uint8_t kAlignGood = 2;
 
 struct Duel {
-    D2UnitStrc * pMonster = nullptr;
-    D2UnitStrc * pTarget = nullptr;
+    UNIT * pMonster = nullptr;
+    UNIT * pTarget = nullptr;
     uint32_t nMonsterGuid = 0;
     uint32_t nTargetGuid = 0;
 };
 
-D2UnitStrc * Find(uint32_t nGuid) {
+UNIT * Find(uint32_t nGuid) {
     return D2Game::UNIT::SUnit::FindUnitFromTable(GetWorld()->pGame, UNIT_MONSTER, nGuid);
 }
 
@@ -86,7 +86,7 @@ bool Think(Duel & t) {
 // The unit is where a live or dying monster must be: in a room, with 0 <= hit points <= max, and
 // in its death or dead mode once its hit points are gone (rows without hit points, gorgon1's,
 // spawn with none and live on).
-void CheckSound(D2UnitStrc * pUnit) {
+void CheckSound(UNIT * pUnit) {
     if (!pUnit) {
         return;
     }
@@ -102,7 +102,7 @@ void CheckSound(D2UnitStrc * pUnit) {
 
 int CountMissilesOf(uint32_t nOwnerGuid, int nMissileClass) {
     int n = 0;
-    for (D2UnitStrc * p : UnitsOfType(UNIT_MISSILE)) {
+    for (UNIT * p : UnitsOfType(UNIT_MISSILE)) {
         if (p->eOwnerType == UNIT_MONSTER && p->nOwnerGUID == nOwnerGuid && p->nClassId == nMissileClass) {
             n++;
         }
@@ -129,7 +129,7 @@ TEST_CASE("units: a skeleton beside a hostile target attacks and wounds it") {
             break;
         }
         Tick();
-        D2UnitStrc * pTarget = Find(t.nTargetGuid);
+        UNIT * pTarget = Find(t.nTargetGuid);
         bWounded = !pTarget || Stat(pTarget, UNITSTAT_hitpoints) < nFullHp;
     }
     // ThinkSkeleton walks to and swings at a target in melee range (monstats.txt skeleton1: isMelee,
@@ -190,7 +190,7 @@ TEST_CASE("units: every monster's AI against a hostile target keeps both units s
         }
         // Every missile the duel made has an owner: the monster, the target or one of their spawns.
         const std::set<std::pair<int, uint32_t>> tNow = AllUnits();
-        for (D2UnitStrc * p : UnitsOfType(UNIT_MISSILE)) {
+        for (UNIT * p : UnitsOfType(UNIT_MISSILE)) {
             if (tScope.tBefore.count(std::make_pair((int)UNIT_MISSILE, p->dwId))) {
                 continue;
             }

@@ -40,7 +40,7 @@ int DrainRow(bool bFull) {
     return -1;
 }
 
-D2UnitStrc * SummonGolem(D2UnitStrc * pNec, int nLevel) {
+UNIT * SummonGolem(UNIT * pNec, int nLevel) {
     Aim(pNec, nullptr, X(pNec) + 2, Y(pNec) + 2);
     const CastReport r = Cast(pNec, kBloodGolem, nLevel);
     const int nGolem = SkillTxt(kBloodGolem)->summon;
@@ -61,16 +61,16 @@ TEST_CASE("skills3: the Blood Golem's stolen life goes Param3 percent to its own
     FieldPlayer tNec(2, "SkBGolemL");
     REQUIRE(tNec.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pNec = tNec.Unit();
+    UNIT * pNec = tNec.Unit();
     ::SGAMEDATA * pGame = Game();
     const std::vector<bool> aBefore = States(pNec);
     const int nLevel = 4;
-    D2UnitStrc * pGolem = SummonGolem(pNec, nLevel);
+    UNIT * pGolem = SummonGolem(pNec, nLevel);
     REQUIRE(pGolem != nullptr);
     REQUIRE(D2Game::Ai::AiGeneral::GetOwnerUnit(pGolem) == pNec);
     const int nPartial = DrainRow(true);
     REQUIRE(nPartial >= 0);
-    D2UnitStrc * pTarget = SpawnNear(pNec, nPartial, 4, 0);
+    UNIT * pTarget = SpawnNear(pNec, nPartial, 4, 0);
     REQUIRE(pTarget != nullptr);
     REQUIRE(StatsEx::StatsGetAlignment(pTarget) == 0);
     StatsEx::SetUnitStat(pTarget, UNITSTAT_maxhp, 1000 << 8, 0);
@@ -128,10 +128,10 @@ TEST_CASE("skills3: a hit on the Blood Golem costs its owner nothing in 1.14d, t
     FieldPlayer tNec(2, "SkBGolemS");
     REQUIRE(tNec.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pNec = tNec.Unit();
+    UNIT * pNec = tNec.Unit();
     ::SGAMEDATA * pGame = Game();
     const std::vector<bool> aBefore = States(pNec);
-    D2UnitStrc * pGolem = SummonGolem(pNec, 3);
+    UNIT * pGolem = SummonGolem(pNec, 3);
     REQUIRE(pGolem != nullptr);
     const D2MonStatsTxt * pMon = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(pGolem->nClassId);
     REQUIRE(pMon->aSkill[0] >= 0);

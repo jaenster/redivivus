@@ -47,7 +47,7 @@
       "usedTypes": [
         "D2DynamicPathStrc",
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "uint16_t"
       ],
       "dh": "6472b080",
@@ -81,7 +81,7 @@
       "usedTypes": [
         "D2DynamicPathStrc",
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "f12d22fd",
@@ -487,7 +487,7 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -522,7 +522,7 @@
       "usedTypes": [
         "D2DynamicPathStrc",
         "D2PathPointStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitType",
         "int32_t",
         "uint32_t"
@@ -550,7 +550,7 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitType"
       ],
       "dh": "800eb3c0",
@@ -581,7 +581,7 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "63d20338",
@@ -661,7 +661,7 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "3234cf66",
@@ -695,7 +695,7 @@
       "usedTypes": [
         "D2CoordStrc",
         "D2DynamicPathStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "607ea931",
@@ -755,7 +755,7 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "1645d0f0",
       "paramStorage": [
@@ -787,7 +787,7 @@
       "usedTypes": [
         "D2CoordStrc",
         "D2DynamicPathStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "8fa50684",
@@ -912,7 +912,7 @@
       "usedTypes": [
         "D2DynamicPathStrc",
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "uint16_t"
       ],
       "dh": "f9bfd313",
@@ -956,7 +956,7 @@
       "usedTypes": [
         "D2DynamicPathStrc",
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "ec296f7c",
@@ -1000,7 +1000,7 @@
       "usedTypes": [
         "D2DynamicPathStrc",
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "uint16_t"
       ],
       "dh": "f62de938",
@@ -1092,7 +1092,7 @@
         "StatsGetAlignment"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "1c835394",

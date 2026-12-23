@@ -29,7 +29,7 @@ struct Cmd {
     int a[5];
 };
 
-Cmd CmdOf(D2UnitStrc * p, int nType) {
+Cmd CmdOf(UNIT * p, int nType) {
     Cmd t = {false, {0, 0, 0, 0, 0}};
     D2MonsterAiCmdStrc * pCmd = D2Game::Ai::AiGeneral::FindMonsterAiCmd(p, nType, 0);
     if (pCmd) {
@@ -66,7 +66,7 @@ TEST_CASE("ai3 mapai: the walk handlers store their target and step counts in co
     int nCase = 0;
     for (const Handler & h : kHandlers) {
         CAPTURE(h.szName);
-        D2UnitStrc * pMon = f.Spawn(kFallen, 5, nCase - 2, 0x5301 + (uint32_t)nCase);
+        UNIT * pMon = f.Spawn(kFallen, 5, nCase - 2, 0x5301 + (uint32_t)nCase);
         REQUIRE(pMon != nullptr);
         nCase++;
         const POINT tAt = Coords(pMon);
@@ -102,7 +102,7 @@ TEST_CASE("ai3 mapai: the walk handlers store their target and step counts in co
         f.Free(pMon);
     }
     // The unit's own tile is no walk for the base handler (distance 0): false, no command 4.
-    D2UnitStrc * pMon = f.Spawn(kFallen, 6, 3, 0x5310);
+    UNIT * pMon = f.Spawn(kFallen, 6, 3, 0x5310);
     REQUIRE(pMon != nullptr);
     const POINT tAt = Coords(pMon);
     D2PathPosStrc tHere;
@@ -123,7 +123,7 @@ TEST_CASE("ai3 skillcond: the aitype gates a skill by engagement and by a second
     UnitScope tScope;
     Field f(1, "ai3skc");
     REQUIRE(f.Ok());
-    D2UnitStrc * pMon = f.Spawn(kFallen, 4, 0, 0x5320);
+    UNIT * pMon = f.Spawn(kFallen, 4, 0, 0x5320);
     REQUIRE(pMon != nullptr);
     ::SGAMEDATA * pGame = f.Game();
     D2DataTableTxtStrc * pTables = D2Common::ITEMS::Items::sgptDataTable;
@@ -178,7 +178,7 @@ TEST_CASE("ai3 skillcond: an aitype 1 skill whose aura state the target has is r
     UnitScope tScope;
     Field f(1, "ai3skc2");
     REQUIRE(f.Ok());
-    D2UnitStrc * pMon = f.Spawn(kFallen, 4, 1, 0x5321);
+    UNIT * pMon = f.Spawn(kFallen, 4, 1, 0x5321);
     REQUIRE(pMon != nullptr);
     ::SGAMEDATA * pGame = f.Game();
     D2DataTableTxtStrc * pTables = D2Common::ITEMS::Items::sgptDataTable;
@@ -209,7 +209,7 @@ TEST_CASE("ai3 monmode: the death update puts a monster that is no sand leaper i
     UnitScope tScope;
     Field f(1, "ai3death");
     REQUIRE(f.Ok());
-    D2UnitStrc * pMon = f.Spawn(kFallen, 5, 2, 0x5330);
+    UNIT * pMon = f.Spawn(kFallen, 5, 2, 0x5330);
     REQUIRE(pMon != nullptr);
     REQUIRE_FALSE(D2Common::Monsters::MONSTERS::IsSandLeaper(pMon, 0));
     // 005a7350: not a sand leaper, FreeCombatAndChangeAnimMode(0xc) and 1.

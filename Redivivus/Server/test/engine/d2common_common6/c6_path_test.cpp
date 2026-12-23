@@ -31,7 +31,7 @@ struct SavedTarget {
 
 // CalcPath from pMon's dynamic path toward pTarget (path type 2, toward), returning the target
 // cell it stored in tSavedTargetCoord; the path's own fields are put back afterwards.
-SavedTarget AimAt(D2UnitStrc * pMon, D2UnitStrc * pTarget) {
+SavedTarget AimAt(UNIT * pMon, UNIT * pTarget) {
     D2DynamicPathStrc * p = pMon->pPath.pDynamicPath;
     const int nType = p->ePathType;
     const uint32_t nFlags = p->nFlags;
@@ -54,7 +54,7 @@ SavedTarget AimAt(D2UnitStrc * pMon, D2UnitStrc * pTarget) {
 // toward (nTx, nTy) with walls (collision flag 1) at (nTx, nTy) and (nWx, nWy). The path tests
 // only flag 1 on the single cell (pattern none, which also adds and removes no collision of the
 // walker's own). Returns tSavedTargetCoord; puts everything back.
-SavedTarget AroundWall(D2UnitStrc * pMon, int nTx, int nTy, int nWx, int nWy) {
+SavedTarget AroundWall(UNIT * pMon, int nTx, int nTy, int nWx, int nWy) {
     D2DynamicPathStrc * p = pMon->pPath.pDynamicPath;
     ROOM * pRoom = p->pRoom;
     const int nType = p->ePathType;
@@ -130,7 +130,7 @@ TEST_CASE("d2common: c6 path a path at a door aims two subtiles to the walker's 
     REQUIRE(D2cSpawnBase().bFound);
     const int bx = D2cSpawnBase().nX;
     const int by = D2cSpawnBase().nY;
-    D2UnitStrc * pMon = D2cSpawnMonster(kZombie1, 3, 2);
+    UNIT * pMon = D2cSpawnMonster(kZombie1, 3, 2);
     REQUIRE(pMon != nullptr);
     REQUIRE(D2cX(pMon) == bx + 3);
     REQUIRE(D2cY(pMon) == by + 2);
@@ -187,7 +187,7 @@ TEST_CASE("d2common: c6 path a player's blocked target steps aside and extends e
     REQUIRE(D2cSpawnBase().bFound);
     const int bx = D2cSpawnBase().nX;
     const int by = D2cSpawnBase().nY;
-    D2UnitStrc * pMon = D2cSpawnMonster(kZombie1, 4, 2);
+    UNIT * pMon = D2cSpawnMonster(kZombie1, 4, 2);
     REQUIRE(pMon != nullptr);
     REQUIRE(D2cX(pMon) == bx + 4);
     REQUIRE(D2cY(pMon) == by + 2);
@@ -207,7 +207,7 @@ TEST_CASE("d2common: c6 path a player's blocked target steps aside and extends w
     REQUIRE(D2cSpawnBase().bFound);
     const int bx = D2cSpawnBase().nX;
     const int by = D2cSpawnBase().nY;
-    D2UnitStrc * pMon = D2cSpawnMonster(kZombie1, 4, 2);
+    UNIT * pMon = D2cSpawnMonster(kZombie1, 4, 2);
     REQUIRE(pMon != nullptr);
     REQUIRE(D2cX(pMon) == bx + 4);
     REQUIRE(D2cY(pMon) == by + 2);

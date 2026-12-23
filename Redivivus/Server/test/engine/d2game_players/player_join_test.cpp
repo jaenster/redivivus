@@ -18,7 +18,7 @@ using namespace D2GamePlayersTest;
 
 namespace {
 
-int32_t Stat(D2UnitStrc * pUnit, eD2UnitStat eStat) {
+int32_t Stat(UNIT * pUnit, eD2UnitStat eStat) {
     return D2Common::Stats::StatsEx::GetUnitStat(pUnit, eStat, 0);
 }
 
@@ -28,7 +28,7 @@ TEST_CASE("d2game players: a new sorceress starts with the CharStats.txt base st
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tPlayer(1, "TestSorc");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     CHECK(UnitGetType(pUnit) == UNIT_PLAYER);
     CHECK(UnitGetClass(pUnit) == 1);
     // CharStats.txt, Sorceress: str 10, dex 25, vit 10, int 35, hpadd 40 at level 1, mana 35, stamina 74.

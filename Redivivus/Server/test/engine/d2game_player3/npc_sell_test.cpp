@@ -38,15 +38,15 @@ int TxnResult(const std::string & s, int * pTradeType = nullptr) {
 }
 
 // Items of the class in the unit's inventory.
-int Count(D2UnitStrc * pUnit, const char * szCode) {
+int Count(UNIT * pUnit, const char * szCode) {
     int n = 0;
-    for (D2UnitStrc * p = Inv::GetFirstItem(InvOf(pUnit)); p; p = Inv::GetNextItem(p)) {
+    for (UNIT * p = Inv::GetFirstItem(InvOf(pUnit)); p; p = Inv::GetNextItem(p)) {
         n += p->nClassId == ClassIdOf(szCode) ? 1 : 0;
     }
     return n;
 }
 
-eD2ServerIncomingStatus Sell(Hero & tHero, Npc & tNpc, D2UnitStrc * pItem, eD2ItemAnimMode nMode) {
+eD2ServerIncomingStatus Sell(Hero & tHero, Npc & tNpc, UNIT * pItem, eD2ItemAnimMode nMode) {
     return NPC::SellItem(Town().pGame, tHero.pPlayer, tNpc.Guid(), UnitGetId(pItem), (uint16_t)nMode, 0);
 }
 
@@ -61,12 +61,12 @@ TEST_CASE("player3: selling an item not held answers 0xb, a quest item answers 9
     Prepare(tHero, 100);
     // items.txt: the Scroll of Inifuss (bks) has quest = 1, so CheckItemDataD2ItemFlagMonster refuses it.
     REQUIRE(ItemsTxt("bks")->bQuest >= 1);
-    D2UnitStrc * pQuest = GiveItem(tHero.pPlayer, "bks", 0, 0, true);
+    UNIT * pQuest = GiveItem(tHero.pPlayer, "bks", 0, 0, true);
     REQUIRE(pQuest != nullptr);
     Npc tNpc(kAkara);
     tNpc.Talk(tHero.pPlayer);
     tNpc.Menu(tHero.pPlayer, 1);
-    D2UnitStrc * pLoose = GroundItem("rin");
+    UNIT * pLoose = GroundItem("rin");
     REQUIRE(pLoose != nullptr);
     tHero.TakePackets();
     CHECK(NPC::SellItem(Town().pGame, tHero.pPlayer, tNpc.Guid(), UnitGetId(pLoose), Ground, 0) == SERVERSTATUS_BAD_PARAMS);
@@ -84,7 +84,7 @@ TEST_CASE("player3: a worn ring sells off the body") {
     Hero tHero(0, "p3sellbody");
     REQUIRE(tHero.pPlayer != nullptr);
     Prepare(tHero, 0);
-    D2UnitStrc * pRing = WearItem(tHero.pPlayer, "rin", BODYLOC_L_RING);
+    UNIT * pRing = WearItem(tHero.pPlayer, "rin", BODYLOC_L_RING);
     REQUIRE(pRing != nullptr);
     Npc tNpc(kAkara);
     tNpc.Talk(tHero.pPlayer);
@@ -109,7 +109,7 @@ TEST_CASE("player3: a tome sells and its scrolls go with it") {
     Hero tHero(0, "p3selltome");
     REQUIRE(tHero.pPlayer != nullptr);
     Prepare(tHero, 0);
-    D2UnitStrc * pTome = GiveItem(tHero.pPlayer, "tbk", 0, 0, true);
+    UNIT * pTome = GiveItem(tHero.pPlayer, "tbk", 0, 0, true);
     REQUIRE(pTome != nullptr);
     Npc tNpc(kAkara);
     tNpc.Talk(tHero.pPlayer);
@@ -132,7 +132,7 @@ TEST_CASE("player3: cracked, broken, ethereal and named items are not resold") {
         Hero tHero(0, "p3sellflag");
         REQUIRE(tHero.pPlayer != nullptr);
         Prepare(tHero, 0);
-        D2UnitStrc * pAxe = GiveItem(tHero.pPlayer, "lax", 0, 0, true, nKind == 0 ? QUALITY_LOW : QUALITY_NORMAL);
+        UNIT * pAxe = GiveItem(tHero.pPlayer, "lax", 0, 0, true, nKind == 0 ? QUALITY_LOW : QUALITY_NORMAL);
         REQUIRE(pAxe != nullptr);
         switch (nKind) {
             case 0:

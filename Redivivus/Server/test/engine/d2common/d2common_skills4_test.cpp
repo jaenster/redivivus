@@ -49,7 +49,7 @@ const eD2Skills kLeftHandThrow = 4;    // itypea1 thro
 const eD2Skills kLeftHandSwing = 5;    // itypea1 weap, etypea1 38
 const eD2Skills kFrozenOrb = 64;       // delay 25 frames
 
-D2SkillStrc * Learn(D2UnitStrc * pUnit, eD2Skills eSkill, int nLevel) {
+D2SkillStrc * Learn(UNIT * pUnit, eD2Skills eSkill, int nLevel) {
     SK::AddSkill(pUnit, eSkill, nLevel, 0, nullptr, 0);
     return SK::GetSkillByIdAndOwner(pUnit, eSkill, -1);
 }
@@ -57,9 +57,9 @@ D2SkillStrc * Learn(D2UnitStrc * pUnit, eD2Skills eSkill, int nLevel) {
 // A player of this class with a skill list, an inventory and mana to spare, holding pRight and
 // pLeft (either may be null), with the primary weapon GUID nPrimary.
 struct Hands {
-    D2UnitStrc * pUnit;
-    D2UnitStrc * pRight;
-    D2UnitStrc * pLeft;
+    UNIT * pUnit;
+    UNIT * pRight;
+    UNIT * pLeft;
     Hands(int nClass, uint32_t nRight, uint32_t nLeft, int32_t nPrimary) {
         pUnit = D2cNewUnit(UNIT_PLAYER, nClass, 1, kD2cSkills | kD2cInventory);
         SE::SetUnitStat(pUnit, UNITSTAT_mana, 500 << 8, 0);
@@ -194,7 +194,7 @@ TEST_CASE("d2common: Left Hand Swing swings the second weapon of a dual wielder"
 // positive (Frozen Orb: skills.txt delay 25 frames; Fire Bolt has none) - CanUseSkill's code 8.
 TEST_CASE("d2common: the skill delay state holds back skills with a delay") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * sorc = D2cNewUnit(UNIT_PLAYER, kSorceress, 1, kD2cSkills);
+    UNIT * sorc = D2cNewUnit(UNIT_PLAYER, kSorceress, 1, kD2cSkills);
     SE::SetUnitStat(sorc, UNITSTAT_mana, 500 << 8, 0);
     D2SkillStrc * pOrb = Learn(sorc, kFrozenOrb, 1);
     D2SkillStrc * pBolt = Learn(sorc, SKILL_FireBolt, 1);
@@ -210,7 +210,7 @@ TEST_CASE("d2common: the skill delay state holds back skills with a delay") {
     IS::SetState(sorc, STATE_skilldelay, 0);
     CHECK(SK::CanUseSkill(sorc, pOrb) == 0);
     // Monsters have no skill delay.
-    D2UnitStrc * mon = D2cNewUnit(UNIT_MONSTER, 0, 2, kD2cSkills);
+    UNIT * mon = D2cNewUnit(UNIT_MONSTER, 0, 2, kD2cSkills);
     D2SkillStrc * pMonOrb = Learn(mon, kFrozenOrb, 1);
     REQUIRE(pMonOrb != nullptr);
     SE::SetUnitStat(mon, UNITSTAT_mana, 500 << 8, 0);
@@ -225,7 +225,7 @@ TEST_CASE("d2common: the skill delay state holds back skills with a delay") {
 // whatever the shift; an id outside itemstatcost.txt or no context is 0.
 TEST_CASE("d2common: the calc stat callback reads tohit as the attack rating") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * pl = D2cNewUnit(UNIT_PLAYER, kAmazon, 1);
+    UNIT * pl = D2cNewUnit(UNIT_PLAYER, kAmazon, 1);
     SE::SetUnitStat(pl, UNITSTAT_dexterity, 40, 0);
     SE::SetUnitStat(pl, UNITSTAT_tohit, 7, 0);
     const int32_t nRating = D2Common::Units::GetAttackRate(pl);
@@ -235,7 +235,7 @@ TEST_CASE("d2common: the calc stat callback reads tohit as the attack rating") {
     CHECK(SK::GetUnitStatValue(UNITSTAT_dexterity, 0, 0, &pl) == 40);
     CHECK(SK::GetUnitStatValue((eD2UnitStat)-1, 0, 0, &pl) == 0);
     CHECK(SK::GetUnitStatValue(UNITSTAT_dexterity, 0, 0, nullptr) == 0);
-    D2UnitStrc * pNone = nullptr;
+    UNIT * pNone = nullptr;
     CHECK(SK::GetUnitStatValue(UNITSTAT_dexterity, 0, 0, &pNone) == 0);
     D2cFreeUnit(pl);
 }

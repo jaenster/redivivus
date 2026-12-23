@@ -70,12 +70,12 @@ enum {
     kFlagTargetItem = 27,
 };
 
-inline bool HasState(D2UnitStrc * pUnit, int nState) {
+inline bool HasState(UNIT * pUnit, int nState) {
     return pUnit && nState >= 0 && nState < StateCount() && D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, (eD2States)nState) != 0;
 }
 
 // The states a unit has, by states.txt row.
-inline std::vector<bool> States(D2UnitStrc * pUnit) {
+inline std::vector<bool> States(UNIT * pUnit) {
     std::vector<bool> a((size_t)StateCount());
     for (int i = 0; i < StateCount(); i++) {
         a[(size_t)i] = HasState(pUnit, i);
@@ -85,7 +85,7 @@ inline std::vector<bool> States(D2UnitStrc * pUnit) {
 
 // Takes off every state the unit did not have in aBefore, with its stat list, as D2UpdateState
 // (SkillsServer.cpp) removes the states of a group.
-inline void RestoreStates(D2UnitStrc * pUnit, const std::vector<bool> & aBefore) {
+inline void RestoreStates(UNIT * pUnit, const std::vector<bool> & aBefore) {
     for (int i = 0; i < StateCount(); i++) {
         if (aBefore[(size_t)i] || !HasState(pUnit, i)) {
             continue;
@@ -99,12 +99,12 @@ inline void RestoreStates(D2UnitStrc * pUnit, const std::vector<bool> & aBefore)
     }
 }
 
-inline int32_t Stat(D2UnitStrc * pUnit, eD2UnitStat eStat) {
+inline int32_t Stat(UNIT * pUnit, eD2UnitStat eStat) {
     return D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, eStat, 0);
 }
 
 // Hit points, mana and stamina back to their maxima (stats hold them in 1/256).
-inline void Refill(D2UnitStrc * pUnit) {
+inline void Refill(UNIT * pUnit) {
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, Stat(pUnit, UNITSTAT_maxhp), 0);
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_mana, Stat(pUnit, UNITSTAT_maxmana), 0);
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_stamina, Stat(pUnit, UNITSTAT_maxstamina), 0);
@@ -140,7 +140,7 @@ struct FieldPlayer {
         D2Common::Stats::StatsEx::SetUnitStat(tPlayer.pUnit, UNITSTAT_maxhp, 50000 << 8, 0);
         Refill(tPlayer.pUnit);
     }
-    D2UnitStrc * Unit() const { return tPlayer.pUnit; }
+    UNIT * Unit() const { return tPlayer.pUnit; }
     bool Ok() const { return tPlayer.Ok() && bPlaced && bArmed; }
 
     // Back to the spawn point with full hit points and mana.
@@ -154,10 +154,10 @@ private:
     // Takes off what the body location holds (freed) and wears a new item of szCode there, if given.
     bool Replace(eD2BodyLoc eLoc, const char * szCode) {
         ::SGAMEDATA * pGame = tPlayer.pGame;
-        D2UnitStrc * pUnit = tPlayer.pUnit;
+        UNIT * pUnit = tPlayer.pUnit;
         uint32_t bBad = 0;
         if (D2Game::ITEMS::ItemMode::TakeItemFromBodyLoc(pGame, pUnit, eLoc, 1, &bBad)) {
-            D2UnitStrc * pOld = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pUnit->pInventory);
+            UNIT * pOld = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pUnit->pInventory);
             if (pOld) {
                 D2Common::INVENTORY::Inventory::SetCursorItem(pUnit->pInventory, nullptr);
                 d2game_items::FreeItem(pOld);
@@ -167,24 +167,24 @@ private:
     }
 };
 
-inline int X(D2UnitStrc * pUnit) {
+inline int X(UNIT * pUnit) {
     return D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
 }
 
-inline int Y(D2UnitStrc * pUnit) {
+inline int Y(UNIT * pUnit) {
     return D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
 }
 
 // A monster of class nClass nDx tiles east and nDy south of pNear (monsters spawn hostile to players).
-inline D2UnitStrc * SpawnNear(D2UnitStrc * pNear, int nClass, int nDx, int nDy) {
+inline UNIT * SpawnNear(UNIT * pNear, int nClass, int nDx, int nDy) {
     ROOM * pRoom = D2Common::Units::UnitGetRoom(pNear);
     return D2Game::Monsters::Spawn::SpawnMonster(Game(), pRoom ? pRoom : GetWorld()->pRoom, nClass, X(pNear) + nDx, Y(pNear) + nDy, 1);
 }
 
 // A monster beside pNear killed by pKiller and left lying as a corpse (its death animation runs out on
 // the timers: about 24 frames for a skeleton).
-inline D2UnitStrc * SpawnCorpse(D2UnitStrc * pNear, D2UnitStrc * pKiller, int nClass, int nDx, int nDy) {
-    D2UnitStrc * pMonster = SpawnNear(pNear, nClass, nDx, nDy);
+inline UNIT * SpawnCorpse(UNIT * pNear, UNIT * pKiller, int nClass, int nDx, int nDy) {
+    UNIT * pMonster = SpawnNear(pNear, nClass, nDx, nDy);
     if (!pMonster) {
         return nullptr;
     }
@@ -196,8 +196,8 @@ inline D2UnitStrc * SpawnCorpse(D2UnitStrc * pNear, D2UnitStrc * pKiller, int nC
 }
 
 // A new item of szCode dropped on the ground beside pNear.
-inline D2UnitStrc * DropNear(D2UnitStrc * pNear, const char * szCode, int nDx, int nDy) {
-    D2UnitStrc * pItem = d2game_items::NewItem(szCode);
+inline UNIT * DropNear(UNIT * pNear, const char * szCode, int nDx, int nDy) {
+    UNIT * pItem = d2game_items::NewItem(szCode);
     if (pItem) {
         D2Game::ITEMS::Items::Drop::DropItem(Game(), nullptr, pItem, D2Common::Units::UnitGetRoom(pNear), X(pNear) + nDx, Y(pNear) + nDy);
     }
@@ -205,7 +205,7 @@ inline D2UnitStrc * DropNear(D2UnitStrc * pNear, const char * szCode, int nDx, i
 }
 
 // Aims pUnit at pTarget (or, with none, at the point nX, nY) as the cast packets do.
-inline void Aim(D2UnitStrc * pUnit, D2UnitStrc * pTarget, int nX = 0, int nY = 0) {
+inline void Aim(UNIT * pUnit, UNIT * pTarget, int nX = 0, int nY = 0) {
     D2DynamicPathStrc * pPath = pUnit->pPath.pDynamicPath;
     if (pTarget) {
         if (pTarget->pPath.pDynamicPath) {
@@ -235,7 +235,7 @@ struct CastReport {
 
 // Gives pUnit the skill at nLevel, selects it on the right hand and casts it at the aimed target:
 // the start function, then the action frame.
-inline CastReport Cast(D2UnitStrc * pUnit, int nSkill, int nLevel) {
+inline CastReport Cast(UNIT * pUnit, int nSkill, int nLevel) {
     CastReport r;
     SkSrv::SetSkill(pUnit, (eD2Skills)nSkill, nLevel, 1);
     D2SkillStrc * pSkill = D2Common::Skills::GetSkillByEnum(pUnit, (eD2Skills)nSkill);
@@ -257,7 +257,7 @@ inline CastReport Cast(D2UnitStrc * pUnit, int nSkill, int nLevel) {
         if (tBefore.count(k)) {
             continue;
         }
-        D2UnitStrc * p = D2Game::UNIT::SUnit::FindUnitFromTable(Game(), (eD2UnitType)k.first, k.second);
+        UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(Game(), (eD2UnitType)k.first, k.second);
         if (p && k.first == UNIT_MISSILE) {
             r.aMissiles.push_back(std::make_pair((int)p->nClassId, k.second));
         } else if (p && k.first == UNIT_MONSTER) {
@@ -275,7 +275,7 @@ inline CastReport Cast(D2UnitStrc * pUnit, int nSkill, int nLevel) {
 
 // Undoes what a cast left on the caster: its current and right skill, its periodic timers and the
 // states it gained since aBefore.
-inline void Uncast(D2UnitStrc * pUnit, const std::vector<bool> & aBefore) {
+inline void Uncast(UNIT * pUnit, const std::vector<bool> & aBefore) {
     SkSrv::SelectSkill(pUnit, 0, SKILL_Attack, (uint32_t)-1);
     D2Common::Units::SetCurrentSkill(pUnit, nullptr);
     D2Game::GAME::Event::RemoveUnitTimersByType(Game(), pUnit, UNITEVENTCALLBACK_PERIODICSKILLS, 0);

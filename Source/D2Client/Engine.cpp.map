@@ -838,7 +838,7 @@
       ],
       "usedTypes": [
         "D2AiGeneralStrc *",
-        "D2UnitStrc",
+        "UNIT",
         "uint16_t"
       ],
       "dh": "8dad8a77",
@@ -871,7 +871,7 @@
         "SetPlayerPendingInteract"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "cb026e16",
       "paramStorage": [
@@ -899,7 +899,7 @@
         "GetPlayerQueuedSkill"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "3be74a16",
       "paramStorage": [
@@ -923,7 +923,7 @@
         "GetPlayerTargetUnitType"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "9f1d0b2b",
       "paramStorage": [
@@ -947,7 +947,7 @@
         "GetPlayerTargetUnitGUID"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "e3e0faff",
       "paramStorage": [
@@ -978,7 +978,7 @@
       "usedTypes": [
         "ROOM",
         "ROOM *",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "f116fa9f"
@@ -1002,7 +1002,7 @@
       "usedTypes": [
         "D2LightMapStrc",
         "D2MonStats2Txt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitType",
         "int32_t",
         "uint32_t"
@@ -1034,7 +1034,7 @@
         "SetRGB"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint8_t"
       ],

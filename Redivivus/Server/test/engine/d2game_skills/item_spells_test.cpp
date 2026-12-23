@@ -13,13 +13,13 @@ namespace SkItem = D2Game::SKILLS::SkillItem;
 
 namespace {
 
-void SetStat(D2UnitStrc * pUnit, eD2UnitStat eStat, int32_t nValue) {
+void SetStat(UNIT * pUnit, eD2UnitStat eStat, int32_t nValue) {
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, eStat, nValue, 0);
 }
 
 // A potion or scroll of szCode, used by the player on itself.
-BOOL Use(D2UnitStrc * pUnit, const char * szCode, D2UnitStrc * pTarget = nullptr) {
-    D2UnitStrc * pItem = d2game_items::NewItem(szCode);
+BOOL Use(UNIT * pUnit, const char * szCode, UNIT * pTarget = nullptr) {
+    UNIT * pItem = d2game_items::NewItem(szCode);
     REQUIRE(pItem != nullptr);
     const BOOL bResult = SkItem::DispatchItemSpell(Game(), pUnit, pItem, pTarget ? pTarget : pItem, 0, 0);
     d2game_items::FreeItem(pItem);
@@ -28,7 +28,7 @@ BOOL Use(D2UnitStrc * pUnit, const char * szCode, D2UnitStrc * pTarget = nullptr
 
 using UnitKey = std::pair<int, uint32_t>;
 
-int32_t StateStat(D2UnitStrc * pUnit, eD2States eState, eD2UnitStat eStat) {
+int32_t StateStat(UNIT * pUnit, eD2States eState, eD2UnitStat eStat) {
     D2StatListExStrc * pList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, eState);
     return pList ? D2Common::Stats::StatsEx::GetStatByState(pList, eStat) : 0;
 }
@@ -39,7 +39,7 @@ TEST_CASE("skills: rejuvenation potions restore 35 and 100 percent of life and m
     SKILLS_TEST_REQUIRE_WORLD();
     FieldPlayer tPlayer(0, "SkillPotion");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.Unit();
+    UNIT * pUnit = tPlayer.Unit();
     const int32_t nMaxHp = Stat(pUnit, UNITSTAT_maxhp);
     const int32_t nMaxMana = Stat(pUnit, UNITSTAT_maxmana);
     REQUIRE(nMaxMana > 0);
@@ -59,7 +59,7 @@ TEST_CASE("skills: healing and mana potions regenerate over their length under t
     SKILLS_TEST_REQUIRE_WORLD();
     FieldPlayer tPlayer(0, "SkillPotion");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.Unit();
+    UNIT * pUnit = tPlayer.Unit();
     // misc.txt hp1: pSpell 3 (ItemApplyConsumableEffects), state healthpot, len 192, hpregen 30;
     // mp1: state manapot, len 128, manarecovery 20. The over-time stat goes on a list under the state
     // (value << 8, spread over the length), not onto the unit at once.
@@ -87,7 +87,7 @@ TEST_CASE("skills: antidote, thawing and stamina potions grant their resist and 
     SKILLS_TEST_REQUIRE_WORLD();
     FieldPlayer tPlayer(0, "SkillPotion");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.Unit();
+    UNIT * pUnit = tPlayer.Unit();
     // misc.txt yps: pSpell 6 (ItemRefreshBuffStates), state antidote, cstate1 poison, len 750,
     // poisonresist 50, maxpoisonresist 10.
     D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_poison, 1);
@@ -116,7 +116,7 @@ TEST_CASE("skills: a town portal scroll in the field opens a portal at the playe
     FieldPlayer tPlayer(0, "SkillPortal");
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.Unit();
+    UNIT * pUnit = tPlayer.Unit();
     const std::set<std::pair<int, uint32_t>> tBefore = d2game_units::AllUnits();
     // misc.txt tsc: pSpell 2 (TownPortalScrollSpell): out of town it spawns object 0x3b (TownPortal) at
     // the player and links it to its twin in the act's town.
@@ -126,7 +126,7 @@ TEST_CASE("skills: a town portal scroll in the field opens a portal at the playe
         if (k.first != UNIT_OBJECT || tBefore.count(k)) {
             continue;
         }
-        D2UnitStrc * pObject = D2Game::UNIT::SUnit::FindUnitFromTable(Game(), UNIT_OBJECT, k.second);
+        UNIT * pObject = D2Game::UNIT::SUnit::FindUnitFromTable(Game(), UNIT_OBJECT, k.second);
         REQUIRE(pObject != nullptr);
         nPortals += pObject->nClassId == 0x3b ? 1 : 0;
     }
@@ -141,9 +141,9 @@ TEST_CASE("skills: a town portal scroll does nothing in town or for a monster") 
     d2game_units::UnitScope tScope;
     const std::set<std::pair<int, uint32_t>> tBefore = d2game_units::AllUnits();
     CHECK_FALSE(Use(tTown.pUnit, "tsc"));
-    D2UnitStrc * pMonster = d2game_units::GetWorld() ? SpawnNear(tTown.pUnit, 0, 2, 0) : nullptr;
+    UNIT * pMonster = d2game_units::GetWorld() ? SpawnNear(tTown.pUnit, 0, 2, 0) : nullptr;
     if (pMonster) {
-        D2UnitStrc * pScroll = d2game_items::NewItem("tsc");
+        UNIT * pScroll = d2game_items::NewItem("tsc");
         REQUIRE(pScroll != nullptr);
         CHECK_FALSE(SkItem::TownPortalScrollSpell(Game(), pMonster, pScroll, nullptr, 0, 0, 0));
         d2game_items::FreeItem(pScroll);
@@ -159,7 +159,7 @@ TEST_CASE("skills: an identify scroll identifies an unidentified item the player
     SKILLS_TEST_REQUIRE_WORLD();
     d2game_items::Hero tHero(0, "skillid");
     REQUIRE(tHero.pPlayer != nullptr);
-    D2UnitStrc * pItem = d2game_items::GiveItem(tHero.pPlayer, "hax", 0, 0, true, QUALITY_MAGIC);
+    UNIT * pItem = d2game_items::GiveItem(tHero.pPlayer, "hax", 0, 0, true, QUALITY_MAGIC);
     REQUIRE(pItem != nullptr);
     D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEMFLAG_IDENTIFIED, 0);
     REQUIRE_FALSE(D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_IDENTIFIED, 0, (char *)__FILE__));
@@ -167,7 +167,7 @@ TEST_CASE("skills: an identify scroll identifies an unidentified item the player
     // (ItemSpellInitUseStackable: the scroll goes to the cursor) and returns 0; the click on the target
     // then runs IdentifyScrollSpell, which identifies an unidentified item in the user's inventory and
     // refuses an identified one.
-    D2UnitStrc * pScroll = d2game_items::NewItem("isc");
+    UNIT * pScroll = d2game_items::NewItem("isc");
     REQUIRE(pScroll != nullptr);
     CHECK(SkItem::IdentifyScrollSpell(Game(), tHero.pPlayer, pScroll, pItem, 0, 0, (eD2Skills)0));
     CHECK(D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_IDENTIFIED, 0, (char *)__FILE__));
@@ -179,14 +179,14 @@ TEST_CASE("skills: the plain consumable spell adds a potion's stats flat, withou
     SKILLS_TEST_REQUIRE_WORLD();
     FieldPlayer tPlayer(0, "SkillPotion");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.Unit();
+    UNIT * pUnit = tPlayer.Unit();
     SetStat(pUnit, UNITSTAT_maxhp, 1000 << 8);
     SetStat(pUnit, UNITSTAT_maxmana, 1000 << 8);
     SetStat(pUnit, UNITSTAT_hitpoints, 100 << 8);
     SetStat(pUnit, UNITSTAT_mana, 100 << 8);
     // ItemApplyConsumableEffectsSimple (mac 0025b6ab) on misc.txt rvs (hitpoints 35, mana 35, no
     // len): each value shifted by its itemstatcost ValShift (8 for both) and added at once.
-    D2UnitStrc * pItem = d2game_items::NewItem("rvs");
+    UNIT * pItem = d2game_items::NewItem("rvs");
     REQUIRE(pItem != nullptr);
     CHECK(SkItem::ItemApplyConsumableEffectsSimple(Game(), pUnit, pItem, pItem, 0, 0, (eD2Skills)0));
     CHECK(Stat(pUnit, UNITSTAT_hitpoints) == (135 << 8));

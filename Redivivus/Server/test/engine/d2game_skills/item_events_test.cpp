@@ -28,7 +28,7 @@ constexpr int kSkeleton = 0;   // skeleton1
 constexpr uint32_t kEventAttack = 0;
 constexpr uint32_t kEventRanged = 6;  // the handlers' "ranged hit" event number
 
-void SetStat(D2UnitStrc * pUnit, eD2UnitStat eStat, int32_t nValue, uint16_t nLayer = 0) {
+void SetStat(UNIT * pUnit, eD2UnitStat eStat, int32_t nValue, uint16_t nLayer = 0) {
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, eStat, nValue, nLayer);
 }
 
@@ -47,17 +47,17 @@ D2DamageStrc NoDamage() {
 struct Duel {
     FieldPlayer tPlayer;
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pTarget = nullptr;
+    UNIT * pTarget = nullptr;
     explicit Duel(int nTargetClass) : tPlayer(0, "SkillEvents") {
         if (tPlayer.Ok()) {
             pTarget = SpawnNear(tPlayer.Unit(), nTargetClass, 3, 0);
         }
     }
-    D2UnitStrc * Attacker() const { return tPlayer.Unit(); }
+    UNIT * Attacker() const { return tPlayer.Unit(); }
     bool Ok() const { return tPlayer.Ok() && pTarget != nullptr; }
 };
 
-D2StatListExStrc * StateList(D2UnitStrc * pUnit, eD2States eState) {
+D2StatListExStrc * StateList(UNIT * pUnit, eD2States eState) {
     return D2Common::Stats::StatsEx::GetStatsByState(pUnit, eState);
 }
 
@@ -97,7 +97,7 @@ TEST_CASE("skills: crushing blow takes a tenth of a player's life") {
     FieldPlayer tVictim(4, "SkillVictim");
     REQUIRE(tVictim.Ok());
     SetStat(t.pTarget, UNITSTAT_item_crushingblow, 100);
-    D2UnitStrc * pVictim = tVictim.Unit();
+    UNIT * pVictim = tVictim.Unit();
     const int32_t nHp = Stat(pVictim, UNITSTAT_hitpoints);
     const int32_t nResist = Stat(pVictim, UNITSTAT_damageresist);
     // ItemEventCrushingBlow: divisor 10 for a player target.
@@ -165,7 +165,7 @@ TEST_CASE("skills: slow target caps the slow by target kind and slows walk, atta
         REQUIRE(t.Ok());
         FieldPlayer tVictim(2, "SkillVictim");
         REQUIRE(tVictim.Ok());
-        D2UnitStrc * pTarget = nClass < 0 ? tVictim.Unit() : SpawnNear(t.Attacker(), nClass, 2, 2);
+        UNIT * pTarget = nClass < 0 ? tVictim.Unit() : SpawnNear(t.Attacker(), nClass, 2, 2);
         REQUIRE(pTarget != nullptr);
         const int nCap = nClass < 0 ? 50 : 90;
         SetStat(t.Attacker(), UNITSTAT_item_slow, 100);
@@ -203,7 +203,7 @@ TEST_CASE("skills: the attacker-takes-damage events deal their stat in full to a
     // << 8 as one hit of that kind. The quill rat resists none of them in normal difficulty; it is
     // given life enough to take the hit.
     struct Row {
-        BOOL(__fastcall * pfn)(::SGAMEDATA *, uint32_t, D2UnitStrc *, D2UnitStrc *, D2DamageStrc *, uint32_t, int32_t);
+        BOOL(__fastcall * pfn)(::SGAMEDATA *, uint32_t, UNIT *, UNIT *, D2DamageStrc *, uint32_t, int32_t);
         eD2UnitStat eStat;
     };
     const Row aRows[] = {
@@ -236,7 +236,7 @@ TEST_CASE("skills: damage to mana returns its share of the hit as mana, up to th
     SKILLS_TEST_REQUIRE_WORLD();
     Duel t(kQuillRat);
     REQUIRE(t.Ok());
-    D2UnitStrc * pUnit = t.Attacker();
+    UNIT * pUnit = t.Attacker();
     SetStat(pUnit, UNITSTAT_item_damagetomana, 50);
     const int32_t nMax = Stat(pUnit, UNITSTAT_maxmana);
     REQUIRE(nMax > (4 << 8));
@@ -258,7 +258,7 @@ TEST_CASE("skills: mana and life after a kill add the stat's points, demon kills
     SKILLS_TEST_REQUIRE_WORLD();
     Duel t(kQuillRat);
     REQUIRE(t.Ok());
-    D2UnitStrc * pUnit = t.Attacker();
+    UNIT * pUnit = t.Attacker();
     // ItemEventReplenishManaFlat / LifeFlat (mac 0025a009, 0025a0d4): current + (stat << 8), capped.
     SetStat(pUnit, UNITSTAT_item_manaafterkill, 3);
     SetStat(pUnit, UNITSTAT_mana, 1 << 8);
@@ -272,7 +272,7 @@ TEST_CASE("skills: mana and life after a kill add the stat's points, demon kills
     SetStat(pUnit, UNITSTAT_item_healafterdemonkill, 7);
     CHECK_FALSE(SkItem::ItemEventLifeDrainDemon(Game(), kEventAttack, pUnit, t.pTarget, nullptr, StatArg(UNITSTAT_item_healafterdemonkill), 0));
     CHECK(Stat(pUnit, UNITSTAT_hitpoints) == (15 << 8));
-    D2UnitStrc * pFallen = SpawnNear(pUnit, kFallen, 2, 2);
+    UNIT * pFallen = SpawnNear(pUnit, kFallen, 2, 2);
     REQUIRE(pFallen != nullptr);
     CHECK(SkItem::ItemEventLifeDrainDemon(Game(), kEventAttack, pUnit, pFallen, nullptr, StatArg(UNITSTAT_item_healafterdemonkill), 0));
     CHECK(Stat(pUnit, UNITSTAT_hitpoints) == (22 << 8));
@@ -332,7 +332,7 @@ TEST_CASE("skills: cast on attack, on striking and on death fire their skill at 
     // The layer of a skill-proc stat: skill << nChargedSkillLevelBits | level.
     const uint16_t nLayer = (uint16_t)((SKILL_FireBolt << pTables->nChargedSkillLevelBits) | 3);
     struct Row {
-        BOOL(__fastcall * pfn)(::SGAMEDATA *, uint32_t, D2UnitStrc *, D2UnitStrc *, D2DamageStrc *, uint32_t, int32_t);
+        BOOL(__fastcall * pfn)(::SGAMEDATA *, uint32_t, UNIT *, UNIT *, D2DamageStrc *, uint32_t, int32_t);
         eD2UnitStat eStat;
         uint16_t wResultFlags;  // ItemEventSkillOnGetHit fires only on a hit (result flag 4)
         int nHitFlags;          // ItemEventCastOnAttack only on an attack swing (hit flag 0x20) or none
@@ -379,7 +379,7 @@ TEST_CASE("skills: the skill-damage item events hit with the skill's damage and 
     tHit.dwPhysDamage = 1 << 8;
     CHECK(SkItem::ItemEventApplyFreezeDamage(Game(), kEventAttack, t.Attacker(), t.pTarget, &tHit, SKILL_GlacialSpike, 5));
     CHECK(SkItem::ItemEventApplyFreezeDamage(Game(), kEventAttack, t.Attacker(), t.pTarget, nullptr, SKILL_GlacialSpike, 5));
-    D2UnitStrc * pAxe = DropNear(t.Attacker(), "hax", 1, 1);
+    UNIT * pAxe = DropNear(t.Attacker(), "hax", 1, 1);
     REQUIRE(pAxe != nullptr);
     CHECK_FALSE(SkItem::ItemEventApplyFreezeDamage(Game(), kEventAttack, t.Attacker(), pAxe, nullptr, SKILL_GlacialSpike, 5));
     CHECK_FALSE(SkItem::ItemEventApplyHitDamage(Game(), kEventAttack, t.Attacker(), pAxe, nullptr, SKILL_FireBolt, 5));
@@ -390,8 +390,8 @@ TEST_CASE("skills: reanimate raises a monster of the stat's class from the corps
     FieldPlayer tPlayer(2, "SkillReanimate");
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.Unit();
-    D2UnitStrc * pCorpse = SpawnCorpse(pUnit, pUnit, kQuillRat, 3, 0);
+    UNIT * pUnit = tPlayer.Unit();
+    UNIT * pCorpse = SpawnCorpse(pUnit, pUnit, kQuillRat, 3, 0);
     REQUIRE(pCorpse != nullptr);
     // item_reanimate (stat 155): value the chance, layer the monstats row it raises (fallen1).
     SetStat(pUnit, UNITSTAT_item_reanimate, 100, kFallen);
@@ -404,8 +404,8 @@ TEST_CASE("skills: reanimate raises a monster of the stat's class from the corps
     // the corpse is spent.
     const std::set<std::pair<int, uint32_t>> tBefore = d2game_units::AllUnits();
     CHECK(SkItem::ReanimateMonsterCallback(Game(), 0, pCorpse, nullptr, nullptr, kFallen, (int32_t)pUnit->dwId));
-    D2UnitStrc * pRaised = nullptr;
-    for (D2UnitStrc * p : d2game_units::UnitsOfType(UNIT_MONSTER)) {
+    UNIT * pRaised = nullptr;
+    for (UNIT * p : d2game_units::UnitsOfType(UNIT_MONSTER)) {
         if (!tBefore.count(std::make_pair((int)UNIT_MONSTER, p->dwId))) {
             pRaised = p;
         }
@@ -454,19 +454,19 @@ TEST_CASE("skills: Chilling Armor answers a retaliable missile with a bolt at th
     constexpr int kChillingArmor = 60;
     const int nBolt = SkillTxt(kChillingArmor)->srvmissile[1];
     REQUIRE(nBolt >= 0);
-    D2UnitStrc * pIncoming = Shoot(nRetaliable);
+    UNIT * pIncoming = Shoot(nRetaliable);
     REQUIRE(pIncoming != nullptr);
     // The bolt is skills.txt Chilling Armor srvmissilea, launched from the armoured player.
     const std::set<std::pair<int, uint32_t>> tBefore = d2game_units::AllUnits();
     CHECK(SkItem::ItemEventLaunchMissileOnOwner(Game(), 0, t.Attacker(), pIncoming, nullptr, (eD2Skills)kChillingArmor, 5));
     int nBolts = 0;
-    for (D2UnitStrc * p : d2game_units::UnitsOfType(UNIT_MISSILE)) {
+    for (UNIT * p : d2game_units::UnitsOfType(UNIT_MISSILE)) {
         if (!tBefore.count(std::make_pair((int)UNIT_MISSILE, p->dwId)) && (int)p->nClassId == nBolt) {
             nBolts++;
         }
     }
     CHECK(nBolts == 1);
-    D2UnitStrc * pPlain = Shoot(nOther);
+    UNIT * pPlain = Shoot(nOther);
     REQUIRE(pPlain != nullptr);
     CHECK_FALSE(SkItem::ItemEventLaunchMissileOnOwner(Game(), 0, t.Attacker(), pPlain, nullptr, (eD2Skills)kChillingArmor, 5));
 }

@@ -88,7 +88,7 @@ static BOOL __stdcall sCheckWarpSpawnCoords(ROOM * pRoom, ::SGAMEDATA * pGame, i
 // 1.14d mac: 001de05c
 BOOL __fastcall FindRandomPositionForMonster(::SGAMEDATA * pGame, ROOM * pRoom, D2RoomCoordListStrc * pCoordList, uint32_t nClassId, int * pX, int * pY, int32_t bCheckWarpDistance) {
     int32_t nGridIdx;
-    D2UnitStrc* pSpawnedUnit;
+    ::UNIT* pSpawnedUnit;
     uint32_t nRand;
     D2SeedStrc* pRoomSeed;
     int nRoomHeight;
@@ -167,7 +167,7 @@ BOOL __stdcall SpawnMonsterGroupAtRandom(::SGAMEDATA * pGame, ROOM * pRoom, D2Ro
       int* pOffset = pnGroupLayout;
       BOOL bPlaced = TRUE;
       for (int i = 0; i < nGroupSize; i++) {
-        D2UnitStrc* pMonster;
+        ::UNIT* pMonster;
         if (bUseCoordList) {
           if (D2Common::DUNGEON::Dungeon::GetGridIndex(pRoom, pOffset[0] + nBaseX, pOffset[1]) != nCoordListIdx) {
             bPlaced = FALSE;
@@ -198,7 +198,7 @@ BOOL __stdcall SpawnMonsterGroupAtRandom(::SGAMEDATA * pGame, ROOM * pRoom, D2Ro
 }
 
 // Spawns a monster of nClassId at a random valid position in pRoom/pCoordList, then spawns a random number of minions around it (count drawn from [byGroupSizeMin-1, byGroupSizeMax-1]). Also places an object (0x232) near the boss if it has the ObjCol flag and ValidateClassId returns 0x210. Returns the spawned boss unit, or NULL if no position found or params are invalid.
-static D2UnitStrc * __stdcall sSpawnMonsterWithMinions(::SGAMEDATA * pGame, ROOM * pRoom, D2RoomCoordListStrc * pCoordList, uint8_t byGroupSizeMin, uint8_t byGroupSizeMax, uint32_t nClassId) {
+static ::UNIT * __stdcall sSpawnMonsterWithMinions(::SGAMEDATA * pGame, ROOM * pRoom, D2RoomCoordListStrc * pCoordList, uint8_t byGroupSizeMin, uint8_t byGroupSizeMax, uint32_t nClassId) {
     BOOL bFoundPos;
     int32_t bHasObjColFlag;
     uint32_t nMinionCount;
@@ -208,7 +208,7 @@ static D2UnitStrc * __stdcall sSpawnMonsterWithMinions(::SGAMEDATA * pGame, ROOM
     bool bActive;
     int32_t nObjClassId;
     if (byGroupSizeMin && byGroupSizeMax && byGroupSizeMax >= byGroupSizeMin) {
-      D2UnitStrc* pUnit;
+      ::UNIT* pUnit;
       bFoundPos = FindRandomPositionForMonster(pGame, pRoom, pCoordList, nClassId, &nFoundX, &nFoundY, 1);
       if (!bFoundPos) {
         return nullptr;
@@ -243,9 +243,9 @@ static D2UnitStrc * __stdcall sSpawnMonsterWithMinions(::SGAMEDATA * pGame, ROOM
     return nullptr;
 }
 
-static D2UnitStrc * __stdcall sSpawnMonsterGroup(::SGAMEDATA * pGame, ROOM * pRoom, int32_t nClassId, int32_t nX, int32_t nY) {
+static ::UNIT * __stdcall sSpawnMonsterGroup(::SGAMEDATA * pGame, ROOM * pRoom, int32_t nClassId, int32_t nX, int32_t nY) {
     D2MonStatsTxt* pMonStatLine;
-    D2UnitStrc* pUnit;
+    ::UNIT* pUnit;
     uint32_t nMinionCount;
     int32_t nMinionIdx;
     if (nClassId < 0 || nClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
@@ -295,7 +295,7 @@ static BOOL __stdcall sSpawnMonsterFormation(::SGAMEDATA * pGame, ROOM * pRoom, 
 }
 
 // 1.14d mac: 001df0a4
-static void __stdcall sSetMinionsForBoss(D2RoomCoordListStrc * pRoomCoordList, int32_t nMinionClassId, ::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+static void __stdcall sSetMinionsForBoss(D2RoomCoordListStrc * pRoomCoordList, int32_t nMinionClassId, ::SGAMEDATA * pGame, ::UNIT * pUnit) {
     uint32_t _bIsBossType;
     bool bIsBossType;
     _bIsBossType = CheckMonsterType(pUnit, 4);
@@ -311,7 +311,7 @@ static void __stdcall sSetMinionsForBoss(D2RoomCoordListStrc * pRoomCoordList, i
 
     int32_t nLeft = nMinionCount;
     do {
-      D2UnitStrc* pMinion;
+      ::UNIT* pMinion;
       pMinion = Monster::Create::SpawnMonsterAtCoordList(pGame, pRoomCoordList, pUnit, nMinionClassId, eD2MonsterAnimMode_ns::Neutral, 4, 0);
       if (pMinion) {
         AddUniqueModifier(pGame, pMinion, '\x10');
@@ -322,7 +322,7 @@ static void __stdcall sSetMinionsForBoss(D2RoomCoordListStrc * pRoomCoordList, i
 }
 
 static uint32_t __stdcall sSpawnUniquePackInRoom(ROOM * pRoom, ::SGAMEDATA * pGame, D2RoomCoordListStrc * pCoordList, uint32_t nClassId) {
-    D2UnitStrc* pUnit = SpawnUniquePack(pGame, pRoom, pCoordList, nClassId, 1, 0, 0, 1);
+    ::UNIT* pUnit = SpawnUniquePack(pGame, pRoom, pCoordList, nClassId, 1, 0, 0, 1);
     if (!pUnit) {
       return 0;
     }
@@ -403,8 +403,8 @@ static BOOL sCanRetrySpawn(int32_t nClassId) {
     return 1;
 }
 
-// Spawns a monster at (nX, nY) and, for monsters with the objCol flag set, also creates a paired collision object (object class 0x23b or 0x23c depending on class). Handles the special case of class 0x1b2 (Rescue quest monster): offsets X by -1 and forces Dead mode if the RescueOnMountArreat quest is incomplete. Skips critter-type monsters entirely. Returns the spawned D2UnitStrc or NULL on failure.
-static D2UnitStrc * __stdcall sSpawnMonsterWithCollisionObj(::SGAMEDATA * pGame, ROOM * pRoom, int32_t nX, int32_t nY, eD2MonsterAnimMode eAnimMode, int32_t nClassId) {
+// Spawns a monster at (nX, nY) and, for monsters with the objCol flag set, also creates a paired collision object (object class 0x23b or 0x23c depending on class). Handles the special case of class 0x1b2 (Rescue quest monster): offsets X by -1 and forces Dead mode if the RescueOnMountArreat quest is incomplete. Skips critter-type monsters entirely. Returns the spawned UNIT or NULL on failure.
+static ::UNIT * __stdcall sSpawnMonsterWithCollisionObj(::SGAMEDATA * pGame, ROOM * pRoom, int32_t nX, int32_t nY, eD2MonsterAnimMode eAnimMode, int32_t nClassId) {
     uint32_t _bRescueQuestDone;
     BOOL _bObjColFlag;
     bool bRescueQuestDone;
@@ -431,7 +431,7 @@ static D2UnitStrc * __stdcall sSpawnMonsterWithCollisionObj(::SGAMEDATA * pGame,
       nSpawnFlags = 8;
     }
 
-    D2UnitStrc* pMonster = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, nX, nY, nClassId, eAnimMode, -1, nSpawnFlags);
+    ::UNIT* pMonster = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, nX, nY, nClassId, eAnimMode, -1, nSpawnFlags);
     if (!pMonster) {
       _bObjColFlag = sCanRetrySpawn(nClassId);
       if (!_bObjColFlag) {
@@ -463,7 +463,7 @@ static D2UnitStrc * __stdcall sSpawnMonsterWithCollisionObj(::SGAMEDATA * pGame,
     return pMonster;
 }
 
-// High-level monster-spawn dispatcher resolving a presets/level "monster code" (nMonCode) into one or more actual monster spawns. If nMonCode indexes past MonStats it is treated as a unique-monster or super-unique index (SpawnUniqueMonster). For a plain monster id it applies quest/difficulty class overrides (e.g. Bloody Foothills siege/Nihlathak cases, classIds 0x1F2/0x205/0x1C5/0x211) then spawns via sSpawnMonsterWithCollisionObj. For special preset codes it switches: code 2 = roll+spawn a random unique pack for the room's monster region; 3 = champion boss with minions; 4/5/8 = fixed classIds; 10/0xB = swamp/sewer critter by area+difficulty; 0x18/0x1A = act-boss minion groups (normal only); 0x11..0x20 = scripted named/boss spawns (with resurrect/event handling for classIds 0x1B6 etc, setting UNITFLAG_ISRESURRECT). Returns the spawned D2UnitStrc* (or null for group/pack codes and on failure).
+// High-level monster-spawn dispatcher resolving a presets/level "monster code" (nMonCode) into one or more actual monster spawns. If nMonCode indexes past MonStats it is treated as a unique-monster or super-unique index (SpawnUniqueMonster). For a plain monster id it applies quest/difficulty class overrides (e.g. Bloody Foothills siege/Nihlathak cases, classIds 0x1F2/0x205/0x1C5/0x211) then spawns via sSpawnMonsterWithCollisionObj. For special preset codes it switches: code 2 = roll+spawn a random unique pack for the room's monster region; 3 = champion boss with minions; 4/5/8 = fixed classIds; 10/0xB = swamp/sewer critter by area+difficulty; 0x18/0x1A = act-boss minion groups (normal only); 0x11..0x20 = scripted named/boss spawns (with resurrect/event handling for classIds 0x1B6 etc, setting UNITFLAG_ISRESURRECT). Returns the spawned UNIT* (or null for group/pack codes and on failure).
 // 1.14d mac: 001de3b6
 // SPAWN_SanitizeClassId: a monstats class id, or -1 when it is out of range; inlined into its callers.
 static inline int SPAWN_SanitizeClassId(int nClassId) {
@@ -474,12 +474,12 @@ static inline int SPAWN_SanitizeClassId(int nClassId) {
     return nClassId;
 }
 
-D2UnitStrc * __fastcall SpawnMonster(::SGAMEDATA * pGame, ROOM * pRoom, int32_t nMonCode, int32_t nX, int32_t nY, int32_t nAnimMode) {
+::UNIT * __fastcall SpawnMonster(::SGAMEDATA * pGame, ROOM * pRoom, int32_t nMonCode, int32_t nX, int32_t nY, int32_t nAnimMode) {
     if (nMonCode < 0) {
       return nullptr;
     }
 
-    D2UnitStrc* pMonster = nullptr;
+    ::UNIT* pMonster = nullptr;
     BOOL bMonStatsId = TRUE;
     if (nMonCode >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
       nMonCode -= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
@@ -775,7 +775,7 @@ void __fastcall SpawnRoomMonsters(::SGAMEDATA * pGame, ROOM * pRoom) {
               switch (nSpawnType) {
                 case 0: {
                   const int nUniqueClassId = SKILLS::SkillItem::MonRegionRollRandomMonsterType(pGame, pMonsterRegion, pRoom, &pMonStatLine, 0, 1);
-                  D2UnitStrc* pBoss = SpawnUniquePack(pGame, pRoom, pCoordList, nUniqueClassId, 1, 0, 0, 1);
+                  ::UNIT* pBoss = SpawnUniquePack(pGame, pRoom, pCoordList, nUniqueClassId, 1, 0, 0, 1);
                   if (pBoss) {
                     sSetMinionsForBoss(pCoordList, nUniqueClassId, pGame, pBoss);
                     bSpawned = TRUE;
@@ -856,7 +856,7 @@ static void __stdcall sInitWanderingMonsterRegion(D2MonsterRegionStrc * pMonster
       return;
     }
 
-    D2UnitStrc* pUnit = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, nX, nY, nWanderingClassId, eD2MonsterAnimMode_ns::Neutral, -1, 0);
+    ::UNIT* pUnit = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, nX, nY, nWanderingClassId, eD2MonsterAnimMode_ns::Neutral, -1, 0);
     if (!pUnit) {
       return;
     }

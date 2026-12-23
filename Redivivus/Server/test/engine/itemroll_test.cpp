@@ -67,8 +67,8 @@ struct FloorGrid {
 struct ItemFixture {
     ::SGAMEDATA * pGame = nullptr;
     ROOM * pRoom = nullptr;
-    D2UnitStrc * pVictim = nullptr;
-    D2UnitStrc * pAttacker = nullptr;
+    UNIT * pVictim = nullptr;
+    UNIT * pAttacker = nullptr;
     int nX = 0;
     int nY = 0;
     std::vector<FloorGrid> aFloor;
@@ -183,7 +183,7 @@ std::string Code(int nClassId) {
 
 // The item's own stats, sorted by (stat, layer): the save writes the same list, this is it
 // readable.
-std::string StatDigest(D2UnitStrc * pItem) {
+std::string StatDigest(UNIT * pItem) {
     std::string s;
     if (!pItem->pStatsEx) {
         return s;
@@ -217,7 +217,7 @@ struct ItemProbe {
 };
 std::vector<ItemProbe> * gpProbe = nullptr;
 
-void ProbeItem(const std::string & sLine, D2UnitStrc * pItem) {
+void ProbeItem(const std::string & sLine, UNIT * pItem) {
     ItemProbe t;
     t.sLine = sLine;
     t.bIndestructibleStat = D2Common::Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_item_indesctructible, 0) > 0;
@@ -242,7 +242,7 @@ void ProbeItem(const std::string & sLine, D2UnitStrc * pItem) {
     gpProbe->push_back(t);
 }
 
-std::string ItemLine(const std::string & sKey, D2UnitStrc * pItem) {
+std::string ItemLine(const std::string & sKey, UNIT * pItem) {
     if (!pItem) {
         return sKey + " none";
     }
@@ -266,7 +266,7 @@ std::string ItemLine(const std::string & sKey, D2UnitStrc * pItem) {
     return sLine;
 }
 
-void FreeItem(D2UnitStrc * pItem) {
+void FreeItem(UNIT * pItem) {
     if (pItem) {
         D2Game::UNIT::SUnit::FreeServerUnit(gEngine.pGame, pItem);
     }
@@ -691,7 +691,7 @@ void RunCase(const ItemCase & c, std::vector<std::string> & lines) {
     switch (c.eKind) {
         case ItemCase::kTemplate: {
             ResetGameRolls(c.nGameSeed, 0);
-            D2UnitStrc * pItem = Drop::CreateFromTemplate(nullptr, c.nClassId, gEngine.pGame, 0,
+            UNIT * pItem = Drop::CreateFromTemplate(nullptr, c.nClassId, gEngine.pGame, 0,
                 (eD2ItemQuality)c.nQuality, FALSE, FALSE, c.nLevel, 1, (int32_t)c.nInitSeed, (int32_t)c.nModSeed);
             lines.push_back(ItemLine(c.sKey, pItem));
             FreeItem(pItem);
@@ -713,7 +713,7 @@ void RunCase(const ItemCase & c, std::vector<std::string> & lines) {
             tCtx.nItemLevel = c.nLevel;
             tCtx.nFlags = (eD2ItemFlag)c.nCtxFlags;
             tCtx.neD2ItemFlag = (eD2ItemFlag)c.nCtxItemFlags;
-            D2UnitStrc * pItem = Drop::CreateItemInstance(gEngine.pGame, &tCtx, 0);
+            UNIT * pItem = Drop::CreateItemInstance(gEngine.pGame, &tCtx, 0);
             lines.push_back(ItemLine(c.sKey, pItem));
             FreeItem(pItem);
             break;
@@ -723,7 +723,7 @@ void RunCase(const ItemCase & c, std::vector<std::string> & lines) {
             D2Game::GAME::Server::SetStat(gEngine.pVictim, UNITSTAT_level, c.nLevel);
             D2Game::GAME::Server::SetStat(gEngine.pAttacker, UNITSTAT_item_magicbonus, c.nMagicFind);
             D2Common::Seed::InitSeedParam666(&gEngine.pVictim->sSeed, (int32_t)c.nVictimSeed);
-            D2UnitStrc * aDrops[16] = {};
+            UNIT * aDrops[16] = {};
             int nDrops = 0;
             Drop::RollItemAndGetTreasureClass(gEngine.pGame, gEngine.pVictim, gEngine.pAttacker, c.nTC,
                 QUALITY_INVALID, c.nLevel, FALSE, aDrops, &nDrops, 16);
@@ -833,7 +833,7 @@ TEST_CASE("item: a magic item from fixed seeds has the same affixes") {
     std::string sFirst;
     for (int nPass = 0; nPass < 2; nPass++) {
         ResetGameRolls(7, 0);
-        D2UnitStrc * pItem = Drop::CreateFromTemplate(nullptr, nRing, gEngine.pGame, 0, QUALITY_MAGIC, FALSE, FALSE,
+        UNIT * pItem = Drop::CreateFromTemplate(nullptr, nRing, gEngine.pGame, 0, QUALITY_MAGIC, FALSE, FALSE,
             60, 1, 0x1234, 0x5678);
         REQUIRE(pItem != nullptr);
         CHECK(CItems::GetItemQuality(pItem) == QUALITY_MAGIC);
@@ -859,7 +859,7 @@ TEST_CASE("item: the save bitstream reads back to the same item") {
             const int32_t nClassId = D2Common::DATATBLS::ItemTbls::ItemsConvertItemCodeToItemClassId(nTag);
             REQUIRE(nClassId >= 0);
             ResetGameRolls(MixSeed(0x5a, ++nCase), 0);
-            D2UnitStrc * pItem = Drop::CreateFromTemplate(nullptr, nClassId, gEngine.pGame, 0, (eD2ItemQuality)nQuality,
+            UNIT * pItem = Drop::CreateFromTemplate(nullptr, nClassId, gEngine.pGame, 0, (eD2ItemQuality)nQuality,
                 FALSE, FALSE, 70, 1, (int32_t)MixSeed(1, nCase), (int32_t)MixSeed(2, nCase));
             REQUIRE(pItem != nullptr);
             // A loaded item is not new (ITEMSCreateEx clears the flag): neither is this one.
@@ -872,7 +872,7 @@ TEST_CASE("item: the save bitstream reads back to the same item") {
             memset(&tDetails, 0, sizeof(tDetails));
             CItems::ExtractItemDetails(aBits, (size_t)nBytes, 1, &tDetails);
             int nConsumed = 0;
-            D2UnitStrc * pCopy = Drop::ITEMSCreateEx(gEngine.pGame, nullptr, aBits, (size_t)nBytes, 1, &tDetails,
+            UNIT * pCopy = Drop::ITEMSCreateEx(gEngine.pGame, nullptr, aBits, (size_t)nBytes, 1, &tDetails,
                 &nConsumed, 0x60);
             REQUIRE(pCopy != nullptr);
             CHECK(nConsumed == nBytes);
@@ -1135,7 +1135,7 @@ Libd2Item FromLibd2(const D2ItemDrop & d) {
     return t;
 }
 
-Libd2Item FromTree(D2UnitStrc * pItem) {
+Libd2Item FromTree(UNIT * pItem) {
     Libd2Item t;
     t.sCode = Code(pItem->nClassId);
     const bool bGold = t.sCode == "gld";
@@ -1226,7 +1226,7 @@ TEST_CASE("libd2: the clean-room item port rolls the drops this tree rolls" * do
                     D2Game::GAME::Server::SetStat(gEngine.pVictim, UNITSTAT_level, nLevel);
                     D2Game::GAME::Server::SetStat(gEngine.pAttacker, UNITSTAT_item_magicbonus, nMagicFind);
                     D2Common::Seed::InitSeedParam666(&gEngine.pVictim->sSeed, (int32_t)nSeed);
-                    D2UnitStrc * aDrops[16] = {};
+                    UNIT * aDrops[16] = {};
                     int nDrops = 0;
                     Drop::RollItemAndGetTreasureClass(gEngine.pGame, gEngine.pVictim, gEngine.pAttacker, nTC,
                         QUALITY_INVALID, nLevel, FALSE, aDrops, &nDrops, 16);

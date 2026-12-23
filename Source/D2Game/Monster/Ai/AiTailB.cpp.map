@@ -25,7 +25,7 @@
       ],
       "usedTypes": [
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eCollisionFlags",
         "eD2CollisionShapeType",
@@ -71,7 +71,7 @@
         "SetTargetUnitForDynamicUnit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2UnitType",
         "int32_t"
@@ -121,7 +121,7 @@
         "SetTargetUnitForDynamicUnit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2UnitType"
       ],
@@ -178,7 +178,7 @@
       ],
       "usedTypes": [
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2Skills",
         "eD2UnitFlags",
@@ -257,7 +257,7 @@
         "QueueUseSkillOnTarget"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2Skills",
         "eD2UnitType",
@@ -306,7 +306,7 @@
         "QueueUseSkillOnPoint"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2Skills",
         "eD2UnitType",

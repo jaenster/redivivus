@@ -77,7 +77,7 @@ inline int32_t ClassIdOf(const char * szCode) {
 }
 
 // An item of the class, not placed anywhere (mode 0 as CreateFromTemplate leaves it).
-inline D2UnitStrc * NewItem(const char * szCode, eD2ItemQuality eQuality = QUALITY_NORMAL, int32_t nLevel = 30) {
+inline UNIT * NewItem(const char * szCode, eD2ItemQuality eQuality = QUALITY_NORMAL, int32_t nLevel = 30) {
     Where & w = Town();
     const int32_t nClassId = ClassIdOf(szCode);
     if (!w.pGame || nClassId < 0) {
@@ -86,14 +86,14 @@ inline D2UnitStrc * NewItem(const char * szCode, eD2ItemQuality eQuality = QUALI
     return Drop::CreateFromTemplate(nullptr, nClassId, w.pGame, 0, eQuality, FALSE, FALSE, nLevel, 1, 0x1234, 0x5678);
 }
 
-inline void FreeItem(D2UnitStrc * pItem) {
+inline void FreeItem(UNIT * pItem) {
     if (pItem) {
         SUnit::FreeServerUnit(Town().pGame, pItem);
     }
 }
 
 // A player of the class (0 Amazon .. 6 Assassin) standing in the town room, no client.
-inline D2UnitStrc * NewPlayer(int32_t nClass = 0) {
+inline UNIT * NewPlayer(int32_t nClass = 0) {
     Where & w = Town();
     if (!w.pGame) {
         return nullptr;
@@ -101,7 +101,7 @@ inline D2UnitStrc * NewPlayer(int32_t nClass = 0) {
     return SUnit::CreateUnit(UNIT_PLAYER, nClass, w.nX, w.nY, w.pGame, w.pRoom, 1, 1, 0);
 }
 
-inline void FreePlayer(D2UnitStrc * pPlayer) {
+inline void FreePlayer(UNIT * pPlayer) {
     if (pPlayer) {
         SUnit::FreeServerUnit(Town().pGame, pPlayer);
     }
@@ -112,7 +112,7 @@ inline void FreePlayer(D2UnitStrc * pPlayer) {
 // hands the queued lists back and removes client and player through CleanUpClient.
 struct Hero {
     D2ClientStrc * pClient = nullptr;
-    D2UnitStrc * pPlayer = nullptr;
+    UNIT * pPlayer = nullptr;
     uint32_t nClientId = 0;
 
     explicit Hero(int32_t nClass = 0, const char * szName = "itemhero") {
@@ -166,24 +166,24 @@ inline const D2ItemsTxt * ItemsTxt(const char * szCode) {
     return nClassId < 0 ? nullptr : D2Common::DATATBLS::ItemTbls::ItemsGetLine((uint32_t)nClassId);
 }
 
-inline D2InventoryStrc * InvOf(D2UnitStrc * pUnit) {
+inline D2InventoryStrc * InvOf(UNIT * pUnit) {
     return pUnit ? pUnit->pInventory : nullptr;
 }
 
-inline int ModeOf(D2UnitStrc * pItem) {
+inline int ModeOf(UNIT * pItem) {
     return (int)UnitGetMode(pItem);
 }
 
-inline int GridX(D2UnitStrc * pItem) {
+inline int GridX(UNIT * pItem) {
     return D2Common::Units::GetXPosFromDynamicPathUnit(pItem);
 }
 
-inline int GridY(D2UnitStrc * pItem) {
+inline int GridY(UNIT * pItem) {
     return D2Common::Units::GetYPosFromDynamicPathUnit(pItem);
 }
 
 // Puts the item on the ground of the town room next to the spawn point, as a drop does.
-inline D2UnitStrc * OnGround(D2UnitStrc * pItem, int nDx = 1, int nDy = 1) {
+inline UNIT * OnGround(UNIT * pItem, int nDx = 1, int nDy = 1) {
     Where & w = Town();
     if (pItem) {
         Drop::DropItem(w.pGame, nullptr, pItem, w.pRoom, w.nX + nDx, w.nY + nDy);
@@ -192,12 +192,12 @@ inline D2UnitStrc * OnGround(D2UnitStrc * pItem, int nDx = 1, int nDy = 1) {
 }
 
 // A new item lying next to the spawn point.
-inline D2UnitStrc * GroundItem(const char * szCode, eD2ItemQuality eQuality = QUALITY_NORMAL, int32_t nLevel = 30) {
+inline UNIT * GroundItem(const char * szCode, eD2ItemQuality eQuality = QUALITY_NORMAL, int32_t nLevel = 30) {
     return OnGround(NewItem(szCode, eQuality, nLevel));
 }
 
 // Frees a ground item (or a loose one) as the despawn does: out of the room, then the unit.
-inline void FreeGround(D2UnitStrc * pItem) {
+inline void FreeGround(UNIT * pItem) {
     if (!pItem) {
         return;
     }
@@ -208,7 +208,7 @@ inline void FreeGround(D2UnitStrc * pItem) {
 }
 
 // The player picks the ground item up to the cursor (the 0x16 pick-up handler's server half).
-inline bool PickUp(D2UnitStrc * pPlayer, D2UnitStrc * pItem) {
+inline bool PickUp(UNIT * pPlayer, UNIT * pItem) {
     uint32_t nResult = 0;
     IMode::PickToCursor(Town().pGame, pPlayer, UnitGetId(pItem), &nResult);
     return Inv::INVENTORYGetHandItem(InvOf(pPlayer)) == pItem;
@@ -216,7 +216,7 @@ inline bool PickUp(D2UnitStrc * pPlayer, D2UnitStrc * pItem) {
 
 // The cursor item goes to the page's grid at (x, y) (or the first free cell with bAuto), the page set
 // first as the 0x18 handler (ReceiveItemToInventory) sets it from the packet's buffer id.
-inline bool ToGrid(D2UnitStrc * pPlayer, D2UnitStrc * pItem, int nX, int nY, bool bAuto = false,
+inline bool ToGrid(UNIT * pPlayer, UNIT * pItem, int nX, int nY, bool bAuto = false,
                    eInventoryPage ePage = INVPAGE_INVENTORY) {
     CItems::SetItemDataPage(pItem, ePage);
     return IMode::ItemToInventory((char *)__FILE__, 0, Town().pGame, pPlayer, (int32_t)UnitGetId(pItem), nX, nY,
@@ -224,9 +224,9 @@ inline bool ToGrid(D2UnitStrc * pPlayer, D2UnitStrc * pItem, int nX, int nY, boo
 }
 
 // A new item of the class straight into the player's grid through the cursor; null when it did not fit.
-inline D2UnitStrc * GiveItem(D2UnitStrc * pPlayer, const char * szCode, int nX, int nY, bool bAuto = false,
+inline UNIT * GiveItem(UNIT * pPlayer, const char * szCode, int nX, int nY, bool bAuto = false,
                              eD2ItemQuality eQuality = QUALITY_NORMAL, eInventoryPage ePage = INVPAGE_INVENTORY) {
-    D2UnitStrc * pItem = GroundItem(szCode, eQuality);
+    UNIT * pItem = GroundItem(szCode, eQuality);
     if (!pItem) {
         return nullptr;
     }
@@ -244,9 +244,9 @@ inline D2UnitStrc * GiveItem(D2UnitStrc * pPlayer, const char * szCode, int nX, 
 
 // A new item of the class worn at the body location (picked up, then equipped without the
 // requirement check); null when the slot refused it.
-inline D2UnitStrc * WearItem(D2UnitStrc * pPlayer, const char * szCode, eD2BodyLoc eLoc,
+inline UNIT * WearItem(UNIT * pPlayer, const char * szCode, eD2BodyLoc eLoc,
                              eD2ItemQuality eQuality = QUALITY_NORMAL) {
-    D2UnitStrc * pItem = GroundItem(szCode, eQuality);
+    UNIT * pItem = GroundItem(szCode, eQuality);
     if (!pItem) {
         return nullptr;
     }
@@ -264,9 +264,9 @@ inline D2UnitStrc * WearItem(D2UnitStrc * pPlayer, const char * szCode, eD2BodyL
     return pItem;
 }
 
-inline int CountItems(D2UnitStrc * pPlayer, int32_t nClassId = -1) {
+inline int CountItems(UNIT * pPlayer, int32_t nClassId = -1) {
     int n = 0;
-    for (D2UnitStrc * pItem = Inv::GetFirstItem(InvOf(pPlayer)); pItem; pItem = Inv::GetNextItem(pItem)) {
+    for (UNIT * pItem = Inv::GetFirstItem(InvOf(pPlayer)); pItem; pItem = Inv::GetNextItem(pItem)) {
         if (nClassId < 0 || pItem->nClassId == nClassId) {
             n++;
         }
@@ -274,11 +274,11 @@ inline int CountItems(D2UnitStrc * pPlayer, int32_t nClassId = -1) {
     return n;
 }
 
-inline int32_t Stat(D2UnitStrc * pUnit, eD2UnitStat eStat) {
+inline int32_t Stat(UNIT * pUnit, eD2UnitStat eStat) {
     return D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, eStat, 0);
 }
 
-inline void SetStat(D2UnitStrc * pUnit, eD2UnitStat eStat, int32_t nValue) {
+inline void SetStat(UNIT * pUnit, eD2UnitStat eStat, int32_t nValue) {
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, eStat, nValue, 0);
 }
 

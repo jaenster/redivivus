@@ -33,12 +33,12 @@ TEST_CASE("skills3: an imp rides a siege beast and gets off it alive or dies und
     FieldPlayer tPlayer(4, "SkImpRide");
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.Unit();
+    UNIT * pUnit = tPlayer.Unit();
     ::SGAMEDATA * pGame = Game();
     REQUIRE(d2game_units::MonStats(kImp)->BaseId == kImp);
     REQUIRE(d2game_units::MonStats(kSiegeBeast)->BaseId == kSiegeBeast);
-    D2UnitStrc * pImp = SpawnNear(pUnit, kImp, 4, 0);
-    D2UnitStrc * pBeast = SpawnNear(pUnit, kSiegeBeast, 0, 5);
+    UNIT * pImp = SpawnNear(pUnit, kImp, 4, 0);
+    UNIT * pBeast = SpawnNear(pUnit, kSiegeBeast, 0, 5);
     REQUIRE(pImp != nullptr);
     REQUIRE(pBeast != nullptr);
     // 0x005d18e0 AttachToHost: STATE_attached, owner links both ways, untargetable.
@@ -62,7 +62,7 @@ TEST_CASE("skills3: an imp rides a siege beast and gets off it alive or dies und
     CHECK_FALSE(HasState(pImp, STATE_attached));
     CHECK(UnitIsDead(pImp));
     // A skeleton is no imp: neither call does anything.
-    D2UnitStrc * pSkeleton = SpawnNear(pUnit, 0, -3, 0);
+    UNIT * pSkeleton = SpawnNear(pUnit, 0, -3, 0);
     REQUIRE(pSkeleton != nullptr);
     EMon::AttachToHost(pGame, pSkeleton, pBeast, (eD2Skills)kImpTeleport, 1);
     CHECK_FALSE(HasState(pSkeleton, STATE_attached));
@@ -74,12 +74,12 @@ TEST_CASE("skills3: Impregnate marks a hostile monster pregnant and its death sp
     FieldPlayer tPlayer(4, "SkImpreg");
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.Unit();
+    UNIT * pUnit = tPlayer.Unit();
     ::SGAMEDATA * pGame = Game();
     const int nCaster = MonsterWithSkill(kImpregnate);
     REQUIRE(nCaster >= 0);
-    D2UnitStrc * pCaster = SpawnNear(pUnit, nCaster, 3, 0);
-    D2UnitStrc * pTarget = SpawnNear(pUnit, 0, 0, 3);
+    UNIT * pCaster = SpawnNear(pUnit, nCaster, 3, 0);
+    UNIT * pTarget = SpawnNear(pUnit, 0, 0, 3);
     REQUIRE(pCaster != nullptr);
     REQUIRE(pTarget != nullptr);
     // CanImpregnateTarget (0x005d2140): a living monster, not pregnant, not good-aligned.
@@ -106,7 +106,7 @@ TEST_CASE("skills3: Impregnate marks a hostile monster pregnant and its death sp
     int nY = 0;
     ROOM * pRoom = EngineTest::PopulatedRoom(pGame, LEVEL_ColdPlains, &nX, &nY);
     REQUIRE(pRoom != nullptr);
-    D2UnitStrc * pVictim = D2Game::Monsters::Spawn::SpawnMonster(pGame, pRoom, 0, nX, nY, 1);
+    UNIT * pVictim = D2Game::Monsters::Spawn::SpawnMonster(pGame, pRoom, 0, nX, nY, 1);
     REQUIRE(pVictim != nullptr);
     Aim(pCaster, pVictim);
     REQUIRE(EMon::SrvDoFuncSetDeathSpawnState(pGame, pCaster, (eD2Skills)kImpregnate, 1) == 1);
@@ -129,7 +129,7 @@ TEST_CASE("skills3: Impregnate marks a hostile monster pregnant and its death sp
     int nSpawned = 0;
     for (const auto & k : d2game_units::AllUnits()) {
         if (!tDead.count(k) && k.first == UNIT_MONSTER) {
-            D2UnitStrc * p = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, k.second);
+            UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, k.second);
             nSpawned += p && (int)p->nClassId == nSummon ? 1 : 0;
         }
     }

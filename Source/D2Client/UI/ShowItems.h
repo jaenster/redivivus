@@ -15,7 +15,7 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2UnitStrc;
+struct UNIT;
 
 // Data types
 #ifndef D2_DEFINED_D2GroundItemLabelStrc
@@ -25,7 +25,7 @@ struct D2GroundItemLabelStrc {
     /* 0x004 */ int nTop;
     /* 0x008 */ int nRight;
     /* 0x00C */ int nBottom;
-    /* 0x010 */ struct D2UnitStrc * pItem;
+    /* 0x010 */ struct UNIT * pItem;
     /* 0x014 */ uint16_t wszName[128]; // filled by FormatItemNameWithQuality with cap 0x100 bytes
     /* 0x114 */ int nColorKey;
     /* 0x118 */ int nDrawPosition;

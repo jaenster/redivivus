@@ -27,7 +27,7 @@
       "usedTypes": [
         "D2ClientStrc",
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t",
         "uint16_t",
@@ -97,7 +97,7 @@
         "D2ClientStrc",
         "D2DynamicPathStrc",
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2MonsterAnimMode",
         "int32_t",

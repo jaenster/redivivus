@@ -29,9 +29,9 @@ uint32_t NextLow(D2SeedStrc tSeed) {
     return (uint32_t)((uint64_t)(uint32_t)tSeed.nSeedLow * 0x6ac690c5u + (uint64_t)(uint32_t)tSeed.nSeedHigh);
 }
 
-std::vector<D2UnitStrc *> NewMonsters(const UnitScope & tScope, int nClass) {
-    std::vector<D2UnitStrc *> a;
-    for (D2UnitStrc * p : UnitsOfType(UNIT_MONSTER)) {
+std::vector<UNIT *> NewMonsters(const UnitScope & tScope, int nClass) {
+    std::vector<UNIT *> a;
+    for (UNIT * p : UnitsOfType(UNIT_MONSTER)) {
         if (p->nClassId == nClass && !tScope.tBefore.count(std::make_pair((int)UNIT_MONSTER, p->dwId))) {
             a.push_back(p);
         }
@@ -56,7 +56,7 @@ TEST_CASE("ai2 baal: each skill action casts its monstats skill in the mode Exec
         UnitScope tScope;
         Field f(1, "ai2baal1");
         REQUIRE(f.Ok());
-        D2UnitStrc * pBaal = f.Spawn(kBaalCrab, 5, 0, 0x2f00 + (uint32_t)c.nAction);
+        UNIT * pBaal = f.Spawn(kBaalCrab, 5, 0, 0x2f00 + (uint32_t)c.nAction);
         REQUIRE(pBaal != nullptr);
         REQUIRE(Mode(pBaal) == eD2MonsterAnimMode_ns::Neutral);
         Baal::ExecuteAction(f.Game(), pBaal, AiOf(pBaal), f.Player(), c.nAction, nullptr);
@@ -75,7 +75,7 @@ TEST_CASE("ai2 baal: the movement and idle actions never cast") {
         UnitScope tScope;
         Field f(1, "ai2baal2");
         REQUIRE(f.Ok());
-        D2UnitStrc * pBaal = f.Spawn(kBaalCrab, 5, 0, 0x2f20 + (uint32_t)nAction);
+        UNIT * pBaal = f.Spawn(kBaalCrab, 5, 0, 0x2f20 + (uint32_t)nAction);
         REQUIRE(pBaal != nullptr);
         Baal::ExecuteAction(f.Game(), pBaal, AiOf(pBaal), f.Player(), nAction, nullptr);
         // Walks (2..6) or a planned think (0, 1, 7, 16): no skill or attack mode.
@@ -89,7 +89,7 @@ TEST_CASE("ai2 baal: the teleport action casts Baal Teleport, without a target i
     UnitScope tScope;
     Field f(1, "ai2baal3");
     REQUIRE(f.Ok());
-    D2UnitStrc * pBaal = f.Spawn(kBaalCrab, 5, 0, 0x2f30);
+    UNIT * pBaal = f.Spawn(kBaalCrab, 5, 0, 0x2f30);
     REQUIRE(pBaal != nullptr);
     // 14 without a target falls back to action 0 (a planned think).
     Baal::ExecuteAction(f.Game(), pBaal, AiOf(pBaal), nullptr, 14, nullptr);
@@ -107,7 +107,7 @@ TEST_CASE("ai2 baal: the clone action splits off one clone with a third of Baal'
     UnitScope tScope;
     Field f(1, "ai2baal4");
     REQUIRE(f.Ok());
-    D2UnitStrc * pBaal = f.Spawn(kBaalCrab, 5, 0, 0x2f40);
+    UNIT * pBaal = f.Spawn(kBaalCrab, 5, 0, 0x2f40);
     REQUIRE(pBaal != nullptr);
     const uint32_t nBaal = pBaal->dwId;
     D2AiGeneralStrc * pAi = AiOf(pBaal);
@@ -115,9 +115,9 @@ TEST_CASE("ai2 baal: the clone action splits off one clone with a third of Baal'
     Baal::ExecuteAction(f.Game(), pBaal, pAi, f.Player(), 15, nullptr);
     // sSpawnClone: one baalclone within 12 tiles of the target, owned by Baal, NOXP and NOTC, max life
     // a third of Baal's, no regeneration; the clone count in nArgs[1] goes up by one.
-    std::vector<D2UnitStrc *> aClones = NewMonsters(tScope, kBaalClone);
+    std::vector<UNIT *> aClones = NewMonsters(tScope, kBaalClone);
     REQUIRE(aClones.size() == 1);
-    D2UnitStrc * pClone = aClones[0];
+    UNIT * pClone = aClones[0];
     const uint32_t nClone = pClone->dwId;
     CHECK(V(pAi->nArgs[1]) == nClonesBefore + 1);
     CHECK((V(pClone->eUnitFlags) & UNITFLAG_NOXP) != 0);
@@ -143,7 +143,7 @@ TEST_CASE("ai2 baal: the clone action splits off one clone with a third of Baal'
     bool bCloneDied = false;
     for (int i = 0; i < 120 && !bCloneDied; i++) {
         f.Run(1);
-        D2UnitStrc * p = FindMonster(nClone);
+        UNIT * p = FindMonster(nClone);
         bCloneDied = !p || UnitIsDead(p);
     }
     CHECK(bCloneDied);
@@ -156,15 +156,15 @@ TEST_CASE("ai2 baal: a tentacle rises beside Baal, its kind from the seed's low 
         UnitScope tScope;
         Field f(1, "ai2baal5");
         REQUIRE(f.Ok());
-        D2UnitStrc * pBaal = f.Spawn(kBaalCrab, 6, 0, 0x2f50 + nSeed);
+        UNIT * pBaal = f.Spawn(kBaalCrab, 6, 0, 0x2f50 + nSeed);
         REQUIRE(pBaal != nullptr);
         D2Common::Seed::InitSeedParam666(&pBaal->sSeed, (int32_t)(nSeed * 2654435761u));
         // SpawnTentacle (0x005fd0f0): bit 0 of the next seed low word picks 0x2dc (mode Neutral) or
         // 0x2db (mode 7); the tentacle is NOXP and in STATE_uberminion.
         const int nExpect = (NextLow(pBaal->sSeed) & 1) ? 0x2db : 0x2dc;
         Baal::SpawnTentacle(f.Game(), pBaal);
-        std::vector<D2UnitStrc *> a = NewMonsters(tScope, nExpect);
-        std::vector<D2UnitStrc *> aOther = NewMonsters(tScope, nExpect == 0x2db ? 0x2dc : 0x2db);
+        std::vector<UNIT *> a = NewMonsters(tScope, nExpect);
+        std::vector<UNIT *> aOther = NewMonsters(tScope, nExpect == 0x2db ? 0x2dc : 0x2db);
         CHECK(aOther.empty());
         REQUIRE(a.size() == 1);
         CHECK((a[0]->eUnitFlags & UNITFLAG_NOXP) != 0);
@@ -178,7 +178,7 @@ TEST_CASE("ai2 baal: the crab Baal fights a player beside it") {
     UnitScope tScope;
     Field f(1, "ai2baal6");
     REQUIRE(f.Ok());
-    D2UnitStrc * pBaal = f.Spawn(kBaalCrab, 6, 0, 0x2f60);
+    UNIT * pBaal = f.Spawn(kBaalCrab, 6, 0, 0x2f60);
     REQUIRE(pBaal != nullptr);
     const uint32_t nBaal = pBaal->dwId;
     REQUIRE(V(AiOf(pBaal)->fpFunction) == &D2Game::Monster::AI::Baal::ThinkBaalCrab);
@@ -190,7 +190,7 @@ TEST_CASE("ai2 baal: the crab Baal fights a player beside it") {
         nHurt += Stat(f.Player(), UNITSTAT_hitpoints) < kSturdyHp ? 1 : 0;
         f.UpdateClient();
         MakeSturdy(f.Player());
-        D2UnitStrc * p = FindMonster(nBaal);
+        UNIT * p = FindMonster(nBaal);
         REQUIRE(p != nullptr);
         MakeSturdy(p);
     }
@@ -205,7 +205,7 @@ TEST_CASE("ai2 baal: the random target is the player on Baal's level, one seed s
     UnitScope tScope;
     Field f(2, "ai2baal7");
     REQUIRE(f.Ok());
-    D2UnitStrc * pBaal = f.Spawn(kBaalCrab, 7, 0, 0x2f70);
+    UNIT * pBaal = f.Spawn(kBaalCrab, 7, 0, 0x2f70);
     REQUIRE(pBaal != nullptr);
     D2Common::Seed::InitSeedParam666(&pBaal->sSeed, 0x2f71);
     const D2SeedStrc tBefore = pBaal->sSeed;
@@ -230,12 +230,12 @@ TEST_CASE("ai2 baal: an Uber minion rises at the boss, its kind from the seed's 
         UnitScope tScope;
         Field f(1, "ai2uber");
         REQUIRE(f.Ok());
-        D2UnitStrc * pBoss = f.Spawn(0, 6, 0, 0x2f80 + nSeed);
+        UNIT * pBoss = f.Spawn(0, 6, 0, 0x2f80 + nSeed);
         REQUIRE(pBoss != nullptr);
         D2Common::Seed::InitSeedParam666(&pBoss->sSeed, (int32_t)(nSeed * 40503u));
         const int nExpect = kKinds[NextLow(pBoss->sSeed) & 7];
         D2Game::Monster::AI::UberBossSpawnMinion(f.Game(), pBoss, nSeed % 2 ? nullptr : f.Player());
-        std::vector<D2UnitStrc *> a = NewMonsters(tScope, nExpect);
+        std::vector<UNIT *> a = NewMonsters(tScope, nExpect);
         if (a.empty()) {
             continue;  // no free tile within 4
         }
@@ -254,7 +254,7 @@ TEST_CASE("ai2 baal: the inferno reset drops the state, keeps the think and give
     UnitScope tScope;
     Field f(1, "ai2baal8");
     REQUIRE(f.Ok());
-    D2UnitStrc * pBaal = f.Spawn(kBaalCrab, 7, 0, 0x2f90);
+    UNIT * pBaal = f.Spawn(kBaalCrab, 7, 0, 0x2f90);
     REQUIRE(pBaal != nullptr);
     D2AiGeneralStrc * pAi = AiOf(pBaal);
     const int nFunction = V(pAi->nFunctionId);
@@ -300,7 +300,7 @@ TEST_CASE("ai2 baal: the crab Baal with its anchor far from the target still fig
         UnitScope tScope;
         Field f(1, "ai2baal9");
         REQUIRE(f.Ok());
-        D2UnitStrc * pBaal = f.Spawn(kBaalCrab, 9, 0, 0x2fa0 + (uint32_t)nOff);
+        UNIT * pBaal = f.Spawn(kBaalCrab, 9, 0, 0x2fa0 + (uint32_t)nOff);
         REQUIRE(pBaal != nullptr);
         const uint32_t nBaal = pBaal->dwId;
         const POINT tPl = Coords(f.Player());
@@ -314,7 +314,7 @@ TEST_CASE("ai2 baal: the crab Baal with its anchor far from the target still fig
             d2game_units::Tick();
             f.UpdateClient();
             MakeSturdy(f.Player());
-            D2UnitStrc * p = FindMonster(nBaal);
+            UNIT * p = FindMonster(nBaal);
             REQUIRE(p != nullptr);
             MakeSturdy(p);
             CHECK(D2Common::Units::UnitGetRoom(p) != nullptr);

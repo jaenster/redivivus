@@ -728,7 +728,7 @@
       "usedTypes": [
         "D2AutomapCellStrc",
         "D2AutomapCellStrc *",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -1079,7 +1079,7 @@
         "D2AutomapCellStrc *",
         "D2ObjectsTxt",
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "eAct",
         "eD2LevelId"
       ],
@@ -1167,7 +1167,7 @@
         "D2LevelDefsTxt",
         "ROOM",
         "ROOM *",
-        "D2UnitStrc",
+        "UNIT",
         "eD2LevelId",
         "int32_t",
         "uint32_t"
@@ -1292,7 +1292,7 @@
         "D2AutomapDrawCtxStrc",
         "D2GfxDataStrc",
         "D2GfxTileRectStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -1357,7 +1357,7 @@
       ],
       "usedTypes": [
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "eD2LevelId",
         "eD2UnitType",
         "int16_t",
@@ -1785,7 +1785,7 @@
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "eD2PlayerAnimMode",
         "int16_t",
@@ -1828,7 +1828,7 @@
       "usedTypes": [
         "ROOM",
         "D2RosterStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eAct",
         "eD2LevelId",
         "uint32_t"
@@ -1868,7 +1868,7 @@
         "ROOM *",
         "ROOM * *",
         "D2RosterStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint16_t"
       ],
@@ -1903,7 +1903,7 @@
       ],
       "usedTypes": [
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "eD2GSGameType",
         "int32_t"
       ],

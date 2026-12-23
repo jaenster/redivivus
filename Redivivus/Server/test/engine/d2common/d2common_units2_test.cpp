@@ -129,7 +129,7 @@ TEST_CASE("d2common: the switch skills swap in and reset the hands") {
     CHECK(eAux == SKILL_Attack);
     // Anything but a player reads Attack with no owner, and writes nothing.
     D2cTestUnit * mo = D2cMakeUnit(UNIT_MONSTER, 0, 1);
-    typedef void(__stdcall * GetFn)(D2UnitStrc *, eD2Skills *, int *);
+    typedef void(__stdcall * GetFn)(UNIT *, eD2Skills *, int *);
     const GetFn aGet[6] = { Units::GetLeftSkillData, Units::GetRightSkillData,
                             Units::GetShiftLeftSkillData, Units::GetShiftRightSkillData,
                             Units::GetSwitchLeftSkillDataResetLeftSkill,

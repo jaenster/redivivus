@@ -67,8 +67,8 @@ Accept FindAccept(const std::vector<uint8_t> & aStream) {
 
 // A new item of the class on the player's cursor (the item the service works on is always the
 // cursor item: sUnitHasItemInInventory compares the hand item's GUID).
-D2UnitStrc * OnCursor(TestPlayer & tPlayer, const char * szCode, eD2ItemQuality eQuality) {
-    D2UnitStrc * pItem = It::GroundItem(szCode, eQuality);
+UNIT * OnCursor(TestPlayer & tPlayer, const char * szCode, eD2ItemQuality eQuality) {
+    UNIT * pItem = It::GroundItem(szCode, eQuality);
     if (pItem && !It::PickUp(tPlayer.pUnit, pItem)) {
         It::FreeGround(pItem);
         return nullptr;
@@ -76,22 +76,22 @@ D2UnitStrc * OnCursor(TestPlayer & tPlayer, const char * szCode, eD2ItemQuality 
     return pItem;
 }
 
-D2UnitStrc * HandItem(TestPlayer & tPlayer) {
+UNIT * HandItem(TestPlayer & tPlayer) {
     return It::Inv::INVENTORYGetHandItem(tPlayer.pUnit->pInventory);
 }
 
 // The GUIDs of the items in the player's inventory.
 std::vector<uint32_t> Carried(TestPlayer & tPlayer) {
     std::vector<uint32_t> a;
-    for (D2UnitStrc * p = It::Inv::GetFirstItem(tPlayer.pUnit->pInventory); p; p = It::Inv::GetNextItem(p)) {
+    for (UNIT * p = It::Inv::GetFirstItem(tPlayer.pUnit->pInventory); p; p = It::Inv::GetNextItem(p)) {
         a.push_back(UnitGetId(p));
     }
     return a;
 }
 
 // The first item of the class in the player's inventory whose GUID is not in aBefore.
-D2UnitStrc * FindCarried(TestPlayer & tPlayer, int32_t nClassId, const std::vector<uint32_t> & aBefore) {
-    for (D2UnitStrc * p = It::Inv::GetFirstItem(tPlayer.pUnit->pInventory); p; p = It::Inv::GetNextItem(p)) {
+UNIT * FindCarried(TestPlayer & tPlayer, int32_t nClassId, const std::vector<uint32_t> & aBefore) {
+    for (UNIT * p = It::Inv::GetFirstItem(tPlayer.pUnit->pInventory); p; p = It::Inv::GetNextItem(p)) {
         if (p->nClassId == nClassId && std::find(aBefore.begin(), aBefore.end(), UnitGetId(p)) == aBefore.end()) {
             return p;
         }
@@ -106,7 +106,7 @@ struct GroundGuard {
     TestPlayer * pPlayer;
     explicit GroundGuard(TestPlayer & tPlayer) : pGame(tPlayer.pGame), aKeep(UnitGuids(tPlayer.pGame, UNIT_ITEM)), pPlayer(&tPlayer) {}
     ~GroundGuard() {
-        if (D2UnitStrc * pHand = HandItem(*pPlayer)) {
+        if (UNIT * pHand = HandItem(*pPlayer)) {
             It::Inv::SetCursorItem(pPlayer->pUnit->pInventory, nullptr);
             It::FreeItem(pHand);
         }
@@ -115,7 +115,7 @@ struct GroundGuard {
 };
 
 bool IsOnGround(::SGAMEDATA * pGame, uint32_t nGuid) {
-    D2UnitStrc * p = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nGuid);
+    UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nGuid);
     return p && UnitGetMode(p) == eD2ItemAnimMode_ns::Ground;
 }
 
@@ -138,7 +138,7 @@ TEST_CASE("npc2: the imbue menu needs the item on the cursor and Charsi's reward
     CHECK(Menu(tPlayer, 0, nNpc, 0x7ffffff0) == kBadParams);
 
     // The cursor item without A1Q3's reward pending: 0x58 with ui type 7, and the item drops.
-    D2UnitStrc * pItem = OnCursor(tPlayer, "ssd", QUALITY_NORMAL);
+    UNIT * pItem = OnCursor(tPlayer, "ssd", QUALITY_NORMAL);
     REQUIRE(pItem != nullptr);
     const uint32_t nItem = UnitGetId(pItem);
     tPlayer.Drain();
@@ -154,7 +154,7 @@ TEST_CASE("npc2: the imbue menu needs the item on the cursor and Charsi's reward
     // better): type 7 again, the item drops and the reward stays pending.
     D2BitBufferStrc * pRecord = QT::Record(tPlayer);
     QT::Set(pRecord, QUEST_ToolsOfTheTrade, QUESTSTATE_RewardAwaits);
-    D2UnitStrc * pMagic = OnCursor(tPlayer, "ssd", QUALITY_MAGIC);
+    UNIT * pMagic = OnCursor(tPlayer, "ssd", QUALITY_MAGIC);
     REQUIRE(pMagic != nullptr);
     const uint32_t nMagic = UnitGetId(pMagic);
     tPlayer.Drain();
@@ -180,7 +180,7 @@ TEST_CASE("npc2: Charsi imbues a normal item into a rare of the same class at cl
     QT::Set(pRecord, QUEST_ToolsOfTheTrade, QUESTSTATE_RewardAwaits);
     // Finished in a previous game: DeactivateToolsOfTrade leaves the game's quest block alone.
     QT::Set(pRecord, QUEST_ToolsOfTheTrade, QUESTSTATE_FinishedInPreviousGame);
-    D2UnitStrc * pItem = OnCursor(tPlayer, "ssd", QUALITY_NORMAL);
+    UNIT * pItem = OnCursor(tPlayer, "ssd", QUALITY_NORMAL);
     REQUIRE(pItem != nullptr);
     const uint32_t nItem = UnitGetId(pItem);
     const int32_t nClass = pItem->nClassId;
@@ -195,7 +195,7 @@ TEST_CASE("npc2: Charsi imbues a normal item into a rare of the same class at cl
     // QUALITY_RARE), identified, item level GetLevel(player) = 30, plus 4 since it is above 5.
     CHECK(HandItem(tPlayer) == nullptr);
     CHECK(D2Game::UNIT::SUnit::FindUnitFromTable(tPlayer.pGame, UNIT_ITEM, nItem) == nullptr);
-    D2UnitStrc * pRare = FindCarried(tPlayer, nClass, aBefore);
+    UNIT * pRare = FindCarried(tPlayer, nClass, aBefore);
     REQUIRE(pRare != nullptr);
     CHECK(It::CItems::GetItemQuality(pRare) == QUALITY_RARE);
     CHECK(It::CItems::CheckItemFlag(pRare, ITEMFLAG_IDENTIFIED, __LINE__, (char *)__FILE__) != 0);
@@ -213,7 +213,7 @@ TEST_CASE("npc2: Akara's respec refunds the spent stat and skill points") {
     QT::ScopedNpc tAkara(tPlayer, kAkara);
     REQUIRE(tAkara.Get() != nullptr);
     const uint32_t nNpc = UnitGetId(tAkara.Get());
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
 
     // charstats.txt Amazon: str 20, dex 25, int 15, vit 20. 15 points in strength, 5 in dexterity,
     // 3 levels of Magic Arrow (skill 6).
@@ -259,7 +259,7 @@ TEST_CASE("npc2: Larzuk sockets a normal item to its maximum and a rare with one
     D2BitBufferStrc * pRecord = QT::Record(tPlayer);
 
     // Without A5Q1's reward pending: type 7 and the item drops.
-    D2UnitStrc * pItem = OnCursor(tPlayer, "ssd", QUALITY_NORMAL);
+    UNIT * pItem = OnCursor(tPlayer, "ssd", QUALITY_NORMAL);
     REQUIRE(pItem != nullptr);
     uint32_t nItem = UnitGetId(pItem);
     tPlayer.Drain();
@@ -289,7 +289,7 @@ TEST_CASE("npc2: Larzuk sockets a normal item to its maximum and a rare with one
         CHECK(Menu(tPlayer, 0, nNpc, nItem) == kOk);
         CHECK(FindAccept(tPlayer.Drain()).nType == 6);
         CHECK(HandItem(tPlayer) == nullptr);
-        D2UnitStrc * pNew = FindCarried(tPlayer, nClass, aBefore);
+        UNIT * pNew = FindCarried(tPlayer, nClass, aBefore);
         REQUIRE(pNew != nullptr);
         CHECK(It::CItems::GetItemQuality(pNew) == r.eQuality);
         CHECK(It::CItems::CheckItemFlag(pNew, ITEMFLAG_SOCKETED, __LINE__, (char *)__FILE__) != 0);
@@ -314,7 +314,7 @@ TEST_CASE("npc2: Anya writes the player's name on a nameable item") {
     D2BitBufferStrc * pRecord = QT::Record(tPlayer);
 
     // Without A5Q4's reward pending: type 7, dropped.
-    D2UnitStrc * pItem = OnCursor(tPlayer, "ssd", QUALITY_RARE);
+    UNIT * pItem = OnCursor(tPlayer, "ssd", QUALITY_RARE);
     REQUIRE(pItem != nullptr);
     uint32_t nItem = UnitGetId(pItem);
     tPlayer.Drain();
@@ -331,7 +331,7 @@ TEST_CASE("npc2: Anya writes the player's name on a nameable item") {
     tPlayer.Drain();
     CHECK(Menu(tPlayer, 0, nNpc, nItem) == kOk);
     CHECK(FindAccept(tPlayer.Drain()).nType == 6);
-    D2UnitStrc * pNamed = FindCarried(tPlayer, nClass, aBefore);
+    UNIT * pNamed = FindCarried(tPlayer, nClass, aBefore);
     REQUIRE(pNamed != nullptr);
     CHECK((It::CItems::GetItemDataD2ItemFlag(pNamed) & ITEMFLAG_PLAYERNAME) != 0);
     CHECK(strcmp(It::CItems::GetItemDataPlayerName(pNamed), D2Common::Units::GetPlayerData(tPlayer.pUnit)->szCharName) == 0);

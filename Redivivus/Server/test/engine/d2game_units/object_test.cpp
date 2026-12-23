@@ -19,7 +19,7 @@ bool InitNeedsQuests(int nClass) {
     return nClass == 121 || nClass == 122 || nClass == 378 || nClass == 379 || nClass == 382;
 }
 
-D2UnitStrc * SpawnObject(int nClass, int nDx = 4, int nDy = 4) {
+UNIT * SpawnObject(int nClass, int nDx = 4, int nDy = 4) {
     World * pWorld = GetWorld();
     return D2Game::UNIT::SUnit::SpawnUnitByType(pWorld->pGame, pWorld->pRoom, UNIT_OBJECT, nClass, pWorld->nX + nDx, pWorld->nY + nDy, 0, 0);
 }
@@ -39,7 +39,7 @@ TEST_CASE("units: every objects.txt row spawns with its row, in a mode the row h
         CAPTURE(nClass);
         UnitScope tScope;
         ResetSeed(0x3000 + nClass);
-        D2UnitStrc * pUnit = SpawnObject(nClass);
+        UNIT * pUnit = SpawnObject(nClass);
         if (!pUnit) {
             continue;
         }

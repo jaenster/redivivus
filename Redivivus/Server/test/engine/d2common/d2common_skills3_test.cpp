@@ -48,14 +48,14 @@ const int kRightArm = 4;
 const int kLeftArm = 5;
 const int kFeet = 9;
 
-void ItemStat(D2UnitStrc * pItem, eD2UnitStat eStat, int32_t nValue, uint16_t nLayer = 0) {
+void ItemStat(UNIT * pItem, eD2UnitStat eStat, int32_t nValue, uint16_t nLayer = 0) {
     if (!pItem->pStatsEx) {
         SE::AllocStatListEx(pItem, 0, nullptr, nullptr);
     }
     SE::SetUnitStat(pItem, eStat, nValue, nLayer);
 }
 
-D2SkillStrc * Learn(D2UnitStrc * pUnit, eD2Skills eSkill, int nLevel) {
+D2SkillStrc * Learn(UNIT * pUnit, eD2Skills eSkill, int nLevel) {
     SK::AddSkill(pUnit, eSkill, nLevel, 0, nullptr, 0);
     return SK::GetSkillByIdAndOwner(pUnit, eSkill, -1);
 }
@@ -116,7 +116,7 @@ World * GetWorld() {
 
 // A monster spawned into the world, freed when the scope ends.
 struct Spawned {
-    D2UnitStrc * pUnit = nullptr;
+    UNIT * pUnit = nullptr;
     Spawned(int nClass, int nDx, int nDy) {
         World * w = GetWorld();
         pUnit = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, nClass, w->nX + nDx, w->nY + nDy, 1);
@@ -137,16 +137,16 @@ struct Spawned {
 // 00189eb7); then 4 mana (mana 4, manashift 8: 4 << 8).
 TEST_CASE("d2common: Multiple Shot needs a bow, arrows left in the quiver and its mana") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * ama = D2cNewUnit(UNIT_PLAYER, 0, 1, kD2cSkills | kD2cInventory);
+    UNIT * ama = D2cNewUnit(UNIT_PLAYER, 0, 1, kD2cSkills | kD2cInventory);
     D2SkillStrc * pSkill = Learn(ama, kMultipleShot, 1);
     REQUIRE(pSkill != nullptr);
     SE::SetUnitStat(ama, UNITSTAT_mana, 4 << 8, 0);
 
     CHECK(SK::CanUseSkill(ama, pSkill) == 2);    // empty hands
-    D2UnitStrc * bow = D2cNewItemByCode(kShortBow, 10);
+    UNIT * bow = D2cNewItemByCode(kShortBow, 10);
     D2cWear(ama, bow, kRightArm);
     CHECK(SK::CanUseSkill(ama, pSkill) == 2);    // no arrows
-    D2UnitStrc * arrows = D2cNewItemByCode(kArrows, 11);
+    UNIT * arrows = D2cNewItemByCode(kArrows, 11);
     D2cWear(ama, arrows, kLeftArm);
     ItemStat(arrows, UNITSTAT_quantity, 0);
     CHECK(SK::CanUseSkill(ama, pSkill) == 2);    // an empty quiver
@@ -175,16 +175,16 @@ TEST_CASE("d2common: Multiple Shot needs a bow, arrows left in the quiver and it
 // tkni Throwable); Throw's mana is 0.
 TEST_CASE("d2common: Throw needs a throwable primary weapon") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * ama = D2cNewUnit(UNIT_PLAYER, 0, 1, kD2cSkills | kD2cInventory);
+    UNIT * ama = D2cNewUnit(UNIT_PLAYER, 0, 1, kD2cSkills | kD2cInventory);
     D2SkillStrc * pSkill = Learn(ama, kThrow, 1);
     REQUIRE(pSkill != nullptr);
-    D2UnitStrc * knives = D2cNewItemByCode(kKnife, 20);
+    UNIT * knives = D2cNewItemByCode(kKnife, 20);
     D2cWear(ama, knives, kRightArm);
     CHECK(SK::CanUseSkill(ama, pSkill) == 2);   // not the primary weapon
     ama->pInventory->dwPrimaryWeaponGUID = 20;
     CHECK(SK::CanUseSkill(ama, pSkill) == 0);
     D2cFreeItem(knives);
-    D2UnitStrc * axe = D2cNewItemByCode(kHandAxe, 21);
+    UNIT * axe = D2cNewItemByCode(kHandAxe, 21);
     D2cWear(ama, axe, kRightArm);
     ama->pInventory->dwPrimaryWeaponGUID = 21;
     CHECK(SK::CanUseSkill(ama, pSkill) == 2);   // an axe is not throwable
@@ -197,8 +197,8 @@ TEST_CASE("d2common: Throw needs a throwable primary weapon") {
 // (layer level | skill << 6) to show charges left (sCheckItemChargesRemaining).
 TEST_CASE("d2common: item-granted skills keep their charges and need them to be used") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * sorc = D2cNewUnit(UNIT_PLAYER, 1, 1, kD2cSkills | kD2cInventory);
-    D2UnitStrc * staff = D2cNewItemByCode(kHandAxe, 30);
+    UNIT * sorc = D2cNewUnit(UNIT_PLAYER, 1, 1, kD2cSkills | kD2cInventory);
+    UNIT * staff = D2cNewItemByCode(kHandAxe, 30);
     D2cWear(sorc, staff, kRightArm);
     Learn(sorc, SKILL_Attack, 1);
     SK::SelectSkillLeft(sorc, SKILL_Attack, -1);
@@ -260,7 +260,7 @@ TEST_CASE("d2common: item-granted skills keep their charges and need them to be 
     SK::AddOrRemoveItemSkill(sorc, 32, kFireBolt, 0, 1, 0);
     CHECK(SK::GetSkillByIdAndOwner(sorc, kFireBolt, 32) == nullptr);
     SK::AddOrRemoveItemSkill(sorc, 32, (eD2Skills)-1, 1, 1, 0);
-    D2UnitStrc * mon = D2cNewUnit(UNIT_MONSTER, 0, 1, kD2cSkills | kD2cInventory);
+    UNIT * mon = D2cNewUnit(UNIT_MONSTER, 0, 1, kD2cSkills | kD2cInventory);
     SK::AddOrRemoveItemSkill(mon, 32, kFireBolt, 1, 1, 0);
     CHECK(SK::GetFirstSkill(mon->pSkillsList) == nullptr);
     D2cFreeUnit(mon);
@@ -291,11 +291,11 @@ TEST_CASE("d2common: item-granted skills keep their charges and need them to be 
 // a thrown-weapon skill on a throwable item takes throw_th/dmg/crit (345-347) instead.
 TEST_CASE("d2common: mastery bonuses are the best value for the item's types") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * barb = D2cNewUnit(UNIT_PLAYER, 4, 1, kD2cSkills | kD2cInventory);
+    UNIT * barb = D2cNewUnit(UNIT_PLAYER, 4, 1, kD2cSkills | kD2cInventory);
     D2SkillStrc * pBash = Learn(barb, kBash, 1);
     D2SkillStrc * pThrow = Learn(barb, kThrow, 1);
-    D2UnitStrc * axe = D2cNewItemByCode(kHandAxe, 40);
-    D2UnitStrc * knives = D2cNewItemByCode(kKnife, 41);
+    UNIT * axe = D2cNewItemByCode(kHandAxe, 40);
+    UNIT * knives = D2cNewItemByCode(kKnife, 41);
 
     CHECK(SK::GetItemBonusDamage(barb, axe, pBash, 0) == 0);
     // itemtypes.txt: axe (28) is a melee weapon (mele, 46); the sword type (30) is not the axe's.
@@ -340,7 +340,7 @@ TEST_CASE("d2common: mastery bonuses are the best value for the item's types") {
 // dexterity, damagepercent and maxdamage percent go to the percent.
 TEST_CASE("d2common: kick damage adds the boots' damage and their strength bonus") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * sin = D2cNewUnit(UNIT_PLAYER, 6, 1, kD2cSkills | kD2cInventory);
+    UNIT * sin = D2cNewUnit(UNIT_PLAYER, 6, 1, kD2cSkills | kD2cInventory);
     const D2ItemsTxt * pBoots = Txt(kBoots);
     REQUIRE(pBoots != nullptr);
     const int nMin = pBoots->nMinDam;
@@ -363,7 +363,7 @@ TEST_CASE("d2common: kick damage adds the boots' damage and their strength bonus
     CHECK(b == 2 + 4);
     CHECK(c == 3);
 
-    D2UnitStrc * boots = D2cNewItemByCode(kBoots, 50);
+    UNIT * boots = D2cNewItemByCode(kBoots, 50);
     D2cWear(sin, boots, kFeet);
     a = 1;
     b = 2;
@@ -392,7 +392,7 @@ TEST_CASE("d2common: kick damage adds the boots' damage and their strength bonus
 // fires bolts; any other weapon is -1.
 TEST_CASE("d2common: arrow modifiers come from the stats and the weapon class") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * mon = D2cNewUnit(UNIT_MONSTER, 0, 1, kD2cSkills | kD2cInventory);
+    UNIT * mon = D2cNewUnit(UNIT_MONSTER, 0, 1, kD2cSkills | kD2cInventory);
     int nLevel = -1;
     CHECK(SK::GetArrowModifierSkill(mon, &nLevel) == 0);
     SE::SetUnitStat(mon, UNITSTAT_item_explosivearrow, 3, 0);
@@ -405,9 +405,9 @@ TEST_CASE("d2common: arrow modifiers come from the stats and the weapon class") 
     CHECK(SK::GetArrowModifierSkill(nullptr, &nLevel) == 0);
     D2cFreeUnit(mon);
 
-    D2UnitStrc * ama = D2cNewUnit(UNIT_PLAYER, 0, 1, kD2cSkills | kD2cInventory);
+    UNIT * ama = D2cNewUnit(UNIT_PLAYER, 0, 1, kD2cSkills | kD2cInventory);
     CHECK(SK::GetArrowModifierSkill(ama, &nLevel) == -1);     // no weapon
-    D2UnitStrc * bow = D2cNewItemByCode(kShortBow, 60);
+    UNIT * bow = D2cNewItemByCode(kShortBow, 60);
     D2cWear(ama, bow, kRightArm);
     ama->pInventory->dwPrimaryWeaponGUID = 60;
     CHECK(SK::GetArrowModifierSkill(ama, &nLevel) == 0);
@@ -419,7 +419,7 @@ TEST_CASE("d2common: arrow modifiers come from the stats and the weapon class") 
     CHECK(SK::GetArrowModifierSkill(ama, nullptr) == MISSILE_Magicarrow);
     D2cFreeItem(bow);
 
-    D2UnitStrc * xbow = D2cNewItemByCode(kCrossbow, 61);
+    UNIT * xbow = D2cNewItemByCode(kCrossbow, 61);
     D2cWear(ama, xbow, kRightArm);
     ama->pInventory->dwPrimaryWeaponGUID = 61;
     CHECK(SK::GetArrowModifierSkill(ama, nullptr) == MISSILE_Magicarrow);
@@ -429,7 +429,7 @@ TEST_CASE("d2common: arrow modifiers come from the stats and the weapon class") 
     CHECK(SK::GetArrowModifierSkill(ama, nullptr) == MISSILE_Bolt);
     D2cFreeItem(xbow);
 
-    D2UnitStrc * axe = D2cNewItemByCode(kHandAxe, 62);
+    UNIT * axe = D2cNewItemByCode(kHandAxe, 62);
     D2cWear(ama, axe, kRightArm);
     ama->pInventory->dwPrimaryWeaponGUID = 62;
     SE::SetUnitStat(ama, UNITSTAT_item_magicarrow, 1, 0);
@@ -442,7 +442,7 @@ TEST_CASE("d2common: arrow modifiers come from the stats and the weapon class") 
 // (reqskill2) at a level above 0 (SkillCalcIfWeCanSkillThisSkill).
 TEST_CASE("d2common: Whirlwind needs level 30 and both prerequisites learned") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * barb = D2cNewUnit(UNIT_PLAYER, 4, 1, kD2cSkills | kD2cInventory);
+    UNIT * barb = D2cNewUnit(UNIT_PLAYER, 4, 1, kD2cSkills | kD2cInventory);
     Learn(barb, kBash, 1);   // a skill list that is not empty
     SE::SetUnitStat(barb, UNITSTAT_level, 30, 0);
     CHECK(SK::SkillCalcIfWeCanSkillThisSkill(barb, kWhirlwind) == 0);

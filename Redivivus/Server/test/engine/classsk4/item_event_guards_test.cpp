@@ -14,7 +14,7 @@ namespace classsk4 {
 
 namespace SkItem = D2Game::SKILLS::SkillItem;
 
-typedef BOOL(__fastcall * ItemEventFn)(::SGAMEDATA * pGame, uint32_t nUnitEvent, D2UnitStrc * pUnit, D2UnitStrc * pTarget, D2DamageStrc * pDamage, uint32_t eSkill, int32_t nSkillLvl);
+typedef BOOL(__fastcall * ItemEventFn)(::SGAMEDATA * pGame, uint32_t nUnitEvent, UNIT * pUnit, UNIT * pTarget, D2DamageStrc * pDamage, uint32_t eSkill, int32_t nSkillLvl);
 
 struct EventFn {
     const char * szName;
@@ -64,8 +64,8 @@ const EventFn kNeedStat[] = {
 struct Snapshot {
     int32_t nHp = 0;
     std::vector<bool> aStates;
-    explicit Snapshot(D2UnitStrc * p) : nHp(Stat(p, UNITSTAT_hitpoints)), aStates(States(p)) {}
-    bool Same(D2UnitStrc * p) const { return nHp == Stat(p, UNITSTAT_hitpoints) && aStates == States(p); }
+    explicit Snapshot(UNIT * p) : nHp(Stat(p, UNITSTAT_hitpoints)), aStates(States(p)) {}
+    bool Same(UNIT * p) const { return nHp == Stat(p, UNITSTAT_hitpoints) && aStates == States(p); }
 };
 
 // A stat the fixture player does not have: the event reads it as 0.
@@ -80,8 +80,8 @@ TEST_CASE("classsk4: the item event handlers refuse a missing unit or target") {
     FieldPlayer tPlayer(4, "Sk4EvGuard");
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.Unit();
-    D2UnitStrc * pMonster = SpawnNear(pUnit, 0, 2, 0);
+    UNIT * pUnit = tPlayer.Unit();
+    UNIT * pMonster = SpawnNear(pUnit, 0, 2, 0);
     REQUIRE(pMonster != nullptr);
     D2DamageStrc tDamage;
     memset(&tDamage, 0, sizeof(tDamage));
@@ -103,8 +103,8 @@ TEST_CASE("classsk4: the item event handlers do nothing while the owner's stat i
     FieldPlayer tPlayer(4, "Sk4EvZero");
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.Unit();
-    D2UnitStrc * pMonster = SpawnNear(pUnit, 0, 2, 0);
+    UNIT * pUnit = tPlayer.Unit();
+    UNIT * pMonster = SpawnNear(pUnit, 0, 2, 0);
     REQUIRE(pMonster != nullptr);
     REQUIRE(Stat(pUnit, UNITSTAT_item_openwounds) == 0);
     D2DamageStrc tDamage;
@@ -131,10 +131,10 @@ TEST_CASE("classsk4: the item event handlers refuse the wrong kind of unit or ta
     FieldPlayer tPlayer(4, "Sk4EvKind");
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.Unit();
-    D2UnitStrc * pMonster = SpawnNear(pUnit, 0, 2, 0);
+    UNIT * pUnit = tPlayer.Unit();
+    UNIT * pMonster = SpawnNear(pUnit, 0, 2, 0);
     REQUIRE(pMonster != nullptr);
-    D2UnitStrc * pItem = DropNear(pUnit, "hax", -2, 0);
+    UNIT * pItem = DropNear(pUnit, "hax", -2, 0);
     REQUIRE(pItem != nullptr);
     D2DamageStrc tDamage;
     memset(&tDamage, 0, sizeof(tDamage));

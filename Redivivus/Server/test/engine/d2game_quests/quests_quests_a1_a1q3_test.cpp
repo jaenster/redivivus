@@ -198,7 +198,7 @@ TEST_CASE("quests: A1Q3 using the Malus stand") {
     A1Q3::OperateFuncUseMalus(&tOp);
     const std::vector<uint32_t> aItems = tSpawns.Added(UNIT_ITEM);
     REQUIRE(aItems.size() == 1);
-    D2UnitStrc * pDropped = D2Game::UNIT::SUnit::FindUnitFromTable(tPlayer.pGame, UNIT_ITEM, aItems[0]);
+    UNIT * pDropped = D2Game::UNIT::SUnit::FindUnitFromTable(tPlayer.pGame, UNIT_ITEM, aItems[0]);
     REQUIRE(pDropped != nullptr);
     CHECK(D2Common::ITEMS::Items::GetItemsTxtCode(pDropped) == kMalus);
     CHECK(tStand.Get()->eAnimMode.eObjectMode == 2);

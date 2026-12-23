@@ -21,7 +21,7 @@
       ],
       "usedTypes": [
         "D2MissilesTxt",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -65,7 +65,7 @@
       ],
       "usedTypes": [
         "D2MissileSrvCollideCtxStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "beb3c0ff",
@@ -97,7 +97,7 @@
       ],
       "usedTypes": [
         "D2MissileSrvCollideCtxStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitType",
         "int32_t"
       ],
@@ -129,7 +129,7 @@
       ],
       "usedTypes": [
         "D2MissileSrvCollideCtxStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "40648e60",
@@ -159,7 +159,7 @@
       ],
       "usedTypes": [
         "D2MissileSrvCollideCtxStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "5e137807",

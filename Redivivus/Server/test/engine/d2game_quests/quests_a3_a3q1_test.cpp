@@ -499,7 +499,7 @@ TEST_CASE("quests: A3Q1 Hratli's start and end object inits spawn him once") {
     CHECK(pBlock->nHratliX == tInit.nX);
     CHECK(pBlock->nHratliY == tInit.nY);
     CHECK(bool(pBlock->bHratliMapAiSet));
-    D2UnitStrc * pHratli = D2Game::UNIT::SUnit::FindUnitFromTable(tPlayer.pGame, UNIT_MONSTER, pBlock->nHratliGUID);
+    UNIT * pHratli = D2Game::UNIT::SUnit::FindUnitFromTable(tPlayer.pGame, UNIT_MONSTER, pBlock->nHratliGUID);
     REQUIRE(pHratli != nullptr);
     CHECK(UnitGetClass(pHratli) == kHratli);
     // InitHratliMapAi with no map: stores it and stops there.

@@ -32,7 +32,7 @@ void ClearForge(D2BitBufferStrc * pRecord) {
     }
 }
 
-D2UnitStrc * GiveSoulstone(::SGAMEDATA * pGame, D2UnitStrc * pPlayer) {
+UNIT * GiveSoulstone(::SGAMEDATA * pGame, UNIT * pPlayer) {
     return Q::ItemRewardItemInInventory(pGame, pPlayer, (int32_t)kSoulstone, 0, QUALITY_NORMAL, 0);
 }
 
@@ -48,7 +48,7 @@ int ForgeClass() {
     return -1;
 }
 
-D2ObjectOperateFnArg Operate(::SGAMEDATA * pGame, D2UnitStrc * pForge, D2UnitStrc * pAttacker) {
+D2ObjectOperateFnArg Operate(::SGAMEDATA * pGame, UNIT * pForge, UNIT * pAttacker) {
     D2ObjectOperateFnArg t;
     memset(&t, 0, sizeof(t));
     t.sArg.pGame = pGame;
@@ -60,7 +60,7 @@ D2ObjectOperateFnArg Operate(::SGAMEDATA * pGame, D2UnitStrc * pForge, D2UnitStr
 
 std::vector<uint32_t> GroundCodes(UnitScope & tUnits) {
     std::vector<uint32_t> a;
-    for (D2UnitStrc * p : tUnits.Added(UNIT_ITEM)) {
+    for (UNIT * p : tUnits.Added(UNIT_ITEM)) {
         if (D2Common::Units::UnitGetRoom(p)) {
             a.push_back(D2Common::ITEMS::Items::GetItemsTxtCode(p));
         }
@@ -119,7 +119,7 @@ TEST_CASE("quests: A4Q3 Cain's lines accept the quest, hand over the soulstone a
     D2QuestDataStrc * pTerror = Quest(pGame, QUESTINT_TerrorsEnd);
     D2QuestDataA4Q3Strc * pBlock = pQuest->pQuestSpecificData.pA4Q3;
     D2BitBufferStrc * pRecord = tPlayer.Record();
-    D2UnitStrc * pCain = SpawnNear(pGame, tPlayer.pUnit, kCain);
+    UNIT * pCain = SpawnNear(pGame, tPlayer.pUnit, kCain);
     REQUIRE(pCain != nullptr);
     ClearForge(pRecord);
     memset(pBlock, 0, sizeof(*pBlock));
@@ -197,7 +197,7 @@ TEST_CASE("quests: A4Q3 closing Cain's dialog broadcasts journal 1 or 4 and sync
     D2QuestDataStrc * pQuest = Quest(pGame, QUESTINT_HellsForge);
     D2QuestDataA4Q3Strc * pBlock = pQuest->pQuestSpecificData.pA4Q3;
     D2BitBufferStrc * pRecord = tPlayer.Record();
-    D2UnitStrc * pCain = SpawnNear(pGame, tPlayer.pUnit, kCain);
+    UNIT * pCain = SpawnNear(pGame, tPlayer.pUnit, kCain);
     REQUIRE(pCain != nullptr);
     ClearForge(pRecord);
     memset(pBlock, 0, sizeof(*pBlock));
@@ -277,7 +277,7 @@ TEST_CASE("quests: A4Q3 Cain's gossip follows the stage, the soulstone and the r
     D2QuestDataStrc * pQuest = Quest(pGame, QUESTINT_HellsForge);
     D2QuestDataA4Q3Strc * pBlock = pQuest->pQuestSpecificData.pA4Q3;
     D2BitBufferStrc * pRecord = tPlayer.Record();
-    D2UnitStrc * pCain = SpawnNear(pGame, tPlayer.pUnit, kCain);
+    UNIT * pCain = SpawnNear(pGame, tPlayer.pUnit, kCain);
     REQUIRE(pCain != nullptr);
     ClearForge(pRecord);
     memset(pBlock, 0, sizeof(*pBlock));
@@ -449,7 +449,7 @@ TEST_CASE("quests: A4Q3 the hammer drops from its monster and the counters follo
     D2QuestDataStrc * pQuest = Quest(pGame, QUESTINT_HellsForge);
     D2QuestDataA4Q3Strc * pBlock = pQuest->pQuestSpecificData.pA4Q3;
     memset(pBlock, 0, sizeof(*pBlock));
-    D2UnitStrc * pMonster = SpawnNear(pGame, tPlayer.pUnit, kCain);
+    UNIT * pMonster = SpawnNear(pGame, tPlayer.pUnit, kCain);
     REQUIRE(pMonster != nullptr);
 
     // MonsterKilledCallback: not introduced -> nothing; introduced -> 'hfh ' on the ground, count 1.
@@ -463,13 +463,13 @@ TEST_CASE("quests: A4Q3 the hammer drops from its monster and the counters follo
     CHECK(GroundCodes(tUnits) == std::vector<uint32_t>{kHammer});
 
     // DecrementHellforgeWeaponCount: only for a hammer.
-    D2UnitStrc * pHammer = tUnits.Added(UNIT_ITEM)[0];
+    UNIT * pHammer = tUnits.Added(UNIT_ITEM)[0];
     D2QuestArgStrc tDrop = MakeArg(pGame, 9, tPlayer.pUnit, pHammer);
     A4Q3::DecrementHellforgeWeaponCount(pQuest, &tDrop);
     CHECK(pBlock->nHammerDropCount == 0);
     D2QuestArgStrc tNot = MakeArg(pGame, 9, tPlayer.pUnit, nullptr);
     pBlock->nHammerDropCount = 5;
-    D2UnitStrc * pStone = GiveSoulstone(pGame, tPlayer.pUnit);
+    UNIT * pStone = GiveSoulstone(pGame, tPlayer.pUnit);
     REQUIRE(pStone != nullptr);
     tNot.pTarget = pStone;
     A4Q3::DecrementHellforgeWeaponCount(pQuest, &tNot);
@@ -514,7 +514,7 @@ TEST_CASE("quests: A4Q3 the forge takes the soulstone and breaks on the third ha
     memset(pBlock, 0, sizeof(*pBlock));
     const int nForge = ForgeClass();
     REQUIRE(nForge >= 0);
-    D2UnitStrc * pForge = ObjectNear(pGame, tPlayer.pUnit, nForge);
+    UNIT * pForge = ObjectNear(pGame, tPlayer.pUnit, nForge);
     REQUIRE(pForge != nullptr);
 
     // InitFuncHellForge: not introduced -> mode 3 (smashed look); introduced -> mode nForgeStage and,
@@ -623,7 +623,7 @@ TEST_CASE("quests: A4Q3 the forge drops four passes of gems and then a rune") {
     memset(pBlock, 0, sizeof(*pBlock));
     const int nForge = ForgeClass();
     REQUIRE(nForge >= 0);
-    D2UnitStrc * pForge = ObjectNear(pGame, tPlayer.pUnit, nForge);
+    UNIT * pForge = ObjectNear(pGame, tPlayer.pUnit, nForge);
     REQUIRE(pForge != nullptr);
     // The gem tables of TimerCallbackDropForgeRunes: chipped (quality 4), flawed (3 and 2), normal (1)
     // amethyst, ruby, sapphire, topaz, emerald, diamond, skull.

@@ -17,7 +17,7 @@
         "SetMonsterFlags"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitFlags"
       ],
       "dh": "8c8010df",

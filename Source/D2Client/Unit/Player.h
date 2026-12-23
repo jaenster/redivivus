@@ -21,20 +21,20 @@ struct ROOM;
 struct D2ServerMessageHandleStrc;
 struct D2SkillStrc;
 struct D2UnderMouseStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct SGAMEDATA;
 typedef uint32_t eD2UnitType;
 #ifndef RECON_FPTD_PFN_PlayerModeMoveFn
 #define RECON_FPTD_PFN_PlayerModeMoveFn
-typedef void (__fastcall *PFN_PlayerModeMoveFn)(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, DWORD nModeIndex, int32_t nX, int32_t nY);
+typedef void (__fastcall *PFN_PlayerModeMoveFn)(::SGAMEDATA * pGame, struct UNIT * pUnit, DWORD nModeIndex, int32_t nX, int32_t nY);
 #endif
 #ifndef RECON_FPTD_PFN_PlayerModeStartFn
 #define RECON_FPTD_PFN_PlayerModeStartFn
-typedef void (__fastcall *PFN_PlayerModeStartFn)(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, DWORD nModeIndex, struct D2UnitStrc * pTargetUnit);
+typedef void (__fastcall *PFN_PlayerModeStartFn)(::SGAMEDATA * pGame, struct UNIT * pUnit, DWORD nModeIndex, struct UNIT * pTargetUnit);
 #endif
 #ifndef RECON_FPTD_pfnPlayerModeNetMsg
 #define RECON_FPTD_pfnPlayerModeNetMsg
-typedef void (__fastcall *pfnPlayerModeNetMsg)(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2ClientStrc * pClient, int32_t nModeIndex);
+typedef void (__fastcall *pfnPlayerModeNetMsg)(::SGAMEDATA * pGame, struct UNIT * pUnit, struct D2ClientStrc * pClient, int32_t nModeIndex);
 #endif
 
 // Data types
@@ -58,15 +58,15 @@ struct D2PlayerModeAttribsStrc {
 #ifndef D2_DEFINED_D2PlayerModeFnPairStrc
 #define D2_DEFINED_D2PlayerModeFnPairStrc
 struct D2PlayerModeFnPairStrc {
-    /* 0x00 */ void (__fastcall *pfnMoveToLocation)(::SGAMEDATA *, struct D2UnitStrc *, DWORD, int32_t, int32_t); // Called by PlrModesMoveToLocation as gaPlayerModeMoveFuncs[n*2]: RET 0xc, three stack arguments
-    /* 0x04 */ void (__fastcall *pfnStartMode)(::SGAMEDATA *, struct D2UnitStrc *, DWORD, struct D2UnitStrc *); // Called by StartModeID as gaPlayerModeMoveFuncs[n*2+1]: RET 8, two stack arguments
+    /* 0x00 */ void (__fastcall *pfnMoveToLocation)(::SGAMEDATA *, struct UNIT *, DWORD, int32_t, int32_t); // Called by PlrModesMoveToLocation as gaPlayerModeMoveFuncs[n*2]: RET 0xc, three stack arguments
+    /* 0x04 */ void (__fastcall *pfnStartMode)(::SGAMEDATA *, struct UNIT *, DWORD, struct UNIT *); // Called by StartModeID as gaPlayerModeMoveFuncs[n*2+1]: RET 8, two stack arguments
 };
 
 #endif // D2_DEFINED_D2PlayerModeFnPairStrc
 #ifndef D2_DEFINED_D2PlayerModeNetMsgStrc
 #define D2_DEFINED_D2PlayerModeNetMsgStrc
 struct D2PlayerModeNetMsgStrc {
-    /* 0x00 */ void (__fastcall *pfnSend)(::SGAMEDATA *, struct D2UnitStrc *, struct D2ClientStrc *, int32_t); // Handler that sends the net message for this player animation mode
+    /* 0x00 */ void (__fastcall *pfnSend)(::SGAMEDATA *, struct UNIT *, struct D2ClientStrc *, int32_t); // Handler that sends the net message for this player animation mode
     /* 0x04 */ int32_t nMoveModeByte; // Mode byte sent in packet 0x0F PlayerMove (read as a byte by SendPlayerMoveOrObject / SendPlayerMove / SendPlayerStop)
     /* 0x08 */ int32_t nObjModeByte; // Mode byte sent in packet 0x10 CharToObj; equals nMoveModeByte except for the move/stop modes, where it is one higher
 };
@@ -100,45 +100,45 @@ namespace D2Client::UNIT::Player {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 // Client-side reaction handler invoked when a unit stat changes; dwStatIdAndSubIndex packs the stat id (high 16 bits, eD2UnitStat) and a sub-index (low 16 bits), nValue is the new value. Dispatches on stat id: item_lightradius/item_lightcolor update the unit's rendered light; item_nonclassskill/item_singleskill add or remove a granted skill on a player (AddSkill when newly granted and class-eligible, RemoveSkillCallback when value drops to 0 and skill level is gone); item_charged_skill adds/removes a charged item skill (decoding charge level/max from the sub-index and item charge count, gated on the item owner matching the player). All other stats are no-ops here. Player/UI-side only.
 // @sourcefile .\UNIT\Player.cpp
-void __fastcall OnStatChanged(uint32_t dwUnused, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItem, uint32_t dwStatIdAndSubIndex, uint32_t dwUnused2, int32_t nValue);
+void __fastcall OnStatChanged(uint32_t dwUnused, struct UNIT * pUnit, struct UNIT * pItem, uint32_t dwStatIdAndSubIndex, uint32_t dwUnused2, int32_t nValue);
 // Initialises a player unit entering a room on the client side: registers the unit in the active slot, allocates a dynamic path, creates inventory and skill list, allocates stat list with base rates at 100, sets unit flags, handles dead/corpse collision state, allocates a light map (dimmed for other players), seeds the RNG direction for non-local players, and preloads adjacent-room monster COFs.
-void __fastcall JoinRoomSetup(struct D2UnitStrc * pUnit, struct ROOM * pRoom, int32_t nX, int32_t nY);
-void __fastcall FreePlayerUnit(struct D2UnitStrc * pUnit);
+void __fastcall JoinRoomSetup(struct UNIT * pUnit, struct ROOM * pRoom, int32_t nX, int32_t nY);
+void __fastcall FreePlayerUnit(struct UNIT * pUnit);
 // Client-side player message/command dispatcher: applies a queued action (nMessageType) to a player unit from a D2ServerMessageHandleStrc. Frees any active light map and clears the current skill (except for type 0x13), restores path velocity, and resolves town vs non-town neutral mode. Switches on the message type to: set move/attack/interact targets (0/1/2/0x17/0x18), play a get-hit (6) / block (0x12) / cold-hit overlay+sound (0x13) / knockback (0x14) reaction, run skill cast/validate paths (0x15/0x16) , handle death (8/9) including closing panels and clearing trade/selection, and set run/skill anim modes (0x19). Returns 1 on success; on a failed skill/target it falls through to sSetAnimModeAndMoveToCurrentPos and returns 0. Halts via Fog ErrorManager on an invalid message type.
-BOOL __fastcall PlayerMessage(int32_t nMessageType, struct D2UnitStrc * pUnit, struct D2ServerMessageHandleStrc * pMessage, int32_t eNeutralMode);
-void __fastcall InteractAtTarget(struct D2UnitStrc * pTargetUnit);
-uint32_t __fastcall SkillCheckAuraRange(struct D2SkillStrc * pSkill, struct D2UnitStrc * pUnit, int * pnMinX, int * pnMinY);
+BOOL __fastcall PlayerMessage(int32_t nMessageType, struct UNIT * pUnit, struct D2ServerMessageHandleStrc * pMessage, int32_t eNeutralMode);
+void __fastcall InteractAtTarget(struct UNIT * pTargetUnit);
+uint32_t __fastcall SkillCheckAuraRange(struct D2SkillStrc * pSkill, struct UNIT * pUnit, int * pnMinX, int * pnMinY);
 BOOL __stdcall CheckPendingInteraction(int32_t nTargetType, int32_t nTargetGUID);
 void __stdcall ClearRecursionClick();
 BOOL __fastcall IsUnitNotMoving(struct D2UnderMouseStrc * pUnderMouse);
 // Client input dispatcher for map clicks. Converts raw screen coordinates to perspective-view world coords, builds a D2UnderMouseStrc with the player and currently selected unit, sets run/walk and force-move flags from mouseEventFlags, then dispatches to the appropriate handler based on clickType (0=left-down, 1=left-hold, 2=left-up, 3=right-down, 4=right-hold, 5=right-up). Guards against re-entrant calls and ESC-menu-open state.
 int __fastcall ClickMap(int32_t clickType, int32_t nX, int32_t nY, uint16_t mouseEventFlags);
-uint8_t __stdcall GetWeaponTypeForAnimation(struct D2UnitStrc * pPlayerUnit, struct D2UnitStrc * pUnit);
+uint8_t __stdcall GetWeaponTypeForAnimation(struct UNIT * pPlayerUnit, struct UNIT * pUnit);
 // Client-side handler for a player-death message (msg ptr arg: type byte at +1, dead-unit GUID at +2, killer GUID at +6). Locates the dead player unit; if inactive sets its anim mode to Death. If the dead unit is the local player, finds the killer unit, makes the corpse non-colliding (width 5), and copies the dead unit's position/facing onto the corpse. Then walks the dead unit's inventory unequipping each equipped (grid type 3) item: swaps primary weapon, clears weapon anim mode flags, removes item stats, reloads the unit COF, and drops the item from the client object table.
 void __fastcall HandlePlayerDeath(struct D2SCmdSynchDeadBodyStrc * pDeathMsg);
 BOOL __fastcall GetAppearanceBytes(uint32_t * pAppearanceOut, uint32_t nBufSize);
 BOOL __fastcall GetMercAppearanceBytes(uint32_t * pAppearanceOut, uint32_t nBufSize);
 // Teleports a player unit to a new room/position (via PATH_CheckCollisionFlags) and, if the unit was in a movement mode, re-issues the appropriate walk/run PlayerMessage to resume movement toward the previous target unit or coordinates.
-void __fastcall WarpPlayerAndContinueMove(struct D2UnitStrc * pUnit, struct ROOM * pRoom, uint16_t nNewX, uint16_t nNewY);
+void __fastcall WarpPlayerAndContinueMove(struct UNIT * pUnit, struct ROOM * pRoom, uint16_t nNewX, uint16_t nNewY);
 // Per-frame client-side state machine driving a player unit's current animation mode. Uses gaPlayerInitStats[playerMode] flag columns to decide behavior: steps the path and plays footstep sounds for moving modes, advances/handles the skill cast step (setting skill flags and re-issuing the current skill) for action modes, and advances or clamps the animation frame per the mode's loop/freeze attribute. On animation completion it transitions the mode: KnockBack restores position/velocity and reverts to GetHit; players with a queued skill set a pending-interact flag; otherwise it clears the current skill, frees the light map, and reverts to Neutral/TownNeutral. Also reloads the COF when needed, handles room-change updates, interpolates facing direction, cancels run/walk, applies active damage-state skill effects, and resolves player collision.
 // @blizzard UnitProcessPlayerModeSimulation
-void __fastcall UnitProcessPlayerModeSimulation(struct D2UnitStrc * pUnit);
-uint8_t * __fastcall GetMonsterComponents(struct D2UnitStrc * pUnit);
-uint16_t * __fastcall GetMonsterOwnerId(struct D2UnitStrc * pUnit);
-void __fastcall UpdateMonsterAllegiance(struct D2UnitStrc * pUnit, uint8_t byOldAllegiance, uint8_t byNewAllegiance);
+void __fastcall UnitProcessPlayerModeSimulation(struct UNIT * pUnit);
+uint8_t * __fastcall GetMonsterComponents(struct UNIT * pUnit);
+uint16_t * __fastcall GetMonsterOwnerId(struct UNIT * pUnit);
+void __fastcall UpdateMonsterAllegiance(struct UNIT * pUnit, uint8_t byOldAllegiance, uint8_t byNewAllegiance);
 void __stdcall ClearServerAndClientUnitLists();
 // Iterates all 128 buckets of the server-side unit hash table. For each unit calls UpdateUnitFrame, then looks up the matching entry in the client-side hash table and dispatches DispatchMonsterAiBehavior (monsters) or ExecuteClientFunc (objects). Halts fatally on unit-type mismatch.
-void __stdcall CUnitUpdateClientFramesAndAI(struct D2UnitStrc * * pUnitHashTable);
-void __fastcall HandshakeSetClientPlayerUnit(struct D2UnitStrc * pUnit);
-struct D2UnitStrc * __stdcall GetPlayerUnitUI();
-struct D2UnitStrc * __stdcall UnitGetControlUnit();
+void __stdcall CUnitUpdateClientFramesAndAI(struct UNIT * * pUnitHashTable);
+void __fastcall HandshakeSetClientPlayerUnit(struct UNIT * pUnit);
+struct UNIT * __stdcall GetPlayerUnitUI();
+struct UNIT * __stdcall UnitGetControlUnit();
 uint32_t __stdcall IsPlayerDead();
 #endif // D2_MODULE_D2Client
 // 29 internal functions (defined in .cpp)
 
 // Extern entries for hand-written callers (each forwards to the function of its name)
-uint32_t __stdcall PLAYER_CheckSkillUsability_Extern(int * pnUsabilityCode, struct D2UnitStrc * pUnit, struct D2SkillStrc * * ppSkill);
-uint32_t __stdcall PLAYER_ValidateSkillMessage_Extern(int * pnUsabilityCode, struct D2UnitStrc * pUnit, struct D2ServerMessageHandleStrc * pServerMessageHandle);
-BOOL __stdcall CLIENT_MovePlayerToPosition_Extern(struct D2UnitStrc * pUnit, int16_t nX, int16_t nY, int32_t nSkillActionMode);
+uint32_t __stdcall PLAYER_CheckSkillUsability_Extern(int * pnUsabilityCode, struct UNIT * pUnit, struct D2SkillStrc * * ppSkill);
+uint32_t __stdcall PLAYER_ValidateSkillMessage_Extern(int * pnUsabilityCode, struct UNIT * pUnit, struct D2ServerMessageHandleStrc * pServerMessageHandle);
+BOOL __stdcall CLIENT_MovePlayerToPosition_Extern(struct UNIT * pUnit, int16_t nX, int16_t nY, int32_t nSkillActionMode);
 
 } // namespace D2Client::UNIT::Player

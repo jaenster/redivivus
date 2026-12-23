@@ -23,11 +23,11 @@ using D2GamePlayersTest::TestPlayer;
 
 constexpr int kSkeleton = 0;
 
-int X(D2UnitStrc * p) {
+int X(UNIT * p) {
     return D2Common::Units::GetXPosFromDynamicPathUnit(p);
 }
 
-int Y(D2UnitStrc * p) {
+int Y(UNIT * p) {
     return D2Common::Units::GetYPosFromDynamicPathUnit(p);
 }
 
@@ -44,7 +44,7 @@ TEST_CASE("unitgame: a unit outside the client's rooms is announced and removed 
     ResetSeed(0xe001);
     // The player stands in the Rogue Encampment; the skeleton is in the Blood Moor, so its room is
     // not one of the client's adjacent rooms.
-    D2UnitStrc * pMon = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX, w->nY, 1);
+    UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX, w->nY, 1);
     REQUIRE(pMon != nullptr);
     tP.Drain();
     // InitUnitForClient announces the room a unit is moving into (GetTargetRoom: the path's next room,

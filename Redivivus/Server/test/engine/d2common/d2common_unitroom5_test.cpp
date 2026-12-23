@@ -44,7 +44,7 @@ D2cTestUnit * NewStatic(int nX, int nY, int nScreenY) {
 // The room's unit list, head first.
 int ListLength(ROOM * pRoom) {
     int n = 0;
-    for (D2UnitStrc * p = pRoom->pUnitList; p; p = p->ptRoomNext) {
+    for (UNIT * p = pRoom->pUnitList; p; p = p->ptRoomNext) {
         n++;
     }
     return n;

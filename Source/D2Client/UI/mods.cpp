@@ -150,7 +150,7 @@ D2MonTypeTxt * __fastcall GetMonTypeLine(int32_t nMonType) {
     return D2Common::ITEMS::Items::sgptDataTable->pTxtMonType;
 }
 
-void __fastcall FormatItemStatLine(D2UnitStrc * pUnit, uint16_t * wszText, int32_t nMaxBufferSize, int32_t nStatListFlags, uint32_t nStatId) {
+void __fastcall FormatItemStatLine(::UNIT * pUnit, uint16_t * wszText, int32_t nMaxBufferSize, int32_t nStatListFlags, uint32_t nStatId) {
     D2StatStrc anStatValues[128];
     uint16_t wString2[128];
     uint16_t wString1[128];
@@ -228,9 +228,9 @@ void __fastcall FormatItemStatLine(D2UnitStrc * pUnit, uint16_t * wszText, int32
     }
 }
 
-// NOTE: Register params: pUnit (ECX): D2UnitStrc *, pwszOutputBuffer (EDX): short *
+// NOTE: Register params: pUnit (ECX): UNIT *, pwszOutputBuffer (EDX): short *
 // 1.14d mac: 000c1e4c
-void __fastcall DamageToUndeadText(D2UnitStrc * pUnit, short * pwszOutputBuffer, int32_t nMaxBufferSize) {
+void __fastcall DamageToUndeadText(::UNIT * pUnit, short * pwszOutputBuffer, int32_t nMaxBufferSize) {
     int nInitCount;
     uint16_t* pInitDst;
     uint16_t wszTooltipLine[128];
@@ -266,7 +266,7 @@ void __fastcall DamageToUndeadText(D2UnitStrc * pUnit, short * pwszOutputBuffer,
     D2Lang::Unicode::UNISYS::toUnicode((uint16_t*)pwszOutputBuffer, wszTooltipLine);
 }
 
-static void __stdcall sBuildStatListDesc(D2UnitStrc * pUnit, D2StatListExStrc * pStatList, int * pnStatValues) {
+static void __stdcall sBuildStatListDesc(::UNIT * pUnit, D2StatListExStrc * pStatList, int * pnStatValues) {
     // Static local variables (originally global data)
     static int gnSkillStatListDescCount = 0x8f; D2_STATIC_GUARD(gnSkillStatListDescCount, "D2Client::UI::SkillDesc::sBuildStatListDesc::gnSkillStatListDescCount");
     static eD2UnitStat gnSkillDescLayoutA[572] = {
@@ -961,7 +961,7 @@ static void __stdcall sBuildStatListDesc(D2UnitStrc * pUnit, D2StatListExStrc * 
 }
 
 // 1.14d mac: 000c519b
-static int32_t __stdcall sCalcStatGroupValue(int32_t nStatValue, D2ItemStatCostTxt * pItemStatCostTxt, D2UnitStrc * pUnit, eD2UnitStat eStat) {
+static int32_t __stdcall sCalcStatGroupValue(int32_t nStatValue, D2ItemStatCostTxt * pItemStatCostTxt, ::UNIT * pUnit, eD2UnitStat eStat) {
     if (pItemStatCostTxt->op >= 2 && pItemStatCostTxt->op <= 5) {
       eD2UnitStat eBaseStat = (eD2UnitStat)pItemStatCostTxt->opBase;
       D2ItemStatCostTxt* pBaseStatTxt = (int)eBaseStat >= 0 && (int)eBaseStat < D2Common::ITEMS::Items::sgptDataTable->nNumStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost + eBaseStat : nullptr;
@@ -980,7 +980,7 @@ static int32_t __stdcall sCalcStatGroupValue(int32_t nStatValue, D2ItemStatCostT
     return nStatValue;
 }
 
-BOOL __stdcall CalcStatGroupMinMax(D2UnitStrc * pUnit, D2StatListExStrc * pStatList, eD2UnitStat eUnitStat, int32_t nGroupValue, D2ItemStatCostTxt * pItemStatCostTxt, BOOL * pbIsFirstInGroup) {
+BOOL __stdcall CalcStatGroupMinMax(::UNIT * pUnit, D2StatListExStrc * pStatList, eD2UnitStat eUnitStat, int32_t nGroupValue, D2ItemStatCostTxt * pItemStatCostTxt, BOOL * pbIsFirstInGroup) {
     if (!pItemStatCostTxt->dgrp) {
       return 0;
     }
@@ -1003,7 +1003,7 @@ BOOL __stdcall CalcStatGroupMinMax(D2UnitStrc * pUnit, D2StatListExStrc * pStatL
     return 1;
 }
 
-static BOOL __stdcall sItemStatCostDescFuncDGrpFunc(D2UnitStrc * pUnit, D2StatListExStrc * pStatList, int32_t nStatId, int32_t nStatParam, int32_t nStatValue, uint16_t * wszOutputBuffer) {
+static BOOL __stdcall sItemStatCostDescFuncDGrpFunc(::UNIT * pUnit, D2StatListExStrc * pStatList, int32_t nStatId, int32_t nStatParam, int32_t nStatValue, uint16_t * wszOutputBuffer) {
     // Static local variables (originally global data)
     static uint16_t gaMonsterBoss_Flags_Lo[4] = { 0x52f3, 0x52f5, 0x52f2, 0x52f4 }; D2_STATIC_GUARD(gaMonsterBoss_Flags_Lo, "D2Client::UI::SkillDesc::sItemStatCostDescFuncDGrpFunc::gaMonsterBoss_Flags_Lo");
 
@@ -1492,7 +1492,7 @@ static BOOL __stdcall sItemStatCostDescFuncDGrpFunc(D2UnitStrc * pUnit, D2StatLi
           break;
         }
 
-        D2UnitStrc* pPlayer = pUnit;
+        ::UNIT* pPlayer = pUnit;
         if (!pPlayer || UnitGetType(pPlayer) != UNIT_PLAYER) {
           pPlayer = UNIT::Player::GetPlayerUnitUI();
         }
@@ -1690,7 +1690,7 @@ struct ChargeDescCharStrc {
     D2_FORCEINLINE ChargeDescCharStrc() : wChar(0) {}
 };
 
-static void __stdcall sBuildChargeSkillDesc(D2UnitStrc * pUnit, uint16_t * wszOutputBuffer, D2SkillChargeDescStrc * pnStatData) {
+static void __stdcall sBuildChargeSkillDesc(::UNIT * pUnit, uint16_t * wszOutputBuffer, D2SkillChargeDescStrc * pnStatData) {
     // Static local variables (originally global data)
     static uint32_t gnSkillChargeDescCount = 0x6; D2_STATIC_GUARD(gnSkillChargeDescCount, "D2Client::UI::SkillDesc::sBuildChargeSkillDesc::gnSkillChargeDescCount");
 
@@ -1775,7 +1775,7 @@ static void __stdcall sBuildChargeSkillDesc(D2UnitStrc * pUnit, uint16_t * wszOu
 }
 
 // 1.14d mac: 000c28e9
-void __fastcall BuildStatBuffDesc(D2UnitStrc * pUnit, uint16_t * wszOutputBuffer, int32_t nMaxBufferSize, int32_t bIncludeUndeadDamage, eD2States eState, eD2States eState2, uint32_t eStatListFlags, int32_t bAppendNewline) {
+void __fastcall BuildStatBuffDesc(::UNIT * pUnit, uint16_t * wszOutputBuffer, int32_t nMaxBufferSize, int32_t bIncludeUndeadDamage, eD2States eState, eD2States eState2, uint32_t eStatListFlags, int32_t bAppendNewline) {
     // codegen-chosen: both lines are constructor-cleared UTF-16 units, as in sBuildChargeSkillDesc
     ChargeDescCharStrc wszDescLineBuf[128];
     ChargeDescCharStrc wszTempBufferBuf[128];
@@ -1804,9 +1804,9 @@ void __fastcall BuildStatBuffDesc(D2UnitStrc * pUnit, uint16_t * wszOutputBuffer
     }
 
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pInventory) {
-      D2UnitStrc* pInvItem = D2Common::INVENTORY::Inventory::GetFirstItem(pUnit->pInventory);
+      ::UNIT* pInvItem = D2Common::INVENTORY::Inventory::GetFirstItem(pUnit->pInventory);
       while (pInvItem) {
-        D2UnitStrc* pCarriedItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pInvItem);
+        ::UNIT* pCarriedItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pInvItem);
         if (!pCarriedItem) {
           break;
         }
@@ -1899,7 +1899,7 @@ void __fastcall BuildStatBuffDesc(D2UnitStrc * pUnit, uint16_t * wszOutputBuffer
 }
 
 // 1.14d mac: 000c210d
-void __fastcall AppendStatBuffText(D2UnitStrc * pUnit, uint16_t * wszOutputBuffer, int32_t nMaxBufferSize, int32_t bAppendNewline, uint16_t * wszPrefixText) {
+void __fastcall AppendStatBuffText(::UNIT * pUnit, uint16_t * wszOutputBuffer, int32_t nMaxBufferSize, int32_t bAppendNewline, uint16_t * wszPrefixText) {
     uint16_t wszStatBuffer[1024];
     for (size_t i = 0; i < _countof(wszStatBuffer); ++i) {
       wszStatBuffer[i] = 0;
@@ -1947,7 +1947,7 @@ void __fastcall AppendStatBuffText(D2UnitStrc * pUnit, uint16_t * wszOutputBuffe
 }
 
 // 1.14d mac: 000c4f44
-void __fastcall AppendItemBuffText(D2UnitStrc * pUnit, D2UnitStrc * pItem, uint16_t * wszOutputBuffer, int32_t nMaxBufferSize) {
+void __fastcall AppendItemBuffText(::UNIT * pUnit, ::UNIT * pItem, uint16_t * wszOutputBuffer, int32_t nMaxBufferSize) {
     uint32_t nEquippedSetMask;
     int32_t nSetIndex;
     int nSetStateIndex;
@@ -2012,7 +2012,7 @@ void __fastcall AppendItemBuffText(D2UnitStrc * pUnit, D2UnitStrc * pItem, uint1
 }
 
 // 1.14d mac: 000c50a9
-void __fastcall AppendSetBonusTextByStateValue(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, uint16_t * wszOutputBuffer, int32_t nMaxBufferSize) {
+void __fastcall AppendSetBonusTextByStateValue(::UNIT * pUnit, ::UNIT * pUnit2, uint16_t * wszOutputBuffer, int32_t nMaxBufferSize) {
     int nSetValue;
     int nFileIndex = D2Common::ITEMS::Items::GetItemQuality(pUnit2);
     if (nFileIndex != 5) {
@@ -2046,7 +2046,7 @@ void __fastcall AppendSetBonusTextByStateValue(D2UnitStrc * pUnit, D2UnitStrc * 
 }
 
 // 1.14d mac: 000c2002
-void __fastcall FormatMagicPrefixDesc(D2UnitStrc * pUnit, D2GemsTxt * pD2MagicAffixTxt, uint32_t nMagicAffixId, uint16_t * wszText1, int32_t nMaxBufferSize, uint16_t * wszText2) {
+void __fastcall FormatMagicPrefixDesc(::UNIT * pUnit, D2GemsTxt * pD2MagicAffixTxt, uint32_t nMagicAffixId, uint16_t * wszText1, int32_t nMaxBufferSize, uint16_t * wszText2) {
     D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats(5, nullptr, pUnit, (D2MagicAffixTxt*)pD2MagicAffixTxt, nMagicAffixId, 0);
     uint16_t wszStatDescBuf[1024];
     uint32_t* pStatDescWords = (uint32_t*)wszStatDescBuf;
@@ -2071,7 +2071,7 @@ void __fastcall FormatMagicPrefixDesc(D2UnitStrc * pUnit, D2GemsTxt * pD2MagicAf
 }
 
 // 1.14d mac: 000c229b
-void __fastcall FormatMagicSuffixDesc(D2UnitStrc * pUnit, D2GemsTxt * pD2MagicAffixTxt, uint32_t nMagicAffixId, uint16_t * wszText1, int32_t nMaxBufferSize, uint16_t * wszText2) {
+void __fastcall FormatMagicSuffixDesc(::UNIT * pUnit, D2GemsTxt * pD2MagicAffixTxt, uint32_t nMagicAffixId, uint16_t * wszText1, int32_t nMaxBufferSize, uint16_t * wszText2) {
     D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats(2, nullptr, pUnit, (D2MagicAffixTxt*)pD2MagicAffixTxt, nMagicAffixId, 0);
     AppendStatBuffText(pUnit, wszText1, nMaxBufferSize, 0, wszText2);
 
@@ -2088,7 +2088,7 @@ void __fastcall FormatMagicSuffixDesc(D2UnitStrc * pUnit, D2GemsTxt * pD2MagicAf
 }
 
 // 1.14d mac: 000c234c
-void __fastcall BuildMagicAffixDesc(D2UnitStrc * pUnit, uint16_t * wszText, int32_t nMaxBufferSize) {
+void __fastcall BuildMagicAffixDesc(::UNIT * pUnit, uint16_t * wszText, int32_t nMaxBufferSize) {
     D2GemsTxt* pGemsTxtLine;
     int nClearCount;
     uint16_t* wszLocalStr;

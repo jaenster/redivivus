@@ -39,26 +39,26 @@ enum : uint32_t {
     kSkill2 = 14, kSkill3 = 15, kSkill4 = 16, kDead = 17, kSequence = 18, kKnockBack = 19,
 };
 
-int32_t Stat(D2UnitStrc * pUnit, eD2UnitStat eStat) {
+int32_t Stat(UNIT * pUnit, eD2UnitStat eStat) {
     return StatsEx::GetUnitStat(pUnit, eStat, 0);
 }
 
-void SetStat(D2UnitStrc * pUnit, eD2UnitStat eStat, int32_t nValue) {
+void SetStat(UNIT * pUnit, eD2UnitStat eStat, int32_t nValue) {
     StatsEx::SetUnitStat(pUnit, eStat, nValue, 0);
 }
 
-POINT Coords(D2UnitStrc * pUnit) {
+POINT Coords(UNIT * pUnit) {
     POINT t;
     D2Common::Units::GetCoords(pUnit, &t);
     return t;
 }
 
-BOOL CanInterrupt(D2UnitStrc * pUnit, ::SGAMEDATA * pGame, uint32_t nNewMode) {
+BOOL CanInterrupt(UNIT * pUnit, ::SGAMEDATA * pGame, uint32_t nNewMode) {
     return Modes::PLRMODES_CanInterruptCurrentMode_Extern(nNewMode, pGame, pUnit);
 }
 
 // Starts a walk (mode index 2) to the first of a few nearby points the path finder reaches.
-bool StartWalk(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t nModeIndex, POINT & tTarget) {
+bool StartWalk(::SGAMEDATA * pGame, UNIT * pUnit, uint32_t nModeIndex, POINT & tTarget) {
     const POINT tFrom = Coords(pUnit);
     static const int aOffsets[][2] = {{4, 0}, {0, 4}, {-4, 0}, {0, -4}, {3, 3}, {-3, -3}, {6, 0}, {0, 6}};
     for (const auto & o : aOffsets) {
@@ -75,7 +75,7 @@ bool StartWalk(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t nModeIndex, POI
 
 // The first nSize-byte packet nOpcode about the unit: [opcode][type][guid]. The stream is not framed,
 // so a GUID byte equal to the opcode (GUID 0x20d against 0x0d) is passed over by the header.
-std::vector<uint8_t> FindUnitPacket(const std::vector<uint8_t> & aStream, uint8_t nOpcode, size_t nSize, D2UnitStrc * pUnit) {
+std::vector<uint8_t> FindUnitPacket(const std::vector<uint8_t> & aStream, uint8_t nOpcode, size_t nSize, UNIT * pUnit) {
     for (size_t i = 0; i + nSize <= aStream.size(); i++) {
         if (aStream[i] == nOpcode && aStream[i + 1] == (uint8_t)UnitGetType(pUnit) && ReadU32(&aStream[i + 2]) == UnitGetId(pUnit)) {
             return std::vector<uint8_t>(aStream.begin() + (ptrdiff_t)i, aStream.begin() + (ptrdiff_t)(i + nSize));
@@ -93,7 +93,7 @@ TEST_CASE("d2game player: the interrupt rules follow the current mode and the cu
     TestPlayer tPlayer(0, "TestP2Intr");
     REQUIRE(tPlayer.Ok());
     ::SGAMEDATA * pGame = tPlayer.pGame;
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     const uint32_t eMode = UnitGetMode(pUnit);
     // Death, Neutral, TownNeutral and Dead may always start.
     for (uint32_t nNew : {kDeath, kNeutral, kTownNeutral, kDead}) {
@@ -138,7 +138,7 @@ TEST_CASE("d2game player: cancelling a mode needs no uninterruptable state and a
     TestPlayer tPlayer(1, "TestP2Cancel");
     REQUIRE(tPlayer.Ok());
     ::SGAMEDATA * pGame = tPlayer.pGame;
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     const uint32_t eMode = UnitGetMode(pUnit);
     // Index 0 or no interrupt check: allowed; no current skill: allowed.
     CHECK(Modes::PlrModesTryCancelModeAndMoveToLocation(pGame, pUnit, 0, 1, nullptr) == 1);
@@ -180,7 +180,7 @@ TEST_CASE("d2game player: walking in town ends idle at the target") {
     TestPlayer tPlayer(1, "TestP2Walk");
     REQUIRE(tPlayer.Ok());
     ::SGAMEDATA * pGame = tPlayer.pGame;
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     Modes::PlrModesSetIdleMode(pGame, pUnit, 1, 0, 0);
     POINT tTarget = {0, 0};
     REQUIRE(StartWalk(pGame, pUnit, kWalk, tTarget));
@@ -203,7 +203,7 @@ TEST_CASE("d2game player: running in town costs no stamina and needs some to sta
     TestPlayer tPlayer(4, "TestP2RunTown");
     REQUIRE(tPlayer.Ok());
     ::SGAMEDATA * pGame = tPlayer.pGame;
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     Modes::PlrModesSetIdleMode(pGame, pUnit, 1, 0, 0);
     const int32_t nStamina = Stat(pUnit, UNITSTAT_stamina);
     REQUIRE(nStamina > 0);
@@ -231,7 +231,7 @@ TEST_CASE("d2game player: StartModeID needs a target and the mode table dispatch
     TestPlayer tOther(0, "TestP2StartB", tPlayer);
     REQUIRE(tOther.Ok());
     ::SGAMEDATA * pGame = tPlayer.pGame;
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     Modes::PlrModesSetIdleMode(pGame, pUnit, 1, 0, 0);
     // A target that is not in the unit table: nothing happens.
     Modes::StartModeID(pGame, pUnit, nullptr, kWalk, UNIT_PLAYER, 0x7ffffff3, 1);
@@ -274,7 +274,7 @@ TEST_CASE("d2game player: periodic regeneration of life, stamina and mana") {
     TestPlayer tPlayer(1, "TestP2Regen");
     REQUIRE(tPlayer.Ok());
     ::SGAMEDATA * pGame = tPlayer.pGame;
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     Modes::PlrModesSetIdleMode(pGame, pUnit, 1, 0, 0);
     REQUIRE(UnitGetMode(pUnit) == kTownNeutral);
     // Sorceress, CharStats.txt: 40 life, 35 mana, 74 stamina (8 fraction bits).
@@ -350,7 +350,7 @@ TEST_CASE("d2game player: the packet flush sends the warp and life-class packets
     TestPlayer tPlayer(1, "TestP2Flush");
     REQUIRE(tPlayer.Ok());
     ::SGAMEDATA * pGame = tPlayer.pGame;
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     const POINT tAt = Coords(pUnit);
     tPlayer.Drain();
     // eUnitFlagsEx bit 16: SendReassignPlayer with the fade, 0x15 [type][guid][x][y][fade].
@@ -384,7 +384,7 @@ TEST_CASE("d2game player: hover text expires through its event") {
     TestPlayer tPlayer(1, "TestP2Hover");
     REQUIRE(tPlayer.Ok());
     ::SGAMEDATA * pGame = tPlayer.pGame;
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     Modes::HoverTextEvent(pGame, pUnit, 0, 0);
     CHECK(pUnit->pHoverText == nullptr);
     // 0x14 overhead message: [op][0][0]["hey"\0][sender\0], three characters at least (see
@@ -409,7 +409,7 @@ TEST_CASE("d2game player: a walk that ends with a pending interaction resolves i
     TestPlayer tPlayer(1, "TestP2Pending");
     REQUIRE(tPlayer.Ok());
     ::SGAMEDATA * pGame = tPlayer.pGame;
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     D2UnitDataPlayerStrc * pData = pUnit->pUnitData.pUnitDataPlayer;
     // Two walks: one with a queued skill the sorceress lacks (Raise Skeleton, 70), which goes idle;
     // one with no skill (-1), which goes idle and tries InteractOrPick on the target (a missing
@@ -445,7 +445,7 @@ TEST_CASE("d2game player: cancelling a skill mode depends on Skills.txt flag byt
     TestPlayer tPlayer(1, "TestP2Cancel2");
     REQUIRE(tPlayer.Ok());
     ::SGAMEDATA * pGame = tPlayer.pGame;
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     D2SkillStrc * pFireBolt = D2Common::Skills::GetSkillByEnum(pUnit, (eD2Skills)36);
     REQUIRE(pFireBolt != nullptr);
     // The first skill without the flag (Skills.txt aFlagBytes[3] bit 7).
@@ -494,7 +494,7 @@ TEST_CASE("d2game player: without mana regeneration only manarecovery counts, an
     TestPlayer tPlayer(1, "TestP2NoMana");
     REQUIRE(tPlayer.Ok());
     ::SGAMEDATA * pGame = tPlayer.pGame;
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     Modes::PlrModesSetIdleMode(pGame, pUnit, 1, 0, 0);
     // sPlrModesRegenMana: STATE_nomanaregen skips the CharStats.txt part; UNITSTAT_manarecovery is
     // added either way, and the result is clamped to [-mana, max - mana].

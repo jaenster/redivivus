@@ -50,7 +50,7 @@ TEST_CASE("player3: a repair the gold cannot cover repairs as many points as the
     ITEMS_TEST_REQUIRE_TOWN();
     Hero tHero(0, "p3repair");
     REQUIRE(tHero.pPlayer != nullptr);
-    D2UnitStrc * pAxe = GiveItem(tHero.pPlayer, "gax", 0, 0, true);
+    UNIT * pAxe = GiveItem(tHero.pPlayer, "gax", 0, 0, true);
     REQUIRE(pAxe != nullptr);
     const int32_t nMax = D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pAxe);
     REQUIRE(nMax > 4);
@@ -86,7 +86,7 @@ TEST_CASE("player3: a repair takes what the carried gold lacks from the stash") 
     ITEMS_TEST_REQUIRE_TOWN();
     Hero tHero(0, "p3bank");
     REQUIRE(tHero.pPlayer != nullptr);
-    D2UnitStrc * pAxe = GiveItem(tHero.pPlayer, "gax", 0, 0, true);
+    UNIT * pAxe = GiveItem(tHero.pPlayer, "gax", 0, 0, true);
     REQUIRE(pAxe != nullptr);
     const int32_t nMax = D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pAxe);
     SetStat(pAxe, UNITSTAT_durability, 1);
@@ -110,10 +110,10 @@ TEST_CASE("player3: repair is refused by a non-smith and for an item not held") 
     Hero tHero(0, "p3norep");
     REQUIRE(tHero.pPlayer != nullptr);
     Prepare(tHero, 10000);
-    D2UnitStrc * pAxe = GiveItem(tHero.pPlayer, "hax", 0, 0, true);
+    UNIT * pAxe = GiveItem(tHero.pPlayer, "hax", 0, 0, true);
     REQUIRE(pAxe != nullptr);
     SetStat(pAxe, UNITSTAT_durability, 1);
-    D2UnitStrc * pSword = WearItem(tHero.pPlayer, "ssd", BODYLOC_R_ARM);
+    UNIT * pSword = WearItem(tHero.pPlayer, "ssd", BODYLOC_R_ARM);
     REQUIRE(pSword != nullptr);
     {
         Npc tNpc(kAkara);
@@ -128,7 +128,7 @@ TEST_CASE("player3: repair is refused by a non-smith and for an item not held") 
         Npc tNpc(kCharsi);
         tNpc.Talk(tHero.pPlayer);
         tNpc.Menu(tHero.pPlayer, 1);
-        D2UnitStrc * pLoose = GroundItem("hax");
+        UNIT * pLoose = GroundItem("hax");
         REQUIRE(pLoose != nullptr);
         tHero.TakePackets();
         CHECK(NPC::ProcessRepair(Town().pGame, tHero.pPlayer, tNpc.Guid(), UnitGetId(pLoose), 0, 0) == 3);
@@ -151,7 +151,7 @@ TEST_CASE("player3: a smith refills a throwing stack") {
     Hero tHero(0, "p3knife");
     REQUIRE(tHero.pPlayer != nullptr);
     Prepare(tHero, 100000);
-    D2UnitStrc * pKnives = GiveItem(tHero.pPlayer, "tkf", 0, 0, true);
+    UNIT * pKnives = GiveItem(tHero.pPlayer, "tkf", 0, 0, true);
     REQUIRE(pKnives != nullptr);
     const int32_t nMaxStack = CItems::GetMaxStack(pKnives);
     REQUIRE(nMaxStack > 2);
@@ -177,7 +177,7 @@ TEST_CASE("player3: the unused pray service heals for level times the missing li
     Prepare(tHero, 0);
     Npc tNpc(kAkara);
     tNpc.Talk(tHero.pPlayer);
-    D2UnitStrc * p = tHero.pPlayer;
+    UNIT * p = tHero.pPlayer;
     // A player made without a join has no life yet: give it 100 points (stored << 8).
     SetStat(p, UNITSTAT_maxhp, 100 << 8);
     const int32_t nMaxLife = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(p);

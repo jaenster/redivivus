@@ -26,13 +26,13 @@ TEST_CASE("d2game objects: a well heals Parm1/256 of maximum life and mana and s
     CHECK(pTxt->Parm[1] == 128);
     CHECK(pTxt->Parm[3] == 3);
     UnitScope tScope;
-    D2UnitStrc * pWell = SpawnObject(tPlayer.pUnit, nClass);
+    UNIT * pWell = SpawnObject(tPlayer.pUnit, nClass);
     REQUIRE(pWell != nullptr);
     // InitFuncWell: charges = Parm2 * 2.
     const uint8_t nCharges = pWell->pUnitData.pUnitDataObject->nShrineId;
     CHECK(nCharges == (uint8_t)(pTxt->Parm[2] * 2));
 
-    D2UnitStrc * p = tPlayer.pUnit;
+    UNIT * p = tPlayer.pUnit;
     const uint32_t nMaxLife = (uint32_t)StatsEx::GetMaxLifeFromUnit(p);
     const uint32_t nMaxMana = (uint32_t)StatsEx::GetMaxManaFromUnit(p);
     SetStat(p, UNITSTAT_hitpoints, 1 << 8);
@@ -73,7 +73,7 @@ TEST_CASE("d2game objects: a waypoint opens on first use and sends the waypoint 
     const int nClass = FirstWithOperateFn(23);
     REQUIRE(nClass >= 0);
     UnitScope tScope;
-    D2UnitStrc * pWp = SpawnObject(tPlayer.pUnit, nClass);
+    UNIT * pWp = SpawnObject(tPlayer.pUnit, nClass);
     REQUIRE(pWp != nullptr);
     D2Common::Units::ChangeAnimMode(pWp, 0);
     tPlayer.Drain();
@@ -106,7 +106,7 @@ TEST_CASE("d2game objects: an obelisk refuses a player with no gem in the pack")
     const int nClass = FirstWithOperateFn(17);
     REQUIRE(nClass >= 0);
     UnitScope tScope;
-    D2UnitStrc * pObelisk = SpawnObject(tPlayer.pUnit, nClass);
+    UNIT * pObelisk = SpawnObject(tPlayer.pUnit, nClass);
     REQUIRE(pObelisk != nullptr);
     D2Common::Units::ChangeAnimMode(pObelisk, 0);
     Operate(tPlayer.pUnit, pObelisk);
@@ -141,9 +141,9 @@ TEST_CASE("d2game objects: an item given to an obelisk is used up and its bonus 
     const int nClass = FirstWithOperateFn(17);
     REQUIRE(nClass >= 0);
     UnitScope tScope;
-    D2UnitStrc * pObelisk = SpawnObject(tPlayer.pUnit, nClass);
+    UNIT * pObelisk = SpawnObject(tPlayer.pUnit, nClass);
     REQUIRE(pObelisk != nullptr);
-    D2UnitStrc * p = tPlayer.pUnit;
+    UNIT * p = tPlayer.pUnit;
     ::SGAMEDATA * pGame = Town().pGame;
 
     // nParam 2 (close): SCMD 0x58 with UI type 1, the object back to mode 0, the interaction ended.
@@ -156,7 +156,7 @@ TEST_CASE("d2game objects: an item given to an obelisk is used up and its bonus 
     CHECK(ModeOf(pObelisk) == 0u);
 
     // nParam 3 with an item not on the cursor: RemoveItemIfOnCursor fails, UI type 4.
-    D2UnitStrc * pLoose = d2game_items::GroundItem("gcv");
+    UNIT * pLoose = d2game_items::GroundItem("gcv");
     REQUIRE(pLoose != nullptr);
     CHECK(D2Game::Objects::ObjectsMode::ReceiveItemToObject(pGame, p->dwId, pObelisk->dwId, pLoose->dwId, 3) == 1);
     REQUIRE(FindItemAccept(tPlayer.Drain(), pObelisk->dwId, &nType, &nState));
@@ -166,7 +166,7 @@ TEST_CASE("d2game objects: an item given to an obelisk is used up and its bonus 
     // nParam 3 with the item on the cursor: the item is destroyed, UI type 5, and the dispatch runs
     // the gaObjectsModeFuncTable entry of items.txt bSubType. Entries 0-2 (mana) and 15-17 (life)
     // have a 100 threshold, so they always fire: current and maximum become max + flag * 256.
-    D2UnitStrc * pGem = d2game_items::NewItem("gcv");
+    UNIT * pGem = d2game_items::NewItem("gcv");
     REQUIRE(pGem != nullptr);
     D2Common::Stats::StatsEx::SetUnitStat(pGem, UNITSTAT_quantity, 1, 0);
     d2game_items::OnGround(pGem);

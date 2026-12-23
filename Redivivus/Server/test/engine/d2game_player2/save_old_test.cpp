@@ -27,7 +27,7 @@ namespace {
 
 namespace Clients = D2Game::GAME::Clients;
 
-int32_t Stat(D2UnitStrc * pUnit, eD2UnitStat eStat) {
+int32_t Stat(UNIT * pUnit, eD2UnitStat eStat) {
     return D2Common::Stats::StatsEx::GetUnitStat(pUnit, eStat, 0);
 }
 
@@ -175,7 +175,7 @@ TEST_CASE("d2game player: a version 0x5b save loads through the old-format reade
         TestPlayer tLoaded(aImage.data(), (uint32_t)aImage.size(), 0, "TestOldSave");
         INFO("join result " << tLoaded.nJoinResult);
         REQUIRE(tLoaded.Ok());
-        D2UnitStrc * pUnit = tLoaded.pUnit;
+        UNIT * pUnit = tLoaded.pUnit;
         CHECK(UnitGetClass(pUnit) == 0);
         CHECK(Stat(pUnit, UNITSTAT_strength) == 50);
         CHECK(Stat(pUnit, UNITSTAT_energy) == 20);
@@ -271,7 +271,7 @@ TEST_CASE("d2game player: an old save's corpse record makes an empty corpse") {
         REQUIRE(tLoaded.Ok());
         D2CorpseStrc * pRec = D2Common::INVENTORY::Inventory::GetCorpse(tLoaded.pUnit->pInventory);
         REQUIRE(pRec != nullptr);
-        D2UnitStrc * pCorpse = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, (uint32_t)D2Common::INVENTORY::Inventory::RoomCorpseGetGUID(pRec));
+        UNIT * pCorpse = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, (uint32_t)D2Common::INVENTORY::Inventory::RoomCorpseGetGUID(pRec));
         REQUIRE(pCorpse != nullptr);
         CHECK(UnitGetClass(pCorpse) == 0);
         CHECK((pCorpse->eUnitFlags & UNITFLAG_CANBEATTACKED) == 0);
@@ -303,7 +303,7 @@ TEST_CASE("d2game player: an old save's corpse record makes an empty corpse") {
         REQUIRE(tLoaded.Ok());
         D2CorpseStrc * pRec = D2Common::INVENTORY::Inventory::GetCorpse(tLoaded.pUnit->pInventory);
         REQUIRE(pRec != nullptr);
-        D2UnitStrc * pCorpse = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, (uint32_t)D2Common::INVENTORY::Inventory::RoomCorpseGetGUID(pRec));
+        UNIT * pCorpse = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, (uint32_t)D2Common::INVENTORY::Inventory::RoomCorpseGetGUID(pRec));
         REQUIRE(pCorpse != nullptr);
         CHECK(UnitGetClass(pCorpse) == 0);
         CHECK((pCorpse->eUnitFlags & UNITFLAG_CANBEATTACKED) == 0);
@@ -333,7 +333,7 @@ TEST_CASE("d2game player: an old save's merc record makes the merc") {
         TestPlayer tLoaded(aImage.data(), (uint32_t)aImage.size(), 0, "TestOldMerc");
         INFO("join result " << tLoaded.nJoinResult);
         REQUIRE(tLoaded.Ok());
-        D2UnitStrc * pMerc = D2Game::PLAYER::PlayerPets::GetUnitPetByTypeId(pGame, tLoaded.pUnit, PETTYPE_hireable, 1);
+        UNIT * pMerc = D2Game::PLAYER::PlayerPets::GetUnitPetByTypeId(pGame, tLoaded.pUnit, PETTYPE_hireable, 1);
         REQUIRE(pMerc != nullptr);
         CHECK(UnitGetClass(pMerc) == 271);
         D2PetDataStrc * pPet = D2Game::PLAYER::PlayerPets::GetPlayersPetData(tLoaded.pUnit, (int32_t)UnitGetId(pMerc));
@@ -370,7 +370,7 @@ TEST_CASE("d2game player: an old save's merc of each hireling id gets its hireli
         TestPlayer tLoaded(aImage.data(), (uint32_t)aImage.size(), 0, "TestOldMercId");
         INFO("join result " << tLoaded.nJoinResult);
         REQUIRE(tLoaded.Ok());
-        D2UnitStrc * pMerc = D2Game::PLAYER::PlayerPets::GetUnitPetByTypeId(pGame, tLoaded.pUnit, PETTYPE_hireable, 1);
+        UNIT * pMerc = D2Game::PLAYER::PlayerPets::GetUnitPetByTypeId(pGame, tLoaded.pUnit, PETTYPE_hireable, 1);
         REQUIRE(pMerc != nullptr);
         const int32_t nClass = nId < 6 ? 271 : nId < 15 ? 338 : nId < 24 ? 359 : 561;
         CHECK(UnitGetClass(pMerc) == nClass);
@@ -515,9 +515,9 @@ OldItem Compact(const char * szCode, uint8_t nMode, uint8_t nX, uint8_t nY) {
     return t;
 }
 
-D2UnitStrc * Carried(D2UnitStrc * pUnit, const char * szCode) {
+UNIT * Carried(UNIT * pUnit, const char * szCode) {
     const int32_t nClass = D2Common::DATATBLS::ItemTbls::ItemsConvertItemCodeToItemClassId(Code(szCode));
-    for (D2UnitStrc * p = D2Common::INVENTORY::Inventory::GetFirstItem(pUnit->pInventory); p; p = D2Common::INVENTORY::Inventory::GetNextItem(p)) {
+    for (UNIT * p = D2Common::INVENTORY::Inventory::GetFirstItem(pUnit->pInventory); p; p = D2Common::INVENTORY::Inventory::GetNextItem(p)) {
         if (UnitGetClass(p) == nClass) {
             return p;
         }
@@ -553,22 +553,22 @@ TEST_CASE("d2game player: a 0x47 save restores old item records by their mode") 
     TestPlayer tLoaded(aImage.data(), (uint32_t)aImage.size(), 0, "TestOldItems");
     INFO("join result " << tLoaded.nJoinResult);
     REQUIRE(tLoaded.Ok());
-    D2UnitStrc * pCap = Carried(tLoaded.pUnit, "cap");
+    UNIT * pCap = Carried(tLoaded.pUnit, "cap");
     REQUIRE(pCap != nullptr);
     CHECK(UnitGetMode(pCap) == eD2ItemAnimMode_ns::Container);
     CHECK(D2Common::Units::GetXPosFromDynamicPathUnit(pCap) == 2);
     CHECK(D2Common::Units::GetYPosFromDynamicPathUnit(pCap) == 1);
     CHECK(D2Common::ITEMS::Items::GetItemDataItemLevel(pCap) == 17);
     CHECK(D2Common::ITEMS::Items::GetItemQuality(pCap) == QUALITY_NORMAL);
-    D2UnitStrc * pSword = Carried(tLoaded.pUnit, "lsd");
+    UNIT * pSword = Carried(tLoaded.pUnit, "lsd");
     REQUIRE(pSword != nullptr);
     CHECK(UnitGetMode(pSword) == eD2ItemAnimMode_ns::Equipment);
     CHECK(D2Common::ITEMS::Items::GetBodyLocation(pSword) == BODYLOC_R_ARM);
-    D2UnitStrc * pPotion = Carried(tLoaded.pUnit, "hp1");
+    UNIT * pPotion = Carried(tLoaded.pUnit, "hp1");
     REQUIRE(pPotion != nullptr);
     CHECK(UnitGetMode(pPotion) == eD2ItemAnimMode_ns::Belt);
     CHECK(D2Common::Units::GetXPosFromDynamicPathUnit(pPotion) == 1);
-    D2UnitStrc * pScroll = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(tLoaded.pUnit->pInventory);
+    UNIT * pScroll = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(tLoaded.pUnit->pInventory);
     REQUIRE(pScroll != nullptr);
     CHECK(UnitGetClass(pScroll) == D2Common::DATATBLS::ItemTbls::ItemsConvertItemCodeToItemClassId(Code("isc")));
 }
@@ -625,9 +625,9 @@ TEST_CASE("d2game player: a 0x47 corpse restores its grid items and drops a corp
         REQUIRE(tLoaded.Ok());
         D2CorpseStrc * pRec = D2Common::INVENTORY::Inventory::GetCorpse(tLoaded.pUnit->pInventory);
         REQUIRE(pRec != nullptr);
-        D2UnitStrc * pCorpse = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, (uint32_t)D2Common::INVENTORY::Inventory::RoomCorpseGetGUID(pRec));
+        UNIT * pCorpse = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, (uint32_t)D2Common::INVENTORY::Inventory::RoomCorpseGetGUID(pRec));
         REQUIRE(pCorpse != nullptr);
-        D2UnitStrc * pSword = Carried(pCorpse, "lsd");
+        UNIT * pSword = Carried(pCorpse, "lsd");
         REQUIRE(pSword != nullptr);
         CHECK(D2Common::Units::GetXPosFromDynamicPathUnit(pSword) == 3);
         CHECK(Carried(tLoaded.pUnit, "lsd") == nullptr);

@@ -169,7 +169,7 @@ TEST_CASE("quests: A3Q2 picking up a relic tells the client which part is still 
     D2QuestDataStrc * pQuest = Khalim(tPlayer);
     D2BitBufferStrc * pRecord = Record(tPlayer);
     // Act III not open: nothing is sent.
-    D2UnitStrc * pFlail = GiveQuestItem(tPlayer, kFlail);
+    UNIT * pFlail = GiveQuestItem(tPlayer, kFlail);
     REQUIRE(pFlail != nullptr);
     D2QuestArgStrc tArg = MakeArg(tPlayer.pGame, 4, tPlayer.pUnit, pFlail);
     tPlayer.Drain();
@@ -183,11 +183,11 @@ TEST_CASE("quests: A3Q2 picking up a relic tells the client which part is still 
     REQUIRE(GiveQuestItem(tPlayer, kEye) != nullptr);
     A3Q2::ItemPickedUpCallback(pQuest, &tArg);
     CHECK(QuestStateByte(tPlayer.Drain(), 0x10) == 2);
-    D2UnitStrc * pBrain = GiveQuestItem(tPlayer, kBrain);
+    UNIT * pBrain = GiveQuestItem(tPlayer, kBrain);
     REQUIRE(pBrain != nullptr);
     A3Q2::ItemPickedUpCallback(pQuest, &tArg);
     CHECK(QuestStateByte(tPlayer.Drain(), 0x10) == 4);
-    D2UnitStrc * pHeart = GiveQuestItem(tPlayer, kHeart);
+    UNIT * pHeart = GiveQuestItem(tPlayer, kHeart);
     REQUIRE(pHeart != nullptr);
     A3Q2::ItemPickedUpCallback(pQuest, &tArg);
     CHECK(QuestStateByte(tPlayer.Drain(), 0x10) == 5);
@@ -209,7 +209,7 @@ TEST_CASE("quests: A3Q2 picking up a relic tells the client which part is still 
     A3Q2::ItemPickedUpCallback(pQuest, &tArg);
     CHECK(QuestStateByte(tPlayer.Drain(), 0x10) == 3);
     // The eye with brain but no flail -> 3; without the brain -> 2 for eye and heart.
-    D2UnitStrc * pEye = D2Game::ITEMS::Items::Drop::HasQuestItem(tPlayer.pGame, tPlayer.pUnit, kEye);
+    UNIT * pEye = D2Game::ITEMS::Items::Drop::HasQuestItem(tPlayer.pGame, tPlayer.pUnit, kEye);
     REQUIRE(pEye != nullptr);
     tArg.pTarget = pEye;
     A3Q2::ItemPickedUpCallback(pQuest, &tArg);
@@ -244,7 +244,7 @@ TEST_CASE("quests: A3Q2 picking up a relic tells the client which part is still 
     CHECK(QuestStateByte(tPlayer.Drain(), 0x10) == 4);
     // The will: journal 7 if one was shown; no packet, since the asm returns when Act III is open
     // (the second AbleGoToAct3 test of the 0x20326671 branch can never pass: ORIGINAL).
-    D2UnitStrc * pWill = GiveQuestItem(tPlayer, kWill);
+    UNIT * pWill = GiveQuestItem(tPlayer, kWill);
     REQUIRE(pWill != nullptr);
     tArg.pTarget = pWill;
     pQuest->nStateFlagPrev = 1;

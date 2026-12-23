@@ -21,7 +21,7 @@ struct D2InventoryStrc;
 struct D2ItemsTxt;
 struct D2SetItemsTxt;
 struct D2UIMouseMsgStrc;
-struct D2UnitStrc;
+struct UNIT;
 typedef uint32_t eD2UnitStat;
 typedef uint8_t eInventoryPage;
 
@@ -111,7 +111,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2NpcShopButtonStrc {
 union INPUT_InventoryLeftClick_Slotm8 {
     operator uint32_t() const { return *reinterpret_cast<const uint32_t*>(this); }
 
-    /* 0x00 */ struct D2UnitStrc * pNpcUnit;
+    /* 0x00 */ struct UNIT * pNpcUnit;
     /* 0x00 */ int32_t nSelectedShopTab;
 };
 
@@ -157,12 +157,12 @@ void __stdcall InitializeiInventoryPages();
 void __stdcall InitColors();
 BOOL __fastcall IsInInventoryScreenRange(int32_t nX, int32_t nY);
 BOOL __stdcall IsPlayerInventoryMode();
-void __stdcall DrawSocketedItems(struct D2UnitStrc * pUnit, struct D2GridScreenCoordinates * pGridCoords, int32_t nBaseX, int32_t nBaseY);
-void __stdcall DrawInventoryContent(struct D2UnitStrc * pUnit);
+void __stdcall DrawSocketedItems(struct UNIT * pUnit, struct D2GridScreenCoordinates * pGridCoords, int32_t nBaseX, int32_t nBaseY);
+void __stdcall DrawInventoryContent(struct UNIT * pUnit);
 void __fastcall InitInventory();
 // Formats weapon damage text for item tooltips, handling one-handed, two-handed, barbarian dual-wield, throwable, and missile potion damage display. Calculates min/max damage based on weapon type, applies color coding for modified stats, and formats elemental damage for missile potions with duration scaling.
-void __stdcall PrintfBuffer(struct D2UnitStrc * pUnit, uint16_t * wszText);
-void __stdcall FormatArmorClassText(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, uint16_t * wszText);
+void __stdcall PrintfBuffer(struct UNIT * pUnit, uint16_t * wszText);
+void __stdcall FormatArmorClassText(struct UNIT * pUnit, struct UNIT * pUnit2, uint16_t * wszText);
 void __stdcall LoadBodySlotImages();
 void __stdcall FreeBodySlotImages();
 uint8_t ToggleImageLoadFlag();
@@ -177,7 +177,7 @@ void __stdcall HandleInventoryRightClick(struct D2UIMouseMsgStrc * pMsg);
 void __stdcall HandleMouseMove(struct D2UIMouseMsgStrc * pMsg);
 // Resets the shop/inventory panel UI state. Fifty-six bytes whose only writes are stores to globals through EAX, so it preserves ECX. Typed __stdcall, the decompiler treated ECX as killed by the call, and HandleShopLeftClick carries its button-loop stride there across two calls to this function - the stride became an unassigned local and the shop button scan advanced by garbage.
 void __fastcall ResetHoverAndContextState();
-void __fastcall ClearItemDescription(struct D2UnitStrc * pUnit);
+void __fastcall ClearItemDescription(struct UNIT * pUnit);
 void __stdcall SetShopPageFromNpc(uint8_t byPage);
 void __stdcall ResetInventoryState();
 void __stdcall SetRefreshFlag();
@@ -231,7 +231,7 @@ void __stdcall HandleStashLeftClick(struct D2UIMouseMsgStrc * pMsg);
 void __stdcall PanelKey(struct D2UIMouseMsgStrc * pMsg);
 void __stdcall HandleStashEscapeKey(struct D2UIMouseMsgStrc * pMsg);
 void __stdcall HandleStashRightClick(struct D2UIMouseMsgStrc * pMsg);
-void __fastcall SetStashNpcGuid(struct D2UnitStrc * pUnit);
+void __fastcall SetStashNpcGuid(struct UNIT * pUnit);
 void __stdcall CloseStash2();
 // Loads stash UI images (invstash.dc6 and invstashex.dc6 for Expansion) from DATA\GLOBAL directory. Clears the inventory overlay flag and constructs file paths using format strings from global text pool before loading DC6 graphics via ImageLoadDC6Ex.
 void __stdcall LoadStashImages();
@@ -266,11 +266,11 @@ void __stdcall ClearItemDescPending();
 void __stdcall ToggleExpansionTab();
 void __stdcall SwapWeaponSet();
 BOOL __stdcall IsMouseInRectLTRB(int32_t nLeft, int32_t nTop, int32_t nRight, int32_t nBottom);
-void __stdcall DrawHirelingName(struct D2UnitStrc * pUnit);
+void __stdcall DrawHirelingName(struct UNIT * pUnit);
 void __stdcall DrawHirelingStatLabels();
-void __stdcall DrawHirelingEmptySlots(struct D2UnitStrc * pUnit);
-void __fastcall DrawHirelingCursorHighlight(struct D2UnitStrc * pUnit);
-struct D2UnitStrc * GetMercenaryUnit();
+void __stdcall DrawHirelingEmptySlots(struct UNIT * pUnit);
+void __fastcall DrawHirelingCursorHighlight(struct UNIT * pUnit);
+struct UNIT * GetMercenaryUnit();
 void __stdcall HandleMercInvLeftDown(struct D2UIMouseMsgStrc * pMsg);
 // Handles left-click events in mercenary inventory UI. Checks for close button click, then iterates through mercenary equipment slots to handle item equipping/unequipping. Validates item compatibility with mercenary, removes items client-side, sends 0x61 packet to server, and plays appropriate success/failure sounds.
 void __stdcall HandleMercInvLeftClick(struct D2UIMouseMsgStrc * pMsg);
@@ -281,17 +281,17 @@ void __stdcall HandleRecipeScrollClick(struct D2UIMouseMsgStrc * pMsg);
 void __stdcall PanelKey2(struct D2UIMouseMsgStrc * pMsg);
 void __fastcall ExtractTextBetweenBrackets(uint16_t * wszText, short * wszDelimStart);
 void FormatWideString(uint16_t * wszDest, uint16_t * wszFormat, ...);
-void __fastcall GetItemName(struct D2UnitStrc * pUnit, uint16_t * wBuffer, int nSize);
+void __fastcall GetItemName(struct UNIT * pUnit, uint16_t * wBuffer, int nSize);
 void __stdcall ShowBookTooltip();
-void __fastcall ItemBuildSetItemTooltip(struct D2UnitStrc * pUnit);
+void __fastcall ItemBuildSetItemTooltip(struct UNIT * pUnit);
 // Displays tooltip for transmogrifiable items showing the target item type they will transform into. Checks item's bTransmogrify flag, looks up dwTMogType from ItemsTxt, formats tooltip with "Transforms into:" string followed by target item name, and positions tooltip based on current inventory page and screen coordinates.
 void __stdcall ShowTransmogrifyTooltip();
-void __stdcall LoadItemDesc(struct D2UnitStrc * pUnit, int32_t bUsePlayer);
+void __stdcall LoadItemDesc(struct UNIT * pUnit, int32_t bUsePlayer);
 void __stdcall DrawInventory();
-uint32_t __fastcall EquipItemRight(struct D2UnitStrc * pUnit, struct D2InventoryStrc * pInventory, uint32_t nBodySlot);
+uint32_t __fastcall EquipItemRight(struct UNIT * pUnit, struct D2InventoryStrc * pInventory, uint32_t nBodySlot);
 // Handles left-click equip action for inventory items. Checks equipment restrictions and sends network packets.
-uint32_t __fastcall EquipItemLeft(struct D2UnitStrc * pUnit, struct D2InventoryStrc * pInventory, uint32_t nBodySlot);
-uint32_t __fastcall EquipItemDefault(struct D2UnitStrc * pUnit, struct D2InventoryStrc * pInventory, uint32_t bodyLocation);
+uint32_t __fastcall EquipItemLeft(struct UNIT * pUnit, struct D2InventoryStrc * pInventory, uint32_t nBodySlot);
+uint32_t __fastcall EquipItemDefault(struct UNIT * pUnit, struct D2InventoryStrc * pInventory, uint32_t bodyLocation);
 void __stdcall ClickItemHandler(struct D2UIMouseMsgStrc * pMsg);
 void __stdcall InputInventoryRightClick(struct D2UIMouseMsgStrc * pMsg);
 void __stdcall SelectDefaultTabForNPC();

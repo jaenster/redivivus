@@ -18,7 +18,7 @@
 struct D2BitBufferStrc;
 struct D2QuestArgStrc;
 struct D2QuestDataStrc;
-struct D2UnitStrc;
+struct UNIT;
 
 namespace D2Game::Quests::QUESTS::A3Q0 {
 
@@ -30,9 +30,9 @@ void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestData, struc
 // A3Q0 handler [0x00] — on-interact gossip. If target is Hratli (0xfd) and this player has NOT yet completed SpokeToHratli, queue a gossip line on him: variant 1 for Amazon (nClassId==1), variant 0 otherwise. Pure flavor; no state change.
 void __fastcall NpcActivateCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
 // A3Q0 status filter — stub, always returns false (SpokeToHratli is never gated by the status-filter path).
-bool __fastcall StatusFilter(struct D2QuestDataStrc * pQuestData, struct D2UnitStrc * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode);
+bool __fastcall StatusFilter(struct D2QuestDataStrc * pQuestData, struct UNIT * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode);
 // A3Q0 active filter — decides whether Hratli (0xfd) is "interactable" for the SpokeToHratli interaction. Returns true (active) only while this player has NOT completed SpokeToHratli; once spoken, returns false.
-bool __fastcall ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct D2UnitStrc * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2UnitStrc * pUnitEx);
+bool __fastcall ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct UNIT * pUnit, struct D2BitBufferStrc * pBitBuffer, struct UNIT * pUnitEx);
 // A3Q0 handler [0x0d] — player join / quest refresh. If this player already has SpokeToHratli Completed, re-broadcast it as JustCompleted so the joining client's quest log syncs. No new progress.
 void __fastcall PlayerStartedGameCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
 // A3Q0 / QUEST_SpokeToHratli init (Act 3 quest-slot 0, internal Q17). NOT a numbered player quest — it is the hidden "Spoke To Hratli" tracking pseudo-quest. Hratli = monstats/NPC class 0xfd (253). Zeroes the 0xf-entry state-handler table, installs 3 handlers: [0x00]=Q17_Callback_00 (interact/gossip), [0x0b]=Q17_Callback_11 (dialog-played), [0x0d]=Q17_callback_13 (player-join refresh). Sets pNpcMessages=aNpcGossipData (Hratli string 0x1d1, menu), nQuestIdReal=QUEST_SpokeToHratli, status/active filters. Allocs 0x1c-byte A3Q0 specific block (Hratli spawn/coords/GUID + DRLG map ptr) and zeroes it.

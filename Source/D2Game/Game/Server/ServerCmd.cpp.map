@@ -77,7 +77,7 @@
         "GetMonsterOwnerGuidPtr"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "e05dd3b1",
       "paramStorage": [

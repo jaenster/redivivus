@@ -53,7 +53,7 @@ public:
         mnGuid = mpUnit ? mpUnit->dwId : 0;
     }
     ~ScopedUnit() {
-        D2UnitStrc * p = mpUnit ? D2Game::UNIT::SUnit::FindUnitFromTable(mpGame, (eD2UnitType)meType, mnGuid) : nullptr;
+        UNIT * p = mpUnit ? D2Game::UNIT::SUnit::FindUnitFromTable(mpGame, (eD2UnitType)meType, mnGuid) : nullptr;
         if (p) {
             ROOM * pRoom = D2Common::Units::UnitGetRoom(p);
             if (pRoom) {
@@ -64,13 +64,13 @@ public:
     }
     ScopedUnit(const ScopedUnit &) = delete;
     ScopedUnit & operator=(const ScopedUnit &) = delete;
-    D2UnitStrc * Get() const { return mpUnit; }
+    UNIT * Get() const { return mpUnit; }
     uint32_t Guid() const { return mnGuid; }
 
 private:
     ::SGAMEDATA * mpGame;
     int meType;
-    D2UnitStrc * mpUnit = nullptr;
+    UNIT * mpUnit = nullptr;
     uint32_t mnGuid = 0;
 };
 
@@ -89,7 +89,7 @@ public:
         static const int kOrder[3] = {UNIT_MISSILE, UNIT_MONSTER, UNIT_OBJECT};
         for (int nType : kOrder) {
             for (uint32_t nGuid : Added(nType)) {
-                D2UnitStrc * p = D2Game::UNIT::SUnit::FindUnitFromTable(mpGame, (eD2UnitType)nType, nGuid);
+                UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(mpGame, (eD2UnitType)nType, nGuid);
                 if (!p) {
                     continue;
                 }
@@ -111,7 +111,7 @@ public:
             for (uint32_t m : maBefore[nSlot]) {
                 bOld = bOld || m == n;
             }
-            D2UnitStrc * p = bOld ? nullptr : D2Game::UNIT::SUnit::FindUnitFromTable(mpGame, (eD2UnitType)nType, n);
+            UNIT * p = bOld ? nullptr : D2Game::UNIT::SUnit::FindUnitFromTable(mpGame, (eD2UnitType)nType, n);
             if (p && (nType != UNIT_ITEM || D2Common::Units::UnitGetRoom(p))) {
                 a.push_back(n);
             }
@@ -122,7 +122,7 @@ public:
     int AddedOfClass(int nType, int nClass) const {
         int n = 0;
         for (uint32_t nGuid : Added(nType)) {
-            D2UnitStrc * p = D2Game::UNIT::SUnit::FindUnitFromTable(mpGame, (eD2UnitType)nType, nGuid);
+            UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(mpGame, (eD2UnitType)nType, nGuid);
             n += p && (int)p->nClassId == nClass ? 1 : 0;
         }
         return n;
@@ -136,7 +136,7 @@ private:
 };
 
 // The argument ObjectsMode passes an operate function: the object, the player who operates it.
-inline D2ObjectOperateFnArg OperateArg(::SGAMEDATA * pGame, D2UnitStrc * pObject, D2UnitStrc * pPlayer) {
+inline D2ObjectOperateFnArg OperateArg(::SGAMEDATA * pGame, UNIT * pObject, UNIT * pPlayer) {
     D2ObjectOperateFnArg tArg;
     memset(&tArg, 0, sizeof(tArg));
     tArg.sArg.pGame = pGame;
@@ -148,7 +148,7 @@ inline D2ObjectOperateFnArg OperateArg(::SGAMEDATA * pGame, D2UnitStrc * pObject
 }
 
 // The argument the object loader passes an init function.
-inline D2ObjectInitFnArg InitArg(::SGAMEDATA * pGame, D2UnitStrc * pObject) {
+inline D2ObjectInitFnArg InitArg(::SGAMEDATA * pGame, UNIT * pObject) {
     D2ObjectInitFnArg tArg;
     memset(&tArg, 0, sizeof(tArg));
     tArg.pGame = pGame;
@@ -181,7 +181,7 @@ inline LevelRoom RoomOf(::SGAMEDATA * pGame, eD2LevelId eLevel) {
     return t;
 }
 
-inline eD2LevelId LevelOf(D2UnitStrc * pUnit) {
+inline eD2LevelId LevelOf(UNIT * pUnit) {
     ROOM * pRoom = D2Common::Units::UnitGetRoom(pUnit);
     return pRoom ? D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom) : (eD2LevelId)0;
 }
@@ -213,7 +213,7 @@ private:
 };
 
 // A quest item put into the player's inventory the way the quests reward one.
-inline D2UnitStrc * GiveItem(TestPlayer & tPlayer, uint32_t nCode) {
+inline UNIT * GiveItem(TestPlayer & tPlayer, uint32_t nCode) {
     return Q::ItemRewardItemInInventory(tPlayer.pGame, tPlayer.pUnit, (int32_t)nCode, 0, QUALITY_NORMAL, 0);
 }
 

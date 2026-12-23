@@ -179,11 +179,11 @@ static_assert(sizeof(void*) != 4 || sizeof(D2NpcProxyInventoryStrc) == 0xc, "D2_
 
 #ifndef RECON_FPTD_pfnItemTransactionCb
 #define RECON_FPTD_pfnItemTransactionCb
-typedef void (__fastcall *pfnItemTransactionCb)(::SGAMEDATA * pGame, D2UnitStrc * pItem, D2UnitStrc * pPlayer);
+typedef void (__fastcall *pfnItemTransactionCb)(::SGAMEDATA * pGame, ::UNIT * pItem, ::UNIT * pPlayer);
 #endif
 #ifndef RECON_FPTD_pfnPetForEachCallback
 #define RECON_FPTD_pfnPetForEachCallback
-typedef void (__fastcall *pfnPetForEachCallback)(::SGAMEDATA * pGame, D2UnitStrc * pOwner, D2UnitStrc * pPetUnit, void * pContext);
+typedef void (__fastcall *pfnPetForEachCallback)(::SGAMEDATA * pGame, ::UNIT * pOwner, ::UNIT * pPetUnit, void * pContext);
 #endif
 
 static uint32_t gnMonsterSpawnTotalCount = 0; D2_STATIC_GUARD(gnMonsterSpawnTotalCount, "gnMonsterSpawnTotalCount");
@@ -287,7 +287,7 @@ void __fastcall InitNpcInventory(::SGAMEDATA * pGame, int32_t nNpcClassId, D2Gam
 // Refreshes a repairable NPC item after a trade action. If the item is a throwable stackable, resets its quantity stat to max and notifies the client (0x3E). Handles cursor item state, and if not broken, resets durability to max and notifies the client. Side-effects: stat writes + net sends to pUnit's client.
 // @sourcefile .\UNIT\SUNITNPC.CPP
 // 1.14d mac: 002854f0
-void __fastcall RepairItem(::SGAMEDATA * pGame, D2UnitStrc * pItem, D2UnitStrc * pPlayer) {
+void __fastcall RepairItem(::SGAMEDATA * pGame, ::UNIT * pItem, ::UNIT * pPlayer) {
     uint32_t nMaxStack = D2Common::ITEMS::Items::CanBeRepaired(pItem);
     if (!nMaxStack) {
       return;
@@ -327,13 +327,13 @@ void __fastcall RepairItem(::SGAMEDATA * pGame, D2UnitStrc * pItem, D2UnitStrc *
 }
 
 // 1.14d mac: 00285663
-void __fastcall RepairAllItemCallback(::SGAMEDATA * pGame, D2UnitStrc * pItem, D2UnitStrc * pUnit) {
+void __fastcall RepairAllItemCallback(::SGAMEDATA * pGame, ::UNIT * pItem, ::UNIT * pUnit) {
     RepairItem(pGame, pItem, pUnit);
 }
 
 // @sourcefile .\UNIT\SUNITNPC.CPP
 // 1.14d mac: 0028566c
-void __fastcall SetItemForNpc(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, ::SGAMEDATA * pGame, int32_t bVendorItem, uint32_t dwUnused) {
+void __fastcall SetItemForNpc(::UNIT * pUnit, ::UNIT * pUnit2, ::SGAMEDATA * pGame, int32_t bVendorItem, uint32_t dwUnused) {
     D2Common::ITEMS::Items::EditItemDataItemFlag(pUnit2, ITEMFLAG_IDENTIFIED, 1);
     if (!bVendorItem) {
       return;
@@ -352,7 +352,7 @@ void __fastcall SetItemForNpc(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, ::SGAMEDA
 }
 
 // The store page (ItemTypes.txt StorePage) an NPC files pItem under.
-static inline uint8_t GetItemStorePage(D2UnitStrc * pItem) {
+static inline uint8_t GetItemStorePage(::UNIT * pItem) {
     return D2Common::ITEMS::Items::GetTxtItemTypesStorepage(pItem);
 }
 
@@ -360,7 +360,7 @@ static inline uint8_t GetItemStorePage(D2UnitStrc * pItem) {
 // @sourcefile .\UNIT\SUNITNPC.CPP
 // Stack-slot reuse: the low byte of the nItemLevel slot ([ebp+0x14]) holds eStorePage (ItemTypes storepage of the created item, 00576571); then the whole slot holds pCreatedItem->nUnitGUID (005765ea), passed as the item GUID to ItemToInventory.
 // 1.14d mac: 00285707
-D2UnitStrc * __fastcall GenerateNpcItems(D2UnitStrc * pUnit, uint32_t dwItemCode, ::SGAMEDATA * pGame, int32_t bIsVendorItem, eD2ItemQuality eQuality, uint32_t nItemLevel, int32_t nPlayerLevel) {
+::UNIT * __fastcall GenerateNpcItems(::UNIT * pUnit, uint32_t dwItemCode, ::SGAMEDATA * pGame, int32_t bIsVendorItem, eD2ItemQuality eQuality, uint32_t nItemLevel, int32_t nPlayerLevel) {
     if (!pGame) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x102);
       exit(-1);
@@ -401,7 +401,7 @@ D2UnitStrc * __fastcall GenerateNpcItems(D2UnitStrc * pUnit, uint32_t dwItemCode
       }
     }
 
-    D2UnitStrc* pItem;
+    ::UNIT* pItem;
     for (int nAttempt = 0; nAttempt < 2; ++nAttempt) {
       BOOL bAccepted;
       int nTry = 0;
@@ -465,8 +465,8 @@ D2UnitStrc * __fastcall GenerateNpcItems(D2UnitStrc * pUnit, uint32_t dwItemCode
 
 using ::D2Common::Units::GetGUIDInline;
 // 1.14d mac: 00285bc9
-void __fastcall RefreshNpcItem(D2UnitStrc * pPlayerUnit, D2UnitStrc * pUnit, D2UnitStrc * pItem, ::SGAMEDATA * pGame, int32_t bQueueDelete) {
-    D2UnitStrc* pItemSlot;
+void __fastcall RefreshNpcItem(::UNIT * pPlayerUnit, ::UNIT * pUnit, ::UNIT * pItem, ::SGAMEDATA * pGame, int32_t bQueueDelete) {
+    ::UNIT* pItemSlot;
     if (!(pItem && pUnit)) {
       return;
     }
@@ -489,7 +489,7 @@ void __fastcall RefreshNpcItem(D2UnitStrc * pPlayerUnit, D2UnitStrc * pUnit, D2U
 }
 
 // 1.14d mac: 00285c9d
-void __fastcall RemoveStoreItem(D2UnitStrc * pNpc, D2UnitStrc * pItem, ::SGAMEDATA * pGame, int32_t bQueueDelete) {
+void __fastcall RemoveStoreItem(::UNIT * pNpc, ::UNIT * pItem, ::SGAMEDATA * pGame, int32_t bQueueDelete) {
     uint32_t dwTakeResult;
     if (!pGame) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a7);
@@ -517,7 +517,7 @@ void __fastcall RemoveStoreItem(D2UnitStrc * pNpc, D2UnitStrc * pItem, ::SGAMEDA
 }
 
 // Server-side handler that sends the mercenary-for-hire list to a client when they interact with an NPC hireling vendor (Kashya, Greiz, Farah, Meshif). Validates the NPC class ID, initialises the NPC inventory on first interaction, then iterates the available hire slots and sends a 0x4E packet for each available (unsold, unstocked) mercenary entry. Calls ERROR_Halt on bad NPC or name-range data.
-void __fastcall SendMercForHireList(::SGAMEDATA * pGame, D2ClientStrc * pClient, D2UnitStrc * pNpcUnit, BOOL bFirstInteraction) {
+void __fastcall SendMercForHireList(::SGAMEDATA * pGame, D2ClientStrc * pClient, ::UNIT * pNpcUnit, BOOL bFirstInteraction) {
     if (!pNpcUnit) {
       return;
     }
@@ -560,7 +560,7 @@ void __fastcall SendMercForHireList(::SGAMEDATA * pGame, D2ClientStrc * pClient,
 
 // In Normal difficulty returns min(nLevel, {12,20,28,36,45}[npc act]); otherwise nLevel unchanged.
 // 1.14d mac: 00285f03
-int32_t __fastcall GetActCappedLevel(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nLevel) {
+int32_t __fastcall GetActCappedLevel(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nLevel) {
     int aActLevels[5];
     int nNpcIndex;
     int32_t nEffectiveLevel;
@@ -612,7 +612,7 @@ eD2ItemQuality __fastcall RollStoreItemQuality(D2SeedStrc * pSeed, uint32_t dwIt
 }
 
 // Server-side NPC trade-item restock/generation. Given a vendor NPC unit and its trade state (pTradeState, D2NpcTradeStateStrc), rolls and generates the NPC's purchasable inventory: walks tradeList1 entries, for each in-range item rolls a count via the NPC's seeded RNG (GetActCappedLevel caps player level+5 by act in Normal) and spawns items through GenerateNpcItems; also restocks stackable ammo/scrolls and tradeList2 entries, setting quantity on gold-priced ('qcv'/'acv') items. Aborts a batch after 0x20 consecutive spawn failures. Side effect: stamps the refresh tick (dwLastTradeTick). Halts on missing GameNpc.
-void __fastcall FillNpcStore(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc * pNpcUnit, D2NpcTradeStateStrc * pTradeState) {
+void __fastcall FillNpcStore(::SGAMEDATA * pGame, ::UNIT * pPlayer, ::UNIT * pNpcUnit, D2NpcTradeStateStrc * pTradeState) {
     D2SeedStrc* pNpcControl = sunitproxy::GetNpcControl(pGame);
     pTradeState->dwLastTradeTick = GetTickCount();
     int32_t nNpcIndex;
@@ -665,7 +665,7 @@ void __fastcall FillNpcStore(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitSt
     }
 
     for (nTradeIdx = 0; nTradeIdx < pGameNpc->sTrade.nTradeList2; ++nTradeIdx) {
-      D2UnitStrc* pItem = GenerateNpcItems(pNpcUnit, pGameNpc->sTrade.pTradeList2[nTradeIdx], pGame, 1, QUALITY_NORMAL, nStoreItemLevel, nPlayerLevel);
+      ::UNIT* pItem = GenerateNpcItems(pNpcUnit, pGameNpc->sTrade.pTradeList2[nTradeIdx], pGame, 1, QUALITY_NORMAL, nStoreItemLevel, nPlayerLevel);
       if (pItem) {
         int nItemClassId;
         const uint32_t dwItemCode = D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(pTradeState->pTradeList2[nTradeIdx], &nItemClassId)->dwCode;
@@ -688,11 +688,11 @@ void __fastcall FillNpcStore(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitSt
 
 // @sourcefile .\UNIT\SUNITNPC.CPP
 // 1.14d mac: 00286347
-void __fastcall RepairAllItems(D2UnitStrc * pPlayer, D2InventoryStrc * pInventory) {
+void __fastcall RepairAllItems(::UNIT * pPlayer, D2InventoryStrc * pInventory) {
     BOOL bHasSocketed;
-    D2UnitStrc* pUnit = D2Common::INVENTORY::Inventory::GetFirstItem(pInventory);
+    ::UNIT* pUnit = D2Common::INVENTORY::Inventory::GetFirstItem(pInventory);
     while (pUnit) {
-      D2UnitStrc* pCarriedItem;
+      ::UNIT* pCarriedItem;
       pCarriedItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pUnit);
       pUnit = D2Common::INVENTORY::Inventory::GetNextItem(pUnit);
       if (pCarriedItem) {
@@ -712,7 +712,7 @@ void __fastcall RepairAllItems(D2UnitStrc * pPlayer, D2InventoryStrc * pInventor
 // Halts: line 0x389 if the NPC is not found, 0x383 if its trade block is null, 0x384 if trade byte +3 is 0.
 // Plain __fastcall: ECX/EDX pass straight through to GetGameNpcByUnit, RET 0x10 pops four stack args, and EDI is only saved (00576caf PUSH EDI) then overwritten (00576cb0), never read, so it is not a parameter. Storage fix prompted by Nugwa628 (redivivus issue #99).
 // Provenance: 1.14d asm 00576c90..00576d85.
-int __fastcall RollTradeListItemCode(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2SeedStrc * pSeed, uint32_t dwReserved, uint32_t * pdwOutItemCode, uint32_t * pdwReservedOut) {
+int __fastcall RollTradeListItemCode(::SGAMEDATA * pGame, ::UNIT * pUnit, D2SeedStrc * pSeed, uint32_t dwReserved, uint32_t * pdwOutItemCode, uint32_t * pdwReservedOut) {
     int nNpcIndex;
     uint32_t dwReservedSave = *pdwReservedOut;
     D2GameNpcStrc* pGameNpc = sunitproxy::GetGameNpcByUnit(pGame, pUnit, &nNpcIndex);
@@ -750,7 +750,7 @@ int __fastcall RollTradeListItemCode(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
 }
 
 // 1.14d mac: 0028660d
-BOOL __fastcall CheckIfPlayerCanAffordCost(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nCost) {
+BOOL __fastcall CheckIfPlayerCanAffordCost(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nCost) {
     int nGoldOnPerson = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0);
     int nGoldBank = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_goldbank, 0);
     if (nGoldBank + nGoldOnPerson < nCost) {
@@ -788,7 +788,7 @@ BOOL __fastcall CheckIfPlayerCanAffordCost(::SGAMEDATA * pGame, D2UnitStrc * pUn
 
 // @sourcefile .\UNIT\SUNITNPC.CPP
 // 1.14d mac: 002867f2
-void __fastcall ApplyScrollSkill(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nQuantityUsed) {
+void __fastcall ApplyScrollSkill(::UNIT * pUnit, eD2Skills eSkill, int32_t nQuantityUsed) {
     int nUnitGUID;
     int eUnitType;
     if ((int)eSkill < 0) {
@@ -825,7 +825,7 @@ void __fastcall ApplyScrollSkill(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t n
 }
 
 // 1.14d mac: 002868ce
-bool __fastcall CheckNpcCanSellItem(::SGAMEDATA * pGame, D2UnitStrc * pNpcUnit, D2UnitStrc * pUnit) {
+bool __fastcall CheckNpcCanSellItem(::SGAMEDATA * pGame, ::UNIT * pNpcUnit, ::UNIT * pUnit) {
     ::SGAMEDATA* nNpcIndex;
     D2GameNpcStrc* pGameNpc = sunitproxy::GetGameNpcByUnit(pGame, pNpcUnit, (int*)&nNpcIndex);
     if (!pGameNpc) {
@@ -856,13 +856,13 @@ bool __fastcall CheckNpcCanSellItem(::SGAMEDATA * pGame, D2UnitStrc * pNpcUnit, 
     return false;
 }
 
-void __fastcall GiveGoldOrDrop(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nGoldAmount) {
+void __fastcall GiveGoldOrDrop(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nGoldAmount) {
     ITEMS::Items::Drop::GiveGoldOrDrop(pGame, pUnit, nGoldAmount);
 }
 
 // Handles post-purchase NPC item refresh. For gamble mode (nBuyMode==2) with a personal NPC inventory, scans the player's carried items and refreshes the matching gamble item via RefreshNpcItem. Otherwise checks if the NPC can still sell the item; if not, refills the NPC's inventory slot via SUNITNPC_FillNpcInventory.
 // 1.14d mac: 002872d7
-void __fastcall RemovePurchasedItemFromStore(::SGAMEDATA * pGame, D2UnitStrc * pNpc, D2UnitStrc * pItem, D2UnitStrc * pPlayer, int32_t nTransactionType) {
+void __fastcall RemovePurchasedItemFromStore(::SGAMEDATA * pGame, ::UNIT * pNpc, ::UNIT * pItem, ::UNIT * pPlayer, int32_t nTransactionType) {
     int nNpcIndex;
     D2GameNpcStrc* pGameNpc = sunitproxy::GetGameNpcByUnit(pGame, pNpc, &nNpcIndex);
     if (pGameNpc->bGambler && nTransactionType == 2) {
@@ -877,10 +877,10 @@ void __fastcall RemovePurchasedItemFromStore(::SGAMEDATA * pGame, D2UnitStrc * p
       }
 
       if (pProxyInventory && pProxyInventory->pInventory) {
-        D2UnitStrc* pInvItem = D2Common::INVENTORY::Inventory::GetFirstItem(pProxyInventory->pInventory);
+        ::UNIT* pInvItem = D2Common::INVENTORY::Inventory::GetFirstItem(pProxyInventory->pInventory);
         while (pInvItem) {
-          D2UnitStrc* pCarriedItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pInvItem);
-          D2UnitStrc* pNextItem = D2Common::INVENTORY::Inventory::GetNextItem(pInvItem);
+          ::UNIT* pCarriedItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pInvItem);
+          ::UNIT* pNextItem = D2Common::INVENTORY::Inventory::GetNextItem(pInvItem);
           if (pCarriedItem == pItem) {
             RefreshNpcItem(pPlayer, pNpc, pItem, pGame, 1);
             return;
@@ -927,7 +927,7 @@ void __fastcall ResetNpcHireListIfEmpty(::SGAMEDATA * pGame, int32_t nNpcClassId
 // Server-side handler for hiring a mercenary from a town NPC. Validates the NPC and that quest gates are met (Qualkehk/0x203 requires RescueOnMountArreat; Akara/0x96 requires SistersBurialGrounds before higher-cost mercs). Looks up the game NPC record and the requested merc by name id (range-checked against GetHirelingNamesAndSize), rolls the merc's stats/cost (RollMercStats), checks the player can afford it (CheckIfPlayerCanAffordCost), then spawns the merc monster (SpawnMonster) and binds it to the player (MercHireAndReplaceMerc). On success marks the hire slot taken, refreshes the for-hire list, and sends an NPC-transaction result (0x2A, code 5). On any failure sends 0x2A with an error code (9/0xb/0xc/0xf) and current gold. Side effects: spawns a unit, mutates NPC hire slots, sends packets to the player's client.
 // @sourcefile .\UNIT\SUNITNPC.CPP
 // 1.14d mac: 0028748e
-void __fastcall ProcessMercHire(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pNPC, uint16_t nMarcNameId) {
+void __fastcall ProcessMercHire(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pNPC, uint16_t nMarcNameId) {
     const int32_t nPlayerLevel = GetActCappedLevel(pGame, pNPC, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0));
     D2Common::Units::GetPlayerData(pUnit);
     if (pNPC) {
@@ -992,7 +992,7 @@ void __fastcall ProcessMercHire(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitS
       return;
     }
 
-    D2UnitStrc* pMerc = D2Game::Monster::Create::SpawnMonsterAtUnit(pGame, pNPC, nClassId, eD2MonsterAnimMode_ns::Neutral, 4, 0);
+    ::UNIT* pMerc = D2Game::Monster::Create::SpawnMonsterAtUnit(pGame, pNPC, nClassId, eD2MonsterAnimMode_ns::Neutral, 4, 0);
     if (!pMerc) {
       pMerc = D2Game::Monster::Create::SpawnMonsterAtUnit(pGame, pUnit, nClassId, eD2MonsterAnimMode_ns::Neutral, 4, 0);
       if (!pMerc) {
@@ -1008,10 +1008,10 @@ void __fastcall ProcessMercHire(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitS
     ResetNpcHireListIfEmpty(pGame, nNpcClassId, pGameNpc);
 }
 
-void __fastcall UpdateHirelingPosition(::SGAMEDATA * pGame, D2UnitStrc * pPlayer) {
+void __fastcall UpdateHirelingPosition(::SGAMEDATA * pGame, ::UNIT * pPlayer) {
     uint32_t wPosY;
     int32_t nPosX;
-    D2UnitStrc* pMerc = PLAYER::PlayerPets::GetUnitPetByTypeId(pGame, pPlayer, PETTYPE_hireable, 0);
+    ::UNIT* pMerc = PLAYER::PlayerPets::GetUnitPetByTypeId(pGame, pPlayer, PETTYPE_hireable, 0);
     if (!pMerc) {
       return;
     }
@@ -1031,8 +1031,8 @@ void __fastcall UpdateHirelingPosition(::SGAMEDATA * pGame, D2UnitStrc * pPlayer
 }
 
 // 1.14d mac: 00287c57
-BOOL __fastcall RefreshHirelingItemStats(D2UnitStrc * pHireling) {
-    D2UnitStrc* pCarriedItem;
+BOOL __fastcall RefreshHirelingItemStats(::UNIT * pHireling) {
+    ::UNIT* pCarriedItem;
     if (!pHireling) {
       return 0;
     }
@@ -1040,13 +1040,13 @@ BOOL __fastcall RefreshHirelingItemStats(D2UnitStrc * pHireling) {
       return 0;
     }
 
-    D2UnitStrc* pCurItem = D2Common::INVENTORY::Inventory::GetFirstItem(pHireling->pInventory);
+    ::UNIT* pCurItem = D2Common::INVENTORY::Inventory::GetFirstItem(pHireling->pInventory);
     while (pCurItem) {
-      D2UnitStrc* pNextItem;
+      ::UNIT* pNextItem;
       pNextItem = D2Common::INVENTORY::Inventory::GetNextItem(pCurItem);
       pCarriedItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pCurItem);
       uint32_t bStatNotDynamic = 0;
-      D2UnitStrc* pNextItem2;
+      ::UNIT* pNextItem2;
       if (pCarriedItem && UnitGetType(pCarriedItem) == UNIT_ITEM) {
         pNextItem2 = D2Common::Stats::StatsEx::SeverItemGetOwner(pCarriedItem, &bStatNotDynamic);
         if (pNextItem2) {
@@ -1064,11 +1064,11 @@ BOOL __fastcall RefreshHirelingItemStats(D2UnitStrc * pHireling) {
 // Creates and hires a mercenary unit for player pUnit. Validates act/expansion eligibility, resolves the HirelingTxt row (by nNameIdOverride or the act/difficulty table), clamps nMercNameId to the valid name range, marks the seller NPC slot, spawns a UNIT_MONSTER via CreateUnit, then finalises hiring via MercHireAndReplaceMerc. Returns the new merc unit or null on failure.
 // @sourcefile .\UNIT\SUNITNPC.CPP
 // 1.14d mac: 00287cec
-D2UnitStrc * __fastcall CreateMerc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint16_t nMercNameId, uint32_t dwHireFlags, uint16_t nNameIdOverride, int32_t nClassIdOverride, int32_t nReplaceFlag) {
+::UNIT * __fastcall CreateMerc(::SGAMEDATA * pGame, ::UNIT * pUnit, uint16_t nMercNameId, uint32_t dwHireFlags, uint16_t nNameIdOverride, int32_t nClassIdOverride, int32_t nReplaceFlag) {
     D2HirelingTxt* pHirelingTxt;
     D2MercForHire sHireInfo;
     int nSellerNpcIdx;
-    D2UnitStrc* pUnitSave = pUnit;
+    ::UNIT* pUnitSave = pUnit;
     uint32_t nMercAct = D2Common::Merc::GetMercAct(pGame->bExpansion, 0, nMercNameId);
     uint32_t nMercActBase = (uint32_t)pUnit->nAct;
     D2ClientStrc* pClient = SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x735);
@@ -1110,7 +1110,7 @@ D2UnitStrc * __fastcall CreateMerc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint
       pMercForHire[nMercNameId - nMercActBase].bActive = 1;
     }
 
-    D2UnitStrc* pNewMerc = SUnit::CreateUnit(UNIT_MONSTER, nClassIdOverride, 0, 0, pGame, nullptr, 1, nReplaceFlag ? 0xc : 0x1, 0);
+    ::UNIT* pNewMerc = SUnit::CreateUnit(UNIT_MONSTER, nClassIdOverride, 0, 0, pGame, nullptr, 1, nReplaceFlag ? 0xc : 0x1, 0);
     if (!pNewMerc) {
       return nullptr;
     }
@@ -1122,18 +1122,18 @@ D2UnitStrc * __fastcall CreateMerc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint
 }
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_4(D2UnitStrc * p) {
+static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_4(::UNIT * p) {
     if (!p) {
         return 0;
     }
     return p->eUnitFlagsEx >> 4 & 1;
 }
 
-D2UnitStrc * __fastcall GetBuyableStackSize(D2UnitStrc * pNpcUnit, int32_t nTargetClassId) {
+::UNIT * __fastcall GetBuyableStackSize(::UNIT * pNpcUnit, int32_t nTargetClassId) {
     if (pNpcUnit->pInventory) {
-      D2UnitStrc* pNextItem;
-      for (D2UnitStrc* pCurItem = D2Common::INVENTORY::Inventory::GetFirstItem(pNpcUnit->pInventory); pCurItem; pCurItem = pNextItem) {
-        D2UnitStrc* pCarriedItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pCurItem);
+      ::UNIT* pNextItem;
+      for (::UNIT* pCurItem = D2Common::INVENTORY::Inventory::GetFirstItem(pNpcUnit->pInventory); pCurItem; pCurItem = pNextItem) {
+        ::UNIT* pCarriedItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pCurItem);
         pNextItem = D2Common::INVENTORY::Inventory::GetNextItem(pCurItem);
         if ((!pCarriedItem ? -1 : UnitGetClass(pCarriedItem)) == nTargetClassId && (!pCarriedItem || !FlagBit_D2UnitStrc_eUnitFlagsEx_4(pCarriedItem))) {
           return pCarriedItem;
@@ -1144,13 +1144,13 @@ D2UnitStrc * __fastcall GetBuyableStackSize(D2UnitStrc * pNpcUnit, int32_t nTarg
     return nullptr;
 }
 
-void __fastcall DuplicateItemFromSerialized(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pSourceItem) {
+void __fastcall DuplicateItemFromSerialized(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pSourceItem) {
     ITEMS::Items::Drop::DuplicateFromSerializedData(pGame, pUnit, pSourceItem, 1);
 }
 
 // For a stackable auto-stack item being purchased from an NPC, searches the player's main inventory then stash for an existing partial stack of the same type (via INVENTORY_FindSocketableItemInMain/Stash + IsItemSocketable). Returns the matching item and sets *pnStackOut to the remaining capacity, or NULL with *pnStackOut=maxStack if no partial stack exists. Returns NULL immediately for non-stackable or non-auto-stack items.
 // 1.14d mac: 00287efb
-D2UnitStrc * __fastcall FindExistingStackInInventory(::SGAMEDATA * pGameStrc, D2UnitStrc * pPlayer, D2UnitStrc * pUnit, int * pnStackOut) {
+::UNIT * __fastcall FindExistingStackInInventory(::SGAMEDATA * pGameStrc, ::UNIT * pPlayer, ::UNIT * pUnit, int * pnStackOut) {
     *pnStackOut = 1;
     D2InventoryStrc* pInventory = pPlayer->pInventory;
     if (!pInventory) {
@@ -1161,7 +1161,7 @@ D2UnitStrc * __fastcall FindExistingStackInInventory(::SGAMEDATA * pGameStrc, D2
       return nullptr;
     }
 
-    D2UnitStrc* pMatchItem = nullptr;
+    ::UNIT* pMatchItem = nullptr;
     int nMaxStack = D2Common::ITEMS::Items::GetMaxStack(pUnit);
     while (true) {
       pMatchItem = D2Common::INVENTORY::Inventory::FindEquippedItemForStack(pInventory, pUnit, pMatchItem);
@@ -1202,13 +1202,13 @@ D2UnitStrc * __fastcall FindExistingStackInInventory(::SGAMEDATA * pGameStrc, D2
 // Server-side handler for a player buying an item from a vendor NPC. Resolves the NPC's sale item, validates the buy mode (0=normal, 2=proxy/transmute inventory) and that the player holds nothing on the cursor, then computes the cost via CalculateTransactionCost (difficulty + quest record aware). Verifies total gold (UNITSTAT_gold + UNITSTAT_goldbank) covers it. Handles stackable purchases (merging into an existing inventory stack or buying multiples), auto-belt placement, equip-slot/inventory placement, ethereal scroll-of-socketing items, and clones the item into the player's inventory (DuplicateFromSerializedData). Deducts gold and flags the item BOUGHT. Sends NET_D2GS_SERVER 0x2A NpcTransaction (or 0x3E UpdateItemStats for stack merges) with a result/error code. Error-halts if pGame is NULL. __fastcall.
 // @sourcefile .\UNIT\SUNITNPC.CPP
 // 1.14d mac: 0028801a
-BOOL __fastcall BuyItem(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc * pNpc, uint32_t nItemGUID, int32_t nClientGUID, uint16_t nBuyMode, int32_t nCursorItemGUID, uint32_t bStackBuy) {
+BOOL __fastcall BuyItem(::SGAMEDATA * pGame, ::UNIT * pPlayer, ::UNIT * pNpc, uint32_t nItemGUID, int32_t nClientGUID, uint16_t nBuyMode, int32_t nCursorItemGUID, uint32_t bStackBuy) {
     if (!pGame) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7da);
       exit(-1);
     }
 
-    D2UnitStrc* pStoreItem = SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nItemGUID);
+    ::UNIT* pStoreItem = SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nItemGUID);
     if (pStoreItem) {
       const int32_t nTransactionType = nBuyMode;
       if (!nTransactionType) {
@@ -1258,7 +1258,7 @@ BOOL __fastcall BuyItem(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc * 
 
       if (D2Common::ITEMS::Items::ITEMSIsA(pStoreItem, ITEMTYPE_Scroll)) {
         int nBookSpace;
-        D2UnitStrc* pBook = ITEMS::ItemMode::FindBookWithSpaceForScroll(pGame, pPlayer, pStoreItem, &nBookSpace);
+        ::UNIT* pBook = ITEMS::ItemMode::FindBookWithSpaceForScroll(pGame, pPlayer, pStoreItem, &nBookSpace);
         if (pBook) {
           int32_t nCount = 1;
           if (bStackBuy) {
@@ -1288,7 +1288,7 @@ BOOL __fastcall BuyItem(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc * 
         D2Common::Stats::StatsEx::SetUnitStat(pStoreItem, UNITSTAT_quantity, nStoreQuantity, 0);
         const int32_t nAffordable = (uint32_t)(nGold + nBankGold) / (uint32_t)nCost;
         int nStackSpace;
-        D2UnitStrc* pStack = FindExistingStackInInventory(pGame, pPlayer, pStoreItem, &nStackSpace);
+        ::UNIT* pStack = FindExistingStackInInventory(pGame, pPlayer, pStoreItem, &nStackSpace);
         int32_t nCount = nStackSpace < nAffordable ? nStackSpace : nAffordable;
 
         if (pStack) {
@@ -1330,7 +1330,7 @@ BOOL __fastcall BuyItem(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc * 
 
         nGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, UNITSTAT_gold, 0);
         const int32_t nBankBefore = D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, UNITSTAT_goldbank, 0);
-        D2UnitStrc* pItem = ITEMS::Items::Drop::DuplicateFromSerializedData(pGame, pStoreItem, pNpc, 1);
+        ::UNIT* pItem = ITEMS::Items::Drop::DuplicateFromSerializedData(pGame, pStoreItem, pNpc, 1);
         if (!pItem) {
           GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x8c9), 0x2a, 9, D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, UNITSTAT_gold, 0), -1, 0);
           return 1;
@@ -1359,7 +1359,7 @@ BOOL __fastcall BuyItem(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc * 
 
         if (!bPlaced) {
           bool bCanEquip = true;
-          D2UnitStrc* pWeapon = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pInventory);
+          ::UNIT* pWeapon = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pInventory);
           const uint32_t nWeaponClass = D2Common::Units::GetWeaponClass(pPlayer);
           if (nItemClassId == gptItemCodeArmor && pWeapon && nWeaponClass != 7) {
             bCanEquip = false;
@@ -1410,15 +1410,15 @@ BOOL __fastcall BuyItem(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc * 
 
 // @sourcefile .\UNIT\SUNITNPC.CPP
 // 1.14d mac: 00288c90
-BOOL __fastcall HandleBuyConfirmation(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nNpcGUID, uint32_t nItemGUID, int32_t nClientGUID, uint16_t nBuyMode, int32_t nCursorItemGUID, uint32_t bStackBuy) {
+BOOL __fastcall HandleBuyConfirmation(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nNpcGUID, uint32_t nItemGUID, int32_t nClientGUID, uint16_t nBuyMode, int32_t nCursorItemGUID, uint32_t bStackBuy) {
     int32_t nBuyResult;
     if (!pGame) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x944);
       exit(-1);
     }
 
-    D2UnitStrc* pInteractedNpc = SUnit::GetInteractedNpc(pGame, pUnit);
-    D2UnitStrc* pNpcUnit = SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, nNpcGUID);
+    ::UNIT* pInteractedNpc = SUnit::GetInteractedNpc(pGame, pUnit);
+    ::UNIT* pNpcUnit = SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, nNpcGUID);
     if (pNpcUnit && pInteractedNpc == pNpcUnit) {
       nBuyResult = BuyItem(pGame, pUnit, pNpcUnit, nItemGUID, nClientGUID, nBuyMode, nCursorItemGUID, bStackBuy);
       return nBuyResult;
@@ -1430,9 +1430,9 @@ BOOL __fastcall HandleBuyConfirmation(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
 
 // @sourcefile .\UNIT\SUNITNPC.CPP
 // 1.14d mac: 00289032
-void __fastcall CheckAndProcessMercHire(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nNpcGUID, uint16_t nMercNameId) {
-    D2UnitStrc* pInteractedNpc = SUnit::GetInteractedNpc(pGame, pUnit);
-    D2UnitStrc* pNpc = SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, nNpcGUID);
+void __fastcall CheckAndProcessMercHire(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nNpcGUID, uint16_t nMercNameId) {
+    ::UNIT* pInteractedNpc = SUnit::GetInteractedNpc(pGame, pUnit);
+    ::UNIT* pNpc = SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, nNpcGUID);
     if (pNpc && pInteractedNpc == pNpc) {
       ProcessMercHire(pGame, pUnit, pNpc, nMercNameId);
       return;
@@ -1444,14 +1444,14 @@ void __fastcall CheckAndProcessMercHire(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
 // Server-side NPC item-repair transaction handler (SUNITNPC.CPP). Validates that the interacted unit is a repair-capable smith NPC (classId 0x9A/0xB2/0xFD/0x101/0x1FF) and that the player is gambling/interacting. If nRepairFlags high bit set, performs a repair-all (CalcRepairAllCost); otherwise repairs the single item with nItemGUID: checks it is repairable, not a full stack/throwable/ethereal, computes per-durability cost (CalculateTransactionCost), verifies the player can afford it, then partially restores durability (SetUnitStat UNITSTAT_durability) and sends 0x3E item-stat update. In all paths replies to the client with NET 0x2A NpcTransaction carrying a result code (2=ok, 9=fail, 0xC=cannot afford), the player's gold, and a cost/error. Halts if pGame is null.
 // @sourcefile .\UNIT\SUNITNPC.CPP
 // 1.14d mac: 002890ff
-int32_t __fastcall ProcessRepair(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nNpcGUID, DWORD nItemGUID, uint32_t dwUnused, uint32_t nRepairFlags) {
+int32_t __fastcall ProcessRepair(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nNpcGUID, DWORD nItemGUID, uint32_t dwUnused, uint32_t nRepairFlags) {
     if (!pGame) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9bc);
       exit(-1);
     }
 
-    D2UnitStrc* pInteractUnit = SUnit::GetInteractedNpc(pGame, pUnit);
-    D2UnitStrc* pNpcUnit = SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, nNpcGUID);
+    ::UNIT* pInteractUnit = SUnit::GetInteractedNpc(pGame, pUnit);
+    ::UNIT* pNpcUnit = SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, nNpcGUID);
     if (!pNpcUnit || pInteractUnit != pNpcUnit) {
       GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x9c5), 0x2a, 9, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0), -1, 0);
       return 1;
@@ -1484,7 +1484,7 @@ int32_t __fastcall ProcessRepair(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD 
       return 0;
     }
 
-    D2UnitStrc* pItem = SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nItemGUID);
+    ::UNIT* pItem = SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nItemGUID);
     if (!pItem || !ITEMS::Items::Drop::AlreadyHoldingItem(pUnit, pItem, nullptr)) {
       GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x9f0), 0x2a, 9, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0), -1, 0);
       return 3;
@@ -1549,9 +1549,9 @@ NotRepairable:
 // Server-side NPC identify-all handler (Deckard Cain). Validates the player is interacting with the given NPC GUID (Cain/act-equivalents) and that unidentified items exist; if the Search-for-Cain quest is incomplete it charges 100 gold per unidentified item. Walks the player inventory (INVENTORY/CUBE pages) and calls ITEMMODE_ProcessItemSell to identify each unidentified item, then sends NET_D2GS_SERVER_Send_0x2A NpcTransaction result (code 9=no items/not-found, 3=success, 0xC=cannot afford) with the player gold to the client.
 // @sourcefile .\UNIT\SUNITNPC.CPP
 // 1.14d mac: 00289859
-void __fastcall HandleIdentify(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nNpcGUID) {
-    D2UnitStrc* pInteractedNpc = SUnit::GetInteractedNpc(pGame, pUnit);
-    D2UnitStrc* pNpc = SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, nNpcGUID);
+void __fastcall HandleIdentify(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nNpcGUID) {
+    ::UNIT* pInteractedNpc = SUnit::GetInteractedNpc(pGame, pUnit);
+    ::UNIT* pNpc = SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, nNpcGUID);
     if (!pNpc || pInteractedNpc != pNpc) {
       GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xa6d), 0x2a, 9, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0), -1, 0);
       return;
@@ -1579,11 +1579,11 @@ void __fastcall HandleIdentify(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nN
       return;
     }
 
-    D2UnitStrc* pInvItem = D2Common::INVENTORY::Inventory::GetFirstItem(pUnit->pInventory);
+    ::UNIT* pInvItem = D2Common::INVENTORY::Inventory::GetFirstItem(pUnit->pInventory);
     while (pInvItem) {
-      D2UnitStrc* pNextItem = D2Common::INVENTORY::Inventory::GetNextItem(pInvItem);
+      ::UNIT* pNextItem = D2Common::INVENTORY::Inventory::GetNextItem(pInvItem);
       int nGridType = D2Common::INVENTORY::Inventory::ItemGetItemDataD2InventoryGridType(pInvItem);
-      D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pInvItem);
+      ::UNIT* pItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pInvItem);
       if ((nGridType == INVENTORY_GRID_TYPE_INVENTORY && (D2Common::ITEMS::Items::GetContainingInventoryPage(pItem) == INVPAGE_INVENTORY || D2Common::ITEMS::Items::GetContainingInventoryPage(pItem) == INVPAGE_CUBE)) || nGridType == INVENTORY_GRID_TYPE_BODYLOC) {
         if (!D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_IDENTIFIED, 0xaa1, ".\\UNIT\\SUNITNPC.CPP")) {
           ITEMS::ItemMode::IdentifyItem(pGame, pUnit, pItem);
@@ -1596,8 +1596,8 @@ void __fastcall HandleIdentify(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nN
     GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xaaa), 0x2a, 3, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0), -1, 0);
 }
 
-static BOOL __stdcall sUnitHasItemInInventory(int32_t guid, D2UnitStrc * pUnit) {
-    D2UnitStrc* pHandItem = pUnit->pInventory ? D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pUnit->pInventory) : nullptr;
+static BOOL __stdcall sUnitHasItemInInventory(int32_t guid, ::UNIT * pUnit) {
+    ::UNIT* pHandItem = pUnit->pInventory ? D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pUnit->pInventory) : nullptr;
     if (pHandItem && GetGUIDInline(pHandItem) == guid) {
       return TRUE;
     }
@@ -1607,13 +1607,13 @@ static BOOL __stdcall sUnitHasItemInInventory(int32_t guid, D2UnitStrc * pUnit) 
 
 // @sourcefile .\UNIT\SUNITNPC.CPP
 // 1.14d mac: 0028abe9
-void __fastcall CheckCanIdentify(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nItemGUID) {
+void __fastcall CheckCanIdentify(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nItemGUID) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     if (pPlayerData->nInteractedNPCsRelated != nItemGUID) {
       return;
     }
 
-    D2UnitStrc* pItemUnit = SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nItemGUID);
+    ::UNIT* pItemUnit = SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nItemGUID);
     if (!pItemUnit) {
       return;
     }
@@ -1685,7 +1685,7 @@ static uint32_t __stdcall sRepairAndRecharge(::SGAMEDATA * pGame, uint32_t nItem
 // Server-side: builds the randomized gamble-screen inventory offered by a gambling NPC to a player. Allocates a gamble record (new player inventory + player GUID) onto the NPC game-data list. Using the NPC's RNG seed and difficulty GambleRare/Set/Unique/Uber/Ultra weights, rolls up to 14 items from the per-level gamble table, repairs/recharges item codes, picks a quality tier, creates each item (CreateFromTemplate), marks it identified and on the inventory page, places it into the gamble inventory via ItemToInventory, and frees the item if placement fails.
 // @sourcefile .\UNIT\SUNITNPC.CPP
 // 1.14d mac: 0028ac6e
-void __fastcall GambleGenerateGambleInventory(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pPlayerUnit, D2GameNpcStrc * nNpcGameData) {
+void __fastcall GambleGenerateGambleInventory(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pPlayerUnit, D2GameNpcStrc * nNpcGameData) {
     // Static local variables (originally global data)
     static int gnMonsterSpawnCurrentCount; D2_STATIC_GUARD_BSS(gnMonsterSpawnCurrentCount, "D2Game::UNIT::SUNITNPC::GambleGenerateGambleInventory::gnMonsterSpawnCurrentCount");
     static int gnMonsterSpawnMaxCount; D2_STATIC_GUARD_BSS(gnMonsterSpawnMaxCount, "D2Game::UNIT::SUNITNPC::GambleGenerateGambleInventory::gnMonsterSpawnMaxCount");
@@ -1762,7 +1762,7 @@ void __fastcall GambleGenerateGambleInventory(::SGAMEDATA * pGame, D2UnitStrc * 
       }
 
       nItemCount++;
-      D2UnitStrc* pCreatedItem = ITEMS::Items::Drop::CreateFromTemplate(pUnit, nItemClassId, pGame, 4, eQuality, 0, 1, nItemLevel, 0, 0, 0);
+      ::UNIT* pCreatedItem = ITEMS::Items::Drop::CreateFromTemplate(pUnit, nItemClassId, pGame, 4, eQuality, 0, 1, nItemLevel, 0, 0, 0);
       if (pCreatedItem) {
         D2Common::ITEMS::Items::SetItemDataPage(pCreatedItem, INVPAGE_INVENTORY);
         RepairItem(pGame, pCreatedItem, nullptr);
@@ -1777,7 +1777,7 @@ void __fastcall GambleGenerateGambleInventory(::SGAMEDATA * pGame, D2UnitStrc * 
     }
 }
 
-void __fastcall CheckNpcInteraction(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pPlayerUnit, D2GameNpcStrc * nNpcGameData) {
+void __fastcall CheckNpcInteraction(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pPlayerUnit, D2GameNpcStrc * nNpcGameData) {
     int nPlayerGUID = !pPlayerUnit ? -1 : UnitGetId(pPlayerUnit);
     BOOL bAlreadyInteracted = FALSE;
     for (D2NpcProxyInventoryStrc* pInteractNode = nNpcGameData->pProxyInventories; pInteractNode; pInteractNode = pInteractNode->pNext) {
@@ -1794,7 +1794,7 @@ void __fastcall CheckNpcInteraction(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2U
 }
 
 // Dispatches an NPC interaction for a player. nMode==0: repair/trade path — registers player interaction, repairs items, and initialises inventory for vendor NPCs (Charsi=0x96, Fara=0xC6, Larzuk=0x203, Halbu=0xFC) if not yet done. nMode!=0 with a personal inventory: registers gamble interaction and validates it via CheckNpcInteraction.
-void __fastcall ProcessNpcAction(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pNpc, int32_t nMode) {
+void __fastcall ProcessNpcAction(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pNpc, int32_t nMode) {
     int nNpcDataIdx;
     if (!pNpc) {
       return;
@@ -1833,7 +1833,7 @@ void __fastcall ProcessNpcAction(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Unit
 
 // Strips all active hireable-only states (flag array 12) from a unit by iterating every state in sgptDataTable->nTxtStatesSize. For each active state that has the hireable flag set and owns a stat list, calls RemoveAndRecalc then FreeStatList. Returns non-zero if any state was removed.
 // 1.14d mac: 0028b1b0
-BOOL __fastcall RemoveCurableStates(D2UnitStrc * pUnit) {
+BOOL __fastcall RemoveCurableStates(::UNIT * pUnit) {
     uint32_t bHasStateFlag;
     D2StatListExStrc* pStatList;
     eD2States eState;
@@ -1865,7 +1865,7 @@ BOOL __fastcall RemoveCurableStates(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0028b24a
-static void __fastcall HealByPlayerPetsByNPC(::SGAMEDATA * pGame, D2UnitStrc * pOwner, D2UnitStrc * pUnit, BOOL * pbChanged) {
+static void __fastcall HealByPlayerPetsByNPC(::SGAMEDATA * pGame, ::UNIT * pOwner, ::UNIT * pUnit, BOOL * pbChanged) {
     int nCurHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
     int32_t nMaxHp = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
     if (nCurHp < nMaxHp) {
@@ -1897,10 +1897,10 @@ static void __fastcall HealByPlayerPetsByNPC(::SGAMEDATA * pGame, D2UnitStrc * p
 
 // Server-side NPC heal handler. Verifies that pNpc is the player's currently interacted NPC, then restores HP, mana, and stamina to their txt-data maximums, removes poison and freeze state lists, clears any hireable AI state, and iterates pets to apply the same healing. Sends attribute-update packets (ids 6, 8, 10) for each stat that changed. Triggers an AI-reset sound event on the NPC if anything changed.
 // 1.14d mac: 0028b30f
-void __fastcall HealByPlayerByNPC(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pNpc) {
+void __fastcall HealByPlayerByNPC(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pNpc) {
     BOOL _bHireableStateRemoved;
     bool bHireableStateRemoved;
-    D2UnitStrc* pInteractedNpc = SUnit::GetInteractedNpc(pGame, pUnit);
+    ::UNIT* pInteractedNpc = SUnit::GetInteractedNpc(pGame, pUnit);
     if (pInteractedNpc != pNpc) {
       return;
     }
@@ -1957,7 +1957,7 @@ void __fastcall HealByPlayerByNPC(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Uni
     SUnit::InitUpdateEventAttachEventSound(pNpc, UNITEVENTCALLBACK_AIRESET, nullptr);
 }
 
-void __fastcall OnInteractHeal(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc * pNpc) {
+void __fastcall OnInteractHeal(::SGAMEDATA * pGame, ::UNIT * pPlayer, ::UNIT * pNpc) {
     int nNpcGuid;
     if (!pNpc) {
       nNpcGuid = -1;
@@ -1977,9 +1977,9 @@ void __fastcall OnInteractHeal(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2Unit
 
 // Dead-code NPC 'Pray' trade handler (original D2 feature, never shipped). Verifies the player is interacting with the correct NPC, computes a heal cost via CalcRecoveryPriority, and either heals the player (deducting gold via HealByPlayerByNPC) or sends a 0x2A NpcTransaction failure code (0xc=can't afford, 0xe=already full, 0x9=balance check failed). Sends a 0x2A response packet in all cases.
 // @sourcefile .\UNIT\SUNITNPC.CPP
-void __fastcall ExecutePray(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nNpcGUID) {
-    D2UnitStrc* pNpc = SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, nNpcGUID);
-    D2UnitStrc* pInteractedNpc = SUnit::GetInteractedNpc(pGame, pUnit); // steer-ok: the original asks for the interacted npc before testing pNpc
+void __fastcall ExecutePray(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nNpcGUID) {
+    ::UNIT* pNpc = SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, nNpcGUID);
+    ::UNIT* pInteractedNpc = SUnit::GetInteractedNpc(pGame, pUnit); // steer-ok: the original asks for the interacted npc before testing pNpc
     if (!pNpc || pInteractedNpc != pNpc) {
       return;
     }
@@ -2022,7 +2022,7 @@ void __fastcall ExecutePray(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nNpcG
 
 // Rolls up to 5 item codes from the NPC's trade list 1 with RollTradeListItemCode, using the NPC-control seed (GetNpcControl) and GetActCappedLevel(pGame, pUnit, pPlayer) as the unused level argument, stopping at the first roll that returns 0. Every rolled code is discarded and the function always returns 0, so its only effect is advancing that seed; the caller's free-the-queue-node branch on a nonzero result never runs.
 // Provenance: 1.14d asm 00579030..00579086 (XOR EAX,EAX at 00579080); no cost is computed.
-BOOL __fastcall DiscardTradeListRolls(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pPlayer, uint32_t dwTradeEntryValue) {
+BOOL __fastcall DiscardTradeListRolls(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pPlayer, uint32_t dwTradeEntryValue) {
     uint32_t dwItemCode;
     D2SeedStrc* pNpcControl = sunitproxy::GetNpcControl(pGame);
     int nAttempts = 0;
@@ -2035,15 +2035,15 @@ BOOL __fastcall DiscardTradeListRolls(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
 }
 
 // Resurrects a player's mercenary (hireling): looks up the mercenary unit by gnMonsterSpawnTotalCount, skips units with a special AI sub. Clears and nulls the mercenary's inventory, then resets and re-runs the repair pass (RepairItem) so the merc's equipment is restored at full durability after resurrection.
-void __fastcall HandleResurrect(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall HandleResurrect(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     int nNpcDataIdx;
     if (!gnMonsterSpawnTotalCount) {
       return;
     }
 
     ::SGAMEDATA* pGameCopy = pGame;
-    D2UnitStrc* pUnitCopy = pUnit;
-    D2UnitStrc* pMercUnit = SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, gnMonsterSpawnTotalCount);
+    ::UNIT* pUnitCopy = pUnit;
+    ::UNIT* pMercUnit = SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, gnMonsterSpawnTotalCount);
     if (!pMercUnit) {
       return;
     }
@@ -2073,7 +2073,7 @@ void __fastcall HandleResurrect(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0028b59a
-void __fastcall CloseNpcInteraction(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pNpc) {
+void __fastcall CloseNpcInteraction(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pNpc) {
     SUnit::ClearInteractInfo(pUnit);
     D2MonsterAiStrc* pAi;
     if (pNpc && UnitGetType(pNpc) == UNIT_MONSTER && pNpc->pUnitData.pUnitDataMonster) {
@@ -2088,7 +2088,7 @@ void __fastcall CloseNpcInteraction(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2U
 // Server-side mercenary hiring from a town NPC (e.g. Greiz/Asheara). Looks up the NPC's per-game hire-list state by class id; bails if the player already owns a hireable pet. For each available, not-yet-hired list slot in the hireling name range, marks the slot taken, sends a 0x50 quest-special packet to the player's client to confirm, spawns the merc monster (trying placement modes 4/6/0xC), and calls MercHireAndReplaceMerc to attach it as the player's hireling. Resets the NPC hire list if it becomes empty. Halts (error 0xFA2) if no hireling.txt entry exists.
 // @sourcefile .\UNIT\SUNITNPC.CPP
 // 1.14d mac: 0028b5dd
-void __fastcall HireMercFromNpc(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, int32_t nNpcClassId) {
+void __fastcall HireMercFromNpc(::SGAMEDATA * pGame, ::UNIT * pPlayer, int32_t nNpcClassId) {
     int nNpcIndex;
     D2GameNpcStrc* pNpcData = sunitproxy::GetGameNpcbyClassId(pGame, nNpcClassId, &nNpcIndex);
     if (!pNpcData) {
@@ -2140,7 +2140,7 @@ void __fastcall HireMercFromNpc(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, int32
         pHirelingSlots[nSlot].bActive = 1;
         GAME::SCmd::SendQuestSpecial(SUnit::UnitGetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0xfc7), &sPacket);
 
-        D2UnitStrc* pMerc = D2Game::Monster::Create::SpawnMonsterAtUnit(pGame, pPlayer, nMercClassId, eD2MonsterAnimMode_ns::Neutral, 4, 0);
+        ::UNIT* pMerc = D2Game::Monster::Create::SpawnMonsterAtUnit(pGame, pPlayer, nMercClassId, eD2MonsterAnimMode_ns::Neutral, 4, 0);
         if (!pMerc) {
           pMerc = D2Game::Monster::Create::SpawnMonsterAtUnit(pGame, pPlayer, nMercClassId, eD2MonsterAnimMode_ns::Neutral, 6, 0);
           if (!pMerc) {
@@ -2164,7 +2164,7 @@ void __fastcall HireMercFromNpc(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, int32
 // Validates that a player-NPC trade interaction is permitted before opening a trade/gamble screen. Registers the player interaction on the NPC. For gamble mode (nNpcDataIdx==0): verifies the item exists in the player's personal NPC inventory node. Otherwise requires the item to be identified. Returns TRUE on success, FALSE on failure.
 // @sourcefile .\UNIT\SUNITNPC.CPP
 // 1.14d mac: 0028b849
-BOOL __fastcall OpenTradeScreen(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc * pNpc, D2UnitStrc * pItem, int32_t nNpcDataIdx) {
+BOOL __fastcall OpenTradeScreen(::SGAMEDATA * pGame, ::UNIT * pPlayer, ::UNIT * pNpc, ::UNIT * pItem, int32_t nNpcDataIdx) {
     D2NpcProxyInventoryStrc* pInteractionEntry;
     int nNpcIdx;
     D2GameNpcStrc* pNpcData = sunitproxy::GetGameNpcByUnit(pGame, pNpc, &nNpcIdx);
@@ -2187,7 +2187,7 @@ BOOL __fastcall OpenTradeScreen(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2Uni
       }
 
       if (pInteractionEntry) {
-        for (D2UnitStrc* pInvItem = D2Common::INVENTORY::Inventory::GetFirstItem(pInteractionEntry->pInventory); pInvItem; pInvItem = D2Common::INVENTORY::Inventory::GetNextItem(pInvItem)) {
+        for (::UNIT* pInvItem = D2Common::INVENTORY::Inventory::GetFirstItem(pInteractionEntry->pInventory); pInvItem; pInvItem = D2Common::INVENTORY::Inventory::GetNextItem(pInvItem)) {
           if (D2Common::INVENTORY::Inventory::GetCarriedItem(pInvItem) == pItem) {
             return 1;
           }
@@ -2201,7 +2201,7 @@ BOOL __fastcall OpenTradeScreen(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2Uni
 }
 
 // Handles a player trade action with an NPC (buy/repair). Looks up the NPC's game proxy, marks it active, processes the NPC action, then conditionally resets the proxy and triggers item repair (single item if nMode!=0, all items if nMode==0) for repairable NPC types. Refreshes inventory after repair. Skips class IDs 0x96, 0xC6, and 0x203 (non-repairing NPCs).
-void __fastcall HandleTradeAction(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pNpc, D2ClientStrc * pClient, int32_t nMode) {
+void __fastcall HandleTradeAction(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pNpc, D2ClientStrc * pClient, int32_t nMode) {
     if (!pNpc) {
       return;
     }
@@ -2248,15 +2248,15 @@ void __fastcall HandleTradeAction(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Uni
 // 1.14d mac: 00286953
 using ::D2Common::Units::GetAnimModeInline;
 
-eD2ServerIncomingStatus __fastcall SellItem(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, int32_t nNpcGUID, int32_t nItemGUID, uint16_t nMode, int32_t nPrice) {
+eD2ServerIncomingStatus __fastcall SellItem(::SGAMEDATA * pGame, ::UNIT * pPlayer, int32_t nNpcGUID, int32_t nItemGUID, uint16_t nMode, int32_t nPrice) {
     if (!pGame) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4ae);
       exit(-1);
     }
 
-    D2UnitStrc* pInteractedNpc = SUnit::GetInteractedNpc(pGame, pPlayer);
-    D2UnitStrc* pNpc = SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, nNpcGUID);
-    D2UnitStrc* pItem = SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nItemGUID);
+    ::UNIT* pInteractedNpc = SUnit::GetInteractedNpc(pGame, pPlayer);
+    ::UNIT* pNpc = SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, nNpcGUID);
+    ::UNIT* pItem = SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nItemGUID);
     if (pItem) {
       if (pNpc && pInteractedNpc == pNpc) {
         if (!ITEMS::Items::Drop::AlreadyHoldingItem(pPlayer, pItem, nullptr)) {
@@ -2309,7 +2309,7 @@ eD2ServerIncomingStatus __fastcall SellItem(::SGAMEDATA * pGame, D2UnitStrc * pP
             bResellable = 0;
           }
 
-          D2UnitStrc* pResaleItem = nullptr;
+          ::UNIT* pResaleItem = nullptr;
           if (bResellable && !CheckNpcCanSellItem(pGame, pNpc, pItem)) {
             pResaleItem = ITEMS::Items::Drop::DuplicateFromSerializedData(pGame, pItem, pNpc, 1);
             if (!pResaleItem) {
@@ -2408,7 +2408,7 @@ eD2ServerIncomingStatus __fastcall SellItem(::SGAMEDATA * pGame, D2UnitStrc * pP
 
 // Confirms and activates a mercenary hire: dismisses any existing PETTYPE_hireable merc (unlinks minion ownership, removes the pet, deletes the DRLG unit, frees the server unit), then resurrects pMerc at full HP via PetsResummonPetByUnit, clears frozen/shattered/recycled states, sets the appropriate unit flags (targetable, draw, no-nodraw), recalculates gamble result, positions the merc near the hiring player, and broadcasts merc packets to the game.
 // 1.14d mac: 00287a51
-void __fastcall ResurrectHireling(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc * pHireling) {
+void __fastcall ResurrectHireling(::SGAMEDATA * pGame, ::UNIT * pPlayer, ::UNIT * pHireling) {
     int32_t wPosY;
     int32_t nPosX;
     int32_t nMaxHp;
@@ -2417,7 +2417,7 @@ void __fastcall ResurrectHireling(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2U
       return;
     }
 
-    D2UnitStrc* pExistingMerc = PLAYER::PlayerPets::GetUnitPetByTypeId(pGame, pPlayer, PETTYPE_hireable, 0);
+    ::UNIT* pExistingMerc = PLAYER::PlayerPets::GetUnitPetByTypeId(pGame, pPlayer, PETTYPE_hireable, 0);
     if (pExistingMerc) {
       int nUnitGUID;
       Ai::AiGeneral::AssignMinionOwner(pGame, pExistingMerc, -1, UNIT_MONSTER, 0, 0);
@@ -2447,9 +2447,9 @@ void __fastcall ResurrectHireling(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2U
 // Server-side handler for the mercenary-revive request at a hireable NPC (nNpcGUID). Validates the interacted NPC matches and is a valid merc-trader class id; finds the player's hireable pet (merc). Computes the revive cost (GetReviveCost) and checks the player can afford it; on success clears the merc's ISDEAD flag, restores it to full HP, runs sale confirmation, and sends a 0x9B merc-revive-cost packet. Always replies with a 0x2A NPC-transaction packet carrying a result code (5=ok, 9=invalid, 0xC=cannot afford), the player's gold, the merc GUID, and a trade-type byte.
 // @sourcefile .\UNIT\SUNITNPC.CPP
 // 1.14d mac: 00288d9b
-void __fastcall ResurrectMerc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nNpcGUID) {
-    D2UnitStrc* pInteractedNpc = SUnit::GetInteractedNpc(pGame, pUnit);
-    D2UnitStrc* pNpcUnit = SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, nNpcGUID);
+void __fastcall ResurrectMerc(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nNpcGUID) {
+    ::UNIT* pInteractedNpc = SUnit::GetInteractedNpc(pGame, pUnit);
+    ::UNIT* pNpcUnit = SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, nNpcGUID);
     if (!pNpcUnit || pInteractedNpc != pNpcUnit) {
       GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x95d), 0x2a, 9, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0), -1, 0);
       return;
@@ -2467,7 +2467,7 @@ void __fastcall ResurrectMerc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nNp
       return;
     }
 
-    D2UnitStrc* pMerc = PLAYER::PlayerPets::GetUnitPetByTypeId(pGame, pUnit, PETTYPE_hireable, 1);
+    ::UNIT* pMerc = PLAYER::PlayerPets::GetUnitPetByTypeId(pGame, pUnit, PETTYPE_hireable, 1);
     if (!pMerc) {
       GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x973), 0x2a, 9, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0), -1, 0);
       return;
@@ -2503,8 +2503,8 @@ static inline int SUNITNPC_CheckMonStatsFlag(int nClassId, int nFlag) {
     return pMonStats->aFlagBytes[nFlag >> 3] & Fog::BitBuffer::gadwBitMasks[nFlag & 7];
 }
 
-int __fastcall UseMenu(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2QuestState pQState, DWORD guid, DWORD nGuid) {
-    D2UnitStrc* pNpc = SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, guid);
+int __fastcall UseMenu(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2QuestState pQState, DWORD guid, DWORD nGuid) {
+    ::UNIT* pNpc = SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, guid);
     if (!pNpc || !pUnit) {
       return 0;
     }
@@ -2581,7 +2581,7 @@ int __fastcall UseMenu(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2QuestState pQ
         return 3;
       }
 
-      D2UnitStrc* pItem = SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nGuid);
+      ::UNIT* pItem = SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nGuid);
       if (!D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), QUEST_ToolsOfTheTrade, QUESTSTATE_RewardAwaits)) {
         sPacket.nUIType = 7;
         GAME::SCmd::SendItemAccept(pClient, &sPacket);
@@ -2620,7 +2620,7 @@ int __fastcall UseMenu(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2QuestState pQ
         }
         sItemGen.nItemLevel = nItemLevel;
 
-        D2UnitStrc* pImbued = ITEMS::Items::Drop::CreateItemInstance(pGame, &sItemGen, 0);
+        ::UNIT* pImbued = ITEMS::Items::Drop::CreateItemInstance(pGame, &sItemGen, 0);
         if (!pImbued) {
           sPacket.nUIType = 7;
           GAME::SCmd::SendItemAccept(pClient, &sPacket);
@@ -2683,7 +2683,7 @@ int __fastcall UseMenu(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2QuestState pQ
         return 3;
       }
 
-      D2UnitStrc* pItem = SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nGuid);
+      ::UNIT* pItem = SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nGuid);
       if (!D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), QUEST_SiegeOnHaggorath, QUESTSTATE_RewardAwaits)) {
         sPacket.nUIType = 7;
         GAME::SCmd::SendItemAccept(pClient, &sPacket);
@@ -2702,7 +2702,7 @@ int __fastcall UseMenu(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2QuestState pQ
         return 0;
       }
 
-      D2UnitStrc* pSocketed = ITEMS::Items::Drop::DuplicateFromSerializedData(pGame, pItem, pUnit, 1);
+      ::UNIT* pSocketed = ITEMS::Items::Drop::DuplicateFromSerializedData(pGame, pItem, pUnit, 1);
       if (!pSocketed) {
         sPacket.nUIType = 7;
         GAME::SCmd::SendItemAccept(pClient, &sPacket);
@@ -2769,7 +2769,7 @@ int __fastcall UseMenu(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2QuestState pQ
         return 3;
       }
 
-      D2UnitStrc* pItem = SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nGuid);
+      ::UNIT* pItem = SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nGuid);
       if (!D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), QUEST_BetrayalOfHaggorath, QUESTSTATE_RewardAwaits)) {
         sPacket.nUIType = 7;
         GAME::SCmd::SendItemAccept(pClient, &sPacket);
@@ -2788,7 +2788,7 @@ int __fastcall UseMenu(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2QuestState pQ
         return 0;
       }
 
-      D2UnitStrc* pNamed = ITEMS::Items::Drop::DuplicateFromSerializedData(pGame, pItem, pUnit, 1);
+      ::UNIT* pNamed = ITEMS::Items::Drop::DuplicateFromSerializedData(pGame, pItem, pUnit, 1);
       if (!pNamed) {
         sPacket.nUIType = 7;
         GAME::SCmd::SendItemAccept(pClient, &sPacket);
@@ -2879,6 +2879,6 @@ int __fastcall UseMenu(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2QuestState pQ
     return 0;
 }
 
-static void * keep_00576320 = (0 ? (GetItemStorePage(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
+static void * keep_00576320 = (0 ? (GetItemStorePage(*(::UNIT * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::UNIT::SUNITNPC

@@ -32,7 +32,7 @@ uint8_t __fastcall TimerDone(::SGAMEDATA *, D2QuestDataStrc *) {
 int gnUnitCallbacks = 0;
 void * gpUnitCallbackArg = nullptr;
 
-BOOL __fastcall CountUnit(::SGAMEDATA *, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall CountUnit(::SGAMEDATA *, UNIT * pUnit, void * pArg) {
     if (pUnit && pUnit->eType == UNIT_PLAYER) {
         gnUnitCallbacks++;
     }
@@ -261,7 +261,7 @@ TEST_CASE("quests: framework OnMonsterKilled sends event 8 to the dead unit's qu
     D2QuestDataStrc * pDen = Quest(pGame, QUESTINT_DenOfEvil);
     SpyCalls().clear();
 
-    D2UnitStrc * pMonster = MonsterNear(tPlayer, 0);  // MonStats row 0, skeleton
+    UNIT * pMonster = MonsterNear(tPlayer, 0);  // MonStats row 0, skeleton
     REQUIRE(pMonster != nullptr);
     pDen->sStateFunctions.fpQuestStateHandler[8] = SpyHandler;
     pDen->bIsActive = 1;
@@ -288,7 +288,7 @@ TEST_CASE("quests: framework OnMonsterKilled sends event 8 to the dead unit's qu
     pDen->bIsActive = 1;
 
     // A monster killer resolves to its owner when the owner type is 0 (a player).
-    D2UnitStrc * pMinion = MonsterNear(tPlayer, 0, -3, -3);
+    UNIT * pMinion = MonsterNear(tPlayer, 0, -3, -3);
     REQUIRE(pMinion != nullptr);
     D2AiGeneralStrc * pAi = pMinion->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
     REQUIRE(pAi != nullptr);
@@ -314,7 +314,7 @@ TEST_CASE("quests: framework OnMonsterKilled sends event 8 to the dead unit's qu
     SpyCalls().clear();
     Q::OnMonsterKilled(pGame, pMonster, nullptr);
     REQUIRE(SpyCalls().size() == 1);
-    D2UnitStrc * pExpected = nullptr;
+    UNIT * pExpected = nullptr;
     if (pGame->nGameType == SGAMETYPE_SINGLEPLAYER) {
         D2ClientStrc * pFirst = D2Game::GAME::Clients::GetFirstClientOfGame(pGame);
         pExpected = pFirst ? D2Game::GAME::Clients::ClientGetControlUnit(pFirst, 0) : nullptr;
@@ -323,7 +323,7 @@ TEST_CASE("quests: framework OnMonsterKilled sends event 8 to the dead unit's qu
 
     // Forced (docs/quests.md, "Attachment"): MonStats row 0x187 hellbovine reaches an inactive quest.
     pDen->bIsActive = 0;
-    D2UnitStrc * pCow = MonsterNear(tPlayer, 0x187, 4, -4);
+    UNIT * pCow = MonsterNear(tPlayer, 0x187, 4, -4);
     REQUIRE(pCow != nullptr);
     Q::AttachToUnitByQuestId(pGame, pCow, QUESTINT_DenOfEvil);
     SpyCalls().clear();
@@ -334,7 +334,7 @@ TEST_CASE("quests: framework OnMonsterKilled sends event 8 to the dead unit's qu
     tAt.x = D2Common::Units::GetXPosFromDynamicPathUnit(tPlayer.pUnit) - 4;
     tAt.y = D2Common::Units::GetYPosFromDynamicPathUnit(tPlayer.pUnit) + 4;
     const int nAncient = D2Common::ITEMS::Items::sgptDataTable->aTxtSuperUniquesHardcoded[0x2b];
-    D2UnitStrc * pBoss = Q::SpawnSuperUniqueAtPoint(pGame, tPlayer.pUnit, &tAt, 2, nAncient);
+    UNIT * pBoss = Q::SpawnSuperUniqueAtPoint(pGame, tPlayer.pUnit, &tAt, 2, nAncient);
     if (pBoss) {
         CHECK(pBoss->eType == UNIT_MONSTER);
         Q::AttachToUnitByQuestId(pGame, pBoss, QUESTINT_DenOfEvil);
@@ -358,7 +358,7 @@ TEST_CASE("quests: framework the to-unit dispatchers honour bIsActive and the np
     QuestScope tScope(pGame);
     D2QuestDataStrc * pDen = Quest(pGame, QUESTINT_DenOfEvil);
     D2QuestDataStrc * pRadament = Quest(pGame, QUESTINT_RadamentsLair);
-    D2UnitStrc * pMonster = MonsterNear(tPlayer, 0);
+    UNIT * pMonster = MonsterNear(tPlayer, 0);
     REQUIRE(pMonster != nullptr);
     REQUIRE(Q::AttachToUnitByQuestId(pGame, pMonster, QUESTINT_DenOfEvil) == 1);
     for (int nEvent : {0, 4, 5, 6}) {
@@ -420,7 +420,7 @@ TEST_CASE("quests: framework OnPlayerDisconnect tells a carried quest item's que
     QuestScope tScope(pGame);
     // "bks " (Bark Scroll) has misc.txt quest 5: OnPlayerDisconnect @00543bd0 calls handler 9 of
     // internal quest 5 - 1 = The Search for Cain with the item as target.
-    D2UnitStrc * pScroll = d2game_items::GiveItem(tPlayer.pUnit, "bks", 0, 0, true);
+    UNIT * pScroll = d2game_items::GiveItem(tPlayer.pUnit, "bks", 0, 0, true);
     REQUIRE(pScroll != nullptr);
     const D2ItemsTxt * pTxt = d2game_items::ItemsTxt("bks");
     REQUIRE(pTxt != nullptr);
@@ -470,7 +470,7 @@ TEST_CASE("quests: framework AttachToUnit takes the quest from Levels.txt, and t
     ::SGAMEDATA * pGame = tPlayer.pGame;
     d2game_units::UnitScope tUnits;
     QuestScope tScope(pGame);
-    D2UnitStrc * pMonster = MonsterNear(tPlayer, 0);
+    UNIT * pMonster = MonsterNear(tPlayer, 0);
     REQUIRE(pMonster != nullptr);
     // The Rogue Encampment's Levels.txt Quest is 0: AttachToUnit @00545cd0 attaches nothing.
     Q::AttachToUnit(pGame, pMonster, D2Common::Units::UnitGetRoom(tPlayer.pUnit), 1);
@@ -499,7 +499,7 @@ TEST_CASE("quests: framework AttachToUnit takes the quest from Levels.txt, and t
 
     // Cain's gibbet (object 0x3d) with The Search for Cain: SetRescueTrigger arms the rescue with the
     // gibbet's GUID, then the quest attaches.
-    D2UnitStrc * pGibbet = ObjectNear(tPlayer, 0x3d);
+    UNIT * pGibbet = ObjectNear(tPlayer, 0x3d);
     if (pGibbet) {
         D2QuestDataStrc * pCain = Quest(pGame, QUESTINT_TheSearchForCain);
         D2QuestDataA1Q4Strc * pA1Q4 = pCain->pQuestSpecificData.pA1Q4;
@@ -518,14 +518,14 @@ TEST_CASE("quests: framework AttachToUnit takes the quest from Levels.txt, and t
     CHECK(!pCain->pQuestSpecificData.pA1Q4->sSub.bRescueArmed);
     // Radament (0xe5) and the Summoner (0xfa) take their join hooks, then attach; the monster
     // creation path attaches them already, so the second attach answers 0 and the list keeps one.
-    D2UnitStrc * pRadament = MonsterNear(tPlayer, 0xe5, -4, 4);
+    UNIT * pRadament = MonsterNear(tPlayer, 0xe5, -4, 4);
     if (pRadament) {
         const bool bWas = OnEventList(pRadament, Quest(pGame, QUESTINT_RadamentsLair));
         CHECK(Q::AttachToUnitByQuestId(pGame, pRadament, QUESTINT_RadamentsLair) == (bWas ? 0 : 1));
         CHECK(OnEventList(pRadament, Quest(pGame, QUESTINT_RadamentsLair)));
         CHECK(Q::AttachToUnitByQuestId(pGame, pRadament, QUESTINT_RadamentsLair) == 0);
     }
-    D2UnitStrc * pSummoner = MonsterNear(tPlayer, 0xfa, 4, -4);
+    UNIT * pSummoner = MonsterNear(tPlayer, 0xfa, 4, -4);
     if (pSummoner) {
         const bool bWas = OnEventList(pSummoner, Quest(pGame, QUESTINT_TheSummoner));
         CHECK(Q::AttachToUnitByQuestId(pGame, pSummoner, QUESTINT_TheSummoner) == (bWas ? 0 : 1));
@@ -591,7 +591,7 @@ TEST_CASE("quests: framework the debug print, state setters and introduction loo
     CHECK(Q::GetPlayerInteractedNpcs(pGame, tPlayer.pUnit) ==
           D2Common::Units::GetPlayerData(tPlayer.pUnit)->pInteractedNPCs[pGame->nDifficulty]);
     // FreeQuestDataList frees a unit's list: a list built by attaching, handed back.
-    D2UnitStrc * pMonster = MonsterNear(tPlayer, 0);
+    UNIT * pMonster = MonsterNear(tPlayer, 0);
     REQUIRE(pMonster != nullptr);
     Q::AttachToUnitByQuestId(pGame, pMonster, QUESTINT_DenOfEvil);
     Q::AttachToUnitByQuestId(pGame, pMonster, QUESTINT_SistersBurialGrounds);

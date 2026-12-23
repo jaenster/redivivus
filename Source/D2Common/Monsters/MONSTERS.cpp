@@ -30,21 +30,21 @@ struct D2MonStatAnimEntryStrc {
 
 #ifndef RECON_FPTD_pfnMonsterSpawnClassIdCb
 #define RECON_FPTD_pfnMonsterSpawnClassIdCb
-typedef int32_t (__fastcall *pfnMonsterSpawnClassIdCb)(D2UnitStrc * pUnit);
+typedef int32_t (__fastcall *pfnMonsterSpawnClassIdCb)(UNIT * pUnit);
 #endif
 
 namespace D2Common::Monsters::MONSTERS {
 
-void __stdcall OnInitMonster(D2UnitStrc * pUnit, uint32_t dwUnused) {
+void __stdcall OnInitMonster(UNIT * pUnit, uint32_t dwUnused) {
 
 }
 
-void __stdcall OnInitMonster2(D2UnitStrc * pUnit, uint32_t dwUnused) {
+void __stdcall OnInitMonster2(UNIT * pUnit, uint32_t dwUnused) {
 
 }
 
 // Returns the missile id that a monster should fire at its current animation event frame. If pCurrentFrame is nonzero, scans forward through GetEventFrameInfo to find a throw/shoot event (type 1 or 2) within the delta since the last frame; returns ~MISSILE_Arrow (-1) if none found. Then indexes gaMonStatsMissileFieldOffsets by anim mode and monster class to get the missile id.
-eMissilesId __stdcall GetMissileForAnimEvent(D2UnitStrc * pUnit, int32_t pCurrentFrame) {
+eMissilesId __stdcall GetMissileForAnimEvent(UNIT * pUnit, int32_t pCurrentFrame) {
     // Static local variables (originally global data)
     static int gaMonStatsMissileFieldOffsets[16] = {
     0x0,
@@ -342,7 +342,7 @@ void __stdcall GetCompositeDimensions(uint8_t nDirection, int * pnOffsetX, int *
 }
 
 // 1.14d mac: 0017c276
-void __fastcall SetSuperUniqueName(D2UnitStrc * pUnit, uint16_t * wszText) {
+void __fastcall SetSuperUniqueName(UNIT * pUnit, uint16_t * wszText) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster && wszText)) {
       return;
     }
@@ -355,13 +355,13 @@ void __fastcall SetSuperUniqueName(D2UnitStrc * pUnit, uint16_t * wszText) {
 
 // The unit's UNITFLAG_ISREVIVE bit through an out parameter, as the game expanded it here: the
 // caller's local keeps its frame slot.
-static inline void UNITS_GetIsReviveInline(D2UnitStrc * pUnit, BOOL * pbIsRevive) {
+static inline void UNITS_GetIsReviveInline(UNIT * pUnit, BOOL * pbIsRevive) {
     if (pUnit) {
       *pbIsRevive = pUnit->eUnitFlags >> 31;
     }
 }
 
-uint32_t __fastcall CanBeInTown(D2UnitStrc * pUnit) {
+uint32_t __fastcall CanBeInTown(UNIT * pUnit) {
     if (Units::GetTypeInline(pUnit) != UNIT_MONSTER) {
       return 0;
     }
@@ -384,7 +384,7 @@ uint32_t __fastcall CanBeInTown(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0017c356
-BOOL __stdcall IsSandLeaper(D2UnitStrc * pUnit, int32_t bSkip) {
+BOOL __stdcall IsSandLeaper(UNIT * pUnit, int32_t bSkip) {
     int nBaseId;
     if (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER) {
       nBaseId = -1;
@@ -403,7 +403,7 @@ BOOL __stdcall IsSandLeaper(D2UnitStrc * pUnit, int32_t bSkip) {
 }
 
 // 1.14d mac: 0017c3d9
-uint32_t __stdcall IsDemon(D2UnitStrc * pUnit) {
+uint32_t __stdcall IsDemon(UNIT * pUnit) {
     if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return 0;
     }
@@ -418,7 +418,7 @@ uint32_t __stdcall IsDemon(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0017c433
-BOOL __stdcall IsMonsterUndead(D2UnitStrc * pUnit) {
+BOOL __stdcall IsMonsterUndead(UNIT * pUnit) {
     if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return 0;
     }
@@ -438,7 +438,7 @@ BOOL __stdcall IsMonsterUndead(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0017c497
-uint32_t __stdcall UnitIsMarkedBoss(D2MonStatsTxt * pMonStatsTxt, D2UnitStrc * pUnit) {
+uint32_t __stdcall UnitIsMarkedBoss(D2MonStatsTxt * pMonStatsTxt, UNIT * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
       if (!pMonStatsTxt) {
         int nClassId = UnitGetClass(pUnit);
@@ -454,7 +454,7 @@ uint32_t __stdcall UnitIsMarkedBoss(D2MonStatsTxt * pMonStatsTxt, D2UnitStrc * p
 
 // 2022.01.09 - dzik
 // 1.14d mac: 0017c4ed
-BOOL __stdcall CheckIfMonsterIsDead(D2UnitStrc * pUnit) {
+BOOL __stdcall CheckIfMonsterIsDead(UNIT * pUnit) {
     if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return 0;
     }
@@ -467,7 +467,7 @@ BOOL __stdcall CheckIfMonsterIsDead(D2UnitStrc * pUnit) {
 
 // Resolves the monster class ID, world position, and animation mode to use when summoning or spawning a unit. If pUnit is a live monster and bUseMonStatsSpawn is set, reads spawn data (spawn/spawnx/spawny/spawnmode) from MonStats.txt. Otherwise reads summon/summode from Skills.txt for skill nSkillId. Writes results to pnMode, pnSpawnX (X), pnSpawnY (Y); returns the monster class ID or -1 if not found.
 // 1.14d mac: 0017c511
-int32_t __stdcall SummonOrSpawnMode(D2UnitStrc * pUnit, int32_t bUseMonStatsSpawn, int32_t nSkillId, int32_t nMode, int * pnMode, int * pnSpawnX, int * pnSpawnY) {
+int32_t __stdcall SummonOrSpawnMode(UNIT * pUnit, int32_t bUseMonStatsSpawn, int32_t nSkillId, int32_t nMode, int * pnMode, int * pnSpawnX, int * pnSpawnY) {
     int nSumModeOrSpawnMode;
     D2SkillsTxt* pSkillsTxt;
     int nSpawnId;
@@ -518,12 +518,12 @@ int32_t __stdcall SummonOrSpawnMode(D2UnitStrc * pUnit, int32_t bUseMonStatsSpaw
 }
 
 // 1.14d mac: 0017d3ff
-void __stdcall OnInitMonster3(D2UnitStrc * pUnit, uint32_t dwUnused) {
+void __stdcall OnInitMonster3(UNIT * pUnit, uint32_t dwUnused) {
 
 }
 
 // The monster components array, as the game expands its getter.
-static inline uint8_t * MONSTERS_GetComponentsInline(D2UnitStrc * pUnit) {
+static inline uint8_t * MONSTERS_GetComponentsInline(UNIT * pUnit) {
     if (Units::GetTypeInline(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
       return pUnit->pUnitData.pUnitDataMonster->Components;
     }
@@ -533,7 +533,7 @@ static inline uint8_t * MONSTERS_GetComponentsInline(D2UnitStrc * pUnit) {
 
 // Iterates the 16 component overlay slots of a monster unit (which may carry equipment like a SuperUnique), looks up each component's item code in items.txt, and returns the maximum bLightRadius value found across all equipped components. Returns 0 for non-monster units or monsters without component data.
 // 1.14d mac: 0017d404
-uint8_t __stdcall GetMaxLightRadiusFromEquipment(D2UnitStrc * pUnit) {
+uint8_t __stdcall GetMaxLightRadiusFromEquipment(UNIT * pUnit) {
     if (Units::GetTypeInline(pUnit) == UNIT_MONSTER) {
       uint8_t nMaxLightRadius = 0;
       uint8_t* pComponents = MONSTERS_GetComponentsInline(pUnit);
@@ -603,7 +603,7 @@ int32_t __stdcall GetMonsterBaseId(ROOM * pRoom, int32_t nMonsterId) {
 }
 
 // 1.14d mac: 0017d49c
-uint32_t __stdcall CheckMonStatFlag0xcBit7(D2UnitStrc * pUnit) {
+uint32_t __stdcall CheckMonStatFlag0xcBit7(UNIT * pUnit) {
     if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return 0;
     }
@@ -619,7 +619,7 @@ uint32_t __stdcall CheckMonStatFlag0xcBit7(D2UnitStrc * pUnit) {
 
 // Retrieves the animation flags and valid-flags for a monster's upgrade tier by looking up its class id in the MonStats upgrade table. Writes the flags from gdwMonStatAnimFlagsTable into pdwAnimFlags and pdwValidFlags. Halts with a fatal error if the unit is not a monster or the upgrade index is out of range.
 // 1.14d mac: 0017d4f0
-void __stdcall GetUpgradeSkillsAndCount(D2UnitStrc * pUnit, uint32_t * pdwAnimFlags, uint32_t * pdwValidFlags) {
+void __stdcall GetUpgradeSkillsAndCount(UNIT * pUnit, uint32_t * pdwAnimFlags, uint32_t * pdwValidFlags) {
     // Static local variables (originally global data)
     static D2MonStatAnimEntryStrc gdwMonStatAnimFlagsTable[4] = {
     {
@@ -661,7 +661,7 @@ void __stdcall GetUpgradeSkillsAndCount(D2UnitStrc * pUnit, uint32_t * pdwAnimFl
 }
 
 // 1.14d mac: 0017d5da
-uint32_t __stdcall GetMercType(D2UnitStrc * pUnit) {
+uint32_t __stdcall GetMercType(UNIT * pUnit) {
     if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return 0;
     }
@@ -683,7 +683,7 @@ uint32_t __stdcall GetMercType(D2UnitStrc * pUnit) {
 
 // Scales a non-champion (Align != 1) monster's core combat stats (up to 3 entries from gaDifficultyScalingTable_MonsterApply) by a difficulty-specific percent/divisor pair selected by byDifficulty (1 = first difficulty tier, else second). Also raises the monster's level by byDifficulty*25. Only acts when bExpansion==0 and byDifficulty!=0.
 // 1.14d mac: 0017d635
-void __stdcall ApplyDifficultyScaling(D2UnitStrc * pUnit, int32_t bExpansion, uint8_t byDifficulty) {
+void __stdcall ApplyDifficultyScaling(UNIT * pUnit, int32_t bExpansion, uint8_t byDifficulty) {
     // Static local variables (originally global data)
     static int gMonLvl_U_UniqueMonsterLevelChance2[3][5] = {
     { 0x7, 0x1, 0x2, 0x1, 0x2 },
@@ -724,7 +724,7 @@ void __stdcall ApplyDifficultyScaling(D2UnitStrc * pUnit, int32_t bExpansion, ui
 
 // Computes the monster class id, spawn X/Y position and spawn-mode for a unit that spawns/generates other monsters (super-uniques and generator-type monsters such as nests, spawners, statues, Blood Raven, Maggot Queen, Izual, etc.). Outputs via pnMonId/pnPosX/pnPosY/pdwSpawnMode. Resolves the unit's MonStats BaseId, then switches on it: each generator case picks the spawned monster (via GetMonsterClassByDifficulty/upgrade data, clamped to MonStats table size) and an offset position relative to the parent's path coords, using the unit seed for randomized cases. pfnCallback supplies the class id for hut/NPC cases. Default/unknown returns monId 0, pos (0,0), mode 1. Uses nRandSeed for seeded variants.
 // 1.14d mac: 0017c704
-void __stdcall GetSpawnParameters(D2UnitStrc * pUnit, int * pnMonId, uint32_t * pnPosX, uint32_t * pnPosY, eD2MonsterAnimMode * pdwSpawnMode, int32_t nRandSeed, pfnMonsterSpawnClassIdCb pfnCallback) {
+void __stdcall GetSpawnParameters(UNIT * pUnit, int * pnMonId, uint32_t * pnPosX, uint32_t * pnPosY, eD2MonsterAnimMode * pdwSpawnMode, int32_t nRandSeed, pfnMonsterSpawnClassIdCb pfnCallback) {
     using DATATBLS::MonsterTbls::ValidateClassIdInline;
     int32_t nChainId;
     D2DynamicPathStrc* pDynamicPath;

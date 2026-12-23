@@ -19,7 +19,7 @@ namespace units4_npc {
 namespace Proxy = D2Game::UNIT::sunitproxy;
 namespace MAI = D2Game::Monster::MonsterAI;
 
-bool HasInteraction(D2GameNpcStrc * pData, D2UnitStrc * pPlayer) {
+bool HasInteraction(D2GameNpcStrc * pData, UNIT * pPlayer) {
     for (D2NpcPlayerInteractionStrc * p = pData->pPlayerInteractions; p; p = p->pNext) {
         if (p->nPlayerGUID == (int)pPlayer->dwId) {
             return true;
@@ -28,9 +28,9 @@ bool HasInteraction(D2GameNpcStrc * pData, D2UnitStrc * pPlayer) {
     return false;
 }
 
-int CountQuality(D2UnitStrc * pNpc, int nQuality) {
+int CountQuality(UNIT * pNpc, int nQuality) {
     int n = 0;
-    for (D2UnitStrc * pItem = Inv::GetFirstItem(InvOf(pNpc)); pItem; pItem = Inv::GetNextItem(pItem)) {
+    for (UNIT * pItem = Inv::GetFirstItem(InvOf(pNpc)); pItem; pItem = Inv::GetNextItem(pItem)) {
         n += CItems::GetItemQuality(pItem) == nQuality ? 1 : 0;
     }
     return n;
@@ -197,7 +197,7 @@ TEST_CASE("units4: an item held for an NPC goes onto its shelf when the queue is
     tNpc.Talk(tHero.pPlayer);
     tNpc.Menu(tHero.pPlayer, 1);
     D2SUnitProxyStrc_Line0x85 * pHead = pData->pProxyQueue;
-    D2UnitStrc * pItem = NewItem("isc");
+    UNIT * pItem = NewItem("isc");
     REQUIRE(pItem != nullptr);
     CItems::SetItemDataPage(pItem, INVPAGE_TRADEGRID1);
     // ItemToInventory takes an item from the cursor mode only, as the vendor's restock hands it over.
@@ -212,7 +212,7 @@ TEST_CASE("units4: an item held for an NPC goes onto its shelf when the queue is
     Proxy::ProcessNpcItemQueue(pGame, tNpc.pNpc);
     CHECK(pData->pProxyQueue == pHead);
     bool bOnShelf = false;
-    for (D2UnitStrc * p = Inv::GetFirstItem(InvOf(tNpc.pNpc)); p; p = Inv::GetNextItem(p)) {
+    for (UNIT * p = Inv::GetFirstItem(InvOf(tNpc.pNpc)); p; p = Inv::GetNextItem(p)) {
         bOnShelf = bOnShelf || p == pItem;
     }
     CHECK(bOnShelf);

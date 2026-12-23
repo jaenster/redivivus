@@ -144,7 +144,7 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "b7010d68",
       "paramStorage": [
@@ -180,7 +180,7 @@
       ],
       "usedTypes": [
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "uint16_t",
         "uint32_t"
       ],
@@ -240,7 +240,7 @@
       ],
       "usedTypes": [
         "D2MonStatsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "ed5717e7",
@@ -293,7 +293,7 @@
         "MonStatsGetFlagsByBitOffset"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -1550,7 +1550,7 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "10855b4d",
       "paramStorage": [
@@ -1616,7 +1616,7 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "691419c3",
       "paramStorage": [
@@ -2348,7 +2348,7 @@
         "GetUnitCollisionPattern"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "0ebb761e",
@@ -2373,7 +2373,7 @@
         "SetUnitCollisionPattern"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "87ebf97c",
@@ -2406,7 +2406,7 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "de70b50e",
@@ -2443,7 +2443,7 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -2535,7 +2535,7 @@
       "usedTypes": [
         "D2DynamicPathStrc",
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitType",
         "int32_t",
         "uint16_t",
@@ -2576,7 +2576,7 @@
       "usedTypes": [
         "D2DynamicPathStrc",
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitType",
         "int32_t",
         "uint32_t"
@@ -2615,7 +2615,7 @@
       "usedTypes": [
         "D2DynamicPathStrc",
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "eD2PlayerAnimMode",
         "eD2UnitType",
         "int32_t",
@@ -2654,7 +2654,7 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -2694,7 +2694,7 @@
       "usedTypes": [
         "D2DynamicPathStrc",
         "D2PathTypeArg",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitType",
         "int32_t",
         "uint32_t",
@@ -2744,7 +2744,7 @@
       "usedTypes": [
         "D2DynamicPathStrc",
         "D2PathTypeArg",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint16_t",
         "uint32_t"
@@ -2785,7 +2785,7 @@
       "usedTypes": [
         "D2DynamicPathStrc",
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "eD2CollisionShapeType"
       ],
       "dh": "f5e2f174",
@@ -2826,7 +2826,7 @@
         "D2DynamicPathStrc",
         "D2PoolManagerStrc",
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitType",
         "int32_t",
         "uint32_t"
@@ -2915,7 +2915,7 @@
         "RemoveUnitCollision"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "b2e22c13",
       "paramStorage": [
@@ -2945,7 +2945,7 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "d9035af7",
@@ -2986,7 +2986,7 @@
       "usedTypes": [
         "D2DynamicPathStrc",
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "e13969c8",
@@ -3016,7 +3016,7 @@
         "AddUnitCollision"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "00f84e64",
       "paramStorage": [

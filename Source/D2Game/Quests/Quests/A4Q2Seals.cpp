@@ -92,7 +92,7 @@ static void sCreateSealGlow(D2ObjectOperateFnArg * pOperateArg, POINT * pPoint, 
 BOOL __fastcall OperateFuncA4Q2DiabloSealCreateGlow1(D2ObjectOperateFnArg * pOperation) {
     D2QuestDataA4Q2Strc* pA4Q2Data;
     POINT* pGlowCoord;
-    D2UnitStrc* pVictim = pOperation->sArg.pVictim;
+    ::UNIT* pVictim = pOperation->sArg.pVictim;
     if (!pVictim || UnitGetMode(pVictim) == Death) {
       D2QuestDataStrc* pQuestData;
       pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_TerrorsEnd);
@@ -113,7 +113,7 @@ BOOL __fastcall OperateFuncA4Q2DiabloSealCreateGlow1(D2ObjectOperateFnArg * pOpe
 BOOL __fastcall OperateFuncA4Q2DiabloSealCreateGlow2(D2ObjectOperateFnArg * pOperation) {
     D2QuestDataA4Q2Strc* pA4Q2Data;
     POINT* pCoord;
-    D2UnitStrc* pVictim = pOperation->sArg.pVictim;
+    ::UNIT* pVictim = pOperation->sArg.pVictim;
     if (!pVictim || UnitGetMode(pVictim) == Death) {
       D2QuestDataStrc* pQuestData;
       pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_TerrorsEnd);
@@ -134,7 +134,7 @@ BOOL __fastcall OperateFuncA4Q2DiabloSealCreateGlow2(D2ObjectOperateFnArg * pOpe
 BOOL __fastcall OperateFuncA4Q2DiabloSealCreateGlow3(D2ObjectOperateFnArg * pOperation) {
     D2QuestDataA4Q2Strc* pA4Q2Data;
     POINT* pCoord;
-    D2UnitStrc* pVictim = pOperation->sArg.pVictim;
+    ::UNIT* pVictim = pOperation->sArg.pVictim;
     if (!pVictim || UnitGetMode(pVictim) == Death) {
       D2QuestDataStrc* pQuestData;
       pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_TerrorsEnd);

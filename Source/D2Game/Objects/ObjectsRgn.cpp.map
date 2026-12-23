@@ -301,7 +301,7 @@
         "D2ObjectControlStrc",
         "D2ObjectControlSub0x1110",
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2UnitType",
         "int32_t"
@@ -346,7 +346,7 @@
         "D2ObjectInitFnArg",
         "D2ObjectsTxt",
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "48f280f8",

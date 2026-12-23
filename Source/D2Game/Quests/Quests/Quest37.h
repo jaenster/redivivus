@@ -18,7 +18,7 @@
 struct D2BitBufferStrc;
 struct D2QuestArgStrc;
 struct D2QuestDataStrc;
-struct D2UnitStrc;
+struct UNIT;
 
 namespace D2Game::Quests::QUESTS::Quest37 {
 
@@ -29,8 +29,8 @@ namespace D2Game::Quests::QUESTS::Quest37 {
 void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
 // A5Q4 "Betrayal of Harrogath" gossip callback (index 0): fired when a player interacts with an NPC companion (Qual-Kehk 0x93, Malah 0x94, Larzuk 0x96, Nihlathak 0x9a, or the ghost variants). Maps the target NPC class ID to an expected player class; if the player has not yet spoken with this NPC (CheckIfSpokenWithNPC), queues a class-matched (flag=1) or generic (flag=0) gossip message via AddGossipMessageOnMonster. Returns without action for unrecognized NPCs or already-spoken interactions.
 void __fastcall NpcActivateCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
-bool __fastcall StatusFilter(struct D2QuestDataStrc * pQuestData, struct D2UnitStrc * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode);
-bool __fastcall ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct D2UnitStrc * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2UnitStrc * pUnitEx);
+bool __fastcall StatusFilter(struct D2QuestDataStrc * pQuestData, struct UNIT * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode);
+bool __fastcall ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct UNIT * pUnit, struct D2BitBufferStrc * pBitBuffer, struct UNIT * pUnitEx);
 // InitData for quest slot 37, an act-intro "ActIntroduced" pseudo-quest (nQuestIdReal=QUEST_ActIntroduced). Zeroes the 0x3c state-handler table, installs state-0 handler Q37_Callback_00 (NPC gossip while pending) and state-0xb handler Q37_Callback_11 (dialog complete), points pNpcMessages at aNpcGossipData, marks the slot active, and wires StatusFilter/ActiveFilter. Not a journaled player quest.
 void __fastcall InitData(struct D2QuestDataStrc * pQuestData);
 #endif // D2_MODULE_D2Game

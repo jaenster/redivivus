@@ -52,7 +52,7 @@ inline uint32_t NextClientId() {
 struct ActPlayer {
     ::SGAMEDATA * pGame = nullptr;
     D2ClientStrc * pClient = nullptr;
-    D2UnitStrc * pUnit = nullptr;
+    UNIT * pUnit = nullptr;
     uint32_t nClientId = 0;
     int32_t nJoinResult = -1;
 
@@ -153,7 +153,7 @@ inline bool Contains(const std::vector<uint8_t> & aStream, const std::vector<uin
 }
 
 // The head of the 0x27 npc text packet SendNpcGossipPacket sends for pNpc: id, unit type, GUID.
-inline std::vector<uint8_t> TalkPacket(D2UnitStrc * pNpc) {
+inline std::vector<uint8_t> TalkPacket(UNIT * pNpc) {
     const uint32_t n = UnitGetId(pNpc);
     return {0x27, (uint8_t)UnitGetType(pNpc), (uint8_t)n, (uint8_t)(n >> 8), (uint8_t)(n >> 16), (uint8_t)(n >> 24)};
 }
@@ -163,7 +163,7 @@ inline std::set<std::pair<int, uint32_t>> AllUnits(::SGAMEDATA * pGame) {
     std::set<std::pair<int, uint32_t>> tUnits;
     for (int t = 0; t < 5; t++) {
         for (int i = 0; i < 128; i++) {
-            for (D2UnitStrc * p = pGame->pUnitList[t][i]; p; p = p->pListNext) {
+            for (UNIT * p = pGame->pUnitList[t][i]; p; p = p->pListNext) {
                 tUnits.insert(std::make_pair((int)p->eType, p->dwId));
             }
         }
@@ -182,11 +182,11 @@ public:
     UnitScope & operator=(const UnitScope &) = delete;
 
     // The added units of a type that still exist.
-    std::vector<D2UnitStrc *> Added(int nType) const {
-        std::vector<D2UnitStrc *> a;
+    std::vector<UNIT *> Added(int nType) const {
+        std::vector<UNIT *> a;
         for (const auto & k : AllUnits(mpGame)) {
             if (k.first == nType && !mtBefore.count(k)) {
-                D2UnitStrc * p = SUnit::FindUnitFromTable(mpGame, (eD2UnitType)k.first, k.second);
+                UNIT * p = SUnit::FindUnitFromTable(mpGame, (eD2UnitType)k.first, k.second);
                 if (p) {
                     a.push_back(p);
                 }
@@ -194,9 +194,9 @@ public:
         }
         return a;
     }
-    std::vector<D2UnitStrc *> AddedOfClass(int nType, int nClass) const {
-        std::vector<D2UnitStrc *> a;
-        for (D2UnitStrc * p : Added(nType)) {
+    std::vector<UNIT *> AddedOfClass(int nType, int nClass) const {
+        std::vector<UNIT *> a;
+        for (UNIT * p : Added(nType)) {
             if ((int)UnitGetClass(p) == nClass) {
                 a.push_back(p);
             }
@@ -206,7 +206,7 @@ public:
     // Added ground items (in a room, not owned by a player).
     int GroundItemsAdded() const {
         int n = 0;
-        for (D2UnitStrc * p : Added(UNIT_ITEM)) {
+        for (UNIT * p : Added(UNIT_ITEM)) {
             n += D2Common::Units::UnitGetRoom(p) ? 1 : 0;
         }
         return n;
@@ -227,7 +227,7 @@ public:
                 return;
             }
             for (const auto & k : tNew) {
-                D2UnitStrc * p = SUnit::FindUnitFromTable(mpGame, (eD2UnitType)k.first, k.second);
+                UNIT * p = SUnit::FindUnitFromTable(mpGame, (eD2UnitType)k.first, k.second);
                 if (!p) {
                     continue;
                 }
@@ -251,7 +251,7 @@ private:
 
 // A monster of MonStats row nClass beside pNear, spawned the way the quests spawn theirs
 // (SpawnMonsterNearCoords). A UnitScope frees it.
-inline D2UnitStrc * SpawnNear(::SGAMEDATA * pGame, D2UnitStrc * pNear, uint32_t nClass, int nDx = 3, int nDy = 3) {
+inline UNIT * SpawnNear(::SGAMEDATA * pGame, UNIT * pNear, uint32_t nClass, int nDx = 3, int nDy = 3) {
     ROOM * pRoom = D2Common::Units::UnitGetRoom(pNear);
     if (!pRoom) {
         return nullptr;
@@ -262,7 +262,7 @@ inline D2UnitStrc * SpawnNear(::SGAMEDATA * pGame, D2UnitStrc * pNear, uint32_t 
 
 // An object of objects.txt row nClass beside pNear (SUnit::CreateUnit, as the quests create theirs).
 // A UnitScope frees it.
-inline D2UnitStrc * ObjectNear(::SGAMEDATA * pGame, D2UnitStrc * pNear, int nClass, int nDx = 4, int nDy = 4) {
+inline UNIT * ObjectNear(::SGAMEDATA * pGame, UNIT * pNear, int nClass, int nDx = 4, int nDy = 4) {
     POINT tAt;
     D2Common::Units::GetCoords(pNear, &tAt);
     ROOM * pRoom = D2Common::Units::UnitGetRoom(pNear);
@@ -271,7 +271,7 @@ inline D2UnitStrc * ObjectNear(::SGAMEDATA * pGame, D2UnitStrc * pNear, int nCla
 }
 
 // The string ids an event 0 (npc activate) callback adds when the player speaks to pNpc.
-inline std::vector<int> Gossip(QUESTCALLBACKFN fpCallback, D2QuestDataStrc * pQuest, ::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc * pNpc) {
+inline std::vector<int> Gossip(QUESTCALLBACKFN fpCallback, D2QuestDataStrc * pQuest, ::SGAMEDATA * pGame, UNIT * pPlayer, UNIT * pNpc) {
     D2SCmdPresetTalkMessageListStrc * pList = D2Common::Text::AllocTxtMessageForPacket0x27(pGame->pMemoryPool);
     D2QuestArgStrc tArg = D2GamePlayersQuestTest::MakeArg(pGame, 0, pPlayer, pNpc);
     tArg.sQuestArgs.sNpcActivate.pTextControl = pList;
@@ -285,18 +285,18 @@ inline std::vector<int> Gossip(QUESTCALLBACKFN fpCallback, D2QuestDataStrc * pQu
 }
 
 // The npc dialog answer (event 0xb) for npc class nNpc and message nMessage, the npc unit as target.
-inline D2QuestArgStrc Message(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc * pNpc, int16_t nNpc, uint16_t nMessage) {
+inline D2QuestArgStrc Message(::SGAMEDATA * pGame, UNIT * pPlayer, UNIT * pNpc, int16_t nNpc, uint16_t nMessage) {
     D2QuestArgStrc tArg = D2GamePlayersQuestTest::MakeArg(pGame, 0xb, pPlayer, pNpc ? pNpc : pPlayer);
     tArg.sQuestArgs.sNpcMessage.nNPCNo = nNpc;
     tArg.sQuestArgs.sNpcMessage.nMessageIndex = nMessage;
     return tArg;
 }
 
-inline D2QuestArgStrc Level(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, int nOld, int nNew) {
+inline D2QuestArgStrc Level(::SGAMEDATA * pGame, UNIT * pPlayer, int nOld, int nNew) {
     return D2GamePlayersQuestTest::MakeLevelArg(pGame, pPlayer, nOld, nNew);
 }
 
-inline int32_t SendRaw(::SGAMEDATA * pGame, D2UnitStrc * pUnit, const std::vector<uint8_t> & aBytes) {
+inline int32_t SendRaw(::SGAMEDATA * pGame, UNIT * pUnit, const std::vector<uint8_t> & aBytes) {
     std::vector<char> aPacket(aBytes.begin(), aBytes.end());
     aPacket.resize(aBytes.size() + 8, 0);
     return (int32_t)D2Game::PLAYER::PlayerMsg::HandleIncomingPacketAfterClientCheck(pGame, pUnit, aPacket.data(), (uint32_t)aBytes.size());
@@ -304,7 +304,7 @@ inline int32_t SendRaw(::SGAMEDATA * pGame, D2UnitStrc * pUnit, const std::vecto
 
 // A invites B and B accepts (0x5E actions 6 and 8, PartyScreenSendPartyInvite /
 // PartyScreenAcceptPartyInvite): both in one party. True when they share a party id.
-inline bool MakeParty(::SGAMEDATA * pGame, D2UnitStrc * pA, D2UnitStrc * pB) {
+inline bool MakeParty(::SGAMEDATA * pGame, UNIT * pA, UNIT * pB) {
     const uint32_t nA = UnitGetId(pA);
     const uint32_t nB = UnitGetId(pB);
     std::vector<uint8_t> aInvite = {0x5e, 0x06, (uint8_t)nB, (uint8_t)(nB >> 8), (uint8_t)(nB >> 16), (uint8_t)(nB >> 24)};
@@ -322,12 +322,12 @@ inline uint32_t Code(const char * sz) {
 
 // A new item of code szCode equipped at eLoc: made by CreateFromTemplate, dropped beside the player,
 // picked to the cursor and equipped without the requirement check (as the items fixture's WearItem).
-inline D2UnitStrc * Wear(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, const char * szCode, eD2BodyLoc eLoc) {
+inline UNIT * Wear(::SGAMEDATA * pGame, UNIT * pPlayer, const char * szCode, eD2BodyLoc eLoc) {
     const int32_t nClassId = D2Common::DATATBLS::ItemTbls::ItemsConvertItemCodeToItemClassId(Code(szCode));
     if (nClassId < 0) {
         return nullptr;
     }
-    D2UnitStrc * pItem = D2Game::ITEMS::Items::Drop::CreateFromTemplate(nullptr, nClassId, pGame, 0, QUALITY_NORMAL, FALSE, FALSE, 30, 1, 0x1234, 0x5678);
+    UNIT * pItem = D2Game::ITEMS::Items::Drop::CreateFromTemplate(nullptr, nClassId, pGame, 0, QUALITY_NORMAL, FALSE, FALSE, 30, 1, 0x1234, 0x5678);
     if (!pItem) {
         return nullptr;
     }
@@ -348,9 +348,9 @@ inline D2UnitStrc * Wear(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, const char *
 
 // Deletes whatever the player holds in both hands (grid offsets 4 and 5, the right and left arm), so
 // that Wear can put a weapon of either grip there.
-inline void EmptyHands(::SGAMEDATA * pGame, D2UnitStrc * pPlayer) {
+inline void EmptyHands(::SGAMEDATA * pGame, UNIT * pPlayer) {
     for (int nLoc = 4; nLoc <= 5; nLoc++) {
-        D2UnitStrc * pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pPlayer->pInventory, nLoc);
+        UNIT * pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pPlayer->pInventory, nLoc);
         if (pItem) {
             D2Game::ITEMS::ItemMode::DeleteItemFromInventory(pGame, pPlayer, pItem, 1);
         }

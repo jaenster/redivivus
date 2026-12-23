@@ -46,7 +46,7 @@ struct InBloodMoor {
     }
 };
 
-POINT At(D2UnitStrc * pUnit) {
+POINT At(UNIT * pUnit) {
     POINT tAt;
     D2Common::Units::GetCoords(pUnit, &tAt);
     return tAt;
@@ -67,7 +67,7 @@ TEST_CASE("d2game player: skill packets in town count pierce_idx but start no at
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tPlayer(4, "MsgSkillTown");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     const POINT tAt = At(pUnit);
     const uint32_t eMode = UnitGetMode(pUnit);
     CHECK(Stat(pUnit, UNITSTAT_pierce_idx) == 0);
@@ -104,7 +104,7 @@ TEST_CASE("d2game player: 0x12 ends a channelled skill by clearing the inferno s
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tPlayer(1, "MsgChannel");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_inferno, 1);
     CHECK(D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_inferno) != 0);
     CHECK(Send(tPlayer, Pkt(0x12)) == kOk);
@@ -118,7 +118,7 @@ TEST_CASE("d2game player: outside town 0x05 starts an attack in place and it run
     InBloodMoor tMoor(tPlayer);
     REQUIRE(tMoor.bOk);
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     D2Common::Units::ChangeAnimMode(pUnit, 1);
     const POINT tAt = At(pUnit);
     // The barbarian's left skill is Attack (CharStats.txt): PlrModesMoveToLocation starts attack 1 or 2.
@@ -143,12 +143,12 @@ TEST_CASE("d2game player: outside town 0x06 goes to a monster and attacks it") {
     InBloodMoor tMoor(tPlayer);
     REQUIRE(tMoor.bOk);
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     D2Common::Units::ChangeAnimMode(pUnit, 1);
     const POINT tAt = At(pUnit);
     // Far enough that the target is out of melee reach on whatever spot SpawnMonster settles it:
     // IsInMeleeRange (mac 0019242c) reaches GetMeleeRange + 2 past both units' sizes, a few subtiles.
-    D2UnitStrc * pMonster = nullptr;
+    UNIT * pMonster = nullptr;
     const int aOff[4][2] = {{12, 0}, {-12, 0}, {0, 12}, {0, -12}};
     for (int k = 0; k < 4 && !pMonster; k++) {
         pMonster = D2Game::Monsters::Spawn::SpawnMonster(tPlayer.pGame, D2Common::Units::UnitGetRoom(pUnit), 0, tAt.x + aOff[k][0], tAt.y + aOff[k][1], 1);
@@ -181,7 +181,7 @@ TEST_CASE("d2game player: outside town the sorceress casts Fire Bolt with 0x0C a
     InBloodMoor tMoor(tPlayer);
     REQUIRE(tMoor.bOk);
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     D2Common::Units::ChangeAnimMode(pUnit, 1);
     const POINT tAt = At(pUnit);
     // Fire Bolt (36) on the right hand, as 0x3C selects it.

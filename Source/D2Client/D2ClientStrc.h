@@ -18,7 +18,7 @@
 struct D2PacketListStrc;
 struct ROOM;
 struct D2SaveFileHeaderStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct SGAMEDATA;
 
 // Data types
@@ -105,7 +105,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ClientStrc {
     /* 0x07C */ uint8_t nSaveAppearanceBuffer[240]; // Rest of save appearance buffer used by LeaveGame/CleanUp
     /* 0x16C */ int nPlayerType; // Unit type of player (always UNIT_PLAYER)
     /* 0x170 */ int dwPlayerGUID;
-    /* 0x174 */ struct D2UnitStrc * pPlayer;
+    /* 0x174 */ struct UNIT * pPlayer;
     /* 0x178 */ int dwSave; // Save type flags
     /* 0x17C */ struct D2SaveFileHeaderStrc * pSaveGame;
     /* 0x180 */ int nSaveOpenSize; // Bytes received so far

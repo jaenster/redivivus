@@ -49,7 +49,7 @@
       "usedTypes": [
         "D2ColorInfo",
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "c602d09e"

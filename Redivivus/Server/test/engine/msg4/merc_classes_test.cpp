@@ -60,7 +60,7 @@ struct MercPlayer {
     std::vector<uint32_t> aMonsters;
     std::vector<uint32_t> aItems;
     std::unique_ptr<TestPlayer> pPlayer;
-    D2UnitStrc * pMerc = nullptr;
+    UNIT * pMerc = nullptr;
 
     explicit MercPlayer(int32_t nClass) {
         pGame = EngineTest::SharedGame();
@@ -95,7 +95,7 @@ struct MercPlayer {
     }
     ~MercPlayer() {
         if (pPlayer && pPlayer->Ok()) {
-            if (D2UnitStrc * pHand = HandItem(pPlayer->pUnit)) {
+            if (UNIT * pHand = HandItem(pPlayer->pUnit)) {
                 Inv::SetCursorItem(pPlayer->pUnit->pInventory, nullptr);
                 It::FreeItem(pHand);
             }
@@ -114,8 +114,8 @@ struct MercPlayer {
 };
 
 // A new item of the code picked up to the player's cursor.
-D2UnitStrc * ToCursor(TestPlayer & tPlayer, const char * szCode) {
-    D2UnitStrc * pItem = It::GroundItem(szCode);
+UNIT * ToCursor(TestPlayer & tPlayer, const char * szCode) {
+    UNIT * pItem = It::GroundItem(szCode);
     if (pItem && !It::PickUp(tPlayer.pUnit, pItem)) {
         It::FreeGround(pItem);
         return nullptr;
@@ -123,7 +123,7 @@ D2UnitStrc * ToCursor(TestPlayer & tPlayer, const char * szCode) {
     return pItem;
 }
 
-D2UnitStrc * Worn(D2UnitStrc * pMerc, eD2BodyLoc eLoc) {
+UNIT * Worn(UNIT * pMerc, eD2BodyLoc eLoc) {
     return pMerc->pInventory ? Inv::GetItemByGridOffset(pMerc->pInventory, eLoc) : nullptr;
 }
 
@@ -134,7 +134,7 @@ int32_t Give(TestPlayer & tPlayer) {
 
 // Offers the item and reports whether the merc took it: off the cursor, worn at eLoc as the class.
 bool Takes(MercPlayer & m, const char * szCode, eD2BodyLoc eLoc) {
-    D2UnitStrc * pItem = ToCursor(m.P(), szCode);
+    UNIT * pItem = ToCursor(m.P(), szCode);
     if (!pItem) {
         return false;
     }
@@ -145,7 +145,7 @@ bool Takes(MercPlayer & m, const char * szCode, eD2BodyLoc eLoc) {
         It::FreeItem(pItem);
         return false;
     }
-    D2UnitStrc * pWorn = Worn(m.pMerc, eLoc);
+    UNIT * pWorn = Worn(m.pMerc, eLoc);
     return pWorn != nullptr && pWorn->nClassId == nClass;
 }
 
@@ -163,10 +163,10 @@ TEST_CASE("msg4: the desert merc takes spears, not bows, and hands back the spea
     CHECK(Takes(m, "spr", BODYLOC_R_ARM));
     // A second weapon swaps: the worn spear comes back on the player's cursor as a copy
     // (sMercSwapEquippedItem's pOldItem path) and the new one is worn.
-    D2UnitStrc * pTrident = ToCursor(m.P(), "tri");
+    UNIT * pTrident = ToCursor(m.P(), "tri");
     REQUIRE(pTrident != nullptr);
     Give(m.P());
-    D2UnitStrc * pBack = HandItem(m.P().pUnit);
+    UNIT * pBack = HandItem(m.P().pUnit);
     REQUIRE(pBack != nullptr);
     CHECK(ItemCode(pBack) == ItemCode("spr"));
     REQUIRE(Worn(m.pMerc, BODYLOC_R_ARM) != nullptr);
@@ -211,7 +211,7 @@ TEST_CASE("msg4: an unidentified item is refused by the merc and stays on the cu
     MercPlayer m(kRogue);
     REQUIRE(m.Ok());
     // sMercCanEquipItem returns 0 before any type check for an item without ITEMFLAG_IDENTIFIED.
-    D2UnitStrc * pBow = ToCursor(m.P(), "sbw");
+    UNIT * pBow = ToCursor(m.P(), "sbw");
     REQUIRE(pBow != nullptr);
     CItems::EditItemDataItemFlag(pBow, ITEMFLAG_IDENTIFIED, 0);
     CHECK(Give(m.P()) == kOk);

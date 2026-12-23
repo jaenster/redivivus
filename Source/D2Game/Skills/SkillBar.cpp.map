@@ -38,7 +38,7 @@
         "ROOM",
         "D2SkillsTxt",
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2Skills",
         "eD2UnitType",
@@ -83,7 +83,7 @@
         "StatsGetState"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2Skills",
         "int32_t",
@@ -130,7 +130,7 @@
       "usedTypes": [
         "ROOM",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2LevelId",
         "eD2Skills",
@@ -177,7 +177,7 @@
       ],
       "usedTypes": [
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2Skills",
         "int32_t",
@@ -230,7 +230,7 @@
       "usedTypes": [
         "D2SkillsTxt",
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2Skills",
         "eD2UnitType",
@@ -277,7 +277,7 @@
         "ApplyWarCryBuff"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2Skills",
         "eMissilesId",
@@ -323,7 +323,7 @@
         "DamageProcessCombatQueueEntry"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2Skills",
         "int32_t",
@@ -366,7 +366,7 @@
         "GetOwnerData"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -412,7 +412,7 @@
         "D2ItemStatCostTxt",
         "D2NecroSkillArgStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2Skills",
         "int32_t"
@@ -453,7 +453,7 @@
         "IsSelectableCorpse"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2Skills",
         "int32_t"
@@ -501,7 +501,7 @@
       ],
       "usedTypes": [
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2Skills",
         "int32_t",
@@ -550,7 +550,7 @@
       ],
       "usedTypes": [
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2Skills",
         "eMissilesId",
@@ -608,7 +608,7 @@
         "ROOM",
         "D2SkillArgStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "POINT",
         "SGAMEDATA",
         "eD2Skills",
@@ -663,7 +663,7 @@
         "D2DamageStrc",
         "D2SkillStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2Skills",
         "int32_t",
@@ -724,7 +724,7 @@
         "D2SkillStrc",
         "D2SkillsTxt",
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2Skills",
         "eD2UnitType",
@@ -773,7 +773,7 @@
         "FindNextUnitInAreaByGUID"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2Skills",
         "int32_t",
@@ -821,7 +821,7 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2States",
         "int32_t",
@@ -896,7 +896,7 @@
         "D2SkillsTxt",
         "D2StatListExStrc",
         "D2StateExArgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "SKILLBAR_SrvStFn38_Whirlwind_Slotm",
         "eD2Skills",
@@ -942,7 +942,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "fb9f4059",
@@ -974,7 +974,7 @@
       "usedTypes": [
         "D2SeedStrc",
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -1025,7 +1025,7 @@
         "D2SkillStrc",
         "D2SkillsTxt",
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2CollisionShapeType",
         "eD2Skills",
@@ -1096,7 +1096,7 @@
         "D2DamageStrc",
         "D2SkillStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2Skills",
         "int32_t",
@@ -1155,7 +1155,7 @@
         "D2DamageStrc",
         "D2SkillsTxt",
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2Skills",
         "eD2UnitType",
@@ -1209,7 +1209,7 @@
       "usedTypes": [
         "ROOM",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "POINT",
         "eD2CollisionShapeType",
         "eD2Skills",
@@ -1261,7 +1261,7 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "a67d4caa",
@@ -1303,7 +1303,7 @@
       "usedTypes": [
         "ROOM",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "413d8faa",
@@ -1365,7 +1365,7 @@
       "usedTypes": [
         "ROOM",
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "POINT",
         "SGAMEDATA",
         "eD2Skills",
@@ -1422,7 +1422,7 @@
         "D2DynamicPathStrc",
         "D2MonStatsTxt",
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -1473,7 +1473,7 @@
         "D2DynamicPathStrc",
         "ROOM",
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2UnitType",
         "int32_t",
@@ -1541,7 +1541,7 @@
         "D2DynamicPathStrc",
         "ROOM",
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2Skills",
         "eD2UnitType",
@@ -1589,7 +1589,7 @@
       "usedTypes": [
         "D2DamageStrc",
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2Skills",
         "eD2UnitType",
@@ -1640,7 +1640,7 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2UnitType",
         "int32_t",
@@ -1695,7 +1695,7 @@
       "usedTypes": [
         "ROOM",
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2CollisionShapeType",
         "eD2Skills",
@@ -1754,7 +1754,7 @@
         "D2SkillStrc",
         "D2SkillsTxt",
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2Skills",
         "int32_t",
@@ -1805,7 +1805,7 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2Skills",
         "int32_t",

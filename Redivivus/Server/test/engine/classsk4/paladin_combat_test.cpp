@@ -18,14 +18,14 @@ constexpr int kBlessedHammer = 112;
 constexpr int kConcentration = 113;
 constexpr int kHolyShield = 117;
 
-void Bulk(D2UnitStrc * pMonster) {
+void Bulk(UNIT * pMonster) {
     D2Common::Stats::StatsEx::SetUnitStat(pMonster, UNITSTAT_maxhp, 1000000 << 8, 0);
     D2Common::Stats::StatsEx::SetUnitStat(pMonster, UNITSTAT_hitpoints, 1000000 << 8, 0);
 }
 
 // The magic damage of the hammer SrvDoFuncBlessedHammer makes (its charge-up missile), called
 // directly so the right-hand aura stays selected.
-int32_t HammerMinDamage(D2UnitStrc * pUnit) {
+int32_t HammerMinDamage(UNIT * pUnit) {
     SkSrv::SetSkill(pUnit, (eD2Skills)kBlessedHammer, 10, 1);
     const UnitSet tBefore = d2game_units::AllUnits();
     if (!Pal::SrvDoFuncBlessedHammer(Game(), pUnit, (eD2Skills)kBlessedHammer, 10)) {
@@ -35,7 +35,7 @@ int32_t HammerMinDamage(D2UnitStrc * pUnit) {
         if (k.first != UNIT_MISSILE || tBefore.count(k)) {
             continue;
         }
-        D2UnitStrc * pMissile = D2Game::UNIT::SUnit::FindUnitFromTable(Game(), UNIT_MISSILE, k.second);
+        UNIT * pMissile = D2Game::UNIT::SUnit::FindUnitFromTable(Game(), UNIT_MISSILE, k.second);
         if (pMissile) {
             return D2Common::Stats::StatsEx::GetUnitStat(pMissile, UNITSTAT_magicmindam, 0);
         }
@@ -52,9 +52,9 @@ TEST_CASE("classsk4: Smite always strikes with the shield, Holy Shield adding to
     FieldPlayer tPlayer(3, "Sk4Smite", Loadout{"ssd", "buc"});
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.Unit();
+    UNIT * pUnit = tPlayer.Unit();
     const std::vector<bool> aBefore = States(pUnit);
-    D2UnitStrc * pMonster = SpawnNear(pUnit, 0, 1, 0);
+    UNIT * pMonster = SpawnNear(pUnit, 0, 1, 0);
     REQUIRE(pMonster != nullptr);
     D2Game::UNIT::SUnit::RelocateUnit(Game(), pUnit, D2Common::Units::UnitGetRoom(pMonster), X(pMonster) - 1, Y(pMonster), 1, 0);
     Aim(pUnit, nullptr, X(pUnit), Y(pUnit));
@@ -79,8 +79,8 @@ TEST_CASE("classsk4: Smite without a shield does nothing") {
     FieldPlayer tPlayer(3, "Sk4SmiteBare", Loadout{"ssd", nullptr});
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.Unit();
-    D2UnitStrc * pMonster = SpawnNear(pUnit, 0, 1, 0);
+    UNIT * pUnit = tPlayer.Unit();
+    UNIT * pMonster = SpawnNear(pUnit, 0, 1, 0);
     REQUIRE(pMonster != nullptr);
     D2Game::UNIT::SUnit::RelocateUnit(Game(), pUnit, D2Common::Units::UnitGetRoom(pMonster), X(pMonster) - 1, Y(pMonster), 1, 0);
     Bulk(pMonster);
@@ -98,7 +98,7 @@ TEST_CASE("classsk4: Blessed Hammer hits harder under Concentration") {
     FieldPlayer tPlayer(3, "Sk4Hammer");
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.Unit();
+    UNIT * pUnit = tPlayer.Unit();
     const std::vector<bool> aBefore = States(pUnit);
     Aim(pUnit, nullptr, X(pUnit) + 3, Y(pUnit));
     const int32_t nPlain = HammerMinDamage(pUnit);

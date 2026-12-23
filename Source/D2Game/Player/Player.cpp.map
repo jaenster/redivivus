@@ -22,7 +22,7 @@
         "D2UnitDataPlayerInteractedNPCStrc",
         "D2UnitDataPlayerInteractedNPCStrc *",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "a24dfd8b",
@@ -87,7 +87,7 @@
       "usedTypes": [
         "D2UnitDataPlayerInteractedNPCStrc *",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "7073507c",
@@ -131,7 +131,7 @@
       ],
       "usedTypes": [
         "D2SkillListStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -174,7 +174,7 @@
       "usedTypes": [
         "D2CorpseStrc",
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -216,7 +216,7 @@
         "FreeAllTimersForUnit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "0d15b88d",
@@ -247,8 +247,8 @@
         "FreeServerUnit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "SGAMEDATA"
       ],
       "dh": "73dad420",
@@ -275,7 +275,7 @@
         "SetTargetUnitForDynamicUnit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "6649f3db",
@@ -310,7 +310,7 @@
         "SetEvent"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -356,7 +356,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -400,7 +400,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2BodyLoc",
         "int32_t",
@@ -441,7 +441,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -493,7 +493,7 @@
       "usedTypes": [
         "D2CharStatsTxt",
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -553,7 +553,7 @@
         "D2CharItemStrc",
         "D2CharStatsTxt",
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2UnitStat",
         "eD2UnitType",
@@ -602,7 +602,7 @@
       "usedTypes": [
         "D2CharItemStrc",
         "D2CharStatsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint8_t"
       ],
@@ -648,7 +648,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "f52ee4c9",
@@ -681,7 +681,7 @@
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitType",
         "int32_t",
         "uint32_t"
@@ -713,7 +713,7 @@
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "88ca4f67",
@@ -747,7 +747,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2UnitType",
         "uint32_t"
@@ -789,7 +789,7 @@
       "usedTypes": [
         "D2ClientStrc",
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2UnitType",
         "int32_t",
@@ -833,7 +833,7 @@
       ],
       "usedTypes": [
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "POINT",
         "SGAMEDATA",
         "int32_t"
@@ -877,7 +877,7 @@
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -912,7 +912,7 @@
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -951,7 +951,7 @@
       "usedTypes": [
         "ROOM",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -989,7 +989,7 @@
         "SetStat"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "POINT",
         "SGAMEDATA",
         "eD2UnitType",
@@ -1036,7 +1036,7 @@
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2UnitType",
         "uint32_t"
@@ -1074,7 +1074,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint16_t",
@@ -1126,7 +1126,7 @@
       "usedTypes": [
         "D2LevelPlayerCountArgStrc",
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2LevelId"
       ],
@@ -1193,7 +1193,7 @@
         "CheckForModeZeroDeath"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "df8c2e7b",
@@ -1279,7 +1279,7 @@
         "GetInventoryGoldLimit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -1320,7 +1320,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -1354,7 +1354,7 @@
         "ExpApplyDeathExpPenalty"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "c9a007f4",
@@ -1389,7 +1389,7 @@
       ],
       "usedTypes": [
         "D2PlayerHostileCheckArgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -1425,7 +1425,7 @@
       ],
       "usedTypes": [
         "D2PlayerHostileCheckArgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "00d4a1d4",
@@ -1456,7 +1456,7 @@
       ],
       "usedTypes": [
         "D2PlayerHostileCheckArgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -1492,7 +1492,7 @@
       ],
       "usedTypes": [
         "D2PlayerHostileCheckArgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "70638ac8",
@@ -1532,7 +1532,7 @@
         "D2InventoryStrc",
         "D2SkillStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -1564,7 +1564,7 @@
         "GetActiveWeaponForSkill"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "8bf4414c",
@@ -1597,7 +1597,7 @@
         "GetPrimaryWeapon"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "d83fa3a5",

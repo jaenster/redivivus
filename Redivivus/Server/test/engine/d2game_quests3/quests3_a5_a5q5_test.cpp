@@ -22,7 +22,7 @@ namespace {
 
 namespace A5Q5 = D2Game::Quests::QUESTS::A5Q5;
 
-int32_t Stat(D2UnitStrc * pUnit, int nStat) {
+int32_t Stat(UNIT * pUnit, int nStat) {
     return D2Common::Stats::StatsEx::GetUnitStat(pUnit, nStat, 0);
 }
 
@@ -204,7 +204,7 @@ TEST_CASE("quests: A5Q5 the last player off the summit mid-fight puts the arena 
     D2QuestDataStrc * pQuest = Quest(pGame, QUESTINT_RiteOfPassage);
     D2QuestDataA5Q5Strc * pBlock = pQuest->pQuestSpecificData.pA5Q5;
     // A unit left standing on the summit after the player went home (the hook reads only its room).
-    D2UnitStrc * pLeaver = nullptr;
+    UNIT * pLeaver = nullptr;
     {
         EngineTest::WildernessScope tWild(*p, LEVEL_ArreatSummit);
         REQUIRE(tWild.Ok());
@@ -253,9 +253,9 @@ TEST_CASE("quests: A5Q5 each Ancient's death marks its own slot and the last one
     pBlock->bResetTimerAdded = 1;  // no ResetAncientsStatues timer
     pBlock->bAncientsDefeated = 0;
     pBlock->nAncientsAlive = 3;
-    D2UnitStrc * pKorlic = MonsterBeside(*p, 0x21d, 3, 3);
-    D2UnitStrc * pMadawc = MonsterBeside(*p, 0x21e, -3, 3);
-    D2UnitStrc * pTalic = MonsterBeside(*p, 0x21c, 3, -3);
+    UNIT * pKorlic = MonsterBeside(*p, 0x21d, 3, 3);
+    UNIT * pMadawc = MonsterBeside(*p, 0x21e, -3, 3);
+    UNIT * pTalic = MonsterBeside(*p, 0x21c, 3, -3);
     REQUIRE((pKorlic && pMadawc && pTalic));
 
     // 0x21d sets abAncientDead[0], 0x21e abAncientDead[1]; each takes one off nAncientsAlive.

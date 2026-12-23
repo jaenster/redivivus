@@ -17,7 +17,7 @@
         "FieldTblsFreePlayerData"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "59f4c132",
       "paramStorage": [
@@ -41,7 +41,7 @@
         "FieldTblsFreePlayerData2"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "ac494a05",
       "paramStorage": [
@@ -65,7 +65,7 @@
         "FieldTblsFreePlayerData3"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "c56ca5c0",
       "paramStorage": [
@@ -89,7 +89,7 @@
         "FieldTblsFreePlayerData4"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "8aac717c",
       "paramStorage": [
@@ -113,7 +113,7 @@
         "FieldTblsFreePlayerData5"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "7db41f0f",
       "paramStorage": [
@@ -137,7 +137,7 @@
         "FieldTblsFreePlayerData6"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "f0c489d4",
       "paramStorage": [
@@ -161,7 +161,7 @@
         "FieldTblsFreePlayerData7"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "0331db35",
       "paramStorage": [
@@ -185,7 +185,7 @@
         "FieldTblsAllocPlayerData"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "fcecab4b",
       "paramStorage": [
@@ -599,7 +599,7 @@
         "Unknown1"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "ea8c457e",
       "paramStorage": [
@@ -627,7 +627,7 @@
         "DebugTraceHitRoll"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "4d614268",
       "paramStorage": [
@@ -655,7 +655,7 @@
         "FieldTblsAllocPlayerData2"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "a511cb0b",
       "paramStorage": [
@@ -679,7 +679,7 @@
         "FieldTblsFreePlayerData8"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "4745b547",
       "paramStorage": [

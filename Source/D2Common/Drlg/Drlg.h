@@ -37,7 +37,7 @@ struct D2PoolManagerStrc;
 struct D2RoomExStrc;
 struct ROOM;
 struct D2TileLibraryEntryStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct SGAMEDATA;
 typedef uint32_t eD2GridCellFlags;
 typedef uint32_t eD2Skills;
@@ -309,7 +309,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DrlgPresetTypeTablesStrc {
 namespace D2Common::Drlg {
 
 // Function declarations
-void __fastcall PlayerSetSkillHitFlagAndStoreTarget(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nUnitType, int32_t nUid);
+void __fastcall PlayerSetSkillHitFlagAndStoreTarget(struct UNIT * pUnit, eD2Skills eSkill, int32_t nUnitType, int32_t nUid);
 int32_t __stdcall LevelDefsGetLevelType(eD2LevelId eLevel);
 eAct __stdcall GetActNoFromLevelNumber(eD2LevelId eLevel);
 int32_t __stdcall LevelDefsGetSaveMonsters(eD2LevelId eLevel);

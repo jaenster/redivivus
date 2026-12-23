@@ -81,7 +81,7 @@ TEST_CASE("d2common: skill calc min, max and random range operators") {
     CHECK(SK::EvalSkillDescCalcCurrentLevel(SKILL_FireBolt, 0x10, 0, nullptr) == 0);
     CHECK(SK::EvalSkillDescCalcChained(SKILL_FireBolt, 0x10, 0x10, nullptr) == 0);
     CHECK(SK::DescCalcCallbackEval(0x10, nullptr) == 0);
-    D2UnitStrc tUnit;
+    UNIT tUnit;
     memset(&tUnit, 0, sizeof(tUnit));
     tUnit.sSeed.nSeedLow = 0x1234;
     tUnit.sSeed.nSeedHigh = 666;
@@ -180,7 +180,7 @@ TEST_CASE("d2common: skill list slots and light map") {
     CHECK(SK::GetCurrentSkill(pList) == &tSkill);
     CHECK(SK::GetCurrentSkill(nullptr) == nullptr);
     SK::SetCurrentSkill(nullptr, &tSkill);
-    D2UnitStrc tUnit;
+    UNIT tUnit;
     memset(&tUnit, 0, sizeof(tUnit));
     CHECK(SK::GetLightMap(&tUnit) == nullptr);
     CHECK(SK::SwapLightMap(&tUnit, nullptr) == nullptr);
@@ -325,7 +325,7 @@ TEST_CASE("d2common: skill desc calc codes read the skills.txt columns") {
     tCtx.nSkillLevel = 4;
     CHECK(SK::EvalSkillDescCalcChained(SKILL_FireBall, 0x10, 0x15, &tCtx) == (13 << 7) >> 8);
     CHECK(SK::DescCalcCallbackEval(0x10, &tCtx) == 4);
-    D2UnitStrc * pNoUnit = nullptr;
+    UNIT * pNoUnit = nullptr;
     CHECK(SK::EvalSkillDescCalcCurrentLevel(SKILL_FireBolt, 0x10, 0, &pNoUnit) == 0);
     CHECK(SK::EvalDescCalcBytecode(nullptr, 0x7fffffff, SKILL_FireBolt, 1) == 0);
 }
@@ -337,7 +337,7 @@ TEST_CASE("d2common: Magic Arrow and Attack physical damage from skills.txt") {
     CHECK(SK::CalcMaxDamage(nullptr, SKILL_MagicArrow, 10, 0) == (1 + 7 + 2) << 8);
     // Attack (0): SrcDam 128 (all of the weapon damage), no own damage. Without an inventory the
     // unit's mindamage/maxdamage stats are the weapon damage.
-    D2UnitStrc * pUnit = D2cNewUnit(UNIT_MONSTER, 0, 1, kD2cSkills);
+    UNIT * pUnit = D2cNewUnit(UNIT_MONSTER, 0, 1, kD2cSkills);
     SE::SetUnitStat(pUnit, UNITSTAT_mindamage, 10, 0);
     SE::SetUnitStat(pUnit, UNITSTAT_maxdamage, 20, 0);
     CHECK(SK::CalcMinDamage(pUnit, SKILL_Attack, 1, 1) == 10 << 8);
@@ -348,7 +348,7 @@ TEST_CASE("d2common: Magic Arrow and Attack physical damage from skills.txt") {
     CHECK(SK::CalcMinDamage(pUnit, SKILL_Kick, 1, 0) == (60 / 4) << 8);
     CHECK(SK::CalcMaxDamage(pUnit, SKILL_Kick, 1, 0) == (60 / 3) << 8);
     // A player kicks with strength + dexterity - 20.
-    D2UnitStrc * pPlayer = D2cNewUnit(UNIT_PLAYER, 0, 1, kD2cSkills);
+    UNIT * pPlayer = D2cNewUnit(UNIT_PLAYER, 0, 1, kD2cSkills);
     SE::SetUnitStat(pPlayer, UNITSTAT_strength, 30, 0);
     SE::SetUnitStat(pPlayer, (eD2UnitStat)2, 25, 0);  // dexterity
     CHECK(SK::CalcMinDamage(pPlayer, SKILL_Kick, 1, 0) == (35 / 4) << 8);
@@ -410,7 +410,7 @@ TEST_CASE("d2common: to-hit, required level and class of a skill") {
 
 TEST_CASE("d2common: AllocSkill adds a skill at level 1 and raises it to the max level") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * pUnit = D2cNewUnit(UNIT_PLAYER, kSorceress, 1, kD2cSkills);
+    UNIT * pUnit = D2cNewUnit(UNIT_PLAYER, kSorceress, 1, kD2cSkills);
     D2SkillStrc * pBolt = SK::AllocSkill(pUnit, SKILL_FireBolt);
     REQUIRE(pBolt != nullptr);
     CHECK(pBolt->nLevel == 1);
@@ -438,7 +438,7 @@ TEST_CASE("d2common: AllocSkill adds a skill at level 1 and raises it to the max
     CHECK(SK::GetRequiredLevel(pUnit, SKILL_FireBall) == 13);
     CHECK(SK::GetRequiredLevel(pUnit, SKILL_Teleport) == 18);
     // A monster is not capped.
-    D2UnitStrc * pMon = D2cNewUnit(UNIT_MONSTER, 0, 1, kD2cSkills);
+    UNIT * pMon = D2cNewUnit(UNIT_MONSTER, 0, 1, kD2cSkills);
     D2SkillStrc * pMonBolt = SK::AllocSkill(pMon, SKILL_FireBolt);
     pMonBolt->nLevel = 20;
     SK::AllocSkill(pMon, SKILL_FireBolt);
@@ -449,7 +449,7 @@ TEST_CASE("d2common: AllocSkill adds a skill at level 1 and raises it to the max
 
 TEST_CASE("d2common: AddSkill sets a level and removal frees the skill") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * pUnit = D2cNewUnit(UNIT_PLAYER, kSorceress, 1, kD2cSkills);
+    UNIT * pUnit = D2cNewUnit(UNIT_PLAYER, kSorceress, 1, kD2cSkills);
     SK::AddSkill(pUnit, SKILL_FireBolt, 5, 0, nullptr, 0);
     CHECK(SK::GetSkillLevelById(pUnit, SKILL_FireBolt) == 5);
     SK::AddSkill(pUnit, SKILL_FireBolt, 8, 0, nullptr, 0);
@@ -475,7 +475,7 @@ TEST_CASE("d2common: AddSkill sets a level and removal frees the skill") {
 
 TEST_CASE("d2common: left and right skill selection follows the owner") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * pUnit = D2cNewUnit(UNIT_PLAYER, kSorceress, 1, kD2cSkills);
+    UNIT * pUnit = D2cNewUnit(UNIT_PLAYER, kSorceress, 1, kD2cSkills);
     D2SkillStrc * pAttack = SK::AllocSkill(pUnit, SKILL_Attack);
     D2SkillStrc * pBolt = SK::AllocSkill(pUnit, SKILL_FireBolt);
     SK::SelectSkillLeft(pUnit, SKILL_FireBolt, -1);
@@ -495,7 +495,7 @@ TEST_CASE("d2common: left and right skill selection follows the owner") {
 
 TEST_CASE("d2common: item skills are kept apart from the innate ones") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * pUnit = D2cNewUnit(UNIT_PLAYER, kSorceress, 1, kD2cSkills);
+    UNIT * pUnit = D2cNewUnit(UNIT_PLAYER, kSorceress, 1, kD2cSkills);
     SK::AllocSkill(pUnit, SKILL_Attack);
     SK::SelectSkillLeft(pUnit, SKILL_Attack, -1);
     SK::SelectSkillRight(pUnit, SKILL_Attack, -1);
@@ -518,7 +518,7 @@ TEST_CASE("d2common: item skills are kept apart from the innate ones") {
     // Level 0 and non-players are ignored.
     SK::AddOrRemoveItemSkill(pUnit, 501, SKILL_FireBall, 0, 1, 0);
     CHECK(SK::GetSkillByIdAndOwner(pUnit, SKILL_FireBall, 501) == nullptr);
-    D2UnitStrc * pMon = D2cNewUnit(UNIT_MONSTER, 0, 1, kD2cSkills);
+    UNIT * pMon = D2cNewUnit(UNIT_MONSTER, 0, 1, kD2cSkills);
     SK::AddOrRemoveItemSkill(pMon, 501, SKILL_FireBall, 3, 1, 0);
     CHECK(SK::GetSkillByIdAndOwner(pMon, SKILL_FireBall, 501) == nullptr);
     D2cFreeUnit(pMon);
@@ -533,7 +533,7 @@ TEST_CASE("d2common: skill level bonuses from items, shrines and the skill itsel
     // sGetLevelBonus: nLevelBonus + shrine 2 + allskills + class skills (own class) + tab
     // (class * 8 + skilldesc skillpage - 1; Fire Ball's skillpage is 1, so tab 8) + the
     // own-class non-class bonus capped at 3 + elemental (EType 1, fire) + single skill.
-    D2UnitStrc * pUnit = D2cNewUnit(UNIT_PLAYER, kSorceress, 1, kD2cSkills);
+    UNIT * pUnit = D2cNewUnit(UNIT_PLAYER, kSorceress, 1, kD2cSkills);
     SK::AddSkill(pUnit, SKILL_FireBall, 4, 0, nullptr, 0);
     D2SkillStrc * pBall = SK::GetSkillByIdAndOwner(pUnit, SKILL_FireBall, -1);
     REQUIRE(pBall != nullptr);
@@ -592,14 +592,14 @@ TEST_CASE("d2common: skill level bonuses from items, shrines and the skill itsel
 TEST_CASE("d2common: non-class skill bonuses for other classes and monsters") {
     ENGINE_TEST_REQUIRE_DATA();
     // A barbarian (4) with a sorceress skill gets the full item_nonclassskill value.
-    D2UnitStrc * pBarb = D2cNewUnit(UNIT_PLAYER, 4, 1, kD2cSkills);
+    UNIT * pBarb = D2cNewUnit(UNIT_PLAYER, 4, 1, kD2cSkills);
     SK::AddSkill(pBarb, SKILL_FireBolt, 1, 0, nullptr, 0);
     SE::SetUnitStat(pBarb, UNITSTAT_item_nonclassskill, 5, SKILL_FireBolt);
     SE::SetUnitStat(pBarb, UNITSTAT_item_addclassskills, 2, kSorceress);
     CHECK(SK::GetSkillBonus(pBarb, SKILL_FireBolt) == 5);
     D2cFreeUnit(pBarb);
     // A monster with the skill caps it at 3; at level 0 it takes it whole.
-    D2UnitStrc * pMon = D2cNewUnit(UNIT_MONSTER, 0, 1, kD2cSkills);
+    UNIT * pMon = D2cNewUnit(UNIT_MONSTER, 0, 1, kD2cSkills);
     SK::AddSkill(pMon, SKILL_FireBolt, 2, 0, nullptr, 0);
     SE::SetUnitStat(pMon, UNITSTAT_item_nonclassskill, 5, SKILL_FireBolt);
     CHECK(SK::GetSkillBonus(pMon, SKILL_FireBolt) == 3);
@@ -611,7 +611,7 @@ TEST_CASE("d2common: non-class skill bonuses for other classes and monsters") {
 TEST_CASE("d2common: Fire Ball can be learned at level 12 with Fire Bolt") {
     ENGINE_TEST_REQUIRE_DATA();
     // skills.txt Fire Ball (47): reqlevel 12, reqskill1 Fire Bolt.
-    D2UnitStrc * pUnit = D2cNewUnit(UNIT_PLAYER, kSorceress, 1, kD2cSkills);
+    UNIT * pUnit = D2cNewUnit(UNIT_PLAYER, kSorceress, 1, kD2cSkills);
     SK::AllocSkill(pUnit, SKILL_Attack);
     SE::SetUnitStat(pUnit, UNITSTAT_level, 12, 0);
     CHECK(SK::SkillCalcIfWeCanSkillThisSkill(pUnit, SKILL_FireBall) == 0);  // no Fire Bolt
@@ -632,7 +632,7 @@ TEST_CASE("d2common: Fire Mastery's passive raises Fire Bolt by 30% at level 1")
     // Fire Mastery (61): passivestate 71, passivestat passive_fire_mastery from Param1 30 and
     // Param2 7: +30% fire damage at level 1, +7% a level. MinDamage with bApplyMastery adds
     // D2ApplyPercent(damage, mastery, 100).
-    D2UnitStrc * pUnit = D2cNewUnit(UNIT_PLAYER, kSorceress, 1, kD2cSkills);
+    UNIT * pUnit = D2cNewUnit(UNIT_PLAYER, kSorceress, 1, kD2cSkills);
     SK::AllocSkill(pUnit, SKILL_FireMastery);
     CHECK(IS::StatsGetState(pUnit, 71) != 0);
     CHECK(SE::StatsGetCurrentStat(pUnit, UNITSTAT_passive_fire_mastery, 0) == 30);
@@ -663,10 +663,10 @@ TEST_CASE("d2common: Fire Mastery's passive raises Fire Bolt by 30% at level 1")
 
 TEST_CASE("d2common: the skill calc reads a unit's stats through GetUnitStatValue") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * pUnit = D2cNewUnit(UNIT_MONSTER, 0, 1, kD2cSkills);
+    UNIT * pUnit = D2cNewUnit(UNIT_MONSTER, 0, 1, kD2cSkills);
     SE::SetUnitStat(pUnit, UNITSTAT_strength, 33, 0);
     SE::SetUnitStat(pUnit, UNITSTAT_level, 9, 0);
-    D2UnitStrc * pp = pUnit;
+    UNIT * pp = pUnit;
     CHECK(SK::GetUnitStatValue(UNITSTAT_strength, 1, 0, &pp) == 33);
     CHECK(SK::GetUnitStatValue(UNITSTAT_strength, 2, 0, &pp) == 33);
     CHECK(SK::GetUnitStatValue(UNITSTAT_strength, 0, 0, &pp) == 33);
@@ -683,7 +683,7 @@ TEST_CASE("d2common: CanUseSkill checks level, mana and the werewolf restriction
     ENGINE_TEST_REQUIRE_DATA();
     // Fire Bolt costs 640 (2.5 mana << 8, skills.txt mana 5 manashift 7) and has restrict 0:
     // it cannot be cast in a state with the restrict flag, such as wolf (states.txt 139).
-    D2UnitStrc * pUnit = D2cNewUnit(UNIT_PLAYER, kSorceress, 1, kD2cSkills);
+    UNIT * pUnit = D2cNewUnit(UNIT_PLAYER, kSorceress, 1, kD2cSkills);
     SK::AddSkill(pUnit, SKILL_FireBolt, 1, 0, nullptr, 0);
     D2SkillStrc * pBolt = SK::GetSkillByIdAndOwner(pUnit, SKILL_FireBolt, -1);
     REQUIRE(pBolt != nullptr);
@@ -710,7 +710,7 @@ TEST_CASE("d2common: CanUseSkill checks level, mana and the werewolf restriction
 
 TEST_CASE("d2common: StatesRemoveDisguiseStates ends a werewolf form") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * pUnit = D2cNewUnit(UNIT_PLAYER, 5, 1, kD2cSkills);
+    UNIT * pUnit = D2cNewUnit(UNIT_PLAYER, 5, 1, kD2cSkills);
     CHECK(SK::StatesRemoveDisguiseStates(pUnit) == 0);  // not shapeshifted
     D2StatListExStrc * pWolf = (D2StatListExStrc *)SE::AllocStatList(nullptr, 0, 0, UNIT_PLAYER, 1);
     SE::SetState(pWolf, STATE_wolf);
@@ -731,7 +731,7 @@ TEST_CASE("d2common: concentration bonus, attack frames and arrow modifiers") {
     ENGINE_TEST_REQUIRE_DATA();
     // GetConcentrationDamageBonus (00189afe): skill Param1 * damagepercent of the concentration
     // list / 8. Frozen Armor's Param1 is 30: 30 * 40 / 8 = 150.
-    D2UnitStrc * pUnit = D2cNewUnit(UNIT_PLAYER, 5, 1, kD2cSkills);
+    UNIT * pUnit = D2cNewUnit(UNIT_PLAYER, 5, 1, kD2cSkills);
     CHECK(SK::GetConcentrationDamageBonus(pUnit, SKILL_FrozenArmor) == 0);
     D2StatListExStrc * pConc = (D2StatListExStrc *)SE::AllocStatList(nullptr, 0, 0, UNIT_PLAYER, 1);
     SE::SetState(pConc, STATE_concentration);
@@ -749,7 +749,7 @@ TEST_CASE("d2common: concentration bonus, attack frames and arrow modifiers") {
     CHECK(SK::CalcAttackFrames(nullptr) == 0);
     D2cFreeUnit(pUnit);
     // GetArrowModifierSkill (0018984c) for a monster: magic arrow, then explosive arrow.
-    D2UnitStrc * pMon = D2cNewUnit(UNIT_MONSTER, 0, 1, kD2cSkills);
+    UNIT * pMon = D2cNewUnit(UNIT_MONSTER, 0, 1, kD2cSkills);
     int nLevel = -1;
     CHECK(SK::GetArrowModifierSkill(pMon, &nLevel) == 0);
     SE::SetUnitStat(pMon, UNITSTAT_item_explosivearrow, 4, 0);
@@ -773,7 +773,7 @@ TEST_CASE("d2common: FillSkillsList gives a class its default skills and selects
     ENGINE_TEST_REQUIRE_DATA();
     // charstats.txt Skill1-Skill6 for every class: Attack, Kick, Throw, Unsummon, Left Hand
     // Throw, Left Hand Swing.
-    D2UnitStrc * pUnit = D2cNewUnit(UNIT_PLAYER, kSorceress, 1, kD2cSkills);
+    UNIT * pUnit = D2cNewUnit(UNIT_PLAYER, kSorceress, 1, kD2cSkills);
     SK::FillSkillsList(pUnit);
     D2SkillStrc * pAttack = SK::GetSkillByIdAndOwner(pUnit, SKILL_Attack, -1);
     REQUIRE(pAttack != nullptr);

@@ -37,7 +37,7 @@ struct AiKeep {
     }
 };
 
-POINT Target(D2UnitStrc * p) {
+POINT Target(UNIT * p) {
     POINT t;
     t.x = p->pPath.pDynamicPath->tTargetCoord.nX;
     t.y = p->pPath.pDynamicPath->tTargetCoord.nY;
@@ -53,7 +53,7 @@ TEST_CASE("units4: the AI command ring adds, steps, finds and frees commands") {
     UnitScope tScope;
     Field f(0, "U4AiCmd");
     REQUIRE(f.Ok());
-    D2UnitStrc * p = f.Spawn(kFallen, 4, 0, 0x4501);
+    UNIT * p = f.Spawn(kFallen, 4, 0, 0x4501);
     REQUIRE(p != nullptr);
     D2AiGeneralStrc * pAi = AiOf(p);
     REQUIRE(pAi != nullptr);
@@ -129,7 +129,7 @@ TEST_CASE("units4: AI arguments 1 to 3 map to nArgs, others read 0") {
     UnitScope tScope;
     Field f(0, "U4AiArg");
     REQUIRE(f.Ok());
-    D2UnitStrc * p = f.Spawn(kFallen, 4, 0, 0x4502);
+    UNIT * p = f.Spawn(kFallen, 4, 0, 0x4502);
     REQUIRE(p != nullptr);
     D2AiGeneralStrc * pAi = AiOf(p);
     AiKeep tKeep(pAi);
@@ -156,9 +156,9 @@ TEST_CASE("units4: a boss's minion list releases its minions' owner links") {
     Field f(0, "U4AiMin");
     REQUIRE(f.Ok());
     ::SGAMEDATA * pGame = f.Game();
-    D2UnitStrc * pBoss = f.Spawn(kFallen, 4, 0, 0x4503);
-    D2UnitStrc * pM1 = f.Spawn(kFallen, 4, 2, 0x4504);
-    D2UnitStrc * pM2 = f.Spawn(kFallen, 4, -2, 0x4505);
+    UNIT * pBoss = f.Spawn(kFallen, 4, 0, 0x4503);
+    UNIT * pM1 = f.Spawn(kFallen, 4, 2, 0x4504);
+    UNIT * pM2 = f.Spawn(kFallen, 4, -2, 0x4505);
     REQUIRE(pBoss != nullptr);
     REQUIRE(pM1 != nullptr);
     REQUIRE(pM2 != nullptr);
@@ -224,7 +224,7 @@ TEST_CASE("units4: CommandWalkAwayFromUnit walks the monster away from the unit 
     UnitScope tScope;
     Field f(0, "U4AiFlee");
     REQUIRE(f.Ok());
-    D2UnitStrc * p = f.Spawn(kFallen, 3, 3, 0x4506);
+    UNIT * p = f.Spawn(kFallen, 3, 3, 0x4506);
     REQUIRE(p != nullptr);
     const POINT tMon = Coords(p);
     const POINT tPl = Coords(f.Player());
@@ -249,7 +249,7 @@ TEST_CASE("units4: CommandMoveToCoordsRetry runs, or walks while decrepified") {
     UnitScope tScope;
     Field f(0, "U4AiMove");
     REQUIRE(f.Ok());
-    D2UnitStrc * p = f.Spawn(kFallen, 4, 0, 0x4507);
+    UNIT * p = f.Spawn(kFallen, 4, 0, 0x4507);
     REQUIRE(p != nullptr);
     const POINT tMon = Coords(p);
     // A free target a few subtiles off: the move starts in Run (15) and aims at the target.
@@ -272,7 +272,7 @@ TEST_CASE("units4: Blood Raven's random move ends one radius off the target on o
     UnitScope tScope;
     Field f(0, "U4AiRaven");
     REQUIRE(f.Ok());
-    D2UnitStrc * p = f.Spawn(kFallen, 5, 0, 0x4508);
+    UNIT * p = f.Spawn(kFallen, 5, 0, 0x4508);
     REQUIRE(p != nullptr);
     const POINT tPl = Coords(f.Player());
     // MoveRandomNearTarget: one axis offset is exactly the radius, the other a roll below it,
@@ -301,8 +301,8 @@ TEST_CASE("units4: GetAliveKillerUnit returns a living player killer and drops a
     UnitScope tScope;
     Field f(0, "U4AiKill");
     REQUIRE(f.Ok());
-    D2UnitStrc * p = f.Spawn(kFallen, 4, 0, 0x4509);
-    D2UnitStrc * q = f.Spawn(kFallen, 4, 2, 0x450a);
+    UNIT * p = f.Spawn(kFallen, 4, 0, 0x4509);
+    UNIT * q = f.Spawn(kFallen, 4, 2, 0x450a);
     REQUIRE(p != nullptr);
     REQUIRE(q != nullptr);
     const uint32_t nFlags = p->eUnitFlagsEx;

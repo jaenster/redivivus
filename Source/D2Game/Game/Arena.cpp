@@ -67,7 +67,7 @@ void __fastcall FreeArenaControl(::SGAMEDATA * pGame) {
 
 // @sourcefile .\GAME\Arena.cpp
 // 1.14d mac: 001a702b
-void __fastcall AllocPlayerArena(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall AllocPlayerArena(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2UnitDataPlayerArenaStrc* pArena = D2_NEW_POOL_AT(pGame->pMemoryPool, D2UnitDataPlayerArenaStrc, ".\\GAME\\Arena.cpp", 0x47);
     memset(pArena, 0, sizeof(*pArena));
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
@@ -81,7 +81,7 @@ void __fastcall AllocPlayerArena(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 
 // @sourcefile .\GAME\Arena.cpp
 // 1.14d mac: 001a70b7
-void __fastcall FreePlayerArena(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall FreePlayerArena(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     if (!pPlayerData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x52);
@@ -120,7 +120,7 @@ static D2_FORCEINLINE int __stdcall GetArenaTxtRecord(::SGAMEDATA * pGame) {
 // Adjusts an arena participant's score by the modifier indexed by nScoreType (0-6) from the arena's ArenaTxt record. Cases 0/1/3/4/6 add the flat column value; cases 2/5 add a percentage of the opposing unit's current score. Sets the score-dirty flag and links the unit to the update list. Halts with an internal error if pUnit2 is null, not a player, the game has no arena control, or nScoreType is out of range.
 // Windows expands it at every call in KillHandler (the Mac calls it); forced inline because that caller calls exit.
 // 1.14d mac: 001a7289
-static void __stdcall sApplyScoreModifier(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t nScoreType, DWORD dwUnused) {
+static void __stdcall sApplyScoreModifier(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pUnit2, int32_t nScoreType, DWORD dwUnused) {
     D2ArenaTxt* pArenaTxt;
     D2UnitDataPlayerArenaStrc* pArenaData;
     D2UnitDataPlayerStrc* pPlayerData;
@@ -175,7 +175,7 @@ static void __stdcall sApplyScoreModifier(::SGAMEDATA * pGame, D2UnitStrc * pUni
 
 // Server-side PvP/PK Arena scoring handler invoked when a unit dies. No-op unless the game has an active D2ArenaControlStrc. Reads each combatant's D2UnitDataPlayerArenaStrc and adjusts nScore from the ArenaTxt record for the relevant outcome: suicide (self-kill), player-kill / player-death (with flat dwPlayerKill/dwPlayerDeath plus a percentage of the opponent's score), and monster-kill / monster-death. On each adjustment sets bScoreDirty, OR's ARENAFLAG_ScoresDirty into the control flags, and calls RoomLinkUnitToUpdateList to schedule a score sync. Missing arena data on an expected player triggers UnrecoverableInternalErrorHalt with the source line.
 // 1.14d mac: 001a7179
-void __fastcall KillHandler(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pVictim) {
+void __fastcall KillHandler(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pVictim) {
     if (!pGame->pArenaCtrl) {
       return;
     }
@@ -208,7 +208,7 @@ void __fastcall KillHandler(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc 
 }
 
 // Clears bScoreDirty flag on player's D2UnitDataPlayerArenaStrc. Halts if unit is null, not player type, or has no arena data.
-void __fastcall ClearScoreDirty(::SGAMEDATA * pGameStrc, D2UnitStrc * pUnit) {
+void __fastcall ClearScoreDirty(::SGAMEDATA * pGameStrc, ::UNIT * pUnit) {
     if ((!pUnit || UnitGetType(pUnit) != UNIT_PLAYER) != 0) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc5);
       exit(-1);
@@ -235,7 +235,7 @@ void __fastcall ClearUpdateFlag(::SGAMEDATA * pGame) {
 }
 
 // 1.14d mac: 001a7506
-static int sIsScoreDirty(D2UnitStrc * pUnit) {
+static int sIsScoreDirty(::UNIT * pUnit) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     if (!pPlayerData->pArena) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdb);
@@ -245,7 +245,7 @@ static int sIsScoreDirty(D2UnitStrc * pUnit) {
     return pPlayerData->pArena->bScoreDirty;
 }
 
-static void __stdcall sUpdatePlayerKillCount(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
+static void __stdcall sUpdatePlayerKillCount(D2ClientStrc * pClient, ::UNIT * pUnit) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2UnitDataPlayerArenaStrc* pArenaData = pPlayerData->pArena;
     if (!pArenaData) {
@@ -259,10 +259,10 @@ static void __stdcall sUpdatePlayerKillCount(D2ClientStrc * pClient, D2UnitStrc 
 // 1.14d mac: 001a75b8
 static void __stdcall sBroadcastKillToPlayers(::SGAMEDATA * pGame, int32_t nBroadcastMode, D2ClientStrc * pClient) {
     D2UnitDataPlayerStrc* pPlayerData;
-    D2UnitStrc* pKillerUnit = Clients::ClientGetControlUnit(pClient, 0);
+    ::UNIT* pKillerUnit = Clients::ClientGetControlUnit(pClient, 0);
     D2ClientStrc* pClientIter = pGame->pClient;
     do {
-      D2UnitStrc* pUnit;
+      ::UNIT* pUnit;
       if (!pClientIter) {
         return;
       }
@@ -298,7 +298,7 @@ void __fastcall UpdatePlayerKillState(::SGAMEDATA * pGame, D2ClientStrc * pClien
       return;
     }
 
-    D2UnitStrc* pUnit = Clients::ClientGetControlUnit(pClient, 0);
+    ::UNIT* pUnit = Clients::ClientGetControlUnit(pClient, 0);
     if (pUnit) {
       _bScoreDirty = sIsScoreDirty(pUnit);
       if (_bScoreDirty) {
@@ -317,7 +317,7 @@ void __fastcall UpdatePlayerKillState(::SGAMEDATA * pGame, D2ClientStrc * pClien
 // 1.14d mac: 001a762f
 void __fastcall BroadcastScoreOnJoin(::SGAMEDATA * pGame, D2ClientStrc * pClient) {
     sBroadcastKillToPlayers(pGame, 1, pClient);
-    D2UnitStrc* pUnit = Clients::ClientGetControlUnit(pClient, 1);
+    ::UNIT* pUnit = Clients::ClientGetControlUnit(pClient, 1);
     if (!(pClient->ConnectionState != 4 && pUnit)) {
       return;
     }
@@ -394,7 +394,7 @@ void __fastcall SetOrClearFlags(::SGAMEDATA * pGame, uint32_t value, BOOL isOr) 
 }
 
 // 1.14d mac: 001a773a D2Game::GAME::Arena::GetResurrectLevelOverride
-BOOL __fastcall GetResurrectLevelOverride(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+BOOL __fastcall GetResurrectLevelOverride(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     return 0;
 }
 
@@ -444,6 +444,6 @@ BOOL __fastcall IsFlag0x200Set(::SGAMEDATA * pGame) {
     return sTestFlag(pGame, 0x200);
 }
 
-static void * keep_0053f630 = (0 ? (sApplyScoreModifier(*(::SGAMEDATA * *)0, *(D2UnitStrc * *)0, *(D2UnitStrc * *)0, *(int32_t *)0, *(DWORD *)0), (void *)0) : (void *)0);
+static void * keep_0053f630 = (0 ? (sApplyScoreModifier(*(::SGAMEDATA * *)0, *(::UNIT * *)0, *(::UNIT * *)0, *(int32_t *)0, *(DWORD *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::GAME::Arena

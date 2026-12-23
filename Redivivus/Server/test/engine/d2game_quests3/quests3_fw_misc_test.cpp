@@ -41,7 +41,7 @@ TEST_CASE("quests: QUESTS ItemRewardItemInInventory identifies an unidentified r
     TestPlayer tPlayer(3, "q3fwRing");
     REQUIRE(tPlayer.Ok());
     const uint32_t kRing = Code4('r', 'i', 'n', ' ');
-    D2UnitStrc * pRing = Q::ItemRewardItemInInventory(tPlayer.pGame, tPlayer.pUnit, (int32_t)kRing, 0, QUALITY_MAGIC, 0);
+    UNIT * pRing = Q::ItemRewardItemInInventory(tPlayer.pGame, tPlayer.pUnit, (int32_t)kRing, 0, QUALITY_MAGIC, 0);
     REQUIRE(pRing);
     // placed in the inventory (00546f40 path), then CheckItemFlag(IDENTIFIED) fails -> IdentifyItem
     CHECK(D2Common::ITEMS::Items::CheckItemFlag(pRing, ITEMFLAG_IDENTIFIED, 0, "") != 0);
@@ -148,7 +148,7 @@ TEST_CASE("quests: QUESTS Warriv force-starts the Search for Cain when Sisters t
     QuestScope tScope(pGame);
     SpawnScope tSpawn(pGame);
     D2BitBufferStrc * pRecord = Record(tPlayer);
-    D2UnitStrc * pWarriv = MonsterBeside(tPlayer, MonsterUnitWarrivAct1, 3, 3);
+    UNIT * pWarriv = MonsterBeside(tPlayer, MonsterUnitWarrivAct1, 3, 3);
     REQUIRE(pWarriv);
     Set(pRecord, QUEST_AbleGoToAct2, QUESTSTATE_Completed);  // the act-2 part is done already
     Set(pRecord, QUEST_SistersToTheSlaughter, QUESTSTATE_JustCompleted);

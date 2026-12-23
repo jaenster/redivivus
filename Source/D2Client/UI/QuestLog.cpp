@@ -1377,7 +1377,7 @@ static void sSetActiveAct(int32_t nActIndex) {
 void __stdcall SetActiveActFromPlayerRoom() {
     ROOM* pRoom;
     eD2LevelId eLevel;
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     if (pUnit) {
       eAct eActNo;
       pRoom = D2Common::Units::UnitGetRoom(pUnit);
@@ -1848,7 +1848,7 @@ void __fastcall SelectQuestByIndex(int32_t nQuestId) {
 }
 
 // 1.14d mac: 000d8b98
-void __fastcall ClearMissileFlagCallbackMissile146(D2UnitStrc * pUnit) {
+void __fastcall ClearMissileFlagCallbackMissile146(::UNIT * pUnit) {
     if (!(pUnit && UnitGetClass(pUnit) == 0x92)) {
       return;
     }
@@ -1857,7 +1857,7 @@ void __fastcall ClearMissileFlagCallbackMissile146(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 000d8bb4
-void __fastcall ClearMissileFlagCallbackMissile527(D2UnitStrc * pUnit) {
+void __fastcall ClearMissileFlagCallbackMissile527(::UNIT * pUnit) {
     if (!(pUnit && UnitGetClass(pUnit) == 0x20f)) {
       return;
     }
@@ -2109,7 +2109,7 @@ uint8_t __stdcall GetZooSpawnFlag() {
 // 1.14d mac: 000d8e1c
 bool FindZooDummyMonster() {
     if (gQuestLog.bZooMonsterSpawned != '\0') {
-      D2UnitStrc* pMonster;
+      ::UNIT* pMonster;
       pMonster = UNIT::CUnit::FindServerSideUnit(gQuestLog.nZooMonsterGUID, UNIT_MONSTER);
       if (pMonster) {
         return true;
@@ -2125,7 +2125,7 @@ void __fastcall SpawnZooDummyMonsters(int32_t nSpawnX, int32_t nSpawnY) {
       return;
     }
 
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     int nZooMonsterCount = D2_SeedRoll(&pPlayer->sSeed) % 3 + 2;
     int i = 0;
     if (nZooMonsterCount <= 0) {
@@ -2134,7 +2134,7 @@ void __fastcall SpawnZooDummyMonsters(int32_t nSpawnX, int32_t nSpawnY) {
 
     do {
       int nSpawnOffset = i % 2;
-      D2UnitStrc* pMonster = UNIT::CUnit::CreateMissileOrMonster(0x95, nSpawnX + nSpawnOffset, nSpawnOffset + nSpawnY, UNIT_MONSTER, 1);
+      ::UNIT* pMonster = UNIT::CUnit::CreateMissileOrMonster(0x95, nSpawnX + nSpawnOffset, nSpawnOffset + nSpawnY, UNIT_MONSTER, 1);
       int nMonsterGUID;
       if (!pMonster) {
         nMonsterGUID = -1;

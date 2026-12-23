@@ -16,7 +16,7 @@
 namespace D2Common::Merc {
 
 // Returns the animation index for the weapon currently held by a mercenary unit by walking the global gaMercWeaponAnimMap table (14 entries) and matching nWeaponClass. Returns -1 if no match found.
-static int32_t sGetWeaponAnimIndex(D2UnitStrc * pUnit) {
+static int32_t sGetWeaponAnimIndex(UNIT * pUnit) {
     // Static local variables (originally global data)
     static D2MercWeaponAnimMapStrc gaMercWeaponAnimMap[14] = {
     {},
@@ -90,7 +90,7 @@ static int32_t sGetWeaponAnimIndex(D2UnitStrc * pUnit) {
 
 // Returns the D2MonSeqMonsterTbls entry for the unit's current skill sequence. For player-type units (mercs), resolves via apFixedSequenceTable indexed by weapon anim index. For monster units, looks up the monster's MonStats entry then retrieves by sequence ID. Returns null if no current skill or sequence ID &lt; 1.
 // 1.14d mac: 0014b077
-static D2MonSeqMonsterTbls * __stdcall GetMonsterSequenceTable(D2UnitStrc * pUnit) {
+static D2MonSeqMonsterTbls * __stdcall GetMonsterSequenceTable(UNIT * pUnit) {
     // Static local variables (originally global data)
     static D2MonSeqMonsterTbls * apFixedSequenceTable[24] = {
     nullptr,
@@ -165,7 +165,7 @@ static D2MonSeqMonsterTbls * __stdcall GetMonsterSequenceTable(D2UnitStrc * pUni
 
 // 2022.01.09 - dzik
 // 1.14d mac: 0014b05a
-D2MonSeqTxt * __stdcall GetSequenceTxt(D2UnitStrc * pUnit) {
+D2MonSeqTxt * __stdcall GetSequenceTxt(UNIT * pUnit) {
     D2MonSeqMonsterTbls* pSeqTable = GetMonsterSequenceTable(pUnit);
     if (!pSeqTable) {
       return nullptr;
@@ -176,7 +176,7 @@ D2MonSeqTxt * __stdcall GetSequenceTxt(D2UnitStrc * pUnit) {
 
 // 2022.01.09 - dzik
 // 1.14d mac: 0014b17b
-int32_t __stdcall GetCounter1(D2UnitStrc * pUnit) {
+int32_t __stdcall GetCounter1(UNIT * pUnit) {
     D2MonSeqMonsterTbls* pSeqTable = GetMonsterSequenceTable(pUnit);
     if (!pSeqTable) {
       return 0;
@@ -187,7 +187,7 @@ int32_t __stdcall GetCounter1(D2UnitStrc * pUnit) {
 
 // 2022.01.09 - dzik
 // 1.14d mac: 0014b19c
-int32_t __stdcall GetCounter2(D2UnitStrc * pUnit) {
+int32_t __stdcall GetCounter2(UNIT * pUnit) {
     D2MonSeqMonsterTbls* pSeqTable = GetMonsterSequenceTable(pUnit);
     if (!pSeqTable) {
       return 0;
@@ -635,7 +635,7 @@ int32_t __stdcall GetBaseExperience(int32_t nLevel, int32_t nExpPerLevel) {
 
 // 2022.01.09 - dzik
 // 1.14d mac: 0017beb6
-uint32_t __stdcall GetReviveCost(D2UnitStrc * pUnit) {
+uint32_t __stdcall GetReviveCost(UNIT * pUnit) {
     int nLevel = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
     uint32_t nCost = nLevel * nLevel / 2 * 0xf;
     if (nCost <= 50000) {
@@ -648,7 +648,7 @@ uint32_t __stdcall GetReviveCost(D2UnitStrc * pUnit) {
 
 // Randomly selects a mercenary (hireling) from the appropriate act/difficulty table and computes all rolled stats (level, HP, STR, DEX, damage, defense, XP, cost, resists) into pHireData. Uses nMercSeed to initialize the RNG. Level is buyer's level ±5 clamped to 2. All per-level deltas are scaled from the selected HirelingTxt row. Returns TRUE on success, FALSE if no valid hireling entry exists.
 // 1.14d mac: 0017bbcd
-BOOL __fastcall RollMercStats(int32_t nVersion, D2UnitStrc * pUnit, int32_t nMercSeed, int32_t nAct, int32_t nDifficulty, D2HirelingHireData * pHireData) {
+BOOL __fastcall RollMercStats(int32_t nVersion, UNIT * pUnit, int32_t nMercSeed, int32_t nAct, int32_t nDifficulty, D2HirelingHireData * pHireData) {
     D2HirelingTxt* pHirelingList[16];
     D2SeedStrc tSeed;
 

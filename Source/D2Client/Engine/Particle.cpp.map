@@ -25,7 +25,7 @@
       ],
       "usedTypes": [
         "D2ParticleStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "2e545b35",
@@ -54,7 +54,7 @@
       ],
       "usedTypes": [
         "D2ParticleStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "790e02a5",
       "paramStorage": [
@@ -80,7 +80,7 @@
       ],
       "usedTypes": [
         "D2ParticleStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "7a711b26",
@@ -107,7 +107,7 @@
       ],
       "usedTypes": [
         "D2ParticleStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "02761c67",
@@ -134,7 +134,7 @@
       ],
       "usedTypes": [
         "D2ParticleStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "591386b2",
@@ -161,7 +161,7 @@
       ],
       "usedTypes": [
         "D2ParticleStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "16d6a1c4",
@@ -188,7 +188,7 @@
       ],
       "usedTypes": [
         "D2ParticleStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "65a0dc8d",
@@ -215,7 +215,7 @@
       ],
       "usedTypes": [
         "D2ParticleStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "c9cf860c",
@@ -242,7 +242,7 @@
       ],
       "usedTypes": [
         "D2ParticleStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "d1d2014e",
@@ -269,7 +269,7 @@
       ],
       "usedTypes": [
         "D2ParticleStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "bfac5fd6",
@@ -296,7 +296,7 @@
       ],
       "usedTypes": [
         "D2ParticleStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "add11ea6",
@@ -323,7 +323,7 @@
       ],
       "usedTypes": [
         "D2ParticleStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "513bca21",
@@ -362,7 +362,7 @@
       ],
       "usedTypes": [
         "D2ParticleStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "7c3941af",
@@ -405,7 +405,7 @@
       ],
       "usedTypes": [
         "D2ParticleStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "98cd0a6e",
@@ -448,7 +448,7 @@
       ],
       "usedTypes": [
         "D2ParticleStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "9f37e4e0",
@@ -491,7 +491,7 @@
       ],
       "usedTypes": [
         "D2ParticleStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "dd9864f9",
@@ -526,7 +526,7 @@
       ],
       "usedTypes": [
         "D2ParticleStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "9efda08d",
@@ -553,7 +553,7 @@
       ],
       "usedTypes": [
         "D2ParticleStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "212e1e9d",
       "paramStorage": [
@@ -588,7 +588,7 @@
       ],
       "usedTypes": [
         "D2ParticleStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitType",
         "int32_t",
         "uint32_t",
@@ -618,7 +618,7 @@
       ],
       "usedTypes": [
         "D2ParticleStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "92489f9b",
@@ -653,7 +653,7 @@
       ],
       "usedTypes": [
         "D2ParticleStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "886a1326",
       "paramStorage": [
@@ -683,7 +683,7 @@
       ],
       "usedTypes": [
         "D2ParticleStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "3db20ee7",
       "paramStorage": [
@@ -709,7 +709,7 @@
       ],
       "usedTypes": [
         "D2ParticleStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "4f159ad0",
       "paramStorage": [
@@ -735,7 +735,7 @@
       ],
       "usedTypes": [
         "D2ParticleStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "e8fb73ae",
       "paramStorage": [
@@ -761,7 +761,7 @@
       ],
       "usedTypes": [
         "D2ParticleStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "3410122b",
       "paramStorage": [
@@ -787,7 +787,7 @@
       ],
       "usedTypes": [
         "D2ParticleStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "a0ca16db",
       "paramStorage": [

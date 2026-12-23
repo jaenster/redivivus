@@ -18,7 +18,7 @@
 struct D2BitBufferStrc;
 struct D2QuestArgStrc;
 struct D2QuestDataStrc;
-struct D2UnitStrc;
+struct UNIT;
 
 namespace D2Game::Quests::QUESTS::Quest38 {
 
@@ -29,8 +29,8 @@ namespace D2Game::Quests::QUESTS::Quest38 {
 void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
 // A2Q5 "Sisters to the Slaughter" (or equivalent Act II quest) gossip callback (index 0): maps Act II NPC class IDs (Warriv, Greiz, Lysander, Drognan, Fara, Elzix, Geglash, Meshif) to expected player classes. If the player has not yet spoken with the NPC (CheckIfSpokenWithNPC), queues a class-matched (flag=1) or generic (flag=0) gossip message via AddGossipMessageOnMonster. Mirrors the Q37 pattern for Act II NPCs.
 void __fastcall NpcActivateCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
-bool __fastcall StatusFilter(struct D2QuestDataStrc * pQuestData, struct D2UnitStrc * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode);
-bool __fastcall ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct D2UnitStrc * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2UnitStrc * pUnitEx);
+bool __fastcall StatusFilter(struct D2QuestDataStrc * pQuestData, struct UNIT * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode);
+bool __fastcall ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct UNIT * pUnit, struct D2BitBufferStrc * pBitBuffer, struct UNIT * pUnitEx);
 // InitData for quest slot 38, an act-intro "ActIntroduced" pseudo-quest (nQuestIdReal=QUEST_ActIntroduced). Zeroes the 0x3c state-handler table, installs state-0 handler Q38_Callback_00 (NPC gossip while pending) and state-0xb handler Q38_Callback_11 (dialog complete), points pNpcMessages at aNpcGossipData, marks the slot active, and wires StatusFilter/ActiveFilter. Not a journaled player quest.
 void __fastcall InitData(struct D2QuestDataStrc * pQuestData);
 #endif // D2_MODULE_D2Game

@@ -18,7 +18,7 @@
 struct D2AnimDataStrc;
 struct D2InventoryStrc;
 struct D2PoolManagerStrc;
-struct D2UnitStrc;
+struct UNIT;
 
 // Data types
 #ifndef D2_DEFINED_D2AnimDataRecordStrc
@@ -46,10 +46,10 @@ void __fastcall AnimDataFreeAnimDataRecord(struct D2AnimDataStrc * pAnimData);
 // Gets the AnimData record for a unit. Builds the composit animation
 // name via BuildCofPath, then looks it up via sAnimDataGetRecordByNameHash.
 // Called by SetAnimData and composit rendering code.
-struct D2AnimDataRecordStrc * __fastcall AnimDataGetAnimDataForUnit(struct D2UnitStrc * pUnit, uint32_t nClassId, uint32_t nCofMode, uint32_t nWeaponClass, struct D2InventoryStrc * pInventory);
+struct D2AnimDataRecordStrc * __fastcall AnimDataGetAnimDataForUnit(struct UNIT * pUnit, uint32_t nClassId, uint32_t nCofMode, uint32_t nWeaponClass, struct D2InventoryStrc * pInventory);
 // Sets the animation speed value in an AnimData record for a unit.
 // Builds composit name, looks up record, writes nAnimSpeed to the speed field.
-void __stdcall AnimDataSetAnimSpeedForUnit(struct D2UnitStrc * pUnit, int32_t nAnimSpeed);
+void __stdcall AnimDataSetAnimSpeedForUnit(struct UNIT * pUnit, int32_t nAnimSpeed);
 // Retrieves frame count, animation speed, and trigger frame from an AnimData
 // record by name. The trigger frame is the first non-zero byte in the
 // per-frame event array (up to 0x90 bytes). Returns 1 on success, 0 on

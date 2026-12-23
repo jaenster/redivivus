@@ -29,8 +29,8 @@ D2MissilesTxt * MissileTxt(int nMissile) {
 }
 
 struct Pair {
-    D2UnitStrc * pShooter = nullptr;
-    D2UnitStrc * pTarget = nullptr;
+    UNIT * pShooter = nullptr;
+    UNIT * pTarget = nullptr;
 };
 
 // A fallen (monstats 0) and a good-aligned one two tiles east of it.
@@ -45,13 +45,13 @@ Pair MakePair() {
     return t;
 }
 
-D2UnitStrc * FireAtTarget(Pair & t, int nMissile, int nLevel) {
+UNIT * FireAtTarget(Pair & t, int nMissile, int nLevel) {
     const int nX = D2Common::Units::GetXPosFromDynamicPathUnit(t.pTarget);
     const int nY = D2Common::Units::GetYPosFromDynamicPathUnit(t.pTarget);
     return D2Game::SKILLS::SkillsServer::CreateMissileFromUnit(GetWorld()->pGame, nMissile, t.pShooter, 0, nLevel, 0, 0, nX, nY, 0);
 }
 
-bool Alive(D2UnitStrc * pUnit, int eType) {
+bool Alive(UNIT * pUnit, int eType) {
     return D2Game::UNIT::SUnit::FindUnitFromTable(GetWorld()->pGame, (eD2UnitType)eType, pUnit->dwId) == pUnit;
 }
 
@@ -75,7 +75,7 @@ TEST_CASE("d2game objects: every missile forced onto a target returns a Hits cod
         Pair t = MakePair();
         REQUIRE(t.pTarget != nullptr);
         const int nLevel = 1 + nMissile % 7;
-        D2UnitStrc * pMissile = FireAtTarget(t, nMissile, nLevel);
+        UNIT * pMissile = FireAtTarget(t, nMissile, nLevel);
         if (!pMissile) {
             continue;
         }
@@ -119,7 +119,7 @@ TEST_CASE("d2game objects: a missile with no hit function forced to hit nothing 
         ResetSeed(0x7000 + nMissile);
         Pair t = MakePair();
         REQUIRE(t.pTarget != nullptr);
-        D2UnitStrc * pMissile = FireAtTarget(t, nMissile, 3);
+        UNIT * pMissile = FireAtTarget(t, nMissile, 3);
         if (!pMissile) {
             continue;
         }
@@ -142,7 +142,7 @@ TEST_CASE("d2game objects: every missile a player owns, forced onto a monster, r
     World * pWorld = GetWorld();
     D2GamePlayersTest::TestPlayer tPlayer(1, "MisOwner");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pPlayer = tPlayer.pUnit;
+    UNIT * pPlayer = tPlayer.pUnit;
     ROOM * pRoom = D2Common::Units::UnitGetRoom(pPlayer);
     REQUIRE(pRoom != nullptr);
     const int nX = D2Common::Units::GetXPosFromDynamicPathUnit(pPlayer);
@@ -156,12 +156,12 @@ TEST_CASE("d2game objects: every missile a player owns, forced onto a monster, r
         CAPTURE(nMissile);
         UnitScope tScope;
         ResetSeed(0x7800 + nMissile);
-        D2UnitStrc * pTarget = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pRoom, 0, nX + 3, nY, 1);
+        UNIT * pTarget = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pRoom, 0, nX + 3, nY, 1);
         if (!pTarget) {
             continue;
         }
         const int nLevel = 1 + nMissile % 9;
-        D2UnitStrc * pMissile = D2Game::SKILLS::SkillsServer::CreateMissileFromUnit(
+        UNIT * pMissile = D2Game::SKILLS::SkillsServer::CreateMissileFromUnit(
             pWorld->pGame, nMissile, pPlayer, 0, nLevel, 0, 0, nX + 3, nY, 0);
         if (!pMissile) {
             continue;

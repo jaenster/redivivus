@@ -45,7 +45,7 @@ public:
     bool Ok() const { return mpMove->Moved() && d2game_quests_a1::LevelOf(mpPlayer) == meLevel; }
 
 private:
-    D2UnitStrc * mpPlayer;
+    UNIT * mpPlayer;
     eD2LevelId meLevel;
     d2game_quests_a1::ScopedMove * mpMove = nullptr;
 };
@@ -200,7 +200,7 @@ TEST_CASE("quests: A2Q6 the staff used against a monster reads its position from
     D2QuestDataA2Q6Strc * pBlock = Quest(pGame, QUESTINT_TheSevenTombs)->pQuestSpecificData.pA2Q6;
     D2BitBufferStrc * pRecord = Record(tPlayer);
     Clear(pRecord, QUEST_TheHoradricStaff);
-    D2UnitStrc * pMonster = MonsterBeside(tPlayer, MonsterUnitSkeleton1, 3, 3);
+    UNIT * pMonster = MonsterBeside(tPlayer, MonsterUnitSkeleton1, 3, 3);
     REQUIRE(pMonster);
 
     // Already armed: no second timer, the flags still set; the record completes for the actor.

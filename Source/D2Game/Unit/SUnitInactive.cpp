@@ -202,14 +202,14 @@ static void __stdcall sFindAndRemoveInactiveUnitsByRoom(D2InactiveUnitRecordStrc
     }
 }
 
-// Deserialises a ground item from its inactive (saved-room) binary record and re-creates it as a live D2UnitStrc in pRoom. Extracts item details, calls ITEMSCreateEx, clamps the despawn frame to at most 15000 frames from now, then iterates any socketed items in the serialised stream — deserialising each and inserting into the item's inventory via PutItemInInventory and ITEMMODE_IsItemOnCursor.
-static D2UnitStrc * __stdcall sRestoreInactiveItem(::SGAMEDATA * pGame, ROOM * pRoom, D2InactiveItemRecordStrc * pInactiveData) {
+// Deserialises a ground item from its inactive (saved-room) binary record and re-creates it as a live UNIT in pRoom. Extracts item details, calls ITEMSCreateEx, clamps the despawn frame to at most 15000 frames from now, then iterates any socketed items in the serialised stream — deserialising each and inserting into the item's inventory via PutItemInInventory and ITEMMODE_IsItemOnCursor.
+static ::UNIT * __stdcall sRestoreInactiveItem(::SGAMEDATA * pGame, ROOM * pRoom, D2InactiveItemRecordStrc * pInactiveData) {
     uint32_t nBytesRemaining = (uint32_t)(uint16_t)pInactiveData->nItemDataSize;
     uint8_t* pbSerializedData = pInactiveData->itemData;
     D2UnitDataItemDetailsStrc sItemDetails;
     D2Common::ITEMS::Items::ExtractItemDetails(pbSerializedData, nBytesRemaining, 1, &sItemDetails);
     int32_t nItemDataSize;
-    D2UnitStrc* pUnit = ITEMS::Items::Drop::ITEMSCreateEx(pGame, pRoom, pbSerializedData, nBytesRemaining, 1, &sItemDetails, &nItemDataSize, 0x60);
+    ::UNIT* pUnit = ITEMS::Items::Drop::ITEMSCreateEx(pGame, pRoom, pbSerializedData, nBytesRemaining, 1, &sItemDetails, &nItemDataSize, 0x60);
     if (!pUnit) {
       return pUnit;
     }
@@ -234,7 +234,7 @@ static D2UnitStrc * __stdcall sRestoreInactiveItem(::SGAMEDATA * pGame, ROOM * p
     int nSocketCount = sItemDetails.usedSockets;
     for (int i = 0; i < nSocketCount; i++) {
       D2Common::ITEMS::Items::ExtractItemDetails(pbSerializedData, nBytesRemaining, 1, &sItemDetails);
-      D2UnitStrc* pSocketedItem = ITEMS::Items::Drop::ITEMSCreateEx(pGame, nullptr, pbSerializedData, nBytesRemaining, 1, &sItemDetails, &nItemDataSize, 0x60);
+      ::UNIT* pSocketedItem = ITEMS::Items::Drop::ITEMSCreateEx(pGame, nullptr, pbSerializedData, nBytesRemaining, 1, &sItemDetails, &nItemDataSize, 0x60);
       if (!pSocketedItem) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x10c);
         exit(-1);
@@ -276,8 +276,8 @@ static void __stdcall sRestoreInactiveItemList(::SGAMEDATA * pGame, ROOM * pRoom
 
 // Serializes a ground/dropped item into a bitstream (up to 1024 bytes), allocates an inactive record (serialized bytes + 0xF header) in the game memory pool, calculates a despawn timer, then frees the unit and any socketed items via FreeServerUnit. Appends the record to pInactiveList->next chain, or if pOutInactiveRecord is non-null writes the pointer there instead.
 // @sourcefile .\UNIT\SUnitInactive.cpp
-static void __stdcall sSerializeAndDeactivateItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2InactiveUnitListStrc * pInactiveList, D2InactiveItemRecordStrc * * pOutInactiveRecord) {
-    D2UnitStrc* pNextSocketedItem;
+static void __stdcall sSerializeAndDeactivateItem(::SGAMEDATA * pGame, ::UNIT * pUnit, D2InactiveUnitListStrc * pInactiveList, D2InactiveItemRecordStrc * * pOutInactiveRecord) {
+    ::UNIT* pNextSocketedItem;
     D2InactiveItemRecordBufferStrc sRecord;
     D2InventoryStrc* pInventory;
     sRecord.nPlayerGUID = D2Common::ITEMS::Items::GetItemDataPlayerGUID(pUnit);
@@ -290,7 +290,7 @@ static void __stdcall sSerializeAndDeactivateItem(::SGAMEDATA * pGame, D2UnitStr
     memcpy(pNewInactiveRecord, &sRecord, nRecordSize);
     int32_t bHasInv = D2Common::ITEMS::Items::GetItemsTxtHasInv(pUnit);
     if (bHasInv) {
-      D2UnitStrc* pSocketedItem;
+      ::UNIT* pSocketedItem;
       pInventory = pUnit->pInventory;
       if (pInventory) {
         pSocketedItem = D2Common::INVENTORY::Inventory::GetFirstItem(pInventory);
@@ -428,7 +428,7 @@ static inline int GetMonBaseIdInline(int nMonsterId) {
     return nMonsterId;
 }
 
-static inline uint8_t GetComponent10Inline(D2UnitStrc * pUnit) {
+static inline uint8_t GetComponent10Inline(::UNIT * pUnit) {
     if (UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
       return pUnit->pUnitData.pUnitDataMonster->Components[10];
     }
@@ -436,7 +436,7 @@ static inline uint8_t GetComponent10Inline(D2UnitStrc * pUnit) {
     return 0;
 }
 
-static inline D2UnitDataMonsterStrc * GetMonsterDataInline(D2UnitStrc * pUnit) {
+static inline D2UnitDataMonsterStrc * GetMonsterDataInline(::UNIT * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
       return pUnit->pUnitData.pUnitDataMonster;
     }
@@ -444,15 +444,15 @@ static inline D2UnitDataMonsterStrc * GetMonsterDataInline(D2UnitStrc * pUnit) {
     return nullptr;
 }
 
-static inline void SetComponentInline(D2UnitStrc * pUnit, int nComponent, uint8_t nValue) {
+static inline void SetComponentInline(::UNIT * pUnit, int nComponent, uint8_t nValue) {
     D2UnitDataMonsterStrc* pMonsterData = GetMonsterDataInline(pUnit);
     if (pMonsterData) {
       pMonsterData->Components[nComponent] = nValue;
     }
 }
 
-// Restores a monster's AI/quest state when re-activating it from an inactive (saved/persisted) record. Reads the MonStats line by pInactiveMonRec; for NPC/interact/inTown monsters (re)creates AI command 10 and seeds its args from the inactive record's nAiArgument/nAiArgument2, and transfers the saved map-AI file via DRLGPRESET_TakeFileFromDrlgMap. Special-cases certain class ids (0x10b/0xf3, super-unique boss flag, plus BaseId 0x44/0x21f via SetAiArgument, and 0x137/0x138 byte fields) to re-apply per-monster AI arguments, and patches monster state flags when the AI-argument pointer equals the DEADEAD sentinel. pInactiveMonRec is the monster D2UnitStrc.
-static void __stdcall sRestoreMonsterStateFromInactive(::SGAMEDATA * pGame, D2InactiveMonsterRecordStrc * pInactiveMonRec, D2UnitStrc * pUnit) {
+// Restores a monster's AI/quest state when re-activating it from an inactive (saved/persisted) record. Reads the MonStats line by pInactiveMonRec; for NPC/interact/inTown monsters (re)creates AI command 10 and seeds its args from the inactive record's nAiArgument/nAiArgument2, and transfers the saved map-AI file via DRLGPRESET_TakeFileFromDrlgMap. Special-cases certain class ids (0x10b/0xf3, super-unique boss flag, plus BaseId 0x44/0x21f via SetAiArgument, and 0x137/0x138 byte fields) to re-apply per-monster AI arguments, and patches monster state flags when the AI-argument pointer equals the DEADEAD sentinel. pInactiveMonRec is the monster UNIT.
+static void __stdcall sRestoreMonsterStateFromInactive(::SGAMEDATA * pGame, D2InactiveMonsterRecordStrc * pInactiveMonRec, ::UNIT * pUnit) {
     const int nClassId = UnitGetClass(pUnit);
     D2MonStatsTxt* pMonStatsTxt = TXT_MonStats_GetLineInline(nClassId);
     if (Fog::BitBuffer::gadwBitMasks[1] & (uint32_t)pMonStatsTxt->aFlagBytes[1] || Fog::BitBuffer::gadwBitMasks[0] & (uint32_t)pMonStatsTxt->aFlagBytes[1] || Fog::BitBuffer::gadwBitMasks[2] & (uint32_t)pMonStatsTxt->aFlagBytes[1]) {
@@ -517,7 +517,7 @@ static void __stdcall sRestoreMonsterStateFromInactive(::SGAMEDATA * pGame, D2In
 }
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_26(D2UnitStrc * p) {
+static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_26(::UNIT * p) {
     if (!p) {
         return 0;
     }
@@ -525,15 +525,15 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_26(D2UnitStrc * p) 
 }
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_17(D2UnitStrc * p) {
+static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_17(::UNIT * p) {
     if (!p) {
         return 0;
     }
     return p->eUnitFlags >> 17 & 1;
 }
 
-// Serializes a monster's transient state into an inactive-unit save record (pInactiveMonsterRecord = destination record, pUnit = the D2UnitStrc). Writes a DEADEAD death marker + state flag masks when the corresponding mode flags are set, persists NPC/interact AI command args and any preset map-AI file reference, and stores special-case AI arguments for certain monster base ids (0x44, 0x21f) and class ids (0x10b, 0xf3). For super-unique boss types (0x137/0x138) saves a byte from the monster's extra data, else zeroes the saved arg field. Uses register-passed params (EDI/EBX/EAX).
-static void sSaveMonsterStateToInactive(D2InactiveMonsterRecordStrc * pInactiveMonsterRecord, ::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+// Serializes a monster's transient state into an inactive-unit save record (pInactiveMonsterRecord = destination record, pUnit = the UNIT). Writes a DEADEAD death marker + state flag masks when the corresponding mode flags are set, persists NPC/interact AI command args and any preset map-AI file reference, and stores special-case AI arguments for certain monster base ids (0x44, 0x21f) and class ids (0x10b, 0xf3). For super-unique boss types (0x137/0x138) saves a byte from the monster's extra data, else zeroes the saved arg field. Uses register-passed params (EDI/EBX/EAX).
+static void sSaveMonsterStateToInactive(D2InactiveMonsterRecordStrc * pInactiveMonsterRecord, ::SGAMEDATA * pGame, ::UNIT * pUnit) {
     const int nClassId = UnitGetClass(pUnit);
     D2MonStatsTxt* pMonStatsTxt = TXT_MonStats_GetLineInline(nClassId);
     if (FlagBit_D2UnitStrc_eUnitFlags_26(pUnit)) {
@@ -589,7 +589,7 @@ using ::D2Common::Units::GetXPosFromDynamicPathUnitInline;
 
 using ::D2Common::Units::GetYPosFromDynamicPathUnitInline;
 
-static inline D2AiGeneralStrc * GetAiGeneralInline(D2UnitStrc * pUnit) {
+static inline D2AiGeneralStrc * GetAiGeneralInline(::UNIT * pUnit) {
     if (UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
       return pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
     }
@@ -599,7 +599,7 @@ static inline D2AiGeneralStrc * GetAiGeneralInline(D2UnitStrc * pUnit) {
 
 // Deactivates a monster when its area is unloaded/idled, serializing its full state into an InactiveMonsterRecord so it can be restored later. Strips all active states (removing/freeing their stat lists), fires the AITHINK timer trigger, then allocates a 0x5c record from the game memory pool and fills it: position (from static/dynamic path), classId, game frame, AI command type, name seed, saved monster state, type-flag bitmask (champion/unique/boss/minion/possessed/aligned/dead etc. via CheckMonsterType + alignment + anim mode), experience, max/current HP, level/area id, the 9-byte UMod list, owner/minion-list linkage, GUID and unit flags. Links the record into the per-act inactive list (sAllocOrFindInactiveList) keyed by room coords. No-op if unit or its room is null. Uses custom register args (pUnit in EAX).
 // @sourcefile .\UNIT\SUnitInactive.cpp
-static void __stdcall sDeactivateMonster(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+static void __stdcall sDeactivateMonster(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     ROOM* pUnitRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pUnit || !pUnitRoom) {
       return;
@@ -737,7 +737,7 @@ static void __stdcall sRoomInitMonsters(::SGAMEDATA * pGame, ROOM * pRoom) {
       }
 
       {
-        D2UnitStrc* pMonster = nullptr;
+        ::UNIT* pMonster = nullptr;
         if (pRecord->eUnitFlagsEx & 0x100) {
           pMonster = SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pRecord->nUnitGUID);
           if (pMonster) {
@@ -885,7 +885,7 @@ BOOL __fastcall CheckDeadMonsterAtCoords(::SGAMEDATA * pGame, ROOM * pRoom, int3
     }
 
     if (pTargetRoom) {
-      for (D2UnitStrc* pUnit = pTargetRoom->pUnitList; pUnit; pUnit = pUnit->ptRoomNext) {
+      for (::UNIT* pUnit = pTargetRoom->pUnitList; pUnit; pUnit = pUnit->ptRoomNext) {
         if (GetTypeInline(pUnit) == UNIT_MONSTER && UnitGetClass(pUnit) == nClassId && UnitIsDead(pUnit)) {
           return TRUE;
         }
@@ -944,7 +944,7 @@ void __fastcall RoomInit(::SGAMEDATA * pGame, ROOM * pRoom) {
         pNextRecord = pRecord->pNext;
         const int nAnimMode = pRecord->eAnimMode.ePlayerMode;
         const int nUnitType = pRecord->eUnitType;
-        D2UnitStrc* pUnit = nullptr;
+        ::UNIT* pUnit = nullptr;
         if (pRecord->eUnitFlagsEx & 0x100) {
             pUnit = SUnit::FindUnitFromTable(pGame, nUnitType, pRecord->nUnitGUID);
             if (pUnit) {
@@ -1043,7 +1043,7 @@ void __fastcall RoomInit(::SGAMEDATA * pGame, ROOM * pRoom) {
 // Server-side: snapshots a unit into the game's per-act inactive-unit list before it is removed from an active room (e.g. when a room/level is unloaded). Finds (or allocates+inserts, sorted by room X/Y coords) the D2InactiveUnitListStrc bucket for the unit's room, then serializes the unit. Items are delegated to sSerializeAndDeactivateItem; all other unit types get a freshly allocated D2InactiveUnitRecordStrc recording position, type, classId, anim mode, GUID, flags and game frame. Objects (type 2) additionally capture shrine timer state, chest spark/drop data, and a name-byte. Register args: pUnit@EAX, pGame@Stack[0x4] (see signature). No return.
 // @sourcefile .\UNIT\SUnitInactive.cpp
 // 1.14d mac: 00282b50
-static void __stdcall sSaveInactiveUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+static void __stdcall sSaveInactiveUnit(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     if (UnitGetType(pUnit) == UNIT_MONSTER) {
       sDeactivateMonster(pGame, pUnit);
       return;
@@ -1205,7 +1205,7 @@ void __fastcall RemoveInactiveUnitByTypeAndId(::SGAMEDATA * pGame, uint16_t nUni
 }
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_9(D2UnitStrc * p) {
+static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_9(::UNIT * p) {
     if (!p) {
         return 0;
     }
@@ -1214,7 +1214,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_9(D2UnitStrc * p) {
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
 // steer-ok: generated-form FlagBit getter
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_31(D2UnitStrc * p) {
+static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_31(::UNIT * p) {
     if (!p) {
         return 0;
     }
@@ -1222,10 +1222,10 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_31(D2UnitStrc * p) 
 }
 
 // Decides the fate of a dead or inactivating monster and either saves it as an inactive unit or frees it. Determines bShouldSave from many gates: whether the unit is truly dead (CheckForModeZeroDeath), the level's saveMonsters flag, the resurrect flag, a Kick-mode seeded RNG roll (advances and writes the room seed), passive-state presence, alignment==2, low node-table index (frees AI nodes and saves when alive), special class ids 0x16b/0x16c, monster-type bit 0x18, minion ownership (delegates dead pets to PetsHandleDeadPet), an eUnitFlags bit, and the monstats2 byRestore field (0 => don't save, 2 => force save). If a pet record resulted, marks UNITFLAGEX_HASBEENDELETED and conditionally saves then clears the room link and returns; otherwise conditionally saves and then frees the server unit. Server-side unit cleanup; custom register args (pUnit@ESI, pGame on stack).
-static void __stdcall sProcessDeadOrInactiveMonster(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+static void __stdcall sProcessDeadOrInactiveMonster(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     int nMonStatsExIdx;
     uint32_t dwMonTypeFlags;
-    D2UnitStrc* pOwnerUnit;
+    ::UNIT* pOwnerUnit;
     D2SeedStrc* pRoomSeed;
     uint8_t cMonStatsExField;
     uint32_t sNewSeed;
@@ -1324,7 +1324,7 @@ static void __stdcall sProcessDeadOrInactiveMonster(::SGAMEDATA * pGame, D2UnitS
 
 // Server-side inactive/dead unit processor. Dispatches by unit type: monsters go to sProcessDeadOrInactiveMonster; players in body state get saved and deleted; objects are conditionally saved based on Restore/RestoreVirgins txt flags and sparkly-chest state; items and warps are always saved. Fires UNITEVENTCALLBACK_ENDANIM timer trigger for players and objects, then frees non-item units via FreeServerUnit.
 // 1.14d mac: 002827dd
-void __fastcall SaveOrFreeUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall SaveOrFreeUnit(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2ObjectsTxt* pObjectTxt;
     BOOL eState;
     BOOL bUnused;

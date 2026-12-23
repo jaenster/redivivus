@@ -54,7 +54,7 @@ const int kBaalClone = 570;
 
 // A monster with its own dynamic path at tile (nX, nY), and monster data.
 struct TestMonster {
-    D2UnitStrc u;
+    UNIT u;
     D2DynamicPathStrc path;
     D2UnitDataMonsterStrc data;
 };
@@ -70,7 +70,7 @@ TestMonster * MakeMonster(int nClassId, int nX, int nY) {
     return t;
 }
 
-int32_t __fastcall ReturnZombie(D2UnitStrc *) {
+int32_t __fastcall ReturnZombie(UNIT *) {
     return kZombie1;
 }
 

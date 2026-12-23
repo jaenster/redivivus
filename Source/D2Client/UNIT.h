@@ -15,7 +15,7 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2UnitStrc;
+struct UNIT;
 typedef uint32_t eD2UnitFlags;
 
 namespace D2Client::UNIT {
@@ -23,7 +23,7 @@ namespace D2Client::UNIT {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-void __fastcall SetMonsterFlags(struct D2UnitStrc * pUnit, eD2UnitFlags neD2UnitFlags, BOOL bSet);
+void __fastcall SetMonsterFlags(struct UNIT * pUnit, eD2UnitFlags neD2UnitFlags, BOOL bSet);
 #endif // D2_MODULE_D2Client
 
 } // namespace D2Client::UNIT

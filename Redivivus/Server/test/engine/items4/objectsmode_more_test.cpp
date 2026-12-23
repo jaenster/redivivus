@@ -16,14 +16,14 @@ namespace Inv = D2Common::INVENTORY::Inventory;
 namespace OMode = D2Game::Objects::ObjectsMode;
 namespace SUnit = D2Game::UNIT::SUnit;
 
-bool InteractsWith(D2UnitStrc * pPlayer, eD2UnitType eType, uint32_t nGuid) {
+bool InteractsWith(UNIT * pPlayer, eD2UnitType eType, uint32_t nGuid) {
     eD2UnitType eHas = (eD2UnitType)0;
     uint32_t nHas = 0;
     return SUnit::GetInteractInfo(pPlayer, &eHas, &nHas) && eHas == eType && nHas == nGuid;
 }
 
 bool HasWarp(ROOM * pRoom) {
-    for (D2UnitStrc * p = pRoom ? pRoom->pUnitList : nullptr; p; p = p->ptRoomNext) {
+    for (UNIT * p = pRoom ? pRoom->pUnitList : nullptr; p; p = p->ptRoomNext) {
         if (UnitGetType(p) == UNIT_ROOMTILE) {
             return true;
         }
@@ -33,8 +33,8 @@ bool HasWarp(ROOM * pRoom) {
 
 // An identify scroll picked up to the cursor and put into the belt's first free box (scrolls are
 // beltable in itemtypes.txt but do not auto-belt) into belt box nSlot.
-D2UnitStrc * ScrollToBelt(D2UnitStrc * pPlayer, int nSlot) {
-    D2UnitStrc * pItem = d2game_items::GroundItem("isc");
+UNIT * ScrollToBelt(UNIT * pPlayer, int nSlot) {
+    UNIT * pItem = d2game_items::GroundItem("isc");
     if (!pItem) {
         return nullptr;
     }
@@ -60,7 +60,7 @@ TEST_CASE("items4: an obelisk opens for a player with a gem and closes on the se
     UnitScope tScope;
     const int nClass = d2game_objects::FirstWithOperateFn(17);
     REQUIRE(nClass >= 0);
-    D2UnitStrc * pObelisk = d2game_objects::SpawnObject(tPlayer.pUnit, nClass);
+    UNIT * pObelisk = d2game_objects::SpawnObject(tPlayer.pUnit, nClass);
     REQUIRE(pObelisk != nullptr);
     D2Common::Units::ChangeAnimMode(pObelisk, 0);
     REQUIRE(d2game_items::GiveItem(tPlayer.pUnit, "gcv", 0, 0, true) != nullptr);
@@ -85,7 +85,7 @@ TEST_CASE("items4: a portal object of class 0x179 sends the player to the level 
     EngineTest::WildernessScope tField(tPlayer, LEVEL_ColdPlains);
     REQUIRE(tField.Ok());
     UnitScope tScope;
-    D2UnitStrc * pPortal = d2game_objects::SpawnObject(tPlayer.pUnit, 0x179, 3, 3);
+    UNIT * pPortal = d2game_objects::SpawnObject(tPlayer.pUnit, 0x179, 3, 3);
     REQUIRE(pPortal != nullptr);
     pPortal->pUnitData.pUnitDataObject->nShrineId = LEVEL_BloodMoor;
     D2ObjectOperateFnArg tArg = OperateArg(tPlayer.pUnit, pPortal);
@@ -106,7 +106,7 @@ TEST_CASE("items4: an opened waygate takes the warp in its room or a neighbour, 
     UnitScope tScope;
     const int nClass = d2game_objects::FirstWithOperateFn(47);
     REQUIRE(nClass >= 0);
-    D2UnitStrc * pGate = d2game_objects::SpawnObject(tPlayer.pUnit, nClass, 3, 3);
+    UNIT * pGate = d2game_objects::SpawnObject(tPlayer.pUnit, nClass, 3, 3);
     REQUIRE(pGate != nullptr);
     D2Common::Units::ChangeAnimMode(pGate, 2);
     ROOM * pRoom = D2Common::Units::UnitGetRoom(pGate);
@@ -141,14 +141,14 @@ TEST_CASE("items4: the cube opened while busy ends an interaction with object 0x
     TestPlayer tPlayer(4, "I4CubeBusy");
     REQUIRE(tPlayer.Ok());
     UnitScope tScope;
-    D2UnitStrc * pCube = d2game_items::GiveItem(tPlayer.pUnit, "box", 0, 0, true);
+    UNIT * pCube = d2game_items::GiveItem(tPlayer.pUnit, "box", 0, 0, true);
     REQUIRE(pCube != nullptr);
     // PSpell07OpenCube (0x005bf0c0): busy (an interaction) with an object that is not class 0x10b ->
     // 0 and the interaction stays.
     const int nOther = d2game_objects::FirstWithOperateFn(1);
     REQUIRE(nOther >= 0);
     REQUIRE(nOther != 0x10b);
-    D2UnitStrc * pOther = d2game_objects::SpawnObject(tPlayer.pUnit, nOther, 3, 3);
+    UNIT * pOther = d2game_objects::SpawnObject(tPlayer.pUnit, nOther, 3, 3);
     REQUIRE(pOther != nullptr);
     SUnit::SetInteractInfo(tPlayer.pUnit, UNIT_OBJECT, pOther->dwId);
     CHECK(D2Game::SKILLS::SkillItem::PSpell07OpenCube(tPlayer.pGame, tPlayer.pUnit, pCube, nullptr, 0, 0, (eD2Skills)0) == 0);
@@ -161,7 +161,7 @@ TEST_CASE("items4: the cube opened while busy ends an interaction with object 0x
     CHECK(InteractsWith(tPlayer.pUnit, UNIT_OBJECT, 0x7ffffff0u));
     // Busy with object 0x10b: that interaction ends (SCMD trade 0x11), then the cube becomes the
     // interacted unit (UNIT_ITEM, its GUID) and trade 0x15 opens it; the answer is still 0.
-    D2UnitStrc * pInscriber = d2game_objects::SpawnObject(tPlayer.pUnit, 0x10b, -3, 3);
+    UNIT * pInscriber = d2game_objects::SpawnObject(tPlayer.pUnit, 0x10b, -3, 3);
     REQUIRE(pInscriber != nullptr);
     SUnit::ClearInteractInfo(tPlayer.pUnit);
     SUnit::SetInteractInfo(tPlayer.pUnit, UNIT_OBJECT, pInscriber->dwId);
@@ -174,10 +174,10 @@ TEST_CASE("items4: an identify scroll used from the belt identifies a pack item 
     ITEMS_TEST_REQUIRE_TOWN();
     TestPlayer tPlayer(4, "I4BeltIdent");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     const std::vector<uint32_t> aKeep = D2GamePlayersTest::UnitGuids(tPlayer.pGame, UNIT_ITEM);
-    D2UnitStrc * pOut = nullptr;
-    for (D2UnitStrc * p = Inv::GetFirstItem(pUnit->pInventory); p; p = Inv::GetNextItem(p)) {
+    UNIT * pOut = nullptr;
+    for (UNIT * p = Inv::GetFirstItem(pUnit->pInventory); p; p = Inv::GetNextItem(p)) {
         if (UnitGetMode(p) == eD2ItemAnimMode_ns::Belt) {
             pOut = p;
         }
@@ -188,19 +188,19 @@ TEST_CASE("items4: an identify scroll used from the belt identifies a pack item 
     d2game_items::FreeItem(pOut);
     // charstats.txt gives every class a starting isc in the pack; take it out so the belt scroll is
     // the one found.
-    for (D2UnitStrc * p = Inv::GetFirstItem(pUnit->pInventory); p;) {
-        D2UnitStrc * pNext = Inv::GetNextItem(p);
+    for (UNIT * p = Inv::GetFirstItem(pUnit->pInventory); p;) {
+        UNIT * pNext = Inv::GetNextItem(p);
         if (D2GamePlayer2Msg::ItemCode(p) == D2GamePlayer2Msg::ItemCode("isc")) {
             Inv::RemoveItem(pUnit->pInventory, p);
             d2game_items::FreeItem(p);
         }
         p = pNext;
     }
-    D2UnitStrc * pScroll = ScrollToBelt(pUnit, nSlot);
+    UNIT * pScroll = ScrollToBelt(pUnit, nSlot);
     REQUIRE(pScroll != nullptr);
     REQUIRE(UnitGetMode(pScroll) == eD2ItemAnimMode_ns::Belt);
     const uint32_t nScrollGuid = UnitGetId(pScroll);
-    D2UnitStrc * pCap = d2game_items::GiveItem(pUnit, "cap", 0, 0, true, QUALITY_MAGIC);
+    UNIT * pCap = d2game_items::GiveItem(pUnit, "cap", 0, 0, true, QUALITY_MAGIC);
     REQUIRE(pCap != nullptr);
     D2Common::ITEMS::Items::EditItemDataItemFlag(pCap, ITEMFLAG_IDENTIFIED, 0);
     REQUIRE_FALSE(D2Common::ITEMS::Items::CheckItemFlag(pCap, ITEMFLAG_IDENTIFIED, __LINE__, __FILE__));

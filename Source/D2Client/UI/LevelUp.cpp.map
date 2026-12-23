@@ -53,7 +53,7 @@
         "SetUIFlag"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2UIvarsSetType",
         "int32_t"
       ],

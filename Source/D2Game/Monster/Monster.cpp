@@ -33,7 +33,7 @@
 
 #ifndef RECON_FPTD_fpStatListExChangeCb
 #define RECON_FPTD_fpStatListExChangeCb
-typedef void (__fastcall *fpStatListExChangeCb)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pItemOwner, eD2Skills eSkill, int32_t nOldValue, int32_t nNewValue);
+typedef void (__fastcall *fpStatListExChangeCb)(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pItemOwner, eD2Skills eSkill, int32_t nOldValue, int32_t nNewValue);
 #endif
 
 uint32_t PlayerMultiplyer[9] = {
@@ -75,7 +75,7 @@ D2MonPropTxt * __fastcall GetMonPropTxtRecord(int32_t nClassId) {
 }
 
 // 1.14d mac: 001d6e83
-void __fastcall SetAiState(D2UnitStrc * pMonster, int nAiState) {
+void __fastcall SetAiState(::UNIT * pMonster, int nAiState) {
     if (!(pMonster && UnitGetType(pMonster) == UNIT_MONSTER && pMonster->pUnitData.pUnitDataMonster)) {
       return;
     }
@@ -83,7 +83,7 @@ void __fastcall SetAiState(D2UnitStrc * pMonster, int nAiState) {
     pMonster->pUnitData.pUnitDataMonster->nAiState = nAiState;
 }
 
-int __fastcall GetAiState(D2UnitStrc * pUnit) {
+int __fastcall GetAiState(::UNIT * pUnit) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : 0)) {
       return 1;
     }
@@ -92,7 +92,7 @@ int __fastcall GetAiState(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 001d6ec1
-void __fastcall SetLevelId(D2UnitStrc * pUnit, eD2LevelId eLevel) {
+void __fastcall SetLevelId(::UNIT * pUnit, eD2LevelId eLevel) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
       return;
     }
@@ -101,7 +101,7 @@ void __fastcall SetLevelId(D2UnitStrc * pUnit, eD2LevelId eLevel) {
 }
 
 // 1.14d mac: 001d6edf
-eD2LevelId __fastcall GetMonsterArea(D2UnitStrc * pUnit) {
+eD2LevelId __fastcall GetMonsterArea(::UNIT * pUnit) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : 0)) {
       return LEVEL_None;
     }
@@ -110,7 +110,7 @@ eD2LevelId __fastcall GetMonsterArea(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 001d6efc
-uint32_t __fastcall GetMonsterFlags(D2UnitStrc * pUnit, uint16_t eFlag) {
+uint32_t __fastcall GetMonsterFlags(::UNIT * pUnit, uint16_t eFlag) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : 0)) {
       return 0;
     }
@@ -119,7 +119,7 @@ uint32_t __fastcall GetMonsterFlags(D2UnitStrc * pUnit, uint16_t eFlag) {
 }
 
 // 1.14d mac: 001d6f24
-void __fastcall SetUnsetSummonerFlags(D2UnitStrc * pUnit, uint16_t nSummonerFlag, BOOL bSetUnset) {
+void __fastcall SetUnsetSummonerFlags(::UNIT * pUnit, uint16_t nSummonerFlag, BOOL bSetUnset) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER)) {
       return;
     }
@@ -138,7 +138,7 @@ void __fastcall SetUnsetSummonerFlags(D2UnitStrc * pUnit, uint16_t nSummonerFlag
 
 // @sourcefile .\MONSTER\Monster.cpp
 // 1.14d mac: 001d7a85
-void __fastcall SetVelocityAndTransition(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nTargetX, int32_t nTargetY, uint32_t dwUnused) {
+void __fastcall SetVelocityAndTransition(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nTargetX, int32_t nTargetY, uint32_t dwUnused) {
     D2MonStatsTxt* pMonStatsTxt;
     eD2MonsterAnimMode nUnitMode;
     D2ModeChangeStrc killData;
@@ -166,11 +166,11 @@ void __fastcall SetVelocityAndTransition(::SGAMEDATA * pGame, D2UnitStrc * pUnit
 
 // 1.14d mac: 001d7b2a
 void __fastcall FreeMonsters(::SGAMEDATA * pGame) {
-    D2UnitStrc* pNextUnit;
-    D2UnitStrc** ppBucket = pGame->pUnitList[1];
+    ::UNIT* pNextUnit;
+    ::UNIT** ppBucket = pGame->pUnitList[1];
     int nBucketCount = 0x80;
     do {
-      D2UnitStrc* pUnit;
+      ::UNIT* pUnit;
       pUnit = *ppBucket;
       while (pUnit) {
         pNextUnit = UNIT::SUnit::GetNextUnit(pUnit);
@@ -184,7 +184,7 @@ void __fastcall FreeMonsters(::SGAMEDATA * pGame) {
     } while (nBucketCount);
 }
 
-void __fastcall FreeAllResources(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall FreeAllResources(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     UNIT::SUnitDmg::FreeCombat(pGame, pUnit);
     D2MonStatsTxt* pMonStatsTxt = nullptr;
     if (pUnit) {
@@ -210,8 +210,8 @@ void __fastcall FreeAllResources(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     GAME::Event::FreeAllTimersForUnit(pGame, pUnit);
 }
 
-void __fastcall ClearTargetIfMatch(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTargetUnit) {
-    D2UnitStrc* pCurrentTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
+void __fastcall ClearTargetIfMatch(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pTargetUnit) {
+    ::UNIT* pCurrentTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
     if (pTargetUnit != pCurrentTarget) {
       return;
     }
@@ -229,7 +229,7 @@ static inline int dummy_ClampIndex(int nIndex) {
 }
 
 // 1.14d mac: 001d7c5e
-void __fastcall RescheduleThink(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall RescheduleThink(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
     if (!pUnit) {
       return;
@@ -263,7 +263,7 @@ void __fastcall RescheduleThink(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 001d7dcb
-void __fastcall RemoveAiAndRegenTimers(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall RemoveAiAndRegenTimers(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
     GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_STATREGEN, 0);
 }
@@ -297,7 +297,7 @@ int32_t __fastcall PlayerMultiplyer2(int32_t nPlayerCount) {
 }
 
 // Initialises a D2MonsterLevelDataStrc with player-count and difficulty multipliers for a monster. Queries the current player count (CountPlayers), computes PlayerMultiplyer/2/3, and reads MonsterSkillBonus from the DifficultyLevels txt. Skips scaling for boss/special-aligned monsters (Align != 0) and sets nPlayerMultiplyer3=1 for them instead.
-void __fastcall InitLevelDifficultyScaling(::SGAMEDATA * pGame, D2MonsterLevelDataStrc * pMonsterLevelData, ROOM * pRoom, D2UnitStrc * pUnit) {
+void __fastcall InitLevelDifficultyScaling(::SGAMEDATA * pGame, D2MonsterLevelDataStrc * pMonsterLevelData, ROOM * pRoom, ::UNIT * pUnit) {
     uint32_t nMultiplier;
     if (!pMonsterLevelData) {
       return;
@@ -339,7 +339,7 @@ void __fastcall InitLevelDifficultyScaling(::SGAMEDATA * pGame, D2MonsterLevelDa
 
 // The monster's component bytes, or null for a missing unit, a non-monster or no monster data.
 // codegen-chosen: forced-inline getter with its own null-unit test
-static D2_FORCEINLINE uint8_t * MonsterComponentsOrNull(D2UnitStrc * pUnit) {
+static D2_FORCEINLINE uint8_t * MonsterComponentsOrNull(::UNIT * pUnit) {
     if (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER) {
       return nullptr;
     }
@@ -352,7 +352,7 @@ static D2_FORCEINLINE uint8_t * MonsterComponentsOrNull(D2UnitStrc * pUnit) {
 
 // Randomises the 16 visual component slots of a monster unit. Two paths: if pMonRegionField is 0 or its byte[3] is 0, iterates all 16 component indices via GetComponentsData and seeds each slot by RNG (power-of-two fast-path uses bitmask; otherwise modulo). Writes results into pUnitData->szCharName+4. If pMonRegionField has a count in byte[3], uses RandomRandomNumberSelector to pick one appearance entry from the pMonRegionField table and writes it into pUnitData->sSeed/nPlayerGUID/nModSeed fields. No-ops on null unit or non-monster.
 // 1.14d mac: 001d7ef2
-void __fastcall RollComponentAppearance(D2MonsterRegionFieldStrc * pMonRegionField, D2UnitStrc * pUnit) {
+void __fastcall RollComponentAppearance(D2MonsterRegionFieldStrc * pMonRegionField, ::UNIT * pUnit) {
     if ((!pUnit ? NUM_UNITTYPE : UnitGetType(pUnit)) != UNIT_MONSTER) {
       return;
     }
@@ -375,7 +375,7 @@ void __fastcall RollComponentAppearance(D2MonsterRegionFieldStrc * pMonRegionFie
 }
 
 // 2022.01.09 - dzik
-BOOL __fastcall CheckComponents(D2UnitStrc * pUnit) {
+BOOL __fastcall CheckComponents(::UNIT * pUnit) {
     const uint8_t* pComponents;
     if (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER) {
       pComponents = nullptr;
@@ -402,7 +402,7 @@ BOOL __fastcall CheckComponents(D2UnitStrc * pUnit) {
 
 // Creates an item from a class-code entry (ppItemId) and equips it to a monster unit at the body location encoded in the entry. Allocates inventory if needed, sets ITEMFLAG_MONSTER, calls EquipItemToBodyLoc, and initialises durability to max. Frees the item unit if equipping fails.
 // 1.14d mac: 001d80c7
-void __fastcall CreateAndEquipItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2MonEquipEntryStrc * ppItemId, int32_t nItemLevel, eD2ItemQuality eQuality) {
+void __fastcall CreateAndEquipItem(::SGAMEDATA * pGame, ::UNIT * pUnit, D2MonEquipEntryStrc * ppItemId, int32_t nItemLevel, eD2ItemQuality eQuality) {
     bool bEquipSuccess;
     int32_t nItemClassId;
     int32_t nDurStatLayer;
@@ -419,7 +419,7 @@ void __fastcall CreateAndEquipItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Mo
       return;
     }
 
-    D2UnitStrc* pItemUnit = ITEMS::Items::Drop::CreateFromTemplate(pUnit, nItemClassId, pGame, 4, eQuality, 1, 1, nItemLevel, 0, 0, 0);
+    ::UNIT* pItemUnit = ITEMS::Items::Drop::CreateFromTemplate(pUnit, nItemClassId, pGame, 4, eQuality, 1, 1, nItemLevel, 0, 0, 0);
     if (!pItemUnit) {
       return;
     }
@@ -448,8 +448,8 @@ void __fastcall KillAllInLevel(::SGAMEDATA * pGame, int32_t nAltMonClassId, int3
     int32_t nMonAlignment;
     D2ModeChangeStrc killData;
     BOOL bUnitDead;
-    D2UnitStrc* pNextUnit;
-    D2UnitStrc* pUnit;
+    ::UNIT* pNextUnit;
+    ::UNIT* pUnit;
     ::SGAMEDATA* pGameSaved = pGame;
     int nTargetClassId = nAltMonClassId;
     eAct neAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
@@ -499,14 +499,14 @@ static D2_FORCEINLINE D2MonStats2Txt * MONSTER_GetMonStats2Txt(int nClassId) {
 }
 
 // MONSTER_GetUnitType: GetType as its callers inlined it: two returns, the value in a register of its own.
-static inline eD2UnitType MONSTER_GetUnitType(D2UnitStrc * pUnit) {
+static inline eD2UnitType MONSTER_GetUnitType(::UNIT * pUnit) {
     if (pUnit) {
         return UnitGetType(pUnit);
     }
     return (eD2UnitType)6;
 }
 
-static void __stdcall sInitStats(::SGAMEDATA * pGame, ROOM * pRoom, D2MonsterRegionFieldStrc * pMonRegionField, D2UnitStrc * pUnit) {
+static void __stdcall sInitStats(::SGAMEDATA * pGame, ROOM * pRoom, D2MonsterRegionFieldStrc * pMonRegionField, ::UNIT * pUnit) {
     if (!pUnit) {
       return;
     }
@@ -663,7 +663,7 @@ static void __stdcall sInitStats(::SGAMEDATA * pGame, ROOM * pRoom, D2MonsterReg
 
 // Completes monster unit initialization after allocation. Sets ISVALIDTARGET|TARGETABLE flags and GUID; clears the timer list; allocates and links AiGeneral, AiParam (MonsterNameStrc), and MonsterAI structs into D2UnitDataMonsterStrc; caches the MonStatsTxt pointer; calls InitializeSpawnCount and sInitStats to populate combat stats; attaches the correct AI function; records the room's level ID; and either initializes the animation frame (live monster) or calls FreeCombatAndChangeAnimMode for Death/Kick modes. Also attaches quest hooks via AttachToUnit.
 // 1.14d mac: 001d6f53
-void __fastcall FillDataMonster(::SGAMEDATA * pGame, ROOM * pRoom, D2UnitStrc * pUnit, int32_t dwUnitGUID) {
+void __fastcall FillDataMonster(::SGAMEDATA * pGame, ROOM * pRoom, ::UNIT * pUnit, int32_t dwUnitGUID) {
     D2MonStatsTxt* pMonStatsTxt;
     D2AiGeneralStrc* pAiGeneralInit;
     eD2MonsterAnimMode eAnimMode;
@@ -724,7 +724,7 @@ void __fastcall FillDataMonster(::SGAMEDATA * pGame, ROOM * pRoom, D2UnitStrc * 
 }
 
 // 1.14d mac: 001d8004
-BOOL __fastcall TransformMonsterClass(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nMonStatId, DWORD nUpdateFlags) {
+BOOL __fastcall TransformMonsterClass(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nMonStatId, DWORD nUpdateFlags) {
     if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_MONSTER) {
       D2MonStatsTxt* pMonStatsTxt;
       if (!(pMonStatsTxt = (int)nMonStatId >= 0 && (int)nMonStatId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatId : nullptr)) {

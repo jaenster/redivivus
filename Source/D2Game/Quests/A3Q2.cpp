@@ -31,7 +31,7 @@ namespace D2Game::Quests::QUESTS::A3Q2 {
 
 // PlayerNotifyKhalimsWill (Khalim's Will, QUEST_KhalimsWill=A3Q5; file mislabeled "a3q2"). Broadcast callback run per-player when quest enters RewardAwaits. If this player hasn't Completed it and didn't finish it in a previous game, pushes quest-update event 0x10 (Khalim's Will turn-in) to their client. Reads quest state only; no transitions.
 // 1.14d mac: 00234eca
-BOOL __fastcall PlayerNotifyKhalimsWill(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall PlayerNotifyKhalimsWill(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_KhalimsWill, QUESTSTATE_Completed);
@@ -81,7 +81,7 @@ void __fastcall NpcDeactivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     uint16_t nMessageIndex = pQuestArgs->sQuestArgs.sNpcMessage.nMessageIndex;
     short int nNPCNo = pQuestArgs->sQuestArgs.sNpcMessage.nNPCNo;
-    struct D2UnitStrc* t2_c5 = pQuestArgs->pPlayer;
+    struct UNIT* t2_c5 = pQuestArgs->pPlayer;
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(t2_c5);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
@@ -288,7 +288,7 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
 // OperateFuncUseStairDirect (Khalim's Will object op). Stair/teleport object operate fn: if the operating unit is walking, delegates to A2Q7::TakeStairs. No quest-state logic.
 // 1.14d mac: 0022df5f
 BOOL __fastcall OperateFuncUseStairDirect(D2ObjectOperateFnArg * pOperation) {
-    D2UnitStrc* pVictim = pOperation->sArg.pVictim;
+    ::UNIT* pVictim = pOperation->sArg.pVictim;
     if (pVictim && UnitGetMode(pVictim) == Walk) {
       A2Q6::TakeStairs(pOperation);
     }
@@ -335,13 +335,13 @@ BOOL __fastcall OperateFuncPullSewerLever(D2ObjectOperateFnArg * pOperation) {
 // A3Q2 updater for the Kurast sewer stairs object. If the stairs event flag is set, finds the stairs unit (GUID stored by InitFuncSewerStairs), syncs its update flag and schedules its operate event when it changed. Runs only from the sewer lever's timer event.
 // Registers: pQuestData in ECX; pMonster in EDX is passed by the caller but not read.
 // 1.14d mac: 0022e09f
-void __fastcall UpdateSewerStairsObject(D2QuestDataStrc * pQuestData, D2UnitStrc * pMonster) {
+void __fastcall UpdateSewerStairsObject(D2QuestDataStrc * pQuestData, ::UNIT * pMonster) {
     D2QuestDataA3Q2Strc* pA1Q2Data = pQuestData->pQuestSpecificData.pA3Q2;
     if (pA1Q2Data->bSewerStairsInitialized != '\x01') {
       return;
     }
 
-    D2UnitStrc* pUnit = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_OBJECT, pA1Q2Data->nSewerStairsGUID);
+    ::UNIT* pUnit = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_OBJECT, pA1Q2Data->nSewerStairsGUID);
     if (!pUnit) {
       pA1Q2Data->nSewerStairsUpdateMode = 2;
       return;
@@ -398,7 +398,7 @@ void __fastcall InitFuncSewerLever(D2ObjectInitFnArg * pInitArg) {
 
 // OnPlayerCubeKhalimsWill (Khalim's Will). Callback when a player has the assembled Khalim's Will (transmuting relics in the cube). Reads Completed (and RewardAwaits when not complete) and updates the quest GUID per-player counters tracking who has assembled the Will. State reads only; no SetQuestState.
 // 1.14d mac: 0022e1e8
-void __fastcall OnPlayerCubeKhalimsWill(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall OnPlayerCubeKhalimsWill(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_KhalimsWill, QUESTSTATE_Completed);
@@ -420,15 +420,15 @@ void __fastcall OnPlayerCubeKhalimsWill(::SGAMEDATA * pGame, D2UnitStrc * pUnit)
     pA3Q2Data->nCubedWillCount++;
 }
 
-BOOL __fastcall LacksKhalimsWill(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2UnitStrc* pQuestItem = ITEMS::Items::Drop::HasQuestItem(pGame, pUnit, 0x20326671);
+BOOL __fastcall LacksKhalimsWill(::SGAMEDATA * pGame, ::UNIT * pUnit) {
+    ::UNIT* pQuestItem = ITEMS::Items::Drop::HasQuestItem(pGame, pUnit, 0x20326671);
     return (uint32_t)!pQuestItem;
 }
 
 // CheckPlayerHasKhalimsEye (Khalim's Will). Per-player iterator predicate: if player lacks Khalim's Eye (0x20796571) and lacks the assembled Will (0x20326671), increments the quest GUID eye-needed counter. Used by the Eye relic portal drop to decide how many to spawn.
 // 1.14d mac: 0022e552
-BOOL __fastcall CheckPlayerHasKhalimsEye(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2UnitStrc* pQuestItem = ITEMS::Items::Drop::HasQuestItem(pGame, pUnit, 0x20796571);
+BOOL __fastcall CheckPlayerHasKhalimsEye(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
+    ::UNIT* pQuestItem = ITEMS::Items::Drop::HasQuestItem(pGame, pUnit, 0x20796571);
     if (!pQuestItem) {
       D2QuestDataStrc* pQuest;
       pQuestItem = ITEMS::Items::Drop::HasQuestItem(pGame, pUnit, 0x20326671);
@@ -445,8 +445,8 @@ BOOL __fastcall CheckPlayerHasKhalimsEye(::SGAMEDATA * pGame, D2UnitStrc * pUnit
 
 // CheckPlayerHasKhalimsBrain (Khalim's Will). Per-player iterator predicate: if player lacks Khalim's Brain (0x20726271) and lacks the assembled Will (0x20326671), increments the quest GUID counter. Drives how many Brain relics the portal chest drops.
 // 1.14d mac: 0022e6f7
-BOOL __fastcall CheckPlayerHasKhalimsBrain(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2UnitStrc* pQuestItem = ITEMS::Items::Drop::HasQuestItem(pGame, pUnit, 0x20726271);
+BOOL __fastcall CheckPlayerHasKhalimsBrain(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
+    ::UNIT* pQuestItem = ITEMS::Items::Drop::HasQuestItem(pGame, pUnit, 0x20726271);
     if (!pQuestItem) {
       D2QuestDataStrc* pQuest;
       pQuestItem = ITEMS::Items::Drop::HasQuestItem(pGame, pUnit, 0x20326671);
@@ -463,8 +463,8 @@ BOOL __fastcall CheckPlayerHasKhalimsBrain(::SGAMEDATA * pGame, D2UnitStrc * pUn
 
 // CheckPlayerHasKhalimsHeart (Khalim's Will). Per-player iterator predicate: if player lacks Khalim's Heart (0x20726871) and lacks the assembled Will (0x20326671), increments the quest GUID counter. Drives how many Heart relics the portal chest drops.
 // 1.14d mac: 0022e3ad
-BOOL __fastcall CheckPlayerHasKhalimsHeart(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2UnitStrc* pQuestItem = ITEMS::Items::Drop::HasQuestItem(pGame, pUnit, 0x20726871);
+BOOL __fastcall CheckPlayerHasKhalimsHeart(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
+    ::UNIT* pQuestItem = ITEMS::Items::Drop::HasQuestItem(pGame, pUnit, 0x20726871);
     if (!pQuestItem) {
       D2QuestDataStrc* pQuest;
       pQuestItem = ITEMS::Items::Drop::HasQuestItem(pGame, pUnit, 0x20326671);
@@ -482,7 +482,7 @@ BOOL __fastcall CheckPlayerHasKhalimsHeart(::SGAMEDATA * pGame, D2UnitStrc * pUn
 // Operate handler (OperateFn57) for a Khalim's Will relic super-chest/portal. On activation: spawns 0–4 seeded gold piles, sets dwDropItemCode to Khalim's Heart (0x20726871), counts players still missing the Heart via CheckPlayerHasKhalimsHeart, drops that many reward items, then rolls normal chest drops. No QuestRecord state transitions.
 // 1.14d mac: 0022e269
 BOOL __fastcall OperateFuncKhalimsRelicPortalDrop1(D2ObjectOperateFnArg * pOperation) {
-    D2UnitStrc* pDroppedUnit;
+    ::UNIT* pDroppedUnit;
     int32_t nDropResult;
     BOOL nGoldPiles = OpenQuestChest(pOperation);
     if (!nGoldPiles) {
@@ -527,7 +527,7 @@ BOOL __fastcall OperateFuncKhalimsRelicPortalDrop1(D2ObjectOperateFnArg * pOpera
 // Operate handler (OperateFn58) for a Khalim's Will relic super-chest/portal. Same flow as Drop1 but drops Khalim's Eye (0x20796571), counting eligible players via CheckPlayerHasKhalimsEye. No QuestRecord state transitions.
 // 1.14d mac: 0022e40e
 BOOL __fastcall OperateFuncKhalimsRelicPortalDrop2(D2ObjectOperateFnArg * pOperation) {
-    D2UnitStrc* pDroppedUnit;
+    ::UNIT* pDroppedUnit;
     int32_t nDropResult;
     BOOL nGoldPiles = OpenQuestChest(pOperation);
     if (!nGoldPiles) {
@@ -572,7 +572,7 @@ BOOL __fastcall OperateFuncKhalimsRelicPortalDrop2(D2ObjectOperateFnArg * pOpera
 // Operate handler (OperateFn59) for a Khalim's Will relic super-chest/portal. Same flow as Drop1 but drops Khalim's Brain (0x20726271), counting eligible players via CheckPlayerHasKhalimsBrain. No QuestRecord state transitions.
 // 1.14d mac: 0022e5b3
 BOOL __fastcall OperateFuncKhalimsRelicPortalDrop3(D2ObjectOperateFnArg * pOperation) {
-    D2UnitStrc* pDroppedUnit;
+    ::UNIT* pDroppedUnit;
     int32_t nDropResult;
     BOOL nGoldPiles = OpenQuestChest(pOperation);
     if (!nGoldPiles) {
@@ -628,9 +628,9 @@ void __fastcall UpdateOrbCount(::SGAMEDATA * pGame, int nCountDelta) {
 
 // A3Q2 (Khalim's Will) active-dialog filter for Meshif (NPC 0xf5). Returns true if Meshif should offer quest dialog: checks if any Khalim body-part item (eye/brain/heart/flail/assembled flail) is held and the corresponding step-flag has not yet been set, or if all 4 parts are held without Step0x05. Also returns true if quest is in progress (nStateFlag!=0) and Step0x02 is unset. Returns false for all other NPCs.
 // 1.14d mac: 0022d1c7
-bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
+bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, ::UNIT * pUnitEx) {
     BOOL bQuestState;
-    D2UnitStrc* pQuestItem;
+    ::UNIT* pQuestItem;
     int nItemCount;
     if (nTargetClassId == 0xf5) {
       bool bTempleNotDone;
@@ -797,7 +797,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
 
 // A3Q2 (Khalim's Will) quest status-string selector. Writes a status code byte into *nUnknown based on which Khalim body-part items the player carries (eye/brain/heart/flail) and relevant quest-record step states; codes 1–7 map to UI status strings. Returns true once Act3 is reachable (AbleGoToAct3 Completed); always returns true thereafter.
 // 1.14d mac: 0022d4c6
-bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
+bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
     *pbyStatusCode = '\0';
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_AbleGoToAct3, QUESTSTATE_Completed);
     if (!bQuestState) {

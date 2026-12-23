@@ -33,35 +33,35 @@ int nTxtCubeMainSize = 0; D2_GLOBAL_GUARD(nTxtCubeMainSize, "D2Common::Txt::Cube
 
 namespace D2Common::Txt::Cube {
 
-void __fastcall FieldTblsFreePlayerData(D2UnitStrc * pUnit) {
+void __fastcall FieldTblsFreePlayerData(UNIT * pUnit) {
 
 }
 
-void __fastcall FieldTblsFreePlayerData2(D2UnitStrc * pUnit) {
+void __fastcall FieldTblsFreePlayerData2(UNIT * pUnit) {
 
 }
 
-void __fastcall FieldTblsFreePlayerData3(D2UnitStrc * pUnit) {
+void __fastcall FieldTblsFreePlayerData3(UNIT * pUnit) {
 
 }
 
-void __fastcall FieldTblsFreePlayerData4(D2UnitStrc * pUnit) {
+void __fastcall FieldTblsFreePlayerData4(UNIT * pUnit) {
 
 }
 
-void __fastcall FieldTblsFreePlayerData5(D2UnitStrc * pUnit) {
+void __fastcall FieldTblsFreePlayerData5(UNIT * pUnit) {
 
 }
 
-void __fastcall FieldTblsFreePlayerData6(D2UnitStrc * pUnit) {
+void __fastcall FieldTblsFreePlayerData6(UNIT * pUnit) {
 
 }
 
-void __fastcall FieldTblsFreePlayerData7(D2UnitStrc * pUnit) {
+void __fastcall FieldTblsFreePlayerData7(UNIT * pUnit) {
 
 }
 
-void __stdcall FieldTblsAllocPlayerData(D2UnitStrc * dwUnused) {
+void __stdcall FieldTblsAllocPlayerData(UNIT * dwUnused) {
 
 }
 
@@ -686,22 +686,22 @@ int32_t __stdcall GetRecipeCount() {
     return nTxtCubeMainSize;
 }
 
-void __stdcall Unknown1(D2UnitStrc * pUnit, uint32_t dwUnused) {
+void __stdcall Unknown1(UNIT * pUnit, uint32_t dwUnused) {
 
 }
 
 // 1.14d mac: 0017bef2 D2Common::Txt::Cube::DebugTraceHitRoll
-void __stdcall DebugTraceHitRoll(D2UnitStrc * pUnit, uint32_t dwUnused) {
+void __stdcall DebugTraceHitRoll(UNIT * pUnit, uint32_t dwUnused) {
 
 }
 
 // 1.14d mac: 0017bef7
-void __stdcall FieldTblsAllocPlayerData2(D2UnitStrc * dwUnused) {
+void __stdcall FieldTblsAllocPlayerData2(UNIT * dwUnused) {
 
 }
 
 // 1.14d mac: 0017befc
-void __fastcall FieldTblsFreePlayerData8(D2UnitStrc * pUnit) {
+void __fastcall FieldTblsFreePlayerData8(UNIT * pUnit) {
 
 }
 

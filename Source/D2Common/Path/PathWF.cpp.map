@@ -123,7 +123,7 @@
         "D2DrlgPathScannerStrc",
         "D2PathTypeArg",
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint16_t"
       ],
@@ -304,7 +304,7 @@
         "D2PathPointStrc",
         "D2PathTypeArg",
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],

@@ -666,7 +666,7 @@
       "usedTypes": [
         "D2GfxDataStrc",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "DC6",
         "int32_t",
         "uint32_t"
@@ -869,7 +869,7 @@
       "usedTypes": [
         "D2GameViewStrc",
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "eD2LevelId",
         "int32_t",
         "uint32_t"
@@ -900,7 +900,7 @@
         "RollBetweenMinAndMax"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "398dbd76",

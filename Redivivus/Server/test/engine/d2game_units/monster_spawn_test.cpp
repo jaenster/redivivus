@@ -57,7 +57,7 @@ Expected ExpectedStats(int nClass) {
     return t;
 }
 
-D2UnitStrc * Spawn(int nClass, int nDx = 0, int nDy = 0) {
+UNIT * Spawn(int nClass, int nDx = 0, int nDy = 0) {
     World * pWorld = GetWorld();
     return D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pWorld->pRoom, nClass, pWorld->nX + nDx, pWorld->nY + nDy, 1);
 }
@@ -68,7 +68,7 @@ TEST_CASE("units: skeleton1 spawns with the normal stats monstats.txt and monlvl
     UNITS_TEST_REQUIRE_WORLD();
     UnitScope tScope;
     ResetSeed(1);
-    D2UnitStrc * pUnit = Spawn(0);
+    UNIT * pUnit = Spawn(0);
     REQUIRE(pUnit != nullptr);
     // monstats.txt skeleton1: Level 2, minHP 86, maxHP 129, AC 84, Exp 86, ResDm..ResPo 0.
     // monlvl.txt level 2: HP 9, AC 12, XP 40 (equal to the L- columns at this level).
@@ -89,7 +89,7 @@ TEST_CASE("units: Andariel spawns with her fixed monstats.txt hit points") {
     UNITS_TEST_REQUIRE_WORLD();
     UnitScope tScope;
     ResetSeed(2);
-    D2UnitStrc * pUnit = Spawn(156);
+    UNIT * pUnit = Spawn(156);
     REQUIRE(pUnit != nullptr);
     // monstats.txt andariel: Level 12, minHP = maxHP = 2562, AC 84, Exp 916; monlvl.txt level 12:
     // HP 40, AC 72, XP 140 (the L- columns equal), so her hit points are fixed at 2562 * 40 / 100.
@@ -111,7 +111,7 @@ TEST_CASE("units: every monstats row spawns findable, in the Blood Moor, with it
         }
         UnitScope tScope;
         ResetSeed(0x1000 + nClass);
-        D2UnitStrc * pUnit = Spawn(nClass);
+        UNIT * pUnit = Spawn(nClass);
         if (!pUnit) {
             continue;
         }
@@ -152,8 +152,8 @@ TEST_CASE("units: a monster's GUIDs count up and its seed differs from the next 
     UNITS_TEST_REQUIRE_WORLD();
     UnitScope tScope;
     ResetSeed(3);
-    D2UnitStrc * pA = Spawn(0);
-    D2UnitStrc * pB = Spawn(0, 2, 0);
+    UNIT * pA = Spawn(0);
+    UNIT * pB = Spawn(0, 2, 0);
     REQUIRE(pA != nullptr);
     REQUIRE(pB != nullptr);
     // IncrementUnitGUIDCounter hands out the next GUID of the type's counter.

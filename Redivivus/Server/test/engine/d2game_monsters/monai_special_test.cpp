@@ -39,7 +39,7 @@ const AI_Main kSpecialThink[18] = {
     &AI::ThinkSpecialDimVision,
 };
 
-D2UnitStrc * FindMonsterOrNull(uint32_t nGuid) {
+UNIT * FindMonsterOrNull(uint32_t nGuid) {
     return D2Game::UNIT::SUnit::FindUnitFromTable(GetWorld()->pGame, UNIT_MONSTER, nGuid);
 }
 
@@ -58,7 +58,7 @@ TEST_CASE("monai: each special AI state installs its table think and runs") {
             REQUIRE(tArena.Ok());
             ResetSeed(0xa000 + nState * 16 + nClass);
             const POINT tAt = Coords(tArena.Player());
-            D2UnitStrc * pMon = D2Game::Monsters::Spawn::SpawnMonster(GetWorld()->pGame, D2Common::Units::UnitGetRoom(tArena.Player()), nClass, tAt.x + 3, tAt.y, 1);
+            UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(GetWorld()->pGame, D2Common::Units::UnitGetRoom(tArena.Player()), nClass, tAt.x + 3, tAt.y, 1);
             REQUIRE(pMon != nullptr);
             const uint32_t nGuid = pMon->dwId;
             D2AiGeneralStrc * pAi = D2Game::Ai::AiGeneral::GetAiGeneralFromUnitInline(pMon);
@@ -84,7 +84,7 @@ TEST_CASE("monai: each special AI state installs its table think and runs") {
             }
             for (int i = 0; i < 120; i++) {
                 tArena.Run(1);
-                D2UnitStrc * p = FindMonsterOrNull(nGuid);
+                UNIT * p = FindMonsterOrNull(nGuid);
                 if (!p) {
                     break;
                 }

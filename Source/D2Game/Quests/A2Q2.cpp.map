@@ -23,7 +23,7 @@
         "IteratePlayerOrMonsterUnits"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2LevelId"
       ],
@@ -82,7 +82,7 @@
         "GetQuestState"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "2442fd7e",
@@ -113,7 +113,7 @@
         "SendQuestUpdateToPlayer"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "0f8c0c6a",
@@ -147,7 +147,7 @@
       "usedTypes": [
         "D2QuestDataStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint8_t"
       ],
@@ -185,7 +185,7 @@
       "usedTypes": [
         "D2BitBufferStrc",
         "D2QuestDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "7431bf83",
@@ -231,7 +231,7 @@
       "usedTypes": [
         "D2QuestDataStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -271,7 +271,7 @@
       "usedTypes": [
         "D2QuestDataStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -308,7 +308,7 @@
       ],
       "usedTypes": [
         "D2QuestDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -610,7 +610,7 @@
         "HasQuestItem"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "307d015a",
@@ -685,7 +685,7 @@
         "D2QuestDataA2Q2Strc",
         "D2QuestDataStrc",
         "D2SeedStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "02ec5214",
       "paramStorage": [
@@ -720,7 +720,7 @@
         "D2QuestDataA2Q2Strc",
         "D2QuestDataStrc",
         "D2SeedStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "5408f7d7",
       "paramStorage": [
@@ -859,7 +859,7 @@
         "D2QuestDataA2Q2Strc",
         "D2QuestDataStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -895,7 +895,7 @@
         "D2BitBufferStrc",
         "D2QuestDataA2Q2Strc",
         "D2QuestDataStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "e6c5ffda",
       "paramStorage": [
@@ -944,7 +944,7 @@
         "D2QuestDataA2Q2Strc",
         "D2QuestDataStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "a631a063",
@@ -978,7 +978,7 @@
         "D2QuestArgStrc",
         "D2QuestDataA2Q2Strc",
         "D2QuestDataStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "b9cd52e0",
       "paramStorage": [

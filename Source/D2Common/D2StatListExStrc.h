@@ -17,7 +17,7 @@
 
 // Forward declarations
 struct D2PoolManagerStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct SGAMEDATA;
 typedef uint32_t eD2Skills;
 typedef uint32_t eD2States;
@@ -25,11 +25,11 @@ typedef uint32_t eD2UnitType;
 struct D2StatListExStrc;
 #ifndef RECON_FPTD_PFN_StatExpireCallback
 #define RECON_FPTD_PFN_StatExpireCallback
-typedef void (__fastcall *PFN_StatExpireCallback)(struct D2UnitStrc * pUnit, eD2States eState, struct D2StatListExStrc * pStatList);
+typedef void (__fastcall *PFN_StatExpireCallback)(struct UNIT * pUnit, eD2States eState, struct D2StatListExStrc * pStatList);
 #endif
 #ifndef RECON_FPTD_fpStatListExChangeCb
 #define RECON_FPTD_fpStatListExChangeCb
-typedef void (__fastcall *fpStatListExChangeCb)(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItemOwner, eD2Skills eSkill, int32_t nOldValue, int32_t nNewValue);
+typedef void (__fastcall *fpStatListExChangeCb)(::SGAMEDATA * pGame, struct UNIT * pUnit, struct UNIT * pItemOwner, eD2Skills eSkill, int32_t nOldValue, int32_t nNewValue);
 #endif
 
 struct D2StatListExStrc;
@@ -48,7 +48,7 @@ struct D2ChangedStatArrayStrc {
 #define D2_DEFINED_D2StatListStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2StatListStrc {
     /* 0x00 */ struct D2PoolManagerStrc * pMemory; // Memory pool for allocations
-    /* 0x04 */ struct D2UnitStrc * pUnitAttached; // Unit this stat list is attached to (the owner's unit)
+    /* 0x04 */ struct UNIT * pUnitAttached; // Unit this stat list is attached to (the owner's unit)
     /* 0x08 */ eD2UnitType eOwnerType; // Unit type of the stat list creator
     /* 0x0C */ int nOwnerGUID; // GUID of the stat list creator
     /* 0x10 */ int nFlags; // eD2StatListFlags bitmask
@@ -60,7 +60,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2StatListStrc {
     /* 0x2C */ struct D2StatListExStrc * pPrevLink; // Previous stat list in linked chain (used for iteration)
     /* 0x30 */ struct D2StatListExStrc * pNextLink; // Next stat list in linked chain
     /* 0x34 */ struct D2StatListExStrc * pParent; // Parent stat list (the unit's main D2StatListExStrc)
-    /* 0x38 */ void (__fastcall *fpExpire)(struct D2UnitStrc *, eD2States, struct D2StatListExStrc *); // Callback when stat list expires/is removed, fn(struct D2StatListExStrc*)
+    /* 0x38 */ void (__fastcall *fpExpire)(struct UNIT *, eD2States, struct D2StatListExStrc *); // Callback when stat list expires/is removed, fn(struct D2StatListExStrc*)
 }; D2_PACKED_END
 
 #endif // D2_DEFINED_D2StatListStrc
@@ -70,11 +70,11 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2StatListExStrc {
     /* 0x00 */ D2StatListStrc sStatList; // Base stat list (60 bytes) - contains base stats, links, flags
     /* 0x3C */ struct D2StatListExStrc * pActiveHead; // Head of active child stat list chain (items, buffs)
     /* 0x40 */ struct D2StatListExStrc * pInactiveHead; // Head of inactive/disabled child stat list chain (flag 0x2000)
-    /* 0x44 */ struct D2UnitStrc * pOwner; // The unit that owns this stat list
+    /* 0x44 */ struct UNIT * pOwner; // The unit that owns this stat list
     /* 0x48 */ D2StatInfoStrc sFullStats; // Combined/full stat array (base + all child contributions)
     /* 0x50 */ D2ChangedStatArrayStrc sChangedStats; // Array of changed packed stat IDs for network sync (4 bytes each)
     /* 0x58 */ int * pStateFlags; // Dynamic bitfield array: [0..N-1]=active states, [N..2N-1]=changed states
-    /* 0x5C */ void (__fastcall *fpCallback)(::SGAMEDATA *, struct D2UnitStrc *, struct D2UnitStrc *, eD2Skills, int32_t, int32_t); // Stat-change callback installed by AllocStatListEx. The only value ever stored in 1.14d is D2Game::ITEMS::ItemMode::StatsListExFuncCallback @0055b800 (__fastcall: ECX=pGame, EDX=pUnit, then pItemOwner/eSkill/fOld/fNew on the stack), written from sInitPlayer and the monster alloc path. No indirect call through this field exists in 1.14d Game.exe.
+    /* 0x5C */ void (__fastcall *fpCallback)(::SGAMEDATA *, struct UNIT *, struct UNIT *, eD2Skills, int32_t, int32_t); // Stat-change callback installed by AllocStatListEx. The only value ever stored in 1.14d is D2Game::ITEMS::ItemMode::StatsListExFuncCallback @0055b800 (__fastcall: ECX=pGame, EDX=pUnit, then pItemOwner/eSkill/fOld/fNew on the stack), written from sInitPlayer and the monster alloc path. No indirect call through this field exists in 1.14d Game.exe.
     /* 0x60 */ struct SGAMEDATA * pGame; // Game context pointer
 }; D2_PACKED_END
 

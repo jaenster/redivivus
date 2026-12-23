@@ -275,7 +275,7 @@ TEST_CASE("quests: A5Q3 Malah's scroll frees Anya and both rewards complete the 
     pBlock->bFrozenAnyaSpawning = 0;
     A5Q3::SpawnFrozenAnya(pGame, p->pUnit);
     CHECK(pBlock->bFrozenAnyaSpawning == 1);
-    D2UnitStrc * pIce = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, pBlock->nFrozenAnyaObjectGUID);
+    UNIT * pIce = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, pBlock->nFrozenAnyaObjectGUID);
     REQUIRE(pIce != nullptr);
     CHECK(UnitGetClass(pIce) == 0x22e);
 
@@ -317,7 +317,7 @@ TEST_CASE("quests: A5Q3 Malah's scroll frees Anya and both rewards complete the 
     CHECK(pBlock->nTransformStep == 2);
     CHECK(pBlock->bAnyaTransformed == 1);
     CHECK(pBlock->bTransformComplete == 0);
-    D2UnitStrc * pThawed = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pBlock->nAnyaMonsterGUID);
+    UNIT * pThawed = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pBlock->nAnyaMonsterGUID);
     REQUIRE(pThawed != nullptr);
     CHECK(UnitGetClass(pThawed) == kFrozenAnya);
     // Done: a third call does nothing.
@@ -350,7 +350,7 @@ TEST_CASE("quests: A5Q3 Malah's scroll frees Anya and both rewards complete the 
     const std::vector<uint32_t> aItems = D2GamePlayersTest::UnitGuids(pGame, UNIT_ITEM);
     D2QuestArgStrc tWeapon = NpcMessage(pGame, p->pUnit, tAnya.Get(), kAnya, 0x4ea8);
     A5Q3::ScrollMessageCallback(pQuest, &tWeapon);
-    std::vector<D2UnitStrc *> aNew = NewUnits(pGame, UNIT_ITEM, aItems);
+    std::vector<UNIT *> aNew = NewUnits(pGame, UNIT_ITEM, aItems);
     REQUIRE(aNew.size() == 1);
     const uint32_t nCode = (uint32_t)D2Common::DATATBLS::ItemTbls::ItemsGetLine(UnitGetClass(aNew[0]))->dwCode;
     CHECK((nCode == Code("ba1 ") || nCode == Code("ba2 ") || nCode == Code("ba3 ") || nCode == Code("ba4 ") || nCode == Code("ba5 ")));

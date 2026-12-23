@@ -36,7 +36,7 @@ struct D2NpcMenuOptions;
 struct D2RosterStrc;
 struct D2UIFlagInitStrc;
 struct D2UIMouseMsgStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct D2WaypointStrc;
 struct DC6;
 struct EditBoxWrapper;
@@ -129,7 +129,7 @@ namespace D2Client::UI::Inv {
 extern uint32_t nScreenMode;
 } // namespace D2Client::UI::Inv
 namespace D2Client::UNIT::CUnit {
-extern D2UnitStrc * pPlayerUnit;
+extern ::UNIT * pPlayerUnit;
 } // namespace D2Client::UNIT::CUnit
 namespace D2Client::Waypoint {
 extern D2WaypointStrc * pWaypoint;
@@ -288,7 +288,7 @@ namespace D2Client::UI::ListBox::ListBoxWrapper {
 extern void * vftable[16];
 } // namespace D2Client::UI::ListBox::ListBoxWrapper
 namespace D2Client::UI::npcmenu {
-extern D2UnitStrc * gnMonsterSpecialType;
+extern ::UNIT * gnMonsterSpecialType;
 extern uint32_t gnNpcMenuMercHireCost1;
 extern uint32_t gnNpcMenuMercHireCost2;
 extern uint8_t gbNpcMenuTransactionPending;
@@ -350,8 +350,8 @@ extern uint32_t gnCursorItemUnitId;
 extern uint32_t gnTextSystemInitFlag;
 } // namespace D2Client::UI::UseItem
 namespace D2Client::UNIT::CUnit {
-extern D2UnitStrc * ClientSideUnitHashTables[6][128];
-extern D2UnitStrc * ServerSideUnitHashTables[6][128];
+extern ::UNIT * ClientSideUnitHashTables[6][128];
+extern ::UNIT * ServerSideUnitHashTables[6][128];
 extern uint32_t nNextGUID;
 } // namespace D2Client::UNIT::CUnit
 namespace D2Client::UNIT::Monster {

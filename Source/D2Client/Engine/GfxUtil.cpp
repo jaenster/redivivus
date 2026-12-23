@@ -225,7 +225,7 @@ static void sPadTokenString(char * szText1, char * szText2) {
     szText2[3] = ' ';
 }
 
-uint8_t __fastcall GetCompositePaletteIndex(D2UnitStrc * pUnit, uint8_t byComponent) {
+uint8_t __fastcall GetCompositePaletteIndex(::UNIT * pUnit, uint8_t byComponent) {
     if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && byComponent < 0x10 && pUnit->pUnitData.pUnitDataMonster) {
       return pUnit->pUnitData.pUnitDataMonster->Components[byComponent];
     }
@@ -306,7 +306,7 @@ void __stdcall InitModeTokens() {
     } while (nId < sizeof(gArmTypeTokens) / sizeof(gArmTypeTokens[0]));
 }
 
-static void __stdcall sSetMissileCelFile(D2GfxDataStrc * pGfxData, D2UnitStrc * pMissile) {
+static void __stdcall sSetMissileCelFile(D2GfxDataStrc * pGfxData, ::UNIT * pMissile) {
     int nMissileTxtIdx;
     D2MissilesTxt* pMissilesTxt = pMissile && (nMissileTxtIdx = UnitGetClass(pMissile)) >= 0 && nMissileTxtIdx < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nMissileTxtIdx : nullptr;
     if (!pMissilesTxt) {
@@ -363,9 +363,9 @@ void __fastcall FreeGfxNodeList(D2GfxUtilNodeStrc * * ppListHead, int * pnBytesA
     *ppListHead = 0;
 }
 
-// NOTE: Register param types inferred (medium confidence): pUnitStrc (ECX): D2UnitStrc *, eUnitType (EDX): eD2UnitType
+// NOTE: Register param types inferred (medium confidence): pUnitStrc (ECX): UNIT *, eUnitType (EDX): eD2UnitType
 // 1.14d mac: 00069d8c
-int32_t __fastcall GetUnitToken(D2UnitStrc * pUnitStrc, eD2UnitType eUnitType, int nId) {
+int32_t __fastcall GetUnitToken(::UNIT * pUnitStrc, eD2UnitType eUnitType, int nId) {
     D2ObjTypeTxt* pTokenLine;
     switch (eUnitType) {
       case UNIT_PLAYER:
@@ -400,8 +400,8 @@ int32_t __fastcall GetUnitToken(D2UnitStrc * pUnitStrc, eD2UnitType eUnitType, i
     return *(int32_t*)pTokenLine->token;
 }
 
-// Register params: pUnitStrc (ECX): D2UnitStrc *, pnMode (EDX): uint32_t *
-void __fastcall NormalizeItemMode(D2UnitStrc * pUnitStrc, uint32_t * pnMode) {
+// Register params: pUnitStrc (ECX): UNIT *, pnMode (EDX): uint32_t *
+void __fastcall NormalizeItemMode(::UNIT * pUnitStrc, uint32_t * pnMode) {
     switch (*pnMode) {
       case 0:
 
@@ -421,16 +421,16 @@ void __fastcall NormalizeItemMode(D2UnitStrc * pUnitStrc, uint32_t * pnMode) {
     }
 }
 
-// NOTE: Register param types inferred (medium confidence): pUnitStrc (ECX): D2UnitStrc *, pInventory (EDX): D2InventoryStrc *
+// NOTE: Register param types inferred (medium confidence): pUnitStrc (ECX): UNIT *, pInventory (EDX): D2InventoryStrc *
 // 1.14d mac: 00069e0d
-void __fastcall GetArmorAppearanceFromTorso(D2UnitStrc * pUnitStrc, D2InventoryStrc * pInventory, BOOL bCheckBroken, uint8_t * pOutAppearance) {
+void __fastcall GetArmorAppearanceFromTorso(::UNIT * pUnitStrc, D2InventoryStrc * pInventory, BOOL bCheckBroken, uint8_t * pOutAppearance) {
     BOOL bNotBrokenNotDisabled;
     uint32_t nItemClassId;
     if (!pInventory) {
       return;
     }
 
-    D2UnitStrc* pTorsoItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 3);
+    ::UNIT* pTorsoItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 3);
     if (!bCheckBroken && (bNotBrokenNotDisabled = D2Common::ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pTorsoItem) , bNotBrokenNotDisabled != 0)) {
       D2ItemsTxt* pItemsTxt;
       if (!pTorsoItem) {
@@ -478,7 +478,7 @@ uint32_t __fastcall IsDC6BlockOnScreen(DC6Block * pDC6Block, int32_t nDrawX, int
 }
 
 // @sourcefile .\ENGINE\GfxUtil.cpp
-static void sSetItemGfxFile(D2GfxDataStrc * pGfxData, D2UnitStrc * pUnit) {
+static void sSetItemGfxFile(D2GfxDataStrc * pGfxData, ::UNIT * pUnit) {
     int nItemFileIndex;
     D2UniqueItemsTxt* pUniqueItemsTxtFlippy;
     D2SetItemsTxt* pSetItemsTxtFlippy;
@@ -593,16 +593,16 @@ static int32_t sGetOverlayNumDirections(int32_t nOverlayId) {
 }
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_3(D2UnitStrc * p) {
+static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_3(::UNIT * p) {
     if (!p) {
         return 0;
     }
     return p->eUnitFlagsEx >> 3 & 1;
 }
 
-static int32_t sGetBodyLocWeaponToken(int32_t nBodyLoc, D2UnitStrc * pUnit) {
-    D2UnitStrc* pWeaponUnit;
-    D2UnitStrc* pQuiverItem;
+static int32_t sGetBodyLocWeaponToken(int32_t nBodyLoc, ::UNIT * pUnit) {
+    ::UNIT* pWeaponUnit;
+    ::UNIT* pQuiverItem;
     D2ItemsTxt* pItemsTxt;
     BOOL eHolyShieldState;
     D2InventoryStrc* pInventory;
@@ -666,7 +666,7 @@ static int32_t sGetBodyLocWeaponToken(int32_t nBodyLoc, D2UnitStrc * pUnit) {
 // Returns 1 if the unit supports animation mode nMode (0–15), 0 otherwise. Accounts for shape-shift/transform GFX overrides via GetStateTransformGfx. For players, always accepts modes 0–4, 8, 9. For monsters, checks the MonStats2 bitmask (HD/TR/LG/RA/LA/RH/LH/SH flags). For objects, checks ObjectsTxt->Mode[nMode+0x12]. Items accept mode 1 only.
 // @sourcefile .\ENGINE\GfxUtil.cpp
 // 1.14d mac: 0006aa25
-BOOL __fastcall UnitHasAnimMode(D2UnitStrc * pUnit, uint32_t nMode) {
+BOOL __fastcall UnitHasAnimMode(::UNIT * pUnit, uint32_t nMode) {
     D2MonStats2Txt* pMonStats2;
     D2ObjectsTxt* pObjectsTxt;
     int nClassId;
@@ -722,7 +722,7 @@ BOOL __fastcall UnitHasAnimMode(D2UnitStrc * pUnit, uint32_t nMode) {
     return 0;
 }
 
-static int32_t __stdcall sGetNumDirectionsForUnit(D2UnitStrc * pUnit, eD2UnitType eUnitType, int32_t nMode, int32_t nClassId) {
+static int32_t __stdcall sGetNumDirectionsForUnit(::UNIT * pUnit, eD2UnitType eUnitType, int32_t nMode, int32_t nClassId) {
     D2MonStats2Txt* pMonStats2;
     D2MonsterCofStatusEntryStrc* nModeStatus;
     D2MissilesTxt* pMissilesTxt;
@@ -851,7 +851,7 @@ uint32_t __fastcall GetCofDrawOrder(uint8_t * pbCof, uint32_t nComponent) {
 }
 
 // 1.14d mac: 0006af54
-int __fastcall IsValidUnitType(D2UnitStrc * pUnit) {
+int __fastcall IsValidUnitType(::UNIT * pUnit) {
     if (pUnit && (int)UnitGetType(pUnit) >= 0 && (int)UnitGetType(pUnit) <= 2) {
       return 1;
     }
@@ -860,7 +860,7 @@ int __fastcall IsValidUnitType(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0006af6b
-uint8_t __fastcall GetGfxInfoComponent(D2UnitStrc * pUnit, int32_t nComponent) {
+uint8_t __fastcall GetGfxInfoComponent(::UNIT * pUnit, int32_t nComponent) {
     D2GfxInfoStrc* pGfxInfo = UNIT::CUnit::GetGfxInfo(pUnit);
     if (!pGfxInfo) {
       return 0;
@@ -870,7 +870,7 @@ uint8_t __fastcall GetGfxInfoComponent(D2UnitStrc * pUnit, int32_t nComponent) {
 }
 
 // 1.14d mac: 0006af92
-void __fastcall SetGfxInfoComponent(D2UnitStrc * pUnit, int32_t nComponentIndex, uint8_t byComponentVal) {
+void __fastcall SetGfxInfoComponent(::UNIT * pUnit, int32_t nComponentIndex, uint8_t byComponentVal) {
     D2GfxInfoStrc* pGfxInfo = UNIT::CUnit::GetGfxInfo(pUnit);
     if (!pGfxInfo) {
       return;
@@ -880,7 +880,7 @@ void __fastcall SetGfxInfoComponent(D2UnitStrc * pUnit, int32_t nComponentIndex,
 }
 
 // @sourcefile .\ENGINE\GfxUtil.cpp
-static void __stdcall sUpdateDirectionForMode(uint32_t nDirection, int32_t nAnimMode, D2UnitStrc * pUnit, int32_t nPrevDirection, int32_t nNewDirection) {
+static void __stdcall sUpdateDirectionForMode(uint32_t nDirection, int32_t nAnimMode, ::UNIT * pUnit, int32_t nPrevDirection, int32_t nNewDirection) {
     int nClassId;
     if (!nAnimMode) {
       return;
@@ -920,7 +920,7 @@ static void sConvertDirectionBits(int32_t nToDirs, int32_t nFromDirs, uint32_t *
 }
 
 // 1.14d mac: 0006afb5
-void __fastcall CalcDirectionAndFrame(D2UnitStrc * pUnit, int32_t nAnimDir, int32_t nTypeId, int32_t nCofComponent, uint32_t * pnDirection, uint32_t * pnFrameHandler, int * pnNumDirections, uint32_t nNumDirs, int32_t nAnimMode) {
+void __fastcall CalcDirectionAndFrame(::UNIT * pUnit, int32_t nAnimDir, int32_t nTypeId, int32_t nCofComponent, uint32_t * pnDirection, uint32_t * pnFrameHandler, int * pnNumDirections, uint32_t nNumDirs, int32_t nAnimMode) {
     int32_t _cNumDirs;
     char cNumDirs;
     if (*pnDirection >= 0x40) {
@@ -942,14 +942,14 @@ void __fastcall CalcDirectionAndFrame(D2UnitStrc * pUnit, int32_t nAnimDir, int3
 
 // @sourcefile .\ENGINE\GfxUtil.cpp
 // 1.14d mac: 0006b3c7
-BOOL __fastcall GetEtherealTransparency(D2UnitStrc * pUnit, int32_t nComponent, uint32_t * pOutTransTable, uint32_t nItemClassId) {
+BOOL __fastcall GetEtherealTransparency(::UNIT * pUnit, int32_t nComponent, uint32_t * pOutTransTable, uint32_t nItemClassId) {
     BOOL _bIsEthereal;
     bool bIsEthereal;
     int nFade;
-    D2UnitStrc* pItem;
-    D2UnitStrc* pCarriedItem;
+    ::UNIT* pItem;
+    ::UNIT* pCarriedItem;
     int nPlayerFade;
-    D2UnitStrc* pValue;
+    ::UNIT* pValue;
     D2InventoryStrc* pInventory;
     eD2UnitType eUnitType = Source::ClientEngine::GetEffectiveUnitType(pUnit);
     switch (eUnitType) {
@@ -1071,11 +1071,11 @@ BOOL __fastcall GetEtherealTransparency(D2UnitStrc * pUnit, int32_t nComponent, 
 
 // @sourcefile .\ENGINE\GfxUtil.cpp
 // 1.14d mac: 0006b675
-uint8_t * __fastcall GetItemColorForBodyLoc(D2UnitStrc * pUnit, int32_t nBodyLoc, uint8_t * pDefaultColor) {
+uint8_t * __fastcall GetItemColorForBodyLoc(::UNIT * pUnit, int32_t nBodyLoc, uint8_t * pDefaultColor) {
     BOOL _bIsBrokenOrDisabled;
     bool bIsBrokenOrDisabled;
     int bHasState;
-    D2UnitStrc* pOwnerUnit;
+    ::UNIT* pOwnerUnit;
     D2InventoryStrc* pInventory;
     char byColorScratch;
     if (nBodyLoc >= 0x10) {
@@ -1091,7 +1091,7 @@ uint8_t * __fastcall GetItemColorForBodyLoc(D2UnitStrc * pUnit, int32_t nBodyLoc
         return pDefaultColor;
       }
 
-      D2UnitStrc* pWornItem = D2Common::INVENTORY::Inventory::FindWornItemByType(pInventory, nBodyLoc);
+      ::UNIT* pWornItem = D2Common::INVENTORY::Inventory::FindWornItemByType(pInventory, nBodyLoc);
       if (!(pWornItem || nBodyLoc != 1 && (_bIsBrokenOrDisabled = D2Common::COMPOSIT::Composit::DoesBodyHaveAppearanceColors(nBodyLoc) , _bIsBrokenOrDisabled != 0) && (pWornItem = D2Common::INVENTORY::Inventory::FindWornItemByType(pInventory, 1) , pWornItem != 0))) {
         return pDefaultColor;
       }
@@ -1121,12 +1121,12 @@ uint8_t * __fastcall GetItemColorForBodyLoc(D2UnitStrc * pUnit, int32_t nBodyLoc
 }
 
 // 1.14d mac: 0006b801
-uint32_t __fastcall GetUnitCofDirectionOnScreen(D2UnitStrc * pUnit, uint32_t nUnitDirection) {
+uint32_t __fastcall GetUnitCofDirectionOnScreen(::UNIT * pUnit, uint32_t nUnitDirection) {
     int nScreenX;
     int nScreenY;
     uint32_t nResult;
     BOOL bHasState0x25;
-    D2UnitStrc* pOwnerUnit;
+    ::UNIT* pOwnerUnit;
     D2InventoryStrc* pInventory;
     int* pYAdjust;
     uint32_t nWeaponClass;
@@ -1193,14 +1193,14 @@ uint32_t __fastcall GetUnitCofDirectionOnScreen(D2UnitStrc * pUnit, uint32_t nUn
 
 // codegen-chosen: the unit's composite inventory through a forced-inline wrapper whose owner flag is its own
 // local, as the original expands it
-static D2_FORCEINLINE D2InventoryStrc* GFXUTIL_GetCompositeInventory(D2UnitStrc* pUnit) {
+static D2_FORCEINLINE D2InventoryStrc* GFXUTIL_GetCompositeInventory(::UNIT* pUnit) {
     int nInventoryOwner;
     return Gfx::GetEffectiveInventory(pUnit, &nInventoryOwner);
 }
 
 // Build COF parameters from unit animation/equipment - determines graphics file, weapon, armor appearance
 // @sourcefile .\ENGINE\GfxUtil.cpp
-static BOOL __stdcall sBuildCofParams(D2UnitStrc * pUnit, D2GfxDataStrc * pGfxData, int32_t pEquipContext, int * pOutItemClassId)
+static BOOL __stdcall sBuildCofParams(::UNIT * pUnit, D2GfxDataStrc * pGfxData, int32_t pEquipContext, int * pOutItemClassId)
 {
     eD2UnitType eUnitType = NUM_UNITTYPE;
     if (pUnit) {
@@ -1270,7 +1270,7 @@ found_layer:
             pGfxData->nModeToken = gPlrModeTokens[pGfxData->nMode];
             uint8_t aArmorTokens[8];
             GetArmorAppearanceFromTorso(pUnit, pInventory, eUnitType, aArmorTokens);
-            D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::FindWornItemByType(pInventory, (uint32_t)pGfxData->nComponentType);
+            ::UNIT* pItem = D2Common::INVENTORY::Inventory::FindWornItemByType(pInventory, (uint32_t)pGfxData->nComponentType);
             if (D2Common::COMPOSIT::Composit::DoesBodyHaveAppearanceColors((uint32_t)pGfxData->nComponentType)) {
               if (pGfxData->nMode != 0x11 && pGfxData->nMode != 0) {
                 pGfxData->nArmorToken = gArmTypeTokens[D2Common::COMPOSIT::Composit::GetBodyPartTransform((eD2BodyLocDWORD)pGfxData->nComponentType, aArmorTokens)];
@@ -1356,7 +1356,7 @@ found_layer:
 }
 
 // 1.14d mac: 00069f2b
-int32_t __fastcall DC6AssignParams(D2GfxDataStrc * pGfxData, D2UnitStrc * pUnit, DC6 * pDC6, int32_t nDirection, int32_t nFrameNumber, int * pnOutItemClassId, uint8_t nComponentType, int32_t nMode) {
+int32_t __fastcall DC6AssignParams(D2GfxDataStrc * pGfxData, ::UNIT * pUnit, DC6 * pDC6, int32_t nDirection, int32_t nFrameNumber, int * pnOutItemClassId, uint8_t nComponentType, int32_t nMode) {
     pGfxData->pDC6 = pDC6;
     pGfxData->nDirection = nDirection;
     pGfxData->nFrameNumber = nFrameNumber;
@@ -1450,7 +1450,7 @@ int32_t __fastcall InitAndBuildMonsterCofParams(D2GfxDataStrc * pGfxData, int32_
 }
 
 // 1.14d mac: 0006b2b0
-int32_t __fastcall CalcMaxSpriteHeight(D2UnitStrc * pUnit, uint8_t * pbyLayerCount, uint8_t * pLayerArray, int * pOutMaxY, int32_t nPaletteShift, uint32_t nFrame) {
+int32_t __fastcall CalcMaxSpriteHeight(::UNIT * pUnit, uint8_t * pbyLayerCount, uint8_t * pLayerArray, int * pOutMaxY, int32_t nPaletteShift, uint32_t nFrame) {
     int nSpriteLoaded;
     int32_t nOffsetY;
     int32_t nWorldOffsetY;
@@ -1497,7 +1497,7 @@ int32_t __fastcall CalcMaxSpriteHeight(D2UnitStrc * pUnit, uint8_t * pbyLayerCou
 }
 
 // 1.14d mac: 0006ba1e
-int32_t __fastcall GetOverlayFrameDelay(D2UnitStrc * pUnit, D2GfxUnknown_0xa8 * pOverlayEntry) {
+int32_t __fastcall GetOverlayFrameDelay(::UNIT * pUnit, D2GfxUnknown_0xa8 * pOverlayEntry) {
     int nOutItemClassId;
     D2GfxDataStrc sGfxData;
     memset(&sGfxData, 0, sizeof(sGfxData));
@@ -1514,7 +1514,7 @@ int32_t __fastcall GetOverlayFrameDelay(D2UnitStrc * pUnit, D2GfxUnknown_0xa8 * 
 }
 
 // 1.14d mac: 00069e89
-void __fastcall GetOverlayDimensions(D2UnitStrc * pUnit, int nPaletteShift, uint32_t nAnimMode, uint32_t * pOutWidth, uint32_t * pOutHeight) {
+void __fastcall GetOverlayDimensions(::UNIT * pUnit, int nPaletteShift, uint32_t nAnimMode, uint32_t * pOutWidth, uint32_t * pOutHeight) {
     D2GfxDataStrc sGfxData;
     memset(&sGfxData, 0, sizeof(sGfxData));
     BOOL nDimension = DC6AssignParams(&sGfxData, pUnit, nullptr, nPaletteShift, nAnimMode, (int*)&nAnimMode, 1, -1);
@@ -1534,7 +1534,7 @@ void __fastcall GetOverlayDimensions(D2UnitStrc * pUnit, int nPaletteShift, uint
 }
 
 // 1.14d mac: 0006a894
-uint32_t __fastcall IsUnitSpriteOnScreen(D2UnitStrc * pUnit, int32_t nWorldX, int32_t nWorldY) {
+uint32_t __fastcall IsUnitSpriteOnScreen(::UNIT * pUnit, int32_t nWorldX, int32_t nWorldY) {
     int nFrameNumber;
     int nFrameCount;
     int nScreenX = nWorldX - UI::Path::DrawGetWorldOffsetX();

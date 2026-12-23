@@ -78,7 +78,7 @@ World * GetWorld() {
 // ManaPerMagic 8, LifePerVitality 8, StaminaPerVitality 4 (2 mana, 2 life, 1 stamina a point).
 TEST_CASE("d2common: a sorceress gains 2 mana, 2 life and 1 stamina per bonus point") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * sorc = D2cNewUnit(UNIT_PLAYER, kSorceress, 1);
+    UNIT * sorc = D2cNewUnit(UNIT_PLAYER, kSorceress, 1);
     SE::SetUnitStat(sorc, UNITSTAT_energy, 35, 0);
     SE::SetUnitStat(sorc, UNITSTAT_vitality, 10, 0);
     SE::SetUnitStat(sorc, UNITSTAT_maxmana, 50 << 8, 0);
@@ -101,7 +101,7 @@ TEST_CASE("d2common: a sorceress gains 2 mana, 2 life and 1 stamina per bonus po
     CHECK(SE::GetMaxStaminaFromUnit(sorc) == (74 << 8) + (6 * 4 << 6));
 
     // A monster has no charstats row: ops 8 and 9 do nothing for it.
-    D2UnitStrc * mon = D2cNewUnit(UNIT_MONSTER, 0, 2);
+    UNIT * mon = D2cNewUnit(UNIT_MONSTER, 0, 2);
     SE::SetUnitStat(mon, UNITSTAT_maxmana, 50 << 8, 0);
     D2StatListExStrc * pMonBonus = Child(UNIT_MONSTER);
     SE::SetStatValue(pMonBonus, UNITSTAT_energy, 10, 0);
@@ -122,9 +122,9 @@ TEST_CASE("d2common: a sorceress gains 2 mana, 2 life and 1 stamina per bonus po
 // level, op stat1 armorclass): level * value >> 3 defense, and that many percent of the item's own.
 TEST_CASE("d2common: an item's defense per level follows its wearer once attached") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * pl = D2cNewUnit(UNIT_PLAYER, kSorceress, 1);
+    UNIT * pl = D2cNewUnit(UNIT_PLAYER, kSorceress, 1);
     SE::SetUnitStat(pl, UNITSTAT_level, 16, 0);
-    D2UnitStrc * item = D2cNewUnit(UNIT_ITEM, 0, 2);
+    UNIT * item = D2cNewUnit(UNIT_ITEM, 0, 2);
     SE::SetUnitStat(item, UNITSTAT_armorclass, 100, 0);
     SE::SetUnitStat(item, UNITSTAT_item_armor_perlevel, 8, 0);
     SE::SetUnitStat(item, UNITSTAT_item_armorpercent_perlevel, 8, 0);
@@ -147,8 +147,8 @@ TEST_CASE("d2common: an item's defense per level follows its wearer once attache
 // item in a swap arm (bodyloc 11, 12) is detached entirely.
 TEST_CASE("d2common: worn item stats switch on and off with SetItemStatActive") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * pl = D2cNewUnit(UNIT_PLAYER, kSorceress, 1);
-    D2UnitStrc * item = D2cNewUnit(UNIT_ITEM, 0, 2);
+    UNIT * pl = D2cNewUnit(UNIT_PLAYER, kSorceress, 1);
+    UNIT * item = D2cNewUnit(UNIT_ITEM, 0, 2);
     D2UnitDataItemStrc tData;
     memset(&tData, 0, sizeof(tData));
     item->pUnitData.pUnitDataItem = &tData;
@@ -191,15 +191,15 @@ TEST_CASE("d2common: worn item stats switch on and off with SetItemStatActive") 
 // adds nothing and the wearer's defense stays its combined value; other wearers are ignored.
 TEST_CASE("d2common: by-time stats recompute their op stat on the wearer") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * pl = D2cNewUnit(UNIT_PLAYER, kSorceress, 1);
+    UNIT * pl = D2cNewUnit(UNIT_PLAYER, kSorceress, 1);
     SE::SetUnitStat(pl, UNITSTAT_armorclass, 50, 0);
-    D2UnitStrc * item = D2cNewUnit(UNIT_ITEM, 0, 2);
+    UNIT * item = D2cNewUnit(UNIT_ITEM, 0, 2);
     SE::SetUnitStat(item, UNITSTAT_item_armor_bytime, 0x123, 0);
     SE::SetUnitStat(item, UNITSTAT_strength, 2, 0);
     SE::ItemUpdateStatsAfterSocketing(pl, item);
     CHECK(SE::StatsGetCurrentStat(pl, UNITSTAT_armorclass, 0) == 50);
     CHECK(SE::GetDefenseFromUnit(pl) == 50);
-    D2UnitStrc * obj = D2cNewUnit(UNIT_OBJECT, 0, 3);
+    UNIT * obj = D2cNewUnit(UNIT_OBJECT, 0, 3);
     SE::ItemUpdateStatsAfterSocketing(obj, item);
     SE::ItemUpdateStatsAfterSocketing(pl, nullptr);
     CHECK(SE::StatsGetCurrentStat(pl, UNITSTAT_armorclass, 0) == 50);
@@ -212,7 +212,7 @@ TEST_CASE("d2common: by-time stats recompute their op stat on the wearer") {
 // at or below them.
 TEST_CASE("d2common: resources above their maxima are cut back to them") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * pl = D2cNewUnit(UNIT_PLAYER, kSorceress, 1);
+    UNIT * pl = D2cNewUnit(UNIT_PLAYER, kSorceress, 1);
     SE::SetUnitStat(pl, UNITSTAT_maxstamina, 80 << 8, 0);
     SE::SetUnitStat(pl, UNITSTAT_maxmana, 50 << 8, 0);
     SE::SetUnitStat(pl, UNITSTAT_maxhp, 40 << 8, 0);
@@ -234,7 +234,7 @@ TEST_CASE("d2common: resources above their maxima are cut back to them") {
 // current value; a child list shows in 2 and 3 but not in 1.
 TEST_CASE("d2common: the stat reader by query mode and the damage getters") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * mon = D2cNewUnit(UNIT_MONSTER, 0, 1);
+    UNIT * mon = D2cNewUnit(UNIT_MONSTER, 0, 1);
     SE::SetUnitStat(mon, UNITSTAT_strength, 10, 0);
     D2StatListExStrc * pBonus = Child(UNIT_MONSTER);
     SE::SetStatValue(pBonus, UNITSTAT_strength, 4, 0);
@@ -244,13 +244,13 @@ TEST_CASE("d2common: the stat reader by query mode and the damage getters") {
     SE::SetStatValue(pBonus, UNITSTAT_item_throw_mindamage, 3, 0);
     SE::SetStatValue(pBonus, UNITSTAT_item_throw_maxdamage, 8, 0);
     SE::AttachStatListToUnit(mon, pBonus, 1);
-    D2UnitStrc * p = mon;
+    UNIT * p = mon;
     CHECK(SE::UnitsGetStatValueByType(UNITSTAT_strength, 1, 0, &p) == 10);
     CHECK(SE::UnitsGetStatValueByType(UNITSTAT_strength, 2, 0, &p) == 14);
     CHECK(SE::UnitsGetStatValueByType(UNITSTAT_strength, 0, 0, &p) == 14);
     CHECK(SE::UnitsGetStatValueByType((eD2UnitStat)-1, 0, 0, &p) == 0);
     CHECK(SE::UnitsGetStatValueByType(UNITSTAT_strength, 0, 0, nullptr) == 0);
-    D2UnitStrc * pNull = nullptr;
+    UNIT * pNull = nullptr;
     CHECK(SE::UnitsGetStatValueByType(UNITSTAT_strength, 0, 0, &pNull) == 0);
 
     CHECK(SE::GetMaxDamageFromUnit(mon, 0) == 9);
@@ -280,14 +280,14 @@ TEST_CASE("d2common: the stat reader by query mode and the damage getters") {
 // state list (0 without one); other unit types are always 2.
 TEST_CASE("d2common: alignment comes from the alignment state list") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * mon = D2cNewUnit(UNIT_MONSTER, 0, 1);
+    UNIT * mon = D2cNewUnit(UNIT_MONSTER, 0, 1);
     CHECK(SE::StatsGetAlignment(mon) == 0);
     D2StatListExStrc * pAlign = Child(UNIT_MONSTER);
     SE::SetState(pAlign, STATE_alignment);
     SE::SetStatValue(pAlign, UNITSTAT_alignment, 1, 0);
     SE::AttachStatListToUnit(mon, pAlign, 1);
     CHECK(SE::StatsGetAlignment(mon) == 1);
-    D2UnitStrc * obj = D2cNewUnit(UNIT_OBJECT, 0, 2);
+    UNIT * obj = D2cNewUnit(UNIT_OBJECT, 0, 2);
     CHECK(SE::StatsGetAlignment(obj) == 2);
     CHECK(SE::StatsGetAlignment(nullptr) == 0);
     SE::RemoveAndRecalc(mon, pAlign);
@@ -303,7 +303,7 @@ TEST_CASE("d2common: a spawned monster's caps and an expiring list over frames")
     ENGINE_TEST_REQUIRE_DATA();
     World * w = GetWorld();
     REQUIRE(w != nullptr);
-    D2UnitStrc * mon = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, 0, w->nX, w->nY, 1);
+    UNIT * mon = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, 0, w->nX, w->nY, 1);
     REQUIRE(mon != nullptr);
     const int nMaxHp = SE::GetUnitStat(mon, UNITSTAT_maxhp, 0);
     CHECK(SE::GetMaxLifeFromUnit(mon) == nMaxHp);

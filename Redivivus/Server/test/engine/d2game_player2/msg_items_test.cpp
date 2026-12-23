@@ -12,9 +12,9 @@ TEST_CASE("d2game player: 0x19 lifts a grid item to the cursor and 0x18 sets it 
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tPlayer(4, "MsgGrid");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.pUnit;
-    D2UnitStrc * pIsc = FindCarried(pUnit, "isc");
-    D2UnitStrc * pTsc = FindCarried(pUnit, "tsc");
+    UNIT * pUnit = tPlayer.pUnit;
+    UNIT * pIsc = FindCarried(pUnit, "isc");
+    UNIT * pTsc = FindCarried(pUnit, "tsc");
     REQUIRE(pIsc != nullptr);
     REQUIRE(pTsc != nullptr);
     const uint32_t nIsc = UnitGetId(pIsc);
@@ -57,9 +57,9 @@ TEST_CASE("d2game player: 0x17 drops the cursor item and 0x16 or 0x13 picks it u
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tPlayer(4, "MsgDrop");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     const std::vector<uint32_t> aItems = UnitGuids(tPlayer.pGame, UNIT_ITEM);
-    D2UnitStrc * pIsc = FindCarried(pUnit, "isc");
+    UNIT * pIsc = FindCarried(pUnit, "isc");
     REQUIRE(pIsc != nullptr);
     const uint32_t nIsc = UnitGetId(pIsc);
     // Only the cursor item can be dropped.
@@ -96,9 +96,9 @@ TEST_CASE("d2game player: 0x24, 0x23 and 0x25 move potions between belt and curs
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tPlayer(4, "MsgBelt");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.pUnit;
-    D2UnitStrc * apBelt[4] = {};
-    for (D2UnitStrc * pItem = Inv::GetFirstItem(pUnit->pInventory); pItem; pItem = Inv::GetNextItem(pItem)) {
+    UNIT * pUnit = tPlayer.pUnit;
+    UNIT * apBelt[4] = {};
+    for (UNIT * pItem = Inv::GetFirstItem(pUnit->pInventory); pItem; pItem = Inv::GetNextItem(pItem)) {
         if (UnitGetMode(pItem) == eD2ItemAnimMode_ns::Belt && GridX(pItem) >= 0 && GridX(pItem) < 4) {
             apBelt[GridX(pItem)] = pItem;
         }
@@ -132,9 +132,9 @@ TEST_CASE("d2game player: 0x63 moves a grid potion to the first free belt slot")
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tPlayer(4, "MsgBeltAuto");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.pUnit;
-    D2UnitStrc * pPotion = nullptr;
-    for (D2UnitStrc * pItem = Inv::GetFirstItem(pUnit->pInventory); pItem; pItem = Inv::GetNextItem(pItem)) {
+    UNIT * pUnit = tPlayer.pUnit;
+    UNIT * pPotion = nullptr;
+    for (UNIT * pItem = Inv::GetFirstItem(pUnit->pInventory); pItem; pItem = Inv::GetNextItem(pItem)) {
         if (UnitGetMode(pItem) == eD2ItemAnimMode_ns::Belt && GridX(pItem) == 2) {
             pPotion = pItem;
         }
@@ -147,7 +147,7 @@ TEST_CASE("d2game player: 0x63 moves a grid potion to the first free belt slot")
     CHECK(Send(tPlayer, Pkt(0x18).U32(nPotion).U32(0).U32(0).U32(0)) == kOk);
     CHECK(UnitGetMode(pPotion) == eD2ItemAnimMode_ns::Container);
     // A short sword is not beltable (ItemTypes.txt Beltable): bad data.
-    D2UnitStrc * pSword = d2game_items::GiveItem(pUnit, "ssd", 4, 0);
+    UNIT * pSword = d2game_items::GiveItem(pUnit, "ssd", 4, 0);
     REQUIRE(pSword != nullptr);
     CHECK(Send(tPlayer, Pkt(0x63).U32(UnitGetId(pSword))) == kBadData);
     CHECK(Send(tPlayer, Pkt(0x63).U32(nPotion)) == kOk);
@@ -160,9 +160,9 @@ TEST_CASE("d2game player: 0x26 drinks a belt potion and the potion is used up") 
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tPlayer(4, "MsgDrink");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.pUnit;
-    D2UnitStrc * pPotion = nullptr;
-    for (D2UnitStrc * pItem = Inv::GetFirstItem(pUnit->pInventory); pItem; pItem = Inv::GetNextItem(pItem)) {
+    UNIT * pUnit = tPlayer.pUnit;
+    UNIT * pPotion = nullptr;
+    for (UNIT * pItem = Inv::GetFirstItem(pUnit->pInventory); pItem; pItem = Inv::GetNextItem(pItem)) {
         if (UnitGetMode(pItem) == eD2ItemAnimMode_ns::Belt && GridX(pItem) == 0) {
             pPotion = pItem;
         }
@@ -183,11 +183,11 @@ TEST_CASE("d2game player: 0x29 puts a scroll into its tome and 0x21 merges two s
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tPlayer(4, "MsgTome");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.pUnit;
-    D2UnitStrc * pTsc = FindCarried(pUnit, "tsc");
+    UNIT * pUnit = tPlayer.pUnit;
+    UNIT * pTsc = FindCarried(pUnit, "tsc");
     REQUIRE(pTsc != nullptr);
     const uint32_t nTsc = UnitGetId(pTsc);
-    D2UnitStrc * pTome = d2game_items::GiveItem(pUnit, "tbk", 0, 0);
+    UNIT * pTome = d2game_items::GiveItem(pUnit, "tbk", 0, 0);
     REQUIRE(pTome != nullptr);
     const int32_t nQuantity = Stat(pTome, UNITSTAT_quantity);
     // The town portal scroll goes into the town portal tome (Misc.txt tbk: book of tsc). The scroll
@@ -201,7 +201,7 @@ TEST_CASE("d2game player: 0x29 puts a scroll into its tome and 0x21 merges two s
     // A full tome (quantity at its max stack, Misc.txt tbk maxstack 20) takes no more: InsertScrollIntoBook
     // returns 0 without the bad-params flag, so the handler answers ok and the scroll stays on the cursor.
     // (A scroll of the other kind halts the 1.14d server, ItemMode 0x149c, so no case sends one.)
-    D2UnitStrc * pTsc2 = d2game_items::GiveItem(pUnit, "tsc", 2, 0);
+    UNIT * pTsc2 = d2game_items::GiveItem(pUnit, "tsc", 2, 0);
     REQUIRE(pTsc2 != nullptr);
     CHECK(CItems::GetMaxStack(pTome) == 20);
     StatsEx::SetUnitStat(pTome, UNITSTAT_quantity, 20, 0);
@@ -211,8 +211,8 @@ TEST_CASE("d2game player: 0x29 puts a scroll into its tome and 0x21 merges two s
     CHECK(Stat(pTome, UNITSTAT_quantity) == 20);
     CHECK(Send(tPlayer, Pkt(0x18).U32(UnitGetId(pTsc2)).U32(2).U32(0).U32(0)) == kOk);
     // Two arrow quivers (aqv, Misc.txt stackable) of 20 and 30 merge into one of 50.
-    D2UnitStrc * pA = d2game_items::GiveItem(pUnit, "aqv", 4, 0);
-    D2UnitStrc * pB = d2game_items::GiveItem(pUnit, "aqv", 6, 0);
+    UNIT * pA = d2game_items::GiveItem(pUnit, "aqv", 4, 0);
+    UNIT * pB = d2game_items::GiveItem(pUnit, "aqv", 6, 0);
     REQUIRE(pA != nullptr);
     REQUIRE(pB != nullptr);
     StatsEx::SetUnitStat(pA, UNITSTAT_quantity, 20, 0);
@@ -233,10 +233,10 @@ TEST_CASE("d2game player: 0x2A puts the cursor item into the Horadric Cube") {
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tPlayer(4, "MsgCube");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.pUnit;
-    D2UnitStrc * pCube = d2game_items::GiveItem(pUnit, "box", 0, 0);
+    UNIT * pUnit = tPlayer.pUnit;
+    UNIT * pCube = d2game_items::GiveItem(pUnit, "box", 0, 0);
     REQUIRE(pCube != nullptr);
-    D2UnitStrc * pIsc = FindCarried(pUnit, "isc");
+    UNIT * pIsc = FindCarried(pUnit, "isc");
     REQUIRE(pIsc != nullptr);
     const uint32_t nIsc = UnitGetId(pIsc);
     CHECK(Send(tPlayer, Pkt(0x19).U32(nIsc)) == kOk);
@@ -252,10 +252,10 @@ TEST_CASE("d2game player: 0x1D swaps the cursor item with a worn one and 0x1E ne
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tPlayer(4, "MsgSwapBody");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.pUnit;
-    D2UnitStrc * pAxe = Inv::GetItemByGridOffset(pUnit->pInventory, BODYLOC_R_ARM);
+    UNIT * pUnit = tPlayer.pUnit;
+    UNIT * pAxe = Inv::GetItemByGridOffset(pUnit->pInventory, BODYLOC_R_ARM);
     REQUIRE(pAxe != nullptr);
-    D2UnitStrc * pSword = d2game_items::GiveItem(pUnit, "ssd", 0, 0);
+    UNIT * pSword = d2game_items::GiveItem(pUnit, "ssd", 0, 0);
     REQUIRE(pSword != nullptr);
     const uint32_t nSword = UnitGetId(pSword);
     CHECK(Send(tPlayer, Pkt(0x19).U32(nSword)) == kOk);
@@ -286,13 +286,13 @@ TEST_CASE("d2game player: 0x1E puts a two-handed weapon in and the shield goes t
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tPlayer(4, "MsgTwoHand");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.pUnit;
-    D2UnitStrc * pAxe = Inv::GetItemByGridOffset(pUnit->pInventory, BODYLOC_R_ARM);
-    D2UnitStrc * pShield = Inv::GetItemByGridOffset(pUnit->pInventory, BODYLOC_L_ARM);
+    UNIT * pUnit = tPlayer.pUnit;
+    UNIT * pAxe = Inv::GetItemByGridOffset(pUnit->pInventory, BODYLOC_R_ARM);
+    UNIT * pShield = Inv::GetItemByGridOffset(pUnit->pInventory, BODYLOC_L_ARM);
     REQUIRE(pAxe != nullptr);
     REQUIRE(pShield != nullptr);
     // Weapons.txt spr: a two-handed spear, required dexterity 20, the barbarian's starting dexterity.
-    D2UnitStrc * pSpear = d2game_items::GiveItem(pUnit, "spr", 0, 0);
+    UNIT * pSpear = d2game_items::GiveItem(pUnit, "spr", 0, 0);
     REQUIRE(pSpear != nullptr);
     CHECK(Send(tPlayer, Pkt(0x19).U32(UnitGetId(pSpear))) == kOk);
     // EquipItemToBodyLoc2: the other arm's shield is placed in the grid, the right arm's axe goes to
@@ -313,9 +313,9 @@ TEST_CASE("d2game player: 0x1F exchanges the cursor item with a grid item") {
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tPlayer(4, "MsgSwapGrid");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.pUnit;
-    D2UnitStrc * pIsc = FindCarried(pUnit, "isc");
-    D2UnitStrc * pTsc = FindCarried(pUnit, "tsc");
+    UNIT * pUnit = tPlayer.pUnit;
+    UNIT * pIsc = FindCarried(pUnit, "isc");
+    UNIT * pTsc = FindCarried(pUnit, "tsc");
     REQUIRE(pIsc != nullptr);
     REQUIRE(pTsc != nullptr);
     CHECK(Send(tPlayer, Pkt(0x19).U32(UnitGetId(pIsc))) == kOk);

@@ -22,7 +22,7 @@ struct D2RoomExStrc;
 struct ROOM;
 struct D2RosterStrc;
 struct D2UIMouseMsgStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct DC6;
 typedef uint16_t eCollisionFlags;
 typedef uint32_t eD2LevelId;

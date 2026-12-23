@@ -43,7 +43,7 @@ bool In(uint32_t n, const uint32_t * a, int32_t nCount) {
 // The ground items a scope added, by code.
 std::vector<uint32_t> GroundCodes(UnitScope & tUnits) {
     std::vector<uint32_t> a;
-    std::vector<D2UnitStrc *> aItems = tUnits.Added(UNIT_ITEM);
+    std::vector<UNIT *> aItems = tUnits.Added(UNIT_ITEM);
     for (size_t i = 0; i < aItems.size(); i++) {
         if (D2Common::Units::UnitGetRoom(aItems[i])) {
             a.push_back(D2Common::ITEMS::Items::GetItemsTxtCode(aItems[i]));
@@ -81,7 +81,7 @@ TEST_CASE("quests: A4Q3 the forge's closing rune comes from the Nightmare and He
     D2QuestDataA4Q3Strc * pBlock = pQuest->pQuestSpecificData.pA4Q3;
     const int32_t nForge = ForgeClass();
     REQUIRE(nForge >= 0);
-    D2UnitStrc * pForge = ObjectNear(pGame, tPlayer.pUnit, nForge);
+    UNIT * pForge = ObjectNear(pGame, tPlayer.pUnit, nForge);
     REQUIRE(pForge);
     const uint8_t aDifficulty[2] = {1, 2};
     const uint32_t * aTables[2] = {kNightmareRunes, kHellRunes};
@@ -118,7 +118,7 @@ TEST_CASE("quests: A4Q3 the idle forge struck without the soulstone only opens a
     }
     const int32_t nForge = ForgeClass();
     REQUIRE(nForge >= 0);
-    D2UnitStrc * pForge = ObjectNear(pGame, tPlayer.pUnit, nForge);
+    UNIT * pForge = ObjectNear(pGame, tPlayer.pUnit, nForge);
     REQUIRE(pForge);
     const int32_t nModeWas = (int32_t)UnitGetMode(pForge);
     D2Common::Units::ChangeAnimMode(pForge, 0);

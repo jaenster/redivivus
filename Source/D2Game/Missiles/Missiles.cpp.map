@@ -19,8 +19,8 @@
         "FreeServerUnit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "SGAMEDATA"
       ],
       "dh": "c0256397",
@@ -48,7 +48,7 @@
         "TriggerImmediate"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -84,7 +84,7 @@
         "FreeAllTimersForUnit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "cf48c7dd",
@@ -118,7 +118,7 @@
       ],
       "usedTypes": [
         "D2MissileDamageDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "08a15d86",
@@ -163,7 +163,7 @@
       "usedTypes": [
         "D2MissilesTxt",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "360d8bb5",
@@ -229,7 +229,7 @@
         "ROOM",
         "D2SkillArgStrc",
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2UnitType",
         "eMissilesId",
@@ -274,7 +274,7 @@
       "usedTypes": [
         "D2ClientStrc",
         "D2GSPacketSrv0x",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],

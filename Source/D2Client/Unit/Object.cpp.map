@@ -37,7 +37,7 @@
       ],
       "usedTypes": [
         "D2LightMapStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint16_t",
         "uint8_t"
       ],
@@ -88,7 +88,7 @@
       ],
       "usedTypes": [
         "D2ObjectsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "5e169fdd",
@@ -135,7 +135,7 @@
         "D2ObjectsTxt",
         "ROOM",
         "D2UnitDataObjectStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2LevelId",
         "int32_t",
         "uint8_t"
@@ -183,7 +183,7 @@
         "AddOverlayToUnit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "eacc6dc6",
@@ -213,7 +213,7 @@
         "FreeClientMemory"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "956f49bb",
       "paramStorage": [
@@ -243,7 +243,7 @@
         "InitAnimMode"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint8_t"
       ],
@@ -273,7 +273,7 @@
         "sToggleDoorState"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2PlayerAnimMode"
       ],
       "dh": "09370cd0",
@@ -307,7 +307,7 @@
       ],
       "usedTypes": [
         "D2ObjectsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2ObjectAnimMode",
         "int32_t",
         "uint32_t"
@@ -346,7 +346,7 @@
       "usedTypes": [
         "D2ObjectsTxt",
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "eD2ObjectAnimMode",
         "int32_t",
         "uint8_t"
@@ -390,7 +390,7 @@
       ],
       "usedTypes": [
         "D2ServerMessageHandleStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "6235d885",
       "paramStorage": [
@@ -423,7 +423,7 @@
       "usedTypes": [
         "D2ShrinesTxt",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "13c3b955",
       "paramStorage": [
@@ -462,7 +462,7 @@
       "usedTypes": [
         "D2ShrinesTxt",
         "D2SkillArgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitType"
       ],
       "dh": "b1434c0c",
@@ -502,7 +502,7 @@
       "usedTypes": [
         "D2ShrinesTxt",
         "D2SkillArgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitType"
       ],
       "dh": "d785b6eb",
@@ -542,7 +542,7 @@
       "usedTypes": [
         "D2ShrinesTxt",
         "D2SkillArgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitType"
       ],
       "dh": "63b2e8a3",
@@ -581,7 +581,7 @@
       ],
       "usedTypes": [
         "D2ShrinesTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -617,7 +617,7 @@
       ],
       "usedTypes": [
         "D2ShrinesTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "394a0730",
@@ -653,7 +653,7 @@
       "usedTypes": [
         "D2ObjectsTxt",
         "D2ShrinesTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint8_t"
       ],
@@ -688,7 +688,7 @@
       ],
       "usedTypes": [
         "D2ShrinesTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "e781a5e8",
@@ -717,7 +717,7 @@
       ],
       "usedTypes": [
         "D2ShrinesTxt",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "fa904c7c",
       "paramStorage": [
@@ -749,7 +749,7 @@
       ],
       "usedTypes": [
         "D2ServerMessageHandleStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "cd7f91c8",
@@ -783,7 +783,7 @@
         "InitAnimMode"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "fb38ffb7",
       "paramStorage": [
@@ -809,7 +809,7 @@
         "UpdateUnitSfxOnModeChange"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "8e0dfae1",
       "paramStorage": [
@@ -838,7 +838,7 @@
         "UpdateUnitSfxOnModeChange"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "9c0956cf",
@@ -868,7 +868,7 @@
         "UpdateUnitSfxOnModeChange"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2PlayerAnimMode"
       ],
       "dh": "8d8b04b9",
@@ -898,7 +898,7 @@
         "UpdateUnitSfxOnModeChange"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "9add5123",
@@ -927,7 +927,7 @@
         "RollRange"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "1c3b5131",
@@ -952,7 +952,7 @@
         "ClientFuncUnknown1"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "37dc14cb",
       "paramStorage": [
@@ -980,7 +980,7 @@
         "RollRange"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "8ed120a6",
@@ -1005,7 +1005,7 @@
         "ClientFuncUnknown2"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "b04e2d5d",
       "paramStorage": [
@@ -1033,7 +1033,7 @@
         "RemoveFromClientHashTable"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "ec38f54d",
@@ -1059,7 +1059,7 @@
         "PlayActBossCinematic"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "33eaf79c",
       "paramStorage": [
@@ -1092,7 +1092,7 @@
       ],
       "usedTypes": [
         "D2BitBufferStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2QuestState",
         "eD2Quests",
         "int32_t"
@@ -1120,7 +1120,7 @@
         "PlayLevelUpCinematic"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "f55987a5",
       "paramStorage": [
@@ -1146,7 +1146,7 @@
         "CheckAutoLight"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "6952eeb9",
       "paramStorage": [
@@ -1173,7 +1173,7 @@
         "RemoveOverlayById"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "a444b15a",
       "paramStorage": [
@@ -1199,7 +1199,7 @@
         "SoundPlaySound"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "cd00ba8c",
       "paramStorage": [
@@ -1225,7 +1225,7 @@
         "InitAnimMode"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "585a4b4d",
       "paramStorage": [
@@ -1254,7 +1254,7 @@
         "SpawnZooDummyMonsters"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitType",
         "uint8_t"
       ],
@@ -1285,7 +1285,7 @@
       ],
       "usedTypes": [
         "D2ObjectsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2ObjectClientFn",
         "int32_t"
       ],
@@ -1317,7 +1317,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint8_t"
       ],
@@ -1343,7 +1343,7 @@
         "GetOwnerName"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "977cc8b8",
       "paramStorage": [
@@ -1368,7 +1368,7 @@
         "SStrCopy"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "acf14db5",
       "paramStorage": [
@@ -1399,7 +1399,7 @@
         "UpdateUnitSfxOnModeChange"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "20f593be",
       "paramStorage": [

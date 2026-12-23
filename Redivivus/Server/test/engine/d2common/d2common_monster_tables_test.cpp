@@ -38,8 +38,8 @@ const int kBaal = 544;
 const int kAct5Hire1 = 560;
 const int kAct5Hire2 = 561;
 
-D2UnitStrc MakeMonster(int nClassId) {
-    D2UnitStrc u;
+UNIT MakeMonster(int nClassId) {
+    UNIT u;
     memset(&u, 0, sizeof(u));
     u.eType = UNIT_MONSTER;
     u.nClassId = nClassId;
@@ -64,7 +64,7 @@ TEST_CASE("d2common: monster direction tables round 64 directions to 16, 8 and b
 
 // GetMercType: monstats rows roguehire 271, act2hire 338, act3hire 359, act5hire1/2 560/561.
 TEST_CASE("d2common: the four hireling classes are told apart without the tables") {
-    D2UnitStrc u = MakeMonster(kRogueHire);
+    UNIT u = MakeMonster(kRogueHire);
     CHECK(Mon::GetMercType(&u) == 1);
     u.nClassId = kAct2Hire;
     CHECK(Mon::GetMercType(&u) == 2);
@@ -83,7 +83,7 @@ TEST_CASE("d2common: the four hireling classes are told apart without the tables
 }
 
 TEST_CASE("d2common: a monster is dead in its death and dead modes") {
-    D2UnitStrc u = MakeMonster(kZombie);
+    UNIT u = MakeMonster(kZombie);
     // MonMode.txt: 0 DT (death), 12 DD (dead).
     for (int nMode = 0; nMode < 16; ++nMode) {
         u.eAnimMode.field_1c = nMode;
@@ -149,11 +149,11 @@ TEST_CASE("d2common: a monster class chains its variants by difficulty") {
 // (Andariel), npc (Akara).
 TEST_CASE("d2common: monster flags for demons, undead, bosses and townsfolk") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc zombie = MakeMonster(kZombie);
-    D2UnitStrc skeleton = MakeMonster(kSkeleton);
-    D2UnitStrc fallen = MakeMonster(kFallen);
-    D2UnitStrc andy = MakeMonster(kAndariel);
-    D2UnitStrc akara = MakeMonster(kAkara);
+    UNIT zombie = MakeMonster(kZombie);
+    UNIT skeleton = MakeMonster(kSkeleton);
+    UNIT fallen = MakeMonster(kFallen);
+    UNIT andy = MakeMonster(kAndariel);
+    UNIT akara = MakeMonster(kAkara);
     CHECK(Mon::IsMonsterUndead(&zombie) == 1);
     CHECK(Mon::IsMonsterUndead(&skeleton) == 1);
     CHECK(Mon::IsMonsterUndead(&fallen) == 0);
@@ -170,11 +170,11 @@ TEST_CASE("d2common: monster flags for demons, undead, bosses and townsfolk") {
     zombie.eUnitFlags = (eD2UnitFlags)0;
 
     // Out-of-range classes and non-monsters have no flags.
-    D2UnitStrc bad = MakeMonster(-5);
+    UNIT bad = MakeMonster(-5);
     CHECK(Mon::IsMonsterUndead(&bad) == 0);
     CHECK(Mon::IsDemon(&bad) == 0);
     CHECK(Mon::CanBeInTown(&bad) == 0);
-    D2UnitStrc player = MakeMonster(kZombie);
+    UNIT player = MakeMonster(kZombie);
     player.eType = UNIT_PLAYER;
     CHECK(Mon::IsMonsterUndead(&player) == 0);
     CHECK(Mon::IsDemon(&player) == 0);
@@ -186,12 +186,12 @@ TEST_CASE("d2common: monster flags for demons, undead, bosses and townsfolk") {
 TEST_CASE("d2common: every sand leaper variant counts as a sand leaper") {
     ENGINE_TEST_REQUIRE_DATA();
     for (int i = 0; i < 5; ++i) {
-        D2UnitStrc u = MakeMonster(kSandLeaper + i);
+        UNIT u = MakeMonster(kSandLeaper + i);
         CAPTURE(i);
         CHECK(Mon::IsSandLeaper(&u, 0) == 1);
         CHECK(Mon::IsSandLeaper(&u, 1) == 0);
     }
-    D2UnitStrc z = MakeMonster(kZombie);
+    UNIT z = MakeMonster(kZombie);
     CHECK(Mon::IsSandLeaper(&z, 0) == 0);
 }
 

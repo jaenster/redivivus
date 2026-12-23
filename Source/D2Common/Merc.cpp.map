@@ -18,7 +18,7 @@
         "GetWeaponClassWithTransform"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "8736b307",
@@ -54,7 +54,7 @@
         "D2MonSeqMonsterTbls",
         "D2MonStatsTxt",
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitType",
         "int32_t",
         "uint32_t"
@@ -84,7 +84,7 @@
       "usedTypes": [
         "D2MonSeqMonsterTbls",
         "D2MonSeqTxt",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "2226ee0f",
       "paramStorage": [
@@ -110,7 +110,7 @@
       ],
       "usedTypes": [
         "D2MonSeqMonsterTbls",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "3188fba6",
@@ -137,7 +137,7 @@
       ],
       "usedTypes": [
         "D2MonSeqMonsterTbls",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "2bf75f7c",
@@ -377,7 +377,7 @@
         "StatsGetCurrentStat"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "70971a7a",
@@ -410,7 +410,7 @@
         "D2HirelingHireData",
         "D2HirelingTxt",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],

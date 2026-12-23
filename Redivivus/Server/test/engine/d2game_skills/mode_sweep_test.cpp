@@ -36,14 +36,14 @@ struct ModeRow {
     int nMovedY = 0;
 };
 
-void Toughen(D2UnitStrc * pMonster) {
+void Toughen(UNIT * pMonster) {
     D2Common::Stats::StatsEx::SetUnitStat(pMonster, UNITSTAT_maxhp, 1000000 << 8, 0);
     D2Common::Stats::StatsEx::SetUnitStat(pMonster, UNITSTAT_hitpoints, 1000000 << 8, 0);
 }
 
 // Starts the skill's mode at pTarget (or at the point beside it when the skill wants a location) and
 // runs it to its end.
-ModeRow Drive(D2UnitStrc * pUnit, int nSkill, D2UnitStrc * pTarget, bool bAtPoint) {
+ModeRow Drive(UNIT * pUnit, int nSkill, UNIT * pTarget, bool bAtPoint) {
     ModeRow t;
     t.nSkill = nSkill;
     ::SGAMEDATA * pGame = Game();
@@ -85,7 +85,7 @@ ModeRow Drive(D2UnitStrc * pUnit, int nSkill, D2UnitStrc * pTarget, bool bAtPoin
         }
         d2game_units::Tick(1);
         Modes::PlrModesProcessPlayerMode(pGame, pUnit, 0, 0);
-        for (D2UnitStrc * p : d2game_units::UnitsOfType(UNIT_MISSILE)) {
+        for (UNIT * p : d2game_units::UnitsOfType(UNIT_MISSILE)) {
             if (tSeen.insert(std::make_pair((int)UNIT_MISSILE, p->dwId)).second) {
                 t.aMissiles.push_back(p->nClassId);
             }
@@ -131,10 +131,10 @@ std::vector<ModeRow> ModeSweep(int nClass) {
         if (nUse != 0 && nUse != 1) {
             continue;  // a shape skill outside its shape, or no weapon for it
         }
-        D2UnitStrc * pUnit = pPlayer->Unit();
+        UNIT * pUnit = pPlayer->Unit();
         d2game_units::UnitScope tScope;
         const std::vector<bool> aBefore = States(pUnit);
-        D2UnitStrc * pTarget = nullptr;
+        UNIT * pTarget = nullptr;
         if (SkillFlag(pTxt, kFlagTargetCorpse)) {
             pTarget = SpawnCorpse(pUnit, pUnit, 0, 3, 0);
         } else if (nSkill != kLeap) {
@@ -150,11 +150,11 @@ std::vector<ModeRow> ModeSweep(int nClass) {
         // Leap ends only on its destination tile (sUpdateLeap), so it goes to a free point, not onto
         // the skeleton's tile; the client sends it at a point too.
         // Two more skeletons beside the target for the area and multi-target skills.
-        std::vector<D2UnitStrc *> aCrowd;
+        std::vector<UNIT *> aCrowd;
         if (pTarget && pTarget->eType == UNIT_MONSTER && !UnitIsDead(pTarget)) {
             aCrowd.push_back(pTarget);
             for (int d : {1, -1}) {
-                D2UnitStrc * p = SpawnNear(pTarget, 0, 1, d);
+                UNIT * p = SpawnNear(pTarget, 0, 1, d);
                 if (p) {
                     Toughen(p);
                     aCrowd.push_back(p);
@@ -174,7 +174,7 @@ std::vector<ModeRow> ModeSweep(int nClass) {
         }
         // What the cast left behind (missiles, auras, summons) runs on for a second.
         for (int i = 0; i < 25; i++) {
-            for (D2UnitStrc * p : aCrowd) {
+            for (UNIT * p : aCrowd) {
                 if (D2Game::UNIT::SUnit::FindUnitFromTable(Game(), UNIT_MONSTER, p->dwId) == p && !UnitIsDead(p)) {
                     Toughen(p);
                 }

@@ -430,7 +430,7 @@
         "Unknown1"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "799ef606",
       "paramStorage": [
@@ -641,7 +641,7 @@
         "Unknown3"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "8a03763d",
       "paramStorage": [

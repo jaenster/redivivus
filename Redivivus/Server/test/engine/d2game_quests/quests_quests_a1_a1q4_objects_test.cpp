@@ -29,7 +29,7 @@ D2QuestDataA1Q4Strc * Block(D2QuestDataStrc * pQuest) {
     return pQuest->pQuestSpecificData.pA1Q4;
 }
 
-int Mode(D2UnitStrc * pUnit) {
+int Mode(UNIT * pUnit) {
     return (int)pUnit->eAnimMode.eObjectMode;
 }
 
@@ -105,7 +105,7 @@ TEST_CASE("quests: A1Q4 the Inifuss tree drops the Scroll of Inifuss once") {
     CHECK(pQuest->sStateFunctions.fpQuestStateHandler[9] == A1Q4::PlayerDroppedWithQuestItemCallback);
     const std::vector<uint32_t> aItems = tSpawns.Added(UNIT_ITEM);
     REQUIRE(aItems.size() == 1);
-    D2UnitStrc * pDropped = D2Game::UNIT::SUnit::FindUnitFromTable(tPlayer.pGame, UNIT_ITEM, aItems[0]);
+    UNIT * pDropped = D2Game::UNIT::SUnit::FindUnitFromTable(tPlayer.pGame, UNIT_ITEM, aItems[0]);
     REQUIRE(pDropped != nullptr);
     CHECK(D2Common::ITEMS::Items::GetItemsTxtCode(pDropped) == kScrollOfInifuss);
     CHECK(pBlock->sSub.nScrollItemGUID == (int32_t)aItems[0]);
@@ -465,7 +465,7 @@ TEST_CASE("quests: A1Q4 level changes advance, spawn Cain in town and close the 
     CHECK(tSpawns.AddedOfClass(UNIT_MONSTER, 0x109) == 1);
     CHECK(pBlock->sSub.bCairnMonsterSaved == 1);
     CHECK(pBlock->sSub.bPendingCairnActivation == 0);
-    D2UnitStrc * pCain = D2Game::UNIT::SUnit::FindUnitFromTable(tPlayer.pGame, UNIT_MONSTER, pBlock->sSub.nCainMonsterGUID);
+    UNIT * pCain = D2Game::UNIT::SUnit::FindUnitFromTable(tPlayer.pGame, UNIT_MONSTER, pBlock->sSub.nCainMonsterGUID);
     REQUIRE(pCain != nullptr);
     CHECK(pCain->nClassId == 0x109);
     // Again: Cain is saved, no second one.
@@ -522,7 +522,7 @@ TEST_CASE("quests: A1Q4 Cain's start position, cage and portal objects") {
     CHECK(tSpawns.AddedOfClass(UNIT_MONSTER, 0x109) == 1);
     CHECK(pBlock->sSub.bCairnMonsterSaved == 1);
     CHECK(*((uint8_t *)&pBlock->sSub.dwCainPortalSpawnFlags + 2) == 1);
-    D2UnitStrc * pPortal = D2Game::UNIT::SUnit::FindUnitFromTable(tPlayer.pGame, UNIT_OBJECT, pBlock->nCainTownPortalGUID);
+    UNIT * pPortal = D2Game::UNIT::SUnit::FindUnitFromTable(tPlayer.pGame, UNIT_OBJECT, pBlock->nCainTownPortalGUID);
     REQUIRE(pPortal != nullptr);
     CHECK(pPortal->nClassId == kCainPortal);
     // Without the start object saved only the flags change.
@@ -537,7 +537,7 @@ TEST_CASE("quests: A1Q4 Cain's start position, cage and portal objects") {
     pBlock->ptCainPos.x += 2;
     CHECK(A1Q4::SpawnCainCage(tPlayer.pGame, tPlayer.pUnit) == 1);
     CHECK(*((uint8_t *)&pBlock->sSub.dwCainPortalSpawnFlags + 1) == 1);
-    D2UnitStrc * pCage = D2Game::UNIT::SUnit::FindUnitFromTable(tPlayer.pGame, UNIT_OBJECT, pBlock->nCainPortalGUID);
+    UNIT * pCage = D2Game::UNIT::SUnit::FindUnitFromTable(tPlayer.pGame, UNIT_OBJECT, pBlock->nCainPortalGUID);
     REQUIRE(pCage != nullptr);
     CHECK(pCage->nClassId == kCainPortal);
     // A position in no room: nudged by 3 and retried later.
@@ -601,7 +601,7 @@ TEST_CASE("quests: A1Q4 the Malus init and Wirt's gold") {
     CHECK(pBlock->sSub.nShieldsRemaining <= 18);
     const std::vector<uint32_t> aItems = tSpawns.Added(UNIT_ITEM);
     REQUIRE(aItems.size() == 1);
-    D2UnitStrc * pGold = D2Game::UNIT::SUnit::FindUnitFromTable(tPlayer.pGame, UNIT_ITEM, aItems[0]);
+    UNIT * pGold = D2Game::UNIT::SUnit::FindUnitFromTable(tPlayer.pGame, UNIT_ITEM, aItems[0]);
     REQUIRE(pGold != nullptr);
     CHECK(D2Common::ITEMS::Items::GetItemsTxtCode(pGold) == 0x20646c67);
     // Counted down to 0: nothing more.

@@ -55,7 +55,7 @@ constexpr uint32_t kRelocFlags = 0x10000u | 0x800u;
 
 }  // namespace
 
-WildernessScope::WildernessScope(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, int32_t eLevel, int32_t nSpawnMasks)
+WildernessScope::WildernessScope(::SGAMEDATA * pGame, UNIT * pPlayer, int32_t eLevel, int32_t nSpawnMasks)
     : m_pGame(pGame), m_pPlayer(pPlayer) {
     m_tSeeds.Take(m_pGame);
     Enter(eLevel, nSpawnMasks);
@@ -127,7 +127,7 @@ int32_t WildernessScope::Y() const {
     return t.y;
 }
 
-int32_t PlayerLevel(D2UnitStrc * pPlayer) {
+int32_t PlayerLevel(UNIT * pPlayer) {
     ROOM * pRoom = pPlayer ? D2Common::Units::UnitGetRoom(pPlayer) : nullptr;
     return pRoom ? (int32_t)Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom) : 0;
 }
@@ -195,7 +195,7 @@ ROOM * PopulatedRoom(::SGAMEDATA * pGame, int32_t eLevel, int32_t * pX, int32_t 
     return pRoom;
 }
 
-D2UnitStrc * FindObjectNear(ROOM * pRoom, int32_t nOperateFn) {
+UNIT * FindObjectNear(ROOM * pRoom, int32_t nOperateFn) {
     if (!pRoom) {
         return nullptr;
     }
@@ -207,7 +207,7 @@ D2UnitStrc * FindObjectNear(ROOM * pRoom, int32_t nOperateFn) {
         if (!pScan) {
             continue;
         }
-        for (D2UnitStrc * pUnit = pScan->pUnitList; pUnit; pUnit = pUnit->ptRoomNext) {
+        for (UNIT * pUnit = pScan->pUnitList; pUnit; pUnit = pUnit->ptRoomNext) {
             if (UnitGetType(pUnit) != UNIT_OBJECT) {
                 continue;
             }
@@ -227,7 +227,7 @@ std::set<std::pair<int32_t, uint32_t>> GameUnits(::SGAMEDATA * pGame) {
     }
     for (int t = 0; t < 5; t++) {
         for (int i = 0; i < 128; i++) {
-            for (D2UnitStrc * p = pGame->pUnitList[t][i]; p; p = p->pListNext) {
+            for (UNIT * p = pGame->pUnitList[t][i]; p; p = p->pListNext) {
                 tUnits.insert(std::make_pair((int32_t)p->eType, (uint32_t)p->dwId));
             }
         }
@@ -253,7 +253,7 @@ void FreeUnitsExcept(::SGAMEDATA * pGame, const std::set<std::pair<int32_t, uint
             return;
         }
         for (const auto & k : aNew) {
-            D2UnitStrc * p = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, (eD2UnitType)k.first, k.second);
+            UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, (eD2UnitType)k.first, k.second);
             if (p) {
                 D2Game::UNIT::SUnit::FreeServerUnit(pGame, p);
             }
@@ -559,7 +559,7 @@ MonsterSpawnOverride::~MonsterSpawnOverride() {
     }
 }
 
-void SetMonsterOwner(::SGAMEDATA * pGame, D2UnitStrc * pMonster, D2UnitStrc * pOwner) {
+void SetMonsterOwner(::SGAMEDATA * pGame, UNIT * pMonster, UNIT * pOwner) {
     if (!pGame || !pMonster || !pOwner || UnitGetType(pMonster) != UNIT_MONSTER) {
         return;
     }
@@ -617,7 +617,7 @@ std::vector<uint8_t> SystemMsgScope::Message(uint32_t nClientId, uint8_t nSubTyp
     return a;
 }
 
-bool PickUpDuringTrade(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc * pItem) {
+bool PickUpDuringTrade(::SGAMEDATA * pGame, UNIT * pPlayer, UNIT * pItem) {
     if (!pGame || !pPlayer || !pItem || UnitGetType(pPlayer) != UNIT_PLAYER) {
         return false;
     }
@@ -673,7 +673,7 @@ ROOM * SpawnRoom(::SGAMEDATA * pGame, int32_t eLevel, int32_t * pX, int32_t * pY
     return pRoom;
 }
 
-void SettleItemCommands(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void SettleItemCommands(::SGAMEDATA * pGame, UNIT * pUnit) {
     if (pGame && pUnit) {
         D2Game::UNIT::ProcessInventoryUpdates(pGame, pUnit);
     }
@@ -741,7 +741,7 @@ bool WorldPlayer::Ok() const {
     return m_pPlayer->pGame;
 }
 
-D2UnitStrc * WorldPlayer::Unit() const {
+UNIT * WorldPlayer::Unit() const {
     return m_pPlayer->pUnit;
 }
 

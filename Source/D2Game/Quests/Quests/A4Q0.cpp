@@ -42,13 +42,13 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
 
 // StatusFilter — stub: always returns false. QUEST_SpokeToTyrael has no status-bar/visibility logic of its own.
 // 1.14d mac: 002353ca
-bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
+bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
     return false;
 }
 
 // ActiveFilter — returns true (quest interaction active) only for target class 0x16f (Tyrael) while QUEST_SpokeToTyrael is not yet Completed; false otherwise. Governs whether the quest icon/interaction shows on Tyrael.
 // 1.14d mac: 002353d1
-bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
+bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, ::UNIT * pUnitEx) {
     if (nTargetClassId == 0x16f) {
       BOOL bIsCompleted;
       /* GetQuestState(record, 0x18=QUEST_SpokeToTyrael, 0=QUESTSTATE_Completed):

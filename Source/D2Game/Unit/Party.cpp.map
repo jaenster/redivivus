@@ -22,7 +22,7 @@
         "AddUnitStat"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitStat",
         "int32_t",
         "uint32_t"
@@ -189,7 +189,7 @@
       "usedTypes": [
         "D2UnitPartyControlSub",
         "D2UnitPartyControlSubSub",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -331,7 +331,7 @@
       "usedTypes": [
         "D2UnitPartyControlSub",
         "D2UnitPartyControlSubSub",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int16_t",
         "int32_t"
@@ -403,7 +403,7 @@
         "StatsGetCurrentStat"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "cc7d6107",
@@ -437,7 +437,7 @@
         "CheckForModeZeroDeath"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "51754a39",
@@ -476,7 +476,7 @@
       "usedTypes": [
         "D2UnitPartyControlSub",
         "D2UnitPartyControlSubSub",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "fpExecuteOnUnitFunction",
         "int32_t",
@@ -524,7 +524,7 @@
         "ROOM",
         "D2UnitPartyControlSub",
         "D2UnitPartyControlSubSub",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2LevelId",
         "pfnPartyMemberFilter",
@@ -566,7 +566,7 @@
         "StatsGetCurrentStat"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -612,7 +612,7 @@
         "D2ClientStrc",
         "D2UnitPartyControlSub",
         "D2UnitPartyControlSubSub",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint16_t"
       ],
@@ -648,7 +648,7 @@
       "usedTypes": [
         "D2UnitPartyControlSub",
         "D2UnitPartyControlSubSub",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int16_t",
         "int32_t",
@@ -692,7 +692,7 @@
       "usedTypes": [
         "D2UnitPartyControlSub",
         "D2UnitPartyControlSubSub",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int16_t",
         "int32_t",
@@ -727,7 +727,7 @@
         "IteratePartyMembersInSameLevel"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint16_t",
         "uint32_t"
@@ -759,7 +759,7 @@
         "IteratePartyMembersInSameLevel"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -805,7 +805,7 @@
         "ROOM",
         "D2UnitPartyControlSub",
         "D2UnitPartyControlSubSub",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2LevelId",
         "eD2PlayerAnimMode",

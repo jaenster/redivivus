@@ -23,13 +23,13 @@ const uint32_t kRootList = 0x80000000u;
 
 int gnCallbacks = 0;
 
-void __fastcall CountCallback(D2UnitStrc *, int, uint32_t, D2UnitStrc *) {
+void __fastcall CountCallback(UNIT *, int, uint32_t, UNIT *) {
     gnCallbacks++;
 }
 
 // Every unit-level reader and writer that needs a root list, for a unit whose list is missing or
 // not a root: they read 0 / null and change nothing.
-void CheckWithoutRootList(D2UnitStrc * pUnit) {
+void CheckWithoutRootList(UNIT * pUnit) {
     CHECK(SE::GetStatsByState(pUnit, STATE_poison) == nullptr);
     CHECK(SE::GetStatsByFlags(pUnit, 0x80) == nullptr);
     CHECK(SE::GetStatListByStateOrFlagsIfNotExists(pUnit, STATE_poison, 0) == nullptr);
@@ -67,7 +67,7 @@ TEST_CASE("d2common: a unit without a root stat list reads no stats and keeps no
     free(pBare);
 
     // A list without the root flag (the unit's own, the flag taken away for the case).
-    D2UnitStrc * pUnit = D2cNewUnit(UNIT_MONSTER, 0, 2);
+    UNIT * pUnit = D2cNewUnit(UNIT_MONSTER, 0, 2);
     SE::SetUnitStat(pUnit, UNITSTAT_strength, 9, 0);
     REQUIRE(SE::GetUnitStat(pUnit, UNITSTAT_strength, 0) == 9);
     const uint32_t nFlags = pUnit->pStatsEx->sStatList.nFlags;
@@ -120,7 +120,7 @@ TEST_CASE("d2common: stat list helpers ignore a missing list or unit") {
     SE::FreeStatList(&pList->sStatList);
 
     // An item with no list and a unit without a callback partner.
-    D2UnitStrc * pl = D2cNewUnit(UNIT_PLAYER, 1, 1);
+    UNIT * pl = D2cNewUnit(UNIT_PLAYER, 1, 1);
     D2cTestUnit * pBareItem = D2cMakeUnit(UNIT_ITEM, 0, 5);
     CHECK(SE::ActivateItemStats(pl, &pBareItem->u) == 0);
     CHECK(SE::DeactivateItemStats(pl, &pBareItem->u) == 0);
@@ -138,10 +138,10 @@ TEST_CASE("d2common: stat list helpers ignore a missing list or unit") {
 // damage-related ones - and the call itself reports 0.
 TEST_CASE("d2common: activating or deactivating an unattached item attaches it") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * pl = D2cNewUnit(UNIT_PLAYER, 1, 1);
+    UNIT * pl = D2cNewUnit(UNIT_PLAYER, 1, 1);
     D2UnitDataItemStrc tData;
     memset(&tData, 0, sizeof(tData));
-    D2UnitStrc * item = D2cNewUnit(UNIT_ITEM, 0, 2);
+    UNIT * item = D2cNewUnit(UNIT_ITEM, 0, 2);
     item->pUnitData.pUnitDataItem = &tData;
     SE::SetUnitStat(item, UNITSTAT_strength, 5, 0);
     SE::SetUnitStat(item, UNITSTAT_mindamage, 7, 0);
@@ -152,7 +152,7 @@ TEST_CASE("d2common: activating or deactivating an unattached item attaches it")
     SE::RemoveFromOwnerAndRecalc(pl, item);
     CHECK(SE::StatsGetCurrentStat(pl, UNITSTAT_strength, 0) == 0);
 
-    D2UnitStrc * item2 = D2cNewUnit(UNIT_ITEM, 0, 3);
+    UNIT * item2 = D2cNewUnit(UNIT_ITEM, 0, 3);
     item2->pUnitData.pUnitDataItem = &tData;
     SE::SetUnitStat(item2, UNITSTAT_strength, 2, 0);
     SE::SetUnitStat(item2, UNITSTAT_mindamage, 3, 0);

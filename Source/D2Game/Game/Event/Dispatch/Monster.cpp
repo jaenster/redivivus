@@ -112,12 +112,12 @@
 namespace D2Game::GAME::Event::Dispatch::Monster {
 
 // 1.14d mac: 001db955
-void __fastcall RemoveStatListFromUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nEventKey, int32_t nEventData) {
+void __fastcall RemoveStatListFromUnit(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nEventKey, int32_t nEventData) {
     D2Common::Stats::StatsEx::RemoveStatListAfterTimeout(pUnit, pGame->dwGameFrame);
 }
 
 // 1.14d mac: 001db978
-void __fastcall MonmodeUpdateHoverTextExpiry(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nEventKey, int32_t nEventData) {
+void __fastcall MonmodeUpdateHoverTextExpiry(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nEventKey, int32_t nEventData) {
     if (!pUnit) {
       return;
     }
@@ -140,13 +140,13 @@ void __fastcall MonmodeUpdateHoverTextExpiry(::SGAMEDATA * pGame, D2UnitStrc * p
 }
 
 // 1.14d mac: 001dbd60
-void __fastcall AiClearSwitchAiTargetParamsCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nEventKey, int32_t nEventData) {
+void __fastcall AiClearSwitchAiTargetParamsCallback(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nEventKey, int32_t nEventData) {
     D2Game::Monster::MonsterAI::AiClearSwitchAiTargetParams(pUnit);
 }
 
 // Server-side monster timer-event dispatcher. Routes a fired timer event (eTimerType) to the appropriate handler in pTimerMethods.fpFunctionExByType[]. For freeze-sensitive event types (STATREGEN, TRAP, ACTIVESTATE, PERIODICSKILLS, REMOVESTATE), dispatches unconditionally. For all other types, first checks that the monster is not frozen (STATE_freeze) or is in mode-zero-death before dispatching. Events beyond UNITEVENTCALLBACK_REMOVESKILLCOOLDOWN are silently ignored.
 // 1.14d mac: 001db9ff
-void __fastcall DefaultCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2TimerTypeDWORD eTimerType, int32_t nEventKey, int32_t nEventData) {
+void __fastcall DefaultCallback(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2TimerTypeDWORD eTimerType, int32_t nEventKey, int32_t nEventData) {
     if (eTimerType > UNITEVENTCALLBACK_REMOVESKILLCOOLDOWN) {
       return;
     }
@@ -171,7 +171,7 @@ void __fastcall DefaultCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Time
 }
 
 // 1.14d mac: 001dbd76
-void __fastcall BarbFindItemSkill(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pAttacker, uint32_t dwUnused) {
+void __fastcall BarbFindItemSkill(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pAttacker, uint32_t dwUnused) {
     D2ModeChangeStrc sModeChange;
     sModeChange.pTargetUnit = pAttacker;
     sModeChange.pUnit = pUnit;
@@ -197,7 +197,7 @@ static inline int32_t MONSTER_GetClassBaseIdInline(int32_t nClassId) {
 }
 
 // 1.14d mac: 001dc03f
-void __fastcall EndOfFrameAiDispatch(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall EndOfFrameAiDispatch(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     // Static local variables (originally global data)
     static uint8_t UnknownModeValueArray[16] = {
     0x0,
@@ -277,7 +277,7 @@ void __fastcall EndOfFrameAiDispatch(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 }
 
 // Kills a monster via a system-generated (non-player) kill. Clears the monster's current skill, builds a D2MonsterKillStrc (attacker from GetTargetEx, death anim mode 'e' for ghosts/non-solid else 'd'), and calls ExecuteLifecycleTransition. If the unit is frozen but not in mode-zero-death, returns early; otherwise triggers ExecuteAiFunc to process death AI.
-void __fastcall MonmodeEndTrappedSoulAttack(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall MonmodeEndTrappedSoulAttack(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     BOOL bIsModeZeroDeath;
     D2Common::Units::SetCurrentSkill(pUnit, nullptr);
     D2ModeChangeStrc sMonsterKill;
@@ -310,7 +310,7 @@ void __fastcall MonmodeEndTrappedSoulAttack(::SGAMEDATA * pGame, D2UnitStrc * pU
 }
 
 // Handles a monster's death triggered by its attacker. Clears current skill, builds a D2MonsterKillStrc with victim/attacker (via GetTargetEx), selects death animation mode ('d' normal or 'e' for undead via MvFlags1), then calls ExecuteLifecycleTransition. If the monster is frozen and not in mode-0 death it returns early; otherwise drives the monster AI death function.
-void __fastcall MonmodeEndTrappedSoulSkill(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall MonmodeEndTrappedSoulSkill(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     BOOL bIsModeZeroDeath;
     D2Common::Units::SetCurrentSkill(pUnit, nullptr);
     D2ModeChangeStrc sMonsterKill;
@@ -343,7 +343,7 @@ void __fastcall MonmodeEndTrappedSoulSkill(::SGAMEDATA * pGame, D2UnitStrc * pUn
 }
 
 // 1.14d mac: 001dcadb
-BOOL __fastcall MonmodeProcessWalkWithTrails(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+BOOL __fastcall MonmodeProcessWalkWithTrails(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     BOOL eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_blaze);
     if (eState) {
       SKILLS::SkillSor::BlazePath(pGame, pUnit);
@@ -364,7 +364,7 @@ BOOL __fastcall MonmodeProcessWalkWithTrails(::SGAMEDATA * pGame, D2UnitStrc * p
 }
 
 // 1.14d mac: 001dd228
-BOOL __fastcall MonmodeProcessRunMovement(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+BOOL __fastcall MonmodeProcessRunMovement(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     int32_t nMoveResult = UNIT::SUnit::ProcessUnitMovement(pGame, pUnit);
     if (nMoveResult == 2) {
       EndOfFrameAiDispatch(pGame, pUnit);
@@ -376,7 +376,7 @@ BOOL __fastcall MonmodeProcessRunMovement(::SGAMEDATA * pGame, D2UnitStrc * pUni
 
 // Processes the get-hit recovery event for a monster. Restores path velocity, checks monster's GetHit stat flag; if absent, schedules a delayed re-event instead. Special-cases monster base ID 0x4E (Diablo) with longer stun-dependent recovery delays. Otherwise clears current skill and transitions the monster to GetHit mode via ExecuteLifecycleTransition.
 // 1.14d mac: 001dcf53
-void __fastcall MonmodeEndKnockback(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall MonmodeEndKnockback(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2Common::PATH::DynamicPath::RestoreVelocityAndPathType(pUnit->pPath.pDynamicPath);
     const int32_t nClassId = UnitGetClass(pUnit);
     if (!D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(nClassId, eD2MonsterAnimMode_ns::GetHit)) {
@@ -408,7 +408,7 @@ void __fastcall MonmodeEndKnockback(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 001dcf06
-BOOL __fastcall MonmodeUpdateKnockback(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+BOOL __fastcall MonmodeUpdateKnockback(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     UNIT::SUnit::ProcessUnitMovement(pGame, pUnit);
     D2Common::Units::AdvanceAnimFrame(pUnit);
     uint32_t bAtEndOfCycle = D2Common::Units::IsAtEndOfFrameCycle(pUnit);
@@ -421,7 +421,7 @@ BOOL __fastcall MonmodeUpdateKnockback(::SGAMEDATA * pGame, D2UnitStrc * pUnit) 
 }
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_6(D2UnitStrc * p) {
+static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_6(::UNIT * p) {
     if (!p) {
         return 0;
     }
@@ -429,7 +429,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_6(D2UnitStrc * p) {
 }
 
 // 1.14d mac: 001dd10c
-BOOL __fastcall UpdateSkillCastAnimation(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+BOOL __fastcall UpdateSkillCastAnimation(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     uint32_t bAtEndOfFrame = D2Common::Units::IsAtEndOfFrameCycle(pUnit);
     if (bAtEndOfFrame) {
       EndOfFrameAiDispatch(pGame, pUnit);

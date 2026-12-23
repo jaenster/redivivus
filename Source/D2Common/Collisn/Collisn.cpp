@@ -28,12 +28,12 @@ static_assert(sizeof(void*) != 4 || offsetof(D2RoomCollisionGridStrc, aMap) == 0
 
 #ifndef RECON_FPTD_pfnUnitProximityTest
 #define RECON_FPTD_pfnUnitProximityTest
-typedef int32_t (__fastcall *pfnUnitProximityTest)(D2UnitStrc * pUnit, void * pCallbackParam);
+typedef int32_t (__fastcall *pfnUnitProximityTest)(UNIT * pUnit, void * pCallbackParam);
 #endif
 
 #ifndef RECON_FPTD_fpMissileSrvDoFuncData
 #define RECON_FPTD_fpMissileSrvDoFuncData
-typedef int (__fastcall *fpMissileSrvDoFuncData)(D2UnitStrc * pUnit, void * pContext);
+typedef int (__fastcall *fpMissileSrvDoFuncData)(UNIT * pUnit, void * pContext);
 #endif
 
 

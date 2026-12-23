@@ -22,7 +22,7 @@ D2QuestDataStrc * Eve(::SGAMEDATA * pGame) {
     return Quest(pGame, QUESTINT_EveOfDestruction);
 }
 
-D2ObjectInitFnArg InitArg(TestPlayer & t, D2UnitStrc * pObject) {
+D2ObjectInitFnArg InitArg(TestPlayer & t, UNIT * pObject) {
     D2ObjectInitFnArg tArg;
     memset(&tArg, 0, sizeof(tArg));
     tArg.pGame = t.pGame;
@@ -31,7 +31,7 @@ D2ObjectInitFnArg InitArg(TestPlayer & t, D2UnitStrc * pObject) {
     return tArg;
 }
 
-D2UnitStrc * MakeObject(TestPlayer & t, int nClass) {
+UNIT * MakeObject(TestPlayer & t, int nClass) {
     return D2Game::UNIT::SUnit::CreateUnit(UNIT_OBJECT, nClass, D2Common::Units::GetXPosFromDynamicPathUnit(t.pUnit) + 4,
                                            D2Common::Units::GetYPosFromDynamicPathUnit(t.pUnit) + 4, t.pGame,
                                            D2Common::Units::UnitGetRoom(t.pUnit), 1, 0, 0);
@@ -287,7 +287,7 @@ TEST_CASE("quests: A5Q6 gossip rows, the town lines and the level changes") {
     // Anya 3, Cain 5, Tyrael 2); step set without JustCompleted -> nothing; step missing -> the "first"
     // row (2, Cain 4). Cain says nothing at all once Step0x10 is set.
     struct Npc {
-        D2UnitStrc * pNpc;
+        UNIT * pNpc;
         int16_t nClass;
         eD2QuestState eStep;
         int nFirst;
@@ -424,7 +424,7 @@ TEST_CASE("quests: A5Q6 Baal's death locks out the absent and credits the party"
     CHECK(HasAlert(pB->Drain(), 0x24, 2));
     CHECK_FALSE(Has(pRecA, QUEST_EveOfDestruction, QUESTSTATE_CannotCompleteQuestInGame));
     bool bFx = false;
-    for (D2UnitStrc * pMissile : NewUnits(pGame, UNIT_MISSILE, aMissiles)) {
+    for (UNIT * pMissile : NewUnits(pGame, UNIT_MISSILE, aMissiles)) {
         bFx = bFx || UnitGetClass(pMissile) == MISSILE_BaalfxControl;
     }
     CHECK(bFx);
@@ -486,7 +486,7 @@ TEST_CASE("quests: A5Q6 the Worldstone objects, the zoo roll and Tyrael's arriva
     ::SGAMEDATA * pGame = p->pGame;
     D2QuestDataStrc * pQuest = Eve(pGame);
     D2QuestDataA5Q6Strc * pBlock = pQuest->pQuestSpecificData.pA5Q6;
-    D2UnitStrc * pObject = MakeObject(*p, 0x1db);
+    UNIT * pObject = MakeObject(*p, 0x1db);
     REQUIRE(pObject != nullptr);
     D2ObjectInitFnArg tInit = InitArg(*p, pObject);
 
@@ -539,9 +539,9 @@ TEST_CASE("quests: A5Q6 the Worldstone objects, the zoo roll and Tyrael's arriva
     // Tyrael (0x209) appears in neutral mode about 5 tiles up-left of the unit.
     const std::vector<uint32_t> aMonsters = D2GamePlayersTest::UnitGuids(pGame, UNIT_MONSTER);
     A5Q6::SpawnTyrael(pGame, D2Common::Units::UnitGetRoom(p->pUnit), p->pUnit);
-    std::vector<D2UnitStrc *> aNew = NewUnits(pGame, UNIT_MONSTER, aMonsters);
+    std::vector<UNIT *> aNew = NewUnits(pGame, UNIT_MONSTER, aMonsters);
     bool bTyrael = false;
-    for (D2UnitStrc * pMonster : aNew) {
+    for (UNIT * pMonster : aNew) {
         bTyrael = bTyrael || UnitGetClass(pMonster) == kTyrael;
     }
     CHECK(bTyrael);

@@ -573,7 +573,7 @@ static uint32_t RunDrawModeGameLoopAlt(int32_t nDrawMode, uint32_t dwRetVal) {
     return dwRetVal;
 }
 
-void __fastcall SetUnitFlag(D2UnitStrc * pUnit, uint16_t wFlag, BOOL bSet) {
+void __fastcall SetUnitFlag(::UNIT * pUnit, uint16_t wFlag, BOOL bSet) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
       return;
     }
@@ -585,7 +585,7 @@ void __fastcall SetUnitFlag(D2UnitStrc * pUnit, uint16_t wFlag, BOOL bSet) {
     pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.wClientFlags &= ~wFlag;
 }
 
-void __fastcall SetPlayerPendingInteract(D2UnitStrc * pUnit, int bPendingInteract) {
+void __fastcall SetPlayerPendingInteract(::UNIT * pUnit, int bPendingInteract) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer)) {
       return;
     }
@@ -593,7 +593,7 @@ void __fastcall SetPlayerPendingInteract(D2UnitStrc * pUnit, int bPendingInterac
     pUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract = bPendingInteract;
 }
 
-int __fastcall GetPlayerQueuedSkill(D2UnitStrc * pUnit) {
+int __fastcall GetPlayerQueuedSkill(::UNIT * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
       return pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId;
     }
@@ -601,7 +601,7 @@ int __fastcall GetPlayerQueuedSkill(D2UnitStrc * pUnit) {
     return 0;
 }
 
-int __fastcall GetPlayerPendingInteract(D2UnitStrc * pUnit) {
+int __fastcall GetPlayerPendingInteract(::UNIT * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
       return pUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract;
     }
@@ -609,7 +609,7 @@ int __fastcall GetPlayerPendingInteract(D2UnitStrc * pUnit) {
     return 0;
 }
 
-int __fastcall GetPlayerTargetUnitType(D2UnitStrc * pUnit) {
+int __fastcall GetPlayerTargetUnitType(::UNIT * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
       return pUnit->pUnitData.pUnitDataPlayer->eTargetUnitType;
     }
@@ -617,7 +617,7 @@ int __fastcall GetPlayerTargetUnitType(D2UnitStrc * pUnit) {
     return 0;
 }
 
-int __fastcall GetPlayerTargetUnitGUID(D2UnitStrc * pUnit) {
+int __fastcall GetPlayerTargetUnitGUID(::UNIT * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
       return pUnit->pUnitData.pUnitDataPlayer->nTargetUnitGUID;
     }
@@ -633,7 +633,7 @@ void __stdcall PreloadMonsterCofsInAdjacentRooms() {
     uint32_t nCount;
     ROOM** pAdjacentRooms;
     uint32_t nRoomCount;
-    D2UnitStrc* pUnit = UNIT::Player::UnitGetControlUnit();
+    ::UNIT* pUnit = UNIT::Player::UnitGetControlUnit();
     if (!pUnit) {
       return;
     }
@@ -657,7 +657,7 @@ void __stdcall PreloadMonsterCofsInAdjacentRooms() {
 }
 
 // 1.14d mac: 00120ddc
-void __fastcall UpdateUnitLightRadius(D2UnitStrc * pUnit, int32_t nRadiusBonus) {
+void __fastcall UpdateUnitLightRadius(::UNIT * pUnit, int32_t nRadiusBonus) {
     D2MonStats2Txt* pMonStats2;
     uint32_t nLightRadius;
     if (!pUnit) {
@@ -693,7 +693,7 @@ void __fastcall UpdateUnitLightRadius(D2UnitStrc * pUnit, int32_t nRadiusBonus) 
     Draw::LightMap::SetRadius(pLightMap, (int)nLightRadius <= 0 ? 0 : nLightRadius);
 }
 
-void __fastcall SetUnitLightColor(D2UnitStrc * pUnit, int32_t dwRGB) {
+void __fastcall SetUnitLightColor(::UNIT * pUnit, int32_t dwRGB) {
     if (!(pUnit && (UnitGetType(pUnit) == UNIT_PLAYER || UnitGetType(pUnit) == UNIT_MONSTER))) {
       return;
     }

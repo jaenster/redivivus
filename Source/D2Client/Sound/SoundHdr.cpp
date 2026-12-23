@@ -145,7 +145,7 @@ static void sCompleteAsyncLoad(D2SoundsTxt * pSoundHdr) {
 }
 
 eD2LevelId __stdcall GetCurrentLevelId() {
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     if (!pUnit) {
       return LEVEL_None;
     }
@@ -161,7 +161,7 @@ eD2LevelId __stdcall GetCurrentLevelId() {
 
 // 1.14d mac: 00094d9a
 uint32_t __stdcall GetSoundEnv() {
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     ROOM* pRoom = pUnit ? D2Common::Units::UnitGetRoom(pUnit) : nullptr;
     eD2LevelId eLevel = pRoom ? D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom) : LEVEL_None;
     if (eLevel == LEVEL_None) {

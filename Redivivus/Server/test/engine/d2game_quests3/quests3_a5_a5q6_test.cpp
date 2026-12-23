@@ -21,7 +21,7 @@ namespace {
 
 namespace A5Q6 = D2Game::Quests::QUESTS::A5Q6;
 
-eD2LevelId Where(D2UnitStrc * pUnit) {
+eD2LevelId Where(UNIT * pUnit) {
     return d2game_quests_a5::LevelOf(pUnit);
 }
 
@@ -91,7 +91,7 @@ TEST_CASE("quests: A5Q6 Baal's death in the chamber drops gold for each player p
     ClearQuest(pRec, QUEST_EveOfDestruction);
     pQuest->bIsNotIntroduction = 1;
     pQuest->nStateFlag = 3;
-    D2UnitStrc * pBaal = MonsterBeside(*p, MonsterUnitSkeleton1, 3, 3);
+    UNIT * pBaal = MonsterBeside(*p, MonsterUnitSkeleton1, 3, 3);
     REQUIRE(pBaal);
     d2game_quests_a5::PortalFlagReset tFlag(D2Common::Units::UnitGetRoom(pBaal));
     p->Drain();
@@ -106,7 +106,7 @@ TEST_CASE("quests: A5Q6 Baal's death in the chamber drops gold for each player p
     const int nGold = AddedItemsOfCode(pGame, tSpawn, Code4('g', 'l', 'd', ' '));
     CHECK(nGold == 1);
     for (uint32_t nGuid : tSpawn.Added(UNIT_ITEM)) {
-        D2UnitStrc * pItem = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nGuid);
+        UNIT * pItem = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nGuid);
         if (pItem && ItemCode(pItem) == Code4('g', 'l', 'd', ' ')) {
             const int nAmount = D2Common::Stats::StatsEx::GetUnitStat(pItem, UNITSTAT_gold, 0);
             CHECK(nAmount >= 1500);

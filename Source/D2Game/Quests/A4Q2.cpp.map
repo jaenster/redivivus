@@ -45,7 +45,7 @@
       ],
       "usedTypes": [
         "D2QuestDataA4Q1Strc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -140,7 +140,7 @@
       "usedTypes": [
         "D2BitBufferStrc",
         "D2QuestDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "1bd33971",
@@ -210,7 +210,7 @@
         "SetQuestState"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "0f27a4d8",
@@ -250,7 +250,7 @@
         "D2QuestArgStrc",
         "D2QuestDataA4Q2Strc",
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "POINT",
         "int32_t"
       ],
@@ -361,7 +361,7 @@
         "SendQuestStatePacket"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "e1a5534a",
@@ -401,7 +401,7 @@
       "usedTypes": [
         "D2SCmdQuestAlertStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "788577cf",
@@ -438,7 +438,7 @@
       ],
       "usedTypes": [
         "D2SCmdQuestAlertStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "1e4ef288",
@@ -481,7 +481,7 @@
         "D2SCmdQuestAlertStrc",
         "D2QuestDataStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "06406dfa",
@@ -517,7 +517,7 @@
       "usedTypes": [
         "D2QuestDataA4Q2Strc",
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "80dc4229",
@@ -605,7 +605,7 @@
       "usedTypes": [
         "D2BitBufferStrc",
         "D2QuestDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "346c4e18",
@@ -645,7 +645,7 @@
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eAct"
       ],
@@ -683,7 +683,7 @@
         "ExecuteFuncForEveryPartyMember"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "4054a514",
@@ -719,7 +719,7 @@
         "SendQuestUpdateToPlayer"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "e4ea441e",
@@ -820,7 +820,7 @@
         "EnableWaypoint"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int16_t"
       ],
@@ -926,7 +926,7 @@
       "usedTypes": [
         "D2BitBufferStrc",
         "ROOM *",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -995,7 +995,7 @@
       "usedTypes": [
         "D2ModeChangeStrc",
         "D2QuestDataA4Q2Strc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2LevelId",
         "int32_t"
@@ -1155,7 +1155,7 @@
       "usedTypes": [
         "D2ObjectOperateFnArg",
         "D2ObjectsTxt",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "a25042ca",
       "paramStorage": [
@@ -1212,7 +1212,7 @@
       "usedTypes": [
         "D2QuestDataA4Q2Strc",
         "D2QuestDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "POINT",
         "SGAMEDATA"
       ],

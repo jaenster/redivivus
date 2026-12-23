@@ -25,7 +25,7 @@ using d2game_monai2::FindMonster;
 using d2game_monai2::Mode;
 using d2game_monai2::V;
 
-typedef void(__fastcall * ThinkFn)(::SGAMEDATA *, D2UnitStrc *, D2AiParamStrc *);
+typedef void(__fastcall * ThinkFn)(::SGAMEDATA *, UNIT *, D2AiParamStrc *);
 
 // The monster modes (monmode.txt rows).
 constexpr uint32_t kModeDeath = 0;
@@ -42,13 +42,13 @@ constexpr uint32_t kModeSkill3 = 10;
 constexpr uint32_t kModeSkill4 = 11;
 constexpr uint32_t kModeDead = 12;
 
-inline void SetSeed(D2UnitStrc * p, uint32_t n) {
+inline void SetSeed(UNIT * p, uint32_t n) {
     D2Common::Seed::InitSeedParam666(&p->sSeed, (int32_t)n);
 }
 
 // The parameter block ExecuteAiFunc (0x005d4160 area) builds: AI record, monstats rows, the target
 // and its distance and engagement as AiDecideTarget leaves them.
-inline D2AiParamStrc Param(D2UnitStrc * pMon, D2UnitStrc * pTarget, int32_t nDistance, int32_t bEngaged) {
+inline D2AiParamStrc Param(UNIT * pMon, UNIT * pTarget, int32_t nDistance, int32_t bEngaged) {
     D2AiParamStrc t;
     memset(&t, 0, sizeof(t));
     t.pMonsterAiGeneral = AiOf(pMon);
@@ -60,7 +60,7 @@ inline D2AiParamStrc Param(D2UnitStrc * pMon, D2UnitStrc * pTarget, int32_t nDis
     return t;
 }
 
-inline void Think(ThinkFn pfn, ::SGAMEDATA * pGame, D2UnitStrc * pMon, D2UnitStrc * pTarget, int32_t nDistance,
+inline void Think(ThinkFn pfn, ::SGAMEDATA * pGame, UNIT * pMon, UNIT * pTarget, int32_t nDistance,
                   int32_t bEngaged) {
     D2AiParamStrc t = Param(pMon, pTarget, nDistance, bEngaged);
     pfn(pGame, pMon, &t);
@@ -68,7 +68,7 @@ inline void Think(ThinkFn pfn, ::SGAMEDATA * pGame, D2UnitStrc * pMon, D2UnitStr
 
 // The same with another monstats.txt row's AI parameters and skills, for a think whose row the engine
 // does not place (a think reads only pAiParam->pMonStats for them).
-inline void ThinkAs(ThinkFn pfn, ::SGAMEDATA * pGame, D2UnitStrc * pMon, int nRow, D2UnitStrc * pTarget,
+inline void ThinkAs(ThinkFn pfn, ::SGAMEDATA * pGame, UNIT * pMon, int nRow, UNIT * pTarget,
                     int32_t nDistance, int32_t bEngaged) {
     D2AiParamStrc t = Param(pMon, pTarget, nDistance, bEngaged);
     t.pMonStats = d2game_units::MonStats(nRow);
@@ -76,7 +76,7 @@ inline void ThinkAs(ThinkFn pfn, ::SGAMEDATA * pGame, D2UnitStrc * pMon, int nRo
 }
 
 // Frames until the monster's next AI think (its UNITEVENTCALLBACK_AITHINK timer), -1 when none.
-inline int32_t ThinkIn(::SGAMEDATA * pGame, D2UnitStrc * pMon) {
+inline int32_t ThinkIn(::SGAMEDATA * pGame, UNIT * pMon) {
     const uint32_t n = D2Game::GAME::Event::GetTimerFrame(pGame, pMon, (eD2TimerTypeDWORD)UNITEVENTCALLBACK_AITHINK);
     if (!n) {
         return -1;
@@ -87,14 +87,14 @@ inline int32_t ThinkIn(::SGAMEDATA * pGame, D2UnitStrc * pMon) {
 // A monster placed as CreateMonster (0x005a9c90 area) places one once it has its spot, for rows whose
 // own spawn rules refuse the Cold Plains (a spawnCol 1 row like the swamp dweller only spawns on a
 // room's water tiles): CreateUnit at (dx, dy) from the player, the region's spawn count, its coord list.
-inline D2UnitStrc * SpawnRaw(Field & f, int nClass, int dx, int dy, uint32_t nSeed) {
+inline UNIT * SpawnRaw(Field & f, int nClass, int dx, int dy, uint32_t nSeed) {
     const POINT t = Coords(f.Player());
     ROOM * pRoom = D2Common::Collision::DungeonFindRoomGame(f.Room(), t.x + dx, t.y + dy);
     if (!pRoom) {
         return nullptr;
     }
     d2game_units::ResetSeed(nSeed);
-    D2UnitStrc * p = D2Game::UNIT::SUnit::CreateUnit(UNIT_MONSTER, nClass, t.x + dx, t.y + dy, f.Game(), pRoom, 1,
+    UNIT * p = D2Game::UNIT::SUnit::CreateUnit(UNIT_MONSTER, nClass, t.x + dx, t.y + dy, f.Game(), pRoom, 1,
                                                      (int32_t)kModeNeutral, 0);
     if (!p) {
         return nullptr;
@@ -109,12 +109,12 @@ inline D2UnitStrc * SpawnRaw(Field & f, int nClass, int dx, int dy, uint32_t nSe
 inline int32_t Aip(int nRow, ::SGAMEDATA * pGame, int n) {
     return d2game_units::MonStats(nRow)->aip[n - 1][pGame->nDifficulty];
 }
-inline int32_t Aip(D2UnitStrc * pMon, ::SGAMEDATA * pGame, int n) {
+inline int32_t Aip(UNIT * pMon, ::SGAMEDATA * pGame, int n) {
     return D2Game::Monster::MonsterMode::GetMonStatsTxtFromUnitInline(pMon)->aip[n - 1][pGame->nDifficulty];
 }
 
 // Back to neutral mode as the AI puts a monster there (ChangeModeAndTargetUnit 0x005ddf90).
-inline void ToNeutral(::SGAMEDATA * pGame, D2UnitStrc * pMon) {
+inline void ToNeutral(::SGAMEDATA * pGame, UNIT * pMon) {
     D2Game::Monster::AI::ChangeModeAndTargetUnit(pGame, pMon, (int32_t)kModeNeutral, nullptr);
 }
 
@@ -133,7 +133,7 @@ inline D2SeedStrc Step(const D2SeedStrc & tSeed) {
     return t;
 }
 // The n-th roll % nMod from the unit's seed as it is now (n = 0 the next one).
-inline uint32_t Roll(D2UnitStrc * p, int n, uint32_t nMod) {
+inline uint32_t Roll(UNIT * p, int n, uint32_t nMod) {
     D2SeedStrc t = p->sSeed;
     for (int i = 0; i < n; i++) {
         t = Step(t);

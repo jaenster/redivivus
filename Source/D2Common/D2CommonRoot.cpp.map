@@ -121,7 +121,7 @@
         "RandomRandomNumberSelector"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "2b568e62",
       "paramStorage": [

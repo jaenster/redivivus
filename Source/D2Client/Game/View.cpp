@@ -470,7 +470,7 @@ void __stdcall DrawOverlayArcaneStars() {
 }
 
 // Draws Ancients arena background with parallax scrolling summit (summit01.dc6, 4-tile wrap) and animated clouds (cloud01.dc6, 10 instances with RNG positions/velocities). Cloud positions stored in gAncientsBackgroundCellPtrs array. Scroll offset calculated from player X position delta divided by 8. Supports 800x600 and higher resolutions.
-static void sDrawBackgroundAncients(D2UnitStrc * pPlayerUnit) {
+static void sDrawBackgroundAncients(::UNIT * pPlayerUnit) {
     // Static local variables (originally global data)
     static D2SeedStrc * gpAncientsCloudSeed = (D2SeedStrc *)&D2Client::GAME::View::gAncientsCloudSeed; D2_STATIC_GUARD(gpAncientsCloudSeed, "D2Client::GAME::View::sDrawBackgroundAncients::gpAncientsCloudSeed");
     static int gaAncientsCloudYPos[10] = {}; D2_STATIC_GUARD(gaAncientsCloudYPos, "D2Client::GAME::View::sDrawBackgroundAncients::gaAncientsCloudYPos");
@@ -758,7 +758,7 @@ D2GameViewStrc * __stdcall AllocGameView() {
 void __fastcall ViewDraw2(D2GameViewStrc * pGameView) {
     uint32_t _bPerspective;
     bool bPerspective;
-    D2UnitStrc* pPlayerUnit_lcl;
+    ::UNIT* pPlayerUnit_lcl;
     int32_t nYScale;
     int32_t nShakeOffsetY;
     int32_t nShakeOffsetX;

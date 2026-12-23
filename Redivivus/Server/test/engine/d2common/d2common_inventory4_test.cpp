@@ -28,17 +28,17 @@ const uint32_t kMinorHeal = 0x31706268; // "hp1 ", a 1x1 potion
 
 const uint32_t kSignature = 0x1020304;
 
-D2UnitStrc * NewPlayer(int32_t nClass, int32_t nGuid) {
-    D2UnitStrc * p = &D2cMakeUnit(UNIT_PLAYER, nClass, (uint32_t)nGuid)->u;
+UNIT * NewPlayer(int32_t nClass, int32_t nGuid) {
+    UNIT * p = &D2cMakeUnit(UNIT_PLAYER, nClass, (uint32_t)nGuid)->u;
     Inv::CreatePlayerInventory(nullptr, p);
     return p;
 }
 
 // The calls that check the inventory first: each gives 0 / null and touches nothing.
-void CheckTurnedAway(D2InventoryStrc * pInv, D2UnitStrc * pItem, D2UnitStrc * pOwner) {
+void CheckTurnedAway(D2InventoryStrc * pInv, UNIT * pItem, UNIT * pOwner) {
     int nX = -5;
     int nY = -5;
-    D2UnitStrc * pOut = nullptr;
+    UNIT * pOut = nullptr;
     int nCount = -5;
     CHECK(Inv::GetLastItem(pInv) == nullptr);
     CHECK(Inv::PutItemInInventory(pInv, pItem, 0) == 0);
@@ -85,9 +85,9 @@ void CheckTurnedAway(D2InventoryStrc * pInv, D2UnitStrc * pItem, D2UnitStrc * pO
 
 TEST_CASE("d2common: inventory calls turn away a missing or unsigned inventory") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * pl = NewPlayer(0, 1);
-    D2UnitStrc * knife = D2cNewItemByCode(kKnife, 10);
-    D2UnitStrc * potion = D2cNewItemByCode(kMinorHeal, 11);
+    UNIT * pl = NewPlayer(0, 1);
+    UNIT * knife = D2cNewItemByCode(kKnife, 10);
+    UNIT * potion = D2cNewItemByCode(kMinorHeal, 11);
     D2InventoryStrc * pInv = pl->pInventory;
     REQUIRE(pInv != nullptr);
 

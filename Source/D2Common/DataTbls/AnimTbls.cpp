@@ -152,7 +152,7 @@ static D2AnimDataRecordStrc * sAnimDataGetRecordByNameHash(LPSTR szCofName) {
 // name via BuildCofPath, then looks it up via sAnimDataGetRecordByNameHash.
 // Called by SetAnimData and composit rendering code.
 // 1.14d mac: 00139df0
-D2AnimDataRecordStrc * __fastcall AnimDataGetAnimDataForUnit(D2UnitStrc * pUnit, uint32_t nClassId, uint32_t nCofMode, uint32_t nWeaponClass, D2InventoryStrc * pInventory) {
+D2AnimDataRecordStrc * __fastcall AnimDataGetAnimDataForUnit(UNIT * pUnit, uint32_t nClassId, uint32_t nCofMode, uint32_t nWeaponClass, D2InventoryStrc * pInventory) {
     D2AnimDataStrc* pAnimData;
     char szCofName[8];
     int32_t nCofNameLen = 0;
@@ -169,7 +169,7 @@ D2AnimDataRecordStrc * __fastcall AnimDataGetAnimDataForUnit(D2UnitStrc * pUnit,
 
 // Sets the animation speed value in an AnimData record for a unit.
 // Builds composit name, looks up record, writes nAnimSpeed to the speed field.
-void __stdcall AnimDataSetAnimSpeedForUnit(D2UnitStrc * pUnit, int32_t nAnimSpeed) {
+void __stdcall AnimDataSetAnimSpeedForUnit(UNIT * pUnit, int32_t nAnimSpeed) {
     char szCofName[8];
     int nCofNameLen = 0;
     memset(szCofName, 0, sizeof(szCofName));

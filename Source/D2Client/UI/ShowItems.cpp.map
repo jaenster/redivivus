@@ -101,7 +101,7 @@
         "D2ItemsTxt",
         "ROOM",
         "ROOM *",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t",
         "uint8_t"

@@ -49,7 +49,7 @@ int16_t HitSub(int nRow, int i) {
 struct Shooter {
     ::SGAMEDATA * pGame = nullptr;
     ROOM * pRoom = nullptr;
-    D2UnitStrc * pMonster = nullptr;
+    UNIT * pMonster = nullptr;
     int nX = 0;
     int nY = 0;
 };
@@ -64,7 +64,7 @@ Shooter MakeShooter() {
     return t;
 }
 
-D2UnitStrc * FireRow(const Shooter & t, int nRow) {
+UNIT * FireRow(const Shooter & t, int nRow) {
     // baalfx control (625) reads the quest record in its do-function.
     if (nRow == 625) {
         return nullptr;
@@ -73,9 +73,9 @@ D2UnitStrc * FireRow(const Shooter & t, int nRow) {
 }
 
 // Missiles made since the snapshot, of one class.
-std::vector<D2UnitStrc *> NewMissiles(const std::set<std::pair<int, uint32_t>> & tBefore, int nClass) {
-    std::vector<D2UnitStrc *> tOut;
-    for (D2UnitStrc * p : UnitsOfType(UNIT_MISSILE)) {
+std::vector<UNIT *> NewMissiles(const std::set<std::pair<int, uint32_t>> & tBefore, int nClass) {
+    std::vector<UNIT *> tOut;
+    for (UNIT * p : UnitsOfType(UNIT_MISSILE)) {
         if (!tBefore.count(std::make_pair((int)UNIT_MISSILE, (uint32_t)p->dwId)) && (nClass < 0 || (int)p->nClassId == nClass)) {
             tOut.push_back(p);
         }
@@ -85,7 +85,7 @@ std::vector<D2UnitStrc *> NewMissiles(const std::set<std::pair<int, uint32_t>> &
 
 // A plain monstats.txt row (not an npc, boss or prime evil, killable) with the monstats flag byte 0x0d
 // bits wanted: lUndead 0x08, hUndead 0x10, demon 0x20.
-D2UnitStrc * SpawnKind(const Shooter & t, bool bUndead, bool bDemon, int nDx) {
+UNIT * SpawnKind(const Shooter & t, bool bUndead, bool bDemon, int nDx) {
     const int nRows = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
     for (int i = 0; i < nRows && i < 400; i++) {
         D2MonStatsTxt * p = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + i;
@@ -97,7 +97,7 @@ D2UnitStrc * SpawnKind(const Shooter & t, bool bUndead, bool bDemon, int nDx) {
         if (((b1 & 0x18) != 0) != bUndead || ((b1 & 0x20) != 0) != bDemon) {
             continue;
         }
-        D2UnitStrc * pMon = D2Game::Monsters::Spawn::SpawnMonster(t.pGame, t.pRoom, i, t.nX + nDx, t.nY + 2, 1);
+        UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(t.pGame, t.pRoom, i, t.nX + nDx, t.nY + 2, 1);
         if (pMon) {
             return pMon;
         }
@@ -106,7 +106,7 @@ D2UnitStrc * SpawnKind(const Shooter & t, bool bUndead, bool bDemon, int nDx) {
 }
 
 // A monster whose monstats2.txt small / large flags are as wanted.
-D2UnitStrc * SpawnSize(const Shooter & t, bool bSmall, bool bLarge, int nDx) {
+UNIT * SpawnSize(const Shooter & t, bool bSmall, bool bLarge, int nDx) {
     const int nRows = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
     for (int i = 0; i < nRows && i < 400; i++) {
         D2MonStatsTxt * p = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + i;
@@ -118,7 +118,7 @@ D2UnitStrc * SpawnSize(const Shooter & t, bool bSmall, bool bLarge, int nDx) {
         if (bIsSmall != bSmall || bIsLarge != bLarge) {
             continue;
         }
-        D2UnitStrc * pMon = D2Game::Monsters::Spawn::SpawnMonster(t.pGame, t.pRoom, i, t.nX + nDx, t.nY - 2, 1);
+        UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(t.pGame, t.pRoom, i, t.nX + nDx, t.nY - 2, 1);
         if (pMon) {
             return pMon;
         }
@@ -151,7 +151,7 @@ TEST_CASE("d2game items2: a spread hit spawns HitSubMissile1 every sHitPar1 step
     }
     REQUIRE(nRow >= 0);
     CAPTURE(nRow);
-    D2UnitStrc * pMissile = FireRow(t, nRow);
+    UNIT * pMissile = FireRow(t, nRow);
     REQUIRE(pMissile != nullptr);
     const int nSub = Row(nRow)->HitSubMissile1;
     const int nStride = Row(nRow)->sHitPar1 < 1 ? 1 : Row(nRow)->sHitPar1;
@@ -159,12 +159,12 @@ TEST_CASE("d2game items2: a spread hit spawns HitSubMissile1 every sHitPar1 step
 
     const std::set<std::pair<int, uint32_t>> tBefore = AllUnits();
     CHECK(MMode::SrvHitFuncSpawnSpreadSubMissiles(t.pGame, pMissile, nullptr) == 3);
-    const std::vector<D2UnitStrc *> tSubs = NewMissiles(tBefore, nSub);
+    const std::vector<UNIT *> tSubs = NewMissiles(tBefore, nSub);
     CHECK(!tSubs.empty());
     CHECK((int)tSubs.size() <= nWant);
     // The spread tables (mac 001d3900 data) are a 64-step ring of radius 30 (0x1e): every entry's
     // x*x + y*y is between 832 (16, 24) and 900 (30, 0).
-    for (D2UnitStrc * p : tSubs) {
+    for (UNIT * p : tSubs) {
         const int nX = D2Common::Units::Missile::GetTargetX(p);
         const int nY = D2Common::Units::Missile::GetTargetY(p);
         CHECK(nX * nX + nY * nY >= 832);
@@ -195,7 +195,7 @@ TEST_CASE("d2game items2: SrvHitFuncSpawnHitSubMissiles makes one missile per po
     }
     REQUIRE(nRow >= 0);
     CAPTURE(nRow);
-    D2UnitStrc * pMissile = FireRow(t, nRow);
+    UNIT * pMissile = FireRow(t, nRow);
     REQUIRE(pMissile != nullptr);
     std::multiset<int> tSlots;
     for (int i = 0; i < 4; i++) {
@@ -205,10 +205,10 @@ TEST_CASE("d2game items2: SrvHitFuncSpawnHitSubMissiles makes one missile per po
     }
     const std::set<std::pair<int, uint32_t>> tBefore = AllUnits();
     CHECK(MMode::SrvHitFuncSpawnHitSubMissiles(t.pGame, pMissile, nullptr) == 1);
-    const std::vector<D2UnitStrc *> tNew = NewMissiles(tBefore, -1);
+    const std::vector<UNIT *> tNew = NewMissiles(tBefore, -1);
     CHECK(!tNew.empty());
     CHECK(tNew.size() <= tSlots.size());
-    for (D2UnitStrc * p : tNew) {
+    for (UNIT * p : tNew) {
         CHECK(tSlots.count((int)p->nClassId) >= 1);
     }
     CHECK(MMode::SrvHitFuncSpawnHitSubMissiles(t.pGame, nullptr, nullptr) == 1);
@@ -221,13 +221,13 @@ TEST_CASE("d2game items2: a heal missile without sHitPar1 passes through by sHit
     Shooter t = MakeShooter();
     REQUIRE(t.pMonster != nullptr);
     const int nRow = 0;
-    D2UnitStrc * pMissile = FireRow(t, nRow);
+    UNIT * pMissile = FireRow(t, nRow);
     REQUIRE(pMissile != nullptr);
     RowGuard tGuard(nRow);
     Row(nRow)->sHitPar1 = 0;
-    D2UnitStrc * pUndead = SpawnKind(t, true, false, 2);
-    D2UnitStrc * pDemon = SpawnKind(t, false, true, 4);
-    D2UnitStrc * pPlain = SpawnKind(t, false, false, 6);
+    UNIT * pUndead = SpawnKind(t, true, false, 2);
+    UNIT * pDemon = SpawnKind(t, false, true, 4);
+    UNIT * pPlain = SpawnKind(t, false, false, 6);
     REQUIRE(pUndead != nullptr);
     REQUIRE(pDemon != nullptr);
     REQUIRE(pPlain != nullptr);
@@ -259,18 +259,18 @@ TEST_CASE("d2game items2: the knockback damage function scales dParam2 by monste
     Shooter t = MakeShooter();
     REQUIRE(t.pMonster != nullptr);
     const int nRow = 0;
-    D2UnitStrc * pMissile = FireRow(t, nRow);
+    UNIT * pMissile = FireRow(t, nRow);
     REQUIRE(pMissile != nullptr);
     RowGuard tGuard(nRow);
-    D2UnitStrc * pSmall = SpawnSize(t, true, false, 2);
-    D2UnitStrc * pLarge = SpawnSize(t, false, true, 4);
-    D2UnitStrc * pMedium = SpawnSize(t, false, false, 6);
+    UNIT * pSmall = SpawnSize(t, true, false, 2);
+    UNIT * pLarge = SpawnSize(t, false, true, 4);
+    UNIT * pMedium = SpawnSize(t, false, false, 6);
     REQUIRE(pSmall != nullptr);
     REQUIRE(pLarge != nullptr);
     REQUIRE(pMedium != nullptr);
 
     // Knockback is bit 0x8 of wResultFlags; a chance >= 100 always lands (roll % 100), 0 never.
-    auto Knocks = [&](D2UnitStrc * pTarget, D2UnitStrc * pFrom) {
+    auto Knocks = [&](UNIT * pTarget, UNIT * pFrom) {
         D2DamageStrc d;
         memset(&d, 0, sizeof(d));
         MMode::SrvDmgFuncRollMonsterSizeKnockbackChance(t.pGame, pFrom, pTarget, &d);
@@ -318,7 +318,7 @@ TEST_CASE("d2game items2: the tower chest spawner breaks its chest and then drop
     Shooter t = MakeShooter();
     REQUIRE(t.pMonster != nullptr);
     const int nRow = 0;
-    D2UnitStrc * pMissile = FireRow(t, nRow);
+    UNIT * pMissile = FireRow(t, nRow);
     REQUIRE(pMissile != nullptr);
     RowGuard tGuard(nRow);
     Row(nRow)->Range = 40;
@@ -338,7 +338,7 @@ TEST_CASE("d2game items2: the tower chest spawner breaks its chest and then drop
     CHECK(D2Common::Units::Missile::GetTargetY(pMissile) == 1);
     // 30 % 8 != 0: no gold yet; the basic do-function took the frame to 29.
     int nGoldMade = 0;
-    for (D2UnitStrc * p : UnitsOfType(UNIT_ITEM)) {
+    for (UNIT * p : UnitsOfType(UNIT_ITEM)) {
         nGoldMade += !tBefore.count(std::make_pair((int)UNIT_ITEM, (uint32_t)p->dwId)) && (int32_t)p->nClassId == nGold ? 1 : 0;
     }
     CHECK(nGoldMade == 0);
@@ -349,8 +349,8 @@ TEST_CASE("d2game items2: the tower chest spawner breaks its chest and then drop
     const int nMx = D2Common::Units::GetXPosFromDynamicPathUnit(pMissile);
     const int nMy = D2Common::Units::GetYPosFromDynamicPathUnit(pMissile);
     MMode::SrvDoFuncTowerChestSpawner(t.pGame, pMissile);
-    std::vector<D2UnitStrc *> tPiles;
-    for (D2UnitStrc * p : UnitsOfType(UNIT_ITEM)) {
+    std::vector<UNIT *> tPiles;
+    for (UNIT * p : UnitsOfType(UNIT_ITEM)) {
         if (!tBefore.count(std::make_pair((int)UNIT_ITEM, (uint32_t)p->dwId)) && (int32_t)p->nClassId == nGold) {
             tPiles.push_back(p);
         }
@@ -366,7 +366,7 @@ TEST_CASE("d2game items2: the tower chest spawner breaks its chest and then drop
     D2Common::Units::Missile::SetCurrentFrame(pMissile, 16);
     MMode::SrvDoFuncTowerChestSpawner(t.pGame, pMissile);
     int nAfter = 0;
-    for (D2UnitStrc * p : UnitsOfType(UNIT_ITEM)) {
+    for (UNIT * p : UnitsOfType(UNIT_ITEM)) {
         nAfter += !tBefore.count(std::make_pair((int)UNIT_ITEM, (uint32_t)p->dwId)) && (int32_t)p->nClassId == nGold ? 1 : 0;
     }
     CHECK(nAfter == 1);

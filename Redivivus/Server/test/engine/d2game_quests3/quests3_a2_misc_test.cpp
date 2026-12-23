@@ -59,7 +59,7 @@ public:
     bool Ok() const { return mpMove->Moved() && d2game_quests_a1::LevelOf(mpPlayer) == meLevel; }
 
 private:
-    D2UnitStrc * mpPlayer;
+    UNIT * mpPlayer;
     eD2LevelId meLevel;
     d2game_quests_a1::ScopedMove * mpMove = nullptr;
 };
@@ -85,7 +85,7 @@ TEST_CASE("quests: A2Q2 losing the last staff piece in single player sets status
 
     pBlock->bHasViperAmulet = true;
     pBlock->nMsfCount = 1;
-    D2UnitStrc * pItem = d2game_items::NewItem("msf");
+    UNIT * pItem = d2game_items::NewItem("msf");
     REQUIRE(pItem != nullptr);
     D2QuestArgStrc tArg = d2game_quests_a2::MakeArg(pGame, 9, tPlayer.pUnit, pItem);
     A2Q2::PlayerDroppedWithQuestItemCallback(pQuest, &tArg);
@@ -117,7 +117,7 @@ TEST_CASE("quests: A2Q2 a piece picked up inside Act II gives the same journal s
 
     // In the quest's act the staff-state check runs (its result unused); vip before Step0x03 -> 6,
     // after -> 2, also with the staff Completed.
-    D2UnitStrc * pItem = d2game_items::NewItem("vip");
+    UNIT * pItem = d2game_items::NewItem("vip");
     REQUIRE(pItem != nullptr);
     D2QuestArgStrc tArg = d2game_quests_a2::MakeArg(pGame, 4, tPlayer.pUnit, pItem);
     pQuest->nStateFlagPrev = 0x22;

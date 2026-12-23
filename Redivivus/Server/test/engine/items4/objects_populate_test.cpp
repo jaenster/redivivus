@@ -14,7 +14,7 @@ namespace {
 
 namespace Objects = D2Game::Objects;
 
-bool Inside(D2UnitStrc * p, const D2DrlgRoomCoordsStrc & c) {
+bool Inside(UNIT * p, const D2DrlgRoomCoordsStrc & c) {
     const int nX = D2Common::Units::GetXPosFromDynamicPathUnit(p);
     const int nY = D2Common::Units::GetYPosFromDynamicPathUnit(p);
     return nX >= c.nBackCornerGameX && nX < c.nBackCornerGameX + c.nSizeGameX && nY >= c.nBackCornerGameY && nY < c.nBackCornerGameY + c.nSizeGameY;
@@ -45,7 +45,7 @@ TEST_CASE("items4: the armor stand and weapon rack rows line one rack class alon
             CAPTURE(r.nClassA);
             UnitScope tScope;
             CHECK(r.pfn(tPlayer.pGame, pRoom, &tCoords) == 1);
-            std::vector<D2UnitStrc *> aNew = d2game_objects::AddedOfType(tScope, UNIT_OBJECT);
+            std::vector<UNIT *> aNew = d2game_objects::AddedOfType(tScope, UNIT_OBJECT);
             if (aNew.empty()) {
                 continue;
             }
@@ -56,7 +56,7 @@ TEST_CASE("items4: the armor stand and weapon rack rows line one rack class alon
             const bool bRow = nY0 == (int)tCoords.nBackCornerGameY + 1;
             const bool bColumn = nX0 == (int)tCoords.nBackCornerGameX + 1;
             CHECK((bRow || bColumn));
-            for (D2UnitStrc * p : aNew) {
+            for (UNIT * p : aNew) {
                 CHECK((int)p->nClassId == nClass);
                 CHECK(Inside(p, tCoords));
                 if (bRow) {
@@ -99,7 +99,7 @@ TEST_CASE("items4: PopulateFromObjGroup runs the entry its seed roll lands on, o
         CAPTURE(nGroup);
         UnitScope tScope;
         Objects::PopulateFromObjGroup(tPlayer.pGame, pRoom, nGroup);
-        std::vector<D2UnitStrc *> aNew = d2game_objects::AddedOfType(tScope, UNIT_OBJECT);
+        std::vector<UNIT *> aNew = d2game_objects::AddedOfType(tScope, UNIT_OBJECT);
         if (nPick < 0) {
             CHECK(aNew.empty());
             continue;
@@ -109,7 +109,7 @@ TEST_CASE("items4: PopulateFromObjGroup runs the entry its seed roll lands on, o
         // classes) inside the room it was given.
         D2DrlgRoomCoordsStrc tCoords;
         D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &tCoords);
-        for (D2UnitStrc * p : aNew) {
+        for (UNIT * p : aNew) {
             CHECK(Inside(p, tCoords));
         }
     }
@@ -127,7 +127,7 @@ TEST_CASE("items4: a random chest in Act I is one of its 13 classes and 0x173 wh
     // 0xf0, 0xf1, 0xf2, 0xf3}; a nMonStatsId of 0x173 overrides the class.
     const int aAct1[13] = {5, 6, 0x8b, 0x8c, 0x8d, 0x90, 0xb0, 0xb1, 0xc6, 0xf0, 0xf1, 0xf2, 0xf3};
     for (int i = 0; i < 6; i++) {
-        D2UnitStrc * pChest = Objects::CreateRandomChest(tPlayer.pGame, tField.Room(), 0, tField.X() + 3 + i, tField.Y() + 3, 0);
+        UNIT * pChest = Objects::CreateRandomChest(tPlayer.pGame, tField.Room(), 0, tField.X() + 3 + i, tField.Y() + 3, 0);
         if (!pChest) {
             continue;
         }
@@ -137,7 +137,7 @@ TEST_CASE("items4: a random chest in Act I is one of its 13 classes and 0x173 wh
         }
         CHECK(bListed);
     }
-    D2UnitStrc * p173 = Objects::CreateRandomChest(tPlayer.pGame, tField.Room(), 0x173, tField.X() - 3, tField.Y() - 3, 0);
+    UNIT * p173 = Objects::CreateRandomChest(tPlayer.pGame, tField.Room(), 0x173, tField.X() - 3, tField.Y() - 3, 0);
     if (p173) {
         CHECK(p173->nClassId == 0x173u);
     }
@@ -167,7 +167,7 @@ TEST_CASE("items4: the Act II and III random chests come from their own class li
             continue;
         }
         for (int i = 0; i < 4; i++) {
-            D2UnitStrc * pChest = Objects::CreateRandomChest(pGame, pRoom, 0, nX, nY, 0);
+            UNIT * pChest = Objects::CreateRandomChest(pGame, pRoom, 0, nX, nY, 0);
             if (!pChest) {
                 continue;
             }
@@ -189,7 +189,7 @@ TEST_CASE("items4: InitFuncUnknown1 times a town object and opens one in the fie
     UnitScope tScope;
     const int nClass = d2game_objects::FirstWithOperateFn(1);
     REQUIRE(nClass >= 0);
-    D2UnitStrc * pTown = d2game_objects::SpawnObject(tPlayer.pUnit, nClass, 4, 4);
+    UNIT * pTown = d2game_objects::SpawnObject(tPlayer.pUnit, nClass, 4, 4);
     REQUIRE(pTown != nullptr);
     D2Common::Units::ChangeAnimMode(pTown, 0);
     D2ObjectInitFnArg tArg;
@@ -203,7 +203,7 @@ TEST_CASE("items4: InitFuncUnknown1 times a town object and opens one in the fie
     CHECK(D2Game::GAME::Event::GetTimerFrame(tPlayer.pGame, pTown, (eD2TimerTypeDWORD)8) == tPlayer.pGame->dwGameFrame + 0x3c);
     EngineTest::WildernessScope tField(tPlayer, LEVEL_ColdPlains);
     REQUIRE(tField.Ok());
-    D2UnitStrc * pField = d2game_objects::SpawnObject(tPlayer.pUnit, nClass, 4, 4);
+    UNIT * pField = d2game_objects::SpawnObject(tPlayer.pUnit, nClass, 4, 4);
     REQUIRE(pField != nullptr);
     D2Common::Units::ChangeAnimMode(pField, 0);
     tArg.pObject = pField;

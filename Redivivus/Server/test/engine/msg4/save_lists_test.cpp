@@ -30,8 +30,8 @@ std::vector<uint8_t> List(const std::vector<std::vector<uint8_t>> & aRecords) {
     return a;
 }
 
-D2UnitStrc * At(D2UnitStrc * pPlayer, int32_t nClass, int nPage, int nX, int nY) {
-    for (D2UnitStrc * p = It::Inv::GetFirstItem(pPlayer->pInventory); p; p = It::Inv::GetNextItem(p)) {
+UNIT * At(UNIT * pPlayer, int32_t nClass, int nPage, int nX, int nY) {
+    for (UNIT * p = It::Inv::GetFirstItem(pPlayer->pInventory); p; p = It::Inv::GetNextItem(p)) {
         if (p->nClassId == nClass && It::CItems::GetContainingInventoryPage(p) == nPage && It::GridX(p) == nX && It::GridY(p) == nY) {
             return p;
         }
@@ -39,7 +39,7 @@ D2UnitStrc * At(D2UnitStrc * pPlayer, int32_t nClass, int nPage, int nX, int nY)
     return nullptr;
 }
 
-int CountClass(D2UnitStrc * pPlayer, int32_t nClass) {
+int CountClass(UNIT * pPlayer, int32_t nClass) {
     return It::CountItems(pPlayer, nClass);
 }
 
@@ -84,12 +84,12 @@ std::vector<uint8_t> OldList(const std::vector<std::vector<uint8_t>> & aRecords)
 }
 
 // Frees the items created since aBefore that are not in the player's inventory.
-int FreeLoose(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, const std::vector<uint32_t> & aBefore) {
+int FreeLoose(::SGAMEDATA * pGame, UNIT * pPlayer, const std::vector<uint32_t> & aBefore) {
     int n = 0;
     for (uint32_t nGuid : NewGuids(aBefore, UnitGuids(pGame, UNIT_ITEM))) {
-        D2UnitStrc * pItem = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nGuid);
+        UNIT * pItem = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nGuid);
         bool bHeld = false;
-        for (D2UnitStrc * p = It::Inv::GetFirstItem(pPlayer->pInventory); p; p = It::Inv::GetNextItem(p)) {
+        for (UNIT * p = It::Inv::GetFirstItem(pPlayer->pInventory); p; p = It::Inv::GetNextItem(p)) {
             bHeld = bHeld || p == pItem;
         }
         if (pItem && !bHeld) {
@@ -115,21 +115,21 @@ TEST_CASE("msg4: the page-handler item list restores grid, body and socket items
     {
         TestPlayer tSource(0, "Msg4ListSrc");
         REQUIRE(tSource.Ok());
-        D2UnitStrc * pUnit = tSource.pUnit;
+        UNIT * pUnit = tSource.pUnit;
         It::SetStat(pUnit, UNITSTAT_level, 30);
-        D2UnitStrc * pRing = It::GiveItem(pUnit, "rin", 5, 2, false, QUALITY_MAGIC);
+        UNIT * pRing = It::GiveItem(pUnit, "rin", 5, 2, false, QUALITY_MAGIC);
         REQUIRE(pRing != nullptr);
-        D2UnitStrc * pCap = It::WearItem(pUnit, "cap", BODYLOC_HEAD);
+        UNIT * pCap = It::WearItem(pUnit, "cap", BODYLOC_HEAD);
         REQUIRE(pCap != nullptr);
-        D2UnitStrc * pSword = It::GiveItem(pUnit, "lsd", 7, 0);
+        UNIT * pSword = It::GiveItem(pUnit, "lsd", 7, 0);
         REQUIRE(pSword != nullptr);
         It::CItems::SetSocketCount(pSword, 2);
-        D2UnitStrc * pGem = It::GroundItem("gcv");
+        UNIT * pGem = It::GroundItem("gcv");
         REQUIRE(pGem != nullptr);
         REQUIRE(It::PickUp(pUnit, pGem));
         int32_t nResult = 0;
         REQUIRE(It::IMode::PutItemInItem(pGame, pUnit, UnitGetId(pGem), UnitGetId(pSword), &nResult, 0, 1, 1, 1) != 0);
-        D2UnitStrc * pPotion = It::Inv::GetFirstItem(pUnit->pInventory);
+        UNIT * pPotion = It::Inv::GetFirstItem(pUnit->pInventory);
         while (pPotion && UnitGetMode(pPotion) != eD2ItemAnimMode_ns::Belt) {
             pPotion = It::Inv::GetNextItem(pPotion);
         }
@@ -145,7 +145,7 @@ TEST_CASE("msg4: the page-handler item list restores grid, body and socket items
 
     TestPlayer tPlayer(0, "Msg4ListDst");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     const int32_t nPotionClass = It::ClassIdOf("hp1");
     const int nBelt = CountClass(pUnit, nPotionClass) + CountClass(pUnit, It::ClassIdOf("mp1"));
     // Grid ring, worn cap, the cap again (its slot is now taken), the sword with its gem record,
@@ -158,12 +158,12 @@ TEST_CASE("msg4: the page-handler item list restores grid, body and socket items
     // Every record is read whether or not its item was kept.
     CHECK(nConsumed == aList.size());
     CHECK(At(pUnit, It::ClassIdOf("rin"), INVPAGE_INVENTORY, 5, 2) != nullptr);
-    D2UnitStrc * pHead = It::Inv::GetItemByGridOffset(pUnit->pInventory, BODYLOC_HEAD);
+    UNIT * pHead = It::Inv::GetItemByGridOffset(pUnit->pInventory, BODYLOC_HEAD);
     REQUIRE(pHead != nullptr);
     CHECK(pHead->nClassId == It::ClassIdOf("cap"));
     // The second cap found its body location taken: refused (0xd) and freed, so one cap only.
     CHECK(CountClass(pUnit, It::ClassIdOf("cap")) == 1);
-    D2UnitStrc * pSword = At(pUnit, It::ClassIdOf("lsd"), INVPAGE_INVENTORY, 7, 0);
+    UNIT * pSword = At(pUnit, It::ClassIdOf("lsd"), INVPAGE_INVENTORY, 7, 0);
     REQUIRE(pSword != nullptr);
     REQUIRE(pSword->pInventory != nullptr);
     CHECK(It::Inv::ItemItemsInItem(pSword->pInventory) == 1);
@@ -176,7 +176,7 @@ TEST_CASE("msg4: the 0x47 item reader restores grid records and stops at a socke
     TestPlayer tPlayer(0, "Msg4ListOld");
     REQUIRE(tPlayer.Ok());
     const std::vector<uint32_t> aItemsBefore = UnitGuids(tPlayer.pGame, UNIT_ITEM);
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     const int32_t nShield = It::ClassIdOf("lrg");
     for (int nMode = 0; nMode < 2; nMode++) {
         INFO("item mode " << nMode);

@@ -408,14 +408,14 @@ static uint8_t gbUIStatWindowDrawFlag = 0; D2_STATIC_GUARD(gbUIStatWindowDrawFla
 
 namespace D2Client::UI::ui {
 
-static int32_t sGetStatDescriptionStringId(D2UnitStrc * nUnit) {
+static int32_t sGetStatDescriptionStringId(::UNIT * nUnit) {
     if (!nUnit) {
       return 0;
     }
 
     D2InventoryStrc* pInventory = nUnit->pInventory;
-    D2UnitStrc* pRightHandItem = nullptr;
-    D2UnitStrc* pLeftHandItem = nullptr;
+    ::UNIT* pRightHandItem = nullptr;
+    ::UNIT* pLeftHandItem = nullptr;
     if (pInventory) {
       pRightHandItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 4);
       pLeftHandItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 5);
@@ -461,7 +461,7 @@ static void __fastcall DrawStatWindowIii(int32_t nX, int32_t nY, int32_t nValue)
       return;
     }
 
-    D2UnitStrc* pUnit = UNIT::Player::UnitGetControlUnit();
+    ::UNIT* pUnit = UNIT::Player::UnitGetControlUnit();
     BOOL bExpansion = GAME::Game::CheckExpansion();
     int32_t nBlockRateOrDescStrId = D2Common::Units::GetBlockRate(pUnit, bExpansion);
     if (nBlockRateOrDescStrId <= 0) {
@@ -490,7 +490,7 @@ static void __fastcall DrawStatWindowIii(int32_t nX, int32_t nY, int32_t nValue)
     D2Win::Src::D2WinFont::DrawTextWithBackgroundRect(wszMessage, Inv::gnPanelOffsetX + 0x8b, Inv::gnPanelOffsetY - 0x13b + Inv::ScreenSizeY, (uint32_t)gbUIStatWindowDrawFlag, DRAW_LESSTRANSPARENT, 0);
 }
 
-static int32_t __stdcall CharAddClassToHitFactor(D2UnitStrc * pUnit, int32_t nValue) {
+static int32_t __stdcall CharAddClassToHitFactor(::UNIT * pUnit, int32_t nValue) {
     if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER) {
       int nCharClassId;
       nCharClassId = UnitGetClass(pUnit);
@@ -511,7 +511,7 @@ int32_t __stdcall GetStatValueForDisplay(int32_t nUnit) {
       return 0;
     }
 
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     int nHitChance = 100;
     int nDifficulty = GAME::Game::GetDificulity();
     if (nDifficulty >= 3) {
@@ -564,7 +564,7 @@ int32_t __stdcall GetStatValueForDisplay(int32_t nUnit) {
 
 int32_t __stdcall BuildStatWindowDescriptions() {
     D2MonStatsInitStrc sMonStats;
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     int nChance = 100;
     int nDefense = D2Common::Units::GetDefense(pUnit);
     nDefense += D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_armorclass_vs_hth, 0);
@@ -673,7 +673,7 @@ void __stdcall InputStatScreenMouseDown(D2UIMouseMsgStrc * pMsg) {
       return;
     }
     if (nMouseX >= Inv::gnPanelOffsetX && nMouseX <= ScreenSizeX / 2 - 1 && nMouseY >= Inv::gnPanelOffsetY && nMouseY <= Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x31) {
-      D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+      ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
       if (D2Common::Stats::StatsEx::GetUnitStat(pPlayer, UNITSTAT_statpts, 0)) {
         for (int nBtnIdx = 0; nBtnIdx < (int)_countof(gaStatScreenButtons); nBtnIdx++) {
           if (nMouseY > gaStatScreenButtons[nBtnIdx].nY + Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x1f6 && nMouseY < gaStatScreenButtons[nBtnIdx].nY + Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x1e0 && nMouseX > gaStatScreenButtons[nBtnIdx].nX + Inv::gnPanelOffsetX && nMouseX < gaStatScreenButtons[nBtnIdx].nX + Inv::gnPanelOffsetX + 0x28) {
@@ -709,7 +709,7 @@ void __stdcall InputStatScreenMouseUp(D2UIMouseMsgStrc * pMsg) {
       return;
     }
     if (nMouseX >= Inv::gnPanelOffsetX && nMouseX <= ScreenSizeX / 2 - 1 && nMouseY >= Inv::gnPanelOffsetY && nMouseY <= Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x31) {
-      D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+      ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
       if (D2Common::Stats::StatsEx::GetUnitStat(pPlayer, UNITSTAT_statpts, 0)) {
         int nScreenSizeY = Inv::ScreenSizeY;
         for (int nBtnIdx = 0; nBtnIdx < (int)_countof(gaStatScreenButtons); nBtnIdx++) {
@@ -978,7 +978,7 @@ void __stdcall DrawStatWindowI() {
     }
 }; D2_STATIC_GUARD(gaStatPanelRows, "D2Client::UI::ui::DrawStatWindowI::gaStatPanelRows");
 
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     int nColor = 0;
     int nTextWidth;
     D2GfxDataStrc sGfxData;
@@ -1141,7 +1141,7 @@ void __stdcall DrawStatWindowI() {
           break;
         case UNITSTAT_hitpoints: {
           nValue >>= 8;
-          D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
+          ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
           if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && UnitGetMode(pUnit) != eD2PlayerAnimMode_ns::Dead && (uint32_t)nValue <= 1) {
             nValue = 1;
           }

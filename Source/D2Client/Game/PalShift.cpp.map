@@ -207,7 +207,7 @@
         "D2GamePalShiftRandTransformStrc *",
         "D2MonStats2Txt",
         "D2PalShiftEntryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "e7b24266",
@@ -234,7 +234,7 @@
       ],
       "usedTypes": [
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint16_t"
       ],

@@ -287,7 +287,7 @@ namespace D2Common::Drlg {
 
 using ::D2Common::Units::GetTypeInline;
 
-void __fastcall PlayerSetSkillHitFlagAndStoreTarget(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nUnitType, int32_t nUid) {
+void __fastcall PlayerSetSkillHitFlagAndStoreTarget(UNIT * pUnit, eD2Skills eSkill, int32_t nUnitType, int32_t nUid) {
     if (GetTypeInline(pUnit) != UNIT_PLAYER) {
       return;
     }

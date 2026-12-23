@@ -143,16 +143,16 @@ int __stdcall GetItemTypeIndex(int32_t iItemType) {
 
 // Resolves a unit's weapon-class token - the hth/1hs/2hs four-character code that forms the last component of every COF and AnimData name. Returns the token itself and writes the matching weapon-class INDEX through pnWeaponClassIndex. Monsters take BaseW from MonStats2, objects and unarmed units take hth, and a player's is resolved from the equipped weapons: dual-wield pairs for the Assassin and Barbarian get the 1js/1jt/1st/1ss/2ht combinations, everything else comes from the item's own WClass or 2HandedWClass by handedness. The two by-handedness returns save the token in EDX across the GetItemTypeIndex call, which is why this function needs its callee typed __stdcall_edxsafe.
 // 1.14d mac: 00139548
-uint32_t __stdcall ResolveWeaponClass(D2UnitStrc * pUnit, int32_t nUnitType, int32_t nClassIndex, int32_t nMode, D2InventoryStrc * pInventory, int32_t * pnWeaponClassIndex) {
+uint32_t __stdcall ResolveWeaponClass(UNIT * pUnit, int32_t nUnitType, int32_t nClassIndex, int32_t nMode, D2InventoryStrc * pInventory, int32_t * pnWeaponClassIndex) {
     int32_t nRightAnimClass;
     int32_t nLeftAnimClass;
     D2MonStats2Txt* pMonStats2;
     BOOL bItemValid;
-    D2UnitStrc* pRightArmItem;
-    D2UnitStrc* pLeftArmItem;
+    UNIT* pRightArmItem;
+    UNIT* pLeftArmItem;
     uint32_t bIsWeapon;
     D2CharStatsTxt* pCharStatsTxt;
-    D2UnitStrc* pEquippedItem;
+    UNIT* pEquippedItem;
     uint8_t bHasComponent;
     bHasComponent = '\0';
     switch (nUnitType) {
@@ -293,7 +293,7 @@ uint32_t __stdcall ResolveWeaponClass(D2UnitStrc * pUnit, int32_t nUnitType, int
 }
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_3(D2UnitStrc * p) {
+static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_3(UNIT * p) {
     if (!p) {
         return 0;
     }
@@ -302,8 +302,8 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_3(D2UnitStrc * p)
 
 // @sourcefile .\COMPOSIT\Composit.cpp
 // 1.14d mac: 00139aa0
-uint32_t __stdcall GetWeaponClassWithTransform(D2UnitStrc * pUnit, D2InventoryStrc * pInventory, uint32_t * pnWeaponClassIndex, int32_t nMode, int32_t bIgnoreTransform) {
-    D2UnitStrc* pOrigUnit = pUnit;
+uint32_t __stdcall GetWeaponClassWithTransform(UNIT * pUnit, D2InventoryStrc * pInventory, uint32_t * pnWeaponClassIndex, int32_t nMode, int32_t bIgnoreTransform) {
+    UNIT* pOrigUnit = pUnit;
     if (!pUnit) {
       return 0x20687468;
     }
@@ -336,8 +336,8 @@ BOOL __stdcall DoesBodyHaveAppearanceColors(int32_t nBodyIndex) {
 
 // @sourcefile .\COMPOSIT\Composit.cpp
 // 1.14d mac: 00139b7c
-BOOL __stdcall HasWeaponDrawn(D2UnitStrc * pUnit) {
-    D2UnitStrc* pOrigUnit = pUnit;
+BOOL __stdcall HasWeaponDrawn(UNIT * pUnit) {
+    UNIT* pOrigUnit = pUnit;
     int32_t nWeaponClassIndex = 0;
     int32_t nAnimMode = -1;
     eD2UnitType eUnitType = UnitGetType(pUnit);
@@ -412,7 +412,7 @@ static D2_FORCEINLINE void COMPOSIT_WriteCofPath(LPSTR szOutCofPath, D2CofTokenS
 
 // Builds the .COF animation filename for a composite-rendered unit (player/monster/object) into szOutCofPath via wsprintfA. Selects the type token, mode token and weapon-class token based on nCompType: 0=player (plrtype/plrmode txt tokens, plus weapon-class resolution and player composite overrides), 1=monster (monstats Code + monmode token, compositeDeath flag handling, monster overrides), 2=object (objtype/objmode tokens). Each 4-char token is space-stripped (0x20 bytes blanked). Calls ResolveWeaponClass to fill *pOutWeaponClass (the hth/1hs/2hs etc. weapon-class code). bBuildFullPath selects a directory-prefixed format string vs a bare one. pInventory supplies equipped-weapon info for class resolution. Writes the path string; no return.
 // 1.14d mac: 00138fd4
-void __stdcall BuildCofPath(D2UnitStrc * pUnit, uint32_t nPlrClass, uint32_t nItemCode, uint32_t nCompType, D2InventoryStrc * pInventory, LPSTR szOutCofPath, int32_t * pOutWeaponClass, int32_t bBuildFullPath, uint32_t bSpecialHandling) {
+void __stdcall BuildCofPath(UNIT * pUnit, uint32_t nPlrClass, uint32_t nItemCode, uint32_t nCompType, D2InventoryStrc * pInventory, LPSTR szOutCofPath, int32_t * pOutWeaponClass, int32_t bBuildFullPath, uint32_t bSpecialHandling) {
     // Static local variables (originally global data)
     static D2CofPathOverrideStrc gaPlayerCompositeOverrideGfx[2] = {
     {
@@ -513,8 +513,8 @@ void __stdcall BuildCofPath(D2UnitStrc * pUnit, uint32_t nPlrClass, uint32_t nIt
 
 // @sourcefile .\COMPOSIT\Composit.cpp
 // 1.14d mac: 001399c7
-void __stdcall GetCofPathWithTransform(D2UnitStrc * pUnit, LPSTR szText, int * pnWeaponClass, int32_t bBuildFullPath, uint32_t bSpecialHandling, D2InventoryStrc * pInventory, uint32_t nModeOverride) {
-    D2UnitStrc* pOrigUnit = pUnit;
+void __stdcall GetCofPathWithTransform(UNIT * pUnit, LPSTR szText, int * pnWeaponClass, int32_t bBuildFullPath, uint32_t bSpecialHandling, D2InventoryStrc * pInventory, uint32_t nModeOverride) {
+    UNIT* pOrigUnit = pUnit;
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x106);
       exit(-1);

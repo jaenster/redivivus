@@ -15,7 +15,7 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2UnitStrc;
+struct UNIT;
 
 // Data types
 #ifndef D2_DEFINED_D2LinkNodeStrc
@@ -89,7 +89,7 @@ void __stdcall GameTickCallback(uint32_t nQueueSlot, struct D2TaskNodeStrc * pTa
 void __stdcall QueryPerformanceFrequencyBThunk();
 // @sourcefile .\GAME\Task.cpp
 void __stdcall FreeAllSlots();
-void __fastcall Unknown1(struct D2UnitStrc * pItem);
+void __fastcall Unknown1(struct UNIT * pItem);
 // @sourcefile .\GAME\Task.cpp
 uint32_t __stdcall AllocTaskQueue();
 // Enqueues a game task: stamps pTaskNode->dwTimestamp with GetTimestamp(), stores dwCallbackId and dwUserData, then, under gTaskQueueListCritSect, links pTaskNode->sLink at the tail of the last slot in the gsTaskQueueListHead ring, under that slot's critical section, bumps the slot's nTaskCount and gnTaskQueueTailIndex, and moves the slot link to the ring tail. Returns 1 when queued, 0 when the ring was uninitialised (it only self-links the head) or empty. Halts on NULL links (lines 0x77, 0x78, 0x6c).
@@ -101,9 +101,9 @@ BOOL __fastcall EnqueueGameTask(struct D2TaskNodeStrc * pTaskNode, uint32_t dwCa
 int32_t __fastcall DequeueReadyTask(uint32_t nSlotToken, struct D2TaskNodeStrc * * ppTaskOut);
 int __fastcall GetTimeUntilNextTask(uint32_t nQueueSlot);
 void __fastcall Dispatch(uint32_t nQueueSlot, struct D2TaskNodeStrc * pTaskNode);
-BOOL __fastcall CanSaveItem(struct D2UnitStrc * pItem);
+BOOL __fastcall CanSaveItem(struct UNIT * pItem);
 // Registers: pItem (ECX) is passed by the callers but not read.
-void __fastcall Unknown3(struct D2UnitStrc * pItem);
+void __fastcall Unknown3(struct UNIT * pItem);
 void StaticInitGameTaskCriticalSection();
 // Constructs the 32 task-queue critical sections in aTaskQueueCriticalSections through the compiler's array iterator, InitCriticalSection per element; ThreadingDeleteCriticalSectionThunk is the matching destructor.
 void StaticInitTaskQueueCriticalSections();

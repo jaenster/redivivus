@@ -177,11 +177,11 @@
 
 #ifndef RECON_FPTD_UNITFINDTEST
 #define RECON_FPTD_UNITFINDTEST
-typedef int (__fastcall *UNITFINDTEST)(D2UnitStrc * pUnit, D2UnitFindArgStrc * pUnitFindArg);
+typedef int (__fastcall *UNITFINDTEST)(::UNIT * pUnit, D2UnitFindArgStrc * pUnitFindArg);
 #endif
 #ifndef RECON_FPTD_fpMissileSrvDoFuncData
 #define RECON_FPTD_fpMissileSrvDoFuncData
-typedef int (__fastcall *fpMissileSrvDoFuncData)(D2UnitStrc * pUnit, void * pContext);
+typedef int (__fastcall *fpMissileSrvDoFuncData)(::UNIT * pUnit, void * pContext);
 #endif
 
 static uint32_t gnSelectConstant13_X = 0x13; D2_STATIC_GUARD(gnSelectConstant13_X, "gnSelectConstant13_X");
@@ -223,7 +223,7 @@ using ::D2Common::Units::GetGUIDInline;
 
 // Client-side unit-selection setter (__fastcall via EAX:pUnit). Updates D2Client::_Selection state to the hovered/clicked pUnit. Handles NPC overhead-text menu selection, deselect of a previously selected warp (UpdateWarpRoomDeselect), and per-type selection effects: monster (caches attackable non-NPC monster class into gnSelectConstant13_X/Y), object door (debounced 500ms, sends 'AoF'/0x3d highlight-door packet to GS via D2GSSendInt), and warp (UpdateWarpRoomSelect + view dirty flag). No return; mutates global selection state and may emit a network message.
 // 1.14d mac: 0007b052
-static void sSetSelectedUnitI(D2UnitStrc * pUnit) {
+static void sSetSelectedUnitI(::UNIT * pUnit) {
     char szDebugString[512];
     if (_Selection::bCanSelectUnit) {
       return;
@@ -253,7 +253,7 @@ static void sSetSelectedUnitI(D2UnitStrc * pUnit) {
     }
 
     if (!bSameUnitAsLast && _Selection::bHasSelectedUnit && _Selection::eSelectedUnitType == UNIT_ROOMTILE) {
-      D2UnitStrc* pPrevWarp = UNIT::CUnit::UnitGetFromId(_Selection::nSelectedUnitGUID, UNIT_ROOMTILE);
+      ::UNIT* pPrevWarp = UNIT::CUnit::UnitGetFromId(_Selection::nSelectedUnitGUID, UNIT_ROOMTILE);
       if (pPrevWarp) {
         D2Common::DUNGEON::Dungeon::UpdateWarpRoomDeselect(D2Common::Units::UnitGetRoom(pPrevWarp), UnitGetClass(pPrevWarp));
         View::SetFlag0x1(Game::D2GameView);
@@ -320,7 +320,7 @@ void __stdcall SetCanBeSelectedToFalse() {
 
 // Returns 1 if the player has double-clicked a warp unit. Checks that pUnit2 is a UNIT_ROOMTILE, both click points land inside its click area, the player is in moving mode, a queued primary click exists, and the tick-count deadline has not expired. On a valid second click it resets the 500 ms deadline window and returns 1; otherwise records the first click in *pnDoubleClickState and returns 0.
 // codegen-chosen: the double-click state last, so callers set it up before the warp unit
-static BOOL __stdcall sIsWarpDoubleClicked(int32_t nClick1X, D2UnitStrc * pUnit, int32_t nClick1Y, int32_t nClick2X, int32_t nClick2Y, D2UnitStrc * pUnit2, int * pnDoubleClickState) {
+static BOOL __stdcall sIsWarpDoubleClicked(int32_t nClick1X, ::UNIT * pUnit, int32_t nClick1Y, int32_t nClick2X, int32_t nClick2Y, ::UNIT * pUnit2, int * pnDoubleClickState) {
     if (!pUnit2) {
       return 0;
     }
@@ -384,7 +384,7 @@ static BOOL sHandleMouseInput(int * pnMouseX, int * pnMouseY) {
 
         UI::Text::ClearNpcMenuSelection();
         if (_Selection::bHasSelectedUnit && _Selection::eSelectedUnitType == UNIT_ROOMTILE) {
-          D2UnitStrc* pWarp = UNIT::CUnit::UnitGetFromId(_Selection::nSelectedUnitGUID, UNIT_ROOMTILE);
+          ::UNIT* pWarp = UNIT::CUnit::UnitGetFromId(_Selection::nSelectedUnitGUID, UNIT_ROOMTILE);
           if (pWarp) {
             D2Common::DUNGEON::Dungeon::UpdateWarpRoomDeselect(D2Common::Units::UnitGetRoom(pWarp), D2Common::Units::GetClassIdInline(pWarp));
             View::SetFlag0x1(Game::D2GameView);
@@ -429,7 +429,7 @@ static BOOL sHandleMouseInput(int * pnMouseX, int * pnMouseY) {
     return 0;
 }
 
-static uint32_t __stdcall sIsDoorBlockingUnit(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
+static uint32_t __stdcall sIsDoorBlockingUnit(::UNIT * pUnit, ::UNIT * pUnit2) {
     D2CoordUnsignedStrc ptDoorCoord;
     D2CoordUnsignedStrc ptTargetCoord;
     D2CoordUnsignedStrc ptPlayerCoord;
@@ -437,7 +437,7 @@ static uint32_t __stdcall sIsDoorBlockingUnit(D2UnitStrc * pUnit, D2UnitStrc * p
       return 0;
     }
 
-    D2UnitStrc* pPlayerUnit_lcl = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayerUnit_lcl = UNIT::Player::GetPlayerUnitUI();
     if (pPlayerUnit_lcl) {
       D2Common::Units::GetCoords(pPlayerUnit_lcl, (POINT*)&ptPlayerCoord);
     } else {
@@ -465,7 +465,7 @@ static uint32_t __stdcall sIsDoorBlockingUnit(D2UnitStrc * pUnit, D2UnitStrc * p
 }
 
 // Returns 1 if pUnit (target) is on the far side of a door object (pUnit2) relative to the local player. Returns 0 immediately if the door is not in Death mode (i.e. not open/destroyed). Uses the door's Orientation field from ObjectsTxt to choose the X or Y axis, then compares the door coordinate against the player and target coordinates to determine occlusion.
-static uint32_t __stdcall sIsUnitBehindDoor(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
+static uint32_t __stdcall sIsUnitBehindDoor(::UNIT * pUnit, ::UNIT * pUnit2) {
     POINT ptDoorCoord;
     POINT ptTargetCoord;
     POINT ptPlayerCoord;
@@ -474,7 +474,7 @@ static uint32_t __stdcall sIsUnitBehindDoor(D2UnitStrc * pUnit, D2UnitStrc * pUn
     }
 
     D2ObjectsTxt* pObjectsTxt = D2Common::Units::GetObjectTxtRecordFromObject(pUnit2);
-    D2UnitStrc* pPlayerUnit_lcl = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayerUnit_lcl = UNIT::Player::GetPlayerUnitUI();
     if (pPlayerUnit_lcl) {
       D2Common::Units::GetCoords(pPlayerUnit_lcl, &ptPlayerCoord);
     } else {
@@ -496,7 +496,7 @@ static uint32_t __stdcall sIsUnitBehindDoor(D2UnitStrc * pUnit, D2UnitStrc * pUn
 }
 
 // 1.14d mac: 0007b9fe
-static int32_t sGetDistanceSquared(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
+static int32_t sGetDistanceSquared(::UNIT * pUnit, ::UNIT * pUnit2) {
     const int32_t nDiffX = D2Common::Units::GetScreenX(pUnit) - D2Common::Units::GetScreenX(pUnit2);
     const int32_t nDiffY = D2Common::Units::GetScreenY(pUnit) - D2Common::Units::GetScreenY(pUnit2);
     return nDiffY * nDiffY + nDiffX * nDiffX;
@@ -507,7 +507,7 @@ int __stdcall HasSelectedUnit() {
 }
 
 // 1.14d mac: 0007ba49
-void __fastcall SetPetSeedTimestamp(D2UnitStrc * bEnabled, D2UnitStrc * pUnit, int32_t nTimestamp) {
+void __fastcall SetPetSeedTimestamp(::UNIT * bEnabled, ::UNIT * pUnit, int32_t nTimestamp) {
     if (!(bEnabled && pUnit)) {
       return;
     }
@@ -532,14 +532,14 @@ void __fastcall SetExclusionRect(RECT * pRect) {
 
 // Finds the closest valid target unit within a 9-tile radius around a given (X,Y) coordinate, for the server-side skill targeting system. Handles Iron Golem specially (ignores non-socketed metal items, excludes quest items). For each candidate it calls HitTestScreen and GetDistanceToXY, returning the nearest hit. Writes the resolved X/Y back into pX/pY. pSkillsTxt.flags4 bit-0 controls whether an already-active target is accepted immediately.
 // @sourcefile .\GAME\Select.cpp
-static D2UnitStrc * __stdcall sSkillFindTargetInRange(D2SkillStrc * pSkill, D2UnitStrc * pUnit, int * pX, int * pY, D2SkillsTxt * pSkillsTxt) {
+static ::UNIT * __stdcall sSkillFindTargetInRange(D2SkillStrc * pSkill, ::UNIT * pUnit, int * pX, int * pY, D2SkillsTxt * pSkillsTxt) {
     int nFindFlags;
     uint32_t bHitTest;
     D2UnitFindArgStrc sUnitFindArg;
     D2UnitFindDataStrc sUnitFindData;
     eD2UnitType eUnitType;
     int32_t nRadius;
-    D2UnitStrc* pFoundUnit;
+    ::UNIT* pFoundUnit;
     if (pUnit) {
       if (pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) {
         nFindFlags = UNIT::CUnit::IsActive(pUnit);
@@ -615,7 +615,7 @@ static D2UnitStrc * __stdcall sSkillFindTargetInRange(D2SkillStrc * pSkill, D2Un
     return pUnit;
 }
 
-int __fastcall UnitIsOfTypeMonster(D2UnitStrc * pUnit, ::SGAMEDATA * pGame) {
+int __fastcall UnitIsOfTypeMonster(::UNIT * pUnit, ::SGAMEDATA * pGame) {
     if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return 0;
     }
@@ -624,15 +624,15 @@ int __fastcall UnitIsOfTypeMonster(D2UnitStrc * pUnit, ::SGAMEDATA * pGame) {
 }
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_2(D2UnitStrc * p) {
+static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_2(::UNIT * p) {
     if (!p) {
         return 0;
     }
     return p->eUnitFlags >> 2 & 1;
 }
 
-// Scans the direction-offset table (gnGameSelectPathState/gnGameSelectGameState) starting from the player's current facing direction to find an interactable unit (monster, object, or NPC) in that direction. Checks collision, unit type, MonStats2 flags (e.g. selectable), and CanInteractWith. Returns the first matching D2UnitStrc* and registers it as the player's dynamic-path target, or null if none found within the table bounds.
-static D2UnitStrc * __stdcall FindTargetInFacingDirection(D2UnitStrc * pPlayerUnit_lcl, D2SkillsTxt * pSkillsTxt) {
+// Scans the direction-offset table (gnGameSelectPathState/gnGameSelectGameState) starting from the player's current facing direction to find an interactable unit (monster, object, or NPC) in that direction. Checks collision, unit type, MonStats2 flags (e.g. selectable), and CanInteractWith. Returns the first matching UNIT* and registers it as the player's dynamic-path target, or null if none found within the table bounds.
+static ::UNIT * __stdcall FindTargetInFacingDirection(::UNIT * pPlayerUnit_lcl, D2SkillsTxt * pSkillsTxt) {
     // Static local variables (originally global data)
     static int gnGameSelectGameState[8] = { 0x3, 0x2, 0x0, -0x2, -0x3, -0x2, 0x0, 0x2 }; D2_STATIC_GUARD(gnGameSelectGameState, "D2Client::GAME::Select::FindTargetInFacingDirection::gnGameSelectGameState");
     static int gnGameSelectPathState[8] = { 0x0, -0x2, -0x3, -0x2, 0x0, 0x2, 0x3, 0x2 }; D2_STATIC_GUARD(gnGameSelectPathState, "D2Client::GAME::Select::FindTargetInFacingDirection::gnGameSelectPathState");
@@ -640,7 +640,7 @@ static D2UnitStrc * __stdcall FindTargetInFacingDirection(D2UnitStrc * pPlayerUn
 
     int nUnitX;
     int nUnitY;
-    D2UnitStrc* pTargetUnit;
+    ::UNIT* pTargetUnit;
     eD2UnitType eUnitType;
     uint32_t nDirBase = D2Common::Units::PathGetCurrentDirection(pPlayerUnit_lcl) >> 3;
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pPlayerUnit_lcl);
@@ -681,7 +681,7 @@ static D2UnitStrc * __stdcall FindTargetInFacingDirection(D2UnitStrc * pPlayerUn
 }
 
 // Resolves world coordinates for a click target. If pUnit is null, reads X/Y directly from pnOutX/pnOutY. Otherwise extracts the unit's position from its static or dynamic path. Then checks the local player's room for movement collision; if blocked, calls GetFreeCoordinatesWithMaxDistance (radius 7) to find the nearest walkable tile and writes the adjusted coords back to pnOutX/pnOutY. Returns null on success, or pUnit if no adjustment was needed.
-static D2UnitStrc * __stdcall sGetTargetCoords(int * pnOutX, D2UnitStrc * pUnit, int * pnOutY) {
+static ::UNIT * __stdcall sGetTargetCoords(int * pnOutX, ::UNIT * pUnit, int * pnOutY) {
     POINT ptCoord;
     eD2UnitType eUnitType;
     if (pUnit) {
@@ -735,14 +735,14 @@ static D2UnitStrc * __stdcall sGetTargetCoords(int * pnOutX, D2UnitStrc * pUnit,
 
 // Client-side skill targeting resolver (D2Game::Game::Select). Given a candidate target unit and the requested cast position (*pX/*pY), returns the unit/coords the skill should actually act on. If the candidate is an already-active player it is kept as-is; otherwise (for non-flags4&1 skills) the candidate is dropped and its dynamic-path coords are substituted. If the requested position equals the local player's own position, it is nudged to the tile in front of the player (GetPositionNextToPlayerDirection). Suppresses targeting while moving for certain bUseFlags combos. Finally, if the player can use the skill (CanUseSkillCheck) it applies skill-flag-driven target selection: flag 0x40 -> sSkillFindTargetInRange, flag 0x20 + bAllowDirectional -> facing-direction target, flag 0x80 -> ground coords. Returns the resolved target unit (may be null) and writes resolved coords back through pX/pY.
 // 1.14d mac: 0007baac D2Client::GAME::Select::CheckTarget
-D2UnitStrc * __fastcall CheckTarget(D2SkillStrc * pSkill, D2UnitStrc * pUnit, int32_t * pX, int32_t * pY, uint8_t bUseFlags, int32_t bAllowDirectional) {
+::UNIT * __fastcall CheckTarget(D2SkillStrc * pSkill, ::UNIT * pUnit, int32_t * pX, int32_t * pY, uint8_t bUseFlags, int32_t bAllowDirectional) {
     int nUnitCoord;
     int32_t nPosOrResult;
     BOOL bIsMoving;
     int32_t nCanUseSkillResult;
     D2SkillsTxt* pSkillsTxt;
     pSkillsTxt = D2Common::Skills::GetSkillsTxt(pSkill);
-    D2UnitStrc* pPlayerUnit_lcl;
+    ::UNIT* pPlayerUnit_lcl;
     pPlayerUnit_lcl = UNIT::Player::GetPlayerUnitUI();
     if (pUnit) {
       if (UnitGetType(pUnit) == UNIT_PLAYER) {
@@ -819,9 +819,9 @@ void __stdcall InitConstants() {
 }
 
 // 1.14d mac: 0007af3f
-D2UnitStrc * __stdcall GetSelectedUnit() {
+::UNIT * __stdcall GetSelectedUnit() {
     if (_Selection::bHasSelectedUnit) {
-      D2UnitStrc* pUnit = UNIT::CUnit::UnitGetFromId(_Selection::nSelectedUnitGUID, _Selection::eSelectedUnitType);
+      ::UNIT* pUnit = UNIT::CUnit::UnitGetFromId(_Selection::nSelectedUnitGUID, _Selection::eSelectedUnitType);
       if (pUnit) {
         uint32_t bIsOnScreen;
         bIsOnScreen = UNIT::CUnit::HitTestScreen(pUnit, 0, 0, nullptr);
@@ -839,7 +839,7 @@ D2UnitStrc * __stdcall GetSelectedUnit() {
 }
 
 // 1.14d mac: 0007afed
-void __fastcall UpdateUnitSelection(D2UnitStrc * pUnit) {
+void __fastcall UpdateUnitSelection(::UNIT * pUnit) {
     if (pUnit) {
       if (UNIT::CUnit::HitTestScreen(pUnit, 0, 0, nullptr)) {
         _Selection::bCanSelectUnit = 0;
@@ -873,13 +873,13 @@ void __stdcall UpdateSelectedUnit() {
       return;
     }
 
-    D2UnitStrc* pSelectedUnit = GetSelectedUnit();
+    ::UNIT* pSelectedUnit = GetSelectedUnit();
     if (pSelectedUnit && UNIT::CUnit::HitTestScreen(pSelectedUnit, nMouseX, nMouseY, (D2ObjectsTxt*)0x1) && (UnitGetType(pSelectedUnit) != UNIT_ITEM || !gbSuppressItemSelection)) {
       sSetSelectedUnitI(pSelectedUnit);
       return;
     }
 
-    D2UnitStrc* pPlayerUnit = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayerUnit = UNIT::Player::GetPlayerUnitUI();
     if (!pPlayerUnit) {
       return;
     }
@@ -898,13 +898,13 @@ void __stdcall UpdateSelectedUnit() {
     int32_t nPlayerScreenY = D2Common::Units::GetYPosFromDynamicPathUnit(pPlayerUnit);
     D2Common::Drlg::Transform::CoordsMapToScreen(&nPlayerScreenX, &nPlayerScreenY);
 
-    D2UnitStrc* pBestUnit = 0;
+    ::UNIT* pBestUnit = 0;
     ROOM** ppRoomList;
     uint32_t nRoomCount;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppRoomList, (int*)&nRoomCount);
     for (uint32_t nRoomIndex = 0; nRoomIndex < nRoomCount; ++nRoomIndex) {
-      D2UnitStrc* pUnit = ppRoomList[nRoomIndex]->pUnitList;
-      D2UnitStrc* pPrevUnit = 0;
+      ::UNIT* pUnit = ppRoomList[nRoomIndex]->pUnitList;
+      ::UNIT* pPrevUnit = 0;
       int nIterCount = 0;
       for (; pUnit; pUnit = pUnit->ptRoomNext) {
         // codegen-chosen: the unit's type with the null guard written out, as the original tests it

@@ -16,7 +16,7 @@
 
 // Defined in PlayerTrade.cpp (Game.exe 00568d10, no callers) but not declared in its header.
 namespace D2Game::PLAYER::PlayerTrade {
-void __fastcall RestoreInventoryAfterTrade(::SGAMEDATA * pGame, D2UnitStrc * pUnit);
+void __fastcall RestoreInventoryAfterTrade(::SGAMEDATA * pGame, ::UNIT * pUnit);
 }
 
 using namespace D2GamePlayer2Msg;
@@ -28,7 +28,7 @@ namespace msg4_trade {
 namespace Trade = D2Game::PLAYER::PlayerTrade;
 namespace SUnit = D2Game::UNIT::SUnit;
 
-D2UnitDataPlayerStrc * Data(D2UnitStrc * p) {
+D2UnitDataPlayerStrc * Data(UNIT * p) {
     return D2Common::Units::GetPlayerData(p);
 }
 
@@ -37,9 +37,9 @@ std::vector<uint8_t> EventMsg(const std::vector<uint8_t> & aStream) {
     return FindFramedPacket(aStream, 0x5a, 40);
 }
 
-int CountAt(D2UnitStrc * pPlayer, int32_t nClass, int nX, int nY) {
+int CountAt(UNIT * pPlayer, int32_t nClass, int nX, int nY) {
     int n = 0;
-    for (D2UnitStrc * p = Inv::GetFirstItem(pPlayer->pInventory); p; p = Inv::GetNextItem(p)) {
+    for (UNIT * p = Inv::GetFirstItem(pPlayer->pInventory); p; p = Inv::GetNextItem(p)) {
         if (p->nClassId == nClass && GridX(p) == nX && GridY(p) == nY) {
             n++;
         }
@@ -112,8 +112,8 @@ TEST_CASE("msg4: RestoreInventoryAfterTrade reloads the inventory from a fresh t
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tA(2, "Msg4TrRestore");
     REQUIRE(tA.Ok());
-    D2UnitStrc * pUnit = tA.pUnit;
-    D2UnitStrc * pRing = d2game_items::GiveItem(pUnit, "rin", 3, 1, false, QUALITY_MAGIC);
+    UNIT * pUnit = tA.pUnit;
+    UNIT * pRing = d2game_items::GiveItem(pUnit, "rin", 3, 1, false, QUALITY_MAGIC);
     REQUIRE(pRing != nullptr);
     EngineTest::SettleItemCommands(tA.pGame, pUnit);
     const int32_t nRing = d2game_items::ClassIdOf("rin");
@@ -132,7 +132,7 @@ TEST_CASE("msg4: RestoreInventoryAfterTrade reloads the inventory from a fresh t
     EngineTest::SettleItemCommands(tA.pGame, pUnit);
     CHECK(d2game_items::CountItems(pUnit) == nItems);
     CHECK(CountAt(pUnit, nRing, 3, 1) == 1);
-    D2UnitStrc * pNew = FindCarried(pUnit, "rin");
+    UNIT * pNew = FindCarried(pUnit, "rin");
     REQUIRE(pNew != nullptr);
     CHECK(UnitGetId(pNew) != nOldGuid);
     CHECK(CItems::GetItemQuality(pNew) == QUALITY_MAGIC);

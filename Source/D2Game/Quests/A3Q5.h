@@ -20,7 +20,7 @@ struct D2ObjectInitFnArg;
 struct D2ObjectOperateFnArg;
 struct D2QuestArgStrc;
 struct D2QuestDataStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct SGAMEDATA;
 
 namespace D2Game::Quests::QUESTS::A3Q5 {
@@ -29,23 +29,23 @@ namespace D2Game::Quests::QUESTS::A3Q5 {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 // CheckGoldenBirdDropConditions (GOLDEN BIRD helper, Q1/internal Q21) — gate that arms the Jade Figurine drop on a boss/Council kill. Returns 1 if the bird drop should be armed: requires bIsNotIntroduction, bBirdDropEnabled, bCanDropBird, AND that the "Blade of the Old Religion" (Gidbinn) quest has NOT failed its Tainted-Sun start. On success: attaches the Golden Bird quest to the killed unit, installs Q21_Callback_08 as handler[8], clears bCanDropBird, sets bBossKillTracking, records killer GUID. No GetQuestState/SetQuestState here.
-BOOL __fastcall CheckGoldenBirdDropConditions(struct D2QuestDataStrc * pQuestData, struct D2UnitStrc * pUnit);
+BOOL __fastcall CheckGoldenBirdDropConditions(struct D2QuestDataStrc * pQuestData, struct UNIT * pUnit);
 // OnCouncilMemberKilled (BLACKENED TEMPLE / Travincal council, internal Q22) — on-death notifier for a tracked Council member. Reads quest-specific data off the game (offset 0x18); if its byte[2] tracking flag is set and the killer's GUID (pKillerUnit field [0xc], -1 if none) matches the recorded killer GUID at [4], clears tracking byte[2] and sets the "kill confirmed" byte[1]. No quest-record state calls (operates on the in-memory D2QuestDataA3Q5Strc council-kill bookkeeping).
-void __fastcall OnCouncilMemberKilled(struct D2QuestDataStrc * pQuestData, struct D2UnitStrc * pKillerUnit);
+void __fastcall OnCouncilMemberKilled(struct D2QuestDataStrc * pQuestData, struct UNIT * pKillerUnit);
 // IsGoldenBirdQuestActive — returns 1 if the Golden Bird quest data exists and its bBloodRavenKilled-aliased flag is set. Cross-quest probe used by Blackened Temple flow; pure read of in-memory quest-specific data, no quest-record state calls.
 BOOL __fastcall IsGoldenBirdQuestActive(::SGAMEDATA * pGame);
 // Q22_ClearGoldenBirdQuestFlag — clears the Golden Bird quest's in-memory flag (bBloodRavenKilled alias). Cross-quest reset helper; no quest-record state calls.
 void __fastcall ClearGoldenBirdQuestFlag(::SGAMEDATA * pGame);
 // ActiveFilter (BLACKENED TEMPLE, real quest id 0x15=21) — fpActiveFilter: decides whether the quest log entry is "active"/should react for a given target. Returns false once the quest is Completed. Otherwise: target 0xff (special/self) is active while internal nStateFlag!=0; target 0xf5 (Ormus NPC class) is active only when quest is at Step0x04 AND Jerhyn/Ormus AI not yet active (bOrbSmashed==0). Read-only quest-record probe.
-bool __fastcall ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct D2UnitStrc * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2UnitStrc * pUnitEx);
+bool __fastcall ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct UNIT * pUnit, struct D2BitBufferStrc * pBitBuffer, struct UNIT * pUnitEx);
 // PlayerUpdateBlackenedTempleState (BLACKENED TEMPLE) — per-player quest-log resync, called via IteratePlayerOrMonsterUnits after key transitions. If the player has not yet Completed the quest: when the live quest data's internal nStateFlag is 2 or 3, advance the player's record to Step0x02; if the Viper/Compelling-Orb amulet has been initialized (byte[5] at quest data 0x18), advance to Step0x03. Drives the on-screen quest log toward the council-kill stage.
 // State transitions (player record): Completed gate -> set Step0x02, set Step0x03.
-BOOL __fastcall PlayerUpdateBlackenedTempleState(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall PlayerUpdateBlackenedTempleState(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // PlayerCheckNearTravincal (BLACKENED TEMPLE) — proximity-completion check run per player after the Travincal council is slain. Only acts if the player's record is not Completed and not yet at Step0x04, and the player is in Act III in the same or an adjacent room as the recorded council-quest unit (sQuestGUID.aPlayerGUID[0]). When near: if Khalim's Will is already done it sets the record straight to Completed, otherwise to Step0x04 (go assemble/use Khalim's Will), then marks JustCompleted to fire the log/notification.
 // State flow: requires !Completed && !Step0x04 -> set Completed|Step0x04, set JustCompleted.
-BOOL __fastcall PlayerCheckNearTravincal(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall PlayerCheckNearTravincal(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // PlayerNotifyCompleted (BLACKENED TEMPLE) — completion-notify callback passed to SetStateAndBroadcast. Sends quest-update packet 0x13 to the player only when the quest record shows it is (Completed OR FinishedInPreviousGame) AND has a pending JustCompleted or CannotCompleteQuestInGame flag set; otherwise returns without notifying. Read-only quest-record probe.
-BOOL __fastcall PlayerNotifyCompleted(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall PlayerNotifyCompleted(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // Q22_Callback_00 (BLACKENED TEMPLE) — quest-state[0] gossip/menu handler. Picks which gossip line an NPC (target class) speaks based on quest progress. If the quest's nQuestIdReal record is NOT at Step0x04: when the quest is Completed it requires the player to have participated; for live nStateFlag>5 it shows line 6 only if a JustCompleted flag is pending; otherwise (intro stage, nStateFlag<=5) it maps nStateFlag through the gdwQ19QuestStateMessages[] table to a gossip line. If the record IS at Step0x04: shows line 5 unless Jerhyn/Ormus AI already active. Emits via AddGossipMessageOnMonster. Read-only quest-record probes.
 void __fastcall NpcActivateCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
 // Q22_Callback_02 (BLACKENED TEMPLE) — quest-state[2] handler. When the target is the special 0xff actor and the in-memory bTaintedSunStartedFailed flag is set, broadcasts live state 2 (via SetStateAndBroadcast + PlayerNotifyCompleted), clears the failed flag, detaches handler[2], and re-syncs all players' quest logs (IteratePlayerOrMonsterUnits -> PlayerUpdateBlackenedTempleState). No direct quest-record state calls.
@@ -66,16 +66,16 @@ void __fastcall PlayerStartedGameCallback(struct D2QuestDataStrc * pQuestData, s
 // TrackCouncilKill (BLACKENED TEMPLE) — records a Travincal Council member kill. Looks up the live quest data; marks council-tracking active (byte[5]@0x18), and if fewer than 6 distinct killer GUIDs are logged, appends the killer's GUID (dedup) and bumps the count (offset 0x30/0x34). On first qualifying kill (state transition gates on nStateFlag/nStateFlagPrev) broadcasts live state 1 or 3 via PlayerNotifyCompleted, then advances nStateFlag to 4 or 5 (by Lam Esen's Tome completion) and re-syncs all player quest logs.
 // State flow: log council kill; broadcast live state 1/3; nStateFlag -> 4/5 by Lam Esen.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a3q5.cpp
-void __fastcall TrackCouncilKill(::SGAMEDATA * pGame, struct D2UnitStrc * pKillerUnit);
-void __fastcall PartyMemberSetCompleted(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
-BOOL __fastcall PropagateCompletionToParty(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
-BOOL __fastcall PartyMemberSetCannotComplete(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
-BOOL __fastcall PartyMemberPlayCompleteSound(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+void __fastcall TrackCouncilKill(::SGAMEDATA * pGame, struct UNIT * pKillerUnit);
+void __fastcall PartyMemberSetCompleted(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
+BOOL __fastcall PropagateCompletionToParty(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
+BOOL __fastcall PartyMemberSetCannotComplete(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
+BOOL __fastcall PartyMemberPlayCompleteSound(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // PlayerCheckKhalimsWillItems (BLACKENED TEMPLE) — per-player tally callback (IteratePlayerOrMonsterUnits). For Act III players whose Khalim's Will is not Completed and who lack the flail items "qf1"/"qf2", increments the Khalim's-Will-needed counter (field 0x3c); also increments a separate counter (0x40) for players missing the "box " (Khalim's Will assembly box). Drives how many quest items the council drop must spawn. Read-only quest-record probe.
-BOOL __fastcall PlayerCheckKhalimsWillItems(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall PlayerCheckKhalimsWillItems(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // PlayerCompleteKhalimsWill (BLACKENED TEMPLE / Khalim's Will sub-quest) — party callback run when the Compelling Orb is shattered. If Khalim's Will already Completed for the player, just strips the 5 quest items. Otherwise, for an Act III player: sets Khalim's Will record Completed + JustCompleted, removes the 5 items (unless mid-trade), and if the Blackened Temple record is at Step0x04 but not yet Completed, promotes it straight to Completed.
 // State flow: set Khalim's Will Completed + JustCompleted; if Blackened Temple at Step0x04 -> set Completed.
-void __fastcall PlayerCompleteKhalimsWill(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+void __fastcall PlayerCompleteKhalimsWill(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // A3Q5 Compelling Orb operate fn (OperateFn 53, Travincal): the player smashes the orb with Khalim's Will (flail 'qf2'). Needs Khalim's Will equipped and two uses (counter at 0x38); on the second use it completes Khalim's Will, removes the flail, promotes The Blackened Temple from step 4 to completed and triggers the orb effect.
 // Slot from objects.txt OperateFn 53.
 BOOL __fastcall OperateFuncSmashCompellingOrb(struct D2ObjectOperateFnArg * pOperation);

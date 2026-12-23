@@ -249,7 +249,7 @@
       "usedTypes": [
         "D2ItemStatCostTxt",
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "6b48bf10",
@@ -311,7 +311,7 @@
         "D2ItemStatCostTxt",
         "D2StatInfoStrc",
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -388,7 +388,7 @@
         "D2StatInfoStrc",
         "D2StatListExStrc",
         "D2StatStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "aa4a85cb",
@@ -436,7 +436,7 @@
         "D2StatInfoStrc",
         "D2StatListExStrc",
         "D2StatStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "1c660be2",
@@ -572,7 +572,7 @@
         "GetUnitTotalStats"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "7b545cd5",
@@ -766,7 +766,7 @@
         "sFindBaseStatWithMinAccr"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitStat",
         "int32_t",
         "uint16_t"
@@ -838,7 +838,7 @@
         "sGetStatValueByKey"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitStat",
         "uint16_t"
       ],
@@ -945,7 +945,7 @@
         "GetStatValueByIdAndLayer"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitStat",
         "int32_t",
         "uint32_t"
@@ -1020,7 +1020,7 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitStat",
         "int32_t",
         "uint32_t"
@@ -1097,7 +1097,7 @@
         "CalcStatWithPercentBonus"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitStat",
         "int32_t"
       ],
@@ -1196,7 +1196,7 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2States"
       ],
       "dh": "b53be47c",
@@ -1285,7 +1285,7 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "3d12f4dc",
@@ -1317,7 +1317,7 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2States",
         "uint32_t"
       ],
@@ -1352,7 +1352,7 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2States",
         "uint32_t"
       ],
@@ -1387,7 +1387,7 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "486a8d3b",
@@ -1419,7 +1419,7 @@
       ],
       "usedTypes": [
         "D2StatInfoStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitStat",
         "int32_t",
         "pfnStatChangedCb"
@@ -1459,7 +1459,7 @@
         "sBinarySearchStatById"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "pfnStatChangedCb",
         "uint32_t"
@@ -1496,7 +1496,7 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "0d608d14",
       "paramStorage": [
@@ -1523,7 +1523,7 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "79afd16e",
@@ -1548,7 +1548,7 @@
         "SetOverlayPending"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "698f6d40",
       "paramStorage": [
@@ -1572,7 +1572,7 @@
         "IsOverlayPending"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "b724cdc6",
@@ -1632,7 +1632,7 @@
       "usedTypes": [
         "D2StatListExStrc",
         "D2StatesTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2States",
         "int32_t",
         "uint32_t"
@@ -1668,7 +1668,7 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2States"
       ],
       "dh": "5142cc9a",
@@ -1698,7 +1698,7 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "a8a90cf6",
       "paramStorage": [
@@ -1723,7 +1723,7 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "f6965db7",
       "paramStorage": [
@@ -1750,7 +1750,7 @@
         "D2StatKeyUnion",
         "D2StatListExStrc",
         "D2StatStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "00d579cf",
@@ -1884,7 +1884,7 @@
         "sGetStatValueByKey"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "941a7e75",
@@ -1910,7 +1910,7 @@
         "sGetStatValueByKey"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "64fd5b54",
@@ -1936,7 +1936,7 @@
         "sGetStatValueByKey"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "1653e780",
@@ -1965,7 +1965,7 @@
       "usedTypes": [
         "D2ItemStatCostTxt",
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "dbf73fb5",
@@ -1991,7 +1991,7 @@
         "sGetStatValueByKey"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "239acc1e",
@@ -2021,7 +2021,7 @@
         "sGetStatValueByKey"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "33118050",
@@ -2051,7 +2051,7 @@
         "sGetStatValueByKey"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "d63fc71d",
@@ -2077,7 +2077,7 @@
         "sGetStatValueByKey"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "7021b8bb",
@@ -2103,7 +2103,7 @@
         "sGetStatValueByKey"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "568a3f9d",
@@ -2129,7 +2129,7 @@
         "StatsGetCurrentStat"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitStat",
         "int32_t"
       ],
@@ -2407,7 +2407,7 @@
       "usedTypes": [
         "D2StatListExStrc",
         "D2StatStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -2461,7 +2461,7 @@
         "D2StatInfoStrc",
         "D2StatListExStrc",
         "D2StatStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitStat",
         "eD2UnitType",
         "int32_t",
@@ -2500,7 +2500,7 @@
       "usedTypes": [
         "D2ItemStatCostTxt",
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitType",
         "int32_t",
         "uint16_t",
@@ -2544,7 +2544,7 @@
       "usedTypes": [
         "D2ItemStatCostTxt",
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -2587,7 +2587,7 @@
         "D2StatInfoStrc",
         "D2StatListExStrc",
         "D2StatStrc",
-        "D2UnitStrc",
+        "UNIT",
         "PFN_StatExpireCallback",
         "int32_t",
         "uint32_t"
@@ -2693,7 +2693,7 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "79317909",
       "paramStorage": [
@@ -2721,7 +2721,7 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "fpStatListExChangeCb",
         "uint32_t"
@@ -2770,7 +2770,7 @@
         "D2StatInfoStrc",
         "D2StatListExStrc",
         "D2StatStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -2943,7 +2943,7 @@
         "D2PoolManagerStrc",
         "D2StatListExStrc",
         "D2StatStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitStat",
         "int32_t",
         "uint16_t"
@@ -2988,7 +2988,7 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitStat",
         "int32_t",
         "uint32_t"
@@ -3073,7 +3073,7 @@
         "sTrackChangedStat"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitStat",
         "int32_t",
         "uint16_t"
@@ -3153,7 +3153,7 @@
         "AddStatValue"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitStat",
         "int16_t",
         "int32_t"
@@ -3195,7 +3195,7 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2States"
       ],
       "dh": "3b7140ef",
@@ -3253,7 +3253,7 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "57e71123",
       "paramStorage": [
@@ -3279,7 +3279,7 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -3342,7 +3342,7 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "e37d4509",
       "paramStorage": [
@@ -3372,7 +3372,7 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "cf59afe0",
@@ -3403,7 +3403,7 @@
         "D2ItemStatCostTxt",
         "D2StatListExStrc",
         "D2StatStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -3435,7 +3435,7 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "ef16eafd",
       "paramStorage": [
@@ -3464,7 +3464,7 @@
         "DetachAndRecalc"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "997417d2",
       "paramStorage": [
@@ -3533,7 +3533,7 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitStat",
         "int32_t"
       ],
@@ -3571,7 +3571,7 @@
         "D2StatInfoStrc",
         "D2StatListExStrc",
         "D2StatStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "2936dbfa",
@@ -3606,7 +3606,7 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2BodyLoc",
         "int32_t"
       ],
@@ -3644,7 +3644,7 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2States",
         "int32_t"
       ],
@@ -3686,7 +3686,7 @@
         "D2StatInfoStrc",
         "D2StatListExStrc",
         "D2StatStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "cb0b5046",
@@ -3899,8 +3899,8 @@
         "GetUnitStat"
       ],
       "usedTypes": [
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "eD2UnitStat",
         "int32_t",
         "uint32_t"

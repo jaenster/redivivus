@@ -106,7 +106,7 @@ void __stdcall Free() {
 void __stdcall LoadCustomSettingsPerAreaAct5() {
     ROOM* pCurrentRoom = UNIT::CUnit::GetCurrentRoom();
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pCurrentRoom);
-    D2UnitStrc* pPlayer = UNIT::Player::UnitGetControlUnit();
+    ::UNIT* pPlayer = UNIT::Player::UnitGetControlUnit();
     D2SeedStrc* pSeed = &pPlayer->sSeed;
     switch (eLevelId) {
       case LEVEL_Harrogath:
@@ -195,7 +195,7 @@ static void __stdcall sSetEnabledState(int bForceReset, int bNewState) {
 
 void __stdcall InitRngParams() {
     uint64_t seed64;
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (pPlayer) {
       D2SeedStrc sSeedUpdated;
       seed64 = (uint64_t)pPlayer->sSeed.nSeedLow * 0x6ac690c5 + (uint64_t)pPlayer->sSeed.nSeedHigh;
@@ -217,7 +217,7 @@ void __stdcall InitRngParams() {
 
 // 1.14d mac: 0006c673
 static int __stdcall UpdateStateAct5(int bForceDisable) {
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (!pPlayer) {
       return 0;
     }
@@ -462,7 +462,7 @@ void __fastcall SpawnSplash(int nScreenX, int nScreenY, int nWorldX, int nWorldY
     int32_t nRoll;
     int32_t nRange;
     int* pSplashSlot;
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (!pPlayer) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2d2);
       exit(-1);
@@ -512,7 +512,7 @@ void __fastcall SpawnBubble(int nScreenX, int nScreenY, int nWorldX, int nWorldY
     int nRange;
     int nPosY;
     int32_t nRollResult;
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (!pPlayer) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2fc);
       exit(-1);
@@ -840,7 +840,7 @@ static void DrawBlizzardWhiteout() {
 
 // WEATHER_GetLevelWeatherFlags (Mac 0006d327): the weather callers of this file expand it; the Mac calls it.
 static inline void WEATHER_GetLevelWeatherFlags(BOOL * pbCanRain, BOOL * pbCanMud) {
-    D2UnitStrc* pUnit = UNIT::Player::UnitGetControlUnit();
+    ::UNIT* pUnit = UNIT::Player::UnitGetControlUnit();
     *pbCanRain = 0;
     *pbCanMud = 0;
     if (!pUnit) {
@@ -919,7 +919,7 @@ void __stdcall OverlayWeather() {
     BOOL bIsRainLevel;
     BOOL bIsMudLevel;
     WEATHER_GetLevelWeatherFlags(&bIsRainLevel, &bIsMudLevel);
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (!pPlayer) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x573);
       exit(-1);
@@ -1081,7 +1081,7 @@ void __stdcall EnvFreeClientSide() {
 void __fastcall TransitionState(uint32_t nState) {
     if (3 >= nState) {
       {
-        D2UnitStrc* pPlayer;
+        ::UNIT* pPlayer;
         if (!((!gnWeatherTransitionLock || !nState) && (!gnWeatherStateAct5 || nState == 2))) {
           return;
         }
@@ -1124,7 +1124,7 @@ void __stdcall ToggleTransitionLock() {
     if (gnWeatherTransitionLock) {
       gnWeatherStateAct5 = 0;
       gnWeatherCurrentTransitionState = 0;
-      D2UnitStrc* pPlayerUnit = UNIT::Player::GetPlayerUnitUI();
+      ::UNIT* pPlayerUnit = UNIT::Player::GetPlayerUnitUI();
       if (!pPlayerUnit) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x137);
         exit(-1);
@@ -1149,7 +1149,7 @@ void __stdcall UpdateTransition(D2SeedStrc * pSeed) {
     static uint32_t gnWeatherTransitionDurationRolled; D2_STATIC_GUARD_BSS(gnWeatherTransitionDurationRolled, "D2Client::Draw::Weather::UpdateTransition::gnWeatherTransitionDurationRolled");
     static uint32_t gnWeatherTransitionTicksRemaining; D2_STATIC_GUARD_BSS(gnWeatherTransitionTicksRemaining, "D2Client::Draw::Weather::UpdateTransition::gnWeatherTransitionTicksRemaining");
 
-    D2UnitStrc* pPlayer;
+    ::UNIT* pPlayer;
     if (!gnWeatherStateAct5 || gnWeatherCurrentTransitionState == 2) {
       uint32_t nCurrentState;
       nCurrentState = gnWeatherCurrentTransitionState;
@@ -1209,7 +1209,7 @@ void __stdcall WeatherEffects() {
     WEATHER_bCanRain = bCanRain;
     WEATHER_bCanMud = bCanMud;
     uint32_t nRecordingIndex = GAME::Game::GnRecordingIndex();
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (!pPlayer) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x547);
       exit(-1);

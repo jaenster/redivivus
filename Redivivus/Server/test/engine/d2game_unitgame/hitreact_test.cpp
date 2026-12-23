@@ -21,11 +21,11 @@ using D2GamePlayersTest::TestPlayer;
 
 constexpr int kSkeleton = 0;
 
-void SetStat(D2UnitStrc * p, eD2UnitStat e, int32_t n) {
+void SetStat(UNIT * p, eD2UnitStat e, int32_t n) {
     D2Common::Stats::StatsEx::SetUnitStat(p, e, n, 0);
 }
 
-int Mode(D2UnitStrc * p) {
+int Mode(UNIT * p) {
     return (int)p->eAnimMode.eMonsterMode;
 }
 
@@ -37,8 +37,8 @@ bool HasFlag(int nClass, uint32_t nBit) {
 
 struct Pair {
     UnitScope tScope;
-    D2UnitStrc * pAttacker = nullptr;
-    D2UnitStrc * pVictim = nullptr;
+    UNIT * pAttacker = nullptr;
+    UNIT * pVictim = nullptr;
     explicit Pair(uint32_t nSeed) {
         World * w = GetWorld();
         ResetSeed(nSeed);
@@ -220,7 +220,7 @@ TEST_CASE("unitgame: ignore-target-defense makes a player's hit near certain aga
     REQUIRE(tP.Ok());
     Pair t(0xd009);
     REQUIRE(t.Ok());
-    D2UnitStrc * p = tP.pUnit;
+    UNIT * p = tP.pUnit;
     SetStat(t.pVictim, UNITSTAT_level, 1);
     SetStat(t.pVictim, UNITSTAT_armorclass, 50000);
     auto Rate = [&]() {

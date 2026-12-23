@@ -28,15 +28,15 @@ D2QuestDataStrc * Temple(TestPlayer & tPlayer) {
 
 // A new item of the code dropped at the player's feet, picked up and equipped in the right hand
 // (requirements skipped), as the 0x16 / 0x1A handlers would; null when any step refused it.
-D2UnitStrc * Wield(TestPlayer & tPlayer, uint32_t dwCode) {
+UNIT * Wield(TestPlayer & tPlayer, uint32_t dwCode) {
     // The starting weapon goes first (the class kit holds the right hand), through the same quest
     // remover, which takes any item of the code.
-    D2UnitStrc * pOld = D2Common::INVENTORY::Inventory::GetEquipedWeapon(tPlayer.pUnit->pInventory);
+    UNIT * pOld = D2Common::INVENTORY::Inventory::GetEquipedWeapon(tPlayer.pUnit->pInventory);
     if (pOld) {
         Q::RemoveQuestItemFromPlayer(tPlayer.pGame, tPlayer.pUnit, D2Common::ITEMS::Items::GetItemsTxtCode(pOld));
     }
     const int32_t nClass = D2Common::DATATBLS::ItemTbls::ItemsConvertItemCodeToItemClassId(dwCode);
-    D2UnitStrc * pItem = D2Game::ITEMS::Items::Drop::CreateFromTemplate(nullptr, nClass, tPlayer.pGame, 0, QUALITY_NORMAL, FALSE,
+    UNIT * pItem = D2Game::ITEMS::Items::Drop::CreateFromTemplate(nullptr, nClass, tPlayer.pGame, 0, QUALITY_NORMAL, FALSE,
                                                                         FALSE, 30, 1, 0x1234, 0x5678);
     if (!pItem) {
         return nullptr;
@@ -519,7 +519,7 @@ TEST_CASE("quests: A3Q5 the Compelling Orb takes two blows with Khalim's Will") 
     // Bare-handed: only the "can't" sound, no count.
     A3Q5::OperateFuncSmashCompellingOrb(&tOp);
     CHECK(pBlock->nCompellingOrbUseCount == 0);
-    D2UnitStrc * pWill = Wield(tPlayer, kWill);
+    UNIT * pWill = Wield(tPlayer, kWill);
     REQUIRE(pWill != nullptr);
     CHECK(D2Common::INVENTORY::Inventory::GetEquipedWeapon(tPlayer.pUnit->pInventory) == pWill);
     // First blow: counted only.
@@ -589,7 +589,7 @@ TEST_CASE("quests: A3Q5 the orb and Mephisto door inits and the orb guardian's d
     A3Q5::InitFuncCompellingOrb(&tInit);
     CHECK(UnitGetMode(tObj.Get()) == 0);
     CHECK(pBlock->bCompellingOrbSpawned != 0);
-    D2UnitStrc * pGuard = D2Game::UNIT::SUnit::FindUnitFromTable(tPlayer.pGame, UNIT_MONSTER, pBlock->nCompellingOrbGUID);
+    UNIT * pGuard = D2Game::UNIT::SUnit::FindUnitFromTable(tPlayer.pGame, UNIT_MONSTER, pBlock->nCompellingOrbGUID);
     REQUIRE(pGuard != nullptr);
     CHECK(UnitGetClass(pGuard) == 0x16e);
     CHECK((pGuard->eUnitFlags & UNITFLAG_NOTC) != 0);

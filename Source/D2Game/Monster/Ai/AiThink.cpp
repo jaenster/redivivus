@@ -203,39 +203,39 @@
 
 #ifndef RECON_FPTD_AI_Main
 #define RECON_FPTD_AI_Main
-typedef void (__fastcall *AI_Main)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam);
+typedef void (__fastcall *AI_Main)(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * pAiParam);
 #endif
 #ifndef RECON_FPTD_fpMonsterAiForEach
 #define RECON_FPTD_fpMonsterAiForEach
-typedef D2UnitStrc * (__fastcall *fpMonsterAiForEach)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pOther, D2MonsterAiParameterStruct * test);
+typedef ::UNIT * (__fastcall *fpMonsterAiForEach)(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pOther, D2MonsterAiParameterStruct * test);
 #endif
 #ifndef RECON_FPTD_pfnMinionForEachCallback
 #define RECON_FPTD_pfnMinionForEachCallback
-typedef void (__fastcall *pfnMinionForEachCallback)(D2UnitStrc * pMinion, void * pContext, void * pArgument);
+typedef void (__fastcall *pfnMinionForEachCallback)(::UNIT * pMinion, void * pContext, void * pArgument);
 #endif
 #ifndef RECON_FPTD_pfnPetForEachCallback
 #define RECON_FPTD_pfnPetForEachCallback
-typedef void (__fastcall *pfnPetForEachCallback)(::SGAMEDATA * pGame, D2UnitStrc * pOwner, D2UnitStrc * pPetUnit, void * pContext);
+typedef void (__fastcall *pfnPetForEachCallback)(::SGAMEDATA * pGame, ::UNIT * pOwner, ::UNIT * pPetUnit, void * pContext);
 #endif
 #ifndef RECON_FPTD_fpQuestNpcPhaseFn
 #define RECON_FPTD_fpQuestNpcPhaseFn
-typedef BOOL (__fastcall *fpQuestNpcPhaseFn)(::SGAMEDATA * pGame, D2UnitStrc * pUnit);
+typedef BOOL (__fastcall *fpQuestNpcPhaseFn)(::SGAMEDATA * pGame, ::UNIT * pUnit);
 #endif
 #ifndef RECON_FPTD_fpGameMechanicQuest
 #define RECON_FPTD_fpGameMechanicQuest
-typedef void (__fastcall *fpGameMechanicQuest)(::SGAMEDATA * pGame, D2UnitStrc * pUnit);
+typedef void (__fastcall *fpGameMechanicQuest)(::SGAMEDATA * pGame, ::UNIT * pUnit);
 #endif
 #ifndef RECON_FPTD_fpQuestNpcGetPosFn
 #define RECON_FPTD_fpQuestNpcGetPosFn
-typedef BOOL (__fastcall *fpQuestNpcGetPosFn)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, POINT * pPoint);
+typedef BOOL (__fastcall *fpQuestNpcGetPosFn)(::SGAMEDATA * pGame, ::UNIT * pUnit, POINT * pPoint);
 #endif
 #ifndef RECON_FPTD_fpAiTargetPredicate
 #define RECON_FPTD_fpAiTargetPredicate
-typedef BOOL (__fastcall *fpAiTargetPredicate)(D2UnitStrc * pUnit, D2UnitStrc * pTarget);
+typedef BOOL (__fastcall *fpAiTargetPredicate)(::UNIT * pUnit, ::UNIT * pTarget);
 #endif
 #ifndef RECON_FPTD_UNITFINDTEST
 #define RECON_FPTD_UNITFINDTEST
-typedef int (__fastcall *UNITFINDTEST)(D2UnitStrc * pUnit, D2UnitFindArgStrc * pUnitFindArg);
+typedef int (__fastcall *UNITFINDTEST)(::UNIT * pUnit, D2UnitFindArgStrc * pUnitFindArg);
 #endif
 
 #include "Source/D2Game/Monster/Ai/AI.inline.h"
@@ -256,19 +256,19 @@ uint32_t __fastcall ReturnFirstArgument2(uint32_t * pdwValue) {
 
 // Returns the squared Euclidean distance between two units' world positions. Reads static path coords for objects/items (unit types 2, 4-5) and dynamic path coords for monsters/players. Used by monster AI range checks.
 // 1.14d mac: 001a6e42
-int32_t __fastcall GetDistanceBetween(D2UnitStrc * pUnit, D2UnitStrc * pOther) {
+int32_t __fastcall GetDistanceBetween(::UNIT * pUnit, ::UNIT * pOther) {
     int nDiffX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit) - D2Common::Units::GetXPosFromDynamicPathUnitInline(pOther);
     int nDiffY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit) - D2Common::Units::GetYPosFromDynamicPathUnitInline(pOther);
     return nDiffY * nDiffY + nDiffX * nDiffX;
 }
 
 // 1.14d mac: 001a4088
-void __fastcall ThinkNone(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
+void __fastcall ThinkNone(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * pAiParam) {
 
 }
 
 // 1.14d mac: 001a408d
-void __fastcall ThinkIdle(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
+void __fastcall ThinkIdle(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * pAiParam) {
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
@@ -278,7 +278,7 @@ void __fastcall ThinkIdle(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc
 }
 
 // 1.14d mac: 001a43bd
-D2UnitStrc * __fastcall FindClosestAllyOfSameType(int nUnusedCtx, D2UnitStrc * pUnit, D2UnitStrc * pCandidate, D2MonsterAiParameterStruct * ppBestResult) {
+::UNIT * __fastcall FindClosestAllyOfSameType(int nUnusedCtx, ::UNIT * pUnit, ::UNIT * pCandidate, D2MonsterAiParameterStruct * ppBestResult) {
     int32_t nBaseIdCandidate;
     BOOL bIsDead;
     uint32_t pDistSqAsPtr;
@@ -326,7 +326,7 @@ void __fastcall SetArgsIfNotNeg0x29a(D2AiGeneralStrc * pMonsterAi, int32_t nFirs
 
 // EDX pMonStatsTxtRecord: callers pass MonStatsGetLine(pUnit->dwClassId); not read here.
 // 1.14d mac: 001a44dc
-uint32_t __fastcall CanSwitchAi(D2UnitStrc * pUnit, D2MonStatsTxt * pMonStatsTxtRecord, int32_t nAiSpecialState, int32_t bBlockSuperUnique) {
+uint32_t __fastcall CanSwitchAi(::UNIT * pUnit, D2MonStatsTxt * pMonStatsTxtRecord, int32_t nAiSpecialState, int32_t bBlockSuperUnique) {
     uint32_t bCanSwitch;
     if (!nAiSpecialState) {
       return 1;
@@ -351,7 +351,7 @@ uint32_t __fastcall CanSwitchAi(D2UnitStrc * pUnit, D2MonStatsTxt * pMonStatsTxt
 
 // Assigns or switches the active AI function for a monster unit. Validates pGame/pUnit/pMonsterAiGeneral and that nFunctionId < 0x12. If the monster is in STATE_uninterruptable, halts with an error. If the current fpFunction differs from the table entry or there is no secondary function, resets nArgs[0..2], calls ResetAiGeneralStrc, looks up the new AI entry, runs its fpInit initializer (populating a scratch D2AiParamStrc), then sets fpFunction to fpMain (or AI_Function1_Idle if null). If a valid secondary function exists, installs it instead without reinitializing.
 // 1.14d mac: 001a41b8
-void __fastcall AttachCorrectAiFuncToMonster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiGeneralStrc * pMonsterAiGeneral, int32_t nFunctionId) {
+void __fastcall AttachCorrectAiFuncToMonster(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiGeneralStrc * pMonsterAiGeneral, int32_t nFunctionId) {
     if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_uninterruptable)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a6);
       exit(-1);
@@ -409,7 +409,7 @@ void __fastcall AttachCorrectAiFuncToMonster(::SGAMEDATA * pGame, D2UnitStrc * p
 }
 
 // 1.14d mac: 001a45b1
-BOOL __fastcall MonsterNeedsToOpenDoor(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
+BOOL __fastcall MonsterNeedsToOpenDoor(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * pAiParam) {
     D2MonsterAiParameterStruct params;
     if (pAiParam->pMonStats->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[3]) {
       eCollisionFlags eCollision = D2Common::PATH::DynamicPath::CheckAndGetCollisionFlag(pUnit->pPath.pDynamicPath);
@@ -417,7 +417,7 @@ BOOL __fastcall MonsterNeedsToOpenDoor(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
         params.pBestUnit = 0;
         params.nBestDistance = 9;
         ForEach(pGame, pUnit, &params, nullptr, 8);
-        D2UnitStrc* pDoor = params.pBestUnit;
+        ::UNIT* pDoor = params.pBestUnit;
         if (pDoor && D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(GetClassIdInline(pDoor))->MonsterOK) {
           Objects::ObjectsMode::Interact(pGame, pUnit, 2, GetGUIDInline(pDoor));
           PlanNextAiMove(pGame, pUnit, 5);
@@ -431,7 +431,7 @@ BOOL __fastcall MonsterNeedsToOpenDoor(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
 
 // AI tick for summoned monsters: verifies the owning unit is still alive and reachable. If owner is dead or not found, clears nOwnerGUID and returns 0. If alive and close (dist &lt; 2 and owner is player), walks toward owner; if distant (&gt;= 0x15) applies combat stat 7 and walks randomly around owner. Returns 1 when the summon moved, 0 otherwise.
 // 1.14d mac: 001a4689
-BOOL __fastcall SummonCheckOwnerAlive(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
+BOOL __fastcall SummonCheckOwnerAlive(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * pAiParam) {
     // codegen-chosen: the AI block re-read through a volatile view of its local, the owner id read volatile once
     int32_t nOwnerGUID = 0;
     D2AiGeneralStrc* pAi = pAiParam->pMonsterAiGeneral;
@@ -445,7 +445,7 @@ BOOL __fastcall SummonCheckOwnerAlive(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
     }
 
     nOwnerGUID = pAi->nOwnerGUID;
-    D2UnitStrc* pOwner = UNIT::SUnit::FindUnitFromTable(pGame, !pAi ? (eD2UnitType)6 : pAi->eOwnerType, nOwnerGUID);
+    ::UNIT* pOwner = UNIT::SUnit::FindUnitFromTable(pGame, !pAi ? (eD2UnitType)6 : pAi->eOwnerType, nOwnerGUID);
     if (!pOwner) {
       (*(D2AiGeneralStrc* volatile*)&pAi)->nOwnerGUID = -1;
       return 0;
@@ -478,7 +478,7 @@ BOOL __fastcall SummonCheckOwnerAlive(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
 // 3. Summon owner alive check (kills summon if owner dead)
 // Returns 1 to skip remaining AI stages
 // 1.14d mac: 001a47fe
-BOOL __fastcall CheckStunnedOpenDoorAndParent(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
+BOOL __fastcall CheckStunnedOpenDoorAndParent(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * pAiParam) {
     bool bOpenedDoor;
     bool bOwnerAlive;
     BOOL eStunState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_stunned);
@@ -498,7 +498,7 @@ BOOL __fastcall CheckStunnedOpenDoorAndParent(::SGAMEDATA * pGame, D2UnitStrc * 
 
 // Returns TRUE if pUnit is a boss or the Summoner (classId 0xFA), has a player target within distance 0x14, and has not yet fired its alert event (AI flag 0x10). On first trigger: fires event sound 0x10, sets the flag, and schedules the next AI move at offset 0x14.
 // 1.14d mac: 001a4980
-BOOL __fastcall MonsterIsBossHasCloseByPlayerTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
+BOOL __fastcall MonsterIsBossHasCloseByPlayerTarget(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * pAiParam) {
     BOOL isBoss;
     int nClassId;
     uint32_t bBossCheck;
@@ -527,7 +527,7 @@ BOOL __fastcall MonsterIsBossHasCloseByPlayerTarget(::SGAMEDATA * pGame, D2UnitS
 
 // Decides whether a boss monster should emergency-teleport. Returns 1 and triggers teleport if: unit is alive, AI flag 0x20 is set, a 40% seed roll passes, and either HP is below 30% or the monster is melee-type with nDistanceToTarget below 10 — and a 15% secondary roll hits. Finds a valid non-town spawn position; if HP &lt; 30% and a 25% roll hits and STATE_preventheal is absent, heals the boss by level*256 HP (capped at max). Casts SKILL_MonTeleport to the new position. Returns 0 if any check fails.
 // 1.14d mac: 001a4a78
-BOOL __fastcall CheckIfBossNeedsToTeleport(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiGeneral) {
+BOOL __fastcall CheckIfBossNeedsToTeleport(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * pAiGeneral) {
     if (UnitIsDead(pUnit)) {
       return 0;
     }
@@ -594,7 +594,7 @@ BOOL __fastcall CheckIfBossNeedsToTeleport(::SGAMEDATA * pGame, D2UnitStrc * pUn
 // 5. Random wander if all fail
 // Returns 1 to abort AI execution if can't reach target
 // 1.14d mac: 001a4e6d
-BOOL __fastcall DistanceAndCollisionChecks(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
+BOOL __fastcall DistanceAndCollisionChecks(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * pAiParam) {
     uint32_t _bHasSpecialFlag;
     bool bHasSpecialFlag;
     int32_t nClassId;
@@ -649,7 +649,7 @@ BOOL __fastcall DistanceAndCollisionChecks(::SGAMEDATA * pGame, D2UnitStrc * pUn
       return 0;
     }
 
-    D2UnitStrc* pTarget = pAiParam->pTarget;
+    ::UNIT* pTarget = pAiParam->pTarget;
     ::SGAMEDATA* pGameCopy = pGameSaved;
     if (TestIfMonsterCanHitTarget(pUnit, pTarget)) {
       return 0;
@@ -670,9 +670,9 @@ BOOL __fastcall DistanceAndCollisionChecks(::SGAMEDATA * pGame, D2UnitStrc * pUn
 }
 
 // 1.14d mac: 001a40c0
-void __fastcall HirelingFarWander(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
+void __fastcall HirelingFarWander(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * pAiParam) {
     int nOwnerDist = pAiParam->nDistanceToTarget;
-    D2UnitStrc* pTarget = pAiParam->pTarget;
+    ::UNIT* pTarget = pAiParam->pTarget;
     BOOL bMonAttacking = IsMonsterAttacking(pUnit);
     if (bMonAttacking || nOwnerDist < 4) {
       AttachCorrectAiFuncToMonster(pGame, pUnit, pAiParam->pMonsterAiGeneral, 0);
@@ -706,7 +706,7 @@ void __fastcall HirelingFarWander(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
 
 // Resolves the AI behavior descriptor (D2AiListStrc) a monster should run. If nFunctionId is nonzero it returns the override entry arrOverwriteAi[nFunctionId] — except for the switch-AI ids (10/11/12), which only apply when Units::CanSwitchAI(classId) permits, otherwise it falls through. Default path indexes arrGeneralAiList by the monster's MonStats 'AI' column (bounds-checked), falling back to entry 0. Returns a pointer into the static AI dispatch tables; never null.
 // 1.14d mac: 001a4538
-D2AiListStrc * __fastcall GetAiFuncFromTable(D2UnitStrc * pUnit, int32_t nFunctionId) {
+D2AiListStrc * __fastcall GetAiFuncFromTable(::UNIT * pUnit, int32_t nFunctionId) {
     // Static local variables (originally global data)
     static D2AiListStrc arrGeneralAiList[148] = {
     {
@@ -1754,8 +1754,8 @@ D2AiListStrc * __fastcall GetAiFuncFromTable(D2UnitStrc * pUnit, int32_t nFuncti
 // - AI_HIDDEN (4): GetTarget_Hidden no bail
 // Sets pAiParam->pTarget, nDistanceToTarget, bEngagedInCombat
 // 1.14d mac: 001a487a
-uint32_t __fastcall AiDecideTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
-    D2UnitStrc* pTarget;
+uint32_t __fastcall AiDecideTarget(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * pAiParam) {
+    ::UNIT* pTarget;
     struct D2AiGeneralStrc* t2_c0 = pAiParam->pMonsterAiGeneral;
     D2AiListStrc* pAiListEntry = GetAiFuncFromTable(pUnit, t2_c0->nFunctionId);
     switch (pAiListEntry->eAIType) {
@@ -1789,7 +1789,7 @@ uint32_t __fastcall AiDecideTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Ai
 // 4. Execute AI function pointer from MonStatsEx.pAiGeneral->fpFunction
 // Called every frame by EndOfFrameAiDispatch for active monsters
 // 1.14d mac: 001a5023
-void __fastcall ExecuteAiFunc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nUnused, int32_t nUnused2) {
+void __fastcall ExecuteAiFunc(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nUnused, int32_t nUnused2) {
     D2AiParamStrc aiParam;
     memset(&aiParam, 0, sizeof(aiParam));
     aiParam.pMonsterAiGeneral = Ai::AiGeneral::GetAiGeneralFromUnitInline(pUnit);
@@ -1815,11 +1815,11 @@ void __fastcall ExecuteAiFunc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t n
     aiParam.pMonsterAiGeneral->fpFunction(pGame, pUnit, &aiParam);
 }
 
-void __fastcall ThinkUnknown2(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
+void __fastcall ThinkUnknown2(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * pAiParam) {
 
 }
 
-void __fastcall ThinkUnknown3(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
+void __fastcall ThinkUnknown3(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * pAiParam) {
 
 }
 

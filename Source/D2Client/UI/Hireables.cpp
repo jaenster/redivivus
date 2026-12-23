@@ -249,7 +249,7 @@ static inline void HirelingToggleNameRow(int * pnY, int * pnYToggle) {
 }
 
 // 1.14d mac: 000a8f09
-DC6 * __fastcall GetRosterIcon(D2UnitStrc * pUnit, int32_t nSkillId, int32_t * pRosterGUID, uint32_t * pFlagOut) {
+DC6 * __fastcall GetRosterIcon(::UNIT * pUnit, int32_t nSkillId, int32_t * pRosterGUID, uint32_t * pFlagOut) {
     D2PetTypeTxt* pPetType = nSkillId >= 0 && nSkillId < GetPetTypeTxtCount() ? D2Common::ITEMS::Items::sgptDataTable->pTxtPetType + nSkillId : nullptr;
     if (!pPetType) {
       return nullptr;
@@ -297,7 +297,7 @@ void __stdcall DrawOverlayPetsAndPartyMembers() {
       return;
     }
 
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     BOOL bHasRosterPet = 0;
     if (GAME::RosterPets::CheckIfUnitHasRosterPet(pPlayer)) {
       bHasRosterPet = 1;
@@ -333,14 +333,14 @@ void __stdcall InputHireableInteract(D2UIMouseMsgStrc * pMsg) {
       Storm::SMsgBreakHandlerChain(pMsg);
     }
 
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     int32_t nPetGUID = GAME::RosterPets::GetRosterPetGUID(pPlayer, 7, 0);
     if (nPetGUID != -1) {
       pMsg->bHandled = 0;
       return;
     }
 
-    D2UnitStrc* pPetUnit;
+    ::UNIT* pPetUnit;
     pPetUnit = UNIT::CUnit::UnitGetFromId(-1, UNIT_MONSTER);
     if (!pPetUnit) {
       pMsg->bHandled = 0;
@@ -355,8 +355,8 @@ void __stdcall InputHireableInteract(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000aa1f4
-D2UnitStrc * GetPlayerCursorItem() {
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
+::UNIT * GetPlayerCursorItem() {
+    ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     if (!pUnit) {
       return nullptr;
     }
@@ -372,13 +372,13 @@ int32_t __stdcall CheckItemCanEquipToHireling(int32_t bPlaySound) {
     }
 
     int32_t bCanEquip = 0;
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (!pPlayer) {
       return 0;
     }
 
-    D2UnitStrc* pHandOwner = UNIT::Player::GetPlayerUnitUI();
-    D2UnitStrc* pItem = pHandOwner ? D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pHandOwner->pInventory) : nullptr;
+    ::UNIT* pHandOwner = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pItem = pHandOwner ? D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pHandOwner->pInventory) : nullptr;
     if (!pItem) {
       return 0;
     }
@@ -408,7 +408,7 @@ int32_t __stdcall CheckItemCanEquipToHireling(int32_t bPlaySound) {
       bCanEquip = 1;
     }
 
-    D2UnitStrc* pMerc = UNIT::CUnit::UnitGetFromId(nMercGUID, UNIT_MONSTER);
+    ::UNIT* pMerc = UNIT::CUnit::UnitGetFromId(nMercGUID, UNIT_MONSTER);
     if (!pMerc) {
       return 0;
     }
@@ -497,8 +497,8 @@ void __stdcall HandleHirelingTooltipHoverTimer(D2UIMouseMsgStrc * pMsg) {
       gnHireIconHoverIndex = GetTickCount();
     }
 
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
-    D2UnitStrc* pCursorItem = pPlayer ? D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pPlayer->pInventory) : nullptr;
+    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pCursorItem = pPlayer ? D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pPlayer->pInventory) : nullptr;
     if (!pCursorItem) {
       if (GAME::RosterPets::GetRosterPetGUID(UNIT::Player::GetPlayerUnitUI(), 7, 0) != -1) {
         gnHireIconHoverY = 1;
@@ -632,7 +632,7 @@ static void __stdcall sDrawHealthBar(uint32_t nRosterGUID, uint32_t nPetType, in
     D2gfx::D2GFX::DrawSolidRectEx(nBarEndX, 14, nBarRightX, 19, 0, DRAW_SOLID);
 }
 
-static void __stdcall sDrawHirelingNameFromUnit(D2UnitStrc * pUnit, int32_t nX, int32_t nY) {
+static void __stdcall sDrawHirelingNameFromUnit(::UNIT * pUnit, int32_t nX, int32_t nY) {
     uint16_t wszName[32];
     if (!pUnit) {
       return;
@@ -644,7 +644,7 @@ static void __stdcall sDrawHirelingNameFromUnit(D2UnitStrc * pUnit, int32_t nX, 
     sDrawHirelingName(nX, nY, 0, wszName);
 }
 
-static BOOL __stdcall sDrawPartyMembersHirelingIcons(int * pnY, int * pnYOffset, D2UnitStrc * pUnit, int * pnX) {
+static BOOL __stdcall sDrawPartyMembersHirelingIcons(int * pnY, int * pnYOffset, ::UNIT * pUnit, int * pnX) {
     BOOL bDrewAny = 0;
     uint16_t nPartyId = UNIT::CUnit::GetPlayerUnitPartyId(pUnit);
     uint32_t nPlayerGUID;
@@ -717,7 +717,7 @@ static BOOL __stdcall sDrawPartyMembersHirelingIcons(int * pnY, int * pnYOffset,
     return 0;
 }
 
-static BOOL __stdcall sHirelingDrawPortraitIcon(D2UnitStrc * pUnit, int * pnYToggle, int * pnX, int * pnY) {
+static BOOL __stdcall sHirelingDrawPortraitIcon(::UNIT * pUnit, int * pnYToggle, int * pnX, int * pnY) {
     D2GfxDataStrc sGfxData;
     memset(&sGfxData, 0, sizeof(sGfxData));
     int32_t nRosterGUID;
@@ -746,7 +746,7 @@ static BOOL __stdcall sHirelingDrawPortraitIcon(D2UnitStrc * pUnit, int * pnYTog
     return 1;
 }
 
-static BOOL __stdcall sHirelingDrawPetIcon(D2UnitStrc * pUnit, int * nX, int * pnYToggle, uint32_t nPetType, int * nY) {
+static BOOL __stdcall sHirelingDrawPetIcon(::UNIT * pUnit, int * nX, int * pnYToggle, uint32_t nPetType, int * nY) {
     D2GfxDataStrc sGfxData;
     memset(&sGfxData, 0, sizeof(sGfxData));
     int32_t nRosterGUID;
@@ -765,7 +765,7 @@ static BOOL __stdcall sHirelingDrawPetIcon(D2UnitStrc * pUnit, int * nX, int * p
     return 1;
 }
 
-static BOOL __stdcall sHirelingDrawSummonIcon(D2UnitStrc * pUnit, int32_t * nY, int * pnYToggle, uint32_t nSkillId, int32_t * nX) {
+static BOOL __stdcall sHirelingDrawSummonIcon(::UNIT * pUnit, int32_t * nY, int * pnYToggle, uint32_t nSkillId, int32_t * nX) {
     D2GfxDataStrc sGfxData;
     int32_t nRosterGUIDOut;
     int32_t nRosterCount = GAME::RosterPets::CountRostersForUnitFilterBySkill(pUnit, nSkillId);
@@ -796,7 +796,7 @@ static BOOL __stdcall sHirelingDrawSummonIcon(D2UnitStrc * pUnit, int32_t * nY, 
     return 1;
 }
 
-static BOOL __stdcall sHirelingDrawGenericPetIcon(D2UnitStrc * pUnit, int * pnX, int * pnYToggle, uint32_t nPetType, int * pnY) {
+static BOOL __stdcall sHirelingDrawGenericPetIcon(::UNIT * pUnit, int * pnX, int * pnYToggle, uint32_t nPetType, int * pnY) {
     D2GfxDataStrc sGfxData;
     memset(&sGfxData, 0, sizeof(sGfxData));
     int32_t nRosterGUID;
@@ -817,7 +817,7 @@ static BOOL __stdcall sHirelingDrawGenericPetIcon(D2UnitStrc * pUnit, int * pnX,
 
 // 1.14d mac: 000a9070
 void __stdcall DrawHireableIcons() {
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     int nY = 0x48;
     int nYToggle = 0;
     int nX = 0xf;

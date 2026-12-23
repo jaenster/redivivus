@@ -824,7 +824,7 @@ void __stdcall AddCellByCoords(int16_t nCellNo, int16_t nPixelX, int16_t nPixelY
 }
 
 // 1.14d mac: 0009c234
-static void __stdcall sAddCellForUnit(int32_t nCellNo, D2AutomapCellStrc * * pAutomapCell, D2UnitStrc * pUnit) {
+static void __stdcall sAddCellForUnit(int32_t nCellNo, D2AutomapCellStrc * * pAutomapCell, ::UNIT * pUnit) {
     D2AutomapCellStrc* pAutomapCell1 = AllocCell();
     int32_t nTargetX = D2Common::Units::GetScreenX(pUnit) / 10 + 1;
     int32_t nTargetY = D2Common::Units::GetScreenY(pUnit) / 10 - 3;
@@ -1298,7 +1298,7 @@ static D2AutomapLayerStrc * sAddLayer(int32_t nLayer) {
 }
 
 void __stdcall RevealUnitsInRoom(ROOM * pRoom, D2AutomapCellStrc * * pAutomapCell) {
-    for (D2UnitStrc* pUnit = pRoom->pUnitList; pUnit; pUnit = pUnit->ptRoomNext) {
+    for (::UNIT* pUnit = pRoom->pUnitList; pUnit; pUnit = pUnit->ptRoomNext) {
       uint32_t bOnAutomap = D2Common::Units::CheckFlagsInline(pUnit, UNITFLAG_AUTOMAP);
       eD2UnitType eUnitType = D2Common::Units::GetTypeInline(pUnit);
       if (!bAutoMapRevealAll) {
@@ -1443,7 +1443,7 @@ void __stdcall AutoMapUpdate() {
       return;
     }
 
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x696);
       exit(-1);
@@ -1954,7 +1954,7 @@ void __stdcall DrawMap() {
 }
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_21(D2UnitStrc * p) {
+static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_21(::UNIT * p) {
     if (!p) {
         return 0;
     }
@@ -1968,7 +1968,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_21(D2UnitStrc * p) 
 // Returns 1 if unit should be drawn, 0 to skip.
 // Source: .\\UI\\automap.cpp
 // @sourcefile .\UI\automap.cpp
-static uint32_t sGetUnitColor(D2UnitStrc * pUnit, uint8_t * pbColorOut) {
+static uint32_t sGetUnitColor(::UNIT * pUnit, uint8_t * pbColorOut) {
     switch (D2Common::Units::GetTypeInline(pUnit)) {
       case UNIT_PLAYER:
         {
@@ -2574,7 +2574,7 @@ static void __stdcall sDrawXMarker(int32_t nX, uint8_t nColor, int32_t nY) {
 // For objects: draws waypoint label (string 0xCF3) for red portals (classId 0x10B).
 // Source: .\\UI\\automap.cpp
 // @sourcefile .\UI\automap.cpp
-static void sDrawUnitMarker(D2UnitStrc * pUnit) {
+static void sDrawUnitMarker(::UNIT * pUnit) {
     eD2UnitType eUnitType;
     if (!pUnit) {
       eUnitType = NUM_UNITTYPE;
@@ -2638,7 +2638,7 @@ static void sDrawUnitMarker(D2UnitStrc * pUnit) {
             break;
           }
 
-          D2UnitStrc* pOwner = UNIT::CUnit::MissileGetOwnerUnit(pUnit);
+          ::UNIT* pOwner = UNIT::CUnit::MissileGetOwnerUnit(pUnit);
           if (!pOwner || UnitGetType(pOwner) != UNIT_PLAYER) {
             break;
           }
@@ -2669,7 +2669,7 @@ static void sDrawUnitMarker(D2UnitStrc * pUnit) {
 static void sDrawPartyMember(D2RosterStrc * pRoster) {
     int nScreenX = 0;
     int nScreenY = 0;
-    D2UnitStrc* pMyPlayer = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pMyPlayer = UNIT::Player::GetPlayerUnitUI();
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pMyPlayer);
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     eD2LevelId eRosterLevel = GAME::Roster::GetRosterArea(pRoster);
@@ -2705,7 +2705,7 @@ static void sDrawPartyMember(D2RosterStrc * pRoster) {
 void __stdcall DrawPlayersAndParty() {
     uint16_t nMemberPartyId;
     D2RosterStrc* pRoster = GAME::Roster::GetNextRosterPlayer(nullptr);
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     int i = 0;
     ROOM** pRoomList = 0;
     int nRoomCount = 0;
@@ -2751,7 +2751,7 @@ void __stdcall Draw() {
       return;
     }
 
-    D2UnitStrc* pPlayer = UNIT::Player::UnitGetControlUnit();
+    ::UNIT* pPlayer = UNIT::Player::UnitGetControlUnit();
     if (!pPlayer) {
       return;
     }

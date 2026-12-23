@@ -21,7 +21,7 @@ struct D2MonsterRegionStrc;
 struct D2PoolManagerStrc;
 struct ROOM;
 struct D2SeedStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct SGAMEDATA;
 typedef uint32_t eD2LevelId;
 typedef uint8_t eD2Difficulty;
@@ -46,16 +46,16 @@ void __fastcall AllocMonsterRegion(struct D2PoolManagerStrc * pMemory, struct D2
 void __fastcall FreeMonsterRegion(struct D2PoolManagerStrc * pMemory, struct D2MonsterRegionStrc * * ppMonsterRegion);
 struct D2MonsterRegionStrc * __fastcall ReturnMonsterRegionEntryForLevel(struct D2MonsterRegionStrc * * ppMonsterRegion, eD2LevelId eLevel);
 // Looks up a monster's entry in the region spawn table by class ID, or registers a new entry if the monster qualifies as a multi-piece champion (TxtMonStatsEx.TotalPieces > 2). Returns a pointer to the matching D2MonsterRegionFieldStrc, or NULL if the monster is a special-cased superunique (IDs 0xC3, 0xC4, 0x126, 0x128) or the table is full. Rolls champion-pack seed via SeedRollChampionPack on insertion.
-struct D2MonsterRegionFieldStrc * __fastcall InitSpawnCount(struct D2MonsterRegionStrc * * ppMonsterRegion, struct ROOM * pRoom, struct D2UnitStrc * pUnit);
+struct D2MonsterRegionFieldStrc * __fastcall InitSpawnCount(struct D2MonsterRegionStrc * * ppMonsterRegion, struct ROOM * pRoom, struct UNIT * pUnit);
 // @wasnamed AllocMonsterRegion - one name on two different functions.
 // @evidence Derives pGame->dwMonSeed via the LCG multiplier 0x6ac690c5 with
 // seedHigh 0x29a, then calls 005479c0. A seeding wrapper, not the allocator.
 void __fastcall AllocMonsterRegionForGame(::SGAMEDATA * pGame);
-void __fastcall IncreaseMonsterSpawnCount(struct D2MonsterRegionStrc * * ppMonsterRegion, struct ROOM * pRoom, struct D2UnitStrc * pUnit, int32_t bIsSummoner);
-void __fastcall DecreaseMonsterSpawnCount(struct D2MonsterRegionStrc * * ppMonsterRegion, struct D2UnitStrc * pUnit, int32_t nPrevMode, int32_t nCurrMode);
-void __fastcall IncreaseMonKillCount(struct D2MonsterRegionStrc * * ppMonsterRegion, struct D2UnitStrc * pUnit);
-void __fastcall DecreaseMonKillCount(struct D2MonsterRegionStrc * * ppMonsterRegion, struct D2UnitStrc * pUnit);
-void __fastcall UpdateMonsterRegion(struct D2MonsterRegionStrc * * ppMonsterRegion, eD2LevelId eLevel, eD2LevelId eLevel2, int32_t nAlignment, BOOL bIsDead, int32_t bIsSummoner, struct D2UnitStrc * pUnit);
+void __fastcall IncreaseMonsterSpawnCount(struct D2MonsterRegionStrc * * ppMonsterRegion, struct ROOM * pRoom, struct UNIT * pUnit, int32_t bIsSummoner);
+void __fastcall DecreaseMonsterSpawnCount(struct D2MonsterRegionStrc * * ppMonsterRegion, struct UNIT * pUnit, int32_t nPrevMode, int32_t nCurrMode);
+void __fastcall IncreaseMonKillCount(struct D2MonsterRegionStrc * * ppMonsterRegion, struct UNIT * pUnit);
+void __fastcall DecreaseMonKillCount(struct D2MonsterRegionStrc * * ppMonsterRegion, struct UNIT * pUnit);
+void __fastcall UpdateMonsterRegion(struct D2MonsterRegionStrc * * ppMonsterRegion, eD2LevelId eLevel, eD2LevelId eLevel2, int32_t nAlignment, BOOL bIsDead, int32_t bIsSummoner, struct UNIT * pUnit);
 #endif // D2_MODULE_D2Game
 // 1 internal function (defined in .cpp)
 

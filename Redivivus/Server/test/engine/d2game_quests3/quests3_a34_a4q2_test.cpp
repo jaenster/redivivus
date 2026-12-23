@@ -34,7 +34,7 @@ void ClearTerrorsEnd(D2BitBufferStrc * pRecord) {
     }
 }
 
-D2ObjectOperateFnArg Operate(::SGAMEDATA * pGame, D2UnitStrc * pVictim, D2UnitStrc * pAttacker, int nClass) {
+D2ObjectOperateFnArg Operate(::SGAMEDATA * pGame, UNIT * pVictim, UNIT * pAttacker, int nClass) {
     D2ObjectOperateFnArg t;
     memset(&t, 0, sizeof(t));
     t.sArg.pGame = pGame;
@@ -181,9 +181,9 @@ TEST_CASE("quests: A4Q2 the third seal boss with all seals open kills the evil m
     REQUIRE(pQuest);
     D2QuestDataA4Q2Strc * pBlock = pQuest->pQuestSpecificData.pA4Q2;
 
-    D2UnitStrc * pBoss = d2game_quests_a4::SpawnNear(pGame, tPlayer.pUnit, MonsterUnitSkeleton1, 3, 3);
-    D2UnitStrc * pMinion = d2game_quests_a4::SpawnNear(pGame, tPlayer.pUnit, MonsterUnitFallen, -3, 3);
-    D2UnitStrc * pDiablo = d2game_quests_a4::SpawnNear(pGame, tPlayer.pUnit, kDiablo, 4, -4);
+    UNIT * pBoss = d2game_quests_a4::SpawnNear(pGame, tPlayer.pUnit, MonsterUnitSkeleton1, 3, 3);
+    UNIT * pMinion = d2game_quests_a4::SpawnNear(pGame, tPlayer.pUnit, MonsterUnitFallen, -3, 3);
+    UNIT * pDiablo = d2game_quests_a4::SpawnNear(pGame, tPlayer.pUnit, kDiablo, 4, -4);
     REQUIRE((pBoss && pMinion && pDiablo));
     REQUIRE(d2game_quests_a1::LevelOf(pMinion) == LEVEL_ChaosSanctuary);
 
@@ -202,12 +202,12 @@ TEST_CASE("quests: A4Q2 the third seal boss with all seals open kills the evil m
     CHECK_FALSE(UnitIsDead(pDiablo));
     // a later third kill: ActivateAllSealsKillChaos returns at once (bAllSealsActivated already set)
     pBlock->nSealBossKillCount = 2;
-    D2UnitStrc * pLate = d2game_quests_a4::SpawnNear(pGame, tPlayer.pUnit, MonsterUnitFallen, -4, -4);
+    UNIT * pLate = d2game_quests_a4::SpawnNear(pGame, tPlayer.pUnit, MonsterUnitFallen, -4, -4);
     REQUIRE(pLate);
     A4Q2::KillHandlerCallback(pQuest, &tArg);
     CHECK(pBlock->nSealBossKillCount == 3);
     CHECK_FALSE(UnitIsDead(pLate));
-    for (D2UnitStrc * p : tUnits.Added(UNIT_MONSTER)) {
+    for (UNIT * p : tUnits.Added(UNIT_MONSTER)) {
         if (UnitIsDead(p)) {
             D2GamePlayersTest::ClearUnitCollision(p);
         }
@@ -243,7 +243,7 @@ TEST_CASE("quests: A4Q2 the Diablo start point and the seal bosses refuse what d
     CHECK(pBlock->bAllSealsActivated == 0);
 
     // SpawnSealBoss from a unit standing on none of the three boss points: no boss
-    D2UnitStrc * pMarker = d2game_quests_a4::ObjectNear(pGame, tPlayer.pUnit, 0x182, 2, 2);
+    UNIT * pMarker = d2game_quests_a4::ObjectNear(pGame, tPlayer.pUnit, 0x182, 2, 2);
     REQUIRE(pMarker);
     POINT tAt;
     D2Common::Units::GetCoords(pMarker, &tAt);
@@ -283,7 +283,7 @@ TEST_CASE("quests: A4Q2 Tyrael's deactivate keeps the block when no expansion po
     D2QuestDataA4Q1Strc tA4Q1;
     memset(&tA4Q1, 0, sizeof(tA4Q1));
     tA4Q1.pIzualUnit = tTyrael.Get();
-    D2UnitStrc * pFar = MonsterBeside(tPlayer, MonsterUnitSkeleton1, 12, 12);
+    UNIT * pFar = MonsterBeside(tPlayer, MonsterUnitSkeleton1, 12, 12);
     REQUIRE(pFar);
     REQUIRE(D2Common::Collision::GetCollisionDistance(pFar, tTyrael.Get()) >= 5);
     A4Q2::CheckIzualProximity(pGame, pFar, &tA4Q1);

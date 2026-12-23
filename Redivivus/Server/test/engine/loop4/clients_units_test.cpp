@@ -40,27 +40,27 @@ namespace Clients = D2Game::GAME::Clients;
 namespace SUnit = D2Game::UNIT::SUnit;
 namespace Dungeon = D2Common::DUNGEON::Dungeon;
 
-int X(D2UnitStrc * p) {
+int X(UNIT * p) {
     return D2Common::Units::GetXPosFromDynamicPathUnit(p);
 }
 
-int Y(D2UnitStrc * p) {
+int Y(UNIT * p) {
     return D2Common::Units::GetYPosFromDynamicPathUnit(p);
 }
 
 // The level of the room the unit stands in (the client's own room follows on its next update).
-int UnitLevel(D2UnitStrc * p) {
+int UnitLevel(UNIT * p) {
     return (int)Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(p));
 }
 
 // The first unit of eType in pRoom or a room adjacent to it (rooms joined by a warp tile are adjacent
 // across levels), other than pNot, in level eLevel when that is not -1.
-D2UnitStrc * NearUnit(ROOM * pRoom, int eType, D2UnitStrc * pNot = nullptr, int eLevel = -1) {
+UNIT * NearUnit(ROOM * pRoom, int eType, UNIT * pNot = nullptr, int eLevel = -1) {
     ROOM ** ppRooms = nullptr;
     int nRooms = 0;
     Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppRooms, &nRooms);
     for (int i = 0; i < nRooms; i++) {
-        for (D2UnitStrc * p = ppRooms[i]->pUnitList; p; p = p->ptRoomNext) {
+        for (UNIT * p = ppRooms[i]->pUnitList; p; p = p->ptRoomNext) {
             if ((int)UnitGetType(p) == eType && p != pNot &&
                 (eLevel < 0 || (int)Dungeon::DrlgRoomGetLevelIdFromRoom(ppRooms[i]) == eLevel)) {
                 return p;
@@ -103,7 +103,7 @@ TEST_CASE("loop4 clients: a moving unit stops being the target of the players an
     ROOM * pRoom = D2Common::Units::UnitGetRoom(tA.pUnit);
     REQUIRE(pRoom != nullptr);
     // A monster beside the players (monstats.txt 0, skeleton1), freed at the end of the case.
-    D2UnitStrc * pNpc = D2Game::Monsters::Spawn::SpawnMonster(tA.pGame, pRoom, 0, X(tA.pUnit) + 2, Y(tA.pUnit) + 2, 1);
+    UNIT * pNpc = D2Game::Monsters::Spawn::SpawnMonster(tA.pGame, pRoom, 0, X(tA.pUnit) + 2, Y(tA.pUnit) + 2, 1);
     REQUIRE(pNpc != nullptr);
     D2Common::Units::SetTargetUnitForDynamicUnit(tA.pUnit, tB.pUnit);
     D2Common::Units::SetTargetUnitForDynamicUnit(pNpc, tB.pUnit);
@@ -223,7 +223,7 @@ TEST_CASE("loop4 units: the stairs up from the Cave take a player to the Cold Pl
     // The staircase is a preset unit of the room: populated for the case (freed before the player
     // goes home).
     EngineTest::PopulateScope tPopulate(tPlayer.Game(), tPlayer.Room());
-    D2UnitStrc * pWarp = NearUnit(tPlayer.Room(), UNIT_ROOMTILE, nullptr, kCave1);
+    UNIT * pWarp = NearUnit(tPlayer.Room(), UNIT_ROOMTILE, nullptr, kCave1);
     REQUIRE(pWarp != nullptr);
     // The staircase on the Cave side; the populated rooms include the Cold Plains room the warp tile
     // joins it to, so the staircase there is already spawned.
@@ -258,7 +258,7 @@ TEST_CASE("loop4 units: RelocateUnitToRoom moves a player and a ground item to t
     CHECK(tPlayer.pUnit->nAct == 0);
     // A ground item: a static path at the spot, back in the room, its despawn frame recalculated
     // (CalcDespawnTimer).
-    D2UnitStrc * pItem = d2game_items::GroundItem("hp1");
+    UNIT * pItem = d2game_items::GroundItem("hp1");
     REQUIRE(pItem != nullptr);
     ROOM * pItemRoom = D2Common::Units::UnitGetRoom(pItem);
     REQUIRE(pItemRoom != nullptr);
@@ -286,7 +286,7 @@ TEST_CASE("loop4 units: an active charm is freed with the player that carries it
         // A magic small charm (cm1) in the inventory grid whose requirements the player meets is an
         // active charm (IsActiveCharm: a charm, page INVPAGE_INVENTORY, CheckEquipRequirements).
         D2Common::Stats::StatsEx::SetUnitStat(tPlayer.pUnit, UNITSTAT_level, 90, 0);
-        D2UnitStrc * pCharm = d2game_items::GiveItem(tPlayer.pUnit, "cm1", 0, 0, true, QUALITY_MAGIC);
+        UNIT * pCharm = d2game_items::GiveItem(tPlayer.pUnit, "cm1", 0, 0, true, QUALITY_MAGIC);
         REQUIRE(pCharm != nullptr);
         CHECK(D2Common::ITEMS::Items::IsActiveCharm(pCharm, tPlayer.pUnit) != 0);
         nCharm = UnitGetId(pCharm);

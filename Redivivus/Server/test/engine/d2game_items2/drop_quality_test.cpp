@@ -28,7 +28,7 @@ uint32_t CodeOf(const char * szCode) {
     return nTag;
 }
 
-D2UnitStrc * Make(const char * szCode, eD2ItemQuality eQuality, int32_t nLevel, int32_t nSeed) {
+UNIT * Make(const char * szCode, eD2ItemQuality eQuality, int32_t nLevel, int32_t nSeed) {
     return Drop::CreateFromTemplate(nullptr, ClassIdOf(szCode), Town().pGame, 0, eQuality, FALSE, FALSE, nLevel, 1, nSeed, nSeed ^ 0x5a5a);
 }
 
@@ -64,13 +64,13 @@ TEST_CASE("d2game items2: each unique of a base drops once per game, then the ro
         const std::set<int> tRows = UniqueRows(CodeOf(szCode), 99);
         REQUIRE_FALSE(tRows.empty());
         std::set<int> tSeen;
-        D2UnitStrc * pNormal = Make(szCode, QUALITY_NORMAL, 99, 0x100);
+        UNIT * pNormal = Make(szCode, QUALITY_NORMAL, 99, 0x100);
         REQUIRE(pNormal != nullptr);
         const int32_t nBaseDur = D2Common::Stats::StatsEx::GetUnitStat(pNormal, UNITSTAT_maxdurability, 0);
         FreeItem(pNormal);
         bool bFellBack = false;
         for (int nTry = 0; nTry < (int)tRows.size() + 2 && !bFellBack; nTry++) {
-            D2UnitStrc * pItem = Make(szCode, QUALITY_UNIQUE, 99, 0x200 + nTry);
+            UNIT * pItem = Make(szCode, QUALITY_UNIQUE, 99, 0x200 + nTry);
             REQUIRE(pItem != nullptr);
             if (CItems::GetItemQuality(pItem) == QUALITY_UNIQUE) {
                 const int nRow = (int)CItems::GetItemDataFileIndex(pItem);
@@ -110,7 +110,7 @@ TEST_CASE("d2game items2: a unique roll below every row's level falls back witho
         }
         CAPTURE(szCode);
         nChecked++;
-        D2UnitStrc * pItem = Make(szCode, QUALITY_UNIQUE, 1, 0x300);
+        UNIT * pItem = Make(szCode, QUALITY_UNIQUE, 1, 0x300);
         REQUIRE(pItem != nullptr);
         // No candidate: the file index is set to -1 and the roll falls back.
         CHECK(CItems::GetItemQuality(pItem) != QUALITY_UNIQUE);
@@ -139,11 +139,11 @@ TEST_CASE("d2game items2: a set item takes a setitems.txt row of its base, else 
             const uint32_t nRowCode = pTables->pTxtSetItems[i].dwItemCode;
             nRows += nRowCode == nCode ? 1 : 0;
         }
-        D2UnitStrc * pNormal = Make(szCode, QUALITY_NORMAL, 99, 0x400);
+        UNIT * pNormal = Make(szCode, QUALITY_NORMAL, 99, 0x400);
         REQUIRE(pNormal != nullptr);
         const int32_t nBaseDur = D2Common::Stats::StatsEx::GetUnitStat(pNormal, UNITSTAT_maxdurability, 0);
         FreeItem(pNormal);
-        D2UnitStrc * pItem = Make(szCode, QUALITY_SET, 99, 0x500);
+        UNIT * pItem = Make(szCode, QUALITY_SET, 99, 0x500);
         REQUIRE(pItem != nullptr);
         if (CItems::GetItemQuality(pItem) == QUALITY_SET) {
             const int nRow = (int)CItems::GetItemDataFileIndex(pItem);

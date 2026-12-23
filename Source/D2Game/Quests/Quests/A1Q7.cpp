@@ -68,13 +68,13 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 
 // A1Q7 StatusFilter: always returns false. This hidden Akara-gossip slot has no quest-log/status-panel entry, so it never reports a displayable status. Trivial stub.
 // 1.14d mac: 00220476
-bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
+bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
     return false;
 }
 
 // A1Q7 ActiveFilter: decides whether this slot's Akara gossip is "active" (selectable). Mirror of Callback_00's gate. Active (return true) ONLY when target is Akara (0x10a), Q1 DenOfEvil is past intro, Q1 not flagged JustCompleted-in-game (record state 0xd), and for THIS player Q1 is not Completed/JustCompleted/RewardAwaits — i.e. while the Den of Evil quest is still open. Once Q1 is finished, returns false and Akara stops offering this chatter. Reads only; writes no state.
 // 1.14d mac: 0022047d
-bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
+bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, ::UNIT * pUnitEx) {
     int nQ1RecordState;
     D2UnitDataPlayerStrc* pPlayerData;
     BOOL bQuestState;

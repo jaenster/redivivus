@@ -16,7 +16,7 @@
 
 // Forward declarations
 struct D2UIMouseMsgStrc;
-struct D2UnitStrc;
+struct UNIT;
 
 // Data types
 #ifndef D2_DEFINED_D2NpcCashTabStrc

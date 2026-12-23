@@ -35,9 +35,9 @@ int32_t PlainBuyPrice(const D2NpcTxt * pNpc, const D2ItemsTxt * pItem, int nDiff
     return n < 1 ? 1 : n;
 }
 
-D2UnitStrc * StoreItem(D2UnitStrc * pNpc, const char * szCode) {
+UNIT * StoreItem(UNIT * pNpc, const char * szCode) {
     const int32_t nClassId = ClassIdOf(szCode);
-    for (D2UnitStrc * pItem = Inv::GetFirstItem(InvOf(pNpc)); pItem; pItem = Inv::GetNextItem(pItem)) {
+    for (UNIT * pItem = Inv::GetFirstItem(InvOf(pNpc)); pItem; pItem = Inv::GetNextItem(pItem)) {
         if (pItem->nClassId == nClassId) {
             return pItem;
         }
@@ -45,9 +45,9 @@ D2UnitStrc * StoreItem(D2UnitStrc * pNpc, const char * szCode) {
     return nullptr;
 }
 
-int CountStore(D2UnitStrc * pNpc) {
+int CountStore(UNIT * pNpc) {
     int n = 0;
-    for (D2UnitStrc * pItem = Inv::GetFirstItem(InvOf(pNpc)); pItem; pItem = Inv::GetNextItem(pItem)) {
+    for (UNIT * pItem = Inv::GetFirstItem(InvOf(pNpc)); pItem; pItem = Inv::GetNextItem(pItem)) {
         n++;
     }
     return n;
@@ -70,7 +70,7 @@ TEST_CASE("d2game items: a vendor's stock stays within the store level and quali
         // FillNpcStore: the store level is the player's level + 5 (act-capped, so never higher),
         // a stocked item's items.txt level never exceeds it, and RollStoreItemQuality picks normal
         // or superior, the magic pass magic: never rare, set or unique.
-        for (D2UnitStrc * pItem = Inv::GetFirstItem(InvOf(tNpc.pNpc)); pItem; pItem = Inv::GetNextItem(pItem)) {
+        for (UNIT * pItem = Inv::GetFirstItem(InvOf(tNpc.pNpc)); pItem; pItem = Inv::GetNextItem(pItem)) {
             const D2ItemsTxt * pTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(pItem->nClassId);
             const int nQuality = CItems::GetItemQuality(pItem);
             CHECK((nQuality == QUALITY_NORMAL || nQuality == QUALITY_SUPERIOR || nQuality == QUALITY_MAGIC));
@@ -98,7 +98,7 @@ TEST_CASE("d2game items: Charsi's superior stock carries its QualityItems.txt mo
         REQUIRE(tNpc.pNpc != nullptr);
         tNpc.Talk(tHero.pPlayer);
         tNpc.Menu(tHero.pPlayer, 1);
-        for (D2UnitStrc * pItem = Inv::GetFirstItem(InvOf(tNpc.pNpc)); pItem; pItem = Inv::GetNextItem(pItem)) {
+        for (UNIT * pItem = Inv::GetFirstItem(InvOf(tNpc.pNpc)); pItem; pItem = Inv::GetNextItem(pItem)) {
             if (CItems::GetItemQuality(pItem) != QUALITY_SUPERIOR) {
                 continue;
             }
@@ -145,7 +145,7 @@ TEST_CASE("d2game items: buying a scroll costs the npc.txt sell multiple of its 
         Npc tNpc(kAkara);
         tNpc.Talk(tHero.pPlayer);
         tNpc.Menu(tHero.pPlayer, 1);
-        D2UnitStrc * pStock = StoreItem(tNpc.pNpc, szCode);
+        UNIT * pStock = StoreItem(tNpc.pNpc, szCode);
         REQUIRE(pStock != nullptr);
         const int32_t nPrice = PlainSellPrice(tNpc.Txt(), ItemsTxt(szCode));
         const int32_t nClassId = ClassIdOf(szCode);
@@ -167,7 +167,7 @@ TEST_CASE("d2game items: a purchase the player cannot afford changes nothing") {
     Npc tNpc(kAkara);
     tNpc.Talk(tHero.pPlayer);
     tNpc.Menu(tHero.pPlayer, 1);
-    D2UnitStrc * pStock = StoreItem(tNpc.pNpc, "tsc");
+    UNIT * pStock = StoreItem(tNpc.pNpc, "tsc");
     REQUIRE(pStock != nullptr);
     CHECK(NPC::HandleBuyConfirmation(Town().pGame, tHero.pPlayer, tNpc.Guid(), UnitGetId(pStock), 0, 0, 0, 0) == 0);
     CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) == nPrice - 1);
@@ -184,13 +184,13 @@ TEST_CASE("d2game items: a scroll bought with a tome in the pack goes into the t
     ITEMS_TEST_REQUIRE_TOWN();
     Hero tHero(1);
     Prepare(tHero, 5000);
-    D2UnitStrc * pTome = GiveItem(tHero.pPlayer, "tbk", 0, 0);
+    UNIT * pTome = GiveItem(tHero.pPlayer, "tbk", 0, 0);
     REQUIRE(pTome != nullptr);
     SetStat(pTome, UNITSTAT_quantity, 2);
     Npc tNpc(kAkara);
     tNpc.Talk(tHero.pPlayer);
     tNpc.Menu(tHero.pPlayer, 1);
-    D2UnitStrc * pStock = StoreItem(tNpc.pNpc, "tsc");
+    UNIT * pStock = StoreItem(tNpc.pNpc, "tsc");
     REQUIRE(pStock != nullptr);
     const int32_t nPrice = PlainSellPrice(tNpc.Txt(), ItemsTxt("tsc"));
     NPC::HandleBuyConfirmation(Town().pGame, tHero.pPlayer, tNpc.Guid(), UnitGetId(pStock), 0, 0, 0, 0);
@@ -211,7 +211,7 @@ TEST_CASE("d2game items: selling pays the npc.txt buy multiple and takes the ite
         INFO(szCode);
         Hero tHero(2);
         Prepare(tHero, 100);
-        D2UnitStrc * pItem = GiveItem(tHero.pPlayer, szCode, 0, 0);
+        UNIT * pItem = GiveItem(tHero.pPlayer, szCode, 0, 0);
         REQUIRE(pItem != nullptr);
         Npc tNpc(kAkara);
         tNpc.Talk(tHero.pPlayer);
@@ -229,8 +229,8 @@ TEST_CASE("d2game items: a starting item sells for 1 gold") {
     Hero tHero(0);
     Prepare(tHero, 0);
     D2Game::PLAYER::Player::CreateAllStarterItems(tHero.pPlayer, Town().pGame, 0);
-    D2UnitStrc * pTome = nullptr;
-    for (D2UnitStrc * pItem = Inv::GetFirstItem(InvOf(tHero.pPlayer)); pItem; pItem = Inv::GetNextItem(pItem)) {
+    UNIT * pTome = nullptr;
+    for (UNIT * pItem = Inv::GetFirstItem(InvOf(tHero.pPlayer)); pItem; pItem = Inv::GetNextItem(pItem)) {
         if (ModeOf(pItem) == eD2ItemAnimMode_ns::Container) {
             pTome = pItem;
             break;
@@ -250,7 +250,7 @@ TEST_CASE("d2game items: selling the wrong item mode or to another NPC is refuse
     ITEMS_TEST_REQUIRE_TOWN();
     Hero tHero(2);
     Prepare(tHero, 100);
-    D2UnitStrc * pItem = GiveItem(tHero.pPlayer, "rin", 0, 0);
+    UNIT * pItem = GiveItem(tHero.pPlayer, "rin", 0, 0);
     REQUIRE(pItem != nullptr);
     Npc tNpc(kAkara);
     Npc tOther(kCharsi, 3, 1);
@@ -268,7 +268,7 @@ TEST_CASE("d2game items: Charsi's repair restores durability at the npc.txt repa
     ITEMS_TEST_REQUIRE_TOWN();
     Hero tHero(0);
     Prepare(tHero, 10000);
-    D2UnitStrc * pAxe = GiveItem(tHero.pPlayer, "hax", 0, 0);
+    UNIT * pAxe = GiveItem(tHero.pPlayer, "hax", 0, 0);
     REQUIRE(pAxe != nullptr);
     const int32_t nMax = D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pAxe);
     REQUIRE(nMax > 2);
@@ -294,9 +294,9 @@ TEST_CASE("d2game items: repair all mends the worn items for the summed cost") {
     ITEMS_TEST_REQUIRE_TOWN();
     Hero tHero(0);
     Prepare(tHero, 10000);
-    D2UnitStrc * pSword = WearItem(tHero.pPlayer, "ssd", BODYLOC_R_ARM);
-    D2UnitStrc * pCap = WearItem(tHero.pPlayer, "cap", BODYLOC_HEAD);
-    D2UnitStrc * pLoose = GiveItem(tHero.pPlayer, "hax", 0, 0);
+    UNIT * pSword = WearItem(tHero.pPlayer, "ssd", BODYLOC_R_ARM);
+    UNIT * pCap = WearItem(tHero.pPlayer, "cap", BODYLOC_HEAD);
+    UNIT * pLoose = GiveItem(tHero.pPlayer, "hax", 0, 0);
     REQUIRE(pSword != nullptr);
     REQUIRE(pCap != nullptr);
     REQUIRE(pLoose != nullptr);
@@ -309,7 +309,7 @@ TEST_CASE("d2game items: repair all mends the worn items for the summed cost") {
     // CalcRepairAllCost walks the body locations only. Armor first scales the cost by its armor
     // class over items.txt maxac.
     int32_t nTotal = 0;
-    for (D2UnitStrc * pItem : {pSword, pCap}) {
+    for (UNIT * pItem : {pSword, pCap}) {
         const int32_t nMax = D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pItem);
         const int32_t nDur = Stat(pItem, UNITSTAT_durability);
         const D2ItemsTxt * pTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(pItem->nClassId);
@@ -364,10 +364,10 @@ TEST_CASE("d2game items: Gheed's gamble stock is bought at the gamble price and 
     tNpc.Menu(tHero.pPlayer, 2);
     D2InventoryStrc * pProxy = D2Game::UNIT::sunitproxy::GetPlayerProxyInventory(Town().pGame, tHero.pPlayer, tNpc.pNpc);
     REQUIRE(pProxy != nullptr);
-    D2UnitStrc * pOffer = Inv::GetFirstItem(pProxy);
+    UNIT * pOffer = Inv::GetFirstItem(pProxy);
     REQUIRE(pOffer != nullptr);
     int nOffers = 0;
-    for (D2UnitStrc * pItem = pOffer; pItem; pItem = Inv::GetNextItem(pItem)) {
+    for (UNIT * pItem = pOffer; pItem; pItem = Inv::GetNextItem(pItem)) {
         nOffers++;
     }
     CHECK(nOffers > 5);
@@ -376,7 +376,7 @@ TEST_CASE("d2game items: Gheed's gamble stock is bought at the gamble price and 
     const int32_t nSpent = nBefore - Stat(tHero.pPlayer, UNITSTAT_gold);
     CHECK(nSpent > 0);
     REQUIRE(CountItems(tHero.pPlayer) == 1);
-    D2UnitStrc * pGot = Inv::GetFirstItem(InvOf(tHero.pPlayer));
+    UNIT * pGot = Inv::GetFirstItem(InvOf(tHero.pPlayer));
     // A gambled item rolls magic or better (the gamble roll never leaves it normal or superior).
     CHECK(CItems::GetItemQuality(pGot) >= QUALITY_MAGIC);
     CHECK(pGot->nClassId == pOffer->nClassId);

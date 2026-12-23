@@ -236,7 +236,7 @@ void __stdcall InitPalShiftTable() {
 
 // Returns a pointer into the monster's palette-shift transform table for the given unit's current pal-shift index. Returns null for non-monster units or those without a palette-shift entry. For random transforms (index 8-37) uses PalShift_RandTransform; for blood-palette indices (2-7) returns the green-blood sub-table offset if blood is enabled and the monster uses local blood; otherwise returns the base palette-shift offset. Halts if the random index is out of the 30-entry range.
 // 1.14d mac: 0007428f
-D2GamePalShiftRandTransformStrc * * __fastcall GetMonsterTransform(D2UnitStrc * pUnit) {
+D2GamePalShiftRandTransformStrc * * __fastcall GetMonsterTransform(::UNIT * pUnit) {
     if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_MONSTER) {
       D2PalShiftEntryStrc* pPalShiftEntry = gpMonsterPalShiftList[UnitGetClass(pUnit)].pPalShift;
       if (!pPalShiftEntry) {
@@ -289,7 +289,7 @@ D2GamePalShiftRandTransformStrc * * __fastcall GetMonsterTransform(D2UnitStrc * 
 using ::D2Common::Units::GetClassIdInline;
 
 // 1.14d mac: 000743c6
-int32_t __fastcall GenerateShiftDuration(D2UnitStrc * pUnitSeedBase, uint16_t nSeedInput) {
+int32_t __fastcall GenerateShiftDuration(::UNIT * pUnitSeedBase, uint16_t nSeedInput) {
     if (!pUnitSeedBase) {
       return 9;
     }

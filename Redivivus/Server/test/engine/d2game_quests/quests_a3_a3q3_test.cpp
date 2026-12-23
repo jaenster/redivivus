@@ -86,7 +86,7 @@ TEST_CASE("quests: A3Q3 active filter and gossip for Hratli, Ormus and Asheara")
     REQUIRE(tOrmus.Get() != nullptr);
     REQUIRE(tAsheara.Get() != nullptr);
     auto Active = [&](int nNpc) { return A3Q3::ActiveFilter(pQuest, nNpc, tPlayer.pUnit, pRecord, nullptr); };
-    auto Talk = [&](D2UnitStrc * pNpc) { return Gossip(A3Q3::NpcActivateCallback, pQuest, tPlayer, pNpc); };
+    auto Talk = [&](UNIT * pNpc) { return Gossip(A3Q3::NpcActivateCallback, pQuest, tPlayer, pNpc); };
     auto Rows = [&](int nRow, int nNpc) { return GossipStrings(pQuest, nRow, nNpc); };
 
     // State 1: Hratli active; state rows {-1, 0, 1, 2, 3, 4} by state.
@@ -248,7 +248,7 @@ TEST_CASE("quests: A3Q3 Ormus takes the Gidbinn, credits the party and locks the
     D2QuestArgStrc tRing = MakeMessageArg(tPlayer.pGame, tPlayer.pUnit, kOrmus, 0x251);
     A3Q3::ScrollMessageCallback(pQuest, &tRing);
     CHECK(Has(pRecord, QUEST_BladeOfTheOldReligion, QUESTSTATE_Step0x08));
-    D2UnitStrc * pRing = D2Game::ITEMS::Items::Drop::HasQuestItem(tPlayer.pGame, tPlayer.pUnit, 0x206e6972);
+    UNIT * pRing = D2Game::ITEMS::Items::Drop::HasQuestItem(tPlayer.pGame, tPlayer.pUnit, 0x206e6972);
     REQUIRE(pRing != nullptr);
     CHECK(D2Common::ITEMS::Items::GetItemQuality(pRing) == QUALITY_RARE);
     CHECK_FALSE(Has(pRecord, QUEST_BladeOfTheOldReligion, QUESTSTATE_Completed));
@@ -415,7 +415,7 @@ TEST_CASE("quests: A3Q3 Gidbinn pickup, carrier counts and the rejoin restore") 
     D2QuestDataA3Q3Strc * pBlock = pQuest->pQuestSpecificData.pA3Q3;
     D2BitBufferStrc * pRecord = Record(tPlayer);
     memset(pBlock, 0, sizeof(*pBlock));
-    D2UnitStrc * pGidbinn = GiveQuestItem(tPlayer, kGidbinn);
+    UNIT * pGidbinn = GiveQuestItem(tPlayer, kGidbinn);
     REQUIRE(pGidbinn != nullptr);
     // ItemPickedUpCallback with the Gidbinn, introduced: Step0x09 once, state 4, journal 3; the blade
     // state sync gives the holder Step0x05.
@@ -617,7 +617,7 @@ TEST_CASE("quests: A3Q3 the Gidbinn altar wakes the serpent pack whose boss drop
     CHECK_FALSE(pBlock->bSerpentArrived);
     CHECK(pBlock->nBladeGivenFlag == 0);
     CHECK(pQuest->sStateFunctions.fpQuestStateHandler[8] == A3Q3::MonsterKilledCallback);
-    D2UnitStrc * pBoss = D2Game::UNIT::SUnit::FindUnitFromTable(tPlayer.pGame, UNIT_MONSTER, pBlock->nSerpentUnitGUID);
+    UNIT * pBoss = D2Game::UNIT::SUnit::FindUnitFromTable(tPlayer.pGame, UNIT_MONSTER, pBlock->nSerpentUnitGUID);
     REQUIRE(pBoss != nullptr);
     // A second update: the boss may already drop, no second pack.
     const size_t nMonsters = D2GamePlayersTest::UnitGuids(tPlayer.pGame, UNIT_MONSTER).size();

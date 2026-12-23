@@ -198,9 +198,9 @@ TEST_CASE("d2common: a missile's circular path has 77 points and its direct path
     D2C_REQUIRE_WORLD();
     D2cScope tScope;
     REQUIRE(D2cSpawnBase().bFound);
-    D2UnitStrc * pMon = D2cSpawnMonster(kZombie1, 2, 2);
+    UNIT * pMon = D2cSpawnMonster(kZombie1, 2, 2);
     REQUIRE(pMon != nullptr);
-    D2UnitStrc * pMissile = D2cFire(pMon, kArrow, 1, D2cX(pMon) + 6, D2cY(pMon));
+    UNIT * pMissile = D2cFire(pMon, kArrow, 1, D2cX(pMon) + 6, D2cY(pMon));
     REQUIRE(pMissile != nullptr);
     D2DynamicPathStrc * p = pMissile->pPath.pDynamicPath;
     REQUIRE(p != nullptr);
@@ -255,7 +255,7 @@ TEST_CASE("d2common: the listed base ids restore their corpse with the small no-
         if (!D2cSpawnBase().bFound) {
             continue;
         }
-        D2UnitStrc * pMon = D2cSpawnMonster(aBase[i], 3, 2);
+        UNIT * pMon = D2cSpawnMonster(aBase[i], 3, 2);
         if (!pMon) {
             continue;  // not every row spawns as a plain monster
         }
@@ -279,9 +279,9 @@ TEST_CASE("d2common: path acceleration clamps the velocity to its maximum and to
     D2C_REQUIRE_WORLD();
     D2cScope tScope;
     REQUIRE(D2cSpawnBase().bFound);
-    D2UnitStrc * pMon = D2cSpawnMonster(kZombie1, 0, 2);
+    UNIT * pMon = D2cSpawnMonster(kZombie1, 0, 2);
     REQUIRE(pMon != nullptr);
-    D2UnitStrc * pMissile = D2cFire(pMon, kArrow, 1, D2cX(pMon) + 7, D2cY(pMon));
+    UNIT * pMissile = D2cFire(pMon, kArrow, 1, D2cX(pMon) + 7, D2cY(pMon));
     REQUIRE(pMissile != nullptr);
     D2DynamicPathStrc * p = pMissile->pPath.pDynamicPath;
     REQUIRE((p->nFlags & 0x40000) != 0);

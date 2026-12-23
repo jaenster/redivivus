@@ -331,7 +331,7 @@ void __stdcall DrawPartyLeaveButton() {
 
 void __stdcall DrawPlayerNameInParty() {
     char cChar;
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     if (!pUnit) {
       return;
     }
@@ -376,7 +376,7 @@ void __stdcall ResetPartyUi() {
 }
 
 void __stdcall DrawPartyButtons(D2UiPartyStrc * pUiParty) {
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     D2GfxDataStrc sGfxData;
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.nDirection = 0;
@@ -993,7 +993,7 @@ void __stdcall InputPartyScreenLeftClick(D2UIMouseMsgStrc * pMsg) {
     D2RosterStrc* pRosterIter = GAME::Roster::GetNextRosterPlayer(nullptr);
     pRosterIter = GAME::Roster::GetNextRosterPlayer(pRosterIter);
     D2UiPartyStrc* pRow = pUiParty;
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     int nCursorX = Cursor::GetMouseX();
     int nCursorY = Cursor::GetMouseY();
     if (nCursorX >= Inv::gnPanelOffsetX + 0x116 && nCursorX <= Inv::gnPanelOffsetX + 0x136 && nCursorY >= 0x185 - Inv::gnPanelOffsetY && nCursorY <= 0x1a5 - Inv::gnPanelOffsetY) {
@@ -1081,7 +1081,7 @@ void __stdcall InputPartyScreenMouseUp(D2UIMouseMsgStrc * pMsg) {
     D2RosterStrc* pRosterPlayer = GAME::Roster::GetNextRosterPlayer(nullptr);
     D2UiPartyStrc* pUiParty = Party::pUiParty;
     gpPartyAcceptButton = 0;
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     if (nMouseX < ui::ScreenSizeX / 2) {
       nMouseX = Cursor::GetMouseX();
       int nMouseY = Cursor::GetMouseY();

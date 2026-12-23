@@ -37,7 +37,7 @@ TEST_CASE("d2game items: starter items follow the charstats.txt item columns") {
             INFO("class " << nClass << " item column " << i);
             // Every copy the column asks for is somewhere on the character.
             CHECK(CountItems(tHero.pPlayer, nClassId) >= tItem.nItemCount);
-            for (D2UnitStrc * pItem = Inv::GetFirstItem(InvOf(tHero.pPlayer)); pItem; pItem = Inv::GetNextItem(pItem)) {
+            for (UNIT * pItem = Inv::GetFirstItem(InvOf(tHero.pPlayer)); pItem; pItem = Inv::GetNextItem(pItem)) {
                 if (pItem->nClassId != nClassId) {
                     continue;
                 }
@@ -70,13 +70,13 @@ TEST_CASE("d2game items: a ground item goes to the cursor, then to the grid cell
     ITEMS_TEST_REQUIRE_TOWN();
     Hero tHero(0);
     REQUIRE(tHero.pPlayer != nullptr);
-    D2UnitStrc * pItem = GroundItem("hax");  // hand axe, 1x3
+    UNIT * pItem = GroundItem("hax");  // hand axe, 1x3
     REQUIRE(pItem != nullptr);
     CHECK(ModeOf(pItem) == eD2ItemAnimMode_ns::Ground);
     REQUIRE(PickUp(tHero.pPlayer, pItem));
     CHECK(ModeOf(pItem) == eD2ItemAnimMode_ns::Cursor);
     // A second pick-up with the cursor full does nothing.
-    D2UnitStrc * pOther = GroundItem("cap");
+    UNIT * pOther = GroundItem("cap");
     REQUIRE(pOther != nullptr);
     CHECK_FALSE(PickUp(tHero.pPlayer, pOther));
     CHECK(ModeOf(pOther) == eD2ItemAnimMode_ns::Ground);
@@ -112,7 +112,7 @@ TEST_CASE("d2game items: the grid placement rule follows items.txt sizes") {
         Hero tHero(1);
         REQUIRE(tHero.pPlayer != nullptr);
         // Fits flush against the bottom right corner, fails one cell further.
-        D2UnitStrc * pItem = GroundItem(szCode);
+        UNIT * pItem = GroundItem(szCode);
         REQUIRE(pItem != nullptr);
         REQUIRE(PickUp(tHero.pPlayer, pItem));
         CHECK_FALSE(ToGrid(tHero.pPlayer, pItem, 10 - nW + 1, 0));
@@ -137,8 +137,8 @@ TEST_CASE("d2game items: auto placement fills the grid column by column from the
     ITEMS_TEST_REQUIRE_TOWN();
     Hero tHero(2);
     REQUIRE(tHero.pPlayer != nullptr);
-    D2UnitStrc * pFirst = GiveItem(tHero.pPlayer, "cap", 0, 0, true);
-    D2UnitStrc * pSecond = GiveItem(tHero.pPlayer, "cap", 0, 0, true);
+    UNIT * pFirst = GiveItem(tHero.pPlayer, "cap", 0, 0, true);
+    UNIT * pSecond = GiveItem(tHero.pPlayer, "cap", 0, 0, true);
     REQUIRE(pFirst != nullptr);
     REQUIRE(pSecond != nullptr);
     // Two 2x2 caps in a 10x4 grid: the first takes the top left, the second sits beside or below it.

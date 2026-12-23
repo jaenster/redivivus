@@ -57,7 +57,7 @@ struct EventScope {
     }
 };
 
-int LevelOf(D2UnitStrc * p) {
+int LevelOf(UNIT * p) {
     ROOM * pRoom = D2Common::Units::UnitGetRoom(p);
     return pRoom ? (int)D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom) : 0;
 }
@@ -65,7 +65,7 @@ int LevelOf(D2UnitStrc * p) {
 // The levels the scope's new red portals in Harrogath are named after, sorted.
 std::vector<int> PortalNames(const UnitScope & tUnits) {
     std::vector<int> a;
-    for (D2UnitStrc * p : tUnits.AddedOfClass(UNIT_OBJECT, kRedPortal)) {
+    for (UNIT * p : tUnits.AddedOfClass(UNIT_OBJECT, kRedPortal)) {
         if (LevelOf(p) == LEVEL_Harrogath) {
             a.push_back(p->pUnitData.pUnitDataObject->nShrineId);
         }
@@ -75,10 +75,10 @@ std::vector<int> PortalNames(const UnitScope & tUnits) {
 }
 
 // The one red portal of the scope that stands in nLevel and leads to nTo.
-D2UnitStrc * Portal(const UnitScope & tUnits, int nLevel, int nTo) {
-    D2UnitStrc * pFound = nullptr;
+UNIT * Portal(const UnitScope & tUnits, int nLevel, int nTo) {
+    UNIT * pFound = nullptr;
     int nFound = 0;
-    for (D2UnitStrc * p : tUnits.AddedOfClass(UNIT_OBJECT, kRedPortal)) {
+    for (UNIT * p : tUnits.AddedOfClass(UNIT_OBJECT, kRedPortal)) {
         if (LevelOf(p) == nLevel && p->pUnitData.pUnitDataObject->nShrineId == nTo) {
             pFound = p;
             nFound++;
@@ -87,7 +87,7 @@ D2UnitStrc * Portal(const UnitScope & tUnits, int nLevel, int nTo) {
     return nFound == 1 ? pFound : nullptr;
 }
 
-void Enter(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc * pPortal) {
+void Enter(::SGAMEDATA * pGame, UNIT * pPlayer, UNIT * pPortal) {
     int nFlags = 0;
     D2Game::Objects::ObjectsMode::InteractWithObject(pGame, pPlayer, UNIT_OBJECT, pPortal->dwId, &nFlags);
 }
@@ -104,7 +104,7 @@ struct Preset {
 
 // Every room of the level pUnit stands in, made as the DRLG activates one for a client (InitRoomEx)
 // and populated as the frame loop does it (SetSomeRoomFlags): once a game.
-std::vector<Preset> MakeLevel(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+std::vector<Preset> MakeLevel(::SGAMEDATA * pGame, UNIT * pUnit) {
     std::vector<Preset> aPresets;
     D2DrlgLevelStrc * pLevel = D2Common::Units::UnitGetRoom(pUnit)->pRoomEx->ptDrlgLevel;
     for (D2RoomExStrc * rx = pLevel->pRoomExFirst; rx; rx = rx->pRoomExNext) {
@@ -121,7 +121,7 @@ std::vector<Preset> MakeLevel(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     return aPresets;
 }
 
-std::vector<int> Umods(D2UnitStrc * p) {
+std::vector<int> Umods(UNIT * p) {
     std::vector<int> a;
     const uint8_t * pList = D2Game::Monsters::GetMonUModList(p);
     for (int i = 0; pList && i < 9 && pList[i]; i++) {
@@ -167,9 +167,9 @@ TEST_CASE("pandemonium engine: each level is made with its bosses and their uniq
                 tPlayer.Drain();
                 for (const Boss & b : c.aBosses) {
                     CAPTURE(b.nClass);
-                    std::vector<D2UnitStrc *> aFound;
+                    std::vector<UNIT *> aFound;
                     for (const auto & k : AllUnits(pGame)) {
-                        D2UnitStrc * p = k.first == UNIT_MONSTER ? SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, k.second) : nullptr;
+                        UNIT * p = k.first == UNIT_MONSTER ? SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, k.second) : nullptr;
                         if (p && (int)UnitGetClass(p) == b.nClass) {
                             aFound.push_back(p);
                         }
@@ -225,13 +225,13 @@ TEST_CASE("pandemonium engine: the third of Uber Tristram's deaths drops one Tor
             CAPTURE(nClass);
             CHECK(tUnits.AddedOfClass(UNIT_ITEM, nTorch).empty());
             CHECK(tUnits.AddedOfClass(UNIT_ITEM, nStandard).empty());
-            const std::vector<D2UnitStrc *> a = tUnits.AddedOfClass(UNIT_MONSTER, nClass);
+            const std::vector<UNIT *> a = tUnits.AddedOfClass(UNIT_MONSTER, nClass);
             REQUIRE(a.size() == 1);
             D2Game::UNIT::SUnitDmg::KillMonster(pGame, a[0], tPlayer.pUnit, 1);
             nDead++;
         }
         CHECK(nDead == 3);
-        const std::vector<D2UnitStrc *> aTorch = tUnits.AddedOfClass(UNIT_ITEM, nTorch);
+        const std::vector<UNIT *> aTorch = tUnits.AddedOfClass(UNIT_ITEM, nTorch);
         REQUIRE(aTorch.size() == 1);
         CHECK(D2Common::ITEMS::Items::GetItemQuality(aTorch[0]) == QUALITY_UNIQUE);
         CHECK((int)tUnits.AddedOfClass(UNIT_ITEM, nStandard).size() == pGame->nClientsCount);
@@ -319,7 +319,7 @@ TEST_CASE("pandemonium engine: portals opened from one spot do not cover each ot
     std::vector<POINT> aAt;
     for (int nTo = 133; nTo <= 136; nTo++) {
         CAPTURE(nTo);
-        D2UnitStrc * p = Portal(tUnits, LEVEL_Harrogath, nTo);
+        UNIT * p = Portal(tUnits, LEVEL_Harrogath, nTo);
         REQUIRE(p != nullptr);
         const POINT t = {D2Common::Units::GetXPosFromDynamicPathUnit(p), D2Common::Units::GetYPosFromDynamicPathUnit(p)};
         CHECK(std::max(std::abs(t.x - tAt.x), std::abs(t.y - tAt.y)) < 25);
@@ -344,7 +344,7 @@ TEST_CASE("pandemonium engine: 1.14d's own search puts two portals from one spot
             ROOM * pRoom = nullptr;
             D2Game::Quests::QUESTS::FindSpawnableLocation(D2Common::Units::UnitGetRoom(tPlayer.pUnit), &t, 3, 0x400, &pRoom, 4, 100);
             REQUIRE(pRoom != nullptr);
-            D2UnitStrc * pPortal = nullptr;
+            UNIT * pPortal = nullptr;
             // No caster: 1.14d opens no town portal for a player who is in town.
             REQUIRE(D2Game::SKILLS::SkillsServer::SpawnPortal(tPlayer.pGame, nullptr, pRoom, t.x, t.y, LEVEL_BloodyFoothills, &pPortal,
                                                               nClass, 0));
@@ -425,19 +425,19 @@ TEST_CASE("pandemonium engine: the portals belong to nobody, stay when the opene
             for (int n = 0; !bOrgans && n < 3; n++) {
                 nLevel = PE::OpenedPortals(pGame) & 1u << n ? 133 + n : nLevel;
             }
-            D2UnitStrc * pNear = Portal(tUnits, LEVEL_Harrogath, nLevel);
+            UNIT * pNear = Portal(tUnits, LEVEL_Harrogath, nLevel);
             REQUIRE(pNear != nullptr);
             CHECK(std::abs(D2Common::Units::GetXPosFromDynamicPathUnit(pNear) - D2Common::Units::GetXPosFromDynamicPathUnit(tOpener.pUnit)) < 25);
             CHECK(std::abs(D2Common::Units::GetYPosFromDynamicPathUnit(pNear) - D2Common::Units::GetYPosFromDynamicPathUnit(tOpener.pUnit)) < 25);
             CHECK(UnitGetMode(pNear) == 1);
         }
         // the opener is gone, the pair is not: one in town named after the level, one there named after the town
-        D2UnitStrc * pNear = Portal(tUnits, LEVEL_Harrogath, nLevel);
-        D2UnitStrc * pFar = Portal(tUnits, nLevel, LEVEL_Harrogath);
+        UNIT * pNear = Portal(tUnits, LEVEL_Harrogath, nLevel);
+        UNIT * pFar = Portal(tUnits, nLevel, LEVEL_Harrogath);
         REQUIRE(pNear != nullptr);
         REQUIRE(pFar != nullptr);
         CHECK(tUnits.Added(UNIT_OBJECT).size() >= 2);
-        for (D2UnitStrc * p : {pNear, pFar}) {
+        for (UNIT * p : {pNear, pFar}) {
             CHECK(D2Game::Objects::GetUnitGUIDFromUnitTimerArg(p) == -1);
         }
         CHECK((D2Common::Units::GetObjectPortalFlags(pFar) & 3) == 3);
@@ -488,7 +488,7 @@ TEST_CASE("pandemonium engine: Uber Duriel comes at the corner of the room whose
             D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pPicked, &tRoom);
             int nFound = 0;
             for (const auto & k : AllUnits(pGame)) {
-                D2UnitStrc * p = k.first == UNIT_MONSTER ? SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, k.second) : nullptr;
+                UNIT * p = k.first == UNIT_MONSTER ? SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, k.second) : nullptr;
                 if (p && UnitGetClass(p) == 708) {
                     nFound++;
                     CHECK(std::abs(D2Common::Units::GetXPosFromDynamicPathUnit(p) - (int)tRoom.nBackCornerGameX) <= 5);
@@ -517,7 +517,7 @@ TEST_CASE("pandemonium engine: Uber Tristram holds its three bosses alone and ta
             MakeLevel(pGame, tPlayer.pUnit);
             std::vector<int> aClasses;
             for (const auto & k : AllUnits(pGame)) {
-                D2UnitStrc * p = k.first == UNIT_MONSTER ? SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, k.second) : nullptr;
+                UNIT * p = k.first == UNIT_MONSTER ? SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, k.second) : nullptr;
                 if (p && LevelOf(p) == LEVEL_UberTristram) {
                     aClasses.push_back((int)UnitGetClass(p));
                 }

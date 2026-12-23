@@ -23,11 +23,11 @@ using D2GamePlayersTest::TestPlayer;
 
 constexpr int kSkeleton = 0;
 
-D2UnitDataPlayerArenaStrc * ArenaOf(D2UnitStrc * p) {
+D2UnitDataPlayerArenaStrc * ArenaOf(UNIT * p) {
     return D2Common::Units::GetPlayerData(p)->pArena;
 }
 
-void SetGold(D2UnitStrc * p, int32_t n) {
+void SetGold(UNIT * p, int32_t n) {
     D2Common::Stats::StatsEx::SetUnitStat(p, UNITSTAT_gold, n, 0);
 }
 
@@ -113,7 +113,7 @@ TEST_CASE("unitgame: arena kills score from the game's arena.txt row") {
     {
         UnitScope tScope;
         ResetSeed(0xa001);
-        D2UnitStrc * pMon = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX, w->nY, 1);
+        UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX, w->nY, 1);
         REQUIRE(pMon != nullptr);
         pA->nScore = 10;
         Arena::KillHandler(pGame, tA.pUnit, pMon);

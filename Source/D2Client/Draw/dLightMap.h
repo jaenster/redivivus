@@ -17,7 +17,7 @@
 // Forward declarations
 struct D2LightMapStrc;
 struct ROOM;
-struct D2UnitStrc;
+struct UNIT;
 
 // Data types
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
@@ -83,7 +83,7 @@ void __fastcall ActCallbackFunc(struct ROOM * pRoom);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 void __stdcall ToggleColorEnabled();
-struct D2LightMapStrc * __fastcall AllocLightMap(struct D2UnitStrc * pUnit, int32_t nLightType, int32_t nDiameter, uint8_t nGamma, uint8_t nRed, uint8_t nGreen, uint8_t nBlue);
+struct D2LightMapStrc * __fastcall AllocLightMap(struct UNIT * pUnit, int32_t nLightType, int32_t nDiameter, uint8_t nGamma, uint8_t nRed, uint8_t nGreen, uint8_t nBlue);
 void __fastcall SetRadiusY(struct D2LightMapStrc * pLightMap, int32_t nValue);
 void __fastcall SetRadius(struct D2LightMapStrc * pLightMap, int32_t nDiameter);
 int32_t __fastcall GetRadiusX(struct D2LightMapStrc * pLightMap);

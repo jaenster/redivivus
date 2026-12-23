@@ -238,7 +238,7 @@ TEST_CASE("d2game players: quests Den of Evil gossip picks the reward line when 
     D2QuestDataStrc * pQuest = Quest(tPlayer.pGame, QUESTINT_DenOfEvil);
     D2BitBufferStrc * pRecord = Record(tPlayer);
     ScopedNpc tAkara(tPlayer, kAkara);
-    D2UnitStrc * pAkara = tAkara.Get();
+    UNIT * pAkara = tAkara.Get();
     REQUIRE(pAkara != nullptr);
     REQUIRE(UnitGetClass(pAkara) == kAkara);
     D2SCmdPresetTalkMessageListStrc * pList = D2Common::Text::AllocTxtMessageForPacket0x27(tPlayer.pGame->pMemoryPool);

@@ -68,12 +68,12 @@ struct MissileFixture {
     FieldPlayer tPlayer;
     d2game_units::UnitScope tScope;
     EngineTest::TxtRowScope<D2MissilesTxt> tRow;
-    D2UnitStrc * pMissile = nullptr;
+    UNIT * pMissile = nullptr;
     explicit MissileFixture(const char * szName) : tPlayer(0, szName), tRow(EngineTest::MissilesRow(kArrow)) {
         if (!tPlayer.Ok() || !tRow.Ok()) {
             return;
         }
-        D2UnitStrc * p = tPlayer.Unit();
+        UNIT * p = tPlayer.Unit();
         pMissile = SkSrv::CreateMissileFromUnit(Game(), (eMissilesId)kArrow, p, (eD2Skills)0, 1, 0, 0, X(p) + 4, Y(p), 0);
         if (pMissile) {
             for (eD2UnitStat e : kDamageStats) {
@@ -153,10 +153,10 @@ TEST_CASE("skills4: CalcElementalDamage rolls the missile's own element from its
     SKILLS_TEST_REQUIRE_WORLD();
     MissileFixture f("Sk4MDmgC");
     REQUIRE(f.pMissile != nullptr);
-    D2UnitStrc * pUnit = f.tPlayer.Unit();
+    UNIT * pUnit = f.tPlayer.Unit();
     // monstats 0 skeleton (lUndead), 19 fallen (demon).
-    D2UnitStrc * pSkeleton = SpawnNear(pUnit, 0, 4, 0);
-    D2UnitStrc * pFallen = SpawnNear(pUnit, 19, 4, 2);
+    UNIT * pSkeleton = SpawnNear(pUnit, 0, 4, 0);
+    UNIT * pFallen = SpawnNear(pUnit, 19, 4, 2);
     REQUIRE(pSkeleton != nullptr);
     REQUIRE(pFallen != nullptr);
     f.Set(UNITSTAT_mindamage, 40);
@@ -233,8 +233,8 @@ TEST_CASE("skills4: SetDamage fills every field from the missile's stats and app
     SKILLS_TEST_REQUIRE_WORLD();
     MissileFixture f("Sk4MDmgS");
     REQUIRE(f.pMissile != nullptr);
-    D2UnitStrc * pUnit = f.tPlayer.Unit();
-    D2UnitStrc * pFallen = SpawnNear(pUnit, 19, 4, 2);
+    UNIT * pUnit = f.tPlayer.Unit();
+    UNIT * pFallen = SpawnNear(pUnit, 19, 4, 2);
     REQUIRE(pFallen != nullptr);
     // No max damage: no physical part.
     D2DamageStrc t = Zero();

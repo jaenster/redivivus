@@ -19,7 +19,7 @@ namespace {
 namespace AI = D2Game::Monster::AI;
 namespace Gen = D2Game::Ai::AiGeneral;
 
-D2MonsterAiCmdStrc * Queue(Field & f, D2UnitStrc * p, int a0, int a1, int a2, int a3, int a4) {
+D2MonsterAiCmdStrc * Queue(Field & f, UNIT * p, int a0, int a1, int a2, int a3, int a4) {
     D2MonsterAiCmdStrc t;
     memset(&t, 0, sizeof(t));
     t.nCmdArg[0] = a0;
@@ -31,7 +31,7 @@ D2MonsterAiCmdStrc * Queue(Field & f, D2UnitStrc * p, int a0, int a1, int a2, in
     return Gen::FindMonsterAiCmd(p, a0, 0);
 }
 
-bool Execute(Field & f, D2UnitStrc * p) {
+bool Execute(Field & f, UNIT * p) {
     D2AiParamStrc tParam;
     memset(&tParam, 0, sizeof(tParam));
     tParam.pMonsterAiGeneral = AiOf(p);
@@ -45,7 +45,7 @@ TEST_CASE("ai2 cmds: without a command nothing runs") {
     UnitScope tScope;
     Field f(1, "ai2cmd0");
     REQUIRE(f.Ok());
-    D2UnitStrc * p = f.Spawn(0, 5, 0, 0x3300);
+    UNIT * p = f.Spawn(0, 5, 0, 0x3300);
     REQUIRE(p != nullptr);
     CHECK(Gen::FindMonsterAiCmd(p, 4, 0) == nullptr);
     CHECK(!Execute(f, p));
@@ -56,7 +56,7 @@ TEST_CASE("ai2 cmds: the walk command walks to its spot and counts its repeats d
     UnitScope tScope;
     Field f(1, "ai2cmd4");
     REQUIRE(f.Ok());
-    D2UnitStrc * p = f.Spawn(0, 5, 0, 0x3304);
+    UNIT * p = f.Spawn(0, 5, 0, 0x3304);
     REQUIRE(p != nullptr);
     const POINT tPlayer = Coords(f.Player());
     // Command 4: arg 1/2 the spot (here the player's, more than 3 away), arg 3 the repeats, arg 4 the
@@ -77,7 +77,7 @@ TEST_CASE("ai2 cmds: the walk command at its spot waits instead") {
     UnitScope tScope;
     Field f(1, "ai2cmd4b");
     REQUIRE(f.Ok());
-    D2UnitStrc * p = f.Spawn(0, 5, 0, 0x3305);
+    UNIT * p = f.Spawn(0, 5, 0, 0x3305);
     REQUIRE(p != nullptr);
     const POINT t = Coords(p);
     // Within 3 of the spot (or a spot of 0): PlanNextAiMove(arg 4), one repeat used.
@@ -94,7 +94,7 @@ TEST_CASE("ai2 cmds: the wander command alternates a wander and a wait") {
     UnitScope tScope;
     Field f(1, "ai2cmd5");
     REQUIRE(f.Ok());
-    D2UnitStrc * p = f.Spawn(0, 5, 0, 0x3306);
+    UNIT * p = f.Spawn(0, 5, 0, 0x3306);
     REQUIRE(p != nullptr);
     // Command 5: arg 1 the steps (odd: wander within arg 2), arg 3 the waits of arg 4 frames.
     D2MonsterAiCmdStrc * pCmd = Queue(f, p, 5, 3, 4, 1, 10);
@@ -116,7 +116,7 @@ TEST_CASE("ai2 cmds: the wander command with even steps and no wait left steps d
     UnitScope tScope;
     Field f(1, "ai2cmd5b");
     REQUIRE(f.Ok());
-    D2UnitStrc * p = f.Spawn(0, 5, 0, 0x3307);
+    UNIT * p = f.Spawn(0, 5, 0, 0x3307);
     REQUIRE(p != nullptr);
     D2MonsterAiCmdStrc * pCmd = Queue(f, p, 5, 2, 4, 0, 10);
     REQUIRE(pCmd != nullptr);
@@ -135,7 +135,7 @@ TEST_CASE("ai2 cmds: the mode command plays a skill mode at its spot, other mode
     UnitScope tScope;
     Field f(1, "ai2cmd7");
     REQUIRE(f.Ok());
-    D2UnitStrc * p = f.Spawn(0, 5, 0, 0x3308);
+    UNIT * p = f.Spawn(0, 5, 0, 0x3308);
     REQUIRE(p != nullptr);
     const POINT t = Coords(p);
     // Command 7: arg 1 the mode, arg 2/3 the spot, arg 4 the walk tries. Mode 0: not run.
@@ -173,7 +173,7 @@ TEST_CASE("ai2 cmds: the Countess's guard think keeps a home command and goes ba
         UnitScope tScope;
         Field f(1, "ai2cnt");
         REQUIRE(f.Ok());
-        D2UnitStrc * p = f.Spawn(0, 4, 0, 0x3600 + (uint32_t)nAway);
+        UNIT * p = f.Spawn(0, 4, 0, 0x3600 + (uint32_t)nAway);
         REQUIRE(p != nullptr);
         const uint32_t nGuid = p->dwId;
         D2AiGeneralStrc * pAi = AiOf(p);

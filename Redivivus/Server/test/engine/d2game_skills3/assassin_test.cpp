@@ -18,7 +18,7 @@ namespace d2game_skills3_ass {
 namespace StatsEx = D2Common::Stats::StatsEx;
 namespace Ass = D2Game::SKILLS::SkillAss;
 
-void SetStat(D2UnitStrc * pUnit, eD2UnitStat eStat, int32_t nValue) {
+void SetStat(UNIT * pUnit, eD2UnitStat eStat, int32_t nValue) {
     StatsEx::SetUnitStat(pUnit, eStat, nValue, 0);
 }
 
@@ -31,10 +31,10 @@ TEST_CASE("skills3: Mind Blast converts a higher monster down to the caster's le
     FieldPlayer tPlayer(6, "SkMindBl", Loadout{"ktr", "ktr"});
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.Unit();
+    UNIT * pUnit = tPlayer.Unit();
     ::SGAMEDATA * pGame = Game();
     const std::vector<bool> aBefore = States(pUnit);
-    D2UnitStrc * pMonster = SpawnNear(pUnit, 0, 3, 0);
+    UNIT * pMonster = SpawnNear(pUnit, 0, 3, 0);
     REQUIRE(pMonster != nullptr);
     const int32_t nCasterLevel = Stat(pUnit, UNITSTAT_level);
     const int32_t nMonsterLevel = nCasterLevel + 9;
@@ -91,7 +91,7 @@ TEST_CASE("skills3: ApplyChargeUpDamage adds the charge skill's damage and a Bla
     SKILLS_TEST_REQUIRE_WORLD();
     FieldPlayer tPlayer(6, "SkChargeD", Loadout{"ktr", "ktr"});
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.Unit();
+    UNIT * pUnit = tPlayer.Unit();
     ::SGAMEDATA * pGame = Game();
     const int kBladesOfIce = 274;
     const D2SkillsTxt * pTxt = SkillTxt(kBladesOfIce);
@@ -142,11 +142,11 @@ TEST_CASE("skills3: Blade Fury starts its inferno state for 21 frames and a rest
     FieldPlayer tPlayer(6, "SkBFury", Loadout{"ktr", "ktr"});
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.Unit();
+    UNIT * pUnit = tPlayer.Unit();
     ::SGAMEDATA * pGame = Game();
     const std::vector<bool> aBefore = States(pUnit);
     SkSrv::SetSkill(pUnit, SKILL_BladeFury, 3, 1);
-    D2UnitStrc * pTarget = SpawnNear(pUnit, 0, 5, 0);
+    UNIT * pTarget = SpawnNear(pUnit, 0, 5, 0);
     REQUIRE(pTarget != nullptr);
     Aim(pUnit, pTarget);
     // 0x005d69d0: no inferno list -> a list expiring 21 frames on, skill param1 0.

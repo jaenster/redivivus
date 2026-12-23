@@ -20,7 +20,7 @@ struct D2ItemsTxt;
 struct D2SkillStrc;
 struct D2UIMouseMsgStrc;
 struct D2UiPartyStrc;
-struct D2UnitStrc;
+struct UNIT;
 typedef uint32_t eD2BodyLocDWORD;
 typedef uint32_t eD2UnitStat;
 
@@ -68,7 +68,7 @@ uint32_t __stdcall InvHasItemToDescribe();
 void __stdcall LoadPanelImages();
 void __stdcall FreePanelImages();
 void __stdcall DrawHostileIndicator();
-void __fastcall DrawSkillIcon(struct D2UnitStrc * pUnit, struct D2SkillStrc * pSkill, int32_t nScreenX, int32_t nScreenY, int32_t bIsLeftHand);
+void __fastcall DrawSkillIcon(struct UNIT * pUnit, struct D2SkillStrc * pSkill, int32_t nScreenX, int32_t nScreenY, int32_t bIsLeftHand);
 void __stdcall DrawSkillIcons();
 void __stdcall DrawHealthOrb();
 void __stdcall DrawManaOrb();

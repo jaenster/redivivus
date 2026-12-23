@@ -36,8 +36,8 @@
 namespace D2Client::SKILLS::SkillsBar {
 
 // 1.14d mac: 000877b8
-BOOL __fastcall CltStFuncCheckTargetCorpseForRevive(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2UnitStrc* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+BOOL __fastcall CltStFuncCheckTargetCorpseForRevive(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+    ::UNIT* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
     if (!pTarget) {
       return 0;
     }
@@ -47,8 +47,8 @@ BOOL __fastcall CltStFuncCheckTargetCorpseForRevive(D2UnitStrc * pUnit, eD2Skill
 }
 
 // 1.14d mac: 000877e6
-BOOL __fastcall CltDoFuncBarBloodParticlesOnTarget(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2UnitStrc* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+BOOL __fastcall CltDoFuncBarBloodParticlesOnTarget(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+    ::UNIT* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
     if (!pTarget) {
       return 0;
     }
@@ -61,7 +61,7 @@ BOOL __fastcall CltDoFuncBarBloodParticlesOnTarget(D2UnitStrc * pUnit, eD2Skills
 }
 
 // 1.14d mac: 0008782e
-BOOL __fastcall CltStFuncAllocStatListByCltCalc(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltStFuncAllocStatListByCltCalc(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return 0;
@@ -74,8 +74,8 @@ BOOL __fastcall CltStFuncAllocStatListByCltCalc(D2UnitStrc * pUnit, eD2Skills eS
 
 // Client DoFunc for Barbarian Double Swing. Before nSeqFrame reaches 0x600: plays the hit-class swing sound and steers the unit's dynamic path toward the confirmed target. After 0x600: searches for the nearest valid target via FindClosestTargetWithStats (range 3, excluding current target) and steers toward it, implementing the second-swing target redirect.
 // 1.14d mac: 000878a0
-BOOL __fastcall CltDoFuncBarDoubleSwingSound(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2UnitStrc* pConfirmedTarget;
+BOOL __fastcall CltDoFuncBarDoubleSwingSound(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+    ::UNIT* pConfirmedTarget;
     if ((int)(pUnit->nSeqFrame & 0xffffff00U) < 0x600) {
       Sound::SoundPlaySound(UNIT::UnitSnd::GetSkillCastSound(pUnit, D2Common::Units::GetHitClassForPlayerOrMonster(pUnit)), pUnit, 4, 0, 0);
       pConfirmedTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
@@ -102,11 +102,11 @@ BOOL __fastcall CltDoFuncBarDoubleSwingSound(D2UnitStrc * pUnit, eD2Skills eSkil
 
 // Client DoFunc for Barbarian throwing skills (Throw, Double Throw). Retrieves the equipped throwable weapon. Sets UNITFLAG_SKSRVDOFUNC past frame 0x8FF. Validates the item is throwable (item type or UNITSTAT_item_throwable stat). Reads wMissileType from the item's txt entry; if the item is a MissilePotion uses CreateFromUnitWithOffset directly, otherwise calls Skills::MakeMissile.
 // 1.14d mac: 000879c9
-BOOL __fastcall CltDoFuncBarThrowItem(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltDoFuncBarThrowItem(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     int32_t _bIsThrowableItem;
     uint8_t byThrowableHigh;
     bool bIsThrowableItem;
-    D2UnitStrc* pWeapon = D2Common::Units::GetWeaponBySkill(pUnit, 1);
+    ::UNIT* pWeapon = D2Common::Units::GetWeaponBySkill(pUnit, 1);
     if (!pWeapon) {
       return 0;
     }
@@ -143,8 +143,8 @@ BOOL __fastcall CltDoFuncBarThrowItem(D2UnitStrc * pUnit, eD2Skills eSkill, int3
 }
 
 // 1.14d mac: 00087af6
-BOOL __fastcall CltStFuncCheckTargetIsSelectableCorpse(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2UnitStrc* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+BOOL __fastcall CltStFuncCheckTargetIsSelectableCorpse(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+    ::UNIT* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
     if (!pTarget) {
       return 0;
     }
@@ -154,8 +154,8 @@ BOOL __fastcall CltStFuncCheckTargetIsSelectableCorpse(D2UnitStrc * pUnit, eD2Sk
 }
 
 // 1.14d mac: 00087b24
-BOOL __fastcall CltDoFuncBarSoftMonsterBloodParticles(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2UnitStrc* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+BOOL __fastcall CltDoFuncBarSoftMonsterBloodParticles(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+    ::UNIT* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
     if (!pTarget) {
       return 0;
     }
@@ -175,7 +175,7 @@ BOOL __fastcall CltDoFuncBarSoftMonsterBloodParticles(D2UnitStrc * pUnit, eD2Ski
 // Client do-func 41: Grim Ward. Confirms the target is a usable corpse, finds a free nearby coordinate, picks the size-based cltmissile (small/normal/large from MonStats2) and spawns it plus MISSILE_Corpseexplosion there. Sets UNITFLAG_SKSRVDOFUNC on the player.
 // Slot from skills.txt cltdofunc 41.
 // 1.14d mac: 00087b7e
-BOOL __fastcall CltDoFuncBarGrimWard(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltDoFuncBarGrimWard(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     POINT nFreeCoordTmp;
     D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
@@ -183,8 +183,8 @@ BOOL __fastcall CltDoFuncBarGrimWard(D2UnitStrc * pUnit, eD2Skills eSkill, int32
     }
 
     eD2Skills eSkillArg = eSkill;
-    D2UnitStrc* pUnitArg = pUnit;
-    D2UnitStrc* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+    ::UNIT* pUnitArg = pUnit;
+    ::UNIT* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
     if (!pTarget) {
       return 0;
     }
@@ -246,7 +246,7 @@ BOOL __fastcall CltDoFuncBarGrimWard(D2UnitStrc * pUnit, eD2Skills eSkill, int32
 }
 
 // Resolves a valid teleport/move-skill landing tile for pUnit toward the requested destination (*pnDestX,*pnDestY). Clamps the destination to the skill's aurarangecalc max range, then probes up to 3 candidate tiles (the clamped point and two offsets), each requiring: a free collision coordinate in the room/neighbors, no blocking collision, line-of-sight from the unit, and distance within range. On success writes the accepted tile back into *pnDestX/*pnDestY and returns 1. On failure plays the player's "cannot move there" sound (0x13) and returns 0. eSkill passed in EAX.
-static BOOL __stdcall sCheckTeleportDestination(D2UnitStrc * pUnit, int32_t nSkillLevel, int * pnDestX, int * pnDestY, eD2Skills eSkill) {
+static BOOL __stdcall sCheckTeleportDestination(::UNIT * pUnit, int32_t nSkillLevel, int * pnDestX, int * pnDestY, eD2Skills eSkill) {
     D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
@@ -307,7 +307,7 @@ static BOOL __stdcall sCheckTeleportDestination(D2UnitStrc * pUnit, int32_t nSki
     return 0;
 }
 
-static BOOL __stdcall sCanUseAtLocation(D2UnitStrc * pUnit, int32_t nX, int32_t nY, eD2Skills eSkill) {
+static BOOL __stdcall sCanUseAtLocation(::UNIT * pUnit, int32_t nX, int32_t nY, eD2Skills eSkill) {
     D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? &D2Common::ITEMS::Items::sgptDataTable->pTxtSkills[eSkill] : nullptr;
     if (!pSkillTxt) {
       return 0;
@@ -332,7 +332,7 @@ static BOOL __stdcall sCanUseAtLocation(D2UnitStrc * pUnit, int32_t nX, int32_t 
 // Skill client-state setup func for a teleport/leap-to-location skill: computes and commits the destination into the unit's current D2SkillStrc params. For the local player, aborts if uninterruptable or already casting this very skill. For non-monsters it reads the requested coords (GetCooordinates), checks sCanUseAtLocation and sCheckTeleportDestination. For monsters it targets the confirmed target's mirrored position (2*target - self) or the requested coords. Snaps to a free cell, adds the unit's collision footprint at the destination, stores dest in SKILL param1/param2 (param3/param4 = target type/GUID for monsters), sets skill flags 0x1080 and rebuilds the active-skill stat list. Returns TRUE if a valid destination was set, else FALSE.
 // @sourcefile .\SKILLS\SkillsBar.cpp
 // 1.14d mac: 00087e7f
-BOOL __fastcall CltStFuncInitLeapTeleportDest(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltStFuncInitLeapTeleportDest(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillStrc* pSkill = D2Common::Units::GetCurrentSkill(pUnit);
     if (!pSkill) {
       return 0;
@@ -352,7 +352,7 @@ BOOL __fastcall CltStFuncInitLeapTeleportDest(D2UnitStrc * pUnit, eD2Skills eSki
     int32_t nDestX;
     int32_t nDestY;
     if (bIsMonster) {
-      D2UnitStrc* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+      ::UNIT* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
       if (!pTarget) {
         if (!Skills::GetCooordinates(pUnit, &nDestX, &nDestY)) {
           return 0;
@@ -394,7 +394,7 @@ BOOL __fastcall CltStFuncInitLeapTeleportDest(D2UnitStrc * pUnit, eD2Skills eSki
     D2Common::Skills::SetParam1(pSkill, nDestX);
     D2Common::Skills::SetParam2(pSkill, nDestY);
     if (bIsMonster) {
-      D2UnitStrc* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+      ::UNIT* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
       if (pTarget) {
         D2Common::Skills::SetParam3(pSkill, D2Common::Units::GetTypeInline(pTarget));
         D2Common::Skills::SetParam4(pSkill, D2Common::Units::GetGUIDInline(pTarget));
@@ -408,7 +408,7 @@ BOOL __fastcall CltStFuncInitLeapTeleportDest(D2UnitStrc * pUnit, eD2Skills eSki
 
 // @sourcefile .\SKILLS\SkillsBar.cpp
 // 1.14d mac: 00088633
-int32_t __fastcall InitLeapPath(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {
+int32_t __fastcall InitLeapPath(::UNIT * pUnit, D2SkillStrc * pSkill) {
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
     if (!pDynamicPath) {
       return 0;
@@ -446,7 +446,7 @@ int32_t __fastcall InitLeapPath(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {
 
 // Creates the client-side arc particle effect for Barbarian Leap. Computes remaining distance to destination (skill param1/param2), derives frame count from velocity, looks up the Z arc offset from the gaLeapArcParticleOffsetZ table based on distance, clamps to 500 minimum, allocates a particle on pUnit, sets its upward velocity offset, and initializes the projectile arc over nLeapFrames frames.
 // 1.14d mac: 0008877a
-void __fastcall CreateLeapArcParticle(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {
+void __fastcall CreateLeapArcParticle(::UNIT * pUnit, D2SkillStrc * pSkill) {
     // Static local variables (originally global data)
     static D2LeapArcSegmentStrc gaLeapArcParticleOffsetZ[2] = {
     {
@@ -505,13 +505,13 @@ void __fastcall CreateLeapArcParticle(D2UnitStrc * pUnit, D2SkillStrc * pSkill) 
 }
 
 // Client-side skill missile position update, used by skills whose missile tracks a moving target (e.g. Guided Arrow). Retrieves the target unit from skill params 3/4, snaps the server path, sets the missile to single-step mode, then computes a lead position as (caster_pos * 3 - target_pos * 2). Aborts if the lead position falls inside a town room. Finally sets the server path's destination to the lead position and recalculates the path (type 0xB).
-static void __stdcall sUpdateSkillMissilePosition(D2SkillStrc * pSkill, int32_t nDestX, int32_t nDestY, D2UnitStrc * pUnit) {
+static void __stdcall sUpdateSkillMissilePosition(D2SkillStrc * pSkill, int32_t nDestX, int32_t nDestY, ::UNIT * pUnit) {
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
     if (!pDynamicPath) {
       return;
     }
 
-    D2UnitStrc* pTargetUnit = UNIT::CUnit::UnitGetFromId(D2Common::Skills::GetParam4(pSkill), D2Common::Skills::GetParam3(pSkill));
+    ::UNIT* pTargetUnit = UNIT::CUnit::UnitGetFromId(D2Common::Skills::GetParam4(pSkill), D2Common::Skills::GetParam3(pSkill));
     if (!pTargetUnit) {
       return;
     }
@@ -537,7 +537,7 @@ static void __stdcall sUpdateSkillMissilePosition(D2SkillStrc * pSkill, int32_t 
 
 // Teleport/leap landing fixup: removes stale collision at the target tile and resets the unit's dynamic-path collision type, pattern and path type.
 // 1.14d mac: 00088993
-static void __stdcall sPathResetCollisionOnLanding(D2UnitStrc * pUnit, int32_t nX, int32_t nY) {
+static void __stdcall sPathResetCollisionOnLanding(::UNIT * pUnit, int32_t nX, int32_t nY) {
     eD2UnitType eUnitTypeLocal = !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit);
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
     ROOM* pRoom2 = D2Common::Units::UnitGetRoom(pUnit);
@@ -572,7 +572,7 @@ static void __stdcall sPathResetCollisionOnLanding(D2UnitStrc * pUnit, int32_t n
 
 // Client-side skill cast feedback for a unit (pDynamicPath is treated as the casting unit). Reads the active skill's param1/param2 (target X/Y) and the unit's shifted Z. If the unit has landed (Z==0) at the cast target it plays the skill sound, clears the position vector, optionally adds the dust overlay, plays a footstep sound (and a paladin chat sound / missile-position update for specific anim modes). Otherwise it sets the unit's sequence frame to a per-state value (jump/charge based on anim mode and distance to target) and bumps nUnitWidth. Returns 1 when the cast effect completed, 0 while still animating. Custom-register convention.
 // 1.14d mac: 00088bdb
-static BOOL __stdcall sPlaySkillSound(D2SkillStrc * pSkill, int32_t bAddDust, D2UnitStrc * pUnit) {
+static BOOL __stdcall sPlaySkillSound(D2SkillStrc * pSkill, int32_t bAddDust, ::UNIT * pUnit) {
     int32_t nDestX = D2Common::Skills::GetParam1(pSkill);
     int32_t nDestY = D2Common::Skills::GetParam2(pSkill);
     int32_t nPosZ = Engine::Particle::GetPosZShifted(pUnit);
@@ -626,7 +626,7 @@ static BOOL __stdcall sPlaySkillSound(D2SkillStrc * pSkill, int32_t bAddDust, D2
 
 // Client-side landing handler for Barbarian Leap (and general teleport). Checks whether the unit's current collision type already matches the expected post-land type; if not, reads the destination X/Y from skill param1/param2 (or from path if no active skill), removes the stale collision at that position, teleports the unit to the destination via TeleportUnitToPosition, then calls SKILLS_PlaySkillSound to restore collision/path state.
 // 1.14d mac: 00088881
-void __fastcall HandleTeleportLanding(D2UnitStrc * pUnit) {
+void __fastcall HandleTeleportLanding(::UNIT * pUnit) {
     // codegen-chosen: the path and the unit type read into locals first, as the original orders them
     D2DynamicPathStrc* const pDynamicPath = pUnit->pPath.pDynamicPath;
     const int32_t nCollisionType = D2Common::PATH::DynamicPath::GetCollisionType(pDynamicPath);
@@ -646,7 +646,7 @@ void __fastcall HandleTeleportLanding(D2UnitStrc * pUnit) {
 
 // Client-side do-function for the Barbarian Leap skill arc particle phase. Retrieves the skill and its flags; if the sound flag (0x100) is set, plays the skill sound. Depending on skill flags and the unit's current animation coord state, either sets up the leap path and creates the arc particle, sets the SetFlags(0x1000) pending flag, or plays the landing sound using the server path target coordinates.
 // 1.14d mac: 00088ac2
-BOOL __fastcall CltDoFuncBarLeapArcParticle(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltDoFuncBarLeapArcParticle(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillStrc* pSkill = D2Common::Skills::GetSkillByEnum(pUnit, eSkill);
     if (!pSkill) {
       return 0;
@@ -683,7 +683,7 @@ using ::D2Common::Units::GetGUIDInline;
 // Client-side state function for Barbarian Leap Attack teleport targeting. For the local player, checks that the unit is not in an uninterruptable state and the skill is not already flagged active. Calls FindTeleportPosition to locate a valid destination near the confirmed target; on success, registers the collision tile, stores destination coords in skill params 1-2, stores target type/GUID in params 3-4, sets skill flags 0x1080, and creates the active skill stat list. If already in melee range, triggers the melee hit message instead. Plays sound 0x13 when no position is found.
 // @sourcefile .\SKILLS\SkillsBar.cpp
 // 1.14d mac: 00089061
-BOOL __fastcall CltStFuncFindTeleportPositionForTarget(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltStFuncFindTeleportPositionForTarget(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     uint32_t _bFoundPos;
     bool bFoundPos;
     uint32_t nSkillFlags;
@@ -695,7 +695,7 @@ BOOL __fastcall CltStFuncFindTeleportPositionForTarget(D2UnitStrc * pUnit, eD2Sk
       return 0;
     }
 
-    D2UnitStrc* pPlayerUnit_lcl = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayerUnit_lcl = UNIT::Player::GetPlayerUnitUI();
     if (pUnit == pPlayerUnit_lcl) {
       eD2Skills eCurrentSkillId;
       bInMeleeRange = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_uninterruptable);
@@ -752,9 +752,9 @@ BOOL __fastcall CltStFuncFindTeleportPositionForTarget(D2UnitStrc * pUnit, eD2Sk
 
 // Client skill CltDoFunc for the Barbarian Leap/Leap-Attack: drives target acquisition, cast sound, and the leap arc particle. On the sound/init pass (skill flag 0x100) plays the cast sound, resolves the leap target from GetParam3/4 or finds the closest target, faces it and plays the appropriate hit-class cast sound. Depending on the skill flags, either arms a pending state (flag 0x1000) or sets up the leap path and creates the leap arc particle (InitLeapPath / CreateLeapArcParticle); the flag-2 branch plays the landing skill sound at the server-path destination. Returns TRUE when it performed work.
 // 1.14d mac: 0008921d
-BOOL __fastcall CltDoFuncBarLeapAttackArcParticle(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltDoFuncBarLeapAttackArcParticle(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     eD2UnitType eUnitType;
-    D2UnitStrc* pTargetUnit;
+    ::UNIT* pTargetUnit;
     int32_t nDestX;
     int32_t nDestY;
     D2SkillStrc* pSkill;
@@ -816,7 +816,7 @@ BOOL __fastcall CltDoFuncBarLeapAttackArcParticle(D2UnitStrc * pUnit, eD2Skills 
 
 // Renders pUnit at a rotated facing direction for skill animation (e.g. Whirlwind dual-weapon draw). Rotates the unit's dynamic-path direction by +0x2A (full) or +0x15 (half) steps depending on bHalfRotation, computes screen position in both perspective and orthographic modes, calls DrawWorldUnit1 to draw the unit, then restores the original direction.
 // 1.14d mac: 0008940a
-void __fastcall DrawUnitAtRotatedAngle(D2UnitStrc * pUnit, uint32_t nGamma, int32_t bHalfRotation) {
+void __fastcall DrawUnitAtRotatedAngle(::UNIT * pUnit, uint32_t nGamma, int32_t bHalfRotation) {
     int nScreenY;
     int nScreenX;
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
@@ -848,7 +848,7 @@ void __fastcall DrawUnitAtRotatedAngle(D2UnitStrc * pUnit, uint32_t nGamma, int3
 // Slot from skills.txt cltstfunc 31.
 // @sourcefile .\SKILLS\SkillsBar.cpp
 // 1.14d mac: 00089505
-BOOL __fastcall CltStFuncCalcWhirlwindDestViaPathfind(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltStFuncCalcWhirlwindDestViaPathfind(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     eD2UnitType eUnitType = D2Common::Units::GetTypeInline(pUnit);
     if (eUnitType != UNIT_PLAYER && eUnitType != UNIT_MONSTER) {
       return 0;
@@ -876,7 +876,7 @@ BOOL __fastcall CltStFuncCalcWhirlwindDestViaPathfind(D2UnitStrc * pUnit, eD2Ski
       return 0;
     }
 
-    D2UnitStrc* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+    ::UNIT* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
     if (pTarget && D2Common::Units::IsInMeleeRange(pUnit, pTarget, 0)) {
       return Skills::StartNormalAttackOnTarget(pUnit, pTarget);
     }
@@ -919,7 +919,7 @@ BOOL __fastcall CltStFuncCalcWhirlwindDestViaPathfind(D2UnitStrc * pUnit, eD2Ski
 }
 
 // 1.14d mac: 000897e4
-BOOL __fastcall CltDoFuncBarWhirlwindEndCollision(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltDoFuncBarWhirlwindEndCollision(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     int32_t nY;
     uint32_t nSkillFlags;
     int eCollisionFlag;
@@ -954,7 +954,7 @@ BOOL __fastcall CltDoFuncBarWhirlwindEndCollision(D2UnitStrc * pUnit, eD2Skills 
 }
 
 // 1.14d mac: 0008991c
-void __fastcall StopAndClearSound(D2UnitStrc * pUnit, eD2Skills eSkill) {
+void __fastcall StopAndClearSound(::UNIT * pUnit, eD2Skills eSkill) {
     D2SkillStrc* pSkill = D2Common::Skills::GetSkillByEnum(pUnit, eSkill);
     if (pSkill) {
       uint32_t nSkillFlags;

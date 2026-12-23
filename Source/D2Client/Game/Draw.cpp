@@ -316,7 +316,7 @@ void __stdcall DInitWallDraw() {
     D2Common::Environment::DrlgEnvGetLightColorFromAct(Game::ghAct, &gLightRed, &gLightGreen, &gLightBlue);
     int32_t nIntensity = D2Common::Environment::DrlgEnvGetIntensityFromAct(Game::ghAct);
     gLightIntensity = (uint8_t)nIntensity;
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     if (!pUnit) {
       return;
     }
@@ -529,7 +529,7 @@ void __fastcall DWallPass(D2GameViewStrc * pGameView) {
 
       for (pUnitNode = pWall2Entry->pUnitBelowList; pUnitNode; pUnitNode = pUnitNode->pNext) {
         View::DrawCoordIsInCoord(pUnitNode->nX, pUnitNode->nY, &byIntensity, &byRed, &byGreen, &byBlue);
-        Wall2::DrawWorldUnit((D2UnitStrc*)pUnitNode->pData, (uint32_t)((uint32_t)((uint32_t)((uint16_t)(uint8_t)byBlue << 8 | (uint16_t)(uint8_t)byGreen) << 8 | (uint32_t)(uint8_t)byRed) << 8 | (uint32_t)(uint8_t)byIntensity), 0);
+        Wall2::DrawWorldUnit((::UNIT*)pUnitNode->pData, (uint32_t)((uint32_t)((uint32_t)((uint16_t)(uint8_t)byBlue << 8 | (uint16_t)(uint8_t)byGreen) << 8 | (uint32_t)(uint8_t)byRed) << 8 | (uint32_t)(uint8_t)byIntensity), 0);
       }
 
       pWall2Entry++;
@@ -559,7 +559,7 @@ static inline void DrawShadowNode(D2GameViewStrc * pGameView, D2Wall2DrawEntrySt
         D2gfx::D2GFX::DrawShadowTile(pWallTileEntry->pTileLibraryEntry, pGameView->pView.left - pGameView->nCenterX + pWallTileEntry->nScreenX, pWallTileEntry->nScreenY - pGameView->nCenterY + pGameView->pView.top, 4, nScreenPanels);
       }
     } else if (pShadowNode->dwType & 2) {
-      Engine::Gfx::DrawUnitShadows((D2UnitStrc*)pShadowNode->pData);
+      Engine::Gfx::DrawUnitShadows((::UNIT*)pShadowNode->pData);
     }
 }
 
@@ -586,7 +586,7 @@ void __fastcall DShadowPass(D2GameViewStrc * pGameView) {
       for (pShadowNode = pWall2Entry->pShadowPassList; pShadowNode; pShadowNode = pShadowNode->pNext) {
         if (!(pShadowNode->dwType & 3)) {
           View::DrawCoordIsInCoord(pShadowNode->nX, pShadowNode->nY, &byIntensity, &byRed, &byGreen, &byBlue);
-          Wall2::DrawWorldUnit((D2UnitStrc*)pShadowNode->pData, (uint32_t)((uint32_t)((uint32_t)((uint32_t)(uint16_t)((uint16_t)(uint8_t)byBlue << 8 | (uint16_t)(uint8_t)byGreen) << 8 | (uint32_t)(uint8_t)byRed) & 0xffffffu) << 8 | (uint32_t)(uint8_t)byIntensity), 0);
+          Wall2::DrawWorldUnit((::UNIT*)pShadowNode->pData, (uint32_t)((uint32_t)((uint32_t)((uint32_t)(uint16_t)((uint16_t)(uint8_t)byBlue << 8 | (uint16_t)(uint8_t)byGreen) << 8 | (uint32_t)(uint8_t)byRed) & 0xffffffu) << 8 | (uint32_t)(uint8_t)byIntensity), 0);
         } else {
           DrawShadowNode(pGameView, pShadowNode, nScreenPanels);
         }

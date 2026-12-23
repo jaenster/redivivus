@@ -113,7 +113,7 @@
 namespace D2Game::GAME::Level {
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_4(D2UnitStrc * p) {
+static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_4(::UNIT * p) {
     if (!p) {
         return 0;
     }
@@ -121,8 +121,8 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_4(D2UnitStrc * p) {
 }
 
 // Routes a per-frame unit visibility update to the appropriate type-specific packet handler. If the unit's "new" flag is set and it is not the client's own player, sends an init-unit packet first (skipping missiles). Then dispatches by eUnitType: UNIT_PLAYER to PlayerModes::PacketUpdateForClient, UNIT_MONSTER to Item::PacketUpdateForClient, UNIT_OBJECT to ObjectsMode::PacketUpdateForClient, UNIT_ITEM to ItemMode::PacketUpdateForClient. Halts fatally if pUnit is null.
-static void __stdcall sDispatchUnitUpdate(::SGAMEDATA * pGame, D2ClientStrc * pClient, D2UnitStrc * pUnit) {
-    D2UnitStrc* pPlayerUnit_lcl;
+static void __stdcall sDispatchUnitUpdate(::SGAMEDATA * pGame, D2ClientStrc * pClient, ::UNIT * pUnit) {
+    ::UNIT* pPlayerUnit_lcl;
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15);
       exit(-1);
@@ -158,13 +158,13 @@ static void __stdcall sDispatchUnitUpdate(::SGAMEDATA * pGame, D2ClientStrc * pC
 }
 
 static void __stdcall sSendRoomUnitUpdates(::SGAMEDATA * pGame, ROOM * pRoomNode, D2ClientStrc * pClient) {
-    D2UnitStrc* pNextUnit;
+    ::UNIT* pNextUnit;
     if (!pRoomNode) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x44);
       exit(-1);
     }
 
-    D2UnitStrc* pUnit = pRoomNode->pUnitUpdate;
+    ::UNIT* pUnit = pRoomNode->pUnitUpdate;
     while (pUnit) {
       pNextUnit = pUnit->pChangeNextUnit;
       sDispatchUnitUpdate(pGame, pClient, pUnit);
@@ -220,7 +220,7 @@ void __fastcall SendRemoveObjectsForAdjacentRooms(ROOM * pRoom, D2ClientStrc * p
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x84);
       exit(-1);
     } else {
-      D2UnitStrc* pPlayerUnit_lcl;
+      ::UNIT* pPlayerUnit_lcl;
       D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nRoomCount);
       pPlayerUnit_lcl = Clients::ClientGetControlUnit(pClient, 0);
       if (!pPlayerUnit_lcl) {
@@ -245,7 +245,7 @@ void __fastcall SendRemoveObjectsForAdjacentRooms(ROOM * pRoom, D2ClientStrc * p
 // Removes the AI and regeneration timers of every monster in a room. 0053a8b0 is the out-of-line
 // copy, with no callers; RoomClearForClientAndHideMap expands it.
 static inline void RemoveRoomMonsterTimers(::SGAMEDATA * pGame, ROOM * pRoom) {
-    for (D2UnitStrc* pRoomUnit = pRoom->pUnitList; pRoomUnit; pRoomUnit = pRoomUnit->ptRoomNext) {
+    for (::UNIT* pRoomUnit = pRoom->pUnitList; pRoomUnit; pRoomUnit = pRoomUnit->ptRoomNext) {
       eD2UnitType eUnitType;
       if (!pRoomUnit) {
         eUnitType = NUM_UNITTYPE;
@@ -265,7 +265,7 @@ static inline void RemoveRoomMonsterTimers(::SGAMEDATA * pGame, ROOM * pRoom) {
 // Reschedules the AI think of every monster in a room. 0053a880 is the out-of-line copy, with
 // no callers; RevealRoomAndSendUnits expands it.
 static D2_FORCEINLINE void RescheduleRoomMonsterThink(::SGAMEDATA * pGame, ROOM * pRoom) {
-    for (D2UnitStrc* pRoomUnit = pRoom->pUnitList; pRoomUnit; pRoomUnit = pRoomUnit->ptRoomNext) {
+    for (::UNIT* pRoomUnit = pRoom->pUnitList; pRoomUnit; pRoomUnit = pRoomUnit->ptRoomNext) {
       eD2UnitType eUnitType;
       if (!pRoomUnit) {
         eUnitType = NUM_UNITTYPE;
@@ -285,9 +285,9 @@ static D2_FORCEINLINE void RescheduleRoomMonsterThink(::SGAMEDATA * pGame, ROOM 
 // Reveals a room to a client and sends init-unit packets for all units in it. Sends SCMD 0x07 (MapReveal) with the room's level ID and tile coordinates, adds the client to the room's client count, and if this is the first or second client in the room triggers MONSTERAI_TriggerMageThink for all monsters. Then iterates the room's unit list and calls SendInitUnitPacket for every unit except the client's own player. Halts fatally if pRoom is null.
 // 1.14d mac: 001afa95
 void __fastcall RevealRoomAndSendUnits(::SGAMEDATA * pGame, ROOM * pRoom, D2ClientStrc * pClient) {
-    D2UnitStrc* pPlayerUnit_lcl;
+    ::UNIT* pPlayerUnit_lcl;
     D2DrlgRoomCoordsStrc sRoomCoords;
-    D2UnitStrc* pRoomUnit;
+    ::UNIT* pRoomUnit;
     ::SGAMEDATA* pGameSave = pGame;
     if (!pRoom) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcf);
@@ -317,7 +317,7 @@ void __fastcall RevealRoomAndSendUnits(::SGAMEDATA * pGame, ROOM * pRoom, D2Clie
 // Hides a room from a client and cleans up its units. Sends SendRemoveObject for every unit in the room, removes the client from the room's client count, and if nClientsCount drops to zero calls MONSTER_StartAiAndRegenTimers for all monsters (re-enabling AI/regen). Finally sends SCMD 0x08 (MapHide) with the room's level ID and tile coordinates. Halts fatally if pRoom is null.
 void __fastcall RoomClearForClientAndHideMap(::SGAMEDATA * pGame, ROOM * pRoom, D2ClientStrc * pClient) {
     D2DrlgRoomCoordsStrc sRoomCoords;
-    D2UnitStrc* pRoomUnit;
+    ::UNIT* pRoomUnit;
     ::SGAMEDATA* pGameSave = pGame;
     if (!pRoom) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x104);
@@ -394,7 +394,7 @@ static void sInitDrlgAct(::SGAMEDATA * pGame, char nActNo) {
 // Server-side act transition: warps a client's player unit to a destination act/level (e.g. waypoint/portal to another act). No-op in arena levels. Derives the target act from eLevel, lazily initializes the act's DRLG if absent, sets connection state, frees non-expansion pets, clears progressive states, spawns/finds a free room+coords (collision-checked with GetFreeCoordinates), then relinks the unit: clears old room, sends state command, sets client+unit act and pDrlgAct, tells the client to load the act, attaches the spawn room, sets the TELEPORTED flag, updates visibility, and re-manages pets at the new position. Halts via Fog::ErrorManager on failure paths.
 // 1.14d mac: 001afd5f
 void __fastcall WarpToAct(::SGAMEDATA * pGame, D2ClientStrc * pClient, eD2LevelId eLevel, int32_t nSpawnTypeOrMode) {
-    D2UnitStrc* pUnit;
+    ::UNIT* pUnit;
     ROOM* pSpawnRoom;
     ROOM* pRoom;
     BOOL bCollisionOk;
@@ -488,7 +488,7 @@ void __fastcall WarpToAct(::SGAMEDATA * pGame, D2ClientStrc * pClient, eD2LevelI
 
 // @sourcefile .\GAME\Level.cpp
 // 1.14d mac: 001b012f D2Game::GAME::Level::InitLevel
-void __fastcall InitLevel(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2LevelId eLevel, int32_t nMasks) {
+void __fastcall InitLevel(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2LevelId eLevel, int32_t nMasks) {
     uint32_t nSpawnX;
     uint32_t nSpawnY;
     eAct eDestAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
@@ -539,7 +539,7 @@ void __fastcall FreeAllUnits(::SGAMEDATA * pGame) {
 
 void __fastcall ProcessUnitUpdateFlags(::SGAMEDATA * pGame) {
     ROOM* pRoom;
-    D2UnitStrc* pUnit;
+    ::UNIT* pUnit;
     D2DrlgActStrc** act = pGame->pAct;
     int maxAct = 5;
     do {

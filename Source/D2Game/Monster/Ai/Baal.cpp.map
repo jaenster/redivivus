@@ -29,7 +29,7 @@
       "usedTypes": [
         "D2SkillStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t",
         "uint32_t"
@@ -79,7 +79,7 @@
         "D2DynamicPathStrc",
         "D2UnitNodeStrc",
         "D2UnitNodeStrc *",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eAct",
         "eD2UnitType",
@@ -134,7 +134,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -167,7 +167,7 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills"
       ],
       "dh": "c48d8340",
@@ -202,7 +202,7 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills"
       ],
       "dh": "bcc605fd",
@@ -228,7 +228,7 @@
       ],
       "usedTypes": [
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t",
         "uint64_t"
@@ -266,7 +266,7 @@
       ],
       "usedTypes": [
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t",
@@ -309,7 +309,7 @@
       ],
       "usedTypes": [
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "int64_t",
@@ -366,7 +366,7 @@
         "D2MonsterLevelDataStrc",
         "ROOM",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t",
@@ -444,7 +444,7 @@
         "D2AiGeneralStrc",
         "D2MonsterAiCmdStrc",
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2CollisionShapeType",
         "eD2LevelId",
@@ -499,8 +499,8 @@
         "CountLivingMinions"
       ],
       "usedTypes": [
-        "D2UnitStrc",
-        "D2UnitStrc *"
+        "UNIT",
+        "UNIT *"
       ],
       "dh": "8994b82b",
       "paramStorage": [
@@ -554,7 +554,7 @@
         "D2DynamicPathStrc",
         "ROOM",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2MonsterAnimMode",
         "eD2UnitType",
@@ -614,7 +614,7 @@
         "D2MonsterAiCmdStrc",
         "D2RoomCoordListStrc",
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -670,7 +670,7 @@
         "D2AiGeneralStrc",
         "D2AiParamStrc",
         "D2MonsterAiCmdStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "19cbbf39",
@@ -715,7 +715,7 @@
         "D2AiGeneralStrc",
         "D2AiParamStrc",
         "D2MonsterAiCmdStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2UnitType",
         "int32_t"
@@ -758,7 +758,7 @@
       "usedTypes": [
         "ROOM",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "POINT",
         "SGAMEDATA",
         "eD2MonsterAnimMode",
@@ -793,7 +793,7 @@
       ],
       "usedTypes": [
         "D2AiParamStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "2c2bacf1",
@@ -842,7 +842,7 @@
         "D2AiGeneralStrc",
         "D2AiParamStrc",
         "D2MonsterAiCmdStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "808272e9",

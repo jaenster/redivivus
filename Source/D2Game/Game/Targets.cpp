@@ -29,7 +29,7 @@ namespace D2Game::GAME::Targets {
 
 // @sourcefile .\GAME\Targets.cpp
 // 1.14d mac: 001b483f
-void __fastcall AddTargetToTrackingList(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2NodeUnkownStrc * pNodeUnknown) {
+void __fastcall AddTargetToTrackingList(::SGAMEDATA * pGame, ::UNIT * pUnit, D2NodeUnkownStrc * pNodeUnknown) {
     if (!(pGame && pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->nListNo == TARGET_LISTNO_NULL)) {
       return;
     }
@@ -63,7 +63,7 @@ void __fastcall AddTargetToTrackingList(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
 
 // @sourcefile .\GAME\Targets.cpp
 // 1.14d mac: 001b4900
-void __fastcall CreateUnitNode(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2NodeUnkownStrc * pUnknown, int32_t nTableIndex) {
+void __fastcall CreateUnitNode(::SGAMEDATA * pGame, ::UNIT * pUnit, D2NodeUnkownStrc * pUnknown, int32_t nTableIndex) {
     if (!(pGame && pUnit && pUnit->nListNo == TARGET_LISTNO_NULL && nTableIndex < D2_MAX_PLAYERS && (UnitGetType(pUnit) == UNIT_PLAYER || UnitGetType(pUnit) == UNIT_MONSTER))) {
       return;
     }
@@ -93,7 +93,7 @@ void __fastcall CreateUnitNode(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2NodeUn
 
 // @sourcefile .\GAME\Targets.cpp
 // 1.14d mac: 001b49d2
-void __fastcall AddNodeToTable(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2NodeUnkownStrc * pNodeUnknown, int32_t nNodeTableIndex) {
+void __fastcall AddNodeToTable(::SGAMEDATA * pGame, ::UNIT * pUnit, D2NodeUnkownStrc * pNodeUnknown, int32_t nNodeTableIndex) {
     if (!(pGame && pUnit && pUnit->nListNo == TARGET_LISTNO_NULL && nNodeTableIndex - (unsigned)D2_UNIT_NODES_GOOD <= 1 && (UnitGetType(pUnit) == UNIT_PLAYER || UnitGetType(pUnit) == UNIT_MONSTER))) {
       return;
     }
@@ -118,7 +118,7 @@ void __fastcall AddNodeToTable(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2NodeUn
 
 // @sourcefile .\GAME\Targets.cpp
 // 1.14d mac: 001b4a91
-void __fastcall UnitFreeUnitNodes(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall UnitFreeUnitNodes(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     if (!(pGame && pUnit && (UnitGetType(pUnit) == UNIT_PLAYER || UnitGetType(pUnit) == UNIT_MONSTER))) {
       return;
     }
@@ -146,7 +146,7 @@ void __fastcall UnitFreeUnitNodes(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 // Unlinks and frees the D2UnitNodeStrc entry for pUnit from the game's pUnitNodes target table. Walks the doubly-linked node list for the unit's current nNodeTableIndex, patches predecessor/successor pointers (and updates the list head for tail-anchored tables, index >= 8), frees the node via FogServerMemory, then sets nNodeTableIndex to 0xB (sentinel = not in table). No-ops if pGame/pUnit is null, the unit type is not PLAYER or MONSTER, or index is already 0xB.
 // @sourcefile .\GAME\Targets.cpp
 // 1.14d mac: 001b4b24
-void __fastcall MonsterFreeUnitNodes(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall MonsterFreeUnitNodes(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     if (!pGame || !pUnit || UnitGetType(pUnit) != UNIT_PLAYER && UnitGetType(pUnit) != UNIT_MONSTER) {
       return;
     }

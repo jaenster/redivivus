@@ -21,7 +21,7 @@
         "GetUnitStat"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -73,7 +73,7 @@
         "D2HirelingTxt",
         "D2PetDataStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2Skills",
         "int32_t",
@@ -193,7 +193,7 @@
         "D2SCmdPresetTalkMessageListStrc",
         "D2MonsterAiStrc",
         "D2MonsterAiSubStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t",
@@ -290,7 +290,7 @@
       "usedTypes": [
         "D2MonsterAiStrc",
         "D2MonsterAiSubStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "2df80b63",
       "paramStorage": [
@@ -321,7 +321,7 @@
       "usedTypes": [
         "D2MonsterAiStrc",
         "D2MonsterAiSubStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "007d73c0",
@@ -357,7 +357,7 @@
       "usedTypes": [
         "D2MonsterAiStrc",
         "D2MonsterAiSubStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "17795a7a",
@@ -396,7 +396,7 @@
       "usedTypes": [
         "D2MonsterAiStrc",
         "D2MonsterAiSubStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "2c5d449e",
       "paramStorage": [
@@ -426,7 +426,7 @@
       "usedTypes": [
         "D2MonsterAiStrc",
         "D2MonsterAiSubStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "3030bf2c",
@@ -463,7 +463,7 @@
         "D2MonsterAiStrc",
         "D2MonsterAiSubStrc",
         "D2MonsterAiSubStrc *",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2UnitType",
         "uint32_t"
@@ -504,7 +504,7 @@
       ],
       "usedTypes": [
         "D2MonsterAiStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint8_t"
       ],
@@ -546,7 +546,7 @@
         "sUnitHasSwitchAiSet"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "c150104c",
@@ -573,7 +573,7 @@
       ],
       "usedTypes": [
         "D2UnitDataMonsterStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -607,7 +607,7 @@
         "AiGetSwitchAiParam1"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "ac7cf401",
@@ -632,7 +632,7 @@
         "AiGetSwitchAiParam2"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "5a2763a2",
@@ -658,7 +658,7 @@
       ],
       "usedTypes": [
         "D2UnitDataMonsterStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "22c70a3d",
       "paramStorage": [
@@ -684,7 +684,7 @@
       "usedTypes": [
         "D2MonsterAiStrc",
         "D2MonsterAiSubStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "cac68131",
@@ -722,7 +722,7 @@
         "D2ClientStrc",
         "D2MonsterAiStrc",
         "D2MonsterAiSubStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2UnitType",
         "fpAiClear",
@@ -787,7 +787,7 @@
         "D2MercForHire",
         "D2PetDataStrc",
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2UnitType",
         "int16_t",

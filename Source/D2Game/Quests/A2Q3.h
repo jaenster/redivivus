@@ -20,7 +20,7 @@ struct D2ObjectInitFnArg;
 struct D2ObjectOperateFnArg;
 struct D2QuestArgStrc;
 struct D2QuestDataStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct SGAMEDATA;
 
 namespace D2Game::Quests::QUESTS::A2Q3 {
@@ -32,7 +32,7 @@ namespace D2Game::Quests::QUESTS::A2Q3 {
 // Re-pushes quest-update msg 10 to a player if the quest is finished (Completed OR FinishedInPreviousGame)
 // but NOT yet flagged JustCompleted and NOT flagged CannotComplete. Used to keep clients' quest UI in sync.
 // No state transitions written here - read-only gate, then SendQuestUpdateToPlayer(game,unit,10).
-BOOL __fastcall NotifyTaintedSunComplete(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall NotifyTaintedSunComplete(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // A2Q3 "The Tainted Sun" - state-10 quest-event callback (registered in fpQuestStateHandler[10]).
 // Calls SetRewardAndFinishFlags then removes the acting player from the quest's participant GUID list
 // (or removes all, GUID -1, when pPlayer is null). No quest-record GetQuestState/SetQuestState here.
@@ -41,24 +41,24 @@ void __fastcall PlayerLeavesGameCallback(struct D2QuestDataStrc * pQuestData, st
 // (neither Completed nor RewardAwaits), mark their record CannotCompleteQuestInGame and push quest-state
 // packet (quest 10). Run after the altar is destroyed so players who weren't present can't still finish it.
 // __fastcall: pGame is read for the difficulty at +0x6d; selects pQuestRecordPool[diff+1].
-BOOL __fastcall SetCannotComplete(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall SetCannotComplete(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // A2Q3 - per-unit iterator cb (PropagateRewardToParty): if THIS player's record is JustCompleted,
 // run SetTaintedSunRewardOnPartyMember across the player's whole party so partymates also get the
 // RewardAwaits credit. Read-only on the quest record; the write happens in the party callback.
-BOOL __fastcall PropagateRewardToParty(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall PropagateRewardToParty(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // A2Q3 - per-unit iterator cb (SendDarknessPacket): for each player in an act, send 0x53 "darkness"
 // env packet (subcmd 5) to blot out the sun, then a 0x5D quest-state packet (quest 10, flag 0x10).
 // No quest-record access; pure client notification of the Tainted-Sun darkening.
-BOOL __fastcall SendDarknessPacket(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall SendDarknessPacket(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // A2Q3 - per-unit iterator cb (SendSunRestoredPacket): for each player in an act, send 0x53
 // "darkness" env packet (subcmd 2 = restore daylight) when the Tainted Sun Altar is destroyed.
 // No quest-record access; mirror of SendDarknessPacket that lifts the darkness.
-BOOL __fastcall SendSunRestoredPacket(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall SendSunRestoredPacket(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // A2Q3 - fpActiveFilter (ActiveFilter): decides whether a Claw-Viper-cult monster/NPC class
 // should react/gossip about the quest. Returns true only when quest is NOT Completed but IS RewardAwaits
 // and the target classId is one of the Viper-cult monsters (0xaf,0xb0,0xb1,0xc6,0xc7,0xc9,0xca,0xd2,0xf4,0xc8),
 // or class 0xb1 with the quest's stateFlag set. Read-only on the quest record.
-bool __fastcall ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct D2UnitStrc * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2UnitStrc * pUnitEx);
+bool __fastcall ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct UNIT * pUnit, struct D2BitBufferStrc * pBitBuffer, struct UNIT * pUnitEx);
 // A2Q3 - state-0 quest-event callback (fpQuestStateHandler[0], Q11_Callback_00): drives monster gossip
 // about the Tainted Sun. If RewardAwaits -> gossip msg 3. Else if not CannotComplete: msg 4 if this player
 // already participated, otherwise pick a msg from gdwQ10QuestStateMessages[stateFlag] when the intro is done,
@@ -76,7 +76,7 @@ bool __fastcall SequenceFilter(struct D2QuestDataStrc * pQuestData);
 // A2Q3 - per-unit iterator cb (UpdateQuestRecord): mirrors the server quest stateFlag into each player's
 // saved quest record. If not yet Completed/RewardAwaits, reads the live stateFlag and writes the matching
 // progress sub-state: any flag -> Step0x02, ==2 -> Step0x03, ==3 -> Step0x04. Keeps client save in sync.
-BOOL __fastcall UpdateQuestRecord(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall UpdateQuestRecord(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // A2Q3 - state-0xd quest-event callback (fpQuestStateHandler[0xd], Q11_Callback_13): re-syncs server
 // stateFlag from a player's saved record on (re)entry. If record is Completed or RewardAwaits ->
 // SetQuestRecordState JustCompleted and return. Else only proceeds if Step0x02 is set: re-runs the start
@@ -85,14 +85,14 @@ void __fastcall PlayerStartedGameCallback(struct D2QuestDataStrc * pQuestData, s
 // A2Q3 - per-unit iterator cb (CheckViperAmuletRoomComplete): when a player is in the same level as the
 // destroyed altar (nMalusMode==current room level) and their record is not yet Completed/FinishedInPreviousGame,
 // mark it JustCompleted + RewardAwaits. Grants quest credit to everyone in the temple room at completion.
-BOOL __fastcall CheckViperAmuletRoomComplete(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall CheckViperAmuletRoomComplete(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // A2Q3 - per-unit iterator cb (PlayCompletionSound): if this player's record is JustCompleted, fire the
 // quest-complete sound/event (InitUpdateEventAttachEventSound id 0x34). Read-only on the quest record.
-BOOL __fastcall PlayCompletionSound(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall PlayCompletionSound(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // A2Q3 - per-unit iterator cb (Q11_OnStaffViperPickup): counts players eligible for a body-part reward drop.
 // For a player NOT holding the 'vip ' or 'hst ' quest item and whose Horadric-Staff quest isn't Completed,
 // increments the A2Q3 nQuestItemCount (drives how many reward items the altar drops). Read of HoradricStaff only.
-BOOL __fastcall CountPlayersNeedingViperAmulet(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall CountPlayersNeedingViperAmulet(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // A2Q3 Tainted Sun altar operate fn (OperateFn 24, Claw Viper Temple). If the player already finished or holds the staff/amulet items it only plays a sound. Otherwise it ends the darkening (DrlgEnvTaintedSunEnd and the sun-restored packets), sets state flag 4 and marks the players' records RewardAwaits and JustCompleted.
 // Slot from objects.txt OperateFn 24.
 BOOL __fastcall OperateFuncActivateTaintedSunAltar(struct D2ObjectOperateFnArg * pOperation);

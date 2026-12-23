@@ -44,8 +44,8 @@ TEST_CASE("quests: A4Q0 Tyrael's greeting shows until the message completes it")
     ::SGAMEDATA * pGame = tPlayer.pGame;
     D2QuestDataStrc * pQuest = Quest(pGame, QUESTINT_SpokeToTyrael);
     D2BitBufferStrc * pRecord = tPlayer.Record();
-    D2UnitStrc * pTyrael = SpawnNear(pGame, tPlayer.pUnit, kTyrael);
-    D2UnitStrc * pOther = SpawnNear(pGame, tPlayer.pUnit, kHadriel, -3, 3);
+    UNIT * pTyrael = SpawnNear(pGame, tPlayer.pUnit, kTyrael);
+    UNIT * pOther = SpawnNear(pGame, tPlayer.pUnit, kHadriel, -3, 3);
     REQUIRE(pTyrael != nullptr);
     REQUIRE(pOther != nullptr);
     Unset(pRecord, QUEST_SpokeToTyrael, QUESTSTATE_Completed);
@@ -83,8 +83,8 @@ TEST_CASE("quests: A4Q4 Hadriel's lines follow Hell's Forge and Diablo's death")
     D2QuestDataStrc * pQuest = Quest(pGame, QUESTINT_SpokeToMalachai);
     D2QuestDataStrc * pTerror = Quest(pGame, QUESTINT_TerrorsEnd);
     D2BitBufferStrc * pRecord = tPlayer.Record();
-    D2UnitStrc * pHadriel = SpawnNear(pGame, tPlayer.pUnit, kHadriel);
-    D2UnitStrc * pTyrael = SpawnNear(pGame, tPlayer.pUnit, kTyrael, -3, 3);
+    UNIT * pHadriel = SpawnNear(pGame, tPlayer.pUnit, kHadriel);
+    UNIT * pTyrael = SpawnNear(pGame, tPlayer.pUnit, kTyrael, -3, 3);
     REQUIRE(pHadriel != nullptr);
     REQUIRE(pTyrael != nullptr);
 

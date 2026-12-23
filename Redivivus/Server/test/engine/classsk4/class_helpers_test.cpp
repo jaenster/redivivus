@@ -23,7 +23,7 @@ constexpr int kEnergyShield = 58;
 constexpr int kCycloneArmor = 235;
 
 // A timed stat list carrying eState, as the engine attaches one (AllocStatList, SetState, attach).
-D2StatListExStrc * TimedState(D2UnitStrc * pUnit, eD2States eState, int nFrames) {
+D2StatListExStrc * TimedState(UNIT * pUnit, eD2States eState, int nFrames) {
     D2StatListExStrc * pList = (D2StatListExStrc *)StatsEx::AllocStatList(Game()->pMemoryPool, 2, Game()->dwGameFrame + nFrames, D2Common::Units::GetType(pUnit), D2Common::Units::GetGUID(pUnit));
     StatsEx::SetState(pList, eState);
     D2Common::DATATBLS::ItemStats::SetState(pUnit, eState, 1);
@@ -31,7 +31,7 @@ D2StatListExStrc * TimedState(D2UnitStrc * pUnit, eD2States eState, int nFrames)
     return pList;
 }
 
-int32_t Remaining(D2UnitStrc * pUnit, eD2States eState) {
+int32_t Remaining(UNIT * pUnit, eD2States eState) {
     D2StatListExStrc * pList = StatsEx::GetStatsByState(pUnit, eState);
     return pList ? (int32_t)StatsEx::GetFullListPtr(pList) - (int32_t)Game()->dwGameFrame : -1;
 }
@@ -44,7 +44,7 @@ TEST_CASE("classsk4: Cleansing cuts poison and curable curses to their percentag
     SKILLS_TEST_REQUIRE_WORLD();
     FieldPlayer tPlayer(3, "Sk4Cleanse");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.Unit();
+    UNIT * pUnit = tPlayer.Unit();
     const std::vector<bool> aBefore = States(pUnit);
     // Nothing to cleanse: FALSE.
     CHECK_FALSE(Pal::ReducePoisonAndCurseDuration(Game(), pUnit, 50));
@@ -73,7 +73,7 @@ TEST_CASE("classsk4: Holy Freeze's expiry takes the freeze and the shatter mark 
     FieldPlayer tPlayer(3, "Sk4Thaw");
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pMonster = SpawnNear(tPlayer.Unit(), 0, 3, 0);
+    UNIT * pMonster = SpawnNear(tPlayer.Unit(), 0, 3, 0);
     REQUIRE(pMonster != nullptr);
     D2Common::DATATBLS::ItemStats::SetState(pMonster, STATE_freeze, 1);
     D2Common::DATATBLS::ItemStats::SetState(pMonster, STATE_shatter, 1);
@@ -89,7 +89,7 @@ TEST_CASE("classsk4: Energy Shield's absorb refuses what it cannot pay for and s
     FieldPlayer tPlayer(1, "Sk4Shield");
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.Unit();
+    UNIT * pUnit = tPlayer.Unit();
     const std::vector<bool> aBefore = States(pUnit);
     D2DamageStrc tDamage;
     memset(&tDamage, 0, sizeof(tDamage));
@@ -114,7 +114,7 @@ TEST_CASE("classsk4: Energy Shield's absorb refuses what it cannot pay for and s
     CHECK(tDamage.dwLifeLeech == (30 << 8));
     CHECK(tDamage.dwManaLeech == (30 << 8));
     CHECK(tDamage.dwFireDmg < (40 << 8));
-    D2UnitStrc * pMonster = SpawnNear(pUnit, 0, 3, 0);
+    UNIT * pMonster = SpawnNear(pUnit, 0, 3, 0);
     REQUIRE(pMonster != nullptr);
     Refill(pUnit);
     CHECK(Sor::ItemEventSorAuraManaAbsorb(Game(), 0, pUnit, pMonster, &tDamage, (eD2Skills)kEnergyShield, 5));
@@ -135,7 +135,7 @@ TEST_CASE("classsk4: Cyclone Armor's absorb refuses a missing unit, damage, row 
     SKILLS_TEST_REQUIRE_WORLD();
     FieldPlayer tPlayer(5, "Sk4Cyclone");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.Unit();
+    UNIT * pUnit = tPlayer.Unit();
     D2DamageStrc tDamage;
     memset(&tDamage, 0, sizeof(tDamage));
     tDamage.dwFireDmg = 10 << 8;
@@ -152,16 +152,16 @@ TEST_CASE("classsk4: Telekinesis starts only on a target within its aura range")
     FieldPlayer tPlayer(1, "Sk4TkRange");
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.Unit();
+    UNIT * pUnit = tPlayer.Unit();
     SkSrv::SetSkill(pUnit, (eD2Skills)kTelekinesis, 1, 1);
     // SrvStFuncTargetInAuraRange (mac 0026f39f): skills.txt Telekinesis aurarangecalc par1 = 25,
     // compared squared against the squared distance; a monster target must also be attackable.
-    D2UnitStrc * pNear = SpawnNear(pUnit, 0, 4, 0);
+    UNIT * pNear = SpawnNear(pUnit, 0, 4, 0);
     REQUIRE(pNear != nullptr);
     Aim(pUnit, pNear);
     CHECK(Sor::SrvStFuncTargetInAuraRange(Game(), pUnit, (eD2Skills)kTelekinesis, 1));
     // An item (static path) within range needs no attack check.
-    D2UnitStrc * pItem = DropNear(pUnit, "hp1", 2, 1);
+    UNIT * pItem = DropNear(pUnit, "hp1", 2, 1);
     REQUIRE(pItem != nullptr);
     Aim(pUnit, pItem);
     CHECK(Sor::SrvStFuncTargetInAuraRange(Game(), pUnit, (eD2Skills)kTelekinesis, 1));
@@ -170,7 +170,7 @@ TEST_CASE("classsk4: Telekinesis starts only on a target within its aura range")
     // Out of reach: 25 subtiles away is the edge, 26 is beyond it (Attack's aurarangecalc is empty,
     // range 0, so any distance but 0 fails too).
     CHECK_FALSE(Sor::SrvStFuncTargetInAuraRange(Game(), pUnit, SKILL_Attack, 1));
-    D2UnitStrc * pFar = SpawnNear(pUnit, 0, 26, 0);
+    UNIT * pFar = SpawnNear(pUnit, 0, 26, 0);
     if (pFar && X(pFar) - X(pUnit) >= 26) {
         Aim(pUnit, pFar);
         CHECK_FALSE(Sor::SrvStFuncTargetInAuraRange(Game(), pUnit, (eD2Skills)kTelekinesis, 1));
@@ -192,7 +192,7 @@ TEST_CASE("classsk4: the Druid table getters read their skills.txt columns") {
     d2game_units::UnitScope tScope;
     // GetTransformGfx: a player keeps the default; a monster without a transform state too.
     CHECK(Dru::GetTransformGfx(tPlayer.Unit(), 10) == 10);
-    D2UnitStrc * pMonster = SpawnNear(tPlayer.Unit(), 0, 3, 0);
+    UNIT * pMonster = SpawnNear(tPlayer.Unit(), 0, 3, 0);
     REQUIRE(pMonster != nullptr);
     CHECK(Dru::GetTransformGfx(pMonster, 7) == 7);
     // ApplyAccumulatedStateDamage strikes the path target: none, FALSE.

@@ -27,7 +27,7 @@ void SeedStep(uint32_t & nLow, uint32_t & nHigh) {
     nHigh = (uint32_t)(v >> 32);
 }
 
-D2AiParamStrc Param(D2UnitStrc * pMon, D2UnitStrc * pTarget, int nDistance) {
+D2AiParamStrc Param(UNIT * pMon, UNIT * pTarget, int nDistance) {
     D2AiParamStrc t;
     memset(&t, 0, sizeof(t));
     t.pMonsterAiGeneral = AiOf(pMon);
@@ -45,7 +45,7 @@ TEST_CASE("units4: a far hireling walks toward its owner once, then marks the wa
     UnitScope tScope;
     Field f(0, "U4Wander");
     REQUIRE(f.Ok());
-    D2UnitStrc * p = f.Spawn(kFallen, 5, 0, 0x4801);
+    UNIT * p = f.Spawn(kFallen, 5, 0, 0x4801);
     REQUIRE(p != nullptr);
     D2AiGeneralStrc * pAi = AiOf(p);
     REQUIRE(pAi != nullptr);
@@ -69,7 +69,7 @@ TEST_CASE("units4: a wandering hireling's seed picks a short walk or clears the 
     for (uint32_t nSeed = 0x4810; nSeed < 0x4830; nSeed++) {
         CAPTURE(nSeed);
         UnitScope tEach;
-        D2UnitStrc * p = f.Spawn(kFallen, 5, 1, nSeed);
+        UNIT * p = f.Spawn(kFallen, 5, 1, nSeed);
         REQUIRE(p != nullptr);
         D2AiGeneralStrc * pAi = AiOf(p);
         REQUIRE(pAi != nullptr);

@@ -32,13 +32,13 @@ namespace ItemTbls = D2Common::DATATBLS::ItemTbls;
 
 namespace {
 
-void Stat(D2UnitStrc * pUnit, eD2UnitStat eStat, int32_t nValue, uint16_t nLayer = 0) {
+void Stat(UNIT * pUnit, eD2UnitStat eStat, int32_t nValue, uint16_t nLayer = 0) {
     SE::SetUnitStat(pUnit, eStat, nValue, nLayer);
 }
 
 // A player of this class with a stat list (and an inventory when asked) and these stats.
-D2UnitStrc * NewPlayer(int nClass, int nLevel, int nStr, int nDex, bool bInventory = false) {
-    D2UnitStrc * p = D2cNewUnit(UNIT_PLAYER, nClass, 1, bInventory ? kD2cInventory : 0);
+UNIT * NewPlayer(int nClass, int nLevel, int nStr, int nDex, bool bInventory = false) {
+    UNIT * p = D2cNewUnit(UNIT_PLAYER, nClass, 1, bInventory ? kD2cInventory : 0);
     Stat(p, UNITSTAT_level, nLevel);
     Stat(p, UNITSTAT_strength, nStr);
     Stat(p, UNITSTAT_dexterity, nDex);
@@ -47,7 +47,7 @@ D2UnitStrc * NewPlayer(int nClass, int nLevel, int nStr, int nDex, bool bInvento
 
 // Socket pChild into pItem, as D2Game's socketing does it (ItemMode.cpp): the container gets an
 // inventory of its own and the child is put in it.
-void Socket(D2UnitStrc * pItem, D2UnitStrc * pChild) {
+void Socket(UNIT * pItem, UNIT * pChild) {
     if (!pItem->pInventory) {
         REQUIRE(Inv::CreatePlayerInventory(nullptr, pItem) != nullptr);
     }
@@ -115,13 +115,13 @@ const D2NpcTxt * Charsi() {
     return p;
 }
 
-int32_t Price(D2UnitStrc * pPlayer, D2UnitStrc * pItem, int nType, Quests & q, int nDifficulty = 0) {
+int32_t Price(UNIT * pPlayer, UNIT * pItem, int nType, Quests & q, int nDifficulty = 0) {
     return CItems::CalcTransactionCost(pPlayer, pItem, nDifficulty, &q.tBuf, kCharsi, nType);
 }
 
 // Counts CalcRepairAllCost's per-item callbacks.
 int gnRepairCalls = 0;
-void __fastcall RepairCb(::SGAMEDATA *, D2UnitStrc *, D2UnitStrc *) {
+void __fastcall RepairCb(::SGAMEDATA *, UNIT *, UNIT *) {
     ++gnRepairCalls;
 }
 
@@ -131,8 +131,8 @@ TEST_CASE("d2common: required level of a normal item is its levelreq plus item_l
     ENGINE_TEST_REQUIRE_DATA();
     // CalcRequiredLevel (00170f69): a normal item takes items.txt levelreq (armor.txt War Hat 22,
     // weapons.txt Hand Axe 0) and adds the item_levelreq stat; the result is never negative.
-    D2UnitStrc * pHat = D2cNewItemOfCode("xap");
-    D2UnitStrc * pAxe = D2cNewItemOfCode("hax");
+    UNIT * pHat = D2cNewItemOfCode("xap");
+    UNIT * pAxe = D2cNewItemOfCode("hax");
     CHECK(CItems::GetRequiredLevel(pHat, nullptr) == 22u);
     CHECK(CItems::GetRequiredLevel(pAxe, nullptr) == 0u);
     Stat(pHat, UNITSTAT_item_levelreq, 5);
@@ -158,7 +158,7 @@ TEST_CASE("d2common: required level of a magic item is the highest affix levelre
     REQUIRE(nSturdy < nHealth);
     REQUIRE(nHealth < nStrong);
 
-    D2UnitStrc * pCap = D2cNewItemOfCode("cap", QUALITY_MAGIC);   // levelreq 0
+    UNIT * pCap = D2cNewItemOfCode("cap", QUALITY_MAGIC);   // levelreq 0
     CItems::SetMagixPrefix(pCap, (int16_t)AffixIndex(pSturdy), 0);
     CHECK((int)CItems::GetRequiredLevel(pCap, nullptr) == nSturdy);
     CItems::SetMagicSuffix(pCap, (int16_t)AffixIndex(pHealth), 0);
@@ -196,9 +196,9 @@ TEST_CASE("d2common: a class-specific affix asks its classlevelreq only of that 
     REQUIRE(pAffix != nullptr);
     const int nClass = pAffix->class_;
     const int nOther = (nClass + 1) % 7;
-    D2UnitStrc * pOwner = NewPlayer(nClass, 1, 1, 1);
-    D2UnitStrc * pStranger = NewPlayer(nOther, 1, 1, 1);
-    D2UnitStrc * pItem = D2cNewItemOfCode("hax", QUALITY_MAGIC);
+    UNIT * pOwner = NewPlayer(nClass, 1, 1, 1);
+    UNIT * pStranger = NewPlayer(nOther, 1, 1, 1);
+    UNIT * pItem = D2cNewItemOfCode("hax", QUALITY_MAGIC);
     CItems::SetAutoMagic(pItem, (int16_t)AffixIndex(pAffix));   // any affix row may sit here
     CHECK((int)CItems::GetRequiredLevel(pItem, pOwner) == pAffix->classlevelreq);
     CHECK((int)CItems::GetRequiredLevel(pItem, pStranger) == pAffix->levelreq);
@@ -214,7 +214,7 @@ TEST_CASE("d2common: a crafted item adds 10 plus 3 per affix, capped one below t
     const D2MagicAffixTxt * pHealth = FindSuffix([](const D2MagicAffixTxt & r) { return strcmp(r.name, "of Health") == 0; });
     REQUIRE(pSturdy != nullptr);
     REQUIRE(pHealth != nullptr);
-    D2UnitStrc * pItem = D2cNewItemOfCode("hax", QUALITY_CRAFTED);
+    UNIT * pItem = D2cNewItemOfCode("hax", QUALITY_CRAFTED);
     CHECK(CItems::GetRequiredLevel(pItem, nullptr) == 10u);   // no affixes: the base 10
     CItems::SetMagixPrefix(pItem, (int16_t)AffixIndex(pSturdy), 0);
     CHECK((int)CItems::GetRequiredLevel(pItem, nullptr) == pSturdy->levelreq + 13);
@@ -253,11 +253,11 @@ TEST_CASE("d2common: unique and set items take the lvl req of their row") {
     REQUIRE(nUniqueReq > 0);
     REQUIRE(nSetReq > 0);
 
-    D2UnitStrc * pGnasher = D2cNewItemOfClass(ItemTbls::ItemsConvertItemCodeToItemClassId(pUnique->dwItemCode), QUALITY_UNIQUE);
+    UNIT * pGnasher = D2cNewItemOfClass(ItemTbls::ItemsConvertItemCodeToItemClassId(pUnique->dwItemCode), QUALITY_UNIQUE);
     CItems::SetItemDataFileIndex(pGnasher, 0);
     CHECK((int)CItems::GetRequiredLevel(pGnasher, nullptr) == nUniqueReq);
     // With a classic owner and a classic (version 0) item the row is not read.
-    D2UnitStrc * pClassic = NewPlayer(0, 1, 1, 1);
+    UNIT * pClassic = NewPlayer(0, 1, 1, 1);
     const int nBase = (uint8_t)ItemTbls::ItemsGetLine(pGnasher->nClassId)->bLevelReq;
     CHECK((int)CItems::GetRequiredLevel(pGnasher, pClassic) == nBase);
     CItems::SetItemDataItemVersion(pGnasher, 1);
@@ -266,7 +266,7 @@ TEST_CASE("d2common: unique and set items take the lvl req of their row") {
     CItems::SetItemDataFileIndex(pGnasher, (DWORD)-1);
     CHECK((int)CItems::GetRequiredLevel(pGnasher, nullptr) == nBase);
 
-    D2UnitStrc * pWard = D2cNewItemOfClass(ItemTbls::ItemsConvertItemCodeToItemClassId(pSet->dwItemCode), QUALITY_SET);
+    UNIT * pWard = D2cNewItemOfClass(ItemTbls::ItemsConvertItemCodeToItemClassId(pSet->dwItemCode), QUALITY_SET);
     CItems::SetItemDataFileIndex(pWard, 0);
     CHECK((int)CItems::GetRequiredLevel(pWard, nullptr) == nSetReq);
     // GetSetItemsLine / GetTxtSetItemsSetIndex read the same row for a set item only.
@@ -287,9 +287,9 @@ TEST_CASE("d2common: required level counts socketed items and the skills an item
     ENGINE_TEST_REQUIRE_DATA();
     // misc.txt El Rune levelreq 11, Tir Rune 13 (1.13c runes); a socketed item's own requirement
     // raises its container's.
-    D2UnitStrc * pAxe = D2cNewItemOfCode("hax");
-    D2UnitStrc * pEl = D2cNewItemOfCode("r01");
-    D2UnitStrc * pTir = D2cNewItemOfCode("r03");
+    UNIT * pAxe = D2cNewItemOfCode("hax");
+    UNIT * pEl = D2cNewItemOfCode("r01");
+    UNIT * pTir = D2cNewItemOfCode("r03");
     Socket(pAxe, pEl);
     CHECK(CItems::GetRequiredLevel(pAxe, nullptr) == 11u);
     Socket(pAxe, pTir);
@@ -301,14 +301,14 @@ TEST_CASE("d2common: required level counts socketed items and the skills an item
     const int nBlizzard = SkillTxt(59)->reqlevel;
     const int nSorc = SkillTxt(36)->charclass;
     REQUIRE(nBlizzard > 13);
-    D2UnitStrc * pWand = D2cNewItemOfCode("wnd");
+    UNIT * pWand = D2cNewItemOfCode("wnd");
     CHECK(CItems::GetRequiredLevel(pWand, nullptr) == 0u);
     Stat(pWand, UNITSTAT_item_singleskill, 1, 59);
     CHECK((int)CItems::GetRequiredLevel(pWand, nullptr) == nBlizzard);
     Stat(pWand, UNITSTAT_item_singleskill, 0, 59);
     Stat(pWand, UNITSTAT_item_nonclassskill, 1, 36);
-    D2UnitStrc * pSorc = NewPlayer(nSorc, 1, 1, 1);
-    D2UnitStrc * pAma = NewPlayer(nSorc == 0 ? 1 : 0, 1, 1, 1);
+    UNIT * pSorc = NewPlayer(nSorc, 1, 1, 1);
+    UNIT * pAma = NewPlayer(nSorc == 0 ? 1 : 0, 1, 1, 1);
     CHECK((int)CItems::GetRequiredLevel(pWand, pSorc) == nBolt);
     CHECK((int)CItems::GetRequiredLevel(pWand, pAma) == nBolt + 6);
     CHECK((int)CItems::GetRequiredLevel(pWand, nullptr) == nBolt + 6);
@@ -327,9 +327,9 @@ TEST_CASE("d2common: equip requirements check strength, dexterity, level and cla
     // takes off, item_req_percent, a strength or dexterity of 0 failing, and the identified flag.
     const int nReqStr = D2cItemTxt("bsd")->nReqStr;
     REQUIRE(nReqStr > 10);
-    D2UnitStrc * pSword = D2cNewItemOfCode("bsd");
+    UNIT * pSword = D2cNewItemOfCode("bsd");
     D2cItemFlag(pSword, ITEMFLAG_IDENTIFIED);
-    D2UnitStrc * pPlayer = NewPlayer(0, 30, nReqStr, 10);
+    UNIT * pPlayer = NewPlayer(0, 30, nReqStr, 10);
     int nStr = -1;
     int nDex = -1;
     int nLvl = -1;
@@ -368,7 +368,7 @@ TEST_CASE("d2common: equip requirements check strength, dexterity, level and cla
     D2cItemFlag(pSword, ITEMFLAG_IDENTIFIED);
 
     // Level: War Hat levelreq 22.
-    D2UnitStrc * pHat = D2cNewItemOfCode("xap");
+    UNIT * pHat = D2cNewItemOfCode("xap");
     D2cItemFlag(pHat, ITEMFLAG_IDENTIFIED);
     Stat(pPlayer, UNITSTAT_level, 21);
     CHECK(CItems::CheckEquipRequirements(pHat, pPlayer, 0, nullptr, nullptr, &nLvl) == 0);
@@ -378,14 +378,14 @@ TEST_CASE("d2common: equip requirements check strength, dexterity, level and cla
     CHECK(nLvl == 1);
 
     // Class: a Katar (h2h, itemtypes class ass) only for an Assassin (6).
-    D2UnitStrc * pKatar = D2cNewItemOfCode("ktr");
+    UNIT * pKatar = D2cNewItemOfCode("ktr");
     D2cItemFlag(pKatar, ITEMFLAG_IDENTIFIED);
-    D2UnitStrc * pAssassin = NewPlayer(6, 30, 100, 100);
+    UNIT * pAssassin = NewPlayer(6, 30, 100, 100);
     CHECK(CItems::CheckEquipRequirements(pKatar, pPlayer, 0, nullptr, nullptr, nullptr) == 0);
     CHECK(CItems::CheckEquipRequirements(pKatar, pAssassin, 0, nullptr, nullptr, nullptr) == 1);
 
     // A book needs charges: misc.txt tbk.
-    D2UnitStrc * pBook = D2cNewItemOfCode("tbk");
+    UNIT * pBook = D2cNewItemOfCode("tbk");
     D2cItemFlag(pBook, ITEMFLAG_IDENTIFIED);
     CHECK(CItems::CheckEquipRequirements(pBook, pPlayer, 0, nullptr, nullptr, nullptr) == 0);
     Stat(pBook, UNITSTAT_quantity, 5);
@@ -407,8 +407,8 @@ TEST_CASE("d2common: equip requirements check strength, dexterity, level and cla
 
 TEST_CASE("d2common: an active charm is an intact charm in the backpack its owner can use") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * pPlayer = NewPlayer(0, 99, 10, 10);
-    D2UnitStrc * pCharm = D2cNewItemOfCode("cm1");
+    UNIT * pPlayer = NewPlayer(0, 99, 10, 10);
+    UNIT * pCharm = D2cNewItemOfCode("cm1");
     D2cItemFlag(pCharm, ITEMFLAG_IDENTIFIED);
     CItems::SetItemDataPage(pCharm, INVPAGE_INVENTORY);
     CHECK(CItems::IsActiveCharm(pCharm, pPlayer) == 1u);
@@ -420,7 +420,7 @@ TEST_CASE("d2common: an active charm is an intact charm in the backpack its owne
     D2cItemFlag(pCharm, ITEMFLAG_DISABLED, false);
     D2cItemFlag(pCharm, ITEMFLAG_IDENTIFIED, false);
     CHECK(CItems::IsActiveCharm(pCharm, pPlayer) == 0u);
-    D2UnitStrc * pRing = D2cNewItemOfCode("rin");
+    UNIT * pRing = D2cNewItemOfCode("rin");
     D2cItemFlag(pRing, ITEMFLAG_IDENTIFIED);
     CHECK(CItems::IsActiveCharm(pRing, pPlayer) == 0u);
     CHECK(CItems::IsActiveCharm(nullptr, pPlayer) == 0u);
@@ -438,8 +438,8 @@ TEST_CASE("d2common: npc prices of a plain item follow the npc.txt multipliers")
     REQUIRE(nCost > 0);
     REQUIRE(nCost < 0x10000);
     Quests q;
-    D2UnitStrc * pPlayer = NewPlayer(0, 10, 10, 10);
-    D2UnitStrc * pAxe = D2cNewItemOfCode("hax");
+    UNIT * pPlayer = NewPlayer(0, 10, 10, 10);
+    UNIT * pAxe = D2cNewItemOfCode("hax");
     const int nSell = Mul1024(pNpc->sellMult, nCost);
     const int nBuy = Mul1024(pNpc->buyMult, nCost);
     CHECK(Price(pPlayer, pAxe, kTypeSell, q) == (nSell < 1 ? 1 : nSell));
@@ -492,8 +492,8 @@ TEST_CASE("d2common: repair price scales with missing durability") {
     const D2NpcTxt * pNpc = Charsi();
     const int nCost = D2cItemTxt("hax")->dwCost;
     Quests q;
-    D2UnitStrc * pPlayer = NewPlayer(0, 10, 10, 10);
-    D2UnitStrc * pAxe = D2cNewItemOfCode("hax");
+    UNIT * pPlayer = NewPlayer(0, 10, 10, 10);
+    UNIT * pAxe = D2cNewItemOfCode("hax");
     Stat(pAxe, UNITSTAT_maxdurability, 28);
     Stat(pAxe, UNITSTAT_durability, 14);
     CHECK(Price(pPlayer, pAxe, kTypeRepair, q) == 0);   // unidentified: CanBeRepaired fails
@@ -515,7 +515,7 @@ TEST_CASE("d2common: repair price scales with missing durability") {
     CHECK(Price(pPlayer, pAxe, kTypeRepair, q) == 1);
 
     // CalcRepairAllCost (00175623) sums type-3 prices of the worn items that need it.
-    D2UnitStrc * pOwner = NewPlayer(0, 10, 10, 10, true);
+    UNIT * pOwner = NewPlayer(0, 10, 10, 10, true);
     Stat(pAxe, UNITSTAT_durability, 14);
     D2cWear(pOwner, pAxe, BODYLOC_R_ARM);
     gnRepairCalls = 0;
@@ -579,11 +579,11 @@ TEST_CASE("d2common: gamble price weighs the base, exceptional and elite costs b
     };
 
     Quests q;
-    D2UnitStrc * pItem = D2cNewItemOfCode("hax");
+    UNIT * pItem = D2cNewItemOfCode("hax");
     CItems::SetItemDataItemVersion(pItem, 1);
     const int aLevels[] = {1, 5, 12, 30};
     for (int i = 0; i < (int)_countof(aLevels); ++i) {
-        D2UnitStrc * pPlayer = NewPlayer(0, aLevels[i], 10, 10);
+        UNIT * pPlayer = NewPlayer(0, aLevels[i], 10, 10);
         const int32_t nWant = Expect::Of(aLevels[i], nAxeCost, nAxeLevel, nMinStack, nMaxStack, nUberLevel, nUberCost,
                                          nUltraLevel, nUltraCost);
         CHECK(Price(pPlayer, pItem, kTypeGamble, q) == nWant);
@@ -595,8 +595,8 @@ TEST_CASE("d2common: gamble price weighs the base, exceptional and elite costs b
         D2cFreeUnit(pPlayer);
     }
     // A level-1 player pays the same as a level-5 one.
-    D2UnitStrc * pOne = NewPlayer(0, 1, 10, 10);
-    D2UnitStrc * pFive = NewPlayer(0, 5, 10, 10);
+    UNIT * pOne = NewPlayer(0, 1, 10, 10);
+    UNIT * pFive = NewPlayer(0, 5, 10, 10);
     const int32_t nOne = Price(pOne, pItem, kTypeGamble, q);
     CHECK(nOne > 0);
 
@@ -604,8 +604,8 @@ TEST_CASE("d2common: gamble price weighs the base, exceptional and elite costs b
     CItems::SetItemDataItemVersion(pItem, 0);
     const int nAxeGamble = pAxe->dwGambleCost;
     CHECK(Price(pOne, pItem, kTypeGamble, q) == nAxeGamble);
-    D2UnitStrc * pRing = D2cNewItemOfCode("rin");
-    D2UnitStrc * pAmulet = D2cNewItemOfCode("amu");
+    UNIT * pRing = D2cNewItemOfCode("rin");
+    UNIT * pAmulet = D2cNewItemOfCode("amu");
     CItems::SetItemDataItemVersion(pRing, 1);
     CItems::SetItemDataItemVersion(pAmulet, 1);
     const int nRingGamble = D2cItemTxt("rin")->dwGambleCost;
@@ -623,7 +623,7 @@ TEST_CASE("d2common: gamble price weighs the base, exceptional and elite costs b
 namespace {
 
 // A stat list with one bonus stat attached to the item, as a magic property is.
-void Bonus(D2UnitStrc * pItem, eD2UnitStat eStat, int32_t nValue, uint16_t nLayer = 0) {
+void Bonus(UNIT * pItem, eD2UnitStat eStat, int32_t nValue, uint16_t nLayer = 0) {
     D2StatListExStrc * pList = (D2StatListExStrc *)SE::AllocStatList(nullptr, 0, 0, UNIT_ITEM, 1);
     SE::SetStatValue(pList, eStat, nValue, nLayer);
     SE::AttachStatListToUnit(pItem, pList, 1);
@@ -665,8 +665,8 @@ TEST_CASE("d2common: affixes and bonus stats raise the price of an identified it
     REQUIRE(pS1 != nullptr);
 
     Quests q;
-    D2UnitStrc * pPlayer = NewPlayer(0, 10, 10, 10);
-    D2UnitStrc * pAxe = D2cNewItemOfCode("hax", QUALITY_MAGIC);
+    UNIT * pPlayer = NewPlayer(0, 10, 10, 10);
+    UNIT * pAxe = D2cNewItemOfCode("hax", QUALITY_MAGIC);
     CItems::SetMagixPrefix(pAxe, (int16_t)AffixIndex(pP1), 0);
     CItems::SetMagicSuffix(pAxe, (int16_t)AffixIndex(pS1), 0);
     CItems::SetMagixPrefix(pAxe, (int16_t)AffixIndex(pP2), 1);   // a magic item reads slot 0 only
@@ -718,9 +718,9 @@ TEST_CASE("d2common: unique and set prices take their row's cost mult and add") 
     const int32_t nSMul = pSet->costMult;
     const int32_t nSAdd = pSet->costAdd;
     Quests q;
-    D2UnitStrc * pPlayer = NewPlayer(0, 10, 10, 10);
+    UNIT * pPlayer = NewPlayer(0, 10, 10, 10);
 
-    D2UnitStrc * pGnasher = D2cNewItemOfClass(ItemTbls::ItemsConvertItemCodeToItemClassId(pUnique->dwItemCode), QUALITY_UNIQUE);
+    UNIT * pGnasher = D2cNewItemOfClass(ItemTbls::ItemsConvertItemCodeToItemClassId(pUnique->dwItemCode), QUALITY_UNIQUE);
     const int nUCost = ItemTbls::ItemsGetLine(pGnasher->nClassId)->dwCost;
     CItems::SetItemDataFileIndex(pGnasher, 0);
     D2cItemFlag(pGnasher, ITEMFLAG_IDENTIFIED);
@@ -732,7 +732,7 @@ TEST_CASE("d2common: unique and set prices take their row's cost mult and add") 
     CHECK(Price(pPlayer, pGnasher, kTypeBuy, q) == ExpectBuy(pNpc, nU / 4));
 
     // Armor is priced by its defence: cost * armorclass / maxac. At maxac, the plain cost.
-    D2UnitStrc * pWard = D2cNewItemOfClass(ItemTbls::ItemsConvertItemCodeToItemClassId(pSet->dwItemCode), QUALITY_SET);
+    UNIT * pWard = D2cNewItemOfClass(ItemTbls::ItemsConvertItemCodeToItemClassId(pSet->dwItemCode), QUALITY_SET);
     const D2ItemsTxt * pWardTxt = ItemTbls::ItemsGetLine(pWard->nClassId);
     const int nWCost = pWardTxt->dwCost;
     const int nMaxAc = pWardTxt->dwMaxAc;
@@ -756,7 +756,7 @@ TEST_CASE("d2common: books, quivers and stacks are priced by their charges and q
     ENGINE_TEST_REQUIRE_DATA();
     const D2NpcTxt * pNpc = Charsi();
     Quests q;
-    D2UnitStrc * pPlayer = NewPlayer(0, 10, 10, 10);
+    UNIT * pPlayer = NewPlayer(0, 10, 10, 10);
 
     // A book: books.txt costpercharge * quantity + cost (its row is the book's suffix slot 0),
     // not multiplied by the quantity again.
@@ -764,20 +764,20 @@ TEST_CASE("d2common: books, quivers and stacks are priced by their charges and q
     REQUIRE(pBooks != nullptr);
     const int nPerCharge = pBooks->costpercharge;
     const int nBookCost = D2cItemTxt("tbk")->dwCost;
-    D2UnitStrc * pBook = D2cNewItemOfCode("tbk");
+    UNIT * pBook = D2cNewItemOfCode("tbk");
     Stat(pBook, UNITSTAT_quantity, 5);
     CHECK(Price(pPlayer, pBook, kTypeSell, q) == ExpectSell(pNpc, nPerCharge * 5 + nBookCost));
 
     // A quiver: cost * quantity / 1024.
     const int nQuiverCost = D2cItemTxt("aqv")->dwCost;
-    D2UnitStrc * pQuiver = D2cNewItemOfCode("aqv");
+    UNIT * pQuiver = D2cNewItemOfCode("aqv");
     Stat(pQuiver, UNITSTAT_quantity, 350);
     const int32_t nQ = nQuiverCost * 350 / 1024;
     CHECK(Price(pPlayer, pQuiver, kTypeSell, q) == ExpectSell(pNpc, nQ));
 
     // Throwing knives: the unit price times the quantity.
     const int nKnifeCost = D2cItemTxt("tkf")->dwCost;
-    D2UnitStrc * pKnives = D2cNewItemOfCode("tkf");
+    UNIT * pKnives = D2cNewItemOfCode("tkf");
     Stat(pKnives, UNITSTAT_quantity, 20);
     CHECK(Price(pPlayer, pKnives, kTypeSell, q) == Mul1024(pNpc->sellMult, nKnifeCost) * 20);
 
@@ -789,7 +789,7 @@ TEST_CASE("d2common: books, quivers and stacks are priced by their charges and q
 
 TEST_CASE("d2common: the spell icon of a book comes from books.txt, of anything else items.txt") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * pBook = D2cNewItemOfCode("tbk");
+    UNIT * pBook = D2cNewItemOfCode("tbk");
     const int nIcon0 = (uint8_t)ItemTbls::BooksGetLine(0)->spellicon;
     const int nIcon1 = (uint8_t)ItemTbls::BooksGetLine(1)->spellicon;
     REQUIRE(nIcon0 != nIcon1);
@@ -798,7 +798,7 @@ TEST_CASE("d2common: the spell icon of a book comes from books.txt, of anything 
     CHECK(CItems::GetSpellIcon(pBook) == nIcon1);
     CItems::SetMagicSuffix(pBook, 100, 0);   // no books.txt row
     CHECK(CItems::GetSpellIcon(pBook) == -1);
-    D2UnitStrc * pPotion = D2cNewItemOfCode("hp1");
+    UNIT * pPotion = D2cNewItemOfCode("hp1");
     const int nPotionIcon = (uint8_t)D2cItemTxt("hp1")->bSpellIcon;
     CHECK(CItems::GetSpellIcon(pPotion) == nPotionIcon);
     D2cFreeItem(pPotion);
@@ -823,11 +823,11 @@ TEST_CASE("d2common: a runeword is found from the runes socketed in order") {
     REQUIRE(nRune1 == D2cItemClassOf("r03"));
     REQUIRE(nRune2 == D2cItemClassOf("r01"));
 
-    D2UnitStrc * pAxe = D2cNewItemOfCode("hax");
+    UNIT * pAxe = D2cNewItemOfCode("hax");
     Stat(pAxe, UNITSTAT_item_numsockets, 2);
     CHECK(CItems::CalcRunewordByItem(pAxe) == nullptr);   // nothing socketed
-    D2UnitStrc * pTir = D2cNewItemOfCode("r03");   // Tir
-    D2UnitStrc * pEl = D2cNewItemOfCode("r01");   // El
+    UNIT * pTir = D2cNewItemOfCode("r03");   // Tir
+    UNIT * pEl = D2cNewItemOfCode("r01");   // El
     Socket(pAxe, pTir);
     CHECK(CItems::CalcRunewordByItem(pAxe) == nullptr);   // one of two
     Socket(pAxe, pEl);
@@ -839,10 +839,10 @@ TEST_CASE("d2common: a runeword is found from the runes socketed in order") {
     CHECK(CItems::CalcRunewordByItem(pAxe) == nullptr);
 
     // The same runes in a bow (not a sword, axe or mace): no Steel.
-    D2UnitStrc * pBow = D2cNewItemOfCode("sbw");
+    UNIT * pBow = D2cNewItemOfCode("sbw");
     Stat(pBow, UNITSTAT_item_numsockets, 2);
-    D2UnitStrc * pTir2 = D2cNewItemOfCode("r03");
-    D2UnitStrc * pEl2 = D2cNewItemOfCode("r01");
+    UNIT * pTir2 = D2cNewItemOfCode("r03");
+    UNIT * pEl2 = D2cNewItemOfCode("r01");
     Socket(pBow, pTir2);
     Socket(pBow, pEl2);
     CHECK(CItems::CalcRunewordByItem(pBow) != (const D2RuneTableStrc *)pSteel);
@@ -873,9 +873,9 @@ TEST_CASE("d2common: the set mask has a bit per worn item of the same set") {
     const int nBit1 = pFirst[nOther].setIndex;
     REQUIRE(nBit0 != nBit1);
 
-    D2UnitStrc * pPlayer = NewPlayer(0, 10, 10, 10, true);
-    D2UnitStrc * pA = D2cNewItemOfClass(ItemTbls::ItemsConvertItemCodeToItemClassId(pFirst[0].dwItemCode), QUALITY_SET);
-    D2UnitStrc * pB = D2cNewItemOfClass(ItemTbls::ItemsConvertItemCodeToItemClassId(pFirst[nOther].dwItemCode), QUALITY_SET);
+    UNIT * pPlayer = NewPlayer(0, 10, 10, 10, true);
+    UNIT * pA = D2cNewItemOfClass(ItemTbls::ItemsConvertItemCodeToItemClassId(pFirst[0].dwItemCode), QUALITY_SET);
+    UNIT * pB = D2cNewItemOfClass(ItemTbls::ItemsConvertItemCodeToItemClassId(pFirst[nOther].dwItemCode), QUALITY_SET);
     CItems::SetItemDataFileIndex(pA, 0);
     CItems::SetItemDataFileIndex(pB, (DWORD)nOther);
     CHECK(CItems::GetEquippedSetItemsMask(pPlayer, pA, 1) == 0u);   // nothing worn yet
@@ -893,7 +893,7 @@ TEST_CASE("d2common: the set mask has a bit per worn item of the same set") {
     CItems::SetItemQuality(pB, QUALITY_UNIQUE);
     CHECK(CItems::GetEquippedSetItemsMask(pPlayer, pB, 1) == 0u);
     CHECK(CItems::GetEquippedSetItemsMask(pPlayer, pA, 1) == (1u << nBit0));
-    D2UnitStrc * pBare = NewPlayer(0, 10, 10, 10);
+    UNIT * pBare = NewPlayer(0, 10, 10, 10);
     CHECK(CItems::GetEquippedSetItemsMask(pBare, pA, 1) == 0u);
     CHECK(CItems::GetEquippedSetItemsMask(nullptr, pA, 1) == 0u);
 

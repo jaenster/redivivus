@@ -25,14 +25,14 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2QuestDataA1Q3Strc) == 0xa4, "D2_N
 
 #ifndef RECON_FPTD_fpExecuteOnUnitFunction
 #define RECON_FPTD_fpExecuteOnUnitFunction
-typedef BOOL (__fastcall *fpExecuteOnUnitFunction)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg);
+typedef BOOL (__fastcall *fpExecuteOnUnitFunction)(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg);
 #endif
 
 namespace D2Game::Quests::QUESTS::A1Q3 {
 
 // NpcGossipHandler (A1Q3 "Tools of the Trade") — gossip/announce callback bound via SetStateAndBroadcast. Decides whether to push a quest-update (msg=3) to the player. Suppresses the update unless the quest is finishing right now: only sends if (Completed OR FinishedInPreviousGame) AND NOT JustCompleted AND NOT CannotCompleteQuestInGame. State transitions: none (read-only; emits SendQuestUpdateToPlayer).
 // 1.14d mac: 00219349
-BOOL __fastcall NpcGossipHandler(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall NpcGossipHandler(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_ToolsOfTheTrade, QUESTSTATE_Completed);
@@ -52,7 +52,7 @@ BOOL __fastcall NpcGossipHandler(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void *
 
 // SyncQuestProgress (A1Q3) — per-unit iterator callback (IteratePlayerOrMonsterUnits) that mirrors the shared quest's nStateFlag into each player's quest record. If quest not yet Completed and reward not yet awaiting: read QuestData.nStateFlag and persist it as a record bit. Transitions: nStateFlag==2 -> SetQuestState Step0x02; nStateFlag==3 or 4 -> SetQuestState Step0x03.
 // 1.14d mac: 0021929e
-BOOL __fastcall SyncQuestProgress(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall SyncQuestProgress(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pQuestData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pQuestData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestDone = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_ToolsOfTheTrade, QUESTSTATE_Completed);
@@ -207,7 +207,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
       return;
     }
 
-    D2UnitStrc* pCompletedCheck = ITEMS::Items::Drop::HasQuestItem(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x206d6468);
+    ::UNIT* pCompletedCheck = ITEMS::Items::Drop::HasQuestItem(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x206d6468);
     if (pCompletedCheck) {
       nPlayerLevel2 = D2Common::Stats::StatsEx::GetUnitStat(pQuestArgs->pPlayer, UNITSTAT_level, 0);
       if (nPlayerLevel2 >= 8) {
@@ -235,7 +235,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
 // DeactivateToolsOfTrade (A1Q3) — finalizes/closes out the quest for a player. Unconditionally SetQuestState Completed and UnsetQuestState RewardAwaits. If the quest was NOT already FinishedInPreviousGame, deactivate the shared quest object (bIsActive=false) and debug-log "deactivated tools of trade". State transitions: -> Completed, clears RewardAwaits.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q3.cpp
 // 1.14d mac: 00218fbe
-void __fastcall DeactivateToolsOfTrade(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall DeactivateToolsOfTrade(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     /* SetQuestState(Completed=0) — finalize quest as done */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_ToolsOfTheTrade, QUESTSTATE_Completed);
@@ -318,7 +318,7 @@ static bool __stdcall MallusHandler(D2QuestDataStrc * pQuestData) {
       return true;
     }
 
-    D2UnitStrc* pUnit = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_OBJECT, pA1Q3Data->nMalusGUID);
+    ::UNIT* pUnit = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_OBJECT, pA1Q3Data->nMalusGUID);
     if (pUnit && UnitGetClass(pUnit) == 0x6c) {
       D2Common::Units::ChangeAnimMode(pUnit, 0);
       return true;
@@ -353,7 +353,7 @@ static inline void SetMalusInHandState(D2QuestDataStrc * pQuestData) {
 // Q03_Callback_14 (A1Q3) — item-pickup hook (handler slot 0xe). When the player picks up the Horadric Malus ('hdm ') and the quest is in-progress (nStateFlag != 5): increment nQuestItemCount; if count>0 and bMalusTaken and nMalusMode==2, set nStateFlagPrev=2 (arm the "Malus in hand" sub-state). No quest-record writes.
 // 1.14d mac: 002199b1
 void __fastcall PlayerJoinedGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    D2UnitStrc* pQuestItem = ITEMS::Items::Drop::HasQuestItem(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x206d6468);
+    ::UNIT* pQuestItem = ITEMS::Items::Drop::HasQuestItem(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x206d6468);
     if (!(pQuestItem && pQuestData->bIsNotIntroduction != '\0' && pQuestData->nStateFlag != 5)) {
       return;
     }
@@ -421,7 +421,7 @@ BOOL __fastcall OperateFuncUseMalus(D2ObjectOperateFnArg * pOperation) {
       return 0;
     }
 
-    D2UnitStrc* pTemp = pOperation->sArg.pVictim;
+    ::UNIT* pTemp = pOperation->sArg.pVictim;
     if (!pTemp) {
       ePlayerAnimMode = eD2ObjectAnimMode_ns::Neutral;
     } else {
@@ -486,9 +486,9 @@ BOOL __fastcall OperateFuncUseMalus(D2ObjectOperateFnArg * pOperation) {
 
 // ActiveFilter (A1Q3) — predicate: is the quest "active" (shows quest log / NPC has dialog) for this player+Charsi? Returns false if target isn't Charsi (0x9a) or quest is Completed. Returns true if quest started (nStateFlag!=0) and reward not yet awaiting. Otherwise true only if player is level >=8 AND carries the Horadric Malus ('hdm '). Read-only.
 // 1.14d mac: 002193f6
-bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
+bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, ::UNIT * pUnitEx) {
     int32_t nPlayerLevel;
-    D2UnitStrc* pMalusItem;
+    ::UNIT* pMalusItem;
     /* If target is Charsi */ if (nTargetClassId == 0x9a) {
       BOOL bResult;
       /* GetQuestState(Completed=0) — inactive if done */ /* If quest is completed: inactive */ bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_ToolsOfTheTrade, QUESTSTATE_Completed);
@@ -517,8 +517,8 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassI
 
 // CheckPlayerHasMalus (A1Q3) — party-iteration callback. If this player carries the Horadric Malus ('hdm '), set the shared A1Q3 flag bPartyHasMalus=1 (used by sCheckPartyHasMalus to test whether anyone in the party holds the Malus). No quest-record writes.
 // 1.14d mac: 002194a0
-void __fastcall CheckPlayerHasMalus(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2UnitStrc* pMalusItem = ITEMS::Items::Drop::HasQuestItem(pGame, pUnit, 0x206d6468);
+void __fastcall CheckPlayerHasMalus(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
+    ::UNIT* pMalusItem = ITEMS::Items::Drop::HasQuestItem(pGame, pUnit, 0x206d6468);
     if (!pMalusItem) {
       return;
     }
@@ -532,8 +532,8 @@ void __fastcall CheckPlayerHasMalus(::SGAMEDATA * pGame, D2UnitStrc * pUnit, voi
 }
 
 // sCheckPartyHasMalus (A1Q3) — returns whether the player (or anyone in their party) holds the Horadric Malus. Fast path: true if the player carries it. Else if not partied, false. Otherwise clears bPartyHasMalus and runs CheckPlayerHasMalus over all party members, returning bPartyHasMalus. Read-only on record.
-static BOOL sCheckPartyHasMalus(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnitStrc) {
-    D2UnitStrc* pMalusItem = ITEMS::Items::Drop::HasQuestItem(UNIT::SUnit::GetGamePointer(pUnitStrc), pUnitStrc, 0x206d6468);
+static BOOL sCheckPartyHasMalus(D2QuestDataStrc * pQuestData, ::UNIT * pUnitStrc) {
+    ::UNIT* pMalusItem = ITEMS::Items::Drop::HasQuestItem(UNIT::SUnit::GetGamePointer(pUnitStrc), pUnitStrc, 0x206d6468);
     if (pMalusItem) {
       return 1;
     }
@@ -551,7 +551,7 @@ static BOOL sCheckPartyHasMalus(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit
 
 // StatusFilter (A1Q3) — computes the quest-log/journal display status code (*nUnknown) for this player. If RewardAwaits bit set -> code 0x0a. Else if nobody in party holds the Malus: in-introduction branch maps record state to a code — JustCompleted -> 0x10a (if RewardAwaits) else 0xd; CannotCompleteQuestInGame -> 0x0c; nStateFlag<5 -> nStateFlagPrev; else (flag>=5) if record JustCompleted, code = 0x04 + (level>=8 ? 8 : 0). If someone holds the Malus and quest not Completed -> code 0x02. Read-only on record.
 // 1.14d mac: 002194e9
-bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
+bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
     int32_t nCompletionState;
     *pbyStatusCode = '\0';
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_ToolsOfTheTrade, QUESTSTATE_RewardAwaits);
@@ -631,7 +631,7 @@ bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
 // A1Q3 Tools of the Trade, state-0xd (load/join reconcile) handler. If the player carries the Malus (item 0x206d6468), increments nQuestItemCount and sets bSequenceReady. Then, if quest is not Completed and not FinishedInPreviousGame, restores the in-memory nStateFlag from the persisted record: Step0x02 -> nStateFlag=2/prev=1; Step0x03 -> nStateFlag=3/prev=1. Reads record only; does not write quest-record bits.
 // 1.14d mac: 0021a05e
 void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    D2UnitStrc* pMalusUnit = ITEMS::Items::Drop::HasQuestItem(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x206d6468);
+    ::UNIT* pMalusUnit = ITEMS::Items::Drop::HasQuestItem(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x206d6468);
     if (pMalusUnit) {
       D2QuestDataA1Q3Strc* pA1Q3Data;
       pA1Q3Data = pQuestData->pQuestSpecificData.pA1Q3;
@@ -639,7 +639,7 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
       pA1Q3Data->bSequenceReady = 1;
     }
 
-    D2UnitStrc* t2_c0 = pQuestArgs->pPlayer;
+    ::UNIT* t2_c0 = pQuestArgs->pPlayer;
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(t2_c0);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];

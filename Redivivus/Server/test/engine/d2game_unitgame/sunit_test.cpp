@@ -21,11 +21,11 @@ using D2GamePlayersTest::TestPlayer;
 constexpr int kSkeleton = 0;
 constexpr int kCasket = 1;
 
-int X(D2UnitStrc * p) {
+int X(UNIT * p) {
     return D2Common::Units::GetXPosFromDynamicPathUnit(p);
 }
 
-int Y(D2UnitStrc * p) {
+int Y(UNIT * p) {
     return D2Common::Units::GetYPosFromDynamicPathUnit(p);
 }
 
@@ -49,7 +49,7 @@ struct Lookup {
     int nVisited = 0;
 };
 
-BOOL __fastcall FindByGuid(::SGAMEDATA *, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall FindByGuid(::SGAMEDATA *, UNIT * pUnit, void * pArg) {
     Lookup * p = (Lookup *)pArg;
     p->nVisited++;
     return pUnit->dwId == p->nGuid ? 1 : 0;
@@ -64,7 +64,7 @@ TEST_CASE("unitgame: animation events are rescheduled from a percent, a frame or
     World * w = GetWorld();
     UnitScope tScope;
     ResetSeed(0xf001);
-    D2UnitStrc * pMon = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX, w->nY, 1);
+    UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX, w->nY, 1);
     REQUIRE(pMon != nullptr);
     REQUIRE(pMon->pAnimSeq == nullptr);
     const int32_t nSpeed = pMon->nAnimSpeed;
@@ -114,7 +114,7 @@ TEST_CASE("unitgame: RelocateUnitToRoom moves a monster and an object to the giv
     World * w = GetWorld();
     UnitScope tScope;
     ResetSeed(0xf002);
-    D2UnitStrc * pMon = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX, w->nY, 1);
+    UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX, w->nY, 1);
     REQUIRE(pMon != nullptr);
     pMon->eUnitFlagsEx |= UNITFLAGEX_HASBEENDELETED;
     D2Common::Unit::DrlgRoomClearUnitRoomLink(pMon);
@@ -128,14 +128,14 @@ TEST_CASE("unitgame: RelocateUnitToRoom moves a monster and an object to the giv
     CHECK((pMon->eUnitFlagsEx & UNITFLAGEX_HASBEENDELETED) == 0);
 
     // A dead monster comes back as a corpse.
-    D2UnitStrc * pDead = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX + 6, w->nY, 1);
+    UNIT * pDead = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX + 6, w->nY, 1);
     REQUIRE(pDead != nullptr);
     D2Game::UNIT::SUnitDmg::KillMonster(w->pGame, pDead, nullptr, 1);
     D2Common::Unit::DrlgRoomClearUnitRoomLink(pDead);
     SUnit::RelocateUnitToRoom(w->pGame, pDead, w->pRoom, w->nX + 6, w->nY + 2);
     CHECK(Y(pDead) == w->nY + 2);
 
-    D2UnitStrc * pObj = SUnit::SpawnUnitByType(w->pGame, w->pRoom, UNIT_OBJECT, kCasket, w->nX + 8, w->nY + 8, 0, 1);
+    UNIT * pObj = SUnit::SpawnUnitByType(w->pGame, w->pRoom, UNIT_OBJECT, kCasket, w->nX + 8, w->nY + 8, 0, 1);
     REQUIRE(pObj != nullptr);
     D2Common::Unit::DrlgRoomClearUnitRoomLink(pObj);
     SUnit::RelocateUnitToRoom(w->pGame, pObj, w->pRoom, w->nX + 9, w->nY + 7);
@@ -149,7 +149,7 @@ TEST_CASE("unitgame: RelocateUnit accepts a free spot, flags the teleport and re
     World * w = GetWorld();
     UnitScope tScope;
     ResetSeed(0xf003);
-    D2UnitStrc * pMon = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX, w->nY, 1);
+    UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX, w->nY, 1);
     REQUIRE(pMon != nullptr);
     pMon->eUnitFlagsEx &= ~(UNITFLAGEX_TELEPORTED | 0x800);
     CHECK(SUnit::RelocateUnit(w->pGame, pMon, w->pRoom, w->nX + 2, w->nY + 2, 0, 0) == 1);
@@ -164,7 +164,7 @@ TEST_CASE("unitgame: RelocateUnit on a player records the spot in its position h
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tP(0, "HopAma");
     REQUIRE(tP.Ok());
-    D2UnitStrc * p = tP.pUnit;
+    UNIT * p = tP.pUnit;
     D2UnitDataPlayerStrc * pData = D2Common::Units::GetPlayerData(p);
     REQUIRE(pData != nullptr);
     const uint8_t nIndex = pData->nPosHistoryIndex;
@@ -226,7 +226,7 @@ TEST_CASE("unitgame: the player and monster table iterator stops at the first un
     World * w = GetWorld();
     UnitScope tScope;
     ResetSeed(0xf004);
-    D2UnitStrc * pMon = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX, w->nY, 1);
+    UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX, w->nY, 1);
     REQUIRE(pMon != nullptr);
     Lookup t;
     t.nGuid = pMon->dwId;

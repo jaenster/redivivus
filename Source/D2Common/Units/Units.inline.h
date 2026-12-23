@@ -18,7 +18,7 @@
 
 namespace D2Common::Units {
 
-inline eD2UnitType __fastcall GetType(D2UnitStrc * pUnit) {
+inline eD2UnitType __fastcall GetType(UNIT * pUnit) {
     eD2UnitType eUnitType = NUM_UNITTYPE;
     if (pUnit) {
       eUnitType = pUnit->eType;
@@ -27,7 +27,7 @@ inline eD2UnitType __fastcall GetType(D2UnitStrc * pUnit) {
     return eUnitType;
 }
 
-__attribute__((noinline)) inline uint32_t __fastcall CheckFlags(D2UnitStrc * pUnit, eD2UnitFlags nFlagsC4) {
+__attribute__((noinline)) inline uint32_t __fastcall CheckFlags(UNIT * pUnit, eD2UnitFlags nFlagsC4) {
     if (!pUnit) {
       return 0;
     }
@@ -35,7 +35,7 @@ __attribute__((noinline)) inline uint32_t __fastcall CheckFlags(D2UnitStrc * pUn
     return (uint32_t)((pUnit->eUnitFlags & nFlagsC4) != 0);
 }
 
-__attribute__((noinline)) inline int32_t __fastcall GetGUID(D2UnitStrc * pUnit) {
+__attribute__((noinline)) inline int32_t __fastcall GetGUID(UNIT * pUnit) {
     if (!pUnit) {
       return -1;
     }
@@ -43,7 +43,7 @@ __attribute__((noinline)) inline int32_t __fastcall GetGUID(D2UnitStrc * pUnit) 
     return pUnit->dwId;
 }
 
-__attribute__((noinline)) inline int32_t __fastcall GetClassId(D2UnitStrc * pUnit) {
+__attribute__((noinline)) inline int32_t __fastcall GetClassId(UNIT * pUnit) {
     if (!pUnit) {
       return -1;
     }
@@ -51,7 +51,7 @@ __attribute__((noinline)) inline int32_t __fastcall GetClassId(D2UnitStrc * pUni
     return pUnit->nClassId;
 }
 
-inline eD2PlayerAnimMode __fastcall GetAnimMode(D2UnitStrc * pUnit) {
+inline eD2PlayerAnimMode __fastcall GetAnimMode(UNIT * pUnit) {
     if (!pUnit) {
       return Death;
     }
@@ -59,7 +59,7 @@ inline eD2PlayerAnimMode __fastcall GetAnimMode(D2UnitStrc * pUnit) {
     return pUnit->eAnimMode.ePlayerMode;
 }
 
-__attribute__((noinline)) inline int32_t __fastcall GetXPosFromDynamicPathUnit(D2UnitStrc * pUnit) {
+__attribute__((noinline)) inline int32_t __fastcall GetXPosFromDynamicPathUnit(UNIT * pUnit) {
     eD2UnitType eUnitType = pUnit->eType;
     if (eUnitType != UNIT_OBJECT && ((int)eUnitType <= 3 || (int)eUnitType > 5)) {
       int32_t nXPos;
@@ -74,7 +74,7 @@ __attribute__((noinline)) inline int32_t __fastcall GetXPosFromDynamicPathUnit(D
     return pUnit->pPath.pStaticPath->nPosX;
 }
 
-__attribute__((noinline)) inline int32_t __fastcall GetYPosFromDynamicPathUnit(D2UnitStrc * pUnit) {
+__attribute__((noinline)) inline int32_t __fastcall GetYPosFromDynamicPathUnit(UNIT * pUnit) {
     eD2UnitType eUnitType = pUnit->eType;
     if (eUnitType != UNIT_OBJECT && ((int)eUnitType <= 3 || (int)eUnitType > 5)) {
       int32_t nYPos;
@@ -89,7 +89,7 @@ __attribute__((noinline)) inline int32_t __fastcall GetYPosFromDynamicPathUnit(D
     return pUnit->pPath.pStaticPath->nPosY;
 }
 
-__attribute__((noinline)) inline uint32_t __fastcall CheckFlagWithMask(D2UnitStrc * pUnit, uint32_t dwMask) {
+__attribute__((noinline)) inline uint32_t __fastcall CheckFlagWithMask(UNIT * pUnit, uint32_t dwMask) {
     if (!pUnit) {
       return 0;
     }
@@ -97,7 +97,7 @@ __attribute__((noinline)) inline uint32_t __fastcall CheckFlagWithMask(D2UnitStr
     return (uint32_t)((pUnit->eUnitFlagsEx & dwMask) != 0);
 }
 
-inline D2PoolManagerStrc * __fastcall GetMemPool(D2UnitStrc * pUnit) {
+inline D2PoolManagerStrc * __fastcall GetMemPool(UNIT * pUnit) {
     if (!pUnit) {
       return nullptr;
     }

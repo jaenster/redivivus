@@ -45,9 +45,9 @@ const int kBarbarian = 4;
 // A player of this class with a skill list and an inventory, holding pRight (GUID 20) and pLeft
 // (GUID 21), either of which may be absent.
 struct Hands {
-    D2UnitStrc * pUnit;
-    D2UnitStrc * pRight;
-    D2UnitStrc * pLeft;
+    UNIT * pUnit;
+    UNIT * pRight;
+    UNIT * pLeft;
     Hands(int nClass, uint32_t nRight, uint32_t nLeft) {
         pUnit = D2cNewUnit(UNIT_PLAYER, nClass, 1, kD2cSkills | kD2cInventory);
         pRight = nRight ? D2cNewItemByCode(nRight, 20) : nullptr;
@@ -74,7 +74,7 @@ struct Hands {
 
 // Puts the unit under Holy Shield at this skill level, as the server's state list does: a list
 // with the state and the modifierlist skill and level, attached, and the state bit set.
-void GiveHolyShield(D2UnitStrc * pUnit, int nLevel) {
+void GiveHolyShield(UNIT * pUnit, int nLevel) {
     D2StatListExStrc * pList = (D2StatListExStrc *)SE::AllocStatList(nullptr, 0, 0, UNIT_PLAYER, 1);
     SE::SetState(pList, STATE_holyshield);
     SE::SetStatValue(pList, UNITSTAT_modifierlist_skill, SKILL_HolyShield, 0);
@@ -83,7 +83,7 @@ void GiveHolyShield(D2UnitStrc * pUnit, int nLevel) {
     IS::SetState(pUnit, STATE_holyshield, 1);
 }
 
-void SetMode(D2UnitStrc * pUnit, int nMode) {
+void SetMode(UNIT * pUnit, int nMode) {
     pUnit->eAnimMode.field_1c = nMode;
 }
 
@@ -140,7 +140,7 @@ TEST_CASE("d2common: Holy Shield doubles the base block speed") {
 // The attack rate (A1) and the other modes' rate (NU) are both capped at 175 (0xaf).
 TEST_CASE("d2common: attack and other anim rates stop at 175 percent") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * pUnit = D2cNewUnit(UNIT_PLAYER, kBarbarian, 1, kD2cSkills);
+    UNIT * pUnit = D2cNewUnit(UNIT_PLAYER, kBarbarian, 1, kD2cSkills);
     SetMode(pUnit, 7);   // A1
     SE::SetUnitStat(pUnit, UNITSTAT_attackrate, 300, 0);
     Units::UpdateAnimSpeed(pUnit, nullptr, 0);

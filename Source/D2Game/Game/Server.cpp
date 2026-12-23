@@ -617,14 +617,14 @@ void __fastcall BroadcastPlayerJoin(::SGAMEDATA * pGame, D2ClientStrc * pClient)
     D2CorpseStrc* pRoomCorpse;
     uint32_t dwCorpseGUIDArg;
     D2ClientStrc* pClientOther;
-    D2UnitStrc* pUnitJoining = Clients::ClientGetControlUnit(pClient, 0);
+    ::UNIT* pUnitJoining = Clients::ClientGetControlUnit(pClient, 0);
     if (!pUnitJoining) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a1);
       exit(-1);
     }
 
     {
-      D2UnitStrc* pUnit;
+      ::UNIT* pUnit;
       for (pClientOther = pGame->pClient; pClientOther; pClientOther = pClientOther->pNext) {
         if (pClientOther != pClient) {
           pUnit = Clients::ClientGetControlUnit(pClientOther, 0);
@@ -652,7 +652,7 @@ void __fastcall BroadcastPlayerJoin(::SGAMEDATA * pGame, D2ClientStrc * pClient)
 void __fastcall BroadcastPlayerLeave(::SGAMEDATA * pGame, D2ClientStrc * pClient) {
     uint32_t nUnitGUID;
     D2ClientStrc* pOtherClient;
-    D2UnitStrc* pUnit = Clients::ClientGetControlUnit(pClient, 0);
+    ::UNIT* pUnit = Clients::ClientGetControlUnit(pClient, 0);
     if (!pUnit) {
       return;
     }
@@ -883,7 +883,7 @@ void __fastcall SavePlayerOnCleanUp(D2ClientStrc * pClient, ::SGAMEDATA * pGame)
       return;
     }
 
-    D2UnitStrc* pPlayer = Clients::ClientGetControlUnit(pClient, 0);
+    ::UNIT* pPlayer = Clients::ClientGetControlUnit(pClient, 0);
     if (!pPlayer) {
       return;
     }
@@ -923,7 +923,7 @@ void __fastcall SaveAllPlayers(::SGAMEDATA * pGame) {
     D2ClientStrc* pClient;
     D2ClientStrc* pClientNext = pGame->pClient;
     while (pClient = pClientNext) {
-      D2UnitStrc* pPlayerUnit_lcl;
+      ::UNIT* pPlayerUnit_lcl;
       pClientNext = pClient->pNext;
       pPlayerUnit_lcl = Clients::ClientGetControlUnit(pClient, 0);
       if (pPlayerUnit_lcl) {
@@ -1108,14 +1108,14 @@ void HandleAnyIncomingPacket() {
     } while (nSize != -1);
 }
 
-// NOTE: Register params: pUnitHead (EAX): D2UnitStrc * *, pGame (EDI): SGAMEDATA *
+// NOTE: Register params: pUnitHead (EAX): UNIT * *, pGame (EDI): SGAMEDATA *
 // Body continues at 0052d0b4, the JZ target of 0052d095 - a branch, not a call. Ghidra had a CALL_RETURN flow override there and a separate function named '_NullSub0'; that made EBP look like a parameter and turned this frame's locals into wild pointers.
 // Retired notes from '_NullSub0':
 // NOTE: Callee-saved register params inferred (medium confidence): pGameStrc (EDI): SGAMEDATA*
-static void __stdcall QServerCleanupUnitChain(D2UnitStrc * * pUnitHead, ::SGAMEDATA * pGame) {
-    D2UnitStrc* pUnit = pUnitHead[0x1d];
+static void __stdcall QServerCleanupUnitChain(::UNIT * * pUnitHead, ::SGAMEDATA * pGame) {
+    ::UNIT* pUnit = pUnitHead[0x1d];
     while (pUnit) {
-      D2UnitStrc* pNextUnit;
+      ::UNIT* pNextUnit;
       pNextUnit = pUnit->ptRoomNext;
       UNIT::SUnitInactive::SaveOrFreeUnit(pGame, pUnit);
       pUnit = pNextUnit;
@@ -1202,8 +1202,8 @@ void __stdcall FreeIdleRooms(::SGAMEDATA * pGame) {
     int32_t nIdleTicks;
     BOOL bCanUntile;
     ROOM* pRoom;
-    D2UnitStrc* pUnit;
-    D2UnitStrc* pUnitNext;
+    ::UNIT* pUnit;
+    ::UNIT* pUnitNext;
     D2DrlgActStrc** ppActLoop = pGame->pAct;
     int nActRemaining = 5;
     do {
@@ -1325,7 +1325,7 @@ static void sUpdateClients(::SGAMEDATA * pGame) {
               SrvLog(6, "[JOIN 6] %d clientid, sUpdateClients: SCMD_STARTACT - Player(%s)", pClient->nClientNo, pClient->szCharName);
               SCmd::SendStateCommand(pClient, 4);
               Clients::SetConnectionState(pClient, 4);
-              D2UnitStrc* pPlayer = Clients::ClientGetControlUnit(pClient, 0);
+              ::UNIT* pPlayer = Clients::ClientGetControlUnit(pClient, 0);
               if (pPlayer) {
                 ITEMS::ItemMode::RecalcAndRefreshInventory(pGame, pPlayer, 0, 1);
               }
@@ -1371,7 +1371,7 @@ static void sUpdateClients(::SGAMEDATA * pGame) {
             if (D2Common::DUNGEON::Dungeon::DrlgRoomAreAllNearRoomsActive(pClient->pRoom)) {
               SCmd::SendStateCommand(pClient, 4);
               Clients::SetConnectionState(pClient, 4);
-              D2UnitStrc* pPlayer = Clients::ClientGetControlUnit(pClient, 0);
+              ::UNIT* pPlayer = Clients::ClientGetControlUnit(pClient, 0);
               if (pPlayer) {
                 ITEMS::ItemMode::RecalcAndRefreshInventory(pGame, pPlayer, 0, 1);
               }
@@ -1413,7 +1413,7 @@ static void sUpdatePerformanceMetrics(::SGAMEDATA * pGame) {
 void __fastcall UpdateActEnvironments(::SGAMEDATA * pGame) {
     D2SCmdActTimeOfDayStrc packet0x53;
     BOOL bCycleChanged;
-    D2UnitStrc* pPlayerUnit_lcl;
+    ::UNIT* pPlayerUnit_lcl;
     BOOL bEclipseOut;
     int nTicksOut;
     int nCycleOut;
@@ -1497,7 +1497,7 @@ void __fastcall ServerGameLoop(::SGAMEDATA * pGame) {
 static void __stdcall SendPlayerVitalStats(D2ClientStrc * pClient) {
     D2PacketListStrc* pPacketList = Clients::GetDispatchList(pClient);
     int32_t bForceUpdate = 0;
-    D2UnitStrc* pPlayerUnit_lcl = Clients::ClientGetControlUnit(pClient, 0);
+    ::UNIT* pPlayerUnit_lcl = Clients::ClientGetControlUnit(pClient, 0);
     if (!pPlayerUnit_lcl) {
       return;
     }
@@ -1528,7 +1528,7 @@ static void sSendNearbyUnitPositions(D2ClientStrc * pClient) {
       return;
     }
 
-    D2UnitStrc* pPlayerUnit_lcl = Clients::ClientGetControlUnit(pClient, 0);
+    ::UNIT* pPlayerUnit_lcl = Clients::ClientGetControlUnit(pClient, 0);
     if (!pPlayerUnit_lcl || pClient->dwRoomTicker < 10) {
       return;
     }
@@ -1621,12 +1621,12 @@ void __stdcall QServerGetMemoryUsage(uint32_t * pOutCurrent, uint32_t * pOutMax)
 }
 
 // 1.14d mac: 001aec84
-static int32_t sGetUnitCount(D2UnitStrc * * ppUnitBuckets) {
-    D2UnitStrc* pCurUnit;
+static int32_t sGetUnitCount(::UNIT * * ppUnitBuckets) {
+    ::UNIT* pCurUnit;
     int nCount = 0;
     int nBucketIdx = 0;
     do {
-      /* The argument is an array of D2UnitStrc */ if (ppUnitBuckets[nBucketIdx]) {
+      /* The argument is an array of UNIT */ if (ppUnitBuckets[nBucketIdx]) {
         nCount++;
         pCurUnit = UNIT::SUnit::GetNextUnit(ppUnitBuckets[nBucketIdx]);
         while (pCurUnit) {
@@ -1804,7 +1804,7 @@ void __stdcall InitStartingAct(int nAct) {
 }
 
 // 1.14d mac: 001aed4e
-void __fastcall RemoveObject(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
+void __fastcall RemoveObject(D2ClientStrc * pClient, ::UNIT * pUnit) {
     if (!pUnit) {
       return;
     }
@@ -1834,8 +1834,8 @@ void __fastcall RemoveObject(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 001aed11
-void __fastcall RemoveObjects(D2UnitStrc * pUnit, ::SGAMEDATA * pGame) {
-    ForEachClient(pGame, (fpForEachClientFn)(void (__fastcall *)(D2ClientStrc*, D2UnitStrc*))Server::RemoveObject, pUnit);
+void __fastcall RemoveObjects(::UNIT * pUnit, ::SGAMEDATA * pGame) {
+    ForEachClient(pGame, (fpForEachClientFn)(void (__fastcall *)(D2ClientStrc*, ::UNIT*))Server::RemoveObject, pUnit);
     UNIT::SUnit::FreeServerUnit(pGame, pUnit);
 }
 
@@ -1947,7 +1947,7 @@ void __fastcall SendSaveFileToClient(::SGAMEDATA * pGame) {
 
     D2ClientStrc* pNextClient = pGame->pClient;
     while (pClient = pNextClient) {
-      D2UnitStrc* pUnit;
+      ::UNIT* pUnit;
       pNextClient = pClient->pNext;
       pUnit = Clients::ClientGetControlUnit(pClient, 0);
       if (pUnit) {
@@ -2118,7 +2118,7 @@ void __fastcall RequestHostedGames2(int32_t nClientId) {
 void __stdcall QServerShutdownAllGames() {
     D2ClientStrc* pClient;
     ::SGAMEDATA* pGame;
-    D2UnitStrc* pUnit;
+    ::UNIT* pUnit;
     D2ClientStrc* pNextClient;
     Task::FreeAllSlots();
     uint32_t* pTokenCursor = gaQServerGameTokens;
@@ -2375,7 +2375,7 @@ int32_t __stdcall QServerExportUnitListByServerId(uint32_t nServerId, D2QServerU
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gQServerGameListCs);
     ::SGAMEDATA* pGame = QServerFindAndLockGame(nToken);
     if (pGame) {
-      D2UnitStrc* pUnit;
+      ::UNIT* pUnit;
       nBucketIdx = 0;
       do {
         if (nExported >= nMaxCount) {
@@ -2417,7 +2417,7 @@ void __stdcall GetUnitList(uint16_t nServerId, D2Game_Line0x13af * pStatRoot, ui
     LeaveCriticalSection(&gQServerGameListCs);
 
     ::SGAMEDATA* pGame = QServerFindAndLockGame(nToken);
-    D2UnitStrc** ppUnitArray = 0;
+    ::UNIT** ppUnitArray = 0;
     if (pGame) {
       switch (nUnitId) {
         case 0:
@@ -2439,7 +2439,7 @@ void __stdcall GetUnitList(uint16_t nServerId, D2Game_Line0x13af * pStatRoot, ui
 
       D2Game_Line0x13af* pList = pStatRoot;
       for (int nBucketIdx = 0; nBucketIdx < 0x80; ++nBucketIdx) {
-        for (D2UnitStrc* pUnit = ppUnitArray[nBucketIdx]; pUnit; pUnit = UNIT::SUnit::GetNextUnit(pUnit)) {
+        for (::UNIT* pUnit = ppUnitArray[nBucketIdx]; pUnit; pUnit = UNIT::SUnit::GetNextUnit(pUnit)) {
           const int nClassId = pUnit ? pUnit->nClassId : -1;
           sTrackGameStatistics(pList, 1, nClassId);
         }
@@ -2480,7 +2480,7 @@ int32_t __stdcall QServerFindUnitsAndExportByServerId(uint16_t nServerId, int32_
     }
 
     for (int i = 0; i < nCount; i++) {
-      D2UnitStrc* pUnit = UNIT::SUnit::FindUnitFromTable(pGame, pClassIds[i], ((uint32_t*)pOutBuffer)[i]);
+      ::UNIT* pUnit = UNIT::SUnit::FindUnitFromTable(pGame, pClassIds[i], ((uint32_t*)pOutBuffer)[i]);
       if (pUnit) {
         UNIT::SUnit::GetTypeAndMode(pUnit, &pUnitTypes[nFound]);
         if (pClassIds[i] != UNIT_PLAYER) {
@@ -2502,8 +2502,8 @@ int32_t __stdcall QServerFindUnitsAndExportByServerId(uint16_t nServerId, int32_
 
 // Aggregates unit statistics across all active games in the global token table. For each game, iterates all 128 unit buckets and counts: players (bucket-type 0, increments pBucketCountdown[3]) and objects/monsters at bucket offset 0x19 (increments pBucketCountdown[1]). Also increments pBucketCountdown[0] per game found. Used for server-capacity and monitoring queries.
 void __stdcall QServerCountObjectsAndPlayersAllGames(int32_t * pBucketCountdown) {
-    D2UnitStrc* pUnit;
-    D2UnitStrc** ppUnitBucketCursor;
+    ::UNIT* pUnit;
+    ::UNIT** ppUnitBucketCursor;
     int nBucketCountdown;
     int32_t* pStatsCursor = pBucketCountdown;
     *pBucketCountdown = 0;
@@ -3422,7 +3422,7 @@ void __fastcall CreateSingleplayerGame(int32_t nClientId, char * szGameName, eD2
     SCmd::SendStateCommand(pClient, 2);
 }
 
-void __fastcall SetStat(D2UnitStrc * pUnit, eD2UnitStat eUnitStat, int32_t nValue) {
+void __fastcall SetStat(::UNIT * pUnit, eD2UnitStat eUnitStat, int32_t nValue) {
     if (!pUnit) {
       return;
     }
@@ -3534,7 +3534,7 @@ void StaticInitFramesTimeBetweenFrames() {
 static void * keep_0052c7c0 = (0 ? (ClearGameToken(*(uint32_t *)0), (void *)0) : (void *)0);
 static void * keep_0052e260 = (0 ? (SendPendingSaveFile(*(::SGAMEDATA * *)0, *(D2ClientStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0052d2e0 = (0 ? (FreeActDungeons(*(::SGAMEDATA * *)0), (void *)0) : (void *)0);
-static void * keep_0052d090 = (0 ? (QServerCleanupUnitChain(*(D2UnitStrc * * *)0, *(::SGAMEDATA * *)0), (void *)0) : (void *)0);
+static void * keep_0052d090 = (0 ? (QServerCleanupUnitChain(*(::UNIT * * *)0, *(::SGAMEDATA * *)0), (void *)0) : (void *)0);
 static void * keep_0052d0c0 = (0 ? (PopulateRoom(*(::SGAMEDATA * *)0, *(ROOM * *)0), (void *)0) : (void *)0);
 static void * keep_0052f160 = (0 ? (GetUnitList(*(uint16_t *)0, *(D2Game_Line0x13af * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 

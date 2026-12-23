@@ -161,7 +161,7 @@
       ],
       "usedTypes": [
         "ROOM",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "4d9dccb1"
     },
@@ -185,7 +185,7 @@
       ],
       "usedTypes": [
         "ROOM",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "a5e8d2a9"
     },
@@ -239,7 +239,7 @@
       ],
       "usedTypes": [
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "eD2LevelId",
         "uint16_t",
         "uint32_t",
@@ -307,7 +307,7 @@
         "D2BitBufferStrc",
         "D2GfxDataStrc",
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "DRAW_UI_Waypoint_Slotm",
         "WCHAR",
         "eD2LevelId",
@@ -339,7 +339,7 @@
       "usedTypes": [
         "ROOM",
         "D2UIMouseMsgStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "5dbd560d",
       "paramStorage": [
@@ -367,7 +367,7 @@
       ],
       "usedTypes": [
         "ROOM",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "f114fe23"
     },
@@ -395,7 +395,7 @@
       ],
       "usedTypes": [
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "eAct",
         "eD2LevelId",
         "uint8_t"
@@ -468,7 +468,7 @@
       "usedTypes": [
         "ROOM",
         "D2UIMouseMsgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "ff524706",

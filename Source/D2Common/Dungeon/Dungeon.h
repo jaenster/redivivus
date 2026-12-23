@@ -32,7 +32,7 @@ struct D2RoomCollisionGridStrc;
 struct D2RoomCoordListStrc;
 struct D2RoomExStrc;
 struct ROOM;
-struct D2UnitStrc;
+struct UNIT;
 struct SGAMEDATA;
 typedef uint32_t eD2UnitType;
 #ifndef RECON_FPTD_ACTCALLBACKFN
@@ -71,10 +71,10 @@ namespace D2Common::DUNGEON::Dungeon {
 // Allocates D2DrlgActStrc, fills core fields, allocates DRLG act misc (server/client path), allocates environment, and initializes tile cache.
 // @sourcefile .\DUNGEON\Dungeon.cpp
 struct D2DrlgActStrc * __stdcall AllocAct(BYTE nActNo, int32_t dwInitSeed, BOOL bClientSide, ::SGAMEDATA * pGame, BYTE nDifficulty, struct D2PoolManagerStrc * pMemory, eD2LevelId eLevel, fAutoMap pfAutoMap, fTownAutoMap pfTownAutoMap);
-// The unit-list search loop leaves its found (or NULL) D2UnitStrc* result in EAX at the fallthrough return, unused by the body itself; caller evidence names the read pStaircaseUnit.
-struct D2UnitStrc * __stdcall TakeStairsInternal(struct ROOM * pRoom, eD2LevelId eLevelId, struct D2LvlWarpTxt * * ppRoomEx);
+// The unit-list search loop leaves its found (or NULL) UNIT* result in EAX at the fallthrough return, unused by the body itself; caller evidence names the read pStaircaseUnit.
+struct UNIT * __stdcall TakeStairsInternal(struct ROOM * pRoom, eD2LevelId eLevelId, struct D2LvlWarpTxt * * ppRoomEx);
 // Returns the D2LvlWarpTxt record of the warp node whose Id matches the warp unit's class id, or NULL if the node is disabled.
-struct D2LvlWarpTxt * __stdcall GetLvlWarpTxtForWarpUnit(struct ROOM * pRoom, struct D2UnitStrc * pUnit);
+struct D2LvlWarpTxt * __stdcall GetLvlWarpTxtForWarpUnit(struct ROOM * pRoom, struct UNIT * pUnit);
 struct D2DrlgTileDataStrc * __stdcall DrlgRoomGetFloorTilesFromRoom(struct ROOM * pRoom, int * pFloorCount);
 struct D2DrlgTileDataStrc * __stdcall DrlgRoomGetWallTilesFromRoom(struct ROOM * pRoom, int * pWallCount);
 struct D2DrlgTileDataStrc * __stdcall DrlgRoomGetRoofTilesFromRoom(struct ROOM * pRoom, int * pRoofCount);
@@ -87,7 +87,7 @@ int32_t * __stdcall DrlgRoomGetMinimapRect(struct ROOM * pRoom, int32_t * pRect)
 void __stdcall GetRGBIntensityFromRoom(struct ROOM * pRoom, char * nIntensity, char * nRed, char * nGreen, char * nBlue);
 struct ROOM * __stdcall FindRoomBySubtileCoordinates(struct D2DrlgActStrc * pDrlgAct, int32_t nX, int32_t nY);
 struct ROOM * __stdcall FindActSpawnLocation(struct D2DrlgActStrc * pDrlgAct, eD2LevelId eLevel, int32_t nSpawnTypeOrMode, int * pX, int * pY);
-struct D2UnitStrc * __stdcall DrlgRoomGetFirstUnitInRoom(struct ROOM * pRoom);
+struct UNIT * __stdcall DrlgRoomGetFirstUnitInRoom(struct ROOM * pRoom);
 void __stdcall DrlgRoomIncreaseAlliedCount(struct ROOM * pRoom);
 void __stdcall DrlgRoomDecreaseAlliedCount(struct ROOM * pRoom);
 struct D2PresetUnitStrc * __stdcall GetPresetUnitsFromRoom(struct ROOM * pRoom);
@@ -180,8 +180,8 @@ struct ROOM * __stdcall GetAdjacentRoomByCoordinates(struct ROOM * pRoom, int32_
 void __stdcall GetSubtileRect(struct ROOM * pRoom, RECT * pRect);
 BOOL __fastcall AreSubtileCoordinatesInsideRoom(struct D2DrlgCoordsStrc * pDrlgCoords, int32_t nX, int32_t nY);
 int32_t __stdcall GetAlliedCountFromRoom(struct ROOM * pRoom);
-struct D2UnitStrc * * __fastcall DrlgRoomGetUnitListFromRoom(struct ROOM * pRoom);
-struct D2UnitStrc * * __fastcall DrlgRoomGetUnitUpdateListFromRoom(struct ROOM * pRoom, BOOL bUpdate);
+struct UNIT * * __fastcall DrlgRoomGetUnitListFromRoom(struct ROOM * pRoom);
+struct UNIT * * __fastcall DrlgRoomGetUnitUpdateListFromRoom(struct ROOM * pRoom, BOOL bUpdate);
 struct D2RoomCollisionGridStrc * __fastcall DrlgRoomGetCollisionGridFromRoom(struct ROOM * pRoom);
 void __fastcall DrlgRoomSetCollisionGridInRoom(struct ROOM * pRoom, struct D2RoomCollisionGridStrc * pCollisionMap);
 char * __stdcall GetPickedLevelPrestFilePathFromRoom(struct ROOM * pRoom);

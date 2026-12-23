@@ -25,7 +25,7 @@
         "UnitGetFromId"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eInventoryPage",
         "int32_t"
       ],
@@ -334,7 +334,7 @@
         "D2GridScreenCoordinates",
         "D2InventoryStrc",
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -403,7 +403,7 @@
       "usedTypes": [
         "D2GfxDataStrc",
         "D2GridScreenCoordinates",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -507,7 +507,7 @@
         "D2GridScreenCoordinates",
         "D2InventoryStrc",
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitType",
         "eInventoryPage",
         "int32_t",
@@ -542,7 +542,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t",
         "uint8_t"
       ],
@@ -583,7 +583,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -630,7 +630,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint8_t"
       ],
@@ -687,7 +687,7 @@
         "SStrPrintf"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "uint32_t"
       ],
@@ -724,7 +724,7 @@
         "strcpy"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "int32_t",
         "uint32_t",
@@ -761,7 +761,7 @@
         "Personalize"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "int32_t",
         "uint32_t"
@@ -803,7 +803,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR"
       ],
       "dh": "abe48c78",
@@ -847,7 +847,7 @@
         "AppendAsWideChar"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "int32_t",
         "uint32_t"
@@ -998,7 +998,7 @@
         "D2ApplyPercent"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitStat",
         "int32_t",
         "uint32_t"
@@ -1069,7 +1069,7 @@
         "GetMaxDamage"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "int32_t",
         "uint16_t",
@@ -1118,7 +1118,7 @@
         "D2CharStatsTxt",
         "D2ItemsTxt",
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "int32_t"
       ],
@@ -1165,7 +1165,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "int32_t",
         "uint32_t"
@@ -1215,7 +1215,7 @@
         "AppendAsWideChar"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "int32_t",
         "uint32_t"
@@ -1257,7 +1257,7 @@
         "toUnicode"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR"
       ],
       "dh": "7cfc547d",
@@ -1295,7 +1295,7 @@
       ],
       "usedTypes": [
         "D2AttackSpeedStringStrc",
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "int32_t",
         "uint32_t"
@@ -1338,7 +1338,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "uint32_t"
       ],
@@ -1431,7 +1431,7 @@
         "D2GemsTxt",
         "D2InventoryStrc",
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "uint32_t"
       ],
@@ -1470,7 +1470,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2InventoryGridType",
         "eInventoryPage",
         "int32_t",
@@ -1695,7 +1695,7 @@
         "GetOverlayDimensions"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -1796,7 +1796,7 @@
         "INVENTORYGetHandItem"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "a6768aa3",
@@ -1903,7 +1903,7 @@
       "usedTypes": [
         "D2InventoryStrc",
         "D2UIMouseMsgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "5f42b3fe",
@@ -1937,7 +1937,7 @@
       "usedTypes": [
         "D2GridScreenCoordinates",
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -1993,7 +1993,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -2045,7 +2045,7 @@
         "D2GridScreenCoordinates",
         "D2InventoryStrc",
         "D2UIMouseMsgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -2093,7 +2093,7 @@
       "usedTypes": [
         "D2InventoryStrc",
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Sounds",
         "eD2UnitType",
         "int32_t",
@@ -2153,7 +2153,7 @@
         "ClearItemDescription"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "f301cfe8",
       "paramStorage": [
@@ -2183,7 +2183,7 @@
         "GetNextItem"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eInventoryPage",
         "int32_t",
         "uint32_t",
@@ -2259,7 +2259,7 @@
         "ItemSetItemOnHand"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "4b87f1cb",
       "paramStorage": [
@@ -2310,7 +2310,7 @@
         "ItemSetItemOnHand"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "4c11bf5b"
     },
@@ -2331,7 +2331,7 @@
         "ItemSetItemOnHand"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "d3cd7b66"
     },
@@ -2388,7 +2388,7 @@
         "ItemSetItemOnHand"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "dcc50854"
@@ -2428,7 +2428,7 @@
         "ItemSetItemOnHand"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "7a10bbc7"
@@ -2553,7 +2553,7 @@
         "sClearNpcButton"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "a53e0e45"
@@ -2601,7 +2601,7 @@
       ],
       "usedTypes": [
         "D2GfxDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "eD2UnitStat",
         "int32_t",
@@ -2646,7 +2646,7 @@
       ],
       "usedTypes": [
         "D2GfxDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "PD2NpcShopTabHasItems",
         "WCHAR",
         "int32_t"
@@ -2678,7 +2678,7 @@
       "usedTypes": [
         "D2BitBufferStrc",
         "D2NpcShopButtonStrc",
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "int32_t",
         "pfnItemTransactionCb"
@@ -2717,7 +2717,7 @@
         "GetItemType"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "426759fb"
     },
@@ -2742,7 +2742,7 @@
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "ce8af3b0",
       "paramStorage": [
@@ -2773,7 +2773,7 @@
       "usedTypes": [
         "D2InventoryStrc",
         "D2UIMouseMsgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "75c3f958",
@@ -2815,7 +2815,7 @@
       "usedTypes": [
         "D2InventoryStrc",
         "D2UIMouseMsgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "PD2NpcShopButtonAction",
         "int32_t",
         "uint16_t"
@@ -2956,7 +2956,7 @@
         "sUpdateItemUnderCursor"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "adb3d05e"
@@ -3215,7 +3215,7 @@
       "usedTypes": [
         "D2InventoryStrc",
         "D2UIMouseMsgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "08847095",
@@ -3511,7 +3511,7 @@
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "b4b7388d",
       "paramStorage": [
@@ -3549,7 +3549,7 @@
       "usedTypes": [
         "D2InventoryStrc",
         "D2UIMouseMsgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "b39b188b",
@@ -3657,7 +3657,7 @@
       ],
       "usedTypes": [
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "eAct",
         "eD2LevelId"
       ],
@@ -3814,7 +3814,7 @@
         "InteractAnyObject"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "38cad9c6"
     },
@@ -3897,7 +3897,7 @@
       "usedTypes": [
         "D2InventoryStrc",
         "D2UIMouseMsgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -4080,7 +4080,7 @@
       ],
       "usedTypes": [
         "D2SCmdSystemMsgStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "1eefafcb"
     },
@@ -4134,7 +4134,7 @@
         "ItemSetItemOnHand"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "13cdc04a"
     },
@@ -4207,7 +4207,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "a1e84e8c"
     },
@@ -4268,7 +4268,7 @@
         "D2WinFontDrawText"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "int32_t"
       ],
@@ -4354,7 +4354,7 @@
       ],
       "usedTypes": [
         "D2DifficultyLevelsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "INV_DrawHirelingStats_Slotm",
         "eD2UnitStat",
         "int16_t",
@@ -4391,7 +4391,7 @@
       "usedTypes": [
         "D2GfxDataStrc",
         "D2InventoryStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "1bca98fb",
       "paramStorage": [
@@ -4421,7 +4421,7 @@
         "CheckEquipRequirements"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemTypes",
         "int32_t",
         "uint32_t"
@@ -4465,7 +4465,7 @@
         "DrawSolidRectExBySize"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -4500,7 +4500,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t",
         "uint8_t"
       ],
@@ -4530,7 +4530,7 @@
         "SetUIFlag"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "7003c783"
     },
@@ -4557,7 +4557,7 @@
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "7a3092fa",
@@ -4602,7 +4602,7 @@
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Sounds",
         "int32_t",
         "uint32_t"
@@ -4641,7 +4641,7 @@
       "usedTypes": [
         "D2InventoryStrc",
         "D2UIMouseMsgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -4885,7 +4885,7 @@
         "D2RareAffixTxt",
         "D2SetItemsTxt",
         "D2UniqueItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "eD2ItemTypes",
         "int32_t",
@@ -5048,7 +5048,7 @@
         "D2ItemsTxt",
         "D2SetItemsTxt",
         "D2SetsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "ITEM_BuildSetItemTooltip_Slotm",
         "WCHAR",
         "int32_t",
@@ -5181,7 +5181,7 @@
       "usedTypes": [
         "D2InventoryStrc",
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "eD2ItemTypes",
         "eD2PlayerClassIDDWORD",
@@ -5266,7 +5266,7 @@
         "D2GamePalShiftGreenBloodStrc",
         "D2GfxDataStrc",
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "DRAWMODE",
         "GLOBALPALLETE",
         "WCHAR",
@@ -5335,7 +5335,7 @@
         "D2InventoryLayout",
         "D2InventoryStrc",
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Sounds",
         "eInventoryPage",
         "int32_t",
@@ -5408,7 +5408,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2PlayerClassIDDWORD",
         "eD2Sounds",
         "int32_t",
@@ -5463,7 +5463,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2PlayerClassIDDWORD",
         "eD2Sounds",
         "int32_t",
@@ -5518,7 +5518,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2PlayerClassIDDWORD",
         "eD2Sounds",
         "int32_t",
@@ -5585,7 +5585,7 @@
       "usedTypes": [
         "D2InventoryStrc",
         "D2UIMouseMsgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Sounds",
         "int32_t",
         "uint32_t",
@@ -5626,7 +5626,7 @@
       "usedTypes": [
         "D2InventoryStrc",
         "D2UIMouseMsgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -5657,7 +5657,7 @@
         "GetTickCount"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -5699,7 +5699,7 @@
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -5745,7 +5745,7 @@
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "INPUT_InventoryLeftClick_Slotm",
         "WCHAR",
         "int32_t",
@@ -5813,7 +5813,7 @@
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "4ee0c686",
@@ -5917,7 +5917,7 @@
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "bb676d99",
@@ -5959,7 +5959,7 @@
       ],
       "usedTypes": [
         "D2GfxDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "a3491e01"

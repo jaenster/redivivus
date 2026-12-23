@@ -200,39 +200,39 @@
 
 #ifndef RECON_FPTD_AI_Main
 #define RECON_FPTD_AI_Main
-typedef void (__fastcall *AI_Main)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam);
+typedef void (__fastcall *AI_Main)(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * pAiParam);
 #endif
 #ifndef RECON_FPTD_fpMonsterAiForEach
 #define RECON_FPTD_fpMonsterAiForEach
-typedef D2UnitStrc * (__fastcall *fpMonsterAiForEach)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pOther, D2MonsterAiParameterStruct * test);
+typedef ::UNIT * (__fastcall *fpMonsterAiForEach)(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pOther, D2MonsterAiParameterStruct * test);
 #endif
 #ifndef RECON_FPTD_pfnMinionForEachCallback
 #define RECON_FPTD_pfnMinionForEachCallback
-typedef void (__fastcall *pfnMinionForEachCallback)(D2UnitStrc * pMinion, void * pContext, void * pArgument);
+typedef void (__fastcall *pfnMinionForEachCallback)(::UNIT * pMinion, void * pContext, void * pArgument);
 #endif
 #ifndef RECON_FPTD_pfnPetForEachCallback
 #define RECON_FPTD_pfnPetForEachCallback
-typedef void (__fastcall *pfnPetForEachCallback)(::SGAMEDATA * pGame, D2UnitStrc * pOwner, D2UnitStrc * pPetUnit, void * pContext);
+typedef void (__fastcall *pfnPetForEachCallback)(::SGAMEDATA * pGame, ::UNIT * pOwner, ::UNIT * pPetUnit, void * pContext);
 #endif
 #ifndef RECON_FPTD_fpQuestNpcPhaseFn
 #define RECON_FPTD_fpQuestNpcPhaseFn
-typedef BOOL (__fastcall *fpQuestNpcPhaseFn)(::SGAMEDATA * pGame, D2UnitStrc * pUnit);
+typedef BOOL (__fastcall *fpQuestNpcPhaseFn)(::SGAMEDATA * pGame, ::UNIT * pUnit);
 #endif
 #ifndef RECON_FPTD_fpGameMechanicQuest
 #define RECON_FPTD_fpGameMechanicQuest
-typedef void (__fastcall *fpGameMechanicQuest)(::SGAMEDATA * pGame, D2UnitStrc * pUnit);
+typedef void (__fastcall *fpGameMechanicQuest)(::SGAMEDATA * pGame, ::UNIT * pUnit);
 #endif
 #ifndef RECON_FPTD_fpQuestNpcGetPosFn
 #define RECON_FPTD_fpQuestNpcGetPosFn
-typedef BOOL (__fastcall *fpQuestNpcGetPosFn)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, POINT * pPoint);
+typedef BOOL (__fastcall *fpQuestNpcGetPosFn)(::SGAMEDATA * pGame, ::UNIT * pUnit, POINT * pPoint);
 #endif
 #ifndef RECON_FPTD_fpAiTargetPredicate
 #define RECON_FPTD_fpAiTargetPredicate
-typedef BOOL (__fastcall *fpAiTargetPredicate)(D2UnitStrc * pUnit, D2UnitStrc * pTarget);
+typedef BOOL (__fastcall *fpAiTargetPredicate)(::UNIT * pUnit, ::UNIT * pTarget);
 #endif
 #ifndef RECON_FPTD_UNITFINDTEST
 #define RECON_FPTD_UNITFINDTEST
-typedef int (__fastcall *UNITFINDTEST)(D2UnitStrc * pUnit, D2UnitFindArgStrc * pUnitFindArg);
+typedef int (__fastcall *UNITFINDTEST)(::UNIT * pUnit, D2UnitFindArgStrc * pUnitFindArg);
 #endif
 
 #include "Source/D2Game/Monster/Ai/AI.inline.h"
@@ -327,7 +327,7 @@ BOOL __fastcall CanSpawnMonsterAt(int32_t nMonsterClassId, ROOM * pRoom, int32_t
 
 // Validation predicate used by monster AI before casting a positional/teleport skill. Given a skill id, target unit and target X/Y (nCastX/nCastY), returns nonzero if the skill may be cast at the chosen position. Rejects invalid/passive skills (and id 0xa7); special-cases by srvdofunc/skill id: leap-type (srvdofunc 0x4d/0x4e) mirrors the target position past the caster and requires free coords + non-town room + no blocking collision + line of sight; id 199 spawns a predefined unit at the target; teleport-type ids (0xb8/0xcb and srvdofunc 0x43) find a better nearby room and require non-town + clear collision + LOS to nCastX/nCastY. Read-only except for the id-199 spawn path.
 // 1.14d mac: 001e07b6
-uint32_t __fastcall CheckSkillAtPosition(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nSkillId, D2UnitStrc * pTargetUnit, int32_t nCastX, int32_t nCastY) {
+uint32_t __fastcall CheckSkillAtPosition(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nSkillId, ::UNIT * pTargetUnit, int32_t nCastX, int32_t nCastY) {
     D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(nSkillId);
     if (!pSkillTxt) {
       return 0;
@@ -437,7 +437,7 @@ reflection_failed:
 
 // Sets a monster's current active skill to its MonStats2 ResurrectSkill if one is defined, then returns the monster's attack-speed modifier byte from MonStats2. Returns 1 if bUseResurrectConfig==0 (skip) or if no valid MonStats2 entry exists. Used before special attack sequences to switch to the correct skill slot.
 // 1.14d mac: 001e0ed5
-uint32_t __fastcall GetResurrectMode(D2UnitStrc * pUnit, int32_t bUseResurrectConfig) {
+uint32_t __fastcall GetResurrectMode(::UNIT * pUnit, int32_t bUseResurrectConfig) {
     if (bUseResurrectConfig) {
       if (pUnit) {
         int nClassId = UnitGetClass(pUnit);

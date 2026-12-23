@@ -27,7 +27,7 @@ struct D2ParsedTreasureClassEntriesStrc;
 struct D2ParsedTreasureClassStrc;
 struct D2PoolManagerStrc;
 struct D2SuperUniquesTxt;
-struct D2UnitStrc;
+struct UNIT;
 
 // Data types
 #ifndef D2_DEFINED_D2ItemsTableStrc
@@ -215,7 +215,7 @@ namespace D2Common::DATATBLS::MonsterTbls {
 __attribute__((noinline)) inline struct D2MonStatsTxt * __fastcall MonStatsGetLine(int32_t nMonStatsId);
 __attribute__((noinline)) inline struct D2MonStats2Txt * __fastcall MonStatsGetMonStats2(int32_t nClassId);
 inline BOOL __fastcall MonStatsGetFlagsByBitOffset(int32_t nMonStatsId, TxtMonStatsField0x0c nBitOffset);
-__attribute__((noinline)) inline int32_t __fastcall MonStatsGetBaseId(struct D2UnitStrc * pUnit);
+__attribute__((noinline)) inline int32_t __fastcall MonStatsGetBaseId(struct UNIT * pUnit);
 // The parameter arrives in a whole register; typing it from the single byte the body reads made the decompiler splice the indeterminate upper bytes back in as an uninitialised local, which then indexed an array with garbage in its high bits.
 __attribute__((noinline)) inline BOOL __fastcall MonStatsMonStats2GetFlagsByBitOffset(int32_t nMonStatsId, TXTMonStats2Field0x04DWORD nBitOffset);
 __attribute__((noinline)) inline int32_t __fastcall CheckClassId(int32_t nClassId);
@@ -224,9 +224,9 @@ inline int32_t __fastcall CheckMonStatId(int32_t nMonStatsId);
 int32_t __stdcall GetUpgradeDataByMonStatsId(int32_t nMonStatsId, uint32_t * pnMaxChainId, int32_t * pnChainId);
 // Computes level/difficulty-scaled monster combat stats from monstats.txt + monlvl.txt into the caller-supplied pnOutStats[] array. Inputs: nMonStatsId (monstats row), bIsChampion (selects champion HP/AC/XP/TH/DM column triplet), nDifficultyIdx (0-2, clamped), nMonLevel (clamped to monlvl table), nStatFlags (bitmask 0x1..0x100 selecting which stat groups to fill: HP, AC, XP, to-hit/damage, elemental). Per the monstat noRatio flag, values are either taken raw from the monstats row or scaled against the monlvl base via D2ApplyPercent(base, percent, 100). Returns 1 on success, 0 if the monstats/monlvl row is out of range or null. Pure stat computation; no unit mutation.
 BOOL __stdcall CalcLevelScaledStats(int32_t nMonStatsId, int32_t bIsChampion, uint32_t nDifficultyIdx, int32_t nMonLevel, uint32_t nStatFlags, struct D2MonStatsInitStrc * pOutStats);
-uint16_t * __fastcall GetRandomUniquePrefix2(struct D2UnitStrc * pUnit);
-uint16_t * __fastcall GetRandomUniqueSuffix(struct D2UnitStrc * pUnit);
-uint16_t * __fastcall GetRandomUniqueAppelation(struct D2UnitStrc * pUnit);
+uint16_t * __fastcall GetRandomUniquePrefix2(struct UNIT * pUnit);
+uint16_t * __fastcall GetRandomUniqueSuffix(struct UNIT * pUnit);
+uint16_t * __fastcall GetRandomUniqueAppelation(struct UNIT * pUnit);
 // TC level-variant selector. TCs with same nGroup form a chain, select best match where TC.nLevel <= nLevel. Linear scan through variants, returns highest applicable TC or base TC if no variants.
 struct D2ParsedTreasureClassStrc * __stdcall TcGetParsedTreasureClassByLevel(uint16_t nTreasureClassId, int32_t nLevel);
 struct D2ParsedTreasureClassStrc * __stdcall GetChestTreasureClass(int32_t nDifficulty, int32_t nAct, int32_t nTier);
@@ -251,8 +251,8 @@ void UnloadMonStatsTxt();
 void __stdcall SetVelocityByIndex(int32_t nMonStatsId, int16_t nVelocity);
 void __fastcall CompileUniqueTitleTxt(struct D2PoolManagerStrc * pMemory, char * szText, uint32_t nTitleIdx);
 void __stdcall UnloadUniqueMonsterNameTables();
-uint16_t * __fastcall GetRandomUniqueName(struct D2UnitStrc * pUnit, int nTableIndex);
-uint16_t * __fastcall GetRandomUniquePrefix(struct D2UnitStrc * pUnit);
+uint16_t * __fastcall GetRandomUniqueName(struct UNIT * pUnit, int nTableIndex);
+uint16_t * __fastcall GetRandomUniquePrefix(struct UNIT * pUnit);
 struct D2ParsedTreasureClassStrc * __fastcall TcExtendTreasureClassSize(char * szText);
 void __fastcall ResizeParsedTCEntries(struct D2ParsedTreasureClassStrc * pParsedTC, int32_t nCount);
 struct D2ParsedTreasureClassEntriesStrc * __fastcall AddOneParsedTCEntry(struct D2ParsedTreasureClassStrc * pParsedTC);

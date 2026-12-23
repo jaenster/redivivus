@@ -46,7 +46,7 @@ int32_t SendSized(TestPlayer & tPlayer, uint8_t nOpcode, uint32_t nSize) {
     return (int32_t)D2Game::PLAYER::PlayerMsg::HandleIncomingPacketAfterClientCheck(tPlayer.pGame, tPlayer.pUnit, aPacket, nSize);
 }
 
-int32_t Stat(D2UnitStrc * pUnit, eD2UnitStat eStat) {
+int32_t Stat(UNIT * pUnit, eD2UnitStat eStat) {
     return StatsEx::GetUnitStat(pUnit, eStat, 0);
 }
 
@@ -109,7 +109,7 @@ TEST_CASE("d2game players: 0x3A spends stat points one at a time or with a repea
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tPlayer(1, "TestMsgStat");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     // Without points PlayerAssignStatPoint (SUnitMsg) fails: bad data.
     CHECK(Stat(pUnit, UNITSTAT_statpts) == 0);
     CHECK(Send(tPlayer, {0x3a, 0x00, 0x00}) == kBadData);
@@ -147,7 +147,7 @@ TEST_CASE("d2game players: 0x3B raises a skill only with a point and its require
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tPlayer(1, "TestMsgSkill");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     // Skills.txt: Fire Bolt is 36, a level 1 sorceress skill; Frozen Orb is 64, required level 30.
     CHECK(D2Common::Skills::GetSkillByEnum(pUnit, (eD2Skills)36) != nullptr);  // the CharStats start skill
     StatsEx::SetUnitStat(pUnit, UNITSTAT_newskills, 2, 0);
@@ -168,7 +168,7 @@ TEST_CASE("d2game players: 0x3C selects an owned skill on the hand bit 31 names"
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tPlayer(1, "TestMsgSelect");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     D2UnitDataPlayerStrc * pData = D2Common::Units::GetPlayerData(pUnit);
     REQUIRE(pData != nullptr);
     // Fire Bolt (36) on the right hand (bit 31 clear), owner -1.
@@ -204,7 +204,7 @@ TEST_CASE("d2game players: 0x53 and 0x54 switch between walk and run") {
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tPlayer(4, "TestMsgRun");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     const uint32_t eMode = UnitGetMode(pUnit);
     // Only a walking player (mode 2) with stamina starts running (mode 3); only a runner stops.
     CHECK(Send(tPlayer, {0x53}) == kOk);
@@ -239,7 +239,7 @@ TEST_CASE("d2game players: 0x50 drops gold from the inventory onto the ground") 
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tPlayer(4, "TestMsgGold");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     const uint32_t nGuid = UnitGetId(pUnit);
     const std::vector<uint32_t> aItems = UnitGuids(tPlayer.pGame, UNIT_ITEM);
     StatsEx::SetUnitStat(pUnit, UNITSTAT_gold, 100, 0);

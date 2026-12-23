@@ -175,7 +175,7 @@
       "usedTypes": [
         "D2LvlWarpTxt *",
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "eD2LevelId",
         "int32_t"
       ],
@@ -215,7 +215,7 @@
       "usedTypes": [
         "D2LvlWarpTxt",
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "4fc78b05",
@@ -997,7 +997,7 @@
       ],
       "usedTypes": [
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "1c3a484f",
@@ -1103,7 +1103,7 @@
       ],
       "usedTypes": [
         "ROOM",
-        "D2UnitStrc *",
+        "UNIT *",
         "int32_t"
       ],
       "dh": "41d42fb7",
@@ -1132,7 +1132,7 @@
       ],
       "usedTypes": [
         "ROOM",
-        "D2UnitStrc *",
+        "UNIT *",
         "int32_t"
       ],
       "dh": "9ea1007e",
@@ -2117,7 +2117,7 @@
       "usedTypes": [
         "D2PoolManagerStrc",
         "ROOM",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "b5c0271e",
       "paramStorage": [

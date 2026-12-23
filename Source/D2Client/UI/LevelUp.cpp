@@ -59,7 +59,7 @@ void __stdcall UpdateNewStatSkillIcons() {
       return;
     }
 
-    D2UnitStrc* pUnit;
+    ::UNIT* pUnit;
     pUnit = UNIT::Player::GetPlayerUnitUI();
     bUIFlag = GetUIFlag(UI_NEWSTATS);
     if (bUIFlag) {

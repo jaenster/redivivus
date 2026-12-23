@@ -26,17 +26,17 @@ namespace SE = D2Common::Stats::StatsEx;
 const int kRightArm = 4;
 const int kLeftArm = 5;
 
-D2UnitStrc * NewPlayer(uint32_t nGuid) {
-    D2UnitStrc * p = &D2cMakeUnit(UNIT_PLAYER, 0, nGuid)->u;
+UNIT * NewPlayer(uint32_t nGuid) {
+    UNIT * p = &D2cMakeUnit(UNIT_PLAYER, 0, nGuid)->u;
     Inv::CreatePlayerInventory(nullptr, p);
     return p;
 }
 
-D2ItemInventoryNodeStrc * Node(D2UnitStrc * pItem) {
+D2ItemInventoryNodeStrc * Node(UNIT * pItem) {
     return &pItem->pUnitData.pUnitDataItem->sInvNode;
 }
 
-void SetX(D2UnitStrc * pItem, int nX) {
+void SetX(UNIT * pItem, int nX) {
     pItem->pPath.pStaticPath->nPosX = nX;
 }
 
@@ -50,7 +50,7 @@ void SetX(D2UnitStrc * pItem, int nX) {
 TEST_CASE("d2common: c6 inv the stash search walks grid 2 for the code below column 11") {
     ENGINE_TEST_REQUIRE_DATA();
     using namespace c6inv;
-    D2UnitStrc * pl = NewPlayer(1601);
+    UNIT * pl = NewPlayer(1601);
     D2InventoryStrc * inv = pl->pInventory;
     CHECK(Inv::FindItemByCodeInStash(inv, D2cItemCode("rin"), nullptr) == nullptr);
     REQUIRE(inv->nGridCount >= 3);
@@ -61,11 +61,11 @@ TEST_CASE("d2common: c6 inv the stash search walks grid 2 for the code below col
     CHECK(nH == 1);
     REQUIRE(pGrid->pFirstItem == nullptr);
 
-    D2UnitStrc * farRing = D2cNewItemOfCode("rin");
-    D2UnitStrc * cap = D2cNewItemOfCode("cap");
-    D2UnitStrc * ring = D2cNewItemOfCode("rin");
-    D2UnitStrc * ring2 = D2cNewItemOfCode("rin");
-    D2UnitStrc * loose = D2cNewItemOfCode("rin");
+    UNIT * farRing = D2cNewItemOfCode("rin");
+    UNIT * cap = D2cNewItemOfCode("cap");
+    UNIT * ring = D2cNewItemOfCode("rin");
+    UNIT * ring2 = D2cNewItemOfCode("rin");
+    UNIT * loose = D2cNewItemOfCode("rin");
     SetX(farRing, 12);
     SetX(cap, 0);
     SetX(ring, 3);
@@ -105,12 +105,12 @@ TEST_CASE("d2common: c6 inv the stash search walks grid 2 for the code below col
 TEST_CASE("d2common: c6 inv a shield in the right arm is the equipped shield") {
     ENGINE_TEST_REQUIRE_DATA();
     using namespace c6inv;
-    D2UnitStrc * pl = NewPlayer(1602);
-    D2UnitStrc * buckler = D2cNewItemOfCode("buc");
-    D2UnitStrc * axe = D2cNewItemOfCode("hax");
+    UNIT * pl = NewPlayer(1602);
+    UNIT * buckler = D2cNewItemOfCode("buc");
+    UNIT * axe = D2cNewItemOfCode("hax");
     D2cWear(pl, buckler, kRightArm);
     D2cWear(pl, axe, kLeftArm);
-    D2UnitStrc * pShield = nullptr;
+    UNIT * pShield = nullptr;
     CHECK(Inv::GetEquippedShield(pl->pInventory, &pShield) == 1);
     CHECK(pShield == buckler);
     CHECK(Inv::GetEquippedShield(pl->pInventory, nullptr) == 1);
@@ -125,12 +125,12 @@ TEST_CASE("d2common: c6 inv a shield in the right arm is the equipped shield") {
 TEST_CASE("d2common: c6 inv the worn stack search starts after the given item") {
     ENGINE_TEST_REQUIRE_DATA();
     using namespace c6inv;
-    D2UnitStrc * pl = NewPlayer(1603);
+    UNIT * pl = NewPlayer(1603);
     D2InventoryStrc * inv = pl->pInventory;
-    D2UnitStrc * first = D2cNewItemOfCode("tkf");
-    D2UnitStrc * second = D2cNewItemOfCode("tkf");
-    D2UnitStrc * loose = D2cNewItemOfCode("tkf");
-    D2UnitStrc * stranger = D2cNewItemOfCode("tkf");
+    UNIT * first = D2cNewItemOfCode("tkf");
+    UNIT * second = D2cNewItemOfCode("tkf");
+    UNIT * loose = D2cNewItemOfCode("tkf");
+    UNIT * stranger = D2cNewItemOfCode("tkf");
     SE::SetUnitStat(first, UNITSTAT_quantity, 10, 0);
     SE::SetUnitStat(second, UNITSTAT_quantity, 10, 0);
     SE::SetUnitStat(loose, UNITSTAT_quantity, 10, 0);
@@ -159,10 +159,10 @@ TEST_CASE("d2common: c6 inv the worn stack search starts after the given item") 
 TEST_CASE("d2common: c6 inv a throwing potion gives up the primary weapon to the other arm") {
     ENGINE_TEST_REQUIRE_DATA();
     using namespace c6inv;
-    D2UnitStrc * pl = NewPlayer(1604);
+    UNIT * pl = NewPlayer(1604);
     D2InventoryStrc * inv = pl->pInventory;
-    D2UnitStrc * potion = D2cNewItemOfCode("gps");
-    D2UnitStrc * axe = D2cNewItemOfCode("hax");
+    UNIT * potion = D2cNewItemOfCode("gps");
+    UNIT * axe = D2cNewItemOfCode("hax");
     potion->dwId = 71;
     axe->dwId = 72;
     D2cWear(pl, potion, kRightArm);

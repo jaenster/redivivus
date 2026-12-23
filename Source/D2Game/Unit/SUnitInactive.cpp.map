@@ -107,7 +107,7 @@
         "D2InventoryStrc",
         "ROOM",
         "D2UnitDataItemDetailsStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t",
@@ -196,7 +196,7 @@
         "D2InactiveItemRecordStrc *",
         "D2InactiveUnitListStrc",
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -400,7 +400,7 @@
         "D2MapAIStrc *",
         "D2MonStatsTxt",
         "D2MonsterAiCmdStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t",
         "uint8_t"
@@ -443,7 +443,7 @@
         "D2MapAIStrc *",
         "D2MonStatsTxt",
         "D2MonsterAiCmdStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -514,7 +514,7 @@
         "D2MonsterDataMinionList",
         "ROOM",
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eAct",
         "eD2LevelId",
@@ -584,7 +584,7 @@
         "D2InactiveUnitListStrc",
         "D2MonStatsTxt",
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "POINT",
         "SGAMEDATA",
         "SUNITINACTIVE_RoomInitMonsters_Slotm",
@@ -633,7 +633,7 @@
         "D2InactiveMonsterRecordStrc",
         "D2InactiveUnitListStrc",
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eAct",
         "eD2LevelId",
@@ -732,7 +732,7 @@
         "D2ObjectsTxt",
         "ROOM",
         "D2ShrinesTxt",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "SUNITINACTIVE_RoomInit_Slotm",
         "int32_t",
@@ -778,7 +778,7 @@
         "GetTimerFrame"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2UnitType"
       ],
@@ -896,7 +896,7 @@
       "usedTypes": [
         "ROOM",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2LevelId",
         "eD2PlayerAnimMode",
@@ -943,7 +943,7 @@
       "usedTypes": [
         "D2ObjectsTxt",
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2LevelId",
         "eD2UnitType",

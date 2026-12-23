@@ -125,7 +125,7 @@ static int NPCINTRO_ListAct5[7] = { 0x208, 0x209, 0x1ff, 0x200, 0x201, 0x202, 0x
 
 namespace D2Game::Quests::QUESTS {
 
-D2UnitDataPlayerInteractedNPCStrc * __fastcall GetPlayerInteractedNpcs(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+D2UnitDataPlayerInteractedNPCStrc * __fastcall GetPlayerInteractedNpcs(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     return pPlayerData->pInteractedNPCs[pGame->nDifficulty];
 }
@@ -142,7 +142,7 @@ void __fastcall FreeQuestDataList(::SGAMEDATA * pGame, D2UnitQuestDataListStrc *
 }
 
 // @sourcefile .\QUESTS\QUESTS.CPP
-static BOOL __stdcall sAttachToUnit(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit) {
+static BOOL __stdcall sAttachToUnit(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData, ::UNIT * pUnit) {
     D2UnitQuestDataListStrc* pExistingNode = pUnit->uSideData.pServerSide.pQuestEventList;
     if (!pQuestData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5d);
@@ -222,7 +222,7 @@ int * __fastcall Unknown1(intptr_t pQuestGUID, int nGuid) {
 
 // Looks up quest data by internal quest ID and attaches it to a unit. For QUESTINT_TheSearchForCain attaches to the cage object (classId 0x3d) and calls SetRescueTrigger; for QUESTINT_RadamentsLair attaches to Radament (0xe5); for QUESTINT_TheSummoner runs Q14 join noop on the Summoner (0xfa). Falls through to sAttachToUnit for all others.
 // 1.14d mac: 0021334b
-BOOL __fastcall AttachToUnitByQuestId(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2QuestsInternal nQuestNoInternal) {
+BOOL __fastcall AttachToUnitByQuestId(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2QuestsInternal nQuestNoInternal) {
     eD2UnitType eUnitType;
     BOOL bAttached;
     if ((int)nQuestNoInternal < 0) {
@@ -383,7 +383,7 @@ static void __stdcall sDispatchToUnit(bool bForce, D2QuestArgStrc * pCall) {
 
 // Called server-side when any monster dies. Resolves the effective killer (falls back to the first client in SP if killer is null, or traces a minion back to its owner). Checks if the dead monster is a super-unique with a quest-relevant hcIdx or a special class ID (Diablo seal infectors 0xF2/0xF3, Baal 0x220, super-unique 0x187), then dispatches a QUEST_EVENT=8 (monster killed) to the resolved player unit via sDispatchToUnit.
 // 1.14d mac: 00213930
-void __fastcall OnMonsterKilled(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pKiller) {
+void __fastcall OnMonsterKilled(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pKiller) {
     if (!pUnit->uSideData.pServerSide.pQuestEventList) {
       return;
     }
@@ -447,7 +447,7 @@ void __fastcall OnMonsterKilled(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitS
 }
 
 // 1.14d mac: 00213b01
-void __fastcall OnPlayerEnteredArea(::SGAMEDATA * pGame, int32_t ePreviousLevelId, int32_t eEnteredLevelId, D2UnitStrc * pUnit) {
+void __fastcall OnPlayerEnteredArea(::SGAMEDATA * pGame, int32_t ePreviousLevelId, int32_t eEnteredLevelId, ::UNIT * pUnit) {
     D2QuestArgStrc questArg;
     questArg.pGame = pGame;
     questArg.nEvent = 3;
@@ -459,16 +459,16 @@ void __fastcall OnPlayerEnteredArea(::SGAMEDATA * pGame, int32_t ePreviousLevelI
 
 // Quest system hook called when a player disconnects. Iterates all items in the player's inventory looking for carried quest items (pItemTxt-&gt;bQuest != 0); for each found quest item fires fpQuestStateHandler[9] (the disconnect event handler) of the matching quest data node, validating the callback pointer with IsBadCodePtr first (halts on bad ptr). After the item loop, broadcasts quest event 10 (QUEST_EVENT_DISCONNECT_POST) to all quests via sDispatchBroadcast.
 // 1.14d mac: 00213bf6
-void __fastcall OnPlayerDisconnect(::SGAMEDATA * pGame, D2UnitStrc * pPlayer) {
+void __fastcall OnPlayerDisconnect(::SGAMEDATA * pGame, ::UNIT * pPlayer) {
     D2QuestArgStrc sQuestArg;
     sQuestArg.pPlayer = pPlayer;
     D2InventoryStrc* pInventory = pPlayer->pInventory;
     sQuestArg.pGame = pGame;
     sQuestArg.nEvent = 9;
-    D2UnitStrc* pNextItem;
-    for (D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::GetFirstItem(pInventory); pItem; pItem = pNextItem) {
+    ::UNIT* pNextItem;
+    for (::UNIT* pItem = D2Common::INVENTORY::Inventory::GetFirstItem(pInventory); pItem; pItem = pNextItem) {
       pNextItem = D2Common::INVENTORY::Inventory::GetNextItem(pItem);
-      D2UnitStrc* pCarriedItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pItem);
+      ::UNIT* pCarriedItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pItem);
       D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(GetClassIdInline(pCarriedItem));
       if (pItemTxt && pItemTxt->bQuest) {
         D2QuestDataStrc* pMatchedQuestData = GetQuestDataInline(pGame, (eD2QuestsInternal)(pItemTxt->bQuest - 1));
@@ -488,7 +488,7 @@ void __fastcall OnPlayerDisconnect(::SGAMEDATA * pGame, D2UnitStrc * pPlayer) {
     sDispatchBroadcast(true, '\0', &sQuestArg);
 }
 
-void __fastcall OnUnitInteraction(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc * pUnit) {
+void __fastcall OnUnitInteraction(::SGAMEDATA * pGame, ::UNIT * pPlayer, ::UNIT * pUnit) {
     D2QuestArgStrc questArg;
     questArg.pGame = pGame;
     questArg.nEvent = 0;
@@ -497,9 +497,9 @@ void __fastcall OnUnitInteraction(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2U
     sDispatchToUnit(false, &questArg);
 }
 
-// NOTE: Register param types inferred (medium confidence): pClient (ECX): D2ClientStrc *, pUnitStrc (EDX): D2UnitStrc *
+// NOTE: Register param types inferred (medium confidence): pClient (ECX): D2ClientStrc *, pUnitStrc (EDX): UNIT *
 // 1.14d mac: 00213ced
-void __fastcall OnNpcInteraction(D2ClientStrc * pClient, D2UnitStrc * pUnitStrc, D2UnitStrc * pUnit, D2SCmdPresetTalkMessageListStrc * pGSPacketSrv0x27_Text) {
+void __fastcall OnNpcInteraction(D2ClientStrc * pClient, ::UNIT * pUnitStrc, ::UNIT * pUnit, D2SCmdPresetTalkMessageListStrc * pGSPacketSrv0x27_Text) {
     D2QuestArgStrc questArg;
     questArg.pGame = GAME::Clients::GetGame(pClient);
     questArg.nEvent = 0;
@@ -516,7 +516,7 @@ void __fastcall OnNpcInteraction(D2ClientStrc * pClient, D2UnitStrc * pUnitStrc,
 //   MOV [EBP-0x10],EDX  -> questArg.pPlayer (EDX)
 // Declaring only the stack argument left pGame and pPlayer as uninitialised locals and split the struct into loose dwTmp slots, so the broadcast received a garbage game pointer and a garbage player.
 // 1.14d mac: 00213d2c
-void __fastcall OnNpcDeactivate(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc * pTarget) {
+void __fastcall OnNpcDeactivate(::SGAMEDATA * pGame, ::UNIT * pPlayer, ::UNIT * pTarget) {
     D2QuestArgStrc sQuestArg;
     sQuestArg.pGame = pGame;
     sQuestArg.pTarget = pTarget;
@@ -526,7 +526,7 @@ void __fastcall OnNpcDeactivate(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2Uni
 }
 
 // 1.14d mac: 00213d5d
-void __fastcall OnItemPickedUp(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc * pUnit) {
+void __fastcall OnItemPickedUp(::SGAMEDATA * pGame, ::UNIT * pPlayer, ::UNIT * pUnit) {
     D2QuestArgStrc questArg;
     questArg.pGame = pGame;
     questArg.nEvent = 4;
@@ -536,7 +536,7 @@ void __fastcall OnItemPickedUp(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2Unit
 }
 
 // 1.14d mac: 00213d8b
-void __fastcall OnItemDropped(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc * pUnit) {
+void __fastcall OnItemDropped(::SGAMEDATA * pGame, ::UNIT * pPlayer, ::UNIT * pUnit) {
     D2QuestArgStrc questArg;
     questArg.pGame = pGame;
     questArg.nEvent = 5;
@@ -545,7 +545,7 @@ void __fastcall OnItemDropped(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitS
     sDispatchToUnit(false, &questArg);
 }
 
-void __fastcall OnItemEvent(::SGAMEDATA * pGame, D2UnitStrc * pTarget) {
+void __fastcall OnItemEvent(::SGAMEDATA * pGame, ::UNIT * pTarget) {
     D2QuestArgStrc questArg;
     questArg.pGame = pGame;
     questArg.nEvent = 6;
@@ -676,7 +676,7 @@ void __fastcall DebugPrint(::SGAMEDATA * pGame, char * szMessage, char * szFile,
 }
 
 // @sourcefile .\QUESTS\QUESTS.CPP
-static void __stdcall sRemoveItemFromInventory(D2InventoryStrc * pInventory, D2UnitStrc * pUnit, ::SGAMEDATA * pGame, D2UnitStrc * pItem) {
+static void __stdcall sRemoveItemFromInventory(D2InventoryStrc * pInventory, ::UNIT * pUnit, ::SGAMEDATA * pGame, ::UNIT * pItem) {
     eD2ItemAnimMode eItemMode;
     int32_t dwXPos;
     D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0x534);
@@ -712,8 +712,8 @@ static void __stdcall sRemoveItemFromInventory(D2InventoryStrc * pInventory, D2U
 }
 
 // 1.14d mac: 00214410
-void __fastcall RemoveQuestItemFromPlayer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwItemCode) {
-    D2UnitStrc* pItem = ITEMS::Items::Drop::HasQuestItem(pGame, pUnit, dwItemCode);
+void __fastcall RemoveQuestItemFromPlayer(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t dwItemCode) {
+    ::UNIT* pItem = ITEMS::Items::Drop::HasQuestItem(pGame, pUnit, dwItemCode);
     if (!pItem) {
       return;
     }
@@ -723,7 +723,7 @@ void __fastcall RemoveQuestItemFromPlayer(::SGAMEDATA * pGame, D2UnitStrc * pUni
 
 // Sends a 0x5D QuestState packet to the client for a specific quest identified by nInternalQuestNo. Looks up the matching D2QuestDataStrc, verifies the player is in the correct act, assembles the packet (quest flags + optional status-filter callback), appends extra data for Den of Evil (monsters remaining) or Rescue on Mount Arreat (prisoners remaining), then calls SendQuestState.
 // @sourcefile .\QUESTS\QUESTS.CPP
-void __fastcall SendQuestUpdateToPlayer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nInternalQuestNo) {
+void __fastcall SendQuestUpdateToPlayer(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nInternalQuestNo) {
     D2QuestDataStrc* pQuestData = GetQuestDataInline(pGame, (eD2QuestsInternal)(uint8_t)nInternalQuestNo);
     if (!pQuestData) {
       return;
@@ -775,7 +775,7 @@ void __stdcall SendQuestUpdateToPlayerHaltTail(int nLine) {
 }
 
 // 1.14d mac: 002146d5
-void __fastcall SetStateAndBroadcast(D2QuestDataStrc * pQuestData, int nPrevStateFlag, D2UnitStrc * pUnit, ::fpExecuteOnUnitFunction fpFunction, uint8_t bExecute) {
+void __fastcall SetStateAndBroadcast(D2QuestDataStrc * pQuestData, int nPrevStateFlag, ::UNIT * pUnit, ::fpExecuteOnUnitFunction fpFunction, uint8_t bExecute) {
     pQuestData->nStateFlagPrev = (uint8_t)nPrevStateFlag;
     if (bExecute != 1) {
       return;
@@ -800,7 +800,7 @@ void __fastcall SetStateFlag(D2QuestDataStrc * pQuestData, int32_t nState, char 
 }
 
 // 1.14d mac: 002147c6
-void __fastcall OnNpcGossip(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, uint32_t nNpcGUID, uint16_t nGossipIndex) {
+void __fastcall OnNpcGossip(::SGAMEDATA * pGame, ::UNIT * pPlayer, uint32_t nNpcGUID, uint16_t nGossipIndex) {
     D2QuestArgStrc questArg;
     questArg.pGame = pGame;
     questArg.nEvent = 0xb;
@@ -899,7 +899,7 @@ void __fastcall SendGameQuestRecordPrepare(::SGAMEDATA * pGame, D2ClientStrc * p
 // Server-side handler that determines whether an NPC wants to initiate a quest interaction with a player unit. Validates that pUnit is a player and that the target NPC's MonStats.interact flag is set. Iterates the game's quest list for the player's current act; for each quest calls fpActiveFilter to check eligibility against the player's quest record. On first match, sends packet 0x8A (NpcWantsInteract) to the client and returns 1. Triggers fatal error if called with bad state (null quest-set, bad function pointer, null player data, null quest record).
 // @sourcefile .\QUESTS\QUESTS.CPP
 // 1.14d mac: 00214e8a
-uint32_t __fastcall NpcWantsInteract(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pNpcUnit) {
+uint32_t __fastcall NpcWantsInteract(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pNpcUnit) {
     const bool bIsPlayer = pUnit && UnitGetType(pUnit) == UNIT_PLAYER;
     if (!bIsPlayer) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7ec);
@@ -1021,10 +1021,10 @@ uint32_t __fastcall GetSistersToTheSlaughterSpecificFlag(::SGAMEDATA * pGame) {
 }
 
 // 1.14d mac: 0021520d
-void __fastcall HandleClientQuestMessage(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD dwItemGUID) {
+void __fastcall HandleClientQuestMessage(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD dwItemGUID) {
     BOOL _bHoldingItem;
     bool bHoldingItem;
-    D2UnitStrc* pItemUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, dwItemGUID);
+    ::UNIT* pItemUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, dwItemGUID);
     if (!pItemUnit) {
       return;
     }
@@ -1095,7 +1095,7 @@ void __fastcall InitFuncTaintedSunAltar(D2ObjectInitFnArg * pInitArg) {
       }
     }
 
-    D2UnitStrc* pUnit = pInitArg->pObject;
+    ::UNIT* pUnit = pInitArg->pObject;
     if (!(!pUnit || UnitGetMode(pUnit) != Walk)) {
       return;
     }
@@ -1110,13 +1110,13 @@ void __fastcall InitFuncMalus(D2ObjectInitFnArg * pInitArg) {
       D2QuestDataStrc* pQuestData;
       for (pQuestData = pQuestCtrl->pQuestData; pQuestData; pQuestData = pQuestData->pPrev) {
         if (pQuestData->nQuestNoInternal == QUESTINT_ToolsOfTheTrade) {
-          A1Q4::UpdateCainNpcAnimState(pQuestData, (D2UnitStrc**)pInitArg);
+          A1Q4::UpdateCainNpcAnimState(pQuestData, (::UNIT**)pInitArg);
           return;
         }
       }
     }
 
-    D2UnitStrc* pUnit = pInitArg->pObject;
+    ::UNIT* pUnit = pInitArg->pObject;
     if (!(!pUnit || UnitGetMode(pUnit) != Walk)) {
       return;
     }
@@ -1137,7 +1137,7 @@ void __fastcall InitFuncCainGibbet(D2ObjectInitFnArg * pInitArg) {
       }
     }
 
-    D2UnitStrc* pUnit = pInitArg->pObject;
+    ::UNIT* pUnit = pInitArg->pObject;
     if (!(!pUnit || UnitGetMode(pUnit) != Walk)) {
       return;
     }
@@ -1146,7 +1146,7 @@ void __fastcall InitFuncCainGibbet(D2ObjectInitFnArg * pInitArg) {
 }
 
 // Quest dispatcher keyed on a unit's monster/object class id. Given pGame and the triggering pUnit, looks up the unit's nClassId and routes to the matching act-quest timer/callback (e.g. Khalim's Will compelling orb 0x16f, Cain/Tower 0xbd by level, Countess 0x173, Hell's Forge 0x178, Anya/Nihlathak act-5 0x1cb-0x1cd, Ancients 0x1da-0x1dc). Walks pGame->pQuestControl->pQuestData list to find the relevant quest record before invoking its handler. No return; pure side-effecting quest progression.
-void __fastcall DispatchObjectEvent(::SGAMEDATA * pGame, D2UnitStrc * pObject) {
+void __fastcall DispatchObjectEvent(::SGAMEDATA * pGame, ::UNIT * pObject) {
     eD2LevelId eLevelId;
     eAct eActNo;
     D2QuestDataStrc* pQuestData;
@@ -1325,7 +1325,7 @@ void __fastcall InitFuncLamEsenTome(D2ObjectInitFnArg * pInitArg) {
 }
 
 // 1.14d mac: 0021582d
-void __fastcall CheckGoldenBirdDrop(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall CheckGoldenBirdDrop(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     if (D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(pUnit))) != ACT_III) {
       return;
     }
@@ -1341,9 +1341,9 @@ void __fastcall CheckGoldenBirdDrop(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     }
 }
 
-// NOTE: Register param types inferred (medium confidence): pGameStrc (ECX): SGAMEDATA *, pUnit (EDX): D2UnitStrc *
+// NOTE: Register param types inferred (medium confidence): pGameStrc (ECX): SGAMEDATA *, pUnit (EDX): UNIT *
 // 1.14d mac: 002158ed
-void __fastcall OnGoldenBirdCouncilKilled(::SGAMEDATA * pGameStrc, D2UnitStrc * pUnit) {
+void __fastcall OnGoldenBirdCouncilKilled(::SGAMEDATA * pGameStrc, ::UNIT * pUnit) {
     D2UnitQuestDataListStrc* pQuestEventList = pUnit->uSideData.pServerSide.pQuestEventList;
     if (!pQuestEventList) {
       return;
@@ -1365,7 +1365,7 @@ void __fastcall OnGoldenBirdCouncilKilled(::SGAMEDATA * pGameStrc, D2UnitStrc * 
 }
 
 // 1.14d mac: 0021717e
-static void __stdcall sMarkNPCsAsIntroduced(::SGAMEDATA * pGame, int32_t * pNpcIdArray, D2UnitStrc * pUnit, int32_t nNpcIdCount) {
+static void __stdcall sMarkNPCsAsIntroduced(::SGAMEDATA * pGame, int32_t * pNpcIdArray, ::UNIT * pUnit, int32_t nNpcIdCount) {
     int i;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2UnitDataPlayerInteractedNPCStrc* pInteractedNPCs = pPlayerData->pInteractedNPCs[pGame->nDifficulty];
@@ -1376,7 +1376,7 @@ static void __stdcall sMarkNPCsAsIntroduced(::SGAMEDATA * pGame, int32_t * pNpcI
 
 // Marks all NPCs in the destination act as already-introduced (spoken-with) for pUnit when an act transition occurs. Switches on eActNo (ACT_I through ACT_V; ACT_IV is a no-op) and iterates the corresponding NPCINTRO_ListActN table, calling IntroNPCSetSpokenWithNPCIntro2 for each entry. Ensures the player does not see first-meeting NPC intros upon entering the new act.
 // 1.14d mac: 002163d0
-static void sSetActNpcIntroFlags(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eAct eActNo) {
+static void sSetActNpcIntroFlags(::SGAMEDATA * pGame, ::UNIT * pUnit, eAct eActNo) {
     D2UnitDataPlayerStrc* pPlayerData;
     int* pNpcListIter;
     D2UnitDataPlayerInteractedNPCStrc* pInteractedNPCs;
@@ -1453,7 +1453,7 @@ static BOOL __stdcall sIntroNPCFillInPacketWithIntroNpcIds(D2UnitDataPlayerInter
 // @sourcefile .\QUESTS\QUESTS.CPP
 // @returns void: EAX at the epilogue is leftover from the last call, and all four call sites in IterateNpcIntroUnits (void) discard it. Found by KierTaylor on the Mac twin (Redivivus proposal #1215).
 // 1.14d mac: 00215e54
-void __fastcall IntroNPCFillInPacketWithIntroNpcIdsInAct(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eAct nActNo) {
+void __fastcall IntroNPCFillInPacketWithIntroNpcIdsInAct(::SGAMEDATA * pGame, ::UNIT * pUnit, eAct nActNo) {
     D2SCmdWelcomeBackStrc pD2GSPacketSrv0x91;
     BOOL bNeedToBeSent;
     D2UnitDataPlayerInteractedNPCStrc* pInteractedNPCs = D2Common::Units::GetPlayerData(pUnit)->pInteractedNPCs[pGame->nDifficulty];
@@ -1481,12 +1481,12 @@ void __fastcall IntroNPCFillInPacketWithIntroNpcIdsInAct(::SGAMEDATA * pGame, D2
     }
 }
 
-uint32_t __fastcall Unknown2(D2UnitStrc * pUnit) {
+uint32_t __fastcall Unknown2(::UNIT * pUnit) {
     uint32_t nItemClassId;
     D2ItemsTxt* pItemsTxt;
-    D2UnitStrc* pInvItem = D2Common::INVENTORY::Inventory::GetFirstItem(pUnit->pInventory);
+    ::UNIT* pInvItem = D2Common::INVENTORY::Inventory::GetFirstItem(pUnit->pInventory);
     while (true) {
-      D2UnitStrc* pItem;
+      ::UNIT* pItem;
       if (!pInvItem) {
         return 0;
       }
@@ -1638,7 +1638,7 @@ void __fastcall FindSpawnableLocation(ROOM * pRoom, POINT * pPoint, uint32_t nSc
     *pRoomsNear = nullptr;
 }
 
-void __fastcall RemoveItemFromRoomAndDelete(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall RemoveItemFromRoomAndDelete(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UnitGetRoom(pUnit), !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
     D2Common::Units::RemoveCollisionVector(pUnit);
     D2Common::Unit::RemoveUnitFromRoom(pUnit);
@@ -1670,7 +1670,7 @@ void __fastcall SetRewardAndFinishFlags(D2QuestDataStrc * pQuestData, D2QuestArg
 // Sends quest state information to a specific unit (player). Retrieves quest control by difficulty, constructs a quest info packet, and sends to the player client.
 // @sourcefile .\QUESTS\QUESTS.CPP
 // 1.14d mac: 0021439b
-void __fastcall SendQuestInfoToUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall SendQuestInfoToUnit(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[pGame->nDifficulty];
     GAME::SCmd::SendPlayerQuestInfo(UNIT::SUnit::UnitGetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0xca7), 0x28, 6, 0, pQuestRecord, 0);
 }
@@ -1686,7 +1686,7 @@ void __fastcall SetSuccessFinishStates(::SGAMEDATA * pGame, D2QuestGUIDStrc * pQ
     }
 
     do {
-      D2UnitStrc* pUnit;
+      ::UNIT* pUnit;
       pUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, pQuestGUID->aPlayerGUID[nPlayerIdx]);
       if (pUnit) {
         pPlayerData = D2Common::Units::GetPlayerData(pUnit);
@@ -1710,7 +1710,7 @@ void __fastcall SetSuccessFinishStates(::SGAMEDATA * pGame, D2QuestGUIDStrc * pQ
 
 // @sourcefile .\QUESTS\QUESTS.CPP
 // 1.14d mac: 002168d0
-void __fastcall SendNpcInfoPacket(D2UnitStrc * pUnit, D2UnitStrc * pNpcUnit, short wNpcClassId) {
+void __fastcall SendNpcInfoPacket(::UNIT * pUnit, ::UNIT * pNpcUnit, short wNpcClassId) {
     D2SCmdPresetTalkStrc packet;
     memset(&packet, 0, sizeof(packet));
     D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0xcca);
@@ -1732,7 +1732,7 @@ void __fastcall SendNpcInfoPacket(D2UnitStrc * pUnit, D2UnitStrc * pNpcUnit, sho
 
 // @sourcefile .\QUESTS\QUESTS.CPP
 // 1.14d mac: 0021697d
-BOOL __fastcall SendQuestInfoAndEventTrigger(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall SendQuestInfoAndEventTrigger(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2SCmdQuestEventTriggerStrc sEventTrigger;
     sEventTrigger.nPacketId = 0x89;
     sEventTrigger.nEventType = (uint8_t)pGame->pQuestControl->nEventId;
@@ -1750,7 +1750,7 @@ void __fastcall NotifyPlayersAboutEvent(::SGAMEDATA * pGame, uint8_t nEventId) {
 
 // @sourcefile .\QUESTS\QUESTS.CPP
 // 1.14d mac: 002169df
-void __fastcall SendNpcGossipPacket(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
+void __fastcall SendNpcGossipPacket(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pTarget) {
     D2SCmdPresetTalkStrc sPacket0x27Buf;
     D2QuestArgStrc sQuestArgsBuf;
     D2SCmdPresetTalkMessageListStrc* pTxtMsg = D2Common::Text::AllocTxtMessageForPacket0x27(pGame->pMemoryPool);
@@ -1793,7 +1793,7 @@ BOOL __fastcall OpenQuestChest(D2ObjectOperateFnArg * pOperation) {
         D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, Opened);
       }
 
-      D2UnitStrc* pObject = pOperation->sArg.pVictim;
+      ::UNIT* pObject = pOperation->sArg.pVictim;
       if (pObject) {
         pObject->eUnitFlags &= ~UNITFLAG_TARGETABLE;
       }
@@ -1806,7 +1806,7 @@ BOOL __fastcall OpenQuestChest(D2ObjectOperateFnArg * pOperation) {
 
 // @sourcefile .\QUESTS\QUESTS.CPP
 // 1.14d mac: 00216b93
-void __fastcall SendQuestState(D2UnitStrc * pUnit, int32_t nQuestId) {
+void __fastcall SendQuestState(::UNIT * pUnit, int32_t nQuestId) {
     D2SCmdQuestAlertStrc sPacket;
     memset(&sPacket, 0, sizeof(sPacket));
     sPacket.nQuestId = (uint8_t)nQuestId;
@@ -1818,7 +1818,7 @@ void __fastcall SendQuestState(D2UnitStrc * pUnit, int32_t nQuestId) {
 
 // @sourcefile .\QUESTS\QUESTS.CPP
 // 1.14d mac: 00216bf2
-void __fastcall SendQuestStatePacket(D2UnitStrc * pUnit, int bQuestId, uint8_t bReasoned) {
+void __fastcall SendQuestStatePacket(::UNIT * pUnit, int bQuestId, uint8_t bReasoned) {
     eD2LevelId eLevel;
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (pRoom) {
@@ -1852,7 +1852,7 @@ void __fastcall Unknown4(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestAr
 
 // Quest helper that spawns a monster (nMonstatClassId) at or near a desired tile (nSpawnX,nSpawnY) in pRoom. First nudges the point inward if it lies outside the room's DRLG bounds (up to 0x15 diagonal steps), then FindSpawnableLocation searches for a collision-free spot (COLLIDE_MONSTER) and SpawnMonsters as Neutral. On failure it retries with a wider search radius, optionally relocating to a better nearby room (DungeonFindRoomGame), up to ~0x14 attempts, finally falling back to the original coords. If bSetResurrectFlag is set, ORs UNITFLAG_ISRESURRECT|UNITFLAG_ISINIT onto the spawned monster. No return; side effect is the created monster unit.
 // 1.14d mac: 00216c8b
-D2UnitStrc * __fastcall SpawnMonsterNearCoords(::SGAMEDATA * pGame, int32_t nSpawnX, int32_t nSpawnY, ROOM * pRoom, int32_t bSetResurrectFlag, uint32_t nMonstatClassId) {
+::UNIT * __fastcall SpawnMonsterNearCoords(::SGAMEDATA * pGame, int32_t nSpawnX, int32_t nSpawnY, ROOM * pRoom, int32_t bSetResurrectFlag, uint32_t nMonstatClassId) {
     ROOM* pBestRoom = pRoom;
     D2DrlgRoomCoordsStrc sRoomCoords;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &sRoomCoords);
@@ -1883,7 +1883,7 @@ D2UnitStrc * __fastcall SpawnMonsterNearCoords(::SGAMEDATA * pGame, int32_t nSpa
       nX = sSpawnPoint.x;
     }
 
-    D2UnitStrc* pSpawnedMonster = Monster::Create::SpawnMonsterAtRoomPos(pGame, pSpawnRoom, nX, nY, nMonstatClassId, eD2MonsterAnimMode_ns::Neutral, -1, 0);
+    ::UNIT* pSpawnedMonster = Monster::Create::SpawnMonsterAtRoomPos(pGame, pSpawnRoom, nX, nY, nMonstatClassId, eD2MonsterAnimMode_ns::Neutral, -1, 0);
     if (!pSpawnedMonster) {
       pSpawnedMonster = Monster::Create::SpawnMonsterAtRoomPos(pGame, pSpawnRoom, nX, nY, nMonstatClassId, eD2MonsterAnimMode_ns::Neutral, 5, 0);
     }
@@ -1931,7 +1931,7 @@ D2UnitStrc * __fastcall SpawnMonsterNearCoords(::SGAMEDATA * pGame, int32_t nSpa
     return pSpawnedMonster;
 }
 
-void __fastcall OnUniqueMonsterSpawned(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall OnUniqueMonsterSpawned(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if ((int)eLevelId < 0x6c) {
@@ -1943,7 +1943,7 @@ void __fastcall OnUniqueMonsterSpawned(::SGAMEDATA * pGame, D2UnitStrc * pUnit) 
 }
 
 // 1.14d mac: 00216fd5
-uint32_t __fastcall CheckSpecialLevelCondition(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2LevelId eSourceLevelId, eD2LevelId eDestLevelId) {
+uint32_t __fastcall CheckSpecialLevelCondition(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2LevelId eSourceLevelId, eD2LevelId eDestLevelId) {
     uint32_t nCheckResult;
     uint32_t nResult;
     switch (eDestLevelId) {
@@ -1970,11 +1970,11 @@ uint32_t __fastcall CheckSpecialLevelCondition(::SGAMEDATA * pGame, D2UnitStrc *
 }
 
 // 1.14d mac: 00217047
-D2UnitStrc * __fastcall SpawnSuperUniqueAtPoint(::SGAMEDATA * pGame, D2UnitStrc * pUnit, POINT * pPoint, int32_t nType, int32_t nSuperUnique) {
+::UNIT * __fastcall SpawnSuperUniqueAtPoint(::SGAMEDATA * pGame, ::UNIT * pUnit, POINT * pPoint, int32_t nType, int32_t nSuperUnique) {
     int32_t nMonstatClassId = D2Common::DATATBLS::MonsterTbls::MapSuperUniqueId(nType, nSuperUnique);
     ROOM* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), pPoint->x, pPoint->y);
     if (pRoom) {
-      D2UnitStrc* pSpawnedMonster;
+      ::UNIT* pSpawnedMonster;
       pSpawnedMonster = Monsters::Spawn::SpawnMonster(pGame, pRoom, nMonstatClassId, pPoint->x, pPoint->y, 1);
       return pSpawnedMonster;
     }
@@ -1983,7 +1983,7 @@ D2UnitStrc * __fastcall SpawnSuperUniqueAtPoint(::SGAMEDATA * pGame, D2UnitStrc 
 }
 
 // 1.14d mac: 00217143
-void __fastcall DispatchPresetObjectLoad(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2MapAIStrc * pMapAI) {
+void __fastcall DispatchPresetObjectLoad(::SGAMEDATA * pGame, ::UNIT * pUnit, D2MapAIStrc * pMapAI) {
     if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_OBJECT) {
       return;
     }
@@ -2009,7 +2009,7 @@ void __fastcall DispatchPresetObjectLoad(::SGAMEDATA * pGame, D2UnitStrc * pUnit
 }
 
 // 1.14d mac: 002132c9
-void __fastcall AttachToUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, ROOM * pRoom, BOOL bExpectedResult) {
+void __fastcall AttachToUnit(::SGAMEDATA * pGame, ::UNIT * pUnit, ROOM * pRoom, BOOL bExpectedResult) {
     BOOL nAttachResult;
     bool bAttachFailed;
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
@@ -2185,7 +2185,7 @@ void __fastcall RemoveQuestTimer(D2QuestDataStrc * pQuestData, QUESTUPDATE pQues
 // Resends a player's full quest state to their client (called on (re)entering a game / quest log refresh). Sends the raw quest-record bitfield via the 0x28 PlayerQuestInfo packet, then walks the game's quest-data linked list computing each quest's display state into a 0x29-byte per-quest array using each quest's fpStatusFilter callback (or GetQuestLogDisplayState fallback). Builds and conditionally sends a 0x50 QuestSpecial packet carrying Act1 Den-of-Evil monsters-left, Act5 RescueOnMountArreat barbarians-left, and (once the Summoner is dead and Act2 reached) Tal Rasha's tomb symbol level id. Finally sends the assembled 0x52 PlayerQuestLog packet. Halts via ErrorManager on a malformed quest list / bad filter pointer.
 // @sourcefile .\QUESTS\QUESTS.CPP
 // 1.14d mac: 002140d8
-void __fastcall RefreshQuestDataForUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall RefreshQuestDataForUnit(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     uint8_t byStatusFilter;
     struct {
       uint8_t byMsgId52;
@@ -2264,7 +2264,7 @@ void __fastcall RefreshQuestDataForUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit)
 // Server-side quest initialization run when a player joins/enters the game. On first call (bPickedSet==0) it picks the quest set: for fresh games (nExperienceFrame==0) handles reconnect carry-over of completed quests (gbQuestReconnectMode), fires each quest's join-init handler (state-fn index 0xD), then runs the act-quest sequence filters (Den of Evil, Radament, Golden Bird, Fallen Angel, Siege/Haggorath) via pSequence. On subsequent calls fires handler index 0xE. Always sends the client its quest UI state: 0x5E (quest availability per extended quest's bIsNotIntroduction), 0x28 (PlayerQuestInfo from the difficulty's quest record), 0x29 (quest-log prep), and 0x89 (unique events) if Den-of-Evil QuestDataBool is set. Halts via ERROR_UnrecoverableInternalError on bad handler pointers.
 // @sourcefile .\QUESTS\QUESTS.CPP
 // 1.14d mac: 00214836
-void __fastcall OnPlayerJoinGame(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nExperienceFrame) {
+void __fastcall OnPlayerJoinGame(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nExperienceFrame) {
     D2QuestControlStrc* pQuestControl = pGame->pQuestControl;
     if (!pQuestControl->bPickedSet) {
       D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[pGame->nDifficulty];
@@ -2388,7 +2388,7 @@ using ::D2Common::Units::GetGUIDInline;
 // Quest reward delivery: creates an item from a 4-char item code at the given level and quality, sets full durability, and attempts to place it directly into the player's inventory. If inventory is full and bMustDrop is set, finds a nearby spawnable floor tile and drops it there instead; otherwise deletes the item. Returns the created item unit, or null on failure.
 // @sourcefile .\QUESTS\QUESTS.CPP
 // 1.14d mac: 0021593f
-D2UnitStrc * __fastcall ItemRewardItemInInventory(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t szRewardCode, int32_t nRewardLevel, eD2ItemQuality eQuality, BOOL bMustDrop) {
+::UNIT * __fastcall ItemRewardItemInInventory(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t szRewardCode, int32_t nRewardLevel, eD2ItemQuality eQuality, BOOL bMustDrop) {
     int _bInventoryPlaced;
     bool bInventoryPlaced;
     int32_t nSearchIterations;
@@ -2403,7 +2403,7 @@ D2UnitStrc * __fastcall ItemRewardItemInInventory(::SGAMEDATA * pGame, D2UnitStr
         nItemLvl = nRewardLevel;
       }
 
-      D2UnitStrc* pRewardItem = ITEMS::Items::Drop::CreateFromTemplate(pUnit, szRewardCode, pGame, 4, eQuality, 0, 1, nItemLvl, 0, 0, 0);
+      ::UNIT* pRewardItem = ITEMS::Items::Drop::CreateFromTemplate(pUnit, szRewardCode, pGame, 4, eQuality, 0, 1, nItemLvl, 0, 0, 0);
       if (!pRewardItem) {
         return nullptr;
       }
@@ -2443,7 +2443,7 @@ D2UnitStrc * __fastcall ItemRewardItemInInventory(::SGAMEDATA * pGame, D2UnitStr
 // Server-side act-travel gate triggered when a player talks to a caravan/escort NPC. Branches on the NPC monster class: Warriv (Act1->2) marks QUEST_AbleGoToAct2 Completed+JustCompleted, sends quest info, and pushes SCMD 0x61 CanGoToAct(2); if Sisters quest just completed it also fires that quest's handler[3] (with IsBadCodePtr guard) and force-starts A1Q4. Meshif (Act2->3) completes The Horadric Staff (removing 'msf '/'vip ' staff items), marks AbleGoToAct3, grants Act II reward, sends CanGoToAct(3). Tyrael (Act4->5, expansion only) marks AbleGoToAct5, grants reward, sends quest-state 0x5D then CanGoToAct(5). Guarded by dwTradeTick so each transition packet sends once.
 // @sourcefile .\QUESTS\QUESTS.CPP
 // 1.14d mac: 00215fba
-void __fastcall ProcessActTransition(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pMonster, int32_t nDestinationAct, int32_t nUnused) {
+void __fastcall ProcessActTransition(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pMonster, int32_t nDestinationAct, int32_t nUnused) {
     D2UnitDataPlayerStrc* pPlayerDataSaved;
     QUESTCALLBACKFN lpfn;
     BOOL bQuestState;
@@ -2570,8 +2570,8 @@ void __fastcall ProcessActTransition(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
 // Act change through the Act 4 portal. For level 0x66 (Durance of Hate level 3): if not already allowed into Act 4, marks QUEST_KhalimsWill Completed+JustCompleted, removes all five Khalim's-body-part quest items from inventory, grants the Act 3 transition reward, and sends a 0x28 quest-info packet plus a 0x61 CanGoToAct(4) packet to the client. For any other level delegates to HandleKhalimsWillCompletion (game-wide broadcast path).
 // @sourcefile .\QUESTS\QUESTS.CPP
 // 1.14d mac: 00216450
-void __fastcall HellPortalActChange(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2LevelId nLevelId, D2UnitStrc * pObject) {
-    D2UnitStrc* pQuestItem;
+void __fastcall HellPortalActChange(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2LevelId nLevelId, ::UNIT * pObject) {
+    ::UNIT* pQuestItem;
     D2ClientStrc* pClient;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2UnitDataPlayerStrc* pPlayerData2 = D2Common::Units::GetPlayerData(pUnit);
@@ -2627,7 +2627,7 @@ void __fastcall HellPortalActChange(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2
 }
 
 // 1.14d mac: 0023cbdc
-BOOL __fastcall CheckNearbyPrisoners(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pUnitFallback) {
+BOOL __fastcall CheckNearbyPrisoners(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pUnitFallback) {
     if (!pUnit) {
       if (pGame->nGameType == SGAMETYPE_SINGLEPLAYER) {
         D2ClientStrc* pClient = GAME::Clients::GetFirstClientOfGame(pGame);
@@ -2647,7 +2647,7 @@ BOOL __fastcall CheckNearbyPrisoners(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
     if (pRoom) {
       D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nRoomCount);
       for (uint32_t nRoomIndex = 0; nRoomIndex < nRoomCount; ++nRoomIndex) {
-        for (D2UnitStrc* pIterUnit = ppAdjacentRooms[nRoomIndex]->pUnitList; pIterUnit; pIterUnit = pIterUnit->ptRoomNext) {
+        for (::UNIT* pIterUnit = ppAdjacentRooms[nRoomIndex]->pUnitList; pIterUnit; pIterUnit = pIterUnit->ptRoomNext) {
           if (GetTypeInline(pIterUnit) == UNIT_MONSTER && GetClassIdInline(pIterUnit) == 0x1b2 && GetAnimModeInline(pIterUnit) == eD2MonsterAnimMode_ns::Dead) {
             return 1;
           }
@@ -2675,7 +2675,7 @@ static void __stdcall sAddPlayerGUIDToTrackingList(uint32_t nPlayerGUID, int32_t
 }
 
 static void * keep_00543560 = (0 ? (GetSuperUniqueHcIdx(*(int *)0), (void *)0) : (void *)0);
-static void * keep_00544f60 = (0 ? (sMarkNPCsAsIntroduced(*(::SGAMEDATA * *)0, *(int32_t * *)0, *(D2UnitStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_00544f60 = (0 ? (sMarkNPCsAsIntroduced(*(::SGAMEDATA * *)0, *(int32_t * *)0, *(::UNIT * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_00545d40 = (0 ? (sInitQuestDataStruct(*(::SGAMEDATA * *)0, *(uint32_t *)0, *(bool *)0, *(D2QuestDataStrc * *)0), (void *)0) : (void *)0);
 static void * keep_00594700 = (0 ? (sAddPlayerGUIDToTrackingList(*(uint32_t *)0, *(int32_t *)0, *(D2QuestDataA1Q5Strc * *)0), (void *)0) : (void *)0);
 

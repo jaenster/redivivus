@@ -24,7 +24,7 @@ struct D2DifficultyLevelsTxt;
 struct D2PoolManagerStrc;
 struct D2StatesDataTbls;
 struct D2StatesTxt;
-struct D2UnitStrc;
+struct UNIT;
 typedef uint32_t eD2Skills;
 typedef uint32_t eD2States;
 typedef uint32_t eD2UnitType;
@@ -99,7 +99,7 @@ void __fastcall BuildStatesDataBitMask(struct D2StatesDataTbls * pStatesData, ui
 void __fastcall BuildStatesDataList(struct D2AllStatesDataTbl * * ppAllStatesData, short * pCounter, uint32_t nFlag);
 // @sourcefile .\DATATBLS\DataTbls.cpp
 void __fastcall StatesAllocItemTypesStateDataTable(struct D2AllStatesDataTbl * * ppAllStatesData, short * pCounter, int32_t nOffset);
-char * __stdcall GetUnitClassIdToName(struct D2UnitStrc * pUnit, char * szResult, uint32_t nSize);
+char * __stdcall GetUnitClassIdToName(struct UNIT * pUnit, char * szResult, uint32_t nSize);
 char * __stdcall GetNameByClassIdAndType(eD2UnitType eUnitType, int16_t nClassId, char * szResult, uint32_t nSize);
 void __stdcall StoreDataTables(char * szFileName, void * pWriteBuffer, size_t nSize, uint32_t nRecordCount);
 // @sourcefile .\DATATBLS\DataTbls.cpp

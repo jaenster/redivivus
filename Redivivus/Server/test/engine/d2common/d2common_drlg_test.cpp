@@ -300,7 +300,7 @@ TEST_CASE("d2common: the Blood Moor's cave warp leads to the Den of Evil and bac
     // TakeStairsInternal gives the warp record and the destination's warp unit of that class,
     // if one is spawned there.
     D2LvlWarpTxt * pStairsTxt = nullptr;
-    D2UnitStrc * pWarp = Dun::TakeStairsInternal(pRoom, (eD2LevelId)nWarpId, &pStairsTxt);
+    UNIT * pWarp = Dun::TakeStairsInternal(pRoom, (eD2LevelId)nWarpId, &pStairsTxt);
     CHECK(pStairsTxt == pBack);
     if (pWarp) {
         CHECK(pWarp->eType == UNIT_ROOMTILE);

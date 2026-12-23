@@ -41,15 +41,15 @@ ActSpot SpotIn(::SGAMEDATA * pGame, int nAct, eD2LevelId eLevel) {
     return t;
 }
 
-uint32_t Mode(D2UnitStrc * p) {
+uint32_t Mode(UNIT * p) {
     return UnitGetMode(p);
 }
 
 // Swaps a unit's class id for the scope (DispatchObjectEvent switches on UnitGetClass only).
 struct ClassAs {
-    D2UnitStrc * p;
+    UNIT * p;
     uint32_t n;
-    ClassAs(D2UnitStrc * pUnit, uint32_t nClass) : p(pUnit), n(pUnit->nClassId) { p->nClassId = nClass; }
+    ClassAs(UNIT * pUnit, uint32_t nClass) : p(pUnit), n(pUnit->nClassId) { p->nClassId = nClass; }
     ~ClassAs() { p->nClassId = n; }
 };
 
@@ -78,7 +78,7 @@ TEST_CASE("quests: QUESTS CheckNearbyPrisoners finds a dead 0x1b2 in the unit's 
     REQUIRE(tPlayer.Ok());
     ::SGAMEDATA * pGame = tPlayer.pGame;
     SpawnScope tSpawn(pGame);
-    D2UnitStrc * pPrisoner = MonsterBeside(tPlayer, 0x1b2, 3, 3);
+    UNIT * pPrisoner = MonsterBeside(tPlayer, 0x1b2, 3, 3);
     REQUIRE(pPrisoner);
 
     // alive: the class matches but the mode is not Dead (12)
@@ -93,7 +93,7 @@ TEST_CASE("quests: QUESTS CheckNearbyPrisoners finds a dead 0x1b2 in the unit's 
     // single player: the first client's unit stands in before the fallback
     pGame->nGameType = SGAMETYPE_SINGLEPLAYER;
     D2ClientStrc * pFirst = D2Game::GAME::Clients::GetFirstClientOfGame(pGame);
-    D2UnitStrc * pFirstUnit = pFirst ? D2Game::GAME::Clients::ClientGetControlUnit(pFirst, 0) : nullptr;
+    UNIT * pFirstUnit = pFirst ? D2Game::GAME::Clients::ClientGetControlUnit(pFirst, 0) : nullptr;
     if (pFirstUnit == tPlayer.pUnit) {
         CHECK(Q::CheckNearbyPrisoners(pGame, nullptr, nullptr) == 1);
     }
@@ -116,8 +116,8 @@ TEST_CASE("quests: QUESTS OnMonsterKilled resolves single-player and minion kill
     D2QuestDataStrc * pDen = Quest(pGame, QUESTINT_DenOfEvil);
     pDen->sStateFunctions.fpQuestStateHandler[8] = SpyHandler;
     pDen->bIsActive = 1;
-    D2UnitStrc * pVictim = MonsterBeside(tPlayer, MonsterUnitSkeleton1, 3, 3);
-    D2UnitStrc * pMinion = MonsterBeside(tPlayer, MonsterUnitSkeleton1, -3, -3);
+    UNIT * pVictim = MonsterBeside(tPlayer, MonsterUnitSkeleton1, 3, 3);
+    UNIT * pMinion = MonsterBeside(tPlayer, MonsterUnitSkeleton1, -3, -3);
     REQUIRE((pVictim && pMinion));
     REQUIRE(Q::AttachToUnitByQuestId(pGame, pVictim, QUESTINT_DenOfEvil) == 1);
 
@@ -125,7 +125,7 @@ TEST_CASE("quests: QUESTS OnMonsterKilled resolves single-player and minion kill
     const eD2HostGameType eType = pGame->nGameType;
     pGame->nGameType = SGAMETYPE_SINGLEPLAYER;
     D2ClientStrc * pFirst = D2Game::GAME::Clients::GetFirstClientOfGame(pGame);
-    D2UnitStrc * pFirstUnit = pFirst ? D2Game::GAME::Clients::ClientGetControlUnit(pFirst, 0) : nullptr;
+    UNIT * pFirstUnit = pFirst ? D2Game::GAME::Clients::ClientGetControlUnit(pFirst, 0) : nullptr;
     SpyCalls().clear();
     Q::OnMonsterKilled(pGame, pVictim, nullptr);
     pGame->nGameType = eType;
@@ -287,7 +287,7 @@ TEST_CASE("quests: QUESTS the Golden Bird drop arms on an Act III kill and the c
     ActSpot t = SpotIn(pGame, 2, LEVEL_SpiderForest);
     REQUIRE(t.pRoom);
     SpawnScope tSpawn(pGame);
-    D2UnitStrc * pMonster = Q::SpawnMonsterNearCoords(pGame, t.nX, t.nY, t.pRoom, 0, MonsterUnitSkeleton1);
+    UNIT * pMonster = Q::SpawnMonsterNearCoords(pGame, t.nX, t.nY, t.pRoom, 0, MonsterUnitSkeleton1);
     REQUIRE(pMonster);
     D2QuestDataStrc * pBird = Quest(pGame, QUESTINT_TheGoldenBird);
     D2QuestDataStrc * pBlade = Quest(pGame, QUESTINT_BladeOfTheOldReligion);
@@ -317,7 +317,7 @@ TEST_CASE("quests: QUESTS the Golden Bird drop arms on an Act III kill and the c
     CHECK(pData->bCanDropBird == 1);
 
     // an Act I unit never reaches the bird
-    D2UnitStrc * pTown = MonsterBeside(tPlayer, MonsterUnitSkeleton1, 3, 3);
+    UNIT * pTown = MonsterBeside(tPlayer, MonsterUnitSkeleton1, 3, 3);
     REQUIRE(pTown);
     Q::CheckGoldenBirdDrop(pGame, pTown);
     CHECK_FALSE(OnEventList(pTown, pBird));
@@ -330,7 +330,7 @@ TEST_CASE("quests: QUESTS HandleClientQuestMessage answers the stone order for a
     ::SGAMEDATA * pGame = tPlayer.pGame;
     QuestScope tScope(pGame);
     CHECK(Q::Unknown2(tPlayer.pUnit) == 0);  // a new character carries no quest item
-    D2UnitStrc * pItem = GiveItem(tPlayer, Code4('b', 'k', 'd', ' '));
+    UNIT * pItem = GiveItem(tPlayer, Code4('b', 'k', 'd', ' '));
     REQUIRE(pItem);
     // Unknown2: 1 when a carried item's ItemsTxt dwBitfield1 has bit 1 (the table decides for 'bkd ')
     CHECK(Q::Unknown2(tPlayer.pUnit) == (D2Common::ITEMS::Items::GetBitFieldAnd0x02(pItem->nClassId) ? 1u : 0u));
@@ -353,7 +353,7 @@ TEST_CASE("quests: QUESTS HandleClientQuestMessage answers the stone order for a
     CHECK(FindFramedPacket(tPlayer.Drain(), 0x50, 15).empty());
     Q::RemoveQuestItemFromPlayer(pGame, tPlayer.pUnit, Code4('b', 'k', 'd', ' '));
     // another held item (not 'bkd ', not 'trs '): nothing
-    D2UnitStrc * pOther = GiveItem(tPlayer, Code4('b', 'k', 's', ' '));
+    UNIT * pOther = GiveItem(tPlayer, Code4('b', 'k', 's', ' '));
     REQUIRE(pOther);
     Q::HandleClientQuestMessage(pGame, tPlayer.pUnit, UnitGetId(pOther));
     CHECK(FindFramedPacket(tPlayer.Drain(), 0x50, 15).empty());

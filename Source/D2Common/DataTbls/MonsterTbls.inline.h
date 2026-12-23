@@ -72,7 +72,7 @@ inline uint32_t MONSTATS_TestFlagInline(const D2MonStatsTxt * pMonStatsTxt, TxtM
     return (uint32_t)pMonStatsTxt->aFlagBytes[(int)nFlag >> 3] & Fog::BitBuffer::gadwBitMasks[nFlag & 7];
 }
 
-__attribute__((noinline)) inline int32_t __fastcall MonStatsGetBaseId(D2UnitStrc * pUnit) {
+__attribute__((noinline)) inline int32_t __fastcall MonStatsGetBaseId(UNIT * pUnit) {
     if (!pUnit || pUnit->eType != UNIT_MONSTER) {
       return -1;
     }

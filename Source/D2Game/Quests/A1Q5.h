@@ -22,7 +22,7 @@ struct D2QuestArgStrc;
 struct D2QuestDataA1Q5Strc;
 struct D2QuestDataStrc;
 struct D2QuestGUIDStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct SGAMEDATA;
 typedef uint32_t eD2Quests;
 
@@ -31,9 +31,9 @@ namespace D2Game::Quests::QUESTS::A1Q5 {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-BOOL __fastcall NotifyQuestStateToPlayer(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall NotifyQuestStateToPlayer(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // A1Q5 "Forgotten Tower" — on-join sync callback. Reads the joining player's persisted quest record; if the tower is not yet Completed or RewardAwaits, inspects the shared quest nStateFlag/nStateFlagPrev and re-applies the matching SetQuestState (Step0x02–0x06) to the player's bit buffer so late-joiners see the correct journal progress. No loot or reward granted here.
-BOOL __fastcall SyncQuestStepToPlayer(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall SyncQuestStepToPlayer(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // Act 1 Quest 5 (The Forgotten Tower / Cairn Stones) quest message callback. Driven by pQuestArgs message/NPC indices: on the intro message (0x7f) advances the quest state machine and syncs the step to players (SyncQuestStepToPlayer); on the relevant NPC+message pairs, if the player has just completed Forgotten Tower it runs the quest sequence filter and bookkeeps the per-player Cairn-stone object GUID list in the A1Q4 quest-specific data (finds the player's stone slot, compacts the GUID array, updates tree-object counters). No return; side-effects quest state and broadcasts.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q5.cpp
 void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
@@ -48,24 +48,24 @@ void __fastcall Unknown1(struct D2QuestDataStrc * pQuestData, struct D2ObjectIni
 // GUID into the quest's shared player-list (so the rune/gold reward isn't double-granted), then marks
 // this player's record QUESTSTATE_Completed + QUESTSTATE_JustCompleted. Does NOT itself drop loot;
 // it stamps quest state so the kill/loot path treats the tower as cleared for this player.
-BOOL __fastcall SetRewardForPlayersInTower(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall SetRewardForPlayersInTower(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // A1Q5 "The Forgotten Tower" - Tower Tome operate fn (OperateFn 6), the book that starts the quest.
 // Plays the object's open animation (SetEvent) when the operator unit is null/dead, makes sure the quest exists and is past introduction, sends the NPC-info packet (0x7f) to the operator and moves the quest state flag to 2 (quest log entry granted), setting bTalkedToNPC on the first transition.
 // Slot from objects.txt OperateFn 6.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q5.cpp
 BOOL __fastcall OperateFuncReadTowerTome(struct D2ObjectOperateFnArg * pOperation);
 // A1Q5 (Forgotten Tower) per-player completion iterator callback (invoked from OnTowerComplete for each player). Skips players already Completed. If the player is in LEVEL_TowerCellarLevel5: sets JustCompleted+Completed, clears RewardAwaits, fires attach-sound event 0x25, and appends the player GUID into the quest's bounded reward-GUID array (capacity 0xc). Players outside the tower level receive QUESTSTATE_CannotCompleteQuestInGame instead.
-BOOL __fastcall MarkCompleteForPlayersInTower(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall MarkCompleteForPlayersInTower(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // A1Q5 "Tools of the Trade" (Horadric Malus) quest-state handler slot[3]. On dialog index 0x14: advances state 0->2 (sets flag); on index 0x19: advances toward state 3. Broadcasts the new quest state to all players via SetStateAndBroadcast and re-syncs each player with SyncQuestStepToPlayer. In the non-intro path (pTextControl==1) at state 2 it finalizes once the player's quest record shows Completed, and at state 5 removes the player from the tracking list and deactivates the quest when no objects remain.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q5.cpp
 void __fastcall ChangedLevelCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q5.cpp
-void __fastcall CheckAndUpdateOnAreaEntry(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nAreaFlag);
+void __fastcall CheckAndUpdateOnAreaEntry(::SGAMEDATA * pGame, struct UNIT * pUnit, int32_t nAreaFlag);
 bool __fastcall SequenceFilter(struct D2QuestDataStrc * pQuestData);
-bool __fastcall ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct D2UnitStrc * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2UnitStrc * pUnitEx);
-BOOL __fastcall SetCannotCompleteInGame(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
-void __fastcall SetPartyMemberRewardStates(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
-BOOL __fastcall PropagateRewardToParty(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+bool __fastcall ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct UNIT * pUnit, struct D2BitBufferStrc * pBitBuffer, struct UNIT * pUnitEx);
+BOOL __fastcall SetCannotCompleteInGame(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
+void __fastcall SetPartyMemberRewardStates(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
+BOOL __fastcall PropagateRewardToParty(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 void __fastcall SetCompletionForTrackedPlayers(::SGAMEDATA * pGame, struct D2QuestGUIDStrc * pQuestGUIDBase, eD2Quests eQuest, int32_t nSoundId);
 uint8_t __fastcall TimerNotifyCompletion(::SGAMEDATA * pGame, struct D2QuestDataStrc * pQuestData);
 // A1Q5 at 0x5954f0 | "The Forgotten Tower" — Countess death visual/loot effect spawner.
@@ -81,7 +81,7 @@ void __stdcall SpawnCountessDeathEffect(struct D2QuestDataStrc * pQuestData, str
 // if the reward has been distributed (bRewardDistributed) but the death animation hasn't yet played
 // (bDeathEffectPlayed==false), schedules event 7 on the unit ~10 frames out to play the final
 // death/treasure animation. No quest-record state changes; gates purely on A1Q5-specific flags.
-void __fastcall TriggerCountessDeathEffect(struct D2QuestDataStrc * pQuestData, struct D2UnitStrc * pUnit);
+void __fastcall TriggerCountessDeathEffect(struct D2QuestDataStrc * pQuestData, struct UNIT * pUnit);
 // A1Q5 "Forgotten Tower" — quest callback slot 8, fired on the Countess's death. Records the Countess's death coordinates into quest-specific data. If the quest is past the intro gate (bIsNotIntroduction): advances shared state to nStateFlag=5, marks bQuestCompleted and bRewardDistributed, iterates all players to mark completion and set rewards (MarkCompleteForPlayersInTower, SetRewardForPlayersInTower, PropagateRewardToParty, SetCannotCompleteInGame), broadcasts QUESTSTATE_JustCompleted, arms the completion-notify timer, and (conditionally) registers callback slot 10 for multi-player reward distribution. Also triggers SpawnCountessDeathEffect and, if the death effect hasn't played yet, schedules a deferred game event.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q5.cpp
 void __fastcall MonsterKilledCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);

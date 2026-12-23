@@ -184,7 +184,7 @@
 
 #ifndef RECON_FPTD_fnRoomUnitScanCallback
 #define RECON_FPTD_fnRoomUnitScanCallback
-typedef int32_t (__fastcall *fnRoomUnitScanCallback)(D2UnitStrc * pSourceUnit, D2UnitStrc * pCandidate, D2UnitStrc * * ppBestUnit, int32_t * pnBestValue);
+typedef int32_t (__fastcall *fnRoomUnitScanCallback)(::UNIT * pSourceUnit, ::UNIT * pCandidate, ::UNIT * * ppBestUnit, int32_t * pnBestValue);
 #endif
 
 static int gnDenOfEvilLightTimerTick = -0x1; D2_STATIC_GUARD(gnDenOfEvilLightTimerTick, "gnDenOfEvilLightTimerTick");
@@ -195,14 +195,14 @@ static uint32_t gnDiabloSpawnLightActive = 0; D2_STATIC_GUARD(gnDiabloSpawnLight
 // also labelled: SecondsUntilGameEnds
 static int32_t gnGameEndTime = 0; D2_STATIC_GUARD(gnGameEndTime, "gnGameEndTime");
 static uint32_t gbWorldstoneShouldShake = 0; D2_STATIC_GUARD(gbWorldstoneShouldShake, "gbWorldstoneShouldShake");
-static D2UnitStrc * gaActiveUnitSlots[8] = {}; D2_STATIC_GUARD(gaActiveUnitSlots, "gaActiveUnitSlots");
+static ::UNIT * gaActiveUnitSlots[8] = {}; D2_STATIC_GUARD(gaActiveUnitSlots, "gaActiveUnitSlots");
 
 namespace D2Client::Source::ClientEngine {
 
 // 1.14d mac: 0008024f
 void __stdcall QuestEventCairnStonesPortal() {
     D2MissilesTxt* pMissilesTxt;
-    D2UnitStrc* pUnit = UNIT::Player::UnitGetControlUnit();
+    ::UNIT* pUnit = UNIT::Player::UnitGetControlUnit();
     if (!pUnit) {
       return;
     }
@@ -212,7 +212,7 @@ void __stdcall QuestEventCairnStonesPortal() {
       return;
     }
 
-    D2UnitStrc* pCairnStone = D2Common::Units::UnitFinds::FindUnitInNeighboredRooms(pRoom, UNIT_OBJECT, 0x11);
+    ::UNIT* pCairnStone = D2Common::Units::UnitFinds::FindUnitInNeighboredRooms(pRoom, UNIT_OBJECT, 0x11);
     if (!pCairnStone) {
       return;
     }
@@ -236,7 +236,7 @@ void __stdcall DenOfEvilSpecific(ROOM * pRoom) {
     D2SkillArgStrc sSkillArg;
     D2DrlgRoomCoordsStrc sRoomCoords;
     int nSavedX;
-    D2UnitStrc* pPlayer = UNIT::Player::UnitGetControlUnit();
+    ::UNIT* pPlayer = UNIT::Player::UnitGetControlUnit();
     if (!pPlayer) {
       return;
     }
@@ -291,7 +291,7 @@ void __stdcall ApplyDenOfEvilLighting() {
 
 // 1.14d mac: 0008037b
 void __stdcall QuestEventPlaceHoradricStaff() {
-    D2UnitStrc* pPlayer = UNIT::Player::UnitGetControlUnit();
+    ::UNIT* pPlayer = UNIT::Player::UnitGetControlUnit();
     if (!pPlayer) {
       return;
     }
@@ -301,7 +301,7 @@ void __stdcall QuestEventPlaceHoradricStaff() {
       return;
     }
 
-    D2UnitStrc* pUnit = D2Common::Units::UnitFinds::FindUnitInNeighboredRooms(pRoom, UNIT_OBJECT, 0x98);
+    ::UNIT* pUnit = D2Common::Units::UnitFinds::FindUnitInNeighboredRooms(pRoom, UNIT_OBJECT, 0x98);
     if (!pUnit) {
       return;
     }
@@ -327,13 +327,13 @@ using ::D2Common::Units::GetGUIDInline;
 void __stdcall QuestEventRestoreTaintedSun() {
     int nY;
     int nX;
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (!pPlayer) {
       return;
     }
 
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pPlayer);
-    D2UnitStrc* pObject = D2Common::Units::UnitFinds::FindUnitInNeighboredRooms(pRoom, UNIT_OBJECT, 0x95);
+    ::UNIT* pObject = D2Common::Units::UnitFinds::FindUnitInNeighboredRooms(pRoom, UNIT_OBJECT, 0x95);
     if (!pObject) {
       return;
     }
@@ -367,7 +367,7 @@ void __stdcall QuestEventRestoreTaintedSun() {
 // 1.14d mac: 00080640
 void __stdcall QuestEventDiabloSpawnInChaosSanctuary() {
     gnDiabloSpawnLightActive = 1;
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (!pPlayer) {
       return;
     }
@@ -390,7 +390,7 @@ void __stdcall QuestEventDiabloSpawnInChaosSanctuary() {
 
 // 1.14d mac: 00080747
 void __stdcall QuestEventHoradricForge() {
-    D2UnitStrc* pPlayer = UNIT::Player::UnitGetControlUnit();
+    ::UNIT* pPlayer = UNIT::Player::UnitGetControlUnit();
     if (!pPlayer) {
       return;
     }
@@ -400,7 +400,7 @@ void __stdcall QuestEventHoradricForge() {
       return;
     }
 
-    D2UnitStrc* pUnit = D2Common::Units::UnitFinds::FindUnitInNeighboredRooms(pRoom, UNIT_OBJECT, 0x178);
+    ::UNIT* pUnit = D2Common::Units::UnitFinds::FindUnitInNeighboredRooms(pRoom, UNIT_OBJECT, 0x178);
     if (!pUnit) {
       return;
     }
@@ -426,7 +426,7 @@ void __stdcall QuestEventStartGameEndCountdown() {
 }
 
 // 1.14d mac: 0007eff0
-void __fastcall SpawnOverseerControlMissile(D2UnitStrc * pUnit) {
+void __fastcall SpawnOverseerControlMissile(::UNIT * pUnit) {
     int nY;
     int32_t nX;
     if (!pUnit) {
@@ -451,7 +451,7 @@ void __fastcall SpawnOverseerControlMissile(D2UnitStrc * pUnit) {
       nX = 0;
     }
 
-    D2UnitStrc* pMissile = UNIT::Missile::CastAttack(pUnit, MISSILE_Overseercontrol, nX, nY, SKILL_Attack, 1);
+    ::UNIT* pMissile = UNIT::Missile::CastAttack(pUnit, MISSILE_Overseercontrol, nX, nY, SKILL_Attack, 1);
     if (!pMissile) {
       return;
     }
@@ -461,7 +461,7 @@ void __fastcall SpawnOverseerControlMissile(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 000808a0
 void __stdcall QuestEventFreeAnyaFromIce() {
-    D2UnitStrc* pPlayer = UNIT::Player::UnitGetControlUnit();
+    ::UNIT* pPlayer = UNIT::Player::UnitGetControlUnit();
     if (!pPlayer) {
       return;
     }
@@ -471,7 +471,7 @@ void __stdcall QuestEventFreeAnyaFromIce() {
       return;
     }
 
-    D2UnitStrc* pUnit = D2Common::Units::UnitFinds::FindUnitInNeighboredRooms(pRoom, UNIT_OBJECT, 0x1cc);
+    ::UNIT* pUnit = D2Common::Units::UnitFinds::FindUnitInNeighboredRooms(pRoom, UNIT_OBJECT, 0x1cc);
     if (!pUnit) {
       return;
     }
@@ -488,7 +488,7 @@ void __stdcall QuestEventFreeAnyaFromIce() {
 
 // 1.14d mac: 00080984
 void __stdcall QuestEventNihlathakTransformation() {
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (!pPlayer) {
       return;
     }
@@ -498,7 +498,7 @@ void __stdcall QuestEventNihlathakTransformation() {
       return;
     }
 
-    D2UnitStrc* pNihlathak = D2Common::Units::UnitFinds::FindUnitInNeighboredRooms(pRoom, UNIT_MONSTER, 0x20e);
+    ::UNIT* pNihlathak = D2Common::Units::UnitFinds::FindUnitInNeighboredRooms(pRoom, UNIT_MONSTER, 0x20e);
     if (!pNihlathak) {
       return;
     }
@@ -516,7 +516,7 @@ void __stdcall QuestEventWorldstoneShake() {
 }
 
 // 1.14d mac: 0007f09c
-void __fastcall SpawnAncientDeathMissile(D2UnitStrc * pUnit) {
+void __fastcall SpawnAncientDeathMissile(::UNIT * pUnit) {
     int32_t nTargetClassId;
     D2SkillArgStrc sSkillArg;
     if (!pUnit) {
@@ -547,7 +547,7 @@ void __fastcall SpawnAncientDeathMissile(D2UnitStrc * pUnit) {
     }
 
     eD2UnitType eFindType = UNIT_OBJECT;
-    D2UnitStrc* pTarget = D2Common::Units::UnitFinds::FindUnitInNeighboredRooms(D2Common::Units::UnitGetRoom(pUnit), eFindType, nTargetClassId);
+    ::UNIT* pTarget = D2Common::Units::UnitFinds::FindUnitInNeighboredRooms(D2Common::Units::UnitGetRoom(pUnit), eFindType, nTargetClassId);
     if (!pTarget) {
       return;
     }
@@ -580,7 +580,7 @@ void __fastcall SpawnAncientDeathMissile(D2UnitStrc * pUnit) {
 
     sSkillArg.nUnitY = nUnitYValue;
     sSkillArg.nSkillLevel = 1;
-    D2UnitStrc* pMissile = UNIT::Missile::CreateMissile(&sSkillArg);
+    ::UNIT* pMissile = UNIT::Missile::CreateMissile(&sSkillArg);
     if (!pMissile) {
       return;
     }
@@ -633,14 +633,14 @@ void __fastcall DispatchQuestEvent(int32_t nEventId) {
 }
 
 // 1.14d mac: 0007f236
-void __fastcall BossDeathBloodRaven(D2UnitStrc * pUnit) {
+void __fastcall BossDeathBloodRaven(::UNIT * pUnit) {
     D2SkillArgStrc sSkillArg;
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nMissileTxtNo = MISSILE_Brdeathcontrol;
     sSkillArg.pOwner = pUnit;
     sSkillArg.pMissile = pUnit;
     sSkillArg.nSkillLevel = 1;
-    D2UnitStrc* pMissile = UNIT::Missile::CreateMissile(&sSkillArg);
+    ::UNIT* pMissile = UNIT::Missile::CreateMissile(&sSkillArg);
     if (pMissile) {
       D2Common::Units::Missile::SetTargetX(pMissile, 0x32);
     }
@@ -656,8 +656,8 @@ void __fastcall BossDeathBloodRaven(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0007f2c6
-void __fastcall SpawnTowerMistEffect(D2UnitStrc * pUnit) {
-    D2UnitStrc* pTarget = D2Common::Units::UnitFinds::FindUnitInNeighboredRooms(D2Common::Units::UnitGetRoom(pUnit), UNIT_OBJECT, 0x173);
+void __fastcall SpawnTowerMistEffect(::UNIT * pUnit) {
+    ::UNIT* pTarget = D2Common::Units::UnitFinds::FindUnitInNeighboredRooms(D2Common::Units::UnitGetRoom(pUnit), UNIT_OBJECT, 0x173);
     uint32_t nX;
     uint32_t nY;
     if (pTarget) {
@@ -678,15 +678,15 @@ void __fastcall SpawnTowerMistEffect(D2UnitStrc * pUnit) {
     sSkillArg.nUnitY = nY;
     sSkillArg.nSkillLevel = 1;
     UNIT::Missile::CreateMissile(&sSkillArg);
-    D2UnitStrc* pMissile = UNIT::Missile::CastAttack(pUnit, MISSILE_Towerchestspawner, nX, nY, SKILL_Attack, 1);
+    ::UNIT* pMissile = UNIT::Missile::CastAttack(pUnit, MISSILE_Towerchestspawner, nX, nY, SKILL_Attack, 1);
     if (pMissile) {
       D2Common::Units::Missile::SetTargetY(pMissile, 0);
     }
 }
 
 // 1.14d mac: 0007f433
-void __fastcall SpawnOrbMistEffect(D2UnitStrc * pUnit) {
-    D2UnitStrc* pTarget = D2Common::Units::UnitFinds::FindUnitInNeighboredRooms(D2Common::Units::UnitGetRoom(pUnit), UNIT_OBJECT, 0x182);
+void __fastcall SpawnOrbMistEffect(::UNIT * pUnit) {
+    ::UNIT* pTarget = D2Common::Units::UnitFinds::FindUnitInNeighboredRooms(D2Common::Units::UnitGetRoom(pUnit), UNIT_OBJECT, 0x182);
     uint32_t nX;
     uint32_t nY;
     if (pTarget) {
@@ -707,21 +707,21 @@ void __fastcall SpawnOrbMistEffect(D2UnitStrc * pUnit) {
     sSkillArg.nUnitX = nX;
     sSkillArg.nUnitY = nY;
     sSkillArg.nSkillLevel = 1;
-    D2UnitStrc* pMissile = UNIT::Missile::CreateMissile(&sSkillArg);
+    ::UNIT* pMissile = UNIT::Missile::CreateMissile(&sSkillArg);
     if (pMissile && pTarget) {
       D2Common::Units::Missile::SetTargetX(pMissile, UnitGetId(pTarget));
     }
 }
 
 // 1.14d mac: 0007f5de
-void __fastcall BossDeathMephisto(D2UnitStrc * pUnit) {
+void __fastcall BossDeathMephisto(::UNIT * pUnit) {
     D2SkillArgStrc sSkillArg;
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nMissileTxtNo = MISSILE_Mephistodeathcontrol;
     sSkillArg.pOwner = pUnit;
     sSkillArg.pMissile = pUnit;
     sSkillArg.nSkillLevel = 1;
-    D2UnitStrc* pMissile = UNIT::Missile::CreateMissile(&sSkillArg);
+    ::UNIT* pMissile = UNIT::Missile::CreateMissile(&sSkillArg);
     if (pMissile) {
       D2Common::Units::Missile::SetTargetX(pMissile, 0x4b);
       D2Common::Units::Missile::SetTargetY(pMissile, 0x4b);
@@ -742,7 +742,7 @@ void __fastcall BossDeathMephisto(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0007f69f
-void __fastcall BossDeathAndariel(D2UnitStrc * pUnit) {
+void __fastcall BossDeathAndariel(::UNIT * pUnit) {
     D2SkillArgStrc sSkillArg;
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nMissileTxtNo = MISSILE_Andycontrol0;
@@ -752,10 +752,10 @@ void __fastcall BossDeathAndariel(D2UnitStrc * pUnit) {
     UNIT::Missile::CreateMissile(&sSkillArg);
 }
 
-void __fastcall BossDeathRadament(D2UnitStrc * pBossUnit) {
+void __fastcall BossDeathRadament(::UNIT * pBossUnit) {
     int nY;
     int32_t nX;
-    D2UnitStrc* pPlayerUnit_lcl = UNIT::Player::UnitGetControlUnit();
+    ::UNIT* pPlayerUnit_lcl = UNIT::Player::UnitGetControlUnit();
     eD2UnitType eUnitType = UnitGetType(pBossUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nY = pBossUnit->pPath.pStaticPath->nPosY;
@@ -777,10 +777,10 @@ void __fastcall BossDeathRadament(D2UnitStrc * pBossUnit) {
     UNIT::Missile::CastAttack(pPlayerUnit_lcl, MISSILE_Radamentdeath, nX, nY, SKILL_Attack, 1);
 }
 
-void __fastcall BossDeathSandMaggotQueen(D2UnitStrc * pBossUnit) {
+void __fastcall BossDeathSandMaggotQueen(::UNIT * pBossUnit) {
     int nY;
     int32_t nX;
-    D2UnitStrc* pPlayerUnit_lcl = UNIT::Player::UnitGetControlUnit();
+    ::UNIT* pPlayerUnit_lcl = UNIT::Player::UnitGetControlUnit();
     eD2UnitType eUnitType = UnitGetType(pBossUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nY = pBossUnit->pPath.pStaticPath->nPosY;
@@ -802,10 +802,10 @@ void __fastcall BossDeathSandMaggotQueen(D2UnitStrc * pBossUnit) {
     UNIT::Missile::CastAttack(pPlayerUnit_lcl, MISSILE_Queendeathcenter, nX, nY, SKILL_Attack, 1);
 }
 
-void __fastcall BossDeathDuriel(D2UnitStrc * pBossUnit) {
+void __fastcall BossDeathDuriel(::UNIT * pBossUnit) {
     int nY;
     int32_t nX;
-    D2UnitStrc* pPlayerUnit_lcl = UNIT::Player::UnitGetControlUnit();
+    ::UNIT* pPlayerUnit_lcl = UNIT::Player::UnitGetControlUnit();
     eD2UnitType eUnitType = UnitGetType(pBossUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nY = pBossUnit->pPath.pStaticPath->nPosY;
@@ -828,7 +828,7 @@ void __fastcall BossDeathDuriel(D2UnitStrc * pBossUnit) {
 }
 
 // 1.14d mac: 0007f8a9
-void __fastcall BossDeathIzual(D2UnitStrc * pUnit) {
+void __fastcall BossDeathIzual(::UNIT * pUnit) {
     D2SkillArgStrc sSkillArg;
     GAME::Wall2::ScheduleSoundSequence(0x1253, 0, 0xfa, 0, 0, 0, 0);
     memset(&sSkillArg, 0, sizeof(sSkillArg));
@@ -840,7 +840,7 @@ void __fastcall BossDeathIzual(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0007f92a
-void __fastcall StoreUnitGuidForQuestTracking(D2UnitStrc * pUnit) {
+void __fastcall StoreUnitGuidForQuestTracking(::UNIT * pUnit) {
     gnQuestMonsterUnitId = !pUnit ? -1 : GetGUIDInline(pUnit);
 }
 
@@ -848,10 +848,10 @@ void __fastcall StoreUnitGuidForQuestTracking(D2UnitStrc * pUnit) {
 void __stdcall BossDeathBaal() {
     int nY;
     int nX;
-    D2UnitStrc* pPlayerUnit_lcl = UNIT::Player::UnitGetControlUnit();
+    ::UNIT* pPlayerUnit_lcl = UNIT::Player::UnitGetControlUnit();
     int32_t nSearchRange = 0x220;
     eD2UnitType eSearchType = UNIT_MONSTER;
-    D2UnitStrc* pBaalUnit = D2Common::Units::UnitFinds::FindUnitInNeighboredRooms(D2Common::Units::UnitGetRoom(pPlayerUnit_lcl), eSearchType, nSearchRange);
+    ::UNIT* pBaalUnit = D2Common::Units::UnitFinds::FindUnitInNeighboredRooms(D2Common::Units::UnitGetRoom(pPlayerUnit_lcl), eSearchType, nSearchRange);
     if (!pBaalUnit) {
       return;
     }
@@ -986,7 +986,7 @@ void __fastcall CheckWorldstoneShake(ROOM * pRoom) {
 
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if (eLevelId >= LEVEL_ThroneOfDestruction && eLevelId <= LEVEL_ThroneOfDestruction + 0x1) {
-      D2UnitStrc* pPlayerUnit_lcl;
+      ::UNIT* pPlayerUnit_lcl;
       if (!gbWorldstoneShakeFired && gbWorldstoneShouldShake) {
         pPlayerUnit_lcl = UNIT::Player::UnitGetControlUnit();
         if (pPlayerUnit_lcl) {
@@ -1021,10 +1021,10 @@ void __fastcall SetQuestGameEndTimer(int32_t nSeconds) {
 }
 
 // 1.14d mac: 0007fa06
-void __fastcall SpawnWorldstoneShakeParticle(D2UnitStrc * pUnit) {
+void __fastcall SpawnWorldstoneShakeParticle(::UNIT * pUnit) {
     int32_t nClassId = 0x271;
     eD2UnitType eUnitType = UNIT_MISSILE;
-    D2UnitStrc* pMissileUnit = D2Common::Units::UnitFinds::FindUnitInNeighboredRooms(D2Common::Units::UnitGetRoom(pUnit), eUnitType, nClassId);
+    ::UNIT* pMissileUnit = D2Common::Units::UnitFinds::FindUnitInNeighboredRooms(D2Common::Units::UnitGetRoom(pUnit), eUnitType, nClassId);
     if (!pMissileUnit) {
       return;
     }
@@ -1049,7 +1049,7 @@ void DrawOverlaySecondsLeftToGame() {
       return;
     }
 
-    D2UnitStrc* pQuestMonster = UNIT::CUnit::UnitGetFromId(gnQuestMonsterUnitId, UNIT_MONSTER);
+    ::UNIT* pQuestMonster = UNIT::CUnit::UnitGetFromId(gnQuestMonsterUnitId, UNIT_MONSTER);
     if (!(!pQuestMonster || UnitGetMode(pQuestMonster) == Kick || gnGameEndTime - 0x46 <= nHighResTime)) {
       return;
     }
@@ -1111,7 +1111,7 @@ static void __stdcall sRoomFindSpawnPositionForMonster(ROOM * pRoom, int32_t nMo
 }
 
 // 1.14d mac: 001162c0
-void __fastcall SpawnMonstersAroundUnit(D2UnitStrc * pUnit, int32_t nMonsterClassId, int32_t nSpawnCount) {
+void __fastcall SpawnMonstersAroundUnit(::UNIT * pUnit, int32_t nMonsterClassId, int32_t nSpawnCount) {
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2Inline(nMonsterClassId);
     if (!pMonStats2) {
@@ -1193,12 +1193,12 @@ void __fastcall DrlgRoomSpawnRandomMonsters(ROOM * pRoom) {
 }
 
 // 1.14d mac: 00116784
-int32_t __fastcall ForEachUnitInAdjacentRooms(D2UnitStrc * pUnit, D2UnitStrc * * ppBestUnit, int32_t * pnBestValue, fnRoomUnitScanCallback pfnCallback) {
+int32_t __fastcall ForEachUnitInAdjacentRooms(::UNIT * pUnit, ::UNIT * * ppBestUnit, int32_t * pnBestValue, fnRoomUnitScanCallback pfnCallback) {
     int32_t nCallbackResult;
     ROOM** ppAdjacentRooms;
     uint32_t nRoomCount;
     uint32_t nRoomIndex;
-    D2UnitStrc* pCurUnit;
+    ::UNIT* pCurUnit;
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
@@ -1218,7 +1218,7 @@ int32_t __fastcall ForEachUnitInAdjacentRooms(D2UnitStrc * pUnit, D2UnitStrc * *
 }
 
 // 1.14d mac: 001178c0
-int __fastcall FindClosestDeadUnitCallback(D2UnitStrc * pSourceUnit, D2UnitStrc * pCandidate, D2UnitStrc * * ppBestUnit, int * pnBestDistance) {
+int __fastcall FindClosestDeadUnitCallback(::UNIT * pSourceUnit, ::UNIT * pCandidate, ::UNIT * * ppBestUnit, int * pnBestDistance) {
     int32_t nDistance;
     if (pSourceUnit != pCandidate && pCandidate && (UnitGetType(pCandidate) == UNIT_PLAYER || UnitGetType(pCandidate) == UNIT_MONSTER && UnitGetClass(pCandidate) != 0x95 && UnitGetClass(pCandidate) != 0x22c)) {
       int bIsActive;
@@ -1236,7 +1236,7 @@ int __fastcall FindClosestDeadUnitCallback(D2UnitStrc * pSourceUnit, D2UnitStrc 
 }
 
 // 1.14d mac: 00117c8d
-eD2UnitType __fastcall FindNearbyCorpseCallback(D2UnitStrc * pSourceUnit, D2UnitStrc * pCandidate, D2UnitStrc * * ppBestUnit, int * pnBestDistance) {
+eD2UnitType __fastcall FindNearbyCorpseCallback(::UNIT * pSourceUnit, ::UNIT * pCandidate, ::UNIT * * ppBestUnit, int * pnBestDistance) {
     int32_t nPlayerDistance;
     uint32_t nRandPick;
     if (!pCandidate) {
@@ -1259,7 +1259,7 @@ eD2UnitType __fastcall FindNearbyCorpseCallback(D2UnitStrc * pSourceUnit, D2Unit
 
     int32_t nDistance = D2Common::Collision::GetCollisionDistance(pSourceUnit, pCandidate);
     if (nDistance >= 0x3 && nDistance <= 0x19) {
-      D2UnitStrc* pPlayerUnit_lcl;
+      ::UNIT* pPlayerUnit_lcl;
       pPlayerUnit_lcl = UNIT::Player::GetPlayerUnitUI();
       nPlayerDistance = D2Common::Collision::GetCollisionDistance(pCandidate, pPlayerUnit_lcl);
       if (nPlayerDistance > 7) {
@@ -1274,8 +1274,8 @@ eD2UnitType __fastcall FindNearbyCorpseCallback(D2UnitStrc * pSourceUnit, D2Unit
     return UNIT_PLAYER;
 }
 
-void __fastcall RegisterActiveUnitInSlot(D2UnitStrc * nUnitId) {
-    D2UnitStrc** pSlot = gaActiveUnitSlots;
+void __fastcall RegisterActiveUnitInSlot(::UNIT * nUnitId) {
+    ::UNIT** pSlot = gaActiveUnitSlots;
     int nSlotIndex = 0;
     do {
       if (!*pSlot) {
@@ -1289,8 +1289,8 @@ void __fastcall RegisterActiveUnitInSlot(D2UnitStrc * nUnitId) {
 }
 
 // 1.14d mac: 0011682e
-void __fastcall UnregisterActiveUnitFromSlot(D2UnitStrc * nUnitId) {
-    D2UnitStrc** pSlot = gaActiveUnitSlots;
+void __fastcall UnregisterActiveUnitFromSlot(::UNIT * nUnitId) {
+    ::UNIT** pSlot = gaActiveUnitSlots;
     int nSlotIndex = 0;
     do {
       if (*pSlot == nUnitId) {
@@ -1303,13 +1303,13 @@ void __fastcall UnregisterActiveUnitFromSlot(D2UnitStrc * nUnitId) {
     } while (nSlotIndex < 8);
 }
 
-static D2UnitStrc * __stdcall sFindClosestTrackedUnit(D2UnitStrc * pUnit, int * pnClosestDist) {
+static ::UNIT * __stdcall sFindClosestTrackedUnit(::UNIT * pUnit, int * pnClosestDist) {
     int32_t nDist;
-    D2UnitStrc* pClosest = 0;
-    D2UnitStrc** ppSlot = gaActiveUnitSlots;
+    ::UNIT* pClosest = 0;
+    ::UNIT** ppSlot = gaActiveUnitSlots;
     int nSlotsLeft = 8;
     do {
-      D2UnitStrc* pTarget;
+      ::UNIT* pTarget;
       pTarget = *ppSlot;
       if (pTarget && UnitGetMode(pTarget) != Death && UnitGetMode(pTarget) != Kick) {
         nDist = D2Common::Collision::GetCollisionDistance(pUnit, pTarget);
@@ -1328,7 +1328,7 @@ static D2UnitStrc * __stdcall sFindClosestTrackedUnit(D2UnitStrc * pUnit, int * 
 
 // Sends a monster message whose target is pTarget's unit type and GUID (6 / -1 when pTarget is NULL); asm 0046c77c..0046c795.
 // 1.14d mac: 00117d1a
-static void __stdcall sSendMonsterMoveToUnitMessage(int32_t nSenderId, int32_t nSkillLvl, D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
+static void __stdcall sSendMonsterMoveToUnitMessage(int32_t nSenderId, int32_t nSkillLvl, ::UNIT * pUnit, ::UNIT * pTarget) {
     D2ServerMessageHandleStrc sMsgTargetPos;
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
     eD2UnitType eTargetType = NUM_UNITTYPE;
@@ -1354,7 +1354,7 @@ static void __stdcall sSendMonsterMoveToUnitMessage(int32_t nSenderId, int32_t n
 }
 
 // 1.14d mac: 00117921
-static uint32_t __stdcall sMonsterTryMoveTowardTarget(D2UnitStrc * pUnit, uint8_t bMoveStep, int32_t nSenderId, int32_t dwAnimMode, D2UnitStrc * pTarget) {
+static uint32_t __stdcall sMonsterTryMoveTowardTarget(::UNIT * pUnit, uint8_t bMoveStep, int32_t nSenderId, int32_t dwAnimMode, ::UNIT * pTarget) {
     uint32_t nTargetX;
     uint32_t nTargetY;
     D2ServerMessageHandleStrc sMsg;
@@ -1431,7 +1431,7 @@ static uint32_t __stdcall sMonsterTryMoveTowardTarget(D2UnitStrc * pUnit, uint8_
 }
 
 // 1.14d mac: 00117ab8
-static void __stdcall sSendMonsterMoveToRandomNearbyPosMessage(uint32_t nOffsetRange, int32_t nSenderId, int32_t nSkillLvl, D2UnitStrc * pUnit) {
+static void __stdcall sSendMonsterMoveToRandomNearbyPosMessage(uint32_t nOffsetRange, int32_t nSenderId, int32_t nSkillLvl, ::UNIT * pUnit) {
     D2ServerMessageHandleStrc sMsg;
     int nMonsterY;
     int32_t nMonsterX;
@@ -1480,7 +1480,7 @@ static void __stdcall sSendMonsterMoveToRandomNearbyPosMessage(uint32_t nOffsetR
 }
 
 // codegen-chosen: parameter order sender, unit, x, skill level, y (the file-local register convention)
-static void __stdcall sSendMonsterMoveToTargetMessage(int32_t nSenderId, D2UnitStrc * pUnit, int32_t nTargetX, int32_t nSkillLvl, int32_t nTargetY) {
+static void __stdcall sSendMonsterMoveToTargetMessage(int32_t nSenderId, ::UNIT * pUnit, int32_t nTargetX, int32_t nSkillLvl, int32_t nTargetY) {
     D2ServerMessageHandleStrc sMsg;
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
     sMsg.nSkillId = nTargetX;
@@ -1494,7 +1494,7 @@ static void __stdcall sSendMonsterMoveToTargetMessage(int32_t nSenderId, D2UnitS
 }
 
 // 1.14d mac: 0011782e
-static void sSendMonsterAttackMessage(D2UnitStrc * pUnit) {
+static void sSendMonsterAttackMessage(::UNIT * pUnit) {
     D2ServerMessageHandleStrc sMsg;
     memset(&sMsg, 0, sizeof(sMsg));
     eD2UnitType eUnitType = UnitGetType(pUnit);
@@ -1523,7 +1523,7 @@ static void sSendMonsterAttackMessage(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0011779c
-static void sSendMonsterWanderMessage(D2UnitStrc * pUnit) {
+static void sSendMonsterWanderMessage(::UNIT * pUnit) {
     D2ServerMessageHandleStrc sMsg;
     memset(&sMsg, 0, sizeof(sMsg));
     eD2UnitType eUnitType = UnitGetType(pUnit);
@@ -1554,7 +1554,7 @@ static void sSendMonsterWanderMessage(D2UnitStrc * pUnit) {
 // Parameter 2 was typed D2MonsterAiStrc - a struct passed by value in EAX. It is a scalar. The body
 // clamps it against 199 and stores it through GetMonsterAi into the monster data's AI slot (+0x30), which the client uses as a frame countdown, not a pointer: 0046d780 tests it with a signed compare and decrements it, and sets it to 25 when no
 // target is found.
-static void sSetMonsterAiTimer(D2UnitStrc * pUnit, int32_t sMonsterAi) {
+static void sSetMonsterAiTimer(::UNIT * pUnit, int32_t sMonsterAi) {
     if (sMonsterAi >= 200) {
       sMonsterAi = 200;
     }
@@ -1568,7 +1568,7 @@ static void sSetMonsterAiTimer(D2UnitStrc * pUnit, int32_t sMonsterAi) {
 }
 
 // 1.14d mac: 00117bb9
-static uint32_t sCheckIfUnitPositionsMatch(D2UnitStrc * pnUnit1, D2UnitStrc * pnUnit2) {
+static uint32_t sCheckIfUnitPositionsMatch(::UNIT * pnUnit1, ::UNIT * pnUnit2) {
     int nUnit1Y;
     int nUnit2X;
     int nUnit2Y;
@@ -1615,12 +1615,12 @@ static uint32_t sCheckIfUnitPositionsMatch(D2UnitStrc * pnUnit1, D2UnitStrc * pn
     return 0;
 }
 
-static void sMonsterFindAndChaseNearestEnemy(D2UnitStrc * pUnit) {
+static void sMonsterFindAndChaseNearestEnemy(::UNIT * pUnit) {
     // Frame slots -12..-4 are ONE object: &nClosestDist is passed out and the callee reaches the rest by byte offset.
     // Separate locals let the compiler reorder them, so the run is one struct.
     struct __frame0_t {
       int32_t nClosestDist;
-      D2UnitStrc* pClosestCorpse;
+      ::UNIT* pClosestCorpse;
     };
     static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 8, "frame group __frame0_t must reproduce the Ghidra frame layout");
     __frame0_t __frame0;
@@ -1661,7 +1661,7 @@ static void sMonsterFindAndChaseNearestEnemy(D2UnitStrc * pUnit) {
     }
 }
 
-static void __stdcall sMonsterAiIdleWanderBehavior(D2UnitStrc * pTarget, uint32_t nTargetDistance, D2UnitStrc * pUnit) {
+static void __stdcall sMonsterAiIdleWanderBehavior(::UNIT * pTarget, uint32_t nTargetDistance, ::UNIT * pUnit) {
     if ((pUnit ? UnitGetMode(pUnit) : Death) != eD2PlayerAnimMode_ns::Neutral) {
       return;
     }
@@ -1682,16 +1682,16 @@ static void __stdcall sMonsterAiIdleWanderBehavior(D2UnitStrc * pTarget, uint32_
 
 // codegen-chosen: the unit's seed rolled as high + a signed 64-bit multiplier * low, which
 // keeps the new high half in a register between the rolls as the original does
-static __forceinline uint32_t CLIENT_RollUnitSeed(D2UnitStrc * pUnit) {
+static __forceinline uint32_t CLIENT_RollUnitSeed(::UNIT * pUnit) {
     const uint64_t lNext = pUnit->sSeed.nSeedHigh + (int64_t)0x6ac690c5 * pUnit->sSeed.nSeedLow;
     pUnit->sSeed.nSeedHigh = (uint32_t)(lNext >> 32);
     pUnit->sSeed.nSeedLow = (uint32_t)lNext;
     return (uint32_t)lNext;
 }
 
-static void sMonsterIdleApproach(D2UnitStrc * pUnit) {
+static void sMonsterIdleApproach(::UNIT * pUnit) {
     int* pnAiData;
-    D2UnitStrc* pTarget;
+    ::UNIT* pTarget;
     int32_t nDist;
     int nOffsetX;
     int nOffsetY;
@@ -1743,7 +1743,7 @@ static void sMonsterIdleApproach(D2UnitStrc * pUnit) {
     sSendMonsterMoveToTargetMessage(1, pUnit, 3 * nTargetX - 2 * nUnitX, 0, 3 * nTargetY - 2 * nUnitY);
 }
 
-static void __stdcall sMonsterThinkBehavior(D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
+static void __stdcall sMonsterThinkBehavior(::UNIT * pUnit, ::UNIT * pTarget) {
     eD2PlayerAnimMode eAnimMode = !pUnit ? Death : UnitGetMode(pUnit);
     BOOL bIsDead = D2Common::Monsters::MONSTERS::CheckIfMonsterIsDead(pUnit);
     if (bIsDead) {
@@ -1774,7 +1774,7 @@ static void __stdcall sMonsterThinkBehavior(D2UnitStrc * pUnit, D2UnitStrc * pTa
     sSendMonsterMoveToRandomNearbyPosMessage(4, 1, 0, pUnit);
 }
 
-static void __stdcall sMonsterAiCorpseSeekerBehavior(uint32_t nTargetDistance, D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
+static void __stdcall sMonsterAiCorpseSeekerBehavior(uint32_t nTargetDistance, ::UNIT * pUnit, ::UNIT * pTarget) {
     if (!pUnit) {
       return;
     }
@@ -1795,7 +1795,7 @@ static void __stdcall sMonsterAiCorpseSeekerBehavior(uint32_t nTargetDistance, D
       return;
     }
 
-    D2UnitStrc* pCorpse = nullptr;
+    ::UNIT* pCorpse = nullptr;
     int32_t nClosestDist = 0;
     if (nTargetDistance > 7) {
       ForEachUnitInAdjacentRooms(pUnit, &pCorpse, &nClosestDist, (fnRoomUnitScanCallback)FindNearbyCorpseCallback);
@@ -1857,7 +1857,7 @@ static void __stdcall sMonsterAiCorpseSeekerBehavior(uint32_t nTargetDistance, D
     }
 }
 
-static void __stdcall sMonsterAiBasicChaseBehavior(uint32_t nTargetDistance, D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
+static void __stdcall sMonsterAiBasicChaseBehavior(uint32_t nTargetDistance, ::UNIT * pUnit, ::UNIT * pTarget) {
     BOOL bIsDead = D2Common::Monsters::MONSTERS::CheckIfMonsterIsDead(pUnit);
     if (bIsDead) {
       return;
@@ -1891,12 +1891,12 @@ static void __stdcall sMonsterAiBasicChaseBehavior(uint32_t nTargetDistance, D2U
     sSendMonsterMoveToRandomNearbyPosMessage(4, 1, 0, pUnit);
 }
 
-static void sMonsterSeekCorpse(D2UnitStrc * pUnit) {
+static void sMonsterSeekCorpse(::UNIT * pUnit) {
     // Frame slots -12..-4 are ONE object: &nClosestDist is passed out and the callee reaches the rest by byte offset.
     // Separate locals let the compiler reorder them, so the run is one struct.
     struct __frame0_t {
       int32_t nClosestDist;
-      D2UnitStrc* pClosestCorpse;
+      ::UNIT* pClosestCorpse;
     };
     static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 8, "frame group __frame0_t must reproduce the Ghidra frame layout");
     __frame0_t __frame0;
@@ -1963,12 +1963,12 @@ static void sMonsterSeekCorpse(D2UnitStrc * pUnit) {
     }
 }
 
-static void sSpawnWorldstoneChipDebris(D2UnitStrc * pUnit) {
+static void sSpawnWorldstoneChipDebris(::UNIT * pUnit) {
     D2SeedStrc sSeed;
     int nMissileId;
     int nX;
     int nY;
-    D2UnitStrc* pMissile;
+    ::UNIT* pMissile;
     BOOL bReverse;
 
     if (!UNIT::Player::UnitGetControlUnit()) {
@@ -2015,7 +2015,7 @@ static void sSpawnWorldstoneChipDebris(D2UnitStrc * pUnit) {
     }
 }
 
-static void sMonsterProcessPathCallback(D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
+static void sMonsterProcessPathCallback(::UNIT * pUnit, ::UNIT * pTarget) {
     int32_t* pnAiDelay;
     eD2PlayerAnimMode nTargetStateRng;
     int nClassId;
@@ -2083,7 +2083,7 @@ void __stdcall ClearActiveUnitSlotArray() {
 // - Special cases: Corpse seekers, idle wanderers, basic chase
 // Called from CUnitUpdateClientFramesAndAI
 // 1.14d mac: 00116880
-void __fastcall DispatchMonsterAiBehavior(D2UnitStrc * pUnit) {
+void __fastcall DispatchMonsterAiBehavior(::UNIT * pUnit) {
     int32_t* pAiTimer = UNIT::Monster::GetMonsterAi(pUnit);
     if (!pAiTimer) {
       return;
@@ -2095,7 +2095,7 @@ void __fastcall DispatchMonsterAiBehavior(D2UnitStrc * pUnit) {
     }
 
     int32_t nClosestDist = 0x7fffffff;
-    D2UnitStrc* pTarget = sFindClosestTrackedUnit(pUnit, &nClosestDist);
+    ::UNIT* pTarget = sFindClosestTrackedUnit(pUnit, &nClosestDist);
     if (!pTarget) {
       pTarget = UNIT::Player::GetPlayerUnitUI();
       if (!pTarget) {
@@ -2174,14 +2174,14 @@ D2OverlayTxt * __fastcall OverlayGetLine(int nIndex) {
 }
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_3(D2UnitStrc * p) {
+static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_3(::UNIT * p) {
     if (!p) {
         return 0;
     }
     return p->eUnitFlagsEx >> 3 & 1;
 }
 
-eD2UnitType __fastcall GetEffectiveUnitType(D2UnitStrc * pUnit) {
+eD2UnitType __fastcall GetEffectiveUnitType(::UNIT * pUnit) {
     if (pUnit && !FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit)) {
       return UnitGetType(pUnit);
     }
@@ -2197,7 +2197,7 @@ eD2UnitType __fastcall GetEffectiveUnitType(D2UnitStrc * pUnit) {
     return eEffectiveType;
 }
 
-int __fastcall GetEffectiveAnimMode(D2UnitStrc * pUnit) {
+int __fastcall GetEffectiveAnimMode(::UNIT * pUnit) {
     int nClassId;
     int32_t pnEffectiveAnimMode;
     if (!FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit)) {
@@ -2212,7 +2212,7 @@ int __fastcall GetEffectiveAnimMode(D2UnitStrc * pUnit) {
     return pnEffectiveAnimMode;
 }
 
-DWORD __fastcall GetEffectiveClassId(D2UnitStrc * pUnit) {
+DWORD __fastcall GetEffectiveClassId(::UNIT * pUnit) {
     if (pUnit && !FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit)) {
       return UnitGetClass(pUnit);
     }

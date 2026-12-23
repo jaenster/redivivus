@@ -23,7 +23,7 @@ bool Skips(int nClass) {
 
 // A live or dying monster is in a room with 0 <= hit points <= its maximum, and its mode is a
 // monmode.txt row (0..15).
-void CheckSound(D2UnitStrc * pUnit) {
+void CheckSound(UNIT * pUnit) {
     CHECK(D2Common::Units::UnitGetRoom(pUnit) != nullptr);
     const int nHp = Stat(pUnit, UNITSTAT_hitpoints);
     const int nMax = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_maxhp, 0);
@@ -34,12 +34,12 @@ void CheckSound(D2UnitStrc * pUnit) {
 
 // In a sequence (STATE_uninterruptable) no mode may be changed: ExecuteLifecycleTransition halts
 // (MonsterMode.cpp 0x753). Such a monster is replaced.
-bool Busy(D2UnitStrc * p) {
+bool Busy(UNIT * p) {
     return D2Common::DATATBLS::ItemStats::StatsGetState(p, STATE_uninterruptable) != 0;
 }
 
 // GetOwnerUnit finds the owner through the AI record's game, null on a plain spawn.
-void Own(D2AiGeneralStrc * pAi, D2UnitStrc * pOwner, ::SGAMEDATA * pGame) {
+void Own(D2AiGeneralStrc * pAi, UNIT * pOwner, ::SGAMEDATA * pGame) {
     pAi->pGame = pGame;
     pAi->nOwnerGUIDEx = pOwner ? (int)pOwner->dwId : -1;
     // AllocAiGeneral's defaults: no owner GUID, UNIT_MONSTER.
@@ -68,7 +68,7 @@ void SweepRows(Field & f, int nFirst, int nLast, uint32_t nSeedBase, Tally & t, 
         }
         CAPTURE(nClass);
         UnitScope tScope;
-        D2UnitStrc * pMon = f.Spawn(nClass, 3, 0, nSeedBase + (uint32_t)nClass);
+        UNIT * pMon = f.Spawn(nClass, 3, 0, nSeedBase + (uint32_t)nClass);
         if (!pMon || !AiOf(pMon) || !AiOf(pMon)->fpFunction) {
             continue;
         }
@@ -116,7 +116,7 @@ void SweepRows(Field & f, int nFirst, int nLast, uint32_t nSeedBase, Tally & t, 
                     D2AiParamStrc tParam = Param(pMon, f.Player(), nDist, bEngaged);
                     pAi->fpFunction(f.Game(), pMon, &tParam);
                     t.nCalls++;
-                    D2UnitStrc * pAfter = FindMonster(nGuid);
+                    UNIT * pAfter = FindMonster(nGuid);
                     if (pAfter) {
                         CheckSound(pAfter);
                         D2AiGeneralStrc * pAiAfter = AiOf(pAfter);
@@ -130,7 +130,7 @@ void SweepRows(Field & f, int nFirst, int nLast, uint32_t nSeedBase, Tally & t, 
                 }
             }
         }
-        if (D2UnitStrc * pLast = FindMonster(nGuid)) {
+        if (UNIT * pLast = FindMonster(nGuid)) {
             if (AiOf(pLast)) {
                 Own(AiOf(pLast), nullptr, nullptr);
             }

@@ -49,31 +49,31 @@ const int kLeftArm = 5;
 const int kSwapRight = 11;
 const int kSwapLeft = 12;
 
-void SetQuantity(D2UnitStrc * pItem, int32_t nQuantity) {
+void SetQuantity(UNIT * pItem, int32_t nQuantity) {
     if (!pItem->pStatsEx) {
         SE::AllocStatListEx(pItem, 0, nullptr, nullptr);
     }
     SE::SetUnitStat(pItem, UNITSTAT_quantity, nQuantity, 0);
 }
 
-D2UnitStrc * NewPlayer(int32_t nClass, int32_t nGuid) {
-    D2UnitStrc * p = &D2cMakeUnit(UNIT_PLAYER, nClass, (uint32_t)nGuid)->u;
+UNIT * NewPlayer(int32_t nClass, int32_t nGuid) {
+    UNIT * p = &D2cMakeUnit(UNIT_PLAYER, nClass, (uint32_t)nGuid)->u;
     Inv::CreatePlayerInventory(nullptr, p);
     return p;
 }
 
-void FreePlayer(D2UnitStrc * p) {
+void FreePlayer(UNIT * p) {
     D2cFreeUnit(p);
 }
 
 // In the 10x4 backpack (grid 2, inventory.txt row 0 for an Amazon) at (x, y).
-void Stow(D2UnitStrc * pPlayer, D2UnitStrc * pItem, int nX, int nY) {
+void Stow(UNIT * pPlayer, UNIT * pItem, int nX, int nY) {
     REQUIRE(Inv::PlaceItemAtCoords(pPlayer->pInventory, pItem, nX, nY, 0, 0, 0) == 1);
 }
 
 // On the player's own trade grid (grid 4, inventory.txt row 7 "Trade Page 2", 10x4): placing sets
 // the item's page to grid - 2, INVPAGE_TRADEGRID2.
-void Offer(D2UnitStrc * pPlayer, D2UnitStrc * pItem, int nX, int nY) {
+void Offer(UNIT * pPlayer, UNIT * pItem, int nX, int nY) {
     REQUIRE(Inv::PlaceItemAtCoords(pPlayer->pInventory, pItem, nX, nY, 7, 0, 2) == 1);
 }
 
@@ -81,7 +81,7 @@ const D2ItemsTxt * Txt(uint32_t nCode) {
     return D2Common::DATATBLS::ItemTbls::ItemsGetLine(D2Common::DATATBLS::ItemTbls::ItemsConvertItemCodeToItemClassId(nCode));
 }
 
-int Action(D2UnitStrc * pPlayer, int nLoc, D2UnitStrc * pItem) {
+int Action(UNIT * pPlayer, int nLoc, UNIT * pItem) {
     return Inv::GetEquipActionForBodySlot(pPlayer, (eD2BodyLocDWORD)nLoc, pItem, 1);
 }
 
@@ -95,8 +95,8 @@ int Action(D2UnitStrc * pPlayer, int nLoc, D2UnitStrc * pItem) {
 TEST_CASE("d2common: body armour sets the torso parts to its armtype columns plus one") {
     ENGINE_TEST_REQUIRE_DATA();
     Inv::InitItemTypeTable();
-    D2UnitStrc * pl = NewPlayer(0, 900);
-    D2UnitStrc * armour = D2cNewItemByCode(kQuilted, 1);
+    UNIT * pl = NewPlayer(0, 900);
+    UNIT * armour = D2cNewItemByCode(kQuilted, 1);
     D2cWear(pl, armour, kTorso);
 
     const D2ItemsTxt * pTxt = Txt(kQuilted);
@@ -141,14 +141,14 @@ TEST_CASE("d2common: helms take the gfx slot of their alternate graphics and cir
     ENGINE_TEST_REQUIRE_DATA();
     REQUIRE(Txt(kWarHat)->dwAlternateGfx == (int)kCap);
     REQUIRE(Txt(kCap)->bComponent == 0);
-    D2UnitStrc * pl = NewPlayer(0, 901);
+    UNIT * pl = NewPlayer(0, 901);
     char a1[16];
     char a2[16];
 
     int aSlots[3] = {0, 0, 0};
     const uint32_t aHelms[3] = {kCap, kWarHat, kSkullCap};
     for (int i = 0; i < 3; i++) {
-        D2UnitStrc * helm = D2cNewItemByCode(aHelms[i], 10 + i);
+        UNIT * helm = D2cNewItemByCode(aHelms[i], 10 + i);
         D2cWear(pl, helm, kHead);
         memset(a1, 0x55, sizeof(a1));
         memset(a2, 0x55, sizeof(a2));
@@ -165,7 +165,7 @@ TEST_CASE("d2common: helms take the gfx slot of their alternate graphics and cir
     CHECK(aSlots[2] < 0xff);
     CHECK(aSlots[2] != aSlots[0]);
 
-    D2UnitStrc * circlet = D2cNewItemByCode(kCirclet, 20);
+    UNIT * circlet = D2cNewItemByCode(kCirclet, 20);
     D2cWear(pl, circlet, kHead);
     memset(a1, 0x55, sizeof(a1));
     Inv::SaveCharAppearance(pl, a1, a2);
@@ -178,8 +178,8 @@ TEST_CASE("d2common: helms take the gfx slot of their alternate graphics and cir
 // is the off-hand weapon, part LH (6) (FindWornItemByType 5 and 6 for weapon anim classes).
 TEST_CASE("d2common: a worn weapon draws as right or left hand by the primary weapon GUID") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * pl = NewPlayer(0, 902);
-    D2UnitStrc * axe = D2cNewItemByCode(kHandAxe, 30);
+    UNIT * pl = NewPlayer(0, 902);
+    UNIT * axe = D2cNewItemByCode(kHandAxe, 30);
     D2cWear(pl, axe, kRightArm);
     char a1[16];
     char a2[16];
@@ -205,7 +205,7 @@ TEST_CASE("d2common: a worn weapon draws as right or left hand by the primary we
     CHECK(a1[5] == 0x55);
 
     // Non-weapons are found by their items.txt component: the buckler's.
-    D2UnitStrc * buckler = D2cNewItemByCode(kBuckler, 31);
+    UNIT * buckler = D2cNewItemByCode(kBuckler, 31);
     D2cWear(pl, buckler, kLeftArm);
     CHECK(Inv::FindWornItemByType(pl->pInventory, Txt(kBuckler)->bComponent) == buckler);
     CHECK(Inv::FindWornItemByType(nullptr, 5) == nullptr);
@@ -219,9 +219,9 @@ TEST_CASE("d2common: a worn weapon draws as right or left hand by the primary we
 // itemtypes.txt BodyLoc1/BodyLoc2 does not name.
 TEST_CASE("d2common: the equip action of a body slot outside the arms") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * pl = NewPlayer(0, 903);
-    D2UnitStrc * cap = D2cNewItemByCode(kCap, 40);
-    D2UnitStrc * cap2 = D2cNewItemByCode(kCap, 41);
+    UNIT * pl = NewPlayer(0, 903);
+    UNIT * cap = D2cNewItemByCode(kCap, 40);
+    UNIT * cap2 = D2cNewItemByCode(kCap, 41);
 
     CHECK(Action(pl, kHead, nullptr) == 0);
     CHECK(Action(pl, kHead, cap) == 1);
@@ -231,7 +231,7 @@ TEST_CASE("d2common: the equip action of a body slot outside the arms") {
     CHECK(Action(pl, kHead, cap2) == 5);
     CHECK(Action(pl, kHead, nullptr) == 3);
     CHECK(Inv::GetEquipActionForBodySlot(nullptr, (eD2BodyLocDWORD)kHead, cap2, 1) == 0);
-    D2UnitStrc * bare = (D2UnitStrc *)calloc(1, sizeof(D2UnitStrc));   // no inventory
+    UNIT * bare = (UNIT *)calloc(1, sizeof(UNIT));   // no inventory
     CHECK(Inv::GetEquipActionForBodySlot(bare, (eD2BodyLocDWORD)kHead, cap2, 1) == 0);
     free(bare);
     D2cFreeItem(cap);
@@ -245,13 +245,13 @@ TEST_CASE("d2common: the equip action of a body slot outside the arms") {
 // 4 for an empty hand beside a two-hander, 6 for an equal stackable, 5 to swap a dual-wieldable one.
 TEST_CASE("d2common: the equip action of the arms follows dual wielding by class") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * ama = NewPlayer(0, 904);   // Amazon
-    D2UnitStrc * barb = NewPlayer(4, 905);  // Barbarian
-    D2UnitStrc * sin = NewPlayer(6, 906);   // Assassin
+    UNIT * ama = NewPlayer(0, 904);   // Amazon
+    UNIT * barb = NewPlayer(4, 905);  // Barbarian
+    UNIT * sin = NewPlayer(6, 906);   // Assassin
 
-    D2UnitStrc * axe = D2cNewItemByCode(kHandAxe, 50);
-    D2UnitStrc * axe2 = D2cNewItemByCode(kHandAxe, 51);
-    D2UnitStrc * buckler = D2cNewItemByCode(kBuckler, 52);
+    UNIT * axe = D2cNewItemByCode(kHandAxe, 50);
+    UNIT * axe2 = D2cNewItemByCode(kHandAxe, 51);
+    UNIT * buckler = D2cNewItemByCode(kBuckler, 52);
     CHECK(Action(ama, kRightArm, axe) == 1);       // both hands empty
     CHECK(Action(ama, kLeftArm, nullptr) == 0);
     CHECK(Action(ama, kSwapRight, axe) == 1);      // the swap arms fit any arm item
@@ -261,7 +261,7 @@ TEST_CASE("d2common: the equip action of the arms follows dual wielding by class
     D2cWear(ama, buckler, kLeftArm);
     CHECK(Action(ama, kRightArm, axe) == 1);       // a weapon beside a shield
     CHECK(Action(ama, kLeftArm, nullptr) == 3);
-    D2UnitStrc * pTaken = buckler;
+    UNIT * pTaken = buckler;
     CItems::Free(nullptr, pTaken);                 // off again; recreate the data for reuse
     free(pTaken);
     buckler = nullptr;
@@ -270,35 +270,35 @@ TEST_CASE("d2common: the equip action of the arms follows dual wielding by class
     CHECK(Action(ama, kRightArm, axe) == 2);       // two axes: not an Amazon
     D2cWear(barb, D2cNewItemByCode(kHandAxe, 53), kLeftArm);
     CHECK(Action(barb, kRightArm, axe) == 1);      // a Barbarian dual-wields
-    D2UnitStrc * pBarbAxe = Inv::GetItemByGridOffset(barb->pInventory, kLeftArm);
+    UNIT * pBarbAxe = Inv::GetItemByGridOffset(barb->pInventory, kLeftArm);
 
-    D2UnitStrc * katar = D2cNewItemByCode(kKatar, 54);
-    D2UnitStrc * katar2 = D2cNewItemByCode(kKatar, 55);
+    UNIT * katar = D2cNewItemByCode(kKatar, 54);
+    UNIT * katar2 = D2cNewItemByCode(kKatar, 55);
     D2cWear(sin, katar2, kLeftArm);
     CHECK(Action(sin, kRightArm, katar) == 1);     // two claws for the Assassin
     CHECK(Action(sin, kRightArm, axe) == 2);       // a claw and an axe: no
 
     // A bow beside a quiver of arrows (itemtypes.txt bow Shoots "aqv").
-    D2UnitStrc * bow = D2cNewItemByCode(kShortBow, 56);
-    D2UnitStrc * arrows = D2cNewItemByCode(kArrows, 57);
-    D2UnitStrc * pl = NewPlayer(0, 907);
+    UNIT * bow = D2cNewItemByCode(kShortBow, 56);
+    UNIT * arrows = D2cNewItemByCode(kArrows, 57);
+    UNIT * pl = NewPlayer(0, 907);
     D2cWear(pl, arrows, kLeftArm);
     CHECK(Action(pl, kRightArm, bow) == 1);
     // Two-handed sword in the right hand: the empty left hand reports it (4), and removing it is 3.
-    D2UnitStrc * sword = D2cNewItemByCode(kTwoHander, 58);
-    D2UnitStrc * pl2 = NewPlayer(0, 908);
+    UNIT * sword = D2cNewItemByCode(kTwoHander, 58);
+    UNIT * pl2 = NewPlayer(0, 908);
     D2cWear(pl2, sword, kRightArm);
     CHECK(Action(pl2, kLeftArm, nullptr) == 4);
     CHECK(Action(pl2, kRightArm, nullptr) == 3);
 
     // Two equal stacks of throwing knives (normal, no sockets, same stats): 6.
-    D2UnitStrc * knives = D2cNewItemByCode(kKnife, 59);
-    D2UnitStrc * knives2 = D2cNewItemByCode(kKnife, 60);
-    D2UnitStrc * pl3 = NewPlayer(4, 909);
+    UNIT * knives = D2cNewItemByCode(kKnife, 59);
+    UNIT * knives2 = D2cNewItemByCode(kKnife, 60);
+    UNIT * pl3 = NewPlayer(4, 909);
     D2cWear(pl3, knives, kRightArm);
     CHECK(Action(pl3, kRightArm, knives2) == 6);
     // A Barbarian swapping an axe for the knives with an axe in the other hand: they dual-wield, 5.
-    D2UnitStrc * axe3 = D2cNewItemByCode(kHandAxe, 61);
+    UNIT * axe3 = D2cNewItemByCode(kHandAxe, 61);
     D2cWear(pl3, axe3, kLeftArm);
     CHECK(Action(pl3, kRightArm, axe) == 5);
 
@@ -325,8 +325,8 @@ TEST_CASE("d2common: the equip action of the arms follows dual wielding by class
 // arm's slot for an empty one. HasEquippedWeaponClass reads items.txt wclass of either arm.
 TEST_CASE("d2common: a two-hander answers for the other arm and its weapon class") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * pl = NewPlayer(0, 910);
-    D2UnitStrc * sword = D2cNewItemByCode(kTwoHander, 70);
+    UNIT * pl = NewPlayer(0, 910);
+    UNIT * sword = D2cNewItemByCode(kTwoHander, 70);
     // weapons.txt Two-Handed Sword: wclass "1hs" (the Barbarian's one hand), 2handedwclass "2hs";
     // HasEquippedWeaponClass reads wclass.
     const uint32_t k1hs = 0x20736831;
@@ -337,7 +337,7 @@ TEST_CASE("d2common: a two-hander answers for the other arm and its weapon class
     CHECK(Inv::HasEquippedWeaponClass(pl->pInventory, (int32_t)k1hs) == 1);
     CHECK(Inv::HasEquippedWeaponClass(pl->pInventory, (int32_t)k2hs) == 0);
 
-    D2UnitStrc * pOut = nullptr;
+    UNIT * pOut = nullptr;
     Inv::GetCurrentItemOnBodyLocation(pl, pl->pInventory, &pOut, kRightArm);
     CHECK(pOut == sword);
     pOut = nullptr;
@@ -348,9 +348,9 @@ TEST_CASE("d2common: a two-hander answers for the other arm and its weapon class
     CHECK(pOut == sword);
 
     // A Barbarian holds the 1-or-2-handed sword in one hand: handedness 1 with a second item.
-    D2UnitStrc * barb = NewPlayer(4, 911);
-    D2UnitStrc * sword2 = D2cNewItemByCode(kTwoHander, 71);
-    D2UnitStrc * axe = D2cNewItemByCode(kHandAxe, 72);
+    UNIT * barb = NewPlayer(4, 911);
+    UNIT * sword2 = D2cNewItemByCode(kTwoHander, 71);
+    UNIT * axe = D2cNewItemByCode(kHandAxe, 72);
     D2cWear(barb, sword2, kRightArm);
     D2cWear(barb, axe, kLeftArm);
     CHECK(Inv::GetWeaponHandedness(barb, barb->pInventory) == 1);
@@ -373,9 +373,9 @@ TEST_CASE("d2common: a two-hander answers for the other arm and its weapon class
 // *pnFailedSide is 0 when the first unit's offer does not fit the second, 1 the other way round.
 TEST_CASE("d2common: a trade fits when each offer fits the other backpack") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * a = NewPlayer(0, 920);
-    D2UnitStrc * b = NewPlayer(0, 921);
-    D2UnitStrc * offer = D2cNewItemByCode(kCap, 80);   // 2x2
+    UNIT * a = NewPlayer(0, 920);
+    UNIT * b = NewPlayer(0, 921);
+    UNIT * offer = D2cNewItemByCode(kCap, 80);   // 2x2
     Offer(a, offer, 0, 0);
     REQUIRE(CItems::GetContainingInventoryPage(offer) == INVPAGE_TRADEGRID2);
     BOOL nFailed = 7;
@@ -383,14 +383,14 @@ TEST_CASE("d2common: a trade fits when each offer fits the other backpack") {
     CHECK(nFailed == 7);
 
     // Ten caps fill b's 10x4 backpack, but for the last one: one 2x2 hole is left.
-    D2UnitStrc * aFill[10];
+    UNIT * aFill[10];
     for (int i = 0; i < 9; i++) {
         aFill[i] = D2cNewItemByCode(kCap, 100 + i);
         Stow(b, aFill[i], (i / 2) * 2, (i % 2) * 2);
     }
     CHECK(Inv::CanItemsBeTraded(nullptr, a, b, &nFailed) == 1);
     // A second cap in a's offer: the first takes the hole, the second no longer fits.
-    D2UnitStrc * offer2 = D2cNewItemByCode(kCap, 81);
+    UNIT * offer2 = D2cNewItemByCode(kCap, 81);
     Offer(a, offer2, 2, 0);
     CHECK(Inv::CanItemsBeTraded(nullptr, a, b, &nFailed) == 0);
     CHECK(nFailed == 0);
@@ -402,7 +402,7 @@ TEST_CASE("d2common: a trade fits when each offer fits the other backpack") {
     CHECK(nFailed == 0);
 
     // b offers a ring, which fits a's empty backpack; with the units swapped a's cap fails second.
-    D2UnitStrc * ring = D2cNewItemByCode(kRing, 82);
+    UNIT * ring = D2cNewItemByCode(kRing, 82);
     Offer(b, ring, 0, 0);
     nFailed = 7;
     CHECK(Inv::CanItemsBeTraded(nullptr, b, a, &nFailed) == 0);
@@ -424,12 +424,12 @@ TEST_CASE("d2common: a trade fits when each offer fits the other backpack") {
 // for the stack and tome searches, after it for FindItemByType).
 TEST_CASE("d2common: backpack searches by item type, stack and tome") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * pl = NewPlayer(0, 930);
-    D2UnitStrc * ring = D2cNewItemByCode(kRing, 1);
-    D2UnitStrc * knives = D2cNewItemByCode(kKnife, 2);
-    D2UnitStrc * knives2 = D2cNewItemByCode(kKnife, 3);
-    D2UnitStrc * tome = D2cNewItemByCode(kTomeTP, 4);
-    D2UnitStrc * scroll = D2cNewItemByCode(kScrollTP, 5);
+    UNIT * pl = NewPlayer(0, 930);
+    UNIT * ring = D2cNewItemByCode(kRing, 1);
+    UNIT * knives = D2cNewItemByCode(kKnife, 2);
+    UNIT * knives2 = D2cNewItemByCode(kKnife, 3);
+    UNIT * tome = D2cNewItemByCode(kTomeTP, 4);
+    UNIT * scroll = D2cNewItemByCode(kScrollTP, 5);
     Stow(pl, ring, 0, 0);
     Stow(pl, knives, 1, 0);
     Stow(pl, knives2, 2, 0);
@@ -446,7 +446,7 @@ TEST_CASE("d2common: backpack searches by item type, stack and tome") {
     CHECK(Inv::FindItemByType(nullptr, ITEMTYPE_Book, nullptr) == nullptr);
 
     // A stack with room (quantity below items.txt maxstack) takes more knives.
-    D2UnitStrc * loose = D2cNewItemByCode(kKnife, 6);
+    UNIT * loose = D2cNewItemByCode(kKnife, 6);
     SetQuantity(knives, Txt(kKnife)->dwMaxStack);
     CHECK(Inv::FindBackpackItemForStack(inv, loose, nullptr) == knives2);
     CHECK(Inv::FindBackpackItemForStack(inv, loose, knives2) == knives2);
@@ -459,7 +459,7 @@ TEST_CASE("d2common: backpack searches by item type, stack and tome") {
     CHECK(Inv::FindBackpackItemForStack(nullptr, loose, nullptr) == nullptr);
 
     // The equipped grid: knives worn in the right arm are a stack target too.
-    D2UnitStrc * worn = D2cNewItemByCode(kKnife, 7);
+    UNIT * worn = D2cNewItemByCode(kKnife, 7);
     D2cWear(pl, worn, kRightArm);
     CItems::SetItemQuality(loose, QUALITY_NORMAL);
     CHECK(Inv::FindEquippedItemForStack(inv, loose, nullptr) == worn);
@@ -499,12 +499,12 @@ TEST_CASE("d2common: backpack searches by item type, stack and tome") {
 // from a given item starts with that item.
 TEST_CASE("d2common: worn items are found by code and type outside the swap arms") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * pl = NewPlayer(4, 940);
+    UNIT * pl = NewPlayer(4, 940);
     D2InventoryStrc * inv = pl->pInventory;
-    D2UnitStrc * swapAxe = D2cNewItemByCode(kHandAxe, 1);
-    D2UnitStrc * cap = D2cNewItemByCode(kCap, 2);
-    D2UnitStrc * axe = D2cNewItemByCode(kHandAxe, 3);
-    D2UnitStrc * axe2 = D2cNewItemByCode(kHandAxe, 4);
+    UNIT * swapAxe = D2cNewItemByCode(kHandAxe, 1);
+    UNIT * cap = D2cNewItemByCode(kCap, 2);
+    UNIT * axe = D2cNewItemByCode(kHandAxe, 3);
+    UNIT * axe2 = D2cNewItemByCode(kHandAxe, 4);
     D2cWear(pl, swapAxe, kSwapRight);
     D2cWear(pl, cap, kHead);
     D2cWear(pl, axe, kRightArm);
@@ -527,7 +527,7 @@ TEST_CASE("d2common: worn items are found by code and type outside the swap arms
 
     // FindItemByCodeInStash sizes grid 2 as the 13x1 body grid (as 0063d010 does, matched); a
     // player's 10x4 backpack is not that size, so a stowed ring is never found there.
-    D2UnitStrc * ring = D2cNewItemByCode(kRing, 5);
+    UNIT * ring = D2cNewItemByCode(kRing, 5);
     Stow(pl, ring, 0, 0);
     CHECK(Inv::FindItemByCodeInStash(inv, kRing, nullptr) == nullptr);
     CHECK(Inv::FindItemByCodeInStash(inv, 0x2a2a2a2a, nullptr) == nullptr);

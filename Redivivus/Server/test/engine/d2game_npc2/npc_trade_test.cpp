@@ -91,16 +91,16 @@ void DialogOpen(Hero & tHero, uint32_t nNpc) {
 
 // 0x19 (ReceivePickUpToCursor): a pack item to the cursor, which the trade screen allows where the
 // ground pick-up (PickToCursor, refused while GetPlayerTradeTickOrBusy) does not.
-bool ToCursor(Hero & tHero, D2UnitStrc * pItem) {
+bool ToCursor(Hero & tHero, UNIT * pItem) {
     std::vector<uint8_t> a(1, 0x19);
     PutU32(a, UnitGetId(pItem));
     Send(tHero, a);
     return Inv::INVENTORYGetHandItem(InvOf(tHero.pPlayer)) == pItem;
 }
 
-D2UnitStrc * StoreItem(D2UnitStrc * pNpc, const char * szCode) {
+UNIT * StoreItem(UNIT * pNpc, const char * szCode) {
     const int32_t nClassId = ClassIdOf(szCode);
-    for (D2UnitStrc * pItem = Inv::GetFirstItem(InvOf(pNpc)); pItem; pItem = Inv::GetNextItem(pItem)) {
+    for (UNIT * pItem = Inv::GetFirstItem(InvOf(pNpc)); pItem; pItem = Inv::GetNextItem(pItem)) {
         if (pItem->nClassId == nClassId) {
             return pItem;
         }
@@ -108,7 +108,7 @@ D2UnitStrc * StoreItem(D2UnitStrc * pNpc, const char * szCode) {
     return nullptr;
 }
 
-int CountClass(D2UnitStrc * pUnit, int32_t nClassId) {
+int CountClass(UNIT * pUnit, int32_t nClassId) {
     return CountItems(pUnit, nClassId);
 }
 
@@ -138,7 +138,7 @@ TEST_CASE("npc2: 0x32 refuses an unknown item, a foreign item, a busy cursor and
     ITEMS_TEST_REQUIRE_TOWN();
     Hero tHero(0, "npc2buy");
     Prepare(tHero, 50000);
-    D2UnitStrc * pLoose = GiveItem(tHero.pPlayer, "ssd", 0, 0);
+    UNIT * pLoose = GiveItem(tHero.pPlayer, "ssd", 0, 0);
     REQUIRE(pLoose != nullptr);
     Npc tNpc(kCharsi);
     REQUIRE(tNpc.pNpc != nullptr);
@@ -148,7 +148,7 @@ TEST_CASE("npc2: 0x32 refuses an unknown item, a foreign item, a busy cursor and
     DialogOpen(tHero, tNpc.Guid());
     REQUIRE(ToCursor(tHero, pLoose));
     const uint32_t nNpc = tNpc.Guid();
-    D2UnitStrc * pStock = Inv::GetFirstItem(InvOf(tNpc.pNpc));
+    UNIT * pStock = Inv::GetFirstItem(InvOf(tNpc.pNpc));
     REQUIRE(pStock != nullptr);
     tHero.TakePackets();
 
@@ -183,7 +183,7 @@ TEST_CASE("npc2: a stack buy of arrows fills the partial quiver in the pack") {
     ITEMS_TEST_REQUIRE_TOWN();
     Hero tHero(0, "npc2arr");
     Prepare(tHero, 50000);
-    D2UnitStrc * pQuiver = GiveItem(tHero.pPlayer, "aqv", 0, 0);
+    UNIT * pQuiver = GiveItem(tHero.pPlayer, "aqv", 0, 0);
     REQUIRE(pQuiver != nullptr);
     const int32_t nMax = ItemsTxt("aqv")->dwMaxStack;
     REQUIRE(nMax > 100);
@@ -192,7 +192,7 @@ TEST_CASE("npc2: a stack buy of arrows fills the partial quiver in the pack") {
     REQUIRE(tNpc.pNpc != nullptr);
     tNpc.Talk(tHero.pPlayer);
     tNpc.Menu(tHero.pPlayer, 1);
-    D2UnitStrc * pStock = StoreItem(tNpc.pNpc, "aqv");
+    UNIT * pStock = StoreItem(tNpc.pNpc, "aqv");
     REQUIRE(pStock != nullptr);
     const int32_t nClass = ClassIdOf("aqv");
     tHero.TakePackets();
@@ -219,14 +219,14 @@ TEST_CASE("npc2: a stack buy of arrows fills the partial quiver in the pack") {
     const int32_t nBefore = Stat(tHero.pPlayer, UNITSTAT_gold);
     const int32_t nStockQty = Stat(pStock, UNITSTAT_quantity);
     std::vector<uint32_t> aMine;
-    for (D2UnitStrc * p = Inv::GetFirstItem(InvOf(tHero.pPlayer)); p; p = Inv::GetNextItem(p)) {
+    for (UNIT * p = Inv::GetFirstItem(InvOf(tHero.pPlayer)); p; p = Inv::GetNextItem(p)) {
         aMine.push_back(UnitGetId(p));
     }
     Send(tHero, Buy(tNpc.Guid(), UnitGetId(pStock), 0, true));
     CHECK(LastTxn(tHero).nResult == 0);
     CHECK(CountClass(tHero.pPlayer, nClass) == 2);
     CHECK(nBefore - Stat(tHero.pPlayer, UNITSTAT_gold) == nPerArrow * nMax);
-    for (D2UnitStrc * p = Inv::GetFirstItem(InvOf(tHero.pPlayer)); p; p = Inv::GetNextItem(p)) {
+    for (UNIT * p = Inv::GetFirstItem(InvOf(tHero.pPlayer)); p; p = Inv::GetNextItem(p)) {
         if (std::find(aMine.begin(), aMine.end(), UnitGetId(p)) == aMine.end()) {
             CHECK(Stat(p, UNITSTAT_quantity) == nStockQty);
         }
@@ -238,7 +238,7 @@ TEST_CASE("npc2: a sold magic weapon goes on the vendor's shelf at full durabili
     ITEMS_TEST_REQUIRE_TOWN();
     Hero tHero(0, "npc2sel");
     Prepare(tHero, 1000);
-    D2UnitStrc * pItem = GiveItem(tHero.pPlayer, "ssd", 0, 0, false, QUALITY_MAGIC);
+    UNIT * pItem = GiveItem(tHero.pPlayer, "ssd", 0, 0, false, QUALITY_MAGIC);
     REQUIRE(pItem != nullptr);
     SetStat(pItem, UNITSTAT_durability, 1);
     const uint32_t nItem = UnitGetId(pItem);
@@ -249,7 +249,7 @@ TEST_CASE("npc2: a sold magic weapon goes on the vendor's shelf at full durabili
     const int32_t nClass = pItem->nClassId;
     const int nShelf = CountClass(tNpc.pNpc, nClass);
     std::vector<uint32_t> aShelf;
-    for (D2UnitStrc * p = Inv::GetFirstItem(InvOf(tNpc.pNpc)); p; p = Inv::GetNextItem(p)) {
+    for (UNIT * p = Inv::GetFirstItem(InvOf(tNpc.pNpc)); p; p = Inv::GetNextItem(p)) {
         aShelf.push_back(UnitGetId(p));
     }
     tHero.TakePackets();
@@ -265,8 +265,8 @@ TEST_CASE("npc2: a sold magic weapon goes on the vendor's shelf at full durabili
     CHECK(CountClass(tHero.pPlayer, nClass) == 0);
     // The resale copy: one more of the class in the vendor's inventory, repaired to its maximum.
     CHECK(CountClass(tNpc.pNpc, nClass) == nShelf + 1);
-    D2UnitStrc * pResale = nullptr;
-    for (D2UnitStrc * p = Inv::GetFirstItem(InvOf(tNpc.pNpc)); p; p = Inv::GetNextItem(p)) {
+    UNIT * pResale = nullptr;
+    for (UNIT * p = Inv::GetFirstItem(InvOf(tNpc.pNpc)); p; p = Inv::GetNextItem(p)) {
         if (p->nClassId == nClass && std::find(aShelf.begin(), aShelf.end(), UnitGetId(p)) == aShelf.end()) {
             pResale = p;
         }
@@ -283,7 +283,7 @@ TEST_CASE("npc2: ethereal and personalized items sell without a resale copy") {
         INFO("flag " << (uint32_t)eFlag);
         Hero tHero(0, "npc2eth");
         Prepare(tHero, 1000);
-        D2UnitStrc * pItem = GiveItem(tHero.pPlayer, "ssd", 0, 0, false, QUALITY_MAGIC);
+        UNIT * pItem = GiveItem(tHero.pPlayer, "ssd", 0, 0, false, QUALITY_MAGIC);
         REQUIRE(pItem != nullptr);
         CItems::EditItemDataItemFlag(pItem, eFlag, 1);
         Npc tNpc(kCharsi);
@@ -305,7 +305,7 @@ TEST_CASE("npc2: selling from the cursor and from the body") {
     ITEMS_TEST_REQUIRE_TOWN();
     Hero tHero(0, "npc2cur");
     Prepare(tHero, 100);
-    D2UnitStrc * pPotion = GiveItem(tHero.pPlayer, "hp1", 0, 0);
+    UNIT * pPotion = GiveItem(tHero.pPlayer, "hp1", 0, 0);
     REQUIRE(pPotion != nullptr);
     Npc tNpc(kAkara);
     REQUIRE(tNpc.pNpc != nullptr);
@@ -324,7 +324,7 @@ TEST_CASE("npc2: selling from the cursor and from the body") {
 
     // Mode 1, worn: the cap leaves its body location and is paid for.
     tNpc.Close(tHero.pPlayer);
-    D2UnitStrc * pCap = WearItem(tHero.pPlayer, "cap", BODYLOC_HEAD);
+    UNIT * pCap = WearItem(tHero.pPlayer, "cap", BODYLOC_HEAD);
     REQUIRE(pCap != nullptr);
     tNpc.Talk(tHero.pPlayer);
     tNpc.Menu(tHero.pPlayer, 1);

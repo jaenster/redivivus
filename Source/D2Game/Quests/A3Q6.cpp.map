@@ -49,7 +49,7 @@
       "usedTypes": [
         "D2QuestDataStrc",
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2LevelId",
         "uint32_t"
@@ -83,7 +83,7 @@
       "usedTypes": [
         "D2BitBufferStrc",
         "D2QuestDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "ff84547f",
@@ -130,7 +130,7 @@
       "usedTypes": [
         "D2QuestDataStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint8_t"
       ],
@@ -168,7 +168,7 @@
       ],
       "usedTypes": [
         "D2BitBufferStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "9699fcb4",
@@ -209,7 +209,7 @@
       "usedTypes": [
         "D2QuestDataStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2LevelId",
         "int32_t"
@@ -248,7 +248,7 @@
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "17b23d71",
@@ -495,7 +495,7 @@
       "usedTypes": [
         "D2QuestDataStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eAct",
         "int32_t"
@@ -535,7 +535,7 @@
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "4f428708",
@@ -573,7 +573,7 @@
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "42db264d",
@@ -610,7 +610,7 @@
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "2a2b3b0e",
@@ -664,7 +664,7 @@
         "D2QuestDataA3Q6Strc",
         "D2QuestDataStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "Q23_Callback08_MonsterKilled_Slotm",
         "SGAMEDATA",
         "int32_t"
@@ -703,7 +703,7 @@
         "D2QuestDataA3Q6Strc",
         "D2QuestDataStrc",
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "eD2MonsterAnimMode",
         "uint32_t"
       ],

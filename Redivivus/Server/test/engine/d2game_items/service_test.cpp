@@ -15,20 +15,20 @@ namespace {
 // The town Cains HandleIdentify serves (monstats rows 0xf4, 0xf5, 0xf6, 0x109, 0x208).
 constexpr int32_t kTownCain = 0x109;
 
-D2BitBufferStrc * QuestsOf(D2UnitStrc * pPlayer) {
+D2BitBufferStrc * QuestsOf(UNIT * pPlayer) {
     return D2Game::Quests::QUESTS::GetQuestBitBuffer(Town().pGame, pPlayer);
 }
 
-bool Identified(D2UnitStrc * pItem) {
+bool Identified(UNIT * pItem) {
     return CItems::CheckItemFlag(pItem, ITEMFLAG_IDENTIFIED, __LINE__, (char *)__FILE__) != 0;
 }
 
 // A magic ring and amulet in the pack, unidentified as a monster drop is (the identified flag clear;
 // CreateFromTemplate makes them identified).
-void GiveUnidentified(D2UnitStrc * pPlayer, D2UnitStrc ** ppA, D2UnitStrc ** ppB) {
+void GiveUnidentified(UNIT * pPlayer, UNIT ** ppA, UNIT ** ppB) {
     *ppA = GiveItem(pPlayer, "rin", 0, 0, false, QUALITY_MAGIC);
     *ppB = GiveItem(pPlayer, "amu", 1, 0, false, QUALITY_MAGIC);
-    for (D2UnitStrc * p : {*ppA, *ppB}) {
+    for (UNIT * p : {*ppA, *ppB}) {
         if (p) {
             CItems::EditItemDataItemFlag(p, ITEMFLAG_IDENTIFIED, 0);
         }
@@ -54,7 +54,7 @@ D2MercForHire * FreeHireSlot(Npc & tNpc) {
     return nullptr;
 }
 
-bool HasMerc(D2UnitStrc * pPlayer) {
+bool HasMerc(UNIT * pPlayer) {
     return D2Game::PLAYER::PlayerPets::PetsHasMercenary(Town().pGame, pPlayer) != 0;
 }
 
@@ -71,8 +71,8 @@ TEST_CASE("d2game items: before his quest is done Cain charges 100 gold per unid
         Hero tHero(0);
         SetStat(tHero.pPlayer, UNITSTAT_level, 10);
         SetStat(tHero.pPlayer, UNITSTAT_gold, 5000);
-        D2UnitStrc * pA = nullptr;
-        D2UnitStrc * pB = nullptr;
+        UNIT * pA = nullptr;
+        UNIT * pB = nullptr;
         GiveUnidentified(tHero.pPlayer, &pA, &pB);
         REQUIRE(pA != nullptr);
         REQUIRE(pB != nullptr);
@@ -90,8 +90,8 @@ TEST_CASE("d2game items: before his quest is done Cain charges 100 gold per unid
         Hero tHero(0);
         SetStat(tHero.pPlayer, UNITSTAT_gold, 150);
         SetStat(tHero.pPlayer, UNITSTAT_goldbank, 100);
-        D2UnitStrc * pA = nullptr;
-        D2UnitStrc * pB = nullptr;
+        UNIT * pA = nullptr;
+        UNIT * pB = nullptr;
         GiveUnidentified(tHero.pPlayer, &pA, &pB);
         REQUIRE(pA != nullptr);
         tCain.Talk(tHero.pPlayer);
@@ -105,8 +105,8 @@ TEST_CASE("d2game items: before his quest is done Cain charges 100 gold per unid
         // 199 gold for two items: nothing is identified and nothing paid.
         Hero tHero(0);
         SetStat(tHero.pPlayer, UNITSTAT_gold, 199);
-        D2UnitStrc * pA = nullptr;
-        D2UnitStrc * pB = nullptr;
+        UNIT * pA = nullptr;
+        UNIT * pB = nullptr;
         GiveUnidentified(tHero.pPlayer, &pA, &pB);
         REQUIRE(pA != nullptr);
         REQUIRE(pB != nullptr);
@@ -123,8 +123,8 @@ TEST_CASE("d2game items: after The Search for Cain he identifies the whole pack 
     ITEMS_TEST_REQUIRE_TOWN();
     Hero tHero(0);
     SetStat(tHero.pPlayer, UNITSTAT_gold, 5000);
-    D2UnitStrc * pA = nullptr;
-    D2UnitStrc * pB = nullptr;
+    UNIT * pA = nullptr;
+    UNIT * pB = nullptr;
     GiveUnidentified(tHero.pPlayer, &pA, &pB);
     REQUIRE(pA != nullptr);
     REQUIRE(pB != nullptr);
@@ -143,8 +143,8 @@ TEST_CASE("d2game items: after The Search for Cain he identifies the whole pack 
 TEST_CASE("d2game items: identify is refused by a non-Cain NPC or one not being talked to") {
     ITEMS_TEST_REQUIRE_TOWN();
     Hero tHero(0);
-    D2UnitStrc * pA = nullptr;
-    D2UnitStrc * pB = nullptr;
+    UNIT * pA = nullptr;
+    UNIT * pB = nullptr;
     GiveUnidentified(tHero.pPlayer, &pA, &pB);
     REQUIRE(pA != nullptr);
     D2Common::QuestRecord::SetQuestState(QuestsOf(tHero.pPlayer), QUEST_TheSearchForCain, QUESTSTATE_Completed);

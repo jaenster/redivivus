@@ -200,39 +200,39 @@
 
 #ifndef RECON_FPTD_AI_Main
 #define RECON_FPTD_AI_Main
-typedef void (__fastcall *AI_Main)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam);
+typedef void (__fastcall *AI_Main)(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * pAiParam);
 #endif
 #ifndef RECON_FPTD_fpMonsterAiForEach
 #define RECON_FPTD_fpMonsterAiForEach
-typedef D2UnitStrc * (__fastcall *fpMonsterAiForEach)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pOther, D2MonsterAiParameterStruct * test);
+typedef ::UNIT * (__fastcall *fpMonsterAiForEach)(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pOther, D2MonsterAiParameterStruct * test);
 #endif
 #ifndef RECON_FPTD_pfnMinionForEachCallback
 #define RECON_FPTD_pfnMinionForEachCallback
-typedef void (__fastcall *pfnMinionForEachCallback)(D2UnitStrc * pMinion, void * pContext, void * pArgument);
+typedef void (__fastcall *pfnMinionForEachCallback)(::UNIT * pMinion, void * pContext, void * pArgument);
 #endif
 #ifndef RECON_FPTD_pfnPetForEachCallback
 #define RECON_FPTD_pfnPetForEachCallback
-typedef void (__fastcall *pfnPetForEachCallback)(::SGAMEDATA * pGame, D2UnitStrc * pOwner, D2UnitStrc * pPetUnit, void * pContext);
+typedef void (__fastcall *pfnPetForEachCallback)(::SGAMEDATA * pGame, ::UNIT * pOwner, ::UNIT * pPetUnit, void * pContext);
 #endif
 #ifndef RECON_FPTD_fpQuestNpcPhaseFn
 #define RECON_FPTD_fpQuestNpcPhaseFn
-typedef BOOL (__fastcall *fpQuestNpcPhaseFn)(::SGAMEDATA * pGame, D2UnitStrc * pUnit);
+typedef BOOL (__fastcall *fpQuestNpcPhaseFn)(::SGAMEDATA * pGame, ::UNIT * pUnit);
 #endif
 #ifndef RECON_FPTD_fpGameMechanicQuest
 #define RECON_FPTD_fpGameMechanicQuest
-typedef void (__fastcall *fpGameMechanicQuest)(::SGAMEDATA * pGame, D2UnitStrc * pUnit);
+typedef void (__fastcall *fpGameMechanicQuest)(::SGAMEDATA * pGame, ::UNIT * pUnit);
 #endif
 #ifndef RECON_FPTD_fpQuestNpcGetPosFn
 #define RECON_FPTD_fpQuestNpcGetPosFn
-typedef BOOL (__fastcall *fpQuestNpcGetPosFn)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, POINT * pPoint);
+typedef BOOL (__fastcall *fpQuestNpcGetPosFn)(::SGAMEDATA * pGame, ::UNIT * pUnit, POINT * pPoint);
 #endif
 #ifndef RECON_FPTD_fpAiTargetPredicate
 #define RECON_FPTD_fpAiTargetPredicate
-typedef BOOL (__fastcall *fpAiTargetPredicate)(D2UnitStrc * pUnit, D2UnitStrc * pTarget);
+typedef BOOL (__fastcall *fpAiTargetPredicate)(::UNIT * pUnit, ::UNIT * pTarget);
 #endif
 #ifndef RECON_FPTD_UNITFINDTEST
 #define RECON_FPTD_UNITFINDTEST
-typedef int (__fastcall *UNITFINDTEST)(D2UnitStrc * pUnit, D2UnitFindArgStrc * pUnitFindArg);
+typedef int (__fastcall *UNITFINDTEST)(::UNIT * pUnit, D2UnitFindArgStrc * pUnitFindArg);
 #endif
 
 #include "Source/D2Game/Monster/Ai/AI.inline.h"
@@ -249,7 +249,7 @@ using ::D2Common::Units::GetAnimModeInline;
 
 // Picks a random walkable tile within ±20 units of the monster's current position. Iterates up to 10 times drawing from the unit's RNG seed; for each candidate (x,y) checks collision via CheckCollisionBlockAllType. On first clear tile writes it to DynamicPath SP1 (waypoint) and returns 1; returns 0 if no clear tile found or room is null.
 // 1.14d mac: 0025c5e8
-BOOL __fastcall FindRandomWalkPoint(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills nSkillId, int32_t nSubSkill) {
+BOOL __fastcall FindRandomWalkPoint(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills nSkillId, int32_t nSubSkill) {
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
@@ -285,9 +285,9 @@ BOOL __fastcall FindRandomWalkPoint(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2
 }
 
 // 1.14d mac: 0025c75e
-BOOL __fastcall FindAndTargetCorpse(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nRange, int32_t nFlags, eD2UnitType * peUnitType, int * pTargetGUID) {
-    D2UnitStrc* pCorpse = UNIT::SUnit::GetTargetEx(pGame, pUnit);
-    D2UnitStrc* pTargetUnit = SKILLS::SkillsServer::FindNearbyCorpse(pUnit, pCorpse, nRange, nFlags);
+BOOL __fastcall FindAndTargetCorpse(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nRange, int32_t nFlags, eD2UnitType * peUnitType, int * pTargetGUID) {
+    ::UNIT* pCorpse = UNIT::SUnit::GetTargetEx(pGame, pUnit);
+    ::UNIT* pTargetUnit = SKILLS::SkillsServer::FindNearbyCorpse(pUnit, pCorpse, nRange, nFlags);
     if (!pTargetUnit) {
       return 0;
     }
@@ -302,9 +302,9 @@ BOOL __fastcall FindAndTargetCorpse(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int
 }
 
 // 1.14d mac: 0025c7c7
-BOOL __fastcall AcquireKillerAsTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t nRange, uint32_t nFlags, eD2UnitType * peUnitType, int * pTargetGUID) {
+BOOL __fastcall AcquireKillerAsTarget(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t nRange, uint32_t nFlags, eD2UnitType * peUnitType, int * pTargetGUID) {
     if (!UNIT::SUnit::GetTargetEx(pGame, pUnit)) {
-      D2UnitStrc* pKiller = UNIT::SUnit::GetKillerUnit(pGame, pUnit);
+      ::UNIT* pKiller = UNIT::SUnit::GetKillerUnit(pGame, pUnit);
       D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, pKiller);
       if (peUnitType) {
         *peUnitType = GetTypeInline(pKiller);
@@ -315,7 +315,7 @@ BOOL __fastcall AcquireKillerAsTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, u
 }
 
 // Server-side helper that makes pUnit perform a skill's "ItemEffect" cast (eSkill/nSubSkill), used for item/charge-triggered monster skills. Looks up the SkillsTxt row; bails if Attack or the skill has no ItemEffect. Saves and temporarily overrides the unit's SP1 target coords/target unit (from pUnit2 or nTargetX/nTargetY), then per the skill's ItemTarget column selects a target: self(1), random walk point(2), corpse(3), or the unit's killer(4), writing the chosen unit type/GUID/coords through the optional out-params (peUnitType,pTargetGUID,pOutX,pOutY). Optionally starts the skill and spawns its missile, then restores the original target/coords and the SKSRVDOFUNC unit flag. Returns the spawned missile/unit pointer cast to int32.
-int32_t __fastcall MonsterCastItemEffectSkill(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSubSkill, D2UnitStrc * pUnit2, int nTargetX, int nTargetY, eD2UnitType * peUnitType, int * pTargetGUID, uint32_t * pOutX, uint32_t * pOutY, int32_t bUseItemEffect) {
+int32_t __fastcall MonsterCastItemEffectSkill(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSkill, int32_t nSubSkill, ::UNIT * pUnit2, int nTargetX, int nTargetY, eD2UnitType * peUnitType, int * pTargetGUID, uint32_t * pOutX, uint32_t * pOutY, int32_t bUseItemEffect) {
     D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
     if (eSkill == SKILL_Attack) {
       return 0;
@@ -325,7 +325,7 @@ int32_t __fastcall MonsterCastItemEffectSkill(::SGAMEDATA * pGame, D2UnitStrc * 
       return 0;
     }
 
-    D2UnitStrc* pOldTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
+    ::UNIT* pOldTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
     const int32_t nOldX = D2Common::PATH::DynamicPath::GetXSP1(pUnit->pPath.pDynamicPath);
     const int32_t nOldY = D2Common::PATH::DynamicPath::GetYSP1(pUnit->pPath.pDynamicPath);
     const uint32_t bOldFlag = pUnit->eUnitFlags >> 6 & 1;
@@ -402,7 +402,7 @@ restore_target:
 // passes it through as its own result. p4 (pTarget, Stack[0x8]) is reused as the eD2UnitType
 // out-argument of MonsterCastItemEffectSkill once its value is copied to EBX.
 // 1.14d mac: 0025caf0
-BOOL __fastcall SkillCastOnTargetUnit(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSubSkill, D2UnitStrc * pTarget, int32_t bUseItemEffect) {
+BOOL __fastcall SkillCastOnTargetUnit(::UNIT * pUnit, eD2Skills eSkill, int32_t nSubSkill, ::UNIT * pTarget, int32_t bUseItemEffect) {
     BOOL eUnitState;
     int32_t pSpawnedMissile;
     eD2UnitType nPacketUnitType;
@@ -412,7 +412,7 @@ BOOL __fastcall SkillCastOnTargetUnit(D2UnitStrc * pUnit, eD2Skills eSkill, int3
     eD2Skills eSavedSkill;
     uint32_t nOutGUID;
     eD2UnitType nTarget;
-    D2UnitStrc* pTargetUnit = pTarget;
+    ::UNIT* pTargetUnit = pTarget;
     if (pUnit && pTarget) {
       ::SGAMEDATA* pGame;
       eSavedSkill = eSkill;
@@ -449,7 +449,7 @@ BOOL __fastcall SkillCastOnTargetUnit(D2UnitStrc * pUnit, eD2Skills eSkill, int3
 }
 
 // 1.14d mac: 0025cc00
-BOOL __fastcall CastItemEffectSkill(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSubSkill, uint32_t nCoordX, uint32_t nCoordY, int32_t bUseItemEffect) {
+BOOL __fastcall CastItemEffectSkill(::UNIT * pUnit, eD2Skills eSkill, int32_t nSubSkill, uint32_t nCoordX, uint32_t nCoordY, int32_t bUseItemEffect) {
     if (!pUnit) {
       return 0;
     }

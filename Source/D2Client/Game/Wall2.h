@@ -18,7 +18,7 @@
 struct D2DrlgTileDataStrc;
 struct D2GameViewStrc;
 struct ROOM;
-struct D2UnitStrc;
+struct UNIT;
 struct D2Wall2CellStrc;
 struct D2Wall2DrawListStrc;
 
@@ -38,7 +38,7 @@ struct D2Wall2DrawEntryStrc {
     /* 0x00 */ uint32_t dwType; // 0 unit, 1 tile, 2 unit shadow (dShadowPass tests bits 0/1); 1 for sAddLowerWallTile
     /* 0x04 */ int nX; // screen x (tile/unit position * 8)
     /* 0x08 */ int nY; // screen y
-    /* 0x0C */ void * pData; // struct D2UnitStrc* for units, struct D2DrlgTileDataStrc* for tiles
+    /* 0x0C */ void * pData; // struct UNIT* for units, struct D2DrlgTileDataStrc* for tiles
     /* 0x10 */ struct D2Wall2DrawEntryStrc * pNext; // next entry in the cell list
 };
 
@@ -48,11 +48,11 @@ namespace D2Client::GAME::Wall2 {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-void __fastcall InitUnitGfx(struct D2UnitStrc * pUnit);
+void __fastcall InitUnitGfx(struct UNIT * pUnit);
 // Debug visualisation: draws a screen-space diamond (4 lines, colour 0xFF blue) centred on pUnit's last-click screen coordinates, then renders a small solid rectangle at the unit's current world target position. Converts map coordinates to screen via CoordsMapToScreen and adjusts by world offsets. Halts with an internal error if pUnit is null.
-void __fastcall DrawDebugUnitDiamond(struct D2UnitStrc * pUnit);
+void __fastcall DrawDebugUnitDiamond(struct UNIT * pUnit);
 // Client-side world-render entry for a single unit. Performs visibility culling first: skips drawing if the no-draw flag is set, a dead player whose body has no playerbody state, or a player/merc with attached/invis state; honors perspective bounds and a line-of-sight check. Computes screen X/Y (perspective-scaled with world offsets, or target X/Y otherwise) then dispatches by unit type to the gfx draw routine DrawWorldUnit1: players run the whip/leap skill-trail pre/post hooks; monsters pass an IsMonsterGhostly palette-shift flag and run charge-trail hooks; missiles apply the MissilesTxt x/y/z offsets. On a successful draw sets UNITFLAG_AUTOMAP on the unit. Restores the default perspective factor on exit when perspective was active.
-void __fastcall DrawWorldUnit(struct D2UnitStrc * pUnit, uint32_t nGamma, uint32_t bForce);
+void __fastcall DrawWorldUnit(struct UNIT * pUnit, uint32_t nGamma, uint32_t bForce);
 void __stdcall ResetAmbientSound();
 // Per-frame ambient/level music driver (called with the current GetTickCount). Resolves the current level's SoundEnviron line (via SoundHdr GetSoundEnv) to a Song id, gated by the global song-id range; tracks level changes (gdwAmbientMusicLevelChangeTick / geAmbientMusicLevelId). Honors master+music volume (stops music when either is 0), and after a debounce delay switches/starts the ambient track (SoundPlaySound/StopMusic/FadeOutMusic). Also services the scripted sound-sequence state machine (gbSoundSequenceActive: pending sequence sound, delayed player sound keyed off the client recording index, and end-of-sequence fade-out) and stores the resumed music position back into the SoundHdr global-2 table. Client-side audio; no game-state mutation.
 void __fastcall UpdateAmbientMusic(uint32_t nTickCount);

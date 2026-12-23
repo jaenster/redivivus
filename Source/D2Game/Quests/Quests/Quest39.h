@@ -18,7 +18,7 @@
 struct D2BitBufferStrc;
 struct D2QuestArgStrc;
 struct D2QuestDataStrc;
-struct D2UnitStrc;
+struct UNIT;
 
 namespace D2Game::Quests::QUESTS::Quest39 {
 
@@ -29,8 +29,8 @@ namespace D2Game::Quests::QUESTS::Quest39 {
 void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
 // A3Q1 "Lam Esen's Tome" — NPC-interact handler slot 0x0 (first-talk trigger). On player interaction with an Act 3 NPC (Asheara, Alkor, Ormus, Meshif2, Cain, Natalya), checks CheckIfSpokenWithNPC; if not yet spoken, calls AddGossipMessageOnMonster to queue a gossip message, using message variant 1 if the player class matches a class-specific Amazon index for that NPC, else variant 0. Records the first-talk gossip delivery for Q39 NPC introductions.
 void __fastcall NpcActivateCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
-bool __fastcall StatusFilter(struct D2QuestDataStrc * pQuestData, struct D2UnitStrc * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode);
-bool __fastcall ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct D2UnitStrc * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2UnitStrc * pUnitEx);
+bool __fastcall StatusFilter(struct D2QuestDataStrc * pQuestData, struct UNIT * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode);
+bool __fastcall ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct UNIT * pUnit, struct D2BitBufferStrc * pBitBuffer, struct UNIT * pUnitEx);
 // InitData for quest slot 39, an act-intro "ActIntroduced" pseudo-quest (nQuestIdReal=QUEST_ActIntroduced). Zeroes the 0x3c state-handler table, installs state-0 handler Q39_Callback_00 (NPC gossip while pending) and state-0xb handler Q39_Callback_11 (dialog complete), points pNpcMessages at aNpcGossipData, marks the slot active, and wires StatusFilter/ActiveFilter. Not a journaled player quest.
 void __fastcall InitData(struct D2QuestDataStrc * pQuestData);
 #endif // D2_MODULE_D2Game

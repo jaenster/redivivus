@@ -69,13 +69,13 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
 }
 
 // 1.14d mac: 0022ab03
-bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
+bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
     return false;
 }
 
 // ActiveFilter - A2Q8 gossip ELIGIBILITY predicate. Returns true (offer the guard 0x17a gossip) when: Seven Tombs active & stateFlag<2, Tainted Sun reached state 0xd (JustCompleted), and Seven Tombs reward NOT awaiting & NOT completed. Same window as Q16_Callback_00, used to decide whether the gossip topic is available. StatusFilter (0x59e4a0) is a hard stub returning false (no journal status).
 // 1.14d mac: 0022ab0a
-bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
+bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, ::UNIT * pUnitEx) {
     D2UnitDataPlayerStrc* pPlayerData;
     int nTaintedSunState;
     BOOL bQuestStateCheck;

@@ -367,7 +367,7 @@ void __stdcall UnderMousePrimaryClick(D2UIMouseMsgStrc * pMsg) {
     }
 
     gQueuedPrimaryClick = 1;
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     uint16_t mouseEventFlags = 0;
     if (gRunKeyDown) {
       mouseEventFlags = 8;
@@ -405,7 +405,7 @@ void __stdcall ProcessQueuedPrimaryClick() {
     }
 
     gnQueuedPrimaryClickX = 1;
-    D2UnitStrc* pPlayerUnit = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayerUnit = UNIT::Player::GetPlayerUnitUI();
     uint32_t dwClickFlags = GetMouseClickFlags();
     uint16_t mouseEventFlags = (uint16_t)dwClickFlags;
     if (!(pPlayerUnit && UnitGetType(pPlayerUnit) == UNIT_PLAYER)) {
@@ -426,7 +426,7 @@ void __stdcall ProcessPrimaryClickImmediate() {
       return;
     }
 
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (!(pPlayer && UnitGetType(pPlayer) == UNIT_PLAYER)) {
       return;
     }
@@ -492,7 +492,7 @@ void __stdcall InputHandleRightClick(D2UIMouseMsgStrc * pMsg) {
     }
 
     gQueuedSecondaryClick = 1;
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     int32_t nFlags = GetMouseClickFlags();
     if (pPlayer && UnitGetType(pPlayer) == UNIT_PLAYER) {
       gQueuedSecondaryClick = UNIT::Player::ClickMap(3, (uint32_t)pMsg->uLParam.sMousePos.nMouseX, (uint32_t)pMsg->uLParam.sMousePos.nMouseY, (uint16_t)nFlags);
@@ -511,7 +511,7 @@ void __stdcall ProcessQueuedSecondaryClick() {
     }
 
     gnQueuedSecondaryClickX = 1;
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     uint16_t mouseEventFlags = 0;
     if (gRunKeyDown) {
       mouseEventFlags = 8;
@@ -548,7 +548,7 @@ void __stdcall InputHandleSecondaryClick(D2UIMouseMsgStrc * pMsg) {
       return;
     }
 
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (pPlayer && UnitGetType(pPlayer) == UNIT_PLAYER) {
       gQueuedSecondaryClick = UNIT::Player::ClickMap(5, (uint32_t)pMsg->uLParam.sMousePos.nMouseX, (uint32_t)pMsg->uLParam.sMousePos.nMouseY, (uint16_t)pMsg->nWParam);
     }
@@ -889,7 +889,7 @@ void __fastcall InGameDraw(int32_t bSkipCursor) {
       return;
     }
 
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     struct {
       int nLeft;
       int nTop;
@@ -2535,7 +2535,7 @@ uint32_t __stdcall GameLoopFrame(uint32_t dwUnused) {
 
     int32_t didTick = 0;
     int32_t didClientLoop = 0;
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (gnGameType == GT_SINGLE_PLAYER || gnGameType == GAMETYPE_SINGLEPLAYER_UNCAPPED) {
       if (D2gfx::D2GFX::EndCutSceneReturnSceneState()) {
         gClientGameData.uGlobalElapsed = GetTickCount();

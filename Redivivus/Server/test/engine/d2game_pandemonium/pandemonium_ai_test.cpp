@@ -36,7 +36,7 @@ int Count(int nFirst, int nLast) {
         if (k.first != UNIT_MONSTER) {
             continue;
         }
-        D2UnitStrc * p = D2Game::UNIT::SUnit::FindUnitFromTable(EngineTest::SharedGame(), UNIT_MONSTER, k.second);
+        UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(EngineTest::SharedGame(), UNIT_MONSTER, k.second);
         n += p && (int)UnitGetClass(p) >= nFirst && (int)UnitGetClass(p) <= nLast && Mode(p) != kModeDeath && Mode(p) != kModeDead;
     }
     return n;
@@ -62,7 +62,7 @@ bool FillOthers(Field & f, int nWanted) {
 }
 
 // A seed whose first rolls of 100 satisfy fnWant.
-template <class T> uint32_t FindSeed(D2UnitStrc * p, T fnWant) {
+template <class T> uint32_t FindSeed(UNIT * p, T fnWant) {
     for (uint32_t n = 1; n < 100000; n++) {
         SetSeed(p, n);
         if (fnWant((int)Roll(p, 0, 100), (int)Roll(p, 1, 100))) {
@@ -82,7 +82,7 @@ TEST_CASE("pandemonium engine: the event is off at first, and the three thinks a
     CHECK(!PE::Enabled());
     for (int nClass : {704, 705, 709}) {
         CAPTURE(nClass);
-        D2UnitStrc * p = f.Spawn(nClass, 5, 5, 1);
+        UNIT * p = f.Spawn(nClass, 5, 5, 1);
         REQUIRE(p != nullptr);
         const D2SeedStrc tSeed = p->sSeed;
         const int nUnits = tUnits.Added();
@@ -105,7 +105,7 @@ TEST_CASE("pandemonium engine: Uber Mephisto calls one skeleton a think up to 30
         REQUIRE(f.Ok());
         UnitScope tUnits;
         EventScope tEvent;
-        D2UnitStrc * pMephisto = f.Spawn(704, 6, 6, 7);
+        UNIT * pMephisto = f.Spawn(704, 6, 6, 7);
         REQUIRE(pMephisto != nullptr);
         if (nPartner) {
             REQUIRE(f.Spawn(nPartner, -6, 6, 8) != nullptr);
@@ -121,7 +121,7 @@ TEST_CASE("pandemonium engine: Uber Mephisto calls one skeleton a think up to 30
         CHECK(Counts().nSkeletons == nBefore + 1);
         // the minion gives no experience and has the event's state
         for (const auto & k : d2game_units::AllUnits()) {
-            D2UnitStrc * p = k.first == UNIT_MONSTER ? D2Game::UNIT::SUnit::FindUnitFromTable(f.Game(), UNIT_MONSTER, k.second) : nullptr;
+            UNIT * p = k.first == UNIT_MONSTER ? D2Game::UNIT::SUnit::FindUnitFromTable(f.Game(), UNIT_MONSTER, k.second) : nullptr;
             if (p && (int)UnitGetClass(p) >= kFirstSkeleton && (int)UnitGetClass(p) <= kLastSkeleton) {
                 CHECK((p->eUnitFlags & UNITFLAG_NOXP) != 0);
                 CHECK(D2Common::DATATBLS::ItemStats::StatsGetState(p, STATE_uberminion) != 0);
@@ -149,7 +149,7 @@ TEST_CASE("pandemonium engine: Uber Diablo opens a demon hole at a player on his
         REQUIRE(f.Ok());
         UnitScope tUnits;
         EventScope tEvent;
-        D2UnitStrc * pDiablo = f.Spawn(705, 6, 6, 7);
+        UNIT * pDiablo = f.Spawn(705, 6, 6, 7);
         REQUIRE(pDiablo != nullptr);
         if (c.nPartner) {
             REQUIRE(f.Spawn(c.nPartner, -6, 6, 8) != nullptr);
@@ -170,7 +170,7 @@ TEST_CASE("pandemonium engine: Uber Diablo picks his action with 0x005e9750's we
     REQUIRE(f.Ok());
     UnitScope tUnits;
     EventScope tEvent;
-    D2UnitStrc * pDiablo = f.Spawn(705, 12, 0, 7);
+    UNIT * pDiablo = f.Spawn(705, 12, 0, 7);
     REQUIRE(pDiablo != nullptr);
     // ten pit lords: neither rule can spawn, only the first roll is taken
     for (int i = 0; i < 10; i++) {
@@ -200,7 +200,7 @@ TEST_CASE("pandemonium engine: Uber Baal raises a tentacle on his rolls, keeps h
     REQUIRE(f.Ok());
     UnitScope tUnits;
     EventScope tEvent;
-    D2UnitStrc * pBaal = f.Spawn(709, 6, 6, 7);
+    UNIT * pBaal = f.Spawn(709, 6, 6, 7);
     REQUIRE(pBaal != nullptr);
     const int32_t nArmor = Skill(pBaal, 8);
     REQUIRE(nArmor >= 0);

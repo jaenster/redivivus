@@ -20,7 +20,7 @@
         "SoundPlaySound"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2Sounds",
         "int32_t"
       ],
@@ -54,7 +54,7 @@
         "SubmitItem"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "fpDialogFunc",
         "int32_t",
@@ -124,7 +124,7 @@
       "usedTypes": [
         "D2ItemsTxt",
         "D2UIMouseMsgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -237,7 +237,7 @@
         "SetExclusionRect"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "10188c55"
@@ -281,7 +281,7 @@
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "5cddf188",
       "paramStorage": [
@@ -319,7 +319,7 @@
       ],
       "usedTypes": [
         "D2GfxDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -346,7 +346,7 @@
         "CloseStashUI"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "11a0c2c0"
     },
@@ -376,7 +376,7 @@
         "CloseStashUI"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "RECT",
         "int32_t"
       ],
@@ -477,7 +477,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2Sounds",
         "int32_t",
         "uint8_t"

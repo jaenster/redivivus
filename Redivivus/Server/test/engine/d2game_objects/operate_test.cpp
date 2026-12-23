@@ -76,7 +76,7 @@ TEST_CASE("d2game objects: every quest-free operate handler sets the mode object
         CAPTURE(pExpect->nOperateFn);
         UnitScope tScope;
         d2game_units::ResetSeed(0x5000 + nClass);
-        D2UnitStrc * pObject = SpawnObject(tPlayer.pUnit, nClass);
+        UNIT * pObject = SpawnObject(tPlayer.pUnit, nClass);
         if (!pObject || ModeOf(pObject) != 0) {
             continue;
         }
@@ -109,7 +109,7 @@ TEST_CASE("d2game objects: every quest-free operate handler sets the mode object
             CHECK_FALSE(AddedOfType(tScope, UNIT_ITEM).empty());
         }
         if (pExpect->nOperateFn == 26) {
-            for (D2UnitStrc * pItem : AddedOfType(tScope, UNIT_ITEM)) {
+            for (UNIT * pItem : AddedOfType(tScope, UNIT_ITEM)) {
                 const int32_t c = pItem->nClassId;
                 CHECK((c == d2game_items::ClassIdOf("isc") || c == d2game_items::ClassIdOf("tsc") ||
                        c == d2game_items::ClassIdOf("ibk") || c == d2game_items::ClassIdOf("tbk")));
@@ -137,7 +137,7 @@ TEST_CASE("d2game objects: a locked chest stays shut for a player without a key 
         TestPlayer tPlayer((uint8_t)nClassOfPlayer, nClassOfPlayer ? "ObjLockAsn" : "ObjLockAma");
         REQUIRE(tPlayer.Ok());
         UnitScope tScope;
-        D2UnitStrc * pChest = SpawnObject(tPlayer.pUnit, nClass);
+        UNIT * pChest = SpawnObject(tPlayer.pUnit, nClass);
         REQUIRE(pChest != nullptr);
         D2Common::Units::ChangeAnimMode(pChest, 0);
         pChest->pUnitData.pUnitDataObject->nShrineId |= 0x80;
@@ -158,7 +158,7 @@ TEST_CASE("d2game objects: a door opens, then closes again once its debounce has
     const int nClass = FirstWithOperateFn(8);
     REQUIRE(nClass >= 0);
     UnitScope tScope;
-    D2UnitStrc * pDoor = SpawnObject(tPlayer.pUnit, nClass, 6, 0);
+    UNIT * pDoor = SpawnObject(tPlayer.pUnit, nClass, 6, 0);
     REQUIRE(pDoor != nullptr);
     D2Common::Units::ChangeAnimMode(pDoor, 0);
     Operate(tPlayer.pUnit, pDoor);
@@ -185,7 +185,7 @@ TEST_CASE("d2game objects: every object's state goes to a client as a 12-byte SC
         CAPTURE(nClass);
         UnitScope tScope;
         d2game_units::ResetSeed(0x5800 + nClass);
-        D2UnitStrc * pObject = SpawnObject(tPlayer.pUnit, nClass);
+        UNIT * pObject = SpawnObject(tPlayer.pUnit, nClass);
         if (!pObject) {
             continue;
         }

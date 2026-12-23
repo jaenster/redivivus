@@ -96,7 +96,7 @@ private:
 };
 
 // A quest event argument as the dispatchers build one (sDispatchBroadcast, OnNpcGossip).
-inline D2QuestArgStrc MakeArg(::SGAMEDATA * pGame, int nEvent, D2UnitStrc * pPlayer, D2UnitStrc * pTarget) {
+inline D2QuestArgStrc MakeArg(::SGAMEDATA * pGame, int nEvent, UNIT * pPlayer, UNIT * pTarget) {
     D2QuestArgStrc tArg;
     memset(&tArg, 0, sizeof(tArg));
     tArg.pGame = pGame;
@@ -107,7 +107,7 @@ inline D2QuestArgStrc MakeArg(::SGAMEDATA * pGame, int nEvent, D2UnitStrc * pPla
 }
 
 // Event 0xB, the npc dialog answer: npc class and message index (D2QuestArgStrcUnion2).
-inline D2QuestArgStrc MakeMessageArg(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, int16_t nNpc, uint16_t nMessage) {
+inline D2QuestArgStrc MakeMessageArg(::SGAMEDATA * pGame, UNIT * pPlayer, int16_t nNpc, uint16_t nMessage) {
     D2QuestArgStrc tArg = MakeArg(pGame, 0xb, pPlayer, pPlayer);
     tArg.sQuestArgs.sNpcMessage.nNPCNo = nNpc;
     tArg.sQuestArgs.sNpcMessage.nMessageIndex = nMessage;
@@ -115,7 +115,7 @@ inline D2QuestArgStrc MakeMessageArg(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, 
 }
 
 // Event 3, a level change: old and new level ids (D2QuestArgStrcUnion3).
-inline D2QuestArgStrc MakeLevelArg(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, int nOld, int nNew) {
+inline D2QuestArgStrc MakeLevelArg(::SGAMEDATA * pGame, UNIT * pPlayer, int nOld, int nNew) {
     D2QuestArgStrc tArg = MakeArg(pGame, 3, pPlayer, nullptr);
     tArg.sQuestArgs.sLevelChange.nOldLevel = nOld;
     tArg.sQuestArgs.sLevelChange.nNewLevel = nNew;
@@ -154,7 +154,7 @@ public:
     }
     ~ScopedNpc() {
         for (uint32_t nGuid : maCompany) {
-            if (D2UnitStrc * p = D2Game::UNIT::SUnit::FindUnitFromTable(mpGame, UNIT_MONSTER, nGuid)) {
+            if (UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(mpGame, UNIT_MONSTER, nGuid)) {
                 D2Game::UNIT::SUnit::FreeServerUnit(mpGame, p);
             }
         }
@@ -168,13 +168,13 @@ public:
     }
     ScopedNpc(const ScopedNpc &) = delete;
     ScopedNpc & operator=(const ScopedNpc &) = delete;
-    D2UnitStrc * Get() const { return mpUnit; }
+    UNIT * Get() const { return mpUnit; }
 
 private:
     std::vector<uint32_t> Monsters() const {
         std::vector<uint32_t> a;
         for (int i = 0; i < 128; i++) {
-            for (D2UnitStrc * p = mpGame->pUnitList[UNIT_MONSTER][i]; p; p = p->pListNext) {
+            for (UNIT * p = mpGame->pUnitList[UNIT_MONSTER][i]; p; p = p->pListNext) {
                 a.push_back(p->dwId);
             }
         }
@@ -182,7 +182,7 @@ private:
     }
 
     ::SGAMEDATA * mpGame;
-    D2UnitStrc * mpUnit = nullptr;
+    UNIT * mpUnit = nullptr;
     std::vector<uint32_t> maCompany;
 };
 
@@ -199,7 +199,7 @@ inline std::vector<int> GossipStrings(D2QuestDataStrc * pQuest, int nRow, int nN
 }
 
 // The string ids an event 0 (npc activate) callback adds when the player speaks to pNpc.
-inline std::vector<int> Gossip(QUESTCALLBACKFN fpCallback, D2QuestDataStrc * pQuest, D2GamePlayersTest::TestPlayer & tPlayer, D2UnitStrc * pNpc) {
+inline std::vector<int> Gossip(QUESTCALLBACKFN fpCallback, D2QuestDataStrc * pQuest, D2GamePlayersTest::TestPlayer & tPlayer, UNIT * pNpc) {
     D2SCmdPresetTalkMessageListStrc * pList = D2Common::Text::AllocTxtMessageForPacket0x27(tPlayer.pGame->pMemoryPool);
     D2QuestArgStrc tArg = MakeArg(tPlayer.pGame, 0, tPlayer.pUnit, pNpc);
     tArg.sQuestArgs.sNpcActivate.pTextControl = pList;

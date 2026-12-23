@@ -64,9 +64,9 @@ struct RefSeed {
 };
 
 // A shared-fixture item of this version, level and seed, with a root stat list.
-D2UnitStrc * NewItem(uint32_t nCode, uint32_t nGuid, int nVersion = kExpansion, int nLevel = 1,
+UNIT * NewItem(uint32_t nCode, uint32_t nGuid, int nVersion = kExpansion, int nLevel = 1,
                      uint32_t nSeedLo = 1, eD2ItemQuality eQuality = QUALITY_NORMAL) {
-    D2UnitStrc * pItem = D2cNewItemByCode(nCode, nGuid, eQuality);
+    UNIT * pItem = D2cNewItemByCode(nCode, nGuid, eQuality);
     CItems::SetItemDataItemVersion(pItem, (int16_t)nVersion);
     CItems::SetItemDataItemLevel(pItem, nLevel);
     pItem->pUnitData.pUnitDataItem->sSeed.nSeedLow = nSeedLo;
@@ -76,13 +76,13 @@ D2UnitStrc * NewItem(uint32_t nCode, uint32_t nGuid, int nVersion = kExpansion, 
 }
 
 // The value a stat has in the item's mod list (flag 0x40), as the affix wrote it.
-int32_t Mod(D2UnitStrc * pUnit, eD2UnitStat eStat, uint32_t nLayer = 0) {
+int32_t Mod(UNIT * pUnit, eD2UnitStat eStat, uint32_t nLayer = 0) {
     D2StatListExStrc * pList = SE::GetStatListByStateOrFlagsIfNotExists(pUnit, STATE_none, kModFlags);
     return pList ? SE::GetBaseStatValue(pList, eStat, nLayer) : 0;
 }
 
 // The item's own (root) value.
-int32_t Root(D2UnitStrc * pUnit, eD2UnitStat eStat) {
+int32_t Root(UNIT * pUnit, eD2UnitStat eStat) {
     return SE::GetBaseStatValue(pUnit->pStatsEx, eStat, 0);
 }
 
@@ -95,7 +95,7 @@ D2SetsTxtFStrc Prop(int nCode, int nParam, int nMin, int nMax) {
     return p;
 }
 
-void Apply(D2UnitStrc * pItem, D2SetsTxtFStrc p) {
+void Apply(UNIT * pItem, D2SetsTxtFStrc p) {
     IM::ApplyPropertyToUnitStatsExpansion(0, nullptr, pItem, nullptr, 0, 0, &p, 0, kModFlags, nullptr);
 }
 
@@ -222,7 +222,7 @@ TEST_CASE("d2common: RollRandomValue rolls a non-item unit's own seed over an in
 // properties.txt row 7 (str): func1 1 (AddStatEnhancedIfItem), stat1 strength.
 TEST_CASE("d2common: an expansion property adds its fixed value to the item's mod list") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * axe = NewItem(kHandAxe, 7001);
+    UNIT * axe = NewItem(kHandAxe, 7001);
     Apply(axe, Prop(7, 0, 5, 5));
     CHECK(Mod(axe, UNITSTAT_strength) == 5);
     Apply(axe, Prop(7, 0, 3, 3));
@@ -245,7 +245,7 @@ TEST_CASE("d2common: all resistances roll once and share the roll") {
     ENGINE_TEST_REQUIRE_DATA();
     for (uint32_t nSeed = 1; nSeed <= 6; nSeed++) {
         CAPTURE(nSeed);
-        D2UnitStrc * axe = NewItem(kHandAxe, 7002, kExpansion, 1, nSeed * 7919);
+        UNIT * axe = NewItem(kHandAxe, 7002, kExpansion, 1, nSeed * 7919);
         RefSeed ref = {nSeed * 7919, 0};
         const int32_t nExpected = 10 + (int32_t)(ref.Roll() % 11);
         Apply(axe, Prop(41, 0, 10, 20));
@@ -262,28 +262,28 @@ TEST_CASE("d2common: all resistances roll once and share the roll") {
 // non-weapon takes all three. A negative roll is clamped so base + roll stays at least 1.
 TEST_CASE("d2common: min damage goes to the hands and throw the base item has") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * axe = NewItem(kHandAxe, 7003);
+    UNIT * axe = NewItem(kHandAxe, 7003);
     Apply(axe, Prop(27, 0, 4, 4));
     CHECK(Mod(axe, UNITSTAT_mindamage) == 4);
     CHECK(Mod(axe, UNITSTAT_secondary_mindamage) == 0);
     CHECK(Mod(axe, UNITSTAT_item_throw_mindamage) == 0);
     D2cFreeItem(axe);
 
-    D2UnitStrc * sword = NewItem(kTwoHander, 7004);
+    UNIT * sword = NewItem(kTwoHander, 7004);
     Apply(sword, Prop(27, 0, 4, 4));
     CHECK(Mod(sword, UNITSTAT_mindamage) == 4);
     CHECK(Mod(sword, UNITSTAT_secondary_mindamage) == 4);
     CHECK(Mod(sword, UNITSTAT_item_throw_mindamage) == 0);
     D2cFreeItem(sword);
 
-    D2UnitStrc * jav = NewItem(kJavelin, 7005);
+    UNIT * jav = NewItem(kJavelin, 7005);
     Apply(jav, Prop(27, 0, 4, 4));
     CHECK(Mod(jav, UNITSTAT_mindamage) == 4);
     CHECK(Mod(jav, UNITSTAT_secondary_mindamage) == 0);
     CHECK(Mod(jav, UNITSTAT_item_throw_mindamage) == 4);
     D2cFreeItem(jav);
 
-    D2UnitStrc * cap = NewItem(kCap, 7006);
+    UNIT * cap = NewItem(kCap, 7006);
     Apply(cap, Prop(27, 0, 4, 4));
     CHECK(Mod(cap, UNITSTAT_mindamage) == 4);
     CHECK(Mod(cap, UNITSTAT_secondary_mindamage) == 4);
@@ -291,7 +291,7 @@ TEST_CASE("d2common: min damage goes to the hands and throw the base item has") 
     D2cFreeItem(cap);
 
     // Hand axe min 3: -5 would leave -2, so the mod is 1 - 3 = -2 and the axe keeps 1.
-    D2UnitStrc * axe2 = NewItem(kHandAxe, 7007);
+    UNIT * axe2 = NewItem(kHandAxe, 7007);
     Apply(axe2, Prop(27, 0, -5, -5));
     CHECK(Mod(axe2, UNITSTAT_mindamage) == -2);
     D2cFreeItem(axe2);
@@ -301,20 +301,20 @@ TEST_CASE("d2common: min damage goes to the hands and throw the base item has") 
 // at 0 or more.
 TEST_CASE("d2common: max damage goes to both hands of a two-hander and clamps at zero") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * sword = NewItem(kTwoHander, 7008);
+    UNIT * sword = NewItem(kTwoHander, 7008);
     Apply(sword, Prop(28, 0, 6, 6));
     CHECK(Mod(sword, UNITSTAT_maxdamage) == 6);
     CHECK(Mod(sword, UNITSTAT_secondary_maxdamage) == 6);
     CHECK(Mod(sword, UNITSTAT_item_throw_maxdamage) == 0);
     D2cFreeItem(sword);
 
-    D2UnitStrc * sword2 = NewItem(kTwoHander, 7009);
+    UNIT * sword2 = NewItem(kTwoHander, 7009);
     Apply(sword2, Prop(28, 0, -20, -20));
     CHECK(Mod(sword2, UNITSTAT_maxdamage) == -9);
     CHECK(Mod(sword2, UNITSTAT_secondary_maxdamage) == -17);
     D2cFreeItem(sword2);
 
-    D2UnitStrc * jav = NewItem(kJavelin, 7010);
+    UNIT * jav = NewItem(kJavelin, 7010);
     Apply(jav, Prop(28, 0, -20, -20));
     CHECK(Mod(jav, UNITSTAT_maxdamage) == -5);
     CHECK(Mod(jav, UNITSTAT_item_throw_maxdamage) == -14);
@@ -326,7 +326,7 @@ TEST_CASE("d2common: max damage goes to both hands of a two-hander and clamps at
 // percent of the larger max damage rounds to nothing: then it adds 1 max damage instead.
 TEST_CASE("d2common: enhanced damage seeds the base damage and adds both percents") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * axe = NewItem(kHandAxe, 7011);
+    UNIT * axe = NewItem(kHandAxe, 7011);
     Apply(axe, Prop(29, 0, 50, 50));
     CHECK(Root(axe, UNITSTAT_mindamage) == 3);
     CHECK(Root(axe, UNITSTAT_maxdamage) == 6);
@@ -336,14 +336,14 @@ TEST_CASE("d2common: enhanced damage seeds the base damage and adds both percent
     D2cFreeItem(axe);
 
     // 10% of 6 is 0: +1 max damage, no percent.
-    D2UnitStrc * axe2 = NewItem(kHandAxe, 7012);
+    UNIT * axe2 = NewItem(kHandAxe, 7012);
     Apply(axe2, Prop(29, 0, 10, 10));
     CHECK(Mod(axe2, UNITSTAT_item_maxdamage_percent) == 0);
     CHECK(Mod(axe2, UNITSTAT_maxdamage) == 1);
     D2cFreeItem(axe2);
 
     // Two-hander: both hands' base damage.
-    D2UnitStrc * sword = NewItem(kTwoHander, 7013);
+    UNIT * sword = NewItem(kTwoHander, 7013);
     Apply(sword, Prop(29, 0, 30, 30));
     CHECK(Root(sword, UNITSTAT_mindamage) == 2);
     CHECK(Root(sword, UNITSTAT_maxdamage) == 9);
@@ -353,7 +353,7 @@ TEST_CASE("d2common: enhanced damage seeds the base damage and adds both percent
     D2cFreeItem(sword);
 
     // Javelin: its throw damage as well.
-    D2UnitStrc * jav = NewItem(kJavelin, 7014);
+    UNIT * jav = NewItem(kJavelin, 7014);
     Apply(jav, Prop(29, 0, 40, 40));
     CHECK(Root(jav, UNITSTAT_item_throw_mindamage) == 6);
     CHECK(Root(jav, UNITSTAT_item_throw_maxdamage) == 14);
@@ -363,7 +363,7 @@ TEST_CASE("d2common: enhanced damage seeds the base damage and adds both percent
 // On a unit that is not an item AddEnhancedDamage just writes the two percents.
 TEST_CASE("d2common: enhanced damage on a monster writes only the percents") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * mon = D2cNewUnit(UNIT_MONSTER, 0, 7015);
+    UNIT * mon = D2cNewUnit(UNIT_MONSTER, 0, 7015);
     D2SetsTxtFStrc p = Prop(29, 0, 25, 25);
     CHECK(IM::AddEnhancedDamage(0, nullptr, mon, &p, 0, -1, 0, 0, 0, kModFlags, nullptr) == 1u);
     CHECK(Mod(mon, UNITSTAT_item_maxdamage_percent) == 25);
@@ -376,13 +376,13 @@ TEST_CASE("d2common: enhanced damage on a monster writes only the percents") {
 // the item's max sockets), at least 1. A two-handed sword holds 3 (items.txt gemsockets 3).
 TEST_CASE("d2common: sockets clamp to the base item's limit") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * sword = NewItem(kTwoHander, 7016);
+    UNIT * sword = NewItem(kTwoHander, 7016);
     Apply(sword, Prop(133, 0, 5, 5));
     CHECK(Root(sword, UNITSTAT_item_numsockets) == 3);
     CHECK(CItems::CheckItemFlag(sword, ITEMFLAG_SOCKETED, 0, (char *)"") != 0);
     D2cFreeItem(sword);
 
-    D2UnitStrc * sword2 = NewItem(kTwoHander, 7017);
+    UNIT * sword2 = NewItem(kTwoHander, 7017);
     Apply(sword2, Prop(133, 0, 2, 2));
     CHECK(Root(sword2, UNITSTAT_item_numsockets) == 2);
     // A count of 0 falls back to the param.
@@ -392,7 +392,7 @@ TEST_CASE("d2common: sockets clamp to the base item's limit") {
     D2cFreeItem(sword2);
 
     // A ring has no sockets: nothing is written.
-    D2UnitStrc * ring = NewItem(kRing, 7018);
+    UNIT * ring = NewItem(kRing, 7018);
     p = Prop(133, 0, 2, 2);
     CHECK(IM::SetSockets(0, nullptr, ring, &p, 0, 194, 0, 0, 0, kModFlags, nullptr) == 0u);
     CHECK(CItems::CheckItemFlag(ring, ITEMFLAG_SOCKETED, 0, (char *)"") == 0);
@@ -403,7 +403,7 @@ TEST_CASE("d2common: sockets clamp to the base item's limit") {
 // properties.txt row 242 (indestruct): func 20, stat item_indesctructible (152) = 1.
 TEST_CASE("d2common: indestructible sets stat 152 on the item") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * axe = NewItem(kHandAxe, 7019);
+    UNIT * axe = NewItem(kHandAxe, 7019);
     Apply(axe, Prop(242, 0, 1, 1));
     CHECK(Mod(axe, UNITSTAT_item_indesctructible) == 1);
     D2cTestUnit * mon = D2cMakeUnit(UNIT_MONSTER);
@@ -418,7 +418,7 @@ TEST_CASE("d2common: indestructible sets stat 152 on the item") {
 // (0016b46a): weapon damage times 3/2, or armour class times 3/2; only for items with durability.
 TEST_CASE("d2common: ethereal raises damage or defense by half on items with durability") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * axe = NewItem(kHandAxe, 7020);
+    UNIT * axe = NewItem(kHandAxe, 7020);
     SE::SetUnitStat(axe, UNITSTAT_mindamage, 3, 0);
     SE::SetUnitStat(axe, UNITSTAT_maxdamage, 6, 0);
     SE::SetUnitStat(axe, UNITSTAT_maxdurability, 28, 0);
@@ -432,7 +432,7 @@ TEST_CASE("d2common: ethereal raises damage or defense by half on items with dur
     CHECK(Root(axe, UNITSTAT_maxdamage) == 9);
     D2cFreeItem(axe);
 
-    D2UnitStrc * buc = NewItem(kBuckler, 7021);
+    UNIT * buc = NewItem(kBuckler, 7021);
     SE::SetUnitStat(buc, UNITSTAT_armorclass, 5, 0);
     SE::SetUnitStat(buc, UNITSTAT_maxdurability, 12, 0);
     CHECK(IM::ApplyEthereal(0, nullptr, buc, &p, 0, -1, 0, 0, 0, kModFlags, nullptr) == 1u);
@@ -440,7 +440,7 @@ TEST_CASE("d2common: ethereal raises damage or defense by half on items with dur
     D2cFreeItem(buc);
 
     // items.txt nodurability: a ring never turns ethereal.
-    D2UnitStrc * ring = NewItem(kRing, 7022);
+    UNIT * ring = NewItem(kRing, 7022);
     CHECK(IM::ApplyEthereal(0, nullptr, ring, &p, 0, -1, 0, 0, 0, kModFlags, nullptr) == 0u);
     CHECK(CItems::CheckItemFlag(ring, ITEMFLAG_ETHEREAL, 0, (char *)"") == 0);
     D2cFreeItem(ring);
@@ -451,7 +451,7 @@ TEST_CASE("d2common: ethereal raises damage or defense by half on items with dur
 // max / 8); FindChargedSkill and SetChargedSkillCharges read and write that key.
 TEST_CASE("d2common: charged skills roll their charges and can be found and recharged") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * staff = NewItem(kHandAxe, 7023, kExpansion, 30, 4242);
+    UNIT * staff = NewItem(kHandAxe, 7023, kExpansion, 30, 4242);
     RefSeed ref = {4242, 0};
     const int nCharges = (int)(ref.Roll() % (20 - 2)) + 2 + 1;
     Apply(staff, Prop(243, kTeleport, 20, 3));
@@ -493,7 +493,7 @@ TEST_CASE("d2common: charged skills roll their charges and can be found and rech
 TEST_CASE("d2common: charged skill levels and charges follow the item level") {
     ENGINE_TEST_REQUIRE_DATA();
     // Teleport (req 18) at ilvl 30, level 0: (30 - 18) / 4 + 1 = 4; charges 0: 5.
-    D2UnitStrc * a = NewItem(kHandAxe, 7024, kExpansion, 30, 77);
+    UNIT * a = NewItem(kHandAxe, 7024, kExpansion, 30, 77);
     D2SetsTxtFStrc p = Prop(243, kTeleport, 0, 0);
     CHECK(IM::AddSkillCharges(0, nullptr, a, &p, 0, 204, 0, 0, 0, kModFlags, nullptr) == 5u);
     RefSeed ref = {77, 0};
@@ -501,7 +501,7 @@ TEST_CASE("d2common: charged skill levels and charges follow the item level") {
     D2cFreeItem(a);
 
     // ilvl 98, level -2: (99 - 18) / 2 = 40, (98 - 18) / 40 = 2; charges -10: 10 + 10 * 2 / 8 = 12.
-    D2UnitStrc * b = NewItem(kHandAxe, 7025, kExpansion, 98, 78);
+    UNIT * b = NewItem(kHandAxe, 7025, kExpansion, 98, 78);
     p = Prop(243, kTeleport, -10, -2);
     CHECK(IM::AddSkillCharges(0, nullptr, b, &p, 0, 204, 0, 0, 0, kModFlags, nullptr) == 12u);
     RefSeed ref2 = {78, 0};
@@ -521,7 +521,7 @@ TEST_CASE("d2common: charged skill levels and charges follow the item level") {
 // layer skill << 6 | level, value the chance (5 when not positive), no roll.
 TEST_CASE("d2common: skill-on-event properties store the chance under skill and level") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * axe = NewItem(kHandAxe, 7026, kExpansion, 30);
+    UNIT * axe = NewItem(kHandAxe, 7026, kExpansion, 30);
     Apply(axe, Prop(126, kFrostNova, 10, 3));
     CHECK(Mod(axe, UNITSTAT_item_skillonattack, (kFrostNova << 6) + 3) == 10);
     // Level 0 from ilvl: (30 - 6) / 4 + 1 = 7; chance 0 means 5.
@@ -539,7 +539,7 @@ TEST_CASE("d2common: skill-on-event properties store the chance under skill and 
 // properties.txt row 124 (skilltab): func 10, layer param % 3 + param / 3 * 8.
 TEST_CASE("d2common: skill tab bonuses are keyed by class and tab") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * axe = NewItem(kHandAxe, 7027);
+    UNIT * axe = NewItem(kHandAxe, 7027);
     Apply(axe, Prop(124, 4, 2, 2));  // sorceress (1) tab 1
     CHECK(Mod(axe, UNITSTAT_item_addskill_tab, 1 + 1 * 8) == 2);
     Apply(axe, Prop(124, 20, 1, 1));  // assassin (6) tab 2
@@ -555,7 +555,7 @@ TEST_CASE("d2common: skill tab bonuses are keyed by class and tab") {
 // roll is the layer and the param the value. Row 117 (reanimate): func 24, the param is the layer.
 TEST_CASE("d2common: layered properties take their layer from the right column") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * axe = NewItem(kHandAxe, 7028);
+    UNIT * axe = NewItem(kHandAxe, 7028);
     Apply(axe, Prop(68, 0, 2, 2));
     CHECK(Mod(axe, UNITSTAT_item_addclassskills, 3) == 2);
     Apply(axe, Prop(267, 0, 5, 5));
@@ -579,7 +579,7 @@ TEST_CASE("d2common: layered properties take their layer from the right column")
 // AddSkillBonus (func 9, 0016cb5e): the param is the skill and the layer.
 TEST_CASE("d2common: a single skill bonus is keyed by the skill") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * axe = NewItem(kHandAxe, 7029);
+    UNIT * axe = NewItem(kHandAxe, 7029);
     D2SetsTxtFStrc p = Prop(0, kTeleport, 3, 3);
     CHECK(IM::AddSkillBonus(0, nullptr, axe, &p, 0, 107, 0, 0, 0, kModFlags, nullptr) == 3u);
     CHECK(Mod(axe, UNITSTAT_item_singleskill, kTeleport) == 3);
@@ -597,7 +597,7 @@ TEST_CASE("d2common: a single skill bonus is keyed by the skill") {
 // max, 17 the param (cold length) or a roll. dmg-norm's min and max go through AddMin/MaxDamage.
 TEST_CASE("d2common: fixed damage ranges write min, max and length") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * axe = NewItem(kHandAxe, 7030);
+    UNIT * axe = NewItem(kHandAxe, 7030);
     Apply(axe, Prop(134, 0, 5, 10));
     CHECK(Mod(axe, UNITSTAT_firemindam) == 5);
     CHECK(Mod(axe, UNITSTAT_firemaxdam) == 10);
@@ -627,7 +627,7 @@ TEST_CASE("d2common: fixed damage ranges write min, max and length") {
 TEST_CASE("d2common: per-level properties store the param shifted by the stat's ValShift") {
     ENGINE_TEST_REQUIRE_DATA();
     const int nShift = CItems::sgptDataTable->pTxtItemStatCost[UNITSTAT_item_hp_perlevel].valshift;
-    D2UnitStrc * axe = NewItem(kHandAxe, 7031);
+    UNIT * axe = NewItem(kHandAxe, 7031);
     Apply(axe, Prop(143, 12, 0, 0));
     CHECK(Mod(axe, UNITSTAT_item_hp_perlevel) == 12 << nShift);
     Apply(axe, Prop(141, 8, 0, 0));  // ac/lvl, stat 214
@@ -640,7 +640,7 @@ TEST_CASE("d2common: per-level properties store the param shifted by the stat's 
 // to 0..3) and min/max + 256 (clamped to 0..1023), which GetByTimeAdjustment unpacks.
 TEST_CASE("d2common: by-time properties pack what GetByTimeAdjustment unpacks") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * axe = NewItem(kHandAxe, 7032);
+    UNIT * axe = NewItem(kHandAxe, 7032);
     Apply(axe, Prop(195, 1, -20, 40));  // ac/time, stat 268
     const int nPacked = Mod(axe, UNITSTAT_item_armor_bytime);
     uint32_t nPeriod = 9;
@@ -666,7 +666,7 @@ TEST_CASE("d2common: by-time properties pack what GetByTimeAdjustment unpacks") 
 // becomes at least its items.txt maxac + 1; a weapon's damage its items.txt maximum.
 TEST_CASE("d2common: enhanced defense and damage first raise the base to its maximum") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * buc = NewItem(kBuckler, 7033);
+    UNIT * buc = NewItem(kBuckler, 7033);
     Apply(buc, Prop(5, 0, 20, 20));  // ac%, func 2, stat 16
     CHECK(Root(buc, UNITSTAT_armorclass) == 7);
     CHECK(Mod(buc, UNITSTAT_item_armor_percent) == 20);
@@ -677,7 +677,7 @@ TEST_CASE("d2common: enhanced defense and damage first raise the base to its max
     D2cFreeItem(buc);
 
     D2SetsTxtFStrc p = Prop(0, 0, 30, 30);
-    D2UnitStrc * jav = NewItem(kJavelin, 7034);
+    UNIT * jav = NewItem(kJavelin, 7034);
     CHECK(IM::AddStatEnhancedAlways(0, nullptr, jav, &p, 0, UNITSTAT_item_maxdamage_percent, 0, 0, 0, kModFlags, nullptr) == 30u);
     CHECK(Root(jav, UNITSTAT_maxdamage) == 5);
     CHECK(Root(jav, UNITSTAT_item_throw_maxdamage) == 14);
@@ -686,7 +686,7 @@ TEST_CASE("d2common: enhanced defense and damage first raise the base to its max
     CHECK(Root(jav, UNITSTAT_item_throw_mindamage) == 6);
     D2cFreeItem(jav);
 
-    D2UnitStrc * sword = NewItem(kTwoHander, 7035);
+    UNIT * sword = NewItem(kTwoHander, 7035);
     // AddStatEnhancedIfItem maximizes only when the type is 1.
     CHECK(IM::AddStatEnhancedIfItem(0, nullptr, sword, &p, 0, UNITSTAT_item_maxdamage_percent, 0, 0, 0, kModFlags, nullptr) == 30u);
     CHECK(Root(sword, UNITSTAT_maxdamage) == 0);
@@ -703,7 +703,7 @@ TEST_CASE("d2common: enhanced defense and damage first raise the base to its max
 // and roll only when given 0.
 TEST_CASE("d2common: preserve-roll handlers keep a given value") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * buc = NewItem(kBuckler, 7036);
+    UNIT * buc = NewItem(kBuckler, 7036);
     D2SetsTxtFStrc p = Prop(0, 0, 9, 9);
     CHECK(IM::AddStatPreserveRolledValue(0, nullptr, buc, &p, 0, UNITSTAT_tohit, 0, 25, 0, kModFlags, nullptr) == 25u);
     CHECK(IM::AddStatPreserveRolledValue(0, nullptr, buc, &p, 0, UNITSTAT_tohit, 0, 0, 0, kModFlags, nullptr) == 9u);
@@ -723,13 +723,13 @@ TEST_CASE("d2common: preserve-roll handlers keep a given value") {
 TEST_CASE("d2common: AddStatToItem sets or adds and counts poison") {
     ENGINE_TEST_REQUIRE_DATA();
     const int nShift = CItems::sgptDataTable->pTxtItemStatCost[UNITSTAT_poisonmaxdam].valshift;
-    D2UnitStrc * axe = NewItem(kHandAxe, 7037);
+    UNIT * axe = NewItem(kHandAxe, 7037);
     D2SetsTxtFStrc p = Prop(0, 0, 0, 0);
     CHECK(IM::AddStatToItem(axe, kModFlags, nullptr, &p, 1, UNITSTAT_poisonmaxdam, 0, 10, 0) == 10);
     CHECK(IM::AddStatToItem(axe, kModFlags, nullptr, &p, 1, UNITSTAT_poisonmaxdam, 0, 12, 0) == 12);
     CHECK(Mod(axe, UNITSTAT_poisonmaxdam) == 12 << nShift);
     CHECK(Mod(axe, UNITSTAT_poison_count) == 1);
-    D2UnitStrc * axe2 = NewItem(kHandAxe, 7038);
+    UNIT * axe2 = NewItem(kHandAxe, 7038);
     IM::AddStatToItem(axe2, kModFlags, nullptr, &p, 0, UNITSTAT_poisonmaxdam, 0, 10, 0);
     IM::AddStatToItem(axe2, kModFlags, nullptr, &p, 0, UNITSTAT_poisonmaxdam, 0, 10, 0);
     CHECK(Mod(axe2, UNITSTAT_poisonmaxdam) == 20 << nShift);
@@ -747,7 +747,7 @@ TEST_CASE("d2common: AddStatToItem sets or adds and counts poison") {
 // stat, durability is set to the item's max durability, 28 + 50% = 42 for a hand axe.
 TEST_CASE("d2common: max durability percent refills the durability") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * axe = NewItem(kHandAxe, 7039);
+    UNIT * axe = NewItem(kHandAxe, 7039);
     SE::SetUnitStat(axe, UNITSTAT_maxdurability, 28, 0);
     SE::SetUnitStat(axe, UNITSTAT_durability, 3, 0);
     Apply(axe, Prop(52, 0, 50, 50));
@@ -768,7 +768,7 @@ TEST_CASE("d2common: RollGemRuneType picks the file index and value from the ite
     bool bSeenOne = false;
     for (uint32_t nSeed = 1; nSeed <= 24; nSeed++) {
         CAPTURE(nSeed);
-        D2UnitStrc * gem = NewItem(kRing, 7040, kExpansion, 1, nSeed * 31);
+        UNIT * gem = NewItem(kRing, 7040, kExpansion, 1, nSeed * 31);
         RefSeed ref = {nSeed * 31, 0};
         const int nId = aIds[ref.Roll() % 6];
         const int nValue = (nId == 9 || nId == 7) ? (int)(((ref.Roll() & 3) + 1) << 8) : 1;
@@ -793,7 +793,7 @@ TEST_CASE("d2common: CanApplyAffix checks versions, excluded and included types"
     affix.version = 100;
     affix.itype1 = (short)ITEMTYPE_Shield;
     affix.itype2 = (short)ITEMTYPE_Weapon;
-    D2UnitStrc * axe = NewItem(kHandAxe, 7041);
+    UNIT * axe = NewItem(kHandAxe, 7041);
     CHECK(IM::CanApplyAffix(axe, &affix) == 1);
     affix.etype1 = (short)ITEMTYPE_Axe;
     CHECK(IM::CanApplyAffix(axe, &affix) == 0);
@@ -804,13 +804,13 @@ TEST_CASE("d2common: CanApplyAffix checks versions, excluded and included types"
     D2cFreeItem(axe);
 
     affix.itype2 = (short)ITEMTYPE_Weapon;
-    D2UnitStrc * classic = NewItem(kHandAxe, 7042, 0);
+    UNIT * classic = NewItem(kHandAxe, 7042, 0);
     CHECK(IM::CanApplyAffix(classic, &affix) == 0);  // expansion affix
     affix.version = 0;
     CHECK(IM::CanApplyAffix(classic, &affix) == 1);
     D2cFreeItem(classic);
 
-    D2UnitStrc * knife = NewItem(kThrowingKnife, 7043, 0);
+    UNIT * knife = NewItem(kThrowingKnife, 7043, 0);
     CHECK(IM::CanApplyAffix(knife, &affix) == 0);  // classic stackable
     D2cFreeItem(knife);
 }
@@ -821,7 +821,7 @@ TEST_CASE("d2common: CanApplyAutomod refuses sockets on items that cannot hold t
     D2MagicAffixTxt * pAffix = (D2MagicAffixTxt *)calloc(1, sizeof(D2MagicAffixTxt));
     pAffix->mod[0].code = 7;  // str
     pAffix->include_type[0] = (short)ITEMTYPE_Ring;
-    D2UnitStrc * ring = NewItem(kRing, 7044);
+    UNIT * ring = NewItem(kRing, 7044);
     CHECK(IM::CanApplyAutomod(ring, pAffix) == 1);
     pAffix->mod[0].code = 133;  // sock (stat 194): a ring has no sockets
     CHECK(IM::CanApplyAutomod(ring, pAffix) == 0);
@@ -847,7 +847,7 @@ TEST_CASE("d2common: GetPropertiesTxtCount counts properties.txt up to randclass
 // 13; javelin throw min 6, max 14.
 TEST_CASE("d2common: damage clamps use the two-hand and throw bases too") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * staff = NewItem(kBattleStaff, 7050);
+    UNIT * staff = NewItem(kBattleStaff, 7050);
     Apply(staff, Prop(27, 0, -10, -10));
     CHECK(Mod(staff, UNITSTAT_mindamage) == 0);
     CHECK(Mod(staff, UNITSTAT_secondary_mindamage) == 1 - 6);
@@ -855,7 +855,7 @@ TEST_CASE("d2common: damage clamps use the two-hand and throw bases too") {
     CHECK(Mod(staff, UNITSTAT_secondary_maxdamage) == -13);
     D2cFreeItem(staff);
 
-    D2UnitStrc * jav = NewItem(kJavelin, 7051);
+    UNIT * jav = NewItem(kJavelin, 7051);
     Apply(jav, Prop(27, 0, -10, -10));
     CHECK(Mod(jav, UNITSTAT_mindamage) == 1 - 1);
     CHECK(Mod(jav, UNITSTAT_item_throw_mindamage) == 1 - 6);

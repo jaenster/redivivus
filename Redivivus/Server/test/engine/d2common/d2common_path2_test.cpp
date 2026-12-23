@@ -225,7 +225,7 @@ TEST_CASE("d2common: removing collision outside a room reports whether it applie
 // MapWorldToScreenCoords); a player gets IDA* distance 73, a monster 14. nParam sets 0x10.
 TEST_CASE("d2common: a freshly allocated path sits at the centre of its tile") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * pPlayer = (D2UnitStrc *)calloc(1, sizeof(D2UnitStrc));
+    UNIT * pPlayer = (UNIT *)calloc(1, sizeof(UNIT));
     pPlayer->eType = UNIT_PLAYER;
     Dyn::AllocDynamicPath(nullptr, nullptr, 20, 10, pPlayer, 0);
     D2DynamicPathStrc * p = pPlayer->pPath.pDynamicPath;
@@ -255,7 +255,7 @@ TEST_CASE("d2common: a freshly allocated path sits at the centre of its tile") {
     CHECK((p->nFlags & 0x10) == 0);
     Dyn::FreePath(nullptr, p);
 
-    D2UnitStrc * pMonster = (D2UnitStrc *)calloc(1, sizeof(D2UnitStrc));
+    UNIT * pMonster = (UNIT *)calloc(1, sizeof(UNIT));
     pMonster->eType = UNIT_MONSTER;
     pMonster->nClassId = kZombie1;
     Dyn::AllocDynamicPath(nullptr, nullptr, 5, 6, pMonster, 1);

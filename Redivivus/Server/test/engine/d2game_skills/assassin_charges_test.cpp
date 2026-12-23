@@ -26,12 +26,12 @@ constexpr int kDragonClaw = 260;
 constexpr int kDragonTail = 270;
 constexpr int kLevel = 10;
 
-void SetStat(D2UnitStrc * pUnit, eD2UnitStat eStat, int32_t nValue) {
+void SetStat(UNIT * pUnit, eD2UnitStat eStat, int32_t nValue) {
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, eStat, nValue, 0);
 }
 
 // The charges a skill holds: its aurastat[0] on the stat list of its aurastate (sAddChargeUpStack).
-int Charges(D2UnitStrc * pUnit, int nSkill) {
+int Charges(UNIT * pUnit, int nSkill) {
     const D2SkillsTxt * pTxt = SkillTxt(nSkill);
     D2StatListExStrc * pList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (eD2States)pTxt->aurastate);
     return pList ? D2Common::Stats::StatsEx::GetBaseStatValue(pList, (eD2UnitStat)pTxt->aurastat[0], 0) : 0;
@@ -42,7 +42,7 @@ int Charges(D2UnitStrc * pUnit, int nSkill) {
 struct Dojo {
     FieldPlayer tPlayer;
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pTarget = nullptr;
+    UNIT * pTarget = nullptr;
     std::vector<bool> aBefore;
     Dojo() : tPlayer(6, "SkillCharge", Loadout{"ktr", "ktr"}) {
         if (!tPlayer.Ok()) {
@@ -72,7 +72,7 @@ struct Dojo {
     bool Ok() const {
         return tPlayer.Ok() && pTarget != nullptr && abs(X(pTarget) - X(Unit())) <= 2 && abs(Y(pTarget) - Y(Unit())) <= 2;
     }
-    D2UnitStrc * Unit() const { return tPlayer.Unit(); }
+    UNIT * Unit() const { return tPlayer.Unit(); }
     CastReport Hit(int nSkill) {
         Toughen();
         Aim(Unit(), pTarget);

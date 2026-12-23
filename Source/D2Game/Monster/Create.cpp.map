@@ -42,7 +42,7 @@
       ],
       "usedTypes": [
         "D2UnitNodeStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int *"
       ],
@@ -73,7 +73,7 @@
         "FindUnitInPartySlot"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int *",
         "int32_t",
@@ -119,7 +119,7 @@
       "usedTypes": [
         "D2ItemsTxt",
         "D2MonEquipEntryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "0cc7cad4",
@@ -152,7 +152,7 @@
         "SetState"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "D2UnknownCreateMonsterStrc",
         "int32_t"
       ],
@@ -183,7 +183,7 @@
         "InitUmods"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "D2UnknownCreateMonsterStrc",
         "SGAMEDATA",
         "int32_t"
@@ -218,7 +218,7 @@
         "CreateMonster"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "D2UnknownCreateMonsterStrc",
         "SGAMEDATA",
         "eD2MonsterAnimMode",
@@ -273,7 +273,7 @@
       ],
       "usedTypes": [
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2LevelId",
         "eD2MonsterAnimMode",
@@ -325,7 +325,7 @@
         "AddMinionToList"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2MonsterAnimMode",
         "int16_t",
@@ -385,7 +385,7 @@
       "usedTypes": [
         "ROOM",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "D2UnknownCreateMonsterStrc",
         "SGAMEDATA",
         "eD2MonsterAnimMode",
@@ -492,7 +492,7 @@
       ],
       "usedTypes": [
         "D2MonStatsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "D2UnknownCreateMonsterStrc",
         "SGAMEDATA",
         "eD2UnitType",
@@ -547,7 +547,7 @@
         "D2RoomCoordListStrc",
         "ROOM",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "D2UnknownCreateMonsterStrc",
         "RECT",
         "eCollisionFlags",
@@ -580,7 +580,7 @@
       ],
       "usedTypes": [
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "D2UnknownCreateMonsterStrc",
         "SGAMEDATA",
         "eD2MonsterAnimMode",
@@ -643,7 +643,7 @@
       ],
       "usedTypes": [
         "D2RoomCoordListStrc",
-        "D2UnitStrc",
+        "UNIT",
         "D2UnknownCreateMonsterStrc",
         "SGAMEDATA",
         "eD2MonsterAnimMode",
@@ -700,7 +700,7 @@
       "usedTypes": [
         "D2RoomCoordListStrc",
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "D2UnknownCreateMonsterStrc",
         "SGAMEDATA",
         "eD2MonsterAnimMode",
@@ -764,7 +764,7 @@
       ],
       "usedTypes": [
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "D2UnknownCreateMonsterStrc",
         "SGAMEDATA",
         "eD2MonsterAnimMode",
@@ -819,7 +819,7 @@
       ],
       "usedTypes": [
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "D2UnknownCreateMonsterStrc",
         "SGAMEDATA",
         "eD2MonsterAnimMode",
@@ -883,7 +883,7 @@
       ],
       "usedTypes": [
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "D2UnknownCreateMonsterStrc",
         "SGAMEDATA",
         "eD2MonsterAnimMode",
@@ -949,7 +949,7 @@
       ],
       "usedTypes": [
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "D2UnknownCreateMonsterStrc",
         "SGAMEDATA",
         "eD2MonsterAnimMode",
@@ -1018,7 +1018,7 @@
       ],
       "usedTypes": [
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "D2UnknownCreateMonsterStrc",
         "SGAMEDATA",
         "eD2MonsterAnimMode",
@@ -1085,7 +1085,7 @@
       ],
       "usedTypes": [
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2UnitType",
         "int32_t",
@@ -1148,7 +1148,7 @@
         "D2MonStatsTxt",
         "ROOM",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "D2UnknownCreateMonsterStrc",
         "SGAMEDATA",
         "eD2LevelId",

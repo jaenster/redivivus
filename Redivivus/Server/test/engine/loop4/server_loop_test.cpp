@@ -244,7 +244,7 @@ TEST_CASE("loop4 server: RemoveObject tells a client of a unit in its rooms, and
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tPlayer(0, "l4remove1");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pItem = d2game_items::GroundItem("hp1");
+    UNIT * pItem = d2game_items::GroundItem("hp1");
     REQUIRE(pItem != nullptr);
     const uint32_t nGuid = UnitGetId(pItem);
     tPlayer.Drain();

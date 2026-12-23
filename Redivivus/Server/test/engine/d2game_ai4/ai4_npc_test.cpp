@@ -27,7 +27,7 @@ TEST_CASE("ai4 npc: a stationary NPC by a player counts its greeting down from 6
     ::SGAMEDATA * pGame = f.Game();
     // A zombie is not an interact row, so FindNearestUnit (TargetCallbackFindNearbyPlayer) takes the
     // player within 15 as the nearest unit.
-    D2UnitStrc * pMon = f.Spawn(kZombie, 3, 1, 0x4901);
+    UNIT * pMon = f.Spawn(kZombie, 3, 1, 0x4901);
     REQUIRE(pMon != nullptr);
     D2AiGeneralStrc * pAi = AiOf(pMon);
     REQUIRE(pAi != nullptr);
@@ -54,7 +54,7 @@ TEST_CASE("ai4 npc: the Countess casts once per map-AI point and starts over aft
     REQUIRE(f.Ok());
     ::SGAMEDATA * pGame = f.Game();
     f.Run(5);
-    D2UnitStrc * pMon = f.Spawn(kCountess, 4, 0, 0x4902);
+    UNIT * pMon = f.Spawn(kCountess, 4, 0, 0x4902);
     REQUIRE(pMon != nullptr);
     MakeSturdy(pMon);
     D2AiGeneralStrc * pAi = AiOf(pMon);

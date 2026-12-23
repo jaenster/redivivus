@@ -24,11 +24,11 @@ namespace d2game_skills3_dmg {
 namespace StatsEx = D2Common::Stats::StatsEx;
 namespace Dmg = D2Game::UNIT::SUnitDmg;
 
-void SetStat(D2UnitStrc * pUnit, eD2UnitStat eStat, int32_t nValue, uint16_t nLayer = 0) {
+void SetStat(UNIT * pUnit, eD2UnitStat eStat, int32_t nValue, uint16_t nLayer = 0) {
     StatsEx::SetUnitStat(pUnit, eStat, nValue, nLayer);
 }
 
-int Mode(D2UnitStrc * pUnit) {
+int Mode(UNIT * pUnit) {
     return (int)pUnit->eAnimMode.ePlayerMode;
 }
 
@@ -41,8 +41,8 @@ TEST_CASE("skills3: a player's passive dodge, avoid and evade win their rolls at
     FieldPlayer tPlayer(0, "SkDodge");
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.Unit();
-    D2UnitStrc * pSkeleton = SpawnNear(pUnit, 0, 3, 0);
+    UNIT * pUnit = tPlayer.Unit();
+    UNIT * pSkeleton = SpawnNear(pUnit, 0, 3, 0);
     REQUIRE(pSkeleton != nullptr);
     ::SGAMEDATA * pGame = Game();
     // 0x0057dd60 for a standing player: melee rolls passive_dodge (4), a missile passive_avoid (2);
@@ -72,7 +72,7 @@ TEST_CASE("skills3: the weapon block stat blocks only with two claws in hand") {
     REQUIRE(tClaws.Ok());
     REQUIRE(tAxe.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pSkeleton = SpawnNear(tClaws.Unit(), 0, 3, 0);
+    UNIT * pSkeleton = SpawnNear(tClaws.Unit(), 0, 3, 0);
     REQUIRE(pSkeleton != nullptr);
     ::SGAMEDATA * pGame = Game();
     // 0x0057dca0: stat 348 (passive_weaponblock) with item type 0 applies to any weapon; 0x0057dd60
@@ -91,8 +91,8 @@ TEST_CASE("skills3: a monster's passive rolls follow its mode as a player's do")
     FieldPlayer tPlayer(4, "SkMonDodge");
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.Unit();
-    D2UnitStrc * pSkeleton = SpawnNear(pUnit, 0, 3, 0);
+    UNIT * pUnit = tPlayer.Unit();
+    UNIT * pSkeleton = SpawnNear(pUnit, 0, 3, 0);
     REQUIRE(pSkeleton != nullptr);
     ::SGAMEDATA * pGame = Game();
     D2Common::Units::ChangeAnimMode(pSkeleton, eD2MonsterAnimMode_ns::Neutral);
@@ -110,8 +110,8 @@ TEST_CASE("skills3: DamageCalcOffensiveDamage moves the conversion share of phys
     FieldPlayer tPlayer(4, "SkConvert", Loadout{"hax", nullptr});
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.Unit();
-    D2UnitStrc * pSkeleton = SpawnNear(pUnit, 0, 3, 0);
+    UNIT * pUnit = tPlayer.Unit();
+    UNIT * pSkeleton = SpawnNear(pUnit, 0, 3, 0);
     REQUIRE(pSkeleton != nullptr);
     ::SGAMEDATA * pGame = Game();
     // 0x0057b7d0: with hit flag 1 the physical damage is left as given; nConvType moves dwConvPct of
@@ -179,8 +179,8 @@ TEST_CASE("skills3: DamageCalcOffensiveDamage sets the bypass flags and the pois
     FieldPlayer tPlayer(2, "SkBypass");
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.Unit();
-    D2UnitStrc * pSkeleton = SpawnNear(pUnit, 0, 3, 0);
+    UNIT * pUnit = tPlayer.Unit();
+    UNIT * pSkeleton = SpawnNear(pUnit, 0, 3, 0);
     REQUIRE(pSkeleton != nullptr);
     ::SGAMEDATA * pGame = Game();
     // 0x0057b7d0, player attacker: skill_bypass_undead/demons/beasts set hit flags 0x100/0x200/0x400.
@@ -224,8 +224,8 @@ TEST_CASE("skills3: deadly strike at 100 doubles the physical roll it would have
     FieldPlayer tPlayer(4, "SkDeadly", Loadout{"hax", nullptr});
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.Unit();
-    D2UnitStrc * pSkeleton = SpawnNear(pUnit, 0, 3, 0);
+    UNIT * pUnit = tPlayer.Unit();
+    UNIT * pSkeleton = SpawnNear(pUnit, 0, 3, 0);
     REQUIRE(pSkeleton != nullptr);
     ::SGAMEDATA * pGame = Game();
     // 0x0057b7d0: the physical roll comes first, then the critical chances; item_deadlystrike 100
@@ -263,8 +263,8 @@ TEST_CASE("skills3: GetHitCalculation blocks a player once per block recovery") 
     FieldPlayer tPlayer(3, "SkBlockHit");
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.Unit();
-    D2UnitStrc * pSkeleton = SpawnNear(pUnit, 0, 3, 0);
+    UNIT * pUnit = tPlayer.Unit();
+    UNIT * pSkeleton = SpawnNear(pUnit, 0, 3, 0);
     REQUIRE(pSkeleton != nullptr);
     ::SGAMEDATA * pGame = Game();
     // 0x0057cee0, player victim with result flag 0x10 (blocked): the Block mode (9) and lastblockframe
@@ -295,8 +295,8 @@ TEST_CASE("skills3: GetHitCalculation puts a player hit hard enough in GetHit") 
     FieldPlayer tPlayer(4, "SkGetHit");
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.Unit();
-    D2UnitStrc * pSkeleton = SpawnNear(pUnit, 0, 3, 0);
+    UNIT * pUnit = tPlayer.Unit();
+    UNIT * pSkeleton = SpawnNear(pUnit, 0, 3, 0);
     REQUIRE(pSkeleton != nullptr);
     ::SGAMEDATA * pGame = Game();
     // 0x0057cee0, result flag 4: GetHit (mode 4) unless DamageShouldSkipHitRecovery skips it, which a
@@ -319,8 +319,8 @@ TEST_CASE("skills3: GetHitCalculation puts a dodging player in the dodge skill's
     FieldPlayer tPlayer(0, "SkDodgeHit");
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.Unit();
-    D2UnitStrc * pSkeleton = SpawnNear(pUnit, 0, 3, 0);
+    UNIT * pUnit = tPlayer.Unit();
+    UNIT * pSkeleton = SpawnNear(pUnit, 0, 3, 0);
     REQUIRE(pSkeleton != nullptr);
     ::SGAMEDATA * pGame = Game();
     const std::vector<bool> aBefore = States(pUnit);
@@ -366,11 +366,11 @@ TEST_CASE("skills3: DamageSetUnitToLevel gives a mercenary twice the experience 
     FieldPlayer tPlayer(0, "SkMercLvl");
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pOwner = tPlayer.Unit();
+    UNIT * pOwner = tPlayer.Unit();
     ::SGAMEDATA * pGame = Game();
     D2HirelingTxt * pRow = FirstRogue();
     REQUIRE(pRow != nullptr);
-    D2UnitStrc * pMerc = D2Game::UNIT::SUNITNPC::CreateMerc(pGame, pOwner, (uint16_t)pRow->nNameFirst, 0x1234, (uint16_t)pRow->id, pRow->classId, 0);
+    UNIT * pMerc = D2Game::UNIT::SUNITNPC::CreateMerc(pGame, pOwner, (uint16_t)pRow->nNameFirst, 0x1234, (uint16_t)pRow->id, pRow->classId, 0);
     REQUIRE(pMerc != nullptr);
     D2PetDataStrc tPet;
     memset(&tPet, 0, sizeof(tPet));

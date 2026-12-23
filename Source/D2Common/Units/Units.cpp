@@ -51,7 +51,7 @@ void (*D2Common::gpfnStaleReadHook)(const char * szField, const char * szReader,
 
 static_assert(sizeof(void*) != 4 || sizeof(::D2UnitDataMonsterStrc) == 0x60, "D2_NEW_AT(D2UnitDataMonsterStrc): the 32-bit layout must be the 0x60 bytes 1.14d allocates");
 
-static_assert(sizeof(void*) != 4 || sizeof(::D2UnitStrc) == 0xf4, "D2_NEW_AT(D2UnitStrc): the 32-bit layout must be the 0xf4 bytes 1.14d allocates");
+static_assert(sizeof(void*) != 4 || sizeof(::UNIT) == 0xf4, "D2_NEW_AT(UNIT): the 32-bit layout must be the 0xf4 bytes 1.14d allocates");
 
 #ifndef D2_FREE_POOL_AT
 #define D2_FREE_POOL_AT(pPool, p, szFile, nLine) Fog::Memory::FreeServerMemory((pPool), (p), (szFile), (nLine), 0)
@@ -331,12 +331,12 @@ static int gaAnimTableExpansion[80] = {
 
 namespace D2Common::Units {
 
-void __stdcall Unknown1(D2UnitStrc * pUnit, int32_t nUnused) {
+void __stdcall Unknown1(UNIT * pUnit, int32_t nUnused) {
 
 }
 
 // 1.14d mac: 0018e710 D2Common::Units::Units::GetDirection
-uint8_t __stdcall GetDirection(D2UnitStrc * pUnit) {
+uint8_t __stdcall GetDirection(UNIT * pUnit) {
     uint8_t byDirection;
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3bb);
@@ -358,7 +358,7 @@ uint8_t __stdcall GetDirection(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0018e76d D2Common::Units::Units::GetFirstSkill
-D2SkillStrc * __stdcall GetFirstSkill(D2UnitStrc * pUnit) {
+D2SkillStrc * __stdcall GetFirstSkill(UNIT * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x638);
       exit(-1);
@@ -369,7 +369,7 @@ D2SkillStrc * __stdcall GetFirstSkill(D2UnitStrc * pUnit) {
     return pSkill;
 }
 
-D2SkillStrc * __stdcall GetLeftSkill(D2UnitStrc * pUnit) {
+D2SkillStrc * __stdcall GetLeftSkill(UNIT * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x641);
       exit(-1);
@@ -380,7 +380,7 @@ D2SkillStrc * __stdcall GetLeftSkill(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0018e7ff
-D2SkillStrc * __stdcall GetRightSkill(D2UnitStrc * pUnit) {
+D2SkillStrc * __stdcall GetRightSkill(UNIT * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x64a);
       exit(-1);
@@ -390,7 +390,7 @@ D2SkillStrc * __stdcall GetRightSkill(D2UnitStrc * pUnit) {
     return pSkill;
 }
 
-void __stdcall SetCurrentSkill(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {
+void __stdcall SetCurrentSkill(UNIT * pUnit, D2SkillStrc * pSkill) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x653);
       exit(-1);
@@ -400,7 +400,7 @@ void __stdcall SetCurrentSkill(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {
 }
 
 // 1.14d mac: 0018e89a D2Common::Units::Units::GetCurrentSkill
-D2SkillStrc * __stdcall GetCurrentSkill(D2UnitStrc * pUnit) {
+D2SkillStrc * __stdcall GetCurrentSkill(UNIT * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x65c);
       exit(-1);
@@ -412,10 +412,10 @@ D2SkillStrc * __stdcall GetCurrentSkill(D2UnitStrc * pUnit) {
 
 // @sourcefile .\UNITS\Units.cpp
 // 1.14d mac: 0018e8e3
-D2UnitStrc * __stdcall AllocUnit(D2PoolManagerStrc * pMemory, eD2UnitType eUnitType) {
+UNIT * __stdcall AllocUnit(D2PoolManagerStrc * pMemory, eD2UnitType eUnitType) {
     D2UnitDataMonsterStrc* pDataMonster;
-    D2UnitStrc* pUnit = D2_NEW_POOL_AT(pMemory, D2UnitStrc, ".\\UNITS\\Units.cpp", 0x66e);
-    memset(pUnit, 0, sizeof(D2UnitStrc));
+    UNIT* pUnit = D2_NEW_POOL_AT(pMemory, UNIT, ".\\UNITS\\Units.cpp", 0x66e);
+    memset(pUnit, 0, sizeof(UNIT));
     pUnit->eType = eUnitType;
     pUnit->pMemory = pMemory;
     switch (eUnitType) {
@@ -434,7 +434,7 @@ D2UnitStrc * __stdcall AllocUnit(D2PoolManagerStrc * pMemory, eD2UnitType eUnitT
 
 // @sourcefile .\UNITS\Units.cpp
 // 1.14d mac: 0018ea1a D2Common::Units::Units::Free
-void __stdcall Free(D2UnitStrc * pUnit) {
+void __stdcall Free(UNIT * pUnit) {
     if (!pUnit) {
       return;
     }
@@ -455,7 +455,7 @@ void __stdcall Free(D2UnitStrc * pUnit) {
     D2_FREE_POOL_AT(pUnit->pMemory, pUnit, ".\\UNITS\\Units.cpp", 0x6a4);
 }
 
-void __fastcall SetWarpStaticPathCoords(D2UnitStrc * pUnit, int32_t nPosX, int32_t nPosY, int32_t nUnkX, int32_t nUnkY) {
+void __fastcall SetWarpStaticPathCoords(UNIT * pUnit, int32_t nPosX, int32_t nPosY, int32_t nUnkX, int32_t nUnkY) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6af);
       exit(-1);
@@ -476,7 +476,7 @@ void __fastcall SetWarpStaticPathCoords(D2UnitStrc * pUnit, int32_t nPosX, int32
 }
 
 // 1.14d mac: 0018eaad
-int32_t __stdcall GetPrecisionX(D2UnitStrc * pUnit) {
+int32_t __stdcall GetPrecisionX(UNIT * pUnit) {
     WORD xOffset;
     int32_t nLine;
     if (!pUnit) {
@@ -494,7 +494,7 @@ int32_t __stdcall GetPrecisionX(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0018eb0f
-int32_t __stdcall GetPrecisionY(D2UnitStrc * pUnit) {
+int32_t __stdcall GetPrecisionY(UNIT * pUnit) {
     int32_t nLine;
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6da);
@@ -511,7 +511,7 @@ int32_t __stdcall GetPrecisionY(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0018eb71
-void __stdcall SetXForStaticUnit(D2UnitStrc * pUnit, int32_t nX) {
+void __stdcall SetXForStaticUnit(UNIT * pUnit, int32_t nX) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6ef);
       exit(-1);
@@ -529,7 +529,7 @@ void __stdcall SetXForStaticUnit(D2UnitStrc * pUnit, int32_t nX) {
 }
 
 // 1.14d mac: 0018ebe7
-void __stdcall SetYForStaticUnit(D2UnitStrc * pUnit, int32_t nY) {
+void __stdcall SetYForStaticUnit(UNIT * pUnit, int32_t nY) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x706);
       exit(-1);
@@ -547,7 +547,7 @@ void __stdcall SetYForStaticUnit(D2UnitStrc * pUnit, int32_t nY) {
 }
 
 // 1.14d mac: 0018ec5d
-int32_t __stdcall GetUnitSizeX(D2UnitStrc * pUnit) {
+int32_t __stdcall GetUnitSizeX(UNIT * pUnit) {
     D2MonStats2Txt* pMonStats2Txt;
     D2MissilesTxt* pMissilesTxt;
     if (!(pUnit && true)) {
@@ -583,7 +583,7 @@ int32_t __stdcall GetUnitSizeX(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0018ed54
-int32_t __stdcall GetUnitSizeY(D2UnitStrc * pUnit) {
+int32_t __stdcall GetUnitSizeY(UNIT * pUnit) {
     D2MonStats2Txt* pMonStats2Txt;
     D2MissilesTxt* pMissilesTxt;
     if (!pUnit) {
@@ -620,7 +620,7 @@ int32_t __stdcall GetUnitSizeY(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0018ee5c
-int32_t __stdcall GetScreenX(D2UnitStrc * pUnit) {
+int32_t __stdcall GetScreenX(UNIT * pUnit) {
     LONG nTargetX;
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x775);
@@ -637,7 +637,7 @@ int32_t __stdcall GetScreenX(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0018eebb
-int32_t __stdcall GetScreenY(D2UnitStrc * pUnit) {
+int32_t __stdcall GetScreenY(UNIT * pUnit) {
     int32_t nLine;
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x78a);
@@ -653,7 +653,7 @@ int32_t __stdcall GetScreenY(D2UnitStrc * pUnit) {
     return pUnit->pPath.pStaticPath->nScreenY;
 }
 
-int32_t __stdcall GetAbsoluteXDistance(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
+int32_t __stdcall GetAbsoluteXDistance(UNIT * pUnit, UNIT * pUnit2) {
     int nX1;
     int nX2;
     eD2UnitType eUnitType = UnitGetType(pUnit);
@@ -682,7 +682,7 @@ int32_t __stdcall GetAbsoluteXDistance(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) 
     return nAbsDiff;
 }
 
-int32_t __stdcall GetAbsoluteYDistance(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
+int32_t __stdcall GetAbsoluteYDistance(UNIT * pUnit, UNIT * pUnit2) {
     int nY1;
     int nY2;
     eD2UnitType eUnitType = UnitGetType(pUnit);
@@ -711,7 +711,7 @@ int32_t __stdcall GetAbsoluteYDistance(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) 
     return nAbsDiff;
 }
 
-void __stdcall SetScreenX(D2UnitStrc * pUnit, int32_t nTargetX) {
+void __stdcall SetScreenX(UNIT * pUnit, int32_t nTargetX) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7b2);
       exit(-1);
@@ -720,7 +720,7 @@ void __stdcall SetScreenX(D2UnitStrc * pUnit, int32_t nTargetX) {
     PATH::DynamicPath::SetScreenX(pUnit->pPath.pDynamicPath, nTargetX);
 }
 
-void __stdcall SetScreenY(D2UnitStrc * pUnit, int32_t nTargetY) {
+void __stdcall SetScreenY(UNIT * pUnit, int32_t nTargetY) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7be);
       exit(-1);
@@ -731,7 +731,7 @@ void __stdcall SetScreenY(D2UnitStrc * pUnit, int32_t nTargetY) {
 
 // NOTE: Return type changed void→short int (1 callers, MEDIUM confidence)
 // 1.14d mac: 0018ef1c
-void __stdcall GetCoords(D2UnitStrc * pUnit, POINT * pPoint) {
+void __stdcall GetCoords(UNIT * pUnit, POINT * pPoint) {
     int32_t nLine;
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 1994);
@@ -758,7 +758,7 @@ void __stdcall GetCoords(D2UnitStrc * pUnit, POINT * pPoint) {
     pPoint->y = pStaticPathData->nPosY;
 }
 
-void __stdcall GetScreenCoords(D2UnitStrc * pUnit, POINT * pPoint) {
+void __stdcall GetScreenCoords(UNIT * pUnit, POINT * pPoint) {
     LONG nTargetX;
     int32_t nLine;
     if (!pUnit) {
@@ -780,7 +780,7 @@ void __stdcall GetScreenCoords(D2UnitStrc * pUnit, POINT * pPoint) {
     pPoint->y = pStaticPathData->nScreenY;
 }
 
-void __fastcall SetTargetXYForWarp(D2UnitStrc * pUnit, int32_t nTargetX, int32_t nTargetY) {
+void __fastcall SetTargetXYForWarp(UNIT * pUnit, int32_t nTargetX, int32_t nTargetY) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7ff);
       exit(-1);
@@ -799,7 +799,7 @@ void __fastcall SetTargetXYForWarp(D2UnitStrc * pUnit, int32_t nTargetX, int32_t
 }
 
 // 1.14d mac: 0018f03b D2Common::Units::Units::GetCollisionType
-int32_t __fastcall GetCollisionType(D2UnitStrc * pUnit) {
+int32_t __fastcall GetCollisionType(UNIT * pUnit) {
     D2ObjectsTxt* pObjectsTxt;
     int32_t nLine;
     if (!pUnit) {
@@ -843,7 +843,7 @@ int32_t __fastcall GetCollisionType(D2UnitStrc * pUnit) {
 
 // Returns nothing: every exit leaves AddCollisionVector's or GetUnitSizeY's EAX, and none of the 17 call sites reads it.
 // 1.14d mac: 0018f212
-void __stdcall BlockCollisionPath(D2UnitStrc * pUnit, ROOM * pRoom, int32_t nX, int32_t nY) {
+void __stdcall BlockCollisionPath(UNIT * pUnit, ROOM * pRoom, int32_t nX, int32_t nY) {
     int32_t nLine;
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x851);
@@ -861,7 +861,7 @@ void __stdcall BlockCollisionPath(D2UnitStrc * pUnit, ROOM * pRoom, int32_t nX, 
 }
 
 // 1.14d mac: 0018f298
-void __stdcall InitStaticPath(D2UnitStrc * pUnit, ROOM * pRoom, int32_t nX, int32_t nY) {
+void __stdcall InitStaticPath(UNIT * pUnit, ROOM * pRoom, int32_t nX, int32_t nY) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x866);
       exit(-1);
@@ -880,7 +880,7 @@ void __stdcall InitStaticPath(D2UnitStrc * pUnit, ROOM * pRoom, int32_t nX, int3
 }
 
 // 1.14d mac: 0018f311
-void __stdcall ResetRoom(D2UnitStrc * pUnit) {
+void __stdcall ResetRoom(UNIT * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x87d);
       exit(-1);
@@ -897,7 +897,7 @@ void __stdcall ResetRoom(D2UnitStrc * pUnit) {
 
 // @blizzard UnitGetRoom
 // 1.14d mac: 0018f1ae
-ROOM * __stdcall UnitGetRoom(D2UnitStrc * pUnit) {
+ROOM * __stdcall UnitGetRoom(UNIT * pUnit) {
     ROOM* pRoom;
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x896);
@@ -918,7 +918,7 @@ ROOM * __stdcall UnitGetRoom(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0018f37f
-void __stdcall SetTargetUnitForDynamicUnit(D2UnitStrc * pUnit, D2UnitStrc * pTargetUnit) {
+void __stdcall SetTargetUnitForDynamicUnit(UNIT * pUnit, UNIT * pTargetUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8ac);
       exit(-1);
@@ -935,7 +935,7 @@ void __stdcall SetTargetUnitForDynamicUnit(D2UnitStrc * pUnit, D2UnitStrc * pTar
     }
 }
 
-eD2UnitType __stdcall GetTargetTypeFromDynamicUnit(D2UnitStrc * pUnit) {
+eD2UnitType __stdcall GetTargetTypeFromDynamicUnit(UNIT * pUnit) {
     eD2UnitType eUnitType;
     eD2UnitType nUnit;
     if (!pUnit) {
@@ -954,7 +954,7 @@ eD2UnitType __stdcall GetTargetTypeFromDynamicUnit(D2UnitStrc * pUnit) {
     }
 }
 
-int32_t __stdcall GetTargetGUIDFromDynamicUnit(D2UnitStrc * pUnit) {
+int32_t __stdcall GetTargetGUIDFromDynamicUnit(UNIT * pUnit) {
     eD2UnitType eOwnUnitType;
     int32_t nUnit;
     if (!pUnit) {
@@ -973,7 +973,7 @@ int32_t __stdcall GetTargetGUIDFromDynamicUnit(D2UnitStrc * pUnit) {
     }
 }
 
-void __stdcall SetTargetUnitForPlayerOrMonster(D2UnitStrc * pUnit, D2UnitStrc * pTargetUnit) {
+void __stdcall SetTargetUnitForPlayerOrMonster(UNIT * pUnit, UNIT * pTargetUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x8dc);
       exit(-1);
@@ -988,7 +988,7 @@ void __stdcall SetTargetUnitForPlayerOrMonster(D2UnitStrc * pUnit, D2UnitStrc * 
     }
 }
 
-void __stdcall SetAnimSpeedForMonster(D2UnitStrc * pUnit) {
+void __stdcall SetAnimSpeedForMonster(UNIT * pUnit) {
     if (!pUnit) {
       return;
     }
@@ -1026,14 +1026,14 @@ void __stdcall SetAnimSpeedForMonster(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0018f3fc
-void __stdcall GetRunAndWalkVelocityForPlayer(D2UnitStrc * nUnused, int32_t ePlayerClassId, int * pWalkVelocity, int * pRunVelocity) {
+void __stdcall GetRunAndWalkVelocityForPlayer(UNIT * nUnused, int32_t ePlayerClassId, int * pWalkVelocity, int * pRunVelocity) {
     D2CharStatsTxt* pCharStatsTxt = ePlayerClassId < 0 || ePlayerClassId >= ITEMS::Items::sgptDataTable->nTxtCharStatsSize ? 0 : ITEMS::Items::sgptDataTable->pTxtCharStats + ePlayerClassId;
     *pWalkVelocity = (uint32_t)pCharStatsTxt->WalkVelocity;
     *pRunVelocity = (uint32_t)pCharStatsTxt->RunVelocity;
 }
 
 // 1.14d mac: 0018f83c
-static void sAddRunVelocityBonus(D2UnitStrc * pUnit, int32_t ePlayerClassId) {
+static void sAddRunVelocityBonus(UNIT * pUnit, int32_t ePlayerClassId) {
     D2StatListExStrc* pStatEx = (D2StatListExStrc*)Stats::StatsEx::AllocStatList(!pUnit ? nullptr : pUnit->pMemory, 4, 0, !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
     D2CharStatsTxt* pCharStatsTxt = ePlayerClassId >= 0 && ePlayerClassId < ITEMS::Items::sgptDataTable->nTxtCharStatsSize ? ITEMS::Items::sgptDataTable->pTxtCharStats + ePlayerClassId : nullptr;
     int nWalkVelocity = pCharStatsTxt->WalkVelocity;
@@ -1046,7 +1046,7 @@ static void sAddRunVelocityBonus(D2UnitStrc * pUnit, int32_t ePlayerClassId) {
 }
 
 // 1.14d mac: 0018f440
-void __stdcall SetAnimData(D2UnitStrc * pUnit, int32_t nUnitType, int32_t nClassId, int32_t nMode) {
+void __stdcall SetAnimData(UNIT * pUnit, int32_t nUnitType, int32_t nClassId, int32_t nMode) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x936);
       exit(-1);
@@ -1056,7 +1056,7 @@ void __stdcall SetAnimData(D2UnitStrc * pUnit, int32_t nUnitType, int32_t nClass
     pUnit->pAnimData = pAnimData;
 }
 
-uint32_t __stdcall NeedsRoomUpdate(D2UnitStrc * pUnit) {
+uint32_t __stdcall NeedsRoomUpdate(UNIT * pUnit) {
     uint32_t bNeedsUpdate;
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x9ec);
@@ -1078,7 +1078,7 @@ uint32_t __stdcall NeedsRoomUpdate(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 00190143
-void __stdcall SetCurrentRoomInvalid(D2UnitStrc * pUnit, int32_t bInvalid) {
+void __stdcall SetCurrentRoomInvalid(UNIT * pUnit, int32_t bInvalid) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x9fe);
       exit(-1);
@@ -1094,7 +1094,7 @@ void __stdcall SetCurrentRoomInvalid(D2UnitStrc * pUnit, int32_t bInvalid) {
 }
 
 // 1.14d mac: 001901ac
-void __stdcall RefreshInventory(D2UnitStrc * pUnit, BOOL bHasInventory) {
+void __stdcall RefreshInventory(UNIT * pUnit, BOOL bHasInventory) {
     if (bHasInventory) {
       Unit::RoomLinkUnitToUpdateList(pUnit);
     }
@@ -1115,7 +1115,7 @@ void __stdcall RefreshInventory(D2UnitStrc * pUnit, BOOL bHasInventory) {
 
 // Returns the eInventoryPage for a given unit and page index. For players, maps nInvPage (1-4) to trade/transmog/bank pages, or performs a class-specific lookup. For monsters, always returns INVPAGE_Monster. For objects, recognises Guild Vault (0x152) and Trophy Case (0x153). Returns INVPAGE_None on mismatch or null input (halts on null). RETURN WIDTH: every exit writes the whole of EAX (MOV EAX,imm32 / LEA EAX,[EAX*4+8] / MOV EAX,[ECX*8+0x744548]) and InitializeiInventoryPages takes it with MOV ESI,EAX - no MOVZX anywhere.
 // 1.14d mac: 001901f8
-int32_t __stdcall GetInventoryRecordId(D2UnitStrc * pUnit, uint8_t nInvPage, BOOL bLoD) {
+int32_t __stdcall GetInventoryRecordId(UNIT * pUnit, uint8_t nInvPage, BOOL bLoD) {
     // Static local variables (originally global data)
     static int aPlayerInventoryPage[14] = {
     0x0,
@@ -1190,7 +1190,7 @@ int32_t __stdcall GetInventoryRecordId(D2UnitStrc * pUnit, uint8_t nInvPage, BOO
 }
 
 // 1.14d mac: 001902e8
-D2LightMapStrc * __stdcall GetLightMap(D2UnitStrc * pUnit) {
+D2LightMapStrc * __stdcall GetLightMap(UNIT * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0xa6d);
       exit(-1);
@@ -1202,7 +1202,7 @@ D2LightMapStrc * __stdcall GetLightMap(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0019032d
-int32_t __stdcall GetAnimOrSeqMode(D2UnitStrc * pUnit) {
+int32_t __stdcall GetAnimOrSeqMode(UNIT * pUnit) {
     if (!pUnit) {
       return 0;
     }
@@ -1213,7 +1213,7 @@ int32_t __stdcall GetAnimOrSeqMode(D2UnitStrc * pUnit) {
     return UnitGetMode(pUnit);
 }
 
-void __stdcall SetAnimOrSeqMode(D2UnitStrc * pUnit, int32_t nAnimMode) {
+void __stdcall SetAnimOrSeqMode(UNIT * pUnit, int32_t nAnimMode) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0xa92);
       exit(-1);
@@ -1227,7 +1227,7 @@ void __stdcall SetAnimOrSeqMode(D2UnitStrc * pUnit, int32_t nAnimMode) {
 }
 
 // 1.14d mac: 0019034f
-static int32_t __stdcall sUpdateSequenceMode(D2UnitStrc * pUnit, uint32_t nSeqMode) {
+static int32_t __stdcall sUpdateSequenceMode(UNIT * pUnit, uint32_t nSeqMode) {
     uint32_t nFrameCount;
     uint8_t byActionFrame[4];
     uint32_t nStartFrame;
@@ -1240,7 +1240,7 @@ static int32_t __stdcall sUpdateSequenceMode(D2UnitStrc * pUnit, uint32_t nSeqMo
 }
 
 // 1.14d mac: 0018f903
-void __stdcall InitSequence(D2UnitStrc * pUnit) {
+void __stdcall InitSequence(UNIT * pUnit) {
     if (!pUnit) {
       return;
     }
@@ -1262,7 +1262,7 @@ void __stdcall InitSequence(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 001903b4
-void __stdcall SetSequenceFrame(D2UnitStrc * pUnit, int32_t nSequenceFrame) {
+void __stdcall SetSequenceFrame(UNIT * pUnit, int32_t nSequenceFrame) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0xace);
       exit(-1);
@@ -1272,7 +1272,7 @@ void __stdcall SetSequenceFrame(D2UnitStrc * pUnit, int32_t nSequenceFrame) {
 }
 
 // 1.14d mac: 00190533
-void __stdcall UpdateFrame(D2UnitStrc * pUnit) {
+void __stdcall UpdateFrame(UNIT * pUnit) {
     pUnit->nGfxCurrentFrame += (int)pUnit->nAnimSpeed;
     if (pUnit->nGfxCurrentFrame < pUnit->nFrameCount) {
       return;
@@ -1282,7 +1282,7 @@ void __stdcall UpdateFrame(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0019054d
-void __stdcall SetFrameNonRate(D2UnitStrc * pUnit, int32_t nRate, int32_t nFailRate) {
+void __stdcall SetFrameNonRate(UNIT * pUnit, int32_t nRate, int32_t nFailRate) {
     nFailRate <<= 8;
     pUnit->nGfxCurrentFrame += (int)pUnit->nAnimSpeed;
     if (pUnit->nGfxCurrentFrame >= nFailRate) {
@@ -1356,7 +1356,7 @@ static inline BOOL IsWalkOrRunMode(int32_t nAnimMode) {
 }
 
 // Returns non-zero if the given animation mode is playable for the unit. For players, looks up the mode in gaPlayerAnimModeCheckTable; for monsters, uses gaAnimTableClassic/Expansion based on class ID. NPCs only allow modes 2 and 15. Also checks whether the current skill has the relevant skill-flag set (flag 0x1 with no 0x1000 override).
-static BOOL __stdcall sCanAnimModeUseVelocityModifier(eD2UnitType eUnitType, int32_t nAnimMode, D2UnitStrc * pUnit, int32_t nClassId) {
+static BOOL __stdcall sCanAnimModeUseVelocityModifier(eD2UnitType eUnitType, int32_t nAnimMode, UNIT * pUnit, int32_t nClassId) {
     int* pAnimModeEntry;
     switch (eUnitType) {
       case UNIT_PLAYER:
@@ -1400,7 +1400,7 @@ static BOOL __stdcall sCanAnimModeUseVelocityModifier(eD2UnitType eUnitType, int
 
 // Returns non-zero if the unit's current animation mode triggers at frame-end. Checks offset [3] of the anim-table entry for unconditional frame-end; if offset [2] is set, also checks the current skill's SkillsTxt nFlags bit 3 (animate-at-end flag). Dispatches per unit type (player vs monster) to the appropriate table (gaPlayerAnimModeCheckTable / gaAnimTableClassic / gaAnimTableExpansion).
 // @sourcefile .\UNITS\Units.cpp
-uint32_t __fastcall CanAnimModeUseAttackRate(int32_t nAnimMode, eD2UnitType eUnitType, D2UnitStrc * pUnit, int32_t nClassId) {
+uint32_t __fastcall CanAnimModeUseAttackRate(int32_t nAnimMode, eD2UnitType eUnitType, UNIT * pUnit, int32_t nClassId) {
     int* pAnimModeEntry;
     switch (eUnitType) {
       case UNIT_PLAYER:
@@ -1459,7 +1459,7 @@ static int __stdcall sIsAnimModeSpeedFixed(eD2UnitType eUnitType, int32_t nAnimM
 }
 
 // @sourcefile .\UNITS\Units.cpp
-static BOOL sIsAnimSpeedSetByCastRate(eD2UnitType eUnitType, int32_t nAnimMode, D2UnitStrc * pUnit) {
+static BOOL sIsAnimSpeedSetByCastRate(eD2UnitType eUnitType, int32_t nAnimMode, UNIT * pUnit) {
     switch (eUnitType) {
       case UNIT_PLAYER:
         if (nAnimMode == 10) {
@@ -1489,7 +1489,7 @@ static BOOL sIsAnimSpeedSetByCastRate(eD2UnitType eUnitType, int32_t nAnimMode, 
 
 // Returns the diminished (soft-capped) value of a unit stat indexed by nIndex into gaUnitStatDiminished[]. If the entry has nDiminishedFlag==1 and the raw value is non-zero, applies a harmonic-mean formula: (base * value) / (base + value), producing diminishing returns. Otherwise returns the raw shifted stat value unchanged.
 // 1.14d mac: 00190575
-static int32_t sGetDiminishedStat(D2UnitStrc * pUnit, int32_t nIndex) {
+static int32_t sGetDiminishedStat(UNIT * pUnit, int32_t nIndex) {
     // Static local variables (originally global data)
     static D2UnitStatDiminishedEntryStrc gaUnitStatDiminished[5] = {
     {
@@ -1534,13 +1534,13 @@ static int32_t sGetDiminishedStat(D2UnitStrc * pUnit, int32_t nIndex) {
 // 1.14d mac: 00190750
 // Forced inline: UpdateAnimSpeed expands it at every site on both builds (the Mac calls it only from other
 // modules), under more dominating conditions than plain /Ob1 inline expands a two-branch clamp at.
-void __stdcall SetAnimationSpeed(D2UnitStrc * pUnit, int32_t nSpeed) {
+void __stdcall SetAnimationSpeed(UNIT * pUnit, int32_t nSpeed) {
     uint32_t nClampedSpeed = nSpeed <= 0 ? 0 : nSpeed;
     pUnit->nAnimSpeed = (int)nClampedSpeed < 0x7fff ? nClampedSpeed : 0x7fff;
 }
 
 // 1.14d mac: 00190773
-uint32_t __stdcall IsAtEndOfFrameCycle(D2UnitStrc * pUnit) {
+uint32_t __stdcall IsAtEndOfFrameCycle(UNIT * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0xd81);
       exit(-1);
@@ -1553,7 +1553,7 @@ uint32_t __stdcall IsAtEndOfFrameCycle(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 001907cd
-void __stdcall GetShiftedFrameMetrics(D2UnitStrc * pUnit, int * pCurrentFrame, int * pFrameCount) {
+void __stdcall GetShiftedFrameMetrics(UNIT * pUnit, int * pCurrentFrame, int * pFrameCount) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0xd8f);
       exit(-1);
@@ -1569,7 +1569,7 @@ void __stdcall GetShiftedFrameMetrics(D2UnitStrc * pUnit, int * pCurrentFrame, i
     *pFrameCount = pUnit->nFrameCount >> 8;
 }
 
-void __stdcall GetFrameMetrics(D2UnitStrc * pUnit, int * pCurrentFrame, int * pFrameCount) {
+void __stdcall GetFrameMetrics(UNIT * pUnit, int * pCurrentFrame, int * pFrameCount) {
     if (!pUnit) {
       *pCurrentFrame = 0;
       *pFrameCount = 0;
@@ -1586,7 +1586,7 @@ void __stdcall GetFrameMetrics(D2UnitStrc * pUnit, int * pCurrentFrame, int * pF
 }
 
 // 1.14d mac: 001904df
-void __stdcall SetAnimActionFrame(D2UnitStrc * pUnit, int32_t nFrame) {
+void __stdcall SetAnimActionFrame(UNIT * pUnit, int32_t nFrame) {
     if (!pUnit) {
       return;
     }
@@ -1612,7 +1612,7 @@ void __stdcall SetAnimActionFrame(D2UnitStrc * pUnit, int32_t nFrame) {
 }
 
 // 1.14d mac: 0019087e
-int32_t __stdcall GetEventFrameInfo(D2UnitStrc * pUnit, int32_t nFrame) {
+int32_t __stdcall GetEventFrameInfo(UNIT * pUnit, int32_t nFrame) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdcc);
       exit(-1);
@@ -1647,7 +1647,7 @@ int32_t __stdcall GetEventFrameInfo(D2UnitStrc * pUnit, int32_t nFrame) {
     return nEvent;
 }
 
-BOOL __stdcall HasCollision(D2UnitStrc * pUnit) {
+BOOL __stdcall HasCollision(UNIT * pUnit) {
     if (UnitGetType(pUnit) == UNIT_OBJECT) {
       return (uint32_t)pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine->HasCollision[UnitGetMode(pUnit)];
     }
@@ -1655,7 +1655,7 @@ BOOL __stdcall HasCollision(D2UnitStrc * pUnit) {
     return 1;
 }
 
-D2SkillStrc * __stdcall GetSkillFromSkillId(D2UnitStrc * pUnit, eD2Skills eSkill) {
+D2SkillStrc * __stdcall GetSkillFromSkillId(UNIT * pUnit, eD2Skills eSkill) {
     D2SkillsTxt* pSkillsTxtRecord = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? &ITEMS::Items::sgptDataTable->pTxtSkills[eSkill] : nullptr;
     if (!pSkillsTxtRecord) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdfb);
@@ -1676,7 +1676,7 @@ D2SkillStrc * __stdcall GetSkillFromSkillId(D2UnitStrc * pUnit, eD2Skills eSkill
 }
 
 // 1.14d mac: 00190958
-BOOL __stdcall IsDoor(D2UnitStrc * pUnit) {
+BOOL __stdcall IsDoor(UNIT * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe10);
       exit(-1);
@@ -1689,7 +1689,7 @@ BOOL __stdcall IsDoor(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 001909a6
-BOOL __fastcall CheckIfObjectOrientationIs1(D2UnitStrc * pUnit) {
+BOOL __fastcall CheckIfObjectOrientationIs1(UNIT * pUnit) {
     if (UnitGetType(pUnit) != UNIT_OBJECT) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe1e);
       exit(-1);
@@ -1699,7 +1699,7 @@ BOOL __fastcall CheckIfObjectOrientationIs1(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 001909f4
-BOOL __stdcall IsShrine(D2UnitStrc * pUnit) {
+BOOL __stdcall IsShrine(UNIT * pUnit) {
     BOOL bResult;
     if (!(UnitGetType(pUnit) != UNIT_OBJECT || (bResult = 1 , !(pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine->SubClass & 1U)))) {
       return bResult;
@@ -1710,7 +1710,7 @@ BOOL __stdcall IsShrine(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 00190a16
-D2ObjectsTxt * __stdcall GetObjectTxtRecordFromObject(D2UnitStrc * pUnit) {
+D2ObjectsTxt * __stdcall GetObjectTxtRecordFromObject(UNIT * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe3c);
       exit(-1);
@@ -1725,7 +1725,7 @@ D2ObjectsTxt * __stdcall GetObjectTxtRecordFromObject(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 00190a7e
-D2ShrinesTxt * __stdcall GetShrineTxtRecordFromObject(D2UnitStrc * pUnit) {
+D2ShrinesTxt * __stdcall GetShrineTxtRecordFromObject(UNIT * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe4e);
       exit(-1);
@@ -1740,7 +1740,7 @@ D2ShrinesTxt * __stdcall GetShrineTxtRecordFromObject(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 00190ae7
-void __stdcall SetShrineTxtRecordInObjectData(D2UnitStrc * pUnit, D2ShrinesTxt * pShrinesTxt) {
+void __stdcall SetShrineTxtRecordInObjectData(UNIT * pUnit, D2ShrinesTxt * pShrinesTxt) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe60);
       exit(-1);
@@ -1756,7 +1756,7 @@ void __stdcall SetShrineTxtRecordInObjectData(D2UnitStrc * pUnit, D2ShrinesTxt *
 }
 
 // 1.14d mac: 00190b51
-void __stdcall UpdateDirectionAndSpeed(D2UnitStrc * pUnit, int32_t nX, int32_t nY) {
+void __stdcall UpdateDirectionAndSpeed(UNIT * pUnit, int32_t nX, int32_t nY) {
     if (!pUnit->pPath.pDynamicPath) {
       return;
     }
@@ -1765,7 +1765,7 @@ void __stdcall UpdateDirectionAndSpeed(D2UnitStrc * pUnit, int32_t nX, int32_t n
 }
 
 // 1.14d mac: 00190d10
-static void __stdcall sStoreOwnerTypeAndGUID(D2UnitStrc * pUnit, eD2UnitType eUnitType, int32_t nOwnerGUID) {
+static void __stdcall sStoreOwnerTypeAndGUID(UNIT * pUnit, eD2UnitType eUnitType, int32_t nOwnerGUID) {
     if (!pUnit) {
       return;
     }
@@ -1793,13 +1793,13 @@ static void __stdcall sStoreOwnerTypeAndGUID(D2UnitStrc * pUnit, eD2UnitType eUn
 }
 
 // 1.14d mac: 00190cf4
-void __stdcall StoreOwnerInfo(D2UnitStrc * pUnit, eD2UnitType eUnitType, int32_t nOwnerId) {
+void __stdcall StoreOwnerInfo(UNIT * pUnit, eD2UnitType eUnitType, int32_t nOwnerId) {
     sStoreOwnerTypeAndGUID(pUnit, eUnitType, nOwnerId);
 }
 
 
 // 1.14d mac: 00190e08
-void __stdcall StoreOwner(D2UnitStrc * pUnit, D2UnitStrc * pOwner) {
+void __stdcall StoreOwner(UNIT * pUnit, UNIT * pOwner) {
     if (pOwner) {
       sStoreOwnerTypeAndGUID(pUnit, UnitGetType(pOwner), GetGUIDInline(pOwner));
       return;
@@ -1826,7 +1826,7 @@ void __stdcall StoreOwner(D2UnitStrc * pUnit, D2UnitStrc * pOwner) {
 }
 
 // 1.14d mac: 00190e99
-void __stdcall StoreLastAttacker(D2UnitStrc * pUnit, D2UnitStrc * pKiller) {
+void __stdcall StoreLastAttacker(UNIT * pUnit, UNIT * pKiller) {
     uint32_t nKillerGUID;
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xee7);
@@ -1846,7 +1846,7 @@ void __stdcall StoreLastAttacker(D2UnitStrc * pUnit, D2UnitStrc * pKiller) {
 }
 
 // 1.14d mac: 00190c6d
-int __stdcall GetDirectionToCoords(D2UnitStrc * pUnit, int32_t nNewX, int32_t nNewY) {
+int __stdcall GetDirectionToCoords(UNIT * pUnit, int32_t nNewX, int32_t nNewY) {
     uint32_t nX;
     int32_t nY;
     eD2UnitType eUnitType = UnitGetType(pUnit);
@@ -1872,7 +1872,7 @@ int __stdcall GetDirectionToCoords(D2UnitStrc * pUnit, int32_t nNewX, int32_t nN
 }
 
 // 1.14d mac: 00190f12
-void __stdcall SetOverlay(D2UnitStrc * pUnit, uint32_t nOverlay, int32_t nLayer) {
+void __stdcall SetOverlay(UNIT * pUnit, uint32_t nOverlay, int32_t nLayer) {
     if (!((int)nOverlay >= 0 && (int)nOverlay < ITEMS::Items::sgptDataTable->nTxtOverlaySize)) {
       return;
     }
@@ -1889,7 +1889,7 @@ void __stdcall SetOverlay(D2UnitStrc * pUnit, uint32_t nOverlay, int32_t nLayer)
 }
 
 // 1.14d mac: 00190fde
-int32_t __stdcall GetBeltType(D2UnitStrc * pUnit) {
+int32_t __stdcall GetBeltType(UNIT * pUnit) {
     if ((!pUnit || UnitGetType(pUnit) != UNIT_ITEM) != 0) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf20);
       exit(-1);
@@ -1907,7 +1907,7 @@ int32_t __stdcall GetBeltType(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0019107b
-int32_t __stdcall GetCurrentLifePercentage(D2UnitStrc * pUnit) {
+int32_t __stdcall GetCurrentLifePercentage(UNIT * pUnit) {
     int nCurHp = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0) >> 8;
     int32_t nMaxHp = Stats::StatsEx::GetMaxLifeFromUnit(pUnit) >> 8;
     if (nMaxHp) {
@@ -1919,7 +1919,7 @@ int32_t __stdcall GetCurrentLifePercentage(D2UnitStrc * pUnit) {
 
 
 // 1.14d mac: 001910c5
-BOOL __stdcall IsSoftMonster(D2UnitStrc * pUnit) {
+BOOL __stdcall IsSoftMonster(UNIT * pUnit) {
     if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return 0;
     }
@@ -1931,7 +1931,7 @@ BOOL __stdcall IsSoftMonster(D2UnitStrc * pUnit) {
 // Allocates and zero-initialises a D2UnitDataPlayerStrc (0x16C bytes) for pUnit if not already present. For each of the 3 acts, allocates a quest-bit buffer and a waypoint record. Sets the initial portal flags to the Rogue Encampment default and zeroes the trade tick. Halts if pUnit is null or player data already exists. Calls FIELDTBLS_AllocPlayerData_STUB for cube/recipe table setup.
 // @sourcefile .\UNITS\Units.cpp
 // 1.14d mac: 00191141
-void __stdcall AllocPlayerData(D2UnitStrc * pUnit) {
+void __stdcall AllocPlayerData(UNIT * pUnit) {
     D2BitBufferStrc* pQuestBuf;
     D2WaypointStrc* pWaypoint;
     int iActIdx;
@@ -1968,7 +1968,7 @@ void __stdcall AllocPlayerData(D2UnitStrc * pUnit) {
 
 // @sourcefile .\UNITS\Units.cpp
 // 1.14d mac: 00191256
-void __stdcall FreePlayerData(D2PoolManagerStrc * pMemory, D2UnitStrc * pUnit) {
+void __stdcall FreePlayerData(D2PoolManagerStrc * pMemory, UNIT * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf6b);
       exit(-1);
@@ -1999,7 +1999,7 @@ void __stdcall FreePlayerData(D2PoolManagerStrc * pMemory, D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0019132a
-void __stdcall SetNameInPlayerData(D2UnitStrc * pUnit, char * szName) {
+void __stdcall SetNameInPlayerData(UNIT * pUnit, char * szName) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf97);
       exit(-1);
@@ -2017,7 +2017,7 @@ void __stdcall SetNameInPlayerData(D2UnitStrc * pUnit, char * szName) {
     }
 }
 
-char * __stdcall GetPlayerName(D2UnitStrc * pUnit) {
+char * __stdcall GetPlayerName(UNIT * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfa5);
       exit(-1);
@@ -2035,7 +2035,7 @@ char * __stdcall GetPlayerName(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 00191451
-D2UnitDataPlayerStrc * __stdcall GetPlayerData(D2UnitStrc * pUnit) {
+D2UnitDataPlayerStrc * __stdcall GetPlayerData(UNIT * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfb4);
       exit(-1);
@@ -2049,7 +2049,7 @@ D2UnitDataPlayerStrc * __stdcall GetPlayerData(D2UnitStrc * pUnit) {
     }
 }
 
-void __stdcall SetPlayerPortalFlags(D2UnitStrc * pUnit, int32_t nPortalFlags) {
+void __stdcall SetPlayerPortalFlags(UNIT * pUnit, int32_t nPortalFlags) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfbf);
       exit(-1);
@@ -2065,7 +2065,7 @@ void __stdcall SetPlayerPortalFlags(D2UnitStrc * pUnit, int32_t nPortalFlags) {
 }
 
 // 1.14d mac: 0019151d
-int32_t __stdcall GetPlayerPortalFlags(D2UnitStrc * pUnit) {
+int32_t __stdcall GetPlayerPortalFlags(UNIT * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfc9);
       exit(-1);
@@ -2080,7 +2080,7 @@ int32_t __stdcall GetPlayerPortalFlags(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 00191582
-int32_t __stdcall GetNameOffsetFromObject(D2UnitStrc * pUnit) {
+int32_t __stdcall GetNameOffsetFromObject(UNIT * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfd3);
       exit(-1);
@@ -2093,7 +2093,7 @@ int32_t __stdcall GetNameOffsetFromObject(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 001915cf
-uint8_t __stdcall GetObjectPortalFlags(D2UnitStrc * pUnit) {
+uint8_t __stdcall GetObjectPortalFlags(UNIT * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfe4);
       exit(-1);
@@ -2108,7 +2108,7 @@ uint8_t __stdcall GetObjectPortalFlags(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 00191635
-void __stdcall SetObjectPortalFlags(D2UnitStrc * pUnit, uint8_t nPortalFlag) {
+void __stdcall SetObjectPortalFlags(UNIT * pUnit, uint8_t nPortalFlag) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfef);
       exit(-1);
@@ -2123,7 +2123,7 @@ void __stdcall SetObjectPortalFlags(D2UnitStrc * pUnit, uint8_t nPortalFlag) {
     }
 }
 
-BOOL __stdcall CheckObjectPortalFlag(D2UnitStrc * pUnit, uint8_t nPortalFlag) {
+BOOL __stdcall CheckObjectPortalFlag(UNIT * pUnit, uint8_t nPortalFlag) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xffa);
       exit(-1);
@@ -2138,7 +2138,7 @@ BOOL __stdcall CheckObjectPortalFlag(D2UnitStrc * pUnit, uint8_t nPortalFlag) {
 }
 
 // 1.14d mac: 0019169f
-int32_t __stdcall GetOverlayHeight(D2UnitStrc * pUnit) {
+int32_t __stdcall GetOverlayHeight(UNIT * pUnit) {
     D2MonStats2Txt* pMonStats2Txt;
     int32_t nClassId;
     eD2UnitType eUnitType = NUM_UNITTYPE;
@@ -2173,7 +2173,7 @@ int32_t __stdcall GetOverlayHeight(D2UnitStrc * pUnit) {
 
 // Computes the effective defense rating for a unit. Starts from UNITSTAT_armorclass, adds dex/4, then applies skill_armor_percent and item_armor_percent bonuses. If the unit has the Holy Shield state active and a shield equipped, adds the Holy Shield calc[0] bonus. Applies armor_override_percent on top. Returns total defense; returns at least 0 (negative base is divided, not floored).
 // 1.14d mac: 00191715
-int32_t __stdcall GetDefense(D2UnitStrc * pUnit) {
+int32_t __stdcall GetDefense(UNIT * pUnit) {
     int32_t nSkillArmorPct;
     int32_t nItemArmorPct;
     eD2States eHolyShieldState;
@@ -2191,15 +2191,15 @@ int32_t __stdcall GetDefense(D2UnitStrc * pUnit) {
     if (eHolyShieldState != STATE_none) {
       eD2Skills eSkill;
       pStatListEx = Stats::StatsEx::GetStatsByState(pUnit, STATE_holyshield);
-      if ((D2UnitStrc*)pStatListEx) {
+      if ((UNIT*)pStatListEx) {
         eSkill = Stats::StatsEx::GetBaseStatValue(pStatListEx, UNITSTAT_modifierlist_skill, 0);
         nSkillLvl = Stats::StatsEx::GetBaseStatValue(pStatListEx, UNITSTAT_modifierlist_level, 0);
         if ((int)eSkill > 0 && nSkillLvl > 0) {
           pSkillsTxt = Skills::GetLine(eSkill);
           if (pSkillsTxt) {
             pStatListEx = 0;
-            INVENTORY::Inventory::GetEquippedShield(pUnit->pInventory, (D2UnitStrc**)&pStatListEx);
-            if ((D2UnitStrc*)pStatListEx) {
+            INVENTORY::Inventory::GetEquippedShield(pUnit->pInventory, (UNIT**)&pStatListEx);
+            if ((UNIT*)pStatListEx) {
               nDexBonus += Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[0], eSkill, nSkillLvl);
             }
           }
@@ -2221,7 +2221,7 @@ int32_t __stdcall GetDefense(D2UnitStrc * pUnit) {
 }
 
 
-static int32_t GetToHitFactor(D2UnitStrc * pUnit) {
+static int32_t GetToHitFactor(UNIT * pUnit) {
     if (GetTypeInline(pUnit) != UNIT_PLAYER) {
       return 0;
     }
@@ -2236,7 +2236,7 @@ static int32_t GetToHitFactor(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 00191962
-int32_t __stdcall GetAttackRate(D2UnitStrc * pUnit) {
+int32_t __stdcall GetAttackRate(UNIT * pUnit) {
     if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_PLAYER) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x107f);
       exit(-1);
@@ -2251,7 +2251,7 @@ int32_t __stdcall GetAttackRate(D2UnitStrc * pUnit) {
 
 // Returns 1 if the monster unit is considered to have a shield for block/defense purposes. Hard-codes TRUE for Diablo, DoomKnight, and DiabloClone; FALSE for Wolf. For other monsters, reads the body component slot 7 code, resolves it via MonsterGetComponentOverlay, then looks up the item code: returns 1 if the resolved item's wType is 2 (shield base type). Returns 0 on any lookup failure.
 // 1.14d mac: 00191a17
-BOOL __fastcall HasShield(D2UnitStrc * pUnit) {
+BOOL __fastcall HasShield(UNIT * pUnit) {
     // Static local variables (originally global data)
     static uint32_t gaHasShieldItemCodes[1] = { 0x20686374 }; D2_STATIC_GUARD(gaHasShieldItemCodes, "D2Common::Units::HasShield::gaHasShieldItemCodes");
     static unsigned int gnHasShieldItemCodeCount = 0x1; D2_STATIC_GUARD(gnHasShieldItemCodeCount, "D2Common::Units::HasShield::gnHasShieldItemCodeCount");
@@ -2288,7 +2288,7 @@ BOOL __fastcall HasShield(D2UnitStrc * pUnit) {
 }
 
 // Returns the effective block chance (0–75, capped at 0x4B) for a unit. For players: requires a shield equipped; sums UNITSTAT_toblock with the class BlockFactor from CharStats.txt; in Expansion mode applies the dex/level scaling formula ((dex-15)*toblock)/(level*2). For monsters: uses UNITSTAT_toblock if the monster has NoShldBlock set or HasShield returns true. Returns 0 for all other unit types.
-int32_t __stdcall GetBlockRate(D2UnitStrc * pUnit, BOOL bExpansion) {
+int32_t __stdcall GetBlockRate(UNIT * pUnit, BOOL bExpansion) {
     int nToBlock = 0;
     D2MonStatsTxt* pMonStats;
     int nClassId;
@@ -2340,7 +2340,7 @@ int32_t __stdcall GetBlockRate(D2UnitStrc * pUnit, BOOL bExpansion) {
 }
 
 // 1.14d mac: 00191e14
-D2UnitStrc * __stdcall GetEquippedWeapon(D2UnitStrc * pUnit) {
+UNIT * __stdcall GetEquippedWeapon(UNIT * pUnit) {
     int32_t nBodyLoc;
     BOOL bSwitch;
     if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_MONSTER) {
@@ -2353,17 +2353,17 @@ D2UnitStrc * __stdcall GetEquippedWeapon(D2UnitStrc * pUnit) {
     }
 
     BOOL bHasWeapon = INVENTORY::Inventory::GetEquippedWeaponInfo(pInventory, &pUnit, &nBodyLoc, &bSwitch);
-    return bHasWeapon ? (D2UnitStrc*)pUnit : nullptr;
+    return bHasWeapon ? (UNIT*)pUnit : nullptr;
 }
 
-int32_t __stdcall GetMeleeRange(D2UnitStrc * pUnit) {
+int32_t __stdcall GetMeleeRange(UNIT * pUnit) {
     bool bHasWeapon;
     uint8_t nRangeAdder;
     D2MonStats2Txt* pMonStats2;
     BOOL bEquippedWeapon;
     int32_t nBodyLoc;
     BOOL bWeaponSwitch;
-    D2UnitStrc* pOwner = pUnit;
+    UNIT* pOwner = pUnit;
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x11be);
       exit(-1);
@@ -2463,7 +2463,7 @@ static BOOL __stdcall TestCollision(int32_t nX1, int32_t nY1, int32_t nSize1, in
 }
 
 // 1.14d mac: 00191f80
-BOOL __stdcall TestCollisionByCoordinates(D2UnitStrc * pUnit, int32_t nX, int32_t nY, int32_t eCollisionFlag) {
+BOOL __stdcall TestCollisionByCoordinates(UNIT * pUnit, int32_t nX, int32_t nY, int32_t eCollisionFlag) {
     int32_t x;
     int32_t y;
     if (!pUnit) {
@@ -2499,7 +2499,7 @@ BOOL __stdcall TestCollisionByCoordinates(D2UnitStrc * pUnit, int32_t nX, int32_
 }
 
 // 1.14d mac: 0019211f
-BOOL __stdcall TestCollisionWithUnit(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t eCollisionFlag) {
+BOOL __stdcall TestCollisionWithUnit(UNIT * pUnit, UNIT * pUnit2, int32_t eCollisionFlag) {
     int32_t nX;
     int32_t nY;
     int32_t nSize2;
@@ -2535,7 +2535,7 @@ BOOL __stdcall TestCollisionWithUnit(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, in
 
 // Tests whether two units collide, temporarily suppressing each unit's own collision contribution if its collision type matches the provided eCollisionFlag. Fetches dynamic-path positions for both units, calls RemoveUnitCollision on each flagged unit, invokes TestCollision with their sizes, then restores collision via AddUnitCollision. Returns FALSE if either unit is null or has no room.
 // 1.14d mac: 0019228f
-BOOL __stdcall TestCollisionBetweenInteractingUnits(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t eCollisionFlag) {
+BOOL __stdcall TestCollisionBetweenInteractingUnits(UNIT * pUnit, UNIT * pUnit2, int32_t eCollisionFlag) {
     if (!pUnit || !pUnit2) {
       return 0;
     }
@@ -2573,7 +2573,7 @@ BOOL __stdcall TestCollisionBetweenInteractingUnits(D2UnitStrc * pUnit, D2UnitSt
 
 
 // 1.14d mac: 0019242c
-BOOL __stdcall IsInMeleeRange(D2UnitStrc * pUnit, D2UnitStrc * pTarget, int32_t nAttackerExtendRange) {
+BOOL __stdcall IsInMeleeRange(UNIT * pUnit, UNIT * pTarget, int32_t nAttackerExtendRange) {
     if (!pTarget || !pUnit) {
       return 0;
     }
@@ -2609,7 +2609,7 @@ BOOL __stdcall IsInMeleeRange(D2UnitStrc * pUnit, D2UnitStrc * pTarget, int32_t 
 
 // Returns TRUE if the unit is currently in a movement animation mode. For players, checks GetAnimOrSeqMode result: modes 2, 3, or 6. For monsters, checks for Walk or Skill3 mode, plus special-cases base ID 0x6E (Oblivion Knight with Decrepify walk). Returns FALSE for missiles (halts) and all other types.
 // 1.14d mac: 0019252b
-BOOL __stdcall IsInMovingMode(D2UnitStrc * pUnit) {
+BOOL __stdcall IsInMovingMode(UNIT * pUnit) {
     uint32_t nAnimMode;
     int32_t nLine;
     if (!pUnit) {
@@ -2655,14 +2655,14 @@ BOOL __stdcall IsInMovingMode(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0019261a
-BOOL __stdcall IsInMovingModeEx(D2UnitStrc * pUnit) {
+BOOL __stdcall IsInMovingModeEx(UNIT * pUnit) {
     BOOL bMoving = IsInMovingMode(pUnit);
     return (uint32_t)(bMoving != 0);
 }
 
 // 1.14d mac: 00192703
-uint32_t __stdcall GetHealingCost(D2UnitStrc * nMpDeficit) {
-    D2UnitStrc* pUnit = nMpDeficit;
+uint32_t __stdcall GetHealingCost(UNIT * nMpDeficit) {
+    UNIT* pUnit = nMpDeficit;
     uint32_t nMaxHp = Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
     uint32_t nMaxMp = Stats::StatsEx::GetMaxManaFromUnit(pUnit);
     uint32_t nHp = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
@@ -2684,19 +2684,19 @@ uint32_t __stdcall GetHealingCost(D2UnitStrc * nMpDeficit) {
 }
 
 // 1.14d mac: 001927a7
-int32_t __stdcall GetInventoryGoldLimit(D2UnitStrc * pUnit) {
+int32_t __stdcall GetInventoryGoldLimit(UNIT * pUnit) {
     int32_t nLevel = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
     return nLevel * 10000;
 }
 
-void __stdcall Unknown7(D2UnitStrc * pUnit, int32_t nUnused) {
+void __stdcall Unknown7(UNIT * pUnit, int32_t nUnused) {
 
 }
 
 
 // @sourcefile .\UNITS\Units.cpp
 // 1.14d mac: 00192892
-void __stdcall InitRightSkill(D2UnitStrc * pUnit) {
+void __stdcall InitRightSkill(UNIT * pUnit) {
     if (GetTypeInline(pUnit) != UNIT_PLAYER) {
       return;
     }
@@ -2713,7 +2713,7 @@ void __stdcall InitRightSkill(D2UnitStrc * pUnit) {
 }
 
 
-static inline D2UnitDataPlayerStrc * GetPlayerDataInline(D2UnitStrc * pUnit) {
+static inline D2UnitDataPlayerStrc * GetPlayerDataInline(UNIT * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER) {
         return pUnit->pUnitData.pUnitDataPlayer;
     }
@@ -2722,7 +2722,7 @@ static inline D2UnitDataPlayerStrc * GetPlayerDataInline(D2UnitStrc * pUnit) {
 
 // @sourcefile .\UNITS\Units.cpp
 // 1.14d mac: 00192914
-void __stdcall InitLeftSkill(D2UnitStrc * pUnit) {
+void __stdcall InitLeftSkill(UNIT * pUnit) {
     int32_t nOwnerGUID;
     if (GetTypeInline(pUnit) != UNIT_PLAYER) {
       return;
@@ -2743,7 +2743,7 @@ void __stdcall InitLeftSkill(D2UnitStrc * pUnit) {
 
 // @sourcefile .\UNITS\Units.cpp
 // 1.14d mac: 00192996
-void __stdcall InitSwitchRightSkill(D2UnitStrc * pUnit) {
+void __stdcall InitSwitchRightSkill(UNIT * pUnit) {
     if (GetTypeInline(pUnit) != UNIT_PLAYER) {
       return;
     }
@@ -2761,7 +2761,7 @@ void __stdcall InitSwitchRightSkill(D2UnitStrc * pUnit) {
 
 // @sourcefile .\UNITS\Units.cpp
 // 1.14d mac: 00192a32
-void __stdcall InitSwitchLeftSkill(D2UnitStrc * pUnit) {
+void __stdcall InitSwitchLeftSkill(UNIT * pUnit) {
     if (GetTypeInline(pUnit) != UNIT_PLAYER) {
       return;
     }
@@ -2778,7 +2778,7 @@ void __stdcall InitSwitchLeftSkill(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 00192ace
-void __stdcall GetRightSkillData(D2UnitStrc * pUnit, eD2Skills * pRightSkillId, int * pRightSkillOwnerGUID) {
+void __stdcall GetRightSkillData(UNIT * pUnit, eD2Skills * pRightSkillId, int * pRightSkillOwnerGUID) {
     if (GetTypeInline(pUnit) != UNIT_PLAYER) {
       *pRightSkillId = SKILL_Attack;
       *pRightSkillOwnerGUID = -1;
@@ -2796,7 +2796,7 @@ void __stdcall GetRightSkillData(D2UnitStrc * pUnit, eD2Skills * pRightSkillId, 
 }
 
 // 1.14d mac: 00192b3b
-void __stdcall GetLeftSkillData(D2UnitStrc * pUnit, eD2Skills * pLeftSkillId, int * pLeftSkillOwnerGUID) {
+void __stdcall GetLeftSkillData(UNIT * pUnit, eD2Skills * pLeftSkillId, int * pLeftSkillOwnerGUID) {
     if (GetTypeInline(pUnit) != UNIT_PLAYER) {
       *pLeftSkillId = SKILL_Attack;
       *pLeftSkillOwnerGUID = -1;
@@ -2814,7 +2814,7 @@ void __stdcall GetLeftSkillData(D2UnitStrc * pUnit, eD2Skills * pLeftSkillId, in
 }
 
 // 1.14d mac: 00192ba8
-void __stdcall GetSwitchRightSkillDataResetRightSkill(D2UnitStrc * pUnit, eD2Skills * pShiftRightSkillId, int * pShiftRightSkillOwnerGUID) {
+void __stdcall GetSwitchRightSkillDataResetRightSkill(UNIT * pUnit, eD2Skills * pShiftRightSkillId, int * pShiftRightSkillOwnerGUID) {
     if (GetTypeInline(pUnit) != UNIT_PLAYER) {
       *pShiftRightSkillId = SKILL_Attack;
       *pShiftRightSkillOwnerGUID = -1;
@@ -2836,7 +2836,7 @@ void __stdcall GetSwitchRightSkillDataResetRightSkill(D2UnitStrc * pUnit, eD2Ski
 }
 
 // 1.14d mac: 00192c44
-void __stdcall GetSwitchLeftSkillDataResetLeftSkill(D2UnitStrc * pUnit, eD2Skills * pShiftLeftSkillId, int * pShiftLeftSkillOwnerGUID) {
+void __stdcall GetSwitchLeftSkillDataResetLeftSkill(UNIT * pUnit, eD2Skills * pShiftLeftSkillId, int * pShiftLeftSkillOwnerGUID) {
     if (GetTypeInline(pUnit) != UNIT_PLAYER) {
       *pShiftLeftSkillId = SKILL_Attack;
       *pShiftLeftSkillOwnerGUID = -1;
@@ -2858,7 +2858,7 @@ void __stdcall GetSwitchLeftSkillDataResetLeftSkill(D2UnitStrc * pUnit, eD2Skill
 }
 
 // 1.14d mac: 00192ce0
-void __stdcall GetShiftLeftSkillData(D2UnitStrc * pUnit, eD2Skills * pShiftLeftSkillId, int * pShiftLeftSkillOwnerGUID) {
+void __stdcall GetShiftLeftSkillData(UNIT * pUnit, eD2Skills * pShiftLeftSkillId, int * pShiftLeftSkillOwnerGUID) {
     if (GetTypeInline(pUnit) != UNIT_PLAYER) {
       *pShiftLeftSkillId = SKILL_Attack;
       *pShiftLeftSkillOwnerGUID = -1;
@@ -2876,7 +2876,7 @@ void __stdcall GetShiftLeftSkillData(D2UnitStrc * pUnit, eD2Skills * pShiftLeftS
 }
 
 // 1.14d mac: 00192d53
-void __stdcall GetShiftRightSkillData(D2UnitStrc * pUnit, eD2Skills * pShiftRightSkillId, int * pShiftRightSkillOwnerGUID) {
+void __stdcall GetShiftRightSkillData(UNIT * pUnit, eD2Skills * pShiftRightSkillId, int * pShiftRightSkillOwnerGUID) {
     if (GetTypeInline(pUnit) != UNIT_PLAYER) {
       *pShiftRightSkillId = SKILL_Attack;
       *pShiftRightSkillOwnerGUID = -1;
@@ -2894,7 +2894,7 @@ void __stdcall GetShiftRightSkillData(D2UnitStrc * pUnit, eD2Skills * pShiftRigh
 }
 
 // 1.14d mac: 00192dc6
-void __stdcall SetShiftLeftSkillData(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nShiftLeftSkillOwnerGUID) {
+void __stdcall SetShiftLeftSkillData(UNIT * pUnit, eD2Skills eSkill, int32_t nShiftLeftSkillOwnerGUID) {
     if (GetTypeInline(pUnit) != UNIT_PLAYER) {
       return;
     }
@@ -2910,7 +2910,7 @@ void __stdcall SetShiftLeftSkillData(D2UnitStrc * pUnit, eD2Skills eSkill, int32
 }
 
 // 1.14d mac: 00192e28
-void __stdcall SetShiftRightSkillData(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nShiftRightSkillOwnerGUID) {
+void __stdcall SetShiftRightSkillData(UNIT * pUnit, eD2Skills eSkill, int32_t nShiftRightSkillOwnerGUID) {
     if (GetTypeInline(pUnit) != UNIT_PLAYER) {
       return;
     }
@@ -2926,7 +2926,7 @@ void __stdcall SetShiftRightSkillData(D2UnitStrc * pUnit, eD2Skills eSkill, int3
 }
 
 // 1.14d mac: 00192e8a
-void __stdcall SetWeaponGUID(D2UnitStrc * pUnit, D2UnitStrc * pWeapon) {
+void __stdcall SetWeaponGUID(UNIT * pUnit, UNIT * pWeapon) {
     if (GetTypeInline(pUnit) != UNIT_PLAYER) {
       return;
     }
@@ -2951,7 +2951,7 @@ void __stdcall SetWeaponGUID(D2UnitStrc * pUnit, D2UnitStrc * pWeapon) {
 }
 
 // 1.14d mac: 00192f1a
-int32_t __stdcall GetWeaponGUID(D2UnitStrc * pUnit) {
+int32_t __stdcall GetWeaponGUID(UNIT * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfb4);
       exit(-1);
@@ -2969,7 +2969,7 @@ int32_t __stdcall GetWeaponGUID(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 00192f65
-uint32_t __stdcall GetStashGoldLimit(D2UnitStrc * pUnit) {
+uint32_t __stdcall GetStashGoldLimit(UNIT * pUnit) {
     return 2500000;
 }
 
@@ -2992,7 +2992,7 @@ BOOL __fastcall CanSwitchAI(int32_t nMonsterId) {
 }
 
 // 1.14d mac: 0019300a
-void __fastcall SetTimerArg(D2UnitStrc * pUnit, D2TimerArgStrc * pTimerArg) {
+void __fastcall SetTimerArg(UNIT * pUnit, D2TimerArgStrc * pTimerArg) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x150b);
       exit(-1);
@@ -3002,7 +3002,7 @@ void __fastcall SetTimerArg(D2UnitStrc * pUnit, D2TimerArgStrc * pTimerArg) {
 }
 
 // 1.14d mac: 0019304d
-D2TimerArgStrc * __fastcall GetTimerArg(D2UnitStrc * pUnit) {
+D2TimerArgStrc * __fastcall GetTimerArg(UNIT * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1513);
       exit(-1);
@@ -3013,7 +3013,7 @@ D2TimerArgStrc * __fastcall GetTimerArg(D2UnitStrc * pUnit) {
 
 // @sourcefile .\UNITS\Units.cpp
 // 1.14d mac: 0019308b
-void __stdcall AllocStaticPath(D2UnitStrc * pUnit) {
+void __stdcall AllocStaticPath(UNIT * pUnit) {
     if (pUnit->pPath.pStaticPath) {
       return;
     }
@@ -3025,7 +3025,7 @@ void __stdcall AllocStaticPath(D2UnitStrc * pUnit) {
 
 // @sourcefile .\UNITS\Units.cpp
 // 1.14d mac: 001930e7
-void __stdcall FreeStaticPath(D2UnitStrc * pUnit) {
+void __stdcall FreeStaticPath(UNIT * pUnit) {
     if (!pUnit->pPath.pStaticPath) {
       return;
     }
@@ -3034,7 +3034,7 @@ void __stdcall FreeStaticPath(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 001906f3
-BOOL __stdcall CanDualWield(D2UnitStrc * pUnit) {
+BOOL __stdcall CanDualWield(UNIT * pUnit) {
     eD2UnitType eUnitType;
     int32_t nClassId;
     if (!pUnit) {
@@ -3070,7 +3070,7 @@ BOOL __stdcall CanDualWield(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0019312b
-BOOL __stdcall IsCorpseUseable(D2UnitStrc * pUnit) {
+BOOL __stdcall IsCorpseUseable(UNIT * pUnit) {
     int _bHasPassiveState;
     bool bHasPassiveState;
     if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_MONSTER) {
@@ -3097,7 +3097,7 @@ BOOL __stdcall IsCorpseUseable(D2UnitStrc * pUnit) {
 
 // Returns TRUE if pUnit is close enough to interact with object pObject. pObject must be UNIT_OBJECT or returns FALSE. Returns TRUE immediately if distance is 0. Otherwise compares both units' world positions (static or dynamic path), centering the object by its X/Y size, and tests against a +/-1 or +/-2 tile bounding box depending on whether the object has a positive footprint and on the unit's own X size. Pure geometric range check; no side effects.
 // 1.14d mac: 001931c8
-BOOL __stdcall IsObjectInInteractRange(D2UnitStrc * pUnit, D2UnitStrc * pObject) {
+BOOL __stdcall IsObjectInInteractRange(UNIT * pUnit, UNIT * pObject) {
     int32_t nUnitX = 0;
     int32_t nUnitY = 0;
     int32_t nObjectX = 0;
@@ -3144,7 +3144,7 @@ BOOL __stdcall IsObjectInInteractRange(D2UnitStrc * pUnit, D2UnitStrc * pObject)
 }
 
 // 1.14d mac: 0018f0f4 D2Common::Units::Units::RemoveCollisionVector
-void __stdcall RemoveCollisionVector(D2UnitStrc * pUnit) {
+void __stdcall RemoveCollisionVector(UNIT * pUnit) {
     int32_t nY;
     int32_t nX;
     eD2UnitType eUnitType = UnitGetType(pUnit);
@@ -3171,7 +3171,7 @@ void __stdcall RemoveCollisionVector(D2UnitStrc * pUnit) {
 
 // Returns the current facing direction (0–15) for a unit based on its path. For objects/portals uses the static path position; for units with a dynamic path, compares current XY to the next-step waypoint (SP1). If both X and Y match (unit is at its next waypoint), falls back to DynamicPath::UpdateDirection. Otherwise calls GetDirectionToCoords toward the next SP1 position.
 // 1.14d mac: 00190b84
-uint8_t __stdcall PathGetCurrentDirection(D2UnitStrc * pUnit) {
+uint8_t __stdcall PathGetCurrentDirection(UNIT * pUnit) {
     uint32_t nCurPos;
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe83);
@@ -3213,8 +3213,8 @@ uint8_t __stdcall PathGetCurrentDirection(D2UnitStrc * pUnit) {
 
 // Returns the active weapon unit for a dual-wield-capable player, taking the current skill's weapsel field into account. weapsel 1=right hand, 2=skill-flag-driven left/right selection, 3=animation-frame-driven slot, 4=no weapon. Falls back to the default equipped weapon when the unit cannot dual-wield or the skill txt is missing. Returns NULL if no valid non-broken weapon is found.
 // 1.14d mac: 00191c27
-D2UnitStrc * __stdcall GetWeaponBySkill(D2UnitStrc * pUnit, int32_t bCheckHand) {
-    D2UnitStrc* pEquippedWeapon;
+UNIT * __stdcall GetWeaponBySkill(UNIT * pUnit, int32_t bCheckHand) {
+    UNIT* pEquippedWeapon;
     int32_t eEquipBodyLoc;
     BOOL bIsDualWieldSlot;
     D2InventoryStrc* pInventory = pUnit->pInventory;
@@ -3234,7 +3234,7 @@ D2UnitStrc * __stdcall GetWeaponBySkill(D2UnitStrc * pUnit, int32_t bCheckHand) 
         return pEquippedWeapon;
       }
 
-      D2UnitStrc* pSelectedWeapon = nullptr;
+      UNIT* pSelectedWeapon = nullptr;
       switch (pSkillsTxt->weapsel) {
         case 1:
           pSelectedWeapon = INVENTORY::Inventory::FindWornItemByType(pInventory, 6);
@@ -3243,7 +3243,7 @@ D2UnitStrc * __stdcall GetWeaponBySkill(D2UnitStrc * pUnit, int32_t bCheckHand) 
         case 2: {
           int32_t nSkillFlags = Skills::GetFlags(pSkill) & 0x2000;
           pSelectedWeapon = INVENTORY::Inventory::FindWornItemByType(pInventory, 5);
-          D2UnitStrc* pOtherWeapon = INVENTORY::Inventory::FindWornItemByType(pInventory, 6);
+          UNIT* pOtherWeapon = INVENTORY::Inventory::FindWornItemByType(pInventory, 6);
           if (!pSelectedWeapon || !ITEMS::Items::ITEMSIsA(pSelectedWeapon, ITEMTYPE_Weapon) || pOtherWeapon && ITEMS::Items::ITEMSIsA(pOtherWeapon, ITEMTYPE_Weapon) && nSkillFlags) {
             pSelectedWeapon = pOtherWeapon;
           }
@@ -3291,7 +3291,7 @@ D2UnitStrc * __stdcall GetWeaponBySkill(D2UnitStrc * pUnit, int32_t bCheckHand) 
 // Returns the weapon animation-class field used to drive a player unit's attack/cast animation selection. Resolves the unit's effective type/class/anim-mode through GetStateTransformGfx (handling shape-shift transforms). Only meaningful for players in Attack1/Attack2 or (when dual-wield capable) Skill3/Skill4 modes: fetches the relevant weapon via GetWeaponBySkill, reads its weapon anim class (GetWeaponAnimClass), and indexes gdwUnitStrucFieldMask by (transformed-class * 7 + animclass) to return the field mask/value. Returns 0 for non-players or other modes. pUnit = the unit being animated.
 // @sourcefile .\UNITS\Units.cpp
 // 1.14d mac: 0018f770
-uint32_t __stdcall GetFrameBonus(D2UnitStrc * pUnit) {
+uint32_t __stdcall GetFrameBonus(UNIT * pUnit) {
     // Static local variables (originally global data)
     static uint32_t gaClassWeaponFrameBonus[98] = {
     0x1,
@@ -3404,7 +3404,7 @@ uint32_t __stdcall GetFrameBonus(D2UnitStrc * pUnit) {
     switch (nAnimMode) {
       case eD2PlayerAnimMode_ns::Attack1:
       case eD2PlayerAnimMode_ns::Attack2: {
-        D2UnitStrc* pWeapon = GetWeaponBySkill(pUnit, 1);
+        UNIT* pWeapon = GetWeaponBySkill(pUnit, 1);
         uint16_t wAnimClass = 0;
         if (pWeapon) {
           wAnimClass = ITEMS::Items::GetWeaponAnimClass(pWeapon);
@@ -3414,7 +3414,7 @@ uint32_t __stdcall GetFrameBonus(D2UnitStrc * pUnit) {
       case eD2PlayerAnimMode_ns::Skill3:
       case eD2PlayerAnimMode_ns::Skill4:
         if (CanDualWield(pUnit)) {
-          D2UnitStrc* pWeapon = GetWeaponBySkill(pUnit, 1);
+          UNIT* pWeapon = GetWeaponBySkill(pUnit, 1);
           uint16_t wAnimClass = 0;
           if (pWeapon) {
             wAnimClass = ITEMS::Items::GetWeaponAnimClass(pWeapon);
@@ -3427,8 +3427,8 @@ uint32_t __stdcall GetFrameBonus(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 00192638
-uint32_t __fastcall GetHitClassForPlayerOrMonster(D2UnitStrc * pUnit) {
-    D2UnitStrc* pWeapon;
+uint32_t __fastcall GetHitClassForPlayerOrMonster(UNIT * pUnit) {
+    UNIT* pWeapon;
     if (!pUnit) {
       return 0;
     }
@@ -3455,8 +3455,8 @@ uint32_t __fastcall GetHitClassForPlayerOrMonster(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 001926d2
-uint32_t __fastcall GetWeaponClass(D2UnitStrc * pUnit) {
-    D2UnitStrc* pWeapon = GetWeaponBySkill(pUnit, 1);
+uint32_t __fastcall GetWeaponClass(UNIT * pUnit) {
+    UNIT* pWeapon = GetWeaponBySkill(pUnit, 1);
     if (pWeapon) {
       uint16_t wWeaponClass;
       wWeaponClass = ITEMS::Items::GetWeaponAnimClass(pWeapon);
@@ -3468,15 +3468,15 @@ uint32_t __fastcall GetWeaponClass(D2UnitStrc * pUnit) {
 
 // Activates/deactivates item stat lists for dual-wield players based on the skill currently being cast. Calls GetWeaponBySkill to determine the active weapon, compares it to the equipped weapon, and calls SetItemStatActive to mark the correct weapon's stat list active (1) and the other inactive (0). No-ops if the unit cannot dual-wield.
 // 1.14d mac: 0019061f
-void __stdcall UpdateDualWieldStats(D2UnitStrc * pUnit, int32_t bCheckHand) {
-    D2UnitStrc* pPrimaryWeapon;
+void __stdcall UpdateDualWieldStats(UNIT * pUnit, int32_t bCheckHand) {
+    UNIT* pPrimaryWeapon;
     BOOL bCanDualWield = CanDualWield(pUnit);
     if (!bCanDualWield) {
       return;
     }
 
-    D2UnitStrc* pActiveWeapon = GetWeaponBySkill(pUnit, bCheckHand);
-    D2UnitStrc* pEquippedWeapon = INVENTORY::Inventory::GetEquipedWeapon(pUnit->pInventory);
+    UNIT* pActiveWeapon = GetWeaponBySkill(pUnit, bCheckHand);
+    UNIT* pEquippedWeapon = INVENTORY::Inventory::GetEquipedWeapon(pUnit->pInventory);
     if (!pActiveWeapon) {
       if (pEquippedWeapon) {
         pActiveWeapon = Stats::StatsEx::SeverItemGetOwner(pEquippedWeapon, nullptr);
@@ -3516,13 +3516,13 @@ void __stdcall UpdateDualWieldStats(D2UnitStrc * pUnit, int32_t bCheckHand) {
 
 // Returns the visual component index for an item equipped on a unit. For arm-slot items (L_ARM/R_ARM), checks both arm slots for non-broken items; if both slots are occupied with one-handed weapons and the unit can dual-wield, returns component 6 for the secondary weapon. Falls back to GetItemsTxtComponent for the default component from ItemsTxt.
 // 1.14d mac: 001927d3
-uint8_t __stdcall GetItemComponent(D2UnitStrc * pUnit, D2UnitStrc * pItem) {
-    D2UnitStrc* pLeftArmItem;
+uint8_t __stdcall GetItemComponent(UNIT * pUnit, UNIT * pItem) {
+    UNIT* pLeftArmItem;
     BOOL bNotBroken;
     D2InventoryStrc* pInventory;
     int32_t eBodyLoc = ITEMS::Items::GetBodyLocation(pItem);
     if (eBodyLoc == BODYLOC_L_ARM || eBodyLoc == BODYLOC_R_ARM) {
-      D2UnitStrc* pRightArmItem;
+      UNIT* pRightArmItem;
       pInventory = pUnit->pInventory;
       pRightArmItem = INVENTORY::Inventory::GetItemByGridOffset(pInventory, 4);
       bNotBroken = ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pRightArmItem);
@@ -3557,7 +3557,7 @@ uint8_t __stdcall GetItemComponent(D2UnitStrc * pUnit, D2UnitStrc * pItem) {
 }
 
 // Advances pUnit's animation by one tick. Clears nActionFrame, then if not in sequence mode: increments nGfxCurrentFrame by nAnimSpeed, wraps on reaching nFrameCount (looping through GetWeaponAnimClass offsets), and scans the AnimData hash table for action-frame markers (values 1-4) crossed during the advance. In sequence mode: advances nSeqFrame by nSeqAnimSpeed with wrap, decrements nFrameCount, calls UpdateSequenceMode and sets UNITFLAG_SQGFXCHANGE if the sequence mode changed.
-void __stdcall AdvanceAnimFrame(D2UnitStrc * pUnit) {
+void __stdcall AdvanceAnimFrame(UNIT * pUnit) {
     int nPrevFrame;
     uint32_t nSeqMode;
     pUnit->nActionFrame = 0;
@@ -3682,7 +3682,7 @@ static inline BOOL IsKnockbackMode(eD2UnitType eUnitType, int32_t nAnimMode) {
 // Recomputes a unit's animation speed (nAnimSpeed / nSeqAnimSpeed) and movement velocities for its current anim mode. Resolves the effective composite anim-mode/class via GetStateTransformGfx + SetAnimData, then branches per mode: sequence-transition uses FRW-diminished rate; Block/TownWalk applies FBR (+holy shield bonus); GetHit/Run apply FHR; KnockBack/Skill1 use fixed frame time + 0x1000 velocity; walk modes scale base walk velocity by velocitypercent and set dynamic-path velocities; attack modes combine attackrate, dual-wield averaging of both weapon attackrates, sequence penalty, and CalcAttackFrames. All speeds clamped to [.. ,0x7FFF]. Pure recompute on pUnit fields; szFile/nLine are caller source-location for sub-calls. No-op if pUnit null or eUnitType>4 / ==missile.
 // @sourcefile .\UNITS\Units.cpp
 // 1.14d mac: 0018f95b
-void __stdcall UpdateAnimSpeed(D2UnitStrc * pUnit, char * szFile, int32_t nLine) {
+void __stdcall UpdateAnimSpeed(UNIT * pUnit, char * szFile, int32_t nLine) {
     if (!pUnit) {
       return;
     }
@@ -3755,12 +3755,12 @@ void __stdcall UpdateAnimSpeed(D2UnitStrc * pUnit, char * szFile, int32_t nLine)
       int32_t nRate = nFasterAttackRate + Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_attackrate, 0);
       if (CanDualWield(pUnit)) {
         D2InventoryStrc* pInventory = pUnit->pInventory;
-        D2UnitStrc* pRightHandItem = INVENTORY::Inventory::GetItemByGridOffset(pInventory, 4);
+        UNIT* pRightHandItem = INVENTORY::Inventory::GetItemByGridOffset(pInventory, 4);
         if (!ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pRightHandItem)) {
           pRightHandItem = nullptr;
         }
 
-        D2UnitStrc* pLeftHandItem = INVENTORY::Inventory::GetItemByGridOffset(pInventory, 5);
+        UNIT* pLeftHandItem = INVENTORY::Inventory::GetItemByGridOffset(pInventory, 5);
         if (!ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pLeftHandItem)) {
           pLeftHandItem = nullptr;
         }
@@ -3813,7 +3813,7 @@ void __stdcall UpdateAnimSpeed(D2UnitStrc * pUnit, char * szFile, int32_t nLine)
 // Initializes a unit's animation playback state when its eAnimMode changes. Resets action frame, computes the weapon anim class into the high byte of nGfxCurrentFrame, applies state-transform gfx overrides (GetStateTransformGfx), then branches by eUnitType: PLAYER/MONSTER set up the sequence (InitializeSequence for the special death/sequence mode, else clear pAnimSeq and derive nFrameCount from the anim-data hash table) and recompute anim speed (UpdateAnimSpeed); OBJECT reads FrameCnt/FrameDelta/Start from Objects.txt and randomizes speed unless Sync; MISSILE derives anim speed from Missiles.txt animrate (fixed-point) and frame count from AnimLen; ITEM sets fixed speeds/frame counts for drop/ground modes. Halts via ERROR_UnrecoverableInternalError on null unit or bad object mode. Returns 1 normally.
 // @sourcefile .\UNITS\Units.cpp
 // 1.14d mac: 0018f4a4
-BOOL __stdcall InitAnimMode(D2UnitStrc * pUnitArg) {
+BOOL __stdcall InitAnimMode(UNIT * pUnitArg) {
     if (!pUnitArg) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x951);
       exit(-1);
@@ -3915,7 +3915,7 @@ BOOL __stdcall InitAnimMode(D2UnitStrc * pUnitArg) {
 
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
 // 1.14d mac: 0019007b
-int32_t __stdcall ChangeAnimMode(D2UnitStrc * pUnit, int32_t nMode) {
+int32_t __stdcall ChangeAnimMode(UNIT * pUnit, int32_t nMode) {
     if (pUnit && UnitGetType(pUnit) != UNIT_ROOMTILE) {
       if (UnitGetMode(pUnit) != nMode) {
         Unit::RoomLinkUnitToUpdateList(pUnit);

@@ -18,7 +18,7 @@
         "StoreLastSkillHit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t"
       ],

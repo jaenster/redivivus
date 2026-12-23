@@ -18,18 +18,18 @@
 struct D2CorpseStrc;
 struct D2InventoryToBeUpdatedStrc;
 struct D2PoolManagerStrc;
-struct D2UnitStrc;
+struct UNIT;
 
 // Data types
 #ifndef D2_DEFINED_D2InventoryGridInfoStrc
 #define D2_DEFINED_D2InventoryGridInfoStrc
 struct D2InventoryGridInfoStrc {
-    /* 0x00 */ struct D2UnitStrc * pFirstItem; // First item in this grid page
-    /* 0x04 */ struct D2UnitStrc * pLastItem; // Last item in this grid page
+    /* 0x00 */ struct UNIT * pFirstItem; // First item in this grid page
+    /* 0x04 */ struct UNIT * pLastItem; // Last item in this grid page
     /* 0x08 */ uint8_t bWidth;
     /* 0x09 */ uint8_t bHeight;
     /* 0x0A */ short nPad;
-    /* 0x0C */ struct D2UnitStrc * * pGridCells; // Width*Height flat array of struct D2UnitStrc* cells (one per grid square), indexed [bWidth*y + x]
+    /* 0x0C */ struct UNIT * * pGridCells; // Width*Height flat array of struct UNIT* cells (one per grid square), indexed [bWidth*y + x]
 };
 
 #endif // D2_DEFINED_D2InventoryGridInfoStrc
@@ -38,13 +38,13 @@ struct D2InventoryGridInfoStrc {
 struct D2InventoryStrc {
     /* 0x00 */ int nSignatureMagic; // Always 0x01020304
     /* 0x04 */ struct D2PoolManagerStrc * pMemory;
-    /* 0x08 */ struct D2UnitStrc * pOwner;
-    /* 0x0C */ struct D2UnitStrc * pFirstItem;
-    /* 0x10 */ struct D2UnitStrc * pLastItem;
+    /* 0x08 */ struct UNIT * pOwner;
+    /* 0x0C */ struct UNIT * pFirstItem;
+    /* 0x10 */ struct UNIT * pLastItem;
     /* 0x14 */ struct D2InventoryGridInfoStrc * pGrids; // Array of grid info entries
     /* 0x18 */ int nGridCount;
     /* 0x1C */ int dwPrimaryWeaponGUID;
-    /* 0x20 */ struct D2UnitStrc * pCursorItem; // Item held on cursor
+    /* 0x20 */ struct UNIT * pCursorItem; // Item held on cursor
     /* 0x24 */ int nOwnerGUID;
     /* 0x28 */ int nItemCount;
     /* 0x2C */ struct D2InventoryToBeUpdatedStrc * pUpdates; // Linked list of pending updates

@@ -23,14 +23,14 @@ struct Cast {
     uint32_t nMode;
 };
 
-Cast After(D2UnitStrc * pMon) {
+Cast After(UNIT * pMon) {
     Cast t;
     t.nSkill = Mode(pMon) >= kModeAttack1 && Mode(pMon) <= kModeSkill4 ? CastSkill(pMon) : -1;
     t.nMode = Mode(pMon);
     return t;
 }
 
-void Reset(::SGAMEDATA * pGame, D2UnitStrc * pMon, uint32_t nSeed) {
+void Reset(::SGAMEDATA * pGame, UNIT * pMon, uint32_t nSeed) {
     ToNeutral(pGame, pMon);
     D2Common::Units::SetCurrentSkill(pMon, nullptr);
     SetSeed(pMon, nSeed);
@@ -43,7 +43,7 @@ TEST_CASE("ai4 succubus: in range it curses a player whose life beats its mana, 
     UnitScope tScope;
     Field f(1, "ai4suc1");
     REQUIRE(f.Ok());
-    D2UnitStrc * pMon = f.Spawn(kSuccubus, 4, 0, 0x4401);
+    UNIT * pMon = f.Spawn(kSuccubus, 4, 0, 0x4401);
     REQUIRE(pMon != nullptr);
     ::SGAMEDATA * pGame = f.Game();
     REQUIRE(Skill(pMon, 1) <= 0);
@@ -92,7 +92,7 @@ TEST_CASE("ai4 succubus: engaged out of curse range it strikes on aip1, else wai
     UnitScope tScope;
     Field f(1, "ai4suc2");
     REQUIRE(f.Ok());
-    D2UnitStrc * pMon = f.Spawn(kSuccubus, 4, 1, 0x4402);
+    UNIT * pMon = f.Spawn(kSuccubus, 4, 1, 0x4402);
     REQUIRE(pMon != nullptr);
     ::SGAMEDATA * pGame = f.Game();
     // At aip4 or more the curse block draws no roll; engaged: roll % 100 < aip1 Attack1, else
@@ -124,7 +124,7 @@ TEST_CASE("ai4 succubus: out of combat it bolts, walks up or waits aip6 frames")
     UnitScope tScope;
     Field f(1, "ai4suc3");
     REQUIRE(f.Ok());
-    D2UnitStrc * pMon = f.Spawn(kSuccubus, 8, 0, 0x4403);
+    UNIT * pMon = f.Spawn(kSuccubus, 8, 0, 0x4403);
     REQUIRE(pMon != nullptr);
     ::SGAMEDATA * pGame = f.Game();
     REQUIRE(Skill(pMon, 5) > 0);
@@ -163,7 +163,7 @@ TEST_CASE("ai4 succubus witch: the curse goes by target life, own life and the t
     UnitScope tScope;
     Field f(1, "ai4wit1");
     REQUIRE(f.Ok());
-    D2UnitStrc * pMon = f.Spawn(kWitch, 4, -1, 0x4404);
+    UNIT * pMon = f.Spawn(kWitch, 4, -1, 0x4404);
     REQUIRE(pMon != nullptr);
     ::SGAMEDATA * pGame = f.Game();
     // aip3 is the curse chance; normal difficulty has 0 for succubuswitch1, so the row is edited to
@@ -209,7 +209,7 @@ TEST_CASE("ai4 succubus witch: engaged with the walk roll failing it strikes on 
     UnitScope tScope;
     Field f(1, "ai4wit2");
     REQUIRE(f.Ok());
-    D2UnitStrc * pMon = f.Spawn(kWitch, 3, 1, 0x4405);
+    UNIT * pMon = f.Spawn(kWitch, 3, 1, 0x4405);
     REQUIRE(pMon != nullptr);
     ::SGAMEDATA * pGame = f.Game();
     // Normal difficulty aip3 is 0: the curse block is skipped after its roll (roll % 100 < 0 never),
@@ -241,7 +241,7 @@ TEST_CASE("ai4 succubus witch: out of combat it bolts, walks up or waits aip6 fr
     UnitScope tScope;
     Field f(1, "ai4wit3");
     REQUIRE(f.Ok());
-    D2UnitStrc * pMon = f.Spawn(kWitch, 8, -1, 0x4406);
+    UNIT * pMon = f.Spawn(kWitch, 8, -1, 0x4406);
     REQUIRE(pMon != nullptr);
     ::SGAMEDATA * pGame = f.Game();
     int nOther = 0;

@@ -274,7 +274,7 @@
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2PlayerAnimMode",
         "eD2UnitType",
         "int32_t",
@@ -311,7 +311,7 @@
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2GSGameType",
         "int32_t",
         "uint32_t"

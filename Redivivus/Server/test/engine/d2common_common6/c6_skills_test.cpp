@@ -33,7 +33,7 @@ const int kModeSQ = 18;
 TEST_CASE("d2common: c6 skills an item skill's mode follows the skills.txt anim column") {
     ENGINE_TEST_REQUIRE_DATA();
     using namespace c6skills;
-    D2UnitStrc * pUnit = D2cNewUnit(UNIT_PLAYER, 0, 1, kD2cSkills);
+    UNIT * pUnit = D2cNewUnit(UNIT_PLAYER, 0, 1, kD2cSkills);
     REQUIRE(pUnit->pSkillsList->pFirstSkill == nullptr);
 
     SK::AddOrRemoveItemSkill(pUnit, 700, SKILL_Throw, 3, 0, 0);
@@ -77,7 +77,7 @@ TEST_CASE("d2common: c6 skills an item skill's mode follows the skills.txt anim 
 TEST_CASE("d2common: c6 skills mana cost stops growing at the maximum level") {
     ENGINE_TEST_REQUIRE_DATA();
     using namespace c6skills;
-    D2UnitStrc * pUnit = D2cNewUnit(UNIT_PLAYER, kSorceress, 1, kD2cSkills);
+    UNIT * pUnit = D2cNewUnit(UNIT_PLAYER, kSorceress, 1, kD2cSkills);
     SK::AddSkill(pUnit, SKILL_FireBall, 120, 0, nullptr, 0);
     D2SkillStrc * pBall = SK::GetSkillByIdAndOwner(pUnit, SKILL_FireBall, -1);
     REQUIRE(pBall != nullptr);

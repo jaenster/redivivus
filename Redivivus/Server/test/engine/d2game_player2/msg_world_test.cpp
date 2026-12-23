@@ -15,7 +15,7 @@ using namespace D2GamePlayer2Msg;
 namespace D2GamePlayer2Msg {
 namespace {
 
-POINT PosOf(D2UnitStrc * pUnit) {
+POINT PosOf(UNIT * pUnit) {
     POINT tAt;
     D2Common::Units::GetCoords(pUnit, &tAt);
     return tAt;
@@ -28,7 +28,7 @@ TEST_CASE("d2game player: 0x5F ignores a near position, walks to a mid one and w
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tPlayer(4, "MsgSync");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     const POINT tAt = PosOf(pUnit);
     const uint32_t eMode = UnitGetMode(pUnit);
     // ReceiveSyncPosition: under 5 tiles away nothing happens.
@@ -77,7 +77,7 @@ TEST_CASE("d2game player: 0x13 talks to a town NPC, 0x2F and 0x30 move and end t
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tPlayer(4, "MsgNpc");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     d2game_items::Npc tAkara(d2game_items::kAkara);
     REQUIRE(tAkara.pNpc != nullptr);
     D2Game::Quests::QUESTS::OnPlayerJoinGame(tPlayer.pGame, pUnit, 0);

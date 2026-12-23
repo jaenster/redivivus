@@ -494,7 +494,7 @@
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint16_t"
       ],
       "dh": "13349ae7",
@@ -584,7 +584,7 @@
         "GetMouseX"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint16_t"
       ],
       "dh": "6ec98a8d"
@@ -692,7 +692,7 @@
         "GetMouseX"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint16_t"
       ],
       "dh": "1b87ca3a"
@@ -732,7 +732,7 @@
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "3d18e572",
       "paramStorage": [
@@ -1295,7 +1295,7 @@
       "usedTypes": [
         "D2LevelsTxt",
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "eD2LevelId",
         "int32_t",
         "uint32_t",
@@ -3910,7 +3910,7 @@
       ],
       "usedTypes": [
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],

@@ -50,9 +50,9 @@ const int kBarbarian = 4;
 
 // The weapon class of a player of class nClass holding a and b, in neutral mode (1).
 uint32_t DualClass(int nClass, uint32_t nCodeA, uint32_t nCodeB, uint32_t * pIndex) {
-    D2UnitStrc * pl = D2cNewUnit(UNIT_PLAYER, nClass, 700, kD2cInventory);
-    D2UnitStrc * a = D2cNewItemByCode(nCodeA, 701);
-    D2UnitStrc * b = D2cNewItemByCode(nCodeB, 702);
+    UNIT * pl = D2cNewUnit(UNIT_PLAYER, nClass, 700, kD2cInventory);
+    UNIT * a = D2cNewItemByCode(nCodeA, 701);
+    UNIT * b = D2cNewItemByCode(nCodeB, 702);
     D2cWear(pl, a, kRightArm);
     D2cWear(pl, b, kLeftArm);
     *pIndex = 0xffff;
@@ -103,9 +103,9 @@ TEST_CASE("d2common: dual-wielding Assassins and Barbarians get the paired weapo
     CHECK(nIndex == (nMixed == k1js ? 0x8u : 0xbu));
 
     // Death (0) and dead (0x11) modes take the class's base weapon class (charstats BaseWClass).
-    D2UnitStrc * pl = D2cNewUnit(UNIT_PLAYER, kAssassin, 703, kD2cInventory);
-    D2UnitStrc * a = D2cNewItemByCode(kKatar, 704);
-    D2UnitStrc * b = D2cNewItemByCode(kKatar, 705);
+    UNIT * pl = D2cNewUnit(UNIT_PLAYER, kAssassin, 703, kD2cInventory);
+    UNIT * a = D2cNewItemByCode(kKatar, 704);
+    UNIT * b = D2cNewItemByCode(kKatar, 705);
     D2cWear(pl, a, kRightArm);
     D2cWear(pl, b, kLeftArm);
     const D2CharStatsTxt * pCs = CItems::sgptDataTable->pTxtCharStats + kAssassin;
@@ -146,7 +146,7 @@ TEST_CASE("d2common: objects get hth with no slot and other unit types no weapon
 // the "gh" override; death modes are always hth.
 TEST_CASE("d2common: player COF names join the class, mode and weapon tokens") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * pl = D2cNewUnit(UNIT_PLAYER, 0, 710, 0);  // Amazon, nothing in hand
+    UNIT * pl = D2cNewUnit(UNIT_PLAYER, 0, 710, 0);  // Amazon, nothing in hand
     char sz[260];
     int nWeapon = 0;
     // AMNUHTH.COF: the unarmed Amazon standing (plrtype AM, plrmode NU, charstats hth).
@@ -185,7 +185,7 @@ TEST_CASE("d2common: player COF names join the class, mode and weapon tokens") {
 // death modes of a monster without compositeDeath are hth.
 TEST_CASE("d2common: monster and object COF names") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * z = D2cNewUnit(UNIT_MONSTER, 7, 720, 0);  // zombie1, Code ZM
+    UNIT * z = D2cNewUnit(UNIT_MONSTER, 7, 720, 0);  // zombie1, Code ZM
     char sz[260];
     int nWeapon = 0;
     Comp::GetCofPathWithTransform(z, sz, &nWeapon, 0, 0, nullptr, 1);

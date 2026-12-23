@@ -43,9 +43,9 @@ struct Bytes {
     Bytes & u32(uint32_t v) { return u16(v).u16(v >> 16); }
 };
 
-std::vector<D2UnitStrc *> Items(D2UnitStrc * pUnit) {
-    std::vector<D2UnitStrc *> a;
-    for (D2UnitStrc * p = D2Common::INVENTORY::Inventory::GetFirstItem(pUnit->pInventory); p; p = D2Common::INVENTORY::Inventory::GetNextItem(p)) {
+std::vector<UNIT *> Items(UNIT * pUnit) {
+    std::vector<UNIT *> a;
+    for (UNIT * p = D2Common::INVENTORY::Inventory::GetFirstItem(pUnit->pInventory); p; p = D2Common::INVENTORY::Inventory::GetNextItem(p)) {
         a.push_back(p);
     }
     return a;
@@ -235,12 +235,12 @@ TEST_CASE("d2game scmd: item senders 0x9D and 0x9C head each starter item's bits
     TestPlayer t(0, "ScmdItems");
     REQUIRE(t.Ok());
     const uint32_t nGuid = UnitGetId(t.pUnit);
-    const std::vector<D2UnitStrc *> aItems = Items(t.pUnit);
+    const std::vector<UNIT *> aItems = Items(t.pUnit);
     REQUIRE(!aItems.empty());
     t.Drain();
     // 0x9D ITEMUNITEX: action @1, length @2 (the whole packet), component @3, item guid @4, owner type
     // @8, owner guid @9, bitstream from 13. One packet per call for an item with nothing socketed.
-    typedef void(__fastcall * UnitExSender)(D2ClientStrc *, D2UnitStrc *, D2UnitStrc *, eD2ItemFlag);
+    typedef void(__fastcall * UnitExSender)(D2ClientStrc *, UNIT *, UNIT *, eD2ItemFlag);
     struct UnitEx {
         UnitExSender fn;
         uint8_t nAction;
@@ -251,7 +251,7 @@ TEST_CASE("d2game scmd: item senders 0x9D and 0x9C head each starter item's bits
         {SCmd::SendItemMoveToBodyLoc, 0x14}, {SCmd::SendUpdateItemPacket, 0x15}, {SCmd::SendItemCopyToCursor, 0x16},
         {SCmd::SendItemWeaponSwitch, 0x17},
     };
-    for (D2UnitStrc * pItem : aItems) {
+    for (UNIT * pItem : aItems) {
         const uint32_t nItemGuid = UnitGetId(pItem);
         for (const UnitEx & u : aUnitEx) {
             u.fn(t.pClient, t.pUnit, pItem, (eD2ItemFlag)0);
@@ -269,7 +269,7 @@ TEST_CASE("d2game scmd: item senders 0x9D and 0x9C head each starter item's bits
         // serialises to the same bitstream in both forms.
         SCmd::SendItemEquip(t.pClient, t.pUnit, pItem, (eD2ItemFlag)0);
         const std::vector<uint8_t> a9d = t.Drain();
-        typedef void(__fastcall * ExSender)(D2ClientStrc *, D2UnitStrc *, D2UnitStrc *, eD2ItemFlag);
+        typedef void(__fastcall * ExSender)(D2ClientStrc *, UNIT *, UNIT *, eD2ItemFlag);
         struct Ex {
             ExSender fn;
             uint8_t nAction;

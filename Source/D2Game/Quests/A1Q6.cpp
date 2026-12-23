@@ -27,7 +27,7 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2QuestDataA1Q6Strc) == 0x198, "D2_
 
 #ifndef RECON_FPTD_fpExecuteOnUnitFunction
 #define RECON_FPTD_fpExecuteOnUnitFunction
-typedef BOOL (__fastcall *fpExecuteOnUnitFunction)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg);
+typedef BOOL (__fastcall *fpExecuteOnUnitFunction)(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg);
 #endif
 
 namespace D2Game::Quests::QUESTS::A1Q6 {
@@ -61,7 +61,7 @@ void __fastcall InitFuncCountessChest(D2ObjectInitFnArg * pInitArg) {
 
 // A1Q6 per-player notifier (IteratePlayerOrMonsterUnits callback). Reads the player's quest record: if quest is Completed-or-FinishedInPreviousGame AND not JustCompleted AND not CannotComplete, sends quest-update packet (quest idx 6) to that player; otherwise no-op. Pure read of quest-state flags to gate the client update.
 // 1.14d mac: 0022058c
-BOOL __fastcall NotifyQuestStateToPlayer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall NotifyQuestStateToPlayer(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_SistersToTheSlaughter, QUESTSTATE_Completed);
@@ -98,7 +98,7 @@ void __fastcall NpcDeactivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 }
 
 // A1Q6 per-player record-sync (IteratePlayerOrMonsterUnits callback). Mirrors the server quest stateFlag into each player's persisted quest record. If not already Completed/RewardAwaits: stateFlag 2 -> Step0x02; stateFlag 3 -> Step0x03 (if prev set) else Step0x04. Keeps client save bits in step with server progress.
-BOOL __fastcall SyncQuestStepToPlayer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall SyncQuestStepToPlayer(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_SistersToTheSlaughter, QUESTSTATE_Completed);
@@ -143,7 +143,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     int32_t nPlayerGUID;
     int32_t nPlayerGUIDLocal;
     ::SGAMEDATA* pGame;
-    D2UnitStrc* pUnit = pQuestArgs->pPlayer;
+    ::UNIT* pUnit = pQuestArgs->pPlayer;
     short int nMessageIndex = pQuestArgs->sQuestArgs.sNpcMessage.nMessageIndex;
     short int nNPCClassId = pQuestArgs->sQuestArgs.sNpcMessage.nNPCNo;
     if (!pUnit) {
@@ -168,7 +168,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     } else if (nNPCClassId == 0x9b) {
       if (nMessageIndex == 0xb7) {
         SendNpcGossipPacket(pQuestArgs->pGame, pUnit, pQuestArgs->pTarget);
-        struct D2UnitStrc* t2_c0 = pQuestArgs->pPlayer;
+        struct UNIT* t2_c0 = pQuestArgs->pPlayer;
         pGame = pQuestArgs->pGame;
         pPlayerData = D2Common::Units::GetPlayerData(t2_c0);
         pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
@@ -360,7 +360,7 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
 
 // A1Q6 completion-sound callback (IteratePlayerOrMonsterUnits). If player record has both RewardAwaits and JustCompleted set, plays the quest-complete sound/event (event sound 0x21) on that player. Read-only on quest state.
 // 1.14d mac: 002209a6
-BOOL __fastcall PlayCompletionSound(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall PlayCompletionSound(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_SistersToTheSlaughter, QUESTSTATE_RewardAwaits);
@@ -393,7 +393,7 @@ void __fastcall PlayerLeavesGameCallback(D2QuestDataStrc * pQuestData, D2QuestAr
 // A1Q6 helper: mark Sisters-to-the-Slaughter complete + grant reward for one player. Sets JustCompleted and RewardAwaits in the player's quest record, then SetClientStatus(1, difficulty) to flag the act-progress/Act2-unlock client state. Called from Andariel-death and L4-entry paths.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q6.cpp
 // 1.14d mac: 0021f45e
-static void __stdcall SetQuestCompletedAndReward(D2BitBufferStrc * pBitBuffer, ::SGAMEDATA * pQuestControl, D2UnitStrc * pUnit) {
+static void __stdcall SetQuestCompletedAndReward(D2BitBufferStrc * pBitBuffer, ::SGAMEDATA * pQuestControl, ::UNIT * pUnit) {
     /* SetQuestState(JustCompleted): mark quest just-completed for self player
                          (drives completion sound + UI) */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_SistersToTheSlaughter, QUESTSTATE_JustCompleted);
     /* SetQuestState(RewardAwaits): flag reward pending so Warriv offers Act2
@@ -403,7 +403,7 @@ static void __stdcall SetQuestCompletedAndReward(D2BitBufferStrc * pBitBuffer, :
 
 // A1Q6 per-player callback: if player record not Completed/FinishedInPreviousGame and player is in Catacombs Level 4, register them on all three NPC GUID lists (Cain/Akara/Kashya) and call SetQuestCompletedAndReward. Credits players present in the boss room when Andariel dies.
 // 1.14d mac: 002206f3
-BOOL __fastcall OnPlayerEnterCatacombsL4(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall OnPlayerEnterCatacombsL4(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     eD2LevelId eLevelId;
     D2QuestDataStrc* pA1Q6QuestData;
     int32_t nUnitGUID;
@@ -438,7 +438,7 @@ BOOL __fastcall OnPlayerEnterCatacombsL4(::SGAMEDATA * pGame, D2UnitStrc * pUnit
 
 // A1Q6 per-party-member callback: if record not Completed/RewardAwaits and member is anywhere in Act I, register them on all three NPC GUID lists and SetQuestCompletedAndReward. Spreads quest credit/reward to party members in Act I (invoked via PropagateRewardToParty).
 // 1.14d mac: 0021f36f
-void __fastcall RegisterActIPlayerForCompletion(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+void __fastcall RegisterActIPlayerForCompletion(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     int nPlayerGUID;
     D2BitBufferStrc* pBitBuffer = GetQuestBitBuffer(pGame, pUnit);
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_SistersToTheSlaughter, QUESTSTATE_Completed);
@@ -482,7 +482,7 @@ void __fastcall RegisterActIPlayerForCompletion(::SGAMEDATA * pGame, D2UnitStrc 
 
 // A1Q6 per-player callback: for players who did NOT get credit (record not Completed/RewardAwaits) when Andariel died, set CannotCompleteQuestInGame in their record and send quest-state packet (idx 6). Locks the quest as un-completable in this game for absent players.
 // 1.14d mac: 0022085c
-BOOL __fastcall SetCannotCompleteInGame(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall SetCannotCompleteInGame(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_SistersToTheSlaughter, QUESTSTATE_Completed);
@@ -499,7 +499,7 @@ BOOL __fastcall SetCannotCompleteInGame(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
 
 // A1Q6 per-player callback: if this player's record has JustCompleted set and they are in a party, runs RegisterActIPlayerForCompletion over every party member to propagate quest credit/reward across the party. Read-only on quest state (gate); writes happen in the per-member callback.
 // 1.14d mac: 002207df
-BOOL __fastcall PropagateRewardToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall PropagateRewardToParty(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pGame, pUnit);
     BOOL bJustCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_SistersToTheSlaughter, QUESTSTATE_JustCompleted);
     if (bJustCompleted) {
@@ -515,7 +515,7 @@ BOOL __fastcall PropagateRewardToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
 
 // A1Q6 per-player callback: if player is in Catacombs Level 4, spawns a return Town Portal (SpawnPortal -> Rogue Encampment) at their coords. Fired from the death timer at tick 10. No quest-state access.
 // 1.14d mac: 00220a7c
-BOOL __fastcall SpawnReturnPortal(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall SpawnReturnPortal(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
@@ -640,7 +640,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 
 // A1Q6 (Sisters to the Slaughter) fpActiveFilter — read-only gate deciding whether a given NPC currently has quest dialogue for this player. Cain (0x109): active if player GUID is in the quest GUID list, or quest not Completed/RewardAwaits and stateFlag==1. Warriv (0x9b): active iff RewardAwaits and not Completed (Act II travel reward). Akara (0x94) / Kashya (0x96): active iff player GUID is in their respective completion lists. Returns false for all other targets.
 // 1.14d mac: 0021f4e2
-bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
+bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, ::UNIT * pUnitEx) {
     BOOL bResult;
     int32_t iValue = !pUnit ? -1 : UnitGetId(pUnit);
     D2QuestDataA1Q6Strc* pQuestGUID = pQuestData->pQuestSpecificData.pA1Q6;

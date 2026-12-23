@@ -72,7 +72,7 @@ std::vector<ROOM *> WildRooms(int nPerLevel = 2) {
     return tRooms;
 }
 
-bool InRoom(ROOM * pRoom, D2UnitStrc * pUnit) {
+bool InRoom(ROOM * pRoom, UNIT * pUnit) {
     D2DrlgRoomCoordsStrc tCoords;
     Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &tCoords);
     const int nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
@@ -101,7 +101,7 @@ TEST_CASE("d2game objects: every PopulateFn row spawns only objects inside the r
             PopulateGuard tGuard(pGame, pRoom);
             UnitScope tScope;
             D2Game::Objects::CallPopulateFunc(pGame, pRoom, nClass);
-            for (D2UnitStrc * p : AddedOfType(tScope, UNIT_OBJECT)) {
+            for (UNIT * p : AddedOfType(tScope, UNIT_OBJECT)) {
                 nSpawned++;
                 CHECK(D2Common::Units::UnitGetRoom(p) != nullptr);
                 CHECK(p->nClassId >= 0);
@@ -142,7 +142,7 @@ TEST_CASE("d2game objects: a populated well records its position as a level excl
             pRng->nPointsSize2 = 0;
             // PopulateFuncWell with nChancePercent 100 always tries; a placed well's position goes
             // to AddPointsToLevelRngPoints2.
-            D2UnitStrc * pUnit = D2Game::Objects::PopulateFuncWell(pGame, pRoom, 0, nWell, 100);
+            UNIT * pUnit = D2Game::Objects::PopulateFuncWell(pGame, pRoom, 0, nWell, 100);
             if (!pUnit) {
                 continue;
             }
@@ -171,7 +171,7 @@ TEST_CASE("d2game objects: PopulateRoomObjects fills wilderness rooms from level
         PopulateGuard tGuard(pGame, pRoom);
         UnitScope tScope;
         D2Game::Objects::PopulateRoomObjects(pGame, pRoom);
-        for (D2UnitStrc * p : AddedOfType(tScope, UNIT_OBJECT)) {
+        for (UNIT * p : AddedOfType(tScope, UNIT_OBJECT)) {
             CHECK(D2Common::Units::UnitGetRoom(p) != nullptr);
             CHECK(p->nClassId < D2Common::DATATBLS::ObjectTbls::nTxtObjectsSize);
         }

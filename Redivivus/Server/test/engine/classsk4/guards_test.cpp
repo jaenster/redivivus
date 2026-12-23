@@ -16,7 +16,7 @@ using namespace d2game_skills;
 
 namespace classsk4 {
 
-typedef BOOL(__fastcall * SkillFn)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+typedef BOOL(__fastcall * SkillFn)(::SGAMEDATA * pGame, UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
 
 struct Handler {
     const char * szName;
@@ -99,7 +99,7 @@ struct Probe {
     UnitSet tUnits;
     Probe() : tPlayer(1, "Sk4Guard") {}
     bool Ok() const { return tPlayer.Ok(); }
-    D2UnitStrc * Unit() const { return tPlayer.Unit(); }
+    UNIT * Unit() const { return tPlayer.Unit(); }
     void Mark() {
         aStates = States(Unit());
         tUnits = d2game_units::AllUnits();
@@ -107,7 +107,7 @@ struct Probe {
     bool Unchanged() const { return States(Unit()) == aStates && d2game_units::AllUnits() == tUnits; }
 };
 
-void ClearDoFlag(D2UnitStrc * pUnit, bool bHad) {
+void ClearDoFlag(UNIT * pUnit, bool bHad) {
     if (!bHad) {
         pUnit->eUnitFlags &= ~UNITFLAG_SKSRVDOFUNC;
     }

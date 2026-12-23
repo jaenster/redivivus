@@ -28,7 +28,7 @@
 namespace {
 
 struct D2cTestUnit {
-    D2UnitStrc u;
+    UNIT u;
     D2DynamicPathStrc dyn;
     D2StaticPathStrc stat;
     D2UnitDataPlayerStrc player;
@@ -77,7 +77,7 @@ inline D2cTestUnit * D2cMakeUnitAt(eD2UnitType eType, int nX, int nY) {
     return t;
 }
 
-inline D2cTestUnit * D2cTestUnitOf(D2UnitStrc * pUnit) {
+inline D2cTestUnit * D2cTestUnitOf(UNIT * pUnit) {
     return reinterpret_cast<D2cTestUnit *>(pUnit);
 }
 
@@ -87,7 +87,7 @@ const uint32_t kD2cInventory = 2;
 
 // A unit with a root stat list (AllocStatListEx, with this change callback) and, as fParts asks,
 // an empty skill list and a player inventory. These need the tables. Free it with D2cFreeUnit.
-inline D2UnitStrc * D2cNewUnit(eD2UnitType eType, int nClass, uint32_t nGUID = 1, uint32_t fParts = 0,
+inline UNIT * D2cNewUnit(eD2UnitType eType, int nClass, uint32_t nGUID = 1, uint32_t fParts = 0,
                                fpStatListExChangeCb pfnCb = nullptr) {
     D2cTestUnit * t = D2cMakeUnit(eType, nClass, nGUID);
     D2Common::Stats::StatsEx::AllocStatListEx(&t->u, 0, pfnCb, nullptr);
@@ -101,7 +101,7 @@ inline D2UnitStrc * D2cNewUnit(eD2UnitType eType, int nClass, uint32_t nGUID = 1
 }
 
 // Frees the inventory, skill list and stat list the unit has, then the unit.
-inline void D2cFreeUnit(D2UnitStrc * pUnit) {
+inline void D2cFreeUnit(UNIT * pUnit) {
     if (pUnit->pInventory) {
         D2Common::INVENTORY::Inventory::FreeInventory(pUnit->pInventory);
     }
@@ -120,7 +120,7 @@ inline int32_t D2cItemClassOfCode(uint32_t nCode) {
 // A bare item: a zeroed unit, item data and static path in one block, the item data its own (not
 // CreateDataItem's) with an owner GUID set. Free it with free().
 struct D2cTestItem {
-    D2UnitStrc u;
+    UNIT u;
     D2UnitDataItemStrc data;
     D2StaticPathStrc path;
 };
@@ -144,7 +144,7 @@ inline D2cTestItem * D2cMakeItemByCode(uint32_t nCode, uint32_t nGUID) {
 
 // An item as the game has it: a D2cMakeUnit item with CreateDataItem's item data, of this quality,
 // and, with bStatList, a root stat list. Free it with D2cFreeItem.
-inline D2UnitStrc * D2cNewItem(int32_t nClass, uint32_t nGUID = 1, eD2ItemQuality eQuality = QUALITY_NORMAL,
+inline UNIT * D2cNewItem(int32_t nClass, uint32_t nGUID = 1, eD2ItemQuality eQuality = QUALITY_NORMAL,
                                bool bStatList = false) {
     D2cTestUnit * t = D2cMakeUnit(UNIT_ITEM, nClass, nGUID);
     D2Common::ITEMS::Items::CreateDataItem(nullptr, &t->u);
@@ -155,14 +155,14 @@ inline D2UnitStrc * D2cNewItem(int32_t nClass, uint32_t nGUID = 1, eD2ItemQualit
     return &t->u;
 }
 
-inline D2UnitStrc * D2cNewItemByCode(uint32_t nCode, uint32_t nGUID, eD2ItemQuality eQuality = QUALITY_NORMAL,
+inline UNIT * D2cNewItemByCode(uint32_t nCode, uint32_t nGUID, eD2ItemQuality eQuality = QUALITY_NORMAL,
                                      bool bStatList = false) {
     return D2cNewItem(D2cItemClassOfCode(nCode), nGUID, eQuality, bStatList);
 }
 
 // Frees a D2cNewItem item: its socket inventory (free the socketed items first), its stat list,
 // its item data (out of any inventory it is in), then the unit.
-inline void D2cFreeItem(D2UnitStrc * pItem) {
+inline void D2cFreeItem(UNIT * pItem) {
     if (pItem->pInventory) {
         D2Common::INVENTORY::Inventory::FreeInventory(pItem->pInventory);
         pItem->pInventory = nullptr;
@@ -175,7 +175,7 @@ inline void D2cFreeItem(D2UnitStrc * pItem) {
 }
 
 // Worn at a body location in equipment mode (itemmodes.txt 1), as the game records it.
-inline void D2cWear(D2UnitStrc * pPlayer, D2UnitStrc * pItem, int nLoc) {
+inline void D2cWear(UNIT * pPlayer, UNIT * pItem, int nLoc) {
     pItem->pUnitData.pUnitDataItem->eBodyLoc = (eD2BodyLoc)nLoc;
     pItem->eAnimMode.ePlayerMode = (eD2PlayerAnimMode)1;
     REQUIRE(D2Common::INVENTORY::Inventory::GetItemAtBodyLoc(pPlayer->pInventory, pItem, nLoc) == 1);

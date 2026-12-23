@@ -20,7 +20,7 @@ std::vector<uint32_t> SpawnGroup(Field & f, int n, uint32_t nSeed) {
     static const int kAt[5][2] = {{6, 0}, {6, 3}, {9, 0}, {9, 3}, {7, -3}};
     std::vector<uint32_t> a;
     for (int i = 0; i < n; i++) {
-        D2UnitStrc * p = f.Spawn(kWisp, kAt[i][0], kAt[i][1], nSeed + (uint32_t)i);
+        UNIT * p = f.Spawn(kWisp, kAt[i][0], kAt[i][1], nSeed + (uint32_t)i);
         if (p) {
             a.push_back(p->dwId);
         }
@@ -33,7 +33,7 @@ int RunUntilFormed(Field & f, const std::vector<uint32_t> & aGroup, int nMax) {
     for (int i = 0; i < nMax; i++) {
         f.Run(1);
         for (uint32_t g : aGroup) {
-            D2UnitStrc * p = FindMonster(g);
+            UNIT * p = FindMonster(g);
             if (p && AiOf(p)->nArgs[0] >= 5) {
                 return i;
             }
@@ -48,7 +48,7 @@ void CheckGroup(const std::vector<uint32_t> & aGroup, int nState) {
     // 1..n.
     std::set<int> tSlots;
     for (uint32_t g : aGroup) {
-        D2UnitStrc * p = FindMonster(g);
+        UNIT * p = FindMonster(g);
         REQUIRE(p != nullptr);
         D2AiGeneralStrc * pAi = AiOf(p);
         CHECK(V(pAi->nArgs[0]) == nState);
@@ -77,7 +77,7 @@ TEST_CASE("ai2 wisp: four wisps take formation 6 with slots 1 to 4, then strike"
     for (int i = 0; i < 700; i++) {
         f.Run(1);
         for (uint32_t g : aGroup) {
-            D2UnitStrc * p = FindMonster(g);
+            UNIT * p = FindMonster(g);
             if (p) {
                 CHECK(D2Common::Units::UnitGetRoom(p) != nullptr);
                 CHECK(V(AiOf(p)->nArgs[0]) >= 0);
@@ -99,7 +99,7 @@ TEST_CASE("ai2 wisp: five wisps take the circle, state 5, with slots 1 to 5") {
     CheckGroup(aGroup, 5);
     f.Run(700);
     for (uint32_t g : aGroup) {
-        D2UnitStrc * p = FindMonster(g);
+        UNIT * p = FindMonster(g);
         if (p) {
             CHECK(D2Common::Units::UnitGetRoom(p) != nullptr);
         }

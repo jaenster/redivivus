@@ -2,7 +2,7 @@
 
 // The original's own type names, as aliases of the tree's types.
 //
-// The tree names most of its types after the community's conventions (D2UnitStrc, D2DrlgStrc ...).
+// The tree names most of its types after the community's conventions (UNIT, D2DrlgStrc ...).
 // The original source used other names, and some of them survive: in RTTI type descriptors, in the casts
 // and sizeof expressions its asserts quote, and in Storm's own signatures. Each alias below maps one
 // such name onto the type the evidence lands on. Only names whose mapping is proven or strong are
@@ -17,7 +17,7 @@
 // Names the original used for which the tree has no type yet are declared at the end, as incomplete
 // types only: the evidence gives their names (and some sizes), never their fields.
 //
-// ROOM, TCOFHEADER, ARCHIVEREC, FILEREC, REQUEST and AUDIOSTREAM carry the original's name themselves and need no alias.
+// ROOM, TCOFHEADER, ARCHIVEREC, FILEREC, REQUEST, AUDIOSTREAM and UNIT carry the original's name themselves and need no alias.
 //
 // Left out on purpose: names that already denote a different declaration in the tree. HANDLER is a tag of
 // its own there (a Storm TSList instance); WNDREC, BREAKCMD,
@@ -26,9 +26,8 @@
 // cannot be declared without its values in C++03).
 
 // ---- Units, rooms, the dungeon --------------------------------------------------------------
-typedef struct D2UnitStrc UNIT;           // proven: D2R signatures paired to 1.14d; ptUnit params
-typedef struct D2UnitStrc *HUNIT;         // proven: `(HUNIT) ptUnit` casts in 21 Windows builds
-typedef struct D2UnitStrc *PUNIT;         // strong: `((PUNIT) hUnit)->nListNo` (Mac 1.10b)
+typedef struct UNIT *HUNIT;         // proven: `(HUNIT) ptUnit` casts in 21 Windows builds
+typedef struct UNIT *PUNIT;         // strong: `((PUNIT) hUnit)->nListNo` (Mac 1.10b)
 typedef eD2UnitType UNIT_TYPE;            // strong: D2R mangled names, UNIT_PLAYER.. values
 typedef struct D2RoomExStrc DRLG_ROOM;    // strong: D2R level-translation signatures
 typedef struct D2DrlgLevelStrc DRLG_LEVEL; // strong: D2R signatures; ptDrlgLevel params

@@ -167,19 +167,19 @@
 
 #ifndef RECON_FPTD_pfnMinionForEachCallback
 #define RECON_FPTD_pfnMinionForEachCallback
-typedef void (__fastcall *pfnMinionForEachCallback)(D2UnitStrc * pMinion, void * pContext, void * pArgument);
+typedef void (__fastcall *pfnMinionForEachCallback)(::UNIT * pMinion, void * pContext, void * pArgument);
 #endif
 #ifndef RECON_FPTD_fnSkillUnitProc
 #define RECON_FPTD_fnSkillUnitProc
-typedef void (__fastcall *fnSkillUnitProc)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pAttacker, int nDuration);
+typedef void (__fastcall *fnSkillUnitProc)(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pAttacker, int nDuration);
 #endif
 #ifndef RECON_FPTD_fpMonsterUModHandler
 #define RECON_FPTD_fpMonsterUModHandler
-typedef void (__fastcall *fpMonsterUModHandler)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t nUModId, int32_t bUnique);
+typedef void (__fastcall *fpMonsterUModHandler)(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t nUModId, int32_t bUnique);
 #endif
 #ifndef RECON_FPTD_fpUmodInit
 #define RECON_FPTD_fpUmodInit
-typedef void (__fastcall *fpUmodInit)(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnknown);
+typedef void (__fastcall *fpUmodInit)(::UNIT * pUnit, int32_t nIndex, BOOL bUnknown);
 #endif
 
 static int gaMissileOffsets_LightningUniqueY[4] = { -0x1, 0x0, 0x1, 0x0 }; D2_STATIC_GUARD(gaMissileOffsets_LightningUniqueY, "gaMissileOffsets_LightningUniqueY");
@@ -603,7 +603,7 @@ int GetMonUModTxtCount() {
     return D2Common::ITEMS::Items::sgptDataTable->nTxtMonUmodSize;
 }
 
-uint32_t __fastcall CheckMonTypeHasFlag(D2UnitStrc * pUnit, int32_t nMonTypeFlag) {
+uint32_t __fastcall CheckMonTypeHasFlag(::UNIT * pUnit, int32_t nMonTypeFlag) {
     D2MonStatsTxt* pMonStatsTxt;
     if (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER) {
       return 0;
@@ -644,7 +644,7 @@ int32_t __fastcall GetUmodConstant(int32_t nUmodId) {
 }
 
 // 1.14d mac: 001e33cd D2Game::Monsters::Monsters::GetMonUModList
-uint8_t * __fastcall GetMonUModList(D2UnitStrc * pUnit) {
+uint8_t * __fastcall GetMonUModList(::UNIT * pUnit) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : 0)) {
       return nullptr;
     }
@@ -654,7 +654,7 @@ uint8_t * __fastcall GetMonUModList(D2UnitStrc * pUnit) {
 
 // 2022.01.09 - dzik
 // 1.14d mac: 001e33eb
-uint16_t __fastcall GetNameSeed(D2UnitStrc * pUnit) {
+uint16_t __fastcall GetNameSeed(::UNIT * pUnit) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : 0)) {
       return 0x1506;
     }
@@ -664,7 +664,7 @@ uint16_t __fastcall GetNameSeed(D2UnitStrc * pUnit) {
 
 // 2022.01.09 - dzik
 // 1.14d mac: 001e340e
-uint32_t __fastcall CheckMonsterType(D2UnitStrc * pUnit, uint16_t eMonsterType) {
+uint32_t __fastcall CheckMonsterType(::UNIT * pUnit, uint16_t eMonsterType) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : 0)) {
       return 0;
     }
@@ -673,7 +673,7 @@ uint32_t __fastcall CheckMonsterType(D2UnitStrc * pUnit, uint16_t eMonsterType) 
 }
 
 // 1.14d mac: 001e3436
-void __fastcall SetMonsterDataFlags(D2UnitStrc * pUnit, uint16_t nFlagMask, int32_t nFlagValue) {
+void __fastcall SetMonsterDataFlags(::UNIT * pUnit, uint16_t nFlagMask, int32_t nFlagValue) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER)) {
       return;
     }
@@ -691,7 +691,7 @@ void __fastcall SetMonsterDataFlags(D2UnitStrc * pUnit, uint16_t nFlagMask, int3
 }
 
 // SetBossNo as SpawnMonster expands it.
-static inline void MONSTER_SetBossNoInline(D2UnitStrc * pUnit, int16_t nBossNo) {
+static inline void MONSTER_SetBossNoInline(::UNIT * pUnit, int16_t nBossNo) {
     if (::D2Common::Units::GetTypeInline(pUnit) != UNIT_MONSTER) {
       return;
     }
@@ -704,7 +704,7 @@ static inline void MONSTER_SetBossNoInline(D2UnitStrc * pUnit, int16_t nBossNo) 
 
 // 2022.01.09 - dzik
 // 1.14d mac: 001e3465
-int16_t __fastcall GetBossNo(D2UnitStrc * pUnit) {
+int16_t __fastcall GetBossNo(::UNIT * pUnit) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : 0)) {
       return -1;
     }
@@ -712,11 +712,11 @@ int16_t __fastcall GetBossNo(D2UnitStrc * pUnit) {
     return pUnit->pUnitData.pUnitDataMonster->nBossNo;
 }
 
-void __fastcall SetBossNo(D2UnitStrc * pUnit, int16_t nBossNo) {
+void __fastcall SetBossNo(::UNIT * pUnit, int16_t nBossNo) {
     MONSTER_SetBossNoInline(pUnit, nBossNo);
 }
 
-static int __fastcall GetDurielUnk(D2UnitStrc * pUnit) {
+static int __fastcall GetDurielUnk(::UNIT * pUnit) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : 0)) {
       return 0;
     }
@@ -724,7 +724,7 @@ static int __fastcall GetDurielUnk(D2UnitStrc * pUnit) {
     return pUnit->pUnitData.pUnitDataMonster->nDurielUnk;
 }
 
-static void __fastcall SetDurielUnk(D2UnitStrc * pUnit, int nValue) {
+static void __fastcall SetDurielUnk(::UNIT * pUnit, int nValue) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
       return;
     }
@@ -746,7 +746,7 @@ int32_t __fastcall CountActiveUMods(uint8_t * pUModList) {
     return 9;
 }
 
-int32_t __fastcall GetChampionUMod(D2UnitStrc * pUnit) {
+int32_t __fastcall GetChampionUMod(::UNIT * pUnit) {
     if (!(::D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : nullptr)) {
       return 0;
     }
@@ -774,7 +774,7 @@ int32_t __fastcall GetChampionUMod(D2UnitStrc * pUnit) {
     return 0;
 }
 
-static void __stdcall sAddEnchantmentToList(uint8_t byEnchantId, D2UnitStrc * pUnit) {
+static void __stdcall sAddEnchantmentToList(uint8_t byEnchantId, ::UNIT * pUnit) {
     if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return;
     }
@@ -802,7 +802,7 @@ static void __stdcall sAddEnchantmentToList(uint8_t byEnchantId, D2UnitStrc * pU
 }
 
 // 1.14d mac: 001e5004
-static void __stdcall sSetUniqueMonsterType(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+static void __stdcall sSetUniqueMonsterType(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return;
     }
@@ -824,7 +824,7 @@ using ::D2Common::Units::GetTypeInline;
 
 // 2022.01.09 - dzik
 // 1.14d mac: 001e348b
-uint32_t __fastcall CheckMonUModList(D2UnitStrc * pUnit) {
+uint32_t __fastcall CheckMonUModList(::UNIT * pUnit) {
     if (!(GetTypeInline(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : 0)) {
       return 0;
     }
@@ -832,7 +832,7 @@ uint32_t __fastcall CheckMonUModList(D2UnitStrc * pUnit) {
     return (uint32_t)(pUnit->pUnitData.pUnitDataMonster->MonUModList[0] != 0);
 }
 
-static inline D2UnitDataMonsterStrc * GetMonsterDataInline(D2UnitStrc * pUnit) {
+static inline D2UnitDataMonsterStrc * GetMonsterDataInline(::UNIT * pUnit) {
     if (GetTypeInline(pUnit) == UNIT_MONSTER) {
         return pUnit->pUnitData.pUnitDataMonster;
     }
@@ -840,7 +840,7 @@ static inline D2UnitDataMonsterStrc * GetMonsterDataInline(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 001e34af
-int32_t __fastcall GetBossNo2(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+int32_t __fastcall GetBossNo2(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     if (GetTypeInline(pUnit) != UNIT_MONSTER) {
       return -1;
     }
@@ -870,7 +870,7 @@ static D2_FORCEINLINE uint32_t MONSTER_TestMonStatsFlagInline(int32_t nClassId, 
 }
 
 // 1.14d mac: 001e6acb
-static BOOL __stdcall sCanApplyUniqueModifier(D2MonUModTxt * pD2MonUModTxt, int32_t bExpansion, D2UnitStrc * pUnit) {
+static BOOL __stdcall sCanApplyUniqueModifier(D2MonUModTxt * pD2MonUModTxt, int32_t bExpansion, ::UNIT * pUnit) {
     if (!pD2MonUModTxt->enabled) {
       return 0;
     }
@@ -918,7 +918,7 @@ static BOOL __stdcall sCanApplyUniqueModifier(D2MonUModTxt * pD2MonUModTxt, int3
 }
 
 // Selects a champion unique-modifier (UMod) index for a monster using weighted random selection. Iterates the MonUMod txt table, filters entries by applicability to this unit and difficulty, accumulates weights into a candidate list (max 256), then rolls via UnitGetModuloFromSeed. Returns the chosen UMod index, or 0 if none qualify.
-static int32_t sSelectChampionMod(D2UnitStrc * pUnit, ::SGAMEDATA * pGame) {
+static int32_t sSelectChampionMod(::UNIT * pUnit, ::SGAMEDATA * pGame) {
     int aCandidateTable[512];
     int nCandidates = 0;
     if (!pGame) {
@@ -964,7 +964,7 @@ static int32_t sSelectChampionMod(D2UnitStrc * pUnit, ::SGAMEDATA * pGame) {
 
 // Randomly selects one unique/champion modifier index from pTxtMonUmod for pUnit. Filters candidates by difficulty-tier cpick weight, champion flag, sCanApplyUniqueModifier eligibility, and whether the slot in pD2MonUModTxt is already occupied. Performs a weighted random draw using the unit's seed; returns the selected modifier index (0-based) or 0 on failure.
 // 1.14d mac: 001e47d4
-static int32_t __stdcall sMonumodRollRandomModifier(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t * pUsedUModFlags) {
+static int32_t __stdcall sMonumodRollRandomModifier(::SGAMEDATA * pGame, ::UNIT * pUnit, uint8_t * pUsedUModFlags) {
     int aCandidateTable[512];
     if (!pGame || pGame->nDifficulty >= 3) {
       return 0;
@@ -1004,7 +1004,7 @@ static int32_t __stdcall sMonumodRollRandomModifier(::SGAMEDATA * pGame, D2UnitS
 // [override: patch]
 // 1.14d mac: 001e3a71
 // codegen-chosen: file-local with pGame first; the compiler then passes pUnit in ECX, as the original does
-static void __stdcall RollAndAssignUMods(::SGAMEDATA * pGame, D2UnitStrc * pUnit, BOOL bResult) {
+static void __stdcall RollAndAssignUMods(::SGAMEDATA * pGame, ::UNIT * pUnit, BOOL bResult) {
     uint8_t aUsedUmodTable[256];
     if (!pGame || pGame->nDifficulty >= 3) {
       return;
@@ -1078,7 +1078,7 @@ static void __stdcall RollAndAssignUMods(::SGAMEDATA * pGame, D2UnitStrc * pUnit
 }
 
 // Copies transferable MonUMod enchantments from pSrcUnit to pDstUnit's MonUModList. If bAppend is false, finds the first empty slot in the destination list; if true, starts at slot 0. Only copies entries where the MonUModTxt xfer flag is set. Silently exits if either unit is not a valid monster with unit data. Used when spawning minions to inherit boss enchantments.
-static void __stdcall sTransferEnchantments(D2UnitStrc * pSrcUnit, BOOL bAppend, D2UnitStrc * pDstUnit) {
+static void __stdcall sTransferEnchantments(::UNIT * pSrcUnit, BOOL bAppend, ::UNIT * pDstUnit) {
     D2UnitDataMonsterStrc* pSrcData = GetMonsterDataInline(pSrcUnit);
     uint8_t* pSrcEnchants = !pSrcData ? nullptr : pSrcData->MonUModList;
     D2UnitDataMonsterStrc* pDstData = GetMonsterDataInline(pDstUnit);
@@ -1121,16 +1121,16 @@ static void __stdcall sTransferEnchantments(D2UnitStrc * pSrcUnit, BOOL bAppend,
     }
 }
 
-// Server-side core monster-spawn helper. Spawns a monster of nClassId in pRoom for pGame at (nX,nY); if both coords are 0 it first calls FindRandomPositionForMonster to pick a spot. If pCoordList is given, spawns using the coord-list overload; otherwise spawns at the point. nGUID==-1 means a fresh GUID (tries flags 0x40 in pBestRoom then pRoom); a specific GUID retries (flags 0x62) across the best room, the room, a re-rolled random position, and finally a spiral free-coord search before giving up. On success: assigns the unique-monster type, sets a monster-data type flag (bit 0) when the unit is a token-1 monster, runs the golden-bird quest drop check, and assigns minion ownership. Returns the spawned D2UnitStrc* or NULL on failure. Uses custom register args (nClassId@EBX, pGame@EDI, rest on stack).
+// Server-side core monster-spawn helper. Spawns a monster of nClassId in pRoom for pGame at (nX,nY); if both coords are 0 it first calls FindRandomPositionForMonster to pick a spot. If pCoordList is given, spawns using the coord-list overload; otherwise spawns at the point. nGUID==-1 means a fresh GUID (tries flags 0x40 in pBestRoom then pRoom); a specific GUID retries (flags 0x62) across the best room, the room, a re-rolled random position, and finally a spiral free-coord search before giving up. On success: assigns the unique-monster type, sets a monster-data type flag (bit 0) when the unit is a token-1 monster, runs the golden-bird quest drop check, and assigns minion ownership. Returns the spawned UNIT* or NULL on failure. Uses custom register args (nClassId@EBX, pGame@EDI, rest on stack).
 // 1.14d mac: 001e3725
-static D2UnitStrc * __stdcall sSpawnMonsterInternal(int32_t nClassId, ::SGAMEDATA * pGame, ROOM * pRoom, D2RoomCoordListStrc * pCoordList, int32_t nX, int32_t nY, int32_t nGUID, BOOL bSetOrNotUnknown) {
+static ::UNIT * __stdcall sSpawnMonsterInternal(int32_t nClassId, ::SGAMEDATA * pGame, ROOM * pRoom, D2RoomCoordListStrc * pCoordList, int32_t nX, int32_t nY, int32_t nGUID, BOOL bSetOrNotUnknown) {
     if (!nX && !nY) {
       if (!Spawn::FindRandomPositionForMonster(pGame, pRoom, pCoordList, nClassId, &nX, &nY, bSetOrNotUnknown)) {
         return nullptr;
       }
     }
 
-    D2UnitStrc* pMonster = nullptr;
+    ::UNIT* pMonster = nullptr;
     if (pCoordList) {
       pMonster = Monster::Create::SpawnMonsterInRoomCoordList(pGame, pRoom, pCoordList, nX, nY, nClassId, eD2MonsterAnimMode_ns::Neutral, -1, 0x40);
     } else if (nGUID == -1) {
@@ -1180,7 +1180,7 @@ static D2UnitStrc * __stdcall sSpawnMonsterInternal(int32_t nClassId, ::SGAMEDAT
     return pMonster;
 }
 
-static int32_t sGetMinion1MonstatId(D2UnitStrc * pUnit) {
+static int32_t sGetMinion1MonstatId(::UNIT * pUnit) {
     int nClassId = !pUnit ? -1 : UnitGetClass(pUnit);
     D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
     if (pMonStatsTxt && pMonStatsTxt->minion1 >= 0 && pMonStatsTxt->minion1 < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
@@ -1191,7 +1191,7 @@ static int32_t sGetMinion1MonstatId(D2UnitStrc * pUnit) {
 }
 
 // Spawns a random number of minions (in range [nMinionCountMin, nMinionCountMax]) for a boss monster. Picks the minion class from sGetMinion1MonstatId. For each minion: calls SpawnMonster (at a coord or near the boss), transfers enchantments via sTransferEnchantments, sets the boss as owner via AssignMinionOwner/AddMinionToList, targets the boss, and marks the minion with MONTYPE_MINION. Skips spawning if the boss already has its minion list populated.
-static void __stdcall sSpawnMinionsForBoss(D2RoomCoordListStrc * pCoordList, int32_t nMinionCountMin, int32_t nMinionCountMax, D2UnitStrc * pUnit, ::SGAMEDATA * pGame) {
+static void __stdcall sSpawnMinionsForBoss(D2RoomCoordListStrc * pCoordList, int32_t nMinionCountMin, int32_t nMinionCountMax, ::UNIT * pUnit, ::SGAMEDATA * pGame) {
     int32_t bAddToList;
     BOOL bSetOwner;
     eD2UnitType eUnitType;
@@ -1207,7 +1207,7 @@ static void __stdcall sSpawnMinionsForBoss(D2RoomCoordListStrc * pCoordList, int
 
     int32_t nMinionCount = D2Common::Seed::RandomRandomNumberSelector(&pUnit->sSeed, nMinionCountMax - nMinionCountMin + 1) + nMinionCountMin;
     for (int32_t i = 0; i < nMinionCount; i++) {
-      D2UnitStrc* pMinion = pCoordList ? Monster::Create::SpawnMonsterAtCoordList(pGame, pCoordList, pUnit, nMinion1ClassId, eD2MonsterAnimMode_ns::Neutral, 3, 0x40) : Monster::Create::SpawnMonsterAtUnit(pGame, pUnit, nMinion1ClassId, eD2MonsterAnimMode_ns::Neutral, 3, 0x40);
+      ::UNIT* pMinion = pCoordList ? Monster::Create::SpawnMonsterAtCoordList(pGame, pCoordList, pUnit, nMinion1ClassId, eD2MonsterAnimMode_ns::Neutral, 3, 0x40) : Monster::Create::SpawnMonsterAtUnit(pGame, pUnit, nMinion1ClassId, eD2MonsterAnimMode_ns::Neutral, 3, 0x40);
       if (pMinion) {
         sTransferEnchantments(pUnit, 0, pMinion);
         bSetOwner = 0;
@@ -1224,15 +1224,15 @@ static void __stdcall sSpawnMinionsForBoss(D2RoomCoordListStrc * pCoordList, int
     }
 }
 
-static void * keep_005a0220 = (0 ? (GetDurielUnk(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
-static void * keep_005a0240 = (0 ? (SetDurielUnk(*(D2UnitStrc * *)0, *(int *)0), (void *)0) : (void *)0);
+static void * keep_005a0220 = (0 ? (GetDurielUnk(*(::UNIT * *)0), (void *)0) : (void *)0);
+static void * keep_005a0240 = (0 ? (SetDurielUnk(*(::UNIT * *)0, *(int *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::Monsters
 
 namespace D2Game::Monsters::Umod {
 
 // 1.14d mac: 001e51aa
-void __fastcall MonumodRollNameSeed(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnique) {
+void __fastcall MonumodRollNameSeed(::UNIT * pUnit, int32_t nIndex, BOOL bUnique) {
     if (!(pUnit && bUnique)) {
       return;
     }
@@ -1246,7 +1246,7 @@ void __fastcall MonumodRollNameSeed(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUn
 }
 
 // 1.14d mac: 001e69da
-static void sIncreaseMonsterHp(D2UnitStrc * pUnit, uint32_t nUmodConstant) {
+static void sIncreaseMonsterHp(::UNIT * pUnit, uint32_t nUmodConstant) {
     int nHpBonus;
     int nBaseHp = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
     if (nBaseHp > 0x100000) {
@@ -1270,7 +1270,7 @@ static void sIncreaseMonsterHp(D2UnitStrc * pUnit, uint32_t nUmodConstant) {
 }
 
 // 1.14d mac: 001e51e3
-void __fastcall MonumodApplyHpBonus(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnique) {
+void __fastcall MonumodApplyHpBonus(::UNIT * pUnit, int32_t nIndex, BOOL bUnique) {
     uint32_t nUmodConst;
     int32_t nUmodConstIdx;
     if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_MONSTER) {
@@ -1305,7 +1305,7 @@ void __fastcall MonumodApplyHpBonus(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUn
 }
 
 // 1.14d mac: 001e52c1
-void __fastcall MonumodApplyChampionLevelBonus(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnknown) {
+void __fastcall MonumodApplyChampionLevelBonus(::UNIT * pUnit, int32_t nIndex, BOOL bUnknown) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER)) {
       return;
     }
@@ -1319,7 +1319,7 @@ void __fastcall MonumodApplyChampionLevelBonus(D2UnitStrc * pUnit, int32_t nInde
 
 // Applies champion-tier stat bonuses to a monster unit. Decrements level by 1, reduces XP by 40%, then adds difficulty-scaled damage percent (MonUmod[11].constants) and to-hit percent (MonUmod[10].constants) bonuses. Also adds a velocity bonus based on nIndex: 0x24 subtracts speed, 0x25 computes a formula from base Velocity, other values add a flat +20%. Skips Griswold (classId 0x76) with halved damage bonus.
 // 1.14d mac: 001e5b45
-void __fastcall MonumodApplyChampionStats(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnique) {
+void __fastcall MonumodApplyChampionStats(::UNIT * pUnit, int32_t nIndex, BOOL bUnique) {
     int32_t nBaseMonId;
     if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return;
@@ -1402,7 +1402,7 @@ using ::D2Common::Units::GetTypeInline;
 
 // Applies the Ghostly monster modifier (umod) to pUnit. Validates the unit is a live UNIT_MONSTER with a game pointer and that bUnknown (apply flag) is set, then ORs 0x40 into the monster-data type flags, sets a 80% (0x50) damage-resist stat, applies champion stats, and adds cold min/max damage scaled from monlvl.txt DM[] by difficulty (clamped 0-2) using GetUmodConstant(diff+0x16/+0x19) percentages, plus a fixed 150-frame (0x96) cold length. No-op if unit/game null or apply flag clear. Server-side monster spawn modifier.
 // 1.14d mac: 001e65e0
-void __fastcall MonumodApplyGhostly(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnknown) {
+void __fastcall MonumodApplyGhostly(::UNIT * pUnit, int32_t nIndex, BOOL bUnknown) {
     if (GetTypeInline(pUnit) != UNIT_MONSTER) {
       return;
     }
@@ -1445,7 +1445,7 @@ void __fastcall MonumodApplyGhostly(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUn
 }
 
 // 1.14d mac: 001e67d2
-void __fastcall MonumodApplyFanatic(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnique) {
+void __fastcall MonumodApplyFanatic(::UNIT * pUnit, int32_t nIndex, BOOL bUnique) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER && bUnique)) {
       return;
     }
@@ -1456,7 +1456,7 @@ void __fastcall MonumodApplyFanatic(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUn
 
 
 // 1.14d mac: 001e6819
-void __fastcall MonumodApplyPossessed(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnique) {
+void __fastcall MonumodApplyPossessed(::UNIT * pUnit, int32_t nIndex, BOOL bUnique) {
     if (!(GetTypeInline(pUnit) == UNIT_MONSTER && bUnique)) {
       return;
     }
@@ -1470,7 +1470,7 @@ void __fastcall MonumodApplyPossessed(D2UnitStrc * pUnit, int32_t nIndex, BOOL b
 }
 
 // 1.14d mac: 001e6855
-void __fastcall MonumodApplyBerserk(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnique) {
+void __fastcall MonumodApplyBerserk(::UNIT * pUnit, int32_t nIndex, BOOL bUnique) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER)) {
       return;
     }
@@ -1498,7 +1498,7 @@ void __fastcall MonumodApplyBerserk(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUn
 }
 
 // 1.14d mac: 001e6984
-void __fastcall MonumodSetEventTimer(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnused) {
+void __fastcall MonumodSetEventTimer(::UNIT * pUnit, int32_t nIndex, BOOL bUnused) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER)) {
       return;
     }
@@ -1513,7 +1513,7 @@ void __fastcall MonumodSetEventTimer(D2UnitStrc * pUnit, int32_t nIndex, BOOL bU
 
 // Monster unique-modifier handler that grants resistances. For a monster unit (when bUnknown is set), dispatched by nIndex (modifier id): index 0x1c doubles armorclass and adds 0x32 to damageresist; 8 ("Stone Skin") and 0x1b raise cold/fire/light resist (+0x28 / +0x14) but bail once two or more resists are already capped (>99); single-element mods 9/0x12/0x11/0x17 add +0x4b to fire/cold/light/poison resist, 0x19 adds +0x14 magicresist. Modifies the unit's resist stats in place via SetUnitStat.
 // 1.14d mac: 001e558b
-int __fastcall MagicResist(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnknown) {
+int __fastcall MagicResist(::UNIT * pUnit, int32_t nIndex, BOOL bUnknown) {
     // codegen-chosen: the body nested under the type and immunity tests, and under VC8 no value on the paths that fall off the end, as the original.
     if (D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER && bUnknown) {
       if (nIndex == 0x1c) {
@@ -1615,7 +1615,7 @@ int __fastcall MagicResist(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnknown) {
 }
 
 // 1.14d mac: 001e6570
-void __fastcall TeleHeal(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnique) {
+void __fastcall TeleHeal(::UNIT * pUnit, int32_t nIndex, BOOL bUnique) {
     if (!((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_MONSTER && bUnique)) {
       return;
     }
@@ -1627,7 +1627,7 @@ void __fastcall TeleHeal(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnique) {
 
 // Applies the Aura Enchanted monster modifier to pUnit (must be UNIT_MONSTER with bUnknown!=0). Determines an aura tier index (0–8) by comparing the unit's level against eight global threshold globals, then picks a specific aura entry using the monster's name seed as an RNG. Computes skill level from the entry's formula. Special-cases nBossNo==0x25 (Diablo clone) forcing roll=5, and nClassId==0x2c0 (Infector of Souls) hardcoding Conviction at level 20. Sets the chosen aura skill and selects it on the right-hand slot.
 // 1.14d mac: 001e4943
-void __fastcall AuraEnchanted(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnknown) {
+void __fastcall AuraEnchanted(::UNIT * pUnit, int32_t nIndex, BOOL bUnknown) {
     // Static local variables (originally global data)
     static D2AuraEnchantedStrc gaAuraEnchantedTable[8] = {
     {
@@ -1737,7 +1737,7 @@ void __fastcall AuraEnchanted(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnknown)
 
 // Applies the ExtraStrong unique-mod stat bonuses to a monster unit. Reads champion/unique damage-percent and to-hit-percent constants from MonUMod.txt rows 0xC/0xD (normal) or 0xD/0xE (bUnknown=true), scales them by the current difficulty's ChampionDamageBonus, halves damage for Viper class (nClassId==0x76), then calls AddUnitStat for UNITSTAT_damagepercent and UNITSTAT_item_tohit_percent.
 // 1.14d mac: 001e5348
-void __fastcall ExtraStrong(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnique) {
+void __fastcall ExtraStrong(::UNIT * pUnit, int32_t nIndex, BOOL bUnique) {
     D2MonUModTxt* pUmodEntry;
     int nDamageBonus;
     int nToHitBonus;
@@ -1810,7 +1810,7 @@ void __fastcall ExtraStrong(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnique) {
 }
 
 // 1.14d mac: 001e54fc
-void __fastcall ExtraFast(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnknown) {
+void __fastcall ExtraFast(::UNIT * pUnit, int32_t nIndex, BOOL bUnknown) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER)) {
       return;
     }
@@ -1856,7 +1856,7 @@ void __fastcall ExtraFast(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnknown) {
 
 // Applies the Fire Enchanted monster modifier (umod) to pUnit. Requires a live UNIT_MONSTER with a game pointer. Derives difficulty (0-2) and a single/multiplayer flag (BNET_HOST + SINGLEPLAYER => 0 else 1), reads the unit level, and indexes monlvl.txt DM[mp*3+diff] for a base damage. Computes fire min/max damage from GetUmodConstant: index diff+0x10/+0x13 when bUnknown==0 else diff+0x1c/+0x1f (min uses a /100 reciprocal-multiply, max uses *base/100), adds UNITSTAT_firemindam/firemaxdam, then chains MagicResist. No-op if unit/game null or monlvl row out of range.
 // 1.14d mac: 001e5984
-void __fastcall FireEnchanted(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnique) {
+void __fastcall FireEnchanted(::UNIT * pUnit, int32_t nIndex, BOOL bUnique) {
     uint32_t nDifficulty;
     int bIsMultiplayer;
     if (!pUnit) {
@@ -1884,7 +1884,7 @@ void __fastcall FireEnchanted(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnique) 
 
 // Applies the Lightning Enchanted monster modifier (umod) to pUnit. Identical structure to FireEnchanted: requires a live UNIT_MONSTER + game pointer, derives difficulty (0-2) and single/multiplayer flag, reads unit level, indexes monlvl.txt DM[mp*3+diff], and computes light min/max damage from GetUmodConstant (diff+0x10/+0x13, or +0x1c/+0x1f when bUnknown set), adding UNITSTAT_lightmindam/lightmaxdam and chaining MagicResist. No-op on null unit/game or out-of-range monlvl row.
 // 1.14d mac: 001e5df2
-void __fastcall LightningEnchanted(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnique) {
+void __fastcall LightningEnchanted(::UNIT * pUnit, int32_t nIndex, BOOL bUnique) {
     uint32_t nDifficulty;
     int bIsMultiplayer;
     if (!pUnit) {
@@ -1914,7 +1914,7 @@ using ::D2Common::Units::GetTypeInline;
 
 // Monster modifier (umod) application for the Cold Enchanted boss affix. For a UNIT_MONSTER, derives difficulty index (0/1/2) and a single-vs-multiplayer index, reads the level-scaled damage base from MonLvl.txt DM[], and using GetUmodConstant scalars computes and adds cold min/max damage (UNITSTAT_coldmindam/coldmaxdam) and a cold-length stat. Picks the normal vs alternate (bUnknown) constant set. Then chains into MagicResist for the affix's resistance component. No return value.
 // 1.14d mac: 001e5fb3
-void __fastcall ColdEnchanted(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnique) {
+void __fastcall ColdEnchanted(::UNIT * pUnit, int32_t nIndex, BOOL bUnique) {
     uint32_t nDifficulty;
     int bIsMultiplayer;
     if (!pUnit) {
@@ -1943,7 +1943,7 @@ void __fastcall ColdEnchanted(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnique) 
 
 // Monster modifier (umod) application for the Poison Enchanted boss affix. Same shape as ColdEnchanted: for a UNIT_MONSTER derives difficulty (0/1/2) and SP/MP index, reads level-scaled base damage from MonLvl.txt DM[], and via GetUmodConstant scalars adds poison min/max damage (UNITSTAT_poisonmindam/poisonmaxdam) and poison length (note length uses (idx*5+0x96)*2). Selects normal vs alternate (bUnknown) constant set, then chains into MagicResist. No return value.
 // 1.14d mac: 001e61ad
-void __fastcall PoisonEnchanted(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnique) {
+void __fastcall PoisonEnchanted(::UNIT * pUnit, int32_t nIndex, BOOL bUnique) {
     uint32_t nDifficulty;
     int bIsMultiplayer;
     if (!pUnit) {
@@ -1972,7 +1972,7 @@ void __fastcall PoisonEnchanted(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnique
 
 // Applies the Mana Burn monster modifier (umod) to pUnit. Same structure as Fire/LightningEnchanted: requires a live UNIT_MONSTER + game pointer, derives difficulty (0-2) and single/multiplayer flag, reads unit level, and indexes monlvl.txt DM[mp*3+diff]. Computes the drain amounts from GetUmodConstant (diff+0x10/+0x13 or +0x1c/+0x1f when bUnknown set) and adds UNITSTAT_manadrainmindam/manadrainmaxdam, each scaled by 0x100 (256, mana fixed-point) before chaining MagicResist. No-op on null unit/game or out-of-range monlvl row.
 // 1.14d mac: 001e63a9
-void __fastcall ManaBurn(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnique) {
+void __fastcall ManaBurn(::UNIT * pUnit, int32_t nIndex, BOOL bUnique) {
     uint32_t nDifficulty;
     int bIsMultiplayer;
     if (!pUnit) {
@@ -2003,7 +2003,7 @@ void __fastcall ManaBurn(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnique) {
 namespace D2Game::Monsters {
 
 // 1.14d mac: 001e6d3d
-void __fastcall UmodDispatchInitFunc(D2UnitStrc * pUnit, int32_t nUModId, BOOL bApply) {
+void __fastcall UmodDispatchInitFunc(::UNIT * pUnit, int32_t nUModId, BOOL bApply) {
     if (!Umod::aUmodInitTable[nUModId]) {
       return;
     }
@@ -2013,7 +2013,7 @@ void __fastcall UmodDispatchInitFunc(D2UnitStrc * pUnit, int32_t nUModId, BOOL b
 
 // Applies all active MonUMod enchantment init functions to a monster unit. First, if bSpawnMinions is nonzero, spawns minions via sSpawnMinionsForBoss. Then iterates the global gnEnchantmentEffectOffset table, calling each non-null aUmodInitTable entry and dispatching to minions via UmodDispatchInitFunc. Finally, iterates the unit's own MonUModList (up to 9 slots) repeating the same init + dispatch for each assigned enchantment ID.
 // 1.14d mac: 001e3dfd
-static void __stdcall sUmodApplyEnchantmentsToMonster(::SGAMEDATA * pGame, D2RoomCoordListStrc * pCoordList, D2UnitStrc * pUnit, int32_t bSpawnMinions, int32_t nMinionCountMin, int32_t nMinionCountMax) {
+static void __stdcall sUmodApplyEnchantmentsToMonster(::SGAMEDATA * pGame, D2RoomCoordListStrc * pCoordList, ::UNIT * pUnit, int32_t bSpawnMinions, int32_t nMinionCountMin, int32_t nMinionCountMax) {
     // Static local variables (originally global data)
     static int gnEnchantmentEffectOffset_Lightning[4] = { 0x1, 0x2, 0x3, 0x4 }; D2_STATIC_GUARD(gnEnchantmentEffectOffset_Lightning, "D2Game::Monsters::sUmodApplyEnchantmentsToMonster::gnEnchantmentEffectOffset_Lightning");
 
@@ -2059,7 +2059,7 @@ static void __stdcall sUmodApplyEnchantmentsToMonster(::SGAMEDATA * pGame, D2Roo
 }
 
 // Computes a unit's elemental min/max damage from its level and writes it into the given stats. pGame points to a game/context struct supplying difficulty (offset 0x6d) and a hardcore/multiplayer flag (0x6a/0x74) used to index the MonLvl.DM damage column. Looks up the level-clamped MonLvl row, reads its base damage, scales min by MonUMod[0x1c].constants/100 and max by MonUMod[0x1f].constants/100, then stores them into stats eUnitStat (min) and eStat1 (max) — via SetUnitStat for non-monsters or D2AddStatToStatsListEx (base stats list) for monsters. If eStat2 is valid, adds the unit's current eStat2 value +0x28 the same way. Skips missiles whose missiles.txt flags2 bit 0x20 is set.
-static void __stdcall sSetElementalDamageFromLevel(D2UnitStrc * pUnit, eD2UnitStat eUnitStat, eD2UnitStat eStat1, eD2UnitStat eStat2, ::SGAMEDATA * pGame) {
+static void __stdcall sSetElementalDamageFromLevel(::UNIT * pUnit, eD2UnitStat eUnitStat, eD2UnitStat eStat1, eD2UnitStat eStat2, ::SGAMEDATA * pGame) {
     if (pUnit && UnitGetType(pUnit) == UNIT_MISSILE) {
       const int nMissileId = UnitGetClass(pUnit);
       D2MissilesTxt* pMissilesTxt = nMissileId >= 0 && nMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nMissileId : nullptr;
@@ -2109,7 +2109,7 @@ static void __stdcall sSetElementalDamageFromLevel(D2UnitStrc * pUnit, eD2UnitSt
 
 // Applies the Amplify Damage curse (skill 0x42) from pUnit onto pAttacker. Validates attack eligibility and skill table bounds, then builds a D2StateExArgStrc with duration and stat values derived from skills.txt aura columns, calls SetStateWithExpiryTime to attach the state, and iterates remaining aura stats to add them to the resulting stat list.
 // 1.14d mac: 001e9610
-void __fastcall ApplyAmplifyDamageCurse(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, int32_t nSkillLevel) {
+void __fastcall ApplyAmplifyDamageCurse(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pTarget, int32_t nSkillLevel) {
     if (!UNIT::SUnit::CheckIfCanAttackTarget(pGame, pUnit, pTarget)) {
       return;
     }
@@ -2146,7 +2146,7 @@ void __fastcall ApplyAmplifyDamageCurse(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
 }
 
 // 1.14d mac: 001e6d59
-void __fastcall CastAmplifyDamageOnHit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t bShouldTrigger) {
+void __fastcall CastAmplifyDamageOnHit(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t dwUnused1, int32_t bShouldTrigger) {
     if (!bShouldTrigger) {
       return;
     }
@@ -2173,7 +2173,7 @@ void __fastcall CastAmplifyDamageOnHit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
 }
 
 // 1.14d mac: 001e6e47
-void __fastcall OnDeathScheduleDelayed(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t bShouldTrigger) {
+void __fastcall OnDeathScheduleDelayed(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t dwUnused1, int32_t bShouldTrigger) {
     if (!(bShouldTrigger && (!pUnit || UnitGetMode(pUnit) == Death))) {
       return;
     }
@@ -2183,7 +2183,7 @@ void __fastcall OnDeathScheduleDelayed(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
 
 // Server-side handler for a monster corpse explosion (Necromancer Corpse Explosion skill or similar). Spawns a MISSILE_Monstercorpseexplode at the corpse's position, scales damage from MonStats using difficulty-dependent CEDamagePercent (Normal -25%, Nightmare -33%, Hell -87.5% reduction), then applies AoE physical damage around the origin via DamageApplyAreaOfEffectDamage.
 // 1.14d mac: 001e6e99
-void __fastcall CorpseExplode(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t nUnused1, int32_t nUnused2) {
+void __fastcall CorpseExplode(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t nUnused1, int32_t nUnused2) {
     int64_t nDivResult;
     D2DamageStrc sDamage;
     D2MonStatsInitStrc sMonStats;
@@ -2210,7 +2210,7 @@ void __fastcall CorpseExplode(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t 
       nPosY = 0;
     }
 
-    D2UnitStrc* pCorpseMissile = SKILLS::SkillsServer::CreatingAMissile(pGame, MISSILE_Monstercorpseexplode, pUnit, SKILL_Attack, 1, 0, 0, nPosX, nPosY, 1);
+    ::UNIT* pCorpseMissile = SKILLS::SkillsServer::CreatingAMissile(pGame, MISSILE_Monstercorpseexplode, pUnit, SKILL_Attack, 1, 0, 0, nPosX, nPosY, 1);
     if (!pCorpseMissile) {
       return;
     }
@@ -2255,7 +2255,7 @@ void __fastcall CorpseExplode(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t 
 }
 
 // 1.14d mac: 001e8935
-void __fastcall CorpseExplodeFixed(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t nUModId, int32_t bUnique) {
+void __fastcall CorpseExplodeFixed(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t nUModId, int32_t bUnique) {
     int nPosX;
     int nPosY;
     D2DamageStrc sDamage;
@@ -2277,7 +2277,7 @@ void __fastcall CorpseExplodeFixed(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint
       nPosY = 0;
     }
 
-    D2UnitStrc* pMissile = SKILLS::SkillsServer::CreatingAMissile(pGame, MISSILE_Monstercorpseexplode, pUnit, SKILL_Attack, 1, 0, 0, nPosX, nPosY, 1);
+    ::UNIT* pMissile = SKILLS::SkillsServer::CreatingAMissile(pGame, MISSILE_Monstercorpseexplode, pUnit, SKILL_Attack, 1, 0, 0, nPosX, nPosY, 1);
     if (!pMissile) {
       return;
     }
@@ -2290,13 +2290,13 @@ void __fastcall CorpseExplodeFixed(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint
 
 // Fires a Death Nova missile ring from a Shadow Warrior/Master minion when bShouldTrigger != 0. Selects the missile skill based on the owner's ShadowWarrior skill level (clamped to SKILL_Kick..SKILL_PoisonJavelin), then overrides to SKILL_Kick if the unit's life percentage exceeds 10%. Calls CreateMissileRing with missile id 0x5A at the calculated velocity.
 // 1.14d mac: 001e94c4
-void __fastcall ShadowDeathNova(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t bShouldTrigger) {
+void __fastcall ShadowDeathNova(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t dwUnused1, int32_t bShouldTrigger) {
     if (!bShouldTrigger) {
       return;
     }
 
     int32_t nSkillLevel = 1;
-    D2UnitStrc* pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
+    ::UNIT* pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
     if (pOwner) {
       D2SkillStrc* pSkill = D2Common::Skills::GetSkillByEnum(pOwner, SKILL_ShadowWarrior);
       if (pSkill) {
@@ -2314,7 +2314,7 @@ void __fastcall ShadowDeathNova(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_
 
 // Server-side: emits the radial lightning-bolt nova fired by a lightning-enchanted unique monster when it is hit (row 17 column 2, run by timer event 7 that LightningEnchantedModeChange schedules on GetHit; also called directly by CastLightningUniqueBoltsIfNotGetHit). When bShouldTrigger is set and at least 10 game frames have passed since the last burst (stored in the monster's data field), sets the monster's lightning-enchant flag bit, records the current game frame, computes skill level = unit level/2 (min 1), then builds a D2SkillArgStrc at the unit's position and spawns MISSILE_Lightunique charged bolts using InitChargedBoltPath. Offsets are taken from the gnElementalDamageScale_LightningUnique / gnEnchantmentApplyScale_Lightning tables (4 directions x 2 bolts each). If <10 frames elapsed it instead clears the enchant flag bit and returns. No return value.
 // 1.14d mac: 001e777a
-void __fastcall CastLightningUniqueBolts(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t bShouldTrigger) {
+void __fastcall CastLightningUniqueBolts(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t dwUnused1, int32_t bShouldTrigger) {
     // Static local variables (originally global data)
     static int gaMissileOffsets_LightningUniqueX[4] = { 0x0, 0x1, 0x0, -0x1 }; D2_STATIC_GUARD(gaMissileOffsets_LightningUniqueX, "D2Game::Monsters::CastLightningUniqueBolts::gaMissileOffsets_LightningUniqueX");
 
@@ -2429,7 +2429,7 @@ void __fastcall CastLightningUniqueBolts(::SGAMEDATA * pGame, D2UnitStrc * pUnit
 }
 
 // 1.14d mac: 001e7987
-void __fastcall CastLightningUniqueBoltsIfNotGetHit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t bShouldTrigger) {
+void __fastcall CastLightningUniqueBoltsIfNotGetHit(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t dwUnused1, int32_t bShouldTrigger) {
     if (!(bShouldTrigger && (!pUnit || UnitGetMode(pUnit) != eD2PlayerAnimMode_ns::Run))) {
       return;
     }
@@ -2438,7 +2438,7 @@ void __fastcall CastLightningUniqueBoltsIfNotGetHit(::SGAMEDATA * pGame, D2UnitS
 }
 
 // 1.14d mac: 001e79a6
-void __fastcall DeathMissileRing(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t bShouldTrigger) {
+void __fastcall DeathMissileRing(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t dwUnused1, int32_t bShouldTrigger) {
     if (!bShouldTrigger) {
       return;
     }
@@ -2454,7 +2454,7 @@ void __fastcall DeathMissileRing(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32
 }
 
 // 1.14d mac: 001e727f
-void __fastcall DeathPoisonCloud(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t nUModId, int32_t bUnique) {
+void __fastcall DeathPoisonCloud(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t nUModId, int32_t bUnique) {
     int nPosY;
     int32_t nPosX;
     int32_t nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
@@ -2484,7 +2484,7 @@ void __fastcall DeathPoisonCloud(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32
 }
 
 // 1.14d mac: 001e9590
-void __fastcall KillWithMinions(D2UnitStrc * pUnit, ::SGAMEDATA * pGame, void * pUnused) {
+void __fastcall KillWithMinions(::UNIT * pUnit, ::SGAMEDATA * pGame, void * pUnused) {
     D2ModeChangeStrc sKillStrc;
     Ai::AiGeneral::FreeAiOfMinions(pUnit);
     Ai::AiGeneral::AssignMinionOwner(pGame, pUnit, -1, UNIT_MONSTER, 0, 0);
@@ -2498,13 +2498,13 @@ void __fastcall KillWithMinions(D2UnitStrc * pUnit, ::SGAMEDATA * pGame, void * 
 
 // Passes KillWithMinions by address.
 // 1.14d mac: 001e7664
-void __fastcall OnDeathKillOwnerAndMinions(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t dwUnused2) {
+void __fastcall OnDeathKillOwnerAndMinions(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t dwUnused1, int32_t dwUnused2) {
     D2ModeChangeStrc sOwnerKillStrc;
     if (!(!pUnit || UnitGetMode(pUnit) == Death)) {
       return;
     }
 
-    D2UnitStrc* pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
+    ::UNIT* pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
     if (!pOwner) {
       return;
     }
@@ -2520,7 +2520,7 @@ void __fastcall OnDeathKillOwnerAndMinions(::SGAMEDATA * pGame, D2UnitStrc * pUn
 }
 
 // 1.14d mac: 001e7a2c
-void __fastcall UmodAddBaseDamageBonus(::SGAMEDATA * dwUnused1, D2UnitStrc * pUnit, uint32_t dwUnused2, int32_t dwUnused3) {
+void __fastcall UmodAddBaseDamageBonus(::SGAMEDATA * dwUnused1, ::UNIT * pUnit, uint32_t dwUnused2, int32_t dwUnused3) {
     int nMinDmg = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_mindamage, 0);
     int nMaxDmg = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_maxdamage, 0);
     if (!(nMaxDmg > 0 && (!pUnit || UnitGetClass(pUnit) != 0x10f))) {
@@ -2542,7 +2542,7 @@ void __fastcall UmodAddBaseDamageBonus(::SGAMEDATA * dwUnused1, D2UnitStrc * pUn
 }
 
 // 1.14d mac: 001e7b2c
-void __fastcall ScaleMissileDamageByOwner(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t dwUnused2) {
+void __fastcall ScaleMissileDamageByOwner(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t dwUnused1, int32_t dwUnused2) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_MISSILE)) {
       return;
     }
@@ -2553,7 +2553,7 @@ void __fastcall ScaleMissileDamageByOwner(::SGAMEDATA * pGame, D2UnitStrc * pUni
       return;
     }
 
-    D2UnitStrc* pOwner = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
+    ::UNIT* pOwner = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
     if (!(pOwner && UnitGetClass(pOwner) == 0x10f)) {
       return;
     }
@@ -2575,7 +2575,7 @@ void __fastcall ScaleMissileDamageByOwner(::SGAMEDATA * pGame, D2UnitStrc * pUni
 
 // Spawns the Burning Dead Archer / Afflicted bug-lightning death-bolt salvo on unit death. Fires 4 directional pairs (8 total) of MISSILE_Buglightning using offsets from gaMissileOffsets_BugLightningX/Y, with InitChargedBoltPath as the init callback. Level is taken from UNITSTAT_level; dwUnused1/dwUnused2 are ignored (death-event signature padding).
 // 1.14d mac: 001e7c96
-void __fastcall BugLightningDeathBolts(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t dwUnused2) {
+void __fastcall BugLightningDeathBolts(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t dwUnused1, int32_t dwUnused2) {
     // Static local variables (originally global data)
     static int gaMissileOffsets_BugLightningY[4] = { -0x1, 0x0, 0x1, 0x0 }; D2_STATIC_GUARD(gaMissileOffsets_BugLightningY, "D2Game::Monsters::BugLightningDeathBolts::gaMissileOffsets_BugLightningY");
     static int gaMissileOffsets_BugLightningX[4] = { 0x0, 0x1, 0x0, -0x1 }; D2_STATIC_GUARD(gaMissileOffsets_BugLightningX, "D2Game::Monsters::BugLightningDeathBolts::gaMissileOffsets_BugLightningX");
@@ -2652,7 +2652,7 @@ void __fastcall BugLightningDeathBolts(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
 }
 
 // 1.14d mac: 001e835f
-void __fastcall UmodSetRandomElementalDamage(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t bShouldTrigger) {
+void __fastcall UmodSetRandomElementalDamage(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t dwUnused1, int32_t bShouldTrigger) {
     // Static local variables (originally global data)
     static int gaMissileOffsets_ColdMinion[15] = {
     0x30,
@@ -2682,7 +2682,7 @@ void __fastcall UmodSetRandomElementalDamage(::SGAMEDATA * pGame, D2UnitStrc * p
 }
 
 // 1.14d mac: 001e8627
-void __fastcall UmodSetRandomElementalForMissile(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t bShouldTrigger) {
+void __fastcall UmodSetRandomElementalForMissile(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t dwUnused1, int32_t bShouldTrigger) {
     if (!(bShouldTrigger && pUnit && UnitGetType(pUnit) == UNIT_MISSILE)) {
       return;
     }
@@ -2692,7 +2692,7 @@ void __fastcall UmodSetRandomElementalForMissile(::SGAMEDATA * pGame, D2UnitStrc
 
 // Server-side tick handler: when bShouldTrigger is set, rolls the unit's seed for a chance (>29/100) to find a player target, picks the first occupied belt slot, clones the item via serialized data, finds a drop spot near the owner, drops the clone, then consumes and removes the original belt item and re-sorts the belt column.
 // 1.14d mac: 001e8179
-void __fastcall StealPotionFromBelt(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t bShouldTrigger) {
+void __fastcall StealPotionFromBelt(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t dwUnused1, int32_t bShouldTrigger) {
     if (!bShouldTrigger) {
       return;
     }
@@ -2701,14 +2701,14 @@ void __fastcall StealPotionFromBelt(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uin
       return;
     }
 
-    D2UnitStrc* pTargetPlayer = UNIT::SUnit::GetTargetEx(pGame, pUnit);
+    ::UNIT* pTargetPlayer = UNIT::SUnit::GetTargetEx(pGame, pUnit);
     if (!pTargetPlayer || UnitGetType(pTargetPlayer) != UNIT_PLAYER) {
       return;
     }
 
     D2InventoryStrc* pInventory = pTargetPlayer->pInventory;
     for (int i = 0; i < 0x10; i++) {
-      D2UnitStrc* pBeltItem = D2Common::INVENTORY::Inventory::GetItemInBeltSlot(pInventory, i);
+      ::UNIT* pBeltItem = D2Common::INVENTORY::Inventory::GetItemInBeltSlot(pInventory, i);
       if (pBeltItem) {
         if (UnitGetType(pBeltItem) != UNIT_ITEM || UnitGetMode(pBeltItem) != Walk) {
           return;
@@ -2718,7 +2718,7 @@ void __fastcall StealPotionFromBelt(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uin
           return;
         }
 
-        D2UnitStrc* pClonedItem = ITEMS::Items::Drop::DuplicateFromSerializedData(pGame, pBeltItem, pTargetPlayer, 1);
+        ::UNIT* pClonedItem = ITEMS::Items::Drop::DuplicateFromSerializedData(pGame, pBeltItem, pTargetPlayer, 1);
         POINT ptOwnerPos;
         D2Common::Units::GetCoords(pTargetPlayer, &ptOwnerPos);
         POINT ptDropPos;
@@ -2740,7 +2740,7 @@ void __fastcall StealPotionFromBelt(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uin
 
 // Routes a monster's death event to its boss-specific handler based on nClassId. Handles Bloodraven (ranged special), Radament (ring attack), Mephisto (death missile), Izual (melee skill), Andariel (ranged short), Overseer (ranged normal), Uber Mephisto/Baal/Diablo (loot drop check), and no-op uber variants. Only triggers the handler if the unit is actually in Death anim mode (except Overseer/Uber which check null too).
 // 1.14d mac: 001e7ef2
-void __fastcall DispatchSpecialDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t dwUnused2) {
+void __fastcall DispatchSpecialDeath(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t dwUnused1, int32_t dwUnused2) {
     // codegen-chosen: the class id switched on unsigned and every arm tests the mode through a null guard, as the original does.
     switch (!pUnit ? (uint32_t)-1 : (uint32_t)UnitGetClass(pUnit)) {
       case MonsterUnitAndariel:
@@ -2792,7 +2792,7 @@ void __fastcall DispatchSpecialDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit, ui
 
 // Death handler for the Andariel Queen Bee / Spider Queen: spawns MISSILE_Queenpoisoncloud in four cardinal directions (±X, ±Y) from the unit's position. Each direction fires 2 missiles via CreatingMissile with InitChargedBoltPath as the path function and the unit's level as the toHit value. Called as a fastcall death callback with pGame and pUnit.
 // 1.14d mac: 001e7fed
-void __fastcall QueenPoisonCloudDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t dwUnused2) {
+void __fastcall QueenPoisonCloudDeath(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t dwUnused1, int32_t dwUnused2) {
     D2SkillArgStrc sSkillArg;
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nFlags = 0x21;
@@ -2820,7 +2820,7 @@ void __fastcall QueenPoisonCloudDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit, u
 
 // Server-side missile hit handler that splits an Aura-Enchanted monster's missile into two diverging copies on impact. Validates the missile has the split flag set (flags2 & 0x10) and the owner is not aura-enchanted (type 0x80). Computes perpendicular offset directions from owner to target, spawns two child missiles via CreatingAMissile, and temporarily sets/clears the owner's 0x80 monster-type bit to prevent recursion.
 // 1.14d mac: 001e8645
-void __fastcall MissileSplitOnHit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwUnused1, uint32_t nTargetX) {
+void __fastcall MissileSplitOnHit(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t dwUnused1, uint32_t nTargetX) {
     D2SeedStrc sSeed;
     uint32_t nTargetY;
     uint16_t* pMonType;
@@ -2831,8 +2831,8 @@ void __fastcall MissileSplitOnHit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint3
     eMissilesId nMissileId = UnitGetClass(pUnit);
     ::SGAMEDATA* pGameLocal = pGame;
     eMissilesId eMissileId = nMissileId;
-    D2UnitStrc* pMissileUnit = pUnit;
-    D2UnitStrc* pOwnerUnit = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
+    ::UNIT* pMissileUnit = pUnit;
+    ::UNIT* pOwnerUnit = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
     D2MissilesTxt* pMissilesTxt;
     if (!(pOwnerUnit && (pMissilesTxt = (int)nMissileId >= 0 && (int)nMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nMissileId : nullptr) && !(pMissilesTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4]))) {
       return;
@@ -2844,7 +2844,7 @@ void __fastcall MissileSplitOnHit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint3
     }
 
     D2DynamicPathStrc* pMissileDynPath = pUnit->pPath.pDynamicPath;
-    D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGameLocal, pOwnerUnit);
+    ::UNIT* pTarget = UNIT::SUnit::GetTargetEx(pGameLocal, pOwnerUnit);
     if (!pTarget) {
       nTargetX = D2Common::PATH::DynamicPath::GetXSP1(pMissileDynPath);
       nTargetY = D2Common::PATH::DynamicPath::GetYSP1(pMissileDynPath);
@@ -2894,7 +2894,7 @@ void __fastcall MissileSplitOnHit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint3
 }
 
 // 1.14d mac: 001e7728
-void __fastcall LightningEnchantedModeChange(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t bShouldTrigger) {
+void __fastcall LightningEnchantedModeChange(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t dwUnused1, int32_t bShouldTrigger) {
     if (!(bShouldTrigger && pUnit && UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Run)) {
       return;
     }
@@ -2903,7 +2903,7 @@ void __fastcall LightningEnchantedModeChange(::SGAMEDATA * pGame, D2UnitStrc * p
 }
 
 // 1.14d mac: 001e7227
-void __fastcall ScheduleDeathEvent(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nEventId, int32_t bShouldTrigger) {
+void __fastcall ScheduleDeathEvent(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nEventId, int32_t bShouldTrigger) {
     if (!((bShouldTrigger || nEventId != 0x12) && (!pUnit || UnitGetMode(pUnit) == Death))) {
       return;
     }
@@ -2912,7 +2912,7 @@ void __fastcall ScheduleDeathEvent(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int3
 }
 
 // 1.14d mac: 001e907f
-void __fastcall OnDeathTryScheduleRevive(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t dwUnused2) {
+void __fastcall OnDeathTryScheduleRevive(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t dwUnused1, int32_t dwUnused2) {
     D2MonStatsTxt* pMonStatsTxt;
     int32_t nClassIdTmp;
     if (!(!pUnit || UnitGetMode(pUnit) == Death)) {
@@ -2940,7 +2940,7 @@ void __fastcall OnDeathTryScheduleRevive(::SGAMEDATA * pGame, D2UnitStrc * pUnit
 
 // AI callback that resurrects a monster that has just died via SKILL_SelfResurrect. Validates that the monster is dead, lacks a passive-state lock, is not a quest-flagged boss, is not Champion-aligned, and that its current tile is unblocked; if all checks pass, casts self-resurrection, clears the NOXP/NOTC flags, increments AI argument 1, and schedules the next think event.
 // 1.14d mac: 001e9170
-void __fastcall SelfResurrect(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t dwUnused2) {
+void __fastcall SelfResurrect(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t dwUnused1, int32_t dwUnused2) {
     BOOL _bIsDead;
     bool bIsDead;
     int nClassId;
@@ -2996,7 +2996,7 @@ void __fastcall SelfResurrect(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t 
 
 // MonUMod handler, only reached through g_MonsterUModHandlerTable row 35. On death (or no unit) sets STATE_shatter.
 // 1.14d mac: 001e93d5
-void __fastcall ShatterOnDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t nUModId, int32_t nUnused) {
+void __fastcall ShatterOnDeath(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t nUModId, int32_t nUnused) {
     if (!(!pUnit || UnitGetMode(pUnit) == Death)) {
       return;
     }
@@ -3005,7 +3005,7 @@ void __fastcall ShatterOnDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t
 }
 
 // 1.14d mac: 001e7e22
-void __fastcall HandleMinionDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t dwUnused2) {
+void __fastcall HandleMinionDeath(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t dwUnused1, int32_t dwUnused2) {
     BOOL _bIsDead;
     bool bIsDead;
     D2ModeChangeStrc sKillStrc;
@@ -3020,7 +3020,7 @@ void __fastcall HandleMinionDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint3
       return;
     }
 
-    D2UnitStrc* pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
+    ::UNIT* pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
     if (pOwner && UnitGetType(pOwner) == UNIT_PLAYER) {
       PLAYER::PlayerPets::RemovePetByGuidAndNotify(pGame, pOwner, !pUnit ? -1 : UnitGetId(pUnit), 1);
       return;
@@ -3032,7 +3032,7 @@ void __fastcall HandleMinionDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint3
 
 // Initialises level and attack-rating stats for a monster unit spawned via a UMOD (unit-modifier) entry. Derives monster level from the room's level record and the game difficulty/expansion flags stored in the pUModEntry struct, clamped to minimum 1. Sets UNITSTAT_level and UNITSTAT_tohit (capped at 90). For specific monster class IDs 0x146-0x171 (elemental enchanted types), also adds elemental damage stats (fire, lightning, poison) scaled from the computed level. Halts with an internal error if pUnit is not a monster.
 // 1.14d mac: 001e734e
-void __fastcall UmodSetLevelAndAttackRating(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t dwUnused2) {
+void __fastcall UmodSetLevelAndAttackRating(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t dwUnused1, int32_t dwUnused2) {
     int nMonLevel = 2;
     const eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(pUnit));
     if (eLevel != LEVEL_None) {
@@ -3089,7 +3089,7 @@ void __fastcall UmodSetLevelAndAttackRating(::SGAMEDATA * pGame, D2UnitStrc * pU
 
 // Server-side monster skill handler that deals physical AoE damage centered on the casting monster. Reads El1MinD/El1MaxD from MonStatsTxt for the damage range, rolls a random value using the unit's RNG seed, scales by unit level and a difficulty-dependent multiplier from MonStatsTxt, then calls DamageApplyAreaOfEffectDamage with zero magic damage flags. dwUnused1/dwUnused2 are not consumed.
 // 1.14d mac: 001e8a64
-void __fastcall AoEPhysicalDamage(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t dwUnused2) {
+void __fastcall AoEPhysicalDamage(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t dwUnused1, int32_t dwUnused2) {
     int32_t nPosY;
     uint32_t nDmgRoll;
     D2MonStatsTxt* pMonStatsTxt;
@@ -3130,7 +3130,7 @@ void __fastcall AoEPhysicalDamage(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint3
 }
 
 // 1.14d mac: 001e8bfd
-void __fastcall HandleModeTransition(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t dwUnused2) {
+void __fastcall HandleModeTransition(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t dwUnused1, int32_t dwUnused2) {
     eD2MonsterAnimMode eAnimMode;
     if (pUnit) {
       D2ModeChangeStrc sKillStrc;
@@ -3151,8 +3151,8 @@ void __fastcall HandleModeTransition(::SGAMEDATA * pGame, D2UnitStrc * pUnit, ui
 
 // Trigger suicide monster explosion. Loads MonStats treasure class, rolls damage, chooses missile based on TC result (fire/corpse/ice), spawns missile at unit location and applies area damage.
 // 1.14d mac: 001e8c85
-void __fastcall SuicideExplosion(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t nUnused1, uint32_t nUnused2) {
-    D2UnitStrc* pMissile;
+void __fastcall SuicideExplosion(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t nUnused1, uint32_t nUnused2) {
+    ::UNIT* pMissile;
     int nClassId;
     D2DamageStrc sDamage;
     D2MonStatsInitStrc sMonStats;
@@ -3203,7 +3203,7 @@ void __fastcall SuicideExplosion(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32
 
 // MonUMod handler, only reached through g_MonsterUModHandlerTable row 40. On death (or no unit) spawns monster 0x227 and sets STATE_corpse_nodraw.
 // 1.14d mac: 001e9405
-void __fastcall SpawnWormOnDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t nUModId, int32_t bUnique) {
+void __fastcall SpawnWormOnDeath(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t nUModId, int32_t bUnique) {
     if (!(!pUnit || UnitGetMode(pUnit) == Death)) {
       return;
     }
@@ -3214,7 +3214,7 @@ void __fastcall SpawnWormOnDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32
 
 // MonUMod handler, only reached through g_MonsterUModHandlerTable row 41. While alive: MONSTERAI_TriggerMageThink, then event 7 in 75 frames.
 // 1.14d mac: 001e9466
-void __fastcall MonumodUpdateAlwaysRunAi(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t nUModId, int32_t bUnique) {
+void __fastcall MonumodUpdateAlwaysRunAi(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t nUModId, int32_t bUnique) {
     BOOL bUnitDead = UnitIsDead(pUnit);
     if (bUnitDead) {
       return;
@@ -3226,7 +3226,7 @@ void __fastcall MonumodUpdateAlwaysRunAi(::SGAMEDATA * pGame, D2UnitStrc * pUnit
 
 // Dispatches an event to all of a unique/champion monster's unique-modifier (MonUMod) handlers. Reads the monster's MonUModList (up to 9 mod slots) and, for each active mod, looks up g_MonsterUModHandlerTable[modId] and calls the handler for the requested event: nEvent==5 invokes the per-mod init handler (pfnHandlerInit), otherwise invokes pfnHandlerN indexed by nEvent (the event/phase). Passes the mod id and a champion flag (derived from the monster's quest-record byte) to each handler. No-op for non-monster units or units with no mod list. Drives unique-monster modifier behavior (e.g. extra-strong, fire-enchanted) at various lifecycle points.
 // 1.14d mac: 001e34fb
-static void __stdcall sDispatchUniqueModifiers(::SGAMEDATA * pGame, D2UnitStrc * pMissile, int32_t nEvent, D2UnitStrc * pUnit) {
+static void __stdcall sDispatchUniqueModifiers(::SGAMEDATA * pGame, ::UNIT * pMissile, int32_t nEvent, ::UNIT * pUnit) {
     uint32_t bUnique;
     D2UnitDataMonsterStrc* pMonData = pUnit && UnitGetType(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : 0;
     if (!pMonData) {
@@ -3259,31 +3259,31 @@ static void __stdcall sDispatchUniqueModifiers(::SGAMEDATA * pGame, D2UnitStrc *
 }
 
 // 1.14d mac: 001e34d6
-void __fastcall DispatchUModModeStart(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall DispatchUModModeStart(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     sDispatchUniqueModifiers(pGame, nullptr, 0, pUnit);
 }
 
 // 1.14d mac: 001e35d7
-void __fastcall DispatchUModModeChange(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall DispatchUModModeChange(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     sDispatchUniqueModifiers(pGame, nullptr, 1, pUnit);
 }
 
 // 1.14d mac: 001e35fc
-void __fastcall DispatchUModEvent(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nUnused, int32_t nUnused2) {
+void __fastcall DispatchUModEvent(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nUnused, int32_t nUnused2) {
     sDispatchUniqueModifiers(pGame, nullptr, 2, pUnit);
 }
 
 // 1.14d mac: 001e3621
-void __fastcall DispatchUModOnAttack(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall DispatchUModOnAttack(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     sDispatchUniqueModifiers(pGame, nullptr, 3, pUnit);
 }
 
-void __fastcall DispatchUModDamaged(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall DispatchUModDamaged(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     sDispatchUniqueModifiers(pGame, nullptr, 4, pUnit);
 }
 
 // 1.14d mac: 001e366b
-void __fastcall DispatchUModMissile(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pMissile) {
+void __fastcall DispatchUModMissile(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pMissile) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pMissile)) {
       return;
     }
@@ -3292,8 +3292,8 @@ void __fastcall DispatchUModMissile(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2U
 }
 
 // 1.14d mac: 001e369c
-D2UnitStrc * __fastcall SpawnUniquePack(::SGAMEDATA * pGame, ROOM * pRoom, D2RoomCoordListStrc * pCoordList, uint32_t nClassId, BOOL bMostOfTimesTrue, uint16_t nX, uint16_t nY, BOOL bSetOrNotUnknown) {
-    D2UnitStrc* pUnit = sSpawnMonsterInternal(nClassId, pGame, pRoom, pCoordList, (uint32_t)nX, (uint32_t)nY, -1, bSetOrNotUnknown);
+::UNIT * __fastcall SpawnUniquePack(::SGAMEDATA * pGame, ROOM * pRoom, D2RoomCoordListStrc * pCoordList, uint32_t nClassId, BOOL bMostOfTimesTrue, uint16_t nX, uint16_t nY, BOOL bSetOrNotUnknown) {
+    ::UNIT* pUnit = sSpawnMonsterInternal(nClassId, pGame, pRoom, pCoordList, (uint32_t)nX, (uint32_t)nY, -1, bSetOrNotUnknown);
     if (!pUnit) {
       return nullptr;
     }
@@ -3304,8 +3304,8 @@ D2UnitStrc * __fastcall SpawnUniquePack(::SGAMEDATA * pGame, ROOM * pRoom, D2Roo
 }
 
 // Server-side monster spawn with modifiers. Creates the unit via sSpawnMonsterInternal, then sets champion/super-unique type flags, copies the 9-byte MonUMod enchantment list from mods into the monster data, applies enchantments (sUmodApplyEnchantmentsToMonster), seeds the name (nNameSeed), and applies AuraEnchanted if any mod is 0x1e (aura-enchanted). For super uniques, stores nBossNo and attaches the appropriate quest to the unit by SuperUnique id (Countess->ForgottenTower, Council->BlackenedTemple, Chaos bosses->TerrorsEnd, Cow King, Siege boss, Ancients, Nihlathak, etc.). Returns the spawned unit or NULL.
-D2UnitStrc * __fastcall SpawnMonster(::SGAMEDATA * pGame, ROOM * pRoom, int32_t nX, int32_t nY, int32_t nClassId, int32_t nGUID, uint16_t nSeed, BOOL bIsChampion, BOOL bIsSuperUnique, int16_t nSuperUniqueId, char * mods) {
-    D2UnitStrc* pUnit = sSpawnMonsterInternal(nClassId, pGame, pRoom, nullptr, nX, nY, nGUID, 1);
+::UNIT * __fastcall SpawnMonster(::SGAMEDATA * pGame, ROOM * pRoom, int32_t nX, int32_t nY, int32_t nClassId, int32_t nGUID, uint16_t nSeed, BOOL bIsChampion, BOOL bIsSuperUnique, int16_t nSuperUniqueId, char * mods) {
+    ::UNIT* pUnit = sSpawnMonsterInternal(nClassId, pGame, pRoom, nullptr, nX, nY, nGUID, 1);
     if (!pUnit) {
       return nullptr;
     }
@@ -3376,14 +3376,14 @@ D2UnitStrc * __fastcall SpawnMonster(::SGAMEDATA * pGame, ROOM * pRoom, int32_t 
     return pUnit;
 }
 
-// Spawns a monster (class nClassId) at (nPosX,nPosY) in pRoom, retrying with alternate spawn flags and a random nearby position via FindRandomPositionForMonster if the first attempts fail; returns NULL if no spawn succeeds. Copies 9 unique-modifier ids from pUModListSrc into the monster's MonUModList, ORs the SuperUnique/champion bit (0x10) into eMonsterType, then runs the four base unique-modifier init callbacks (ids 1..4) followed by each of the 9 copied modifiers via the aUmodInitTable dispatch. Returns the spawned D2UnitStrc*.
+// Spawns a monster (class nClassId) at (nPosX,nPosY) in pRoom, retrying with alternate spawn flags and a random nearby position via FindRandomPositionForMonster if the first attempts fail; returns NULL if no spawn succeeds. Copies 9 unique-modifier ids from pUModListSrc into the monster's MonUModList, ORs the SuperUnique/champion bit (0x10) into eMonsterType, then runs the four base unique-modifier init callbacks (ids 1..4) followed by each of the 9 copied modifiers via the aUmodInitTable dispatch. Returns the spawned UNIT*.
 // 1.14d mac: 001e4e18
-D2UnitStrc * __fastcall SpawnWithUniqueModifiers(::SGAMEDATA * pGame, ROOM * pRoom, int32_t nPosX, int32_t nPosY, int32_t nClassId, int32_t nUnitGUID, uint8_t * pUModListSrc) {
+::UNIT * __fastcall SpawnWithUniqueModifiers(::SGAMEDATA * pGame, ROOM * pRoom, int32_t nPosX, int32_t nPosY, int32_t nClassId, int32_t nUnitGUID, uint8_t * pUModListSrc) {
     uint8_t* pUModList;
     int32_t anBaseUModIds[4];
     int32_t nClassIdSaved;
     uint16_t* pMonType;
-    D2UnitStrc* pSpawnedUnit = Monster::Create::SpawnMonsterAtRoomPosGuid(pGame, pRoom, nPosX, nPosY, nClassId, eD2MonsterAnimMode_ns::Neutral, nUnitGUID, -1, 0x62);
+    ::UNIT* pSpawnedUnit = Monster::Create::SpawnMonsterAtRoomPosGuid(pGame, pRoom, nPosX, nPosY, nClassId, eD2MonsterAnimMode_ns::Neutral, nUnitGUID, -1, 0x62);
     if (!pSpawnedUnit) {
       BOOL bFoundPos;
       pSpawnedUnit = Monster::Create::SpawnMonsterAtRoomPosGuid(pGame, pRoom, nPosX, nPosY, nClassId, eD2MonsterAnimMode_ns::Neutral, nUnitGUID, 4, 0x62);
@@ -3452,7 +3452,7 @@ D2UnitStrc * __fastcall SpawnWithUniqueModifiers(::SGAMEDATA * pGame, ROOM * pRo
 }
 
 // 1.14d mac: 001e4b18
-void __fastcall InitUmods(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nIndex, BOOL bInitType) {
+void __fastcall InitUmods(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nIndex, BOOL bInitType) {
     if (!((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
       return;
     }
@@ -3488,7 +3488,7 @@ void __fastcall InitUmods(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nInde
 }
 
 // 1.14d mac: 001e5066
-void __fastcall AddUniqueModifier(::SGAMEDATA * pGame, D2UnitStrc * pUnit, char uMod) {
+void __fastcall AddUniqueModifier(::SGAMEDATA * pGame, ::UNIT * pUnit, char uMod) {
     if (GetTypeInline(pUnit) != UNIT_MONSTER) {
       return;
     }
@@ -3526,7 +3526,7 @@ void __fastcall AddUniqueModifier(::SGAMEDATA * pGame, D2UnitStrc * pUnit, char 
 }
 
 // 1.14d mac: 001e510d
-void __fastcall PromoteToUnique(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall PromoteToUnique(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     if (GetTypeInline(pUnit) != UNIT_MONSTER) {
       return;
     }
@@ -3550,7 +3550,7 @@ void __fastcall PromoteToUnique(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 }
 
 // Server-side spawner for SuperUnique (named boss) monsters from the superuniques.txt entry nClassId. Bails if already spawned (boss-flag bitset in pGame->nBossFlagList) unless Stacks allows; applies AutoPos. Creates the base monster via sSpawnMonsterInternal, marks it superunique, sets boss flags, and rolls its UMod (monster modifier) list: copies the txt's fixed Mod entries (noting aura-enchant 0x1e), then rolls difficulty-scaled random mods via sMonumodRollRandomModifier, and applies them with sUmodApplyEnchantmentsToMonster and group min/max minion counts. A switch on the superunique's hardcoded index drives quest hooks and special minion spawns (e.g. Countess/ForgottenTower, Diablo, Baal-act bosses). Wraps return in Fog stack guard; returns the spawned unit or 0.
-D2UnitStrc * __fastcall SpawnUniqueMonster(::SGAMEDATA * pGame, ROOM * pRoom, int32_t nPosX, int32_t nPosY, int nClassId) {
+::UNIT * __fastcall SpawnUniqueMonster(::SGAMEDATA * pGame, ROOM * pRoom, int32_t nPosX, int32_t nPosY, int nClassId) {
     int32_t nUModCount;
     int nUModIdx;
     uint32_t nBoneCount;
@@ -3574,7 +3574,7 @@ D2UnitStrc * __fastcall SpawnUniqueMonster(::SGAMEDATA * pGame, ROOM * pRoom, in
       nPosY = 0;
     }
 
-    D2UnitStrc* pUnit = sSpawnMonsterInternal(pSuperUniquesTxt->Class, pGame, pRoom, nullptr, nPosX, nPosY, -1, 0);
+    ::UNIT* pUnit = sSpawnMonsterInternal(pSuperUniquesTxt->Class, pGame, pRoom, nullptr, nPosX, nPosY, -1, 0);
     if (!pUnit) {
       return nullptr;
     }
@@ -3710,7 +3710,7 @@ D2UnitStrc * __fastcall SpawnUniqueMonster(::SGAMEDATA * pGame, ROOM * pRoom, in
     return pUnit;
 }
 
-int32_t __fastcall IsMonsterUnit(D2UnitStrc * pUnit) {
+int32_t __fastcall IsMonsterUnit(::UNIT * pUnit) {
     if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_MONSTER) {
       return 1;
     } else {
@@ -3719,7 +3719,7 @@ int32_t __fastcall IsMonsterUnit(D2UnitStrc * pUnit) {
 }
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_26(D2UnitStrc * p) {
+static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_26(::UNIT * p) {
     if (!p) {
         return 0;
     }
@@ -3727,7 +3727,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_26(D2UnitStrc * p) 
 }
 
 // 1.14d mac: 001d9c0d
-void __fastcall AwardKillExperience(D2UnitStrc * pUnit, D2UnitStrc * pVictim, ::SGAMEDATA * pGame) {
+void __fastcall AwardKillExperience(::UNIT * pUnit, ::UNIT * pVictim, ::SGAMEDATA * pGame) {
     if (!(pUnit && pVictim && !FlagBit_D2UnitStrc_eUnitFlags_26(pVictim))) {
       return;
     }
@@ -3770,7 +3770,7 @@ int32_t __fastcall CalcCorpseBombDamage(::SGAMEDATA * pGame, int32_t nPlayerCoun
 
 // Recomputes a monster unit's combat damage/to-hit stats and elemental on-hit damage from monstats.txt, scaling by monster level, difficulty, multiplayer player-count, and the monster animation mode eMode (callers pass Attack1/Attack2/Skill1; it selects which damage/to-hit columns apply). Adds pet-skill damage bonuses, applies the classic (non-expansion) difficulty damage/to-hit penalty divisors, and an expansion corpse-bomb/playercount damage multiplier. Writes mindamage/maxdamage/tohit into the unit's flag-1 stat list, then iterates the three elemental damage slots (El1/El2/El3 mode/type/chance) rolling chance from the unit seed and adding the matching elemental min/max/length stats (fire, lightning, magic, cold, poison, drains, stun, burning). Server/common monster setup; no-op for non-monster units.
 // 1.14d mac: 001d9c45
-void __fastcall RecalculateCombatStats(D2UnitStrc * pUnit, int32_t eMode) {
+void __fastcall RecalculateCombatStats(::UNIT * pUnit, int32_t eMode) {
     D2MonStatsTxt* pMonStats = nullptr;
     if (D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
       pMonStats = pUnit->pUnitData.pUnitDataMonster->pMonStatsTxt;
@@ -3929,14 +3929,14 @@ void __fastcall RecalculateCombatStats(D2UnitStrc * pUnit, int32_t eMode) {
     }
 }
 
-void __fastcall CalcHitCheck(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t nToHitBonusExtra, uint32_t dwUnused) {
+void __fastcall CalcHitCheck(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pUnit2, int32_t nToHitBonusExtra, uint32_t dwUnused) {
     UNIT::SUnitDmg::DamageCalcHitCheck(pGame, pUnit, pUnit2, nToHitBonusExtra, 0);
 }
 
 // 1.14d mac: 001da506
-void __fastcall AttackTarget(D2UnitStrc * pUnit, ::SGAMEDATA * pGame) {
+void __fastcall AttackTarget(::UNIT * pUnit, ::SGAMEDATA * pGame) {
     D2DamageStrc sDamage;
-    D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
+    ::UNIT* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
     if (!pTarget) {
       return;
     }
@@ -3948,7 +3948,7 @@ void __fastcall AttackTarget(D2UnitStrc * pUnit, ::SGAMEDATA * pGame) {
 }
 
 // 1.14d mac: 001da58e
-void __fastcall SetSandLeaperHitResultFlag(::SGAMEDATA * pGame, D2UnitStrc * pAttacker, D2UnitStrc * pUnit, D2DamageStrc * pDamage) {
+void __fastcall SetSandLeaperHitResultFlag(::SGAMEDATA * pGame, ::UNIT * pAttacker, ::UNIT * pUnit, D2DamageStrc * pDamage) {
     if (!(pDamage->wResultFlags & 4)) {
       return;
     }
@@ -3979,7 +3979,7 @@ void __fastcall SetSandLeaperHitResultFlag(::SGAMEDATA * pGame, D2UnitStrc * pAt
 }
 
 // Rolls a critical-hit check for a monster attack using the monster's MonStats Crit percentage. If pAttacker is a monster with a valid class id, and the RNG roll (stored in pAttacker->sSeed) is below the Crit threshold, all damage fields in pEvent are doubled and the critical-hit overlay (0x36) is shown on pUnit.
-void __fastcall ApplyDamageCritical(D2UnitStrc * pAttacker, D2UnitStrc * pUnit, D2DamageStrc * pEvent) {
+void __fastcall ApplyDamageCritical(::UNIT * pAttacker, ::UNIT * pUnit, D2DamageStrc * pEvent) {
     BOOL nClassId;
     if (!(pAttacker && UnitGetType(pAttacker) == UNIT_MONSTER)) {
       return;
@@ -4016,7 +4016,7 @@ void __fastcall ApplyDamageCritical(D2UnitStrc * pAttacker, D2UnitStrc * pUnit, 
 }
 
 // 1.14d mac: 001da6f7
-uint8_t __fastcall GetHpPercent128(D2UnitStrc * pUnit) {
+uint8_t __fastcall GetHpPercent128(::UNIT * pUnit) {
     if (!pUnit) {
       return 0x80;
     }

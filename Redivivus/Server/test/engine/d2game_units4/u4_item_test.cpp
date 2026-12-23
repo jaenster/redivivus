@@ -57,8 +57,8 @@ uint32_t U32(const std::string & s, size_t n) {
 
 // A new grid item still carries the pickup and put commands of its way in until the frame's update
 // pass clears them; the cases run that pass first.
-D2UnitStrc * Settled(D2UnitStrc * pOwner, const char * szCode, int nX) {
-    D2UnitStrc * pItem = GiveItem(pOwner, szCode, nX, 0);
+UNIT * Settled(UNIT * pOwner, const char * szCode, int nX) {
+    UNIT * pItem = GiveItem(pOwner, szCode, nX, 0);
     if (pItem) {
         UItem::ProcessInventoryUpdates(Town().pGame, pOwner);
     }
@@ -67,7 +67,7 @@ D2UnitStrc * Settled(D2UnitStrc * pOwner, const char * szCode, int nX) {
 
 // Lists pItem on pOwner's inventory update list alone, sends the pass to tTo's client, and returns
 // the bytes queued; the list is emptied again.
-std::string Pass(Hero & tTo, D2UnitStrc * pOwner, D2UnitStrc * pItem) {
+std::string Pass(Hero & tTo, UNIT * pOwner, UNIT * pItem) {
     D2InventoryStrc * pInv = InvOf(pOwner);
     Inv::FreeUpdatesFromInventory(pInv);
     Inv::UpsertToUpdateList(pInv, pItem);
@@ -85,7 +85,7 @@ TEST_CASE("units4: each pending item command sends its own item packet to the ow
     ITEMS_TEST_REQUIRE_TOWN();
     Hero tHero(0, "u4itcmd");
     REQUIRE(tHero.pPlayer != nullptr);
-    D2UnitStrc * pItem = Settled(tHero.pPlayer, "cap", 0);
+    UNIT * pItem = Settled(tHero.pPlayer, "cap", 0);
     REQUIRE(pItem != nullptr);
     const uint32_t nGuid = UnitGetId(pItem);
     for (const Expect & e : kCmds) {
@@ -116,7 +116,7 @@ TEST_CASE("units4: another unit's item updates reach a client only for the body-
     Hero tOther(1, "u4itoth");
     REQUIRE(tHero.pPlayer != nullptr);
     REQUIRE(tOther.pPlayer != nullptr);
-    D2UnitStrc * pItem = Settled(tOther.pPlayer, "cap", 0);
+    UNIT * pItem = Settled(tOther.pPlayer, "cap", 0);
     REQUIRE(pItem != nullptr);
     for (const Expect & e : kCmds) {
         CAPTURE(e.eCmd);
@@ -145,7 +145,7 @@ TEST_CASE("units4: broken, repaired and reload flags send the 0x7d state or the 
     ITEMS_TEST_REQUIRE_TOWN();
     Hero tHero(0, "u4itflag");
     REQUIRE(tHero.pPlayer != nullptr);
-    D2UnitStrc * pItem = Settled(tHero.pPlayer, "cap", 0);
+    UNIT * pItem = Settled(tHero.pPlayer, "cap", 0);
     REQUIRE(pItem != nullptr);
     const uint32_t nGuid = UnitGetId(pItem);
     const uint32_t nOwner = UnitGetId(tHero.pPlayer);
@@ -189,7 +189,7 @@ TEST_CASE("units4: processing the update list clears the commands and deletes it
     ::SGAMEDATA * pGame = Town().pGame;
     Hero tHero(0, "u4itproc");
     REQUIRE(tHero.pPlayer != nullptr);
-    D2UnitStrc * pItem = Settled(tHero.pPlayer, "cap", 0);
+    UNIT * pItem = Settled(tHero.pPlayer, "cap", 0);
     REQUIRE(pItem != nullptr);
     D2InventoryStrc * pInv = InvOf(tHero.pPlayer);
     Inv::FreeUpdatesFromInventory(pInv);
@@ -218,7 +218,7 @@ TEST_CASE("units4: processing the update list clears the commands and deletes it
 
     // ITEMCMD_DELETE (not in the clear table) frees the item (DeleteItemAndFreeUnit takes it off its
     // owner first).
-    D2UnitStrc * pGone = GiveItem(tHero.pPlayer, "cap", 4, 0);
+    UNIT * pGone = GiveItem(tHero.pPlayer, "cap", 4, 0);
     REQUIRE(pGone != nullptr);
     const uint32_t nGone = UnitGetId(pGone);
     CItems::EditItemDataD2ItemCmd(pGone, ITEMCMD_DELETE, 1);

@@ -20,12 +20,12 @@ using d2game_units::World;
 // removes.
 constexpr int32_t kSturdyHp = 200000 << 8;
 
-inline void MakeSturdy(D2UnitStrc * pUnit) {
+inline void MakeSturdy(UNIT * pUnit) {
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_maxhp, kSturdyHp, 0);
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, kSturdyHp, 0);
 }
 
-inline POINT Coords(D2UnitStrc * pUnit) {
+inline POINT Coords(UNIT * pUnit) {
     POINT t;
     D2Common::Units::GetCoords(pUnit, &t);
     return t;
@@ -48,7 +48,7 @@ struct Arena {
         UpdateClient();
     }
     bool Ok() const { return bMoved && tPlayer.Ok(); }
-    D2UnitStrc * Player() const { return tPlayer.pUnit; }
+    UNIT * Player() const { return tPlayer.pUnit; }
     // The server's per-frame client update (sUpdateClients): on a room change it reveals the rooms
     // around the player to its client, which counts the client in each (the AI's target scans skip
     // rooms no client sees). The packets it queues are dropped.

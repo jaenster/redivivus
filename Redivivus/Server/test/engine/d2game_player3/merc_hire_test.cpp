@@ -99,7 +99,7 @@ struct Kashya {
     }
     ~Kashya() {
         for (int i = 0; i < 2; i++) {
-            if (D2UnitStrc * pMerc = Pets::GetUnitPetByTypeId(tPlayer.pGame, tPlayer.pUnit, kHireable, i)) {
+            if (UNIT * pMerc = Pets::GetUnitPetByTypeId(tPlayer.pGame, tPlayer.pUnit, kHireable, i)) {
                 ClearUnitCollision(pMerc);
             }
         }
@@ -172,7 +172,7 @@ TEST_CASE("player3: a second hire dismisses the first hireling and queues its DR
     Kashya tKashya(tPlayer);
     REQUIRE(tKashya.aList.size() >= 2);
     REQUIRE(tKashya.Hire(tKashya.aList[0]) == 5);
-    D2UnitStrc * pFirst = Pets::GetUnitPetByTypeId(tPlayer.pGame, tPlayer.pUnit, kHireable, 0);
+    UNIT * pFirst = Pets::GetUnitPetByTypeId(tPlayer.pGame, tPlayer.pUnit, kHireable, 0);
     REQUIRE(pFirst != nullptr);
     const uint32_t nFirstGuid = UnitGetId(pFirst);
     D2DrlgActStrc * pAct = D2Common::Units::UnitGetRoom(pFirst) ? tPlayer.pGame->pAct[0] : nullptr;
@@ -181,7 +181,7 @@ TEST_CASE("player3: a second hire dismisses the first hireling and queues its DR
     CHECK(pAct->bDrlgDeleteIsSet == 0);
 
     REQUIRE(tKashya.Hire(tKashya.aList[1]) == 5);
-    D2UnitStrc * pSecond = Pets::GetUnitPetByTypeId(tPlayer.pGame, tPlayer.pUnit, kHireable, 0);
+    UNIT * pSecond = Pets::GetUnitPetByTypeId(tPlayer.pGame, tPlayer.pUnit, kHireable, 0);
     REQUIRE(pSecond != nullptr);
     CHECK(UnitGetId(pSecond) != nFirstGuid);
     CHECK(D2Game::UNIT::SUnit::FindUnitFromTable(tPlayer.pGame, UNIT_MONSTER, nFirstGuid) == nullptr);

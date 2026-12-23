@@ -34,11 +34,11 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2QuestDataA5Q6Strc) == 0xa8, "D2_N
 
 #ifndef RECON_FPTD_fpExecuteOnUnitFunction
 #define RECON_FPTD_fpExecuteOnUnitFunction
-typedef BOOL (__fastcall *fpExecuteOnUnitFunction)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg);
+typedef BOOL (__fastcall *fpExecuteOnUnitFunction)(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg);
 #endif
 #ifndef RECON_FPTD_QUESTACTIVE
 #define RECON_FPTD_QUESTACTIVE
-typedef bool (__fastcall *QUESTACTIVE)(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx);
+typedef bool (__fastcall *QUESTACTIVE)(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, ::UNIT * pUnitEx);
 #endif
 
 namespace D2Game::Quests::QUESTS::A5Q6 {
@@ -46,7 +46,7 @@ namespace D2Game::Quests::QUESTS::A5Q6 {
 // A5Q6 Eve of Destruction (final quest: kill Baal in the Worldstone Chamber). [orig: BaalsDeathNotificator]
 // Per-player iterate callback: pushes the quest UI/journal update (quest id 0x24) to a player IF their record is in a "Baal dealt with" state. Sends update only when quest is Completed OR FinishedInPreviousGame, but NOT yet flagged JustCompleted and NOT CannotCompleteQuestInGame; otherwise returns without sending. Used to sync Baal-death quest bits to clients.
 // 1.14d mac: 00243b98
-BOOL __fastcall SendQuestBitsIfNeeded(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall SendQuestBitsIfNeeded(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     BOOL _bQuestState;
     bool bQuestState;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
@@ -72,7 +72,7 @@ BOOL __fastcall SendQuestBitsIfNeeded(::SGAMEDATA * pGame, D2UnitStrc * pUnit, v
 
 // A5Q6 Eve of Destruction. Per-player iterate callback: if the player is in LEVEL_TheWorldstoneChamber, spawn object class 0x235 (a Baal tentacle / channel object) ~5 tiles away. Helper for Q36_Callback_02's Baal-fight setup.
 // 1.14d mac: 0024421f
-BOOL __fastcall CreateObject0x235Tentacle4(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall CreateObject0x235Tentacle4(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     ROOM* pSpawnRoom;
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
@@ -110,7 +110,7 @@ void __fastcall NpcDeactivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 
 // A5Q6 Eve of Destruction. Per-player iterate callback: drives the journal "in progress" sub-steps. If the player's quest is neither Completed(0) nor RewardAwaits(1), and they are in Act V, read the live quest nStateFlag: nStateFlag==2 -> set record state Step0x02; nStateFlag==3 -> set record state Step0x03. Mirrors the server-side quest progression flag into the player's saved quest record bits.
 // 1.14d mac: 00244150
-BOOL __fastcall SetStep0x2And0x3(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall SetStep0x2And0x3(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     bool bQuestState;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
@@ -264,7 +264,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
 // A5Q6 Eve of Destruction. Party-member iterate callback (invoked via ExecuteFunctionForEveryPartyMember after Baal dies). For each party member in Act V whose quest is not already Completed(0)/RewardAwaits(1): set record Completed(0) + JustCompleted(0xd) and push client status 5 (act-complete). Spreads Baal-kill credit to the whole party.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a5q6.cpp
 // 1.14d mac: 00242a67
-void __fastcall SetCompleteForPartyMember(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+void __fastcall SetCompleteForPartyMember(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     bool bQuestState;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
@@ -311,7 +311,7 @@ void __fastcall PlayerLeavesGameCallback(D2QuestDataStrc * pQuestData, D2QuestAr
 
 // A5Q6 Eve of Destruction. Marks one player's quest fully complete: set record JustCompleted(0xd) + Completed(0), push client status 5 (act-V complete), and bump a counter on the quest-specific data. Called from CheckWorldstoneChamber when a player is present in the Worldstone Chamber as Baal dies.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a5q6.cpp
-static void __stdcall sCompleteQuestAndSetStatus(D2UnitStrc * pUnit, ::SGAMEDATA * pGame, D2BitBufferStrc * pBitBuffer) {
+static void __stdcall sCompleteQuestAndSetStatus(::UNIT * pUnit, ::SGAMEDATA * pGame, D2BitBufferStrc * pBitBuffer) {
     /* SetQuestState(QUEST_EveOfDestruction, 0xd=JustCompleted) — fire self-session Baal-kill completion */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_EveOfDestruction, QUESTSTATE_JustCompleted);
     /* SetQuestState(QUEST_EveOfDestruction, 0=Completed) — mark Baal quest
                          permanently complete */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_EveOfDestruction, QUESTSTATE_Completed);
@@ -328,7 +328,7 @@ static void __stdcall sCompleteQuestAndSetStatus(D2UnitStrc * pUnit, ::SGAMEDATA
 
 // A5Q6 Eve of Destruction. Per-player iterate callback: if this player's quest is JustCompleted(0xd), look up their party and propagate Baal-kill credit to every party member via ExecuteFunctionForEveryPartyMember(SetCompleteForPartyMember).
 // 1.14d mac: 0024444e
-BOOL __fastcall PropagateCompleteToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall PropagateCompleteToParty(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     /* GetQuestState(QUEST_EveOfDestruction, 0xd=JustCompleted) — only propagate
                          to party if self player just killed Baal */ D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pGame, pUnit);
     BOOL bIsJustCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_EveOfDestruction, QUESTSTATE_JustCompleted);
@@ -345,7 +345,7 @@ BOOL __fastcall PropagateCompleteToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit
 
 // A5Q6 Eve of Destruction. Per-player iterate callback: for any player whose quest is not RewardAwaits(1), set record CannotCompleteQuestInGame(0xe) and send the quest-state packet (quest 0x24). Marks players who were not present for the Baal kill so they can't re-complete it in this game instance.
 // 1.14d mac: 002444cb
-BOOL __fastcall SetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall SetCannotComplete(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     BOOL _bQuestState;
     bool bQuestState;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
@@ -364,7 +364,7 @@ BOOL __fastcall SetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void 
 // A5Q6 Eve of Destruction. Per-player iterate callback: if the player's quest is JustCompleted(0xd), send the 0x5d quest-state packet (quest 0x24, byte2=2) and trigger the on-unit completion event/sound (0x53). Pushes the Baal-completion FX to the client.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a5q6.cpp
 // 1.14d mac: 0024453f
-BOOL __fastcall SendCompletionNotification(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall SendCompletionNotification(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     BOOL _bJustCompleted;
     bool bJustCompleted;
     /* GetQuestState(QUEST_EveOfDestruction, 0xd=JustCompleted) — only send
@@ -387,7 +387,7 @@ BOOL __fastcall SendCompletionNotification(::SGAMEDATA * pGame, D2UnitStrc * pUn
 
 // A5Q6 Eve of Destruction. Per-player iterate callback (called as Baal dies): if the player is not yet Completed(0) AND is standing in LEVEL_TheWorldstoneChamber (level id 0x84) and is neither Completed nor RewardAwaits, call sCompleteQuestAndSetStatus to give them the kill. This is the "present at the Baal kill" credit check.
 // 1.14d mac: 002442fe
-BOOL __fastcall CheckWorldstoneChamber(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall CheckWorldstoneChamber(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     BOOL _bQuestState;
     bool bQuestState;
     D2BitBufferStrc* pBitBuffer;
@@ -484,7 +484,7 @@ void __fastcall CompleteQuestCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
       }
     }
 
-    D2UnitStrc* pTargetUnit = pQuestArgs->pTarget;
+    ::UNIT* pTargetUnit = pQuestArgs->pTarget;
     eD2UnitType eUnitType = UnitGetType(pTargetUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nPosY = pTargetUnit->pPath.pStaticPath->nPosY;
@@ -504,7 +504,7 @@ void __fastcall CompleteQuestCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
       nPosX = 0;
     }
 
-    D2UnitStrc* pMissile = SKILLS::SkillsServer::CreateMissileAtTarget(pQuestArgs->pGame, pQuestArgs->pTarget, SKILL_Attack, 1, MISSILE_BaalfxControl, nPosX, nPosY);
+    ::UNIT* pMissile = SKILLS::SkillsServer::CreateMissileAtTarget(pQuestArgs->pGame, pQuestArgs->pTarget, SKILL_Attack, 1, MISSILE_BaalfxControl, nPosX, nPosY);
     if (!pMissile) {
       return;
     }
@@ -516,7 +516,7 @@ void __fastcall CompleteQuestCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 // A5Q6 Eve of Destruction. Sends the 0x50 "quest special" packet (quest 0x24) to a player's client, carrying the A5Q6-specific field (the randomly-rolled monster id from Objects_InitFn79). Used to sync the quest's special data to the client.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a5q6.cpp
 // 1.14d mac: 002440e6
-static void sSendQuestSpecialPacket(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+static void sSendQuestSpecialPacket(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     int nSendResult;
     D2SCmdQuestDataStrc sPacket;
     memset(&sPacket, 0, sizeof(sPacket));
@@ -530,7 +530,7 @@ static void sSendQuestSpecialPacket(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 
 // A5Q6 Eve of Destruction. Thin per-player iterate wrapper around sSendQuestSpecialPacket (sends the 0x50 quest-special packet to each player).
 // 1.14d mac: 00244026
-BOOL __fastcall SendQuestSpecialPacketCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall SendQuestSpecialPacketCallback(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     sSendQuestSpecialPacket(pGame, pUnit);
     return 0;
 }
@@ -585,7 +585,7 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
 
 // A5Q6 Eve of Destruction. fpActiveFilter: returns true if the given NPC/monster class should currently offer this quest's gossip (a "!" indicator). True for the Ancients statues 0x219..0x21b once A5Q5 cleared them and Anya not yet transformed; or, once quest Completed, for act-V NPCs (0x1ff/0x200/0x201/0x203/0x208/0x209) whose corresponding journal Step bit (Step0x04..Step0x09) is NOT yet set — i.e. the player still has someone to talk to about Baal. Class 0x208 also suppressed once Step0x10 set.
 // 1.14d mac: 00242b5f
-bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, eD2MonsterClassId nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
+bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, eD2MonsterClassId nTargetClassId, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, ::UNIT * pUnitEx) {
     if (nTargetClassId >= MonsterUnitAncientStatue1 && nTargetClassId <= MonsterUnitAncientStatue1 + 0x2) {
       D2QuestDataStrc* pA5Q5QuestData;
       pA5Q5QuestData = GetQuestDataByQuestNoInternal(pQuestData->pGame, QUESTINT_RiteOfPassage);
@@ -897,7 +897,7 @@ void __fastcall InitFuncZoo(D2ObjectInitFnArg * pInitArg) {
 
 // A5Q6 Eve of Destruction. Spawns Tyrael (monster class 0x209... note: 0x209 here is the spawned NPC) as a Neutral monster ~5 tiles from the given unit in the Worldstone Chamber. Tyrael appears after Baal's death to open the portal home.
 // 1.14d mac: 0024403e
-void __fastcall SpawnTyrael(::SGAMEDATA * pGame, ROOM * pRoom, D2UnitStrc * pUnit) {
+void __fastcall SpawnTyrael(::SGAMEDATA * pGame, ROOM * pRoom, ::UNIT * pUnit) {
     POINT ptCoords;
     ROOM* pSpawnRoom = 0;
     D2Common::Units::GetCoords(pUnit, &ptCoords);

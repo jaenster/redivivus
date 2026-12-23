@@ -169,9 +169,9 @@ using ::D2Common::Units::GetTypeInline;
 
 using ::D2Common::Units::GetClassIdInline;
 
-// The unit-list search loop leaves its found (or NULL) D2UnitStrc* result in EAX at the fallthrough return, unused by the body itself; caller evidence names the read pStaircaseUnit.
+// The unit-list search loop leaves its found (or NULL) UNIT* result in EAX at the fallthrough return, unused by the body itself; caller evidence names the read pStaircaseUnit.
 // 1.14d mac: 00164e75
-D2UnitStrc * __stdcall TakeStairsInternal(ROOM * pRoom, eD2LevelId eLevelId, D2LvlWarpTxt * * ppRoomEx) {
+UNIT * __stdcall TakeStairsInternal(ROOM * pRoom, eD2LevelId eLevelId, D2LvlWarpTxt * * ppRoomEx) {
     if (!pRoom) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6a);
       exit(-1);
@@ -185,7 +185,7 @@ D2UnitStrc * __stdcall TakeStairsInternal(ROOM * pRoom, eD2LevelId eLevelId, D2L
       exit(-1);
     }
 
-    D2UnitStrc* pWarp;
+    UNIT* pWarp;
     for (pWarp = pDestRoom->pUnitList; pWarp; pWarp = pWarp->ptRoomNext) {
       eD2UnitType eType = GetTypeInline(pWarp);
       int nClassId = GetClassIdInline(pWarp); // steer-ok: the original reads the type and the class id together, before the type test
@@ -199,7 +199,7 @@ D2UnitStrc * __stdcall TakeStairsInternal(ROOM * pRoom, eD2LevelId eLevelId, D2L
 }
 
 // Returns the D2LvlWarpTxt record of the warp node whose Id matches the warp unit's class id, or NULL if the node is disabled.
-D2LvlWarpTxt * __stdcall GetLvlWarpTxtForWarpUnit(ROOM * pRoom, D2UnitStrc * pUnit) {
+D2LvlWarpTxt * __stdcall GetLvlWarpTxtForWarpUnit(ROOM * pRoom, UNIT * pUnit) {
     if (!pRoom) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8a);
       exit(-1);
@@ -596,7 +596,7 @@ ROOM * __stdcall FindActSpawnLocation(D2DrlgActStrc * pDrlgAct, eD2LevelId eLeve
 }
 
 // 1.14d mac: 001656ef
-D2UnitStrc * __stdcall DrlgRoomGetFirstUnitInRoom(ROOM * pRoom) {
+UNIT * __stdcall DrlgRoomGetFirstUnitInRoom(ROOM * pRoom) {
     if (!pRoom) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x249);
       exit(-1);
@@ -637,7 +637,7 @@ void __stdcall DrlgRoomDecreaseAlliedCount(ROOM * pRoom) {
 }
 
 // 1.14d mac: 0016578d
-D2UnitStrc * * __fastcall DrlgRoomGetUnitListFromRoom(ROOM * pRoom) {
+UNIT * * __fastcall DrlgRoomGetUnitListFromRoom(ROOM * pRoom) {
     if (!pRoom) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x286);
       exit(-1);
@@ -646,7 +646,7 @@ D2UnitStrc * * __fastcall DrlgRoomGetUnitListFromRoom(ROOM * pRoom) {
     return &pRoom->pUnitList;
 }
 
-D2UnitStrc * * __fastcall DrlgRoomGetUnitUpdateListFromRoom(ROOM * pRoom, BOOL bUpdate) {
+UNIT * * __fastcall DrlgRoomGetUnitUpdateListFromRoom(ROOM * pRoom, BOOL bUpdate) {
     if (!pRoom) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ad);
       exit(-1);
@@ -1124,7 +1124,7 @@ BOOL __fastcall DrlgRoomHasUniqueClient(ROOM * pRoom1, ROOM * pRoom2) {
 }
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_22(D2UnitStrc * p) {
+static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_22(UNIT * p) {
     if (!p) {
         return 0;
     }
@@ -1134,7 +1134,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_22(D2UnitStrc * p) 
 // @sourcefile .\DUNGEON\Dungeon.cpp
 // 1.14d mac: 00164d8a
 void __fastcall FreeRoom(D2PoolManagerStrc * pMemory, ROOM * pRoom) {
-    D2UnitStrc* pUnit = pRoom->pUnitList;
+    UNIT* pUnit = pRoom->pUnitList;
     while (pUnit) {
       uint32_t nFlags = pUnit->eUnitFlags;
       if (!FlagBit_D2UnitStrc_eUnitFlags_22(pUnit)) {

@@ -16,7 +16,7 @@
 
 // Forward declarations
 struct D2UIMouseMsgStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct DC6;
 
 // Data types
@@ -64,10 +64,10 @@ void __stdcall FreeHireablesList();
 void __fastcall InitHealthBarColors(int32_t nForce);
 void __stdcall UnsetHealthBarInit();
 void __stdcall DrawSummonCount(int32_t nSummonCount, int32_t nDrawPositionX);
-struct DC6 * __fastcall GetRosterIcon(struct D2UnitStrc * pUnit, int32_t nSkillId, int32_t * pRosterGUID, uint32_t * pFlagOut);
+struct DC6 * __fastcall GetRosterIcon(struct UNIT * pUnit, int32_t nSkillId, int32_t * pRosterGUID, uint32_t * pFlagOut);
 void __stdcall DrawOverlayPetsAndPartyMembers();
 void __stdcall InputHireableInteract(struct D2UIMouseMsgStrc * pMsg);
-struct D2UnitStrc * GetPlayerCursorItem();
+struct UNIT * GetPlayerCursorItem();
 int32_t __stdcall CheckItemCanEquipToHireling(int32_t bPlaySound);
 void __stdcall InputHireableHireClick(struct D2UIMouseMsgStrc * pMsg);
 void __stdcall HandleHirelingTooltipHoverTimer(struct D2UIMouseMsgStrc * pMsg);

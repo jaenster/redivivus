@@ -18,7 +18,7 @@
 struct D2EscMenuItemStrc;
 struct FILEREC;
 struct D2UIMouseMsgStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct IDirectSoundBuffer;
 typedef uint32_t eD2Sounds;
 #ifndef RECON_FPTD_DS3DB_SetMaxDistance
@@ -266,7 +266,7 @@ struct D2SoundChannelStrc * __thiscall CalcDistance(int32_t pThis, struct D2Soun
 // codegen-chosen: sCalcUnitDistance is file-static in SoundInst.cpp; this unused declaration keeps the header's declaration count
 void __stdcall SOUND_CalculateUnitDistance_PhaseSlot();
 void __fastcall PlayEnvironmentSound(int32_t nSoundId, int32_t nPosX, int32_t nPosY, int32_t nPosZ);
-int __fastcall SoundPlaySound(eD2Sounds nSoundId, struct D2UnitStrc * pUnit, int32_t nDelay, int32_t nVolume, int32_t nStreamStartPos);
+int __fastcall SoundPlaySound(eD2Sounds nSoundId, struct UNIT * pUnit, int32_t nDelay, int32_t nVolume, int32_t nStreamStartPos);
 int __fastcall SetMasterVolume(int32_t nSoundId);
 void __fastcall SetChannelPriority(int32_t nSoundId, int32_t nPriority);
 void __fastcall PlayItemSound(struct D2SoundChannelStrc * nChannelData, int pItemData, int32_t nStartTick, int32_t nDuration);
@@ -279,11 +279,11 @@ void __stdcall PauseAll();
 void __stdcall ResumeAll();
 uint32_t __fastcall GetCurrentMusic(int32_t nSoundId);
 BOOL __fastcall IsChannelAvailable(struct D2SoundChannelStrc * pChanA, struct D2SoundChannelStrc * pChanB, int32_t bComparePan, int32_t bCompareTime);
-uint32_t __fastcall FindChannelForSound(struct D2UnitStrc * pUnit);
+uint32_t __fastcall FindChannelForSound(struct UNIT * pUnit);
 void PlayRandomSound();
 void __fastcall StopChannelGracefully(int32_t nSoundId, int32_t nFadeTarget, int32_t nFadeDelay, uint32_t nFadeDuration);
 void __fastcall UpdateAllChannels(uint32_t nFrameTime);
-void __fastcall StopUnitSoundByIndex(int32_t nChannelHandle, struct D2UnitStrc * pUnit, int32_t bForceStop);
+void __fastcall StopUnitSoundByIndex(int32_t nChannelHandle, struct UNIT * pUnit, int32_t bForceStop);
 void __fastcall StopById(int32_t nChannelHandle);
 void __fastcall FadeOutMusic(int32_t nSoundId);
 void __stdcall StopMusic();

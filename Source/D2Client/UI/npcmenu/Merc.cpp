@@ -85,7 +85,7 @@ void __fastcall SetSelectedMercIndex(uint16_t wMercNameId) {
 }
 
 // 1.14d mac: 000c8d6b
-void __fastcall MercItemFoundCallback(D2UnitStrc * pUnit) {
+void __fastcall MercItemFoundCallback(::UNIT * pUnit) {
     if (!(pUnit && UnitGetClass(pUnit) == 0x13e && UnitGetMode(pUnit) == Walk)) {
       return;
     }
@@ -94,8 +94,8 @@ void __fastcall MercItemFoundCallback(D2UnitStrc * pUnit) {
 }
 
 void __fastcall HandleMercListPacket(D2SCmdNpcHailStartStrc * pPacket) {
-    D2UnitStrc* pInteractedNpc;
-    D2UnitStrc* pUnit = UNIT::CUnit::UnitGetFromId(pPacket->nUnitGUID, (eD2UnitType)pPacket->nUnitType);
+    ::UNIT* pInteractedNpc;
+    ::UNIT* pUnit = UNIT::CUnit::UnitGetFromId(pPacket->nUnitGUID, (eD2UnitType)pPacket->nUnitType);
     if (!pUnit) {
       return;
     }
@@ -188,8 +188,8 @@ int __stdcall ShowMercResurrectDialog() {
 
 using ::D2Common::Units::GetTypeInline;
 using ::D2Common::Units::GetGUIDInline;
-void __fastcall ClearHireInventory(D2UnitStrc * pUnit) {
-    D2UnitStrc* pCarried;
+void __fastcall ClearHireInventory(::UNIT * pUnit) {
+    ::UNIT* pCarried;
     gNpcMenuState.aMercForHire[0].bActive = 0;
     gNpcMenuState.aMercForHire[1].bActive = 0;
     gNpcMenuState.aMercForHire[2].bActive = 0;
@@ -209,9 +209,9 @@ void __fastcall ClearHireInventory(D2UnitStrc * pUnit) {
       return;
     }
 
-    D2UnitStrc* pCurrentItem = D2Common::INVENTORY::Inventory::GetFirstItem(pInventory);
+    ::UNIT* pCurrentItem = D2Common::INVENTORY::Inventory::GetFirstItem(pInventory);
     while (pCurrentItem) {
-      D2UnitStrc* pNextItem;
+      ::UNIT* pNextItem;
       pNextItem = D2Common::INVENTORY::Inventory::GetNextItem(pCurrentItem);
       pCarried = D2Common::INVENTORY::Inventory::GetCarriedItem(pCurrentItem);
       if (pCarried) {

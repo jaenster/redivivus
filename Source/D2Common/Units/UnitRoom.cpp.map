@@ -25,7 +25,7 @@
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitType",
         "int32_t"
       ],
@@ -66,8 +66,8 @@
       ],
       "usedTypes": [
         "ROOM",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "int32_t"
       ],
       "dh": "09e3bd33",
@@ -95,8 +95,8 @@
       ],
       "usedTypes": [
         "ROOM",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "int32_t"
       ],
       "dh": "765b6825",
@@ -123,8 +123,8 @@
       ],
       "usedTypes": [
         "ROOM",
-        "D2UnitStrc",
-        "D2UnitStrc *"
+        "UNIT",
+        "UNIT *"
       ],
       "dh": "90267eaf",
       "paramStorage": [
@@ -154,8 +154,8 @@
       ],
       "usedTypes": [
         "ROOM",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "int32_t"
       ],
       "dh": "74808607",
@@ -185,8 +185,8 @@
       ],
       "usedTypes": [
         "ROOM",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "int32_t"
       ],
       "dh": "a10c0041",
@@ -224,8 +224,8 @@
       ],
       "usedTypes": [
         "ROOM",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "eD2UnitType",
         "int32_t"
       ],
@@ -261,7 +261,7 @@
       ],
       "usedTypes": [
         "ROOM",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "5fcf49d0",
       "paramStorage": [
@@ -299,8 +299,8 @@
       ],
       "usedTypes": [
         "ROOM",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "int32_t"
       ],
       "dh": "1ae48c8c",
@@ -331,7 +331,7 @@
       ],
       "usedTypes": [
         "D2StaticPathStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitType",
         "int32_t"
       ],

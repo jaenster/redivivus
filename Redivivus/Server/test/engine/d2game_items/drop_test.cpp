@@ -16,8 +16,8 @@ using namespace d2game_items;
 namespace {
 
 // Every gold item lying in the town room or a room next to it.
-std::vector<D2UnitStrc *> GroundGold() {
-    std::vector<D2UnitStrc *> tOut;
+std::vector<UNIT *> GroundGold() {
+    std::vector<UNIT *> tOut;
     const int32_t nGold = ClassIdOf("gld");
     ROOM ** ppRooms = nullptr;
     int nRooms = 0;
@@ -28,7 +28,7 @@ std::vector<D2UnitStrc *> GroundGold() {
         tRooms.insert(ppRooms[i]);
     }
     for (ROOM * pRoom : tRooms) {
-        for (D2UnitStrc * pUnit = pRoom ? pRoom->pUnitList : nullptr; pUnit; pUnit = pUnit->ptRoomNext) {
+        for (UNIT * pUnit = pRoom ? pRoom->pUnitList : nullptr; pUnit; pUnit = pUnit->ptRoomNext) {
             if (UnitGetType(pUnit) == UNIT_ITEM && pUnit->nClassId == nGold) {
                 tOut.push_back(pUnit);
             }
@@ -38,10 +38,10 @@ std::vector<D2UnitStrc *> GroundGold() {
 }
 
 // The gold piles that appeared since the snapshot.
-std::vector<D2UnitStrc *> NewGold(const std::vector<D2UnitStrc *> & tBefore) {
-    std::set<D2UnitStrc *> tOld(tBefore.begin(), tBefore.end());
-    std::vector<D2UnitStrc *> tOut;
-    for (D2UnitStrc * p : GroundGold()) {
+std::vector<UNIT *> NewGold(const std::vector<UNIT *> & tBefore) {
+    std::set<UNIT *> tOld(tBefore.begin(), tBefore.end());
+    std::vector<UNIT *> tOut;
+    for (UNIT * p : GroundGold()) {
         if (!tOld.count(p)) {
             tOut.push_back(p);
         }
@@ -49,7 +49,7 @@ std::vector<D2UnitStrc *> NewGold(const std::vector<D2UnitStrc *> & tBefore) {
     return tOut;
 }
 
-const D2ItemsTxt * ItemsTxtOf(D2UnitStrc * pItem) {
+const D2ItemsTxt * ItemsTxtOf(UNIT * pItem) {
     return D2Common::DATATBLS::ItemTbls::ItemsGetLine((uint32_t)pItem->nClassId);
 }
 
@@ -67,7 +67,7 @@ TEST_CASE("d2game items: gold piles hold exactly the amount spawned") {
     Hero tHero(0);
     for (uint32_t nAmount : {1u, 77u, 5000u, 123456u}) {
         INFO(nAmount);
-        D2UnitStrc * apPiles[32] = {};
+        UNIT * apPiles[32] = {};
         int nCount = 0;
         Drop::SpawnGoldPiles(Town().pGame, tHero.pPlayer, nAmount, apPiles, &nCount, 32);
         // One pile per 2000000000 gold (SpawnGoldPiles' pile cap).
@@ -78,7 +78,7 @@ TEST_CASE("d2game items: gold piles hold exactly the amount spawned") {
         FreeGround(apPiles[0]);
     }
     // No gold, no pile.
-    D2UnitStrc * apPiles[32] = {};
+    UNIT * apPiles[32] = {};
     int nCount = 7;
     Drop::SpawnGoldPiles(Town().pGame, tHero.pPlayer, 0, apPiles, &nCount, 32);
     CHECK(nCount == 0);
@@ -89,7 +89,7 @@ TEST_CASE("d2game items: gold given past the pack limit drops the excess beside 
     Hero tHero(0);
     SetStat(tHero.pPlayer, UNITSTAT_level, 2);  // limit 2 x 10000
     SetStat(tHero.pPlayer, UNITSTAT_gold, 15000);
-    std::vector<D2UnitStrc *> tBefore = GroundGold();
+    std::vector<UNIT *> tBefore = GroundGold();
     // Within the limit: all of it goes into the pack, nothing drops.
     Drop::GiveGoldOrDrop(Town().pGame, tHero.pPlayer, 3000);
     CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) == 18000);
@@ -97,9 +97,9 @@ TEST_CASE("d2game items: gold given past the pack limit drops the excess beside 
     // Past it: the pack fills to 20000 and the 1500 over lies on the ground.
     Drop::GiveGoldOrDrop(Town().pGame, tHero.pPlayer, 3500);
     CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) == 20000);
-    std::vector<D2UnitStrc *> tNew = NewGold(tBefore);
+    std::vector<UNIT *> tNew = NewGold(tBefore);
     int nDropped = 0;
-    for (D2UnitStrc * p : tNew) {
+    for (UNIT * p : tNew) {
         nDropped += Stat(p, UNITSTAT_gold);
     }
     CHECK(nDropped == 1500);
@@ -108,11 +108,11 @@ TEST_CASE("d2game items: gold given past the pack limit drops the excess beside 
     CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) == 20000);
     tNew = NewGold(tBefore);
     nDropped = 0;
-    for (D2UnitStrc * p : tNew) {
+    for (UNIT * p : tNew) {
         nDropped += Stat(p, UNITSTAT_gold);
     }
     CHECK(nDropped == 1900);
-    for (D2UnitStrc * p : tNew) {
+    for (UNIT * p : tNew) {
         FreeGround(p);
     }
 }
@@ -127,9 +127,9 @@ TEST_CASE("d2game items: the room spawners make ground items of the asked catego
     const int32_t nItemLevel = nTownLevel > 1 ? nTownLevel - 1 : 1;
     for (int i = 0; i < 20; i++) {
         POINT tAt = {w.nX + 2, w.nY + 2};
-        D2UnitStrc * pArmor = Drop::SpawnArmorItem(w.pGame, w.pRoom, &tAt, -1, 0, nullptr);
-        D2UnitStrc * pWeapon = Drop::SpawnWeaponItem(w.pGame, w.pRoom, &tAt, -1, 0, nullptr);
-        D2UnitStrc * pMisc = Drop::SpawnMiscItem(w.pGame, w.pRoom, &tAt, -1, 0, nullptr);
+        UNIT * pArmor = Drop::SpawnArmorItem(w.pGame, w.pRoom, &tAt, -1, 0, nullptr);
+        UNIT * pWeapon = Drop::SpawnWeaponItem(w.pGame, w.pRoom, &tAt, -1, 0, nullptr);
+        UNIT * pMisc = Drop::SpawnMiscItem(w.pGame, w.pRoom, &tAt, -1, 0, nullptr);
         REQUIRE(pArmor != nullptr);
         REQUIRE(pWeapon != nullptr);
         CHECK(CItems::ITEMSIsA(pArmor, ITEMTYPE_AnyArmor));
@@ -167,7 +167,7 @@ TEST_CASE("d2game items: wear takes one durability point at the item kind's odds
     const Kind kKinds[] = {{"qui", 140, 260}, {"lsd", 45, 125}};
     for (const Kind & k : kKinds) {
         INFO(k.szCode);
-        D2UnitStrc * pItem = NewItem(k.szCode);
+        UNIT * pItem = NewItem(k.szCode);
         REQUIRE(pItem != nullptr);
         const int nMax = D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pItem);
         REQUIRE(nMax > 2);
@@ -184,7 +184,7 @@ TEST_CASE("d2game items: wear takes one durability point at the item kind's odds
         FreeItem(pItem);
     }
     // An item without durability (a ring) is never touched.
-    D2UnitStrc * pRing = NewItem("rin");
+    UNIT * pRing = NewItem("rin");
     REQUIRE(pRing != nullptr);
     for (int i = 0; i < 200; i++) {
         Drop::ReduceDurability(Town().pGame, tHero.pPlayer, pRing);

@@ -42,8 +42,8 @@ std::vector<uint16_t> AllTokens() {
     return a;
 }
 
-int CountOf(const std::vector<D2UnitStrc *> & a, int nClass) {
-    return (int)std::count_if(a.begin(), a.end(), [nClass](D2UnitStrc * p) { return p->nClassId == nClass; });
+int CountOf(const std::vector<UNIT *> & a, int nClass) {
+    return (int)std::count_if(a.begin(), a.end(), [nClass](UNIT * p) { return p->nClassId == nClass; });
 }
 
 bool StreamHas(const std::vector<uint8_t> & a, const char * sz) {
@@ -205,7 +205,7 @@ TEST_CASE("unitgame: the targeted export names a monster through its monstats.tx
     World * w = GetWorld();
     UnitScope tScope;
     ResetSeed(0x5e01);
-    D2UnitStrc * pMon = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX, w->nY, 1);
+    UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX, w->nY, 1);
     REQUIRE(pMon != nullptr);
     uint32_t aTypes[1] = {UNIT_MONSTER};
     uint32_t aGuids[1] = {pMon->dwId};
@@ -227,7 +227,7 @@ TEST_CASE("unitgame: GetUnitList counts the units of one type per class and name
     for (int i = 0; i < 3; i++) {
         REQUIRE(D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX + 2 * i, w->nY, 1) != nullptr);
     }
-    const std::vector<D2UnitStrc *> aMonsters = UnitsOfType(UNIT_MONSTER);
+    const std::vector<UNIT *> aMonsters = UnitsOfType(UNIT_MONSTER);
     D2Game_Line0x13af tRoot;
     memset(&tRoot, 0, sizeof(tRoot));
     tRoot.nValue = -1;
@@ -357,7 +357,7 @@ TEST_CASE("unitgame: SetStat clamps negative values and gold above the carry lim
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tP(6, "GoldSin");
     REQUIRE(tP.Ok());
-    D2UnitStrc * p = tP.pUnit;
+    UNIT * p = tP.pUnit;
     // Level 1: gold limit 10000 * level (charstats/inventory rule), stash limit from the bank table.
     const uint32_t nLimit = D2Common::Units::GetInventoryGoldLimit(p);
     REQUIRE(nLimit > 0);

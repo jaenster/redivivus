@@ -41,7 +41,7 @@ TEST_CASE("quests: A3Q4 the party sync and the pickup skip a Completed player") 
     ClearSlot(pRecord, QUEST_TheGoldenBird);
 
     // the jade picked up by a Completed player: no state change, no Step0x06
-    D2UnitStrc * pJade = GiveQuestItem(tPlayer, kJade);
+    UNIT * pJade = GiveQuestItem(tPlayer, kJade);
     REQUIRE(pJade);
     Set(pRecord, QUEST_TheGoldenBird, QUESTSTATE_Completed);
     pQuest->nStateFlag = 0;

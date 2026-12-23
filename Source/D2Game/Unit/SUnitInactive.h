@@ -20,7 +20,7 @@ struct D2AiGeneralStrc;
 struct D2InventoryToBeUpdatedStrc;
 struct D2MonsterDataMinionList;
 struct ROOM;
-struct D2UnitStrc;
+struct UNIT;
 struct SGAMEDATA;
 typedef uint32_t eD2UnitType;
 
@@ -157,7 +157,7 @@ void __fastcall FreeAllInactiveLists(::SGAMEDATA * pGame);
 // @sourcefile .\UNIT\SUnitInactive.cpp
 void __fastcall RemoveInactiveUnitByTypeAndId(::SGAMEDATA * pGame, uint16_t nUnitType, uint16_t nClassId, uint8_t byActNo);
 // Server-side inactive/dead unit processor. Dispatches by unit type: monsters go to sProcessDeadOrInactiveMonster; players in body state get saved and deleted; objects are conditionally saved based on Restore/RestoreVirgins txt flags and sparkly-chest state; items and warps are always saved. Fires UNITEVENTCALLBACK_ENDANIM timer trigger for players and objects, then frees non-item units via FreeServerUnit.
-void __fastcall SaveOrFreeUnit(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+void __fastcall SaveOrFreeUnit(::SGAMEDATA * pGame, struct UNIT * pUnit);
 #endif // D2_MODULE_D2Game
 // 15 internal functions (defined in .cpp)
 

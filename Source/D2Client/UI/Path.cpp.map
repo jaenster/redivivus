@@ -202,7 +202,7 @@
         "D2GfxInfoStrc",
         "ROOM",
         "ROOM *",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -271,7 +271,7 @@
       "usedTypes": [
         "D2LvlWarpTxt",
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "RECT",
         "eD2UnitType",
         "int32_t"
@@ -303,7 +303,7 @@
       "usedTypes": [
         "ROOM",
         "ROOM *",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "e4b414a0"
@@ -326,7 +326,7 @@
         "ShakeGetShake"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "d938f679"

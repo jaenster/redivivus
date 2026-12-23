@@ -105,7 +105,7 @@
 namespace D2Game::UNIT {
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_2(D2UnitStrc * p) {
+static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_2(::UNIT * p) {
     if (!p) {
         return 0;
     }
@@ -113,7 +113,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_2(D2UnitStrc * p)
 }
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_4(D2UnitStrc * p) {
+static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_4(::UNIT * p) {
     if (!p) {
         return 0;
     }
@@ -122,11 +122,11 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_4(D2UnitStrc * p)
 
 // Server-side item-action dispatcher: given an item and the player that just acted on it, determines the pending item command (via CheckItemDataD2ItemCmd) and sends the matching 0x9C/0x9D item-state network packet to the client. Handles the full item-interaction matrix: shop buy/sell trade-screen open (0x9C with '8'/'9' when the targeted NPC matches the interacted NPC), ground pickup, copy-to-cursor, put/take in inventory container, equip/unequip/swap body-loc items, stack quantity, swap-in-container, belt put/take/swap, set-to-cursor, weapon switch, auto-unequip, and move-to-bodyloc. For broken/restored/reload item flags it instead sends a 0x7D set-item-flags or generic update-item packet, gated on the item's anim mode (Neutral/Walk/Death) and whether pUnit is the acting player. Most actions require pUnit==pPlayer. Returns 1 when a packet was sent/handled, 0 otherwise. __fastcall-style register params (pClient EBX, pUnit EDI, pItem ESI).
 // @sourcefile .\INVENTORY\InvMode.cpp
-static BOOL sPre0x9DAnd0x9CPacket(D2ClientStrc * pClient, D2UnitStrc * pUnit, D2UnitStrc * pItem) {
+static BOOL sPre0x9DAnd0x9CPacket(D2ClientStrc * pClient, ::UNIT * pUnit, ::UNIT * pItem) {
     BOOL bItemFlag;
-    D2UnitStrc* pPlayer = GAME::Clients::ClientGetControlUnit(pClient, 0);
+    ::UNIT* pPlayer = GAME::Clients::ClientGetControlUnit(pClient, 0);
     ::SGAMEDATA* pGame = GAME::Clients::GetGame(pClient);
-    D2UnitStrc* pNpc = SUnit::GetInteractedNpc(pGame, pPlayer);
+    ::UNIT* pNpc = SUnit::GetInteractedNpc(pGame, pPlayer);
     if (pItem) {
       if (FlagBit_D2UnitStrc_eUnitFlagsEx_2(pItem)) {
         if (pNpc != pUnit) {
@@ -305,10 +305,10 @@ static BOOL sPre0x9DAnd0x9CPacket(D2ClientStrc * pClient, D2UnitStrc * pUnit, D2
 }
 
 // Iterates the inventory's pending-update list and sends 0x9C/0x9D item packets to pClient for each dirty item via Pre0x9DAnd0x9CPacket. For items with UNITFLAGEX_HASINV, also iterates their socketed-item update lists and sends packets for each socketed item. After processing, if the unit has a mercenary, recalculates and refreshes the mercenary's inventory stats.
-void __fastcall SendUpdatedItemsToClient(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2ClientStrc * pClient, D2InventoryStrc * pInventory) {
+void __fastcall SendUpdatedItemsToClient(::SGAMEDATA * pGame, ::UNIT * pUnit, D2ClientStrc * pClient, D2InventoryStrc * pInventory) {
     D2InventoryToBeUpdatedStrc* pInventoryToBeUpdated;
     uint32_t dwItemGUID;
-    D2UnitStrc* pSocketedItem;
+    ::UNIT* pSocketedItem;
     D2InventoryStrc* pActiveInventory = pUnit->pInventory;
     if (!pActiveInventory) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf4);
@@ -324,7 +324,7 @@ void __fastcall SendUpdatedItemsToClient(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     }
 
     do {
-      D2UnitStrc* pItem;
+      ::UNIT* pItem;
       dwItemGUID = D2Common::INVENTORY::Inventory::GetUpdatesUUid(pUpdates);
       pItem = SUnit::FindUnitFromTable(pGame, UNIT_ITEM, dwItemGUID);
       if (pItem) {
@@ -362,7 +362,7 @@ void __fastcall SendUpdatedItemsToClient(::SGAMEDATA * pGame, D2UnitStrc * pUnit
 }
 
 // 1.14d mac: 001b5833
-void __fastcall ClearFlagsAndCommands(::SGAMEDATA * pGameStrc, D2UnitStrc * pUnit) {
+void __fastcall ClearFlagsAndCommands(::SGAMEDATA * pGameStrc, ::UNIT * pUnit) {
     // Static local variables (originally global data)
     static uint32_t gaItemClearFlagTable[8] = { 0x20, 0x2, 0x8, 0x80, 0x40, 0x1, 0x200, 0x40000 }; D2_STATIC_GUARD(gaItemClearFlagTable, "D2Game::UNIT::ClearFlagsAndCommands::gaItemClearFlagTable");
     static uint32_t gnItemClearFlagCount = 0x8; D2_STATIC_GUARD(gnItemClearFlagCount, "D2Game::UNIT::ClearFlagsAndCommands::gnItemClearFlagCount");
@@ -406,7 +406,7 @@ void __fastcall ClearFlagsAndCommands(::SGAMEDATA * pGameStrc, D2UnitStrc * pUni
 }
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_22(D2UnitStrc * p) {
+static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_22(::UNIT * p) {
     if (!p) {
         return 0;
     }
@@ -414,7 +414,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_22(D2UnitStrc * p
 }
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_23(D2UnitStrc * p) {
+static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_23(::UNIT * p) {
     if (!p) {
         return 0;
     }
@@ -422,11 +422,11 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_23(D2UnitStrc * p
 }
 
 // 1.14d mac: 001b58ac
-BOOL __fastcall HasPendingInventoryUpdates(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+BOOL __fastcall HasPendingInventoryUpdates(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     if (!FlagBit_D2UnitStrc_eUnitFlagsEx_22(pUnit) && !FlagBit_D2UnitStrc_eUnitFlagsEx_23(pUnit)) {
       D2InventoryToBeUpdatedStrc* pUpdateEntry = D2Common::INVENTORY::Inventory::GetUpdates(pUnit->pInventory);
       while (pUpdateEntry) {
-        D2UnitStrc* pFoundItem = SUnit::FindUnitFromTable(pGame, UNIT_ITEM, D2Common::INVENTORY::Inventory::GetUpdatesUUid(pUpdateEntry));
+        ::UNIT* pFoundItem = SUnit::FindUnitFromTable(pGame, UNIT_ITEM, D2Common::INVENTORY::Inventory::GetUpdatesUUid(pUpdateEntry));
         D2InventoryToBeUpdatedStrc* pNextEntry = D2Common::INVENTORY::Inventory::GetNextUpdate(pUpdateEntry);
         if (pFoundItem) {
           return TRUE;
@@ -441,7 +441,7 @@ BOOL __fastcall HasPendingInventoryUpdates(::SGAMEDATA * pGame, D2UnitStrc * pUn
     return TRUE;
 }
 
-static void __stdcall ClearBodyLocForPendingCmd(D2UnitStrc * pItem) {
+static void __stdcall ClearBodyLocForPendingCmd(::UNIT * pItem) {
     uint32_t uResult;
     uResult = D2Common::ITEMS::Items::CheckItemDataD2ItemCmd(pItem, ITEMCMD_BODYLOC_TAKE_ITEM);
     if (!uResult) {
@@ -468,7 +468,7 @@ static void __stdcall ClearBodyLocForPendingCmd(D2UnitStrc * pItem) {
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
 // steer-ok: generated-form FlagBit getter
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_0(D2UnitStrc * p) {
+static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_0(::UNIT * p) {
     if (!p) {
         return 0;
     }
@@ -478,7 +478,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_0(D2UnitStrc * p)
 // Drains the pending-update queue on pUnit's inventory. For each queued GUID, looks up the item unit and clears body-loc overrides for TAKE/SET/EXCHANGE commands, then calls ClearFlagsAndCommands. Recursively processes socketed-item sub-inventories. Finally deletes items marked ITEMCMD_DELETE. Called server-side after inventory transactions to apply deferred state changes.
 // @sourcefile .\INVENTORY\InvMode.cpp
 // 1.14d mac: 001b5919
-void __fastcall ProcessInventoryUpdates(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall ProcessInventoryUpdates(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2InventoryStrc* pInventory = pUnit->pInventory;
     if (!pInventory) {
       return;
@@ -486,7 +486,7 @@ void __fastcall ProcessInventoryUpdates(::SGAMEDATA * pGame, D2UnitStrc * pUnit)
 
     D2Common::Units::RefreshInventory(pUnit, 0);
     for (D2InventoryToBeUpdatedStrc* pUpdateEntry = D2Common::INVENTORY::Inventory::GetUpdates(pInventory); pUpdateEntry; pUpdateEntry = D2Common::INVENTORY::Inventory::GetNextUpdate(pUpdateEntry)) {
-      D2UnitStrc* pItem = SUnit::FindUnitFromTable(pGame, UNIT_ITEM, D2Common::INVENTORY::Inventory::GetUpdatesUUid(pUpdateEntry));
+      ::UNIT* pItem = SUnit::FindUnitFromTable(pGame, UNIT_ITEM, D2Common::INVENTORY::Inventory::GetUpdatesUUid(pUpdateEntry));
       if (!pItem) {
         continue;
       }
@@ -507,7 +507,7 @@ void __fastcall ProcessInventoryUpdates(::SGAMEDATA * pGame, D2UnitStrc * pUnit)
         }
 
         for (D2InventoryToBeUpdatedStrc* pSubEntry = D2Common::INVENTORY::Inventory::GetUpdates(pSubInventory); pSubEntry; pSubEntry = D2Common::INVENTORY::Inventory::GetNextUpdate(pSubEntry)) {
-          D2UnitStrc* pSocketedItem = SUnit::FindUnitFromTable(pGame, UNIT_ITEM, D2Common::INVENTORY::Inventory::GetUpdatesUUid(pSubEntry));
+          ::UNIT* pSocketedItem = SUnit::FindUnitFromTable(pGame, UNIT_ITEM, D2Common::INVENTORY::Inventory::GetUpdatesUUid(pSubEntry));
           if (pSocketedItem) {
             ClearFlagsAndCommands(pGame, pSocketedItem);
           }
@@ -523,7 +523,7 @@ void __fastcall ProcessInventoryUpdates(::SGAMEDATA * pGame, D2UnitStrc * pUnit)
     D2Common::INVENTORY::Inventory::FreeUpdatesFromInventory(pInventory);
 }
 
-static void __stdcall sMonsterSendNpcEnchantsToClient(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
+static void __stdcall sMonsterSendNpcEnchantsToClient(D2ClientStrc * pClient, ::UNIT * pUnit) {
     uint32_t nUnitGUID;
     uint32_t nMonFlags = D2Game::Monster::GetMonsterFlags(pUnit, 1);
     if (!nMonFlags) {
@@ -550,7 +550,7 @@ static void __stdcall sMonsterSendNpcEnchantsToClient(D2ClientStrc * pClient, D2
 
 using ::D2Common::Units::GetGUIDInline;
 
-static void __stdcall sMonsterSendNpcHealthUpdate(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
+static void __stdcall sMonsterSendNpcHealthUpdate(D2ClientStrc * pClient, ::UNIT * pUnit) {
     uint8_t nHitClass = (uint8_t)pUnit->dwLastHitClass;
     uint8_t byHpPct = Monsters::GetHpPercent128(pUnit);
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_last_sent_hp_pct, (uint32_t)byHpPct, 0);
@@ -567,7 +567,7 @@ static void __stdcall sMonsterSendNpcHealthUpdate(D2ClientStrc * pClient, D2Unit
 }
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_8(D2UnitStrc * p) {
+static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_8(::UNIT * p) {
     if (!p) {
         return 0;
     }
@@ -575,7 +575,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_8(D2UnitStrc * p) {
 }
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_10(D2UnitStrc * p) {
+static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_10(::UNIT * p) {
     if (!p) {
         return 0;
     }
@@ -583,7 +583,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_10(D2UnitStrc * p) 
 }
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_15(D2UnitStrc * p) {
+static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_15(::UNIT * p) {
     if (!p) {
         return 0;
     }
@@ -591,7 +591,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_15(D2UnitStrc * p) 
 }
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_11(D2UnitStrc * p) {
+static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_11(::UNIT * p) {
     if (!p) {
         return 0;
     }
@@ -602,7 +602,7 @@ using ::D2Common::Units::GetTypeInline;
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
 // steer-ok: generated-form FlagBit getter
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_16(D2UnitStrc * p) {
+static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_16(::UNIT * p) {
     if (!p) {
         return 0;
     }
@@ -611,7 +611,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_16(D2UnitStrc * p
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
 // steer-ok: generated-form FlagBit getter
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_0(D2UnitStrc * p) {
+static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_0(::UNIT * p) {
     if (!p) {
         return 0;
     }
@@ -620,11 +620,11 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_0(D2UnitStrc * p) {
 
 // Server-side per-unit update flush: emits all pending network packets for one unit to one client (pClient) based on the unit's eUnitFlags/eUnitFlagsEx. Sends a 0x15 reassign packet on UNITFLAGEX_TELEPORTED (with current x/y) and refreshes room visibility; flushes monster update (DOUPDATE), queued unit messages, hover text, proxy/merc inventory items (HASINV), sound, NPC health, and (when nIsNew==0) state/overlay/enchant updates. Reads StatesHasAnyGfxFlag / STATLIST_HasChangedStats to decide state/overlay sends, and clears UNITFLAG_MONMODEISCHANGING.
 // 1.14d mac: 001dd4dd D2Game::UNIT::Item::PacketUpdateForClient
-void __fastcall PacketUpdateForClient(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2ClientStrc * pClient, int32_t nIsNew) {
+void __fastcall PacketUpdateForClient(::SGAMEDATA * pGame, ::UNIT * pUnit, D2ClientStrc * pClient, int32_t nIsNew) {
     int32_t wPosX;
-    D2UnitStrc* pPlayer;
+    ::UNIT* pPlayer;
     uint32_t bIsInNpcState2;
-    D2UnitStrc* pOwner;
+    ::UNIT* pOwner;
     int fHasGfxFlag;
     uint32_t nMercType;
     if (pUnit) {
@@ -692,6 +692,6 @@ void __fastcall PacketUpdateForClient(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
     sMonsterSendNpcEnchantsToClient(pClient, pUnit);
 }
 
-static void * keep_00597aa0 = (0 ? (ClearBodyLocForPendingCmd(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
+static void * keep_00597aa0 = (0 ? (ClearBodyLocForPendingCmd(*(::UNIT * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::UNIT

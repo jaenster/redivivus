@@ -89,7 +89,7 @@ struct D2UIMouseMsgStrc;
 struct D2UiPartyBoxStrc;
 struct D2UnitPartyControlSub;
 struct D2UnitPartyControlSubSub;
-struct D2UnitStrc;
+struct UNIT;
 struct D2Wall2CellStrc;
 struct D2Wall2DrawEntryStrc;
 struct D2Wall2DrawListStrc;
@@ -252,8 +252,8 @@ D2_PACKED_BEGIN struct __attribute__((packed)) CMDPARAMS {
 #define D2_DEFINED_D2AiParamStrc
 struct D2AiParamStrc {
     /* 0x00 */ struct D2AiGeneralStrc * pMonsterAiGeneral;
-    /* 0x04 */ void (__fastcall *fpAiFunction)(::SGAMEDATA *, struct D2UnitStrc *, struct D2AiParamStrc *);
-    /* 0x08 */ struct D2UnitStrc * pTarget;
+    /* 0x04 */ void (__fastcall *fpAiFunction)(::SGAMEDATA *, struct UNIT *, struct D2AiParamStrc *);
+    /* 0x08 */ struct UNIT * pTarget;
     /* 0x0C */ int field_0xC;
     /* 0x10 */ int nVelocity;
     /* 0x14 */ int nDistanceToTarget;
@@ -660,7 +660,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ClientStrc {
     /* 0x07C */ uint8_t nSaveAppearanceBuffer[240]; // Rest of save appearance buffer used by LeaveGame/CleanUp
     /* 0x16C */ int nPlayerType; // Unit type of player (always UNIT_PLAYER)
     /* 0x170 */ int dwPlayerGUID;
-    /* 0x174 */ struct D2UnitStrc * pPlayer;
+    /* 0x174 */ struct UNIT * pPlayer;
     /* 0x178 */ int dwSave; // Save type flags
     /* 0x17C */ struct D2SaveFileHeaderStrc * pSaveGame;
     /* 0x180 */ int nSaveOpenSize; // Bytes received so far
@@ -776,7 +776,7 @@ struct D2CUnitEventStrc {
     /* 0x08 */ int nEventState;
     /* 0x0C */ uint32_t dwEventData1;
     /* 0x10 */ uint32_t dwEventData2;
-    /* 0x14 */ int32_t (__fastcall *pfnCallback)(int, struct D2UnitStrc *, struct D2UnitStrc *, uint32_t, uint32_t, uint32_t); // dispatched event callback (__fastcall: ECX=pUnit, EDX=pOwnerUnit)
+    /* 0x14 */ int32_t (__fastcall *pfnCallback)(int, struct UNIT *, struct UNIT *, uint32_t, uint32_t, uint32_t); // dispatched event callback (__fastcall: ECX=pUnit, EDX=pOwnerUnit)
     /* 0x18 */ struct D2CUnitEventStrc * pNext;
     /* 0x1C */ struct D2CUnitEventStrc * pPrev;
 };
@@ -979,7 +979,7 @@ struct D2Wall2DrawEntryStrc {
     /* 0x00 */ uint32_t dwType; // 0 unit, 1 tile, 2 unit shadow (dShadowPass tests bits 0/1); 1 for sAddLowerWallTile
     /* 0x04 */ int nX; // screen x (tile/unit position * 8)
     /* 0x08 */ int nY; // screen y
-    /* 0x0C */ void * pData; // struct D2UnitStrc* for units, struct D2DrlgTileDataStrc* for tiles
+    /* 0x0C */ void * pData; // struct UNIT* for units, struct D2DrlgTileDataStrc* for tiles
     /* 0x10 */ struct D2Wall2DrawEntryStrc * pNext; // next entry in the cell list
 };
 #endif // D2_DEFINED_D2Wall2DrawEntryStrc
@@ -1272,7 +1272,7 @@ struct D2GroundItemLabelStrc {
     /* 0x004 */ int nTop;
     /* 0x008 */ int nRight;
     /* 0x00C */ int nBottom;
-    /* 0x010 */ struct D2UnitStrc * pItem;
+    /* 0x010 */ struct UNIT * pItem;
     /* 0x014 */ uint16_t wszName[128]; // filled by FormatItemNameWithQuality with cap 0x100 bytes
     /* 0x114 */ int nColorKey;
     /* 0x118 */ int nDrawPosition;
@@ -2132,8 +2132,8 @@ struct D2ItemsEventMethodStrc {
 #ifndef D2_DEFINED_D2ItemSpellStrc
 #define D2_DEFINED_D2ItemSpellStrc
 struct D2ItemSpellStrc {
-    /* 0x00 */ BOOL (__fastcall *pSpellInit)(::SGAMEDATA *, struct D2UnitStrc *, struct D2UnitStrc *, struct D2UnitStrc *, int, int, eD2Skills);
-    /* 0x04 */ BOOL (__fastcall *pSpellDestroy)(::SGAMEDATA *, struct D2UnitStrc *, struct D2UnitStrc *, struct D2UnitStrc *, int, int, eD2Skills);
+    /* 0x00 */ BOOL (__fastcall *pSpellInit)(::SGAMEDATA *, struct UNIT *, struct UNIT *, struct UNIT *, int, int, eD2Skills);
+    /* 0x04 */ BOOL (__fastcall *pSpellDestroy)(::SGAMEDATA *, struct UNIT *, struct UNIT *, struct UNIT *, int, int, eD2Skills);
 };
 #endif // D2_DEFINED_D2ItemSpellStrc
 #ifndef D2_DEFINED_D2ItemsTableStrc
@@ -2315,7 +2315,7 @@ struct D2Missile036SpreadStrc {
 #ifndef D2_DEFINED_D2MissileSrvDoFuncData
 #define D2_DEFINED_D2MissileSrvDoFuncData
 struct D2MissileSrvDoFuncData {
-    /* 0x00 */ int (__fastcall *pFunction)(struct D2UnitStrc *, void *);
+    /* 0x00 */ int (__fastcall *pFunction)(struct UNIT *, void *);
     /* 0x04 */ int nFlags;
 };
 #endif // D2_DEFINED_D2MissileSrvDoFuncData
@@ -2487,7 +2487,7 @@ struct D2MonsterEquipEntryStrc {
 #define D2_DEFINED_D2MonsterForEachStruct
 struct D2MonsterForEachStruct {
     /* 0x00 */ int value;
-    /* 0x04 */ struct D2UnitStrc * (__fastcall *pCallBack)(::SGAMEDATA *, struct D2UnitStrc *, struct D2UnitStrc *, struct D2MonsterAiParameterStruct *);
+    /* 0x04 */ struct UNIT * (__fastcall *pCallBack)(::SGAMEDATA *, struct UNIT *, struct UNIT *, struct D2MonsterAiParameterStruct *);
 };
 #endif // D2_DEFINED_D2MonsterForEachStruct
 #ifndef D2_DEFINED_D2MonsterNameStrc
@@ -2538,12 +2538,12 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2MonsterRegionStrc {
 #ifndef D2_DEFINED_D2MonsterUModHandlerRowStrc
 #define D2_DEFINED_D2MonsterUModHandlerRowStrc
 struct D2MonsterUModHandlerRowStrc {
-    /* 0x00 */ void (__fastcall *pfnModeStart)(::SGAMEDATA *, struct D2UnitStrc *, uint32_t, int32_t); // Mode start: run before a monster mode change other than GetHit (DispatchUModModeStart, index 0)
-    /* 0x04 */ void (__fastcall *pfnModeChange)(::SGAMEDATA *, struct D2UnitStrc *, uint32_t, int32_t); // Mode change: run after the mode's start handler (DispatchUModModeChange, index 1)
-    /* 0x08 */ void (__fastcall *pfnEvent)(::SGAMEDATA *, struct D2UnitStrc *, uint32_t, int32_t); // Scheduled monster timer event 7 (DispatchUModEvent, index 2)
-    /* 0x0C */ void (__fastcall *pfnAttackHit)(::SGAMEDATA *, struct D2UnitStrc *, uint32_t, int32_t); // The monster's own attack landed (DispatchUModOnAttack from DamageApplyDamageToUnit, index 3)
-    /* 0x10 */ void (__fastcall *pfnDamaged)(::SGAMEDATA *, struct D2UnitStrc *, uint32_t, int32_t); // The monster was hit (DispatchUModDamaged from GetHitCalculation, index 4)
-    /* 0x14 */ void (__fastcall *pfnMissile)(::SGAMEDATA *, struct D2UnitStrc *, uint32_t, int32_t); // The monster created a missile (DispatchUModMissile, index 5, read at [id*24+0x0073c0cc])
+    /* 0x00 */ void (__fastcall *pfnModeStart)(::SGAMEDATA *, struct UNIT *, uint32_t, int32_t); // Mode start: run before a monster mode change other than GetHit (DispatchUModModeStart, index 0)
+    /* 0x04 */ void (__fastcall *pfnModeChange)(::SGAMEDATA *, struct UNIT *, uint32_t, int32_t); // Mode change: run after the mode's start handler (DispatchUModModeChange, index 1)
+    /* 0x08 */ void (__fastcall *pfnEvent)(::SGAMEDATA *, struct UNIT *, uint32_t, int32_t); // Scheduled monster timer event 7 (DispatchUModEvent, index 2)
+    /* 0x0C */ void (__fastcall *pfnAttackHit)(::SGAMEDATA *, struct UNIT *, uint32_t, int32_t); // The monster's own attack landed (DispatchUModOnAttack from DamageApplyDamageToUnit, index 3)
+    /* 0x10 */ void (__fastcall *pfnDamaged)(::SGAMEDATA *, struct UNIT *, uint32_t, int32_t); // The monster was hit (DispatchUModDamaged from GetHitCalculation, index 4)
+    /* 0x14 */ void (__fastcall *pfnMissile)(::SGAMEDATA *, struct UNIT *, uint32_t, int32_t); // The monster created a missile (DispatchUModMissile, index 5, read at [id*24+0x0073c0cc])
 };
 #endif // D2_DEFINED_D2MonsterUModHandlerRowStrc
 #ifndef D2_DEFINED_D2NET_CLIENT_D2GS_ServerToClient
@@ -2551,7 +2551,7 @@ struct D2MonsterUModHandlerRowStrc {
 struct D2NET_CLIENT_D2GS_ServerToClient {
     /* 0x00 */ void (__fastcall *fpIncomingHandler)(char *);
     /* 0x04 */ int32_t nExpectedSize;
-    /* 0x08 */ void (__fastcall *fpIncomingHandlerUnit)(struct D2UnitStrc *, char *);
+    /* 0x08 */ void (__fastcall *fpIncomingHandlerUnit)(struct UNIT *, char *);
 };
 #endif // D2_DEFINED_D2NET_CLIENT_D2GS_ServerToClient
 #ifndef D2_DEFINED_D2NpcCashTabStrc
@@ -2719,14 +2719,14 @@ struct D2PlayerModeAttribsStrc {
 #ifndef D2_DEFINED_D2PlayerModeFnPairStrc
 #define D2_DEFINED_D2PlayerModeFnPairStrc
 struct D2PlayerModeFnPairStrc {
-    /* 0x00 */ void (__fastcall *pfnMoveToLocation)(::SGAMEDATA *, struct D2UnitStrc *, DWORD, int32_t, int32_t); // Called by PlrModesMoveToLocation as gaPlayerModeMoveFuncs[n*2]: RET 0xc, three stack arguments
-    /* 0x04 */ void (__fastcall *pfnStartMode)(::SGAMEDATA *, struct D2UnitStrc *, DWORD, struct D2UnitStrc *); // Called by StartModeID as gaPlayerModeMoveFuncs[n*2+1]: RET 8, two stack arguments
+    /* 0x00 */ void (__fastcall *pfnMoveToLocation)(::SGAMEDATA *, struct UNIT *, DWORD, int32_t, int32_t); // Called by PlrModesMoveToLocation as gaPlayerModeMoveFuncs[n*2]: RET 0xc, three stack arguments
+    /* 0x04 */ void (__fastcall *pfnStartMode)(::SGAMEDATA *, struct UNIT *, DWORD, struct UNIT *); // Called by StartModeID as gaPlayerModeMoveFuncs[n*2+1]: RET 8, two stack arguments
 };
 #endif // D2_DEFINED_D2PlayerModeFnPairStrc
 #ifndef D2_DEFINED_D2PlayerModeNetMsgStrc
 #define D2_DEFINED_D2PlayerModeNetMsgStrc
 struct D2PlayerModeNetMsgStrc {
-    /* 0x00 */ void (__fastcall *pfnSend)(::SGAMEDATA *, struct D2UnitStrc *, struct D2ClientStrc *, int32_t); // Handler that sends the net message for this player animation mode
+    /* 0x00 */ void (__fastcall *pfnSend)(::SGAMEDATA *, struct UNIT *, struct D2ClientStrc *, int32_t); // Handler that sends the net message for this player animation mode
     /* 0x04 */ int32_t nMoveModeByte; // Mode byte sent in packet 0x0F PlayerMove (read as a byte by SendPlayerMoveOrObject / SendPlayerMove / SendPlayerStop)
     /* 0x08 */ int32_t nObjModeByte; // Mode byte sent in packet 0x10 CharToObj; equals nMoveModeByte except for the move/stop modes, where it is one higher
 };
@@ -3256,8 +3256,8 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2UiPartyStrc {
 #define D2_DEFINED_D2UnderMouseStrc
 struct D2UnderMouseStrc {
     /* 0x00 */ uint32_t flags;
-    /* 0x04 */ struct D2UnitStrc * pPlayer;
-    /* 0x08 */ struct D2UnitStrc * hSelected;
+    /* 0x04 */ struct UNIT * pPlayer;
+    /* 0x08 */ struct UNIT * hSelected;
     /* 0x0C */ uint32_t nX;
     /* 0x10 */ uint32_t nY;
     /* 0x14 */ int32_t nMoveActionType; // Action type for movement: 1=left skill, 3=right skill. Passed as nActionType to ExecuteSkillAction via sMovePlayerToPosition
@@ -3956,7 +3956,7 @@ namespace D2Client::UI::npcmenu {
 extern uint16_t nMercNameId;
 } // namespace D2Client::UI::npcmenu
 namespace D2Client::UNIT::CUnit {
-extern D2UnitStrc * pPlayerUnit;
+extern ::UNIT * pPlayerUnit;
 } // namespace D2Client::UNIT::CUnit
 namespace D2Client::Waypoint {
 extern D2WaypointStrc * pWaypoint;

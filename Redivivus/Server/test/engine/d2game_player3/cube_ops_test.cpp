@@ -27,7 +27,7 @@ constexpr int32_t kCloseCube = 0x17;
 
 struct Cube {
     Hero tHero{0, "p3cube"};
-    D2UnitStrc * pCube = nullptr;
+    UNIT * pCube = nullptr;
     Cube() {
         if (tHero.pPlayer) {
             SetStat(tHero.pPlayer, UNITSTAT_level, 60);
@@ -35,7 +35,7 @@ struct Cube {
         }
     }
     bool Ok() const { return pCube != nullptr; }
-    D2UnitStrc * Put(const char * szCode, eD2ItemQuality eQuality = QUALITY_NORMAL) {
+    UNIT * Put(const char * szCode, eD2ItemQuality eQuality = QUALITY_NORMAL) {
         return GiveItem(tHero.pPlayer, szCode, 0, 0, true, eQuality, INVPAGE_CUBE);
     }
     void Transmute() {
@@ -44,9 +44,9 @@ struct Cube {
         Trade::ClickButton(Town().pGame, tHero.pPlayer, kTransmute, 0);
         Trade::ClickButton(Town().pGame, tHero.pPlayer, kCloseCube, 0);
     }
-    std::vector<D2UnitStrc *> Contents() {
-        std::vector<D2UnitStrc *> a;
-        for (D2UnitStrc * p = Inv::GetFirstItem(InvOf(tHero.pPlayer)); p; p = Inv::GetNextItem(p)) {
+    std::vector<UNIT *> Contents() {
+        std::vector<UNIT *> a;
+        for (UNIT * p = Inv::GetFirstItem(InvOf(tHero.pPlayer)); p; p = Inv::GetNextItem(p)) {
             if (CItems::GetContainingInventoryPage(p) == INVPAGE_CUBE) {
                 a.push_back(p);
             }
@@ -115,7 +115,7 @@ void SetOp(D2CubeMainTxt * p, int nOp, int nParam, int nValue) {
 // Three magic rings in the cube of a player with strength nStrength, the ring row gated by the op,
 // each ring carrying nItemStat as its quest item difficulty (a stat no ring affix gives). True when
 // the transmute made the amulet.
-bool RingsTransmute(int nOp, int nParam, int nValue, int32_t nStrength = 25, int32_t nItemStat = 0, D2UnitStrc ** ppFirstRing = nullptr,
+bool RingsTransmute(int nOp, int nParam, int nValue, int32_t nStrength = 25, int32_t nItemStat = 0, UNIT ** ppFirstRing = nullptr,
                     int nFileIndexValue = -1) {
     D2CubeMainTxt * pRow = RingRow();
     if (!pRow) {
@@ -128,7 +128,7 @@ bool RingsTransmute(int nOp, int nParam, int nValue, int32_t nStrength = 25, int
     }
     SetStat(c.tHero.pPlayer, UNITSTAT_strength, nStrength);
     for (int i = 0; i < 3; i++) {
-        D2UnitStrc * pRing = c.Put("rin", QUALITY_MAGIC);
+        UNIT * pRing = c.Put("rin", QUALITY_MAGIC);
         if (!pRing) {
             return false;
         }
@@ -139,12 +139,12 @@ bool RingsTransmute(int nOp, int nParam, int nValue, int32_t nStrength = 25, int
     }
     if (nOp == 0x1b) {
         // op 27 compares the first ring's file index; the caller's value stands for "equal to it".
-        D2UnitStrc * pFirst = c.Contents()[0];
+        UNIT * pFirst = c.Contents()[0];
         nValue = nFileIndexValue < 0 ? CItems::GetItemDataFileIndex(pFirst) : nFileIndexValue;
     }
     SetOp(pRow, nOp, nParam, nValue);
     c.Transmute();
-    const std::vector<D2UnitStrc *> a = c.Contents();
+    const std::vector<UNIT *> a = c.Contents();
     return a.size() == 1 && a[0]->nClassId == ClassIdOf("amu");
 }
 
@@ -298,7 +298,7 @@ TEST_CASE("player3: cube a created stackable output gets the row's quantity capp
             REQUIRE(c.Put("rin", QUALITY_MAGIC) != nullptr);
         }
         c.Transmute();
-        const std::vector<D2UnitStrc *> a = c.Contents();
+        const std::vector<UNIT *> a = c.Contents();
         REQUIRE(a.size() == 1);
         CHECK(a[0]->nClassId == ClassIdOf("key"));
         CHECK(Stat(a[0], UNITSTAT_quantity) == (nQty < 12 ? nQty : 12));
@@ -315,11 +315,11 @@ TEST_CASE("player3: cube the rem output flag returns the socketed items") {
     pRow->pOutputItem[0].wFlagsAndUpgrade = (uint16_t)((pRow->pOutputItem[0].wFlagsAndUpgrade & ~0x10) | 0x20);
     Cube c;
     REQUIRE(c.Ok());
-    D2UnitStrc * pSword = c.Put("lsd");
+    UNIT * pSword = c.Put("lsd");
     REQUIRE(pSword != nullptr);
     CItems::SetSocketCount(pSword, 2);
     for (const char * sz : {"gcv", "gcr"}) {
-        D2UnitStrc * pGem = GroundItem(sz);
+        UNIT * pGem = GroundItem(sz);
         REQUIRE(pGem != nullptr);
         REQUIRE(PickUp(c.tHero.pPlayer, pGem));
         int32_t nResult = 0;
@@ -328,11 +328,11 @@ TEST_CASE("player3: cube the rem output flag returns the socketed items") {
     REQUIRE(c.Put("r15") != nullptr);
     REQUIRE(c.Put("tsc") != nullptr);
     c.Transmute();
-    const std::vector<D2UnitStrc *> a = c.Contents();
+    const std::vector<UNIT *> a = c.Contents();
     REQUIRE(a.size() == 3);
     int nSwords = 0;
     int nGems = 0;
-    for (D2UnitStrc * p : a) {
+    for (UNIT * p : a) {
         if (p->nClassId == ClassIdOf("lsd")) {
             nSwords++;
             CHECK((p->pInventory ? Inv::ItemItemsInItem(p->pInventory) : 0) == 0);

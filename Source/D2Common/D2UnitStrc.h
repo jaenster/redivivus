@@ -127,7 +127,7 @@ union uD2UnitMode {
 
 #endif // D2_DEFINED_uD2UnitMode
 #pragma pack(push, 1)
-struct D2UnitStrc {
+struct UNIT {
     /* 0x00 */ eD2UnitType eType; // 0=PLAYER 1=MONSTER 2=OBJECT 3=MISSILE 4=ITEM 5=WARP
     /* 0x04 */ int nClassId; // hcIdx from PlrClass/MonStats/Objects/Missiles/Items/LvlWarps txt
     /* 0x08 */ struct D2PoolManagerStrc * pMemory;
@@ -175,9 +175,9 @@ struct D2UnitStrc {
     /* 0xD4 */ uint32_t dwTickCount;
     /* 0xD8 */ struct D2ServerCmdStrc * pServerCmd; // dwSrvTickCount(server) / pPacketList(client)
     /* 0xDC */ struct D2TimerStrc * pTimerList; // head of this unit's timer list (D2TimerStrc.pNextTimerOnUnit chain)
-    /* 0xE0 */ struct D2UnitStrc * pChangeNextUnit; // pUnitNext_0 - change list next
-    /* 0xE4 */ struct D2UnitStrc * pListNext; // pUnitNext - hash table next
-    /* 0xE8 */ struct D2UnitStrc * ptRoomNext; // pRoomFirstUnit - room unit list next
+    /* 0xE0 */ struct UNIT * pChangeNextUnit; // pUnitNext_0 - change list next
+    /* 0xE4 */ struct UNIT * pListNext; // pUnitNext - hash table next
+    /* 0xE8 */ struct UNIT * ptRoomNext; // pRoomFirstUnit - room unit list next
     /* 0xEC */ struct D2SUnitMsgStrc * pMsgFirst; // SUnitMsgActual
     /* 0xF0 */ struct D2SUnitMsgStrc * pMsgLast; // SUnitMsgQueue
 };

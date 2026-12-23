@@ -12,15 +12,15 @@
 namespace D2Client::Engine::Gfx {
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t GFX_UnitFlagsEx3Bit(D2UnitStrc * p) {
+static D2_FORCEINLINE uint32_t GFX_UnitFlagsEx3Bit(::UNIT * p) {
     if (!p) {
         return 0;
     }
     return p->eUnitFlagsEx >> 3 & 1;
 }
 
-__attribute__((noinline)) inline D2InventoryStrc * __fastcall GetEffectiveInventory(D2UnitStrc * pUnit, int * pUnit2) {
-    D2UnitStrc* pOwnerUnit;
+__attribute__((noinline)) inline D2InventoryStrc * __fastcall GetEffectiveInventory(::UNIT * pUnit, int * pUnit2) {
+    ::UNIT* pOwnerUnit;
     if (!(pUnit && GFX_UnitFlagsEx3Bit(pUnit))) {
       if (pUnit2) {
         *pUnit2 = 0;

@@ -60,9 +60,9 @@ D2HirelingTxt * Hireling(int nRow) {
 
 // The current skill of a monster, put back when done.
 struct CurrentSkill {
-    D2UnitStrc * pUnit;
+    UNIT * pUnit;
     D2SkillStrc * pSaved;
-    CurrentSkill(D2UnitStrc * p, D2SkillStrc * pSkill) : pUnit(p), pSaved(D2Common::Units::GetCurrentSkill(p)) {
+    CurrentSkill(UNIT * p, D2SkillStrc * pSkill) : pUnit(p), pSaved(D2Common::Units::GetCurrentSkill(p)) {
         D2Common::Units::SetCurrentSkill(p, pSkill);
     }
     ~CurrentSkill() { D2Common::Units::SetCurrentSkill(pUnit, pSaved); }
@@ -235,7 +235,7 @@ TEST_CASE("d2common: merc type strings and the hireling act by class or name") {
 TEST_CASE("d2common: revive cost is level^2 / 2 * 15, at most 50000") {
     D2C_REQUIRE_WORLD();
     D2cScope tScope;
-    D2UnitStrc * pUnit = D2cSpawnMonster(271, 0, 0);
+    UNIT * pUnit = D2cSpawnMonster(271, 0, 0);
     REQUIRE(pUnit != nullptr);
     const int32_t nLevel = D2cStat(pUnit, UNITSTAT_level);
     SE::SetUnitStat(pUnit, UNITSTAT_level, 10, 0);
@@ -252,7 +252,7 @@ TEST_CASE("d2common: revive cost is level^2 / 2 * 15, at most 50000") {
 TEST_CASE("d2common: RollMercStats picks a hireling.txt row and levels it to the buyer") {
     D2C_REQUIRE_WORLD();
     D2cScope tScope;
-    D2UnitStrc * pBuyer = D2cSpawnMonster(0, 0, 0);
+    UNIT * pBuyer = D2cSpawnMonster(0, 0, 0);
     REQUIRE(pBuyer != nullptr);
     const int32_t nSavedLevel = D2cStat(pBuyer, UNITSTAT_level);
     // hireling.txt expansion act 1 normal at its first level (3): Rogue Scouts id 0 (gold 100) and 1 (150).
@@ -329,7 +329,7 @@ TEST_CASE("d2common: a monster's sequence skill gives its monseq frames and even
     D2MonStatsTxt * pTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats;
     REQUIRE(pTxt->aSkill[0] == 158);
     REQUIRE(pTxt->aSkSeq[0] == 8);
-    D2UnitStrc * pUnit = D2cSpawnMonster(0, 0, 0);
+    UNIT * pUnit = D2cSpawnMonster(0, 0, 0);
     REQUIRE(pUnit != nullptr);
     // Without a current skill there is no sequence.
     {

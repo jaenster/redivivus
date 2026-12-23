@@ -31,7 +31,7 @@ bool Active(D2QuestDataStrc * pQuest, TestPlayer & t, int nClass) {
 }
 
 // Event type 7 (the quest npc follow-up) armed on the unit, then dropped again.
-bool TakeEvent7(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+bool TakeEvent7(::SGAMEDATA * pGame, UNIT * pUnit) {
     const bool bArmed = D2Game::GAME::Event::GetTimerFrame(pGame, pUnit, (eD2TimerTypeDWORD)7) != 0;
     D2Game::GAME::Event::RemoveUnitTimersByType(pGame, pUnit, (eD2TimerTypeDWORD)7, 0);
     return bArmed;
@@ -174,10 +174,10 @@ TEST_CASE("quests: A5Q4 Anya gives the quest, opens the temple portal and takes 
     CHECK(HasAlert(p->Drain(), 0x22, 0));
     CHECK(pBlock->bPortalSpawned == 1);
     CHECK(pBlock->bNotifiedCompletion == 0);
-    std::vector<D2UnitStrc *> aNew = NewUnits(pGame, UNIT_OBJECT, aObjects);
+    std::vector<UNIT *> aNew = NewUnits(pGame, UNIT_OBJECT, aObjects);
     // SpawnPortal makes the pair; the town end stands at Anya + (10, 5).
     bool bRedPortal = false;
-    for (D2UnitStrc * pObject : aNew) {
+    for (UNIT * pObject : aNew) {
         bRedPortal = bRedPortal || (UnitGetClass(pObject) == 0x3c &&
                                     D2Common::Units::GetXPosFromDynamicPathUnit(pObject) == D2Common::Units::GetXPosFromDynamicPathUnit(tAnya.Get()) + 10 &&
                                     D2Common::Units::GetYPosFromDynamicPathUnit(pObject) == D2Common::Units::GetYPosFromDynamicPathUnit(tAnya.Get()) + 5);
@@ -482,7 +482,7 @@ TEST_CASE("quests: A5Q4 a rejoin restores the stage and the missing waypoint def
     A5Q4::NpcSpawnPortalInAct5(pGame, p->pUnit);
     CHECK(pBlock->bWaypointNotActivated == 0);
     bool bRedPortal = false;
-    for (D2UnitStrc * pObject : NewUnits(pGame, UNIT_OBJECT, aObjects)) {
+    for (UNIT * pObject : NewUnits(pGame, UNIT_OBJECT, aObjects)) {
         bRedPortal = bRedPortal || UnitGetClass(pObject) == 0x3c;
     }
     CHECK(bRedPortal);

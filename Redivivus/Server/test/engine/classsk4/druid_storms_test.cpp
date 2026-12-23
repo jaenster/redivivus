@@ -17,16 +17,16 @@ namespace StatsEx = D2Common::Stats::StatsEx;
 constexpr int kArmageddon = 249;
 constexpr int kHurricane = 250;
 
-typedef BOOL(__fastcall * StormTick)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+typedef BOOL(__fastcall * StormTick)(::SGAMEDATA * pGame, UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
 
-void GiveState(D2UnitStrc * pUnit, int nState, int nFrames) {
+void GiveState(UNIT * pUnit, int nState, int nFrames) {
     D2StatListExStrc * pList = (D2StatListExStrc *)StatsEx::AllocStatList(Game()->pMemoryPool, 2, Game()->dwGameFrame + nFrames, D2Common::Units::GetType(pUnit), D2Common::Units::GetGUID(pUnit));
     StatsEx::SetState(pList, (eD2States)nState);
     D2Common::DATATBLS::ItemStats::SetState(pUnit, (eD2States)nState, 1);
     StatsEx::AttachStatListToUnit(pUnit, pList, 1);
 }
 
-uint32_t ActiveTimer(D2UnitStrc * pUnit) {
+uint32_t ActiveTimer(UNIT * pUnit) {
     return D2Game::GAME::Event::GetTimerFrame(Game(), pUnit, UNITEVENTCALLBACK_ACTIVESTATE);
 }
 
@@ -38,7 +38,7 @@ TEST_CASE("classsk4: a storm tick without its aurastate drops its timer and stop
     SKILLS_TEST_REQUIRE_WORLD();
     FieldPlayer tPlayer(5, "Sk4StormOff");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.Unit();
+    UNIT * pUnit = tPlayer.Unit();
     const struct {
         int nSkill;
         StormTick pfn;
@@ -58,7 +58,7 @@ TEST_CASE("classsk4: a storm tick in town tears its aurastate down") {
     SKILLS_TEST_REQUIRE_WORLD();
     D2GamePlayersTest::TestPlayer tTown(5, "Sk4StormTown");
     REQUIRE(tTown.Ok());
-    D2UnitStrc * pUnit = tTown.pUnit;
+    UNIT * pUnit = tTown.pUnit;
     const std::vector<bool> aBefore = States(pUnit);
     // skills.txt Hurricane and Armageddon have InTown empty (flag bit 8 clear): in a town room the
     // tick frees the aurastate's list, clears the state and drops the timer.
@@ -85,12 +85,12 @@ TEST_CASE("classsk4: a Hurricane tick in the field re-arms itself Param4 frames 
     FieldPlayer tPlayer(5, "Sk4Hurricane");
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.Unit();
+    UNIT * pUnit = tPlayer.Unit();
     const std::vector<bool> aBefore = States(pUnit);
     const int nState = SkillTxt(kHurricane)->aurastate;
     SkSrv::SetSkill(pUnit, (eD2Skills)kHurricane, 5, 1);
     GiveState(pUnit, nState, 500);
-    D2UnitStrc * pMonster = SpawnNear(pUnit, 0, 2, 0);
+    UNIT * pMonster = SpawnNear(pUnit, 0, 2, 0);
     REQUIRE(pMonster != nullptr);
     D2Common::Stats::StatsEx::SetUnitStat(pMonster, UNITSTAT_maxhp, 100000 << 8, 0);
     D2Common::Stats::StatsEx::SetUnitStat(pMonster, UNITSTAT_hitpoints, 100000 << 8, 0);
@@ -111,7 +111,7 @@ TEST_CASE("classsk4: an Armageddon tick in the field re-arms itself and drops a 
     FieldPlayer tPlayer(5, "Sk4Armageddon");
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.Unit();
+    UNIT * pUnit = tPlayer.Unit();
     const std::vector<bool> aBefore = States(pUnit);
     const int nState = SkillTxt(kArmageddon)->aurastate;
     SkSrv::SetSkill(pUnit, (eD2Skills)kArmageddon, 5, 1);

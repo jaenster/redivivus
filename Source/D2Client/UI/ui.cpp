@@ -3125,8 +3125,8 @@ void __fastcall StoreGlobalUIText2(uint16_t * wszText, DWORD dwTextColor) {
 }
 
 // 1.14d mac: 000f58b6
-BOOL __fastcall GetUniqueMonsterName(D2UnitStrc * pUnit, uint16_t nNameMode) {
-    D2UnitStrc* pInteractUnit;
+BOOL __fastcall GetUniqueMonsterName(::UNIT * pUnit, uint16_t nNameMode) {
+    ::UNIT* pInteractUnit;
     uint32_t eBorderType = Path::DrawGetTypeOfBorder();
     if (eBorderType == 3) {
       return 0;
@@ -3152,7 +3152,7 @@ BOOL __fastcall GetUniqueMonsterName(D2UnitStrc * pUnit, uint16_t nNameMode) {
 }
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_2(D2UnitStrc * p) {
+static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_2(::UNIT * p) {
     if (!p) {
         return 0;
     }
@@ -3160,7 +3160,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_2(D2UnitStrc * p) {
 }
 
 // 1.14d mac: 000f5938
-int32_t __fastcall GetMonsterHpBarValue(D2UnitStrc * pUnit) {
+int32_t __fastcall GetMonsterHpBarValue(::UNIT * pUnit) {
     if (D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER && !UNIT::CUnit::IsActive(pUnit)) {
       BOOL bInteractable;
       if (FlagBit_D2UnitStrc_eUnitFlags_2(pUnit) && UNIT::CUnit::CanInteractWith(UNIT::Player::GetPlayerUnitUI(), pUnit)) {
@@ -3189,7 +3189,7 @@ int32_t __fastcall GetMonsterHpBarValue(D2UnitStrc * pUnit) {
 }
 
 // @sourcefile .\UI\ui.cpp
-static void sBuildUberBossImmunityString(D2UnitStrc * pUnit) {
+static void sBuildUberBossImmunityString(::UNIT * pUnit) {
     // Static local variables (originally global data)
     static D2UberBossImmunityStrc gaUberBossImmunities[6] = {
     {
@@ -3274,7 +3274,7 @@ struct UiWideChar {
 
 // @sourcefile .\UI\ui.cpp
 // 1.14d mac: 000f5a08
-void __fastcall FormatItemNameWithQuality(D2UnitStrc * pUnit, uint16_t * wszText, int32_t nMaxLength) {
+void __fastcall FormatItemNameWithQuality(::UNIT * pUnit, uint16_t * wszText, int32_t nMaxLength) {
     gnMercenaryHealthBarScreenY -= 0x10;
     if (!pUnit) {
       return;
@@ -3366,7 +3366,7 @@ void __fastcall FormatItemNameWithQuality(D2UnitStrc * pUnit, uint16_t * wszText
 }
 
 // 1.14d mac: 000f6e84
-static void __stdcall sFormatPlayerNameAndStatus(D2UnitStrc * pUnit, uint16_t * wszText, int32_t nFormatMode, int * pnHpBarValue, BOOL * pbIsPartied) {
+static void __stdcall sFormatPlayerNameAndStatus(::UNIT * pUnit, uint16_t * wszText, int32_t nFormatMode, int * pnHpBarValue, BOOL * pbIsPartied) {
     uint32_t nLangCode;
     int nUnitGUID;
     int nRoster1GUID;
@@ -3396,7 +3396,7 @@ static void __stdcall sFormatPlayerNameAndStatus(D2UnitStrc * pUnit, uint16_t * 
       nUnitGUID = UnitGetId(pUnit);
     }
 
-    D2UnitStrc* pPlayerUnit_lcl = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayerUnit_lcl = UNIT::Player::GetPlayerUnitUI();
     if (!pPlayerUnit_lcl) {
       nRoster1GUID = -1;
     } else {
@@ -3414,7 +3414,7 @@ static void __stdcall sFormatPlayerNameAndStatus(D2UnitStrc * pUnit, uint16_t * 
 // 1.14d mac: 000f7025
 // codegen-chosen: unit first (the file-local register convention), the guid and the bar value share
 // one two-slot local, the row is read before the column
-static void __stdcall sShowMonsterNameBar(D2UnitStrc * pUnit, int32_t bStoreMode) {
+static void __stdcall sShowMonsterNameBar(::UNIT * pUnit, int32_t bStoreMode) {
     int anGuidAndHpBar[2];
     BOOL bHasInteract = npcmenu::GetInteractedUnitGuid(&anGuidAndHpBar[0]);
     if (bHasInteract) {
@@ -3439,7 +3439,7 @@ static void __stdcall sShowMonsterNameBar(D2UnitStrc * pUnit, int32_t bStoreMode
     }
 }
 
-static uint32_t __stdcall sGetRosterPlayerInfoForDisplay(uint16_t * wszText, int * pnHpBarValue, D2UnitStrc * pPetEntry, int32_t * pbIsPartied) {
+static uint32_t __stdcall sGetRosterPlayerInfoForDisplay(uint16_t * wszText, int * pnHpBarValue, ::UNIT * pPetEntry, int32_t * pbIsPartied) {
     int nRoster1GUID;
     DWORD nOwnerGUID = !pPetEntry ? -1 : UnitGetId(pPetEntry);
     DWORD nRosterGUID = GAME::RosterPets::GetRosterOwnerGUID(nOwnerGUID);
@@ -3459,7 +3459,7 @@ static uint32_t __stdcall sGetRosterPlayerInfoForDisplay(uint16_t * wszText, int
     int32_t nHpPercent = GAME::Roster::GetRosterPlayerHpPercent(nRosterGUID);
     *pnHpBarValue = (nHpPercent << 7) / 100;
     *pbIsPartied = 0;
-    D2UnitStrc* pPlayerUnit_lcl = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayerUnit_lcl = UNIT::Player::GetPlayerUnitUI();
     if (!pPlayerUnit_lcl) {
       nRoster1GUID = -1;
     } else {
@@ -3488,7 +3488,7 @@ void __stdcall DrawMercenaryHealthBar() {
       return;
     }
 
-    D2UnitStrc* pMercUnit = UNIT::CUnit::UnitGetFromId(nMercGUID, UNIT_MONSTER);
+    ::UNIT* pMercUnit = UNIT::CUnit::UnitGetFromId(nMercGUID, UNIT_MONSTER);
     if (!pMercUnit) {
       return;
     }
@@ -3603,7 +3603,7 @@ void __stdcall DrawDeathMessage() {
     uint16_t wszDeathMessage[256];
     char szImagePath[260];
     char szLangAbbrev[4];
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     if (!pUnit) {
       return;
     }
@@ -3662,7 +3662,7 @@ difficulty_message:
 }
 
 // 1.14d mac: 000f9f83
-void __fastcall DrawPlayerNameOverhead(D2UnitStrc * pUnit) {
+void __fastcall DrawPlayerNameOverhead(::UNIT * pUnit) {
     const uint32_t eBorderType = Path::DrawGetTypeOfBorder();
     if (eBorderType == 3) {
       return;
@@ -3726,7 +3726,7 @@ void __stdcall DrawPlayerStateOverlays() {
       return;
     }
 
-    D2UnitStrc* pPlayerUnit_lcl = UNIT::Player::UnitGetControlUnit();
+    ::UNIT* pPlayerUnit_lcl = UNIT::Player::UnitGetControlUnit();
     if (!pPlayerUnit_lcl) {
       return;
     }
@@ -3948,7 +3948,7 @@ int HasOpenDialog() {
 // Handles key input and dismisses UI panels based on gUIFlagDismissModeTable. Scans all active UI flags and applies dismiss action (0=ignore, 1=close, 2=block, 4=close NPC). Special handling for quest log (index 5) and quest resurrect (index 9) with tick throttle. Returns 0 if action was blocked or consumed, 1 if input should propagate.
 static uint32_t sHandleKeyInputAndDismiss(int32_t nKeyAction, int32_t nUIFlagToCheck) {
     DWORD dwTickCount;
-    D2UnitStrc* pPlayerUnit_lcl;
+    ::UNIT* pPlayerUnit_lcl;
     uint32_t bTextScrolling;
     BOOL bGotInteractGuid;
     int32_t nInteractGuid;
@@ -4091,7 +4091,7 @@ void __stdcall DrawArenaKillCount() {
       return;
     }
 
-    D2UnitStrc* pPlayer = UNIT::Player::UnitGetControlUnit();
+    ::UNIT* pPlayer = UNIT::Player::UnitGetControlUnit();
     if (!pPlayer) {
       return;
     }
@@ -4242,7 +4242,7 @@ uint16_t * __fastcall GetLevelNameByLevelId(eD2LevelId eLevel) {
 
 // 1.14d mac: 000f913c
 void __stdcall DropCursorItemOnGround() {
-    D2UnitStrc* pCursorItem_lcl = Cursor::GetCursorItem();
+    ::UNIT* pCursorItem_lcl = Cursor::GetCursorItem();
     if (!pCursorItem_lcl) {
       return;
     }
@@ -4341,7 +4341,7 @@ int __stdcall GoldDialogScrollCallback() {
 // Activate callback of the gold dialog's confirm button: closes the dialog and sends the gold transaction for the entered amount. No arguments and a plain RET, so it fits the cdecl fpButtonOnActivate slot.
 // 1.14d mac: 000f97a2
 int GoldDialogConfirmCallback() {
-    D2UnitStrc* pPlayer;
+    ::UNIT* pPlayer;
     int nPlayerGUID;
     CloseCurrentDialog();
     if (!gnGoldDialogTransactionMode) {
@@ -4698,7 +4698,7 @@ static void __stdcall sDrawCenteredText(int32_t nFontId, int32_t nY, DWORD dwCol
 
 // 1.14d mac: 000f5771
 void __stdcall DrawMonsterUnderCursorImmunites() {
-    D2UnitStrc* pSelected = GAME::Select::GetSelectedUnit();
+    ::UNIT* pSelected = GAME::Select::GetSelectedUnit();
     if (!(pSelected && UnitGetType(pSelected) == UNIT_MONSTER)) {
       return;
     }
@@ -4714,7 +4714,7 @@ void __stdcall DrawMonsterUnderCursorImmunites() {
     sDrawCenteredText(6, nY, gnImmunityText2Color, (uint16_t*)gU16ImmunityStringBuffer2);
 }
 
-void __fastcall DrawMonsterHealthBar(D2UnitStrc * pUnit) {
+void __fastcall DrawMonsterHealthBar(::UNIT * pUnit) {
     const int32_t nFontId = D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
     const int nClassId = !pUnit ? -1 : UnitGetClass(pUnit);
     D2MonStatsTxt* pMonStats = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
@@ -4815,7 +4815,7 @@ void __fastcall DrawMonsterHealthBar(D2UnitStrc * pUnit) {
 
 // Draw UI label showing unit name/life under mouse cursor during gameplay
 // 1.14d mac: 000f5e90
-void __fastcall DrawUnitUnderMouse(D2UnitStrc * pUnit) {
+void __fastcall DrawUnitUnderMouse(::UNIT * pUnit) {
     if (Path::DrawGetTypeOfBorder() == 3) {
       return;
     }
@@ -5012,7 +5012,7 @@ void __stdcall DrawUnitUModsUnderCursor() {
       return;
     }
 
-    D2UnitStrc* pUnit = GAME::Select::GetSelectedUnit();
+    ::UNIT* pUnit = GAME::Select::GetSelectedUnit();
     if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER)) {
       return;
     }
@@ -5537,7 +5537,7 @@ DWORD __fastcall SetUIFlag(eD2UIvars eUI, eD2UIvarsSetType neD2UIvarsSetType, DW
       return 0;
     }
 
-    D2UnitStrc* pUnit;
+    ::UNIT* pUnit;
     pUnit = UNIT::Player::GetPlayerUnitUI();
     switch (neD2UIvarsSetType) {
       case UI_SET:
@@ -5915,7 +5915,7 @@ void __stdcall ToggleMiniPanel() {
       }
     }
 
-    D2UnitStrc* pUnit;
+    ::UNIT* pUnit;
     pUnit = UNIT::Player::GetPlayerUnitUI();
     if (!pUnit || UnitGetType(pUnit) == UNIT_PLAYER && (_bRegistryRead = UNIT::CUnit::IsActive(pUnit) , !_bRegistryRead)) {
       GFX_bShowUIFlag.MiniPanel = (BOOL)!GFX_bShowUIFlag.MiniPanel;
@@ -5998,7 +5998,7 @@ void __stdcall InitUI() {
         }
       }
 
-      D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+      ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
       if (!pPlayer || (UnitGetType(pPlayer) == UNIT_PLAYER && !UNIT::CUnit::IsActive(pPlayer))) {
         GFX_bShowUIFlag.Game = 1;
       }
@@ -6058,7 +6058,7 @@ init_mini_panel:
         }
       }
 
-      D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+      ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
       if (!pPlayer || (UnitGetType(pPlayer) == UNIT_PLAYER && !UNIT::CUnit::IsActive(pPlayer))) {
         GFX_bShowUIFlag.HelpScreenRedButton = 1;
       }
@@ -6113,7 +6113,7 @@ void __stdcall FreeDraw() {
     Cursor::GetMouseX();
     Cursor::GetMouseY();
     Panel::FreePanelImages();
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (pPlayer) {
       SpellSel::Shutdown();
       SpellSel::FreeSkilltreeGraphic();
@@ -6202,7 +6202,7 @@ void __fastcall DrawUI(D2GameViewStrc * pGameView) {
       ui::DrawConfigControlsMenu();
     }
 
-    D2UnitStrc* pUnit;
+    ::UNIT* pUnit;
     pUnit = GAME::Select::GetSelectedUnit();
     ui::DrawUnitUnderMouse(pUnit);
     if (GFX_bShowUIFlag.HireIcons) {

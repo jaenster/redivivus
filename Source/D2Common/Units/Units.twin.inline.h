@@ -13,7 +13,7 @@
 namespace D2Common::Units {
 
 // GetXPosFromDynamicPathUnit as its callers expanded it: forced inline where the original computed the value in place.
-static D2_FORCEINLINE int32_t GetXPosFromDynamicPathUnitInline(D2UnitStrc * pUnit) {
+static D2_FORCEINLINE int32_t GetXPosFromDynamicPathUnitInline(UNIT * pUnit) {
   int32_t nUnitType = pUnit->eType;
   switch (nUnitType) {
     case UNIT_OBJECT:
@@ -30,7 +30,7 @@ static D2_FORCEINLINE int32_t GetXPosFromDynamicPathUnitInline(D2UnitStrc * pUni
 }
 
 // GetYPosFromDynamicPathUnit as its callers expanded it: forced inline where the original computed the value in place.
-static D2_FORCEINLINE int32_t GetYPosFromDynamicPathUnitInline(D2UnitStrc * pUnit) {
+static D2_FORCEINLINE int32_t GetYPosFromDynamicPathUnitInline(UNIT * pUnit) {
   int32_t nUnitType = pUnit->eType;
   switch (nUnitType) {
     case UNIT_OBJECT:
@@ -50,7 +50,7 @@ static D2_FORCEINLINE int32_t GetYPosFromDynamicPathUnitInline(D2UnitStrc * pUni
 // VC8 at /Ob1 leaves a header inline with external linkage as a call. They live here, in the
 // header only their callers include, because unused statics in Units.inline.h shift VC8's
 // register and frame choices in unrelated functions of every TU that includes it.
-static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit) {
+static inline eD2UnitType GetTypeInline(UNIT * pUnit) {
     if (!pUnit) {
       return NUM_UNITTYPE;
     }
@@ -59,7 +59,7 @@ static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit) {
 }
 
 // CheckFlags as the game inlines it at its call sites.
-static inline uint32_t CheckFlagsInline(D2UnitStrc * pUnit, eD2UnitFlags nFlags) {
+static inline uint32_t CheckFlagsInline(UNIT * pUnit, eD2UnitFlags nFlags) {
     if (!pUnit) {
       return 0;
     }
@@ -68,7 +68,7 @@ static inline uint32_t CheckFlagsInline(D2UnitStrc * pUnit, eD2UnitFlags nFlags)
 }
 
 // GetGUID as the game inlines it at its call sites.
-static inline uint32_t GetGUIDInline(D2UnitStrc * pUnit) {
+static inline uint32_t GetGUIDInline(UNIT * pUnit) {
     if (!pUnit) {
       return -1;
     }
@@ -77,7 +77,7 @@ static inline uint32_t GetGUIDInline(D2UnitStrc * pUnit) {
 }
 
 // GetClassId as the game inlines it at its call sites.
-static inline int32_t GetClassIdInline(D2UnitStrc * pUnit) {
+static inline int32_t GetClassIdInline(UNIT * pUnit) {
     if (!pUnit) {
       return -1;
     }
@@ -88,7 +88,7 @@ static inline int32_t GetClassIdInline(D2UnitStrc * pUnit) {
 // GetAnimMode as the game inlines it at its call sites. The mode word is one union for every
 // unit type, so this returns the raw mode and callers compare it with the enumerators of the
 // unit type they hold (eD2ItemAnimMode_ns for an item, eD2ObjectAnimMode_ns for an object).
-static inline uint32_t GetAnimModeInline(D2UnitStrc * pUnit) {
+static inline uint32_t GetAnimModeInline(UNIT * pUnit) {
     if (!pUnit) {
       return Death;
     }

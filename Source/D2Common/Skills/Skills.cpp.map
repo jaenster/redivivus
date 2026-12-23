@@ -44,7 +44,7 @@
         "StoreLastSkillHit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitType",
         "eSkillEType",
         "uint32_t"
@@ -426,7 +426,7 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2States",
         "eD2UnitType",
         "int32_t"
@@ -637,8 +637,8 @@
         "GetUnitStat"
       ],
       "usedTypes": [
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "eD2UnitStat",
         "int32_t",
         "uint32_t"
@@ -678,7 +678,7 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills"
       ],
       "dh": "0521052a",
@@ -708,7 +708,7 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "b3172d3d",
       "paramStorage": [
@@ -949,7 +949,7 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t"
       ],
@@ -985,7 +985,7 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills"
       ],
       "dh": "dd42dd49",
@@ -1016,7 +1016,7 @@
       "usedTypes": [
         "D2LightMapStrc",
         "D2SkillListStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "cbc39711",
       "paramStorage": [
@@ -1045,7 +1045,7 @@
       ],
       "usedTypes": [
         "D2LightMapStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "7f542f72",
       "paramStorage": [
@@ -1074,7 +1074,7 @@
         "D2PoolManagerStrc",
         "D2SkillListStrc",
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "62c4acb8",
@@ -1210,7 +1210,7 @@
       "usedTypes": [
         "D2SkillStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t"
       ],
@@ -1250,7 +1250,7 @@
       "usedTypes": [
         "D2SkillStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "269b7cb8",
@@ -1320,7 +1320,7 @@
       "usedTypes": [
         "D2MonStatsTxt",
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "6d3c1609",
@@ -1351,7 +1351,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "a356c1f8",
@@ -1386,7 +1386,7 @@
         "StatsGetCurrentStat"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemTypes",
         "int32_t",
         "uint32_t"
@@ -1430,7 +1430,7 @@
       "usedTypes": [
         "D2InventoryStrc",
         "D2SkillStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "3c864567",
       "paramStorage": [
@@ -1462,7 +1462,7 @@
       "usedTypes": [
         "D2SkillStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "cd37c7f2",
@@ -1494,7 +1494,7 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "72e9a584",
@@ -1549,7 +1549,7 @@
         "StatsGetState"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "5679ec17",
@@ -1580,7 +1580,7 @@
         "D2SkillDescTxt",
         "D2SkillStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t",
         "uint16_t"
@@ -1614,7 +1614,7 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -1651,7 +1651,7 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t"
       ],
@@ -2186,7 +2186,7 @@
       "usedTypes": [
         "D2SkillStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "3a329148",
@@ -2242,7 +2242,7 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t"
       ],
@@ -2274,7 +2274,7 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t"
       ],
@@ -2312,7 +2312,7 @@
       "usedTypes": [
         "D2SkillStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t"
       ],
@@ -2345,7 +2345,7 @@
       ],
       "usedTypes": [
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t",
         "uint32_t"
@@ -2379,7 +2379,7 @@
       "usedTypes": [
         "D2SkillCalcContextStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t",
         "uint32_t"
@@ -2418,7 +2418,7 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t",
         "uint32_t"
@@ -2508,7 +2508,7 @@
         "StatsGetCurrentStat"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "ccbdf7ca",
@@ -2539,7 +2539,7 @@
         "D2ApplyPercent"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2ElementalDamageTypeDWORD",
         "int32_t"
       ],
@@ -2580,7 +2580,7 @@
         "D2DataTableTxtStrc",
         "D2SkillCalcContextStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -2625,7 +2625,7 @@
         "D2DataTableTxtStrc",
         "D2SkillCalcContextStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -2667,7 +2667,7 @@
       "usedTypes": [
         "D2SkillCalcContextStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -2880,7 +2880,7 @@
         "CheckAnimModeForMonster"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2States",
         "eD2UnitType",
         "int32_t"
@@ -2934,7 +2934,7 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -2971,7 +2971,7 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "09823811",
@@ -3002,7 +3002,7 @@
         "MonStatsMonStats2GetFlagsByBitOffset"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -3034,7 +3034,7 @@
         "MonStatsMonStats2GetFlagsByBitOffset"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -3067,7 +3067,7 @@
         "IsSoftMonster"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "e3415667",
@@ -3094,7 +3094,7 @@
         "MonStatsMonStats2GetFlagsByBitOffset"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "37faec38",
       "paramStorage": [
@@ -3121,7 +3121,7 @@
         "IsSoftMonster"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "0c660af9",
@@ -3148,7 +3148,7 @@
         "MonStatsMonStats2GetFlagsByBitOffset"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "059b603e",
       "paramStorage": [
@@ -3174,7 +3174,7 @@
         "MonStatsMonStats2GetFlagsByBitOffset"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "79c1164b",
       "paramStorage": [
@@ -3206,7 +3206,7 @@
         "D2SkillStrc",
         "D2SkillsTxt",
         "D2StatStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -3254,7 +3254,7 @@
       "usedTypes": [
         "D2SkillStrc",
         "D2StatStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -3345,7 +3345,7 @@
       ],
       "usedTypes": [
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "POINT",
         "eD2UnitType",
         "int32_t",
@@ -3599,7 +3599,7 @@
       ],
       "usedTypes": [
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "11ee22fa",
@@ -3648,7 +3648,7 @@
         "sIsCoordInTown"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "POINT",
         "eD2UnitType",
         "int32_t",
@@ -3690,7 +3690,7 @@
         "UnitGetStatValueUnchecked"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -3752,7 +3752,7 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2States",
         "int32_t",
         "uint32_t"
@@ -3852,7 +3852,7 @@
         "CalcWeaponAttackSpeed"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "6550d44b",
@@ -3881,7 +3881,7 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "6307c2f3",
@@ -3925,7 +3925,7 @@
       "usedTypes": [
         "D2InventoryStrc",
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2BodyLoc",
         "int16_t",
         "int32_t",
@@ -3997,7 +3997,7 @@
         "D2SkillDescTxt",
         "D2SkillStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t",
         "uint32_t",
@@ -4072,8 +4072,8 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "eD2Skills",
         "uint32_t",
         "uint8_t"
@@ -4154,7 +4154,7 @@
       ],
       "usedTypes": [
         "D2SkillCalcContextStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t",
         "uint32_t"
@@ -4195,7 +4195,7 @@
       ],
       "usedTypes": [
         "D2SkillCalcContextStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t",
         "uint32_t"
@@ -4248,7 +4248,7 @@
         "D2SkillStrc",
         "D2SkillsTxt",
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eD2States",
         "int32_t",
@@ -4285,7 +4285,7 @@
       "usedTypes": [
         "D2DataTableTxtStrc",
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t"
       ],
@@ -4319,7 +4319,7 @@
       "usedTypes": [
         "D2SkillListStrc",
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eD2States"
       ],
@@ -4354,7 +4354,7 @@
         "sRemoveSkill"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t"
       ],
@@ -4402,7 +4402,7 @@
         "D2SkillListStrc",
         "D2SkillStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eD2States",
         "int32_t"
@@ -4438,7 +4438,7 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t"
       ],
@@ -4492,7 +4492,7 @@
         "D2SkillListStrc",
         "D2SkillStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t"
       ],
@@ -4539,7 +4539,7 @@
         "AddOrRemoveItemSkill"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "9dc00faf",
@@ -4594,7 +4594,7 @@
       "usedTypes": [
         "D2SkillStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2States",
         "int32_t",
         "uint32_t",
@@ -4634,7 +4634,7 @@
       "usedTypes": [
         "D2InventoryStrc",
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -4671,7 +4671,7 @@
       "usedTypes": [
         "D2InventoryStrc",
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "08598594",
@@ -4705,7 +4705,7 @@
       "usedTypes": [
         "D2SkillStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -4747,7 +4747,7 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -4781,7 +4781,7 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t"
       ],
@@ -4819,7 +4819,7 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t"
       ],
@@ -4861,7 +4861,7 @@
       ],
       "usedTypes": [
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "8cbc7024",
@@ -4907,7 +4907,7 @@
       ],
       "usedTypes": [
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "eee81081",
@@ -4946,7 +4946,7 @@
       ],
       "usedTypes": [
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t",
         "uint32_t"
@@ -4992,7 +4992,7 @@
       "usedTypes": [
         "D2CharStatsTxt",
         "D2SkillStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "84f86a10",
       "paramStorage": [

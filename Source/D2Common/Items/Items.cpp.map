@@ -44,7 +44,7 @@
       ],
       "usedTypes": [
         "D2ItemCalcContextStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "ad09f4a8",
@@ -84,7 +84,7 @@
       "usedTypes": [
         "D2PoolManagerStrc",
         "D2UnitDataItemStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "49a29ac9",
@@ -116,7 +116,7 @@
       ],
       "usedTypes": [
         "D2PoolManagerStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "f1ef0cf4",
       "paramStorage": [
@@ -144,7 +144,7 @@
         "GetBodyLocation"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2BodyLoc"
       ],
       "dh": "2cad2742",
@@ -169,7 +169,7 @@
         "SetBodyLoc"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2BodyLoc"
       ],
       "dh": "6862c7c0",
@@ -199,7 +199,7 @@
       ],
       "usedTypes": [
         "D2SeedStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "9d07d72d",
       "paramStorage": [
@@ -224,7 +224,7 @@
         "InitDefault"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "e0a60da6",
       "paramStorage": [
@@ -248,7 +248,7 @@
         "GetModSeed"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "68f9d742",
@@ -276,7 +276,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "b2b2987d",
@@ -305,7 +305,7 @@
         "GetItemQuality"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "302fc621",
       "paramStorage": [
@@ -329,7 +329,7 @@
         "SetItemQuality"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemQuality"
       ],
       "dh": "278c1697",
@@ -358,7 +358,7 @@
         "GetMagicPrefix"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int16_t",
         "int32_t"
       ],
@@ -388,7 +388,7 @@
         "SetMagixPrefix"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int16_t",
         "int32_t"
       ],
@@ -422,7 +422,7 @@
         "GetAutoMagic"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint16_t"
       ],
       "dh": "b1fc08b2",
@@ -447,7 +447,7 @@
         "SetAutoMagic"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int16_t"
       ],
       "dh": "da9e8a8a",
@@ -476,7 +476,7 @@
         "GetMagicSuffix"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint16_t"
       ],
       "dh": "a9753e40",
@@ -505,7 +505,7 @@
         "SetMagicSuffix"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int16_t",
         "int32_t"
       ],
@@ -539,7 +539,7 @@
         "GetRarePrefix"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int16_t"
       ],
       "dh": "89ab7378",
@@ -564,7 +564,7 @@
         "SetRarePrefix"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int16_t"
       ],
       "dh": "8d940a58",
@@ -593,7 +593,7 @@
         "GetRareSuffix"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int16_t"
       ],
       "dh": "f613e40a",
@@ -618,7 +618,7 @@
         "SetRareSuffix"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int16_t"
       ],
       "dh": "ee2c7413",
@@ -647,7 +647,7 @@
         "CheckItemFlag"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemFlag",
         "int32_t"
       ],
@@ -686,7 +686,7 @@
       ],
       "usedTypes": [
         "D2UnitDataItemStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemFlag"
       ],
       "dh": "020b14bb",
@@ -719,7 +719,7 @@
         "GetItemDataD2ItemFlag"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemFlag"
       ],
       "dh": "9b51cc94",
@@ -744,7 +744,7 @@
         "CheckItemDataD2ItemCmd"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemCmd",
         "uint32_t"
       ],
@@ -775,7 +775,7 @@
       ],
       "usedTypes": [
         "D2UnitDataItemStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemCmd"
       ],
       "dh": "278ec686",
@@ -808,7 +808,7 @@
         "GetItemDataD2ItemCmd"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemCmd"
       ],
       "dh": "40564e6e",
@@ -834,7 +834,7 @@
       ],
       "usedTypes": [
         "D2UnitDataItemStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "bca29567",
@@ -859,7 +859,7 @@
         "SetItemDataItemLevel"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "15d6842c",
@@ -888,7 +888,7 @@
         "GetContainingInventoryPage"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eInventoryPage"
       ],
       "dh": "bfaa55b4",
@@ -913,7 +913,7 @@
         "SetItemDataPage"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eInventoryPage"
       ],
       "dh": "585968de",
@@ -942,7 +942,7 @@
         "GetItemDataExchangePage"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint8_t"
       ],
       "dh": "8e5c1906",
@@ -967,7 +967,7 @@
         "SetItemDataExchangePage"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint8_t"
       ],
       "dh": "25f82a97",
@@ -996,7 +996,7 @@
         "GetItemDataPreviousPage"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint8_t"
       ],
       "dh": "68cb77e1",
@@ -1021,7 +1021,7 @@
         "SetItemDataPreviousPage"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint8_t"
       ],
       "dh": "7b77ff36",
@@ -1050,7 +1050,7 @@
         "GetItemDataPlayerName"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "e6355413",
       "paramStorage": [
@@ -1074,7 +1074,7 @@
         "SetPlayerName"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "1f6345ba",
       "paramStorage": [
@@ -1102,7 +1102,7 @@
         "GetItemDataEarLevel"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint8_t"
       ],
       "dh": "cacbf6d0",
@@ -1127,7 +1127,7 @@
         "SetItemDataEarLevel"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint8_t"
       ],
       "dh": "d8ae2f28",
@@ -1156,7 +1156,7 @@
         "GetItemDataVariant"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint8_t"
       ],
       "dh": "24046055",
@@ -1181,7 +1181,7 @@
         "SetItemDataVariant"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "0eb6426a",
       "paramStorage": [
@@ -1283,7 +1283,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "342ab170",
@@ -1313,7 +1313,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "b5e28022",
@@ -1343,7 +1343,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -1374,7 +1374,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "c88bfb56",
@@ -1404,7 +1404,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint8_t"
       ],
@@ -1432,7 +1432,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "ae225f31",
@@ -1509,7 +1509,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint8_t"
       ],
@@ -1602,7 +1602,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "97f3d5f2",
@@ -1628,7 +1628,7 @@
       ],
       "usedTypes": [
         "D2MagicAffixTxt",
-        "D2UnitStrc",
+        "UNIT",
         "uint8_t"
       ],
       "dh": "b0a168ac",
@@ -1687,7 +1687,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "6c9eb375",
@@ -1714,7 +1714,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "uint8_t"
       ],
       "dh": "47751d13",
@@ -1774,7 +1774,7 @@
         "ConfirmWClass"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "cfd2df50",
@@ -1834,7 +1834,7 @@
         "Getb2Handed"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "7e7bf796",
       "paramStorage": [
@@ -1863,7 +1863,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "099ffcc2",
@@ -1890,7 +1890,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "97ee94f2",
@@ -1926,7 +1926,7 @@
       "usedTypes": [
         "D2InventoryStrc",
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "730e6209",
@@ -1960,7 +1960,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "e5b93e91",
@@ -1990,7 +1990,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "0e8ab2af",
@@ -2020,7 +2020,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "7f76bf7d",
@@ -2048,7 +2048,7 @@
       "usedTypes": [
         "D2SkillsTxt",
         "D2StatStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "6bfbd05f",
@@ -2083,7 +2083,7 @@
         "D2ItemStatCostTxt",
         "D2SkillsTxt",
         "D2StatStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitStat",
         "int32_t",
         "uint32_t"
@@ -2131,7 +2131,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "f8e82fe9",
       "paramStorage": [
@@ -2175,7 +2175,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -2241,7 +2241,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "d6bfb0be",
@@ -2300,7 +2300,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "e42e9548",
@@ -2359,7 +2359,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "a3710369",
@@ -2389,7 +2389,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -2420,7 +2420,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "c7d456af",
@@ -2450,7 +2450,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "eef2ad84",
@@ -2477,7 +2477,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int16_t"
       ],
       "dh": "0126351c",
@@ -2504,7 +2504,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int16_t"
       ],
       "dh": "41f8827f",
@@ -2557,7 +2557,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "283acbfd",
@@ -2586,7 +2586,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -2642,7 +2642,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "0fa4dab9",
@@ -2700,7 +2700,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -2790,7 +2790,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemTypes",
         "uint32_t"
       ],
@@ -2939,7 +2939,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "81afc68a",
@@ -2967,7 +2967,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "97873c1d",
@@ -2997,7 +2997,7 @@
       ],
       "usedTypes": [
         "D2UnitDataItemStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "72b3b17d",
       "paramStorage": [
@@ -3030,7 +3030,7 @@
       ],
       "usedTypes": [
         "D2UnitDataItemStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "f2f802ef",
@@ -3066,7 +3066,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "78342173",
@@ -3098,7 +3098,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "c995a1ee",
@@ -3159,7 +3159,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int16_t",
         "int32_t",
         "uint32_t"
@@ -3220,7 +3220,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "8952802b",
@@ -3245,7 +3245,7 @@
         "CheckItemDataItemQualityIsMagicOrBetter"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemQuality",
         "int32_t"
       ],
@@ -3272,7 +3272,7 @@
         "IsNotQuestOrHammerType"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "af1c014e",
@@ -3302,7 +3302,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint8_t"
       ],
@@ -3333,7 +3333,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "bb81d4cb",
@@ -3394,7 +3394,7 @@
         "GetNextItem"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "82891612",
       "paramStorage": [
@@ -3423,7 +3423,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -3477,7 +3477,7 @@
         "SetUnitStat"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "16b131cc",
@@ -3502,7 +3502,7 @@
         "Unknown1"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "c06dbb85",
       "paramStorage": [
@@ -3542,7 +3542,7 @@
         "D2InventoryStrc",
         "D2SetItemsTxt",
         "D2SetsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -3578,7 +3578,7 @@
       ],
       "usedTypes": [
         "D2SetItemsTxt",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "0b356fd6",
       "paramStorage": [
@@ -3602,7 +3602,7 @@
         "CheckIfItemIsNotBrokenAndNotDisabled"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "a022c760",
       "paramStorage": [
@@ -3630,7 +3630,7 @@
         "GetNextItem"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "d18119b9",
@@ -3655,7 +3655,7 @@
         "GetBonusLifeBasedOnClass"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "63c5fa6d",
@@ -3684,7 +3684,7 @@
         "GetBonusManaBasedOnClass"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "894fd9b7",
@@ -3716,7 +3716,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint16_t"
       ],
@@ -3745,7 +3745,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int16_t",
         "int32_t"
       ],
@@ -3785,7 +3785,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -3817,7 +3817,7 @@
       ],
       "usedTypes": [
         "D2StatStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "d6325c37",
@@ -3846,7 +3846,7 @@
         "GetItemDataD2ItemFlagIsEthereal"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "20b7ddae",
@@ -3875,7 +3875,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "103d3d29",
@@ -3949,7 +3949,7 @@
         "D2ItemStatCostTxt",
         "D2ItemsTxt",
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemFlag",
         "int32_t",
         "uint32_t"
@@ -4143,7 +4143,7 @@
         "D2ItemStatCostTxt",
         "D2ItemsTxt",
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemAnimMode",
         "eD2UnitType",
         "int32_t",
@@ -4181,7 +4181,7 @@
         "GetItemDataFileIndex"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "d374753e",
@@ -4210,7 +4210,7 @@
         "GetType"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemTypes",
         "int32_t"
       ],
@@ -4243,7 +4243,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2PlayerAnimMode",
         "eD2UnitStat"
       ],
@@ -4312,7 +4312,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -4363,7 +4363,7 @@
         "D2SkillsTxt",
         "D2StatStrc",
         "D2UniqueItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemQuality",
         "eD2UnitType",
         "int32_t",
@@ -4398,7 +4398,7 @@
         "CalcRequiredLevel"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "08e60b3c",
@@ -4428,7 +4428,7 @@
         "GetItemDataType"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemTypes",
         "int32_t"
       ],
@@ -4455,7 +4455,7 @@
         "GetItemDataType"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemTypes",
         "int32_t"
       ],
@@ -4488,7 +4488,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -4515,7 +4515,7 @@
         "GetItemDataType"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemTypes",
         "int32_t"
       ],
@@ -4546,7 +4546,7 @@
       "usedTypes": [
         "D2ItemTypesTxt",
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemTypes",
         "int32_t",
         "uint32_t",
@@ -4579,7 +4579,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemFlag",
         "eD2ItemQuality",
         "uint32_t",
@@ -4615,7 +4615,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemFlag",
         "uint32_t",
         "uint8_t"
@@ -4647,7 +4647,7 @@
         "ITEMSIsA"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "99ae9e43",
@@ -4682,7 +4682,7 @@
         "D2ItemsTxt",
         "D2RuneTableStrc",
         "D2RunesTxtTableStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t",
         "uint8_t"
       ],
@@ -4709,7 +4709,7 @@
         "GetItemDataType"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemTypes",
         "int32_t"
       ],
@@ -4736,7 +4736,7 @@
         "GetItemDataType"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemTypes",
         "eD2PlayerClassIDDWORD",
         "uint8_t"
@@ -4784,7 +4784,7 @@
         "D2MagicAffixTxt",
         "D2SetItemsTxt",
         "D2UniqueItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemQuality",
         "eD2States",
         "int32_t",
@@ -4837,7 +4837,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemTypes",
         "int32_t",
         "uint32_t"
@@ -4874,7 +4874,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemFlag",
         "eD2ItemTypes",
         "int32_t"
@@ -4912,7 +4912,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemTypes",
         "int32_t",
         "uint32_t",
@@ -4947,7 +4947,7 @@
         "GetSocketsCount"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemQuality",
         "int32_t",
         "uint32_t"
@@ -4985,7 +4985,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitStat",
         "int32_t",
         "uint32_t",
@@ -5071,7 +5071,7 @@
         "D2SetItemsTxt *",
         "D2SetsTxt",
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemFlag",
         "eD2ItemQuality",
         "eD2UnitStat",
@@ -5168,7 +5168,7 @@
       ],
       "usedTypes": [
         "D2BitBufferStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemFlag",
         "int32_t",
         "uint32_t",
@@ -5227,7 +5227,7 @@
         "GetItemDataD2ItemFlagIsEthereal"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemTypes",
         "int32_t",
         "uint32_t"
@@ -5261,7 +5261,7 @@
       "usedTypes": [
         "D2ItemTypesTxt",
         "D2UnitDataItemStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemTypes",
         "uint32_t"
       ],
@@ -5288,7 +5288,7 @@
         "GetItemDataType"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemTypes",
         "int32_t"
       ],
@@ -5315,7 +5315,7 @@
         "GetItemDataType"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemTypes",
         "int32_t"
       ],
@@ -5342,7 +5342,7 @@
         "GetItemDataType"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemTypes",
         "uint32_t"
       ],
@@ -5369,7 +5369,7 @@
         "GetItemDataType"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemTypes",
         "uint32_t"
       ],
@@ -5396,7 +5396,7 @@
         "GetItemDataType"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemTypes",
         "uint32_t"
       ],
@@ -5423,7 +5423,7 @@
         "GetItemDataType"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemTypes",
         "uint8_t"
       ],
@@ -5450,7 +5450,7 @@
         "GetItemDataType"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemTypes",
         "uint8_t"
       ],
@@ -5478,7 +5478,7 @@
       ],
       "usedTypes": [
         "D2ItemTypesTxt",
-        "D2UnitStrc",
+        "UNIT",
         "char[32]",
         "eD2ItemTypes",
         "uint32_t"
@@ -5510,7 +5510,7 @@
         "GetItemDataType"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemTypes",
         "uint32_t"
       ],
@@ -5537,7 +5537,7 @@
         "GetItemDataType"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemTypes",
         "uint32_t"
       ],
@@ -5564,7 +5564,7 @@
         "GetItemDataType"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemTypes",
         "uint32_t"
       ],
@@ -5592,7 +5592,7 @@
       ],
       "usedTypes": [
         "D2ItemTypesTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2BodyLoc",
         "eD2ItemTypes"
       ],
@@ -5638,7 +5638,7 @@
       "usedTypes": [
         "D2ItemsTxt",
         "D2UnitDataUnion",
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemFlag",
         "eD2ItemTypes",
         "eD2UnitType",
@@ -5688,7 +5688,7 @@
         "GetTxtItemTypesBodyLoc1andBodyLoc2"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -5722,7 +5722,7 @@
       "usedTypes": [
         "D2SkillsTxt",
         "D2StatStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemTypes",
         "uint32_t"
       ],
@@ -5813,7 +5813,7 @@
         "D2NpcTxt",
         "D2SetItemsTxt",
         "D2UniqueItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemFlag",
         "eD2ItemQuality",
         "int32_t",
@@ -5865,7 +5865,7 @@
       ],
       "usedTypes": [
         "D2BitBufferStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "f8996c57",
@@ -5912,7 +5912,7 @@
         "GetItemDataType"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemTypes",
         "uint32_t"
       ],
@@ -5949,7 +5949,7 @@
       "usedTypes": [
         "D2BitBufferStrc",
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "pfnItemTransactionCb",
@@ -5999,7 +5999,7 @@
         "CheckEquipRequirements"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "1b825537",
@@ -6067,7 +6067,7 @@
         "D2StatListExStrc",
         "D2StatStrc",
         "D2UnitDataItemStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemFlag",
         "eD2ItemQuality",
         "eD2PlayerAnimMode",
@@ -6128,7 +6128,7 @@
         "D2BitBufferStrc",
         "D2ItemsTxt",
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemFlag",
         "int32_t",
         "uint32_t"
@@ -6176,7 +6176,7 @@
       "usedTypes": [
         "D2BitBufferStrc",
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint8_t"
       ],
@@ -6222,7 +6222,7 @@
         "Unknown2"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "937ca781",
       "paramStorage": [
@@ -6250,7 +6250,7 @@
         "Unknown3"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "a97d5528",
       "paramStorage": [
@@ -6278,7 +6278,7 @@
         "Unknown4"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "8d99fdea",
       "paramStorage": [
@@ -6306,7 +6306,7 @@
         "Unknown5"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "a3e9e680",
       "paramStorage": [

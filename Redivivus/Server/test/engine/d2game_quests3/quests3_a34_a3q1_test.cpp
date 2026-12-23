@@ -72,7 +72,7 @@ TEST_CASE("quests: A3Q1 Hratli's end init finds him alive and the map AI goes to
     pBlock->pDrlgMap = &tMap;
     A3Q1::InitFuncHratliEnd(&tInit);
     REQUIRE(bool(pBlock->bHratliMapAiSet));
-    D2UnitStrc * pHratli = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, (uint32_t)pBlock->nHratliGUID);
+    UNIT * pHratli = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, (uint32_t)pBlock->nHratliGUID);
     REQUIRE(pHratli);
     CHECK(UnitGetClass(pHratli) == kHratli);
     CHECK((pHratli->eUnitFlags & (UNITFLAG_ISRESURRECT | UNITFLAG_ISINIT)) == (UNITFLAG_ISRESURRECT | UNITFLAG_ISINIT));

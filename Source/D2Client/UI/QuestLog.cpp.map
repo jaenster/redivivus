@@ -163,7 +163,7 @@
       ],
       "usedTypes": [
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "eD2LevelId"
       ],
       "dh": "2b33107b"
@@ -715,7 +715,7 @@
         "ClearMissileFlagCallbackMissile527"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "d15c3faf",
       "paramStorage": [
@@ -925,7 +925,7 @@
         "FindServerSideUnit"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "23a695f3"
     },
@@ -946,7 +946,7 @@
       ],
       "usedTypes": [
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],

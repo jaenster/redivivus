@@ -178,7 +178,7 @@ TEST_CASE("quests: A2Q2 picking up and dropping staff pieces sets the journal st
     D2QuestDataStrc * pQuest = Quest(pGame, QUESTINT_TheHoradricStaff);
     D2BitBufferStrc * pRecord = Record(tPlayer);
     auto Pick = [&](const char * szCode) {
-        D2UnitStrc * pItem = d2game_items::NewItem(szCode);
+        UNIT * pItem = d2game_items::NewItem(szCode);
         REQUIRE(pItem != nullptr);
         pQuest->nStateFlagPrev = 0x22;
         D2QuestArgStrc tArg = MakeArg(pGame, 4, tPlayer.pUnit, pItem);
@@ -187,7 +187,7 @@ TEST_CASE("quests: A2Q2 picking up and dropping staff pieces sets the journal st
         return pQuest->nStateFlagPrev;
     };
     auto Drop = [&](const char * szCode) {
-        D2UnitStrc * pItem = d2game_items::NewItem(szCode);
+        UNIT * pItem = d2game_items::NewItem(szCode);
         REQUIRE(pItem != nullptr);
         D2QuestArgStrc tArg = MakeArg(pGame, 5, tPlayer.pUnit, pItem);
         A2Q2::ItemDroppedCallback(pQuest, &tArg);
@@ -543,7 +543,7 @@ TEST_CASE("quests: A2Q2 a player leaving with the last staff piece raises the st
     D2QuestDataStrc * pTombs = Quest(pGame, QUESTINT_TheSevenTombs);
     D2QuestDataA2Q6Strc * pTombsBlock = pTombs->pQuestSpecificData.pA2Q6;
     auto Dropped = [&](const char * szCode) {
-        D2UnitStrc * pItem = d2game_items::NewItem(szCode);
+        UNIT * pItem = d2game_items::NewItem(szCode);
         REQUIRE(pItem != nullptr);
         D2QuestArgStrc tArg = MakeArg(pGame, 9, tPlayer.pUnit, pItem);
         A2Q2::PlayerDroppedWithQuestItemCallback(pQuest, &tArg);

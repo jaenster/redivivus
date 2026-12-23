@@ -57,7 +57,7 @@ int32_t __fastcall MissileCalcVMCallbackGetSpecialParam(uint32_t nCalcOp, D2Miss
     return nSpecialParamValue;
 }
 
-static int __stdcall ItemModRollRandomInRange(int nRangeStart, int nRangeEnd, D2UnitStrc * pUnit) {
+static int __stdcall ItemModRollRandomInRange(int nRangeStart, int nRangeEnd, UNIT * pUnit) {
     if (nRangeEnd == nRangeStart) {
       return nRangeStart;
     }
@@ -122,6 +122,6 @@ int32_t __stdcall DrlgPresetGetObjectIdFromActTable(uint8_t nActNo, int32_t nInd
 }
 
 static void * keep_0061bb50 = (0 ? (DrlgRoomExSetFlagsFromNearCount(*(D2RoomExStrc * *)0), (void *)0) : (void *)0);
-static void * keep_0065c620 = (0 ? (ItemModRollRandomInRange(*(int *)0, *(int *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
+static void * keep_0065c620 = (0 ? (ItemModRollRandomInRange(*(int *)0, *(int *)0, *(UNIT * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common

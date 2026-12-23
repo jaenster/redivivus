@@ -664,7 +664,7 @@ namespace D2Client::UI::CmdTbl {
 // 1.14d mac: 000a0c45
 void __stdcall ToggleRunMode() {
     GAME::Game::SetRunKeyDown(1);
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     if (!pUnit) {
       return;
     }

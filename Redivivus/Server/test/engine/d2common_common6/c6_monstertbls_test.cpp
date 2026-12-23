@@ -146,7 +146,7 @@ TEST_CASE("d2common: c6 tables monster unloaders free fresh copies of their tabl
 // names the same title before and after. The old copy is not freed (the function never frees).
 TEST_CASE("d2common: c6 tables CompileUniqueTitleTxt refills a unique-name slot alike") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc & unit = *(D2UnitStrc *)calloc(1, sizeof(D2UnitStrc));
+    UNIT & unit = *(UNIT *)calloc(1, sizeof(UNIT));
     unit.sSeed.nSeedLow = 0x1234;
     unit.sSeed.nSeedHigh = 0x29a;
     uint16_t * pBefore = MT::GetRandomUniquePrefix(&unit);

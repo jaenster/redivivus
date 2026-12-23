@@ -261,7 +261,7 @@ static_assert(sizeof(::D2SCmdItemUpdateModifiersStrc) == 11 && sizeof(::D2SCmdIt
 
 #ifndef RECON_FPTD_D2NET_CLIENT_D2GStoCLT_Unit
 #define RECON_FPTD_D2NET_CLIENT_D2GStoCLT_Unit
-typedef void (__fastcall *D2NET_CLIENT_D2GStoCLT_Unit)(D2UnitStrc * pUnit, char * pBytes);
+typedef void (__fastcall *D2NET_CLIENT_D2GStoCLT_Unit)(::UNIT * pUnit, char * pBytes);
 #endif
 
 static D2NET_CLIENT_D2GS_ServerToClient NET_D2GS_CLIENT_INCOMING[] = {
@@ -1157,7 +1157,7 @@ void __fastcall ReceiveIgnoreShared2(char * pBytes) {
 
 }
 
-void __fastcall SetOrClearBitFlag(D2UnitStrc * pUnit, uint32_t dwFlagMask, int32_t bSet) {
+void __fastcall SetOrClearBitFlag(::UNIT * pUnit, uint32_t dwFlagMask, int32_t bSet) {
     if (!pUnit) {
       return;
     }
@@ -1173,7 +1173,7 @@ int32_t __stdcall GetTxtMonStatsSize() {
     return D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
 }
 
-void __fastcall ClearPlayerTradeFields(D2UnitStrc * pUnit) {
+void __fastcall ClearPlayerTradeFields(::UNIT * pUnit) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer)) {
       return;
     }
@@ -1424,7 +1424,7 @@ int __stdcall GetCurrentRoomAct() {
 // Returns the act of the level containing pUnit's room; halts (line 1336) when the unit has no room.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 // 1.14d mac: 00076e9e
-int __fastcall GetUnitAct(D2UnitStrc * pUnit) {
+int __fastcall GetUnitAct(::UNIT * pUnit) {
     eD2LevelId eLevel;
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (pRoom) {
@@ -1445,7 +1445,7 @@ int __fastcall GetUnitAct(D2UnitStrc * pUnit) {
 // 1.14d mac: 000777f6
 void __fastcall SCmdStartAct(char * pBytes) {
     eD2LevelId eLevel;
-    D2UnitStrc* pUnit;
+    ::UNIT* pUnit;
     Game::ServerLoadingComplete = 1;
     gLevelLoadInProgress = 0;
     ROOM* pRoom = UNIT::CUnit::GetCurrentRoom();
@@ -1506,7 +1506,7 @@ void __fastcall SCmdNewRoom(char * pBytes) {
       exit(-1);
     }
 
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     if (pUnit) {
       pRoomCache = D2Common::Units::UnitGetRoom(pUnit);
     } else {
@@ -1526,7 +1526,7 @@ void __fastcall SCmdRemoveRoom(char * pBytes) {
       exit(-1);
     }
 
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     if (pUnit) {
       pRoom = D2Common::Units::UnitGetRoom(pUnit);
     } else {
@@ -1542,7 +1542,7 @@ void __fastcall SCmdAssignLevelWarp(D2SCmdNewUnitStrc * pBytes) {
     const uint16_t wY = pBytes->wY; // steer-ok: the original loads wY, wX, GUID and type into registers before the first push
     const int32_t dwUnitGUID = pBytes->dwUnitGUID; // steer-ok: the original loads wY, wX, GUID and type into registers before the first push
     const int nUnitType = pBytes->nUnitType; // steer-ok: the original loads wY, wX, GUID and type into registers before the first push
-    D2UnitStrc* pUnit = UNIT::CUnit::CreateWarp(dwUnitGUID, (uint32_t)pBytes->nClassId, wX, wY, (eD2UnitType)nUnitType, 0);
+    ::UNIT* pUnit = UNIT::CUnit::CreateWarp(dwUnitGUID, (uint32_t)pBytes->nClassId, wX, wY, (eD2UnitType)nUnitType, 0);
     if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER)) {
       return;
     }
@@ -1578,7 +1578,7 @@ void __fastcall SCmdRemoveObject(D2SCmdRemoveUnitStrc * pBytes) {
 // 1.14d mac: 00077ada
 void __fastcall SCmdUnitCtrl(char * pBytes) {
     int32_t nGuid = *(int32_t*)(pBytes + 2);
-    D2UnitStrc* pUnit = UNIT::CUnit::UnitGetFromId(nGuid, (eD2UnitType)(uint8_t)pBytes[1]);
+    ::UNIT* pUnit = UNIT::CUnit::UnitGetFromId(nGuid, (eD2UnitType)(uint8_t)pBytes[1]);
     if (pUnit) {
       UNIT::Player::HandshakeSetClientPlayerUnit(pUnit);
     }
@@ -1587,7 +1587,7 @@ void __fastcall SCmdUnitCtrl(char * pBytes) {
 }
 
 // 1.14d mac: 00077b0b
-void __fastcall SCmdUnitChange(D2UnitStrc * pUnit, D2SCmdUnitChangeStrc * pBytes) {
+void __fastcall SCmdUnitChange(::UNIT * pUnit, D2SCmdUnitChangeStrc * pBytes) {
     D2ServerMessageHandleStrc msg;
     memset(&msg, 0, sizeof(msg));
     msg.nSkillId = (uint32_t)pBytes->nHitClass;
@@ -1596,7 +1596,7 @@ void __fastcall SCmdUnitChange(D2UnitStrc * pUnit, D2SCmdUnitChangeStrc * pBytes
 }
 
 // 1.14d mac: 00077b5b
-void __fastcall SCmdUnitChangeXY(D2UnitStrc * pUnit, D2SCmdUnitChangeXYStrc * pBytes) {
+void __fastcall SCmdUnitChangeXY(::UNIT * pUnit, D2SCmdUnitChangeXYStrc * pBytes) {
     D2ServerMessageHandleStrc msg;
     msg.nSkillId = (uint32_t)pBytes->wX;
     msg.nItemId = (uint32_t)pBytes->wY;
@@ -1611,7 +1611,7 @@ void __fastcall SCmdUnitChangeXY(D2UnitStrc * pUnit, D2SCmdUnitChangeXYStrc * pB
 }
 
 // 1.14d mac: 00077bbd
-void __fastcall SCmdUnitChangeID(D2UnitStrc * pUnit, D2SCmdUnitChangeIDStrc * pBytes) {
+void __fastcall SCmdUnitChangeID(::UNIT * pUnit, D2SCmdUnitChangeIDStrc * pBytes) {
     D2ServerMessageHandleStrc msg;
     msg.nSkillId = (uint32_t)pBytes->bIsTargetable;
     msg.nItemId = pBytes->dwAnimMode;
@@ -1619,7 +1619,7 @@ void __fastcall SCmdUnitChangeID(D2UnitStrc * pUnit, D2SCmdUnitChangeIDStrc * pB
 }
 
 // 1.14d mac: 00077bfa
-void __fastcall SCmdUnitChangeXYPos(D2UnitStrc * pUnit, D2SCmdUnitChangeXYPosStrc * pBytes) {
+void __fastcall SCmdUnitChangeXYPos(::UNIT * pUnit, D2SCmdUnitChangeXYPosStrc * pBytes) {
     D2ServerMessageHandleStrc msg;
     msg.nSkillId = (uint32_t)pBytes->wX;
     msg.nItemId = (uint32_t)pBytes->wY;
@@ -1629,7 +1629,7 @@ void __fastcall SCmdUnitChangeXYPos(D2UnitStrc * pUnit, D2SCmdUnitChangeXYPosStr
 }
 
 // 1.14d mac: 00077c73
-void __fastcall SCmdUnitChangeIDPos(D2UnitStrc * pUnit, D2SCmdUnitChangeIDPosStrc * pBytes) {
+void __fastcall SCmdUnitChangeIDPos(::UNIT * pUnit, D2SCmdUnitChangeIDPosStrc * pBytes) {
     D2ServerMessageHandleStrc msg;
     msg.nSkillId = (uint32_t)pBytes->nTargetType;
     msg.nItemId = pBytes->dwTargetGUID;
@@ -1638,7 +1638,7 @@ void __fastcall SCmdUnitChangeIDPos(D2UnitStrc * pUnit, D2SCmdUnitChangeIDPosStr
 }
 
 // 1.14d mac: 00078d77
-void __fastcall SCmdUnitChangeMonsterXYPath(D2UnitStrc * pUnit, D2SCmdUnitChangeMonsterXYPathStrc * pBytes) {
+void __fastcall SCmdUnitChangeMonsterXYPath(::UNIT * pUnit, D2SCmdUnitChangeMonsterXYPathStrc * pBytes) {
     D2ServerMessageHandleStrc nSkillId;
     nSkillId.nSkillId = (uint32_t)pBytes->wX;
     nSkillId.nItemId = (uint32_t)pBytes->wY;
@@ -1651,7 +1651,7 @@ void __fastcall SCmdUnitChangeMonsterXYPath(D2UnitStrc * pUnit, D2SCmdUnitChange
 }
 
 // 1.14d mac: 00078dd8
-void __fastcall SCmdUnitChangeMonsterIDPath(D2UnitStrc * pUnit, D2SCmdUnitChangeMonsterIDPathStrc * pBytes) {
+void __fastcall SCmdUnitChangeMonsterIDPath(::UNIT * pUnit, D2SCmdUnitChangeMonsterIDPathStrc * pBytes) {
     D2ServerMessageHandleStrc msg;
     msg.nSkillId = (uint32_t)pBytes->nTargetType;
     msg.nItemId = pBytes->dwTargetGUID;
@@ -1679,7 +1679,7 @@ void __fastcall SCmdUnitChangeMonsterIDPath(D2UnitStrc * pUnit, D2SCmdUnitChange
 // They are not per-packet analysis. The verb "MonsterSpell" is unsupported - no skill lookup, no
 // cast, no missile.
 // 1.14d mac: 00078e6c
-void __fastcall SCmdUnitChangeMonsterXYNoPath(D2UnitStrc * pUnit, D2SCmdUnitChangeMonsterXYNoPathStrc * pBytes) {
+void __fastcall SCmdUnitChangeMonsterXYNoPath(::UNIT * pUnit, D2SCmdUnitChangeMonsterXYNoPathStrc * pBytes) {
     D2ServerMessageHandleStrc sMsg;
     sMsg.nSkillId = (uint32_t)pBytes->wX;
     sMsg.nItemId = (uint32_t)pBytes->wY;
@@ -1693,7 +1693,7 @@ void __fastcall SCmdUnitChangeMonsterXYNoPath(D2UnitStrc * pUnit, D2SCmdUnitChan
 
 // Client receiver for S2C packet 0x6A (12 bytes): [opcode:1][npcGUID:u32][animMode:1][targetUnitType:1][targetGUID:u32][extraData:1]. Unpacks into D2ServerMessageHandleStrc and dispatches via HandleMessage to set the NPC's animation mode while targeting a specific entity. Part of NPC update family (0x67-0x6D). Used when monsters perform stationary actions (curse, roar, channel) directed at a target unit. extraData carries HP%, direction, or hit class depending on animMode.
 // 1.14d mac: 00078ecd
-void __fastcall D2GSReceiveNpcStateToEntity(D2UnitStrc * pUnit, char * pBytes) {
+void __fastcall D2GSReceiveNpcStateToEntity(::UNIT * pUnit, char * pBytes) {
     D2ServerMessageHandleStrc sMsg;
     sMsg.nSkillId = (uint32_t)(uint8_t)pBytes[6];
     sMsg.nItemId = *(uint32_t*)(pBytes + 7);
@@ -1705,7 +1705,7 @@ void __fastcall D2GSReceiveNpcStateToEntity(D2UnitStrc * pUnit, char * pBytes) {
 }
 
 // 1.14d mac: 00078f26
-void __fastcall SCmdUnitChangeMonsterXYPosition(D2UnitStrc * pUnit, D2SCmdUnitChangeMonsterXYPositionStrc * pBytes) {
+void __fastcall SCmdUnitChangeMonsterXYPosition(::UNIT * pUnit, D2SCmdUnitChangeMonsterXYPositionStrc * pBytes) {
     D2ServerMessageHandleStrc sMsg;
     UNIT::Path::MoveUnitToPoint(pUnit, pBytes->wX2, (uint32_t)pBytes->wY2, 0, 0, 0);
     sMsg.nSkillId = (uint32_t)pBytes->wX;
@@ -1719,7 +1719,7 @@ void __fastcall SCmdUnitChangeMonsterXYPosition(D2UnitStrc * pUnit, D2SCmdUnitCh
 }
 
 // 1.14d mac: 00078f6b
-void __fastcall SCmdUnitChangeMonsterIDPosition(D2UnitStrc * pUnit, D2SCmdUnitChangeMonsterIDPositionStrc * pBytes) {
+void __fastcall SCmdUnitChangeMonsterIDPosition(::UNIT * pUnit, D2SCmdUnitChangeMonsterIDPositionStrc * pBytes) {
     D2ServerMessageHandleStrc sMsg;
     UNIT::Path::MoveUnitToPoint(pUnit, pBytes->wX, (uint32_t)pBytes->wY, 0, 0, 0);
     sMsg.nSkillId = (uint32_t)pBytes->nTargetUnitType;
@@ -1732,7 +1732,7 @@ void __fastcall SCmdUnitChangeMonsterIDPosition(D2UnitStrc * pUnit, D2SCmdUnitCh
 }
 
 // 1.14d mac: 00078ff8
-void __fastcall SCmdUnitChangeMonsterNeutral(D2UnitStrc * pUnit, D2SCmdUnitChangeMonsterNeutralStrc * pBytes) {
+void __fastcall SCmdUnitChangeMonsterNeutral(::UNIT * pUnit, D2SCmdUnitChangeMonsterNeutralStrc * pBytes) {
     if (!pUnit) {
       return;
     }
@@ -1756,27 +1756,27 @@ void __fastcall SCmdUnitChangeMonsterNeutral(D2UnitStrc * pUnit, D2SCmdUnitChang
 }
 
 // 1.14d mac: 000790c8
-void __fastcall SCmdUnitIgnore(D2UnitStrc * pUnit, char * pBytes) {
+void __fastcall SCmdUnitIgnore(::UNIT * pUnit, char * pBytes) {
 
 }
 
 // 1.14d mac: 000790cd
-void __fastcall SCmdUnitIgnore2(D2UnitStrc * pUnit, char * pBytes) {
+void __fastcall SCmdUnitIgnore2(::UNIT * pUnit, char * pBytes) {
 
 }
 
 // 1.14d mac: 000790d2
-void __fastcall SCmdUnitIgnore3(D2UnitStrc * pUnit, char * pBytes) {
+void __fastcall SCmdUnitIgnore3(::UNIT * pUnit, char * pBytes) {
 
 }
 
 // 1.14d mac: 000790d7
-void __fastcall SCmdUnitIgnore4(D2UnitStrc * pUnit, char * pBytes) {
+void __fastcall SCmdUnitIgnore4(::UNIT * pUnit, char * pBytes) {
 
 }
 
 // 1.14d mac: 000790dc
-void __fastcall SCmdUnitIgnore5(D2UnitStrc * pUnit, char * pBytes) {
+void __fastcall SCmdUnitIgnore5(::UNIT * pUnit, char * pBytes) {
 
 }
 
@@ -1789,7 +1789,7 @@ void __fastcall SCmdUnitIgnore5(D2UnitStrc * pUnit, char * pBytes) {
 void __fastcall SCmdUnitDoOverlay(D2SCmdUnitDoOverlayStrc * pBytes) {
     uint16_t nOverlayId = pBytes->wParam;
     uint32_t t2_c0 = pBytes->dwUnitGUID;
-    D2UnitStrc* pUnit = UNIT::CUnit::UnitGetFromId(t2_c0, (eD2UnitType)pBytes->nUnitType);
+    ::UNIT* pUnit = UNIT::CUnit::UnitGetFromId(t2_c0, (eD2UnitType)pBytes->nUnitType);
     if (!(pUnit && (int)(uint32_t)nOverlayId < D2Common::ITEMS::Items::sgptDataTable->nTxtOverlaySize)) {
       return;
     }
@@ -1821,7 +1821,7 @@ void __fastcall SCmdIgnore3(char * pBytes) {
 void __fastcall SCmdWarpXY(D2SCmdWarpXYStrc * pBytes) {
     uint16_t nX = pBytes->wX;
     uint16_t nY = pBytes->wY;
-    D2UnitStrc* pUnit = UNIT::CUnit::UnitGetFromId(pBytes->dwUnitGUID, (eD2UnitType)pBytes->nUnitType);
+    ::UNIT* pUnit = UNIT::CUnit::UnitGetFromId(pBytes->dwUnitGUID, (eD2UnitType)pBytes->nUnitType);
     if (!pUnit) {
       return;
     }
@@ -1846,7 +1846,7 @@ void __fastcall SCmdWarpXY(D2SCmdWarpXYStrc * pBytes) {
         }
       }
 
-      D2UnitStrc* pPlayerUnit_lcl = UNIT::Player::GetPlayerUnitUI();
+      ::UNIT* pPlayerUnit_lcl = UNIT::Player::GetPlayerUnitUI();
       if (pUnit != pPlayerUnit_lcl) {
         return;
       }
@@ -1867,10 +1867,10 @@ void __fastcall SCmdWarpXY(D2SCmdWarpXYStrc * pBytes) {
 }
 
 // 1.14d mac: 00077f22
-void __fastcall SCmdUnitPath(D2UnitStrc * pUnit, char * pBytes) {
+void __fastcall SCmdUnitPath(::UNIT * pUnit, char * pBytes) {
     D2ServerMessageHandleStrc sMsg;
     D2PathPointStrc sPathPoint;
-    D2UnitStrc* pPlayerUnit_lcl = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayerUnit_lcl = UNIT::Player::GetPlayerUnitUI();
     if (pUnit == pPlayerUnit_lcl) {
       return;
     }
@@ -1888,7 +1888,7 @@ void __fastcall SCmdUnitPath(D2UnitStrc * pUnit, char * pBytes) {
 
 // 1.14d mac: 00077e72
 void __fastcall SCmdUpdate(char * pBytes) {
-    D2UnitStrc* pUnit;
+    ::UNIT* pUnit;
     uint8_t* pUnitEntry;
     int i;
     int nY;
@@ -1940,7 +1940,7 @@ using ::D2Common::Units::GetTypeInline;
 using ::D2Common::Units::GetGUIDInline;
 // Constructs a fake S2C 0x47 packet from a unit's type/GUID and feeds it directly to CltRecalcAllEquippedItems. Used client-side when stat changes are detected locally (e.g., level-up via sHandleStatChangeEffect) without waiting for the server packet.
 // 1.14d mac: 0007ab03
-static void sItemCltRecalcEquippedFromUnit(D2UnitStrc * pUnit) {
+static void sItemCltRecalcEquippedFromUnit(::UNIT * pUnit) {
     D2SCmdItemUpdateModifiersStrc sFakePacket;
     if (!pUnit) {
       return;
@@ -1954,8 +1954,8 @@ static void sItemCltRecalcEquippedFromUnit(D2UnitStrc * pUnit) {
 
 // Recomputes stat contributions of all items in pUnit's inventory. Snapshots the unit's current left/right skills, iterates every item via GetFirstItem/GetNextItem, and for each carried item whose owner is confirmed, strips and re-applies its stat list via RemoveFromOwnerAndRecalc + SetItemStatActive. Finally re-selects the saved left/right skills to update skill state. Called after inventory changes that may alter active stats.
 // 1.14d mac: 00076ef6
-void __fastcall RecalcInventoryItemStats(D2UnitStrc * pUnit) {
-    D2UnitStrc* pCarriedItem;
+void __fastcall RecalcInventoryItemStats(::UNIT * pUnit) {
+    ::UNIT* pCarriedItem;
     int32_t nRightSkill;
     eD2Skills nLeftSkill;
     uint32_t nStatFlag;
@@ -1977,13 +1977,13 @@ void __fastcall RecalcInventoryItemStats(D2UnitStrc * pUnit) {
       nRightSkill = 0;
     }
 
-    D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::GetFirstItem(pUnit->pInventory);
+    ::UNIT* pItem = D2Common::INVENTORY::Inventory::GetFirstItem(pUnit->pInventory);
     while (pItem) {
-      D2UnitStrc* pNextItem;
+      ::UNIT* pNextItem;
       pNextItem = D2Common::INVENTORY::Inventory::GetNextItem(pItem);
       pCarriedItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pItem);
       nStatFlag = 0;
-      D2UnitStrc* pNextItem2;
+      ::UNIT* pNextItem2;
       if (pCarriedItem && UnitGetType(pCarriedItem) == UNIT_ITEM) {
         pNextItem2 = D2Common::Stats::StatsEx::SeverItemGetOwner(pCarriedItem, &nStatFlag);
         if (pNextItem2) {
@@ -2000,8 +2000,8 @@ void __fastcall RecalcInventoryItemStats(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0007ab34
-static void __stdcall sHandleStatChangeEffect(D2UnitStrc * pUnit, eD2UnitStat eUnitStat, int32_t nValue) {
-    D2UnitStrc* pPlayerUnit_lcl;
+static void __stdcall sHandleStatChangeEffect(::UNIT * pUnit, eD2UnitStat eUnitStat, int32_t nValue) {
+    ::UNIT* pPlayerUnit_lcl;
     if (!(pUnit && true)) {
       return;
     }
@@ -2060,7 +2060,7 @@ void __fastcall SCmdUpdateMonsterStat(uint8_t * pBytes) {
         return;
     }
 
-    D2UnitStrc* pUnit = UNIT::CUnit::UnitGetFromId(*(int32_t*)(pBytes + 2), UNIT_MONSTER);
+    ::UNIT* pUnit = UNIT::CUnit::UnitGetFromId(*(int32_t*)(pBytes + 2), UNIT_MONSTER);
     if (!pUnit) {
       return;
     }
@@ -2076,12 +2076,12 @@ void __fastcall SCmdUpdateMonsterStat(uint8_t * pBytes) {
 
 // 1.14d mac: 00079e3c
 void __fastcall SCmdProgressiveSkill(D2SCmdProgressiveSkillStrc * pBytes) {
-    D2UnitStrc* pUnit = UNIT::CUnit::UnitGetFromId(pBytes->dwCasterGUID, (eD2UnitType)pBytes->nCasterType);
+    ::UNIT* pUnit = UNIT::CUnit::UnitGetFromId(pBytes->dwCasterGUID, (eD2UnitType)pBytes->nCasterType);
     if (!pUnit) {
       return;
     }
 
-    D2UnitStrc* pTargetUnit = UNIT::CUnit::UnitGetFromId(pBytes->dwTargetGUID, (eD2UnitType)pBytes->nTargetType);
+    ::UNIT* pTargetUnit = UNIT::CUnit::UnitGetFromId(pBytes->dwTargetGUID, (eD2UnitType)pBytes->nTargetType);
     const int nTargetX = pBytes->dwTargetX;
     const int nTargetY = pBytes->dwTargetY;
     const short nSkillId = (short)pBytes->wSkillId;
@@ -2102,7 +2102,7 @@ void __fastcall SCmdProgressiveSkill(D2SCmdProgressiveSkillStrc * pBytes) {
 void __fastcall SCmdForceStopSkill(D2SCmdForceStopSkillStrc * pBytes) {
     int32_t nUnitGUID = pBytes->dwUnitGUID; // steer-ok: the original reads the GUID before the skill id
     uint16_t nSkill = pBytes->wSkillId;
-    D2UnitStrc* pUnit = UNIT::CUnit::UnitGetFromId(nUnitGUID, (eD2UnitType)pBytes->nUnitType);
+    ::UNIT* pUnit = UNIT::CUnit::UnitGetFromId(nUnitGUID, (eD2UnitType)pBytes->nUnitType);
     if (!pUnit) {
       return;
     }
@@ -2147,7 +2147,7 @@ void __fastcall SCmdStatChangeControlGoldByteDelta(char * pBytes) {
     uint8_t nPacketId = *pBytes; // steer-ok: the original reads the packet id on entry, before UnitGetControlUnit; folded OUR-2
     uint32_t nValue = 0;
     int nStatId = -1;
-    D2UnitStrc* pUnit = UNIT::Player::UnitGetControlUnit();
+    ::UNIT* pUnit = UNIT::Player::UnitGetControlUnit();
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9aa);
       exit(-1);
@@ -2191,7 +2191,7 @@ void __fastcall SCmdStatChangeControlGoldByteDelta(char * pBytes) {
 // 1.14d mac: 00078228
 void __fastcall SCmdSetPlayerStat(D2SCmdStatChangePlayerStrc * pBytes) {
     uint32_t nValue = pBytes->dwValue;
-    D2UnitStrc* pUnit = UNIT::CUnit::UnitGetFromId(pBytes->dwUnitGUID, UNIT_PLAYER);
+    ::UNIT* pUnit = UNIT::CUnit::UnitGetFromId(pBytes->dwUnitGUID, UNIT_PLAYER);
     if (!pUnit) {
       return;
     }
@@ -2245,7 +2245,7 @@ static void __stdcall DecodeLifeManaRegenUpdate(char * pBytes, D2SCmdPlayerCommo
 void __fastcall SCmdPlayerCommonStatChangeBig(char * pBytes) {
     D2SCmdPlayerCommonStatChangeBigDecodedStrc sDecoded;
     DecodeLifeManaRegenUpdate(pBytes, &sDecoded);
-    D2UnitStrc* pUnit = UNIT::Player::UnitGetControlUnit();
+    ::UNIT* pUnit = UNIT::Player::UnitGetControlUnit();
     if (!pUnit) {
       return;
     }
@@ -2300,7 +2300,7 @@ static void __stdcall DecodeLifeManaUpdate(char * pBytes, D2SCmdPlayerCommonStat
 void __fastcall SCmdPlayerCommonStatChangeMedium(char * pBytes) {
     D2SCmdPlayerCommonStatChangeMediumDecodedStrc sDecoded;
     DecodeLifeManaUpdate(pBytes, &sDecoded);
-    D2UnitStrc* pUnit = UNIT::Player::UnitGetControlUnit();
+    ::UNIT* pUnit = UNIT::Player::UnitGetControlUnit();
     if (!pUnit) {
       return;
     }
@@ -2347,7 +2347,7 @@ static void __stdcall DecodeStaminaPositionUpdate(char * pBytes, D2SCmdPlayerCom
 void __fastcall SCmdUpdateStaminaAndPosition(char * pBytes) {
     D2SCmdPlayerCommonStatChangeSmallDecodedStrc sDecoded;
     DecodeStaminaPositionUpdate(pBytes, &sDecoded);
-    D2UnitStrc* pUnit = UNIT::Player::UnitGetControlUnit();
+    ::UNIT* pUnit = UNIT::Player::UnitGetControlUnit();
     if (!pUnit) {
       return;
     }
@@ -2369,7 +2369,7 @@ void __fastcall SCmdUpdateStaminaAndPosition(char * pBytes) {
 // 1.14d mac: 00078280
 void __fastcall SCmdSetSkillLevel(char * pBytes) {
     uint16_t nOSkill = *(uint16_t*)(pBytes + 7);
-    D2UnitStrc* pUnit = UNIT::CUnit::UnitGetFromId(*(int32_t*)(pBytes + 3), (eD2UnitType)(uint8_t)pBytes[1]);
+    ::UNIT* pUnit = UNIT::CUnit::UnitGetFromId(*(int32_t*)(pBytes + 3), (eD2UnitType)(uint8_t)pBytes[1]);
     if (!pUnit) {
       return;
     }
@@ -2389,7 +2389,7 @@ void __fastcall D2GSReceiveSkillTabBonusDelta(char * pBytes) {
 
     uint32_t nElementType = (uint8_t)pBytes[6]; // steer-ok: the original reads the packet bytes before the unit lookup; folded INSN_COUNT_MATCH
     uint8_t nSkillPage = pBytes[7];
-    D2UnitStrc* pUnit = UNIT::CUnit::UnitGetFromId(nUnitGUID, UNIT_PLAYER);
+    ::UNIT* pUnit = UNIT::CUnit::UnitGetFromId(nUnitGUID, UNIT_PLAYER);
     if (!pUnit) {
       return;
     }
@@ -2403,7 +2403,7 @@ void __fastcall SCmdSetAllSkills(char * pBytes) {
     int32_t nUnitGUID = *(int32_t*)(pBytes + 2); // steer-ok: the asm reads the packet GUID before the count byte
     uint8_t nSkillCount = pBytes[1];
     D2SCmdSetAllSkillsEntryStrc* pSkillEntry = (D2SCmdSetAllSkillsEntryStrc*)(pBytes + 6);
-    D2UnitStrc* pUnit = UNIT::CUnit::UnitGetFromId(nUnitGUID, UNIT_PLAYER);
+    ::UNIT* pUnit = UNIT::CUnit::UnitGetFromId(nUnitGUID, UNIT_PLAYER);
     if (!pUnit) {
       return;
     }
@@ -2420,7 +2420,7 @@ void __fastcall SCmdSetSkillItemRefS(D2SCmdSetSkillItemRefsStrc * pBytes) {
     }
 
     uint16_t nSkill = pBytes->skill;
-    D2UnitStrc* pUnit = UNIT::CUnit::UnitGetFromId(pBytes->unitId, UNIT_PLAYER);
+    ::UNIT* pUnit = UNIT::CUnit::UnitGetFromId(pBytes->unitId, UNIT_PLAYER);
     if (!pUnit) {
       return;
     }
@@ -2438,7 +2438,7 @@ void __fastcall SCmdSetSkillItemRefS(D2SCmdSetSkillItemRefsStrc * pBytes) {
 void __fastcall SCmdSetSkill(D2SCmdSetSkillStrc * pBytes) {
     uint16_t nSkill = pBytes->wSkillId;
     uint32_t nItemGUID = pBytes->dwSkillOwnerGUID;
-    D2UnitStrc* pUnit = UNIT::CUnit::UnitGetFromId(pBytes->dwUnitGUID, UNIT_PLAYER);
+    ::UNIT* pUnit = UNIT::CUnit::UnitGetFromId(pBytes->dwUnitGUID, UNIT_PLAYER);
     if (!pUnit) {
       return;
     }
@@ -2461,12 +2461,12 @@ void __fastcall SCmdSetSpawnerMonster(char * pBytes) {
 
 // 1.14d mac: 000799bc
 void __fastcall SCmdItemSkillID(char * pBytes) {
-    D2UnitStrc* pUnit = UNIT::CUnit::UnitGetFromId(*(int32_t*)(pBytes + 2), (eD2UnitType)(uint8_t)pBytes[1]);
+    ::UNIT* pUnit = UNIT::CUnit::UnitGetFromId(*(int32_t*)(pBytes + 2), (eD2UnitType)(uint8_t)pBytes[1]);
     if (!pUnit) {
       return;
     }
 
-    D2UnitStrc* pTargetUnit = UNIT::CUnit::UnitGetFromId(*(int32_t*)(pBytes + 10), (eD2UnitType)(uint8_t)pBytes[9]);
+    ::UNIT* pTargetUnit = UNIT::CUnit::UnitGetFromId(*(int32_t*)(pBytes + 10), (eD2UnitType)(uint8_t)pBytes[9]);
     if (!pTargetUnit) {
       return;
     }
@@ -2476,7 +2476,7 @@ void __fastcall SCmdItemSkillID(char * pBytes) {
 
 // 1.14d mac: 00079a22
 void __fastcall SCmdItemSkillXY(char * pBytes) {
-    D2UnitStrc* pUnit = UNIT::CUnit::UnitGetFromId(*(int32_t*)(pBytes + 2), (eD2UnitType)(uint8_t)pBytes[1]);
+    ::UNIT* pUnit = UNIT::CUnit::UnitGetFromId(*(int32_t*)(pBytes + 2), (eD2UnitType)(uint8_t)pBytes[1]);
     if (!pUnit) {
       return;
     }
@@ -2485,7 +2485,7 @@ void __fastcall SCmdItemSkillXY(char * pBytes) {
 }
 
 // 1.14d mac: 000787af
-void __fastcall SCmdSkillID(D2UnitStrc * pUnit, D2SCmdSkillIDStrc * pBytes) {
+void __fastcall SCmdSkillID(::UNIT * pUnit, D2SCmdSkillIDStrc * pBytes) {
     if (!pUnit) {
       return;
     }
@@ -2501,7 +2501,7 @@ void __fastcall SCmdSkillID(D2UnitStrc * pUnit, D2SCmdSkillIDStrc * pBytes) {
 }
 
 // 1.14d mac: 00078823
-void __fastcall SCmdSkillXY(D2UnitStrc * pUnit, D2SCmdSkillXYStrc * pBytes) {
+void __fastcall SCmdSkillXY(::UNIT * pUnit, D2SCmdSkillXYStrc * pBytes) {
     if (!pUnit) {
       return;
     }
@@ -2651,7 +2651,7 @@ void __fastcall SCmdUpdateEnvironment(D2SCmdActTimeOfDayStrc * pBytes) {
     D2SCmdItemUpdateModifiersStrc recalcPacket;
     int32_t nIndex = pBytes->nCycleIndex; // steer-ok: the original reads nIndex from the packet before calling GetPlayerUnitUI
     int32_t nAngle = pBytes->nTicks;
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (Game::ghAct != pPlayer->pDrlgAct) {
       return;
     }
@@ -2705,7 +2705,7 @@ void __fastcall SCmdChangeMonsterUnit(D2SCmdChangeMonsterUnitStrc * pBytes) {
       return;
     }
 
-    D2UnitStrc* pUnit = UNIT::CUnit::UnitGetFromId(t2_c5, UNIT_MONSTER);
+    ::UNIT* pUnit = UNIT::CUnit::UnitGetFromId(t2_c5, UNIT_MONSTER);
     if (!pUnit) {
       return;
     }
@@ -2776,7 +2776,7 @@ void __fastcall SCmdWelcomeBack(D2SCmdWelcomeBackStrc * pBytes) {
 // 1.14d mac: 00079699
 void __fastcall SCmdClearInventory(char * pBytes) {
     int32_t nGuid = *(int32_t*)(pBytes + 2);
-    D2UnitStrc* pUnit = UNIT::CUnit::UnitGetFromId(nGuid, (eD2UnitType)(uint8_t)pBytes[1]);
+    ::UNIT* pUnit = UNIT::CUnit::UnitGetFromId(nGuid, (eD2UnitType)(uint8_t)pBytes[1]);
     if (!pUnit) {
       return;
     }
@@ -2787,7 +2787,7 @@ void __fastcall SCmdClearInventory(char * pBytes) {
 // 1.14d mac: 00078c35
 void __fastcall SCmdPortalFlags(D2SCmdPortalFlagsStrc * pBytes) {
     uint32_t nPortalFlags = pBytes->dwFlags;
-    D2UnitStrc* pUnit = UNIT::Player::UnitGetControlUnit();
+    ::UNIT* pUnit = UNIT::Player::UnitGetControlUnit();
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd15);
       exit(-1);
@@ -2802,7 +2802,7 @@ void __fastcall SCmdSetWarpDest(char * pBytes) {
     sPayload.dwPacketHead = *(uint32_t*)pBytes;
     sPayload.wPacketBody = *(uint16_t*)(pBytes + 4);
     sPayload.nPacketTail = pBytes[6];
-    D2UnitStrc* pPlayer = UNIT::Player::UnitGetControlUnit();
+    ::UNIT* pPlayer = UNIT::Player::UnitGetControlUnit();
     if (!pPlayer) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd21);
       exit(-1);
@@ -2853,7 +2853,7 @@ void __fastcall SCmdCreateMissile(D2SCmdCreateMissileStrc * pBytes) {
     uint16_t nMissileClassId = pBytes->nMissileClassId; // steer-ok: packet fields read on entry, before UnitGetControlUnit; folded OUR-2
     int32_t nOwnerGUID = pBytes->nOwnerGUID; // steer-ok: packet fields read on entry, before UnitGetControlUnit; folded OUR-2
     int nTargetX = pBytes->nTargetX;
-    D2UnitStrc* pPlayer = UNIT::Player::UnitGetControlUnit();
+    ::UNIT* pPlayer = UNIT::Player::UnitGetControlUnit();
     D2SkillArgStrc sSkillArg;
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nFlags = 0x40000001;
@@ -2868,7 +2868,7 @@ void __fastcall SCmdCreateMissile(D2SCmdCreateMissileStrc * pBytes) {
       sSkillArg.nUnitY = nTargetY;
     }
 
-    D2UnitStrc* pMissile = UNIT::Missile::CreateMissile(&sSkillArg);
+    ::UNIT* pMissile = UNIT::Missile::CreateMissile(&sSkillArg);
     if (!pMissile) {
       return;
     }
@@ -2967,7 +2967,7 @@ void __fastcall SCmdSetItemState(D2SCmdSetItemBrokenStrc * pBytes) {
 // 1.14d mac: 0007941a
 void __fastcall SCmdLoadMonsterCofs(D2SCmdLoadMonsterCofsStrc * pBytes) {
     uint32_t nEcxUnused;
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     eAct neAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
@@ -2996,7 +2996,7 @@ void __fastcall SCmdLinkTownPortal(D2SCmdLinkTownPortalStrc * pBytes) {
     uint32_t nUnitGUID = pBytes->nSourceObjectGUID;
     uint32_t nRosterGUID = pBytes->nOwnerGUID;
     uint32_t eDestinationLevelId = pBytes->nPortalDestinationGUID;
-    D2UnitStrc* pObject = UNIT::CUnit::UnitGetFromId(nUnitGUID, UNIT_OBJECT);
+    ::UNIT* pObject = UNIT::CUnit::UnitGetFromId(nUnitGUID, UNIT_OBJECT);
     if (pObject) {
       UNIT::Object::SetObjectDataOwnerName(pObject, pBytes->szOwnerName);
     }
@@ -3228,7 +3228,7 @@ void __fastcall SCmdCopyRunewordRecord(char * pBytes) {
 
 // 1.14d mac: 0007a046
 void __fastcall SCmdSetUnitState(D2SCmdUnitStateOnExStrc * pBytes) {
-    D2UnitStrc* pUnit = UNIT::CUnit::UnitGetFromId(pBytes->dwUnitGUID, (eD2UnitType)pBytes->nUnitType);
+    ::UNIT* pUnit = UNIT::CUnit::UnitGetFromId(pBytes->dwUnitGUID, (eD2UnitType)pBytes->nUnitType);
     if (!pUnit) {
       return;
     }
@@ -3246,7 +3246,7 @@ void __fastcall SCmdUnitStateOnValEx(D2SCmdUnitStateOnValExStrc * pBytes) {
     D2ItemStatCostTxt* pItemStatCost;
     D2BitBufferStrc bitBuffer;
     uint8_t nSendBits;
-    D2UnitStrc* pFoundUnit = UNIT::CUnit::UnitGetFromId(pBytes->nUnitGUID, (eD2UnitType)pBytes->nUnitType);
+    ::UNIT* pFoundUnit = UNIT::CUnit::UnitGetFromId(pBytes->nUnitGUID, (eD2UnitType)pBytes->nUnitType);
     if (!pFoundUnit) {
       return;
     }
@@ -3295,7 +3295,7 @@ void __fastcall SCmdUnitStateOnValEx(D2SCmdUnitStateOnValExStrc * pBytes) {
 
 // 1.14d mac: 0007a226
 void __fastcall SCmdUnitStateOffEx(D2SCmdUnitStateOffExStrc * pBytes) {
-    D2UnitStrc* pUnit = UNIT::CUnit::UnitGetFromId(pBytes->dwUnitGUID, (eD2UnitType)pBytes->nUnitType);
+    ::UNIT* pUnit = UNIT::CUnit::UnitGetFromId(pBytes->dwUnitGUID, (eD2UnitType)pBytes->nUnitType);
     if (!pUnit) {
       return;
     }
@@ -3315,7 +3315,7 @@ void __fastcall SCmdUnitStateAllEx(D2SCmdUnitStateAllExStrc * pBytes) {
     D2BitBufferStrc bitBuffer;
     D2StatListExStrc* pStatList;
     uint8_t nSendBits;
-    D2UnitStrc* pUnit = UNIT::CUnit::UnitGetFromId(pBytes->nUnitGUID, (eD2UnitType)pBytes->nUnitType);
+    ::UNIT* pUnit = UNIT::CUnit::UnitGetFromId(pBytes->nUnitGUID, (eD2UnitType)pBytes->nUnitType);
     if (!pUnit) {
       return;
     }
@@ -3369,7 +3369,7 @@ void __fastcall SCmdUnitStateAllEx(D2SCmdUnitStateAllExStrc * pBytes) {
 }
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_9(D2UnitStrc * p) {
+static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_9(::UNIT * p) {
     if (!p) {
         return 0;
     }
@@ -3378,12 +3378,12 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_9(D2UnitStrc * p) {
 
 // 1.14d mac: 0007a459
 void __fastcall SCmdUpdateLifePercent(D2SCmdHealthUpdateStrc * pBytes) {
-    D2UnitStrc* pUnit = UNIT::CUnit::UnitGetFromId(pBytes->dwUnitGUID, (eD2UnitType)pBytes->nUnitType);
+    ::UNIT* pUnit = UNIT::CUnit::UnitGetFromId(pBytes->dwUnitGUID, (eD2UnitType)pBytes->nUnitType);
     if (!pUnit) {
       return;
     }
 
-    D2UnitStrc* pPlayerUnit_lcl = UNIT::Player::UnitGetControlUnit();
+    ::UNIT* pPlayerUnit_lcl = UNIT::Player::UnitGetControlUnit();
     if (!(pUnit != pPlayerUnit_lcl && !FlagBit_D2UnitStrc_eUnitFlags_9(pUnit))) {
       return;
     }
@@ -3474,7 +3474,7 @@ void __fastcall sSCmd_NewMonsterEx(char * pPacketData) {
     sCreateMonster.nOwnerGUID = nOwnerGUID;
     sCreateMonster.eUnitType = nMode;
     PalShift::LoadMonsterPalShift(nClassId);
-    D2UnitStrc* pUnit = UNIT::CUnit::CreateMonster(&sCreateMonster, pComponents, pMonUModList, nNameSeed, nBossId, 0);
+    ::UNIT* pUnit = UNIT::CUnit::CreateMonster(&sCreateMonster, pComponents, pMonUModList, nNameSeed, nBossId, 0);
     if (!pUnit) {
       return;
     }
@@ -3548,7 +3548,7 @@ void __fastcall SCmdWardenData(D2SCmdWardenDataStrc * pBytes) {
 // Allocates or grows the D2ServerCmdStrc packet buffer array for pUnit. On first call, scans NET_D2GS_CLIENT_INCOMING to find the largest packet size and caches it in nD2PacketsClientBufferSize (+5 bytes overhead). If pUnit has no D2ServerCmdStrc yet, allocates one. Grows the buffer array by 5 slots (alloc + memcpy old data + free old), updates nBufferArraySize, and returns the D2ServerCmdStrc pointer.
 // @sourcefile .\GAME\SCmd.cpp
 // 1.14d mac: 00076fe1
-static D2ServerCmdStrc * sCreateAndPreprareServerCmd(D2UnitStrc * pUnit) {
+static D2ServerCmdStrc * sCreateAndPreprareServerCmd(::UNIT * pUnit) {
     int nMaxPacketSize;
     if (!nD2PacketsClientBufferSize) {
       for (int i = 0; i < (int)_countof(NET_D2GS_CLIENT_INCOMING); i++) {
@@ -3580,7 +3580,7 @@ static D2ServerCmdStrc * sCreateAndPreprareServerCmd(D2UnitStrc * pUnit) {
     return pServerCmd;
 }
 
-static void __stdcall sD2GSPutIncomingBytesIntoServerCmdStructure(size_t nExpectedSize, D2UnitStrc * pUnit, char * pBytes) {
+static void __stdcall sD2GSPutIncomingBytesIntoServerCmdStructure(size_t nExpectedSize, ::UNIT * pUnit, char * pBytes) {
     D2ServerCmdStrc* pServerCmd = UNIT::CUnit::GetServerCmd(pUnit);
     if (!pServerCmd || pServerCmd->nUsedBuffersCount + 1 == pServerCmd->nBufferArraySize) {
       pServerCmd = sCreateAndPreprareServerCmd(pUnit);
@@ -3651,7 +3651,7 @@ void __fastcall D2GSPacketHandleTo0xAF(char * pBytes, uint32_t nSize) {
               eUnitType = (eD2UnitType)(uint8_t)pPacket[1];
               break;
           }
-          D2UnitStrc* pUnit = UNIT::CUnit::UnitGetFromId(nUnitId, eUnitType);
+          ::UNIT* pUnit = UNIT::CUnit::UnitGetFromId(nUnitId, eUnitType);
           if (pUnit) {
             sD2GSPutIncomingBytesIntoServerCmdStructure(nLength, pUnit, pPacket);
           }
@@ -3702,7 +3702,7 @@ void __fastcall D2GSPacketHandleTo0xAF(char * pBytes, uint32_t nSize) {
 
 // @sourcefile .\GAME\SCmd.cpp
 // 1.14d mac: 0007759d
-void __fastcall FreeServerCmd(D2UnitStrc * pUnit) {
+void __fastcall FreeServerCmd(::UNIT * pUnit) {
     D2ServerCmdStrc* pMemoryToFree = UNIT::CUnit::GetServerCmd(pUnit);
     if (!pMemoryToFree) {
       return;
@@ -3715,7 +3715,7 @@ void __fastcall FreeServerCmd(D2UnitStrc * pUnit) {
 
 // Drains the per-unit incoming packet queue (D2ServerCmdStrc). For each buffered packet: determines its size via GetIncomingPacketSizeFromTableAndVariableSize, validates opcode (≤0xAE), checks the expected size from the dispatch table, asserts the handler pointer is non-null, then calls the handler (NET_D2GS_CLIENT_INCOMING[opcode].fpIncomingHandlerUnit). After all packets are dispatched, zeroes the buffer and resets nUsedBuffersCount.
 // 1.14d mac: 00077616
-void __fastcall ProcessIncomingPacketBuffer(D2UnitStrc * pUnit) {
+void __fastcall ProcessIncomingPacketBuffer(::UNIT * pUnit) {
     size_t nPacketSize;
     int nBufferIndex;
     uint8_t* pBytes;

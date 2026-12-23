@@ -204,7 +204,7 @@ void __fastcall Debug(::SGAMEDATA * pGame) {
 
 // @sourcefile .\OBJECTS\objrgn.cpp
 // 1.14d mac: 001f5991
-void __fastcall AllocObjectControlSub0x1110(::SGAMEDATA * pGame, D2UnitStrc * pUnit, ROOM * pRoom) {
+void __fastcall AllocObjectControlSub0x1110(::SGAMEDATA * pGame, ::UNIT * pUnit, ROOM * pRoom) {
     int32_t nCoord;
     D2ObjectControlStrc* pObjectControl = pGame->pObjectControl;
     D2ObjectControlSub0x1110* pNewSub = D2_NEW_POOL_AT(pGame->pMemoryPool, D2ObjectControlSub0x1110, ".\\OBJECTS\\objrgn.cpp", 0x177);
@@ -239,7 +239,7 @@ void __fastcall AllocObjectControlSub0x1110(::SGAMEDATA * pGame, D2UnitStrc * pU
 void __fastcall InitFuncWaypoint(D2ObjectInitFnArg * pInitArg) {
     D2ObjectsTxt* pObjectsTxt;
     int nCoord;
-    D2UnitStrc* pUnit;
+    ::UNIT* pUnit;
     D2ObjectControlStrc* pObjectControl = pInitArg->pGame->pObjectControl;
     D2ObjectControlSub0x1110* pSub0x1110 = pObjectControl->pSub0x1110;
     if (pSub0x1110) {

@@ -44,7 +44,7 @@ void Equip(D2InventoryStrc * inv, D2cTestItem * t, int nLoc) {
     REQUIRE(Inv::GetItemAtBodyLoc(inv, &t->u, nLoc) == 1);
 }
 
-D2UnitStrc * MakePlayer(int32_t nClass) {
+UNIT * MakePlayer(int32_t nClass) {
     return &D2cMakeUnit(UNIT_PLAYER, nClass)->u;
 }
 
@@ -58,10 +58,10 @@ TEST_CASE("d2common: the equipped weapon and shield are read from the arms") {
     D2cTestItem * axe = D2cMakeItemByCode(kHandAxe, 1);
     D2cTestItem * buckler = D2cMakeItemByCode(kBuckler, 2);
 
-    D2UnitStrc * pShield = &axe->u;
+    UNIT * pShield = &axe->u;
     CHECK(Inv::GetEquippedShield(inv, &pShield) == 0);
     CHECK(pShield == nullptr);
-    D2UnitStrc * pWeapon = &axe->u;
+    UNIT * pWeapon = &axe->u;
     int nLoc = -1;
     BOOL bPrimary = 7;
     CHECK(Inv::GetEquippedWeaponInfo(inv, &pWeapon, &nLoc, &bPrimary) == 0);
@@ -174,7 +174,7 @@ TEST_CASE("d2common: an equipped weapon claims the primary role when it is free"
 // non-barbarian (Amazon, class 0).
 TEST_CASE("d2common: a two-handed weapon makes the hands two-handed") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * pAmazon = MakePlayer(0);
+    UNIT * pAmazon = MakePlayer(0);
     D2InventoryStrc * inv = Inv::CreatePlayerInventory(nullptr, nullptr);
     D2cTestItem * sword = D2cMakeItemByCode(kTwoHander, 31);
     D2cTestItem * axe = D2cMakeItemByCode(kHandAxe, 32);

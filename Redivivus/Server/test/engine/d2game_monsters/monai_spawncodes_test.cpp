@@ -52,7 +52,7 @@ struct Code {
     UnitScope tScope;
     ROOM * pRoom = nullptr;
     D2SeedStrc tRoomSeed;
-    D2UnitStrc * pMon = nullptr;
+    UNIT * pMon = nullptr;
     explicit Code(int nCode, int nSeed) : tArena(1, "SpawnCode"), pRoom(tArena.Ok() ? D2Common::Units::UnitGetRoom(tArena.Player()) : nullptr) {
         ResetSeed(nSeed);
         // The spawner's spot search steps by the room's own seed (Monster/Create.cpp), which every
@@ -74,7 +74,7 @@ struct Code {
     Code & operator=(const Code &) = delete;
     int NewMonsters() {
         int n = 0;
-        for (D2UnitStrc * p : UnitsOfType(UNIT_MONSTER)) {
+        for (UNIT * p : UnitsOfType(UNIT_MONSTER)) {
             n += tScope.tBefore.count(std::make_pair((int)UNIT_MONSTER, p->dwId)) ? 0 : 1;
         }
         return n;

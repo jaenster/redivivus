@@ -492,7 +492,7 @@ static void sGetMissileClassIdToName(char * szResult, size_t nSize, int32_t nCla
     szResult[nSize - 1] = '\0';
 }
 
-char * __stdcall GetUnitClassIdToName(D2UnitStrc * pUnit, char * szResult, uint32_t nSize) {
+char * __stdcall GetUnitClassIdToName(UNIT * pUnit, char * szResult, uint32_t nSize) {
     *szResult = '\0';
     if (!pUnit) {
       printf(szResult, "NULL Unit");

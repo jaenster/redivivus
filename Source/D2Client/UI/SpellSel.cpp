@@ -223,7 +223,7 @@ static uint32_t __stdcall sIsMouseInRect(int32_t nRectX, int32_t nRectY, int32_t
 }
 
 // 1.14d mac: 000ec3b8
-int32_t __fastcall GetSkillPalette(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {
+int32_t __fastcall GetSkillPalette(::UNIT * pUnit, D2SkillStrc * pSkill) {
     int32_t nCanUseResult = UNIT::PlrSkills::CanUseSkillCheck(pUnit, pSkill);
     if (nCanUseResult) {
       return 4 + (nCanUseResult != 6 ? -3 : 0);
@@ -425,7 +425,7 @@ static void __stdcall sDrawKeyBindingsForRightHand(int32_t nSlotIndex, short * p
 
 // 1.14d mac: 000ec7b7
 void __fastcall DrawSkillIconWithQuantity(DC6 * pDC6, short * pSkillId, int32_t nSkillId, int32_t nQuantity, GLOBALPALLETE nGlobalPaletteShift, int32_t nSkillIdSlot, int32_t nIconX, int32_t bIsLeftHand) {
-    D2UnitStrc* pAltWeapon;
+    ::UNIT* pAltWeapon;
     uint32_t bIsWeaponType;
     int32_t bIsThrowable;
     BOOL bIsStackable;
@@ -470,9 +470,9 @@ void __fastcall DrawSkillIconWithQuantity(DC6 * pDC6, short * pSkillId, int32_t 
       sDrawKeyBindingsForRightHand(nSkillId, pSkillId, nSkillIdSlot, nIconX);
     }
 
-    D2UnitStrc* pPlayerUnit_lcl = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayerUnit_lcl = UNIT::Player::GetPlayerUnitUI();
     if (pPlayerUnit_lcl) {
-      D2UnitStrc* pEquippedWeapon;
+      ::UNIT* pEquippedWeapon;
       pInventory = pPlayerUnit_lcl->pInventory;
       if (pInventory) {
         switch (*pSkillId) {
@@ -594,7 +594,7 @@ static int32_t __stdcall sRegisterSkillSlot(int32_t nSlotX, int32_t bLeftHand, i
 }
 
 // 1.14d mac: 000edca2
-int __fastcall FindChargedSkill1(D2UnitStrc * pUnit, int32_t nTargetSkillId) {
+int __fastcall FindChargedSkill1(::UNIT * pUnit, int32_t nTargetSkillId) {
     D2SkillsTxt* pSkillsTxt;
     int32_t nQuantity;
     if (!pUnit) {
@@ -610,7 +610,7 @@ int __fastcall FindChargedSkill1(D2UnitStrc * pUnit, int32_t nTargetSkillId) {
 }
 
 // 1.14d mac: 000edcfc
-int __fastcall FindChargedSkill2(D2UnitStrc * pUnit, int32_t nTargetSkillId) {
+int __fastcall FindChargedSkill2(::UNIT * pUnit, int32_t nTargetSkillId) {
     D2SkillsTxt* pSkillsTxt;
     int32_t nQuantity;
     if (!pUnit) {
@@ -626,7 +626,7 @@ int __fastcall FindChargedSkill2(D2UnitStrc * pUnit, int32_t nTargetSkillId) {
 }
 
 // 1.14d mac: 000edd56
-int __fastcall FindChargedSkill3(D2UnitStrc * pUnit, int32_t nTargetSkillId) {
+int __fastcall FindChargedSkill3(::UNIT * pUnit, int32_t nTargetSkillId) {
     D2SkillsTxt* pSkillsTxt;
     int32_t nQuantity;
     if (!pUnit) {
@@ -642,7 +642,7 @@ int __fastcall FindChargedSkill3(D2UnitStrc * pUnit, int32_t nTargetSkillId) {
 }
 
 // 1.14d mac: 000eddb0
-int __fastcall FindChargedSkill4(D2UnitStrc * pUnit, int32_t nTargetSkillId) {
+int __fastcall FindChargedSkill4(::UNIT * pUnit, int32_t nTargetSkillId) {
     D2SkillsTxt* pSkillsTxt;
     int32_t nQuantity;
     if (!pUnit) {
@@ -733,7 +733,7 @@ static void __stdcall ClearSkillBinding(short * pSkillId, int32_t nChargesLeft) 
 void __stdcall ClearChargedSkillBindings() {
     D2SkillsTxt* pSkillsTxt;
     int32_t nLine;
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     D2SkillStrc* pSkill = D2Common::Units::GetFirstSkill(pUnit);
     if (!pSkill) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x47d);
@@ -802,7 +802,7 @@ static int sIsSkillSlotValid(int32_t nSlot) {
       return 0;
     }
 
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     if (!pUnit) {
       return 0;
     }
@@ -836,7 +836,7 @@ void __fastcall ActivateSkillSlot(int32_t nSlot) {
       return;
     }
 
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     gbSpellSelActiveRightSkillSlot = nSlot;
     GAME::Msg::D2GSSendIntInt(0x3c, (gSpellSelRightSkillBindings[nSlot] ? 0x80000000 : 0) + gSpellSelectionSkillIDs[nSlot], gSpellSelLeftSkillBindings[nSlot]);
     if (gSpellSelRightSkillBindings[nSlot]) {
@@ -876,7 +876,7 @@ static void sAssignSkillToSlot(int32_t nSlotIndex, int32_t nFreeSlot, int32_t nG
 void __stdcall AutoBindNonChargedSkills() {
     D2SkillsTxt* pSkillsTxt;
     uint32_t _unused_ECX;
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     D2SkillStrc* pSkill = D2Common::Units::GetFirstSkill(pUnit);
     if (!pSkill) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x524);
@@ -953,7 +953,7 @@ void __fastcall DrawSkillRequirementTooltip(short * pwSkillId, int32_t bMouseOve
 }
 
 // 1.14d mac: 000ed810
-void __fastcall DrawSkillGrid(D2UnitStrc * pUnit, int32_t nGridStartX, BOOL bWeaponSwap, BOOL bShowTooltips, BOOL bChargedOnly) {
+void __fastcall DrawSkillGrid(::UNIT * pUnit, int32_t nGridStartX, BOOL bWeaponSwap, BOOL bShowTooltips, BOOL bChargedOnly) {
     // Static local variables (originally global data)
     static int gnSpellSelGridDrawX1; D2_STATIC_GUARD_BSS(gnSpellSelGridDrawX1, "D2Client::UI::SpellSel::DrawSkillGrid::gnSpellSelGridDrawX1");
     static int gnSpellSelGridDrawX2; D2_STATIC_GUARD_BSS(gnSpellSelGridDrawX2, "D2Client::UI::SpellSel::DrawSkillGrid::gnSpellSelGridDrawX2");
@@ -1210,7 +1210,7 @@ void __stdcall ClearWaitingForSkillFlag2() {
 
 // 1.14d mac: 000e9466
 int __stdcall IsWaitingForSkill() {
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     if (pUnit) {
       BOOL eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_uninterruptable);
       if (!eState) {
@@ -1576,7 +1576,7 @@ void __stdcall InputSkillTreeLeftClick(D2UIMouseMsgStrc * pMsg) {
       return;
     }
 
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (!pPlayer) {
       return;
     }
@@ -1725,7 +1725,7 @@ void __stdcall InputSkillTreeLeftClick(D2UIMouseMsgStrc * pMsg) {
 void __stdcall ClickOnScreenSkillWindow(D2UIMouseMsgStrc * pMsg) {
     const int nClickX = pMsg->uLParam.sMousePos.nMouseX;
     const int nClickY = pMsg->uLParam.sMousePos.nMouseY;
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     if (!pUnit) {
       return;
     }
@@ -1842,7 +1842,7 @@ void __stdcall ClickOnScreenSkillWindow(D2UIMouseMsgStrc * pMsg) {
 
 // 1.14d mac: 000ebff2
 void __stdcall SkilltreeFreeResources() {
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     if (!pUnit) {
       return;
     }
@@ -1887,7 +1887,7 @@ static void __stdcall SkilltreeDrawSkillNode(eD2Skills eSkill, D2SkillsTxt * pSk
       nGlobalPaletteShift = PALETTE_RED;
     }
 
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     int nBaseLevel = D2Common::Skills::GetSkillLevel(pPlayer, D2Common::Skills::GetSkillByIdAndOwner(pPlayer, eSkill, -1), 0);
     int32_t nBonus = D2Common::Skills::GetSkillBonus(pPlayer, eSkill);
     if (!nBaseLevel && nBonus && nSkillIconState != -1) {
@@ -1945,7 +1945,7 @@ static void __stdcall SkilltreeDrawSkillNode(eD2Skills eSkill, D2SkillsTxt * pSk
 
 // 1.14d mac: 000e9519
 void __stdcall DrawSkillSkillsWithAvailableSkills() {
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (!pPlayer) {
       return;
     }
@@ -1965,7 +1965,7 @@ void __stdcall DrawSkillSkillsWithAvailableSkills() {
     wszNewSkills[9] = L'\0';
     wsprintfA(szNewSkills, "%i", D2Common::Stats::StatsEx::GetUnitStat(pPlayer, UNITSTAT_newskills, 0));
     D2Lang::toUnicode(wszNewSkills, szNewSkills, _countof(wszNewSkills) - 1);
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     if ((pUnit && D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_uninterruptable)) || BooleanWaitingForSkillingMaybe) {
       D2Win::Src::D2WinFont::D2WinFontDrawText(wszNewSkills, ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x34, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 400, 1, 0);
     } else {
@@ -2040,7 +2040,7 @@ void __stdcall DrawSkillSkillsWithAvailableSkills() {
 
 // 1.14d mac: 000e9ce0
 void __stdcall SkilltreeDrawAllSkillNodes() {
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     if (!pUnit) {
       return;
     }
@@ -2097,7 +2097,7 @@ void __stdcall DrawSkillWindow() {
     // Static local variables (originally global data)
     static BOOL gbSpellSelSkillTreeScrolling; D2_STATIC_GUARD_BSS(gbSpellSelSkillTreeScrolling, "D2Client::UI::SpellSel::DrawSkillWindow::gbSpellSelSkillTreeScrolling");
 
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
     gnSpellSelSkillTreeClickY = 1;
     DrawSkilltreeBackground(pSpellsClassSkilltree[nD2PlayerClassID].pD2Archive, nSkillTreeActiveTab);

@@ -159,7 +159,7 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2MonsterPathParamStrc) == 0x24, "D
 
 namespace D2Game::Monster::MonsterMode {
 
-D2MonsterPathParamStrc * __fastcall GetAiParamFromUnit(D2UnitStrc * pUnit) {
+D2MonsterPathParamStrc * __fastcall GetAiParamFromUnit(::UNIT * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
       return pUnit->pUnitData.pUnitDataMonster->pPathParamOrName.pPathParam;
     }
@@ -185,7 +185,7 @@ static void __stdcall sConsumeStoredPosition(int * pX, int * pY, char * szText, 
 
 using ::D2Common::Units::GetTypeInline;
 // 1.14d mac: 001da750
-void __fastcall ResetEngagedCombatAndStats(D2UnitStrc * pUnit) {
+void __fastcall ResetEngagedCombatAndStats(::UNIT * pUnit) {
     D2MonsterPathParamStrc* pAiParam = GetTypeInline(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster ? pUnit->pUnitData.pUnitDataMonster->pPathParamOrName.pPathParam : nullptr;
     pAiParam->nPathTypeOverride = 0;
     pAiParam->nVelocityOverride = 0;
@@ -221,10 +221,10 @@ void __fastcall SetPathOverrides(D2MonsterPathParamStrc * pPathParam, int32_t nP
 }
 
 // Initiates pathfinding for a monster along ePathType with nDistance as the step limit. Detects target-change by comparing current dynamic-path target/coords to pPathParam's cached values and resets the cache on mismatch. Calls CalcPath; if no path points result, retries with fallback path type PATHTYPE_TOWARD_FALLBACK for movement types. Marks unit for update and returns the effective path type used.
-static eD2PathTypes __stdcall sGetPathCount(eD2PathTypes ePathType, uint8_t nDistance, D2UnitStrc * pUnit, D2MonsterPathParamStrc * pPathParam) {
+static eD2PathTypes __stdcall sGetPathCount(eD2PathTypes ePathType, uint8_t nDistance, ::UNIT * pUnit, D2MonsterPathParamStrc * pPathParam) {
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
     D2Common::PATH::DynamicPath::OverwriteDistanceAndMaxDistance(pDynamicPath, nDistance);
-    D2UnitStrc* pTargetUnit = D2Common::PATH::DynamicPath::GetTargetUnit(pDynamicPath);
+    ::UNIT* pTargetUnit = D2Common::PATH::DynamicPath::GetTargetUnit(pDynamicPath);
     uint32_t pTargetUnitSP1 = D2Common::PATH::DynamicPath::GetXSP1(pDynamicPath);
     uint32_t nTargetY = D2Common::PATH::DynamicPath::GetYSP1(pDynamicPath);
     if (pTargetUnit != pPathParam->pLastTarget || pTargetUnitSP1 != pPathParam->nLastTargetX || nTargetY != pPathParam->nLastTargetY) {
@@ -265,7 +265,7 @@ static eD2PathTypes __stdcall sGetPathCount(eD2PathTypes ePathType, uint8_t nDis
 }
 
 // @sourcefile .\MONSTER\MonsterMode.cpp
-static void sSetVelocityPercent(D2UnitStrc * pUnit, D2MonsterPathParamStrc * pPathParam) {
+static void sSetVelocityPercent(::UNIT * pUnit, D2MonsterPathParamStrc * pPathParam) {
     int nVelocityPct = pPathParam->nVelocity;
     if (!nVelocityPct) {
       return;
@@ -286,7 +286,7 @@ static void sSetVelocityPercent(D2UnitStrc * pUnit, D2MonsterPathParamStrc * pPa
 }
 
 // Updates per-game path-use counters (pGame->nPathCount[n] and nPathCountCount) after resolving the effective path type and velocity from pPathParam overrides. Calls GetPathCount to compute the path, sets nDistanceToTarget=10 if a target unit exists and the path succeeded, resets pPathParam combat/stat fields. Central accounting point for monster movement pathfinding statistics.
-static void __stdcall sAddGamePathCount(int32_t ePathTypeOrEngaged, uint8_t byMonStat2OrDist, ::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nMonStatOrVelocity, D2MonsterPathParamStrc * pPathParam) {
+static void __stdcall sAddGamePathCount(int32_t ePathTypeOrEngaged, uint8_t byMonStat2OrDist, ::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nMonStatOrVelocity, D2MonsterPathParamStrc * pPathParam) {
     eD2PathTypes nPathCount;
     if (pPathParam->nPathTypeOverride != PATHTYPE_IDASTAR) {
       ePathTypeOrEngaged = pPathParam->nPathTypeOverride;
@@ -307,7 +307,7 @@ static void __stdcall sAddGamePathCount(int32_t ePathTypeOrEngaged, uint8_t byMo
       nPathCount = PATHTYPE_IDASTAR;
       nMonStatOrVelocity = 0;
     } else {
-      D2UnitStrc* pTargetUnit;
+      ::UNIT* pTargetUnit;
       if (!byMonStat2OrDist) {
         byMonStat2OrDist = 5;
       }
@@ -349,7 +349,7 @@ void __fastcall FreeMonsterMode(::SGAMEDATA * pGame, D2MonsterPathParamStrc * pP
 }
 
 // Inline: the game expands it in MonmodeProcessSkillCast; the copy at 005a64f0 has no callers.
-static inline BOOL __fastcall IsActionFrame(D2UnitStrc * pUnit) {
+static inline BOOL __fastcall IsActionFrame(::UNIT * pUnit) {
     if (pUnit && UnitGetMode(pUnit) == eD2MonsterAnimMode_ns::Sequence) {
       return ::D2Common::Units::CheckFlagsInline(pUnit, UNITFLAG_SKSRVDOFUNC);
     }
@@ -362,7 +362,7 @@ static inline BOOL __fastcall IsActionFrame(D2UnitStrc * pUnit) {
 
 // Death transition handler for a monster unit. Frees hover-text, calls RemoveMinionsFromAiIfFlag1Set2Not, clears targeting flags (ISVALIDTARGET, CANBEATTACKED), recalculates stats, filters states by boss context, removes light state targetability, optionally enables corpse collision (if deadCol flag not set in MonStats2), sets final facing direction, and starts regen timers via MONSTER_StartAiAndRegenTimers.
 // 1.14d mac: 001dd266
-static void __stdcall sOnDeath(uint8_t nDirection, ::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+static void __stdcall sOnDeath(uint8_t nDirection, ::SGAMEDATA * pGame, ::UNIT * pUnit) {
     BOOL _bHasLightState;
     bool bHasLightState;
     D2MonStatsTxt* pMonStats;
@@ -406,7 +406,7 @@ static void __stdcall sOnDeath(uint8_t nDirection, ::SGAMEDATA * pGame, D2UnitSt
 }
 
 // 1.14d mac: 001da9c7
-void __stdcall ItemDecideDrops(::SGAMEDATA * pGame, D2UnitStrc * pUnit, BOOL bIsItemFindDrop, D2ModeChangeStrc * pUnitKill) {
+void __stdcall ItemDecideDrops(::SGAMEDATA * pGame, ::UNIT * pUnit, BOOL bIsItemFindDrop, D2ModeChangeStrc * pUnitKill) {
     BOOL _bHasCurseState;
     bool bQuestStateCheck;
     eD2LevelId nLevelId;
@@ -423,8 +423,8 @@ void __stdcall ItemDecideDrops(::SGAMEDATA * pGame, D2UnitStrc * pUnit, BOOL bIs
     D2BitBufferStrc* pBitBuffer;
     BOOL bQuestFinished;
     uint32_t nDifficulty;
-    D2UnitStrc* pAttacker;
-    D2UnitStrc* pEffectiveAttacker;
+    ::UNIT* pAttacker;
+    ::UNIT* pEffectiveAttacker;
     uint16_t nSelectedTCFinal;
     uint16_t nTreasureClass;
     int nMonClassId;
@@ -513,7 +513,7 @@ void __stdcall ItemDecideDrops(::SGAMEDATA * pGame, D2UnitStrc * pUnit, BOOL bIs
 }
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_17(D2UnitStrc * p) {
+static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_17(::UNIT * p) {
     if (!p) {
         return 0;
     }
@@ -526,7 +526,7 @@ void __fastcall TryDropTreasure(::SGAMEDATA * pGame, D2ModeChangeStrc * pUnitKil
     ROOM* pFreeCoordRoom;
     D2MonStatsTxt* pVictimMonStats;
     eCollisionFlags eCollisionFlag;
-    D2UnitStrc* pVictim = pUnitKill->pUnit;
+    ::UNIT* pVictim = pUnitKill->pUnit;
     if (!pVictim) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ed);
       exit(-1);
@@ -563,7 +563,7 @@ void __fastcall TryDropTreasure(::SGAMEDATA * pGame, D2ModeChangeStrc * pUnitKil
     }
 }
 
-static void SetAiState(D2UnitStrc * pUnit, uint32_t nNewAiState) {
+static void SetAiState(::UNIT * pUnit, uint32_t nNewAiState) {
     int nAiState = GetAiState(pUnit);
     if (nAiState >= 0x10) {
       nNewAiState = nAiState - 0x10;
@@ -576,7 +576,7 @@ static void SetAiState(D2UnitStrc * pUnit, uint32_t nNewAiState) {
 
 // Periodic server HP-regen/poison-tick event handler for a unit (reschedules itself each game frame). Computes net HP regen (subtracting the server-side hpregen component when a progressive state applies); unless STATE_preventheal blocks healing, applies the delta to UNITSTAT_hitpoints clamped to TxtMaxHp. Town rooms skip damage so you don't die in town. When the HP% changes by more than the threshold it broadcasts packet 0xAB and updates last_sent_hp_pct. If HP reaches zero (and not already dying), it locates the poison/state attacker via GetStatsByState/owner-GUID lookup and either sets STATE_death_delay (if uninterruptable) or calls KillMonster and dispatches death (event 10) and kill-credit (event 9) events.
 // 1.14d mac: 001dba79
-void __fastcall RegenAndPsnDecreaser(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nUnused, int32_t nUnused2) {
+void __fastcall RegenAndPsnDecreaser(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nUnused, int32_t nUnused2) {
     ROOM* pUnitRoom;
     eD2States aPoisonStateSearch[2];
     int32_t nHpRegen = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hpregen, 0);
@@ -640,7 +640,7 @@ void __fastcall RegenAndPsnDecreaser(::SGAMEDATA * pGame, D2UnitStrc * pUnit, in
       i++;
     } while (i < 2);
 
-    D2UnitStrc* pAttacker = 0;
+    ::UNIT* pAttacker = 0;
     pUnit->dwLastHitClass = 0;
     if (pStatList) {
       pAttacker = UNIT::SUnit::FindUnitFromTable(pGame, D2Common::Stats::StatsEx::GetOwnerType(pStatList), D2Common::Stats::StatsEx::GetOwnerGUID(pStatList));
@@ -662,7 +662,7 @@ void __fastcall RegenAndPsnDecreaser(::SGAMEDATA * pGame, D2UnitStrc * pUnit, in
 
 // Queries whether a monster supports a given animation mode (eAnimMode, 0..0xF). Consults the global gnMonsterAnimModeSequenceFlags table: returns 1 if that mode has sequence flags set, or if its alt-flags are clear and it requires MonStats it checks the unit's MonStats2 movement-flag bit ((&byMvFlags0)[mode>>3] & bitmask[mode&7]). Returns nonzero if the anim mode is available for this unit, 0 otherwise (incl. null unit or mode>=0x10). Pure lookup, no side effects.
 // 1.14d mac: 001db803
-static uint32_t sHasAnimModeSequence(D2UnitStrc * pUnit, eD2MonsterAnimMode eAnimMode) {
+static uint32_t sHasAnimModeSequence(::UNIT * pUnit, eD2MonsterAnimMode eAnimMode) {
     // Static local variables (originally global data)
     static D2MonsterAnimModeFlagsStrc gnMonsterAnimModeSequenceFlags[16] = {
     {
@@ -768,7 +768,7 @@ static uint32_t sHasAnimModeSequence(D2UnitStrc * pUnit, eD2MonsterAnimMode eAni
 }
 
 // codegen-chosen: the target point is written through pointers by a forced-inline helper, which keeps both coordinates in frame slots as the original does.
-static D2_FORCEINLINE void MISSILE_GetMaggotTargetCoords(D2UnitStrc * pTarget, D2DynamicPathStrc * pDynamicPath, int * pX, int * pY) {
+static D2_FORCEINLINE void MISSILE_GetMaggotTargetCoords(::UNIT * pTarget, D2DynamicPathStrc * pDynamicPath, int * pX, int * pY) {
     if (!pTarget) {
       *pX = D2Common::PATH::DynamicPath::GetXSP1(pDynamicPath);
       *pY = D2Common::PATH::DynamicPath::GetYSP1(pDynamicPath);
@@ -779,14 +779,14 @@ static D2_FORCEINLINE void MISSILE_GetMaggotTargetCoords(D2UnitStrc * pTarget, D
 }
 
 // Spawns a burst of missiles from a Sand Maggot (BaseId 0x3f) monster. Temporarily clears the unit's path target, seeds an RNG from the unit GUID, then fires a number of missiles (from MonStats TreasureClass field scaled by difficulty) each at a randomly perturbed ±5-tile offset around the target or saved path SP1 position. Restores the original path target after the loop.
-void __stdcall MissileSpawnFromMaggot(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eMissilesId eMissileId) {
+void __stdcall MissileSpawnFromMaggot(::SGAMEDATA * pGame, ::UNIT * pUnit, eMissilesId eMissileId) {
     const int32_t nBaseId = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetUnitBaseIdInline(pUnit);
     if (nBaseId < 0 || nBaseId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize || nBaseId != 0x3f) {
       return;
     }
 
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
-    D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
+    ::UNIT* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
     int nTargetX;
     int nTargetY;
     MISSILE_GetMaggotTargetCoords(pTarget, pDynamicPath, &nTargetX, &nTargetY);
@@ -818,7 +818,7 @@ void __stdcall MissileSpawnFromMaggot(::SGAMEDATA * pGame, D2UnitStrc * pUnit, e
 }
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_9(D2UnitStrc * p) {
+static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_9(::UNIT * p) {
     if (!p) {
         return 0;
     }
@@ -826,7 +826,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_9(D2UnitStrc * p) {
 }
 
 // 1.14d mac: 001dacb7
-BOOL __fastcall FireSpecialMissile(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nSkillLevel) {
+BOOL __fastcall FireSpecialMissile(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nSkillLevel) {
     if (!pUnit) {
       return 0;
     }
@@ -842,7 +842,7 @@ BOOL __fastcall FireSpecialMissile(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int3
       nSkillBonus = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
     }
 
-    D2UnitStrc* pMissileUnit = SKILLS::SkillsServer::CreatingAMissile(pGame, eMissileId, pUnit, SKILL_Attack, nSkillBonus, 0, 0, 0, 0, 1);
+    ::UNIT* pMissileUnit = SKILLS::SkillsServer::CreatingAMissile(pGame, eMissileId, pUnit, SKILL_Attack, nSkillBonus, 0, 0, 0, 0, 1);
     if (pMissileUnit) {
       MissileSpawnFromMaggot(pGame, pUnit, eMissileId);
     }
@@ -851,7 +851,7 @@ BOOL __fastcall FireSpecialMissile(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int3
 }
 
 // 1.14d mac: 001dca67
-BOOL __fastcall MonmodeRemoveModeChangeTimer(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+BOOL __fastcall MonmodeRemoveModeChangeTimer(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_MODECHANGE, 0);
     return 1;
 }
@@ -859,13 +859,13 @@ BOOL __fastcall MonmodeRemoveModeChangeTimer(::SGAMEDATA * pGame, D2UnitStrc * p
 using ::D2Common::Units::GetTypeInline;
 
 // Damages each live player within distance 2 of the dying monster pUnit (after a collision test) for 1/32 of that player's hit points, through DamageApplyDamageToUnit. Called once from OnDeathDispatch (0x005a70d8).
-static void sApplyDeathAreaDamage(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+static void sApplyDeathAreaDamage(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     BOOL _bInRange;
     bool bInRange;
     int32_t nDamage;
     int nTargetHp;
     D2DamageStrc sDamage;
-    D2UnitStrc* pTarget;
+    ::UNIT* pTarget;
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     for (pTarget = pRoom->pUnitList; pTarget; pTarget = pTarget->ptRoomNext) {
       if (GetTypeInline(pTarget) == UNIT_PLAYER && UnitGetMode(pTarget) != eD2PlayerAnimMode_ns::Dead) {
@@ -892,10 +892,10 @@ static void sApplyDeathAreaDamage(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 }
 
 // Timer callback for summoned/owned monsters. Resolves pUnit's owner, finds a free spawn coordinate near the owner, and attempts to cast the owner's primary skill (pMonStats->Skill1 at Sk1mode) via UnitCastSkill. On success triggers an AITHINK event; if the cast fails or no free tile exists, kills the owner via KillMonster.
-void __stdcall MonmodeOwnerCastOrDie(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __stdcall MonmodeOwnerCastOrDie(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     POINT ptSpawn;
     eCollisionFlags eCollisionFlag;
-    D2UnitStrc* pOwner = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
+    ::UNIT* pOwner = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
     int nOwnerMonClassId;
     D2MonStatsTxt* pMonStats = pOwner && (nOwnerMonClassId = UnitGetClass(pOwner)) >= 0 && nOwnerMonClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nOwnerMonClassId : nullptr;
     if (!pMonStats) {
@@ -940,7 +940,7 @@ void __stdcall MonmodeOwnerCastOrDie(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 // The live monster-death dispatcher.
 // 1.14d mac: 001dc19d
 BOOL __fastcall OnDeathDispatch(::SGAMEDATA * pGame, D2ModeChangeStrc * pMonsterKill) {
-    D2UnitStrc* pUnit = pMonsterKill->pUnit;
+    ::UNIT* pUnit = pMonsterKill->pUnit;
     UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, 0);
     sOnDeath(pMonsterKill->nAnimatedMode1, pGame, pUnit);
     TryDropTreasure(pGame, pMonsterKill, 0);
@@ -962,7 +962,7 @@ BOOL __fastcall OnDeathDispatch(::SGAMEDATA * pGame, D2ModeChangeStrc * pMonster
         {
           int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
           int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
-          D2UnitStrc* pMissile = SKILLS::SkillsServer::CreatingAMissile(pGame, MISSILE_Monstercorpseexplode, pUnit, SKILL_Attack, 1, 0, 0, nX, nY, 1);
+          ::UNIT* pMissile = SKILLS::SkillsServer::CreatingAMissile(pGame, MISSILE_Monstercorpseexplode, pUnit, SKILL_Attack, 1, 0, 0, nX, nY, 1);
           if (!pMissile) {
             return 1;
           }
@@ -990,8 +990,8 @@ BOOL __fastcall OnDeathDispatch(::SGAMEDATA * pGame, D2ModeChangeStrc * pMonster
 }
 
 // 1.14d mac: 001dc96e
-void __fastcall MonmodeHandleSpecialEndDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2UnitStrc* pOwner;
+void __fastcall MonmodeHandleSpecialEndDeath(::SGAMEDATA * pGame, ::UNIT * pUnit) {
+    ::UNIT* pOwner;
     short int nMinionClassId;
     if (!pUnit) {
       return;
@@ -1030,7 +1030,7 @@ void __fastcall MonmodeHandleSpecialEndDeath(::SGAMEDATA * pGame, D2UnitStrc * p
 }
 
 // 1.14d mac: 001dc90c
-BOOL __fastcall MonmodeUpdateDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+BOOL __fastcall MonmodeUpdateDeath(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     BOOL bIsAndariel = D2Common::Monsters::MONSTERS::IsSandLeaper(pUnit, 0);
     if (!bIsAndariel) {
       UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, 0xc);
@@ -1052,7 +1052,7 @@ BOOL __fastcall MonmodeUpdateDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 
 // 1.14d mac: 001dcd18
 BOOL __fastcall MonmodeStartDead(::SGAMEDATA * pGame, D2ModeChangeStrc * pMonsterKill) {
-    D2UnitStrc* pUnit = pMonsterKill->pUnit;
+    ::UNIT* pUnit = pMonsterKill->pUnit;
     if (pUnit && UnitGetMode(pUnit) != Death) {
       sOnDeath(pMonsterKill->nAnimatedMode1, pGame, pUnit);
     }
@@ -1069,7 +1069,7 @@ BOOL __fastcall MonmodeStartNeutral(::SGAMEDATA * pGame, D2ModeChangeStrc * pMon
     int32_t _bTimerExists;
     bool bTimerExists;
     int32_t nAiDelay;
-    D2UnitStrc* pUnit = pMonsterKill->pUnit;
+    ::UNIT* pUnit = pMonsterKill->pUnit;
     UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, 1);
     _bTimerExists = GAME::Event::GetTimerFrame(pGame, pUnit, UNITEVENTCALLBACK_AITHINK);
     if (!(_bTimerExists <= pGame->dwGameFrame)) {
@@ -1110,7 +1110,7 @@ BOOL __fastcall MonmodeStartSkill3(::SGAMEDATA * pGame, D2ModeChangeStrc * pMons
 }
 
 // 1.14d mac: 001dcc63
-BOOL __fastcall MonmodeUpdateSkill3(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+BOOL __fastcall MonmodeUpdateSkill3(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     UNIT::SUnit::ProcessUnitMovement(pGame, pUnit);
     D2Common::Units::AdvanceAnimFrame(pUnit);
     uint32_t bAtEndOfCycle = D2Common::Units::IsAtEndOfFrameCycle(pUnit);
@@ -1122,13 +1122,13 @@ BOOL __fastcall MonmodeUpdateSkill3(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 001dccb1
-void __fastcall Mode10OnEndFrame(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall Mode10OnEndFrame(::SGAMEDATA * pGame, ::UNIT * pUnit) {
 
 }
 
 // 1.14d mac: 001dccb6
 BOOL __fastcall MonmodeStartSkill4(::SGAMEDATA * pGame, D2ModeChangeStrc * pMonsterKill) {
-    D2UnitStrc* pUnit = pMonsterKill->pUnit;
+    ::UNIT* pUnit = pMonsterKill->pUnit;
     UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, 0xb);
     GAME::Event::SetEvent(pGame, pUnit, 2, pGame->dwGameFrame + 0xf, 0, 0);
     return 1;
@@ -1136,7 +1136,7 @@ BOOL __fastcall MonmodeStartSkill4(::SGAMEDATA * pGame, D2ModeChangeStrc * pMons
 
 // 1.14d mac: 001dca99
 BOOL __fastcall MonmodeStartWalking(::SGAMEDATA * pGame, D2ModeChangeStrc * pMonsterKill) {
-    D2UnitStrc* pUnit = pMonsterKill->pUnit;
+    ::UNIT* pUnit = pMonsterKill->pUnit;
     int32_t nPathPoints = D2Common::PATH::DynamicPath::GetPathPointsSize(pUnit->pPath.pDynamicPath);
     if (!nPathPoints) {
       return 0;
@@ -1148,7 +1148,7 @@ BOOL __fastcall MonmodeStartWalking(::SGAMEDATA * pGame, D2ModeChangeStrc * pMon
 
 // 1.14d mac: 001dd1e6
 BOOL __fastcall MonmodeStartRunning(::SGAMEDATA * pGame, D2ModeChangeStrc * pMonsterKill) {
-    D2UnitStrc* pUnit = pMonsterKill->pUnit;
+    ::UNIT* pUnit = pMonsterKill->pUnit;
     int32_t nPathPoints = D2Common::PATH::DynamicPath::GetPathPointsSize(pUnit->pPath.pDynamicPath);
     if (!nPathPoints) {
       return 0;
@@ -1160,7 +1160,7 @@ BOOL __fastcall MonmodeStartRunning(::SGAMEDATA * pGame, D2ModeChangeStrc * pMon
 
 // 1.14d mac: 001dcb59
 BOOL __fastcall MonmodeStartGetHit(::SGAMEDATA * pGame, D2ModeChangeStrc * pMonsterKill) {
-    D2UnitStrc* pUnit = pMonsterKill->pUnit;
+    ::UNIT* pUnit = pMonsterKill->pUnit;
     if (!(pUnit && UnitGetMode(pUnit) != Death && UnitGetMode(pUnit) != Kick)) {
       return 1;
     }
@@ -1178,7 +1178,7 @@ BOOL __fastcall MonmodeStartGetHit(::SGAMEDATA * pGame, D2ModeChangeStrc * pMons
 BOOL __fastcall MonmodeStartAttackOrSkill(::SGAMEDATA * pGame, D2ModeChangeStrc * pMonsterKill) {
     int32_t nPathPoints;
     int32_t nBaseId;
-    D2UnitStrc* pUnit = pMonsterKill->pUnit;
+    ::UNIT* pUnit = pMonsterKill->pUnit;
     uint32_t bHasAnimSequence = sHasAnimModeSequence(pUnit, pMonsterKill->nUnitMode);
     if (bHasAnimSequence) {
       D2DynamicPathStrc* pDynamicPath;
@@ -1209,7 +1209,7 @@ BOOL __fastcall MonmodeStartAttackOrSkill(::SGAMEDATA * pGame, D2ModeChangeStrc 
 
 // Monster animation-mode tick for the skill-cast frame cycle (called from the game event dispatcher). If no current skill: advances the anim frame, fires a special missile at the action frame (or end-of-cycle), falls back to AttackTarget + DamageProcessCombatQueueEntry. If a skill is active and flagged as in-motion (flag bit 0): calls GetTarget + ProcessUnitMovement; on reaching the destination (result 2) marks skill flag bit 1, runs PeriodicSkillSpawnAndTimer, and advances the frame at the action point. Otherwise calls PeriodicSkillSpawnAndTimer and advances. Returns 1 normally, 2 at end-of-cycle.
 // 1.14d mac: 001dbebd
-BOOL __fastcall MonmodeProcessSkillCast(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+BOOL __fastcall MonmodeProcessSkillCast(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2SkillStrc* pSkill = D2Common::Units::GetCurrentSkill(pUnit);
     if (pSkill) {
       const uint32_t dwSkillFlags = D2Common::Skills::GetFlags(pSkill);
@@ -1246,7 +1246,7 @@ BOOL __fastcall MonmodeProcessSkillCast(::SGAMEDATA * pGame, D2UnitStrc * pUnit)
 
     if (!FireSpecialMissile(pGame, pUnit, bHasSequence)) {
       Monsters::AttackTarget(pUnit, pGame);
-      D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
+      ::UNIT* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
       if (pTarget) {
         UNIT::SUnitDmg::DamageProcessCombatQueueEntry(pGame, pUnit, pTarget, 0);
       }
@@ -1266,7 +1266,7 @@ BOOL __fastcall MonmodeStartBlock(::SGAMEDATA * pGame, D2ModeChangeStrc * pMonst
 BOOL __fastcall MonmodeStartKnockback(::SGAMEDATA * pGame, D2ModeChangeStrc * pMonsterKill) {
     int32_t nMonStatsRow;
     int nClassId;
-    D2UnitStrc* pUnit = pMonsterKill->pUnit;
+    ::UNIT* pUnit = pMonsterKill->pUnit;
     if (!pUnit) {
       nClassId = -1;
     } else {
@@ -1307,7 +1307,7 @@ BOOL __fastcall MonmodeStartKnockback(::SGAMEDATA * pGame, D2ModeChangeStrc * pM
 
 // 1.14d mac: 001dd0c9
 BOOL __fastcall MonmodeStartSequence(::SGAMEDATA * pGame, D2ModeChangeStrc * pMonsterKill) {
-    D2UnitStrc* pUnit = pMonsterKill->pUnit;
+    ::UNIT* pUnit = pMonsterKill->pUnit;
     UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, 0xe);
     if (pUnit) {
       pUnit->eUnitFlags &= ~UNITFLAG_SKSRVDOFUNC;
@@ -1319,7 +1319,7 @@ BOOL __fastcall MonmodeStartSequence(::SGAMEDATA * pGame, D2ModeChangeStrc * pMo
 
 // Looks up the death/drop event-dispatch callback record for a monster. Given a UNIT_MONSTER and an event index nAnimMode (0..0xF), returns a pointer into the global DropHandlerArray. Returns NULL for non-monsters, out-of-range class ids, or nAnimMode>0xF. Most monsters map directly (DropHandlerArray + nAnimMode), but special bosses override specific events by class id: Diablo / DiabloClone / UberDiablo and Baal variants (Throne/Uber) redirect their death/drop events to dedicated handler slots (e.g. +7, +0x10, +0x11), TrappedSoul to +0x12/+0x13, and Warrior/Master act-boss minions event 0xB to +0x14. Used by the monster event dispatcher to pick the correct on-death behavior.
 // 1.14d mac: 001dafc4
-D2MonModeTableRowStrc * __fastcall MonmodeGetModeTableRow(D2UnitStrc * pUnit, uint32_t nAnimMode) {
+D2MonModeTableRowStrc * __fastcall MonmodeGetModeTableRow(::UNIT * pUnit, uint32_t nAnimMode) {
     // Static local variables (originally global data)
     static D2MonModeTableRowStrc gaMonModeTable[21] = {
     {
@@ -1511,7 +1511,7 @@ D2MonModeTableRowStrc * __fastcall MonmodeGetModeTableRow(D2UnitStrc * pUnit, ui
 }
 
 // 1.14d mac: 001db174
-static BOOL __stdcall sMonmodeRequestNeutral(::SGAMEDATA * pGame, eD2MonsterAnimMode eAnimMode, D2UnitStrc * pUnit) {
+static BOOL __stdcall sMonmodeRequestNeutral(::SGAMEDATA * pGame, eD2MonsterAnimMode eAnimMode, ::UNIT * pUnit) {
     D2Common::Units::SetCurrentSkill(pUnit, nullptr);
     if (eAnimMode != Death && eAnimMode != eD2MonsterAnimMode_ns::Dead) {
       BOOL bIsModeZeroDeath;
@@ -1530,7 +1530,7 @@ static BOOL __stdcall sMonmodeRequestNeutral(::SGAMEDATA * pGame, eD2MonsterAnim
 }
 
 // 1.14d mac: 001db128
-void __fastcall MonmodeEventModeUpdate(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nUnused, int32_t nUnused2) {
+void __fastcall MonmodeEventModeUpdate(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nUnused, int32_t nUnused2) {
     int nCurrentAnimMode = !pUnit ? 0 : UnitGetMode(pUnit);
     D2MonModeTableRowStrc* pDropHandler = MonmodeGetModeTableRow(pUnit, nCurrentAnimMode);
     if (!pDropHandler) {
@@ -1547,7 +1547,7 @@ void __fastcall MonmodeEventModeUpdate(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
 }
 
 // 1.14d mac: 001db1da
-void __fastcall MonmodeEventEndAnimation(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nUnused, int32_t nUnused2) {
+void __fastcall MonmodeEventEndAnimation(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nUnused, int32_t nUnused2) {
     eD2MonsterAnimMode eUnitAnimMode = !pUnit ? Death : UnitGetMode(pUnit);
     D2MonModeTableRowStrc* pDropHandler = MonmodeGetModeTableRow(pUnit, eUnitAnimMode);
     if (!pDropHandler) {
@@ -1566,7 +1566,7 @@ void __fastcall MonmodeEventEndAnimation(::SGAMEDATA * pGame, D2UnitStrc * pUnit
 // Server-side monster mode/lifecycle transition driver. Given a D2MonsterKillStrc (victim, attacker/target, requested nUnitMode), validates the victim is a monster, halts on a stuck uninterruptable state, then for non-GetHit modes sets the dynamic-path target/SP and recomputes combat stats & UMod-on-spawn. Looks up the per-mode AI drop/death handler (GetDropHandler) and invokes its pFn1; on a 0 result clears the current skill and schedules execution (PlanExecutionOfMonster). Flags MONMODEISCHANGING, re-inits the anim frame, applies velocity%, dispatches UMod-on-death, then re-resolves the handler for the unit's actual anim mode to (re)arm or clear anim timer events. Returns pFn1's result, or 0 (falling through to MONSTER_InitiateDefaultDeath) when no actual-mode handler exists. __stdcall(pGame,pMonsterKill,bResetSkillOnSameMode).
 // 1.14d mac: 001db226
 int32_t __stdcall ExecuteLifecycleTransition(::SGAMEDATA * pGame, D2ModeChangeStrc * pMonsterKill, int32_t bResetSkillOnSameMode) {
-    D2UnitStrc* pUnit = pMonsterKill->pUnit;
+    ::UNIT* pUnit = pMonsterKill->pUnit;
     if (D2Common::Units::GetTypeInline(pUnit) != UNIT_MONSTER) {
       return 0;
     }
@@ -1665,7 +1665,7 @@ int32_t __stdcall ExecuteLifecycleTransition(::SGAMEDATA * pGame, D2ModeChangeSt
 }
 
 // 1.14d mac: 001db8aa
-void __stdcall MonmodeInitModeChange(D2UnitStrc * pUnit, eD2MonsterAnimMode nUnitMode, D2ModeChangeStrc * pModeChange) {
+void __stdcall MonmodeInitModeChange(::UNIT * pUnit, eD2MonsterAnimMode nUnitMode, D2ModeChangeStrc * pModeChange) {
     if ((int)nUnitMode >= 0x10) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7b8);
       exit(-1);
@@ -1683,13 +1683,13 @@ void __stdcall MonmodeInitModeChange(D2UnitStrc * pUnit, eD2MonsterAnimMode nUni
 }
 
 static void * keep_005a61b0 = (0 ? (sConsumeStoredPosition(*(int * *)0, *(int * *)0, *(char * *)0, *(D2MonsterPathParamStrc * *)0), (void *)0) : (void *)0);
-static void * keep_005a64f0 = (0 ? (IsActionFrame(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
+static void * keep_005a64f0 = (0 ? (IsActionFrame(*(::UNIT * *)0), (void *)0) : (void *)0);
 
 #if !defined(_WIN32) && D2_OS_MAC
 // Puts the monster into its first skill mode against its current target, runs the lifecycle
 // transition and fires the AI-think callback; the Mac binary keeps two identical copies.
 // 1.14d mac: 001dd3f3
-void MONMODE_EnterSkill1AndThink(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void MONMODE_EnterSkill1AndThink(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2ModeChangeStrc sModeChange;
     MonmodeInitModeChange(pUnit, eD2MonsterAnimMode_ns::Skill1, &sModeChange);
     sModeChange.pTargetUnit = UNIT::SUnit::GetTargetEx(pGame, pUnit);
@@ -1698,7 +1698,7 @@ void MONMODE_EnterSkill1AndThink(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 001dd468
-void MONMODE_EnterSkill1AndThink2(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void MONMODE_EnterSkill1AndThink2(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2ModeChangeStrc sModeChange;
     MonmodeInitModeChange(pUnit, eD2MonsterAnimMode_ns::Skill1, &sModeChange);
     sModeChange.pTargetUnit = UNIT::SUnit::GetTargetEx(pGame, pUnit);

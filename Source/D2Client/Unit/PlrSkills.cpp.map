@@ -17,7 +17,7 @@
         "sStatesIsUnitTransformable"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitType"
       ],
       "dh": "286b50af",
@@ -49,7 +49,7 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "uint32_t"
       ],
@@ -74,7 +74,7 @@
         "CheckSkillWhipAndLeap"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "paramStorage": [
@@ -109,7 +109,7 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "uint32_t"
       ],
@@ -134,7 +134,7 @@
         "DrawSkillTrailSecondary"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "paramStorage": [
@@ -164,7 +164,7 @@
         "RemoveOverlayById"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "f2e6115c",
@@ -196,7 +196,7 @@
         "AddOverlayToUnit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2States"
       ],
       "dh": "bcba7464",
@@ -226,7 +226,7 @@
         "RemoveOverlayById"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2States"
       ],
       "dh": "341bf132",
@@ -263,7 +263,7 @@
       "usedTypes": [
         "ROOM",
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2LevelId",
         "eD2Skills",
         "eD2States",
@@ -305,7 +305,7 @@
       "usedTypes": [
         "D2SkillStrc",
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eD2States",
         "int32_t"
@@ -340,7 +340,7 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2States",
         "eD2UnitType"
       ],
@@ -371,7 +371,7 @@
         "StoreOwner"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2States"
       ],
       "dh": "b00124de",
@@ -409,7 +409,7 @@
       "usedTypes": [
         "D2DynamicPathStrc",
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2PlayerAnimMode",
         "eD2States",
         "int32_t"
@@ -469,7 +469,7 @@
         "sStatesRemoveOverlayById"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2States",
         "int32_t"
       ],
@@ -506,7 +506,7 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2States",
         "eOverlayId"
       ],
@@ -565,7 +565,7 @@
         "sStatesRemoveOverlayById"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2States",
         "int32_t"
       ],
@@ -602,7 +602,7 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2States",
         "eOverlayId"
       ],
@@ -636,7 +636,7 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eD2States"
       ],
@@ -671,7 +671,7 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eD2States",
         "int32_t"
@@ -703,7 +703,7 @@
         "UpdateAllPassiveSkills"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2States"
       ],
       "dh": "a238bfac",
@@ -733,7 +733,7 @@
         "UpdateAllPassiveSkills"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2States"
       ],
       "dh": "5fe3a66a",
@@ -766,7 +766,7 @@
       "usedTypes": [
         "D2SkillArgStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eD2States"
       ],
@@ -807,7 +807,7 @@
       "usedTypes": [
         "ROOM",
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eD2States",
         "int32_t"
@@ -838,7 +838,7 @@
         "SetFuncVineBeast"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2States"
       ],
       "dh": "eeb01321",
@@ -867,7 +867,7 @@
         "SetFuncInvis"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2States"
       ],
       "dh": "a639b070",
@@ -896,7 +896,7 @@
         "RemFuncInvis"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2States"
       ],
       "dh": "9aadf918",
@@ -927,7 +927,7 @@
         "SetAttachedToOwner"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2States"
       ],
       "dh": "f25d2fe6",
@@ -958,7 +958,7 @@
         "SetPosVectorShifted"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2States"
       ],
       "dh": "378d3e4e",
@@ -982,7 +982,7 @@
         "PregnantCorpseBurst"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "paramStorage": [
         [
@@ -1010,7 +1010,7 @@
       ],
       "usedTypes": [
         "D2ServerMessageHandleStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2States",
         "eD2UnitType"
       ],
@@ -1042,7 +1042,7 @@
         "UpdateCollisionWidth"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2States"
       ],
       "dh": "8ee6195a",
@@ -1079,7 +1079,7 @@
       "usedTypes": [
         "D2StatListExStrc",
         "D2StatesTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eD2States",
         "eOverlayId",
@@ -1112,7 +1112,7 @@
         "RemoveOverlayById"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2States"
       ],
       "dh": "4e370a25",
@@ -1144,7 +1144,7 @@
       ],
       "usedTypes": [
         "D2SkillArgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2States"
       ],
       "dh": "5d669553",
@@ -1177,7 +1177,7 @@
       ],
       "usedTypes": [
         "D2SkillArgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2States"
       ],
       "dh": "3a3e029e",
@@ -1207,7 +1207,7 @@
         "SetSkillDelayEndFrame"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2States"
       ],
       "dh": "345fe790",
@@ -1241,7 +1241,7 @@
       ],
       "usedTypes": [
         "D2DataTableTxtStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2States",
         "uint32_t",
         "uint8_t"
@@ -1275,7 +1275,7 @@
       ],
       "usedTypes": [
         "D2StatesTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2States",
         "eOverlayId",
         "int32_t",
@@ -1312,7 +1312,7 @@
         "SetCurrentSkill"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "7590fcc2",
       "paramStorage": [
@@ -1347,7 +1347,7 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2States"
       ],
       "dh": "306ae692",
@@ -1392,7 +1392,7 @@
       "usedTypes": [
         "D2StatListExStrc",
         "D2StatesTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2States",
         "eOverlayId",
         "uint32_t"
@@ -1432,7 +1432,7 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eD2States",
         "eD2UnitStat",
@@ -1484,7 +1484,7 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eD2States"
       ],
@@ -1517,7 +1517,7 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2States"
       ],
       "dh": "9df983c2",
@@ -1551,7 +1551,7 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -1582,7 +1582,7 @@
         "GetParticleFromUnit"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "1877112a",
       "paramStorage": [
@@ -1607,7 +1607,7 @@
         "DrawUnitShadow"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "bf3c49be",
       "paramStorage": [

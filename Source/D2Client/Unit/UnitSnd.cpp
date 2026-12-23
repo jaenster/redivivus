@@ -2503,7 +2503,7 @@ int __fastcall GetLevelsTxtCount() {
 }
 
 // 1.14d mac: 00128cfe
-static DWORD sGetSndUnitClassId(D2UnitStrc * pUnit) {
+static DWORD sGetSndUnitClassId(::UNIT * pUnit) {
     eD2UnitType eUnitType;
     int nClassId;
     int32_t nAnimMode;
@@ -2522,7 +2522,7 @@ static DWORD sGetSndUnitClassId(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 00128c80
-static eD2UnitType sGetSndUnitType(D2UnitStrc * pUnit) {
+static eD2UnitType sGetSndUnitType(::UNIT * pUnit) {
     eD2UnitType eUnitType;
     int nClassId;
     int32_t nAnimMode;
@@ -2541,7 +2541,7 @@ static eD2UnitType sGetSndUnitType(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0012962f
-static int32_t sGetSndUnitMode(D2UnitStrc * pUnit) {
+static int32_t sGetSndUnitMode(::UNIT * pUnit) {
     eD2UnitType eUnitType = D2Common::Units::GetTypeInline(pUnit);
     int nClassId = D2Common::Units::GetClassIdInline(pUnit);
     int32_t nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
@@ -2564,7 +2564,7 @@ static int * sGetBaseSoundId(uint32_t nUnitClassId) {
 
 // Returns the D2MonSoundsTxt record for a unit's sound set. For monsters, resolves in priority order: super-unique boss sound override (MonSound), unique/minion UMonSound field, then base MonStats sound. Returns line 0 (silent) if pUnit is null or class ID is out of range.
 // 1.14d mac: 0012928a
-static D2MonSoundsTxt * sTxtGetSoundIdLineFromUnit(D2UnitStrc * pUnit) {
+static D2MonSoundsTxt * sTxtGetSoundIdLineFromUnit(::UNIT * pUnit) {
     D2MonSoundsTxt* pMonSoundsResult;
     BOOL bResult;
     D2SuperUniquesTxt* pSuperUniquesTxt;
@@ -2619,7 +2619,7 @@ static D2MonSoundsTxt * sTxtGetSoundIdLineFromUnit(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0012890d
-int __fastcall GetSkillCastSound(D2UnitStrc * pUnit, uint32_t nAnimMode) {
+int __fastcall GetSkillCastSound(::UNIT * pUnit, uint32_t nAnimMode) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb5c);
       exit(-1);
@@ -2635,7 +2635,7 @@ int __fastcall GetSkillCastSound(D2UnitStrc * pUnit, uint32_t nAnimMode) {
 }
 
 // 1.14d mac: 00128978
-uint32_t __fastcall GetSkillStartSound(D2UnitStrc * pUnit, uint32_t nAnimMode) {
+uint32_t __fastcall GetSkillStartSound(::UNIT * pUnit, uint32_t nAnimMode) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb6b);
       exit(-1);
@@ -2658,7 +2658,7 @@ uint32_t __fastcall GetSkillStartSound(D2UnitStrc * pUnit, uint32_t nAnimMode) {
 
 // Maps a unit's animation/event flag word to a pair of sound ids. Resolves the unit's sound type; for monsters that are critters, returns no sound. The low nibble (nAnimFlags & 0xf) selects a base sound id into *pnSoundIdOut (0 if none); the high nibble (&0xf0) selects a secondary/param sound into *pnSecondarySoundIdOut, with several cases branching on whether a base sound exists and whether the unit is a player/monster (gated by bExcludePlayerMonster). Both outputs default to 0. Halts via ErrorManager if pUnit is null.
 // 1.14d mac: 00128a00
-void __fastcall ResolveSoundFromFlags(D2UnitStrc * pUnit, uint32_t nAnimFlags, int32_t bExcludePlayerMonster, int * pnSoundIdOut, int * pnSecondarySoundIdOut) {
+void __fastcall ResolveSoundFromFlags(::UNIT * pUnit, uint32_t nAnimFlags, int32_t bExcludePlayerMonster, int * pnSoundIdOut, int * pnSecondarySoundIdOut) {
     DWORD nMonStatsId;
     BOOL bIsCritter;
     if (!pUnit) {
@@ -2756,7 +2756,7 @@ void __fastcall ResolveSoundFromFlags(D2UnitStrc * pUnit, uint32_t nAnimFlags, i
 }
 
 // 1.14d mac: 00128d8f
-int __fastcall GetHitSound(D2UnitStrc * pSoundTable, uint32_t nAnimMode) {
+int __fastcall GetHitSound(::UNIT * pSoundTable, uint32_t nAnimMode) {
     if (!pSoundTable) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc08);
       exit(-1);
@@ -2797,7 +2797,7 @@ int __fastcall GetHitSound(D2UnitStrc * pSoundTable, uint32_t nAnimMode) {
 // Returns the address of pUnit's client-side pUnitSfxData list head (+0x78); halts (UnitSnd.cpp line 3116, ptUnit) on NULL.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 // 1.14d mac: 00128e04
-static inline void * * __stdcall GetSfxDataListHead(D2UnitStrc * pUnit) {
+static inline void * * __stdcall GetSfxDataListHead(::UNIT * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc2c);
       exit(-1);
@@ -2807,12 +2807,12 @@ static inline void * * __stdcall GetSfxDataListHead(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 00128de2
-void __fastcall AllocUnitSfxData(D2UnitStrc * pUnit, int32_t nChannelHandle) {
+void __fastcall AllocUnitSfxData(::UNIT * pUnit, int32_t nChannelHandle) {
     D2Sound::D2SoundUntil::D2SoundSmpAlloc((void*)GetSfxDataListHead(pUnit), nChannelHandle);
 }
 
 // 1.14d mac: 00128e43
-void __fastcall FreeSfxData(D2UnitStrc * pUnit, int32_t nSearchValue) {
+void __fastcall FreeSfxData(::UNIT * pUnit, int32_t nSearchValue) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc2c);
       exit(-1);
@@ -2822,7 +2822,7 @@ void __fastcall FreeSfxData(D2UnitStrc * pUnit, int32_t nSearchValue) {
 }
 
 // 1.14d mac: 00128e65
-int32_t __fastcall GetMissileSound(D2UnitStrc * pUnit, int32_t nSound) {
+int32_t __fastcall GetMissileSound(::UNIT * pUnit, int32_t nSound) {
     int nChannelId;
     int32_t nSfxSoundId;
     if (!pUnit) {
@@ -2856,7 +2856,7 @@ int32_t __fastcall GetMissileSound(D2UnitStrc * pUnit, int32_t nSound) {
     return nSfxSoundId;
 }
 
-int __fastcall GetMissileLoopSound(D2UnitStrc * pUnit) {
+int __fastcall GetMissileLoopSound(::UNIT * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc63);
       exit(-1);
@@ -2870,7 +2870,7 @@ int __fastcall GetMissileLoopSound(D2UnitStrc * pUnit) {
     return 0;
 }
 
-void __fastcall IterateUnitSfxData(D2UnitStrc * pUnit, int32_t bForceStop) {
+void __fastcall IterateUnitSfxData(::UNIT * pUnit, int32_t bForceStop) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc2c);
       exit(-1);
@@ -2884,7 +2884,7 @@ void __fastcall IterateUnitSfxData(D2UnitStrc * pUnit, int32_t bForceStop) {
 }
 
 // 1.14d mac: 00128f7c
-void __fastcall UpdatePositionalAudio(D2UnitStrc * pUnit) {
+void __fastcall UpdatePositionalAudio(::UNIT * pUnit) {
     int nSoundId;
     uint32_t nLoopFlag;
     if (!pUnit) {
@@ -2911,7 +2911,7 @@ void __fastcall UpdatePositionalAudio(D2UnitStrc * pUnit) {
 // Returns pUnit's client-side bUnitSfx byte (+0x70); halts (UnitSnd.cpp line 3215, ptUnit) on NULL.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 // 1.14d mac: 00129bff
-static inline int __stdcall GetUnitSfxFlag(D2UnitStrc * pUnit) {
+static inline int __stdcall GetUnitSfxFlag(::UNIT * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc8f);
       exit(-1);
@@ -2920,7 +2920,7 @@ static inline int __stdcall GetUnitSfxFlag(D2UnitStrc * pUnit) {
     return (uint32_t)pUnit->uSideData.pClientSide.bUnitSfx;
 }
 
-static void __stdcall sSetUnitSfx(uint8_t bUnitSfx, D2UnitStrc * pUnit) {
+static void __stdcall sSetUnitSfx(uint8_t bUnitSfx, ::UNIT * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc9a);
       exit(-1);
@@ -2932,7 +2932,7 @@ static void __stdcall sSetUnitSfx(uint8_t bUnitSfx, D2UnitStrc * pUnit) {
 // Returns pUnit's client-side nSfxMode (+0x74); halts (UnitSnd.cpp line 3237) on NULL.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 // 1.14d mac: 00129c3d
-static uint32_t __stdcall GetSfxMode(D2UnitStrc * pUnit) {
+static uint32_t __stdcall GetSfxMode(::UNIT * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xca5);
       exit(-1);
@@ -2941,7 +2941,7 @@ static uint32_t __stdcall GetSfxMode(D2UnitStrc * pUnit) {
     return pUnit->uSideData.pClientSide.nSfxMode;
 }
 
-static void __stdcall sSetSfxMode(uint32_t nSfxMode, D2UnitStrc * pUnit) {
+static void __stdcall sSetSfxMode(uint32_t nSfxMode, ::UNIT * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcb0);
       exit(-1);
@@ -2951,7 +2951,7 @@ static void __stdcall sSetSfxMode(uint32_t nSfxMode, D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 00129c7a
-static uint32_t sGetSfxTicks(D2UnitStrc * pUnit) {
+static uint32_t sGetSfxTicks(::UNIT * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcbb);
       exit(-1);
@@ -2961,7 +2961,7 @@ static uint32_t sGetSfxTicks(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 00129f34
-static void __stdcall sSetSfxTicks(uint32_t dwSfxTicks, D2UnitStrc * pUnit) {
+static void __stdcall sSetSfxTicks(uint32_t dwSfxTicks, ::UNIT * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcc6);
       exit(-1);
@@ -2970,7 +2970,7 @@ static void __stdcall sSetSfxTicks(uint32_t dwSfxTicks, D2UnitStrc * pUnit) {
     pUnit->uSideData.pClientSide.dwSfxTicks = dwSfxTicks;
 }
 
-static uint32_t sGetSfxAsyncTicks(D2UnitStrc * pUnit) {
+static uint32_t sGetSfxAsyncTicks(::UNIT * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcd1);
       exit(-1);
@@ -2979,7 +2979,7 @@ static uint32_t sGetSfxAsyncTicks(D2UnitStrc * pUnit) {
     return pUnit->uSideData.pClientSide.dwSfxAsyncTicks;
 }
 
-static void __stdcall sSetSfxAsyncTicks(uint32_t dwSfxAsyncTicks, D2UnitStrc * pUnit) {
+static void __stdcall sSetSfxAsyncTicks(uint32_t dwSfxAsyncTicks, ::UNIT * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcdc);
       exit(-1);
@@ -2990,7 +2990,7 @@ static void __stdcall sSetSfxAsyncTicks(uint32_t dwSfxAsyncTicks, D2UnitStrc * p
 
 // Returns pUnit's client-side dwSfxStepTicks (+0x84, the field SetSfxStepTicks writes); halts (UnitSnd.cpp line 3303) on NULL.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-static uint32_t __stdcall GetSfxStepTicks(D2UnitStrc * pUnit) {
+static uint32_t __stdcall GetSfxStepTicks(::UNIT * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xce7);
       exit(-1);
@@ -2999,7 +2999,7 @@ static uint32_t __stdcall GetSfxStepTicks(D2UnitStrc * pUnit) {
     return pUnit->uSideData.pClientSide.dwSfxStepTicks;
 }
 
-static void __stdcall sSetSfxStepTicks(uint32_t dwSfxStepTicks, D2UnitStrc * pUnit) {
+static void __stdcall sSetSfxStepTicks(uint32_t dwSfxStepTicks, ::UNIT * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcf2);
       exit(-1);
@@ -3010,7 +3010,7 @@ static void __stdcall sSetSfxStepTicks(uint32_t dwSfxStepTicks, D2UnitStrc * pUn
 
 // Returns the dword at pUnit's client-side +0x88 (bHasActiveSound, read as 4 bytes); halts (UnitSnd.cpp line 3325, ptUnit) on NULL.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-static inline BOOL __stdcall HasActiveSound(D2UnitStrc * pUnit) {
+static inline BOOL __stdcall HasActiveSound(::UNIT * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcfd);
       exit(-1);
@@ -3021,7 +3021,7 @@ static inline BOOL __stdcall HasActiveSound(D2UnitStrc * pUnit) {
 
 // Sets pUnit's client-side bHasActiveSound (+0x24 of the client side data, unit +0x88); halts (UnitSnd.cpp line 3336) on a NULL unit.
 // Provenance: asm 004caca0..004cacd0 (pUnit in EAX, value at [EBP+8], RET 4); unreferenced in 1.14d.
-static void __stdcall sSetHasActiveSound(D2UnitStrc * pUnit, BOOL bHasActiveSound) {
+static void __stdcall sSetHasActiveSound(::UNIT * pUnit, BOOL bHasActiveSound) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd08);
       exit(-1);
@@ -3086,7 +3086,7 @@ static uint32_t sGetGroundMaterialType(D2DrlgTileDataStrc * pUnit) {
 }
 
 // Returns the ground material index (1–6) at the unit's current tile position, used to select footstep/ground sounds. Queries the sound environment table for a fallback material, resolves the unit's map coordinates from its path (static or dynamic), then samples tile data from the unit's room and adjacent rooms. Returns 0 if the room is unavailable, the fallback if no tile data is found in any room.
-int32_t __fastcall GetGroundMaterial(D2UnitStrc * pUnit) {
+int32_t __fastcall GetGroundMaterial(::UNIT * pUnit) {
     D2SoundEnvironTxt* pSoundEnvLine = Sound::SoundHdr::GetSoundEnvironLine(Sound::SoundHdr::GetSoundEnv());
     int nFallbackMaterial = 1;
     if (pSoundEnvLine && pSoundEnvLine->Material_1 > 0 && pSoundEnvLine->Material_1 < 7) {
@@ -3123,7 +3123,7 @@ int32_t __fastcall GetGroundMaterial(D2UnitStrc * pUnit) {
 }
 
 // Returns the sound ID for pUnit's footstep given ground material and whether running. For players, indexes gaUnitSoundTableByClassId[classId][10]; for monsters, reads D2MonSoundsTxt.Footstep. Adds a material offset (+0/+4/+8/+0xc/+0x10/+0x14 for materials 1-6) and +0x18 if bIsRunning. Returns 0 for unsupported unit types or missing data.
-int32_t __fastcall GetFootstepSound(D2UnitStrc * pUnit, int32_t bIsRunning) {
+int32_t __fastcall GetFootstepSound(::UNIT * pUnit, int32_t bIsRunning) {
     D2MonSoundsTxt* pMonSoundsLine;
     int nFootstepSound;
     int32_t nErrorLine;
@@ -3176,7 +3176,7 @@ int32_t __fastcall GetFootstepSound(D2UnitStrc * pUnit, int32_t bIsRunning) {
 }
 
 // Plays a unit's footstep sound for the current animation frame. For monsters, gates on walk/run-like animation modes and MonStats class range. Computes the step interval from frame count, anim speed and footstep count (FsCnt, FootstepLayer/FsPrb/FsOff from MonSounds.txt for monsters), debounces against the last step tick (dwSfxStepTicks), and picks the loudest of three candidate frame offsets. Selects walk vs run footstep via GetFootstepSound, plays it with distance-scaled channel priority (quieter when not the local player), optionally plays the layered footstep sound by probability, and stamps dwSfxStepTicks. Client/sound side effect only.
-void __fastcall PlayUnitFootstepSound(D2UnitStrc * pUnit) {
+void __fastcall PlayUnitFootstepSound(::UNIT * pUnit) {
     eD2UnitType eUnitType = sGetSndUnitType(pUnit);
     int32_t nUnitMode = sGetSndUnitMode(pUnit);
     if (eUnitType == UNIT_MONSTER) {
@@ -3271,7 +3271,7 @@ void __fastcall PlayUnitFootstepSound(D2UnitStrc * pUnit) {
     sSetSfxStepTicks(nRecordingIdx, pUnit);
 }
 
-static int GetNeutralSound(D2UnitStrc * pUnit) {
+static int GetNeutralSound(::UNIT * pUnit) {
     D2MonSoundsTxt* pMonSoundsTxt = sTxtGetSoundIdLineFromUnit(pUnit);
     if (!pMonSoundsTxt) {
       return 0;
@@ -3280,7 +3280,7 @@ static int GetNeutralSound(D2UnitStrc * pUnit) {
     return pMonSoundsTxt->Neutral;
 }
 
-static int GetTauntSound(D2UnitStrc * pUnit) {
+static int GetTauntSound(::UNIT * pUnit) {
     D2MonSoundsTxt* pMonSoundsTxt = sTxtGetSoundIdLineFromUnit(pUnit);
     if (!pMonSoundsTxt) {
       return 0;
@@ -3290,7 +3290,7 @@ static int GetTauntSound(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 001296b3
-void __fastcall StopAllSkillSounds(D2UnitStrc * pUnit) {
+void __fastcall StopAllSkillSounds(::UNIT * pUnit) {
     int nSoundField60;
     int32_t nSfxChannelId;
     eD2UnitType eUnitType = sGetSndUnitType(pUnit);
@@ -3320,7 +3320,7 @@ void __fastcall StopAllSkillSounds(D2UnitStrc * pUnit) {
 }
 
 // Iterates the unit's active SFX channel list and stops or gracefully fades any channel whose base sound matches the unit's neutral (idle ambient) sound. bForceStop=1 kills the channel immediately; bForceStop=0 fades it. Halts with a fatal error if pUnit is null.
-void __stdcall UpdateNeutralSound(D2UnitStrc * pUnit, int32_t bForceStop) {
+void __stdcall UpdateNeutralSound(::UNIT * pUnit, int32_t bForceStop) {
     D2MonSoundsTxt* pMonSoundsLine;
     int nLine;
     int nChanSoundBase;
@@ -3362,7 +3362,7 @@ void __stdcall UpdateNeutralSound(D2UnitStrc * pUnit, int32_t bForceStop) {
 }
 
 // 1.14d mac: 0012a528
-void __stdcall StopAllCombatSounds(D2UnitStrc * pUnit) {
+void __stdcall StopAllCombatSounds(::UNIT * pUnit) {
     int nSoundField60;
     int32_t nSfxChannelId;
     eD2UnitType eUnitType = sGetSndUnitType(pUnit);
@@ -3391,7 +3391,7 @@ void __stdcall StopAllCombatSounds(D2UnitStrc * pUnit) {
     }
 }
 
-static eD2Sounds __stdcall sGetModeChangeSound(int32_t nPrevMode, D2UnitStrc * pUnit, int32_t nNewMode) {
+static eD2Sounds __stdcall sGetModeChangeSound(int32_t nPrevMode, ::UNIT * pUnit, int32_t nNewMode) {
     DWORD nClassId = sGetSndUnitClassId(pUnit);
     if (nClassId >= NUM_OBJECTS || nNewMode >= NUM_OBJECTMODES) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe72);
@@ -3410,7 +3410,7 @@ static eD2Sounds __stdcall sGetModeChangeSound(int32_t nPrevMode, D2UnitStrc * p
 }
 
 // Returns the eD2Sounds special-sound override for a unit in a given animation mode (0–7). Looks up the unit's sound table by class ID; returns SOUND_NONE if no override is configured or class ID / mode is out of range. Special-cases class 0x3D via a separate gaUnitSoundTableSpecialMode table.
-static eD2Sounds sGetSpecialSoundByMode(D2UnitStrc * pUnit, int32_t nMode) {
+static eD2Sounds sGetSpecialSoundByMode(::UNIT * pUnit, int32_t nMode) {
     // Static local variables (originally global data)
     static eD2Sounds gaUnitSoundTableSpecialMode[12] = {
     SOUND_NONE,
@@ -3459,8 +3459,8 @@ static eD2Sounds sGetSpecialSoundByMode(D2UnitStrc * pUnit, int32_t nMode) {
 }
 
 // Client-side sound updater invoked when a unit's animation mode changes; plays the appropriate sfx and tracks the last-played sfx mode in the unit's client-side data. For OBJECT units, handles a special looping ambient (classId 0x1A, e.g. a fountain) when the local player is within 0x14 tiles, then plays the per-mode special/mode-change sounds (sGetSpecialSoundByMode / sGetModeChangeSound) unless already current, and caches nSfxMode/bUnitSfx. For MONSTER units in walk/run/death-type modes (or special-cased classes 0x6E/0x88), plays the monster's idle/neutral chatter (MonSounds.Neutral) subject to NeuTime/global cooldowns, not-in-town, within ~700 distance, and a 1-in-16 random roll, then reseeds the cooldown.
-void __fastcall UpdateUnitSfxOnModeChange(D2UnitStrc * pUnit) {
-    D2UnitStrc* pLocalPlayer;
+void __fastcall UpdateUnitSfxOnModeChange(::UNIT * pUnit) {
+    ::UNIT* pLocalPlayer;
     uint32_t nCurrentTick;
     eD2Sounds eSpecialSound;
     D2MonSoundsTxt* pMonSoundsLine;
@@ -3602,7 +3602,7 @@ void __fastcall UpdateUnitSfxOnModeChange(D2UnitStrc * pUnit) {
 
 // Plays the attack sound(s) for a unit's attack. For players: looks up the hit-class sound in gaUnitSoundTable and plays it (delay only when bPlayDelayed), recording the sfx tick into the unit's client-side data. For monsters: reads MonSounds.txt (Attack1/Attack2 + delay/probability for nAttackMode==4 vs other), rolls Att*Prb to decide whether to play the attack vocal (respecting a sound-channel cooldown), then always plays the corresponding Weapon1/Weapon2 sound scaled by the unit's anim speed and sets its channel priority by Wea*Vol. No-op for other unit types.
 // 1.14d mac: 00129cb7
-void __fastcall PlayAttackSound(D2UnitStrc * pUnit, int32_t nAttackMode, uint32_t bPlayDelayed) {
+void __fastcall PlayAttackSound(::UNIT * pUnit, int32_t nAttackMode, uint32_t bPlayDelayed) {
     eD2UnitType eUnitType = sGetSndUnitType(pUnit);
     if (eUnitType == UNIT_PLAYER) {
       uint32_t nHitClass = D2Common::Units::GetHitClassForPlayerOrMonster(pUnit);
@@ -3705,7 +3705,7 @@ void __fastcall PlayAttackSound(D2UnitStrc * pUnit, int32_t nAttackMode, uint32_
     }
 }
 
-static void sPlayGetHitSound(D2UnitStrc * pUnit) {
+static void sPlayGetHitSound(::UNIT * pUnit) {
     eD2Sounds nSoundId = GetHitSound(pUnit, pUnit->dwLastHitClass);
     Sound::SoundPlaySound(nSoundId, pUnit, 0, 0, 0);
     uint32_t nRecordingIdx = GAME::Game::GnRecordingIndex();
@@ -3715,7 +3715,7 @@ static void sPlayGetHitSound(D2UnitStrc * pUnit) {
 
 // Plays the appropriate skill sound for a monster unit based on its animation mode (Skill1–Skill4). Looks up the sound ID from MonSounds.txt via TxtGetSoundIdLineFromUnit. For sound ID 0 (SOUND_ALKOR_ACT3_GOSSIP_4 used as sentinel for throttled sounds), enforces a 25-frame cooldown via pUnit->dwSfxTicks. Calls SoundPlaySound and updates gdwSoundChannelIndex on success.
 // 1.14d mac: 0012a443
-static void sPlayMonsterSkillSound(D2UnitStrc * pUnit, eD2MonsterAnimMode nAnimMode) {
+static void sPlayMonsterSkillSound(::UNIT * pUnit, eD2MonsterAnimMode nAnimMode) {
     eD2Sounds nSoundId;
     eD2UnitType eUnitType = sGetSndUnitType(pUnit);
     if (eUnitType != UNIT_MONSTER) {
@@ -3763,7 +3763,7 @@ static void sPlayMonsterSkillSound(D2UnitStrc * pUnit, eD2MonsterAnimMode nAnimM
     gdwSoundChannelIndex = GAME::Game::GnRecordingIndex();
 }
 
-static void sPlayFleeSound(D2UnitStrc * pUnit) {
+static void sPlayFleeSound(::UNIT * pUnit) {
     eD2UnitType eUnitType = sGetSndUnitType(pUnit);
     if (eUnitType != UNIT_MONSTER) {
       return;
@@ -3787,7 +3787,7 @@ static void sPlayFleeSound(D2UnitStrc * pUnit) {
 
 // Plays the appropriate player/character sound effect for a given animation-mode/event code (nAnimModeParam, low 16 bits). Looks up the per-class sound table (gaUnitSoundTableByClassId indexed by nClassId 0-6); aborts loudly for invalid units. Maps the code into one of three ranges: anim modes 0x19-0x20 (footstep/run sounds gated by channel availability), special scheduled sequences 0x21-0x53 (ScheduleSoundSequence for timed multi-part sounds), and small codes 1-0x18 (cursor/UI/item sounds and the class voice/attack sounds from the table, with duplicate-suppression within ~75ms via gnSoundLastPlayerAnimModeTime). Plays via SoundPlaySound and routes the result to overhead-text display. Skips if the local player is dead.
 // 1.14d mac: 0012a5cd
-void __fastcall PlayPlayerSound(D2UnitStrc * pUnit, uint16_t nAnimModeParam) {
+void __fastcall PlayPlayerSound(::UNIT * pUnit, uint16_t nAnimModeParam) {
     int* pSoundTable = sGetBaseSoundId(D2Common::Units::GetClassIdInline(pUnit));
     if (!pSoundTable) {
       return;
@@ -3795,7 +3795,7 @@ void __fastcall PlayPlayerSound(D2UnitStrc * pUnit, uint16_t nAnimModeParam) {
 
     const uint32_t nMode = nAnimModeParam;
     eD2Sounds eSoundId = SOUND_NONE;
-    D2UnitStrc* pSoundTarget = pUnit;
+    ::UNIT* pSoundTarget = pUnit;
     if (pUnit == Player::GetPlayerUnitUI() && Player::IsPlayerDead()) {
       return;
     }
@@ -3960,7 +3960,7 @@ void __fastcall PlayPlayerSound(D2UnitStrc * pUnit, uint16_t nAnimModeParam) {
 // Client-side dispatcher that plays a contextual voice/ambience sound for a unit (mercenary/NPC/player) identified by GUID+type. Switches on a sound command (low 16 bits): quest-instruction lines, skill cast sound (from the unit's modifier-skill state via STATE_evade statlist), find-item/guardian/jade barks, taunt (from MonSounds.txt), flee sound, NPC greeting (cmd 0x12, SelectNpcGreetingSound), durability-break cursor sound, and class-specific (Necromancer/other 0x10f) action grunts whose sound id is then surfaced as overhead text. Falls through to PlayPlayerSound for player units. No-op if the unit can't be resolved.
 // 1.14d mac: 0012ab44
 void __fastcall PlaySoundForMercenary(int32_t nUnitGUID, uint8_t eUnitType, int32_t nSoundCmd) {
-    D2UnitStrc* pMercUnit = CUnit::UnitGetFromId(nUnitGUID, (eD2UnitType)eUnitType);
+    ::UNIT* pMercUnit = CUnit::UnitGetFromId(nUnitGUID, (eD2UnitType)eUnitType);
     if (!pMercUnit) {
       return;
     }
@@ -4070,7 +4070,7 @@ void __fastcall PlaySoundForMercenary(int32_t nUnitGUID, uint8_t eUnitType, int3
 
 // Toggles the mute state of all audible sounds associated with a unit. nMuteDelta>0 mutes, <0 unmutes; no-ops if already in the requested state. For monsters adjusts reference counts on all MonSounds entries (Attack1/2, Hit, Death, Flee, Footstep); for objects iterates the unit sound table (up to 8 entries). Halts fatally if pUnit is null.
 // 1.14d mac: 0012b0fc
-void __fastcall MuteOrUnmuteUnitSounds(D2UnitStrc * pUnit, int32_t nMuteDelta) {
+void __fastcall MuteOrUnmuteUnitSounds(::UNIT * pUnit, int32_t nMuteDelta) {
     DWORD dwClassId;
     int nSoundTableIdx;
     eD2Sounds* peSoundTable;
@@ -4158,7 +4158,7 @@ void __stdcall SoundUpdateAmbientMusic() {
     int* nMusicTableEntryPtr;
     int32_t nCurrentTicks;
     int* pnLevelId;
-    D2UnitStrc* pUnit;
+    ::UNIT* pUnit;
     pUnit = Player::GetPlayerUnitUI();
     ROOM* pRoom;
     pRoom = D2Common::Units::UnitGetRoom(pUnit);
@@ -4229,7 +4229,7 @@ mark_set_played:
 }
 
 // 1.14d mac: 0012b36d
-void __fastcall PlayUnitInitSound(D2UnitStrc * pUnit) {
+void __fastcall PlayUnitInitSound(::UNIT * pUnit) {
     uint32_t dwSfxAsyncTicks;
     eD2UnitType eUnitType = sGetSndUnitType(pUnit);
     if (eUnitType != UNIT_MONSTER) {
@@ -4267,7 +4267,7 @@ void __fastcall PlayUnitInitSound(D2UnitStrc * pUnit) {
 }
 
 // Plays the sound effect(s) triggered when a unit (player or monster) changes animation mode (nMode). Skips for invisible monsters. Resolves and plays the base mode-change sound(s) via ResolveSoundFromFlags + SoundPlaySound, boosting channel priority to 0xFF for the local player. On mode 0 for monsters it stops/mutes combat sounds. Skips further sounds while frozen or when the unit's last-hit class nibble == 0xA0. For monsters, looks up the MonSounds.txt row and plays the Hit (modes 3/0xD) or Death sound with its delay (special-cases goatman hit chaining); for players it plays from the class base-sound table (modes 4/0x13 use entry[0] else entry[1]). Finally records the current client tick into the unit's dwSfxTicks and the global gdwSoundChannelIndex. Client-side audio; custom register args (pUnit@EAX, nMode on stack).
-static void __stdcall sPlayModeChangeSound(int32_t nMode, D2UnitStrc * pUnit) {
+static void __stdcall sPlayModeChangeSound(int32_t nMode, ::UNIT * pUnit) {
     BOOL eUnitState;
     D2MonSoundsTxt* pMonSoundsLine;
     DWORD nClassId;
@@ -4293,7 +4293,7 @@ static void __stdcall sPlayModeChangeSound(int32_t nMode, D2UnitStrc * pUnit) {
     nSoundChannel = Sound::SoundPlaySound(eResolvedSound2, pUnit, 0, 0, 0);
     Sound::SoundPlaySound(eResolvedSound1, pUnit, 0, 0, 0);
     if (nSoundChannel) {
-      D2UnitStrc* pLocalPlayer;
+      ::UNIT* pLocalPlayer;
       pLocalPlayer = Player::GetPlayerUnitUI();
       if (pUnit == pLocalPlayer) {
         Sound::SetChannelPriority(nSoundChannel, 0xff);
@@ -4374,7 +4374,7 @@ static void __stdcall sPlayModeChangeSound(int32_t nMode, D2UnitStrc * pUnit) {
 
 // Dispatches the appropriate sound event when a unit changes animation mode. For players: plays mode-change, attack, or get-hit sounds keyed on mode and class (e.g. Druid kick at mode 0xF, Assassin at 0x10). For monsters: applies MonSounds CvtMo/CvtTgt remapping, then plays mode-change, attack, skill, or stop-combat sound. nMode==0 uses the unit's current mode.
 // 1.14d mac: 00129f75
-void __fastcall DispatchModeChangeSound(D2UnitStrc * pUnit, int32_t nAnimMode, int32_t nMode) {
+void __fastcall DispatchModeChangeSound(::UNIT * pUnit, int32_t nAnimMode, int32_t nMode) {
     int32_t nAttackMode;
     const eD2UnitType eUnitType = sGetSndUnitType(pUnit);
     const DWORD nClassId = sGetSndUnitClassId(pUnit);
@@ -4459,13 +4459,13 @@ void __fastcall DispatchModeChangeSound(D2UnitStrc * pUnit, int32_t nAnimMode, i
     PlayAttackSound(pUnit, nAttackMode, 1);
 }
 
-static void * keep_004caaa0 = (0 ? (sSetUnitSfx(*(uint8_t *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
-static void * keep_004caad0 = (0 ? (GetSfxMode(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
-static void * keep_004cab00 = (0 ? (sSetSfxMode(*(uint32_t *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
-static void * keep_004cac00 = (0 ? (GetSfxStepTicks(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
-static void * keep_004caca0 = (0 ? (sSetHasActiveSound(*(D2UnitStrc * *)0, *(BOOL *)0), (void *)0) : (void *)0);
-static void * keep_004cb170 = (0 ? (GetNeutralSound(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
-static void * keep_004cb180 = (0 ? (GetTauntSound(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
+static void * keep_004caaa0 = (0 ? (sSetUnitSfx(*(uint8_t *)0, *(::UNIT * *)0), (void *)0) : (void *)0);
+static void * keep_004caad0 = (0 ? (GetSfxMode(*(::UNIT * *)0), (void *)0) : (void *)0);
+static void * keep_004cab00 = (0 ? (sSetSfxMode(*(uint32_t *)0, *(::UNIT * *)0), (void *)0) : (void *)0);
+static void * keep_004cac00 = (0 ? (GetSfxStepTicks(*(::UNIT * *)0), (void *)0) : (void *)0);
+static void * keep_004caca0 = (0 ? (sSetHasActiveSound(*(::UNIT * *)0, *(BOOL *)0), (void *)0) : (void *)0);
+static void * keep_004cb170 = (0 ? (GetNeutralSound(*(::UNIT * *)0), (void *)0) : (void *)0);
+static void * keep_004cb180 = (0 ? (GetTauntSound(*(::UNIT * *)0), (void *)0) : (void *)0);
 static void * keep_004cc250 = (0 ? (IsLevelInMusicSet(*(int * *)0, *(eD2LevelId *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::UNIT::UnitSnd

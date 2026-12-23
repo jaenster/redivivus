@@ -18,7 +18,7 @@
 
 // Forward declarations
 struct ROOM;
-struct D2UnitStrc;
+struct UNIT;
 typedef uint32_t eD2CollisionShapeType;
 
 // Data types
@@ -44,7 +44,7 @@ struct D2DynamicPathStrc {
     /* 0x024 */ int nPathPointIndex; // Current index in PathPoints array
     /* 0x028 */ int dwPathPoints; // Number of path points (max 77)
     /* 0x02C */ struct D2DynamicPathStrc * pServerPath; // Server-authoritative path copy synced by SyncPathFromServer
-    /* 0x030 */ struct D2UnitStrc * hUnit; // Unit that owns this path
+    /* 0x030 */ struct UNIT * hUnit; // Unit that owns this path
     /* 0x034 */ int nFlags; // eD2DynamicPathFlags bitmask
     /* 0x038 */ int nSavedPathPoints; // Saved path point count, cleared during recalc
     /* 0x03C */ int ePathType; // eD2PathTypes - current path type
@@ -55,7 +55,7 @@ struct D2DynamicPathStrc {
     /* 0x050 */ int nMoveTestCollisionMask; // Collision check pattern / AI flags
     /* 0x054 */ short eCollisionFlag; // Result collision flags from movement
     /* 0x056 */ short _pad56; // Alignment padding
-    /* 0x058 */ struct D2UnitStrc * pTargetUnit; // Unit being targeted
+    /* 0x058 */ struct UNIT * pTargetUnit; // Unit being targeted
     /* 0x05C */ int eTargetType; // eD2UnitType of target
     /* 0x060 */ int nTargetGUID; // GUID of target unit
     /* 0x064 */ uint8_t nDirection; // Current facing direction 0-63

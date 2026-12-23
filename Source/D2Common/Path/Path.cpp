@@ -436,7 +436,7 @@ static void sExtendPathEndpoint(D2PathTypeArg * pPathData)
 namespace D2Common::PATH::DynamicPath {
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_13(D2UnitStrc * p) {
+static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_13(UNIT * p) {
     if (!p) {
         return 0;
     }
@@ -444,7 +444,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_13(D2UnitStrc * p
 }
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_21(D2UnitStrc * p) {
+static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_21(UNIT * p) {
     if (!p) {
         return 0;
     }
@@ -563,7 +563,7 @@ static BOOL sFindAlternateAroundObstacle(D2PathTypeArg * pPathState) {
 namespace D2Common::PATH::Path {
 
 // 1.14d mac: 0017f0a7
-void __stdcall GetScreenVelocity(D2UnitStrc * pUnit, int * pnVelocityX, int * pnVelocityY) {
+void __stdcall GetScreenVelocity(UNIT * pUnit, int * pnVelocityX, int * pnVelocityY) {
     D2DynamicPathStrc* pDynamicPath;
     if (pUnit) {
       BOOL bIsMoving;
@@ -593,7 +593,7 @@ void __stdcall GetScreenVelocity(D2UnitStrc * pUnit, int * pnVelocityX, int * pn
 
 namespace D2Common::PATH::DynamicPath {
 
-static uint32_t sCanMonsterPathInArea(D2UnitStrc * pUnit, uint16_t * pPathData) {
+static uint32_t sCanMonsterPathInArea(UNIT * pUnit, uint16_t * pPathData) {
     if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return 1;
     }
@@ -620,7 +620,7 @@ void __stdcall FreePath(D2PoolManagerStrc * pMemory, void * pPath) {
     D2_FREE_POOL_AT(pMemory, pPath, ".\\PATH\\Path.cpp", 0x3d9);
 }
 
-static int32_t sGetMoveTestCollisionMaskFromMonStats(D2UnitStrc * pUnit) {
+static int32_t sGetMoveTestCollisionMaskFromMonStats(UNIT * pUnit) {
     D2MonStatsTxt* pMonStatsTxt;
     int nMonStatsIdx;
     if (!pUnit || (nMonStatsIdx = UnitGetClass(pUnit) , nMonStatsIdx < 0) || nMonStatsIdx >= ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
@@ -666,7 +666,7 @@ int32_t __stdcall GetDynamicPathField(int32_t nMonStatsIdx) {
 }
 
 // 1.14d mac: 0018032b
-int32_t __stdcall GetInteractSize(D2UnitStrc * pUnit, int32_t nSizeX) {
+int32_t __stdcall GetInteractSize(UNIT * pUnit, int32_t nSizeX) {
     int nSize;
     if ((uint32_t)nSizeX <= 3) {
       nSize = gaUnitTypeInteractSizes[nSizeX];
@@ -1048,7 +1048,7 @@ uint32_t __stdcall Get0x04Flag(D2DynamicPathStrc * pDynamicPath) {
 }
 
 // 1.14d mac: 00180edd
-void __stdcall SetTarget(D2DynamicPathStrc * pDynamicPath, D2UnitStrc * pUnit) {
+void __stdcall SetTarget(D2DynamicPathStrc * pDynamicPath, UNIT * pUnit) {
     pDynamicPath->pTargetUnit = pUnit;
     if (!pUnit) {
       return;
@@ -1070,7 +1070,7 @@ void __stdcall GetTargetTypeAndGUID(D2DynamicPathStrc * pDynamicPath, eD2UnitTyp
 }
 
 // 1.14d mac: 00180f49
-D2UnitStrc * __stdcall GetTargetUnit(D2DynamicPathStrc * pDynamicPath) {
+UNIT * __stdcall GetTargetUnit(D2DynamicPathStrc * pDynamicPath) {
     if (!pDynamicPath) {
       return nullptr;
     }
@@ -1402,17 +1402,17 @@ void __stdcall AddToDistance(D2DynamicPathStrc * pDynamicPath, int32_t nValue) {
 }
 
 // 1.14d mac: 0017f300
-int32_t __stdcall GetUnitCollisionPattern(D2UnitStrc * pUnit) {
+int32_t __stdcall GetUnitCollisionPattern(UNIT * pUnit) {
     return pUnit->pPath.pDynamicPath->nCollisionPattern;
 }
 
 // 1.14d mac: 00180429
-void __stdcall SetUnitCollisionPattern(D2UnitStrc * pUnit, int32_t nCollisionPattern) {
+void __stdcall SetUnitCollisionPattern(UNIT * pUnit, int32_t nCollisionPattern) {
     pUnit->pPath.pDynamicPath->nCollisionPattern = nCollisionPattern;
 }
 
 // 1.14d mac: 001811e4
-void __stdcall SetOrClearFlag0x2000(D2UnitStrc * pUnit, int32_t bSet) {
+void __stdcall SetOrClearFlag0x2000(UNIT * pUnit, int32_t bSet) {
     D2DynamicPathStrc* pServerPath = pUnit->pPath.pDynamicPath;
     if (!pServerPath) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9a2);
@@ -1428,7 +1428,7 @@ void __stdcall SetOrClearFlag0x2000(D2UnitStrc * pUnit, int32_t bSet) {
 }
 
 // 1.14d mac: 0018124b
-void __stdcall PeriodicPathRecalc(D2UnitStrc * pUnit) {
+void __stdcall PeriodicPathRecalc(UNIT * pUnit) {
     BOOL _bHasReachedTarget;
     bool bHasReachedTarget;
     if (!(pUnit && !FlagBit_D2UnitStrc_eUnitFlags_21(pUnit) && FlagBit_D2UnitStrc_eUnitFlagsEx_13(pUnit))) {
@@ -1533,7 +1533,7 @@ static uint32_t sBuildDirectPathToTarget(D2DynamicPathStrc * pDynamicPath) {
 
 // Registers a unit's collision footprint into the room's collision map. Dispatches to AddCollisionType (players/monsters using dynamic path width), AddCollisionVector (objects using full size X/Y), or AddCollisionWidth (all other unit types) depending on eUnitType and path type.
 // 1.14d mac: 0017f104
-void __stdcall AddUnitCollision(D2UnitStrc * pUnit) {
+void __stdcall AddUnitCollision(UNIT * pUnit) {
     if (pUnit) {
       switch ((int)UnitGetType(pUnit)) {
         case UNIT_PLAYER:
@@ -1558,7 +1558,7 @@ void __stdcall AddUnitCollision(D2UnitStrc * pUnit) {
 }
 
 // Removes a unit's collision footprint from its room's collision grid, choosing the removal method by unit type. For players (Dead anim) and monsters (Kick/Death anim), and any unit when forced via bForce, it removes using the dynamic path's target coords + nUnitWidth (RemoveCollisionType). For objects it removes a size-X box at the unit's position (RemoveCollisionWidth). For other unit types it removes a full sizeX-by-sizeY rectangle (RemoveCollisionVector). Objects/monsters that have no collision and aren't forced (bForce==0) return 0 without acting. Position is read from the static path (objects/types 4-5) or dynamic path Get X/YPos. Returns 1 if collision was removed, 0 if skipped. Called before moving a unit so its old footprint is cleared.
-BOOL __stdcall RemoveUnitCollision(D2UnitStrc * pUnit, int32_t bForce) {
+BOOL __stdcall RemoveUnitCollision(UNIT * pUnit, int32_t bForce) {
     eD2PlayerAnimMode eAnimMode;
     int32_t nPosX;
     int32_t nPosY;
@@ -1613,7 +1613,7 @@ BOOL __stdcall RemoveUnitCollision(D2UnitStrc * pUnit, int32_t bForce) {
     return 0;
 }
 
-static int32_t sCalcMissilePath(D2DynamicPathStrc * pDynamicPath, D2UnitStrc * pUnit) {
+static int32_t sCalcMissilePath(D2DynamicPathStrc * pDynamicPath, UNIT * pUnit) {
     int ePathType = pDynamicPath->ePathType;
     switch (ePathType) {
       case 4:
@@ -1650,7 +1650,7 @@ static int32_t sCalcMissilePath(D2DynamicPathStrc * pDynamicPath, D2UnitStrc * p
 // side from the unit. Returns 2. Halts if the target is not a door.
 static uint8_t AimAtDoorSide(D2PathTypeArg * pPathTypeArg) {
     D2DynamicPathStrc* pDynamicPath = pPathTypeArg->ptPath;
-    D2UnitStrc* pTargetUnit = pDynamicPath->pTargetUnit;
+    UNIT* pTargetUnit = pDynamicPath->pTargetUnit;
     D2_STALE_TARGET_READ("AimAtDoorSide", pDynamicPath);
     if (!Units::IsDoor(pTargetUnit)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x215);
@@ -1679,7 +1679,7 @@ static uint8_t AimAtDoorSide(D2PathTypeArg * pPathTypeArg) {
 // Resolves the dynamic-path target position for pPathTypeArg's pTargetUnit. Reads the target's current X/Y (from static path for objects/tiles, dynamic path otherwise) into pDynamicPath->nTargetX/nTargetY. Returns 1 if there is no target unit; 0 if the resolved position is (0,0). For players/monsters applies a missile offset if set. Door objects are aimed at their open side (AimAtDoorSide). Items and other objects return 2.
 static uint8_t sResolveTargetPosition(D2PathTypeArg * pPathTypeArg, int32_t nDistMax) {
     D2DynamicPathStrc* pDynamicPath = pPathTypeArg->ptPath;
-    D2UnitStrc* pTargetUnit = pDynamicPath->pTargetUnit;
+    UNIT* pTargetUnit = pDynamicPath->pTargetUnit;
     D2_STALE_TARGET_READ("sResolveTargetPosition", pDynamicPath);
     if (!pTargetUnit) {
       return 1;
@@ -1715,7 +1715,7 @@ static uint8_t sResolveTargetPosition(D2PathTypeArg * pPathTypeArg, int32_t nDis
 
 // Computes a movement path for a unit's dynamic path toward its target, populating pDynamicPath->PathPoints. Asserts the path's owner matches pUnit (Fog halt otherwise). For missile paths (flag 0x40000) delegates to sCalcMissilePath. Otherwise: requires a valid current and target position; resolves the target via sResolveTargetPosition; bounds-checks the delta (<100 tiles) and finds the destination room. Calls sCanMonsterPathInArea (proceeds anyway if bIgnoreAreaCheck set), temporarily removes the unit's (and optionally the target unit's, flag 0x800) collision, optionally routes around a blocking obstacle (flag 0x1000), then dispatches to the path-type function in PATHTYPEFUNC[ePathType] (guarded by IsBadCodePtr) to fill the point list. Re-adds collisions, advances one step along the points, sets/clears the 0x20 (path-active) flag and updates target X/Y. Returns the number of path points found, or 0 if no path (clearing dwPathPoints and the 0x20 flag). Server-side monster/unit pathfinding entry.
 // 1.14d mac: 0017f56a
-uint32_t __stdcall CalcPath(D2DynamicPathStrc * pDynamicPath, D2UnitStrc * pUnit, int32_t bIgnoreAreaCheck) {
+uint32_t __stdcall CalcPath(D2DynamicPathStrc * pDynamicPath, UNIT * pUnit, int32_t bIgnoreAreaCheck) {
     // Static local variables (originally global data)
     static D2PathTypeFunc PATHTYPEFUNC[17] = {
     (D2PathTypeFunc)&D2Common::Drlg::Path::FindPathAStar2,
@@ -1748,7 +1748,7 @@ uint32_t __stdcall CalcPath(D2DynamicPathStrc * pDynamicPath, D2UnitStrc * pUnit
       return sCalcMissilePath(pDynamicPath, pUnit);
     }
 
-    D2UnitStrc* pTargetUnit = pDynamicPath->pTargetUnit;
+    UNIT* pTargetUnit = pDynamicPath->pTargetUnit;
     D2_STALE_TARGET_READ("CalcPath", pDynamicPath);
     pDynamicPath->eCollisionFlag = 0;
     if (pTargetUnit) {
@@ -1858,7 +1858,7 @@ uint32_t __stdcall CalcPath(D2DynamicPathStrc * pDynamicPath, D2UnitStrc * pUnit
 }
 
 // 1.14d mac: 001803bf
-void __stdcall UpdateCollisionWidth(D2UnitStrc * pUnit) {
+void __stdcall UpdateCollisionWidth(UNIT * pUnit) {
     eD2CollisionShapeType nInteractSize;
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
     if (!pDynamicPath) {
@@ -1880,7 +1880,7 @@ void __stdcall UpdateCollisionWidth(D2UnitStrc * pUnit) {
 
 // Allocates and initializes the dynamic path structure for a unit. Allocates a 0x200-byte D2DynamicPathStrc from the server memory pool, zeroes it, links it to pUnit->pPath.pDynamicPath and sets pOwner, unit size/interact width, sub-tile world coords (centered at +0x8000) for (nX,nY), velocity 0x800 and the seed SaveCoords entry. Configures collision flags/pattern, path type and search params per eUnitType (PLAYER, MONSTER, MISSILE); monster branch derives the collision pattern from MonStats and halts via ErrorManager on invalid pet-path states. If pRoom is set, adds the unit's collision and registers it to the room; computes the screen position via MapWorldToScreenCoords; sets flag 0x10 when bClient!=0.
 // 1.14d mac: 0018043a
-void __stdcall AllocDynamicPath(D2PoolManagerStrc * pMemory, ROOM * pRoom, int32_t nX, int32_t nY, D2UnitStrc * pUnit, int32_t bClient) {
+void __stdcall AllocDynamicPath(D2PoolManagerStrc * pMemory, ROOM * pRoom, int32_t nX, int32_t nY, UNIT * pUnit, int32_t bClient) {
     D2DynamicPathStrc* pDynamicPath = D2_NEW_POOL_AT(pMemory, D2DynamicPathStrc, ".\\PATH\\Path.cpp", 0x453);
     memset(pDynamicPath, 0, sizeof(D2DynamicPathStrc));
 
@@ -1991,7 +1991,7 @@ void __stdcall SetDirectionToTarget(D2DynamicPathStrc * pDynamicPath, int32_t nT
 }
 
 // 1.14d mac: 001808e1
-void __stdcall RemoveCollision(D2UnitStrc * pUnit) {
+void __stdcall RemoveCollision(UNIT * pUnit) {
     if (!pUnit->pPath.pStaticPath) {
       return;
     }
@@ -2000,7 +2000,7 @@ void __stdcall RemoveCollision(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 00180905
-void __stdcall SetCorpseCollision(D2UnitStrc * pUnit, int32_t bServer) {
+void __stdcall SetCorpseCollision(UNIT * pUnit, int32_t bServer) {
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
     if (!bServer && UnitGetType(pUnit) == UNIT_MONSTER) {
       RemoveUnitCollision(pUnit, 1);
@@ -2020,7 +2020,7 @@ void __stdcall SetCorpseCollision(D2UnitStrc * pUnit, int32_t bServer) {
 
 // Restores a monster's collision footprint after it was temporarily suppressed (nCollisionFlag==0x8000). Recomputes the effective unit width via GetUnitSizeX/GetInteractSize, then overrides it to 5 for specific large-body monster classes (base IDs 0x26, 0x9D, 0x9E, 0x13F). Removes the old collision cell, updates nUnitWidth, changes the collision type back to COLLIDE_MONSTER, and re-adds the unit. No-ops if bSkip!=0, unit is not a monster, or path is missing.
 // 1.14d mac: 00180a66
-void __stdcall RestoreMonsterCollision(D2UnitStrc * pUnit, int32_t bSkip) {
+void __stdcall RestoreMonsterCollision(UNIT * pUnit, int32_t bSkip) {
     if (bSkip) {
       return;
     }
@@ -2059,7 +2059,7 @@ void __stdcall RestoreMonsterCollision(D2UnitStrc * pUnit, int32_t bSkip) {
 }
 
 // 1.14d mac: 00181315
-void __stdcall AddUnitCollisionThunk(D2UnitStrc * pUnit) {
+void __stdcall AddUnitCollisionThunk(UNIT * pUnit) {
     if (!pUnit) {
       return;
     }

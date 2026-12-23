@@ -46,7 +46,7 @@ struct D2SCmdLinkDeadBodyStrc;
 struct D2SCmdPartyLocUpdateStrc;
 struct D2SCmdWelcomeBackStrc;
 struct D2ServerCmdStrc;
-struct D2UnitStrc;
+struct UNIT;
 typedef int eD2ItemFlag;
 typedef uint32_t eD2UnitStat;
 #ifndef RECON_FPTD_D2NET_CLIENT_D2GStoCLT
@@ -55,7 +55,7 @@ typedef void (__fastcall *D2NET_CLIENT_D2GStoCLT)(char * pBytes);
 #endif
 #ifndef RECON_FPTD_D2NET_CLIENT_D2GStoCLT_Unit
 #define RECON_FPTD_D2NET_CLIENT_D2GStoCLT_Unit
-typedef void (__fastcall *D2NET_CLIENT_D2GStoCLT_Unit)(struct D2UnitStrc * pUnit, char * pBytes);
+typedef void (__fastcall *D2NET_CLIENT_D2GStoCLT_Unit)(struct UNIT * pUnit, char * pBytes);
 #endif
 
 // Data types
@@ -547,7 +547,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdWardenDataStrc {
 struct D2NET_CLIENT_D2GS_ServerToClient {
     /* 0x00 */ void (__fastcall *fpIncomingHandler)(char *);
     /* 0x04 */ int32_t nExpectedSize;
-    /* 0x08 */ void (__fastcall *fpIncomingHandlerUnit)(struct D2UnitStrc *, char *);
+    /* 0x08 */ void (__fastcall *fpIncomingHandlerUnit)(struct UNIT *, char *);
 };
 
 #endif // D2_DEFINED_D2NET_CLIENT_D2GS_ServerToClient
@@ -618,9 +618,9 @@ namespace D2Client::GAME::SCmd {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 void __fastcall ReceiveIgnoreShared(char * pBytes);
 void __fastcall ReceiveIgnoreShared2(char * pBytes);
-void __fastcall SetOrClearBitFlag(struct D2UnitStrc * pUnit, uint32_t dwFlagMask, int32_t bSet);
+void __fastcall SetOrClearBitFlag(struct UNIT * pUnit, uint32_t dwFlagMask, int32_t bSet);
 int32_t __stdcall GetTxtMonStatsSize();
-void __fastcall ClearPlayerTradeFields(struct D2UnitStrc * pUnit);
+void __fastcall ClearPlayerTradeFields(struct UNIT * pUnit);
 int GetSkillsCount();
 // Writes the character save data to disk. Constructs the full .d2s file path from the save directory and character name, validates the save buffer signature (0xaa55aa55), extracts the player status byte from the appropriate offset based on version (offset 0x18 for version <92, 0x24 for version >=92), then writes the entire raw save buffer to the file.
 void __stdcall SaveCharacter();
@@ -641,7 +641,7 @@ void __stdcall SCmdLoadSuccess();
 int __stdcall GetCurrentRoomAct();
 // Returns the act of the level containing pUnit's room; halts (line 1336) when the unit has no room.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-int __fastcall GetUnitAct(struct D2UnitStrc * pUnit);
+int __fastcall GetUnitAct(struct UNIT * pUnit);
 // 0x04 sets ServerLoadingComplete=1 / _gLevelLoadInProgress=0, calls
 // GetActNoFromLevelNumber (result discarded), and clears the player's pending interact / queued skill
 // / target. 0x05 @0045ca30 tears down: frees weather DC6s, reinitialises the memory pools, sets
@@ -657,13 +657,13 @@ void __fastcall SCmdNewObject(struct D2SCmdNewObjectStrc * pBytes);
 void __fastcall SCmdQuestStatus(char * pBytes);
 void __fastcall SCmdRemoveObject(struct D2SCmdRemoveUnitStrc * pBytes);
 void __fastcall SCmdUnitCtrl(char * pBytes);
-void __fastcall SCmdUnitChange(struct D2UnitStrc * pUnit, struct D2SCmdUnitChangeStrc * pBytes);
-void __fastcall SCmdUnitChangeXY(struct D2UnitStrc * pUnit, struct D2SCmdUnitChangeXYStrc * pBytes);
-void __fastcall SCmdUnitChangeID(struct D2UnitStrc * pUnit, struct D2SCmdUnitChangeIDStrc * pBytes);
-void __fastcall SCmdUnitChangeXYPos(struct D2UnitStrc * pUnit, struct D2SCmdUnitChangeXYPosStrc * pBytes);
-void __fastcall SCmdUnitChangeIDPos(struct D2UnitStrc * pUnit, struct D2SCmdUnitChangeIDPosStrc * pBytes);
-void __fastcall SCmdUnitChangeMonsterXYPath(struct D2UnitStrc * pUnit, struct D2SCmdUnitChangeMonsterXYPathStrc * pBytes);
-void __fastcall SCmdUnitChangeMonsterIDPath(struct D2UnitStrc * pUnit, struct D2SCmdUnitChangeMonsterIDPathStrc * pBytes);
+void __fastcall SCmdUnitChange(struct UNIT * pUnit, struct D2SCmdUnitChangeStrc * pBytes);
+void __fastcall SCmdUnitChangeXY(struct UNIT * pUnit, struct D2SCmdUnitChangeXYStrc * pBytes);
+void __fastcall SCmdUnitChangeID(struct UNIT * pUnit, struct D2SCmdUnitChangeIDStrc * pBytes);
+void __fastcall SCmdUnitChangeXYPos(struct UNIT * pUnit, struct D2SCmdUnitChangeXYPosStrc * pBytes);
+void __fastcall SCmdUnitChangeIDPos(struct UNIT * pUnit, struct D2SCmdUnitChangeIDPosStrc * pBytes);
+void __fastcall SCmdUnitChangeMonsterXYPath(struct UNIT * pUnit, struct D2SCmdUnitChangeMonsterXYPathStrc * pBytes);
+void __fastcall SCmdUnitChangeMonsterIDPath(struct UNIT * pUnit, struct D2SCmdUnitChangeMonsterIDPathStrc * pBytes);
 // - This body performs no coordinate and no path work at all. It fills a D2ServerMessageHandleStrc
 //   from pBytes+6 (u16), +8 (u16), +10 (u8), +0xb (u8) and calls
 //   D2Common::Unit::UnitMode::HandleMessage(mode=pBytes[5], pUnit, &msg, 1). Nothing more.
@@ -678,17 +678,17 @@ void __fastcall SCmdUnitChangeMonsterIDPath(struct D2UnitStrc * pUnit, struct D2
 // D2ServerMessageHandleStrc field names and are reused verbatim across the whole 0x67-0x6a family.
 // They are not per-packet analysis. The verb "MonsterSpell" is unsupported - no skill lookup, no
 // cast, no missile.
-void __fastcall SCmdUnitChangeMonsterXYNoPath(struct D2UnitStrc * pUnit, struct D2SCmdUnitChangeMonsterXYNoPathStrc * pBytes);
+void __fastcall SCmdUnitChangeMonsterXYNoPath(struct UNIT * pUnit, struct D2SCmdUnitChangeMonsterXYNoPathStrc * pBytes);
 // Client receiver for S2C packet 0x6A (12 bytes): [opcode:1][npcGUID:u32][animMode:1][targetUnitType:1][targetGUID:u32][extraData:1]. Unpacks into D2ServerMessageHandleStrc and dispatches via HandleMessage to set the NPC's animation mode while targeting a specific entity. Part of NPC update family (0x67-0x6D). Used when monsters perform stationary actions (curse, roar, channel) directed at a target unit. extraData carries HP%, direction, or hit class depending on animMode.
-void __fastcall D2GSReceiveNpcStateToEntity(struct D2UnitStrc * pUnit, char * pBytes);
-void __fastcall SCmdUnitChangeMonsterXYPosition(struct D2UnitStrc * pUnit, struct D2SCmdUnitChangeMonsterXYPositionStrc * pBytes);
-void __fastcall SCmdUnitChangeMonsterIDPosition(struct D2UnitStrc * pUnit, struct D2SCmdUnitChangeMonsterIDPositionStrc * pBytes);
-void __fastcall SCmdUnitChangeMonsterNeutral(struct D2UnitStrc * pUnit, struct D2SCmdUnitChangeMonsterNeutralStrc * pBytes);
-void __fastcall SCmdUnitIgnore(struct D2UnitStrc * pUnit, char * pBytes);
-void __fastcall SCmdUnitIgnore2(struct D2UnitStrc * pUnit, char * pBytes);
-void __fastcall SCmdUnitIgnore3(struct D2UnitStrc * pUnit, char * pBytes);
-void __fastcall SCmdUnitIgnore4(struct D2UnitStrc * pUnit, char * pBytes);
-void __fastcall SCmdUnitIgnore5(struct D2UnitStrc * pUnit, char * pBytes);
+void __fastcall D2GSReceiveNpcStateToEntity(struct UNIT * pUnit, char * pBytes);
+void __fastcall SCmdUnitChangeMonsterXYPosition(struct UNIT * pUnit, struct D2SCmdUnitChangeMonsterXYPositionStrc * pBytes);
+void __fastcall SCmdUnitChangeMonsterIDPosition(struct UNIT * pUnit, struct D2SCmdUnitChangeMonsterIDPositionStrc * pBytes);
+void __fastcall SCmdUnitChangeMonsterNeutral(struct UNIT * pUnit, struct D2SCmdUnitChangeMonsterNeutralStrc * pBytes);
+void __fastcall SCmdUnitIgnore(struct UNIT * pUnit, char * pBytes);
+void __fastcall SCmdUnitIgnore2(struct UNIT * pUnit, char * pBytes);
+void __fastcall SCmdUnitIgnore3(struct UNIT * pUnit, char * pBytes);
+void __fastcall SCmdUnitIgnore4(struct UNIT * pUnit, char * pBytes);
+void __fastcall SCmdUnitIgnore5(struct UNIT * pUnit, char * pBytes);
 // Blizzard packet name SCMD_UNIT_DOOVERLAY. The body reads a ushort at pBytes+6,
 // bounds-checks it against sgptDataTable->nTxtOverlaySize (the Overlay.txt row count), and passes it
 // as the eOverlayId argument of UnitDoOverlay(pUnit, eOverlay, nDuration) @00464e50 - a typed
@@ -704,13 +704,13 @@ void __fastcall SCmdIgnore3(char * pBytes);
 // D2Common::Unit::CUnit::TeleportUnitToPosition(pUnit, nX, nY, byFlag) - a warp to an X/Y.
 // It warps ANY unit type, branching on UNIT_PLAYER vs UNIT_MONSTER for the collision pattern.
 void __fastcall SCmdWarpXY(struct D2SCmdWarpXYStrc * pBytes);
-void __fastcall SCmdUnitPath(struct D2UnitStrc * pUnit, char * pBytes);
+void __fastcall SCmdUnitPath(struct UNIT * pUnit, char * pBytes);
 void __fastcall SCmdUpdate(char * pBytes);
 void __fastcall SCmdInteractionEnable(struct D2SCmdInteractionEnableStrc * pBytes);
 void __fastcall SCmdInteractionStop(struct D2SCmdInteractionStopStrc * pBytes);
 void __fastcall SCmdGameQuestRecord(struct D2SCmdGameQuestRecordStrc * pBytes);
 // Recomputes stat contributions of all items in pUnit's inventory. Snapshots the unit's current left/right skills, iterates every item via GetFirstItem/GetNextItem, and for each carried item whose owner is confirmed, strips and re-applies its stat list via RemoveFromOwnerAndRecalc + SetItemStatActive. Finally re-selects the saved left/right skills to update skill state. Called after inventory changes that may alter active stats.
-void __fastcall RecalcInventoryItemStats(struct D2UnitStrc * pUnit);
+void __fastcall RecalcInventoryItemStats(struct UNIT * pUnit);
 // Server→client handler for stat-update opcodes 0x9E–0xA2 targeting a monster unit. Decodes the stat id (byte 1) and a value (bytes 6+, width varies by opcode: byte/word/dword). Opcodes 0xA1/0xA2 add to the stat (AddUnitStat); others set it (SetUnitStat). If the stat is UNITSTAT_level, also triggers sItemCltRecalcEquippedFromUnit to refresh item-level requirements.
 void __fastcall SCmdUpdateMonsterStat(uint8_t * pBytes);
 void __fastcall SCmdProgressiveSkill(struct D2SCmdProgressiveSkillStrc * pBytes);
@@ -733,8 +733,8 @@ void __fastcall SCmdSetSkill(struct D2SCmdSetSkillStrc * pBytes);
 void __fastcall SCmdSetSpawnerMonster(char * pBytes);
 void __fastcall SCmdItemSkillID(char * pBytes);
 void __fastcall SCmdItemSkillXY(char * pBytes);
-void __fastcall SCmdSkillID(struct D2UnitStrc * pUnit, struct D2SCmdSkillIDStrc * pBytes);
-void __fastcall SCmdSkillXY(struct D2UnitStrc * pUnit, struct D2SCmdSkillXYStrc * pBytes);
+void __fastcall SCmdSkillID(struct UNIT * pUnit, struct D2SCmdSkillIDStrc * pBytes);
+void __fastcall SCmdSkillXY(struct UNIT * pUnit, struct D2SCmdSkillXYStrc * pBytes);
 void __fastcall SCmdChatStart(struct D2SCmdChatStartStrc * pBytes);
 void __fastcall SCmdClearHoverText(struct D2SCmdChatEndStrc * pBytes);
 void __fastcall SCmdEventMessage(char * pBytes);
@@ -824,9 +824,9 @@ void __fastcall SCmdWardenData(struct D2SCmdWardenDataStrc * pBytes);
 // Special decode: 0x18 (HP), 0x95/0x96 (Mana/Stamina)
 void __fastcall D2GSPacketHandleTo0xAF(char * pBytes, uint32_t nSize);
 // @sourcefile .\GAME\SCmd.cpp
-void __fastcall FreeServerCmd(struct D2UnitStrc * pUnit);
+void __fastcall FreeServerCmd(struct UNIT * pUnit);
 // Drains the per-unit incoming packet queue (D2ServerCmdStrc). For each buffered packet: determines its size via GetIncomingPacketSizeFromTableAndVariableSize, validates opcode (≤0xAE), checks the expected size from the dispatch table, asserts the handler pointer is non-null, then calls the handler (NET_D2GS_CLIENT_INCOMING[opcode].fpIncomingHandlerUnit). After all packets are dispatched, zeroes the buffer and resets nUsedBuffersCount.
-void __fastcall ProcessIncomingPacketBuffer(struct D2UnitStrc * pUnit);
+void __fastcall ProcessIncomingPacketBuffer(struct UNIT * pUnit);
 #endif // D2_MODULE_D2Client
 // 9 internal functions (defined in .cpp)
 

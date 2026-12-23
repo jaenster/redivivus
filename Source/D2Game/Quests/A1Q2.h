@@ -18,13 +18,13 @@
 struct D2BitBufferStrc;
 struct D2QuestArgStrc;
 struct D2QuestDataStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct SGAMEDATA;
 
 namespace D2Game::Quests::QUESTS::A1Q2 {
 
 // Function declarations
-void __fastcall ExecuteOnUnitFunc(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+void __fastcall ExecuteOnUnitFunc(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 // A1Q2 (Sisters' Burial Grounds / kill Blood Raven) helper.
@@ -39,9 +39,9 @@ bool __fastcall QuestDataBool(struct D2QuestDataStrc * pQuestData);
 // CannotCompleteQuestInGame -- i.e. push the "done" log entry exactly once.
 // QuestRecord state ids: 0=Completed, 0xf=FinishedInPreviousGame,
 // 0xd=JustCompleted, 0xe=CannotCompleteInGame.
-BOOL __fastcall NotifyQuestStateToPlayer(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall NotifyQuestStateToPlayer(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // A1Q2 Sisters' Burial Grounds per-player iterate callback. Mirrors the global quest nStateFlag into the player's QuestRecord step bits, skipping players who are already Completed or RewardAwaits. nStateFlag==2 -> Step0x02 (quest accepted); nStateFlag==3 with prev==1 -> Step0x03; nStateFlag==3 otherwise -> Step0x04 (Blood Raven dead, return to Kashya). Called by IteratePlayerOrMonsterUnits after state transitions.
-BOOL __fastcall SyncQuestStepToPlayer(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall SyncQuestStepToPlayer(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // A1Q2 quest-state handler slot 2 (Q02_Callback_02): "player talked to Kashya
 // after accepting". Fires only when the target is Kashya (classId 0x96) and the
 // quest-specific bAcceptedQuest flag is set. Advances the quest via
@@ -73,23 +73,23 @@ void __fastcall PlayerLeavesGameCallback(struct D2QuestDataStrc * pQuestData, st
 // QuestRecord -- this is what makes the reward (rogue merc) claimable from Kashya.
 // Looks up Blood Raven via nBloodRavenGUID stashed by Q02_Callback_08.
 // State ids: 0=Completed,1=RewardAwaits,2=JustCompleted.
-BOOL __fastcall SetRewardForNearbyPlayers(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall SetRewardForNearbyPlayers(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // A1Q2 "cannot complete here" setter, iterated over players when Blood Raven
 // dies. For any player who is NOT already Completed and NOT RewardAwaits (i.e.
 // out of range / didn't get credit), sets QUESTSTATE_CannotCompleteQuestInGame and
 // notifies the client (SendQuestStatePacket). These players must re-do the
 // kill in a future game.
 // State ids: 0=Completed,1=RewardAwaits,0xe=CannotCompleteQuestInGame.
-BOOL __fastcall SetCannotCompleteInGame(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall SetCannotCompleteInGame(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // A1Q2 completion-sound trigger, iterated over players. If the player's record
 // has QUESTSTATE_JustCompleted (id 0xd) set this session, plays the quest-done
 // fanfare via InitUpdateEventAttachEventSound(event 0x22).
-BOOL __fastcall PlayCompletionSound(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall PlayCompletionSound(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // A1Q2 party-reward propagation, iterated over players. If the player has
 // QUESTSTATE_JustCompleted (id 0xd) set, runs fpExecuteOnUnitFunction over every
 // member of that player's party (ExecuteFunctionForEveryPartyMember) so partied
 // players also get quest credit for the Blood Raven kill.
-BOOL __fastcall PropagateRewardToParty(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall PropagateRewardToParty(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // A1Q2 BLOOD RAVEN DEATH HANDLER (quest-state slot 8). The central trigger of
 // Sisters' Burial Grounds: fires when Blood Raven (the act-1 boss) is slain.
 // Only runs if the quest is introduced (bIsNotIntroduction).
@@ -116,7 +116,7 @@ void __fastcall ChangedLevelCallback(struct D2QuestDataStrc * pQuestData, struct
 // has been given (status flag != 0) and reward is not yet awaiting, or (b) reward
 // is awaiting (RewardAwaits id 1) -> ready to turn in.
 // State ids: 0=Completed, 1=RewardAwaits.
-bool __fastcall ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct D2UnitStrc * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2UnitStrc * pUnitEx);
+bool __fastcall ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct UNIT * pUnit, struct D2BitBufferStrc * pBitBuffer, struct UNIT * pUnitEx);
 // A1Q2 sequence filter (SequenceFilter). Drives the quest's place in the act
 // chain. If status flag==0 and the quest is introduced, sets status flag to 1
 // (make the quest available). If status flag==5 (fully turned in) or the quest is

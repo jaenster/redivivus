@@ -28,13 +28,13 @@ D2QuestDataStrc * Temple(TestPlayer & tPlayer) {
 
 // A new item of the code dropped at the player's feet, picked up and equipped in the right hand, as
 // the 0x16 / 0x1A handlers would (the starting weapon removed first); null when any step refused it.
-D2UnitStrc * Wield(TestPlayer & tPlayer, uint32_t dwCode) {
-    D2UnitStrc * pOld = D2Common::INVENTORY::Inventory::GetEquipedWeapon(tPlayer.pUnit->pInventory);
+UNIT * Wield(TestPlayer & tPlayer, uint32_t dwCode) {
+    UNIT * pOld = D2Common::INVENTORY::Inventory::GetEquipedWeapon(tPlayer.pUnit->pInventory);
     if (pOld) {
         Q::RemoveQuestItemFromPlayer(tPlayer.pGame, tPlayer.pUnit, D2Common::ITEMS::Items::GetItemsTxtCode(pOld));
     }
     const int32_t nClass = D2Common::DATATBLS::ItemTbls::ItemsConvertItemCodeToItemClassId(dwCode);
-    D2UnitStrc * pItem = D2Game::ITEMS::Items::Drop::CreateFromTemplate(nullptr, nClass, tPlayer.pGame, 0, QUALITY_NORMAL, FALSE,
+    UNIT * pItem = D2Game::ITEMS::Items::Drop::CreateFromTemplate(nullptr, nClass, tPlayer.pGame, 0, QUALITY_NORMAL, FALSE,
                                                                         FALSE, 30, 1, 0x1234, 0x5678);
     if (!pItem) {
         return nullptr;
@@ -76,7 +76,7 @@ TEST_CASE("quests: A3Q5 the orb's second blow makes its guardian launch the orb 
     // BossLaunchOrbAtObject halts without an object 0x182 in the guardian's rooms: one beside it
     ScopedObject tTarget(tPlayer, 0x182, 2, 2);
     REQUIRE(tTarget.Get());
-    D2UnitStrc * pGuardian = quests3::MonsterBeside(tPlayer, MonsterUnitSkeleton1, 3, 3);
+    UNIT * pGuardian = quests3::MonsterBeside(tPlayer, MonsterUnitSkeleton1, 3, 3);
     REQUIRE(pGuardian);
     memset(pBlock, 0, sizeof(*pBlock));
     pBlock->nCompellingOrbGUID = (int32_t)UnitGetId(pGuardian);
@@ -93,7 +93,7 @@ TEST_CASE("quests: A3Q5 the orb's second blow makes its guardian launch the orb 
     CHECK_FALSE(Has(pRecord, QUEST_TheBlackenedTemple, QUESTSTATE_Completed));
     CHECK_FALSE(Holds(tPlayer, kWill));
     // BossLaunchOrbAtObject: an Orbmist missile aimed at the 0x182 object
-    D2UnitStrc * pMist = quests3::AddedOfClass(pGame, tSpawn, UNIT_MISSILE, MISSILE_Orbmist);
+    UNIT * pMist = quests3::AddedOfClass(pGame, tSpawn, UNIT_MISSILE, MISSILE_Orbmist);
     REQUIRE(pMist);
     CHECK((uint32_t)D2Common::Units::Missile::GetTargetX(pMist) == UnitGetId(tTarget.Get()));
     CHECK(UnitGetMode(tOrb.Get()) == 1);
@@ -110,7 +110,7 @@ TEST_CASE("quests: A3Q5 the council kill credits a player in the council member'
     D2QuestDataA3Q5Strc * pBlock = Temple(tPlayer)->pQuestSpecificData.pA3Q5;
     D2BitBufferStrc * pRecord = Record(tPlayer);
     // a council member one tile off: the same room or an adjacent one, both credit
-    D2UnitStrc * pCouncil = quests3::MonsterBeside(tPlayer, MonsterUnitSkeleton1, 1, 1);
+    UNIT * pCouncil = quests3::MonsterBeside(tPlayer, MonsterUnitSkeleton1, 1, 1);
     REQUIRE(pCouncil);
     pBlock->nLastKilledCouncilGUID = (int32_t)UnitGetId(pCouncil);
 

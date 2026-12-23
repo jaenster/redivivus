@@ -119,7 +119,7 @@ int MouseY = 0; D2_GLOBAL_GUARD(MouseY, "D2Client::Cursor::MouseY");
 int MouseX = 0; D2_GLOBAL_GUARD(MouseX, "D2Client::Cursor::MouseX");
 } // namespace D2Client::Cursor
 static int gnCursorType = 0; D2_STATIC_GUARD(gnCursorType, "gnCursorType");
-static D2UnitStrc * pCursorItem = 0; D2_STATIC_GUARD(pCursorItem, "pCursorItem");
+static ::UNIT * pCursorItem = 0; D2_STATIC_GUARD(pCursorItem, "pCursorItem");
 namespace D2Client::Cursor {
 DC6 * pCursorsDC6[7] = {}; D2_GLOBAL_GUARD(pCursorsDC6, "D2Client::Cursor::pCursorsDC6");
 int nCursorDataIndex = 0; D2_GLOBAL_GUARD(nCursorDataIndex, "D2Client::Cursor::nCursorDataIndex");
@@ -235,7 +235,7 @@ void __stdcall UIHandleCursorMouseUp(D2UIMouseMsgStrc * pMsg) {
     pMsg->bHandled = 0;
 }
 
-void __fastcall SetCursorItem(D2UnitStrc * pUnit, int32_t nAnimFrame) {
+void __fastcall SetCursorItem(::UNIT * pUnit, int32_t nAnimFrame) {
     pCursorItem = pUnit;
     nCursorDataIndex = 6;
     gCursorAnimationFrame = nAnimFrame;
@@ -255,7 +255,7 @@ void __fastcall UISetCursorToSpecialIcon(int32_t nAnimFrame, int32_t bAltIcon) {
 }
 
 // 1.14d mac: 0006333f
-void __fastcall ItemSetItemOnHand(D2UnitStrc * pUnit) {
+void __fastcall ItemSetItemOnHand(::UNIT * pUnit) {
     pCursorItem = pUnit;
     nCursorDataIndex = 5;
     if (!pUnit) {
@@ -269,7 +269,7 @@ void __fastcall ItemSetItemOnHand(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 00063395
-D2UnitStrc * __stdcall GetCursorItem() {
+::UNIT * __stdcall GetCursorItem() {
     return pCursorItem;
 }
 
@@ -321,7 +321,7 @@ void __stdcall UIFreeCursor() {
 
 void __stdcall UIAnimateCursorForward() {
     uint32_t sNewSeed;
-    D2UnitStrc* pPlayerUnit_lcl = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayerUnit_lcl = UNIT::Player::GetPlayerUnitUI();
     if (!pPlayerUnit_lcl) {
       return;
     }
@@ -443,7 +443,7 @@ void __stdcall DrawCursor() {
     int nSpriteLoaded;
     D2GfxDataStrc sGfxData;
     int nOutValue;
-    D2UnitStrc* pUnit = pCursorItem;
+    ::UNIT* pUnit = pCursorItem;
     if (!gnCursorInitialized) {
       return;
     }

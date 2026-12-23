@@ -155,7 +155,7 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "ffbe1a06",
@@ -188,7 +188,7 @@
         "BuildSkillShortTooltip"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "bc3b6684",
@@ -404,7 +404,7 @@
       "usedTypes": [
         "D2GfxDataStrc",
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "DC6",
         "GLOBALPALLETE",
         "int32_t",
@@ -577,7 +577,7 @@
       "usedTypes": [
         "D2SkillStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "47880f6b",
@@ -612,7 +612,7 @@
       "usedTypes": [
         "D2SkillStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "a713b39b",
@@ -647,7 +647,7 @@
       "usedTypes": [
         "D2SkillStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "957944d5",
@@ -682,7 +682,7 @@
       "usedTypes": [
         "D2SkillStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "c232201b",
@@ -727,7 +727,7 @@
       "usedTypes": [
         "D2SkillStrc",
         "D2UIMouseMsgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "3e217040",
@@ -792,7 +792,7 @@
       "usedTypes": [
         "D2SkillStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "dd07177e"
@@ -844,7 +844,7 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "bcb913cb",
@@ -874,7 +874,7 @@
         "SelectSkillRight"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t"
       ],
@@ -979,7 +979,7 @@
       "usedTypes": [
         "D2SkillStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "e191458a"
@@ -1064,7 +1064,7 @@
         "D2SkillDescTxt",
         "D2SkillStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "GLOBALPALLETE",
         "int32_t",
         "uint32_t"
@@ -1212,7 +1212,7 @@
         "DrawSkillGrid"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "95329ab1"
@@ -1263,7 +1263,7 @@
         "StatsGetState"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "3f74e476"
     },
@@ -1618,7 +1618,7 @@
         "D2SkillDescTxt",
         "D2SkillsTxt",
         "D2UIMouseMsgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t",
         "uint32_t"
@@ -1669,7 +1669,7 @@
         "D2SkillStrc",
         "D2SkillsTxt",
         "D2UIMouseMsgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t",
         "uint32_t"
@@ -1699,7 +1699,7 @@
         "AmountOfSkillsByClassId"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -1738,7 +1738,7 @@
         "D2SkillDescTxt",
         "D2SkillStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "DC6",
         "GLOBALPALLETE",
         "WCHAR",
@@ -1801,7 +1801,7 @@
       "usedTypes": [
         "D2SkillStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "GLOBALPALLETE",
         "WCHAR",
         "eD2Skills",
@@ -1835,7 +1835,7 @@
       "usedTypes": [
         "D2SkillStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "eD2Skills",
         "int32_t",
@@ -1867,7 +1867,7 @@
         "DrawTabHighlight"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "f91e647a"

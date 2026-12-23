@@ -29,7 +29,7 @@
 
 #ifndef RECON_FPTD_pfnMonUniqueModInit
 #define RECON_FPTD_pfnMonUniqueModInit
-typedef void (__fastcall *pfnMonUniqueModInit)(D2UnitStrc * pUnit, int32_t eModifier, int32_t bApply);
+typedef void (__fastcall *pfnMonUniqueModInit)(::UNIT * pUnit, int32_t eModifier, int32_t bApply);
 #endif
 
 namespace D2Client::UNIT::MonUnique {
@@ -37,12 +37,12 @@ namespace D2Client::UNIT::MonUnique {
 // A unit's monster data, null when it is not a monster.
 // 004ac730 is the out-of-line copy, with no callers; GetMonUModList and the name-seed and boss-id
 // getters and setters expand it.
-D2UnitDataMonsterStrc * __fastcall GetMonsterData(D2UnitStrc * pUnit) {
+D2UnitDataMonsterStrc * __fastcall GetMonsterData(::UNIT * pUnit) {
     return pUnit && UnitGetType(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : nullptr;
 }
 
 // 1.14d mac: 0011c888 D2Client::UNIT::MonUnique::GetMonUModList
-uint8_t * __fastcall GetMonUModList(D2UnitStrc * pUnit) {
+uint8_t * __fastcall GetMonUModList(::UNIT * pUnit) {
     if (!GetMonsterData(pUnit)) {
       return nullptr;
     }
@@ -51,7 +51,7 @@ uint8_t * __fastcall GetMonUModList(D2UnitStrc * pUnit) {
 }
 
 // GetNameSeed as its callers expand it: the monster's name seed, 0 without monster data.
-static inline uint16_t MONUNIQUE_GetNameSeedInline(D2UnitStrc * pUnit) {
+static inline uint16_t MONUNIQUE_GetNameSeedInline(::UNIT * pUnit) {
     if (!GetMonsterData(pUnit)) {
       return 0;
     }
@@ -60,7 +60,7 @@ static inline uint16_t MONUNIQUE_GetNameSeedInline(D2UnitStrc * pUnit) {
 }
 
 // GetBossId as its callers expand it.
-static inline int16_t MONUNIQUE_GetBossIdInline(D2UnitStrc * pUnit) {
+static inline int16_t MONUNIQUE_GetBossIdInline(::UNIT * pUnit) {
     if (!GetMonsterData(pUnit)) {
       return 0;
     }
@@ -68,7 +68,7 @@ static inline int16_t MONUNIQUE_GetBossIdInline(D2UnitStrc * pUnit) {
     return pUnit->pUnitData.pUnitDataMonster->nBossNo;
 }
 
-uint16_t __fastcall GetNameSeed(D2UnitStrc * pUnit) {
+uint16_t __fastcall GetNameSeed(::UNIT * pUnit) {
     if (!GetMonsterData(pUnit)) {
       return 0;
     }
@@ -77,7 +77,7 @@ uint16_t __fastcall GetNameSeed(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0011c8a7
-void __fastcall SetNameSeed(D2UnitStrc * pUnit, uint16_t nNameSeed) {
+void __fastcall SetNameSeed(::UNIT * pUnit, uint16_t nNameSeed) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
       return;
     }
@@ -86,7 +86,7 @@ void __fastcall SetNameSeed(D2UnitStrc * pUnit, uint16_t nNameSeed) {
 }
 
 // 1.14d mac: 0011c8c7
-void __fastcall SetBossId(D2UnitStrc * pUnit, int16_t nBossId) {
+void __fastcall SetBossId(::UNIT * pUnit, int16_t nBossId) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
       return;
     }
@@ -95,7 +95,7 @@ void __fastcall SetBossId(D2UnitStrc * pUnit, int16_t nBossId) {
 }
 
 // 1.14d mac: 0011c8e7
-int16_t __fastcall GetBossId(D2UnitStrc * pUnit) {
+int16_t __fastcall GetBossId(::UNIT * pUnit) {
     if (!GetMonsterData(pUnit)) {
       return 0;
     }
@@ -105,7 +105,7 @@ int16_t __fastcall GetBossId(D2UnitStrc * pUnit) {
 
 // Registers: pUnit in ECX; nTypeFlagMask in DX is tested against the monster's type flags (callers pass 2, 8, 0x80).
 // 1.14d mac: 0011c908
-BOOL __fastcall CheckMonTypeForMonster(D2UnitStrc * pUnit, uint16_t nTypeFlagMask) {
+BOOL __fastcall CheckMonTypeForMonster(::UNIT * pUnit, uint16_t nTypeFlagMask) {
     if (!GetMonsterData(pUnit)) {
       return 0;
     }
@@ -114,7 +114,7 @@ BOOL __fastcall CheckMonTypeForMonster(D2UnitStrc * pUnit, uint16_t nTypeFlagMas
 }
 
 // 1.14d mac: 0011c930
-void __fastcall SetUnsetMonsterType(D2UnitStrc * pUnit, uint16_t eMonsterType, BOOL bSetUnset) {
+void __fastcall SetUnsetMonsterType(::UNIT * pUnit, uint16_t eMonsterType, BOOL bSetUnset) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER)) {
       return;
     }
@@ -132,7 +132,7 @@ void __fastcall SetUnsetMonsterType(D2UnitStrc * pUnit, uint16_t eMonsterType, B
 }
 
 // 1.14d mac: 0011c95f
-void __fastcall MonsterSetUniqueMonsterFlag0x100(D2UnitStrc * pUnit, int32_t bApply) {
+void __fastcall MonsterSetUniqueMonsterFlag0x100(::UNIT * pUnit, int32_t bApply) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER)) {
       return;
     }
@@ -150,7 +150,7 @@ void __fastcall MonsterSetUniqueMonsterFlag0x100(D2UnitStrc * pUnit, int32_t bAp
 }
 
 // Generates and assigns the display name of a unique/champion/super-unique monster. When bApply is set: for hardcoded super-uniques (monster type bit 2) uses the superuniques.txt Name string; for champions builds 'modifier title + base monster name' from the champion-title table (nModifier selects which title); otherwise reseeds the unit RNG and either returns a hardcoded localized name for special monster classIds (big switch on nClassId, e.g. Diablo/Baal bosses), or composes a random prefix/suffix (and ~50% appellation) via GetRandomUniquePrefix2/Suffix/Appelation. Final name set via SetSuperUniqueName. No-op when bApply is 0.
-void __fastcall DefineSuperMonster(D2UnitStrc * pUnit, int32_t eModifier, int32_t bApply) {
+void __fastcall DefineSuperMonster(::UNIT * pUnit, int32_t eModifier, int32_t bApply) {
     // Static local variables (originally global data)
     static uint32_t gaChampionModifierTitles[10] = {
     0x10,
@@ -265,7 +265,7 @@ void __fastcall DefineSuperMonster(D2UnitStrc * pUnit, int32_t eModifier, int32_
 
 // Applies the Bish/Bosh unique-monster modifier: frees any existing light map on pUnit, then allocates a new colored light (radius 7, alpha 0xFF). If the monster has the spectral-hit quest flag set (byte6 bit 2 of quest record), derives RGB from the unit seed; otherwise reads RGB from MonStats2 txt. Stores the new light map and updates the unit's light radius. No-op if bApply == 0.
 // 1.14d mac: 0011cdf0
-void __fastcall ApplyModifierBishbosh(D2UnitStrc * pUnit, int32_t eModifier, int32_t bApply) {
+void __fastcall ApplyModifierBishbosh(::UNIT * pUnit, int32_t eModifier, int32_t bApply) {
     D2LightMapStrc* pLightMap;
     int nClassId;
     uint64_t uSeedStep1;
@@ -309,7 +309,7 @@ namespace D2Client {
 using ::D2Common::Units::GetTypeInline;
 
 // 1.14d mac: 0011d318
-void __fastcall MonUniqueCltClearMonsterOverride(D2UnitStrc * pUnit, int32_t eModifier, int32_t bApply) {
+void __fastcall MonUniqueCltClearMonsterOverride(::UNIT * pUnit, int32_t eModifier, int32_t bApply) {
     if (!(GetTypeInline(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
       return;
     }
@@ -322,7 +322,7 @@ void __fastcall MonUniqueCltClearMonsterOverride(D2UnitStrc * pUnit, int32_t eMo
 namespace D2Client::UNIT::MonUnique {
 
 // 1.14d mac: 0011d337
-void __fastcall ApplyModifierBloodRaven(D2UnitStrc * pUnit, int32_t eModifier, int32_t bApply) {
+void __fastcall ApplyModifierBloodRaven(::UNIT * pUnit, int32_t eModifier, int32_t bApply) {
     if (!bApply) {
       return;
     }
@@ -333,7 +333,7 @@ void __fastcall ApplyModifierBloodRaven(D2UnitStrc * pUnit, int32_t eModifier, i
 
 // Applies a unique/champion monster resistance modifier to a unit (eModifier = the monster modifier/affix id). For mod 0x1c (stone skin) also doubles armorclass. Reads the unit's current fire/light/cold/poison/magic/damage resists and counts how many are already >=100 (maxed); if 2+ are maxed it skips additive mods (prevents over-stacking). mod 8 = +40 cold/fire/light (cold-resistant style), mod 0x1b = +20 to those, mods 9/0x12/0x11/0x17 = +75 single elemental resist, 0x19 = +20 magic resist, 0x1c = +50 damage resist. Does nothing unless bApply is non-zero. Mutates unit stats via SetUnitStat and returns nothing. __fastcall: pUnit in ECX, eModifier in EDX, bApply on the stack.
 // 1.14d mac: 0011cf31
-void __fastcall SetResistances(D2UnitStrc * pUnit, int32_t eModifier, int32_t bApply) {
+void __fastcall SetResistances(::UNIT * pUnit, int32_t eModifier, int32_t bApply) {
     if (!bApply) {
       return;
     }
@@ -456,7 +456,7 @@ void __fastcall SetResistances(D2UnitStrc * pUnit, int32_t eModifier, int32_t bA
 
 // codegen-chosen: the monster-data and type-flag reads are forced inline and take the unit type through a
 // local that starts at NUM_UNITTYPE, as the original expands them
-static D2_FORCEINLINE int MONUNIQUE_GetUnitTypeOrCount(D2UnitStrc * pUnit) {
+static D2_FORCEINLINE int MONUNIQUE_GetUnitTypeOrCount(::UNIT * pUnit) {
     int nType = NUM_UNITTYPE;
     if (pUnit) {
       nType = UnitGetType(pUnit);
@@ -464,11 +464,11 @@ static D2_FORCEINLINE int MONUNIQUE_GetUnitTypeOrCount(D2UnitStrc * pUnit) {
     return nType;
 }
 
-static D2_FORCEINLINE D2UnitDataMonsterStrc * MONUNIQUE_GetMonsterDataOfType(D2UnitStrc * pUnit) {
+static D2_FORCEINLINE D2UnitDataMonsterStrc * MONUNIQUE_GetMonsterDataOfType(::UNIT * pUnit) {
     return MONUNIQUE_GetUnitTypeOrCount(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : nullptr;
 }
 
-static D2_FORCEINLINE uint32_t MONUNIQUE_TestMonTypeFlag(D2UnitStrc * pUnit, uint8_t nFlag) {
+static D2_FORCEINLINE uint32_t MONUNIQUE_TestMonTypeFlag(::UNIT * pUnit, uint8_t nFlag) {
     D2UnitDataMonsterStrc* pMonData = MONUNIQUE_GetMonsterDataOfType(pUnit);
     if (!pMonData) {
       return 0;
@@ -481,7 +481,7 @@ static D2_FORCEINLINE uint32_t MONUNIQUE_TestMonTypeFlag(D2UnitStrc * pUnit, uin
 
 // Dispatches unique/champion modifier init callbacks for a monster unit. Iterates gapMonUniqueModInitFuncs for all active global modifiers, then iterates the unit's MonUModList (up to 9 entries) calling the corresponding init function with the champion flag. Guards: pUnit must be non-null, UNIT_MONSTER, have valid pUnitDataMonster with a non-empty MonUModList.
 // 1.14d mac: 0011c994
-void __fastcall ApplyModifierEffects(D2UnitStrc * pUnit) {
+void __fastcall ApplyModifierEffects(::UNIT * pUnit) {
     // Static local variables (originally global data)
     static int gaMonUniqueBaseModIds[4] = { 0x1, 0x2, 0x3, 0x4 }; D2_STATIC_GUARD(gaMonUniqueBaseModIds, "D2Client::UNIT::MonUnique::ApplyModifierEffects::gaMonUniqueBaseModIds");
     static pfnMonUniqueModInit gapMonUniqueModInitFuncs[44] = {
@@ -565,7 +565,7 @@ void __fastcall ApplyModifierEffects(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0011e35b
-void __fastcall MakeFireExposionAttack(D2UnitStrc * pUnit, int32_t nUMod, int32_t bApply) {
+void __fastcall MakeFireExposionAttack(::UNIT * pUnit, int32_t nUMod, int32_t bApply) {
     int nFrameCount;
     if (!bApply) {
       return;
@@ -588,7 +588,7 @@ void __fastcall MakeFireExposionAttack(D2UnitStrc * pUnit, int32_t nUMod, int32_
 }
 
 // 1.14d mac: 0011d829
-void __fastcall MakeMonsterCorpseExplodeAttack(D2UnitStrc * pUnit, int32_t nUMod, int32_t bApply) {
+void __fastcall MakeMonsterCorpseExplodeAttack(::UNIT * pUnit, int32_t nUMod, int32_t bApply) {
     int nFrameCount;
     int nCurFrame;
     if (!bApply) {
@@ -627,7 +627,7 @@ void __fastcall MakeMonsterCorpseExplodeAttack(D2UnitStrc * pUnit, int32_t nUMod
 namespace D2Client {
 
 // 1.14d mac: 0011df22
-void __fastcall MonUniqueDispatchDeathEffect(D2UnitStrc * pUnit, int32_t nUMod, int32_t bIsChampion) {
+void __fastcall MonUniqueDispatchDeathEffect(::UNIT * pUnit, int32_t nUMod, int32_t bIsChampion) {
     /* @data MONUNIQUE_DispatchDeathEffect_body
                          @wasnamed MonUniqueDispatchDeathEffect
                          @evidence A stray label two bytes inside the function
@@ -713,7 +713,7 @@ void __fastcall MonUniqueDispatchDeathEffect(D2UnitStrc * pUnit, int32_t nUMod, 
 namespace D2Client::UNIT::MonUnique {
 
 // 1.14d mac: 0011dabf
-void __fastcall SpawnDeathMissile(D2UnitStrc * pUnit, int32_t eModifier, int32_t bApply) {
+void __fastcall SpawnDeathMissile(::UNIT * pUnit, int32_t eModifier, int32_t bApply) {
     int32_t nVelocity;
     int32_t nTotalFrames;
     eD2Skills eSkill;
@@ -745,7 +745,7 @@ void __fastcall SpawnDeathMissile(D2UnitStrc * pUnit, int32_t eModifier, int32_t
 }
 
 // 1.14d mac: 0011dc9a
-void __fastcall DurielDeathAndSpawn(D2UnitStrc * pUnit, int32_t nUMod, int32_t nUnused) {
+void __fastcall DurielDeathAndSpawn(::UNIT * pUnit, int32_t nUMod, int32_t nUnused) {
     int nCurrentFrame;
     uint32_t sNewSeed;
     if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER)) {
@@ -779,7 +779,7 @@ void __fastcall DurielDeathAndSpawn(D2UnitStrc * pUnit, int32_t nUMod, int32_t n
 
 // Fires a ring of 4 directional missiles (N/S/E/W, 2 copies each = 8 total) from a unique monster. Skips MISSILE_Lightunique unless the monster has the 0x100 unique-type flag. For each of 4 cardinal directions, places sSkillArg.nUnitX/Y at unitPos + direction offset and calls MakeMissile twice (pMissileEx index 0 and 1). Uses SetMissilePathLinear for all except MISSILE_Queenpoisoncloud. nToHit defaults to 1 if passed as 0.
 // 1.14d mac: 0011e7c9
-static void __stdcall sSpawnDirectionalMissiles(D2UnitStrc * pUnit, eMissilesId eMissileId, int32_t nToHit) {
+static void __stdcall sSpawnDirectionalMissiles(::UNIT * pUnit, eMissilesId eMissileId, int32_t nToHit) {
     int nPosX;
     int nPosY;
     D2SkillArgStrc sSkillArg;
@@ -828,8 +828,8 @@ static void __stdcall sSpawnDirectionalMissiles(D2UnitStrc * pUnit, eMissilesId 
 }
 
 // 1.14d mac: 0011de0f
-void __fastcall ApplyModifierGriswold(D2UnitStrc * pUnit, int32_t nUMod, int32_t bIsChampion) {
-    D2UnitStrc* nFrameCount;
+void __fastcall ApplyModifierGriswold(::UNIT * pUnit, int32_t nUMod, int32_t bIsChampion) {
+    ::UNIT* nFrameCount;
     if (!bIsChampion) {
       return;
     }
@@ -844,7 +844,7 @@ void __fastcall ApplyModifierGriswold(D2UnitStrc * pUnit, int32_t nUMod, int32_t
 }
 
 // 1.14d mac: 0011de76
-void __fastcall ApplyModifierTheSmith(D2UnitStrc * pUnit, int32_t nUMod, int32_t bIsChampion) {
+void __fastcall ApplyModifierTheSmith(::UNIT * pUnit, int32_t nUMod, int32_t bIsChampion) {
     if (!(bIsChampion && (!pUnit || UnitGetMode(pUnit) != eD2PlayerAnimMode_ns::Run))) {
       return;
     }
@@ -854,7 +854,7 @@ void __fastcall ApplyModifierTheSmith(D2UnitStrc * pUnit, int32_t nUMod, int32_t
 }
 
 // 1.14d mac: 0011debf
-void __fastcall SpawnBugLightning(D2UnitStrc * pUnit, int32_t nUMod, int32_t nUnused) {
+void __fastcall SpawnBugLightning(::UNIT * pUnit, int32_t nUMod, int32_t nUnused) {
     int nFrameCount;
     int nCurFrame;
     D2Common::Units::GetShiftedFrameMetrics(pUnit, &nCurFrame, &nFrameCount);
@@ -868,7 +868,7 @@ void __fastcall SpawnBugLightning(D2UnitStrc * pUnit, int32_t nUMod, int32_t nUn
 
 // Nihlathak unique-modifier callback invoked when a missile he owns hits. When bIsChampion is non-zero and the unit is a missile whose txt has no MULTISHOT-owner flag, fires two flanking sub-missiles offset ±1 tile orthogonally from the original target direction using MakeMissile. Temporarily sets MONTYPE bit 0x80 on the owner monster to suppress recursion, then clears it.
 // 1.14d mac: 0011e0b9
-void __fastcall ApplyModifierNihlathak(D2UnitStrc * pUnit, int32_t nUMod, int32_t bIsChampion) {
+void __fastcall ApplyModifierNihlathak(::UNIT * pUnit, int32_t nUMod, int32_t bIsChampion) {
     uint32_t nMissileTargetY;
     D2SeedStrc sSeed;
     uint32_t nMissileTargetX;
@@ -879,8 +879,8 @@ void __fastcall ApplyModifierNihlathak(D2UnitStrc * pUnit, int32_t nUMod, int32_
 
     eMissilesId eMissileClass = UnitGetClass(pUnit);
     eMissilesId eMissileId = eMissileClass;
-    D2UnitStrc* pMissileSelf = pUnit;
-    D2UnitStrc* pOwnerUnit = CUnit::MissileGetOwnerUnit(pUnit);
+    ::UNIT* pMissileSelf = pUnit;
+    ::UNIT* pOwnerUnit = CUnit::MissileGetOwnerUnit(pUnit);
     D2MissilesTxt* pMissilesTxt;
     if (!(pOwnerUnit && (pMissilesTxt = (int)eMissileClass >= 0 && (int)eMissileClass < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + eMissileClass : nullptr) && !(pMissilesTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4]))) {
       return;
@@ -892,7 +892,7 @@ void __fastcall ApplyModifierNihlathak(D2UnitStrc * pUnit, int32_t nUMod, int32_
     }
 
     D2DynamicPathStrc* pMissilePath = pUnit->pPath.pDynamicPath;
-    D2UnitStrc* pTargetUnit = CUnit::GetConfirmedTargetUnit(pOwnerUnit);
+    ::UNIT* pTargetUnit = CUnit::GetConfirmedTargetUnit(pOwnerUnit);
     if (!pTargetUnit) {
       nMissileTargetX = D2Common::PATH::DynamicPath::GetXSP1(pMissilePath);
       nMissileTargetY = D2Common::PATH::DynamicPath::GetYSP1(pMissilePath);
@@ -940,7 +940,7 @@ void __fastcall ApplyModifierNihlathak(D2UnitStrc * pUnit, int32_t nUMod, int32_
 }
 
 // 1.14d mac: 0011e503
-void __fastcall SpawnExplodingArrowDeath(D2UnitStrc * pUnit, int32_t nUMod, uint32_t nUnused) {
+void __fastcall SpawnExplodingArrowDeath(::UNIT * pUnit, int32_t nUMod, uint32_t nUnused) {
     int nPosY;
     int32_t nPosX;
     int nTotalFrames;
@@ -973,7 +973,7 @@ void __fastcall SpawnExplodingArrowDeath(D2UnitStrc * pUnit, int32_t nUMod, uint
 
 // Per-frame callback for suicide-exploder monsters (e.g. Flesh Beast). Fires only at Death animation frame 4. Reads the monster's treasure class index (difficulty-adjusted) to decide the explosion type: index 1 spawns MISSILE_Suicidefireexplode, index>=2 spawns MISSILE_Suicideiceexplode. Always spawns MISSILE_Suicidecorpseexplode at the unit's position as the secondary corpse-burst effect.
 // 1.14d mac: 0011e5bd
-void __fastcall SpawnSuicideExplosion(D2UnitStrc * pUnit, int32_t nUMod, uint32_t nUnused) {
+void __fastcall SpawnSuicideExplosion(::UNIT * pUnit, int32_t nUMod, uint32_t nUnused) {
     int32_t nPosY;
     eMissilesId eMissileId;
     D2MonStatsTxt* pMonStatsTxt;
@@ -1036,7 +1036,7 @@ void __fastcall SpawnSuicideExplosion(D2UnitStrc * pUnit, int32_t nUMod, uint32_
 }
 
 // 1.14d mac: 0011d3a5
-void __fastcall PregnantCorpseBurst(D2UnitStrc * pUnit) {
+void __fastcall PregnantCorpseBurst(::UNIT * pUnit) {
     int nPosX;
     int nPosY;
     eD2UnitType eUnitType = UnitGetType(pUnit);
@@ -1068,7 +1068,7 @@ namespace D2Client::UNIT::Monster {
 
 // Iterates the monster's MonUModList (up to 9 modifiers) and calls, for each slot, the function pointer at gapMonUniqueModDispatchTable[modIdx*5 + nIndex], passing bIsChampion. nIndex selects the lifecycle phase (e.g. apply, remove). Skips null entries. Guards: unit must be a monster with valid pMonData and a non-null mod list.
 // 1.14d mac: 0011d4a5
-void __stdcall MonUniqueDispatchModifierByIndex(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t nIndex) {
+void __stdcall MonUniqueDispatchModifierByIndex(::UNIT * pUnit, ::UNIT * pUnit2, int32_t nIndex) {
     // Static local variables (originally global data)
     static fnMonUniqueModCallback gapMonUniqueModDispatchTable[216] = {
     nullptr,
@@ -1315,27 +1315,27 @@ void __stdcall MonUniqueDispatchModifierByIndex(D2UnitStrc * pUnit, D2UnitStrc *
 }
 
 // 1.14d mac: 0011d489
-void __fastcall MonUniqueDispatchModIdle(D2UnitStrc * pUnit) {
+void __fastcall MonUniqueDispatchModIdle(::UNIT * pUnit) {
     MonUniqueDispatchModifierByIndex(pUnit, nullptr, 0);
 }
 
 // 1.14d mac: 0011d572
-void __fastcall MonUniqueDispatchModWalk(D2UnitStrc * pUnit) {
+void __fastcall MonUniqueDispatchModWalk(::UNIT * pUnit) {
     MonUniqueDispatchModifierByIndex(pUnit, nullptr, 1);
 }
 
 // 1.14d mac: 0011d58e
-void __fastcall MonUniqueDispatchModGetHit(D2UnitStrc * pUnit) {
+void __fastcall MonUniqueDispatchModGetHit(::UNIT * pUnit) {
     MonUniqueDispatchModifierByIndex(pUnit, nullptr, 2);
 }
 
 // 1.14d mac: 0011d5aa
-void __fastcall MonUniqueDispatchModDeath(D2UnitStrc * pUnit) {
+void __fastcall MonUniqueDispatchModDeath(::UNIT * pUnit) {
     MonUniqueDispatchModifierByIndex(pUnit, nullptr, 3);
 }
 
 // 1.14d mac: 0011d5c6
-void __fastcall MonUniqueDispatchModAttack(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
+void __fastcall MonUniqueDispatchModAttack(::UNIT * pUnit, ::UNIT * pUnit2) {
     if (!(pUnit && pUnit2 && UnitGetType(pUnit) == UNIT_MONSTER)) {
       return;
     }
@@ -1345,7 +1345,7 @@ void __fastcall MonUniqueDispatchModAttack(D2UnitStrc * pUnit, D2UnitStrc * pUni
 
 // Builds the localized display name string (into wszText) for a unique/champion monster by concatenating its rolled affix string-table entries (mods stored in the monster's UnitData pWaypoint array) plus an optional title/suffix string id. Minions get a simpler "<suffix> minion of <owner>" form (string ids 0xf9b/0xc95). For regular uniques it sets font 6, appends the suffix then each modifier's localized word (separated by gnMonsterUniqueNameBuffer), bounded by nPrefixId-1 max characters and a ~0x1e0-pixel width budget measured via DrawText0, then restores the prior font. No-op for non-monsters or monsters without unit data; class ids 0x2c0-0x2c5 skip the modifier loop.
 // 1.14d mac: 0011d5f0
-void __fastcall BuildUniqueName(D2UnitStrc * pUnit, uint16_t * wszText, int32_t nPrefixId, uint16_t nSuffixId) {
+void __fastcall BuildUniqueName(::UNIT * pUnit, uint16_t * wszText, int32_t nPrefixId, uint16_t nSuffixId) {
     // Static local variables (originally global data)
     static uint16_t gwMonsterSoundTableSize[44] = {
     0x0,
@@ -1476,7 +1476,7 @@ void __fastcall BuildUniqueName(D2UnitStrc * pUnit, uint16_t * wszText, int32_t 
 
 namespace D2Client::UNIT::MonUnique {
 
-void __fastcall SetNameSeed2(D2UnitStrc * pUnit, uint16_t nNameSeed) {
+void __fastcall SetNameSeed2(::UNIT * pUnit, uint16_t nNameSeed) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
       return;
     }

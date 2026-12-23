@@ -661,7 +661,7 @@
       ],
       "usedTypes": [
         "D2NpcGreetingSoundsStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "b97755a5",
@@ -692,7 +692,7 @@
       ],
       "usedTypes": [
         "D2NpcGreetingSoundsStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],

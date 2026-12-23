@@ -17,7 +17,7 @@
 // Forward declarations
 struct D2ClientSoundChannelStrc;
 struct D2SoundChannelStrc;
-struct D2UnitStrc;
+struct UNIT;
 
 // Data types
 #ifndef D2_DEFINED_D2NpcGreetingSoundsStrc
@@ -164,7 +164,7 @@ void __stdcall ShutdownAudioThunk();
 struct D2ClientSoundChannelStrc * __fastcall PlaySoundWithPanning(struct D2SoundChannelStrc * pMemory);
 // Returns a greeting sound id from pUnit's class-id greeting set, or 0 when the class has none. nMode 2 returns nReturnSoundId directly; otherwise picks nGreetingSoundId, or nInactiveSoundId 1 in 2 when nMode is 0, or the time-of-day id (+0/+1/+2 by DrlgEnvGetCycleIndexFromAct), retrying up to 20 times to avoid repeating nLastSoundId, and records the pick.
 // Provenance: 1.14d asm 004e0590; callers pass nMode 1 (004b510e greeting, 004cc04d mercenary) or the greeting mode (004b691b).
-int32_t __fastcall SelectNpcGreetingSound(struct D2UnitStrc * pUnit, int32_t nMode);
+int32_t __fastcall SelectNpcGreetingSound(struct UNIT * pUnit, int32_t nMode);
 BOOL __stdcall GetDialogDataInitialized();
 #endif // D2_MODULE_D2Client
 // 3 internal functions (defined in .cpp)

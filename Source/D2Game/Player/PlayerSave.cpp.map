@@ -23,7 +23,7 @@
       ],
       "usedTypes": [
         "D2ItemGenContextStrc",
-        "D2UnitStrc",
+        "UNIT",
         "D2UnknownItemRelatedStruct",
         "SGAMEDATA"
       ],
@@ -67,8 +67,8 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "D2UnknownItemRelatedStruct",
         "SGAMEDATA",
         "int32_t",
@@ -123,8 +123,8 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "SGAMEDATA",
         "eD2BodyLoc",
         "eD2ItemAnimMode",
@@ -182,8 +182,8 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "D2UnknownItemRelatedStruct",
         "SGAMEDATA",
         "eD2BodyLoc",
@@ -244,7 +244,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2BodyLoc",
         "eD2ItemAnimMode",
@@ -291,7 +291,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -350,7 +350,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint16_t"
       ],
       "dh": "f251984c",
@@ -388,7 +388,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2BodyLoc",
         "int16_t",
@@ -448,7 +448,7 @@
         "SaveSerializeInventoryItems"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -508,7 +508,7 @@
       ],
       "usedTypes": [
         "D2CorpseStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2UnitType",
         "int32_t",
@@ -555,7 +555,7 @@
       ],
       "usedTypes": [
         "D2SaveFileHeaderStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -710,7 +710,7 @@
       ],
       "usedTypes": [
         "D2SaveFileHeaderStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t",
@@ -774,7 +774,7 @@
         "LogFileWriteStringToFile"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "FILE",
         "SGAMEDATA",
         "uint32_t",
@@ -830,7 +830,7 @@
       "usedTypes": [
         "D2ClientStrc",
         "D2SaveFileHeaderStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t",
@@ -880,7 +880,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2UnitType",
         "uint32_t"
@@ -928,7 +928,7 @@
       "usedTypes": [
         "D2ClientStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "df8c38f6",
@@ -977,8 +977,8 @@
         "D2ClientStrc",
         "D2SkillStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "SGAMEDATA",
         "uint32_t",
         "uint8_t"
@@ -1032,8 +1032,8 @@
       "usedTypes": [
         "D2ClientStrc",
         "D2OldSaveHeaderStrc",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "SGAMEDATA",
         "eD2ArenaFlags",
         "uint16_t",
@@ -1106,7 +1106,7 @@
       "usedTypes": [
         "D2SaveFileQuestsStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "char[96]",
         "uint32_t"
       ],
@@ -1149,7 +1149,7 @@
         "D2SaveFileWaypointsStrc",
         "D2SaveWaypointListStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "D2WaypointStrc *",
         "int16_t",
         "uint32_t"
@@ -1193,7 +1193,7 @@
       "usedTypes": [
         "D2SaveFileNpcStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t",
         "uint8_t[8]"
       ],
@@ -1247,7 +1247,7 @@
         "GetMaxStaminaFromUnit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2UnitStat",
         "int32_t",
@@ -1297,7 +1297,7 @@
         "SetSkill"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "uint8_t"
       ],
@@ -1338,7 +1338,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t",
@@ -1438,7 +1438,7 @@
       "usedTypes": [
         "D2GfxDataStrc",
         "D2ItemDupeCacheEntryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint16_t",
@@ -1502,7 +1502,7 @@
       "usedTypes": [
         "D2RuneTableStrc",
         "D2UnitDataItemDetailsStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2ItemFlag",
         "int32_t",
@@ -1557,7 +1557,7 @@
         "PlrSaveLoadItemListFromStream"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -1620,7 +1620,7 @@
         "SendCorpseAssignSender"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "_oldSaveGameLoadingPart7_part1_Slotm",
         "int32_t",
@@ -1670,7 +1670,7 @@
         "sOldSaveGameLoadingPart7Part1"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint16_t",
@@ -1836,7 +1836,7 @@
       "usedTypes": [
         "D2HirelingTxt",
         "D2PetDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t",
@@ -1890,7 +1890,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "uint32_t",
         "uint8_t"
@@ -1955,8 +1955,8 @@
         "ROOM",
         "D2SaveFileHeaderStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "SGAMEDATA",
         "eD2Skills",
         "int32_t",
@@ -2018,7 +2018,7 @@
         "D2ClientStrc",
         "ROOM",
         "D2SaveFileHeaderStrc",
-        "D2UnitStrc *",
+        "UNIT *",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -2082,8 +2082,8 @@
       "usedTypes": [
         "D2ClientStrc",
         "ROOM",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "FILE",
         "SGAMEDATA",
         "int32_t",
@@ -2140,8 +2140,8 @@
       "usedTypes": [
         "D2ClientStrc",
         "ROOM",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -2204,7 +2204,7 @@
         "D2ClientStrc",
         "ROOM",
         "D2SaveFileHeaderStrc",
-        "D2UnitStrc *",
+        "UNIT *",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -2256,7 +2256,7 @@
       "usedTypes": [
         "D2ClientStrc",
         "ROOM",
-        "D2UnitStrc *",
+        "UNIT *",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -2311,7 +2311,7 @@
         "SaveGameAllGameTypes"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "2d270040",

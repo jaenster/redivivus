@@ -61,7 +61,7 @@ void __stdcall DrawTradePrompt() {
       }
     }
 
-    D2UnitStrc* pPlayer;
+    ::UNIT* pPlayer;
     pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (pPlayer) {
       ROOM* pCurrentRoom;
@@ -295,7 +295,7 @@ void __fastcall SCmdTradeRequest(uint8_t * pBytes) {
         return;
 
       case 10: {
-        D2UnitStrc* pUnit = UNIT::CUnit::UnitGetFromId(gnTradeGoldUpdateBuffer, UNIT_PLAYER);
+        ::UNIT* pUnit = UNIT::CUnit::UnitGetFromId(gnTradeGoldUpdateBuffer, UNIT_PLAYER);
         if (pUnit) {
           UNIT::UnitSnd::PlayPlayerSound(pUnit, 0x17);
         }

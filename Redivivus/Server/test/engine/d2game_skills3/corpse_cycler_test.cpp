@@ -36,7 +36,7 @@ void RunCycler(const CyclerCase & c, const char * szName) {
     FieldPlayer tDruid(5, szName);
     REQUIRE(tDruid.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pDruid = tDruid.Unit();
+    UNIT * pDruid = tDruid.Unit();
     ::SGAMEDATA * pGame = Game();
     const std::vector<bool> aBefore = States(pDruid);
     const int nVine = MonsterWithSkill(c.nCyclerSkill);
@@ -46,14 +46,14 @@ void RunCycler(const CyclerCase & c, const char * szName) {
     Aim(pDruid, nullptr, X(pDruid) + 2, Y(pDruid) + 2);
     const CastReport r = Cast(pDruid, nSummon, 3);
     REQUIRE(CountClass(r.aMonsters, nVine) == 1);
-    D2UnitStrc * pVine = nullptr;
+    UNIT * pVine = nullptr;
     for (const auto & k : r.aMonsters) {
         if (k.first == nVine) {
             pVine = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, k.second);
         }
     }
     REQUIRE(pVine != nullptr);
-    D2UnitStrc * pCorpse = SpawnCorpse(pDruid, pDruid, 0, 3, 0);
+    UNIT * pCorpse = SpawnCorpse(pDruid, pDruid, 0, 3, 0);
     REQUIRE(pCorpse != nullptr);
     REQUIRE_FALSE(HasState(pCorpse, STATE_corpse_noselect));
 
@@ -82,8 +82,8 @@ void RunCycler(const CyclerCase & c, const char * szName) {
     const d2game_skills::UnitSet tBefore = d2game_units::AllUnits();
     CHECK(D2Game::SKILLS::SkillEMonst::SrvStFuncCorpseCycler(pGame, pVine, (eD2Skills)c.nCyclerSkill, nLevel) == 1);
     CHECK(HasState(pCorpse, STATE_corpse_noselect));
-    D2UnitStrc * pMissile = nullptr;
-    for (D2UnitStrc * p : d2game_units::UnitsOfType(UNIT_MISSILE)) {
+    UNIT * pMissile = nullptr;
+    for (UNIT * p : d2game_units::UnitsOfType(UNIT_MISSILE)) {
         if (!tBefore.count(std::make_pair((int)UNIT_MISSILE, (uint32_t)p->dwId)) && (int)p->nClassId == nMissile) {
             pMissile = p;
         }
@@ -95,7 +95,7 @@ void RunCycler(const CyclerCase & c, const char * szName) {
     // A marked corpse is not eaten twice.
     CHECK(D2Game::SKILLS::SkillEMonst::SrvStFuncCorpseCycler(pGame, pVine, (eD2Skills)c.nCyclerSkill, nLevel) == 0);
     // A monster without an owner eats nothing; a player never does.
-    D2UnitStrc * pWild = SpawnNear(pDruid, 0, 0, 3);
+    UNIT * pWild = SpawnNear(pDruid, 0, 0, 3);
     REQUIRE(pWild != nullptr);
     Aim(pWild, pCorpse);
     CHECK(D2Game::SKILLS::SkillEMonst::SrvStFuncCorpseCycler(pGame, pWild, (eD2Skills)c.nCyclerSkill, nLevel) == 0);
@@ -111,7 +111,7 @@ void RunCycler(const CyclerCase & c, const char * szName) {
     D2Common::DATATBLS::ItemStats::SetState(pDruid, STATE_nomanaregen, 1);
     const uint32_t nGuid = pMissile->dwId;
     for (int i = 0; i < 80; i++) {
-        D2UnitStrc * p = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MISSILE, nGuid);
+        UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MISSILE, nGuid);
         if (!p || D2Common::Units::Missile::GetRemainingFrames(p) > pMis->Param1) {
             break;
         }

@@ -18,9 +18,9 @@ namespace Inv = D2Common::INVENTORY::Inventory;
 namespace StatsEx = D2Common::Stats::StatsEx;
 namespace IMode = D2Game::ITEMS::ItemMode;
 
-int CountMode(D2UnitStrc * pUnit, const char * szCode, int nMode) {
+int CountMode(UNIT * pUnit, const char * szCode, int nMode) {
     int n = 0;
-    for (D2UnitStrc * p = Inv::GetFirstItem(pUnit->pInventory); p; p = Inv::GetNextItem(p)) {
+    for (UNIT * p = Inv::GetFirstItem(pUnit->pInventory); p; p = Inv::GetNextItem(p)) {
         if (D2GamePlayer2Msg::ItemCode(p) == D2GamePlayer2Msg::ItemCode(szCode) && (int)UnitGetMode(p) == nMode) {
             n++;
         }
@@ -38,22 +38,22 @@ TEST_CASE("items4: PickToInventory refuses with a held item, an unknown GUID or 
     ITEMS_TEST_REQUIRE_TOWN();
     TestPlayer tPlayer(4, "I4PickNo");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     const std::vector<uint32_t> aKeep = D2GamePlayersTest::UnitGuids(tPlayer.pGame, UNIT_ITEM);
     // No such item: *pbResult 1.
     uint32_t nResult = 7;
     CHECK_FALSE(IMode::PickToInventory(tPlayer.pGame, pUnit, 0x7ffffff3u, &nResult));
     CHECK(nResult == 1u);
     // An item in the pack is not in the ground mode: *pbResult 1.
-    D2UnitStrc * pPacked = d2game_items::GiveItem(pUnit, "cap", 0, 0, true);
+    UNIT * pPacked = d2game_items::GiveItem(pUnit, "cap", 0, 0, true);
     REQUIRE(pPacked != nullptr);
     nResult = 7;
     CHECK_FALSE(IMode::PickToInventory(tPlayer.pGame, pUnit, UnitGetId(pPacked), &nResult));
     CHECK(nResult == 1u);
     // A cursor item blocks every pick: 0 with *pbResult 0.
-    D2UnitStrc * pGround = d2game_items::GroundItem("cap");
+    UNIT * pGround = d2game_items::GroundItem("cap");
     REQUIRE(pGround != nullptr);
-    D2UnitStrc * pHeld = d2game_items::GroundItem("hp1");
+    UNIT * pHeld = d2game_items::GroundItem("hp1");
     REQUIRE(pHeld != nullptr);
     REQUIRE(d2game_items::PickUp(pUnit, pHeld));
     nResult = 7;
@@ -69,12 +69,12 @@ TEST_CASE("items4: PickToInventory belts a potion into a free belt box") {
     ITEMS_TEST_REQUIRE_TOWN();
     TestPlayer tPlayer(4, "I4PickBelt");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     const std::vector<uint32_t> aKeep = D2GamePlayersTest::UnitGuids(tPlayer.pGame, UNIT_ITEM);
     // The starter's four hp1 fill the default belt (belts.txt default: 4 boxes); take one out.
     REQUIRE(CountMode(pUnit, "hp1", eD2ItemAnimMode_ns::Belt) == 4);
-    D2UnitStrc * pOut = nullptr;
-    for (D2UnitStrc * p = Inv::GetFirstItem(pUnit->pInventory); p; p = Inv::GetNextItem(p)) {
+    UNIT * pOut = nullptr;
+    for (UNIT * p = Inv::GetFirstItem(pUnit->pInventory); p; p = Inv::GetNextItem(p)) {
         if (UnitGetMode(p) == eD2ItemAnimMode_ns::Belt) {
             pOut = p;
         }
@@ -85,7 +85,7 @@ TEST_CASE("items4: PickToInventory belts a potion into a free belt box") {
     REQUIRE(CountMode(pUnit, "hp1", eD2ItemAnimMode_ns::Belt) == 3);
     // A ground mp1: no body location, beltable, and the belt has a free box -> PlacePotionInBelt,
     // then mode 2 (belt), page none, out of the room.
-    D2UnitStrc * pPotion = d2game_items::GroundItem("mp1");
+    UNIT * pPotion = d2game_items::GroundItem("mp1");
     REQUIRE(pPotion != nullptr);
     uint32_t nResult = 7;
     CHECK(IMode::PickToInventory(tPlayer.pGame, pUnit, UnitGetId(pPotion), &nResult));
@@ -101,13 +101,13 @@ TEST_CASE("items4: PickToInventory wears gear on an empty body location and pack
     ITEMS_TEST_REQUIRE_TOWN();
     TestPlayer tPlayer(4, "I4PickWear");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     const std::vector<uint32_t> aKeep = D2GamePlayersTest::UnitGuids(tPlayer.pGame, UNIT_ITEM);
     REQUIRE(Inv::GetItemByGridOffset(pUnit->pInventory, BODYLOC_HEAD) == nullptr);
     // armor.txt cap: no requirements; a normal item is identified. FindBestBodyLocForItem(.., 0) gives
     // the head (BodyLoc1 == BodyLoc2 == head, empty), GetEquipActionForBodySlot answers 1, then
     // EquipItemAtBestBodyLoc wears it.
-    D2UnitStrc * pCap = d2game_items::GroundItem("cap");
+    UNIT * pCap = d2game_items::GroundItem("cap");
     REQUIRE(pCap != nullptr);
     uint32_t nResult = 7;
     CHECK(IMode::PickToInventory(tPlayer.pGame, pUnit, UnitGetId(pCap), &nResult));
@@ -115,7 +115,7 @@ TEST_CASE("items4: PickToInventory wears gear on an empty body location and pack
     CHECK(UnitGetMode(pCap) == eD2ItemAnimMode_ns::Equipment);
     CHECK(D2Common::Units::UnitGetRoom(pCap) == nullptr);
     // A second cap: the head is taken, so it goes to the pack (sPlaceItemInInventoryPage).
-    D2UnitStrc * pCap2 = d2game_items::GroundItem("cap");
+    UNIT * pCap2 = d2game_items::GroundItem("cap");
     REQUIRE(pCap2 != nullptr);
     CHECK(IMode::PickToInventory(tPlayer.pGame, pUnit, UnitGetId(pCap2), &nResult));
     CHECK(UnitGetMode(pCap2) == eD2ItemAnimMode_ns::Container);
@@ -126,7 +126,7 @@ TEST_CASE("items4: PickToInventory wears gear on an empty body location and pack
     REQUIRE(d2game_items::ItemsTxt("hlm")->nReqStr == 26);
     const int32_t nStr = StatsEx::GetUnitStat(pUnit, UNITSTAT_strength, 0);
     StatsEx::SetUnitStat(pUnit, UNITSTAT_strength, 10, 0);
-    D2UnitStrc * pHelm = d2game_items::GroundItem("hlm");
+    UNIT * pHelm = d2game_items::GroundItem("hlm");
     REQUIRE(pHelm != nullptr);
     CHECK(IMode::PickToInventory(tPlayer.pGame, pUnit, UnitGetId(pHelm), &nResult));
     CHECK(UnitGetMode(pHelm) == eD2ItemAnimMode_ns::Container);
@@ -138,12 +138,12 @@ TEST_CASE("items4: the scroll-to-tome finder returns the matching pack tome belo
     ITEMS_TEST_REQUIRE_TOWN();
     TestPlayer tPlayer(4, "I4ScrTome");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.pUnit;
-    D2UnitStrc * pTome = d2game_items::GiveItem(pUnit, "ibk", 0, 0, true);
+    UNIT * pUnit = tPlayer.pUnit;
+    UNIT * pTome = d2game_items::GiveItem(pUnit, "ibk", 0, 0, true);
     REQUIRE(pTome != nullptr);
-    D2UnitStrc * pScroll = d2game_items::NewItem("isc");
-    D2UnitStrc * pOther = d2game_items::NewItem("tsc");
-    D2UnitStrc * pCap = d2game_items::NewItem("cap");
+    UNIT * pScroll = d2game_items::NewItem("isc");
+    UNIT * pOther = d2game_items::NewItem("tsc");
+    UNIT * pCap = d2game_items::NewItem("cap");
     REQUIRE(pScroll != nullptr);
     REQUIRE(pOther != nullptr);
     REQUIRE(pCap != nullptr);
@@ -173,7 +173,7 @@ TEST_CASE("items4: HandleItemPickup rolls a code from both pools and promotes it
     ITEMS_TEST_REQUIRE_TOWN();
     TestPlayer tPlayer(4, "I4CodeRoll");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     ::SGAMEDATA * pGame = tPlayer.pGame;
     const D2ItemsTxt * pHax = d2game_items::ItemsTxt("hax");
     REQUIRE(pHax != nullptr);
@@ -221,16 +221,16 @@ TEST_CASE("items4: ProcessCorpsePickup copies a socketed item's fillings into th
     ITEMS_TEST_REQUIRE_TOWN();
     TestPlayer tPlayer(4, "I4CorpseSock");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     ::SGAMEDATA * pGame = tPlayer.pGame;
-    D2UnitStrc * pFrom = d2game_items::GiveItem(pUnit, "lsd", 0, 0, true);
-    D2UnitStrc * pTo = d2game_items::GiveItem(pUnit, "lsd", 0, 0, true);
+    UNIT * pFrom = d2game_items::GiveItem(pUnit, "lsd", 0, 0, true);
+    UNIT * pTo = d2game_items::GiveItem(pUnit, "lsd", 0, 0, true);
     REQUIRE(pFrom != nullptr);
     REQUIRE(pTo != nullptr);
     CItems::SetSocketCount(pFrom, 2);
     CItems::SetSocketCount(pTo, 2);
     for (int i = 0; i < 2; i++) {
-        D2UnitStrc * pGem = d2game_items::GroundItem(i == 0 ? "gcv" : "gcr");
+        UNIT * pGem = d2game_items::GroundItem(i == 0 ? "gcv" : "gcr");
         REQUIRE(pGem != nullptr);
         REQUIRE(d2game_items::PickUp(pUnit, pGem));
         int32_t nOut = 0;
@@ -238,12 +238,12 @@ TEST_CASE("items4: ProcessCorpsePickup copies a socketed item's fillings into th
     }
     REQUIRE(Inv::ItemItemsInItem(pFrom->pInventory) == 2);
     // An item without items.txt HasInv (a potion) has nothing to copy: 1.
-    D2UnitStrc * pPotion = d2game_items::NewItem("hp1");
+    UNIT * pPotion = d2game_items::NewItem("hp1");
     REQUIRE(pPotion != nullptr);
     CHECK(IMode::ProcessCorpsePickup(pGame, pUnit, pPotion, pTo, 0));
     d2game_items::FreeItem(pPotion);
     // HasInv but no inventory yet (nothing ever socketed): 0.
-    D2UnitStrc * pEmpty = d2game_items::NewItem("lsd");
+    UNIT * pEmpty = d2game_items::NewItem("lsd");
     REQUIRE(pEmpty != nullptr);
     REQUIRE(pEmpty->pInventory == nullptr);
     CHECK_FALSE(IMode::ProcessCorpsePickup(pGame, pUnit, pEmpty, pTo, 0));
@@ -254,7 +254,7 @@ TEST_CASE("items4: ProcessCorpsePickup copies a socketed item's fillings into th
     CHECK(Inv::ItemItemsInItem(pTo->pInventory) == 2);
     int nCv = 0;
     int nCr = 0;
-    for (D2UnitStrc * p = Inv::GetFirstItem(pTo->pInventory); p; p = Inv::GetNextItem(p)) {
+    for (UNIT * p = Inv::GetFirstItem(pTo->pInventory); p; p = Inv::GetNextItem(p)) {
         CHECK(UnitGetMode(p) == eD2ItemAnimMode_ns::InItem);
         nCv += D2GamePlayer2Msg::ItemCode(p) == Code("gcv") ? 1 : 0;
         nCr += D2GamePlayer2Msg::ItemCode(p) == Code("gcr") ? 1 : 0;
@@ -270,27 +270,27 @@ TEST_CASE("items4: RemoveItemFromCurrentLocation takes an item out of the pack, 
     ITEMS_TEST_REQUIRE_TOWN();
     TestPlayer tPlayer(4, "I4RemoveLoc");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     ::SGAMEDATA * pGame = tPlayer.pGame;
     // Pack: DeleteItemFromInventory, which ends in DeleteItemAndFreeUnit.
-    D2UnitStrc * pPacked = d2game_items::GiveItem(pUnit, "cap", 0, 0, true);
+    UNIT * pPacked = d2game_items::GiveItem(pUnit, "cap", 0, 0, true);
     REQUIRE(pPacked != nullptr);
     const uint32_t nPacked = UnitGetId(pPacked);
     IMode::RemoveItemFromCurrentLocation(pGame, pUnit, pPacked);
     CHECK(D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nPacked) == nullptr);
     // Body: TakeItemFromBodyLoc with bRemoveItem; the slot is empty after.
-    D2UnitStrc * pWorn = d2game_items::WearItem(pUnit, "cap", BODYLOC_HEAD);
+    UNIT * pWorn = d2game_items::WearItem(pUnit, "cap", BODYLOC_HEAD);
     REQUIRE(pWorn != nullptr);
     const uint32_t nWorn = UnitGetId(pWorn);
     IMode::RemoveItemFromCurrentLocation(pGame, pUnit, pWorn);
     CHECK(Inv::GetItemByGridOffset(pUnit->pInventory, BODYLOC_HEAD) == nullptr);
-    D2UnitStrc * pStill = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nWorn);
+    UNIT * pStill = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nWorn);
     if (pStill && HandItem(pUnit) == pStill) {
         Inv::SetCursorItem(pUnit->pInventory, nullptr);
         d2game_items::FreeItem(pStill);
     }
     // Cursor: RemoveItemIfOnCursor destroys it.
-    D2UnitStrc * pHeld = d2game_items::GroundItem("cap");
+    UNIT * pHeld = d2game_items::GroundItem("cap");
     REQUIRE(pHeld != nullptr);
     REQUIRE(d2game_items::PickUp(pUnit, pHeld));
     const uint32_t nHeld = UnitGetId(pHeld);
@@ -309,7 +309,7 @@ TEST_CASE("items4: GetPlayerOrOwnerClient gives a player's own client and none f
     REQUIRE(tPlayer.Ok());
     // A player answers UnitGetClient; another unit its owner's client, or null.
     CHECK(IMode::GetPlayerOrOwnerClient(tPlayer.pUnit) == tPlayer.pClient);
-    D2UnitStrc * pItem = d2game_items::NewItem("cap");
+    UNIT * pItem = d2game_items::NewItem("cap");
     REQUIRE(pItem != nullptr);
     CHECK(IMode::GetPlayerOrOwnerClient(pItem) == nullptr);
     d2game_items::FreeItem(pItem);

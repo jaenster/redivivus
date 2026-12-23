@@ -11,7 +11,7 @@
 
 namespace D2Game::UNIT::Monster {
 
-D2AiGeneralStrc * __fastcall GetAiGeneral(D2UnitStrc * pUnit) {
+D2AiGeneralStrc * __fastcall GetAiGeneral(::UNIT * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
       return pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
     }
@@ -23,6 +23,6 @@ void __fastcall Unknown1(uint8_t * pObject, uint32_t dwValue) {
     *(uint32_t*)(*(uint8_t**)(pObject + 0x14) + 0x24) = dwValue;
 }
 
-static void * keep_00541830 = (0 ? (SetComponent(*(D2UnitStrc * *)0, *(uint8_t *)0, *(uint8_t *)0), (void *)0) : (void *)0);
+static void * keep_00541830 = (0 ? (SetComponent(*(::UNIT * *)0, *(uint8_t *)0, *(uint8_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::UNIT::Monster

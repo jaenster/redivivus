@@ -454,7 +454,7 @@
         "FreeClientMemory"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "int32_t",
         "uint32_t"
@@ -889,7 +889,7 @@
         "ROOM",
         "D2RosterStrc",
         "D2UiPartyStrc",
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "int32_t",
         "uint16_t",
@@ -1018,7 +1018,7 @@
         "D2RosterStrc",
         "D2UIMouseMsgStrc",
         "D2UiPartyStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "92d92570",
@@ -1062,7 +1062,7 @@
         "D2RosterStrc",
         "D2UIMouseMsgStrc",
         "D2UiPartyStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint16_t",
         "uint32_t"
       ],

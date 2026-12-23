@@ -1384,7 +1384,7 @@
       "usedTypes": [
         "D2ClientStrc",
         "D2CorpseStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -1418,7 +1418,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -1724,7 +1724,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2UnitStrc",
+        "UNIT",
         "FILETIME",
         "SGAMEDATA",
         "fnUpdateCharacterLadder *",
@@ -1764,7 +1764,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2UnitStrc",
+        "UNIT",
         "FILETIME",
         "SGAMEDATA",
         "fnUpdateCharacterLadder *",
@@ -1956,7 +1956,7 @@
         "SaveOrFreeUnit"
       ],
       "usedTypes": [
-        "D2UnitStrc *",
+        "UNIT *",
         "SGAMEDATA"
       ],
       "dh": "9b0d247d",
@@ -2101,7 +2101,7 @@
       "usedTypes": [
         "D2DrlgActStrc *",
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -2181,7 +2181,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -2233,7 +2233,7 @@
       "usedTypes": [
         "D2ClientStrc",
         "D2SCmdSystemMsgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "fnEnterGame *",
         "int32_t",
@@ -2296,7 +2296,7 @@
         "D2ClientStrc",
         "D2DrlgActStrc *",
         "D2GSPacketSrv0x",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -2372,7 +2372,7 @@
       "usedTypes": [
         "D2ClientStrc",
         "D2PacketListStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "e19a5fc9",
@@ -2406,7 +2406,7 @@
       "usedTypes": [
         "D2ClientStrc",
         "D2PacketListStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -2600,8 +2600,8 @@
         "GetNextUnit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "int32_t"
       ],
       "dh": "7f0b2946",
@@ -2967,7 +2967,7 @@
         "D2ClientStrc",
         "ROOM",
         "ROOM *",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -2999,7 +2999,7 @@
         "FreeServerUnit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "bc7e0975",
@@ -3259,7 +3259,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "e86499a9",
@@ -3497,7 +3497,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "SGAMEDATA *",
         "int32_t"
@@ -3757,7 +3757,7 @@
       ],
       "usedTypes": [
         "D2QServerUnitRecordStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -3799,8 +3799,8 @@
       ],
       "usedTypes": [
         "D2Game_Line0x13af",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -3849,7 +3849,7 @@
       ],
       "usedTypes": [
         "D2QServerUnitRecordStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint16_t",
@@ -3898,8 +3898,8 @@
         "exit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "SGAMEDATA",
         "SGAMEDATA *",
         "int32_t"
@@ -4461,7 +4461,7 @@
       "usedTypes": [
         "D2ClientStrc",
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -4965,7 +4965,7 @@
         "GetStashGoldLimit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitStat",
         "int32_t",
         "uint32_t"

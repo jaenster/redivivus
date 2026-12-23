@@ -20,15 +20,15 @@ struct D2PoolManagerStrc;
 struct D2RoomCollisionGridStrc;
 struct ROOM;
 struct D2TileLibraryEntryStrc;
-struct D2UnitStrc;
+struct UNIT;
 typedef uint32_t eD2CollisionShapeType;
 #ifndef RECON_FPTD_fpMissileSrvDoFuncData
 #define RECON_FPTD_fpMissileSrvDoFuncData
-typedef int (__fastcall *fpMissileSrvDoFuncData)(struct D2UnitStrc * pUnit, void * pContext);
+typedef int (__fastcall *fpMissileSrvDoFuncData)(struct UNIT * pUnit, void * pContext);
 #endif
 #ifndef RECON_FPTD_pfnUnitProximityTest
 #define RECON_FPTD_pfnUnitProximityTest
-typedef int32_t (__fastcall *pfnUnitProximityTest)(struct D2UnitStrc * pUnit, void * pCallbackParam);
+typedef int32_t (__fastcall *pfnUnitProximityTest)(struct UNIT * pUnit, void * pCallbackParam);
 #endif
 
 // Data types
@@ -46,15 +46,15 @@ namespace D2Common::Collision {
 // Function declarations
 struct ROOM * __fastcall DungeonFindRoomGame(struct ROOM * pRoom, int32_t nX, int32_t nY);
 // Computes the tile distance between two units, accounting for unit collision sizes. Reads each unit's X/Y position from its static path (objects/tiles) or dynamic path (movers). For small, close units (dx,dy<8 and both sizes<4) it indexes a precomputed table gnCollisionGridMaxNodes for an exact short-range distance (with a -1 adjustment when a size==3). Otherwise it falls back to an edge-to-edge estimate: subtracts half-sizes from the axis deltas and combines them (diagonal-weighted: larger axis + 2*smaller). Returns the distance in tiles; 0 when the table entry is negative.
-int32_t __stdcall GetDistanceBetweenUnits(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2);
+int32_t __stdcall GetDistanceBetweenUnits(struct UNIT * pUnit, struct UNIT * pUnit2);
 // Returns an isometric-style distance between two units suitable for collision/range checks. Fetches X and Y world positions for both units (handling static-path objects vs dynamic-path units), subtracts half the sum of their X-sizes to get edge-to-edge gaps, clamps negatives to zero, then applies the D2 diagonal approximation (shorter_axis + 2*longer_axis) / 2.
-int32_t __stdcall GetCollisionDistance(struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget);
+int32_t __stdcall GetCollisionDistance(struct UNIT * pUnit, struct UNIT * pTarget);
 // Returns the Chebyshev-approximated distance from pUnit's current position (static or dynamic path) to the world tile coordinate (nX, nY). Uses the formula max(|dx|,|dy|) blended as (shorter + longer*2)/2. Handles objects/items (static path) vs. moving units (dynamic path).
-int32_t __stdcall GetDistanceToXY(struct D2UnitStrc * pUnit, int32_t nX, int32_t nY);
+int32_t __stdcall GetDistanceToXY(struct UNIT * pUnit, int32_t nX, int32_t nY);
 // Returns 1 if pUnit's position is within nRange subtiles of the point (pnPosition[0], pnPosition[1]), using true squared Euclidean distance (|dx|²+|dy|² <= nRange²). Handles static vs. dynamic path units. pnPosition is a 2-element int array [targetX, targetY].
-uint32_t __stdcall IsUnitInRange(struct D2UnitStrc * pUnit, int * pnPosition, int32_t nRange);
+uint32_t __stdcall IsUnitInRange(struct UNIT * pUnit, int * pnPosition, int32_t nRange);
 // Scans units near (nX,nY) within a footprint (nWidth 1..3) and invokes a per-unit callback, returning the first unit for which it returns nonzero. Gets the adjacent-room list for pRoom, and for each room whose bounds contain the point iterates its unit list (offset 0x1d). Skips dead/dying players and dead/kicking monsters; only players, monsters and missiles are considered. Computes each candidate's coords (dynamic or static path by unit type), clamps its size to 1..3, and uses a (size,width)-indexed distance test (exact tile, manhattan radius, or bounding box) to decide overlap. On overlap calls pSrvDoFuncData(pUnit, pGame); first nonzero result returns that unit. Returns NULL if none. Used server-side for missile/collision hit detection over an area.
-struct D2UnitStrc * __stdcall CallCollisionFunc(struct ROOM * pRoom, int32_t nX, int32_t nY, fpMissileSrvDoFuncData pfnFilter, void * pContext, int32_t nWidth);
+struct UNIT * __stdcall CallCollisionFunc(struct ROOM * pRoom, int32_t nX, int32_t nY, fpMissileSrvDoFuncData pfnFilter, void * pContext, int32_t nWidth);
 eCollisionFlags __stdcall CheckCollisionBlockPlayerMissile(struct ROOM * pRoom, int32_t nX, int32_t nY, eCollisionFlags eCollisionFlag);
 void __stdcall AddCollision(struct ROOM * pRoom, int32_t nX, int32_t nY, eCollisionFlags eCollisionFlag);
 void __stdcall RemoveCollision(struct ROOM * pRoom, int32_t nX, int32_t nY, int32_t eCollisionFlag);
@@ -80,7 +80,7 @@ void __stdcall RemoveCollisionType(struct ROOM * pRoom, int32_t nX, int32_t nY, 
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
 // Collision/proximity scan (apparently unreferenced): finds the first unit adjacent to pUnit that satisfies a caller-supplied predicate. Bails unless pUnit's X-size is 1..3. Gets pUnit's room and dynamic-path X/Y, enumerates the adjacent-room list (DrlgRoomGetAdjacentRoomsList), and for each candidate player/monster/missile (skipping dead/special anim modes) computes a size-pair-indexed range test (switch on candidateSizeX + unitSizeX*3 - 4) between the two units' positions. On a position match it invokes pfCallback (a __stdcall code pointer, dwCallbackParam appears unused in the call) and returns the candidate unit if the callback returns nonzero. Returns NULL if none match.
-struct D2UnitStrc * __stdcall FindNearbyUnitByCallback(struct D2UnitStrc * pUnit, pfnUnitProximityTest pfnCallback, void * pCallbackParam);
+struct UNIT * __stdcall FindNearbyUnitByCallback(struct UNIT * pUnit, pfnUnitProximityTest pfnCallback, void * pCallbackParam);
 void __fastcall TileLibraryUpdateCollision(struct ROOM * pRoom, struct D2DrlgTileDataStrc * pTileData, struct D2TileLibraryEntryStrc * pTileLibraryEntry);
 uint32_t Unknown1();
 // Allocates and populates the collision grid (D2RoomCollisionGridStrc) for pRoom from the server memory pool. Copies room coordinates into the grid header, zeroes the map, then calls sTileLibraryInitCollision for floor, wall, and roof tile layers of each adjacent room. Side effect: sets the collision grid pointer in pRoom via DrlgRoomSetCollisionGridInRoom.

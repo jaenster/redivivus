@@ -28,7 +28,7 @@ struct D2SCmdCreateMissileStrc;
 struct D2SCmdWelcomeBackStrc;
 struct D2SCmdSystemMsgStrc;
 struct D2PartyDataStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct SGAMEDATA;
 typedef uint32_t eD2LevelId;
 typedef uint32_t eD2Skills;
@@ -469,9 +469,9 @@ void __fastcall SendExperience(struct D2ClientStrc * pClient, uint32_t nCurrentE
 // Server-to-client attribute update (life, mana, stamina). Size-based opcode: 0x1D (3 bytes), 0x1E (4), 0x1F (6). The attribute id is 16-bit: 0053be46 is CMP DX,0xff, not a byte compare, so typing it from DL truncated the range check that selects the opcode.
 void __fastcall SendSetAttribute(struct D2ClientStrc * pClient, uint16_t nAttributeId, uint32_t nValue);
 // Server-to-client merc attribute update. Opcodes 0x9E, 0x9F, 0xA0.
-void __fastcall SendMercAttribute(struct D2ClientStrc * pClient, struct D2UnitStrc * pUnit, uint16_t nValue, uint32_t dwMercGUID);
+void __fastcall SendMercAttribute(struct D2ClientStrc * pClient, struct UNIT * pUnit, uint16_t nValue, uint32_t dwMercGUID);
 // Server-to-client merc experience update. Opcodes 0xA1, 0xA2, 0xA0.
-void __fastcall SendMercExperience(struct D2ClientStrc * pClient, struct D2UnitStrc * pUnit, uint16_t nExp, uint32_t nMercGUID, uint32_t nMaxExp);
+void __fastcall SendMercExperience(struct D2ClientStrc * pClient, struct UNIT * pUnit, uint16_t nExp, uint32_t nMercGUID, uint32_t nMaxExp);
 // Server-to-client skill event: skill id, skill level, caster type+GUID, target type+GUID, two params. Opcode 0xA3.
 void __fastcall SendProgressiveSkill(struct D2ClientStrc * pClient, uint8_t nProgressParam, uint16_t nSkillId, uint16_t nSkillLevel, int32_t nCasterType, uint32_t dwCasterGUID, int32_t nTargetType, uint32_t dwTargetGUID, uint32_t dwTargetX, uint32_t dwTargetY);
 // Server-to-client NPC heal message. Opcode 0xAB.
@@ -487,13 +487,13 @@ void __fastcall SendPlayerCommonStatChangeMedium(struct D2ClientStrc * pClient, 
 // Server-to-client walk verification. Opcode 0x96.
 void __fastcall SendPlayerCommonStatChangeSmall(struct D2ClientStrc * pClient, uint16_t nStamina, uint16_t nX, uint16_t nY, uint8_t nDeltaX, uint8_t nDeltaY);
 // @sourcefile .\GAME\SCmd.cpp
-void __fastcall SendSetSkillLevel(struct D2ClientStrc * pClient, struct D2UnitStrc * pUnit, uint16_t eSkill, uint8_t nBaseAmount, uint8_t bRemove);
+void __fastcall SendSetSkillLevel(struct D2ClientStrc * pClient, struct UNIT * pUnit, uint16_t eSkill, uint8_t nBaseAmount, uint8_t bRemove);
 void __fastcall SendUpdateItemSkill(struct D2ClientStrc * pClient, uint8_t eUnitType, int32_t nUnitGUID, eD2Skills eSkill, uint8_t nNewQuantity);
 // Server-to-client set skill assignment. Opcode 0x23.
 void __fastcall SendSetSkill(struct D2ClientStrc * pClient, uint8_t nUnitType, uint32_t dwUnitGUID, uint8_t nSkillSlot, uint16_t wSkill, uint32_t dwReserved);
 // Sends opcode 0x94 skills-list packet to pClient for pUnit. Walks the unit's skill list twice: first to count skills, then to serialise each entry as 3 bytes (skill ID + level) into a game-pool-allocated buffer. Halts if pUnit/skills null or skill count >= 256.
 // @sourcefile .\GAME\SCmd.cpp
-void __fastcall SendSetAllSkills(struct D2ClientStrc * pClient, struct D2UnitStrc * pUnit);
+void __fastcall SendSetAllSkills(struct D2ClientStrc * pClient, struct UNIT * pUnit);
 // Builds and sends S2C packet 0x93 (8 bytes) to adjust skill level bonuses filtered by element type and skill tree page. Used for item mods like "+1 to Fire Skills" or "+2 to [class] Skill Tab". If bAllPages is 0, nSkillPage is overridden to 4 (all pages). Appears to be dead code in 1.14d — zero callers, superseded by packet 0x94 bulk skill sync.
 void __fastcall SendSkillTabBonusDelta(struct D2ClientStrc * pClient, uint32_t dwPlayerGUID, int8_t nBonusDelta, uint8_t neSkillEType, int32_t bAllPages, uint8_t nSkillPage);
 void __stdcall Unknown1(int32_t nUnused1, int32_t nUnused2, int32_t nUnused3);
@@ -503,7 +503,7 @@ void __fastcall SendNpcInfo(struct D2ClientStrc * pClient, struct D2SCmdPresetTa
 void __fastcall SendActTimeOfDay(struct D2ClientStrc * pClient, struct D2SCmdActTimeOfDayStrc * pPacketData);
 void __fastcall QueueThreeBytePacket(struct D2ClientStrc * pClient, uint8_t * pPacket);
 // Sends opcode 0x5B player-join packet to pClient describing pUnit. Fills D2SCmdNewClientStrc with GUID, class, level, party ID, guild flags, character name, guild tag, and guild name from pOtherClient. After the join packet, also sends the pet list if pUnit is a player unit.
-void __fastcall SendPlayerJoin(struct D2ClientStrc * pClient, struct D2UnitStrc * pUnit, struct D2ClientStrc * pOtherClient);
+void __fastcall SendPlayerJoin(struct D2ClientStrc * pClient, struct UNIT * pUnit, struct D2ClientStrc * pOtherClient);
 void __fastcall SendRemoveClient(struct D2ClientStrc * pClient, uint32_t dwLeavingPlayerGUID);
 void __fastcall SendTradeRequest(struct D2ClientStrc * pClient, uint8_t byTradeAction);
 void __fastcall SendTradeName(struct D2ClientStrc * pClient, struct D2SCmdTradeNameStrc * pPacketData);
@@ -516,31 +516,31 @@ void __fastcall SendTradeGold(struct D2ClientStrc * pClient, uint32_t dwGold, ui
 // Server-to-client ally/party info update. Always sends 0x7F (ally party info: GUID, life%, level).
 // If target is player and > 50 units away, appends 0x90 (automap position: GUID, X, Y).
 // Dual-packet system for efficiency: nearby allies get minimal update, distant players get automap sync.
-void __fastcall SendAllyPartyInfo0x90PartyAutoMapInfo(struct D2ClientStrc * pClient, struct D2UnitStrc * pUnit);
+void __fastcall SendAllyPartyInfo0x90PartyAutoMapInfo(struct D2ClientStrc * pClient, struct UNIT * pUnit);
 // Sends opcode 0x9D item-owned packet to pClient. Serialises pItem into a 247-byte buffer (header: packet ID, total size, action, container slot, item GUID, owner type, owner GUID), temporarily applying eItemFlag during serialisation then restoring saved flags. Also sends socketed-item sub-packets via Send0x9DItemInSocket. Halts if serialised packet exceeds 0xFC bytes.
-void __fastcall SendItemUnitEx(struct D2ClientStrc * pClient, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItem, uint8_t byActionArg, eD2ItemFlag eItemFlag, BOOL bSerializeFull);
+void __fastcall SendItemUnitEx(struct D2ClientStrc * pClient, struct UNIT * pUnit, struct UNIT * pItem, uint8_t byActionArg, eD2ItemFlag eItemFlag, BOOL bSerializeFull);
 // @sourcefile .\GAME\SCmd.cpp
-void __fastcall SendRemoveItemFromContainer(struct D2ClientStrc * pClient, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItem, eD2ItemFlag eItemFlag);
-void __fastcall SendItemEquip(struct D2ClientStrc * pClient, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItem, eD2ItemFlag eItemFlag);
-void __fastcall SendIndirectSwapBodyItem(struct D2ClientStrc * pClient, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItem, eD2ItemFlag eItemFlag);
-void __fastcall SendItemUnequip(struct D2ClientStrc * pClient, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItem, eD2ItemFlag eItemFlag);
-void __fastcall SendItemSwapBodyItem(struct D2ClientStrc * pClient, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItem, eD2ItemFlag eItemFlag);
-void __fastcall SendItemWeaponSwitch(struct D2ClientStrc * pClient, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItem, eD2ItemFlag eItemFlag);
+void __fastcall SendRemoveItemFromContainer(struct D2ClientStrc * pClient, struct UNIT * pUnit, struct UNIT * pItem, eD2ItemFlag eItemFlag);
+void __fastcall SendItemEquip(struct D2ClientStrc * pClient, struct UNIT * pUnit, struct UNIT * pItem, eD2ItemFlag eItemFlag);
+void __fastcall SendIndirectSwapBodyItem(struct D2ClientStrc * pClient, struct UNIT * pUnit, struct UNIT * pItem, eD2ItemFlag eItemFlag);
+void __fastcall SendItemUnequip(struct D2ClientStrc * pClient, struct UNIT * pUnit, struct UNIT * pItem, eD2ItemFlag eItemFlag);
+void __fastcall SendItemSwapBodyItem(struct D2ClientStrc * pClient, struct UNIT * pUnit, struct UNIT * pItem, eD2ItemFlag eItemFlag);
+void __fastcall SendItemWeaponSwitch(struct D2ClientStrc * pClient, struct UNIT * pUnit, struct UNIT * pItem, eD2ItemFlag eItemFlag);
 // Sends opcode 0x3E item-stat-update packet to pClient. Encodes unit GUID, equipped flag, stat ID (9 bits), stat value (variable size), and stat layer/count (8 or 16 bits) into a bit-buffer inside a 34-byte stack packet, then sends it.
-void __fastcall SendUpdateItemStats(struct D2ClientStrc * pClient, struct D2UnitStrc * pUnit, char bIsEquipped, int32_t nStatId, uint32_t nStatValue, uint16_t nStatLayerOrCount);
-void __fastcall SendSetSpellIcon(struct D2ClientStrc * pClient, struct D2UnitStrc * pUnit, uint8_t nItemSlot, BOOL bUseUnitGUID, int32_t nUnused, uint16_t nSkillId);
-void __fastcall SendItemSetFlag(struct D2ClientStrc * pClient, struct D2UnitStrc * pTargetUnit, eD2ItemFlag eItemFlag, BOOL bSet);
-void __fastcall SendItemAutoUnequip(struct D2ClientStrc * pClient, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItem, eD2ItemFlag eItemFlag);
-void __fastcall SendDestroyHandItem(struct D2ClientStrc * pClient, struct D2UnitStrc * pUnit);
-void __fastcall SendItemInSocket(struct D2ClientStrc * pClient, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItem, eD2ItemFlag eItemFlag);
-void __fastcall SendItemMoveToBodyLoc(struct D2ClientStrc * pClient, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItem, eD2ItemFlag eItemFlag);
+void __fastcall SendUpdateItemStats(struct D2ClientStrc * pClient, struct UNIT * pUnit, char bIsEquipped, int32_t nStatId, uint32_t nStatValue, uint16_t nStatLayerOrCount);
+void __fastcall SendSetSpellIcon(struct D2ClientStrc * pClient, struct UNIT * pUnit, uint8_t nItemSlot, BOOL bUseUnitGUID, int32_t nUnused, uint16_t nSkillId);
+void __fastcall SendItemSetFlag(struct D2ClientStrc * pClient, struct UNIT * pTargetUnit, eD2ItemFlag eItemFlag, BOOL bSet);
+void __fastcall SendItemAutoUnequip(struct D2ClientStrc * pClient, struct UNIT * pUnit, struct UNIT * pItem, eD2ItemFlag eItemFlag);
+void __fastcall SendDestroyHandItem(struct D2ClientStrc * pClient, struct UNIT * pUnit);
+void __fastcall SendItemInSocket(struct D2ClientStrc * pClient, struct UNIT * pUnit, struct UNIT * pItem, eD2ItemFlag eItemFlag);
+void __fastcall SendItemMoveToBodyLoc(struct D2ClientStrc * pClient, struct UNIT * pUnit, struct UNIT * pItem, eD2ItemFlag eItemFlag);
 // S2C packet 0x47 (11 bytes): [opcode:1][unitType:1][unused:1][unitGUID:u32][pad:4]. Tells the client to recalculate all equipped item states for the specified unit. Checks item requirements (str/dex/level) against current stats — disables items that no longer qualify, re-enables items that now qualify. Triggers charm validation and set bonus recalculation. Sent on level-up and periodic unit updates.
-void __fastcall SendItemUpdateModifiers(struct D2ClientStrc * pClient, struct D2UnitStrc * pUnit);
+void __fastcall SendItemUpdateModifiers(struct D2ClientStrc * pClient, struct UNIT * pUnit);
 // S2C packet 0x48 (11 bytes): [opcode:1][unitType:1][actionByte:1][unitGUID:u32][pad:4]. Same as 0x47 — tells client to recalculate equipped item states. Extra actionByte at offset 2 (purpose TBD). Sent after server-side item state recalculation (RecalcEquippedItemStates) and periodic unit updates.
-void __fastcall SendItemUpdateRequirementsMet(struct D2ClientStrc * pClient, struct D2UnitStrc * pUnit, uint8_t byActionByte);
-void __fastcall SendUpdateItemPacket(struct D2ClientStrc * pClient, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItem, eD2ItemFlag eItemFlag);
-void __fastcall SendSetItemBroken(struct D2ClientStrc * pClient, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItemUnit, uint32_t dwFlags, uint32_t dwBrokenFlag);
-void __fastcall SendItemCopyToCursor(struct D2ClientStrc * pClient, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItem, eD2ItemFlag eItemFlag);
+void __fastcall SendItemUpdateRequirementsMet(struct D2ClientStrc * pClient, struct UNIT * pUnit, uint8_t byActionByte);
+void __fastcall SendUpdateItemPacket(struct D2ClientStrc * pClient, struct UNIT * pUnit, struct UNIT * pItem, eD2ItemFlag eItemFlag);
+void __fastcall SendSetItemBroken(struct D2ClientStrc * pClient, struct UNIT * pUnit, struct UNIT * pItemUnit, uint32_t dwFlags, uint32_t dwBrokenFlag);
+void __fastcall SendItemCopyToCursor(struct D2ClientStrc * pClient, struct UNIT * pUnit, struct UNIT * pItem, eD2ItemFlag eItemFlag);
 void __fastcall SendSkillXY(struct D2ClientStrc * pClient, uint8_t attackerType, uint32_t attackerGUID, uint16_t targetX, uint16_t targetY, uint32_t skillID, uint16_t unused, uint8_t skillLevel, int32_t packetIdModifier);
 // Server-to-client unit skill cast notification. Uses location-based opcode selection:
 // - 0x4C (16 bytes): target unit in adjacent rooms (sends target GUID)
@@ -567,7 +567,7 @@ void __fastcall SendPlayerQuestLog(struct D2ClientStrc * pClient, uint8_t * pPac
 void __fastcall SendUnitDoOverlay(struct D2ClientStrc * pClient, uint8_t byKillFlags, uint32_t dwKilledUnitGUID_in, uint16_t wKillParam);
 void __fastcall SendChangeMonsterUnit(struct D2ClientStrc * pClient, uint32_t dwUnitGUID, uint8_t byNpcClassOrType, uint16_t wNpcCodeParam, uint16_t wUMods01, uint16_t wUMod2, uint16_t wIsChampion);
 void __fastcall SendItemAccept(struct D2ClientStrc * pClient, struct D2SCmdItemAcceptStrc * pPacket);
-void __fastcall SendSetWarpDest(struct D2ClientStrc * pClient, struct D2UnitStrc * pUnit);
+void __fastcall SendSetWarpDest(struct D2ClientStrc * pClient, struct UNIT * pUnit);
 void __fastcall SendCanGoToAct(struct D2ClientStrc * pClient, uint8_t nAct);
 void __fastcall SendWaypointList(struct D2ClientStrc * pClient, struct D2SCmdWaypointListStrc * pWaypointData);
 void __fastcall SendScoreUpdate(struct D2ClientStrc * pClient, uint32_t nUnitGUID, uint16_t wKillCountArg);
@@ -575,9 +575,9 @@ void __fastcall SendScoreUpdate(struct D2ClientStrc * pClient, uint32_t nUnitGUI
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 void __stdcall Unknown2();
 void __fastcall SendMissileData(struct D2ClientStrc * pClient, struct D2SCmdCreateMissileStrc * pMissileData);
-void __fastcall SendSynchDeadBody(struct D2ClientStrc * pClient, struct D2UnitStrc * pOwnerUnit, struct D2UnitStrc * pCorpseUnit, uint8_t byCorpseFlagArg);
+void __fastcall SendSynchDeadBody(struct D2ClientStrc * pClient, struct UNIT * pOwnerUnit, struct UNIT * pCorpseUnit, uint8_t byCorpseFlagArg);
 // @sourcefile .\GAME\SCmd.cpp
-void __fastcall SendUpdateRoster(struct D2UnitStrc * pUnit, struct D2UnitStrc * pTargetUnit);
+void __fastcall SendUpdateRoster(struct UNIT * pUnit, struct UNIT * pTargetUnit);
 void __fastcall SendSyncHotkeys(struct D2ClientStrc * pClient, uint8_t nHotkeySlot, int32_t nSkillId, int32_t bIsLeftSkill, uint32_t dwHotkeyArg);
 void __fastcall SendLoadMonsterCof(struct D2ClientStrc * pClient, uint32_t dwMonSeed);
 void __fastcall SendPortalOwnership(::SGAMEDATA * pGame, struct D2ClientStrc * pClient, uint32_t dwPortalObjGUID, uint32_t dwPortalGUIDArg);
@@ -586,17 +586,17 @@ void __fastcall SendUnknown2(struct D2ClientStrc * pClient, uint8_t byFlag, uint
 void __fastcall SendUnknown3(struct D2ClientStrc * pClient, char * szText, uint16_t wDataLen, uint16_t wExtraFlag, uint16_t wParam, void * pData);
 void __fastcall SendPlayerRelationship(struct D2ClientStrc * pClient, uint32_t dwTargetArg, uint8_t byTypeArg);
 // @sourcefile .\GAME\SCmd.cpp
-void __fastcall SendPlayerFlagsArgument(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2SCmdPlayerFlagsStrc * pPacket);
+void __fastcall SendPlayerFlagsArgument(::SGAMEDATA * pGame, struct UNIT * pUnit, struct D2SCmdPlayerFlagsStrc * pPacket);
 void __fastcall SendRelationshipUpdateSender(::SGAMEDATA * pGame, uint32_t nUnitGUID, uint32_t nOtherUnitGUID, uint16_t wRelationFlags);
 // @sourcefile .\GAME\SCmd.cpp
-void __fastcall SendPlayerFlags(struct D2UnitStrc * pUnit, uint32_t nUnitGUID, uint32_t nOtherUnitGUID, uint16_t wRelationFlags);
+void __fastcall SendPlayerFlags(struct UNIT * pUnit, uint32_t nUnitGUID, uint32_t nOtherUnitGUID, uint16_t wRelationFlags);
 // @sourcefile .\GAME\SCmd.cpp
-void __fastcall SendPlayerPartyArgument(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint8_t * pPacketBuf);
-void __fastcall SendAssignPlayerToPartySender(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+void __fastcall SendPlayerPartyArgument(::SGAMEDATA * pGame, struct UNIT * pUnit, uint8_t * pPacketBuf);
+void __fastcall SendAssignPlayerToPartySender(::SGAMEDATA * pGame, struct UNIT * pUnit);
 // @sourcefile .\GAME\SCmd.cpp
-void __fastcall SendPlayerParty(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2);
+void __fastcall SendPlayerParty(struct UNIT * pUnit, struct UNIT * pUnit2);
 // @sourcefile .\GAME\SCmd.cpp
-void __fastcall SendLinkDeadBodyArgument(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint8_t * pPacketBuf);
+void __fastcall SendLinkDeadBodyArgument(::SGAMEDATA * pGame, struct UNIT * pUnit, uint8_t * pPacketBuf);
 void __fastcall SendCorpseAssignSender(::SGAMEDATA * pGame, int32_t nUnitGUID, int32_t nCorpseGUID, bool byCorpseFlagArg);
 void __fastcall SendCorpseAssign(struct D2ClientStrc * pClient, uint32_t dwUnitGUID_param, uint32_t dwCorpseGUIDArg, bool byCorpseFlagArg);
 void __fastcall SendQuestEventTrigger(struct D2ClientStrc * pClient, struct D2SCmdQuestEventTriggerStrc * pPacket0x89);
@@ -613,7 +613,7 @@ void __fastcall SendUnitStateOnEx(struct D2ClientStrc * pClient, uint8_t byUnitT
 void __fastcall SendUnitStateOffEx(struct D2ClientStrc * pClient, uint8_t byUnitType, uint32_t nUnitGUID, uint32_t dwStateId);
 void __thiscall WriteBooleanToBitBuffer(void * pThis, int32_t nBoolValue);
 // Server-to-client packet builder/sender for D2GS message 0xAC (spawn/add a monster on the client). For a UNIT_MONSTER, bit-packs into a temp BitBuffer: animation mode (clamped to Attack2/Block/Kick/Death/Neutral), component/equipment indices, boss/champion/unique/superunique/minion/ghostly type flags, superunique boss number, the UMod list, the monster name seed, pet ownership (owner GUID when the owner is a player whose pet type==7), an optional owner GUID for player-owned units, and the network-visible stat list (only stats flagged ITEMSTATCOSTFLAG_SEND_OTHER, written using each stat's sendBits/sendParamBits). Prepends the 0xAC header (id, GUID, classId, X/Y, hp%, total size) and dispatches via NET_D2GS_SERVER_SendPacket_Helper to the given client. No-op for null/non-monster units. Stack-guarded.
-void __fastcall SendAddMonster(struct D2ClientStrc * pClient, struct D2UnitStrc * pUnit);
+void __fastcall SendAddMonster(struct D2ClientStrc * pClient, struct UNIT * pUnit);
 // Server-to-client Warden anti-cheat module packet. Opcode 0xAE, variable size (max 510 bytes).
 // Sends encrypted Warden challenge/response data to client for anti-cheat verification.
 // CURRENTLY UNUSED: This packet is never called in 1.14d. Client has full Warden infrastructure
@@ -633,33 +633,33 @@ void __fastcall SendStatChangeControlGoldByteDelta(struct D2ClientStrc * pClient
 // @wasnamed Send0x9DItemInSocket - one name on two different functions.
 // @evidence Loops GetFirstItem/GetNextItem plus GetCarriedItem, sets
 // server flag 8 and sends one 0x9D per item. 0053d330 sends exactly one.
-BOOL __fastcall SendAllSocketedItems(struct D2ClientStrc * pClient, struct D2UnitStrc * pUnit, uint32_t eItemFlags);
+BOOL __fastcall SendAllSocketedItems(struct D2ClientStrc * pClient, struct UNIT * pUnit, uint32_t eItemFlags);
 // Sends opcode 0x9C item-world packet to pClient. Fills D2SCmdItemExStrc with action, item GUID, container slot (relative to the client's player unit), then serialises the item into the bitstream with eItemFlag temporarily applied. Sends socketed children via Send0x9DItemInSocket. Halts if player unit is null or serialised size >= 0xFD.
-void __fastcall SendItemEx(struct D2ClientStrc * pClient, struct D2UnitStrc * pUnit, uint8_t nItemAction, eD2ItemFlag eItemFlag, uint32_t bIsCrude);
-void __fastcall SendItemAddToGround(struct D2ClientStrc * pClient, struct D2UnitStrc * pUnit, eD2ItemFlag eItemFlag);
+void __fastcall SendItemEx(struct D2ClientStrc * pClient, struct UNIT * pUnit, uint8_t nItemAction, eD2ItemFlag eItemFlag, uint32_t bIsCrude);
+void __fastcall SendItemAddToGround(struct D2ClientStrc * pClient, struct UNIT * pUnit, eD2ItemFlag eItemFlag);
 // @sourcefile .\GAME\SCmd.cpp
-void __fastcall SendItemPickedFromGround(struct D2ClientStrc * pClient, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItem, eD2ItemFlag eItemFlags);
+void __fastcall SendItemPickedFromGround(struct D2ClientStrc * pClient, struct UNIT * pUnit, struct UNIT * pItem, eD2ItemFlag eItemFlags);
 // @sourcefile .\GAME\SCmd.cpp
-void __fastcall SendItemDroppedToGround(struct D2ClientStrc * pClient, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItem, eD2ItemFlag eItemFlags);
+void __fastcall SendItemDroppedToGround(struct D2ClientStrc * pClient, struct UNIT * pUnit, struct UNIT * pItem, eD2ItemFlag eItemFlags);
 // @sourcefile .\GAME\SCmd.cpp
-void __fastcall SendItemOnGround(struct D2ClientStrc * pClient, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItem, eD2ItemFlag eItemFlags);
+void __fastcall SendItemOnGround(struct D2ClientStrc * pClient, struct UNIT * pUnit, struct UNIT * pItem, eD2ItemFlag eItemFlags);
 // @sourcefile .\GAME\SCmd.cpp
-void __fastcall SendItemPutInContainer(struct D2ClientStrc * pClient, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItem, eD2ItemFlag eItemFlags);
+void __fastcall SendItemPutInContainer(struct D2ClientStrc * pClient, struct UNIT * pUnit, struct UNIT * pItem, eD2ItemFlag eItemFlags);
 // @sourcefile .\GAME\SCmd.cpp
-void __fastcall SendItemAddQuantity(struct D2ClientStrc * pClient, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItem, eD2ItemFlag eItemFlags);
+void __fastcall SendItemAddQuantity(struct D2ClientStrc * pClient, struct UNIT * pUnit, struct UNIT * pItem, eD2ItemFlag eItemFlags);
 // @sourcefile .\GAME\SCmd.cpp
-void __fastcall SendItemSwapInContainer(struct D2ClientStrc * pClient, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItem, eD2ItemFlag eItemFlags);
+void __fastcall SendItemSwapInContainer(struct D2ClientStrc * pClient, struct UNIT * pUnit, struct UNIT * pItem, eD2ItemFlag eItemFlags);
 // @sourcefile .\GAME\SCmd.cpp
-void __fastcall SendItemPutInBelt(struct D2ClientStrc * pClient, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItem, eD2ItemFlag eItemFlags);
+void __fastcall SendItemPutInBelt(struct D2ClientStrc * pClient, struct UNIT * pUnit, struct UNIT * pItem, eD2ItemFlag eItemFlags);
 // EDX pPlayer: callers pass the item's owner; overwritten here before any read.
-void __fastcall SendItemRemoveFromBelt(struct D2ClientStrc * pClient, struct D2UnitStrc * pPlayer, struct D2UnitStrc * pUnit, eD2ItemFlag eItemFlag);
+void __fastcall SendItemRemoveFromBelt(struct D2ClientStrc * pClient, struct UNIT * pPlayer, struct UNIT * pUnit, eD2ItemFlag eItemFlag);
 // EDX pPlayer: callers pass the item's owner; overwritten here before any read.
-void __fastcall SendItemSwapInBelt(struct D2ClientStrc * pClient, struct D2UnitStrc * pPlayer, struct D2UnitStrc * pUnit, eD2ItemFlag eItemFlag);
+void __fastcall SendItemSwapInBelt(struct D2ClientStrc * pClient, struct UNIT * pPlayer, struct UNIT * pUnit, eD2ItemFlag eItemFlag);
 // EDX pPlayer: callers pass the item's owner; overwritten here before any read.
-void __fastcall SendItemToCursor(struct D2ClientStrc * pClient, struct D2UnitStrc * pPlayer, struct D2UnitStrc * pUnit);
+void __fastcall SendItemToCursor(struct D2ClientStrc * pClient, struct UNIT * pPlayer, struct UNIT * pUnit);
 // @sourcefile .\GAME\SCmd.cpp
 // EDX pPlayer: callers pass the item's owner; overwritten here before any read.
-void __fastcall SendItemHandleInShop(struct D2ClientStrc * pClient, struct D2UnitStrc * pPlayer, struct D2UnitStrc * pUnit, uint8_t nAction);
+void __fastcall SendItemHandleInShop(struct D2ClientStrc * pClient, struct UNIT * pPlayer, struct UNIT * pUnit, uint8_t nAction);
 BOOL __fastcall StringCheckIfStringLengthDoNotExceedSize(char * szText, int32_t nMaxLength);
 void __fastcall SendEventMessagesThunk(struct D2ClientStrc * pClient, struct D2SCmdSystemMsgStrc * pEventPacket);
 #endif // D2_MODULE_D2Game

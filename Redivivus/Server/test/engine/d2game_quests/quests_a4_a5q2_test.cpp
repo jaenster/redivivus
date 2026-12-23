@@ -33,7 +33,7 @@ void ClearRescue(D2BitBufferStrc * pRecord) {
     }
 }
 
-int CarriedRunes(::SGAMEDATA * pGame, D2UnitStrc * pPlayer) {
+int CarriedRunes(::SGAMEDATA * pGame, UNIT * pPlayer) {
     int n = 0;
     for (uint32_t c : kRunes) {
         n += D2Game::ITEMS::Items::Drop::HasQuestItem(pGame, pPlayer, c) ? 1 : 0;
@@ -41,7 +41,7 @@ int CarriedRunes(::SGAMEDATA * pGame, D2UnitStrc * pPlayer) {
     return n;
 }
 
-void DropRunes(::SGAMEDATA * pGame, D2UnitStrc * pPlayer) {
+void DropRunes(::SGAMEDATA * pGame, UNIT * pPlayer) {
     for (uint32_t c : kRunes) {
         Q::RemoveQuestItemFromPlayer(pGame, pPlayer, c);
     }
@@ -85,7 +85,7 @@ TEST_CASE("quests: A5Q2 Qual-Kehk accepts the quest and pays one to three runes 
     D2QuestDataStrc * pQuest = Quest(pGame, QUESTINT_RescueOnMountArreat);
     D2QuestDataA5Q2Strc * pBlock = pQuest->pQuestSpecificData.pA5Q2;
     D2BitBufferStrc * pRecord = tPlayer.Record();
-    D2UnitStrc * pQual = SpawnNear(pGame, tPlayer.pUnit, kQualKehk);
+    UNIT * pQual = SpawnNear(pGame, tPlayer.pUnit, kQualKehk);
     REQUIRE(pQual != nullptr);
     ClearRescue(pRecord);
     memset(pBlock, 0, sizeof(*pBlock));
@@ -183,14 +183,14 @@ TEST_CASE("quests: A5Q2 gossip and the active filter for Qual-Kehk and the priso
     ::SGAMEDATA * pGame = tPlayer.pGame;
     D2QuestDataStrc * pQuest = Quest(pGame, QUESTINT_RescueOnMountArreat);
     D2BitBufferStrc * pRecord = tPlayer.Record();
-    D2UnitStrc * pQual = SpawnNear(pGame, tPlayer.pUnit, kQualKehk);
-    D2UnitStrc * pLarzuk = SpawnNear(pGame, tPlayer.pUnit, kLarzuk, -3, 3);
+    UNIT * pQual = SpawnNear(pGame, tPlayer.pUnit, kQualKehk);
+    UNIT * pLarzuk = SpawnNear(pGame, tPlayer.pUnit, kLarzuk, -3, 3);
     REQUIRE(pQual != nullptr);
     REQUIRE(pLarzuk != nullptr);
     ClearRescue(pRecord);
     pQuest->sQuestGUID.nPlayerCount = 0;
     pQuest->bIsNotIntroduction = 1;
-    auto Says = [&](D2UnitStrc * pNpc) { return Gossip(A5Q2::NpcActivateCallback, pQuest, pGame, tPlayer.pUnit, pNpc); };
+    auto Says = [&](UNIT * pNpc) { return Gossip(A5Q2::NpcActivateCallback, pQuest, pGame, tPlayer.pUnit, pNpc); };
 
     // gdwQuestCallbackAddressQ32 {-1,0,1,2,3,4,...}: state 0 silent; 1 -> row 0; 2 -> row 1; 3 -> row 2,
     // or row 5 for Qual-Kehk once Step0x04 (a barricade broken) is set.
@@ -418,10 +418,10 @@ TEST_CASE("quests: A5Q2 a cage spawns five prisoners per barricade group") {
     CHECK(pBlock->aBarricadePos[0].x == tInit.nX);
     CHECK(pBlock->aBarricadePos[0].y == tInit.nY);
     CHECK(pBlock->abGroupAllFreed[0] == 1);
-    const std::vector<D2UnitStrc *> aPrisoners = tUnits.AddedOfClass(UNIT_MONSTER, kPrisoner);
+    const std::vector<UNIT *> aPrisoners = tUnits.AddedOfClass(UNIT_MONSTER, kPrisoner);
     CHECK(pBlock->nTotalPrisonersToFree == (int)aPrisoners.size());
     REQUIRE(aPrisoners.size() == 5);
-    for (D2UnitStrc * p : aPrisoners) {
+    for (UNIT * p : aPrisoners) {
         CHECK(A5Q2::FindBarricadeGroup(pQuest, p) == 0);
         CHECK((p->eUnitFlags & UNITFLAG_ISINIT) == UNITFLAG_ISINIT);
     }
@@ -466,10 +466,10 @@ TEST_CASE("quests: A5Q2 kills count the guards, the losses and the freed prisone
     pQuest->bIsNotIntroduction = 1;
 
     // The barricade (class 434) with two live prisoners beside it.
-    D2UnitStrc * pBarricade = SpawnNear(pGame, tPlayer.pUnit, kBarricade);
+    UNIT * pBarricade = SpawnNear(pGame, tPlayer.pUnit, kBarricade);
     REQUIRE(pBarricade != nullptr);
-    D2UnitStrc * pP1 = SpawnNear(pGame, pBarricade, kPrisoner, 2, 0);
-    D2UnitStrc * pP2 = SpawnNear(pGame, pBarricade, kPrisoner, 0, 2);
+    UNIT * pP1 = SpawnNear(pGame, pBarricade, kPrisoner, 2, 0);
+    UNIT * pP2 = SpawnNear(pGame, pBarricade, kPrisoner, 0, 2);
     REQUIRE(pP1 != nullptr);
     REQUIRE(pP2 != nullptr);
 
@@ -514,7 +514,7 @@ TEST_CASE("quests: A5Q2 kills count the guards, the losses and the freed prisone
 
     // Any other death is a prisoner lost; the fifth broadcasts journal 12, drops the latch and locks
     // out every player not done (the Act I player gets 0x5d status 0xc).
-    D2UnitStrc * pOther = SpawnNear(pGame, tPlayer.pUnit, kLarzuk, -3, 3);
+    UNIT * pOther = SpawnNear(pGame, tPlayer.pUnit, kLarzuk, -3, 3);
     REQUIRE(pOther != nullptr);
     D2QuestArgStrc tLost = MakeArg(pGame, 8, tPlayer.pUnit, pOther);
     pBlock->bQualKehkActivated = 1;
@@ -566,7 +566,7 @@ TEST_CASE("quests: A5Q2 a broken barricade opens the escape portal and grades th
     pQuest->bIsNotIntroduction = 1;
 
     // A dead barricade (class 434 in mode Dead) that belongs to group 0.
-    D2UnitStrc * pBarricade = SpawnNear(pGame, tPlayer.pUnit, kBarricade);
+    UNIT * pBarricade = SpawnNear(pGame, tPlayer.pUnit, kBarricade);
     REQUIRE(pBarricade != nullptr);
     pBlock->anBarricadeGUIDs[0] = (int)UnitGetId(pBarricade);
     D2Common::Units::GetCoords(pBarricade, &pBlock->aBarricadePos[0]);
@@ -588,7 +588,7 @@ TEST_CASE("quests: A5Q2 a broken barricade opens the escape portal and grades th
     pBlock->nTotalPrisonersToFree = 15;
     A5Q2::OnBarricadeDestroyed(pGame, tPlayer.pUnit, pBarricade);
     CHECK(pBlock->abBarricadeGroupComplete[0] == 1);
-    const std::vector<D2UnitStrc *> aPortals = tUnits.AddedOfClass(UNIT_OBJECT, kEscapePortal);
+    const std::vector<UNIT *> aPortals = tUnits.AddedOfClass(UNIT_OBJECT, kEscapePortal);
     REQUIRE(aPortals.size() == 1);
     CHECK(pBlock->abBarricadePortalSpawned[0] == 1);
     CHECK(pBlock->anBarricadePortalGUID[0] == (int)UnitGetId(aPortals[0]));
@@ -599,7 +599,7 @@ TEST_CASE("quests: A5Q2 a broken barricade opens the escape portal and grades th
     // FindBarricadePortal: a group member finds it; another unit does not. FindBarricadeGroup and
     // PrisonerTimerCallback match the GUID alone, not the unit type, and each type numbers its own
     // GUIDs: the stranger is whichever player's GUID is in neither GUID list.
-    auto InLists = [&](D2UnitStrc * p) {
+    auto InLists = [&](UNIT * p) {
         const int32_t n = (int32_t)UnitGetId(p);
         for (size_t i = 0; i < _countof(pBlock->anBarricadeGUIDs); i++) {
             if (pBlock->anBarricadeGUIDs[i] == n) {
@@ -615,7 +615,7 @@ TEST_CASE("quests: A5Q2 a broken barricade opens the escape portal and grades th
     };
     // In a fresh game the two players hold GUIDs 1 and 2, the same numbers as the first objects and
     // monsters; then a spawned monster past them is the stranger.
-    auto Stranger = [&]() -> D2UnitStrc * {
+    auto Stranger = [&]() -> UNIT * {
         if (!InLists(tPlayer.pUnit)) {
             return tPlayer.pUnit;
         }
@@ -623,16 +623,16 @@ TEST_CASE("quests: A5Q2 a broken barricade opens the escape portal and grades th
             return tMate.pUnit;
         }
         for (int i = 0; i < 8; i++) {
-            D2UnitStrc * p = SpawnNear(pGame, tPlayer.pUnit, kPrisoner, 3 + i, 3);
+            UNIT * p = SpawnNear(pGame, tPlayer.pUnit, kPrisoner, 3 + i, 3);
             if (p != nullptr && !InLists(p)) {
                 return p;
             }
         }
         return nullptr;
     };
-    D2UnitStrc * pStranger = Stranger();
+    UNIT * pStranger = Stranger();
     REQUIRE(pStranger != nullptr);
-    D2UnitStrc * pFound = nullptr;
+    UNIT * pFound = nullptr;
     CHECK(A5Q2::FindBarricadePortal(pGame, pBarricade, &pFound) == 1);
     CHECK(pFound == aPortals[0]);
     CHECK(A5Q2::FindBarricadePortal(pGame, pStranger, &pFound) == 0);
@@ -642,7 +642,7 @@ TEST_CASE("quests: A5Q2 a broken barricade opens the escape portal and grades th
 
     // PrisonerTimerCallback on the portal: Neutral -> Walk; Walk counts once its group's guards are
     // dead, past 5 the prisoner arrives -> GetHit; GetHit -> Attack1; every step re-arms 25 frames.
-    D2UnitStrc * pWalker = SpawnNear(pGame, tPlayer.pUnit, kPrisoner, -3, -3);
+    UNIT * pWalker = SpawnNear(pGame, tPlayer.pUnit, kPrisoner, -3, -3);
     REQUIRE(pWalker != nullptr);
     pBlock->anBarricadePortalGUID[1] = (int)UnitGetId(pWalker);
     D2Common::Units::ChangeAnimMode(pWalker, 1);

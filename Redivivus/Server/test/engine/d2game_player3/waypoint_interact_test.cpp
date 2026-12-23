@@ -21,7 +21,7 @@ constexpr uint16_t kRogueEncampment = 1;
 constexpr uint16_t kBloodMoor = 2;
 constexpr uint16_t kColdPlains = 3;
 
-eD2ServerIncomingStatus Take(D2UnitStrc * pPlayer, uint32_t nGuid, uint16_t nArea) {
+eD2ServerIncomingStatus Take(UNIT * pPlayer, uint32_t nGuid, uint16_t nArea) {
     D2CCmdWarpToWaypointStrc t;
     memset(&t, 0, sizeof(t));
     t.nCmd = 0x49;
@@ -30,19 +30,19 @@ eD2ServerIncomingStatus Take(D2UnitStrc * pPlayer, uint32_t nGuid, uint16_t nAre
     return PM::ReceiveTakeWaypoint(Town().pGame, pPlayer, &t, 9);
 }
 
-D2UnitStrc * Waypoint(D2UnitStrc * pPlayer, int nDx, int nDy) {
+UNIT * Waypoint(UNIT * pPlayer, int nDx, int nDy) {
     const int nClass = FirstWithOperateFn(23);
     if (nClass < 0) {
         return nullptr;
     }
-    D2UnitStrc * pWp = SpawnObject(pPlayer, nClass, nDx, nDy);
+    UNIT * pWp = SpawnObject(pPlayer, nClass, nDx, nDy);
     if (pWp) {
         D2Common::Units::ChangeAnimMode(pWp, 0);
     }
     return pWp;
 }
 
-bool Interacting(D2UnitStrc * pPlayer, D2UnitStrc * pObject) {
+bool Interacting(UNIT * pPlayer, UNIT * pObject) {
     eD2UnitType eType = 0;
     uint32_t nGuid = 0;
     return D2Game::UNIT::SUnit::GetInteractInfo(pPlayer, &eType, &nGuid) && eType == UNIT_OBJECT && nGuid == pObject->dwId;
@@ -57,7 +57,7 @@ TEST_CASE("player3: a waypoint request is checked for the hostile delay, the way
     TestPlayer tPlayer(0, "P3Waypoint");
     REQUIRE(tPlayer.Ok());
     UnitScope tScope;
-    D2UnitStrc * pWp = Waypoint(tPlayer.pUnit, 3, 3);
+    UNIT * pWp = Waypoint(tPlayer.pUnit, 3, 3);
     REQUIRE(pWp != nullptr);
     D2UnitDataPlayerStrc * pData = D2Common::Units::GetPlayerData(tPlayer.pUnit);
     REQUIRE(pData != nullptr);
@@ -92,7 +92,7 @@ TEST_CASE("player3: a waypoint further than 10 subtiles is out of reach except f
         TestPlayer tPlayer(0, "P3WpFar0");
         REQUIRE(tPlayer.Ok());
         UnitScope tScope;
-        D2UnitStrc * pWp = Waypoint(tPlayer.pUnit, 14, 0);
+        UNIT * pWp = Waypoint(tPlayer.pUnit, 14, 0);
         REQUIRE(pWp != nullptr);
         CHECK(Take(tPlayer.pUnit, pWp->dwId, kBloodMoor) == SERVERSTATUS_BAD_TARGET);
     }
@@ -100,7 +100,7 @@ TEST_CASE("player3: a waypoint further than 10 subtiles is out of reach except f
         TestPlayer tPlayer(1, "P3WpFar1");
         REQUIRE(tPlayer.Ok());
         UnitScope tScope;
-        D2UnitStrc * pWp = Waypoint(tPlayer.pUnit, 14, 0);
+        UNIT * pWp = Waypoint(tPlayer.pUnit, 14, 0);
         REQUIRE(pWp != nullptr);
         // In reach (0x16), so the destination check decides.
         CHECK(Take(tPlayer.pUnit, pWp->dwId, kBloodMoor) == SERVERSTATUS_BAD_PARAMS);
@@ -114,7 +114,7 @@ TEST_CASE("player3: interacting with an object operates it in reach and refuses 
     TestPlayer tPlayer(0, "P3Object");
     REQUIRE(tPlayer.Ok());
     UnitScope tScope;
-    D2UnitStrc * pWp = Waypoint(tPlayer.pUnit, 2, 2);
+    UNIT * pWp = Waypoint(tPlayer.pUnit, 2, 2);
     REQUIRE(pWp != nullptr);
     const uint32_t nMode = pWp->eAnimMode.eObjectMode;
     pWp->eAnimMode.eObjectMode = (decltype(pWp->eAnimMode.eObjectMode))8;

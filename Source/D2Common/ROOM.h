@@ -22,7 +22,7 @@ struct D2DrlgActStrc;
 struct D2DrlgDeleteStrc;
 struct D2DrlgRoomTilesStrc;
 struct D2RoomExStrc;
-struct D2UnitStrc;
+struct UNIT;
 typedef uint16_t eCollisionFlags;
 
 // Data types
@@ -46,7 +46,7 @@ struct ROOM {
     /* 0x10 */ struct D2RoomExStrc * pRoomEx; // Back-pointer to DRLG room
     /* 0x14 */ int nCurrentDeathIndex; // Low byte is the write index into nLastDeadGUIDs; masked & 3 at DUNGEON 1876.
     /* 0x18 */ struct D2DrlgDeleteStrc * pDrlgDelete; // Linked list of pending deletions
-    /* 0x1C */ struct D2UnitStrc * pUnitUpdate; // Head of unit update linked list (via pUnitNext_0)
+    /* 0x1C */ struct UNIT * pUnitUpdate; // Head of unit update linked list (via pUnitNext_0)
     /* 0x20 */ struct D2RoomCollisionGridStrc * pCollisionGrid; // Subtile collision map
     /* 0x24 */ uint32_t nRoomListCount; // Number of entries in ppRoomList
     /* 0x28 */ int nPlayerUnits; // Count of allied units (players + friendly monsters)
@@ -57,7 +57,7 @@ struct ROOM {
     /* 0x48 */ struct D2ClientStrc * * phClients; // Array of client pointers (struct D2ClientStrc*[nClientsMax])
     /* 0x4C */ D2DrlgRoomCoordsStrc tCoords; // Room coordinates in subtile and tile space
     /* 0x6C */ D2SeedStrc sSeed; // Room RNG seed
-    /* 0x74 */ struct D2UnitStrc * pUnitList; // Head of unit linked list (via pRoomFirstUnit)
+    /* 0x74 */ struct UNIT * pUnitList; // Head of unit linked list (via pRoomFirstUnit)
     /* 0x78 */ int nClientsCount; // Current number of clients in phClients array
     /* 0x7C */ struct ROOM * pDrlgRoomNext; // Next room in act room linked list (D2DrlgActStrc.pRoom)
 };

@@ -49,9 +49,9 @@ const eD2Skills kWhirlwind = 151;      // weapsel 2: the primary, or the other b
 // A player of this class with a skill list and an inventory, holding pRight (GUID 20) and pLeft
 // (GUID 21), either of which may be absent, with the primary weapon GUID nPrimary.
 struct Hands {
-    D2UnitStrc * pUnit;
-    D2UnitStrc * pRight;
-    D2UnitStrc * pLeft;
+    UNIT * pUnit;
+    UNIT * pRight;
+    UNIT * pLeft;
     Hands(int nClass, uint32_t nRight, uint32_t nLeft, int32_t nPrimary) {
         pUnit = D2cNewUnit(UNIT_PLAYER, nClass, 1, kD2cSkills | kD2cInventory);
         pRight = nRight ? D2cNewItemByCode(nRight, 20) : nullptr;

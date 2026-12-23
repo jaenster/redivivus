@@ -14,9 +14,9 @@ using namespace d2game_units;
 
 namespace {
 
-int MissilesOf(D2UnitStrc * pOwner, int nMissile) {
+int MissilesOf(UNIT * pOwner, int nMissile) {
     int n = 0;
-    for (D2UnitStrc * p : UnitsOfType(UNIT_MISSILE)) {
+    for (UNIT * p : UnitsOfType(UNIT_MISSILE)) {
         if (p->eOwnerType == UNIT_MONSTER && p->nOwnerGUID == pOwner->dwId && p->nClassId == nMissile) {
             n++;
         }
@@ -25,7 +25,7 @@ int MissilesOf(D2UnitStrc * pOwner, int nMissile) {
 }
 
 // monstats.txt row 0, skeleton1, three tiles east of the arena's player.
-D2UnitStrc * Skeleton(Arena & tArena) {
+UNIT * Skeleton(Arena & tArena) {
     const POINT tAt = Coords(tArena.Player());
     return D2Game::Monsters::Spawn::SpawnMonster(GetWorld()->pGame, D2Common::Units::UnitGetRoom(tArena.Player()), 0, tAt.x + 3, tAt.y, 1);
 }
@@ -39,7 +39,7 @@ TEST_CASE("monai: a lightning-enchanted burst fires eight bolts at most once in 
     REQUIRE(tArena.Ok());
     ResetSeed(0xc001);
     tArena.Run(12);
-    D2UnitStrc * pMon = Skeleton(tArena);
+    UNIT * pMon = Skeleton(tArena);
     REQUIRE(pMon != nullptr);
     ::SGAMEDATA * pGame = GetWorld()->pGame;
     // CastLightningUniqueBolts (1.14d mac 0x001e777a): nothing without the trigger.
@@ -62,7 +62,7 @@ TEST_CASE("monai: the bug lightning death burst fires two bolts in each of four 
     Arena tArena;
     REQUIRE(tArena.Ok());
     ResetSeed(0xc002);
-    D2UnitStrc * pMon = Skeleton(tArena);
+    UNIT * pMon = Skeleton(tArena);
     REQUIRE(pMon != nullptr);
     // BugLightningDeathBolts (1.14d mac 0x001e7c96): MISSILE_Buglightning, 4 x 2.
     D2Game::Monsters::BugLightningDeathBolts(GetWorld()->pGame, pMon, 0, 0);
@@ -75,7 +75,7 @@ TEST_CASE("monai: the cold death ring is a ring of cold unique missiles only whe
     Arena tArena;
     REQUIRE(tArena.Ok());
     ResetSeed(0xc003);
-    D2UnitStrc * pMon = Skeleton(tArena);
+    UNIT * pMon = Skeleton(tArena);
     REQUIRE(pMon != nullptr);
     D2Game::Monsters::DeathMissileRing(GetWorld()->pGame, pMon, 0, 0);
     CHECK(MissilesOf(pMon, MISSILE_Coldunique) == 0);
@@ -90,7 +90,7 @@ TEST_CASE("monai: the amplify damage curse puts the skills.txt target state on t
     Arena tArena;
     REQUIRE(tArena.Ok());
     ResetSeed(0xc004);
-    D2UnitStrc * pMon = Skeleton(tArena);
+    UNIT * pMon = Skeleton(tArena);
     REQUIRE(pMon != nullptr);
     D2SkillsTxt * pSkill = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + SKILL_AmplifyDamage;
     // skills.txt Amplify Damage: auratargetstate amplifydamage.
@@ -109,7 +109,7 @@ TEST_CASE("monai: a corpse explosion beside a player burns it with physical and 
     Arena tArena;
     REQUIRE(tArena.Ok());
     ResetSeed(0xc005);
-    D2UnitStrc * pMon = Skeleton(tArena);
+    UNIT * pMon = Skeleton(tArena);
     REQUIRE(pMon != nullptr);
     const int nBefore = Stat(tArena.Player(), UNITSTAT_hitpoints);
     // CorpseExplode (1.14d mac 0x001e6e99): a Monstercorpseexplode missile at the corpse, then area

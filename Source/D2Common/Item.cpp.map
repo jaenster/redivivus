@@ -42,7 +42,7 @@
       ],
       "usedTypes": [
         "D2SetItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2States",
         "int16_t",
         "uint32_t",
@@ -90,7 +90,7 @@
       "usedTypes": [
         "D2SetItemsTxt",
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2States",
         "int32_t"
       ],
@@ -129,7 +129,7 @@
         "ManageSetBonusStatList"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],

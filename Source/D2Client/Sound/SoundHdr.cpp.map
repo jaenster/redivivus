@@ -52,7 +52,7 @@
       ],
       "usedTypes": [
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "eD2LevelId"
       ],
       "dh": "166e8b5e"
@@ -77,7 +77,7 @@
       "usedTypes": [
         "D2LevelsTxt",
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "eD2LevelId",
         "uint32_t"
       ],

@@ -21,20 +21,20 @@ constexpr int32_t kAcceptRequest = 3;
 constexpr int32_t kAcceptTrade = 4;
 constexpr int32_t kOfferGold = 8;
 
-D2UnitDataPlayerStrc * Data(D2UnitStrc * pPlayer) {
+D2UnitDataPlayerStrc * Data(UNIT * pPlayer) {
     return D2Common::Units::GetPlayerData(pPlayer);
 }
 
 // The server flushes item updates to the client each tick; the trade buttons wait for that.
-void Flush(D2UnitStrc * pPlayer) {
+void Flush(UNIT * pPlayer) {
     D2Game::UNIT::ProcessInventoryUpdates(Town().pGame, pPlayer);
 }
 
 struct Pair {
     Hero tA{0, "seller"};
     Hero tB{1, "buyer"};
-    D2UnitStrc * A() { return tA.pPlayer; }
-    D2UnitStrc * B() { return tB.pPlayer; }
+    UNIT * A() { return tA.pPlayer; }
+    UNIT * B() { return tB.pPlayer; }
     // A asks B to trade (the 0x13 interact-with-player handler's server half), B accepts.
     void Open() {
         Flush(A());
@@ -43,7 +43,7 @@ struct Pair {
         Trade::ClickButton(Town().pGame, B(), kAcceptRequest, 0);
     }
     // A puts its own item into the trade window (pack -> cursor -> trade grid).
-    bool Offer(D2UnitStrc * pItem) {
+    bool Offer(UNIT * pItem) {
         uint32_t nResult = 0;
         IMode::TakeItemToCursor(Town().pGame, A(), UnitGetId(pItem), &nResult, 1, 0, nullptr, 0);
         return ToGrid(A(), pItem, 0, 0, false, INVPAGE_TRADEGRID2);
@@ -56,8 +56,8 @@ struct Pair {
     }
 };
 
-bool Owns(D2UnitStrc * pPlayer, D2UnitStrc * pItem) {
-    for (D2UnitStrc * p = Inv::GetFirstItem(InvOf(pPlayer)); p; p = Inv::GetNextItem(p)) {
+bool Owns(UNIT * pPlayer, UNIT * pItem) {
+    for (UNIT * p = Inv::GetFirstItem(InvOf(pPlayer)); p; p = Inv::GetNextItem(p)) {
         if (p == pItem) {
             return true;
         }
@@ -98,7 +98,7 @@ TEST_CASE("d2game items: an accepted trade moves the offered item and gold acros
     SetStat(tPair.B(), UNITSTAT_level, 20);
     SetStat(tPair.A(), UNITSTAT_gold, 1000);
     SetStat(tPair.B(), UNITSTAT_gold, 2000);
-    D2UnitStrc * pCap = GiveItem(tPair.A(), "cap", 0, 0);
+    UNIT * pCap = GiveItem(tPair.A(), "cap", 0, 0);
     REQUIRE(pCap != nullptr);
     tPair.Open();
     REQUIRE(tPair.Offer(pCap));
@@ -153,7 +153,7 @@ TEST_CASE("d2game items: cancelling a trade returns the offered item to its owne
     Pair tPair;
     SetStat(tPair.B(), UNITSTAT_level, 30);
     SetStat(tPair.B(), UNITSTAT_gold, 3000);
-    D2UnitStrc * pCap = GiveItem(tPair.A(), "cap", 0, 0);
+    UNIT * pCap = GiveItem(tPair.A(), "cap", 0, 0);
     REQUIRE(pCap != nullptr);
     tPair.Open();
     REQUIRE(tPair.Offer(pCap));
@@ -166,7 +166,7 @@ TEST_CASE("d2game items: cancelling a trade returns the offered item to its owne
     CHECK(Stat(tPair.B(), UNITSTAT_gold) == 3000);
     CHECK(CountItems(tPair.A(), ClassIdOf("cap")) == 1);
     CHECK(CountItems(tPair.B(), ClassIdOf("cap")) == 0);
-    for (D2UnitStrc * p = Inv::GetFirstItem(InvOf(tPair.A())); p; p = Inv::GetNextItem(p)) {
+    for (UNIT * p = Inv::GetFirstItem(InvOf(tPair.A())); p; p = Inv::GetNextItem(p)) {
         CHECK(CItems::GetContainingInventoryPage(p) == INVPAGE_INVENTORY);
     }
     eD2UnitType eType = NUM_UNITTYPE;

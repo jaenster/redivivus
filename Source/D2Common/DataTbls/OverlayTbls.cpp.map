@@ -279,7 +279,7 @@
       ],
       "usedTypes": [
         "D2MonStats2Txt",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "113a0a6c",
@@ -342,7 +342,7 @@
       "usedTypes": [
         "D2MonStats2Txt",
         "ROOM",
-        "D2UnitStrc",
+        "UNIT",
         "eAct",
         "eD2LevelId",
         "int32_t",

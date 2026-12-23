@@ -16,7 +16,7 @@
 
 // Forward declarations
 struct ROOM;
-struct D2UnitStrc;
+struct UNIT;
 
 // Data types
 #ifndef D2_DEFINED_D2PathDirectionVectorStrc
@@ -44,7 +44,7 @@ int32_t __stdcall DrawGetWorldOffsetY();
 void __fastcall ConvertCoordToPerspectiveView(int * pX, int * pY);
 void __fastcall DrawDrawRoomUnits(struct ROOM * pRoom);
 void __fastcall DebugDrawRoomBoundsRect(int32_t nX, int32_t nY, BYTE bColor);
-void __stdcall DebugDrawUnitShadowBounds(struct D2UnitStrc * pUnit);
+void __stdcall DebugDrawUnitShadowBounds(struct UNIT * pUnit);
 void __stdcall DebugDrawWarpUnitBounds();
 void __stdcall DrawUpdateMouseWorldOffsets();
 void __stdcall DrawDrawRoomCollisionGrid(struct ROOM * pRoom);

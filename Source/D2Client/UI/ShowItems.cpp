@@ -205,7 +205,7 @@ BOOL __fastcall DrawGroundItemTooltip(int * pnX, int * pnY, int * pnRight, int *
 }
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_7(D2UnitStrc * p) {
+static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_7(::UNIT * p) {
     if (!p) {
         return 0;
     }
@@ -216,7 +216,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_7(D2UnitStrc * p)
 // 1.14d mac: 000dceef
 void __stdcall DrawAltItems() {
     const uint32_t bPerspectiveActive = D2gfx::D2GFX::IsPerspectiveActive();
-    D2UnitStrc* pPlayerUnit = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayerUnit = UNIT::Player::GetPlayerUnitUI();
     if (!pPlayerUnit) {
       return;
     }
@@ -226,7 +226,7 @@ void __stdcall DrawAltItems() {
       return;
     }
 
-    D2UnitStrc* pSelectedUnit = GAME::Select::GetSelectedUnit();
+    ::UNIT* pSelectedUnit = GAME::Select::GetSelectedUnit();
     const int nMouseX = Cursor::GetMouseX();
     const int nMouseY = Cursor::GetMouseY();
     ROOM** pRoomList;
@@ -236,7 +236,7 @@ void __stdcall DrawAltItems() {
     sgnNumShowItems = 0;
     BOOL bFoundMatch = FALSE;
     for (uint32_t nRoomIndex = 0; nRoomIndex < nRoomCount; nRoomIndex++) {
-      for (D2UnitStrc* pItem = pRoomList[nRoomIndex]->pUnitList; pItem; pItem = pItem->ptRoomNext) {
+      for (::UNIT* pItem = pRoomList[nRoomIndex]->pUnitList; pItem; pItem = pItem->ptRoomNext) {
         if (!FlagBit_D2UnitStrc_eUnitFlagsEx_7(pItem) || UnitGetType(pItem) != UNIT_ITEM || sgnNumShowItems >= 0x20) {
           continue;
         }

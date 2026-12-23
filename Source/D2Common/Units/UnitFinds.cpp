@@ -39,21 +39,21 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2UnitFindsStrc) == 0x3c, "D2_NEW_A
 
 #ifndef RECON_FPTD_UNITFINDTEST
 #define RECON_FPTD_UNITFINDTEST
-typedef int (__fastcall *UNITFINDTEST)(D2UnitStrc * pUnit, D2UnitFindArgStrc * pUnitFindArg);
+typedef int (__fastcall *UNITFINDTEST)(UNIT * pUnit, D2UnitFindArgStrc * pUnitFindArg);
 #endif
 #ifndef RECON_FPTD_fpUnitTest
 #define RECON_FPTD_fpUnitTest
-typedef int (__fastcall *fpUnitTest)(D2UnitStrc *, D2UnitStrc *);
+typedef int (__fastcall *fpUnitTest)(UNIT *, UNIT *);
 #endif
 
 namespace D2Common::Units::UnitFinds {
 
 // Returns TRUE if pUnit and pSrcUnit are in the same room or adjacent (neighbored) rooms. Gets the adjacent room list of pSrcUnit's room via DrlgRoomGetAdjacentRoomsList, then linearly scans for pUnit's room. Asserts non-null inputs; halts with an internal error if either unit is null.
-BOOL __stdcall AreUnitsInNeighboredRooms(D2UnitStrc * pUnit, D2UnitStrc * pSrcUnit) {
+BOOL __stdcall AreUnitsInNeighboredRooms(UNIT * pUnit, UNIT * pSrcUnit) {
     ROOM* pUnitRoom;
     int nRoomIdx;
     int nUnit;
-    D2UnitStrc* pUnitSaved = pUnit;
+    UNIT* pUnitSaved = pUnit;
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x18);
       exit(-1);
@@ -86,9 +86,9 @@ BOOL __stdcall AreUnitsInNeighboredRooms(D2UnitStrc * pUnit, D2UnitStrc * pSrcUn
     }
 }
 
-// Searches all rooms adjacent to pRoom for a unit matching eUnitType and nClassId. Gets the adjacent room list via DrlgRoomGetAdjacentRoomsList, then iterates each room's pUnitList chain comparing eUnitType and nClassId. Returns the first matching D2UnitStrc*, or NULL if not found. Halts with an internal error if pRoom is null.
+// Searches all rooms adjacent to pRoom for a unit matching eUnitType and nClassId. Gets the adjacent room list via DrlgRoomGetAdjacentRoomsList, then iterates each room's pUnitList chain comparing eUnitType and nClassId. Returns the first matching UNIT*, or NULL if not found. Halts with an internal error if pRoom is null.
 // 1.14d mac: 0018d856
-D2UnitStrc * __stdcall FindUnitInNeighboredRooms(ROOM * pRoom, eD2UnitType eUnitType, int32_t nClassId) {
+UNIT * __stdcall FindUnitInNeighboredRooms(ROOM * pRoom, eD2UnitType eUnitType, int32_t nClassId) {
     ROOM** ppAdjacentRooms;
     int nRoom;
     if (!pRoom) {
@@ -98,7 +98,7 @@ D2UnitStrc * __stdcall FindUnitInNeighboredRooms(ROOM * pRoom, eD2UnitType eUnit
 
     DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nRoom);
     for (int nAdjacentRoomIdx = 0; nAdjacentRoomIdx < nRoom; nAdjacentRoomIdx++) {
-      for (D2UnitStrc* pUnitIter = ppAdjacentRooms[nAdjacentRoomIdx]->pUnitList; pUnitIter; pUnitIter = pUnitIter->ptRoomNext) {
+      for (UNIT* pUnitIter = ppAdjacentRooms[nAdjacentRoomIdx]->pUnitList; pUnitIter; pUnitIter = pUnitIter->ptRoomNext) {
         if ((!pUnitIter ? NUM_UNITTYPE : UnitGetType(pUnitIter)) == eUnitType && (!pUnitIter ? -1 : UnitGetClass(pUnitIter)) == nClassId) {
           return pUnitIter;
         }
@@ -135,8 +135,8 @@ static BOOL sCheckRoomIfInRange(ROOM * pRoom, int32_t nX, int32_t nY, int32_t nD
     return 0;
 }
 
-int32_t __stdcall GetTestedUnitsFromRoom(ROOM * pRoom, D2UnitStrc * * ppUnitList, UNITFINDTEST nfpUnitTest, D2UnitFindArgStrc * pUnitFindArg) {
-    D2UnitStrc* pUnit = pRoom->pUnitList;
+int32_t __stdcall GetTestedUnitsFromRoom(ROOM * pRoom, UNIT * * ppUnitList, UNITFINDTEST nfpUnitTest, D2UnitFindArgStrc * pUnitFindArg) {
+    UNIT* pUnit = pRoom->pUnitList;
     int nCount = 0;
     BOOL bBadPtr = IsBadCodePtr((FARPROC)nfpUnitTest);
     if (bBadPtr) {
@@ -166,14 +166,14 @@ int32_t __stdcall GetTestedUnitsFromRoom(ROOM * pRoom, D2UnitStrc * * ppUnitList
 
 // Searches all rooms adjacent to pUnit's room for the nearest unit passing a caller-supplied predicate (fpUnitTest). Iterates each room's unit list, computes distance via GetDistanceToXY, and returns the closest unit within nRoomIdx tiles (0 = unlimited). Returns NULL if no candidate passes. Halts on bad function pointer.
 // 1.14d mac: 0018d8e1
-D2UnitStrc * __stdcall GetNearestTestedUnit(D2UnitStrc * pUnit, int32_t nX, int32_t nY, int32_t nRoomIdx, fpUnitTest nfpUnitTest) {
+UNIT * __stdcall GetNearestTestedUnit(UNIT * pUnit, int32_t nX, int32_t nY, int32_t nRoomIdx, fpUnitTest nfpUnitTest) {
     int32_t nDistToUnit;
     int nDist;
-    D2UnitStrc* pBestUnit;
+    UNIT* pBestUnit;
     int nRoomCount;
     int32_t nBestDist;
     ROOM** ppRoomList;
-    D2UnitStrc* pCandUnit;
+    UNIT* pCandUnit;
     ROOM* pRoom = UnitGetRoom(pUnit);
     if (!pRoom) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x90);
@@ -214,7 +214,7 @@ D2UnitStrc * __stdcall GetNearestTestedUnit(D2UnitStrc * pUnit, int32_t nX, int3
 }
 
 // @sourcefile .\UNITS\UnitFinds.cpp
-static void sExpandUnitFinds(D2UnitFindDataStrc * pUnitFindData, D2UnitStrc * pUnit) {
+static void sExpandUnitFinds(D2UnitFindDataStrc * pUnitFindData, UNIT * pUnit) {
     if (!pUnitFindData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc0);
       exit(-1);
@@ -269,7 +269,7 @@ void __stdcall FreeUnitFindData(D2UnitFindDataStrc * pUnitFindData) {
 
 // Predicate callback for the unit-find / nearby-unit search system. Tests one candidate pUnit against the search criteria in pUnitFindArg (center nX/nY, radius nDistance, type/state bitmask nFlags). Rejects on: result array full; out of squared range; unit type not enabled by flags; wrong life/death state (flag 0x1000 inverts to require dead); monster undead-only filter (4); missile non-targetable; not attackable (high bit) / not valid target (0x400); in-town exclusion (0x100); and a line-of-sight wall check (0x200) stepping cells via StepFieldTowardsPoint + CheckCollisionBlockPlayerMissile. Optionally invokes a custom fpUnitTest (0x800). On pass, increments pUnitFindArg->nIndex and returns 1; else 0.
 // 1.14d mac: 0018de03
-int32_t __stdcall TestUnit(D2UnitStrc * pUnit, D2UnitFindArgStrc * pUnitFindArg) {
+int32_t __stdcall TestUnit(UNIT * pUnit, D2UnitFindArgStrc * pUnitFindArg) {
     BOOL bIsUndead;
     D2MissilesTxt* pMissileTxt;
     uint32_t bAttackable;
@@ -286,7 +286,7 @@ int32_t __stdcall TestUnit(D2UnitStrc * pUnit, D2UnitFindArgStrc * pUnitFindArg)
     int nUnit;
     int nUnitFindArg;
     D2UnitFindArgStrc* pArgs = pUnitFindArg;
-    D2UnitStrc* pTestUnit = pUnit;
+    UNIT* pTestUnit = pUnit;
     if (!pUnitFindArg) {
       return 0;
     }
@@ -456,9 +456,9 @@ int32_t __stdcall UnitFindCullRange(D2UnitFindDataStrc * pUnitFindData) {
         continue;
       }
 
-      D2UnitStrc* pUnit = ppRoomList[i]->pUnitList;
+      UNIT* pUnit = ppRoomList[i]->pUnitList;
       while (pUnit) {
-        D2UnitStrc* pNext = pUnit->ptRoomNext;
+        UNIT* pNext = pUnit->ptRoomNext;
         int32_t bMatch;
         if (pUnitFindData->fpUnitTest) {
           if (IsBadCodePtr((FARPROC)pUnitFindData->fpUnitTest)) {

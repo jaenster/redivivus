@@ -21,7 +21,7 @@ namespace Dmg = D2Game::UNIT::SUnitDmg;
 constexpr int kAvoid = 18;
 constexpr int kEvade = 29;
 
-int Mode(D2UnitStrc * pUnit) {
+int Mode(UNIT * pUnit) {
     return (int)pUnit->eAnimMode.ePlayerMode;
 }
 
@@ -42,8 +42,8 @@ TEST_CASE("skills4: GetHitCalculation starts the avoid skill in mode 0xd and fla
     FieldPlayer tPlayer(0, "Sk4Avoid");
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.Unit();
-    D2UnitStrc * pSkeleton = SpawnNear(pUnit, 0, 3, 0);
+    UNIT * pUnit = tPlayer.Unit();
+    UNIT * pSkeleton = SpawnNear(pUnit, 0, 3, 0);
     REQUIRE(pSkeleton != nullptr);
     const std::vector<bool> aBefore = States(pUnit);
     // Result flag 0x100 with no avoid list: nothing.
@@ -69,8 +69,8 @@ TEST_CASE("skills4: GetHitCalculation gives an evading player the remove-state e
     FieldPlayer tPlayer(0, "Sk4Evade");
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.Unit();
-    D2UnitStrc * pSkeleton = SpawnNear(pUnit, 0, 3, 0);
+    UNIT * pUnit = tPlayer.Unit();
+    UNIT * pSkeleton = SpawnNear(pUnit, 0, 3, 0);
     REQUIRE(pSkeleton != nullptr);
     const std::vector<bool> aBefore = States(pUnit);
     pUnit->eUnitFlags &= ~UNITFLAG_HASEVENTSOUND;
@@ -98,9 +98,9 @@ TEST_CASE("skills4: GetHitCalculation turns knockback on a monster without a kno
     FieldPlayer tPlayer(4, "Sk4Kb");
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.Unit();
+    UNIT * pUnit = tPlayer.Unit();
     // A monster class with no knockback mode (monstats2 mKB, stat flag 0xd) that spawns here.
-    D2UnitStrc * pVictim = nullptr;
+    UNIT * pVictim = nullptr;
     for (int nClass = 0; nClass < 200 && !pVictim; nClass++) {
         if (D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(nClass, 0xd) || !d2game_units::MonStats(nClass) ||
             !D2Common::DATATBLS::MonsterTbls::MonStatsGetFlagsByBitOffset(nClass, killable)) {
@@ -122,9 +122,9 @@ TEST_CASE("skills4: GetHitCalculation leaves an unblocking monster standing and 
     FieldPlayer tPlayer(4, "Sk4Blk");
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.Unit();
+    UNIT * pUnit = tPlayer.Unit();
     // monstats 0 skeleton: no block mode (monstats2 mBL, flag 6), so 0x10 sets AI state 0x13 instead.
-    D2UnitStrc * pSkeleton = SpawnNear(pUnit, 0, 4, 0);
+    UNIT * pSkeleton = SpawnNear(pUnit, 0, 4, 0);
     REQUIRE(pSkeleton != nullptr);
     if (!D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(0, 6)) {
         D2DamageStrc tBlock = Damage(0x10);
@@ -150,8 +150,8 @@ TEST_CASE("skills4: KillMonster on a player victim only awards and leaves the pl
     FieldPlayer tPlayer(4, "Sk4KillP");
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.Unit();
-    D2UnitStrc * pSkeleton = SpawnNear(pUnit, 0, 4, 0);
+    UNIT * pUnit = tPlayer.Unit();
+    UNIT * pSkeleton = SpawnNear(pUnit, 0, 4, 0);
     REQUIRE(pSkeleton != nullptr);
     // 0x0057ccb0: a player victim passes the mode checks, gets the attacker's kill handling and then
     // returns before the monster death (UnitGetType != UNIT_MONSTER).

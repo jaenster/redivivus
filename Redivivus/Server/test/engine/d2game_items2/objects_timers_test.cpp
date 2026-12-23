@@ -32,7 +32,7 @@ Spot ColdPlains() {
     return t;
 }
 
-D2UnitStrc * SpawnAt(const Spot & t, int nClass) {
+UNIT * SpawnAt(const Spot & t, int nClass) {
     return D2Game::UNIT::SUnit::SpawnUnitByType(t.pGame, t.pRoom, UNIT_OBJECT, nClass, t.nX, t.nY, 0, 0);
 }
 
@@ -48,7 +48,7 @@ int PlainRow() {
     return -1;
 }
 
-uint32_t Timer(const Spot & t, D2UnitStrc * pUnit, int nType) {
+uint32_t Timer(const Spot & t, UNIT * pUnit, int nType) {
     return D2Game::GAME::Event::GetTimerFrame(t.pGame, pUnit, (eD2TimerTypeDWORD)nType);
 }
 
@@ -76,7 +76,7 @@ TEST_CASE("d2game items2: a day-night object follows the act's period of day on 
     for (int i = 0; i < 3; i++) {
         CAPTURE(aStart[i]);
         UnitScope tScope;
-        D2UnitStrc * pLight = SpawnAt(t, nRow);
+        UNIT * pLight = SpawnAt(t, nRow);
         REQUIRE(pLight != nullptr);
         D2Common::Units::ChangeAnimMode(pLight, aStart[i]);
         OMode::ObjmodeUpdateDayNightState(t.pGame, pLight);
@@ -113,7 +113,7 @@ TEST_CASE("d2game items2: object 399 starts operating from neutral or opened on 
     for (int i = 0; i < 3; i++) {
         CAPTURE(aStart[i]);
         UnitScope tScope;
-        D2UnitStrc * pObject = D2Game::UNIT::SUnit::CreateUnit(UNIT_OBJECT, 399, t.nX, t.nY, t.pGame, t.pRoom, 1, 0, 0);
+        UNIT * pObject = D2Game::UNIT::SUnit::CreateUnit(UNIT_OBJECT, 399, t.nX, t.nY, t.pGame, t.pRoom, 1, 0, 0);
         REQUIRE(pObject != nullptr);
         D2Common::Units::ChangeAnimMode(pObject, aStart[i]);
         OMode::ObjmodeUpdateDayNightState(t.pGame, pObject);
@@ -137,7 +137,7 @@ TEST_CASE("d2game items2: an opened object closes over a standing unit and opens
     REQUIRE(t.pRoom != nullptr);
     UnitScope tScope;
     const int nRow = PlainRow();
-    D2UnitStrc * pObject = SpawnAt(t, nRow);
+    UNIT * pObject = SpawnAt(t, nRow);
     REQUIRE(pObject != nullptr);
     POINT tAt = {};
     D2Common::Units::GetCoords(pObject, &tAt);

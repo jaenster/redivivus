@@ -95,7 +95,7 @@ D2LvlWarpTxt * __fastcall GetWarpsIdIfExistsAndInit(D2DrlgLevelStrc * pLevel, ui
 }
 
 // Returns the D2LvlWarpTxt record of the warp node whose Id matches the warp unit's class id, or NULL if the node is disabled.
-D2LvlWarpTxt * __fastcall GetLvlWarpTxtForWarpUnit(D2RoomExStrc * pRoomEx, D2UnitStrc * pUnit) {
+D2LvlWarpTxt * __fastcall GetLvlWarpTxtForWarpUnit(D2RoomExStrc * pRoomEx, UNIT * pUnit) {
     uint32_t nClassId;
     D2DrlgRoomExRoomTileNodeStrc* pTileGrid = pRoomEx->pRoomTileNodes;
     if (!pUnit) {

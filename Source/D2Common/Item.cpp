@@ -95,7 +95,7 @@ static inline int ItemCountSetPieces(uint32_t nEquippedMask) {
 
 // Enables/disables the partial-set-bonus states on a set item according to how many set pieces are currently equipped. Only acts on quality==5 (set) items whose setitems.txt addFunc is nonzero. For addFunc==1 it iterates the set's other members and toggles each gaSetItemBonusStates entry disabled/enabled via ToggleStateDisabled based on the corresponding bit in nEquippedMask (the equipped-pieces bitmask). For addFunc==2 it derives a piece count and enables the first N bonus states while disabling the rest. Returns 1 if a set-bonus update was applied, 0 otherwise.
 // 1.14d mac: 0017b3db
-BOOL __fastcall UpdateSetItemStates(D2UnitStrc * pUnit, uint32_t nEquippedMask) {
+BOOL __fastcall UpdateSetItemStates(UNIT * pUnit, uint32_t nEquippedMask) {
     if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_ITEM) {
       return FALSE;
     }
@@ -148,7 +148,7 @@ BOOL __fastcall UpdateSetItemStates(D2UnitStrc * pUnit, uint32_t nEquippedMask) 
 
 // Manages a set-bonus stat list on pUnit for the set item pUnit2. nMode=0: allocate (if needed) and apply ApplySetBonuses into one of 6 gaSetItemBonusStates slots. nMode=1: locate and free the matching stat list. Guards against applying bonuses to items that are themselves magic-or-better quality.
 // 1.14d mac: 0017b529
-BOOL __fastcall ManageSetBonusStatList(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t nMode) {
+BOOL __fastcall ManageSetBonusStatList(UNIT * pUnit, UNIT * pUnit2, int32_t nMode) {
     if (nMode > 1) {
       return 0;
     }
@@ -225,7 +225,7 @@ apply_or_remove_set_bonus:
     return 1;
 }
 
-BOOL __stdcall ProcessSetItemEquip(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t nEquipMode, int32_t bUpdateStates) {
+BOOL __stdcall ProcessSetItemEquip(UNIT * pUnit, UNIT * pUnit2, int32_t nEquipMode, int32_t bUpdateStates) {
     if (!pUnit) {
       return 0;
     }
@@ -233,7 +233,7 @@ BOOL __stdcall ProcessSetItemEquip(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int3
       return 0;
     }
 
-    D2UnitStrc* pOwnerUnit = INVENTORY::Inventory::IsItemOwnedBy(pUnit->pInventory, pUnit2);
+    UNIT* pOwnerUnit = INVENTORY::Inventory::IsItemOwnedBy(pUnit->pInventory, pUnit2);
     uint32_t nSetMask;
     if (!pOwnerUnit) {
       nSetMask = 0;

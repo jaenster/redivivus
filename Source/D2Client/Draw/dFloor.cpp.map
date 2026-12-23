@@ -546,7 +546,7 @@
         "D2LevelsTxt",
         "ROOM",
         "ROOM *",
-        "D2UnitStrc",
+        "UNIT",
         "eD2LevelId",
         "eD2UnitType",
         "uint32_t"

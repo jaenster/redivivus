@@ -12,7 +12,7 @@ using namespace d2game_items;
 
 namespace d2game_items2_fill {
 
-D2ItemGenContextStrc Fill(D2UnitStrc * pItem) {
+D2ItemGenContextStrc Fill(UNIT * pItem) {
     D2ItemGenContextStrc s;
     memset(&s, 0xcd, sizeof(s));
     Drop::FillItemGenerationData(Town().pGame, &s, pItem);
@@ -25,7 +25,7 @@ using namespace d2game_items2_fill;
 
 TEST_CASE("d2game items2: FillItemGenerationData copies a ground item's level, class, mode, place, seeds and durability") {
     ITEMS_TEST_REQUIRE_TOWN();
-    D2UnitStrc * pCap = GroundItem("cap", QUALITY_MAGIC, 17);
+    UNIT * pCap = GroundItem("cap", QUALITY_MAGIC, 17);
     REQUIRE(pCap != nullptr);
     SetStat(pCap, UNITSTAT_durability, 7);
     const D2ItemGenContextStrc s = Fill(pCap);
@@ -82,7 +82,7 @@ TEST_CASE("d2game items2: FillItemGenerationData copies a ground item's level, c
 
 TEST_CASE("d2game items2: FillItemGenerationData takes gold's amount and a stack's quantity") {
     ITEMS_TEST_REQUIRE_TOWN();
-    D2UnitStrc * pGold = GroundItem("gld");
+    UNIT * pGold = GroundItem("gld");
     REQUIRE(pGold != nullptr);
     SetStat(pGold, UNITSTAT_gold, 1234);
     const D2ItemGenContextStrc sGold = Fill(pGold);
@@ -90,7 +90,7 @@ TEST_CASE("d2game items2: FillItemGenerationData takes gold's amount and a stack
     CHECK(nGold == 1234);
     FreeGround(pGold);
 
-    D2UnitStrc * pArrows = GroundItem("aqv");
+    UNIT * pArrows = GroundItem("aqv");
     REQUIRE(pArrows != nullptr);
     REQUIRE(CItems::IsStackable(pArrows));
     SetStat(pArrows, UNITSTAT_quantity, 77);
@@ -105,7 +105,7 @@ TEST_CASE("d2game items2: FillItemGenerationData copies the owner name of a pers
     char szName[16] = "Rakanishu";
     // Not a body part: the name only with ITEMFLAG_PLAYERNAME. (An ear cannot be made from the
     // template, CreateFromTemplate refuses it, so the body-part branch is left to the save tests.)
-    D2UnitStrc * pCap = GroundItem("cap");
+    UNIT * pCap = GroundItem("cap");
     REQUIRE(pCap != nullptr);
     CItems::SetPlayerName(pCap, szName);
     CItems::EditItemDataItemFlag(pCap, ITEMFLAG_PLAYERNAME, 0);

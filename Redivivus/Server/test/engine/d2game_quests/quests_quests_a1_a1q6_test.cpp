@@ -44,7 +44,7 @@ void ClearRecord(D2BitBufferStrc * pRecord) {
     }
 }
 
-D2QuestArgStrc Talk(TestPlayer & tPlayer, D2UnitStrc * pNpc, int16_t nNpc, uint16_t nMessage) {
+D2QuestArgStrc Talk(TestPlayer & tPlayer, UNIT * pNpc, int16_t nNpc, uint16_t nMessage) {
     D2QuestArgStrc tArg = MakeMessageArg(tPlayer.pGame, tPlayer.pUnit, nNpc, nMessage);
     tArg.pTarget = pNpc;
     return tArg;

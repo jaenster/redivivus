@@ -122,7 +122,7 @@
         "D2DrlgRoomExRoomTileNodeStrc",
         "D2LvlWarpTxt",
         "D2RoomExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "c02f057f",

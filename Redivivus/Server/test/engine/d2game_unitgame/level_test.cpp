@@ -20,12 +20,12 @@ using D2GamePlayersTest::TestPlayer;
 constexpr int kSkeleton = 0;
 constexpr int kZombie = 5;  // monstats row zombie1
 
-int LevelOf(D2UnitStrc * p) {
+int LevelOf(UNIT * p) {
     ROOM * pRoom = D2Common::Units::UnitGetRoom(p);
     return pRoom ? (int)D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom) : -1;
 }
 
-int PlayerMode(D2UnitStrc * p) {
+int PlayerMode(UNIT * p) {
     return (int)p->eAnimMode.ePlayerMode;
 }
 
@@ -64,11 +64,11 @@ TEST_CASE("unitgame: outside town a player gets hit or blocks by the result flag
     ::SGAMEDATA * pGame = tP.pGame;
     Level::InitLevel(pGame, tP.pUnit, LEVEL_BloodMoor, 0);
     REQUIRE(LevelOf(tP.pUnit) == LEVEL_BloodMoor);
-    D2UnitStrc * p = tP.pUnit;
+    UNIT * p = tP.pUnit;
     World * w = GetWorld();
     UnitScope tScope;
     ResetSeed(0xb001);
-    D2UnitStrc * pMon = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX, w->nY, 1);
+    UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX, w->nY, 1);
     REQUIRE(pMon != nullptr);
     const int32_t nMax = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(p);
 
@@ -109,11 +109,11 @@ TEST_CASE("unitgame: a player's life and mana leech scale by percent, the victim
     ::SGAMEDATA * pGame = tP.pGame;
     Level::InitLevel(pGame, tP.pUnit, LEVEL_BloodMoor, 0);
     REQUIRE(LevelOf(tP.pUnit) == LEVEL_BloodMoor);
-    D2UnitStrc * p = tP.pUnit;
+    UNIT * p = tP.pUnit;
     World * w = GetWorld();
     UnitScope tScope;
     ResetSeed(0xb002);
-    D2UnitStrc * pMon = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kZombie, w->nX, w->nY, 1);
+    UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kZombie, w->nX, w->nY, 1);
     REQUIRE(pMon != nullptr);
     D2MonStatsTxt * pTxt = MonStats(kZombie);
     REQUIRE(pTxt != nullptr);

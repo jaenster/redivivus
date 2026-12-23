@@ -151,7 +151,7 @@
         "ROOM",
         "D2SkillStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "DC6",
         "GLOBALPALLETE",
         "int32_t"
@@ -204,7 +204,7 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t"
       ],
@@ -230,7 +230,7 @@
         "GetEntryIndex"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitStat",
         "int32_t",
         "uint32_t"
@@ -267,7 +267,7 @@
       ],
       "usedTypes": [
         "D2GfxDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2RendererMode",
         "eD2States",
         "eD2UnitStat",
@@ -300,7 +300,7 @@
       ],
       "usedTypes": [
         "D2GfxDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2RendererMode",
         "eD2States",
         "eD2UnitStat",
@@ -477,7 +477,7 @@
         "TextTooltipSetAttributes"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "int32_t",
         "uint8_t"
@@ -588,7 +588,7 @@
       "usedTypes": [
         "D2BeltsTxt",
         "D2InventoryStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "7b761cd3",
       "paramStorage": [
@@ -664,7 +664,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "int32_t",
         "uint32_t",
@@ -774,7 +774,7 @@
       "usedTypes": [
         "D2InventoryStrc",
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemTypes",
         "eInventoryPage",
         "int32_t",
@@ -806,7 +806,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -837,7 +837,7 @@
         "GetMaxManaFromUnit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "int32_t"
       ],
@@ -1015,7 +1015,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Sounds",
         "int32_t",
         "uint32_t"
@@ -1057,7 +1057,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -1097,7 +1097,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "22e2cc36",
@@ -1152,7 +1152,7 @@
         "D2GridScreenCoordinates",
         "D2InventoryStrc",
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Sounds",
         "int32_t",
         "uint32_t"
@@ -1418,7 +1418,7 @@
         "DrawLine"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "int32_t",
         "uint32_t"
@@ -1471,7 +1471,7 @@
         "D2BeltsTxt",
         "D2GfxDataStrc",
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "eD2ItemTypes",
         "eD2UnitType",
@@ -1583,7 +1583,7 @@
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UIvarsSetType",
         "int32_t",
         "uint32_t"
@@ -1619,7 +1619,7 @@
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -1656,7 +1656,7 @@
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint16_t",
         "uint32_t"
       ],

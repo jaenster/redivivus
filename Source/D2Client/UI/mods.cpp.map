@@ -51,7 +51,7 @@
       ],
       "usedTypes": [
         "D2StatStrc",
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "int32_t",
         "uint16_t",
@@ -99,7 +99,7 @@
         "toUnicode"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "int32_t",
         "wchar_t"
@@ -138,7 +138,7 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitStat"
       ],
       "dh": "e9dd6c0a",
@@ -175,7 +175,7 @@
       ],
       "usedTypes": [
         "D2ItemStatCostTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitStat",
         "int32_t",
         "uint16_t",
@@ -220,7 +220,7 @@
         "D2DataTableTxtStrc",
         "D2ItemStatCostTxt",
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitStat",
         "int32_t"
       ],
@@ -289,7 +289,7 @@
         "D2MonStatsTxt",
         "D2MonTypeTxt",
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "int32_t",
         "uint16_t",
@@ -416,7 +416,7 @@
       ],
       "usedTypes": [
         "D2SkillChargeDescStrc",
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "int32_t",
         "uint16_t",
@@ -480,7 +480,7 @@
         "D2PoolManagerStrc",
         "D2StatListExStrc",
         "D2StatListStrc",
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "eD2ItemTypes",
         "eD2States",
@@ -545,7 +545,7 @@
         "GetLocaleString"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "int32_t",
         "wchar_t"
@@ -594,7 +594,7 @@
       ],
       "usedTypes": [
         "D2SetItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "int32_t",
         "uint32_t"
@@ -640,7 +640,7 @@
       "usedTypes": [
         "D2SetItemsTxt",
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "int32_t"
       ],
@@ -687,7 +687,7 @@
       "usedTypes": [
         "D2GemsTxt",
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "int32_t",
         "uint32_t"
@@ -742,7 +742,7 @@
       "usedTypes": [
         "D2GemsTxt",
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "int32_t",
         "uint32_t"
@@ -801,7 +801,7 @@
       "usedTypes": [
         "D2GemsTxt",
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "int32_t",
         "uint32_t"

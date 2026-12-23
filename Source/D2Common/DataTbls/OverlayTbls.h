@@ -16,16 +16,16 @@
 
 // Forward declarations
 struct D2PoolManagerStrc;
-struct D2UnitStrc;
+struct UNIT;
 
 namespace D2Common::DATATBLS::OverlayTbls {
 
 // Function declarations
 int32_t __stdcall Get1ofN(int32_t nOverlayId);
 // 2022.01.09 - dzik
-uint32_t __stdcall GetComponentsData(struct D2UnitStrc * pUnit, uint32_t nIndex);
-// Resolves the graphic-component (DCC/COF token) for one of a monster's render components by index and variant. Validates the unit is a monster, reads its MonStats2 component table, bounds-checks the variant, and looks up the base comp-code via GetCompCodeByIndex. For Act II monsters it may override the component from the gnOverlayTblsCount / gnOverlayTblsMaxId tables depending on the monster's validated base class id (special-cases base id 0xaa). Returns the resolved component token (cast as D2UnitStrc*), or NULL for non-monsters / out-of-range component or variant.
-uint32_t __stdcall MonsterGetComponentOverlay(struct D2UnitStrc * pUnit, uint32_t nComponentIdx, uint32_t nVariantIdx);
+uint32_t __stdcall GetComponentsData(struct UNIT * pUnit, uint32_t nIndex);
+// Resolves the graphic-component (DCC/COF token) for one of a monster's render components by index and variant. Validates the unit is a monster, reads its MonStats2 component table, bounds-checks the variant, and looks up the base comp-code via GetCompCodeByIndex. For Act II monsters it may override the component from the gnOverlayTblsCount / gnOverlayTblsMaxId tables depending on the monster's validated base class id (special-cases base id 0xaa). Returns the resolved component token (cast as UNIT*), or NULL for non-monsters / out-of-range component or variant.
+uint32_t __stdcall MonsterGetComponentOverlay(struct UNIT * pUnit, uint32_t nComponentIdx, uint32_t nVariantIdx);
 // 2022.01.09 - dzik
 uint32_t __stdcall GetMonsterComponentOverlay(int32_t nMonStatId, uint32_t nComponentIdx, uint32_t nVariantIdx);
 // Module-private: no other module references these

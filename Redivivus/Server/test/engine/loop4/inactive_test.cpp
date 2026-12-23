@@ -34,15 +34,15 @@ constexpr int kSkeleton = 0;  // monstats.txt row 0, skeleton1: monstats2 restor
 constexpr int kCasket = 1;    // objects.txt row 1: Restore 1, RestoreVirgins 0
 constexpr int kPortal = 0x3b; // objects.txt row 59, TownPortal: SaveOrFreeUnit keeps it (save_and_unlink)
 
-D2UnitStrc * Find(int eType, uint32_t nGuid) {
+UNIT * Find(int eType, uint32_t nGuid) {
     return SUnit::FindUnitFromTable(GetWorld()->pGame, (eD2UnitType)eType, nGuid);
 }
 
-int X(D2UnitStrc * p) {
+int X(UNIT * p) {
     return D2Common::Units::GetXPosFromDynamicPathUnit(p);
 }
 
-int Y(D2UnitStrc * p) {
+int Y(UNIT * p) {
     return D2Common::Units::GetYPosFromDynamicPathUnit(p);
 }
 
@@ -83,7 +83,7 @@ uint32_t Roll(uint32_t nLow, uint32_t nHigh) {
     return (uint32_t)((uint64_t)nLow * 0x6ac690c5u + nHigh);
 }
 
-D2UnitStrc * Skeleton(int nDX, int nDY) {
+UNIT * Skeleton(int nDX, int nDY) {
     World * pWorld = GetWorld();
     return D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pWorld->pRoom, kSkeleton, pWorld->nX + nDX, pWorld->nY + nDY, 1);
 }
@@ -105,7 +105,7 @@ TEST_CASE("loop4 inactive: a lying corpse is kept only when the room seed's roll
         CAPTURE(i);
         UnitScope tScope;
         ResetSeed(0x4c01 + i);
-        D2UnitStrc * pMon = Skeleton(3, 3);
+        UNIT * pMon = Skeleton(3, 3);
         REQUIRE(pMon != nullptr);
         ROOM * pRoom = D2Common::Units::UnitGetRoom(pMon);
         REQUIRE(pRoom != nullptr);
@@ -133,7 +133,7 @@ TEST_CASE("loop4 inactive: a dead monster of alignment 2 is not remembered") {
     World * pWorld = GetWorld();
     UnitScope tScope;
     ResetSeed(0x4c11);
-    D2UnitStrc * pMon = Skeleton(4, 3);
+    UNIT * pMon = Skeleton(4, 3);
     REQUIRE(pMon != nullptr);
     const uint32_t nGuid = pMon->dwId;
     ROOM * pRoom = D2Common::Units::UnitGetRoom(pMon);
@@ -160,7 +160,7 @@ TEST_CASE("loop4 inactive: a merc-flagged monster is freed, not saved") {
     World * pWorld = GetWorld();
     UnitScope tScope;
     ResetSeed(0x4c21);
-    D2UnitStrc * pMon = Skeleton(5, 3);
+    UNIT * pMon = Skeleton(5, 3);
     REQUIRE(pMon != nullptr);
     const uint32_t nGuid = pMon->dwId;
     ROOM * pRoom = D2Common::Units::UnitGetRoom(pMon);
@@ -182,7 +182,7 @@ TEST_CASE("loop4 inactive: a resurrected monster is saved even in a level that s
     REQUIRE(pTown != nullptr);
     UnitScope tScope;
     ResetSeed(0x4c31);
-    D2UnitStrc * pMon = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pTown, kSkeleton, nX + 3, nY + 4, 1);
+    UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pTown, kSkeleton, nX + 3, nY + 4, 1);
     REQUIRE(pMon != nullptr);
     const uint32_t nGuid = pMon->dwId;
     ROOM * pRoom = D2Common::Units::UnitGetRoom(pMon);
@@ -191,7 +191,7 @@ TEST_CASE("loop4 inactive: a resurrected monster is saved even in a level that s
     Inactive::SaveOrFreeUnit(pWorld->pGame, pMon);
     CHECK(Find(UNIT_MONSTER, nGuid) == nullptr);
     Inactive::RoomInit(pWorld->pGame, pRoom);
-    D2UnitStrc * pBack = Find(UNIT_MONSTER, nGuid);
+    UNIT * pBack = Find(UNIT_MONSTER, nGuid);
     REQUIRE(pBack != nullptr);
     CHECK(pBack->nClassId == kSkeleton);
 }
@@ -207,7 +207,7 @@ TEST_CASE("loop4 inactive: NOXP and NOTC survive the room going away") {
         CAPTURE(i);
         UnitScope tScope;
         ResetSeed(0x4c41 + i);
-        D2UnitStrc * pMon = Skeleton(3 + i, 5);
+        UNIT * pMon = Skeleton(3 + i, 5);
         REQUIRE(pMon != nullptr);
         const uint32_t nGuid = pMon->dwId;
         ROOM * pRoom = D2Common::Units::UnitGetRoom(pMon);
@@ -215,7 +215,7 @@ TEST_CASE("loop4 inactive: NOXP and NOTC survive the room going away") {
         Inactive::SaveOrFreeUnit(pWorld->pGame, pMon);
         REQUIRE(Find(UNIT_MONSTER, nGuid) == nullptr);
         Inactive::RoomInit(pWorld->pGame, pRoom);
-        D2UnitStrc * pBack = Find(UNIT_MONSTER, nGuid);
+        UNIT * pBack = Find(UNIT_MONSTER, nGuid);
         REQUIRE(pBack != nullptr);
         CHECK((pBack->eUnitFlags & (UNITFLAG_NOXP | UNITFLAG_NOTC)) == aFlags[i]);
     }
@@ -226,7 +226,7 @@ TEST_CASE("loop4 inactive: RemoveInactiveUnitByTypeAndId drops an object record 
     World * pWorld = GetWorld();
     UnitScope tScope;
     ResetSeed(0x4c51);
-    D2UnitStrc * pObj = SUnit::SpawnUnitByType(pWorld->pGame, pWorld->pRoom, UNIT_OBJECT, kCasket, pWorld->nX + 7, pWorld->nY + 5, 0, 0);
+    UNIT * pObj = SUnit::SpawnUnitByType(pWorld->pGame, pWorld->pRoom, UNIT_OBJECT, kCasket, pWorld->nX + 7, pWorld->nY + 5, 0, 0);
     REQUIRE(pObj != nullptr);
     ROOM * pRoom = D2Common::Units::UnitGetRoom(pObj);
     const int nBefore = UnitRecords(UNIT_OBJECT, kCasket);
@@ -250,7 +250,7 @@ TEST_CASE("loop4 inactive: FreeUnusedItems frees item records whose despawn fram
     memcpy(&nTag, "lsd", 3);
     const int32_t nClass = D2Common::DATATBLS::ItemTbls::ItemsConvertItemCodeToItemClassId(nTag);
     REQUIRE(nClass >= 0);
-    D2UnitStrc * pItem = D2Game::ITEMS::Items::Drop::CreateFromTemplate(nullptr, nClass, pWorld->pGame, 0, QUALITY_NORMAL, FALSE, FALSE, 10, 1, 0x4c61, 0x4c62);
+    UNIT * pItem = D2Game::ITEMS::Items::Drop::CreateFromTemplate(nullptr, nClass, pWorld->pGame, 0, QUALITY_NORMAL, FALSE, FALSE, 10, 1, 0x4c61, 0x4c62);
     REQUIRE(pItem != nullptr);
     D2Game::ITEMS::Items::Drop::DropItem(pWorld->pGame, nullptr, pItem, pWorld->pRoom, pWorld->nX + 3, pWorld->nY + 6);
     ROOM * pRoom = D2Common::Units::UnitGetRoom(pItem);
@@ -278,7 +278,7 @@ TEST_CASE("loop4 inactive: a town portal stays in the unit table while its room 
     World * pWorld = GetWorld();
     UnitScope tScope;
     ResetSeed(0x4c71);
-    D2UnitStrc * pObj = SUnit::SpawnUnitByType(pWorld->pGame, pWorld->pRoom, UNIT_OBJECT, kPortal, pWorld->nX + 6, pWorld->nY + 6, 0, 0);
+    UNIT * pObj = SUnit::SpawnUnitByType(pWorld->pGame, pWorld->pRoom, UNIT_OBJECT, kPortal, pWorld->nX + 6, pWorld->nY + 6, 0, 0);
     REQUIRE(pObj != nullptr);
     const uint32_t nGuid = pObj->dwId;
     const int nX = X(pObj);
@@ -324,7 +324,7 @@ TEST_CASE("loop4 inactive: a well refills by the frames its room was away") {
         CAPTURE(nAway);
         UnitScope tScope;
         ResetSeed(0x4c81 + nAway);
-        D2UnitStrc * pObj = SUnit::SpawnUnitByType(pWorld->pGame, pWorld->pRoom, UNIT_OBJECT, kWell, pWorld->nX + 8, pWorld->nY + 8, 0, 0);
+        UNIT * pObj = SUnit::SpawnUnitByType(pWorld->pGame, pWorld->pRoom, UNIT_OBJECT, kWell, pWorld->nX + 8, pWorld->nY + 8, 0, 0);
         REQUIRE(pObj != nullptr);
         const int nX = X(pObj);
         const int nY = Y(pObj);
@@ -334,8 +334,8 @@ TEST_CASE("loop4 inactive: a well refills by the frames its room was away") {
         const uint32_t nFrame = pWorld->pGame->dwGameFrame;
         pWorld->pGame->dwGameFrame = nFrame + 750 * nAway;
         Inactive::RoomInit(pWorld->pGame, pRoom);
-        D2UnitStrc * pBack = nullptr;
-        for (D2UnitStrc * p = pRoom->pUnitList; p; p = p->ptRoomNext) {
+        UNIT * pBack = nullptr;
+        for (UNIT * p = pRoom->pUnitList; p; p = p->ptRoomNext) {
             if (p->eType == UNIT_OBJECT && p->nClassId == kWell && X(p) == nX && Y(p) == nY) {
                 pBack = p;
             }

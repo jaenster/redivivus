@@ -42,19 +42,19 @@ namespace Inv = D2Common::INVENTORY::Inventory;
 namespace Modes = D2Game::PLAYER::PlayerModes;
 namespace Player = D2Game::PLAYER::Player;
 
-int32_t Stat(D2UnitStrc * pUnit, eD2UnitStat eStat) {
+int32_t Stat(UNIT * pUnit, eD2UnitStat eStat) {
     return StatsEx::GetUnitStat(pUnit, eStat, 0);
 }
 
-void SetStat(D2UnitStrc * pUnit, eD2UnitStat eStat, int32_t nValue) {
+void SetStat(UNIT * pUnit, eD2UnitStat eStat, int32_t nValue) {
     StatsEx::SetUnitStat(pUnit, eStat, nValue, 0);
 }
 
 // The item class at each body location 1..12 (head .. gloves), -1 where nothing is worn.
-std::vector<int32_t> Worn(D2UnitStrc * pUnit) {
+std::vector<int32_t> Worn(UNIT * pUnit) {
     std::vector<int32_t> a;
     for (int nLoc = 1; nLoc < 13; nLoc++) {
-        D2UnitStrc * pItem = Inv::GetItemByGridOffset(pUnit->pInventory, nLoc);
+        UNIT * pItem = Inv::GetItemByGridOffset(pUnit->pInventory, nLoc);
         a.push_back(pItem ? (int32_t)UnitGetClass(pItem) : -1);
     }
     return a;
@@ -68,7 +68,7 @@ int32_t NewGroundGold(::SGAMEDATA * pGame, const std::vector<uint32_t> & aBefore
         for (uint32_t n : aBefore) {
             bOld = bOld || n == nGuid;
         }
-        D2UnitStrc * pItem = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nGuid);
+        UNIT * pItem = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nGuid);
         if (!bOld && pItem && D2Common::Units::UnitGetRoom(pItem)) {
             nGold += Stat(pItem, UNITSTAT_gold);
         }
@@ -103,7 +103,7 @@ TEST_CASE("d2game player: death in hell takes gold and experience, the corpse ke
     TestPlayer tPlayer(1, "TestP2Death");
     REQUIRE(tPlayer.Ok());
     ::SGAMEDATA * pGame = tPlayer.pGame;
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     const int32_t nFloor = (int32_t)D2Common::DATATBLS::DataTbls::ExperienceGetLineLevel(1, 9);
     SetStat(pUnit, UNITSTAT_level, 10);
     SetStat(pUnit, UNITSTAT_experience, nFloor + 5000);
@@ -140,7 +140,7 @@ TEST_CASE("d2game player: death in hell takes gold and experience, the corpse ke
     CHECK(UnitGetMode(pUnit) == 0x11);
     REQUIRE(Inv::GetCorpseCount(pUnit->pInventory) == 1);
     const uint32_t nCorpse = (uint32_t)Inv::RoomCorpseGetGUID(Inv::GetCorpse(pUnit->pInventory));
-    D2UnitStrc * pCorpse = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, nCorpse);
+    UNIT * pCorpse = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, nCorpse);
     REQUIRE(pCorpse != nullptr);
     CHECK(pCorpse != pUnit);
     CHECK(UnitGetClass(pCorpse) == 1);
@@ -181,7 +181,7 @@ TEST_CASE("d2game player: the experience penalty never drops below the previous 
     TestPlayer tPlayer(0, "TestP2ExpFloor");
     REQUIRE(tPlayer.Ok());
     ::SGAMEDATA * pGame = tPlayer.pGame;
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     const int32_t nFloor = (int32_t)D2Common::DATATBLS::DataTbls::ExperienceGetLineLevel(0, 9);
     const int32_t nPenalty = ExpPenalty(0, 10, kHellExpPenaltyPct);
     REQUIRE(nPenalty > 100);
@@ -223,7 +223,7 @@ TEST_CASE("d2game player: a player's kill drops only the lost gold and costs no 
     TestPlayer tKiller(4, "TestP2Killer", tVictim);
     REQUIRE(tKiller.Ok());
     ::SGAMEDATA * pGame = tVictim.pGame;
-    D2UnitStrc * pUnit = tVictim.pUnit;
+    UNIT * pUnit = tVictim.pUnit;
     const std::vector<uint32_t> aItems = UnitGuids(pGame, UNIT_ITEM);
     const int32_t nFloor = (int32_t)D2Common::DATATBLS::DataTbls::ExperienceGetLineLevel(0, 9);
     SetStat(pUnit, UNITSTAT_level, 10);
@@ -258,7 +258,7 @@ TEST_CASE("d2game player: a monster's kill takes a large loss out of the stash")
     TestPlayer tPlayer(0, "TestP2Stash");
     REQUIRE(tPlayer.Ok());
     ::SGAMEDATA * pGame = tPlayer.pGame;
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     const std::vector<uint32_t> aItems = UnitGuids(pGame, UNIT_ITEM);
     SetStat(pUnit, UNITSTAT_level, 10);
     SetStat(pUnit, UNITSTAT_gold, 50);
@@ -345,7 +345,7 @@ TEST_CASE("d2game player: interaction helpers and the unique id") {
     TestPlayer tPlayer(0, "TestP2Inter");
     REQUIRE(tPlayer.Ok());
     ::SGAMEDATA * pGame = tPlayer.pGame;
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     D2UnitDataPlayerStrc * pData = D2Common::Units::GetPlayerData(pUnit);
     // Idle: not busy. A pending cutscene is returned as is.
     CHECK(Player::GetPlayerTradeTickOrBusy(pUnit) == 0);
@@ -394,7 +394,7 @@ TEST_CASE("d2game player: dropping gold checks the requester, the amount and the
     TestPlayer tPlayer(0, "TestP2GoldDrop");
     REQUIRE(tPlayer.Ok());
     ::SGAMEDATA * pGame = tPlayer.pGame;
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     const std::vector<uint32_t> aItems = UnitGuids(pGame, UNIT_ITEM);
     SetStat(pUnit, UNITSTAT_gold, 5000);
     // Another GUID, a negative amount, more than carried: refused.
@@ -420,7 +420,7 @@ TEST_CASE("d2game player: a player's kill drops the victim's ear and announces t
     TestPlayer tKiller(4, "TestP2EarK", tVictim);
     REQUIRE(tKiller.Ok());
     ::SGAMEDATA * pGame = tVictim.pGame;
-    D2UnitStrc * pUnit = tVictim.pUnit;
+    UNIT * pUnit = tVictim.pUnit;
     const std::vector<uint32_t> aItems = UnitGuids(pGame, UNIT_ITEM);
     SetStat(pUnit, UNITSTAT_level, 7);
     SetStat(pUnit, UNITSTAT_gold, 0);
@@ -435,7 +435,7 @@ TEST_CASE("d2game player: a player's kill drops the victim's ear and announces t
         for (uint32_t n : aItems) {
             bOld = bOld || n == nGuid;
         }
-        D2UnitStrc * pItem = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nGuid);
+        UNIT * pItem = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nGuid);
         if (!bOld && pItem && (int32_t)UnitGetClass(pItem) == D2Common::DATATBLS::ItemTbls::ItemsConvertItemCodeToItemClassId(0x20726165)) {
             nEars++;
             CHECK(D2Common::ITEMS::Items::GetItemDataItemLevel(pItem) == 7);
@@ -454,7 +454,7 @@ TEST_CASE("d2game player: a player's kill drops the victim's ear and announces t
     // The animation's end makes the corpse; resurrect and take it back.
     Modes::PlrModesOnModeComplete(pGame, pUnit, 0, 0);
     REQUIRE(Inv::GetCorpseCount(pUnit->pInventory) == 1);
-    D2UnitStrc * pCorpse = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, (uint32_t)Inv::RoomCorpseGetGUID(Inv::GetCorpse(pUnit->pInventory)));
+    UNIT * pCorpse = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, (uint32_t)Inv::RoomCorpseGetGUID(Inv::GetCorpse(pUnit->pInventory)));
     REQUIRE(pCorpse != nullptr);
     // Not the owner and not partied: the killer cannot take it.
     Modes::PlrModesPickupCorpse(pGame, tKiller.pUnit, pCorpse);
@@ -475,7 +475,7 @@ TEST_CASE("d2game player: after sixteen corpses the next death makes no corpse a
         TestPlayer tPlayer(1, "TestP2Corpses");
         REQUIRE(tPlayer.Ok());
         ::SGAMEDATA * pGame = tPlayer.pGame;
-        D2UnitStrc * pUnit = tPlayer.pUnit;
+        UNIT * pUnit = tPlayer.pUnit;
         POINT tAt;
         D2Common::Units::GetCoords(pUnit, &tAt);
         ROOM * pRoom = D2Common::Units::UnitGetRoom(pUnit);
@@ -484,7 +484,7 @@ TEST_CASE("d2game player: after sixteen corpses the next death makes no corpse a
         // The first corpse takes the gear and the gold (ServerUnitGoldAmmountForDeadBody spawns it
         // as a pile owned by the player); the next fifteen are empty.
         for (int i = 0; i < 16; i++) {
-            D2UnitStrc * pCorpse = Modes::PlrModesCreateDeadBody(pGame, pUnit, tAt.x, tAt.y, pRoom);
+            UNIT * pCorpse = Modes::PlrModesCreateDeadBody(pGame, pUnit, tAt.x, tAt.y, pRoom);
             REQUIRE(pCorpse != nullptr);
             aCorpses.push_back(UnitGetId(pCorpse));
             if (i == 0) {
@@ -502,10 +502,10 @@ TEST_CASE("d2game player: after sixteen corpses the next death makes no corpse a
         aCorpses.erase(aCorpses.begin());
         // A cap held on the cursor goes into the corpse's grid (a copy; the cursor is emptied).
         const int32_t nCap = d2game_items::ClassIdOf("cap");
-        D2UnitStrc * pHeld = d2game_items::GroundItem("cap");
+        UNIT * pHeld = d2game_items::GroundItem("cap");
         REQUIRE(pHeld != nullptr);
         REQUIRE(d2game_items::PickUp(pUnit, pHeld));
-        D2UnitStrc * pSixteenth = D2Game::PLAYER::PlayerModes::PlrModesCreateDeadBody(pGame, pUnit, tAt.x, tAt.y, pRoom);
+        UNIT * pSixteenth = D2Game::PLAYER::PlayerModes::PlrModesCreateDeadBody(pGame, pUnit, tAt.x, tAt.y, pRoom);
         REQUIRE(pSixteenth != nullptr);
         aCorpses.push_back(UnitGetId(pSixteenth));
         CHECK(Worn(pSixteenth) == aWorn);
@@ -519,7 +519,7 @@ TEST_CASE("d2game player: after sixteen corpses the next death makes no corpse a
         REQUIRE(d2game_items::PickUp(pUnit, pHeld));
         std::vector<uint32_t> aGround;
         for (uint32_t nGuid : UnitGuids(pGame, UNIT_ITEM)) {
-            D2UnitStrc * pItem = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nGuid);
+            UNIT * pItem = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nGuid);
             if (pItem && D2Common::Units::UnitGetRoom(pItem)) {
                 aGround.push_back(nGuid);
             }
@@ -541,14 +541,14 @@ TEST_CASE("d2game player: after sixteen corpses the next death makes no corpse a
             for (uint32_t n : aGround) {
                 bOld = bOld || n == nGuid;
             }
-            D2UnitStrc * pItem = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nGuid);
+            UNIT * pItem = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nGuid);
             if (!bOld && pItem && D2Common::Units::UnitGetRoom(pItem) && (int32_t)UnitGetClass(pItem) == nCap) {
                 nCaps++;
             }
         }
         CHECK(nCaps == 2);
         // PlaceCorpse puts a loaded corpse in its room: mode 0x11, the playerbody state.
-        D2UnitStrc * pLast = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, aCorpses.back());
+        UNIT * pLast = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, aCorpses.back());
         REQUIRE(pLast != nullptr);
         POINT tPlace = tAt;
         Player::PlaceCorpse(pGame, pRoom, UnitGetId(pLast), &tPlace);
@@ -569,7 +569,7 @@ TEST_CASE("d2game player: a player's kill past the stash limit empties the stash
     TestPlayer tKiller(4, "TestP2GoldKill", tVictim);
     REQUIRE(tKiller.Ok());
     ::SGAMEDATA * pGame = tVictim.pGame;
-    D2UnitStrc * pUnit = tVictim.pUnit;
+    UNIT * pUnit = tVictim.pUnit;
     const std::vector<uint32_t> aItems = UnitGuids(pGame, UNIT_ITEM);
     SetStat(pUnit, UNITSTAT_level, 10);
     // sApplyGoldPenaltyOnDeath, killed by a player: 10% of 2,800,000 is 280,000, more than carried.
@@ -615,7 +615,7 @@ TEST_CASE("d2game player: a shapeshifted druid's death only ends the shapeshift"
     TestPlayer tPlayer(5, "TestP2DruShift");
     REQUIRE(tPlayer.Ok());
     ::SGAMEDATA * pGame = tPlayer.pGame;
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     // PlrModesDeath (001fe800 mac): when StatesRemoveDisguiseStates reports a shapeshift (unit flag
     // Ex bit 3) and the class is 5 (the druid; the code calls it bIsNecro), the death is replaced by
     // mode index 1 (idle, TownNeutral in town), unless an item is on the cursor: then nothing.
@@ -623,7 +623,7 @@ TEST_CASE("d2game player: a shapeshifted druid's death only ends the shapeshift"
     REQUIRE(nHp > 0);
     pUnit->eUnitFlagsEx = (decltype(pUnit->eUnitFlagsEx))(pUnit->eUnitFlagsEx | 8);
     D2Common::Units::ChangeAnimMode(pUnit, 4);
-    D2UnitStrc * pHeld = d2game_items::GroundItem("cap");
+    UNIT * pHeld = d2game_items::GroundItem("cap");
     REQUIRE(pHeld != nullptr);
     REQUIRE(d2game_items::PickUp(pUnit, pHeld));
     Modes::PlrModesDeath(pGame, pUnit, 0, nullptr);

@@ -187,7 +187,7 @@ namespace D2Client::UNIT {
 // Applies a socketed item's (pUnit2) stat mods to its host item (pUnit) and toggles whether those stats are active. If pUnit2 is a gem/rune, looks up its D2ItemsTxt + gem definition (GemsGetLine via dwGemOffset) and applies the rune/gem stats via ApplyRuneAndGemStats (mode 2 gem, 5 rune); otherwise treats it as a set/equip item via ProcessSetItemEquip. Then, unless the item is DISABLED, marks the stats active with SetItemStatActive: for players it accounts for dual-wield (a second equipped weapon stays inactive), and respects the BROKEN flag unless bForceActive is set. Halts via Fog::ErrorManager when a gem/rune host is not a UNIT_ITEM or txt lookups fail.
 // @sourcefile .\UNIT\Item.cpp
 // 1.14d mac: 00101a6e
-static void __stdcall sApplySocketableAndEquipStats(D2UnitStrc * pItem, D2UnitStrc * pUnit, int32_t bForceActive) {
+static void __stdcall sApplySocketableAndEquipStats(::UNIT * pItem, ::UNIT * pUnit, int32_t bForceActive) {
     D2ItemsTxt* pItemsTxt;
     D2GemsTxt* pGemsTxt;
     if (!pUnit) {
@@ -242,7 +242,7 @@ static void __stdcall sApplySocketableAndEquipStats(D2UnitStrc * pItem, D2UnitSt
 
     if (D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER) {
       D2InventoryStrc* pInventory = pUnit->pInventory;
-      D2UnitStrc* pEquippedWeapon = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pInventory);
+      ::UNIT* pEquippedWeapon = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pInventory);
       if (D2Common::Units::CanDualWield(pUnit)) {
         int32_t bDualWieldActive = 1;
         if (pEquippedWeapon && pItem != pEquippedWeapon && D2Common::ITEMS::Items::ITEMSIsA(pItem, ITEMTYPE_Weapon)) {
@@ -267,7 +267,7 @@ static void __stdcall sApplySocketableAndEquipStats(D2UnitStrc * pItem, D2UnitSt
 
 // @sourcefile .\UNIT\Item.cpp
 // 1.14d mac: 001008a0
-void __fastcall RemoveItemStatsFromOwner(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t bRecalc, int32_t bUpdateResources) {
+void __fastcall RemoveItemStatsFromOwner(::UNIT * pUnit, ::UNIT * pUnit2, int32_t bRecalc, int32_t bUpdateResources) {
     if (!pUnit2) {
       return;
     }
@@ -289,7 +289,7 @@ void __fastcall RemoveItemStatsFromOwner(D2UnitStrc * pUnit, D2UnitStrc * pUnit2
 // Creates a client-side item unit from a ground-drop network packet (pPacketData). Extracts item details from the packet payload, creates the unit via CreateWarp, loads save data via LoadFromSaveData. On load failure, removes the item from the server object table and returns null. If the item has ITEMFLAG_BOUGHT and bSendIdentRequest is set, sends a 0x37 ident-request packet for unidentified items.
 // @sourcefile .\UNIT\Item.cpp
 // 1.14d mac: 00100f4c
-static D2UnitStrc * __stdcall sCreateItemFromGroundPacket(uint16_t nItemX, uint16_t nItemY, int32_t bSendIdentRequest, uint8_t * pPacketData, D2UnitDataItemDetailsStrc * pUnitDataItemDetails) {
+static ::UNIT * __stdcall sCreateItemFromGroundPacket(uint16_t nItemX, uint16_t nItemY, int32_t bSendIdentRequest, uint8_t * pPacketData, D2UnitDataItemDetailsStrc * pUnitDataItemDetails) {
     D2UnitDataItemDetailsStrc itemDetails;
     int32_t bLoadFailed;
     int nDataSize = pPacketData[2] - 8;
@@ -298,7 +298,7 @@ static D2UnitStrc * __stdcall sCreateItemFromGroundPacket(uint16_t nItemX, uint1
       pUnitDataItemDetails = &itemDetails;
     }
 
-    D2UnitStrc* pUnit = CUnit::CreateWarp(*(int32_t*)(pPacketData + 4), pUnitDataItemDetails->classId, (uint32_t)nItemX, (uint32_t)nItemY, UNIT_ITEM, (uint32_t)pUnitDataItemDetails->nAnimMode);
+    ::UNIT* pUnit = CUnit::CreateWarp(*(int32_t*)(pPacketData + 4), pUnitDataItemDetails->classId, (uint32_t)nItemX, (uint32_t)nItemY, UNIT_ITEM, (uint32_t)pUnitDataItemDetails->nAnimMode);
     D2Common::ITEMS::Items::LoadFromSaveData(pUnit, pPacketData + 8, nDataSize, 0, nullptr, 0x60, &bLoadFailed);
     if (bLoadFailed) {
       CUnit::RemoveObjectFromServerObjectTable(*(uint32_t*)(pPacketData + 4), UNIT_ITEM);
@@ -322,7 +322,7 @@ static D2UnitStrc * __stdcall sCreateItemFromGroundPacket(uint16_t nItemX, uint1
 
 // @sourcefile .\UNIT\Item.cpp
 // 1.14d mac: 00102058
-static D2UnitStrc * __stdcall sCreateItemFromBodyPacket(uint16_t nItemX, uint16_t nItemY, int32_t bSendIdentRequest, uint8_t * pPacketData, D2UnitDataItemDetailsStrc * pUnitDataItemDetails) {
+static ::UNIT * __stdcall sCreateItemFromBodyPacket(uint16_t nItemX, uint16_t nItemY, int32_t bSendIdentRequest, uint8_t * pPacketData, D2UnitDataItemDetailsStrc * pUnitDataItemDetails) {
     D2UnitDataItemDetailsStrc itemDetails;
     int32_t bLoadFailed;
     int nDataSize = pPacketData[2] - 0xd;
@@ -331,7 +331,7 @@ static D2UnitStrc * __stdcall sCreateItemFromBodyPacket(uint16_t nItemX, uint16_
       pUnitDataItemDetails = &itemDetails;
     }
 
-    D2UnitStrc* pUnit = CUnit::CreateWarp(*(int32_t*)(pPacketData + 4), pUnitDataItemDetails->classId, (uint32_t)nItemX, (uint32_t)nItemY, UNIT_ITEM, (uint32_t)pUnitDataItemDetails->nAnimMode);
+    ::UNIT* pUnit = CUnit::CreateWarp(*(int32_t*)(pPacketData + 4), pUnitDataItemDetails->classId, (uint32_t)nItemX, (uint32_t)nItemY, UNIT_ITEM, (uint32_t)pUnitDataItemDetails->nAnimMode);
     D2Common::ITEMS::Items::LoadFromSaveData(pUnit, pPacketData + 0xd, nDataSize, 0, nullptr, 0x60, &bLoadFailed);
     if (bLoadFailed) {
       CUnit::RemoveObjectFromServerObjectTable(*(uint32_t*)(pPacketData + 4), UNIT_ITEM);
@@ -353,7 +353,7 @@ static D2UnitStrc * __stdcall sCreateItemFromBodyPacket(uint16_t nItemX, uint16_
     return pUnit;
 }
 
-BOOL __fastcall CanUseSkill(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {
+BOOL __fastcall CanUseSkill(::UNIT * pUnit, D2SkillStrc * pSkill) {
     int32_t nResult = PlrSkills::CanUseSkillCheck(pUnit, pSkill);
     switch (nResult) {
       case 2:
@@ -369,11 +369,11 @@ BOOL __fastcall CanUseSkill(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {
 }
 
 // 1.14d mac: 00100918
-int32_t __fastcall CheckItemEquipRequirements(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
+int32_t __fastcall CheckItemEquipRequirements(::UNIT * pUnit, ::UNIT * pUnit2) {
     BOOL bMeetsEquipReq = D2Common::ITEMS::Items::CheckEquipRequirements(pUnit2, pUnit, 0, nullptr, nullptr, nullptr);
     if (bMeetsEquipReq && D2Common::ITEMS::Items::GetTxtItemTypesQuiver(pUnit2)) {
       D2InventoryStrc* pInventory = pUnit->pInventory;
-      D2UnitStrc* pOtherHandItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 4);
+      ::UNIT* pOtherHandItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 4);
       if (pOtherHandItem == pUnit2) {
         pOtherHandItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 5);
       }
@@ -387,7 +387,7 @@ int32_t __fastcall CheckItemEquipRequirements(D2UnitStrc * pUnit, D2UnitStrc * p
 }
 
 // @sourcefile .\UNIT\Item.cpp
-static void sSaveSkillSelections(D2UnitStrc * pUnit, int * pnSavedState) {
+static void sSaveSkillSelections(::UNIT * pUnit, int * pnSavedState) {
     int32_t nSkillOwnerGUID;
     eD2Skills eSkillId;
     int nStatValue = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
@@ -421,7 +421,7 @@ static void sSaveSkillSelections(D2UnitStrc * pUnit, int * pnSavedState) {
 }
 
 // Restores a player's left- and right-skill selections from a saved skill state (pSkillSaveState). For each hand: if the saved skill is not SKILL_Attack and the skill exists and differs from the current selection, calls CanUseSkillCheck and, if usable (not error codes 2 or 7), re-selects it via SelectSkillLeft/SelectSkillRight. Typically called after an item swap.
-static void sRestoreSkillSelections(D2UnitStrc * pUnit, int * pSkillSaveState) {
+static void sRestoreSkillSelections(::UNIT * pUnit, int * pSkillSaveState) {
     D2SkillStrc* pSkillLeft;
     D2SkillStrc* pCurrentSkill;
     int32_t nCanUseResult;
@@ -475,7 +475,7 @@ static void sRestoreSkillSelections(D2UnitStrc * pUnit, int * pSkillSaveState) {
 
 // @sourcefile .\UNIT\Item.cpp
 // 1.14d mac: 00105ca7
-static void __stdcall sRemoveItemFromBodyAndRecalc(D2UnitStrc * pOwner, D2UnitStrc * pItem, int32_t nGfxComponent) {
+static void __stdcall sRemoveItemFromBodyAndRecalc(::UNIT * pOwner, ::UNIT * pItem, int32_t nGfxComponent) {
     if (!(pOwner && pItem && pOwner->pInventory)) {
       return;
     }
@@ -487,7 +487,7 @@ static void __stdcall sRemoveItemFromBodyAndRecalc(D2UnitStrc * pOwner, D2UnitSt
 
 // Inline: sRecalcAllEquippedItemsEBX expands it, HandleItemRepairBreak calls the copy (the Mac calls it in both).
 // 1.14d mac: 00105d02
-static inline void __stdcall sReequipItemOnBody(D2UnitStrc * pUnit, int32_t bApplyEquipStats, int32_t nGfxComponent, D2UnitStrc * pUnit2) {
+static inline void __stdcall sReequipItemOnBody(::UNIT * pUnit, int32_t bApplyEquipStats, int32_t nGfxComponent, ::UNIT * pUnit2) {
     if (!(pUnit && pUnit2)) {
       return;
     }
@@ -505,7 +505,7 @@ static inline void __stdcall sReequipItemOnBody(D2UnitStrc * pUnit, int32_t bApp
     D2Common::INVENTORY::Inventory::SwapPrimaryWeaponOnRemoval(pInventory, pUnit2);
     Engine::Gfx::ClearAllModeFlags(pUnit, nGfxComponent);
     if (bApplyEquipStats == 1) {
-      D2UnitStrc* pStatOwner;
+      ::UNIT* pStatOwner;
       pStatOwner = D2Common::Stats::StatsEx::SeverItemGetOwner(pUnit2, nullptr);
       if (!pStatOwner) {
         sApplySocketableAndEquipStats(pUnit2, pUnit, 1);
@@ -516,7 +516,7 @@ static inline void __stdcall sReequipItemOnBody(D2UnitStrc * pUnit, int32_t bApp
 }
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_9(D2UnitStrc * p) {
+static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_9(::UNIT * p) {
     if (!p) {
         return 0;
     }
@@ -526,7 +526,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_9(D2UnitStrc * p) {
 // Re-evaluates and reapplies every equipped/carried item on a player (or merc-flagged unit) after a stat-affecting change. Saves the unit's skill selections, first (re)enables qualifying active charms applying their stats, then in three passes over the 11 body-location slots: disables items whose equip requirements are no longer met (removing their stats and flagging a gfx reload), iteratively re-enables items that now qualify (up to 100 passes, reapplying socketable/equip stats and updating the primary weapon/swap state), and recalculates set-quality items (quality 5). Restores skill selections, and if anything changed triggers a gfx/COF reload for players or a MonsterMessage(7) for mercs. Pure side effects on pUnit's inventory/stats; no return.
 // @sourcefile .\UNIT\Item.cpp
 // 1.14d mac: 00106007
-static void sRecalcAllEquippedItemsEBX(D2UnitStrc * pUnit) {
+static void sRecalcAllEquippedItemsEBX(::UNIT * pUnit) {
     if (!pUnit) {
       return;
     }
@@ -542,8 +542,8 @@ static void sRecalcAllEquippedItemsEBX(D2UnitStrc * pUnit) {
     int nSkillState[7];
     BOOL bChanged = FALSE;
     sSaveSkillSelections(pUnit, nSkillState);
-    for (D2UnitStrc* pNode = D2Common::INVENTORY::Inventory::GetFirstItem(pInventory); pNode; pNode = D2Common::INVENTORY::Inventory::GetNextItem(pNode)) {
-      D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pNode);
+    for (::UNIT* pNode = D2Common::INVENTORY::Inventory::GetFirstItem(pInventory); pNode; pNode = D2Common::INVENTORY::Inventory::GetNextItem(pNode)) {
+      ::UNIT* pItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pNode);
       if (pItem && D2Common::INVENTORY::Inventory::ItemGetItemDataD2InventoryGridType(pNode) == 1 && D2Common::ITEMS::Items::IsActiveCharm(pItem, pUnit)
         && !D2Common::Stats::StatsEx::SeverItemGetOwner(pItem, nullptr) && CheckItemEquipRequirements(pUnit, pItem)) {
         D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEMFLAG_DISABLED, 0);
@@ -552,7 +552,7 @@ static void sRecalcAllEquippedItemsEBX(D2UnitStrc * pUnit) {
     }
 
     for (int i = 0; i < 0xb; i++) {
-      D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, i);
+      ::UNIT* pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, i);
       if (!pItem) {
         continue;
       }
@@ -578,7 +578,7 @@ static void sRecalcAllEquippedItemsEBX(D2UnitStrc * pUnit) {
     do {
       bMore = FALSE;
       for (int i = 0; i < 0xb; i++) {
-        D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, i);
+        ::UNIT* pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, i);
         if (!pItem) {
           continue;
         }
@@ -600,7 +600,7 @@ static void sRecalcAllEquippedItemsEBX(D2UnitStrc * pUnit) {
     } while (bMore && nTries--);
 
     for (int i = 0; i < 0xb; i++) {
-      D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, i);
+      ::UNIT* pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, i);
       if (pItem && D2Common::ITEMS::Items::GetItemQuality(pItem) == 5 && !D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_BROKEN, 0x247, ".\\UNIT\\Item.cpp")
         && !D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_DISABLED, 0x248, ".\\UNIT\\Item.cpp")) {
         RemoveItemStatsFromOwner(pItem, pUnit, 1, 0);
@@ -619,13 +619,13 @@ static void sRecalcAllEquippedItemsEBX(D2UnitStrc * pUnit) {
     }
 }
 
-static void RecalcAllEquippedItemsThunk(D2UnitStrc * pUnit) {
+static void RecalcAllEquippedItemsThunk(::UNIT * pUnit) {
     sRecalcAllEquippedItemsEBX(pUnit);
 }
 
 // Returns the sound ID to play when an item is dropped on the ground. Looks up the base drop sound from D2ItemsTxt; overrides with quality-specific sounds for unique items (quality==7, from D2UniqueItemsTxt) and set items (quality==5, from D2SetItemsTxt) when those tables have a non-zero dropsound. Also writes the SFX frame offset to *pnDropSfxFrame (default 0xC) if the relevant txt row specifies one. Returns 0 if pUnit is null or no sound is found.
 // 1.14d mac: 0010436e
-static int32_t sGetItemDropSound(uint32_t * pnDropSfxFrame, D2UnitStrc * pUnit) {
+static int32_t sGetItemDropSound(uint32_t * pnDropSfxFrame, ::UNIT * pUnit) {
     uint32_t nItemClassId;
     D2SetItemsTxt* pSetItemsTxt;
     int32_t nDropSound = 0;
@@ -682,7 +682,7 @@ static int32_t sGetItemDropSound(uint32_t * pnDropSfxFrame, D2UnitStrc * pUnit) 
 
 // Returns the sound ID to play when a player uses/consumes an item. Starts with the base item's wUseSound from ItemsTxt (if wDropSound > 0). For unique quality items (eQuality==7) checks UniqueItemsTxt.usesound; for set quality (eQuality==5) checks SetItemsTxt.usesound, overriding the base value if available. Returns 0 if no sound is defined.
 // 1.14d mac: 0010449e
-static int32_t sGetItemUseSound(D2UnitStrc * pUnit) {
+static int32_t sGetItemUseSound(::UNIT * pUnit) {
     uint32_t nItemClassId;
     D2SetItemsTxt* pSetItemsTxt;
     int32_t nSoundId = 0;
@@ -720,7 +720,7 @@ static int32_t sGetItemUseSound(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 00100c10
-static void sPlayItemDropSound(D2UnitStrc * pUnit) {
+static void sPlayItemDropSound(::UNIT * pUnit) {
     uint32_t nSoundVolume = 0xc;
     eD2Sounds nSoundId = sGetItemDropSound(&nSoundVolume, pUnit);
     Sound::SoundPlaySound(SOUND_ITEM_JAVELINS, pUnit, 0, 0, 0);
@@ -738,7 +738,7 @@ static void sPlayItemDropSound(D2UnitStrc * pUnit) {
 
 // Sets an item unit's animation mode and places it in the world. For mode Run (on-ground targetable), initialises a static path, blocks collision, and adds the unit to pRoom. For mode TownNeutral (dropped item), does the same and also plays the drop sound. Modes Death/Neutral/Walk/TownWalk/GetHit clear the targetable flag. When bInitItemData is non-zero, marks the item identified, allocates a fresh stat list, and creates an inventory struct if the item type supports one.
 // 1.14d mac: 001009c1
-void __fastcall SetAnimModeAndPlace(D2UnitStrc * pUnit, ROOM * pRoom, int32_t nX, int32_t nY, int32_t nAnimMode, int32_t bInitItemData) {
+void __fastcall SetAnimModeAndPlace(::UNIT * pUnit, ROOM * pRoom, int32_t nX, int32_t nY, int32_t nAnimMode, int32_t bInitItemData) {
     if (nAnimMode >= 7) {
       return;
     }
@@ -798,7 +798,7 @@ void __fastcall SetAnimModeAndPlace(D2UnitStrc * pUnit, ROOM * pRoom, int32_t nX
 }
 
 // 1.14d mac: 00100c95
-void __fastcall FreeItemUnit(D2UnitStrc * pUnit) {
+void __fastcall FreeItemUnit(::UNIT * pUnit) {
     Engine::Gfx::FreeGfxInfo(pUnit);
     int32_t bHasInv = D2Common::ITEMS::Items::GetItemsTxtHasInv(pUnit);
     if (bHasInv) {
@@ -822,7 +822,7 @@ void __fastcall FreeItemUnit(D2UnitStrc * pUnit) {
 
 // Updates a ground-item unit's animation state and targetability flag each frame. Death/Neutral/Walk/GetHit/TownWalk modes clear UNITFLAG_TARGETABLE. Run mode sets UNITFLAG_TARGETABLE and adds OVERLAY_itemgleam if not already present. TownNeutral advances the frame and transitions to Run when the cycle ends. Halts on unexpected anim mode or null unit.
 // 1.14d mac: 00100d19
-void __fastcall UpdateItemAnimation(D2UnitStrc * pUnit) {
+void __fastcall UpdateItemAnimation(::UNIT * pUnit) {
     BOOL bHasOverlay;
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x348);
@@ -871,7 +871,7 @@ void __fastcall UpdateItemAnimation(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 00100e28
-void __fastcall ItemMessage(int32_t eMessageType, D2UnitStrc * pUnit, int32_t pMessage, int32_t nUpdateFlag) {
+void __fastcall ItemMessage(int32_t eMessageType, ::UNIT * pUnit, int32_t pMessage, int32_t nUpdateFlag) {
     switch (eMessageType) {
       case 2:
         {
@@ -894,7 +894,7 @@ void __fastcall ItemMessage(int32_t eMessageType, D2UnitStrc * pUnit, int32_t pM
 // EDX bFromNetwork: 1 from the network handler, 0 from the two local callers; overwritten here before any read.
 // 1.14d mac: 0010219c
 void __fastcall CltRecalcAllEquippedItems(D2SCmdItemUpdateModifiersStrc * pBytes, int32_t bFromNetwork) {
-    D2UnitStrc* pUnit = CUnit::UnitGetFromId(pBytes->nUnitGUID, (eD2UnitType)pBytes->eUnitType);
+    ::UNIT* pUnit = CUnit::UnitGetFromId(pBytes->nUnitGUID, (eD2UnitType)pBytes->eUnitType);
     if (!pUnit) {
       return;
     }
@@ -902,13 +902,13 @@ void __fastcall CltRecalcAllEquippedItems(D2SCmdItemUpdateModifiersStrc * pBytes
     sRecalcAllEquippedItemsEBX(pUnit);
 }
 
-static void RecalcAllEquippedItemsThunk2(D2UnitStrc * pUnit) {
+static void RecalcAllEquippedItemsThunk2(::UNIT * pUnit) {
     sRecalcAllEquippedItemsEBX(pUnit);
 }
 
 // Client-side handler for S2C packet 0x48. Identical logic to CltRecalcAllEquippedItems (0x47 handler) — recalculates equipped item requirement states, enables/disables items based on current stats, handles set bonuses and GFX reload.
 void __fastcall CltRecalcAllEquippedItems2(D2SCmdItemUpdateRequirementsMetStrc * pBytes) {
-    D2UnitStrc* pUnit = CUnit::UnitGetFromId(pBytes->nUnitGUID, (eD2UnitType)pBytes->eUnitType);
+    ::UNIT* pUnit = CUnit::UnitGetFromId(pBytes->nUnitGUID, (eD2UnitType)pBytes->eUnitType);
     if (!pUnit) {
       return;
     }
@@ -917,11 +917,11 @@ void __fastcall CltRecalcAllEquippedItems2(D2SCmdItemUpdateRequirementsMetStrc *
 }
 
 // 1.14d mac: 001021fc
-void __fastcall RecalcAllEquippedItemsECX(D2UnitStrc * pUnit) {
+void __fastcall RecalcAllEquippedItemsECX(::UNIT * pUnit) {
     sRecalcAllEquippedItemsEBX(pUnit);
 }
 
-static void sSaveWeaponHandClassId(D2UnitStrc * pUnit, char eBodyLoc) {
+static void sSaveWeaponHandClassId(::UNIT * pUnit, char eBodyLoc) {
     int16_t nWeaponAnimClass = D2Common::ITEMS::Items::GetWeaponAnimClass(pUnit);
     if (eBodyLoc == '\x04') {
       gnWeaponHandClassId_Right = nWeaponAnimClass;
@@ -935,12 +935,12 @@ static void sSaveWeaponHandClassId(D2UnitStrc * pUnit, char eBodyLoc) {
 }
 
 // 1.14d mac: 00102208
-uint32_t __fastcall SetItemInBodyLocation(D2InventoryStrc * pInventory, D2UnitStrc * pItem, uint32_t eBodyLoc) {
+uint32_t __fastcall SetItemInBodyLocation(D2InventoryStrc * pInventory, ::UNIT * pItem, uint32_t eBodyLoc) {
     if (!pItem) {
       return 0;
     }
 
-    D2UnitStrc* pExistingItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, eBodyLoc);
+    ::UNIT* pExistingItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, eBodyLoc);
     if (pExistingItem) {
       D2Common::INVENTORY::Inventory::Unknown5(pInventory, eBodyLoc);
     }
@@ -951,7 +951,7 @@ uint32_t __fastcall SetItemInBodyLocation(D2InventoryStrc * pInventory, D2UnitSt
 
 // @sourcefile .\UNIT\Item.cpp
 // 1.14d mac: 001024a0
-static void __stdcall sRemoveEquippedItemForSwap(D2UnitStrc * pItem, D2UnitStrc * pOwner) {
+static void __stdcall sRemoveEquippedItemForSwap(::UNIT * pItem, ::UNIT * pOwner) {
     D2InventoryStrc* pInventory = pOwner->pInventory;
     eD2BodyLoc eBodyLoc = D2Common::ITEMS::Items::GetBodyLocation(pItem);
     uint32_t nBodyLocIdx = (uint32_t)eBodyLoc;
@@ -963,7 +963,7 @@ static void __stdcall sRemoveEquippedItemForSwap(D2UnitStrc * pItem, D2UnitStrc 
       D2Common::INVENTORY::Inventory::GetCurrentItemOnBodyLocation(pOwner, pInventory, &pItem, nBodyLocIdx);
     }
 
-    D2UnitStrc* pOwnedItem = D2Common::INVENTORY::Inventory::RemoveItem(pInventory, pItem);
+    ::UNIT* pOwnedItem = D2Common::INVENTORY::Inventory::RemoveItem(pInventory, pItem);
     if (pOwnedItem) {
       RemoveItemStatsFromOwner(pOwnedItem, pOwner, 0, 0);
 
@@ -973,7 +973,7 @@ static void __stdcall sRemoveEquippedItemForSwap(D2UnitStrc * pItem, D2UnitStrc 
 }
 
 // Returns the drop-sound ID for an item unit. First reads wDropSound from the item's ItemsTxt row. If the item is unique (quality 7), overrides with the UniqueItemsTxt dropsound field; if set (quality 5), overrides with SetItemsTxt dropsound. Returns 0 for null input or when no positive sound is found.
-int32_t __fastcall SoundGetIdFromUnit(D2UnitStrc * pUnit) {
+int32_t __fastcall SoundGetIdFromUnit(::UNIT * pUnit) {
     short int nDropSound;
     uint32_t nItemClassId;
     int32_t nSoundId = 0;
@@ -1023,7 +1023,7 @@ int32_t __fastcall SoundGetIdFromUnit(D2UnitStrc * pUnit) {
     return nSoundId;
 }
 
-int32_t __fastcall PlayItemUseSound(D2UnitStrc * pUnit) {
+int32_t __fastcall PlayItemUseSound(::UNIT * pUnit) {
     int32_t nSoundId = sGetItemUseSound(pUnit);
     return nSoundId;
 }
@@ -1037,10 +1037,10 @@ void __stdcall ResetWeaponHandClassIds() {
 // Finds the UNITSTAT_item_charged_skill stat matching nSkillId/nStatLevel on pUnit or any item in its inventory (recursive), then resets the charge count to min(level, nMaxCharge). Used when charged skill charges are restored (e.g. town portal refresh). Returns 1 if the stat was found and updated, 0 otherwise.
 // 1.14d mac: 0010458c
 // codegen-chosen: nMaxCharge is signed, so the stat-update handler passes its value masked with and, not movzx
-BOOL __fastcall UpdateChargedSkillStat(D2UnitStrc * pUnit, int32_t nSkillId, uint32_t nStatLevel, int32_t nMaxCharge) {
+BOOL __fastcall UpdateChargedSkillStat(::UNIT * pUnit, int32_t nSkillId, uint32_t nStatLevel, int32_t nMaxCharge) {
     D2StatListExStrc* pStatList;
-    D2UnitStrc* pInvItem;
-    D2UnitStrc* pCarriedItem;
+    ::UNIT* pInvItem;
+    ::UNIT* pCarriedItem;
     BOOL nChargeValue;
     uint32_t nLevel;
     uint32_t nChargeCount;
@@ -1085,10 +1085,10 @@ BOOL __fastcall UpdateChargedSkillStat(D2UnitStrc * pUnit, int32_t nSkillId, uin
 // @sourcefile .\UNIT\Item.cpp
 // 1.14d mac: 001046b6
 void __fastcall HandleStatUpdatePacket(DWORD nUnitGUID, char bSetStat, eD2UnitStat eUnitStat, int32_t nValue, uint16_t nStatParam) {
-    D2UnitStrc* pPlayerUnit_lcl;
+    ::UNIT* pPlayerUnit_lcl;
     bool bAnyEquipped;
     bool bNeedsGfxReload;
-    D2UnitStrc* pItem = CUnit::UnitGetFromId(nUnitGUID, UNIT_ITEM);
+    ::UNIT* pItem = CUnit::UnitGetFromId(nUnitGUID, UNIT_ITEM);
     if (!pItem) {
       return;
     }
@@ -1128,7 +1128,7 @@ void __fastcall HandleStatUpdatePacket(DWORD nUnitGUID, char bSetStat, eD2UnitSt
 
 // 1.14d mac: 0010497b
 void __fastcall HandleItemFlagEditPacket(D2SCmdItemSetFlagStrc * pbPacket) {
-    D2UnitStrc* pUnit = CUnit::UnitGetFromId(pbPacket->dwItemGUID, UNIT_ITEM);
+    ::UNIT* pUnit = CUnit::UnitGetFromId(pbPacket->dwItemGUID, UNIT_ITEM);
     if (!pUnit) {
       return;
     }
@@ -1137,12 +1137,12 @@ void __fastcall HandleItemFlagEditPacket(D2SCmdItemSetFlagStrc * pbPacket) {
 }
 
 void __fastcall HandleCursorItemRemoval(D2SCmdDestroyHandItemStrc * pbPacket) {
-    D2UnitStrc* pUnit = CUnit::UnitGetFromId(pbPacket->dwUnitGUID, (eD2UnitType)pbPacket->nUnitType);
+    ::UNIT* pUnit = CUnit::UnitGetFromId(pbPacket->dwUnitGUID, (eD2UnitType)pbPacket->nUnitType);
     if (!pUnit) {
       return;
     }
 
-    D2UnitStrc* pLocalPlayer = Player::GetPlayerUnitUI();
+    ::UNIT* pLocalPlayer = Player::GetPlayerUnitUI();
     if (pUnit != pLocalPlayer) {
       return;
     }
@@ -1166,12 +1166,12 @@ void __fastcall HandleItemToCursor(uint8_t * pBytes) {
     D2UnitDataItemDetailsStrc itemDetails;
     D2InventoryStrc* pInventory;
     D2Common::ITEMS::Items::ExtractItemDetails(pBytes + 8, pBytes[2] - 8, 0, &itemDetails);
-    D2UnitStrc* pPlayerUnit_lcl = Player::GetPlayerUnitUI();
+    ::UNIT* pPlayerUnit_lcl = Player::GetPlayerUnitUI();
     if (!pPlayerUnit_lcl) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb0c);
       exit(-1);
     } else {
-      D2UnitStrc* pItem;
+      ::UNIT* pItem;
       pItem = CUnit::UnitGetFromId(*(int32_t*)(pBytes + 4), UNIT_ITEM);
       if (pItem) {
         CUnit::RemoveObjectFromServerObjectTable(*(uint32_t*)(pBytes + 4), UNIT_ITEM);
@@ -1208,7 +1208,7 @@ int __fastcall Unknown1(int nInvType) {
 
 // @sourcefile .\UNIT\Item.cpp
 // 1.14d mac: 001010a4
-void __fastcall RemoveUninterruptableState(D2UnitStrc * pUnit) {
+void __fastcall RemoveUninterruptableState(::UNIT * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcc2);
       exit(-1);
@@ -1226,12 +1226,12 @@ void __fastcall RemoveUninterruptableState(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 00105b19
-void __fastcall ClearUnitState(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * pStatList) {
+void __fastcall ClearUnitState(::UNIT * pUnit, eD2States eState, D2StatListExStrc * pStatList) {
     D2Common::DATATBLS::ItemStats::SetState(pUnit, eState, 0);
 }
 
 // 1.14d mac: 00105a7e
-void __fastcall RemoveClientSide(D2UnitStrc * pUnit) {
+void __fastcall RemoveClientSide(::UNIT * pUnit) {
     eD2UnitType eUnitType;
     D2StatListExStrc* pUninterruptStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_uninterruptable);
     if (!pUninterruptStatList) {
@@ -1255,12 +1255,12 @@ void __fastcall RemoveClientSide(D2UnitStrc * pUnit) {
 
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
 // 1.14d mac: 00105b3e
-BOOL __fastcall PlayerIsUnInterruptable(D2UnitStrc * pUnit) {
+BOOL __fastcall PlayerIsUnInterruptable(::UNIT * pUnit) {
     if (D2Common::Stats::StatsEx::GetStatsByFlags(pUnit, 2)) {
       return TRUE;
     }
 
-    D2UnitStrc* pPlayerUnit = Player::GetPlayerUnitUI();
+    ::UNIT* pPlayerUnit = Player::GetPlayerUnitUI();
     if (pPlayerUnit && D2Common::DATATBLS::ItemStats::StatsGetState(pPlayerUnit, STATE_uninterruptable)) {
       return TRUE;
     }
@@ -1275,12 +1275,12 @@ void __fastcall HandleItemRepairBreak(D2SCmdSetItemBrokenStrc * pPacket) {
     int nEquipReqResult;
     uint32_t nItemComponent;
     bool bNeedsGfxReload;
-    D2UnitStrc* pItem = CUnit::UnitGetFromId(pPacket->dwItemGUID, UNIT_ITEM);
+    ::UNIT* pItem = CUnit::UnitGetFromId(pPacket->dwItemGUID, UNIT_ITEM);
     if (!pItem) {
       return;
     }
 
-    D2UnitStrc* pUnit = CUnit::UnitGetFromId(pPacket->dwOwnerGUID, (eD2UnitType)pPacket->nOwnerUnitType);
+    ::UNIT* pUnit = CUnit::UnitGetFromId(pPacket->dwOwnerGUID, (eD2UnitType)pPacket->nOwnerUnitType);
     if (!pUnit) {
       return;
     }
@@ -1311,13 +1311,13 @@ void __fastcall HandleItemRepairBreak(D2SCmdSetItemBrokenStrc * pPacket) {
 void __fastcall HandleItemCopyToCursor(uint8_t * pBytes) {
     D2UnitDataItemDetailsStrc stItemDetails;
     D2Common::ITEMS::Items::ExtractItemDetails(pBytes + 0xd, pBytes[2] - 0xd, 0, &stItemDetails);
-    D2UnitStrc* pPlayer = CUnit::UnitGetFromId(*(int32_t*)(pBytes + 9), (eD2UnitType)pBytes[8]);
+    ::UNIT* pPlayer = CUnit::UnitGetFromId(*(int32_t*)(pBytes + 9), (eD2UnitType)pBytes[8]);
     if (!pPlayer) {
       return;
     }
 
     CUnit::RemoveObjectFromServerObjectTable(*(uint32_t*)(pBytes + 4), UNIT_ITEM);
-    D2UnitStrc* pUnit = sCreateItemFromBodyPacket(0, 0, 0, pBytes, &stItemDetails);
+    ::UNIT* pUnit = sCreateItemFromBodyPacket(0, 0, 0, pBytes, &stItemDetails);
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd35);
       exit(-1);
@@ -1333,11 +1333,11 @@ void __fastcall HandleItemCopyToCursor(uint8_t * pBytes) {
 // Re-validates and re-applies all socketed/equipped item effects for a unit's inventory. For each item carrying a socket-filler, re-enables charms whose owner is empty and whose equip requirements are met, then iterates the 11 body-location slots: disables items failing equip requirements (removing them from body), repeatedly re-equips items now meeting requirements (up to 100 passes), and re-applies set-item (quality==5) bonus stats. Saves/restores skill selections around the recalc and triggers a GFX mode-COF reload (player) or MonsterMessage(7) if anything changed. Finally frees the recursive child inventories. Halts via Fog ErrorManager on inventory-consistency failures.
 // @sourcefile .\UNIT\Item.cpp
 // 1.14d mac: 00105e69
-void __fastcall HandleUnsocketItems(D2UnitStrc * pUnit) {
-    D2UnitStrc* pCarriedItem;
+void __fastcall HandleUnsocketItems(::UNIT * pUnit) {
+    ::UNIT* pCarriedItem;
     int32_t nGridType;
     uint32_t nIsActiveCharm;
-    D2UnitStrc* pNextItem;
+    ::UNIT* pNextItem;
     uint32_t bIsLocationValid;
     bool bNeedsGfxReload;
     if (!pUnit) {
@@ -1349,9 +1349,9 @@ void __fastcall HandleUnsocketItems(D2UnitStrc * pUnit) {
       return;
     }
 
-    D2UnitStrc* pFirstItem = D2Common::INVENTORY::Inventory::GetFirstItem(pInventory);
+    ::UNIT* pFirstItem = D2Common::INVENTORY::Inventory::GetFirstItem(pInventory);
     while (true) {
-      D2UnitStrc* pBodyItem;
+      ::UNIT* pBodyItem;
       pBodyItem = pFirstItem;
       if (pBodyItem) {
         pFirstItem = D2Common::INVENTORY::Inventory::GetNextItem(pBodyItem);
@@ -1398,7 +1398,7 @@ void __fastcall HandleUnsocketItems(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0010136e
-static inline void __stdcall sDropItemToGroundWithMode(D2UnitStrc * pUnit, uint16_t nX, uint16_t nY, int32_t nAnimMode, int32_t bFindRoom, eInventoryPage eInvPage) {
+static inline void __stdcall sDropItemToGroundWithMode(::UNIT * pUnit, uint16_t nX, uint16_t nY, int32_t nAnimMode, int32_t bFindRoom, eInventoryPage eInvPage) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xac);
       exit(-1);
@@ -1418,7 +1418,7 @@ static inline void __stdcall sDropItemToGroundWithMode(D2UnitStrc * pUnit, uint1
 void __fastcall HandleItemAddToGround(uint8_t * pBytes) {
     D2UnitDataItemDetailsStrc stItemDetails;
     D2Common::ITEMS::Items::ExtractItemDetails(pBytes + 8, pBytes[2] - 8, 0, &stItemDetails);
-    D2UnitStrc* pItem = sCreateItemFromGroundPacket(stItemDetails.x, stItemDetails.y, 0, pBytes, &stItemDetails);
+    ::UNIT* pItem = sCreateItemFromGroundPacket(stItemDetails.x, stItemDetails.y, 0, pBytes, &stItemDetails);
     if (!pItem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 900);
       exit(-1);
@@ -1451,7 +1451,7 @@ void __fastcall HandleItemPickedFromGround(uint8_t * pBytes) {
       exit(-1);
     }
 
-    D2UnitStrc* pItem = sCreateItemFromGroundPacket(0, 0, 0, pBytes, &stItemDetails);
+    ::UNIT* pItem = sCreateItemFromGroundPacket(0, 0, 0, pBytes, &stItemDetails);
     if (!pItem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3a2);
       exit(-1);
@@ -1467,11 +1467,11 @@ void __fastcall HandleItemPickedFromGround(uint8_t * pBytes) {
 void __fastcall HandleItemDroppedToGround(uint8_t * pBytes) {
     D2UnitDataItemDetailsStrc stItemDetails;
     D2Common::ITEMS::Items::ExtractItemDetails(pBytes + 8, pBytes[2] - 8, 0, &stItemDetails);
-    D2UnitStrc* pPlayer = Player::GetPlayerUnitUI();
-    D2UnitStrc* pItem = CUnit::UnitGetFromId(*(int32_t*)(pBytes + 4), UNIT_ITEM);
+    ::UNIT* pPlayer = Player::GetPlayerUnitUI();
+    ::UNIT* pItem = CUnit::UnitGetFromId(*(int32_t*)(pBytes + 4), UNIT_ITEM);
     if (pItem) {
       D2InventoryStrc* pInventory = pPlayer->pInventory;
-      D2UnitStrc* pCursorItem = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory);
+      ::UNIT* pCursorItem = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory);
       if (pCursorItem && pCursorItem == pItem) {
         D2Common::INVENTORY::Inventory::SetCursorItem(pInventory, nullptr);
         Cursor::ItemSetItemOnHand(D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory));
@@ -1499,15 +1499,15 @@ void __fastcall HandleItemDroppedToGround(uint8_t * pBytes) {
 // 1.14d mac: 0010140f
 void __fastcall HandleItemOnGround(uint8_t * pBuffer) {
     int iBodyLocSaved;
-    D2UnitStrc* pUnit;
+    ::UNIT* pUnit;
     uint32_t nItemComponent;
     bool bNeedsGfxReload;
     D2UnitDataItemDetailsStrc StItemDetails;
-    D2UnitStrc* pPlayer;
+    ::UNIT* pPlayer;
     D2InventoryStrc* pInventory;
     uint8_t* pBuffer2 = pBuffer;
     D2Common::ITEMS::Items::ExtractItemDetails(pBuffer + 8, pBuffer[2] - 8, 0, &StItemDetails);
-    D2UnitStrc* pItem = CUnit::UnitGetFromId(*(int32_t*)(pBuffer + 4), UNIT_ITEM);
+    ::UNIT* pItem = CUnit::UnitGetFromId(*(int32_t*)(pBuffer + 4), UNIT_ITEM);
     /* Remove item from player if found */ if (pItem) {
       eD2BodyLoc eBodyLoc;
       switch (UnitGetMode(pItem)) {
@@ -1560,7 +1560,7 @@ void __fastcall HandleItemOnGround(uint8_t * pBuffer) {
 
 // Places pUnit (an item) into pUnit2's inventory at the given grid coords (nItemX, nYPos), then calls PlaceItemAtCoords for the resolved inventory page. If the item belongs to the local player: plays a pickup sound (nInvPage==1) or refreshes cursor item (otherwise). Handles Horadric Cube quest trigger for scroll/tome items (nInvPage==3). Client-side only (calls D2Client functions).
 // 1.14d mac: 001018a1
-static void __stdcall sPlaceItemInContainer(uint16_t nX, uint16_t nY, uint8_t nInvPage, D2UnitStrc * pOwner, D2UnitStrc * pItem) {
+static void __stdcall sPlaceItemInContainer(uint16_t nX, uint16_t nY, uint8_t nInvPage, ::UNIT * pOwner, ::UNIT * pItem) {
     D2Common::Units::SetXForStaticUnit(pItem, nX);
     D2Common::Units::SetYForStaticUnit(pItem, nY);
     D2InventoryStrc* pInventory = pOwner->pInventory;
@@ -1600,8 +1600,8 @@ static void __stdcall sPlaceItemInContainer(uint16_t nX, uint16_t nY, uint8_t nI
 void __fastcall HandleItemPutInContainer(uint8_t * pBytes) {
     D2UnitDataItemDetailsStrc sItemDetails;
     D2Common::ITEMS::Items::ExtractItemDetails(pBytes + 8, pBytes[2] - 8, 0, &sItemDetails);
-    D2UnitStrc* pPlayerUnit_lcl = Player::GetPlayerUnitUI();
-    D2UnitStrc* pItem = CUnit::UnitGetFromId(*(int32_t*)(pBytes + 4), UNIT_ITEM);
+    ::UNIT* pPlayerUnit_lcl = Player::GetPlayerUnitUI();
+    ::UNIT* pItem = CUnit::UnitGetFromId(*(int32_t*)(pBytes + 4), UNIT_ITEM);
     if (pItem) {
       if (D2Common::ITEMS::Items::CheckFlag(sItemDetails.flags, ITEMFLAG_RELOAD)) {
         if (D2Common::INVENTORY::Inventory::RemoveItem(pPlayerUnit_lcl->pInventory, pItem)) {
@@ -1660,12 +1660,12 @@ void __fastcall HandleItemRemoveFromContainer(uint8_t * pBytes) {
     D2GSItemActionPacketStrc* pPacket = (D2GSItemActionPacketStrc*)pBytes;
     D2UnitDataItemDetailsStrc stItemDetails;
     D2Common::ITEMS::Items::ExtractItemDetails(pPacket->pBitstream, pPacket->nPacketSize - 0xd, 0, &stItemDetails);
-    D2UnitStrc* pOwnerUnit = CUnit::UnitGetFromId(pPacket->nOwnerGUID, (eD2UnitType)pPacket->nOwnerType);
+    ::UNIT* pOwnerUnit = CUnit::UnitGetFromId(pPacket->nOwnerGUID, (eD2UnitType)pPacket->nOwnerType);
     if (!pOwnerUnit) {
       return;
     }
 
-    D2UnitStrc* pItem = CUnit::UnitGetFromId(pPacket->nItemGUID, UNIT_ITEM);
+    ::UNIT* pItem = CUnit::UnitGetFromId(pPacket->nItemGUID, UNIT_ITEM);
     if (!pItem) {
       if (stItemDetails.nInvPage == INVPAGE_TRADEGRID1) {
         Player::GetPlayerUnitUI();
@@ -1680,7 +1680,7 @@ void __fastcall HandleItemRemoveFromContainer(uint8_t * pBytes) {
       exit(-1);
     }
 
-    D2UnitStrc* pRemoved = D2Common::INVENTORY::Inventory::RemoveItem(pInventory, pItem);
+    ::UNIT* pRemoved = D2Common::INVENTORY::Inventory::RemoveItem(pInventory, pItem);
     if (!pRemoved) {
       if (stItemDetails.nInvPage == INVPAGE_TRADEGRID2) {
         Player::GetPlayerUnitUI();
@@ -1736,25 +1736,25 @@ void __fastcall HandleItemRemoveFromContainer(uint8_t * pBytes) {
 // Client-side handler for the server item-on-body packet (pBytes): extracts item details, finds/creates the item and its owner unit, places it into the body/inventory grid at the given bodyloc, sets it in the body location, and reloads the unit's gfx COF. If the owner is a player it then re-evaluates all equipped items: disables items whose equip requirements fail, re-enables ones now satisfied (iterated up to 100 passes over the 11 body slots), reapplies socketable/set/charm equip stats, updates the primary weapon, restores skill selections, and refreshes the NpcMenu. Pure client-side gfx/inventory sync; no server authority.
 // 1.14d mac: 0010225c
 void __fastcall HandleItemEquip(uint8_t * pBytes) {
-    D2UnitStrc* pCursorItem_lcl;
+    ::UNIT* pCursorItem_lcl;
     bool bNeedsGfxReload;
     D2UnitDataItemDetailsStrc stItemDetails;
     D2InventoryStrc* pOwnerInventory;
     D2InventoryStrc* pInventory;
     D2Common::ITEMS::Items::ExtractItemDetails(pBytes + 0xd, pBytes[2] - 0xd, 0, &stItemDetails);
-    D2UnitStrc* pLocalPlayer;
+    ::UNIT* pLocalPlayer;
     pLocalPlayer = Player::GetPlayerUnitUI();
     if (!pLocalPlayer) {
       return;
     }
 
-    D2UnitStrc* pOwnerUnit;
+    ::UNIT* pOwnerUnit;
     pOwnerUnit = CUnit::UnitGetFromId(*(int32_t*)(pBytes + 9), (eD2UnitType)pBytes[8]);
     if (!pOwnerUnit) {
       return;
     }
 
-    D2UnitStrc* pItem = CUnit::UnitGetFromId(*(int32_t*)(pBytes + 4), UNIT_ITEM);
+    ::UNIT* pItem = CUnit::UnitGetFromId(*(int32_t*)(pBytes + 4), UNIT_ITEM);
     if (pItem) {
       if (D2Common::ITEMS::Items::CheckFlag(stItemDetails.flags, ITEMFLAG_RELOAD)) {
         sRemoveEquippedItemForSwap(pItem, pOwnerUnit);
@@ -1837,8 +1837,8 @@ void __fastcall HandleItemEquip(uint8_t * pBytes) {
 void __fastcall HandleItemIndirectSwapBodyItem(uint8_t * pBytes) {
     D2UnitDataItemDetailsStrc stItemDetails;
     D2Common::ITEMS::Items::ExtractItemDetails(pBytes + 0xd, pBytes[2] - 0xd, 0, &stItemDetails);
-    D2UnitStrc* pLocalPlayer = Player::GetPlayerUnitUI();
-    D2UnitStrc* pOwnerUnit = CUnit::UnitGetFromId(*(int32_t*)(pBytes + 9), (eD2UnitType)pBytes[8]);
+    ::UNIT* pLocalPlayer = Player::GetPlayerUnitUI();
+    ::UNIT* pOwnerUnit = CUnit::UnitGetFromId(*(int32_t*)(pBytes + 9), (eD2UnitType)pBytes[8]);
     if (!pOwnerUnit) {
       return;
     }
@@ -1863,7 +1863,7 @@ void __fastcall HandleItemIndirectSwapBodyItem(uint8_t * pBytes) {
     }
 
     D2InventoryStrc* pInventory = pOwnerUnit->pInventory;
-    D2UnitStrc* pSwappedOutItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, nSwappedBodyLoc);
+    ::UNIT* pSwappedOutItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, nSwappedBodyLoc);
     if (!pSwappedOutItem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x5ef);
       exit(-1);
@@ -1875,7 +1875,7 @@ void __fastcall HandleItemIndirectSwapBodyItem(uint8_t * pBytes) {
 
     // codegen-chosen: the removal result is kept in a flag tested after the block, as the original checks it last
     BOOL bRemoved = FALSE;
-    D2UnitStrc* pRemovedItem = D2Common::INVENTORY::Inventory::RemoveItem(pInventory, pSwappedOutItem);
+    ::UNIT* pRemovedItem = D2Common::INVENTORY::Inventory::RemoveItem(pInventory, pSwappedOutItem);
     if (pRemovedItem && pRemovedItem == pSwappedOutItem) {
       bRemoved = TRUE;
       RemoveItemStatsFromOwner(pRemovedItem, pOwnerUnit, 0, 0);
@@ -1902,7 +1902,7 @@ void __fastcall HandleItemIndirectSwapBodyItem(uint8_t * pBytes) {
     }
 
     RemoveUninterruptableState(pSwappedOutItem);
-    D2UnitStrc* pNewItem = CUnit::UnitGetFromId(*(int32_t*)(pBytes + 4), UNIT_ITEM);
+    ::UNIT* pNewItem = CUnit::UnitGetFromId(*(int32_t*)(pBytes + 4), UNIT_ITEM);
     if (pNewItem) {
       if (D2Common::ITEMS::Items::CheckFlag(stItemDetails.flags, ITEMFLAG_RELOAD)) {
         CUnit::RemoveObjectFromServerObjectTable(*(uint32_t*)(pBytes + 4), UNIT_ITEM);
@@ -1964,10 +1964,10 @@ void __fastcall HandleItemUnequip(uint8_t * pBytes) {
     D2GSItemActionPacketStrc* pPacket = (D2GSItemActionPacketStrc*)pBytes;
     D2UnitDataItemDetailsStrc stItemDetails;
     D2Common::ITEMS::Items::ExtractItemDetails(pPacket->pBitstream, pPacket->nPacketSize - 0xd, 0, &stItemDetails);
-    D2UnitStrc* pLocalPlayer = Player::GetPlayerUnitUI();
+    ::UNIT* pLocalPlayer = Player::GetPlayerUnitUI();
     BOOL bToCursor = 0;
     D2InventoryStrc* pInventory;
-    D2UnitStrc* pOwnerUnit = CUnit::UnitGetFromId(pPacket->nOwnerGUID, (eD2UnitType)pPacket->nOwnerType);
+    ::UNIT* pOwnerUnit = CUnit::UnitGetFromId(pPacket->nOwnerGUID, (eD2UnitType)pPacket->nOwnerType);
     if (!pOwnerUnit) {
       return;
     }
@@ -1978,7 +1978,7 @@ void __fastcall HandleItemUnequip(uint8_t * pBytes) {
       exit(-1);
     }
 
-    D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, stItemDetails.nBodyLoc);
+    ::UNIT* pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, stItemDetails.nBodyLoc);
     if (!pItem) {
       return;
     }
@@ -1987,7 +1987,7 @@ void __fastcall HandleItemUnequip(uint8_t * pBytes) {
     D2Common::INVENTORY::Inventory::SwapPrimaryWeaponOnRemoval(pInventory, pItem);
     Engine::Gfx::ClearAllModeFlags(pOwnerUnit, pPacket->nComponent);
     D2Common::INVENTORY::Inventory::GetCurrentItemOnBodyLocation(pOwnerUnit, pInventory, &pItem, stItemDetails.nBodyLoc);
-    D2UnitStrc* pRemoved = D2Common::INVENTORY::Inventory::RemoveItem(pInventory, pItem);
+    ::UNIT* pRemoved = D2Common::INVENTORY::Inventory::RemoveItem(pInventory, pItem);
     D2Common::INVENTORY::Inventory::Unknown5(pInventory, stItemDetails.nBodyLoc);
     D2Common::ProcessSetItemEquip(pOwnerUnit, pRemoved, 1, 1);
     RemoveItemStatsFromOwner(pRemoved, pOwnerUnit, 0, 0);
@@ -2038,7 +2038,7 @@ void __fastcall HandleItemUnequip(uint8_t * pBytes) {
 
 // Client-side handler that equips/swaps an item into a player body location from a body-equip packet. Resolves the owner unit (must be UNIT_PLAYER); for a non-RELOAD item it locates the existing item, sets its anim mode/page; for a RELOAD item it removes the old server object and recreates the item from the packet. Sets the target body location, places the item in the inventory (slot 3, or 4 for body-loc 0xb/0xc), binds it to the body location, updates the primary weapon and GFX flags, applies socketable/equip stats, then runs the full equip-requirement recalc loop (disable failing, re-equip qualifying up to 100 passes, re-apply set bonuses) and reloads the unit mode COF. Halts via Fog ErrorManager on invalid state.
 void __stdcall HandleSwapBodyEquipItem(uint8_t * pPacket, D2UnitDataItemDetailsStrc * pItemDetails) {
-    D2UnitStrc* pOwnerUnit = CUnit::UnitGetFromId(*(int32_t*)(pPacket + 9), (eD2UnitType)pPacket[8]);
+    ::UNIT* pOwnerUnit = CUnit::UnitGetFromId(*(int32_t*)(pPacket + 9), (eD2UnitType)pPacket[8]);
     if (!pOwnerUnit) {
       return;
     }
@@ -2048,7 +2048,7 @@ void __stdcall HandleSwapBodyEquipItem(uint8_t * pPacket, D2UnitDataItemDetailsS
       exit(-1);
     }
 
-    D2UnitStrc* pItem = CUnit::UnitGetFromId(*(int32_t*)(pPacket + 4), UNIT_ITEM);
+    ::UNIT* pItem = CUnit::UnitGetFromId(*(int32_t*)(pPacket + 4), UNIT_ITEM);
     if (D2Common::ITEMS::Items::CheckFlag(pItemDetails->flags, ITEMFLAG_RELOAD)) {
       CUnit::RemoveObjectFromServerObjectTable(*(uint32_t*)(pPacket + 4), UNIT_ITEM);
       pItem = sCreateItemFromBodyPacket(0, 0, 0, pPacket, pItemDetails);
@@ -2095,7 +2095,7 @@ void __stdcall HandleSwapBodyEquipItem(uint8_t * pPacket, D2UnitDataItemDetailsS
 // Client-side handler called when a body-location item is unequipped via a swap packet. Looks up the owner unit, swaps weapon hand if needed, clears GFX mode flags, removes the item's stat contribution, and processes set-item unequip. If the RELOAD flag is clear, drops the item to the ground; otherwise recreates it from the body packet. For the local player, resets inventory UI and places the item on the cursor.
 // @sourcefile .\UNIT\Item.cpp
 static void __stdcall sHandleSwapBodyUnequipItem(uint8_t * pPacketData, D2UnitDataItemDetailsStrc * pUnitDataItemDetails) {
-    D2UnitStrc* pOwnerUnit = CUnit::UnitGetFromId(*(int32_t*)(pPacketData + 9), (eD2UnitType)pPacketData[8]);
+    ::UNIT* pOwnerUnit = CUnit::UnitGetFromId(*(int32_t*)(pPacketData + 9), (eD2UnitType)pPacketData[8]);
     if (!pOwnerUnit) {
       return;
     }
@@ -2110,12 +2110,12 @@ static void __stdcall sHandleSwapBodyUnequipItem(uint8_t * pPacketData, D2UnitDa
       exit(-1);
     }
 
-    D2UnitStrc* pBodyItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, (uint32_t)pUnitDataItemDetails->nBodyLoc);
+    ::UNIT* pBodyItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, (uint32_t)pUnitDataItemDetails->nBodyLoc);
     Units::IfPlayer(pOwnerUnit);
     D2Common::INVENTORY::Inventory::SwapPrimaryWeaponOnRemoval(pInventory, pBodyItem);
     Engine::Gfx::ClearAllModeFlags(pOwnerUnit, (uint32_t)pPacketData[3]);
     D2Common::INVENTORY::Inventory::GetCurrentItemOnBodyLocation(pOwnerUnit, pInventory, &pBodyItem, (uint32_t)pUnitDataItemDetails->nBodyLoc);
-    D2UnitStrc* pRemovedItem = D2Common::INVENTORY::Inventory::RemoveItem(pInventory, pBodyItem);
+    ::UNIT* pRemovedItem = D2Common::INVENTORY::Inventory::RemoveItem(pInventory, pBodyItem);
     if (!pRemovedItem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6f7);
       exit(-1);
@@ -2172,7 +2172,7 @@ void __fastcall HandleItemSwapBodyItem(uint8_t * pBytes) {
 // Client-side handler that equips an item into a weapon-switch (swapped arm) body slot from a packet (RELOAD flag required). Resolves the owner player and its inventory, removes any currently equipped item conflicting with the swap slot (both the packet's item id and the existing item at the target body loc), creates the new item from the body packet, sets its body location, and places it in the inventory (slot 3, or 4 for body-loc 0xb/0xc). For primary-weapon slots (body-loc 4/5) it updates the primary weapon, applies equip stats and recalcs. For other slots it runs the full equip-requirement recalc loop over the 11 body slots (disable failing items, re-equip qualifying up to 100 passes, re-apply set bonuses) and reloads the unit mode COF. Halts via Fog ErrorManager on missing inventory/item or non-reload packet.
 // 1.14d mac: 00103137
 static void __stdcall sHandleWeaponSwitchItems(D2UnitDataItemDetailsStrc * pUnitDataItemDetails, uint8_t * pPacketData) {
-    D2UnitStrc* pOwnerUnit = CUnit::UnitGetFromId(*(int32_t*)(pPacketData + 9), (eD2UnitType)pPacketData[8]);
+    ::UNIT* pOwnerUnit = CUnit::UnitGetFromId(*(int32_t*)(pPacketData + 9), (eD2UnitType)pPacketData[8]);
     if (!pOwnerUnit) {
       return;
     }
@@ -2194,17 +2194,17 @@ static void __stdcall sHandleWeaponSwitchItems(D2UnitDataItemDetailsStrc * pUnit
     }
 
     Units::IfPlayer(pOwnerUnit);
-    D2UnitStrc* pOldItem = CUnit::UnitGetFromId(*(int32_t*)(pPacketData + 4), UNIT_ITEM);
+    ::UNIT* pOldItem = CUnit::UnitGetFromId(*(int32_t*)(pPacketData + 4), UNIT_ITEM);
     if (pOldItem) {
       sRemoveEquippedItemForSwap(pOldItem, pOwnerUnit);
     }
 
-    D2UnitStrc* pBodyItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, (uint32_t)pUnitDataItemDetails->nBodyLoc);
+    ::UNIT* pBodyItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, (uint32_t)pUnitDataItemDetails->nBodyLoc);
     if (pBodyItem) {
       sRemoveEquippedItemForSwap(pBodyItem, pOwnerUnit);
     }
 
-    D2UnitStrc* pNewItem = sCreateItemFromBodyPacket(0, 0, 0, pPacketData, pUnitDataItemDetails);
+    ::UNIT* pNewItem = sCreateItemFromBodyPacket(0, 0, 0, pPacketData, pUnitDataItemDetails);
     if (!pNewItem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x765);
       exit(-1);
@@ -2253,7 +2253,7 @@ void __fastcall D2GSHandleItemAddQuantity(uint8_t * pPacket) {
     eD2ItemFlag eD2ItemFlag2;
     D2InventoryStrc* pInventory;
     int nItemDataSize = pPacket[2] - 8;
-    D2UnitStrc* pItem = CUnit::UnitGetFromId(*(int32_t*)(pPacket + 4), UNIT_ITEM);
+    ::UNIT* pItem = CUnit::UnitGetFromId(*(int32_t*)(pPacket + 4), UNIT_ITEM);
     int nLoadResult;
     D2Common::ITEMS::Items::LoadFromSaveData(pItem, pPacket + 8, nItemDataSize, 0, nullptr, 0x60, &nLoadResult);
     if (nLoadResult) {
@@ -2261,7 +2261,7 @@ void __fastcall D2GSHandleItemAddQuantity(uint8_t * pPacket) {
       return;
     }
 
-    D2UnitStrc* pPlayerUnit_lcl = Player::GetPlayerUnitUI();
+    ::UNIT* pPlayerUnit_lcl = Player::GetPlayerUnitUI();
     if (!pPlayerUnit_lcl) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7b3);
       exit(-1);
@@ -2306,7 +2306,7 @@ void __fastcall HandleItemInShop(uint8_t * pPacket) {
       return;
     }
 
-    D2UnitStrc* pNpcUnit = CUnit::UnitGetFromId(nNpcGuid, UNIT_MONSTER);
+    ::UNIT* pNpcUnit = CUnit::UnitGetFromId(nNpcGuid, UNIT_MONSTER);
     if (!pNpcUnit) {
       return;
     }
@@ -2316,7 +2316,7 @@ void __fastcall HandleItemInShop(uint8_t * pPacket) {
       return;
     }
 
-    D2UnitStrc* pItem = CUnit::UnitGetFromId(*(int32_t*)(pPacket + 4), UNIT_ITEM);
+    ::UNIT* pItem = CUnit::UnitGetFromId(*(int32_t*)(pPacket + 4), UNIT_ITEM);
     if (pPacket[1] == 0xc) {
       if (!pItem) {
         return;
@@ -2368,7 +2368,7 @@ void __fastcall HandleItemInShop(uint8_t * pPacket) {
     }
 
     D2Common::ITEMS::Items::SetItemDataPage(pItem, stItemDetails.nInvPage);
-    D2UnitStrc* pCollidedItem;
+    ::UNIT* pCollidedItem;
     int nCollidingCount;
     if (!D2Common::INVENTORY::Inventory::CheckGridCollisions(pInventory, pItem, stItemDetails.x, stItemDetails.y, D2Common::Units::GetInventoryRecordId(pNpcUnit, stItemDetails.nInvPage, GAME::Game::CheckExpansion()), &pCollidedItem, &nCollidingCount, stItemDetails.nInvPage)) {
       return;
@@ -2381,13 +2381,13 @@ void __fastcall HandleItemInShop(uint8_t * pPacket) {
 
 // Client-side handler that places a newly received item into the player's inventory after a container swap. If ITEMFLAG_RELOAD is set, removes the old client unit and re-creates it from the ground packet; otherwise updates the existing item's anim mode and inv-page. Positions the item at the server-supplied (x, y) coordinates, calls PutItemInInventory, then PlaceItemAtCoords to finalize grid placement. Applies charm stats if active and sends a mouse-move UI refresh.
 static void sHandleSwapContainerNewItem(uint8_t * pPacketData, D2UnitDataItemDetailsStrc * pUnitDataItemDetails) {
-    D2UnitStrc* pPlayerUnit_lcl = Player::GetPlayerUnitUI();
+    ::UNIT* pPlayerUnit_lcl = Player::GetPlayerUnitUI();
     if (!pPlayerUnit_lcl) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x86c);
       exit(-1);
     }
 
-    D2UnitStrc* pItem = CUnit::UnitGetFromId(*(int32_t*)(pPacketData + 4), UNIT_ITEM);
+    ::UNIT* pItem = CUnit::UnitGetFromId(*(int32_t*)(pPacketData + 4), UNIT_ITEM);
     if (D2Common::ITEMS::Items::CheckFlag(pUnitDataItemDetails->flags, ITEMFLAG_RELOAD)) {
       CUnit::RemoveObjectFromServerObjectTable(*(uint32_t*)(pPacketData + 4), UNIT_ITEM);
       pItem = sCreateItemFromGroundPacket(0, 0, 0, pPacketData, pUnitDataItemDetails);
@@ -2432,13 +2432,13 @@ static void sHandleSwapContainerNewItem(uint8_t * pPacketData, D2UnitDataItemDet
 // Client-side handler called when a swap-container packet arrives for an old (displaced) item. Looks up the player unit and the swapped item, removes its stats from the owner if not broken, validates inventory membership, then either drops the item to ground (mode-based) or recreates it from a ground packet (RELOAD flag path). Calls ResetThings to refresh UI; halts fatally if any unit/inventory pointer is null.
 // @sourcefile .\UNIT\Item.cpp
 static void __stdcall sHandleSwapContainerOldItem(uint8_t * pPacketData, D2UnitDataItemDetailsStrc * pUnitDataItemDetails) {
-    D2UnitStrc* pPlayer = Player::GetPlayerUnitUI();
+    ::UNIT* pPlayer = Player::GetPlayerUnitUI();
     if (!pPlayer) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8a6);
       exit(-1);
     }
 
-    D2UnitStrc* pItem = CUnit::UnitGetFromId(*(int32_t*)(pPacketData + 4), UNIT_ITEM);
+    ::UNIT* pItem = CUnit::UnitGetFromId(*(int32_t*)(pPacketData + 4), UNIT_ITEM);
     uint8_t nInvPage = D2Common::ITEMS::Items::GetContainingInventoryPage(pItem);
     D2InventoryStrc* pInventory = pPlayer->pInventory;
     if (!pInventory) {
@@ -2448,7 +2448,7 @@ static void __stdcall sHandleSwapContainerOldItem(uint8_t * pPacketData, D2UnitD
 
     RemoveItemStatsFromOwner(pItem, pPlayer, 0, 0);
 
-    D2UnitStrc* pRemovedItem = D2Common::INVENTORY::Inventory::RemoveItem(pInventory, pItem);
+    ::UNIT* pRemovedItem = D2Common::INVENTORY::Inventory::RemoveItem(pInventory, pItem);
     if (!pRemovedItem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8b0);
       exit(-1);
@@ -2482,7 +2482,7 @@ static void __stdcall sHandleSwapContainerOldItem(uint8_t * pPacketData, D2UnitD
 void __fastcall HandleItemSwapInContainer(uint8_t * pPacket) {
     D2UnitDataItemDetailsStrc stItemDetails;
     D2Common::ITEMS::Items::ExtractItemDetails(pPacket + 8, pPacket[2] - 8, 0, &stItemDetails);
-    D2UnitStrc* pFoundItem = CUnit::UnitGetFromId(*(int32_t*)(pPacket + 4), UNIT_ITEM);
+    ::UNIT* pFoundItem = CUnit::UnitGetFromId(*(int32_t*)(pPacket + 4), UNIT_ITEM);
     if (!pFoundItem) {
       return;
     }
@@ -2507,12 +2507,12 @@ void __fastcall HandleItemPutInBelt(uint8_t * pPacket) {
     eD2UnitType eUnitType;
     D2InventoryStrc* pInventory;
     D2Common::ITEMS::Items::ExtractItemDetails(pPacket + 8, pPacket[2] - 8, 0, &stItemDetails);
-    D2UnitStrc* pPlayerUnit_lcl = Player::GetPlayerUnitUI();
+    ::UNIT* pPlayerUnit_lcl = Player::GetPlayerUnitUI();
     if (!pPlayerUnit_lcl) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8ef);
       exit(-1);
     } else {
-      D2UnitStrc* pUnit;
+      ::UNIT* pUnit;
       pUnit = CUnit::UnitGetFromId(*(int32_t*)(pPacket + 4), UNIT_ITEM);
       if (pUnit) {
         sDropItemToGroundWithMode(pUnit, 0, 0, stItemDetails.nAnimMode, 0, stItemDetails.nInvPage);
@@ -2566,19 +2566,19 @@ void __fastcall HandleItemPutInBelt(uint8_t * pPacket) {
 // @sourcefile .\UNIT\Item.cpp
 // 1.14d mac: 00103ea7
 void __fastcall HandleItemRemoveFromBelt(uint8_t * pPacket) {
-    D2UnitStrc* pBelongsResult;
+    ::UNIT* pBelongsResult;
     uint32_t bIsRemoved;
     D2UnitDataItemDetailsStrc stItemDetails;
     D2InventoryStrc* pInventorySaved;
     D2InventoryStrc* pInventory;
     uint8_t* pBytesSaved = pPacket;
     D2Common::ITEMS::Items::ExtractItemDetails(pPacket + 8, pPacket[2] - 8, 0, &stItemDetails);
-    D2UnitStrc* pPlayerUnit_lcl = Player::GetPlayerUnitUI();
+    ::UNIT* pPlayerUnit_lcl = Player::GetPlayerUnitUI();
     if (!pPlayerUnit_lcl) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x92c);
       exit(-1);
     } else {
-      D2UnitStrc* pUnit;
+      ::UNIT* pUnit;
       pUnit = CUnit::UnitGetFromId(*(int32_t*)(pPacket + 4), UNIT_ITEM);
       pInventory = pPlayerUnit_lcl->pInventory;
       pInventorySaved = pInventory;
@@ -2620,13 +2620,13 @@ void __fastcall HandleItemRemoveFromBelt(uint8_t * pPacket) {
 
 // Client handler for the incoming belt-swap packet's new item (the item being placed into the belt slot). Locates the item by GUID, sets its anim mode/page/position from packet details, re-applies charm stats if it is a charm, places it in the player inventory, and verifies it can fit in the target belt slot. Clears the cursor and removes the uninterruptable state. Halts if player/inventory is null or belt placement fails.
 static void __stdcall sHandleSwapBeltNewItem(uint8_t * pPacket, D2UnitDataItemDetailsStrc * pItemDetails) {
-    D2UnitStrc* pUnit = Player::GetPlayerUnitUI();
+    ::UNIT* pUnit = Player::GetPlayerUnitUI();
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x957);
       exit(-1);
     }
 
-    D2UnitStrc* pItem = CUnit::UnitGetFromId(*(int32_t*)(pPacket + 4), UNIT_ITEM);
+    ::UNIT* pItem = CUnit::UnitGetFromId(*(int32_t*)(pPacket + 4), UNIT_ITEM);
     if (!pItem) {
       return;
     }
@@ -2658,12 +2658,12 @@ static void __stdcall sHandleSwapBeltNewItem(uint8_t * pPacket, D2UnitDataItemDe
 // Client handler for the outgoing item in a belt swap. Locates the old belt item by GUID, verifies it belongs to the player's inventory, removes its stat contributions via RemoveFromOwnerAndRecalc (unless broken), drops it to the ground via sDropItemToGroundWithMode, then sets the swapped-in item as the cursor item via CopyInventoryOfPlayerOrFree + ItemSetItemOnHand. Halts on inventory/ownership assertion failures.
 // @sourcefile .\UNIT\Item.cpp
 void __stdcall HandleSwapBeltOldItem(uint8_t * pBytes, D2UnitDataItemDetailsStrc * itemDetails) {
-    D2UnitStrc* pPlayer = Player::GetPlayerUnitUI();
+    ::UNIT* pPlayer = Player::GetPlayerUnitUI();
     if (!pPlayer) {
       return;
     }
 
-    D2UnitStrc* pUnit = CUnit::UnitGetFromId(*(int32_t*)(pBytes + 4), UNIT_ITEM);
+    ::UNIT* pUnit = CUnit::UnitGetFromId(*(int32_t*)(pBytes + 4), UNIT_ITEM);
     if (!pUnit) {
       return;
     }
@@ -2673,7 +2673,7 @@ void __stdcall HandleSwapBeltOldItem(uint8_t * pBytes, D2UnitDataItemDetailsStrc
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x98d);
       exit(-1);
     } else {
-      D2UnitStrc* pOwnerCheck;
+      ::UNIT* pOwnerCheck;
       pOwnerCheck = D2Common::INVENTORY::Inventory::RemoveItem(pInventory, pUnit);
       if (!pOwnerCheck) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x98f);
@@ -2700,7 +2700,7 @@ void __stdcall HandleSwapBeltOldItem(uint8_t * pBytes, D2UnitDataItemDetailsStrc
 void __fastcall HandleItemSwapInBelt(uint8_t * pBytes) {
     D2UnitDataItemDetailsStrc stItemDetails;
     D2Common::ITEMS::Items::ExtractItemDetails(pBytes + 8, pBytes[2] - 8, 0, &stItemDetails);
-    D2UnitStrc* pFoundItem = CUnit::UnitGetFromId(*(int32_t*)(pBytes + 4), UNIT_ITEM);
+    ::UNIT* pFoundItem = CUnit::UnitGetFromId(*(int32_t*)(pBytes + 4), UNIT_ITEM);
     if (!pFoundItem) {
       return;
     }
@@ -2722,7 +2722,7 @@ void __fastcall HandleItemCursorAssign(D2SCmdSetSpellIconStrc * pPacket) {
     static uint32_t gnCursorAutoOpenInventoryTypeCount = 0x2; D2_STATIC_GUARD(gnCursorAutoOpenInventoryTypeCount, "D2Client::UNIT::HandleItemCursorAssign::gnCursorAutoOpenInventoryTypeCount");
 
     BOOL bInventoryOpen;
-    D2UnitStrc* pItem;
+    ::UNIT* pItem;
     uint32_t nTypeIdx;
     if (pPacket->nSkillId != 0xffff) {
       for (nTypeIdx = 0; nTypeIdx < gnCursorAutoOpenInventoryTypeCount; nTypeIdx++) {
@@ -2776,11 +2776,11 @@ void __fastcall HandleItemCursorAssign(D2SCmdSetSpellIconStrc * pPacket) {
 void __fastcall HandleItemAutoUnequip(uint8_t * pPacketData) {
     eD2InventoryGridType eVar1_invGridType;
     uint32_t nItemComponent;
-    D2UnitStrc* pPlayer;
+    ::UNIT* pPlayer;
     D2UnitDataItemDetailsStrc sItemDetails;
-    D2UnitStrc* pBodyItem;
+    ::UNIT* pBodyItem;
     D2Common::ITEMS::Items::ExtractItemDetails(pPacketData + 0xd, pPacketData[2] - 0xd, 0, &sItemDetails);
-    D2UnitStrc* pOwnerUnit = CUnit::UnitGetFromId(*(int32_t*)(pPacketData + 9), (eD2UnitType)pPacketData[8]);
+    ::UNIT* pOwnerUnit = CUnit::UnitGetFromId(*(int32_t*)(pPacketData + 9), (eD2UnitType)pPacketData[8]);
     if (!pOwnerUnit) {
       return;
     }
@@ -2792,7 +2792,7 @@ void __fastcall HandleItemAutoUnequip(uint8_t * pPacketData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xaa7);
       exit(-1);
     } else {
-      D2UnitStrc* pItem;
+      ::UNIT* pItem;
       pBodyItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, (uint32_t)*(uint32_t*)((char*)&sItemDetails + 16) >> 8 & 0xff);
       if (!pBodyItem) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xaa9);
@@ -2873,12 +2873,12 @@ void __fastcall HandleItemAutoUnequip(uint8_t * pPacketData) {
 void __fastcall HandleItemInSocket(uint8_t * pPacket) {
     D2UnitDataItemDetailsStrc stItemDetails;
     D2Common::ITEMS::Items::ExtractItemDetails(pPacket + 0xd, pPacket[2] - 0xd, 0, &stItemDetails);
-    D2UnitStrc* pOwner = CUnit::UnitGetFromId(*(int32_t*)(pPacket + 9), (eD2UnitType)pPacket[8]);
+    ::UNIT* pOwner = CUnit::UnitGetFromId(*(int32_t*)(pPacket + 9), (eD2UnitType)pPacket[8]);
     if (!pOwner) {
       return;
     }
 
-    D2UnitStrc* pSocketItem = CUnit::UnitGetFromId(*(int32_t*)(pPacket + 4), UNIT_ITEM);
+    ::UNIT* pSocketItem = CUnit::UnitGetFromId(*(int32_t*)(pPacket + 4), UNIT_ITEM);
     if (pSocketItem) {
       sDropItemToGroundWithMode(pSocketItem, stItemDetails.x, stItemDetails.y, stItemDetails.nAnimMode, 0, stItemDetails.nInvPage);
     } else {
@@ -2891,7 +2891,7 @@ void __fastcall HandleItemInSocket(uint8_t * pPacket) {
 
     if (D2Common::INVENTORY::Inventory::PutItemInInventory(pOwner->pInventory, pSocketItem, 1)) {
       if (!D2Common::ITEMS::Items::CheckFlag(stItemDetails.flags, ITEMFLAG_IGNORE)) {
-        D2UnitStrc* pLocalPlayer = Player::GetPlayerUnitUI();
+        ::UNIT* pLocalPlayer = Player::GetPlayerUnitUI();
         D2InventoryStrc* pInventory = pLocalPlayer->pInventory;
         if (!pInventory) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb3a);
@@ -2915,12 +2915,12 @@ void __fastcall HandleItemMoveToBodyLoc(uint8_t * pPacket) {
     eD2InventoryGridType eInvGridType;
     BOOL bAnyItemChanged;
     D2UnitDataItemDetailsStrc stItemDetails;
-    D2UnitStrc* pPlayerUnit_lcl;
+    ::UNIT* pPlayerUnit_lcl;
     eD2PlayerAnimMode eItemAnimMode;
     int32_t nLine;
     D2Common::ITEMS::Items::ExtractItemDetails(pPacket + 0xd, pPacket[2] - 0xd, 0, &stItemDetails);
     pPlayerUnit_lcl = Player::GetPlayerUnitUI();
-    D2UnitStrc* pUnit = CUnit::UnitGetFromId(*(int32_t*)(pPacket + 9), (eD2UnitType)pPacket[8]);
+    ::UNIT* pUnit = CUnit::UnitGetFromId(*(int32_t*)(pPacket + 9), (eD2UnitType)pPacket[8]);
     if (!pUnit) {
       return;
     }
@@ -2931,9 +2931,9 @@ void __fastcall HandleItemMoveToBodyLoc(uint8_t * pPacket) {
       exit(-1);
     }
 
-    D2UnitStrc* pItem = 0;
+    ::UNIT* pItem = 0;
     if (pUnit == pPlayerUnit_lcl) {
-      D2UnitStrc* pOwnerCheck;
+      ::UNIT* pOwnerCheck;
       pItem = CUnit::UnitGetFromId(*(int32_t*)(pPacket + 4), UNIT_ITEM);
       if (!pItem) {
         return;
@@ -3001,11 +3001,11 @@ void __fastcall HandleItemMoveToBodyLoc(uint8_t * pPacket) {
 // Client-side handler for a server item-update packet. Parses item details (ExtractItemDetails) then dispatches on the action code: place item into inventory grid (creates the item, applies socketable/equip stats, charm activation), equip-on-body / remove-from-body (mode 1: swaps primary weapon, clears CelCmp mode flags, runs the full re-equip pass that disables/enables items by CheckItemEquipRequirements, recalcs equipped items and reloads the unit COF), put-in-belt (mode 2), or set-on-cursor (mode 4). Resolves the owning unit via UnitGetFromId, updates the local player's hand/weapon class ids and UI. Returns the affected item unit (or NULL); calls the unrecoverable-error halt on consistency failures. __fastcall(pbPacket).
 // @sourcefile .\UNIT\Item.cpp
 // 1.14d mac: 001052b7
-D2UnitStrc * __fastcall HandleItemUpdateStats(uint8_t * pbPacket) {
+::UNIT * __fastcall HandleItemUpdateStats(uint8_t * pbPacket) {
     D2UnitDataItemDetailsStrc stItemDetails;
     D2Common::ITEMS::Items::ExtractItemDetails(pbPacket + 0xd, pbPacket[2] - 0xd, 0, &stItemDetails);
-    D2UnitStrc* pLocalPlayer = Player::GetPlayerUnitUI();
-    D2UnitStrc* pUnit = CUnit::UnitGetFromId(*(int32_t*)(pbPacket + 9), (eD2UnitType)pbPacket[8]);
+    ::UNIT* pLocalPlayer = Player::GetPlayerUnitUI();
+    ::UNIT* pUnit = CUnit::UnitGetFromId(*(int32_t*)(pbPacket + 9), (eD2UnitType)pbPacket[8]);
     if (!pUnit) {
       return nullptr;
     }
@@ -3015,7 +3015,7 @@ D2UnitStrc * __fastcall HandleItemUpdateStats(uint8_t * pbPacket) {
       return nullptr;
     }
 
-    D2UnitStrc* pItem = nullptr;
+    ::UNIT* pItem = nullptr;
     if (UnitGetType(pUnit) != UNIT_PLAYER) {
       return nullptr;
     }
@@ -3024,7 +3024,7 @@ D2UnitStrc * __fastcall HandleItemUpdateStats(uint8_t * pbPacket) {
     if (pUnit == pLocalPlayer && nAnimMode == 0) {
       pItem = CUnit::UnitGetFromId(*(int32_t*)(pbPacket + 4), UNIT_ITEM);
       if (pItem) {
-        D2UnitStrc* pRemovedItem = D2Common::INVENTORY::Inventory::RemoveItem(pInventory, pItem);
+        ::UNIT* pRemovedItem = D2Common::INVENTORY::Inventory::RemoveItem(pInventory, pItem);
         if (pRemovedItem != pItem) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xbf5);
           exit(-1);
@@ -3050,7 +3050,7 @@ D2UnitStrc * __fastcall HandleItemUpdateStats(uint8_t * pbPacket) {
 
       UI::ui::SendMouseMoveMessage();
     } else if (nAnimMode == 1) {
-      D2UnitStrc* pBodyItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, stItemDetails.nBodyLoc);
+      ::UNIT* pBodyItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, stItemDetails.nBodyLoc);
       Units::IfPlayer(pUnit);
       if (!pBodyItem) {
         return nullptr;
@@ -3059,7 +3059,7 @@ D2UnitStrc * __fastcall HandleItemUpdateStats(uint8_t * pbPacket) {
       D2Common::INVENTORY::Inventory::SwapPrimaryWeaponOnRemoval(pInventory, pBodyItem);
       Engine::Gfx::ClearAllModeFlags(pUnit, pbPacket[3]);
       D2Common::INVENTORY::Inventory::GetCurrentItemOnBodyLocation(pUnit, pInventory, &pBodyItem, stItemDetails.nBodyLoc);
-      D2UnitStrc* pRemovedItem = D2Common::INVENTORY::Inventory::RemoveItem(pInventory, pBodyItem);
+      ::UNIT* pRemovedItem = D2Common::INVENTORY::Inventory::RemoveItem(pInventory, pBodyItem);
       if (pRemovedItem != pBodyItem) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc1e);
         exit(-1);
@@ -3164,7 +3164,7 @@ D2UnitStrc * __fastcall HandleItemUpdateStats(uint8_t * pbPacket) {
         }
       } else if (nAnimMode == 4) {
         UI::Panel::ClearBeltSlotHover();
-        D2UnitStrc* pOldItem = CUnit::UnitGetFromId(*(int32_t*)(pbPacket + 4), UNIT_ITEM);
+        ::UNIT* pOldItem = CUnit::UnitGetFromId(*(int32_t*)(pbPacket + 4), UNIT_ITEM);
         if (pOldItem) {
           CUnit::RemoveObjectFromServerObjectTable(!pOldItem ? -1 : UnitGetId(pOldItem), !pOldItem ? NUM_UNITTYPE : UnitGetType(pOldItem));
         }
@@ -3187,7 +3187,7 @@ D2UnitStrc * __fastcall HandleItemUpdateStats(uint8_t * pbPacket) {
 
 // 1.14d mac: 00105a51
 void __fastcall HandleServerItemAction(D2SCmdSetItemUnusedStrc * pPacket) {
-    D2UnitStrc* pUnit = CUnit::UnitGetFromId(pPacket->dwUnitGUID, (eD2UnitType)pPacket->nUnitType);
+    ::UNIT* pUnit = CUnit::UnitGetFromId(pPacket->dwUnitGUID, (eD2UnitType)pPacket->nUnitType);
     if (!pUnit) {
       return;
     }
@@ -3195,7 +3195,7 @@ void __fastcall HandleServerItemAction(D2SCmdSetItemUnusedStrc * pPacket) {
     RemoveUninterruptableState(pUnit);
 }
 
-static void * keep_004c16c0 = (0 ? (RecalcAllEquippedItemsThunk(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
-static void * keep_004c1be0 = (0 ? (RecalcAllEquippedItemsThunk2(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
+static void * keep_004c16c0 = (0 ? (RecalcAllEquippedItemsThunk(*(::UNIT * *)0), (void *)0) : (void *)0);
+static void * keep_004c1be0 = (0 ? (RecalcAllEquippedItemsThunk2(*(::UNIT * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::UNIT

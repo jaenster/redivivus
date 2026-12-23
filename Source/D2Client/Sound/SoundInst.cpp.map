@@ -362,7 +362,7 @@
         "GetScreenCoords"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "POINT",
         "int32_t"
       ],
@@ -403,7 +403,7 @@
       "usedTypes": [
         "D2SoundEnvironTxt",
         "D2SoundsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -518,7 +518,7 @@
       "usedTypes": [
         "D2SoundChannelStrc",
         "D2SoundsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Sounds",
         "int32_t"
       ],
@@ -873,7 +873,7 @@
         "CalcHypotenusePowered"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "POINT"
       ],
       "dh": "e0d76380",
@@ -900,7 +900,7 @@
       ],
       "usedTypes": [
         "D2SoundChannelStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "f74bd059",
@@ -1029,7 +1029,7 @@
         "D2SoundEnvironTxt",
         "D2SoundListNodeStrc",
         "D2SoundsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2GSGameType",
         "eD2Sounds",
         "int32_t",
@@ -1093,7 +1093,7 @@
       "usedTypes": [
         "D2SoundChannelStrc",
         "D2SoundsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "c8aa8bff",

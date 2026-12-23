@@ -28,7 +28,7 @@ TEST_CASE("msg4: 0x44 checks the object's range and the item id before the objec
     d2game_quests_a1::ScopedUnit tObject(tPlayer, 1);
     REQUIRE(tObject.Get() != nullptr);
     const uint32_t nObject = tObject.Guid();
-    D2UnitStrc * pStaff = d2game_items::GroundItem("msf");
+    UNIT * pStaff = d2game_items::GroundItem("msf");
     REQUIRE(pStaff != nullptr);
     const uint32_t nStaff = UnitGetId(pStaff);
     tPlayer.Drain();

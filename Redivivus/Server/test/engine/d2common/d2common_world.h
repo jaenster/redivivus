@@ -166,7 +166,7 @@ inline std::set<std::pair<int, uint32_t>> D2cAllUnits() {
     ::SGAMEDATA * pGame = D2cGetWorld()->pGame;
     for (int t = 0; t < 5; t++) {
         for (int i = 0; i < 128; i++) {
-            for (D2UnitStrc * p = pGame->pUnitList[t][i]; p; p = p->pListNext) {
+            for (UNIT * p = pGame->pUnitList[t][i]; p; p = p->pListNext) {
                 tUnits.insert(std::make_pair((int)p->eType, p->dwId));
             }
         }
@@ -218,7 +218,7 @@ struct D2cScope {
                 break;
             }
             for (const auto & k : tNew) {
-                D2UnitStrc * p = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, (eD2UnitType)k.first, k.second);
+                UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, (eD2UnitType)k.first, k.second);
                 if (p) {
                     D2Game::UNIT::SUnit::FreeServerUnit(pGame, p);
                 }
@@ -240,7 +240,7 @@ struct D2cScope {
 };
 
 // A monster of monstats.txt row nClass at (nX, nY), in the loaded room that holds it, neutral.
-inline D2UnitStrc * D2cSpawnMonsterAt(int nClass, int nX, int nY) {
+inline UNIT * D2cSpawnMonsterAt(int nClass, int nX, int nY) {
     ROOM * pRoom = D2cRoomAt(nX, nY);
     if (!pRoom) {
         return nullptr;
@@ -249,7 +249,7 @@ inline D2UnitStrc * D2cSpawnMonsterAt(int nClass, int nX, int nY) {
 }
 
 // A monster of monstats.txt row nClass nDx/nDy tiles (0..7, 0..4) into the scope's free ground.
-inline D2UnitStrc * D2cSpawnMonster(int nClass, int nDx, int nDy) {
+inline UNIT * D2cSpawnMonster(int nClass, int nDx, int nDy) {
     const D2cBase & tBase = D2cSpawnBase();
     if (!tBase.bFound) {
         return nullptr;
@@ -258,19 +258,19 @@ inline D2UnitStrc * D2cSpawnMonster(int nClass, int nDx, int nDy) {
 }
 
 // A missile of missiles.txt row nMissile fired by pShooter at (nTargetX, nTargetY), at skill level nLevel.
-inline D2UnitStrc * D2cFire(D2UnitStrc * pShooter, int nMissile, int nLevel, int nTargetX, int nTargetY) {
+inline UNIT * D2cFire(UNIT * pShooter, int nMissile, int nLevel, int nTargetX, int nTargetY) {
     return D2Game::SKILLS::SkillsServer::CreateMissileFromUnit(D2cGetWorld()->pGame, nMissile, pShooter, 0, nLevel, 0, 0, nTargetX, nTargetY, 0);
 }
 
-inline int32_t D2cX(D2UnitStrc * pUnit) {
+inline int32_t D2cX(UNIT * pUnit) {
     return D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
 }
 
-inline int32_t D2cY(D2UnitStrc * pUnit) {
+inline int32_t D2cY(UNIT * pUnit) {
     return D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
 }
 
-inline int32_t D2cStat(D2UnitStrc * pUnit, eD2UnitStat eStat) {
+inline int32_t D2cStat(UNIT * pUnit, eD2UnitStat eStat) {
     return D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, eStat, 0);
 }
 

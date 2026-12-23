@@ -76,7 +76,7 @@ TEST_CASE("quests: A5Q1 Larzuk's lines accept the quest, close the dialog and ta
     D2QuestDataStrc * pRescue = Quest(pGame, QUESTINT_RescueOnMountArreat);
     D2QuestDataA5Q1Strc * pBlock = pQuest->pQuestSpecificData.pA5Q1;
     D2BitBufferStrc * pRecord = tPlayer.Record();
-    D2UnitStrc * pLarzuk = SpawnNear(pGame, tPlayer.pUnit, kLarzuk);
+    UNIT * pLarzuk = SpawnNear(pGame, tPlayer.pUnit, kLarzuk);
     REQUIRE(pLarzuk != nullptr);
     ClearSiege(pRecord);
     pBlock->bLarzukTalked = 0;
@@ -161,13 +161,13 @@ TEST_CASE("quests: A5Q1 gossip, the status icon and the active filter follow the
     ::SGAMEDATA * pGame = tPlayer.pGame;
     D2QuestDataStrc * pQuest = Quest(pGame, QUESTINT_SiegeOnHaggorath);
     D2BitBufferStrc * pRecord = tPlayer.Record();
-    D2UnitStrc * pLarzuk = SpawnNear(pGame, tPlayer.pUnit, kLarzuk);
-    D2UnitStrc * pQual = SpawnNear(pGame, tPlayer.pUnit, kQualKehk, -3, 3);
+    UNIT * pLarzuk = SpawnNear(pGame, tPlayer.pUnit, kLarzuk);
+    UNIT * pQual = SpawnNear(pGame, tPlayer.pUnit, kQualKehk, -3, 3);
     REQUIRE(pLarzuk != nullptr);
     REQUIRE(pQual != nullptr);
     ClearSiege(pRecord);
     pQuest->bIsNotIntroduction = 1;
-    auto Says = [&](D2UnitStrc * pNpc) { return Gossip(A5Q1::NpcActivateCallback, pQuest, pGame, tPlayer.pUnit, pNpc); };
+    auto Says = [&](UNIT * pNpc) { return Gossip(A5Q1::NpcActivateCallback, pQuest, pGame, tPlayer.pUnit, pNpc); };
 
     // gdwQuestCallbackAddressQ31 {-1,0,1,2,3,4}: state 0 silent, 1 -> row 0, 2 -> row 1, 3 -> row 2.
     pQuest->nStateFlag = 0;
@@ -408,7 +408,7 @@ TEST_CASE("quests: A5Q1 Shenk's death credits nearby players and locks out the r
     ClearSiege(pRecord);
     ClearSiege(pMate);
     ClearSiege(pAway);
-    D2UnitStrc * pShenk = SpawnNear(pGame, tKiller.pUnit, kLarzuk);
+    UNIT * pShenk = SpawnNear(pGame, tKiller.pUnit, kLarzuk);
     REQUIRE(pShenk != nullptr);
     pBlock->pShenkRoom = nullptr;
     tAway.Drain();
@@ -518,7 +518,7 @@ TEST_CASE("quests: A5Q1 the overseer's death, Larzuk's standard and the preset p
 
     // OnOverseerDeath: only a unit with boss number 0x2a (superuniques.txt row 42, Shenk the Overseer)
     // broadcasts journal 2, and only while the journal is below 2.
-    D2UnitStrc * pBoss = SpawnNear(pGame, tPlayer.pUnit, kQualKehk);
+    UNIT * pBoss = SpawnNear(pGame, tPlayer.pUnit, kQualKehk);
     REQUIRE(pBoss != nullptr);
     const int16_t nBossWas = D2Game::Monsters::GetBossNo(pBoss);
     pQuest->nStateFlagPrev = 0;
@@ -563,7 +563,7 @@ TEST_CASE("quests: A5Q1 the overseer's death, Larzuk's standard and the preset p
     tInit.nY = tAt.y + 4;
     A5Q1::InitFuncLarzukStandard(&tInit);
     CHECK(pBlock->bShenkSpawned == 1);
-    const std::vector<D2UnitStrc *> aSpawned = tUnits.AddedOfClass(UNIT_MONSTER, kLarzuk);
+    const std::vector<UNIT *> aSpawned = tUnits.AddedOfClass(UNIT_MONSTER, kLarzuk);
     REQUIRE(aSpawned.size() == 1);
     CHECK(pBlock->nShenkMonsterGUID == (int)UnitGetId(aSpawned[0]));
     CHECK((aSpawned[0]->eUnitFlags & (UNITFLAG_ISRESURRECT | UNITFLAG_ISINIT)) == (UNITFLAG_ISRESURRECT | UNITFLAG_ISINIT));

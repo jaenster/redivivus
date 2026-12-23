@@ -458,7 +458,7 @@ TEST_CASE("quests: A3Q6 Mephisto's approach timer walks him toward a near player
     memset(pBlock, 0, sizeof(*pBlock));
     // A monster on the player's own tile area, in the player's room (the loop scans that room only).
     ROOM * pRoom = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
-    D2UnitStrc * pMeph = D2Game::Monster::Create::SpawnMonsterAtRoomPosSimple(
+    UNIT * pMeph = D2Game::Monster::Create::SpawnMonsterAtRoomPosSimple(
         tPlayer.pGame, pRoom, D2Common::Units::GetXPosFromDynamicPathUnit(tPlayer.pUnit),
         D2Common::Units::GetYPosFromDynamicPathUnit(tPlayer.pUnit), kAlkor, eD2MonsterAnimMode_ns::Neutral, 0);
     REQUIRE(pMeph != nullptr);

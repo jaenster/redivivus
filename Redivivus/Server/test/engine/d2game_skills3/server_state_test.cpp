@@ -33,10 +33,10 @@ uint32_t Code(const char * sz) {
 }
 
 // Takes whatever the body location holds off the player and frees it.
-void EmptyHand(D2UnitStrc * pUnit, eD2BodyLoc eLoc) {
+void EmptyHand(UNIT * pUnit, eD2BodyLoc eLoc) {
     uint32_t bBad = 0;
     if (D2Game::ITEMS::ItemMode::TakeItemFromBodyLoc(Game(), pUnit, eLoc, 1, &bBad)) {
-        D2UnitStrc * pOld = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pUnit->pInventory);
+        UNIT * pOld = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pUnit->pInventory);
         if (pOld) {
             D2Common::INVENTORY::Inventory::SetCursorItem(pUnit->pInventory, nullptr);
             d2game_items::FreeItem(pOld);
@@ -44,11 +44,11 @@ void EmptyHand(D2UnitStrc * pUnit, eD2BodyLoc eLoc) {
     }
 }
 
-D2UnitStrc * Hand(D2UnitStrc * pUnit, eD2BodyLoc eLoc) {
+UNIT * Hand(UNIT * pUnit, eD2BodyLoc eLoc) {
     return D2Common::INVENTORY::Inventory::GetItemByGridOffset(pUnit->pInventory, eLoc);
 }
 
-int Calc(D2UnitStrc * pUnit, int32_t nCalc, int nSkill, int nLevel) {
+int Calc(UNIT * pUnit, int32_t nCalc, int nSkill, int nLevel) {
     return D2Common::Skills::D2GetSkillCalc(pUnit, nCalc, (eD2Skills)nSkill, nLevel);
 }
 
@@ -72,11 +72,11 @@ TEST_CASE("skills3: SpawnWeaponForHand fills an empty hand and leaves a weapon h
     FieldPlayer tShield(0, "SkWeapA", Loadout{"buc", nullptr});
     REQUIRE(tShield.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pUnit = tShield.Unit();
+    UNIT * pUnit = tShield.Unit();
     REQUIRE(Hand(pUnit, BODYLOC_R_ARM) != nullptr);
     REQUIRE(Hand(pUnit, BODYLOC_L_ARM) == nullptr);
     CHECK(SkSrv::SpawnWeaponForHand(Game(), pUnit, Code("ssd")) == 1);
-    D2UnitStrc * pLeft = Hand(pUnit, BODYLOC_L_ARM);
+    UNIT * pLeft = Hand(pUnit, BODYLOC_L_ARM);
     REQUIRE(pLeft != nullptr);
     CHECK((int)pLeft->nClassId == d2game_items::ClassIdOf("ssd"));
     CHECK(D2Common::ITEMS::Items::GetItemQuality(pLeft) == QUALITY_NORMAL);
@@ -87,7 +87,7 @@ TEST_CASE("skills3: SpawnWeaponForHand fills an empty hand and leaves a weapon h
     EmptyHand(pUnit, BODYLOC_R_ARM);
     REQUIRE(Hand(pUnit, BODYLOC_R_ARM) == nullptr);
     CHECK(SkSrv::SpawnWeaponForHand(Game(), pUnit, Code("hax")) == 1);
-    D2UnitStrc * pRight = Hand(pUnit, BODYLOC_R_ARM);
+    UNIT * pRight = Hand(pUnit, BODYLOC_R_ARM);
     REQUIRE(pRight != nullptr);
     CHECK((int)pRight->nClassId == d2game_items::ClassIdOf("hax"));
     CHECK(Hand(pUnit, BODYLOC_L_ARM) == nullptr);
@@ -95,7 +95,7 @@ TEST_CASE("skills3: SpawnWeaponForHand fills an empty hand and leaves a weapon h
     CHECK(SkSrv::SpawnWeaponForHand(Game(), pUnit, Code("hax")) == 0);
     CHECK(Hand(pUnit, BODYLOC_L_ARM) == nullptr);
 
-    D2UnitStrc * pSkeleton = SpawnNear(pUnit, 0, 3, 0);
+    UNIT * pSkeleton = SpawnNear(pUnit, 0, 3, 0);
     REQUIRE(pSkeleton != nullptr);
     CHECK(SkSrv::SpawnWeaponForHand(Game(), pSkeleton, Code("hax")) == 0);
     CHECK(SkSrv::SpawnWeaponForHand(Game(), nullptr, Code("hax")) == 0);
@@ -106,7 +106,7 @@ TEST_CASE("skills3: IsSkillEquipped finds the skill on either hand and nowhere e
     SKILLS_TEST_REQUIRE_WORLD();
     FieldPlayer tPlayer(1, "SkEquip");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.Unit();
+    UNIT * pUnit = tPlayer.Unit();
     const int kFireBolt = 36;
     const int kChargedBolt = 38;
     SkSrv::SetSkill(pUnit, (eD2Skills)kFireBolt, 1, 1);
@@ -128,7 +128,7 @@ TEST_CASE("skills3: AllocSkillAndUpdatePassives adds a skill and FreeSkillAndUpd
     SKILLS_TEST_REQUIRE_WORLD();
     FieldPlayer tPlayer(2, "SkAlloc");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.Unit();
+    UNIT * pUnit = tPlayer.Unit();
     const int kTeeth = 67;
     REQUIRE(D2Common::Skills::GetSkillByEnum(pUnit, (eD2Skills)kTeeth) == nullptr);
     D2SkillStrc * pSkill = SkSrv::AllocSkillAndUpdatePassives(pUnit, (eD2Skills)kTeeth);
@@ -143,7 +143,7 @@ TEST_CASE("skills3: SetPeriodicStatOrSkillTimer sets the next perdelay frame for
     SKILLS_TEST_REQUIRE_WORLD();
     FieldPlayer tPlayer(3, "SkPeriod");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.Unit();
+    UNIT * pUnit = tPlayer.Unit();
     ::SGAMEDATA * pGame = Game();
     SkSrv::SetSkill(pUnit, SKILL_Might, 3, 1);
     D2Game::GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_PERIODICSKILLS, -1);
@@ -167,7 +167,7 @@ TEST_CASE("skills3: PeriodicStatsCallback drops its timer once the item aura is 
     SKILLS_TEST_REQUIRE_WORLD();
     FieldPlayer tPlayer(3, "SkPerCb");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.Unit();
+    UNIT * pUnit = tPlayer.Unit();
     ::SGAMEDATA * pGame = Game();
     // 0x0056fe40: with no item_aura stat of the skill the timer keyed by the owner GUID goes.
     D2Game::GAME::Event::SetEvent(pGame, pUnit, UNITEVENTCALLBACK_PERIODICSTATS, (int)pGame->dwGameFrame + 50, 11, SKILL_Might);
@@ -196,7 +196,7 @@ TEST_CASE("skills3: ApplySkillDelay puts the skill delay state on a player for t
     SKILLS_TEST_REQUIRE_WORLD();
     FieldPlayer tPlayer(1, "SkDelay");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.Unit();
+    UNIT * pUnit = tPlayer.Unit();
     ::SGAMEDATA * pGame = Game();
     const std::vector<bool> aBefore = States(pUnit);
     const int nDelay = Calc(pUnit, SkillTxt(SKILL_FrozenOrb)->delay, SKILL_FrozenOrb, 1);
@@ -213,7 +213,7 @@ TEST_CASE("skills3: ApplySkillDelay puts the skill delay state on a player for t
     SkSrv::ApplySkillDelay(pGame, pUnit, (eD2Skills)36, 1);
     CHECK(StatsEx::GetExpireFrame(pList) == (int)pGame->dwGameFrame + nDelay);
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pSkeleton = SpawnNear(pUnit, 0, 3, 0);
+    UNIT * pSkeleton = SpawnNear(pUnit, 0, 3, 0);
     REQUIRE(pSkeleton != nullptr);
     SkSrv::ApplySkillDelay(pGame, pSkeleton, SKILL_FrozenOrb, 1);
     CHECK_FALSE(HasState(pSkeleton, STATE_skilldelay));
@@ -227,9 +227,9 @@ TEST_CASE("skills3: SetStateWithCurse lasts Param2 per level and adds Param1 plu
     FieldPlayer tPlayer(2, "SkCurse");
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.Unit();
+    UNIT * pUnit = tPlayer.Unit();
     ::SGAMEDATA * pGame = Game();
-    D2UnitStrc * pSkeleton = SpawnNear(pUnit, 0, 3, 0);
+    UNIT * pSkeleton = SpawnNear(pUnit, 0, 3, 0);
     REQUIRE(pSkeleton != nullptr);
     const D2SkillsTxt * pTxt = SkillTxt(SKILL_FetishAura);
     const int nLevel = 4;
@@ -267,9 +267,9 @@ TEST_CASE("skills3: a curse state set through SetStateWithCurse is cut by curse 
     FieldPlayer tPlayer(2, "SkCurseR");
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.Unit();
+    UNIT * pUnit = tPlayer.Unit();
     ::SGAMEDATA * pGame = Game();
-    D2UnitStrc * pSkeleton = SpawnNear(pUnit, 0, 3, 0);
+    UNIT * pSkeleton = SpawnNear(pUnit, 0, 3, 0);
     REQUIRE(pSkeleton != nullptr);
     const D2SkillsTxt * pTxt = SkillTxt(SKILL_FetishAura);
     // Weaken (states.txt curse=1) through the curse branch: curse_resistance 50 halves the duration
@@ -294,9 +294,9 @@ TEST_CASE("skills3: CreateTimedAuraStatList puts the state on the target for the
     FieldPlayer tPlayer(3, "SkTimedA");
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.Unit();
+    UNIT * pUnit = tPlayer.Unit();
     ::SGAMEDATA * pGame = Game();
-    D2UnitStrc * pSkeleton = SpawnNear(pUnit, 0, 3, 0);
+    UNIT * pSkeleton = SpawnNear(pUnit, 0, 3, 0);
     REQUIRE(pSkeleton != nullptr);
     // 0x00570590: expiry frame + auralencalc, owned by the caster, STATE on the target.
     const int nLength = Calc(pUnit, SkillTxt(SKILL_Might)->auralencalc, SKILL_Might, 2);
@@ -313,7 +313,7 @@ TEST_CASE("skills3: CreateTimedAuraStatList puts the state on the target for the
 }
 
 namespace d2game_skills3_state {
-BOOL __fastcall OnlyMonsters(::SGAMEDATA *, D2UnitStrc * pUnit) {
+BOOL __fastcall OnlyMonsters(::SGAMEDATA *, UNIT * pUnit) {
     return pUnit && pUnit->eType == UNIT_MONSTER;
 }
 }  // namespace d2game_skills3_state
@@ -323,9 +323,9 @@ TEST_CASE("skills3: ApplyAreaHitAtUnit returns the nearest unit the filter accep
     FieldPlayer tPlayer(4, "SkNearest");
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.Unit();
-    D2UnitStrc * pFar = SpawnNear(pUnit, 0, 6, 0);
-    D2UnitStrc * pNear = SpawnNear(pUnit, 0, 0, 3);
+    UNIT * pUnit = tPlayer.Unit();
+    UNIT * pFar = SpawnNear(pUnit, 0, 6, 0);
+    UNIT * pNear = SpawnNear(pUnit, 0, 0, 3);
     REQUIRE(pFar != nullptr);
     REQUIRE(pNear != nullptr);
     // 0x0056bbc0 / 0x0056bb20: the smallest squared distance from the unit wins.

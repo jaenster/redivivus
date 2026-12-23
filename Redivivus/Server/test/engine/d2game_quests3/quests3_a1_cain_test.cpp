@@ -32,7 +32,7 @@ bool Listed(const D2QuestGUIDStrc & t, uint32_t nGuid) {
 int CainCount(::SGAMEDATA * pGame) {
     int n = 0;
     for (uint32_t nGuid : D2GamePlayersTest::UnitGuids(pGame, UNIT_MONSTER)) {
-        D2UnitStrc * p = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, nGuid);
+        UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, nGuid);
         n += p && p->nClassId == 0x92 ? 1 : 0;
     }
     return n;
@@ -157,7 +157,7 @@ TEST_CASE("quests: A1Q4 InitTristramObjects restores Cain at his start spot and 
 
     // the start object exists: InitFuncCainStartPosition records it and, pending and no Cain,
     // spawns Cain (0x109); then the portal object 0xbd goes up at Cain's feet
-    D2UnitStrc * pMarker = D2Game::UNIT::SUnit::SpawnUnitByType(tPlayer.pGame, D2Common::Units::UnitGetRoom(tPlayer.pUnit), UNIT_OBJECT, 29,
+    UNIT * pMarker = D2Game::UNIT::SUnit::SpawnUnitByType(tPlayer.pGame, D2Common::Units::UnitGetRoom(tPlayer.pUnit), UNIT_OBJECT, 29,
                                                                 D2Common::Units::GetXPosFromDynamicPathUnit(tPlayer.pUnit) + 3,
                                                                 D2Common::Units::GetYPosFromDynamicPathUnit(tPlayer.pUnit) + 3, 0, 0);
     REQUIRE(pMarker);
@@ -165,12 +165,12 @@ TEST_CASE("quests: A1Q4 InitTristramObjects restores Cain at his start spot and 
     pData->nCainTownPortalGUID = 0;
     A1Q4::InitTristramObjects(tPlayer.pGame, tPlayer.pUnit);
     CHECK(pData->sSub.nCainStartX == D2Common::Units::GetXPosFromDynamicPathUnit(pMarker));
-    D2UnitStrc * pCain = AddedOfClass(tPlayer.pGame, tSpawn, UNIT_MONSTER, 0x109);
+    UNIT * pCain = AddedOfClass(tPlayer.pGame, tSpawn, UNIT_MONSTER, 0x109);
     REQUIRE(pCain);
     CHECK(pData->sSub.bCairnMonsterSaved == 1);
     CHECK(pData->sSub.bPendingCairnActivation == 0);
     CHECK((uint32_t)pData->sSub.nCainMonsterGUID == pCain->dwId);
-    D2UnitStrc * pPortal = AddedOfClass(tPlayer.pGame, tSpawn, UNIT_OBJECT, 0xbd);
+    UNIT * pPortal = AddedOfClass(tPlayer.pGame, tSpawn, UNIT_OBJECT, 0xbd);
     REQUIRE(pPortal);
     CHECK((uint32_t)pData->nCainTownPortalGUID == pPortal->dwId);
 }
@@ -276,7 +276,7 @@ TEST_CASE("quests: A1Q4 Akara's reward is a rare level 30 ring in Nightmare and 
         pQuest->nStateFlagPrev = 4;
         D2QuestArgStrc tArg = MakeMessageArg(tPlayer.pGame, tPlayer.pUnit, 0x94, 0x76);
         D2Game::Quests::QUESTS::A1Q4::ScrollMessageCallback(pQuest, &tArg);
-        D2UnitStrc * pRing = D2Game::ITEMS::Items::Drop::HasQuestItem(tPlayer.pGame, tPlayer.pUnit, Code4('r', 'i', 'n', ' '));
+        UNIT * pRing = D2Game::ITEMS::Items::Drop::HasQuestItem(tPlayer.pGame, tPlayer.pUnit, Code4('r', 'i', 'n', ' '));
         const bool bCompleted = Has(pRec, QUEST_TheSearchForCain, QUESTSTATE_Completed);
         const bool bAwaits = Has(pRec, QUEST_TheSearchForCain, QUESTSTATE_RewardAwaits);
         ClearCain(pRec);

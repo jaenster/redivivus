@@ -31,8 +31,8 @@ using namespace d2game_skills;
 
 namespace skills4_stsweep {
 
-typedef BOOL(__fastcall * StFn)(::SGAMEDATA *, D2UnitStrc *, eD2Skills, int32_t);
-typedef BOOL(__fastcall * EvFn)(::SGAMEDATA *, uint32_t, D2UnitStrc *, D2UnitStrc *, D2DamageStrc *, eD2Skills, int32_t);
+typedef BOOL(__fastcall * StFn)(::SGAMEDATA *, UNIT *, eD2Skills, int32_t);
+typedef BOOL(__fastcall * EvFn)(::SGAMEDATA *, uint32_t, UNIT *, UNIT *, D2DamageStrc *, eD2Skills, int32_t);
 
 struct StEntry {
     int nIndex;
@@ -174,10 +174,10 @@ int SkillOfEv(int i) {
 // move-test mask 0x401 and its landing cell reserved until the move ends. Lets the move finish and
 // puts the path back as it was, so the next case finds the player able to walk.
 struct PathGuard {
-    D2UnitStrc * pUnit;
+    UNIT * pUnit;
     int32_t nMask;
     int nType;
-    explicit PathGuard(D2UnitStrc * p) : pUnit(p), nMask(0), nType(0) {
+    explicit PathGuard(UNIT * p) : pUnit(p), nMask(0), nType(0) {
         if (p->pPath.pDynamicPath) {
             nMask = D2Common::PATH::DynamicPath::GetMoveTestCollisionMask(p->pPath.pDynamicPath);
             nType = D2Common::PATH::DynamicPath::GetPathType(p->pPath.pDynamicPath);
@@ -195,7 +195,7 @@ struct PathGuard {
     }
 };
 
-void CheckWorld(D2UnitStrc * pPlayer) {
+void CheckWorld(UNIT * pPlayer) {
     CHECK_FALSE(UnitIsDead(pPlayer));
     CHECK(Stat(pPlayer, UNITSTAT_hitpoints) <= Stat(pPlayer, UNITSTAT_maxhp));
 }
@@ -208,7 +208,7 @@ TEST_CASE("skills4: every skill start-function runs its own row for a player and
     SKILLS_TEST_REQUIRE_WORLD();
     FieldPlayer tPlayer(1, "Sk4StRow");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.Unit();
+    UNIT * pUnit = tPlayer.Unit();
     int nRuns = 0;
     for (const StEntry & e : kSt) {
         const int nSkill = SkillOfSt(e.nIndex);
@@ -227,7 +227,7 @@ TEST_CASE("skills4: every skill start-function runs its own row for a player and
             d2game_units::ResetSeed(0x5800 + e.nIndex * 4 + nVariant);
             const std::vector<bool> aBefore = States(pUnit);
             // 0 player at a point, 1 player at a monster, 2 player at a corpse, 3 skeleton at the player.
-            D2UnitStrc * pCaster = nVariant == 3 ? SpawnNear(pUnit, 0, 3, 0) : pUnit;
+            UNIT * pCaster = nVariant == 3 ? SpawnNear(pUnit, 0, 3, 0) : pUnit;
             REQUIRE(pCaster != nullptr);
             SkSrv::SetSkill(pCaster, (eD2Skills)nSkill, 1 + 4 * (nVariant & 1), 1);
             D2SkillStrc * pSkill = D2Common::Skills::GetSkillByEnum(pCaster, (eD2Skills)nSkill);
@@ -257,7 +257,7 @@ TEST_CASE("skills4: every skill start-function runs start then do for the first 
     SKILLS_TEST_REQUIRE_WORLD();
     FieldPlayer tPlayer(1, "Sk4StMon");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.Unit();
+    UNIT * pUnit = tPlayer.Unit();
     int nRuns = 0;
     for (const StEntry & e : kSt) {
         const int nSkill = SkillOfSt(e.nIndex);
@@ -275,7 +275,7 @@ TEST_CASE("skills4: every skill start-function runs start then do for the first 
         d2game_units::UnitScope tScope;
         d2game_units::ResetSeed(0x5900 + e.nIndex);
         const std::vector<bool> aBefore = States(pUnit);
-        D2UnitStrc * pCaster = SpawnNear(pUnit, nClass, 3, 0);
+        UNIT * pCaster = SpawnNear(pUnit, nClass, 3, 0);
         if (!pCaster) {
             continue;
         }
@@ -300,7 +300,7 @@ TEST_CASE("skills4: every item event function refuses a skill id past skills.txt
     SKILLS_TEST_REQUIRE_WORLD();
     FieldPlayer tPlayer(1, "Sk4Event");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.Unit();
+    UNIT * pUnit = tPlayer.Unit();
     const eD2Skills eBad = (eD2Skills)SkillCount();
     for (const EvEntry & e : kEv) {
         const std::string sName(e.szName);
@@ -311,7 +311,7 @@ TEST_CASE("skills4: every item event function refuses a skill id past skills.txt
             d2game_units::UnitScope tScope;
             d2game_units::ResetSeed(0x5a00 + e.nIndex * 4 + nVariant);
             const std::vector<bool> aBefore = States(pUnit);
-            D2UnitStrc * pMonster = SpawnNear(pUnit, 0, 3, 0);
+            UNIT * pMonster = SpawnNear(pUnit, 0, 3, 0);
             REQUIRE(pMonster != nullptr);
             D2DamageStrc tDmg;
             memset(&tDmg, 0, sizeof(tDmg));
@@ -327,8 +327,8 @@ TEST_CASE("skills4: every item event function refuses a skill id past skills.txt
                 CHECK(Stat(pMonster, UNITSTAT_hitpoints) == nHp);
             } else if (nSkill >= 0) {
                 // 1 the player's event on the monster, 2 the monster's on the player.
-                D2UnitStrc * pOwner = nVariant == 1 ? pUnit : pMonster;
-                D2UnitStrc * pOther = nVariant == 1 ? pMonster : pUnit;
+                UNIT * pOwner = nVariant == 1 ? pUnit : pMonster;
+                UNIT * pOther = nVariant == 1 ? pMonster : pUnit;
                 SkSrv::SetSkill(pOwner, (eD2Skills)nSkill, 5, 1);
                 e.pfn(Game(), 0, pOwner, pOther, &tDmg, (eD2Skills)nSkill, 5);
                 d2game_units::Tick(2);

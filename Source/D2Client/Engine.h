@@ -16,7 +16,7 @@
 
 // Forward declarations
 struct D2UIMouseMsgStrc;
-struct D2UnitStrc;
+struct UNIT;
 
 namespace D2Client::Engine {
 
@@ -63,14 +63,14 @@ uint32_t __stdcall LoaderPopupGameLoopCallback(uint32_t nUnused);
 BOOL __stdcall UIShowPopupDialog();
 // Sets draw function mode, registers event handlers, runs game loop with custom fpGameLoopFunction, then cleans up
 BOOL __fastcall RunDrawModeGameLoop(int32_t nDrawMode);
-void __fastcall SetUnitFlag(struct D2UnitStrc * pUnit, uint16_t wFlag, BOOL bSet);
-void __fastcall SetPlayerPendingInteract(struct D2UnitStrc * pUnit, int bPendingInteract);
-int __fastcall GetPlayerQueuedSkill(struct D2UnitStrc * pUnit);
-int __fastcall GetPlayerTargetUnitType(struct D2UnitStrc * pUnit);
-int __fastcall GetPlayerTargetUnitGUID(struct D2UnitStrc * pUnit);
+void __fastcall SetUnitFlag(struct UNIT * pUnit, uint16_t wFlag, BOOL bSet);
+void __fastcall SetPlayerPendingInteract(struct UNIT * pUnit, int bPendingInteract);
+int __fastcall GetPlayerQueuedSkill(struct UNIT * pUnit);
+int __fastcall GetPlayerTargetUnitType(struct UNIT * pUnit);
+int __fastcall GetPlayerTargetUnitGUID(struct UNIT * pUnit);
 void __stdcall PreloadMonsterCofsInAdjacentRooms();
-void __fastcall UpdateUnitLightRadius(struct D2UnitStrc * pUnit, int32_t nRadiusBonus);
-void __fastcall SetUnitLightColor(struct D2UnitStrc * pUnit, int32_t dwRGB);
+void __fastcall UpdateUnitLightRadius(struct UNIT * pUnit, int32_t nRadiusBonus);
+void __fastcall SetUnitLightColor(struct UNIT * pUnit, int32_t dwRGB);
 void __fastcall CursorSetInitialized(BOOL bConnectionLost);
 #endif // D2_MODULE_D2Client
 // 2 internal functions (defined in .cpp)

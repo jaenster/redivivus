@@ -17,7 +17,7 @@
 // Forward declarations
 struct D2CharStatsTxt;
 struct D2UIMouseMsgStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct DC6;
 struct EHExceptionRecord;
 struct EHRegistrationNode;
@@ -138,15 +138,15 @@ void __fastcall StoreGlobalTooltipText(uint16_t * wszText, int32_t nScreenX, int
 void __fastcall SetTooltipAttributesWithCustomField(uint16_t * wszText, int32_t nX, int32_t nY, int32_t nColor, int32_t nAlignment, int32_t nBarFill);
 void __fastcall StoreGlobalUIText(uint16_t * wszText, DWORD dwTextColor);
 void __fastcall StoreGlobalUIText2(uint16_t * wszText, DWORD dwTextColor);
-BOOL __fastcall GetUniqueMonsterName(struct D2UnitStrc * pUnit, uint16_t nNameMode);
-int32_t __fastcall GetMonsterHpBarValue(struct D2UnitStrc * pUnit);
+BOOL __fastcall GetUniqueMonsterName(struct UNIT * pUnit, uint16_t nNameMode);
+int32_t __fastcall GetMonsterHpBarValue(struct UNIT * pUnit);
 // @sourcefile .\UI\ui.cpp
-void __fastcall FormatItemNameWithQuality(struct D2UnitStrc * pUnit, uint16_t * wszText, int32_t nMaxLength);
+void __fastcall FormatItemNameWithQuality(struct UNIT * pUnit, uint16_t * wszText, int32_t nMaxLength);
 void __stdcall DrawMercenaryHealthBar();
 void __fastcall DrawDirectRectFrame(RECT * pRect);
 void __stdcall DrawStoredTooltip();
 void __stdcall DrawDeathMessage();
-void __fastcall DrawPlayerNameOverhead(struct D2UnitStrc * pUnit);
+void __fastcall DrawPlayerNameOverhead(struct UNIT * pUnit);
 void __stdcall DrawPlayerStateOverlays();
 void __stdcall DrawPlayerNames();
 BOOL __fastcall GetUIFlag(eD2UIvars eUI);
@@ -193,9 +193,9 @@ void __fastcall DrawRefreshNpcDialog(int32_t nScreenMode);
 uint32_t __stdcall DrawIsDialogActive();
 uint32_t * __fastcall Unknown2(uint32_t * pData);
 void __stdcall DrawMonsterUnderCursorImmunites();
-void __fastcall DrawMonsterHealthBar(struct D2UnitStrc * pUnit);
+void __fastcall DrawMonsterHealthBar(struct UNIT * pUnit);
 // Draw UI label showing unit name/life under mouse cursor during gameplay
-void __fastcall DrawUnitUnderMouse(struct D2UnitStrc * pUnit);
+void __fastcall DrawUnitUnderMouse(struct UNIT * pUnit);
 void __stdcall DrawUnitUModsUnderCursor();
 void __stdcall DrawOverlayEnteringAreaX();
 void __fastcall SetUiFlagInit(eD2UIvars eUIVar);

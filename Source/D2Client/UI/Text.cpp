@@ -2304,7 +2304,7 @@ D2SCmdPresetTalkMessageListStrc * __stdcall PartyGetPanelInvGoldBtn() {
 
 // Stores a unit's overhead hover text. 0049d2f0 is the out-of-line copy, with no callers;
 // sSetUnitHoverText and ClearUnitHoverText expand it, as does the Mac.
-void __fastcall SetHoverTextOfUnit(D2UnitStrc * pUnit, D2HoverTextStrc * pHoverText) {
+void __fastcall SetHoverTextOfUnit(::UNIT * pUnit, D2HoverTextStrc * pHoverText) {
     if (pUnit) {
       pUnit->pHoverText = pHoverText;
     }
@@ -2312,7 +2312,7 @@ void __fastcall SetHoverTextOfUnit(D2UnitStrc * pUnit, D2HoverTextStrc * pHoverT
 
 // A unit's overhead hover text. 0049d300 is the out-of-line copy, with no callers;
 // sSetUnitHoverText and ClearUnitHoverText expand it, as does the Mac.
-D2HoverTextStrc * __fastcall GetHoverTextOfUnit(D2UnitStrc * pUnit) {
+D2HoverTextStrc * __fastcall GetHoverTextOfUnit(::UNIT * pUnit) {
     if (!pUnit) {
       return nullptr;
     }
@@ -2644,7 +2644,7 @@ void __stdcall OnClickCloseNpcDialog(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000ef7e0
-void __fastcall SetNpcMenuSelection(D2UnitStrc * pUnit) {
+void __fastcall SetNpcMenuSelection(::UNIT * pUnit) {
     if (pUnit) {
       gTextState.nTextNpcMenuIndex = UnitGetId(pUnit);
       gTextState.bTextNpcMenuSelection = 1;
@@ -3243,8 +3243,8 @@ uint32_t __stdcall GetTextDisplayMode() {
 }
 
 // 1.14d mac: 000f1bbf
-D2UnitStrc * __stdcall GetOverheadSpeakerUnit() {
-    D2UnitStrc* pUnit;
+::UNIT * __stdcall GetOverheadSpeakerUnit() {
+    ::UNIT* pUnit;
     if (gTextState.nTextNpcInteractGuid) {
       pUnit = UNIT::CUnit::UnitGetFromId(gTextState.nTextNpcGuid, UNIT_MONSTER);
       return pUnit;
@@ -3261,7 +3261,7 @@ static BOOL sFormatEventMessage(D2SCmdSystemMsgStrc * pEventData, uint16_t * wsz
     D2RosterStrc* pRoster = GAME::Roster::GetRosterByGUID(pEventData->nMessageValue);
     uint16_t wszPlayerName[16];
     memset(wszPlayerName, 0, sizeof(wszPlayerName));
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     char szRosterName[16];
     if (pRoster) {
       strcpy(szRosterName, GAME::Roster::GetRosterName(pRoster));
@@ -3554,7 +3554,7 @@ void __fastcall FreeHoverText(D2HoverTextStrc * pHover) {
 }
 
 // 1.14d mac: 000f2d40
-static void __stdcall sSetUnitHoverText(uint32_t dwUnused, char * szText, uint8_t nLanguageCode, D2UnitStrc * pUnit) {
+static void __stdcall sSetUnitHoverText(uint32_t dwUnused, char * szText, uint8_t nLanguageCode, ::UNIT * pUnit) {
     char chCur;
     if (!pUnit) {
       return;
@@ -3586,7 +3586,7 @@ void __fastcall ProcessChatMessage(MessageStrc * pMessage) {
       return;
     }
 
-    D2UnitStrc* unit = UNIT::CUnit::UnitGetFromId(pMessage->id, (eD2UnitType)pMessage->entityType);
+    ::UNIT* unit = UNIT::CUnit::UnitGetFromId(pMessage->id, (eD2UnitType)pMessage->entityType);
     char szNameBuf[0x11] = {0};
     if ((unit && UnitGetType(unit) == UNIT_PLAYER) || pMessage->name[0] != '\0') {
       if (unit) {
@@ -3697,7 +3697,7 @@ void __fastcall ProcessChatMessage(MessageStrc * pMessage) {
 
 // 1.14d mac: 000f2dd6
 void __fastcall ClearUnitHoverText(D2SCmdChatEndStrc * pPacket) {
-    D2UnitStrc* pUnit = UNIT::CUnit::UnitGetFromId(pPacket->nUnitGUID, (eD2UnitType)pPacket->nUnitType);
+    ::UNIT* pUnit = UNIT::CUnit::UnitGetFromId(pPacket->nUnitGUID, (eD2UnitType)pPacket->nUnitType);
     if (!pUnit) {
       return;
     }
@@ -6083,7 +6083,7 @@ void __fastcall HandleScrollLinePacket(D2SCmdQuestDataStrc * pPacket) {
 }
 
 // 1.14d mac: 000f35f7
-void __fastcall OpenQuestScroll(D2UnitStrc * pUnit, D2ItemsTxt * pTextBlock) {
+void __fastcall OpenQuestScroll(::UNIT * pUnit, D2ItemsTxt * pTextBlock) {
     gTextState.pQuestScrollTextBlock = pTextBlock;
     ui::SetUIFlag(UI_QUESTSCROLL, UI_TOGGLE, 0);
     GAME::Game::UIResetInputState();
@@ -6160,7 +6160,7 @@ void __stdcall ClearChatMessages() {
 
 using ::D2Common::Units::GetClassIdInline;
 // 1.14d mac: 000f391e
-void __fastcall SetUnitOverheadFromSoundTable(D2UnitStrc * pUnitAnim, uint32_t nSoundId) {
+void __fastcall SetUnitOverheadFromSoundTable(::UNIT * pUnitAnim, uint32_t nSoundId) {
     // Static local variables (originally global data)
     static D2SoundStringKeyStrc * gnTextAnimState[7] = { (D2SoundStringKeyStrc*)&gaClassSoundStringKeys, (D2SoundStringKeyStrc*)&gaClassSoundStringKeys[1][0].nSoundId, (D2SoundStringKeyStrc*)&gaClassSoundStringKeys[2][0].nSoundId, (D2SoundStringKeyStrc*)&gaClassSoundStringKeys[3][0].nSoundId, (D2SoundStringKeyStrc*)&gaClassSoundStringKeys[4][0].nSoundId, (D2SoundStringKeyStrc*)&gaClassSoundStringKeys[5][0].nSoundId, (D2SoundStringKeyStrc*)&gaClassSoundStringKeys[6][0].nSoundId }; D2_STATIC_GUARD(gnTextAnimState, "D2Client::UI::Text::SetUnitOverheadFromSoundTable::gnTextAnimState");
     static uint16_t gaSoundStringLookup[12] = {
@@ -6480,7 +6480,7 @@ int __stdcall HandleEscapeKey() {
 }
 
 // 1.14d mac: 000efb06
-static void __stdcall sDrawUnitOverheadText(uint16_t * wszText, D2UnitStrc * pUnit, D2HoverTextStrc * pHoverText, int * pScreenPos) {
+static void __stdcall sDrawUnitOverheadText(uint16_t * wszText, ::UNIT * pUnit, D2HoverTextStrc * pHoverText, int * pScreenPos) {
     if (gTextState.nTextOverheadCounter > D2Common::Chat::GetExpireFrame(pHoverText)) {
       D2Common::Chat::Free(nullptr, pHoverText);
       if (pUnit) {
@@ -6513,7 +6513,7 @@ static void __stdcall sDrawUnitOverheadText(uint16_t * wszText, D2UnitStrc * pUn
 }
 
 // 1.14d mac: 000ef8ce
-void __fastcall DrawMonsterHoverText(D2UnitStrc * pUnit) {
+void __fastcall DrawMonsterHoverText(::UNIT * pUnit) {
     if (!pUnit) {
       return;
     }
@@ -6578,7 +6578,7 @@ void __fastcall DrawMonsterHoverText(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 000efe06
-void __fastcall DrawObjectHoverText(D2UnitStrc * pUnit) {
+void __fastcall DrawObjectHoverText(::UNIT * pUnit) {
     if (!pUnit) {
       return;
     }
@@ -6636,7 +6636,7 @@ void __fastcall DrawObjectHoverText(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 000effb9
 void __fastcall DrawMessageLogAndOverhead(D2GameViewStrc * pGameView) {
-    D2UnitStrc* pNpcUnit;
+    ::UNIT* pNpcUnit;
     RECT rcView;
     D2CoordStrc tCenter;
     int32_t nErrorLine;
@@ -6729,8 +6729,8 @@ void __fastcall DrawMessageLogAndOverhead(D2GameViewStrc * pGameView) {
 }
 
 // 1.14d mac: 000f1648
-void __fastcall ShowNpcDialog(D2UnitStrc * pUnit, uint16_t wDialogStringId, uint32_t dwUnused) {
-    D2UnitStrc* pNpcUnit;
+void __fastcall ShowNpcDialog(::UNIT * pUnit, uint16_t wDialogStringId, uint32_t dwUnused) {
+    ::UNIT* pNpcUnit;
     gTextState.nTextScrollBoxHeight = 0;
     gnScrollingTextBoxTopY = 0xc;
     gnTextBoxExclusionX = (ui::ScreenSizeX - 0x145) / 2;
@@ -6899,7 +6899,7 @@ void __fastcall ShowStaticTextPopup(uint16_t wStringId) {
 
 using ::D2Common::Units::GetClassIdInline;
 void __fastcall HandleOverheadTextPacket(D2SCmdPresetTalkStrc * pPacket) {
-    D2UnitStrc* pUnit;
+    ::UNIT* pUnit;
     char szMsgBuffer[20];
     if (pPacket->eUnitType == 1) {
       D2HoverTextStrc* pHoverText;
@@ -6987,9 +6987,9 @@ void __stdcall InputTextDismiss(D2UIMouseMsgStrc * pMsg) {
 
 // 1.14d mac: 000ef719
 void __stdcall InputTextClickHandler(D2UIMouseMsgStrc * pMsg) {
-    D2UnitStrc* pNpcUnit;
+    ::UNIT* pNpcUnit;
     gTextState.pTextDismissCallback = 1;
-    D2UnitStrc* pSelectedUnit = GAME::Select::GetSelectedUnit();
+    ::UNIT* pSelectedUnit = GAME::Select::GetSelectedUnit();
     if (pSelectedUnit) {
       if (gTextState.nTextNpcInteractGuid) {
         pSelectedUnit = UNIT::CUnit::UnitGetFromId(gTextState.nTextNpcGuid, UNIT_MONSTER);

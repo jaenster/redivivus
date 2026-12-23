@@ -35,7 +35,7 @@ namespace D2Game::Quests::QUESTS::A2Q2 {
 // kill (nStateFlagPrev<2) flips to broadcast state 2 (saves Cain flag) + notifies
 // all players. Uses the internal D2QuestDataStrc state machine, NOT QuestRecord bits.
 // 1.14d mac: 00222ca3
-void __fastcall AICallbackGreaterMummy(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall AICallbackGreaterMummy(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_RadamentsLair);
     if (!(pQuestData && pQuestData->bIsNotIntroduction == '\x01' && (pQuestData->nStateFlag < 3 || pQuestData->nStateFlagPrev < 2))) {
       return;
@@ -88,7 +88,7 @@ bool __fastcall IsRadamentCompleted(::SGAMEDATA * pGame) {
 // FinishedInPreviousGame, OR when JustCompleted/CannotCompleteQuestInGame is set;
 // returns 0 once fully closed out. Drives whether to push a quest-log update to client.
 // 1.14d mac: 0022b6ec
-static BOOL __stdcall CheckHoradricStaffState(D2UnitStrc * pUnit, ::SGAMEDATA * pGame) {
+static BOOL __stdcall CheckHoradricStaffState(::UNIT * pUnit, ::SGAMEDATA * pGame) {
     D2BitBufferStrc* pBitBuffer = GetQuestBitBuffer(pGame, pUnit);
     if (!D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheHoradricStaff, QUESTSTATE_Completed) && !D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheHoradricStaff, QUESTSTATE_FinishedInPreviousGame)) {
       return 1;
@@ -101,7 +101,7 @@ static BOOL __stdcall CheckHoradricStaffState(D2UnitStrc * pUnit, ::SGAMEDATA * 
 // live, send quest-log update (msg 9 = The Horadric Staff) to the player. Pure
 // notification wrapper; no state changes.
 // 1.14d mac: 0022b784
-static inline int __stdcall NotifyHoradricStaffActive(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+static inline int __stdcall NotifyHoradricStaffActive(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     BOOL bIsQuestLive = CheckHoradricStaffState(pUnit, pGame);
     if (bIsQuestLive) {
       SendQuestUpdateToPlayer(pGame, pUnit, 9);
@@ -118,13 +118,13 @@ static inline int __stdcall NotifyHoradricStaffActive(::SGAMEDATA * pGame, D2Uni
 // and emits the not-yet-told message (low index) or the already-told message
 // (high index). Returns nonzero if a relevant item is held. Read-only on quest state.
 // 1.14d mac: 00222f9f
-static uint8_t __stdcall CheckQuestItemsForDialog(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, uint8_t * pOutput) {
+static uint8_t __stdcall CheckQuestItemsForDialog(D2QuestDataStrc * pQuestData, ::UNIT * pUnit, uint8_t * pOutput) {
     BOOL bQuestStepSet;
     *pOutput = 0xff;
     ::SGAMEDATA* pGame = pQuestData->pGame;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
-    D2UnitStrc* pFoundItem = ITEMS::Items::Drop::HasQuestItem(pQuestData->pGame, pUnit, 0x20747368);
+    ::UNIT* pFoundItem = ITEMS::Items::Drop::HasQuestItem(pQuestData->pGame, pUnit, 0x20747368);
     if (pFoundItem) {
       bQuestStepSet = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheHoradricStaff, QUESTSTATE_Step0x10);
       if (!bQuestStepSet) {
@@ -188,7 +188,7 @@ static uint8_t __stdcall CheckQuestItemsForDialog(D2QuestDataStrc * pQuestData, 
 // this quest's dialog) only for classId 0xf4 AND when either RewardAwaits bit is set
 // OR CheckQuestItemsForDialog finds a relevant quest item. Read-only.
 // 1.14d mac: 00222f4d
-bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
+bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, ::UNIT * pUnitEx) {
     if (nTargetClassId == 0xf4) {
       BOOL bIsRewardAwaiting = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheHoradricStaff, QUESTSTATE_RewardAwaits);
       if (bIsRewardAwaiting == 1) {
@@ -209,7 +209,7 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassI
 // not past Step0x03, bumps a counter in A2Q2 quest-specific data so the portal-drop
 // loop knows how many scrolls to spawn. No QuestRecord writes.
 // 1.14d mac: 00223f80
-BOOL __fastcall CountPlayersNeedingScroll(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall CountPlayersNeedingScroll(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheHoradricStaff, QUESTSTATE_Completed);
@@ -231,12 +231,12 @@ BOOL __fastcall CountPlayersNeedingScroll(::SGAMEDATA * pGame, D2UnitStrc * pUni
 // ('msf ') drop path. For each player not yet Completed who holds neither 'msf ' nor
 // 'tsh ' (Staff of Kings), bumps the A2Q2 drop counter. No QuestRecord writes.
 // 1.14d mac: 00224150
-BOOL __fastcall CountPlayersNeedingStaff(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall CountPlayersNeedingStaff(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2QuestDataStrc* pQuestItem;
     D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[pGame->nDifficulty];
     BOOL bCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheHoradricStaff, QUESTSTATE_Completed);
     if (!bCompleted) {
-      D2UnitStrc* pPlayerData;
+      ::UNIT* pPlayerData;
       pPlayerData = ITEMS::Items::Drop::HasQuestItem(pGame, pUnit, 0x2066736d);
       if (!pPlayerData) {
         pPlayerData = ITEMS::Items::Drop::HasQuestItem(pGame, pUnit, 0x20747368);
@@ -256,8 +256,8 @@ BOOL __fastcall CountPlayersNeedingStaff(::SGAMEDATA * pGame, D2UnitStrc * pUnit
 // ('box ') drop path. Bumps the A2Q2 drop counter for each player not already
 // holding the cube. No QuestRecord writes.
 // 1.14d mac: 00224319
-BOOL __fastcall CountPlayersNeedingCube(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2UnitStrc* pQuestData = ITEMS::Items::Drop::HasQuestItem(pGame, pUnit, 0x20786f62);
+BOOL __fastcall CountPlayersNeedingCube(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
+    ::UNIT* pQuestData = ITEMS::Items::Drop::HasQuestItem(pGame, pUnit, 0x20786f62);
     if (!pQuestData) {
       D2QuestDataStrc* pCubeItem;
       pCubeItem = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheHoradricStaff);
@@ -476,7 +476,7 @@ void __fastcall ItemDroppedCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
     }
 
     D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
-    D2UnitStrc* t2_c0 = pQuestArgs->pPlayer;
+    ::UNIT* t2_c0 = pQuestArgs->pPlayer;
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(t2_c0);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
@@ -516,8 +516,8 @@ void __fastcall AdjustStaffPieceCount(D2QuestDataStrc * pQuestArg, int nCountDel
     pQuestData->pQuestSpecificData.pA2Q2->nVipCount += nCountDelta;
 }
 
-BOOL __fastcall LacksHoradricStaff(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2UnitStrc* pQuestItem = ITEMS::Items::Drop::HasQuestItem(pGame, pUnit, 0x20747368);
+BOOL __fastcall LacksHoradricStaff(::SGAMEDATA * pGame, ::UNIT * pUnit) {
+    ::UNIT* pQuestItem = ITEMS::Items::Drop::HasQuestItem(pGame, pUnit, 0x20747368);
     return (uint32_t)!pQuestItem;
 }
 
@@ -575,7 +575,7 @@ BOOL __fastcall OperateFuncOpenStaffOfKingsChest(D2ObjectOperateFnArg * pOperati
         UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->pAttacker, (::fpExecuteOnUnitFunction)CountPlayersNeedingStaff);
         for (int i = 0; i < pA2Q2Data->nItemDropCount; i++) {
           int32_t nItemLevel;
-          D2UnitStrc* pDroppedItem = ITEMS::Items::Drop::RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, QUALITY_UNIQUE, &nItemLevel, nullptr, -1, 1);
+          ::UNIT* pDroppedItem = ITEMS::Items::Drop::RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, QUALITY_UNIQUE, &nItemLevel, nullptr, -1, 1);
           if (pDroppedItem) {
             D2Common::ITEMS::Items::EditItemDataItemFlag(pDroppedItem, ITEMFLAG_IDENTIFIED, 1);
             pA2Q2Data->nMsfCount++;
@@ -606,7 +606,7 @@ BOOL __fastcall OperateFuncOpenHoradricCubeChest(D2ObjectOperateFnArg * pOperati
       D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_TheHoradricStaff);
       int nNotifyIdx = 0;
       if (pQuestData) {
-        D2UnitStrc* pDroppedItem;
+        ::UNIT* pDroppedItem;
         pA2Q2Data = pQuestData->pQuestSpecificData.pA2Q2;
         pA2Q2Data->nItemDropCount = 0;
         UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->pAttacker, (::fpExecuteOnUnitFunction)CountPlayersNeedingCube);
@@ -681,7 +681,7 @@ void __fastcall GetQuestInfo(::SGAMEDATA * pGame, uint32_t * pdwBoxCount, bool *
 // QuestRecord Step0x11 (staff-built), then tail-calls A2Q4::OnHoradricStaffAssembled
 // to progress the Tainted Sun / Seven Tombs chain.
 // 1.14d mac: 0022314f
-void __fastcall OnStaffAssembledViaCube(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall OnStaffAssembledViaCube(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2QuestDataA2Q2Strc* pA2Q2Data;
     D2QuestDataStrc* pPlayerData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheHoradricStaff);
     if (pPlayerData) {
@@ -711,12 +711,12 @@ void __fastcall OnStaffAssembledViaCube(::SGAMEDATA * pGame, D2UnitStrc * pUnit)
 //    Step0x03/04/05/06/10 bits to pick status 1,2,3,4,6,9. Status 9 = "ready to
 //    build staff" (has cube+amulet pieces, counts satisfied / TaintedSun flag).
 // 1.14d mac: 00223271
-bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
-    D2UnitStrc* pItemRt1;
-    D2UnitStrc* pItemMsf;
-    D2UnitStrc* pItemVip;
-    D2UnitStrc* pItemBox;
-    D2UnitStrc* pItemTsh;
+bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
+    ::UNIT* pItemRt1;
+    ::UNIT* pItemMsf;
+    ::UNIT* pItemVip;
+    ::UNIT* pItemBox;
+    ::UNIT* pItemTsh;
     BOOL bQuestState;
     D2QuestDataA2Q2Strc* pA2Q2Data;
     BOOL bResult = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_AbleGoToAct2, QUESTSTATE_Completed);
@@ -795,13 +795,13 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
     pSevenTombsData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
     D2BitBufferStrc* pBitBuffer;
     pBitBuffer = pSevenTombsData->pQuestRecord[pGame->nDifficulty];
-    D2UnitStrc* pSpecificData;
+    ::UNIT* pSpecificData;
     pSpecificData = ITEMS::Items::Drop::HasQuestItem(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x2066736d);
-    D2UnitStrc* pItemTsh;
+    ::UNIT* pItemTsh;
     pItemTsh = ITEMS::Items::Drop::HasQuestItem(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x20786f62);
-    D2UnitStrc* pItemMsf;
+    ::UNIT* pItemMsf;
     pItemMsf = ITEMS::Items::Drop::HasQuestItem(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x20706976);
-    D2UnitStrc* pItemVip;
+    ::UNIT* pItemVip;
     pItemVip = ITEMS::Items::Drop::HasQuestItem(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x20747368);
     D2QuestDataA2Q2Strc* pA2Q2Data;
     pA2Q2Data = pQuestData->pQuestSpecificData.pA2Q2;
@@ -870,7 +870,7 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
 // 1.14d mac: 00223cd2
 void __fastcall PlayerJoinedGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     D2QuestDataA2Q2Strc* pA1Q1QuestData = pQuestData->pQuestSpecificData.pA2Q2;
-    D2UnitStrc* pQuestSpecific = ITEMS::Items::Drop::HasQuestItem(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x2066736d);
+    ::UNIT* pQuestSpecific = ITEMS::Items::Drop::HasQuestItem(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x2066736d);
     if (pQuestSpecific) {
       pA1Q1QuestData->nMsfCount++;
     }

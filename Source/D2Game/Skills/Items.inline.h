@@ -17,7 +17,7 @@ namespace D2Game::SKILLS::Items {
 
 // The rare affix group roll as the rare item generators expand it: the weighted table for items of
 // version 1 and later, the classic table before that.
-static inline uint16_t ITEMMOD_GetMaxAffixGroupVersionedInline(int32_t bPrefix, D2UnitStrc * pItem) {
+static inline uint16_t ITEMMOD_GetMaxAffixGroupVersionedInline(int32_t bPrefix, ::UNIT * pItem) {
     if (D2Common::ITEMS::Items::GetItemDataItemVersion(pItem) >= 1) {
       return GetMaxToRoll(bPrefix, pItem);
     }
@@ -27,7 +27,7 @@ static inline uint16_t ITEMMOD_GetMaxAffixGroupVersionedInline(int32_t bPrefix, 
 
 // True when one of the item's three prefix (or suffix) slots already holds nAffix or an affix of the
 // same group. Expanded in place by the rare item generators (forced: VC8 keeps the loop out of line).
-static D2_FORCEINLINE BOOL ITEMMOD_HasAffixOrAffixGroupInline(D2UnitStrc * pItem, uint16_t nAffix, int32_t bIsPrefix) {
+static D2_FORCEINLINE BOOL ITEMMOD_HasAffixOrAffixGroupInline(::UNIT * pItem, uint16_t nAffix, int32_t bIsPrefix) {
     for (int nSlot = 0; nSlot < 3; ++nSlot) {
       const uint16_t nSlotAffix = bIsPrefix ? D2Common::ITEMS::Items::GetMagicPrefix(pItem, nSlot) : D2Common::ITEMS::Items::GetMagicSuffix(pItem, nSlot);
       D2MagicAffixTxt* pSlotAffixTxt = D2Common::DATATBLS::ItemTbls::MagicaffixesGetLine(nSlotAffix);
@@ -45,7 +45,7 @@ static D2_FORCEINLINE BOOL ITEMMOD_HasAffixOrAffixGroupInline(D2UnitStrc * pItem
 // Identifies the item and applies the properties of its three prefix and three suffix slots, as the
 // rare item generators expand it in place (the asm has the loop inline; VC8 keeps a plain inline loop
 // out of line).
-static D2_FORCEINLINE void ITEMMOD_ApplyMagicAffixStatsInline(D2UnitStrc * pItem) {
+static D2_FORCEINLINE void ITEMMOD_ApplyMagicAffixStatsInline(::UNIT * pItem) {
     D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEMFLAG_IDENTIFIED, 0);
     for (int nSlot = 0; nSlot < 3; ++nSlot) {
       D2MagicAffixTxt* pPrefixTxt = D2Common::DATATBLS::ItemTbls::MagicaffixesGetLine(D2Common::ITEMS::Items::GetMagicPrefix(pItem, nSlot));

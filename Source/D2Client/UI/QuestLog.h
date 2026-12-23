@@ -18,7 +18,7 @@
 struct D2SCmdQuestAlertStrc;
 struct D2SCmdQuestDataStrc;
 struct D2UIMouseMsgStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct DC6;
 
 // Data types
@@ -127,8 +127,8 @@ bool __stdcall IsPointInQuestLog(int32_t nX, int32_t nY);
 void __stdcall OnQuestLogMouseDown(struct D2UIMouseMsgStrc * pMsg);
 void __stdcall DrawQuestLogButton();
 void __fastcall SelectQuestByIndex(int32_t nQuestId);
-void __fastcall ClearMissileFlagCallbackMissile146(struct D2UnitStrc * pUnit);
-void __fastcall ClearMissileFlagCallbackMissile527(struct D2UnitStrc * pUnit);
+void __fastcall ClearMissileFlagCallbackMissile146(struct UNIT * pUnit);
+void __fastcall ClearMissileFlagCallbackMissile527(struct UNIT * pUnit);
 // QuestLog.cpp - Client handler for 0x5D quest state packets, plays sounds and updates UI
 void __fastcall HandleQuestStatePacket(uint32_t dwUnused, struct D2SCmdQuestAlertStrc * pPacket);
 void __stdcall ResetNpcDialogState();

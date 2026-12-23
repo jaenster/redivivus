@@ -48,7 +48,7 @@ struct ChangeRecord {
 };
 std::vector<ChangeRecord> gChanges;
 
-void __fastcall RecordChange(::SGAMEDATA *, D2UnitStrc *, D2UnitStrc *, eD2Skills eKey, int32_t nOld, int32_t nNew) {
+void __fastcall RecordChange(::SGAMEDATA *, UNIT *, UNIT *, eD2Skills eKey, int32_t nOld, int32_t nNew) {
     ChangeRecord r;
     r.nKey = (int32_t)eKey;
     r.nOld = nOld;
@@ -62,7 +62,7 @@ struct StatSeen {
 };
 std::vector<StatSeen> gSeen;
 
-void __fastcall RecordStat(D2UnitStrc *, int nStatId, uint32_t dwValue, D2UnitStrc *) {
+void __fastcall RecordStat(UNIT *, int nStatId, uint32_t dwValue, UNIT *) {
     StatSeen s;
     s.nStat = nStatId;
     s.nValue = dwValue;
@@ -71,7 +71,7 @@ void __fastcall RecordStat(D2UnitStrc *, int nStatId, uint32_t dwValue, D2UnitSt
 
 int gExpireCalls = 0;
 eD2States gExpireState = 0;
-void __fastcall RecordExpire(D2UnitStrc *, eD2States eState, D2StatListExStrc *) {
+void __fastcall RecordExpire(UNIT *, eD2States eState, D2StatListExStrc *) {
     ++gExpireCalls;
     gExpireState = eState;
 }
@@ -301,7 +301,7 @@ TEST_CASE("d2common: stat formula min, max and random helpers") {
     CHECK(SE::MathMax(9, -3, 0, nullptr) == 9);
     CHECK(SE::DebugTraceHitRoll(17, nullptr) == 0);
     CHECK(SE::MathRandomRange(1, 10, 0, nullptr) == 0);
-    D2UnitStrc tUnit;
+    UNIT tUnit;
     memset(&tUnit, 0, sizeof(tUnit));
     D2ItemCalcContextStrc tCtx;
     tCtx.pUnit = &tUnit;
@@ -325,7 +325,7 @@ TEST_CASE("d2common: stat formula min, max and random helpers") {
 
 TEST_CASE("d2common: AllocStatListEx makes a root list owned by the unit") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * pUnit = D2cNewUnit(UNIT_MONSTER, 1, 1234);
+    UNIT * pUnit = D2cNewUnit(UNIT_MONSTER, 1, 1234);
     D2StatListExStrc * p = pUnit->pStatsEx;
     REQUIRE(p != nullptr);
     CHECK((uint32_t)p->sStatList.nFlags == 0x80000000u);
@@ -345,7 +345,7 @@ TEST_CASE("d2common: AllocStatListEx makes a root list owned by the unit") {
 
 TEST_CASE("d2common: unit stat getters read the base and full values by layer") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * pUnit = D2cNewUnit(UNIT_MONSTER, 1, 1);
+    UNIT * pUnit = D2cNewUnit(UNIT_MONSTER, 1, 1);
     SE::SetUnitStat(pUnit, UNITSTAT_item_singleskill, 3, 36);
     SE::SetUnitStat(pUnit, UNITSTAT_item_singleskill, 1, 54);
     SE::AddUnitStat(pUnit, UNITSTAT_item_singleskill, 2, 54);
@@ -373,7 +373,7 @@ TEST_CASE("d2common: unit stat getters read the base and full values by layer") 
     CHECK(SE::CopyStatsToBuffer2(pUnit, a, 4) == 2);
     CHECK(a[1].nStatValue == 3);
     // Mode 1 reads the base array, 2 and the rest the full one.
-    D2UnitStrc * pp = pUnit;
+    UNIT * pp = pUnit;
     SE::SetUnitStat(pUnit, UNITSTAT_strength, 40, 0);
     CHECK(SE::UnitsGetStatValueByType(UNITSTAT_strength, 1, 0, &pp) == 40);
     CHECK(SE::UnitsGetStatValueByType(UNITSTAT_strength, 2, 0, &pp) == 40);
@@ -390,11 +390,11 @@ TEST_CASE("d2common: strength reads as minaccr on a player when stored below it"
     ENGINE_TEST_REQUIRE_DATA();
     // itemstatcost.txt row 0 (strength): fMin 1, minaccr 1, valshift 0. sFindBaseStatWithMinAccr
     // and sGetStatValueByKey return minaccr << valshift for a player or monster owner.
-    D2UnitStrc * pPlayer = D2cNewUnit(UNIT_PLAYER, 1, 1);
+    UNIT * pPlayer = D2cNewUnit(UNIT_PLAYER, 1, 1);
     SE::SetUnitStat(pPlayer, UNITSTAT_strength, -5, 0);
     CHECK(SE::GetUnitStat(pPlayer, UNITSTAT_strength, 0) == 1);
     CHECK(SE::StatsGetCurrentStat(pPlayer, UNITSTAT_strength, 0) == 1);
-    D2UnitStrc * pObject = D2cNewUnit(UNIT_OBJECT, 1, 2);
+    UNIT * pObject = D2cNewUnit(UNIT_OBJECT, 1, 2);
     SE::SetUnitStat(pObject, UNITSTAT_strength, -5, 0);
     CHECK(SE::GetUnitStat(pObject, UNITSTAT_strength, 0) == -5);
     D2cFreeUnit(pObject);
@@ -405,7 +405,7 @@ TEST_CASE("d2common: strength per level is level * value >> 3 and follows the le
     ENGINE_TEST_REQUIRE_DATA();
     // itemstatcost.txt row 220 (item_strength_perlevel): op 2, op param 3, op base level,
     // op stat1 strength. CalcCombinedStatValue case 2 adds (level >> 0) * value >> 3.
-    D2UnitStrc * pUnit = D2cNewUnit(UNIT_PLAYER, 1, 1);
+    UNIT * pUnit = D2cNewUnit(UNIT_PLAYER, 1, 1);
     D2StatListExStrc * p = pUnit->pStatsEx;
     SE::SetUnitStat(pUnit, UNITSTAT_strength, 20, 0);
     SE::SetUnitStat(pUnit, UNITSTAT_level, 16, 0);
@@ -422,7 +422,7 @@ TEST_CASE("d2common: strength per level is level * value >> 3 and follows the le
     SE::SetUnitStat(pUnit, (eD2UnitStat)220, 3, 0);
     CHECK(SE::StatsGetCurrentStat(pUnit, UNITSTAT_strength, 0) == 29);
     // A monster owner qualifies too; an object does not (op 2 needs a player or monster list).
-    D2UnitStrc * pObject = D2cNewUnit(UNIT_OBJECT, 1, 2);
+    UNIT * pObject = D2cNewUnit(UNIT_OBJECT, 1, 2);
     SE::SetUnitStat(pObject, UNITSTAT_level, 16, 0);
     SE::SetUnitStat(pObject, (eD2UnitStat)220, 8, 0);
     CHECK(SE::StatsGetCurrentStat(pObject, UNITSTAT_strength, 0) == 0);
@@ -432,7 +432,7 @@ TEST_CASE("d2common: strength per level is level * value >> 3 and follows the le
 
 TEST_CASE("d2common: CalcStatWithPercentBonus applies a percent stat to the base") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * pUnit = D2cNewUnit(UNIT_MONSTER, 1, 1);
+    UNIT * pUnit = D2cNewUnit(UNIT_MONSTER, 1, 1);
     SE::SetUnitStat(pUnit, UNITSTAT_armorclass, 200, 0);
     SE::SetUnitStat(pUnit, UNITSTAT_item_armor_percent, 50, 0);
     // item_armor_percent (row 16) is op 13 on armorclass: only an item owner's base counts, so
@@ -449,7 +449,7 @@ TEST_CASE("d2common: an item's armor percent applies to its own defense (op 13)"
     ENGINE_TEST_REQUIRE_DATA();
     // itemstatcost.txt row 16 (item_armor_percent): op 13, op stat1 armorclass. Case 0xd adds
     // armorclass(base) * percent / 100 when the list belongs to an item.
-    D2UnitStrc * pItem = D2cNewUnit(UNIT_ITEM, 1, 5);
+    UNIT * pItem = D2cNewUnit(UNIT_ITEM, 1, 5);
     SE::SetUnitStat(pItem, UNITSTAT_armorclass, 120, 0);
     SE::SetUnitStat(pItem, UNITSTAT_item_armor_percent, 50, 0);
     CHECK(SE::GetDefenseFromUnit(pItem) == 180);
@@ -461,7 +461,7 @@ TEST_CASE("d2common: an item's armor percent applies to its own defense (op 13)"
 
 TEST_CASE("d2common: resource caps, max values and damage getters") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * pUnit = D2cNewUnit(UNIT_MONSTER, 1, 1);
+    UNIT * pUnit = D2cNewUnit(UNIT_MONSTER, 1, 1);
     // Life, mana and stamina are valshift 8 (itemstatcost.txt rows 6-11).
     SE::SetUnitStat(pUnit, UNITSTAT_maxhp, 100 << 8, 0);
     SE::SetUnitStat(pUnit, UNITSTAT_hitpoints, 150 << 8, 0);
@@ -500,7 +500,7 @@ TEST_CASE("d2common: resource caps, max values and damage getters") {
 
 TEST_CASE("d2common: a player's saved stats are tracked as changed, volatile ones are not") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * pUnit = D2cNewUnit(UNIT_PLAYER, 1, 1);
+    UNIT * pUnit = D2cNewUnit(UNIT_PLAYER, 1, 1);
     // strength is Saved in itemstatcost.txt; hitpoints is skipped by sTrackChangedStat.
     SE::SetUnitStat(pUnit, UNITSTAT_strength, 30, 0);
     SE::SetUnitStat(pUnit, UNITSTAT_hitpoints, 50 << 8, 0);
@@ -536,7 +536,7 @@ TEST_CASE("d2common: a player's saved stats are tracked as changed, volatile one
     CHECK(gSeen[0].nStat == UNITSTAT_strength);
     CHECK(gSeen[0].nValue == 0);
     // A monster tracks nothing.
-    D2UnitStrc * pMon = D2cNewUnit(UNIT_MONSTER, 1, 2);
+    UNIT * pMon = D2cNewUnit(UNIT_MONSTER, 1, 2);
     SE::SetUnitStat(pMon, UNITSTAT_strength, 30, 0);
     CHECK(pMon->pStatsEx->sChangedStats.wCount == 0);
     D2cFreeUnit(pMon);
@@ -547,7 +547,7 @@ TEST_CASE("d2common: the change callback fires for fCallback stats with old and 
     ENGINE_TEST_REQUIRE_DATA();
     // itemstatcost.txt row 127 (item_allskills) has fCallback; strength does not.
     gChanges.clear();
-    D2UnitStrc * pUnit = D2cNewUnit(UNIT_PLAYER, 1, 1, 0, RecordChange);
+    UNIT * pUnit = D2cNewUnit(UNIT_PLAYER, 1, 1, 0, RecordChange);
     SE::SetUnitStat(pUnit, UNITSTAT_strength, 10, 0);
     CHECK(gChanges.empty());
     SE::SetUnitStat(pUnit, UNITSTAT_item_allskills, 2, 0);
@@ -564,7 +564,7 @@ TEST_CASE("d2common: the change callback fires for fCallback stats with old and 
 
 TEST_CASE("d2common: a child list adds into the root and is taken back on detach") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * pUnit = D2cNewUnit(UNIT_MONSTER, 1, 1);
+    UNIT * pUnit = D2cNewUnit(UNIT_MONSTER, 1, 1);
     SE::SetUnitStat(pUnit, UNITSTAT_strength, 10, 0);
     D2StatListExStrc * pChild = (D2StatListExStrc *)SE::AllocStatList(nullptr, 0, 0, UNIT_MONSTER, 1);
     SE::SetStatValue(pChild, UNITSTAT_strength, 5, 0);
@@ -603,8 +603,8 @@ TEST_CASE("d2common: a child list adds into the root and is taken back on detach
 TEST_CASE("d2common: an inactive attach skips damage-related stats") {
     ENGINE_TEST_REQUIRE_DATA();
     // mindamage (row 21) is damagerelated; strength is not. bActive 0 sets 0x40000000.
-    D2UnitStrc * pUnit = D2cNewUnit(UNIT_PLAYER, 1, 1);
-    D2UnitStrc * pItem = D2cNewUnit(UNIT_ITEM, 1, 77);
+    UNIT * pUnit = D2cNewUnit(UNIT_PLAYER, 1, 1);
+    UNIT * pItem = D2cNewUnit(UNIT_ITEM, 1, 77);
     SE::SetUnitStat(pItem, UNITSTAT_strength, 5, 0);
     SE::SetUnitStat(pItem, UNITSTAT_mindamage, 7, 0);
     SE::AttachStatListToUnit(pUnit, pItem->pStatsEx, 0);
@@ -637,9 +637,9 @@ TEST_CASE("d2common: defense per level on an item uses the wearer's level (op 4)
     ENGINE_TEST_REQUIRE_DATA();
     // itemstatcost.txt row 214 (item_armor_perlevel): op 4, op param 3, op base level, op stat1
     // armorclass. Case 4 reads the level of the unit the list is attached to: 16 * 8 >> 3 = 16.
-    D2UnitStrc * pUnit = D2cNewUnit(UNIT_PLAYER, 1, 1);
+    UNIT * pUnit = D2cNewUnit(UNIT_PLAYER, 1, 1);
     SE::SetUnitStat(pUnit, UNITSTAT_level, 16, 0);
-    D2UnitStrc * pItem = D2cNewUnit(UNIT_ITEM, 1, 77);
+    UNIT * pItem = D2cNewUnit(UNIT_ITEM, 1, 77);
     SE::SetUnitStat(pItem, UNITSTAT_item_armor_perlevel, 8, 0);
     CHECK(SE::GetDefenseFromUnit(pItem) == 0);  // not worn: no level to read
     SE::AttachStatListToUnit(pUnit, pItem->pStatsEx, 1);
@@ -652,7 +652,7 @@ TEST_CASE("d2common: defense per level on an item uses the wearer's level (op 4)
 
 TEST_CASE("d2common: timed child lists expire by countdown or by frame") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * pUnit = D2cNewUnit(UNIT_MONSTER, 1, 1);
+    UNIT * pUnit = D2cNewUnit(UNIT_MONSTER, 1, 1);
     D2StatListExStrc * pA = (D2StatListExStrc *)SE::AllocStatList(nullptr, 0, 0, UNIT_MONSTER, 1);
     SE::SetStatValue(pA, UNITSTAT_strength, 4, 0);
     SE::SetState(pA, STATE_might);
@@ -684,7 +684,7 @@ TEST_CASE("d2common: timed child lists expire by countdown or by frame") {
 
 TEST_CASE("d2common: MarkUnitStatsChanged frees the lists flagged for removal") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * pUnit = D2cNewUnit(UNIT_MONSTER, 1, 1);
+    UNIT * pUnit = D2cNewUnit(UNIT_MONSTER, 1, 1);
     D2StatListExStrc * pKeep = (D2StatListExStrc *)SE::AllocStatList(nullptr, 0, 0, UNIT_MONSTER, 1);
     SE::SetState(pKeep, STATE_amplifydamage);
     SE::SetStatValue(pKeep, UNITSTAT_level, 2, 0);
@@ -709,7 +709,7 @@ TEST_CASE("d2common: MarkUnitStatsChanged frees the lists flagged for removal") 
 TEST_CASE("d2common: on death only states that stay on death keep their lists") {
     ENGINE_TEST_REQUIRE_DATA();
     // states.txt: alignment (105) has plrstaydeath/monstaydeath, might (33) does not.
-    D2UnitStrc * pUnit = D2cNewUnit(UNIT_PLAYER, 1, 1);
+    UNIT * pUnit = D2cNewUnit(UNIT_PLAYER, 1, 1);
     D2StatListExStrc * pAlign = (D2StatListExStrc *)SE::AllocStatList(nullptr, 0, 0, UNIT_PLAYER, 1);
     SE::SetState(pAlign, STATE_alignment);
     SE::SetStatValue(pAlign, UNITSTAT_alignment, 1, 0);
@@ -724,14 +724,14 @@ TEST_CASE("d2common: on death only states that stay on death keep their lists") 
     CHECK(SE::StatsGetAlignment(pUnit) == 1);
     D2cFreeUnit(pUnit);
     // Units past monsters are always alignment 2 (00196cac).
-    D2UnitStrc * pObject = D2cNewUnit(UNIT_OBJECT, 1, 2);
+    UNIT * pObject = D2cNewUnit(UNIT_OBJECT, 1, 2);
     CHECK(SE::StatsGetAlignment(pObject) == 2);
     D2cFreeUnit(pObject);
 }
 
 TEST_CASE("d2common: disabling a state list moves it to the inactive chain") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * pUnit = D2cNewUnit(UNIT_MONSTER, 1, 1);
+    UNIT * pUnit = D2cNewUnit(UNIT_MONSTER, 1, 1);
     D2StatListExStrc * pList = (D2StatListExStrc *)SE::AllocStatList(nullptr, 0, 0, UNIT_MONSTER, 1);
     SE::SetState(pList, STATE_might);
     SE::SetStatValue(pList, UNITSTAT_strength, 9, 0);
@@ -755,7 +755,7 @@ TEST_CASE("d2common: disabling a state list moves it to the inactive chain") {
 
 TEST_CASE("d2common: the overlay list is emptied and the overlay flag toggles") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * pUnit = D2cNewUnit(UNIT_MONSTER, 1, 1);
+    UNIT * pUnit = D2cNewUnit(UNIT_MONSTER, 1, 1);
     D2StatListExStrc * pOverlay = (D2StatListExStrc *)SE::AllocStatList(nullptr, 0x80, 0, UNIT_MONSTER, 1);
     SE::SetStatValue(pOverlay, UNITSTAT_strength, 3, 0);
     SE::SetStatValue(pOverlay, UNITSTAT_level, 4, 0);
@@ -798,10 +798,10 @@ TEST_CASE("d2common: states.txt flag columns for known states") {
     CHECK(IS::CheckStateFlagArray31(5000) == 0);
     CHECK(IS::CheckStateFlagArray4((eD2States)5000) == 0);
     // alignment stays on death for players and monsters; might does not.
-    D2UnitStrc tPlayer;
+    UNIT tPlayer;
     memset(&tPlayer, 0, sizeof(tPlayer));
     tPlayer.eType = UNIT_PLAYER;
-    D2UnitStrc tMonster;
+    UNIT tMonster;
     memset(&tMonster, 0, sizeof(tMonster));
     tMonster.eType = UNIT_MONSTER;
     CHECK(IS::StatesDoesStateStayOnDeath(&tPlayer, STATE_alignment) != 0);
@@ -813,7 +813,7 @@ TEST_CASE("d2common: states.txt flag columns for known states") {
 
 TEST_CASE("d2common: setting and clearing a state bit on a unit") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * pUnit = D2cNewUnit(UNIT_MONSTER, 1, 1);
+    UNIT * pUnit = D2cNewUnit(UNIT_MONSTER, 1, 1);
     CHECK(IS::StatsGetState(pUnit, STATE_might) == 0);
     IS::SetState(pUnit, STATE_might, 1);
     CHECK(IS::StatsGetState(pUnit, STATE_might) != 0);
@@ -841,7 +841,7 @@ TEST_CASE("d2common: setting and clearing a state bit on a unit") {
     // States of out-of-range ids and of unit types without states read 0.
     CHECK(IS::StatsGetState(pUnit, (eD2States)5000) == 0);
     CHECK(IS::StatsGetState(nullptr, STATE_poison) == 0);
-    D2UnitStrc * pItem = D2cNewUnit(UNIT_ITEM, 1, 2);
+    UNIT * pItem = D2cNewUnit(UNIT_ITEM, 1, 2);
     CHECK(IS::StatsGetState(pItem, STATE_poison) == 0);
     D2cFreeUnit(pItem);
     D2cFreeUnit(pUnit);
@@ -851,7 +851,7 @@ TEST_CASE("d2common: werewolf form marks the unit shapeshifted until cleared") {
     ENGINE_TEST_REQUIRE_DATA();
     // states.txt: wolf (139) and bear (140) carry disguise, so SetUnitState sets
     // UNITFLAGEX_ISSHAPESHIFTED; clearing the last disguise state clears it.
-    D2UnitStrc * pUnit = D2cNewUnit(UNIT_PLAYER, 1, 1);
+    UNIT * pUnit = D2cNewUnit(UNIT_PLAYER, 1, 1);
     CHECK(IS::UnitsIsShapeshifted(pUnit) == 0);
     IS::SetState(pUnit, STATE_wolf, 1);
     CHECK(IS::UnitsIsShapeshifted(pUnit) == 1);
@@ -867,7 +867,7 @@ TEST_CASE("d2common: werewolf form marks the unit shapeshifted until cleared") {
 
 TEST_CASE("d2common: gfx state flags set, read, move and clear") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * pUnit = D2cNewUnit(UNIT_PLAYER, 1, 1);
+    UNIT * pUnit = D2cNewUnit(UNIT_PLAYER, 1, 1);
     CHECK(IS::StatesHasAnyGfxFlag(pUnit) == 0);
     IS::D2StatesTogglegfx(pUnit, STATE_might, 1);
     CHECK(IS::GetStateGfxFlag(pUnit, STATE_might) != 0);
@@ -908,7 +908,7 @@ TEST_CASE("d2common: each states.txt flag query reads its own column") {
     ENGINE_TEST_REQUIRE_DATA();
     // The StatesHas*FlagState wrappers are CheckUnitHasStateFlagIndex on a fixed column; set
     // each state in turn and compare them with the index the decompilation names.
-    typedef BOOL(__stdcall * HasFn)(D2UnitStrc *);
+    typedef BOOL(__stdcall * HasFn)(UNIT *);
     struct Col {
         HasFn pfn;
         uint32_t nIdx;
@@ -928,7 +928,7 @@ TEST_CASE("d2common: each states.txt flag query reads its own column") {
         {IS::StatesHasLifeFlagState, 0x20},     {(HasFn)IS::StatesHasUdeadFlagState, 0x21},
         {IS::StatesHasGreenFlagState, 0x22},
     };
-    D2UnitStrc * pUnit = D2cNewUnit(UNIT_MONSTER, 1, 1);
+    UNIT * pUnit = D2cNewUnit(UNIT_MONSTER, 1, 1);
     int nTrue = 0;
     for (int nState = 1; nState < 185; ++nState) {
         IS::SetState(pUnit, nState, 1);

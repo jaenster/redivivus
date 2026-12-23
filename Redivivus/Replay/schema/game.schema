@@ -126,7 +126,7 @@ codeinclude Source/D2Common/DataTbls/ObjectTbls.h
 
 root SGAMEDATA
 
-unit D2UnitStrc type=eType guid=dwId
+unit UNIT type=eType guid=dwId
 
 # == txt tables ==
 txt D2MonStatsTxt monstats | D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats | D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize
@@ -139,29 +139,29 @@ txt D2LvlMazeTxt lvlmaze | D2Common::DATATBLS::LvlTbls::sgptMazeDefs | D2Common:
 txt D2LvlWarpTxt lvlwarp | D2Common::DATATBLS::LvlTbls::sgptWarpDefs | D2Common::DATATBLS::LvlTbls::nTxtLvlWarpSize
 
 
-# == D2UnitStrc ==
-D2UnitStrc.pMemory infra # game pool manager
-when D2UnitStrc.pUnitData on eType 0->pUnitDataPlayer 1->pUnitDataMonster 2->pUnitDataObject 3->pUnitDataMissile 4->pUnitDataItem else=skip # warps (5) have no unit data; FreeServerUnit switch SUnit.cpp:2295
-D2UnitStrc.pDrlgAct backref # pGame->pAct[nAct] SUnit.cpp:1620/2100
-when D2UnitStrc.pPath on eType 0,1,3->pDynamicPath 2,4,5->pStaticPath else=skip # Units.cpp GetPrecisionX: dynamic unless OBJECT/ITEM/WARP; FreeServerUnit SUnit.cpp:2301-2332
-D2UnitStrc.pAnimSeq txt # Merc::GetSequenceTxt -> MonSeqMonsterTbls.pMonSeqTxt (row of pTxtMonSeq) Units.cpp:1239
-D2UnitStrc.pAnimData asset animdata # record of the loaded AnimData table (AnimTblsGet), AnimTbls.cpp:163; process-wide file data
-D2UnitStrc.pGfxInfo client # only set in D2Client (Wall2.cpp:211)
-D2UnitStrc.pGfxDataCopy client # only set in D2Client (CUnit.cpp:1168)
-D2UnitStrc.pStatsEx own # alloc StatsEx.cpp:1810 AllocStatListEx / free StatsEx.cpp:1787 FreeStatListMemory from Units::Free Units.cpp:434
-D2UnitStrc.pInventory own # alloc Inventory::CreatePlayerInventory Player.cpp:116 / free Inventory::FreeInventory Player.cpp:161, Monster.cpp:195; NPC (interact) monsters share the sunitproxy inventory (sunitproxy.cpp:1059-1064), live for the game
-when D2UnitStrc.uSideData on eType 0,1,2,3,4,5->pServerSide else=skip # every unit under SGAMEDATA is a server unit; pClientSide is only written by D2Client
-D2UnitStrc.pHoverText own # alloc Chat::Alloc ObjectsMode.cpp:2208, PlayerMsg.cpp:2301, AiTactics.cpp:486 / free Chat::Free Player.cpp:166, Monster.cpp:198, Objects.cpp:2183
-D2UnitStrc.pSkillsList own # alloc Skills::CreateSkillsList Player.cpp:118, Monster.cpp:613 / free Skills::FreeSkillList Units.cpp:435
-D2UnitStrc.pCombat own as D2CombatEntryStrc # D2CombatEntryStrc list head: alloc SUnitDmg.cpp:1624 / free FreeCombat SUnitDmg.cpp:1581 (Player.cpp:158, Monster.cpp:187)
-D2UnitStrc.pUnused0xCC data # never read or written in Source/: written as its bytes (null)
-D2UnitStrc.pServerCmd client # header: dwSrvTickCount(server) / pPacketList(client); only assigned as a pointer in D2Client CUnit.cpp:894
-D2UnitStrc.pTimerList link # head of the unit's D2TimerStrc chain; timers owned by the game timer pool, FreeAllTimersForUnit on unit free (Player.cpp:169)
-D2UnitStrc.pChangeNextUnit unit # change list next
-D2UnitStrc.pListNext own # unit hash table chain (SGAMEDATA.pUnitList)
-D2UnitStrc.ptRoomNext unit # room unit list next (UnitRoom.cpp:123-129)
-D2UnitStrc.pMsgFirst own # queued D2SUnitMsgStrc list: alloc SUnitMsg.cpp:640 / free SUnitMsg::UnitQueuePacketFree SUnit.cpp:2336
-D2UnitStrc.pMsgLast link # tail of the pMsgFirst list
+# == UNIT ==
+UNIT.pMemory infra # game pool manager
+when UNIT.pUnitData on eType 0->pUnitDataPlayer 1->pUnitDataMonster 2->pUnitDataObject 3->pUnitDataMissile 4->pUnitDataItem else=skip # warps (5) have no unit data; FreeServerUnit switch SUnit.cpp:2295
+UNIT.pDrlgAct backref # pGame->pAct[nAct] SUnit.cpp:1620/2100
+when UNIT.pPath on eType 0,1,3->pDynamicPath 2,4,5->pStaticPath else=skip # Units.cpp GetPrecisionX: dynamic unless OBJECT/ITEM/WARP; FreeServerUnit SUnit.cpp:2301-2332
+UNIT.pAnimSeq txt # Merc::GetSequenceTxt -> MonSeqMonsterTbls.pMonSeqTxt (row of pTxtMonSeq) Units.cpp:1239
+UNIT.pAnimData asset animdata # record of the loaded AnimData table (AnimTblsGet), AnimTbls.cpp:163; process-wide file data
+UNIT.pGfxInfo client # only set in D2Client (Wall2.cpp:211)
+UNIT.pGfxDataCopy client # only set in D2Client (CUnit.cpp:1168)
+UNIT.pStatsEx own # alloc StatsEx.cpp:1810 AllocStatListEx / free StatsEx.cpp:1787 FreeStatListMemory from Units::Free Units.cpp:434
+UNIT.pInventory own # alloc Inventory::CreatePlayerInventory Player.cpp:116 / free Inventory::FreeInventory Player.cpp:161, Monster.cpp:195; NPC (interact) monsters share the sunitproxy inventory (sunitproxy.cpp:1059-1064), live for the game
+when UNIT.uSideData on eType 0,1,2,3,4,5->pServerSide else=skip # every unit under SGAMEDATA is a server unit; pClientSide is only written by D2Client
+UNIT.pHoverText own # alloc Chat::Alloc ObjectsMode.cpp:2208, PlayerMsg.cpp:2301, AiTactics.cpp:486 / free Chat::Free Player.cpp:166, Monster.cpp:198, Objects.cpp:2183
+UNIT.pSkillsList own # alloc Skills::CreateSkillsList Player.cpp:118, Monster.cpp:613 / free Skills::FreeSkillList Units.cpp:435
+UNIT.pCombat own as D2CombatEntryStrc # D2CombatEntryStrc list head: alloc SUnitDmg.cpp:1624 / free FreeCombat SUnitDmg.cpp:1581 (Player.cpp:158, Monster.cpp:187)
+UNIT.pUnused0xCC data # never read or written in Source/: written as its bytes (null)
+UNIT.pServerCmd client # header: dwSrvTickCount(server) / pPacketList(client); only assigned as a pointer in D2Client CUnit.cpp:894
+UNIT.pTimerList link # head of the unit's D2TimerStrc chain; timers owned by the game timer pool, FreeAllTimersForUnit on unit free (Player.cpp:169)
+UNIT.pChangeNextUnit unit # change list next
+UNIT.pListNext own # unit hash table chain (SGAMEDATA.pUnitList)
+UNIT.ptRoomNext unit # room unit list next (UnitRoom.cpp:123-129)
+UNIT.pMsgFirst own # queued D2SUnitMsgStrc list: alloc SUnitMsg.cpp:640 / free SUnitMsg::UnitQueuePacketFree SUnit.cpp:2336
+UNIT.pMsgLast link # tail of the pMsgFirst list
 
 # == D2UnitDataUnion ==
 D2UnitDataUnion.pUnitDataPlayer own # alloc Units::AllocPlayerData Units.cpp:1940 / free Units::FreePlayerData Units.cpp:1985
@@ -214,7 +214,7 @@ D2SkillListStrc.pLight client # only SwapLightMap callers are D2Client
 D2ServerCmdStrc.aBuffers client # D2ServerCmdStrc only allocated by D2Client (CUnit.cpp:894)
 
 # == D2SUnitMsgStrc ==
-D2SUnitMsgStrc.pNext link # list owned through D2UnitStrc.pMsgFirst
+D2SUnitMsgStrc.pNext link # list owned through UNIT.pMsgFirst
 when D2SUnitMsgStrc.uArgs on nOpcode 0x23->s23 0x99->s99 0x9a->s9A 0x9e->s9E 0xa1->sA1 0xa3->sA3 0xa4->sA4 0xa5->sA5 0xab->sAB else=skip # writers SUnitMsg.cpp:659-828 allocate 8+member size only
 
 # == D2MonsterDataMinionList ==
@@ -284,7 +284,7 @@ D2ChangedStatArrayStrc.pChangedStatIds own_array len=wCount cap=wCapacity # real
 # == D2InventoryGridInfoStrc ==
 D2InventoryGridInfoStrc.pFirstItem unit # first item of grid page
 D2InventoryGridInfoStrc.pLastItem unit # last item of grid page
-D2InventoryGridInfoStrc.pGridCells own_array len=bWidth*bHeight of unit # D2UnitStrc ** cell array (bWidth*bHeight, Inventory.cpp:421)
+D2InventoryGridInfoStrc.pGridCells own_array len=bWidth*bHeight of unit # UNIT ** cell array (bWidth*bHeight, Inventory.cpp:421)
 
 # == D2InventoryToBeUpdatedStrc ==
 D2InventoryToBeUpdatedStrc.pNext link # list owned through D2InventoryStrc.pUpdates
@@ -610,7 +610,7 @@ SGAMEDATA.pMonsterRegion own first=1 limit=@D2Common::ITEMS::Items::sgptDataTabl
 SGAMEDATA.pObjectControl own # alloc ObjectsRgn.cpp:53 / free ObjectsRgn.cpp:138
 SGAMEDATA.pQuestControl own # alloc QUESTS.cpp:2131 / FreeQuestControl QUESTS.cpp:313
 SGAMEDATA.pUnitNodes own # alloc Targets.cpp:101 AddNodeToTable / free UnitFreeUnitNodes Targets.cpp:120-142, all 10 slots walked by Targets.cpp:212
-SGAMEDATA.pUnitList own # unit hash table (brief); chained by D2UnitStrc.pListNext
+SGAMEDATA.pUnitList own # unit hash table (brief); chained by UNIT.pListNext
 SGAMEDATA.pWarpTileList own # warp-tile unit chain head via pListNext: linked SUnit.cpp:288,357 / FreeServerUnit loop SUnit.cpp:2350-2357
 SGAMEDATA.pNpcControl own # alloc sunitproxy.cpp:621 / free sunitproxy.cpp:729
 SGAMEDATA.pArenaCtrl own # alloc Arena.cpp:52 / FreeArenaControl Arena.cpp:65

@@ -188,7 +188,7 @@ void __stdcall SendClosePacket() {
       return;
     }
 
-    D2UnitStrc* pPlayerUnit_lcl = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayerUnit_lcl = UNIT::Player::GetPlayerUnitUI();
     if (!pPlayerUnit_lcl) {
       return;
     }
@@ -345,7 +345,7 @@ void __stdcall PopulateList() {
 void __stdcall SetWaypointAreaToPlayerAct() {
     ROOM* pRoom;
     eD2LevelId eLevel;
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     if (pUnit) {
       eAct eActNo;
       pRoom = D2Common::Units::UnitGetRoom(pUnit);
@@ -518,7 +518,7 @@ void __stdcall SendOpenPacket() {
       return;
     }
 
-    D2UnitStrc* pPlayerUnit_lcl = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayerUnit_lcl = UNIT::Player::GetPlayerUnitUI();
     if (!pPlayerUnit_lcl) {
       return;
     }
@@ -544,7 +544,7 @@ void __fastcall Init(uint8_t * pPacket) {
     }
 
     GAME::Game::UIResetInputState();
-    D2UnitStrc* pUnit;
+    ::UNIT* pUnit;
     pUnit = UNIT::Player::GetPlayerUnitUI();
     if (pUnit) {
       eAct neAct;

@@ -121,7 +121,7 @@ TEST_CASE("quests: A2Q3 the record helpers write the steps and the lock-out") {
     ::SGAMEDATA * pGame = tPlayer.pGame;
     D2QuestDataStrc * pQuest = Quest(pGame, QUESTINT_TheTaintedSun);
     D2BitBufferStrc * pRecord = Record(tPlayer);
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
 
     // UpdateQuestRecord: >= 1 Step0x02; 2 adds Step0x03; 3 adds Step0x04.
     pQuest->nStateFlag = 0;
@@ -482,7 +482,7 @@ TEST_CASE("quests: A2Q3 the altar refuses a player with the amulet and drops it 
     D2QuestDataA2Q2Strc * pStaff = Quest(pGame, QUESTINT_TheHoradricStaff)->pQuestSpecificData.pA2Q2;
     D2BitBufferStrc * pRecord = Record(tPlayer);
     D2BitBufferStrc * pFlags = pGame->pQuestControl->pQuestFlags;
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     const std::vector<uint32_t> aBefore = D2GamePlayersTest::UnitGuids(pGame, UNIT_ITEM);
     constexpr uint32_t kGold = 0x20646c67;  // "gld "
 

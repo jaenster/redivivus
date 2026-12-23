@@ -18,7 +18,7 @@
 struct D2BitBufferStrc;
 struct D2QuestArgStrc;
 struct D2QuestDataStrc;
-struct D2UnitStrc;
+struct UNIT;
 
 namespace D2Game::Quests::QUESTS::A4Q4 {
 
@@ -36,14 +36,14 @@ namespace D2Game::Quests::QUESTS::A4Q4 {
 void __fastcall NpcActivateCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
 // StatusFilter — stub, always returns false. Q30 (internal "Spoke to Malachai") contributes no
 // entry to the in-game Quest Log status panel; its dialog is driven purely via the active-filter gossip path.
-bool __fastcall StatusFilter(struct D2QuestDataStrc * pQuestData, struct D2UnitStrc * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode);
+bool __fastcall StatusFilter(struct D2QuestDataStrc * pQuestData, struct UNIT * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode);
 // ActiveFilter — decides whether Tyrael (0x198) should currently offer the Q30 "Spoke to Malachai"
 // gossip option. Returns true (active/talkable) when EITHER:
 //  (a) Hell's Forge (Act4 Q3, id 0x1b) is NOT yet Completed/RewardAwaits/JustCompleted -> early pre-forge stage; OR
 //  (b) Terror's End (Act4 Q4 / Diablo, id 0x1a) is NOT yet JustCompleted AND NOT Completed -> Diablo not killed yet.
 // i.e. Tyrael keeps an active gossip line throughout Act 4 until Diablo is dead; once Diablo is slain AND forge
 // done, returns false (Q30 dialog no longer offered -> the Act4->Act5 move-on prompt takes over). Read-only.
-bool __fastcall ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct D2UnitStrc * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2UnitStrc * pUnitEx);
+bool __fastcall ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct UNIT * pUnit, struct D2BitBufferStrc * pBitBuffer, struct UNIT * pUnitEx);
 // InitData — registers this slot's quest-data vtable at game start. Zeros sStateFunctions (0x3c),
 // installs Q30_Callback_00 as state handler[0], points pNpcMessages at aNpcGossipData (Tyrael 0x198,
 // gossip string 0x29c, menu entry), marks bIsActive, clears state flags + per-quest union, and sets

@@ -17,7 +17,7 @@ namespace Modes = D2Game::PLAYER::PlayerModes;
 
 constexpr eD2BodyLoc kRightArm = (eD2BodyLoc)4;  // BODYLOC_RARM, the slot the check reads first
 
-D2UnitStrc * InHand(D2UnitStrc * pPlayer) {
+UNIT * InHand(UNIT * pPlayer) {
     return Inv::GetItemByGridOffset(InvOf(pPlayer), kRightArm);
 }
 
@@ -29,9 +29,9 @@ TEST_CASE("loop4 modes: an emptied javelin stack is replaced by the next stack o
     ENGINE_TEST_REQUIRE_DATA();
     Hero tHero(0, "l4jav");
     REQUIRE(tHero.pPlayer != nullptr);
-    D2UnitStrc * pHand = WearItem(tHero.pPlayer, "jav", kRightArm);
+    UNIT * pHand = WearItem(tHero.pPlayer, "jav", kRightArm);
     REQUIRE(pHand != nullptr);
-    D2UnitStrc * pSpare = GiveItem(tHero.pPlayer, "jav", 0, 0, true);
+    UNIT * pSpare = GiveItem(tHero.pPlayer, "jav", 0, 0, true);
     // EquipStoredItem checks the requirements (CheckEquipRequirements); a bare player has 0 in every
     // attribute.
     SetStat(tHero.pPlayer, UNITSTAT_strength, 100);
@@ -48,7 +48,7 @@ TEST_CASE("loop4 modes: an emptied javelin stack is replaced by the next stack o
     // Quantity 0: TakeItemFromBodyLoc, ITEMCMD_DELETE on it, and the spare stack equipped in its place.
     SetStat(pHand, UNITSTAT_quantity, 0);
     Modes::PlrModesCheckWeaponQuantityAndDurability(Town().pGame, tHero.pPlayer);
-    D2UnitStrc * pNow = InHand(tHero.pPlayer);
+    UNIT * pNow = InHand(tHero.pPlayer);
     REQUIRE(pNow != nullptr);
     CHECK(UnitGetId(pNow) == nSpare);
     CHECK(ModeOf(pNow) == eD2ItemAnimMode_ns::Equipment);
@@ -60,7 +60,7 @@ TEST_CASE("loop4 modes: an emptied magic javelin stack breaks instead of leaving
     ENGINE_TEST_REQUIRE_DATA();
     Hero tHero(0, "l4mjav");
     REQUIRE(tHero.pPlayer != nullptr);
-    D2UnitStrc * pHand = WearItem(tHero.pPlayer, "jav", kRightArm, QUALITY_MAGIC);
+    UNIT * pHand = WearItem(tHero.pPlayer, "jav", kRightArm, QUALITY_MAGIC);
     REQUIRE(pHand != nullptr);
     REQUIRE(CItems::CheckItemDataItemQualityIsMagicOrBetter(pHand));
     char szFile[] = "loop4_modes";

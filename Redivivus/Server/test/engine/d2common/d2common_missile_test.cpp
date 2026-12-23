@@ -123,8 +123,8 @@ int SpecialParam(int nParam, int nMissile, int nLevel) {
 
 // A skeleton (monstats row 0) and a fallen (row 19) six tiles east to aim at.
 struct Range {
-    D2UnitStrc * pShooter;
-    D2UnitStrc * pTarget;
+    UNIT * pShooter;
+    UNIT * pTarget;
 };
 
 Range MakeRange() {
@@ -134,7 +134,7 @@ Range MakeRange() {
     return t;
 }
 
-D2UnitStrc * FireAt(const Range & t, int nMissile, int nLevel) {
+UNIT * FireAt(const Range & t, int nMissile, int nLevel) {
     return D2cFire(t.pShooter, nMissile, nLevel, D2cX(t.pTarget), D2cY(t.pTarget));
 }
 
@@ -146,7 +146,7 @@ TEST_CASE("d2common: missile level, skill, frames and flags round trip and clamp
     Range t = MakeRange();
     REQUIRE(t.pShooter != nullptr);
     REQUIRE(t.pTarget != nullptr);
-    D2UnitStrc * pMissile = FireAt(t, kArrow, 3);
+    UNIT * pMissile = FireAt(t, kArrow, 3);
     REQUIRE(pMissile != nullptr);
     REQUIRE(pMissile->pUnitData.pUnitDataMissile != nullptr);
     D2UnitDataMissileStrc tSaved;
@@ -229,11 +229,11 @@ TEST_CASE("d2common: missile level, skill, frames and flags round trip and clamp
 TEST_CASE("d2common: missile getters answer defaults for other units and null") {
     D2C_REQUIRE_WORLD();
     D2cScope tScope;
-    D2UnitStrc * pMonster = D2cSpawnMonster(19, 0, 0);
+    UNIT * pMonster = D2cSpawnMonster(19, 0, 0);
     REQUIRE(pMonster != nullptr);
     void * pMonsterData = pMonster->pUnitData.pUnitDataMonster;
     const int16_t nAnimSpeed = pMonster->nAnimSpeed;
-    for (D2UnitStrc * p : {pMonster, (D2UnitStrc *)nullptr}) {
+    for (UNIT * p : {pMonster, (UNIT *)nullptr}) {
         CHECK(Mi::GetFlags(p) == 0);
         CHECK(Mi::GetLevel(p) == 0);
         CHECK(Mi::GetSkillId(p) == SKILL_Attack);
@@ -277,7 +277,7 @@ TEST_CASE("d2common: missile getters answer defaults for other units and null") 
     CHECK(pMonster->nAnimSpeed == nAnimSpeed);
 
     // A missile without its data: getters default, setters do nothing, damage is at level 0.
-    D2UnitStrc * pArrow = D2cFire(pMonster, kArrow, 4, D2cX(pMonster) + 6, D2cY(pMonster));
+    UNIT * pArrow = D2cFire(pMonster, kArrow, 4, D2cX(pMonster) + 6, D2cY(pMonster));
     REQUIRE(pArrow != nullptr);
     D2UnitDataMissileStrc * pData = pArrow->pUnitData.pUnitDataMissile;
     pArrow->pUnitData.pUnitDataMissile = nullptr;
@@ -313,7 +313,7 @@ TEST_CASE("d2common: a missile's owner and homing target are stored by type and 
     D2cScope tScope;
     Range t = MakeRange();
     REQUIRE(t.pTarget != nullptr);
-    D2UnitStrc * pMissile = FireAt(t, kArrow, 1);
+    UNIT * pMissile = FireAt(t, kArrow, 1);
     REQUIRE(pMissile != nullptr);
     D2UnitDataMissileStrc tSaved;
     memcpy(&tSaved, pMissile->pUnitData.pUnitDataMissile, sizeof(tSaved));
@@ -363,8 +363,8 @@ TEST_CASE("d2common: a missile's size and hit class come from missiles.txt") {
     D2cScope tScope;
     Range t = MakeRange();
     REQUIRE(t.pTarget != nullptr);
-    D2UnitStrc * pArrow = FireAt(t, kArrow, 1);
-    D2UnitStrc * pSparks = FireAt(t, kPoisonSparks, 1);
+    UNIT * pArrow = FireAt(t, kArrow, 1);
+    UNIT * pSparks = FireAt(t, kPoisonSparks, 1);
     REQUIRE(pArrow != nullptr);
     REQUIRE(pSparks != nullptr);
     // missiles.txt: arrow Size 1, HitClass 10; poisonsparks (39) Size 2, HitClass 6.
@@ -426,7 +426,7 @@ TEST_CASE("d2common: missile damage takes the row and level from the missile uni
     D2cScope tScope;
     Range t = MakeRange();
     REQUIRE(t.pTarget != nullptr);
-    D2UnitStrc * pFireball = FireAt(t, kShamanFireball, 9);
+    UNIT * pFireball = FireAt(t, kShamanFireball, 9);
     REQUIRE(pFireball != nullptr);
     REQUIRE(Mi::GetLevel(pFireball) == 9);
     // A negative row and a level <= 0 mean "the missile's own".
@@ -524,7 +524,7 @@ TEST_CASE("d2common: SetDamageStats writes the damage profile onto the missile's
     D2cScope tScope;
     Range t = MakeRange();
     REQUIRE(t.pTarget != nullptr);
-    D2UnitStrc * pMissile = FireAt(t, kArrow, 1);
+    UNIT * pMissile = FireAt(t, kArrow, 1);
     REQUIRE(pMissile != nullptr);
     const int32_t nFlags = Mi::GetFlags(pMissile);
     D2MissileDamageDataStrc tData;
@@ -570,7 +570,7 @@ TEST_CASE("d2common: EvaluateMissileFormula adds the owner's mastery to ApplyMas
     D2cScope tScope;
     Range t = MakeRange();
     REQUIRE(t.pTarget != nullptr);
-    D2UnitStrc * pMissile = FireAt(t, kGroundFireMastery, 1);
+    UNIT * pMissile = FireAt(t, kGroundFireMastery, 1);
     REQUIRE(pMissile != nullptr);
     D2MissilesTxt * p = Txt(kGroundFireMastery);
     // missiles.txt groundfiremedium (681): ApplyMastery, no skill, EType fire, EMin 10, EMax 14, HitShift 3.
@@ -647,9 +647,9 @@ TEST_CASE("d2common: EvaluateMissileFormula gives a SrcDamage missile its monste
     // A skeleton, and a rogue hireling (monstats 271, merc type 1) whose dexterity is its damage percent.
     for (int nClass : {0, 271}) {
         CAPTURE(nClass);
-        D2UnitStrc * pOwner = D2cSpawnMonster(nClass, 0, 0);
+        UNIT * pOwner = D2cSpawnMonster(nClass, 0, 0);
         REQUIRE(pOwner != nullptr);
-        D2UnitStrc * pArrow = D2cFire(pOwner, kArrow, 1, D2cX(pOwner) + 6, D2cY(pOwner));
+        UNIT * pArrow = D2cFire(pOwner, kArrow, 1, D2cX(pOwner) + 6, D2cY(pOwner));
         REQUIRE(pArrow != nullptr);
         D2MissileDamageDataStrc tData;
         Mi::EvaluateMissileFormula(&tData, pOwner, nullptr, pArrow, 1);

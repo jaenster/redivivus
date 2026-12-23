@@ -116,7 +116,7 @@ void __fastcall DrawDrawRoomUnits(ROOM * pRoom) {
     uint32_t nRoomCount;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nRoomCount);
     for (uint32_t i = 0; i < nRoomCount; i++) {
-      for (D2UnitStrc* pUnit = pRoom->pUnitList; pUnit; pUnit = pUnit->ptRoomNext) {
+      for (::UNIT* pUnit = pRoom->pUnitList; pUnit; pUnit = pUnit->ptRoomNext) {
         const int nX = D2Common::Units::GetScreenX(pUnit) - MouseXOffset;
         const int nY = D2Common::Units::GetScreenY(pUnit) - MouseYOffset;
         D2gfx::D2GFX::DrawSolidRectEx(nX, nY, nX + 4, nY + 4, 0xff, DRAW_SOLID);
@@ -143,7 +143,7 @@ void __fastcall DebugDrawRoomBoundsRect(int32_t nX, int32_t nY, BYTE bColor) {
     D2gfx::D2GFX::DrawRect(&rect, bColor);
 }
 
-void __stdcall DebugDrawUnitShadowBounds(D2UnitStrc * pUnit) {
+void __stdcall DebugDrawUnitShadowBounds(::UNIT * pUnit) {
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     D2LvlWarpTxt* pLvlWarpTxt = D2Common::DUNGEON::Dungeon::GetLvlWarpTxtForWarpUnit(pRoom, pUnit);
     if (!pLvlWarpTxt) {
@@ -185,7 +185,7 @@ void __stdcall DebugDrawWarpUnitBounds() {
     uint32_t i;
     ROOM** ppAdjacentRooms;
     uint32_t nRoomCount;
-    D2UnitStrc* pUnit;
+    ::UNIT* pUnit;
     ROOM* pRoom = UNIT::CUnit::GetCurrentRoom();
     if (!pRoom) {
       return;
@@ -215,7 +215,7 @@ void __stdcall DrawUpdateMouseWorldOffsets() {
       gnMouseWorldXBorder = 0;
     }
 
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     int32_t nTargetX = D2Common::Units::GetScreenX(pUnit);
     int32_t nTargetY = D2Common::Units::GetScreenY(pUnit);
     MouseXOffset = nTargetX - ui::ScreenSizeX / 2;
@@ -350,7 +350,7 @@ void __stdcall DebugDrawLogicalRoomOverlay() {
       return;
     }
 
-    D2UnitStrc* pUnit = UNIT::Player::UnitGetControlUnit();
+    ::UNIT* pUnit = UNIT::Player::UnitGetControlUnit();
     eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nX = pUnit->pPath.pStaticPath->nPosX;

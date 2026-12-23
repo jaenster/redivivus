@@ -205,7 +205,7 @@ struct GridSnapshot {
 
 // A zombie spawned at (nX, nY), freed with the case.
 struct Monster {
-    D2UnitStrc * pUnit;
+    UNIT * pUnit;
     Monster(ROOM * pRoom, int nX, int nY) {
         pUnit = D2Game::Monsters::Spawn::SpawnMonster(GetWorld()->pGame, pRoom, kZombie1, nX, nY, 1);
     }
@@ -220,7 +220,7 @@ struct Monster {
 };
 
 // Is (nX, nY) blocked for pUnit's path, its own collision taken out first?
-bool BlockedForSelf(D2UnitStrc * pUnit, int nX, int nY) {
+bool BlockedForSelf(UNIT * pUnit, int nX, int nY) {
     D2DynamicPathStrc * p = pUnit->pPath.pDynamicPath;
     Dyn::RemoveUnitCollision(pUnit, 0);
     ROOM * pRoom = Col::DungeonFindRoomGame(p->pRoom, nX, nY);
@@ -337,8 +337,8 @@ int WalkPath(Monster & m, int * pBadSteps, int * pBlocked, int * pOutside) {
     return -1;
 }
 
-bool InUnitList(ROOM * pRoom, D2UnitStrc * pUnit) {
-    for (D2UnitStrc * p = pRoom->pUnitList; p; p = p->ptRoomNext) {
+bool InUnitList(ROOM * pRoom, UNIT * pUnit) {
+    for (UNIT * p = pRoom->pUnitList; p; p = p->ptRoomNext) {
         if (p == pUnit) {
             return true;
         }

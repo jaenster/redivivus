@@ -24,7 +24,7 @@ namespace {
 // damage itself.
 // A light hit (total 1) skips the hit recovery instead: GetHitCalculation sets AI state 0x13, which
 // the next mode change turns into 3 (MonsterMode SetAiState).
-void Strike(Field & f, D2UnitStrc * pMon, bool bHeavy) {
+void Strike(Field & f, UNIT * pMon, bool bHeavy) {
     D2DamageStrc t;
     memset(&t, 0, sizeof(t));
     t.wResultFlags = 1 | 4;
@@ -34,7 +34,7 @@ void Strike(Field & f, D2UnitStrc * pMon, bool bHeavy) {
     D2Game::UNIT::SUnitDmg::GetHitCalculation(f.Game(), f.Player(), pMon, &t);
 }
 
-void Wound(D2UnitStrc * pMon, int nPercent) {
+void Wound(UNIT * pMon, int nPercent) {
     const int nMax = Stat(pMon, UNITSTAT_maxhp);
     if (nMax <= 0) {
         return;
@@ -71,7 +71,7 @@ TEST_CASE("ai2 struck: a struck monster goes into GetHit and its think keeps it 
             UnitScope tScope;
             Field f(1, "ai2hit");
             REQUIRE(f.Ok());
-            D2UnitStrc * pMon = f.Spawn(k.nClass, 4, 0, 0x2e00 + (uint32_t)(k.nClass * 4 + nLife));
+            UNIT * pMon = f.Spawn(k.nClass, 4, 0, 0x2e00 + (uint32_t)(k.nClass * 4 + nLife));
             if (!pMon) {
                 continue;
             }
@@ -79,7 +79,7 @@ TEST_CASE("ai2 struck: a struck monster goes into GetHit and its think keeps it 
             int nGetHit = 0;
             int nStruck = 0;
             for (int i = 0; i < 240; i++) {
-                D2UnitStrc * p = FindMonster(nGuid);
+                UNIT * p = FindMonster(nGuid);
                 if (!p) {
                     break;
                 }
@@ -126,9 +126,9 @@ TEST_CASE("ai2 struck: a regurgitator goes for a corpse within its reach") {
     REQUIRE(f.Ok());
     // A zombie corpse (monstats.txt 5, zombie1; FindCorpseForRaising takes only monstats2 "soft" bodies) beside
     // the regurgitator (307), whose search radius is aip6 = 25.
-    D2UnitStrc * pReg = f.Spawn(307, 6, 0, 0x2e40);
+    UNIT * pReg = f.Spawn(307, 6, 0, 0x2e40);
     REQUIRE(pReg != nullptr);
-    D2UnitStrc * pVictim = f.Spawn(5, 9, 2, 0x2e41);
+    UNIT * pVictim = f.Spawn(5, 9, 2, 0x2e41);
     REQUIRE(pVictim != nullptr);
     const uint32_t nVictim = pVictim->dwId;
     const uint32_t nReg = pReg->dwId;
@@ -140,7 +140,7 @@ TEST_CASE("ai2 struck: a regurgitator goes for a corpse within its reach") {
     bool bWentForCorpse = false;
     for (int i = 0; i < 400; i++) {
         f.Run(1);
-        D2UnitStrc * p = FindMonster(nReg);
+        UNIT * p = FindMonster(nReg);
         REQUIRE(p != nullptr);
         CHECK((V(pAi->nArgs[0]) >= 0 && V(pAi->nArgs[0]) <= 5));
         if (pAi->nArgs[0] >= 2 && pAi->nArgs[0] <= 4) {

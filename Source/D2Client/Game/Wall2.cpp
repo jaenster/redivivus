@@ -205,7 +205,7 @@ static int UNIT_CenterYCoordsDiv5 = 0; D2_STATIC_GUARD(UNIT_CenterYCoordsDiv5, "
 namespace D2Client::GAME::Wall2 {
 
 // 1.14d mac: 00126df8
-void __fastcall InitUnitGfx(D2UnitStrc * pUnit) {
+void __fastcall InitUnitGfx(::UNIT * pUnit) {
     int32_t nLine;
     D2GfxInfoStrc* pGfxInfo = Engine::Gfx::AllocGfxInfo();
     pUnit->pGfxInfo = pGfxInfo;
@@ -236,7 +236,7 @@ void __fastcall InitUnitGfx(D2UnitStrc * pUnit) {
 }
 
 // Debug visualisation: draws a screen-space diamond (4 lines, colour 0xFF blue) centred on pUnit's last-click screen coordinates, then renders a small solid rectangle at the unit's current world target position. Converts map coordinates to screen via CoordsMapToScreen and adjusts by world offsets. Halts with an internal error if pUnit is null.
-void __fastcall DrawDebugUnitDiamond(D2UnitStrc * pUnit) {
+void __fastcall DrawDebugUnitDiamond(::UNIT * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x61);
       exit(-1);
@@ -255,8 +255,8 @@ void __fastcall DrawDebugUnitDiamond(D2UnitStrc * pUnit) {
 }
 
 // Client-side LOS check for world rendering. pOtherUnit arrives in ESI: its only caller, DrawWorldUnit at 004dc7b0, takes the unit in ECX and moves it to ESI at 004dc7c0, so Ghidra modelled it as a local and the reconstruction read it uninitialised.
-static uint32_t __stdcall DrawWorldIsUnitInLineOfSight(D2UnitStrc * pOtherUnit) {
-    D2UnitStrc* pUnit;
+static uint32_t __stdcall DrawWorldIsUnitInLineOfSight(::UNIT * pOtherUnit) {
+    ::UNIT* pUnit;
     eD2LevelId eLevel;
     int32_t nLOSDraw;
     BOOL bIsBlocked;
@@ -313,7 +313,7 @@ static uint32_t __stdcall DrawWorldIsUnitInLineOfSight(D2UnitStrc * pOtherUnit) 
 }
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_18(D2UnitStrc * p) {
+static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_18(::UNIT * p) {
     if (!p) {
         return 0;
     }
@@ -322,7 +322,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_18(D2UnitStrc * p
 
 // Client-side world-render entry for a single unit. Performs visibility culling first: skips drawing if the no-draw flag is set, a dead player whose body has no playerbody state, or a player/merc with attached/invis state; honors perspective bounds and a line-of-sight check. Computes screen X/Y (perspective-scaled with world offsets, or target X/Y otherwise) then dispatches by unit type to the gfx draw routine DrawWorldUnit1: players run the whip/leap skill-trail pre/post hooks; monsters pass an IsMonsterGhostly palette-shift flag and run charge-trail hooks; missiles apply the MissilesTxt x/y/z offsets. On a successful draw sets UNITFLAG_AUTOMAP on the unit. Restores the default perspective factor on exit when perspective was active.
 // 1.14d mac: 00126ea2
-void __fastcall DrawWorldUnit(D2UnitStrc * pUnit, uint32_t nGamma, uint32_t bForce) {
+void __fastcall DrawWorldUnit(::UNIT * pUnit, uint32_t nGamma, uint32_t bForce) {
     int nY;
     int nScaledY;
     int nX;
@@ -484,7 +484,7 @@ void __fastcall UpdateAmbientMusic(uint32_t nTickCount) {
         gbPendingSoundSequencePlay = 0;
       }
       if (gbPendingDelayedSoundPlay && Game::GnRecordingIndex() >= gnDelayedSoundPlayIndex) {
-        D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+        ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
         if (!UNIT::CUnit::IsActive(pPlayer)) {
           D2Client::Sound::SoundPlaySound(geDelayedSoundId, pPlayer, 0, 0, 0);
         }
@@ -658,7 +658,7 @@ BOOL WALL2_IsInDrawGrid_Extern(int nX, int nY, D2Wall2DrawListStrc * pDrawList) 
 }
 
 // Inserts a unit draw entry into the "draw below wall" linked list of a draw-list buffer. Allocates the next entry slot (capped at 3000), stores unit type 0, records the unit pointer, and resolves the unit's world X/Y position (in sub-tile units *8) from its dynamic path or static coordinates. Appends the entry to the tail of pWall2Cell->pUnitBelowList (+0x18). Does not touch the pass mask.
-static void sInsertUnitDrawBelow(D2Wall2DrawListStrc * pDrawList, D2UnitStrc * pUnit, D2Wall2CellStrc * pWall2Cell) {
+static void sInsertUnitDrawBelow(D2Wall2DrawListStrc * pDrawList, ::UNIT * pUnit, D2Wall2CellStrc * pWall2Cell) {
     int nUnitPos;
     uint32_t nEntryIdx = pDrawList->nWall2EntryCount;
     pDrawList->nWall2EntryCount = nEntryIdx + 1;
@@ -977,7 +977,7 @@ static void __stdcall sAddShadowPassTile(D2Wall2CellStrc * pWall2Cell, ROOM * pR
 
 // Inserts a unit draw entry (type 0) into the cell's shadow-pass list. Mirrors sInsertUnitDrawBelow but appends to pWall2Cell->pShadowPassList (+0x10) and sets pass-mask bit 3 (pDrawList->dwWall2PassMask). Resolves unit world position from its dynamic path (or its static path for object, item and tile units - types 2, 4, 5) and appends to the list tail.
 // 1.14d mac: 0007ecc3
-static void __stdcall sInsertUnitDraw(D2Wall2DrawListStrc * pDrawList, D2Wall2CellStrc * pWall2Cell, D2UnitStrc * pUnit) {
+static void __stdcall sInsertUnitDraw(D2Wall2DrawListStrc * pDrawList, D2Wall2CellStrc * pWall2Cell, ::UNIT * pUnit) {
     int nUnitPos;
     D2Wall2DrawEntryStrc* pTail;
     uint32_t nEntryIdx = pDrawList->nWall2EntryCount;
@@ -1023,7 +1023,7 @@ static void __stdcall sInsertUnitDraw(D2Wall2DrawListStrc * pDrawList, D2Wall2Ce
 }
 
 // Inserts a unit shadow draw entry (type 2) into the draw list. Structurally identical to sInsertUnitDraw but marks the entry with kind=2 (shadow). Sets pass-mask bit 3 (pDrawList->dwWall2PassMask), resolves unit world X/Y from its path, and appends to pWall2Cell->pShadowPassList (+0x10).
-static void __stdcall sInsertUnitShadowDraw(D2Wall2DrawListStrc * pDrawList, D2Wall2CellStrc * pWall2Cell, D2UnitStrc * pUnit) {
+static void __stdcall sInsertUnitShadowDraw(D2Wall2DrawListStrc * pDrawList, D2Wall2CellStrc * pWall2Cell, ::UNIT * pUnit) {
     D2Wall2DrawEntryStrc* pTail;
     int nUnitPos;
     uint32_t nEntryIdx = pDrawList->nWall2EntryCount;
@@ -1071,7 +1071,7 @@ static void __stdcall sInsertUnitShadowDraw(D2Wall2DrawListStrc * pDrawList, D2W
 }
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_20(D2UnitStrc * p) {
+static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_20(::UNIT * p) {
     if (!p) {
         return 0;
     }
@@ -1079,7 +1079,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_20(D2UnitStrc * p) 
 }
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_7(D2UnitStrc * p) {
+static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_7(::UNIT * p) {
     if (!p) {
         return 0;
     }
@@ -1188,7 +1188,7 @@ BOOL __stdcall CollectRoomTilesAndUnits(ROOM * pRoom, D2Wall2DrawContextStrc * p
       return 1;
     }
 
-    for (D2UnitStrc* pUnit = D2Common::DUNGEON::Dungeon::DrlgRoomGetFirstUnitInRoom(pRoom); pUnit; pUnit = pUnit->ptRoomNext) {
+    for (::UNIT* pUnit = D2Common::DUNGEON::Dungeon::DrlgRoomGetFirstUnitInRoom(pRoom); pUnit; pUnit = pUnit->ptRoomNext) {
       int nIsoX = D2Common::Units::GetScreenX(pUnit);
       int nIsoY = D2Common::Units::GetScreenY(pUnit);
       D2Common::Drlg::Transform::OrthToIsoCoordsDiv160(nIsoX, nIsoY, &nIsoX, &nIsoY);
@@ -1258,7 +1258,7 @@ void __fastcall BuildSceneDrawList(D2GameViewStrc * pGameView, uint32_t nTickCou
       }
     }
 
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (!pPlayer) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x351);
       exit(-1);

@@ -15,10 +15,10 @@ namespace d2game_items2_conflict {
 namespace IMode = D2Game::ITEMS::ItemMode;
 
 struct Items {
-    D2UnitStrc * p[16] = {};
+    UNIT * p[16] = {};
     int n = 0;
-    D2UnitStrc * Make(const char * szCode) {
-        D2UnitStrc * pItem = NewItem(szCode);
+    UNIT * Make(const char * szCode) {
+        UNIT * pItem = NewItem(szCode);
         p[n++] = pItem;
         return pItem;
     }
@@ -32,9 +32,9 @@ struct Items {
 };
 
 // ResolveEquipConflict with the item going to eLoc beside the item in the other slot.
-uint32_t Allowed(D2UnitStrc * pWielder, D2UnitStrc * pItem, D2UnitStrc * pOther, eD2BodyLocDWORD eLoc = BODYLOC_R_ARM) {
-    D2UnitStrc * pConflict1 = nullptr;
-    D2UnitStrc * pConflict2 = pOther;
+uint32_t Allowed(UNIT * pWielder, UNIT * pItem, UNIT * pOther, eD2BodyLocDWORD eLoc = BODYLOC_R_ARM) {
+    UNIT * pConflict1 = nullptr;
+    UNIT * pConflict2 = pOther;
     eD2BodyLocDWORD e = eLoc;
     return IMode::ResolveEquipConflict(pWielder, pItem, &pConflict1, &pConflict2, &e);
 }
@@ -59,8 +59,8 @@ TEST_CASE("d2game items2: ResolveEquipConflict refuses bad input and takes an em
     Hero tAmazon(0, "conflict0");
     REQUIRE(tAmazon.pPlayer != nullptr);
     Items t;
-    D2UnitStrc * pAxe = t.Make("hax");
-    D2UnitStrc * pShield = t.Make("buc");
+    UNIT * pAxe = t.Make("hax");
+    UNIT * pShield = t.Make("buc");
     REQUIRE(pAxe != nullptr);
     REQUIRE(pShield != nullptr);
     CHECK(Allowed(nullptr, pAxe, pShield) == 0);
@@ -71,15 +71,15 @@ TEST_CASE("d2game items2: ResolveEquipConflict refuses bad input and takes an em
     CHECK(Allowed(tAmazon.pPlayer, pAxe, nullptr) == 1);
     // Both taken: 0.
     {
-        D2UnitStrc * p1 = pShield;
-        D2UnitStrc * p2 = pShield;
+        UNIT * p1 = pShield;
+        UNIT * p2 = pShield;
         eD2BodyLocDWORD e = BODYLOC_R_ARM;
         CHECK(IMode::ResolveEquipConflict(tAmazon.pPlayer, pAxe, &p1, &p2, &e) == 0);
     }
     // Only the first slot taken: the two swap and the body location becomes the other hand.
     {
-        D2UnitStrc * p1 = pShield;
-        D2UnitStrc * p2 = nullptr;
+        UNIT * p1 = pShield;
+        UNIT * p2 = nullptr;
         eD2BodyLocDWORD e = BODYLOC_R_ARM;
         CHECK(IMode::ResolveEquipConflict(tAmazon.pPlayer, pAxe, &p1, &p2, &e) == 1);
         CHECK(p1 == nullptr);
@@ -87,14 +87,14 @@ TEST_CASE("d2game items2: ResolveEquipConflict refuses bad input and takes an em
         CHECK(e == BODYLOC_L_ARM);
     }
     // Off the arms (a ring beside a ring) only the swap counts: allowed.
-    D2UnitStrc * pRing1 = t.Make("rin");
-    D2UnitStrc * pRing2 = t.Make("rin");
+    UNIT * pRing1 = t.Make("rin");
+    UNIT * pRing2 = t.Make("rin");
     REQUIRE(pRing1 != nullptr);
     REQUIRE(pRing2 != nullptr);
     CHECK(Allowed(tAmazon.pPlayer, pRing1, pRing2, BODYLOC_R_RING) == 1);
     {
-        D2UnitStrc * p1 = pRing2;
-        D2UnitStrc * p2 = nullptr;
+        UNIT * p1 = pRing2;
+        UNIT * p2 = nullptr;
         eD2BodyLocDWORD e = BODYLOC_R_RING;
         CHECK(IMode::ResolveEquipConflict(tAmazon.pPlayer, pRing1, &p1, &p2, &e) == 1);
         CHECK(e == BODYLOC_L_RING);
@@ -106,12 +106,12 @@ TEST_CASE("d2game items2: ResolveEquipConflict pairs bows with their own ammunit
     Hero tAmazon(0, "conflict1");
     REQUIRE(tAmazon.pPlayer != nullptr);
     Items t;
-    D2UnitStrc * pBow = t.Make("sbw");
-    D2UnitStrc * pArrows = t.Make("aqv");
-    D2UnitStrc * pXbow = t.Make("lxb");
-    D2UnitStrc * pBolts = t.Make("cqv");
-    D2UnitStrc * pShield = t.Make("buc");
-    D2UnitStrc * pAxe = t.Make("hax");
+    UNIT * pBow = t.Make("sbw");
+    UNIT * pArrows = t.Make("aqv");
+    UNIT * pXbow = t.Make("lxb");
+    UNIT * pBolts = t.Make("cqv");
+    UNIT * pShield = t.Make("buc");
+    UNIT * pAxe = t.Make("hax");
     for (int i = 0; i < t.n; i++) {
         REQUIRE(t.p[i] != nullptr);
     }
@@ -142,14 +142,14 @@ TEST_CASE("d2game items2: ResolveEquipConflict lets only a Barbarian or a clawed
     REQUIRE(tBarbarian.pPlayer != nullptr);
     REQUIRE(tAssassin.pPlayer != nullptr);
     Items t;
-    D2UnitStrc * pAxe = t.Make("hax");
-    D2UnitStrc * pAxe2 = t.Make("hax");
-    D2UnitStrc * pShield = t.Make("buc");
-    D2UnitStrc * pShield2 = t.Make("buc");
-    D2UnitStrc * pClaw = t.Make("ktr");
-    D2UnitStrc * pClaw2 = t.Make("ktr");
-    D2UnitStrc * pTwoHandSword = t.Make("2hs");
-    D2UnitStrc * pGiantAxe = t.Make("gix");
+    UNIT * pAxe = t.Make("hax");
+    UNIT * pAxe2 = t.Make("hax");
+    UNIT * pShield = t.Make("buc");
+    UNIT * pShield2 = t.Make("buc");
+    UNIT * pClaw = t.Make("ktr");
+    UNIT * pClaw2 = t.Make("ktr");
+    UNIT * pTwoHandSword = t.Make("2hs");
+    UNIT * pGiantAxe = t.Make("gix");
     for (int i = 0; i < t.n; i++) {
         REQUIRE(t.p[i] != nullptr);
     }

@@ -17,9 +17,9 @@ using namespace d2game_units;
 
 namespace units_inactive_item {
 
-std::vector<D2UnitStrc *> ItemsInRoom(ROOM * pRoom, int nClass) {
-    std::vector<D2UnitStrc *> t;
-    for (D2UnitStrc * p = pRoom->pUnitList; p; p = p->ptRoomNext) {
+std::vector<UNIT *> ItemsInRoom(ROOM * pRoom, int nClass) {
+    std::vector<UNIT *> t;
+    for (UNIT * p = pRoom->pUnitList; p; p = p->ptRoomNext) {
         if ((int)p->eType == UNIT_ITEM && p->nClassId == nClass) {
             t.push_back(p);
         }
@@ -45,7 +45,7 @@ TEST_CASE("units: a ground item saved with its room comes back with its class, q
     memcpy(&nTag, "lsd", 3);
     const int32_t nClass = D2Common::DATATBLS::ItemTbls::ItemsConvertItemCodeToItemClassId(nTag);
     REQUIRE(nClass >= 0);
-    D2UnitStrc * pItem = D2Game::ITEMS::Items::Drop::CreateFromTemplate(nullptr, nClass, pWorld->pGame, 0, QUALITY_SUPERIOR, FALSE, FALSE, 20, 1, 0x2468, 0x1357);
+    UNIT * pItem = D2Game::ITEMS::Items::Drop::CreateFromTemplate(nullptr, nClass, pWorld->pGame, 0, QUALITY_SUPERIOR, FALSE, FALSE, 20, 1, 0x2468, 0x1357);
     REQUIRE(pItem != nullptr);
     const uint16_t wVersion = pItem->pUnitData.pUnitDataItem->wItemVersion;
     D2Game::ITEMS::Items::Drop::DropItem(pWorld->pGame, nullptr, pItem, pWorld->pRoom, pWorld->nX + 2, pWorld->nY + 2);
@@ -62,10 +62,10 @@ TEST_CASE("units: a ground item saved with its room comes back with its class, q
     CHECK(ItemsInRoom(pRoom, nClass).size() == nBefore - 1);
 
     D2Game::UNIT::SUnitInactive::RoomInit(pWorld->pGame, pRoom);
-    std::vector<D2UnitStrc *> tAfter = ItemsInRoom(pRoom, nClass);
+    std::vector<UNIT *> tAfter = ItemsInRoom(pRoom, nClass);
     REQUIRE(tAfter.size() == nBefore);
-    D2UnitStrc * pBack = nullptr;
-    for (D2UnitStrc * p : tAfter) {
+    UNIT * pBack = nullptr;
+    for (UNIT * p : tAfter) {
         if ((uint32_t)p->nInitSeed == nSeed && p->pUnitData.pUnitDataItem->nItemLevel == nLevel &&
             D2Common::ITEMS::Items::GetItemQuality(p) == QUALITY_SUPERIOR) {
             pBack = p;

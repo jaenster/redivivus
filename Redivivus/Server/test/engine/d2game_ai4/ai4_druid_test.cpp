@@ -24,7 +24,7 @@ constexpr int kCycleOfLife = 426;
 constexpr int kVine = 427;
 constexpr int kFallen = 19;
 
-void Own(Field & f, D2UnitStrc * pPet) {
+void Own(Field & f, UNIT * pPet) {
     EngineTest::SetMonsterOwner(f.Game(), pPet, f.Player());
 }
 
@@ -46,7 +46,7 @@ TEST_CASE("ai4 druid: an ownerless wolf teleports to the player it last served, 
     const Row aRows[] = {{kSpiritWolf, 1, &AI::ThinkDruidWolfSpiritWolf}, {kFenris, 2, &AI::ThinkDruidWolfFenris}};
     for (const Row & r : aRows) {
         CAPTURE(r.nClass);
-        D2UnitStrc * pWolf = f.Spawn(r.nClass, 6, 2, 0x4601);
+        UNIT * pWolf = f.Spawn(r.nClass, 6, 2, 0x4601);
         REQUIRE(pWolf != nullptr);
         REQUIRE(D2Game::Ai::AiGeneral::GetOwnerUnit(pWolf) == nullptr);
         D2AiGeneralStrc * pAi = AiOf(pWolf);
@@ -76,7 +76,7 @@ TEST_CASE("ai4 druid: an owned wolf takes its owner's GUID into nArgs[2]") {
     for (int nClass : {kSpiritWolf, kFenris}) {
         CAPTURE(nClass);
         ThinkFn pfn = nClass == kSpiritWolf ? &AI::ThinkDruidWolfSpiritWolf : &AI::ThinkDruidWolfFenris;
-        D2UnitStrc * pWolf = f.Spawn(nClass, 3, 1, 0x4602);
+        UNIT * pWolf = f.Spawn(nClass, 3, 1, 0x4602);
         REQUIRE(pWolf != nullptr);
         Own(f, pWolf);
         AiOf(pWolf)->nArgs[2] = 0;
@@ -92,12 +92,12 @@ TEST_CASE("ai4 druid: the dire wolf rages on a corpse at its side and runs to on
     Field f(5, "ai4dru3");
     REQUIRE(f.Ok());
     ::SGAMEDATA * pGame = f.Game();
-    D2UnitStrc * pCorpse = Corpse(f, kFallen, 4, 0, 0x4604);
+    UNIT * pCorpse = Corpse(f, kFallen, 4, 0, 0x4604);
     REQUIRE(pCorpse != nullptr);
     // Beside the corpse, within 6 of the owner (PetEvaluateMovementPriority then declines to move a
     // pet with nParam2 1), no living hostile about: with no target the corpse branch runs (fenris
     // rage, Skill1 in Sk1mode A1, on a corpse in melee range; nArgs[0] 0).
-    D2UnitStrc * pWolf = SpawnRing(f, kFenris, pCorpse, 1, 0x4605);
+    UNIT * pWolf = SpawnRing(f, kFenris, pCorpse, 1, 0x4605);
     REQUIRE(pWolf != nullptr);
     Own(f, pWolf);
     REQUIRE_FALSE(D2Common::DATATBLS::ItemStats::StatsGetState(pWolf, STATE_fenris_rage));
@@ -109,10 +109,10 @@ TEST_CASE("ai4 druid: the dire wolf rages on a corpse at its side and runs to on
     f.Free(pWolf);
     // The rage used that corpse up. Out of reach of a fresh one and not in melee reach of a target:
     // CommandRunToUnitDirect to it, nArgs[0] 1 and nArgs[1] the corpse's GUID.
-    D2UnitStrc * pCorpse2 = Corpse(f, kFallen, -3, 2, 0x461a);
+    UNIT * pCorpse2 = Corpse(f, kFallen, -3, 2, 0x461a);
     REQUIRE(pCorpse2 != nullptr);
     // IsInMeleeRange counts the corpse's size: 4 subtiles is still in reach, 7 is not.
-    D2UnitStrc * pFar = SpawnRing(f, kFenris, pCorpse2, 7, 0x4606);
+    UNIT * pFar = SpawnRing(f, kFenris, pCorpse2, 7, 0x4606);
     if (!pFar) {
         pFar = SpawnRing(f, kFenris, pCorpse2, 6, 0x4606);
     }
@@ -139,10 +139,10 @@ TEST_CASE("ai4 druid: the wolves attack a hostile in reach and run at one their 
     for (int nClass : {kSpiritWolf, kFenris}) {
         CAPTURE(nClass);
         ThinkFn pfn = nClass == kSpiritWolf ? &AI::ThinkDruidWolfSpiritWolf : &AI::ThinkDruidWolfFenris;
-        D2UnitStrc * pFoe = f.Spawn(kFallen, 5, 3, 0x4609);
+        UNIT * pFoe = f.Spawn(kFallen, 5, 3, 0x4609);
         REQUIRE(pFoe != nullptr);
         MakeSturdy(pFoe);
-        D2UnitStrc * pWolf = SpawnRing(f, nClass, pFoe, 1, 0x460a);
+        UNIT * pWolf = SpawnRing(f, nClass, pFoe, 1, 0x460a);
         REQUIRE(pWolf != nullptr);
         Own(f, pWolf);
         // FindTargetInRange finds the fallen in melee reach (bEngaged): Attack1 and the think in aip1.
@@ -170,9 +170,9 @@ TEST_CASE("ai4 druid: the vines heal a hurt owner from a corpse in reach, on the
     for (int nClass : {kCycleOfLife, kVine}) {
         CAPTURE(nClass);
         // The cycler skills use a corpse up: one each.
-        D2UnitStrc * pCorpse = Corpse(f, kFallen, nClass == kVine ? -4 : 4, 1, 0x4611);
+        UNIT * pCorpse = Corpse(f, kFallen, nClass == kVine ? -4 : 4, 1, 0x4611);
         REQUIRE(pCorpse != nullptr);
-        D2UnitStrc * pVine = SpawnRing(f, nClass, pCorpse, 1, 0x4612);
+        UNIT * pVine = SpawnRing(f, nClass, pCorpse, 1, 0x4612);
         REQUIRE(pVine != nullptr);
         D2AiGeneralStrc * pAi = AiOf(pVine);
         // No owner: the think returns at once and leaves the timer it had.
@@ -216,14 +216,14 @@ TEST_CASE("ai4 druid: the raven dies with no attacks left and strikes an engaged
     Field f(5, "ai4dru8");
     REQUIRE(f.Ok());
     ::SGAMEDATA * pGame = f.Game();
-    D2UnitStrc * pRaven = f.Spawn(kRaven, 3, 0, 0x4613);
+    UNIT * pRaven = f.Spawn(kRaven, 3, 0, 0x4613);
     REQUIRE(pRaven != nullptr);
     D2AiGeneralStrc * pAi = AiOf(pRaven);
     // No owner: PlanNextAiMove(10).
     Think(&AI::ThinkRaven, pGame, pRaven, nullptr, 0, 0);
     CHECK(ThinkIn(pGame, pRaven) == 10);
     Own(f, pRaven);
-    D2UnitStrc * pFoe = f.Spawn(kFallen, 4, 2, 0x4614);
+    UNIT * pFoe = f.Spawn(kFallen, 4, 2, 0x4614);
     REQUIRE(pFoe != nullptr);
     MakeSturdy(pFoe);
     // Attacks left and the cooldown (nArgs[1]) passed: roll % 100 < aip4 and the distance under aip5

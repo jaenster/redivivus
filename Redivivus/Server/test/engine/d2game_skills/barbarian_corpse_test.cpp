@@ -23,7 +23,7 @@ TEST_CASE("skills: the Barbarian corpse skills use their corpse up") {
         REQUIRE(tPlayer.Ok());
         d2game_units::UnitScope tScope;
         const std::vector<bool> aBefore = States(tPlayer.Unit());
-        D2UnitStrc * pCorpse = SpawnCorpse(tPlayer.Unit(), tPlayer.Unit(), kQuillRat, 2, 0);
+        UNIT * pCorpse = SpawnCorpse(tPlayer.Unit(), tPlayer.Unit(), kQuillRat, 2, 0);
         REQUIRE(pCorpse != nullptr);
         REQUIRE_FALSE(HasState(pCorpse, STATE_corpse_noselect));
         Aim(tPlayer.Unit(), pCorpse);

@@ -15,7 +15,7 @@ using namespace d2game_units;
 
 namespace D2Game::UNIT::SUnitDmg {
 // Defined in SUnitDmg.cpp (unreferenced in 1.14d), not declared in its header.
-uint16_t __fastcall Unknown1(D2UnitStrc * pUnit, D2UnitStrc * pUnit2);
+uint16_t __fastcall Unknown1(::UNIT * pUnit, ::UNIT * pUnit2);
 }  // namespace D2Game::UNIT::SUnitDmg
 
 namespace unitgame_combat {
@@ -27,27 +27,27 @@ using D2GamePlayersTest::TestPlayer;
 constexpr int kSkeleton = 0;  // monstats.txt skeleton1
 constexpr uint8_t kAlignGood = 2;
 
-void SetStat(D2UnitStrc * p, eD2UnitStat e, int32_t n) {
+void SetStat(UNIT * p, eD2UnitStat e, int32_t n) {
     D2Common::Stats::StatsEx::SetUnitStat(p, e, n, 0);
 }
 
-int32_t Current(D2UnitStrc * p, eD2UnitStat e) {
+int32_t Current(UNIT * p, eD2UnitStat e) {
     return D2Common::Stats::StatsEx::StatsGetCurrentStat(p, e, 0);
 }
 
-bool HasState(D2UnitStrc * p, eD2States e) {
+bool HasState(UNIT * p, eD2States e) {
     return D2Common::DATATBLS::ItemStats::StatsGetState(p, e) != 0;
 }
 
-D2UnitStrc * FindMonster(uint32_t nGuid) {
+UNIT * FindMonster(uint32_t nGuid) {
     return SUnit::FindUnitFromTable(GetWorld()->pGame, UNIT_MONSTER, nGuid);
 }
 
 // Two skeletons in the Blood Moor, the victim turned good so the attacker may hit it.
 struct Pair {
     UnitScope tScope;
-    D2UnitStrc * pAttacker = nullptr;
-    D2UnitStrc * pVictim = nullptr;
+    UNIT * pAttacker = nullptr;
+    UNIT * pVictim = nullptr;
     explicit Pair(uint32_t nSeed, int nDistance = 2) {
         World * w = GetWorld();
         ResetSeed(nSeed);
@@ -188,7 +188,7 @@ TEST_CASE("unitgame: a player's resistances are capped at 75 plus max resist, ne
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tP(0, "ResistAma");
     REQUIRE(tP.Ok());
-    D2UnitStrc * p = tP.pUnit;
+    UNIT * p = tP.pUnit;
     SetStat(p, UNITSTAT_fireresist, 90);
     SetStat(p, UNITSTAT_maxfireresist, 0);
     SetStat(p, UNITSTAT_coldresist, 90);
@@ -288,7 +288,7 @@ TEST_CASE("unitgame: poison, burning, stun and cold hits put their states on the
     CHECK(Current(t.pVictim, UNITSTAT_hpregen) == nRegen - 70);
     // Once the lengths run out the states expire through the timers.
     Tick(120);
-    D2UnitStrc * pVictim = FindMonster(t.pVictim->dwId);
+    UNIT * pVictim = FindMonster(t.pVictim->dwId);
     REQUIRE(pVictim != nullptr);
     CHECK_FALSE(HasState(pVictim, STATE_poison));
     CHECK_FALSE(HasState(pVictim, STATE_cold));
@@ -308,7 +308,7 @@ TEST_CASE("unitgame: a freeze hit freezes a monster that cold slows") {
     Dmg::DamageApplyDamageToUnit(pGame, t.pAttacker, t.pVictim, 0, &d);
     CHECK(HasState(t.pVictim, STATE_freeze));
     Tick(80);
-    D2UnitStrc * pVictim = FindMonster(t.pVictim->dwId);
+    UNIT * pVictim = FindMonster(t.pVictim->dwId);
     REQUIRE(pVictim != nullptr);
     CHECK_FALSE(HasState(pVictim, STATE_freeze));
 }
@@ -469,7 +469,7 @@ TEST_CASE("unitgame: DamageSetUnitToLevel grants the experience.txt row of the t
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tP(0, "LevelAma");
     REQUIRE(tP.Ok());
-    D2UnitStrc * p = tP.pUnit;
+    UNIT * p = tP.pUnit;
     REQUIRE(Stat(p, UNITSTAT_level) == 1);
     const int32_t nStatPts = Stat(p, UNITSTAT_statpts);
     const int32_t nSkills = Stat(p, UNITSTAT_newskills);
@@ -493,7 +493,7 @@ TEST_CASE("unitgame: awarded experience stops at the level 99 threshold") {
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tP(1, "CapSorc");
     REQUIRE(tP.Ok());
-    D2UnitStrc * p = tP.pUnit;
+    UNIT * p = tP.pUnit;
     Dmg::DamageAwardKillExperience(tP.pGame, p, 400);
     CHECK(Stat(p, UNITSTAT_experience) == 400);
     CHECK(Stat(p, UNITSTAT_level) == 1);
@@ -515,7 +515,7 @@ TEST_CASE("unitgame: a solo kill gives the victim's experience at an equal level
     ROOM * pRoom = D2Common::Units::UnitGetRoom(tP.pUnit);
     const int nX = D2Common::Units::GetXPosFromDynamicPathUnit(tP.pUnit);
     const int nY = D2Common::Units::GetYPosFromDynamicPathUnit(tP.pUnit);
-    D2UnitStrc * pMon = D2Game::Monsters::Spawn::SpawnMonster(tP.pGame, pRoom, kSkeleton, nX + 3, nY, 1);
+    UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(tP.pGame, pRoom, kSkeleton, nX + 3, nY, 1);
     REQUIRE(pMon != nullptr);
     SetStat(pMon, UNITSTAT_level, 1);
     SetStat(pMon, UNITSTAT_experience, 300);
@@ -554,7 +554,7 @@ TEST_CASE("unitgame: a party kill shares 1 + 89/256 per extra member by level") 
         ROOM * pRoom = D2Common::Units::UnitGetRoom(tA.pUnit);
         const int nX = D2Common::Units::GetXPosFromDynamicPathUnit(tA.pUnit);
         const int nY = D2Common::Units::GetYPosFromDynamicPathUnit(tA.pUnit);
-        D2UnitStrc * pMon = D2Game::Monsters::Spawn::SpawnMonster(pGame, pRoom, kSkeleton, nX + 2, nY, 1);
+        UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(pGame, pRoom, kSkeleton, nX + 2, nY, 1);
         REQUIRE(pMon != nullptr);
         SetStat(pMon, UNITSTAT_level, 1);
         SetStat(pMon, UNITSTAT_experience, 1000);
@@ -578,7 +578,7 @@ TEST_CASE("unitgame: a player's kill awards experience and starts the monster's 
     ROOM * pRoom = D2Common::Units::UnitGetRoom(tP.pUnit);
     const int nX = D2Common::Units::GetXPosFromDynamicPathUnit(tP.pUnit);
     const int nY = D2Common::Units::GetYPosFromDynamicPathUnit(tP.pUnit);
-    D2UnitStrc * pMon = D2Game::Monsters::Spawn::SpawnMonster(tP.pGame, pRoom, kSkeleton, nX + 2, nY + 1, 1);
+    UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(tP.pGame, pRoom, kSkeleton, nX + 2, nY + 1, 1);
     REQUIRE(pMon != nullptr);
     SetStat(pMon, UNITSTAT_level, 1);
     SetStat(pMon, UNITSTAT_experience, 77);

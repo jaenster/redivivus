@@ -34,13 +34,13 @@ constexpr int kHolyFire = 102;
 constexpr int kJavelin = 1;
 constexpr int kSandLeaper = 78;
 
-std::vector<D2UnitStrc *> NewMissiles(const UnitSet & tBefore, int nClass) {
-    std::vector<D2UnitStrc *> a;
+std::vector<UNIT *> NewMissiles(const UnitSet & tBefore, int nClass) {
+    std::vector<UNIT *> a;
     for (const auto & k : d2game_units::AllUnits()) {
         if (tBefore.count(k) || k.first != UNIT_MISSILE) {
             continue;
         }
-        D2UnitStrc * p = D2Game::UNIT::SUnit::FindUnitFromTable(Game(), UNIT_MISSILE, k.second);
+        UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(Game(), UNIT_MISSILE, k.second);
         if (p && (int)p->nClassId == nClass) {
             a.push_back(p);
         }
@@ -49,7 +49,7 @@ std::vector<D2UnitStrc *> NewMissiles(const UnitSet & tBefore, int nClass) {
 }
 
 // A stat list carrying eState attached to pUnit, as SetStateWithExpiryTime leaves one.
-D2StatListExStrc * AddStateList(D2UnitStrc * pUnit, eD2States eState) {
+D2StatListExStrc * AddStateList(UNIT * pUnit, eD2States eState) {
     D2StatListExStrc * p = (D2StatListExStrc *)StatsEx::AllocStatList(Game()->pMemoryPool, 2, 0, UnitGetType(pUnit), (int32_t)pUnit->dwId);
     if (!p) {
         return nullptr;
@@ -60,7 +60,7 @@ D2StatListExStrc * AddStateList(D2UnitStrc * pUnit, eD2States eState) {
     return p;
 }
 
-D2SkillStrc * GiveCurrent(D2UnitStrc * pUnit, int nSkill) {
+D2SkillStrc * GiveCurrent(UNIT * pUnit, int nSkill) {
     SkSrv::SetSkill(pUnit, (eD2Skills)nSkill, 1, 1);
     D2SkillStrc * pSkill = Sk::GetSkillByEnum(pUnit, (eD2Skills)nSkill);
     if (pSkill) {
@@ -89,7 +89,7 @@ TEST_CASE("skills4: the perpendicular missile line fires calc1 missiles across t
     FieldPlayer tPlayer(1, "Sk4Perp");
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.Unit();
+    UNIT * pUnit = tPlayer.Unit();
     const std::vector<bool> aBefore = States(pUnit);
     EngineTest::TxtRowScope<D2SkillsTxt> tRow(EngineTest::SkillsRow(kMosquito));
     REQUIRE(tRow.Ok());
@@ -108,9 +108,9 @@ TEST_CASE("skills4: the perpendicular missile line fires calc1 missiles across t
     // javelin flies its own missiles.txt Range + level * LevRange.
     UnitSet tBefore = d2game_units::AllUnits();
     CHECK(EMon::SrvDoFuncFirePerpendicularMissileLine(Game(), pUnit, (eD2Skills)kMosquito, 1) == 1);
-    std::vector<D2UnitStrc *> aLine = NewMissiles(tBefore, kJavelin);
+    std::vector<UNIT *> aLine = NewMissiles(tBefore, kJavelin);
     CHECK(aLine.size() == 4);
-    for (D2UnitStrc * p : aLine) {
+    for (UNIT * p : aLine) {
         CHECK(p->nOwnerGUID == pUnit->dwId);
         CHECK(D2Common::Units::Missile::GetTotalFrames(p) == EngineTest::MissilesRow(kJavelin)->Range + EngineTest::MissilesRow(kJavelin)->LevRange);
         CHECK(D2Common::Units::Missile::GetLevel(p) == 1);
@@ -132,9 +132,9 @@ TEST_CASE("skills4: the venom area pulse hands an unflagged damage to the area a
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
     d2game_units::ResetSeed(0x4c01);
-    D2UnitStrc * pUnit = tPlayer.Unit();
+    UNIT * pUnit = tPlayer.Unit();
     SkSrv::SetSkill(pUnit, (eD2Skills)kHolyFire, 20, 1);
-    D2UnitStrc * pTarget = SpawnNear(pUnit, 0, 2, 0);
+    UNIT * pTarget = SpawnNear(pUnit, 0, 2, 0);
     REQUIRE(pTarget != nullptr);
     const int nHp = Stat(pTarget, UNITSTAT_hitpoints);
     // 0x005d7b60: the skill's damage (AddRandomSkillDamage, SetDamageOnEvent) with hit flags 2 and
@@ -154,9 +154,9 @@ TEST_CASE("skills4: Jump's charge leap waits for the landing, then clears its fl
     FieldPlayer tPlayer(4, "Sk4Leap");
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.Unit();
+    UNIT * pUnit = tPlayer.Unit();
     namespace Mon = D2Game::SKILLS::SkillMonst;
-    D2UnitStrc * pMonster = SpawnNear(pUnit, 0, 5, 0);
+    UNIT * pMonster = SpawnNear(pUnit, 0, 5, 0);
     REQUIRE(pMonster != nullptr);
     D2SkillStrc * pSkill = GiveCurrent(pMonster, kJump);
     REQUIRE(pSkill != nullptr);
@@ -196,10 +196,10 @@ TEST_CASE("skills4: a sand leaper landing on its leap point turns toward its tar
     FieldPlayer tPlayer(4, "Sk4Leaper");
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.Unit();
+    UNIT * pUnit = tPlayer.Unit();
     namespace Mon = D2Game::SKILLS::SkillMonst;
     REQUIRE(d2game_units::MonStats(kSandLeaper)->BaseId == 0x4e);
-    D2UnitStrc * pLeaper = SpawnNear(pUnit, kSandLeaper, 5, 0);
+    UNIT * pLeaper = SpawnNear(pUnit, kSandLeaper, 5, 0);
     REQUIRE(pLeaper != nullptr);
     D2SkillStrc * pSkill = GiveCurrent(pLeaper, kJump);
     REQUIRE(pSkill != nullptr);
@@ -231,7 +231,7 @@ TEST_CASE("skills4: Unsummon picks an owned pet whose pet type allows it") {
     FieldPlayer tPlayer(2, "Sk4Unsum");
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.Unit();
+    UNIT * pUnit = tPlayer.Unit();
     ::SGAMEDATA * pGame = Game();
     if (!D2Common::Units::GetPlayerData(pUnit)->pPets) {
         Pets::AllocPets(pGame, pUnit);
@@ -252,8 +252,8 @@ TEST_CASE("skills4: Unsummon picks an owned pet whose pet type allows it") {
     }
     REQUIRE(nYes > 0);
     REQUIRE(nNo > 0);
-    D2UnitStrc * pPet = SpawnNear(pUnit, 0, 3, 0);
-    D2UnitStrc * pOther = SpawnNear(pUnit, 0, -3, 0);
+    UNIT * pPet = SpawnNear(pUnit, 0, 3, 0);
+    UNIT * pOther = SpawnNear(pUnit, 0, -3, 0);
     REQUIRE(pPet != nullptr);
     REQUIRE(pOther != nullptr);
     // The skill first: SetSkill recalculates the pet caps, which would trim pets registered before it.
@@ -288,8 +288,8 @@ TEST_CASE("skills4: the curse and stun expiry callbacks take the state off unles
     FieldPlayer tPlayer(2, "Sk4Expire");
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.Unit();
-    D2UnitStrc * pMonster = SpawnNear(pUnit, 0, 4, 0);
+    UNIT * pUnit = tPlayer.Unit();
+    UNIT * pMonster = SpawnNear(pUnit, 0, 4, 0);
     REQUIRE(pMonster != nullptr);
     // OnCurseExpire (0x005c3370): the curse's events go, the monster's AI is re-picked and
     // DefaultExpireFunc clears the state.

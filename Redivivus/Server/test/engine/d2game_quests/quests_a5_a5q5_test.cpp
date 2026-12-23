@@ -27,13 +27,13 @@ constexpr int16_t kStatueMadawc = 0x1da;  // slot 1
 constexpr int16_t kStatueTalic = 0x1db;   // slot 0
 constexpr int16_t kStatueKorlic = 0x1dc;  // slot 2
 
-D2UnitStrc * MakeObject(TestPlayer & t, int nClass, int nDx, int nDy) {
+UNIT * MakeObject(TestPlayer & t, int nClass, int nDx, int nDy) {
     return D2Game::UNIT::SUnit::CreateUnit(UNIT_OBJECT, nClass, D2Common::Units::GetXPosFromDynamicPathUnit(t.pUnit) + nDx,
                                            D2Common::Units::GetYPosFromDynamicPathUnit(t.pUnit) + nDy, t.pGame,
                                            D2Common::Units::UnitGetRoom(t.pUnit), 1, 0, 0);
 }
 
-D2ObjectInitFnArg InitArg(TestPlayer & t, D2UnitStrc * pObject) {
+D2ObjectInitFnArg InitArg(TestPlayer & t, UNIT * pObject) {
     D2ObjectInitFnArg tArg;
     memset(&tArg, 0, sizeof(tArg));
     tArg.pGame = t.pGame;
@@ -42,7 +42,7 @@ D2ObjectInitFnArg InitArg(TestPlayer & t, D2UnitStrc * pObject) {
     return tArg;
 }
 
-D2ObjectOperateFnArg OperateArg(TestPlayer & t, D2UnitStrc * pObject) {
+D2ObjectOperateFnArg OperateArg(TestPlayer & t, UNIT * pObject) {
     D2ObjectOperateFnArg tArg;
     memset(&tArg, 0, sizeof(tArg));
     tArg.sArg.pGame = t.pGame;
@@ -52,12 +52,12 @@ D2ObjectOperateFnArg OperateArg(TestPlayer & t, D2UnitStrc * pObject) {
     return tArg;
 }
 
-void DropTimers(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void DropTimers(::SGAMEDATA * pGame, UNIT * pUnit) {
     D2Game::GAME::Event::RemoveUnitTimersByType(pGame, pUnit, (eD2TimerTypeDWORD)1, 0);
     D2Game::GAME::Event::RemoveUnitTimersByType(pGame, pUnit, (eD2TimerTypeDWORD)7, 0);
 }
 
-bool HasTimer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int nType) {
+bool HasTimer(::SGAMEDATA * pGame, UNIT * pUnit, int nType) {
     return D2Game::GAME::Event::GetTimerFrame(pGame, pUnit, (eD2TimerTypeDWORD)nType) != 0;
 }
 
@@ -73,7 +73,7 @@ bool Talked(const std::vector<uint8_t> & aStream, uint32_t nGuid) {
     return false;
 }
 
-int32_t Stat(D2UnitStrc * pUnit, eD2UnitStat eStat) {
+int32_t Stat(UNIT * pUnit, eD2UnitStat eStat) {
     return D2Common::Stats::StatsEx::GetUnitStat(pUnit, eStat, 0);
 }
 
@@ -312,7 +312,7 @@ TEST_CASE("quests: A5Q5 Qual-Kehk's dialog, the town lines and the summit entry"
     // Cain 0x4ec5 -> 6, Anya 0x4ec6 -> 7, Malah 0x4ec8 -> 8, Qual-Kehk 0x4ec4 -> 9); the wrong message
     // sets nothing. 0x4ec9 (the altar's line) sets Step0x04.
     struct Line {
-        D2UnitStrc * pNpc;
+        UNIT * pNpc;
         int16_t nNpc;
         uint16_t nMessage;
         eD2QuestState eStep;
@@ -406,7 +406,7 @@ TEST_CASE("quests: A5Q5 Qual-Kehk's dialog, the town lines and the summit entry"
     CHECK(pQuest->nStateFlagPrev == 2);
     CHECK(pQuest->nStateFlag == 4);
     // The summit door, known and in mode 0, opens (mode 2) on entry while the Ancients live.
-    D2UnitStrc * pDoor = MakeObject(*p, kStatueTalic, 6, 2);
+    UNIT * pDoor = MakeObject(*p, kStatueTalic, 6, 2);
     REQUIRE(pDoor != nullptr);
     pBlock->bAncientsDefeated = 0;
     pBlock->bSummitDoorInitialized = 1;
@@ -439,7 +439,7 @@ TEST_CASE("quests: A5Q5 the altar wakes the statues and the third Ancient's deat
 
     // The statues: each init records its GUID in its slot (Talic 0, Madawc 1, Korlic 2) and takes the
     // slot's mode.
-    D2UnitStrc * apStatue[3] = {MakeObject(*p, kStatueTalic, 4, 4), MakeObject(*p, kStatueMadawc, 6, 4), MakeObject(*p, kStatueKorlic, 8, 4)};
+    UNIT * apStatue[3] = {MakeObject(*p, kStatueTalic, 4, 4), MakeObject(*p, kStatueMadawc, 6, 4), MakeObject(*p, kStatueKorlic, 8, 4)};
     REQUIRE(apStatue[0] != nullptr);
     REQUIRE(apStatue[1] != nullptr);
     REQUIRE(apStatue[2] != nullptr);
@@ -518,7 +518,7 @@ TEST_CASE("quests: A5Q5 the altar wakes the statues and the third Ancient's deat
     // A statue in mode 4 (GetHit) spawns no fourth.
     A5Q5::SpawnAncientTimer(pQuest, apStatue[0]);
     CHECK(pBlock->nSpawnedAncientCount == 3);
-    D2UnitStrc * apAncient[3];
+    UNIT * apAncient[3];
     for (int i = 0; i < 3; i++) {
         apAncient[i] = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pBlock->anAncientMonsterGUID[i]);
         REQUIRE(apAncient[i] != nullptr);
@@ -565,7 +565,7 @@ TEST_CASE("quests: A5Q5 the altar wakes the statues and the third Ancient's deat
     CHECK(pQuest->nStateFlag == 5);
     CHECK(pQuest->nStateFlagPrev == 0xd);
     bool bPortal = false;
-    for (D2UnitStrc * pObject : NewUnits(pGame, UNIT_OBJECT, std::vector<uint32_t>())) {
+    for (UNIT * pObject : NewUnits(pGame, UNIT_OBJECT, std::vector<uint32_t>())) {
         bPortal = bPortal || UnitGetClass(pObject) == 0x231;
     }
     CHECK(bPortal);
@@ -628,7 +628,7 @@ TEST_CASE("quests: A5Q5 the summit objects open only for the right record and st
     D2BitBufferStrc * pRecord = Record(*p);
     PortalFlagReset tFlag(D2Common::Units::UnitGetRoom(p->pUnit));
     pQuest->bIsNotIntroduction = 1;
-    D2UnitStrc * pObject = MakeObject(*p, kStatueTalic, 5, 5);
+    UNIT * pObject = MakeObject(*p, kStatueTalic, 5, 5);
     REQUIRE(pObject != nullptr);
     PortalFlagReset tObjectFlag(D2Common::Units::UnitGetRoom(pObject));
     D2ObjectInitFnArg tInit = InitArg(*p, pObject);

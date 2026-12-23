@@ -281,7 +281,7 @@ TEST_CASE("replay: an old log's records are found under the names they have now"
             INFO(r.sName);
             CHECK(std::count_if(r.aFields.begin(), r.aFields.end(), [](const Replay::DescField & f) { return f.sName == "tCoords"; }) == 1);
         }
-        for (const char * szName : {"ROOM", "D2UnitStrc", "SGAMEDATA"}) {
+        for (const char * szName : {"ROOM", "UNIT", "SGAMEDATA"}) {
             INFO(szName);
             CHECK(std::count_if(d.aRecords.begin(), d.aRecords.end(), [&](const Replay::DescRecord & r) { return r.sName == szName; }) == 1);
             CHECK(std::count_if(tNow.aRecords.begin(), tNow.aRecords.end(), [&](const Replay::DescRecord & r) { return r.sName == szName; }) == 1);

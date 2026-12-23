@@ -80,8 +80,8 @@ static uint32_t gnPanelBeltRowsExpanded = 0; D2_STATIC_GUARD(gnPanelBeltRowsExpa
 static uint32_t gbPanelBeltAnimating = 0; D2_STATIC_GUARD(gbPanelBeltAnimating, "gbPanelBeltAnimating");
 static uint32_t gbPanelBeltSlotHovered = 0; D2_STATIC_GUARD(gbPanelBeltSlotHovered, "gbPanelBeltSlotHovered");
 static uint32_t gpPanelClickedButton = 0; D2_STATIC_GUARD(gpPanelClickedButton, "gpPanelClickedButton");
-static D2UnitStrc * gpPanelBeltHoverItem = 0; D2_STATIC_GUARD(gpPanelBeltHoverItem, "gpPanelBeltHoverItem");
-static D2UnitStrc * gpPanelBeltLastHoverItem = 0; D2_STATIC_GUARD(gpPanelBeltLastHoverItem, "gpPanelBeltLastHoverItem");
+static ::UNIT * gpPanelBeltHoverItem = 0; D2_STATIC_GUARD(gpPanelBeltHoverItem, "gpPanelBeltHoverItem");
+static ::UNIT * gpPanelBeltLastHoverItem = 0; D2_STATIC_GUARD(gpPanelBeltLastHoverItem, "gpPanelBeltLastHoverItem");
 static uint8_t gabBeltSlotHasItem[4] = {}; D2_STATIC_GUARD(gabBeltSlotHasItem, "gabBeltSlotHasItem");
 static uint8_t gaPanelBeltArrowsNeeded[6] = {}; D2_STATIC_GUARD(gaPanelBeltArrowsNeeded, "gaPanelBeltArrowsNeeded");
 static uint8_t gbyPanelStaminaColorLow = 0; D2_STATIC_GUARD(gbyPanelStaminaColorLow, "gbyPanelStaminaColorLow");
@@ -282,7 +282,7 @@ void __stdcall DrawHostileIndicator() {
     D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX - 0x3a, nYOffset + 0x2d, -1, DRAW_TRANSPARENT, nullptr);
 }
 
-void __fastcall DrawSkillIcon(D2UnitStrc * pUnit, D2SkillStrc * pSkill, int32_t nScreenX, int32_t nScreenY, int32_t bIsLeftHand) {
+void __fastcall DrawSkillIcon(::UNIT * pUnit, D2SkillStrc * pSkill, int32_t nScreenX, int32_t nScreenY, int32_t bIsLeftHand) {
     BOOL bInTown;
     if (!(pUnit && pSkill)) {
       return;
@@ -333,7 +333,7 @@ void __stdcall DrawSkillIcons() {
     int nSkillLevel;
     int32_t nLine;
     char* pszContext;
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     if (!pUnit) {
       return;
     }
@@ -374,7 +374,7 @@ static int32_t sGetSmoothedStatValue(eD2UnitStat eUnitStat) {
     int32_t nInterp;
     int nSlotOffset;
     BOOL bSkipLowClamp = true;
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     int nCurValue = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, eUnitStat, 0);
     switch (eUnitStat) {
       case UNITSTAT_hitpoints:
@@ -464,7 +464,7 @@ static int32_t sGetSmoothedStatValue(eD2UnitStat eUnitStat) {
 
 void __stdcall DrawHealthOrb() {
     D2GfxDataStrc sGfxData;
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     int32_t nLife = sGetSmoothedStatValue(UNITSTAT_hitpoints);
     int32_t nMaxLife = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
     if (!nMaxLife) {
@@ -517,7 +517,7 @@ void __stdcall DrawHealthOrb() {
 
 void __stdcall DrawManaOrb() {
     D2GfxDataStrc sGfxData;
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     int32_t nMana = sGetSmoothedStatValue(UNITSTAT_mana);
     int32_t nMaxMana = D2Common::Stats::StatsEx::GetMaxManaFromUnit(pUnit);
     if (!nMaxMana) {
@@ -657,7 +657,7 @@ void __stdcall DrawStaminaBar() {
     BOOL eState;
     int nClearCount;
     uint16_t wszTooltip[100];
-    D2UnitStrc* pUnit;
+    ::UNIT* pUnit;
     pUnit = UNIT::Player::GetPlayerUnitUI();
     int32_t nCurStamina;
     nCurStamina = sGetSmoothedStatValue(UNITSTAT_stamina);
@@ -776,8 +776,8 @@ static void __stdcall sHighlightBeltSlot(int32_t nBeltSlot, int32_t nHighlightCo
 
 static void sHandleBeltSlotClick(D2InventoryStrc * pInventory) {
     D2BeltsTxt sBeltsTxt;
-    D2UnitStrc* nFoundItemSlot;
-    D2UnitStrc* pCursorItem_lcl = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory);
+    ::UNIT* nFoundItemSlot;
+    ::UNIT* pCursorItem_lcl = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory);
     if (!(pCursorItem_lcl && gpPanelBeltSlot)) {
       return;
     }
@@ -787,7 +787,7 @@ static void sHandleBeltSlotClick(D2InventoryStrc * pInventory) {
       return;
     }
 
-    D2UnitStrc* nSlotItem = D2Common::INVENTORY::Inventory::GetItemInBeltSlot(pInventory, gnBeltSlotUnderCursor);
+    ::UNIT* nSlotItem = D2Common::INVENTORY::Inventory::GetItemInBeltSlot(pInventory, gnBeltSlotUnderCursor);
     if (!nSlotItem) {
       int32_t bIsBeltable;
       bIsBeltable = D2Common::ITEMS::Items::GetTxtItemTypesBeltable(pCursorItem_lcl);
@@ -859,7 +859,7 @@ void __stdcall DrawExperienceBar() {
       wszTooltip[iTmp] = L'\0';
     }
 
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     if (!(gpPanelBeltSlot && gpPanelBeltHoverItem)) {
       return;
     }
@@ -1020,19 +1020,19 @@ void __stdcall DrawEquipmentNeedArrows() {
     eD2ItemTypes eAmmoType;
     D2ItemsTxt* pItemsTxt;
     uint32_t nTotalQuantity;
-    D2UnitStrc* pUnit;
+    ::UNIT* pUnit;
     uint32_t nItemClassId;
     D2ItemsTxt* pOtherItemsTxt;
     int nStackQuantity;
     uint32_t nSlotIndex;
     uint32_t nWarningItemIndex;
     memset(gaPanelBeltArrowsNeeded, 0, sizeof(gaPanelBeltArrowsNeeded));
-    D2UnitStrc* pItem;
+    ::UNIT* pItem;
     pItem = UNIT::Player::GetPlayerUnitUI();
     D2InventoryStrc* pInventory;
     pInventory = pItem->pInventory;
     pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 4);
-    D2UnitStrc* pOtherItem;
+    ::UNIT* pOtherItem;
     pOtherItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 5);
     if (!pItem || (bShoots = D2Common::ITEMS::Items::GetTxtItemTypesShoots(pItem) , !bShoots)) {
       check_second_hand:
@@ -1120,7 +1120,7 @@ void __stdcall DrawEquipmentNeedToRepairBody() {
     D2InventoryStrc* pInventory = UNIT::Player::GetPlayerUnitUI()->pInventory;
     for (int nSlot = 0; nSlot < (int)_countof(gaBodySlotLocTable); nSlot++) {
       int nBodyLoc = gaBodySlotLocTable[nSlot];
-      D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, nBodyLoc);
+      ::UNIT* pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, nBodyLoc);
       if (!pItem || !D2Common::ITEMS::Items::CheckIfItemHasDurability(pItem) || D2Common::ITEMS::Items::IsStackable(pItem)) {
         continue;
       }
@@ -1132,7 +1132,7 @@ void __stdcall DrawEquipmentNeedToRepairBody() {
       if (D2Common::Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_durability, 0) * 100 / nMaxDurability <= 20) {
         for (int nSlotIdx = 0; nSlotIdx < (int)_countof(gaBodySlotLocTable); nSlotIdx++) {
           eD2BodyLocDWORD eEquipSlot = gaBodySlotLocTable[nSlotIdx];
-          D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, eEquipSlot);
+          ::UNIT* pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, eEquipSlot);
           int32_t nRepairState = 0;
           BOOL bIsShield = 0;
           int32_t bIsQuiver = 0;
@@ -1163,7 +1163,7 @@ void __stdcall DrawEquipmentNeedToRepairBody() {
 
 // 1.14d mac: 000cf9f0
 void __stdcall DrawPanelLayout() {
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     int nMouseX = Cursor::GetMouseX();
     int nMouseY = Cursor::GetMouseY();
     uint16_t wszHpText[100];
@@ -1186,7 +1186,7 @@ void __stdcall DrawPanelLayout() {
     if (bShowHpText || nMouseX >= 0x1e && nMouseX <= 0x1e + 0x50 && nMouseY >= Inv::ScreenSizeY - 0x4b && nMouseY <= Inv::ScreenSizeY - 0xf) {
       int nLife = sGetSmoothedStatValue(UNITSTAT_hitpoints) >> 8;
       int nMaxLife = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pPlayer) >> 8;
-      D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
+      ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
       if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && UnitGetMode(pUnit) != eD2PlayerAnimMode_ns::Dead && nLife >= 0 && nLife <= 1) {
         nLife = 1;
       }
@@ -1360,8 +1360,8 @@ static void __stdcall sClickBelt(D2InventoryStrc * pInventory, int32_t nMouseX, 
       return;
     }
 
-    D2UnitStrc* pCursorItem = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory);
-    D2UnitStrc* pBeltItem = D2Common::INVENTORY::Inventory::GetItemInBeltSlot(pInventory, nBeltSlot);
+    ::UNIT* pCursorItem = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory);
+    ::UNIT* pBeltItem = D2Common::INVENTORY::Inventory::GetItemInBeltSlot(pInventory, nBeltSlot);
     if (Cursor::GetItemType() == 6) {
       return;
     }
@@ -1396,7 +1396,7 @@ static void sHandleBeltMouseDown(D2InventoryStrc * pInventory, int32_t nMouseX, 
       return;
     }
 
-    D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory);
+    ::UNIT* pItem = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory);
     int nItemType = Cursor::GetItemType();
     if (nItemType == 6) {
       return;
@@ -1435,7 +1435,7 @@ static void sHandleBeltMouseDown(D2InventoryStrc * pInventory, int32_t nMouseX, 
     }
 }
 
-static BOOL __fastcall CheckEquipmentClickable(D2ItemsTxt * pItemTxt, D2UnitStrc * pUnit, D2UnitStrc * nItemSlot) {
+static BOOL __fastcall CheckEquipmentClickable(D2ItemsTxt * pItemTxt, ::UNIT * pUnit, ::UNIT * nItemSlot) {
     if (!pItemTxt) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa3d);
       exit(-1);
@@ -1454,14 +1454,14 @@ static BOOL __fastcall CheckEquipmentClickable(D2ItemsTxt * pItemTxt, D2UnitStrc
 }
 
 // 1.14d mac: 000d2bb1
-static void __stdcall sClickBeltRight(uint32_t nBeltSlot, D2UnitStrc * pUnit, D2InventoryStrc * pInventory, int32_t bToMercenary) {
+static void __stdcall sClickBeltRight(uint32_t nBeltSlot, ::UNIT * pUnit, D2InventoryStrc * pInventory, int32_t bToMercenary) {
     D2GridScreenCoordinates sGridCoords;
     BOOL bClickable = GAME::Game::CheckExpansion();
     if (!bClickable) {
       bToMercenary = 0;
     }
 
-    D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory);
+    ::UNIT* pItem = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory);
     if (pItem) {
       return;
     }
@@ -1529,7 +1529,7 @@ static inline void CmdUseBeltSlot(int nSlot) {
       return;
     }
 
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     sClickBeltRight(nSlot, pUnit, pUnit->pInventory, GetKeyState(0x10) & 0x8000);
 }
 
@@ -1636,7 +1636,7 @@ void __stdcall DrawGoldAmount() {
     uint16_t awsTooltip[100];
     uint32_t nExpIntoLevel;
     int32_t nClassId;
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     nClassId = !pUnit ? -1 : UnitGetClass(pUnit);
     int32_t ePlayerClass = nClassId;
     int32_t nCurrentLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
@@ -1706,7 +1706,7 @@ void __stdcall DrawBottomPanel() {
     eD2UnitType eUnitType;
     D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
     D2InventoryStrc* pInventory = UNIT::Player::GetPlayerUnitUI()->pInventory;
-    D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 8);
+    ::UNIT* pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 8);
     if (pItem) {
       if (D2Common::ITEMS::Items::GetItemDataType(pItem) == ITEMTYPE_Belt) {
         nBeltState = D2Common::Units::GetBeltType(pItem);
@@ -1961,7 +1961,7 @@ void __stdcall InputPanelLeftClickUp(D2UIMouseMsgStrc * pMsg) {
       return;
     }
 
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     const int32_t nX = pMsg->uLParam.sMousePos.nMouseX;
     const int32_t nY = pMsg->uLParam.sMousePos.nMouseY;
     gbPanelRightBeltArrowClicked = 0;
@@ -2064,7 +2064,7 @@ void __stdcall UpdatePanelFromMode(D2UIMouseMsgStrc * pMsg) {
     if (GAME::Game::ServerLoadingComplete && !GAME::Game::GetExitFlag3() && !UNIT::Player::IsPlayerDead()) {
       int32_t nMouseX = pMsg->uLParam.sMousePos.nMouseX;
       int32_t nMouseY = pMsg->uLParam.sMousePos.nMouseY;
-      D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+      ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
       if (GAME::Game::HasQueuedPrimaryClick2()) {
         return;
       }
@@ -2109,7 +2109,7 @@ void __stdcall UpdatePanelFromMode(D2UIMouseMsgStrc * pMsg) {
 
 // 1.14d mac: 000d2a12
 void __stdcall InputPanelRightClick(D2UIMouseMsgStrc * pMsg) {
-    D2UnitStrc* pPlayer;
+    ::UNIT* pPlayer;
     int nCursorItemType;
     int nMouseX;
     int nMouseY;

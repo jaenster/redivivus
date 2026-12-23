@@ -16,7 +16,7 @@
 
 // Forward declarations
 struct D2GameViewStrc;
-struct D2UnitStrc;
+struct UNIT;
 
 namespace D2Client::GAME::View {
 

@@ -39,7 +39,7 @@ constexpr int32_t kRogueEncampment = 1;
 constexpr int32_t kColdPlains = 3;
 constexpr int32_t kLutGholein = 40;
 
-POINT Coords(D2UnitStrc * pUnit) {
+POINT Coords(UNIT * pUnit) {
     POINT t;
     D2Common::Units::GetCoords(pUnit, &t);
     return t;
@@ -47,8 +47,8 @@ POINT Coords(D2UnitStrc * pUnit) {
 
 // Whether pUnit is on pRoom's unit list. DrlgRoomIsUnitInRoom reads the first entry before testing
 // it, so it cannot be asked about an empty room.
-bool InRoomList(ROOM * pRoom, D2UnitStrc * pUnit) {
-    for (D2UnitStrc * p = pRoom->pUnitList; p; p = p->ptRoomNext) {
+bool InRoomList(ROOM * pRoom, UNIT * pUnit) {
+    for (UNIT * p = pRoom->pUnitList; p; p = p->ptRoomNext) {
         if (p == pUnit) {
             return true;
         }
@@ -162,7 +162,7 @@ TEST_CASE("harness: PopulatedRoom gives a room spawn code 3 rolls a Cold Plains 
     // levels.txt umon list.
     const std::set<std::pair<int32_t, uint32_t>> tBefore = EngineTest::GameUnits(pGame);
     const int32_t nCode = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize + D2Common::DATATBLS::MonsterTbls::GetSuperUniquesTxtCount() + 3;
-    D2UnitStrc * pBoss = D2Game::Monsters::Spawn::SpawnMonster(pGame, pRoom, nCode, nX, nY, 1);
+    UNIT * pBoss = D2Game::Monsters::Spawn::SpawnMonster(pGame, pRoom, nCode, nX, nY, 1);
     REQUIRE(pBoss != nullptr);
     D2LevelsTxt * pLevels = D2Common::DATATBLS::LvlTbls::LevelsGetLine((eD2LevelId)kColdPlains);
     REQUIRE(pLevels->nValidUMonCount > 0);
@@ -189,7 +189,7 @@ TEST_CASE("harness: PopulateScope puts the town waypoint beside the waypoint spa
         EngineTest::PopulateScope tPopulate(tPlayer.pGame, pRoom);
         CHECK(tPopulate.Populated() > 0);
         CHECK((pRoom->eFlags & 1) == 1);
-        D2UnitStrc * pWaypoint = EngineTest::FindObjectNear(pRoom, EngineTest::kOperateFnWaypoint);
+        UNIT * pWaypoint = EngineTest::FindObjectNear(pRoom, EngineTest::kOperateFnWaypoint);
         REQUIRE(pWaypoint != nullptr);
         // objects.txt: the waypoint's OperateFn is 23, the slot of OperateFuncActivateWaypoint in
         // OBJECTSOPERATEFN, which TakeWaypoint (0x00584f60) requires.

@@ -865,7 +865,7 @@
         "printf"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "6459873a",
       "paramStorage": [

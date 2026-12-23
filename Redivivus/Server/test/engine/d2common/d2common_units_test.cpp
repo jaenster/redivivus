@@ -86,28 +86,28 @@ void Link(ROOM * pRoom, D2cTestUnit * t) {
     }
 }
 
-int __fastcall AcceptAll(D2UnitStrc *, D2UnitFindArgStrc *) {
+int __fastcall AcceptAll(UNIT *, D2UnitFindArgStrc *) {
     return 1;
 }
 
-int __fastcall AcceptMonsters(D2UnitStrc * pUnit, D2UnitFindArgStrc *) {
+int __fastcall AcceptMonsters(UNIT * pUnit, D2UnitFindArgStrc *) {
     return pUnit->eType == UNIT_MONSTER;
 }
 
-int __fastcall AcceptOtherMonsters(D2UnitStrc * pUnit, D2UnitStrc * pSelf) {
+int __fastcall AcceptOtherMonsters(UNIT * pUnit, UNIT * pSelf) {
     return pUnit != pSelf && pUnit->eType == UNIT_MONSTER;
 }
 
-int __fastcall RejectOdd(D2UnitStrc * pUnit, D2UnitFindArgStrc *) {
+int __fastcall RejectOdd(UNIT * pUnit, D2UnitFindArgStrc *) {
     return !(pUnit->dwId & 1);
 }
 
-int __fastcall AcceptGuid7(D2UnitStrc * pUnit, void * pContext) {
+int __fastcall AcceptGuid7(UNIT * pUnit, void * pContext) {
     *(int *)pContext += 1;
     return pUnit->dwId == 7;
 }
 
-int __fastcall AcceptAny(D2UnitStrc *, void * pContext) {
+int __fastcall AcceptAny(UNIT *, void * pContext) {
     *(int *)pContext += 1;
     return 1;
 }
@@ -505,13 +505,13 @@ TEST_CASE("d2common: small unit getters and setters") {
     free(it);
 
     // AllocUnit zeroes the unit and gives monsters their monster data.
-    D2UnitStrc * pMonster = Units::AllocUnit(nullptr, UNIT_MONSTER);
+    UNIT * pMonster = Units::AllocUnit(nullptr, UNIT_MONSTER);
     REQUIRE(pMonster != nullptr);
     CHECK(pMonster->eType == UNIT_MONSTER);
     CHECK(pMonster->pUnitData.pUnitDataMonster != nullptr);
     CHECK(pMonster->pPath.pDynamicPath == nullptr);
     Units::Free(pMonster);
-    D2UnitStrc * pItem = Units::AllocUnit(nullptr, UNIT_ITEM);
+    UNIT * pItem = Units::AllocUnit(nullptr, UNIT_ITEM);
     REQUIRE(pItem != nullptr);
     CHECK(pItem->pUnitData.pUnitDataItem == nullptr);
     Units::Free(pItem);
@@ -662,7 +662,7 @@ TEST_CASE("d2common: a room's units are tested one by one") {
         aUnits[i]->u.dwId = i;
         Link(&r.a, aUnits[i]);
     }
-    D2UnitStrc * aFound[16];
+    UNIT * aFound[16];
     memset(aFound, 0, sizeof(aFound));
     CHECK(Finds::GetTestedUnitsFromRoom(&r.a, aFound, AcceptAll, nullptr) == 4);
     CHECK(aFound[0] == &aUnits[3]->u);   // the list is newest first

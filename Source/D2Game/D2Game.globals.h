@@ -22,13 +22,13 @@ struct D2ObjectOperateFnArg;
 struct D2PlayerModeFnPairStrc;
 struct D2ShrinesTableEntryStrc;
 struct D2ShrinesTxt;
-struct D2UnitStrc;
+struct UNIT;
 struct SGAMEDATA;
-typedef void (__fastcall *PFN_PlayerModeMoveFn)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nModeIndex, int32_t nX, int32_t nY);
-typedef void (__fastcall *PFN_PlayerModeStartFn)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nModeIndex, D2UnitStrc * pTargetUnit);
+typedef void (__fastcall *PFN_PlayerModeMoveFn)(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nModeIndex, int32_t nX, int32_t nY);
+typedef void (__fastcall *PFN_PlayerModeStartFn)(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nModeIndex, ::UNIT * pTargetUnit);
 typedef void (__fastcall *fpD2ShrineTableHandler)(D2ObjectOperateFnArg * pArguments, D2ShrinesTxt * pTxtShrines);
-typedef void (__fastcall *fpTimerFunction)(::SGAMEDATA * pGame, D2UnitStrc * pUnit);
-typedef void (__fastcall *fpTimerFunctionEx)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int nEventKey, int nEventData);
+typedef void (__fastcall *fpTimerFunction)(::SGAMEDATA * pGame, ::UNIT * pUnit);
+typedef void (__fastcall *fpTimerFunctionEx)(::SGAMEDATA * pGame, ::UNIT * pUnit, int nEventKey, int nEventData);
 
 // Full type definitions (used by value in globals)
 #ifndef D2_DEFINED_D2TimerTypeMethodsExStrc

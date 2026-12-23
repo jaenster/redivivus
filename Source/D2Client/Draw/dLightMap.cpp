@@ -211,7 +211,7 @@ static uint32_t LIGHTMAP_ApproximateDistance(uint32_t nDeltaX, uint32_t nDeltaY)
 }
 
 // The unit the light follows, or none for a light without one.
-static inline D2UnitStrc* GetLightUnit(D2LightMapStrc * pLightMap) {
+static inline ::UNIT* GetLightUnit(D2LightMapStrc * pLightMap) {
     eD2UnitType eUnitType = pLightMap->eUnitType;
     if (eUnitType == NUM_UNITTYPE) {
       return nullptr;
@@ -225,7 +225,7 @@ void __stdcall ToggleColorEnabled() {
 }
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_21(D2UnitStrc * p) {
+static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_21(::UNIT * p) {
     if (!p) {
         return 0;
     }
@@ -235,7 +235,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_21(D2UnitStrc * p) 
 // Whether pUnit is a server-side unit (bit 21 of its flags), 0 without a unit. A plain inline
 // helper, not a forced one: its expansion steers AllocLightMap's register choice.
 // codegen-chosen: inline server-side test
-static inline int LIGHTMAP_IsServerSideUnit(D2UnitStrc * pUnit) {
+static inline int LIGHTMAP_IsServerSideUnit(::UNIT * pUnit) {
     if (pUnit) {
       return (pUnit->eUnitFlags >> 21) & 1;
     }
@@ -243,7 +243,7 @@ static inline int LIGHTMAP_IsServerSideUnit(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 00060851
-D2LightMapStrc * __fastcall AllocLightMap(D2UnitStrc * pUnit, int32_t nLightType, int32_t nDiameter, uint8_t nGamma, uint8_t nRed, uint8_t nGreen, uint8_t nBlue) {
+D2LightMapStrc * __fastcall AllocLightMap(::UNIT * pUnit, int32_t nLightType, int32_t nDiameter, uint8_t nGamma, uint8_t nRed, uint8_t nGreen, uint8_t nBlue) {
     // Static local variables (originally global data)
     static int nLightMapSize; D2_STATIC_GUARD_BSS(nLightMapSize, "D2Client::Draw::LightMap::AllocLightMap::nLightMapSize");
 
@@ -467,7 +467,7 @@ void __fastcall RoomGetAmbientLightColor(ROOM * pRoom, uint32_t * pIntensity, ch
 
 // 1.14d mac: 00060d43
 void __stdcall InitFromPlayerAndRooms(uint32_t bForceBlack) {
-    D2UnitStrc* pPlayerUnit = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayerUnit = UNIT::Player::GetPlayerUnitUI();
     ROOM* pRoom;
     if (!pPlayerUnit || !(pRoom = D2Common::Units::UnitGetRoom(pPlayerUnit)) || bForceBlack) {
       sFillGridRect(0, 0, 0x2f, 0, 0x2f);
@@ -523,7 +523,7 @@ void __stdcall InitFromPlayerAndRooms(uint32_t bForceBlack) {
 
 // 1.14d mac: 00060d35
 void __stdcall ClearToBlack() {
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     if (pUnit) {
       D2Common::Units::UnitGetRoom(pUnit);
     }
@@ -585,7 +585,7 @@ static void __stdcall sApplyPointLight(int nQuality, D2LightMapStrc * pLightMap)
     if (!nQuality) {
       switch (pLightMap->eUnitType) {
         case UNIT_PLAYER: {
-          D2UnitStrc* pPlayerUnit = UNIT::Player::UnitGetControlUnit();
+          ::UNIT* pPlayerUnit = UNIT::Player::UnitGetControlUnit();
           if (pLightMap->nUnitGUID != D2Common::Units::GetGUIDInline(pPlayerUnit) && nLightRadius >= 0x10) {
             nLightRadius = 0x10;
           }
@@ -843,7 +843,7 @@ static void sApplyCollisionOccludedLight(D2LightMapStrc * pLightMap) {
       return;
     }
 
-    D2UnitStrc* pUnit;
+    ::UNIT* pUnit;
     if (pLightMap->bServerSideUnit) {
       pUnit = UNIT::CUnit::FindServerSideUnit(pLightMap->nUnitGUID, pLightMap->eUnitType);
     } else {
@@ -977,7 +977,7 @@ static void __stdcall sUpdateSingleLight(int nQuality, D2LightMapStrc * pLightMa
     int* pPixelMap;
     eD2UnitType eUnitType;
     if (!pLightMap->bFading) {
-      D2UnitStrc* pUnit;
+      ::UNIT* pUnit;
       eUnitType = pLightMap->eUnitType;
       if (eUnitType != NUM_UNITTYPE) {
         if (pLightMap->bServerSideUnit != '\0') {
@@ -1040,7 +1040,7 @@ static void __stdcall sUpdateSingleLight(int nQuality, D2LightMapStrc * pLightMa
 }
 
 void __stdcall BuildCollisionFlags() {
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     if (!pUnit) {
       return;
     }
@@ -1122,7 +1122,7 @@ void __stdcall dLightMapUpdate() {
 
     int nPlayerX;
     int nQualityLevel;
-    D2UnitStrc* pPlayerUnit_lcl = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayerUnit_lcl = UNIT::Player::GetPlayerUnitUI();
     eD2UnitType eUnitType = UnitGetType(pPlayerUnit_lcl);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nPlayerX = pPlayerUnit_lcl->pPath.pStaticPath->nPosX;
@@ -1181,7 +1181,7 @@ void __stdcall FreeAll() {
 void __fastcall ActCallbackFunc(ROOM * pRoom) {
     for (D2LightMapStrc* pLightMap = gpLightMap; pLightMap; pLightMap = pLightMap->pPrev) {
       if (pLightMap->nLightType == 2) {
-        D2UnitStrc* pUnit = nullptr;
+        ::UNIT* pUnit = nullptr;
         if (pLightMap->eUnitType != NUM_UNITTYPE) {
           int32_t nUnitGUID = pLightMap->nUnitGUID;
           pUnit = pLightMap->bServerSideUnit ? UNIT::CUnit::FindServerSideUnit(nUnitGUID, pLightMap->eUnitType) : UNIT::CUnit::UnitGetFromId(nUnitGUID, pLightMap->eUnitType);

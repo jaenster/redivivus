@@ -17,7 +17,7 @@ D2ItemTypesTxt * TypeRow(int nType) {
     return nType >= 0 && nType < pTables->nTxtItemTypesSize ? pTables->pTxtItemTypes + nType : nullptr;
 }
 
-D2UnitStrc * Make(int32_t nClassId) {
+UNIT * Make(int32_t nClassId) {
     return Drop::CreateFromTemplate(nullptr, nClassId, Town().pGame, 0, QUALITY_NORMAL, FALSE, FALSE, 30, 1, 0x1234, 0x5678);
 }
 
@@ -39,7 +39,7 @@ TEST_CASE("d2game objects: auto-equip puts every items.txt row on its itemtypes.
             continue;
         }
         CAPTURE(nClass);
-        D2UnitStrc * pItem = Make(nClass);
+        UNIT * pItem = Make(nClass);
         if (!pItem) {
             continue;
         }
@@ -83,7 +83,7 @@ TEST_CASE("d2game objects: a second ring goes to the other hand and a third find
     // itemtypes.txt Ring: BodyLoc1 rrin (6), BodyLoc2 lrin (7).
     CHECK(pType->bodyloc1 == 6);
     CHECK(pType->bodyloc2 == 7);
-    D2UnitStrc * aRings[3];
+    UNIT * aRings[3];
     uint32_t aLoc[3] = {0, 0, 0};
     BOOL aFound[3];
     for (int i = 0; i < 3; i++) {

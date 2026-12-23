@@ -67,7 +67,7 @@ struct Spawn {
     eD2MonsterAnimMode eMode;
 };
 
-Spawn SpawnOf(D2UnitStrc * pUnit) {
+Spawn SpawnOf(UNIT * pUnit) {
     Spawn s = {-2, 0, 0, (eD2MonsterAnimMode)-1};
     Mon::GetSpawnParameters(pUnit, &s.nMon, &s.nX, &s.nY, &s.eMode, 0, nullptr);
     return s;
@@ -89,7 +89,7 @@ TEST_CASE("d2common: classic difficulty scaling scales life, defense and experie
     const uint8_t aDifficulty[2] = {1, 2};
     const int aExp[2] = {1000, 653};   // 1700 * 10 / 17, 1700 * 10 / 26
     for (int i = 0; i < (int)_countof(aDifficulty); ++i) {
-        D2UnitStrc * pUnit = D2cNewUnit(UNIT_MONSTER, kZombie3);
+        UNIT * pUnit = D2cNewUnit(UNIT_MONSTER, kZombie3);
         SE::SetUnitStat(pUnit, UNITSTAT_maxhp, 1000, 0);
         SE::SetUnitStat(pUnit, UNITSTAT_armorclass, 30, 0);
         SE::SetUnitStat(pUnit, UNITSTAT_experience, 1700, 0);
@@ -138,7 +138,7 @@ TEST_CASE("d2common: evil holes, flesh spawners and statues spawn their own mons
 TEST_CASE("d2common: an ancient statue wakes an ancient barbarian below itself and turns invisible") {
     ENGINE_TEST_REQUIRE_DATA();
     for (int nChain = 0; nChain < 3; ++nChain) {
-        D2UnitStrc * pUnit = D2cNewUnit(UNIT_MONSTER, kAncientStatue1 + nChain);
+        UNIT * pUnit = D2cNewUnit(UNIT_MONSTER, kAncientStatue1 + nChain);
         D2cTestUnitOf(pUnit)->dyn.Coords.tFixed.x = (70 << 16) | 0x8000;
         D2cTestUnitOf(pUnit)->dyn.Coords.tFixed.y = (80 << 16) | 0x8000;
         REQUIRE_FALSE(D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_invis));
