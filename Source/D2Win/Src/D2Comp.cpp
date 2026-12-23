@@ -2825,13 +2825,13 @@ void __fastcall UnlinkCompositeUnit(D2CharSelCompStrc * pCompUnit) {
 
 // 1.14d mac: 000414bf
 void __stdcall AllocSmallClientBlock() {
-    uint32_t* pCompositeUnit = (uint32_t*)D2_ALLOC_AT(4, ".\\Src\\D2Comp.cpp", 0x866);
-    if (!pCompositeUnit) {
+    uint32_t* pGfxInfo = (uint32_t*)D2_ALLOC_AT(4, ".\\Src\\D2Comp.cpp", 0x866);
+    if (!pGfxInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x867);
       exit(-1);
     }
 
-    *pCompositeUnit = 0;
+    *pGfxInfo = 0;
 }
 
 // 1.14d mac: 00040658
@@ -3371,15 +3371,15 @@ void __stdcall CreateCompositeUnit(D2CharSelCompStrc * pUnit, uint32_t nPlayerCl
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcdd);
       exit(-1);
     } else {
-      D2CompCofListNodeStrc** pCofCacheEntry;
-      pCofCacheEntry = (D2CompCofListNodeStrc**)D2_ALLOC_AT(sizeof(D2CompCofListNodeStrc*), ".\\Src\\D2Comp.cpp", 0x866);
-      if (!pCofCacheEntry) {
+      D2CompCofListNodeStrc** pGfxInfo;
+      pGfxInfo = (D2CompCofListNodeStrc**)D2_ALLOC_AT(sizeof(D2CompCofListNodeStrc*), ".\\Src\\D2Comp.cpp", 0x866);
+      if (!pGfxInfo) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x867);
         exit(-1);
       }
 
-      *pCofCacheEntry = nullptr;
-      pUnit->ppCofCacheEntries = pCofCacheEntry;
+      *pGfxInfo = nullptr;
+      pUnit->ppCofCacheEntries = pGfxInfo;
       pUnit->nPlayerClassId = nPlayerClassId;
       if (nPlayerClassId >= 7) {
         pUnit->nWeaponClass = 1;
@@ -4160,16 +4160,16 @@ D2CharSelCompStrc * __stdcall AllocCharSelectComponent(uint32_t nPlayerClassId, 
       exit(-1);
     }
     {
-      D2CompCofListNodeStrc** pCofCache;
+      D2CompCofListNodeStrc** pGfxInfo;
       memset(pNewUnit, 0, sizeof(*pNewUnit));
-      pCofCache = (D2CompCofListNodeStrc**)D2_ALLOC_AT(sizeof(D2CompCofListNodeStrc*), ".\\Src\\D2Comp.cpp", 0x866);
-      if (!pCofCache) {
+      pGfxInfo = (D2CompCofListNodeStrc**)D2_ALLOC_AT(sizeof(D2CompCofListNodeStrc*), ".\\Src\\D2Comp.cpp", 0x866);
+      if (!pGfxInfo) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x867);
       exit(-1);
       }
       {
-        *pCofCache = nullptr;
-        pNewUnit->ppCofCacheEntries = pCofCache;
+        *pGfxInfo = nullptr;
+        pNewUnit->ppCofCacheEntries = pGfxInfo;
         AllocTxtEverythingItems();
         pNewUnit->nPlayerClassId = nPlayerClassId;
         if (nPlayerClassId >= 7) {

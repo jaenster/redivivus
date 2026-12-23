@@ -256,9 +256,9 @@ void __fastcall StoreReadUserData(uint8_t * pbReadData, uint32_t nSize);
 uint32_t __fastcall SendReadUserData(char * szAccount, uint32_t nCount, uint32_t nRequestId, char * * pszKeys);
 // Retrieves stored user data from previous SID_READUSERDATA (0x26) response. Copies string array data into output buffers.
 int __fastcall GetStoredReadUserData(int32_t nKeyCount, int32_t nRequestId, char * * ppszOutBufs, int * pnMaxLens);
-BOOL __fastcall SendSetEmail(char * szText);
-BOOL __fastcall SendResetPassword(char * szEmail, char * szText2);
-BOOL __fastcall SendChangeEmail(char * szText1, char * szText2, char * szNewEmail);
+BOOL __fastcall SendSetEmail(char * szEmail);
+BOOL __fastcall SendResetPassword(char * szAccountName, char * szText2);
+BOOL __fastcall SendChangeEmail(char * szAccountName, char * szText2, char * szNewEmail);
 BOOL __stdcall SendReportCrash();
 // @sourcefile .\BnSend.cpp
 void __fastcall StoreRealmQueryData(uint8_t * pbRealmData, uint32_t nSize);

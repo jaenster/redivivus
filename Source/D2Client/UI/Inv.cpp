@@ -6925,8 +6925,8 @@ void __stdcall ShowTransmogrifyTooltip() {
       nCurrentItemClassId = UnitGetClass(pItemToDescribe);
     }
 
-    D2ItemsTxt* pNewItemStats = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nCurrentItemClassId);
-    if (!pNewItemStats) {
+    D2ItemsTxt* pOldItemStats = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nCurrentItemClassId);
+    if (!pOldItemStats) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe61);
       exit(-1);
     }
@@ -6935,7 +6935,7 @@ void __stdcall ShowTransmogrifyTooltip() {
       {
         uint16_t* pwString;
         aTextHeight[1] = 0;
-        pNewItemStats = D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(pNewItemStats->dwTMogType, aTextHeight + 1);
+        D2ItemsTxt* pNewItemStats = D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(pOldItemStats->dwTMogType, aTextHeight + 1);
         if (!pNewItemStats) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe64);
           exit(-1);
