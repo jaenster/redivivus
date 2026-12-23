@@ -76,7 +76,7 @@ void (*g_pfnErrorLogExtraInfo)(char* szBuffer, uint32_t nBufferSize);
 
 // 1.14d mac: 003cf71c
 // The message-string table the resource strings fall back to.
-const char* const gaSErrMessageStrings[12] = {
+const char* const s_displaystr[12] = {
     "ERROR #%u (0x%08x)",
     "This application has encountered a critical error:\n\n%s\n",
     "Program:\t%s\n",
@@ -191,7 +191,7 @@ static const char* GetString(int32_t nErrorIndex) {
     void* hInstance = StormGetInstance();
     const char* szString = s_szStringBuffer;
     if (LoadString((int)hInstance, nErrorIndex + 0x5100, s_szStringBuffer, 0x100) == 0) {
-        szString = gaSErrMessageStrings[nErrorIndex];
+        szString = s_displaystr[nErrorIndex];
     }
     return szString;
 }

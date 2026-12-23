@@ -493,7 +493,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "UNIT",
         "uint16_t"
       ],
@@ -604,7 +604,7 @@
         "ProcessPrimaryClickImmediate"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "362dfaa2",
       "paramStorage": [
@@ -662,7 +662,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "int32_t",
         "uint32_t"
       ],
@@ -731,7 +731,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "UNIT"
       ],
       "dh": "3d18e572",
@@ -758,7 +758,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "f06d91c1",
       "paramStorage": [
@@ -784,7 +784,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "405e5085",
       "paramStorage": [
@@ -810,7 +810,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "78bee9d3",
       "paramStorage": [
@@ -837,7 +837,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "35ea700e",
       "paramStorage": [
@@ -864,7 +864,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "4cc4eef4",
       "paramStorage": [
@@ -890,7 +890,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "uint16_t",
         "uint32_t"
       ],
@@ -917,7 +917,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "5eb71c21",
       "paramStorage": [
@@ -948,7 +948,7 @@
         "SetCanBeSelectedToFalse"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "uint16_t",
         "uint32_t"
       ],
@@ -1589,7 +1589,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "9c6611a0",
       "paramStorage": [
@@ -1614,7 +1614,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "df7e5e3f",
       "paramStorage": [
@@ -1715,7 +1715,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "4dffadf8",
       "paramStorage": [
@@ -3493,7 +3493,7 @@
         "SendLeaveGame"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "aaebe4c9",
       "paramStorage": [
@@ -3668,7 +3668,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "2e26d5e1",
       "paramStorage": [
@@ -3695,7 +3695,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "ae048183",
       "paramStorage": [

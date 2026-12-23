@@ -173,10 +173,10 @@ static D2_FORCEINLINE void SelectFirstClickableLine(D2DialogStrc * pDialog) {
 }
 
 // 1.14d mac: 000a4aa2
-static int32_t sHandleMouseUpEvent(D2DialogStrc * pDialog, D2UIMouseMsgStrc * pMsg) {
+static int32_t sHandleMouseUpEvent(D2DialogStrc * pDialog, PARAMS * pMsg) {
     if (pDialog) {
-      const int nMouseX = pMsg->uLParam.sMousePos.nMouseX;
-      const int nMouseY = pMsg->uLParam.sMousePos.nMouseY;
+      const int nMouseX = pMsg->lparam.sMousePos.nMouseX;
+      const int nMouseY = pMsg->lparam.sMousePos.nMouseY;
       int nScrollOffset = 0;
       for (int i = 0; i < pDialog->nSubCounter; i++) {
         if (pDialog->aStringData[i].nCallbackParam == 1 && nMouseX > pDialog->pCoords2.x + 0xf && nMouseX < pDialog->pCoords2.x + pDialog->nBackgroundWidth - 0xf
@@ -191,7 +191,7 @@ static int32_t sHandleMouseUpEvent(D2DialogStrc * pDialog, D2UIMouseMsgStrc * pM
 }
 
 // 1.14d mac: 000a4a16
-static int __stdcall sHandleMouseDownEvent(D2DialogStrc * pDialog, D2UIMouseMsgStrc * pMsg) {
+static int __stdcall sHandleMouseDownEvent(D2DialogStrc * pDialog, PARAMS * pMsg) {
     int32_t nErrorLine;
     if (!pDialog) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe1);
@@ -211,7 +211,7 @@ static int __stdcall sHandleMouseDownEvent(D2DialogStrc * pDialog, D2UIMouseMsgS
 }
 
 // 1.14d mac: 000a4998
-void __stdcall InputDialogClickHandler(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputDialogClickHandler(PARAMS * pMsg) {
     D2DialogSubStrc* pDialogSubItem;
     int nSubResult;
     D2DialogStrc* pDialog = gpDialogActual;
@@ -226,8 +226,8 @@ void __stdcall InputDialogClickHandler(D2UIMouseMsgStrc * pMsg) {
       if (self) {
         nSubResult = self->pVtable->OnMouseMove(self, pMsg);
         if (nSubResult == 1) {
-          pMsg->bHandled = 1;
-          pMsg->dwResult = 0;
+          pMsg->useresult = 1;
+          pMsg->result = 0;
           Storm::SMsgBreakHandlerChain(pMsg);
           return;
         }
@@ -238,7 +238,7 @@ void __stdcall InputDialogClickHandler(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000a42aa
-void __stdcall InputDialogMouseUp(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputDialogMouseUp(PARAMS * pMsg) {
     int nResult;
     DWORD dwTickCount;
     D2DialogSubStrc* pSubEntry;
@@ -246,13 +246,13 @@ void __stdcall InputDialogMouseUp(D2UIMouseMsgStrc * pMsg) {
     int32_t nLine;
     fpDialogFunc pfnOnClick;
     D2DialogStrc* pDialog = gpDialogActual;
-    int nMouseX = pMsg->uLParam.sMousePos.nMouseX;
-    int nMouseY = pMsg->uLParam.sMousePos.nMouseY;
+    int nMouseX = pMsg->lparam.sMousePos.nMouseX;
+    int nMouseY = pMsg->lparam.sMousePos.nMouseY;
     BOOL bMiniPanelFlag = ui::GetUIFlag(UI_MINIPANEL);
     if (!bMiniPanelFlag || (bMiniPanelFlag = MiniPanel::IsMouseInArea(nMouseX, nMouseY) , !bMiniPanelFlag)) {
       ::UIWidget* self;
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
       if (!pDialog) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x123);
@@ -316,7 +316,7 @@ void __stdcall InputDialogMouseUp(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000a43c1
-void __stdcall InputDialogMouseDown(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputDialogMouseDown(PARAMS * pMsg) {
     D2DialogSubStrc* pDialogSubItem;
     ::UIWidget* self;
     int iResult;
@@ -332,16 +332,16 @@ void __stdcall InputDialogMouseDown(D2UIMouseMsgStrc * pMsg) {
     DWORD dwTickCount;
     dwTickCount = GetTickCount();
     if (pDialog->nTickcount + 0x50U > dwTickCount) {
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
 
     for (pDialogSubItem = pDialog->pDialogSub; pDialogSubItem; pDialogSubItem = pDialogSubItem->pNext) {
       if (pDialogSubItem->pWidget && pDialogSubItem->pWidget->pVtable->OnMouseDown(pDialogSubItem->pWidget, pMsg) == 1) {
-        pMsg->bHandled = 1;
-        pMsg->dwResult = 0;
+        pMsg->useresult = 1;
+        pMsg->result = 0;
         Storm::SMsgBreakHandlerChain(pMsg);
         return;
       }
@@ -350,9 +350,9 @@ void __stdcall InputDialogMouseDown(D2UIMouseMsgStrc * pMsg) {
     pDialog->nDrawMode = 1;
     if (!sHandleMouseDownEvent(pDialog, pMsg)) {
       BOOL bMiniPanelFlag;
-      nMouseX = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
+      nMouseX = (int32_t)pMsg->lparam.sMousePos.nMouseX;
       iResult = pDialog->pCoords2.x;
-      nMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
+      nMouseY = (int32_t)pMsg->lparam.sMousePos.nMouseY;
       if (nMouseX < iResult - 4 || nMouseX > pDialog->nBackgroundWidth + 4 + iResult || (iResult = pDialog->pCoords2.y , nMouseY < iResult - 4) || nMouseY > pDialog->nBackgroundHeight + 4 + iResult) {
         bMiniPanelFlag = ui::GetUIFlag(UI_MINIPANEL);
         if (bMiniPanelFlag) {
@@ -371,8 +371,8 @@ void __stdcall InputDialogMouseDown(D2UIMouseMsgStrc * pMsg) {
           if (bMiniPanelFlag) {
             bMiniPanelFlag = ui::IsMouseOnStatButton(Path::DrawGetTypeOfBorder(), nMouseX, nMouseY);
             if (bMiniPanelFlag) {
-              pMsg->bHandled = 1;
-              pMsg->dwResult = 0;
+              pMsg->useresult = 1;
+              pMsg->result = 0;
               Storm::SMsgBreakHandlerChain(pMsg);
             }
           }
@@ -395,15 +395,15 @@ void __stdcall InputDialogMouseDown(D2UIMouseMsgStrc * pMsg) {
       }
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 000a4bc8
-static void __stdcall sHandleEscapeKeyEvent(int32_t bInvokeDialogFunc, D2UIMouseMsgStrc * pMsg) {
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+static void __stdcall sHandleEscapeKeyEvent(int32_t bInvokeDialogFunc, PARAMS * pMsg) {
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
     if (!bInvokeDialogFunc) {
       return;
@@ -423,7 +423,7 @@ static void __stdcall sHandleEscapeKeyEvent(int32_t bInvokeDialogFunc, D2UIMouse
 }
 
 // 1.14d mac: 000a4266
-void __stdcall InputDialogEscapeKey(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputDialogEscapeKey(PARAMS * pMsg) {
     D2DialogStrc* pDialogActual = gpDialogActual;
     if (!gpDialogActual->bEscapeOverChat) {
       BOOL bChatBoxFlag;
@@ -437,8 +437,8 @@ void __stdcall InputDialogEscapeKey(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000a4132
-void __stdcall InputDialogMouseWheel(D2UIMouseMsgStrc * pMsg) {
-    short int wWheelDelta = GET_WHEEL_DELTA_WPARAM(pMsg->nWParam);
+void __stdcall InputDialogMouseWheel(PARAMS * pMsg) {
+    short int wWheelDelta = GET_WHEEL_DELTA_WPARAM(pMsg->wparam);
     if (wWheelDelta) {
       int nScrollTicks = wWheelDelta / WHEEL_DELTA;
       if (nScrollTicks) {
@@ -463,27 +463,27 @@ void __stdcall InputDialogMouseWheel(D2UIMouseMsgStrc * pMsg) {
       }
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 000a4890
-void __stdcall InputDialogConfirm(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputDialogConfirm(PARAMS * pMsg) {
     D2DialogStrc* pDialog = gpDialogActual;
     if (gpDialogActual) {
       DWORD dwTickCount;
       dwTickCount = GetTickCount();
       if (pDialog->nTickcount + 0x50U > dwTickCount) {
-        pMsg->bHandled = 1;
-        pMsg->dwResult = 0;
+        pMsg->useresult = 1;
+        pMsg->result = 0;
         Storm::SMsgBreakHandlerChain(pMsg);
         return;
       }
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
     D2DialogStrc* t2_c0 = gpDialogActual;
     if (!t2_c0) {
@@ -499,10 +499,10 @@ void __stdcall InputDialogConfirm(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000a46aa
-void __stdcall InputDialogNavigateUp(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputDialogNavigateUp(PARAMS * pMsg) {
     int nSubResult;
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
     D2DialogStrc* pDialog = gpDialogActual;
     if (!gpDialogActual) {
@@ -531,10 +531,10 @@ void __stdcall InputDialogNavigateUp(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000a473e
-void __stdcall InputDialogNavigateDown(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputDialogNavigateDown(PARAMS * pMsg) {
     int nSubResult;
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
     D2DialogStrc* pDialog = gpDialogActual;
     if (!gpDialogActual) {
@@ -563,10 +563,10 @@ void __stdcall InputDialogNavigateDown(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000a4582
-void __stdcall InputDialogPageUp(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputDialogPageUp(PARAMS * pMsg) {
     int nSubResult;
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
     D2DialogStrc* pDialog = gpDialogActual;
     if (!gpDialogActual) {
@@ -595,10 +595,10 @@ void __stdcall InputDialogPageUp(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000a4616
-void __stdcall InputDialogPageDown(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputDialogPageDown(PARAMS * pMsg) {
     int nSubResult;
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
     D2DialogStrc* pDialog = gpDialogActual;
     if (!gpDialogActual) {
@@ -652,10 +652,10 @@ static int sHandleEnterKeyEvent(void * pDialog, uint32_t nKeyCode) {
 }
 
 // 1.14d mac: 000a47d2
-void __stdcall InputDialogEnterKey(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputDialogEnterKey(PARAMS * pMsg) {
     fpDialogFunc pfnCallback;
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
     D2DialogStrc* pDialog = gpDialogActual;
     if (!gpDialogActual) {
@@ -687,7 +687,7 @@ void __stdcall InputDialogEnterKey(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000a48db
-void __stdcall InputDialogKeyHandler(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputDialogKeyHandler(PARAMS * pMsg) {
     int iResult;
     D2DialogSubStrc* pDialogSub;
     D2DialogStrc* pDialog = gpDialogActual;
@@ -707,15 +707,15 @@ void __stdcall InputDialogKeyHandler(D2UIMouseMsgStrc * pMsg) {
       }
     }
 
-    iResult = sHandleEnterKeyEvent(pDialog, (uint32_t)pMsg->nWParam);
+    iResult = sHandleEnterKeyEvent(pDialog, (uint32_t)pMsg->wparam);
     if (iResult) {
       return;
     }
-    if (pMsg->nWParam == 0xd) {
+    if (pMsg->wparam == 0xd) {
       InputDialogEnterKey(pMsg);
       return;
     }
-    if (pMsg->nWParam == 0x1b) {
+    if (pMsg->wparam == 0x1b) {
       InputDialogConfirm(pMsg);
       return;
     }
@@ -723,8 +723,8 @@ void __stdcall InputDialogKeyHandler(D2UIMouseMsgStrc * pMsg) {
       return;
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 

@@ -37,11 +37,11 @@ typedef int32_t (__fastcall *fnAppModeRun)(D2IniConfigStrc * pD2IniConfig);
 #endif
 #ifndef RECON_FPTD_pfnSCmdUnknownArgCallback
 #define RECON_FPTD_pfnSCmdUnknownArgCallback
-typedef int (__stdcall *pfnSCmdUnknownArgCallback)(char * szArg);
+typedef int (__stdcall *SCMDEXTRACALLBACK)(char * szArg);
 #endif
 #ifndef RECON_FPTD_pfnSCmdErrorCallback
 #define RECON_FPTD_pfnSCmdErrorCallback
-typedef int32_t (__stdcall *pfnSCmdErrorCallback)(uint32_t * pErrorInfo);
+typedef int32_t (__stdcall *SCMDERRORCALLBACK)(uint32_t * pErrorInfo);
 #endif
 #ifndef RECON_FPTD_WndProcB
 #define RECON_FPTD_WndProcB

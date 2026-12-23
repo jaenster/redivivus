@@ -15,7 +15,7 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2UIMouseMsgStrc;
+struct PARAMS;
 
 // Data types
 #ifndef _WIN32  // provided by the Win32 SDK / CRT on Windows
@@ -115,9 +115,9 @@ namespace D2Client::UI::Chat {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 void __stdcall InitEmpty();
 // @sourcefile .\UI\chat.cpp
-void __stdcall InputHandleIMENotify(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputHandleIMENotify(struct PARAMS * pMsg);
 uint8_t __stdcall CheckIMELanguage();
-void __stdcall ResetIMEState(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall ResetIMEState(struct PARAMS * pMsg);
 void __stdcall InitIME();
 // @sourcefile .\UI\chat.cpp
 void __stdcall ShutdownIME();
@@ -129,14 +129,14 @@ void __stdcall DrawChatInput();
 void __stdcall RestoreFromHistory();
 void __stdcall ScrollHistory(int32_t nDirection);
 BOOL __stdcall ParseCommand(char * * ppszText, uint8_t * pbCommandType, char * szOutParam);
-void __stdcall CheckChatboxBounds(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputHandleChatScroll(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall CheckChatboxBounds(struct PARAMS * pMsg);
+void __stdcall InputHandleChatScroll(struct PARAMS * pMsg);
 bool __fastcall IsWideStringASCII(uint16_t * wszText);
 void __stdcall InitHistoryIndices();
 void __stdcall ClearInput();
 // Routes incoming BNet chat packet by type - handles whispers, emotes, broadcasts, system messages
 BOOL __stdcall ProcessBattleNetMessage();
-void __stdcall InputHandleChatCharInput(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputHandleChatCharInput(struct PARAMS * pMsg);
 void StaticInitGwszChatInputText();
 void StaticInitGaChatHistoryBuffer();
 void StaticInitGwcIMECompositionString();

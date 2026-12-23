@@ -273,7 +273,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "UNIT",
         "eD2PlayerAnimMode",
         "UNIT_TYPE",
@@ -310,7 +310,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "UNIT",
         "eD2GSGameType",
         "int32_t",

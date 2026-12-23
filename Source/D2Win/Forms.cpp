@@ -20,7 +20,7 @@ namespace D2Win::Forms {
 
 // Registers window message/command/key handler based on type. Type 0 = message handler (rejects 0x111/0x101/0x100), type 1 = command, type 2 = key up, type 3 = key down. Forwards to appropriate WND_Register* function.
 // 1.14d mac: 0004fa60
-void __fastcall RegisterWindowHandler(HWND hWnd, int32_t nHandlerType, int32_t nMessage, pfnSEvtHandler pCallback) {
+void __fastcall RegisterWindowHandler(HWND hWnd, int32_t nHandlerType, int32_t nMessage, SEVTHANDLER pCallback) {
     if (!hWnd) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13);
       exit(-1);
@@ -56,7 +56,7 @@ void __fastcall RegisterWindowHandler(HWND hWnd, int32_t nHandlerType, int32_t n
 
 // Unregisters window message/command/key handler. Type 0 = message (rejects 0x111/0x101/0x100), type 1 = command, type 2 = key up, type 3 = key down. Forwards to appropriate WND_Unregister* function.
 // 1.14d mac: 0004fb84
-void __fastcall UnregisterWindowHandler(HWND hWnd, int32_t nHandlerType, uint32_t nMessage, pfnSEvtHandler pCallback) {
+void __fastcall UnregisterWindowHandler(HWND hWnd, int32_t nHandlerType, uint32_t nMessage, SEVTHANDLER pCallback) {
     if (!hWnd) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x30);
       exit(-1);
@@ -99,7 +99,7 @@ void __fastcall RegisterWindowHandlerArray(HWND hWnd, D2WinWndHandlerStrc * pHan
     }
 
     for (uint32_t i = 0; i < (uint32_t)nHandlerCount; i++) {
-      RegisterWindowHandler(hWnd, pHandlerArray[i].nType, pHandlerArray[i].nMessage, (pfnSEvtHandler)pHandlerArray[i].pfnCallback);
+      RegisterWindowHandler(hWnd, pHandlerArray[i].nType, pHandlerArray[i].nMessage, (SEVTHANDLER)pHandlerArray[i].pfnCallback);
     }
 }
 
@@ -112,7 +112,7 @@ void __fastcall UnregisterWindowHandlerArray(HWND hWnd, D2WinWndHandlerStrc * pH
     }
 
     for (uint32_t i = 0; i < (uint32_t)nHandlerCount; i++) {
-      UnregisterWindowHandler(hWnd, pHandlerArray[i].nType, pHandlerArray[i].nMessage, (pfnSEvtHandler)pHandlerArray[i].pfnCallback);
+      UnregisterWindowHandler(hWnd, pHandlerArray[i].nType, pHandlerArray[i].nMessage, (SEVTHANDLER)pHandlerArray[i].pfnCallback);
     }
 }
 

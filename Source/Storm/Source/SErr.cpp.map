@@ -876,7 +876,7 @@
         "UndecorateObjectName",
         "SStrLen",
         "SStrPrintf",
-        "WndGetActiveWindow",
+        "SMsgGetDefaultWindow",
         "InternalLeaveCriticalSection",
         "__break",
         "SetShutdownFlag"

@@ -15,7 +15,7 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2UIMouseMsgStrc;
+struct PARAMS;
 typedef uint32_t eD2UIvars;
 typedef uint32_t eD2UIvarsSetType;
 
@@ -40,21 +40,21 @@ void __stdcall DrawWhiteBulletXpac();
 void __stdcall DrawSellBtn();
 void __stdcall DrawDarkOverlay();
 void __stdcall FreeHelpBorder();
-void __stdcall InputHelpCloseButtonDown(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall MiniPanelKey(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputHelpCloseButtonDown(struct PARAMS * pMsg);
+void __stdcall MiniPanelKey(struct PARAMS * pMsg);
 void __stdcall HideMiniPanel();
 void __stdcall DrawHelpButtonTooltip();
 void __stdcall DrawHelpButton();
-void __stdcall InputHelpScrollButtonDown(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputHelpScrollButtonUp(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputHelpScrollButtonDown(struct PARAMS * pMsg);
+void __stdcall InputHelpScrollButtonUp(struct PARAMS * pMsg);
 int32_t __fastcall CenterTextAndGetX(uint16_t nStringId, int32_t nCenterX);
 void __stdcall DrawHelpXpac();
 void __stdcall DrawHelpClassic();
 void __stdcall DrawBackgroundHelpMenu();
-void __stdcall InputHelpCloseButtonUp(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall OnEscapeOrSpace(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputHelpCloseButtonUp(struct PARAMS * pMsg);
+void __stdcall OnEscapeOrSpace(struct PARAMS * pMsg);
 void __fastcall SetUIVarW(eD2UIvars eUIVar, eD2UIvarsSetType eUIVarSetType, uint32_t nUnused);
-void __stdcall MiniPanelKey2(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall MiniPanelKey2(struct PARAMS * pMsg);
 #endif // D2_MODULE_D2Client
 // 2 internal functions (defined in .cpp)
 

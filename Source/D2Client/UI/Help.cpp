@@ -272,33 +272,33 @@ void __stdcall FreeHelpBorder() {
 }
 
 // 1.14d mac: 000a8545
-void __stdcall InputHelpCloseButtonDown(D2UIMouseMsgStrc * pMsg) {
-    int nMouseX = pMsg->uLParam.sMousePos.nMouseX;
-    int nMouseY = pMsg->uLParam.sMousePos.nMouseY;
+void __stdcall InputHelpCloseButtonDown(PARAMS * pMsg) {
+    int nMouseX = pMsg->lparam.sMousePos.nMouseX;
+    int nMouseY = pMsg->lparam.sMousePos.nMouseY;
     if (D2gfx::D2GFX::GetResolutionMode() == 2) {
       if (nMouseX >= 0x2ad && nMouseX <= 0x2cd && nMouseY >= 0x18 && nMouseY <= 0x38) {
         gpHelpCloseButton = 1;
-        pMsg->bHandled = 1;
-        pMsg->dwResult = 0;
+        pMsg->useresult = 1;
+        pMsg->result = 0;
         Storm::SMsgBreakHandlerChain(pMsg);
         return;
       }
     } else if (nMouseX >= 0x20d && nMouseX <= 0x22d && nMouseY >= 0x18 && nMouseY <= 0x38) {
       gpHelpCloseButton = 1;
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
 
     GAME::Game::ClearQueuedClicks();
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 000a871a
-void __stdcall MiniPanelKey(D2UIMouseMsgStrc * pMsg) {
+void __stdcall MiniPanelKey(PARAMS * pMsg) {
 
 }
 
@@ -381,7 +381,7 @@ void __stdcall DrawHelpButton() {
 }
 
 // 1.14d mac: 000a8adf
-void __stdcall InputHelpScrollButtonDown(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputHelpScrollButtonDown(PARAMS * pMsg) {
     if (gpHelpScrollButtonUp) {
       return;
     }
@@ -395,13 +395,13 @@ void __stdcall InputHelpScrollButtonDown(D2UIMouseMsgStrc * pMsg) {
     }
 
     gpHelpScrollButtonDown = 1;
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 000a8b7d
-void __stdcall InputHelpScrollButtonUp(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputHelpScrollButtonUp(PARAMS * pMsg) {
     if (gpHelpScrollButtonUp) {
       return;
     }
@@ -419,8 +419,8 @@ void __stdcall InputHelpScrollButtonUp(D2UIMouseMsgStrc * pMsg) {
     bSeenHelpMenu = 1;
     Storm::Source::SReg::SRegSaveValue("Diablo II", "Help Menu", 1, 1);
     gpHelpScrollButtonDown = 0;
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
@@ -900,24 +900,24 @@ void __stdcall DrawBackgroundHelpMenu() {
 }
 
 // 1.14d mac: 000a85b6
-void __stdcall InputHelpCloseButtonUp(D2UIMouseMsgStrc * pMsg) {
-    int nMouseX = pMsg->uLParam.sMousePos.nMouseX;
-    int nMouseY = pMsg->uLParam.sMousePos.nMouseY;
+void __stdcall InputHelpCloseButtonUp(PARAMS * pMsg) {
+    int nMouseX = pMsg->lparam.sMousePos.nMouseX;
+    int nMouseY = pMsg->lparam.sMousePos.nMouseY;
     if (gpHelpCloseButton) {
       if (D2gfx::D2GFX::GetResolutionMode() == 2) {
         if (nMouseX >= 0x2ad && nMouseX <= 0x2cd && nMouseY >= 0x18 && nMouseY <= 0x38) {
           ui::SetUIFlag(UI_HELPSCREEN, UI_TOGGLE, 0);
           HideMiniPanel();
-          pMsg->bHandled = 1;
-          pMsg->dwResult = 0;
+          pMsg->useresult = 1;
+          pMsg->result = 0;
           Storm::SMsgBreakHandlerChain(pMsg);
           return;
         }
       } else if (nMouseX >= 0x20d && nMouseX <= 0x22d && nMouseY >= 0x18 && nMouseY <= 0x38) {
         ui::SetUIFlag(UI_HELPSCREEN, UI_TOGGLE, 0);
         HideMiniPanel();
-        pMsg->bHandled = 1;
-        pMsg->dwResult = 0;
+        pMsg->useresult = 1;
+        pMsg->result = 0;
         Storm::SMsgBreakHandlerChain(pMsg);
         return;
       }
@@ -925,13 +925,13 @@ void __stdcall InputHelpCloseButtonUp(D2UIMouseMsgStrc * pMsg) {
 
     gpHelpCloseButton = 0;
     GAME::Game::ClearQueuedClicks();
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 000a86bf
-void __stdcall OnEscapeOrSpace(D2UIMouseMsgStrc * pMsg) {
+void __stdcall OnEscapeOrSpace(PARAMS * pMsg) {
     ui::SetUIFlag(UI_HELPSCREEN, UI_RESET, 0);
     if (!gbMiniPanel) {
       return;
@@ -953,7 +953,7 @@ void __fastcall SetUIVarW(eD2UIvars eUIVar, eD2UIvarsSetType eUIVarSetType, uint
     gbMiniPanel = 0;
 }
 
-void __stdcall MiniPanelKey2(D2UIMouseMsgStrc * pMsg) {
+void __stdcall MiniPanelKey2(PARAMS * pMsg) {
 
 }
 

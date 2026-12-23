@@ -16,7 +16,7 @@
 
 // Forward declarations
 struct D2CharStatsTxt;
-struct D2UIMouseMsgStrc;
+struct PARAMS;
 struct UNIT;
 struct DC6;
 struct EHExceptionRecord;
@@ -28,7 +28,7 @@ struct _CONTEXT;
 #endif // _WIN32
 #ifndef RECON_FPTD_fnD2InitUIFlagFunction
 #define RECON_FPTD_fnD2InitUIFlagFunction
-typedef void (__stdcall *fnD2InitUIFlagFunction)(struct D2UIMouseMsgStrc * pMouseMsg);
+typedef void (__stdcall *fnD2InitUIFlagFunction)(struct PARAMS * pMouseMsg);
 #endif
 
 // Data types
@@ -64,7 +64,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2UberBossImmunityStrc {
 struct D2UIFlagInitStrc {
     /* 0x00 */ int32_t eEventType; // 0=Message, 1=Command, 2=KeyUp, 3=KeyDown
     /* 0x04 */ int32_t nMessageOrKeyCode; // Windows message ID or virtual key code
-    /* 0x08 */ void (__stdcall *pfHandler)(struct D2UIMouseMsgStrc *); // Event handler callback function
+    /* 0x08 */ void (__stdcall *pfHandler)(struct PARAMS *); // Event handler callback function
 };
 
 #endif // D2_DEFINED_D2UIFlagInitStrc
@@ -125,7 +125,7 @@ void * __fastcall MoveArgumentToEAX15(void * pValue);
 void * __fastcall MoveArgumentToEAX16(void * pValue);
 void * __fastcall MoveArgumentToEAX17(void * pValue);
 int Unknown5();
-void __stdcall InputClearChatMessages(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputClearChatMessages(struct PARAMS * pMsg);
 struct DC6 * __fastcall ArchiveLoadOverlayImageUsedInGame(char * pFilename);
 void __stdcall InitGlobalsWithColors();
 void * __fastcall MoveArgumentToEAX(void * pValue);
@@ -222,25 +222,25 @@ void ControlConfigRevertAndClose();
 void __stdcall ControlConfigInit();
 void __stdcall ControlConfigShutdown();
 void __fastcall ControlConfigOnToggleUI(int32_t bClose);
-void __stdcall InitConfigUiFlags(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputSkillTreeScroll(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputSkillTreeNavigateUp(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputSkillTreeNavigateDown(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputConfigToggleLeft(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputConfigToggleRight(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputConfigAcceptBinding(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputConfigCancel(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InitConfigUiFlags(struct PARAMS * pMsg);
+void __stdcall InputSkillTreeScroll(struct PARAMS * pMsg);
+void __stdcall InputSkillTreeNavigateUp(struct PARAMS * pMsg);
+void __stdcall InputSkillTreeNavigateDown(struct PARAMS * pMsg);
+void __stdcall InputConfigToggleLeft(struct PARAMS * pMsg);
+void __stdcall InputConfigToggleRight(struct PARAMS * pMsg);
+void __stdcall InputConfigAcceptBinding(struct PARAMS * pMsg);
+void __stdcall InputConfigCancel(struct PARAMS * pMsg);
 void __stdcall ConfigKeyBindModeEnable();
 void __stdcall ConfigKeyBindModeDisable(int32_t bRestoreDrawHandlers);
 void __stdcall ConfigKeyBindModeCancelAndRevert();
-void __stdcall InputConfigMouseDown(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputConfigConfirmEntry(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputConfigScreenOpen(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputConfigKeyBind(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputConfigKeyBindAlternate(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputConfigMouseClick(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputConfigMouseButtonHandler(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputConfigMouseWheelScroll(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputConfigMouseDown(struct PARAMS * pMsg);
+void __stdcall InputConfigConfirmEntry(struct PARAMS * pMsg);
+void __stdcall InputConfigScreenOpen(struct PARAMS * pMsg);
+void __stdcall InputConfigKeyBind(struct PARAMS * pMsg);
+void __stdcall InputConfigKeyBindAlternate(struct PARAMS * pMsg);
+void __stdcall InputConfigMouseClick(struct PARAMS * pMsg);
+void __stdcall InputConfigMouseButtonHandler(struct PARAMS * pMsg);
+void __stdcall InputConfigMouseWheelScroll(struct PARAMS * pMsg);
 void __stdcall LoadLevelUpPanelImages();
 void __stdcall FreeLevelUpPanelImages();
 void __stdcall UpdateNewStatSkillIcons();
@@ -248,10 +248,10 @@ BOOL __fastcall IsMouseOnStatButton(int32_t nPanelMode, int32_t nMouseX, int32_t
 int __stdcall GetNewStatPointsCount();
 BOOL __fastcall IsMouseOnSkillButton(int32_t nPanelMode, int32_t nMouseX, int32_t nMouseY);
 int __stdcall GetNewSkillPointsCount();
-void __stdcall InputStatScreenButtonDown(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputSkillTreeButtonDown(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputStatScreenButtonUp(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputSkillTreeButtonUp(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputStatScreenButtonDown(struct PARAMS * pMsg);
+void __stdcall InputSkillTreeButtonDown(struct PARAMS * pMsg);
+void __stdcall InputStatScreenButtonUp(struct PARAMS * pMsg);
+void __stdcall InputSkillTreeButtonUp(struct PARAMS * pMsg);
 bool __stdcall CanAllocStatPoint(int32_t nBorderType);
 void __stdcall DrawLevelUpButtonLeft();
 void __stdcall DrawNewStatPointsII();
@@ -265,8 +265,8 @@ void __fastcall DrawTextCentered(int32_t nPositionXStart, int32_t nPositionY, in
 int32_t __stdcall GetStatValueForDisplay(int32_t nUnit);
 int32_t __stdcall BuildStatWindowDescriptions();
 int __fastcall AppendColorCodeToString(uint16_t * pWszString, uint16_t * * pNextLineOut);
-void __stdcall InputStatScreenMouseDown(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputStatScreenMouseUp(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputStatScreenMouseDown(struct PARAMS * pMsg);
+void __stdcall InputStatScreenMouseUp(struct PARAMS * pMsg);
 void __stdcall ClearGoldStashMode();
 void __stdcall SetGoldStashMode();
 void __stdcall PrecomputeStatDescriptionWidths();
@@ -282,12 +282,12 @@ int __stdcall TradeGetTradeStatus();
 void __stdcall CharFreePanelAssets3();
 void __stdcall CharFreePanelAssets4();
 void __stdcall FreeHoradricCubeAssets();
-void __stdcall PacketSendUnitInteraction0x44(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall PacketSendUnitInteraction0x44(struct PARAMS * pMsg);
 void __stdcall DrawCash();
 BOOL __stdcall NPCShopIsRepairTabActive();
 void __stdcall ShowHoradricCubeTransmuteDialog();
 BOOL __stdcall NPCShopIsRepairTabActiveThunk();
-void __stdcall InputGambleRepairClick(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputGambleRepairClick(struct PARAMS * pMsg);
 void __fastcall HandleHoradricCubePacket(uint8_t * pPacket);
 void __fastcall OpenHoradricCubeWithNpcInteraction(int nNpcShopTab);
 _EXCEPTION_DISPOSITION __GSHandlerCheck_EH_6ca05c(struct EHExceptionRecord * pExceptionRecord, struct EHRegistrationNode * pRegistrationNode, struct _CONTEXT * pContext, void * pDispatcherContext);

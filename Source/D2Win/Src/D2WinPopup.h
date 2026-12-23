@@ -15,7 +15,7 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2UIMouseMsgStrc;
+struct PARAMS;
 struct D2WinPopup;
 struct D2WinPopupEntry;
 
@@ -34,7 +34,7 @@ BOOL __stdcall IsActiveAndVisible();
 // Adds a message entry to the popup. Validates message count (max 8), copies 132-byte message data into next slot, calculates text width using font 1, updates popup width/height. Returns TRUE on success.
 BOOL __stdcall AddMessage(struct D2WinPopupEntry * pEntry);
 // Handles click event on popup. Validates popup state, checks if a message is selected (nSelectedIndex != -1), retrieves callback function pointer for selected message, executes callback if present.
-BOOL __stdcall HandleClick(struct D2UIMouseMsgStrc * pMsg);
+BOOL __stdcall HandleClick(struct PARAMS * pMsg);
 #endif // D2_MODULE_D2Win
 
 } // namespace D2Win::Src::D2WinPopup

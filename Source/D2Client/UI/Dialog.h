@@ -17,7 +17,7 @@
 // Forward declarations
 struct D2DialogStrc;
 struct D2DialogStringData;
-struct D2UIMouseMsgStrc;
+struct PARAMS;
 struct UIWidget;
 #ifndef RECON_FPTD_UIWidget_Draw
 #define RECON_FPTD_UIWidget_Draw
@@ -29,39 +29,39 @@ typedef int (__thiscall *UIWidget_GetValue)(::UIWidget * pThis);
 #endif
 #ifndef RECON_FPTD_UIWidget_OnChar
 #define RECON_FPTD_UIWidget_OnChar
-typedef int (__thiscall *UIWidget_OnChar)(::UIWidget * pThis, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__thiscall *UIWidget_OnChar)(::UIWidget * pThis, struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_UIWidget_OnDownArrow
 #define RECON_FPTD_UIWidget_OnDownArrow
-typedef int (__thiscall *UIWidget_OnDownArrow)(::UIWidget * pThis, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__thiscall *UIWidget_OnDownArrow)(::UIWidget * pThis, struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_UIWidget_OnLeftArrow
 #define RECON_FPTD_UIWidget_OnLeftArrow
-typedef int (__thiscall *UIWidget_OnLeftArrow)(::UIWidget * pThis, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__thiscall *UIWidget_OnLeftArrow)(::UIWidget * pThis, struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_UIWidget_OnMouseDown
 #define RECON_FPTD_UIWidget_OnMouseDown
-typedef int (__thiscall *UIWidget_OnMouseDown)(::UIWidget * pThis, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__thiscall *UIWidget_OnMouseDown)(::UIWidget * pThis, struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_UIWidget_OnMouseMove
 #define RECON_FPTD_UIWidget_OnMouseMove
-typedef int (__thiscall *UIWidget_OnMouseMove)(::UIWidget * pThis, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__thiscall *UIWidget_OnMouseMove)(::UIWidget * pThis, struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_UIWidget_OnMouseUp
 #define RECON_FPTD_UIWidget_OnMouseUp
-typedef int (__thiscall *UIWidget_OnMouseUp)(::UIWidget * pThis, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__thiscall *UIWidget_OnMouseUp)(::UIWidget * pThis, struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_UIWidget_OnMouseWheel
 #define RECON_FPTD_UIWidget_OnMouseWheel
-typedef int (__thiscall *UIWidget_OnMouseWheel)(::UIWidget * pThis, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__thiscall *UIWidget_OnMouseWheel)(::UIWidget * pThis, struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_UIWidget_OnRightArrow
 #define RECON_FPTD_UIWidget_OnRightArrow
-typedef int (__thiscall *UIWidget_OnRightArrow)(::UIWidget * pThis, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__thiscall *UIWidget_OnRightArrow)(::UIWidget * pThis, struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_UIWidget_OnUpArrow
 #define RECON_FPTD_UIWidget_OnUpArrow
-typedef int (__thiscall *UIWidget_OnUpArrow)(::UIWidget * pThis, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__thiscall *UIWidget_OnUpArrow)(::UIWidget * pThis, struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_UIWidget_ScalarDeletingDestructor
 #define RECON_FPTD_UIWidget_ScalarDeletingDestructor
@@ -73,7 +73,7 @@ typedef int (__stdcall *fpDialogFunc)();
 #endif
 #ifndef RECON_FPTD_fpUIWidgetCharFilter
 #define RECON_FPTD_fpUIWidgetCharFilter
-typedef int (__fastcall *fpUIWidgetCharFilter)(::UIWidget * pWidget, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__fastcall *fpUIWidgetCharFilter)(::UIWidget * pWidget, struct PARAMS * pMsg);
 #endif
 
 struct UIWidget;
@@ -92,7 +92,7 @@ struct D2DialogSubStrc {
 #define D2_DEFINED_UIWidget
 struct UIWidget {
     /* 0x00 */ struct UIWidgetVtable * pVtable;
-    /* 0x04 */ int (__fastcall *pfnCharFilter)(::UIWidget *, struct D2UIMouseMsgStrc *);
+    /* 0x04 */ int (__fastcall *pfnCharFilter)(::UIWidget *, struct PARAMS *);
 };
 
 #endif // D2_DEFINED_UIWidget
@@ -101,15 +101,15 @@ struct UIWidget {
 struct UIWidgetVtable {
     /* 0x00 */ ::UIWidget * (__thiscall *ScalarDeletingDestructor)(::UIWidget *, uint32_t);
     /* 0x04 */ void (__thiscall *Draw)(::UIWidget *);
-    /* 0x08 */ int (__thiscall *OnMouseWheel)(::UIWidget *, struct D2UIMouseMsgStrc *);
-    /* 0x0C */ int (__thiscall *OnMouseDown)(::UIWidget *, struct D2UIMouseMsgStrc *);
-    /* 0x10 */ int (__thiscall *OnMouseUp)(::UIWidget *, struct D2UIMouseMsgStrc *);
-    /* 0x14 */ int (__thiscall *OnMouseMove)(::UIWidget *, struct D2UIMouseMsgStrc *);
-    /* 0x18 */ int (__thiscall *OnChar)(::UIWidget *, struct D2UIMouseMsgStrc *);
-    /* 0x1C */ int (__thiscall *OnUpArrow)(::UIWidget *, struct D2UIMouseMsgStrc *);
-    /* 0x20 */ int (__thiscall *OnDownArrow)(::UIWidget *, struct D2UIMouseMsgStrc *);
-    /* 0x24 */ int (__thiscall *OnRightArrow)(::UIWidget *, struct D2UIMouseMsgStrc *);
-    /* 0x28 */ int (__thiscall *OnLeftArrow)(::UIWidget *, struct D2UIMouseMsgStrc *);
+    /* 0x08 */ int (__thiscall *OnMouseWheel)(::UIWidget *, struct PARAMS *);
+    /* 0x0C */ int (__thiscall *OnMouseDown)(::UIWidget *, struct PARAMS *);
+    /* 0x10 */ int (__thiscall *OnMouseUp)(::UIWidget *, struct PARAMS *);
+    /* 0x14 */ int (__thiscall *OnMouseMove)(::UIWidget *, struct PARAMS *);
+    /* 0x18 */ int (__thiscall *OnChar)(::UIWidget *, struct PARAMS *);
+    /* 0x1C */ int (__thiscall *OnUpArrow)(::UIWidget *, struct PARAMS *);
+    /* 0x20 */ int (__thiscall *OnDownArrow)(::UIWidget *, struct PARAMS *);
+    /* 0x24 */ int (__thiscall *OnRightArrow)(::UIWidget *, struct PARAMS *);
+    /* 0x28 */ int (__thiscall *OnLeftArrow)(::UIWidget *, struct PARAMS *);
     /* 0x2C */ int (__thiscall *GetValue)(::UIWidget *);
 };
 
@@ -120,18 +120,18 @@ namespace D2Client::UI::Dialog {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 struct D2DialogStrc * __stdcall GetActualDialog();
-void __stdcall InputDialogClickHandler(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputDialogMouseUp(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputDialogMouseDown(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputDialogEscapeKey(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputDialogMouseWheel(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputDialogConfirm(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputDialogNavigateUp(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputDialogNavigateDown(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputDialogPageUp(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputDialogPageDown(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputDialogEnterKey(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputDialogKeyHandler(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputDialogClickHandler(struct PARAMS * pMsg);
+void __stdcall InputDialogMouseUp(struct PARAMS * pMsg);
+void __stdcall InputDialogMouseDown(struct PARAMS * pMsg);
+void __stdcall InputDialogEscapeKey(struct PARAMS * pMsg);
+void __stdcall InputDialogMouseWheel(struct PARAMS * pMsg);
+void __stdcall InputDialogConfirm(struct PARAMS * pMsg);
+void __stdcall InputDialogNavigateUp(struct PARAMS * pMsg);
+void __stdcall InputDialogNavigateDown(struct PARAMS * pMsg);
+void __stdcall InputDialogPageUp(struct PARAMS * pMsg);
+void __stdcall InputDialogPageDown(struct PARAMS * pMsg);
+void __stdcall InputDialogEnterKey(struct PARAMS * pMsg);
+void __stdcall InputDialogKeyHandler(struct PARAMS * pMsg);
 void __stdcall InitSystem();
 void __stdcall ShutdownSystem();
 void __fastcall AllocDialogSub(struct D2DialogStrc * pDialog, void * pVtable, int32_t nUnused, int32_t nUnused2);

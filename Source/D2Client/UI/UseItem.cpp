@@ -138,12 +138,12 @@ void __fastcall TextHandleItemUse(int32_t nMouseX, int32_t nMouseY) {
 using ::D2Common::Units::GetClassIdInline;
 // @sourcefile .\UI\UseItem.cpp
 // 1.14d mac: 000fa813
-void __stdcall InputUseItemClick(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputUseItemClick(PARAMS * pMsg) {
     int nHandled;
-    uint32_t uMouseY = (uint32_t)pMsg->uLParam.sMousePos.nMouseY;
-    uint32_t nMouseX = (uint32_t)pMsg->uLParam.sMousePos.nMouseX;
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    uint32_t uMouseY = (uint32_t)pMsg->lparam.sMousePos.nMouseY;
+    uint32_t nMouseX = (uint32_t)pMsg->lparam.sMousePos.nMouseX;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
     DWORD dwTickCount = GetTickCount();
     if (dwTickCount - gnTextSystemInitFlag < 400) {
@@ -197,9 +197,9 @@ void __stdcall InputUseItemClick(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000fab45
-void __stdcall InputUseItemPassthrough(D2UIMouseMsgStrc * pMsg) {
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+void __stdcall InputUseItemPassthrough(PARAMS * pMsg) {
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
@@ -344,9 +344,9 @@ void __stdcall FreeHoradricCubeAssets() {
 }
 
 // 1.14d mac: 000faaa4
-void __stdcall PacketSendUnitInteraction0x44(D2UIMouseMsgStrc * pMsg) {
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+void __stdcall PacketSendUnitInteraction0x44(PARAMS * pMsg) {
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
     const int nMode = gnPlayerCashDisplay;
     if (nMode != 1) {
@@ -532,13 +532,13 @@ static BOOL sNPCShopGetActiveTabIndex(int32_t nMouseX, int32_t nMouseY) {
     return bHandled;
 }
 
-void __stdcall InputGambleRepairClick(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputGambleRepairClick(PARAMS * pMsg) {
     BOOL bTabHandled;
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
-    uint32_t nMouseX = (uint32_t)pMsg->uLParam.sMousePos.nMouseX;
-    uint32_t nMouseY = (uint32_t)pMsg->uLParam.sMousePos.nMouseY;
+    uint32_t nMouseX = (uint32_t)pMsg->lparam.sMousePos.nMouseX;
+    uint32_t nMouseY = (uint32_t)pMsg->lparam.sMousePos.nMouseY;
     if (gnPlayerCashDisplay == 2) {
       bTabHandled = sNPCShopGetActiveTabIndex(nMouseX, nMouseY);
       if (!bTabHandled) {

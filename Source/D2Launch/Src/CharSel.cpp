@@ -41,7 +41,7 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2CharSelStrc) == 0x350, "D2_NEW_AT
 
 #ifndef RECON_FPTD_fpD2WinScrollbarOnChange
 #define RECON_FPTD_fpD2WinScrollbarOnChange
-typedef void (__stdcall *fpD2WinScrollbarOnChange)(D2UIMouseMsgStrc * pUnderMouse);
+typedef void (__stdcall *fpD2WinScrollbarOnChange)(PARAMS * pUnderMouse);
 #endif
 
 static int nSelectedCharIndex = -0x1; D2_STATIC_GUARD(nSelectedCharIndex, "nSelectedCharIndex");

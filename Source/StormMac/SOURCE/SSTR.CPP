@@ -23,7 +23,7 @@ char* _strlwr(char* szString);
 
 #define ERROR_INVALID_PARAMETER 0x57
 
-static const uint32_t gnHashLowTable[16] = {
+static const uint32_t s_hashtable[16] = {
     0x486e26ee, 0xdcaa16b3, 0xe1918eef, 0x202dafdb, 0x341c7dc7, 0x1c365303, 0x40ef2d37, 0x65fd5e49,
     0xd6057177, 0x904ece93, 0x1c38024f, 0x98fd323b, 0xe3061ae7, 0xa39b0fa1, 0x9797f25f, 0xe4444563,
 };
@@ -272,14 +272,14 @@ uint32_t Storm::Source::SSTR::SStrHash(char* string, uint8_t flags, uint32_t see
             if (nChar == '/') {
                 nChar = '\\';
             }
-            seed = (seed + nAccum) ^ (gnHashLowTable[nChar >> 4] - gnHashLowTable[nChar & 0xf]);
+            seed = (seed + nAccum) ^ (s_hashtable[nChar >> 4] - s_hashtable[nChar & 0xf]);
             nAccum = seed + 3 + nAccum * 0x21 + nChar;
         }
     } else {
         int nAccum = -0x11111112;
         for (uint32_t nChar = (uint8_t)*string; nChar != 0; nChar = (uint8_t)*string) {
             string++;
-            seed = (seed + nAccum) ^ (gnHashLowTable[nChar >> 4] - gnHashLowTable[nChar & 0xf]);
+            seed = (seed + nAccum) ^ (s_hashtable[nChar >> 4] - s_hashtable[nChar & 0xf]);
             nAccum = seed + 3 + nAccum * 0x21 + nChar;
         }
     }

@@ -69,9 +69,9 @@ static inline BOOL HIRELING_IsPointInBox(int nX, int nY, int nLeft, int nRight, 
 // Whether the mouse of a message is over the mercenary icon, with the hireling icons shown.
 // 00492bd0 is the out-of-line copy, with no callers; the hireling icon's mouse handlers expand it,
 // and the Mac calls it.
-BOOL __fastcall IsMouseOverMercIcon(D2UIMouseMsgStrc * pMsg) {
-    const int nMouseX = pMsg->uLParam.sMousePos.nMouseX;
-    const int nMouseY = pMsg->uLParam.sMousePos.nMouseY;
+BOOL __fastcall IsMouseOverMercIcon(PARAMS * pMsg) {
+    const int nMouseX = pMsg->lparam.sMousePos.nMouseX;
+    const int nMouseY = pMsg->lparam.sMousePos.nMouseY;
     return gnHireDisplayMode != 2 && HIRELING_IsPointInBox(nMouseX, nMouseY, gnHireIconDrawX, gnHireIconDrawX + 0x2e, 0x18, 0x18 + 0x24);
 }
 
@@ -326,30 +326,30 @@ void __stdcall DrawOverlayPetsAndPartyMembers() {
 }
 
 // 1.14d mac: 000a9cd6
-void __stdcall InputHireableInteract(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputHireableInteract(PARAMS * pMsg) {
     if (gnHireDisplayMode == 2) {
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
     }
 
     ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     int32_t nPetGUID = GAME::RosterPets::GetRosterPetGUID(pPlayer, 7, 0);
     if (nPetGUID != -1) {
-      pMsg->bHandled = 0;
+      pMsg->useresult = 0;
       return;
     }
 
     ::UNIT* pPetUnit;
     pPetUnit = UNIT::CUnit::UnitGetFromId(-1, UNIT_MONSTER);
     if (!pPetUnit) {
-      pMsg->bHandled = 0;
+      pMsg->useresult = 0;
       return;
     }
 
     GAME::Select::SetPetSeedTimestamp(pPlayer, pPetUnit, 1);
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
     return;
 }
@@ -456,13 +456,13 @@ int32_t __stdcall CheckItemCanEquipToHireling(int32_t bPlaySound) {
 }
 
 // 1.14d mac: 000a9d80
-void __stdcall InputHireableHireClick(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputHireableHireClick(PARAMS * pMsg) {
     BOOL bIsExpansion = GAME::Game::CheckExpansion();
     if (!bIsExpansion) {
       return;
     }
 
-    pMsg->bHandled = 0;
+    pMsg->useresult = 0;
     if (!IsMouseOverMercIcon(pMsg)) {
       gnHireIconHoverIndex = 0;
       return;
@@ -474,19 +474,19 @@ void __stdcall InputHireableHireClick(D2UIMouseMsgStrc * pMsg) {
     }
 
     GAME::Msg::D2GSSendShort('a', 0);
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 000aa133
-void __stdcall HandleHirelingTooltipHoverTimer(D2UIMouseMsgStrc * pMsg) {
+void __stdcall HandleHirelingTooltipHoverTimer(PARAMS * pMsg) {
     BOOL bIsExpansion = GAME::Game::CheckExpansion();
     if (!bIsExpansion) {
       return;
     }
 
-    pMsg->bHandled = 0;
+    pMsg->useresult = 0;
     gnHireIconHoverY = 0;
     if (!IsMouseOverMercIcon(pMsg)) {
       gnHireIconHoverX = 0;
@@ -554,12 +554,12 @@ void __stdcall ToggleHirelingIconsVisibility() {
 }
 
 // 1.14d mac: 000aa2a5
-void __stdcall InputHireableLongPress(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputHireableLongPress(PARAMS * pMsg) {
     if (!GAME::Game::CheckExpansion()) {
       return;
     }
 
-    pMsg->bHandled = 0;
+    pMsg->useresult = 0;
     if (!IsMouseOverMercIcon(pMsg)) {
       gnHireIconHoverIndex = 0;
       return;
@@ -574,8 +574,8 @@ void __stdcall InputHireableLongPress(D2UIMouseMsgStrc * pMsg) {
       return;
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
     if (!ui::GetUIFlag(UI_HIREICONS) || ui::GetUIFlag(UI_MERCINV)) {
       return;

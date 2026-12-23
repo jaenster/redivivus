@@ -331,7 +331,7 @@
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "5554ae81",
       "paramStorage": [
@@ -364,7 +364,7 @@
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "7b9390ca",
       "paramStorage": [

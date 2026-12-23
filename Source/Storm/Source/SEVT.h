@@ -19,7 +19,7 @@
 struct StormLinkedListStrc;
 #ifndef RECON_FPTD_pfnSEvtHandler
 #define RECON_FPTD_pfnSEvtHandler
-typedef void (__stdcall *pfnSEvtHandler)(void * pData);
+typedef void (__stdcall *SEVTHANDLER)(void * pData);
 #endif
 
 // Data types
@@ -110,14 +110,14 @@ BOOL SEvtDestroy();
 BOOL __stdcall SEvtPushState(uint32_t type, uintptr_t subtype);
 // Registers an event handler: allocates a handler node keyed by id and links it into the handler table for (type, subtype); handler must be non-NULL and flags zero. SEvtDispatch matches its key argument against the stored key.
 // Storm export SEvtRegisterHandler (export name list and Mac PPC 1.10b traceback).
-int __stdcall SEvtRegisterHandler(uint32_t type, uintptr_t subtype, uint32_t id, int flags, pfnSEvtHandler handler);
+int __stdcall SEvtRegisterHandler(uint32_t type, uintptr_t subtype, uint32_t id, int flags, SEVTHANDLER handler);
 // Removes one registered handler from an event type.
 // @oracle SEvtUnregisterHandler
 // @oracle-source Storm export name list, and the PEF traceback-named body .SEvtUnregisterHandler @10017460 in Mac PPC 1.10b Storm
 // @rename-basis Behaviour plus argument count, both confirmed against the PPC. Four arguments here, and .SEvtUnregisterHandler reads exactly r3..r6. It finds the (eventId, subId) event, indexes its HANDLER table by id and unlinks the handler nodes whose node[0] equals id and whose node[2] - the callback stored by SEvtRegisterHandler - equals handler, decrementing the per-event handler count at pEvent[3]+8. The event record itself survives. SEvtUnregisterType 00426810 takes only two arguments (and .SEvtUnregisterType reads only r3, r4), frees every handler table and deletes the event record.
 // @former-name SEVT_RemoveEventCallback (invented)
 // @note Ghidra types node[0]/node[2]/node[3] through a bogus FILE* (_ptr/_base/_flag); the record is {key, priority, handler, next}.
-BOOL __stdcall SEvtUnregisterHandler(uint32_t type, uintptr_t subtype, uint32_t id, pfnSEvtHandler handler);
+BOOL __stdcall SEvtUnregisterHandler(uint32_t type, uintptr_t subtype, uint32_t id, SEVTHANDLER handler);
 // Removes an entire event type and all of its handlers.
 // @oracle SEvtUnregisterType
 // @oracle-source Storm export name list, and the PEF traceback-named body .SEvtUnregisterType @10017290 in Mac PPC 1.10b Storm

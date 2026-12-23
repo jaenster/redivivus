@@ -2857,7 +2857,7 @@ static BOOL __fastcall IsMouseOverCloseButton(int32_t nMouseX, int32_t nMouseY) 
 }
 
 // 1.14d mac: 000b5172
-static void __stdcall sHandleHighResDropClick(int32_t nMouseY, D2UIMouseMsgStrc * pMsg, int32_t nMouseX) {
+static void __stdcall sHandleHighResDropClick(int32_t nMouseY, PARAMS * pMsg, int32_t nMouseX) {
     DWORD eResMode = D2gfx::D2GFX::GetResolutionMode();
     if (eResMode != 2) {
       return;
@@ -2883,16 +2883,16 @@ static void __stdcall sHandleHighResDropClick(int32_t nMouseY, D2UIMouseMsgStrc 
       return;
     }
 
-    pMsg->bHandled = 1;
+    pMsg->useresult = 1;
     gbInvItemUnderCursorExists = 0;
     gbInvBodySlotUnderCursorExists = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 000b5231
-void __stdcall HandleInventoryRightClick(D2UIMouseMsgStrc * pMsg) {
-    int32_t nY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
-    int32_t nX = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
+void __stdcall HandleInventoryRightClick(PARAMS * pMsg) {
+    int32_t nY = (int32_t)pMsg->lparam.sMousePos.nMouseY;
+    int32_t nX = (int32_t)pMsg->lparam.sMousePos.nMouseX;
     gbInvPanelButtonPressed = 0;
     gnInvUnusedClearedOnClick = 0;
     ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
@@ -2924,8 +2924,8 @@ void __stdcall HandleInventoryRightClick(D2UIMouseMsgStrc * pMsg) {
       return;
     }
 
-    pMsg->dwResult = 0;
-    pMsg->bHandled = 1;
+    pMsg->result = 0;
+    pMsg->useresult = 1;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
@@ -3057,25 +3057,25 @@ static void __stdcall sUpdateBodySlotUnderCursor(int32_t nBodyLoc, ::UNIT * pUni
 }
 
 // 1.14d mac: 000b5338
-void __stdcall HandleMouseMove(D2UIMouseMsgStrc * pMsg) {
+void __stdcall HandleMouseMove(PARAMS * pMsg) {
     if (GAME::Game::GetExitFlag3() || UNIT::Player::IsPlayerDead()) {
-      pMsg->bHandled = 0;
+      pMsg->useresult = 0;
       return;
     }
     if (!gnInventoryActiveUnitId) {
-      pMsg->bHandled = 0;
+      pMsg->useresult = 0;
       return;
     }
 
-    const int nX = pMsg->uLParam.sMousePos.nMouseX;
-    const int nY = pMsg->uLParam.sMousePos.nMouseY;
+    const int nX = pMsg->lparam.sMousePos.nMouseX;
+    const int nY = pMsg->lparam.sMousePos.nMouseY;
     ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     InitializeiInventoryPages();
     D2InventoryStrc* pInventory = pPlayer->pInventory;
     BOOL bHandled = FALSE;
     if (!Panel::CalcBeltSlotIndex(pMsg) && IsInInventoryScreenRange(nX, nY)) {
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       int nBodyLoc = 0;
       if (nX >= pInventoryGridScreenCoordinated.nPixelLeft && nX <= pInventoryGridScreenCoordinated.nRight && nY >= pInventoryGridScreenCoordinated.nTop && nY <= pInventoryGridScreenCoordinated.nBottom) {
         ::UNIT* pCursorItem = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory);
@@ -3092,7 +3092,7 @@ void __stdcall HandleMouseMove(D2UIMouseMsgStrc * pMsg) {
         }
       }
       gnInvBodySlotUnderCursor = 0;
-      pMsg->bHandled = 0;
+      pMsg->useresult = 0;
       gbInvItemUnderCursorExists = 0;
       gbInvBodySlotUnderCursorExists = 0;
       pItemToDescribe = 0;
@@ -3116,7 +3116,7 @@ void __stdcall HandleMouseMove(D2UIMouseMsgStrc * pMsg) {
       }
       CurrentInventoryPage = nOldPage;
       if (!bHandled) {
-        pMsg->bHandled = 0;
+        pMsg->useresult = 0;
         gbInvItemUnderCursorExists = 0;
         gbInvBodySlotUnderCursorExists = 0;
         pItemToDescribe = 0;
@@ -3137,7 +3137,7 @@ void __stdcall HandleMouseMove(D2UIMouseMsgStrc * pMsg) {
           sUpdateItemUnderCursor(pPlayer, pInventory, pCursorItem, nX, nY, 4, &pBankPageGridScreenCoordinates);
         }
       } else {
-        pMsg->bHandled = 0;
+        pMsg->useresult = 0;
         gbInvItemUnderCursorExists = 0;
         gbInvBodySlotUnderCursorExists = 0;
         pItemToDescribe = 0;
@@ -3155,7 +3155,7 @@ void __stdcall HandleMouseMove(D2UIMouseMsgStrc * pMsg) {
         ::UNIT* pCursorItem = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory);
         sUpdateItemUnderCursor(pPlayer, pInventory, pCursorItem, nX, nY, 3, &pTransmogrifyBoxGridScreenCoordinates);
       } else {
-        pMsg->bHandled = 0;
+        pMsg->useresult = 0;
         gbInvItemUnderCursorExists = 0;
         gbInvBodySlotUnderCursorExists = 0;
         pItemToDescribe = 0;
@@ -3167,11 +3167,11 @@ void __stdcall HandleMouseMove(D2UIMouseMsgStrc * pMsg) {
     }
 
     if (ui::GetUIFlag(UI_MERCINV)) {
-      pMsg->bHandled = 0;
+      pMsg->useresult = 0;
       return;
     }
 
-    pMsg->bHandled = 0;
+    pMsg->useresult = 0;
     gbInvItemUnderCursorExists = 0;
     gbInvBodySlotUnderCursorExists = 0;
     pItemToDescribe = 0;
@@ -3834,7 +3834,7 @@ int IsShopPage() {
 }
 
 // 1.14d mac: 000b6b5a
-void __stdcall HandleShopEscapeKey(D2UIMouseMsgStrc * pMsg) {
+void __stdcall HandleShopEscapeKey(PARAMS * pMsg) {
     if (!(sgInventoryMode == 1 || sgInventoryMode == 2 || sgInventoryMode == 3 || sgInventoryMode == 4 || sgInventoryMode == 9)) {
       return;
     }
@@ -3848,8 +3848,8 @@ void __stdcall HandleShopEscapeKey(D2UIMouseMsgStrc * pMsg) {
     ::UNIT* pCursorItem_lcl = UNIT::Player::GetPlayerUnitUI();
     pCursorItem_lcl = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pCursorItem_lcl->pInventory);
     Cursor::ItemSetItemOnHand(pCursorItem_lcl);
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
     gShopTradeUIState = 0;
     npcmenu::CloseShopUI();
@@ -3868,16 +3868,16 @@ void __stdcall HandleShopEscapeKey(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000b6c50
-void __stdcall HandleShopMouseMove(D2UIMouseMsgStrc * pMsg) {
+void __stdcall HandleShopMouseMove(PARAMS * pMsg) {
     D2InventoryStrc* pInventory;
     int32_t nMsg;
-    D2UIMouseMsgStrc* pUnderMouse = pMsg;
+    PARAMS* pUnderMouse = pMsg;
     if (!(!sgInventoryMode || sgInventoryMode == 1 || sgInventoryMode == 3 || sgInventoryMode == 2 || sgInventoryMode == 4)) {
       return;
     }
 
-    int32_t nMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
-    int32_t nMouseX = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
+    int32_t nMouseY = (int32_t)pMsg->lparam.sMousePos.nMouseY;
+    int32_t nMouseX = (int32_t)pMsg->lparam.sMousePos.nMouseX;
     gnInvMouseX = nMouseX;
     gnInvMouseY = nMouseY;
     ::UNIT* pUnit = Cursor::GetCursorItem();
@@ -3892,12 +3892,12 @@ void __stdcall HandleShopMouseMove(D2UIMouseMsgStrc * pMsg) {
         if (pUnit) {
           pInventory = pUnit->pInventory;
           if (nMouseX >= pNpcInventoryScreenCoordinates.nLeft && nMouseX <= pNpcInventoryScreenCoordinates.nRight && nMouseY >= pNpcInventoryScreenCoordinates.nTop && nMouseY <= pNpcInventoryScreenCoordinates.nBottom) {
-            pUnderMouse->bHandled = 1;
-            pUnderMouse->dwResult = 0;
+            pUnderMouse->useresult = 1;
+            pUnderMouse->result = 0;
             if (nMouseX >= pNpcInventoryGridScreenCoordinates.nPixelLeft && nMouseX <= pNpcInventoryGridScreenCoordinates.nRight && nMouseY >= pNpcInventoryGridScreenCoordinates.nTop && nMouseY <= pNpcInventoryGridScreenCoordinates.nBottom) {
               sUpdateItemUnderCursor(pUnit, pInventory, nullptr, nMouseX, nMouseY, (uint32_t)CurrentInventoryPage, &pNpcInventoryGridScreenCoordinates);
-              pUnderMouse->bHandled = 1;
-              pUnderMouse->dwResult = 0;
+              pUnderMouse->useresult = 1;
+              pUnderMouse->result = 0;
               gnItemDescTitleMaxWidth = 0;
               return;
             }
@@ -3910,14 +3910,14 @@ void __stdcall HandleShopMouseMove(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000b7515
-void __stdcall HandleShopLeftClick(D2UIMouseMsgStrc * pMsg) {
+void __stdcall HandleShopLeftClick(PARAMS * pMsg) {
     int i = 0;
-    const int32_t nMouseX = pMsg->uLParam.sMousePos.nMouseX;
-    const int32_t nMouseY = pMsg->uLParam.sMousePos.nMouseY;
+    const int32_t nMouseX = pMsg->lparam.sMousePos.nMouseX;
+    const int32_t nMouseY = pMsg->lparam.sMousePos.nMouseY;
     gbInvPanelButtonPressed = 0;
     gnInvUnusedClearedOnClick = 0;
     if (Cursor::GetCursorItem()) {
-      pMsg->bHandled = 0;
+      pMsg->useresult = 0;
       return;
     }
 
@@ -3932,8 +3932,8 @@ void __stdcall HandleShopLeftClick(D2UIMouseMsgStrc * pMsg) {
 
           if (gnInvMouseX > gnPanelOffsetX + NPCButtonArray[i + CurrentNpcButtonSelection * 4] && gnInvMouseX < gnPanelOffsetX + NPCButtonArray[i + CurrentNpcButtonSelection * 4] + 0x2d && gnInvMouseY > ScreenSizeY + gnPanelOffsetY - 0x6d && gnInvMouseY < ScreenSizeY + gnPanelOffsetY - 0x6d + 0x2c && pButton->nDrawCallback == 1) {
             if (pButton->nActionType == 9) {
-              pMsg->bHandled = 1;
-              pMsg->dwResult = 0;
+              pMsg->useresult = 1;
+              pMsg->result = 0;
               Storm::SMsgBreakHandlerChain(pMsg);
               gShopTradeUIState = 0;
               D2InventoryStrc* pInventory = UNIT::Player::GetPlayerUnitUI()->pInventory;
@@ -3987,8 +3987,8 @@ void __stdcall HandleShopLeftClick(D2UIMouseMsgStrc * pMsg) {
         }
       }
 
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
       gShopTradeUIState = 0;
     }
@@ -4002,9 +4002,9 @@ void __stdcall HandleShopLeftClick(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000b78ca
-void __stdcall ConsumeInputEvent(D2UIMouseMsgStrc * pMsg) {
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+void __stdcall ConsumeInputEvent(PARAMS * pMsg) {
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
@@ -4016,7 +4016,7 @@ static void sUpdateNpcButtonHighlightState(uint32_t nSelection) {
 }
 
 // 1.14d mac: 000b78e4
-void __stdcall HandleShopEnterKey(D2UIMouseMsgStrc * pMsg) {
+void __stdcall HandleShopEnterKey(PARAMS * pMsg) {
     BOOL bChatboxActive = ui::GetFlag(UI_CHATBOX);
     if (bChatboxActive) {
       return;
@@ -4026,22 +4026,22 @@ void __stdcall HandleShopEnterKey(D2UIMouseMsgStrc * pMsg) {
     if (bInShopTransaction) {
       return;
     }
-    if (!(pMsg->uLParam.nLParam & 0x40000000U)) {
+    if (!(pMsg->lparam.nLParam & 0x40000000U)) {
       ui::SetUIFlag(UI_CHATBOX, UI_SET, 0);
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
-void __stdcall HandleShopRightClick(D2UIMouseMsgStrc * pMsg) {
-    if ((sgInventoryMode == 1 || sgInventoryMode == 2 || sgInventoryMode == 3 || sgInventoryMode == 4 || sgInventoryMode == 9) && !(pMsg->uLParam.nLParam & 0x40000000U)) {
+void __stdcall HandleShopRightClick(PARAMS * pMsg) {
+    if ((sgInventoryMode == 1 || sgInventoryMode == 2 || sgInventoryMode == 3 || sgInventoryMode == 4 || sgInventoryMode == 9) && !(pMsg->lparam.nLParam & 0x40000000U)) {
       ui::ToggleBeltRows();
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 1;
+    pMsg->useresult = 1;
+    pMsg->result = 1;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
@@ -4086,9 +4086,9 @@ enum eInvSymbolPhasePad {
     INV_SYMBOL_PHASE_PAD_40, INV_SYMBOL_PHASE_PAD_41, INV_SYMBOL_PHASE_PAD_42, INV_SYMBOL_PHASE_PAD_43
 };
 
-BOOL __stdcall HandleInventoryMouseMove(D2UIMouseMsgStrc * pMsg) {
-    int nX = pMsg->uLParam.sMousePos.nMouseX;
-    int nY = pMsg->uLParam.sMousePos.nMouseY;
+BOOL __stdcall HandleInventoryMouseMove(PARAMS * pMsg) {
+    int nX = pMsg->lparam.sMousePos.nMouseX;
+    int nY = pMsg->lparam.sMousePos.nMouseY;
     gnInvMouseX = nX;
     gnInvMouseY = nY;
     if (nX >= pInventoryScreenCoordinates.nLeft && nX < pInventoryScreenCoordinates.nRight && nY >= pInventoryScreenCoordinates.nTop && nY <= pInventoryScreenCoordinates.nBottom) {
@@ -4100,18 +4100,18 @@ BOOL __stdcall HandleInventoryMouseMove(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000b7b3c
-BOOL __stdcall HandleInventoryLeftClick(D2UIMouseMsgStrc * pMsg) {
-    int32_t nMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
-    int32_t nMouseX = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
+BOOL __stdcall HandleInventoryLeftClick(PARAMS * pMsg) {
+    int32_t nMouseY = (int32_t)pMsg->lparam.sMousePos.nMouseY;
+    int32_t nMouseX = (int32_t)pMsg->lparam.sMousePos.nMouseX;
     gnInvMouseX = nMouseX;
     gnInvMouseY = nMouseY;
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
     if (nMouseX >= pInventoryScreenCoordinates.nLeft && nMouseX < pInventoryScreenCoordinates.nRight && nMouseY >= pInventoryScreenCoordinates.nTop && nMouseY <= pInventoryScreenCoordinates.nBottom) {
       if (INV_IS_MOUSE_OVER_CLOSE_BUTTON(nMouseX, nMouseY) && gbInvPanelButtonPressed) {
-        pMsg->bHandled = 1;
-        pMsg->dwResult = 0;
+        pMsg->useresult = 1;
+        pMsg->result = 0;
         Storm::SMsgBreakHandlerChain(pMsg);
         ui::NPCShopIsRepairTabActiveThunk();
       }
@@ -4124,16 +4124,16 @@ BOOL __stdcall HandleInventoryLeftClick(D2UIMouseMsgStrc * pMsg) {
     return 0;
 }
 
-BOOL __fastcall HandleInventoryLeftDown(D2UIMouseMsgStrc * pMsg) {
-    int32_t nMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
-    uint32_t nCursorX = (uint32_t)pMsg->uLParam.sMousePos.nMouseX;
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+BOOL __fastcall HandleInventoryLeftDown(PARAMS * pMsg) {
+    int32_t nMouseY = (int32_t)pMsg->lparam.sMousePos.nMouseY;
+    uint32_t nCursorX = (uint32_t)pMsg->lparam.sMousePos.nMouseX;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
     if ((int)nCursorX >= ui::ScreenSizeX - gnPanelOffsetX - 0x12e && (int)nCursorX <= ui::ScreenSizeX - gnPanelOffsetX - 0x10e && nMouseY >= gnPanelOffsetY - 0x60 + ScreenSizeY && nMouseY <= gnPanelOffsetY - 0x40 + ScreenSizeY) {
       gbInvPanelButtonPressed = 1;
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
       return 1;
     }
@@ -4245,13 +4245,13 @@ static BOOL sIsMouseOverCancelTradeBtn(int32_t nMouseY, int32_t nMouseX) {
 }
 
 // 1.14d mac: 000b7f42
-void __stdcall HandleTradeMouseMove(D2UIMouseMsgStrc * pMsg) {
+void __stdcall HandleTradeMouseMove(PARAMS * pMsg) {
     if (sgInventoryMode != 0xb) {
       return;
     }
 
-    gnInvMouseX = (int)pMsg->uLParam.sMousePos.nMouseX;
-    gnInvMouseY = (int)pMsg->uLParam.sMousePos.nMouseY;
+    gnInvMouseX = (int)pMsg->lparam.sMousePos.nMouseX;
+    gnInvMouseY = (int)pMsg->lparam.sMousePos.nMouseY;
     if (gnInvMouseX >= pInventoryScreenCoordinates.nLeft && gnInvMouseX < pInventoryScreenCoordinates.nRight && gnInvMouseY >= pInventoryScreenCoordinates.nTop && gnInvMouseY <= pInventoryScreenCoordinates.nBottom || gnInvMouseX > pTradePage2GridScreenCoordinates.nPixelLeft && gnInvMouseX < pTradePage2GridScreenCoordinates.nRight && gnInvMouseY >= pTradePage2GridScreenCoordinates.nTop && gnInvMouseY <= pTradePage2GridScreenCoordinates.nBottom || gnInvMouseX > pTradePage1GridScreenCoordinates.nPixelLeft && gnInvMouseX < pTradePage1GridScreenCoordinates.nRight && gnInvMouseY >= pTradePage1GridScreenCoordinates.nTop && gnInvMouseY <= pTradePage1GridScreenCoordinates.nBottom) {
       HandleMouseMove(pMsg);
       return;
@@ -4263,16 +4263,16 @@ void __stdcall HandleTradeMouseMove(D2UIMouseMsgStrc * pMsg) {
 
 // Handles left-click in trade window. Sets/clears gbInventoryDragInProgress based on cursor state. Picks up item from trade grid or places item, sends trade update packet to partner.
 // 1.14d mac: 000b83b9
-void __stdcall HandleTradeLeftClick(D2UIMouseMsgStrc * pMsg) {
+void __stdcall HandleTradeLeftClick(PARAMS * pMsg) {
     if (sgInventoryMode != 0xb) {
       gShopTradeUIState = 0;
       return;
     }
 
     int32_t nMouseY;
-    nMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
+    nMouseY = (int32_t)pMsg->lparam.sMousePos.nMouseY;
     int32_t nMouseX;
-    nMouseX = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
+    nMouseX = (int32_t)pMsg->lparam.sMousePos.nMouseX;
     gnInvMouseX = nMouseX;
     gnInvMouseY = nMouseY;
     gbInvPanelButtonPressed = 0;
@@ -4295,8 +4295,8 @@ void __stdcall HandleTradeLeftClick(D2UIMouseMsgStrc * pMsg) {
     }
     if (nMouseX > pTradePage2GridScreenCoordinates.nPixelLeft && nMouseX < pTradePage2GridScreenCoordinates.nRight && nMouseY >= pTradePage2GridScreenCoordinates.nTop && nMouseY <= pTradePage2GridScreenCoordinates.nBottom) {
       consume_and_reset_trade:
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
       if (gbTradeConfirmationPending) {
         Trade::CancelTrade();
@@ -4316,8 +4316,8 @@ void __stdcall HandleTradeLeftClick(D2UIMouseMsgStrc * pMsg) {
 
       gShopTradeUIState = 0;
       gbInventoryDragInProgress = 0;
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     } else {
@@ -4330,8 +4330,8 @@ void __stdcall HandleTradeLeftClick(D2UIMouseMsgStrc * pMsg) {
 
         gbInvTradeCancelClicked = 0;
         gShopTradeUIState = 0;
-        pMsg->bHandled = 1;
-        pMsg->dwResult = 0;
+        pMsg->useresult = 1;
+        pMsg->result = 0;
         Storm::SMsgBreakHandlerChain(pMsg);
         return;
       }
@@ -4370,29 +4370,29 @@ void __stdcall HandleTradeLeftClick(D2UIMouseMsgStrc * pMsg) {
       gbInventoryDragInProgress = 0;
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
-void __stdcall HandleTradeRightClick(D2UIMouseMsgStrc * pMsg) {
+void __stdcall HandleTradeRightClick(PARAMS * pMsg) {
     if (sgInventoryMode != 0xb) {
       return;
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 000b85ee
-void __stdcall HandleTradeEscapeKey(D2UIMouseMsgStrc * pMsg) {
+void __stdcall HandleTradeEscapeKey(PARAMS * pMsg) {
     if (sgInventoryMode != 0xb) {
       return;
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
     BOOL bChatboxActive = ui::GetFlag(UI_CHATBOX);
     if (bChatboxActive) {
@@ -4526,13 +4526,13 @@ void CloseStash3() {
 }
 
 // 1.14d mac: 000b8814
-void __stdcall HandleStashMouseMove(D2UIMouseMsgStrc * pMsg) {
+void __stdcall HandleStashMouseMove(PARAMS * pMsg) {
     if (sgInventoryMode != 0xc && sgInventoryMode != 0xd) {
       return;
     }
 
-    gnInvMouseX = (int)pMsg->uLParam.sMousePos.nMouseX;
-    gnInvMouseY = (int)pMsg->uLParam.sMousePos.nMouseY;
+    gnInvMouseX = (int)pMsg->lparam.sMousePos.nMouseX;
+    gnInvMouseY = (int)pMsg->lparam.sMousePos.nMouseY;
     if (gnInvMouseX < pInventoryScreenCoordinates.nLeft || gnInvMouseX >= pInventoryScreenCoordinates.nRight || gnInvMouseY < pInventoryScreenCoordinates.nTop || gnInvMouseY > pInventoryScreenCoordinates.nBottom) {
       if (!sIsInBankPageScreenRange(gnInvMouseX, gnInvMouseY)) {
         gbInvItemUnderCursorExists = 0;
@@ -4549,7 +4549,7 @@ void __stdcall HandleStashMouseMove(D2UIMouseMsgStrc * pMsg) {
 
 // Handles left-click in stash window. Sets/clears gbInventoryDragInProgress based on cursor state. Picks up item from stash grid or places item, sends stash update packet to server.
 // 1.14d mac: 000b8cce
-void __stdcall HandleStashLeftClick(D2UIMouseMsgStrc * pMsg) {
+void __stdcall HandleStashLeftClick(PARAMS * pMsg) {
     BOOL nHitTest;
     if (sgInventoryMode != 0xc && sgInventoryMode != 0xd) {
       gShopTradeUIState = 0;
@@ -4557,9 +4557,9 @@ void __stdcall HandleStashLeftClick(D2UIMouseMsgStrc * pMsg) {
     }
 
     uint32_t uMouseX;
-    uMouseX = (uint32_t)pMsg->uLParam.sMousePos.nMouseX;
+    uMouseX = (uint32_t)pMsg->lparam.sMousePos.nMouseX;
     uint32_t uMouseY;
-    uMouseY = (uint32_t)pMsg->uLParam.sMousePos.nMouseY;
+    uMouseY = (uint32_t)pMsg->lparam.sMousePos.nMouseY;
     gbInvPanelButtonPressed = 0;
     gnInvUnusedClearedOnClick = 0;
     gnInvMouseX = uMouseX;
@@ -4597,8 +4597,8 @@ void __stdcall HandleStashLeftClick(D2UIMouseMsgStrc * pMsg) {
 
       gbInvStashDepositClicked = 0;
       gShopTradeUIState = 0;
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
@@ -4641,32 +4641,32 @@ void __stdcall HandleStashLeftClick(D2UIMouseMsgStrc * pMsg) {
 
       gbInventoryDragInProgress = 0;
       gbInvStashDepositClicked = 0;
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
     gShopTradeUIState = 0;
     gbInvStashPageOpen = 0;
     gbTradeConfirmationPending = 0;
 }
 
-void __stdcall PanelKey(D2UIMouseMsgStrc * pMsg) {
+void __stdcall PanelKey(PARAMS * pMsg) {
 
 }
 
 // 1.14d mac: 000b8f24
-void __stdcall HandleStashEscapeKey(D2UIMouseMsgStrc * pMsg) {
+void __stdcall HandleStashEscapeKey(PARAMS * pMsg) {
     if (sgInventoryMode != 0xc) {
       return;
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
     BOOL bChatboxOpen = ui::GetFlag(UI_CHATBOX);
     if (bChatboxOpen) {
@@ -4688,13 +4688,13 @@ void __stdcall HandleStashEscapeKey(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000b9012
-void __stdcall HandleStashRightClick(D2UIMouseMsgStrc * pMsg) {
-    if (!(pMsg->uLParam.nLParam & 0x40000000U)) {
+void __stdcall HandleStashRightClick(PARAMS * pMsg) {
+    if (!(pMsg->lparam.nLParam & 0x40000000U)) {
       ui::ToggleBeltRows();
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
@@ -4842,13 +4842,13 @@ static inline BOOL INV_IsPointInBox(int nX, int nY, int nLeft, int nRight, int n
 }
 
 // 1.14d mac: 000b9360
-void __stdcall HandleCubeMouseMove(D2UIMouseMsgStrc * pMsg) {
+void __stdcall HandleCubeMouseMove(PARAMS * pMsg) {
     if (sgInventoryMode != 0xe) {
       return;
     }
 
-    gnInvMouseX = (int)pMsg->uLParam.sMousePos.nMouseX;
-    gnInvMouseY = (int)pMsg->uLParam.sMousePos.nMouseY;
+    gnInvMouseX = (int)pMsg->lparam.sMousePos.nMouseX;
+    gnInvMouseY = (int)pMsg->lparam.sMousePos.nMouseY;
     if (INV_IsPointInBox(gnInvMouseX, gnInvMouseY, pInventoryScreenCoordinates.nLeft, pInventoryScreenCoordinates.nRight, pInventoryScreenCoordinates.nTop, pInventoryScreenCoordinates.nBottom)
         || INV_IsPointInBox(gnInvMouseX, gnInvMouseY, pTransmogrifyBoxGridScreenCoordinates.nPixelLeft, pTransmogrifyBoxGridScreenCoordinates.nRight, pTransmogrifyBoxGridScreenCoordinates.nTop, pTransmogrifyBoxGridScreenCoordinates.nBottom)) {
       HandleMouseMove(pMsg);
@@ -4863,14 +4863,14 @@ void __stdcall HandleCubeMouseMove(D2UIMouseMsgStrc * pMsg) {
 
 // Handles left-click in cube window. Sets/clears gbInventoryDragInProgress based on cursor state. Picks up item from cube grid or places item, validates cube placement rules.
 // 1.14d mac: 000b974f
-void __stdcall HandleCubeLeftClick(D2UIMouseMsgStrc * pMsg) {
+void __stdcall HandleCubeLeftClick(PARAMS * pMsg) {
     if (sgInventoryMode != 0xe) {
       gShopTradeUIState = 0;
       return;
     }
 
-    int32_t nMouseY = pMsg->uLParam.sMousePos.nMouseY;
-    int32_t nMouseX = pMsg->uLParam.sMousePos.nMouseX;
+    int32_t nMouseY = pMsg->lparam.sMousePos.nMouseY;
+    int32_t nMouseX = pMsg->lparam.sMousePos.nMouseX;
     gbInvPanelButtonPressed = 0;
     gnInvUnusedClearedOnClick = 0;
     gnInvMouseX = nMouseX;
@@ -4888,8 +4888,8 @@ void __stdcall HandleCubeLeftClick(D2UIMouseMsgStrc * pMsg) {
       }
       gShopTradeUIState = 0;
       gbInvCubeTransmuteClicked = 0;
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
@@ -4901,8 +4901,8 @@ void __stdcall HandleCubeLeftClick(D2UIMouseMsgStrc * pMsg) {
       }
       gbInvCubeWithdrawClicked = 0;
       gShopTradeUIState = 0;
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
@@ -4939,14 +4939,14 @@ void __stdcall HandleCubeLeftClick(D2UIMouseMsgStrc * pMsg) {
       gbInventoryDragInProgress = 0;
       gbInvCubeWithdrawClicked = 0;
       gbInvCubeTransmuteClicked = 0;
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
     gShopTradeUIState = 0;
     gbInvCubePageOpen = 0;
@@ -4954,24 +4954,24 @@ void __stdcall HandleCubeLeftClick(D2UIMouseMsgStrc * pMsg) {
     gbTradeConfirmationPending = 0;
 }
 
-void __stdcall HandleCubeRightClick(D2UIMouseMsgStrc * pMsg) {
+void __stdcall HandleCubeRightClick(PARAMS * pMsg) {
     if (sgInventoryMode != 0xe) {
       return;
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 000b9a4d
-void __stdcall HandleCubeEscapeKey(D2UIMouseMsgStrc * pMsg) {
+void __stdcall HandleCubeEscapeKey(PARAMS * pMsg) {
     if (sgInventoryMode != 0xe) {
       return;
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
     BOOL bUiFlag = ui::GetUIFlag(UI_INVENTORY);
     if (!bUiFlag) {
@@ -5821,40 +5821,40 @@ static void sDrawHirelingEquippedItems(::UNIT * pMercUnit) {
 }
 
 // 1.14d mac: 000bb6a4
-void __stdcall HandleMercInvLeftDown(D2UIMouseMsgStrc * pMsg) {
+void __stdcall HandleMercInvLeftDown(PARAMS * pMsg) {
     ::UNIT* pUnit = GetMercenaryUnit();
     if (!pUnit) {
       return;
     }
 
-    pMsg->bHandled = 0;
+    pMsg->useresult = 0;
     if (!IsMouseInRectLTRB(0, 0, ui::ScreenSizeX / 2, ScreenSizeY - 0x31)) {
       return;
     }
 
     if (IsMouseInRectLTRB(gnPanelOffsetX + 0x110, gnPanelOffsetY - 0x5f + ScreenSizeY, gnPanelOffsetX + 0x130, gnPanelOffsetY - 0x3f + ScreenSizeY)) {
       gnInvMercBodySlot2 = 1;
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // Handles left-click events in mercenary inventory UI. Checks for close button click, then iterates through mercenary equipment slots to handle item equipping/unequipping. Validates item compatibility with mercenary, removes items client-side, sends 0x61 packet to server, and plays appropriate success/failure sounds.
 // 1.14d mac: 000bb7c9
-void __stdcall HandleMercInvLeftClick(D2UIMouseMsgStrc * pMsg) {
+void __stdcall HandleMercInvLeftClick(PARAMS * pMsg) {
     ::UNIT* pMercUnit = GetMercenaryUnit();
     if (!pMercUnit) {
       return;
     }
 
-    pMsg->bHandled = 0;
+    pMsg->useresult = 0;
     Cursor::UIHandleCursorMouseUp(pMsg);
     gnInvMercBodySlot2 = 0;
     if (!IsMouseInRectLTRB(0, 0, ui::ScreenSizeX / 2, ScreenSizeY - 0x31)) {
@@ -5862,8 +5862,8 @@ void __stdcall HandleMercInvLeftClick(D2UIMouseMsgStrc * pMsg) {
     }
 
     if (IsMouseInRectLTRB(gnPanelOffsetX + 0x110, gnPanelOffsetY + ScreenSizeY - 0x5f, gnPanelOffsetX + 0x130, gnPanelOffsetY + ScreenSizeY - 0x3f)) {
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       ui::SetUIFlag(UI_MERCINV, UI_TOGGLE, 0);
       return;
     }
@@ -5883,8 +5883,8 @@ void __stdcall HandleMercInvLeftClick(D2UIMouseMsgStrc * pMsg) {
             UNIT::UnitSnd::PlaySoundForMercenary(D2Common::Units::GetGUIDInline(pMercUnit), 1, 0x55);
           }
 
-          pMsg->bHandled = 1;
-          pMsg->dwResult = 0;
+          pMsg->useresult = 1;
+          pMsg->result = 0;
           Storm::SMsgBreakHandlerChain(pMsg);
           return;
         }
@@ -5903,19 +5903,19 @@ void __stdcall HandleMercInvLeftClick(D2UIMouseMsgStrc * pMsg) {
     }
 
     GAME::Game::ClearQueuedClicks();
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 000bbafe
-void __stdcall HandleMercInvMouseMove(D2UIMouseMsgStrc * pMsg) {
+void __stdcall HandleMercInvMouseMove(PARAMS * pMsg) {
     ::UNIT* pUnit = GetMercenaryUnit();
     if (!pUnit) {
       return;
     }
 
-    pMsg->bHandled = 0;
+    pMsg->useresult = 0;
     if (!IsMouseInRectLTRB(0, 0, ui::ScreenSizeX / 2, ScreenSizeY - 0x31)) {
       return;
     }
@@ -5992,7 +5992,7 @@ void __stdcall DrawRecipeScroll() {
 }
 
 // 1.14d mac: 000bbf76
-void __stdcall HandleRecipeScrollClick(D2UIMouseMsgStrc * pMsg) {
+void __stdcall HandleRecipeScrollClick(PARAMS * pMsg) {
     int nBottomBound = ScreenSizeY - 0x31;
     int nRightBound = ui::ScreenSizeX / 2;
     int nMouseX = Cursor::GetMouseX();
@@ -6003,12 +6003,12 @@ void __stdcall HandleRecipeScrollClick(D2UIMouseMsgStrc * pMsg) {
 
     ui::SetUIFlag(UI_RECIPESCROLL, UI_RESET, 0);
     GAME::Game::ClearQueuedClicks();
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
-void __stdcall PanelKey2(D2UIMouseMsgStrc * pMsg) {
+void __stdcall PanelKey2(PARAMS * pMsg) {
 
 }
 
@@ -8273,7 +8273,7 @@ uint32_t __fastcall EquipItemDefault(::UNIT * pUnit, D2InventoryStrc * pInventor
 }
 
 // 1.14d mac: 000b3cf8
-void __stdcall ClickItemHandler(D2UIMouseMsgStrc * pMsg) {
+void __stdcall ClickItemHandler(PARAMS * pMsg) {
     // Static local variables (originally global data)
     static D2BodyClickTable BodyClickTable = {
     /* .NONE = */ nullptr,
@@ -8291,15 +8291,15 @@ void __stdcall ClickItemHandler(D2UIMouseMsgStrc * pMsg) {
 }; D2_STATIC_GUARD(BodyClickTable, "D2Client::UI::Inv::ClickItemHandler::BodyClickTable");
 
     if (GAME::Game::GetExitFlag3() || UNIT::Player::IsPlayerDead()) {
-      pMsg->bHandled = 0;
+      pMsg->useresult = 0;
       return;
     }
 
-    int32_t nMouseY = pMsg->uLParam.sMousePos.nMouseY;
-    int32_t nMouseX = pMsg->uLParam.sMousePos.nMouseX;
+    int32_t nMouseY = pMsg->lparam.sMousePos.nMouseY;
+    int32_t nMouseX = pMsg->lparam.sMousePos.nMouseX;
     if (nMouseX > ui::ScreenSizeX) {
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
     }
 
@@ -8315,8 +8315,8 @@ void __stdcall ClickItemHandler(D2UIMouseMsgStrc * pMsg) {
 
       if (IsMouseOverCloseButton(nMouseX, nMouseY) && (!sgInventoryMode || sgInventoryMode == 0x13)) {
         gbInvPanelButtonPressed = 1;
-        pMsg->bHandled = 1;
-        pMsg->dwResult = 0;
+        pMsg->useresult = 1;
+        pMsg->result = 0;
         Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
         Storm::SMsgBreakHandlerChain(pMsg);
         return;
@@ -8327,9 +8327,9 @@ void __stdcall ClickItemHandler(D2UIMouseMsgStrc * pMsg) {
       switch (sgInventoryMode) {
         case 0xb:
           if (nMouseX >= pTradePage2GridScreenCoordinates.nPixelLeft && nMouseX <= pTradePage2GridScreenCoordinates.nRight && nMouseY >= pTradePage2GridScreenCoordinates.nTop && nMouseY <= pTradePage2GridScreenCoordinates.nBottom) {
-            BOOL bTraded = sClickItemLeft(pUnit, pInventory, nMouseX, nMouseY, (DWORD)pMsg->nWParam, (D2InventoryLayout*)&pTradePage2GridScreenCoordinates, '\x02');
-            pMsg->dwResult = 0;
-            pMsg->bHandled = 1;
+            BOOL bTraded = sClickItemLeft(pUnit, pInventory, nMouseX, nMouseY, (DWORD)pMsg->wparam, (D2InventoryLayout*)&pTradePage2GridScreenCoordinates, '\x02');
+            pMsg->result = 0;
+            pMsg->useresult = 1;
             gbInvItemUnderCursorExists = 0;
             gbInvBodySlotUnderCursorExists = 0;
             pItemToDescribe = 0;
@@ -8361,12 +8361,12 @@ void __stdcall ClickItemHandler(D2UIMouseMsgStrc * pMsg) {
 
           if (nMouseX >= nLeft && nMouseX <= nRight && nMouseY >= nTop && nMouseY <= nBottom) {
             if (GAME::Game::CheckExpansion()) {
-              sClickItemLeft(pUnit, pInventory, nMouseX, nMouseY, (DWORD)pMsg->nWParam, (D2InventoryLayout*)&pBigBankPageGridScreenCoordinates, '\x04');
+              sClickItemLeft(pUnit, pInventory, nMouseX, nMouseY, (DWORD)pMsg->wparam, (D2InventoryLayout*)&pBigBankPageGridScreenCoordinates, '\x04');
             } else {
-              sClickItemLeft(pUnit, pInventory, nMouseX, nMouseY, (DWORD)pMsg->nWParam, (D2InventoryLayout*)&pBankPageGridScreenCoordinates, '\x04');
+              sClickItemLeft(pUnit, pInventory, nMouseX, nMouseY, (DWORD)pMsg->wparam, (D2InventoryLayout*)&pBankPageGridScreenCoordinates, '\x04');
             }
-            pMsg->dwResult = 0;
-            pMsg->bHandled = 1;
+            pMsg->result = 0;
+            pMsg->useresult = 1;
             gbInvItemUnderCursorExists = 0;
             gbInvBodySlotUnderCursorExists = 0;
             pItemToDescribe = 0;
@@ -8378,9 +8378,9 @@ void __stdcall ClickItemHandler(D2UIMouseMsgStrc * pMsg) {
         }
         case 0xe:
           if (nMouseX >= pTransmogrifyBoxGridScreenCoordinates.nPixelLeft && nMouseX <= pTransmogrifyBoxGridScreenCoordinates.nRight && nMouseY >= pTransmogrifyBoxGridScreenCoordinates.nTop && nMouseY <= pTransmogrifyBoxGridScreenCoordinates.nBottom) {
-            sClickItemLeft(pUnit, pInventory, nMouseX, nMouseY, (DWORD)pMsg->nWParam, (D2InventoryLayout*)&pTransmogrifyBoxGridScreenCoordinates, '\x03');
-            pMsg->dwResult = 0;
-            pMsg->bHandled = 1;
+            sClickItemLeft(pUnit, pInventory, nMouseX, nMouseY, (DWORD)pMsg->wparam, (D2InventoryLayout*)&pTransmogrifyBoxGridScreenCoordinates, '\x03');
+            pMsg->result = 0;
+            pMsg->useresult = 1;
             gbInvItemUnderCursorExists = 0;
             gbInvBodySlotUnderCursorExists = 0;
             pItemToDescribe = 0;
@@ -8391,7 +8391,7 @@ void __stdcall ClickItemHandler(D2UIMouseMsgStrc * pMsg) {
           break;
       }
 
-      pMsg->bHandled = 0;
+      pMsg->useresult = 0;
       sHandleHighResDropClick(nMouseY, pMsg, nMouseX);
       return;
     }
@@ -8399,18 +8399,18 @@ void __stdcall ClickItemHandler(D2UIMouseMsgStrc * pMsg) {
     if (IsMouseOverCloseButton(nMouseX, nMouseY)) {
       gbInvPanelButtonPressed = 1;
       ui::SetUIFlag(UI_INVENTORY, UI_RESET, 0);
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     uint32_t nClickResult = 0;
     if (nMouseX >= pInventoryGridScreenCoordinated.nPixelLeft && nMouseX <= pInventoryGridScreenCoordinated.nRight && nMouseY >= pInventoryGridScreenCoordinated.nTop && nMouseY <= pInventoryGridScreenCoordinated.nBottom) {
-      nClickResult = sClickItemLeft(pUnit, pInventory, nMouseX, nMouseY, (DWORD)pMsg->nWParam, (D2InventoryLayout*)&pInventoryGridScreenCoordinated, '\0');
+      nClickResult = sClickItemLeft(pUnit, pInventory, nMouseX, nMouseY, (DWORD)pMsg->wparam, (D2InventoryLayout*)&pInventoryGridScreenCoordinated, '\0');
       bHandled = TRUE;
     } else {
       for (int nBodySlot = 0; nBodySlot < (int)_countof(gaPlayerBodySlotScreenCoords); ++nBodySlot) {
@@ -8438,15 +8438,15 @@ void __stdcall ClickItemHandler(D2UIMouseMsgStrc * pMsg) {
       }
 
       if (!bHandled && GAME::Game::CheckExpansion() && sIsMouseOverWeaponSwapSlot(nMouseX, nMouseY)) {
-        pMsg->bHandled = 1;
+        pMsg->useresult = 1;
         SwapWeaponSet();
         Storm::SMsgBreakHandlerChain(pMsg);
         return;
       }
     }
 
-    pMsg->dwResult = 0;
-    pMsg->bHandled = 1;
+    pMsg->result = 0;
+    pMsg->useresult = 1;
     if (!nClickResult) {
       if (Cursor::GetItemType() == 6) {
         ui::DropCursorItemOnGround();
@@ -8466,14 +8466,14 @@ void __stdcall ClickItemHandler(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000b5c72
-void __stdcall InputInventoryRightClick(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputInventoryRightClick(PARAMS * pMsg) {
     if (GAME::Game::GetExitFlag3() || UNIT::Player::IsPlayerDead()) {
-      pMsg->bHandled = 0;
+      pMsg->useresult = 0;
       return;
     }
 
-    int32_t nMouseY = pMsg->uLParam.sMousePos.nMouseY;
-    int32_t nMouseX = pMsg->uLParam.sMousePos.nMouseX;
+    int32_t nMouseY = pMsg->lparam.sMousePos.nMouseY;
+    int32_t nMouseX = pMsg->lparam.sMousePos.nMouseX;
     ::UNIT* pPlayerUnit = UNIT::Player::GetPlayerUnitUI();
     InitializeiInventoryPages();
     D2InventoryStrc* pInventory = pPlayerUnit->pInventory;
@@ -8484,10 +8484,10 @@ void __stdcall InputInventoryRightClick(D2UIMouseMsgStrc * pMsg) {
       return;
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     if (nMouseX < pInventoryGridScreenCoordinated.nPixelLeft || nMouseX > pInventoryGridScreenCoordinated.nRight || nMouseY < pInventoryGridScreenCoordinated.nTop || nMouseY > pInventoryGridScreenCoordinated.nBottom) {
-      pMsg->bHandled = 0;
+      pMsg->useresult = 0;
     } else if (sClickItemRight(nMouseX, nMouseY, '\0', pPlayerUnit, pInventory)) {
       if (sgInventoryMode - 2U <= 2) {
         EnterShopMode();
@@ -8596,14 +8596,14 @@ static D2_FORCEINLINE int INV_IsShopPageInline(int nPage) {
     return 1;
 }
 
-void __stdcall HandleRightClick(D2UIMouseMsgStrc * pMsg) {
+void __stdcall HandleRightClick(PARAMS * pMsg) {
     ::UNIT* pMyUnit = UNIT::Player::GetPlayerUnitUI();
     if (GAME::Game::GetExitFlag3() || !pMyUnit || UNIT::Player::IsPlayerDead()) {
       return;
     }
 
-    const int32_t nMouseX = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
-    const int32_t nMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
+    const int32_t nMouseX = (int32_t)pMsg->lparam.sMousePos.nMouseX;
+    const int32_t nMouseY = (int32_t)pMsg->lparam.sMousePos.nMouseY;
     if (nMouseX >= pInventoryGridScreenCoordinated.nPixelLeft && nMouseX <= pInventoryGridScreenCoordinated.nRight && nMouseY >= pInventoryGridScreenCoordinated.nTop && nMouseY <= pInventoryGridScreenCoordinated.nBottom) {
       InputInventoryRightClick(pMsg);
       return;
@@ -8620,8 +8620,8 @@ void __stdcall HandleRightClick(D2UIMouseMsgStrc * pMsg) {
     } else if (!D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pMyUnit->pInventory)) {
       if (sgInventoryMode == 1 || sgInventoryMode == 2) {
         if (nMouseX >= 0 && nMouseX <= pInventoryScreenCoordinates.nLeft && nMouseY >= 0 && nMouseY <= pInventoryScreenCoordinates.nBottom) {
-          pMsg->bHandled = 1;
-          pMsg->dwResult = 0;
+          pMsg->useresult = 1;
+          pMsg->result = 0;
           Storm::SMsgBreakHandlerChain(pMsg);
           if (nMouseX >= pNpcInventoryGridScreenCoordinates.nPixelLeft && nMouseX <= pNpcInventoryGridScreenCoordinates.nRight && nMouseY >= pNpcInventoryGridScreenCoordinates.nTop && nMouseY <= pNpcInventoryGridScreenCoordinates.nBottom && pItemToDescribe) {
             int32_t nNpcGUID;
@@ -8632,7 +8632,7 @@ void __stdcall HandleRightClick(D2UIMouseMsgStrc * pMsg) {
               if (!pNpcUnit) {
                 EnterShopMode();
               } else {
-                const DWORD dwWParam = (DWORD)pMsg->nWParam;
+                const DWORD dwWParam = (DWORD)pMsg->wparam;
                 if (pItemToDescribe) {
                   sHandleShopAction(nMouseY, pItemToDescribe, pNpcUnit, 0, nMouseX, 1, dwWParam);
                 }
@@ -8667,23 +8667,23 @@ void __stdcall HandleRightClick(D2UIMouseMsgStrc * pMsg) {
       }
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 000b6d92
-void __stdcall InputInventoryLeftClick(D2UIMouseMsgStrc * pMsg) {
-    const int x = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
-    const int y = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
+void __stdcall InputInventoryLeftClick(PARAMS * pMsg) {
+    const int x = (int32_t)pMsg->lparam.sMousePos.nMouseX;
+    const int y = (int32_t)pMsg->lparam.sMousePos.nMouseY;
     if (sgInventoryMode != 0 && sgInventoryMode != 1 && sgInventoryMode != 3 && sgInventoryMode != 2 && sgInventoryMode != 4) {
       goto consume_click;
     }
 
     if (!Panel::CalcBeltSlotIndex(pMsg) && IsMouseOverCloseButton(x, y) && IsPlayerInventoryMode()) {
       gbInvPanelButtonPressed = 1;
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
@@ -8699,8 +8699,8 @@ void __stdcall InputInventoryLeftClick(D2UIMouseMsgStrc * pMsg) {
         goto click_outside;
       }
 
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
       if (x < pNpcInventoryGridScreenCoordinates.nPixelLeft || x > pNpcInventoryGridScreenCoordinates.nRight || y < pNpcInventoryGridScreenCoordinates.nTop || y > pNpcInventoryGridScreenCoordinates.nBottom) {
         return;
@@ -8721,7 +8721,7 @@ void __stdcall InputInventoryLeftClick(D2UIMouseMsgStrc * pMsg) {
         return;
       }
 
-      const DWORD dwMode = (DWORD)pMsg->nWParam;
+      const DWORD dwMode = (DWORD)pMsg->wparam;
       ::UNIT* pCursorItem = Cursor::GetCursorItem();
       sHandleShopAction(y, pCursorItem, pNpc, 1, x, 1, dwMode);
       return;
@@ -8732,7 +8732,7 @@ void __stdcall InputInventoryLeftClick(D2UIMouseMsgStrc * pMsg) {
       return;
     }
 
-    pMsg->bHandled = 0;
+    pMsg->useresult = 0;
     if (x >= gnPanelOffsetX && x <= ui::ScreenSizeX / 2 - 1 && y >= ScreenSizeY + gnPanelOffsetY - 0x1df && y <= gnPanelOffsetY + ScreenSizeY - 0x1c1) {
       if (x >= gnPanelOffsetX && x <= gnPanelOffsetX + 0x50) {
         if (gaNpcShopTabs[0].nHasItems && CurrentInventoryPage != 0) {
@@ -8759,14 +8759,14 @@ void __stdcall InputInventoryLeftClick(D2UIMouseMsgStrc * pMsg) {
           SetShopPageFromNpc(3);
         }
       } else {
-        pMsg->bHandled = 1;
-        pMsg->dwResult = 0;
+        pMsg->useresult = 1;
+        pMsg->result = 0;
         Storm::SMsgBreakHandlerChain(pMsg);
         return;
       }
 
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
@@ -8819,8 +8819,8 @@ void __stdcall InputInventoryLeftClick(D2UIMouseMsgStrc * pMsg) {
           }
         }
 
-        pMsg->bHandled = 1;
-        pMsg->dwResult = 0;
+        pMsg->useresult = 1;
+        pMsg->result = 0;
         Storm::SMsgBreakHandlerChain(pMsg);
         return;
       }
@@ -8835,14 +8835,14 @@ void __stdcall InputInventoryLeftClick(D2UIMouseMsgStrc * pMsg) {
       if ((sgInventoryMode == 1 || sgInventoryMode == 2) && x >= pNpcInventoryGridScreenCoordinates.nPixelLeft && x <= pNpcInventoryGridScreenCoordinates.nRight && y >= pNpcInventoryGridScreenCoordinates.nTop && y <= pNpcInventoryGridScreenCoordinates.nBottom && npcmenu::GetInteractedUnitGuid(&nNpcGuid)) {
         ::UNIT* pNpc = UNIT::CUnit::UnitGetFromId(nNpcGuid, UNIT_MONSTER);
         if (pNpc) {
-          sClickItemLeft(pNpc, pNpc->pInventory, x, y, (DWORD)pMsg->nWParam, (D2InventoryLayout*)&pNpcInventoryGridScreenCoordinates, CurrentInventoryPage);
+          sClickItemLeft(pNpc, pNpc->pInventory, x, y, (DWORD)pMsg->wparam, (D2InventoryLayout*)&pNpcInventoryGridScreenCoordinates, CurrentInventoryPage);
         }
       }
     }
 
 consume_click:
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
     return;
 
@@ -8851,13 +8851,13 @@ click_outside:
 }
 
 // 1.14d mac: 000b7ac5
-BOOL __stdcall InputInventoryMouseMove(D2UIMouseMsgStrc * pMsg) {
-    int32_t nMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
-    int32_t nMouseX = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
+BOOL __stdcall InputInventoryMouseMove(PARAMS * pMsg) {
+    int32_t nMouseY = (int32_t)pMsg->lparam.sMousePos.nMouseY;
+    int32_t nMouseX = (int32_t)pMsg->lparam.sMousePos.nMouseX;
     gnInvMouseX = nMouseX;
     gnInvMouseY = nMouseY;
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
     if (nMouseX >= pInventoryScreenCoordinates.nLeft && nMouseX < pInventoryScreenCoordinates.nRight && nMouseY >= pInventoryScreenCoordinates.nTop && nMouseY <= pInventoryScreenCoordinates.nBottom) {
       ClickItemHandler(pMsg);
@@ -8869,19 +8869,19 @@ BOOL __stdcall InputInventoryMouseMove(D2UIMouseMsgStrc * pMsg) {
 
 // Input handler for trade screen left-click. Maps mouse coords to trade grid, calls HandleTradeLeftClick. Clears gbInventoryDragInProgress on cancel, sets on drag start.
 // 1.14d mac: 000b807a
-void __stdcall InputTradeScreenLeftClick(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputTradeScreenLeftClick(PARAMS * pMsg) {
     if (sgInventoryMode != 0xb) {
       return;
     }
 
-    const int32_t nMouseX = pMsg->uLParam.sMousePos.nMouseX;
-    const int32_t nMouseY = pMsg->uLParam.sMousePos.nMouseY;
+    const int32_t nMouseX = pMsg->lparam.sMousePos.nMouseX;
+    const int32_t nMouseY = pMsg->lparam.sMousePos.nMouseY;
     gnInvMouseX = nMouseX;
     gnInvMouseY = nMouseY;
     if (!Panel::CalcBeltSlotIndex(pMsg) && IsMouseOverCloseButton(nMouseX, nMouseY)) {
       gbInvPanelButtonPressed = 1;
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
@@ -8903,8 +8903,8 @@ void __stdcall InputTradeScreenLeftClick(D2UIMouseMsgStrc * pMsg) {
       gShopTradeUIState = 0;
       gbInvTradeAcceptClicked = 0;
       Trade::CancelTrade();
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
@@ -8920,8 +8920,8 @@ void __stdcall InputTradeScreenLeftClick(D2UIMouseMsgStrc * pMsg) {
         Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       }
 
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
@@ -8930,8 +8930,8 @@ void __stdcall InputTradeScreenLeftClick(D2UIMouseMsgStrc * pMsg) {
       gbInvTradeCancelClicked = 1;
       gbInvTradeAcceptClicked = 1;
       gShopTradeUIState = 1;
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
@@ -8952,8 +8952,8 @@ void __stdcall InputTradeScreenLeftClick(D2UIMouseMsgStrc * pMsg) {
       return;
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
     gbInvTradeCancelClicked = 0;
     gbInventoryDragInProgress = 0;
@@ -8961,27 +8961,27 @@ void __stdcall InputTradeScreenLeftClick(D2UIMouseMsgStrc * pMsg) {
 
 // Input handler for stash left-click. Maps mouse coords to stash grid, calls HandleStashLeftClick. Clears gbInventoryDragInProgress on cancel, sets on drag start. Handles page switching.
 // 1.14d mac: 000b88d2
-void __stdcall InputStashLeftClick(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputStashLeftClick(PARAMS * pMsg) {
     if (sgInventoryMode != 0xc && sgInventoryMode != 0xd) {
       return;
     }
 
-    const int32_t nY = pMsg->uLParam.sMousePos.nMouseY;
-    const int32_t nX = pMsg->uLParam.sMousePos.nMouseX;
+    const int32_t nY = pMsg->lparam.sMousePos.nMouseY;
+    const int32_t nX = pMsg->lparam.sMousePos.nMouseX;
     gnInvMouseX = nX;
     gnInvMouseY = nY;
     if ((!Panel::GetBeltSlotHoverFlag() || !Panel::CalcBeltSlotIndex(pMsg)) && INV_IS_MOUSE_OVER_CLOSE_BUTTON(nX, nY)) {
       gbInvPanelButtonPressed = 1;
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
     if (sIsMouseOverStashCloseBtn(nX, nY)) {
       gnInvStashGold = 1;
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
@@ -8990,8 +8990,8 @@ void __stdcall InputStashLeftClick(D2UIMouseMsgStrc * pMsg) {
       gbInvStashDepositClicked = 1;
       gbInvStashPageOpen = 1;
       gShopTradeUIState = 1;
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
@@ -9007,8 +9007,8 @@ void __stdcall InputStashLeftClick(D2UIMouseMsgStrc * pMsg) {
     }
     if (IsInInventoryScreenRange(nX, nY)) {
       ClickItemHandler(pMsg);
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
       gbInventoryDragInProgress = 0;
       gbInvStashDepositClicked = 0;
@@ -9016,8 +9016,8 @@ void __stdcall InputStashLeftClick(D2UIMouseMsgStrc * pMsg) {
     }
     if (sIsInBankPageScreenRange(nX, nY)) {
       ClickItemHandler(pMsg);
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
       gbInventoryDragInProgress = 0;
       gbInvStashDepositClicked = 0;
@@ -9029,8 +9029,8 @@ void __stdcall InputStashLeftClick(D2UIMouseMsgStrc * pMsg) {
       gbTradeConfirmationPending = 0;
       gShopTradeUIState = 0;
       gbInvStashPageOpen = 0;
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       Storm::SMsgBreakHandlerChain(pMsg);
       gbInventoryDragInProgress = 0;
@@ -9043,8 +9043,8 @@ void __stdcall InputStashLeftClick(D2UIMouseMsgStrc * pMsg) {
       gbTradeConfirmationPending = 0;
       gShopTradeUIState = 0;
       gbInvStashPageOpen = 0;
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       Storm::SMsgBreakHandlerChain(pMsg);
       gbInvStashDepositClicked = 0;
@@ -9057,8 +9057,8 @@ void __stdcall InputStashLeftClick(D2UIMouseMsgStrc * pMsg) {
       gShopTradeUIState = 0;
       gbInvStashPageOpen = 0;
       gbInvStashDepositClicked = 0;
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
@@ -9068,34 +9068,34 @@ void __stdcall InputStashLeftClick(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000b903d
-void __stdcall InputWeaponSwap(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputWeaponSwap(PARAMS * pMsg) {
     BOOL bIsExpansion = GAME::Game::CheckExpansion();
     if (!bIsExpansion) {
       return;
     }
-    if (!(pMsg->uLParam.nLParam & 0x40000000U)) {
+    if (!(pMsg->lparam.nLParam & 0x40000000U)) {
       bIsExpansion = ui::GetFlag(UI_CHATBOX);
       if (!bIsExpansion) {
         SwapWeaponSet();
       }
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // Input handler for cube left-click. Maps mouse coords to cube grid, calls HandleCubeLeftClick. Clears gbInventoryDragInProgress on cancel, sets on drag start. Handles transmute button.
 // 1.14d mac: 000b9430
-void __stdcall InputCubeLeftClick(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputCubeLeftClick(PARAMS * pMsg) {
     if (sgInventoryMode != 0xe) {
       return;
     }
 
     int32_t nY;
-    nY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
+    nY = (int32_t)pMsg->lparam.sMousePos.nMouseY;
     int32_t nX;
-    nX = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
+    nX = (int32_t)pMsg->lparam.sMousePos.nMouseX;
     gnInvMouseX = nX;
     gnInvMouseY = nY;
     BOOL bInRange;
@@ -9104,8 +9104,8 @@ void __stdcall InputCubeLeftClick(D2UIMouseMsgStrc * pMsg) {
       bInRange = IsMouseOverCloseButton(nX, nY);
       if (bInRange) {
         gbInvPanelButtonPressed = 1;
-        pMsg->dwResult = 0;
-        pMsg->bHandled = 1;
+        pMsg->result = 0;
+        pMsg->useresult = 1;
         Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
         Storm::SMsgBreakHandlerChain(pMsg);
         return;
@@ -9119,8 +9119,8 @@ void __stdcall InputCubeLeftClick(D2UIMouseMsgStrc * pMsg) {
       gbInvCubeWithdrawClicked = 0;
       gbInvCubePageOpen2 = 0;
       gShopTradeUIState = 1;
-      pMsg->dwResult = 0;
-      pMsg->bHandled = 1;
+      pMsg->result = 0;
+      pMsg->useresult = 1;
       Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
@@ -9136,11 +9136,11 @@ void __stdcall InputCubeLeftClick(D2UIMouseMsgStrc * pMsg) {
         gbInvCubeWithdrawClicked = 1;
         gbInvCubePageOpen2 = 1;
         gShopTradeUIState = 1;
-        pMsg->bHandled = 1;
+        pMsg->useresult = 1;
         Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       }
 
-      pMsg->dwResult = 0;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
@@ -9167,8 +9167,8 @@ void __stdcall InputCubeLeftClick(D2UIMouseMsgStrc * pMsg) {
         gbInvCubePageOpen = 0;
         gbInvCubePageOpen2 = 0;
         gnInvInventoryGold = 1;
-        pMsg->bHandled = 1;
-        pMsg->dwResult = 0;
+        pMsg->useresult = 1;
+        pMsg->result = 0;
         Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       } else {
         if (IsInTransmogrifyBoxScreenRange(nX, nY)) {
@@ -9179,8 +9179,8 @@ void __stdcall InputCubeLeftClick(D2UIMouseMsgStrc * pMsg) {
           gbInvCubeTransmuteClicked = 0;
           gbInvCubePageOpen2 = 0;
           gbInvCubeWithdrawClicked = 0;
-          pMsg->bHandled = 1;
-          pMsg->dwResult = 0;
+          pMsg->useresult = 1;
+          pMsg->result = 0;
           Storm::SMsgBreakHandlerChain(pMsg);
           return;
         }
@@ -9189,13 +9189,13 @@ void __stdcall InputCubeLeftClick(D2UIMouseMsgStrc * pMsg) {
       }
     } else {
       ClickItemHandler(pMsg);
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
     }
 
     Storm::SMsgBreakHandlerChain(pMsg);
     forward_unhandled_and_reset:
-    if (!pMsg->bHandled) {
+    if (!pMsg->useresult) {
       sHandleHighResDropClick(nY, pMsg, nX);
     }
     gbInvCubeWithdrawClicked = 0;

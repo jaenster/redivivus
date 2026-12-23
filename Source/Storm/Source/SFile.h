@@ -137,7 +137,7 @@ typedef void (__stdcall *pfnSFileOpenCallback)(char * szFileName, void * pUserPa
 #endif
 #ifndef RECON_FPTD_pfnSFileReadError
 #define RECON_FPTD_pfnSFileReadError
-typedef int (__stdcall *pfnSFileReadError)(void * pnBytesRead, uint32_t dwLastError, int32_t nRetryCount);
+typedef int (__stdcall *SFILEERRORPROC)(void * pnBytesRead, uint32_t dwLastError, int32_t nRetryCount);
 #endif
 
 struct IDirectSoundBuffer;
@@ -149,20 +149,20 @@ struct D2FileChunkHeaderStrc {
     D2FileChunkHeaderStrc() = default;
     D2FileChunkHeaderStrc(uint64_t v) { *reinterpret_cast<uint64_t*>(this) = v; }
     operator uint64_t() const { return *reinterpret_cast<const uint64_t*>(this); }
-    D2FileChunkHeaderStrc(int32_t nId, int32_t nSize) : nChunkId(nId), nChunkSize(nSize) {}
+    D2FileChunkHeaderStrc(int32_t nId, int32_t nSize) : ckid(nId), size(nSize) {}
 
-    /* 0x00 */ int32_t nChunkId;
-    /* 0x04 */ int32_t nChunkSize; // SetFilePointer distance
+    /* 0x00 */ int32_t ckid;
+    /* 0x04 */ int32_t size; // SetFilePointer distance
 };
 
 #endif // D2_MODULE_Storm
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Storm)
-struct D2LzwBufferStateStrc {
-    /* 0x00 */ uint8_t * pSrc;
-    /* 0x04 */ uint32_t nSrcPos;
-    /* 0x08 */ uint8_t * pDst;
-    /* 0x0C */ uint32_t nDstPos;
-    /* 0x10 */ uint32_t nSrcSize;
+struct DECOMPRESSIONINFO {
+    /* 0x00 */ uint8_t * sourcebuffer;
+    /* 0x04 */ uint32_t sourceoffset;
+    /* 0x08 */ uint8_t * destbuffer;
+    /* 0x0C */ uint32_t destoffset;
+    /* 0x10 */ uint32_t bytes;
 };
 
 #endif // D2_MODULE_Storm
@@ -181,16 +181,16 @@ D2_PACKED_BEGIN struct __attribute__((packed)) BLOCKENTRY {
 #endif // D2_DEFINED_BLOCKENTRY
 #include "Source/Storm/AUDIOSTREAM.h"
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Storm)
-struct D2StormCryptApiStrc {
-    /* 0x00 */ pfnCryptAcquireContextA pfnAcquireContext;
-    /* 0x04 */ pfnCryptCreateHash pfnCreateHash;
-    /* 0x08 */ pfnCryptDestroyHash pfnDestroyHash;
-    /* 0x0C */ pfnCryptDestroyKey pfnDestroyKey;
-    /* 0x10 */ pfnCryptHashData pfnHashData;
-    /* 0x14 */ pfnCryptImportKey pfnImportKey;
-    /* 0x18 */ pfnCryptReleaseContext pfnReleaseContext;
-    /* 0x1C */ pfnCryptSignHashA pfnSignHash;
-    /* 0x20 */ pfnCryptVerifySignatureA pfnVerifySignature;
+struct CRYPTOAPI {
+    /* 0x00 */ pfnCryptAcquireContextA CryptAcquireContext;
+    /* 0x04 */ pfnCryptCreateHash CryptCreateHash;
+    /* 0x08 */ pfnCryptDestroyHash CryptDestroyHash;
+    /* 0x0C */ pfnCryptDestroyKey CryptDestroyKey;
+    /* 0x10 */ pfnCryptHashData CryptHashData;
+    /* 0x14 */ pfnCryptImportKey CryptImportKey;
+    /* 0x18 */ pfnCryptReleaseContext CryptReleaseContext;
+    /* 0x1C */ pfnCryptSignHashA CryptSignHash;
+    /* 0x20 */ pfnCryptVerifySignatureA CryptVerifySignature;
 };
 
 #endif // D2_MODULE_Storm
@@ -279,7 +279,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) StormEventRecStrc {
 namespace Storm::Source::SFile {
 
 // Function declarations
-// Installs the process-wide IDirectSound device used by the Storm DDA (Direct Digital Audio) streaming service: rejects NULL with SetLastError(ERROR_INVALID_PARAMETER) and otherwise stores it in g_pDirectSound. Counterpart of SFileDdaDestroy, which clears the same global.
+// Installs the process-wide IDirectSound device used by the Storm DDA (Direct Digital Audio) streaming service: rejects NULL with SetLastError(ERROR_INVALID_PARAMETER) and otherwise stores it in s_directsound. Counterpart of SFileDdaDestroy, which clears the same global.
 BOOL __stdcall SFileDdaInitialize(struct IDirectSound * directsound);
 // @oracle PPC Mac Storm 1.10b export table: SFileEnableDirectAccess
 // @oracle-basis Two independent facts. (1) The global it writes is read only inside Storm SFile: by
@@ -350,7 +350,7 @@ void __stdcall SFileSetDataChunkSize(uint32_t bytes);
 // @wasnamed SFILE_SeekFile
 // @basis behaviour-confirmed. Win32 SetFilePointer semantics exactly: (hFile, LONG lDistanceToMove, PLONG lpDistanceToMoveHigh, DWORD movemethod), returning the new position or 0xFFFFFFFF on failure, and rejecting a non-zero high dword with ERROR_INVALID_PARAMETER. Method 0/1/2 = FILE_BEGIN/FILE_CURRENT/FILE_END, applied to the MPQ file record's logical position field, and delegated straight to the Win32 SetFilePointer when the record wraps a plain OS handle (field 0x44 != -1). Also invalidates the record's cached sector on every move.
 DWORD __stdcall SFileSetFilePointer(struct FILEREC * handle, int32_t distancetomove, int * distancetomovehigh, DWORD movemethod);
-BOOL __stdcall SFileSetIoErrorMode(int32_t errormode, pfnSFileReadError errorproc);
+BOOL __stdcall SFileSetIoErrorMode(int32_t errormode, SFILEERRORPROC errorproc);
 // @sourcefile .\SOURCE\SFILE.CPP
 // @blizzard SFileUnloadFile (Storm 1.10b PPC)
 int32_t __stdcall SFileUnloadFile(void * buffer);
@@ -375,13 +375,13 @@ int32_t __stdcall SFileOpenFile(char * filename, struct FILEREC * * handle);
 #endif
 // @blizzard SFileCloseArchive (SFILE.CPP)
 int __stdcall SFileCloseArchive(struct ARCHIVEREC * handle);
-// Shuts down async I/O subsystem by setting gbSFileAsyncIOShutdown shutdown flag, waiting for gpCurrentAsyncIORequest to finish (10ms polling, timeout when worker thread dies), then iterating gSFileStreamRecordList.pNext linked list to unlink, decrement refcount, and free all pending async file requests. Frees file record data when refcount hits zero.
+// Shuts down async I/O subsystem by setting s_closingDirectSound shutdown flag, waiting for s_cdrequest to finish (10ms polling, timeout when worker thread dies), then iterating s_streamlist.pNext linked list to unlink, decrement refcount, and free all pending async file requests. Frees file record data when refcount hits zero.
 BOOL __stdcall SFileDdaDestroy();
 // Cancels async request without returning status. Validates handle (sets ERROR_INVALID_PARAMETER if zero), then calls SFILE_CancelAsyncRequest(nAsyncHandle, 0). Called by Free to silently cancel pending I/O during cleanup.
 void __stdcall CancelAsyncRequestNoReturn(void * nAsyncHandle);
-// Cancels all async I/O requests for a file handle. Validates handle, iterates gSFileStreamRecordList.pNext list, cancels any matching requests (including gpCurrentAsyncIORequest if active), unlinks from queue, decrements refcount, and frees when refcount hits zero. Clears file handle's async flag (offset 0x134). Returns 1 on success, 0 if handle invalid.
+// Cancels all async I/O requests for a file handle. Validates handle, iterates s_streamlist.pNext list, cancels any matching requests (including s_cdrequest if active), unlinks from queue, decrements refcount, and frees when refcount hits zero. Clears file handle's async flag (offset 0x134). Returns 1 on success, 0 if handle invalid.
 BOOL __stdcall SFileDdaEnd(struct FILEREC * handle);
-// Re-prioritises the queued Storm reads into pReadBuffer: SetRequestUrgentByBuffer(pReadBuffer, nPriority > 0), then signals ghAsyncIOEvent if nPriority > 0. SetLastError(0x57) on a NULL buffer. Fog AsyncData passes D2AsyncData_Line0x128.ptBuffer (+0x3c).
+// Re-prioritises the queued Storm reads into pReadBuffer: SetRequestUrgentByBuffer(pReadBuffer, nPriority > 0), then signals s_cdevent if nPriority > 0. SetLastError(0x57) on a NULL buffer. Fog AsyncData passes D2AsyncData_Line0x128.ptBuffer (+0x3c).
 void __stdcall SetRequestPriorityByBuffer(void * pReadBuffer, int nPriority);
 // Synchronous or async file read from Storm archive - handles large files with chunked I/O
 // @blizzard SFileReadFileEx2 (Storm 1.10b PPC)
@@ -426,10 +426,10 @@ int __fastcall CheckArchiveDontCloseHandle(intptr_t pArchive);
 int __fastcall CheckArchiveHasBaseArchive(intptr_t pArchive);
 // Reads data from an internal buffer with bounds checking. Calculates available bytes (param->nSrcSize - param->nSrcPos), clamps to requested size (*size), memcpy's from buffer (param->pSrc + param->nSrcPos), and advances read position (param->nSrcPos += size). Returns actual bytes read.
 // @blizzard DecompressLzw_BufferRead (SFILE.CPP)
-uint32_t DecompressLzw_BufferRead(void * buffer, uint32_t * size, struct D2LzwBufferStateStrc * param);
+uint32_t DecompressLzw_BufferRead(void * buffer, uint32_t * size, struct DECOMPRESSIONINFO * param);
 // Writes data to an internal buffer by memcpy'ing *size bytes from buffer to the buffer's current write position (param->pDst+nDstPos), then advances write position by *size bytes. No bounds checking performed.
 // @blizzard DecompressLzw_BufferWrite (SFILE.CPP)
-void DecompressLzw_BufferWrite(void * buffer, uint32_t * size, struct D2LzwBufferStateStrc * param);
+void DecompressLzw_BufferWrite(void * buffer, uint32_t * size, struct DECOMPRESSIONINFO * param);
 // @sourcefile .\SOURCE\SFILE.CPP
 // @oracle-checked NOT a contradiction, and no rename. The previous pass flagged this as the clearest
 // unexamined case of an SFile function making a claim the 337-name Storm export list does not contain.
@@ -642,7 +642,7 @@ void __stdcall CheckAudioStreams();
 // Takes a REQUEST: drops the request's references to its file record (+0xc) and parent audio stream (+0x30), freeing either at zero, then unlinks the request from its list. Provenance: 1.14d asm 0041a04a/0041a077.
 // Deleting destructor of an async request (REQUEST): ~REQUEST, then SMemFree when bit 0 of byFlags is set. Provenance: 1.14d asm 0041a0e0; the record is allocated with the REQUEST tag.
 struct REQUEST * __thiscall DeleteAsyncRequest(struct REQUEST * pAsyncOp, uint8_t byFlags);
-// Destroys SFile subsystem. Shuts down async I/O (sets gbAsyncIOWorkerShutdown, signals ghAsyncIOEvent, waits 1s for worker thread), frees gpCurrentAsyncIORequest and all linked lists (gSFileAsyncReqQueue.pNext, gSFileStreamRecordList.pNext pending requests, gSFileOpenFileList.pNext file records, g_pMpqArchiveListHead archives), and deallocates global buffers (g_pStormMpqCryptTable, gpSFileExplodeWorkBuffer, ghAsyncIOCompletionPort). Logs memory leaks via SSYSTEM_DebugMemoryHandleError.
+// Destroys SFile subsystem. Shuts down async I/O (sets s_cdshutdown, signals s_cdevent, waits 1s for worker thread), frees s_cdrequest and all linked lists (s_cdreqlist.pNext, s_streamlist.pNext pending requests, s_filelist.pNext file records, g_pMpqArchiveListHead archives), and deallocates global buffers (s_hashsource, s_explodebuffer, s_soundreadbuffer). Logs memory leaks via SSYSTEM_DebugMemoryHandleError.
 // @sourcefile .\SOURCE\SFILE.CPP
 // @blizzard SFileDestroy (SFILE.CPP)
 int __stdcall SFileDestroy();
@@ -652,7 +652,7 @@ struct REQUEST * __thiscall DeleteAsyncRequestGetNext(struct StormLinkedListStrc
 // Name from the PowerPC 1.13c Storm traceback table (static CancelRequest @10020440).
 int __stdcall CancelRequest(void * buffer, struct FILEREC * soundbuffer);
 void __stdcall CheckRequests(struct ARCHIVEREC * lastarchive, uint32_t lastarchivelocation, struct REQUEST * * nextreq, struct REQUEST * * urgentreq, int32_t * lowcompletetime);
-// Async I/O worker thread (lpStartAddress for CreateThread). Main loop: process cancelled requests, select next request (priority vs normal queue), read file via SFILE_ReadFileBytes/SyncReadFile, invoke completion callbacks, signal hCompletionEvent, and free request when done. Throttles based on s_dataChunkSize/s_asyncBudget. Exits when gbAsyncIOWorkerShutdown shutdown flag is set. Updates gpCurrentAsyncIORequest during execution.
+// Async I/O worker thread (lpStartAddress for CreateThread). Main loop: process cancelled requests, select next request (priority vs normal queue), read file via SFILE_ReadFileBytes/SyncReadFile, invoke completion callbacks, signal hCompletionEvent, and free request when done. Throttles based on s_dataChunkSize/s_asyncBudget. Exits when s_cdshutdown shutdown flag is set. Updates s_cdrequest during execution.
 // @blizzard CdThreadProc (SFILE.CPP)
 DWORD __stdcall CdThreadProc(void * lpThreadParam);
 // @blizzard CreateCdThread (SFILE.CPP)
@@ -691,15 +691,15 @@ void StaticInitGSFileStreamRecordList();
 void StaticInitLzwCriticalSection();
 void StaticFiniSFileCriticalSection();
 void StaticFiniLzwCriticalSection();
-// Runs at exit: removes every element from the open MPQ archive list gMpqArchiveList, then unlinks the list head itself.
+// Runs at exit: removes every element from the open MPQ archive list s_archivelist, then unlinks the list head itself.
 void StaticFiniGMpqArchiveList();
-// Runs at exit: removes every element from the async file request queue gSFileAsyncReqQueue, then unlinks the list head itself.
+// Runs at exit: removes every element from the async file request queue s_cdreqlist, then unlinks the list head itself.
 void StaticFiniGSFileAsyncReqQueue();
-// Runs at exit: removes every element from the open file list gSFileOpenFileList, then unlinks the list head itself.
+// Runs at exit: removes every element from the open file list s_filelist, then unlinks the list head itself.
 void StaticFiniGSFileOpenFileList();
-// Runs at exit: removes every element from the audio stream list gSFileAudioStreamList, then unlinks the list head itself.
+// Runs at exit: removes every element from the audio stream list s_signalList, then unlinks the list head itself.
 void StaticFiniGSFileAudioStreamList();
-// Runs at exit: removes every element from the stream record list gSFileStreamRecordList, then unlinks the list head itself.
+// Runs at exit: removes every element from the stream record list s_streamlist, then unlinks the list head itself.
 void StaticFiniGSFileStreamRecordList();
 #endif // D2_MODULE_Storm
 // 20 internal functions (defined in .cpp)

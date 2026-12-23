@@ -128,7 +128,7 @@
         "SMemCopy"
       ],
       "usedTypes": [
-        "D2LzwBufferStateStrc",
+        "DECOMPRESSIONINFO",
         "uint32_t"
       ],
       "dh": "e65a2b09",
@@ -162,7 +162,7 @@
         "SMemCopy"
       ],
       "usedTypes": [
-        "D2LzwBufferStateStrc",
+        "DECOMPRESSIONINFO",
         "uint32_t"
       ],
       "dh": "ab31b86f",
@@ -197,7 +197,7 @@
         "explode"
       ],
       "usedTypes": [
-        "D2LzwBufferStateStrc",
+        "DECOMPRESSIONINFO",
         "int32_t",
         "uint8_t"
       ],
@@ -1510,7 +1510,7 @@
       ],
       "usedTypes": [
         "int32_t",
-        "pfnSFileReadError"
+        "SFILEERRORPROC"
       ],
       "dh": "12b03c65",
       "paramStorage": [
@@ -2297,7 +2297,7 @@
       "usedTypes": [
         "ARCHIVEREC",
         "BLOCKENTRY",
-        "D2StormCryptApiStrc",
+        "CRYPTOAPI",
         "HGLOBAL",
         "HRSRC",
         "pfnCryptAcquireContextA",

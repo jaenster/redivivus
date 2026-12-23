@@ -35,14 +35,14 @@ struct D2MonsterCofStatusEntryStrc;
 struct D2NpcMenuOptions;
 struct D2RosterStrc;
 struct D2UIFlagInitStrc;
-struct D2UIMouseMsgStrc;
+struct PARAMS;
 struct UNIT;
 struct D2WaypointStrc;
 struct DC6;
 struct EditBoxWrapper;
 struct SpinnerWrapper;
 typedef int (__stdcall *D2NpcMenuOptionFunc)();
-typedef void (__stdcall *fnD2InitUIFlagFunction)(D2UIMouseMsgStrc * pMouseMsg);
+typedef void (__stdcall *fnD2InitUIFlagFunction)(PARAMS * pMouseMsg);
 
 // Full type definitions (used by value in globals)
 #ifndef D2_DEFINED_D2ClientLightPulseStrc

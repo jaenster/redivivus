@@ -202,7 +202,7 @@ static const uint32_t s_ima_steptable[89] = {
 };
 // 1.14d mac: 003207d0
 // The ADPCM step index change per code.
-static const int32_t gnSSCompDeflateFlags[32] = {
+static const int32_t s_ima_adjtable[32] = {
     -1, 0, -1, 4, -1, 2, -1, 6,
     -1, 1, -1, 5, -1, 3, -1, 7,
     -1, 1, -1, 5, -1, 3, -1, 7,
@@ -875,7 +875,7 @@ static uint32_t ADPCM_Decompress(int16_t* pOutBuffer, uint32_t nOutSize, const u
                     break;
                 }
                 *pOut = (int16_t)nPredicted;
-                nIndex += gnSSCompDeflateFlags[byCode & 0x1f];
+                nIndex += s_ima_adjtable[byCode & 0x1f];
                 aiStepIndex[nChannel] = nIndex;
                 if (nIndex < 0) {
                     aiStepIndex[nChannel] = 0;

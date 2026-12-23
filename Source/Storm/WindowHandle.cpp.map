@@ -50,7 +50,7 @@
         "SMsgDoMessageLoop"
       ],
       "usedTypes": [
-        "pfnStormMsgIdleCallback",
+        "SMSGIDLEPROC",
         "tagMSG"
       ],
       "dh": "682366c0",
@@ -66,7 +66,7 @@
       ]
     },
     {
-      "name": "WndGetActiveWindow",
+      "name": "SMsgGetDefaultWindow",
       "address": "00420310",
       "lines": [
         {
@@ -76,7 +76,7 @@
       ],
       "namespace": "Storm::WindowHandle",
       "calledFunctions": [
-        "WndGetActiveWindow"
+        "SMsgGetDefaultWindow"
       ],
       "dh": "d7ebd275"
     },
@@ -125,7 +125,7 @@
       ]
     },
     {
-      "name": "WndSetActiveWindow",
+      "name": "SMsgSetDefaultWindow",
       "address": "004203a0",
       "lines": [
         {
@@ -135,7 +135,7 @@
       ],
       "namespace": "Storm::WindowHandle",
       "calledFunctions": [
-        "WndSetActiveWindow"
+        "SMsgSetDefaultWindow"
       ],
       "dh": "9241bd35",
       "paramStorage": [
@@ -955,7 +955,7 @@
         "DeleteWindow"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "uint32_t"
       ],
       "dh": "957ce643",
@@ -1292,7 +1292,7 @@
       ]
     },
     {
-      "name": "WndGetWndProc",
+      "name": "SMsgGetGenericWndProc",
       "address": "00420d50",
       "lines": [
         {
@@ -1302,7 +1302,7 @@
       ],
       "namespace": "Storm::WindowHandle",
       "calledFunctions": [
-        "WndGetWndProc",
+        "SMsgGetGenericWndProc",
         "SErrSetLastError"
       ],
       "usedTypes": [

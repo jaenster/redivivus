@@ -1657,9 +1657,9 @@ static void sShowQuestDescription(uint32_t nActIndex) {
 }
 
 // 1.14d mac: 000d80ac
-void __stdcall OnCloseClick(D2UIMouseMsgStrc * pMsg) {
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+void __stdcall OnCloseClick(PARAMS * pMsg) {
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
     if (gQuestLog.bQuestLogOpen == 2) {
       gQuestLog.bQuestLogOpen = 0;
@@ -1738,20 +1738,20 @@ bool __stdcall IsPointInQuestLog(int32_t nX, int32_t nY) {
 }
 
 // 1.14d mac: 000d8201
-void __stdcall OnQuestLogMouseDown(D2UIMouseMsgStrc * pMsg) {
-    const int nMouseX = pMsg->uLParam.sMousePos.nMouseX;
-    const int nMouseY = pMsg->uLParam.sMousePos.nMouseY;
+void __stdcall OnQuestLogMouseDown(PARAMS * pMsg) {
+    const int nMouseX = pMsg->lparam.sMousePos.nMouseX;
+    const int nMouseY = pMsg->lparam.sMousePos.nMouseY;
     if (IsPointInQuestLog(nMouseX, nMouseY)) {
       gQuestLog.bQuestLogWindowOpen = '\x01';
       Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
 
     gQuestLog.bQuestLogWindowOpen = '\0';
-    pMsg->bHandled = 0;
+    pMsg->useresult = 0;
 }
 
 // 1.14d mac: 000d83f9
@@ -2604,9 +2604,9 @@ void __stdcall DrawQuest() {
 
 // QuestLog.cpp - Main mouse down handler for quest screen: act tabs, quest icons, buttons
 // sHitTestCloseButton returns a bool; only AL is tested after the call (004a3f9d).
-void __stdcall OnMouseDown(D2UIMouseMsgStrc * pMsg) {
-    int nX = pMsg->uLParam.sMousePos.nMouseX;
-    int nY = pMsg->uLParam.sMousePos.nMouseY;
+void __stdcall OnMouseDown(PARAMS * pMsg) {
+    int nX = pMsg->lparam.sMousePos.nMouseX;
+    int nY = pMsg->lparam.sMousePos.nMouseY;
     if (InvGetItemDescDirtyFlag()) {
       return;
     }
@@ -2645,8 +2645,8 @@ void __stdcall OnMouseDown(D2UIMouseMsgStrc * pMsg) {
             }
           }
 
-          pMsg->bHandled = 1;
-          pMsg->dwResult = 0;
+          pMsg->useresult = 1;
+          pMsg->result = 0;
           Storm::SMsgBreakHandlerChain(pMsg);
           return;
         }
@@ -2661,8 +2661,8 @@ void __stdcall OnMouseDown(D2UIMouseMsgStrc * pMsg) {
       }
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
@@ -2728,21 +2728,21 @@ void __fastcall SCmdQuestStatus(char * pBytes) {
 }
 
 // 1.14d mac: 000d836e
-void __stdcall OnButtonMouseUp(D2UIMouseMsgStrc * pMsg) {
-    uint32_t nMouseX = (uint32_t)pMsg->uLParam.sMousePos.nMouseX;
-    bool bIsPointInQuestLog = IsPointInQuestLog(nMouseX, (uint32_t)pMsg->uLParam.sMousePos.nMouseY);
+void __stdcall OnButtonMouseUp(PARAMS * pMsg) {
+    uint32_t nMouseX = (uint32_t)pMsg->lparam.sMousePos.nMouseX;
+    bool bIsPointInQuestLog = IsPointInQuestLog(nMouseX, (uint32_t)pMsg->lparam.sMousePos.nMouseY);
     if (bIsPointInQuestLog && gQuestLog.bQuestLogWindowOpen != '\0') {
       ui::SetUIFlag(UI_QUESTLOG, UI_RESET, 0);
       ToggleQuestScreen(0);
       gQuestLog.bQuestLogWindowOpen = '\0';
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
 
     gQuestLog.bQuestLogWindowOpen = '\0';
-    pMsg->bHandled = 0;
+    pMsg->useresult = 0;
 }
 
 // Checks quest availability by index. Scans gQuestIconsPerActTable to map index to quest ID, validates quest state (not just completed, reward awaits, can complete). Returns 1 if quest is available for interaction.
@@ -2787,9 +2787,9 @@ BOOL __fastcall IsQuestAvailableForInteraction(int32_t nQuestIconIndex) {
     return 0;
 }
 
-void __stdcall OnMouseUp(D2UIMouseMsgStrc * pMsg) {
-    int nPanelRelX = (uint32_t)pMsg->uLParam.sMousePos.nMouseX - Inv::gnPanelOffsetX;
-    int nPanelRelY = (uint32_t)pMsg->uLParam.sMousePos.nMouseY + Inv::gnPanelOffsetY;
+void __stdcall OnMouseUp(PARAMS * pMsg) {
+    int nPanelRelX = (uint32_t)pMsg->lparam.sMousePos.nMouseX - Inv::gnPanelOffsetX;
+    int nPanelRelY = (uint32_t)pMsg->lparam.sMousePos.nMouseY + Inv::gnPanelOffsetY;
     if (gQuestLog.bQuestLogOpenBtnPressed != '\0') {
       if (nPanelRelX >= 0x116 && nPanelRelX <= 0x139 && nPanelRelY >= 0x188 && nPanelRelY <= 0x1a9) {
         ToggleQuestScreen(0);
@@ -2820,21 +2820,21 @@ void __stdcall OnMouseUp(D2UIMouseMsgStrc * pMsg) {
     gQuestLog.bQuestLogBossCinematicPlayed = 0;
     gQuestLog.bZooSpawnArmed = 0;
     gQuestLog.bZooMonsterSpawned = 0;
-    if (pMsg->uLParam.sMousePos.nMouseX > ui::ScreenSizeX / 2) {
+    if (pMsg->lparam.sMousePos.nMouseX > ui::ScreenSizeX / 2) {
       return;
     }
 
     if (D2gfx::D2GFX::GetResolutionMode() == 2) {
-      if (HIWORD(pMsg->uLParam.nLParam) > Inv::ScreenSizeY - 0x2f) { // steer-ok: windef.h HIWORD
+      if (HIWORD(pMsg->lparam.nLParam) > Inv::ScreenSizeY - 0x2f) { // steer-ok: windef.h HIWORD
         return;
       }
-    } else if (HIWORD(pMsg->uLParam.nLParam) > Inv::ScreenSizeY - 0x31) { // steer-ok: windef.h HIWORD
+    } else if (HIWORD(pMsg->lparam.nLParam) > Inv::ScreenSizeY - 0x31) { // steer-ok: windef.h HIWORD
       return;
     }
 
     GAME::Game::ClearQueuedClicks();
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 

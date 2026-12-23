@@ -653,7 +653,7 @@
       ],
       "usedTypes": [
         "D2ControlStrc",
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "D2WinEditBox"
       ],
       "dh": "870db147",
@@ -681,7 +681,7 @@
       ],
       "usedTypes": [
         "D2ControlStrc",
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "D2WinEditBox"
       ],
       "dh": "1f561b0b",
@@ -707,7 +707,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "bf13d6d7",
       "paramStorage": [
@@ -732,7 +732,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "2bec82de",
       "paramStorage": [
@@ -762,7 +762,7 @@
         "UpdateWindowSize"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "HMONITOR",
         "WINDOWPLACEMENT",
         "tagMONITORINFO",
@@ -799,7 +799,7 @@
         "EndCutSceneReturnSceneState"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "uint32_t"
       ],
       "dh": "0990eda5",
@@ -898,7 +898,7 @@
         "SetOptionsMusic"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "ee40dd5c",
       "paramStorage": [
@@ -986,7 +986,7 @@
       ],
       "usedTypes": [
         "D2ControlStrc",
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "D2WinScrollbar",
         "int32_t"
       ],
@@ -1177,7 +1177,7 @@
         "UpdateOSCursorVisibilty"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "b7c7bcaf",
       "paramStorage": [
@@ -1202,7 +1202,7 @@
         "UpdateOSCursorVisibilty"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "30da5f2c",
       "paramStorage": [
@@ -1318,7 +1318,7 @@
         "IsWindowActive"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "tagTRACKMOUSEEVENT",
         "uint32_t"
       ],
@@ -1348,7 +1348,7 @@
       ],
       "usedTypes": [
         "D2ControlStrc",
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "2df027b9",
       "paramStorage": [
@@ -1394,7 +1394,7 @@
         "TakeScreenshot"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "b42de4de",
       "paramStorage": [
@@ -1424,7 +1424,7 @@
       ],
       "usedTypes": [
         "D2ControlStrc",
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "22106970",
       "paramStorage": [

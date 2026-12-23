@@ -281,7 +281,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "ecf144f3",
       "paramStorage": [
@@ -311,7 +311,7 @@
         "sInputHighResLeftPanelClick"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "UNIT",
         "int32_t",
         "uint32_t"
@@ -347,7 +347,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "UNIT",
         "int32_t",
         "uint32_t"

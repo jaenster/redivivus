@@ -1181,7 +1181,7 @@
       "usedTypes": [
         "FILEREC",
         "int32_t",
-        "pfnSBmpAllocCallback",
+        "SBMPALLOCPROC",
         "uint32_t",
         "void *"
       ],

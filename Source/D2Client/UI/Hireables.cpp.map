@@ -376,7 +376,7 @@
         "SetPetSeedTimestamp"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "UNIT",
         "int32_t"
       ],
@@ -464,7 +464,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "int32_t",
         "uint16_t",
         "uint32_t"
@@ -497,7 +497,7 @@
         "CheckItemCanEquipToHireling"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "UNIT",
         "int32_t",
         "uint16_t",
@@ -552,7 +552,7 @@
         "SetUIFlag"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "UNIT",
         "int32_t",
         "uint16_t",

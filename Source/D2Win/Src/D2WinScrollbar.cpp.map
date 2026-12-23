@@ -233,7 +233,7 @@
         "ScrollToLine"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "D2WinScrollbar",
         "int32_t"
       ],

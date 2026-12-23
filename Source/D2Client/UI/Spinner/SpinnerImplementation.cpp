@@ -178,9 +178,9 @@ void __thiscall Draw(::SpinnerImplementation * pThis) {
     D2gfx::D2GFX::DrawImage(&sGfxData, pThis->nDownButtonX, pThis->nDownButtonY, -1, DRAW_SOLID, nullptr);
 }
 
-BOOL __thiscall IsMouseOnUpButton(::SpinnerImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
-    uint32_t nMouseX = (uint32_t)pMsg->uLParam.sMousePos.nMouseX;
-    uint32_t nMouseY = (uint32_t)pMsg->uLParam.sMousePos.nMouseY;
+BOOL __thiscall IsMouseOnUpButton(::SpinnerImplementation * pThis, PARAMS * pMsg) {
+    uint32_t nMouseX = (uint32_t)pMsg->lparam.sMousePos.nMouseX;
+    uint32_t nMouseY = (uint32_t)pMsg->lparam.sMousePos.nMouseY;
     if ((int)nMouseX > pThis->nUpButtonX && (int)nMouseX < pThis->nButtonWidth + pThis->nUpButtonX && (int)nMouseY > pThis->nUpButtonY - pThis->nButtonHeight && (int)nMouseY <= pThis->nUpButtonY) {
       return 1;
     }
@@ -188,9 +188,9 @@ BOOL __thiscall IsMouseOnUpButton(::SpinnerImplementation * pThis, D2UIMouseMsgS
     return 0;
 }
 
-BOOL __thiscall IsMouseOnDownButton(::SpinnerImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
-    uint32_t nMouseX = (uint32_t)pMsg->uLParam.sMousePos.nMouseX;
-    uint32_t nMouseY = (uint32_t)pMsg->uLParam.sMousePos.nMouseY;
+BOOL __thiscall IsMouseOnDownButton(::SpinnerImplementation * pThis, PARAMS * pMsg) {
+    uint32_t nMouseX = (uint32_t)pMsg->lparam.sMousePos.nMouseX;
+    uint32_t nMouseY = (uint32_t)pMsg->lparam.sMousePos.nMouseY;
     if ((int)nMouseX > pThis->nDownButtonX && (int)nMouseX < pThis->nButtonWidth + pThis->nDownButtonX && (int)nMouseY > pThis->nDownButtonY - pThis->nButtonHeight && (int)nMouseY < pThis->nDownButtonY) {
       return 1;
     }
@@ -249,9 +249,9 @@ int __thiscall GetRepeatDelta(::SpinnerImplementation * pThis) {
 }
 
 // 1.14d mac: 000ee874 D2Client::UI::Spinner::SpinnerImplementation::OnMouseWheel
-int __thiscall OnMouseWheel(::SpinnerImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnMouseWheel(::SpinnerImplementation * pThis, PARAMS * pMsg) {
     short int nWheelDelta;
-    nWheelDelta = *(short int*)((intptr_t)&pMsg->nWParam + 2);
+    nWheelDelta = *(short int*)((intptr_t)&pMsg->wparam + 2);
     if (nWheelDelta > 0) {
       pThis->bUpPressed = 1;
       pThis->bDownPressed = 0;
@@ -266,18 +266,18 @@ int __thiscall OnMouseWheel(::SpinnerImplementation * pThis, D2UIMouseMsgStrc * 
 
     pThis->bSingleStep = 1;
     consume_wheel:
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
     return 1;
 }
 
 // 1.14d mac: 000ee8d2 D2Client::UI::Spinner::SpinnerImplementation::OnMouseDown
-int __thiscall OnMouseDown(::SpinnerImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnMouseDown(::SpinnerImplementation * pThis, PARAMS * pMsg) {
     DWORD dwNow;
     pThis->bMouseCaptured = 1;
-    int32_t nMouseX = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
-    int32_t nMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
+    int32_t nMouseX = (int32_t)pMsg->lparam.sMousePos.nMouseX;
+    int32_t nMouseY = (int32_t)pMsg->lparam.sMousePos.nMouseY;
     if (nMouseX > pThis->nUpButtonX && nMouseX < pThis->nButtonWidth + pThis->nUpButtonX && nMouseY > pThis->nUpButtonY - pThis->nButtonHeight && nMouseY <= pThis->nUpButtonY) {
       dwNow = GetTickCount();
       pThis->dwPressStartTick = dwNow;
@@ -288,8 +288,8 @@ int __thiscall OnMouseDown(::SpinnerImplementation * pThis, D2UIMouseMsgStrc * p
       return 1;
     }
 
-    uint32_t nCursorX = LOWORD(pMsg->uLParam.nLParam); // steer-ok: windef.h LOWORD, both words are read again here
-    uint32_t nCursorY = HIWORD(pMsg->uLParam.nLParam); // steer-ok: windef.h HIWORD
+    uint32_t nCursorX = LOWORD(pMsg->lparam.nLParam); // steer-ok: windef.h LOWORD, both words are read again here
+    uint32_t nCursorY = HIWORD(pMsg->lparam.nLParam); // steer-ok: windef.h HIWORD
     if ((int)nCursorX > pThis->nDownButtonX && (int)nCursorX < pThis->nButtonWidth + pThis->nDownButtonX && (int)nCursorY > pThis->nDownButtonY - pThis->nButtonHeight && (int)nCursorY < pThis->nDownButtonY) {
       dwNow = GetTickCount();
       pThis->dwPressStartTick = dwNow;
@@ -304,7 +304,7 @@ int __thiscall OnMouseDown(::SpinnerImplementation * pThis, D2UIMouseMsgStrc * p
 }
 
 // 1.14d mac: 000ee94a D2Client::UI::Spinner::SpinnerImplementation::OnMouseUp
-int __thiscall OnMouseUp(::SpinnerImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnMouseUp(::SpinnerImplementation * pThis, PARAMS * pMsg) {
     if (pThis->bMouseCaptured) {
       pThis->nRepeatStep = 0;
       pThis->bMouseCaptured = 0;
@@ -322,32 +322,32 @@ int __thiscall OnMouseUp(::SpinnerImplementation * pThis, D2UIMouseMsgStrc * pMs
 }
 
 // 1.14d mac: 000ee98a D2Client::UI::Spinner::SpinnerImplementation::OnChar
-int __thiscall OnChar(::SpinnerImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnChar(::SpinnerImplementation * pThis, PARAMS * pMsg) {
     return 0;
 }
 
 // 1.14d mac: 000ee992 D2Client::UI::Spinner::SpinnerImplementation::OnMouseMove
-int __thiscall OnMouseMove(::SpinnerImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnMouseMove(::SpinnerImplementation * pThis, PARAMS * pMsg) {
     return 0;
 }
 
 // 1.14d mac: 000ee99a D2Client::UI::Spinner::SpinnerImplementation::OnUpArrow
-int __thiscall OnUpArrow(::SpinnerImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnUpArrow(::SpinnerImplementation * pThis, PARAMS * pMsg) {
     return 0;
 }
 
 // 1.14d mac: 000ee9a2 D2Client::UI::Spinner::SpinnerImplementation::OnDownArrow
-int __thiscall OnDownArrow(::SpinnerImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnDownArrow(::SpinnerImplementation * pThis, PARAMS * pMsg) {
     return 0;
 }
 
 // 1.14d mac: 000ee9aa D2Client::UI::Spinner::SpinnerImplementation::OnRightArrow
-int __thiscall OnRightArrow(::SpinnerImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnRightArrow(::SpinnerImplementation * pThis, PARAMS * pMsg) {
     return 0;
 }
 
 // 1.14d mac: 000ee9b2 D2Client::UI::Spinner::SpinnerImplementation::OnLeftArrow
-int __thiscall OnLeftArrow(::SpinnerImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnLeftArrow(::SpinnerImplementation * pThis, PARAMS * pMsg) {
     return 0;
 }
 

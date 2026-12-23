@@ -55,6 +55,10 @@
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 #include "Source/D2Common/StaleRead.h"
+
+// The original's own limit, not the one of <sys/param.h>.
+#undef MAXPATHLEN
+enum : int { MAXPATHLEN = 0x4e };
 static_assert(sizeof(void*) != 4 || sizeof(D2DynamicPathStrc) == 0x200, "D2DynamicPathStrc is 0x200 bytes on x86");
 
 #ifndef RECON_FPTD_D2PathTypeFunc

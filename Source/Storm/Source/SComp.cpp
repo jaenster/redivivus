@@ -44,7 +44,7 @@ typedef void (__fastcall *pfnSCompEncodeCodec)(short * pDst, uint32_t * pnDstLen
 typedef void (__fastcall *pfnSCompCodec)(void * pDst, uint32_t * pnDstLen, void * pSrc, uint32_t nSrcLen, void * pvParam);
 #endif
 
-static int gnSSCompDeflateFlags[32] = {
+static int s_ima_adjtable[32] = {
     -0x1,
     0x0,
     -0x1,
@@ -77,7 +77,7 @@ static int gnSSCompDeflateFlags[32] = {
     0x6,
     -0x1,
     0x8
-}; D2_STATIC_GUARD(gnSSCompDeflateFlags, "gnSSCompDeflateFlags");
+}; D2_STATIC_GUARD(s_ima_adjtable, "s_ima_adjtable");
 static uint32_t s_ima_steptable[89] = {
     0x7,
     0x8,
@@ -423,7 +423,7 @@ static uint32_t __stdcall ADPCMEncode(uint32_t nMaxOutSize, short * pInSamples, 
 
       aPredicted[nChannel] = nPredicted;
       *pOut++ = (uint8_t)(nSignBit | nBitMask);
-      aStepIndex[nChannel] += gnSSCompDeflateFlags[nBitMask & 0x1f];
+      aStepIndex[nChannel] += s_ima_adjtable[nBitMask & 0x1f];
       if (aStepIndex[nChannel] < 0) {
         aStepIndex[nChannel] = 0;
       } else if (aStepIndex[nChannel] > 0x58) {
@@ -546,7 +546,7 @@ static uint32_t __stdcall ADPCMDecode(short * pOut, uint32_t nOutSize, uint8_t *
         nOutSize -= 2;
         *pOut = (short int)aPredicted[nChannel];
         pOut++;
-        aStepIndex[nChannel] += gnSSCompDeflateFlags[byCode & 0x1f];
+        aStepIndex[nChannel] += s_ima_adjtable[byCode & 0x1f];
         if (aStepIndex[nChannel] < 0) {
           aStepIndex[nChannel] = 0;
         } else if (aStepIndex[nChannel] > 0x58) {
@@ -559,7 +559,7 @@ static uint32_t __stdcall ADPCMDecode(short * pOut, uint32_t nOutSize, uint8_t *
 }
 
 // @blizzard PkwareBufferRead (SCOMP.CPP)
-uint32_t PkwareBufferRead(void * buffer, uint32_t * size, PKWARE_STREAM * param) {
+uint32_t PkwareBufferRead(void * buffer, uint32_t * size, PKWAREINFO * param) {
     uint32_t nAvail = param->nInLen - param->nInPos;
     uint32_t nSize = *size < nAvail ? *size : nAvail;
     SMem::SMemCopy(buffer, (char*)param->pInBuf + param->nInPos, nSize);
@@ -568,7 +568,7 @@ uint32_t PkwareBufferRead(void * buffer, uint32_t * size, PKWARE_STREAM * param)
 }
 
 // @blizzard PkwareBufferWrite (SCOMP.CPP)
-void PkwareBufferWrite(void * buffer, uint32_t * size, PKWARE_STREAM * param) {
+void PkwareBufferWrite(void * buffer, uint32_t * size, PKWAREINFO * param) {
     uint32_t nAvail = param->nOutLen - param->nOutPos;
     uint32_t nSize = *size < nAvail ? *size : nAvail;
     SMem::SMemCopy((char*)param->pOutBuf + param->nOutPos, buffer, nSize);
@@ -578,7 +578,7 @@ void PkwareBufferWrite(void * buffer, uint32_t * size, PKWARE_STREAM * param) {
 // @sourcefile .\SOURCE\SCOMP.CPP
 // @blizzard PkwareCompress (SCOMP.CPP)
 void __fastcall PkwareCompress(void * dest, uint32_t * destsize, void * source, uint32_t sourcesize, int * hint, uint32_t optimization) {
-    PKWARE_STREAM Stream;
+    PKWAREINFO Stream;
     uint32_t nDictSize;
     TCmpStruct* pWorkBuf = (TCmpStruct*)SMem::SMemAlloc(sizeof(TCmpStruct), ".\\SOURCE\\SCOMP.CPP", 0x440, 0);
     Stream.pOutBuf = dest;
@@ -603,7 +603,7 @@ void __fastcall PkwareCompress(void * dest, uint32_t * destsize, void * source, 
 // @sourcefile .\SOURCE\SCOMP.CPP
 // @blizzard PkwareDecompress (SCOMP.CPP)
 void __fastcall PkwareDecompress(void * dest, uint32_t * destsize, void * source, uint32_t sourcesize, void * filename) {
-    PKWARE_STREAM Stream;
+    PKWAREINFO Stream;
     TDcmpStruct* pWorkBuf = (TDcmpStruct*)SMem::SMemAlloc(sizeof(TDcmpStruct), ".\\SOURCE\\SCOMP.CPP", 0x47b, 0);
     Stream.nOutLen = *destsize;
     Stream.pOutBuf = dest;

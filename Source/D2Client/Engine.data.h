@@ -16,8 +16,8 @@
 // Forward declarations
 struct ARCHIVEREC;
 struct D2UIFlagInitStrc;
-struct D2UIMouseMsgStrc;
-typedef void (__stdcall *fnD2InitUIFlagFunction)(D2UIMouseMsgStrc * pMouseMsg);
+struct PARAMS;
+typedef void (__stdcall *fnD2InitUIFlagFunction)(PARAMS * pMouseMsg);
 
 extern D2UIFlagInitStrc gsUIEngineFlagInit[4];
 extern D2UIFlagInitStrc gsUIEngineFlagInit2[4];

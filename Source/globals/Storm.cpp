@@ -245,45 +245,45 @@ namespace Storm::Source::SFile {
 // Initialized data (arrays, structs, tables)
 // =============================================================================
 
-StormLinkedListStrc gMpqArchiveList = {
+StormLinkedListStrc s_archivelist = {
     /* .nLinkOffset = */ 0x0,
     /* .head = */ {
-        /* .pPrevLink = */ (StormLinkStrc*)&Storm::Source::SFile::gMpqArchiveList.head.pPrevLink,
+        /* .pPrevLink = */ (StormLinkStrc*)&Storm::Source::SFile::s_archivelist.head.pPrevLink,
         /* .pNext = */ 0x0
     }
-}; D2_GLOBAL_GUARD(gMpqArchiveList, "Storm::Source::SFile::gMpqArchiveList");
+}; D2_GLOBAL_GUARD(s_archivelist, "Storm::Source::SFile::s_archivelist");
 
-StormLinkedListStrc gSFileAsyncReqQueue = {
+StormLinkedListStrc s_cdreqlist = {
     /* .nLinkOffset = */ 0x0,
     /* .head = */ {
-        /* .pPrevLink = */ (StormLinkStrc*)&Storm::Source::SFile::gSFileAsyncReqQueue.head.pPrevLink,
+        /* .pPrevLink = */ (StormLinkStrc*)&Storm::Source::SFile::s_cdreqlist.head.pPrevLink,
         /* .pNext = */ 0x0
     }
-}; D2_GLOBAL_GUARD(gSFileAsyncReqQueue, "Storm::Source::SFile::gSFileAsyncReqQueue");
+}; D2_GLOBAL_GUARD(s_cdreqlist, "Storm::Source::SFile::s_cdreqlist");
 
-StormLinkedListStrc gSFileOpenFileList = {
+StormLinkedListStrc s_filelist = {
     /* .nLinkOffset = */ 0x0,
     /* .head = */ {
-        /* .pPrevLink = */ (StormLinkStrc*)&Storm::Source::SFile::gSFileOpenFileList.head.pPrevLink,
+        /* .pPrevLink = */ (StormLinkStrc*)&Storm::Source::SFile::s_filelist.head.pPrevLink,
         /* .pNext = */ 0x0
     }
-}; D2_GLOBAL_GUARD(gSFileOpenFileList, "Storm::Source::SFile::gSFileOpenFileList");
+}; D2_GLOBAL_GUARD(s_filelist, "Storm::Source::SFile::s_filelist");
 
-StormLinkedListStrc gSFileAudioStreamList = {
+StormLinkedListStrc s_signalList = {
     /* .nLinkOffset = */ 0x0,
     /* .head = */ {
-        /* .pPrevLink = */ (StormLinkStrc*)&Storm::Source::SFile::gSFileAudioStreamList.head.pPrevLink,
+        /* .pPrevLink = */ (StormLinkStrc*)&Storm::Source::SFile::s_signalList.head.pPrevLink,
         /* .pNext = */ 0x0
     }
-}; D2_GLOBAL_GUARD(gSFileAudioStreamList, "Storm::Source::SFile::gSFileAudioStreamList");
+}; D2_GLOBAL_GUARD(s_signalList, "Storm::Source::SFile::s_signalList");
 
-StormLinkedListStrc gSFileStreamRecordList = {
+StormLinkedListStrc s_streamlist = {
     /* .nLinkOffset = */ 0x0,
     /* .head = */ {
-        /* .pPrevLink = */ (StormLinkStrc*)&Storm::Source::SFile::gSFileStreamRecordList.head.pPrevLink,
+        /* .pPrevLink = */ (StormLinkStrc*)&Storm::Source::SFile::s_streamlist.head.pPrevLink,
         /* .pNext = */ 0x0
     }
-}; D2_GLOBAL_GUARD(gSFileStreamRecordList, "Storm::Source::SFile::gSFileStreamRecordList");
+}; D2_GLOBAL_GUARD(s_streamlist, "Storm::Source::SFile::s_streamlist");
 
 char sRTTI_ARCHIVEREC_AllocTag[32] = {
     '.',

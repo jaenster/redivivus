@@ -1042,7 +1042,7 @@ int32_t __stdcall SMemGetSize(void * ptr, char * filename, int32_t linenumber) {
 
 HSHEAP __stdcall SMemHeapCreate(int32_t nReserved, uint32_t nMaxSize, uint32_t dwUnused) {
     // Static local variables (originally global data)
-    static uint32_t gnSMemHeapIdCounter = -0x80000000; D2_STATIC_GUARD(gnSMemHeapIdCounter, "Storm::Source::SMem::SMemHeapCreate::gnSMemHeapIdCounter");
+    static uint32_t handle = -0x80000000; D2_STATIC_GUARD(handle, "Storm::Source::SMem::SMemHeapCreate::handle");
 
     uint32_t nHeapId;
     HEAP* pHeap;
@@ -1070,10 +1070,10 @@ HSHEAP __stdcall SMemHeapCreate(int32_t nReserved, uint32_t nMaxSize, uint32_t d
       // returned under that id with the bucket's lock held throughout: the Windows body
       // increments the counter unlocked and returns its value after the lock is released, so
       // two threads creating heaps at once can be handed one id.
-      uint32_t nNextId = __atomic_load_n(&gnSMemHeapIdCounter, __ATOMIC_RELAXED);
+      uint32_t nNextId = __atomic_load_n(&handle, __ATOMIC_RELAXED);
       do {
         nHeapId = nNextId + 1 ? nNextId + 1 : 0x80000000;
-      } while (!__atomic_compare_exchange_n(&gnSMemHeapIdCounter, &nNextId, nHeapId, false, __ATOMIC_SEQ_CST, __ATOMIC_RELAXED));
+      } while (!__atomic_compare_exchange_n(&handle, &nNextId, nHeapId, false, __ATOMIC_SEQ_CST, __ATOMIC_RELAXED));
       uint32_t nBucketIndex = (uint8_t)nHeapId;
       EnterCriticalSection(s_critsect + nBucketIndex);
       for (pHeap = s_heaphead[nBucketIndex]; pHeap; pHeap = pHeap->next) {
@@ -1092,13 +1092,13 @@ HSHEAP __stdcall SMemHeapCreate(int32_t nReserved, uint32_t nMaxSize, uint32_t d
     // Find an unused id: an id is in use while a heap with it is found (the lookup leaves the
     // bucket locked then).
     for (;;) {
-      gnSMemHeapIdCounter++;
-      if (!gnSMemHeapIdCounter) {
-        gnSMemHeapIdCounter = 0x80000000;
+      handle++;
+      if (!handle) {
+        handle = 0x80000000;
       }
 
       int nLockedBucket;
-      if (!FindHeapByHash(&nLockedBucket, 1, gnSMemHeapIdCounter)) {
+      if (!FindHeapByHash(&nLockedBucket, 1, handle)) {
         break;
       }
       if (nLockedBucket != -1) {
@@ -1106,15 +1106,15 @@ HSHEAP __stdcall SMemHeapCreate(int32_t nReserved, uint32_t nMaxSize, uint32_t d
       }
     }
 
-    nHeapId = (uint8_t)gnSMemHeapIdCounter;
+    nHeapId = (uint8_t)handle;
     EnterCriticalSection(s_critsect + nHeapId);
-    AllocateHeap(nullptr, 0, gnSMemHeapIdCounter, nHeapId, 0x1000, nMaxSize, 0x10000);
+    AllocateHeap(nullptr, 0, handle, nHeapId, 0x1000, nMaxSize, 0x10000);
     LeaveCriticalSection(s_critsect + nHeapId);
-    if (!gnSMemHeapIdCounter) {
+    if (!handle) {
       Warning((char*)"SMemHeapCreate()", -1, 8);
     }
 
-    return gnSMemHeapIdCounter;
+    return handle;
 #endif
 }
 

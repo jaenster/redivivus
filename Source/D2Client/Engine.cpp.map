@@ -253,7 +253,7 @@
         "ClearQueuedClicks"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "6a3ef828",
       "paramStorage": [
@@ -281,7 +281,7 @@
         "ClearQueuedClicks"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "a948922f",
       "paramStorage": [
@@ -307,7 +307,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "8a665e5f",
       "paramStorage": [
@@ -331,7 +331,7 @@
         "InputCharScreenOkCancel"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "8aeea94a",
       "paramStorage": [
@@ -485,7 +485,7 @@
         "SoundPlaySound"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "08347eb8",
       "paramStorage": [
@@ -513,7 +513,7 @@
         "ClearQueuedClicks"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "71b4be37",
       "paramStorage": [
@@ -539,7 +539,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "aa434942",
       "paramStorage": [
@@ -563,7 +563,7 @@
         "InputCharScreenDualButtonCancel"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "a40ba6a0",
       "paramStorage": [

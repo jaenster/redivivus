@@ -50,13 +50,7 @@ typedef struct PROCESSING *PROCESSINGPTR;   // strong: Storm's signatures
 typedef struct IDHASHTABLE *IDHASHTABLEPTR;  // strong: Storm's signatures
 typedef struct SMEMHEAPDETAILS *LPSMEMHEAPDETAILS;  // strong: Storm's signatures
 // Storm's callback types. The original kept SEVTHANDLER and SMSGHANDLER apart; the tree has one.
-typedef void (__stdcall *SEVTHANDLER)(void *pData);                // = pfnSEvtHandler
-typedef void (__stdcall *SMSGHANDLER)(void *pData);                // = pfnSEvtHandler
-typedef int32_t (__stdcall *SCMDERRORCALLBACK)(uint32_t *pErrorInfo); // = pfnSCmdErrorCallback
-typedef int (__stdcall *SCMDEXTRACALLBACK)(char *szArg);           // = pfnSCmdUnknownArgCallback
-typedef int (__stdcall *SFILEERRORPROC)(void *pnBytesRead, uint32_t dwLastError, int32_t nRetryCount); // = pfnSFileReadError
-typedef int (__stdcall *SMSGIDLEPROC)(int nIdleIteration);         // = pfnStormMsgIdleCallback
-typedef void *(__stdcall *SBMPALLOCPROC)(uint32_t nSize);          // = pfnSBmpAllocCallback
+typedef void (__stdcall *SMSGHANDLER)(void *pData);                // = SEVTHANDLER
 
 // ---- Original types the tree has no counterpart for yet ------------------------------------
 // Incomplete on purpose: name and evidence only. Complete one where its struct is found.

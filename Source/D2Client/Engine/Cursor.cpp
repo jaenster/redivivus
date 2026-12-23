@@ -179,24 +179,24 @@ static void SetCursorDataIndex(int32_t nIndex) {
     gCursorAnimationFrame = 0;
 }
 
-void __stdcall UIHandleCursorMouseDown(D2UIMouseMsgStrc * pMsg)
+void __stdcall UIHandleCursorMouseDown(PARAMS * pMsg)
 {
-    if (pMsg->nWParam == 2) {
+    if (pMsg->wparam == 2) {
       gnCursorInitialized = 0;
       D2gfx::D2GFX::UpdateOSCursorVisibilty(0);
     } else {
       gnCursorInitialized = 0;
     }
 
-    pMsg->bHandled = 0;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 0;
+    pMsg->result = 0;
 }
 
 // 1.14d mac: 000631bb
-void __stdcall UIHandleCursorMouseMove(D2UIMouseMsgStrc * pMsgEvent) {
+void __stdcall UIHandleCursorMouseMove(PARAMS * pMsgEvent) {
     POINT sPair;
-    sPair.x = (int)pMsgEvent->uLParam.sMousePos.nMouseX;
-    sPair.y = (int)pMsgEvent->uLParam.sMousePos.nMouseY;
+    sPair.x = (int)pMsgEvent->lparam.sMousePos.nMouseX;
+    sPair.y = (int)pMsgEvent->lparam.sMousePos.nMouseY;
     MouseX = sPair.x;
     MouseY = sPair.y;
     const DWORD dwTick = GetTickCount();
@@ -204,35 +204,35 @@ void __stdcall UIHandleCursorMouseMove(D2UIMouseMsgStrc * pMsgEvent) {
     gnCursorAnimStartTick = dwTick;
     if (ItemTypeOnHand != nButtonMode) {
       if (CursorData[nCursorDataIndex].bKeyPressSwitch) {
-        pMsgEvent->bHandled = 0;
+        pMsgEvent->useresult = 0;
         ItemTypeOnHand = nButtonMode;
         nCursorDataIndex = 4;
         gCursorAnimationFrame = 0;
         return;
       }
-      pMsgEvent->bHandled = 0;
+      pMsgEvent->useresult = 0;
     } else {
-      pMsgEvent->bHandled = 0;
+      pMsgEvent->useresult = 0;
     }
 }
 
 // 1.14d mac: 0006322a
-void __stdcall UIHandleCursorMouseUp(D2UIMouseMsgStrc * pMsg) {
+void __stdcall UIHandleCursorMouseUp(PARAMS * pMsg) {
     POINT sPair;
-    sPair.x = (int)pMsg->uLParam.sMousePos.nMouseX;
-    sPair.y = (int)pMsg->uLParam.sMousePos.nMouseY;
+    sPair.x = (int)pMsg->lparam.sMousePos.nMouseX;
+    sPair.y = (int)pMsg->lparam.sMousePos.nMouseY;
     MouseX = sPair.x;
     MouseY = sPair.y;
     gnCursorAnimStartTick = GetTickCount();
     if (ItemTypeOnHand == 5) {
       nCursorDataIndex = 5;
-      pMsg->bHandled = 0;
+      pMsg->useresult = 0;
       ItemTypeOnHand = 1;
       gCursorAnimationFrame = 0;
       return;
     }
 
-    pMsg->bHandled = 0;
+    pMsg->useresult = 0;
 }
 
 void __fastcall SetCursorItem(::UNIT * pUnit, int32_t nAnimFrame) {
@@ -565,13 +565,13 @@ int __stdcall GetItemType() {
     return ItemTypeOnHand;
 }
 
-void __stdcall UIHandleMousePositionUpdate(D2UIMouseMsgStrc * pMsg) {
+void __stdcall UIHandleMousePositionUpdate(PARAMS * pMsg) {
     int nMouseX;
     int nMouseY;
     BOOL bClamped;
     // steer-ok: the original reads both coordinates before its first global store
-    nMouseX = (int)pMsg->uLParam.sMousePos.nMouseX;
-    nMouseY = (int)pMsg->uLParam.sMousePos.nMouseY;
+    nMouseX = (int)pMsg->lparam.sMousePos.nMouseX;
+    nMouseY = (int)pMsg->lparam.sMousePos.nMouseY;
     gnCursorInitialized = 1;
     MouseX = nMouseX;
     MouseY = nMouseY;
@@ -604,8 +604,8 @@ void __stdcall UIHandleMousePositionUpdate(D2UIMouseMsgStrc * pMsg) {
       gCursorAnimationFrame = sUIGetCursorMaxFrames(2) - 0x100;
     }
 
-    pMsg->bHandled = 0;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 0;
+    pMsg->result = 0;
 }
 
 static void * keep_00467ee0 = (0 ? (SetCursorDataIndex(*(int32_t *)0), (void *)0) : (void *)0);

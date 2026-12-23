@@ -16,17 +16,17 @@
 
 #ifndef RECON_FPTD_pfnSEvtHandler
 #define RECON_FPTD_pfnSEvtHandler
-typedef void (__stdcall *pfnSEvtHandler)(void * pData);
+typedef void (__stdcall *SEVTHANDLER)(void * pData);
 #endif
 
 // Forward declarations
 struct D2ControlMsg;
-struct D2UIMouseMsgStrc;
+struct PARAMS;
 struct D2WinList;
 struct D2WinProgressBar;
 #ifndef RECON_FPTD_D2WinWndHandlerFn
 #define RECON_FPTD_D2WinWndHandlerFn
-typedef void (__stdcall *D2WinWndHandlerFn)(struct D2UIMouseMsgStrc * pMsg);
+typedef void (__stdcall *D2WinWndHandlerFn)(struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_fpListEntryCallback
 #define RECON_FPTD_fpListEntryCallback
@@ -39,7 +39,7 @@ typedef BOOL (__stdcall *fpListEntryCallback)(struct D2ControlMsg * pControlMsg)
 struct D2WinWndHandlerStrc {
     /* 0x00 */ int32_t nType; // Handler kind, selecting the branch in RegisterWindowHandler @00506c40: 0 message, 1 command, 2 key down, 3 key up.
     /* 0x04 */ int32_t nMessage; // Windows message id the handler is registered for, e.g. 0x200 WM_MOUSEMOVE.
-    /* 0x08 */ void (__stdcall *pfnCallback)(struct D2UIMouseMsgStrc *); // Handler. Must stay a POINTER type: emitted as an integer it carries the ORIGINAL binary's address and the call goes nowhere.
+    /* 0x08 */ void (__stdcall *pfnCallback)(struct PARAMS *); // Handler. Must stay a POINTER type: emitted as an integer it carries the ORIGINAL binary's address and the call goes nowhere.
 };
 
 #endif // D2_DEFINED_D2WinWndHandlerStrc
@@ -49,9 +49,9 @@ namespace D2Win::Forms {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Win)
 // Registers window message/command/key handler based on type. Type 0 = message handler (rejects 0x111/0x101/0x100), type 1 = command, type 2 = key up, type 3 = key down. Forwards to appropriate WND_Register* function.
-void __fastcall RegisterWindowHandler(HWND hWnd, int32_t nHandlerType, int32_t nMessage, pfnSEvtHandler pCallback);
+void __fastcall RegisterWindowHandler(HWND hWnd, int32_t nHandlerType, int32_t nMessage, SEVTHANDLER pCallback);
 // Unregisters window message/command/key handler. Type 0 = message (rejects 0x111/0x101/0x100), type 1 = command, type 2 = key up, type 3 = key down. Forwards to appropriate WND_Unregister* function.
-void __fastcall UnregisterWindowHandler(HWND hWnd, int32_t nHandlerType, uint32_t nMessage, pfnSEvtHandler pCallback);
+void __fastcall UnregisterWindowHandler(HWND hWnd, int32_t nHandlerType, uint32_t nMessage, SEVTHANDLER pCallback);
 // Registers multiple window handlers from array. Each array entry contains {type, message, callback} triplet. Iterates array and calls RegisterWindowHandler for each entry.
 void __fastcall RegisterWindowHandlerArray(HWND hWnd, struct D2WinWndHandlerStrc * pHandlerArray, int32_t nHandlerCount);
 // Unregisters multiple window handlers from array. Iterates array and calls UnregisterWindowHandler for each {type, message, callback} triplet.

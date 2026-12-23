@@ -26,7 +26,7 @@
 // does not round their size up to the base's alignment.
 D2_PACKED_BEGIN struct __attribute__((packed)) UIWidgetBase {
     UIWidgetVtable* pVtable;
-    int (__fastcall *pfnCharFilter)(::UIWidget *, struct D2UIMouseMsgStrc *);
+    int (__fastcall *pfnCharFilter)(::UIWidget *, struct PARAMS *);
 
     ~UIWidgetBase();
 

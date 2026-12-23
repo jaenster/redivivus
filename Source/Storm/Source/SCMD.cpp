@@ -16,11 +16,11 @@ static_assert(sizeof(void*) != 4 || sizeof(CMDDEF) == 0x40, "SMemAlloc(sizeof(CM
 
 #ifndef RECON_FPTD_pfnSCmdErrorCallback
 #define RECON_FPTD_pfnSCmdErrorCallback
-typedef int32_t (__stdcall *pfnSCmdErrorCallback)(uint32_t * pErrorInfo);
+typedef int32_t (__stdcall *SCMDERRORCALLBACK)(uint32_t * pErrorInfo);
 #endif
 #ifndef RECON_FPTD_pfnSCmdUnknownArgCallback
 #define RECON_FPTD_pfnSCmdUnknownArgCallback
-typedef int (__stdcall *pfnSCmdUnknownArgCallback)(char * szArg);
+typedef int (__stdcall *SCMDEXTRACALLBACK)(char * szArg);
 #endif
 #ifndef RECON_FPTD_SCMDCALLBACK
 #define RECON_FPTD_SCMDCALLBACK
@@ -144,7 +144,7 @@ static void __stdcall ConvertString(CMDDEF * ptr, char * string, uint32_t * data
 
 // @blizzard GenerateError (SCMD.CPP)
 // 1.14d mac: 0000db26
-static void __stdcall GenerateError(uint32_t errorcode, pfnSCmdErrorCallback errorcallback, char * itemstring) {
+static void __stdcall GenerateError(uint32_t errorcode, SCMDERRORCALLBACK errorcallback, char * itemstring) {
     char szFmtBuf[256];
     {
       int nMsgIdx;
@@ -190,7 +190,7 @@ static void __stdcall GenerateError(uint32_t errorcode, pfnSCmdErrorCallback err
 }
 
 // @blizzard ProcessFile (SCMD.CPP)
-static BOOL __stdcall ProcessFile(char * filename, PROCESSING * processing, CMDDEF * * nextarg, pfnSCmdUnknownArgCallback extracallback, pfnSCmdErrorCallback errorcallback) {
+static BOOL __stdcall ProcessFile(char * filename, PROCESSING * processing, CMDDEF * * nextarg, SCMDEXTRACALLBACK extracallback, SCMDERRORCALLBACK errorcallback) {
     DWORD dwBytesRead;
     HANDLE hFile = CreateFileA(filename, 0x80000000, 1, (LPSECURITY_ATTRIBUTES)0x0, 3, 0x8000000, (HANDLE)0x0);
     if (hFile == (HANDLE)-1) {
@@ -551,7 +551,7 @@ static BOOL __thiscall ProcessCurrentFlag(PROCESSING * processing, char * string
 }
 
 // @blizzard ProcessFlags (SCMD.CPP)
-static BOOL __stdcall ProcessFlags(char * string, PROCESSING * processing, pfnSCmdErrorCallback errorcallback) {
+static BOOL __stdcall ProcessFlags(char * string, PROCESSING * processing, SCMDERRORCALLBACK errorcallback) {
     char szLastFlag[256];
     szLastFlag[0] = '\0';
     while (*string) {
@@ -603,7 +603,7 @@ static BOOL __stdcall ProcessFlags(char * string, PROCESSING * processing, pfnSC
 }
 
 // @blizzard ProcessToken (SCMD.CPP)
-static BOOL __fastcall ProcessToken(char * string, int quoted, PROCESSING * processing, CMDDEF * * nextarg, pfnSCmdUnknownArgCallback extracallback, pfnSCmdErrorCallback errorcallback) {
+static BOOL __fastcall ProcessToken(char * string, int quoted, PROCESSING * processing, CMDDEF * * nextarg, SCMDEXTRACALLBACK extracallback, SCMDERRORCALLBACK errorcallback) {
     if (*string == '@' && !quoted) {
       return ProcessFile(string + 1, processing, nextarg, extracallback, errorcallback);
     }
@@ -789,7 +789,7 @@ BOOL __stdcall SCmdRegisterArgList(ARGLIST * listptr, uint32_t numargs) {
 }
 
 // @blizzard ProcessString (SCMD.CPP)
-BOOL __fastcall ProcessString(char * * stringptr, PROCESSING * processing, CMDDEF * * nextarg, pfnSCmdUnknownArgCallback extracallback, pfnSCmdErrorCallback errorcallback) {
+BOOL __fastcall ProcessString(char * * stringptr, PROCESSING * processing, CMDDEF * * nextarg, SCMDEXTRACALLBACK extracallback, SCMDERRORCALLBACK errorcallback) {
     while (**stringptr) {
       char* pszNext = *stringptr;
       char szTokenBuf[256];
@@ -819,7 +819,7 @@ BOOL __stdcall SCmdGetBool(int id) {
 // @rename-basis Behaviour plus a cross-architecture body match. .SCmdProcess reads r3..r6, i.e. exactly four arguments, and is the target of the two-argument command-line wrapper at 10008640 which supplies its own second argument as the literal 1. This function has the same four arguments and is likewise the target of SCmdProcessCommandLine 006c50b0, which calls it as (GetCommandLineA(), 1, extracallback, errorcallback) - the same literal 1 in the same slot, which is the skip-argv[0] flag.
 // @former-name SCMD_ParseCommandLine (also resolves a duplicate-name collision: 006c4a00 carried the same name)
 // 1.14d mac: 0000d532
-int __stdcall SCmdProcess(char * cmdline, int skipprogname, pfnSCmdUnknownArgCallback extracallback, pfnSCmdErrorCallback errorcallback) {
+int __stdcall SCmdProcess(char * cmdline, int skipprogname, SCMDEXTRACALLBACK extracallback, SCMDERRORCALLBACK errorcallback) {
     D2_CHECKS_BEGIN;
     D2_CHECK(cmdline);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
@@ -853,7 +853,7 @@ int __stdcall SCmdProcess(char * cmdline, int skipprogname, pfnSCmdUnknownArgCal
 // @oracle-source Storm export vector SCmdProcessCommandLine @100cbc9c -> code 10008640 in Mac PPC 1.10b Storm
 // @rename-basis Cross-architecture body match. PPC 10008640 is a two-argument function that saves both arguments, calls the OS command-line getter at 1006e100, then calls .SCmdProcess with (result, 1, extracallback, errorcallback). This function is the same two-argument wrapper with GetCommandLineA in that slot. It is the only SCmd function that reads the process command line rather than a caller-supplied string.
 // @former-name SCMD_ParseCommandLineFromOS
-void __stdcall SCmdProcessCommandLine(pfnSCmdUnknownArgCallback extracallback, pfnSCmdErrorCallback errorcallback) {
+void __stdcall SCmdProcessCommandLine(SCMDEXTRACALLBACK extracallback, SCMDERRORCALLBACK errorcallback) {
     int bSkipFirstToken = 1;
     SCmdProcess(GetCommandLineA(), bSkipFirstToken, extracallback, errorcallback);
 }

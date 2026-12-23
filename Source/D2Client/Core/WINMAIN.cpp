@@ -44,11 +44,11 @@ typedef int32_t (__fastcall *fnAppModeRun)(D2IniConfigStrc * pD2IniConfig);
 #endif
 #ifndef RECON_FPTD_pfnSCmdUnknownArgCallback
 #define RECON_FPTD_pfnSCmdUnknownArgCallback
-typedef int (__stdcall *pfnSCmdUnknownArgCallback)(char * szArg);
+typedef int (__stdcall *SCMDEXTRACALLBACK)(char * szArg);
 #endif
 #ifndef RECON_FPTD_pfnSCmdErrorCallback
 #define RECON_FPTD_pfnSCmdErrorCallback
-typedef int32_t (__stdcall *pfnSCmdErrorCallback)(uint32_t * pErrorInfo);
+typedef int32_t (__stdcall *SCMDERRORCALLBACK)(uint32_t * pErrorInfo);
 #endif
 #ifndef RECON_FPTD_WndProcB
 #define RECON_FPTD_WndProcB
@@ -280,7 +280,7 @@ BOOL __stdcall LoadDataForGameAndInitServer(D2IniConfigStrc * D2IniData) {
 
     int32_t bRegReadOk = Storm::Source::SReg::SRegLoadString("Diablo II", "Default Command Line", 0, defaultCmdLine, sizeof(defaultCmdLine));
     if (bRegReadOk) {
-      Storm::Source::SCmdProcess(defaultCmdLine, 0, (pfnSCmdUnknownArgCallback)CmdLineShowHelpCallback, (pfnSCmdErrorCallback)CmdLineCallbackShowHelp);
+      Storm::Source::SCmdProcess(defaultCmdLine, 0, (SCMDEXTRACALLBACK)CmdLineShowHelpCallback, (SCMDERRORCALLBACK)CmdLineCallbackShowHelp);
     }
 
     D2IniData = (D2IniConfigStrc*)0xf;

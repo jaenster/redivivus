@@ -26,7 +26,7 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2WinScrollbar) == 0x60, "D2_NEW_AT
 
 #ifndef RECON_FPTD_fpD2WinScrollbarOnChange
 #define RECON_FPTD_fpD2WinScrollbarOnChange
-typedef void (__stdcall *fpD2WinScrollbarOnChange)(D2UIMouseMsgStrc * pUnderMouse);
+typedef void (__stdcall *fpD2WinScrollbarOnChange)(PARAMS * pUnderMouse);
 #endif
 #ifndef RECON_FPTD_OnPress
 #define RECON_FPTD_OnPress
@@ -117,7 +117,7 @@ BOOL __fastcall SetChangeCallback(::D2WinScrollbar * pScrollbar, fpD2WinScrollba
 
 // Handles mouse wheel scroll for scrollbar. Increments/decrements position (field 0x13), sets up/down arrow flags (fields 0x10/0x11), clamps to [0, maxValue], updates linked text box and invokes change callback. Returns 0.
 // 1.14d mac: 0004ce34
-BOOL __fastcall HandleMouseWheel(D2UIMouseMsgStrc * pMsg, ::D2WinScrollbar * pScrollbar, int nWheelDelta) {
+BOOL __fastcall HandleMouseWheel(PARAMS * pMsg, ::D2WinScrollbar * pScrollbar, int nWheelDelta) {
     if (pScrollbar->sControl.eType != D2WIN_SCROLLBAR) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x99);
       exit(-1);
@@ -242,7 +242,7 @@ BOOL __stdcall Push(D2ControlMsg * pScrollbar) {
       D2WinTextBox::ScrollToLine(pCtrl->pLinkedTextBox, pCtrl->nPosition);
     }
     if (pCtrl->pfnOnChange) {
-      pCtrl->pfnOnChange((D2UIMouseMsgStrc*)pScrollbar);
+      pCtrl->pfnOnChange((PARAMS*)pScrollbar);
     }
     if (pCtrl->sControl.fpOnPress) {
       return pCtrl->sControl.fpOnPress(pScrollbar);

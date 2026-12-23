@@ -91,7 +91,7 @@
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "c1b705eb",
       "paramStorage": [
@@ -122,7 +122,7 @@
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "int32_t"
       ],
       "dh": "7d0432e5",
@@ -154,7 +154,7 @@
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "d4270cb8",
       "paramStorage": [
@@ -185,7 +185,7 @@
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "int32_t"
       ],
       "dh": "e42114b9",
@@ -216,7 +216,7 @@
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "08cd6ce4",
       "paramStorage": [
@@ -247,7 +247,7 @@
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "a0c39da5",
       "paramStorage": [
@@ -278,7 +278,7 @@
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "int32_t"
       ],
       "dh": "c39d66f8",
@@ -309,7 +309,7 @@
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "uint32_t"
       ],
       "dh": "42d51a7f",
@@ -342,7 +342,7 @@
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "c832de68",
       "paramStorage": [
@@ -374,7 +374,7 @@
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "54821210",
       "paramStorage": [
@@ -406,7 +406,7 @@
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "0e51850c",
       "paramStorage": [
@@ -438,7 +438,7 @@
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "c1728086",
       "paramStorage": [
@@ -469,7 +469,7 @@
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "45e3977b",
       "paramStorage": [
@@ -500,7 +500,7 @@
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "fee9ca47",
       "paramStorage": [
@@ -531,7 +531,7 @@
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "60d38276",
       "paramStorage": [
@@ -562,7 +562,7 @@
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "f1e10872",
       "paramStorage": [
@@ -594,7 +594,7 @@
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "573f965b",
       "paramStorage": [
@@ -628,7 +628,7 @@
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "163ef801",
       "paramStorage": [
@@ -660,7 +660,7 @@
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "uint32_t"
       ],
       "dh": "552649d2",
@@ -696,7 +696,7 @@
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "int32_t",
         "uint32_t"
       ],
@@ -731,7 +731,7 @@
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "uint32_t"
       ],
       "dh": "04841067",
@@ -768,7 +768,7 @@
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "eD2RendererMode",
         "int32_t",
         "uint32_t"
@@ -802,7 +802,7 @@
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "3675e62f",
       "paramStorage": [
@@ -834,7 +834,7 @@
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "uint32_t"
       ],
       "dh": "05baf86b",
@@ -866,7 +866,7 @@
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "5509c89c",
       "paramStorage": [
@@ -898,7 +898,7 @@
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "int32_t",
         "uint32_t"
       ],
@@ -930,7 +930,7 @@
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "d45ed67e",
       "paramStorage": [
@@ -960,7 +960,7 @@
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "int32_t"
       ],
       "dh": "87ec0655",
@@ -991,7 +991,7 @@
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "c5da0e49",
       "paramStorage": [
@@ -1021,7 +1021,7 @@
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "dbd43e2d",
       "paramStorage": [
@@ -1052,7 +1052,7 @@
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "int32_t"
       ],
       "dh": "2d005036",
@@ -1133,7 +1133,7 @@
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "56c02a7b",
       "paramStorage": [
@@ -1191,7 +1191,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "int32_t",
         "uint32_t"
       ],
@@ -1221,7 +1221,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "int32_t"
       ],
       "dh": "493951c8",
@@ -1248,7 +1248,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "pfnEscMenuItemVisible"
       ],
       "dh": "890c7ace",
@@ -1275,7 +1275,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "pfnEscMenuItemVisible"
       ],
       "dh": "70382735",
@@ -1303,7 +1303,7 @@
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "uint32_t"
       ],
       "dh": "8905a7c9",
@@ -1331,7 +1331,7 @@
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "uint32_t"
       ],
       "dh": "62f2fa61",
@@ -1358,7 +1358,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "2798b4ce",
       "paramStorage": [
@@ -1702,7 +1702,7 @@
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "e4827636",
       "paramStorage": [
@@ -1734,7 +1734,7 @@
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "0ce8c4b8",
       "paramStorage": [
@@ -1764,7 +1764,7 @@
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "2704f29d",
       "paramStorage": [
@@ -1794,7 +1794,7 @@
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "336f1667",
       "paramStorage": [
@@ -1825,7 +1825,7 @@
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "d4c7ecad",
       "paramStorage": [
@@ -1856,7 +1856,7 @@
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "5e6b5a6a",
       "paramStorage": [
@@ -1887,7 +1887,7 @@
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "82cf7e57",
       "paramStorage": [
@@ -1917,7 +1917,7 @@
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "119e8ea3",
       "paramStorage": [
@@ -1947,7 +1947,7 @@
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "ec8b1fe1",
       "paramStorage": [

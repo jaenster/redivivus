@@ -501,15 +501,15 @@ void __stdcall DrawWaypoint() {
 }
 
 // 1.14d mac: 000fbd00
-void __stdcall InputWaypointTravel(D2UIMouseMsgStrc * pMsg) {
-    if (!((pMsg->uMsg != 0x102 || pMsg->nWParam != 9) && (pMsg->uMsg != 0x104 || pMsg->nWParam != 0x73))) {
+void __stdcall InputWaypointTravel(PARAMS * pMsg) {
+    if (!((pMsg->message != 0x102 || pMsg->wparam != 9) && (pMsg->message != 0x104 || pMsg->wparam != 0x73))) {
       return;
     }
     SendClosePacket();
 
     ui::SetUIFlag(UI_WAYPOINT, UI_RESET, 1);
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
@@ -568,10 +568,10 @@ void __fastcall Init(uint8_t * pPacket) {
     PopulateList();
 }
 
-void __stdcall InputWaypointMouseUp(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputWaypointMouseUp(PARAMS * pMsg) {
     // The cursor taken apart from the raw LPARAM. codegen-chosen: raw lParam words
-    int nMouseX = (uint16_t)pMsg->uLParam.nLParam;
-    int nMouseY = (uint16_t)((uint32_t)pMsg->uLParam.nLParam >> 16);
+    int nMouseX = (uint16_t)pMsg->lparam.nLParam;
+    int nMouseY = (uint16_t)((uint32_t)pMsg->lparam.nLParam >> 16);
     if (MiniPanel::WaypointIsMouseInMiniPanel()) {
       return;
     }
@@ -585,8 +585,8 @@ void __stdcall InputWaypointMouseUp(D2UIMouseMsgStrc * pMsg) {
           SendClosePacket();
         }
       } else if (ClickingDownOnWaypointEntry != -1 && ClickingDownOnWaypointEntry == sGetWaypointIndexFromMouse(nMouseX, nMouseY)) {
-        pMsg->bHandled = 1;
-        pMsg->dwResult = 0;
+        pMsg->useresult = 1;
+        pMsg->result = 0;
         Storm::SMsgBreakHandlerChain(pMsg);
         GAME::Msg::D2GSSendIntInt(0x49, D2Client::Waypoint::nWaypointSignature, gaWaypointListEntries[ClickingDownOnWaypointEntry].eLevelId);
         D2Client::Waypoint::bNeedAllocation = true;
@@ -595,16 +595,16 @@ void __stdcall InputWaypointMouseUp(D2UIMouseMsgStrc * pMsg) {
         ClickingDownOnWaypointEntry = -1;
         ui::SetUIFlag(UI_WAYPOINT, UI_RESET, 0);
         Sound::SoundPlaySound(SOUND_HEAVY_RUN_DIRT_3, nullptr, 0, 0, 0);
-        pMsg->bHandled = 1;
-        pMsg->dwResult = 0;
+        pMsg->useresult = 1;
+        pMsg->result = 0;
         Storm::SMsgBreakHandlerChain(pMsg);
         return;
       }
 
       gbWaypointButtonPressed = 0;
       ClickingDownOnWaypointEntry = -1;
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
     } else {
       gbWaypointButtonPressed = 0;
@@ -613,9 +613,9 @@ void __stdcall InputWaypointMouseUp(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000fc1e0
-void __stdcall InputWaypointMouseDown(D2UIMouseMsgStrc * pMsg) {
-    int32_t nMouseX = pMsg->uLParam.sMousePos.nMouseX;
-    int32_t nMouseY = pMsg->uLParam.sMousePos.nMouseY;
+void __stdcall InputWaypointMouseDown(PARAMS * pMsg) {
+    int32_t nMouseX = pMsg->lparam.sMousePos.nMouseX;
+    int32_t nMouseY = pMsg->lparam.sMousePos.nMouseY;
     if (MiniPanel::WaypointIsMouseInMiniPanel()) {
       return;
     }
@@ -637,8 +637,8 @@ void __stdcall InputWaypointMouseDown(D2UIMouseMsgStrc * pMsg) {
 
       sSetWaypointArea(nAct);
       PopulateList();
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
     }
 
@@ -653,9 +653,9 @@ void __stdcall InputWaypointMouseDown(D2UIMouseMsgStrc * pMsg) {
       }
     }
 
-    if (pMsg->uLParam.sMousePos.nMouseX <= ui::ScreenSizeX && HIWORD(pMsg->uLParam.nLParam) <= Inv::ScreenSizeY - 0x31) { // steer-ok: windef.h HIWORD
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+    if (pMsg->lparam.sMousePos.nMouseX <= ui::ScreenSizeX && HIWORD(pMsg->lparam.nLParam) <= Inv::ScreenSizeY - 0x31) { // steer-ok: windef.h HIWORD
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
     }
 }

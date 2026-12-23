@@ -16,7 +16,7 @@
 
 // Forward declarations
 struct D2ControlMsg;
-struct D2UIMouseMsgStrc;
+struct PARAMS;
 struct D2WinScrollbar;
 struct D2WinTextBox;
 struct DC6;
@@ -26,7 +26,7 @@ typedef BOOL (__stdcall *OnPress)(struct D2ControlMsg * pControlMsg);
 #endif
 #ifndef RECON_FPTD_fpD2WinScrollbarOnChange
 #define RECON_FPTD_fpD2WinScrollbarOnChange
-typedef void (__stdcall *fpD2WinScrollbarOnChange)(struct D2UIMouseMsgStrc * pUnderMouse);
+typedef void (__stdcall *fpD2WinScrollbarOnChange)(struct PARAMS * pUnderMouse);
 #endif
 
 namespace D2Win::Src::D2WinScrollbar {
@@ -52,7 +52,7 @@ BOOL __fastcall SetLinkedTextBox(::D2WinScrollbar * pScrollbar, ::D2WinTextBox *
 // Sets scrollbar change callback (field 0x17). Invoked when scrollbar value changes. Validates form type D2WIN_SCROLLBAR (5).
 BOOL __fastcall SetChangeCallback(::D2WinScrollbar * pScrollbar, fpD2WinScrollbarOnChange pCallback);
 // Handles mouse wheel scroll for scrollbar. Increments/decrements position (field 0x13), sets up/down arrow flags (fields 0x10/0x11), clamps to [0, maxValue], updates linked text box and invokes change callback. Returns 0.
-BOOL __fastcall HandleMouseWheel(struct D2UIMouseMsgStrc * pMsg, ::D2WinScrollbar * pScrollbar, int nWheelDelta);
+BOOL __fastcall HandleMouseWheel(struct PARAMS * pMsg, ::D2WinScrollbar * pScrollbar, int nWheelDelta);
 // Sets scrollbar style flags (field 0x14). Validates form type D2WIN_SCROLLBAR (5).
 void __fastcall SetStyle(::D2WinScrollbar * pScrollbar, int32_t nStyle);
 // Returns scrollbar style flags (field 0x14). Validates form type D2WIN_SCROLLBAR (5).

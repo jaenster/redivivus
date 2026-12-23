@@ -16,7 +16,7 @@
 
 // Forward declarations
 struct D2ControlMsg;
-struct D2UIMouseMsgStrc;
+struct PARAMS;
 struct D2WinTextBox;
 struct DC6;
 #ifndef RECON_FPTD_OnPress
@@ -25,7 +25,7 @@ typedef BOOL (__stdcall *OnPress)(struct D2ControlMsg * pControlMsg);
 #endif
 #ifndef RECON_FPTD_fpD2WinScrollbarOnChange
 #define RECON_FPTD_fpD2WinScrollbarOnChange
-typedef void (__stdcall *fpD2WinScrollbarOnChange)(struct D2UIMouseMsgStrc * pUnderMouse);
+typedef void (__stdcall *fpD2WinScrollbarOnChange)(struct PARAMS * pUnderMouse);
 #endif
 
 // Data types

@@ -36,7 +36,7 @@ typedef BOOL (__stdcall *pfnEscMenuItemVisible)();
 #endif
 #ifndef RECON_FPTD_pfnEscMenuItemAction
 #define RECON_FPTD_pfnEscMenuItemAction
-typedef void (__fastcall *pfnEscMenuItemAction)(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg);
+typedef void (__fastcall *pfnEscMenuItemAction)(D2EscMenuItemStrc * pItem, PARAMS * pMsg);
 #endif
 
 static D2EscMenuHeaderStrc gEscMenuHeaderInitData = {
@@ -58652,33 +58652,33 @@ static uint32_t __fastcall sSliderGetPositionFromValue(D2EscMenuItemStrc * pSlid
 }
 
 // 1.14d mac: 000dc855
-void __fastcall SliderApplyMasterVolumeFromSlider(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
+void __fastcall SliderApplyMasterVolumeFromSlider(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
     uint32_t nVolume = sSliderGetPositionFromValue(pItem, 0, 100);
     D2Sound::Src::D2SoundFast::SetMasterVolume(nVolume);
 }
 
 // 1.14d mac: 000dc8cc
-void __fastcall SliderApplyMasterVolume(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
+void __fastcall SliderApplyMasterVolume(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
     int nCurrentVolume = D2Sound::Src::D2SoundFast::GetMasterVolume();
     int32_t nSliderValue = sSliderGetValueFromPosition(0, 100, pItem, nCurrentVolume);
     pItem->nImageIndex = nSliderValue;
 }
 
 // 1.14d mac: 000dc944
-void __fastcall SliderApplyMusicVolumeFromSlider(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
+void __fastcall SliderApplyMusicVolumeFromSlider(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
     uint32_t nVolume = sSliderGetPositionFromValue(pItem, 0, 100);
     D2Sound::Src::D2SoundFast::SetMusicVolume(nVolume);
 }
 
 // 1.14d mac: 000dc9bb
-void __fastcall SliderApplyMusicVolume(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
+void __fastcall SliderApplyMusicVolume(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
     int nCurrentVolume = D2Sound::Src::D2SoundFast::GetMusicVolume();
     int32_t nSliderValue = sSliderGetValueFromPosition(0, 100, pItem, nCurrentVolume);
     pItem->nImageIndex = nSliderValue;
 }
 
 // 1.14d mac: 000dca3c
-void __fastcall Init3DSoundItem(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
+void __fastcall Init3DSoundItem(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
     BOOL _bIs3DActive;
     bool bIs3DActive;
     _bIs3DActive = GAME::Sound::Is3DMixerActive();
@@ -58686,26 +58686,26 @@ void __fastcall Init3DSoundItem(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pM
 }
 
 // 1.14d mac: 000dca89
-void __fastcall SliderApplyPositionalBiasFromSlider(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
+void __fastcall SliderApplyPositionalBiasFromSlider(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
     uint32_t nBias = sSliderGetPositionFromValue(pItem, 0, 100);
     D2Sound::Src::D2SoundFast::SetPositionalBias(nBias);
 }
 
 // 1.14d mac: 000dcb00
-void __fastcall SliderApplyPositionalBias(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
+void __fastcall SliderApplyPositionalBias(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
     int nCurrentBias = D2Sound::Src::D2SoundFast::GetPositionalBias();
     int32_t nSliderValue = sSliderGetValueFromPosition(0, 100, pItem, nCurrentBias);
     pItem->nImageIndex = nSliderValue;
 }
 
 // 1.14d mac: 000dca67
-void __fastcall InitEaxSoundItem(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
+void __fastcall InitEaxSoundItem(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
     uint32_t bIsEaxActive = GAME::Sound::IsEaxMixerActive();
     pItem->nImageIndex = bIsEaxActive;
 }
 
 // 1.14d mac: 000dcb78
-void __fastcall SliderApplyNpcSpeech(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
+void __fastcall SliderApplyNpcSpeech(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
     D2Sound::Src::D2SoundFast::SetNpcSpeech(pItem->nImageIndex);
     int nSpeechVal = pItem->nImageIndex;
     switch (nSpeechVal) {
@@ -58740,7 +58740,7 @@ void __fastcall SliderApplyNpcSpeech(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc
     }
 }
 
-void __fastcall SliderLoadAndApplyNpcSpeech(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
+void __fastcall SliderLoadAndApplyNpcSpeech(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
     int nNpcSpeech = D2Sound::Src::D2SoundFast::GetNpcSpeech();
     pItem->nImageIndex = nNpcSpeech;
     BOOL bIsInitialized = GAME::Sound::IsInitialized2();
@@ -58752,7 +58752,7 @@ void __fastcall SliderLoadAndApplyNpcSpeech(D2EscMenuItemStrc * pItem, D2UIMouse
 }
 
 // 1.14d mac: 000dc170
-void __fastcall SliderApplyLightQuality(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
+void __fastcall SliderApplyLightQuality(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
     Storm::Source::SReg::SRegSaveValue("Diablo II", "Light Quality", 0, pItem->nImageIndex);
     int nLightQuality = pItem->nImageIndex;
     switch (nLightQuality) {
@@ -58782,7 +58782,7 @@ void __fastcall SliderApplyLightQuality(D2EscMenuItemStrc * pItem, D2UIMouseMsgS
 }
 
 // 1.14d mac: 000dc1fa
-void __fastcall SliderInitLightQuality(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
+void __fastcall SliderInitLightQuality(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
     Storm::Source::SReg::SRegLoadValue("Diablo II", "Light Quality", 0, (int32_t*)&pItem->nImageIndex);
     int nLightQuality = pItem->nImageIndex;
     switch (nLightQuality) {
@@ -58812,19 +58812,19 @@ void __fastcall SliderInitLightQuality(D2EscMenuItemStrc * pItem, D2UIMouseMsgSt
 }
 
 // 1.14d mac: 000dc284
-void __fastcall SliderApplyBlendedShadows(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
+void __fastcall SliderApplyBlendedShadows(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
     Storm::Source::SReg::SRegSaveValue("Diablo II", "Blended Shadows", 0, pItem->nImageIndex);
     D2gfx::D2GFX::SetBlendedShadows(pItem->nImageIndex);
 }
 
 // 1.14d mac: 000dc2d2
-void __fastcall SliderInitBlendedShadows(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
+void __fastcall SliderInitBlendedShadows(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
     Storm::Source::SReg::SRegLoadValue("Diablo II", "Blended Shadows", 0, (int32_t*)&pItem->nImageIndex);
     D2gfx::D2GFX::SetBlendedShadows(pItem->nImageIndex);
 }
 
 // 1.14d mac: 000dc792
-void __fastcall SliderApplyResolution(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
+void __fastcall SliderApplyResolution(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
     Storm::Source::SReg::SRegSaveValue("Diablo II", "Resolution", 0, pItem->nImageIndex);
     DWORD RequestedScreenModeMaybe = 2;
     if (!pItem->nImageIndex) {
@@ -58835,7 +58835,7 @@ void __fastcall SliderApplyResolution(D2EscMenuItemStrc * pItem, D2UIMouseMsgStr
 }
 
 // 1.14d mac: 000dc7e9
-void __fastcall SliderLoadAndApplyResolution(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
+void __fastcall SliderLoadAndApplyResolution(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
     int32_t* pnOut = (int32_t*)&pItem->nImageIndex;
     int bLoaded = Storm::Source::SReg::SRegLoadValue("Diablo II", "Resolution", 0, pnOut);
     if (!bLoaded) {
@@ -58851,14 +58851,14 @@ void __fastcall SliderLoadAndApplyResolution(D2EscMenuItemStrc * pItem, D2UIMous
 }
 
 // 1.14d mac: 000dc329
-void __fastcall SliderApplyPerspective(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
+void __fastcall SliderApplyPerspective(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
     Storm::Source::SReg::SRegSaveValue("Diablo II", "Perspective", 0, pItem->nImageIndex);
     D2gfx::D2GFX::SetPerspective(pItem->nImageIndex);
     GAME::View::SetViewRectangleSize(GAME::Game::D2GameView, 0, 0, SpellSel::WindowSizeX, ui::WindowSizeY);
 }
 
 // Reads the perspective setting from the registry, applies it via SetPerspective if the hardware supports it, and updates the view rectangle. (StorePerspective at 0047d187 was a stray entry inside this body.)
-void __fastcall SliderLoadAndApplyPerspective(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
+void __fastcall SliderLoadAndApplyPerspective(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
     int32_t* pnOut = (int32_t*)&pItem->nImageIndex;
     Storm::Source::SReg::SRegLoadValue("Diablo II", "Perspective", 0, pnOut);
     BOOL bPerspectiveCapable = D2gfx::D2GFX::GetPerspectiveCapable();
@@ -58873,14 +58873,14 @@ void __fastcall SliderLoadAndApplyPerspective(D2EscMenuItemStrc * pItem, D2UIMou
 }
 
 // 1.14d mac: 000dc413
-void __fastcall StoreGamma(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
+void __fastcall StoreGamma(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
     uint32_t dwGamma = sSliderGetPositionFromValue(pItem, 0x37, 0xff);
     Storm::Source::SReg::SRegSaveValue("Diablo II", "Gamma", 0, dwGamma);
     GAME::Rendering::InitGamma(dwGamma);
 }
 
 // 1.14d mac: 000dc4ae
-void __fastcall SliderInitGamma(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
+void __fastcall SliderInitGamma(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
     int32_t nStoredGamma = 0x9b;
     Storm::Source::SReg::SRegLoadValue("Diablo II", "Gamma", 0, &nStoredGamma);
     int32_t nSliderValue = sSliderGetValueFromPosition(0x37, 0xff, pItem, nStoredGamma);
@@ -58896,7 +58896,7 @@ void __fastcall SliderInitGamma(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pM
 }
 
 // 1.14d mac: 000dc564
-void __fastcall SliderApplyContrast(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
+void __fastcall SliderApplyContrast(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
     uint32_t nContrastPos = sSliderGetPositionFromValue(pItem, 0, 100);
     Storm::Source::SReg::SRegSaveValue("Diablo II", "Contrast", 0, nContrastPos);
     D2gfx::D2GFX::SetOption(0xb, pItem->nImageIndex);
@@ -58904,7 +58904,7 @@ void __fastcall SliderApplyContrast(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc 
 }
 
 // 1.14d mac: 000dc619
-void __fastcall SliderInitContrast(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
+void __fastcall SliderInitContrast(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
     eD2RendererMode eRendererMode_lcl = D2gfx::D2GFX::GetRendererMode();
     int32_t nContrastVal = eRendererMode_lcl != DISPLAYTYPE_GLIDE ? 100 : 0;
     Storm::Source::SReg::SRegLoadValue("Diablo II", "Contrast", 0, &nContrastVal);
@@ -58917,7 +58917,7 @@ void __fastcall SliderInitContrast(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc *
 }
 
 // 1.14d mac: 000dc6d0
-void __fastcall SliderApplyAutomapMode(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
+void __fastcall SliderApplyAutomapMode(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
     if ((uint32_t)pItem->nImageIndex > 2) {
       pItem->nImageIndex = 0;
     }
@@ -58927,7 +58927,7 @@ void __fastcall SliderApplyAutomapMode(D2EscMenuItemStrc * pItem, D2UIMouseMsgSt
 }
 
 // 1.14d mac: 000dc731
-void __fastcall SliderInitAutomapMode(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
+void __fastcall SliderInitAutomapMode(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
     uint32_t nAutomapMode;
     D2_UNINIT(nAutomapMode, (uint32_t)(uintptr_t)pItem);
     Storm::Source::SReg::SRegLoadValue("Diablo II", "AutoMapMode", 0, (int32_t*)&nAutomapMode);
@@ -58941,7 +58941,7 @@ void __fastcall SliderInitAutomapMode(D2EscMenuItemStrc * pItem, D2UIMouseMsgStr
 }
 
 // 1.14d mac: 000dbf9f
-void __fastcall SliderApplyAutomapFade(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
+void __fastcall SliderApplyAutomapFade(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
     if ((uint32_t)pItem->nImageIndex > 4) {
       pItem->nImageIndex = 0;
     }
@@ -58951,7 +58951,7 @@ void __fastcall SliderApplyAutomapFade(D2EscMenuItemStrc * pItem, D2UIMouseMsgSt
 }
 
 // 1.14d mac: 000dc000
-void __fastcall SliderInitAutomapFade(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
+void __fastcall SliderInitAutomapFade(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
     uint32_t nAutomapFade;
     D2_UNINIT(nAutomapFade, (uint32_t)(uintptr_t)pItem);
     Storm::Source::SReg::SRegLoadValue("Diablo II", "AutoMapFade", 0, (int32_t*)&nAutomapFade);
@@ -58965,29 +58965,29 @@ void __fastcall SliderInitAutomapFade(D2EscMenuItemStrc * pItem, D2UIMouseMsgStr
 }
 
 // 1.14d mac: 000dc061
-void __fastcall SliderApplyAutomapCenters(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
+void __fastcall SliderApplyAutomapCenters(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
     Automap::SetCenters(pItem->nImageIndex);
 }
 
 // 1.14d mac: 000dc07d
-void __fastcall InitAutomapCenterItem(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
+void __fastcall InitAutomapCenterItem(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
     int32_t nCenters = Automap::GetCenters();
     pItem->nImageIndex = nCenters;
 }
 
 // 1.14d mac: 000dc096
-void __fastcall SliderApplyAutomapParty(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
+void __fastcall SliderApplyAutomapParty(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
     Automap::SetParty(pItem->nImageIndex);
 }
 
 // 1.14d mac: 000dc0b2
-void __fastcall InitAutomapPartyItem(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
+void __fastcall InitAutomapPartyItem(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
     BOOL nPartyData = Automap::GetParty();
     pItem->nImageIndex = nPartyData;
 }
 
 // 1.14d mac: 000dc0f0
-void __fastcall SliderInitAutomapParty(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
+void __fastcall SliderInitAutomapParty(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
     BOOL bHasParty = Automap::GetParty();
     pItem->nImageIndex = bHasParty && Automap::GetPartyNames() ? 1 : 0;
 }
@@ -59030,7 +59030,7 @@ static void SelectItemFromMouseY(int32_t nMouseY) {
     gnEscMenuSelectedIndex = nItemIndex;
 }
 
-static void __stdcall ClickMenuItem(D2UIMouseMsgStrc * pMsg) {
+static void __stdcall ClickMenuItem(PARAMS * pMsg) {
     D2EscMenuItemStrc* pItemData = &gpEscMenuCurrentTable[gnEscMenuSelectedIndex];
     if (pItemData->fpVisibilityCheck && !pItemData->fpVisibilityCheck()) {
       return;
@@ -59118,10 +59118,10 @@ static void sHandleSliderDrag(int32_t nMouseX, int32_t nMouseY) {
 }
 
 // 1.14d mac: 000d92db
-void __stdcall InputEscMenuMouseDown(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputEscMenuMouseDown(PARAMS * pMsg) {
     uint32_t nMouseX;
-    uint32_t nMouseY = (uint32_t)pMsg->uLParam.sMousePos.nMouseY;
-    uint32_t nMouseXPos = pMsg->uLParam.sMousePos.nMouseX;
+    uint32_t nMouseY = (uint32_t)pMsg->lparam.sMousePos.nMouseY;
+    uint32_t nMouseXPos = pMsg->lparam.sMousePos.nMouseX;
     int32_t nHitIndex = sGetItemIndexFromMouseY(nMouseY);
     if (nHitIndex != -1) {
       gnEscMenuSelectedIndex = nHitIndex;
@@ -59129,14 +59129,14 @@ void __stdcall InputEscMenuMouseDown(D2UIMouseMsgStrc * pMsg) {
 
     sHandleSliderDrag(nMouseXPos, nMouseY);
     gbEscMenuSliderDragging = 1;
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 000d9506
-void __stdcall InputEscMenuMouseUp(D2UIMouseMsgStrc * pMsg) {
-    int nMouseY = pMsg->uLParam.sMousePos.nMouseY;
+void __stdcall InputEscMenuMouseUp(PARAMS * pMsg) {
+    int nMouseY = pMsg->lparam.sMousePos.nMouseY;
     if (gbEscMenuSliderDragging) {
       if (sGetItemIndexFromMouseY(nMouseY) == gnEscMenuSelectedIndex) {
         ClickMenuItem(pMsg);
@@ -59146,14 +59146,14 @@ void __stdcall InputEscMenuMouseUp(D2UIMouseMsgStrc * pMsg) {
     GAME::Game::UIResetInputState();
     gbEscMenuSliderDragging = 0;
     gnEscMenuSliderValue = 0;
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // Navigates to next menu item (down arrow key). Increments selected index in gpEscMenuItemCount, wrapping to 0 at end. Skips disabled items by checking enable callback. Plays navigation sound.
 // 1.14d mac: 000d971c
-void __stdcall InputEscMenuNavigateNext(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputEscMenuNavigateNext(PARAMS * pMsg) {
     BOOL nNextIndex;
     pfnEscMenuItemVisible pfnEnableCallback;
     do {
@@ -59164,14 +59164,14 @@ void __stdcall InputEscMenuNavigateNext(D2UIMouseMsgStrc * pMsg) {
     } while (gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nMenuItemType == -1 || (pfnEnableCallback = gpEscMenuCurrentTable[gnEscMenuSelectedIndex].fpVisibilityCheck , pfnEnableCallback && (nNextIndex = (*pfnEnableCallback)() , !nNextIndex)));
 
     Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // Navigates to previous menu item (up arrow key). Decrements selected index in gpEscMenuItemCount, wrapping to last at beginning. Skips disabled items by checking enable callback. Plays navigation sound.
 // 1.14d mac: 000d97bb
-void __stdcall InputEscMenuNavigatePrev(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputEscMenuNavigatePrev(PARAMS * pMsg) {
     BOOL nPrevIndex;
     pfnEscMenuItemVisible pfnEnableCallback;
     do {
@@ -59182,13 +59182,13 @@ void __stdcall InputEscMenuNavigatePrev(D2UIMouseMsgStrc * pMsg) {
     } while (gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nMenuItemType == -1 || (pfnEnableCallback = gpEscMenuCurrentTable[gnEscMenuSelectedIndex].fpVisibilityCheck , pfnEnableCallback && (nPrevIndex = (*pfnEnableCallback)() , !nPrevIndex)));
 
     Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 000d9852
-void __stdcall InputEscMenuOptionDecrease(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputEscMenuOptionDecrease(PARAMS * pMsg) {
     const uint32_t nPrevItemValue = gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nImageIndex;
     if (IsItemEnabled(&gpEscMenuCurrentTable[gnEscMenuSelectedIndex])) {
       switch (gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nMenuItemType) {
@@ -59215,13 +59215,13 @@ void __stdcall InputEscMenuOptionDecrease(D2UIMouseMsgStrc * pMsg) {
       Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 000d996a
-void __stdcall InputEscMenuOptionIncrease(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputEscMenuOptionIncrease(PARAMS * pMsg) {
     const uint32_t nPrevItemValue = gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nImageIndex;
     if (IsItemEnabled(&gpEscMenuCurrentTable[gnEscMenuSelectedIndex])) {
       switch (gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nMenuItemType) {
@@ -59248,15 +59248,15 @@ void __stdcall InputEscMenuOptionIncrease(D2UIMouseMsgStrc * pMsg) {
       Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
-void __stdcall InputEscMenuExecuteSelection(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputEscMenuExecuteSelection(PARAMS * pMsg) {
     ClickMenuItem(pMsg);
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
@@ -59660,33 +59660,33 @@ void __stdcall DrawEscMenu() {
 }
 
 // 1.14d mac: 000dbe5b
-void __fastcall SwitchToMainMenu(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
+void __fastcall SwitchToMainMenu(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
     ui::SetUIFlag(UI_ESCMENU, UI_SET, 0);
     gpEscMenuItemCount = &gaEscMenuHeaderOptions;
     gpEscMenuCurrentTable = gaEscMenuOptionsTable;
     gnEscMenuSelectedIndex = gaEscMenuHeaderOptions.nItemCount - 1;
 }
 
-void __fastcall CloseWindowAndRestoreUI(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
+void __fastcall CloseWindowAndRestoreUI(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
     ClientModeInGame::SetExitVar1(0);
-    SendMessageA(pMsg->hWnd, 0x10, 0, 0);
+    SendMessageA(pMsg->window, 0x10, 0, 0);
     GAME::Game::SetExitVar2(1);
     RestoreUIState(1);
 }
 
-void __fastcall BackToGame(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
+void __fastcall BackToGame(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
     RestoreUIState(1);
 }
 
 // 1.14d mac: 000dcc0f
-void __fastcall SwitchToSaveExitMenu(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
+void __fastcall SwitchToSaveExitMenu(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
     ui::SetUIFlag(UI_ESCMENU, UI_SET, 0);
     gpEscMenuItemCount = &gaEscMenuHeaderSaveExit;
     gpEscMenuCurrentTable = gaEscMenuSaveExitTable;
     gnEscMenuSelectedIndex = gaEscMenuHeaderSaveExit.nItemCount - 1;
 }
 
-void __fastcall SwitchToDeleteCharMenu(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
+void __fastcall SwitchToDeleteCharMenu(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
     ui::SetUIFlag(UI_ESCMENU, UI_SET, 0);
     if (Fog::D2CheckExpansionGame()) {
       gpEscMenuItemCount = &gaEscMenuHeaderDeleteChar;
@@ -59699,7 +59699,7 @@ void __fastcall SwitchToDeleteCharMenu(D2EscMenuItemStrc * pItem, D2UIMouseMsgSt
     gnEscMenuSelectedIndex = gpEscMenuItemCount->nItemCount - 1;
 }
 
-void __fastcall SwitchToExpansionSaveExitMenu(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
+void __fastcall SwitchToExpansionSaveExitMenu(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
     ui::SetUIFlag(UI_ESCMENU, UI_SET, 0);
     if (Fog::D2CheckExpansionGame()) {
       gpEscMenuItemCount = &gaEscMenuHeaderExpansionSaveExit;
@@ -59713,7 +59713,7 @@ void __fastcall SwitchToExpansionSaveExitMenu(D2EscMenuItemStrc * pItem, D2UIMou
 }
 
 // 1.14d mac: 000dbdd4
-void __fastcall ShowControlConfig(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
+void __fastcall ShowControlConfig(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
     BOOL bEscMenuOpen = ui::GetUIFlag(UI_ESCMENU);
     if (bEscMenuOpen) {
       ui::SetUIFlag(UI_ESCMENU, UI_RESET, 0);
@@ -59723,7 +59723,7 @@ void __fastcall ShowControlConfig(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * 
 }
 
 // 1.14d mac: 000dcca1
-void __fastcall SwitchToMainMenuAlt(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
+void __fastcall SwitchToMainMenuAlt(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
     ui::SetUIFlag(UI_ESCMENU, UI_SET, 0);
     gpEscMenuItemCount = &gEscMenuHeaderInitData;
     gpEscMenuCurrentTable = gaEscMenuMainTable;
@@ -59731,7 +59731,7 @@ void __fastcall SwitchToMainMenuAlt(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc 
 }
 
 // 1.14d mac: 000dc11c
-void __fastcall SwitchToOptionsMenu(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
+void __fastcall SwitchToOptionsMenu(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
     ui::SetUIFlag(UI_ESCMENU, UI_SET, 0);
     gpEscMenuItemCount = &gaEscMenuHeaderOptions;
     gpEscMenuCurrentTable = gaEscMenuOptionsTable;
@@ -59773,7 +59773,7 @@ void __stdcall ESCMENU_ShowConfirmMenuQuit() {
 }
 
 // 1.14d mac: 000dbce7
-void __fastcall ESCMENU_SaveMouseSensitivity(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
+void __fastcall ESCMENU_SaveMouseSensitivity(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
     Storm::Source::SReg::SRegSaveValue("Diablo II Mac", "Mouse Sensitivity", 0, pItem->nImageIndex);
 #if !defined(_WIN32) && D2_MAC_CARBON
     MouseSensitivityApply(pItem->nImageIndex);
@@ -59781,23 +59781,23 @@ void __fastcall ESCMENU_SaveMouseSensitivity(D2EscMenuItemStrc * pItem, D2UIMous
 }
 
 // 1.14d mac: 000dbd35
-void __fastcall ESCMENU_LoadMouseSensitivity(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
+void __fastcall ESCMENU_LoadMouseSensitivity(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
     int32_t nSensitivity = 0x80;
     Storm::Source::SReg::SRegLoadValue("Diablo II Mac", "Mouse Sensitivity", 0, &nSensitivity);
     pItem->nImageIndex = nSensitivity;
 }
 
 // 1.14d mac: 000dbf1a
-void __fastcall ESCMENU_QuitToDesktop(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
+void __fastcall ESCMENU_QuitToDesktop(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
     gbEscMenuQuitRequested = 1;
     ClientModeInGame::SetExitVar1(1);
-    SendMessageA(pMsg->hWnd, 0x10, 0, 0);
+    SendMessageA(pMsg->window, 0x10, 0, 0);
     GAME::Game::SetExitVar2(1);
     RestoreUIState(1);
 }
 
 // 1.14d mac: 000dbf7b
-void __fastcall ESCMENU_CancelQuitToDesktop(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
+void __fastcall ESCMENU_CancelQuitToDesktop(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
     gbEscMenuQuitRequested = 0;
     RestoreUIState(1);
 }

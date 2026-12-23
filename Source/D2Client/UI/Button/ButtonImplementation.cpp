@@ -34,7 +34,7 @@ uint16_t gaButtonDescriptors[4] = { 0x10, 0xd49, 0xa, 0x102e }; D2_GLOBAL_GUARD(
 
 namespace D2Client::UI::Button::ButtonImplementation {
 
-int __thiscall OnMouseMove2(::ButtonImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnMouseMove2(::ButtonImplementation * pThis, PARAMS * pMsg) {
     return 0;
 }
 
@@ -46,9 +46,9 @@ ButtonImplementationClass::~ButtonImplementationClass() {
 
 namespace D2Client::UI::Button::ButtonImplementation {
 
-BOOL __thiscall IsMouseInBounds(::ButtonImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
-    uint32_t nMouseX = (uint32_t)pMsg->uLParam.sMousePos.nMouseX;
-    uint32_t nMouseY = (uint32_t)pMsg->uLParam.sMousePos.nMouseY;
+BOOL __thiscall IsMouseInBounds(::ButtonImplementation * pThis, PARAMS * pMsg) {
+    uint32_t nMouseX = (uint32_t)pMsg->lparam.sMousePos.nMouseX;
+    uint32_t nMouseY = (uint32_t)pMsg->lparam.sMousePos.nMouseY;
     if ((int)nMouseX >= pThis->nPosX && (int)nMouseX <= pThis->nWidth + pThis->nPosX && (int)nMouseY >= pThis->nPosY - pThis->nHeight && (int)nMouseY <= pThis->nPosY) {
       return 1;
     }
@@ -67,9 +67,9 @@ void __thiscall SetAccelerator(::ButtonImplementation * pThis, BOOL bEnable) {
 }
 
 // 1.14d mac: 0009c650 D2Client::UI::Button::ButtonImplementation::OnMouseDown
-int __thiscall OnMouseDown(::ButtonImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
-    int32_t nMouseX = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
-    int32_t nMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
+int __thiscall OnMouseDown(::ButtonImplementation * pThis, PARAMS * pMsg) {
+    int32_t nMouseX = (int32_t)pMsg->lparam.sMousePos.nMouseX;
+    int32_t nMouseY = (int32_t)pMsg->lparam.sMousePos.nMouseY;
     if (nMouseX >= pThis->nPosX && nMouseX <= pThis->nWidth + pThis->nPosX && nMouseY >= pThis->nPosY - pThis->nHeight && nMouseY <= pThis->nPosY) {
       pThis->bPressed = 1;
       Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
@@ -80,13 +80,13 @@ int __thiscall OnMouseDown(::ButtonImplementation * pThis, D2UIMouseMsgStrc * pM
 }
 
 // 1.14d mac: 0009c6b0 D2Client::UI::Button::ButtonImplementation::OnMouseUp
-int __thiscall OnMouseUp(::ButtonImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnMouseUp(::ButtonImplementation * pThis, PARAMS * pMsg) {
     if (!pThis->bPressed) {
       return 0;
     }
 
-    int32_t nMouseX = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
-    int32_t nMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
+    int32_t nMouseX = (int32_t)pMsg->lparam.sMousePos.nMouseX;
+    int32_t nMouseY = (int32_t)pMsg->lparam.sMousePos.nMouseY;
     if (nMouseX >= pThis->nPosX && nMouseX <= pThis->nWidth + pThis->nPosX && nMouseY >= pThis->nPosY - pThis->nHeight && nMouseY <= pThis->nPosY) {
       int dwCallbackResult;
       pThis->bPressed = 0;
@@ -100,8 +100,8 @@ int __thiscall OnMouseUp(::ButtonImplementation * pThis, D2UIMouseMsgStrc * pMsg
 }
 
 // 1.14d mac: 0009c6fa D2Client::UI::Button::ButtonImplementation::OnChar
-int __thiscall OnChar(::ButtonImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
-    if (pThis->bAcceptEnterKey && !(pMsg->uLParam.nLParam & 0x40000000U) && pMsg->nWParam == 0xd) {
+int __thiscall OnChar(::ButtonImplementation * pThis, PARAMS * pMsg) {
+    if (pThis->bAcceptEnterKey && !(pMsg->lparam.nLParam & 0x40000000U) && pMsg->wparam == 0xd) {
       int dwCallbackResult;
       dwCallbackResult = pThis->pfnOnActivate();
       return dwCallbackResult;
@@ -111,32 +111,32 @@ int __thiscall OnChar(::ButtonImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 0009c720 D2Client::UI::Button::ButtonImplementation::OnMouseMove
-int __thiscall OnMouseMove(::ButtonImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnMouseMove(::ButtonImplementation * pThis, PARAMS * pMsg) {
     return 0;
 }
 
 // 1.14d mac: 0009c728 D2Client::UI::Button::ButtonImplementation::OnUpArrow
-int __thiscall OnUpArrow(::ButtonImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnUpArrow(::ButtonImplementation * pThis, PARAMS * pMsg) {
     return 0;
 }
 
 // 1.14d mac: 0009c730 D2Client::UI::Button::ButtonImplementation::OnDownArrow
-int __thiscall OnDownArrow(::ButtonImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnDownArrow(::ButtonImplementation * pThis, PARAMS * pMsg) {
     return 0;
 }
 
 // 1.14d mac: 0009c738 D2Client::UI::Button::ButtonImplementation::OnRightArrow
-int __thiscall OnRightArrow(::ButtonImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnRightArrow(::ButtonImplementation * pThis, PARAMS * pMsg) {
     return 0;
 }
 
 // 1.14d mac: 0009c740 D2Client::UI::Button::ButtonImplementation::OnLeftArrow
-int __thiscall OnLeftArrow(::ButtonImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnLeftArrow(::ButtonImplementation * pThis, PARAMS * pMsg) {
     return 0;
 }
 
 // 1.14d mac: 0009c748 D2Client::UI::Button::ButtonImplementation::OnMouseWheel
-int __thiscall OnMouseWheel(::ButtonImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnMouseWheel(::ButtonImplementation * pThis, PARAMS * pMsg) {
     return 0;
 }
 

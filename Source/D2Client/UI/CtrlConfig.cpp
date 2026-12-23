@@ -1085,45 +1085,45 @@ void __stdcall DrawConfigControlsMenu() {
 }
 
 // 1.14d mac: 000cd91e
-void __stdcall InitConfigUiFlags(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InitConfigUiFlags(PARAMS * pMsg) {
     BOOL bExitFlag = GAME::Game::GetExitFlag3();
     if (bExitFlag) {
-      pMsg->bHandled = 0;
+      pMsg->useresult = 0;
       return;
     }
 
     gnUICtrlConfigMouseButtonState = 1;
-    UpdateConfigControlsState((uint32_t)pMsg->uLParam.sMousePos.nMouseX, (uint32_t)pMsg->uLParam.sMousePos.nMouseY);
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    UpdateConfigControlsState((uint32_t)pMsg->lparam.sMousePos.nMouseX, (uint32_t)pMsg->lparam.sMousePos.nMouseY);
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 000cdb3d
-void __stdcall InputSkillTreeScroll(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputSkillTreeScroll(PARAMS * pMsg) {
     BOOL bExitFlag = GAME::Game::GetExitFlag3();
     if (bExitFlag) {
-      pMsg->bHandled = 0;
+      pMsg->useresult = 0;
       return;
     }
 
-    int nScrollDelta = (int)*(short int*)((intptr_t)&pMsg->nWParam + 2) / 0x78;
+    int nScrollDelta = (int)*(short int*)((intptr_t)&pMsg->wparam + 2) / 0x78;
     if (nScrollDelta) {
       ScrollConfigListVertical(nScrollDelta * -2);
       Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 000cdc9d
-void __stdcall InputSkillTreeNavigateUp(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputSkillTreeNavigateUp(PARAMS * pMsg) {
     BOOL bExitFlag = GAME::Game::GetExitFlag3();
     D2ConfigControlDescStrc* pStatTable = gpStatDescriptorTable;
     if (bExitFlag) {
-      pMsg->bHandled = 0;
+      pMsg->useresult = 0;
       return;
     }
 
@@ -1136,18 +1136,18 @@ void __stdcall InputSkillTreeNavigateUp(D2UIMouseMsgStrc * pMsg) {
       Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
     return;
 }
 
 // 1.14d mac: 000cde14
-void __stdcall InputSkillTreeNavigateDown(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputSkillTreeNavigateDown(PARAMS * pMsg) {
     BOOL bExitFlag = GAME::Game::GetExitFlag3();
     D2ConfigControlDescStrc* pStatTable = gpStatDescriptorTable;
     if (bExitFlag) {
-      pMsg->bHandled = 0;
+      pMsg->useresult = 0;
       return;
     }
 
@@ -1160,17 +1160,17 @@ void __stdcall InputSkillTreeNavigateDown(D2UIMouseMsgStrc * pMsg) {
       Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
     return;
 }
 
 // 1.14d mac: 000cdead
-void __stdcall InputConfigToggleLeft(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputConfigToggleLeft(PARAMS * pMsg) {
     BOOL bExitFlag = GAME::Game::GetExitFlag3();
     if (bExitFlag) {
-      pMsg->bHandled = 0;
+      pMsg->useresult = 0;
       return;
     }
     if (!nConfigControlSelected) {
@@ -1178,16 +1178,16 @@ void __stdcall InputConfigToggleLeft(D2UIMouseMsgStrc * pMsg) {
       Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 000cdf30
-void __stdcall InputConfigToggleRight(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputConfigToggleRight(PARAMS * pMsg) {
     BOOL bExitFlag = GAME::Game::GetExitFlag3();
     if (bExitFlag) {
-      pMsg->bHandled = 0;
+      pMsg->useresult = 0;
       return;
     }
     if (nConfigControlSelected == 1) {
@@ -1195,20 +1195,20 @@ void __stdcall InputConfigToggleRight(D2UIMouseMsgStrc * pMsg) {
       Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 000ce105
-void __stdcall InputConfigAcceptBinding(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputConfigAcceptBinding(PARAMS * pMsg) {
     BOOL bExitFlag = GAME::Game::GetExitFlag3();
     if (bExitFlag) {
-      pMsg->bHandled = 0;
+      pMsg->useresult = 0;
       return;
     }
     if (gnConfigBindingFirstClick) {
-      if (!(pMsg->uLParam.nLParam & 0x40000000U)) {
+      if (!(pMsg->lparam.nLParam & 0x40000000U)) {
         CmdTbl::UnbindCommand(gpStatDescriptorTable[g_ControlConfigUIState].nCmdIndex, nConfigControlSelected);
         Sound::SoundPlaySound(SOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
       }
@@ -1216,20 +1216,20 @@ void __stdcall InputConfigAcceptBinding(D2UIMouseMsgStrc * pMsg) {
       gnConfigBindingFirstClick = 1;
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 000ce1b5
-void __stdcall InputConfigCancel(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputConfigCancel(PARAMS * pMsg) {
     BOOL bExitFlag = GAME::Game::GetExitFlag3();
     if (bExitFlag) {
-      pMsg->bHandled = 0;
+      pMsg->useresult = 0;
       return;
     }
     if (gnConfigBindingFirstClick) {
-      if (!(pMsg->uLParam.nLParam & 0x40000000U)) {
+      if (!(pMsg->lparam.nLParam & 0x40000000U)) {
         CmdTbl::RevertKeyBindings();
         SetUIFlag(UI_CONFIG, UI_RESET, 0);
         EscMenu::ShowMenu(0, 1);
@@ -1239,8 +1239,8 @@ void __stdcall InputConfigCancel(D2UIMouseMsgStrc * pMsg) {
       gnConfigBindingFirstClick = 1;
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
@@ -1318,32 +1318,32 @@ static void sConfigHandleMouseClick(int32_t nMouseX, int32_t nMouseY) {
 }
 
 // 1.14d mac: 000cd96d
-void __stdcall InputConfigMouseDown(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputConfigMouseDown(PARAMS * pMsg) {
     BOOL bExitFlag = GAME::Game::GetExitFlag3();
     if (bExitFlag) {
-      pMsg->bHandled = 0;
+      pMsg->useresult = 0;
       return;
     }
 
-    uint32_t nMouseX = (uint32_t)pMsg->uLParam.sMousePos.nMouseX;
-    uint32_t nMouseY = (uint32_t)pMsg->uLParam.sMousePos.nMouseY;
+    uint32_t nMouseX = (uint32_t)pMsg->lparam.sMousePos.nMouseX;
+    uint32_t nMouseY = (uint32_t)pMsg->lparam.sMousePos.nMouseY;
     sConfigHandleMouseClick(nMouseX, nMouseY);
     gnUICtrlConfigMouseButtonState = 0;
     UpdateConfigControlsState(nMouseX, nMouseY);
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 000cdfb3
-void __stdcall InputConfigConfirmEntry(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputConfigConfirmEntry(PARAMS * pMsg) {
     BOOL bExitFlag = GAME::Game::GetExitFlag3();
     if (bExitFlag) {
-      pMsg->bHandled = 0;
+      pMsg->useresult = 0;
       return;
     }
     if (gnConfigBindingFirstClick) {
-      if (!(pMsg->uLParam.nLParam & 0x40000000U) && gpStatDescriptorTable[g_ControlConfigUIState].nCmdIndex != 0x39) {
+      if (!(pMsg->lparam.nLParam & 0x40000000U) && gpStatDescriptorTable[g_ControlConfigUIState].nCmdIndex != 0x39) {
         ConfigKeyBindModeEnable();
         Sound::SoundPlaySound(SOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
         gnConfigBindingFirstClick = 0;
@@ -1352,21 +1352,21 @@ void __stdcall InputConfigConfirmEntry(D2UIMouseMsgStrc * pMsg) {
       gnConfigBindingFirstClick = 1;
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 000ce54a
-void __stdcall InputConfigScreenOpen(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputConfigScreenOpen(PARAMS * pMsg) {
     BOOL bExitFlag = GAME::Game::GetExitFlag3();
     if (bExitFlag) {
-      pMsg->bHandled = 0;
+      pMsg->useresult = 0;
       return;
     }
 
-    uint32_t nMouseX = pMsg->uLParam.sMousePos.nMouseX;
-    uint32_t nMouseY = pMsg->uLParam.sMousePos.nMouseY;
+    uint32_t nMouseX = pMsg->lparam.sMousePos.nMouseX;
+    uint32_t nMouseY = pMsg->lparam.sMousePos.nMouseY;
     _Message::UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUIFlagInit0, 6);
     _Message::UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), &gsUIFlagInit3, 1);
     _Message::UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), &gsUIFlagInit2, 1);
@@ -1375,34 +1375,34 @@ void __stdcall InputConfigScreenOpen(D2UIMouseMsgStrc * pMsg) {
     gbUICtrlConfigKeyBindMode = 0;
     gnUICtrlConfigMouseButtonState = 1;
     UpdateConfigControlsState(nMouseX, nMouseY);
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 000ce5af
-void __stdcall InputConfigKeyBind(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputConfigKeyBind(PARAMS * pMsg) {
     BOOL bExitFlag;
     bExitFlag = GAME::Game::GetExitFlag3();
     if (bExitFlag) {
-      pMsg->bHandled = 0;
+      pMsg->useresult = 0;
       return;
     }
 
     int nPendingKeyStrId;
     nPendingKeyStrId = 0;
-    if (!(pMsg->uLParam.nLParam & 0x40000000U)) {
+    if (!(pMsg->lparam.nLParam & 0x40000000U)) {
       WPARAM pTargetKey;
-      if (pMsg->nWParam == 0x1b) {
+      if (pMsg->wparam == 0x1b) {
         ConfigKeyBindModeDisable(1);
         Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
         gnConfigBindingFirstClick = 0;
       } else {
-        bExitFlag = CmdTbl::SetKeyBinding(gpStatDescriptorTable[g_ControlConfigUIState].nCmdIndex, nConfigControlSelected, (uint32_t)(uint16_t)pMsg->nWParam, (uint16_t*)&nPendingKeyStrId);
+        bExitFlag = CmdTbl::SetKeyBinding(gpStatDescriptorTable[g_ControlConfigUIState].nCmdIndex, nConfigControlSelected, (uint32_t)(uint16_t)pMsg->wparam, (uint16_t*)&nPendingKeyStrId);
         if (bExitFlag) {
           ConfigKeyBindModeDisable(1);
           Sound::SoundPlaySound(SOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
-          pTargetKey = pMsg->nWParam;
+          pTargetKey = pMsg->wparam;
           if (pTargetKey == 0xd || pTargetKey == 0x2e || pTargetKey == 8 || pTargetKey == 0x20) {
             gnConfigBindingFirstClick = 0;
             goto record_bind_message;
@@ -1419,20 +1419,20 @@ void __stdcall InputConfigKeyBind(D2UIMouseMsgStrc * pMsg) {
       }
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 000ce713
-void __stdcall InputConfigKeyBindAlternate(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputConfigKeyBindAlternate(PARAMS * pMsg) {
     if (GAME::Game::GetExitFlag3()) {
-      pMsg->bHandled = 0;
+      pMsg->useresult = 0;
       return;
     }
     int nPendingKeyStrId = 0;
     if (gnConfigBindingFirstClick) {
-      if (CmdTbl::SetKeyBinding(gpStatDescriptorTable[g_ControlConfigUIState].nCmdIndex, nConfigControlSelected, (uint32_t)(uint16_t)pMsg->nWParam, (uint16_t*)&nPendingKeyStrId)) {
+      if (CmdTbl::SetKeyBinding(gpStatDescriptorTable[g_ControlConfigUIState].nCmdIndex, nConfigControlSelected, (uint32_t)(uint16_t)pMsg->wparam, (uint16_t*)&nPendingKeyStrId)) {
         ConfigKeyBindModeDisable(1);
         Sound::SoundPlaySound(SOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
       }
@@ -1445,8 +1445,8 @@ void __stdcall InputConfigKeyBindAlternate(D2UIMouseMsgStrc * pMsg) {
       gdwUICtrlConfigKeyBindTimestamp = GetTickCount();
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
@@ -1462,31 +1462,31 @@ static void __fastcall ConfigSetKeyBinding(uint32_t nKeyCode) {
 }
 
 // 1.14d mac: 000ce375
-void __stdcall InputConfigMouseClick(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputConfigMouseClick(PARAMS * pMsg) {
     BOOL bExitFlag = GAME::Game::GetExitFlag3();
     if (bExitFlag) {
-      pMsg->bHandled = 0;
+      pMsg->useresult = 0;
       return;
     }
 
     ConfigSetKeyBinding(0x100);
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 000ce42b
-void __stdcall InputConfigMouseButtonHandler(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputConfigMouseButtonHandler(PARAMS * pMsg) {
     uint32_t nKeyCode;
     BOOL bExitFlag;
     bExitFlag = GAME::Game::GetExitFlag3();
     if (bExitFlag) {
-      pMsg->bHandled = 0;
+      pMsg->useresult = 0;
       return;
     }
 
     uint16_t nMouseButton;
-    nMouseButton = *(short int*)((intptr_t)&pMsg->nWParam + 2);
+    nMouseButton = *(short int*)((intptr_t)&pMsg->wparam + 2);
     switch (nMouseButton) {
       case 1:
         {
@@ -1506,19 +1506,19 @@ void __stdcall InputConfigMouseButtonHandler(D2UIMouseMsgStrc * pMsg) {
 
     ConfigSetKeyBinding(nKeyCode);
     consume_click:
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 000ce482
-void __stdcall InputConfigMouseWheelScroll(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputConfigMouseWheelScroll(PARAMS * pMsg) {
     if (GAME::Game::GetExitFlag3()) {
-      pMsg->bHandled = 0;
+      pMsg->useresult = 0;
       return;
     }
 
-    int nScrollTicks = GET_WHEEL_DELTA_WPARAM(pMsg->nWParam) / WHEEL_DELTA;
+    int nScrollTicks = GET_WHEEL_DELTA_WPARAM(pMsg->wparam) / WHEEL_DELTA;
     if (nScrollTicks) {
       int nPendingKeyStrId = 0;
       if (CmdTbl::SetKeyBinding(gpStatDescriptorTable[g_ControlConfigUIState].nCmdIndex, nConfigControlSelected, nScrollTicks < 0 ? 0x104 : 0x103, (uint16_t*)&nPendingKeyStrId)) {
@@ -1529,8 +1529,8 @@ void __stdcall InputConfigMouseWheelScroll(D2UIMouseMsgStrc * pMsg) {
       }
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 

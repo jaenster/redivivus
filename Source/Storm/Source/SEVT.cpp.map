@@ -578,7 +578,7 @@
         "IDHASHENTRY * *",
         "TYPEHASHENTRY",
         "TYPEHASHENTRY *",
-        "pfnSEvtHandler",
+        "SEVTHANDLER",
         "uint32_t"
       ],
       "dh": "96dfdcb7",
@@ -624,7 +624,7 @@
         "IDHASHENTRY *",
         "IDHASHTABLE",
         "TYPEHASHENTRY",
-        "pfnSEvtHandler",
+        "SEVTHANDLER",
         "uint32_t"
       ],
       "dh": "0820fe62",
@@ -1416,7 +1416,7 @@
       "usedTypes": [
         "IDHASHENTRY",
         "TYPEHASHENTRY",
-        "pfnSEvtHandler",
+        "SEVTHANDLER",
         "uint32_t"
       ],
       "dh": "d7b2637b",

@@ -482,7 +482,7 @@
         "GetTickCount"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "ce43984c",
       "paramStorage": [
@@ -608,7 +608,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "2d480bba",
       "paramStorage": [
@@ -1123,7 +1123,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -1216,7 +1216,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "3e51fb6c",
       "paramStorage": [
@@ -1281,7 +1281,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "uint32_t"
       ],
       "dh": "34818458",

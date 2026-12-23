@@ -91,15 +91,15 @@ typedef void (*pfnPkwareWrite)(void * pBuf, uint32_t * pnSize, void * pContext);
 #endif
 #ifndef RECON_FPTD_pfnSCmdErrorCallback
 #define RECON_FPTD_pfnSCmdErrorCallback
-typedef int32_t (__stdcall *pfnSCmdErrorCallback)(uint32_t * pErrorInfo);
+typedef int32_t (__stdcall *SCMDERRORCALLBACK)(uint32_t * pErrorInfo);
 #endif
 #ifndef RECON_FPTD_pfnSCmdUnknownArgCallback
 #define RECON_FPTD_pfnSCmdUnknownArgCallback
-typedef int (__stdcall *pfnSCmdUnknownArgCallback)(char * szArg);
+typedef int (__stdcall *SCMDEXTRACALLBACK)(char * szArg);
 #endif
 #ifndef RECON_FPTD_pfnSFileReadError
 #define RECON_FPTD_pfnSFileReadError
-typedef int (__stdcall *pfnSFileReadError)(void * pnBytesRead, uint32_t dwLastError, int32_t nRetryCount);
+typedef int (__stdcall *SFILEERRORPROC)(void * pnBytesRead, uint32_t dwLastError, int32_t nRetryCount);
 #endif
 
 // Data types
@@ -767,7 +767,7 @@ BOOL __stdcall SCmdRegisterArgList(struct ARGLIST * listptr, uint32_t numargs);
 // @oracle-source Storm export vector SCmdProcess @100cbc94 -> code 100086c0 = the traceback-named function .SCmdProcess, in Mac PPC 1.10b Storm
 // @rename-basis Behaviour plus a cross-architecture body match. .SCmdProcess reads r3..r6, i.e. exactly four arguments, and is the target of the two-argument command-line wrapper at 10008640 which supplies its own second argument as the literal 1. This function has the same four arguments and is likewise the target of SCmdProcessCommandLine 006c50b0, which calls it as (GetCommandLineA(), 1, extracallback, errorcallback) - the same literal 1 in the same slot, which is the skip-argv[0] flag.
 // @former-name SCMD_ParseCommandLine (also resolves a duplicate-name collision: 006c4a00 carried the same name)
-int __stdcall SCmdProcess(char * cmdline, int skipprogname, pfnSCmdUnknownArgCallback extracallback, pfnSCmdErrorCallback errorcallback);
+int __stdcall SCmdProcess(char * cmdline, int skipprogname, SCMDEXTRACALLBACK extracallback, SCMDERRORCALLBACK errorcallback);
 } // namespace Storm::Source
 namespace Storm::Source::SBig {
 // @caution Its only two callers are Fog::SHA::SHA1_ApplyBigInt and Fog::SHA::CompareBigInt, not SBig. It is a 9-byte thunk onto SBIG_BitSet_Compare, so it was moved with the rest, but it may in truth be a COMDAT of the Fog SHA translation unit. Unresolved.
@@ -889,7 +889,7 @@ void __stdcall SErrSetLastError(DWORD errorcode);
 uint32_t __stdcall SErrGetErrorStr(DWORD errorcode, LPSTR buffer, DWORD bufferchars);
 } // namespace Storm::Source::SErr
 namespace Storm::Source::SFile {
-// Installs the process-wide IDirectSound device used by the Storm DDA (Direct Digital Audio) streaming service: rejects NULL with SetLastError(ERROR_INVALID_PARAMETER) and otherwise stores it in g_pDirectSound. Counterpart of SFileDdaDestroy, which clears the same global.
+// Installs the process-wide IDirectSound device used by the Storm DDA (Direct Digital Audio) streaming service: rejects NULL with SetLastError(ERROR_INVALID_PARAMETER) and otherwise stores it in s_directsound. Counterpart of SFileDdaDestroy, which clears the same global.
 BOOL __stdcall SFileDdaInitialize(struct IDirectSound * directsound);
 // @oracle PPC Mac Storm 1.10b export table: SFileEnableDirectAccess
 // @oracle-basis Two independent facts. (1) The global it writes is read only inside Storm SFile: by
@@ -960,7 +960,7 @@ void __stdcall SFileSetDataChunkSize(uint32_t bytes);
 // @wasnamed SFILE_SeekFile
 // @basis behaviour-confirmed. Win32 SetFilePointer semantics exactly: (hFile, LONG lDistanceToMove, PLONG lpDistanceToMoveHigh, DWORD movemethod), returning the new position or 0xFFFFFFFF on failure, and rejecting a non-zero high dword with ERROR_INVALID_PARAMETER. Method 0/1/2 = FILE_BEGIN/FILE_CURRENT/FILE_END, applied to the MPQ file record's logical position field, and delegated straight to the Win32 SetFilePointer when the record wraps a plain OS handle (field 0x44 != -1). Also invalidates the record's cached sector on every move.
 DWORD __stdcall SFileSetFilePointer(struct FILEREC * handle, int32_t distancetomove, int * distancetomovehigh, DWORD movemethod);
-BOOL __stdcall SFileSetIoErrorMode(int32_t errormode, pfnSFileReadError errorproc);
+BOOL __stdcall SFileSetIoErrorMode(int32_t errormode, SFILEERRORPROC errorproc);
 // @sourcefile .\SOURCE\SFILE.CPP
 // @blizzard SFileUnloadFile (Storm 1.10b PPC)
 int32_t __stdcall SFileUnloadFile(void * buffer);
@@ -985,13 +985,13 @@ int32_t __stdcall SFileOpenFile(char * filename, struct FILEREC * * handle);
 #endif
 // @blizzard SFileCloseArchive (SFILE.CPP)
 int __stdcall SFileCloseArchive(struct ARCHIVEREC * handle);
-// Shuts down async I/O subsystem by setting gbSFileAsyncIOShutdown shutdown flag, waiting for gpCurrentAsyncIORequest to finish (10ms polling, timeout when worker thread dies), then iterating gSFileStreamRecordList.pNext linked list to unlink, decrement refcount, and free all pending async file requests. Frees file record data when refcount hits zero.
+// Shuts down async I/O subsystem by setting s_closingDirectSound shutdown flag, waiting for s_cdrequest to finish (10ms polling, timeout when worker thread dies), then iterating s_streamlist.pNext linked list to unlink, decrement refcount, and free all pending async file requests. Frees file record data when refcount hits zero.
 BOOL __stdcall SFileDdaDestroy();
 // Cancels async request without returning status. Validates handle (sets ERROR_INVALID_PARAMETER if zero), then calls SFILE_CancelAsyncRequest(nAsyncHandle, 0). Called by Free to silently cancel pending I/O during cleanup.
 void __stdcall CancelAsyncRequestNoReturn(void * nAsyncHandle);
-// Cancels all async I/O requests for a file handle. Validates handle, iterates gSFileStreamRecordList.pNext list, cancels any matching requests (including gpCurrentAsyncIORequest if active), unlinks from queue, decrements refcount, and frees when refcount hits zero. Clears file handle's async flag (offset 0x134). Returns 1 on success, 0 if handle invalid.
+// Cancels all async I/O requests for a file handle. Validates handle, iterates s_streamlist.pNext list, cancels any matching requests (including s_cdrequest if active), unlinks from queue, decrements refcount, and frees when refcount hits zero. Clears file handle's async flag (offset 0x134). Returns 1 on success, 0 if handle invalid.
 BOOL __stdcall SFileDdaEnd(struct FILEREC * handle);
-// Re-prioritises the queued Storm reads into pReadBuffer: SetRequestUrgentByBuffer(pReadBuffer, nPriority > 0), then signals ghAsyncIOEvent if nPriority > 0. SetLastError(0x57) on a NULL buffer. Fog AsyncData passes D2AsyncData_Line0x128.ptBuffer (+0x3c).
+// Re-prioritises the queued Storm reads into pReadBuffer: SetRequestUrgentByBuffer(pReadBuffer, nPriority > 0), then signals s_cdevent if nPriority > 0. SetLastError(0x57) on a NULL buffer. Fog AsyncData passes D2AsyncData_Line0x128.ptBuffer (+0x3c).
 void __stdcall SetRequestPriorityByBuffer(void * pReadBuffer, int nPriority);
 // Synchronous or async file read from Storm archive - handles large files with chunked I/O
 // @blizzard SFileReadFileEx2 (Storm 1.10b PPC)
@@ -1314,7 +1314,7 @@ BOOL __stdcall SetSystemOption(uint32_t nOptionId, uint32_t * pValue, int32_t nV
 } // namespace Storm::Source::SSystem
 #ifndef RECON_FPTD_pfnSEvtHandler
 #define RECON_FPTD_pfnSEvtHandler
-typedef void (__stdcall *pfnSEvtHandler)(void * pData);
+typedef void (__stdcall *SEVTHANDLER)(void * pData);
 #endif
 namespace Storm::WindowHandle {
 // @blizzard SMsgPopRegisterState (SMSG.CPP)
@@ -1324,21 +1324,21 @@ uint32_t __stdcall SMsgPushRegisterState(HWND window);
 // @blizzard SMsgDispatchMessage (SMSG.CPP)
 BOOL __stdcall SMsgDispatchMessage(HWND window, UINT message, WPARAM wparam, LPARAM lparam, BOOL * useresult, LRESULT * result);
 // @blizzard SMsgRegisterCommand (SMSG.CPP)
-void __stdcall SMsgRegisterCommand(HWND window, uint32_t id, pfnSEvtHandler handler);
+void __stdcall SMsgRegisterCommand(HWND window, uint32_t id, SEVTHANDLER handler);
 // @blizzard SMsgRegisterKeyDown (SMSG.CPP)
-void __stdcall SMsgRegisterKeyDown(HWND window, uint32_t id, pfnSEvtHandler handler);
+void __stdcall SMsgRegisterKeyDown(HWND window, uint32_t id, SEVTHANDLER handler);
 // @blizzard SMsgRegisterKeyUp (SMSG.CPP)
-void __stdcall SMsgRegisterKeyUp(HWND window, uint32_t id, pfnSEvtHandler handler);
+void __stdcall SMsgRegisterKeyUp(HWND window, uint32_t id, SEVTHANDLER handler);
 // @blizzard SMsgRegisterMessage (SMSG.CPP)
-void __stdcall SMsgRegisterMessage(HWND window, uint32_t id, pfnSEvtHandler handler);
+void __stdcall SMsgRegisterMessage(HWND window, uint32_t id, SEVTHANDLER handler);
 // @blizzard SMsgUnregisterCommand (SMSG.CPP)
-void __stdcall SMsgUnregisterCommand(HWND window, uint32_t id, pfnSEvtHandler handler);
+void __stdcall SMsgUnregisterCommand(HWND window, uint32_t id, SEVTHANDLER handler);
 // @blizzard SMsgUnregisterKeyDown (SMSG.CPP)
-void __stdcall SMsgUnregisterKeyDown(HWND window, uint32_t id, pfnSEvtHandler handler);
+void __stdcall SMsgUnregisterKeyDown(HWND window, uint32_t id, SEVTHANDLER handler);
 // @blizzard SMsgUnregisterKeyUp (SMSG.CPP)
-void __stdcall SMsgUnregisterKeyUp(HWND window, uint32_t id, pfnSEvtHandler handler);
+void __stdcall SMsgUnregisterKeyUp(HWND window, uint32_t id, SEVTHANDLER handler);
 // @blizzard SMsgUnregisterMessage (SMSG.CPP)
-void __stdcall SMsgUnregisterMessage(HWND window, uint32_t id, pfnSEvtHandler handler);
+void __stdcall SMsgUnregisterMessage(HWND window, uint32_t id, SEVTHANDLER handler);
 } // namespace Storm::WindowHandle
 
 // Globals

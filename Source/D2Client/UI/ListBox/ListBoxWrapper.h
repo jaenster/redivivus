@@ -15,7 +15,7 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2UIMouseMsgStrc;
+struct PARAMS;
 struct UIWidget;
 struct ListBoxImplementation;
 struct ListBoxWrapper;
@@ -45,39 +45,39 @@ typedef int (__thiscall *ListBoxImplementation_GetValue)(::ListBoxImplementation
 #endif
 #ifndef RECON_FPTD_ListBoxImplementation_OnChar
 #define RECON_FPTD_ListBoxImplementation_OnChar
-typedef int (__thiscall *ListBoxImplementation_OnChar)(::ListBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__thiscall *ListBoxImplementation_OnChar)(::ListBoxImplementation * pThis, struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_ListBoxImplementation_OnDownArrow
 #define RECON_FPTD_ListBoxImplementation_OnDownArrow
-typedef int (__thiscall *ListBoxImplementation_OnDownArrow)(::ListBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__thiscall *ListBoxImplementation_OnDownArrow)(::ListBoxImplementation * pThis, struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_ListBoxImplementation_OnLeftArrow
 #define RECON_FPTD_ListBoxImplementation_OnLeftArrow
-typedef int (__thiscall *ListBoxImplementation_OnLeftArrow)(::ListBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__thiscall *ListBoxImplementation_OnLeftArrow)(::ListBoxImplementation * pThis, struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_ListBoxImplementation_OnMouseDown
 #define RECON_FPTD_ListBoxImplementation_OnMouseDown
-typedef int (__thiscall *ListBoxImplementation_OnMouseDown)(::ListBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__thiscall *ListBoxImplementation_OnMouseDown)(::ListBoxImplementation * pThis, struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_ListBoxImplementation_OnMouseMove
 #define RECON_FPTD_ListBoxImplementation_OnMouseMove
-typedef int (__thiscall *ListBoxImplementation_OnMouseMove)(::ListBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__thiscall *ListBoxImplementation_OnMouseMove)(::ListBoxImplementation * pThis, struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_ListBoxImplementation_OnMouseUp
 #define RECON_FPTD_ListBoxImplementation_OnMouseUp
-typedef int (__thiscall *ListBoxImplementation_OnMouseUp)(::ListBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__thiscall *ListBoxImplementation_OnMouseUp)(::ListBoxImplementation * pThis, struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_ListBoxImplementation_OnMouseWheel
 #define RECON_FPTD_ListBoxImplementation_OnMouseWheel
-typedef int (__thiscall *ListBoxImplementation_OnMouseWheel)(::ListBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__thiscall *ListBoxImplementation_OnMouseWheel)(::ListBoxImplementation * pThis, struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_ListBoxImplementation_OnRightArrow
 #define RECON_FPTD_ListBoxImplementation_OnRightArrow
-typedef int (__thiscall *ListBoxImplementation_OnRightArrow)(::ListBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__thiscall *ListBoxImplementation_OnRightArrow)(::ListBoxImplementation * pThis, struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_ListBoxImplementation_OnUpArrow
 #define RECON_FPTD_ListBoxImplementation_OnUpArrow
-typedef int (__thiscall *ListBoxImplementation_OnUpArrow)(::ListBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__thiscall *ListBoxImplementation_OnUpArrow)(::ListBoxImplementation * pThis, struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_ListBoxImplementation_ScalarDeletingDestructor
 #define RECON_FPTD_ListBoxImplementation_ScalarDeletingDestructor
@@ -109,39 +109,39 @@ typedef int (__thiscall *ListBoxWrapper_GetValue)(::ListBoxWrapper * pThis);
 #endif
 #ifndef RECON_FPTD_ListBoxWrapper_OnChar
 #define RECON_FPTD_ListBoxWrapper_OnChar
-typedef int (__thiscall *ListBoxWrapper_OnChar)(::ListBoxWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__thiscall *ListBoxWrapper_OnChar)(::ListBoxWrapper * pThis, struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_ListBoxWrapper_OnDownArrow
 #define RECON_FPTD_ListBoxWrapper_OnDownArrow
-typedef int (__thiscall *ListBoxWrapper_OnDownArrow)(::ListBoxWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__thiscall *ListBoxWrapper_OnDownArrow)(::ListBoxWrapper * pThis, struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_ListBoxWrapper_OnLeftArrow
 #define RECON_FPTD_ListBoxWrapper_OnLeftArrow
-typedef int (__thiscall *ListBoxWrapper_OnLeftArrow)(::ListBoxWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__thiscall *ListBoxWrapper_OnLeftArrow)(::ListBoxWrapper * pThis, struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_ListBoxWrapper_OnMouseDown
 #define RECON_FPTD_ListBoxWrapper_OnMouseDown
-typedef int (__thiscall *ListBoxWrapper_OnMouseDown)(::ListBoxWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__thiscall *ListBoxWrapper_OnMouseDown)(::ListBoxWrapper * pThis, struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_ListBoxWrapper_OnMouseMove
 #define RECON_FPTD_ListBoxWrapper_OnMouseMove
-typedef int (__thiscall *ListBoxWrapper_OnMouseMove)(::ListBoxWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__thiscall *ListBoxWrapper_OnMouseMove)(::ListBoxWrapper * pThis, struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_ListBoxWrapper_OnMouseUp
 #define RECON_FPTD_ListBoxWrapper_OnMouseUp
-typedef int (__thiscall *ListBoxWrapper_OnMouseUp)(::ListBoxWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__thiscall *ListBoxWrapper_OnMouseUp)(::ListBoxWrapper * pThis, struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_ListBoxWrapper_OnMouseWheel
 #define RECON_FPTD_ListBoxWrapper_OnMouseWheel
-typedef int (__thiscall *ListBoxWrapper_OnMouseWheel)(::ListBoxWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__thiscall *ListBoxWrapper_OnMouseWheel)(::ListBoxWrapper * pThis, struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_ListBoxWrapper_OnRightArrow
 #define RECON_FPTD_ListBoxWrapper_OnRightArrow
-typedef int (__thiscall *ListBoxWrapper_OnRightArrow)(::ListBoxWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__thiscall *ListBoxWrapper_OnRightArrow)(::ListBoxWrapper * pThis, struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_ListBoxWrapper_OnUpArrow
 #define RECON_FPTD_ListBoxWrapper_OnUpArrow
-typedef int (__thiscall *ListBoxWrapper_OnUpArrow)(::ListBoxWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__thiscall *ListBoxWrapper_OnUpArrow)(::ListBoxWrapper * pThis, struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_ListBoxWrapper_ScalarDeletingDestructor
 #define RECON_FPTD_ListBoxWrapper_ScalarDeletingDestructor
@@ -153,7 +153,7 @@ typedef void (*fpListBoxItemActivated)();
 #endif
 #ifndef RECON_FPTD_fpUIWidgetCharFilter
 #define RECON_FPTD_fpUIWidgetCharFilter
-typedef int (__fastcall *fpUIWidgetCharFilter)(::UIWidget * pWidget, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__fastcall *fpUIWidgetCharFilter)(::UIWidget * pWidget, struct PARAMS * pMsg);
 #endif
 
 struct ListBoxWrapperVtable;
@@ -185,15 +185,15 @@ struct ListBoxWrapper {
 struct ListBoxImplementationVtable {
     /* 0x00 */ ::ListBoxImplementation * (__thiscall *ScalarDeletingDestructor)(::ListBoxImplementation *, uint32_t);
     /* 0x04 */ void (__thiscall *Draw)(::ListBoxImplementation *);
-    /* 0x08 */ int (__thiscall *OnMouseWheel)(::ListBoxImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x0C */ int (__thiscall *OnMouseDown)(::ListBoxImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x10 */ int (__thiscall *OnMouseUp)(::ListBoxImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x14 */ int (__thiscall *OnMouseMove)(::ListBoxImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x18 */ int (__thiscall *OnChar)(::ListBoxImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x1C */ int (__thiscall *OnUpArrow)(::ListBoxImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x20 */ int (__thiscall *OnDownArrow)(::ListBoxImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x24 */ int (__thiscall *OnRightArrow)(::ListBoxImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x28 */ int (__thiscall *OnLeftArrow)(::ListBoxImplementation *, struct D2UIMouseMsgStrc *);
+    /* 0x08 */ int (__thiscall *OnMouseWheel)(::ListBoxImplementation *, struct PARAMS *);
+    /* 0x0C */ int (__thiscall *OnMouseDown)(::ListBoxImplementation *, struct PARAMS *);
+    /* 0x10 */ int (__thiscall *OnMouseUp)(::ListBoxImplementation *, struct PARAMS *);
+    /* 0x14 */ int (__thiscall *OnMouseMove)(::ListBoxImplementation *, struct PARAMS *);
+    /* 0x18 */ int (__thiscall *OnChar)(::ListBoxImplementation *, struct PARAMS *);
+    /* 0x1C */ int (__thiscall *OnUpArrow)(::ListBoxImplementation *, struct PARAMS *);
+    /* 0x20 */ int (__thiscall *OnDownArrow)(::ListBoxImplementation *, struct PARAMS *);
+    /* 0x24 */ int (__thiscall *OnRightArrow)(::ListBoxImplementation *, struct PARAMS *);
+    /* 0x28 */ int (__thiscall *OnLeftArrow)(::ListBoxImplementation *, struct PARAMS *);
     /* 0x2C */ int (__thiscall *GetValue)(::ListBoxImplementation *);
     /* 0x30 */ void (__thiscall *DrawScrollbar)(::ListBoxImplementation *);
     /* 0x34 */ int (__thiscall *GetItemCount)(::ListBoxImplementation *);
@@ -207,15 +207,15 @@ struct ListBoxImplementationVtable {
 struct ListBoxWrapperVtable {
     /* 0x00 */ ::ListBoxWrapper * (__thiscall *ScalarDeletingDestructor)(::ListBoxWrapper *, uint32_t);
     /* 0x04 */ void (__thiscall *Draw)(::ListBoxWrapper *);
-    /* 0x08 */ int (__thiscall *OnMouseWheel)(::ListBoxWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x0C */ int (__thiscall *OnMouseDown)(::ListBoxWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x10 */ int (__thiscall *OnMouseUp)(::ListBoxWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x14 */ int (__thiscall *OnMouseMove)(::ListBoxWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x18 */ int (__thiscall *OnChar)(::ListBoxWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x1C */ int (__thiscall *OnUpArrow)(::ListBoxWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x20 */ int (__thiscall *OnDownArrow)(::ListBoxWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x24 */ int (__thiscall *OnRightArrow)(::ListBoxWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x28 */ int (__thiscall *OnLeftArrow)(::ListBoxWrapper *, struct D2UIMouseMsgStrc *);
+    /* 0x08 */ int (__thiscall *OnMouseWheel)(::ListBoxWrapper *, struct PARAMS *);
+    /* 0x0C */ int (__thiscall *OnMouseDown)(::ListBoxWrapper *, struct PARAMS *);
+    /* 0x10 */ int (__thiscall *OnMouseUp)(::ListBoxWrapper *, struct PARAMS *);
+    /* 0x14 */ int (__thiscall *OnMouseMove)(::ListBoxWrapper *, struct PARAMS *);
+    /* 0x18 */ int (__thiscall *OnChar)(::ListBoxWrapper *, struct PARAMS *);
+    /* 0x1C */ int (__thiscall *OnUpArrow)(::ListBoxWrapper *, struct PARAMS *);
+    /* 0x20 */ int (__thiscall *OnDownArrow)(::ListBoxWrapper *, struct PARAMS *);
+    /* 0x24 */ int (__thiscall *OnRightArrow)(::ListBoxWrapper *, struct PARAMS *);
+    /* 0x28 */ int (__thiscall *OnLeftArrow)(::ListBoxWrapper *, struct PARAMS *);
     /* 0x2C */ int (__thiscall *GetValue)(::ListBoxWrapper *);
     /* 0x30 */ void (__thiscall *AddItem)(::ListBoxWrapper *, uint16_t *, uint16_t *, uint16_t *, uint16_t *, uint16_t *, uint16_t *, uint32_t, int, BOOL, int);
     /* 0x34 */ uint32_t (__thiscall *GetItemUserData)(::ListBoxWrapper *, int);
@@ -228,7 +228,7 @@ struct ListBoxWrapperVtable {
 #define D2_DEFINED_ListBoxImplementation
 D2_PACKED_BEGIN struct __attribute__((packed)) ListBoxImplementation {
     /* 0x000000 */ struct ListBoxImplementationVtable * pVtable; // 004bf678 MOV [ESI],0x6daaec (LISTBOX_Create); 004bf8ca MOV [ESI],0x6da6c0 (LISTBOX_BaseDeletingDestructor)
-    /* 0x000004 */ int (__fastcall *pfnCharFilter)(::UIWidget *, struct D2UIMouseMsgStrc *);
+    /* 0x000004 */ int (__fastcall *pfnCharFilter)(::UIWidget *, struct PARAMS *);
     /* 0x000008 */ D2ListBoxItemStrc aItems[128]; // 128 entries of 0x300e. Base this+8: LISTBOX_Create @004bf67e LEA EDI,[ESI+8] with counter 0x7f; LISTBOX_AddItem @004be500 guards nItemCount < 0x80 and indexes IMUL idx,0x300e. 8 + 128*0x300e = 0x180708, exactly where the header fields below begin.
     /* 0x180708 */ int nPosX;
     /* 0x18070C */ int nPosY;
@@ -265,21 +265,21 @@ namespace D2Client::UI::ListBox::ListBoxWrapper {
 
 // Function declarations
 ::ListBoxWrapper * __thiscall ScalarDeletingDestructor(::ListBoxWrapper * pThis, uint32_t nFlags);
-int __thiscall OnDownArrow(::ListBoxWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnUpArrow(::ListBoxWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnRightArrow(::ListBoxWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnLeftArrow(::ListBoxWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnMouseDown(::ListBoxWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnMouseUp(::ListBoxWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnMouseMove(::ListBoxWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnChar(::ListBoxWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
+int __thiscall OnDownArrow(::ListBoxWrapper * pThis, struct PARAMS * pMsg);
+int __thiscall OnUpArrow(::ListBoxWrapper * pThis, struct PARAMS * pMsg);
+int __thiscall OnRightArrow(::ListBoxWrapper * pThis, struct PARAMS * pMsg);
+int __thiscall OnLeftArrow(::ListBoxWrapper * pThis, struct PARAMS * pMsg);
+int __thiscall OnMouseDown(::ListBoxWrapper * pThis, struct PARAMS * pMsg);
+int __thiscall OnMouseUp(::ListBoxWrapper * pThis, struct PARAMS * pMsg);
+int __thiscall OnMouseMove(::ListBoxWrapper * pThis, struct PARAMS * pMsg);
+int __thiscall OnChar(::ListBoxWrapper * pThis, struct PARAMS * pMsg);
 int __thiscall GetValue(::ListBoxWrapper * pThis);
 void __thiscall Draw(::ListBoxWrapper * pThis);
 void __thiscall AddItem(::ListBoxWrapper * pThis, uint16_t * wszLine0, uint16_t * wszLine1, uint16_t * wszLine2, uint16_t * wszLine3, uint16_t * wszLine4, uint16_t * wszLine5, uint32_t dwItemData, int nColor, BOOL bUseDefaultColor, int nFont);
 uint32_t __thiscall GetItemUserData(::ListBoxWrapper * pThis, int nIndex);
 int __thiscall GetItemCount(::ListBoxWrapper * pThis);
 void __thiscall Clear(::ListBoxWrapper * pThis);
-int __thiscall OnMouseWheel(::ListBoxWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
+int __thiscall OnMouseWheel(::ListBoxWrapper * pThis, struct PARAMS * pMsg);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 void __thiscall Destructor(::ListBoxWrapper * pThis);

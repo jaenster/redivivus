@@ -638,21 +638,21 @@ int __fastcall AppendColorCodeToString(uint16_t * pWszString, uint16_t * * pNext
 }
 
 // 1.14d mac: 0009e6ff
-static int sInputHighResLeftPanelClick(D2UIMouseMsgStrc * pMsg) {
+static int sInputHighResLeftPanelClick(PARAMS * pMsg) {
     DWORD dwResMode = D2gfx::D2GFX::GetResolutionMode();
     if (dwResMode != 2) {
       return 0;
     }
 
     BOOL nBeltSlot = Panel::CalcBeltSlotIndex(pMsg);
-    if (!nBeltSlot && (int)(uint32_t)pMsg->uLParam.sMousePos.nMouseX <= ScreenSizeX / 2 && (int)(uint32_t)pMsg->uLParam.sMousePos.nMouseY < Inv::ScreenSizeY - 0x2f) {
+    if (!nBeltSlot && (int)(uint32_t)pMsg->lparam.sMousePos.nMouseX <= ScreenSizeX / 2 && (int)(uint32_t)pMsg->lparam.sMousePos.nMouseY < Inv::ScreenSizeY - 0x2f) {
       int nItemType;
       nItemType = Cursor::GetItemType();
       if (nItemType == 6) {
         DropCursorItemOnGround();
       }
 
-      pMsg->bHandled = 1;
+      pMsg->useresult = 1;
       Storm::SMsgBreakHandlerChain(pMsg);
       return 1;
     }
@@ -661,13 +661,13 @@ static int sInputHighResLeftPanelClick(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 0009e52b
-void __stdcall InputStatScreenMouseDown(D2UIMouseMsgStrc * pMsg) {
-    int32_t nMouseX = pMsg->uLParam.sMousePos.nMouseX;
-    int32_t nMouseY = pMsg->uLParam.sMousePos.nMouseY;
+void __stdcall InputStatScreenMouseDown(PARAMS * pMsg) {
+    int32_t nMouseX = pMsg->lparam.sMousePos.nMouseX;
+    int32_t nMouseY = pMsg->lparam.sMousePos.nMouseY;
     if (nMouseX >= Inv::gnPanelOffsetX + 0x80 && nMouseX <= Inv::gnPanelOffsetX + 0xa0 && nMouseY >= Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x5c && nMouseY <= Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x3c) {
       gbUIStatScreenMouseDown = 1;
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
@@ -679,8 +679,8 @@ void __stdcall InputStatScreenMouseDown(D2UIMouseMsgStrc * pMsg) {
           if (nMouseY > gaStatScreenButtons[nBtnIdx].nY + Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x1f6 && nMouseY < gaStatScreenButtons[nBtnIdx].nY + Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x1e0 && nMouseX > gaStatScreenButtons[nBtnIdx].nX + Inv::gnPanelOffsetX && nMouseX < gaStatScreenButtons[nBtnIdx].nX + Inv::gnPanelOffsetX + 0x28) {
             gaStatScreenButtons[nBtnIdx].bHitTest = 1;
             Cursor::UIHandleCursorMouseMove(pMsg);
-            pMsg->bHandled = 1;
-            pMsg->dwResult = 0;
+            pMsg->useresult = 1;
+            pMsg->result = 0;
             Sound::SoundPlaySound(SOUND_CURSOR_POINT_DROP, nullptr, 0, 0, 0);
             Storm::SMsgBreakHandlerChain(pMsg);
             return;
@@ -688,20 +688,20 @@ void __stdcall InputStatScreenMouseDown(D2UIMouseMsgStrc * pMsg) {
         }
       }
 
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
     if (!sInputHighResLeftPanelClick(pMsg)) {
-      pMsg->bHandled = 0;
+      pMsg->useresult = 0;
     }
 }
 
 // 1.14d mac: 0009e782
-void __stdcall InputStatScreenMouseUp(D2UIMouseMsgStrc * pMsg) {
-    int32_t nMouseX = pMsg->uLParam.sMousePos.nMouseX;
-    int32_t nMouseY = pMsg->uLParam.sMousePos.nMouseY;
+void __stdcall InputStatScreenMouseUp(PARAMS * pMsg) {
+    int32_t nMouseX = pMsg->lparam.sMousePos.nMouseX;
+    int32_t nMouseY = pMsg->lparam.sMousePos.nMouseY;
     Cursor::UIHandleCursorMouseUp(pMsg);
     gbUIStatScreenMouseDown = 0;
     if (nMouseX >= Inv::gnPanelOffsetX + 0x80 && nMouseX <= Inv::gnPanelOffsetX + 0xa0 && nMouseY >= Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x5c && nMouseY <= Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x3c) {
@@ -733,13 +733,13 @@ void __stdcall InputStatScreenMouseUp(D2UIMouseMsgStrc * pMsg) {
       }
 
       GAME::Game::ClearQueuedClicks();
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
     if (!sInputHighResLeftPanelClick(pMsg)) {
-      pMsg->bHandled = 0;
+      pMsg->useresult = 0;
     }
 }
 

@@ -17,7 +17,7 @@
 // Forward declarations
 struct ButtonImplementation;
 struct ButtonWrapper;
-struct D2UIMouseMsgStrc;
+struct PARAMS;
 #ifndef RECON_FPTD_ButtonImplementation_Draw
 #define RECON_FPTD_ButtonImplementation_Draw
 typedef void (__thiscall *ButtonImplementation_Draw)(::ButtonImplementation * pThis);
@@ -28,39 +28,39 @@ typedef int (__thiscall *ButtonImplementation_GetValue)(::ButtonImplementation *
 #endif
 #ifndef RECON_FPTD_ButtonImplementation_OnChar
 #define RECON_FPTD_ButtonImplementation_OnChar
-typedef int (__thiscall *ButtonImplementation_OnChar)(::ButtonImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__thiscall *ButtonImplementation_OnChar)(::ButtonImplementation * pThis, struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_ButtonImplementation_OnDownArrow
 #define RECON_FPTD_ButtonImplementation_OnDownArrow
-typedef int (__thiscall *ButtonImplementation_OnDownArrow)(::ButtonImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__thiscall *ButtonImplementation_OnDownArrow)(::ButtonImplementation * pThis, struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_ButtonImplementation_OnLeftArrow
 #define RECON_FPTD_ButtonImplementation_OnLeftArrow
-typedef int (__thiscall *ButtonImplementation_OnLeftArrow)(::ButtonImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__thiscall *ButtonImplementation_OnLeftArrow)(::ButtonImplementation * pThis, struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_ButtonImplementation_OnMouseDown
 #define RECON_FPTD_ButtonImplementation_OnMouseDown
-typedef int (__thiscall *ButtonImplementation_OnMouseDown)(::ButtonImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__thiscall *ButtonImplementation_OnMouseDown)(::ButtonImplementation * pThis, struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_ButtonImplementation_OnMouseMove
 #define RECON_FPTD_ButtonImplementation_OnMouseMove
-typedef int (__thiscall *ButtonImplementation_OnMouseMove)(::ButtonImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__thiscall *ButtonImplementation_OnMouseMove)(::ButtonImplementation * pThis, struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_ButtonImplementation_OnMouseUp
 #define RECON_FPTD_ButtonImplementation_OnMouseUp
-typedef int (__thiscall *ButtonImplementation_OnMouseUp)(::ButtonImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__thiscall *ButtonImplementation_OnMouseUp)(::ButtonImplementation * pThis, struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_ButtonImplementation_OnMouseWheel
 #define RECON_FPTD_ButtonImplementation_OnMouseWheel
-typedef int (__thiscall *ButtonImplementation_OnMouseWheel)(::ButtonImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__thiscall *ButtonImplementation_OnMouseWheel)(::ButtonImplementation * pThis, struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_ButtonImplementation_OnRightArrow
 #define RECON_FPTD_ButtonImplementation_OnRightArrow
-typedef int (__thiscall *ButtonImplementation_OnRightArrow)(::ButtonImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__thiscall *ButtonImplementation_OnRightArrow)(::ButtonImplementation * pThis, struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_ButtonImplementation_OnUpArrow
 #define RECON_FPTD_ButtonImplementation_OnUpArrow
-typedef int (__thiscall *ButtonImplementation_OnUpArrow)(::ButtonImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__thiscall *ButtonImplementation_OnUpArrow)(::ButtonImplementation * pThis, struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_ButtonImplementation_ScalarDeletingDestructor
 #define RECON_FPTD_ButtonImplementation_ScalarDeletingDestructor
@@ -81,15 +81,15 @@ typedef int (*fpButtonOnActivate)();
 struct ButtonImplementationVtable {
     /* 0x00 */ ::ButtonImplementation * (__thiscall *ScalarDeletingDestructor)(::ButtonImplementation *, uint32_t);
     /* 0x04 */ void (__thiscall *Draw)(::ButtonImplementation *);
-    /* 0x08 */ int (__thiscall *OnMouseWheel)(::ButtonImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x0C */ int (__thiscall *OnMouseDown)(::ButtonImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x10 */ int (__thiscall *OnMouseUp)(::ButtonImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x14 */ int (__thiscall *OnMouseMove)(::ButtonImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x18 */ int (__thiscall *OnChar)(::ButtonImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x1C */ int (__thiscall *OnUpArrow)(::ButtonImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x20 */ int (__thiscall *OnDownArrow)(::ButtonImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x24 */ int (__thiscall *OnRightArrow)(::ButtonImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x28 */ int (__thiscall *OnLeftArrow)(::ButtonImplementation *, struct D2UIMouseMsgStrc *);
+    /* 0x08 */ int (__thiscall *OnMouseWheel)(::ButtonImplementation *, struct PARAMS *);
+    /* 0x0C */ int (__thiscall *OnMouseDown)(::ButtonImplementation *, struct PARAMS *);
+    /* 0x10 */ int (__thiscall *OnMouseUp)(::ButtonImplementation *, struct PARAMS *);
+    /* 0x14 */ int (__thiscall *OnMouseMove)(::ButtonImplementation *, struct PARAMS *);
+    /* 0x18 */ int (__thiscall *OnChar)(::ButtonImplementation *, struct PARAMS *);
+    /* 0x1C */ int (__thiscall *OnUpArrow)(::ButtonImplementation *, struct PARAMS *);
+    /* 0x20 */ int (__thiscall *OnDownArrow)(::ButtonImplementation *, struct PARAMS *);
+    /* 0x24 */ int (__thiscall *OnRightArrow)(::ButtonImplementation *, struct PARAMS *);
+    /* 0x28 */ int (__thiscall *OnLeftArrow)(::ButtonImplementation *, struct PARAMS *);
     /* 0x2C */ int (__thiscall *GetValue)(::ButtonImplementation *);
     /* 0x30 */ void (__thiscall *SetAccelerator)(::ButtonImplementation *, BOOL);
 };
@@ -99,16 +99,16 @@ namespace D2Client::UI::Button::ButtonWrapper {
 
 // Function declarations
 ::ButtonWrapper * __thiscall ScalarDeletingDestructor(::ButtonWrapper * pThis, uint32_t nFlags);
-int __thiscall OnMouseWheel(::ButtonWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnMouseDown(::ButtonWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnMouseUp(::ButtonWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnMouseMove(::ButtonWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
+int __thiscall OnMouseWheel(::ButtonWrapper * pThis, struct PARAMS * pMsg);
+int __thiscall OnMouseDown(::ButtonWrapper * pThis, struct PARAMS * pMsg);
+int __thiscall OnMouseUp(::ButtonWrapper * pThis, struct PARAMS * pMsg);
+int __thiscall OnMouseMove(::ButtonWrapper * pThis, struct PARAMS * pMsg);
 void __thiscall Draw(::ButtonWrapper * pThis);
-int __thiscall OnChar(::ButtonWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnDownArrow(::ButtonWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnUpArrow(::ButtonWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnRightArrow(::ButtonWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnLeftArrow(::ButtonWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
+int __thiscall OnChar(::ButtonWrapper * pThis, struct PARAMS * pMsg);
+int __thiscall OnDownArrow(::ButtonWrapper * pThis, struct PARAMS * pMsg);
+int __thiscall OnUpArrow(::ButtonWrapper * pThis, struct PARAMS * pMsg);
+int __thiscall OnRightArrow(::ButtonWrapper * pThis, struct PARAMS * pMsg);
+int __thiscall OnLeftArrow(::ButtonWrapper * pThis, struct PARAMS * pMsg);
 int __thiscall GetValue(::ButtonWrapper * pThis);
 void __thiscall SetAccelerator(::ButtonWrapper * pThis, BOOL bEnable);
 // Module-private: no other module references these

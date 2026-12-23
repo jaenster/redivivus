@@ -1628,7 +1628,7 @@ void __stdcall SStrTokenize(char * * string, char * buffer, uint32_t bufferchars
 // @blizzard SStrHash (SSTR.CPP)
 uint32_t __stdcall SStrHash(char * string, uint8_t flags, uint32_t seed) {
     // Static local variables (originally global data)
-    static uint32_t gnHashLowTable[16] = {
+    static uint32_t s_hashtable[16] = {
     0x486e26ee,
     0xdcaa16b3,
     0xe1918eef,
@@ -1645,7 +1645,7 @@ uint32_t __stdcall SStrHash(char * string, uint8_t flags, uint32_t seed) {
     0xa39b0fa1,
     0x9797f25f,
     0xe4444563
-}; D2_STATIC_GUARD(gnHashLowTable, "Storm::Source::SSTR::SStrHash::gnHashLowTable");
+}; D2_STATIC_GUARD(s_hashtable, "Storm::Source::SSTR::SStrHash::s_hashtable");
 
     D2_CHECKS_BEGIN;
     D2_CHECK(string);
@@ -1658,7 +1658,7 @@ uint32_t __stdcall SStrHash(char * string, uint8_t flags, uint32_t seed) {
     if (flags & 1) {
       for (uint32_t nChar = (uint8_t)*string; nChar; nChar = (uint8_t)*string) {
         string++;
-        seed = seed + nAccum ^ gnHashLowTable[nChar >> 4] - gnHashLowTable[nChar & 0xf];
+        seed = seed + nAccum ^ s_hashtable[nChar >> 4] - s_hashtable[nChar & 0xf];
         nAccum = nAccum * 0x21 + nChar + 3 + seed;
       }
     } else {
@@ -1671,7 +1671,7 @@ uint32_t __stdcall SStrHash(char * string, uint8_t flags, uint32_t seed) {
           nChar = '\\';
         }
 
-        seed = seed + nAccum ^ gnHashLowTable[nChar >> 4] - gnHashLowTable[nChar & 0xf];
+        seed = seed + nAccum ^ s_hashtable[nChar >> 4] - s_hashtable[nChar & 0xf];
         nAccum = nAccum * 0x21 + nChar + 3 + seed;
       }
     }

@@ -110,7 +110,7 @@
         "UpdateOSCursorVisibilty"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "357f9315",
       "paramStorage": [
@@ -135,7 +135,7 @@
         "GetTickCount"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "b557adc5",
       "paramStorage": [
@@ -160,7 +160,7 @@
         "GetTickCount"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "8a2a3dc7",
       "paramStorage": [
@@ -638,7 +638,7 @@
         "sUIGetCursorMaxFrames"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "int32_t",
         "uint32_t"
       ],

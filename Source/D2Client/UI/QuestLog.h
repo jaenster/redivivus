@@ -17,7 +17,7 @@
 // Forward declarations
 struct D2SCmdQuestAlertStrc;
 struct D2SCmdQuestDataStrc;
-struct D2UIMouseMsgStrc;
+struct PARAMS;
 struct UNIT;
 struct DC6;
 
@@ -120,11 +120,11 @@ void __stdcall FreeQuestImagesThunk();
 int __stdcall CloseQuestLogWeird(DWORD bAdjustMouse);
 void __fastcall AcknowledgeNewQuests(int32_t nAct);
 int __fastcall ScrollCompleteCallbackClearButton(void * pUserParam, uint32_t nReason, int bDismissed);
-void __stdcall OnCloseClick(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall OnCloseClick(struct PARAMS * pMsg);
 void __fastcall HandleSpecialPacket(struct D2SCmdQuestDataStrc * pPacket);
 void __stdcall CloseAndFreeImages();
 bool __stdcall IsPointInQuestLog(int32_t nX, int32_t nY);
-void __stdcall OnQuestLogMouseDown(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall OnQuestLogMouseDown(struct PARAMS * pMsg);
 void __stdcall DrawQuestLogButton();
 void __fastcall SelectQuestByIndex(int32_t nQuestId);
 void __fastcall ClearMissileFlagCallbackMissile146(struct UNIT * pUnit);
@@ -148,13 +148,13 @@ void __stdcall GameOverWtf();
 void __stdcall DrawQuest();
 // QuestLog.cpp - Main mouse down handler for quest screen: act tabs, quest icons, buttons
 // sHitTestCloseButton returns a bool; only AL is tested after the call (004a3f9d).
-void __stdcall OnMouseDown(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall OnMouseDown(struct PARAMS * pMsg);
 void __fastcall ToggleQuestScreen(DWORD bAdjustMouse);
 void __fastcall SCmdQuestStatus(char * pBytes);
-void __stdcall OnButtonMouseUp(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall OnButtonMouseUp(struct PARAMS * pMsg);
 // Checks quest availability by index. Scans gQuestIconsPerActTable to map index to quest ID, validates quest state (not just completed, reward awaits, can complete). Returns 1 if quest is available for interaction.
 BOOL __fastcall IsQuestAvailableForInteraction(int32_t nQuestIconIndex);
-void __stdcall OnMouseUp(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall OnMouseUp(struct PARAMS * pMsg);
 void StaticInitGaQuestLogPanelRects();
 void StaticInitGQuestLog();
 #endif // D2_MODULE_D2Client

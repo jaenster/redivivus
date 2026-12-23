@@ -462,7 +462,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "635205b4",
       "paramStorage": [
@@ -1499,7 +1499,7 @@
         "FreeScrollDC6Images"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "0b8daf29",
       "paramStorage": [
@@ -1527,7 +1527,7 @@
         "UIResetInputState"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "8b6c779b",
       "paramStorage": [
@@ -2385,7 +2385,7 @@
         "HandleEscapeKey"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "c77a1deb",
       "paramStorage": [
@@ -2413,7 +2413,7 @@
         "InputTextDismiss"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "UNIT"
       ],
       "dh": "c568dea2",
@@ -2441,7 +2441,7 @@
         "InputTextDismiss"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "uint16_t",
         "uint32_t"
       ],
@@ -2468,7 +2468,7 @@
         "InputTextKeyHandler"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "6756e09d",
       "paramStorage": [

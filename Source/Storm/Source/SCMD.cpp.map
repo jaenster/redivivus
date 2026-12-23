@@ -131,7 +131,7 @@
       ],
       "usedTypes": [
         "CMDERROR",
-        "pfnSCmdErrorCallback",
+        "SCMDERRORCALLBACK",
         "uint32_t"
       ],
       "dh": "8cef338e",
@@ -170,8 +170,8 @@
       "usedTypes": [
         "CMDDEF *",
         "PROCESSING",
-        "pfnSCmdErrorCallback",
-        "pfnSCmdUnknownArgCallback"
+        "SCMDERRORCALLBACK",
+        "SCMDEXTRACALLBACK"
       ],
       "dh": "c05abf50",
       "paramStorage": [
@@ -634,7 +634,7 @@
       "usedTypes": [
         "CMDDEF",
         "PROCESSING",
-        "pfnSCmdErrorCallback",
+        "SCMDERRORCALLBACK",
         "uint32_t"
       ],
       "dh": "40256ae4",
@@ -675,8 +675,8 @@
       "usedTypes": [
         "CMDDEF *",
         "PROCESSING",
-        "pfnSCmdErrorCallback",
-        "pfnSCmdUnknownArgCallback"
+        "SCMDERRORCALLBACK",
+        "SCMDEXTRACALLBACK"
       ],
       "dh": "50a466be",
       "paramStorage": [
@@ -863,8 +863,8 @@
         "CMDDEF *",
         "PROCESSING",
         "char *",
-        "pfnSCmdErrorCallback",
-        "pfnSCmdUnknownArgCallback",
+        "SCMDERRORCALLBACK",
+        "SCMDEXTRACALLBACK",
         "uint32_t"
       ],
       "dh": "b110fa79",
@@ -935,8 +935,8 @@
       "usedTypes": [
         "CMDDEF",
         "PROCESSING",
-        "pfnSCmdErrorCallback",
-        "pfnSCmdUnknownArgCallback"
+        "SCMDERRORCALLBACK",
+        "SCMDEXTRACALLBACK"
       ],
       "dh": "fab7a255",
       "paramStorage": [
@@ -973,8 +973,8 @@
         "SCmdProcessCommandLine"
       ],
       "usedTypes": [
-        "pfnSCmdErrorCallback",
-        "pfnSCmdUnknownArgCallback"
+        "SCMDERRORCALLBACK",
+        "SCMDEXTRACALLBACK"
       ],
       "dh": "50c79cba",
       "paramStorage": [

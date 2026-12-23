@@ -123,7 +123,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "UNIT",
         "int32_t",
         "uint32_t"
@@ -151,7 +151,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "56cd56eb",
       "paramStorage": [
@@ -280,7 +280,7 @@
         "D2GSSendIntIntIntInt"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "UNIT"
       ],
       "dh": "5cddf188",
@@ -442,7 +442,7 @@
         "HandleInventoryLeftClick"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "uint32_t"
       ],
       "dh": "8e0698b3",

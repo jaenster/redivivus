@@ -47,7 +47,7 @@ typedef BOOL (__stdcall *OnPress)(D2ControlMsg * pControlMsg);
 #endif
 #ifndef RECON_FPTD_fpD2WinScrollbarOnChange
 #define RECON_FPTD_fpD2WinScrollbarOnChange
-typedef void (__stdcall *fpD2WinScrollbarOnChange)(D2UIMouseMsgStrc * pUnderMouse);
+typedef void (__stdcall *fpD2WinScrollbarOnChange)(PARAMS * pUnderMouse);
 #endif
 #ifndef RECON_FPTD_Draw
 #define RECON_FPTD_Draw

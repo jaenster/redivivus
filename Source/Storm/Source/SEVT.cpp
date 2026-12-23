@@ -16,7 +16,7 @@ static_assert(sizeof(void*) != 4 || sizeof(StormBreakCmdStrc) == 0xc, "SMemAlloc
 
 #ifndef RECON_FPTD_pfnSEvtHandler
 #define RECON_FPTD_pfnSEvtHandler
-typedef void (__stdcall *pfnSEvtHandler)(void * pData);
+typedef void (__stdcall *SEVTHANDLER)(void * pData);
 #endif
 
 static char gszTypeNameBREAKCMD[16] = {
@@ -306,7 +306,7 @@ static inline uint32_t SEVT_ComputeNewTableSize(uint32_t nCurrent) {
 
 // Registers an event handler: allocates a handler node keyed by id and links it into the handler table for (type, subtype); handler must be non-NULL and flags zero. SEvtDispatch matches its key argument against the stored key.
 // Storm export SEvtRegisterHandler (export name list and Mac PPC 1.10b traceback).
-int __stdcall SEvtRegisterHandler(uint32_t type, uintptr_t subtype, uint32_t id, int flags, pfnSEvtHandler handler) {
+int __stdcall SEvtRegisterHandler(uint32_t type, uintptr_t subtype, uint32_t id, int flags, SEVTHANDLER handler) {
     // codegen-chosen: the check mask kept live to the return, seeded from the handler through a 64-bit test
     int nValid = (int64_t)(uintptr_t)handler ? -1 : 0;
     nValid &= !flags ? -1 : 0;
@@ -402,7 +402,7 @@ int __stdcall SEvtRegisterHandler(uint32_t type, uintptr_t subtype, uint32_t id,
 // @rename-basis Behaviour plus argument count, both confirmed against the PPC. Four arguments here, and .SEvtUnregisterHandler reads exactly r3..r6. It finds the (eventId, subId) event, indexes its HANDLER table by id and unlinks the handler nodes whose node[0] equals id and whose node[2] - the callback stored by SEvtRegisterHandler - equals handler, decrementing the per-event handler count at pEvent[3]+8. The event record itself survives. SEvtUnregisterType 00426810 takes only two arguments (and .SEvtUnregisterType reads only r3, r4), frees every handler table and deletes the event record.
 // @former-name SEVT_RemoveEventCallback (invented)
 // @note Ghidra types node[0]/node[2]/node[3] through a bogus FILE* (_ptr/_base/_flag); the record is {key, priority, handler, next}.
-BOOL __stdcall SEvtUnregisterHandler(uint32_t type, uintptr_t subtype, uint32_t id, pfnSEvtHandler handler) {
+BOOL __stdcall SEvtUnregisterHandler(uint32_t type, uintptr_t subtype, uint32_t id, SEVTHANDLER handler) {
     BOOL bSuccess = FALSE;
     EnterCriticalSection(&s_critsect);
     do {
@@ -931,12 +931,12 @@ static D2_FORCEINLINE BREAKCMD* SEVT_DeleteBreakCmdInline(BREAKCMD* pBreakCmd) {
 // @former-name SEVT_DispatchWindowMessage (invented. Its caller WND_DispatchWindowMessage 00420b00 is the Windows-message layer; this is not.)
 BOOL __stdcall SEvtDispatch(uint32_t type, uintptr_t subtype, uint32_t id, void * data) {
     // Static local variables (originally global data)
-    static LONG nDispatchesInProgress; D2_STATIC_GUARD_BSS(nDispatchesInProgress, "Storm::Source::SEVT::SEvtDispatch::nDispatchesInProgress");
+    static LONG s_dispatchesinprogress; D2_STATIC_GUARD_BSS(s_dispatchesinprogress, "Storm::Source::SEVT::SEvtDispatch::s_dispatchesinprogress");
 
     BREAKCMD* pBreakCmd;
     TYPEHASHENTRY* pEventEntry;
-    pfnSEvtHandler pfnHandler;
-    /* LONG * lpAddend for InterlockedIncrement */ InterlockedIncrement(&nDispatchesInProgress);
+    SEVTHANDLER pfnHandler;
+    /* LONG * lpAddend for InterlockedIncrement */ InterlockedIncrement(&s_dispatchesinprogress);
     IDHASHENTRY* pHandlerNode;
     pHandlerNode = 0;
     BOOL bResult;
@@ -979,7 +979,7 @@ BOOL __stdcall SEvtDispatch(uint32_t type, uintptr_t subtype, uint32_t id, void 
             }
           }
 
-          if (nDispatchesInProgress == 1) {
+          if (s_dispatchesinprogress == 1) {
             s_modified = 0;
           }
         }
@@ -1004,7 +1004,7 @@ BOOL __stdcall SEvtDispatch(uint32_t type, uintptr_t subtype, uint32_t id, void 
       }
     } while (pHandlerNode);
 
-    /* LONG * lpAddend for InterlockedDecrement */ InterlockedDecrement(&nDispatchesInProgress);
+    /* LONG * lpAddend for InterlockedDecrement */ InterlockedDecrement(&s_dispatchesinprogress);
     if (SEVT_LinkNext(&s_breakcmdlist.head)) {
       BREAKCMD* nNode;
       /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&s_critsect);

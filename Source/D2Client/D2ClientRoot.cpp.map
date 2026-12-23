@@ -1375,7 +1375,7 @@
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "3c69037e",
       "paramStorage": [
@@ -1768,7 +1768,7 @@
         "HandleInventoryMouseMove"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "53e64966",
       "paramStorage": [

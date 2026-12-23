@@ -988,7 +988,7 @@ static inline void ShowPartyButtonPressed(D2UiPartyStrc * pUiParty, int32_t nBut
 }
 
 // 1.14d mac: 000d4d9b
-void __stdcall InputPartyScreenLeftClick(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputPartyScreenLeftClick(PARAMS * pMsg) {
     int nMouseX = Cursor::GetMouseX();
     D2RosterStrc* pRosterIter = GAME::Roster::GetNextRosterPlayer(nullptr);
     pRosterIter = GAME::Roster::GetNextRosterPlayer(pRosterIter);
@@ -998,8 +998,8 @@ void __stdcall InputPartyScreenLeftClick(D2UIMouseMsgStrc * pMsg) {
     int nCursorY = Cursor::GetMouseY();
     if (nCursorX >= Inv::gnPanelOffsetX + 0x116 && nCursorX <= Inv::gnPanelOffsetX + 0x136 && nCursorY >= 0x185 - Inv::gnPanelOffsetY && nCursorY <= 0x1a5 - Inv::gnPanelOffsetY) {
       gpPartyAcceptButton = 1;
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
@@ -1015,8 +1015,8 @@ void __stdcall InputPartyScreenLeftClick(D2UIMouseMsgStrc * pMsg) {
               nCursorY = Cursor::GetMouseY();
               if (nCursorX >= Inv::gnPanelOffsetX + nButtonX && nCursorX <= Inv::gnPanelOffsetX + nButtonX + 0x14 && nCursorY >= nButtonY - Inv::gnPanelOffsetY - 0x14 && nCursorY <= nButtonY - Inv::gnPanelOffsetY) {
                 if (pRow->pPartyButtons[i].nButtonType == 1 && (int)GAME::Roster::GetRosterLevel(GAME::Roster::GetNextRosterPlayer(nullptr)) < 9) {
-                  pMsg->bHandled = 1;
-                  pMsg->dwResult = 0;
+                  pMsg->useresult = 1;
+                  pMsg->result = 0;
                   Storm::SMsgBreakHandlerChain(pMsg);
                   return;
                 }
@@ -1036,8 +1036,8 @@ void __stdcall InputPartyScreenLeftClick(D2UIMouseMsgStrc * pMsg) {
                 pRow->pPartyButtons[i].nIndexDC6 = nIndexDC6 + 1;
                 pRow->pPartyButtons[i].bIsPressed = 1;
                 gpWaypointButtonHover = 1;
-                pMsg->bHandled = 1;
-                pMsg->dwResult = 0;
+                pMsg->useresult = 1;
+                pMsg->result = 0;
                 Storm::SMsgBreakHandlerChain(pMsg);
                 return;
               }
@@ -1051,8 +1051,8 @@ void __stdcall InputPartyScreenLeftClick(D2UIMouseMsgStrc * pMsg) {
 
                 pRow->pPartyButtons[i].bIsPressed = 1;
                 gpWaypointButtonHover = 1;
-                pMsg->bHandled = 1;
-                pMsg->dwResult = 0;
+                pMsg->useresult = 1;
+                pMsg->result = 0;
                 Storm::SMsgBreakHandlerChain(pMsg);
                 return;
               }
@@ -1066,17 +1066,17 @@ void __stdcall InputPartyScreenLeftClick(D2UIMouseMsgStrc * pMsg) {
         } while (pRow);
       }
 
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
 
-    pMsg->bHandled = 0;
+    pMsg->useresult = 0;
 }
 
 // 1.14d mac: 000d4f4c
-void __stdcall InputPartyScreenMouseUp(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputPartyScreenMouseUp(PARAMS * pMsg) {
     int nMouseX = Cursor::GetMouseX();
     D2RosterStrc* pRosterPlayer = GAME::Roster::GetNextRosterPlayer(nullptr);
     D2UiPartyStrc* pUiParty = Party::pUiParty;
@@ -1088,8 +1088,8 @@ void __stdcall InputPartyScreenMouseUp(D2UIMouseMsgStrc * pMsg) {
       if (nMouseX >= Inv::gnPanelOffsetX + 0x116 && nMouseX <= Inv::gnPanelOffsetX + 0x136 && nMouseY >= 0x185 - Inv::gnPanelOffsetY && nMouseY <= 0x1a5 - Inv::gnPanelOffsetY) {
         ui::SetUIFlag(UI_PARTYSCREEN, UI_RESET, 0);
         GAME::Game::ClearQueuedClicks();
-        pMsg->bHandled = 1;
-        pMsg->dwResult = 0;
+        pMsg->useresult = 1;
+        pMsg->result = 0;
         Storm::SMsgBreakHandlerChain(pMsg);
         return;
       }
@@ -1113,7 +1113,7 @@ void __stdcall InputPartyScreenMouseUp(D2UIMouseMsgStrc * pMsg) {
                 nMouseY = Cursor::GetMouseY();
                 if (nMouseX >= Inv::gnPanelOffsetX + nButtonX && nMouseX <= Inv::gnPanelOffsetX + nButtonX + 0x14 && nMouseY >= nButtonY - Inv::gnPanelOffsetY - 0x14 && nMouseY <= nButtonY - Inv::gnPanelOffsetY) {
                   if (pButtonField->nButtonType == 1 && (int)GAME::Roster::GetRosterLevel(GAME::Roster::GetNextRosterPlayer(nullptr)) < 9) {
-                    pMsg->bHandled = 1;
+                    pMsg->useresult = 1;
                     goto reply;
                   }
 
@@ -1165,14 +1165,14 @@ void __stdcall InputPartyScreenMouseUp(D2UIMouseMsgStrc * pMsg) {
 
     consume:
       GAME::Game::ClearQueuedClicks();
-      pMsg->bHandled = 1;
+      pMsg->useresult = 1;
     reply:
-      pMsg->dwResult = 0;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
 
-    pMsg->bHandled = 0;
+    pMsg->useresult = 0;
 }
 
 // 1.14d mac: 000d53cc

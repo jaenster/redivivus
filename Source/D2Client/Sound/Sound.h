@@ -17,7 +17,7 @@
 // Forward declarations
 struct D2EscMenuItemStrc;
 struct FILEREC;
-struct D2UIMouseMsgStrc;
+struct PARAMS;
 struct UNIT;
 struct IDirectSoundBuffer;
 typedef uint32_t ESOUND;
@@ -245,10 +245,10 @@ namespace D2Client::Sound {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 BOOL __stdcall IsDirectSoundAvailableFor3DSoundItem();
-void __fastcall ToggleSoundMixerBinaryFor3DSoundItem(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
+void __fastcall ToggleSoundMixerBinaryFor3DSoundItem(struct D2EscMenuItemStrc * pItem, struct PARAMS * pMsg);
 int32_t __fastcall ToggleSoundMixerBinary();
 BOOL __stdcall IsEaxAvailableForEaxItem();
-void __fastcall CycleSoundMixerModeForEaxItem(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
+void __fastcall CycleSoundMixerModeForEaxItem(struct D2EscMenuItemStrc * pItem, struct PARAMS * pMsg);
 int32_t __fastcall CycleSoundMixerMode();
 BOOL __fastcall FileExists(char * szFileName);
 float __stdcall CalcAngle1(float fFirst, float fSecond);

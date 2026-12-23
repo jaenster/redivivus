@@ -121,7 +121,7 @@ int __fastcall GetAbsoluteValue(int nValue) {
 }
 
 // 1.14d mac: 000d2dda
-void __stdcall PfHandlerCallbackCloseActivePanels(D2UIMouseMsgStrc * pMsg) {
+void __stdcall PfHandlerCallbackCloseActivePanels(PARAMS * pMsg) {
     ui::CloseActivePanels(1, 0);
 }
 

@@ -2637,9 +2637,9 @@ static int sDrawTextBoxWithBorderCheck(D2TextBoxStrc * pTextBox, int * pnPositio
 }
 
 // 1.14d mac: 000ef38e
-void __stdcall OnClickCloseNpcDialog(D2UIMouseMsgStrc * pMsg) {
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+void __stdcall OnClickCloseNpcDialog(PARAMS * pMsg) {
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
@@ -6020,24 +6020,24 @@ void __stdcall FreeScrollDC6Images() {
     gpQuestScrollImageBg = 0;
 }
 
-void __stdcall OnEscCloseQuestScroll(D2UIMouseMsgStrc * pMsg) {
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+void __stdcall OnEscCloseQuestScroll(PARAMS * pMsg) {
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
     ui::SetUIFlag(UI_QUESTSCROLL, UI_TOGGLE, 0);
     FreeScrollDC6Images();
 }
 
 // 1.14d mac: 000f2ec9
-void __stdcall OnClickCloseQuestScroll(D2UIMouseMsgStrc * pMsg) {
-    if (!((int)((uint32_t)pMsg->uLParam.nLParam >> 16) < Inv::ScreenSizeY - 0x30 && (int)(uint16_t)pMsg->uLParam.nLParam < ui::ScreenSizeX / 2)) {
+void __stdcall OnClickCloseQuestScroll(PARAMS * pMsg) {
+    if (!((int)((uint32_t)pMsg->lparam.nLParam >> 16) < Inv::ScreenSizeY - 0x30 && (int)(uint16_t)pMsg->lparam.nLParam < ui::ScreenSizeX / 2)) {
       return;
     }
 
     ui::SetUIFlag(UI_QUESTSCROLL, UI_TOGGLE, 0);
     FreeScrollDC6Images();
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
     GAME::Game::UIResetInputState();
 }
@@ -6964,12 +6964,12 @@ int __stdcall HandleEscapeKeyThunk() {
 }
 
 // 1.14d mac: 000ef40d
-void __stdcall InputTextDismiss(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputTextDismiss(PARAMS * pMsg) {
     sgTextState.bTextScrollBoxVisible = 0;
     DWORD dwTickCount = GetTickCount();
     if (dwTickCount - sgTextState.bTextNpcMenuActive < 100) {
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
       sgTextState.pTextDismissCallback = 0;
       return;
@@ -6980,13 +6980,13 @@ void __stdcall InputTextDismiss(D2UIMouseMsgStrc * pMsg) {
       return;
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 000ef719
-void __stdcall InputTextClickHandler(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputTextClickHandler(PARAMS * pMsg) {
     ::UNIT* pNpcUnit;
     sgTextState.pTextDismissCallback = 1;
     ::UNIT* pSelectedUnit = GAME::Select::GetSelectedUnit();
@@ -7011,8 +7011,8 @@ void __stdcall InputTextClickHandler(D2UIMouseMsgStrc * pMsg) {
           return;
         }
 
-        pMsg->bHandled = 1;
-        pMsg->dwResult = 0;
+        pMsg->useresult = 1;
+        pMsg->result = 0;
         Storm::SMsgBreakHandlerChain(pMsg);
         return;
       }
@@ -7022,12 +7022,12 @@ void __stdcall InputTextClickHandler(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000ef3bc
-void __stdcall InputTextKeyHandler(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputTextKeyHandler(PARAMS * pMsg) {
     uint32_t bIsBound = CmdTbl::IsCommandBound(7, 1);
     if (bIsBound) {
       uint16_t wBoundKey;
       wBoundKey = CmdTbl::GetKeyForCommand(7, 1);
-      if (wBoundKey != 0xffff && wBoundKey <= 0xdf && pMsg->nWParam == (uint32_t)wBoundKey) {
+      if (wBoundKey != 0xffff && wBoundKey <= 0xdf && pMsg->wparam == (uint32_t)wBoundKey) {
         return;
       }
     }
@@ -7036,8 +7036,8 @@ void __stdcall InputTextKeyHandler(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000ef3a8
-void __stdcall InputTextKeyFilter(D2UIMouseMsgStrc * pMsg) {
-    if (pMsg->nWParam == 0x73) {
+void __stdcall InputTextKeyFilter(PARAMS * pMsg) {
+    if (pMsg->wparam == 0x73) {
       return;
     }
 

@@ -18,7 +18,7 @@
 struct D2InventoryStrc;
 struct D2ItemsTxt;
 struct D2SkillStrc;
-struct D2UIMouseMsgStrc;
+struct PARAMS;
 struct D2UiPartyStrc;
 struct UNIT;
 typedef uint32_t eD2BodyLocDWORD;
@@ -116,17 +116,17 @@ void __stdcall ClearBeltSlotHover();
 // Stores nState in gnBeltPanelState; halts (panel.cpp line 2823) when nState is negative.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 void __fastcall SetBeltPanelState(int nState);
-BOOL __fastcall CalcBeltSlotIndex(struct D2UIMouseMsgStrc * pMsg);
+BOOL __fastcall CalcBeltSlotIndex(struct PARAMS * pMsg);
 void __stdcall SetBottomPanelGlobals1();
 void __stdcall SetBottomPanelGlobals2();
 void __stdcall DrawGoldAmount();
 // Renders bottom UI panel - belt slots, expanded rows animation, item highlights, hotkey text
 void __stdcall DrawBottomPanel();
 void __stdcall DrawBordersAndOrbsAndFillers();
-void __stdcall InputPanelLeftClickDown(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputPanelLeftClickUp(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall UpdatePanelFromMode(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputPanelRightClick(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputPanelLeftClickDown(struct PARAMS * pMsg);
+void __stdcall InputPanelLeftClickUp(struct PARAMS * pMsg);
+void __stdcall UpdatePanelFromMode(struct PARAMS * pMsg);
+void __stdcall InputPanelRightClick(struct PARAMS * pMsg);
 struct D2UiPartyStrc * __fastcall FindUiParty(int32_t nRosterGUID);
 #endif // D2_MODULE_D2Client
 // 12 internal functions (defined in .cpp)

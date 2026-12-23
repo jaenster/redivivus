@@ -421,7 +421,7 @@ static void sHandleButtonClick(int32_t nButtonId) {
     }
 }
 
-void __stdcall InputMiniPanelMouseUp(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputMiniPanelMouseUp(PARAMS * pMsg) {
     uint32_t bBeltHover;
     int32_t nMouseX;
     int nButtonFrame;
@@ -453,8 +453,8 @@ void __stdcall InputMiniPanelMouseUp(D2UIMouseMsgStrc * pMsg) {
     if (!gnMiniPanelMouseOverButton) {
       uint32_t nButtonId;
       pPlayer = UNIT::Player::GetPlayerUnitUI();
-      nMouseX = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
-      nMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
+      nMouseX = (int32_t)pMsg->lparam.sMousePos.nMouseX;
+      nMouseY = (int32_t)pMsg->lparam.sMousePos.nMouseY;
       nCenterX = 0;
       for (nButtonFrame = 0; nButtonFrame < nButtonCount; nButtonFrame++) {
         gnMiniPanelButtonState[nButtonFrame] = 0;
@@ -488,20 +488,20 @@ void __stdcall InputMiniPanelMouseUp(D2UIMouseMsgStrc * pMsg) {
 
         GAME::Game::UIResetInputState();
         GAME::Game::ClearQueuedClicks();
-        pMsg->bHandled = 1;
-        pMsg->dwResult = 0;
+        pMsg->useresult = 1;
+        pMsg->result = 0;
         Storm::SMsgBreakHandlerChain(pMsg);
         return;
       }
 
-      pMsg->bHandled = 0;
+      pMsg->useresult = 0;
     }
 
     gnMiniPanelClickedButton = 0;
 }
 
 // 1.14d mac: 000db8d4
-void __stdcall InputMiniPanelMouseDown(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputMiniPanelMouseDown(PARAMS * pMsg) {
     BOOL bEscMenuOpen;
     eD2GSGameType eGameType;
     int nButtonCount;
@@ -533,9 +533,9 @@ void __stdcall InputMiniPanelMouseDown(D2UIMouseMsgStrc * pMsg) {
     }
 
     int32_t nMouseY;
-    nMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
+    nMouseY = (int32_t)pMsg->lparam.sMousePos.nMouseY;
     int32_t nMouseX;
-    nMouseX = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
+    nMouseX = (int32_t)pMsg->lparam.sMousePos.nMouseX;
     int nOffsetX;
     nOffsetX = 0;
     uint32_t bBeltHover;
@@ -602,8 +602,8 @@ void __stdcall InputMiniPanelMouseDown(D2UIMouseMsgStrc * pMsg) {
     consume_click:
     Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
     gnMiniPanelHoverState = 1;
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 

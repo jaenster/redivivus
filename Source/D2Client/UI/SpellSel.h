@@ -17,7 +17,7 @@
 // Forward declarations
 struct D2SkillStrc;
 struct D2SkillsTxt;
-struct D2UIMouseMsgStrc;
+struct PARAMS;
 struct UNIT;
 struct DC6;
 typedef uint32_t GLOBALPALLETE;
@@ -70,7 +70,7 @@ int __fastcall FindChargedSkill1(struct UNIT * pUnit, int32_t nTargetSkillId);
 int __fastcall FindChargedSkill2(struct UNIT * pUnit, int32_t nTargetSkillId);
 int __fastcall FindChargedSkill3(struct UNIT * pUnit, int32_t nTargetSkillId);
 int __fastcall FindChargedSkill4(struct UNIT * pUnit, int32_t nTargetSkillId);
-void __stdcall InputSpellSelectClick(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputSpellSelectClick(struct PARAMS * pMsg);
 void __stdcall ClearChargedSkillBindings();
 void __fastcall HandleSkillSelection(int32_t nSlotIndex);
 void __fastcall ActivateSkillSlot(int32_t nSlot);
@@ -96,8 +96,8 @@ void __stdcall DrawTabHighlight(int32_t nCurrentTab);
 void __stdcall SkilltreeDrawBackground();
 void __stdcall SkilltreeDrawSkillTree();
 int IsSpellSelThrottleElapsed();
-void __stdcall InputSkillTreeLeftClick(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall ClickOnScreenSkillWindow(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputSkillTreeLeftClick(struct PARAMS * pMsg);
+void __stdcall ClickOnScreenSkillWindow(struct PARAMS * pMsg);
 void __stdcall SkilltreeFreeResources();
 void __stdcall DrawSkillSkillsWithAvailableSkills();
 void __stdcall SkilltreeDrawAllSkillNodes();

@@ -658,7 +658,7 @@ int __fastcall FindChargedSkill4(::UNIT * pUnit, int32_t nTargetSkillId) {
 }
 
 // 1.14d mac: 000ede0a
-void __stdcall InputSpellSelectClick(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputSpellSelectClick(PARAMS * pMsg) {
     if (!UNIT::Player::GetPlayerUnitUI()) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3ba);
       exit(-1);
@@ -680,8 +680,8 @@ void __stdcall InputSpellSelectClick(D2UIMouseMsgStrc * pMsg) {
               ui::SetUIFlag(UI_SKILLSELECT, UI_RESET, 0);
             }
 
-            pMsg->dwResult = 0;
-            pMsg->bHandled = 1;
+            pMsg->result = 0;
+            pMsg->useresult = 1;
             Storm::SMsgBreakHandlerChain(pMsg);
             return;
           }
@@ -699,8 +699,8 @@ void __stdcall InputSpellSelectClick(D2UIMouseMsgStrc * pMsg) {
       ui::SetUIFlag(UI_SKILLSELECT, UI_RESET, 0);
     }
 
-    pMsg->dwResult = 0;
-    pMsg->bHandled = 1;
+    pMsg->result = 0;
+    pMsg->useresult = 1;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
@@ -1569,9 +1569,9 @@ int IsSpellSelThrottleElapsed() {
 }
 
 // 1.14d mac: 000eb514
-void __stdcall InputSkillTreeLeftClick(D2UIMouseMsgStrc * pMsg) {
-    int nClickX = pMsg->uLParam.sMousePos.nMouseX;
-    int nClickY = pMsg->uLParam.sMousePos.nMouseY;
+void __stdcall InputSkillTreeLeftClick(PARAMS * pMsg) {
+    int nClickX = pMsg->lparam.sMousePos.nMouseX;
+    int nClickY = pMsg->lparam.sMousePos.nMouseY;
     if (Panel::CalcBeltSlotIndex(pMsg)) {
       return;
     }
@@ -1588,8 +1588,8 @@ void __stdcall InputSkillTreeLeftClick(D2UIMouseMsgStrc * pMsg) {
 
     if (!gnSpellSelSkillTreeClickY) {
       GAME::Game::ClearQueuedClicks();
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
@@ -1620,13 +1620,13 @@ void __stdcall InputSkillTreeLeftClick(D2UIMouseMsgStrc * pMsg) {
             }
           }
 
-          pMsg->bHandled = 1;
-          pMsg->dwResult = 0;
+          pMsg->useresult = 1;
+          pMsg->result = 0;
           Storm::SMsgBreakHandlerChain(pMsg);
         }
 
-        pMsg->bHandled = 1;
-        pMsg->dwResult = 0;
+        pMsg->useresult = 1;
+        pMsg->result = 0;
         Storm::SMsgBreakHandlerChain(pMsg);
       }
     }
@@ -1648,8 +1648,8 @@ void __stdcall InputSkillTreeLeftClick(D2UIMouseMsgStrc * pMsg) {
         }
       }
 
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
     }
 
@@ -1699,32 +1699,32 @@ void __stdcall InputSkillTreeLeftClick(D2UIMouseMsgStrc * pMsg) {
           gaSpellSelSkillTreeState[i] = 1;
           gbSpellSelSkillTreeNodeHovered[i] = 3;
           Cursor::UIHandleCursorMouseMove(pMsg);
-          pMsg->bHandled = 1;
-          pMsg->dwResult = 0;
+          pMsg->useresult = 1;
+          pMsg->result = 0;
           Sound::SoundPlaySound(SOUND_CURSOR_POINT_DROP, nullptr, 0, 0, 0);
           Storm::SMsgBreakHandlerChain(pMsg);
           return;
         }
 
-        pMsg->bHandled = 1;
-        pMsg->dwResult = 0;
+        pMsg->useresult = 1;
+        pMsg->result = 0;
         Storm::SMsgBreakHandlerChain(pMsg);
         return;
       }
 
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
 
-    pMsg->bHandled = 0;
+    pMsg->useresult = 0;
 }
 
 // 1.14d mac: 000ebc27
-void __stdcall ClickOnScreenSkillWindow(D2UIMouseMsgStrc * pMsg) {
-    const int nClickX = pMsg->uLParam.sMousePos.nMouseX;
-    const int nClickY = pMsg->uLParam.sMousePos.nMouseY;
+void __stdcall ClickOnScreenSkillWindow(PARAMS * pMsg) {
+    const int nClickX = pMsg->lparam.sMousePos.nMouseX;
+    const int nClickY = pMsg->lparam.sMousePos.nMouseY;
     ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     if (!pUnit) {
       return;
@@ -1738,8 +1738,8 @@ void __stdcall ClickOnScreenSkillWindow(D2UIMouseMsgStrc * pMsg) {
 
     if (!gnSpellSelSkillTreeClickY) {
       GAME::Game::ClearQueuedClicks();
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
@@ -1760,8 +1760,8 @@ void __stdcall ClickOnScreenSkillWindow(D2UIMouseMsgStrc * pMsg) {
         }
       }
 
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
@@ -1815,8 +1815,8 @@ void __stdcall ClickOnScreenSkillWindow(D2UIMouseMsgStrc * pMsg) {
               release_pressed_node:
                 gaSpellSelSkillTreeState[skillIdOfClass] = 0;
                 gbSpellSelSkillTreeNodeHovered[skillIdOfClass] = 0;
-                pMsg->bHandled = 1;
-                pMsg->dwResult = 0;
+                pMsg->useresult = 1;
+                pMsg->result = 0;
                 Storm::SMsgBreakHandlerChain(pMsg);
                 return;
               }
@@ -1831,13 +1831,13 @@ void __stdcall ClickOnScreenSkillWindow(D2UIMouseMsgStrc * pMsg) {
       }
 
       GAME::Game::ClearQueuedClicks();
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
 
-    pMsg->bHandled = 0;
+    pMsg->useresult = 0;
 }
 
 // 1.14d mac: 000ebff2

@@ -28,7 +28,7 @@ extern "C" void* __dso_handle;
 
 #define SEVT_FILE "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../../../StormMac/Storm Mac/SOURCE/SEVT.CPP"
 
-typedef void (*pfnSEvtHandler)(void* pData);
+typedef void (*SEVTHANDLER)(void* pData);
 
 // ---- the event tables ----
 
@@ -36,7 +36,7 @@ typedef void (*pfnSEvtHandler)(void* pData);
 struct SEvtHandler {
     uint32_t dwKey;
     uint32_t nPriority;
-    pfnSEvtHandler pfnHandler;
+    SEVTHANDLER pfnHandler;
     SEvtHandler* pNext;
 };
 
@@ -227,7 +227,7 @@ BOOL SEvtDispatch(uint32_t type, uint32_t subtype, uint32_t id, void* data) {
             break;
         }
         nLastPriority = pHandler->nPriority;
-        pfnSEvtHandler pfnHandler = pHandler->pfnHandler;
+        SEVTHANDLER pfnHandler = pHandler->pfnHandler;
         do {
             pHandler = pHandler->pNext;
             pNextHandler = NULL;
@@ -348,7 +348,7 @@ BOOL SEvtPushState(uint32_t type, uint32_t subtype) {
 // The first handler registered for a type makes the type; the tables double when half full.
 // A handler goes at the head of its key's chain with the next registration order.
 BOOL SEvtRegisterHandler(uint32_t type, uint32_t subtype, uint32_t id, int flags,
-                         pfnSEvtHandler handler) {
+                         SEVTHANDLER handler) {
     if (flags != 0 || handler == NULL) {
         SErrSetLastError(0x57);
         return 0;
@@ -444,7 +444,7 @@ BOOL SEvtRegisterHandler(uint32_t type, uint32_t subtype, uint32_t id, int flags
 
 // 1.14d mac: 00011c21
 // Removes the handlers of a key: all of them, or only the one with the given callback.
-BOOL SEvtUnregisterHandler(uint32_t type, uint32_t subtype, uint32_t id, pfnSEvtHandler handler) {
+BOOL SEvtUnregisterHandler(uint32_t type, uint32_t subtype, uint32_t id, SEVTHANDLER handler) {
     pthread_mutex_lock(&s_tEventMutex);
     BOOL bResult = 0;
     SEvtType* pType = SEVT_FindType(type, subtype);

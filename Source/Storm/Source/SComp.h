@@ -74,7 +74,7 @@ struct D2ScompArenaStrc {
 
 #endif // D2_MODULE_Storm
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Storm)
-struct PKWARE_STREAM {
+struct PKWAREINFO {
     /* 0x00 */ void * pOutBuf; // destination base; write callback writes at pOutBuf+nOutPos
     /* 0x04 */ uint32_t nOutPos; // bytes written so far; returned to caller via *pdwOutLength
     /* 0x08 */ uint32_t nOutLen; // destination capacity, seeded from *pdwOutLength
@@ -173,9 +173,9 @@ void __thiscall BitStreamWriteBits(struct D2BitStreamWriterStrc * pBitStream, in
 void __fastcall BitStreamFlush(struct D2BitStreamWriterStrc * pBitStream);
 void __thiscall BitStreamWriteLiteralByte(struct D2CompressEncoderStrc * pHuffState, struct D2BitStreamWriterStrc * pBitStream, int32_t nSymbol);
 // @blizzard PkwareBufferRead (SCOMP.CPP)
-uint32_t PkwareBufferRead(void * buffer, uint32_t * size, struct PKWARE_STREAM * param);
+uint32_t PkwareBufferRead(void * buffer, uint32_t * size, struct PKWAREINFO * param);
 // @blizzard PkwareBufferWrite (SCOMP.CPP)
-void PkwareBufferWrite(void * buffer, uint32_t * size, struct PKWARE_STREAM * param);
+void PkwareBufferWrite(void * buffer, uint32_t * size, struct PKWAREINFO * param);
 // @sourcefile .\SOURCE\SCOMP.CPP
 // @blizzard PkwareCompress (SCOMP.CPP)
 void __fastcall PkwareCompress(void * dest, uint32_t * destsize, void * source, uint32_t sourcesize, int * hint, uint32_t optimization);

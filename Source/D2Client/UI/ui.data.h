@@ -17,9 +17,9 @@
 // Forward declarations
 struct D2ConfigControlDescStrc;
 struct D2UIFlagInitStrc;
-struct D2UIMouseMsgStrc;
+struct PARAMS;
 struct DC6;
-typedef void (__stdcall *fnD2InitUIFlagFunction)(D2UIMouseMsgStrc * pMouseMsg);
+typedef void (__stdcall *fnD2InitUIFlagFunction)(PARAMS * pMouseMsg);
 
 extern D2UIFlagInitStrc g_UIFlagInitDrawUnknown[2];
 extern D2UIFlagInitStrc gsUIDrawFlagInit0[5];

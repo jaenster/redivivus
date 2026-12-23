@@ -255,7 +255,7 @@
         "OnMouseDown"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "EditBoxImplementation"
       ],
       "dh": "4cf85860",
@@ -284,7 +284,7 @@
         "OnMouseWheel"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "EditBoxImplementation"
       ],
       "dh": "dd39ae0c",
@@ -313,7 +313,7 @@
         "OnMouseUp"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "EditBoxImplementation"
       ],
       "dh": "3b019eda",
@@ -354,7 +354,7 @@
       ],
       "usedTypes": [
         "D2TextLineStrc",
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "EditBoxImplementation",
         "int32_t",
         "uint32_t"
@@ -385,7 +385,7 @@
         "OnMouseMove"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "EditBoxImplementation"
       ],
       "dh": "dd17f890",
@@ -414,7 +414,7 @@
         "OnUpArrow"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "EditBoxImplementation"
       ],
       "dh": "b87583f5",
@@ -443,7 +443,7 @@
         "OnDownArrow"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "EditBoxImplementation"
       ],
       "dh": "22262840",
@@ -557,7 +557,7 @@
         "OnRightArrow"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "EditBoxImplementation"
       ],
       "dh": "85e8ecb5",
@@ -586,7 +586,7 @@
         "OnLeftArrow"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "EditBoxImplementation"
       ],
       "dh": "331055c4",
@@ -671,7 +671,7 @@
         "OnMouseWheel"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "EditBoxWrapper"
       ],
       "dh": "b976ba5b",
@@ -700,7 +700,7 @@
         "OnMouseDown"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "EditBoxWrapper"
       ],
       "dh": "06e3bde4",
@@ -729,7 +729,7 @@
         "OnMouseUp"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "EditBoxWrapper"
       ],
       "dh": "996566d6",
@@ -758,7 +758,7 @@
         "OnMouseMove"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "EditBoxWrapper"
       ],
       "dh": "ed3f70a2",
@@ -811,7 +811,7 @@
         "OnChar"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "EditBoxWrapper"
       ],
       "dh": "fe711231",
@@ -840,7 +840,7 @@
         "OnDownArrow"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "EditBoxWrapper"
       ],
       "dh": "9200d0af",
@@ -869,7 +869,7 @@
         "OnUpArrow"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "EditBoxWrapper"
       ],
       "dh": "52277bf3",
@@ -898,7 +898,7 @@
         "OnRightArrow"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "EditBoxWrapper"
       ],
       "dh": "5a956bdc",
@@ -927,7 +927,7 @@
         "OnLeftArrow"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "EditBoxWrapper"
       ],
       "dh": "b57a1cb7",

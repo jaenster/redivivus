@@ -726,7 +726,7 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "UNIT",
         "int32_t"
       ],
@@ -1617,7 +1617,7 @@
       "usedTypes": [
         "D2SkillDescTxt",
         "D2SkillsTxt",
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "UNIT",
         "eD2Skills",
         "int32_t",
@@ -1668,7 +1668,7 @@
         "D2SkillDescTxt",
         "D2SkillStrc",
         "D2SkillsTxt",
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "UNIT",
         "eD2Skills",
         "int32_t",

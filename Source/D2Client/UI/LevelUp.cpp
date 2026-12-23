@@ -156,9 +156,9 @@ int __stdcall GetNewSkillPointsCount() {
 }
 
 // 1.14d mac: 000bf6c1
-void __stdcall InputStatScreenButtonDown(D2UIMouseMsgStrc * pMsg) {
-    int nMouseX = pMsg->uLParam.sMousePos.nMouseX;
-    int nMouseY = pMsg->uLParam.sMousePos.nMouseY;
+void __stdcall InputStatScreenButtonDown(PARAMS * pMsg) {
+    int nMouseX = pMsg->lparam.sMousePos.nMouseX;
+    int nMouseY = pMsg->lparam.sMousePos.nMouseY;
     DWORD eResMode = D2gfx::D2GFX::GetResolutionMode();
     if (eResMode == 2 && GetUIFlag(UI_ESCMENU)) {
       return;
@@ -173,8 +173,8 @@ void __stdcall InputStatScreenButtonDown(D2UIMouseMsgStrc * pMsg) {
         if (eBorderType == 2 && npcmenu::IsNpcMenuStateActive()) {
           return;
         }
-        pMsg->bHandled = 1;
-        pMsg->dwResult = 0;
+        pMsg->useresult = 1;
+        pMsg->result = 0;
         Storm::SMsgBreakHandlerChain(pMsg);
         return;
       }
@@ -186,19 +186,19 @@ void __stdcall InputStatScreenButtonDown(D2UIMouseMsgStrc * pMsg) {
         if (eBorderType == 2 && npcmenu::IsNpcMenuStateActive()) {
           return;
         }
-        pMsg->bHandled = 1;
-        pMsg->dwResult = 0;
+        pMsg->useresult = 1;
+        pMsg->result = 0;
         Storm::SMsgBreakHandlerChain(pMsg);
         return;
       }
     }
-    pMsg->bHandled = 0;
+    pMsg->useresult = 0;
 }
 
 // 1.14d mac: 000bf7a0
-void __stdcall InputSkillTreeButtonDown(D2UIMouseMsgStrc * pMsg) {
-    int nMouseX = pMsg->uLParam.sMousePos.nMouseX;
-    int nMouseY = pMsg->uLParam.sMousePos.nMouseY;
+void __stdcall InputSkillTreeButtonDown(PARAMS * pMsg) {
+    int nMouseX = pMsg->lparam.sMousePos.nMouseX;
+    int nMouseY = pMsg->lparam.sMousePos.nMouseY;
     DWORD eResMode = D2gfx::D2GFX::GetResolutionMode();
     if (eResMode == 2 && GetUIFlag(UI_ESCMENU)) {
       return;
@@ -213,8 +213,8 @@ void __stdcall InputSkillTreeButtonDown(D2UIMouseMsgStrc * pMsg) {
         if (eBorderType == 1 && npcmenu::IsNpcMenuStateActive()) {
           return;
         }
-        pMsg->bHandled = 1;
-        pMsg->dwResult = 0;
+        pMsg->useresult = 1;
+        pMsg->result = 0;
         Storm::SMsgBreakHandlerChain(pMsg);
         return;
       }
@@ -226,21 +226,21 @@ void __stdcall InputSkillTreeButtonDown(D2UIMouseMsgStrc * pMsg) {
         if (eBorderType == 1 && npcmenu::IsNpcMenuStateActive()) {
           return;
         }
-        pMsg->bHandled = 1;
-        pMsg->dwResult = 0;
+        pMsg->useresult = 1;
+        pMsg->result = 0;
         Storm::SMsgBreakHandlerChain(pMsg);
         return;
       }
     }
-    pMsg->bHandled = 0;
+    pMsg->useresult = 0;
 }
 
 // 1.14d mac: 000bf87f
-void __stdcall InputStatScreenButtonUp(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputStatScreenButtonUp(PARAMS * pMsg) {
     BOOL bEscMenuOpen;
     uint32_t eBorderType;
-    uint32_t nMouseX = (uint32_t)pMsg->uLParam.sMousePos.nMouseX;
-    uint32_t nMouseY = (uint32_t)pMsg->uLParam.sMousePos.nMouseY;
+    uint32_t nMouseX = (uint32_t)pMsg->lparam.sMousePos.nMouseX;
+    uint32_t nMouseY = (uint32_t)pMsg->lparam.sMousePos.nMouseY;
     DWORD eResMode = D2gfx::D2GFX::GetResolutionMode();
     if (eResMode == 2) {
       bEscMenuOpen = GetUIFlag(UI_ESCMENU);
@@ -259,8 +259,8 @@ void __stdcall InputStatScreenButtonUp(D2UIMouseMsgStrc * pMsg) {
           gbUIStatButtonHovered = 0;
           SetUIFlag(UI_NEWSTATS, UI_RESET, 0);
           SetUIFlag(UI_STATSCREEN, UI_SET, 0);
-          pMsg->bHandled = 1;
-          pMsg->dwResult = 0;
+          pMsg->useresult = 1;
+          pMsg->result = 0;
           Storm::SMsgBreakHandlerChain(pMsg);
           return;
         }
@@ -272,8 +272,8 @@ void __stdcall InputStatScreenButtonUp(D2UIMouseMsgStrc * pMsg) {
         if (nNewStatPoints) {
           gbUIStatButtonHovered = 0;
           SetUIFlag(UI_STATSCREEN, UI_SET, 0);
-          pMsg->bHandled = 1;
-          pMsg->dwResult = 0;
+          pMsg->useresult = 1;
+          pMsg->result = 0;
           Storm::SMsgBreakHandlerChain(pMsg);
           return;
         }
@@ -281,15 +281,15 @@ void __stdcall InputStatScreenButtonUp(D2UIMouseMsgStrc * pMsg) {
     }
 
     gbUIStatButtonHovered = 0;
-    pMsg->bHandled = 0;
+    pMsg->useresult = 0;
 }
 
 // 1.14d mac: 000bf98c
-void __stdcall InputSkillTreeButtonUp(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputSkillTreeButtonUp(PARAMS * pMsg) {
     BOOL bEscMenuOpen;
     uint32_t eBorderType;
-    int nMouseX = pMsg->uLParam.sMousePos.nMouseX;
-    int nMouseY = pMsg->uLParam.sMousePos.nMouseY;
+    int nMouseX = pMsg->lparam.sMousePos.nMouseX;
+    int nMouseY = pMsg->lparam.sMousePos.nMouseY;
     DWORD eResMode = D2gfx::D2GFX::GetResolutionMode();
     if (eResMode == 2) {
       bEscMenuOpen = GetUIFlag(UI_ESCMENU);
@@ -308,8 +308,8 @@ void __stdcall InputSkillTreeButtonUp(D2UIMouseMsgStrc * pMsg) {
           gbUISkillButtonHovered = 0;
           SetUIFlag(UI_NEWSKILLS, UI_RESET, 0);
           SetUIFlag(UI_SKILLTREE, UI_SET, 0);
-          pMsg->bHandled = 1;
-          pMsg->dwResult = 0;
+          pMsg->useresult = 1;
+          pMsg->result = 0;
           Storm::SMsgBreakHandlerChain(pMsg);
           return;
         }
@@ -321,8 +321,8 @@ void __stdcall InputSkillTreeButtonUp(D2UIMouseMsgStrc * pMsg) {
         if (nNewSkillPoints) {
           gbUISkillButtonHovered = 0;
           SetUIFlag(UI_SKILLTREE, UI_SET, 0);
-          pMsg->bHandled = 1;
-          pMsg->dwResult = 0;
+          pMsg->useresult = 1;
+          pMsg->result = 0;
           Storm::SMsgBreakHandlerChain(pMsg);
           return;
         }
@@ -330,7 +330,7 @@ void __stdcall InputSkillTreeButtonUp(D2UIMouseMsgStrc * pMsg) {
     }
 
     gbUISkillButtonHovered = 0;
-    pMsg->bHandled = 0;
+    pMsg->useresult = 0;
 }
 
 bool __stdcall CanAllocStatPoint(int32_t nBorderType) {

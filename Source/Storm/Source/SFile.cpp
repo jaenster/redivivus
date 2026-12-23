@@ -22,7 +22,7 @@
 #include "Source/Storm/Source/SList.inline.h"
 // codegen-chosen: this file is built /Ob2 (flags.tsv on byte-match), which gives SFileReadFileEx2
 // the original's order of loads; no function of it is expanded automatically, as under /Ob1
-static_assert(sizeof(void*) != 4 || sizeof(D2StormCryptApiStrc) == 0x24, "SMemAlloc(sizeof(D2StormCryptApiStrc)): the 32-bit layout must be the 0x24 bytes 1.14d allocates");
+static_assert(sizeof(void*) != 4 || sizeof(CRYPTOAPI) == 0x24, "SMemAlloc(sizeof(CRYPTOAPI)): the 32-bit layout must be the 0x24 bytes 1.14d allocates");
 static_assert(sizeof(void*) != 4 || sizeof(FILEREC) == 0x158, "SMemAlloc(sizeof(FILEREC)): the 32-bit layout must be the 0x158 bytes 1.14d allocates");
 static_assert(sizeof(void*) != 4 || sizeof(ARCHIVEREC) == 0x25c, "SMemAlloc(sizeof(ARCHIVEREC)): the 32-bit layout must be the 0x25c bytes 1.14d allocates");
 static_assert(sizeof(void*) != 4 || sizeof(REQUEST) == 0x44, "SMemAlloc(sizeof(REQUEST)): the 32-bit layout must be the 0x44 bytes 1.14d allocates");
@@ -52,7 +52,7 @@ typedef void (__stdcall *pfnSFileOpenCallback)(char * szFileName, void * pUserPa
 #endif
 #ifndef RECON_FPTD_pfnSFileReadError
 #define RECON_FPTD_pfnSFileReadError
-typedef int (__stdcall *pfnSFileReadError)(void * pnBytesRead, uint32_t dwLastError, int32_t nRetryCount);
+typedef int (__stdcall *SFILEERRORPROC)(void * pnBytesRead, uint32_t dwLastError, int32_t nRetryCount);
 #endif
 #ifndef RECON_FPTD_pfnCryptAcquireContextA
 #define RECON_FPTD_pfnCryptAcquireContextA
@@ -97,27 +97,27 @@ typedef _EXCEPTION_DISPOSITION (*pfnEHHandlerRoutine)(EHExceptionRecord * pExcep
 
 static char cSFileVerifyOpcode2[3] = { '\\', '\\', '\x00' }; D2_STATIC_GUARD(cSFileVerifyOpcode2, "cSFileVerifyOpcode2");
 static char cSFileVerifyOpcode[3] = { ':', '\\', '\x00' }; D2_STATIC_GUARD(cSFileVerifyOpcode, "cSFileVerifyOpcode");
-static IDirectSound * g_pDirectSound = 0; D2_STATIC_GUARD(g_pDirectSound, "g_pDirectSound");
-static uint32_t gbAsyncIOWorkerShutdown = 0; D2_STATIC_GUARD(gbAsyncIOWorkerShutdown, "gbAsyncIOWorkerShutdown");
+static IDirectSound * s_directsound = 0; D2_STATIC_GUARD(s_directsound, "s_directsound");
+static uint32_t s_cdshutdown = 0; D2_STATIC_GUARD(s_cdshutdown, "s_cdshutdown");
 static char s_basepath[260] = {}; D2_STATIC_GUARD(s_basepath, "s_basepath");
-static REQUEST * gpCurrentAsyncIORequest = 0; D2_STATIC_GUARD(gpCurrentAsyncIORequest, "gpCurrentAsyncIORequest");
-static pfnSFileReadError s_ioerrorproc = (pfnSFileReadError)0; D2_STATIC_GUARD(s_ioerrorproc, "s_ioerrorproc");
-static HANDLE ghAsyncIOThread = 0; D2_STATIC_GUARD(ghAsyncIOThread, "ghAsyncIOThread");
+static REQUEST * s_cdrequest = 0; D2_STATIC_GUARD(s_cdrequest, "s_cdrequest");
+static SFILEERRORPROC s_ioerrorproc = (SFILEERRORPROC)0; D2_STATIC_GUARD(s_ioerrorproc, "s_ioerrorproc");
+static HANDLE s_cdthread = 0; D2_STATIC_GUARD(s_cdthread, "s_cdthread");
 static uint32_t WAVECHUNKSIZE = 0; D2_STATIC_GUARD(WAVECHUNKSIZE, "WAVECHUNKSIZE");
-static void * gpSFileExplodeWorkBuffer = 0; D2_STATIC_GUARD(gpSFileExplodeWorkBuffer, "gpSFileExplodeWorkBuffer");
-static uint32_t gdwCdThreadId = 0; D2_STATIC_GUARD(gdwCdThreadId, "gdwCdThreadId");
-static uint32_t gbSFileAsyncIOShutdown = 0; D2_STATIC_GUARD(gbSFileAsyncIOShutdown, "gbSFileAsyncIOShutdown");
-static uint32_t * g_pStormMpqCryptTable = 0; D2_STATIC_GUARD(g_pStormMpqCryptTable, "g_pStormMpqCryptTable");
+static void * s_explodebuffer = 0; D2_STATIC_GUARD(s_explodebuffer, "s_explodebuffer");
+static uint32_t s_cdthreadid = 0; D2_STATIC_GUARD(s_cdthreadid, "s_cdthreadid");
+static uint32_t s_closingDirectSound = 0; D2_STATIC_GUARD(s_closingDirectSound, "s_closingDirectSound");
+static uint32_t * s_hashsource = 0; D2_STATIC_GUARD(s_hashsource, "s_hashsource");
 static uint32_t s_asyncBudget = 0; D2_STATIC_GUARD(s_asyncBudget, "s_asyncBudget");
-static void * ghAsyncIOCompletionPort = 0; D2_STATIC_GUARD(ghAsyncIOCompletionPort, "ghAsyncIOCompletionPort");
-static HANDLE ghAsyncIOEvent = 0; D2_STATIC_GUARD(ghAsyncIOEvent, "ghAsyncIOEvent");
+static void * s_soundreadbuffer = 0; D2_STATIC_GUARD(s_soundreadbuffer, "s_soundreadbuffer");
+static HANDLE s_cdevent = 0; D2_STATIC_GUARD(s_cdevent, "s_cdevent");
 static uint32_t s_directaccess = 0; D2_STATIC_GUARD(s_directaccess, "s_directaccess");
 uint16_t s_languageId = 0; D2_GLOBAL_GUARD(s_languageId, "s_languageId");
 static uint8_t s_platformId = 0; D2_STATIC_GUARD(s_platformId, "s_platformId");
 static pfnSFileOpenCallback s_loadNotifyProc = (pfnSFileOpenCallback)0; D2_STATIC_GUARD(s_loadNotifyProc, "s_loadNotifyProc");
 static void * s_loadNotifyData = 0; D2_STATIC_GUARD(s_loadNotifyData, "s_loadNotifyData");
 static _RTL_CRITICAL_SECTION gSFileCritSect = {}; D2_STATIC_GUARD(gSFileCritSect, "gSFileCritSect");
-static _RTL_CRITICAL_SECTION gSFileExplodeCritSect = {}; D2_STATIC_GUARD(gSFileExplodeCritSect, "gSFileExplodeCritSect");
+static _RTL_CRITICAL_SECTION s_lzwcrit = {}; D2_STATIC_GUARD(s_lzwcrit, "s_lzwcrit");
 uint32_t gnSSystemOption3 = 0; D2_GLOBAL_GUARD(gnSSystemOption3, "gnSSystemOption3");
 uint32_t gnSSystemOption1 = 0; D2_GLOBAL_GUARD(gnSSystemOption1, "gnSSystemOption1");
 uint32_t gnSSystemWaveBufferSize = 0; D2_GLOBAL_GUARD(gnSSystemWaveBufferSize, "gnSSystemWaveBufferSize");
@@ -162,19 +162,19 @@ int __fastcall CheckArchiveHasBaseArchive(intptr_t pArchive) {
 
 // Reads data from an internal buffer with bounds checking. Calculates available bytes (param->nSrcSize - param->nSrcPos), clamps to requested size (*size), memcpy's from buffer (param->pSrc + param->nSrcPos), and advances read position (param->nSrcPos += size). Returns actual bytes read.
 // @blizzard DecompressLzw_BufferRead (SFILE.CPP)
-uint32_t DecompressLzw_BufferRead(void * buffer, uint32_t * size, D2LzwBufferStateStrc * param) {
-    uint32_t nAvail = param->nSrcSize - param->nSrcPos;
+uint32_t DecompressLzw_BufferRead(void * buffer, uint32_t * size, DECOMPRESSIONINFO * param) {
+    uint32_t nAvail = param->bytes - param->sourceoffset;
     uint32_t nReadLen = *size < nAvail ? *size : nAvail;
-    SMem::SMemCopy(buffer, param->pSrc + param->nSrcPos, nReadLen);
-    param->nSrcPos += nReadLen;
+    SMem::SMemCopy(buffer, param->sourcebuffer + param->sourceoffset, nReadLen);
+    param->sourceoffset += nReadLen;
     return nReadLen;
 }
 
 // Writes data to an internal buffer by memcpy'ing *size bytes from buffer to the buffer's current write position (param->pDst+nDstPos), then advances write position by *size bytes. No bounds checking performed.
 // @blizzard DecompressLzw_BufferWrite (SFILE.CPP)
-void DecompressLzw_BufferWrite(void * buffer, uint32_t * size, D2LzwBufferStateStrc * param) {
-    SMem::SMemCopy(param->pDst + param->nDstPos, buffer, *size);
-    param->nDstPos += *size;
+void DecompressLzw_BufferWrite(void * buffer, uint32_t * size, DECOMPRESSIONINFO * param) {
+    SMem::SMemCopy(param->destbuffer + param->destoffset, buffer, *size);
+    param->destoffset += *size;
 }
 
 // @sourcefile .\SOURCE\SFILE.CPP
@@ -187,19 +187,19 @@ void DecompressLzw_BufferWrite(void * buffer, uint32_t * size, D2LzwBufferStateS
 // so SFile owning its own explode wrapper alongside SComp's is the real structure, not an error.
 // @blizzard DecompressLzw (SFILE.CPP)
 int32_t __stdcall DecompressLzw(uint8_t * dest, uint8_t * source, int32_t sourcebytes) {
-    D2LzwBufferStateStrc sBufState;
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSFileExplodeCritSect);
-    if (!gpSFileExplodeWorkBuffer) {
-      gpSFileExplodeWorkBuffer = SMem::SMemAlloc(sizeof(TDcmpStruct), ".\\SOURCE\\SFILE.CPP", 0x2c9, 0);
+    DECOMPRESSIONINFO sBufState;
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&s_lzwcrit);
+    if (!s_explodebuffer) {
+      s_explodebuffer = SMem::SMemAlloc(sizeof(TDcmpStruct), ".\\SOURCE\\SFILE.CPP", 0x2c9, 0);
     }
 
-    sBufState.pSrc = source;
-    sBufState.pDst = dest;
-    sBufState.nSrcPos = 0;
-    sBufState.nDstPos = 0;
-    sBufState.nSrcSize = sourcebytes;
-    _3rdparty::PKWARE::explode::explode((pfnPkwareRead)DecompressLzw_BufferRead, (pfnPkwareWrite)DecompressLzw_BufferWrite, (TDcmpStruct*)gpSFileExplodeWorkBuffer, &sBufState);
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSFileExplodeCritSect);
+    sBufState.sourcebuffer = source;
+    sBufState.destbuffer = dest;
+    sBufState.sourceoffset = 0;
+    sBufState.destoffset = 0;
+    sBufState.bytes = sourcebytes;
+    _3rdparty::PKWARE::explode::explode((pfnPkwareRead)DecompressLzw_BufferRead, (pfnPkwareWrite)DecompressLzw_BufferWrite, (TDcmpStruct*)s_explodebuffer, &sBufState);
+    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&s_lzwcrit);
     return 1;
 }
 
@@ -209,7 +209,7 @@ static void Decrypt(uint32_t * data, uint32_t bytes, uint32_t key) {
     uint32_t nKey = 0xeeeeeeee;
     uint32_t nCount = bytes >> 2;
     while (nCount--) {
-      nKey += g_pStormMpqCryptTable[0x400 + (key & 0xff)];
+      nKey += s_hashsource[0x400 + (key & 0xff)];
       nKey += (*data++ ^= nKey + key) + (nKey << 5) + 3;
       key = (key >> 0xb) | ((key << 0x15) ^ 0xffe00000) + 0x11111111;
     }
@@ -221,7 +221,7 @@ static uint32_t __stdcall Hash(int32_t hashtype, char * filename) {
     int nSeed = -0x11111112;
     while (filename && *filename != '\0') {
       uint32_t nUpper = toupper(*filename++);
-      nHash = nHash + nSeed ^ g_pStormMpqCryptTable[hashtype * 0x100 + (uint32_t)(uint8_t)nUpper];
+      nHash = nHash + nSeed ^ s_hashsource[hashtype * 0x100 + (uint32_t)(uint8_t)nUpper];
       nSeed = nSeed * 0x21 + (uint32_t)(uint8_t)nUpper + 3 + nHash;
     }
 
@@ -231,11 +231,11 @@ static uint32_t __stdcall Hash(int32_t hashtype, char * filename) {
 // @sourcefile .\SOURCE\SFILE.CPP
 // @blizzard InitializeHashSource (SFILE.CPP)
 static void InitializeHashSource(uint32_t seed) {
-    if (!g_pStormMpqCryptTable) {
-      g_pStormMpqCryptTable = (uint32_t*)SMem::SMemAlloc(0x500 * sizeof(uint32_t), ".\\SOURCE\\SFILE.CPP", 0x340, 0);
+    if (!s_hashsource) {
+      s_hashsource = (uint32_t*)SMem::SMemAlloc(0x500 * sizeof(uint32_t), ".\\SOURCE\\SFILE.CPP", 0x340, 0);
     }
 
-    uint32_t* pCryptTable = g_pStormMpqCryptTable;
+    uint32_t* pCryptTable = s_hashsource;
     for (uint32_t i = 0; i < 0x100; i++) {
       {
         seed = (seed * 0x7d + 3) % 0x2aaaab;
@@ -472,7 +472,7 @@ static void HandleAsyncReadError(REQUEST * pAsyncOp) {
       nCopyBytes = pAsyncOp->bytesread;
     }
 
-    SMem::SMemCopy(*ppLockedBuffer, ghAsyncIOCompletionPort, nCopyBytes);
+    SMem::SMemCopy(*ppLockedBuffer, s_soundreadbuffer, nCopyBytes);
     if (nCopyBytes < nBytesRead) {
       SMem::SMemFill((void*)((char*)*ppLockedBuffer + nCopyBytes), nBytesRead - nCopyBytes, pAsyncOp->stream->fillvalue);
     }
@@ -610,7 +610,7 @@ static uint32_t __stdcall CheckFileExistsOnDisk(uint32_t flags, char * filename,
 }
 
 void __stdcall Initialize() {
-    if (g_pStormMpqCryptTable) {
+    if (s_hashsource) {
       return;
     }
 
@@ -1012,12 +1012,12 @@ void __stdcall SFileRegisterLoadNotifyProc(pfnSFileOpenCallback f, void * opaque
     s_loadNotifyData = opaqueData;
 }
 
-// Installs the process-wide IDirectSound device used by the Storm DDA (Direct Digital Audio) streaming service: rejects NULL with SetLastError(0x57) and otherwise stores it in g_pDirectSound. Counterpart of SFileDdaDestroy, which clears the same global.
+// Installs the process-wide IDirectSound device used by the Storm DDA (Direct Digital Audio) streaming service: rejects NULL with SetLastError(0x57) and otherwise stores it in s_directsound. Counterpart of SFileDdaDestroy, which clears the same global.
 BOOL __stdcall SFileDdaInitialize(IDirectSound * directsound) {
     D2_CHECKS_BEGIN;
     D2_CHECK(directsound);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
-    g_pDirectSound = directsound;
+    s_directsound = directsound;
     return 1;
 }
 
@@ -1443,7 +1443,7 @@ DWORD __stdcall SFileSetFilePointer(FILEREC * handle, int32_t distancetomove, in
 }
 
 // 1.14d mac: 0001556a
-BOOL __stdcall SFileSetIoErrorMode(int32_t errormode, pfnSFileReadError errorproc) {
+BOOL __stdcall SFileSetIoErrorMode(int32_t errormode, SFILEERRORPROC errorproc) {
     s_ioerrormode = errormode;
     s_ioerrorproc = errorproc;
     return 1;
@@ -1902,7 +1902,7 @@ int __stdcall SFileAuthenticateArchive(ARCHIVEREC * handle, uint32_t * extendedr
       return 0;
     }
 
-    D2StormCryptApiStrc* cryptoapi = nullptr;
+    CRYPTOAPI* cryptoapi = nullptr;
     ULONG_PTR hHash = 0;
     ULONG_PTR hKey = 0;
     HANDLE hFileMapping = nullptr;
@@ -1910,18 +1910,18 @@ int __stdcall SFileAuthenticateArchive(ARCHIVEREC * handle, uint32_t * extendedr
     uint8_t* pMappedView = nullptr;
     HMODULE hAdvapi32 = LoadLibraryA("advapi32.dll");
     if (hAdvapi32) {
-      cryptoapi = (D2StormCryptApiStrc*)SMem::SMemAlloc(sizeof(D2StormCryptApiStrc), ".\\SOURCE\\SFILE.CPP", 0xa74, 0);
-      if ((cryptoapi->pfnAcquireContext = (pfnCryptAcquireContextA)GetProcAddress(hAdvapi32, "CryptAcquireContextA")) != nullptr
-          && (cryptoapi->pfnCreateHash = (pfnCryptCreateHash)GetProcAddress(hAdvapi32, "CryptCreateHash")) != nullptr
-          && (cryptoapi->pfnDestroyHash = (pfnCryptDestroyHash)GetProcAddress(hAdvapi32, "CryptDestroyHash")) != nullptr
-          && (cryptoapi->pfnDestroyKey = (pfnCryptDestroyKey)GetProcAddress(hAdvapi32, "CryptDestroyKey")) != nullptr
-          && (cryptoapi->pfnHashData = (pfnCryptHashData)GetProcAddress(hAdvapi32, "CryptHashData")) != nullptr
-          && (cryptoapi->pfnImportKey = (pfnCryptImportKey)GetProcAddress(hAdvapi32, "CryptImportKey")) != nullptr
-          && (cryptoapi->pfnReleaseContext = (pfnCryptReleaseContext)GetProcAddress(hAdvapi32, "CryptReleaseContext")) != nullptr
-          && (cryptoapi->pfnSignHash = (pfnCryptSignHashA)GetProcAddress(hAdvapi32, "CryptSignHashA")) != nullptr
-          && (cryptoapi->pfnVerifySignature = (pfnCryptVerifySignatureA)GetProcAddress(hAdvapi32, "CryptVerifySignatureA")) != nullptr
-          && (cryptoapi->pfnAcquireContext(&hProv, "Blizzard_Storm", "Microsoft Base Cryptographic Provider v1.0", 1, 0)
-              || cryptoapi->pfnAcquireContext(&hProv, "Blizzard_Storm", "Microsoft Base Cryptographic Provider v1.0", 1, 8))) {
+      cryptoapi = (CRYPTOAPI*)SMem::SMemAlloc(sizeof(CRYPTOAPI), ".\\SOURCE\\SFILE.CPP", 0xa74, 0);
+      if ((cryptoapi->CryptAcquireContext = (pfnCryptAcquireContextA)GetProcAddress(hAdvapi32, "CryptAcquireContextA")) != nullptr
+          && (cryptoapi->CryptCreateHash = (pfnCryptCreateHash)GetProcAddress(hAdvapi32, "CryptCreateHash")) != nullptr
+          && (cryptoapi->CryptDestroyHash = (pfnCryptDestroyHash)GetProcAddress(hAdvapi32, "CryptDestroyHash")) != nullptr
+          && (cryptoapi->CryptDestroyKey = (pfnCryptDestroyKey)GetProcAddress(hAdvapi32, "CryptDestroyKey")) != nullptr
+          && (cryptoapi->CryptHashData = (pfnCryptHashData)GetProcAddress(hAdvapi32, "CryptHashData")) != nullptr
+          && (cryptoapi->CryptImportKey = (pfnCryptImportKey)GetProcAddress(hAdvapi32, "CryptImportKey")) != nullptr
+          && (cryptoapi->CryptReleaseContext = (pfnCryptReleaseContext)GetProcAddress(hAdvapi32, "CryptReleaseContext")) != nullptr
+          && (cryptoapi->CryptSignHash = (pfnCryptSignHashA)GetProcAddress(hAdvapi32, "CryptSignHashA")) != nullptr
+          && (cryptoapi->CryptVerifySignature = (pfnCryptVerifySignatureA)GetProcAddress(hAdvapi32, "CryptVerifySignatureA")) != nullptr
+          && (cryptoapi->CryptAcquireContext(&hProv, "Blizzard_Storm", "Microsoft Base Cryptographic Provider v1.0", 1, 0)
+              || cryptoapi->CryptAcquireContext(&hProv, "Blizzard_Storm", "Microsoft Base Cryptographic Provider v1.0", 1, 8))) {
         hFileMapping = CreateFileMappingA(pArchiveRec->handle, nullptr, PAGE_READONLY | SEC_COMMIT, 0, 0, nullptr);
         if (hFileMapping) {
           pMappedView = (uint8_t*)MapViewOfFile(hFileMapping, FILE_MAP_READ, 0, 0, 0);
@@ -1944,21 +1944,21 @@ int __stdcall SFileAuthenticateArchive(ARCHIVEREC * handle, uint32_t * extendedr
                   HGLOBAL hResData = LoadResource(SSystem::GetInstance(), hResInfo);
                   void* pKeyBlob = LockResource(hResData);
                   if (pKeyBlob) {
-                    cryptoapi->pfnImportKey(hProv, pKeyBlob, SizeofResource(SSystem::GetInstance(), hResInfo), 0, 0, &hKey);
+                    cryptoapi->CryptImportKey(hProv, pKeyBlob, SizeofResource(SSystem::GetInstance(), hResInfo), 0, 0, &hKey);
                   }
 
                   FreeResource(hResData);
                   if (hKey
-                      && cryptoapi->pfnCreateHash(hProv, CALG_MD5, 0, 0, &hHash)
-                      && cryptoapi->pfnHashData(hHash, pMappedView + pArchiveRec->startinglocation, pBlockEntry->offset - pArchiveRec->startinglocation, 0)) {
+                      && cryptoapi->CryptCreateHash(hProv, CALG_MD5, 0, 0, &hHash)
+                      && cryptoapi->CryptHashData(hHash, pMappedView + pArchiveRec->startinglocation, pBlockEntry->offset - pArchiveRec->startinglocation, 0)) {
                     // The signature itself is hashed as zeroes.
                     void* pZeroes = SMem::SMemAlloc(pBlockEntry->sizefile, ".\\SOURCE\\SFILE.CPP", 0xaca, 8);
-                    BOOL bHashed = cryptoapi->pfnHashData(hHash, pZeroes, pBlockEntry->sizefile, 0);
+                    BOOL bHashed = cryptoapi->CryptHashData(hHash, pZeroes, pBlockEntry->sizefile, 0);
                     SMem::SMemFree(pZeroes, ".\\SOURCE\\SFILE.CPP", 0xacf, 0);
                     if (bHashed
                         && (pBlockEntry->offset + pBlockEntry->sizefile >= pArchiveRec->header->archivesize + pArchiveRec->startinglocation
-                            || cryptoapi->pfnHashData(hHash, pMappedView + pBlockEntry->offset + pBlockEntry->sizefile, pArchiveRec->header->archivesize - pBlockEntry->offset - pBlockEntry->sizefile + pArchiveRec->startinglocation, 0))) {
-                      if (cryptoapi->pfnVerifySignature(hHash, pMappedView + pBlockEntry->offset + 8, pBlockEntry->sizefile - 8, hKey, nullptr, 0)) {
+                            || cryptoapi->CryptHashData(hHash, pMappedView + pBlockEntry->offset + pBlockEntry->sizefile, pArchiveRec->header->archivesize - pBlockEntry->offset - pBlockEntry->sizefile + pArchiveRec->startinglocation, 0))) {
+                      if (cryptoapi->CryptVerifySignature(hHash, pMappedView + pBlockEntry->offset + 8, pBlockEntry->sizefile - 8, hKey, nullptr, 0)) {
                         bVerified = 1;
                         if (extendedresult) {
                           *extendedresult = s_authcompany[nKeyIndex].authresult;
@@ -1976,10 +1976,10 @@ int __stdcall SFileAuthenticateArchive(ARCHIVEREC * handle, uint32_t * extendedr
       }
     }
     if (hHash) {
-      cryptoapi->pfnDestroyHash(hHash);
+      cryptoapi->CryptDestroyHash(hHash);
     }
     if (hKey) {
-      cryptoapi->pfnDestroyKey(hKey);
+      cryptoapi->CryptDestroyKey(hKey);
     }
     if (pMappedView) {
       UnmapViewOfFile(pMappedView);
@@ -1988,8 +1988,8 @@ int __stdcall SFileAuthenticateArchive(ARCHIVEREC * handle, uint32_t * extendedr
       CloseHandle(hFileMapping);
     }
     if (hProv) {
-      cryptoapi->pfnReleaseContext(hProv, 0);
-      cryptoapi->pfnAcquireContext(&hProv, "Blizzard_Storm", "Microsoft Base Cryptographic Provider v1.0", 1, CRYPT_DELETEKEYSET);
+      cryptoapi->CryptReleaseContext(hProv, 0);
+      cryptoapi->CryptAcquireContext(&hProv, "Blizzard_Storm", "Microsoft Base Cryptographic Provider v1.0", 1, CRYPT_DELETEKEYSET);
     }
     if (cryptoapi) {
       SMem::SMemFree(cryptoapi, ".\\SOURCE\\SFILE.CPP", 0xaf8, 0);
@@ -2427,7 +2427,7 @@ static int __stdcall GetFileBlockEntry(ARCHIVEREC * archivehandle, char * filena
     int nResult = 0;
     ARCHIVEREC* pOnlyArchive = nullptr;
     if (!archivehandle || CheckArchiveHandle(archivehandle, &pOnlyArchive)) {
-      ARCHIVEREC* pCurArchive = (ARCHIVEREC*)STORMLIST_GetHead(&gMpqArchiveList);
+      ARCHIVEREC* pCurArchive = (ARCHIVEREC*)STORMLIST_GetHead(&s_archivelist);
       for (;;) {
         if ((!pOnlyArchive || pCurArchive == pOnlyArchive) && (!pCurArchive || pCurArchive->disableCount <= 0)) {
           ARCHIVEREC* pSearchArchive = pCurArchive;
@@ -2497,7 +2497,7 @@ BOOL __stdcall SFileDdaGetPos(FILEREC * handle, uint32_t * position, uint32_t * 
     EnterCriticalSection(&gSFileCritSect);
     if (CheckFileHandle(handle, &handle)) {
       AUDIOSTREAM* pStream;
-      for (pStream = (AUDIOSTREAM*)STORMLIST_Head(&gSFileStreamRecordList); pStream; pStream = (intptr_t)pStream->m_next > 0 ? pStream->m_next : nullptr) {
+      for (pStream = (AUDIOSTREAM*)STORMLIST_Head(&s_streamlist); pStream; pStream = (intptr_t)pStream->m_next > 0 ? pStream->m_next : nullptr) {
         if (pStream->file == handle) {
           break;
         }
@@ -2547,8 +2547,8 @@ BOOL __stdcall SFileDdaGetVolume(FILEREC * handle, int32_t * volume, int32_t * p
     }
 
     AUDIOSTREAM* pStream;
-    pStream = (AUDIOSTREAM*)gSFileStreamRecordList.head.pNext;
-    if (gSFileStreamRecordList.head.pNext > 0) {
+    pStream = (AUDIOSTREAM*)s_streamlist.head.pNext;
+    if (s_streamlist.head.pNext > 0) {
       do {
         if (pStream->file == handle) {
           if (pStream->volume == 0x7fffffff) {
@@ -2585,8 +2585,8 @@ BOOL __stdcall SFileDdaSetVolume(FILEREC * handle, int32_t volume, int32_t pan) 
       return 0;
     }
 
-    AUDIOSTREAM* pStream = (AUDIOSTREAM*)gSFileStreamRecordList.head.pNext;
-    if (gSFileStreamRecordList.head.pNext > 0) {
+    AUDIOSTREAM* pStream = (AUDIOSTREAM*)s_streamlist.head.pNext;
+    if (s_streamlist.head.pNext > 0) {
       do {
         if (pStream->file == handle) {
           if (volume != 0x7fffffff && volume != pStream->volume) {
@@ -3099,7 +3099,7 @@ uint32_t __stdcall BuildDefaultOpenFlags() {
     if (s_directaccess & 2) {
       dwFlags |= 2;
     }
-    if (StormListIsEmpty(&gMpqArchiveList) && !s_directaccess) {
+    if (StormListIsEmpty(&s_archivelist) && !s_directaccess) {
       dwFlags |= 1;
     }
 
@@ -3484,7 +3484,7 @@ static D2_FORCEINLINE void SFILE_LinkArchiveBefore(ARCHIVEREC* pRecord, ARCHIVER
     // codegen-chosen: the record's link taken first and replaced by the terminator for 0
     StormLinkStrc* pBeforeLink = (StormLinkStrc*)pBefore;
     if (!pBefore) {
-      pBeforeLink = &gMpqArchiveList.head;
+      pBeforeLink = &s_archivelist.head;
     }
     pPrev = (ARCHIVEREC*)pBeforeLink->pPrevLink;
     pRecord->pPrevLink = pPrev;
@@ -3533,7 +3533,7 @@ int __stdcall EnumFilesInternal(ARCHIVEREC * pArchive, char * szText, int nPrior
     pArchiveRecord->refcount = 1;
     pArchive->refcount++;
     ARCHIVEREC* pExisting;
-    for (pExisting = (ARCHIVEREC*)SFILE_LinkNext(&gMpqArchiveList.head); pExisting; pExisting = (ARCHIVEREC*)SFILE_LinkNext((StormLinkStrc*)pExisting)) {
+    for (pExisting = (ARCHIVEREC*)SFILE_LinkNext(&s_archivelist.head); pExisting; pExisting = (ARCHIVEREC*)SFILE_LinkNext((StormLinkStrc*)pExisting)) {
       if (pExisting->priority <= pArchiveRecord->priority) {
         break;
       }
@@ -3554,7 +3554,7 @@ static D2_FORCEINLINE int SFILE_OpenDiskFile(char* szFileName, uint32_t dwFlags,
       if (dwFlags & 4) {
         *phFile = hFile;
       } else {
-        FILEREC* pFile = AllocFileRecord((int**)&gSFileOpenFileList, 1, 0, 0);
+        FILEREC* pFile = AllocFileRecord((int**)&s_filelist, 1, 0, 0);
         SSTR::SStrCopy(pFile->name, szFileName, MAX_PATH);
         pFile->actualName = SSTR::SStrDup(szDiskPath);
         pFile->handle = hFile;
@@ -3631,7 +3631,7 @@ int __stdcall SFileOpenFileEx(ARCHIVEREC * archivehandle, char * filename, uint3
           pSectorTable = (uint32_t*)SMem::SMemAlloc((nSectorCount + 1) * sizeof(uint32_t), ".\\SOURCE\\SFILE.CPP", 0x1231, 0);
         }
 
-        FILEREC* pFile = AllocFileRecord((int**)&gSFileOpenFileList, 1, 0, 0);
+        FILEREC* pFile = AllocFileRecord((int**)&s_filelist, 1, 0, 0);
         SSTR::SStrCopy(pFile->name, filename, MAX_PATH);
         pFile->handle = INVALID_HANDLE_VALUE;
         pFile->archive = pFileArchive;
@@ -3733,7 +3733,7 @@ static REQUEST * __stdcall IssueRequest(FILEREC * file, uint32_t offset, void * 
       pRequest = pNewNode;
     } else {
       pRequest = 0;
-      pNewNode = (REQUEST*)&gSFileAsyncReqQueue.head;
+      pNewNode = (REQUEST*)&s_cdreqlist.head;
     }
 
     REQUEST* pNextNode = (REQUEST*)pNewNode->m_prevlink;
@@ -3746,11 +3746,11 @@ static REQUEST * __stdcall IssueRequest(FILEREC * file, uint32_t offset, void * 
       pNewNode->m_next = 0;
     }
 
-    StormLinkStrc* pTail = gSFileAsyncReqQueue.head.pPrevLink;
+    StormLinkStrc* pTail = s_cdreqlist.head.pPrevLink;
     pNewNode->m_prevlink = pTail;
     pNewNode->m_next = (REQUEST*)pTail->pNext;
     pTail->pNext = (intptr_t)pRequest;
-    gSFileAsyncReqQueue.head.pPrevLink = (StormLinkStrc*)pNewNode;
+    s_cdreqlist.head.pPrevLink = (StormLinkStrc*)pNewNode;
     pRequest->event = event;
     pRequest->file = file;
     pRequest->location = offset;
@@ -3777,7 +3777,7 @@ static REQUEST * __stdcall IssueRequest(FILEREC * file, uint32_t offset, void * 
 
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSFileCritSect);
     if (triggerreadthread) {
-      /* HANDLE hEvent for SetEvent */ SetEvent(ghAsyncIOEvent);
+      /* HANDLE hEvent for SetEvent */ SetEvent(s_cdevent);
     }
 
     return pRequest;
@@ -3797,7 +3797,7 @@ int __stdcall SFileCloseFile(FILEREC * handle) {
 
     FILEREC* pNode = handle;
     if (!handle) {
-      pNode = (FILEREC*)&gSFileOpenFileList.head;
+      pNode = (FILEREC*)&s_filelist.head;
     }
 
     FILEREC* pNext = pNode->pPrevLink;
@@ -3883,7 +3883,7 @@ int __stdcall SFileCloseArchive(ARCHIVEREC * handle) {
 
     ARCHIVEREC* pNode = pObject;
     if (!pObject) {
-      pNode = (ARCHIVEREC*)&gMpqArchiveList.head;
+      pNode = (ARCHIVEREC*)&s_archivelist.head;
     }
 
     ARCHIVEREC* pPrevLink = pNode->pPrevLink;
@@ -3938,14 +3938,14 @@ static void __stdcall ReleaseAudioStream(AUDIOSTREAM * pAudioStream) {
 // CD-thread pass that issues refill requests for playing audio streams from their buffer position.
 // Name from the PowerPC 1.13c Storm traceback table (static CheckAudioStreams @1001fdd0).
 void __stdcall CheckAudioStreams() {
-    if (gbSFileAsyncIOShutdown) {
+    if (s_closingDirectSound) {
       return;
     }
 
     AUDIOSTREAM* pRequest;
     AUDIOSTREAM* iterate_delete;
     // ITERATELIST: the macro's second loop variable iterate_delete is never set here.
-    for (pRequest = (AUDIOSTREAM*)STORMLIST_Head(&gSFileStreamRecordList), iterate_delete = nullptr; (intptr_t)pRequest > 0; iterate_delete ? (pRequest = nullptr, iterate_delete = nullptr, pRequest) : pRequest = pRequest->m_next) {
+    for (pRequest = (AUDIOSTREAM*)STORMLIST_Head(&s_streamlist), iterate_delete = nullptr; (intptr_t)pRequest > 0; iterate_delete ? (pRequest = nullptr, iterate_delete = nullptr, pRequest) : pRequest = pRequest->m_next) {
       if (pRequest->fillstatus == 3 || (pRequest->fillstatus == 2 && pRequest->file->location >= pRequest->wavedatasize + pRequest->waveheadersize)) {
         if (pRequest->loop) {
           pRequest->file->location = pRequest->waveheadersize;
@@ -4043,24 +4043,24 @@ void __stdcall CheckAudioStreams() {
     }
 }
 
-// Shuts down async I/O subsystem by setting gbSFileAsyncIOShutdown shutdown flag, waiting for gpCurrentAsyncIORequest to finish (10ms polling, timeout when worker thread dies), then iterating gSFileStreamRecordList.pNext linked list to unlink, decrement refcount, and free all pending async file requests. Frees file record data when refcount hits zero.
+// Shuts down async I/O subsystem by setting s_closingDirectSound shutdown flag, waiting for s_cdrequest to finish (10ms polling, timeout when worker thread dies), then iterating s_streamlist.pNext linked list to unlink, decrement refcount, and free all pending async file requests. Frees file record data when refcount hits zero.
 // 1.14d mac: 000131d7
 BOOL __stdcall SFileDdaDestroy() {
     EnterCriticalSection(&gSFileCritSect);
-    gbSFileAsyncIOShutdown = 1;
+    s_closingDirectSound = 1;
     LeaveCriticalSection(&gSFileCritSect);
-    while (ghAsyncIOThread && (gpCurrentAsyncIORequest || STORMLIST_GetHead(&gSFileAsyncReqQueue))) {
-      if (WaitForSingleObject(ghAsyncIOThread, 10) != WAIT_TIMEOUT) {
+    while (s_cdthread && (s_cdrequest || STORMLIST_GetHead(&s_cdreqlist))) {
+      if (WaitForSingleObject(s_cdthread, 10) != WAIT_TIMEOUT) {
         break;
       }
     }
 
     EnterCriticalSection(&gSFileCritSect);
-    AUDIOSTREAM* pStream = (AUDIOSTREAM*)gSFileStreamRecordList.head.pNext;
+    AUDIOSTREAM* pStream = (AUDIOSTREAM*)s_streamlist.head.pNext;
     if ((intptr_t)pStream > 0) {
       do {
         AUDIOSTREAM* pNext = (intptr_t)pStream->m_next <= 0 ? nullptr : pStream->m_next;
-        STORMLIST_UnlinkNode(&gSFileStreamRecordList, pStream);
+        STORMLIST_UnlinkNode(&s_streamlist, pStream);
         if (!--pStream->refcount) {
           delete pStream;
         }
@@ -4068,8 +4068,8 @@ BOOL __stdcall SFileDdaDestroy() {
       } while (pStream);
     }
 
-    g_pDirectSound = nullptr;
-    gbSFileAsyncIOShutdown = 0;
+    s_directsound = nullptr;
+    s_closingDirectSound = 0;
     LeaveCriticalSection(&gSFileCritSect);
     return 1;
 }
@@ -4103,57 +4103,57 @@ REQUEST * __thiscall DeleteAsyncRequest(REQUEST * pAsyncOp, uint8_t byFlags) {
     return pAsyncOp;
 }
 
-// Destroys SFile subsystem. Shuts down async I/O (sets gbAsyncIOWorkerShutdown, signals ghAsyncIOEvent, waits 1s for worker thread), frees gpCurrentAsyncIORequest and all linked lists (gSFileAsyncReqQueue.pNext, gSFileStreamRecordList.pNext pending requests, gSFileOpenFileList.pNext file records, g_pMpqArchiveListHead archives), and deallocates global buffers (g_pStormMpqCryptTable, gpSFileExplodeWorkBuffer, ghAsyncIOCompletionPort). Logs memory leaks via SSYSTEM_DebugMemoryHandleError.
+// Destroys SFile subsystem. Shuts down async I/O (sets s_cdshutdown, signals s_cdevent, waits 1s for worker thread), frees s_cdrequest and all linked lists (s_cdreqlist.pNext, s_streamlist.pNext pending requests, s_filelist.pNext file records, g_pMpqArchiveListHead archives), and deallocates global buffers (s_hashsource, s_explodebuffer, s_soundreadbuffer). Logs memory leaks via SSYSTEM_DebugMemoryHandleError.
 // @sourcefile .\SOURCE\SFILE.CPP
 // @blizzard SFileDestroy (SFILE.CPP)
 // 1.14d mac: 0001344b
 int __stdcall SFileDestroy() {
     SFileDdaDestroy();
-    if (ghAsyncIOThread) {
-      gbAsyncIOWorkerShutdown = 1;
-      SetEvent(ghAsyncIOEvent);
-      WaitForSingleObject(ghAsyncIOThread, 1000);
-      if (ghAsyncIOEvent) {
-        CloseHandle(ghAsyncIOEvent);
-        ghAsyncIOEvent = nullptr;
+    if (s_cdthread) {
+      s_cdshutdown = 1;
+      SetEvent(s_cdevent);
+      WaitForSingleObject(s_cdthread, 1000);
+      if (s_cdevent) {
+        CloseHandle(s_cdevent);
+        s_cdevent = nullptr;
       }
-      if (ghAsyncIOThread) {
-        CloseHandle(ghAsyncIOThread);
-        ghAsyncIOThread = nullptr;
+      if (s_cdthread) {
+        CloseHandle(s_cdthread);
+        s_cdthread = nullptr;
       }
     }
-    if (gpCurrentAsyncIORequest) {
-      delete gpCurrentAsyncIORequest;
-      gpCurrentAsyncIORequest = nullptr;
+    if (s_cdrequest) {
+      delete s_cdrequest;
+      s_cdrequest = nullptr;
     }
-    while (STORMLIST_GetHead(&gSFileAsyncReqQueue)) {
-      delete (REQUEST*)STORMLIST_GetHead(&gSFileAsyncReqQueue);
+    while (STORMLIST_GetHead(&s_cdreqlist)) {
+      delete (REQUEST*)STORMLIST_GetHead(&s_cdreqlist);
     }
-    while (AUDIOSTREAM* pStream = (AUDIOSTREAM*)STORMLIST_GetHead(&gSFileStreamRecordList)) {
+    while (AUDIOSTREAM* pStream = (AUDIOSTREAM*)STORMLIST_GetHead(&s_streamlist)) {
       SErr::SErrReportResourceLeak("AUDIOSTREAM");
       delete pStream;
     }
-    while (FILEREC* pFile = (FILEREC*)STORMLIST_GetHead(&gSFileOpenFileList)) {
+    while (FILEREC* pFile = (FILEREC*)STORMLIST_GetHead(&s_filelist)) {
       SErr::SErrReportNamedResourceLeak("HSFILE", pFile->name);
       FreeFileRecord(pFile);
       SMem::SMemFree(pFile, "delete", -1, 0);
     }
-    while (ARCHIVEREC* pArchive = (ARCHIVEREC*)STORMLIST_GetHead(&gMpqArchiveList)) {
+    while (ARCHIVEREC* pArchive = (ARCHIVEREC*)STORMLIST_GetHead(&s_archivelist)) {
       SErr::SErrReportNamedResourceLeak("HSARCHIVE", pArchive->archivename);
       FreeArchiveRecord(pArchive);
       SMem::SMemFree(pArchive, "delete", -1, 0);
     }
-    if (g_pStormMpqCryptTable) {
-      SMem::SMemFree(g_pStormMpqCryptTable, ".\\SOURCE\\SFILE.CPP", 0xe24, 0);
-      g_pStormMpqCryptTable = nullptr;
+    if (s_hashsource) {
+      SMem::SMemFree(s_hashsource, ".\\SOURCE\\SFILE.CPP", 0xe24, 0);
+      s_hashsource = nullptr;
     }
-    if (gpSFileExplodeWorkBuffer) {
-      SMem::SMemFree(gpSFileExplodeWorkBuffer, ".\\SOURCE\\SFILE.CPP", 0xe2a, 0);
-      gpSFileExplodeWorkBuffer = nullptr;
+    if (s_explodebuffer) {
+      SMem::SMemFree(s_explodebuffer, ".\\SOURCE\\SFILE.CPP", 0xe2a, 0);
+      s_explodebuffer = nullptr;
     }
-    if (ghAsyncIOCompletionPort) {
-      SMem::SMemFree(ghAsyncIOCompletionPort, ".\\SOURCE\\SFILE.CPP", 0xe30, 0);
-      ghAsyncIOCompletionPort = nullptr;
+    if (s_soundreadbuffer) {
+      SMem::SMemFree(s_soundreadbuffer, ".\\SOURCE\\SFILE.CPP", 0xe30, 0);
+      s_soundreadbuffer = nullptr;
     }
     return 1;
 }
@@ -4184,7 +4184,7 @@ static inline StormEventRecStrc * SFILE_NewEventRecInline(uint32_t nLinkType, ui
       pEvent = nullptr;
     }
     if (nLinkType) {
-      STORMLIST_LinkNode(&gSFileAudioStreamList, pEvent, nLinkType, nullptr);
+      STORMLIST_LinkNode(&s_signalList, pEvent, nLinkType, nullptr);
     }
     return pEvent;
 }
@@ -4199,7 +4199,7 @@ int __stdcall CancelRequest(void * buffer, FILEREC * soundbuffer) {
 
     EnterCriticalSection(&gSFileCritSect);
     int nCancelled = 0;
-    REQUEST* pRequest = gSFileAsyncReqQueue.head.pNext <= 0 ? nullptr : (REQUEST*)gSFileAsyncReqQueue.head.pNext;
+    REQUEST* pRequest = s_cdreqlist.head.pNext <= 0 ? nullptr : (REQUEST*)s_cdreqlist.head.pNext;
     while ((intptr_t)pRequest > 0) {
       if ((buffer && pRequest->bufferbegin == buffer) || (soundbuffer && (FILEREC*)pRequest->soundbuffer == soundbuffer)) {
         nCancelled = 1;
@@ -4212,7 +4212,7 @@ int __stdcall CancelRequest(void * buffer, FILEREC * soundbuffer) {
         SMem::SMemFree(pRequest, sRTTI_REQUEST_AllocTag, -2, 0);
         pRequest = pNext;
       } else {
-        pRequest = (REQUEST*)STORMLIST_GetLink(&gSFileAsyncReqQueue, pRequest)->pNext;
+        pRequest = (REQUEST*)STORMLIST_GetLink(&s_cdreqlist, pRequest)->pNext;
       }
     }
 
@@ -4235,7 +4235,7 @@ void __stdcall CheckRequests(ARCHIVEREC * lastarchive, uint32_t lastarchivelocat
     REQUEST* pRequest;
     REQUEST* iterate_delete;
     // ITERATELIST: the macro's second loop variable iterate_delete is never set here.
-    for (pRequest = (REQUEST*)STORMLIST_Head(&gSFileAsyncReqQueue), iterate_delete = nullptr; (intptr_t)pRequest > 0; iterate_delete ? (pRequest = nullptr, iterate_delete = nullptr, pRequest) : pRequest = pRequest->m_next) {
+    for (pRequest = (REQUEST*)STORMLIST_Head(&s_cdreqlist), iterate_delete = nullptr; (intptr_t)pRequest > 0; iterate_delete ? (pRequest = nullptr, iterate_delete = nullptr, pRequest) : pRequest = pRequest->m_next) {
       // A request reading into the same buffer as the one queued before it waits for that one.
       if (pRequest->bufferbegin && SFILE_GetPrevRequest(pRequest) && pRequest->bufferbegin == SFILE_GetPrevRequest(pRequest)->bufferbegin) {
         continue;
@@ -4278,14 +4278,14 @@ void __stdcall CheckRequests(ARCHIVEREC * lastarchive, uint32_t lastarchivelocat
     }
 }
 
-// Async I/O worker thread (lpStartAddress for CreateThread). Main loop: process cancelled requests, select next request (priority vs normal queue), read file via SFILE_ReadFileBytes/SyncReadFile, invoke completion callbacks, signal hCompletionEvent, and free request when done. Throttles based on s_dataChunkSize/s_asyncBudget. Exits when gbAsyncIOWorkerShutdown shutdown flag is set. Updates gpCurrentAsyncIORequest during execution.
+// Async I/O worker thread (lpStartAddress for CreateThread). Main loop: process cancelled requests, select next request (priority vs normal queue), read file via SFILE_ReadFileBytes/SyncReadFile, invoke completion callbacks, signal hCompletionEvent, and free request when done. Throttles based on s_dataChunkSize/s_asyncBudget. Exits when s_cdshutdown shutdown flag is set. Updates s_cdrequest during execution.
 // @blizzard CdThreadProc (SFILE.CPP)
 // 1.14d mac: 00015e0c
 DWORD __stdcall CdThreadProc(void * lpThreadParam) {
     ARCHIVEREC* pLastArchive = nullptr;
     uint32_t nLastSeekPos = 0;
     DWORD dwLastTick = GetTickCount();
-    while (!gbAsyncIOWorkerShutdown) {
+    while (!s_cdshutdown) {
       DWORD dwNow = GetTickCount();
       uint32_t nThrottleDelay = 0;
       if (s_asyncBudget) {
@@ -4293,9 +4293,9 @@ DWORD __stdcall CdThreadProc(void * lpThreadParam) {
       }
 
       EnterCriticalSection(&gSFileCritSect);
-      for (StormEventRecStrc* pEvent = gSFileAudioStreamList.head.pNext <= 0 ? nullptr : (StormEventRecStrc*)gSFileAudioStreamList.head.pNext; (intptr_t)pEvent > 0; ) {
+      for (StormEventRecStrc* pEvent = s_signalList.head.pNext <= 0 ? nullptr : (StormEventRecStrc*)s_signalList.head.pNext; (intptr_t)pEvent > 0; ) {
         SetEvent(pEvent->hEvent);
-        pEvent = RemoveAsyncRequestFromQueue(&gSFileAudioStreamList, pEvent);
+        pEvent = RemoveAsyncRequestFromQueue(&s_signalList, pEvent);
       }
 
       CheckAudioStreams();
@@ -4308,86 +4308,86 @@ DWORD __stdcall CdThreadProc(void * lpThreadParam) {
         REQUEST* pReady = pPriorityRequest;
         if (!pReady || dwNow - dwLastTick < nThrottleDelay) {
           LeaveCriticalSection(&gSFileCritSect);
-          WaitForSingleObject(ghAsyncIOEvent, pReady ? nThrottleDelay - dwNow + dwLastTick : 250);
+          WaitForSingleObject(s_cdevent, pReady ? nThrottleDelay - dwNow + dwLastTick : 250);
           continue;
         }
         pRequest = pReady;
       }
 
-      gpCurrentAsyncIORequest = pRequest;
+      s_cdrequest = pRequest;
       dwLastTick = dwNow;
       pLastArchive = pRequest->file->archive;
       nLastSeekPos = pRequest->approxarchivelocation;
       STORMLINK_Unlink((StormLinkStrc*)pRequest);
       LeaveCriticalSection(&gSFileCritSect);
-      uint8_t* pReadBuffer = (uint8_t*)gpCurrentAsyncIORequest->buffer;
-      if (gpCurrentAsyncIORequest->soundbuffer) {
-        pReadBuffer = (uint8_t*)ghAsyncIOCompletionPort;
+      uint8_t* pReadBuffer = (uint8_t*)s_cdrequest->buffer;
+      if (s_cdrequest->soundbuffer) {
+        pReadBuffer = (uint8_t*)s_soundreadbuffer;
       }
       if (pReadBuffer) {
-        if (gpCurrentAsyncIORequest->file->handle == INVALID_HANDLE_VALUE) {
-          gpCurrentAsyncIORequest->bytesread = InternalReadUnaligned(gpCurrentAsyncIORequest->file, pReadBuffer, gpCurrentAsyncIORequest->bytestoread, gpCurrentAsyncIORequest->location);
-          FILEREC* pFile = gpCurrentAsyncIORequest->file;
+        if (s_cdrequest->file->handle == INVALID_HANDLE_VALUE) {
+          s_cdrequest->bytesread = InternalReadUnaligned(s_cdrequest->file, pReadBuffer, s_cdrequest->bytestoread, s_cdrequest->location);
+          FILEREC* pFile = s_cdrequest->file;
           if (pFile->crcavail && pFile->crcstate == 2 && pFile->crcexpected == pFile->block->sizefile) {
             CrcBuffer(nullptr, 0, &pFile->crc, 4);
-            gpCurrentAsyncIORequest->file->crcstate = 4;
+            s_cdrequest->file->crcstate = 4;
           }
         } else {
-          SyncReadFile(pReadBuffer, gpCurrentAsyncIORequest->bytestoread, &gpCurrentAsyncIORequest->bytesread, gpCurrentAsyncIORequest->file, gpCurrentAsyncIORequest->location);
+          SyncReadFile(pReadBuffer, s_cdrequest->bytestoread, &s_cdrequest->bytesread, s_cdrequest->file, s_cdrequest->location);
         }
       } else {
-        gpCurrentAsyncIORequest->bytesread = 0;
+        s_cdrequest->bytesread = 0;
       }
-      if (gpCurrentAsyncIORequest->soundbuffer) {
-        if (gpCurrentAsyncIORequest->bytesread) {
-          HandleAsyncReadError(gpCurrentAsyncIORequest);
-        } else if (gpCurrentAsyncIORequest->bytestoread) {
-          gpCurrentAsyncIORequest->soundbuffer->Stop();
-          if (gpCurrentAsyncIORequest->stream) {
-            gpCurrentAsyncIORequest->stream->fillstatus = 4;
+      if (s_cdrequest->soundbuffer) {
+        if (s_cdrequest->bytesread) {
+          HandleAsyncReadError(s_cdrequest);
+        } else if (s_cdrequest->bytestoread) {
+          s_cdrequest->soundbuffer->Stop();
+          if (s_cdrequest->stream) {
+            s_cdrequest->stream->fillstatus = 4;
           }
         }
       }
-      if (gpCurrentAsyncIORequest->asyncparam && gpCurrentAsyncIORequest->asyncparam->pvCallback) {
-        if (gpCurrentAsyncIORequest->file->crcavail && gpCurrentAsyncIORequest->file->crcstate == 4 && gpCurrentAsyncIORequest->file->crc != gpCurrentAsyncIORequest->file->block->crc) {
-          SErr::SErrDisplayError(0x85100083, gpCurrentAsyncIORequest->file->name, -4, nullptr, 0, 1);
+      if (s_cdrequest->asyncparam && s_cdrequest->asyncparam->pvCallback) {
+        if (s_cdrequest->file->crcavail && s_cdrequest->file->crcstate == 4 && s_cdrequest->file->crc != s_cdrequest->file->block->crc) {
+          SErr::SErrDisplayError(0x85100083, s_cdrequest->file->name, -4, nullptr, 0, 1);
         }
-        gpCurrentAsyncIORequest->asyncparam->pvCallback(gpCurrentAsyncIORequest->bufferbegin, (uint32_t)((intptr_t)gpCurrentAsyncIORequest->buffer + gpCurrentAsyncIORequest->bytesread - (intptr_t)gpCurrentAsyncIORequest->bufferbegin), gpCurrentAsyncIORequest->asyncparam);
+        s_cdrequest->asyncparam->pvCallback(s_cdrequest->bufferbegin, (uint32_t)((intptr_t)s_cdrequest->buffer + s_cdrequest->bytesread - (intptr_t)s_cdrequest->bufferbegin), s_cdrequest->asyncparam);
       }
 
-      HANDLE hEvent = gpCurrentAsyncIORequest->event;
+      HANDLE hEvent = s_cdrequest->event;
       EnterCriticalSection(&gSFileCritSect);
-      if (gpCurrentAsyncIORequest->autodelrequest) {
-        delete gpCurrentAsyncIORequest;
+      if (s_cdrequest->autodelrequest) {
+        delete s_cdrequest;
       }
-      gpCurrentAsyncIORequest = nullptr;
+      s_cdrequest = nullptr;
       LeaveCriticalSection(&gSFileCritSect);
       if (hEvent) {
         SetEvent(hEvent);
       }
     }
 
-    gbAsyncIOWorkerShutdown = 0;
+    s_cdshutdown = 0;
     return 0;
 }
 
 // @blizzard CreateCdThread (SFILE.CPP)
 // 1.14d mac: 00013132
 void __stdcall CreateCdThread() {
-    if (ghAsyncIOThread) {
+    if (s_cdthread) {
       return;
     }
 
-    /* LPCSTR lpName for CreateEventA */ /* BOOL bInitialState for CreateEventA */ /* BOOL bManualReset for CreateEventA */ /* LPSECURITY_ATTRIBUTES lpEventAttributes for CreateEventA */ ghAsyncIOEvent = CreateEventA((LPSECURITY_ATTRIBUTES)0x0, 0, 0, (LPCSTR)0x0);
-    /* LPDWORD lpThreadId for CreateThread */ /* DWORD dwCreationFlags for CreateThread */ /* LPVOID lpParameter for CreateThread */ /* LPTHREAD_START_ROUTINE lpStartAddress for CreateThread */ /* SIZE_T dwStackSize for CreateThread */ /* LPSECURITY_ATTRIBUTES lpThreadAttributes for CreateThread */ ghAsyncIOThread = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, (LPTHREAD_START_ROUTINE)CdThreadProc, (LPVOID)0x0, 0, (LPDWORD)&gdwCdThreadId);
-    /* int nPriority for SetThreadPriority */ /* HANDLE hThread for SetThreadPriority */ SetThreadPriority(ghAsyncIOThread, 1);
+    /* LPCSTR lpName for CreateEventA */ /* BOOL bInitialState for CreateEventA */ /* BOOL bManualReset for CreateEventA */ /* LPSECURITY_ATTRIBUTES lpEventAttributes for CreateEventA */ s_cdevent = CreateEventA((LPSECURITY_ATTRIBUTES)0x0, 0, 0, (LPCSTR)0x0);
+    /* LPDWORD lpThreadId for CreateThread */ /* DWORD dwCreationFlags for CreateThread */ /* LPVOID lpParameter for CreateThread */ /* LPTHREAD_START_ROUTINE lpStartAddress for CreateThread */ /* SIZE_T dwStackSize for CreateThread */ /* LPSECURITY_ATTRIBUTES lpThreadAttributes for CreateThread */ s_cdthread = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, (LPTHREAD_START_ROUTINE)CdThreadProc, (LPVOID)0x0, 0, (LPDWORD)&s_cdthreadid);
+    /* int nPriority for SetThreadPriority */ /* HANDLE hThread for SetThreadPriority */ SetThreadPriority(s_cdthread, 1);
 }
 
 int __fastcall GetCdThread(DWORD * pThreadId, HANDLE * pThreadHandle) {
     CreateCdThread();
-    HANDLE hThread = ghAsyncIOThread;
-    DWORD dwThreadId = gdwCdThreadId;
-    *pThreadId = gdwCdThreadId;
+    HANDLE hThread = s_cdthread;
+    DWORD dwThreadId = s_cdthreadid;
+    *pThreadId = s_cdthreadid;
     *pThreadHandle = hThread;
     return dwThreadId;
 }
@@ -4402,7 +4402,7 @@ static void SetRequestUrgentByBuffer(void * pReadBuffer, BOOL bUrgent) {
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSFileCritSect);
     REQUEST* iterate_delete;
     // ITERATELIST: the macro's second loop variable iterate_delete is never set here.
-    for (pAsyncRequest = (REQUEST*)STORMLIST_Head(&gSFileAsyncReqQueue), iterate_delete = nullptr; (intptr_t)pAsyncRequest > 0; iterate_delete ? (pAsyncRequest = nullptr, iterate_delete = nullptr, pAsyncRequest) : pAsyncRequest = pAsyncRequest->m_next) {
+    for (pAsyncRequest = (REQUEST*)STORMLIST_Head(&s_cdreqlist), iterate_delete = nullptr; (intptr_t)pAsyncRequest > 0; iterate_delete ? (pAsyncRequest = nullptr, iterate_delete = nullptr, pAsyncRequest) : pAsyncRequest = pAsyncRequest->m_next) {
       if (pAsyncRequest->bufferbegin == pReadBuffer) {
         pAsyncRequest->urgent = bUrgent;
       }
@@ -4429,7 +4429,7 @@ int __stdcall CancelAsyncRequestWithStatus(void * nRequestHandle) {
     return nResult;
 }
 
-// Cancels all async I/O requests for a file handle. Validates handle, iterates gSFileStreamRecordList.pNext list, cancels any matching requests (including gpCurrentAsyncIORequest if active), unlinks from queue, decrements refcount, and frees when refcount hits zero. Clears file handle's async flag (offset 0x134). Returns 1 on success, 0 if handle invalid.
+// Cancels all async I/O requests for a file handle. Validates handle, iterates s_streamlist.pNext list, cancels any matching requests (including s_cdrequest if active), unlinks from queue, decrements refcount, and frees when refcount hits zero. Clears file handle's async flag (offset 0x134). Returns 1 on success, 0 if handle invalid.
 // 1.14d mac: 000128ed
 BOOL __stdcall SFileDdaEnd(FILEREC * handle) {
     AUDIOSTREAM* pNextRequest;
@@ -4444,13 +4444,13 @@ BOOL __stdcall SFileDdaEnd(FILEREC * handle) {
     }
 
     AUDIOSTREAM** pPrevLink;
-    pCurrentRequest = (AUDIOSTREAM*)gSFileStreamRecordList.head.pNext;
-    if (gSFileStreamRecordList.head.pNext > 0) {
+    pCurrentRequest = (AUDIOSTREAM*)s_streamlist.head.pNext;
+    if (s_streamlist.head.pNext > 0) {
       do {
         pNextRequest = (intptr_t)pCurrentRequest->m_next <= 0 ? nullptr : pCurrentRequest->m_next;
         if (pCurrentRequest->file == handle) {
-          if (gpCurrentAsyncIORequest && gpCurrentAsyncIORequest->soundbuffer && gpCurrentAsyncIORequest->soundbuffer == pCurrentRequest->soundbuffer) {
-            gpCurrentAsyncIORequest->soundbuffer = 0;
+          if (s_cdrequest && s_cdrequest->soundbuffer && s_cdrequest->soundbuffer == pCurrentRequest->soundbuffer) {
+            s_cdrequest->soundbuffer = 0;
           }
 
           CancelRequest(nullptr, (FILEREC*)pCurrentRequest->soundbuffer);
@@ -4480,7 +4480,7 @@ BOOL __stdcall SFileDdaEnd(FILEREC * handle) {
     return 1;
 }
 
-// Re-prioritises the queued Storm reads into pReadBuffer: SetRequestUrgentByBuffer(pReadBuffer, nPriority > 0), then signals ghAsyncIOEvent if nPriority > 0. SetLastError(0x57) on a NULL buffer. Fog AsyncData passes D2AsyncData_Line0x128.ptBuffer (+0x3c).
+// Re-prioritises the queued Storm reads into pReadBuffer: SetRequestUrgentByBuffer(pReadBuffer, nPriority > 0), then signals s_cdevent if nPriority > 0. SetLastError(0x57) on a NULL buffer. Fog AsyncData passes D2AsyncData_Line0x128.ptBuffer (+0x3c).
 void __stdcall SetRequestPriorityByBuffer(void * pReadBuffer, int nPriority) {
     D2_CHECKS_BEGIN;
     D2_CHECK(pReadBuffer);
@@ -4490,7 +4490,7 @@ void __stdcall SetRequestPriorityByBuffer(void * pReadBuffer, int nPriority) {
       return;
     }
 
-    /* HANDLE hEvent for SetEvent */ SetEvent(ghAsyncIOEvent);
+    /* HANDLE hEvent for SetEvent */ SetEvent(s_cdevent);
 }
 
 // Synchronous or async file read from Storm archive - handles large files with chunked I/O
@@ -4757,11 +4757,11 @@ static uint32_t FindChunk(int32_t nChunkId, FILEREC * pMPQFile, int * pnChunkSiz
       if (!bReadOk) {
         return 0;
       }
-      if (sChunkHeader.nChunkId == nChunkId) {
+      if (sChunkHeader.ckid == nChunkId) {
         break;
       }
 
-      nSeekPos = SFileSetFilePointer(pMPQFile, sChunkHeader.nChunkSize, nullptr, 1);
+      nSeekPos = SFileSetFilePointer(pMPQFile, sChunkHeader.size, nullptr, 1);
       if (nSeekPos == -1) {
         return 0;
       }
@@ -4769,7 +4769,7 @@ static uint32_t FindChunk(int32_t nChunkId, FILEREC * pMPQFile, int * pnChunkSiz
       bReadOk = SFileReadFile(pMPQFile, &sChunkHeader, 8, nullptr, (LPOVERLAPPED)0x0);
     }
 
-    *pnChunkSize = sChunkHeader.nChunkSize;
+    *pnChunkSize = sChunkHeader.size;
     nSeekPos = SFileSetFilePointer(pMPQFile, 0, nullptr, 1);
     pnChunkSize[1] = nSeekPos;
     return (uint32_t)(nSeekPos != -1);
@@ -4792,7 +4792,7 @@ BOOL __stdcall SFileDdaBeginEx(FILEREC * handle, uint32_t buffersize, uint32_t f
     D2_CHECK(buffersize);
     D2_CHECKS_ASSUME_(buffersize);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
-    if (!g_pDirectSound) {
+    if (!s_directsound) {
       SErr::SErrSetLastError(0x85100071);
       return 0;
     }
@@ -4815,8 +4815,8 @@ BOOL __stdcall SFileDdaBeginEx(FILEREC * handle, uint32_t buffersize, uint32_t f
       gnSSystemWaveBufferSize = 0x4000;
     }
     WAVECHUNKSIZE = gnSSystemWaveBufferSize;
-    if (!ghAsyncIOCompletionPort) {
-      ghAsyncIOCompletionPort = SMem::SMemAlloc(WAVECHUNKSIZE, ".\\SOURCE\\SFILE.CPP", 0xc5d, 0);
+    if (!s_soundreadbuffer) {
+      s_soundreadbuffer = SMem::SMemAlloc(WAVECHUNKSIZE, ".\\SOURCE\\SFILE.CPP", 0xc5d, 0);
     }
     if (pValidatedFile->archive) {
       if (pValidatedFile->archive->nArchiveType == 0 || pValidatedFile->archive->nArchiveType == 1) {
@@ -4878,7 +4878,7 @@ BOOL __stdcall SFileDdaBeginEx(FILEREC * handle, uint32_t buffersize, uint32_t f
             }
             sBufferDesc.dwBufferBytes = buffersize;
             sBufferDesc.lpwfxFormat = &sWaveFormat;
-            g_pDirectSound->CreateSoundBuffer(&sBufferDesc, (void**)&soundbuffer, nullptr);
+            s_directsound->CreateSoundBuffer(&sBufferDesc, (void**)&soundbuffer, nullptr);
             if (!soundbuffer) {
               return 0;
             }
@@ -4891,7 +4891,7 @@ BOOL __stdcall SFileDdaBeginEx(FILEREC * handle, uint32_t buffersize, uint32_t f
           }
 
           EnterCriticalSection(&gSFileCritSect);
-          AUDIOSTREAM* pAudioStreamRec = (AUDIOSTREAM*)AllocFileRecord4((int**)&gSFileStreamRecordList, 2, 0, 0);
+          AUDIOSTREAM* pAudioStreamRec = (AUDIOSTREAM*)AllocFileRecord4((int**)&s_streamlist, 2, 0, 0);
           pAudioStreamRec->file = pValidatedFile;
           pAudioStreamRec->soundbuffersize = buffersize;
           pAudioStreamRec->bytespersecond = sWaveFormat.nAvgBytesPerSec;
@@ -4913,7 +4913,7 @@ BOOL __stdcall SFileDdaBeginEx(FILEREC * handle, uint32_t buffersize, uint32_t f
           pValidatedFile->dda = 1;
           LeaveCriticalSection(&gSFileCritSect);
           CreateCdThread();
-          SetEvent(ghAsyncIOEvent);
+          SetEvent(s_cdevent);
           return 1;
         }
       }
@@ -4991,13 +4991,13 @@ int __fastcall OpenArchive(ARCHIVEREC * ppArchive, uint32_t nFlags, int32_t bAll
     }
 
     ARCHIVEREC* pInsertBefore;
-    for (pInsertBefore = (ARCHIVEREC*)STORMLIST_GetHead(&gMpqArchiveList); pInsertBefore;
+    for (pInsertBefore = (ARCHIVEREC*)STORMLIST_GetHead(&s_archivelist); pInsertBefore;
          pInsertBefore = (intptr_t)pInsertBefore->pNext > 0 ? pInsertBefore->pNext : nullptr) {
       if (pInsertBefore->priority <= ppArchive->priority) {
         break;
       }
     }
-    STORMLIST_LinkNode(&gMpqArchiveList, ppArchive, STORMLIST_LINK_BEFORE, pInsertBefore);
+    STORMLIST_LinkNode(&s_archivelist, ppArchive, STORMLIST_LINK_BEFORE, pInsertBefore);
     if (ppArchive->nArchiveType) {
       CreateCdThread();
     } else if ((nFlags & 1) && !bAllowEmpty) {
@@ -5155,12 +5155,12 @@ int __stdcall SFileOpenFileAsArchive(ARCHIVEREC * ownerarchive, char * filename,
 }
 
 void StaticInitGMpqArchiveList() {
-    gMpqArchiveList.head.pNext = ~(uintptr_t)&gMpqArchiveList.head;
+    s_archivelist.head.pNext = ~(uintptr_t)&s_archivelist.head;
     atexit(StaticFiniGMpqArchiveList);
 }
 
 void StaticInitGSFileAsyncReqQueue() {
-    gSFileAsyncReqQueue.head.pNext = ~(uintptr_t)&gSFileAsyncReqQueue.head;
+    s_cdreqlist.head.pNext = ~(uintptr_t)&s_cdreqlist.head;
     atexit(StaticFiniGSFileAsyncReqQueue);
 }
 
@@ -5170,22 +5170,22 @@ void StaticInitSFileCriticalSection() {
 }
 
 void StaticInitGSFileOpenFileList() {
-    gSFileOpenFileList.head.pNext = ~(uintptr_t)&gSFileOpenFileList.head;
+    s_filelist.head.pNext = ~(uintptr_t)&s_filelist.head;
     atexit(StaticFiniGSFileOpenFileList);
 }
 
 void StaticInitGSFileAudioStreamList() {
-    gSFileAudioStreamList.head.pNext = ~(uintptr_t)&gSFileAudioStreamList.head;
+    s_signalList.head.pNext = ~(uintptr_t)&s_signalList.head;
     atexit(StaticFiniGSFileAudioStreamList);
 }
 
 void StaticInitGSFileStreamRecordList() {
-    gSFileStreamRecordList.head.pNext = ~(uintptr_t)&gSFileStreamRecordList.head;
+    s_streamlist.head.pNext = ~(uintptr_t)&s_streamlist.head;
     atexit(StaticFiniGSFileStreamRecordList);
 }
 
 void StaticInitLzwCriticalSection() {
-    InitializeCriticalSection(&gSFileExplodeCritSect);
+    InitializeCriticalSection(&s_lzwcrit);
     atexit(StaticFiniLzwCriticalSection);
 }
 
@@ -5194,82 +5194,82 @@ void StaticFiniSFileCriticalSection() {
 }
 
 void StaticFiniLzwCriticalSection() {
-    DeleteCriticalSection(&gSFileExplodeCritSect);
+    DeleteCriticalSection(&s_lzwcrit);
 }
 
-// Runs at exit: removes every element from the open MPQ archive list gMpqArchiveList, then unlinks the list head itself.
+// Runs at exit: removes every element from the open MPQ archive list s_archivelist, then unlinks the list head itself.
 void StaticFiniGMpqArchiveList() {
     StormLinkStrc** pNextLink;
-    ((TSList<::ARCHIVEREC, TSGetLink<::ARCHIVEREC>>*)&gMpqArchiveList)->UnlinkAll();
-    if (!gMpqArchiveList.head.pPrevLink) {
+    ((TSList<::ARCHIVEREC, TSGetLink<::ARCHIVEREC>>*)&s_archivelist)->UnlinkAll();
+    if (!s_archivelist.head.pPrevLink) {
       return;
     }
 
-    pNextLink = (StormLinkStrc**)D2_StormNextLink(&gMpqArchiveList.head, -1);
-    *pNextLink = gMpqArchiveList.head.pPrevLink;
-    gMpqArchiveList.head.pPrevLink->pNext = gMpqArchiveList.head.pNext;
-    gMpqArchiveList.head.pPrevLink = 0;
-    gMpqArchiveList.head.pNext = 0;
+    pNextLink = (StormLinkStrc**)D2_StormNextLink(&s_archivelist.head, -1);
+    *pNextLink = s_archivelist.head.pPrevLink;
+    s_archivelist.head.pPrevLink->pNext = s_archivelist.head.pNext;
+    s_archivelist.head.pPrevLink = 0;
+    s_archivelist.head.pNext = 0;
 }
 
-// Runs at exit: removes every element from the async file request queue gSFileAsyncReqQueue, then unlinks the list head itself.
+// Runs at exit: removes every element from the async file request queue s_cdreqlist, then unlinks the list head itself.
 void StaticFiniGSFileAsyncReqQueue() {
     StormLinkStrc** pNextLink;
-    ((TSList<::REQUEST, TSGetLink<::REQUEST>>*)&gSFileAsyncReqQueue)->UnlinkAll();
-    if (!gSFileAsyncReqQueue.head.pPrevLink) {
+    ((TSList<::REQUEST, TSGetLink<::REQUEST>>*)&s_cdreqlist)->UnlinkAll();
+    if (!s_cdreqlist.head.pPrevLink) {
       return;
     }
 
-    pNextLink = (StormLinkStrc**)D2_StormNextLink(&gSFileAsyncReqQueue.head, -1);
-    *pNextLink = gSFileAsyncReqQueue.head.pPrevLink;
-    gSFileAsyncReqQueue.head.pPrevLink->pNext = gSFileAsyncReqQueue.head.pNext;
-    gSFileAsyncReqQueue.head.pPrevLink = 0;
-    gSFileAsyncReqQueue.head.pNext = 0;
+    pNextLink = (StormLinkStrc**)D2_StormNextLink(&s_cdreqlist.head, -1);
+    *pNextLink = s_cdreqlist.head.pPrevLink;
+    s_cdreqlist.head.pPrevLink->pNext = s_cdreqlist.head.pNext;
+    s_cdreqlist.head.pPrevLink = 0;
+    s_cdreqlist.head.pNext = 0;
 }
 
-// Runs at exit: removes every element from the open file list gSFileOpenFileList, then unlinks the list head itself.
+// Runs at exit: removes every element from the open file list s_filelist, then unlinks the list head itself.
 void StaticFiniGSFileOpenFileList() {
     StormLinkStrc** pNextLink;
-    ((TSList<::FILEREC, TSGetLink<::FILEREC>>*)&gSFileOpenFileList)->UnlinkAll();
-    if (!gSFileOpenFileList.head.pPrevLink) {
+    ((TSList<::FILEREC, TSGetLink<::FILEREC>>*)&s_filelist)->UnlinkAll();
+    if (!s_filelist.head.pPrevLink) {
       return;
     }
 
-    pNextLink = (StormLinkStrc**)D2_StormNextLink(&gSFileOpenFileList.head, -1);
-    *pNextLink = gSFileOpenFileList.head.pPrevLink;
-    gSFileOpenFileList.head.pPrevLink->pNext = gSFileOpenFileList.head.pNext;
-    gSFileOpenFileList.head.pPrevLink = 0;
-    gSFileOpenFileList.head.pNext = 0;
+    pNextLink = (StormLinkStrc**)D2_StormNextLink(&s_filelist.head, -1);
+    *pNextLink = s_filelist.head.pPrevLink;
+    s_filelist.head.pPrevLink->pNext = s_filelist.head.pNext;
+    s_filelist.head.pPrevLink = 0;
+    s_filelist.head.pNext = 0;
 }
 
-// Runs at exit: removes every element from the audio stream list gSFileAudioStreamList, then unlinks the list head itself.
+// Runs at exit: removes every element from the audio stream list s_signalList, then unlinks the list head itself.
 void StaticFiniGSFileAudioStreamList() {
     StormLinkStrc** pNextLink;
-    ((TSList<::EVENTREC, TSGetLink<::EVENTREC>>*)&gSFileAudioStreamList)->UnlinkAll();
-    if (!gSFileAudioStreamList.head.pPrevLink) {
+    ((TSList<::EVENTREC, TSGetLink<::EVENTREC>>*)&s_signalList)->UnlinkAll();
+    if (!s_signalList.head.pPrevLink) {
       return;
     }
 
-    pNextLink = (StormLinkStrc**)D2_StormNextLink(&gSFileAudioStreamList.head, -1);
-    *pNextLink = gSFileAudioStreamList.head.pPrevLink;
-    gSFileAudioStreamList.head.pPrevLink->pNext = gSFileAudioStreamList.head.pNext;
-    gSFileAudioStreamList.head.pPrevLink = 0;
-    gSFileAudioStreamList.head.pNext = 0;
+    pNextLink = (StormLinkStrc**)D2_StormNextLink(&s_signalList.head, -1);
+    *pNextLink = s_signalList.head.pPrevLink;
+    s_signalList.head.pPrevLink->pNext = s_signalList.head.pNext;
+    s_signalList.head.pPrevLink = 0;
+    s_signalList.head.pNext = 0;
 }
 
-// Runs at exit: removes every element from the stream record list gSFileStreamRecordList, then unlinks the list head itself.
+// Runs at exit: removes every element from the stream record list s_streamlist, then unlinks the list head itself.
 void StaticFiniGSFileStreamRecordList() {
     StormLinkStrc** pNextLink;
-    ((TSList<::AUDIOSTREAM, TSGetLink<::AUDIOSTREAM>>*)&gSFileStreamRecordList)->UnlinkAll();
-    if (!gSFileStreamRecordList.head.pPrevLink) {
+    ((TSList<::AUDIOSTREAM, TSGetLink<::AUDIOSTREAM>>*)&s_streamlist)->UnlinkAll();
+    if (!s_streamlist.head.pPrevLink) {
       return;
     }
 
-    pNextLink = (StormLinkStrc**)D2_StormNextLink(&gSFileStreamRecordList.head, -1);
-    *pNextLink = gSFileStreamRecordList.head.pPrevLink;
-    gSFileStreamRecordList.head.pPrevLink->pNext = gSFileStreamRecordList.head.pNext;
-    gSFileStreamRecordList.head.pPrevLink = 0;
-    gSFileStreamRecordList.head.pNext = 0;
+    pNextLink = (StormLinkStrc**)D2_StormNextLink(&s_streamlist.head, -1);
+    *pNextLink = s_streamlist.head.pPrevLink;
+    s_streamlist.head.pPrevLink->pNext = s_streamlist.head.pNext;
+    s_streamlist.head.pPrevLink = 0;
+    s_streamlist.head.pNext = 0;
 }
 
 static void * keep_00419bd0 = (0 ? (ReleaseAudioStream(*(AUDIOSTREAM * *)0), (void *)0) : (void *)0);

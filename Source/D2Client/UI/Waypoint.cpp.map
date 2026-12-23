@@ -338,7 +338,7 @@
       ],
       "usedTypes": [
         "ROOM",
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "UNIT"
       ],
       "dh": "5dbd560d",
@@ -429,7 +429,7 @@
         "SoundPlaySound"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "int32_t",
         "uint32_t"
       ],
@@ -467,7 +467,7 @@
       ],
       "usedTypes": [
         "ROOM",
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "UNIT",
         "int32_t"
       ],

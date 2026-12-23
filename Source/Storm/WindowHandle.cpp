@@ -16,11 +16,11 @@ static_assert(sizeof(void*) != 4 || sizeof(StormWndRecStrc) == 0xc, "SMemAlloc(s
 
 #ifndef RECON_FPTD_pfnStormMsgIdleCallback
 #define RECON_FPTD_pfnStormMsgIdleCallback
-typedef int (__stdcall *pfnStormMsgIdleCallback)(int nIdleIteration);
+typedef int (__stdcall *SMSGIDLEPROC)(int nIdleIteration);
 #endif
 #ifndef RECON_FPTD_pfnSEvtHandler
 #define RECON_FPTD_pfnSEvtHandler
-typedef void (__stdcall *pfnSEvtHandler)(void * pData);
+typedef void (__stdcall *SEVTHANDLER)(void * pData);
 #endif
 
 static char gszTypeNameWNDREC[16] = {
@@ -48,7 +48,7 @@ StormLinkedListStrc s_wndlist = {
         /* .pNext = */ 0x0
     }
 }; D2_GLOBAL_GUARD(s_wndlist, "s_wndlist");
-static HWND gpActiveWindow = 0; D2_STATIC_GUARD(gpActiveWindow, "gpActiveWindow");
+static HWND s_defaultwindow = 0; D2_STATIC_GUARD(s_defaultwindow, "s_defaultwindow");
 
 namespace Storm::WindowHandle {
 
@@ -61,7 +61,7 @@ uint32_t __stdcall SErrIsErrorDialogActive() {
 }
 
 // @blizzard SMsgDoMessageLoop (SMSG.CPP)
-WPARAM __stdcall SMsgDoMessageLoop(pfnStormMsgIdleCallback idleproc, uint32_t cleanuponquit) {
+WPARAM __stdcall SMsgDoMessageLoop(SMSGIDLEPROC idleproc, uint32_t cleanuponquit) {
     BOOL bHasMsg;
     int nCallbackResult;
     tagMSG msg;
@@ -89,8 +89,8 @@ WPARAM __stdcall SMsgDoMessageLoop(pfnStormMsgIdleCallback idleproc, uint32_t cl
     }
 }
 
-HWND __stdcall WndGetActiveWindow() {
-    return gpActiveWindow;
+HWND __stdcall SMsgGetDefaultWindow() {
+    return s_defaultwindow;
 }
 
 // @blizzard SMsgPopRegisterState (SMSG.CPP)
@@ -111,8 +111,8 @@ uint32_t __stdcall SMsgPushRegisterState(HWND window) {
     return 1;
 }
 
-BOOL __stdcall WndSetActiveWindow(HWND pWindow) {
-    gpActiveWindow = pWindow;
+BOOL __stdcall SMsgSetDefaultWindow(HWND pWindow) {
+    s_defaultwindow = pWindow;
     return 1;
 }
 
@@ -446,8 +446,8 @@ StormWndRecStrc * __fastcall FindWindow(HWND nHandle) {
 
 // @blizzard DeleteWindow (SMSG.CPP)
 static void DeleteWindow(HWND window) {
-    if (window == gpActiveWindow) {
-      gpActiveWindow = (HWND)0x0;
+    if (window == s_defaultwindow) {
+      s_defaultwindow = (HWND)0x0;
     }
 
     StormWndRecStrc* pRecord = FindWindow(window);
@@ -463,7 +463,7 @@ static void DeleteWindow(HWND window) {
 }
 
 // @blizzard InternalRegister (SMSG.CPP)
-static int __stdcall InternalRegister(HWND window, pfnSEvtHandler handler, uint32_t type, uint32_t id) {
+static int __stdcall InternalRegister(HWND window, SEVTHANDLER handler, uint32_t type, uint32_t id) {
     D2_CHECKS_BEGIN;
     D2_CHECK(handler);
     D2_CHECKS_END(Source::SErr::SErrSetLastError(0x57), 0);
@@ -477,7 +477,7 @@ static int __stdcall InternalRegister(HWND window, pfnSEvtHandler handler, uint3
 }
 
 // @blizzard InternalUnregister (SMSG.CPP)
-static void __stdcall InternalUnregister(uint32_t type, uint32_t id, pfnSEvtHandler handler, HWND window) {
+static void __stdcall InternalUnregister(uint32_t type, uint32_t id, SEVTHANDLER handler, HWND window) {
     StormWndRecStrc* nRecord = FindWindow(window);
     if (!nRecord) {
       AddWindow(window);
@@ -496,7 +496,7 @@ int DeleteAllWindows() {
 
 // @blizzard SMsgDispatchMessage (SMSG.CPP)
 BOOL __stdcall SMsgDispatchMessage(HWND window, UINT message, WPARAM wparam, LPARAM lparam, BOOL * useresult, LRESULT * result) {
-    D2UIMouseMsgStrc hMsgWnd;
+    PARAMS hMsgWnd;
     uint32_t dwEventTag;
     if (useresult) {
       *useresult = 0;
@@ -505,18 +505,18 @@ BOOL __stdcall SMsgDispatchMessage(HWND window, UINT message, WPARAM wparam, LPA
       *result = 0;
     }
 
-    hMsgWnd.hWnd = window;
-    hMsgWnd.uMsg = message;
-    hMsgWnd.nWParam = wparam;
-    hMsgWnd.uLParam.nLParam = lparam;
+    hMsgWnd.window = window;
+    hMsgWnd.message = message;
+    hMsgWnd.wparam = wparam;
+    hMsgWnd.lparam.nLParam = lparam;
     if (message == 0x111) {
-      hMsgWnd.nCmdCode = (uint32_t)(wparam >> 0x10);
+      hMsgWnd.notifycode = (uint32_t)(wparam >> 0x10);
     } else {
-      hMsgWnd.nCmdCode = 0;
+      hMsgWnd.notifycode = 0;
     }
 
-    hMsgWnd.bHandled = 0;
-    hMsgWnd.dwResult = 0;
+    hMsgWnd.useresult = 0;
+    hMsgWnd.result = 0;
     HWND hCur = window;
     do {
       uint32_t nMsgParam;
@@ -537,15 +537,15 @@ BOOL __stdcall SMsgDispatchMessage(HWND window, UINT message, WPARAM wparam, LPA
           }
         }
       }
-      if (!hCur || hCur != gpActiveWindow) {
+      if (!hCur || hCur != s_defaultwindow) {
         if (message == 0x82) {
           DeleteWindow(window);
         }
         if (useresult) {
-          *useresult = hMsgWnd.bHandled;
+          *useresult = hMsgWnd.useresult;
         }
         if (result) {
-          *result = hMsgWnd.dwResult;
+          *result = hMsgWnd.result;
         }
 
         return 1;
@@ -556,42 +556,42 @@ BOOL __stdcall SMsgDispatchMessage(HWND window, UINT message, WPARAM wparam, LPA
 }
 
 // @blizzard SMsgRegisterCommand (SMSG.CPP)
-void __stdcall SMsgRegisterCommand(HWND window, uint32_t id, pfnSEvtHandler handler) {
+void __stdcall SMsgRegisterCommand(HWND window, uint32_t id, SEVTHANDLER handler) {
     InternalRegister(window, handler, 0x534d5348, id);
 }
 
 // @blizzard SMsgRegisterKeyDown (SMSG.CPP)
-void __stdcall SMsgRegisterKeyDown(HWND window, uint32_t id, pfnSEvtHandler handler) {
+void __stdcall SMsgRegisterKeyDown(HWND window, uint32_t id, SEVTHANDLER handler) {
     InternalRegister(window, handler, 0x534d5349, id);
 }
 
 // @blizzard SMsgRegisterKeyUp (SMSG.CPP)
-void __stdcall SMsgRegisterKeyUp(HWND window, uint32_t id, pfnSEvtHandler handler) {
+void __stdcall SMsgRegisterKeyUp(HWND window, uint32_t id, SEVTHANDLER handler) {
     InternalRegister(window, handler, 0x534d534a, id);
 }
 
 // @blizzard SMsgRegisterMessage (SMSG.CPP)
-void __stdcall SMsgRegisterMessage(HWND window, uint32_t id, pfnSEvtHandler handler) {
+void __stdcall SMsgRegisterMessage(HWND window, uint32_t id, SEVTHANDLER handler) {
     InternalRegister(window, handler, 0x534d5347, id);
 }
 
 // @blizzard SMsgUnregisterCommand (SMSG.CPP)
-void __stdcall SMsgUnregisterCommand(HWND window, uint32_t id, pfnSEvtHandler handler) {
+void __stdcall SMsgUnregisterCommand(HWND window, uint32_t id, SEVTHANDLER handler) {
     InternalUnregister(0x534d5348, id, handler, window);
 }
 
 // @blizzard SMsgUnregisterKeyDown (SMSG.CPP)
-void __stdcall SMsgUnregisterKeyDown(HWND window, uint32_t id, pfnSEvtHandler handler) {
+void __stdcall SMsgUnregisterKeyDown(HWND window, uint32_t id, SEVTHANDLER handler) {
     InternalUnregister(0x534d5349, id, handler, window);
 }
 
 // @blizzard SMsgUnregisterKeyUp (SMSG.CPP)
-void __stdcall SMsgUnregisterKeyUp(HWND window, uint32_t id, pfnSEvtHandler handler) {
+void __stdcall SMsgUnregisterKeyUp(HWND window, uint32_t id, SEVTHANDLER handler) {
     InternalUnregister(0x534d534a, id, handler, window);
 }
 
 // @blizzard SMsgUnregisterMessage (SMSG.CPP)
-void __stdcall SMsgUnregisterMessage(HWND window, uint32_t id, pfnSEvtHandler handler) {
+void __stdcall SMsgUnregisterMessage(HWND window, uint32_t id, SEVTHANDLER handler) {
     InternalUnregister(0x534d5347, id, handler, window);
 }
 
@@ -609,7 +609,7 @@ LRESULT __stdcall GenericWndProc(HWND window, uint32_t message, WPARAM wparam, L
     return lResult;
 }
 
-uint8_t * __stdcall WndGetWndProc(int32_t nResourceId) {
+uint8_t * __stdcall SMsgGetGenericWndProc(int32_t nResourceId) {
     D2_CHECKS_BEGIN;
     D2_CHECK(!nResourceId);
     D2_CHECKS_END(Source::SErr::SErrSetLastError(0x57), nullptr);

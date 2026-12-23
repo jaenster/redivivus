@@ -358,7 +358,7 @@ int __stdcall GetQueuedPrimaryClick() {
 
 // Handle under-mouse primary click: set queued click, build flags, call ClickMap(0,...).
 // 1.14d mac: 00071f91
-void __stdcall UnderMousePrimaryClick(D2UIMouseMsgStrc * pMsg) {
+void __stdcall UnderMousePrimaryClick(PARAMS * pMsg) {
     gnPrimaryClickState = 4;
     gbMouseButtonEventPending = 0;
     Select::SetCanBeSelectedToFalse();
@@ -379,11 +379,11 @@ void __stdcall UnderMousePrimaryClick(D2UIMouseMsgStrc * pMsg) {
       mouseEventFlags |= 4;
     }
     if (pPlayer && UnitGetType(pPlayer) == UNIT_PLAYER) {
-      gQueuedPrimaryClick = UNIT::Player::ClickMap(0, (uint32_t)pMsg->uLParam.sMousePos.nMouseX, (uint32_t)pMsg->uLParam.sMousePos.nMouseY, mouseEventFlags);
+      gQueuedPrimaryClick = UNIT::Player::ClickMap(0, (uint32_t)pMsg->lparam.sMousePos.nMouseX, (uint32_t)pMsg->lparam.sMousePos.nMouseY, mouseEventFlags);
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
@@ -447,7 +447,7 @@ void __stdcall ProcessPrimaryClickImmediate() {
 
 // WM_LBUTTONUP handler: forwards to ProcessPrimaryClickImmediate.
 // 1.14d mac: 00072064
-void __stdcall InputHandlePrimaryClickUp(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputHandlePrimaryClickUp(PARAMS * pMsg) {
     ProcessPrimaryClickImmediate();
 }
 
@@ -472,7 +472,7 @@ static inline BOOL InputIsPointInRightPanel(int32_t nX, int32_t nY) {
 }
 
 // The player pointer stays in ECX across the call to GetMouseClickFlags (MOV ECX,EAX after GetPlayerUnitUI, CALL GetMouseClickFlags, TEST ECX,ECX): GetMouseClickFlags (0044bec0) writes only EAX.
-void __stdcall InputHandleRightClick(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputHandleRightClick(PARAMS * pMsg) {
     gnMouseButtonEventState = 4;
     gbMouseButtonEventPending = 0;
     Select::SetCanBeSelectedToFalse();
@@ -480,13 +480,13 @@ void __stdcall InputHandleRightClick(D2UIMouseMsgStrc * pMsg) {
       return;
     }
 
-    int32_t nMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
-    int32_t nMouseX = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
+    int32_t nMouseY = (int32_t)pMsg->lparam.sMousePos.nMouseY;
+    int32_t nMouseX = (int32_t)pMsg->lparam.sMousePos.nMouseX;
     BOOL bInLeftPanel = InputIsPointInLeftPanel(nMouseX, nMouseY);
     BOOL bInRightPanel = InputIsPointInRightPanel(nMouseX, nMouseY);
     if (bInLeftPanel || bInRightPanel) {
-      pMsg->bHandled = 0;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 0;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
@@ -495,11 +495,11 @@ void __stdcall InputHandleRightClick(D2UIMouseMsgStrc * pMsg) {
     ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     int32_t nFlags = GetMouseClickFlags();
     if (pPlayer && UnitGetType(pPlayer) == UNIT_PLAYER) {
-      gQueuedSecondaryClick = UNIT::Player::ClickMap(3, (uint32_t)pMsg->uLParam.sMousePos.nMouseX, (uint32_t)pMsg->uLParam.sMousePos.nMouseY, (uint16_t)nFlags);
+      gQueuedSecondaryClick = UNIT::Player::ClickMap(3, (uint32_t)pMsg->lparam.sMousePos.nMouseX, (uint32_t)pMsg->lparam.sMousePos.nMouseY, (uint16_t)nFlags);
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
@@ -538,7 +538,7 @@ void ResetMouseClickState() {
 }
 
 // 1.14d mac: 0007229f
-void __stdcall InputHandleSecondaryClick(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputHandleSecondaryClick(PARAMS * pMsg) {
     gnMouseButtonEventState = 0x10;
     gQueuedSecondaryClick = 0;
     gnQueuedSecondaryClickX = 1;
@@ -550,16 +550,16 @@ void __stdcall InputHandleSecondaryClick(D2UIMouseMsgStrc * pMsg) {
 
     ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (pPlayer && UnitGetType(pPlayer) == UNIT_PLAYER) {
-      gQueuedSecondaryClick = UNIT::Player::ClickMap(5, (uint32_t)pMsg->uLParam.sMousePos.nMouseX, (uint32_t)pMsg->uLParam.sMousePos.nMouseY, (uint16_t)pMsg->nWParam);
+      gQueuedSecondaryClick = UNIT::Player::ClickMap(5, (uint32_t)pMsg->lparam.sMousePos.nMouseX, (uint32_t)pMsg->lparam.sMousePos.nMouseY, (uint16_t)pMsg->wparam);
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 00071822
-void __stdcall InputHandleMouseWheel(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputHandleMouseWheel(PARAMS * pMsg) {
     // Static local variables (originally global data)
     static int gnMouseWheelScrollAccumulator; D2_STATIC_GUARD_BSS(gnMouseWheelScrollAccumulator, "D2Client::GAME::Game::InputHandleMouseWheel::gnMouseWheelScrollAccumulator");
 
@@ -567,81 +567,81 @@ void __stdcall InputHandleMouseWheel(D2UIMouseMsgStrc * pMsg) {
       return;
     }
 
-    short int nWheelDelta = GET_WHEEL_DELTA_WPARAM(pMsg->nWParam); // steer-ok: winuser.h macro
+    short int nWheelDelta = GET_WHEEL_DELTA_WPARAM(pMsg->wparam); // steer-ok: winuser.h macro
     gnMouseWheelScrollAccumulator += nWheelDelta;
     if (abs(gnMouseWheelScrollAccumulator) >= 0x78) {
       UI::CmdTbl::InvokeCallbackByParam(gnMouseWheelScrollAccumulator / 0x78);
       gnMouseWheelScrollAccumulator = 0;
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 000717a8
-void __stdcall InputHandleScrollDown(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputHandleScrollDown(PARAMS * pMsg) {
     if (!ServerLoadingComplete) {
       return;
     }
 
     UI::CmdTbl::InvokeCallback0x1144();
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 000717e5
-void __stdcall InputHandleScrollUp(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputHandleScrollUp(PARAMS * pMsg) {
     if (!ServerLoadingComplete) {
       return;
     }
 
     UI::CmdTbl::InvokeMouseLeftButtonHandler();
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 00071700
-void __stdcall InputHandlePageUpDown(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputHandlePageUpDown(PARAMS * pMsg) {
     if (!ServerLoadingComplete) {
       return;
     }
 
-    short int nScrollDir = GET_WHEEL_DELTA_WPARAM(pMsg->nWParam); // steer-ok: winuser.h macro
+    short int nScrollDir = GET_WHEEL_DELTA_WPARAM(pMsg->wparam); // steer-ok: winuser.h macro
     if (nScrollDir == 1) {
       UI::CmdTbl::InvokeCallback0x1152();
     } else if (nScrollDir == 2) {
       UI::CmdTbl::InvokeCallback0x1148();
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 00071754
-void __stdcall InputHandleScrollToEnd(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputHandleScrollToEnd(PARAMS * pMsg) {
     if (!ServerLoadingComplete) {
       return;
     }
 
-    short int nScrollDir = GET_WHEEL_DELTA_WPARAM(pMsg->nWParam); // steer-ok: winuser.h macro
+    short int nScrollDir = GET_WHEEL_DELTA_WPARAM(pMsg->wparam); // steer-ok: winuser.h macro
     if (nScrollDir == 1) {
       UI::CmdTbl::InvokeMouseRightButtonHandler();
     } else if (nScrollDir == 2) {
       UI::CmdTbl::InvokeMouseMiddleButtonHandler();
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 0007233e
-void __stdcall InputHandleSysCommand(D2UIMouseMsgStrc * pMsg) {
-    uint16_t wSysCommand = (uint16_t)pMsg->nWParam & 0xfff0;
+void __stdcall InputHandleSysCommand(PARAMS * pMsg) {
+    uint16_t wSysCommand = (uint16_t)pMsg->wparam & 0xfff0;
     if (wSysCommand != 0xf130 && wSysCommand != 0xf100) {
       uint32_t bIsFullscreen;
       if (wSysCommand != 0xf010) {
@@ -654,24 +654,24 @@ void __stdcall InputHandleSysCommand(D2UIMouseMsgStrc * pMsg) {
       }
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 00071ee5
-void __stdcall InputHandlePassthrough(D2UIMouseMsgStrc * pMsg) {
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+void __stdcall InputHandlePassthrough(PARAMS * pMsg) {
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // Handle mouse button event: clear selection/UI, update run key, and normalize queued click state.
 // 1.14d mac: 00071e7e
-void __stdcall HandleMouseButtonEvent(D2UIMouseMsgStrc * pMouseEvent) {
+void __stdcall HandleMouseButtonEvent(PARAMS * pMouseEvent) {
     SHORT keyState;
-    _Message::gnLastMouseButtonEventType = (uint32_t)pMouseEvent->nWParam;
-    if (pMouseEvent->nWParam) {
+    _Message::gnLastMouseButtonEventType = (uint32_t)pMouseEvent->wparam;
+    if (pMouseEvent->wparam) {
       UI::ui::SetUIFlag(UI_HOLDALT, UI_RESET, 0);
       gClickModifierDown = 0;
       Select::ClearSelectedUnit();
@@ -696,7 +696,7 @@ void __stdcall HandleMouseButtonEvent(D2UIMouseMsgStrc * pMouseEvent) {
       }
     }
 
-    pMouseEvent->bHandled = 0;
+    pMouseEvent->useresult = 0;
 }
 
 void __fastcall Unknown2(D2IniConfigStrc * pIni) {
@@ -1190,22 +1190,22 @@ eD2ClientAppMode __stdcall PfModesSave() {
 
 // Advance beta screen slideshow to next page.
 // 1.14d mac: 00071f3f
-void __stdcall BetaScreenNextPage(D2UIMouseMsgStrc * pMsg) {
+void __stdcall BetaScreenNextPage(PARAMS * pMsg) {
     gBetaScreenIndex++;
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // Advance beta screen slideshow if not blocked by input flag.
 // 1.14d mac: 00071f65
-void __stdcall BetaScreenNextPageIfVisible(D2UIMouseMsgStrc * pMsg) {
-    if (!(pMsg->uLParam.nLParam & 0x40000000U)) {
+void __stdcall BetaScreenNextPageIfVisible(PARAMS * pMsg) {
+    if (!(pMsg->lparam.nLParam & 0x40000000U)) {
       gBetaScreenIndex++;
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
@@ -1365,13 +1365,13 @@ static inline BOOL __stdcall sIsMouseInRect(int32_t leftX, int32_t bottomY, int3
 
 // Set gCongratzOkClicked when congratz screen is clicked.
 // 1.14d mac: 00071e51
-void __stdcall CongratzSetOkClicked(D2UIMouseMsgStrc * pMsg) {
-    if (!(pMsg->uLParam.nLParam & 0x40000000U)) {
+void __stdcall CongratzSetOkClicked(PARAMS * pMsg) {
+    if (!(pMsg->lparam.nLParam & 0x40000000U)) {
       gCongratzOkClicked = 1;
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
@@ -2112,19 +2112,19 @@ uint32_t __fastcall TimerIsActiveAndUpdate(D2ClientTimerStrc * pTimer) {
 }
 
 // Send exit-game request (0x69) if not already exiting; updates exit flags.
-void __stdcall SendExitGameRequest(D2UIMouseMsgStrc * pMsg) {
+void __stdcall SendExitGameRequest(PARAMS * pMsg) {
     gRunKeyDown = 0;
     if (D2CLIENT_ExitVar3) {
       UI::ui::FreeAllPanelAssets();
       Select::InitConstants();
-      pMsg->bHandled = 0;
+      pMsg->useresult = 0;
       return;
     }
 
     Msg::SendLeaveGame();
     D2CLIENT_ExitVar2 = 1;
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
 }
 
 // 1.14d mac: 0006e6ae
@@ -2247,7 +2247,7 @@ uint32_t __stdcall LoadingScreenUpdateOrCleanup(uint32_t dwUnused) {
     return bExpired;
 }
 
-void __stdcall InputHandleMinimapClick(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputHandleMinimapClick(PARAMS * pMsg) {
     int nBottomY = UI::Inv::ScreenSizeY - 0x50;
     int nLeftX = UI::ui::ScreenSizeX / 2 - 0x30;
     int nMouseX = Cursor::GetMouseX();
@@ -2258,8 +2258,8 @@ void __stdcall InputHandleMinimapClick(D2UIMouseMsgStrc * pMsg) {
       gQueuedSecondaryClick = 0;
       gnQueuedPrimaryClickX = 0;
       gnQueuedSecondaryClickX = 0;
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
@@ -2268,18 +2268,18 @@ void __stdcall InputHandleMinimapClick(D2UIMouseMsgStrc * pMsg) {
     gQueuedSecondaryClick = 0;
     gnQueuedPrimaryClickX = 0;
     gnQueuedSecondaryClickX = 0;
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // Handle congratz OK button hit-test; sets gCongratzOkClicked or clears click queues.
-void __stdcall CongratzHandleOkButton(D2UIMouseMsgStrc * pMsg) {
+void __stdcall CongratzHandleOkButton(PARAMS * pMsg) {
     gbMinimapClickValid = 0;
     if (sIsMouseInRect(UI::ui::ScreenSizeX / 2 - 0x30, UI::Inv::ScreenSizeY - 0x50, 0x60, 0x20)) {
       gCongratzOkClicked = 1;
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
@@ -2288,8 +2288,8 @@ void __stdcall CongratzHandleOkButton(D2UIMouseMsgStrc * pMsg) {
     gQueuedSecondaryClick = 0;
     gnQueuedPrimaryClickX = 0;
     gnQueuedSecondaryClickX = 0;
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 

@@ -434,7 +434,7 @@
         "SMemCopy"
       ],
       "usedTypes": [
-        "PKWARE_STREAM",
+        "PKWAREINFO",
         "uint32_t"
       ],
       "dh": "94df2338",
@@ -468,7 +468,7 @@
         "SMemCopy"
       ],
       "usedTypes": [
-        "PKWARE_STREAM",
+        "PKWAREINFO",
         "uint32_t"
       ],
       "dh": "09ceb926",
@@ -504,7 +504,7 @@
         "SMemFree"
       ],
       "usedTypes": [
-        "PKWARE_STREAM",
+        "PKWAREINFO",
         "TCmpStruct",
         "uint32_t"
       ],
@@ -553,7 +553,7 @@
         "SMemFree"
       ],
       "usedTypes": [
-        "PKWARE_STREAM",
+        "PKWAREINFO",
         "TDcmpStruct",
         "uint32_t"
       ],

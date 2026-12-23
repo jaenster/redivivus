@@ -16,7 +16,7 @@
 
 // Forward declarations
 struct D2ControlStrc;
-struct D2UIMouseMsgStrc;
+struct PARAMS;
 struct D2WinEditBox;
 struct DC6;
 struct FORMS_PredefinedFormStrc;
@@ -141,26 +141,26 @@ void __stdcall DrawCursorOOG();
 void __stdcall DrawUISprites();
 LRESULT __stdcall WndProc(HWND hWnd, uint32_t uMsg, WPARAM nWParam, LPARAM lParam);
 int __fastcall IsControlInFormList(struct D2ControlStrc * pControl);
-void __stdcall InputFormKeyHandler(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputFormKeyDownHandler(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputCtrlKeyDown(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputCtrlKeyUp(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall HandleSystemCommand(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall HandleActivation(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputFormKeyHandler(struct PARAMS * pMsg);
+void __stdcall InputFormKeyDownHandler(struct PARAMS * pMsg);
+void __stdcall InputCtrlKeyDown(struct PARAMS * pMsg);
+void __stdcall InputCtrlKeyUp(struct PARAMS * pMsg);
+void __stdcall HandleSystemCommand(struct PARAMS * pMsg);
+void __stdcall HandleActivation(struct PARAMS * pMsg);
 // @sourcefile .\Src\D2WinMain.cpp
 void __fastcall TakeThrottledScreenshot(LPCSTR szFileName);
-void __stdcall ToggleMusicOptions(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputFormMouseWheel(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall ToggleMusicOptions(struct PARAMS * pMsg);
+void __stdcall InputFormMouseWheel(struct PARAMS * pMsg);
 // Returns gnWinMainState global value
 uint32_t __stdcall IsMouseButtonDown();
 // Returns pFormImage global control pointer
 struct D2ControlStrc * __stdcall GetFormImage();
-void __stdcall HandleCursorHide(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall HandleMouseLeave(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall MouseCaptureMousePosition(struct D2UIMouseMsgStrc * phWnd);
-void __stdcall InputFormEscapeKey(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall TakeScreenshotMsgHandler(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputFormMouseHandler(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall HandleCursorHide(struct PARAMS * pMsg);
+void __stdcall HandleMouseLeave(struct PARAMS * pMsg);
+void __stdcall MouseCaptureMousePosition(struct PARAMS * phWnd);
+void __stdcall InputFormEscapeKey(struct PARAMS * pMsg);
+void __stdcall TakeScreenshotMsgHandler(struct PARAMS * pMsg);
+void __stdcall InputFormMouseHandler(struct PARAMS * pMsg);
 #endif // D2_MODULE_D2Win
 // 2 internal functions (defined in .cpp)
 

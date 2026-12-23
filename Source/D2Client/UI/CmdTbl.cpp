@@ -1917,17 +1917,17 @@ uint16_t * __fastcall GetKeyDescForCommand(int32_t nCmdIndex, int32_t nSlot) {
 }
 
 // 1.14d mac: 000a2d94
-void __stdcall WindowsKeyPressedEvent(D2UIMouseMsgStrc * pMsg) {
+void __stdcall WindowsKeyPressedEvent(PARAMS * pMsg) {
     SHORT sKeyState;
     int nCmdIndex;
-    if (pMsg->uLParam.nLParam & 0x40000000U) {
+    if (pMsg->lparam.nLParam & 0x40000000U) {
       return;
     }
 
     int nIndex = 0;
     const D2KeyBindStrc* pBinding = g_KeyBindingsTable;
     const D2KeyBindStrc* pEnd = g_KeyBindingsTable + sizeof(g_KeyBindingsTable) / sizeof(g_KeyBindingsTable[0]);
-    while ((uint32_t)pBinding->wKeyCode != pMsg->nWParam || (nCmdIndex = pBinding->eCmd , nCmdIndex == 0xffff) || nCmdIndex >= 0x39 || nCmdIndex > 0xdf || !gaCmdBindings[nCmdIndex].FKeyDown) {
+    while ((uint32_t)pBinding->wKeyCode != pMsg->wparam || (nCmdIndex = pBinding->eCmd , nCmdIndex == 0xffff) || nCmdIndex >= 0x39 || nCmdIndex > 0xdf || !gaCmdBindings[nCmdIndex].FKeyDown) {
       ++pBinding;
       ++nIndex;
       if (reinterpret_cast<intptr_t>(pBinding) >= reinterpret_cast<intptr_t>(pEnd)) {
@@ -1946,19 +1946,19 @@ void __stdcall WindowsKeyPressedEvent(D2UIMouseMsgStrc * pMsg) {
     }
 
     gaCmdBindings[g_KeyBindingsTable[nIndex].eCmd].FKeyDown();
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // Dispatches key command by scanning g_KeyBindingsTable for matching target and valid command index (0-56). Validates function pointer via IsBadCodePtr, invokes handler from gCmdHandlerTable, then queues the command and clears skill selection. Skips execution if gKeyBindingTable._1156_4_ is 2 and command has no parameter.
 // 1.14d mac: 000a2e86
-void __stdcall InputDispatchKeyCommand(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputDispatchKeyCommand(PARAMS * pMsg) {
     int nCmdIndex;
     int nBindingIndex = 0;
     const D2KeyBindStrc* pBinding = g_KeyBindingsTable;
     const D2KeyBindStrc* pEnd = g_KeyBindingsTable + sizeof(g_KeyBindingsTable) / sizeof(g_KeyBindingsTable[0]);
-    while ((uint32_t)pBinding->wKeyCode != pMsg->nWParam || (nCmdIndex = pBinding->eCmd , nCmdIndex == 0xffff) || nCmdIndex >= 0x39 || nCmdIndex > 0xdf || !gaCmdBindings[nCmdIndex].FKeyLift) {
+    while ((uint32_t)pBinding->wKeyCode != pMsg->wparam || (nCmdIndex = pBinding->eCmd , nCmdIndex == 0xffff) || nCmdIndex >= 0x39 || nCmdIndex > 0xdf || !gaCmdBindings[nCmdIndex].FKeyLift) {
       ++pBinding;
       ++nBindingIndex;
       if (reinterpret_cast<intptr_t>(pBinding) >= reinterpret_cast<intptr_t>(pEnd)) {
@@ -1977,8 +1977,8 @@ void __stdcall InputDispatchKeyCommand(D2UIMouseMsgStrc * pMsg) {
     }
 
     gaCmdBindings[g_KeyBindingsTable[nBindingIndex].eCmd].FKeyLift();
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 

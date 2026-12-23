@@ -318,7 +318,7 @@ BOOL __fastcall LoadPaletteFromPCX(LPCSTR szFilePath) {
     memset(&sPcxHeader, 0, sizeof(sPcxHeader));
     DWORD nBytesRead = 0;
     ReadFile(hFile, &sPcxHeader, sizeof(sPcxHeader), &nBytesRead, (LPOVERLAPPED)0x0);
-    if (nBytesRead == sizeof(sPcxHeader) && sPcxHeader.byManufacturer == '\n' && sPcxHeader.byVersion == '\x05' && sPcxHeader.byBitsPerPixel == '\b') {
+    if (nBytesRead == sizeof(sPcxHeader) && sPcxHeader.byManufacturer == '\n' && sPcxHeader.byVersion == '\x05' && sPcxHeader.bitsperpixel == '\b') {
       uint32_t iPaletteEntry;
       memset(&pcxPaletteTrailer, 0, sizeof(pcxPaletteTrailer));
       /* DWORD dwMoveMethod for SetFilePointer */ /* PLONG lpDistanceToMoveHigh for SetFilePointer */ /* LONG lDistanceToMove for SetFilePointer */ /* HANDLE hFile for SetFilePointer */ SetFilePointer(hFile, -(LONG)sizeof(pcxPaletteTrailer), (PLONG)0x0, 2);

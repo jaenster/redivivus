@@ -20,7 +20,7 @@ struct D2EscMenuItemStrc;
 struct D2SCmdQuestDataStrc;
 struct D2RC4StateStrc;
 struct D2StatListExStrc;
-struct D2UIMouseMsgStrc;
+struct PARAMS;
 struct D2UnitFindArgStrc;
 struct UNIT;
 struct D2WardenModuleObjectStrc;
@@ -129,11 +129,11 @@ eD2PlayerClassIDDWORD __stdcall GetDefaultCharClass();
 // Returns 1 if arena mode is active (bit 8 of CLIENT_ArenaFlags is set), indicating the game session is running in arena/PvP mode.
 uint32_t __stdcall IsArenaMode();
 int __fastcall IsWhitespace(uint16_t * pChar);
-void __stdcall InputHandleIMEComposition(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputHandleIMEStartComposition(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputHandleIMEEndComposition(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputHandleIMEComposition(struct PARAMS * pMsg);
+void __stdcall InputHandleIMEStartComposition(struct PARAMS * pMsg);
+void __stdcall InputHandleIMEEndComposition(struct PARAMS * pMsg);
 // Small callback/thunk that reads a party names field from ECX+0x124 and forwards it to SetPartyNames.
-void __fastcall AutomapUpdatePartyNamesCallback(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
+void __fastcall AutomapUpdatePartyNamesCallback(struct D2EscMenuItemStrc * pItem, struct PARAMS * pMsg);
 // The ECX slot that carries a function pointer was one variable holding three callees with two
 // different conventions - fpRequiredUserAction (BOOL __cdecl(void)), UIShowPopupDialog and
 // SendPing (void __stdcall(void)). Typing it void * split it into two register
@@ -168,7 +168,7 @@ void __fastcall ExitGamePlayCutSceneThunk(uint8_t * pPacket);
 void __fastcall SCmdQuestEventTrigger(char * pBytes);
 int __stdcall TextEmptyCallback();
 void __stdcall TextInitTextSystem();
-void __stdcall TextSetUnknownFlag(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall TextSetUnknownFlag(struct PARAMS * pMsg);
 int __stdcall TextEmptyCallback2();
 void __stdcall SoundClearGlobalState();
 void __fastcall MissilesStatExpireCallbackClearState(struct UNIT * pUnit, eD2States eState, struct D2StatListExStrc * pStatList);

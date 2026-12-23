@@ -1016,7 +1016,7 @@
       "usedTypes": [
         "ROOM",
         "D2RosterStrc",
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "D2UiPartyStrc",
         "UNIT",
         "uint32_t"
@@ -1060,7 +1060,7 @@
       "usedTypes": [
         "ROOM",
         "D2RosterStrc",
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "D2UiPartyStrc",
         "UNIT",
         "uint16_t",

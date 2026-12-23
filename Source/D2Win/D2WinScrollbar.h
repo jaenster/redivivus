@@ -16,11 +16,11 @@
 #include "Source/D2Client/D2ControlStrc.h"
 
 // Forward declarations
-struct D2UIMouseMsgStrc;
+struct PARAMS;
 struct D2WinTextBoxLineStrc;
 #ifndef RECON_FPTD_fpD2WinScrollbarOnChange
 #define RECON_FPTD_fpD2WinScrollbarOnChange
-typedef void (__stdcall *fpD2WinScrollbarOnChange)(struct D2UIMouseMsgStrc * pUnderMouse);
+typedef void (__stdcall *fpD2WinScrollbarOnChange)(struct PARAMS * pUnderMouse);
 #endif
 
 struct D2WinTextBox;
@@ -35,7 +35,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2WinScrollbar {
     /* 0x50 */ int32_t nStyle; // 0x50 (dword idx 0x14). Get/SetStyle.
     /* 0x54 */ struct D2WinTextBox * pLinkedTextBox; // 0x54 (dword idx 0x15). SetLinkedTextBox; passed to ScrollToLine when non-NULL.
     /* 0x58 */ int32_t nWheelLockFlag; // 0x58 (dword idx 0x16). ONLY evidence: HandleMouseWheel does all its work under `if (field_0x58 == 0)`. Not zeroed by the ctor. Exact meaning unconfirmed.
-    /* 0x5C */ void (__stdcall *pfnOnChange)(struct D2UIMouseMsgStrc *); // Called with one argument (the D2UnderMouseStrc) from HandleMouseWheel @00508030; return unused.
+    /* 0x5C */ void (__stdcall *pfnOnChange)(struct PARAMS *); // Called with one argument (the D2UnderMouseStrc) from HandleMouseWheel @00508030; return unused.
 }; D2_PACKED_END
 
 #ifndef D2_DEFINED_D2WinTextBoxListStateStrc

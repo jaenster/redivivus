@@ -2924,10 +2924,10 @@ int Unknown5() {
 }
 
 // 1.14d mac: 000f4b3c
-void __stdcall InputClearChatMessages(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputClearChatMessages(PARAMS * pMsg) {
     Text::ClearChatMessages();
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 

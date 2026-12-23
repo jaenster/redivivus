@@ -92,7 +92,7 @@ BOOL __stdcall AddMessage(D2WinPopupEntry * pEntry) {
 }
 
 // Handles click event on popup. Validates popup state, checks if a message is selected (nSelectedIndex != -1), retrieves callback function pointer for selected message, executes callback if present.
-BOOL __stdcall HandleClick(D2UIMouseMsgStrc * pMsg) {
+BOOL __stdcall HandleClick(PARAMS * pMsg) {
     pfnVoidNoArgCallback pfnCallback;
     if (gpD2WinPopupControl->sControl.eType != D2WIN_POPUP) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x90);

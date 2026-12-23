@@ -107,8 +107,8 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ControlMsg {
     /* 0x00 */ struct D2ControlStrc * pControl;
     /* 0x04 */ int uMsg;
     /* 0x08 */ WPARAM wParam;
-    /* 0x0C */ D2UIMsgLParamUnion uLParam; // LPARAM; same slot as D2UIMouseMsgStrc.uLParam
-    /* 0x10 */ uint32_t nCmdCode; // WM_COMMAND notification code; same slot as D2UIMouseMsgStrc.nCmdCode
+    /* 0x0C */ D2UIMsgLParamUnion uLParam; // LPARAM; same slot as PARAMS.uLParam
+    /* 0x10 */ uint32_t nCmdCode; // WM_COMMAND notification code; same slot as PARAMS.nCmdCode
     /* 0x14 */ uint32_t dwReserved; // Zeroed by the stack builders (HandleMouseWheel); no forms handler reads it
     /* 0x18 */ uint32_t bHandled; // Handler sets 1 to mark the message consumed
     /* 0x1C */ uint32_t dwResult; // Handler result

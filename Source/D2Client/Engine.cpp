@@ -197,56 +197,56 @@ void __fastcall LoaderDrawInsertDiscScreen(int32_t nUnused) {
 }
 
 // 1.14d mac: 000aab72
-void __stdcall InputCharScreenOkDown(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputCharScreenOkDown(PARAMS * pMsg) {
     if (sUIIsMouseInRect(UI::Inv::gnPanelOffsetX + 0x110, 0x136 - UI::Inv::gnPanelOffsetY, 0x60, 0x20)) {
       gnCharScreenOkButtonPressed = 1;
       gnCharScreenInputState = 1;
       Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
 
     GAME::Game::ClearQueuedClicks();
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 000aac40
-void __stdcall InputCharScreenOkUp(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputCharScreenOkUp(PARAMS * pMsg) {
     gnCharScreenOkButtonPressed = 0;
     if (gnCharScreenInputState) {
       if (sUIIsMouseInRect(UI::Inv::gnPanelOffsetX + 0x110, 0x136 - UI::Inv::gnPanelOffsetY, 0x60, 0x20)) {
         gbCharScreenOkPressed = 1;
         gnCharScreenInputState = 0;
-        pMsg->bHandled = 1;
-        pMsg->dwResult = 0;
+        pMsg->useresult = 1;
+        pMsg->result = 0;
         Storm::SMsgBreakHandlerChain(pMsg);
         return;
       }
     }
 
     GAME::Game::ClearQueuedClicks();
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 000aacac
-void __stdcall InputCharScreenOkForce(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputCharScreenOkForce(PARAMS * pMsg) {
     gbCharScreenOkPressed = 1;
     gnCharScreenInputState = 0;
     GAME::Game::ClearQueuedClicks();
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // Escape handler for the char-screen OK dialog: clears gbCharScreenOkPressed.
 // 1.14d mac: 000aace5
-void __stdcall InputCharScreenOkCancel(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputCharScreenOkCancel(PARAMS * pMsg) {
     gbCharScreenOkPressed = 0;
 }
 
@@ -311,13 +311,13 @@ void __fastcall LoaderDrawConnectionLostScreen(int32_t nUnused) {
 }
 
 // 1.14d mac: 000ab09f
-void __stdcall InputCharScreenDualButtonDown(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputCharScreenDualButtonDown(PARAMS * pMsg) {
     if (sUIIsMouseInRect(UI::Inv::gnPanelOffsetX + 0xce, 0x136 - UI::Inv::gnPanelOffsetY, 0x60, 0x20)) {
       gnCharScreenOkButtonPressed = 1;
       gnCharScreenInputState = 1;
       Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
@@ -326,20 +326,20 @@ void __stdcall InputCharScreenDualButtonDown(D2UIMouseMsgStrc * pMsg) {
       gnConnectionLostScreenState = 1;
       gnCharScreenInputState = 1;
       Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
 
     GAME::Game::ClearQueuedClicks();
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 000ab157
-void __stdcall InputCharScreenDualButtonUp(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputCharScreenDualButtonUp(PARAMS * pMsg) {
     gnCharScreenOkButtonPressed = 0;
     gnConnectionLostScreenState = 0;
     if (gnCharScreenInputState) {
@@ -353,31 +353,31 @@ void __stdcall InputCharScreenDualButtonUp(D2UIMouseMsgStrc * pMsg) {
         gnCharScreenInputState = 0;
       }
 
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
 
     GAME::Game::ClearQueuedClicks();
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 000ab210
-void __stdcall InputCharScreenDualButtonForce(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputCharScreenDualButtonForce(PARAMS * pMsg) {
     gbCharScreenOkButtonConfirmed = 1;
     gnCharScreenInputState = 0;
     GAME::Game::ClearQueuedClicks();
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // Escape handler for the char-screen dual-button dialog: sets gbCharScreenCancelPressed.
 // 1.14d mac: 000ab249
-void __stdcall InputCharScreenDualButtonCancel(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputCharScreenDualButtonCancel(PARAMS * pMsg) {
     gbCharScreenCancelPressed = 1;
 }
 

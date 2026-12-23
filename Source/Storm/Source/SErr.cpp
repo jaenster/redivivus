@@ -93,15 +93,15 @@ void __stdcall AddStormMessages() {
     AddStormFacility(0x878);
 }
 
-// LoadStringA(GetModuleHandleA(NULL), nErrorIndex + 0x5100, gszErrorStringBuffer, 256), falling back to a static table entry when the resource is missing. Takes its argument in ESI (custom convention).
+// LoadStringA(GetModuleHandleA(NULL), nErrorIndex + 0x5100, buffer, 256), falling back to a static table entry when the resource is missing. Takes its argument in ESI (custom convention).
 // @was SSYSTEM_LoadErrorString (pass 6, 2026.08.28) - operation verified from the body, only the module prefix was wrong.
 // @module Internal to SErr.cpp; its only caller is SErrDisplayError 0041caf0. Not on the Storm 1.10b export table.
 // @oracle-negative It is NOT SErrGetErrorStr. That export takes 3 arguments and calls FormatMessage; this takes 1 and calls LoadStringA. The real SErrGetErrorStr is 0041c430. On the PPC the oracle inlines this LoadString step directly into SErrDisplayError, so there is no oracle counterpart to name it from.
-// @blizzard GetString (SERR.CPP)
+// @blizzard GetErrorString (SERR.CPP)
 // 1.14d mac: 0001083c
-static LPSTR * GetString(int32_t nErrorIndex) {
+static LPSTR * GetErrorString(int32_t nErrorIndex) {
     // Static local variables (originally global data)
-    static char * gaSErrMessageStrings[12] = {
+    static char * s_displaystr[12] = {
     (char*)"ERROR #%u (0x%08x)",
     (char*)"This application has encountered a critical error:\012\012%s\012",
     (char*)"Program:\011%s\012",
@@ -114,19 +114,19 @@ static LPSTR * GetString(int32_t nErrorIndex) {
     (char*)"Press OK to terminate the application.",
     (char*)"Do you wish to terminate the application\?",
     (char*)"File:\011%s\012"
-}; D2_STATIC_GUARD(gaSErrMessageStrings, "Storm::Source::SErr::GetString::gaSErrMessageStrings");
-    static char gszErrorStringBuffer[256] = {}; D2_STATIC_GUARD(gszErrorStringBuffer, "Storm::Source::SErr::GetString::gszErrorStringBuffer");
+}; D2_STATIC_GUARD(s_displaystr, "Storm::Source::SErr::GetErrorString::s_displaystr");
+    static char buffer[256] = {}; D2_STATIC_GUARD(buffer, "Storm::Source::SErr::GetErrorString::buffer");
 
     int nLen = 0x100;
-    char* szErrorString = gszErrorStringBuffer;
+    char* szErrorString = buffer;
     UINT uID = nErrorIndex + 0x5100;
     /* HINSTANCE hInstance for LoadStringA */ nLen = LoadStringA(SSystem::GetInstance(), uID, szErrorString, nLen);
-    szErrorString = gszErrorStringBuffer;
+    szErrorString = buffer;
     if (nLen) {
       return (LPSTR*)szErrorString;
     }
 
-    szErrorString = gaSErrMessageStrings[nErrorIndex];
+    szErrorString = s_displaystr[nErrorIndex];
     return (LPSTR*)szErrorString;
 }
 
@@ -660,7 +660,7 @@ int __stdcall SErrDisplayError(uint32_t errorcode, char * filename, int32_t line
     szErrorText[0] = '\0';
     SErrGetErrorStr(errorcode, szErrorText, sizeof(szErrorText));
     if (!szErrorText[0]) {
-      wsprintfA(szErrorText, (LPCSTR)GetString(0), (uint16_t)errorcode, errorcode);
+      wsprintfA(szErrorText, (LPCSTR)GetErrorString(0), (uint16_t)errorcode, errorcode);
     }
 
     char* szObjectName = filename;
@@ -684,26 +684,26 @@ int __stdcall SErrDisplayError(uint32_t errorcode, char * filename, int32_t line
     pWrite += SSTR::SStrLen(pWrite);
     SSTR::SStrCopy(pWrite, szErrorText, 0x7fffffff);
     OutputDebugStringA(szFullMessage);
-    wsprintfA(szFullMessage, (LPCSTR)GetString(1), szErrorText);
+    wsprintfA(szFullMessage, (LPCSTR)GetErrorString(1), szErrorText);
     pWrite = szFullMessage + SSTR::SStrLen(szFullMessage);
-    wsprintfA(pWrite, (LPCSTR)GetString(2), szModuleFile);
+    wsprintfA(pWrite, (LPCSTR)GetErrorString(2), szModuleFile);
     pWrite += SSTR::SStrLen(pWrite);
     if (szObjectName && *szObjectName) {
       switch (linenumber) {
         case -1:
-          wsprintfA(pWrite, (LPCSTR)GetString(4), szObjectName);
+          wsprintfA(pWrite, (LPCSTR)GetErrorString(4), szObjectName);
           break;
         case -2:
-          wsprintfA(pWrite, (LPCSTR)GetString(5), szObjectName);
+          wsprintfA(pWrite, (LPCSTR)GetErrorString(5), szObjectName);
           break;
         case -3:
-          wsprintfA(pWrite, (LPCSTR)GetString(6), szObjectName);
+          wsprintfA(pWrite, (LPCSTR)GetErrorString(6), szObjectName);
           break;
         case -4:
-          wsprintfA(pWrite, (LPCSTR)GetString(11), szObjectName);
+          wsprintfA(pWrite, (LPCSTR)GetErrorString(11), szObjectName);
           break;
         default:
-          wsprintfA(pWrite, (LPCSTR)GetString(3), szObjectName, linenumber);
+          wsprintfA(pWrite, (LPCSTR)GetErrorString(3), szObjectName, linenumber);
           break;
       }
 
@@ -711,16 +711,16 @@ int __stdcall SErrDisplayError(uint32_t errorcode, char * filename, int32_t line
     }
 
     if (errorcode == 0x85100000) {
-      wsprintfA(pWrite, (LPCSTR)GetString(7), description ? description : "");
+      wsprintfA(pWrite, (LPCSTR)GetErrorString(7), description ? description : "");
     } else {
-      wsprintfA(pWrite, (LPCSTR)GetString(8), description ? description : "");
+      wsprintfA(pWrite, (LPCSTR)GetErrorString(8), description ? description : "");
     }
 
     pWrite += SSTR::SStrLen(pWrite);
     if (recoverable) {
-      SSTR::SStrCopy(pWrite, (char*)GetString(10), 0x7fffffff);
+      SSTR::SStrCopy(pWrite, (char*)GetErrorString(10), 0x7fffffff);
     } else {
-      SSTR::SStrCopy(pWrite, (char*)GetString(9), 0x7fffffff);
+      SSTR::SStrCopy(pWrite, (char*)GetErrorString(9), 0x7fffffff);
     }
 
     if (pfnBlizzardErrorCallback) {
@@ -735,7 +735,7 @@ int __stdcall SErrDisplayError(uint32_t errorcode, char * filename, int32_t line
     for (;;) {
       if ((intptr_t)pHandler <= 0) {
         if (!pfnBlizzardErrorCallback) {
-          HWND hWnd = WindowHandle::WndGetActiveWindow();
+          HWND hWnd = WindowHandle::SMsgGetDefaultWindow();
           if (!IsWindow(hWnd) || !IsWindowVisible(hWnd)) {
             hWnd = nullptr;
           }
@@ -793,15 +793,15 @@ void SErrDisplayErrorFmt(uint32_t errorcode, char * filename, int32_t linenumber
 // 1.14d mac: 00010bd1
 void __stdcall SErrReportNamedResourceLeak(char * handlename, char * resourcename) {
     // Static local variables (originally global data)
-    static int gnDebugMemoryInitFlag; D2_STATIC_GUARD_BSS(gnDebugMemoryInitFlag, "Storm::Source::SErr::SErrReportNamedResourceLeak::gnDebugMemoryInitFlag");
-    static uint32_t gbDebugMemoryInitialized; D2_STATIC_GUARD_BSS(gbDebugMemoryInitialized, "Storm::Source::SErr::SErrReportNamedResourceLeak::gbDebugMemoryInitialized");
+    static int debugmode; D2_STATIC_GUARD_BSS(debugmode, "Storm::Source::SErr::SErrReportNamedResourceLeak::debugmode");
+    static uint32_t checked; D2_STATIC_GUARD_BSS(checked, "Storm::Source::SErr::SErrReportNamedResourceLeak::checked");
 
     char szFormatted[256];
-    if (!gbDebugMemoryInitialized) {
-      gbDebugMemoryInitialized = 1;
-      SReg::SRegLoadValue("Internal", "Debug Memory", 0, &gnDebugMemoryInitFlag);
+    if (!checked) {
+      checked = 1;
+      SReg::SRegLoadValue("Internal", "Debug Memory", 0, &debugmode);
     }
-    if (gnDebugMemoryInitFlag) {
+    if (debugmode) {
       char szDebugOutput[200];
       if (!resourcename || *resourcename == '\0') {
         SSTR::SStrPrintf(szFormatted, sizeof(szFormatted), "%s", handlename);

@@ -336,23 +336,23 @@ uint32_t AutoMapLeft3 = 0; D2_GLOBAL_GUARD(AutoMapLeft3, "D2Client::UI::Automap:
 
 namespace D2Client::UI::Automap {
 
-void __stdcall MoveY16Plus(D2UIMouseMsgStrc * pMsg) {
+void __stdcall MoveY16Plus(PARAMS * pMsg) {
     AutoMapMoveY += 16;
 }
 
-void __stdcall MoveY16Minus(D2UIMouseMsgStrc * pMsg) {
+void __stdcall MoveY16Minus(PARAMS * pMsg) {
     AutoMapMoveY += -16;
 }
 
-void __stdcall MoveX16Plus(D2UIMouseMsgStrc * pMsg) {
+void __stdcall MoveX16Plus(PARAMS * pMsg) {
     AutoMapMoveX += -0x10;
 }
 
-void __stdcall MoveX16Minus(D2UIMouseMsgStrc * pMsg) {
+void __stdcall MoveX16Minus(PARAMS * pMsg) {
     AutoMapMoveX += 0x10;
 }
 
-void __stdcall OnKeyDownEnd(D2UIMouseMsgStrc * pMsg) {
+void __stdcall OnKeyDownEnd(PARAMS * pMsg) {
 
 }
 

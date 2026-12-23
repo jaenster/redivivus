@@ -112,8 +112,8 @@ int CmdRegisterArgument(uint32_t flags, uint32_t id, const char *name, void *var
 }
 
 int CmdProcess(char *cmdline, int skipfirst, CmdUnknownCallback unknown, CmdErrorCallback error) {
-    return Storm::Source::SCmdProcess(cmdline, skipfirst, (pfnSCmdUnknownArgCallback)unknown,
-                                      (pfnSCmdErrorCallback)error);
+    return Storm::Source::SCmdProcess(cmdline, skipfirst, (SCMDEXTRACALLBACK)unknown,
+                                      (SCMDERRORCALLBACK)error);
 }
 
 int CompCompress(void *dst, uint32_t *dstsize, const void *src, uint32_t srcsize, uint32_t types, uint32_t hint,
@@ -303,7 +303,7 @@ int FileGetArchiveName(void *archive, char *buffer, uint32_t size) {
 }
 
 int FileSetIoErrorMode(uint32_t mode, FileErrorCallback callback) {
-    return SFile::SFileSetIoErrorMode((int32_t)mode, (pfnSFileReadError)callback);
+    return SFile::SFileSetIoErrorMode((int32_t)mode, (SFILEERRORPROC)callback);
 }
 
 char *StrChrR(const char *text, char ch) {
@@ -335,11 +335,11 @@ int MsgPushRegisterState(void *window) {
 }
 
 void MsgRegisterMessage(void *window, uint32_t message, MsgHandler handler) {
-    Storm::WindowHandle::SMsgRegisterMessage((HWND)window, message, (pfnSEvtHandler)handler);
+    Storm::WindowHandle::SMsgRegisterMessage((HWND)window, message, (SEVTHANDLER)handler);
 }
 
 void MsgUnregisterMessage(void *window, uint32_t message, MsgHandler handler) {
-    Storm::WindowHandle::SMsgUnregisterMessage((HWND)window, message, (pfnSEvtHandler)handler);
+    Storm::WindowHandle::SMsgUnregisterMessage((HWND)window, message, (SEVTHANDLER)handler);
 }
 
 int EvtDestroy() {

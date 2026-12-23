@@ -912,7 +912,7 @@ int __fastcall IsWhitespace(uint16_t * pChar) {
 
 // Small callback/thunk that reads a party names field from ECX+0x124 and forwards it to SetPartyNames.
 // 1.14d mac: 000dc0d4
-void __fastcall AutomapUpdatePartyNamesCallback(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
+void __fastcall AutomapUpdatePartyNamesCallback(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
     UI::Automap::SetPartyNames(pItem->nImageIndex);
 }
 
@@ -1089,7 +1089,7 @@ void __stdcall TextInitTextSystem() {
     } while (nCount);
 }
 
-void __stdcall TextSetUnknownFlag(D2UIMouseMsgStrc * pMsg) {
+void __stdcall TextSetUnknownFlag(PARAMS * pMsg) {
     D2Win::Src::D2WinFont::TextTooltipSetAttributes(nullptr, -1, -1, 0, 0);
     UI::Panel::CalcBeltSlotIndex(pMsg);
     if (UI::ui::gnPlayerCashDisplay != 1) {

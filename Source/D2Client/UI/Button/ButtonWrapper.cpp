@@ -174,25 +174,25 @@ void __thiscall Destructor(::ButtonWrapper * pThis) {
 }
 
 // 1.14d mac: 0009c824 D2Client::UI::Button::ButtonWrapper::OnMouseWheel
-int __thiscall OnMouseWheel(::ButtonWrapper * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnMouseWheel(::ButtonWrapper * pThis, PARAMS * pMsg) {
     int nResult = pThis->pImplementation->pVtable->OnMouseWheel(pThis->pImplementation, pMsg);
     return nResult;
 }
 
 // 1.14d mac: 0009c844 D2Client::UI::Button::ButtonWrapper::OnMouseDown
-int __thiscall OnMouseDown(::ButtonWrapper * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnMouseDown(::ButtonWrapper * pThis, PARAMS * pMsg) {
     int nResult = pThis->pImplementation->pVtable->OnMouseDown(pThis->pImplementation, pMsg);
     return nResult;
 }
 
 // 1.14d mac: 0009c864 D2Client::UI::Button::ButtonWrapper::OnMouseUp
-int __thiscall OnMouseUp(::ButtonWrapper * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnMouseUp(::ButtonWrapper * pThis, PARAMS * pMsg) {
     int nResult = pThis->pImplementation->pVtable->OnMouseUp(pThis->pImplementation, pMsg);
     return nResult;
 }
 
 // 1.14d mac: 0009c884 D2Client::UI::Button::ButtonWrapper::OnMouseMove
-int __thiscall OnMouseMove(::ButtonWrapper * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnMouseMove(::ButtonWrapper * pThis, PARAMS * pMsg) {
     int nResult = pThis->pImplementation->pVtable->OnMouseMove(pThis->pImplementation, pMsg);
     return nResult;
 }
@@ -203,31 +203,31 @@ void __thiscall Draw(::ButtonWrapper * pThis) {
 }
 
 // 1.14d mac: 0009c8be D2Client::UI::Button::ButtonWrapper::OnChar
-int __thiscall OnChar(::ButtonWrapper * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnChar(::ButtonWrapper * pThis, PARAMS * pMsg) {
     int nResult = pThis->pImplementation->pVtable->OnChar(pThis->pImplementation, pMsg);
     return nResult;
 }
 
 // 1.14d mac: 0009c8de D2Client::UI::Button::ButtonWrapper::OnDownArrow
-int __thiscall OnDownArrow(::ButtonWrapper * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnDownArrow(::ButtonWrapper * pThis, PARAMS * pMsg) {
     int nResult = pThis->pImplementation->pVtable->OnDownArrow(pThis->pImplementation, pMsg);
     return nResult;
 }
 
 // 1.14d mac: 0009c8fe D2Client::UI::Button::ButtonWrapper::OnUpArrow
-int __thiscall OnUpArrow(::ButtonWrapper * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnUpArrow(::ButtonWrapper * pThis, PARAMS * pMsg) {
     int nResult = pThis->pImplementation->pVtable->OnUpArrow(pThis->pImplementation, pMsg);
     return nResult;
 }
 
 // 1.14d mac: 0009c91e D2Client::UI::Button::ButtonWrapper::OnRightArrow
-int __thiscall OnRightArrow(::ButtonWrapper * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnRightArrow(::ButtonWrapper * pThis, PARAMS * pMsg) {
     int nResult = pThis->pImplementation->pVtable->OnRightArrow(pThis->pImplementation, pMsg);
     return nResult;
 }
 
 // 1.14d mac: 0009c93e D2Client::UI::Button::ButtonWrapper::OnLeftArrow
-int __thiscall OnLeftArrow(::ButtonWrapper * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnLeftArrow(::ButtonWrapper * pThis, PARAMS * pMsg) {
     int nResult = pThis->pImplementation->pVtable->OnLeftArrow(pThis->pImplementation, pMsg);
     return nResult;
 }

@@ -7,7 +7,7 @@
 #include "Source/Storm/Source/SErr.h"
 #include "Source/Storm/Source/SLog.h"
 #include "Source/Storm/WindowHandle.h"
-#include "Source/D2Client/UI/EscMenu.h"  // D2UIMouseMsgStrc, the record SMsgDispatchMessage passes
+#include "Source/D2Client/UI/EscMenu.h"  // PARAMS, the record SMsgDispatchMessage passes
 #include "Redivivus/Server/test/engine/engine_test.h"
 
 #include <stdio.h>
@@ -93,14 +93,14 @@ struct MsgSeen {
 MsgSeen gMsg;
 
 void __stdcall MsgHandler(void * pData) {
-    D2UIMouseMsgStrc * p = (D2UIMouseMsgStrc *)pData;
+    PARAMS * p = (PARAMS *)pData;
     gMsg.nCalls++;
-    gMsg.uMsg = p->uMsg;
-    gMsg.nWParam = p->nWParam;
-    gMsg.nLParam = p->uLParam.nLParam;
-    gMsg.nCmdCode = p->nCmdCode;
-    p->bHandled = 1;
-    p->dwResult = 0x1234;
+    gMsg.uMsg = p->message;
+    gMsg.nWParam = p->wparam;
+    gMsg.nLParam = p->lparam.nLParam;
+    gMsg.nCmdCode = p->notifycode;
+    p->useresult = 1;
+    p->result = 0x1234;
 }
 
 int gnOther;
@@ -274,7 +274,7 @@ TEST_CASE("storm: SLog writes lines, indents, pending lines and hex dumps") {
 
 TEST_CASE("storm: SMsgDispatchMessage routes commands, keys and messages to their handlers") {
     HWND hWnd = (HWND)(uintptr_t)0x7e57a000;
-    HWND hSaved = W::WndGetActiveWindow();
+    HWND hSaved = W::SMsgGetDefaultWindow();
     gMsg = MsgSeen();
     gnOther = 0;
     // WM_COMMAND handlers key on LOWORD(wParam), key handlers on the virtual key, message
@@ -316,11 +316,11 @@ TEST_CASE("storm: SMsgDispatchMessage routes commands, keys and messages to thei
     // null window sees messages sent to the active one.
     HWND hNull = nullptr;
     W::SMsgRegisterMessage(hNull, 0x202, OtherHandler);
-    W::WndSetActiveWindow(hWnd);
-    CHECK(W::WndGetActiveWindow() == hWnd);
+    W::SMsgSetDefaultWindow(hWnd);
+    CHECK(W::SMsgGetDefaultWindow() == hWnd);
     CHECK(W::SMsgDispatchMessage(hWnd, 0x202, 0, 0, &bHandled, &nResult));
     CHECK(gnOther == 2);
-    W::WndSetActiveWindow(hSaved);
+    W::SMsgSetDefaultWindow(hSaved);
     W::SMsgUnregisterMessage(hNull, 0x202, OtherHandler);
     // WM_NCDESTROY to the null window drops the record the registration added.
     W::SMsgDispatchMessage(hNull, 0x82, 0, 0, nullptr, nullptr);
@@ -354,9 +354,9 @@ TEST_CASE("storm: SMsgDispatchMessage routes commands, keys and messages to thei
     CHECK(W::FindWindow(hWnd) == nullptr);
     CHECK(W::SMsgDispatchMessage(hWnd, 0x201, 0, 0, &bHandled, &nResult));
     CHECK(gnOther == 3);
-    // WndGetWndProc only knows resource 0, which is GenericWndProc.
-    CHECK(W::WndGetWndProc(0) == (uint8_t *)W::GenericWndProc);
-    CHECK(W::WndGetWndProc(1) == nullptr);
+    // SMsgGetGenericWndProc only knows resource 0, which is GenericWndProc.
+    CHECK(W::SMsgGetGenericWndProc(0) == (uint8_t *)W::GenericWndProc);
+    CHECK(W::SMsgGetGenericWndProc(1) == nullptr);
     CHECK(W::SErrGetLastError() == 0x57u);
 }
 

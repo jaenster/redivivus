@@ -1352,7 +1352,7 @@
       ],
       "usedTypes": [
         "D2BeltsTxt",
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "int32_t"
       ],
       "dh": "1952ebbc",
@@ -1542,7 +1542,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "int32_t",
         "uint32_t"
       ],
@@ -1582,7 +1582,7 @@
         "CalcBeltSlotIndex"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "UNIT",
         "eD2UIvarsSetType",
         "int32_t",
@@ -1618,7 +1618,7 @@
         "GetUIFlag"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "UNIT",
         "int32_t",
         "uint32_t"
@@ -1655,7 +1655,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "UNIT",
         "uint16_t",
         "uint32_t"

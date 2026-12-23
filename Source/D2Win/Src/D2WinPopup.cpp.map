@@ -88,7 +88,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "int32_t",
         "pfnVoidNoArgCallback"
       ],

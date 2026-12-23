@@ -1859,7 +1859,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "int32_t",
         "uint32_t"
       ],
@@ -1902,7 +1902,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "UNIT",
         "int32_t"
       ],
@@ -2044,7 +2044,7 @@
       "usedTypes": [
         "D2GridScreenCoordinates",
         "D2InventoryStrc",
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "UNIT",
         "int32_t",
         "uint32_t"
@@ -2741,7 +2741,7 @@
         "CloseShopUI"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "UNIT"
       ],
       "dh": "ce8af3b0",
@@ -2772,7 +2772,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "UNIT",
         "int32_t"
       ],
@@ -2814,7 +2814,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "UNIT",
         "PD2NpcShopButtonAction",
         "int32_t",
@@ -2843,7 +2843,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "ddc11b33",
       "paramStorage": [
@@ -2895,7 +2895,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "9303b58a",
       "paramStorage": [
@@ -2921,7 +2921,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "44ea44a0",
       "paramStorage": [
@@ -2976,7 +2976,7 @@
         "HandleMouseMove"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "d2acf22a",
       "paramStorage": [
@@ -3002,7 +3002,7 @@
         "NPCShopIsRepairTabActiveThunk"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "int32_t"
       ],
       "dh": "0ac5265f",
@@ -3028,7 +3028,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "int32_t",
         "uint32_t"
       ],
@@ -3177,7 +3177,7 @@
         "TextTooltipSetAttributes"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "7411811b",
       "paramStorage": [
@@ -3214,7 +3214,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "UNIT",
         "int32_t"
       ],
@@ -3241,7 +3241,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "69693180",
       "paramStorage": [
@@ -3268,7 +3268,7 @@
         "CloseTrade"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "69feb845",
       "paramStorage": [
@@ -3510,7 +3510,7 @@
         "HandleMouseMove"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "UNIT"
       ],
       "dh": "b4b7388d",
@@ -3548,7 +3548,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "UNIT",
         "uint32_t"
       ],
@@ -3574,7 +3574,7 @@
         "PanelKey"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "5943a668",
       "paramStorage": [
@@ -3602,7 +3602,7 @@
         "D2GSSendShortShortShort"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "6fe87f8c",
       "paramStorage": [
@@ -3628,7 +3628,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "ea8ca36d",
       "paramStorage": [
@@ -3859,7 +3859,7 @@
         "HandleMouseMove"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "41677467",
       "paramStorage": [
@@ -3896,7 +3896,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "UNIT",
         "int32_t",
         "uint32_t"
@@ -3924,7 +3924,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "2f33b166",
       "paramStorage": [
@@ -3952,7 +3952,7 @@
         "CloseCube"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "7cb2e5eb",
       "paramStorage": [
@@ -4556,7 +4556,7 @@
         "SetUIFlag"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "UNIT",
         "int32_t"
       ],
@@ -4601,7 +4601,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "UNIT",
         "ESOUND",
         "int32_t",
@@ -4640,7 +4640,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "UNIT",
         "int32_t",
         "uint32_t"
@@ -4730,7 +4730,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "1662bddb",
       "paramStorage": [
@@ -4754,7 +4754,7 @@
         "PanelKey2"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "316e30e3",
       "paramStorage": [
@@ -5584,7 +5584,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "UNIT",
         "ESOUND",
         "int32_t",
@@ -5625,7 +5625,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "UNIT",
         "int32_t",
         "uint32_t"
@@ -5698,7 +5698,7 @@
         "EnterShopMode"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "UNIT",
         "int32_t",
         "uint32_t"
@@ -5744,7 +5744,7 @@
         "SetShopPageFromNpc"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "UNIT",
         "INPUT_InventoryLeftClick_Slotm",
         "WCHAR",
@@ -5775,7 +5775,7 @@
         "ClickItemHandler"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "int32_t"
       ],
       "dh": "aa415942",
@@ -5812,7 +5812,7 @@
         "CancelTrade"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "UNIT",
         "int32_t"
       ],
@@ -5850,7 +5850,7 @@
         "ClickItemHandler"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "int32_t",
         "uint32_t"
       ],
@@ -5880,7 +5880,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "99bf2add",
       "paramStorage": [
@@ -5916,7 +5916,7 @@
         "sHandleHighResDropClick"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "UNIT",
         "int32_t"
       ],

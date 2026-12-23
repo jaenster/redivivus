@@ -18,7 +18,7 @@
 struct FILEREC;
 #ifndef RECON_FPTD_pfnSBmpAllocCallback
 #define RECON_FPTD_pfnSBmpAllocCallback
-typedef void * (__stdcall *pfnSBmpAllocCallback)(uint32_t nSize);
+typedef void * (__stdcall *SBMPALLOCPROC)(uint32_t nSize);
 #endif
 
 // Data types
@@ -36,20 +36,20 @@ struct BITMAPFILEHEADER {
 
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Storm)
 struct GIFCOMPRESSREC {
-    /* 0x00 */ int32_t nCodeSize;
-    /* 0x04 */ int32_t nMaxCode;
-    /* 0x08 */ int32_t nInitCodeSize;
-    /* 0x0C */ int32_t nBitAccum;
-    /* 0x10 */ int32_t nBitCount;
-    /* 0x14 */ int32_t nLastCode;
-    /* 0x18 */ BOOL bFirst;
-    /* 0x1C */ int32_t nClearCode;
-    /* 0x20 */ int32_t nEOFCode;
-    /* 0x24 */ int32_t nNextCode;
-    /* 0x28 */ int32_t * pHashTable; // 0x4e2c bytes cleared by ClearBlock
-    /* 0x2C */ uint32_t * pCodeTable;
-    /* 0x30 */ int32_t nBlockLen;
-    /* 0x34 */ uint8_t abBlock[256]; // [0]=length byte, data from [1]
+    /* 0x00 */ int32_t bits;
+    /* 0x04 */ int32_t max_code;
+    /* 0x08 */ int32_t init_bits;
+    /* 0x0C */ int32_t cur_accum;
+    /* 0x10 */ int32_t cur_bits;
+    /* 0x14 */ int32_t waiting_code;
+    /* 0x18 */ BOOL first_byte;
+    /* 0x1C */ int32_t clearcode;
+    /* 0x20 */ int32_t EOFcode;
+    /* 0x24 */ int32_t freecode;
+    /* 0x28 */ int32_t * hash_code; // 0x4e2c bytes cleared by ClearBlock
+    /* 0x2C */ uint32_t * hash_value;
+    /* 0x30 */ int32_t bytesinpkt;
+    /* 0x34 */ uint8_t packetbuf[256]; // [0]=length byte, data from [1]
 };
 
 #endif // D2_MODULE_Storm
@@ -131,7 +131,7 @@ int __stdcall SaveImageEx(LPCSTR szText, uint8_t * nPalette, uint8_t * pbPixels,
 // @former-name SBMP_LoadImageAllocated
 // Returns BOOL after the probe, depth check and pixel allocation. Zero depth selects the probe depth. A nonzero depth must match. The second SBmpDecodeImage call runs for its side effects and its result is discarded.
 // @sourcefile .\SOURCE\SBMP.CPP
-BOOL __stdcall SBmpAllocLoadImage(char * filename, void * paletteentries, void * * returnedbuffer, uint32_t * width, uint32_t * height, uint32_t * bitdepth, uint32_t requestedbitdepth, pfnSBmpAllocCallback allocproc);
+BOOL __stdcall SBmpAllocLoadImage(char * filename, void * paletteentries, void * * returnedbuffer, uint32_t * width, uint32_t * height, uint32_t * bitdepth, uint32_t requestedbitdepth, SBMPALLOCPROC allocproc);
 // The public six-argument save entry point. Forwards to SaveImageEx 006c6cb0 with a stride of 0, which makes the Ex compute the stride from width and bpp.
 // @oracle SBmpSaveImage
 // @oracle-source Storm export vector SBmpSaveImage @100cbc74 -> code 10004a90 in Mac PPC 1.10b Storm

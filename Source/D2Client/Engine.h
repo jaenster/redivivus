@@ -15,7 +15,7 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2UIMouseMsgStrc;
+struct PARAMS;
 struct UNIT;
 
 namespace D2Client::Engine {
@@ -41,21 +41,21 @@ void __stdcall DrawOkCancel(int32_t nFrameNumber);
 void __stdcall LoaderDrawInsertDiscMessage();
 uint32_t __stdcall DrawIsCharScreenOkPressed();
 void __fastcall LoaderDrawInsertDiscScreen(int32_t nUnused);
-void __stdcall InputCharScreenOkDown(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputCharScreenOkUp(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputCharScreenOkForce(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputCharScreenOkDown(struct PARAMS * pMsg);
+void __stdcall InputCharScreenOkUp(struct PARAMS * pMsg);
+void __stdcall InputCharScreenOkForce(struct PARAMS * pMsg);
 // Escape handler for the char-screen OK dialog: clears gbCharScreenOkPressed.
-void __stdcall InputCharScreenOkCancel(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputCharScreenOkCancel(struct PARAMS * pMsg);
 void __stdcall LoaderDrawConnectionLostMessage();
 void __stdcall LoaderDrawOkCancelButtons(int32_t nOkFrame, int32_t nCancelFrame);
 void __stdcall DrawUIOkCancel();
 int IsOkOrCancelPressed();
 void __fastcall LoaderDrawConnectionLostScreen(int32_t nUnused);
-void __stdcall InputCharScreenDualButtonDown(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputCharScreenDualButtonUp(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputCharScreenDualButtonForce(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputCharScreenDualButtonDown(struct PARAMS * pMsg);
+void __stdcall InputCharScreenDualButtonUp(struct PARAMS * pMsg);
+void __stdcall InputCharScreenDualButtonForce(struct PARAMS * pMsg);
 // Escape handler for the char-screen dual-button dialog: sets gbCharScreenCancelPressed.
-void __stdcall InputCharScreenDualButtonCancel(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputCharScreenDualButtonCancel(struct PARAMS * pMsg);
 void __stdcall LoaderFreePopupImages();
 void __fastcall LoaderSetConnectionLostFlag(BOOL bConnectionLost);
 BOOL __stdcall LoaderRunInsertDiscPopup();

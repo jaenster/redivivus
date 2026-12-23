@@ -61,7 +61,7 @@ inline BigStack::BigStack() {
 namespace Storm::Source::SBig {
 
 //   pnAccum: ESI:4 (uint *) - points at a 64-bit lo/hi pair
-// @boundary The run's lower edge. 00420d50 WndGetWndProc is genuine window code. Between them sit four zero-caller functions (00420db0 WndByteBufferHasRoom, 00420dd0/00420e00/00420e10 WND_EntryArray_*) which were LEFT under D2Client::WindowHandle: nothing calls them, so nothing places them on either side of the boundary. Do not assume they are window code either.
+// @boundary The run's lower edge. 00420d50 SMsgGetGenericWndProc is genuine window code. Between them sit four zero-caller functions (00420db0 WndByteBufferHasRoom, 00420dd0/00420e00/00420e10 WND_EntryArray_*) which were LEFT under D2Client::WindowHandle: nothing calls them, so nothing places them on either side of the boundary. Do not assume they are window code either.
 // @module-history Pass 5 established the module (contiguous SBig.cpp COMDAT run 00420eb0-00421d80, moved out of D2Client::WindowHandle with a mechanical WND_ -> SBIG_ prefix swap, tail unverified). Pass 6 bound 35 of the 45 tails to oracle template methods; this one is among the 10 it did not.
 // @oracle-negative Pass 6 examined this and found NO oracle counterpart and no usable fingerprint. The oracle emits no matching symbol. Name left exactly as pass 5 left it; the tail is unverified. Do not upgrade it to a TS* method name without new evidence.
 // @struct The container header is {+0 m_alloc, +4 m_count, +8 m_data, +0xc m_chunk}. BigBuffer extends it with {+0x10 m_offset}, proven by the oracle's .Count__9BigBuffer being m_count - m_offset. The Ghidra type still called D2WndBitSetStrc IS BigBuffer, not a bitset. Chunk cap = 256/sizeof(element).

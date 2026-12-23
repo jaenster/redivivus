@@ -23,7 +23,7 @@ struct D2FontTableHeaderStrc;
 struct D2IniConfigStrc;
 struct D2PoolManagerStrc;
 struct D2TextLineStrc;
-struct D2UIMouseMsgStrc;
+struct PARAMS;
 struct D2WinAccountList;
 struct D2WinAnimImage;
 struct D2WinButton;
@@ -95,7 +95,7 @@ typedef void (__stdcall *fpD2WinEditBoxSubmit)(uint16_t * wszText);
 #endif
 #ifndef RECON_FPTD_fpD2WinScrollbarOnChange
 #define RECON_FPTD_fpD2WinScrollbarOnChange
-typedef void (__stdcall *fpD2WinScrollbarOnChange)(struct D2UIMouseMsgStrc * pUnderMouse);
+typedef void (__stdcall *fpD2WinScrollbarOnChange)(struct PARAMS * pUnderMouse);
 #endif
 #ifndef RECON_FPTD_fpRequiredUserAction
 #define RECON_FPTD_fpRequiredUserAction
@@ -275,7 +275,7 @@ struct D2WinTextBoxListStateStrc {
 struct D2WinWndHandlerStrc {
     /* 0x00 */ int32_t nType; // Handler kind, selecting the branch in RegisterWindowHandler @00506c40: 0 message, 1 command, 2 key down, 3 key up.
     /* 0x04 */ int32_t nMessage; // Windows message id the handler is registered for, e.g. 0x200 WM_MOUSEMOVE.
-    /* 0x08 */ void (__stdcall *pfnCallback)(struct D2UIMouseMsgStrc *); // Handler. Must stay a POINTER type: emitted as an integer it carries the ORIGINAL binary's address and the call goes nowhere.
+    /* 0x08 */ void (__stdcall *pfnCallback)(struct PARAMS *); // Handler. Must stay a POINTER type: emitted as an integer it carries the ORIGINAL binary's address and the call goes nowhere.
 };
 #endif // D2_DEFINED_D2WinWndHandlerStrc
 #ifndef D2_DEFINED_DC6

@@ -21,7 +21,7 @@ struct D2DrlgTileDataStrc;
 struct DRLG_ROOM;
 struct ROOM;
 struct D2RosterStrc;
-struct D2UIMouseMsgStrc;
+struct PARAMS;
 struct UNIT;
 struct DC6;
 typedef uint16_t eCollisionFlags;
@@ -125,11 +125,11 @@ namespace D2Client::UI::Automap {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-void __stdcall MoveY16Plus(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall MoveY16Minus(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall MoveX16Plus(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall MoveX16Minus(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall OnKeyDownEnd(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall MoveY16Plus(struct PARAMS * pMsg);
+void __stdcall MoveY16Minus(struct PARAMS * pMsg);
+void __stdcall MoveX16Plus(struct PARAMS * pMsg);
+void __stdcall MoveX16Minus(struct PARAMS * pMsg);
+void __stdcall OnKeyDownEnd(struct PARAMS * pMsg);
 void __stdcall InitPosition();
 void __fastcall CenterOnPlayer(int32_t bForceCenter);
 int32_t __stdcall GetFade();

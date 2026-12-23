@@ -43,27 +43,27 @@ static D2UIFlagInitStrc gaUIFlagInitMessageHandlers[4] = {
 
 namespace D2Client::_Message {
 
-void __stdcall OnQuitMessage(D2UIMouseMsgStrc * pMsg) {
+void __stdcall OnQuitMessage(PARAMS * pMsg) {
     /* int nExitCode for PostQuitMessage */ PostQuitMessage(0);
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
 }
 
-void __stdcall OnActivate(D2UIMouseMsgStrc * pMsg) {
-    gnLastMouseButtonEventType = (uint32_t)(pMsg->nWParam != 0);
-    pMsg->bHandled = 0;
+void __stdcall OnActivate(PARAMS * pMsg) {
+    gnLastMouseButtonEventType = (uint32_t)(pMsg->wparam != 0);
+    pMsg->useresult = 0;
 }
 
-void __stdcall WndProcD(D2UIMouseMsgStrc * phWnd) {
-    /* LPARAM lParam for DefWindowProcA */ /* WPARAM wParam for DefWindowProcA */ /* UINT Msg for DefWindowProcA */ /* HWND hWnd for DefWindowProcA */ phWnd->bHandled = 1;
-    LRESULT lResult = DefWindowProcA(phWnd->hWnd, phWnd->uMsg, phWnd->nWParam, phWnd->uLParam.nLParam);
-    phWnd->dwResult = lResult;
+void __stdcall WndProcD(PARAMS * phWnd) {
+    /* LPARAM lParam for DefWindowProcA */ /* WPARAM wParam for DefWindowProcA */ /* UINT Msg for DefWindowProcA */ /* HWND hWnd for DefWindowProcA */ phWnd->useresult = 1;
+    LRESULT lResult = DefWindowProcA(phWnd->window, phWnd->message, phWnd->wparam, phWnd->lparam.nLParam);
+    phWnd->result = lResult;
 }
 
-void __stdcall OnClose(D2UIMouseMsgStrc * pMsg) {
-    SendMessageA(pMsg->hWnd, WM_CLOSE, 0, 0); // steer-ok: windows.h WM_CLOSE
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+void __stdcall OnClose(PARAMS * pMsg) {
+    SendMessageA(pMsg->window, WM_CLOSE, 0, 0); // steer-ok: windows.h WM_CLOSE
+    pMsg->useresult = 1;
+    pMsg->result = 0;
 }
 
 LRESULT __stdcall WndProcB(HWND hWnd, uint32_t uMsg, WPARAM wParam, LPARAM lParam) {
@@ -140,7 +140,7 @@ int32_t __fastcall MessageGameLoop(::fpGameLoopFunction nfpGameLoopFunction) {
 
 // Registers a Windows event handler (message/command/keyup/keydown) based on eEventType. Filters out WM_COMMAND (0x111) from generic message handlers.
 // 1.14d mac: 0005e3d9
-void __fastcall RegisterEventHandler(HWND hWnd, int32_t eEventType, int32_t nMessageOrKeyCode, pfnSEvtHandler pfnHandler) {
+void __fastcall RegisterEventHandler(HWND hWnd, int32_t eEventType, int32_t nMessageOrKeyCode, SEVTHANDLER pfnHandler) {
     if (!hWnd) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x110);
       exit(-1);
@@ -177,7 +177,7 @@ void __fastcall RegisterEventHandler(HWND hWnd, int32_t eEventType, int32_t nMes
 
 // Unregisters a Windows event handler (message/command/keyup/keydown) based on eEventType. Filters out WM_COMMAND (0x111) from generic message handlers.
 // 1.14d mac: 0005e4b8
-void __fastcall UnregisterEventHandler(HWND hWnd, int32_t eEventType, int32_t nMessageOrKeyCode, pfnSEvtHandler pfnHandler) {
+void __fastcall UnregisterEventHandler(HWND hWnd, int32_t eEventType, int32_t nMessageOrKeyCode, SEVTHANDLER pfnHandler) {
     if (!hWnd) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x131);
       exit(-1);
@@ -221,7 +221,7 @@ void __fastcall RegisterEventHandlerBatch(HWND hWnd, D2UIFlagInitStrc * pEventHa
     }
 
     for (uint32_t i = 0; i < (uint32_t)nCount; i++) {
-      RegisterEventHandler(hWnd, pEventHandlers[i].eEventType, pEventHandlers[i].nMessageOrKeyCode, (pfnSEvtHandler)pEventHandlers[i].pfHandler);
+      RegisterEventHandler(hWnd, pEventHandlers[i].eEventType, pEventHandlers[i].nMessageOrKeyCode, (SEVTHANDLER)pEventHandlers[i].pfHandler);
     }
 }
 
@@ -241,7 +241,7 @@ void __fastcall UnregisterEventHandlerBatch(HWND hWnd, D2UIFlagInitStrc * pEvent
 
       pEntry = pEventHandlers;
       while (nCount != 0) {
-        UnregisterEventHandler(hWnd, pEntry->eEventType, pEntry->nMessageOrKeyCode, (pfnSEvtHandler)pEntry->pfHandler);
+        UnregisterEventHandler(hWnd, pEntry->eEventType, pEntry->nMessageOrKeyCode, (SEVTHANDLER)pEntry->pfHandler);
         pEntry++;
         nCount--;
       }
@@ -269,7 +269,7 @@ void __fastcall UnregisterWindowMessageHandlers(HWND hWnd) {
 
     uint32_t nByteOffset = 0;
     do {
-      UnregisterEventHandler(hWnd, gaUIFlagInitMessageHandlers[nByteOffset].eEventType, gaUIFlagInitMessageHandlers[nByteOffset].nMessageOrKeyCode, (pfnSEvtHandler)gaUIFlagInitMessageHandlers[nByteOffset].pfHandler);
+      UnregisterEventHandler(hWnd, gaUIFlagInitMessageHandlers[nByteOffset].eEventType, gaUIFlagInitMessageHandlers[nByteOffset].nMessageOrKeyCode, (SEVTHANDLER)gaUIFlagInitMessageHandlers[nByteOffset].pfHandler);
       nByteOffset++;
     } while (nByteOffset < 4);
 

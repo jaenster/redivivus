@@ -73,7 +73,7 @@
         "OnMouseWheel"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "SpinnerWrapper"
       ],
       "dh": "86027539",
@@ -102,7 +102,7 @@
         "OnMouseDown"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "SpinnerWrapper"
       ],
       "dh": "4e91e70a",
@@ -131,7 +131,7 @@
         "OnMouseUp"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "SpinnerWrapper"
       ],
       "dh": "273721c4",
@@ -160,7 +160,7 @@
         "OnMouseMove"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "SpinnerWrapper"
       ],
       "dh": "183052f6",
@@ -213,7 +213,7 @@
         "OnChar"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "SpinnerWrapper"
       ],
       "dh": "3cea8689",
@@ -242,7 +242,7 @@
         "OnDownArrow"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "SpinnerWrapper"
       ],
       "dh": "9ef8b484",
@@ -271,7 +271,7 @@
         "OnUpArrow"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "SpinnerWrapper"
       ],
       "dh": "36e8db42",
@@ -300,7 +300,7 @@
         "OnRightArrow"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "SpinnerWrapper"
       ],
       "dh": "c434c98a",
@@ -329,7 +329,7 @@
         "OnLeftArrow"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "SpinnerWrapper"
       ],
       "dh": "1a7b1884",

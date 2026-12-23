@@ -17,7 +17,7 @@
         "MoveY16Plus"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "5c85513e",
       "paramStorage": [
@@ -41,7 +41,7 @@
         "MoveY16Minus"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "eaa6ba20",
       "paramStorage": [
@@ -65,7 +65,7 @@
         "MoveX16Plus"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "3550d41d",
       "paramStorage": [
@@ -89,7 +89,7 @@
         "MoveX16Minus"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "86496946",
       "paramStorage": [
@@ -113,7 +113,7 @@
         "OnKeyDownEnd"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "abd23d5e",
       "paramStorage": [

@@ -1602,10 +1602,10 @@ void __fastcall SetBeltPanelState(int nState) {
 }
 
 // 1.14d mac: 000d1fc5
-BOOL __fastcall CalcBeltSlotIndex(D2UIMouseMsgStrc * pMsg) {
+BOOL __fastcall CalcBeltSlotIndex(PARAMS * pMsg) {
     D2BeltsTxt sBeltsTxt;
-    int32_t nMouseX = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
-    int32_t nMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
+    int32_t nMouseX = (int32_t)pMsg->lparam.sMousePos.nMouseX;
+    int32_t nMouseY = (int32_t)pMsg->lparam.sMousePos.nMouseY;
     D2Common::DATATBLS::BeltsTbls::GetBeltsLine(gnBeltPanelState, Inv::nScreenMode, &sBeltsTxt);
     if (gnPanelBeltRowsExpanded) {
       D2BeltsEntryStrc* pBox = &sBeltsTxt.beltBoxes[(uint8_t)sBeltsTxt.nBoxes - 4];
@@ -1902,18 +1902,18 @@ void __stdcall DrawBordersAndOrbsAndFillers() {
 }
 
 // 1.14d mac: 000d1dac
-void __stdcall InputPanelLeftClickDown(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputPanelLeftClickDown(PARAMS * pMsg) {
     if (GAME::Game::GetExitFlag3() || UNIT::Player::IsPlayerDead()) {
-      pMsg->bHandled = 0;
+      pMsg->useresult = 0;
       return;
     }
 
-    int32_t nMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
-    int32_t nMouseX = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
+    int32_t nMouseY = (int32_t)pMsg->lparam.sMousePos.nMouseY;
+    int32_t nMouseX = (int32_t)pMsg->lparam.sMousePos.nMouseX;
     if (CalcBeltSlotIndex(pMsg)) {
       gpPanelClickedButton = 1;
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
@@ -1942,28 +1942,28 @@ void __stdcall InputPanelLeftClickDown(D2UIMouseMsgStrc * pMsg) {
       }
 
       gbPanelClickProcessed = 1;
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
 
-    pMsg->bHandled = 0;
+    pMsg->useresult = 0;
 }
 
 // 1.14d mac: 000d209c
-void __stdcall InputPanelLeftClickUp(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputPanelLeftClickUp(PARAMS * pMsg) {
     // Static local variables (originally global data)
     static uint32_t gpPanelMenuButtonState; D2_STATIC_GUARD_BSS(gpPanelMenuButtonState, "D2Client::UI::Panel::InputPanelLeftClickUp::gpPanelMenuButtonState");
 
     if (GAME::Game::GetExitFlag3() || UNIT::Player::IsPlayerDead()) {
-      pMsg->bHandled = 0;
+      pMsg->useresult = 0;
       return;
     }
 
     ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
-    const int32_t nX = pMsg->uLParam.sMousePos.nMouseX;
-    const int32_t nY = pMsg->uLParam.sMousePos.nMouseY;
+    const int32_t nX = pMsg->lparam.sMousePos.nMouseX;
+    const int32_t nY = pMsg->lparam.sMousePos.nMouseY;
     gbPanelRightBeltArrowClicked = 0;
     gbPanelLeftBeltArrowClicked = 0;
     if (gpPanelClickedButton) {
@@ -1975,8 +1975,8 @@ void __stdcall InputPanelLeftClickUp(D2UIMouseMsgStrc * pMsg) {
             GAME::Msg::D2GSSendInt(0x4c, -1);
           }
           sClickBelt(pPlayer->pInventory, nX, nY);
-          pMsg->bHandled = 1;
-          pMsg->dwResult = 0;
+          pMsg->useresult = 1;
+          pMsg->result = 0;
           Storm::SMsgBreakHandlerChain(pMsg);
         } else if (nX >= ui::ScreenSizeX / 2 - 8 && nX <= ui::ScreenSizeX / 2 + 5 && nY >= Inv::ScreenSizeY - 39 && nY <= Inv::ScreenSizeY - 13) {
           if (ui::GetUIFlag(UI_MINIPANEL)) {
@@ -2040,11 +2040,11 @@ void __stdcall InputPanelLeftClickUp(D2UIMouseMsgStrc * pMsg) {
         }
         gpPanelClickedButton = 0;
         gbPanelClickProcessed = 0;
-        pMsg->bHandled = 1;
-        pMsg->dwResult = 0;
+        pMsg->useresult = 1;
+        pMsg->result = 0;
         Storm::SMsgBreakHandlerChain(pMsg);
       } else {
-        pMsg->bHandled = 0;
+        pMsg->useresult = 0;
       }
     } else {
       if ((nX >= 117 && nX <= 165 && nY >= Inv::ScreenSizeY - 48 && nY <= Inv::ScreenSizeY)
@@ -2054,16 +2054,16 @@ void __stdcall InputPanelLeftClickUp(D2UIMouseMsgStrc * pMsg) {
         }
       }
       gpPanelClickedButton = 0;
-      pMsg->bHandled = 0;
+      pMsg->useresult = 0;
     }
     gpPanelMenuButton = 0;
     gbPanelRunButtonPressed = 0;
 }
 
-void __stdcall UpdatePanelFromMode(D2UIMouseMsgStrc * pMsg) {
+void __stdcall UpdatePanelFromMode(PARAMS * pMsg) {
     if (GAME::Game::ServerLoadingComplete && !GAME::Game::GetExitFlag3() && !UNIT::Player::IsPlayerDead()) {
-      int32_t nMouseX = pMsg->uLParam.sMousePos.nMouseX;
-      int32_t nMouseY = pMsg->uLParam.sMousePos.nMouseY;
+      int32_t nMouseX = pMsg->lparam.sMousePos.nMouseX;
+      int32_t nMouseY = pMsg->lparam.sMousePos.nMouseY;
       ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
       if (GAME::Game::HasQueuedPrimaryClick2()) {
         return;
@@ -2071,8 +2071,8 @@ void __stdcall UpdatePanelFromMode(D2UIMouseMsgStrc * pMsg) {
       if (gnPanelBeltRowsExpanded) {
         if (CalcBeltSlotIndex(pMsg)) {
           if (ui::GetUIFlag(UI_BELTROWS)) {
-            pMsg->bHandled = 1;
-            pMsg->dwResult = 0;
+            pMsg->useresult = 1;
+            pMsg->result = 0;
           }
 
           sHandleBeltMouseDown(pPlayer->pInventory, nMouseX, nMouseY);
@@ -2082,7 +2082,7 @@ void __stdcall UpdatePanelFromMode(D2UIMouseMsgStrc * pMsg) {
           gnPanelBeltRowsExpanded = 0;
         }
 
-        pMsg->bHandled = 0;
+        pMsg->useresult = 0;
         gbPanelBeltAnimating = 0;
         gpPanelBeltSlot = 0;
         return;
@@ -2094,21 +2094,21 @@ void __stdcall UpdatePanelFromMode(D2UIMouseMsgStrc * pMsg) {
           sHandleBeltMouseDown(pPlayer->pInventory, nMouseX, nMouseY);
         }
 
-        pMsg->bHandled = 1;
-        pMsg->dwResult = 0;
+        pMsg->useresult = 1;
+        pMsg->result = 0;
         return;
       }
 
-      pMsg->bHandled = 0;
+      pMsg->useresult = 0;
       gpPanelBeltSlot = 0;
       return;
     }
 
-    pMsg->bHandled = 0;
+    pMsg->useresult = 0;
 }
 
 // 1.14d mac: 000d2a12
-void __stdcall InputPanelRightClick(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputPanelRightClick(PARAMS * pMsg) {
     ::UNIT* pPlayer;
     int nCursorItemType;
     int nMouseX;
@@ -2118,13 +2118,13 @@ void __stdcall InputPanelRightClick(D2UIMouseMsgStrc * pMsg) {
       uint32_t bIsDeadOrSlot;
       bIsDeadOrSlot = UNIT::Player::IsPlayerDead();
       if (!bIsDeadOrSlot) {
-        nMouseX = pMsg->uLParam.sMousePos.nMouseX;
-        nMouseY = pMsg->uLParam.sMousePos.nMouseY;
+        nMouseX = pMsg->lparam.sMousePos.nMouseX;
+        nMouseY = pMsg->lparam.sMousePos.nMouseY;
         pPlayer = UNIT::Player::GetPlayerUnitUI();
         bExitFlag = CalcBeltSlotIndex(pMsg);
         if (bExitFlag) {
-          pMsg->bHandled = 1;
-          pMsg->dwResult = 0;
+          pMsg->useresult = 1;
+          pMsg->result = 0;
           nCursorItemType = Cursor::GetItemType();
           if (nCursorItemType == 6) {
             ui::DropCursorItemOnGround();
@@ -2137,22 +2137,22 @@ void __stdcall InputPanelRightClick(D2UIMouseMsgStrc * pMsg) {
 
           bIsDeadOrSlot = sGetBeltBoxAtPoint(nMouseY, nMouseX);
           if ((int)bIsDeadOrSlot < 0) {
-            pMsg->bHandled = 0;
+            pMsg->useresult = 0;
             return;
           }
 
-          sClickBeltRight(bIsDeadOrSlot, pPlayer, pPlayer->pInventory, (int32_t)(pMsg->nWParam >> 2 & 1));
+          sClickBeltRight(bIsDeadOrSlot, pPlayer, pPlayer->pInventory, (int32_t)(pMsg->wparam >> 2 & 1));
           Storm::SMsgBreakHandlerChain(pMsg);
           return;
         }
 
-        pMsg->bHandled = 0;
+        pMsg->useresult = 0;
         gpPanelBeltSlot = 0;
         return;
       }
     }
 
-    pMsg->bHandled = 0;
+    pMsg->useresult = 0;
 }
 
 D2UiPartyStrc * __fastcall FindUiParty(int32_t nRosterGUID) {

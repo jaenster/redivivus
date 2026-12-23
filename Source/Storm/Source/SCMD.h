@@ -25,11 +25,11 @@ typedef BOOL (__stdcall *SCMDCALLBACK)(struct CMDPARAMS * pParams, char * szCmdL
 #endif
 #ifndef RECON_FPTD_pfnSCmdErrorCallback
 #define RECON_FPTD_pfnSCmdErrorCallback
-typedef int32_t (__stdcall *pfnSCmdErrorCallback)(uint32_t * pErrorInfo);
+typedef int32_t (__stdcall *SCMDERRORCALLBACK)(uint32_t * pErrorInfo);
 #endif
 #ifndef RECON_FPTD_pfnSCmdUnknownArgCallback
 #define RECON_FPTD_pfnSCmdUnknownArgCallback
-typedef int (__stdcall *pfnSCmdUnknownArgCallback)(char * szArg);
+typedef int (__stdcall *SCMDEXTRACALLBACK)(char * szArg);
 #endif
 
 struct CMDDEF;
@@ -113,7 +113,7 @@ BOOL __stdcall SCmdRegisterArgList(struct ARGLIST * listptr, uint32_t numargs);
 // @oracle-source Storm export vector SCmdProcess @100cbc94 -> code 100086c0 = the traceback-named function .SCmdProcess, in Mac PPC 1.10b Storm
 // @rename-basis Behaviour plus a cross-architecture body match. .SCmdProcess reads r3..r6, i.e. exactly four arguments, and is the target of the two-argument command-line wrapper at 10008640 which supplies its own second argument as the literal 1. This function has the same four arguments and is likewise the target of SCmdProcessCommandLine 006c50b0, which calls it as (GetCommandLineA(), 1, extracallback, errorcallback) - the same literal 1 in the same slot, which is the skip-argv[0] flag.
 // @former-name SCMD_ParseCommandLine (also resolves a duplicate-name collision: 006c4a00 carried the same name)
-int __stdcall SCmdProcess(char * cmdline, int skipprogname, pfnSCmdUnknownArgCallback extracallback, pfnSCmdErrorCallback errorcallback);
+int __stdcall SCmdProcess(char * cmdline, int skipprogname, SCMDEXTRACALLBACK extracallback, SCMDERRORCALLBACK errorcallback);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Storm)
 intptr_t __fastcall SourceNext(struct StormLinkStrc * pLink);
@@ -145,7 +145,7 @@ int __stdcall SCmdGetNum(int id);
 // @namespace-fix moved Global -> Storm::Source::SCMD
 uint32_t __stdcall SCmdGetString(int id, char * buffer, int bufferchars);
 // @blizzard ProcessString (SCMD.CPP)
-BOOL __fastcall ProcessString(char * * stringptr, struct PROCESSING * processing, struct CMDDEF * * nextarg, pfnSCmdUnknownArgCallback extracallback, pfnSCmdErrorCallback errorcallback);
+BOOL __fastcall ProcessString(char * * stringptr, struct PROCESSING * processing, struct CMDDEF * * nextarg, SCMDEXTRACALLBACK extracallback, SCMDERRORCALLBACK errorcallback);
 // Returns TRUE when the registered command with this id has a non-zero value. Looks the id up with SCMD_FindCommandValueById 006c4d70 and normalises the result to 0/1 with NEG/SBB/NEG.
 // @oracle SCmdGetBool
 // @oracle-source Storm export vector SCmdGetBool @100cbc84 -> code 10008b10 in Mac PPC 1.10b Storm
@@ -157,7 +157,7 @@ BOOL __stdcall SCmdGetBool(int id);
 // @oracle-source Storm export vector SCmdProcessCommandLine @100cbc9c -> code 10008640 in Mac PPC 1.10b Storm
 // @rename-basis Cross-architecture body match. PPC 10008640 is a two-argument function that saves both arguments, calls the OS command-line getter at 1006e100, then calls .SCmdProcess with (result, 1, extracallback, errorcallback). This function is the same two-argument wrapper with GetCommandLineA in that slot. It is the only SCmd function that reads the process command line rather than a caller-supplied string.
 // @former-name SCMD_ParseCommandLineFromOS
-void __stdcall SCmdProcessCommandLine(pfnSCmdUnknownArgCallback extracallback, pfnSCmdErrorCallback errorcallback);
+void __stdcall SCmdProcessCommandLine(SCMDEXTRACALLBACK extracallback, SCMDERRORCALLBACK errorcallback);
 void StaticInitGStormCmdListBackslash();
 void StaticInitGStormCmdListSlash();
 // Runs at exit: removes every element from the Storm command-argument list s_arglist, then unlinks the list head itself.

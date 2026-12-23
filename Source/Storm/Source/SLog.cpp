@@ -95,30 +95,30 @@ static void OutputReturn(LOG * logptr) {
 // @blizzard OutputTime (SLOG.CPP)
 static void __stdcall OutputTime(int32_t show, LOG * logptr) {
     // Static local variables (originally global data)
-    static uint32_t gnSLogTimeStrLen; D2_STATIC_GUARD_BSS(gnSLogTimeStrLen, "Storm::Source::SLog::OutputTime::gnSLogTimeStrLen");
-    static char gszSLogTimeStr[64] = {}; D2_STATIC_GUARD(gszSLogTimeStr, "Storm::Source::SLog::OutputTime::gszSLogTimeStr");
-    static uint32_t gdwSLogLastTime; D2_STATIC_GUARD_BSS(gdwSLogLastTime, "Storm::Source::SLog::OutputTime::gdwSLogLastTime");
+    static uint32_t timestrlen; D2_STATIC_GUARD_BSS(timestrlen, "Storm::Source::SLog::OutputTime::timestrlen");
+    static char timestr[64] = {}; D2_STATIC_GUARD(timestr, "Storm::Source::SLog::OutputTime::timestr");
+    static uint32_t lasttime; D2_STATIC_GUARD_BSS(lasttime, "Storm::Source::SLog::OutputTime::lasttime");
 
     if (!logptr->timeStamp) {
       return;
     }
 
     DWORD dwTickCount = GetTickCount();
-    if (dwTickCount != gdwSLogLastTime) {
+    if (dwTickCount != lasttime) {
       _SYSTEMTIME localTime;
-      gdwSLogLastTime = dwTickCount;
+      lasttime = dwTickCount;
       /* LPSYSTEMTIME lpSystemTime for GetLocalTime */ GetLocalTime(&localTime);
-      wsprintfA(gszSLogTimeStr, "%u/%u %02u:%02u:%02u.%03u  ", (uint32_t)localTime.wMonth, (uint32_t)localTime.wDay, (uint32_t)localTime.wHour, (uint32_t)localTime.wMinute, (uint32_t)localTime.wSecond, (uint32_t)localTime.wMilliseconds);
-      gnSLogTimeStrLen = SSTR::SStrLen(gszSLogTimeStr);
+      wsprintfA(timestr, "%u/%u %02u:%02u:%02u.%03u  ", (uint32_t)localTime.wMonth, (uint32_t)localTime.wDay, (uint32_t)localTime.wHour, (uint32_t)localTime.wMinute, (uint32_t)localTime.wSecond, (uint32_t)localTime.wMilliseconds);
+      timestrlen = SSTR::SStrLen(timestr);
     }
     if (show) {
-      SMem::SMemCopy(logptr->buffer + logptr->bufferused, gszSLogTimeStr, gnSLogTimeStrLen + 1);
+      SMem::SMemCopy(logptr->buffer + logptr->bufferused, timestr, timestrlen + 1);
     } else {
-      SMem::SMemFill(logptr->buffer + logptr->bufferused, gnSLogTimeStrLen, 0x20);
-      logptr->buffer[logptr->bufferused + gnSLogTimeStrLen] = 0;
+      SMem::SMemFill(logptr->buffer + logptr->bufferused, timestrlen, 0x20);
+      logptr->buffer[logptr->bufferused + timestrlen] = 0;
     }
 
-    logptr->bufferused += gnSLogTimeStrLen;
+    logptr->bufferused += timestrlen;
 
     OutputIndent(logptr);
 }
@@ -166,7 +166,7 @@ void __stdcall SLogClose(uint32_t log) {
 // @blizzard SLogCreate (SLOG.CPP)
 BOOL __stdcall SLogCreate(LPCSTR filename, uint32_t flags, int * log) {
     // Static local variables (originally global data)
-    static uint32_t gnSLogSequence; D2_STATIC_GUARD_BSS(gnSLogSequence, "Storm::Source::SLog::SLogCreate::gnSLogSequence");
+    static uint32_t s_sequence; D2_STATIC_GUARD_BSS(s_sequence, "Storm::Source::SLog::SLogCreate::s_sequence");
 
     D2_CHECKS_BEGIN;
     D2_CHECK(filename);
@@ -180,7 +180,7 @@ BOOL __stdcall SLogCreate(LPCSTR filename, uint32_t flags, int * log) {
       return 0;
     }
 
-    uint32_t nNewHandle = ++gnSLogSequence;
+    uint32_t nNewHandle = ++s_sequence;
     *log = nNewHandle;
     int32_t nLockToken;
     LOG* pContext = LockLog((uint32_t*)&nLockToken, 1, nNewHandle);
