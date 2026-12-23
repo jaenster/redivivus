@@ -130,7 +130,7 @@ static inline void ReturnTimerToPool(D2TimerQueueStrc * pTimerQueue, D2TimerStrc
     pTimer->pNextTimerList = pPool->pFirstList;
     pTimer->pPrevTimerList = nullptr;
     pPool->pFirstList = pTimer;
-    pTimer->nFlags = 2;
+    pTimer->nFlags = EVENT_UNREGISTERED_FLAG;
 }
 
 // Recycles a timer back to the free pool. Unlinks the timer from three data structures: unit timer list (pNextTimerOnUnit chain), dispatch bucket (pActiveTimersByType[nFrame & 0x3F]), and immediate list (pTimerListByType). Sets flag 0x8 if timer is currently executing (defer removal), otherwise immediately returns to pFirstList free pool.
@@ -198,7 +198,7 @@ static D2TimerStrc * sAllocTimerToUnit(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       nUnitGUID = UnitGetId(pUnit);
     }
 
-    pTimer->nFlags &= 0xfffd;
+    pTimer->nFlags &= ~EVENT_UNREGISTERED_FLAG;
     pTimer->nUnitGUID = nUnitGUID;
     return pTimer;
 }

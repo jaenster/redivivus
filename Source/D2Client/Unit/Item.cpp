@@ -1815,7 +1815,7 @@ void __fastcall HandleItemEquip(uint8_t * pBytes) {
         Cursor::ItemSetItemOnHand(pCursorItem_lcl);
       }
     }
-    if (stItemDetails.nBodyLoc < 0xb) {
+    if (stItemDetails.nBodyLoc < NUM_DISPLAYED_INVBODYLOCS) {
       sApplySocketableAndEquipStats(pItem, pOwnerUnit, 0);
     }
 

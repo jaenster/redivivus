@@ -637,7 +637,7 @@ int __fastcall CalcGetFlags(::SGAMEDATA * pGame, uint16_t dwCharacterStatus, SCL
         return 0xc;
       }
     }
-    uint32_t nTitleProgress = (dwCharacterStatus & 0x1f00) >> 8;
+    uint32_t nTitleProgress = (dwCharacterStatus & SAVE_MASK_LEVEL) >> 8;
     if (pGame->bDifficultyLevel > 1) {
       if (dwCharacterStatus & 0x20 && (int32_t)nTitleProgress < 10 || (int32_t)nTitleProgress < 8) {
         return 0xe;

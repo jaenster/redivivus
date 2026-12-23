@@ -600,7 +600,7 @@ static BOOL __stdcall sPlaceItemInGrid(D2InventoryStrc * pInventory, UNIT * pUni
 
     switch (nInventoryGrid) {
       case INVENTORY_GRID_BODYLOC:
-        pNode->eInventoryGridType = nX >= 11 ? INVENTORY_GRID_TYPE_SWAPPED : INVENTORY_GRID_TYPE_BODYLOC;
+        pNode->eInventoryGridType = nX >= NUM_DISPLAYED_INVBODYLOCS ? INVENTORY_GRID_TYPE_SWAPPED : INVENTORY_GRID_TYPE_BODYLOC;
         break;
       case INVENTORY_GRID_BELT:
         pNode->eInventoryGridType = INVENTORY_GRID_TYPE_BELT;

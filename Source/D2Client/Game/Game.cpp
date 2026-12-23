@@ -283,7 +283,7 @@ int __fastcall Unknown1(int * pPair) {
 }
 
 uint16_t __fastcall SetByteInUshort(uint16_t * pWord, uint16_t byteValue) {
-    *pWord = *pWord & 0xe0ff | byteValue << 8;
+    *pWord = *pWord & ~SAVE_MASK_LEVEL | byteValue << 8;
     return *pWord;
 }
 
@@ -2992,7 +2992,7 @@ static uint32_t gdwHostGameThreadId; D2_STATIC_GUARD_BSS(gdwHostGameThreadId, "D
           break;
       }
 
-      pIniData->eCTEMP_eD2PlayerStatus = ((nDifficulty << 0xa) + 0x500) | pIniData->eCTEMP_eD2PlayerStatus & 0xe0ff;
+      pIniData->eCTEMP_eD2PlayerStatus = ((nDifficulty << 0xa) + 0x500) | pIniData->eCTEMP_eD2PlayerStatus & ~SAVE_MASK_LEVEL;
       if (bPlayCongrats) {
         _Message::UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsGameDataFlagInit, 10);
         ClearInGameUIFlags();

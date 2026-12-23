@@ -1854,7 +1854,7 @@ void __fastcall RecalcEquippedItemStates(::SGAMEDATA * pGame, ::UNIT * pUnit, in
       }
     }
 
-    for (int nBodyLoc = 1; nBodyLoc < 11; ++nBodyLoc) {
+    for (int nBodyLoc = 1; nBodyLoc < NUM_DISPLAYED_INVBODYLOCS; ++nBodyLoc) {
       ::UNIT* pItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, nBodyLoc);
       if (!pItem) {
         continue;
@@ -1883,7 +1883,7 @@ void __fastcall RecalcEquippedItemStates(::SGAMEDATA * pGame, ::UNIT * pUnit, in
     int bAnyItemReenabled;
     do {
       bAnyItemReenabled = 0;
-      for (int nBodyLoc = 1; nBodyLoc < 11; ++nBodyLoc) {
+      for (int nBodyLoc = 1; nBodyLoc < NUM_DISPLAYED_INVBODYLOCS; ++nBodyLoc) {
         ::UNIT* pItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, nBodyLoc);
         if (!pItem) {
           continue;
@@ -1919,7 +1919,7 @@ void __fastcall RecalcEquippedItemStates(::SGAMEDATA * pGame, ::UNIT * pUnit, in
       }
     } while (bAnyItemReenabled);
 
-    for (int nBodyLoc = 1; nBodyLoc < 11; ++nBodyLoc) {
+    for (int nBodyLoc = 1; nBodyLoc < NUM_DISPLAYED_INVBODYLOCS; ++nBodyLoc) {
       ::UNIT* pItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, nBodyLoc);
       if (pItem && D2Common::ITEMS::Items::GetItemQuality(pItem) == 5 && !D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEM_FLAG_BROKEN, 0xac2, ".\\ITEMS\\ItemMode.cpp") && !D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEM_FLAG_DISABLED, 0xac3, ".\\ITEMS\\ItemMode.cpp")) {
         UnequipItemStats(pGame, pItem, pUnit, 1, 1);

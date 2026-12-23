@@ -965,7 +965,7 @@ void __fastcall SetClientStatus(SCLIENT * pClient, int32_t nQuestProgress, int32
     if (nNewProgress >= (int)((pClient->wPlayerFlags >> 8) & 0x1f)) {
       // codegen-chosen: the packed status rewritten through a pointer, the progress recomputed in 16 bits
       uint16_t* pStatus = &pClient->wPlayerFlags;
-      *pStatus = (*pStatus & 0xe0ff) | ((uint16_t)(nDifficulty * nActsPerDifficulty + nQuestProgress) << 8);
+      *pStatus = (*pStatus & ~SAVE_MASK_LEVEL) | ((uint16_t)(nDifficulty * nActsPerDifficulty + nQuestProgress) << 8);
     }
 }
 
