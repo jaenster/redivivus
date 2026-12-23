@@ -14,6 +14,7 @@ clone ([.github/workflows/](../.github/workflows/)).
 |[VC8 oracle](#vc8-byte-matching-oracle)|on the `byte-match` branch|Visual C++ 2005 SP1 under wine|byte-matching against `Game.exe`|
 |[Original Mac i386](#original-mac-i386)|objects (no link)|`cmake/mac-i386-clang425.cmake`|instruction-matching the Mac-only code|
 |[Modern macOS arm64](#modern-macos-arm64)|`Diablo II`, `Diablo II.app`, tests|`cmake/mac-appleclang.cmake`|running the game on a current Mac|
+|[iOS](#ios)|`Redivivus.app`, `Redivivus.ipa`|`cmake/ios-appleclang.cmake`|playing on an iPhone or iPad|
 
 ## Windows i686
 
@@ -127,7 +128,7 @@ compilable under VC8; see that branch's `asm_matching/msvc8/README.md`.
   |`d2_modern`|the `Diablo II` executable|
   |`d2_modern_app`|`Diablo II.app`: Info.plist, SDL3 bundled, ad-hoc signature, verified|
   |`d2_modern_objs`|compile only: `ninja -k 0 d2_modern_objs` measures how much compiles|
-  |`d2_win32posix_test`, `d2_win32posix_crt_test`, `d2_mpqdir_test`, `d2_smem_test`, `d2_scomp_test`, `d2_sockets_test`, `d2_directsound_test`, `d2_uni_test`|headless tests (`SDL_AUDIO_DRIVER=dummy SDL_VIDEO_DRIVER=dummy`)|
+  |`d2_win32posix_test`, `d2_win32posix_crt_test`, `d2_mpqdir_test`, `d2_smem_test`, `d2_scomp_test`, `d2_sockets_test`, `d2_directsound_test`, `d2_uni_test`, `d2_user_test`, `d2_touch_test`|headless tests (`SDL_AUDIO_DRIVER=dummy SDL_VIDEO_DRIVER=dummy`)|
 
   `-DREDIVIVUS_OPENGL=OFF` leaves D2OpenGL out. `-DCMAKE_OSX_ARCHITECTURES=x86_64` builds the
   objects for Intel, but the bundle takes the architectures of the SDL3 it copies.
@@ -148,3 +149,60 @@ compilable under VC8; see that branch's `asm_matching/msvc8/README.md`.
   crash at Charsi (superior item mods read through a wrapping index) is fixed and covered by the
   engine test, not yet re-checked in game. D2OpenGL links but its first frame is not verified.
   CI job `macos-arm64` builds the bundle and runs the tests.
+
+## iOS
+
+The macOS build on iOS: the same game objects, Win32Posix and D2Uni on SDL3 (Metal), from the same
+`cmake/mac-modern.cmake`. What is iOS's own is the bundle (`cmake/ios-bundle.cmake`), the touch
+controls (`Win32Posix/UserTouch.cpp`) and saving on the way to the background
+(`Win32Posix/UserSuspend.cpp`).
+
+- **Produces:** `d2_modern`, `Redivivus.app`; `d2_ios_ipa`, the same packed as `Redivivus.ipa`
+  (device builds). iPhone and iPad, arm64, iOS 15 or later.
+- **Toolchain:** Xcode with the iOS platform, CMake 3.28, Ninja. SDL3 is downloaded at a pinned
+  version and linked in; `-DD2_IOS_SDL3_SOURCE=<dir>` takes a source tree instead.
+- **Build:**
+
+  ```sh
+  cmake -S . -B build-ios -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/ios-appleclang.cmake
+  ninja -C build-ios d2_ios_ipa
+  ```
+
+  For the simulator: `-DD2_IOS_SIMULATOR=ON`, then `ninja d2_modern` and
+  `xcrun simctl install booted build-ios/Redivivus.app`. Leave `CMAKE_BUILD_TYPE` empty: an
+  optimised build does not link.
+- **Install on a device:** there is no App Store release; you sign it yourself. Either give the
+  `.ipa` to a sideloading tool, which signs it with your Apple account, or sign it in the build with
+  `-DD2_IOS_SIGN_IDENTITY="Apple Development: ..."`, `-DD2_IOS_PROFILE=<file.mobileprovision>` and
+  `-DD2_IOS_BUNDLE_ID=<the profile's id>`. An installation signed with a free account runs for seven
+  days, then has to be signed again; install over the old one to keep the saves.
+- **Game data:** your own 1.14d MPQs; the bundle has none. Start the application once, then copy the
+  `.mpq` files into its folder with the Files app (On My iPhone, Redivivus) or the Finder (the
+  device, Files) and choose Check Again. It needs `d2data`, `d2char`, `d2sfx`, `d2exp` and
+  `patch_d2`; music and speech are in the others. Characters are in `Save` in the same folder. The
+  archives are kept out of the device's backup, the characters are in it.
+- **Controls:** a finger on the picture is the mouse: tap to click, hold to walk or drag, put two
+  fingers down together for a right click. The buttons at the sides:
+
+  |Button|Does|
+  |-|-|
+  |RMB|the finger is the right button: the right skill|
+  |STAND|Shift: attack without walking|
+  |ITEMS|Alt: names of the items on the ground|
+  |LOOK|the finger moves the pointer and presses nothing: an item's description|
+  |KEYS|shows and hides the on-screen keyboard, for a name or chat|
+  |F1-F4, SKILL|the skill keys, the skill tree|
+  |1-4, RUN, ESC, MAP, INV, CHAR, SWAP|the game's keys by their default bindings|
+
+  RMB, STAND, ITEMS and LOOK work while held; a short tap keeps them on until the next one. A mouse
+  hides the buttons until the next touch. `D2_TOUCH=1`, or `Controls=1` under `[Touch]` in
+  `Win32Posix.ini`, turns the same controls on elsewhere.
+- **Leaving the application** saves the character, also in the Esc menu, and holds the game until
+  you are back. A multiplayer game does not survive a long absence: iOS stops the application and
+  the server drops the connection.
+- **Tests:** `d2_touch_test` runs with the macOS tests.
+  `Redivivus/tools/ios-smoke.sh <Redivivus.app> [data folder]` starts a simulator build; with a full
+  set of MPQs it makes a character, enters Act 1 and checks the save on leaving.
+- **Status:** plays in the iPhone and iPad simulators: menus, Act 1, saving, leaving and coming back.
+  Not yet run on a device. No videos (they are skipped), no D2OpenGL and no server. CI job
+  `ios-arm64` builds the `.ipa` and starts the simulator build.

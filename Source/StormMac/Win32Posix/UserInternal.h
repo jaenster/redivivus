@@ -361,6 +361,22 @@ int FullscreenChoice(const Wnd* pWnd);  // the player's for this window: -1 none
 void PlaceNewWindow(Wnd* pWnd);         // the game window at its kept place
 void KeepWindowPlace(const Wnd* pWnd);  // the game window moved: its place for the next run
 
+// ---- UserTouch.cpp ----
+bool TouchOn();        // the touch controls are on: iOS, or the player's setting
+void SetTouchHints();  // before SDL's video comes up
+// Text input for a window that has the focus. Under the touch controls it is left off: it would
+// put the on-screen keyboard over the game (the KEYS button does).
+void StartTextInput(SDL_Window* pWindow);
+void TextFromRealKeyboard(const SDL_KeyboardEvent& tKeyEvent);  // a real key turns it on
+void OnSdlFinger(const SDL_TouchFingerEvent& tFinger, uint64_t nNow);
+void TouchTick(uint64_t nNow);  // the presses and releases that are due, from each pump
+void ResetTouch();              // the focus went: every button and the pointer let go
+void HideTouchButtons();        // a real mouse is used
+
+// ---- UserSuspend.cpp ----
+void WatchAppEvents();  // once, with SDL up: leaving and coming back to the screen
+void HoldWhileAway();  // from each pump: does not return while the application is off the screen
+
 // ---- UserDisplay.cpp ----
 void ScreenSize(int* pnWidth, int* pnHeight);
 void WorkArea(RECT* pRect);

@@ -248,6 +248,63 @@ jobs:
           retention-days: 7
           compression-level: 0
 
+  # The iOS application: the unsigned device .ipa, and the simulator build started once. The
+  # trimmed data set holds no client graphics, so the start ends at the box that asks for the
+  # game's files; Redivivus/tools/ios-smoke.sh plays on into Act 1 when given a full set.
+  ios-arm64:
+    runs-on: macos-15
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      HOMEBREW_NO_INSTALL_CLEANUP: 1
+      HOMEBREW_NO_ANALYTICS: 1
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ninja and ccache
+        run: brew install ninja ccache
+
+      - name: Restore the compile cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ccache
+          key: ccache-ios-arm64-${{ github.sha }}
+          restore-keys: ccache-ios-arm64-
+
+      - name: Build for the device and the simulator
+        run: |
+          export CCACHE_DIR=$HOME/.cache/ccache CCACHE_MAXSIZE=2G CCACHE_COMPRESS=true
+          ccache -z
+          for sim in OFF ON; do
+            cmake -G Ninja -S . -B build-ios-$sim \
+              -DCMAKE_TOOLCHAIN_FILE=cmake/ios-appleclang.cmake -DD2_XCODE="$(xcode-select -p)" \
+              -DD2_IOS_SIMULATOR=$sim \
+              -DCMAKE_CXX_COMPILER_LAUNCHER=ccache -DCMAKE_C_COMPILER_LAUNCHER=ccache
+          done
+          ninja -C build-ios-OFF d2_ios_ipa
+          ninja -C build-ios-ON d2_modern
+          ccache -s
+
+      - name: Check the device build
+        run: |
+          exe=build-ios-OFF/Redivivus.app/Redivivus
+          test "$(lipo -archs "$exe")" = arm64
+          vtool -show-build "$exe" | grep -qw IOS
+          if otool -L "$exe" | tail -n +2 | grep -vE '^[[:space:]]+(/System/Library|/usr/lib)/'; then
+            echo "::error::the executable links a library outside the system"; exit 1
+          fi
+
+      - name: Start it in the simulator
+        timeout-minutes: 15
+        run: Redivivus/tools/ios-smoke.sh build-ios-ON/Redivivus.app
+
+      - name: Keep the .ipa
+        uses: actions/upload-artifact@v4
+        with:
+          name: redivivus-ios-arm64
+          path: build-ios-OFF/Redivivus.ipa
+          retention-days: 7
+          compression-level: 0
+
   # Visual Studio 2026 (cl 19.5x): the CMakePresets.json debugging build, x86 and x64.
   # Build only, nothing runs and nothing is published. The 64-bit game executable reads
   # FFmpeg's struct layouts at compile time (Redivivus/x64/), so the headers of a Windows

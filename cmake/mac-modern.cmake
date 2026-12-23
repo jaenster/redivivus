@@ -39,6 +39,16 @@
 # behaviour, shared with the 1.14d Mac build), D2_BACKEND_POSIX (the Win32Posix layer),
 # D2_MAC_CARBON=0 (no Carbon layer), and the architecture of each slice of a universal build.
 
+# iOS and iPadOS (toolchain cmake/ios-appleclang.cmake, which makes CMake set IOS) build from
+# here too: the same modules, renderer and layer. What differs is under `if(IOS)`: no D2OpenGL
+# (no desktop OpenGL there), no AppKit menu bar, no FFmpeg (nothing to dlopen in a sandbox), SDL3
+# built from source and linked in, the touch controls on by default (Win32Posix/UserTouch.cpp),
+# and an application bundle and .ipa in place of `Diablo II.app` (cmake/ios-bundle.cmake). The
+# game code sees D2_OS_MAC with D2_OS_IOS beside it. The test programs are the macOS build's.
+if(IOS)
+    set(REDIVIVUS_OPENGL OFF CACHE BOOL "No D2OpenGL on iOS" FORCE)
+endif()
+
 option(REDIVIVUS_OPENGL
     "Link the D2OpenGL renderer into d2_modern as video mode 5 (-opengl), defining D2_RENDERER_OPENGL=1." ON)
 option(REDIVIVUS_SERVER
@@ -123,13 +133,15 @@ endfunction()
 
 add_library(d2_modern_objs OBJECT EXCLUDE_FROM_ALL ${D2_MODERN_SOURCES})
 d2_modern_game_setup(d2_modern_objs)
-add_library(d2_modern_opengl_objs OBJECT EXCLUDE_FROM_ALL ${_ogl_sources})
-d2_modern_game_setup(d2_modern_opengl_objs)
-# OpenGL.framework is deprecated on macOS but present; its headers' notes are silenced here only.
-target_compile_definitions(d2_modern_opengl_objs PRIVATE GL_SILENCE_DEPRECATION=1)
-# Built with d2_modern_objs, so `ninja d2_modern_objs` still compiles the renderer.
-add_custom_target(d2_modern_opengl_built DEPENDS $<TARGET_OBJECTS:d2_modern_opengl_objs>)
-add_dependencies(d2_modern_objs d2_modern_opengl_built)
+if(NOT IOS)
+    add_library(d2_modern_opengl_objs OBJECT EXCLUDE_FROM_ALL ${_ogl_sources})
+    d2_modern_game_setup(d2_modern_opengl_objs)
+    # OpenGL.framework is deprecated on macOS but present; its headers' notes are silenced here only.
+    target_compile_definitions(d2_modern_opengl_objs PRIVATE GL_SILENCE_DEPRECATION=1)
+    # Built with d2_modern_objs, so `ninja d2_modern_objs` still compiles the renderer.
+    add_custom_target(d2_modern_opengl_built DEPENDS $<TARGET_OBJECTS:d2_modern_opengl_objs>)
+    add_dependencies(d2_modern_objs d2_modern_opengl_built)
+endif()
 
 # D2Uni: every unit but the PowerPC back ends (dspCore.cpp, qdCore.cpp compile to nothing here
 # anyway). Its tree headers are found from the root, as the PowerPC check finds them.
@@ -171,6 +183,12 @@ list(FILTER _uni_sources EXCLUDE REGEX "/Source/D2Uni/Src/(dspCore|qdCore)\\.cpp
 file(GLOB _posix_all CONFIGURE_DEPENDS LIST_DIRECTORIES false
     "${CMAKE_SOURCE_DIR}/Source/StormMac/Win32Posix/*.cpp"
     "${CMAKE_SOURCE_DIR}/Source/StormMac/Win32Posix/*.mm")
+# The Objective-C units are one system's each: MacMenu.mm is AppKit, Ios*.mm is UIKit.
+if(IOS)
+    list(FILTER _posix_all EXCLUDE REGEX "/Win32Posix/Mac[^/]*\\.mm$")
+else()
+    list(FILTER _posix_all EXCLUDE REGEX "/Win32Posix/Ios[^/]*\\.mm$")
+endif()
 set(_posix_kernel ${_posix_all})
 list(FILTER _posix_kernel INCLUDE REGEX "/Win32Posix/Kernel[^/]*\\.cpp$")
 set(_posix_rest ${_posix_all})
@@ -187,7 +205,11 @@ if(_posix_objc)
     enable_language(OBJCXX)
     list(APPEND _posix_system_only ${_posix_objc})
     set_source_files_properties(${_posix_objc} PROPERTIES COMPILE_OPTIONS "-fobjc-arc")
-    set(_posix_frameworks "-framework AppKit")
+    if(IOS)
+        set(_posix_frameworks "-framework UIKit" "-framework Foundation")
+    else()
+        set(_posix_frameworks "-framework AppKit")
+    endif()
 endif()
 
 foreach(_src IN LISTS _posix_all)
@@ -213,12 +235,12 @@ d2_win32posix_setup(d2_win32posix_kernel)
 find_path(REDIVIVUS_FFMPEG_INCLUDE libavformat/avformat.h
     PATHS ENV REDIVIVUS_FFMPEG_INCLUDE /opt/homebrew/include /usr/local/include NO_DEFAULT_PATH
     DOC "include/ of FFmpeg (libavformat/avformat.h ...): the Bink and Smacker videos")
-if(EXISTS "${REDIVIVUS_FFMPEG_INCLUDE}/libavformat/avformat.h")
+if(NOT IOS AND EXISTS "${REDIVIVUS_FFMPEG_INCLUDE}/libavformat/avformat.h")
     set(_d2_ffmpeg ON)
     message(STATUS "Bink and Smacker on FFmpeg, headers from ${REDIVIVUS_FFMPEG_INCLUDE} (dylibs loaded at run time)")
     set(_media_stubs)
 else()
-    message(STATUS "No FFmpeg headers: Bink and Smacker are stubs, every video is skipped")
+    message(STATUS "No FFmpeg: Bink and Smacker are stubs, every video is skipped")
     set(_media_stubs
         "${CMAKE_SOURCE_DIR}/3rdparty/modernstubs/bink_stub.cpp"
         "${CMAKE_SOURCE_DIR}/3rdparty/modernstubs/smack_stub.cpp")
@@ -233,6 +255,11 @@ target_include_directories(d2_modern_link_deps PRIVATE ${D2_MODERN_INCLUDE_DIRS}
 target_include_directories(d2_modern_link_deps SYSTEM PRIVATE "${CMAKE_SOURCE_DIR}/3rdparty/stb")
 # stb_image_write.h is static and only part of it is called.
 set_source_files_properties("${CMAKE_SOURCE_DIR}/Redivivus/x64/d2_ijl.cpp" PROPERTIES COMPILE_OPTIONS -Wno-unused-function)
+
+if(IOS)
+    include("${CMAKE_SOURCE_DIR}/cmake/ios-bundle.cmake")
+    return()
+endif()
 
 find_package(SDL3 CONFIG QUIET PATHS /opt/homebrew /usr/local)
 if(SDL3_FOUND)
@@ -346,6 +373,17 @@ if(SDL3_FOUND)
     d2_win32posix_setup(d2_user_test)
     target_link_libraries(d2_user_test PRIVATE SDL3::SDL3 ${_posix_frameworks})
     set_source_files_properties("${CMAKE_SOURCE_DIR}/Source/StormMac/Win32Posix/Tests/UserTest.cpp" PROPERTIES
+        COMPILE_OPTIONS "-include;${CMAKE_SOURCE_DIR}/Source/D2Headers/d2_platform.h")
+
+    # d2_touch_test  the touch controls iOS plays with (UserTouch.cpp), switched on by D2_TOUCH:
+    #                fingers into mouse and key messages, and the save asked for on leaving the
+    #                screen (Tests/TouchTest.cpp).
+    add_executable(d2_touch_test EXCLUDE_FROM_ALL
+        "${CMAKE_SOURCE_DIR}/Source/StormMac/Win32Posix/Tests/TouchTest.cpp"
+        $<TARGET_OBJECTS:d2_win32posix_kernel> ${_posix_rest_objs})
+    d2_win32posix_setup(d2_touch_test)
+    target_link_libraries(d2_touch_test PRIVATE SDL3::SDL3 ${_posix_frameworks})
+    set_source_files_properties("${CMAKE_SOURCE_DIR}/Source/StormMac/Win32Posix/Tests/TouchTest.cpp" PROPERTIES
         COMPILE_OPTIONS "-include;${CMAKE_SOURCE_DIR}/Source/D2Headers/d2_platform.h")
 else()
     message(STATUS "mac-modern: no SDL3 (brew install sdl3); d2_modern and d2_directsound_test are not defined")

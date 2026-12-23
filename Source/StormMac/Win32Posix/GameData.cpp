@@ -13,11 +13,109 @@
 
 #include "Source/StormMac/Win32Posix/Win32PosixKernelPriv.h"
 
+#if D2_OS_IOS
+#include <dirent.h>
+#include <string.h>
+#include <strings.h>
+#include <sys/stat.h>
+
+#include "Source/StormMac/Win32Posix/Win32PosixIos.h"
+#endif
+
 using namespace Win32Posix;
 
 namespace {
 
 constexpr const char* kTitle = "Diablo II";
+
+#if D2_OS_IOS
+
+// iOS has no folder to pick: the player copies the archives into the application's own folder
+// (InstallDir), and a copy of two gigabytes takes a while. These are the ones a single-player
+// game does not start without; the rest (music, videos) are opened when they are there.
+const char* const kNeeded[] = {"d2data.mpq", "d2char.mpq", "d2sfx.mpq", "d2exp.mpq", "patch_d2.mpq"};
+
+// An archive is whole when the file is at least as long as its header says: 'MPQ\x1A', the
+// header's size, the archive's size, each a little-endian dword.
+bool IsWholeArchive(const std::string& sPath) {
+    FILE* pFile = fopen(sPath.c_str(), "rb");
+    if (!pFile) {
+        return false;
+    }
+    uint32_t anHeader[3] = {};
+    const bool bRead = fread(anHeader, sizeof(anHeader), 1, pFile) == 1;
+    fclose(pFile);
+    struct stat tStat;
+    return bRead && anHeader[0] == 0x1A51504D && stat(sPath.c_str(), &tStat) == 0 &&
+           (uint64_t)tStat.st_size >= anHeader[2];
+}
+
+// The needed archives that are not in the folder, or not all there yet, one a line. Every
+// archive found is kept out of the backups.
+std::string MissingArchives(const std::string& sDir) {
+    bool abFound[sizeof(kNeeded) / sizeof(kNeeded[0])] = {};
+    if (DIR* pDir = opendir(sDir.c_str())) {
+        while (struct dirent* pEntry = readdir(pDir)) {
+            const size_t nLen = strlen(pEntry->d_name);
+            if (nLen < 4 || strcasecmp(pEntry->d_name + nLen - 4, ".mpq") != 0) {
+                continue;
+            }
+            const std::string sPath = sDir + "/" + pEntry->d_name;
+            Win32Posix_IosKeepOutOfBackup(sPath.c_str());
+            for (size_t i = 0; i < sizeof(kNeeded) / sizeof(kNeeded[0]); i++) {
+                if (strcasecmp(pEntry->d_name, kNeeded[i]) == 0) {
+                    abFound[i] = IsWholeArchive(sPath);
+                }
+            }
+        }
+        closedir(pDir);
+    }
+    std::string sMissing;
+    for (size_t i = 0; i < sizeof(kNeeded) / sizeof(kNeeded[0]); i++) {
+        if (!abFound[i]) {
+            sMissing += std::string(kNeeded[i]) + "\n";
+        }
+    }
+    return sMissing;
+}
+
+// The Files app shows an application's folder once there is something in it.
+void PutGuide(const std::string& sDir) {
+    const std::string sPath = sDir + "/Put the mpq files here.txt";
+    FILE* pFile = fopen(sPath.c_str(), "w");
+    if (pFile) {
+        fputs("Copy the .mpq files of your own Diablo II: Lord of Destruction 1.14 into this folder,\n"
+              "next to this file, then open Redivivus. Your characters are kept in Save.\n", pFile);
+        fclose(pFile);
+    }
+}
+
+// Asks until the archives are there.
+void WaitForGameData() {
+    for (;;) {
+        const std::string sMissing = MissingArchives(MpqDir());
+        if (sMissing.empty()) {
+            return;
+        }
+        PutGuide(MpqDir());
+        fprintf(stderr, "Win32Posix: not in %s:\n%s", MpqDir().c_str(), sMissing.c_str());
+        const std::string sText =
+            "Copy the .mpq files of your own Diablo II: Lord of Destruction 1.14 into this app's folder: "
+            "\"Redivivus\" under On My iPhone (or iPad) in the Files app, or in the Finder's Files tab with "
+            "the device connected to a Mac.\n\nStill missing or not fully copied:\n" + sMissing;
+        const SDL_MessageBoxButtonData tButton = {
+            SDL_MESSAGEBOX_BUTTON_RETURNKEY_DEFAULT | SDL_MESSAGEBOX_BUTTON_ESCAPEKEY_DEFAULT, 0, "Check Again"};
+        const SDL_MessageBoxData tBox = {
+            SDL_MESSAGEBOX_INFORMATION, nullptr, "Redivivus", sText.c_str(), 1, &tButton, nullptr};
+        int nButton = 0;
+        if (!SDL_ShowMessageBox(&tBox, &nButton)) {
+            fprintf(stderr, "Win32Posix: no message box (%s)\n", SDL_GetError());
+            SDL_Delay(1000);
+        }
+    }
+}
+
+#else
 
 struct FolderChoice {
     bool bDone = false;
@@ -56,9 +154,18 @@ FolderChoice AskForFolder() {
     return tChoice;
 }
 
+#endif  // D2_OS_IOS
+
 }  // namespace
 
 int POSIX_LocateGameData(void) {
+#if D2_OS_IOS
+    WaitForGameData();
+    if (!InstallPath_Record()) {
+        fprintf(stderr, "Win32Posix: could not keep InstallPath in the registry\n");
+    }
+    return 1;
+#else
     if (HasGameData(MpqDir())) {
         if (!InstallPath_Record()) {
             fprintf(stderr, "Win32Posix: could not keep InstallPath in the registry\n");
@@ -108,6 +215,7 @@ int POSIX_LocateGameData(void) {
         }
         return 1;
     }
+#endif
 }
 
 #endif  // !defined(_WIN32) && D2_BACKEND_POSIX

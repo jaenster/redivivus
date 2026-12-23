@@ -259,6 +259,12 @@ BOOL Win32Posix_SetRelativeMouse(HWND hWnd, BOOL bRelative);
 // that takes no messages, as the video players' do, ends on it and leaves the message for
 // the game's own loop, as Windows' does on WM_QUIT.
 BOOL Win32Posix_QuitPending(void);
+// The touch controls' buttons (UserTouch.cpp), drawn by the renderer over the frame before it is
+// presented; nothing when they are off or hidden.
+struct SDL_Renderer;
+void Win32Posix_DrawTouchButtons(HWND hWnd, SDL_Renderer* pRenderer);
+// The centre of the button with this label, in the window's points; false when there is none.
+bool Win32Posix_GetTouchButton(HWND hWnd, const char* szLabel, float* pfX, float* pfY);
 // A screenshot the run's script (D2_POSIX_SCRIPT, UserScript.cpp) asks of the renderer: true,
 // with the path, once for each "shot" step; the renderer saves the next frame it presents.
 bool Win32Posix_TakeShotRequest(char* szPath, size_t nSize);

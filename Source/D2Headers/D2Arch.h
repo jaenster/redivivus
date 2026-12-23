@@ -6,6 +6,8 @@
 // Operating system, exactly one defined, to 1:
 //   D2_OS_WIN     Windows (mingw, VC8)
 //   D2_OS_MAC     Mac OS X (Apple clang; 1.14d Mac shipped i386 built with clang-425)
+//                 and iOS, where D2_OS_IOS is defined to 1 beside it: the game code is the Mac's,
+//                 and only the layer (Win32Posix) and the build ask for D2_OS_IOS
 //   D2_OS_LINUX   Linux (clang; the native build, cmake/linux-modern.cmake). It takes the 1.14d
 //                 Windows game's behaviour where the Mac build differs, on the Win32Posix layer.
 //
@@ -44,6 +46,10 @@
 #define D2_OS_LINUX 1
 #else
 #error "D2Arch.h: unsupported target operating system (expected Windows, Mac OS X or Linux)"
+#endif
+
+#if D2_OS_MAC && !defined(D2_OS_IOS) && defined(__ENVIRONMENT_IPHONE_OS_VERSION_MIN_REQUIRED__)
+#define D2_OS_IOS 1
 #endif
 
 #if defined(D2_ARCH_X86) || defined(D2_ARCH_X64) || defined(D2_ARCH_ARM64) || defined(D2_ARCH_PPC)

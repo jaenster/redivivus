@@ -113,12 +113,20 @@ void TranslateSdlEvent(const SDL_Event& tEvent) {
     switch (tEvent.type) {
     case SDL_EVENT_KEY_DOWN:
     case SDL_EVENT_KEY_UP:
+        TextFromRealKeyboard(tEvent.key);
         OnSdlKey(tEvent.key);
         return;
     case SDL_EVENT_TEXT_INPUT:
         OnSdlText(tEvent.text);
         return;
+    case SDL_EVENT_FINGER_DOWN:
+    case SDL_EVENT_FINGER_UP:
+    case SDL_EVENT_FINGER_MOTION:
+    case SDL_EVENT_FINGER_CANCELED:
+        OnSdlFinger(tEvent.tfinger, SDL_GetTicks());
+        return;
     case SDL_EVENT_MOUSE_MOTION:
+        HideTouchButtons();
         OnSdlMouseMotion(tEvent.motion);
         return;
     case SDL_EVENT_MOUSE_BUTTON_DOWN:
@@ -169,7 +177,7 @@ void TranslateSdlEvent(const SDL_Event& tEvent) {
             Post(hWnd, kWmSetFocus, (WPARAM)hOld, 0);
         }
         if (Wnd* pWnd = WndFromHandle(hWnd)) {
-            SDL_StartTextInput(pWnd->pSdlWindow);
+            StartTextInput(pWnd->pSdlWindow);
         }
         ApplyCursor();
         break;
@@ -186,6 +194,7 @@ void TranslateSdlEvent(const SDL_Event& tEvent) {
             g.bAppActive = false;
             Post(hWnd, kWmActivateApp, FALSE, 0);
         }
+        ResetTouch();
         ResetKeys();
         break;
     case SDL_EVENT_WINDOW_RESIZED:
@@ -226,7 +235,9 @@ void PumpSdl() {
     while (SDL_PollEvent(&tEvent)) {
         TranslateSdlEvent(tEvent);
     }
+    TouchTick(SDL_GetTicks());
     RunScript();
+    HoldWhileAway();
 }
 
 // ---- taking a message ----

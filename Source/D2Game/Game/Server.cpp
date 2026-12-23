@@ -1297,6 +1297,11 @@ static void sUpdateClients(::SGAMEDATA * pGame) {
       if (!(pGame->dwGameFrame % SERVER_SAVE_INTERVAL_FRAMES)) {
         bSaveFrame = TRUE;
       }
+#if !defined(_WIN32) && D2_BACKEND_POSIX
+      if (Win32Posix_TakeSaveRequest()) {
+        bSaveFrame = TRUE;
+      }
+#endif
 
       if (!Arena::GetClientUpdateFlag(pGame)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd31);

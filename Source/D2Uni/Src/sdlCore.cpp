@@ -289,6 +289,7 @@ static BOOL sSdlPresent() {
         SDL_SetTextureScaleMode(gpSdlTexture, SDL_SCALEMODE_NEAREST);
         SDL_RenderTexture(gpSdlRenderer, gpSdlTexture, nullptr, nullptr);
     }
+    Win32Posix_DrawTouchButtons(ghSdlWindow, gpSdlRenderer);
     sSdlTakeWindowShot();
     SDL_RenderPresent(gpSdlRenderer);
     return 1;

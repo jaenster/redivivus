@@ -42,11 +42,17 @@ bool EnsureSdl() {
     // moving to a Space takes the window's focus away, which a full-screen game reads as being
     // switched away from (WM_ACTIVATEAPP) and answers by minimising.
     SDL_SetHint(SDL_HINT_VIDEO_MAC_FULLSCREEN_SPACES, "0");
+#if D2_OS_IOS
+    SDL_SetHint(SDL_HINT_ORIENTATIONS, "LandscapeLeft LandscapeRight");
+    SDL_SetHint(SDL_HINT_IOS_HIDE_HOME_INDICATOR, "2");  // dimmed, and a swipe up asked for twice
+#endif
+    SetTouchHints();
     if (!SDL_InitSubSystem(SDL_INIT_VIDEO | SDL_INIT_EVENTS)) {
         LogSdlError("SDL_InitSubSystem");
         return false;
     }
     g.bSdlReady = true;
+    WatchAppEvents();
     g.nPumpThread = SDL_GetCurrentThreadID();
     g.nWakeEvent = SDL_RegisterEvents(1);
     ReadMacSettings();
@@ -674,7 +680,7 @@ BOOL ShowWindow(HWND hWnd, int nCmdShow) {
         }
         if (bShow && nCmdShow != 4 && nCmdShow != 7 && nCmdShow != 8 && nCmdShow != 2 && nCmdShow != 6) {
             SDL_RaiseWindow(pWindow);
-            SDL_StartTextInput(pWindow);
+            StartTextInput(pWindow);
         }
     }
     if (bShow && !(pWnd->dwStyle & kWsChild) && nCmdShow != 4 && nCmdShow != 7 && nCmdShow != 8) {
