@@ -713,7 +713,7 @@ void __fastcall FreeMonster(D2UnitStrc * pUnit) {
     CUnit::FreeInventory(pUnit, 1);
     D2Common::INVENTORY::Inventory::FreeInventory(pUnit->pInventory);
     pUnit->pInventory = 0;
-    if (GAME::Game::sgpDrlgAct) {
+    if (GAME::Game::ghAct) {
       D2Common::PATH::DynamicPath::RemoveCollision(pUnit);
       D2Common::Unit::RemoveUnitFromRoom(pUnit);
       CUnit::FreeLightMap(pUnit);

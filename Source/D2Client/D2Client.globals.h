@@ -179,7 +179,7 @@ namespace D2Client::GAME::Game {
 // lpCriticalSection parameter of EnterCriticalSection
 extern _RTL_CRITICAL_SECTION gHostGameStateCs;
 extern int ServerLoadingComplete;
-extern D2DrlgActStrc * sgpDrlgAct;
+extern D2DrlgActStrc * ghAct;
 extern D2Game_Line0x546 * D2GameGame0x546;
 extern uint32_t gnWeatherOverlayActId;
 extern D2GameViewStrc * D2GameView;

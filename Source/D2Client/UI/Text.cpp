@@ -3528,8 +3528,8 @@ void __fastcall HandleEventMessagePacket(D2SCmdSystemMsgStrc * pMessageCtx) {
         break;
       case 18:
         D2Lang::Unicode::UNISYS::sprintf(0x132, wszMessage, D2Lang::StrTable::strtable::GetLocaleString(0x2afd));
-        if (GAME::Game::sgpDrlgAct) {
-          D2Common::Environment::DrlgEnvInitEnvironment(GAME::Game::sgpDrlgAct, UNIT::CUnit::GetCurrentRoom(), 5, 0, 1);
+        if (GAME::Game::ghAct) {
+          D2Common::Environment::DrlgEnvInitEnvironment(GAME::Game::ghAct, UNIT::CUnit::GetCurrentRoom(), 5, 0, 1);
         }
 
         GAME::View::SetShake(6, 4000, 10000, 4000);

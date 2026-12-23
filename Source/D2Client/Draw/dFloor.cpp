@@ -106,8 +106,8 @@ static void __stdcall sGetIntensityFlagsForTile(int32_t nTileX, int32_t nTileY, 
       uint8_t byRed;
       uint8_t byGreen;
       uint8_t byBlue;
-      uint8_t byIntensity = (uint8_t)D2Common::Environment::DrlgEnvGetIntensityFromAct(Game::sgpDrlgAct);
-      D2Common::Environment::DrlgEnvGetLightColorFromAct(Game::sgpDrlgAct, &byRed, &byGreen, &byBlue);
+      uint8_t byIntensity = (uint8_t)D2Common::Environment::DrlgEnvGetIntensityFromAct(Game::ghAct);
+      D2Common::Environment::DrlgEnvGetLightColorFromAct(Game::ghAct, &byRed, &byGreen, &byBlue);
       for (nRow = 0; nRow < 8; nRow++) {
         for (nCol = 0; nCol < 8; nCol++) {
           pLightGrid->sLight.nRed = byRed;
@@ -166,7 +166,7 @@ static void __stdcall sCalcRoofLightGridOrtho(int32_t nScreenX, int32_t nScreenY
 // Populates a 6×6 grid of D2GfxLightExStrc entries for orthographic roof lighting. Reads the act's ambient light intensity and RGB color via DrlgEnvGetIntensityFromAct / DrlgEnvGetLightColorFromAct. Adjusts nScreenX by ±ScreenSizeX/4 for split-screen sides (nSplitSide 1/2). For each grid cell (skipping interior cells when bBorderOnly), sets screen-space X/Y position and either samples dynamic light (outdoor: DrawCoordIsInCoord) or fills with the flat ambient color (indoor). Output is written into the pLightGrid array.
 // 1.14d mac: 000601b5
 void __stdcall CalcRoofLightOrtho(D2GfxLightExStrc * pLightGrid, int32_t nScreenX, int32_t nScreenY, int32_t nTileX, int32_t nTileY, int32_t nIndoorFlag, int32_t nSplitSide, int32_t bBorderOnly) {
-    const uint8_t nIntensity = D2Common::Environment::DrlgEnvGetIntensityFromAct(Game::sgpDrlgAct);
+    const uint8_t nIntensity = D2Common::Environment::DrlgEnvGetIntensityFromAct(Game::ghAct);
     D2GfxLightExStrc* pCurLight = pLightGrid;
     switch (nSplitSide) {
       case 1:
@@ -181,7 +181,7 @@ void __stdcall CalcRoofLightOrtho(D2GfxLightExStrc * pLightGrid, int32_t nScreen
     uint8_t nRed;
     uint8_t nGreen;
     uint8_t nBlue;
-    D2Common::Environment::DrlgEnvGetLightColorFromAct(Game::sgpDrlgAct, &nRed, &nGreen, &nBlue);
+    D2Common::Environment::DrlgEnvGetLightColorFromAct(Game::ghAct, &nRed, &nGreen, &nBlue);
     for (int nRow = 0; nRow < 6; ++nRow) {
       for (int nCol = 0; nCol < 6; ++nCol, ++pCurLight) {
         if (!bBorderOnly || !nCol && !nRow || nCol == 5 && !nRow || nCol == 5 && nRow == 5 || !nCol && nRow == 5) {
@@ -230,7 +230,7 @@ static void __stdcall sCalcRoofLightGridPerspective(int32_t nTileX, int32_t nTil
 // Fills a 6×6 grid of D2GfxLightExStrc light entries for a roof tile in perspective (3D) mode. Reads ambient intensity and RGB colour from the act DRLG environment, then for each grid point calls AdjustPerspectivePosition (depth != 0) or DrawCoordIsInCoord (depth == 0, orthographic fallback) to compute screen-space XY. Applies a horizontal split-screen offset when nSplitSide is 1 (left half) or 2 (right half). bBorderOnly restricts writes to the 4 border rows/columns.
 // 1.14d mac: 0005ff42
 void __stdcall CalcRoofLightPerspective(D2GfxLightExStrc * pLightGrid, int32_t nTileX, int32_t nTileY, int32_t nDepth, int32_t nSplitSide, int32_t bBorderOnly) {
-    const uint8_t nIntensity = D2Common::Environment::DrlgEnvGetIntensityFromAct(Game::sgpDrlgAct);
+    const uint8_t nIntensity = D2Common::Environment::DrlgEnvGetIntensityFromAct(Game::ghAct);
     D2GfxLightExStrc* pLightEntry = pLightGrid;
     int nScreenHalfAdj = 0;
     switch (nSplitSide) {
@@ -246,7 +246,7 @@ void __stdcall CalcRoofLightPerspective(D2GfxLightExStrc * pLightGrid, int32_t n
     uint8_t nRed;
     uint8_t nGreen;
     uint8_t nBlue;
-    D2Common::Environment::DrlgEnvGetLightColorFromAct(Game::sgpDrlgAct, &nRed, &nGreen, &nBlue);
+    D2Common::Environment::DrlgEnvGetLightColorFromAct(Game::ghAct, &nRed, &nGreen, &nBlue);
 
     int nRow;
     int nCol;
@@ -354,14 +354,14 @@ void __thiscall DrawEdgeFloorTile(D2DrawFloorStrc * pDrawFloor, int32_t nWorldX,
     int32_t nScreenY = nWorldY + 5;
     D2Common::Drlg::Transform::CoordsMapToScreen(&nScreenX, &nScreenY);
     nScreenY += 0x28;
-    if (!Game::sgpDrlgAct) {
+    if (!Game::ghAct) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdf);
       exit(-1);
     }
 
     nScreenX += pDrawFloor->nX;
     nScreenY += pDrawFloor->nY;
-    pTileData = D2Common::DUNGEON::Dungeon::GetTileDataFromAct(Game::sgpDrlgAct);
+    pTileData = D2Common::DUNGEON::Dungeon::GetTileDataFromAct(Game::ghAct);
     if (!pTileData) {
       return;
     }

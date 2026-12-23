@@ -245,7 +245,7 @@ static_assert(sizeof(void*) != 4 || sizeof(D2LvlTypeTileLibrariesStrc) == 0x1000
 
 namespace D2Common::DATATBLS::LvlTbls {
 
-extern struct D2LvlTypesTxt * pTxtLvlTypes;
+extern struct D2LvlTypesTxt * sgptDrlgLevelTypeDefs;
 
 } // namespace D2Common::DATATBLS::LvlTbls
 
@@ -271,7 +271,7 @@ eD2LevelId * __fastcall GetPortalLevelArrayFromPortalFlags(uint32_t * pnPortalLe
 void __fastcall AllocTxtLeveldefs(struct D2PoolManagerStrc * pMemory);
 // @sourcefile .\DATATBLS\LvlTbls.cpp
 void __stdcall FreeLevelDefsTxt();
-// Loads and compiles lvltypes.txt into the global pTxtLvlTypes / nTxtLvlTypesSize table. Builds a D2BinFieldInputStrc schema describing the row layout: 32 "File N" ASCII path fields (0x3b bytes each), plus Act (char) and Expansion (int), terminated by an END field; row stride 0x788. Calls CompileTxt to parse the txt via pMemory pool, then post-processes every row converting forward to back slashes in all 32 file-path strings via FixPathSlashes. Part of D2Common data-table init.
+// Loads and compiles lvltypes.txt into the global sgptDrlgLevelTypeDefs / nTxtLvlTypesSize table. Builds a D2BinFieldInputStrc schema describing the row layout: 32 "File N" ASCII path fields (0x3b bytes each), plus Act (char) and Expansion (int), terminated by an END field; row stride 0x788. Calls CompileTxt to parse the txt via pMemory pool, then post-processes every row converting forward to back slashes in all 32 file-path strings via FixPathSlashes. Part of D2Common data-table init.
 void __fastcall AllocTxtLvltypes(struct D2PoolManagerStrc * pMemory);
 void __stdcall UnloadLevelTypesTxt();
 struct D2LvlTypesTxt * __stdcall LvlTypesGetLine(int32_t nLvlTypeId);
@@ -282,11 +282,11 @@ void __fastcall AllocTxtLvlprest(struct D2PoolManagerStrc * pMemory, int32_t bLo
 void __stdcall Free();
 struct D2LvlPrestTxt * __stdcall LvlPrestGetLine(int32_t nLvlPrestId);
 struct D2LvlPrestTxt * __fastcall LvlPrestFindLineByLevelId(eD2LevelId eLevel);
-// Parses and compiles the lvlwarp.txt data table into the global pTxtLvlWarp array. Defines 12 fields (Id, SelectX/Y, SelectDX/DY, ExitWalkX/Y, OffsetX/Y, LitVersion, Tiles, Direction) with their struct offsets, then calls CompileTxt to allocate and populate the binary record array from the text file.
+// Parses and compiles the lvlwarp.txt data table into the global sgptWarpDefs array. Defines 12 fields (Id, SelectX/Y, SelectDX/DY, ExitWalkX/Y, OffsetX/Y, LitVersion, Tiles, Direction) with their struct offsets, then calls CompileTxt to allocate and populate the binary record array from the text file.
 void __fastcall AllocTxtLvlwarp(struct D2PoolManagerStrc * pMemory);
 void __stdcall LvlWarpFree();
 struct D2LvlWarpTxt * __fastcall LvlWarpInit(int32_t nWarpId, uint8_t nDirection);
-// Compiles lvlmaze.txt into the global sgpTxtLvlMaze table. Defines 7 integer fields (Level, Rooms, Rooms(N), Rooms(H), SizeX, SizeY, Merge) plus an END sentinel, then calls CompileTxt to parse and store the maze generation parameters for each level.
+// Compiles lvlmaze.txt into the global sgptMazeDefs table. Defines 7 integer fields (Level, Rooms, Rooms(N), Rooms(H), SizeX, SizeY, Merge) plus an END sentinel, then calls CompileTxt to parse and store the maze generation parameters for each level.
 void __fastcall AllocTxtLvlmaze(struct D2PoolManagerStrc * pMemory);
 void __stdcall FreeTxtLvlMaze();
 struct D2LvlMazeTxt * __fastcall LvlMazeFindLineByLevelId(int32_t nLevelId);

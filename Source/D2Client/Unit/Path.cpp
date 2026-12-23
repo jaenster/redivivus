@@ -316,7 +316,7 @@ void __fastcall MoveUnitToPoint(D2UnitStrc * pUnit, uint16_t nX, uint16_t nY, ui
 
     ROOM* pNewRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, nX, nY);
     if (!pNewRoom) {
-      pNewRoom = D2Common::DUNGEON::Dungeon::FindRoomBySubtileCoordinates(GAME::Game::sgpDrlgAct, nX, nY);
+      pNewRoom = D2Common::DUNGEON::Dungeon::FindRoomBySubtileCoordinates(GAME::Game::ghAct, nX, nY);
       if (!pNewRoom) {
         return;
       }

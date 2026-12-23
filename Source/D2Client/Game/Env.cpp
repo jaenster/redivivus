@@ -560,7 +560,7 @@ static void __stdcall sGetLightingTint(int nIntensity, uint8_t * pOutTint, uint8
     }
 
     D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(UNIT::CUnit::GetCurrentRoom());
-    uint32_t nPeriodOfDay = D2Common::Environment::DrlgEnvGetPeriodOfDayFromAct(GAME::Game::sgpDrlgAct, nullptr);
+    uint32_t nPeriodOfDay = D2Common::Environment::DrlgEnvGetPeriodOfDayFromAct(GAME::Game::ghAct, nullptr);
     if (nPeriodOfDay <= 3) {
       if (pOutTint) {
         *pOutTint = gaWeatherLightTintData[nPeriodOfDay * 2];
@@ -628,7 +628,7 @@ static void sSpawnParticle(D2SeedStrc * pSeed) {
     }
 
     const uint32_t nColorIndex = D2_SeedRoll(pSeed) % 12;
-    switch (D2Common::Environment::DrlgEnvGetPeriodOfDayFromAct(GAME::Game::sgpDrlgAct, nullptr)) {
+    switch (D2Common::Environment::DrlgEnvGetPeriodOfDayFromAct(GAME::Game::ghAct, nullptr)) {
       case 2:
         pParticle->nColor = gWeatherPaletteMudDuskColors[nColorIndex];
         pParticle->nAlpha = 0xff;

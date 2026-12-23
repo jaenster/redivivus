@@ -71,8 +71,8 @@ uint32_t gnLastLightmapUpdateFrame = 0; D2_GLOBAL_GUARD(gnLastLightmapUpdateFram
 static uint32_t SHAKE_Amplitude = 0; D2_STATIC_GUARD(SHAKE_Amplitude, "SHAKE_Amplitude");
 static uint32_t SHAKE_OFFSET_X = 0; D2_STATIC_GUARD(SHAKE_OFFSET_X, "SHAKE_OFFSET_X");
 namespace D2Client::GAME::View {
-uint8_t * * gpViewPalPointerTable32x8 = 0; D2_GLOBAL_GUARD(gpViewPalPointerTable32x8, "D2Client::GAME::View::gpViewPalPointerTable32x8");
-uint8_t * gpViewPalByteTable32x16 = 0; D2_GLOBAL_GUARD(gpViewPalByteTable32x16, "D2Client::GAME::View::gpViewPalByteTable32x16");
+uint8_t * * sgpGouraudTblX = 0; D2_GLOBAL_GUARD(sgpGouraudTblX, "D2Client::GAME::View::sgpGouraudTblX");
+uint8_t * sgpGouraudTblY = 0; D2_GLOBAL_GUARD(sgpGouraudTblY, "D2Client::GAME::View::sgpGouraudTblY");
 uint8_t * gpViewPalByteTable16x32 = 0; D2_GLOBAL_GUARD(gpViewPalByteTable16x32, "D2Client::GAME::View::gpViewPalByteTable16x32");
 uint8_t * * gpViewPalPointerTable32x32 = 0; D2_GLOBAL_GUARD(gpViewPalPointerTable32x32, "D2Client::GAME::View::gpViewPalPointerTable32x32");
 uint8_t * gpViewPalByteTable32x40 = 0; D2_GLOBAL_GUARD(gpViewPalByteTable32x40, "D2Client::GAME::View::gpViewPalByteTable32x40");
@@ -112,7 +112,7 @@ void __fastcall DrawCoordIsInCoord(int32_t nWorldX, int32_t nWorldY, uint8_t * p
 
 // 1.14d mac: 0006101a
 void __stdcall Init() {
-    D2Common::DUNGEON::Dungeon::SetActCallbackFunc(Game::sgpDrlgAct, (::ACTCALLBACKFN)D2Client::Draw::LightMap::ActCallbackFunc);
+    D2Common::DUNGEON::Dungeon::SetActCallbackFunc(Game::ghAct, (::ACTCALLBACKFN)D2Client::Draw::LightMap::ActCallbackFunc);
     gnLightmapInterpolationState[1] = 0;
     for (int nLoopIdx = 1; nLoopIdx < 0x100; nLoopIdx++) {
       gnLightmapInterpolationState[nLoopIdx + 1] = 0x10000u / nLoopIdx;
@@ -204,11 +204,11 @@ void __fastcall FreePalettePointerTable2(LPVOID pMemory) {
 
 // 1.14d mac: 0007c2b1
 void __stdcall InitLookupTables() {
-    if (gpViewPalPointerTable32x8) {
+    if (sgpGouraudTblX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xca);
       exit(-1);
     }
-    if (gpViewPalByteTable32x16) {
+    if (sgpGouraudTblY) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcb);
       exit(-1);
     }
@@ -226,8 +226,8 @@ void __stdcall InitLookupTables() {
     }
 
     D2Win::Src::D2WinPalette::CopyPalette(gPaletteTransitionTable);
-    gpViewPalPointerTable32x8 = AllocPalettePointerTable(0x20, 8);
-    gpViewPalByteTable32x16 = AllocByteTable(0x20, 0x10);
+    sgpGouraudTblX = AllocPalettePointerTable(0x20, 8);
+    sgpGouraudTblY = AllocByteTable(0x20, 0x10);
     gpViewPalByteTable16x32 = AllocByteTable(0x20, 0x20);
     gpViewPalPointerTable32x32 = AllocPalettePointerTable2(0x20, 0x20);
     gpViewPalByteTable32x40 = AllocByteTable(0x20, 0x28);
@@ -247,13 +247,13 @@ void __stdcall FreeDC6Images() {
     gpCloudBackgroundDC6 = 0;
 }
 
-// Frees all five global palette lookup tables (gpViewPalPointerTable32x8, gpViewPalByteTable32x16, gpViewPalByteTable16x32, gpViewPalPointerTable32x32, gpViewPalByteTable32x40) via D2MemVirtualFree, NULLs them, resets gnSoundShakeVolume to 0, and calls FreeDC6Images. Halts with an internal error if any table is NULL while an earlier one is not.
+// Frees all five global palette lookup tables (sgpGouraudTblX, sgpGouraudTblY, gpViewPalByteTable16x32, gpViewPalPointerTable32x32, gpViewPalByteTable32x40) via D2MemVirtualFree, NULLs them, resets gnSoundShakeVolume to 0, and calls FreeDC6Images. Halts with an internal error if any table is NULL while an earlier one is not.
 // 1.14d mac: 0007c5c3
 void __stdcall FreeLookupTables() {
-    if (!gpViewPalPointerTable32x8) {
+    if (!sgpGouraudTblX) {
       return;
     }
-    if (!gpViewPalByteTable32x16) {
+    if (!sgpGouraudTblY) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfb);
       exit(-1);
     } else if (!gpViewPalByteTable16x32) {
@@ -268,9 +268,9 @@ void __stdcall FreeLookupTables() {
         exit(-1);
       }
 
-      D2Hell::D2MemVirtualFree(gpViewPalPointerTable32x8);
-      if (gpViewPalByteTable32x16) {
-        D2Hell::D2MemVirtualFree(gpViewPalByteTable32x16);
+      D2Hell::D2MemVirtualFree(sgpGouraudTblX);
+      if (sgpGouraudTblY) {
+        D2Hell::D2MemVirtualFree(sgpGouraudTblY);
       }
       if (gpViewPalByteTable16x32) {
         D2Hell::D2MemVirtualFree(gpViewPalByteTable16x32);
@@ -282,8 +282,8 @@ void __stdcall FreeLookupTables() {
         D2Hell::D2MemVirtualFree(gpViewPalByteTable32x40);
       }
 
-      gpViewPalPointerTable32x8 = 0;
-      gpViewPalByteTable32x16 = 0;
+      sgpGouraudTblX = 0;
+      sgpGouraudTblY = 0;
       gpViewPalByteTable16x32 = 0;
       gpViewPalPointerTable32x32 = 0;
       gpViewPalByteTable32x40 = 0;
@@ -718,10 +718,10 @@ D2GameViewStrc * __stdcall AllocGameView() {
     uint8_t* pPalByteTable16x32;
     uint8_t* pPalByteTable32x16;
     uint8_t** pPalPointerTable;
-    if (!gpViewPalPointerTable32x8) {
+    if (!sgpGouraudTblX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x119);
       exit(-1);
-    } else if (!gpViewPalByteTable32x16) {
+    } else if (!sgpGouraudTblY) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x11a);
       exit(-1);
     } else {
@@ -732,8 +732,8 @@ D2GameViewStrc * __stdcall AllocGameView() {
 
       pGameView = D2_NEW_AT(D2GameViewStrc, ".\\GAME\\View.cpp", 0x11d);
       /* int yBottom for SetRect */ /* int xRight for SetRect */ /* int yTop for SetRect */ /* int xLeft for SetRect */ /* LPRECT lprc for SetRect */ SetRect(&pGameView->pView, 0, 0, 0, 0);
-      pPalPointerTable = gpViewPalPointerTable32x8;
-      pPalByteTable32x16 = gpViewPalByteTable32x16;
+      pPalPointerTable = sgpGouraudTblX;
+      pPalByteTable32x16 = sgpGouraudTblY;
       pPalByteTable16x32 = gpViewPalByteTable16x32;
       pGameView->nFlags = 0;
       pGameView->pPalPointerTable32x8 = pPalPointerTable;

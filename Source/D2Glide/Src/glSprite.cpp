@@ -237,9 +237,9 @@ namespace D2Glide::Renderer::Glide {
 
 // @sourcefile .\Src\glSprite.cpp
 void __stdcall FreeSpriteBuffers() {
-    if (gpGlideSpriteBuffer) {
-      D2_FREE_AT(gpGlideSpriteBuffer, ".\\Src\\glSprite.cpp", 0x74);
-      gpGlideSpriteBuffer = 0;
+    if (sgpbDecompressionBuffer) {
+      D2_FREE_AT(sgpbDecompressionBuffer, ".\\Src\\glSprite.cpp", 0x74);
+      sgpbDecompressionBuffer = 0;
     }
     if (!gpGlideSpritePixelBuffer) {
       return;
@@ -457,7 +457,7 @@ static int32_t __stdcall sUploadTextureToCache(BYTE * pPalette, uint8_t nOutline
     grTexInfo.smallLodLog2 = grTexInfo.largeLodLog2 = pTexInfo->nLodLevel;
     grTexInfo.aspectRatioLog2 = pTexInfo->nAspect;
     grTexInfo.format = 5;
-    grTexInfo.data = gpGlideSpriteBuffer;
+    grTexInfo.data = sgpbDecompressionBuffer;
 
     // codegen-chosen: the mode's slot through a pointer, except in the cache-hit test, which indexes it again
     D2GfxCellModeCacheStrc* pSlot = &pCellNode->aModes[nMode];
@@ -494,7 +494,7 @@ static int32_t __stdcall sUploadTextureToCache(BYTE * pPalette, uint8_t nOutline
         pCache->pNodes[pSlot->nCacheNode - 1].pPalette = pPalette;
         dwTmuAddress = pCache->pNodes[pSlot->nCacheNode - 1].dwAddress;
 
-        uint8_t* pBuffer = gpGlideSpriteBuffer;
+        uint8_t* pBuffer = sgpbDecompressionBuffer;
         if (!pBuffer) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x184);
             exit(-1);
@@ -513,7 +513,7 @@ static int32_t __stdcall sUploadTextureToCache(BYTE * pPalette, uint8_t nOutline
 
             case 2: {
                 D2CMP::SRC::CelCmp::DrawCelFrame(pTexInfo->pSprite, -pTexInfo->nLeft, pTexInfo->nTexHeight - pTexInfo->nTop - 1, 0, 0, pBuffer, pTexInfo->nTexHeight, pTexInfo->nTexWidth, nullptr, nullptr, pPalette);
-                uint8_t* pPixel = gpGlideSpriteBuffer;
+                uint8_t* pPixel = sgpbDecompressionBuffer;
                 uint8_t* pRemap = gpPaletteTable[0x46];
                 for (int i = 0; i < pTexInfo->nTexArea; ++i) {
                     if (*pPixel) {
@@ -537,7 +537,7 @@ static int32_t __stdcall sUploadTextureToCache(BYTE * pPalette, uint8_t nOutline
                 }
                 memset(pOutline, 0, pTexInfo->nTexArea);
 
-                uint8_t* pSrc = gpGlideSpriteBuffer + pTexInfo->nTexWidth;
+                uint8_t* pSrc = sgpbDecompressionBuffer + pTexInfo->nTexWidth;
                 uint8_t* pDst = pOutline + pTexInfo->nTexWidth;
                 int nPitch = pTexInfo->nTexWidth;
                 int nCount = pTexInfo->nTexArea - 2 * nPitch;
@@ -1115,7 +1115,7 @@ void __fastcall DebugFillBackBuffer(int32_t nPosX, int32_t nPosY) {
 
 // @sourcefile .\Src\glSprite.cpp
 void __stdcall InitSpriteCache() {
-    if (gpGlideSpriteBuffer) {
+    if (sgpbDecompressionBuffer) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4a);
       exit(-1);
     }
@@ -1127,7 +1127,7 @@ void __stdcall InitSpriteCache() {
         exit(-1);
       }
 
-      gpGlideSpriteBuffer = (uint8_t*)D2_ALLOC_AT(0x10000, ".\\Src\\glSprite.cpp", 0x4c);
+      sgpbDecompressionBuffer = (uint8_t*)D2_ALLOC_AT(0x10000, ".\\Src\\glSprite.cpp", 0x4c);
       gpGlideSpritePixelBuffer = D2_ALLOC_AT(0x10000, ".\\Src\\glSprite.cpp", 0x4d);
       D2CMP::SRC::CelCmp::SetPixelDataFreeCallback(PixelDataFreeCallbackClearCacheNodes);
       gnGlideSpriteSecondaryTMUEnabled = 0;

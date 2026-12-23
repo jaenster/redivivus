@@ -157,7 +157,7 @@ int32_t __fastcall PlayFootstepSound(uint32_t nFrame, uint32_t nFootstepFrame, i
 }
 
 int Unknown1() {
-    int32_t nCycleIndex = D2Common::Environment::DrlgEnvGetCycleIndexFromAct(GAME::Game::sgpDrlgAct);
+    int32_t nCycleIndex = D2Common::Environment::DrlgEnvGetCycleIndexFromAct(GAME::Game::ghAct);
     return (uint32_t)(nCycleIndex < 1 || nCycleIndex > 3);
 }
 
@@ -228,7 +228,7 @@ void __fastcall UpdateEnvironmentAmbience(int32_t nTick) {
     int32_t nEventSoundId = 0;
     int nRainVolume = 0;
     BOOL bNight;
-    switch (D2Common::Environment::DrlgEnvGetCycleIndexFromAct(GAME::Game::sgpDrlgAct)) {
+    switch (D2Common::Environment::DrlgEnvGetCycleIndexFromAct(GAME::Game::ghAct)) {
       case 1:
       case 2:
       case 3:

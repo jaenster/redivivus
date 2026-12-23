@@ -101,7 +101,7 @@ extern FxI32 gnGlideTextureMemoryMask;
 extern uint32_t gbGlidePerspectiveMode;
 extern uint32_t gnGlideSpriteSecondaryTMUEnabled;
 extern uint32_t gnGlideTMUIndex;
-extern uint8_t * gpGlideSpriteBuffer;
+extern uint8_t * sgpbDecompressionBuffer;
 extern void * gpGlideSpritePixelBuffer;
 extern GrTexInfo gTexInfoDebugFontGlide;
 extern GrTexInfo gTexInfoBlocks0Glide;
@@ -152,7 +152,7 @@ extern uint8_t (*gpGlideSmackerTexBuf0)[32768];
 extern uint8_t (*gpGlideSmackerTexBuf1)[32768];
 extern uint32_t gnGlideSmackTex1StartAddr;
 extern uint32_t gnGlideSmackTex2StartAddr;
-extern uint8_t (*gpGlideSmackerTexBuf2)[32768];
+extern uint8_t (*sgbSmack8BitBuffer)[32768];
 extern uint32_t gnGlideTMUHandle;
 } // namespace D2Glide::Renderer::Glide
 

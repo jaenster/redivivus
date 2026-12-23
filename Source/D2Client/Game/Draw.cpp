@@ -313,8 +313,8 @@ void __stdcall DInitWallDraw() {
     char nRoomGreen;
     char nRoomBlue;
     char nRoomIntensity;
-    D2Common::Environment::DrlgEnvGetLightColorFromAct(Game::sgpDrlgAct, &gLightRed, &gLightGreen, &gLightBlue);
-    int32_t nIntensity = D2Common::Environment::DrlgEnvGetIntensityFromAct(Game::sgpDrlgAct);
+    D2Common::Environment::DrlgEnvGetLightColorFromAct(Game::ghAct, &gLightRed, &gLightGreen, &gLightBlue);
+    int32_t nIntensity = D2Common::Environment::DrlgEnvGetIntensityFromAct(Game::ghAct);
     gLightIntensity = (uint8_t)nIntensity;
     D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
     if (!pUnit) {

@@ -729,7 +729,7 @@ void __fastcall FreeClientMissile(D2UnitStrc * pUnit) {
     D2Common::Units::Missile::FreeMissileData(pUnit);
     Engine::Particle::FreeParticle(pUnit);
     Engine::Gfx::FreeGfxInfo(pUnit);
-    if (GAME::Game::sgpDrlgAct) {
+    if (GAME::Game::ghAct) {
       D2Common::PATH::DynamicPath::RemoveCollision(pUnit);
       D2Common::Unit::RemoveUnitFromRoom(pUnit);
     }
@@ -979,13 +979,13 @@ D2UnitStrc * __fastcall CreateMissile(D2SkillArgStrc * pSkillArg) {
 
     if (pSkillArg->pOwner) {
       if (!D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pSkillArg->pOwner), nX, nY)
-          && !D2Common::DUNGEON::Dungeon::FindRoomBySubtileCoordinates(GAME::Game::sgpDrlgAct, nX, nY)) {
+          && !D2Common::DUNGEON::Dungeon::FindRoomBySubtileCoordinates(GAME::Game::ghAct, nX, nY)) {
         return nullptr;
       }
     } else {
       D2UnitStrc* pPlayer = Player::GetPlayerUnitUI();
       if (pPlayer && !D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pPlayer), nX, nY)
-          && !D2Common::DUNGEON::Dungeon::FindRoomBySubtileCoordinates(GAME::Game::sgpDrlgAct, nX, nY)) {
+          && !D2Common::DUNGEON::Dungeon::FindRoomBySubtileCoordinates(GAME::Game::ghAct, nX, nY)) {
         return nullptr;
       }
     }

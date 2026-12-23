@@ -737,7 +737,7 @@ void __stdcall D2GSHandleAllNonVariableSizePackets() {
 // Client-side world tick: init room, missiles, and DenOfEvil lighting for current act.
 void __stdcall GameLoop() {
     ROOM* pRoom;
-    for (pRoom = D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomFromAct(sgpDrlgAct); pRoom; pRoom = pRoom->pDrlgRoomNext) {
+    for (pRoom = D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomFromAct(ghAct); pRoom; pRoom = pRoom->pDrlgRoomNext) {
       if (!(pRoom->eFlags & 1)) {
         Source::ClientEngine::DrlgRoomSpawnRandomMonsters(pRoom);
         UNIT::CUnit::CreateUnitsForMissiles(pRoom);
@@ -760,12 +760,12 @@ void __stdcall ClientSideGameLoop() {
     Source::ClientEngine::UpdateLightTimers();
     Engine::Gfx::ProcessGameGfxLists(1);
     pRoom = UNIT::CUnit::GetCurrentRoom();
-    BOOL periodChanged = D2Common::Environment::DrlgEnvUpdatePeriodOfDay(sgpDrlgAct, pRoom);
+    BOOL periodChanged = D2Common::Environment::DrlgEnvUpdatePeriodOfDay(ghAct, pRoom);
     if (periodChanged) {
       UNIT::CUnit::UpdateObjectAutoLightOnPeriodChange();
     }
 
-    D2DrlgStrc* pDrlgAct = D2Common::DUNGEON::Dungeon::GetDrlgFromAct(sgpDrlgAct);
+    D2DrlgStrc* pDrlgAct = D2Common::DUNGEON::Dungeon::GetDrlgFromAct(ghAct);
     D2Common::DUNGEON::Dungeon::DrlgRoomExUpdateClientRoomExActivation(pDrlgAct);
     UI::Automap::AutoMapUpdate();
     gClientGameData.gnRecordEntryIndex++;
@@ -773,13 +773,13 @@ void __stdcall ClientSideGameLoop() {
       return;
     }
 
-    D2Common::DUNGEON::Dungeon::FreeDungeons(sgpDrlgAct);
+    D2Common::DUNGEON::Dungeon::FreeDungeons(ghAct);
 }
 
 // 1.14d mac: 0006e65f
 void __stdcall InitEclipseEnvironment() {
-    if (sgpDrlgAct) {
-      D2Common::Environment::DrlgEnvInitEnvironment(sgpDrlgAct, UNIT::CUnit::GetCurrentRoom(), 5, 0, 1);
+    if (ghAct) {
+      D2Common::Environment::DrlgEnvInitEnvironment(ghAct, UNIT::CUnit::GetCurrentRoom(), 5, 0, 1);
       return;
     }
 
@@ -815,11 +815,11 @@ void __stdcall FreeClientSideStructures() {
     D2Client::Draw::Weather::FreeDC6Graphics();
     PalShift::FreeGamePalShift();
     UNIT::CUnit::FreeAllUnits();
-    if (sgpDrlgAct) {
-      D2Common::DUNGEON::Dungeon::FreeAct(sgpDrlgAct);
+    if (ghAct) {
+      D2Common::DUNGEON::Dungeon::FreeAct(ghAct);
     }
 
-    sgpDrlgAct = 0;
+    ghAct = 0;
     D2CMP::SRC::SpriteCache::CancelPendingLoads();
     D2CMP::SRC::SpriteCache::Unlock();
     UI::Draw::GfxShutdownSpriteCacheAndCofSystem(0);
@@ -915,7 +915,7 @@ void __fastcall InGameDraw(int32_t bSkipCursor) {
     uint8_t nRed;
     uint8_t nGreen;
     uint8_t nBlue;
-    D2Common::Environment::DrlgEnvGetLightColorFromAct(sgpDrlgAct, &nRed, &nGreen, &nBlue);
+    D2Common::Environment::DrlgEnvGetLightColorFromAct(ghAct, &nRed, &nGreen, &nBlue);
     D2gfx::D2GFX::SetGlobalLight(nRed, nGreen, nBlue);
     BOOL bSceneBegun = D2gfx::D2GFX::BeginScene(ROOM_GetLevelBlankScreen(UNIT::CUnit::GetCurrentRoom()), 0, 0, 0);
     if (!bSceneBegun) {
@@ -2130,13 +2130,13 @@ void __stdcall SendExitGameRequest(D2UIMouseMsgStrc * pMsg) {
 // 1.14d mac: 0006e6ae
 void __fastcall AllocAct(uint8_t nActNo, int32_t nMapSeed, int32_t nAutomap, eD2LevelId eLevel) {
     LoadActTiles(nActNo);
-    if (sgpDrlgAct) {
-      D2Common::DUNGEON::Dungeon::FreeAct(sgpDrlgAct);
+    if (ghAct) {
+      D2Common::DUNGEON::Dungeon::FreeAct(ghAct);
     }
 
-    sgpDrlgAct = D2Common::DUNGEON::Dungeon::AllocAct(nActNo, nMapSeed, 1, nullptr, CLIENT_nDifficulty, nullptr, eLevel, UI::Automap::RevealRoomCallback, (fTownAutoMap)UI::Automap::AutoMapAddTown);
-    if (gbActInitExpansionFlag != '\0' && nActNo == 1 && sgpDrlgAct) {
-      D2Common::Environment::DrlgEnvInitEnvironment(sgpDrlgAct, UNIT::CUnit::GetCurrentRoom(), 5, 0, 1);
+    ghAct = D2Common::DUNGEON::Dungeon::AllocAct(nActNo, nMapSeed, 1, nullptr, CLIENT_nDifficulty, nullptr, eLevel, UI::Automap::RevealRoomCallback, (fTownAutoMap)UI::Automap::AutoMapAddTown);
+    if (gbActInitExpansionFlag != '\0' && nActNo == 1 && ghAct) {
+      D2Common::Environment::DrlgEnvInitEnvironment(ghAct, UNIT::CUnit::GetCurrentRoom(), 5, 0, 1);
     }
 
     gbActInitExpansionFlag = 0;

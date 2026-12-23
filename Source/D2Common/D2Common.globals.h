@@ -127,7 +127,7 @@ namespace D2Common::Chat::Ignorelist::StringEntryNode {
 extern char gszTypeNameStringEntryNode[24];
 } // namespace D2Common::Chat::Ignorelist::StringEntryNode
 namespace D2Common::DATATBLS::BeltsTbls {
-extern D2BeltsTxt * pTxtBelts;
+extern D2BeltsTxt * sgptBeltInitStats;
 } // namespace D2Common::DATATBLS::BeltsTbls
 namespace D2Common::DATATBLS::ItemTbls {
 extern D2MagicAffixTableStrc sgtMagicItemModsDataTblDesc;
@@ -136,9 +136,9 @@ extern D2GemsTableStrc sgtGemItemModsDataTblDesc;
 } // namespace D2Common::DATATBLS::ItemTbls
 namespace D2Common::DATATBLS::LvlTbls {
 extern int nTxtLvlTypesSize;
-extern D2LvlWarpTxt * pTxtLvlWarp;
+extern D2LvlWarpTxt * sgptWarpDefs;
 extern int nTxtLvlWarpSize;
-extern D2LvlMazeTxt * sgpTxtLvlMaze;
+extern D2LvlMazeTxt * sgptMazeDefs;
 extern int nTxtLvlMazeSize;
 extern D2LvlSubTxt * sgpTxtLvlSub;
 extern int nTxtLvlSubSize;

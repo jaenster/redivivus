@@ -2747,7 +2747,7 @@ void __stdcall DrawPlayersAndParty() {
 // Source: .\\UI\\automap.cpp
 // 1.14d mac: 00098dcc
 void __stdcall Draw() {
-    if (!GAME::Game::sgpDrlgAct) {
+    if (!GAME::Game::ghAct) {
       return;
     }
 

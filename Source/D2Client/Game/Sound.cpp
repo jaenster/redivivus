@@ -920,7 +920,7 @@ int32_t __fastcall SelectNpcGreetingSound(D2UnitStrc * pUnit, int32_t nMode) {
 
       if (pGreetingSounds->nTimeOfDaySoundId) {
         if (!nSoundId || !_Utils::RollRandomNumerUpToArgument(3)) {
-          const int nCycleIdx = D2Common::Environment::DrlgEnvGetCycleIndexFromAct(Game::sgpDrlgAct);
+          const int nCycleIdx = D2Common::Environment::DrlgEnvGetCycleIndexFromAct(Game::ghAct);
           nSoundId = pGreetingSounds->nTimeOfDaySoundId;
           if (nCycleIdx != 1) {
             if (nCycleIdx >= 2 && nCycleIdx <= 3) {

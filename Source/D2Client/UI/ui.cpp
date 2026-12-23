@@ -3722,7 +3722,7 @@ void __stdcall DrawPlayerStateOverlays() {
     eD2States eState;
     int i;
     short int nStatId;
-    if (!GAME::Game::sgpDrlgAct) {
+    if (!GAME::Game::ghAct) {
       return;
     }
 

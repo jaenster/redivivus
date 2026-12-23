@@ -644,17 +644,17 @@ static D2UIFlagInitStrc gsUICmdTblFlagInit[4] = {
         /* .pfHandler = */ &D2Client::UI::CmdTbl::InputDispatchKeyCommand
     }
 }; D2_STATIC_GUARD(gsUICmdTblFlagInit, "gsUICmdTblFlagInit");
-static pfnVoidNoArgCallback gpfnMouseLeftButtonHandler = (pfnVoidNoArgCallback)0; D2_STATIC_GUARD(gpfnMouseLeftButtonHandler, "gpfnMouseLeftButtonHandler");
-static pfnVoidNoArgCallback gpfnMouseRightButtonHandler = (pfnVoidNoArgCallback)0; D2_STATIC_GUARD(gpfnMouseRightButtonHandler, "gpfnMouseRightButtonHandler");
+static pfnVoidNoArgCallback sgpfnMouse3DownFn = (pfnVoidNoArgCallback)0; D2_STATIC_GUARD(sgpfnMouse3DownFn, "sgpfnMouse3DownFn");
+static pfnVoidNoArgCallback sgpfnMouse4LiftFn = (pfnVoidNoArgCallback)0; D2_STATIC_GUARD(sgpfnMouse4LiftFn, "sgpfnMouse4LiftFn");
 static D2KeyBindStrc gaKeyBindingsBackup[114] = {}; D2_STATIC_GUARD(gaKeyBindingsBackup, "gaKeyBindingsBackup");
-static pfnVoidNoArgCallback gpfnMouseMiddleButtonHandler = (pfnVoidNoArgCallback)0; D2_STATIC_GUARD(gpfnMouseMiddleButtonHandler, "gpfnMouseMiddleButtonHandler");
+static pfnVoidNoArgCallback sgpfnMouse5LiftFn = (pfnVoidNoArgCallback)0; D2_STATIC_GUARD(sgpfnMouse5LiftFn, "sgpfnMouse5LiftFn");
 static D2KeyBindStrc g_KeyBindingsTable[114] = {}; D2_STATIC_GUARD(g_KeyBindingsTable, "g_KeyBindingsTable");
-static pfnVoidNoArgCallback gpfnScrollUpButtonHandler = (pfnVoidNoArgCallback)0; D2_STATIC_GUARD(gpfnScrollUpButtonHandler, "gpfnScrollUpButtonHandler");
-static pfnVoidNoArgCallback gpfnScrollDownButtonHandler = (pfnVoidNoArgCallback)0; D2_STATIC_GUARD(gpfnScrollDownButtonHandler, "gpfnScrollDownButtonHandler");
+static pfnVoidNoArgCallback sgpfnMouseWheelUpFn = (pfnVoidNoArgCallback)0; D2_STATIC_GUARD(sgpfnMouseWheelUpFn, "sgpfnMouseWheelUpFn");
+static pfnVoidNoArgCallback sgpfnMouseWheelDownFn = (pfnVoidNoArgCallback)0; D2_STATIC_GUARD(sgpfnMouseWheelDownFn, "sgpfnMouseWheelDownFn");
 static pfnVoidNoArgCallback gpKeyBindingsTableEnd = (pfnVoidNoArgCallback)0; D2_STATIC_GUARD(gpKeyBindingsTableEnd, "gpKeyBindingsTableEnd");
-static pfnVoidNoArgCallback gpfnMouseLeftButtonAltHandler = (pfnVoidNoArgCallback)0; D2_STATIC_GUARD(gpfnMouseLeftButtonAltHandler, "gpfnMouseLeftButtonAltHandler");
-static pfnVoidNoArgCallback gpfnMouseRightButtonAltHandler = (pfnVoidNoArgCallback)0; D2_STATIC_GUARD(gpfnMouseRightButtonAltHandler, "gpfnMouseRightButtonAltHandler");
-static pfnVoidNoArgCallback gpfnMouseMiddleButtonAltHandler = (pfnVoidNoArgCallback)0; D2_STATIC_GUARD(gpfnMouseMiddleButtonAltHandler, "gpfnMouseMiddleButtonAltHandler");
+static pfnVoidNoArgCallback sgpfnMouse3LiftFn = (pfnVoidNoArgCallback)0; D2_STATIC_GUARD(sgpfnMouse3LiftFn, "sgpfnMouse3LiftFn");
+static pfnVoidNoArgCallback sgpfnMouse5DownFn = (pfnVoidNoArgCallback)0; D2_STATIC_GUARD(sgpfnMouse5DownFn, "sgpfnMouse5DownFn");
+static pfnVoidNoArgCallback sgpfnMouse4DownFn = (pfnVoidNoArgCallback)0; D2_STATIC_GUARD(sgpfnMouse4DownFn, "sgpfnMouse4DownFn");
 static unsigned int gbKeyBindingsEnabled = {}; D2_STATIC_GUARD(gbKeyBindingsEnabled, "gbKeyBindingsEnabled");
 static uint16_t gwKeyNameBuffer[4] = {}; D2_STATIC_GUARD(gwKeyNameBuffer, "gwKeyNameBuffer");
 static unsigned int gbKeyConfigModeActive = {}; D2_STATIC_GUARD(gbKeyConfigModeActive, "gbKeyConfigModeActive");
@@ -798,125 +798,125 @@ void __stdcall ToggleMercInventory() {
 
 // 1.14d mac: 000a0fcb
 void __stdcall InvokeMouseLeftButtonHandler() {
-    if (!gpfnMouseLeftButtonHandler) {
+    if (!sgpfnMouse3DownFn) {
       return;
     }
 
-    BOOL bIsBadPtr = IsBadCodePtr((FARPROC)gpfnMouseLeftButtonHandler);
+    BOOL bIsBadPtr = IsBadCodePtr((FARPROC)sgpfnMouse3DownFn);
     if (bIsBadPtr) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x339);
       exit(-1);
     }
 
-    (*gpfnMouseLeftButtonHandler)();
+    (*sgpfnMouse3DownFn)();
 }
 
 // 1.14d mac: 000a1020
 void __stdcall InvokeCallback0x1144() {
-    if (!gpfnMouseLeftButtonAltHandler) {
+    if (!sgpfnMouse3LiftFn) {
       return;
     }
 
-    BOOL bIsBadPtr = IsBadCodePtr((FARPROC)gpfnMouseLeftButtonAltHandler);
+    BOOL bIsBadPtr = IsBadCodePtr((FARPROC)sgpfnMouse3LiftFn);
     if (bIsBadPtr) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x345);
       exit(-1);
     }
 
-    (*gpfnMouseLeftButtonAltHandler)();
+    (*sgpfnMouse3LiftFn)();
 }
 
 // 1.14d mac: 000a1075
 void __stdcall InvokeCallback0x1152() {
-    if (!gpfnMouseMiddleButtonAltHandler) {
+    if (!sgpfnMouse4DownFn) {
       return;
     }
 
-    BOOL bIsBadPtr = IsBadCodePtr((FARPROC)gpfnMouseMiddleButtonAltHandler);
+    BOOL bIsBadPtr = IsBadCodePtr((FARPROC)sgpfnMouse4DownFn);
     if (bIsBadPtr) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x350);
       exit(-1);
     }
 
-    (*gpfnMouseMiddleButtonAltHandler)();
+    (*sgpfnMouse4DownFn)();
 }
 
 // 1.14d mac: 000a10ca
 void __stdcall InvokeMouseRightButtonHandler() {
-    if (!gpfnMouseRightButtonHandler) {
+    if (!sgpfnMouse4LiftFn) {
       return;
     }
 
-    BOOL bIsBadPtr = IsBadCodePtr((FARPROC)gpfnMouseRightButtonHandler);
+    BOOL bIsBadPtr = IsBadCodePtr((FARPROC)sgpfnMouse4LiftFn);
     if (bIsBadPtr) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x35d);
       exit(-1);
     }
 
-    (*gpfnMouseRightButtonHandler)();
+    (*sgpfnMouse4LiftFn)();
 }
 
 // 1.14d mac: 000a111f
 void __stdcall InvokeCallback0x1148() {
-    if (!gpfnMouseRightButtonAltHandler) {
+    if (!sgpfnMouse5DownFn) {
       return;
     }
 
-    BOOL bIsBadPtr = IsBadCodePtr((FARPROC)gpfnMouseRightButtonAltHandler);
+    BOOL bIsBadPtr = IsBadCodePtr((FARPROC)sgpfnMouse5DownFn);
     if (bIsBadPtr) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x369);
       exit(-1);
     }
 
-    (*gpfnMouseRightButtonAltHandler)();
+    (*sgpfnMouse5DownFn)();
 }
 
 // 1.14d mac: 000a1174
 void __stdcall InvokeMouseMiddleButtonHandler() {
-    if (!gpfnMouseMiddleButtonHandler) {
+    if (!sgpfnMouse5LiftFn) {
       return;
     }
 
-    BOOL bIsBadPtr = IsBadCodePtr((FARPROC)gpfnMouseMiddleButtonHandler);
+    BOOL bIsBadPtr = IsBadCodePtr((FARPROC)sgpfnMouse5LiftFn);
     if (bIsBadPtr) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x375);
       exit(-1);
     }
 
-    (*gpfnMouseMiddleButtonHandler)();
+    (*sgpfnMouse5LiftFn)();
 }
 
 // 1.14d mac: 000a11c9
 void __fastcall InvokeCallbackByParam(int32_t nScrollDirection) {
     BOOL bIsBadPtr;
     if (nScrollDirection > 0) {
-      if (!gpfnScrollUpButtonHandler) {
+      if (!sgpfnMouseWheelUpFn) {
         return;
       }
 
-      /* FARPROC lpfn for IsBadCodePtr */ bIsBadPtr = IsBadCodePtr((FARPROC)gpfnScrollUpButtonHandler);
+      /* FARPROC lpfn for IsBadCodePtr */ bIsBadPtr = IsBadCodePtr((FARPROC)sgpfnMouseWheelUpFn);
       if (bIsBadPtr) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 899);
         exit(-1);
       }
 
-      (*gpfnScrollUpButtonHandler)();
+      (*sgpfnMouseWheelUpFn)();
       return;
     } else {
       if (nScrollDirection >= 0) {
         return;
       }
-      if (!gpfnScrollDownButtonHandler) {
+      if (!sgpfnMouseWheelDownFn) {
         return;
       }
 
-      /* FARPROC lpfn for IsBadCodePtr */ bIsBadPtr = IsBadCodePtr((FARPROC)gpfnScrollDownButtonHandler);
+      /* FARPROC lpfn for IsBadCodePtr */ bIsBadPtr = IsBadCodePtr((FARPROC)sgpfnMouseWheelDownFn);
       if (bIsBadPtr) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x38b);
         exit(-1);
       }
 
-      (*gpfnScrollDownButtonHandler)();
+      (*sgpfnMouseWheelDownFn)();
       return;
     }
 }
@@ -956,51 +956,51 @@ int32_t SortCompareInts(D2KeyBindStrc * pA, D2KeyBindStrc * pB) {
 // Rebuilds derived mouse button bindings (0x100-0x104) from command table. Scans all key bindings and populates gKeyBindingTable slots for left/right/middle/scroll/forward mouse buttons. Invalidates bindings (sets 0xFFFF) if command has no handler or conflicts with mouse-specific restrictions.
 // 1.14d mac: 000a1800
 void __stdcall RebuildDerivedBindings() {
-    gpfnScrollUpButtonHandler = 0;
-    gpfnScrollDownButtonHandler = 0;
-    gpfnMouseLeftButtonHandler = 0;
-    gpfnMouseLeftButtonAltHandler = 0;
-    gpfnMouseMiddleButtonAltHandler = 0;
-    gpfnMouseRightButtonHandler = 0;
-    gpfnMouseRightButtonAltHandler = 0;
-    gpfnMouseMiddleButtonHandler = 0;
+    sgpfnMouseWheelUpFn = 0;
+    sgpfnMouseWheelDownFn = 0;
+    sgpfnMouse3DownFn = 0;
+    sgpfnMouse3LiftFn = 0;
+    sgpfnMouse4DownFn = 0;
+    sgpfnMouse4LiftFn = 0;
+    sgpfnMouse5DownFn = 0;
+    sgpfnMouse5LiftFn = 0;
     for (int i = 0; i < (int)(sizeof(g_KeyBindingsTable) / sizeof(g_KeyBindingsTable[0])); i++) {
       if (g_KeyBindingsTable[i].wKeyCode > 0xdf && g_KeyBindingsTable[i].nCmdIndex < 0x39) {
         switch (g_KeyBindingsTable[i].wKeyCode) {
           case 0x100:
             if (sCheckMouseButtonBinding(g_KeyBindingsTable[i].nCmdIndex, g_KeyBindingsTable[i].wKeyCode, nullptr)) {
-              gpfnMouseLeftButtonHandler = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnHandler;
-              gpfnMouseLeftButtonAltHandler = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnAltHandler;
+              sgpfnMouse3DownFn = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnHandler;
+              sgpfnMouse3LiftFn = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnAltHandler;
               break;
             }
             g_KeyBindingsTable[i].wKeyCode = 0xffff;
             break;
           case 0x101:
             if (sCheckMouseButtonBinding(g_KeyBindingsTable[i].nCmdIndex, g_KeyBindingsTable[i].wKeyCode, nullptr)) {
-              gpfnMouseMiddleButtonAltHandler = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnHandler;
-              gpfnMouseRightButtonHandler = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnAltHandler;
+              sgpfnMouse4DownFn = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnHandler;
+              sgpfnMouse4LiftFn = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnAltHandler;
               break;
             }
             g_KeyBindingsTable[i].wKeyCode = 0xffff;
             break;
           case 0x102:
             if (sCheckMouseButtonBinding(g_KeyBindingsTable[i].nCmdIndex, g_KeyBindingsTable[i].wKeyCode, nullptr)) {
-              gpfnMouseRightButtonAltHandler = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnHandler;
-              gpfnMouseMiddleButtonHandler = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnAltHandler;
+              sgpfnMouse5DownFn = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnHandler;
+              sgpfnMouse5LiftFn = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnAltHandler;
               break;
             }
             g_KeyBindingsTable[i].wKeyCode = 0xffff;
             break;
           case 0x103:
             if (sCheckMouseButtonBinding(g_KeyBindingsTable[i].nCmdIndex, g_KeyBindingsTable[i].wKeyCode, nullptr)) {
-              gpfnScrollUpButtonHandler = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnHandler;
+              sgpfnMouseWheelUpFn = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnHandler;
               break;
             }
             g_KeyBindingsTable[i].wKeyCode = 0xffff;
             break;
           case 0x104:
             if (sCheckMouseButtonBinding(g_KeyBindingsTable[i].nCmdIndex, g_KeyBindingsTable[i].wKeyCode, nullptr)) {
-              gpfnScrollDownButtonHandler = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnHandler;
+              sgpfnMouseWheelDownFn = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnHandler;
               break;
             }
             g_KeyBindingsTable[i].wKeyCode = 0xffff;

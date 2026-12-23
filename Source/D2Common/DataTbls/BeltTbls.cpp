@@ -10,12 +10,12 @@
 
 
 namespace D2Common::DATATBLS::BeltsTbls {
-D2BeltsTxt * pTxtBelts = 0; D2_GLOBAL_GUARD(pTxtBelts, "D2Common::DATATBLS::BeltsTbls::pTxtBelts");
+D2BeltsTxt * sgptBeltInitStats = 0; D2_GLOBAL_GUARD(sgptBeltInitStats, "D2Common::DATATBLS::BeltsTbls::sgptBeltInitStats");
 } // namespace D2Common::DATATBLS::BeltsTbls
 
 namespace D2Common::DATATBLS::BeltsTbls {
 
-// Builds the D2BinFieldInputStrc schema for belts.txt and compiles it via DataTbls::CompileTxt into the pTxtBelts table. Schema: numboxes plus 16 belt box screen rectangles (boxN left/right/top/bottom) defining the in-belt potion slot layout per belt type. Record stride 0x108. Asserts the produced record count divided by 2 equals 7 (NUM_BELT_STATS across the resolution variants), else fatal Fog error. Called once during data-table init; allocates from the passed D2PoolManagerStrc.
+// Builds the D2BinFieldInputStrc schema for belts.txt and compiles it via DataTbls::CompileTxt into the sgptBeltInitStats table. Schema: numboxes plus 16 belt box screen rectangles (boxN left/right/top/bottom) defining the in-belt potion slot layout per belt type. Record stride 0x108. Asserts the produced record count divided by 2 equals 7 (NUM_BELT_STATS across the resolution variants), else fatal Fog error. Called once during data-table init; allocates from the passed D2PoolManagerStrc.
 // 1.14d mac: 0013b276
 void __fastcall LoadBeltsTxt(D2PoolManagerStrc * pMemory) {
     int nTxtBeltsSize;
@@ -87,7 +87,7 @@ void __fastcall LoadBeltsTxt(D2PoolManagerStrc * pMemory) {
       {"box16bottom", FIELDTYPE_INT, 0, 0x104, 0},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    pTxtBelts = (D2BeltsTxt*)DataTbls::CompileTxt(pMemory, "belts", belts, &nTxtBeltsSize, 0x108);
+    sgptBeltInitStats = (D2BeltsTxt*)DataTbls::CompileTxt(pMemory, "belts", belts, &nTxtBeltsSize, 0x108);
     /* "nSize / NUM_GAME_RESOLUTIONS == NUM_BELT_STATS" */ if (nTxtBeltsSize / 2 == 7) {
       return;
     }
@@ -98,23 +98,23 @@ void __fastcall LoadBeltsTxt(D2PoolManagerStrc * pMemory) {
 
 // 1.14d mac: 0013b328
 void __stdcall FreeBeltsTxt() {
-    DataTbls::UnloadBin(pTxtBelts);
+    DataTbls::UnloadBin(sgptBeltInitStats);
 }
 
-// nIndex in EAX: returns &pTxtBelts[nIndex]; halts (BeltTbls.cpp line 121, sgptBeltInitStats) when the table is not loaded and (line 122) when the result is NULL.
+// nIndex in EAX: returns &sgptBeltInitStats[nIndex]; halts (BeltTbls.cpp line 121, sgptBeltInitStats) when the table is not loaded and (line 122) when the result is NULL.
 // No call site in 1.14d: GetInvRectFromBeltsTxt expands it (its halts carry this helper's lines 0x79/0x7a), and this out-of-line copy stays. Lines from docs/data/win-assert-oracle.tsv.
 static inline D2BeltsTxt * __stdcall BeltsGetLine(int nIndex) {
-    if (!pTxtBelts) {
+    if (!sgptBeltInitStats) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x79);
       exit(-1);
     }
 
-    if (!&pTxtBelts[nIndex]) {
+    if (!&sgptBeltInitStats[nIndex]) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7a);
       exit(-1);
     }
 
-    return &pTxtBelts[nIndex];
+    return &sgptBeltInitStats[nIndex];
 }
 
 // 1.14d mac: 0013b347
@@ -123,12 +123,12 @@ void __stdcall GetBeltsLine(int32_t nIndex, int32_t bHigherRes, D2BeltsTxt * pRe
     uint8_t byPadByte0;
     uint8_t byPadByte1;
     uint8_t byPadByte2;
-    if (!(pTxtBelts + nIndex)) {
+    if (!(sgptBeltInitStats + nIndex)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x83);
       exit(-1);
     }
 
-    D2BeltsTxt* pSrcEntry = pTxtBelts + bHigherRes * 7 + nIndex;
+    D2BeltsTxt* pSrcEntry = sgptBeltInitStats + bHigherRes * 7 + nIndex;
     *pRecord = *pSrcEntry;
 }
 

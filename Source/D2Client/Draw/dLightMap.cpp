@@ -454,8 +454,8 @@ void __fastcall RoomGetAmbientLightColor(ROOM * pRoom, uint32_t * pIntensity, ch
     D2Common::DUNGEON::Dungeon::GetRGBIntensityFromRoom(pRoom, (char*)&nLevelIntensity, &nRed, &nGreen, &nBlue);
     nIntensity = nLevelIntensity;
     if (nRed == '\0' && nGreen == '\0' && nBlue == '\0') {
-      D2Common::Environment::DrlgEnvGetLightColorFromAct(GAME::Game::sgpDrlgAct, (uint8_t*)&nRed, (uint8_t*)&nGreen, (uint8_t*)&nBlue);
-      nIntensity = D2Common::Environment::DrlgEnvGetIntensityFromAct(GAME::Game::sgpDrlgAct);
+      D2Common::Environment::DrlgEnvGetLightColorFromAct(GAME::Game::ghAct, (uint8_t*)&nRed, (uint8_t*)&nGreen, (uint8_t*)&nBlue);
+      nIntensity = D2Common::Environment::DrlgEnvGetIntensityFromAct(GAME::Game::ghAct);
     }
 
     store_color:

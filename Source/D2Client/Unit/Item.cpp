@@ -806,7 +806,7 @@ void __fastcall FreeItemUnit(D2UnitStrc * pUnit) {
       D2Common::INVENTORY::Inventory::FreeInventory(pUnit->pInventory);
       pUnit->pInventory = 0;
     }
-    if (!GAME::Game::sgpDrlgAct) {
+    if (!GAME::Game::ghAct) {
       return;
     }
 

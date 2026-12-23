@@ -833,7 +833,7 @@ void __stdcall UpdateObjectAutoLightOnPeriodChange() {
     static uint32_t gnCachedPeriodOfDay;
     D2_STATIC_GUARD_BSS(gnCachedPeriodOfDay, "D2Client::UNIT::CUnit::UpdateObjectAutoLightOnPeriodChange::gnCachedPeriodOfDay");
 
-    int32_t nPeriodOfDay = D2Common::Environment::DrlgEnvGetPeriodOfDayFromAct(GAME::Game::sgpDrlgAct, nullptr);
+    int32_t nPeriodOfDay = D2Common::Environment::DrlgEnvGetPeriodOfDayFromAct(GAME::Game::ghAct, nullptr);
     if (nPeriodOfDay == gnCachedPeriodOfDay) {
       return;
     }
@@ -1551,9 +1551,9 @@ ROOM * __fastcall FindRoom(int32_t nX, int32_t nY) {
         }
       }
 
-      pRoom = D2Common::DUNGEON::Dungeon::FindRoomBySubtileCoordinates(GAME::Game::sgpDrlgAct, nX, nY);
+      pRoom = D2Common::DUNGEON::Dungeon::FindRoomBySubtileCoordinates(GAME::Game::ghAct, nX, nY);
       if (!pRoom) {
-        Storm::Source::SSTR::SStrPrintf(szErrorMsg, sizeof(szErrorMsg), "Unable to find room for unit...  hControlUnit:%8x  hUnitRoom:%8x  ghAct:%8x  nX:%d  nY:%d", (uint32_t)(uintptr_t)pControlUnit, (uint32_t)(uintptr_t)pUnitRoom, (uint32_t)(uintptr_t)GAME::Game::sgpDrlgAct, nX, nY);
+        Storm::Source::SSTR::SStrPrintf(szErrorMsg, sizeof(szErrorMsg), "Unable to find room for unit...  hControlUnit:%8x  hUnitRoom:%8x  ghAct:%8x  nX:%d  nY:%d", (uint32_t)(uintptr_t)pControlUnit, (uint32_t)(uintptr_t)pUnitRoom, (uint32_t)(uintptr_t)GAME::Game::ghAct, nX, nY);
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13c);
         exit(-1);
       }
@@ -1750,7 +1750,7 @@ static void sPlaySkillVisualEffect(D2UnitStrc * pUnit, int32_t nEffectId) {
 
 // Takes a warp unit out of its room while an act is loaded.
 static inline void RemoveWarpFromRoom(D2UnitStrc * pUnit) {
-    if (GAME::Game::sgpDrlgAct) {
+    if (GAME::Game::ghAct) {
       D2Common::Unit::RemoveUnitFromRoom(pUnit);
     }
 }
@@ -2153,7 +2153,7 @@ static D2UnitStrc * __stdcall sInitCommonData(D2UnitStrc * pUnit, int32_t nUnitG
     if (nX || nY) {
       pRoom = FindRoom(nX, nY);
       pUnit->nAct = D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom));
-      pUnit->pDrlgAct = GAME::Game::sgpDrlgAct;
+      pUnit->pDrlgAct = GAME::Game::ghAct;
     }
 
     D2Common::Seed::InitDefault(&pUnit->sSeed);
@@ -2251,7 +2251,7 @@ D2UnitStrc * __fastcall CreatePlayer(int32_t nUnitGuid, int32_t nClassId, int32_
     if (nX || nY) {
       pRoom = FindRoom(nX, nY);
       pUnit->nAct = D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom));
-      pUnit->pDrlgAct = GAME::Game::sgpDrlgAct;
+      pUnit->pDrlgAct = GAME::Game::ghAct;
     } else {
       pRoom = 0;
     }

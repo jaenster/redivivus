@@ -75,18 +75,18 @@ static IDirectDrawSurface7 * gpD3DSmackerSystemSurface0[2] = {}; D2_STATIC_GUARD
 static IDirect3DTexture2 * gpD3DSmackerSystemTexture0[2] = {}; D2_STATIC_GUARD(gpD3DSmackerSystemTexture0, "gpD3DSmackerSystemTexture0");
 static IDirectDrawSurface7 * gpD3DSmackerVideoSurface0[2] = {}; D2_STATIC_GUARD(gpD3DSmackerVideoSurface0, "gpD3DSmackerVideoSurface0");
 static IDirect3DTexture2 * gpD3DSmackerVideoTexture0[2] = {}; D2_STATIC_GUARD(gpD3DSmackerVideoTexture0, "gpD3DSmackerVideoTexture0");
-static uint8_t * pSmackerDecodeBuffer = 0; D2_STATIC_GUARD(pSmackerDecodeBuffer, "pSmackerDecodeBuffer");
+static uint8_t * sglpSmackBigBuffer = 0; D2_STATIC_GUARD(sglpSmackBigBuffer, "sglpSmackBigBuffer");
 
 namespace D2Direct3D::Renderer {
 
-// Initializes Smacker video subsystem. Allocates 64KB decode buffer at pSmackerDecodeBuffer, clears it to zero. Sets 4 corner vertex colors to 0xFFFFFFFF (white with full alpha) at offsets 0x00989760, 0x00989780, 0x009897a0, 0x009897c0.
+// Initializes Smacker video subsystem. Allocates 64KB decode buffer at sglpSmackBigBuffer, clears it to zero. Sets 4 corner vertex colors to 0xFFFFFFFF (white with full alpha) at offsets 0x00989760, 0x00989780, 0x009897a0, 0x009897c0.
 void __stdcall InitSmackerVertexBuffer() {
     gaD3DSmackerVertices[0].dwDiffuse = -1;
     gaD3DSmackerVertices[1].dwDiffuse = -1;
     gaD3DSmackerVertices[2].dwDiffuse = -1;
     gaD3DSmackerVertices[3].dwDiffuse = -1;
-    pSmackerDecodeBuffer = (uint8_t*)D2_ALLOC_AT(0x10000, ".\\Src\\d3dSmack.cpp", 0x38);
-    memset(pSmackerDecodeBuffer, 0, 0x10000);
+    sglpSmackBigBuffer = (uint8_t*)D2_ALLOC_AT(0x10000, ".\\Src\\d3dSmack.cpp", 0x38);
+    memset(sglpSmackBigBuffer, 0, 0x10000);
 }
 
 int __fastcall CreateSmackerSurfaces(int nMemoryUsed) {
@@ -120,12 +120,12 @@ int __fastcall CreateSmackerSurfaces(int nMemoryUsed) {
 }
 
 void __stdcall ReleaseSmackerBuffer() {
-    if (!pSmackerDecodeBuffer) {
+    if (!sglpSmackBigBuffer) {
       return;
     }
 
-    D2_FREE_AT(pSmackerDecodeBuffer, ".\\Src\\d3dSmack.cpp", 0x5e);
-    pSmackerDecodeBuffer = 0;
+    D2_FREE_AT(sglpSmackBigBuffer, ".\\Src\\d3dSmack.cpp", 0x5e);
+    sglpSmackBigBuffer = 0;
 }
 
 void __stdcall ReleaseSmackerSurfaces() {
@@ -280,7 +280,7 @@ void __stdcall PresentSmackerFrame() {
       DirectD3DLogError("Failed to lock memory surface", dwHResult);
     }
 
-    CopySmackerRowWithAlpha((uint16_t*)pSmackerDecodeBuffer, (uint8_t*)dwSurfDescSize.lpSurface, dwSurfDescSize.lPitch);
+    CopySmackerRowWithAlpha((uint16_t*)sglpSmackBigBuffer, (uint8_t*)dwSurfDescSize.lpSurface, dwSurfDescSize.lPitch);
     dwHResult = gpD3DSmackerSystemSurface0[0]->Unlock(nullptr);
     if (dwHResult) {
       DirectD3DLogError("Failed to unlock memory surface", dwHResult);
@@ -295,7 +295,7 @@ void __stdcall PresentSmackerFrame() {
       DirectD3DLogError("Failed to lock memory surface", dwHResult);
     }
 
-    CopySmackerRowWithAlpha((uint16_t*)(pSmackerDecodeBuffer + 0x200), (uint8_t*)dwSurfDescSize.lpSurface, dwSurfDescSize.lPitch);
+    CopySmackerRowWithAlpha((uint16_t*)(sglpSmackBigBuffer + 0x200), (uint8_t*)dwSurfDescSize.lpSurface, dwSurfDescSize.lPitch);
     dwHResult = gpD3DSmackerSystemSurface0[1]->Unlock(nullptr);
     if (!dwHResult) {
       return;
@@ -306,12 +306,12 @@ void __stdcall PresentSmackerFrame() {
 
 void __fastcall DecodeSmacker(char * szSmacker, D2SmackerContextStrc * pBuffer, int nVersion) {
     if (!gnRenderState) {
-      if (!pSmackerDecodeBuffer) {
+      if (!sglpSmackBigBuffer) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x94);
         exit(-1);
       }
 
-      memset(pSmackerDecodeBuffer, 0, 0x10000);
+      memset(sglpSmackBigBuffer, 0, 0x10000);
       PresentSmackerFrame();
       ResetSmackerSurfaces();
     }
@@ -328,7 +328,7 @@ void __fastcall DecodeSmacker(char * szSmacker, D2SmackerContextStrc * pBuffer, 
           break;
         }
 
-        SmackToBuffer(pBuffer->hSmack, 0, 0, 0x400, 0x80, pSmackerDecodeBuffer, 0x80000000);
+        SmackToBuffer(pBuffer->hSmack, 0, 0, 0x400, 0x80, sglpSmackBigBuffer, 0x80000000);
         return;
 
       case 'p': {
@@ -349,7 +349,7 @@ void __fastcall DecodeSmacker(char * szSmacker, D2SmackerContextStrc * pBuffer, 
           break;
         }
 
-        uint16_t (*pRows)[0x200] = (uint16_t (*)[0x200])pSmackerDecodeBuffer;
+        uint16_t (*pRows)[0x200] = (uint16_t (*)[0x200])sglpSmackBigBuffer;
         for (int y = 0; y < (int)_countof(aPixels); ++y) {
           for (int x = 0; x < (int)_countof(aPixels[0]); ++x) {
             const int nIndex = aPixels[y][x];

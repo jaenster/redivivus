@@ -13,8 +13,8 @@
 // The string tables and their indices and buffers belong to this file alone: the original keeps
 // them file-static, which lets VC8 read a table field before a store to one of them (TablesLoadStrings).
 namespace D2Lang::StrTable::strtable {
-static D2StringTableTblFileStrc * gpStringTableBase = 0; D2_STATIC_GUARD(gpStringTableBase, "D2Lang::StrTable::strtable::gpStringTableBase");
-static D2StringTableTblFileStrc * gpStringTablePatchD2 = 0; D2_STATIC_GUARD(gpStringTablePatchD2, "D2Lang::StrTable::strtable::gpStringTablePatchD2");
+static D2StringTableTblFileStrc * sghStringTable = 0; D2_STATIC_GUARD(sghStringTable, "D2Lang::StrTable::strtable::sghStringTable");
+static D2StringTableTblFileStrc * sghPatchStringTable = 0; D2_STATIC_GUARD(sghPatchStringTable, "D2Lang::StrTable::strtable::sghPatchStringTable");
 static D2StringTableTblFileStrc * gpStringTableExpansion = 0; D2_STATIC_GUARD(gpStringTableExpansion, "D2Lang::StrTable::strtable::gpStringTableExpansion");
 static uint16_t * * gpStringIndexBase = 0; D2_STATIC_GUARD(gpStringIndexBase, "D2Lang::StrTable::strtable::gpStringIndexBase");
 static uint16_t * * gpStringIndexPatchD2 = 0; D2_STATIC_GUARD(gpStringIndexPatchD2, "D2Lang::StrTable::strtable::gpStringIndexPatchD2");
@@ -48,18 +48,18 @@ uint16_t * __fastcall GetLocaleString(uint16_t nStringIndex) {
         }
       }
     }
-    if (gpStringTablePatchD2 && nStringIndex >= 10000) {
-      pResult = GetStringByIndex(gpStringTablePatchD2, gpStringIndexPatchD2, nStringIndex - 10000);
+    if (sghPatchStringTable && nStringIndex >= 10000) {
+      pResult = GetStringByIndex(sghPatchStringTable, gpStringIndexPatchD2, nStringIndex - 10000);
       if (pResult) {
         return pResult;
       }
     }
-    if (!gpStringTableBase) {
+    if (!sghStringTable) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x246);
       exit(-1);
     }
 
-    return GetStringByIndex(gpStringTableBase, gpStringIndexBase, nStringIndex);
+    return GetStringByIndex(sghStringTable, gpStringIndexBase, nStringIndex);
 }
 
 } // namespace D2Lang::StrTable::strtable
@@ -627,14 +627,14 @@ uint16_t __stdcall FindString(uint8_t * pbKey, uint16_t * * ppwszText) {
     static uint16_t gwStrTableLanguageCode; D2_STATIC_GUARD_BSS(gwStrTableLanguageCode, "D2Lang::StrTable::strtable::FindString::gwStrTableLanguageCode");
 
     uint16_t* pTranslated;
-    if (!gpStringTableBase) {
+    if (!sghStringTable) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ba);
       exit(-1);
     }
 
     {
       uint16_t wStringIndex;
-      if (!gpStringTablePatchD2) {
+      if (!sghPatchStringTable) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 699);
         exit(-1);
       } else {
@@ -647,7 +647,7 @@ uint16_t __stdcall FindString(uint8_t * pbKey, uint16_t * * ppwszText) {
           return 0;
         }
 
-        wStringIndex = sFindStringByKey(gpStringIndexPatchD2, pbKey, ppwszText, gpStringTablePatchD2);
+        wStringIndex = sFindStringByKey(gpStringIndexPatchD2, pbKey, ppwszText, sghPatchStringTable);
         if (wStringIndex != 0xffff) {
           return wStringIndex + 10000;
         }
@@ -658,7 +658,7 @@ uint16_t __stdcall FindString(uint8_t * pbKey, uint16_t * * ppwszText) {
           }
         }
 
-        wStringIndex = sFindStringByKey(gpStringIndexBase, pbKey, ppwszText, gpStringTableBase);
+        wStringIndex = sFindStringByKey(gpStringIndexBase, pbKey, ppwszText, sghStringTable);
         if (wStringIndex == 0xffff) {
           pTranslated = GetTranslatedString(pbKey);
           *ppwszText = pTranslated;
@@ -680,7 +680,7 @@ uint16_t * __fastcall GetStringByKey(uint8_t * szKey) {
 // @sourcefile .\StrTable\strtable.cpp
 // 1.14d mac: 002b95c7
 void __stdcall StringTableFreeStringTables() {
-    if (!gpStringTableBase) {
+    if (!sghStringTable) {
       return;
     }
 
@@ -695,8 +695,8 @@ void __stdcall StringTableFreeStringTables() {
       gpStringIndexBase = 0;
     }
 
-    D2_FREE_AT(gpStringTableBase, ".\\StrTable\\strtable.cpp", 0x121);
-    gpStringTableBase = 0;
+    D2_FREE_AT(sghStringTable, ".\\StrTable\\strtable.cpp", 0x121);
+    sghStringTable = 0;
     if (gpStringIndexPatchD2) {
       D2_FREE_AT(gpStringIndexPatchD2, ".\\StrTable\\strtable.cpp", 0x33c);
       gpStringIndexPatchD2 = 0;
@@ -706,8 +706,8 @@ void __stdcall StringTableFreeStringTables() {
       gpStringBufferPatchD2 = 0;
     }
 
-    D2_FREE_AT(gpStringTablePatchD2, ".\\StrTable\\strtable.cpp", 0x121);
-    gpStringTablePatchD2 = 0;
+    D2_FREE_AT(sghPatchStringTable, ".\\StrTable\\strtable.cpp", 0x121);
+    sghPatchStringTable = 0;
     if (gpStringIndexExpansion) {
       D2_FREE_AT(gpStringIndexExpansion, ".\\StrTable\\strtable.cpp", 0x34a);
       gpStringIndexExpansion = 0;
@@ -1100,7 +1100,7 @@ int __fastcall TablesLoadStrings(D2PoolManagerStrc * pPoolManager, char * szText
     char szFormat[260];
     char szPath[260];
     char szCodePage[32];
-    if (gpStringTableBase) {
+    if (sghStringTable) {
       gnStringTableRefCount++;
       return 1;
     }
@@ -1128,21 +1128,21 @@ int __fastcall TablesLoadStrings(D2PoolManagerStrc * pPoolManager, char * szText
 
     strncpy(szFormat, "data\\local\\lng\\%s\\string.tbl", sizeof(szFormat) - 1);
     sprintf(szPath, szFormat, szLang);
-    gpStringTableBase = (D2StringTableTblFileStrc*)LoadStringTableFile(szPath);
-    if (!gpStringTableBase) {
+    sghStringTable = (D2StringTableTblFileStrc*)LoadStringTableFile(szPath);
+    if (!sghStringTable) {
       return 0;
     }
 
-    D2StringTableTblFileStrc* pTable = gpStringTableBase;
+    D2StringTableTblFileStrc* pTable = sghStringTable;
     uint16_t** ppIndex = (uint16_t**)D2_ALLOC_AT(pTable->nNodeCount * sizeof(uint16_t*), ".\\StrTable\\strtable.cpp", 0x18f);
     gpStringIndexBase = ppIndex;
     memset(ppIndex, 0, pTable->nNodeCount * sizeof(uint16_t*));
     gnStringTableRefCount++;
 
-    D2StringTableTblNodeStrc* pNodes = (D2StringTableTblNodeStrc*)((uint16_t*)(gpStringTableBase + 1) + pTable->wIndexCount);
+    D2StringTableTblNodeStrc* pNodes = (D2StringTableTblNodeStrc*)((uint16_t*)(sghStringTable + 1) + pTable->wIndexCount);
     int nTotalChars = 0;
     for (int i = 0; i < pTable->nNodeCount; ++i) {
-      char* szString = (char*)gpStringTableBase + pNodes[i].dwStringOffset;
+      char* szString = (char*)sghStringTable + pNodes[i].dwStringOffset;
       nTotalChars += Unicode::UNISYS::unicodeWidth(szString, pNodes[i].wStringLength) + 1;
     }
 
@@ -1150,7 +1150,7 @@ int __fastcall TablesLoadStrings(D2PoolManagerStrc * pPoolManager, char * szText
     uint16_t* pBuffer = gpStringBufferBase;
     for (int i = 0; i < pTable->nNodeCount; ++i) {
       gpStringIndexBase[i] = pBuffer;
-      char* szString = (char*)gpStringTableBase + pNodes[i].dwStringOffset;
+      char* szString = (char*)sghStringTable + pNodes[i].dwStringOffset;
       int nChars = Unicode::UNISYS::unicodeWidth(szString, pNodes[i].wStringLength) + 1;
       toUnicode(gpStringIndexBase[i], szString, nChars);
       pBuffer += nChars;
@@ -1158,22 +1158,22 @@ int __fastcall TablesLoadStrings(D2PoolManagerStrc * pPoolManager, char * szText
 
     strncpy(szFormat, "data\\local\\lng\\%s\\patchstring.tbl", sizeof(szFormat) - 1);
     sprintf(szPath, szFormat, szLang);
-    gpStringTablePatchD2 = (D2StringTableTblFileStrc*)LoadStringTableFile(szPath);
-    if (!gpStringTablePatchD2) {
+    sghPatchStringTable = (D2StringTableTblFileStrc*)LoadStringTableFile(szPath);
+    if (!sghPatchStringTable) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c3);
       exit(-1);
     }
 
-    pTable = gpStringTablePatchD2;
+    pTable = sghPatchStringTable;
     ppIndex = (uint16_t**)D2_ALLOC_AT(pTable->nNodeCount * sizeof(uint16_t*), ".\\StrTable\\strtable.cpp", 0x1c5);
     gpStringIndexPatchD2 = ppIndex;
     memset(ppIndex, 0, pTable->nNodeCount * sizeof(uint16_t*));
 
-    pTable = gpStringTablePatchD2;
+    pTable = sghPatchStringTable;
     pNodes = (D2StringTableTblNodeStrc*)((uint16_t*)(pTable + 1) + pTable->wIndexCount);
     nTotalChars = 0;
     for (int i = 0; i < pTable->nNodeCount; ++i) {
-      char* szString = (char*)gpStringTablePatchD2 + pNodes[i].dwStringOffset;
+      char* szString = (char*)sghPatchStringTable + pNodes[i].dwStringOffset;
       nTotalChars += Unicode::UNISYS::unicodeWidth(szString, pNodes[i].wStringLength) + 1;
     }
 
@@ -1181,7 +1181,7 @@ int __fastcall TablesLoadStrings(D2PoolManagerStrc * pPoolManager, char * szText
     pBuffer = gpStringBufferPatchD2;
     for (int i = 0; i < pTable->nNodeCount; ++i) {
       gpStringIndexPatchD2[i] = pBuffer;
-      char* szString = (char*)gpStringTablePatchD2 + pNodes[i].dwStringOffset;
+      char* szString = (char*)sghPatchStringTable + pNodes[i].dwStringOffset;
       int nChars = Unicode::UNISYS::unicodeWidth(szString, pNodes[i].wStringLength) + 1;
       toUnicode(gpStringIndexPatchD2[i], szString, nChars);
       pBuffer += nChars;

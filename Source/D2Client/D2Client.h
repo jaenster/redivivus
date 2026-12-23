@@ -3939,7 +3939,7 @@ bool __thiscall GetRC4Data(::WardenClient * pThis, void * pDest, uint32_t * pnSi
 // Globals
 extern int gnScaleFactor;
 extern RGBQUAD nColor;
-extern D2SoundsTxt * pTxtSounds;
+extern D2SoundsTxt * sgptSoundHeaderTable;
 namespace D2Client::GAME::Game {
 extern char gszTypeNameSGameData[16];
 } // namespace D2Client::GAME::Game

@@ -4521,7 +4521,7 @@ struct D2ObjTypeTxt * __stdcall TxtGetObjTypeModeLine(uint32_t nId, int32_t nMod
 struct D2CompositTxt * __stdcall TxtCompositGetLine(int32_t nId);
 struct D2ArmTypeTxt * __stdcall TxtGetArmTypeLine(int32_t nId);
 void __stdcall GetInvDimensions(int32_t neInventoryPage, int32_t nScreenMode, struct D2InventoryScreenCoordinates * pOutput);
-// Fills a D2GridScreenCoordinates struct with grid layout data for the given inventory page and screen mode. Indexes pTxtInventory by (nScreenMode*16 + eInventoryPage) and copies gridX/Y, pixel bounds (left/right/top/bottom), and cell size (width/height). Halts with an internal error if the table is null or index is out of range.
+// Fills a D2GridScreenCoordinates struct with grid layout data for the given inventory page and screen mode. Indexes sgptInventoryInitStats by (nScreenMode*16 + eInventoryPage) and copies gridX/Y, pixel bounds (left/right/top/bottom), and cell size (width/height). Halts with an internal error if the table is null or index is out of range.
 void __stdcall GetGridDimensions(int32_t neInventoryPage, int32_t nScreenMode, struct D2GridScreenCoordinates * pOutput);
 void __stdcall GetBodyDimensions(int32_t neInventoryPage, int32_t nScreenMode, struct D2InventoryEntryStrc * pOutput, eInventoryBodyLoc eBodyLoc);
 } // namespace D2Common::DATATBLS::TokTbls

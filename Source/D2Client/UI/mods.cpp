@@ -1280,14 +1280,14 @@ static BOOL __stdcall sItemStatCostDescFuncDGrpFunc(D2UnitStrc * pUnit, D2StatLi
         wszValue[0] = L'\0';
         uint32_t nPeriodOfDay = 0;
         int32_t nBaseTime = 0;
-        if (GAME::Game::sgpDrlgAct) {
-          nPeriodOfDay = D2Common::Environment::DrlgEnvGetPeriodOfDayFromAct(GAME::Game::sgpDrlgAct, &nBaseTime);
+        if (GAME::Game::ghAct) {
+          nPeriodOfDay = D2Common::Environment::DrlgEnvGetPeriodOfDayFromAct(GAME::Game::ghAct, &nBaseTime);
         }
 
         int nMinValue;
         int nMaxValue;
         int nAmount = D2Common::ITEMS::ItemMods::GetByTimeAdjustment(nGroupValue, nPeriodOfDay, nBaseTime, &nPeriodOfDay, &nMinValue, &nMaxValue);
-        if (!GAME::Game::sgpDrlgAct) {
+        if (!GAME::Game::ghAct) {
           nAmount = nMinValue;
         }
 

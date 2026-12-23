@@ -361,7 +361,7 @@ static inline void FreeUnitLightMap(D2UnitStrc * pUnit);
 void __fastcall FreePlayerUnit(D2UnitStrc * pUnit) {
     Source::ClientEngine::UnregisterActiveUnitFromSlot(pUnit);
     Engine::Gfx::FreeGfxInfo(pUnit);
-    if (GAME::Game::sgpDrlgAct) {
+    if (GAME::Game::ghAct) {
       D2Common::PATH::DynamicPath::RemoveCollision(pUnit);
       D2Common::Unit::RemoveUnitFromRoom(pUnit);
     }
@@ -402,7 +402,7 @@ static void sOnPlayerEnterRoom(D2UnitStrc * pUnit) {
     nPortalFlags |= D2Common::DUNGEON::Dungeon::GetPortalFlagFromLevelId(eLevel);
     D2Common::Units::SetPlayerPortalFlags(pUnit, nPortalFlags);
     ROOM* pCurrentRoom = D2Common::Units::UnitGetRoom(pUnit);
-    D2Common::DUNGEON::Dungeon::InitRoomTileAnimation(GAME::Game::sgpDrlgAct, D2Common::PATH::DynamicPath::GetNextRoom(pUnit->pPath.pDynamicPath), pCurrentRoom);
+    D2Common::DUNGEON::Dungeon::InitRoomTileAnimation(GAME::Game::ghAct, D2Common::PATH::DynamicPath::GetNextRoom(pUnit->pPath.pDynamicPath), pCurrentRoom);
     BOOL bIsInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
     uint32_t bInTownUint = (uint32_t)(bIsInTown != 0);
     if (gbPlayerInTown != bInTownUint && !bInTownUint) {
@@ -507,9 +507,9 @@ static void __stdcall sPlayIndexedUnitSound(D2UnitStrc * pUnit, int32_t nSoundIn
     0x0,
     0x0
 }; D2_STATIC_GUARD(gwPlayerAnimationState, "D2Client::UNIT::Player::sPlayIndexedUnitSound::gwPlayerAnimationState");
-    static int gaClientSoundUnitIndexArray = 0x9; D2_STATIC_GUARD(gaClientSoundUnitIndexArray, "D2Client::UNIT::Player::sPlayIndexedUnitSound::gaClientSoundUnitIndexArray");
+    static int sgNumSnds = 0x9; D2_STATIC_GUARD(sgNumSnds, "D2Client::UNIT::Player::sPlayIndexedUnitSound::sgNumSnds");
 
-    if (gaClientSoundUnitIndexArray <= nSoundIndex) {
+    if (sgNumSnds <= nSoundIndex) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2cb);
       exit(-1);
     }

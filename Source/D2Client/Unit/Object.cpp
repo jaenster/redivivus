@@ -292,7 +292,7 @@ BOOL __fastcall CheckAutoLight(D2UnitStrc * pUnit, int32_t bSkipCofLoad) {
       return 0;
     }
 
-    int32_t nPeriodOfDay = D2Common::Environment::DrlgEnvGetPeriodOfDayFromAct(GAME::Game::sgpDrlgAct, nullptr);
+    int32_t nPeriodOfDay = D2Common::Environment::DrlgEnvGetPeriodOfDayFromAct(GAME::Game::ghAct, nullptr);
     if (nPeriodOfDay) {
       if (nPeriodOfDay >= 0x1 && nPeriodOfDay <= 0x3) {
         if (UnitGetMode(pUnit) == Death) {
@@ -460,7 +460,7 @@ void __fastcall AddVisualOverlay(D2UnitStrc * pUnit) {
 // 1.14d mac: 0011f2e9
 void __fastcall FreeObjectData(D2UnitStrc * pUnit) {
     Engine::Gfx::FreeGfxInfo(pUnit);
-    if (GAME::Game::sgpDrlgAct) {
+    if (GAME::Game::ghAct) {
       D2Common::Units::RemoveCollisionVector(pUnit);
       D2Common::Unit::RemoveUnitFromRoom(pUnit);
       CUnit::FreeLightMap(pUnit);

@@ -1501,7 +1501,7 @@ void __fastcall SCmdNewRoom(char * pBytes) {
     ROOM* pRoomCache;
     uint16_t nX = *(uint16_t*)(pBytes + 1);
     uint16_t nY = *(uint16_t*)(pBytes + 3);
-    if (!Game::sgpDrlgAct) {
+    if (!Game::ghAct) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x58a);
       exit(-1);
     }
@@ -1513,7 +1513,7 @@ void __fastcall SCmdNewRoom(char * pBytes) {
       pRoomCache = 0;
     }
 
-    D2Common::DUNGEON::Dungeon::AddRoomData(Game::sgpDrlgAct, (eD2LevelId)(uint8_t)pBytes[5], (uint32_t)nX, (uint32_t)nY, pRoomCache);
+    D2Common::DUNGEON::Dungeon::AddRoomData(Game::ghAct, (eD2LevelId)(uint8_t)pBytes[5], (uint32_t)nX, (uint32_t)nY, pRoomCache);
 }
 
 // 1.14d mac: 000779a8
@@ -1521,7 +1521,7 @@ void __fastcall SCmdRemoveRoom(char * pBytes) {
     ROOM* pRoom;
     uint16_t nX = *(uint16_t*)(pBytes + 1);
     uint16_t nY = *(uint16_t*)(pBytes + 3);
-    if (!Game::sgpDrlgAct) {
+    if (!Game::ghAct) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x59e);
       exit(-1);
     }
@@ -1533,7 +1533,7 @@ void __fastcall SCmdRemoveRoom(char * pBytes) {
       pRoom = 0;
     }
 
-    D2Common::DUNGEON::Dungeon::RemoveRoomData(Game::sgpDrlgAct, (eD2LevelId)(uint8_t)pBytes[5], (uint32_t)nX, (uint32_t)nY, pRoom);
+    D2Common::DUNGEON::Dungeon::RemoveRoomData(Game::ghAct, (eD2LevelId)(uint8_t)pBytes[5], (uint32_t)nX, (uint32_t)nY, pRoom);
 }
 
 // 1.14d mac: 00077a33
@@ -1832,7 +1832,7 @@ void __fastcall SCmdWarpXY(D2SCmdWarpXYStrc * pBytes) {
       eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
       eAct neAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
       pUnit->nAct = neAct;
-      pUnit->pDrlgAct = Game::sgpDrlgAct;
+      pUnit->pDrlgAct = Game::ghAct;
       if (pUnit->pPath.pStaticPath) {
         BOOL bIsDead;
         if (UnitGetType(pUnit) == UNIT_PLAYER) {
@@ -2652,11 +2652,11 @@ void __fastcall SCmdUpdateEnvironment(D2SCmdActTimeOfDayStrc * pBytes) {
     int32_t nIndex = pBytes->nCycleIndex; // steer-ok: the original reads nIndex from the packet before calling GetPlayerUnitUI
     int32_t nAngle = pBytes->nTicks;
     D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
-    if (Game::sgpDrlgAct != pPlayer->pDrlgAct) {
+    if (Game::ghAct != pPlayer->pDrlgAct) {
       return;
     }
 
-    D2Common::Environment::DrlgEnvInitEnvironment(Game::sgpDrlgAct, UNIT::CUnit::GetCurrentRoom(), nIndex, nAngle, pBytes->bEclipse);
+    D2Common::Environment::DrlgEnvInitEnvironment(Game::ghAct, UNIT::CUnit::GetCurrentRoom(), nIndex, nAngle, pBytes->bEclipse);
     UNIT::CUnit::UpdateObjectAutoLightOnPeriodChange();
     pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (!pPlayer) {

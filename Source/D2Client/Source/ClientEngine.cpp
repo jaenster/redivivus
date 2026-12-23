@@ -280,7 +280,7 @@ void __stdcall QuestEventDenOfEvilLightReset() {
 // Iterate act rooms and apply DenOfEvil-specific lighting to matching rooms.
 void __stdcall ApplyDenOfEvilLighting() {
     ROOM* pRoom;
-    for (pRoom = D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomFromAct(GAME::Game::sgpDrlgAct); pRoom; pRoom = pRoom->pDrlgRoomNext) {
+    for (pRoom = D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomFromAct(GAME::Game::ghAct); pRoom; pRoom = pRoom->pDrlgRoomNext) {
       eD2LevelId eLevelId;
       eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
       if (eLevelId == LEVEL_DenOfEvil) {

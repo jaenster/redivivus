@@ -90,28 +90,28 @@ static int32_t gnSoundGlobalVolume = 0xff; D2_STATIC_GUARD(gnSoundGlobalVolume, 
 static uint32_t g_nSoundSampleParam = 0; D2_STATIC_GUARD(g_nSoundSampleParam, "g_nSoundSampleParam");
 static D2SoundListNodeStrc * gpSoundSampleList = 0; D2_STATIC_GUARD(gpSoundSampleList, "gpSoundSampleList");
 // @data ghSoundThreadStopEvent
-// @wasnamed ghSoundThread
+// @wasnamed sghThreadHandle
 // @evidence Stores the result of CreateEventA at 0051654a - an EVENT, not a thread.
 // SetEvent(it) at 00515129 and CloseHandle at 00515148. The genuine thread handle is 00881810, which
 // stores CreateThread at 00516566 and is the one passed to WaitForSingleObject at 0051513a.
 static HANDLE ghSoundThreadStopEvent = 0; D2_STATIC_GUARD(ghSoundThreadStopEvent, "ghSoundThreadStopEvent");
-static HANDLE ghSoundThread = 0; D2_STATIC_GUARD(ghSoundThread, "ghSoundThread");
+static HANDLE sghThreadHandle = 0; D2_STATIC_GUARD(sghThreadHandle, "sghThreadHandle");
 
 // The sound thread's stop sits at 00515120, right before this file's first function, and on the
 // Mac in the same unit as the thread it stops (002e87df); the thread handles are this file's own.
 namespace D2Sound::Sound {
 
 void __stdcall StopSoundThread() {
-    if (!(ghSoundThread && ghSoundThreadStopEvent)) {
+    if (!(sghThreadHandle && ghSoundThreadStopEvent)) {
       return;
     }
 
     SetEvent(ghSoundThreadStopEvent);
-    WaitForSingleObject(ghSoundThread, -1);
+    WaitForSingleObject(sghThreadHandle, -1);
     CloseHandle(ghSoundThreadStopEvent);
-    CloseHandle(ghSoundThread);
+    CloseHandle(sghThreadHandle);
     ghSoundThreadStopEvent = (HANDLE)0x0;
-    ghSoundThread = (HANDLE)0x0;
+    sghThreadHandle = (HANDLE)0x0;
 }
 
 } // namespace D2Sound::Sound
@@ -951,28 +951,28 @@ DWORD __stdcall SoundUpdateThreadProc(void * lpThreadParam) {
 static DWORD gdwSoundThreadId = 0;
 
 static void SOUNDSMP_StopSoundThreadAtExit() {
-    if (!(ghSoundThread && ghSoundThreadStopEvent) || GetCurrentThreadId() == gdwSoundThreadId) {
+    if (!(sghThreadHandle && ghSoundThreadStopEvent) || GetCurrentThreadId() == gdwSoundThreadId) {
         return;
     }
 
     SetEvent(ghSoundThreadStopEvent);
-    WaitForSingleObject(ghSoundThread, 2000);
+    WaitForSingleObject(sghThreadHandle, 2000);
 }
 #endif
 
 // 1.14d mac: 002e849a
 void __stdcall CreateSoundThread() {
     DWORD dwThreadId;
-    if (ghSoundThread) {
+    if (sghThreadHandle) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xbc);
       exit(-1);
     }
 
     /* LPCSTR lpName for CreateEventA */ /* BOOL bInitialState for CreateEventA */ /* BOOL bManualReset for CreateEventA */ /* LPSECURITY_ATTRIBUTES lpEventAttributes for CreateEventA */ ghSoundThreadStopEvent = CreateEventA((LPSECURITY_ATTRIBUTES)0x0, 1, 0, (LPCSTR)0x0);
 #if !defined(_WIN32) && D2_MAC_CARBON
-    ghSoundThread = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, (LPTHREAD_START_ROUTINE)SoundUpdateThreadProc, (LPVOID)0x0, 0, &dwThreadId, "sSampleThreadProc");
+    sghThreadHandle = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, (LPTHREAD_START_ROUTINE)SoundUpdateThreadProc, (LPVOID)0x0, 0, &dwThreadId, "sSampleThreadProc");
 #else
-    /* LPDWORD lpThreadId for CreateThread */ /* DWORD dwCreationFlags for CreateThread */ /* LPVOID lpParameter for CreateThread */ /* LPTHREAD_START_ROUTINE lpStartAddress for CreateThread */ /* SIZE_T dwStackSize for CreateThread */ /* LPSECURITY_ATTRIBUTES lpThreadAttributes for CreateThread */ ghSoundThread = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, (LPTHREAD_START_ROUTINE)SoundUpdateThreadProc, (LPVOID)0x0, 0, &dwThreadId);
+    /* LPDWORD lpThreadId for CreateThread */ /* DWORD dwCreationFlags for CreateThread */ /* LPVOID lpParameter for CreateThread */ /* LPTHREAD_START_ROUTINE lpStartAddress for CreateThread */ /* SIZE_T dwStackSize for CreateThread */ /* LPSECURITY_ATTRIBUTES lpThreadAttributes for CreateThread */ sghThreadHandle = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, (LPTHREAD_START_ROUTINE)SoundUpdateThreadProc, (LPVOID)0x0, 0, &dwThreadId);
 #endif
 #if !defined(_WIN32) && D2_BACKEND_POSIX
     static bool bStopAtExitRegistered = false;

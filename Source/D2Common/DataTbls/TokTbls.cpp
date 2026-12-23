@@ -33,8 +33,8 @@ unsigned int nTxtPlrTypeModeSize = {}; D2_GLOBAL_GUARD(nTxtPlrTypeModeSize, "nTx
 static D2PlrTypeModeTxt * pTxtPlrTypeMode1 = 0; D2_STATIC_GUARD(pTxtPlrTypeMode1, "pTxtPlrTypeMode1");
 static D2PlrTypeModeTxt * pTxtPlrTypeMode2 = 0; D2_STATIC_GUARD(pTxtPlrTypeMode2, "pTxtPlrTypeMode2");
 static D2PlrTypeModeTxt * pTxtPlrTypeMode3 = 0; D2_STATIC_GUARD(pTxtPlrTypeMode3, "pTxtPlrTypeMode3");
-static D2ArmTypeTxt * pTxtArmType = 0; D2_STATIC_GUARD(pTxtArmType, "pTxtArmType");
-static D2CompositTxt * pTxtComposit = 0; D2_STATIC_GUARD(pTxtComposit, "pTxtComposit");
+static D2ArmTypeTxt * sgptArmorTokenStats = 0; D2_STATIC_GUARD(sgptArmorTokenStats, "sgptArmorTokenStats");
+static D2CompositTxt * sgptComponentTokenStats = 0; D2_STATIC_GUARD(sgptComponentTokenStats, "sgptComponentTokenStats");
 
 namespace D2Common::DATATBLS::TokTbls {
 
@@ -138,7 +138,7 @@ void __fastcall AllocTxtComposit(D2PoolManagerStrc * pMemory) {
       {"token", FIELDTYPE_RAW4, 0, 0x20, 0},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    pTxtComposit = (D2CompositTxt*)DataTbls::CompileTxt(pMemory, "composit", composit, nullptr, 0x34);
+    sgptComponentTokenStats = (D2CompositTxt*)DataTbls::CompileTxt(pMemory, "composit", composit, nullptr, 0x34);
 }
 
 // 1.14d mac: 0014b736
@@ -148,7 +148,7 @@ void __fastcall AllocTxtArmtype(D2PoolManagerStrc * pMemory) {
       {"token", FIELDTYPE_RAW4, 0, 0x20, 0},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    pTxtArmType = (D2ArmTypeTxt*)DataTbls::CompileTxt(pMemory, "armtype", armtype, nullptr, 0x34);
+    sgptArmorTokenStats = (D2ArmTypeTxt*)DataTbls::CompileTxt(pMemory, "armtype", armtype, nullptr, 0x34);
 }
 
 // @sourcefile .\DATATBLS\TokTbls.cpp
@@ -169,16 +169,16 @@ void __stdcall FreeTokenTables() {
     }
 
     pTxtObjTypeMode = 0;
-    if (pTxtComposit) {
-      DataTbls::UnloadBin(pTxtComposit);
+    if (sgptComponentTokenStats) {
+      DataTbls::UnloadBin(sgptComponentTokenStats);
     }
 
-    pTxtComposit = 0;
-    if (pTxtArmType) {
-      DataTbls::UnloadBin(pTxtArmType);
+    sgptComponentTokenStats = 0;
+    if (sgptArmorTokenStats) {
+      DataTbls::UnloadBin(sgptArmorTokenStats);
     }
 
-    pTxtArmType = 0;
+    sgptArmorTokenStats = 0;
 }
 
 } // namespace D2Common::DATATBLS::TokTbls
@@ -303,22 +303,22 @@ D2ObjTypeTxt * __stdcall TxtGetObjTypeModeLine(uint32_t nId, int32_t nModeIndex)
 
 // 1.14d mac: 0014badc
 D2CompositTxt * __stdcall TxtCompositGetLine(int32_t nId) {
-    if (!(pTxtComposit + nId)) {
+    if (!(sgptComponentTokenStats + nId)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x147);
       exit(-1);
     }
 
-    return pTxtComposit + nId;
+    return sgptComponentTokenStats + nId;
 }
 
 // 1.14d mac: 0014bb2a
 D2ArmTypeTxt * __stdcall TxtGetArmTypeLine(int32_t nId) {
-    if (!(pTxtArmType + nId)) {
+    if (!(sgptArmorTokenStats + nId)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x150);
       exit(-1);
     }
 
-    return pTxtArmType + nId;
+    return sgptArmorTokenStats + nId;
 }
 
 static int32_t __stdcall sGetTokenIndex(int32_t nRow, int32_t nColumn) {

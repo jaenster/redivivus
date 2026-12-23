@@ -162,14 +162,14 @@ bool TreeTxtRange(uint32_t nTable, const void ** ppBase, uint32_t * pnCount) {
         return true;
     }
     case 6: {
-        const void * pBase = (const void *)(D2Common::DATATBLS::LvlTbls::sgpTxtLvlMaze);
+        const void * pBase = (const void *)(D2Common::DATATBLS::LvlTbls::sgptMazeDefs);
         if (!pBase) return false;
         *ppBase = pBase;
         *pnCount = (uint32_t)(D2Common::DATATBLS::LvlTbls::nTxtLvlMazeSize);
         return true;
     }
     case 7: {
-        const void * pBase = (const void *)(D2Common::DATATBLS::LvlTbls::pTxtLvlWarp);
+        const void * pBase = (const void *)(D2Common::DATATBLS::LvlTbls::sgptWarpDefs);
         if (!pBase) return false;
         *ppBase = pBase;
         *pnCount = (uint32_t)(D2Common::DATATBLS::LvlTbls::nTxtLvlWarpSize);

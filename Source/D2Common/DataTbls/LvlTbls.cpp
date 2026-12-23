@@ -72,12 +72,12 @@ D2SeedStrc gsAutoMapSeed = D2SeedStrc(); D2_GLOBAL_GUARD(gsAutoMapSeed, "D2Commo
 } // namespace D2Common::DATATBLS::LvlTbls
 static D2AutomapRelatedTxt gpaAutoMapRelated[36] = {}; D2_STATIC_GUARD(gpaAutoMapRelated, "gpaAutoMapRelated");
 static eD2LevelId * gpPortalLevelArray = 0; D2_STATIC_GUARD(gpPortalLevelArray, "gpPortalLevelArray");
-static unsigned int nPortalLevelCount = {}; D2_STATIC_GUARD(nPortalLevelCount, "nPortalLevelCount");
+static unsigned int sgnPortalLevels = {}; D2_STATIC_GUARD(sgnPortalLevels, "sgnPortalLevels");
 namespace D2Common::DATATBLS::LvlTbls {
 int nTxtLvlTypesSize = 0; D2_GLOBAL_GUARD(nTxtLvlTypesSize, "D2Common::DATATBLS::LvlTbls::nTxtLvlTypesSize");
-D2LvlWarpTxt * pTxtLvlWarp = 0; D2_GLOBAL_GUARD(pTxtLvlWarp, "D2Common::DATATBLS::LvlTbls::pTxtLvlWarp");
+D2LvlWarpTxt * sgptWarpDefs = 0; D2_GLOBAL_GUARD(sgptWarpDefs, "D2Common::DATATBLS::LvlTbls::sgptWarpDefs");
 int nTxtLvlWarpSize = 0; D2_GLOBAL_GUARD(nTxtLvlWarpSize, "D2Common::DATATBLS::LvlTbls::nTxtLvlWarpSize");
-D2LvlMazeTxt * sgpTxtLvlMaze = 0; D2_GLOBAL_GUARD(sgpTxtLvlMaze, "D2Common::DATATBLS::LvlTbls::sgpTxtLvlMaze");
+D2LvlMazeTxt * sgptMazeDefs = 0; D2_GLOBAL_GUARD(sgptMazeDefs, "D2Common::DATATBLS::LvlTbls::sgptMazeDefs");
 int nTxtLvlMazeSize = 0; D2_GLOBAL_GUARD(nTxtLvlMazeSize, "D2Common::DATATBLS::LvlTbls::nTxtLvlMazeSize");
 D2LvlSubTxt * sgpTxtLvlSub = 0; D2_GLOBAL_GUARD(sgpTxtLvlSub, "D2Common::DATATBLS::LvlTbls::sgpTxtLvlSub");
 int nTxtLvlSubSize = 0; D2_GLOBAL_GUARD(nTxtLvlSubSize, "D2Common::DATATBLS::LvlTbls::nTxtLvlSubSize");
@@ -382,22 +382,22 @@ int32_t __stdcall LevelsGetMonLvlForDifficulty(eD2LevelId eLevel, eD2Difficulty 
 // Scans the LevelDefs table for levels with the Portal flag set, counts them, allocates a server array (gpPortalLevelArray) of that size, and fills it with the level indices. Used at startup to build the list of portal-accessible levels. Halts if write index exceeds the counted portal level count.
 // @sourcefile .\DATATBLS\LvlTbls.cpp
 static void sBuildPortalLevelArray(D2LevelDefsTxt * pTxtLevelDefs) {
-    nPortalLevelCount = 0;
+    sgnPortalLevels = 0;
     for (int i = 0; i < ITEMS::Items::sgptDataTable->nTxtLevelsSize; i++) {
       if (pTxtLevelDefs[i].Portal) {
-        nPortalLevelCount++;
+        sgnPortalLevels++;
       }
     }
 
-    if (nPortalLevelCount) {
-      gpPortalLevelArray = (eD2LevelId*)D2_ALLOC_POOL_AT(nullptr, nPortalLevelCount * sizeof(eD2LevelId), ".\\DATATBLS\\LvlTbls.cpp", 0x16c);
-      memset(gpPortalLevelArray, 0, nPortalLevelCount * sizeof(eD2LevelId));
+    if (sgnPortalLevels) {
+      gpPortalLevelArray = (eD2LevelId*)D2_ALLOC_POOL_AT(nullptr, sgnPortalLevels * sizeof(eD2LevelId), ".\\DATATBLS\\LvlTbls.cpp", 0x16c);
+      memset(gpPortalLevelArray, 0, sgnPortalLevels * sizeof(eD2LevelId));
     }
 
     int nPortalIndex = 0;
     for (int i = 0; i < ITEMS::Items::sgptDataTable->nTxtLevelsSize; i++) {
       if (pTxtLevelDefs[i].Portal) {
-        if (nPortalIndex >= (int)nPortalLevelCount) {
+        if (nPortalIndex >= (int)sgnPortalLevels) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x177);
           exit(-1);
         }
@@ -410,7 +410,7 @@ static void sBuildPortalLevelArray(D2LevelDefsTxt * pTxtLevelDefs) {
 
 // 1.14d mac: 0014518c
 eD2LevelId * __fastcall GetPortalLevelArrayFromPortalFlags(uint32_t * pnPortalLevelCount) {
-    *pnPortalLevelCount = nPortalLevelCount;
+    *pnPortalLevelCount = sgnPortalLevels;
     return gpPortalLevelArray;
 }
 
@@ -515,7 +515,7 @@ static void __fastcall FixPathSlashes(char * szPathPrefix, char * szText) {
     }
 }
 
-// Loads and compiles lvltypes.txt into the global pTxtLvlTypes / nTxtLvlTypesSize table. Builds a D2BinFieldInputStrc schema describing the row layout: 32 "File N" ASCII path fields (0x3b bytes each), plus Act (char) and Expansion (int), terminated by an END field; row stride 0x788. Calls CompileTxt to parse the txt via pMemory pool, then post-processes every row converting forward to back slashes in all 32 file-path strings via FixPathSlashes. Part of D2Common data-table init.
+// Loads and compiles lvltypes.txt into the global sgptDrlgLevelTypeDefs / nTxtLvlTypesSize table. Builds a D2BinFieldInputStrc schema describing the row layout: 32 "File N" ASCII path fields (0x3b bytes each), plus Act (char) and Expansion (int), terminated by an END field; row stride 0x788. Calls CompileTxt to parse the txt via pMemory pool, then post-processes every row converting forward to back slashes in all 32 file-path strings via FixPathSlashes. Part of D2Common data-table init.
 // 1.14d mac: 00145408
 void __fastcall AllocTxtLvltypes(D2PoolManagerStrc * pMemory) {
     int nRowIdx;
@@ -557,8 +557,8 @@ void __fastcall AllocTxtLvltypes(D2PoolManagerStrc * pMemory) {
       {"Expansion", FIELDTYPE_INT, 0, 0x784, 0},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    pTxtLvlTypes = (D2LvlTypesTxt*)DataTbls::CompileTxt(pMemory, "lvltypes", lvltypes, &nTxtLvlTypesSize, 0x788);
-    D2LvlTypesTxt* pCurrentRow = pTxtLvlTypes;
+    sgptDrlgLevelTypeDefs = (D2LvlTypesTxt*)DataTbls::CompileTxt(pMemory, "lvltypes", lvltypes, &nTxtLvlTypesSize, 0x788);
+    D2LvlTypesTxt* pCurrentRow = sgptDrlgLevelTypeDefs;
     for (nRowIdx = 0; nRowIdx < nTxtLvlTypesSize; nRowIdx++) {
       D2LvlTypesTxt* pFileEntry;
       nFileIdx = 0x20;
@@ -575,25 +575,25 @@ void __fastcall AllocTxtLvltypes(D2PoolManagerStrc * pMemory) {
 
 // 1.14d mac: 0014555a
 void __stdcall UnloadLevelTypesTxt() {
-    DataTbls::UnloadBin(pTxtLvlTypes);
+    DataTbls::UnloadBin(sgptDrlgLevelTypeDefs);
 }
 
 D2LvlTypesTxt * __stdcall LvlTypesGetLine(int32_t nLvlTypeId) {
-    if (!pTxtLvlTypes) {
+    if (!sgptDrlgLevelTypeDefs) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x251);
       exit(-1);
     }
 
-    return pTxtLvlTypes + nLvlTypeId;
+    return sgptDrlgLevelTypeDefs + nLvlTypeId;
 }
 
 // 1.14d mac: 001455c8
 BOOL __stdcall LvlTypesCheckIfTypeIsAssignedToAct(int32_t nLvlTypeId, char nAct) {
-    if (!pTxtLvlTypes) {
+    if (!sgptDrlgLevelTypeDefs) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x251);
       exit(-1);
     }
-    D2LvlTypesTxt* pRecord = &pTxtLvlTypes[nLvlTypeId];
+    D2LvlTypesTxt* pRecord = &sgptDrlgLevelTypeDefs[nLvlTypeId];
     if (pRecord && pRecord->Act == (uint8_t)nAct) {
       return 1;
     }
@@ -603,12 +603,12 @@ BOOL __stdcall LvlTypesCheckIfTypeIsAssignedToAct(int32_t nLvlTypeId, char nAct)
 
 // 1.14d mac: 001455f6
 void __stdcall GetLvlTypeFilename(int32_t nLvlType, int32_t nFileIndex, uint8_t * szFilename) {
-    if (!pTxtLvlTypes) {
+    if (!sgptDrlgLevelTypeDefs) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x251);
       exit(-1);
     }
 
-    D2LvlTypesTxt* pLvlTypeTxt = &pTxtLvlTypes[nLvlType];
+    D2LvlTypesTxt* pLvlTypeTxt = &sgptDrlgLevelTypeDefs[nLvlType];
     *szFilename = 0;
     if (pLvlTypeTxt && nFileIndex < 0x20) {
       strcpy((char*)szFilename, pLvlTypeTxt->File[nFileIndex]);
@@ -726,7 +726,7 @@ D2LvlPrestTxt * __fastcall LvlPrestFindLineByLevelId(eD2LevelId eLevel) {
     return nullptr;
 }
 
-// Parses and compiles the lvlwarp.txt data table into the global pTxtLvlWarp array. Defines 12 fields (Id, SelectX/Y, SelectDX/DY, ExitWalkX/Y, OffsetX/Y, LitVersion, Tiles, Direction) with their struct offsets, then calls CompileTxt to allocate and populate the binary record array from the text file.
+// Parses and compiles the lvlwarp.txt data table into the global sgptWarpDefs array. Defines 12 fields (Id, SelectX/Y, SelectDX/DY, ExitWalkX/Y, OffsetX/Y, LitVersion, Tiles, Direction) with their struct offsets, then calls CompileTxt to allocate and populate the binary record array from the text file.
 // 1.14d mac: 00145938
 void __fastcall AllocTxtLvlwarp(D2PoolManagerStrc * pMemory) {
     int nTxtLvlWarpSize_lcl;
@@ -745,26 +745,26 @@ void __fastcall AllocTxtLvlwarp(D2PoolManagerStrc * pMemory) {
       {"Direction", FIELDTYPE_ASCII, 1, 0x2c, 0},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    pTxtLvlWarp = (D2LvlWarpTxt*)DataTbls::CompileTxt(pMemory, "lvlwarp", lvlwarp, &nTxtLvlWarpSize_lcl, 0x30);
+    sgptWarpDefs = (D2LvlWarpTxt*)DataTbls::CompileTxt(pMemory, "lvlwarp", lvlwarp, &nTxtLvlWarpSize_lcl, 0x30);
     nTxtLvlWarpSize = nTxtLvlWarpSize_lcl;
 }
 
 // 1.14d mac: 001459c9
 void __stdcall LvlWarpFree() {
-    DataTbls::UnloadBin(pTxtLvlWarp);
+    DataTbls::UnloadBin(sgptWarpDefs);
 }
 
 D2LvlWarpTxt * __fastcall LvlWarpInit(int32_t nWarpId, uint8_t nDirection) {
     int nWarpIdx;
     uint8_t byDirection;
-    if (!pTxtLvlWarp) {
+    if (!sgptWarpDefs) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x32b);
       exit(-1);
     } else {
       {
         D2LvlWarpTxt* pWarp;
         nWarpIdx = 0;
-        pWarp = pTxtLvlWarp;
+        pWarp = sgptWarpDefs;
         if (nTxtLvlWarpSize > 0) {
           do {
             if (pWarp->Id == nWarpId && (nDirection == 0x62 || (byDirection = (uint8_t)pWarp->Direction , byDirection == 0x62) || byDirection == nDirection)) {
@@ -782,7 +782,7 @@ D2LvlWarpTxt * __fastcall LvlWarpInit(int32_t nWarpId, uint8_t nDirection) {
     }
 }
 
-// Compiles lvlmaze.txt into the global sgpTxtLvlMaze table. Defines 7 integer fields (Level, Rooms, Rooms(N), Rooms(H), SizeX, SizeY, Merge) plus an END sentinel, then calls CompileTxt to parse and store the maze generation parameters for each level.
+// Compiles lvlmaze.txt into the global sgptMazeDefs table. Defines 7 integer fields (Level, Rooms, Rooms(N), Rooms(H), SizeX, SizeY, Merge) plus an END sentinel, then calls CompileTxt to parse and store the maze generation parameters for each level.
 // 1.14d mac: 00145a9d
 void __fastcall AllocTxtLvlmaze(D2PoolManagerStrc * pMemory) {
     D2BinFieldInputStrc lvlmaze[8] = {
@@ -795,23 +795,23 @@ void __fastcall AllocTxtLvlmaze(D2PoolManagerStrc * pMemory) {
       {"Merge", FIELDTYPE_INT, 0, 0x18, 0},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    sgpTxtLvlMaze = (D2LvlMazeTxt*)DataTbls::CompileTxt(pMemory, "lvlmaze", lvlmaze, &nTxtLvlMazeSize, 0x1c);
+    sgptMazeDefs = (D2LvlMazeTxt*)DataTbls::CompileTxt(pMemory, "lvlmaze", lvlmaze, &nTxtLvlMazeSize, 0x1c);
 }
 
 // 1.14d mac: 00145b22
 void __stdcall FreeTxtLvlMaze() {
-    DataTbls::UnloadBin(sgpTxtLvlMaze);
+    DataTbls::UnloadBin(sgptMazeDefs);
 }
 
 D2LvlMazeTxt * __fastcall LvlMazeFindLineByLevelId(int32_t nLevelId) {
-    if (!sgpTxtLvlMaze) {
+    if (!sgptMazeDefs) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x363);
       exit(-1);
     }
 
     for (int i = 0; i < nTxtLvlMazeSize; i++) {
-      if (sgpTxtLvlMaze[i].Level == nLevelId) {
-        return &sgpTxtLvlMaze[i];
+      if (sgptMazeDefs[i].Level == nLevelId) {
+        return &sgptMazeDefs[i];
       }
     }
 
@@ -972,7 +972,7 @@ D2LvlSubTxt * __fastcall LvlSubGetLineFromSubType(int32_t nSubType) {
 // @sourcefile .\DATATBLS\LvlTbls.cpp
 // 1.14d mac: 00145ffc
 void __fastcall LoadLvlTypeTileLibraries(D2PoolManagerStrc * pMemory) {
-    if (!pTxtLvlTypes) {
+    if (!sgptDrlgLevelTypeDefs) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x410);
       exit(-1);
     }
@@ -983,12 +983,12 @@ void __fastcall LoadLvlTypeTileLibraries(D2PoolManagerStrc * pMemory) {
     D2LvlTypeTileLibrariesStrc* pExpLvlTblsRow = gpLvlTypeTileLibraries;
     BOOL bIsExpansion = Fog::D2CheckExpansionGame();
     for (int i = 0; i < nTxtLvlTypesSize; i++) {
-      for (int k = 0; k < (int)_countof(pTxtLvlTypes[i].File); k++) {
-        if (!strcmp(pTxtLvlTypes[i].File[k], "0")) {
+      for (int k = 0; k < (int)_countof(sgptDrlgLevelTypeDefs[i].File); k++) {
+        if (!strcmp(sgptDrlgLevelTypeDefs[i].File[k], "0")) {
           break;
         }
-        if (bIsExpansion || !pTxtLvlTypes[i].Expansion) {
-          D2CMP::DUNGEON::Dungeon::TileProjectAllocSlot((uint8_t*)pExpLvlTblsRow, pTxtLvlTypes[i].File[k]);
+        if (bIsExpansion || !sgptDrlgLevelTypeDefs[i].Expansion) {
+          D2CMP::DUNGEON::Dungeon::TileProjectAllocSlot((uint8_t*)pExpLvlTblsRow, sgptDrlgLevelTypeDefs[i].File[k]);
         }
       }
 
@@ -1827,6 +1827,6 @@ namespace D2Common::DATATBLS::LvlTbls {
 
 // Initialized scalars
 
-D2LvlTypesTxt * pTxtLvlTypes = 0; D2_GLOBAL_GUARD(pTxtLvlTypes, "D2Common::DATATBLS::LvlTbls::pTxtLvlTypes");
+D2LvlTypesTxt * sgptDrlgLevelTypeDefs = 0; D2_GLOBAL_GUARD(sgptDrlgLevelTypeDefs, "D2Common::DATATBLS::LvlTbls::sgptDrlgLevelTypeDefs");
 
 } // namespace D2Common::DATATBLS::LvlTbls

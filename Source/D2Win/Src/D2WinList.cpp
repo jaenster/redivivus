@@ -46,7 +46,7 @@ typedef BOOL (__stdcall *OnPress)(D2ControlMsg * pControlMsg);
 typedef BOOL (__fastcall *Draw)(D2ControlStrc * pControl);
 #endif
 
-DC6 * gpPentSpinCursorDC6 = 0; D2_GLOBAL_GUARD(gpPentSpinCursorDC6, "gpPentSpinCursorDC6");
+DC6 * sghPentagram = 0; D2_GLOBAL_GUARD(sghPentagram, "sghPentagram");
 
 namespace D2Win::Src::D2WinList {
 
@@ -197,22 +197,22 @@ int __fastcall GetItemCount(::D2WinList * pList) {
     return pList->sEntriesControl.nItemCount;
 }
 
-// Loads pentagram spinner cursor for list scrolling. Loads DC6 from DATA\GLOBAL\UI\CURSOR\Pentspin and stores in global gpPentSpinCursorDC6. Errors if already loaded.
+// Loads pentagram spinner cursor for list scrolling. Loads DC6 from DATA\GLOBAL\UI\CURSOR\Pentspin and stores in global sghPentagram. Errors if already loaded.
 void __stdcall LoadPentSpinCursor() {
     char szPentSpinCursorPath[260];
-    if (gpPentSpinCursorDC6) {
+    if (sghPentagram) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x103);
       exit(-1);
     }
 
     wsprintfA(szPentSpinCursorPath, "%s\\UI\\CURSOR\\Pentspin", "DATA\\GLOBAL");
-    gpPentSpinCursorDC6 = D2WinArchive::ImageLoadDC6(szPentSpinCursorPath, 0);
+    sghPentagram = D2WinArchive::ImageLoadDC6(szPentSpinCursorPath, 0);
 }
 
-// Frees pentagram spinner cursor. Releases DC6 at gpPentSpinCursorDC6 and sets to NULL.
+// Frees pentagram spinner cursor. Releases DC6 at sghPentagram and sets to NULL.
 void __stdcall FreePentSpinCursor() {
-    D2WinArchive::ImageFreeImage(gpPentSpinCursorDC6);
-    gpPentSpinCursorDC6 = 0;
+    D2WinArchive::ImageFreeImage(sghPentagram);
+    sghPentagram = 0;
 }
 
 // 1.14d mac: 00049a45 D2Win::Src::D2WinList::Draw
@@ -233,7 +233,7 @@ BOOL __fastcall Draw(::D2WinList * pList) {
 
     D2GfxDataStrc sGfxData;
     memset(&sGfxData, 0, sizeof(sGfxData));
-    sGfxData.pDC6 = gpPentSpinCursorDC6;
+    sGfxData.pDC6 = sghPentagram;
     sGfxData.nDirection = 0;
     sGfxData.nFrameNumber = pList->sEntriesControl.nCursorFrame;
     for (; pEntry && nY < pList->sControl.dwPosY; pEntry = pEntry->pNext) {
