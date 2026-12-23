@@ -33,7 +33,7 @@ At this commit (Ghidra database v2139):
 |The game|`d2.exe`, a drop-in for `Game.exe`: single player works, and a full playthrough has been completed on the Visual C++ 2005 build|
 |Dedicated server|`d2host`, the game server with no window or sound, for Windows, Linux and macOS. It runs in a slim container|
 |Server library|The same server as a library with a C API, so a host program brings its own realm: [docs/server-api.md](docs/server-api.md)|
-|Renderers|The original DirectDraw, Direct3D, Glide and GDI modes on Windows; D2OpenGL (`-opengl`, opt-in on Windows, the default on Linux); a software renderer on SDL3 for macOS and Linux|
+|Renderers|The original DirectDraw, Direct3D, Glide and GDI modes on Windows; D2OpenGL (`-opengl`, opt-in on Windows, the default on Linux); a software renderer on SDL3 for macOS, iOS and Linux|
 |Videos on new systems|Bink and Smacker videos play through FFmpeg where the original video DLLs do not exist (64-bit, macOS, Linux)|
 |Extras|Opt-in rebuilds of the launcher (`Diablo II.exe`), the 1.07 beta telnet console, the video test, the installer, the Battle.net patcher and Blizzard's MPQ tools|
 |Crash reports|A crash writes a report with a stack trace next to the executable: [docs/crash-reports.md](docs/crash-reports.md)|
@@ -47,6 +47,7 @@ There is no mod system in this tree.
 |Windows 32-bit (mingw)|game, server|the reference build; plays|builds from a clean clone|
 |Windows, Visual Studio 2022 / 2026|game, server|for stepping through the source in the debugger|builds x86 and x64 debug|
 |macOS arm64|`Diablo II.app`, server|works|builds, runs the tests|
+|iOS and iPadOS 15+ (arm64)|`Redivivus.app`, unsigned `.ipa`|plays in the simulator with touch controls; not yet run on a device|builds, starts it in the simulator|
 |Linux x86_64 and arm64 (clang)|game, server, server library|works; the server starts in a slim container|builds, runs the tests, packs a tarball|
 |Windows 64-bit (mingw)|game, server|works; passes the engine and map tests under Wine|links the server|
 |Visual C++ 2005 SP1|objects only|the byte-matching measurement, on the [`byte-match`](https://github.com/jaenster/redivivus/tree/byte-match) branch|on `byte-match`|
@@ -71,7 +72,7 @@ Copy `build/d2.exe` next to `Game.exe` in your Diablo II folder and run `d2.exe 
 |[docs/building.md](docs/building.md)|the Windows build, step by step, and running it|
 |[docs/building-msvc.md](docs/building-msvc.md)|Visual Studio|
 |[docs/building-x64.md](docs/building-x64.md)|the 64-bit Windows build and the video DLL replacements|
-|[docs/build-targets.md](docs/build-targets.md)|macOS, Linux, the server and every other target|
+|[docs/build-targets.md](docs/build-targets.md)|macOS, iOS, Linux, the server and every other target|
 |[docs/original-compilers.md](docs/original-compilers.md)|building with the compilers that built the original|
 |[docs/testing.md](docs/testing.md)|the test programs|
 
