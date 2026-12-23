@@ -7915,7 +7915,7 @@ void __fastcall ThinkNpcBarb(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamS
     D2UnitStrc* pTarget = pAiParam->pTarget;
     int nDistToTarget = pAiParam->nDistanceToTarget;
     D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
-    if (pUnit->nNodeTableIndex == D2_UNIT_NODES_NONE) {
+    if (pUnit->nListNo == TARGET_LISTNO_NULL) {
       GAME::Targets::AddNodeToTable(pGame, pUnit, nullptr, D2_UNIT_NODES_GOOD);
     }
     if (pTarget) {
@@ -8127,7 +8127,7 @@ void __fastcall ThinkWussie(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamSt
       if (pNearestPlayer && UnitGetType(pNearestPlayer) == UNIT_PLAYER) {
         if (Quests::QUESTS::CheckNearbyPrisoners(pGame, pNearestPlayer, pUnit)) {
           Quests::QUESTS::A5Q2::OnBarricadeDestroyed(pGame, pNearestPlayer, pUnit);
-          if (pUnit->nNodeTableIndex == D2_UNIT_NODES_NONE) {
+          if (pUnit->nListNo == TARGET_LISTNO_NULL) {
             GAME::Targets::AddNodeToTable(pGame, pUnit, nullptr, D2_UNIT_NODES_GOOD);
             PlanNextAiMove(pGame, pUnit, 25);
             return;

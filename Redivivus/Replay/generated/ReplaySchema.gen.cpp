@@ -362,7 +362,7 @@ const F kFields10[] = {
     {"eUnitFlags", RP_OFF(R10, eUnitFlags), RP_SIZE(R10, eUnitFlags) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"eUnitFlagsEx", RP_OFF(R10, eUnitFlagsEx), RP_SIZE(R10, eUnitFlagsEx) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pUnused0xCC", RP_OFF(R10, pUnused0xCC), RP_SIZE(R10, pUnused0xCC) / 1, 1, {0, 0, 0}, kScalar, Label::Data, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"nNodeTableIndex", RP_OFF(R10, nNodeTableIndex), RP_SIZE(R10, nNodeTableIndex) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"nListNo", RP_OFF(R10, nListNo), RP_SIZE(R10, nListNo) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"dwTickCount", RP_OFF(R10, dwTickCount), RP_SIZE(R10, dwTickCount) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pServerCmd", RP_OFF(R10, pServerCmd), RP_SIZE(R10, pServerCmd) / 1, 1, {0, 0, 0}, kSkip, Label::Client, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pTimerList", RP_OFF(R10, pTimerList), RP_SIZE(R10, pTimerList) / 1, 1, {0, 0, 0}, kPointer, Label::Link, 20, (uint32_t)sizeof(D2TimerStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
@@ -6273,8 +6273,8 @@ void UnitKey(const void * pUnit, uint32_t * pnType, uint32_t * pnGuid) {
 const Schema & GeneratedSchema() {
     static const Schema s = {
         kRecords, 192, kRules, 11, kTxt, 8, 0, 10,
-        0xb46d4d0affb968a2ull, HostTxtRange, UnitKey, Expr, kAssetKinds, 4,
-        0x6c08ca3c3f8ae711ull};
+        0xde646f16175e7523ull, HostTxtRange, UnitKey, Expr, kAssetKinds, 4,
+        0x964ea5f4b106de4cull};
     return s;
 }
 

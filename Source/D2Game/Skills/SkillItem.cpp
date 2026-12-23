@@ -2284,7 +2284,7 @@ BOOL __fastcall ReanimateMonsterCallback(::SGAMEDATA * pGame, uint32_t nUnitEven
     D2Common::DATATBLS::ItemStats::SetState(pRevived, STATE_revive, 1);
     Monsters::InitUmods(pGame, pRevived, 0x15, 0);
     GAME::Event::SetEvent(pGame, pRevived, 7, pGame->dwGameFrame + 0x5dc, 0, 0);
-    GAME::Targets::CreateUnitNode(pGame, pRevived, nullptr, pOwnerUnit->nNodeTableIndex);
+    GAME::Targets::CreateUnitNode(pGame, pRevived, nullptr, pOwnerUnit->nListNo);
     D2Common::PATH::DynamicPath::UpdateCollisionWidth(pRevived);
     if (pMonStats2->byResurrectMode == '\x0e') {
       D2SkillStrc* pSkill;

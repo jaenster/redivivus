@@ -2125,7 +2125,7 @@ D2UnitStrc * __fastcall CreateUnit(eD2UnitType eUnitType, int32_t nClassId, int3
     }
 
     pAllocUnit->eUnitFlags |= UNITFLAG_INITSEEDSET;
-    pAllocUnit->nNodeTableIndex = D2_UNIT_NODES_NONE;
+    pAllocUnit->nListNo = TARGET_LISTNO_NULL;
     uint32_t nUnitGUID;
     if (eUnitType == UNIT_MONSTER && bPlaceInRoom & 2) {
       nUnitGUID = pMonsterData;

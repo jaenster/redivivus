@@ -42,11 +42,11 @@ int32_t __fastcall MonStatsGetBaseIdNoChecks(int32_t nMonsterId) {
 
 int * * __fastcall FindUnitInPartySlot(D2UnitStrc * pUnit, ::SGAMEDATA * pGame) {
     D2UnitNodeStrc* pPartyNode;
-    if (!(pGame && pUnit && (UnitGetType(pUnit) == UNIT_PLAYER || UnitGetType(pUnit) == UNIT_MONSTER) && pUnit->nNodeTableIndex != D2_UNIT_NODES_NONE)) {
+    if (!(pGame && pUnit && (UnitGetType(pUnit) == UNIT_PLAYER || UnitGetType(pUnit) == UNIT_MONSTER) && pUnit->nListNo != TARGET_LISTNO_NULL)) {
       return nullptr;
     }
 
-    for (pPartyNode = pGame->pUnitNodes[pUnit->nNodeTableIndex]; pPartyNode; pPartyNode = pPartyNode->pPrev) {
+    for (pPartyNode = pGame->pUnitNodes[pUnit->nListNo]; pPartyNode; pPartyNode = pPartyNode->pPrev) {
       if (pPartyNode->pUnit == pUnit) {
         return (int**)pPartyNode;
       }

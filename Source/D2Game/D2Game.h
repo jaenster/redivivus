@@ -305,7 +305,7 @@ struct D2DifficultyLevelsTxt {
     /* 0x08 */ int UberCodeOddsNormal;
     /* 0x0C */ int UberCodeOddsGood;
     /* 0x10 */ int MonsterSkillBonus;
-    /* 0x14 */ int MonsterFreezeDivisor;
+    /* 0x14 */ int nMonsterFreezeDivisor;
     /* 0x18 */ int MonsterColdDivisor;
     /* 0x1C */ int AiCurseDivisor;
     /* 0x20 */ int UltraCodeOddsNormal;
@@ -1212,7 +1212,7 @@ struct D2PathTypeArg {
     /* 0x24 */ int nUnitSize; // Unit collision size
     /* 0x28 */ eD2CollisionShapeType nCollisionPattern; // Unit interaction width
     /* 0x2C */ int nCollisionMask; // Collision check pattern
-    /* 0x30 */ struct D2DynamicPathStrc * pDynamicPath; // Owner dynamic path
+    /* 0x30 */ struct D2DynamicPathStrc * ptPath; // Owner dynamic path
 };
 #pragma pack(pop)
 #endif // D2_DEFINED_D2PathTypeArg

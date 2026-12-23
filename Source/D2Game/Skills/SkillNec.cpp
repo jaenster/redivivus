@@ -1174,7 +1174,7 @@ BOOL __fastcall SrvDoFuncRaiseSkeletonFromCorpse(::SGAMEDATA * pGame, D2UnitStrc
               DispatchSummonMastery(pUnit, (int*)pSummon, eSkill, nSkillLvl);
               ApplySummonBuffs(pGame, pUnit, pSummon, eSkill, nSkillLvl, 0);
               ApplySummonResistPassive(pUnit, pSummon);
-              GAME::Targets::CreateUnitNode(pGame, pSummon, nullptr, pUnit->nNodeTableIndex);
+              GAME::Targets::CreateUnitNode(pGame, pSummon, nullptr, pUnit->nListNo);
               return 1;
             }
           }
@@ -1366,7 +1366,7 @@ BOOL __fastcall SrvDoFuncSummonGolem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD
       InitSummon(pGame, pUnit, pSummon, eSkill, nSkillLvl);
       pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\SKILLS\\SkillNec.cpp", 0x6fb);
       GAME::SCmd::SendAllyPartyInfo0x90PartyAutoMapInfo(pClient, pSummon);
-      GAME::Targets::CreateUnitNode(pGame, pSummon, nullptr, pUnit->nNodeTableIndex);
+      GAME::Targets::CreateUnitNode(pGame, pSummon, nullptr, pUnit->nListNo);
       return 1;
     }
 
@@ -1433,7 +1433,7 @@ BOOL __fastcall SrvDoFuncIronGolem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2S
 
     InitSummon(pGame, pUnit, pGolem, eSkill, nSkillLvl);
     GAME::SCmd::SendAllyPartyInfo0x90PartyAutoMapInfo(UNIT::SUnit::UnitGetClient(pUnit, ".\\SKILLS\\SkillNec.cpp", 0x74f), pGolem);
-    GAME::Targets::CreateUnitNode(pGame, pGolem, nullptr, pUnit->nNodeTableIndex);
+    GAME::Targets::CreateUnitNode(pGame, pGolem, nullptr, pUnit->nListNo);
     return 1;
 }
 
@@ -1544,7 +1544,7 @@ BOOL __fastcall SrvDoFuncReviveCorpseCheck(::SGAMEDATA * pGame, D2UnitStrc * pUn
     D2UnitStrc* pOwner = pCaster;
     nTemp = D2Common::Skills::D2GetSkillCalc(pCaster, pSkillsTxt->petmax, eSkill, nSkillLvl);
     PLAYER::PlayerPets::SkillResummonPet(pGame, pOwner, pTarget, (uint32_t)byPetType, nTemp);
-    GAME::Targets::CreateUnitNode(pGame, pTarget, nullptr, pOwner->nNodeTableIndex);
+    GAME::Targets::CreateUnitNode(pGame, pTarget, nullptr, pOwner->nListNo);
     D2Common::PATH::DynamicPath::UpdateCollisionWidth(pTarget);
     return 1;
 }

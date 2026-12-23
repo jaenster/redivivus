@@ -165,7 +165,7 @@ TEST_CASE("ai4 mode: the party slot lookup finds a unit's node and sets and clea
     REQUIRE(pB != nullptr);
     namespace Create = D2Game::Monster::Create;
     // Not on a node table (nNodeTableIndex 0xb): no slot.
-    REQUIRE(pA->nNodeTableIndex == D2_UNIT_NODES_NONE);
+    REQUIRE(pA->nListNo == TARGET_LISTNO_NULL);
     CHECK(Create::FindUnitInPartySlot(pA, pGame) == nullptr);
     CHECK(Create::FindUnitInPartySlot(nullptr, pGame) == nullptr);
     CHECK(Create::FindUnitInPartySlot(pA, nullptr) == nullptr);
@@ -174,7 +174,7 @@ TEST_CASE("ai4 mode: the party slot lookup finds a unit's node and sets and clea
     D2UnitNodeStrc * pHead8 = pGame->pUnitNodes[D2_UNIT_NODES_GOOD];
     D2Game::GAME::Targets::AddNodeToTable(pGame, pA, nullptr, D2_UNIT_NODES_GOOD);
     D2Game::GAME::Targets::AddNodeToTable(pGame, pB, nullptr, D2_UNIT_NODES_GOOD);
-    REQUIRE(pA->nNodeTableIndex == D2_UNIT_NODES_GOOD);
+    REQUIRE(pA->nListNo == D2_UNIT_NODES_GOOD);
     D2UnitNodeStrc * pNodeB = pGame->pUnitNodes[D2_UNIT_NODES_GOOD];
     REQUIRE(pNodeB != nullptr);
     D2UnitNodeStrc * pNodeA = pNodeB->pPrev;

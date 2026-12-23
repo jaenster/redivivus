@@ -2431,7 +2431,7 @@ void __fastcall ResurrectHireling(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2U
     D2Common::Units::ChangeAnimMode(pHireling, 1);
     D2Common::Stats::StatsEx::SetUnitStat(pHireling, UNITSTAT_hitpoints, D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pHireling), 0);
     PLAYER::PlayerPets::PetsResummonPetByUnit(pGame, pPlayer, pHireling);
-    GAME::Targets::CreateUnitNode(pGame, pHireling, nullptr, pPlayer->nNodeTableIndex);
+    GAME::Targets::CreateUnitNode(pGame, pHireling, nullptr, pPlayer->nListNo);
     D2Common::DATATBLS::ItemStats::SetState(pHireling, STATE_freeze, 0);
     D2Common::DATATBLS::ItemStats::SetState(pHireling, STATE_shatter, 0);
     D2Common::DATATBLS::ItemStats::SetState(pHireling, STATE_recycled, 0);

@@ -170,7 +170,7 @@ BOOL __fastcall DrawFloorTileToTexture(D2TileLibraryEntryStrc * pTileLibraryEntr
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x19d);
           exit(-1);
         }
-        D3DFloorCacheNodeStrc* pNode = &gD3DFloorTextureCache.pNodeBuffer[pTileLibraryEntry->nTextureCacheIndex - 1];
+        D3DFloorCacheNodeStrc* pNode = &gD3DFloorTextureCache.tItems[pTileLibraryEntry->nTextureCacheIndex - 1];
         pNode->pTile = pTileLibraryEntry;
         {
           DDSURFACEDESC2 sSurfaceDesc = { sizeof(sSurfaceDesc) };
@@ -195,7 +195,7 @@ BOOL __fastcall DrawFloorTileToTexture(D2TileLibraryEntryStrc * pTileLibraryEntr
         }
         g_pD3DDevice->SetTexture(0, pNode->pTexture);
       } else {
-        D3DFloorCacheNodeStrc* pNode = &gD3DFloorTextureCache.pNodeBuffer[pTileLibraryEntry->nTextureCacheIndex - 1];
+        D3DFloorCacheNodeStrc* pNode = &gD3DFloorTextureCache.tItems[pTileLibraryEntry->nTextureCacheIndex - 1];
         PromoteNodeToMRU(&gD3DFloorTextureCache, pTileLibraryEntry->nTextureCacheIndex);
         g_pD3DDevice->SetTexture(0, pNode->pTexture);
       }

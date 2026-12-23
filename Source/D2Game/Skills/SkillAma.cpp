@@ -935,7 +935,7 @@ BOOL __fastcall SrvDoFuncSummonDecoy(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD
     GAME::Event::SetEvent(pGame, pSummon, 7, pGame->dwGameFrame + nDuration, 0, 0);
     Monsters::InitUmods(pGame, pSummon, 0x15, 0);
     D2Common::Units::SetOverlay(pSummon, 0xab, 0);
-    GAME::Targets::CreateUnitNode(pGame, pSummon, nullptr, pUnit->nNodeTableIndex);
+    GAME::Targets::CreateUnitNode(pGame, pSummon, nullptr, pUnit->nListNo);
     return 1;
 }
 
@@ -984,7 +984,7 @@ BOOL __fastcall SrvDoFuncSummonValkyrie(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     GAME::Event::SetEvent(pGame, pValkyrie, 2, pGame->dwGameFrame + 0x14, 0, 0);
     D2Common::DATATBLS::ItemStats::SetState(pValkyrie, STATE_valkyrie, 1);
     D2Common::Units::StoreOwner(pValkyrie, pUnit);
-    GAME::Targets::CreateUnitNode(pGame, pValkyrie, nullptr, pUnit->nNodeTableIndex);
+    GAME::Targets::CreateUnitNode(pGame, pValkyrie, nullptr, pUnit->nListNo);
     return 1;
 }
 

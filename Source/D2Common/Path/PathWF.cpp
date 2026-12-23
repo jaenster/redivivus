@@ -159,7 +159,7 @@ static BOOL sTryStepWithFallbackDirections(D2PathTypeArg * pPathTypeArg, D2DrlgP
     ROOM* pRoom = pPathTypeArg->pRoom;
     const eD2CollisionShapeType nCollisionPattern = pPathTypeArg->nCollisionPattern;
     const int32_t nCollisionMask = pPathTypeArg->nCollisionMask;
-    if (!(Units::GetTypeInline(pPathTypeArg->pDynamicPath->hUnit) == UNIT_PLAYER || Units::GetTypeInline(pPathTypeArg->pDynamicPath->hUnit) == UNIT_MONSTER)) {
+    if (!(Units::GetTypeInline(pPathTypeArg->ptPath->hUnit) == UNIT_PLAYER || Units::GetTypeInline(pPathTypeArg->ptPath->hUnit) == UNIT_MONSTER)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x122);
       exit(-1);
     }
@@ -478,7 +478,7 @@ int32_t __fastcall SimplifyCollinearWaypoints(D2PathPointStrc tStart, D2PathPoin
 // Pathfinding entry point for units that cannot reach their target directly (path type fallback). Builds a Bresenham waypoint list from the unit's current packed position toward the destination. For each waypoint, checks collision via CheckCollisionBlockPlayerType; on blockage, delegates to FindPathDualScan to find the best reachable point. After traversal, simplifies collinear waypoints via SimplifyCollinearWaypoints and returns the resulting waypoint count. Only valid for PLAYER or MONSTER unit owners; halts otherwise.
 // 1.14d mac: 00182fd8
 int32_t __fastcall FindPathTowardFallback(D2PathTypeArg * pPathTypeArg) {
-    D2DynamicPathStrc* pDynamicPath = pPathTypeArg->pDynamicPath;
+    D2DynamicPathStrc* pDynamicPath = pPathTypeArg->ptPath;
     if (!(Units::GetTypeInline(pDynamicPath->hUnit) == UNIT_PLAYER || Units::GetTypeInline(pDynamicPath->hUnit) == UNIT_MONSTER)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ad);
       exit(-1);

@@ -696,8 +696,8 @@ TEST_CASE("quests: Baal AI with four candidates and monsters in the node tables"
     pDead->eAnimMode.eMonsterMode = 0;  // PLAYERMODE Death
     D2UnitStrc * pWall = f.Spawn(344, -3, 3, 0x5a003);
     if (pWall) {
-        D2Game::GAME::Targets::CreateUnitNode(f.Game(), pWall, nullptr, V(aMore[1]->pUnit->nNodeTableIndex));
-        CHECK(V(pWall->nNodeTableIndex) == V(aMore[1]->pUnit->nNodeTableIndex));
+        D2Game::GAME::Targets::CreateUnitNode(f.Game(), pWall, nullptr, V(aMore[1]->pUnit->nListNo));
+        CHECK(V(pWall->nListNo) == V(aMore[1]->pUnit->nListNo));
         CHECK(MonStats(344)->threat <= 1);
     }
     t = RunThinks(f, s, 0x5a100, 12);
@@ -718,8 +718,8 @@ TEST_CASE("quests: Baal AI with four candidates and monsters in the node tables"
     REQUIRE((pM8 && pM9));
     D2Game::GAME::Targets::AddNodeToTable(f.Game(), pM8, nullptr, D2_UNIT_NODES_GOOD);
     D2Game::GAME::Targets::AddNodeToTable(f.Game(), pM9, nullptr, D2_UNIT_NODES_NEUTRAL);
-    CHECK(V(pM8->nNodeTableIndex) == D2_UNIT_NODES_GOOD);
-    CHECK(V(pM9->nNodeTableIndex) == D2_UNIT_NODES_NEUTRAL);
+    CHECK(V(pM8->nListNo) == D2_UNIT_NODES_GOOD);
+    CHECK(V(pM9->nListNo) == D2_UNIT_NODES_NEUTRAL);
     t = RunThinks(f, s, 0x5b000, 16);
     CHECK(t.nMisfits == 0);
     // only the secondary left: the players far off, the table-9 monster within 5 of Baal, so the

@@ -2031,7 +2031,7 @@ BOOL __fastcall SrvDoFuncSummonShadowClone(::SGAMEDATA * pGame, D2UnitStrc * pUn
       Monsters::InitUmods(pGame, pSummon, 0x15, 0);
     }
 
-    GAME::Targets::CreateUnitNode(pGame, pSummon, nullptr, pUnit->nNodeTableIndex);
+    GAME::Targets::CreateUnitNode(pGame, pSummon, nullptr, pUnit->nListNo);
     return 1;
 }
 
@@ -2199,7 +2199,7 @@ static BOOL __stdcall sApplyConversionToUnit(D2UnitStrc * pUnit, ::SGAMEDATA * p
     GAME::Event::SetEvent(pGame, pUnit, 0xc, nExpireFrame, 0, 0);
     SkillsServer::FreeMonsterMinions(pUnit);
     UNIT::SUnit::SetAlignment(pUnit, '\x02', 1);
-    GAME::Targets::CreateUnitNode(pGame, pUnit, nullptr, pUnit2->nNodeTableIndex);
+    GAME::Targets::CreateUnitNode(pGame, pUnit, nullptr, pUnit2->nListNo);
     pStatList = D2Common::Stats::StatsEx::GetStatsByFlags(pUnit, 8);
     while (pStatList) {
       D2Common::Stats::StatsEx::RemoveAndRecalc(pUnit, pStatList);

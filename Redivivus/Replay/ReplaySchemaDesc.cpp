@@ -40,6 +40,7 @@ const struct {
     {"D2UnitStrc", "eUnitType", "eType"},
     {"D2QuestDataStrc", "fpSequenceFilter", "pSequence"},
     {"D2UnitStrc", "nUnitGUID", "dwId"},
+    {"D2UnitStrc", "nNodeTableIndex", "nListNo"},
     {"D2UnitStrc", "pRoomNext", "ptRoomNext"},
     {"D2ClientStrc", "nAct", "bAct"},
     {"D2DynamicPathStrc", "pOwner", "hUnit"},

@@ -473,7 +473,7 @@ static BOOL sFindAlternateAroundObstacle(D2PathTypeArg * pPathState) {
     -0x1
 }; D2_STATIC_GUARD(gnObstacleAvoidanceXOffsets, "D2Common::PATH::DynamicPath::sFindAlternateAroundObstacle::gnObstacleAvoidanceXOffsets");
 
-    D2DynamicPathStrc* pDynamicPath = pPathState->pDynamicPath;
+    D2DynamicPathStrc* pDynamicPath = pPathState->ptPath;
     if (pDynamicPath->nFlags & 0x40000) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 199);
       exit(-1);
@@ -1649,7 +1649,7 @@ static int32_t sCalcMissilePath(D2DynamicPathStrc * pDynamicPath, D2UnitStrc * p
 // Aims a path at the open side of its target door: two subtiles past the door along the axis it opens on, on the far
 // side from the unit. Returns 2. Halts if the target is not a door.
 static uint8_t AimAtDoorSide(D2PathTypeArg * pPathTypeArg) {
-    D2DynamicPathStrc* pDynamicPath = pPathTypeArg->pDynamicPath;
+    D2DynamicPathStrc* pDynamicPath = pPathTypeArg->ptPath;
     D2UnitStrc* pTargetUnit = pDynamicPath->pTargetUnit;
     D2_STALE_TARGET_READ("AimAtDoorSide", pDynamicPath);
     if (!Units::IsDoor(pTargetUnit)) {
@@ -1678,7 +1678,7 @@ static uint8_t AimAtDoorSide(D2PathTypeArg * pPathTypeArg) {
 
 // Resolves the dynamic-path target position for pPathTypeArg's pTargetUnit. Reads the target's current X/Y (from static path for objects/tiles, dynamic path otherwise) into pDynamicPath->nTargetX/nTargetY. Returns 1 if there is no target unit; 0 if the resolved position is (0,0). For players/monsters applies a missile offset if set. Door objects are aimed at their open side (AimAtDoorSide). Items and other objects return 2.
 static uint8_t sResolveTargetPosition(D2PathTypeArg * pPathTypeArg, int32_t nDistMax) {
-    D2DynamicPathStrc* pDynamicPath = pPathTypeArg->pDynamicPath;
+    D2DynamicPathStrc* pDynamicPath = pPathTypeArg->ptPath;
     D2UnitStrc* pTargetUnit = pDynamicPath->pTargetUnit;
     D2_STALE_TARGET_READ("sResolveTargetPosition", pDynamicPath);
     if (!pTargetUnit) {
@@ -1764,7 +1764,7 @@ uint32_t __stdcall CalcPath(D2DynamicPathStrc * pDynamicPath, D2UnitStrc * pUnit
     D2PathTypeArg sPathTypeArg;
     sPathTypeArg.tStartCoord = tStart;
     if (tStart.nX || tStart.nY) {
-      sPathTypeArg.pDynamicPath = pDynamicPath;
+      sPathTypeArg.ptPath = pDynamicPath;
       sPathTypeArg.nUnitSize = pDynamicPath->nUnitSize;
       sPathTypeArg.nCollisionPattern = pDynamicPath->nCollisionPattern;
       sPathTypeArg.nCollisionMask = pDynamicPath->nMoveTestCollisionMask;

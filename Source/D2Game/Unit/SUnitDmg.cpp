@@ -437,7 +437,7 @@ void __fastcall StatExpireCallbackResumeAI(D2UnitStrc * pUnit, eD2States eState,
     return;
 }
 
-// Server-side application of the Freeze effect to a target (pUnit2) from attacker pUnit for nFreezeFrames frames. Players and bosses/special/uninterruptable/merc monsters fall back to sDamageApplyCold instead of being frozen. For eligible monsters: bails if a monster delay-by-difficulty check passes, divides duration by the difficulty's MonsterFreezeDivisor, and computes an expire game-frame. Creates+attaches a STATE_freeze statlist with expire callback StatExpireCallbackResumeAI (or extends an existing freeze's timeout to the later expiry). Fires game events: event 0xc with the expire frame, an AITHINK timer trigger, and event 2 one frame after expiry to resume AI. Halts via Fog::ErrorManager on a zero freeze divisor or a non-monster reaching the event stage.
+// Server-side application of the Freeze effect to a target (pUnit2) from attacker pUnit for nFreezeFrames frames. Players and bosses/special/uninterruptable/merc monsters fall back to sDamageApplyCold instead of being frozen. For eligible monsters: bails if a monster delay-by-difficulty check passes, divides duration by the difficulty's nMonsterFreezeDivisor, and computes an expire game-frame. Creates+attaches a STATE_freeze statlist with expire callback StatExpireCallbackResumeAI (or extends an existing freeze's timeout to the later expiry). Fires game events: event 0xc with the expire frame, an AITHINK timer trigger, and event 2 one frame after expiry to resume AI. Halts via Fog::ErrorManager on a zero freeze divisor or a non-monster reaching the event stage.
 static void __stdcall sDamageApplyFreeze(D2UnitStrc * pUnit, int32_t nFreezeFrames, D2UnitStrc * pUnit2) {
     if (nFreezeFrames <= 0) {
       return;
@@ -474,7 +474,7 @@ static void __stdcall sDamageApplyFreeze(D2UnitStrc * pUnit, int32_t nFreezeFram
     }
     if (GetTypeInline(pUnit2) == UNIT_MONSTER) {
       const uint8_t nDifficulty = pGame->nDifficulty;
-      const int nFreezeDivisor = D2Common::DATATBLS::DataTbls::GetDifficultyLevels(nDifficulty)->MonsterFreezeDivisor;
+      const int nFreezeDivisor = D2Common::DATATBLS::DataTbls::GetDifficultyLevels(nDifficulty)->nMonsterFreezeDivisor;
       if (!nFreezeDivisor) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x254);
         exit(-1);

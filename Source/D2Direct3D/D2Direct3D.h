@@ -132,7 +132,7 @@ struct D3DFloorCacheStrc {
     /* 0x0C */ struct D3DFloorCacheNodeStrc * pUsedTail;
     /* 0x10 */ struct D3DFloorCacheNodeStrc * pFreeHead;
     /* 0x14 */ struct D3DFloorCacheNodeStrc * pFreeTail;
-    /* 0x18 */ struct D3DFloorCacheNodeStrc * pNodeBuffer;
+    /* 0x18 */ struct D3DFloorCacheNodeStrc * tItems;
 };
 #endif // D2_DEFINED_D3DFloorCacheStrc
 #ifndef D2_DEFINED_D3DSubtileCacheNodeStrc

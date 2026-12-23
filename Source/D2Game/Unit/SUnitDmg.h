@@ -65,7 +65,7 @@ struct D2DifficultyLevelsTxt {
     /* 0x08 */ int UberCodeOddsNormal;
     /* 0x0C */ int UberCodeOddsGood;
     /* 0x10 */ int MonsterSkillBonus;
-    /* 0x14 */ int MonsterFreezeDivisor;
+    /* 0x14 */ int nMonsterFreezeDivisor;
     /* 0x18 */ int MonsterColdDivisor;
     /* 0x1C */ int AiCurseDivisor;
     /* 0x20 */ int UltraCodeOddsNormal;

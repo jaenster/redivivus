@@ -1671,7 +1671,7 @@ static uint8_t * __stdcall sLoadAndCheckCOFFile(char * szCOFFilePath, uint32_t *
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (uint8_t*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x3ec);
       exit(-1);
     } else {
-      if (pArchive[3] != '\x14') {
+      if (pArchive[3] != COF_VERSION) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (uint8_t*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x3f5);
         exit(-1);
       }

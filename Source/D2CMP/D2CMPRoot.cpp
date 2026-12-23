@@ -13,8 +13,8 @@
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
 // Set-bit count of a 32-bit value, as a macro: the partial sum is expanded twice, as 0x604940 shows.
-#define D2CMP_BITCOUNT_PARTIAL(x) ((x) - (((x) >> 1) & 0x77777777) - (((x) >> 2) & 0x33333333) - (((x) >> 3) & 0x11111111))
-#define D2CMP_BITCOUNT(x) (((D2CMP_BITCOUNT_PARTIAL(x) + (D2CMP_BITCOUNT_PARTIAL(x) >> 4)) & 0x0f0f0f0f) % 0xff)
+#define BITCOUNT_PARTIAL(x) ((x) - (((x) >> 1) & 0x77777777) - (((x) >> 2) & 0x33333333) - (((x) >> 3) & 0x11111111))
+#define BITCOUNT(x) (((BITCOUNT_PARTIAL(x) + (BITCOUNT_PARTIAL(x) >> 4)) & 0x0f0f0f0f) % 0xff)
 
 
 namespace D2CMP {
@@ -45,7 +45,7 @@ void __fastcall SpriteCacheLRURemoveCacheEntryCallback(D2LRUCacheNodeStrc * pEnt
 }
 
 uint32_t __stdcall CelCmpAllocCelListKey(uint32_t nFormat, uint32_t dwNumDirections, void * * ppRawData, int32_t bRawData) {
-    if (D2CMP_BITCOUNT(dwNumDirections) != 1) {
+    if (BITCOUNT(dwNumDirections) != 1) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ff);
       exit(-1);
     }

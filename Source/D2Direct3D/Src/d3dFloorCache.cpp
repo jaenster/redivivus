@@ -64,22 +64,22 @@ int __fastcall Init(D3DFloorCacheStrc * pCache, int nBaseMemoryUsed, int nAvaila
     pCache->nMaxNodes = (uint32_t)(nAvailableMemory - nBaseMemoryUsed) / dwTextureSize;
     pCache->nMaxNodes = pCache->nMaxNodes < 0x400 ? pCache->nMaxNodes : 0x400;
     int nSize = pCache->nMaxNodes * sizeof(D3DFloorCacheNodeStrc);
-    pCache->pNodeBuffer = (D3DFloorCacheNodeStrc*)D2_ALLOC_AT(nSize, ".\\Src\\d3dFloorCache.cpp", 0x2d);
-    if (!pCache->pNodeBuffer) {
+    pCache->tItems = (D3DFloorCacheNodeStrc*)D2_ALLOC_AT(nSize, ".\\Src\\d3dFloorCache.cpp", 0x2d);
+    if (!pCache->tItems) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2e);
       exit(-1);
     }
 
-    memset(pCache->pNodeBuffer, 0, nSize);
+    memset(pCache->tItems, 0, nSize);
     for (int nNodeIndex = 0; nNodeIndex <= pCache->nMaxNodes - 1; nNodeIndex++) {
       BOOL bSurfaceCreated;
-      pCurrentNode = &pCache->pNodeBuffer[nNodeIndex];
+      pCurrentNode = &pCache->tItems[nNodeIndex];
       pCurrentNode->nIndex = nNodeIndex;
       if (nNodeIndex < pCache->nMaxNodes - 1) {
-        pCurrentNode->pNext = &pCache->pNodeBuffer[nNodeIndex + 1];
+        pCurrentNode->pNext = &pCache->tItems[nNodeIndex + 1];
       }
       if (nNodeIndex > 0) {
-        pCurrentNode->pPrev = &pCache->pNodeBuffer[nNodeIndex - 1];
+        pCurrentNode->pPrev = &pCache->tItems[nNodeIndex - 1];
       }
 
       bSurfaceCreated = Renderer::CreateSurfaceWithTexture(&pCurrentNode->pSurface, (void**)&pCurrentNode->pTexture, gnD3DTextureCacheBlockSize, gnD3DTextureCacheCount);
@@ -101,8 +101,8 @@ int __fastcall Init(D3DFloorCacheStrc * pCache, int nBaseMemoryUsed, int nAvaila
     pCache->nUsedCount = 0;
     pCache->pUsedHead = 0;
     pCache->pUsedTail = 0;
-    pCache->pFreeHead = pCache->pNodeBuffer;
-    pCache->pFreeTail = pCache->pNodeBuffer + (pCache->nMaxNodes - 1);
+    pCache->pFreeHead = pCache->tItems;
+    pCache->pFreeTail = pCache->tItems + (pCache->nMaxNodes - 1);
     return pCache->nMaxNodes * dwTextureSize + nBaseMemoryUsed;
 }
 
@@ -112,7 +112,7 @@ void __fastcall SetPalette(D3DFloorCacheStrc * pCache, void * pPalette) {
     }
 
     for (int nNodeIndex = 0; nNodeIndex < pCache->nMaxNodes - 1; nNodeIndex++) {
-      D3DFloorCacheNodeStrc* pNode = &pCache->pNodeBuffer[nNodeIndex];
+      D3DFloorCacheNodeStrc* pNode = &pCache->tItems[nNodeIndex];
       if (pNode->pSurface) {
         DWORD nResult = pNode->pSurface->SetPalette((IDirectDrawPalette*)pPalette);
         if (nResult) {
@@ -173,7 +173,7 @@ D3DFloorCacheNodeStrc * __fastcall RemoveNodeByIndex(D3DFloorCacheStrc * pCache,
       return nullptr;
     }
 
-    D3DFloorCacheNodeStrc* pTargetNode = pCache->pNodeBuffer + nIndex;
+    D3DFloorCacheNodeStrc* pTargetNode = pCache->tItems + nIndex;
     if (pTargetNode == pUsedHead) {
       pNextNode = pUsedHead->pNext;
       pCache->pUsedHead = pNextNode;
@@ -331,14 +331,14 @@ void __fastcall Free(D3DFloorCacheStrc * pCache, BOOL bInvalidateAll) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x60);
       exit(-1);
     }
-    if (!pCache->pNodeBuffer) {
+    if (!pCache->tItems) {
       if (pCache->nUsedCount) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 99);
         exit(-1);
       }
     } else {
       for (nNodeIndex = 0; nNodeIndex <= pCache->nMaxNodes - 1; nNodeIndex++) {
-        pCurNode = &pCache->pNodeBuffer[nNodeIndex];
+        pCurNode = &pCache->tItems[nNodeIndex];
         pIface = *(IUnknown**)&pCurNode->pSurface;
         if (pIface) {
           pIface->Release();
@@ -356,9 +356,9 @@ void __fastcall Free(D3DFloorCacheStrc * pCache, BOOL bInvalidateAll) {
           EvictLRU(pCache);
         }
       }
-      if (pCache->pNodeBuffer) {
-        D2_FREE_AT(pCache->pNodeBuffer, ".\\Src\\d3dFloorCache.cpp", 0x83);
-        pCache->pNodeBuffer = 0;
+      if (pCache->tItems) {
+        D2_FREE_AT(pCache->tItems, ".\\Src\\d3dFloorCache.cpp", 0x83);
+        pCache->tItems = 0;
       }
 
       memset(pCache, 0, sizeof(*pCache));

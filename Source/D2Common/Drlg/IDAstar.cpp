@@ -316,7 +316,7 @@ static D2DrlgRoomAStarNodeStrc * __stdcall sAStarExpandNode(int32_t nMaxCost, D2
 
 // Extracts a path from an A* search result by walking parent pointers from the destination node back to the source. Stores the packed coordinates as waypoints (up to 77). Returns the number of waypoints.
 static int32_t sExtractPathFromResult(D2PathTypeArg * nPathCtx, D2DrlgRoomAStarNodeStrc * nCurNode) {
-    D2PathPointStrc* pPathPoints = nPathCtx->pDynamicPath->PathPoints;
+    D2PathPointStrc* pPathPoints = nPathCtx->ptPath->PathPoints;
     D2PathPointStrc aPathPoints[78];
     int nPointCount = 0;
     int nPrevDeltaX = -2;
@@ -365,7 +365,7 @@ int32_t __thiscall FindPathAStar(D2DrlgRoomCoordsStrc * pRoomCoords, D2PathTypeA
     sAStarCtx.bRandomizeDirection = FALSE;
     if (pPathTypeArg->ePathType == 0x10) {
       sAStarCtx.bRandomizeDirection = TRUE;
-      sAStarCtx.pSeed = &pPathTypeArg->pDynamicPath->hUnit->sSeed;
+      sAStarCtx.pSeed = &pPathTypeArg->ptPath->hUnit->sSeed;
     }
 
     // codegen-chosen: the two points copied as points first, then read packed; the copies give VC8 the original's schedule for the context setup

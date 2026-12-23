@@ -1158,7 +1158,7 @@ ProcessCombatQueue:
     GAME::Event::SetEvent(pGame, pTarget, UNITEVENTCALLBACK_REMOVESTATE, nExpireFrame, 0, 0);
     SkillsServer::FreeMonsterMinions(pTarget);
     UNIT::SUnit::SetAlignment(pTarget, '\x02', 1);
-    GAME::Targets::CreateUnitNode(pGame, pTarget, nullptr, pUnit->nNodeTableIndex);
+    GAME::Targets::CreateUnitNode(pGame, pTarget, nullptr, pUnit->nListNo);
     D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, nullptr);
     for (D2StatListExStrc* pTempStatList = D2Common::Stats::StatsEx::GetStatsByFlags(pTarget, 8); pTempStatList; pTempStatList = D2Common::Stats::StatsEx::GetStatsByFlags(pTarget, 8)) {
       D2Common::Stats::StatsEx::RemoveAndRecalc(pTarget, pTempStatList);

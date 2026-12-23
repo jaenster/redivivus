@@ -121,7 +121,7 @@ BOOL __fastcall SrvDoFuncSummonPoisonCreeper(::SGAMEDATA * pGame, D2UnitStrc * p
       return 0;
     }
 
-    GAME::Targets::CreateUnitNode(pGame, pSummon, nullptr, pUnit->nNodeTableIndex);
+    GAME::Targets::CreateUnitNode(pGame, pSummon, nullptr, pUnit->nListNo);
     D2Common::DATATBLS::ItemStats::SetState(pSummon, STATE_vine_beast, 1);
     int32_t nSummonLvl = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[1], eSkill, nSkillLvl);
     if (nSummonLvl < 1) {
@@ -498,7 +498,7 @@ BOOL __fastcall SrvDoFuncSummonDireWolf(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
       return 0;
     }
 
-    GAME::Targets::CreateUnitNode(pGame, pSummon, nullptr, pUnit->nNodeTableIndex);
+    GAME::Targets::CreateUnitNode(pGame, pSummon, nullptr, pUnit->nListNo);
     int32_t nLevel = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[1], eSkill, nSkillLvl);
     if (nLevel < 1) {
       nLevel = 1;
@@ -544,7 +544,7 @@ BOOL __fastcall CreateSummon(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills 
       return 0;
     }
 
-    GAME::Targets::CreateUnitNode(pGame, pSummon, nullptr, pUnit->nNodeTableIndex);
+    GAME::Targets::CreateUnitNode(pGame, pSummon, nullptr, pUnit->nListNo);
     int32_t nLevel = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[1], eSkill, nSkillLvl);
     if (nLevel < 1) {
       nLevel = 1;

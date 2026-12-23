@@ -43,7 +43,7 @@ struct D2PathTypeArg {
     /* 0x24 */ int nUnitSize; // Unit collision size
     /* 0x28 */ eD2CollisionShapeType nCollisionPattern; // Unit interaction width
     /* 0x2C */ int nCollisionMask; // Collision check pattern
-    /* 0x30 */ struct D2DynamicPathStrc * pDynamicPath; // Owner dynamic path
+    /* 0x30 */ struct D2DynamicPathStrc * ptPath; // Owner dynamic path
 };
 #pragma pack(pop)
 

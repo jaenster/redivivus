@@ -88,7 +88,7 @@ void __fastcall LoadBeltsTxt(D2PoolManagerStrc * pMemory) {
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
     sgptBeltInitStats = (D2BeltsTxt*)DataTbls::CompileTxt(pMemory, "belts", belts, &nTxtBeltsSize, 0x108);
-    /* "nSize / NUM_GAME_RESOLUTIONS == NUM_BELT_STATS" */ if (nTxtBeltsSize / 2 == 7) {
+    if (nTxtBeltsSize / NUM_GAME_RESOLUTIONS == NUM_BELT_STATS) {
       return;
     }
 

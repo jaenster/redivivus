@@ -658,12 +658,12 @@ static void __stdcall sDeactivateMonster(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       pInactiveRec->nTypeFlags |= 0x80;
     }
 
-    if (pUnit->nNodeTableIndex < D2_MAX_PLAYERS) {
+    if (pUnit->nListNo < TARGET_LISTNO_MAX_REGULAR) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x56a);
       exit(-1);
     }
 
-    if (pUnit->nNodeTableIndex != D2_UNIT_NODES_NONE) {
+    if (pUnit->nListNo != TARGET_LISTNO_NULL) {
       pInactiveRec->nTypeFlags |= 0x400;
     }
 
@@ -1269,7 +1269,7 @@ static void __stdcall sProcessDeadOrInactiveMonster(::SGAMEDATA * pGame, D2UnitS
         bShouldSave = FALSE;
       }
     }
-    if (pUnit->nNodeTableIndex < D2_MAX_PLAYERS) {
+    if (pUnit->nListNo < TARGET_LISTNO_MAX_REGULAR) {
       if (!bIsDead) {
         bShouldSave = TRUE;
         SUnit::SetAlignment(pUnit, '\0', 1);

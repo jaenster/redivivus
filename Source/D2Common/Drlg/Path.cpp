@@ -1143,7 +1143,7 @@ static BOOL __stdcall sExpandAllNeighbors(D2PathTypeArg * pPathTypeArg, D2DrlgPa
 
 // Extracts a path from the A* grid search result by walking parent pointers. Similar to ExtractPathFromResult but used by the grid-based A* (PathTypeFunc_01). Returns the number of waypoints (max 77).
 static int32_t sExtractPathFromResult2(D2PathTypeArg * pPathTypeArg, D2DrlgPathNodeStrc * pCurNode) {
-    D2PathPointStrc* pPathPoints = pPathTypeArg->pDynamicPath->PathPoints;
+    D2PathPointStrc* pPathPoints = pPathTypeArg->ptPath->PathPoints;
     D2PathPointStrc aPathPoints[78];
     int nPointCount = 0;
     int nPrevDeltaX = -2;
@@ -1174,7 +1174,7 @@ static int32_t sExtractPathFromResult2(D2PathTypeArg * pPathTypeArg, D2DrlgPathN
 // Already has a meaningful description.
 static int32_t sCheckSurroundingCollisions(D2PathTypeArg * pPathTypeArg) {
     eCollisionFlags eCollisionFlag;
-    if (!pPathTypeArg->pDynamicPath->pTargetUnit) {
+    if (!pPathTypeArg->ptPath->pTargetUnit) {
       return 1;
     }
 

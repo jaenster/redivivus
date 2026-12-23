@@ -96,7 +96,7 @@ void __stdcall FreeQuestRecordPool(D2PoolManagerStrc * pMemory, D2BitBufferStrc 
 // Bit numbers from the 1.14d asm 0065c50e-0065c54d (ESI = slot base + 14) and the program's eD2QuestState enum.
 // 1.14d mac: 00184d25
 void __stdcall ReadQuestRecordFromBuffer(D2BitBufferStrc * pBitBuffer, char * szText, int16_t nSize, int32_t bResetQuestFlags) {
-    if (nSize != 0x60) {
+    if (nSize != NUM_QUEST_WORDS * (int)sizeof(WORD)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6e);
       exit(-1);
     }
@@ -118,7 +118,7 @@ void __stdcall ReadQuestRecordFromBuffer(D2BitBufferStrc * pBitBuffer, char * sz
 
 // 1.14d mac: 00184de0
 void __stdcall CopyQuestBitBuffer(D2BitBufferStrc * pBitBuffer, uint8_t * pOutputBuffer, int16_t nLength, uint32_t dwUnused) {
-    /* Input is an array of 96 bytes (=24 uints) */ if (nLength != 0x60) {
+    /* Input is an array of 96 bytes (=24 uints) */ if (nLength != NUM_QUEST_WORDS * (int)sizeof(WORD)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x84);
       exit(-1);
     }

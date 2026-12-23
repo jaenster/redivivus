@@ -171,7 +171,7 @@ struct D2UnitStrc {
     /* 0xC4 */ eD2UnitFlags eUnitFlags; // dwFlags
     /* 0xC8 */ eD2UnitFlagsEx eUnitFlagsEx; // dwFlagEx
     /* 0xCC */ uint8_t * pUnused0xCC; // may be quest related
-    /* 0xD0 */ int nNodeTableIndex; // dwNodeIndex
+    /* 0xD0 */ int nListNo; // dwNodeIndex
     /* 0xD4 */ uint32_t dwTickCount;
     /* 0xD8 */ struct D2ServerCmdStrc * pServerCmd; // dwSrvTickCount(server) / pPacketList(client)
     /* 0xDC */ struct D2TimerStrc * pTimerList; // head of this unit's timer list (D2TimerStrc.pNextTimerOnUnit chain)

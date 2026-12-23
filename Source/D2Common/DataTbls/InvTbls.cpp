@@ -102,7 +102,7 @@ void __fastcall AllocTxtInventory(D2PoolManagerStrc * pMemory) {
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
     sgptInventoryInitStats = (D2InventoryTxt*)DataTbls::CompileTxt(pMemory, "inventory", inventory, &sgnInventoryInitStats, 0xf0);
-    if (sgnInventoryInitStats == 0x20) {
+    if (sgnInventoryInitStats == NUM_INVENTORY_PAGE_STATS * NUM_GAME_RESOLUTIONS) {
       return;
     }
 

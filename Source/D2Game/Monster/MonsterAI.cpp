@@ -652,7 +652,7 @@ void __fastcall MercHireAndReplaceMerc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     pMinion->eUnitFlags |= UNITFLAG_NOXP | UNITFLAG_NOTC | UNITFLAG_ISMERC;
     UNIT::SUnit::SetAlignment(pMinion, '\x02', 0);
     if (!bSkipUnitNodeCreate) {
-      GAME::Targets::CreateUnitNode(pGame, pMinion, nullptr, pUnit->nNodeTableIndex);
+      GAME::Targets::CreateUnitNode(pGame, pMinion, nullptr, pUnit->nListNo);
     }
 
     D2UnitStrc* pExistingMerc = PLAYER::PlayerPets::GetUnitPetByTypeId(pGame, pUnit, PETTYPE_hireable, 1);

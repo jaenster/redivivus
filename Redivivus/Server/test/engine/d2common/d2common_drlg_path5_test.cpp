@@ -62,7 +62,7 @@ D2PathTypeArg PathArg(D2cTestUnit * pOwner, int nX, int nY, int nTargetX, int nT
     t.nUnitSize = COLLISION_UNIT_SIZE_NONE;
     t.nCollisionMask = kBlockBit;
     t.nDistMax = 20;
-    t.pDynamicPath = &pOwner->dyn;
+    t.ptPath = &pOwner->dyn;
     pOwner->dyn.pRoom = t.pRoom;
     pOwner->dyn.nCollisionPattern = COLLISION_PATTERN_NONE;
     pOwner->dyn.nMoveTestCollisionMask = kBlockBit;

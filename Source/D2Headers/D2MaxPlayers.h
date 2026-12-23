@@ -11,11 +11,11 @@
 // The game's unit target lists (SGAMEDATA::pUnitNodes, GAME/Targets.cpp): one list per player slot
 // (the player and what follows it: its summons, its hireling), then two lists without an owner,
 // the good-aligned units (8 in 1.14d) and the neutral ones (9). The monster AI walks the players'
-// lists and goes on into these two. A unit in no list holds D2_UNIT_NODES_NONE (0xB in 1.14d).
+// lists and goes on into these two. A unit in no list holds TARGET_LISTNO_NULL (0xB in 1.14d).
 #define D2_UNIT_NODES_GOOD    (D2_MAX_PLAYERS)
 #define D2_UNIT_NODES_NEUTRAL (D2_MAX_PLAYERS + 1)
 #define D2_UNIT_NODE_LISTS    (D2_MAX_PLAYERS + 2)
-#define D2_UNIT_NODES_NONE    (D2_MAX_PLAYERS + 3)
+#define TARGET_LISTNO_NULL    (D2_MAX_PLAYERS + 3)
 
 // The Forgotten Tower's two lists of players (A1Q5): twelve entries each in 1.14d, more than the
 // eight players of a game; they grow only past twelve.
