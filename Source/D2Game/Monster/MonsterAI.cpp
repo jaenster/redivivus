@@ -504,15 +504,15 @@ using ::D2Common::Units::GetTypeInline;
 
 // nSwitchAiMode arrives in EDX, survives the UnitHasSwitchAiSet call (that callee clobbers only EAX/ECX) and is stored to nAiRelated2.
 // 1.14d mac: 001d930b
-BOOL __fastcall AiSetSwitchAiTargetParams(::UNIT * pUnit, int32_t nSwitchAiMode, uint32_t nTargetGUID) {
-    if (GetTypeInline(pUnit) != UNIT_MONSTER || nSwitchAiMode >= NUM_MONSTERTARGETS) {
+BOOL __fastcall AiSetSwitchAiTargetParams(::UNIT * pUnit, int32_t eTargetCmd, uint32_t nTargetGUID) {
+    if (GetTypeInline(pUnit) != UNIT_MONSTER || eTargetCmd >= NUM_MONSTERTARGETS) {
       return 0;
     }
 
     if (sUnitHasSwitchAiSet(pUnit)) {
       if (GetTypeInline(pUnit) == UNIT_MONSTER && pUnit->uTypeData.ptMonsterInfo) {
         D2UnitDataMonsterStrc* pMonsterData = pUnit->uTypeData.ptMonsterInfo;
-        pMonsterData->nAiRelated2 = nSwitchAiMode;
+        pMonsterData->nAiRelated2 = eTargetCmd;
         pMonsterData->nAiRelated1 = nTargetGUID;
         return 1;
       }

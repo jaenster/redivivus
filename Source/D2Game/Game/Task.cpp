@@ -230,19 +230,19 @@ void __stdcall MoveTasksToSlotAndLinkSlot(D2TaskQueueSlotStrc * pSlot) {
 
     int nRemainingSlots = nSlotMask - gnTaskQueueTailIndex % gnTaskQueueSlotCounter;
     for (D2LinkNodeStrc* pSlotNode = gsTaskQueueListHead.pPrev; pSlotNode != &gsTaskQueueListHead; pSlotNode = pSlotNode->pPrev) {
-      D2TaskQueueSlotStrc* pCurSlot = (D2TaskQueueSlotStrc*)((char*)pSlotNode - offsetof(D2TaskQueueSlotStrc, sSlotLink));
+      D2TaskQueueSlotStrc* pTaskQBalance = (D2TaskQueueSlotStrc*)((char*)pSlotNode - offsetof(D2TaskQueueSlotStrc, sSlotLink));
       nRemainingSlots--;
-      int nStepsRemaining = pCurSlot->nTaskCount - (uint32_t)!((nRemainingSlots >= 0) + nTailCycleCount);
-      EnterCriticalSection(aTaskQueueCriticalSections + pCurSlot->dwTaskQ);
-      D2LinkNodeStrc* pListHead = &pCurSlot->sTaskList;
-      D2LinkNodeStrc* pSortCur = pCurSlot->sTaskList.pNext;
+      int nStepsRemaining = pTaskQBalance->nTaskCount - (uint32_t)!((nRemainingSlots >= 0) + nTailCycleCount);
+      EnterCriticalSection(aTaskQueueCriticalSections + pTaskQBalance->dwTaskQ);
+      D2LinkNodeStrc* pListHead = &pTaskQBalance->sTaskList;
+      D2LinkNodeStrc* pSortCur = pTaskQBalance->sTaskList.pNext;
       D2LinkNodeStrc* pCurTask = pSortCur;
       for (; nStepsRemaining && (nStepsRemaining--, pCurTask != pListHead); pCurTask = pCurTask->pPrev) {}
 
       D2LinkNodeStrc* pReadyTask = pCurTask->pPrev;
       pCurTask->pPrev = pListHead;
       pListHead->pNext = pCurTask;
-      LeaveCriticalSection(aTaskQueueCriticalSections + pCurSlot->dwTaskQ);
+      LeaveCriticalSection(aTaskQueueCriticalSections + pTaskQBalance->dwTaskQ);
       if (pReadyTask != pListHead) {
         D2LinkNodeStrc* pDstHead = &pSlot->sTaskList;
         pSortCur->pPrev = nullptr;

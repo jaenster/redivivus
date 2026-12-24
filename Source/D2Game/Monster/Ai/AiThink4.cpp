@@ -3733,19 +3733,18 @@ bool __fastcall ExecuteAiCommands(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParam
       return true;
     }
 
-    int32_t nDistOrStepCount = GetDistanceToCoords(pUnit, pCmd->nCmdArg[2], pCmd->nCmdArg[3]);
-    if (nDistOrStepCount > 0) {
+    int32_t nCurrentDist = GetDistanceToCoords(pUnit, pCmd->nCmdArg[2], pCmd->nCmdArg[3]);
+    if (nCurrentDist > 0) {
       if (pCmd->nCmdArg[4] > 0) {
         SetPathOverrides(pUnit, 7, 0, '\0');
-        nDistOrStepCount = CommandWalkToCoordsImmediate(pGame, pUnit, pCmd->nCmdArg[2], pCmd->nCmdArg[3]);
-        if (!nDistOrStepCount) {
+        if (!CommandWalkToCoordsImmediate(pGame, pUnit, pCmd->nCmdArg[2], pCmd->nCmdArg[3])) {
           PlanNextAiMove(pGame, pUnit, 0x19);
         }
 
         pCmd->nCmdArg[4]--;
         return true;
       }
-      if (nDistOrStepCount > 1) {
+      if (nCurrentDist > 1) {
         pCmd->nCmdArg[1] = 0;
       }
     }

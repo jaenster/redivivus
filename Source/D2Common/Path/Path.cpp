@@ -1251,16 +1251,16 @@ uint8_t __stdcall GetDistance(D2DynamicPathStrc * pDynamicPath) {
 }
 
 // 1.14d mac: 0018101b
-void __stdcall OverwriteDistanceAndMaxDistance(D2DynamicPathStrc * pDynamicPath, uint8_t nDistance) {
+void __stdcall OverwriteDistanceAndMaxDistance(D2DynamicPathStrc * pDynamicPath, uint8_t bDist) {
     if (!pDynamicPath) {
       return;
     }
-    if (nDistance >= 0x4d) {
-      nDistance = 0x4d;
+    if (bDist >= 0x4d) {
+      bDist = 0x4d;
     }
 
-    pDynamicPath->bDistMax = nDistance;
-    pDynamicPath->nDist = nDistance;
+    pDynamicPath->bDistMax = bDist;
+    pDynamicPath->nDist = bDist;
 }
 
 // 1.14d mac: 0018103d

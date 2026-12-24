@@ -2301,8 +2301,8 @@ void __stdcall ItemUpdateStatsAfterSocketing(UNIT * pUnit, UNIT * pUnit2) {
 }
 
 // 1.14d mac: 0019739d
-void __stdcall RemoveAndRecalc(UNIT * pUnit, D2StatListExStrc * pStatListEx) {
-    DetachAndRecalc(pStatListEx);
+void __stdcall RemoveAndRecalc(UNIT * pUnit, D2StatListExStrc * pListVictim) {
+    DetachAndRecalc(pListVictim);
 }
 
 // 1.14d mac: 0019769c
@@ -2384,33 +2384,33 @@ void __stdcall SetItemStatActive(UNIT * pUnit, UNIT * pItem, int32_t bActive) {
       return;
     }
 
-    D2StatListExStrc* pStatsEx = pItem->pStatsEx;
-    if (!pStatsEx) {
+    D2StatListExStrc* pDyeStats = pItem->pStatsEx;
+    if (!pDyeStats) {
       return;
     }
     if (UnitGetType(pItem) == UNIT_ITEM) {
       EINVBODYLOC eItemBodyLoc;
       eItemBodyLoc = ITEMS::Items::GetBodyLocation(pItem);
       if (eItemBodyLoc == INVBODYLOC_RARM2 || eItemBodyLoc == INVBODYLOC_LARM2) {
-        DetachAndRecalc(pStatsEx);
+        DetachAndRecalc(pDyeStats);
         return;
       }
     }
-    if (pStatsEx->sStatList.pUnitAttached == pUnit) {
+    if (pDyeStats->sStatList.pUnitAttached == pUnit) {
       if (bActive) {
-        if (pStatsEx->sStatList.dwFlags & 0x40000000U) {
+        if (pDyeStats->sStatList.dwFlags & 0x40000000U) {
           ActivateItemStats(pUnit, pItem);
           return;
         }
       } else {
-        if (!(pStatsEx->sStatList.dwFlags & 0x40000000U)) {
+        if (!(pDyeStats->sStatList.dwFlags & 0x40000000U)) {
           DeactivateItemStats(pUnit, pItem);
           return;
         }
       }
     } else {
-      AttachStatListToUnit(pUnit, pStatsEx, bActive);
-      pStatsEx->sStatList.pUnitAttached = pUnit;
+      AttachStatListToUnit(pUnit, pDyeStats, bActive);
+      pDyeStats->sStatList.pUnitAttached = pUnit;
     }
 }
 

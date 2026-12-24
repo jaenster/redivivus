@@ -935,7 +935,7 @@ struct D2GameNpcControlStrc {
     /* 0x00 */ int nNpcCount;
     /* 0x04 */ struct D2GameNpcArrayStrc * pNpc;
     /* 0x08 */ D2SeedStrc sSeed;
-    /* 0x10 */ int nNpcCount2;
+    /* 0x10 */ int TxtCtr;
 };
 #pragma pack(pop)
 #endif // D2_DEFINED_D2GameNpcControlStrc

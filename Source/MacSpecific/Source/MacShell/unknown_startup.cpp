@@ -233,9 +233,9 @@ void MAC_ShowAboutDialog(void) {
 // is never taken.
 Boolean MAC_FilterAboutDialog(DialogRef pDialog, EventRecord* pEvent, DialogItemIndex* pnItemHit) {
     *pnItemHit = 0;
-    ControlRef pControl = NULL;
-    GetDialogItemAsControl(pDialog, 2, &pControl);
-    FLAMINGLOGO_DrawFrame(pControl);
+    ControlRef logoControl = NULL;
+    GetDialogItemAsControl(pDialog, 2, &logoControl);
+    FLAMINGLOGO_DrawFrame(logoControl);
     DirectSound_SetMinVolumeDelay(1000);
     return 0;
 }

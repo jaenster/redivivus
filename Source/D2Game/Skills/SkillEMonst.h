@@ -46,9 +46,9 @@ BOOL __fastcall SrvDoFuncMonsterCreateMinion(::SGAMEDATA * pGame, struct UNIT * 
 // targetable flags, replaces any ACTIVESTATE timer and fires one immediately with
 // (eSkill, nSkillLevel) as the timer args, then re-attaches the AI.
 // eSkill/nSkillLevel: the only caller, Skills_SrvDoFunc_129, passes its eSkill and nSkillLvl.
-void __fastcall AttachToHost(::SGAMEDATA * pGame, struct UNIT * pUnit, struct UNIT * pHostUnit, eD2Skills eSkill, int32_t nSkillLevel);
+void __fastcall AttachToHost(::SGAMEDATA * pGame, struct UNIT * pUnit, struct UNIT * pTower, eD2Skills eSkill, int32_t nSkillLevel);
 // Detaches a parasite monster (MonStats id 0x1EC) from its host (ids 0x1B3 or 0x1B9): clears UNIT_STATE_ATTACHED, nulls owner links on both units, and either kills the parasite if below 10% HP or re-enables its targetable flags, fires ACTIVESTATE timer, and reattaches its AI function.
-void __fastcall DetachFromHost(::SGAMEDATA * pGame, struct UNIT * pUnit, struct UNIT * pHostUnit, int32_t nEventParam, int32_t nSkillLvl);
+void __fastcall DetachFromHost(::SGAMEDATA * pGame, struct UNIT * pUnit, struct UNIT * pTower, int32_t nEventParam, int32_t nSkillLvl);
 // SrvDoFunc 129: parasite attach/detach dispatch. If unit already has an owner, relocates it to target coords and calls DetachFromHost. If no target exists, falls back to SrvDoFunc_098 teleport. Otherwise relocates unit onto the target and calls AttachToHost.
 BOOL __fastcall SrvDoFuncAttachOrDetachFromHost(::SGAMEDATA * pGame, struct UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
 BOOL __fastcall SrvStFuncSelfResurrect(::SGAMEDATA * pGame, struct UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl);

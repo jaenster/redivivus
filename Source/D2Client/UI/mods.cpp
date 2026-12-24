@@ -270,7 +270,7 @@ static void __stdcall sBuildStatListDesc(::UNIT * pUnit, D2StatListExStrc * pSta
     // Static local variables (originally global data)
     static int gnSkillStatListDescCount = 0x8f; D2_STATIC_GUARD(gnSkillStatListDescCount, "D2Client::UI::SkillDesc::sBuildStatListDesc::gnSkillStatListDescCount");
     static eD2UnitStat gnSkillDescLayoutA[572] = {
-    (eD2UnitStat)-1,
+    (eD2UnitStat)STATS_NONE,
     STATS_VITALITY,
     STATS_STRENGTH,
     STATS_STRENGTH,

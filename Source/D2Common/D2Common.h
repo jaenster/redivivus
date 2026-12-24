@@ -1493,8 +1493,8 @@ struct D2GfxInfoStrc {
 #ifndef D2_DEFINED_D2GridScreenCoordinates
 #define D2_DEFINED_D2GridScreenCoordinates
 struct D2GridScreenCoordinates {
-    /* 0x00 */ uint8_t bGridX; // Grid column count (low byte of former nGridX int)
-    /* 0x01 */ uint8_t bGridY; // Grid row count (high byte of former nGridX int)
+    /* 0x00 */ uint8_t bRows; // cells across: the original counts rows from left to right
+    /* 0x01 */ uint8_t bCols; // cells down
     /* 0x02 */ short pad_02; // Padding
     /* 0x04 */ int nPixelLeft; // Grid left pixel edge (screen X)
     /* 0x08 */ int nRight;
@@ -1632,8 +1632,8 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2InventoryBodyStrc {
 struct D2InventoryGridInfoStrc {
     /* 0x00 */ struct UNIT * pFirstItem; // First item in this grid page
     /* 0x04 */ struct UNIT * pLastItem; // Last item in this grid page
-    /* 0x08 */ uint8_t bCols;
-    /* 0x09 */ uint8_t bRows;
+    /* 0x08 */ uint8_t bWidth;
+    /* 0x09 */ uint8_t bHeight;
     /* 0x0A */ short nPad;
     /* 0x0C */ struct UNIT * * pGridCells; // Width*Height flat array of struct UNIT* cells (one per grid square), indexed [bWidth*y + x]
 };
@@ -1661,8 +1661,8 @@ struct D2InventoryGridStrc {
 struct D2InventorySizesStrc {
     operator uint16_t() const { return *reinterpret_cast<const uint16_t*>(this); }
 
-    /* 0x00 */ uint8_t bGridX;
-    /* 0x01 */ uint8_t bGridY;
+    /* 0x00 */ uint8_t bRows;
+    /* 0x01 */ uint8_t bCols;
 };
 #endif // D2_DEFINED_D2InventorySizesStrc
 #ifndef D2_DEFINED_D2InventoryStrc
@@ -4468,7 +4468,7 @@ int32_t __stdcall LevelsGetMonLvlForDifficulty(eD2LevelId eLevel, eD2Difficulty 
 struct D2LevelDefsTxt * __fastcall LevelDefsGetLine(eD2LevelId eLevel);
 BOOL __stdcall LvlTypesCheckIfTypeIsAssignedToAct(int32_t nLvlTypeId, char nAct);
 void __stdcall GetLvlTypeFilename(int32_t nLvlType, int32_t nFileIndex, uint8_t * szFilename);
-int32_t __fastcall GetRandomCellNo(int32_t nLevelType, int32_t nOrientation, int32_t nIndex, int32_t nSubIndex);
+int32_t __fastcall GetRandomCellNo(int32_t eLevelType, int32_t nOrientation, int32_t nIndex, int32_t nSubIndex);
 } // namespace D2Common::DATATBLS::LvlTbls
 namespace D2Common::DATATBLS::MissileTbls {
 __attribute__((noinline)) inline struct D2MissilesTxt * __fastcall GetMissleById(int32_t nMissileId);
@@ -4702,7 +4702,7 @@ BOOL __stdcall CheckGridOccupancy(struct D2InventoryStrc * pInventory, struct UN
 BOOL __stdcall PlaceItemAtCoords(struct D2InventoryStrc * pInventory, struct UNIT * pUnit, int32_t nGridX, int32_t nGridY, int32_t eInvPage, int32_t nUnused, uint8_t bGridIndex);
 void __stdcall CheckDebug(char * szFilename, uint32_t nLine, struct D2InventoryStrc * pInventory, int32_t nX, int32_t nY, eInventoryPage eDebugPage, uint32_t dwUnused, uint8_t nInvPage);
 void __stdcall GetResurrectLevelOverride(struct D2InventoryStrc * pInventory);
-struct UNIT * __stdcall GetUnitAndXAndY(struct D2InventoryStrc * pInventory, int32_t nGridX, int32_t nGridY, int * pnOutX, int * pnOutY, int32_t eInvPage, uint8_t nGridSize);
+struct UNIT * __stdcall GetUnitAndXAndY(struct D2InventoryStrc * pInventory, int32_t nCurrRow, int32_t nCurrCol, int * pnOutX, int * pnOutY, int32_t eInvPage, uint8_t nGridSize);
 BOOL __stdcall GetItemAtBodyLoc(struct D2InventoryStrc * pInventory, struct UNIT * pUnit, int32_t eBodyLoc);
 struct UNIT * __stdcall INVENTORYGetBodyItemByLocation(struct D2InventoryStrc * pInventory, int32_t nGridOffset);
 // @wasnamed NullSub - one name on two different functions.
@@ -5085,7 +5085,7 @@ void __stdcall RestoreVelocityAndPathType(struct D2DynamicPathStrc * pDynamicPat
 int __stdcall GetPathType(struct D2DynamicPathStrc * pDynamicPath);
 void __stdcall SetDistance(struct D2DynamicPathStrc * pDynamicPath, uint8_t nDistance);
 uint8_t __stdcall GetDistance(struct D2DynamicPathStrc * pDynamicPath);
-void __stdcall OverwriteDistanceAndMaxDistance(struct D2DynamicPathStrc * pDynamicPath, uint8_t nDistance);
+void __stdcall OverwriteDistanceAndMaxDistance(struct D2DynamicPathStrc * pDynamicPath, uint8_t bDist);
 uint8_t __stdcall GetMaxDistance(struct D2DynamicPathStrc * pDynamicPath);
 eCollisionFlags __stdcall CheckAndGetCollisionFlag(struct D2DynamicPathStrc * pDynamicPath);
 // Hands back the ADDRESS of the caller's saved init-coordinate array, not a copy of a point:
@@ -5364,7 +5364,7 @@ void __stdcall RecalcAfterRemove(struct UNIT * pUnit);
 void __stdcall UpdateResourceStats(struct UNIT * pUnit);
 // After a gem/rune is socketed into pUnit2 (worn by pUnit), recalculates all op=6/7 dependent stats on pUnit. Iterates pUnit2's full stat list, finds stats with op-dependent cross-references (opStat1/2/3), recalculates their combined values, and writes them back via sSetFullStatValue.
 void __stdcall ItemUpdateStatsAfterSocketing(struct UNIT * pUnit, struct UNIT * pUnit2);
-void __stdcall RemoveAndRecalc(struct UNIT * pUnit, struct D2StatListExStrc * pStatListEx);
+void __stdcall RemoveAndRecalc(struct UNIT * pUnit, struct D2StatListExStrc * pListVictim);
 void __stdcall RemoveFromOwnerAndRecalc(struct UNIT * pOwner, struct UNIT * pUnit);
 void __stdcall SetItemStatActive(struct UNIT * pUnit, struct UNIT * pItem, int32_t bActive);
 } // namespace D2Common::Stats::StatsEx

@@ -941,8 +941,8 @@ static int32_t sDamageAbsorbDamageByPercent(D2DamageContext * pCtx, D2ResistTabl
     return nDamage;
 }
 
-static int32_t __stdcall sDamageApplyElementalDamageWithResist(D2DamageContext * pCtx, int32_t bBypass, D2ResistTableEntry * pEntry) {
-    int* pDmgField = (int*)((intptr_t)&pCtx->pDamage->dwHitFlags + pEntry->nDamageFieldOffset);
+static int32_t __stdcall sDamageApplyElementalDamageWithResist(D2DamageContext * pCtx, int32_t bBypass, D2ResistTableEntry * pctChart) {
+    int* pDmgField = (int*)((intptr_t)&pCtx->pDamage->dwHitFlags + pctChart->nDamageFieldOffset);
     int nDamage = *pDmgField;
     int nPrevDamage = nDamage;
     if (nDamage <= 0) {
@@ -950,13 +950,13 @@ static int32_t __stdcall sDamageApplyElementalDamageWithResist(D2DamageContext *
       return 0;
     }
 
-    int nResist = sDamageCalcResistance(pEntry, pCtx);
+    int nResist = sDamageCalcResistance(pctChart, pCtx);
     if (bBypass) {
       if (nResist > 0) {
         nResist = 0;
       }
     } else {
-      nDamage -= pCtx->anDamageReduction[pEntry->nReductionIndex];
+      nDamage -= pCtx->anDamageReduction[pctChart->nReductionIndex];
     }
     if (nDamage > 0 && nResist) {
       if (nResist >= 100) {
@@ -966,11 +966,11 @@ static int32_t __stdcall sDamageApplyElementalDamageWithResist(D2DamageContext *
       nDamage = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nDamage, 100 - nResist, 100);
     }
 
-    DebugTraceElementalResist(pCtx->pGame, pCtx->pAttacker, pCtx->pDefender, nPrevDamage, nResist, pCtx->anDamageReduction[pEntry->nReductionIndex], nDamage, pEntry->nEventId, (uint32_t)(uint8_t)pEntry->field_28);
+    DebugTraceElementalResist(pCtx->pGame, pCtx->pAttacker, pCtx->pDefender, nPrevDamage, nResist, pCtx->anDamageReduction[pctChart->nReductionIndex], nDamage, pctChart->nEventId, (uint32_t)(uint8_t)pctChart->field_28);
     nPrevDamage = nDamage;
     if (!bBypass) {
-      nDamage = sDamageAbsorbDamageByPercent(pCtx, pEntry, nDamage);
-      DebugTraceElementalAbsorb(pCtx->pGame, pCtx->pAttacker, pCtx->pDefender, nPrevDamage - nDamage, pEntry->nEventId);
+      nDamage = sDamageAbsorbDamageByPercent(pCtx, pctChart, nDamage);
+      DebugTraceElementalAbsorb(pCtx->pGame, pCtx->pAttacker, pCtx->pDefender, nPrevDamage - nDamage, pctChart->nEventId);
     }
 
     *pDmgField = nDamage;
@@ -1093,10 +1093,10 @@ void __fastcall DamageApplyDefensiveReduction(::SGAMEDATA * pGame, ::UNIT * pUni
     {
         /* .nDamageFieldOffset = */ 0x8,
         /* .eResistStat = */ STATS_DAMAGERESIST,
-        /* .eMaxResistStat = */ (eD2UnitStat)-1,
-        /* .ePierceStat = */ (eD2UnitStat)-1,
-        /* .eAbsorbPctStat = */ (eD2UnitStat)-1,
-        /* .eAbsorbFlatStat = */ (eD2UnitStat)-1,
+        /* .eMaxResistStat = */ (eD2UnitStat)STATS_NONE,
+        /* .ePierceStat = */ (eD2UnitStat)STATS_NONE,
+        /* .eAbsorbPctStat = */ (eD2UnitStat)STATS_NONE,
+        /* .eAbsorbFlatStat = */ (eD2UnitStat)STATS_NONE,
         /* .nDisplayIndex = */ 0x1,
         /* .nFlag7 = */ 0x0,
         /* .nEnabled = */ 0x1,
@@ -1146,7 +1146,7 @@ void __fastcall DamageApplyDefensiveReduction(::SGAMEDATA * pGame, ::UNIT * pUni
         /* .nDamageFieldOffset = */ 0x20,
         /* .eResistStat = */ STATS_MAGICRESIST,
         /* .eMaxResistStat = */ STATS_MAXMAGICRESIST,
-        /* .ePierceStat = */ (eD2UnitStat)-1,
+        /* .ePierceStat = */ (eD2UnitStat)STATS_NONE,
         /* .eAbsorbPctStat = */ STATS_ITEM_ABSORBMAGIC_PERCENT,
         /* .eAbsorbFlatStat = */ STATS_ITEM_ABSORBMAGIC,
         /* .nDisplayIndex = */ 0x2,
@@ -1160,8 +1160,8 @@ void __fastcall DamageApplyDefensiveReduction(::SGAMEDATA * pGame, ::UNIT * pUni
         /* .eResistStat = */ STATS_COLDRESIST,
         /* .eMaxResistStat = */ STATS_MAXCOLDRESIST,
         /* .ePierceStat = */ STATS_PASSIVE_COLD_PIERCE,
-        /* .eAbsorbPctStat = */ (eD2UnitStat)-1,
-        /* .eAbsorbFlatStat = */ (eD2UnitStat)-1,
+        /* .eAbsorbPctStat = */ (eD2UnitStat)STATS_NONE,
+        /* .eAbsorbFlatStat = */ (eD2UnitStat)STATS_NONE,
         /* .nDisplayIndex = */ 0x0,
         /* .nFlag7 = */ 0x0,
         /* .nEnabled = */ 0x0,
@@ -1173,8 +1173,8 @@ void __fastcall DamageApplyDefensiveReduction(::SGAMEDATA * pGame, ::UNIT * pUni
         /* .eResistStat = */ STATS_COLDRESIST,
         /* .eMaxResistStat = */ STATS_MAXCOLDRESIST,
         /* .ePierceStat = */ STATS_PASSIVE_COLD_PIERCE,
-        /* .eAbsorbPctStat = */ (eD2UnitStat)-1,
-        /* .eAbsorbFlatStat = */ (eD2UnitStat)-1,
+        /* .eAbsorbPctStat = */ (eD2UnitStat)STATS_NONE,
+        /* .eAbsorbFlatStat = */ (eD2UnitStat)STATS_NONE,
         /* .nDisplayIndex = */ 0x0,
         /* .nFlag7 = */ 0x0,
         /* .nEnabled = */ 0x0,
@@ -1184,10 +1184,10 @@ void __fastcall DamageApplyDefensiveReduction(::SGAMEDATA * pGame, ::UNIT * pUni
     {
         /* .nDamageFieldOffset = */ 0x2c,
         /* .eResistStat = */ STATS_ITEM_POISONLENGTHRESIST,
-        /* .eMaxResistStat = */ (eD2UnitStat)-1,
+        /* .eMaxResistStat = */ (eD2UnitStat)STATS_NONE,
         /* .ePierceStat = */ STATS_PASSIVE_POIS_PIERCE,
-        /* .eAbsorbPctStat = */ (eD2UnitStat)-1,
-        /* .eAbsorbFlatStat = */ (eD2UnitStat)-1,
+        /* .eAbsorbPctStat = */ (eD2UnitStat)STATS_NONE,
+        /* .eAbsorbFlatStat = */ (eD2UnitStat)STATS_NONE,
         /* .nDisplayIndex = */ 0x0,
         /* .nFlag7 = */ 0x0,
         /* .nEnabled = */ 0x0,
@@ -1199,8 +1199,8 @@ void __fastcall DamageApplyDefensiveReduction(::SGAMEDATA * pGame, ::UNIT * pUni
         /* .eResistStat = */ STATS_POISONRESIST,
         /* .eMaxResistStat = */ STATS_MAXPOISONRESIST,
         /* .ePierceStat = */ STATS_PASSIVE_POIS_PIERCE,
-        /* .eAbsorbPctStat = */ (eD2UnitStat)-1,
-        /* .eAbsorbFlatStat = */ (eD2UnitStat)-1,
+        /* .eAbsorbPctStat = */ (eD2UnitStat)STATS_NONE,
+        /* .eAbsorbFlatStat = */ (eD2UnitStat)STATS_NONE,
         /* .nDisplayIndex = */ 0x0,
         /* .nFlag7 = */ 0x0,
         /* .nEnabled = */ 0x1,
@@ -1209,11 +1209,11 @@ void __fastcall DamageApplyDefensiveReduction(::SGAMEDATA * pGame, ::UNIT * pUni
     },
     {
         /* .nDamageFieldOffset = */ 0x38,
-        /* .eResistStat = */ (eD2UnitStat)-1,
-        /* .eMaxResistStat = */ (eD2UnitStat)-1,
-        /* .ePierceStat = */ (eD2UnitStat)-1,
-        /* .eAbsorbPctStat = */ (eD2UnitStat)-1,
-        /* .eAbsorbFlatStat = */ (eD2UnitStat)-1,
+        /* .eResistStat = */ (eD2UnitStat)STATS_NONE,
+        /* .eMaxResistStat = */ (eD2UnitStat)STATS_NONE,
+        /* .ePierceStat = */ (eD2UnitStat)STATS_NONE,
+        /* .eAbsorbPctStat = */ (eD2UnitStat)STATS_NONE,
+        /* .eAbsorbFlatStat = */ (eD2UnitStat)STATS_NONE,
         /* .nDisplayIndex = */ 0x0,
         /* .nFlag7 = */ 0x1,
         /* .nEnabled = */ 0x1,
@@ -1222,11 +1222,11 @@ void __fastcall DamageApplyDefensiveReduction(::SGAMEDATA * pGame, ::UNIT * pUni
     },
     {
         /* .nDamageFieldOffset = */ 0x3c,
-        /* .eResistStat = */ (eD2UnitStat)-1,
-        /* .eMaxResistStat = */ (eD2UnitStat)-1,
-        /* .ePierceStat = */ (eD2UnitStat)-1,
-        /* .eAbsorbPctStat = */ (eD2UnitStat)-1,
-        /* .eAbsorbFlatStat = */ (eD2UnitStat)-1,
+        /* .eResistStat = */ (eD2UnitStat)STATS_NONE,
+        /* .eMaxResistStat = */ (eD2UnitStat)STATS_NONE,
+        /* .ePierceStat = */ (eD2UnitStat)STATS_NONE,
+        /* .eAbsorbPctStat = */ (eD2UnitStat)STATS_NONE,
+        /* .eAbsorbFlatStat = */ (eD2UnitStat)STATS_NONE,
         /* .nDisplayIndex = */ 0x0,
         /* .nFlag7 = */ 0x1,
         /* .nEnabled = */ 0x1,
@@ -1235,11 +1235,11 @@ void __fastcall DamageApplyDefensiveReduction(::SGAMEDATA * pGame, ::UNIT * pUni
     },
     {
         /* .nDamageFieldOffset = */ 0x40,
-        /* .eResistStat = */ (eD2UnitStat)-1,
-        /* .eMaxResistStat = */ (eD2UnitStat)-1,
-        /* .ePierceStat = */ (eD2UnitStat)-1,
-        /* .eAbsorbPctStat = */ (eD2UnitStat)-1,
-        /* .eAbsorbFlatStat = */ (eD2UnitStat)-1,
+        /* .eResistStat = */ (eD2UnitStat)STATS_NONE,
+        /* .eMaxResistStat = */ (eD2UnitStat)STATS_NONE,
+        /* .ePierceStat = */ (eD2UnitStat)STATS_NONE,
+        /* .eAbsorbPctStat = */ (eD2UnitStat)STATS_NONE,
+        /* .eAbsorbFlatStat = */ (eD2UnitStat)STATS_NONE,
         /* .nDisplayIndex = */ 0x0,
         /* .nFlag7 = */ 0x1,
         /* .nEnabled = */ 0x1,

@@ -60,7 +60,7 @@ uint32_t __fastcall NpcStateIs2(struct UNIT * pNpc, struct UNIT * pPlayer);
 void __fastcall FreeAndResetAiSub(::SGAMEDATA * pGame, struct UNIT * pUnit, struct UNIT * pMonster, struct D2MonsterAiStrc * pMonsterAi);
 void __fastcall NPCBeginInteractionFromUnit(::SGAMEDATA * pGame, struct UNIT * pUnit, struct UNIT * pMonster, struct D2MonsterAiStrc * pMonsterAi, uint8_t nQuestActionType);
 // nSwitchAiMode arrives in EDX, survives the UnitHasSwitchAiSet call (that callee clobbers only EAX/ECX) and is stored to nAiRelated2.
-BOOL __fastcall AiSetSwitchAiTargetParams(struct UNIT * pUnit, int32_t nSwitchAiMode, uint32_t nTargetGUID);
+BOOL __fastcall AiSetSwitchAiTargetParams(struct UNIT * pUnit, int32_t eTargetCmd, uint32_t nTargetGUID);
 int32_t __fastcall AiGetSwitchAiParam1(struct UNIT * pUnit);
 uint32_t __fastcall AiGetSwitchAiParam2(struct UNIT * pUnit);
 void __fastcall AiClearSwitchAiTargetParams(struct UNIT * pUnit);

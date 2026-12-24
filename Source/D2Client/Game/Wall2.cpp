@@ -448,12 +448,12 @@ void __fastcall UpdateAmbientMusic(uint32_t nTickCount) {
       gdwAmbientMusicLevelChangeTick = nTickCount;
     }
 
-    int eSongId = 0;
+    int eSongSound = 0;
     D2SoundEnvironTxt* pSoundEnvLine = D2Client::Sound::SoundHdr::GetSoundEnvironLine(D2Client::Sound::SoundHdr::GetSoundEnv());
     if (pSoundEnvLine) {
-      eSongId = pSoundEnvLine->Song;
-      if (eSongId && (eSongId < D2Client::Sound::SoundHdr::GetGlobal0() || eSongId > D2Client::Sound::SoundHdr::GetGlobal1())) {
-        eSongId = 0;
+      eSongSound = pSoundEnvLine->Song;
+      if (eSongSound && (eSongSound < D2Client::Sound::SoundHdr::GetGlobal0() || eSongSound > D2Client::Sound::SoundHdr::GetGlobal1())) {
+        eSongSound = 0;
       }
     }
 
@@ -468,8 +468,8 @@ void __fastcall UpdateAmbientMusic(uint32_t nTickCount) {
     if (nTickCount - gdwAmbientMusicLevelChangeTick >= 0x4b) {
       bChangeSong = TRUE;
     }
-    if (geCutsceneAmbientMusicSoundId != eSongId && bChangeSong) {
-      geCutsceneAmbientMusicSoundId = eSongId;
+    if (geCutsceneAmbientMusicSoundId != eSongSound && bChangeSong) {
+      geCutsceneAmbientMusicSoundId = eSongSound;
       gdwAmbientMusicChangeTime = nTickCount;
     }
     if (!bHasVolume) {

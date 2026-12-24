@@ -284,7 +284,7 @@ D2ChangedStatArrayStrc.pChangedStatIds own_array len=wCount cap=wCapacity # real
 # == D2InventoryGridInfoStrc ==
 D2InventoryGridInfoStrc.pFirstItem unit # first item of grid page
 D2InventoryGridInfoStrc.pLastItem unit # last item of grid page
-D2InventoryGridInfoStrc.pGridCells own_array len=bCols*bRows of unit # UNIT ** cell array (bCols*bRows, Inventory.cpp:421)
+D2InventoryGridInfoStrc.pGridCells own_array len=bWidth*bHeight of unit # UNIT ** cell array (bWidth*bHeight, Inventory.cpp:421)
 
 # == D2InventoryToBeUpdatedStrc ==
 D2InventoryToBeUpdatedStrc.pNext link # list owned through D2InventoryStrc.pUpdates

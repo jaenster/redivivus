@@ -356,7 +356,7 @@ int __stdcall SwapWorkerSlotValue(struct D2QServerStrc * pQServer, int nWorkerIn
 int __stdcall GetConnectedClients(struct D2QServerStrc * pQServer);
 void __stdcall SetPerIpConnectionLimit(struct D2QServerStrc * pQServer, int nPerIpConnectionLimit);
 DWORD __stdcall WaitForEmptyEvent(struct D2QServerStrc * pQServer, DWORD dwTimeoutMs);
-int __stdcall DequeueModePacket(struct D2QServerStrc * pQServer, int nMode, char * pBytes, uint32_t nSize);
+int __stdcall DequeueModePacket(struct D2QServerStrc * pQServer, int nMode, char * pBytes, uint32_t dwBuffSize);
 // Variant of WaitForEmptyEvent 006be4e0 with the same parameter list (D2QServerStrc*, DWORD). It handles pQServer->bUseNtLocalMode by calling
 // QServerNT::PumpIoCompletionQueues(pQServer, dwTimeoutMs) instead of bailing out, and it narrows
 // the result to BOOL - (WaitForSingleObject(hEmptyEvent, dwTimeoutMs) == WAIT_OBJECT_0).

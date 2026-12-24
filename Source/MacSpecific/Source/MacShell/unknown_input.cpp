@@ -103,10 +103,10 @@ static uint8_t s_bEventsEnabled;
 bool g_bMacExiting;
 // 1.14d mac: 00536c37
 // Pressed state of the mouse buttons 0..5 (1 left, 2 right, 3 middle, 4 and 5 the extra ones).
-static uint8_t s_abMouseButtons[6];
+static uint8_t sgButtonIsDown[6];
 // 1.14d mac: 00536c3d
 // Set while the right button is emulated by a command-click.
-bool g_bMacCommandClick;
+bool sgSimulatedRightButtonClick;
 
 // 1.14d mac: 0019b290
 // Lets the handlers below post.
@@ -150,7 +150,7 @@ bool MAC_IsMousePointInGameScreen(Point ptMouse) {
     return false;
 }
 
-static uint8_t MAC_UpdateMouseButton(uint32_t nButton, uint8_t bPressed, uint16_t nModifiers, Point ptMouse);
+static uint8_t MAC_UpdateMouseButton(uint32_t buttonNumber, uint8_t bPressed, uint16_t nModifiers, Point ptMouse);
 
 // 1.14d mac: 0019b33e
 // The Carbon 'mous' handler: the wheel is posted as WM_MOUSEWHEEL, and the buttons from the
@@ -191,39 +191,39 @@ OSStatus MAC_HandleMouseCarbonEvent(EventHandlerCallRef hCallRef, EventRef hEven
 // 1.14d mac: 0019b51a
 // A new pressed state of a mouse button: posted as the matching WM_*BUTTON message when it
 // changed. A command-click on the left button counts as the right one.
-static uint8_t MAC_UpdateMouseButton(uint32_t nButton, uint8_t bPressed, uint16_t nModifiers, Point ptMouse) {
+static uint8_t MAC_UpdateMouseButton(uint32_t buttonNumber, uint8_t bPressed, uint16_t nModifiers, Point ptMouse) {
     uint32_t nMessage;
     uint32_t nWParamHigh;
     bool bCanPost;
     uint8_t bRightHeld;
-    if (nButton > 5 || s_abMouseButtons[nButton] == bPressed) {
+    if (buttonNumber > 5 || sgButtonIsDown[buttonNumber] == bPressed) {
         return 0;
     }
-    s_abMouseButtons[nButton] = bPressed;
-    if (nButton == 1) {
+    sgButtonIsDown[buttonNumber] = bPressed;
+    if (buttonNumber == 1) {
         if (!bPressed) {
-            if (g_bMacCommandClick == 1) {
-                bRightHeld = s_abMouseButtons[2];
-                g_bMacCommandClick = 0;
+            if (sgSimulatedRightButtonClick == 1) {
+                bRightHeld = sgButtonIsDown[2];
+                sgSimulatedRightButtonClick = 0;
                 goto emulate;
             }
         } else if (nModifiers & 0x100) {
-            bRightHeld = s_abMouseButtons[2];
-            g_bMacCommandClick = 1;
+            bRightHeld = sgButtonIsDown[2];
+            sgSimulatedRightButtonClick = 1;
         emulate:
             bCanPost = bRightHeld == 0;
-            nButton = 2;
+            buttonNumber = 2;
             goto dispatch;
         }
         nMessage = 0x201 + (bPressed == 0);
         nWParamHigh = 0;
     } else {
-        bCanPost = !((nButton == 2) & g_bMacCommandClick);
+        bCanPost = !((buttonNumber == 2) & sgSimulatedRightButtonClick);
     dispatch:
         if (!bCanPost) {
             return 0;
         }
-        switch (nButton) {
+        switch (buttonNumber) {
         case 1:
             nMessage = 0x201 + (bPressed == 0);
             nWParamHigh = 0;
@@ -345,11 +345,11 @@ static uint8_t MAC_PostMouseMessage(uint32_t nMessage, uint32_t nWParamHigh, uin
         uint32_t nWParam;
         uint32_t nLParam;
         if (bInWindow) {
-            nWParam = (s_abMouseButtons[1] != 0) | (nWParamHigh << 16);
-            if (s_abMouseButtons[2]) nWParam += 2;
-            if (s_abMouseButtons[3]) nWParam |= 0x10;
-            if (s_abMouseButtons[4]) nWParam |= 0x20;
-            if (s_abMouseButtons[5]) nWParam |= 0x40;
+            nWParam = (sgButtonIsDown[1] != 0) | (nWParamHigh << 16);
+            if (sgButtonIsDown[2]) nWParam += 2;
+            if (sgButtonIsDown[3]) nWParam |= 0x10;
+            if (sgButtonIsDown[4]) nWParam |= 0x20;
+            if (sgButtonIsDown[5]) nWParam |= 0x40;
             if (nModifiers & 0x200) nWParam |= 4;
             if (!s_bEventsEnabled) {
                 return 0;
@@ -405,7 +405,7 @@ uint8_t MAC_HandleOtherEvent(EventRecord* pEvent) {
 bool MAC_OnApplicationDeactivate(EventRecord* pEvent) {
     Point ptZero = {0, 0};
     for (uint32_t nButton = 1; nButton != 6; nButton++) {
-        if (s_abMouseButtons[nButton]) {
+        if (sgButtonIsDown[nButton]) {
             MAC_UpdateMouseButton(nButton, false, 0, ptZero);
         }
     }

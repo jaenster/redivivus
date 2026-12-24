@@ -89,7 +89,7 @@ extern BOOL gbUniCutsceneQuit;                   // 1055e5cc, ends the Bink loop
 extern BOOL gbUniSurfaceReleased;                // 1055e5d0, set while EndCutScene has the surface down
 extern D2MacDisplayModeStrc gaUniDisplayModes[2]; // 1055e5d4
 extern CTabHandle ghUniColorTable;               // 1055e5f4, the 256-entry palette, built by UniInit
-extern GDHandle ghUniDevice;                     // 1055e5f8, SetOption 0
+extern GDHandle gGameDevice;                     // 1055e5f8, SetOption 0
 extern BOOL gbUniInScene;                        // 1055e5fc, SetOption 10
 extern BYTE * gapUniPaletteTables[72];           // 1055e60c, copied in by SetPaletteTable
 extern BOOL gbUniAppActive;                      // 104422a8, the resume flag of the last osEvt

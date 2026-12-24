@@ -738,8 +738,8 @@ BOOL __fastcall PlayerCheckNearDiablo(::SGAMEDATA * pGame, ::UNIT * pUnit, void 
       return 0;
     }
 
-    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
-    if (!pRoom) {
+    ROOM* pRoomPlayer = D2Common::Units::UnitGetRoom(pUnit);
+    if (!pRoomPlayer) {
       return 0;
     }
 
@@ -750,11 +750,11 @@ BOOL __fastcall PlayerCheckNearDiablo(::SGAMEDATA * pGame, ::UNIT * pUnit, void 
 
     D2QuestDataA4Q2Strc* pA4Q2Data = pQuestData->pQuestSpecificData.pA4Q2;
     int bIsNearDiablo = 0;
-    if (pRoom == (ROOM*)pA4Q2Data->pDiabloRoom) {
+    if (pRoomPlayer == (ROOM*)pA4Q2Data->pDiabloRoom) {
       bIsNearDiablo = 1;
     } else {
       uint32_t i;
-      D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nAdjacentRoomCount);
+      D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoomPlayer, &ppAdjacentRooms, (int*)&nAdjacentRoomCount);
       for (i = 0; i < nAdjacentRoomCount; i++) {
         if (ppAdjacentRooms[i] == (ROOM*)pA4Q2Data->pDiabloRoom) {
           bIsNearDiablo = 1;

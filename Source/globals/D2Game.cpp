@@ -278,32 +278,32 @@ namespace D2Game::Objects::ObjectsMode {
 D2ShrinesTableEntryStrc sgcptShrineChart[24] = {
     {
         /* .fpShrineHandler = */ nullptr,
-        /* .eStat = */ (eD2UnitStat)-1,
+        /* .eStat = */ (eD2UnitStat)STATS_NONE,
         /* .nState = */ UNIT_STATE_NONE
     },
     {
         /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesRefillFunc,
-        /* .eStat = */ (eD2UnitStat)-1,
+        /* .eStat = */ (eD2UnitStat)STATS_NONE,
         /* .nState = */ UNIT_STATE_NONE
     },
     {
         /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesHealthBoostFunc,
-        /* .eStat = */ (eD2UnitStat)-1,
+        /* .eStat = */ (eD2UnitStat)STATS_NONE,
         /* .nState = */ UNIT_STATE_NONE
     },
     {
         /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesManaBoostFunc,
-        /* .eStat = */ (eD2UnitStat)-1,
+        /* .eStat = */ (eD2UnitStat)STATS_NONE,
         /* .nState = */ UNIT_STATE_NONE
     },
     {
         /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesHealthExchangeFunc,
-        /* .eStat = */ (eD2UnitStat)-1,
+        /* .eStat = */ (eD2UnitStat)STATS_NONE,
         /* .nState = */ UNIT_STATE_NONE
     },
     {
         /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesManaExchangeFunc,
-        /* .eStat = */ (eD2UnitStat)-1,
+        /* .eStat = */ (eD2UnitStat)STATS_NONE,
         /* .nState = */ UNIT_STATE_NONE
     },
     {
@@ -313,7 +313,7 @@ D2ShrinesTableEntryStrc sgcptShrineChart[24] = {
     },
     {
         /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesCombatBoostFunc,
-        /* .eStat = */ (eD2UnitStat)-1,
+        /* .eStat = */ (eD2UnitStat)STATS_NONE,
         /* .nState = */ UNIT_STATE_SHRINE_COMBAT
     },
     {
@@ -358,42 +358,42 @@ D2ShrinesTableEntryStrc sgcptShrineChart[24] = {
     },
     {
         /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesShrineOfEnirhsFunc,
-        /* .eStat = */ (eD2UnitStat)-1,
+        /* .eStat = */ (eD2UnitStat)STATS_NONE,
         /* .nState = */ UNIT_STATE_NONE
     },
     {
         /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesPortalShrineFunc,
-        /* .eStat = */ (eD2UnitStat)-1,
+        /* .eStat = */ (eD2UnitStat)STATS_NONE,
         /* .nState = */ UNIT_STATE_NONE
     },
     {
         /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesGemShrineFunc,
-        /* .eStat = */ (eD2UnitStat)-1,
+        /* .eStat = */ (eD2UnitStat)STATS_NONE,
         /* .nState = */ UNIT_STATE_NONE
     },
     {
         /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesStormShrineFunc,
-        /* .eStat = */ (eD2UnitStat)-1,
+        /* .eStat = */ (eD2UnitStat)STATS_NONE,
         /* .nState = */ UNIT_STATE_NONE
     },
     {
         /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesWarpingShrineFunc,
-        /* .eStat = */ (eD2UnitStat)-1,
+        /* .eStat = */ (eD2UnitStat)STATS_NONE,
         /* .nState = */ UNIT_STATE_NONE
     },
     {
         /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesExplodingShrineFunc,
-        /* .eStat = */ (eD2UnitStat)-1,
+        /* .eStat = */ (eD2UnitStat)STATS_NONE,
         /* .nState = */ UNIT_STATE_NONE
     },
     {
         /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesPoisonShrineFunc,
-        /* .eStat = */ (eD2UnitStat)-1,
+        /* .eStat = */ (eD2UnitStat)STATS_NONE,
         /* .nState = */ UNIT_STATE_NONE
     },
     {
         /* .fpShrineHandler = */ nullptr,
-        /* .eStat = */ (eD2UnitStat)-1,
+        /* .eStat = */ (eD2UnitStat)STATS_NONE,
         /* .nState = */ UNIT_STATE_NONE
     }
 }; D2_GLOBAL_GUARD(sgcptShrineChart, "D2Game::Objects::ObjectsMode::sgcptShrineChart");

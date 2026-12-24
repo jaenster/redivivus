@@ -1532,34 +1532,34 @@ static BOOL __stdcall sMonmodeRequestNeutral(::SGAMEDATA * pGame, eD2MonsterAnim
 // 1.14d mac: 001db128
 void __fastcall MonmodeEventModeUpdate(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nUnused, int32_t nUnused2) {
     int nCurrentAnimMode = !pUnit ? 0 : UnitGetMode(pUnit);
-    D2MonModeTableRowStrc* pDropHandler = MonmodeGetModeTableRow(pUnit, nCurrentAnimMode);
-    if (!pDropHandler) {
+    D2MonModeTableRowStrc* cptModeEntry = MonmodeGetModeTableRow(pUnit, nCurrentAnimMode);
+    if (!cptModeEntry) {
       sMonmodeRequestNeutral(pGame, nCurrentAnimMode, pUnit);
       return;
     }
-    if (!pDropHandler->pfnDo) {
+    if (!cptModeEntry->pfnDo) {
       sMonmodeRequestNeutral(pGame, nCurrentAnimMode, pUnit);
       return;
     }
 
-    pDropHandler->pfnDo(pGame, pUnit);
+    cptModeEntry->pfnDo(pGame, pUnit);
     return;
 }
 
 // 1.14d mac: 001db1da
 void __fastcall MonmodeEventEndAnimation(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nUnused, int32_t nUnused2) {
     eD2MonsterAnimMode eUnitAnimMode = !pUnit ? MMODE_DEATH : UnitGetMode(pUnit);
-    D2MonModeTableRowStrc* pDropHandler = MonmodeGetModeTableRow(pUnit, eUnitAnimMode);
-    if (!pDropHandler) {
+    D2MonModeTableRowStrc* cptModeEntry = MonmodeGetModeTableRow(pUnit, eUnitAnimMode);
+    if (!cptModeEntry) {
       sMonmodeRequestNeutral(pGame, eUnitAnimMode, pUnit);
       return;
     }
-    if (!pDropHandler->pfnEnd) {
+    if (!cptModeEntry->pfnEnd) {
       sMonmodeRequestNeutral(pGame, eUnitAnimMode, pUnit);
       return;
     }
 
-    pDropHandler->pfnEnd(pGame, pUnit);
+    cptModeEntry->pfnEnd(pGame, pUnit);
     return;
 }
 
@@ -1608,18 +1608,18 @@ int32_t __stdcall ExecuteLifecycleTransition(::SGAMEDATA * pGame, D2ModeChangeSt
       Monsters::DispatchUModModeStart(pGame, pUnit);
     }
 
-    D2MonModeTableRowStrc* pHandler = MonmodeGetModeTableRow(pUnit, eTargetMode);
-    if (!pHandler) {
+    D2MonModeTableRowStrc* cptModeEntry = MonmodeGetModeTableRow(pUnit, eTargetMode);
+    if (!cptModeEntry) {
       sMonmodeRequestNeutral(pGame, eTargetMode, pUnit);
       return 0;
     }
 
-    if (!pHandler->pfnStart) {
+    if (!cptModeEntry->pfnStart) {
       sMonmodeRequestNeutral(pGame, eTargetMode, pUnit);
       return 0;
     }
 
-    const BOOL bStarted = pHandler->pfnStart(pGame, pMonsterKill);
+    const BOOL bStarted = cptModeEntry->pfnStart(pGame, pMonsterKill);
     if (!bStarted) {
       D2Common::Units::SetCurrentSkill(pUnit, nullptr);
       if (eTargetMode != MMODE_DEATH && eTargetMode != MMODE_DEAD && UnitIsDead(pUnit)) {

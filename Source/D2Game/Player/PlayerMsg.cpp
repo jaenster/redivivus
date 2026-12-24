@@ -1049,7 +1049,7 @@ BOOL __fastcall SendLifeManaStaminaLocationUpdate(::UNIT * pUnit, ::UNIT * pUnit
 // 1.14d mac: 001ff602
 void __fastcall SendInitUpdateAttributes(::UNIT * pUnit, SCLIENT * pClient) {
     // Static local variables (originally global data)
-    static eD2UnitStat geInitAttrStatFirst[6] = { STATS_VELOCITYPERCENT, STATS_ATTACKRATE, STATS_LEVEL, STATS_STRENGTH, STATS_DEXTERITY, (eD2UnitStat)-1 }; D2_STATIC_GUARD(geInitAttrStatFirst, "D2Game::PLAYER::PlayerMsg::SendInitUpdateAttributes::geInitAttrStatFirst");
+    static eD2UnitStat geInitAttrStatFirst[6] = { STATS_VELOCITYPERCENT, STATS_ATTACKRATE, STATS_LEVEL, STATS_STRENGTH, STATS_DEXTERITY, (eD2UnitStat)STATS_NONE }; D2_STATIC_GUARD(geInitAttrStatFirst, "D2Game::PLAYER::PlayerMsg::SendInitUpdateAttributes::geInitAttrStatFirst");
 
     ::UNIT* pClientUnit = GAME::Clients::ClientGetControlUnit(pClient, 0);
     if (pClientUnit == pUnit) {

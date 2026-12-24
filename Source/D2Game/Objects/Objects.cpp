@@ -662,7 +662,7 @@ void __fastcall InitObject(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nUnitGUI
 static int32_t __stdcall sSelectRandomShrineType(::SGAMEDATA * pGame, uint32_t nLevelId, uint8_t bClass, ROOM * pRoom) {
     D2ShrinesTxt* pShrineLine;
     uint32_t nRandIdx;
-    int nShrineId;
+    int eShrineType;
     if (!bClass || bClass > 4) {
       bClass = 2;
     }
@@ -675,15 +675,15 @@ static int32_t __stdcall sSelectRandomShrineType(::SGAMEDATA * pGame, uint32_t n
         nRandIdx = pShrinePop->NumShrineSubTypes[bClass];
         pObjSeed = ObjectsRgn::GetObjectControlSeed(pGame, pRoom);
         nRandIdx = D2_SeedRollLimited(pObjSeed, nRandIdx);
-        nShrineId = ((int*)pShrinePop->aShrinesRng[bClass])[nRandIdx];
-        if (!nShrineId) {
-          nShrineId = 1;
+        eShrineType = ((int*)pShrinePop->aShrinesRng[bClass])[nRandIdx];
+        if (!eShrineType) {
+          eShrineType = 1;
         }
 
-        pShrineLine = D2Common::DATATBLS::ObjectTbls::ShrinesGetLine(nShrineId);
+        pShrineLine = D2Common::DATATBLS::ObjectTbls::ShrinesGetLine(eShrineType);
       } while (nLevelId < pShrineLine->dwLevelMin && (nMaxRetries-- , nMaxRetries > 0));
 
-      return nShrineId;
+      return eShrineType;
     }
 
     Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2cc);
@@ -1882,19 +1882,19 @@ int32_t __fastcall PopulateGridItems(::SGAMEDATA * pGame, ROOM * pRoom, D2DrlgRo
 
 // Populates a room region with armor/weapon rack objects of the given nRackType. Uses the game's control seed to pick a rack variant (even/odd), looks up the Objects.txt entry for size, then sweeps the DRLG coordinate space (horizontally for even variant, vertically for odd) calling sRoomCheckSpawnCollision and CreateUnit at each valid grid position. Aborts with a fatal error if pRoom is null at spawn time.
 // 1.14d mac: 001ecc6f
-static void __stdcall sSpawnArmorStandOrWeaponRack(::SGAMEDATA * pGame, ROOM * pRoom, D2DrlgRoomCoordsStrc * pDrlgCoords, int32_t nRackType) {
+static void __stdcall sSpawnArmorStandOrWeaponRack(::SGAMEDATA * pGame, ROOM * pRoom, D2DrlgRoomCoordsStrc * pDrlgCoords, int32_t MirrorOffset) {
     // Static local variables (originally global data)
     static int RackType[4] = { 0x68, 0x69, 0x6a, 0x6b }; D2_STATIC_GUARD(RackType, "D2Game::Objects::sSpawnArmorStandOrWeaponRack::RackType");
-    static int RackTypeCount = 0x2; D2_STATIC_GUARD(RackTypeCount, "D2Game::Objects::sSpawnArmorStandOrWeaponRack::RackTypeCount");
+    static int sgNumMirrorObjectSets = 0x2; D2_STATIC_GUARD(sgNumMirrorObjectSets, "D2Game::Objects::sSpawnArmorStandOrWeaponRack::sgNumMirrorObjectSets");
 
     D2CoordStrc sSpawnCoord;
-    if (nRackType >= RackTypeCount) {
+    if (MirrorOffset >= sgNumMirrorObjectSets) {
       return;
     }
 
     D2SeedStrc* pCtrlSeed = ObjectsRgn::GetObjectControlSeed(pGame, pRoom);
     int bVertical = D2_SeedRoll(pCtrlSeed) & 1;
-    int nRackIndex = nRackType * 2;
+    int nRackIndex = MirrorOffset * 2;
     int nIndex = bVertical + nRackIndex;
     D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(RackType[nIndex]);
     uint32_t nXEnd = pDrlgCoords->nSizeGameX - pObjectsTxt->SizeX + pDrlgCoords->nBackCornerGameX;

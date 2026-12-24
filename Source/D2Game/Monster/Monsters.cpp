@@ -230,7 +230,7 @@ fpUmodInit sgpfnUniqueModInit[43] = {
     nullptr
 }; D2_GLOBAL_GUARD(sgpfnUniqueModInit, "D2Game::Monsters::Umod::sgpfnUniqueModInit");
 } // namespace D2Game::Monsters::Umod
-static D2MonsterUModHandlerRowStrc g_MonsterUModHandlerTable[43] = {
+static D2MonsterUModHandlerRowStrc spfnUniqueModMode[43] = {
     {
         /* .pfnModeStart = */ nullptr,
         /* .pfnModeChange = */ nullptr,
@@ -575,7 +575,7 @@ static D2MonsterUModHandlerRowStrc g_MonsterUModHandlerTable[43] = {
         /* .pfnDamaged = */ nullptr,
         /* .pfnMissile = */ nullptr
     }
-}; D2_STATIC_GUARD(g_MonsterUModHandlerTable, "g_MonsterUModHandlerTable");
+}; D2_STATIC_GUARD(spfnUniqueModMode, "spfnUniqueModMode");
 
 namespace D2Game::Monsters {
 
@@ -2006,12 +2006,12 @@ namespace D2Game::Monsters {
 enum : int { MODE_MISSILEFIRE = 5 };
 
 // 1.14d mac: 001e6d3d
-void __fastcall UmodDispatchInitFunc(::UNIT * pUnit, int32_t nUModId, BOOL bApply) {
-    if (!Umod::sgpfnUniqueModInit[nUModId]) {
+void __fastcall UmodDispatchInitFunc(::UNIT * pUnit, int32_t eMod, BOOL bApply) {
+    if (!Umod::sgpfnUniqueModInit[eMod]) {
       return;
     }
 
-    (*Umod::sgpfnUniqueModInit[nUModId])(pUnit, nUModId, bApply);
+    (*Umod::sgpfnUniqueModInit[eMod])(pUnit, eMod, bApply);
 }
 
 // Applies all active MonUMod enchantment init functions to a monster unit. First, if bSpawnMinions is nonzero, spawns minions via sSpawnMinionsForBoss. Then iterates the global gnEnchantmentEffectOffset table, calling each non-null sgpfnUniqueModInit entry and dispatching to minions via UmodDispatchInitFunc. Finally, iterates the unit's own MonUModList (up to 9 slots) repeating the same init + dispatch for each assigned enchantment ID.
@@ -2098,7 +2098,7 @@ static void __stdcall sSetElementalDamageFromLevel(::UNIT * pUnit, eD2UnitStat e
       D2Common::Stats::StatsEx::SetUnitStat(pUnit, eUnitStat, nMinDamage, 0);
       D2Common::Stats::StatsEx::SetUnitStat(pUnit, eStat1, nMaxDamage, 0);
     }
-    if (eStat2 == (eD2UnitStat)-1) {
+    if (eStat2 == (eD2UnitStat)STATS_NONE) {
       return;
     }
 
@@ -2997,7 +2997,7 @@ void __fastcall SelfResurrect(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t dwUn
     GAME::Event::SetEvent(pGame, pUnit, 2, pGame->dwGameFrame + 0x33, 0, 0);
 }
 
-// MonUMod handler, only reached through g_MonsterUModHandlerTable row 35. On death (or no unit) sets UNIT_STATE_SHATTER.
+// MonUMod handler, only reached through spfnUniqueModMode row 35. On death (or no unit) sets UNIT_STATE_SHATTER.
 // 1.14d mac: 001e93d5
 void __fastcall ShatterOnDeath(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t nUModId, int32_t nUnused) {
     if (!(!pUnit || UnitGetMode(pUnit) == MMODE_DEATH)) {
@@ -3204,7 +3204,7 @@ void __fastcall SuicideExplosion(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t n
     UNIT::SUnitDmg::DamageApplyAreaOfEffectDamage(pGame, pMissile, nX, nY, (int)pMonStatsTxt->aip[3][pGame->bDifficultyLevel], &sDamage, 0, 0, nullptr, 0x581);
 }
 
-// MonUMod handler, only reached through g_MonsterUModHandlerTable row 40. On death (or no unit) spawns monster 0x227 and sets UNIT_STATE_CORPSE_NODRAW.
+// MonUMod handler, only reached through spfnUniqueModMode row 40. On death (or no unit) spawns monster 0x227 and sets UNIT_STATE_CORPSE_NODRAW.
 // 1.14d mac: 001e9405
 void __fastcall SpawnWormOnDeath(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t nUModId, int32_t bUnique) {
     if (!(!pUnit || UnitGetMode(pUnit) == MMODE_DEATH)) {
@@ -3215,7 +3215,7 @@ void __fastcall SpawnWormOnDeath(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t n
     D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_CORPSE_NODRAW, 1);
 }
 
-// MonUMod handler, only reached through g_MonsterUModHandlerTable row 41. While alive: MONSTERAI_TriggerMageThink, then event 7 in 75 frames.
+// MonUMod handler, only reached through spfnUniqueModMode row 41. While alive: MONSTERAI_TriggerMageThink, then event 7 in 75 frames.
 // 1.14d mac: 001e9466
 void __fastcall MonumodUpdateAlwaysRunAi(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t nUModId, int32_t bUnique) {
     BOOL bUnitDead = UnitIsDead(pUnit);
@@ -3227,7 +3227,7 @@ void __fastcall MonumodUpdateAlwaysRunAi(::SGAMEDATA * pGame, ::UNIT * pUnit, ui
     GAME::Event::SetEvent(pGame, pUnit, 7, pGame->dwGameFrame + 0x4b, 0, 0);
 }
 
-// Dispatches an event to all of a unique/champion monster's unique-modifier (MonUMod) handlers. Reads the monster's MonUModList (up to 9 mod slots) and, for each active mod, looks up g_MonsterUModHandlerTable[modId] and calls the handler for the requested event: nEvent==5 invokes the per-mod init handler (pfnHandlerInit), otherwise invokes pfnHandlerN indexed by nEvent (the event/phase). Passes the mod id and a champion flag (derived from the monster's quest-record byte) to each handler. No-op for non-monster units or units with no mod list. Drives unique-monster modifier behavior (e.g. extra-strong, fire-enchanted) at various lifecycle points.
+// Dispatches an event to all of a unique/champion monster's unique-modifier (MonUMod) handlers. Reads the monster's MonUModList (up to 9 mod slots) and, for each active mod, looks up spfnUniqueModMode[modId] and calls the handler for the requested event: nEvent==5 invokes the per-mod init handler (pfnHandlerInit), otherwise invokes pfnHandlerN indexed by nEvent (the event/phase). Passes the mod id and a champion flag (derived from the monster's quest-record byte) to each handler. No-op for non-monster units or units with no mod list. Drives unique-monster modifier behavior (e.g. extra-strong, fire-enchanted) at various lifecycle points.
 // 1.14d mac: 001e34fb
 static void __stdcall sDispatchUniqueModifiers(::SGAMEDATA * pGame, ::UNIT * pMissile, int32_t nEvent, ::UNIT * pUnit) {
     uint32_t bUnique;
@@ -3246,14 +3246,14 @@ static void __stdcall sDispatchUniqueModifiers(::SGAMEDATA * pGame, ::UNIT * pMi
 
     if (nEvent != MODE_MISSILEFIRE) {
       for (int i = 0; i < UNIQUE_MAX_MODS; ++i) {
-        fpMonsterUModHandler pfnHandler = (&g_MonsterUModHandlerTable[pUModList[i]].pfnModeStart)[nEvent];
+        fpMonsterUModHandler pfnHandler = (&spfnUniqueModMode[pUModList[i]].pfnModeStart)[nEvent];
         if (pfnHandler) {
           (*pfnHandler)(pGame, pUnit, (uint32_t)pUModList[i], bUnique);
         }
       }
     } else {
       for (int i = 0; i < UNIQUE_MAX_MODS; ++i) {
-        fpMonsterUModHandler pfnHandler = (&g_MonsterUModHandlerTable[pUModList[i]].pfnModeStart)[nEvent];
+        fpMonsterUModHandler pfnHandler = (&spfnUniqueModMode[pUModList[i]].pfnModeStart)[nEvent];
         if (pfnHandler) {
           (*pfnHandler)(pGame, pMissile, (uint32_t)pUModList[i], bUnique);
         }

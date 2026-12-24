@@ -3455,7 +3455,7 @@ void __fastcall HandleEventMessagePacket(D2SCmdSystemMsgStrc * pMessageCtx) {
         break;
       case 6: {
         D2Lang::Unicode::UNISYS::win2Unicode(wszName, pMessageCtx->bPlayerName, _countof(wszName));
-        uint16_t* pwszKiller;
+        uint16_t* pszOther;
         uint16_t nFormatStrId;
         BOOL bHasKiller = 0;
         switch (pMessageCtx->nArgTypes) {
@@ -3463,7 +3463,7 @@ void __fastcall HandleEventMessagePacket(D2SCmdSystemMsgStrc * pMessageCtx) {
             if (strlen(pMessageCtx->szName2)) {
               D2Lang::Unicode::UNISYS::win2Unicode(wszKiller, pMessageCtx->szName2, _countof(wszKiller));
               nFormatStrId = 0xe40;
-              pwszKiller = wszKiller;
+              pszOther = wszKiller;
               bHasKiller = 1;
             }
             break;
@@ -3472,7 +3472,7 @@ void __fastcall HandleEventMessagePacket(D2SCmdSystemMsgStrc * pMessageCtx) {
               D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(pMessageCtx->nMessageValue);
               if (pMonStatsTxt) {
                 nFormatStrId = 0xe3f;
-                pwszKiller = D2Lang::StrTable::strtable::StrGetStringByIndex(pMonStatsTxt->NameStr);
+                pszOther = D2Lang::StrTable::strtable::StrGetStringByIndex(pMonStatsTxt->NameStr);
                 bHasKiller = 1;
               }
             } else {
@@ -3480,7 +3480,7 @@ void __fastcall HandleEventMessagePacket(D2SCmdSystemMsgStrc * pMessageCtx) {
               nFormatStrId = 0xe40;
               D2SuperUniquesTxt* pSuperUniqueTxt = D2Common::DATATBLS::MonsterTbls::SuperUniquesGetLine(nSuperUnique);
               if (pSuperUniqueTxt) {
-                pwszKiller = D2Lang::StrTable::strtable::StrGetStringByIndex(pSuperUniqueTxt->Name);
+                pszOther = D2Lang::StrTable::strtable::StrGetStringByIndex(pSuperUniqueTxt->Name);
                 bHasKiller = 1;
               }
             }
@@ -3490,9 +3490,9 @@ void __fastcall HandleEventMessagePacket(D2SCmdSystemMsgStrc * pMessageCtx) {
             if (pObjectTxt) {
               nFormatStrId = 0xe3f;
               if (pMessageCtx->nMessageValue == 11) {
-                pwszKiller = D2Lang::StrTable::strtable::StrGetStringByIndex(0xc98);
+                pszOther = D2Lang::StrTable::strtable::StrGetStringByIndex(0xc98);
               } else {
-                pwszKiller = pObjectTxt->NameWideString;
+                pszOther = pObjectTxt->NameWideString;
               }
               bHasKiller = 1;
             }
@@ -3505,13 +3505,13 @@ void __fastcall HandleEventMessagePacket(D2SCmdSystemMsgStrc * pMessageCtx) {
           D2Lang::Unicode::UNISYS::toUnicode(wszMessage, D2Lang::StrTable::strtable::StrGetStringByIndex(0xe41));
           break;
         }
-        if (D2Lang::Unicode::UNISYS::strlen(D2Lang::StrTable::strtable::StrGetStringByIndex(nFormatStrId)) + D2Lang::Unicode::UNISYS::strlen(pwszKiller) + 16 >= 0x132) {
+        if (D2Lang::Unicode::UNISYS::strlen(D2Lang::StrTable::strtable::StrGetStringByIndex(nFormatStrId)) + D2Lang::Unicode::UNISYS::strlen(pszOther) + 16 >= 0x132) {
           return;
         }
 
         D2Lang::Unicode::UNISYS::strcpy(wszMessage, wszName);
         D2Lang::Unicode::UNISYS::toUnicode(wszMessage, D2Lang::StrTable::strtable::StrGetStringByIndex(nFormatStrId));
-        D2Lang::Unicode::UNISYS::toUnicode(wszMessage, pwszKiller);
+        D2Lang::Unicode::UNISYS::toUnicode(wszMessage, pszOther);
         break;
       }
       case 7:

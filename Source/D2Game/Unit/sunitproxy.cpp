@@ -466,7 +466,7 @@ void __fastcall AllocNpcControl(::SGAMEDATA * pGame) {
     pNpcControl = D2_NEW_POOL_AT(pGame->pMemoryPool, D2GameNpcControlStrc, ".\\UNIT\\sunitproxy.cpp", 0xb9);
     pNpcControl->pNpc = 0;
     pNpcControl->nNpcCount = 0;
-    pNpcControl->nNpcCount2 = 0;
+    pNpcControl->TxtCtr = 0;
     D2Common::Seed::InitDefault(&pNpcControl->sSeed);
     uint32_t seedComputed;
     seedComputed = D2_SeedRoll(&pGame->pGameSeed);
@@ -498,7 +498,7 @@ void __fastcall AllocNpcControl(::SGAMEDATA * pGame) {
       D2GameNpcStrc* pNpc = &pNpcArray->pNpc[nIndex];
       pNpc->nMonStatsId = nMonStatsIdx;
       pNpc->bTrading = 0;
-      ++pNpcControl->nNpcCount2;
+      ++pNpcControl->TxtCtr;
       pNpc->pProxyQueue = 0;
       pNpc->sTrade.bStoreFilled = 0;
       pNpc->sTrade.bHirelingsInitialized = 0;

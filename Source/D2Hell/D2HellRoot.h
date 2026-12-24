@@ -178,7 +178,7 @@ int __fastcall StringLength(char * szText);
 // Gets a file size from a Storm handle. Returns the size in EAX via its GuardStack tail; D2FileAllocAndLoadD2File reads it with MOV ESI,EAX at 005170a0 and uses it as the allocation size. Typed void, that caller allocated from an unassigned register and malloc failed.
 DWORD __fastcall ArchiveGetFileSize(struct D2PoolManagerStrc * pMemory, struct FILEREC * pFile, LPDWORD pFileSizeOut);
 void __stdcall D2FileReadFileHaltTail(int nLine);
-uint32_t __fastcall D2FileOpenAndReadFile(struct D2PoolManagerStrc * pMemory, char * szText, void * pBuffer, uint32_t nBufSize);
+uint32_t __fastcall D2FileOpenAndReadFile(struct D2PoolManagerStrc * pMemory, char * szText, void * pBuffer, uint32_t dwDestSize);
 void __stdcall FaultTerminateCurrentProcess();
 void __fastcall FaultShowErrorAndTerminate(LPCSTR szText);
 void __fastcall FaultFormatAndShowError(LPCSTR szFile, int nLine, LPCSTR szExpression);
