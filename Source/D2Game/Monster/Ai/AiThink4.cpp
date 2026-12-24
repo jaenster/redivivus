@@ -1410,7 +1410,7 @@ void __fastcall ThinkOverseer(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc
     }
 
     if (pMonStats->aSkill[2] && pBuffTarget && (int32_t)(D2_SeedRoll(pSeed) % 100) < pMonStats->aip[2][pGame->bDifficultyLevel]
-        && D2Common::Stats::StatsEx::StatsGetAlignment(pUnit) != 2 && HasSkillInSlots(pUnit, pMonStats->aSkill[2])) {
+        && D2Common::Stats::StatsEx::StatsGetAlignment(pUnit) != ALIGNMENT_GOOD && HasSkillInSlots(pUnit, pMonStats->aSkill[2])) {
       UnitCastSkill(pGame, pUnit, pMonStats->aSkMode[2], pMonStats->aSkill[2], pBuffTarget, 0, 0);
       return;
     }

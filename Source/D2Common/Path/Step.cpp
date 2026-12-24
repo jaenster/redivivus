@@ -1058,7 +1058,7 @@ BOOL __stdcall IsAllyOf(UNIT * pUnit, UNIT * pRosterUnit) {
       int32_t nRosterAlignment = Stats::StatsEx::StatsGetAlignment(pRosterUnit);
       switch (nUnitAlignment) {
         case 0:
-          if (nRosterAlignment == 2 || nRosterAlignment == 1) {
+          if (nRosterAlignment == ALIGNMENT_GOOD || nRosterAlignment == 1) {
             return 0;
           }
           if (nRosterAlignment == 0) {
@@ -1070,7 +1070,7 @@ BOOL __stdcall IsAllyOf(UNIT * pUnit, UNIT * pRosterUnit) {
           return 0;
 
         case 2:
-          if (nRosterAlignment == 2) {
+          if (nRosterAlignment == ALIGNMENT_GOOD) {
             return 1;
           }
           break;

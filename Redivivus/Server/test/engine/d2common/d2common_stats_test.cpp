@@ -333,7 +333,7 @@ TEST_CASE("d2common: AllocStatListEx makes a root list owned by the unit") {
     CHECK(SE::GetOwnerType(p) == UNIT_MONSTER);
     CHECK(SE::GetOwnerGUID(p) == 1234);
     // A copy: gcc cannot bind CHECK's reference to the packed field.
-    int * pStateFlags = p->pStateFlags;
+    int * pStateFlags = p->pdwState;
     CHECK(SE::GetStateFlags(pUnit) == pStateFlags);
     // The gfx half follows the (185 + 31) / 32 = 6 words of states (states.txt has 185 rows).
     CHECK(SE::GetUnitGfxFlags(pUnit) == pStateFlags + 6);

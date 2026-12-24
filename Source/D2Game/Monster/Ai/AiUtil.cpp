@@ -1434,14 +1434,14 @@ static BOOL __stdcall sFindSwitchAiTarget(int32_t bNeedLOS, int32_t bRequireLOS,
         const int32_t nAlignment = D2Common::Stats::StatsEx::StatsGetAlignment(pUnit);
         if (nAlignment == 1) {
           if (D2Common::Seed::RngGetRandomInRange(&pUnit->sSeed, 2)) {
-            UNIT::SUnit::SetAlignment(pUnit, 2, 1);
+            UNIT::SUnit::SetAlignment(pUnit, ALIGNMENT_GOOD, 1);
           } else {
             UNIT::SUnit::SetAlignment(pUnit, 0, 1);
           }
         } else if (D2Common::Seed::RngGetRandomInRange(&pUnit->sSeed, 2)) {
           if (nAlignment == 0) {
-            UNIT::SUnit::SetAlignment(pUnit, 2, 1);
-          } else if (nAlignment == 2) {
+            UNIT::SUnit::SetAlignment(pUnit, ALIGNMENT_GOOD, 1);
+          } else if (nAlignment == ALIGNMENT_GOOD) {
             UNIT::SUnit::SetAlignment(pUnit, 0, 1);
           }
         }
@@ -1652,7 +1652,7 @@ static BOOL __stdcall sFindSwitchAiTarget(int32_t bNeedLOS, int32_t bRequireLOS,
       return nullptr;
     }
 
-    if (D2Common::Stats::StatsEx::StatsGetAlignment(pUnit) != 2) {
+    if (D2Common::Stats::StatsEx::StatsGetAlignment(pUnit) != ALIGNMENT_GOOD) {
       *(uint16_t*)&pMonsterAiGeneral->nAiFlags |= 8;
       if (pSpawnCoords) {
         pSpawnCoords->nRoomActive = !bRoomActive;

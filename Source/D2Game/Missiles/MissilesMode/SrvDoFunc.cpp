@@ -168,7 +168,7 @@ int32_t __fastcall MissileSrvDoFuncDataPlayerOrAllyMonster(::UNIT * pUnit, D2Mis
       case UNIT_PLAYER:
         break;
       case UNIT_MONSTER:
-        if (D2Common::Stats::StatsEx::StatsGetAlignment(pUnit) != 2) {
+        if (D2Common::Stats::StatsEx::StatsGetAlignment(pUnit) != ALIGNMENT_GOOD) {
           return 0;
         }
         break;

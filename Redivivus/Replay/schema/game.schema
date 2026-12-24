@@ -183,7 +183,7 @@ D2GfxInfoStrc.pParticle client # particle attachment
 D2StatListExStrc.pActiveHead link as D2StatListStrc poly=dwFlags&0x80000000:D2StatListExStrc # chain of D2StatListExStrc (0x64, dwFlags 0x80000000 set by AllocStatListEx StatsEx.cpp:1815) and plain D2StatListStrc (0x3c, AllocStatList StatsEx.cpp:424); the flag picks the record
 D2StatListExStrc.pInactiveHead link as D2StatListStrc poly=dwFlags&0x80000000:D2StatListExStrc # same mixed chain as pActiveHead
 D2StatListExStrc.pOwner unit # the owning unit (AllocStatListEx StatsEx.cpp:1819)
-D2StatListExStrc.pStateFlags own_array len=2*@((D2Common::ITEMS::Items::sgptDataTable->nStates+31)/32) # alloc (nStates+0x1f)/32*8 bytes StatsEx.cpp:1819-1821 / free StatsEx.cpp:1763
+D2StatListExStrc.pdwState own_array len=2*@((D2Common::ITEMS::Items::sgptDataTable->nStates+31)/32) # alloc (nStates+0x1f)/32*8 bytes StatsEx.cpp:1819-1821 / free StatsEx.cpp:1763
 D2StatListExStrc.fpCallback func # header: only ItemMode::StatsListExFuncCallback
 D2StatListExStrc.pGame backref # game context
 

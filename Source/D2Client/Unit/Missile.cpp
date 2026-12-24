@@ -661,7 +661,7 @@ int32_t __fastcall SrvDoFuncData02(::UNIT * pUnit, D2MissileCltCollideCtxStrc * 
 // 1.14d mac: 00116113
 int32_t __fastcall SrvDoFuncData01(::UNIT * pUnit, D2MissileCltCollideCtxStrc * pCtx) {
     const int nUnitType = pUnit ? (int)UnitGetType(pUnit) : -1;
-    if (nUnitType == UNIT_MONSTER && D2Common::Stats::StatsEx::StatsGetAlignment(pUnit) == 2) {
+    if (nUnitType == UNIT_MONSTER && D2Common::Stats::StatsEx::StatsGetAlignment(pUnit) == ALIGNMENT_GOOD) {
       return 1;
     }
     if (nUnitType != UNIT_PLAYER) {

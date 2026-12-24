@@ -686,7 +686,7 @@ void __fastcall DamageCalcOffensiveDamage(::SGAMEDATA * pGame, ::UNIT * pUnit, :
     UNIT_TYPE eAttackerType = UnitGetType(pUnit);
     UNIT_TYPE eTargetType = UnitGetType(pTarget);
     pDmgStrc->dwHitFlags |= 0x20;
-    if ((eAttackerType == UNIT_PLAYER || D2Common::Stats::StatsEx::StatsGetAlignment(pUnit) == 2) && eTargetType == UNIT_MONSTER) {
+    if ((eAttackerType == UNIT_PLAYER || D2Common::Stats::StatsEx::StatsGetAlignment(pUnit) == ALIGNMENT_GOOD) && eTargetType == UNIT_MONSTER) {
       DamageApplyTargetArmorClassReduction(pUnit, pTarget);
       if (D2Common::Monsters::MONSTERS::IsDemon(pTarget)) {
         int32_t nDemonDamagePct = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, STATS_ITEM_DEMONDAMAGE_PERCENT, 0);

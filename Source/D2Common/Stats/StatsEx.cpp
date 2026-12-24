@@ -917,11 +917,11 @@ void __stdcall SetUnitState(UNIT * pUnit, eD2States eState, int32_t bSet) {
       return;
     }
 
-    uint32_t dwWasSet = pStatsEx->pStateFlags[(int)eState >> 5] & Fog::BitBuffer::gadwBitMasks[eState & 0x1f];
+    uint32_t dwWasSet = pStatsEx->pdwState[(int)eState >> 5] & Fog::BitBuffer::gadwBitMasks[eState & 0x1f];
     if (bSet) {
-      pStatsEx->pStateFlags[(int)eState >> 5] |= Fog::BitBuffer::gadwBitMasks[eState & 0x1f];
+      pStatsEx->pdwState[(int)eState >> 5] |= Fog::BitBuffer::gadwBitMasks[eState & 0x1f];
     } else {
-      pStatsEx->pStateFlags[(int)eState >> 5] &= Fog::BitBuffer::gadwInvBitMasks[eState & 0x1f];
+      pStatsEx->pdwState[(int)eState >> 5] &= Fog::BitBuffer::gadwInvBitMasks[eState & 0x1f];
     }
     if (!dwWasSet) {
       if (!bSet) {
@@ -931,7 +931,7 @@ void __stdcall SetUnitState(UNIT * pUnit, eD2States eState, int32_t bSet) {
       return;
     }
 
-    pStatsEx->pStateFlags[(ITEMS::Items::sgptDataTable->nStates + 0x1f) / 32 + ((int)eState >> 5)] |= Fog::BitBuffer::gadwBitMasks[eState & 0x1f];
+    pStatsEx->pdwState[(ITEMS::Items::sgptDataTable->nStates + 0x1f) / 32 + ((int)eState >> 5)] |= Fog::BitBuffer::gadwBitMasks[eState & 0x1f];
     D2StatesTxt* pStatesTxtLine = DATATBLS::DataTbls::StatesGetLine(eState);
     if (!pStatesTxtLine) {
       return;
@@ -956,7 +956,7 @@ eD2States __stdcall GetStateBitFlag(UNIT * pUnit, eD2States eState) {
       return UNIT_STATE_NONE;
     }
 
-    return pStatList->pStateFlags[(int)eState >> 5] & Fog::BitBuffer::gadwBitMasks[eState & UNIT_STATE_VENOMCLAWS];
+    return pStatList->pdwState[(int)eState >> 5] & Fog::BitBuffer::gadwBitMasks[eState & UNIT_STATE_VENOMCLAWS];
 }
 
 // 1.14d mac: 00196f20
@@ -973,7 +973,7 @@ int * __stdcall GetStateFlags(UNIT * pUnit) {
       return nullptr;
     }
 
-    return pStatsEx->pStateFlags;
+    return pStatsEx->pdwState;
 }
 
 // 1.14d mac: 00196f3e
@@ -991,7 +991,7 @@ int * __stdcall GetUnitGfxFlags(UNIT * pUnit) {
     }
 
     int nStatesSize = ITEMS::Items::sgptDataTable->nStates + 0x1f;
-    return pStatsEx->pStateFlags + nStatesSize / 32;
+    return pStatsEx->pdwState + nStatesSize / 32;
 }
 
 int32_t __stdcall CopyStatsToBuffer2(UNIT * pUnit, D2StatStrc * pStatBuf, int32_t nMaxCount) {
@@ -1760,7 +1760,7 @@ void __fastcall FreeAnyStatList(D2StatListExStrc * pPlayerStatsEx) {
         D2_FREE_POOL_AT(pPlayerStatsEx->sStatList.pMemory, pChangedStatIdsToFree, ".\\Stats\\StatsEx.cpp", 0x4f7);
       }
 
-      D2_FREE_POOL_AT(pPlayerStatsEx->sStatList.pMemory, pPlayerStatsEx->pStateFlags, ".\\Stats\\StatsEx.cpp", 0x4fa);
+      D2_FREE_POOL_AT(pPlayerStatsEx->sStatList.pMemory, pPlayerStatsEx->pdwState, ".\\Stats\\StatsEx.cpp", 0x4fa);
     }
 
     D2_FREE_POOL_AT(pPlayerStatsEx->sStatList.pMemory, pPlayerStatsEx, ".\\Stats\\StatsEx.cpp", 0x502);
@@ -1819,7 +1819,7 @@ D2StatListExStrc * __stdcall AllocStatListEx(UNIT * pUnit, uint32_t dwFlags, fpS
     int nStatesSizePadded = ITEMS::Items::sgptDataTable->nStates + 0x1f;
     size_t nStateFlagsAllocSize = nStatesSizePadded / 32 * 8;
     int* pStateFlags = (int*)D2_ALLOC_POOL_AT(pUnit->pMemory, nStateFlagsAllocSize, ".\\Stats\\StatsEx.cpp", 0x593);
-    pStatsEx->pStateFlags = pStateFlags;
+    pStatsEx->pdwState = pStateFlags;
     pStatsExAlloc = (D2StatListExStrc*)memset(pStateFlags, 0, nStateFlagsAllocSize);
     pUnit->pStatsEx = pStatsEx;
     return pStatsExAlloc;

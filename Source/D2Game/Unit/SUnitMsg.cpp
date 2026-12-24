@@ -405,7 +405,7 @@ static inline int GetStateFlagWordCount() {
 // 1.14d mac: 0028440d
 void __fastcall PlayerSendStateListToClient(::UNIT * pUnit, SCLIENT * pClient) {
     D2BitBufferStrc sBitBuffer;
-    uint32_t aStateFlags[8];
+    uint32_t aStateFlags[MAX_STATE_BLOCKS];
     D2StatStrc aStats[16];
     if (!pUnit || !pClient) {
       return;
@@ -485,7 +485,7 @@ void __fastcall PlayerSendStateDeltaToClient(::UNIT * pUnit, SCLIENT * pClient) 
       return;
     }
 
-    uint32_t aStateFlags[8];
+    uint32_t aStateFlags[MAX_STATE_BLOCKS];
     int* pGfxFlags = D2Common::DATATBLS::ItemStats::StatesAssertGetGfxFlags(pUnit);
     const int nFlagWordCount = GetStateFlagWordCount();
     memcpy(aStateFlags, pGfxFlags, nFlagWordCount * sizeof(aStateFlags[0]));

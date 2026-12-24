@@ -2957,7 +2957,7 @@ void __fastcall SelfResurrect(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t dwUn
     }
 
     int32_t nAlignment = D2Common::Stats::StatsEx::StatsGetAlignment(pUnit);
-    if (nAlignment == 2) {
+    if (nAlignment == ALIGNMENT_GOOD) {
       return;
     }
 
